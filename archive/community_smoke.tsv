@@ -1,0 +1,4 @@
+seed	method	original_cost	final_cost	validation_nrmse	test_nrmse	wide_nrmse	boundary_test_nrmse	candidate	region_size	region_old_cost	proposals	trained_candidates
+0	community	204	192	0.019371619448065758	0.019267186522483826	0.038461312651634216	0.04890872910618782	(4, 2)	9	51	28	25
+0	random	204	204	0.0	0.0	0.0	0.0		0	0	28	6
+0	pruning	204	139	0.036954838782548904	0.03711387887597084	0.057985927909612656	nan	0.4	0	0	7	7
