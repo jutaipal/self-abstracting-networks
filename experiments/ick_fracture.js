@@ -48,7 +48,7 @@ for(let seed=0;seed<20;seed++)for(let task of ["intact","one_subgroup","mixed_su
     let a=w;for(let it=0;it<10;it++){let g=0,h=0;for(let c of seen)for(let o of tr[c]){let e=o.y-a*o.x,b=Math.min(1,.6/Math.max(1e-12,Math.abs(e)));g+=b*o.x*o.y;h+=b*o.x*o.x}a=g/h}
     q={p:ids.map(()=>a),nodes:1,active:1,edits:1,parts:["global_refit"]};
    }else if(method==="leaf_veto"){
-    let z=ids.map(c=>tree(c,c,pen,"leaf"));q={p:z.map(a=>a.p[0]),nodes:1+z.reduce((v,a)=>v+a.edits,0),active:1,edits:z.reduce((v,a)=>v+a.edits,0),parts:z.filter(a=>a.edits).flatMap(a=>a.parts)}
+    let z=ids.map(c=>tree(c,c+1,pen,"leaf"));q={p:z.map(a=>a.p[0]),nodes:1+z.reduce((v,a)=>v+a.edits,0),active:1,edits:z.reduce((v,a)=>v+a.edits,0),parts:z.filter(a=>a.edits).flatMap(a=>a.parts)}
    }else q=tree(0,N,pen,"split");
    candidates.push({...q,val:total(q.p,va),pen});
   }
