@@ -16,3 +16,4 @@ except `convex_shared_head.py`, which recomputes its baseline from scratch.
 | `analyze_atoms.py` | `wormhole_atoms.tsv` | rank-one atom learner over sets, phases, reals |
 | `analyze_msleep.py` | `grokking_msleep_*.tsv`, `grokking_baselines_clean{10,20,30}*.tsv` | description-length Fourier sleep vs baselines |
 | `analyze_dsleep.py` | `grokking_dsleep_*.tsv`, `grokking_mul*_baselines.tsv` | sleep with discovered symmetry (multiplication, addition) |
+| `analyze_signals.py` | `symmetry_sleep_signals_*.tsv` | scrambled-sensor signals: discovered cyclic order, pooled rewrite, forgetting ablation, acceptance gates |
