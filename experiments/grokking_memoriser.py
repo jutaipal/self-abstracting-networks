@@ -35,6 +35,20 @@ Published baselines, added for comparison (both on top of AdamW wd 1, as sleep):
               at the first gradient), gradient g + lam*mu_g is passed to AdamW.
               (lam, a) in GF: the paper's modular-arithmetic (2, .98) and MLP (.2, .85)
               settings, plus (5, .98).
+Alphabet swap of the sleep rewrite (added after wormhole_atoms.py, where phase atoms
+paid for themselves and generic low-rank atoms never did):
+  fsleep      as sleep (every --sleep steps, wd 1, whitened relative distortion +
+              lam * cost / numel, dense scores lam), but the candidates keep the DC
+              component and the K strongest Fourier modes of E along the token axis
+              and of W2 along the class axis (K in KS, cost (2K+1) * other dimension);
+              W1 and the biases are left dense. lam in FSLEEP.
+  msleep      as fsleep, but frequencies are shared by E and W2 and chosen on the network's
+              own training loss: backward elimination while removing a frequency raises
+              the training cross-entropy by less than kappa * (2d + 2H) * 0.5 ln n nats
+              (its coefficients' description length); kappa in MSLEEP.
+  lsleep      control for msleep with the low-rank alphabet: the same elimination over
+              the singular components of E and of W2 (cost kappa * (rows + cols) * 0.5 ln n
+              each; each step tries the 8 weakest remaining components per matrix).
 Conditions: clean; noise (20% of training labels replaced by another class;
 validation and test labels clean, as in the repo's CNN experiments); exception
 (two rows a = r take a constant label c_r in every split: a supported particular).
@@ -60,6 +74,18 @@ and the out-of-sample check on 15 new seeds with the settings chosen on seeds 0-
   OPENBLAS_NUM_THREADS=1 python experiments/grokking_memoriser.py --conds clean --frac .3 \
       --methods wd sleep nuc --only-hp wd=1 nuc=10 --seed0 5 --seeds 15 \
       --tag grokking_baselines_clean30_seeds5to19 --jobs 2
+and the description-length Fourier sleep (kappa chosen on seeds 0-4, then seeds 5-14),
+its baselines at 20% and 10% data and the low-rank control (export OPENBLAS_NUM_THREADS=1):
+  for F in 30 20 10; do python experiments/grokking_memoriser.py --conds clean --frac 0.$F \
+      --methods msleep --seeds 5 --tag grokking_msleep_clean${F}_s0to4 --jobs 2; done
+  for F in 20 10; do python experiments/grokking_memoriser.py --conds clean --frac 0.$F --methods sleep nuc \
+      --only-hp nuc=10 --seeds 15 --tag grokking_baselines_clean$F --jobs 2
+    python experiments/grokking_memoriser.py --conds clean --frac 0.$F --methods wd --only-hp wd=1 \
+      --seeds 5 --tag grokking_baselines_clean${F}_wd --jobs 2; done
+  for F in 30 20; do python experiments/grokking_memoriser.py --conds clean --frac 0.$F --methods msleep \
+      --only-hp msleep=.1 --seed0 5 --seeds 10 --tag grokking_msleep_clean${F}_s5to14 --jobs 2; done
+  python experiments/grokking_memoriser.py --conds clean --frac 0.2 --methods lsleep --seeds 5 \
+      --tag grokking_lsleep_clean20_s0to4 --jobs 2
 """
 import argparse, csv
 from multiprocessing import Pool
@@ -73,6 +99,8 @@ NOISE, N_EXC, WD_MEMO, SLEEP_LAM = .2, 2, 3., .6
 CAPS = (.05, .25)
 NUC = (1., 3., 10.)                      # nuclear-norm decay; a one-seed pilot had .3 never best, 10 best at frac .3
 GF = {.2: .85, 2.: .98, 5.: .98}         # Grokfast lam -> EMA alpha
+FSLEEP, KS = (.2, .6, 1.8), (1, 2, 3, 4, 6, 8, 12)   # Fourier sleep: lam grid, numbers of kept frequencies
+MSLEEP = (.03, .1, .3)                   # cost scale kappa; a one-seed pilot collapsed (all frequencies removed) at 1
 LEVELS = ('row', 'col', 'pair')
 
 
@@ -161,6 +189,108 @@ class Memory:
         return [int(self.on[l].sum()) for l in LEVELS]
 
 
+def fourier_basis(p):
+    """Orthonormal real Fourier basis of R^p (p odd): columns DC, then cos_k, sin_k for k = 1..(p-1)/2."""
+    t = np.arange(p); B = [np.ones(p) / np.sqrt(p)]
+    for k in range(1, (p - 1) // 2 + 1):
+        B += [np.cos(2 * np.pi * k * t / p) * np.sqrt(2 / p), np.sin(2 * np.pi * k * t / p) * np.sqrt(2 / p)]
+    return np.stack(B, 1)
+
+
+def fourier_rewrite(W, G, lam, side):
+    """Phase-alphabet analogue of grokking_wake_sleep.rewrite. side 'in': the columns of W
+    (out x p) are group elements; 'out': its rows (p x in) are. Candidates keep the DC
+    component and the K strongest frequencies; score = relative distortion whitened by the
+    input second moment G + lam * (2K+1) * m / numel; the dense option scores lam."""
+    W = W.astype(np.float64); p = W.shape[1] if side == 'in' else W.shape[0]; m = W.size // p
+    G = G.astype(np.float64) + 1e-5 * max(G.diagonal().mean(), 1e-8) * np.eye(G.shape[0])
+    L = np.linalg.cholesky(G); scale = max(((W @ L) ** 2).sum(), 1e-9)
+    B = fourier_basis(p)
+    C = W @ B if side == 'in' else B.T @ W
+    e = (C ** 2).sum(0) if side == 'in' else (C ** 2).sum(1)
+    order = np.argsort(-(e[1::2] + e[2::2]))                 # frequencies by energy
+    best = [lam, W, 0, 0.]
+    for K in KS:
+        keep = np.zeros(p, bool); keep[0] = True
+        for k in order[:K]: keep[1 + 2 * k] = keep[2 + 2 * k] = True
+        Wk = (C * keep) @ B.T if side == 'in' else B @ (C * keep[:, None])
+        err = float((((W - Wk) @ L) ** 2).sum() / scale)
+        score = err + lam * (2 * K + 1) * m / W.size
+        if score < best[0]: best = [score, Wk, K, err]
+    return best[1:]
+
+
+def fourier_sleep(P, a, b, Oa, Ob, lam):
+    """Rewrite E (token axis) then W2 (class axis), each with its input statistics after earlier rewrites."""
+    n = len(a)
+    Wh, K1, e1 = fourier_rewrite(P['E'].T, np.diag((Oa.sum(0) + Ob.sum(0)) / (2 * n)), lam, 'in')
+    P['E'] = np.ascontiguousarray(Wh.T, dtype=np.float32)
+    R = np.maximum(np.concatenate((P['E'][a], P['E'][b]), 1) @ P['W1'].T + P['b1'], 0)
+    Wh, K2, e2 = fourier_rewrite(P['W2'], R.T @ R / n, lam, 'out')
+    P['W2'] = np.ascontiguousarray(Wh, dtype=np.float32)
+    return f'E:{K1}:{e1:.3g} W2:{K2}:{e2:.3g}'
+
+
+def mdl_fourier_sleep(P, a, b, y, kappa):
+    """Description-length sleep on the shared frequencies of E (token axis) and W2 (class axis).
+    Backward elimination: remove the frequency whose removal (from both matrices) raises the
+    training cross-entropy least, while that rise in nats is below the description length of its
+    coefficients, kappa * (2d + 2H) * 0.5 ln n. The DC component is always kept."""
+    n = len(y); p, d = P['E'].shape; H = P['W2'].shape[1]
+    cost = kappa * (2 * d + 2 * H) * .5 * np.log(n)
+    B = fourier_basis(p); CE = B.T @ P['E'].astype(np.float64); CW = B.T @ P['W2'].astype(np.float64)
+    keep = np.ones(p, bool)
+    def ce(kp):
+        Q = dict(P, E=(B @ (CE * kp[:, None])).astype(np.float32), W2=(B @ (CW * kp[:, None])).astype(np.float32))
+        Z = forward(Q, a, b)[3].astype(np.float64); Z -= Z.max(1, keepdims=True)
+        return float((np.log(np.exp(Z).sum(1)) - Z[np.arange(n), y]).sum())
+    base = ce(keep)
+    while True:
+        best = None
+        for k in range((p - 1) // 2):
+            if not keep[1 + 2 * k]: continue
+            kp = keep.copy(); kp[1 + 2 * k] = kp[2 + 2 * k] = False
+            v = ce(kp)
+            if best is None or v < best[0]: best = (v, k)
+        if best is None or best[0] - base >= cost: break
+        keep[1 + 2 * best[1]] = keep[2 + 2 * best[1]] = False; base = best[0]
+    if not keep.all():
+        P['E'] = np.ascontiguousarray(B @ (CE * keep[:, None]), dtype=np.float32)
+        P['W2'] = np.ascontiguousarray(B @ (CW * keep[:, None]), dtype=np.float32)
+    return int(keep[1::2].sum())
+
+
+def mdl_lowrank_sleep(P, a, b, y, kappa, cand=8):
+    """Control for mdl_fourier_sleep with the low-rank alphabet: backward elimination over the
+    singular components of E and of W2 (not shared: they have no common index). A component
+    is removed while the rise in training cross-entropy is below kappa * (rows + cols) * 0.5 ln n;
+    each step tries the `cand` weakest remaining components of each matrix (to bound the cost)."""
+    n = len(y)
+    U1, s1, V1 = np.linalg.svd(P['E'].astype(np.float64), full_matrices=False)
+    U2, s2, V2 = np.linalg.svd(P['W2'].astype(np.float64), full_matrices=False)
+    c1 = kappa * sum(P['E'].shape) * .5 * np.log(n); c2 = kappa * sum(P['W2'].shape) * .5 * np.log(n)
+    k1, k2 = np.ones(len(s1), bool), np.ones(len(s2), bool)
+    def ce(m1, m2):
+        Q = dict(P, E=((U1 * (s1 * m1)) @ V1).astype(np.float32), W2=((U2 * (s2 * m2)) @ V2).astype(np.float32))
+        Z = forward(Q, a, b)[3].astype(np.float64); Z -= Z.max(1, keepdims=True)
+        return float((np.log(np.exp(Z).sum(1)) - Z[np.arange(n), y]).sum())
+    base = ce(k1, k2)
+    while True:
+        best = None
+        for which, keep, cost, s in ((1, k1, c1, s1), (2, k2, c2, s2)):
+            on = np.flatnonzero(keep); on = on[np.argsort(s[on])][:cand]
+            for j in on:
+                m = keep.copy(); m[j] = False
+                v = ce(m, k2) if which == 1 else ce(k1, m)
+                if best is None or v - base - cost < best[0]: best = (v - base - cost, which, j, v)
+        if best is None or best[0] >= 0: break
+        (k1 if best[1] == 1 else k2)[best[2]] = False; base = best[3]
+    if not (k1.all() and k2.all()):
+        P['E'] = np.ascontiguousarray((U1 * (s1 * k1)) @ V1, dtype=np.float32)
+        P['W2'] = np.ascontiguousarray((U2 * (s2 * k2)) @ V2, dtype=np.float32)
+    return int(k1.sum()), int(k2.sum())
+
+
 def loss_grad_mem(P, a, b, y, Oa, Ob, M):
     """As grokking_wake_sleep.loss_grad, with constant logit offsets M; also returns dZ."""
     X, H, R, Z = forward(P, a, b); n = len(y); d = P['E'].shape[1]
@@ -180,7 +310,7 @@ def run(job):
     P = init(rng, p, c['d'], c['hidden'], np.float32)        # identical to grokking_wake_sleep
     S, y, bad, exc = conditions(p, seed, cond, S)
     a, b, _ = S['train']; I = np.eye(p, dtype=np.float32); Oa, Ob = I[a], I[b]
-    wd = hp if method == 'wd' else 1. if method in ('sleep', 'memo_sleep', 'nuc', 'grokfast') else WD_MEMO
+    wd = hp if method == 'wd' else 1. if method in ('sleep', 'memo_sleep', 'nuc', 'grokfast', 'fsleep', 'msleep', 'lsleep') else WD_MEMO
     ema = {}                                                  # Grokfast gradient EMA
     lam = hp if method == 'sleep' else SLEEP_LAM if method == 'memo_sleep' else None
     mem = Memory(a, b, p, hp, ('pair',) if method == 'memo_flat' else LEVELS,
@@ -190,6 +320,9 @@ def run(job):
     first = {'train': None, 'val': None, 'test': None}; trace = []; streak = 0
     for t in range(1, steps + 1):
         if lam is not None and t % c['sleep'] == 0: sleep(P, a, b, Oa, Ob, lam, 'sleep')
+        if method == 'fsleep' and t % c['sleep'] == 0: fourier_sleep(P, a, b, Oa, Ob, hp)
+        if method == 'msleep' and t % c['sleep'] == 0: mdl_fourier_sleep(P, a, b, y, hp)
+        if method == 'lsleep' and t % c['sleep'] == 0: mdl_lowrank_sleep(P, a, b, y, hp)
         if mem is not None and t % c['mem'] == 0:
             mem.rebuild(forward(P, a, b)[3], y); M = mem.offsets()
         loss, g, dZ = loss_grad_mem(P, a, b, y, Oa, Ob, M)
@@ -271,7 +404,7 @@ def main():
     a = ap.parse_args()
     if a.gradcheck: return gradcheck()
     grid = {'wd': (1., 3.), 'sleep': (.6,), 'memo': CAPS, 'memo_flat': CAPS, 'memo_rel': CAPS, 'memo_sleep': CAPS,
-            'nuc': NUC, 'grokfast': tuple(GF)}
+            'nuc': NUC, 'grokfast': tuple(GF), 'fsleep': FSLEEP, 'msleep': MSLEEP, 'lsleep': MSLEEP}
     for item in a.only_hp:
         m, v = item.split('='); grid[m] = tuple(h for h in grid[m] if np.isclose(h, float(v)))
     cfg = vars(a)
