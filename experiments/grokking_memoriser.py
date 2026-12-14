@@ -49,7 +49,14 @@ paid for themselves and generic low-rank atoms never did):
   lsleep      control for msleep with the low-rank alphabet: the same elimination over
               the singular components of E and of W2 (cost kappa * (rows + cols) * 0.5 ln n
               each; each step tries the 8 weakest remaining components per matrix).
-Conditions: clean; noise (20% of training labels replaced by another class;
+  dsleep      msleep without being told the group: before training, tied phase atoms are
+              fitted to the training labels (wormhole_atoms.price_tied) and the strongest
+              one is read as a relabelling of the tokens into Z_m, m in (p, p-1) (the
+              discrete logarithm for multiplication); tokens that do not fit are
+              exceptions. The group's Fourier basis in the relabelled coordinates replaces
+              the natural one (mdl_basis_sleep); if no relabelling fits, no sleep happens.
+              The result column 'note' records m or 'none'.
+Conditions: clean; mul ((a*b) mod p in every split); noise (20% of training labels replaced by another class;
 validation and test labels clean, as in the repo's CNN experiments); exception
 (two rows a = r take a constant label c_r in every split: a supported particular).
 Runs behind results/grokking_memoriser*.tsv (a one-seed pilot showed that with
@@ -107,7 +114,7 @@ LEVELS = ('row', 'col', 'pair')
 def conditions(p, seed, cond, S):
     """Labels for one condition. Separate RNG stream, so split and init are unchanged."""
     rng = np.random.default_rng(seed + 1000)
-    S = {k: (a, b, y.copy()) for k, (a, b, y) in S.items()}
+    S = {k: (a, b, (a * b) % p if cond == 'mul' else y.copy()) for k, (a, b, y) in S.items()}   # 'mul': (a*b) mod p
     exc = {}
     if cond == 'exception':
         rows = rng.choice(p, N_EXC, replace=False); cls = rng.integers(0, p, N_EXC)
@@ -291,6 +298,87 @@ def mdl_lowrank_sleep(P, a, b, y, kappa, cand=8):
     return int(k1.sum()), int(k2.sum())
 
 
+def basis_from_labels(S, rS, p, m):
+    """Orthonormal real basis of R^p: the Fourier basis of Z_m on the tokens S (token S[i] has
+    group index rS[i]), then one unit vector per remaining token (exceptions, always kept).
+    Returns (B, groups): groups are the removable column sets (cos/sin pairs; for even m the
+    real character at j = m/2); the constant on S and the exception vectors are not removable."""
+    cols, groups = [], []
+    v = np.zeros(p); v[S] = 1 / np.sqrt(m); cols.append(v)
+    for j in range(1, (m - 1) // 2 + 1):
+        c = np.zeros(p); s = np.zeros(p)
+        c[S] = np.cos(2 * np.pi * j * rS / m) * np.sqrt(2 / m); s[S] = np.sin(2 * np.pi * j * rS / m) * np.sqrt(2 / m)
+        groups.append([len(cols), len(cols) + 1]); cols += [c, s]
+    if m % 2 == 0:
+        v = np.zeros(p); v[S] = np.cos(np.pi * rS) / np.sqrt(m); groups.append([len(cols)]); cols.append(v)
+    for x in np.setdiff1d(np.arange(p), S):
+        v = np.zeros(p); v[x] = 1.; cols.append(v)
+    return np.stack(cols, 1), groups
+
+
+def discover_basis(a, b, y, p, seed, restarts=12):
+    """Symmetry discovery from the training labels: tied phase atoms (wormhole_atoms.price_tied on
+    the centred one-hot tensor), strongest first. An atom's factor f is read as a relabelling: for
+    an order m in (p, p-1), a token whose phase is within a quarter step of an m-th root of unity
+    gets index r = round(m angle(f) / 2 pi) mod m; where two tokens share an index the worse fit
+    becomes an exception. If m tokens remain with distinct indices, returns (B, groups, m)."""
+    from wormhole_atoms import price_tied, raw_score
+    n = len(y); G = -np.full((n, p), 1. / p); G[np.arange(n), y] += 1
+    rng = np.random.default_rng(seed + 5000)
+    atoms = [price_tied(G, a, b, p, rng, tie) for tie in (('same', 'same'), ('conj', 'same')) for _ in range(restarts)]
+    for at in sorted(atoms, key=lambda x: raw_score(x, G, a, b), reverse=True):
+        sgn = 1 if abs(np.vdot(at[1], at[2])) >= abs(np.vdot(np.conj(at[1]), at[2])) else -1   # g = f or conj(f)
+        for m in (p, p - 1):
+            r = np.round(np.angle(at[1]) * m / (2 * np.pi)).astype(int) % m
+            r, agree = vote_labels(r, a, b, y, p, m, sgn)
+            S = np.flatnonzero(agree >= .5)
+            if len(S) == m and len(set(r[S])) == m:
+                return (*basis_from_labels(S, r[S], p, m), m)
+    return None
+
+
+def vote_labels(r, a, b, y, p, m, sgn, iters=30):
+    """Discrete synchronisation: every training triple (a, b, c) asks for r[c] = r[a] + sgn r[b]
+    (mod m), so it votes for each of its three tokens given the other two; every token takes its
+    majority value until nothing changes. Returns the indices and each token's vote agreement."""
+    T = np.concatenate([y, a, b])
+    for _ in range(iters):
+        V = np.concatenate([(r[a] + sgn * r[b]) % m, (r[y] - sgn * r[b]) % m, (sgn * (r[y] - r[a])) % m])
+        counts = np.zeros((p, m)); np.add.at(counts, (T, V), 1)
+        new = np.where(counts.sum(1) > 0, counts.argmax(1), r)
+        if np.array_equal(new, r): break
+        r = new
+    V = np.concatenate([(r[a] + sgn * r[b]) % m, (r[y] - sgn * r[b]) % m, (sgn * (r[y] - r[a])) % m])
+    counts = np.zeros((p, m)); np.add.at(counts, (T, V), 1)
+    return r, counts[np.arange(p), r] / np.maximum(counts.sum(1), 1)
+
+
+def mdl_basis_sleep(P, a, b, y, kappa, B, groups):
+    """mdl_fourier_sleep with a given basis B of the token/class space and removable column groups:
+    remove the group with the smallest (loss rise - description length) while that is negative;
+    description length kappa * |group| * (d + H) * 0.5 ln n."""
+    n = len(y); p, d = P['E'].shape; H = P['W2'].shape[1]
+    CE = B.T @ P['E'].astype(np.float64); CW = B.T @ P['W2'].astype(np.float64)
+    keep = np.ones(p, bool); alive = list(range(len(groups)))
+    def ce(kp):
+        Q = dict(P, E=(B @ (CE * kp[:, None])).astype(np.float32), W2=(B @ (CW * kp[:, None])).astype(np.float32))
+        Z = forward(Q, a, b)[3].astype(np.float64); Z -= Z.max(1, keepdims=True)
+        return float((np.log(np.exp(Z).sum(1)) - Z[np.arange(n), y]).sum())
+    base = ce(keep)
+    while alive:
+        best = None
+        for gi in alive:
+            kp = keep.copy(); kp[groups[gi]] = False; v = ce(kp)
+            net = v - base - kappa * len(groups[gi]) * (d + H) * .5 * np.log(n)
+            if best is None or net < best[0]: best = (net, gi, v)
+        if best[0] >= 0: break
+        keep[groups[best[1]]] = False; alive.remove(best[1]); base = best[2]
+    if not keep.all():
+        P['E'] = np.ascontiguousarray(B @ (CE * keep[:, None]), dtype=np.float32)
+        P['W2'] = np.ascontiguousarray(B @ (CW * keep[:, None]), dtype=np.float32)
+    return len(alive)
+
+
 def loss_grad_mem(P, a, b, y, Oa, Ob, M):
     """As grokking_wake_sleep.loss_grad, with constant logit offsets M; also returns dZ."""
     X, H, R, Z = forward(P, a, b); n = len(y); d = P['E'].shape[1]
@@ -310,8 +398,10 @@ def run(job):
     P = init(rng, p, c['d'], c['hidden'], np.float32)        # identical to grokking_wake_sleep
     S, y, bad, exc = conditions(p, seed, cond, S)
     a, b, _ = S['train']; I = np.eye(p, dtype=np.float32); Oa, Ob = I[a], I[b]
-    wd = hp if method == 'wd' else 1. if method in ('sleep', 'memo_sleep', 'nuc', 'grokfast', 'fsleep', 'msleep', 'lsleep') else WD_MEMO
+    wd = hp if method == 'wd' else 1. if method in ('sleep', 'memo_sleep', 'nuc', 'grokfast', 'fsleep', 'msleep', 'lsleep', 'dsleep') else WD_MEMO
     ema = {}                                                  # Grokfast gradient EMA
+    disc = discover_basis(a, b, y, p, seed) if method == 'dsleep' else None
+    note = ('none' if disc is None else f'm={disc[2]}') if method == 'dsleep' else ''
     lam = hp if method == 'sleep' else SLEEP_LAM if method == 'memo_sleep' else None
     mem = Memory(a, b, p, hp, ('pair',) if method == 'memo_flat' else LEVELS,
                  rel=method in ('memo_rel', 'memo_sleep')) if method.startswith('memo') else None
@@ -323,6 +413,7 @@ def run(job):
         if method == 'fsleep' and t % c['sleep'] == 0: fourier_sleep(P, a, b, Oa, Ob, hp)
         if method == 'msleep' and t % c['sleep'] == 0: mdl_fourier_sleep(P, a, b, y, hp)
         if method == 'lsleep' and t % c['sleep'] == 0: mdl_lowrank_sleep(P, a, b, y, hp)
+        if method == 'dsleep' and disc is not None and t % c['sleep'] == 0: mdl_basis_sleep(P, a, b, y, hp, *disc[:2])
         if mem is not None and t % c['mem'] == 0:
             mem.rebuild(forward(P, a, b)[3], y); M = mem.offsets()
         loss, g, dZ = loss_grad_mem(P, a, b, y, Oa, Ob, M)
@@ -359,7 +450,7 @@ def run(job):
     true_on_bad = float((Ztr[bad] == S['train'][2][bad]).mean()) if bad.any() else float('nan')
     row = (cond, seed, method, hp, wd, len(y), first['train'], first['val'], first['test'], t, *trace[-1][5:10],
            *trace[-1][10:], mem.inserted if mem else 0, mem.freed if mem else 0, recall, precision,
-           true_on_bad, exc_stored, fourier_top(P['E']))
+           true_on_bad, exc_stored, fourier_top(P['E']), note)
     return row, trace
 
 
@@ -404,7 +495,7 @@ def main():
     a = ap.parse_args()
     if a.gradcheck: return gradcheck()
     grid = {'wd': (1., 3.), 'sleep': (.6,), 'memo': CAPS, 'memo_flat': CAPS, 'memo_rel': CAPS, 'memo_sleep': CAPS,
-            'nuc': NUC, 'grokfast': tuple(GF), 'fsleep': FSLEEP, 'msleep': MSLEEP, 'lsleep': MSLEEP}
+            'nuc': NUC, 'grokfast': tuple(GF), 'fsleep': FSLEEP, 'msleep': MSLEEP, 'lsleep': MSLEEP, 'dsleep': MSLEEP}
     for item in a.only_hp:
         m, v = item.split('='); grid[m] = tuple(h for h in grid[m] if np.isclose(h, float(v)))
     cfg = vars(a)
@@ -414,7 +505,7 @@ def main():
         w = csv.writer(f, delimiter='\t', lineterminator='\n'); t = csv.writer(g, delimiter='\t', lineterminator='\n')
         w.writerow('cond seed method hp wd n_train t_train t_val t_test stopped loss train_acc val_acc test_acc '
                    'test_acc_abstractor mem_row mem_col mem_pair inserted freed noise_recall noise_precision '
-                   'abstractor_true_on_noisy exc_rows_stored fourier_top5'.split())
+                   'abstractor_true_on_noisy exc_rows_stored fourier_top5 note'.split())
         t.writerow('cond seed method hp step loss train_acc val_acc test_acc test_acc_abstractor mem_row mem_col mem_pair'.split())
         for row, trace in pool.imap(run, jobs):
             w.writerow(row); t.writerows(trace); f.flush(); g.flush(); print(*row[:9], flush=True)
