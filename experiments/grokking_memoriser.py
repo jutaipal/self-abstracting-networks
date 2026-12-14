@@ -56,6 +56,10 @@ and the comparison with published baselines (results/grokking_baselines_*.tsv):
       --methods nuc grokfast memo_sleep --tag grokking_baselines_clean30 --jobs 2
   OPENBLAS_NUM_THREADS=1 python experiments/grokking_memoriser.py --conds exception --frac .3 \
       --methods wd sleep memo_rel memo_sleep nuc grokfast --tag grokking_baselines_exc30 --jobs 2
+and the out-of-sample check on 15 new seeds with the settings chosen on seeds 0-4:
+  OPENBLAS_NUM_THREADS=1 python experiments/grokking_memoriser.py --conds clean --frac .3 \
+      --methods wd sleep nuc --only-hp wd=1 nuc=10 --seed0 5 --seeds 15 \
+      --tag grokking_baselines_clean30_seeds5to19 --jobs 2
 """
 import argparse, csv
 from multiprocessing import Pool
@@ -262,11 +266,16 @@ def main():
     ap.add_argument('--methods', nargs='+', default=['wd', 'sleep', 'memo', 'memo_flat'])
     ap.add_argument('--jobs', type=int, default=1); ap.add_argument('--tag', default='grokking_memoriser')
     ap.add_argument('--gradcheck', action='store_true')
+    ap.add_argument('--seed0', type=int, default=0, help='first seed (seeds seed0 .. seed0+seeds-1)')
+    ap.add_argument('--only-hp', nargs='+', default=[], metavar='METHOD=VALUE', help='restrict a grid, e.g. nuc=10')
     a = ap.parse_args()
     if a.gradcheck: return gradcheck()
     grid = {'wd': (1., 3.), 'sleep': (.6,), 'memo': CAPS, 'memo_flat': CAPS, 'memo_rel': CAPS, 'memo_sleep': CAPS,
             'nuc': NUC, 'grokfast': tuple(GF)}
-    cfg = vars(a); jobs = [(cfg, cd, s, m, hp) for cd in a.conds for s in range(a.seeds) for m in a.methods for hp in grid[m]]
+    for item in a.only_hp:
+        m, v = item.split('='); grid[m] = tuple(h for h in grid[m] if np.isclose(h, float(v)))
+    cfg = vars(a)
+    jobs = [(cfg, cd, s, m, hp) for cd in a.conds for s in range(a.seed0, a.seed0 + a.seeds) for m in a.methods for hp in grid[m]]
     root = Path(__file__).resolve().parents[1] / 'results'
     with (root / f'{a.tag}.tsv').open('w') as f, (root / f'{a.tag}_trace.tsv').open('w') as g, Pool(a.jobs) as pool:
         w = csv.writer(f, delimiter='\t', lineterminator='\n'); t = csv.writer(g, delimiter='\t', lineterminator='\n')
