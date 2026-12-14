@@ -2,6 +2,10 @@
 
 Goal: discover simpler reusable computational representations while preserving supported particular features, reducing sampling noise and improving real-world prediction. Search efficiency is secondary to representational complexity and generalisation.
 
+## Current status (2026-12-15)
+
+See [research progress and priorities](RESEARCH_PROGRESS.md) for a consolidated assessment, including grokking, contradiction subspaces, memory and new real-data CNN/MLP negative results. The historical snapshot and archive below are retained for provenance. This branch is exploratory; no general real-world predictive superiority is established.
+
 ## Contents
 - `archive/`: earlier experimental Python scripts, Lean prototypes, raw TSV outputs and traces, preserved with their original filenames. Includes positive, negative, and incomplete pilot experiments. The earlier wake–sleep ZIP is retained and its scripts also extracted.
 - `experiments/wake_sleep_shared_head.py`: latest multi-output low-rank-plus-sparse-residual wake–sleep experiment. Sleep uses cumulative sufficient statistics, not individual samples. Compares ridge, pruning, retrospective factorisation, random restarts and alternating optimisation. The feature map is fixed; this is not a full end-to-end self-abstracting network.
