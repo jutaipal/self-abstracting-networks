@@ -1,0 +1,641 @@
+seed	task	noise	method	held	all	changed	unchanged	nodes	edits	parts
+0	intact	0	retain	0.016743	0.016743	nan	0.016743	1	0	0-63:1
+0	intact	0	global_refit	0.005316	0.005316	nan	0.005316	1	1	global_refit
+0	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+0	intact	0	fracture	0.016743	0.016743	nan	0.016743	1	0	0-63:1
+0	intact	0.18	retain	0.016743	0.016743	nan	0.016743	1	0	0-63:1
+0	intact	0.18	global_refit	0.020701	0.020701	nan	0.020701	1	1	global_refit
+0	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+0	intact	0.18	fracture	0.016743	0.016743	nan	0.016743	1	0	0-63:1
+0	one_subgroup	0	retain	0.903893	0.808501	1.616743	0.016743	1	0	0-63:1
+0	one_subgroup	0	global_refit	0.833356	0.747303	1.480109	0.119891	1	1	global_refit
+0	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	one_subgroup	0	fracture	0.013882	0.0145	0	0.016743	3	1	0-15:1;16-31:0;32-63:1
+0	one_subgroup	0.18	retain	0.903893	0.808501	1.616743	0.016743	1	0	0-63:1
+0	one_subgroup	0.18	global_refit	0.825387	0.740812	1.462302	0.137698	1	1	global_refit
+0	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	one_subgroup	0.18	fracture	0.013882	0.0145	0	0.016743	3	1	0-15:1;16-31:0;32-63:1
+0	mixed_subgroups	0	retain	1.708936	1.800129	2.545711	0.016743	1	0	0-63:1
+0	mixed_subgroups	0	global_refit	1.249071	1.371196	1.741315	0.853333	1	1	global_refit
+0	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	mixed_subgroups	0	fracture	0.013236	0.0145	0.011839	0.016743	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+0	mixed_subgroups	0.18	retain	1.708936	1.800129	2.545711	0.016743	1	0	0-63:1
+0	mixed_subgroups	0.18	global_refit	1.200999	1.327554	1.483221	1.151022	1	1	global_refit
+0	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	mixed_subgroups	0.18	fracture	0.013236	0.0145	0.011839	0.016743	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+0	scattered	0	retain	0.016743	0.700233	1.616743	0.016743	1	0	0-63:1
+0	scattered	0	global_refit	0.164817	0.638963	1.435183	0.164817	1	1	global_refit
+0	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	scattered	0	fracture	0.565902	0.28323	0	0.314215	38	12	0-0:1;1-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:0;12-13:1;14-14:0;15-15:1;16-16:1;17-17:0;18-19:1;20-20:1;21-21:0;22-23:1;24-25:1;26-26:0;27-27:1;28-29:1;30-31:0;32-35:1;36-36:0;37-37:1;38-39:1;40-40:0;41-41:1;42-43:1;44-45:1;46-46:1;47-47:0;48-51:1;52-53:0;54-55:1;56-57:1;58-58:1;59-59:0;60-63:1
+0	scattered	0.18	retain	0.016743	0.700233	1.616743	0.016743	1	0	0-63:1
+0	scattered	0.18	global_refit	0.166135	0.638686	1.433865	0.166135	1	1	global_refit
+0	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+0	scattered	0.18	fracture	0.565902	0.602267	0.808371	0.543721	34	12	0-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:-1;12-13:1;14-14:-1;15-15:1;16-16:1;17-17:0;18-19:1;20-20:1;21-21:0;22-23:1;24-25:1;26-26:0;27-27:1;28-31:0;32-35:1;36-36:0;37-37:1;38-38:0;39-39:1;40-40:0;41-41:1;42-43:1;44-45:1;46-46:1;47-47:0;48-51:1;52-53:0;54-55:1;56-63:1
+1	intact	0	retain	0.019076	0.019076	nan	0.019076	1	0	0-63:1
+1	intact	0	global_refit	0.006702	0.006702	nan	0.006702	1	1	global_refit
+1	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+1	intact	0	fracture	0.019076	0.019076	nan	0.019076	1	0	0-63:1
+1	intact	0.18	retain	0.019076	0.019076	nan	0.019076	1	0	0-63:1
+1	intact	0.18	global_refit	0.03231	0.03231	nan	0.03231	1	1	global_refit
+1	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+1	intact	0.18	fracture	0.019076	0.019076	nan	0.019076	1	0	0-63:1
+1	one_subgroup	0	retain	0.701292	0.809707	1.619076	0.019076	1	0	0-63:1
+1	one_subgroup	0	global_refit	0.644379	0.739587	1.458822	0.141178	1	1	global_refit
+1	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	one_subgroup	0	fracture	0.017195	0.016521	0	0.019076	3	1	0-15:1;16-31:0;32-63:1
+1	one_subgroup	0.18	retain	0.701292	0.809707	1.619076	0.019076	1	0	0-63:1
+1	one_subgroup	0.18	global_refit	0.629844	0.716296	1.381878	0.218122	1	1	global_refit
+1	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	one_subgroup	0.18	fracture	0.017195	0.016521	0	0.019076	3	1	0-15:1;16-31:0;32-63:1
+1	mixed_subgroups	0	retain	2.20659	1.801707	2.547927	0.019076	1	0	0-63:1
+1	mixed_subgroups	0	global_refit	1.594262	1.383011	1.780624	0.809207	1	1	global_refit
+1	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	mixed_subgroups	0	fracture	0.015081	0.016521	0.013489	0.019076	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+1	mixed_subgroups	0.18	retain	2.20659	1.801707	2.547927	0.019076	1	0	0-63:1
+1	mixed_subgroups	0.18	global_refit	1.79678	1.496132	2.053881	0.508327	1	1	global_refit
+1	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	mixed_subgroups	0.18	fracture	0.015081	0.016521	0.013489	0.019076	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+1	scattered	0	retain	0.019076	0.701292	1.619076	0.019076	1	0	0-63:1
+1	scattered	0	global_refit	0.132786	0.646499	1.467214	0.132786	1	1	global_refit
+1	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	scattered	0	fracture	1.058397	0.529392	0	0.587308	29	11	0-1:1;2-3:0;4-7:1;8-11:1;12-13:0;14-15:1;16-17:0;18-18:1;19-19:0;20-21:1;22-23:0;24-31:1;32-32:1;33-33:0;34-35:1;36-36:0;37-37:1;38-39:1;40-43:1;44-44:0;45-45:1;46-47:1;48-49:0;50-51:1;52-55:1;56-59:0;60-60:0;61-61:1;62-63:1
+1	scattered	0.18	retain	0.019076	0.701292	1.619076	0.019076	1	0	0-63:1
+1	scattered	0.18	global_refit	0.182674	0.635425	1.417326	0.182674	1	1	global_refit
+1	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+1	scattered	0.18	fracture	0.979912	0.665679	0.467387	0.703546	31	11	0-1:1;2-3:0;4-7:1;8-11:1;12-13:0;14-15:1;16-17:1;18-18:1;19-19:0;20-21:1;22-23:0;24-31:1;32-32:1;33-33:0;34-35:1;36-36:0;37-37:1;38-39:1;40-43:1;44-44:0;45-45:1;46-47:1;48-49:0;50-51:1;52-52:-1;53-53:1;54-55:1;56-59:0;60-60:0;61-61:1;62-63:1
+2	intact	0	retain	0.000844	0.000844	nan	0.000844	1	0	0-63:1
+2	intact	0	global_refit	0.009074	0.009074	nan	0.009074	1	1	global_refit
+2	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+2	intact	0	fracture	0.000844	0.000844	nan	0.000844	1	0	0-63:1
+2	intact	0.18	retain	0.000844	0.000844	nan	0.000844	1	0	0-63:1
+2	intact	0.18	global_refit	0.061169	0.061169	nan	0.061169	1	1	global_refit
+2	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+2	intact	0.18	fracture	0.000844	0.000844	nan	0.000844	1	0	0-63:1
+2	one_subgroup	0	retain	0.980313	0.800422	1.600844	0.000844	1	0	0-63:1
+2	one_subgroup	0	global_refit	0.908489	0.745296	1.474712	0.125288	1	1	global_refit
+2	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	one_subgroup	0	fracture	0.000667	0.000731	0	0.000844	3	1	0-15:1;16-31:0;32-63:1
+2	one_subgroup	0.18	retain	0.980313	0.800422	1.600844	0.000844	1	0	0-63:1
+2	one_subgroup	0.18	global_refit	0.949393	0.775736	1.548951	0.051049	1	1	global_refit
+2	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	one_subgroup	0.18	fracture	0.000667	0.000731	0	0.000844	3	1	0-15:1;16-31:0;32-63:1
+2	mixed_subgroups	0	retain	1.600528	1.789421	2.530623	0.000844	1	0	0-63:1
+2	mixed_subgroups	0	global_refit	1.254134	1.363159	1.71181	0.886629	1	1	global_refit
+2	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	mixed_subgroups	0	fracture	0.000731	0.000731	0.000597	0.000844	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+2	mixed_subgroups	0.18	retain	1.600528	1.789421	2.530623	0.000844	1	0	0-63:1
+2	mixed_subgroups	0.18	global_refit	1.341705	1.495394	2.052408	0.509926	1	1	global_refit
+2	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	mixed_subgroups	0.18	fracture	0.000731	0.000731	0.000597	0.000844	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+2	scattered	0	retain	0.000844	0.693186	1.600844	0.000844	1	0	0-63:1
+2	scattered	0	global_refit	0.14851	0.642611	1.45149	0.14851	1	1	global_refit
+2	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	scattered	0	fracture	0.894427	0.447214	0	0.49614	23	9	0-0:0;1-1:1;2-2:1;3-3:0;4-7:1;8-9:0;10-11:1;12-13:1;14-14:0;15-15:1;16-19:0;20-21:1;22-23:0;24-25:0;26-27:1;28-31:1;32-47:1;48-51:1;52-53:0;54-55:1;56-59:1;60-61:0;62-63:1
+2	scattered	0.18	retain	0.000844	0.693186	1.600844	0.000844	1	0	0-63:1
+2	scattered	0.18	global_refit	0.056445	0.670313	1.543555	0.056445	1	1	global_refit
+2	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+2	scattered	0.18	fracture	0.8	0.447261	0.462124	0.443761	21	8	0-0:0;1-1:1;2-2:1;3-3:0;4-7:1;8-9:0;10-11:1;12-13:1;14-14:0;15-15:1;16-19:0;20-21:1;22-23:0;24-25:0;26-27:1;28-31:1;32-47:1;48-51:1;52-53:0;54-55:1;56-63:1
+3	intact	0	retain	0.005078	0.005078	nan	0.005078	1	0	0-63:1
+3	intact	0	global_refit	0.01636	0.01636	nan	0.01636	1	1	global_refit
+3	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+3	intact	0	fracture	0.005078	0.005078	nan	0.005078	1	0	0-63:1
+3	intact	0.18	retain	0.005078	0.005078	nan	0.005078	1	0	0-63:1
+3	intact	0.18	global_refit	0.00506	0.00506	nan	0.00506	1	1	global_refit
+3	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+3	intact	0.18	fracture	0.005078	0.005078	nan	0.005078	1	0	0-63:1
+3	one_subgroup	0	retain	0.976695	0.797473	1.594922	0.005078	1	0	0-63:1
+3	one_subgroup	0	global_refit	0.920274	0.753755	1.496894	0.103106	1	1	global_refit
+3	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	one_subgroup	0	fracture	0.004014	0.004397	0	0.005078	3	1	0-15:1;16-31:0;32-63:1
+3	one_subgroup	0.18	retain	0.976695	0.797473	1.594922	0.005078	1	0	0-63:1
+3	one_subgroup	0.18	global_refit	0.9091	0.745728	1.475882	0.124118	1	1	global_refit
+3	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	one_subgroup	0.18	fracture	0.004014	0.004397	0	0.005078	3	1	0-15:1;16-31:0;32-63:1
+3	mixed_subgroups	0	retain	1.546249	1.785452	2.525006	0.005078	1	0	0-63:1
+3	mixed_subgroups	0	global_refit	1.28346	1.328037	1.493095	1.139313	1	1	global_refit
+3	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	mixed_subgroups	0	fracture	0.004577	0.004397	0.00359	0.005078	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+3	mixed_subgroups	0.18	retain	1.546249	1.785452	2.525006	0.005078	1	0	0-63:1
+3	mixed_subgroups	0.18	global_refit	1.319425	1.329594	1.369516	1.288437	1	1	global_refit
+3	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	mixed_subgroups	0.18	fracture	0.004577	0.004397	0.00359	0.005078	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+3	scattered	0	retain	0.005078	0.690637	1.594922	0.005078	1	0	0-63:1
+3	scattered	0	global_refit	0.166705	0.638567	1.433295	0.166705	1	1	global_refit
+3	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	scattered	0	fracture	0.692835	0.346439	0	0.384339	31	10	0-3:1;4-4:0;5-5:1;6-7:1;8-9:1;10-11:0;12-15:1;16-16:1;17-17:0;18-19:1;20-23:1;24-27:1;28-29:1;30-30:0;31-31:1;32-35:1;36-37:1;38-38:1;39-39:0;40-43:0;44-47:1;48-48:1;49-49:0;50-51:1;52-55:1;56-57:1;58-59:0;60-60:1;61-61:0;62-62:0;63-63:1
+3	scattered	0.18	retain	0.005078	0.690637	1.594922	0.005078	1	0	0-63:1
+3	scattered	0.18	global_refit	0.157302	0.640596	1.442698	0.157302	1	1	global_refit
+3	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+3	scattered	0.18	fracture	0.692835	0.346439	0	0.384339	31	10	0-3:1;4-4:0;5-5:1;6-7:1;8-9:1;10-11:0;12-15:1;16-16:1;17-17:0;18-19:1;20-23:1;24-27:1;28-29:1;30-30:0;31-31:1;32-35:1;36-37:1;38-38:1;39-39:0;40-43:0;44-47:1;48-48:1;49-49:0;50-51:1;52-55:1;56-57:1;58-59:0;60-60:1;61-61:0;62-62:0;63-63:1
+4	intact	0	retain	0.000039	0.000039	nan	0.000039	1	0	0-63:1
+4	intact	0	global_refit	0.00168	0.00168	nan	0.00168	1	1	global_refit
+4	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+4	intact	0	fracture	0.000039	0.000039	nan	0.000039	1	0	0-63:1
+4	intact	0.18	retain	0.000039	0.000039	nan	0.000039	1	0	0-63:1
+4	intact	0.18	global_refit	0.005704	0.005704	nan	0.005704	1	1	global_refit
+4	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+4	intact	0.18	fracture	0.000039	0.000039	nan	0.000039	1	0	0-63:1
+4	one_subgroup	0	retain	0.692837	0.800019	1.600039	0.000039	1	0	0-63:1
+4	one_subgroup	0	global_refit	0.630121	0.716833	1.383983	0.216017	1	1	global_refit
+4	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	one_subgroup	0	fracture	0.000035	0.000034	0	0.000039	3	1	0-15:1;16-31:0;32-63:1
+4	one_subgroup	0.18	retain	0.692837	0.800019	1.600039	0.000039	1	0	0-63:1
+4	one_subgroup	0.18	global_refit	0.639889	0.733046	1.439493	0.160507	1	1	global_refit
+4	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	one_subgroup	0.18	fracture	0.000035	0.000034	0	0.000039	3	1	0-15:1;16-31:0;32-63:1
+4	mixed_subgroups	0	retain	1.649273	1.78888	2.529859	0.000039	1	0	0-63:1
+4	mixed_subgroups	0	global_refit	1.346685	1.541597	2.140322	0.41481	1	1	global_refit
+4	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	mixed_subgroups	0	fracture	0.000026	0.000034	0.000027	0.000039	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+4	mixed_subgroups	0.18	retain	1.649273	1.78888	2.529859	0.000039	1	0	0-63:1
+4	mixed_subgroups	0.18	global_refit	1.295261	1.502246	2.065977	0.495201	1	1	global_refit
+4	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	mixed_subgroups	0.18	fracture	0.000026	0.000034	0.000027	0.000039	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+4	scattered	0	retain	0.000039	0.692837	1.600039	0.000039	1	0	0-63:1
+4	scattered	0	global_refit	0.183152	0.635337	1.416848	0.183152	1	1	global_refit
+4	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	scattered	0	fracture	0.565685	0.282843	0	0.313786	37	12	0-1:0;2-3:1;4-7:1;8-9:1;10-10:0;11-11:1;12-15:1;16-17:1;18-18:1;19-19:0;20-21:0;22-23:1;24-25:1;26-26:0;27-27:1;28-31:1;32-32:0;33-33:1;34-35:1;36-39:1;40-40:0;41-41:1;42-42:0;43-43:1;44-44:0;45-45:1;46-47:1;48-49:1;50-50:0;51-51:1;52-52:0;53-53:1;54-55:1;56-59:1;60-61:1;62-62:0;63-63:1
+4	scattered	0.18	retain	0.000039	0.692837	1.600039	0.000039	1	0	0-63:1
+4	scattered	0.18	global_refit	0.195151	0.63324	1.404849	0.195151	1	1	global_refit
+4	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+4	scattered	0.18	fracture	0.565685	0.346413	0.461891	0.313786	37	12	0-1:0;2-3:1;4-7:1;8-9:1;10-10:0;11-11:1;12-15:1;16-17:1;18-18:1;19-19:0;20-21:0;22-23:1;24-25:1;26-26:0;27-27:1;28-31:1;32-32:0;33-33:1;34-35:1;36-39:1;40-40:0;41-41:1;42-42:-1;43-43:1;44-44:0;45-45:1;46-47:1;48-49:1;50-50:0;51-51:1;52-52:0;53-53:1;54-55:1;56-59:1;60-61:1;62-62:0;63-63:1
+5	intact	0	retain	0.02057	0.02057	nan	0.02057	1	0	0-63:1
+5	intact	0	global_refit	0.01462	0.01462	nan	0.01462	1	1	global_refit
+5	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+5	intact	0	fracture	0.02057	0.02057	nan	0.02057	1	0	0-63:1
+5	intact	0.18	retain	0.02057	0.02057	nan	0.02057	1	0	0-63:1
+5	intact	0.18	global_refit	0.048148	0.048148	nan	0.048148	1	1	global_refit
+5	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+5	intact	0.18	fracture	0.02057	0.02057	nan	0.02057	1	0	0-63:1
+5	one_subgroup	0	retain	0.789916	0.789916	1.57943	0.02057	1	0	0-63:1
+5	one_subgroup	0	global_refit	0.737907	0.737907	1.453982	0.146018	1	1	global_refit
+5	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	one_subgroup	0	fracture	0.017814	0.017814	0	0.02057	3	1	0-15:1;16-31:0;32-63:1
+5	one_subgroup	0.18	retain	0.789916	0.789916	1.57943	0.02057	1	0	0-63:1
+5	one_subgroup	0.18	global_refit	0.742803	0.742803	1.467874	0.132126	1	1	global_refit
+5	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	one_subgroup	0.18	fracture	0.017814	0.017814	0	0.02057	3	1	0-15:1;16-31:0;32-63:1
+5	mixed_subgroups	0	retain	1.730656	1.775121	2.510316	0.02057	1	0	0-63:1
+5	mixed_subgroups	0	global_refit	1.356407	1.32665	1.442893	1.199192	1	1	global_refit
+5	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	mixed_subgroups	0	fracture	0.018541	0.017814	0.014545	0.02057	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+5	mixed_subgroups	0.18	retain	1.730656	1.775121	2.510316	0.02057	1	0	0-63:1
+5	mixed_subgroups	0.18	global_refit	1.444682	1.458943	1.976221	0.592945	1	1	global_refit
+5	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	mixed_subgroups	0.18	fracture	0.018541	0.017814	0.014545	0.02057	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+5	scattered	0	retain	0.02057	0.684165	1.57943	0.02057	1	0	0-63:1
+5	scattered	0	global_refit	0.140334	0.644588	1.459666	0.140334	1	1	global_refit
+5	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	scattered	0	fracture	0.400496	0.200841	0	0.222813	33	11	0-0:0;1-1:1;2-2:1;3-3:0;4-7:1;8-9:1;10-11:0;12-13:1;14-14:1;15-15:0;16-23:1;24-25:1;26-26:1;27-27:0;28-29:0;30-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-43:1;44-45:1;46-46:0;47-47:1;48-48:0;49-49:1;50-50:1;51-51:0;52-55:1;56-59:1;60-60:0;61-61:1;62-63:1
+5	scattered	0.18	retain	0.02057	0.684165	1.57943	0.02057	1	0	0-63:1
+5	scattered	0.18	global_refit	0.108672	0.653151	1.491328	0.108672	1	1	global_refit
+5	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+5	scattered	0.18	fracture	0.400496	0.396575	0.789715	0.222813	28	8	0-1:1;2-2:1;3-3:0;4-7:1;8-9:1;10-11:0;12-13:1;14-14:1;15-15:0;16-23:1;24-25:1;26-26:1;27-27:0;28-29:0;30-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-43:1;44-45:1;46-46:0;47-47:1;48-48:0;49-49:1;50-51:1;52-55:1;56-63:1
+6	intact	0	retain	0.007317	0.007317	nan	0.007317	1	0	0-63:1
+6	intact	0	global_refit	0.017274	0.017274	nan	0.017274	1	1	global_refit
+6	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+6	intact	0	fracture	0.007317	0.007317	nan	0.007317	1	0	0-63:1
+6	intact	0.18	retain	0.007317	0.007317	nan	0.007317	1	0	0-63:1
+6	intact	0.18	global_refit	0.005657	0.005657	nan	0.005657	1	1	global_refit
+6	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+6	intact	0.18	fracture	0.007317	0.007317	nan	0.007317	1	0	0-63:1
+6	one_subgroup	0	retain	0.69602	0.803683	1.607317	0.007317	1	0	0-63:1
+6	one_subgroup	0	global_refit	0.640405	0.733817	1.441842	0.158158	1	1	global_refit
+6	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	one_subgroup	0	fracture	0.006595	0.006336	0	0.007317	3	1	0-15:1;16-31:0;32-63:1
+6	one_subgroup	0.18	retain	0.69602	0.803683	1.607317	0.007317	1	0	0-63:1
+6	one_subgroup	0.18	global_refit	0.629444	0.715505	1.378737	0.221263	1	1	global_refit
+6	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	one_subgroup	0.18	fracture	0.006595	0.006336	0	0.007317	3	1	0-15:1;16-31:0;32-63:1
+6	mixed_subgroups	0	retain	1.446798	1.793771	2.536764	0.007317	1	0	0-63:1
+6	mixed_subgroups	0	global_refit	1.137907	1.334272	1.562716	1.057584	1	1	global_refit
+6	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	mixed_subgroups	0	fracture	0.006067	0.006336	0.005174	0.007317	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+6	mixed_subgroups	0.18	retain	1.446798	1.793771	2.536764	0.007317	1	0	0-63:1
+6	mixed_subgroups	0.18	global_refit	1.136389	1.399682	1.83031	0.753782	1	1	global_refit
+6	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	mixed_subgroups	0.18	fracture	0.006067	0.006336	0.005174	0.007317	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+6	scattered	0	retain	0.007317	0.69602	1.607317	0.007317	1	0	0-63:1
+6	scattered	0	global_refit	0.130597	0.647068	1.469403	0.130597	1	1	global_refit
+6	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	scattered	0	fracture	0.800025	0.40005	0	0.443816	29	12	0-7:1;8-11:1;12-12:1;13-13:0;14-15:0;16-23:1;24-24:0;25-25:1;26-27:1;28-28:0;29-29:1;30-30:0;31-31:1;32-33:0;34-34:1;35-35:0;36-39:1;40-41:0;42-43:1;44-45:0;46-47:1;48-55:1;56-57:1;58-58:0;59-59:1;60-60:1;61-61:0;62-62:1;63-63:0
+6	scattered	0.18	retain	0.007317	0.69602	1.607317	0.007317	1	0	0-63:1
+6	scattered	0.18	global_refit	0.131202	0.64691	1.468798	0.131202	1	1	global_refit
+6	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+6	scattered	0.18	fracture	0.800025	0.567016	0.927985	0.443816	26	9	0-7:1;8-11:1;12-13:1;14-15:0;16-23:1;24-24:0;25-25:1;26-27:1;28-28:0;29-29:1;30-31:1;32-33:0;34-34:1;35-35:0;36-39:1;40-41:0;42-43:1;44-45:0;46-47:1;48-55:1;56-57:1;58-58:0;59-59:1;60-61:1;62-62:1;63-63:-1
+7	intact	0	retain	0.016646	0.016646	nan	0.016646	1	0	0-63:1
+7	intact	0	global_refit	0.022949	0.022949	nan	0.022949	1	1	global_refit
+7	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+7	intact	0	fracture	0.016646	0.016646	nan	0.016646	1	0	0-63:1
+7	intact	0.18	retain	0.016646	0.016646	nan	0.016646	1	0	0-63:1
+7	intact	0.18	global_refit	0.045145	0.045145	nan	0.045145	1	1	global_refit
+7	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+7	intact	0.18	fracture	0.016646	0.016646	nan	0.016646	1	0	0-63:1
+7	one_subgroup	0	retain	0.700189	0.808451	1.616646	0.016646	1	0	0-63:1
+7	one_subgroup	0	global_refit	0.632814	0.721736	1.402245	0.197755	1	1	global_refit
+7	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	one_subgroup	0	fracture	0.015004	0.014416	0	0.016646	3	1	0-15:1;16-31:0;32-63:1
+7	one_subgroup	0.18	retain	0.700189	0.808451	1.616646	0.016646	1	0	0-63:1
+7	one_subgroup	0.18	global_refit	0.626374	0.708539	1.348418	0.251582	1	1	global_refit
+7	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	one_subgroup	0.18	fracture	0.015004	0.014416	0	0.016646	3	1	0-15:1;16-31:0;32-63:1
+7	mixed_subgroups	0	retain	1.708867	1.800063	2.545619	0.016646	1	0	0-63:1
+7	mixed_subgroups	0	global_refit	1.201331	1.327854	1.489586	1.14347	1	1	global_refit
+7	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	mixed_subgroups	0	fracture	0.01316	0.014416	0.01177	0.016646	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+7	mixed_subgroups	0.18	retain	1.708867	1.800063	2.545619	0.016646	1	0	0-63:1
+7	mixed_subgroups	0.18	global_refit	1.205773	1.331875	1.541668	1.082145	1	1	global_refit
+7	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	mixed_subgroups	0.18	fracture	0.01316	0.014416	0.01177	0.016646	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+7	scattered	0	retain	0.016646	0.700189	1.616646	0.016646	1	0	0-63:1
+7	scattered	0	global_refit	0.174285	0.637028	1.425715	0.174285	1	1	global_refit
+7	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	scattered	0	fracture	0.5659	0.283225	0	0.31421	35	11	0-3:1;4-5:0;6-7:1;8-8:0;9-9:1;10-11:1;12-12:1;13-13:0;14-15:1;16-19:1;20-21:1;22-22:0;23-23:1;24-25:1;26-26:1;27-27:0;28-28:0;29-29:1;30-31:1;32-33:1;34-35:0;36-39:1;40-43:1;44-44:1;45-45:0;46-47:1;48-48:0;49-49:1;50-51:1;52-55:1;56-57:1;58-59:0;60-61:1;62-62:1;63-63:0
+7	scattered	0.18	retain	0.016646	0.700189	1.616646	0.016646	1	0	0-63:1
+7	scattered	0.18	global_refit	0.18962	0.63418	1.41038	0.18962	1	1	global_refit
+7	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+7	scattered	0.18	fracture	0.80013	0.490958	0.466685	0.496391	33	11	0-3:1;4-5:0;6-7:1;8-8:0;9-9:1;10-11:1;12-12:1;13-13:0;14-15:1;16-19:1;20-21:1;22-22:0;23-23:1;24-25:1;26-26:1;27-27:-1;28-28:0;29-29:1;30-31:1;32-33:1;34-35:0;36-39:1;40-43:1;44-44:1;45-45:0;46-47:1;48-51:0;52-55:1;56-57:1;58-59:0;60-61:1;62-62:1;63-63:0
+8	intact	0	retain	0.019622	0.019622	nan	0.019622	1	0	0-63:1
+8	intact	0	global_refit	0.008389	0.008389	nan	0.008389	1	1	global_refit
+8	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+8	intact	0	fracture	0.019622	0.019622	nan	0.019622	1	0	0-63:1
+8	intact	0.18	retain	0.019622	0.019622	nan	0.019622	1	0	0-63:1
+8	intact	0.18	global_refit	0.010226	0.010226	nan	0.010226	1	1	global_refit
+8	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+8	intact	0.18	fracture	0.019622	0.019622	nan	0.019622	1	0	0-63:1
+8	one_subgroup	0	retain	0.883608	0.790372	1.580378	0.019622	1	0	0-63:1
+8	one_subgroup	0	global_refit	0.831844	0.746062	1.476782	0.123218	1	1	global_refit
+8	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	one_subgroup	0	fracture	0.01627	0.016993	0	0.019622	3	1	0-15:1;16-31:0;32-63:1
+8	one_subgroup	0.18	retain	0.883608	0.790372	1.580378	0.019622	1	0	0-63:1
+8	one_subgroup	0.18	global_refit	0.837645	0.750842	1.489421	0.110579	1	1	global_refit
+8	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	one_subgroup	0.18	fracture	0.01627	0.016993	0	0.019622	3	1	0-15:1;16-31:0;32-63:1
+8	mixed_subgroups	0	retain	1.863677	1.775751	2.511215	0.019622	1	0	0-63:1
+8	mixed_subgroups	0	global_refit	1.458267	1.344077	1.626133	0.984264	1	1	global_refit
+8	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	mixed_subgroups	0	fracture	0.018355	0.016993	0.013875	0.019622	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+8	mixed_subgroups	0.18	retain	1.863677	1.775751	2.511215	0.019622	1	0	0-63:1
+8	mixed_subgroups	0.18	global_refit	1.455052	1.340588	1.606211	1.007192	1	1	global_refit
+8	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	mixed_subgroups	0.18	fracture	0.018355	0.016993	0.013875	0.019622	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+8	scattered	0	retain	0.019622	0.684552	1.580378	0.019622	1	0	0-63:1
+8	scattered	0	global_refit	0.201537	0.632214	1.398463	0.201537	1	1	global_refit
+8	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	scattered	0	fracture	0.693046	0.346835	0	0.384779	33	12	0-7:1;8-8:1;9-9:0;10-10:0;11-11:1;12-13:1;14-14:0;15-15:1;16-17:1;18-19:0;20-20:0;21-21:1;22-23:1;24-25:1;26-27:0;28-29:1;30-30:0;31-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-43:1;44-45:0;46-47:1;48-55:1;56-56:1;57-57:0;58-58:1;59-59:0;60-60:1;61-61:0;62-63:1
+8	scattered	0.18	retain	0.019622	0.684552	1.580378	0.019622	1	0	0-63:1
+8	scattered	0.18	global_refit	0.166616	0.638585	1.433384	0.166616	1	1	global_refit
+8	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+8	scattered	0.18	fracture	0.693046	0.400361	0	0.44416	32	12	0-7:1;8-8:1;9-9:0;10-11:0;12-13:1;14-14:0;15-15:1;16-17:1;18-19:0;20-20:0;21-21:1;22-23:1;24-25:1;26-27:0;28-29:1;30-30:0;31-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-43:1;44-45:0;46-47:1;48-55:1;56-56:1;57-57:0;58-58:1;59-59:0;60-60:1;61-61:0;62-63:1
+9	intact	0	retain	0.000213	0.000213	nan	0.000213	1	0	0-63:1
+9	intact	0	global_refit	0.017485	0.017485	nan	0.017485	1	1	global_refit
+9	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+9	intact	0	fracture	0.000213	0.000213	nan	0.000213	1	0	0-63:1
+9	intact	0.18	retain	0.000213	0.000213	nan	0.000213	1	0	0-63:1
+9	intact	0.18	global_refit	0.007036	0.007036	nan	0.007036	1	1	global_refit
+9	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+9	intact	0.18	fracture	0.000213	0.000213	nan	0.000213	1	0	0-63:1
+9	one_subgroup	0	retain	0.894546	0.800106	1.600213	0.000213	1	0	0-63:1
+9	one_subgroup	0	global_refit	0.81078	0.729268	1.427665	0.172335	1	1	global_refit
+9	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	one_subgroup	0	fracture	0.000176	0.000184	0	0.000213	3	1	0-15:1;16-31:0;32-63:1
+9	one_subgroup	0.18	retain	0.894546	0.800106	1.600213	0.000213	1	0	0-63:1
+9	one_subgroup	0.18	global_refit	0.832089	0.746263	1.477323	0.122677	1	1	global_refit
+9	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	one_subgroup	0.18	fracture	0.000176	0.000184	0	0.000213	3	1	0-15:1;16-31:0;32-63:1
+9	mixed_subgroups	0	retain	2.116762	1.788997	2.530024	0.000213	1	0	0-63:1
+9	mixed_subgroups	0	global_refit	1.714806	1.460266	1.979121	0.589773	1	1	global_refit
+9	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	mixed_subgroups	0	fracture	0.000184	0.000184	0.00015	0.000213	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+9	mixed_subgroups	0.18	retain	2.116762	1.788997	2.530024	0.000213	1	0	0-63:1
+9	mixed_subgroups	0.18	global_refit	1.556065	1.361946	1.707108	0.891948	1	1	global_refit
+9	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	mixed_subgroups	0.18	fracture	0.000184	0.000184	0.00015	0.000213	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+9	scattered	0	retain	0.000213	0.692912	1.600213	0.000213	1	0	0-63:1
+9	scattered	0	global_refit	0.178011	0.636303	1.421989	0.178011	1	1	global_refit
+9	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	scattered	0	fracture	0.8	0.4	0	0.44376	25	10	0-1:1;2-2:0;3-3:1;4-5:0;6-7:1;8-9:1;10-11:0;12-15:1;16-23:1;24-24:0;25-25:1;26-27:0;28-29:0;30-31:1;32-33:1;34-34:0;35-35:1;36-37:0;38-38:0;39-39:1;40-47:1;48-49:1;50-51:0;52-55:1;56-63:1
+9	scattered	0.18	retain	0.000213	0.692912	1.600213	0.000213	1	0	0-63:1
+9	scattered	0.18	global_refit	0.134583	0.646036	1.465417	0.134583	1	1	global_refit
+9	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+9	scattered	0.18	fracture	0.8	0.4	0	0.44376	25	10	0-1:1;2-2:0;3-3:1;4-5:0;6-7:1;8-9:1;10-11:0;12-15:1;16-23:1;24-24:0;25-25:1;26-27:0;28-29:0;30-31:1;32-33:1;34-34:0;35-35:1;36-37:0;38-38:0;39-39:1;40-47:1;48-49:1;50-51:0;52-55:1;56-63:1
+10	intact	0	retain	0.014635	0.014635	nan	0.014635	1	0	0-63:1
+10	intact	0	global_refit	0.013524	0.013524	nan	0.013524	1	1	global_refit
+10	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+10	intact	0	fracture	0.014635	0.014635	nan	0.014635	1	0	0-63:1
+10	intact	0.18	retain	0.014635	0.014635	nan	0.014635	1	0	0-63:1
+10	intact	0.18	global_refit	0.012372	0.012372	nan	0.012372	1	1	global_refit
+10	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+10	intact	0.18	fracture	0.014635	0.014635	nan	0.014635	1	0	0-63:1
+10	one_subgroup	0	retain	0.90269	0.807417	1.614635	0.014635	1	0	0-63:1
+10	one_subgroup	0	global_refit	0.828651	0.743456	1.469679	0.130321	1	1	global_refit
+10	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	one_subgroup	0	fracture	0.012135	0.012674	0	0.014635	3	1	0-15:1;16-31:0;32-63:1
+10	one_subgroup	0.18	retain	0.90269	0.807417	1.614635	0.014635	1	0	0-63:1
+10	one_subgroup	0.18	global_refit	0.802225	0.722764	1.405885	0.194115	1	1	global_refit
+10	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	one_subgroup	0.18	fracture	0.012135	0.012674	0	0.014635	3	1	0-15:1;16-31:0;32-63:1
+10	mixed_subgroups	0	retain	1.657274	1.798705	2.54371	0.014635	1	0	0-63:1
+10	mixed_subgroups	0	global_refit	1.412849	1.326666	1.447632	1.193501	1	1	global_refit
+10	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	mixed_subgroups	0	fracture	0.01417	0.012674	0.010348	0.014635	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+10	mixed_subgroups	0.18	retain	1.657274	1.798705	2.54371	0.014635	1	0	0-63:1
+10	mixed_subgroups	0.18	global_refit	1.390761	1.334484	1.564411	1.055611	1	1	global_refit
+10	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	mixed_subgroups	0.18	fracture	0.01417	0.012674	0.010348	0.014635	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+10	scattered	0	retain	0.014635	0.699282	1.614635	0.014635	1	0	0-63:1
+10	scattered	0	global_refit	0.141355	0.644336	1.458645	0.141355	1	1	global_refit
+10	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	scattered	0	fracture	0.565851	0.283138	0	0.314114	25	9	0-0:1;1-1:0;2-2:1;3-3:0;4-7:1;8-15:1;16-19:1;20-20:1;21-21:0;22-23:1;24-27:1;28-29:1;30-31:0;32-39:1;40-41:0;42-42:0;43-43:1;44-47:0;48-55:1;56-57:1;58-58:0;59-59:1;60-61:1;62-62:0;63-63:1
+10	scattered	0.18	retain	0.014635	0.699282	1.614635	0.014635	1	0	0-63:1
+10	scattered	0.18	global_refit	0.214324	0.630349	1.385676	0.214324	1	1	global_refit
+10	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+10	scattered	0.18	fracture	0.565851	0.447389	0	0.496334	30	11	0-0:1;1-1:0;2-2:1;3-3:0;4-7:1;8-9:1;10-10:0;11-11:1;12-15:1;16-19:1;20-21:0;22-23:1;24-27:1;28-29:1;30-31:0;32-39:1;40-41:0;42-42:0;43-43:1;44-47:0;48-51:1;52-52:0;53-53:1;54-55:1;56-57:1;58-58:0;59-59:1;60-61:1;62-62:0;63-63:1
+11	intact	0	retain	0.001414	0.001414	nan	0.001414	1	0	0-63:1
+11	intact	0	global_refit	0.012908	0.012908	nan	0.012908	1	1	global_refit
+11	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+11	intact	0	fracture	0.001414	0.001414	nan	0.001414	1	0	0-63:1
+11	intact	0.18	retain	0.001414	0.001414	nan	0.001414	1	0	0-63:1
+11	intact	0.18	global_refit	0.018246	0.018246	nan	0.018246	1	1	global_refit
+11	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+11	intact	0.18	fracture	0.001414	0.001414	nan	0.001414	1	0	0-63:1
+11	one_subgroup	0	retain	0.399649	0.799294	1.598586	0.001414	1	0	0-63:1
+11	one_subgroup	0	global_refit	0.392354	0.732305	1.437215	0.162785	1	1	global_refit
+11	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	one_subgroup	0	fracture	0.001369	0.001224	0	0.001414	3	1	0-15:1;16-31:0;32-63:1
+11	one_subgroup	0.18	retain	0.399649	0.799294	1.598586	0.001414	1	0	0-63:1
+11	one_subgroup	0.18	global_refit	0.39216	0.732704	1.438442	0.161558	1	1	global_refit
+11	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	one_subgroup	0.18	fracture	0.001369	0.001224	0	0.001414	3	1	0-15:1;16-31:0;32-63:1
+11	mixed_subgroups	0	retain	1.99894	1.787906	2.528481	0.001414	1	0	0-63:1
+11	mixed_subgroups	0	global_refit	1.537059	1.411721	1.863151	0.717344	1	1	global_refit
+11	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	mixed_subgroups	0	fracture	0.001172	0.001224	0.001	0.001414	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+11	mixed_subgroups	0.18	retain	1.99894	1.787906	2.528481	0.001414	1	0	0-63:1
+11	mixed_subgroups	0.18	global_refit	1.534135	1.409763	1.857951	0.723103	1	1	global_refit
+11	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	mixed_subgroups	0.18	fracture	0.001172	0.001224	0.001	0.001414	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+11	scattered	0	retain	0.001414	0.692209	1.598586	0.001414	1	0	0-63:1
+11	scattered	0	global_refit	0.137632	0.645262	1.462368	0.137632	1	1	global_refit
+11	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	scattered	0	fracture	0.800001	0.447136	0.461472	0.443762	24	9	0-0:1;1-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:0;12-13:0;14-15:1;16-31:1;32-32:1;33-33:0;34-35:0;36-37:1;38-38:0;39-39:1;40-47:1;48-51:1;52-53:1;54-54:1;55-55:0;56-59:0;60-61:1;62-63:0
+11	scattered	0.18	retain	0.001414	0.692209	1.598586	0.001414	1	0	0-63:1
+11	scattered	0.18	global_refit	0.171943	0.637494	1.428057	0.171943	1	1	global_refit
+11	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+11	scattered	0.18	fracture	1.058034	0.565499	0.461472	0.586893	28	10	0-0:1;1-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:0;12-13:0;14-15:1;16-23:1;24-25:1;26-26:1;27-27:0;28-31:1;32-32:1;33-33:0;34-35:-1;36-37:1;38-38:0;39-39:1;40-47:1;48-51:1;52-53:1;54-54:1;55-55:0;56-59:0;60-61:1;62-63:0
+12	intact	0	retain	0.007305	0.007305	nan	0.007305	1	0	0-63:1
+12	intact	0	global_refit	0.000235	0.000235	nan	0.000235	1	1	global_refit
+12	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+12	intact	0	fracture	0.007305	0.007305	nan	0.007305	1	0	0-63:1
+12	intact	0.18	retain	0.007305	0.007305	nan	0.007305	1	0	0-63:1
+12	intact	0.18	global_refit	0.011168	0.011168	nan	0.011168	1	1	global_refit
+12	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+12	intact	0.18	fracture	0.007305	0.007305	nan	0.007305	1	0	0-63:1
+12	one_subgroup	0	retain	0.401889	0.803678	1.607305	0.007305	1	0	0-63:1
+12	one_subgroup	0	global_refit	0.412561	0.710575	1.357851	0.242149	1	1	global_refit
+12	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	one_subgroup	0	fracture	0.007073	0.006327	0	0.007305	3	1	0-15:1;16-31:0;32-63:1
+12	one_subgroup	0.18	retain	0.401889	0.803678	1.607305	0.007305	1	0	0-63:1
+12	one_subgroup	0.18	global_refit	0.402866	0.71816	1.389088	0.210912	1	1	global_refit
+12	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	one_subgroup	0.18	fracture	0.007073	0.006327	0	0.007305	3	1	0-15:1;16-31:0;32-63:1
+12	mixed_subgroups	0	retain	2.005485	1.793763	2.536754	0.007305	1	0	0-63:1
+12	mixed_subgroups	0	global_refit	1.664303	1.504647	2.070684	0.490097	1	1	global_refit
+12	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	mixed_subgroups	0	fracture	0.006057	0.006327	0.005166	0.007305	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+12	mixed_subgroups	0.18	retain	2.005485	1.793763	2.536754	0.007305	1	0	0-63:1
+12	mixed_subgroups	0.18	global_refit	1.420262	1.344257	1.627111	0.98314	1	1	global_refit
+12	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	mixed_subgroups	0.18	fracture	0.006057	0.006327	0.005166	0.007305	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+12	scattered	0	retain	0.007305	0.696015	1.607305	0.007305	1	0	0-63:1
+12	scattered	0	global_refit	0.164227	0.639089	1.435773	0.164227	1	1	global_refit
+12	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	scattered	0	fracture	0.565727	0.282916	0	0.313868	28	11	0-7:1;8-8:0;9-9:1;10-11:1;12-13:1;14-14:1;15-15:0;16-16:0;17-17:1;18-19:1;20-21:0;22-22:1;23-23:0;24-24:1;25-25:0;26-26:1;27-27:0;28-31:1;32-47:1;48-48:1;49-49:0;50-51:1;52-53:0;54-54:0;55-55:1;56-59:1;60-61:1;62-63:0
+12	scattered	0.18	retain	0.007305	0.696015	1.607305	0.007305	1	0	0-63:1
+12	scattered	0.18	global_refit	0.181299	0.635681	1.418701	0.181299	1	1	global_refit
+12	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+12	scattered	0.18	fracture	0.565727	0.400966	0.65618	0.313868	24	9	0-7:1;8-8:0;9-9:1;10-11:1;12-13:1;14-14:1;15-15:0;16-16:0;17-17:1;18-19:1;20-21:0;22-22:1;23-23:0;24-31:1;32-47:1;48-48:1;49-49:0;50-51:1;52-53:0;54-54:0;55-55:1;56-59:1;60-61:1;62-63:0
+13	intact	0	retain	0.004268	0.004268	nan	0.004268	1	0	0-63:1
+13	intact	0	global_refit	0.020557	0.020557	nan	0.020557	1	1	global_refit
+13	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+13	intact	0	fracture	0.004268	0.004268	nan	0.004268	1	0	0-63:1
+13	intact	0.18	retain	0.004268	0.004268	nan	0.004268	1	0	0-63:1
+13	intact	0.18	global_refit	0.005985	0.005985	nan	0.005985	1	1	global_refit
+13	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+13	intact	0.18	fracture	0.004268	0.004268	nan	0.004268	1	0	0-63:1
+13	one_subgroup	0	retain	0.567208	0.802142	1.604268	0.004268	1	0	0-63:1
+13	one_subgroup	0	global_refit	0.529171	0.719838	1.395363	0.204637	1	1	global_refit
+13	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	one_subgroup	0	fracture	0.003992	0.003696	0	0.004268	3	1	0-15:1;16-31:0;32-63:1
+13	one_subgroup	0.18	retain	0.567208	0.802142	1.604268	0.004268	1	0	0-63:1
+13	one_subgroup	0.18	global_refit	0.530521	0.732596	1.438112	0.161888	1	1	global_refit
+13	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	one_subgroup	0.18	fracture	0.003992	0.003696	0	0.004268	3	1	0-15:1;16-31:0;32-63:1
+13	mixed_subgroups	0	retain	1.499518	1.79172	2.533871	0.004268	1	0	0-63:1
+13	mixed_subgroups	0	global_refit	1.126707	1.377728	1.763555	0.828336	1	1	global_refit
+13	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	mixed_subgroups	0	fracture	0.003374	0.003696	0.003018	0.004268	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+13	mixed_subgroups	0.18	retain	1.499518	1.79172	2.533871	0.004268	1	0	0-63:1
+13	mixed_subgroups	0.18	global_refit	1.131891	1.386487	1.791469	0.797077	1	1	global_refit
+13	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	mixed_subgroups	0.18	fracture	0.003374	0.003696	0.003018	0.004268	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+13	scattered	0	retain	0.004268	0.694679	1.604268	0.004268	1	0	0-63:1
+13	scattered	0	global_refit	0.179747	0.635972	1.420253	0.179747	1	1	global_refit
+13	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	scattered	0	fracture	0.5657	0.282868	0	0.313814	32	11	0-7:1;8-11:1;12-12:1;13-13:0;14-14:1;15-15:0;16-16:1;17-17:0;18-18:0;19-19:1;20-23:1;24-25:0;26-27:1;28-28:0;29-29:1;30-31:1;32-32:1;33-33:0;34-35:1;36-39:1;40-41:0;42-43:1;44-47:1;48-51:1;52-53:0;54-55:1;56-57:1;58-58:0;59-59:1;60-60:1;61-61:0;62-63:1
+13	scattered	0.18	retain	0.004268	0.694679	1.604268	0.004268	1	0	0-63:1
+13	scattered	0.18	global_refit	0.149306	0.642424	1.450694	0.149306	1	1	global_refit
+13	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+13	scattered	0.18	fracture	0.5657	0.490348	0	0.543992	32	12	0-7:1;8-11:1;12-12:1;13-13:0;14-14:1;15-15:0;16-16:-1;17-17:0;18-18:0;19-19:1;20-23:1;24-25:0;26-27:1;28-28:0;29-29:1;30-31:1;32-32:1;33-33:0;34-35:1;36-39:1;40-41:0;42-43:1;44-47:1;48-51:1;52-53:0;54-55:1;56-57:1;58-58:0;59-59:1;60-60:1;61-61:0;62-63:1
+14	intact	0	retain	0.00833	0.00833	nan	0.00833	1	0	0-63:1
+14	intact	0	global_refit	0.001242	0.001242	nan	0.001242	1	1	global_refit
+14	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+14	intact	0	fracture	0.00833	0.00833	nan	0.00833	1	0	0-63:1
+14	intact	0.18	retain	0.00833	0.00833	nan	0.00833	1	0	0-63:1
+14	intact	0.18	global_refit	0.025332	0.025332	nan	0.025332	1	1	global_refit
+14	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+14	intact	0.18	fracture	0.00833	0.00833	nan	0.00833	1	0	0-63:1
+14	one_subgroup	0	retain	0.889797	0.795868	1.59167	0.00833	1	0	0-63:1
+14	one_subgroup	0	global_refit	0.824919	0.740435	1.461235	0.138765	1	1	global_refit
+14	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	one_subgroup	0	fracture	0.006907	0.007214	0	0.00833	3	1	0-15:1;16-31:0;32-63:1
+14	one_subgroup	0.18	retain	0.889797	0.795868	1.59167	0.00833	1	0	0-63:1
+14	one_subgroup	0.18	global_refit	0.814863	0.732444	1.437642	0.162358	1	1	global_refit
+14	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	one_subgroup	0.18	fracture	0.006907	0.007214	0	0.00833	3	1	0-15:1;16-31:0;32-63:1
+14	mixed_subgroups	0	retain	2.072457	1.783277	2.521921	0.00833	1	0	0-63:1
+14	mixed_subgroups	0	global_refit	1.498527	1.331979	1.542669	1.080974	1	1	global_refit
+14	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	mixed_subgroups	0	fracture	0.007509	0.007214	0.00589	0.00833	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+14	mixed_subgroups	0.18	retain	2.072457	1.783277	2.521921	0.00833	1	0	0-63:1
+14	mixed_subgroups	0.18	global_refit	1.454437	1.329497	1.370714	1.286961	1	1	global_refit
+14	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	mixed_subgroups	0.18	fracture	0.007509	0.007214	0.00589	0.00833	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+14	scattered	0	retain	0.00833	0.689254	1.59167	0.00833	1	0	0-63:1
+14	scattered	0	global_refit	0.189908	0.63413	1.410092	0.189908	1	1	global_refit
+14	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	scattered	0	fracture	0.692861	0.346487	0	0.384393	30	11	0-1:0;2-3:1;4-5:1;6-6:0;7-7:1;8-8:1;9-9:0;10-10:0;11-11:1;12-15:1;16-17:0;18-18:1;19-19:0;20-21:0;22-23:1;24-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-41:0;42-43:1;44-47:1;48-55:1;56-57:1;58-58:1;59-59:0;60-60:1;61-61:0;62-63:1
+14	scattered	0.18	retain	0.00833	0.689254	1.59167	0.00833	1	0	0-63:1
+14	scattered	0.18	global_refit	0.22985	0.628427	1.37015	0.22985	1	1	global_refit
+14	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+14	scattered	0.18	fracture	0.800033	0.631508	0.459476	0.664917	32	12	0-1:0;2-3:1;4-5:1;6-6:0;7-7:1;8-8:1;9-9:0;10-10:0;11-11:1;12-15:1;16-17:0;18-18:1;19-19:0;20-21:0;22-23:1;24-27:1;28-29:1;30-31:0;32-35:1;36-36:-1;37-37:1;38-39:1;40-41:0;42-43:1;44-47:1;48-55:1;56-57:1;58-58:1;59-59:0;60-60:1;61-61:0;62-63:1
+15	intact	0	retain	0.011626	0.011626	nan	0.011626	1	0	0-63:1
+15	intact	0	global_refit	0.006867	0.006867	nan	0.006867	1	1	global_refit
+15	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+15	intact	0	fracture	0.011626	0.011626	nan	0.011626	1	0	0-63:1
+15	intact	0.18	retain	0.011626	0.011626	nan	0.011626	1	0	0-63:1
+15	intact	0.18	global_refit	0.003477	0.003477	nan	0.003477	1	1	global_refit
+15	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+15	intact	0.18	fracture	0.011626	0.011626	nan	0.011626	1	0	0-63:1
+15	one_subgroup	0	retain	0.403064	0.805876	1.611626	0.011626	1	0	0-63:1
+15	one_subgroup	0	global_refit	0.420518	0.706078	1.336184	0.263816	1	1	global_refit
+15	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	one_subgroup	0	fracture	0.011257	0.010069	0	0.011626	3	1	0-15:1;16-31:0;32-63:1
+15	one_subgroup	0.18	retain	0.403064	0.805876	1.611626	0.011626	1	0	0-63:1
+15	one_subgroup	0.18	global_refit	0.414834	0.709166	1.351382	0.248618	1	1	global_refit
+15	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	one_subgroup	0.18	fracture	0.011257	0.010069	0	0.011626	3	1	0-15:1;16-31:0;32-63:1
+15	mixed_subgroups	0	retain	2.086867	1.796674	2.540854	0.011626	1	0	0-63:1
+15	mixed_subgroups	0	global_refit	1.659668	1.427617	1.903606	0.672657	1	1	global_refit
+15	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	mixed_subgroups	0	fracture	0.01048	0.010069	0.008221	0.011626	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+15	mixed_subgroups	0.18	retain	2.086867	1.796674	2.540854	0.011626	1	0	0-63:1
+15	mixed_subgroups	0.18	global_refit	1.782817	1.525366	2.110336	0.447177	1	1	global_refit
+15	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	mixed_subgroups	0.18	fracture	0.01048	0.010069	0.008221	0.011626	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+15	scattered	0	retain	0.011626	0.697933	1.611626	0.011626	1	0	0-63:1
+15	scattered	0	global_refit	0.13685	0.645459	1.46315	0.13685	1	1	global_refit
+15	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	scattered	0	fracture	0.800063	0.400127	0	0.443901	30	11	0-1:1;2-2:1;3-3:0;4-4:0;5-5:1;6-7:1;8-8:1;9-9:0;10-11:0;12-12:0;13-13:1;14-15:1;16-19:1;20-20:0;21-21:1;22-23:1;24-27:1;28-28:1;29-29:0;30-31:1;32-39:1;40-40:1;41-41:0;42-42:0;43-43:1;44-45:0;46-47:1;48-55:1;56-59:1;60-63:0
+15	scattered	0.18	retain	0.011626	0.697933	1.611626	0.011626	1	0	0-63:1
+15	scattered	0.18	global_refit	0.154018	0.641335	1.445982	0.154018	1	1	global_refit
+15	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+15	scattered	0.18	fracture	0.800063	0.489997	0	0.543603	30	12	0-1:1;2-3:0;4-4:0;5-5:1;6-7:1;8-8:1;9-9:0;10-11:0;12-12:0;13-13:1;14-15:1;16-19:1;20-20:0;21-21:1;22-22:1;23-23:0;24-27:1;28-28:1;29-29:0;30-31:1;32-39:1;40-40:1;41-41:0;42-42:0;43-43:1;44-45:0;46-47:1;48-55:1;56-59:1;60-63:0
+16	intact	0	retain	0.01702	0.01702	nan	0.01702	1	0	0-63:1
+16	intact	0	global_refit	0.004054	0.004054	nan	0.004054	1	1	global_refit
+16	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+16	intact	0	fracture	0.01702	0.01702	nan	0.01702	1	0	0-63:1
+16	intact	0.18	retain	0.01702	0.01702	nan	0.01702	1	0	0-63:1
+16	intact	0.18	global_refit	0.047431	0.047431	nan	0.047431	1	1	global_refit
+16	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+16	intact	0.18	fracture	0.01702	0.01702	nan	0.01702	1	0	0-63:1
+16	one_subgroup	0	retain	1.187288	0.791627	1.58298	0.01702	1	0	0-63:1
+16	one_subgroup	0	global_refit	1.15167	0.769332	1.534472	0.065528	1	1	global_refit
+16	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	one_subgroup	0	fracture	0.011258	0.01474	0	0.01702	3	1	0-15:1;16-31:0;32-63:1
+16	one_subgroup	0.18	retain	1.187288	0.791627	1.58298	0.01702	1	0	0-63:1
+16	one_subgroup	0.18	global_refit	1.173642	0.782874	1.564544	0.035456	1	1	global_refit
+16	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	one_subgroup	0.18	fracture	0.011258	0.01474	0	0.01702	3	1	0-15:1;16-31:0;32-63:1
+16	mixed_subgroups	0	retain	1.375884	1.777482	2.513681	0.01702	1	0	0-63:1
+16	mixed_subgroups	0	global_refit	1.199227	1.326652	1.444155	1.197675	1	1	global_refit
+16	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	mixed_subgroups	0	fracture	0.01474	0.01474	0.012035	0.01702	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+16	mixed_subgroups	0.18	retain	1.375884	1.777482	2.513681	0.01702	1	0	0-63:1
+16	mixed_subgroups	0.18	global_refit	1.132005	1.375186	1.755063	0.837871	1	1	global_refit
+16	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	mixed_subgroups	0.18	fracture	0.01474	0.01474	0.012035	0.01702	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+16	scattered	0	retain	0.01702	0.685622	1.58298	0.01702	1	0	0-63:1
+16	scattered	0	global_refit	0.13837	0.645077	1.46163	0.13837	1	1	global_refit
+16	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	scattered	0	fracture	0.979888	0.49011	0	0.543729	32	11	0-1:0;2-3:1;4-5:1;6-7:0;8-11:1;12-13:1;14-15:0;16-16:1;17-17:0;18-19:1;20-23:1;24-27:0;28-29:1;30-30:0;31-31:1;32-32:1;33-33:0;34-35:1;36-37:1;38-38:1;39-39:0;40-41:1;42-42:0;43-43:1;44-47:1;48-51:1;52-53:0;54-55:1;56-59:1;60-60:0;61-61:1;62-63:1
+16	scattered	0.18	retain	0.01702	0.685622	1.58298	0.01702	1	0	0-63:1
+16	scattered	0.18	global_refit	0.112769	0.651963	1.487231	0.112769	1	1	global_refit
+16	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+16	scattered	0.18	fracture	0.979888	0.564372	0.646249	0.543729	33	12	0-1:0;2-3:1;4-5:1;6-7:0;8-11:1;12-13:1;14-14:0;15-15:-1;16-16:1;17-17:0;18-19:1;20-23:1;24-27:0;28-29:1;30-30:0;31-31:1;32-32:1;33-33:0;34-35:1;36-37:1;38-38:1;39-39:-1;40-41:1;42-42:0;43-43:1;44-47:1;48-51:1;52-53:0;54-55:1;56-59:1;60-60:0;61-61:1;62-63:1
+17	intact	0	retain	0.011572	0.011572	nan	0.011572	1	0	0-63:1
+17	intact	0	global_refit	0.008864	0.008864	nan	0.008864	1	1	global_refit
+17	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+17	intact	0	fracture	0.011572	0.011572	nan	0.011572	1	0	0-63:1
+17	intact	0.18	retain	0.011572	0.011572	nan	0.011572	1	0	0-63:1
+17	intact	0.18	global_refit	0.004127	0.004127	nan	0.004127	1	1	global_refit
+17	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+17	intact	0.18	fracture	0.011572	0.011572	nan	0.011572	1	0	0-63:1
+17	one_subgroup	0	retain	0.88801	0.794277	1.588428	0.011572	1	0	0-63:1
+17	one_subgroup	0	global_refit	0.833019	0.747025	1.479368	0.120632	1	1	global_refit
+17	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	one_subgroup	0	fracture	0.009595	0.010021	0	0.011572	3	1	0-15:1;16-31:0;32-63:1
+17	one_subgroup	0.18	retain	0.88801	0.794277	1.588428	0.011572	1	0	0-63:1
+17	one_subgroup	0.18	global_refit	0.806246	0.725794	1.41628	0.18372	1	1	global_refit
+17	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	one_subgroup	0.18	fracture	0.009595	0.010021	0	0.011572	3	1	0-15:1;16-31:0;32-63:1
+17	mixed_subgroups	0	retain	1.378992	1.781113	2.518847	0.011572	1	0	0-63:1
+17	mixed_subgroups	0	global_refit	1.217135	1.327547	1.401881	1.248796	1	1	global_refit
+17	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	mixed_subgroups	0	fracture	0.010021	0.010021	0.008182	0.011572	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+17	mixed_subgroups	0.18	retain	1.378992	1.781113	2.518847	0.011572	1	0	0-63:1
+17	mixed_subgroups	0.18	global_refit	1.163524	1.332845	1.550659	1.071639	1	1	global_refit
+17	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	mixed_subgroups	0.18	fracture	0.010021	0.010021	0.008182	0.011572	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+17	scattered	0	retain	0.011572	0.687889	1.588428	0.011572	1	0	0-63:1
+17	scattered	0	global_refit	0.147586	0.64283	1.452414	0.147586	1	1	global_refit
+17	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	scattered	0	fracture	0.565789	0.283028	0	0.313991	30	10	0-0:1;1-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:0;12-13:1;14-15:0;16-23:1;24-27:0;28-28:0;29-29:1;30-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-47:1;48-51:1;52-52:1;53-53:0;54-54:1;55-55:0;56-56:0;57-57:1;58-59:1;60-60:0;61-61:1;62-63:1
+17	scattered	0.18	retain	0.011572	0.687889	1.588428	0.011572	1	0	0-63:1
+17	scattered	0.18	global_refit	0.164097	0.639116	1.435903	0.164097	1	1	global_refit
+17	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+17	scattered	0.18	fracture	0.565789	0.399407	0.45854	0.384472	29	10	0-0:1;1-1:0;2-3:1;4-7:1;8-9:1;10-10:1;11-11:0;12-13:1;14-15:0;16-23:1;24-27:0;28-29:0;30-31:1;32-35:1;36-37:1;38-38:0;39-39:1;40-47:1;48-51:1;52-52:1;53-53:-1;54-54:1;55-55:0;56-56:0;57-57:1;58-59:1;60-60:0;61-61:1;62-63:1
+18	intact	0	retain	0.009643	0.009643	nan	0.009643	1	0	0-63:1
+18	intact	0	global_refit	0.001673	0.001673	nan	0.001673	1	1	global_refit
+18	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+18	intact	0	fracture	0.009643	0.009643	nan	0.009643	1	0	0-63:1
+18	intact	0.18	retain	0.009643	0.009643	nan	0.009643	1	0	0-63:1
+18	intact	0.18	global_refit	0.015403	0.015403	nan	0.015403	1	1	global_refit
+18	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+18	intact	0.18	fracture	0.009643	0.009643	nan	0.009643	1	0	0-63:1
+18	one_subgroup	0	retain	0.795223	0.795223	1.590357	0.009643	1	0	0-63:1
+18	one_subgroup	0	global_refit	0.735861	0.735861	1.447975	0.152025	1	1	global_refit
+18	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	one_subgroup	0	fracture	0.008351	0.008351	0	0.009643	3	1	0-15:1;16-31:0;32-63:1
+18	one_subgroup	0.18	retain	0.795223	0.795223	1.590357	0.009643	1	0	0-63:1
+18	one_subgroup	0.18	global_refit	0.741057	0.741057	1.462993	0.137007	1	1	global_refit
+18	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	one_subgroup	0.18	fracture	0.008351	0.008351	0	0.009643	3	1	0-15:1;16-31:0;32-63:1
+18	mixed_subgroups	0	retain	1.868982	1.7824	2.520676	0.009643	1	0	0-63:1
+18	mixed_subgroups	0	global_refit	1.421735	1.410548	1.860041	0.720788	1	1	global_refit
+18	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	mixed_subgroups	0	fracture	0.007623	0.008351	0.006818	0.009643	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+18	mixed_subgroups	0.18	retain	1.868982	1.7824	2.520676	0.009643	1	0	0-63:1
+18	mixed_subgroups	0.18	global_refit	1.353129	1.364824	1.718147	0.879464	1	1	global_refit
+18	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	mixed_subgroups	0.18	fracture	0.007623	0.008351	0.006818	0.009643	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+18	scattered	0	retain	0.009643	0.6887	1.590357	0.009643	1	0	0-63:1
+18	scattered	0	global_refit	0.150324	0.642186	1.449676	0.150324	1	1	global_refit
+18	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	scattered	0	fracture	0.692875	0.346513	0	0.384422	29	11	0-1:1;2-2:1;3-3:0;4-5:1;6-7:0;8-11:1;12-13:1;14-15:0;16-17:0;18-19:1;20-20:1;21-21:0;22-23:1;24-27:1;28-28:0;29-29:1;30-31:1;32-35:1;36-36:0;37-37:1;38-38:1;39-39:0;40-40:0;41-41:1;42-43:0;44-45:1;46-46:0;47-47:1;48-63:1
+18	scattered	0.18	retain	0.009643	0.6887	1.590357	0.009643	1	0	0-63:1
+18	scattered	0.18	global_refit	0.140647	0.64451	1.459353	0.140647	1	1	global_refit
+18	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+18	scattered	0.18	fracture	0.977867	0.564045	0.649261	0.542482	28	10	0-1:1;2-2:1;3-3:0;4-5:1;6-7:0;8-11:1;12-13:1;14-15:0;16-17:0;18-19:1;20-20:1;21-21:0;22-23:1;24-27:1;28-28:0;29-29:1;30-31:1;32-35:1;36-36:0;37-37:1;38-39:1;40-40:0;41-41:1;42-43:-1;44-45:1;46-46:0;47-47:1;48-63:1
+19	intact	0	retain	0.013136	0.013136	nan	0.013136	1	0	0-63:1
+19	intact	0	global_refit	0.016122	0.016122	nan	0.016122	1	1	global_refit
+19	intact	0	leaf_veto	NaN	NaN	nan	NaN	1	0	
+19	intact	0	fracture	0.013136	0.013136	nan	0.013136	1	0	0-63:1
+19	intact	0.18	retain	0.013136	0.013136	nan	0.013136	1	0	0-63:1
+19	intact	0.18	global_refit	0.003094	0.003094	nan	0.003094	1	1	global_refit
+19	intact	0.18	leaf_veto	NaN	NaN	nan	NaN	1	0	
+19	intact	0.18	fracture	0.013136	0.013136	nan	0.013136	1	0	0-63:1
+19	one_subgroup	0	retain	0.806648	0.806648	1.613136	0.013136	1	0	0-63:1
+19	one_subgroup	0	global_refit	0.73045	0.73045	1.431424	0.168576	1	1	global_refit
+19	one_subgroup	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	one_subgroup	0	fracture	0.011376	0.011376	0	0.013136	3	1	0-15:1;16-31:0;32-63:1
+19	one_subgroup	0.18	retain	0.806648	0.806648	1.613136	0.013136	1	0	0-63:1
+19	one_subgroup	0.18	global_refit	0.729703	0.729703	1.429057	0.170943	1	1	global_refit
+19	one_subgroup	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	one_subgroup	0.18	fracture	0.011376	0.011376	0	0.013136	3	1	0-15:1;16-31:0;32-63:1
+19	mixed_subgroups	0	retain	1.393266	1.797693	2.542287	0.013136	1	0	0-63:1
+19	mixed_subgroups	0	global_refit	1.229723	1.329175	1.374835	1.28189	1	1	global_refit
+19	mixed_subgroups	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	mixed_subgroups	0	fracture	0.011376	0.011376	0.009289	0.013136	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+19	mixed_subgroups	0.18	retain	1.393266	1.797693	2.542287	0.013136	1	0	0-63:1
+19	mixed_subgroups	0.18	global_refit	1.224641	1.328431	1.385525	1.268771	1	1	global_refit
+19	mixed_subgroups	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	mixed_subgroups	0.18	fracture	0.011376	0.011376	0.009289	0.013136	4	2	0-15:0;16-31:1;32-47:1;48-63:-1
+19	scattered	0	retain	0.013136	0.698609	1.613136	0.013136	1	0	0-63:1
+19	scattered	0	global_refit	0.170417	0.637802	1.429583	0.170417	1	1	global_refit
+19	scattered	0	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	scattered	0	fracture	0.979851	0.490025	0	0.543633	27	10	0-3:0;4-7:1;8-9:1;10-11:0;12-15:1;16-23:1;24-27:0;28-28:1;29-29:0;30-31:1;32-39:1;40-43:1;44-44:0;45-45:1;46-47:1;48-48:1;49-49:0;50-51:1;52-53:0;54-55:1;56-56:0;57-57:1;58-58:0;59-59:1;60-60:0;61-61:1;62-63:1
+19	scattered	0.18	retain	0.013136	0.698609	1.613136	0.013136	1	0	0-63:1
+19	scattered	0.18	global_refit	0.184896	0.635019	1.415104	0.184896	1	1	global_refit
+19	scattered	0.18	leaf_veto	NaN	NaN	NaN	NaN	1	0	
+19	scattered	0.18	fracture	1.131409	0.633068	0.465672	0.665747	26	10	0-3:0;4-7:1;8-15:1;16-23:1;24-27:0;28-28:1;29-29:0;30-31:1;32-35:0;36-39:1;40-43:1;44-44:0;45-45:1;46-47:1;48-48:1;49-49:0;50-51:1;52-53:0;54-55:1;56-56:0;57-57:1;58-58:0;59-59:1;60-60:0;61-61:1;62-63:1
