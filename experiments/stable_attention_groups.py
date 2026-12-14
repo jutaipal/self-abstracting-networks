@@ -46,7 +46,6 @@ def stable(tr,va,te,penalty,mode):
       v=f[m];v=v-b@(b.T@v);aa.append(v@e);dd.append(v@v)
      if min(dd)<1e-8:continue
      beta=aa[i]/dd[i];other=1-i;rep=2*(2*beta*aa[other]-beta**2*dd[other])
-     # score both statistical fit and replication, not just apparent fit.
      score=(min(gain,rep) if mode=='strict' else .5*(gain+max(0.,rep)))-scale*costs[k,jj]
      if rep<=0:continue
      if score>chosen[0]:chosen=(score,f,V[:,jj]*mask[cc],T[:,jj]*mask[ct],True,costs[k,jj])
