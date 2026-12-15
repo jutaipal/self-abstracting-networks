@@ -1,0 +1,16 @@
+rare	background	method	candidate_budget	recovery_enrichment	recovery_strict_peak
+100	0.25	local_excess	2	1	1
+100	2	local_excess	2	1	0.8
+300	2	local_excess	2	1	1
+100	0.25	local_z	2	1	1
+100	2	local_z	2	1	0.8
+300	2	local_z	2	1	1
+100	0.25	NMS_z6	2	1	1
+100	2	NMS_z6	2	1	0.8
+300	2	NMS_z6	2	1	1
+100	0.25	template_pursuit	2	1	1
+100	2	template_pursuit	2	1	0.8
+300	2	template_pursuit	2	1	1
+100	0.25	global_z	2	0	0
+100	2	global_z	2	0	0
+300	2	global_z	2	0	0
