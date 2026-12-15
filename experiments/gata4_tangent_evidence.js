@@ -78,7 +78,7 @@ for(let seed=0;seed<seeds;seed++){
   function batch(data,noisy){let nuisance=makeAtom(rr,project,D0);return data.map(d=>{let truth=real?d.target-d.base:planted?.65*dot(truthAtom,d.f):0;let noise=noisy?1.3*dot(nuisance,d.f)+.7*normal(rr):0;return {...d,truth,res:truth+noise}})}
   let noisy=task!=="real_clean",D=Array.from({length:4},(_,i)=>batch(D0.slice(i*150,(i+1)*150),noisy)),V=Array.from({length:4},(_,i)=>batch(V0.slice(i*60,(i+1)*60),noisy)),Q=Array.from({length:6},(_,i)=>batch(Q0.slice(i*60,(i+1)*60),noisy)),T=batch(T0,false),flat=D.flat(),vf=V.flat(),G=D.map(gradient),g=gradient(flat);
   let zero={name:"zero",w:new Float64Array(L),cost:0},banks={pooled:[zero],cross:[zero],random:[zero],sparse:[zero]};
-  for(let mode of ["pooled","cross","random"]){let {us,vs}=spaces(G,3,mode,rng(seed+778));for(let k of [1,2,3]){let B=[];for(let i=0;i<k;i++)for(let j=0;j<k;j++)B.push(project(outer(us[i],vs[j])));for(let lam of [.01,.1])banks[mode].push({name:mode+k+":"+lam,w:fit(B,A,g,lam),cost:k*(C+D)+k*k});}}
+  for(let mode of ["pooled","cross","random"]){let {us,vs}=spaces(G,3,mode,rng(seed+778));for(let k of [1,2,3]){let B=[];for(let i=0;i<k;i++)for(let j=0;j<k;j++)B.push(project(outer(us[i],vs[j])));for(let lam of [.01,.1])banks[mode].push({name:mode+k+":"+lam,w:fit(B,A,g,lam),cost:k*(C+L/C)+k*k});}}
   let ix=Array.from(g.keys()).sort((i,j)=>Math.abs(g[j])-Math.abs(g[i]));for(let k of [1,4,12]){let B=ix.slice(0,k).map(j=>project(vec(L,i=>+(i===j))));for(let lam of [.01,.1])banks.sparse.push({name:"sparse"+k+":"+lam,w:fit(B,A,g,lam),cost:1.5*k});}
   let dense=[zero,...[.001,.01,.1,1].map(lam=>({name:"ridge:"+lam,w:cg(A,g,lam),cost:L}))];
   const all=[...banks.pooled,...banks.cross,...banks.sparse];
