@@ -1,0 +1,10 @@
+scenario	method	n_signal	recovered	signal_any_false	n_null	null_any_false	mean_signal_KL
+main	product_matched	24	10	20	24	18	4.815
+main	product_shoulder	24	19	18	24	18	6.939
+main	adaptive_combined	24	24	3	24	3	8.325
+main	sparse_matched	24	24	5	24	1	0.060
+main	sparse_shoulder	24	21	0	24	2	0.096
+main	sparse_combined	24	24	4	24	2	0.059
+anisotropic	sparse_matched8	24	21	22	0	NA	0.098
+anisotropic	sparse_shoulder8	24	14	8	0	NA	0.133
+anisotropic	sparse_combined	24	22	21	0	NA	0.091
