@@ -1,5 +1,7 @@
 import Mathlib
 
+noncomputable section
+
 namespace SelfAbstraction.Tractability
 
 /-- Population objective for a single computation encoded by three factors. -/
@@ -27,8 +29,8 @@ theorem local_gap (s lam a b c : ℝ) (hl : 0 < lam)
     calc
       s*(a*b*c) = (s*a)*(b*c) := by ring
       _ ≤ |(s*a)*(b*c)| := le_abs_self _
-      _ = |s*a|*|b*c| := abs_mul _ _
-      _ ≤ (lam/2)*|b*c| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
+      _ = |s*a| * |b*c| := abs_mul _ _
+      _ ≤ (lam/2) * |b*c| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
       _ ≤ (lam/2)*((b^2+c^2)/2) :=
         mul_le_mul_of_nonneg_left (abs_product_le b c) (by linarith)
       _ = lam/4*(b^2+c^2) := by ring
