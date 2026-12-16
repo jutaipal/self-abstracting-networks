@@ -121,4 +121,58 @@ theorem balanced_at_threshold (t : ℝ) :
   unfold loss
   ring
 
+
+/-- An exact sum-of-squares certificate, valid on the half-space ab>=0. -/
+theorem four_term_of_nonneg (t a b c : ℝ) (hab : 0 ≤ a*b) :
+    0 ≤ (a*b*c)^2+t^4*(a^2+b^2+c^2)-4*t^3*(a*b*c) := by
+  have hp : 0 ≤ 2*t^2*(a*b) := by positivity
+  calc
+    0 ≤ (t^2*a-t^2*b)^2+(a*b*c-t^2*c)^2+
+        2*t^2*(a*b)*(c-t)^2 := by
+      exact add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))
+        (mul_nonneg hp (sq_nonneg _))
+    _ = _ := by ring
+
+/-- Sign flips of two factors preserve the objective and cover every triple. -/
+theorem four_term_certificate (t a b c : ℝ) :
+    0 ≤ (a*b*c)^2+t^4*(a^2+b^2+c^2)-4*t^3*(a*b*c) := by
+  by_cases hab : 0 ≤ a*b
+  · exact four_term_of_nonneg t a b c hab
+  · have hpos : 0 ≤ (-a)*b := by nlinarith
+    have hh := four_term_of_nonneg t (-a) b (-c) hpos
+    nlinarith
+
+/-- Exact global zero-optimality certificate, without a balanced-factor
+    restriction or fractional powers. The regularizer is unchanged. -/
+theorem global_zero_optimal (s t a b c : ℝ)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hcut : s ≤ 2*t^3) :
+    loss s (t^4) 0 0 0 ≤ loss s (t^4) a b c := by
+  by_cases hp : 0 ≤ a*b*c
+  · have hh := four_term_certificate t a b c
+    have hm := mul_nonneg (sub_nonneg.mpr hcut) hp
+    unfold loss
+    nlinarith
+  · have hn : 0 ≤ -(a*b*c) := by linarith
+    have hm := mul_nonneg hs hn
+    have hreg : 0 ≤ t^4*(a^2+b^2+c^2) := by positivity
+    unfold loss
+    nlinarith [sq_nonneg (a*b*c)]
+
+/-- The objective gap at the explicit coordinated proposal r=t. -/
+theorem proposal_gap (s t : ℝ) :
+    loss s (t^4) 0 0 0 - loss s (t^4) t t t =
+      t^3*(s-2*t^3) := by
+  unfold loss
+  ring
+
+/-- A feature can be favoured by the global objective, yet be suppressed
+    at a small symmetric initialization. No sampling noise is involved. -/
+theorem optimisation_not_objective_failure (s t r : ℝ)
+    (ht : 0 < t) (hr : 0 < r) (hcut : 2*t^3 < s)
+    (htrap : s*r < t^4) :
+    loss s (t^4) t t t < loss s (t^4) 0 0 0 ∧
+      flow s (t^4) r < 0 :=
+  ⟨balanced_above_threshold s t ht hcut,
+   symmetric_flow_negative s (t^4) r hr htrap⟩
+
 end SelfAbstraction.Tractability

@@ -64,3 +64,28 @@ The decisive next benchmark is a long-tailed family of unknown linear/nonlinear 
 ## Status
 
 B1–B4 are analytical proofs/derivations, not yet machine-checked. No new simulations were run. The next Lean task is to certify the three-factor local loss inequality, same-objective balanced factor reduction and descent/contraction bounds; the continuous ODE convergence requires a separate analytic formalization. The existing formal theory is preserved unchanged.
+
+## B6. Exact global inclusion threshold, distinct from optimisation failure
+
+A stronger certificate than the sufficient fit-to-s test in B2 is available. Put lambda=t^4, t>0, p=abc. For ab>=0,
+
+p^2+t^4(a^2+b^2+c^2)-4t^3 p
+  = (t^2 a-t^2 b)^2 + (p-t^2 c)^2 + 2t^2 ab(c-t)^2 >= 0.
+
+If ab<0, simultaneously flip a and c: p, the squared norm and the objective are unchanged and the new ab is nonnegative. Thus the inequality holds for every real triple. For p>=0 and 0<=s<=2t^3,
+
+2[L_s(a,b,c)-L_s(0)] >= 2(2t^3-s)p >= 0.
+
+For p<0 nonnegative s gives the same conclusion directly from the loss expansion. Conversely, at a=b=c=t,
+
+L_s(0)-L_s(t,t,t)=t^3(s-2t^3).
+
+Therefore **zero is a global minimizer if and only if s<=2 lambda^(3/4)** (s>=0, lambda>0). At equality zero and the nonzero proposal tie. Above the cutoff, a strictly better nonzero solution exists; this says nothing about its exact coefficient or how many local minima there are. Coercivity ensures a global minimizer exists. The origin nevertheless remains a strict local minimum for all positive lambda.
+
+The region of genuine optimisation failure contains the simultaneous inequalities
+
+2 lambda^(3/4) < s < lambda/r_0,
+
+where the upper bound ensures symmetric gradient flow from r_0>0 decreases to zero. The interval is nonempty whenever r_0<lambda^(1/4)/2. This is an exact objective-inclusion threshold paired with a sufficient (not necessary) trapping condition. It separates omission because of regularization from omission because of an algorithmic basin. At power-law amplitude s_j=A j^(-alpha), there may be a band of weak but objective-favoured computations that the local learning path misses. Its width depends on lambda, initialization and alpha. Do not interpret the symmetric radius as the exact full-space basin boundary. A coordinated proposal r=t escapes without changing the objective or using additional observations.
+
+Lean: Tractability.lean, four_term_certificate, global_zero_optimal, proposal_gap, optimisation_not_objective_failure, together with balanced_above_threshold and local_gap. These algebraic certificates are subject to successful CI; the derivative/flow interpretation and generalisation to unknown feature identities remain analytical/open.
