@@ -1,3 +1,5 @@
+> **Scope correction (2026-12-16):** This GATA4 study is primarily a within-motif parameterization/weighting benchmark, not discovery of multiple independently generating TF-level features. Its numerical results are retained but do not test the main feature-first hypothesis. See [corrected feature-discovery protocol](shard_real_feature_protocol.md).
+
 # Real-data feature discovery: GATA4 binding and breast cytology (2026-12-16)
 
 ## Question
