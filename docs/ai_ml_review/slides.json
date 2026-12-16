@@ -1,660 +1,274 @@
 [
- {
-  "section": "DIRECTION 01",
-  "title": "Feature-first learning: the long-tail problem",
-  "subtitle": "Discover mechanisms using their own evidence, not their contribution to average prediction loss.",
-  "blocks": [
-   [
-    "HYPOTHESIS",
-    "Global importance scales as p·a² for a gated orthogonal effect. Rare activation and weak effects compound; sampling noise and proxies can outrank genuine mechanisms."
-   ],
-   [
-    "APPROACH",
-    "Discover computational identities from original observations. Confirm conditional effects independently, retain provisional candidates, then jointly estimate contributions."
-   ],
-   [
-    "EVIDENCE",
-    "Gated IID: 4/28 → 28/28 features recovered. Unknown quadratic directions: 10.33/16 → 16/16."
-   ],
-   [
-    "FEATURE IDENTITY",
-    "A reusable operation, not a numerical coefficient. Use supplied availability gates and distinguish activity from existence."
-   ]
-  ],
-  "take": "Noise-aware search solves the linear example; nonlinear model family and gates are supplied.",
-  "refs": [
-   [
-    "IID counterexamples",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/28d33d92e277894baa358008507a2d432f727fca/analysis/shard_iid_counterexamples.md"
-   ],
-   [
-    "Nonlinear",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/POWERLAW_NONLINEAR.md"
-   ]
-  ]
- },
- {
-  "section": "DIRECTION 02",
-  "title": "Non-destructive discovery of overlapping features",
-  "subtitle": "Recover rare modes that never form a strict local maximum.",
-  "blocks": [
-   [
-    "HYPOTHESIS",
-    "Under a local product-form excess landscape, E₀Eᵢⱼ = EᵢEⱼ. Overlapping modes can violate this relation even without separate peaks."
-   ],
-   [
-    "APPROACH",
-    "Pool local contrasts, propagate covariance, confirm independently, extend seeds into motifs and fit all contributions jointly."
-   ],
-   [
-    "EVIDENCE",
-    "At abundance ratio 10,000:1, 100 expected rare counts and separation five: strict peaks 0/30, pooled shoulders 26/30."
-   ],
-   [
-    "DESIGN",
-    "Compare flexible merged specificity with separate components. Preserve distinct supported particulars rather than deleting their signal."
-   ]
-  ],
-  "take": "Matched filters are competitive; a non-product single feature can imitate a shoulder.",
-  "refs": [
-   [
-    "Shoulder shards",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/SHOULDER_SHARD.md"
-   ],
-   [
-    "Joint fitting",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/PEAK_JOINT_FITTING.md"
-   ]
-  ]
- },
- {
-  "section": "DIRECTION 03",
-  "title": "Self-abstraction and structural reconstruction",
-  "subtitle": "Discover shared computations and make coordinated jumps between representations.",
-  "blocks": [
-   [
-    "HYPOTHESIS",
-    "A proxy graph can be locally optimal under single edits. A shared low-dimensional representation can also increase statistical power."
-   ],
-   [
-    "APPROACH",
-    "Discover, abstract, reopen residuals, split/merge and jointly reweight. Preserve multiple overlapping generalisations."
-   ],
-   [
-    "EVIDENCE",
-    "Shared graph rewrite: excess risk .397 → .118, all 35 planted responses recovered in five runs."
-   ],
-   [
-    "RECURSIVE PROGRESS",
-    "Supplied graph cascade improves edge recovery 17.28 → 28.45/36 across five rounds; joint ALS recovers 32.10."
-   ]
-  ],
-  "take": "Structural reconstruction helps, but not yet beyond strong feature-first or factorisation controls.",
-  "refs": [
-   [
-    "Graph reconstruction",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/SHARED_GRAPH_RECONSTRUCTION.md"
-   ],
-   [
-    "Recursive cascade",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/recursive_abstraction/README.md"
-   ]
-  ]
- },
- {
-  "section": "DIRECTION 04",
-  "title": "Statistical memory and constrained attention",
-  "subtitle": "Keep evidence separate from the active predictive graph, without creating a memorisation bypass.",
-  "blocks": [
-   [
-    "MEMORY",
-    "Retain evidence, uncertainty, cross-statistics, provenance and dormant hypotheses. Inactive gates do not contradict a feature."
-   ],
-   [
-    "ATTENTION",
-    "Use reusable primitives to query statistics for new directions, e.g. Mᵀu. Retrieved evidence is provisional, not an executable feature."
-   ],
-   [
-    "BOTTLENECK",
-    "Constrain query construction, routing, returned computations and residual complexity. A narrow embedding alone is insufficient."
-   ],
-   [
-    "CONFIRMATION",
-    "Account for innovation: repeated correlated retrieval is not independent evidence. Confirm structural changes on fresh data."
-   ]
-  ],
-  "take": "Exact polynomial memory scales poorly. Current strict reads constrain shared paths, not all discovery.",
-  "refs": [
-   [
-    "Memory fog",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/MEMORY_FOG.md"
-   ],
-   [
-    "Bottleneck",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/innovation_attention/BOTTLENECK.md"
-   ]
-  ]
- },
- {
-  "section": "DIRECTION 05",
-  "title": "Biological regulation: multiple mechanisms",
-  "subtitle": "Discover the long tail of regulatory computation using TF vectors and DNA sequence.",
-  "blocks": [
-   [
-    "REPRESENTATION",
-    "Separate recognition Mⱼ(s), availability Gⱼ(t) and dose Dⱼ(t). Learn supported cooperation, spacing and alternative branches."
-   ],
-   [
-    "IDENTIFIABILITY",
-    "OR availability does not determine aggregation: sum and max coincide without coactivation. Use independent perturbations."
-   ],
-   [
-    "REAL DATA",
-    "Reb1 ablation nearly doubles carrier error; actual motifscan is weaker than count ridge on overall yeast expression."
-   ],
-   [
-    "NEXT DATA",
-    "Larger multi-TF libraries, continuous signed sequence evidence, crossed contexts and independent motif-disruption tests."
-   ]
-  ],
-  "take": "Synthetic grammar results are promising; neural controls and real-data extraction need improvement.",
-  "refs": [
-   [
-    "Yeast",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/3a88854aa4c370d09477271b3d76859a7ff3c6d1/analysis/motifscan_shoulder_yeast.md"
-   ],
-   [
-    "Grammar",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/crossed_reporter/GRAMMAR.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 01 / IID",
-  "title": "Rare mechanisms can disappear in global loss search",
-  "subtitle": "Training and test have the same distribution; no distribution shift is required.",
-  "blocks": [
-   [
-    "LINEAR IID",
-    "Ordinary forward search 4/28 features; evidence 28/28, zero extras (16 seeds). Excess MSE .194 → .015; noisy test MSE improves 1.45%."
-   ],
-   [
-    "NONLINEAR IID",
-    "Unknown quadratic directions: holistic 10.33/16, feature-first 16/16. Excess risk .538 → .034 (6 seeds)."
-   ],
-   [
-    "MATCHED PROPOSALS",
-    "Same learned candidate directions: global validation search .216 excess risk vs evidence .034."
-   ],
-   [
-    "NEGATIVE CONTROL",
-    "Noise-weighted global search matches the linear detector. In homogeneous noise, conservative thresholds may underfit."
-   ]
-  ],
-  "take": "Failure of particular loss-driven searches, not exact global minimisation or conventional ML in general.",
-  "refs": [
-   [
-    "IID",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/28d33d92e277894baa358008507a2d432f727fca/analysis/shard_iid_counterexamples.md"
-   ],
-   [
-    "Nonlinear",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/POWERLAW_NONLINEAR.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 02 / STRUCTURAL SEARCH",
-  "title": "A correct representation can require a joint jump",
-  "subtitle": "Exact fitting of coefficients does not remove local minima in discrete graph space.",
-  "blocks": [
-   [
-    "EXACT TRAP",
-    "Target A+B; proxies X₃=A+B+0.65U and X₄=A+B−0.65U+0.30V. Independent unit-variance inputs; two-feature budget."
-   ],
-   [
-    "POPULATION",
-    "Proxy pair risk .0211; every single replacement raises risk to ≥.297. Replacing both by A and B yields zero."
-   ],
-   [
-    "SIMULATION",
-    "48 seeds: greedy single swaps recover 0/24 genuine terms vs 24/24 for evidence. Noisy MSE .04026 vs .01440 at large n."
-   ],
-   [
-    "GRAPH REBUILD",
-    "Shared quadratic primitives: reconstruction .118 excess risk vs .397 continuation, .372 restart; 35/35 responses."
-   ]
-  ],
-  "take": "Exhaustive pair search solves the trap; loss-ranked rebuilding and features-first are competitive.",
-  "refs": [
-   [
-    "Proxy trap",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/28d33d92e277894baa358008507a2d432f727fca/analysis/shard_iid_counterexamples.md"
-   ],
-   [
-    "Graph reconstruction",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/SHARED_GRAPH_RECONSTRUCTION.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 03 / GEOMETRY",
-  "title": "Shoulders reveal overlapping rare modes",
-  "subtitle": "Detect additional local structure without first estimating and subtracting the dominant motif.",
-  "blocks": [
-   [
-    "LOCAL NULL",
-    "Predict E₀ from uphill neighbours: F=ΣEᵢEⱼ/ΣEᵢⱼ. Pool equivalent outward contexts; test E₀−F with shared-count covariance."
-   ],
-   [
-    "RARE MODES",
-    "10,000:1 abundance: 100 counts, separation five, 0/30 → 26/30. 300 counts, separation four, 0/30 → 30/30."
-   ],
-   [
-    "JOINT FITTING",
-    "Shoulder + joint 82/84; matched + joint 84/84; hard masking 19/84. Joint quantification reduces distortion."
-   ],
-   [
-    "NULL CONTROL",
-    "0/60 confirmed shoulders under a single-product null. Broad anisotropic single modes may fragment."
-   ]
-  ],
-  "take": "Complementary local detection, not proof that a rejected null identifies a distinct mechanism.",
-  "refs": [
-   [
-    "Shoulders",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/SHOULDER_SHARD.md"
-   ],
-   [
-    "Joint fitting",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/PEAK_JOINT_FITTING.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 04 / POWER",
-  "title": "Abstraction can increase statistical power",
-  "subtitle": "Preserve signal while reducing the number of noise directions.",
-  "blocks": [
-   [
-    "MODEL",
-    "Gaussian mean M=B+noise, variance σ²/n per coordinate. For independent learned projection P, T=n‖PM‖²/σ² is χ² under null, k=rank(P)."
-   ],
-   [
-    "POWER",
-    "Noncentrality λ=n‖PB‖²/σ². A correct projection retains λ and reduces null degrees of freedom; a wrong one loses signal."
-   ],
-   [
-    "EXACT EXAMPLE",
-    "λ=40, per-test α=.05/48: detection power 8.99% in 256 dimensions versus 89.70% in 16 dimensions."
-   ],
-   [
-    "FEEDBACK",
-    "Discover strong features → learn shared abstraction → test weaker features → learn additional abstractions."
-   ]
-  ],
-  "take": "Single-step projection power is established mathematics; the proposed recursive learning cycle is the research target.",
-  "refs": [
-   [
-    "Power derivation",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/ABSTRACTION_POWER.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 05 / SHARING",
-  "title": "Shared abstractions expose weak particulars",
-  "subtitle": "A learned shared representation can make weak context-specific mechanisms detectable.",
-  "blocks": [
-   [
-    "BILINEAR PILOT",
-    "48 supplied contexts, 16-dimensional inputs, long-tailed prevalence, shared/private/null effects; eight seeds."
-   ],
-   [
-    "GAIN",
-    "Tail recovery 9.88 → 12.63; risk .0440 → .0314. Shared direction squared overlap .998 with truth."
-   ],
-   [
-    "STRONG BASELINE",
-    "Adaptive ALS recovers 15 tail responses, risk .0240, outperforming moment-based abstraction."
-   ],
-   [
-    "NEGATIVE TRANSFER",
-    "Unrelated tasks: local ALS .0373 vs adaptive .0412. Shared fitting also misses some private effects."
-   ]
-  ],
-  "take": "Demonstrated one-step transfer; not yet a distinctive advantage over multitask learning.",
-  "refs": [
-   [
-    "Abstraction power",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/ABSTRACTION_POWER.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 06 / NEW THEORY",
-  "title": "Recursive abstraction has a propagation threshold",
-  "subtitle": "An idealised independent memory query has an exact finite-dimensional alignment law.",
-  "blocks": [
-   [
-    "MODEL",
-    "M=βuvᵀ+σZ/√n; query Mᵀû with û independent of Z. Let a=(uᵀû)² and λ=nβ²/σ²."
-   ],
-   [
-    "FINITE-d LAW",
-    "New alignment=(√(λa)+G)²/[(√(λa)+G)²+Q], independent G∼N(0,1), Q∼χ²(d−1)."
-   ],
-   [
-    "LARGE-d LAW",
-    "c=λ/d fixed: a_next=ca/(1+ca). For positive initial alignment, fixed point max(0,1−1/c); at c=1, 1/a grows linearly."
-   ],
-   [
-    "SIMULATION",
-    "10,000 chains/condition; d=256, 12 steps, c=.5,1,2,4: alignment .0077,.0800,.5001,.7511."
-   ]
-  ],
-  "take": "Threshold for this independent-query recurrence, not all learners. Spectral-radius graph extension is conjectural; BP/AMP precedents matter.",
-  "refs": [
-   [
-    "Propagation",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/recursive_abstraction/README.md"
-   ],
-   [
-    "BP thresholds",
-    "https://proceedings.mlr.press/v99/jain19b.html"
-   ]
-  ]
- },
- {
-  "section": "FINDING 07 / NEW CASCADE",
-  "title": "Recursion helps — joint factorisation still wins",
-  "subtitle": "Evidence propagates through shared endpoint directions in a supplied layered graph.",
-  "blocks": [
-   [
-    "DESIGN",
-    "15 vertices, five layers, d=32, 36 true edges (4 private), 9 null. 40 paired seeds under six conditions; independent matrix memories."
-   ],
-   [
-    "ROUND-BY-ROUND",
-    "Local 17.28/36, round 1 26.15, round 5 28.45 recovered. Tail recovery 1.30 → 8.20 → 10.50/18."
-   ],
-   [
-    "BASELINES",
-    "Local risk .2288, round 5 .1089, pooled .1078, joint ALS .0871. Joint ALS recovers 32.10/36."
-   ],
-   [
-    "CONTROL",
-    "Unrelated factors: all methods recover about 17/36, risk ≈.229. Sharing must be supported."
-   ]
-  ],
-  "take": "Multi-round gains are real in this surrogate, but not superior to pooling/ALS or autonomous discovery of new levels.",
-  "refs": [
-   [
-    "Cascade",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/recursive_abstraction/README.md"
-   ],
-   [
-    "Results",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/results/recursive_abstraction_selected.tsv"
-   ]
-  ]
- },
- {
-  "section": "FINDING 08 / MEMORY",
-  "title": "Evidence survives beyond the active graph",
-  "subtitle": "Sufficient statistics permit delayed commitment without replaying original observations.",
-  "blocks": [
-   [
-    "EXACT MEMORY",
-    "Walsh moments reconstruct binary degree-two Grams. Second/fourth moments reconstruct quadratic squared loss."
-   ],
-   [
-    "RECOVERY",
-    "40 datasets: memory-only and full features-first recover 14/14 terms, same weights. Early frozen bank recovers about 10/14."
-   ],
-   [
-    "DORMANCY",
-    "Clock decay retains 10.85/32; opportunity-aware ledger 31.96/32. Cumulative memory wins stationary controls."
-   ],
-   [
-    "LIMITS",
-    "Exact moment storage grows O(d⁴); can exceed packed raw observations. Direct spectral discovery loses to gradient fitting."
-   ]
-  ],
-  "take": "Established sufficient-statistic algebra, not a novel algorithm by itself. Need scalable evidence retention.",
-  "refs": [
-   [
-    "Memory fog",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/MEMORY_FOG.md"
-   ],
-   [
-    "Gate memory",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/28d33d92e277894baa358008507a2d432f727fca/analysis/shard_feature_fog.md"
-   ],
-   [
-    "Spectral",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/spectral_memory/README.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 09 / NEW INNOVATION",
-  "title": "Recursive retrieval can amplify pure noise",
-  "subtitle": "Information accounting must distinguish innovation from repeated or correlated evidence.",
-  "blocks": [
-   [
-    "INNOVATION",
-    "For query signal s and noise covariance C, effective noncentrality sᵀC⁻¹s. Exact redundant copies add zero information."
-   ],
-   [
-    "CORRELATED QUERIES",
-    "At ρ=.99: equal averaging alignment .354, GLS .561, independent subset .560 (12 queries, d=64)."
-   ],
-   [
-    "NOISE ECHO",
-    "After eight A/Aᵀ updates, reused z=15.14 vs independent z=.003. Naive .001 threshold exceeded 100% vs 1/2000."
-   ],
-   [
-    "PRIVATE ANCHORS",
-    "Joint risk .1547, balanced .1300, selective .1302. Balancing explains most gain; selective attention adds no clear benefit."
-   ]
-  ],
-  "take": "Do not recycle confirmation. Extrinsic/cavity messages and adaptive-valid inference are essential controls.",
-  "refs": [
-   [
-    "Innovation",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/innovation_attention/README.md"
-   ],
-   [
-    "AMP",
-    "https://academic.oup.com/imaiai/article/9/1/33/5280608"
-   ]
-  ]
- },
- {
-  "section": "FINDING 10 / NEW BOTTLENECK",
-  "title": "Constrain the entire memory access path",
-  "subtitle": "Low-dimensional queries and returned computations must not bypass abstraction.",
-  "blocks": [
-   [
-    "MIXED BENCHMARK",
-    "52 datasets, 872 evaluations; 24 supplied gates, 16 inputs, three shared primitives. Strict shared read reduces 152 polynomial coordinates to 9."
-   ],
-   [
-    "SHARED CASE",
-    "Narrow risk .6656; projected .2921; strict adaptive .2590; ordinary holistic .5100; weighted holistic .2847. Only 4/8 IID wins vs weighted."
-   ],
-   [
-    "ALL PRIVATE",
-    "Forced shared risk 2.3564 vs local .6703 and adaptive .6864. Basis discovery/private fallback still use full-dimensional statistics."
-   ],
-   [
-    "NULL",
-    "Reused significance retains 46.2/48 slots; independent Holm narrow .10, strict .05 mean slots; weighted strict 0/20 trials accepted."
-   ]
-  ],
-  "take": "Rank supplied, full Gram memory 13.4 MB vs raw 1.64 MB. No matched-compute or transformer claim; strict tests can lose rare signal.",
-  "refs": [
-   [
-    "Bottleneck benchmark",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/bottleneck_attention/README.md"
-   ],
-   [
-    "Design",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/innovation_attention/BOTTLENECK.md"
-   ]
-  ]
- },
- {
-  "section": "FINDING 11 / NEW ADAPTIVE RANK",
-  "title": "Learn the dimensionality of the bottleneck",
-  "subtitle": "Latest extension: 48 new IID datasets, 656 model evaluations, four independent learning splits.",
-  "blocks": [
-   [
-    "BLIND RANK",
-    "Unknown shared rank 0,1,3,6. Parsimonious selection finds true rank in 7/8, 8/8, 7/8, 7/8 respectively at prevalence exponent 1.3."
-   ],
-   [
-    "EXCESS RISK",
-    "Fixed rank 3 → adaptive: true rank 1 .1887→.1277; rank 6 .6807→.4778; rank 0 .6726→.6582."
-   ],
-   [
-    "STEEP TAIL",
-    "Exponent 2, true rank 3: local tail .625/18.625, fixed3 6.125, parsimonious 6.625. Yet adaptive risk .4366 vs fixed3 .3727."
-   ],
-   [
-    "LIMITS",
-    "Holm can sharply reduce tail recovery; known basis risk is lower. Global rank selection sometimes predicts better at larger rank."
-   ]
-  ],
-  "take": "Conventional rank selection is useful, not novel by itself. Basis discovery and protection of rare private features remain limiting.",
-  "refs": [
-   [
-    "Adaptive rank",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/bottleneck_attention/ADAPTIVE_RANK.md"
-   ],
-   [
-    "Results",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/results/adaptive_rank_selected.tsv"
-   ]
-  ]
- },
- {
-  "section": "FINDING 12 / BIOLOGY",
-  "title": "Rare regulatory features matter; extraction is unresolved",
-  "subtitle": "Measured yeast promoters demonstrate the conditional value of a genuine rare motif.",
-  "blocks": [
-   [
-    "REB1",
-    "Actual motifscan recovers TTACCCG. Removing its PWM and refitting raises held-out carrier MSE 14.64→28.54 (25 carriers)."
-   ],
-   [
-    "OVERALL",
-    "Three splits: count ridge R² .655, motifscan .569, + shoulders .575. One of three supported shoulder proposals survives."
-   ],
-   [
-    "GRAMMAR",
-    "Explicit synthetic models recover 9/9 interaction responses. Global candidate ranking also succeeds; CNN controls limited."
-   ],
-   [
-    "NEXT TEST",
-    "Larger libraries, continuous signed counts, separate gapped/ungapped budgets, reference motif oracle and independent mutation tests."
-   ]
-  ],
-  "take": "Real-world overall superiority not established; ablation demonstrates predictive importance rather than causality.",
-  "refs": [
-   [
-    "Yeast C benchmark",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/3a88854aa4c370d09477271b3d76859a7ff3c6d1/analysis/motifscan_shoulder_yeast.md"
-   ],
-   [
-    "Grammar",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/crossed_reporter/GRAMMAR.md"
-   ]
-  ]
- },
- {
-  "section": "NOVELTY / PRIOR ART",
-  "title": "Recursive evidence propagation has close precedents",
-  "subtitle": "Separate the mathematical components from the proposed integrated learning algorithm.",
-  "blocks": [
-   [
-    "TRANSFER / PROJECTION",
-    "Baxter (2000), Maurer et al. (2016), Tripuraneni et al. (2020): shared representations lower task sample complexity. Projection tests increase power."
-   ],
-   [
-    "RECURSIVE REPRESENTATIONS",
-    "DreamCoder (2021/23) learns reusable programs; recursive feature machines and iRF repeatedly reshape feature spaces."
-   ],
-   [
-    "MESSAGE PASSING",
-    "Kesten–Stigum/tree reconstruction studies recursive information thresholds. AMP state evolution and Onsager corrections address repeated-matrix correlations."
-   ],
-   [
-    "EVIDENCE ACCOUNTING",
-    "GLS, Schur complements, complexity-weighted testing and adaptive inference are established. No novelty claim for these components."
-   ]
-  ],
-  "take": "Potential novelty is the concrete discovery–abstraction–confirmation algorithm and benefit beyond these precedents.",
-  "refs": [
-   [
-    "Tripuraneni",
-    "https://proceedings.nips.cc/paper_files/paper/2020/hash/59587bffec1c7846f3e34230141556ae-Abstract.html"
-   ],
-   [
-    "BP",
-    "https://proceedings.mlr.press/v99/jain19b.html"
-   ],
-   [
-    "AMP",
-    "https://academic.oup.com/imaiai/article/9/1/33/5280608"
-   ],
-   [
-    "DreamCoder",
-    "https://arxiv.org/abs/2006.08381"
-   ],
-   [
-    "iRF",
-    "https://doi.org/10.1073/pnas.1711236115"
-   ]
-  ]
- },
- {
-  "section": "NOVELTY / NEXT DECISIVE TEST",
-  "title": "Learn new abstractions, not merely propagate known ones",
-  "subtitle": "The decisive experiment must go beyond supplied graph endpoints, ranks and polynomial families.",
-  "blocks": [
-   [
-    "HYPOTHESIS",
-    "A learned abstraction makes weaker mechanisms detectable; these enable further abstractions. Preserve supported independent and dormant particulars."
-   ],
-   [
-    "BENCHMARK",
-    "At least three unknown compositional levels, long-tailed effects, correlated decoys and private mechanisms. Fixed data, memory and compute budgets."
-   ],
-   [
-    "MEASURE",
-    "Newly confirmed identities per round, false discoveries, rarity-stratified power, conditional and IID risk, graph description length, memory and update cost."
-   ],
-   [
-    "CONTROLS",
-    "Joint ALS, BP/AMP or extrinsic messages, iterative screening, RFM/iRF, DreamCoder-style libraries and strong neural restarts. Fresh evidence and seeds."
-   ]
-  ],
-  "take": "Current results show repeated recovery in a restricted surrogate; no autonomous recursive discovery advantage or priority established.",
-  "refs": [
-   [
-    "Research synthesis",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/RESEARCH_SYNTHESIS.md"
-   ],
-   [
-    "Recursive",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/recursive_abstraction/README.md"
-   ],
-   [
-    "Adaptive rank",
-    "https://github.com/jutaipal/self-abstracting-networks/blob/e59ad59aa72f349d14169dca93e5a8317a814232/experiments/bottleneck_attention/ADAPTIVE_RANK.md"
-   ]
-  ]
- }
+  {
+    "section": "WHY  /  01",
+    "title": "Why self-abstracting networks and features-first learning?",
+    "subtitle": "Better IID prediction by learning genuine mechanisms, not sampling noise.",
+    "kind": "why",
+    "blocks": [
+      [
+        "SELF-ABSTRACTION",
+        "Fixed graphs can retain unsupported distinctions. Reorganise them into reusable low-dimensional rules and supported exceptions."
+      ],
+      [
+        "FEATURES-FIRST",
+        "Global loss can overlook rare but genuine mechanisms. Discover their conditional evidence before fitting their contributions."
+      ]
+    ],
+    "take": "Hypothesis: real signal often has lower effective complexity than sampling noise; genuine systematic effects and particulars must remain learnable.",
+    "refs": [
+      [
+        "main / README.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/main/README.md"
+      ],
+      [
+        "feature / SELF_ABSTRACTION_FOG.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/SELF_ABSTRACTION_FOG.md"
+      ]
+    ]
+  },
+  {
+    "section": "WHY  /  02",
+    "title": "The fog of war: rare mechanisms can disappear",
+    "subtitle": "Power-law global importance creates a long tail of individually supported but globally weak features.",
+    "kind": "metrics",
+    "blocks": [
+      [
+        "LINEAR + INTERACTION DICTIONARY",
+        "3.6 → 14 / 14",
+        "Mean true features recovered: global forward selection vs independently confirmed features-first (10 IID seeds)."
+      ],
+      [
+        "UNKNOWN QUADRATIC DIRECTIONS",
+        "10.3 → 16 / 16",
+        "Same 96 learned candidates, global validation vs conditional evidence (6 IID seeds)."
+      ]
+    ],
+    "take": "Linear excess MSE .442 → .0105; raw IID MSE 23.707 → 23.267. This is a search failure, not a proof that all conventional training fails.",
+    "refs": [
+      [
+        "feature / FOG_IID.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/FOG_IID.md"
+      ],
+      [
+        "feature / POWERLAW_NONLINEAR.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/POWERLAW_NONLINEAR.md"
+      ]
+    ]
+  },
+  {
+    "section": "WHAT  /  03",
+    "title": "Two complementary approaches to learning",
+    "subtitle": "Separate feature identity, representation and quantitative fitting.",
+    "kind": "two",
+    "blocks": [
+      [
+        "SELF-ABSTRACTING NETWORK",
+        "Learn and rewrite the graph. Share computations; make coordinated abstraction/particularisation jumps; preserve supported residuals."
+      ],
+      [
+        "FEATURES-FIRST LEARNING",
+        "Discover low-dimensional linear and nonlinear identities from conditional evidence; then jointly refine and fit overlapping contributions."
+      ]
+    ],
+    "take": "Use features-first independently or as the discovery engine inside self-abstraction. Supplied TF availability gates are inputs, not learned selectors.",
+    "refs": [
+      [
+        "grokking / RESEARCH_PROGRESS.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/grokking-testbed/RESEARCH_PROGRESS.md"
+      ],
+      [
+        "feature / FEATURE_DISCOVERY_SUMMARY.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/FEATURE_DISCOVERY_SUMMARY.md"
+      ]
+    ]
+  },
+  {
+    "section": "WHAT  /  04",
+    "title": "Abstraction can make new knowledge accessible",
+    "subtitle": "Generalisation is not just an outcome of learning; it may be an instrument for learning.",
+    "kind": "math",
+    "blocks": [
+      [
+        "Bⱼ = U Cⱼ + Rⱼ",
+        "Shared primitive U; particular use Cⱼ; orthogonal genuine residual Rⱼ."
+      ],
+      [
+        "d² → rd",
+        "Correct rank-r abstraction reduces the ambient matrix evidence search without losing shared signal."
+      ],
+      [
+        "9% → 90%",
+        "Illustrative detection power, 256 → 16 dimensions, equal noncentrality 40; ideal Gaussian model."
+      ]
+    ],
+    "take": "Reversible abstraction: reduced variance must outweigh discarded signal. Recursive gains are promising, but joint factorisation can do better.",
+    "refs": [
+      [
+        "feature / ABSTRACTION_POWER.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/ABSTRACTION_POWER.md"
+      ],
+      [
+        "feature / recursive_abstraction/README.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/recursive_abstraction/README.md"
+      ]
+    ]
+  },
+  {
+    "section": "HOW  /  05",
+    "title": "Keep evidence separate from the executable graph",
+    "subtitle": "Memory-guided wake–sleep: discover, abstract, reopen particulars, jointly refit.",
+    "kind": "flow",
+    "blocks": [
+      [
+        "01  EVIDENCE MEMORY",
+        "Counts, conditional moments, uncertainty, provenance; remember failed rewrites."
+      ],
+      [
+        "02  BOTTLENECKED QUERY",
+        "Read through reusable low-dimensional primitives. Limit query, routing and returned computation."
+      ],
+      [
+        "03  CONFIRM & REWRITE",
+        "Use fresh evidence; preserve supported private directions; reject unsupported complexity."
+      ],
+      [
+        "04  PREDICT & REPEAT",
+        "Jointly fit general rules and particulars; use new abstractions to discover more."
+      ]
+    ],
+    "take": "No sample-specific retrieval; repeated evidence must not count twice. Current strict shared read: 152 → 9 coordinates; private fallback remains full-dimensional.",
+    "refs": [
+      [
+        "feature / MEMORY_FOG.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/MEMORY_FOG.md"
+      ],
+      [
+        "feature / bottleneck_attention/benchmark.py",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/bottleneck_attention/benchmark.py"
+      ]
+    ]
+  },
+  {
+    "section": "HOW  /  06",
+    "title": "What works — and what has not yet been beaten",
+    "subtitle": "Two representative power-law IID benchmarks; lower excess population MSE is better.",
+    "kind": "results",
+    "blocks": [
+      [
+        "SHARED GRAPH RECONSTRUCTION",
+        [
+          [
+            "Continue holistic",
+            0.397
+          ],
+          [
+            "Memory rewrite",
+            0.118
+          ],
+          [
+            "Features-first (loss-ranked)",
+            0.092
+          ]
+        ]
+      ],
+      [
+        "MIXED LINEAR + NONLINEAR",
+        [
+          [
+            "Holistic",
+            0.51
+          ],
+          [
+            "Strict adaptive memory",
+            0.259
+          ],
+          [
+            "Noise-adapted holistic",
+            0.285
+          ]
+        ]
+      ]
+    ],
+    "take": "Rewrite wins vs continuing training (5/5), but features-first is stronger. Strict memory ties the noise-adapted control in paired wins (4/8). No general superiority claim.",
+    "refs": [
+      [
+        "feature / SHARED_GRAPH_RECONSTRUCTION.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/SHARED_GRAPH_RECONSTRUCTION.md"
+      ],
+      [
+        "feature / bottleneck_attention/README.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/experiments/bottleneck_attention/README.md"
+      ]
+    ]
+  },
+  {
+    "section": "HOW  /  07",
+    "title": "The decisive experiment: discover new compositions",
+    "subtitle": "Do not just optimise another fixed dictionary or supplied polynomial family.",
+    "kind": "two",
+    "blocks": [
+      [
+        "SYNTHETIC → REAL",
+        "Unknown compositional primitives, power-law linear/nonlinear importance, supplied gates, genuine private effects and noise. Then independent measured sequence/activity data."
+      ],
+      [
+        "MATCHED COMPARISON",
+        "Holistic + noise-aware, features-first, iterative abstraction + memory. Equal data/compute/capacity; fresh seeds; IID risk, rare recovery, false positives and complexity."
+      ]
+    ],
+    "take": "Real-data caution: yeast count ridge R² .655 vs motifscan + shoulders .575 (3 splits). Establish a predictive benefit beyond multitask learning, MDL and gradient-starvation remedies.",
+    "refs": [
+      [
+        "feature / RESEARCH_SYNTHESIS.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/RESEARCH_SYNTHESIS.md"
+      ],
+      [
+        "motifscan / analysis/motifscan_shoulder_yeast.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/motifscan-shoulder-pilot/analysis/motifscan_shoulder_yeast.md"
+      ]
+    ]
+  },
+  {
+    "section": "HOW  /  08",
+    "title": "Where to work in the repository",
+    "subtitle": "One research programme; separate workstreams with preserved provenance.",
+    "kind": "repo",
+    "blocks": [
+      [
+        "research-integration",
+        "Organised workstreams, common benchmark catalogue, theory and research documentation.",
+        "https://github.com/jutaipal/self-abstracting-networks/tree/research-integration"
+      ],
+      [
+        "feature-abstraction-benchmark",
+        "Features-first, power-law IID, statistical memory and bottlenecked attention.",
+        "https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark"
+      ],
+      [
+        "grokking-testbed",
+        "Hasse-space / graph rewriting, grokking, contradiction subspaces and real-network pilots.",
+        "https://github.com/jutaipal/self-abstracting-networks/tree/grokking-testbed"
+      ],
+      [
+        "motifscan-shoulder-pilot",
+        "Biological feature discovery, overlapping motifs, pilot code and results.",
+        "https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot"
+      ]
+    ],
+    "take": "Review priorities: one decisive matched benchmark, reusable code extraction and independent reproduction. Private research; novelty and IP unresolved.",
+    "refs": [
+      [
+        "main / README.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/main/README.md"
+      ],
+      [
+        "feature / RESEARCH_SYNTHESIS.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/feature-abstraction-benchmark/RESEARCH_SYNTHESIS.md"
+      ],
+      [
+        "grokking / RESEARCH_PROGRESS.md",
+        "https://github.com/jutaipal/self-abstracting-networks/blob/grokking-testbed/RESEARCH_PROGRESS.md"
+      ]
+    ]
+  }
 ]
