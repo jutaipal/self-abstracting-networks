@@ -8,6 +8,10 @@ permissions:
   contents: read
 jobs:
   pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -30,10 +34,10 @@ jobs:
         run: |
           curl --fail --location --retry 2 -o /tmp/yeast.gz https://raw.githubusercontent.com/de-Boer-Lab/CRM2.0/master/example/HighQuality.pTpA.Glu.test.txt.gz
           echo '37ab263428486b578682bb693228ff099fc7cbe8a2fe240588b1df571661f641  /tmp/yeast.gz' | sha256sum -c -
-          python experiments/motifscan_shoulder/benchmark.py /tmp/yeast.gz /tmp/result --seeds 1
+          python experiments/motifscan_shoulder/benchmark.py /tmp/yeast.gz /tmp/result --seeds 1 --start-seed ${{ matrix.seed }} --top-n 100 --max-k 8 --max-extension 4 --adm --kmers
           cat /tmp/result/shoulder_evidence.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: motifscan-shoulder-pilot
+          name: motifscan-shoulder-pilot-${{ matrix.seed }}
           path: /tmp/result/
