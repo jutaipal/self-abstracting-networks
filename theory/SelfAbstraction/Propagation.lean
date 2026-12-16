@@ -2,6 +2,8 @@ import Mathlib
 
 open scoped BigOperators
 
+noncomputable section
+
 namespace SelfAbstraction.Propagation
 
 /-- Deterministic large-dimensional limit of the independent Gaussian query.
@@ -86,7 +88,7 @@ theorem network_lower {I : Type*} [Fintype I]
     (heigen : ∀ i, (∑ j, K i j * v j) = r * v i)
     (ha : ∀ i, t * v i ≤ a i) (i : I) :
     step r t * v i ≤ networkStep K a i := by
-  have hn : 0 ≤ r * t * v i := by positivity
+  have hn : 0 ≤ r * t * v i := mul_nonneg (mul_nonneg hr ht) (hv i)
   have hs : r * t * v i ≤ ∑ j, K i j * a j := by
     calc
       r * t * v i = t * (∑ j, K i j * v j) := by rw [heigen i]; ring
@@ -98,7 +100,7 @@ theorem network_lower {I : Type*} [Fintype I]
       _ ≤ _ := Finset.sum_le_sum (fun j _ =>
         mul_le_mul_of_nonneg_left (ha j) (hK i j))
   have hp : 0 < 1 + r * t := by positivity
-  have hq : 0 < 1 + r * t * v i := by positivity
+  have hq : 0 < 1 + r * t * v i := by linarith
   have hd : 1 + r * t * v i ≤ 1 + r * t := by
     nlinarith [mul_le_mul_of_nonneg_left (hv1 i) (mul_nonneg hr ht)]
   calc
@@ -156,8 +158,9 @@ theorem network_upper {I : Type*} [Fintype I]
   have hn : 0 ≤ ∑ j, K i j * a j :=
     Finset.sum_nonneg (fun j _ => mul_nonneg (hK i j) (ha0 j))
   unfold networkStep
-  exact le_trans (by simpa only [one_mul] using
-    step_le_linear 1 (∑ j, K i j * a j) (by norm_num) hn) hs
+  have hstep : step 1 (∑ j, K i j * a j) ≤ ∑ j, K i j * a j := by
+    simpa only [one_mul] using (step_le_linear 1 (∑ j, K i j * a j) (by norm_num) hn)
+  exact hstep.trans hs
 
 theorem network_geometric_upper {I : Type*} [Fintype I]
     (K : I → I → ℝ) (v a₀ : I → ℝ) (r t : ℝ)

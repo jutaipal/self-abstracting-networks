@@ -2,6 +2,8 @@ import Mathlib
 
 open scoped BigOperators
 
+noncomputable section
+
 namespace SelfAbstraction.Reconstruction
 
 /-- Squared loss over an arbitrary finite collection of predictions.
