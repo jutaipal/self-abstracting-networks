@@ -81,4 +81,21 @@ theorem numerical_fog (et en : ℝ)
 theorem absent_true_risk (beta noiseRisk : ℝ) (hn : 0 ≤ noiseRisk) :
     beta ^ 2 ≤ beta ^ 2 + noiseRisk := by linarith
 
+/-- A blocking set of K nulls outranks all genuine candidates. For any
+    greedy step before K distinct selections, a blocker remains available.
+    Orthogonality ensures the raw gains are unchanged along the path. -/
+theorem budget_stuck {F : Type*} [DecidableEq F]
+    (truth : F → Prop) (raw : F → ℝ) (pick : F)
+    (blockers chosen : Finset F)
+    (hbudget : chosen.card < blockers.card)
+    (hsep : ∀ i j, truth i → j ∈ blockers → raw i < raw j)
+    (hmax : ∀ j, j ∉ chosen → raw j ≤ raw pick) :
+    ¬ truth pick := by
+  intro ht
+  have hsub : blockers ⊆ chosen := by
+    intro j hj
+    by_contra hn
+    exact (not_lt_of_ge (hmax j hn)) (hsep pick j ht hj)
+  exact (not_lt_of_ge (Finset.card_le_card hsub)) hbudget
+
 end SelfAbstraction.Fog
