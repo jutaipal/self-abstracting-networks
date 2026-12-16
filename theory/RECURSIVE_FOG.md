@@ -58,3 +58,17 @@ A constructive scheme would retain broad statistical memory, discover strong anc
 ## Verification
 
 Previous modules at bf39d15 passed GitHub Actions run 49789210546. The new deterministic Propagation.lean results require the new CI run. No added axioms or sorry. Statistical testing lower bound, Gaussian limit, and finite-horizon probability derivation are mathematical notes, not machine-checked probability results.
+
+## 5. General function-space reconstruction and robustness
+
+The earlier rational proxy example demonstrates a particular escape. For any two predictors f,g and nonnegative observation weights w, squared loss L obeys the exact identity
+
+L((1-t)f+t g)=(1-t)L(f)+t L(g)-t(1-t)||f-g||²_w.
+
+Hence if L(g)<L(f), every point of this path with 0<t<=1 improves on the old graph. This does not assert monotonically decreasing loss between arbitrary interior points: if g is not a least-squares endpoint, the path can overshoot. When g is an expanded-space least-squares fit, f belongs to that space, and the residual y-g is orthogonal to f-g, the identity strengthens to
+
+L((1-t)f+t g)=L(g)+(1-t)²||f-g||²_w.
+
+Now loss decreases monotonically throughout the path. The old and new graphs can be evaluated in parallel before deleting the obsolete graph. These are function-space rewrites, not interpolation in parameter space. Extra working graph capacity is required; a complexity-penalized objective may increase in the interior. If the destination graph has no greater complexity and lower risk, the final penalized objective improves for any nonnegative penalty.
+
+A structural trap is robust to finite errors: if each alternative has population risk at least old risk + gap, and both estimated support risks differ from their corresponding population risks by at most eps, then the estimated alternative still has higher risk whenever 2 eps < gap. In the rational example the minimum one-swap gap is 1/2-2/11=7/22, so eps<7/44 suffices. A validation certificate can accept a coordinated rewrite if an independently valid upper risk bound for the candidate lies below the lower risk bound for the incumbent; use simultaneous confidence bounds or valid adaptive inference if many candidates are evaluated. The deterministic inequality itself does not construct those intervals. Reconstruction.lean formalizes the finite weighted-loss identity, strict improvement, orthogonal refit path, robust order and interval-based acceptance (including a known complexity charge). This generalizes the earlier special four-feature escape to arbitrary finite prediction vectors. It does not show that candidate g is discoverable or that the temporary expansion is computationally tractable.
