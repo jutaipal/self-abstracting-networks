@@ -15,7 +15,7 @@ theorem rectangular_window (m n c lam delta : ℝ)
     lam^2/(m*n) ≤ delta := by
   apply (div_le_iff₀ (mul_pos hm hn)).2
   rw [hl]
-  nlinarith [mul_le_mul_of_nonneg_right hwindow hn]
+  nlinarith [mul_le_mul_of_nonneg_right hwindow hn.le]
 
 /-- Deterministic good-event certificate for one Gaussian query.
     s is its signed parallel component and q its orthogonal squared norm.
