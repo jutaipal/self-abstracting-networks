@@ -45,7 +45,7 @@ def trial_rank(seed,rank,alpha,n):
  # paired one-SE heuristic across contexts, NOT a confidence test for model selection
  acceptable=[]
  for i in range(len(RANKS)):
-  diff=balanced[i]-balanced[bal_i];se=diff.std(ddof=1)/np.sqrt(len(diff))
+  diff=balanced[i]-balanced[bal_i];se=diff.std(ddof=1)/np.sqrt(len(diff));
   if diff.mean()<=se+1e-12:acceptable.append(i)
  pars_i=min(acceptable)
  choices={'local':0,'fixed3':3,'rank_global':RANKS[global_i],'rank_balanced':RANKS[bal_i],'rank_parsimonious':RANKS[pars_i]}
