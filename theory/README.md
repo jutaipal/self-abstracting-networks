@@ -15,7 +15,7 @@
 
 **Interpretation:** with identical data, structural prior, objective and a global solver, features-first has no automatic statistical advantage. Its potential distinctive contribution is a computationally attainable, evidence-anchored sequence of representational changes that discovers and retains genuine features, and enables subsequent discovery. The two strands must be evaluated separately and ultimately connected in an integrated benchmark.
 
-New documents are analytical, not Lean-verified. Existing formal modules and prior experimental results are unchanged. Do not interpret the catalogue threshold as a theorem of gradient-descent failure or the structural trap as a multiple-testing theorem.
+The new Lean modules [Identifiability.lean](SelfAbstraction/Identifiability.lean) and [Tractability.lean](SelfAbstraction/Tractability.lean) formalize deterministic certificates; consult CI for compilation status. Full stochastic/ODE arguments remain analytical. Existing formal modules and prior experimental results are unchanged. Do not interpret the catalogue threshold as a theorem of gradient-descent failure or the structural trap as a multiple-testing theorem.
 
 ## Earlier mathematical foundations and detailed derivations
 

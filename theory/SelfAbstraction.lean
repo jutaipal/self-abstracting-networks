@@ -5,3 +5,5 @@ import SelfAbstraction.Propagation
 import SelfAbstraction.Reconstruction
 import SelfAbstraction.Discovery
 import SelfAbstraction.Collective
+import SelfAbstraction.Identifiability
+import SelfAbstraction.Tractability
