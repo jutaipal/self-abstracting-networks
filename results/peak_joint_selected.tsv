@@ -1,0 +1,12 @@
+method	n	recovered	rare_L1	KL_per_rare	test_gain_per_rare
+NMS_joint	84	29	1.0751	0.3323	0.0834
+greedy_frozen	84	82	0.6177	0.1191	0.2953
+hard_mask	84	19	1.1817	0.3719	0.0363
+local_joint	84	16	1.1204	0.3583	0.0606
+matched_joint	84	84	0.5472	0.0793	0.3358
+multistart_joint	84	84	0.5497	0.0795	0.3357
+oracle_joint	84	84	0.5394	0.0792	0.3358
+shoulder_gated	84	82	0.5424	0.0852	0.3313
+shoulder_joint	84	82	0.5547	0.0870	0.3303
+single	84	0	1.0000	0.4126	0.0000
+subtraction_joint	84	82	0.5894	0.0877	0.3289

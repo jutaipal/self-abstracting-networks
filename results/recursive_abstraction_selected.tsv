@@ -1,0 +1,13 @@
+case	method	rounds	recovered	tail	risk
+shared	local	0	17.275	1.300	0.2288
+shared	cascade	1	26.150	8.200	0.1182
+shared	cascade	2	27.600	9.650	0.1116
+shared	cascade	3	28.225	10.275	0.1095
+shared	cascade	4	28.325	10.375	0.1092
+shared	cascade	5	28.450	10.500	0.1089
+shared	pooled	1	28.725	10.775	0.1078
+shared	joint_als	15	32.100	14.150	0.0871
+unrelated	local	0	17.300	1.625	0.2287
+unrelated	cascade	5	17.200	1.600	0.2290
+unrelated	pooled	1	17.300	1.625	0.2287
+unrelated	joint_als	15	17.175	1.550	0.2286
