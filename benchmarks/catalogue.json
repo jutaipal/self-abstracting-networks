@@ -1,0 +1,105 @@
+[
+  {
+    "id": "iid_fog",
+    "workstream": "features_first",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/FOG_IID.md",
+    "code": "workstreams/features_first/experiments/fog_iid.py",
+    "results": "workstreams/features_first/results/fog_iid_fresh_summary.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "powerlaw_nonlinear",
+    "workstream": "features_first",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/POWERLAW_NONLINEAR.md",
+    "results": "workstreams/features_first/results/powerlaw_nonlinear_selected.tsv",
+    "status": "note_and_summary_only"
+  },
+  {
+    "id": "shared_graph_reconstruction",
+    "workstream": "features_first",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/SHARED_GRAPH_RECONSTRUCTION.md",
+    "results": "workstreams/features_first/results/shared_graph_reconstruction_summary.tsv",
+    "status": "note_and_summary_only"
+  },
+  {
+    "id": "statistical_memory",
+    "workstream": "memory",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/MEMORY_FOG.md",
+    "code": "workstreams/features_first/experiments/memory_fog.py",
+    "results": "workstreams/features_first/results/memory_fog_summary.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "recursive_abstraction",
+    "workstream": "memory",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/recursive_abstraction/README.md",
+    "code": "workstreams/features_first/experiments/recursive_abstraction/cascade.py",
+    "results": "workstreams/features_first/results/recursive_abstraction_selected.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "bottleneck_attention",
+    "workstream": "memory",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/bottleneck_attention/README.md",
+    "code": "workstreams/features_first/experiments/bottleneck_attention/reproduce.py",
+    "results": "workstreams/features_first/results/bottleneck_attention_selected.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "adaptive_rank",
+    "workstream": "memory",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/bottleneck_attention/ADAPTIVE_RANK.md",
+    "code": "workstreams/features_first/experiments/bottleneck_attention/rank_search.py",
+    "results": "workstreams/features_first/results/adaptive_rank_selected.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "grokking",
+    "workstream": "self_abstracting",
+    "source": "grokking-testbed",
+    "note": "workstreams/self_abstracting/RESEARCH_PROGRESS.md",
+    "code": "workstreams/self_abstracting/experiments/grokking_wake_sleep.py",
+    "status": "source_and_progress"
+  },
+  {
+    "id": "real_networks",
+    "workstream": "self_abstracting",
+    "source": "grokking-testbed",
+    "note": "workstreams/self_abstracting/analysis/ick_real_networks.md",
+    "code": "workstreams/self_abstracting/experiments/ick_real_digits.py",
+    "status": "source_and_progress"
+  },
+  {
+    "id": "real_sequence_rewrites",
+    "workstream": "self_abstracting",
+    "source": "grokking-testbed",
+    "note": "workstreams/self_abstracting/analysis/gata4_internal_rewrite.md",
+    "code": "workstreams/self_abstracting/experiments/gata4_internal_rewrite.js",
+    "status": "source_and_progress"
+  },
+  {
+    "id": "crossed_reporter",
+    "workstream": "features_first",
+    "source": "feature-abstraction-benchmark",
+    "note": "workstreams/features_first/experiments/CROSSED_REPORTER_CNN.md",
+    "code": "workstreams/features_first/experiments/crossed_reporter/realistic_motif.py",
+    "results": "workstreams/features_first/results/crossed_reporter_selected.tsv",
+    "status": "source_and_summary"
+  },
+  {
+    "id": "motifscan_yeast",
+    "workstream": "motifscan",
+    "source": "motifscan-shoulder-pilot",
+    "note": "workstreams/motifscan/analysis/motifscan_shoulder_yeast.md",
+    "code": "workstreams/motifscan/experiments/motifscan_shoulder/benchmark.py",
+    "results": "workstreams/motifscan/results/motifscan_shoulder_expanded.json",
+    "status": "source_and_summary_external_dependencies"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "description": "Non-destructive integration snapshot. Original branches and histories retained; copied files use original Git objects. Shared archive stored once. No scientific reruns implied.",
+  "sources": [
+    {
+      "branch": "feature-abstraction-benchmark",
+      "commit": "073a9c7b2e1fed0ab1700f601a082e826f582182"
+    },
+    {
+      "branch": "grokking-testbed",
+      "commit": "28d33d92e277894baa358008507a2d432f727fca"
+    },
+    {
+      "branch": "motifscan-shoulder-pilot",
+      "commit": "3a88854aa4c370d09477271b3d76859a7ff3c6d1"
+    }
+  ],
+  "paths": [
+    {
+      "from": "feature-abstraction-benchmark:experiments,results,research notes",
+      "to": "workstreams/features_first"
+    },
+    {
+      "from": "grokking-testbed:experiments,results,analysis,research notes",
+      "to": "workstreams/self_abstracting"
+    },
+    {
+      "from": "motifscan-shoulder-pilot:branch-specific files only",
+      "to": "workstreams/motifscan"
+    },
+    {
+      "from": "feature-abstraction-benchmark:archive",
+      "to": "archive"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "results": [
+    {
+      "split": 0,
+      "mode": "localmax",
+      "representation": "variants",
+      "features": 20,
+      "shoulders": 0,
+      "mse": 6.751430146317468,
+      "r2": 0.638613804375709,
+      "reb1_mse": 14.641667476147168,
+      "reb1_n": 25,
+      "alpha": 10
+    },
+    {
+      "split": 0,
+      "mode": "localmax",
+      "representation": "families",
+      "features": 3,
+      "shoulders": 0,
+      "mse": 7.7838011434363334,
+      "r2": 0.5833537159150234,
+      "reb1_mse": 30.96584344908987,
+      "reb1_n": 25,
+      "alpha": 1
+    },
+    {
+      "split": 0,
+      "mode": "shoulder",
+      "representation": "variants",
+      "features": 21,
+      "shoulders": 1,
+      "mse": 6.748666586793812,
+      "r2": 0.6387617304063412,
+      "reb1_mse": 14.766706478577571,
+      "reb1_n": 25,
+      "alpha": 10
+    },
+    {
+      "split": 0,
+      "mode": "shoulder",
+      "representation": "families",
+      "features": 3,
+      "shoulders": 1,
+      "mse": 7.831724284868831,
+      "r2": 0.5807885169291312,
+      "reb1_mse": 31.24182417144399,
+      "reb1_n": 25,
+      "alpha": 1
+    }
+  ],
+  "shoulder_evidence": [
+    {
+      "split": 0,
+      "sign": 1,
+      "index": 640,
+      "kmer": "GGAAA",
+      "parent": "TTCCG",
+      "rectangle": [
+        "TTCCG",
+        "TTTCG",
+        "TTCCC",
+        "TTTCC"
+      ],
+      "discovery_z": 4.198929076150312,
+      "confirmation_z": 2.93427509506503,
+      "discovery_excess_z": 5.844802385740641,
+      "confirmation_excess_z": 5.271641770189414,
+      "p": 0.0016716387394781745
+    }
+  ],
+  "run": 49765032395
+}

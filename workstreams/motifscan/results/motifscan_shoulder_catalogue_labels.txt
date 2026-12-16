@@ -1,0 +1,36 @@
+discovery 0 localmax 1 motifs 12 shoulders 0
+catalogue 0 localmax 1 [('TTTTnnnnnnnTTTT', 'TTTTnnnnnnnTTTT', '1'), ('GCGCG', 'GCGCG', '2'), ('TTACCCGA', 'TTACCCGA', '3'), ('CGGCCG', 'CGGCCG', '2'), ('CGCnnnnnnGCG', 'CGCnnnnnnGCG', '2'), ('CGGnnnnCCG', 'CGGnnnnCCG', '2'), ('CGnnGCG', 'CGnnGCG', '2'), ('CGCnnnnnnnAAA', 'CGCnnnnnnnAAA', '2'), ('CGnnnnnnnnCCG', 'CGnnnnnnnnCCG', '2'), ('CGnnnnnnnCGG', 'CGnnnnnnnCGG', '2'), ('CGnnnnnnnnnnCCG', 'CGnnnnnnnnnnCCG', '2'), ('TTCCG', 'TTCCG', '2')]
+ADM catalogue 0 localmax 1 [('TTTTnnnnnnnTTTT', False), ('TATnCGCG', False), ('TCGGGTAA', False), ('CGCnnnnnnnnnCGTT', False), ('GCGCnnnnGTG', False), ('TCCGnnnnnnnnAGA', False), ('CCGGnnnnnnnnnnATC', False), ('AAAnnnnnnnATGC', False), ('GGCnnGGCC', False), ('GAAnnnnnnCCGT', False), ('ACGGnnnnnnTTC', False)]
+discovery 0 localmax -1 motifs 13 shoulders 0
+catalogue 0 localmax -1 [('TAGCT', 'TAGCT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('TAGnnnnCT', 'TAGnnnnCT', '1'), ('TAGnnnnnCT', 'TAGnnnnnCT', '1'), ('TAGnnCT', 'TAGnnCT', '1'), ('ATGGT', 'ATGGT', '1'), ('CTAnnnnnnTG', 'CTAnnnnnnTG', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TGnnnnnCCA', 'TGnnnnnCCA', '1'), ('CTnnnnnnnnnTGG', 'CTnnnnnnnnnTGG', '1'), ('CTnnACT', 'CTnnACT', '1'), ('TAnnnnnnnTAG', 'TAnnnnnnnTAG', '1'), ('CCAnnnnnnnTG', 'CCAnnnnnnnTG', '1')]
+ADM catalogue 0 localmax -1 [('TAGCT', False)]
+discovery 0 shoulder 1 motifs 13 shoulders 1
+catalogue 0 shoulder 1 [('TTTTnnnnnnnTTTT', 'TTTTnnnnnnnTTTT', '1'), ('GCGCG', 'GCGCG', '2'), ('TTACCCGA', 'TTACCCGA', '3'), ('CGGCCG', 'CGGCCG', '2'), ('CGCnnnnnnGCG', 'CGCnnnnnnGCG', '2'), ('CGGnnnnCCG', 'CGGnnnnCCG', '2'), ('CGnnGCG', 'CGnnGCG', '2'), ('CGCnnnnnnnAAA', 'CGCnnnnnnnAAA', '2'), ('CGnnnnnnnnCCG', 'CGnnnnnnnnCCG', '2'), ('CGnnnnnnnCGG', 'CGnnnnnnnCGG', '2'), ('CGnnnnnnnnnnCCG', 'CGnnnnnnnnnnCCG', '2'), ('TTCCG', 'TTCCG', '2'), ('GGAAA', 'GGAAA', '1')]
+ADM catalogue 0 shoulder 1 [('TTTTnnnnnnnTTTT', False), ('TATnCGCG', False), ('TCGGGTAA', False), ('CGCnnnnnnnnnCGTT', False), ('GCGCnnnnGTG', False), ('TCCGnnnnnnnnAGA', False), ('CCGGnnnnnnnnnnATC', False), ('AAAnnnnnnnATGC', False), ('GGCnnGGCC', False), ('GAAnnnnnnCCGT', False), ('ACGGnnnnnnTTC', False)]
+discovery 0 shoulder -1 motifs 13 shoulders 0
+catalogue 0 shoulder -1 [('TAGCT', 'TAGCT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('TAGnnnnCT', 'TAGnnnnCT', '1'), ('TAGnnnnnCT', 'TAGnnnnnCT', '1'), ('TAGnnCT', 'TAGnnCT', '1'), ('ATGGT', 'ATGGT', '1'), ('CTAnnnnnnTG', 'CTAnnnnnnTG', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TGnnnnnCCA', 'TGnnnnnCCA', '1'), ('CTnnnnnnnnnTGG', 'CTnnnnnnnnnTGG', '1'), ('CTnnACT', 'CTnnACT', '1'), ('TAnnnnnnnTAG', 'TAnnnnnnnTAG', '1'), ('CCAnnnnnnnTG', 'CCAnnnnnnnTG', '1')]
+ADM catalogue 0 shoulder -1 [('TAGCT', False)]
+discovery 1 localmax 1 motifs 6 shoulders 0
+catalogue 1 localmax 1 [('CGCGnnnnCGCG', 'CGCGnnnnCGCG', '1'), ('AAAAnnnnnnnTTTT', 'AAAAnnnnnnnTTTT', '2'), ('TGAAAAAG', 'TGAAAAAG', '3'), ('CCGnnnnnnnnCCG', 'CCGnnnnnnnnCCG', '1'), ('CGGnnnnnnCCG', 'CGGnnnnnnCCG', '1'), ('CGnnnnnnCCG', 'CGnnnnnnCCG', '1')]
+ADM catalogue 1 localmax 1 [('AAAAnnnnnTTTT', False), ('GTCnnnnnnCGCG', False), ('CGGGTAA', False), ('TCGnnnnAAAA', False), ('TCGGnnnnnnnnnnTCG', False), ('GATnnnnnnnnnnCCGG', False), ('CGGnnnnnnnnnGTGT', False)]
+discovery 1 localmax -1 motifs 11 shoulders 0
+catalogue 1 localmax -1 [('TAGnnnnnnCT', 'TAGnnnnnnCT', '1'), ('CTAGT', 'CTAGT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('TAGnnnnnnnnnnCT', 'TAGnnnnnnnnnnCT', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TAnTGG', 'TAnTGG', '1'), ('TGGnnCT', 'TGGnnCT', '1'), ('CTAnnnnnnCT', 'CTAnnnnnnCT', '1'), ('CTnnnnnnnnnTAG', 'CTnnnnnnnnnTAG', '1'), ('CTnnACT', 'CTnnACT', '1'), ('TGnnnnnCTA', 'TGnnnnnCTA', '1')]
+ADM catalogue 1 localmax -1 [('TAGnnnnnnCT', False)]
+discovery 1 shoulder 1 motifs 6 shoulders 1
+catalogue 1 shoulder 1 [('CGCGnnnnCGCG', 'CGCGnnnnCGCG', '1'), ('AAAAnnnnnnnTTTT', 'AAAAnnnnnnnTTTT', '2'), ('TGAAAAAG', 'TGAAAAAG', '3'), ('CCGnnnnnnnnCCG', 'CCGnnnnnnnnCCG', '1'), ('CGGnnnnnnCCG', 'CGGnnnnnnCCG', '1'), ('CGnnnnnnCCG', 'CGnnnnnnCCG', '1')]
+ADM catalogue 1 shoulder 1 [('AAAAnnnnnTTTT', False), ('GTCnnnnnnCGCG', False), ('CGGGTAA', False), ('TCGnnnnAAAA', False), ('TCGGnnnnnnnnnnTCG', False), ('GATnnnnnnnnnnCCGG', False), ('CGGnnnnnnnnnGTGT', False)]
+discovery 1 shoulder -1 motifs 11 shoulders 0
+catalogue 1 shoulder -1 [('TAGnnnnnnCT', 'TAGnnnnnnCT', '1'), ('CTAGT', 'CTAGT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('TAGnnnnnnnnnnCT', 'TAGnnnnnnnnnnCT', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TAnTGG', 'TAnTGG', '1'), ('TGGnnCT', 'TGGnnCT', '1'), ('CTAnnnnnnCT', 'CTAnnnnnnCT', '1'), ('CTnnnnnnnnnTAG', 'CTnnnnnnnnnTAG', '1'), ('CTnnACT', 'CTnnACT', '1'), ('TGnnnnnCTA', 'TGnnnnnCTA', '1')]
+ADM catalogue 1 shoulder -1 [('TAGnnnnnnCT', False)]
+discovery 2 localmax 1 motifs 7 shoulders 0
+catalogue 2 localmax 1 [('TTTTTTTT', 'TTTTTTTT', '1'), ('TTACCCGC', 'TTACCCGC', '2'), ('TTAnnnCGCG', 'TTAnnnCGCG', '3'), ('AAAnTTT', 'AAAnTTT', '1'), ('CGnnnnnnnnnnCCG', 'CGnnnnnnnnnnCCG', '3'), ('CGGnnnnnnnnnnCG', 'CGGnnnnnnnnnnCG', '3'), ('TTTTT', 'TTTTT', '1')]
+ADM catalogue 2 localmax 1 [('TTTTTTTT', False), ('TTACCCGC', False), ('ATTTnnnAAAT', False), ('GCAnnnnnnnnnnCGCG', False), ('CCGCnnnnnnCAA', False)]
+discovery 2 localmax -1 motifs 12 shoulders 0
+catalogue 2 localmax -1 [('TAnTAG', 'TAnTAG', '1'), ('TAnnnnCTA', 'TAnnnnCTA', '1'), ('TAGnnnnnnnnnnAG', 'TAGnnnnnnnnnnAG', '1'), ('CTnnnnnnnnnTAG', 'CTnnnnnnnnnTAG', '1'), ('TGGnnnnnnnCT', 'TGGnnnnnnnCT', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TGGnnCT', 'TGGnnCT', '1'), ('TGGnnnnnnCT', 'TGGnnnnnnCT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('CTnnnnnnnTAG', 'CTnnnnnnnTAG', '1'), ('TGnnnnnnnnnnTGG', 'TGnnnnnnnnnnTGG', '1'), ('TAnnnnACT', 'TAnnnnACT', '1')]
+ADM catalogue 2 localmax -1 [('TAnTAG', False)]
+discovery 2 shoulder 1 motifs 7 shoulders 0
+catalogue 2 shoulder 1 [('TTTTTTTT', 'TTTTTTTT', '1'), ('TTACCCGC', 'TTACCCGC', '2'), ('TTAnnnCGCG', 'TTAnnnCGCG', '3'), ('AAAnTTT', 'AAAnTTT', '1'), ('CGnnnnnnnnnnCCG', 'CGnnnnnnnnnnCCG', '3'), ('CGGnnnnnnnnnnCG', 'CGGnnnnnnnnnnCG', '3'), ('TTTTT', 'TTTTT', '1')]
+ADM catalogue 2 shoulder 1 [('TTTTTTTT', False), ('TTACCCGC', False), ('ATTTnnnAAAT', False), ('GCAnnnnnnnnnnCGCG', False), ('CCGCnnnnnnCAA', False)]
+discovery 2 shoulder -1 motifs 12 shoulders 1
+catalogue 2 shoulder -1 [('TAnTAG', 'TAnTAG', '1'), ('TAnnnnCTA', 'TAnnnnCTA', '1'), ('TAGnnnnnnnnnnAG', 'TAGnnnnnnnnnnAG', '1'), ('CTnnnnnnnnnTAG', 'CTnnnnnnnnnTAG', '1'), ('TGGnnnnnnnCT', 'TGGnnnnnnnCT', '1'), ('TGGnnnCT', 'TGGnnnCT', '1'), ('TGGnnCT', 'TGGnnCT', '1'), ('TGGnnnnnnCT', 'TGGnnnnnnCT', '1'), ('TAGnnnnnnnnnCT', 'TAGnnnnnnnnnCT', '1'), ('CTnnnnnnnTAG', 'CTnnnnnnnTAG', '1'), ('TGnnnnnnnnnnTGG', 'TGnnnnnnnnnnTGG', '1'), ('TAnnnnACT', 'TAnnnnACT', '1')]
+ADM catalogue 2 shoulder -1 [('TAnTAG', False)]
