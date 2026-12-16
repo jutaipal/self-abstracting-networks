@@ -53,7 +53,7 @@ def fit(s,y,a,ms,js,mode):
 def intervention(r,m,idx,pairs,pr):
  e=t=0.
  for i,j in itertools.combinations(range(5),2):
-  b=background(r,40);u=b.copy();v=b.copy();w=b.copy();u[:,10:10+len(m[i+3])]=m[i+3];v[:,40:40+len(m[j+3])]=m[j+3];w=u.copy();w[:,40:40+len(m[j+3])]=m[j+3];a=np.zeros((4,P),'f');a[1,pairs[i]]=1;a[2,pairs[j]]=1;a[3,pairs[i]]=1;a[3,pairs[j]]=1
+  b=background(r,40);u=b.copy();v=b.copy();u[:,10:10+len(m[i+3])]=m[i+3];v[:,40:40+len(m[j+3])]=m[j+3];w=u.copy();w[:,40:40+len(m[j+3])]=m[j+3];a=np.zeros((4,P),'f');a[1,pairs[i]]=1;a[2,pairs[j]]=1;a[3,pairs[i]]=1;a[3,pairs[j]]=1
   tr=signal2(w,a,m,idx)-signal2(u,a,m,idx)-signal2(v,a,m,idx)+signal2(b,a,m,idx);z=pr(w,a)-pr(u,a)-pr(v,a)+pr(b,a);e+=np.sum((z-tr)**2);t+=np.sum(tr**2)
  return np.sqrt(e/t)
 
