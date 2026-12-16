@@ -24,6 +24,10 @@ Attention to memory must be bottlenecked through low-dimensional reusable querie
 
 The proposed cycle is **discovery → abstraction → increased statistical power → further discovery → particularisation/reconstruction as needed**. This is a research hypothesis, not an established general-purpose architecture.
 
+## Start here: organised research and eight-slide review
+
+The [research-integration branch](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration) is the new organised working snapshot: source, analysis and results grouped by workstream, with a shared benchmark catalogue and exact source-commit provenance. Start with its [README](https://github.com/jutaipal/self-abstracting-networks/blob/research-integration/README.md), [benchmark catalogue](https://github.com/jutaipal/self-abstracting-networks/blob/research-integration/benchmarks/README.md) and [short why → what → how presentation](https://github.com/jutaipal/self-abstracting-networks/blob/research-integration/docs/ai_ml_review/feature_first_ai_ml_review.pptx). Original branches retain their paths and history; the integration branch is a staged consolidation, not a new unified training API.
+
 ## Main research directions and where to start
 
 | Direction | Entry point |
@@ -42,12 +46,13 @@ These are actual development branches, not independent definitions of the resear
 
 | Branch | Role |
 |---|---|
-| [main](https://github.com/jutaipal/self-abstracting-networks/tree/main) | Default branch; historical wake–sleep snapshot and archive, plus this project overview. Not yet the integrated current implementation. |
+| [main](https://github.com/jutaipal/self-abstracting-networks/tree/main) | Default landing page; historical wake–sleep snapshot and archive. |
+| [research-integration](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration) | Organised cross-branch research snapshot: workstreams, theory, benchmark catalogue, concise deck and provenance. New integration work should start here. |
 | [feature-abstraction-benchmark](https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark) | Features-first discovery, IID fog, gated linear/nonlinear long-tail benchmarks, memory, recursive abstraction and bottlenecked attention. Active research; [draft PR #1](https://github.com/jutaipal/self-abstracting-networks/pull/1) targets main. |
 | [grokking-testbed](https://github.com/jutaipal/self-abstracting-networks/tree/grokking-testbed) | Complementary structural-learning experiments: graph rewrites, grokking, contradiction subspaces, evidence ledgers, shard discovery and real-network/sequence pilots. |
 | [motifscan-shoulder-pilot](https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot) | Specialised application pilot for detecting overlapping/shoulder motif features, with dedicated code, tests and workflow. Also contains inherited structural-learning history. |
 
-No merge, rename or deletion of these branches is implied by this overview.
+Original branches remain available. The integration branch consolidates their relevant source trees without deleting or merging the original branches.
 
 ## Evidence and limitations
 
@@ -60,30 +65,25 @@ No merge, rename or deletion of these branches is implied by this overview.
 
 ## Repository organisation
 
-Current structure: `archive/` preserves historical Python/Lean experiments and results with original names; `experiments/` contains active scripts and experiment notes; `results/` holds selected summaries and some raw results; `docs/` and `analysis/` hold research/review material on the branches that contain them. `SHA256SUMS` preserves snapshot checksums, not a manifest of all subsequent work.
-
-Proposed gradual reorganisation (not implemented yet):
+The first reorganisation is implemented on [research-integration](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration):
 
 ```text
 README.md
+workstreams/
+  self_abstracting/  # original structural-learning source, analysis, results
+  features_first/   # IID fog, nonlinear discovery, source and results
+  memory/           # cross-cutting memory and attention index
+  motifscan/        # application-specific implementation, analysis, results
 docs/
-  theory/           # hypotheses, derivations, related work
-  research/         # synthesis, roadmap, experiment index
-src/
-  self_abstracting/ # graph, abstraction and particularisation
-  features_first/   # proposals, evidence, joint fitting
-  memory/          # statistical memory and bottlenecked access
-benchmarks/
-  synthetic/       # IID fog, power laws, linear/nonlinear, nulls
-  real_data/        # sequence prediction and other measured data
-  baselines/        # matched holistic and constructive controls
-experiments/       # versioned exploratory studies and run configs
-results/           # summaries, run manifests and provenance
-tests/             # exact rewrites, memory equality, statistics
-archive/           # historical snapshot, unchanged
+  theory/           # derivations and hypotheses
+  research/         # synthesis and source-commit provenance
+  ai_ml_review/     # concise editable deck and generator
+benchmarks/         # shared machine-readable study catalogue
+tools/              # layout validation
+archive/            # historical files, preserved unchanged
 ```
 
-Use a shared benchmark interface and split/seed protocol, keep each experiment's source/config/results traceable, and extract reusable implementation only after repeated use. Avoid moving historical files until their imports, documentation, workflows, reproduction commands and checksums have been checked. Research directions should eventually live as modules in one integrated repository rather than permanent divergent Git branches.
+The source workstreams are preserved as Git objects, rather than individually rewritten or refactored. The benchmark catalogue distinguishes studies with committed code from notes/summary-only studies. Legacy scripts and workflows may still require their original branch checkout. The historical SHA256SUMS is not an integration-wide manifest. The next migration stage is a shared executable benchmark interface and tested reusable `src/` modules for features-first discovery, graph rewriting and evidence memory; these are not yet implemented. No code merge into main or visibility change.
 
 ## Reproduction
 
