@@ -24,8 +24,8 @@ if(m==="clock_decay"||m==="active_decay"||m==="active_ledger"){stat=t.q>0?t.s/(s
 let accept=Math.abs(stat)>3.5&&stat2>2.5;
 if(m==="active_ledger"){
 // Hysteresis: only reconsider an established feature when it is observed.
-// Evidence of a sign reversal starts a fresh candidate rather than retaining
-// an obsolete effect indefinitely. Sign changes are not assumed to be known.
+// Loss of evidence during an active observation can demote an established
+// feature. No explicit reset or sign-change detector is implemented.
 if(t.keep&&Math.abs(stat)<1.5&&active[j])t.keep=false;
 if(accept)t.keep=true;
 }else t.keep=accept;
