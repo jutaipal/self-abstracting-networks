@@ -18,3 +18,4 @@ except `convex_shared_head.py`, which recomputes its baseline from scratch.
 | `analyze_dsleep.py` | `grokking_dsleep_*.tsv`, `grokking_mul*_baselines.tsv` | sleep with discovered symmetry (multiplication, addition) |
 | `analyze_signals.py` | `symmetry_sleep_signals_*.tsv` | scrambled-sensor signals: discovered cyclic order, pooled rewrite, forgetting ablation, acceptance gates |
 | `analyze_climb.py` | `grokking_climb_clean30_s5to9*.tsv` | climbing out of the memorising solution (inverted objective, SAM) and the rim distance as a signal |
+| `analyze_attention_bottleneck.py` | `attention_bottleneck.tsv` | bottlenecked attention to memory with input-inferred contexts; pure-noise memorisation control |
