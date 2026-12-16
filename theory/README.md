@@ -57,3 +57,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Extension: recursively discovering invisible computations
 
 [RECURSIVE_DISCOVERY.md](RECURSIVE_DISCOVERY.md) gives a Gaussian rectangular rank-one testing separation and a fixed-depth chain of unknown directions. Discovery.lean adds deterministic alignment and downstream population-risk certificates. The probability derivations are analytical; see CI for proof status.
+
+## Extension: equal-dimensional collective abstraction
+
+[COLLECTIVE_ABSTRACTION.md](COLLECTIVE_ABSTRACTION.md) derives a group-local testing lower bound and a constructive fixed-depth hierarchy with equal dimensions and no individually strong initial matrix. Collective.lean formalizes the deterministic alignment and scaling certificates; probability arguments remain analytical. Supplied group membership and all-data joint controls remain central limitations.

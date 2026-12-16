@@ -4,3 +4,4 @@ import SelfAbstraction.Memory
 import SelfAbstraction.Propagation
 import SelfAbstraction.Reconstruction
 import SelfAbstraction.Discovery
+import SelfAbstraction.Collective
