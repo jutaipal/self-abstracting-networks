@@ -1,0 +1,51 @@
+# Fog escape: mathematical foundations
+
+This first formalisation distinguishes a statistical ranking failure from a structural local optimum. The theorems in the Lean files are intended to be checked by Lake/Mathlib. The probabilistic derivations below are analytical (not yet machine-checked). The claims are conditional on an explicitly specified candidate language, not on arbitrary deep networks.
+
+## 1. Statistical fog, even with IID observations
+
+Fix orthogonal unit-norm candidate columns, grouped in disjoint observation contexts with independent Gaussian errors of SD sigma_j within each context. Conditional on this design, s_j=x_j^T y and z_j=s_j/sigma_j. For a unit-norm candidate and residual with inner product s, the loss at coefficient w is L0-2sw+w²=L0-s²+(w-s)². Its exact optimal gain is sigma_j² z_j². All unselected gains are unchanged by previous orthogonal additions. Population orthogonality alone does not imply this finite-design identity. This is a conditional fixed-design Gaussian sequence model (not a claim of unconditional orthogonal IID random-design columns).
+
+If true scores satisfy T <= z_true² <= U, and at least K null scores satisfy L <= z_null² < T, with sigma_null² L > sigma_true² U, unweighted greedy search cannot select a genuine feature for its first K additions. Any validation-selected prefix of that path has the same defect. A discovery threshold T plus independent confirmation recovers the true support if all true scores pass and all nulls fail at least one stage. Population prediction error of omitting an orthogonal true mechanism is at least its variance contribution, regardless of how selected null coefficients are refitted. Weighted gain removes this particular ranking failure. Lean: Fog.lean (conditional deterministic separation, maximum step, exact coordinate minimization, support equivalence). No formal stochastic guarantee claimed by these lemmas.
+
+### Concrete probabilistic example
+
+One true z~N(6,1), SD 1; 100 null z~N(0,1), SD 10; all discovery projections independent, confirmation true z'~N(6,1) independent. Let event E require 4<=z_true<=8, z'_true>=4, every null |z|<4, at least 10 nulls |z|>.8. On E, every eligible null has gain >64, true gain <=64. Raw greedy first ten additions all miss the signal; threshold z²>=16 with independent same-direction confirmation finds exactly the true term. Let A=P(|Z|<4), B=P(.8<|Z|<4). Exact E probability = [Phi(2)-Phi(-2)] Phi(2) A^100 P(Bin(100,B/A)>=10) = .9268947385 (SciPy). Conditional design distributions assumed; confirmation all nulls need not be examined because none pass discovery. This illustrates a high-probability counterexample, not an empirical neural experiment. If finite columns are only approximately orthogonal, perturbation bounds and adaptive residual covariance are required.
+
+### Asymptotic analytical extension (not Lean-verified)
+
+For M independent null scores, fixed K, fixed SD ratio r>1, let t_M=sqrt(2 log(2 M log M)), delta_M=(log M)^(1/4), true standardized mean mu_M=t_M+delta_M. Threshold |z|>=t_M controls discovery false positives by 1/log M (Gaussian Chernoff/union bound). With probability tending to one true discovery and same-direction independent confirmation pass, and z_true<=b_M=t_M+2delta_M. Each null has probability P(|Z|>b_M/r)=M^(-1/r²+o(1)) by Gaussian tail asymptotics. Expected number M^(1-1/r²+o(1)) diverges; binomial concentration implies at least K with probability tending to one. Therefore raw greedy first K additions miss the true feature with probability tending to one, while feature evidence recovers it. No uniform impossibility claim: change to noise-weighted search, increase the budget, or use other moves and the result may disappear. The changing standardized signal can be realised by increasing sample information; it does not assert a fixed-sample limit for all datasets.
+
+## 2. Exact population structural trap (simplified rational variant)
+
+Let independent centred unit-variance A,B,U,V. Target A+B. Four supplied candidates A, B, P=A+B+U, Q=A+B-U+V. With coefficients a,b,p,q, population excess squared loss is
+
+R=(1-a-p-q)^2+(1-b-p-q)^2+(p-q)^2+q².
+
+Minimum risks (two-slot support, weights jointly and exactly optimized):
+| support | minimum |
+|---|---:|
+| A,B | 0 |
+| A,P or B,P | 1/2 |
+| A,Q or B,Q | 2/3 |
+| P,Q | 2/11 |
+
+For a single slot P gives 2/3; other three minimum risks 1. Greedy first chooses P, then Q. Every single-support replacement of the proxy pair worsens even population risk. Thus a strict one-swap local minimum for a two-slot budget. No finite-sample noise is necessary. Exhaustive two-slot search solves it, and the full continuous coefficient space is convex; this is not failure of an exact global minimizer. This example is a rational variant of the earlier proxy benchmark, not its numerical data.
+
+## 3. A self-abstracting escape using broad statistical memory
+
+Store G=X^T X, h=X^T y, s=y^T y for the full available feature language, even when only two slots are executable. Memory.lean proves finite-sample SSE=s-2h^T w+w^T G w. This is sufficient for re-evaluating and jointly fitting every support in that language. It does not discover features outside that language.
+
+In the proxy example the population Gram is positive definite: the four columns span the independent A,B,U,V directions. Joint conditional fitting across all four therefore identifies the unique zero-risk solution (1,1,0,0), rather than ranking proxies by marginal gain. Structural.lean proves uniqueness directly by the sum of squares. Temporarily expand the graph to four slots and follow w(t)=(t,t,(1-t)6/11,(1-t)4/11) for 0<=t<=1. Exact population risk is 2(1-t)^2/11, strictly below old risk at every t>0. At t=1 delete the zero proxy weights. This proves existence of a prediction-improving path and a concrete memory-based algorithm (full conditional fit, then remove zero-weight directions) within a supplied dictionary. Complexity temporarily increases; a complexity-penalized objective need not decrease along the path. Finite-sample fitting, independent confirmation, unknown nonlinear primitives and compact/sketched memory need further theory. No advantage over full regression, exhaustive search or features-first restart is claimed.
+
+## 4. Next formal results
+
+- General finite-dimensional Gram minimization/Schur complement and identifiability under nonorthogonal features.
+- Probability of fog with independent scores (then correlated designs); actual budget-invariant greedy trace and risk bound.
+- Statistical abstraction reduces dimensionality and can increase power; prove the projection risk identity, scalar propagation recurrence, then coupled graph thresholds.
+- Define a discovery capacity with valid adaptive testing, private residuals and independent information. Prove when an abstraction strictly increases future discovery capacity rather than assume it.
+- Compare self-reconstruction with full feature-first restart: current exact memory result establishes equivalence, not superiority.
+
+## Build
+
+From theory/: lake update; lake exe cache get; lake build. Toolchain and Mathlib pinned. The CI build is the authority for formal verification. No sorry or added axioms are intended. See the workflow result before describing proofs as machine-checked. Keep repository private.

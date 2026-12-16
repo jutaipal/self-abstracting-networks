@@ -1,0 +1,30 @@
+name: Verify formal fog theory
+on:
+  push:
+    branches: [formal-fog-theory]
+    paths: ['theory/**', '.github/workflows/lean-theory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: theory
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        run: lake update
+      - name: Fetch mathlib cache
+        run: lake exe cache get
+      - name: Check proofs
+        run: |
+          lake build
+          grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' SelfAbstraction SelfAbstraction.lean && exit 1 || true
+          lake env lean SelfAbstraction.lean
