@@ -53,3 +53,7 @@ From theory/: lake update; lake exe cache get; lake build. Toolchain and Mathlib
 ## Extension: shared information and recursive fog escape
 
 See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower bound, anchor-based power separation, finite-horizon independent-query guarantee and deterministic coupled graph propagation. The preceding three modules passed CI at bf39d15. New Propagation.lean proofs have their own CI status; the Gaussian derivations remain analytical.
+
+## Extension: recursively discovering invisible computations
+
+[RECURSIVE_DISCOVERY.md](RECURSIVE_DISCOVERY.md) gives a Gaussian rectangular rank-one testing separation and a fixed-depth chain of unknown directions. Discovery.lean adds deterministic alignment and downstream population-risk certificates. The probability derivations are analytical; see CI for proof status.

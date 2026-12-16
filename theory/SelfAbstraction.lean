@@ -3,3 +3,4 @@ import SelfAbstraction.Structural
 import SelfAbstraction.Memory
 import SelfAbstraction.Propagation
 import SelfAbstraction.Reconstruction
+import SelfAbstraction.Discovery
