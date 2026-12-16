@@ -1,4 +1,23 @@
-# Fog escape: mathematical foundations
+# Mathematical framework: two complementary strands
+
+**Principal distinction:** statistical identifiability/discovery power asks whether genuine features can be inferred from the observations at controlled error; optimisation tractability asks whether a specified learner can reach a good solution given that evidence. Neither entails the other.
+
+| Strand | Main document | What is established under assumptions | What is not established |
+|---|---|---|---|
+| A — Statistical identifiability and discovery power | [STATISTICAL_IDENTIFIABILITY.md](STATISTICAL_IDENTIFIABILITY.md) | Independent-catalogue multiplicity threshold, power-law detection frontier, projection variance/bias and local noise perturbation | Same-data two-stage selection magically reduces multiplicity; universal statistical advantage |
+| B — Optimisation tractability and anchored learning | [OPTIMISATION_TRACTABILITY.md](OPTIMISATION_TRACTABILITY.md) | Equal-curvature trajectory identity; regularised factorized strict local minimum and attracting basin; same-objective finite feature proposal | All holistic optimizers fail; globally optimal feature discovery; universal convergence |
+
+## Where existing mathematics belongs
+
+- **Statistical strand:** [RECURSIVE_FOG.md](RECURSIVE_FOG.md), [RECURSIVE_DISCOVERY.md](RECURSIVE_DISCOVERY.md), [COLLECTIVE_ABSTRACTION.md](COLLECTIVE_ABSTRACTION.md), and [UNGROUPED_ABSTRACTION.md](UNGROUPED_ABSTRACTION.md) develop detection, shared directions and recursive information under specified models. Propagation/Discovery/Collective Lean modules certify deterministic parts, not all probabilistic claims.
+- **Optimisation strand:** [Structural.lean](SelfAbstraction/Structural.lean) gives the exact discrete one-swap trap and temporary expansion path. The new three-factor example addresses continuous gradient flow instead. [Fog.lean](SelfAbstraction/Fog.lean) is a mixed result: statistical evidence is available, but raw greedy loss ranking can miss it under uneven noise.
+- **Bridge:** [Memory.lean](SelfAbstraction/Memory.lean) gives exact empirical loss reconstruction within a specified feature language; [Reconstruction.lean](SelfAbstraction/Reconstruction.lean) supplies structural certificates. Anchored feature coordinates reduce gradient-noise exposure when independently established, but need not remove all optimisation barriers. Correct abstraction can make later discoveries statistically possible; discovering and accepting it is an algorithmic task.
+
+**Interpretation:** with identical data, structural prior, objective and a global solver, features-first has no automatic statistical advantage. Its potential distinctive contribution is a computationally attainable, evidence-anchored sequence of representational changes that discovers and retains genuine features, and enables subsequent discovery. The two strands must be evaluated separately and ultimately connected in an integrated benchmark.
+
+New documents are analytical, not Lean-verified. Existing formal modules and prior experimental results are unchanged. Do not interpret the catalogue threshold as a theorem of gradient-descent failure or the structural trap as a multiple-testing theorem.
+
+## Earlier mathematical foundations and detailed derivations
 
 This first formalisation distinguishes a statistical ranking failure from a structural local optimum. The theorems in the Lean files are intended to be checked by Lake/Mathlib. The probabilistic derivations below are analytical (not yet machine-checked). The claims are conditional on an explicitly specified candidate language, not on arbitrary deep networks.
 
