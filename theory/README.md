@@ -49,3 +49,7 @@ In the proxy example the population Gram is positive definite: the four columns 
 ## Build
 
 From theory/: lake update; lake exe cache get; lake build. Toolchain and Mathlib pinned. The CI build is the authority for formal verification. No sorry or added axioms are intended. See the workflow result before describing proofs as machine-checked. Keep repository private.
+
+## Extension: shared information and recursive fog escape
+
+See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower bound, anchor-based power separation, finite-horizon independent-query guarantee and deterministic coupled graph propagation. The preceding three modules passed CI at bf39d15. New Propagation.lean proofs have their own CI status; the Gaussian derivations remain analytical.
