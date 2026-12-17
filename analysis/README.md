@@ -23,3 +23,4 @@ except `convex_shared_head.py`, which recomputes its baseline from scratch.
 | `analyze_feature_umap.py` | `feature_umap_lfc*.tsv` | features-first UMAP-style maps on simulated counts: rare type, nuisance cycle, module tethering |
 | `plot_sequence_feature_map.py` | `sequence_feature_map_*` | 7-mer enrichment (active vs shuffled) with confirmation; sequence maps |
 | `plot_huddinge_kmer_map.py`, `plot_huddinge_trees.py` | `huddinge_kmer_map*` | Huddinge-distance layout of 7-mers and climbing-tree motif families coloured by enrichment |
+| `plot_sequence_read_clusters.py` | `sequence_read_clusters*` | reads clustered by Huddinge motif families (presence, evidence weight, position): maps, combinations, positions, barcodes |
