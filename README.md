@@ -1,3 +1,5 @@
+Under construction, AI generated with concept-level guidance from J. Taipale
+
 # Self-abstracting networks
 
 ## Objective
