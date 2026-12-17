@@ -19,3 +19,4 @@ import SelfAbstraction.ConstructiveAbstraction
 import SelfAbstraction.EfficiencyTransfer
 import SelfAbstraction.CompositionalTransfer
 import SelfAbstraction.NonlinearComposition
+import SelfAbstraction.AccessibleSignal
