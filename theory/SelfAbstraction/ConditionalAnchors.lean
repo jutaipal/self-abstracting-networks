@@ -41,12 +41,11 @@ theorem conditional_energy {I : Type*} [Fintype I] (p g : I → ℝ)
       intro i hi
       ring
     _ = a^2 + (∑ i, p i * (g i)^2) := by
-      simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
-      rw [hp]
-      have h := conditional_orthogonal p g a hg
-      rw [← Finset.sum_mul] at h
-      rw [h]
-      ring
+      have ha : (∑ i, p i * a^2) = a^2 := by
+        rw [← Finset.sum_mul, hp, one_mul]
+      have hc : (∑ i, 2*(p i*a*g i)) = 0 := by
+        rw [← Finset.mul_sum, conditional_orthogonal p g a hg, mul_zero]
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ha, hc, add_zero]
 
 /-- Finite-sample conditional least-squares gain. Here h is the inner
     product of the residual with an anchor-preserving feature; q is
