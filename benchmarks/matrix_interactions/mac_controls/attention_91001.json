@@ -1,0 +1,33 @@
+{
+  "iid_excess_mse": 0.7534297108650208,
+  "iid_mse": 4.597583770751953,
+  "main_recovered": 40,
+  "main_total": 40,
+  "pair_recovered": 3,
+  "pair_total": 3,
+  "pair_effects": [
+    5.558632850646973,
+    -5.0508527755737305,
+    5.460261344909668
+  ],
+  "null_pair_rms": 0.33387070894241333,
+  "null_main_rms": 0.4467359483242035,
+  "rank_bin_recovery": [
+    0.9012411343516401,
+    0.8837851853114058,
+    0.9215919300657174,
+    0.8777977203395281
+  ],
+  "config": {
+    "model": "attention",
+    "seed": 91001,
+    "condition": "enriched",
+    "width": 64,
+    "batch": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "best_epoch": 12,
+  "best_val_mse": 4.983006954193115,
+  "parameters": 621058
+}

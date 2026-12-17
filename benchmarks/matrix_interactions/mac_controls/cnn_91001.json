@@ -1,0 +1,33 @@
+{
+  "iid_excess_mse": 0.8394927978515625,
+  "iid_mse": 4.602851390838623,
+  "main_recovered": 40,
+  "main_total": 40,
+  "pair_recovered": 2,
+  "pair_total": 3,
+  "pair_effects": [
+    5.254633903503418,
+    -1.534674882888794,
+    3.424354314804077
+  ],
+  "null_pair_rms": 0.13351674377918243,
+  "null_main_rms": 0.3647961914539337,
+  "rank_bin_recovery": [
+    1.0211904909264151,
+    0.9281851253394929,
+    0.9853256555956037,
+    0.8571214352288153
+  ],
+  "config": {
+    "model": "cnn",
+    "seed": 91001,
+    "condition": "enriched",
+    "width": 64,
+    "batch": 128,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "best_epoch": 5,
+  "best_val_mse": 5.06685209274292,
+  "parameters": 600194
+}
