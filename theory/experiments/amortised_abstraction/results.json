@@ -1,0 +1,396 @@
+{
+  "config": {
+    "J": 8,
+    "L": 3,
+    "lambda": 1,
+    "alpha": 0.05,
+    "rep": 3000,
+    "seed": 1729
+  },
+  "rows": [
+    {
+      "scenario": "shared",
+      "n": 100,
+      "oracle_gain": 0.9999999999999982,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0.646,
+          "false": 0.646,
+          "gain": -0.32300000000000006,
+          "size": 3.23
+        },
+        "bundle_naive": {
+          "accept": 0.935,
+          "false": 0.007666666666666666,
+          "gain": 0.8671666666666665,
+          "size": 7.344333333333333
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0.09566666666666666,
+          "false": 0,
+          "gain": 0.09566666666666665,
+          "size": 0.7653333333333333
+        }
+      }
+    },
+    {
+      "scenario": "shared",
+      "n": 400,
+      "oracle_gain": 0.9999999999999982,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0.24066666666666667,
+          "false": 0.24066666666666667,
+          "gain": -0.12033333333333335,
+          "size": 1.2033333333333334
+        },
+        "bundle_naive": {
+          "accept": 0.9983333333333333,
+          "false": 0,
+          "gain": 0.9983333333333332,
+          "size": 7.986666666666666
+        },
+        "bundle_certified": {
+          "accept": 0.005666666666666667,
+          "false": 0,
+          "gain": 0.0056666666666666575,
+          "size": 0.04533333333333334
+        },
+        "fixed_full_certified": {
+          "accept": 0.5686666666666667,
+          "false": 0,
+          "gain": 0.5686666666666665,
+          "size": 4.549333333333333
+        }
+      }
+    },
+    {
+      "scenario": "shared",
+      "n": 1600,
+      "oracle_gain": 0.9999999999999982,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0.0026666666666666666,
+          "false": 0.0026666666666666666,
+          "gain": -0.0013333333333333357,
+          "size": 0.013333333333333334
+        },
+        "bundle_naive": {
+          "accept": 1,
+          "false": 0,
+          "gain": 0.9999999999999999,
+          "size": 8
+        },
+        "bundle_certified": {
+          "accept": 0.6553333333333333,
+          "false": 0,
+          "gain": 0.6553333333333332,
+          "size": 5.242666666666667
+        },
+        "fixed_full_certified": {
+          "accept": 0.9996666666666667,
+          "false": 0,
+          "gain": 0.9996666666666665,
+          "size": 7.997333333333334
+        }
+      }
+    },
+    {
+      "scenario": "shared",
+      "n": 6400,
+      "oracle_gain": 0.9999999999999982,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 1,
+          "false": 0,
+          "gain": 0.9999999999999999,
+          "size": 8
+        },
+        "bundle_certified": {
+          "accept": 1,
+          "false": 0,
+          "gain": 0.9999999999999999,
+          "size": 8
+        },
+        "fixed_full_certified": {
+          "accept": 1,
+          "false": 0,
+          "gain": 0.9999999999999999,
+          "size": 8
+        }
+      }
+    },
+    {
+      "scenario": "subcritical",
+      "n": 100,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0.014666666666666666,
+          "false": 0.014666666666666666,
+          "gain": -0.02566666666666666,
+          "size": 0.07333333333333333
+        },
+        "bundle_naive": {
+          "accept": 0.093,
+          "false": 0.093,
+          "gain": -0.10424999999999998,
+          "size": 0.699
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "subcritical",
+      "n": 400,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0.0026666666666666666,
+          "false": 0.0026666666666666666,
+          "gain": -0.002666666666666662,
+          "size": 0.021333333333333333
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "subcritical",
+      "n": 1600,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "subcritical",
+      "n": 6400,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "null",
+      "n": 100,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "null",
+      "n": 400,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "null",
+      "n": 1600,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    },
+    {
+      "scenario": "null",
+      "n": 6400,
+      "oracle_gain": 0,
+      "local_oracle_gain": 0,
+      "methods": {
+        "local5": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_naive": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "bundle_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        },
+        "fixed_full_certified": {
+          "accept": 0,
+          "false": 0,
+          "gain": 0,
+          "size": 0
+        }
+      }
+    }
+  ]
+}
