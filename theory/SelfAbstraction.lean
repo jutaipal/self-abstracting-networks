@@ -18,3 +18,4 @@ import SelfAbstraction.AmortisedAbstraction
 import SelfAbstraction.ConstructiveAbstraction
 import SelfAbstraction.EfficiencyTransfer
 import SelfAbstraction.CompositionalTransfer
+import SelfAbstraction.NonlinearComposition
