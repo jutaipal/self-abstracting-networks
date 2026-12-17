@@ -1,0 +1,16 @@
+--- run.py	2026-12-17 20:31:57.325045016 +0000
++++ run.py	2026-12-17 20:31:57.335731675 +0000
+@@ -47,11 +47,12 @@
+     m.eval()
+     with torch.no_grad():return torch.cat([(m(z)+m(z.flip((1,2))))/2 for z in x.split(256)]).numpy()
+ def fit(m,x,y,v,yv,seed,epochs):
+-    r=np.random.default_rng(seed);y=torch.tensor(y,dtype=torch.float32);opt=torch.optim.AdamW(m.parameters(),lr=.002,weight_decay=.001);best=(1e30,None,0);trace=[]
++    r=np.random.default_rng(seed);y=torch.tensor(y,dtype=torch.float32);opt=torch.optim.AdamW(m.parameters(),lr=.002,weight_decay=.001);best=(1e30,None,0);trace=[];sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs)
+     for e in range(epochs):
+         m.train()
+         for i in np.array_split(r.permutation(len(x)),math.ceil(len(x)/128)):
+             z=x[i];z=z.flip((1,2)) if r.random()<.5 else z;opt.zero_grad();loss=F.mse_loss(m(z),y[i]);loss.backward();opt.step()
++        sched.step()
+         vloss=float(np.mean((predict(m,v)-yv)**2));trace.append(vloss)
+         if vloss<best[0]:best=(vloss,copy.deepcopy(m),e+1)
+         print('epoch',e+1,vloss,flush=True)
