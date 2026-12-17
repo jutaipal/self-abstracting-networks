@@ -1,0 +1,11 @@
+kind	method	mse	auc	pair_accuracy	weak_motifs_recovered_of_5	true_gate_fraction	family_features	interaction_features
+synthetic	one_pass	2.290242			0.000000	0.000000	4.000000	9.000000
+synthetic	broad_bank	1.446269			5.000000	1.000000	1.666667	12.000000
+synthetic	recursive_exact	1.261093			5.000000	0.000000	0.000000	0.000000
+synthetic	recursive_full	1.039638			5.000000	1.000000	1.000000	5.000000
+synthetic	greedy_full	1.054118			5.000000	1.000000	0.000000	6.000000
+Sahu	one_pass	0.837426	0.638626	0.641475			4.000000	5.666667
+Sahu	broad_bank	0.804981	0.669283	0.666758			4.000000	0.000000
+Sahu	recursive_exact	0.828304	0.633724	0.634903			0.000000	0.000000
+Sahu	recursive_full	0.806616	0.670517	0.666758			4.000000	0.000000
+Sahu	greedy_full	0.803291	0.672771	0.671869			4.000000	0.333333
