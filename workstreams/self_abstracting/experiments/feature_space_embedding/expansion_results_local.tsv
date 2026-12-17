@@ -1,0 +1,19 @@
+case	seed	method	groups	true_coordinates	false_coordinates	best_overlap_by_prevalence	macro_ap	rare_ap
+synthetic	6200	pair_cliques	5	32	0	[8, 8, 8, 6, 2]	0.8107487266118796	0.21316942694574273
+synthetic	6200	aggregate_expansion	5	40	0	[8, 8, 8, 8, 8]	0.9463354079368609	0.8088108974358974
+synthetic	6200	single_expansion	5	38	0	[8, 8, 8, 8, 6]	0.9140828105324814	0.6458009604239112
+synthetic	6201	pair_cliques	5	32	0	[8, 8, 8, 6, 2]	0.8100426382097338	0.22452937910177784
+synthetic	6201	aggregate_expansion	5	40	0	[8, 8, 8, 8, 8]	0.9553123068451759	0.8760398724082935
+synthetic	6201	single_expansion	5	40	0	[8, 8, 8, 8, 8]	0.9553123068451759	0.8760398724082935
+synthetic	6202	pair_cliques	4	31	0	[8, 8, 8, 7, 0]	0.7851434194378679	0.033206552706552706
+synthetic	6202	aggregate_expansion	4	32	0	[8, 8, 8, 8, 0]	0.7830000133220294	0.022145109632914516
+synthetic	6202	single_expansion	4	32	1	[8, 8, 8, 8, 0]	0.7811175488580758	0.023502421742415798
+synthetic	6203	pair_cliques	4	30	0	[8, 8, 8, 6, 0]	0.7716761273837409	0.026762833381129912
+synthetic	6203	aggregate_expansion	4	32	0	[8, 8, 8, 8, 0]	0.7764185187723501	0.021490440626417966
+synthetic	6203	single_expansion	4	32	0	[8, 8, 8, 8, 0]	0.7764185187723501	0.021490440626417966
+null	6200	pair_cliques	0	0	0	[0, 0, 0, 0, 0]		
+null	6200	aggregate_expansion	0	0	0	[0, 0, 0, 0, 0]		
+null	6200	single_expansion	0	0	0	[0, 0, 0, 0, 0]		
+null	6201	pair_cliques	0	0	0	[0, 0, 0, 0, 0]		
+null	6201	aggregate_expansion	0	0	0	[0, 0, 0, 0, 0]		
+null	6201	single_expansion	0	0	0	[0, 0, 0, 0, 0]		
