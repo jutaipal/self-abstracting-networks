@@ -80,3 +80,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Extension: equal-dimensional collective abstraction
 
 [COLLECTIVE_ABSTRACTION.md](COLLECTIVE_ABSTRACTION.md) derives a group-local testing lower bound and a constructive fixed-depth hierarchy with equal dimensions and no individually strong initial matrix. Collective.lean formalizes the deterministic alignment and scaling certificates; probability arguments remain analytical. Supplied group membership and all-data joint controls remain central limitations.
+
+## Extension: interacting shared computations (optimisation strand)
+
+[SHARED_COMPUTATION_TRAP.md](SHARED_COMPUTATION_TRAP.md) gives a nonzero, full-dimensional strict local minimum of a rank-one shared predictor and a paired sign rewrite that reduces the unchanged population objective. [SharedTrap.lean](SelfAbstraction/SharedTrap.lean) contains the deterministic certificates; check CI for compilation. This is distinct from statistical detectability and the earlier independent zero trap.
