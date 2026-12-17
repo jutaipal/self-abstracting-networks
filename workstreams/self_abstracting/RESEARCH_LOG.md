@@ -33,3 +33,6 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R009 — motif-first Sahu sequence maps (protocol)
 [Protocol and source](experiments/sahu_sequence_map). Exact local files absent from motifscan checkout, original public archive identified. Pinned motifscan discovery and independent confirmation, held-out motif/k-mer UMAP, synthetic smoke test and separate archive inventory. No biological results yet.
+
+## R008 — completed biological results
+[Interpretation and full data links](experiments/single_cell_feature_map/RESULTS.md). Negative result: conventional RNA PCA/UMAP macro AP .8446 vs aggregate .5480; ATAC LSI/UMAP .7294 vs aggregate .2352. Rare AP .7388 vs .3515, .5766 vs .1026 respectively. Hybrid .7237/.5892; no improvement over baseline. Aggregate vs single-anchor similar, both poor in ATAC. 115 RNA and 42 ATAC cores. All outputs committed. Single donor, transferred labels, binary depth-stratified scores and candidate prevalence filtering limit biological interpretation. Preserve this negative result.
