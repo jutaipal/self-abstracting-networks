@@ -50,7 +50,7 @@ def population(theta,bank,heads,p):
         te.append(np.sum((C-t)**2));e.append(np.sum((a-u*h[0])**2)+np.sum((b-np.outer(u,v@q))**2)+te[-1])
     return np.dot(p,e),np.dot(p,te),np.mean(np.array(te)[J//2:])
 
-def run(seed,alpha,case):
+def run(seed,alpha,case,raw=False):
     rng=np.random.default_rng(seed); p=np.arange(1,J+1,dtype=float)**(-alpha);p/=p.sum()
     u=rng.normal(size=D);u/=np.linalg.norm(u); V=np.linalg.qr(rng.normal(size=(D,R)))[0];W=np.linalg.qr(rng.normal(size=(D,R)))[0]
     theta=[]; private=[]; null=[]
@@ -82,9 +82,12 @@ def run(seed,alpha,case):
     for z,T in zip(q,t):
         v=top(np.outer(z,z)+T@T.T,R); w=top(T.T@v@v.T@T,R);local.append((uh,v,w))
     banks={'local':local,'triple_only':[(uh,vt,wt)]*J,'cascade':[(uh,vp,ws)]*J,'joint_moments':[(uh,vj,wj)]*J,'oracle':[(u,V,W)]*J}
+    if raw:
+        from raw_joint import joint_banks
+        banks['joint_raw']=joint_banks(A,B,uh,[(vp,ws),(vt,wt)])
     # Same shared u and known width; independent private fallback selected on B.
     fits={k:fit_bank(A,B,b) for k,b in banks.items()}
-    for k in ('cascade','joint_moments'):
+    for k in ('cascade','joint_moments')+ (('joint_raw',) if raw else ()):
         shared=banks[k]; sh,shv=fits[k]; lh,lv=fits['local']; ix=lv<shv
         banks[k+'_adaptive']=[local[j] if ix[j] else shared[j] for j in range(J)];fits[k+'_adaptive']=([lh[j] if ix[j] else sh[j] for j in range(J)],np.minimum(lv,shv))
     rows=[]
