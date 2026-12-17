@@ -96,3 +96,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Learning spectrum: features-first, holistic and post-hoc abstraction
 
 [LEARNING_SPECTRUM.md](LEARNING_SPECTRUM.md) treats self-abstraction as interleaved fitting and representational reconstruction between the two extremes, with post-hoc extraction as a limiting schedule. [PostHoc.lean](SelfAbstraction/PostHoc.lean) formalizes deterministic feature-span invariance and residual cross-moment reconstruction (see CI). The [learning-spectrum benchmark](experiments/learning_spectrum/README.md) shows that data-supported post-hoc repair and mid-training rewriting can match features-first plus joint fitting, but model-derived extraction alone cannot recover the missing features in this pilot. No general advantage over the two extremes is established.
+
+## Evidence for an intermediate learning schedule: signal-induced masking
+
+[SIGNAL_MASKING.md](SIGNAL_MASKING.md) gives an analytical variance calculation for weak feature evidence before and after independent nuisance fitting, and links it to the [masked-interactions benchmark](experiments/masked_interactions/README.md). With strong common signal, partial feature fitting followed by residual discovery and joint fitting beats tested one-pass features-first and restarted fixed-graph controls; lower masking is a negative control. No universal superiority or unique statistical mechanism claimed.
