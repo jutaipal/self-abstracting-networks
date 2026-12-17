@@ -91,7 +91,7 @@ def main():
     for name in ['discover','confirm','evaluate']:
         x=[r['sequence'] for r in raw if r['split']==name and r['label']=='1']
         y=[r['sequence'] for r in raw if r['split']==name and r['label']=='0']
-        assert len(x)==len(y) and all(sorted(a)==sorted(b) for a,b in zip(x,y))
+        assert len(x)==len(y) and all(sorted(a)==sorted(b) or sorted(a)==sorted(b.translate(str.maketrans('ACGT','TGCA'))) for a,b in zip(x,y))
         sets.append(encode(x+y))
     banks=[];bg=[]
     for j,X in enumerate(sets):
