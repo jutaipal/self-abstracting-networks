@@ -115,7 +115,9 @@ def evaluate(name,fn,fx,tx,truth,y,a,b,A,B,delta,ids,beta,prob,X,seed,bank=None)
     rows=[]
     for j in range(M):
         s=slice(j*64,(j+1)*64); t=delta[s]; v=d[s]; signal=float(np.mean(t*t))
-        rows.append(dict(seed=seed,method=name,rank=j+1,motif=word(ids[j]),beta=float(beta[j]),implant_p=float(prob[j]),train_carriers=int(X[:,ids[j]].sum()),truth_delta=float(t.mean()),pred_delta=float(v.mean()),delta_mse=float(np.mean((v-t)**2)),delta_truth_energy=signal,relative_skill=float(1-np.mean((v-t)**2)/signal) if signal>1e-8 else None,identity_selected=bool(ids[j] in bank) if bank is not None else None))
+        changes=(B[s][:,ids]-A[s][:,ids]).toarray(); clean=(changes[:,j]==1)&(np.count_nonzero(changes,axis=1)==1)
+        cv=v[clean]; ct=t[clean]; clean_mse=float(np.mean((cv-ct)**2)) if len(cv) else None
+        rows.append(dict(seed=seed,method=name,rank=j+1,motif=word(ids[j]),beta=float(beta[j]),implant_p=float(prob[j]),train_carriers=int(X[:,ids[j]].sum()),truth_delta=float(t.mean()),pred_delta=float(v.mean()),delta_mse=float(np.mean((v-t)**2)),delta_truth_energy=signal,relative_skill=float(1-np.mean((v-t)**2)/signal) if signal>1e-8 else None,clean_n=int(clean.sum()),clean_pred_delta=float(cv.mean()) if len(cv) else None,clean_delta_mse=clean_mse,clean_recovery=float(cv.mean()/beta[j]) if len(cv) and beta[j] else None,identity_selected=bool(ids[j] in bank) if bank is not None else None))
     return dict(method=name,seed=seed,iid_excess=float(np.mean((p-truth)**2)),iid_mse=float(np.mean((p-y)**2)),rows=rows)
 def run(seed,backend,epochs):
     ids,beta,prob,x,X,t,y,a,b,A,B,d=data(seed)
@@ -126,6 +128,28 @@ def run(seed,backend,epochs):
     # Discovery uses first 4500 only; validation chooses shrinkage, not identities.
     bank=discover(Xtr[:4500],y[:4500],x[:4500],32,backend)
     ff,_=fit_bank(Xtr,y[tr],bank,Xva,y[va]);record("features_first_"+backend,lambda Z,z:ff(Z),bank)
+    if backend=="motifscan":
+        import tss_motif as tm
+        import motifteach as mt
+        # Build empirical multinomial PWMs separately for positive and negative expression.
+        pfms=[]; pids=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            order=np.argsort(y[:4500]); paths=[Path(tmp)/"hi.seq",Path(tmp)/"lo.seq"]
+            for path,ix in zip(paths,(order[-1500:],order[:1500])):
+                path.write_text("\n".join(''.join(ABC[row]) for row in x[ix])+"\n")
+            for j,k in enumerate(bank):
+                sign=int(np.asarray(Xtr[:4500,int(k)].T@(y[:4500]-y[:4500].mean())).item()<0)
+                q=tm.build_motifs(str(paths[sign]),str(paths[1-sign]),[word(int(k))],mismatches=1,threads=2)["motifs"][0]
+                c=np.maximum(np.asarray(q["counts"],dtype=float)[:,5:5+K],0)+1
+                pfms.append(c);pids.append(k)
+        filters=torch.tensor(mt.pwm_filters(pfms,width=K,strands=2,scale=1.),dtype=torch.float32)
+        def pwm(z):
+            with torch.no_grad():
+                return np.concatenate([F.conv1d(a,filters).amax(-1).reshape(len(a),2,-1).amax(1).numpy() for a in z.split(128)])
+        trainp,valp=pwm(xt),pwm(xv)
+        candidates=[Ridge(alpha=l).fit(trainp,y[tr]) for l in (1,5,20,80)]
+        best=min(candidates,key=lambda m:np.mean((m.predict(valp)-y[va])**2))
+        record("features_first_pwm",lambda Z,z:best.predict(pwm(z)),pids)
     # Jointly refit after every growth step; same maximum 64 identities as one pass.
     rec=np.array([],dtype=int); residual=y[:4500].copy()
     for _ in range(4):
