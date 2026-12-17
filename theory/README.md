@@ -88,3 +88,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Extension: anchor-preserving paths and supported particularisation
 
 [ANCHOR_PATHS.md](ANCHOR_PATHS.md) derives a width-expansion path that preserves linear computational anchors and the convex objective chord for factorized predictors; [AnchorPaths.lean](SelfAbstraction/AnchorPaths.lean) contains algebraic certificates (see CI). The [anchor-path pilot](experiments/anchor_paths/README.md) shows why forced rank-one collapse is inappropriate when genuine intermediate structure is supported, and why independent confirmation is needed to prevent retaining noise. Exact anchors and the matrix family are supplied; joint rank-two learning is competitive on weaker partitions.
+
+## Extension: conditional anchors and raw-input interaction discovery
+
+[CONDITIONAL_ABSTRACTION.md](CONDITIONAL_ABSTRACTION.md) shows that genuine contextual distinctions can lie within shared feature spans; deleting those spans can erase signal. [CONDITIONAL_ANCHORS.md](CONDITIONAL_ANCHORS.md) links centered higher-order computations to anchor preservation and conditional least squares, with algebraic Lean certificates. The [raw-input interaction cascade experiments](experiments/interaction_cascade/README.md) compare sequential discovery, joint moments and direct joint least squares. The latter decisively wins on fresh seeds: staged discovery is not yet a superior complete learning algorithm. See CI for proof status.
