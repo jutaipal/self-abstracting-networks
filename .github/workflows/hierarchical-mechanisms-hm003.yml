@@ -1,0 +1,35 @@
+name: HM002 HM003 higher-order hierarchy
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/hierarchical_mechanisms/hm003.js'
+      - '.github/workflows/hierarchical-mechanisms-hm003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hierarchy:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {script: hm002, lo: 52005, hi: 52008, n: 2400}
+          - {script: hm003, lo: 53001, hi: 53004, n: 600}
+          - {script: hm003, lo: 53001, hi: 53004, n: 2400}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check benchmarks/hierarchical_mechanisms/${{ matrix.script }}.js
+          node benchmarks/hierarchical_mechanisms/${{ matrix.script }}.js ${{ matrix.lo }} ${{ matrix.hi }} ${{ matrix.n }} > result.json
+          node -e 'const d=require("./result.json");for(const x of d.summary)console.log("HMRESULT",JSON.stringify(x))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.script }}-${{ matrix.lo }}-${{ matrix.n }}
+          path: result.json
