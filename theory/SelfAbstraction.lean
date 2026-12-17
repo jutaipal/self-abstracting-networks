@@ -10,3 +10,4 @@ import SelfAbstraction.Tractability
 import SelfAbstraction.SharedTrap
 import SelfAbstraction.AnchorPaths
 import SelfAbstraction.ConditionalAnchors
+import SelfAbstraction.PostHoc

@@ -92,3 +92,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Extension: conditional anchors and raw-input interaction discovery
 
 [CONDITIONAL_ABSTRACTION.md](CONDITIONAL_ABSTRACTION.md) shows that genuine contextual distinctions can lie within shared feature spans; deleting those spans can erase signal. [CONDITIONAL_ANCHORS.md](CONDITIONAL_ANCHORS.md) links centered higher-order computations to anchor preservation and conditional least squares, with algebraic Lean certificates. The [raw-input interaction cascade experiments](experiments/interaction_cascade/README.md) compare sequential discovery, joint moments and direct joint least squares. The latter decisively wins on fresh seeds: staged discovery is not yet a superior complete learning algorithm. See CI for proof status.
+
+## Learning spectrum: features-first, holistic and post-hoc abstraction
+
+[LEARNING_SPECTRUM.md](LEARNING_SPECTRUM.md) treats self-abstraction as interleaved fitting and representational reconstruction between the two extremes, with post-hoc extraction as a limiting schedule. [PostHoc.lean](SelfAbstraction/PostHoc.lean) formalizes deterministic feature-span invariance and residual cross-moment reconstruction (see CI). The [learning-spectrum benchmark](experiments/learning_spectrum/README.md) shows that data-supported post-hoc repair and mid-training rewriting can match features-first plus joint fitting, but model-derived extraction alone cannot recover the missing features in this pilot. No general advantage over the two extremes is established.
