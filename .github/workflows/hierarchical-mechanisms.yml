@@ -1,0 +1,28 @@
+name: HM001 hierarchical mechanism transfer
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/hierarchical_mechanisms/hm001.js'
+      - '.github/workflows/hierarchical-mechanisms.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check benchmarks/hierarchical_mechanisms/hm001.js
+          node benchmarks/hierarchical_mechanisms/hm001.js 51001 51008 > hm001.json
+          node -e 'const d=require("./hm001.json");for(const x of d.summary)console.log("HM001",JSON.stringify(x))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hm001-eight-seeds
+          path: hm001.json
