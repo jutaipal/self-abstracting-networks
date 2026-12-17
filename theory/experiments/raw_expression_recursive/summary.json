@@ -1,0 +1,666 @@
+{
+  "aligned": {
+    "familyErrors": [
+      0,
+      0,
+      0.16666666666666666
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0.5833333333333334,
+    "models": {
+      "no_triple": {
+        "risk": 0.545598745702763,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "frozen": {
+        "risk": 0.5460490658828493,
+        "selected": [
+          "none",
+          "old",
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "old",
+          "old",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "revised": {
+        "risk": 0.26884744811531947,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups"
+        ]
+      },
+      "overlapping": {
+        "risk": 0.2688522558964705,
+        "selected": [
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups"
+        ]
+      },
+      "continuous": {
+        "risk": 0.2942827240778904,
+        "selected": [
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs"
+        ]
+      },
+      "direct_groups": {
+        "risk": 0.34487713809291737,
+        "selected": [
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct"
+        ]
+      },
+      "row_shrinkage": {
+        "risk": 0.28131533941061093,
+        "selected": [
+          "rows_2",
+          "rows_2",
+          "rows_2",
+          "rows_10",
+          "rows_2",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_2",
+          "rows_2",
+          "rows_2"
+        ]
+      },
+      "overlapping_hybrid": {
+        "risk": 0.2722869281029982,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "hybrid_10",
+          "hybrid_10",
+          "hybrid_10",
+          "hybrid_10",
+          "groups",
+          "groups",
+          "groups"
+        ]
+      },
+      "raw_ridge": {
+        "risk": 1.1101360134770306,
+        "selected": [
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3"
+        ]
+      }
+    }
+  },
+  "uniform": {
+    "familyErrors": [
+      0,
+      0,
+      0.16666666666666666
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0.5833333333333334,
+    "models": {
+      "no_triple": {
+        "risk": 0.35103903917556795,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "frozen": {
+        "risk": 0.2609772399424541,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old"
+        ]
+      },
+      "revised": {
+        "risk": 0.26826745320433704,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "signed",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups"
+        ]
+      },
+      "overlapping": {
+        "risk": 0.2610054110858047,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old_groups",
+          "old",
+          "old"
+        ]
+      },
+      "continuous": {
+        "risk": 0.26156644358597586,
+        "selected": [
+          "old",
+          "old",
+          "old_continuous",
+          "old_continuous",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "old_continuous_abs",
+          "old_continuous",
+          "old_continuous_abs"
+        ]
+      },
+      "direct_groups": {
+        "risk": 0.2651899605477254,
+        "selected": [
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct"
+        ]
+      },
+      "row_shrinkage": {
+        "risk": 0.2753230454179759,
+        "selected": [
+          "rows_2",
+          "rows_2",
+          "rows_2",
+          "rows_10",
+          "rows_2",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_2",
+          "rows_2",
+          "rows_2"
+        ]
+      },
+      "overlapping_hybrid": {
+        "risk": 0.26511129120562665,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "hybrid_10",
+          "old",
+          "hybrid_10",
+          "hybrid_10",
+          "groups",
+          "old",
+          "old"
+        ]
+      },
+      "raw_ridge": {
+        "risk": 0.8940779276185779,
+        "selected": [
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3"
+        ]
+      }
+    }
+  },
+  "unrelated": {
+    "familyErrors": [
+      0,
+      0,
+      0.16666666666666666
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0.5833333333333334,
+    "models": {
+      "no_triple": {
+        "risk": 0.3526421009685469,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "frozen": {
+        "risk": 0.35289151906085253,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "none",
+          "old",
+          "none"
+        ]
+      },
+      "revised": {
+        "risk": 0.3532654289729687,
+        "selected": [
+          "signed",
+          "none",
+          "signed",
+          "signed",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "signed",
+          "groups"
+        ]
+      },
+      "overlapping": {
+        "risk": 0.35307559149005424,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "none",
+          "old",
+          "old_groups"
+        ]
+      },
+      "continuous": {
+        "risk": 0.3528367802005248,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old_continuous",
+          "none",
+          "old",
+          "none",
+          "old_continuous_abs",
+          "none",
+          "none",
+          "old_continuous",
+          "old_continuous"
+        ]
+      },
+      "direct_groups": {
+        "risk": 0.3090023048301008,
+        "selected": [
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "none"
+        ]
+      },
+      "row_shrinkage": {
+        "risk": 0.2824441362271071,
+        "selected": [
+          "rows_2",
+          "rows_2",
+          "rows_2",
+          "rows_10",
+          "rows_2",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_10",
+          "rows_2",
+          "rows_2",
+          "none"
+        ]
+      },
+      "overlapping_hybrid": {
+        "risk": 0.3202036669312018,
+        "selected": [
+          "none",
+          "none",
+          "hybrid_10",
+          "hybrid_10",
+          "none",
+          "hybrid_10",
+          "hybrid_10",
+          "hybrid_10",
+          "hybrid_10",
+          "none",
+          "old",
+          "groups"
+        ]
+      },
+      "raw_ridge": {
+        "risk": 0.9387038675932949,
+        "selected": [
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3",
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3"
+        ]
+      }
+    }
+  },
+  "null": {
+    "familyErrors": [
+      0,
+      0,
+      0.16666666666666666
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0.5833333333333334,
+    "models": {
+      "no_triple": {
+        "risk": 0.2557289225466545,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "frozen": {
+        "risk": 0.2561033911260524,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "old",
+          "old",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "revised": {
+        "risk": 0.2559908554386389,
+        "selected": [
+          "signed",
+          "none",
+          "signed",
+          "signed",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "overlapping": {
+        "risk": 0.2561033911260524,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "old",
+          "old",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "continuous": {
+        "risk": 0.25634730049398974,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old_continuous",
+          "none",
+          "old",
+          "none",
+          "old",
+          "old",
+          "none",
+          "old_continuous",
+          "none"
+        ]
+      },
+      "direct_groups": {
+        "risk": 0.2561657336986913,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "direct",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "direct",
+          "none"
+        ]
+      },
+      "row_shrinkage": {
+        "risk": 0.2603110680445516,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "rows_10",
+          "none",
+          "rows_10",
+          "rows_10",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "overlapping_hybrid": {
+        "risk": 0.2604269459822142,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "hybrid_10",
+          "none",
+          "hybrid_10",
+          "hybrid_10",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "raw_ridge": {
+        "risk": 0.8381272915384536,
+        "selected": [
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3"
+        ]
+      }
+    }
+  }
+}
