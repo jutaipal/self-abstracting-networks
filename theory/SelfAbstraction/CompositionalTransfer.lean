@@ -46,9 +46,9 @@ theorem calibration_iff (r e s t n : ℝ)
     have h1 := (div_le_iff₀ hp).1 h
     have h2 : r/e ≤ s+n/t := (div_le_iff₀ he).2 (by nlinarith only [h1])
     have h3 : r/e-s ≤ n/t := by linarith
-    exact (le_div_iff₀ ht).1 h3
+    simpa only [mul_comm] using (le_div_iff₀ ht).1 h3
   · intro h
-    have h1 : r/e-s ≤ n/t := (le_div_iff₀ ht).2 h
+    have h1 : r/e-s ≤ n/t := (le_div_iff₀ ht).2 (by simpa only [mul_comm] using h)
     have h2 : r/e ≤ s+n/t := by linarith
     have h3 := (div_le_iff₀ he).1 h2
     exact (div_le_iff₀ hp).2 (by nlinarith only [h3])
