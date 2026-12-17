@@ -1,0 +1,614 @@
+{
+  "aligned": {
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.36522645861129543,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "frozen": {
+        "risk": 0.3655815344185003,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "revised": {
+        "risk": 0.07710373563947456,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups"
+        ],
+        "winsVsRow": 8
+      },
+      "overlapping": {
+        "risk": 0.07710778335921518,
+        "selected": [
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups",
+          "old_groups"
+        ],
+        "winsVsRow": 8
+      },
+      "continuous": {
+        "risk": 0.11852123842564914,
+        "selected": [
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs",
+          "old_continuous_abs"
+        ],
+        "winsVsRow": 3
+      },
+      "direct_groups": {
+        "risk": 0.1496252615920508,
+        "selected": [
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct"
+        ],
+        "winsVsRow": 3
+      },
+      "row_shrinkage": {
+        "risk": 0.08895425280408586,
+        "selected": [
+          "rows_2",
+          "rows_30",
+          "rows_30",
+          "rows_30",
+          "rows_2",
+          "rows_30",
+          "rows_2",
+          "rows_30"
+        ],
+        "winsVsRow": 0
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07821420025482856,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "hybrid_10",
+          "groups",
+          "groups",
+          "groups"
+        ],
+        "winsVsRow": 8
+      },
+      "raw_ridge": {
+        "risk": 0.8806065743066591,
+        "selected": [
+          "ridge_15",
+          "ridge_3",
+          "ridge_15",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15"
+        ],
+        "winsVsRow": 0
+      },
+      "structured_ridge": {
+        "risk": 0.35225919160675323,
+        "selected": [
+          "ridge_10",
+          "ridge_10",
+          "ridge_150",
+          "ridge_10",
+          "ridge_40",
+          "ridge_40",
+          "ridge_10",
+          "ridge_10"
+        ],
+        "winsVsRow": 0
+      }
+    }
+  },
+  "uniform": {
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.17233307356446265,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "frozen": {
+        "risk": 0.08690659549420238,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old",
+          "none",
+          "old",
+          "old"
+        ],
+        "winsVsRow": 7
+      },
+      "revised": {
+        "risk": 0.08928199227754754,
+        "selected": [
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "groups",
+          "none",
+          "groups",
+          "groups"
+        ],
+        "winsVsRow": 7
+      },
+      "overlapping": {
+        "risk": 0.08757152573268376,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old_groups",
+          "none",
+          "old",
+          "old"
+        ],
+        "winsVsRow": 7
+      },
+      "continuous": {
+        "risk": 0.08723392130882698,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "old_continuous_abs",
+          "none",
+          "old",
+          "old"
+        ],
+        "winsVsRow": 7
+      },
+      "direct_groups": {
+        "risk": 0.09104396617069,
+        "selected": [
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "none",
+          "direct",
+          "direct"
+        ],
+        "winsVsRow": 7
+      },
+      "row_shrinkage": {
+        "risk": 0.08857237003803187,
+        "selected": [
+          "rows_2",
+          "rows_30",
+          "rows_30",
+          "rows_30",
+          "rows_2",
+          "rows_100",
+          "rows_30",
+          "rows_2"
+        ],
+        "winsVsRow": 0
+      },
+      "overlapping_hybrid": {
+        "risk": 0.08867040107236177,
+        "selected": [
+          "old",
+          "old",
+          "old",
+          "old",
+          "hybrid_10",
+          "none",
+          "old",
+          "old"
+        ],
+        "winsVsRow": 7
+      },
+      "raw_ridge": {
+        "risk": 0.6708710679057428,
+        "selected": [
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3"
+        ],
+        "winsVsRow": 0
+      },
+      "structured_ridge": {
+        "risk": 0.1720234833223783,
+        "selected": [
+          "ridge_40",
+          "ridge_10",
+          "ridge_150",
+          "ridge_40",
+          "ridge_150",
+          "ridge_150",
+          "ridge_40",
+          "ridge_10"
+        ],
+        "winsVsRow": 0
+      }
+    }
+  },
+  "unrelated": {
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.171659919479418,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "frozen": {
+        "risk": 0.17228319348930365,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "revised": {
+        "risk": 0.17317642991051865,
+        "selected": [
+          "none",
+          "signed",
+          "none",
+          "groups",
+          "groups",
+          "none",
+          "signed",
+          "signed"
+        ],
+        "winsVsRow": 0
+      },
+      "overlapping": {
+        "risk": 0.17285621110456437,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "old_groups",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "continuous": {
+        "risk": 0.17055807681300134,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "old",
+          "old_continuous_abs",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "direct_groups": {
+        "risk": 0.12967955388028,
+        "selected": [
+          "direct",
+          "none",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct",
+          "direct"
+        ],
+        "winsVsRow": 1
+      },
+      "row_shrinkage": {
+        "risk": 0.08903473593651111,
+        "selected": [
+          "rows_10",
+          "rows_100",
+          "rows_2",
+          "rows_100",
+          "rows_2",
+          "rows_100",
+          "rows_10",
+          "rows_100"
+        ],
+        "winsVsRow": 0
+      },
+      "overlapping_hybrid": {
+        "risk": 0.08895721624928998,
+        "selected": [
+          "hybrid_10",
+          "hybrid_100",
+          "hybrid_10",
+          "hybrid_100",
+          "hybrid_10",
+          "hybrid_30",
+          "hybrid_10",
+          "hybrid_30"
+        ],
+        "winsVsRow": 3
+      },
+      "raw_ridge": {
+        "risk": 0.7061559139475824,
+        "selected": [
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3"
+        ],
+        "winsVsRow": 0
+      },
+      "structured_ridge": {
+        "risk": 0.17132591375634573,
+        "selected": [
+          "ridge_10",
+          "ridge_40",
+          "ridge_150",
+          "ridge_40",
+          "ridge_150",
+          "ridge_150",
+          "ridge_40",
+          "ridge_10"
+        ],
+        "winsVsRow": 0
+      }
+    }
+  },
+  "null": {
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.07386801208120267,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "frozen": {
+        "risk": 0.07460738364749445,
+        "selected": [
+          "none",
+          "old",
+          "none",
+          "old",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "revised": {
+        "risk": 0.07533493935189979,
+        "selected": [
+          "none",
+          "signed",
+          "none",
+          "groups",
+          "groups",
+          "none",
+          "none",
+          "signed"
+        ],
+        "winsVsRow": 1
+      },
+      "overlapping": {
+        "risk": 0.07527196936524203,
+        "selected": [
+          "none",
+          "old",
+          "none",
+          "old",
+          "old_groups",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "continuous": {
+        "risk": 0.07493178973068704,
+        "selected": [
+          "none",
+          "old",
+          "none",
+          "old",
+          "old_continuous_abs",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "direct_groups": {
+        "risk": 0.07469569885546679,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "direct",
+          "none",
+          "direct",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "row_shrinkage": {
+        "risk": 0.07573160963011874,
+        "selected": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "rows_2",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 0
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07637097435106124,
+        "selected": [
+          "none",
+          "old",
+          "none",
+          "old",
+          "hybrid_10",
+          "none",
+          "none",
+          "none"
+        ],
+        "winsVsRow": 1
+      },
+      "raw_ridge": {
+        "risk": 0.6144054233849445,
+        "selected": [
+          "ridge_15",
+          "ridge_3",
+          "ridge_3",
+          "ridge_3",
+          "ridge_15",
+          "ridge_15",
+          "ridge_15",
+          "ridge_3"
+        ],
+        "winsVsRow": 0
+      },
+      "structured_ridge": {
+        "risk": 0.07560627613021172,
+        "selected": [
+          "ridge_150",
+          "ridge_150",
+          "ridge_150",
+          "ridge_150",
+          "ridge_150",
+          "ridge_150",
+          "ridge_150",
+          "ridge_10"
+        ],
+        "winsVsRow": 2
+      }
+    }
+  }
+}
