@@ -10,6 +10,10 @@ In systems with a long-tailed distribution of mechanism importance, strong signa
 
 The statistical question is which mechanisms can be identified from the available evidence; the optimisation question is whether learning can reach the corresponding representation. Abstraction cannot create information that is absent from the data, and incorrect generalisation must remain reversible.
 
+## Falsifiable hypotheses
+
+Human abstraction motivates the project but does not establish an accuracy advantage. We distinguish four measurable outcomes: IID prediction and rare-mechanism recovery, generalisation to unseen combinations, target samples needed for transfer, and executed computation/memory/latency at a fixed error. Compare against strong conventional transfer and compression methods and the same recursive discovery pipeline without abstraction/revision. With the same data and model prior, abstraction creates no new information; its potential advantages come from inductive bias, statistically efficient reuse and computationally attainable representations. [Mathematical conditions and evaluation protocol](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
+
 ## Experimental support
 
 On controlled benchmarks with known ground truth, the tested approaches:
@@ -20,6 +24,11 @@ On controlled benchmarks with known ground truth, the tested approaches:
 - **Reduce prediction error by 56% compared with broad features-first discovery plus joint fitting, and by 76% compared with restarted holistic optimisation**, under strong signal masking at equal final width.
 - **Enable discovery of previously masked interactions** by revising existing abstractions; in a restricted quantitative sequence-expression benchmark, this reduces error by 35% relative to the tested continuous feature representation.
 - **Recover additional rare matrix interactions and reduce representation size** through conditional discovery and revisitation of interaction partners.
+
+- **Reduce target samples fourfold** on a controlled shared linear task (32 vs 128 examples for a predeclared error target), compared with target-only ridge; the rank-matched unmodified anchor bank never reaches it on the tested grid. Ordinary PCA transfer is identical to reconstruction here, and large private effects reverse the advantage.
+- **Reduce executed arithmetic 7.1-fold and measured CPU latency 5.7-fold** for a selected larger exact rank-16 multi-output computation, with unchanged predictions. Small workloads can be slower; this is ordinary factored execution, not yet a neural architecture result.
+
+[Transfer ablation and execution measurements](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/efficiency_transfer)
 
 These results support the proposed learning principles in specific synthetic settings. They do not yet establish the superiority of a complete self-abstracting network on real gene expression, or an inherent inability of all CNNs to learn rare mechanisms. Classical residual fitting, pooling and shrinkage explain part of the observed gains; total computational and description costs are not matched.
 
