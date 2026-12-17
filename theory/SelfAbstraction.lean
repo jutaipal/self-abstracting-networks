@@ -11,3 +11,4 @@ import SelfAbstraction.SharedTrap
 import SelfAbstraction.AnchorPaths
 import SelfAbstraction.ConditionalAnchors
 import SelfAbstraction.PostHoc
+import SelfAbstraction.BoundaryEdits

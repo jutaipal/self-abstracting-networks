@@ -100,3 +100,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Evidence for an intermediate learning schedule: signal-induced masking
 
 [SIGNAL_MASKING.md](SIGNAL_MASKING.md) gives an analytical variance calculation for weak feature evidence before and after independent nuisance fitting, and links it to the [masked-interactions benchmark](experiments/masked_interactions/README.md). With strong common signal, partial feature fitting followed by residual discovery and joint fitting beats tested one-pass features-first and restarted fixed-graph controls; lower masking is a negative control. No universal superiority or unique statistical mechanism claimed.
+
+## Revisable guardrails and counterexamples
+
+[REVERSIBLE_GUARDRAILS.md](REVERSIBLE_GUARDRAILS.md) describes counterexample-driven fragmentation, polishing, chipping, buffing and reassembly. The [guardrail edit experiment](experiments/guardrail_edits/README.md) tests conditional boundary revision and a corrupted reference, including negative controls and the failure of conservative editing in steep tails. Algebraic identities in BoundaryEdits.lean are subject to CI; a complete recursive architecture is not yet demonstrated.
