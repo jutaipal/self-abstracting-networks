@@ -8,3 +8,4 @@ import SelfAbstraction.Collective
 import SelfAbstraction.Identifiability
 import SelfAbstraction.Tractability
 import SelfAbstraction.SharedTrap
+import SelfAbstraction.AnchorPaths
