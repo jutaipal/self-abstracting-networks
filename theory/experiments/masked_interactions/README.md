@@ -19,3 +19,5 @@ Fresh ablation: same trained rank-one feature, select extra directions by random
 Source files byte-verified against executed originals. Full precision raw results and exact hashes are archived separately; the selected summary is rounded. Reproduce in a separate directory, scripts overwrite TSV. No full resource match, no formal statistical feature confirmation, no exact function-preserving rewrites or compression, no biological data yet. Next use unknown motifs/interactions in a trained sequence CNN and cross-fitted residual evidence, plus a joint variable-projection solver and wider/restarted conventional controls.
 
 Archived full-precision TSV SHA256: runs.tsv 8cd1ac965a6c36aef04181a6bc254afa00acb6763047f7a31eb926da0d02fbcc; ablation_runs.tsv e372467a5a0a14a9db01cfa9cfa659c8ce067a66667780e6e3848a6b74ca72ea. All 40 ablation rows rounded to 7 significant digits preserved as ablation_runs_rounded.tsv.gz; selected summaries rounded to displayed precision. See [signal masking derivation](../../SIGNAL_MASKING.md).
+
+paired_risk.tsv records every main seed/method's population risk at seven significant digits (24 rows, 15 method columns, 360 risks).
