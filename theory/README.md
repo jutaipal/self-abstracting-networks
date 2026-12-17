@@ -84,3 +84,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Extension: interacting shared computations (optimisation strand)
 
 [SHARED_COMPUTATION_TRAP.md](SHARED_COMPUTATION_TRAP.md) gives a nonzero, full-dimensional strict local minimum of a rank-one shared predictor and a paired sign rewrite that reduces the unchanged population objective. [SharedTrap.lean](SelfAbstraction/SharedTrap.lean) contains the deterministic certificates; check CI for compilation. This is distinct from statistical detectability and the earlier independent zero trap.
+
+## Extension: anchor-preserving paths and supported particularisation
+
+[ANCHOR_PATHS.md](ANCHOR_PATHS.md) derives a width-expansion path that preserves linear computational anchors and the convex objective chord for factorized predictors; [AnchorPaths.lean](SelfAbstraction/AnchorPaths.lean) contains algebraic certificates (see CI). The [anchor-path pilot](experiments/anchor_paths/README.md) shows why forced rank-one collapse is inappropriate when genuine intermediate structure is supported, and why independent confirmation is needed to prevent retaining noise. Exact anchors and the matrix family are supplied; joint rank-two learning is competitive on weaker partitions.
