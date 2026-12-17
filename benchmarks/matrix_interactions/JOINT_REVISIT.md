@@ -1,0 +1,21 @@
+# Matrix benchmark: joint revisitation of interaction partners
+
+17 Dec 2026. One controlled follow-up to matrix_interactions/experiment.js; original source and files unchanged. Same generator, training/validation/test sizes (6000/1500/2000), RNG and metrics, four original seeds 91001–91004 and four fresh 91005–91008 in enriched and natural conditions. 16 condition-seed datasets, 144 method evaluations. Same dataset across methods within condition/seed; condition seeds reused. Source joint_revisit.js committed before execution b6f490f. Exact JS function run in tool runtime with explicit seed ranges; CLI wrapper not separately run. Original baseline reproduced. Reproduce with node joint_revisit.js 91001 91008.
+
+## Change
+Start with same four-batch recursive 64 main columns. Refit after every accepted pair and regenerate candidate pairs on residuals (original comparator generates fixed candidate pool after optional bulk expansion to 72). Rank maximum of both eligible anchor directions by standardized within-anchor residual contrast; at least 8 joint and 4 anchor-only examples, top 16 proposals per round. For each proposal jointly add any missing main effects, fit ridge alpha=1, accept best validation improvement >.001; at most six pairs and 72 main columns. 64-cap control forbids extra main columns. Low-support control uses minimum three joint examples (other settings same). Score is heuristic, not full conditional variance adjustment. No explicit deletion/pruning or grouped feature learning; only incremental partner-specific expansion and revisitation. Validation reused for greedy selection, no calibrated significance/FDR or matched runtime. Main cap counts columns, not all pair/description costs. Test labels unused. Oracle receives true identities and pair candidates. No sequence, neural model or actual graph rewrite tested.
+
+## Results, 8 seeds each
+| Method | Enriched risk | Enriched recovered pairs /3 | Mean main columns | Natural risk | Natural recovered pairs /3 |
+|---|---:|---:|---:|---:|---:|
+| Recursive main only |1.268594|0|64|.880197|0|
+| Recursive + pairs |.191451|2.875|64|.110041|1.625|
+| Original conditional expansion |.088051|3|72|.116872|1.625|
+| Joint revisit cap72 |.090122|3|65.625|.117474|1.625|
+| Joint revisit cap64 |.195031|2.875|64|.111369|1.625|
+| Joint revisit low support |.090717|3|65.75|.105358|2|
+| Oracle |.031797|3|48|.038044|2.5|
+
+Joint revisit cap72 uses 8.9% fewer main columns than original conditional expansion with 2.35% higher mean risk in enriched setting; no clear predictive improvement. All 40 main mechanisms and all 3 pair mechanisms recovered in every enriched seed. Natural low-support control recovers medium pair in 8/8 (vs 5/8 with original threshold); rarest pair recovered 0/8 in all nonoracle models, estimated coefficient zero. Mean risk improvement vs recursive+pairs ~4.3%, not a large advantage, not an independently tuned support threshold. Mean false pairs 3.5 even in low-support model; all three specifically planted null pairs have zero selected coefficients, which does not mean all false pair proposals eliminated. In natural sampling rare pair training counts 0,0,1,1,4,2,0,2; validation 0 or 1. Oracle recovery only 2.5/3 on average. No principled claim to recover an independent unobserved effect. A true shared interaction family or additional joint measurements is required for statistical power, and original benchmark has no such supplied shared structure. Fresh-seed enriched original recursive+pairs already recovers all 3 pairs, so extra expansion is not always required.
+
+Full per-seed metrics, support and new edit traces in joint_revisit_91001.json, joint_revisit_91002_91004.json, joint_revisit_91005_91008.json. joint_revisit_summary.tsv aggregates all. Next experiment (not executed): add a separate matrix benchmark variant with overlapping latent groups and tied/contradictory pair effects, preserving original benchmark; compare raw conditional pursuit with evidence-supported pooling, private residuals, independent confirmation, and continuous low-rank or hierarchical controls. Distinguish genuine absence of evidence in unrelated rare pair case from discoverable shared structure. 
