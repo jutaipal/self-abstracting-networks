@@ -1,0 +1,373 @@
+{
+  "config": {
+    "d": 24,
+    "R": 4,
+    "K": 6,
+    "J": 48,
+    "se": 0.45,
+    "ns": [
+      0,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "lo": 26101,
+    "hi": 26148,
+    "edges": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "target": [
+      0,
+      9
+    ],
+    "resistance": 0.9777777777777781,
+    "shortestPath": 3
+  },
+  "n": 1008,
+  "summary": {
+    "stable": {
+      "chooseRevised": 0,
+      "lost": {
+        "frozen": 0.0929896453204755,
+        "revised": 0.8654707048417323,
+        "adaptive": 0.0929896453204755
+      },
+      "risk": {
+        "0": {
+          "frozen": 0.7119372909100502,
+          "revised_pca": 1.6848675932026718,
+          "adaptive": 0.7119372909100502,
+          "hybrid": 0.7119372909100523,
+          "oracle_span": 0.628919590851376,
+          "graph_isotropic": 1.7679539138260651,
+          "graph_covariance": 1.9602179726182298,
+          "target_ridge": 3.1338515734846695
+        },
+        "4": {
+          "frozen": 0.4860578434268794,
+          "revised_pca": 1.5143674905101772,
+          "adaptive": 0.4860578434268794,
+          "hybrid": 0.5106396836664077,
+          "oracle_span": 0.38198478167791183,
+          "graph_isotropic": 1.5963634173107624,
+          "graph_covariance": 1.659865329527485,
+          "target_ridge": 2.721352386557516
+        },
+        "8": {
+          "frozen": 0.39734147231975675,
+          "revised_pca": 1.4091777456564196,
+          "adaptive": 0.39734147231975675,
+          "hybrid": 0.42703452807884684,
+          "oracle_span": 0.29281650174586105,
+          "graph_isotropic": 1.4122076899637845,
+          "graph_covariance": 1.3820739802580277,
+          "target_ridge": 2.4025871018922604
+        },
+        "16": {
+          "frozen": 0.3008821752626518,
+          "revised_pca": 1.2352753264323957,
+          "adaptive": 0.3008821752626518,
+          "hybrid": 0.33892357972385634,
+          "oracle_span": 0.1879695774805155,
+          "graph_isotropic": 1.1716248853226918,
+          "graph_covariance": 1.101707708407898,
+          "target_ridge": 1.8026531664190353
+        },
+        "32": {
+          "frozen": 0.19777031242383028,
+          "revised_pca": 1.076125933714358,
+          "adaptive": 0.19777031242383028,
+          "hybrid": 0.24821315070416605,
+          "oracle_span": 0.10031620154579857,
+          "graph_isotropic": 0.7593928886469414,
+          "graph_covariance": 0.6637239959911232,
+          "target_ridge": 1.000530136516345
+        },
+        "64": {
+          "frozen": 0.14578746527385034,
+          "revised_pca": 0.9717614091154383,
+          "adaptive": 0.14578746527385034,
+          "hybrid": 0.1821948905889317,
+          "oracle_span": 0.055121182843452014,
+          "graph_isotropic": 0.38877996952655236,
+          "graph_covariance": 0.35044938770788253,
+          "target_ridge": 0.43951387559313887
+        },
+        "128": {
+          "frozen": 0.12372719834944611,
+          "revised_pca": 0.9273884988300493,
+          "adaptive": 0.12372719834944611,
+          "hybrid": 0.1298308079217076,
+          "oracle_span": 0.030700786929492224,
+          "graph_isotropic": 0.18971588066649514,
+          "graph_covariance": 0.1793614739259263,
+          "target_ridge": 0.20287010587034335
+        }
+      },
+      "firstN": {
+        "frozen": 4,
+        "revised_pca": null,
+        "adaptive": 4,
+        "hybrid": 8,
+        "oracle_span": 4,
+        "graph_isotropic": 64,
+        "graph_covariance": 64,
+        "target_ridge": 64
+      }
+    },
+    "revised": {
+      "chooseRevised": 35,
+      "lost": {
+        "frozen": 1.5124298208261087,
+        "revised": 0.8055590857331999,
+        "adaptive": 0.9193657469030208
+      },
+      "risk": {
+        "0": {
+          "frozen": 2.0851622569536645,
+          "revised_pca": 1.7497870488723803,
+          "adaptive": 1.70665882553664,
+          "hybrid": 1.7066588255366393,
+          "oracle_span": 0.5424400913737019,
+          "graph_isotropic": 1.7585094933986312,
+          "graph_covariance": 1.944550870416377,
+          "target_ridge": 3.133851573484669
+        },
+        "4": {
+          "frozen": 2.081349147807073,
+          "revised_pca": 1.534372377958528,
+          "adaptive": 1.5909396977605912,
+          "hybrid": 1.5100718953029137,
+          "oracle_span": 0.39772837419651164,
+          "graph_isotropic": 1.5589590255815609,
+          "graph_covariance": 1.6534846327651538,
+          "target_ridge": 2.6012871863129425
+        },
+        "8": {
+          "frozen": 1.9710071323847256,
+          "revised_pca": 1.4333400069614208,
+          "adaptive": 1.4384301292625368,
+          "hybrid": 1.2566811561686413,
+          "oracle_span": 0.30801258749971977,
+          "graph_isotropic": 1.3562355810489581,
+          "graph_covariance": 1.3792782543238247,
+          "target_ridge": 2.237405236426967
+        },
+        "16": {
+          "frozen": 1.887759870270642,
+          "revised_pca": 1.1749055785239184,
+          "adaptive": 1.2764661717744266,
+          "hybrid": 0.991224095678359,
+          "oracle_span": 0.19024482393057215,
+          "graph_isotropic": 1.142840704857124,
+          "graph_covariance": 1.0874964040837163,
+          "target_ridge": 1.7314347260891
+        },
+        "32": {
+          "frozen": 1.7692141837128872,
+          "revised_pca": 1.011859337073288,
+          "adaptive": 1.131569789453499,
+          "hybrid": 0.6671239116099671,
+          "oracle_span": 0.09597064222411411,
+          "graph_isotropic": 0.7493879029767466,
+          "graph_covariance": 0.6501019218866095,
+          "target_ridge": 1.006402009024148
+        },
+        "64": {
+          "frozen": 1.647522767419195,
+          "revised_pca": 0.917162637347782,
+          "adaptive": 1.0339353963254303,
+          "hybrid": 0.3806762149042066,
+          "oracle_span": 0.059956208931705425,
+          "graph_isotropic": 0.3868277799143609,
+          "graph_covariance": 0.34783017035933517,
+          "target_ridge": 0.4475098791650323
+        },
+        "128": {
+          "frozen": 1.5864093795924494,
+          "revised_pca": 0.8646714659016114,
+          "adaptive": 0.9745905577944639,
+          "hybrid": 0.20241564579971635,
+          "oracle_span": 0.032396289573504315,
+          "graph_isotropic": 0.19219194191524816,
+          "graph_covariance": 0.18080439970268633,
+          "target_ridge": 0.20517491979454314
+        }
+      },
+      "firstN": {
+        "frozen": null,
+        "revised_pca": null,
+        "adaptive": null,
+        "hybrid": 64,
+        "oracle_span": 4,
+        "graph_isotropic": 64,
+        "graph_covariance": 64,
+        "target_ridge": 64
+      }
+    },
+    "private": {
+      "chooseRevised": 35,
+      "lost": {
+        "frozen": 5.061239877795166,
+        "revised": 4.523519716135731,
+        "adaptive": 4.542616996682999
+      },
+      "risk": {
+        "0": {
+          "frozen": 6.108979252776127,
+          "revised_pca": 5.742916316910407,
+          "adaptive": 5.630691279979676,
+          "hybrid": 5.630691279979676,
+          "oracle_span": 4.542440091373702,
+          "graph_isotropic": 5.766845262685876,
+          "graph_covariance": 5.926823704347434,
+          "target_ridge": 7.1338515734846695
+        },
+        "4": {
+          "frozen": 6.249641565326988,
+          "revised_pca": 5.785550986303353,
+          "adaptive": 5.811084491022616,
+          "hybrid": 5.22275117985046,
+          "oracle_span": 4.8111107708585275,
+          "graph_isotropic": 4.954428274482242,
+          "graph_covariance": 5.256219581397047,
+          "target_ridge": 5.953628423212288
+        },
+        "8": {
+          "frozen": 6.083073152990483,
+          "revised_pca": 5.856066851170187,
+          "adaptive": 5.753795995189023,
+          "hybrid": 4.70655601671139,
+          "oracle_span": 4.934999123329695,
+          "graph_isotropic": 4.31159011577351,
+          "graph_covariance": 4.64952165454314,
+          "target_ridge": 5.0754924719625185
+        },
+        "16": {
+          "frozen": 5.94774240022021,
+          "revised_pca": 5.502283576904127,
+          "adaptive": 5.4085144941661305,
+          "hybrid": 3.8280491506838694,
+          "oracle_span": 4.748411930600934,
+          "graph_isotropic": 3.2617601216768697,
+          "graph_covariance": 3.755495498430195,
+          "target_ridge": 3.5374584749386417
+        },
+        "32": {
+          "frozen": 5.683297729994103,
+          "revised_pca": 5.161511077852288,
+          "adaptive": 5.185637158480424,
+          "hybrid": 2.474768403887802,
+          "oracle_span": 4.483489465763792,
+          "graph_isotropic": 1.6329627434088494,
+          "graph_covariance": 2.092432064614437,
+          "target_ridge": 1.419576701024564
+        },
+        "64": {
+          "frozen": 5.3636467145202635,
+          "revised_pca": 4.83084977055305,
+          "adaptive": 4.847761878214632,
+          "hybrid": 1.22489588476559,
+          "oracle_span": 4.280933066611273,
+          "graph_isotropic": 0.5979047337299179,
+          "graph_covariance": 0.8733197809806142,
+          "target_ridge": 0.4848712914345346
+        },
+        "128": {
+          "frozen": 5.249645936420183,
+          "revised_pca": 4.7359126563123075,
+          "adaptive": 4.735587622709887,
+          "hybrid": 0.5082120960521002,
+          "oracle_span": 4.179332492372523,
+          "graph_isotropic": 0.24271143513802348,
+          "graph_covariance": 0.3363119597799831,
+          "target_ridge": 0.21352233874718618
+        }
+      },
+      "firstN": {
+        "frozen": null,
+        "revised_pca": null,
+        "adaptive": null,
+        "hybrid": null,
+        "oracle_span": null,
+        "graph_isotropic": 128,
+        "graph_covariance": 128,
+        "target_ridge": 64
+      }
+    }
+  }
+}
