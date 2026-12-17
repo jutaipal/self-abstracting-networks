@@ -6,6 +6,25 @@
 
 The strongest results to date are on controlled synthetic benchmarks with known ground truth. We measure recovery of individual mechanisms, including rare ones, as well as prediction error. These results establish benefits of particular learning and abstraction strategies, not yet of a complete self-abstracting neural architecture.
 
+### Conventional neural training misses rare mechanisms in the tested benchmark
+
+On MR001, the learner sees noisy quantitative expression from random 80-bp sequences containing 40 genuine motifs and 8 null controls at long-tailed frequencies. Held-out matched sequence interventions test whether it predicts the effect of each individual motif.
+
+| Method (same two MR001 datasets) | Functionally recovered / 40 (mean) | Rarest 10 active mechanisms recovered (two seeds) | IID excess MSE |
+|---|---:|---:|---:|
+| Miniature reverse-complement convolution/attention network | **4** | **0/10, 0/10** | 6.843 |
+| Network + recursive residual discovery | 37 | 9/10, 8/10 | 2.933 |
+| Recursive exact-motif discovery + joint regression | **40** | **10/10, 10/10** | 0.118 |
+| Oracle (true motif identities) | 40 | — | 0.0366 |
+
+Functional recovery requires the mean signed intervention effect to be between 50% and 150% of the true effect. The network recovered only 5/40 and 3/40 mechanisms; the recursive learner recovered 40/40 on both datasets. The network's mean rarest-quartile effect ratio was 0.066 versus 0.926 for recursive discovery. Training the first network to 36 rather than 12 epochs did not improve its validation-selected checkpoint.
+
+A separate conventional CNN pilot on the first dataset likewise predicted only **2.1% of the true signed effect magnitude on average in the rarest rank quartile** (2.8% after ordinary continuation); motifscan exact-seed discovery plus joint ridge recovered 46.8%. These are functional prediction failures, not direct proof that no internal detector exists.
+
+[Conventional CNN results](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/RESULTS_MR001.md) · [Convolution/attention comparison and extended training](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/mini_ag).
+
+The exact-word generator favours the exact-motif representation. These are small synthetic experiments with specific architectures, training schedules and two independent datasets, not a claim that CNNs inherently cannot learn rare motifs or an evaluation of pretrained AlphaGenome.
+
 | Experiment | Demonstrated result |
 |---|---|
 | [Rare motif discovery (MR002)](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/RESULTS_MR002_REVISION.md) | **All 40 active motifs recovered on all six seeds.** Recursive discovery with validation-selected bank size reduces excess MSE from 1.379 (one-pass, 64 features) to 0.0437; oracle 0.0383. |
