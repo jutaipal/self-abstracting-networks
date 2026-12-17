@@ -1,0 +1,217 @@
+{
+  "summary": {
+    "coherent": {
+      "oraclePositive": 80,
+      "meanPurity": 0.9927329197239689,
+      "meanBoundGap": 0.10264836592609397,
+      "meanActualGap": 0.0036708947153270112,
+      "methods": {
+        "anchor": {
+          "meanGain": 2.1362654228462015,
+          "beneficial": 80,
+          "meanFfraction": 0.9994053369484034,
+          "exact": 1
+        },
+        "refined": {
+          "meanGain": 2.13993631756153,
+          "beneficial": 80,
+          "meanFfraction": 1,
+          "exact": 80
+        },
+        "multistart": {
+          "meanGain": 2.13993631756153,
+          "beneficial": 80,
+          "meanFfraction": 1,
+          "exact": 80
+        },
+        "global_spectral": {
+          "meanGain": 2.1144121171865295,
+          "beneficial": 80,
+          "meanFfraction": 0.9958118491426703,
+          "exact": 1
+        },
+        "oracle": {
+          "meanGain": 2.13993631756153,
+          "beneficial": 80,
+          "meanFfraction": 1,
+          "exact": 80
+        }
+      }
+    },
+    "overlapping": {
+      "oraclePositive": 80,
+      "meanPurity": 0.9012314729746645,
+      "meanBoundGap": 1.3228343425845708,
+      "meanActualGap": 0.04832142947599664,
+      "methods": {
+        "anchor": {
+          "meanGain": 2.5376245375072757,
+          "beneficial": 80,
+          "meanFfraction": 0.9925741108133748,
+          "exact": 0
+        },
+        "refined": {
+          "meanGain": 2.581933346527298,
+          "beneficial": 80,
+          "meanFfraction": 0.9993515753530374,
+          "exact": 72
+        },
+        "multistart": {
+          "meanGain": 2.5859459669832723,
+          "beneficial": 80,
+          "meanFfraction": 1,
+          "exact": 80
+        },
+        "global_spectral": {
+          "meanGain": 0.9551513687569899,
+          "beneficial": 58,
+          "meanFfraction": 0.727387990341798,
+          "exact": 0
+        },
+        "oracle": {
+          "meanGain": 2.585945966983273,
+          "beneficial": 80,
+          "meanFfraction": 1,
+          "exact": 80
+        }
+      }
+    },
+    "diffuse": {
+      "oraclePositive": 70,
+      "meanPurity": 0.8770764816786162,
+      "meanBoundGap": 1.5104449243810596,
+      "meanActualGap": 0.04988186237206506,
+      "methods": {
+        "anchor": {
+          "meanGain": 1.3404983879830183,
+          "beneficial": 69,
+          "meanFfraction": 0.9906499576443416,
+          "exact": 0
+        },
+        "refined": {
+          "meanGain": 1.3794364268651906,
+          "beneficial": 70,
+          "meanFfraction": 0.9982911918195809,
+          "exact": 64
+        },
+        "multistart": {
+          "meanGain": 1.38528135992777,
+          "beneficial": 70,
+          "meanFfraction": 0.9996426200654615,
+          "exact": 76
+        },
+        "global_spectral": {
+          "meanGain": 1.112931791773041,
+          "beneficial": 60,
+          "meanFfraction": 0.9266565263745411,
+          "exact": 0
+        },
+        "oracle": {
+          "meanGain": 1.3869492728324657,
+          "beneficial": 70,
+          "meanFfraction": 1,
+          "exact": 80
+        }
+      }
+    },
+    "no_gain": {
+      "oraclePositive": 0,
+      "meanPurity": null,
+      "meanBoundGap": 0,
+      "meanActualGap": 0,
+      "methods": {
+        "anchor": {
+          "meanGain": 0,
+          "beneficial": 0,
+          "meanFfraction": null,
+          "exact": 80
+        },
+        "refined": {
+          "meanGain": 0,
+          "beneficial": 0,
+          "meanFfraction": null,
+          "exact": 80
+        },
+        "multistart": {
+          "meanGain": 0,
+          "beneficial": 0,
+          "meanFfraction": null,
+          "exact": 80
+        },
+        "global_spectral": {
+          "meanGain": 0,
+          "beneficial": 0,
+          "meanFfraction": null,
+          "exact": 80
+        },
+        "oracle": {
+          "meanGain": 0,
+          "beneficial": 0,
+          "meanFfraction": null,
+          "exact": 80
+        }
+      }
+    }
+  },
+  "counterexample": {
+    "scenario": "anchor_misses",
+    "seed": 0,
+    "purity": 0.883022221559489,
+    "boundGap": 1.2395277334996055,
+    "actualGap": 1.0753221257130754,
+    "oracleSize": 6,
+    "models": {
+      "anchor": {
+        "F": 3.5209445330007956,
+        "gain": 0,
+        "fraction": 0.7660444431189786
+      },
+      "refined": {
+        "F": 4.59626665871387,
+        "gain": 0.5962666587138701,
+        "fraction": 0.9999999999999998
+      },
+      "multistart": {
+        "F": 4.59626665871387,
+        "gain": 0.5962666587138701,
+        "fraction": 0.9999999999999998
+      },
+      "global_spectral": {
+        "F": 4.59626665871387,
+        "gain": 0.5962666587138701,
+        "fraction": 0.9999999999999998
+      },
+      "oracle": {
+        "F": 4.596266658713871,
+        "gain": 0.596266658713871,
+        "fraction": 1
+      }
+    },
+    "xs": [
+      [
+        1.3289260487773495,
+        -0.48368952529595055
+      ],
+      [
+        1.3289260487773495,
+        -0.48368952529595055
+      ],
+      [
+        1.3289260487773495,
+        -0.48368952529595055
+      ],
+      [
+        1.3289260487773495,
+        0.48368952529595055
+      ],
+      [
+        1.3289260487773495,
+        0.48368952529595055
+      ],
+      [
+        1.3289260487773495,
+        0.48368952529595055
+      ]
+    ]
+  }
+}
