@@ -1,4 +1,4 @@
-name: R009 sequence motif map smoke test
+name: R009b inclusive PWM cutoff smoke test
 on:
   push:
     branches: [self-abstraction-rewrite]
@@ -24,22 +24,22 @@ jobs:
           pip install /tmp/motifscan numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3 umap-learn==0.5.7
       - run: |
           cd 'workstreams/self_abstracting/experiments/sahu_sequence_map'
-          mkdir -p smoke
-          pip freeze > smoke/environment.txt
-          python benchmark.py --smoke --out smoke
+          mkdir -p smoke_inclusive
+          pip freeze > smoke_inclusive/environment.txt
+          python benchmark.py --smoke --out smoke_inclusive
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r009-smoke
-          path: workstreams/self_abstracting/experiments/sahu_sequence_map/smoke/
+          name: r009b-smoke-inclusive
+          path: workstreams/self_abstracting/experiments/sahu_sequence_map/smoke_inclusive/
       - name: Preserve outputs
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke' ]; then
-            git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke'
-            git diff --cached --quiet || git commit -m 'R009: preserve synthetic motif-map smoke test outputs'
+          if [ -d 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke_inclusive' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke_inclusive'
+            git diff --cached --quiet || git commit -m 'R009b: preserve inclusive cutoff sensitivity test outputs'
             git pull --rebase origin self-abstraction-rewrite
             git push origin HEAD:self-abstraction-rewrite
           fi

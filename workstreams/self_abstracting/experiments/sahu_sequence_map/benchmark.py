@@ -101,7 +101,7 @@ def main():
     catalog=[];A=[];C=[];pp=[]
     for j,m in enumerate(fit['motifs']):
         counts=np.asarray(m['counts'],float);sa=score(Xa,counts);sb=score(Xb,counts);sc=score(Xc,counts)
-        cut=float(np.quantile(sa[ya==0],.99,method='higher'));hb=sb>cut;k1=int(hb[yb==1].sum());k0=int(hb[yb==0].sum())
+        cut=float(np.quantile(sa[ya==0],.99,method='higher'));hb=sb>=cut;k1=int(hb[yb==1].sum());k0=int(hb[yb==0].sum())
         pv=float(fisher_exact([[k1,int((yb==1).sum())-k1],[k0,int((yb==0).sum())-k0]],alternative='greater').pvalue)
         catalog.append(dict(index=j,seed=str(m.get('refined_seed','')),tf=str(m.get('tf','')),family=str(m.get('family','')),counts=counts.tolist(),threshold=cut,confirm_signal=k1,confirm_background=k0,p=pv))
         bg=np.sort(sa[ya==0]);conv=lambda z:-np.log10((1+len(bg)-np.searchsorted(bg,z,side='left'))/(1+len(bg)))
