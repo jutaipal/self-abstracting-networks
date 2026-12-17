@@ -1,0 +1,1006 @@
+{
+  "rows": [
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "one_pass",
+      "risk": 1.4623992219462363,
+      "test_mse": 5.36534133344897,
+      "main_recovered": 37,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "recursive",
+      "risk": 1.3217765564640132,
+      "test_mse": 5.2075160637264775,
+      "main_recovered": 38,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "one_pass_pairs",
+      "risk": 0.4810586663216055,
+      "test_mse": 4.375309921217221,
+      "main_recovered": 39,
+      "pair_recovered": 2,
+      "pair1": 4.965049076342096,
+      "pair2": 0,
+      "pair3": 6.409865775744885,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 64,
+      "pair_count": 5
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "recursive_pairs",
+      "risk": 0.08681119388998157,
+      "test_mse": 3.9817421759592184,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.8796857492427215,
+      "pair2": -4.554820258296422,
+      "pair3": 6.466437986040484,
+      "null_pair_rms": 0,
+      "false_pairs": 2,
+      "bank_size": 64,
+      "pair_count": 5
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "conditional_pairs",
+      "risk": 0.0914066347947689,
+      "test_mse": 3.983200635282984,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.889478171832076,
+      "pair2": -4.542511939737421,
+      "pair3": 6.451452029967568,
+      "null_pair_rms": 0,
+      "false_pairs": 1,
+      "bank_size": 72,
+      "pair_count": 4
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_72",
+      "risk": 0.09435190308054472,
+      "test_mse": 3.9845889242331523,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.8960634837357855,
+      "pair2": -4.547840663002963,
+      "pair3": 6.483914909312489,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_64",
+      "risk": 0.09388302984708191,
+      "test_mse": 3.991063321281532,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.906818059755621,
+      "pair2": -4.575701037431178,
+      "pair3": 6.481025916614637,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_low_support",
+      "risk": 0.09210641323265235,
+      "test_mse": 3.993127883732274,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.892900226424997,
+      "pair2": -4.490394216660959,
+      "pair3": 6.45742471687403,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "oracle",
+      "risk": 0.03853431866392493,
+      "test_mse": 3.9570567607362137,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.978774094446171,
+      "pair2": -4.641562147013059,
+      "pair3": 6.5734437296193855,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 48,
+      "pair_count": 3
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "one_pass",
+      "risk": 0.8597466108481818,
+      "test_mse": 4.936338094901499,
+      "main_recovered": 39,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "recursive",
+      "risk": 0.9138306548905681,
+      "test_mse": 4.99856773082902,
+      "main_recovered": 39,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "one_pass_pairs",
+      "risk": 0.0776633227006756,
+      "test_mse": 4.074850225915424,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.079805772038298,
+      "pair2": -3.837521560034251,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "recursive_pairs",
+      "risk": 0.09729222868005417,
+      "test_mse": 4.103179351721481,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.025771390603688,
+      "pair2": -3.79231362944717,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 2,
+      "bank_size": 64,
+      "pair_count": 4
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "conditional_pairs",
+      "risk": 0.10242247494249022,
+      "test_mse": 4.100747970919452,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.03090178088963,
+      "pair2": -3.782225991986185,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 1,
+      "bank_size": 72,
+      "pair_count": 3
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_72",
+      "risk": 0.09319138001398557,
+      "test_mse": 4.09417585095461,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.034078550418022,
+      "pair2": -3.792768634712889,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 2
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_64",
+      "risk": 0.09999526572393556,
+      "test_mse": 4.09725743039536,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.045096808586749,
+      "pair2": -3.7734361024889607,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_low_support",
+      "risk": 0.11870818719066918,
+      "test_mse": 4.158157084113638,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.0293270242996,
+      "pair2": -3.7625229179774276,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "oracle",
+      "risk": 0.059865969518713265,
+      "test_mse": 4.078215743835483,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.108988539126974,
+      "pair2": -3.8157304416309796,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 48,
+      "pair_count": 3
+    }
+  ],
+  "support": [
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 1,
+      "truth": 5,
+      "train_joint": 665,
+      "valid_joint": 180,
+      "test_joint": 209
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 2,
+      "truth": -5,
+      "train_joint": 97,
+      "valid_joint": 26,
+      "test_joint": 34
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 3,
+      "truth": 6,
+      "train_joint": 31,
+      "valid_joint": 11,
+      "test_joint": 14
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 4,
+      "truth": 0,
+      "train_joint": 368,
+      "valid_joint": 90,
+      "test_joint": 100
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 5,
+      "truth": 0,
+      "train_joint": 108,
+      "valid_joint": 21,
+      "test_joint": 40
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "pair": 6,
+      "truth": 0,
+      "train_joint": 43,
+      "valid_joint": 11,
+      "test_joint": 11
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 1,
+      "truth": 5,
+      "train_joint": 430,
+      "valid_joint": 124,
+      "test_joint": 138
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 2,
+      "truth": -5,
+      "train_joint": 13,
+      "valid_joint": 1,
+      "test_joint": 3
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 3,
+      "truth": 6,
+      "train_joint": 0,
+      "valid_joint": 1,
+      "test_joint": 1
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 4,
+      "truth": 0,
+      "train_joint": 94,
+      "valid_joint": 15,
+      "test_joint": 30
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 5,
+      "truth": 0,
+      "train_joint": 11,
+      "valid_joint": 1,
+      "test_joint": 4
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "pair": 6,
+      "truth": 0,
+      "train_joint": 1,
+      "valid_joint": 0,
+      "test_joint": 0
+    }
+  ],
+  "summary": [
+    {
+      "condition": "enriched",
+      "method": "one_pass",
+      "risk": 1.4623992219462363,
+      "test_mse": 5.36534133344897,
+      "main_recovered": 37,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "enriched",
+      "method": "recursive",
+      "risk": 1.3217765564640132,
+      "test_mse": 5.2075160637264775,
+      "main_recovered": 38,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "enriched",
+      "method": "one_pass_pairs",
+      "risk": 0.4810586663216055,
+      "test_mse": 4.375309921217221,
+      "main_recovered": 39,
+      "pair_recovered": 2,
+      "pair1": 4.965049076342096,
+      "pair2": 0,
+      "pair3": 6.409865775744885,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 64,
+      "pair_count": 5
+    },
+    {
+      "condition": "enriched",
+      "method": "recursive_pairs",
+      "risk": 0.08681119388998157,
+      "test_mse": 3.9817421759592184,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.8796857492427215,
+      "pair2": -4.554820258296422,
+      "pair3": 6.466437986040484,
+      "null_pair_rms": 0,
+      "false_pairs": 2,
+      "bank_size": 64,
+      "pair_count": 5
+    },
+    {
+      "condition": "enriched",
+      "method": "conditional_pairs",
+      "risk": 0.0914066347947689,
+      "test_mse": 3.983200635282984,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.889478171832076,
+      "pair2": -4.542511939737421,
+      "pair3": 6.451452029967568,
+      "null_pair_rms": 0,
+      "false_pairs": 1,
+      "bank_size": 72,
+      "pair_count": 4
+    },
+    {
+      "condition": "enriched",
+      "method": "joint_revisit_72",
+      "risk": 0.09435190308054472,
+      "test_mse": 3.9845889242331523,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.8960634837357855,
+      "pair2": -4.547840663002963,
+      "pair3": 6.483914909312489,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "method": "joint_revisit_64",
+      "risk": 0.09388302984708191,
+      "test_mse": 3.991063321281532,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.906818059755621,
+      "pair2": -4.575701037431178,
+      "pair3": 6.481025916614637,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "method": "joint_revisit_low_support",
+      "risk": 0.09210641323265235,
+      "test_mse": 3.993127883732274,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.892900226424997,
+      "pair2": -4.490394216660959,
+      "pair3": 6.45742471687403,
+      "null_pair_rms": 0,
+      "false_pairs": 3,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "enriched",
+      "method": "oracle",
+      "risk": 0.03853431866392493,
+      "test_mse": 3.9570567607362137,
+      "main_recovered": 40,
+      "pair_recovered": 3,
+      "pair1": 4.978774094446171,
+      "pair2": -4.641562147013059,
+      "pair3": 6.5734437296193855,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 48,
+      "pair_count": 3
+    },
+    {
+      "condition": "natural",
+      "method": "one_pass",
+      "risk": 0.8597466108481818,
+      "test_mse": 4.936338094901499,
+      "main_recovered": 39,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "natural",
+      "method": "recursive",
+      "risk": 0.9138306548905681,
+      "test_mse": 4.99856773082902,
+      "main_recovered": 39,
+      "pair_recovered": 0,
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 0
+    },
+    {
+      "condition": "natural",
+      "method": "one_pass_pairs",
+      "risk": 0.0776633227006756,
+      "test_mse": 4.074850225915424,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.079805772038298,
+      "pair2": -3.837521560034251,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "method": "recursive_pairs",
+      "risk": 0.09729222868005417,
+      "test_mse": 4.103179351721481,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.025771390603688,
+      "pair2": -3.79231362944717,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 2,
+      "bank_size": 64,
+      "pair_count": 4
+    },
+    {
+      "condition": "natural",
+      "method": "conditional_pairs",
+      "risk": 0.10242247494249022,
+      "test_mse": 4.100747970919452,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.03090178088963,
+      "pair2": -3.782225991986185,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 1,
+      "bank_size": 72,
+      "pair_count": 3
+    },
+    {
+      "condition": "natural",
+      "method": "joint_revisit_72",
+      "risk": 0.09319138001398557,
+      "test_mse": 4.09417585095461,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.034078550418022,
+      "pair2": -3.792768634712889,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 64,
+      "pair_count": 2
+    },
+    {
+      "condition": "natural",
+      "method": "joint_revisit_64",
+      "risk": 0.09999526572393556,
+      "test_mse": 4.09725743039536,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.045096808586749,
+      "pair2": -3.7734361024889607,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 64,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "method": "joint_revisit_low_support",
+      "risk": 0.11870818719066918,
+      "test_mse": 4.158157084113638,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.0293270242996,
+      "pair2": -3.7625229179774276,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 4,
+      "bank_size": 67,
+      "pair_count": 6
+    },
+    {
+      "condition": "natural",
+      "method": "oracle",
+      "risk": 0.059865969518713265,
+      "test_mse": 4.078215743835483,
+      "main_recovered": 40,
+      "pair_recovered": 2,
+      "pair1": 5.108988539126974,
+      "pair2": -3.8157304416309796,
+      "pair3": 0,
+      "null_pair_rms": 0,
+      "false_pairs": 0,
+      "bank_size": 48,
+      "pair_count": 3
+    }
+  ],
+  "traces": [
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_72",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 665,
+          "validation": 4.715893589874354,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 97,
+          "validation": 4.517292498611995,
+          "bank": 64
+        },
+        {
+          "pair": [
+            16,
+            249
+          ],
+          "support": 31,
+          "validation": 4.345510949928572,
+          "bank": 64
+        },
+        {
+          "pair": [
+            84,
+            191
+          ],
+          "support": 8,
+          "validation": 4.329551618617445,
+          "bank": 65
+        },
+        {
+          "pair": [
+            12,
+            223
+          ],
+          "support": 14,
+          "validation": 4.321813242036571,
+          "bank": 66
+        },
+        {
+          "pair": [
+            12,
+            73
+          ],
+          "support": 8,
+          "validation": 4.318616959670064,
+          "bank": 67
+        }
+      ]
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_64",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 665,
+          "validation": 4.715893589874354,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 97,
+          "validation": 4.517292498611995,
+          "bank": 64
+        },
+        {
+          "pair": [
+            16,
+            249
+          ],
+          "support": 31,
+          "validation": 4.345510949928572,
+          "bank": 64
+        },
+        {
+          "pair": [
+            12,
+            121
+          ],
+          "support": 11,
+          "validation": 4.3396758543663365,
+          "bank": 64
+        },
+        {
+          "pair": [
+            12,
+            62
+          ],
+          "support": 21,
+          "validation": 4.334332345938191,
+          "bank": 64
+        },
+        {
+          "pair": [
+            88,
+            227
+          ],
+          "support": 24,
+          "validation": 4.332333480679032,
+          "bank": 64
+        }
+      ]
+    },
+    {
+      "condition": "enriched",
+      "seed": 91001,
+      "method": "joint_revisit_low_support",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 665,
+          "validation": 4.715893589874354,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 97,
+          "validation": 4.517292498611995,
+          "bank": 64
+        },
+        {
+          "pair": [
+            16,
+            249
+          ],
+          "support": 31,
+          "validation": 4.345510949928572,
+          "bank": 64
+        },
+        {
+          "pair": [
+            75,
+            152
+          ],
+          "support": 5,
+          "validation": 4.340956602436379,
+          "bank": 65
+        },
+        {
+          "pair": [
+            193,
+            237
+          ],
+          "support": 4,
+          "validation": 4.33878097987418,
+          "bank": 66
+        },
+        {
+          "pair": [
+            224,
+            242
+          ],
+          "support": 5,
+          "validation": 4.337518947576682,
+          "bank": 67
+        }
+      ]
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_72",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 430,
+          "validation": 4.010395162168262,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 13,
+          "validation": 3.9853362446466516,
+          "bank": 64
+        }
+      ]
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_64",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 430,
+          "validation": 4.010395162168262,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 13,
+          "validation": 3.9853362446466516,
+          "bank": 64
+        },
+        {
+          "pair": [
+            12,
+            155
+          ],
+          "support": 9,
+          "validation": 3.9718053991957594,
+          "bank": 64
+        },
+        {
+          "pair": [
+            191,
+            238
+          ],
+          "support": 10,
+          "validation": 3.9631780274331,
+          "bank": 64
+        },
+        {
+          "pair": [
+            131,
+            136
+          ],
+          "support": 9,
+          "validation": 3.957167652703821,
+          "bank": 64
+        },
+        {
+          "pair": [
+            88,
+            231
+          ],
+          "support": 67,
+          "validation": 3.9517736511761496,
+          "bank": 64
+        }
+      ]
+    },
+    {
+      "condition": "natural",
+      "seed": 91001,
+      "method": "joint_revisit_low_support",
+      "trace": [
+        {
+          "pair": [
+            88,
+            191
+          ],
+          "support": 430,
+          "validation": 4.010395162168262,
+          "bank": 64
+        },
+        {
+          "pair": [
+            193,
+            224
+          ],
+          "support": 13,
+          "validation": 3.9853362446466516,
+          "bank": 64
+        },
+        {
+          "pair": [
+            40,
+            152
+          ],
+          "support": 6,
+          "validation": 3.981545978264974,
+          "bank": 65
+        },
+        {
+          "pair": [
+            92,
+            171
+          ],
+          "support": 3,
+          "validation": 3.9790355288638612,
+          "bank": 65
+        },
+        {
+          "pair": [
+            72,
+            152
+          ],
+          "support": 6,
+          "validation": 3.9774726059473093,
+          "bank": 66
+        },
+        {
+          "pair": [
+            174,
+            199
+          ],
+          "support": 3,
+          "validation": 3.9759299348641823,
+          "bank": 67
+        }
+      ]
+    }
+  ]
+}
