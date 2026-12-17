@@ -1,0 +1,9 @@
+method	238-3030_carriers_mean_recovery	111-214	83-104	58-82	accurate_within_50pct_of_truth_of_40	macro_clean_pair_skill
+features_first_motifscan	0.8075	0.8287	0.8136	0.5679	30	0.7404
+features_first_pwm	0.5054	0.2904	0.1997	0.0742	5	0.3103
+recursive_motifscan	0.2407	0.6564	0.3751	0.3104	17	0.4321
+oracle	1.0185	1.0203	1.0223	0.9489	40	0.9954
+cnn	0.4541	0.0767	0.0887	0.0255	5	0.1797
+wake_sleep_rewrite	0.4513	0.0755	0.0880	0.0252	5	0.1788
+cnn_continued	0.4796	0.0989	0.1020	0.0322	5	0.1993
+motifteach_motifscan	0.4794	0.0989	0.1021	0.0320	5	0.1994
