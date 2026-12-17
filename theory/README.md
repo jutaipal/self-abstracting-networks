@@ -104,3 +104,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Revisable guardrails and counterexamples
 
 [REVERSIBLE_GUARDRAILS.md](REVERSIBLE_GUARDRAILS.md) describes counterexample-driven fragmentation, polishing, chipping, buffing and reassembly. The [guardrail edit experiment](experiments/guardrail_edits/README.md) tests conditional boundary revision and a corrupted reference, including negative controls and the failure of conservative editing in steep tails. Algebraic identities in BoundaryEdits.lean are subject to CI; a complete recursive architecture is not yet demonstrated.
+
+## Recursive counterexample memory
+
+[RECURSIVE_ICK.md](RECURSIVE_ICK.md) and the [multiround benchmark](experiments/recursive_ick/README.md) distinguish obsolete conditional evidence, dormant edits and permanent rejection. A permanent blacklist loses real distinctions; revalidation removes stale edits, while practical margins trade sensitivity for stability. Caching identical requests is not a statistical guarantee. EditLedger.lean contains elementary certificates; check CI.
