@@ -1,0 +1,27 @@
+{
+  "smoke": false,
+  "signal": "/tmp/autoseed/STARRseq_promoter_80bp.seq",
+  "background": "/tmp/autoseed/80bpshuffled.seq",
+  "signal_sha256": "d5880ec93d496b497ca2a683eef524a6fc9029336837d5e8d4c3598ef174e0cb",
+  "background_sha256": "9ae890c78873b2aa99b7247242a202f82e06b72b884c29dd98e563320080415a",
+  "seed": 9100,
+  "unique_per_class": 25000,
+  "raw_valid_pairs": 50787,
+  "duplicate_pairs_rejected": 135,
+  "source_commit": "dbb14893464d0832880b303a3ed411544980a7d1",
+  "length": 80,
+  "split_sizes": [
+    [
+      15000,
+      15000
+    ],
+    [
+      5000,
+      5000
+    ],
+    [
+      2000,
+      2000
+    ]
+  ]
+}
