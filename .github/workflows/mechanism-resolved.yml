@@ -1,0 +1,41 @@
+name: MR001 mechanism-resolved pilot
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/mechanism_resolved/mr001.py'
+      - '.github/workflows/mechanism-resolved.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy scipy scikit-learn
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/jutaipal/motifscan.git@23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+          python -m pip install git+https://github.com/jutaipal/motifteach.git@d4dc9fd383b280e982201e0a812b8587a4ba0515
+      - run: |
+          python benchmarks/mechanism_resolved/mr001.py --backend motifscan --out mr001.json
+          python -m pip freeze > mr001-environment.txt
+          python - <<'PY'
+          import json, numpy as np
+          d=json.load(open('mr001.json'))
+          for r in d['results']:
+              a=r['rows']
+              print(r['method'], 'IID',r['iid_excess'], 'rank-bin recovery', [float(np.mean([x['clean_recovery'] for x in a[i:i+12] if x['clean_recovery'] is not None])) for i in range(0,48,12)])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mr001
+          path: |
+            mr001.json
+            mr001-environment.txt
