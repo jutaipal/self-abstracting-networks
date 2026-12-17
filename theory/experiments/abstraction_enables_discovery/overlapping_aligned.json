@@ -1,0 +1,6060 @@
+[
+  {
+    "seed": 22201,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.7230597428885797e-222,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3855418654435444e-231,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 6.5420099074550795e-226,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000009854850833735109,
+    "pairExactRecall": 0,
+    "splitP": 1.821772615049526e-12,
+    "extP": 0.11784299020345544,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      1,
+      4,
+      6,
+      8,
+      11,
+      14,
+      15,
+      16,
+      17,
+      19,
+      24,
+      25
+    ],
+    "Rneg": [
+      10,
+      20,
+      22,
+      28
+    ],
+    "Rext": [],
+    "truePos": [
+      14,
+      24,
+      19,
+      6,
+      15,
+      17,
+      8,
+      4,
+      16,
+      11,
+      1,
+      25
+    ],
+    "trueNeg": [
+      10,
+      20,
+      28,
+      22
+    ],
+    "trueExt": [
+      18,
+      27,
+      26
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0007618291672065736,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0012056015827635602,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.02258701947471317,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.015111647069530332,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.9546024577226934,
+        "hit": false,
+        "risk": 0.1584375,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.711593740372304e-12,
+        "hit": true,
+        "risk": 0.0007618556350130756,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 3.1726292903809526e-10,
+        "hit": true,
+        "risk": 0.07029938632545074,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 3.1726292903809526e-10,
+        "hit": true,
+        "risk": 0.01178927718087136,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000001184365172946774,
+        "hit": true,
+        "risk": 0.09674720043151805,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000003976482053779466,
+        "hit": true,
+        "risk": 0.12902395453757892,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1288919187646233
+      },
+      "row_shrinkage": {
+        "risk": 0.038742189479928774
+      },
+      "zero": {
+        "risk": 0.1584375
+      }
+    }
+  },
+  {
+    "seed": 22202,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 9.192664481607429e-231,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.7225867877338243e-228,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.488018308808098e-215,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 6.405573066227831e-7,
+    "pairExactRecall": 0,
+    "splitP": 4.210791941671564e-14,
+    "extP": 0.006927206873307066,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      2,
+      4,
+      8,
+      11,
+      12,
+      20,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "Rneg": [
+      1,
+      16,
+      22,
+      24
+    ],
+    "Rext": [
+      3,
+      9,
+      21,
+      23
+    ],
+    "truePos": [
+      11,
+      20,
+      30,
+      31,
+      25,
+      27,
+      12,
+      29,
+      28,
+      4,
+      2,
+      8
+    ],
+    "trueNeg": [
+      22,
+      1,
+      24,
+      16
+    ],
+    "trueExt": [
+      21,
+      3,
+      9
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.040209304457520356,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.040322223794008516,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.051015721792145585,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.0454193741742249,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.5317743736570578,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.0438395559655024e-8,
+        "hit": true,
+        "risk": 0.004450842644141806,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 3.270822583062196e-8,
+        "hit": true,
+        "risk": 0.07199775806839911,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 3.270822583062196e-8,
+        "hit": true,
+        "risk": 0.035353106616946905,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.7588383881512146e-8,
+        "hit": true,
+        "risk": 0.08714278227776842,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.3822994656939074e-8,
+        "hit": true,
+        "risk": 0.048429280799856866,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12887931344184503
+      },
+      "row_shrinkage": {
+        "risk": 0.05304394830170797
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22203,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 4.351375438167693e-219,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.7743356592360274e-234,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.389737387050405e-223,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0010007139438828784,
+    "pairExactRecall": 0,
+    "splitP": 1.9653568406634212e-15,
+    "extP": 0.01524757613301631,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      10,
+      15,
+      17,
+      25,
+      26,
+      28,
+      30
+    ],
+    "Rneg": [
+      6,
+      14,
+      21,
+      23
+    ],
+    "Rext": [],
+    "truePos": [
+      5,
+      26,
+      7,
+      3,
+      30,
+      1,
+      17,
+      10,
+      28,
+      15,
+      4,
+      25
+    ],
+    "trueNeg": [
+      21,
+      14,
+      6,
+      23
+    ],
+    "trueExt": [
+      12,
+      29,
+      0
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0009199590498334964,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0009199590498334964,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.030322503541186402,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.0251148574335944,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.4685310810835589,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.3172324438468342e-11,
+        "hit": true,
+        "risk": 0.0009445076015291431,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 5.81259716121707e-9,
+        "hit": true,
+        "risk": 0.06505121793774699,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 5.81259716121707e-9,
+        "hit": true,
+        "risk": 0.03533855701544389,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.6556922808648336e-7,
+        "hit": true,
+        "risk": 0.08100789315152132,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00000902346321195525,
+        "hit": true,
+        "risk": 0.0670249032335638,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.09925442273320298
+      },
+      "row_shrinkage": {
+        "risk": 0.04275021496412734
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22204,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 4.945182469474174e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.436740612928284e-230,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3474591253263248e-197,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 7.966006218181244e-10,
+    "pairExactRecall": 0,
+    "splitP": 3.278374843522179e-16,
+    "extP": 0.038535443597611935,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      3,
+      5,
+      10,
+      12,
+      13,
+      15,
+      16,
+      22,
+      26,
+      27,
+      29,
+      30
+    ],
+    "Rneg": [
+      0,
+      6,
+      8,
+      28
+    ],
+    "Rext": [],
+    "truePos": [
+      10,
+      27,
+      13,
+      5,
+      15,
+      30,
+      3,
+      16,
+      29,
+      12,
+      22,
+      26
+    ],
+    "trueNeg": [
+      0,
+      28,
+      8,
+      6
+    ],
+    "trueExt": [
+      2,
+      31,
+      25
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00022290333518742989,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.00031843838742789954,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.0447187017054671,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.032306003782946485,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.2290771116592219,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 3.5129845035897597e-7,
+        "hit": true,
+        "risk": 0.006000373175310603,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 0.000011228378887287797,
+        "hit": true,
+        "risk": 0.08653202091577131,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000011228378887287797,
+        "hit": true,
+        "risk": 0.06369251566324874,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00007765736435165337,
+        "hit": true,
+        "risk": 0.09510541837452212,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.2192587250835883e-8,
+        "hit": true,
+        "risk": 0.033699644634685444,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.09952687409017949
+      },
+      "row_shrinkage": {
+        "risk": 0.0441197006382911
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22205,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.1150786118708416e-227,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.2314031381746189e-222,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.842546755160542e-211,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 8.469065498468097e-8,
+    "pairExactRecall": 0,
+    "splitP": 8.385134939139828e-11,
+    "extP": 0.003203880560970085,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      3,
+      6,
+      7,
+      9,
+      16,
+      17,
+      18,
+      21,
+      22,
+      28,
+      29,
+      30
+    ],
+    "Rneg": [
+      2,
+      11,
+      26
+    ],
+    "Rext": [
+      4,
+      12,
+      25,
+      27
+    ],
+    "truePos": [
+      30,
+      16,
+      9,
+      3,
+      22,
+      0,
+      7,
+      28,
+      17,
+      21,
+      18,
+      29
+    ],
+    "trueNeg": [
+      26,
+      2,
+      6,
+      11
+    ],
+    "trueExt": [
+      12,
+      27,
+      4
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.050739115008988755,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.028849548562658034,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.054043499116027655,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03491981314069931,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.7672670840664051,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00004564019635493213,
+        "hit": true,
+        "risk": 0.05173170270493538,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 5.076367875941615e-7,
+        "hit": true,
+        "risk": 0.07892069591963385,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 5.076367875941615e-7,
+        "hit": true,
+        "risk": 0.0677396468973063,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000002254149416094186,
+        "hit": true,
+        "risk": 0.09378795542117341,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 2.7565652206253257e-9,
+        "hit": true,
+        "risk": 0.04813851011004022,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1324419936426372
+      },
+      "row_shrinkage": {
+        "risk": 0.0403445859609044
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22206,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.762540758306807e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.327851090786564e-216,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3250860719248904e-222,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000017244027513482967,
+    "pairExactRecall": 0,
+    "splitP": 5.4476223267256046e-11,
+    "extP": 0.000015150403797836913,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      3,
+      7,
+      8,
+      9,
+      11,
+      15,
+      18,
+      19,
+      20,
+      22,
+      29,
+      30
+    ],
+    "Rneg": [
+      10,
+      12,
+      31
+    ],
+    "Rext": [
+      16,
+      24,
+      25
+    ],
+    "truePos": [
+      11,
+      3,
+      7,
+      15,
+      0,
+      20,
+      18,
+      19,
+      30,
+      9,
+      22,
+      29
+    ],
+    "trueNeg": [
+      12,
+      10,
+      8,
+      31
+    ],
+    "trueExt": [
+      25,
+      24,
+      16
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.04885334437394609,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.02321197798691843,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.05455640283925678,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.026411544960804556,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.6245610715113121,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.0000014917164896703527,
+        "hit": true,
+        "risk": 0.050249025557887766,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.916540701620634e-8,
+        "hit": true,
+        "risk": 0.07742483894750207,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.916540701620634e-8,
+        "hit": true,
+        "risk": 0.051864951967685036,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000005345061246866001,
+        "hit": true,
+        "risk": 0.10141204578763391,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 3.252183919424665e-8,
+        "hit": true,
+        "risk": 0.07789221297056773,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.09914189525640321
+      },
+      "row_shrinkage": {
+        "risk": 0.03224594788460483
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22207,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.6500308160980568e-213,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.8804992932962907e-216,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 4.5249695676085964e-219,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000015525599178772101,
+    "pairExactRecall": 0,
+    "splitP": 2.7658630643282763e-16,
+    "extP": 0.00009498079169435249,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      2,
+      5,
+      8,
+      10,
+      16,
+      18,
+      20,
+      24,
+      25,
+      26,
+      28
+    ],
+    "Rneg": [
+      7,
+      11,
+      27,
+      30
+    ],
+    "Rext": [
+      4,
+      9,
+      21,
+      23,
+      31
+    ],
+    "truePos": [
+      20,
+      16,
+      0,
+      24,
+      28,
+      18,
+      10,
+      2,
+      8,
+      5,
+      25,
+      26
+    ],
+    "trueNeg": [
+      27,
+      30,
+      7,
+      11
+    ],
+    "trueExt": [
+      23,
+      21,
+      4
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.004102876067022643,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.004102876067022643,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.02549501731135334,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.017936920413516966,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.7998308198965232,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.000020618598079596713,
+        "hit": true,
+        "risk": 0.0047045874405939325,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.0015502420724753773,
+        "hit": true,
+        "risk": 0.08037750490368792,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.0015502420724753773,
+        "hit": true,
+        "risk": 0.017818284149625108,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0007518449996700466,
+        "hit": true,
+        "risk": 0.09594926593979199,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00032360322358128695,
+        "hit": true,
+        "risk": 0.04054082237619111,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.13090385346795522
+      },
+      "row_shrinkage": {
+        "risk": 0.055034286265061905
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22208,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 7.65261957084995e-235,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 4.392425592462475e-199,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.369672596838515e-220,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00019363574924412228,
+    "pairExactRecall": 0,
+    "splitP": 4.143813978990543e-8,
+    "extP": 0.5910714430527424,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      0,
+      5,
+      7,
+      8,
+      11,
+      12,
+      13,
+      15,
+      20,
+      21,
+      25,
+      29,
+      30
+    ],
+    "Rneg": [
+      14,
+      16,
+      27
+    ],
+    "Rext": [],
+    "truePos": [
+      20,
+      29,
+      15,
+      11,
+      0,
+      12,
+      13,
+      8,
+      21,
+      7,
+      30,
+      5
+    ],
+    "trueNeg": [
+      16,
+      14,
+      27,
+      25
+    ],
+    "trueExt": [
+      28,
+      19,
+      26
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.050290127574619176,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.033927469155767165,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.04794770223248693,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03463490584474324,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.29931879925921007,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00011458205381117479,
+        "hit": true,
+        "risk": 0.05138301321374672,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 3.5291045363610523e-7,
+        "hit": true,
+        "risk": 0.0692677509605443,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 3.5291045363610523e-7,
+        "hit": true,
+        "risk": 0.04058009080909411,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.7593770135037753e-7,
+        "hit": true,
+        "risk": 0.08098997113701656,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00003703730670594677,
+        "hit": true,
+        "risk": 0.055236081208144466,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.09929857362753097
+      },
+      "row_shrinkage": {
+        "risk": 0.043567409992024964
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22209,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.5431113724956138e-235,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.2113927230029882e-232,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.7368162753916367e-218,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000004979030924477755,
+    "pairExactRecall": 0,
+    "splitP": 7.819277265455582e-12,
+    "extP": 0.008419808000997567,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      4,
+      5,
+      7,
+      8,
+      12,
+      13,
+      14,
+      15,
+      18,
+      22,
+      25,
+      28
+    ],
+    "Rneg": [
+      1,
+      17,
+      19
+    ],
+    "Rext": [
+      2,
+      10,
+      16,
+      21,
+      27
+    ],
+    "truePos": [
+      18,
+      12,
+      25,
+      15,
+      22,
+      0,
+      13,
+      7,
+      8,
+      5,
+      14,
+      4
+    ],
+    "trueNeg": [
+      1,
+      19,
+      28,
+      17
+    ],
+    "trueExt": [
+      10,
+      2,
+      16
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.08934219991708411,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.07453666716079635,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.07298528769021681,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.058230244388791264,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.8838710945411793,
+        "hit": false,
+        "risk": 0.1584375,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.000006380755602952549,
+        "hit": true,
+        "risk": 0.05546222753167557,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.4985608898720596e-7,
+        "hit": true,
+        "risk": 0.08645106579798367,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.4985608898720596e-7,
+        "hit": true,
+        "risk": 0.08156866255675663,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000003640003388631183,
+        "hit": true,
+        "risk": 0.10857467867379214,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.6391618085436014e-7,
+        "hit": true,
+        "risk": 0.1078001453629355,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.10042747031745644
+      },
+      "row_shrinkage": {
+        "risk": 0.04391091405429076
+      },
+      "zero": {
+        "risk": 0.1584375
+      }
+    }
+  },
+  {
+    "seed": 22210,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 4.650368910792831e-233,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.0720108604549906e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 8.640169946831932e-220,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 1.8560593273790926e-8,
+    "pairExactRecall": 0,
+    "splitP": 1.0983876242503254e-16,
+    "extP": 7.415289112926583e-10,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      2,
+      3,
+      5,
+      7,
+      12,
+      15,
+      19,
+      20,
+      21,
+      23,
+      26,
+      31
+    ],
+    "Rneg": [
+      1,
+      16,
+      27,
+      30
+    ],
+    "Rext": [
+      0,
+      13,
+      17,
+      25
+    ],
+    "truePos": [
+      2,
+      23,
+      7,
+      15,
+      21,
+      5,
+      3,
+      31,
+      26,
+      19,
+      12,
+      20
+    ],
+    "trueNeg": [
+      16,
+      1,
+      27,
+      30
+    ],
+    "trueExt": [
+      13,
+      17,
+      25
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.1875,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0036381334463138626,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.005532026258318168,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.04024989934668263,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.023490897588517357,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.3312786513680391,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 8.392549290001541e-11,
+        "hit": true,
+        "risk": 0.0057750247367436836,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 9.143957434111336e-9,
+        "hit": true,
+        "risk": 0.0832297457442798,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 9.143957434111336e-9,
+        "hit": true,
+        "risk": 0.05286205236598876,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 8.776072163124106e-9,
+        "hit": true,
+        "risk": 0.09352212073735319,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.4157387754958138e-10,
+        "hit": true,
+        "risk": 0.0915821335768438,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.07509041379750564
+      },
+      "row_shrinkage": {
+        "risk": 0.053122345036852814
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22211,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 3.2791627874303835e-214,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 6.489747443453251e-201,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.134575653114102e-211,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 1.0559030146417632e-7,
+    "pairExactRecall": 0,
+    "splitP": 9.710434606102473e-16,
+    "extP": 0.14842434786111244,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      1,
+      2,
+      6,
+      7,
+      9,
+      11,
+      13,
+      17,
+      25,
+      27,
+      28,
+      29
+    ],
+    "Rneg": [
+      3,
+      12,
+      19,
+      20
+    ],
+    "Rext": [],
+    "truePos": [
+      2,
+      25,
+      17,
+      11,
+      27,
+      9,
+      29,
+      13,
+      28,
+      7,
+      6,
+      1
+    ],
+    "trueNeg": [
+      12,
+      20,
+      19,
+      3
+    ],
+    "trueExt": [
+      5,
+      8,
+      4
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0009283875434750177,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0009283875434750177,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.046477997582730274,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.04187774525781163,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.9429739684482022,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.1882409583530835e-7,
+        "hit": true,
+        "risk": 0.0010597012068531142,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 0.000004256902814851664,
+        "hit": true,
+        "risk": 0.06421308209274801,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000004256902814851664,
+        "hit": true,
+        "risk": 0.0387248671225745,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00000950005750390861,
+        "hit": true,
+        "risk": 0.08338856182678375,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0001924053075223673,
+        "hit": true,
+        "risk": 0.07223784769253352,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": false,
+        "risk": 0.15843749999999998
+      },
+      "row_shrinkage": {
+        "risk": 0.041704653755191196
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22212,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 4.90097461619942e-215,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.817152158266481e-227,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 5.35763800362796e-227,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.006256606478612602,
+    "pairExactRecall": 0,
+    "splitP": 1.8193123772973536e-14,
+    "extP": 0.04685481676307228,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      0,
+      4,
+      6,
+      7,
+      8,
+      9,
+      14,
+      15,
+      19,
+      21,
+      25,
+      29
+    ],
+    "Rneg": [
+      17,
+      20,
+      26,
+      28
+    ],
+    "Rext": [],
+    "truePos": [
+      21,
+      7,
+      6,
+      29,
+      14,
+      15,
+      25,
+      9,
+      19,
+      8,
+      4,
+      0
+    ],
+    "trueNeg": [
+      28,
+      20,
+      26,
+      17
+    ],
+    "trueExt": [
+      22,
+      12,
+      1
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00010643255816739083,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.00010643255816739083,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.02130867082834842,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.01709151545278853,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.17181153365499127,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 6.576871776864887e-14,
+        "hit": true,
+        "risk": 0.0007524865628010802,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 4.100437724943484e-11,
+        "hit": true,
+        "risk": 0.05548329717604941,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 4.100437724943484e-11,
+        "hit": true,
+        "risk": 0.04017300623332404,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 3.72665104091985e-9,
+        "hit": true,
+        "risk": 0.07968886371246126,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 5.463759011159158e-7,
+        "hit": true,
+        "risk": 0.06352972742613472,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1288934996547738
+      },
+      "row_shrinkage": {
+        "risk": 0.028928919602326103
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22213,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.9234628699681792e-212,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.732263855941932e-238,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.012978616425298e-221,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0053568077190761215,
+    "pairExactRecall": 0,
+    "splitP": 6.940685125117403e-12,
+    "extP": 0.13426462985158794,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      2,
+      3,
+      6,
+      8,
+      10,
+      12,
+      15,
+      21,
+      22,
+      25,
+      27,
+      31
+    ],
+    "Rneg": [
+      1,
+      5,
+      17,
+      26
+    ],
+    "Rext": [],
+    "truePos": [
+      3,
+      22,
+      25,
+      2,
+      31,
+      27,
+      15,
+      12,
+      21,
+      10,
+      6,
+      8
+    ],
+    "trueNeg": [
+      26,
+      17,
+      1,
+      5
+    ],
+    "trueExt": [
+      24,
+      11,
+      20
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00027507121525527367,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0009768855776043361,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.05583241524838742,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.05383289341123412,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.35703913922752956,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 8.611435078106109e-9,
+        "hit": true,
+        "risk": 0.00037329234884975193,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 4.771116799046901e-11,
+        "hit": true,
+        "risk": 0.0682493616621434,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 4.771116799046901e-11,
+        "hit": true,
+        "risk": 0.06644701746256207,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 7.79992877268067e-8,
+        "hit": true,
+        "risk": 0.09106104696688447,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0011070394260776861,
+        "hit": true,
+        "risk": 0.11201636983295093,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.13051480076816432
+      },
+      "row_shrinkage": {
+        "risk": 0.07149504177307704
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22214,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 7.031209384965913e-203,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3820087859751688e-228,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3399645465075017e-211,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0008981675960390346,
+    "pairExactRecall": 0,
+    "splitP": 2.2506598258223292e-7,
+    "extP": 0.04597873201262099,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      3,
+      4,
+      5,
+      10,
+      11,
+      13,
+      21,
+      22,
+      23,
+      26,
+      28,
+      31
+    ],
+    "Rneg": [
+      2,
+      9,
+      16,
+      29
+    ],
+    "Rext": [],
+    "truePos": [
+      28,
+      3,
+      21,
+      4,
+      11,
+      9,
+      10,
+      5,
+      13,
+      31,
+      26,
+      22
+    ],
+    "trueNeg": [
+      29,
+      23,
+      16,
+      2
+    ],
+    "trueExt": [
+      12,
+      25,
+      30
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.08876389584729988,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.05775493812335816,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.06339297943098832,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.05991950928301468,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.6806840488971259,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.012923227267756753,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 0.0007045660424388213,
+        "hit": true,
+        "risk": 0.07293182360564443,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.0007045660424388213,
+        "hit": true,
+        "risk": 0.05112418645920819,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.019750718101734552,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000018353047759525384,
+        "hit": true,
+        "risk": 0.098859636597525,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12921421990335963
+      },
+      "row_shrinkage": {
+        "risk": 0.0859709370541169
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22215,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.9632434832382174e-240,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.3971937057537341e-233,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.0875525724579853e-205,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00034960797799602703,
+    "pairExactRecall": 0,
+    "splitP": 1.5440454778189766e-11,
+    "extP": 0.0030395087609668596,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      2,
+      5,
+      9,
+      13,
+      14,
+      17,
+      21,
+      24,
+      26,
+      28,
+      29
+    ],
+    "Rneg": [
+      8,
+      12,
+      23,
+      27
+    ],
+    "Rext": [
+      10,
+      15,
+      16,
+      18,
+      20,
+      31
+    ],
+    "truePos": [
+      17,
+      21,
+      24,
+      5,
+      13,
+      1,
+      2,
+      14,
+      9,
+      29,
+      28,
+      26
+    ],
+    "trueNeg": [
+      12,
+      27,
+      8,
+      23
+    ],
+    "trueExt": [
+      15,
+      16,
+      10
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.001111214309657882,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0012417936820353637,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.06180889977604834,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.04731016101548299,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.6681369976045616,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.9266431932532768e-7,
+        "hit": true,
+        "risk": 0.0017458219180880863,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.00000817367998921683,
+        "hit": true,
+        "risk": 0.07552696578385534,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.00000817367998921683,
+        "hit": true,
+        "risk": 0.0701488276066532,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0008122623432571858,
+        "hit": true,
+        "risk": 0.09684538493847558,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000006900031320411249,
+        "hit": true,
+        "risk": 0.09231627265407669,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.16872152679745844
+      },
+      "row_shrinkage": {
+        "risk": 0.04782314281965058
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22216,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.0594380267380186e-224,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.2632835794837433e-244,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.1500815889573467e-224,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00001947634145340499,
+    "pairExactRecall": 0,
+    "splitP": 0.0000034505517719559242,
+    "extP": 0.002641657491137796,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      12,
+      13,
+      15,
+      18,
+      19,
+      22,
+      23,
+      25
+    ],
+    "Rneg": [
+      10,
+      17,
+      31
+    ],
+    "Rext": [
+      5,
+      6,
+      14,
+      21,
+      30
+    ],
+    "truePos": [
+      15,
+      19,
+      7,
+      25,
+      1,
+      18,
+      22,
+      23,
+      3,
+      13,
+      2,
+      8
+    ],
+    "trueNeg": [
+      17,
+      10,
+      12,
+      31
+    ],
+    "trueExt": [
+      6,
+      30,
+      14
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.25,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.05842769363419911,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.041804452077952914,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.04621302999635912,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03099690766071339,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.01880964856811173,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 4.179694293595321e-8,
+        "hit": true,
+        "risk": 0.06650200781863969,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.2033060868469573e-9,
+        "hit": true,
+        "risk": 0.0915604778304479,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.2033060868469573e-9,
+        "hit": true,
+        "risk": 0.03500522291840258,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.5987582251125188e-8,
+        "hit": true,
+        "risk": 0.11914173436845273,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 7.077295546130235e-11,
+        "hit": true,
+        "risk": 0.05263791973537729,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.10047739651905147
+      },
+      "row_shrinkage": {
+        "risk": 0.033755335928754626
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22217,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 8.035792432481279e-241,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.0262387742953685e-223,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 8.336824914153556e-239,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000020903838527926202,
+    "pairExactRecall": 0,
+    "splitP": 1.3675946400875264e-16,
+    "extP": 0.0005364627969940102,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      2,
+      6,
+      8,
+      12,
+      13,
+      15,
+      21,
+      22,
+      23,
+      24,
+      31
+    ],
+    "Rneg": [
+      19,
+      26,
+      28,
+      30
+    ],
+    "Rext": [
+      3,
+      9,
+      27
+    ],
+    "truePos": [
+      21,
+      0,
+      24,
+      23,
+      31,
+      15,
+      8,
+      2,
+      13,
+      6,
+      22,
+      12
+    ],
+    "trueNeg": [
+      28,
+      30,
+      19,
+      26
+    ],
+    "trueExt": [
+      9,
+      27,
+      3
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00445940765946673,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.028085652651648918,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.044116132089116966,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.040003708553705,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.0737992406033834,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 3.966220805112499e-13,
+        "hit": true,
+        "risk": 0.005879736743322039,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.0627033169209877e-14,
+        "hit": true,
+        "risk": 0.06811515992915179,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.0627033169209877e-14,
+        "hit": true,
+        "risk": 0.07207441122424471,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.2514928337858672e-15,
+        "hit": true,
+        "risk": 0.07437377782758109,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 2.2992036848429837e-13,
+        "hit": true,
+        "risk": 0.09160781287424377,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1476174708363981
+      },
+      "row_shrinkage": {
+        "risk": 0.07150819505493944
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22218,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.6388938445672678e-210,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.220315426965933e-210,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 4.78172335927108e-208,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000060487033089155595,
+    "pairExactRecall": 0,
+    "splitP": 1.8859943145412488e-10,
+    "extP": 0.2454173325367973,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      0,
+      1,
+      5,
+      7,
+      8,
+      10,
+      16,
+      17,
+      21,
+      23,
+      26,
+      30
+    ],
+    "Rneg": [
+      6,
+      12,
+      22,
+      24
+    ],
+    "Rext": [],
+    "truePos": [
+      5,
+      30,
+      26,
+      23,
+      10,
+      21,
+      0,
+      7,
+      17,
+      8,
+      16,
+      1
+    ],
+    "trueNeg": [
+      22,
+      6,
+      24,
+      12
+    ],
+    "trueExt": [
+      27,
+      20,
+      3
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00047160921127503697,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0005922628055608503,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.05794435201328735,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.04988193358363746,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.5191120986561583,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.6561470728619406e-12,
+        "hit": true,
+        "risk": 0.000806346550165371,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 3.2164339388059893e-10,
+        "hit": true,
+        "risk": 0.07670033458570213,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 3.2164339388059893e-10,
+        "hit": true,
+        "risk": 0.05408491307552493,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 6.622761317788616e-9,
+        "hit": true,
+        "risk": 0.1044069769844691,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 5.834903019175552e-7,
+        "hit": true,
+        "risk": 0.11504727929647704,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.09926438518252861
+      },
+      "row_shrinkage": {
+        "risk": 0.047163573655892466
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22219,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.781309647564935e-209,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.8198278466178052e-195,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 9.017968203646564e-231,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.03954825844299791,
+    "pairExactRecall": 0,
+    "splitP": 4.30754647488452e-18,
+    "extP": 0.05921979545060417,
+    "split": false,
+    "expand": false,
+    "Rpos": [
+      0,
+      6,
+      7,
+      10,
+      12,
+      13,
+      15,
+      17,
+      22,
+      23,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "Rneg": [],
+    "Rext": [],
+    "truePos": [
+      12,
+      27,
+      25,
+      0,
+      7,
+      10,
+      17,
+      22,
+      28,
+      31,
+      29,
+      13
+    ],
+    "trueNeg": [
+      23,
+      30,
+      15,
+      6
+    ],
+    "trueExt": [
+      3,
+      1,
+      11
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1,
+        "accepted": 0
+      },
+      "old_revised_hybrid": {
+        "hit": false,
+        "risk": 0.048170466375408116,
+        "coefficients": 1,
+        "accepted": 0
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.032644718050914595,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.028652149522967185,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.9850058117671143,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.9850058117671143,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "continuous_pair": {
+        "p": 3.1492082582557237e-9,
+        "hit": true,
+        "risk": 0.04630956389929802,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 3.1492082582557237e-9,
+        "hit": true,
+        "risk": 0.008386910478033527,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 7.814027808646496e-9,
+        "hit": true,
+        "risk": 0.06848710083323506,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00017372356997331687,
+        "hit": true,
+        "risk": 0.08321118653294024,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.13255454498325217
+      },
+      "row_shrinkage": {
+        "risk": 0.06962422845378563
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22220,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 3.78497913314237e-218,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.2366866898671188e-220,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.884580143852035e-218,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 3.517750278811934e-7,
+    "pairExactRecall": 0,
+    "splitP": 7.645292968799033e-13,
+    "extP": 0.0071122586893250074,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      4,
+      5,
+      6,
+      12,
+      15,
+      21,
+      25,
+      27,
+      29,
+      30,
+      31
+    ],
+    "Rneg": [
+      0,
+      8,
+      11,
+      13
+    ],
+    "Rext": [
+      10,
+      16,
+      24
+    ],
+    "truePos": [
+      15,
+      5,
+      1,
+      29,
+      25,
+      31,
+      27,
+      6,
+      4,
+      21,
+      12,
+      30
+    ],
+    "trueNeg": [
+      11,
+      0,
+      8,
+      13
+    ],
+    "trueExt": [
+      24,
+      7,
+      10
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.03492811699442655,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.03502994496545686,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.061195705794243216,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.0459919659631578,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.08982152172165046,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.000015234924736911418,
+        "hit": true,
+        "risk": 0.0050214558861589875,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.0003030588062386625,
+        "hit": true,
+        "risk": 0.08225174446175756,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.0003030588062386625,
+        "hit": true,
+        "risk": 0.018360099675927055,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.019633537663573106,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0000014780293369692723,
+        "hit": true,
+        "risk": 0.05003683613712384,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1632005259392815
+      },
+      "row_shrinkage": {
+        "risk": 0.029293817506688857
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22221,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.2687678227448908e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 8.805445333768884e-238,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.2796587046336e-238,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00002302974180650907,
+    "pairExactRecall": 0,
+    "splitP": 5.540304915615337e-10,
+    "extP": 0.006995145318034722,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      8,
+      10,
+      12,
+      19,
+      20,
+      21,
+      22,
+      30
+    ],
+    "Rneg": [
+      13,
+      23,
+      28
+    ],
+    "Rext": [
+      6,
+      11,
+      17,
+      24,
+      25,
+      27
+    ],
+    "truePos": [
+      2,
+      21,
+      10,
+      8,
+      22,
+      12,
+      0,
+      30,
+      4,
+      20,
+      3,
+      19
+    ],
+    "trueNeg": [
+      13,
+      28,
+      5,
+      23
+    ],
+    "trueExt": [
+      11,
+      24,
+      25
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.05184527092300059,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.025635986795358057,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.06856241927249207,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.05436979928647079,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.8846481098119489,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.002407371899125645,
+        "hit": true,
+        "risk": 0.052201472857289044,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000014249437072782174,
+        "hit": true,
+        "risk": 0.08612559994115418,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000014249437072782174,
+        "hit": true,
+        "risk": 0.05216922003815344,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00040659953388602946,
+        "hit": true,
+        "risk": 0.10360482848207189,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000022220282938661165,
+        "hit": true,
+        "risk": 0.08288117171785489,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1293272350846239
+      },
+      "row_shrinkage": {
+        "risk": 0.048148049268966014
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22222,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 3.214943996868963e-214,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 5.585361305569583e-244,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.8015710715607415e-220,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00037247997920274986,
+    "pairExactRecall": 0,
+    "splitP": 3.56231368214735e-16,
+    "extP": 0.002885259157626484,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      1,
+      6,
+      8,
+      11,
+      12,
+      14,
+      15,
+      24,
+      27,
+      28,
+      30
+    ],
+    "Rneg": [
+      13,
+      20,
+      23,
+      26
+    ],
+    "Rext": [
+      5,
+      7,
+      10,
+      16,
+      17,
+      31
+    ],
+    "truePos": [
+      11,
+      6,
+      12,
+      15,
+      30,
+      0,
+      8,
+      24,
+      27,
+      28,
+      14,
+      1
+    ],
+    "trueNeg": [
+      26,
+      13,
+      20,
+      23
+    ],
+    "trueExt": [
+      17,
+      7,
+      16
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00001879531071746765,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0019186451532245408,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.0507819050074825,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.053005256279070295,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.8938570634817169,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.0000026660069825148932,
+        "hit": true,
+        "risk": 0.00030215078322276545,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000002097993428863911,
+        "hit": true,
+        "risk": 0.07044465811379658,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000002097993428863911,
+        "hit": true,
+        "risk": 0.013414247643517063,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0009572413449200989,
+        "hit": true,
+        "risk": 0.08339633642928893,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.3847338317209792e-8,
+        "hit": true,
+        "risk": 0.061545089453303115,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": false,
+        "risk": 0.15843749999999998
+      },
+      "row_shrinkage": {
+        "risk": 0.04212996071089861
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22223,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.268616045860304e-244,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.109402805473296e-223,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.963330022990649e-237,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000028588680152470662,
+    "pairExactRecall": 0,
+    "splitP": 8.046923415267638e-22,
+    "extP": 0.00008413161482488077,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      6,
+      8,
+      9,
+      10,
+      14,
+      15,
+      19,
+      24,
+      28,
+      29,
+      30
+    ],
+    "Rneg": [
+      17,
+      22,
+      23,
+      31
+    ],
+    "Rext": [
+      2,
+      3,
+      4,
+      5,
+      12,
+      13,
+      16
+    ],
+    "truePos": [
+      19,
+      28,
+      24,
+      15,
+      8,
+      29,
+      0,
+      9,
+      30,
+      14,
+      6,
+      10
+    ],
+    "trueNeg": [
+      17,
+      23,
+      31,
+      22
+    ],
+    "trueExt": [
+      4,
+      5,
+      2
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.002992285154841179,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.003642180195513156,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.058408485638491686,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.051628721134726635,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.8100936487857586,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 7.0740568061963455e-9,
+        "hit": true,
+        "risk": 0.004364739858159716,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 2.1060422750107293e-7,
+        "hit": true,
+        "risk": 0.07590262195255898,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 2.1060422750107293e-7,
+        "hit": true,
+        "risk": 0.024166057834280885,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 4.989249028767057e-7,
+        "hit": true,
+        "risk": 0.08323037786354948,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 2.1767638700560733e-7,
+        "hit": true,
+        "risk": 0.07513055440284727,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.14478922871040312
+      },
+      "row_shrinkage": {
+        "risk": 0.04143141234467129
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22224,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.6616375067377556e-240,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.1418997686573646e-207,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 6.589646842447953e-208,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000014648960606933278,
+    "pairExactRecall": 0,
+    "splitP": 1.7304269445735623e-17,
+    "extP": 0.0026740439675854454,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      4,
+      7,
+      11,
+      12,
+      13,
+      18,
+      19,
+      21,
+      23,
+      28,
+      30,
+      31
+    ],
+    "Rneg": [
+      3,
+      5,
+      6,
+      27
+    ],
+    "Rext": [
+      0,
+      2,
+      14,
+      15,
+      29
+    ],
+    "truePos": [
+      18,
+      21,
+      12,
+      7,
+      23,
+      31,
+      28,
+      11,
+      30,
+      4,
+      19,
+      13
+    ],
+    "trueNeg": [
+      5,
+      6,
+      27,
+      3
+    ],
+    "trueExt": [
+      2,
+      15,
+      29
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0028348976925598457,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0028348976925598457,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.021652893517535354,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.01892954967211452,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.47121152533250005,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 7.402556724544053e-10,
+        "hit": true,
+        "risk": 0.0028565769774411276,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.1502450609531032e-8,
+        "hit": true,
+        "risk": 0.06570796720062999,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.1502450609531032e-8,
+        "hit": true,
+        "risk": 0.011393414082729314,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 1.9767561607262683e-9,
+        "hit": true,
+        "risk": 0.0738359972594945,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 2.417495113683626e-11,
+        "hit": true,
+        "risk": 0.08502725495849345,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.13378189937028062
+      },
+      "row_shrinkage": {
+        "risk": 0.038193843019153545
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22225,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 5.82354958197196e-219,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.757880581994289e-225,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 6.57768946159677e-228,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 7.973552304415466e-7,
+    "pairExactRecall": 0,
+    "splitP": 3.321894247900529e-9,
+    "extP": 0.00003202377885099452,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      2,
+      5,
+      6,
+      8,
+      9,
+      11,
+      13,
+      14,
+      17,
+      18,
+      22,
+      25,
+      30
+    ],
+    "Rneg": [
+      20,
+      28,
+      29
+    ],
+    "Rext": [
+      15,
+      31
+    ],
+    "truePos": [
+      25,
+      17,
+      18,
+      13,
+      9,
+      5,
+      6,
+      14,
+      30,
+      8,
+      22,
+      2
+    ],
+    "trueNeg": [
+      11,
+      29,
+      28,
+      20
+    ],
+    "trueExt": [
+      31,
+      24,
+      15
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.06746037472582156,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.039563287056202434,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.057214078708041766,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.031520050191927385,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.9336044955021865,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00006985038332429531,
+        "hit": true,
+        "risk": 0.04889476498426104,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000011417184434367658,
+        "hit": true,
+        "risk": 0.08384124834571227,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000011417184434367658,
+        "hit": true,
+        "risk": 0.06937065581014656,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00000646633810235781,
+        "hit": true,
+        "risk": 0.10697425416829115,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 2.2482844951687098e-10,
+        "hit": true,
+        "risk": 0.0546023234441686,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": false,
+        "risk": 0.15843749999999998
+      },
+      "row_shrinkage": {
+        "risk": 0.02721768718501838
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22226,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.719559089498508e-211,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.060570083366374e-219,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.086341253579574e-210,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00012567229256034402,
+    "pairExactRecall": 0,
+    "splitP": 1.980291930245263e-12,
+    "extP": 0.00023682914416688942,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      2,
+      4,
+      7,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16,
+      24,
+      26,
+      27
+    ],
+    "Rneg": [
+      11,
+      17,
+      28
+    ],
+    "Rext": [
+      19,
+      29
+    ],
+    "truePos": [
+      4,
+      13,
+      2,
+      15,
+      16,
+      14,
+      1,
+      27,
+      24,
+      7,
+      9,
+      26
+    ],
+    "trueNeg": [
+      28,
+      10,
+      17,
+      11
+    ],
+    "trueExt": [
+      19,
+      23,
+      29
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.06997388407800509,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.06415942906037475,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.07791198212503817,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.06134491593289909,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.6514104586879055,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00009701518465573895,
+        "hit": true,
+        "risk": 0.05629463539630672,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000563457483884755,
+        "hit": true,
+        "risk": 0.08858520936935217,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000563457483884755,
+        "hit": true,
+        "risk": 0.07792683353622087,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.010188189767647918,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 4.099407243814417e-9,
+        "hit": true,
+        "risk": 0.05368769204737775,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.10233721059141734
+      },
+      "row_shrinkage": {
+        "risk": 0.05975028500440302
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22227,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.8474851542287394e-213,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 4.764095828978282e-200,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 6.1109555065359185e-229,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0016164999625306643,
+    "pairExactRecall": 0,
+    "splitP": 1.137335083738855e-13,
+    "extP": 0.00037237741224210353,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      3,
+      7,
+      10,
+      13,
+      15,
+      18,
+      20,
+      26,
+      28,
+      30,
+      31
+    ],
+    "Rneg": [
+      4,
+      17,
+      25,
+      27
+    ],
+    "Rext": [
+      0,
+      2,
+      5,
+      14,
+      19,
+      24
+    ],
+    "truePos": [
+      18,
+      31,
+      26,
+      1,
+      15,
+      7,
+      28,
+      20,
+      13,
+      10,
+      30,
+      3
+    ],
+    "trueNeg": [
+      17,
+      25,
+      4,
+      27
+    ],
+    "trueExt": [
+      19,
+      5,
+      0
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0002866712305764074,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0002866712305764074,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.010042687520147309,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.008007021639329592,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.6875683491957024,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00003208241306918559,
+        "hit": true,
+        "risk": 0.002200966300082763,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.0003619230275365856,
+        "hit": true,
+        "risk": 0.06911000692812222,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.0003619230275365856,
+        "hit": true,
+        "risk": 0.010874410427393344,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0015330918880124508,
+        "hit": true,
+        "risk": 0.07900721602161995,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00006995920610025722,
+        "hit": true,
+        "risk": 0.06718050187044672,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.13187113883889312
+      },
+      "row_shrinkage": {
+        "risk": 0.0409936305214775
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22228,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.0341737542109855e-209,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 5.3865523951207575e-216,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.0488092624130158e-221,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 2.7839735257643407e-7,
+    "pairExactRecall": 0,
+    "splitP": 7.057677851046352e-7,
+    "extP": 0.000008721479319001478,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      4,
+      5,
+      7,
+      8,
+      11,
+      19,
+      20,
+      22,
+      24,
+      25,
+      26,
+      28,
+      29,
+      31
+    ],
+    "Rneg": [
+      0,
+      17
+    ],
+    "Rext": [
+      15,
+      27
+    ],
+    "truePos": [
+      28,
+      4,
+      31,
+      25,
+      22,
+      7,
+      11,
+      5,
+      24,
+      20,
+      26,
+      19
+    ],
+    "trueNeg": [
+      8,
+      17,
+      29,
+      0
+    ],
+    "trueExt": [
+      2,
+      27,
+      15
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.10571147756789555,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.05463153742578164,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.06124693984322596,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03683559305259407,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.17673718062471072,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.08756533133768907,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.00009291648619872194,
+        "hit": true,
+        "risk": 0.0904132314882955,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.00009291648619872194,
+        "hit": true,
+        "risk": 0.058670799828143355,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000036981565951551456,
+        "hit": true,
+        "risk": 0.10066271818543417,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00001445450444991128,
+        "hit": true,
+        "risk": 0.10220173241753461,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12874715747624496
+      },
+      "row_shrinkage": {
+        "risk": 0.045220041385831605
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22229,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 3.0628689526696012e-232,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.1371061769372204e-208,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.2223592488641565e-227,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.00007379666844770686,
+    "pairExactRecall": 0.003289473684210526,
+    "splitP": 4.3054292986172106e-10,
+    "extP": 0.00005298158534792882,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      3,
+      4,
+      5,
+      6,
+      14,
+      16,
+      17,
+      19,
+      21,
+      24,
+      26,
+      28
+    ],
+    "Rneg": [
+      7,
+      8,
+      15,
+      29
+    ],
+    "Rext": [
+      1,
+      9,
+      12,
+      13,
+      22
+    ],
+    "truePos": [
+      19,
+      14,
+      5,
+      26,
+      16,
+      21,
+      24,
+      17,
+      4,
+      28,
+      3,
+      6
+    ],
+    "trueNeg": [
+      7,
+      29,
+      15,
+      8
+    ],
+    "trueExt": [
+      13,
+      1,
+      12
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0016663735480581532,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.002099652449663203,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.07164660001314804,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.046649366604728904,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.41356497413563065,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.0000037788824752443584,
+        "hit": true,
+        "risk": 0.0020483587168280137,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000004601748777325947,
+        "hit": true,
+        "risk": 0.08719844335776294,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000004601748777325947,
+        "hit": true,
+        "risk": 0.06789015978654134,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00005055891303081815,
+        "hit": true,
+        "risk": 0.0997400045659641,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 3.93784503810447e-8,
+        "hit": true,
+        "risk": 0.022613339300877278,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12984484452677744
+      },
+      "row_shrinkage": {
+        "risk": 0.03568202002612958
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22230,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.5499438273835553e-230,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.247259688348242e-231,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.6274864616521387e-234,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000004854028833825072,
+    "pairExactRecall": 0,
+    "splitP": 9.150263933951496e-20,
+    "extP": 0.0000025383850674672944,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      11,
+      13,
+      15,
+      16,
+      18,
+      27,
+      28
+    ],
+    "Rneg": [
+      9,
+      10,
+      12,
+      19
+    ],
+    "Rext": [
+      2,
+      4,
+      14,
+      17,
+      25,
+      31
+    ],
+    "truePos": [
+      11,
+      16,
+      28,
+      27,
+      0,
+      7,
+      15,
+      8,
+      5,
+      13,
+      18,
+      6
+    ],
+    "trueNeg": [
+      19,
+      12,
+      9,
+      10
+    ],
+    "trueExt": [
+      25,
+      4,
+      31
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0033887979935109946,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0033887979935109946,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.0364412765934185,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.02994039628571246,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.997784698382857,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.00014782361576218497,
+        "hit": true,
+        "risk": 0.005309610107210261,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000037228166393459114,
+        "hit": true,
+        "risk": 0.07905309923071227,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000037228166393459114,
+        "hit": true,
+        "risk": 0.01433549366918313,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0000046244913058706055,
+        "hit": true,
+        "risk": 0.08677530529129143,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.00025486165543141585,
+        "hit": true,
+        "risk": 0.05809678588292594,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12968649614020444
+      },
+      "row_shrinkage": {
+        "risk": 0.06532418369220085
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22231,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 6.6352810703032985e-227,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.3919157529823526e-187,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.6969605766922528e-226,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000015516576609923216,
+    "pairExactRecall": 0,
+    "splitP": 1.3235640761167782e-13,
+    "extP": 0.000024922807993725952,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      16,
+      17,
+      21,
+      22,
+      27,
+      28,
+      29
+    ],
+    "Rneg": [
+      12,
+      18,
+      25,
+      30
+    ],
+    "Rext": [
+      4,
+      6,
+      13
+    ],
+    "truePos": [
+      1,
+      3,
+      21,
+      5,
+      16,
+      29,
+      9,
+      22,
+      2,
+      17,
+      28,
+      27
+    ],
+    "trueNeg": [
+      12,
+      25,
+      18,
+      30
+    ],
+    "trueExt": [
+      4,
+      6,
+      13
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00038340733851827125,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.00038340733851827125,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.029820059149771205,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.019246451715328405,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.3947234590463755,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 2.37115919978308e-10,
+        "hit": true,
+        "risk": 0.00040609832319937755,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 1.2737940017789378e-8,
+        "hit": true,
+        "risk": 0.08107607500265313,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 1.2737940017789378e-8,
+        "hit": true,
+        "risk": 0.0337033689582949,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 8.799449807038505e-7,
+        "hit": true,
+        "risk": 0.09530867067186971,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 1.5658634327728936e-7,
+        "hit": true,
+        "risk": 0.08627142375291885,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12897260448336778
+      },
+      "row_shrinkage": {
+        "risk": 0.04045205103474961
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22232,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.3410476038417596e-209,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.0375720447781446e-200,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.6702139145489832e-208,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000005450232644376878,
+    "pairExactRecall": 0,
+    "splitP": 6.265023852153374e-12,
+    "extP": 0.058929888672808094,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      1,
+      3,
+      13,
+      14,
+      17,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      28
+    ],
+    "Rneg": [
+      4,
+      6,
+      12,
+      19
+    ],
+    "Rext": [],
+    "truePos": [
+      14,
+      1,
+      21,
+      22,
+      17,
+      28,
+      13,
+      3,
+      23,
+      20,
+      25,
+      24
+    ],
+    "trueNeg": [
+      6,
+      19,
+      12,
+      4
+    ],
+    "trueExt": [
+      29,
+      27,
+      26
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.1875,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0020886556860251204,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0020886556860251204,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.0481086255524486,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03259124090310522,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.9781995273785373,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 3.177986836076448e-15,
+        "hit": true,
+        "risk": 0.002504024709364394,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 2.041703774381135e-14,
+        "hit": true,
+        "risk": 0.07345009466875044,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 2.041703774381135e-14,
+        "hit": true,
+        "risk": 0.046610527330454676,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 2.3960774484423822e-11,
+        "hit": true,
+        "risk": 0.0910332311127495,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 5.364543828657954e-11,
+        "hit": true,
+        "risk": 0.08788077827201513,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.07471298161127751
+      },
+      "row_shrinkage": {
+        "risk": 0.030974242955213394
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22233,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 8.03220053785243e-206,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 4.3672271199203913e-212,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.495132807479735e-233,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 3.3017039517537653e-7,
+    "pairExactRecall": 0,
+    "splitP": 3.04152425011516e-23,
+    "extP": 0.09399287004482791,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      15,
+      18,
+      21,
+      26,
+      27,
+      28,
+      31
+    ],
+    "Rneg": [
+      2,
+      11,
+      12,
+      23
+    ],
+    "Rext": [],
+    "truePos": [
+      27,
+      6,
+      0,
+      18,
+      4,
+      21,
+      31,
+      28,
+      26,
+      15,
+      7,
+      1
+    ],
+    "trueNeg": [
+      2,
+      23,
+      12,
+      11
+    ],
+    "trueExt": [
+      13,
+      29,
+      22
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0006787222113825431,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0007927789194763779,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.017179956781005035,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.013085957259148628,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.9130117877672767,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 1.3973459493499016e-7,
+        "hit": true,
+        "risk": 0.0007647608922162763,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 0.00007380431922772395,
+        "hit": true,
+        "risk": 0.05631695668943229,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.00007380431922772395,
+        "hit": true,
+        "risk": 0.012068166010474224,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00011628316788156376,
+        "hit": true,
+        "risk": 0.07436822596011405,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000011834251777118401,
+        "hit": true,
+        "risk": 0.059770474710553856,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12873415591357407
+      },
+      "row_shrinkage": {
+        "risk": 0.047027037079162476
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22234,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 9.38915316170464e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.1505984091530253e-224,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.2112435817904075e-219,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000002580783666744414,
+    "pairExactRecall": 0,
+    "splitP": 3.402149878994179e-13,
+    "extP": 0.000020461333618795912,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      3,
+      8,
+      9,
+      12,
+      13,
+      15,
+      16,
+      20,
+      24,
+      25,
+      27,
+      29
+    ],
+    "Rneg": [
+      2,
+      6,
+      23,
+      26
+    ],
+    "Rext": [
+      0,
+      4,
+      11,
+      31
+    ],
+    "truePos": [
+      24,
+      16,
+      13,
+      25,
+      9,
+      20,
+      27,
+      29,
+      12,
+      15,
+      3,
+      8
+    ],
+    "trueNeg": [
+      23,
+      2,
+      26,
+      6
+    ],
+    "trueExt": [
+      0,
+      31,
+      11
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.00004611379075813993,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0006369992772456978,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.035297152320399205,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.028023236782152072,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.03820263773508971,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.0000020737731886773846,
+        "hit": true,
+        "risk": 0.000153181182304174,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000030310168295563662,
+        "hit": true,
+        "risk": 0.07413298723157996,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000030310168295563662,
+        "hit": true,
+        "risk": 0.03439392083020615,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.00003855927013664195,
+        "hit": true,
+        "risk": 0.08175812029923221,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0007899229400249672,
+        "hit": true,
+        "risk": 0.12301772940237515,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.10083460749640386
+      },
+      "row_shrinkage": {
+        "risk": 0.04797224731931815
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22235,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 3.9207641769732224e-226,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.3799691509965057e-217,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.606138078164702e-216,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 9.106302433181499e-7,
+    "pairExactRecall": 0,
+    "splitP": 2.917375566422254e-12,
+    "extP": 1.0295973414445889e-10,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      4,
+      8,
+      9,
+      10,
+      13,
+      15,
+      16,
+      17,
+      23,
+      27,
+      31
+    ],
+    "Rneg": [
+      2,
+      11,
+      19,
+      25
+    ],
+    "Rext": [
+      7,
+      12,
+      14
+    ],
+    "truePos": [
+      13,
+      0,
+      8,
+      17,
+      31,
+      27,
+      16,
+      15,
+      23,
+      9,
+      4,
+      10
+    ],
+    "trueNeg": [
+      25,
+      19,
+      11,
+      2
+    ],
+    "trueExt": [
+      7,
+      12,
+      14
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.032523957188138136,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.032523957188138136,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.07471294260932132,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.07123865949550065,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.6970353041301687,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.000005794382548739803,
+        "hit": true,
+        "risk": 0.0031510981395278526,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.0002442148316873608,
+        "hit": true,
+        "risk": 0.08685408579840831,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.0002442148316873608,
+        "hit": true,
+        "risk": 0.041411707795538794,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.006642395251605092,
+        "hit": true,
+        "risk": 0.10543231679114026,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0007991228425350117,
+        "hit": true,
+        "risk": 0.06349811613562042,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": false,
+        "risk": 0.15843749999999998
+      },
+      "row_shrinkage": {
+        "risk": 0.07120824440795846
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22236,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.2316066329195071e-230,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.578517244475495e-201,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.7897989795918427e-204,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.000005034188575440187,
+    "pairExactRecall": 0,
+    "splitP": 2.1426659966350595e-19,
+    "extP": 0.062103435140758875,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      0,
+      3,
+      8,
+      9,
+      11,
+      15,
+      16,
+      18,
+      19,
+      21,
+      26,
+      27
+    ],
+    "Rneg": [
+      4,
+      5,
+      7,
+      23
+    ],
+    "Rext": [],
+    "truePos": [
+      11,
+      26,
+      0,
+      9,
+      21,
+      18,
+      8,
+      3,
+      27,
+      16,
+      19,
+      15
+    ],
+    "trueNeg": [
+      23,
+      7,
+      4,
+      5
+    ],
+    "trueExt": [
+      14,
+      25,
+      24
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0002634475638546019,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0002634475638546019,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.033245989086203576,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.03149181817796537,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.35250981184059427,
+        "hit": false,
+        "risk": 0.15843749999999995,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 3.3614779243118216e-12,
+        "hit": true,
+        "risk": 0.0054900489003279485,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 5.686918320031729e-11,
+        "hit": true,
+        "risk": 0.05766429838007997,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 5.686918320031729e-11,
+        "hit": true,
+        "risk": 0.032988458769202256,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 2.295497528713001e-9,
+        "hit": true,
+        "risk": 0.08544026761306173,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 6.311809625402194e-7,
+        "hit": true,
+        "risk": 0.06873467625772556,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.12883231742681295
+      },
+      "row_shrinkage": {
+        "risk": 0.037168796025554396
+      },
+      "zero": {
+        "risk": 0.15843749999999995
+      }
+    }
+  },
+  {
+    "seed": 22237,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 5.246778994087898e-221,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.769891545333442e-214,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 5.566266340084935e-238,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000029938883854607367,
+    "pairExactRecall": 0,
+    "splitP": 1.1561200774076512e-11,
+    "extP": 0.00011419352773045169,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      3,
+      6,
+      7,
+      10,
+      12,
+      15,
+      16,
+      17,
+      24,
+      27,
+      31
+    ],
+    "Rneg": [
+      18,
+      19,
+      20,
+      28
+    ],
+    "Rext": [
+      1,
+      11,
+      13,
+      21
+    ],
+    "truePos": [
+      12,
+      10,
+      17,
+      15,
+      16,
+      3,
+      7,
+      6,
+      31,
+      0,
+      24,
+      27
+    ],
+    "trueNeg": [
+      19,
+      18,
+      28,
+      20
+    ],
+    "trueExt": [
+      13,
+      1,
+      11
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.005631913981272385,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.005694913094209997,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.03577279076950618,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.015170388766740206,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "frozen": {
+        "p": 0.016226203411391527,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 0.0020061389996428947,
+        "hit": true,
+        "risk": 0.011787423090442228,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.014553135538442985,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.014553135538442985,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.0345741438624372,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000002177873008268858,
+        "hit": true,
+        "risk": 0.05877899836532513,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1289201789543071
+      },
+      "row_shrinkage": {
+        "risk": 0.030461419486514763
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22238,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.61770915467615e-235,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 1.9339628056505524e-226,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 7.603766567206815e-209,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000045090185238717976,
+    "pairExactRecall": 0,
+    "splitP": 4.285972583832393e-12,
+    "extP": 0.00002024298330290305,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      8,
+      10,
+      14,
+      18,
+      25,
+      27,
+      28
+    ],
+    "Rneg": [
+      15,
+      17,
+      20,
+      26
+    ],
+    "Rext": [
+      9,
+      12,
+      19,
+      29
+    ],
+    "truePos": [
+      3,
+      28,
+      2,
+      8,
+      18,
+      27,
+      14,
+      0,
+      6,
+      1,
+      25,
+      10
+    ],
+    "trueNeg": [
+      17,
+      26,
+      20,
+      15
+    ],
+    "trueExt": [
+      12,
+      29,
+      19
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.042357415141457244,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.042357415141457244,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.056219424737411816,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.04607919729606924,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.24939252063497475,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 8.491194287512817e-8,
+        "hit": true,
+        "risk": 0.003532396670848259,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 5.107802717555726e-7,
+        "hit": true,
+        "risk": 0.07884270263820845,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 5.107802717555726e-7,
+        "hit": true,
+        "risk": 0.06533100378376161,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000007580576850901879,
+        "hit": true,
+        "risk": 0.08518278859318204,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.000025384504475210926,
+        "hit": true,
+        "risk": 0.08623889350802227,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": false,
+        "risk": 0.15843749999999998
+      },
+      "row_shrinkage": {
+        "risk": 0.07535686138669137
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22239,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 2.131744089936927e-223,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.2283001618890623e-232,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 2.33635654586946e-215,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000011167215023164546,
+    "pairExactRecall": 0,
+    "splitP": 3.12926987145545e-18,
+    "extP": 0.10194391057126062,
+    "split": true,
+    "expand": false,
+    "Rpos": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      15,
+      17,
+      22,
+      25,
+      29,
+      31
+    ],
+    "Rneg": [
+      1,
+      11,
+      12,
+      26
+    ],
+    "Rext": [],
+    "truePos": [
+      17,
+      7,
+      29,
+      22,
+      2,
+      15,
+      5,
+      8,
+      9,
+      25,
+      31,
+      6
+    ],
+    "trueNeg": [
+      12,
+      26,
+      1,
+      11
+    ],
+    "trueExt": [
+      18,
+      0,
+      19
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.125,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.000010901644341143601,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.000010901644341143601,
+        "coefficients": 2,
+        "accepted": 1
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.04760578584687247,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.04760578584687247,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.3734361270979477,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 2.331200671691979e-7,
+        "hit": true,
+        "risk": 0.000013929161047643301,
+        "coefficients": 2
+      },
+      "continuous_pair": {
+        "p": 6.506228776654596e-9,
+        "hit": true,
+        "risk": 0.06475960970747585,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 6.506228776654596e-9,
+        "hit": true,
+        "risk": 0.04108523693826743,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000003567529084848963,
+        "hit": true,
+        "risk": 0.08329155407553576,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 0.0000060333795563723765,
+        "hit": true,
+        "risk": 0.024632250930124444,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.10302743970310063
+      },
+      "row_shrinkage": {
+        "risk": 0.03671858589116819
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  },
+  {
+    "seed": 22240,
+    "scenario": "aligned",
+    "familyDetails": [
+      {
+        "p": 1.867367840590393e-232,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.6523087724389705e-222,
+        "n": 16,
+        "trueMembers": 16
+      },
+      {
+        "p": 3.2258296289969407e-206,
+        "n": 16,
+        "trueMembers": 16
+      }
+    ],
+    "pairFamilyP": 0.0000788800622457206,
+    "pairExactRecall": 0.003289473684210526,
+    "splitP": 1.0504566548121035e-12,
+    "extP": 0.0000028619424950937464,
+    "split": true,
+    "expand": true,
+    "Rpos": [
+      0,
+      4,
+      5,
+      12,
+      15,
+      17,
+      21,
+      24,
+      25,
+      26,
+      29,
+      31
+    ],
+    "Rneg": [
+      3,
+      23,
+      27,
+      30
+    ],
+    "Rext": [
+      7,
+      14,
+      18,
+      19,
+      20,
+      28
+    ],
+    "truePos": [
+      25,
+      17,
+      5,
+      15,
+      0,
+      29,
+      31,
+      24,
+      21,
+      4,
+      26,
+      12
+    ],
+    "trueNeg": [
+      23,
+      30,
+      3,
+      27
+    ],
+    "trueExt": [
+      28,
+      14,
+      20
+    ],
+    "exactRecall": 0,
+    "exactAny": false,
+    "rowTrueRecall": 0.0625,
+    "models": {
+      "old_revised_bank": {
+        "hit": true,
+        "risk": 0.0006381530944844505,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_revised_hybrid": {
+        "hit": true,
+        "risk": 0.0033365603708023772,
+        "coefficients": 3,
+        "accepted": 2
+      },
+      "old_continuous_bank": {
+        "hit": true,
+        "risk": 0.06635864460161697,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "old_continuous_hybrid": {
+        "hit": true,
+        "risk": 0.038941982299927735,
+        "coefficients": 3,
+        "accepted": 1
+      },
+      "frozen": {
+        "p": 0.5210676768944118,
+        "hit": false,
+        "risk": 0.15843749999999998,
+        "coefficients": 1
+      },
+      "revised": {
+        "p": 5.517700427311955e-7,
+        "hit": true,
+        "risk": 0.000940174655592374,
+        "coefficients": 3
+      },
+      "continuous_pair": {
+        "p": 0.000012924045195722153,
+        "hit": true,
+        "risk": 0.08585289487985198,
+        "coefficients": 1
+      },
+      "continuous_two_sign": {
+        "p": 0.000012924045195722153,
+        "hit": true,
+        "risk": 0.07333194339703492,
+        "coefficients": 2
+      },
+      "svd_pair": {
+        "p": 0.000006706602765983314,
+        "hit": true,
+        "risk": 0.09234453322738284,
+        "coefficients": 1
+      },
+      "raw_stage3_group": {
+        "p": 4.3916872156911845e-9,
+        "hit": true,
+        "risk": 0.06745043048448618,
+        "coefficients": 2
+      },
+      "row_holm": {
+        "hit": true,
+        "risk": 0.1332719631752432
+      },
+      "row_shrinkage": {
+        "risk": 0.04823143900062918
+      },
+      "zero": {
+        "risk": 0.15843749999999998
+      }
+    }
+  }
+]
