@@ -1,0 +1,902 @@
+[
+  {
+    "seed": 23206,
+    "scenario": "aligned",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.3898164432402598,
+        "validation": 9.549656022313789,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.3898164432402598,
+        "validation": 9.549656022313789,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.10309256380017376,
+        "validation": 9.327244064480897,
+        "selection": "groups",
+        "columns": 69
+      },
+      "overlapping": {
+        "risk": 0.10310435923225353,
+        "validation": 9.32725492189045,
+        "selection": "old_groups",
+        "columns": 70
+      },
+      "continuous": {
+        "risk": 0.15813963154320237,
+        "validation": 9.318011434432524,
+        "selection": "old_continuous_abs",
+        "columns": 69
+      },
+      "direct_groups": {
+        "risk": 0.23484191788496317,
+        "validation": 9.462547951309412,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.12030380693960468,
+        "validation": 9.339211229399485,
+        "selection": "rows_30",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.10310435923225353,
+        "validation": 9.32725492189045,
+        "selection": "groups",
+        "columns": 70
+      },
+      "raw_ridge": {
+        "risk": 0.9221042442120483,
+        "validation": 10.305878663081236,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.38248175814268676,
+        "validation": 9.548061138593356,
+        "selection": "ridge_40",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23207,
+    "scenario": "aligned",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.373998236181446,
+        "validation": 9.393023322074217,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.373998236181446,
+        "validation": 9.393023322074217,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.07471802279188838,
+        "validation": 9.090316210989542,
+        "selection": "groups",
+        "columns": 69
+      },
+      "overlapping": {
+        "risk": 0.0747167179013755,
+        "validation": 9.09031796243155,
+        "selection": "old_groups",
+        "columns": 70
+      },
+      "continuous": {
+        "risk": 0.17537892582853357,
+        "validation": 9.184242369435806,
+        "selection": "old_continuous_abs",
+        "columns": 69
+      },
+      "direct_groups": {
+        "risk": 0.07779559585176299,
+        "validation": 9.08419761328938,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.0831470450683059,
+        "validation": 9.09671878934294,
+        "selection": "rows_2",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.0747167179013755,
+        "validation": 9.09031796243155,
+        "selection": "groups",
+        "columns": 70
+      },
+      "raw_ridge": {
+        "risk": 0.908056197417532,
+        "validation": 10.123036923519647,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.36149149104113804,
+        "validation": 9.379385581891002,
+        "selection": "ridge_10",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23208,
+    "scenario": "aligned",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.3600152190169953,
+        "validation": 9.613596689902867,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.3600152190169953,
+        "validation": 9.613596689902867,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.0711903462909287,
+        "validation": 9.385166314804398,
+        "selection": "groups",
+        "columns": 69
+      },
+      "overlapping": {
+        "risk": 0.07119418407665132,
+        "validation": 9.385208492731625,
+        "selection": "old_groups",
+        "columns": 70
+      },
+      "continuous": {
+        "risk": 0.15406792638158828,
+        "validation": 9.466536485483518,
+        "selection": "old_continuous_abs",
+        "columns": 69
+      },
+      "direct_groups": {
+        "risk": 0.22878704233183952,
+        "validation": 9.4859522301691,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.08720942644280855,
+        "validation": 9.386343146590265,
+        "selection": "rows_30",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07119418407665132,
+        "validation": 9.385208492731625,
+        "selection": "groups",
+        "columns": 70
+      },
+      "raw_ridge": {
+        "risk": 0.845162534192392,
+        "validation": 10.26771571114594,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.34337130160983664,
+        "validation": 9.581598970430859,
+        "selection": "ridge_10",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23206,
+    "scenario": "uniform",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "row_shrinkage": {
+        "risk": 0.12887244795486574,
+        "validation": 9.288899551195184,
+        "selection": "rows_100",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.20002741703043594,
+        "validation": 9.291994440973452,
+        "selection": "none",
+        "columns": 66
+      },
+      "raw_ridge": {
+        "risk": 0.7094842943737572,
+        "validation": 10.019359789394398,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.19938038854915416,
+        "validation": 9.292749840332446,
+        "selection": "ridge_150",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23207,
+    "scenario": "uniform",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.17040310738912778,
+        "validation": 9.173580268205823,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.07431215110580551,
+        "validation": 9.089271355103886,
+        "selection": "old",
+        "columns": 67
+      },
+      "revised": {
+        "risk": 0.07459899675880377,
+        "validation": 9.089899662367054,
+        "selection": "groups",
+        "columns": 69
+      },
+      "overlapping": {
+        "risk": 0.07431215110580551,
+        "validation": 9.089271355103886,
+        "selection": "old",
+        "columns": 67
+      },
+      "continuous": {
+        "risk": 0.07431215110580551,
+        "validation": 9.089271355103886,
+        "selection": "old",
+        "columns": 67
+      },
+      "direct_groups": {
+        "risk": 0.07803528900702687,
+        "validation": 9.082182470898323,
+        "selection": "direct",
+        "columns": 68
+      },
+      "row_shrinkage": {
+        "risk": 0.08226052919813397,
+        "validation": 9.093057214620597,
+        "selection": "rows_30",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07431215110580551,
+        "validation": 9.089271355103886,
+        "selection": "old",
+        "columns": 67
+      },
+      "raw_ridge": {
+        "risk": 0.680616385446871,
+        "validation": 9.735706525376317,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.16915182219715483,
+        "validation": 9.17031999950629,
+        "selection": "ridge_40",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23208,
+    "scenario": "uniform",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.17194666105531278,
+        "validation": 9.504012503424653,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.07025065635414501,
+        "validation": 9.3815274711108,
+        "selection": "old",
+        "columns": 67
+      },
+      "revised": {
+        "risk": 0.07129574357107739,
+        "validation": 9.386365607303597,
+        "selection": "groups",
+        "columns": 69
+      },
+      "overlapping": {
+        "risk": 0.07025065635414501,
+        "validation": 9.3815274711108,
+        "selection": "old",
+        "columns": 67
+      },
+      "continuous": {
+        "risk": 0.07025065635414501,
+        "validation": 9.3815274711108,
+        "selection": "old",
+        "columns": 67
+      },
+      "direct_groups": {
+        "risk": 0.07378665620826998,
+        "validation": 9.38136129272226,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.08638783897014275,
+        "validation": 9.401622761969417,
+        "selection": "rows_2",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07025065635414501,
+        "validation": 9.3815274711108,
+        "selection": "old",
+        "columns": 67
+      },
+      "raw_ridge": {
+        "risk": 0.68769988486576,
+        "validation": 10.116268894490018,
+        "selection": "ridge_3",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.17518264322931892,
+        "validation": 9.494894153929717,
+        "selection": "ridge_10",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23206,
+    "scenario": "unrelated",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.2013018709121892,
+        "validation": 9.401224948965753,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.2013018709121892,
+        "validation": 9.401224948965753,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.2013018709121892,
+        "validation": 9.401224948965753,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping": {
+        "risk": 0.2013018709121892,
+        "validation": 9.401224948965753,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.2013018709121892,
+        "validation": 9.401224948965753,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.14457168585418614,
+        "validation": 9.392742942203364,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.11910519027028625,
+        "validation": 9.333151817596011,
+        "selection": "rows_100",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.1163926259900772,
+        "validation": 9.340582586255472,
+        "selection": "hybrid_30",
+        "columns": 86
+      },
+      "raw_ridge": {
+        "risk": 0.7376465210819402,
+        "validation": 10.169465988841717,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.20046867236415317,
+        "validation": 9.40213381951011,
+        "selection": "ridge_150",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23207,
+    "scenario": "unrelated",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.1746260082345288,
+        "validation": 9.190847383752487,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.1746260082345288,
+        "validation": 9.190847383752487,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.17474592535466563,
+        "validation": 9.190749294790653,
+        "selection": "signed",
+        "columns": 67
+      },
+      "overlapping": {
+        "risk": 0.1746260082345288,
+        "validation": 9.190847383752487,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.1746260082345288,
+        "validation": 9.190847383752487,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.12355317411856304,
+        "validation": 9.1036505081457,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.08198246956296909,
+        "validation": 9.094718589418209,
+        "selection": "rows_10",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.08201417109550173,
+        "validation": 9.09490295908725,
+        "selection": "hybrid_10",
+        "columns": 86
+      },
+      "raw_ridge": {
+        "risk": 0.7141431885744127,
+        "validation": 9.801488860458916,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.17324433217202326,
+        "validation": 9.18899491342691,
+        "selection": "ridge_40",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23208,
+    "scenario": "unrelated",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.16518098045221102,
+        "validation": 9.425971060734748,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.16518098045221102,
+        "validation": 9.425971060734748,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.16534209841027042,
+        "validation": 9.425759667643648,
+        "selection": "signed",
+        "columns": 67
+      },
+      "overlapping": {
+        "risk": 0.16518098045221102,
+        "validation": 9.425971060734748,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.16518098045221102,
+        "validation": 9.425971060734748,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.13665752226852731,
+        "validation": 9.409634592407546,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.09921408799907186,
+        "validation": 9.39438798298953,
+        "selection": "rows_100",
+        "columns": 82
+      },
+      "overlapping_hybrid": {
+        "risk": 0.08973348552624963,
+        "validation": 9.397377903162411,
+        "selection": "hybrid_30",
+        "columns": 86
+      },
+      "raw_ridge": {
+        "risk": 0.7265302554947596,
+        "validation": 10.081774906582561,
+        "selection": "ridge_3",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.17029356698668613,
+        "validation": 9.412385592182961,
+        "selection": "ridge_10",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23206,
+    "scenario": "null",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "row_shrinkage": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping_hybrid": {
+        "risk": 0.10179012881137016,
+        "validation": 9.309940165716533,
+        "selection": "none",
+        "columns": 66
+      },
+      "raw_ridge": {
+        "risk": 0.6351229114234439,
+        "validation": 10.064020377532755,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.10188498187832055,
+        "validation": 9.311304253552198,
+        "selection": "ridge_150",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23207,
+    "scenario": "null",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.07592082769126084,
+        "validation": 9.087854058431773,
+        "selection": "direct",
+        "columns": 69
+      },
+      "row_shrinkage": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping_hybrid": {
+        "risk": 0.07429480707655654,
+        "validation": 9.08854415370155,
+        "selection": "none",
+        "columns": 66
+      },
+      "raw_ridge": {
+        "risk": 0.6144121304341593,
+        "validation": 9.745142817372578,
+        "selection": "ridge_15",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.0745375628323573,
+        "validation": 9.088352274863114,
+        "selection": "ridge_150",
+        "columns": 4162
+      }
+    }
+  },
+  {
+    "seed": 23208,
+    "scenario": "null",
+    "familyErrors": [
+      0,
+      0,
+      0
+    ],
+    "negativeCorrect": 2,
+    "negativeFalse": 0,
+    "extensionCorrect": 2,
+    "extensionFalse": 0,
+    "models": {
+      "no_triple": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "frozen": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "revised": {
+        "risk": 0.07023261441702422,
+        "validation": 9.377382699701247,
+        "selection": "signed",
+        "columns": 67
+      },
+      "overlapping": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "continuous": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "direct_groups": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "row_shrinkage": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "overlapping_hybrid": {
+        "risk": 0.06998383581136364,
+        "validation": 9.377753958571882,
+        "selection": "none",
+        "columns": 66
+      },
+      "raw_ridge": {
+        "risk": 0.6351843096547095,
+        "validation": 10.030052104251636,
+        "selection": "ridge_3",
+        "columns": 4914
+      },
+      "structured_ridge": {
+        "risk": 0.0832758073514447,
+        "validation": 9.373073682979161,
+        "selection": "ridge_10",
+        "columns": 4162
+      }
+    }
+  }
+]
