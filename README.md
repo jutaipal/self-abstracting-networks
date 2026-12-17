@@ -1,10 +1,57 @@
 # Self-abstracting networks
 
-**Learning should recursively construct and revise the representation in which further learning occurs.** The goal is better prediction through low-dimensional general rules and supported particular mechanisms, rather than memorisation of high-dimensional sampling noise.
+## Objective
 
-## Experimental results at a glance
+Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, rather than primarily fitting the few mechanisms that dominate aggregate prediction error. Our main biological target is sequence-to-expression and tissue-specific gene regulation, but the problem is general. The aim is better prediction through a compact representation of general rules and statistically supported particulars, without memorising sampling noise.
 
-The strongest results to date are on controlled synthetic benchmarks with known ground truth. We measure recovery of individual mechanisms, including rare ones, as well as prediction error. These results establish benefits of particular learning and abstraction strategies, not yet of a complete self-abstracting neural architecture.
+## Theory
+
+In systems with a long-tailed distribution of mechanism importance, strong signals can mask weak ones, and joint optimisation can become trapped in an inadequate representation (the *fog of war*). General rules typically require fewer degrees of freedom than memorising their individual instances; learning and fitting such rules can pool evidence and reduce residual variance, increasing statistical power for subsequent discoveries. We therefore propose **self-abstraction**: learning recursively revises its own representation, preserving supported computations while generalising, splitting, extending or reconstructing them in response to new evidence.
+
+The statistical question is which mechanisms can be identified from the available evidence; the optimisation question is whether learning can reach the corresponding representation. Abstraction cannot create information that is absent from the data, and incorrect generalisation must remain reversible.
+
+## Experimental support
+
+On controlled benchmarks with known ground truth, the tested approaches:
+
+- **Recover ten times as many functional mechanisms as a conventional convolution/attention network**, including all rarest-quartile mechanisms versus none in two matched sequence datasets; excess prediction error is approximately 58-fold lower.
+- **Reduce prediction error by 97% compared with one-pass motif discovery** through recursive discovery and adaptive representation size, approaching the oracle that knows the true motif identities.
+- **Reduce prediction error by 38% and nearly double rare-mechanism predictive skill** through selective motif abstraction at the same feature-channel budget on degenerate, context-dependent sequence benchmarks.
+- **Reduce prediction error by 56% compared with broad features-first discovery plus joint fitting, and by 76% compared with restarted holistic optimisation**, under strong signal masking at equal final width.
+- **Enable discovery of previously masked interactions** by revising existing abstractions; in a restricted quantitative sequence-expression benchmark, this reduces error by 35% relative to the tested continuous feature representation.
+- **Recover additional rare matrix interactions and reduce representation size** through conditional discovery and revisitation of interaction partners.
+
+These results support the proposed learning principles in specific synthetic settings. They do not yet establish the superiority of a complete self-abstracting network on real gene expression, or an inherent inability of all CNNs to learn rare mechanisms. Classical residual fitting, pooling and shrinkage explain part of the observed gains; total computational and description costs are not matched.
+
+[Detailed experimental results](#detailed-experimental-results) · [Mechanism-resolved benchmarks](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks) · [Mathematical theory and proofs](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/README.md)
+
+## The learning spectrum
+
+- **Features-first:** discover supported computational identities, then jointly fit their contributions.
+- **Holistic climbing:** jointly optimise feature identities and weights in a fixed representation.
+- **Self-abstraction:** the middle ground. Interleave learning, feature extraction, and coordinated graph reconstruction, during training or post hoc.
+
+Learning generates its own guardrails. New features can strengthen, polish, extend (buff), chip away, fragment or reassemble old features. A statistically supported counterexample (*ick*) triggers reconsideration, not automatic deletion. Even the core of an established feature must remain revisable.
+
+## Proposed mechanism
+
+1. Discover supported features; jointly fit their contributions.
+2. Reassess residual evidence, including inside established feature boundaries.
+3. Propose reversible abstraction or particularisation; temporarily expand the graph if necessary to preserve existing computations while changing representation.
+4. Confirm edits on independent or otherwise valid evidence; retain genuine particulars and remove unsupported distinctions.
+5. Store broader statistical evidence separately from the executable graph, including dormant hypotheses and the conditioning context of rejected edits. Query it through low-dimensional bottlenecks; avoid repeating the same noise-driven changes.
+6. Repeat: correct abstractions can enable discovery of previously inaccessible features.
+
+Post-hoc model extraction reveals what is already encoded; residual discovery can recover what the graph missed if sufficient evidence remains.
+
+## Two mathematical strands
+
+- [Statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md): what can be inferred from available evidence.
+- [Optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md): what a learning trajectory can reach, even when the correct computation is supported.
+
+The same observations and prior constraints imply the same information limits. Partial learning can improve subsequent evidence; coordinated rewrites can avoid local barriers. Neither guarantees universal superiority.
+
+## Detailed experimental results
 
 ### Conventional neural training misses rare mechanisms in the tested benchmark
 
@@ -37,36 +84,6 @@ The exact-word generator favours the exact-motif representation. These are small
 **What has not worked:** naive motif pooling; some neural graph-rewrite and post-hoc attribution reinforcement pilots; conservative individual boundary edits with little evidence; local edits that lose to conventional tree reconstruction. Under weak masking, joint/one-pass controls can win. The rarest independent matrix interaction remains undetectable when joint observations are absent or extremely sparse. MR004 pair discovery remains weak.
 
 **Scope:** these are benchmark-specific comparisons, not universal superiority or demonstrated improvement on real tissue-specific expression prediction. Equal feature-channel count or final width does not imply equal total description length or compute. The current positive results also admit classical statistical explanations (conditional residual fitting, pooling and shrinkage).
-
-## Why
-
-Real systems such as sequence-to-expression regulation contain many mechanisms with long-tailed (often power-law) importance. Strong signals and sampling noise can obscure rare features: the *fog of war*. Correct abstraction can reduce the dimensionality and variance of subsequent discovery, while incorrect abstraction can hide genuine distinctions.
-
-## The learning spectrum
-
-- **Features-first:** discover supported computational identities, then jointly fit their contributions.
-- **Holistic climbing:** jointly optimise feature identities and weights in a fixed representation.
-- **Self-abstraction:** the middle ground. Interleave learning, feature extraction, and coordinated graph reconstruction, during training or post hoc.
-
-Learning generates its own guardrails. New features can strengthen, polish, extend (buff), chip away, fragment or reassemble old features. A statistically supported counterexample (*ick*) triggers reconsideration, not automatic deletion. Even the core of an established feature must remain revisable.
-
-## Proposed mechanism
-
-1. Discover supported features; jointly fit their contributions.
-2. Reassess residual evidence, including inside established feature boundaries.
-3. Propose reversible abstraction or particularisation; temporarily expand the graph if necessary to preserve existing computations while changing representation.
-4. Confirm edits on independent or otherwise valid evidence; retain genuine particulars and remove unsupported distinctions.
-5. Store broader statistical evidence separately from the executable graph, including dormant hypotheses and the conditioning context of rejected edits. Query it through low-dimensional bottlenecks; avoid repeating the same noise-driven changes.
-6. Repeat: correct abstractions can enable discovery of previously inaccessible features.
-
-Post-hoc model extraction reveals what is already encoded; residual discovery can recover what the graph missed if sufficient evidence remains.
-
-## Two mathematical strands
-
-- [Statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md): what can be inferred from available evidence.
-- [Optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md): what a learning trajectory can reach, even when the correct computation is supported.
-
-The same observations and prior constraints imply the same information limits. Partial learning can improve subsequent evidence; coordinated rewrites can avoid local barriers. Neither guarantees universal superiority.
 
 ## Mathematical evidence and priorities
 
