@@ -1,0 +1,51 @@
+name: R011 Sahu autoseed paired promoter maps
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths: ['workstreams/self_abstracting/experiments/sahu_sequence_map/paired_sahu.py','.github/workflows/sahu-autoseed-r011.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone https://github.com/jutaipal/autoseed.git /tmp/autoseed
+          git -C /tmp/autoseed checkout dbb14893464d0832880b303a3ed411544980a7d1
+          git clone https://github.com/jutaipal/motifscan.git /tmp/motifscan
+          git -C /tmp/motifscan checkout 23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+          pip install /tmp/motifscan numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3 umap-learn==0.5.7
+      - name: Run exact Sahu example
+        run: |
+          cd 'workstreams/self_abstracting/experiments/sahu_sequence_map'
+          mkdir -p sahu_r011
+          pip freeze > sahu_r011/environment.txt
+          python paired_sahu.py --signal /tmp/autoseed/STARRseq_promoter_80bp.seq --background /tmp/autoseed/80bpshuffled.seq --length 80 --out sahu_r011
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r011-sahu-autoseed
+          path: workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r011/
+      - name: Preserve outputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 'workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r011' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r011'
+            git diff --cached --quiet || git commit -m 'R011: preserve exact Sahu promoter paired motif map results'
+            for attempt in 1 2 3; do
+              git pull --rebase origin self-abstraction-rewrite && git push origin HEAD:self-abstraction-rewrite && exit 0
+              sleep 2
+            done
+            exit 1
+          fi
