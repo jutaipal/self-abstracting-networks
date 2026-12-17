@@ -25,7 +25,7 @@ theorem expansion (x y z w : ℝ) :
       (3/4)*((x+z)*(x*z)+(y+w)*(y*w)) +
       (3/16)*((x+w)*(x*w)+(y+z)*(y*z)) +
       ((x*z)^2+(y*w)^2)/2+((x*w)^2+(y*z)^2)/8 := by
-  unfold loss trap radiusSq
+  unfold trap loss radiusSq
   ring
 
 /-- Quadratic part is positive definite, with a direct square certificate. -/
