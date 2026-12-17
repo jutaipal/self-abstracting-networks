@@ -1,36 +1,55 @@
-# Self-abstracting networks and features-first learning
+# Self-abstracting networks
 
-**Why:** improve independent prediction by recovering genuine low-dimensional computational rules, including rare particular mechanisms, instead of encoding high-dimensional sampling noise. Power-law feature importance is a central benchmark condition. Compression and search speed are secondary.
+**Learning should recursively construct and revise the representation in which further learning occurs.** The goal is better prediction through low-dimensional general rules and supported particular mechanisms, rather than memorisation of high-dimensional sampling noise.
 
-**What:** self-abstraction changes the computational graph through coordinated sharing, abstraction and particularisation; features-first discovers conditionally supported feature identities before jointly fitting their effects. Statistical memory and bottlenecked attention connect the two. Genuine systematic effects and supported exceptions must remain learnable. Correct abstraction can increase statistical power for further discovery.
+## Why
 
-**How:** compare against strong holistic, noise-adapted, constructive and multitask controls on identical IID data; test recursive discovery, reversible representation changes and independent evidence. The integrated architecture is still a hypothesis; present benchmarks do not establish general superiority or patentability.
+Real systems such as sequence-to-expression regulation contain many mechanisms with long-tailed (often power-law) importance. Strong signals and sampling noise can obscure rare features: the *fog of war*. Correct abstraction can reduce the dimensionality and variance of subsequent discovery, while incorrect abstraction can hide genuine distinctions.
 
-## Central hypothesis: a spectrum of learning schedules
+## The learning spectrum
 
-Features-first and holistic climbing are the two extremes, not mutually exclusive projects. At one extreme discover a bank of computational identities before joint quantitative fitting; at the other jointly optimize the representation and weights in a fixed graph. **Self-abstraction is the middle ground:** alternate ordinary fitting with evidence-based feature extraction, abstraction, particularisation and coordinated graph reconstruction. The operation may occur during training, or post hoc after conventional training, followed by further fitting. Its objective is better prediction through a smaller reusable representation of genuine signal, retaining supported private mechanisms rather than maximizing compression.
+- **Features-first:** discover supported computational identities, then jointly fit their contributions.
+- **Holistic climbing:** jointly optimise feature identities and weights in a fixed representation.
+- **Self-abstraction:** the middle ground. Interleave learning, feature extraction, and coordinated graph reconstruction, during training or post hoc.
 
-Post-hoc extraction from a trained function or its internal features is distinct from supervised residual discovery. The latter can find computations not encoded in the graph by revisiting observations or preserved statistical evidence. Do not equate absence in model outputs with absence in the data. A frozen representation may have irretrievably lost directions if no broader evidence remains.
+Learning generates its own guardrails. New features can strengthen, polish, extend (buff), chip away, fragment or reassemble old features. A statistically supported counterexample (*ick*) triggers reconsideration, not automatic deletion. Even the core of an established feature must remain revisable.
 
-Two mathematical strands must be kept separate: [statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md) (what the evidence supports) and [optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md) (what a learning trajectory can reach). Same data and structural prior impose the same information limits on all methods. The key experimental test is whether intermediate fitting reveals supported computational identities that a one-pass feature-first bank misses, and whether coordinated rewrites reach better predictions than strong fixed-graph optimization. Recursive features-first and other constructive methods are mandatory controls: if they perform the same operations, the distinction is a schedule, not a new statistical principle.
+## Proposed mechanism
 
-See [learning spectrum theory](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/LEARNING_SPECTRUM.md) and [initial schedule comparison](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/learning_spectrum). The initial results show mid-training and post-hoc residual repair can match features-first plus fitting, not that they outperform it. The research target is a regime where interleaving improves on both extremes under controlled data, complexity and compute. A new restricted [signal-masking benchmark](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/masked_interactions) supplies such a case: partial fitting followed by residual discovery and joint fitting beats tested one-pass features-first and restarted fixed-graph optimization at the same final width, with fresh ablations; weaker masking is a negative control. [Variance derivation](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/SIGNAL_MASKING.md). This is not a resource-matched or universal separation.
+1. Discover supported features; jointly fit their contributions.
+2. Reassess residual evidence, including inside established feature boundaries.
+3. Propose reversible abstraction or particularisation; temporarily expand the graph if necessary to preserve existing computations while changing representation.
+4. Confirm edits on independent or otherwise valid evidence; retain genuine particulars and remove unsupported distinctions.
+5. Store broader statistical evidence separately from the executable graph, including dormant hypotheses and the conditioning context of rejected edits. Query it through low-dimensional bottlenecks; avoid repeating the same noise-driven changes.
+6. Repeat: correct abstractions can enable discovery of previously inaccessible features.
 
-## Organised workstreams
+Post-hoc model extraction reveals what is already encoded; residual discovery can recover what the graph missed if sufficient evidence remains.
 
-| Workstream | Start here | Original branch |
-|---|---|---|
-| Self-abstraction and structural learning | [workstreams/self_abstracting](workstreams/self_abstracting/README.md) | [grokking-testbed](https://github.com/jutaipal/self-abstracting-networks/tree/grokking-testbed) |
-| Features-first and IID fog | [workstreams/features_first](workstreams/features_first/README.md) | [feature-abstraction-benchmark](https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark) |
-| Statistical memory and attention | [workstreams/memory](workstreams/memory/README.md) | [feature-abstraction-benchmark](https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark) |
-| Biological application | [workstreams/motifscan](workstreams/motifscan/README.md) | [motifscan-shoulder-pilot](https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot) |
+## Two mathematical strands
 
-[Theory](docs/theory/README.md) · [Research synthesis and provenance](docs/research/README.md) · [Benchmark catalogue](benchmarks/README.md) · [Eight-slide AI/ML review](docs/ai_ml_review/README.md) · [Original archive](archive).
+- [Statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md): what can be inferred from available evidence.
+- [Optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md): what a learning trajectory can reach, even when the correct computation is supported.
 
-## Layout and reproduction
+The same observations and prior constraints imply the same information limits. Partial learning can improve subsequent evidence; coordinated rewrites can avoid local barriers. Neither guarantees universal superiority.
 
-This integration branch groups actual source, analysis and result trees while preserving source-branch paths and history. Shared archive stored once. The motifscan workstream contains only its branch-specific additions. Original branches remain the reference for legacy run commands and external workflows; some scripts assume original root paths. `workstreams/memory` is an index to shared code, not a duplicate. The experiment catalogue is a first shared benchmark interface; no common executable learning package has been extracted yet.
+## Evidence and priorities
 
-Run `python tools/check_layout.py` to validate catalogue paths. For scientific reproduction, inspect each study's note and use a separate checkout (scripts may overwrite outputs). The original root [README](https://github.com/jutaipal/self-abstracting-networks/blob/main/README.md) describes branch history. [Provenance](docs/research/provenance.json) records exact source commits. The legacy SHA256SUMS is a historical snapshot, not an integration-wide checksum manifest.
+[Signal masking](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/masked_interactions): interleaved fitting and residual discovery beats tested broad one-pass and restarted holistic methods under strong masking, but not consistently under weak masking. [Anchor-preserving paths](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/ANCHOR_PATHS.md): exact expansion paths for restricted factorised models. [Revisable guardrails](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/REVERSIBLE_GUARDRAILS.md) and [recursive counterexamples](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/RECURSIVE_ICK.md): conditional revision recovers genuine corrections and avoids permanent rejection; conservative editing can lose rare effects.
 
-Private research; license, ownership and IP review pending. No branch deletion or public release.
+Next: learn unknown overlapping motifs and interactions, revise their boundaries, and test IID sequence-to-expression prediction against strong joint and constructive controls. Use supplied TF availability vectors, independent evidence, matched capacity and compute where possible. Prediction is primary; compression alone is not success.
+
+## Start here
+
+| Resource | Contents |
+|---|---|
+| [Theory and Lean](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/README.md) | Proofs, derivations and recent benchmarks |
+| [Learning spectrum](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/LEARNING_SPECTRUM.md) | Features-first, holistic and post-hoc comparisons |
+| [Integration](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration) · [benchmark catalogue](https://github.com/jutaipal/self-abstracting-networks/blob/research-integration/benchmarks/README.md) | Organised workstreams and source provenance |
+| [Features-first](https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark) | Rare-feature discovery, memory, attention |
+| [Graph learning](https://github.com/jutaipal/self-abstracting-networks/tree/grokking-testbed) · [rewrite experiments](https://github.com/jutaipal/self-abstracting-networks/tree/self-abstraction-rewrite) | Structural learning and biological pilots |
+| [Recursive discovery](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot) · [motif shoulders](https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot) | Recursive and overlapping-feature tests |
+| [Eight-slide review](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration/docs/ai_ml_review) | Research overview |
+
+Exploratory research; positive and negative results retained. No general advantage over strong joint optimisation or existing constructive methods is established. Private; institutional IP and licence review pending.
+
+[Previous detailed README](README_DETAILED.md) retains branch-specific reproduction instructions, history and limitations. Run individual experiments in separate checkouts; scripts may overwrite outputs.
