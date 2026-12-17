@@ -6,6 +6,16 @@
 
 **How:** compare against strong holistic, noise-adapted, constructive and multitask controls on identical IID data; test recursive discovery, reversible representation changes and independent evidence. The integrated architecture is still a hypothesis; present benchmarks do not establish general superiority or patentability.
 
+## Central hypothesis: a spectrum of learning schedules
+
+Features-first and holistic climbing are the two extremes, not mutually exclusive projects. At one extreme discover a bank of computational identities before joint quantitative fitting; at the other jointly optimize the representation and weights in a fixed graph. **Self-abstraction is the middle ground:** alternate ordinary fitting with evidence-based feature extraction, abstraction, particularisation and coordinated graph reconstruction. The operation may occur during training, or post hoc after conventional training, followed by further fitting. Its objective is better prediction through a smaller reusable representation of genuine signal, retaining supported private mechanisms rather than maximizing compression.
+
+Post-hoc extraction from a trained function or its internal features is distinct from supervised residual discovery. The latter can find computations not encoded in the graph by revisiting observations or preserved statistical evidence. Do not equate absence in model outputs with absence in the data. A frozen representation may have irretrievably lost directions if no broader evidence remains.
+
+Two mathematical strands must be kept separate: [statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md) (what the evidence supports) and [optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md) (what a learning trajectory can reach). Same data and structural prior impose the same information limits on all methods. The key experimental test is whether intermediate fitting reveals supported computational identities that a one-pass feature-first bank misses, and whether coordinated rewrites reach better predictions than strong fixed-graph optimization. Recursive features-first and other constructive methods are mandatory controls: if they perform the same operations, the distinction is a schedule, not a new statistical principle.
+
+See [learning spectrum theory](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/LEARNING_SPECTRUM.md) and [initial schedule comparison](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/learning_spectrum). The initial results show mid-training and post-hoc residual repair can match features-first plus fitting, not that they outperform it. The research target is a regime where interleaving improves on both extremes under controlled data, complexity and compute.
+
 ## Organised workstreams
 
 | Workstream | Start here | Original branch |
