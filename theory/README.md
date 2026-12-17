@@ -108,3 +108,7 @@ See [RECURSIVE_FOG.md](RECURSIVE_FOG.md) for a homogeneous-noise testing lower b
 ## Recursive counterexample memory
 
 [RECURSIVE_ICK.md](RECURSIVE_ICK.md) and the [multiround benchmark](experiments/recursive_ick/README.md) distinguish obsolete conditional evidence, dormant edits and permanent rejection. A permanent blacklist loses real distinctions; revalidation removes stale edits, while practical margins trade sensitivity for stability. Caching identical requests is not a statistical guarantee. EditLedger.lean contains elementary certificates; check CI.
+
+## Sequence motif boundary revision
+
+[Motif boundary pilot and fresh replication](experiments/motif_boundary_revision/REPLICATION.md): raw aligned sequence words, unknown motif identities and base-specific affinities, supplied gates. Reconsidering the old motif after discovery improves on frozen old motifs under overlap, but stronger broad joint fitting wins on fresh overlapping seeds. For separated motifs residual discovery is useful, with little benefit of editing the old shape. Independent predictive checks reject all no-second-motif expansions in these finite pilots. This is a restricted synthetic test, not real sequence-to-expression validation or evidence of universal superiority.
