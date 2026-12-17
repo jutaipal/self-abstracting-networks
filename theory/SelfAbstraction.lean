@@ -17,3 +17,4 @@ import SelfAbstraction.CollectiveCounterexamples
 import SelfAbstraction.AmortisedAbstraction
 import SelfAbstraction.ConstructiveAbstraction
 import SelfAbstraction.EfficiencyTransfer
+import SelfAbstraction.CompositionalTransfer
