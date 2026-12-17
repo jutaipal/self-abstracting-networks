@@ -57,3 +57,6 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R012 — conditional Sahu spacing (protocol)
 [Precommitted protocol](experiments/sahu_sequence_map/SAHU_GRAMMAR_PROTOCOL.md), [source](experiments/sahu_sequence_map/sahu_grammar.py). Paired conditional motif enrichment, nuisance controls including composition, held-out pair prediction, exploratory due to reused R011 confirmation. Not activity synergy. No results yet.
+
+## R013 — reversible motif score geometry (completed exploratory)
+[Protocol](experiments/sahu_sequence_map/REDUNDANCY_PROTOCOL.md), [results](experiments/sahu_sequence_map/REDUNDANCY_RESULTS.md), [source](experiments/sahu_sequence_map/redundancy.py). Frozen R011, grouping on discovery. 19->17 group means retains pair logloss .53189; 15 means .53752, adding all residuals restores .53189 (rank 19; not total compression). Neighbor AP .69423 -> .69778 at 17, .68850 at 15, .69557 with half-scale residual. No UMAP locally, no novel replication or sensitivity claim. Source reproduces full correlations.
