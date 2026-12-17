@@ -36,3 +36,6 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R008 — completed biological results
 [Interpretation and full data links](experiments/single_cell_feature_map/RESULTS.md). Negative result: conventional RNA PCA/UMAP macro AP .8446 vs aggregate .5480; ATAC LSI/UMAP .7294 vs aggregate .2352. Rare AP .7388 vs .3515, .5766 vs .1026 respectively. Hybrid .7237/.5892; no improvement over baseline. Aggregate vs single-anchor similar, both poor in ATAC. 115 RNA and 42 ATAC cores. All outputs committed. Single donor, transferred labels, binary depth-stratified scores and candidate prevalence filtering limit biological interpretation. Preserve this negative result.
+
+## R009a — synthetic motif-map smoke test (completed)
+[Interpretation](experiments/sahu_sequence_map/SMOKE_RESULTS.md), [complete outputs](experiments/sahu_sequence_map/smoke). Actual motifscan, 9000/class, five proposals three confirmed. 5mer UMAP macro planted AP .2091 vs balanced motif UMAP .4140; rare .0195 vs .6545. Two candidate PWMs had zero hits due to strict > tied score threshold, so revise inclusive cutoff in separate stage. No Sahu results yet. Gapped matrix may be redundant; not proof of distinct motif identity.
