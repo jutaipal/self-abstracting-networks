@@ -1,0 +1,206 @@
+{
+  "aligned": {
+    "pairDetected": 39,
+    "pairExactRecall": 0.0003289473684210526,
+    "splitCount": 39,
+    "expandCount": 29,
+    "negativeCorrect": 3.775,
+    "negativeFalse": 0.075,
+    "extensionCorrect": 2,
+    "extensionFalse": 1,
+    "exactRecall": 0,
+    "exactAny": 0,
+    "rowTrueRecall": 0.09375,
+    "models": {
+      "frozen": {
+        "risk": 0.15843749999999984,
+        "hits": 0
+      },
+      "revised": {
+        "risk": 0.017237264310393113,
+        "hits": 39
+      },
+      "continuous_pair": {
+        "risk": 0.07252822457314949,
+        "hits": 40
+      },
+      "continuous_two_sign": {
+        "risk": 0.03841950361933609,
+        "hits": 40
+      },
+      "svd_pair": {
+        "risk": 0.08806856144289696,
+        "hits": 40
+      },
+      "raw_stage3_group": {
+        "risk": 0.07528288683251752,
+        "hits": 40
+      },
+      "row_holm": {
+        "risk": 0.12054839823306715,
+        "hits": 34
+      },
+      "row_shrinkage": {
+        "risk": 0.04410650460522723,
+        "hits": null
+      },
+      "zero": {
+        "risk": 0.15843749999999984,
+        "hits": null
+      }
+    }
+  },
+  "uniform": {
+    "pairDetected": 39,
+    "pairExactRecall": 0.0003289473684210526,
+    "splitCount": 39,
+    "expandCount": 29,
+    "negativeCorrect": 3.775,
+    "negativeFalse": 0.075,
+    "extensionCorrect": 2,
+    "extensionFalse": 1,
+    "exactRecall": 0,
+    "exactAny": 0,
+    "rowTrueRecall": 0.0078125,
+    "models": {
+      "frozen": {
+        "risk": 0.005505857563700528,
+        "hits": 37
+      },
+      "revised": {
+        "risk": 0.04006466387115617,
+        "hits": 11
+      },
+      "continuous_pair": {
+        "risk": 0.05137491361503886,
+        "hits": 8
+      },
+      "continuous_two_sign": {
+        "risk": 0.045851352694449315,
+        "hits": 8
+      },
+      "svd_pair": {
+        "risk": 0.052058551220721415,
+        "hits": 5
+      },
+      "raw_stage3_group": {
+        "risk": 0.05130292269793237,
+        "hits": 15
+      },
+      "row_holm": {
+        "risk": 0.053544420397411516,
+        "hits": 5
+      },
+      "row_shrinkage": {
+        "risk": 0.031739616323928466,
+        "hits": null
+      },
+      "zero": {
+        "risk": 0.052812499999999984,
+        "hits": null
+      }
+    }
+  },
+  "unrelated": {
+    "pairDetected": 39,
+    "pairExactRecall": 0.0003289473684210526,
+    "splitCount": 39,
+    "expandCount": 29,
+    "negativeCorrect": 3.775,
+    "negativeFalse": 0.075,
+    "extensionCorrect": 2,
+    "extensionFalse": 1,
+    "exactRecall": 0,
+    "exactAny": 0,
+    "rowTrueRecall": 0.0046875,
+    "models": {
+      "frozen": {
+        "risk": 0.052812499999999984,
+        "hits": 0
+      },
+      "revised": {
+        "risk": 0.05306511275787944,
+        "hits": 1
+      },
+      "continuous_pair": {
+        "risk": 0.052812499999999984,
+        "hits": 0
+      },
+      "continuous_two_sign": {
+        "risk": 0.052812499999999984,
+        "hits": 0
+      },
+      "svd_pair": {
+        "risk": 0.05289324183052411,
+        "hits": 1
+      },
+      "raw_stage3_group": {
+        "risk": 0.05399219215634515,
+        "hits": 15
+      },
+      "row_holm": {
+        "risk": 0.053451519131197577,
+        "hits": 3
+      },
+      "row_shrinkage": {
+        "risk": 0.03082492327080668,
+        "hits": null
+      },
+      "zero": {
+        "risk": 0.052812499999999984,
+        "hits": null
+      }
+    }
+  },
+  "null": {
+    "pairDetected": 39,
+    "pairExactRecall": 0.0003289473684210526,
+    "splitCount": 39,
+    "expandCount": 29,
+    "negativeCorrect": 3.775,
+    "negativeFalse": 0.075,
+    "extensionCorrect": 2,
+    "extensionFalse": 1,
+    "exactRecall": null,
+    "exactAny": 0,
+    "rowTrueRecall": null,
+    "models": {
+      "frozen": {
+        "risk": 0,
+        "hits": 0
+      },
+      "revised": {
+        "risk": 0.0002526127578794547,
+        "hits": 1
+      },
+      "continuous_pair": {
+        "risk": 0.0000368250229710288,
+        "hits": 1
+      },
+      "continuous_two_sign": {
+        "risk": 0.00018795148027897298,
+        "hits": 1
+      },
+      "svd_pair": {
+        "risk": 0.0000821089980857834,
+        "hits": 1
+      },
+      "raw_stage3_group": {
+        "risk": 0,
+        "hits": 0
+      },
+      "row_holm": {
+        "risk": 0,
+        "hits": 0
+      },
+      "row_shrinkage": {
+        "risk": 0.0006879442573811832,
+        "hits": null
+      },
+      "zero": {
+        "risk": 0,
+        "hits": null
+      }
+    }
+  }
+}
