@@ -1,0 +1,25 @@
+{
+  "smoke": true,
+  "signal": "smoke_inclusive/signal.seq",
+  "background": "smoke_inclusive/background.seq",
+  "signal_sha256": "d82f234deec517b151bb67f39cf40f169477a4f159cd30a2880ca357bb52d87c",
+  "background_sha256": "34d199ee45fbb7e431cb8100d4b98a78842f512ef386b2fb61d905536477eb21",
+  "seed": 9100,
+  "unique_per_class": 9000,
+  "excluded_cross_class_rc": 0,
+  "length": 170,
+  "split_sizes": [
+    [
+      5400,
+      5400
+    ],
+    [
+      1800,
+      1800
+    ],
+    [
+      1800,
+      1800
+    ]
+  ]
+}
