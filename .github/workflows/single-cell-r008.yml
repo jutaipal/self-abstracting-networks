@@ -1,0 +1,60 @@
+name: R008 single-cell feature maps
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths:
+      - 'workstreams/self_abstracting/experiments/single_cell_feature_map/benchmark.py'
+      - '.github/workflows/single-cell-r008.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - modality: rna
+            file: 10x-Multiome-Pbmc10k-RNA.h5ad
+          - modality: atac
+            file: 10x-Multiome-Pbmc10k-ATAC.h5ad
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3 anndata==0.11.4 umap-learn==0.5.7
+      - name: Fetch public counts
+        run: |
+          curl -fL --retry 2 --connect-timeout 20 --max-time 240 'https://zenodo.org/records/19581816/files/${{ matrix.file }}?download=1' -o /tmp/input.h5ad
+          sha256sum /tmp/input.h5ad
+      - name: Run modality
+        run: |
+          cd workstreams/self_abstracting/experiments/single_cell_feature_map
+          mkdir -p '${{ matrix.modality }}'
+          pip freeze > '${{ matrix.modality }}/environment.txt'
+          python benchmark.py --modality '${{ matrix.modality }}' --input /tmp/input.h5ad --out '${{ matrix.modality }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r008-${{ matrix.modality }}
+          path: workstreams/self_abstracting/experiments/single_cell_feature_map/${{ matrix.modality }}/
+      - name: Preserve completed output
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 'workstreams/self_abstracting/experiments/single_cell_feature_map/${{ matrix.modality }}' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/single_cell_feature_map/${{ matrix.modality }}'
+            git diff --cached --quiet || git commit -m 'R008: preserve ${{ matrix.modality }} outputs'
+            for attempt in 1 2 3; do
+              git pull --rebase origin self-abstraction-rewrite && git push origin HEAD:self-abstraction-rewrite && exit 0
+              sleep 2
+            done
+            exit 1
+          fi
