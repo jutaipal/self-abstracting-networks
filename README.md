@@ -2,6 +2,23 @@
 
 **Learning should recursively construct and revise the representation in which further learning occurs.** The goal is better prediction through low-dimensional general rules and supported particular mechanisms, rather than memorisation of high-dimensional sampling noise.
 
+## Experimental results at a glance
+
+The strongest results to date are on controlled synthetic benchmarks with known ground truth. We measure recovery of individual mechanisms, including rare ones, as well as prediction error. These results establish benefits of particular learning and abstraction strategies, not yet of a complete self-abstracting neural architecture.
+
+| Experiment | Demonstrated result |
+|---|---|
+| [Rare motif discovery (MR002)](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/RESULTS_MR002_REVISION.md) | **All 40 active motifs recovered on all six seeds.** Recursive discovery with validation-selected bank size reduces excess MSE from 1.379 (one-pass, 64 features) to 0.0437; oracle 0.0383. |
+| [Selective motif abstraction (MR004)](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/revisable_pooling) | **37.7% lower IID excess MSE** and **1.97× rarest-quartile intervention skill** versus recursive exact discovery at 96 feature channels, improving all four frequency bins on each of three seeds. Broad mismatch pooling worsens prediction. |
+| [Interleaved learning under signal masking](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/masked_interactions) | **56% lower population excess MSE** than broad one-pass discovery plus joint fitting (0.186 vs 0.423); wins on 7/8 seeds at the same final width under strong masking. Beats the tested three-restart holistic control on 8/8 seeds. |
+| [Revisable and overlapping rules](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot/theory/experiments/abstraction_enables_discovery) | In a three-stage interaction experiment, the original abstraction detects the deliberately masked third-order effect on 0/40 seeds; the revised abstraction on 39/40. Continuous low-rank estimation also detects it, but the revised representation has lower prediction error. |
+| [Quantitative sequence expression](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot/theory/experiments/raw_expression_recursive) | From combined noisy expression measurements, revised groups reduce excess MSE by 35% versus the tested continuous representation and beat variant-level shrinkage on 8/8 fresh seeds in the aligned condition. Known sequence sites and interaction language. |
+| [Sparse matrix interactions](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/matrix_interactions/JOINT_REVISIT.md) | All 40 main effects and three interactions recovered on 8/8 enriched seeds. Joint revisitation uses 9% fewer main channels than bulk conditional expansion at similar error; under natural sampling, low-support revisitation recovers the intermediate interaction on 8/8 rather than 5/8 seeds. |
+
+**What has not worked:** naive motif pooling; some neural graph-rewrite and post-hoc attribution reinforcement pilots; conservative individual boundary edits with little evidence; local edits that lose to conventional tree reconstruction. Under weak masking, joint/one-pass controls can win. The rarest independent matrix interaction remains undetectable when joint observations are absent or extremely sparse. MR004 pair discovery remains weak.
+
+**Scope:** these are benchmark-specific comparisons, not universal superiority or demonstrated improvement on real tissue-specific expression prediction. Equal feature-channel count or final width does not imply equal total description length or compute. The current positive results also admit classical statistical explanations (conditional residual fitting, pooling and shrinkage).
+
 ## Why
 
 Real systems such as sequence-to-expression regulation contain many mechanisms with long-tailed (often power-law) importance. Strong signals and sampling noise can obscure rare features: the *fog of war*. Correct abstraction can reduce the dimensionality and variance of subsequent discovery, while incorrect abstraction can hide genuine distinctions.
@@ -32,7 +49,7 @@ Post-hoc model extraction reveals what is already encoded; residual discovery ca
 
 The same observations and prior constraints imply the same information limits. Partial learning can improve subsequent evidence; coordinated rewrites can avoid local barriers. Neither guarantees universal superiority.
 
-## Evidence and priorities
+## Mathematical evidence and priorities
 
 [Signal masking](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/masked_interactions): interleaved fitting and residual discovery beats tested broad one-pass and restarted holistic methods under strong masking, but not consistently under weak masking. [Anchor-preserving paths](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/ANCHOR_PATHS.md): exact expansion paths for restricted factorised models. [Revisable guardrails](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/REVERSIBLE_GUARDRAILS.md) and [recursive counterexamples](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/RECURSIVE_ICK.md): conditional revision recovers genuine corrections and avoids permanent rejection; conservative editing can lose rare effects.
 
@@ -47,6 +64,7 @@ Next: learn unknown overlapping motifs and interactions, revise their boundaries
 | [Integration](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration) · [benchmark catalogue](https://github.com/jutaipal/self-abstracting-networks/blob/research-integration/benchmarks/README.md) | Organised workstreams and source provenance |
 | [Features-first](https://github.com/jutaipal/self-abstracting-networks/tree/feature-abstraction-benchmark) | Rare-feature discovery, memory, attention |
 | [Graph learning](https://github.com/jutaipal/self-abstracting-networks/tree/grokking-testbed) · [rewrite experiments](https://github.com/jutaipal/self-abstracting-networks/tree/self-abstraction-rewrite) | Structural learning and biological pilots |
+| [Mechanism-resolved sequence benchmarks](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved) · [matrix benchmarks](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/matrix_interactions) | Per-mechanism intervention metrics and rare-effect recovery |
 | [Recursive discovery](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot) · [motif shoulders](https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot) | Recursive and overlapping-feature tests |
 | [Eight-slide review](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration/docs/ai_ml_review) | Research overview |
 
