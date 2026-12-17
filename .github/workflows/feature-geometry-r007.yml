@@ -1,0 +1,42 @@
+name: R007 feature geometry
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths:
+      - 'workstreams/self_abstracting/experiments/feature_space_embedding/probabilistic_map.py'
+      - '.github/workflows/feature-geometry-r007.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0 matplotlib==3.10.8
+      - name: Run protocol
+        run: |
+          cd workstreams/self_abstracting/experiments/feature_space_embedding
+          python probabilistic_map.py
+          pip freeze >> r007/environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r007-feature-geometry
+          path: workstreams/self_abstracting/experiments/feature_space_embedding/r007/
+      - name: Preserve completed output
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 'workstreams/self_abstracting/experiments/feature_space_embedding/r007' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/feature_space_embedding/r007'
+            git diff --cached --quiet || git commit -m "R007: preserve generated feature geometry measurements and coordinates"
+            git push origin HEAD:self-abstraction-rewrite
+          fi
