@@ -20,3 +20,4 @@ except `convex_shared_head.py`, which recomputes its baseline from scratch.
 | `analyze_climb.py` | `grokking_climb_clean30_s5to9*.tsv` | climbing out of the memorising solution (inverted objective, SAM) and the rim distance as a signal |
 | `analyze_attention_bottleneck.py` | `attention_bottleneck.tsv` | bottlenecked attention to memory with input-inferred contexts; pure-noise memorisation control |
 | `analyze_integrated_benchmark.py` | `integrated_benchmark*.tsv` | staged abstraction from frequent contexts vs joint low-rank, local, attention, MLP on rare contexts |
+| `analyze_feature_umap.py` | `feature_umap_lfc*.tsv` | features-first UMAP-style maps on simulated counts: rare type, nuisance cycle, module tethering |
