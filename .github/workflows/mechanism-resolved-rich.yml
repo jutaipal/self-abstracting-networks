@@ -1,0 +1,43 @@
+name: MR004 PWM context and interactions
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/mechanism_resolved/mr004.py'
+      - '.github/workflows/mechanism-resolved-rich.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: 42001, n: 3000, noise: 2}
+          - {seed: 42001, n: 6000, noise: 2}
+          - {seed: 42001, n: 12000, noise: 2}
+          - {seed: 42001, n: 6000, noise: 1}
+          - {seed: 42001, n: 6000, noise: 4}
+          - {seed: 42002, n: 6000, noise: 2}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy==2.4.6 scipy scikit-learn
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/jutaipal/motifscan.git@23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+      - run: |
+          python benchmarks/mechanism_resolved/mr004.py --seed ${{ matrix.seed }} --n ${{ matrix.n }} --noise ${{ matrix.noise }} --epochs 60 --out mr004.json
+          python -m pip freeze > environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mr004-${{ matrix.seed }}-${{ matrix.n }}-${{ matrix.noise }}
+          path: |
+            mr004.json
+            environment.txt
