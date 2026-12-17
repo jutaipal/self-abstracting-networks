@@ -1,0 +1,45 @@
+name: R009 sequence motif map smoke test
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths: ['workstreams/self_abstracting/experiments/sahu_sequence_map/benchmark.py', '.github/workflows/sahu-map-r009.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone https://github.com/jutaipal/motifscan.git /tmp/motifscan
+          git -C /tmp/motifscan checkout 23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+          pip install /tmp/motifscan numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3 umap-learn==0.5.7
+      - run: |
+          cd 'workstreams/self_abstracting/experiments/sahu_sequence_map'
+          mkdir -p smoke
+          pip freeze > smoke/environment.txt
+          python benchmark.py --smoke --out smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r009-smoke
+          path: workstreams/self_abstracting/experiments/sahu_sequence_map/smoke/
+      - name: Preserve outputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/smoke'
+            git diff --cached --quiet || git commit -m 'R009: preserve synthetic motif-map smoke test outputs'
+            git pull --rebase origin self-abstraction-rewrite
+            git push origin HEAD:self-abstraction-rewrite
+          fi

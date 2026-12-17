@@ -30,3 +30,6 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R008 — paired PBMC scRNA/scATAC feature maps (protocol)
 [Precommitted protocol and source](experiments/single_cell_feature_map). Independent modality analyses on public paired multiome counts; depth-stratified association discovery, confirmed cores plus aggregate and single-anchor expansion, UMAP vs standard PCA/LSI. Labels held out for evaluation. Execution status to be recorded separately; no results yet.
+
+## R009 — motif-first Sahu sequence maps (protocol)
+[Protocol and source](experiments/sahu_sequence_map). Exact local files absent from motifscan checkout, original public archive identified. Pinned motifscan discovery and independent confirmation, held-out motif/k-mer UMAP, synthetic smoke test and separate archive inventory. No biological results yet.

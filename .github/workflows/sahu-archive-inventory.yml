@@ -1,0 +1,37 @@
+name: R009 Sahu archive inventory
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths: ['.github/workflows/sahu-archive-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+          fetch-depth: 0
+      - run: |
+          mkdir -p 'workstreams/self_abstracting/experiments/sahu_sequence_map/archive_inventory'
+          curl -fL --connect-timeout 20 --max-time 600 --retry 1 'https://zenodo.org/records/5101420/files/Sahu_et_al_models_and_train_test_val_data_140721.tar.gz?download=1' -o /tmp/sahu.tar.gz
+          md5sum /tmp/sahu.tar.gz | tee 'workstreams/self_abstracting/experiments/sahu_sequence_map/archive_inventory/md5.txt'
+          echo '38c1887f7c4f5137baace397676a0a34  /tmp/sahu.tar.gz' | md5sum -c
+          tar -tzf /tmp/sahu.tar.gz > 'workstreams/self_abstracting/experiments/sahu_sequence_map/archive_inventory/manifest.txt'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r009-archive-inventory
+          path: workstreams/self_abstracting/experiments/sahu_sequence_map/archive_inventory/
+      - name: Preserve inventory
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/archive_inventory'
+          git diff --cached --quiet || git commit -m 'R009: preserve public Sahu archive inventory'
+          git pull --rebase origin self-abstraction-rewrite
+          git push origin HEAD:self-abstraction-rewrite
