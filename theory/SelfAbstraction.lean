@@ -15,3 +15,4 @@ import SelfAbstraction.BoundaryEdits
 import SelfAbstraction.EditLedger
 import SelfAbstraction.CollectiveCounterexamples
 import SelfAbstraction.AmortisedAbstraction
+import SelfAbstraction.ConstructiveAbstraction
