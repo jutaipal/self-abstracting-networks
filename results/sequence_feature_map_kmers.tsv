@@ -1,0 +1,762 @@
+kmer	z_discovery	z_confirmation	status	group	group_seed
+AAAATGG	6.584	4.732	enriched_confirmed	24	AAATGGC
+AAACACG	6.542	1.774	enriched_unconfirmed		
+AAACATG	9.32	5.652	enriched_confirmed	9	AACATGT
+AAACCGG	6.477	2.995	enriched_unconfirmed		
+AAACGTA	4.546	3.217	enriched_unconfirmed		
+AAACGTC	5.287	2.161	enriched_unconfirmed		
+AAACGTG	7.317	4.069	enriched_confirmed	39	AAACGTG
+AAATGAC	7.527	3.305	enriched_unconfirmed		
+AAATGCG	5.099	1.735	enriched_unconfirmed		
+AAATGGC	9.244	5.894	enriched_confirmed	24	AAATGGC
+AAATTAC	4.941	1.53	enriched_unconfirmed		
+AACAACG	4.854	1.491	enriched_unconfirmed		
+AACAAGT	6.636	3.199	enriched_unconfirmed		
+AACACGC	6.678	2.063	enriched_unconfirmed		
+AACACGT	12.087	6.174	enriched_confirmed	9	AACATGT
+AACAGGA	7.288	2.389	enriched_unconfirmed		
+AACATGC	10.028	6.338	enriched_confirmed	3	ACATGCC
+AACATGG	4.451	4.162	enriched_confirmed	9	AACATGT
+AACATGT	14.364	7.512	enriched_confirmed	9	AACATGT
+AACCACG	4.965	2.547	enriched_unconfirmed		
+AACCCGG	4.821	3.987	enriched_confirmed	16	ACCCGGA
+AACCGGA	14.772	8.362	enriched_confirmed	1	ACCGGAA
+AACGAAA	4.502	1.23	enriched_unconfirmed		
+AACGCGA	4.781	2.986	enriched_unconfirmed		
+AACGGAA	6.315	2.498	enriched_unconfirmed		
+AACGTAA	5.559	4.339	enriched_confirmed	14	ACGTAAT
+AACGTCA	9.714	6.033	enriched_confirmed	2	TACGTCA
+AACGTCG	5.393	2.223	enriched_unconfirmed		
+AACGTGA	5.342	2.893	enriched_unconfirmed		
+AACGTGC	7.429	3.67	enriched_unconfirmed		
+AACGTGG	4.943	2.265	enriched_unconfirmed		
+AACGTGT	7.136	4.081	enriched_confirmed	9	AACATGT
+AACTTCC	15.394	7.305	enriched_confirmed	0	ACTTCCG
+AACTTGT	6.731	3.033	enriched_unconfirmed		
+AAGACGT	5.765	2.629	enriched_unconfirmed		
+AAGATGG	7.28	4.658	enriched_confirmed	41	AAGATGG
+AAGCGGA	6.026	3.125	enriched_unconfirmed		
+AAGTACG	5.942	3.74	enriched_confirmed	50	AAGTACG
+AAGTGAC	5.836	2.082	enriched_unconfirmed		
+AAGTGCG	4.694	1.924	enriched_unconfirmed		
+AATACGT	6.572	4.512	enriched_confirmed	14	ACGTAAT
+AATCACG	4.87	4.514	enriched_confirmed	60	AATCACG
+AATGACG	9.862	6.07	enriched_confirmed	15	CGTCATC
+AATGCGT	4.389	3.379	enriched_unconfirmed		
+AATGGCG	12.963	8.209	enriched_confirmed	11	ATGGCGG
+AATGTCG	4.65	1.79	enriched_unconfirmed		
+AATTACG	6.05	2.505	enriched_unconfirmed		
+AATTTCC	5.899	2.919	enriched_unconfirmed		
+ACAACGT	5.739	4.184	enriched_confirmed	37	ACGACGT
+ACAAGCC	5.121	3.528	enriched_unconfirmed		
+ACAAGTA	4.839	1.926	enriched_unconfirmed		
+ACAAGTC	10.142	4.332	enriched_confirmed	21	ACACGTC
+ACACACG	4.845	3.908	enriched_confirmed	45	ACGCACG
+ACACATG	4.812	3.74	enriched_confirmed	43	CATGTGA
+ACACGCA	4.897	2.142	enriched_unconfirmed		
+ACACGCC	6.191	4.451	enriched_confirmed	3	ACATGCC
+ACACGCT	5.124	4.225	enriched_confirmed	57	ACACGCT
+ACACGTA	6.489	5.238	enriched_confirmed	21	ACACGTC
+ACACGTC	10.59	6.507	enriched_confirmed	21	ACACGTC
+ACACGTG	14.024	7.413	enriched_confirmed	4	CACGTGG
+ACACTTC	5.97	3.163	enriched_unconfirmed		
+ACAGGAA	14.45	6.33	enriched_confirmed	1	ACCGGAA
+ACATCCG	9.566	5.496	enriched_confirmed	0	ACTTCCG
+ACATGAC	8.3	4.143	enriched_confirmed	3	ACATGCC
+ACATGAT	6.443	1.696	enriched_unconfirmed		
+ACATGCA	4.635	1.876	enriched_unconfirmed		
+ACATGCC	19.031	10.321	enriched_confirmed	3	ACATGCC
+ACATGCG	8.909	5.399	enriched_confirmed	3	ACATGCC
+ACATGCT	6.344	3.974	enriched_confirmed	3	ACATGCC
+ACATGGC	5.584	4.912	enriched_confirmed	3	ACATGCC
+ACATGTA	8.603	4.979	enriched_confirmed	9	AACATGT
+ACATGTC	18.824	10.293	enriched_confirmed	3	ACATGCC
+ACATGTG	6.49	4.438	enriched_confirmed	9	AACATGT
+ACCACGT	10.4	4.001	enriched_confirmed	4	CACGTGG
+ACCCGGA	11.951	8.173	enriched_confirmed	16	ACCCGGA
+ACCGCGT	4.375	0.477	enriched_unconfirmed		
+ACCGGAA	27.035	15.41	enriched_confirmed	1	ACCGGAA
+ACCGGAT	7.906	5.773	enriched_confirmed	1	ACCGGAA
+ACGAAAC	6.406	1.91	enriched_unconfirmed		
+ACGACAA	6.153	4.084	enriched_confirmed	29	ACGACAC
+ACGACAC	8.809	5.305	enriched_confirmed	29	ACGACAC
+ACGACAT	8.049	5.985	enriched_confirmed	29	ACGACAC
+ACGACGC	5.087	1.398	enriched_unconfirmed		
+ACGACGT	7.575	4.568	enriched_confirmed	37	ACGACGT
+ACGCAAA	4.877	2.081	enriched_unconfirmed		
+ACGCAAC	4.964	2.64	enriched_unconfirmed		
+ACGCAAT	4.562	2.655	enriched_unconfirmed		
+ACGCACG	6.814	3.987	enriched_confirmed	45	ACGCACG
+ACGCACT	4.838	1.668	enriched_unconfirmed		
+ACGCATG	9.576	4.896	enriched_confirmed	10	CATGCGC
+ACGCCAT	10.794	6.281	enriched_confirmed	11	ATGGCGG
+ACGCCCG	4.866	2.509	enriched_unconfirmed		
+ACGCCCT	4.599	1.299	enriched_unconfirmed		
+ACGCCGC	4.49	3.294	enriched_unconfirmed		
+ACGCGAC	6.101	5.173	enriched_confirmed	13	ACGTGAC
+ACGCGGA	5.862	1.641	enriched_unconfirmed		
+ACGCGTA	4.657	2.14	enriched_unconfirmed		
+ACGCGTC	5.631	2.713	enriched_unconfirmed		
+ACGCTTA	4.417	1.33	enriched_unconfirmed		
+ACGGAAA	6.724	4.382	enriched_confirmed	8	CGGAAAC
+ACGGAAG	13.182	8.943	enriched_confirmed	0	ACTTCCG
+ACGGCGC	4.377	3.868	enriched_confirmed	64	ACGGCGC
+ACGTAAA	10.09	7.317	enriched_confirmed	14	ACGTAAT
+ACGTAAC	9.406	4.306	enriched_confirmed	13	ACGTGAC
+ACGTAAG	11.238	6.972	enriched_confirmed	14	ACGTAAT
+ACGTAAT	12.555	8.105	enriched_confirmed	14	ACGTAAT
+ACGTACA	6.859	4.349	enriched_confirmed	44	ACGTACA
+ACGTACG	6.498	4.492	enriched_confirmed	44	ACGTACA
+ACGTACT	7.504	3.44	enriched_unconfirmed		
+ACGTAGA	6.266	0.427	enriched_unconfirmed		
+ACGTAGC	5.633	2.928	enriched_unconfirmed		
+ACGTAGG	5.878	3.53	enriched_unconfirmed		
+ACGTAGT	8.389	5.773	enriched_confirmed	14	ACGTAAT
+ACGTATA	6.707	4.816	enriched_confirmed	44	ACGTACA
+ACGTATG	5.267	4.421	enriched_confirmed	56	ACGTATG
+ACGTCAA	8.094	3.273	enriched_unconfirmed		
+ACGTCAC	17.588	9.969	enriched_confirmed	2	TACGTCA
+ACGTCAG	10.525	7.006	enriched_confirmed	2	TACGTCA
+ACGTCAT	20.701	13.595	enriched_confirmed	2	TACGTCA
+ACGTCCG	8.18	4.436	enriched_confirmed	0	ACTTCCG
+ACGTCGA	4.882	3.161	enriched_unconfirmed		
+ACGTCGC	7.39	4.836	enriched_confirmed	37	ACGACGT
+ACGTGAA	6.335	2.947	enriched_unconfirmed		
+ACGTGAC	12.659	7.922	enriched_confirmed	13	ACGTGAC
+ACGTGAG	5.678	3.111	enriched_unconfirmed		
+ACGTGAT	9.509	4.482	enriched_confirmed	13	ACGTGAC
+ACGTGCA	7.753	2.797	enriched_unconfirmed		
+ACGTGCC	8.907	3.138	enriched_unconfirmed		
+ACGTGCG	6.425	4.474	enriched_confirmed	30	ACGTGCT
+ACGTGCT	8.51	6.836	enriched_confirmed	30	ACGTGCT
+ACGTGGA	6.025	-0.311	enriched_unconfirmed		
+ACGTGGC	10.694	6.714	enriched_confirmed	4	CACGTGG
+ACGTGTA	8.282	5.356	enriched_confirmed	21	ACACGTC
+ACGTGTC	11.57	8.294	enriched_confirmed	13	ACGTGAC
+ACGTGTG	6.85	4.64	enriched_confirmed	21	ACACGTC
+ACGTTAT	5.079	1.59	enriched_unconfirmed		
+ACGTTGA	4.408	1.63	enriched_unconfirmed		
+ACGTTGC	5.08	1.479	enriched_unconfirmed		
+ACGTTTA	5.547	1.304	enriched_unconfirmed		
+ACGTTTC	4.897	1.897	enriched_unconfirmed		
+ACGTTTG	4.916	1.971	enriched_unconfirmed		
+ACTCAGC	5.192	1.561	enriched_unconfirmed		
+ACTGACG	4.396	4.378	enriched_confirmed	18	AGTGACG
+ACTTACG	6.185	5.037	enriched_confirmed	0	ACTTCCG
+ACTTCCG	35.099	20.437	enriched_confirmed	0	ACTTCCG
+ACTTCCT	16.865	9.84	enriched_confirmed	0	ACTTCCG
+ACTTGCC	5.562	3.56	enriched_unconfirmed		
+ACTTGTC	9.971	4.511	enriched_confirmed	22	ACTTGTC
+AGACAAG	5.747	1.7	enriched_unconfirmed		
+AGACACG	4.958	4.378	enriched_confirmed	58	AGACACG
+AGACATG	14.281	7.05	enriched_confirmed	6	CATGTCC
+AGACGTA	5.941	3.009	enriched_unconfirmed		
+AGACGTC	5.817	3.116	enriched_unconfirmed		
+AGATGGC	6.085	3.287	enriched_unconfirmed		
+AGCATGC	5.482	4.262	enriched_confirmed	54	AGCATGC
+AGCCGGA	6.559	3.19	enriched_unconfirmed		
+AGCGACG	6.561	1.455	enriched_unconfirmed		
+AGCGGAA	9.671	5.644	enriched_confirmed	1	ACCGGAA
+AGCGTCA	5.974	0.579	enriched_unconfirmed		
+AGCTTCC	4.597	2.498	enriched_unconfirmed		
+AGGAAAT	7.546	4.132	enriched_confirmed	35	GGAAATA
+AGGAAGC	5.12	3.336	enriched_unconfirmed		
+AGGCATG	9.303	5.56	enriched_confirmed	3	ACATGCC
+AGGCGGA	4.691	2.2	enriched_unconfirmed		
+AGTCACG	8.631	4.37	enriched_confirmed	13	ACGTGAC
+AGTCATG	5.295	4.555	enriched_confirmed	55	AGTCATG
+AGTCGTA	4.586	3.303	enriched_unconfirmed		
+AGTGACG	11.223	6.394	enriched_confirmed	18	AGTGACG
+AGTTACG	4.392	5.154	enriched_confirmed	18	AGTGACG
+AGTTCCG	9.134	3.542	enriched_unconfirmed		
+AGTTTCG	4.493	1.029	enriched_unconfirmed		
+ATAAACA	5.486	2.055	enriched_unconfirmed		
+ATACCGG	4.426	0.364	enriched_unconfirmed		
+ATACGTA	6.946	5.931	enriched_confirmed	26	CTACGTA
+ATACGTC	8.378	5.704	enriched_confirmed	2	TACGTCA
+ATATCCG	7.388	4.687	enriched_confirmed	38	ATATCCG
+ATATGAC	5.197	2.339	enriched_unconfirmed		
+ATCCGGA	7.058	4.758	enriched_confirmed	16	ACCCGGA
+ATCGCGA	5.747	2.367	enriched_unconfirmed		
+ATGACGA	5.503	3.299	enriched_unconfirmed		
+ATGACGC	8.704	7.028	enriched_confirmed	15	CGTCATC
+ATGACTA	5.151	2.37	enriched_unconfirmed		
+ATGACTC	7.944	5.477	enriched_confirmed	5	TGACTCA
+ATGAGTC	5.479	4.092	enriched_confirmed	5	TGACTCA
+ATGCCCG	8.01	5.335	enriched_confirmed	27	CCGGGCA
+ATGCGCA	8.402	2.986	enriched_unconfirmed		
+ATGCGCG	5.596	2.418	enriched_unconfirmed		
+ATGCGTA	5.458	3.637	enriched_unconfirmed		
+ATGCGTC	7.888	3.998	enriched_confirmed	32	ATGCGTC
+ATGGCCG	9.468	3.362	enriched_unconfirmed		
+ATGGCGC	4.634	3.024	enriched_unconfirmed		
+ATGGCGG	13.578	8.064	enriched_confirmed	11	ATGGCGG
+ATGGCTG	4.929	0.949	enriched_unconfirmed		
+ATGTAAA	4.5	1.404	enriched_unconfirmed		
+ATGTACG	5.1	5.763	enriched_confirmed	44	ACGTACA
+ATGTCCG	9.372	5.831	enriched_confirmed	6	CATGTCC
+ATGTCGC	4.854	2.914	enriched_unconfirmed		
+ATGTCGG	5.615	1.906	enriched_unconfirmed		
+ATGTCTG	7.617	4.378	enriched_confirmed	36	ATGTCTG
+ATGTGAC	7.661	4.31	enriched_confirmed	13	ACGTGAC
+ATGTGCG	5.26	2.117	enriched_unconfirmed		
+ATGTTTA	5.576	3.193	enriched_unconfirmed		
+ATTACGC	5.703	4.079	enriched_confirmed	14	ACGTAAT
+ATTCCGG	5.082	3.682	enriched_unconfirmed		
+ATTTACG	8.25	4.699	enriched_confirmed	23	CGTAAAG
+ATTTCCG	21.24	12.794	enriched_confirmed	0	ACTTCCG
+CAAAATG	4.493	2.103	enriched_unconfirmed		
+CAACACG	4.489	1.093	enriched_unconfirmed		
+CAACATG	8.018	2.055	enriched_unconfirmed		
+CAACGTC	5.958	2.538	enriched_unconfirmed		
+CAACGTG	6.572	2.017	enriched_unconfirmed		
+CAAGTCC	6.025	2.748	enriched_unconfirmed		
+CACATGA	7.277	3.629	enriched_unconfirmed		
+CACATGC	6.217	2.83	enriched_unconfirmed		
+CACCGGA	9.328	5.31	enriched_confirmed	1	ACCGGAA
+CACGACA	7.488	4.398	enriched_confirmed	29	ACGACAC
+CACGCCC	6.128	3.737	enriched_confirmed	49	CACGCCC
+CACGCCG	4.508	3.599	enriched_unconfirmed		
+CACGCGG	5.879	2.733	enriched_unconfirmed		
+CACGCTC	4.887	2.144	enriched_unconfirmed		
+CACGTAA	6.502	6.307	enriched_confirmed	14	ACGTAAT
+CACGTAC	5.307	3.793	enriched_confirmed	44	ACGTACA
+CACGTAG	5.375	0.231	enriched_unconfirmed		
+CACGTCA	12.387	7.076	enriched_confirmed	2	TACGTCA
+CACGTCC	7.312	4.045	enriched_confirmed	6	CATGTCC
+CACGTCG	6.103	3.092	enriched_unconfirmed		
+CACGTGA	14.532	8.028	enriched_confirmed	4	CACGTGG
+CACGTGC	10.945	6.737	enriched_confirmed	4	CACGTGG
+CACGTGG	15.091	5.978	enriched_confirmed	4	CACGTGG
+CACGTTA	5.279	2.592	enriched_unconfirmed		
+CACGTTC	5.586	4.319	enriched_confirmed	39	AAACGTG
+CACTACG	5.331	2.818	enriched_unconfirmed		
+CACTTCC	21.388	13.156	enriched_confirmed	0	ACTTCCG
+CAGGAAA	6.105	3.303	enriched_unconfirmed		
+CAGGAAG	13.332	8.188	enriched_confirmed	12	CAGGAAG
+CATACGC	4.724	-0.264	enriched_unconfirmed		
+CATCCGG	9.211	4.787	enriched_confirmed	25	CATCCGG
+CATGACG	7.004	6.094	enriched_confirmed	15	CGTCATC
+CATGATC	5.493	1.944	enriched_unconfirmed		
+CATGCCC	15.603	10.498	enriched_confirmed	3	ACATGCC
+CATGCCG	5.957	1.854	enriched_unconfirmed		
+CATGCGC	13.862	5.195	enriched_confirmed	10	CATGCGC
+CATGCGG	4.943	4.672	enriched_confirmed	10	CATGCGC
+CATGCTC	6.842	4.244	enriched_confirmed	10	CATGCGC
+CATGGCG	8.93	6.375	enriched_confirmed	11	ATGGCGG
+CATGTAC	5.559	4.497	enriched_confirmed	6	CATGTCC
+CATGTCA	8.054	4.609	enriched_confirmed	6	CATGTCC
+CATGTCC	15.009	8.885	enriched_confirmed	6	CATGTCC
+CATGTCG	10.266	4.82	enriched_confirmed	6	CATGTCC
+CATGTGA	6.869	4.363	enriched_confirmed	43	CATGTGA
+CATGTGC	8.594	3.57	enriched_unconfirmed		
+CATGTTA	6.006	5.938	enriched_confirmed	9	AACATGT
+CATGTTC	11.626	6.461	enriched_confirmed	6	CATGTCC
+CATTACG	7.945	5.474	enriched_confirmed	14	ACGTAAT
+CATTTCC	12.844	6.682	enriched_confirmed	6	CATGTCC
+CATTTTA	4.888	3.241	enriched_unconfirmed		
+CCACGTC	6.277	3.031	enriched_unconfirmed		
+CCACTTC	4.615	2.215	enriched_unconfirmed		
+CCATGCG	4.384	2.271	enriched_unconfirmed		
+CCATTTC	5.041	1.8	enriched_unconfirmed		
+CCCGGAA	19.782	12.42	enriched_confirmed	1	ACCGGAA
+CCCGGAC	4.734	2.294	enriched_unconfirmed		
+CCGCCCA	5.119	3.042	enriched_unconfirmed		
+CCGGAAA	24.785	14.902	enriched_confirmed	1	ACCGGAA
+CCGGAAC	13.894	8.269	enriched_confirmed	1	ACCGGAA
+CCGGAAG	33.293	19.176	enriched_confirmed	0	ACTTCCG
+CCGGACA	4.807	4.366	enriched_confirmed	27	CCGGGCA
+CCGGACG	4.978	3.549	enriched_unconfirmed		
+CCGGATA	8.489	5.348	enriched_confirmed	25	CATCCGG
+CCGGCGC	4.917	1.505	enriched_unconfirmed		
+CCGGGCA	8.941	6.107	enriched_confirmed	27	CCGGGCA
+CCGGTAA	4.402	2.642	enriched_unconfirmed		
+CCGGTTC	5.007	2.596	enriched_unconfirmed		
+CCGTAAA	7.836	5.45	enriched_confirmed	23	CGTAAAG
+CCGTCGC	5.195	4.46	enriched_confirmed	48	GCGACGC
+CCTTCCG	8.013	6.479	enriched_confirmed	0	ACTTCCG
+CGACACA	5.549	2.782	enriched_unconfirmed		
+CGACACG	5.396	3.084	enriched_unconfirmed		
+CGACGCA	5.009	3.398	enriched_unconfirmed		
+CGACGTA	6.878	3.063	enriched_unconfirmed		
+CGACGTC	6.594	5.367	enriched_confirmed	37	ACGACGT
+CGACTTC	4.831	4.401	enriched_confirmed	61	CGACTTC
+CGCAAAC	4.521	1.511	enriched_unconfirmed		
+CGCACGC	6.992	3.174	enriched_unconfirmed		
+CGCATAC	4.658	2.494	enriched_unconfirmed		
+CGCATGC	12.502	6.414	enriched_confirmed	10	CATGCGC
+CGCCACG	6.652	3.794	enriched_confirmed	46	CGCCACG
+CGCCATA	6.886	3.286	enriched_unconfirmed		
+CGCCATC	4.955	2.794	enriched_unconfirmed		
+CGCCGCC	4.636	2.165	enriched_unconfirmed		
+CGCCGGA	6.516	3.498	enriched_unconfirmed		
+CGCGACA	5.558	4.512	enriched_confirmed	19	CGCGAGA
+CGCGACG	4.621	4.909	enriched_confirmed	46	CGCCACG
+CGCGAGA	11.036	6.044	enriched_confirmed	19	CGCGAGA
+CGCGATA	6.412	3.834	enriched_confirmed	19	CGCGAGA
+CGCGGAA	5.22	3.045	enriched_unconfirmed		
+CGCGTCA	5.384	3.605	enriched_unconfirmed		
+CGCGTGA	4.569	2.11	enriched_unconfirmed		
+CGCGTGC	5.649	2.49	enriched_unconfirmed		
+CGCTTCC	8.88	4.105	enriched_confirmed	28	CGCTTCC
+CGGAAAC	14.88	8.764	enriched_confirmed	8	CGGAAAC
+CGGAAAG	5.1	1.999	enriched_unconfirmed		
+CGGAACA	6.163	3.626	enriched_unconfirmed		
+CGGAACG	5.009	2.87	enriched_unconfirmed		
+CGGAAGA	11.687	7.625	enriched_confirmed	0	ACTTCCG
+CGGAAGC	16.923	8.776	enriched_confirmed	0	ACTTCCG
+CGGCGCA	6.228	1.703	enriched_unconfirmed		
+CGGGCAA	5.652	3.899	enriched_confirmed	27	CCGGGCA
+CGTAAAA	9.327	6.467	enriched_confirmed	23	CGTAAAG
+CGTAAAC	9.228	6.59	enriched_confirmed	8	CGGAAAC
+CGTAAAG	9.57	6.174	enriched_confirmed	23	CGTAAAG
+CGTAACA	5.1	3.138	enriched_unconfirmed		
+CGTAACG	6.422	3.351	enriched_unconfirmed		
+CGTAAGA	5.589	0.454	enriched_unconfirmed		
+CGTAAGC	7.31	6.095	enriched_confirmed	40	CGTAAGC
+CGTAATA	6.806	3.714	enriched_confirmed	14	ACGTAAT
+CGTAATC	6.378	5.543	enriched_confirmed	14	ACGTAAT
+CGTACAC	5.889	3.157	enriched_unconfirmed		
+CGTACGA	4.38	4.947	enriched_confirmed	63	CGTACGA
+CGTATAC	4.95	2.967	enriched_unconfirmed		
+CGTATGA	4.501	0.969	enriched_unconfirmed		
+CGTCACA	9.843	8.219	enriched_confirmed	18	AGTGACG
+CGTCACC	7.631	4.03	enriched_confirmed	15	CGTCATC
+CGTCACG	10.485	4.536	enriched_confirmed	13	ACGTGAC
+CGTCAGA	5.309	3.582	enriched_unconfirmed		
+CGTCAGC	6.019	2.099	enriched_unconfirmed		
+CGTCATA	11.755	6.352	enriched_confirmed	15	CGTCATC
+CGTCATC	12.167	8.575	enriched_confirmed	15	CGTCATC
+CGTCGCA	7.483	5.267	enriched_confirmed	20	TGCGACA
+CGTCGTA	7.51	4.694	enriched_confirmed	7	GTCGTAA
+CGTGACA	5.507	3.826	enriched_confirmed	13	ACGTGAC
+CGTGCAA	4.583	2.781	enriched_unconfirmed		
+CGTGCAC	5.276	3.039	enriched_unconfirmed		
+CGTGCCC	4.843	1.824	enriched_unconfirmed		
+CGTGCGC	4.768	3.834	enriched_confirmed	10	CATGCGC
+CGTGCTC	4.6	3.656	enriched_unconfirmed		
+CGTGGCA	5.907	4.244	enriched_confirmed	46	CGCCACG
+CGTGTAA	4.703	3.145	enriched_unconfirmed		
+CGTGTAC	5.921	4.043	enriched_confirmed	51	CGTGTAC
+CGTGTGA	4.737	2.327	enriched_unconfirmed		
+CGTGTTA	5.739	3.928	enriched_confirmed	53	CGTGTTA
+CGTGTTC	7.37	1.999	enriched_unconfirmed		
+CGTTTCC	7.73	5.24	enriched_confirmed	8	CGGAAAC
+CTACGCA	5.525	2.247	enriched_unconfirmed		
+CTACGTA	9.039	5.874	enriched_confirmed	26	CTACGTA
+CTACGTC	7.536	5.296	enriched_confirmed	2	TACGTCA
+CTACTTC	6.34	3.171	enriched_unconfirmed		
+CTCCGCC	4.952	3.282	enriched_unconfirmed		
+CTCGCGA	8.507	5.227	enriched_confirmed	19	CGCGAGA
+CTCTTCC	4.415	2.019	enriched_unconfirmed		
+CTGACGC	5.596	2.819	enriched_unconfirmed		
+CTGAGTC	6.707	2.973	enriched_unconfirmed		
+CTGCGAC	4.579	2.325	enriched_unconfirmed		
+CTGCGCA	7.762	2.794	enriched_unconfirmed		
+CTGCGTC	5.292	3.7	enriched_unconfirmed		
+CTGGGCA	4.788	1.766	enriched_unconfirmed		
+CTGTCGC	5.419	3.336	enriched_unconfirmed		
+CTTACGC	5.284	3.858	enriched_confirmed	33	TGCGTAA
+CTTCCGC	20.028	11.137	enriched_confirmed	0	ACTTCCG
+CTTCCTC	6.128	3.807	enriched_confirmed	12	CAGGAAG
+CTTGCCC	6.508	4.228	enriched_confirmed	47	CTTGCCC
+CTTTTAC	5.144	2.339	enriched_unconfirmed		
+GAAACAC	4.583	-0.541	enriched_unconfirmed		
+GAAATGA	7.289	3.267	enriched_unconfirmed		
+GAAGTAA	5.625	2.782	enriched_unconfirmed		
+GAAGTAC	5.732	2.16	enriched_unconfirmed		
+GAAGTGA	8.48	6.67	enriched_confirmed	31	GAAGTGA
+GAAGTGC	6.267	3.397	enriched_unconfirmed		
+GAAGTTA	5.731	3.378	enriched_unconfirmed		
+GACATGA	6.173	3.177	enriched_unconfirmed		
+GACATGC	16.049	8.592	enriched_confirmed	3	ACATGCC
+GACCGGA	9.698	6.625	enriched_confirmed	1	ACCGGAA
+GACGACA	5.085	3.178	enriched_unconfirmed		
+GACGCAA	6.736	5.126	enriched_confirmed	32	ATGCGTC
+GACGCAC	6.326	2.782	enriched_unconfirmed		
+GACGCCA	5.871	4.404	enriched_confirmed	52	GACGCCA
+GACGGAA	7.918	3.513	enriched_unconfirmed		
+GACGTAA	15.97	8.056	enriched_confirmed	2	TACGTCA
+GACGTAC	7.78	3.687	enriched_unconfirmed		
+GACGTCA	13.188	7.603	enriched_confirmed	2	TACGTCA
+GACGTCC	4.963	2.138	enriched_unconfirmed		
+GACGTGA	6.259	4.062	enriched_confirmed	13	ACGTGAC
+GACGTGC	7.531	3.628	enriched_unconfirmed		
+GACTTCC	11.941	7.105	enriched_confirmed	0	ACTTCCG
+GACTTGC	4.931	1.744	enriched_unconfirmed		
+GAGTCAC	7.925	4.31	enriched_confirmed	5	TGACTCA
+GCACGCC	4.673	3.613	enriched_unconfirmed		
+GCACGTA	5.557	3.303	enriched_unconfirmed		
+GCAGGAA	6.002	2.976	enriched_unconfirmed		
+GCATGAC	5.084	3.608	enriched_unconfirmed		
+GCATGCC	10.137	6.59	enriched_confirmed	3	ACATGCC
+GCATGTA	8.175	4.222	enriched_confirmed	3	ACATGCC
+GCCACGC	7.055	1.946	enriched_unconfirmed		
+GCCATTA	5.996	2.947	enriched_unconfirmed		
+GCCCGGA	7.981	5.202	enriched_confirmed	16	ACCCGGA
+GCCGCCA	7.321	3.656	enriched_unconfirmed		
+GCCGGAA	17.493	10.038	enriched_confirmed	1	ACCGGAA
+GCCGTAA	7.476	5.132	enriched_confirmed	7	GTCGTAA
+GCCGTAC	4.695	2.105	enriched_unconfirmed		
+GCGACAA	6.929	3.928	enriched_confirmed	20	TGCGACA
+GCGACAC	6.11	3.795	enriched_confirmed	20	TGCGACA
+GCGACGC	6.496	4.735	enriched_confirmed	48	GCGACGC
+GCGAGAC	4.603	1.877	enriched_unconfirmed		
+GCGCACA	5.232	4.435	enriched_confirmed	42	GTGCGCA
+GCGCATA	5.41	2.497	enriched_unconfirmed		
+GCGCGAC	4.938	4.127	enriched_confirmed	59	GCGCGAC
+GCGGAAA	9.552	5.781	enriched_confirmed	8	CGGAAAC
+GCGTAAA	4.81	4.783	enriched_confirmed	23	CGTAAAG
+GCGTCAC	9.166	4.026	enriched_confirmed	18	AGTGACG
+GCGTGAC	5.265	2.479	enriched_unconfirmed		
+GCGTGCA	5.186	2.616	enriched_unconfirmed		
+GCGTGTA	5.43	3.967	enriched_confirmed	51	CGTGTAC
+GCGTTAC	5.685	-0.813	enriched_unconfirmed		
+GCTTTAC	6.724	3.456	enriched_unconfirmed		
+GGAAACA	5.667	3.21	enriched_unconfirmed		
+GGAAATA	7.662	4.359	enriched_confirmed	35	GGAAATA
+GGAAGCA	6.786	4.64	enriched_confirmed	28	CGCTTCC
+GGAAGGA	4.469	3.943	enriched_confirmed	62	GGAAGGA
+GGAAGTA	17.305	9.094	enriched_confirmed	0	ACTTCCG
+GGCCGCA	4.395	0.767	enriched_unconfirmed		
+GGCCGGA	5.842	3.614	enriched_unconfirmed		
+GGCGGAA	11.325	5.779	enriched_confirmed	17	GGCGGAA
+GGCGTAA	4.816	3.599	enriched_unconfirmed		
+GGGCGGA	4.694	4.958	enriched_confirmed	17	GGCGGAA
+GTAAACA	5.908	2.746	enriched_unconfirmed		
+GTACGAC	5.055	5.234	enriched_confirmed	7	GTCGTAA
+GTACGTA	7.517	6.1	enriched_confirmed	26	CTACGTA
+GTATAAA	4.447	0.657	enriched_unconfirmed		
+GTATTTA	4.462	1.717	enriched_unconfirmed		
+GTCACGA	4.813	3.288	enriched_unconfirmed		
+GTCATAA	7.448	4.127	enriched_confirmed	7	GTCGTAA
+GTCATCA	6.434	7.213	enriched_confirmed	15	CGTCATC
+GTCGCAA	7.149	4.836	enriched_confirmed	7	GTCGTAA
+GTCGCAC	5.233	3.02	enriched_unconfirmed		
+GTCGTAA	14.995	10.048	enriched_confirmed	7	GTCGTAA
+GTCGTCA	5.116	5.205	enriched_confirmed	7	GTCGTAA
+GTGACGA	6.98	5.42	enriched_confirmed	18	AGTGACG
+GTGCGCA	7.089	6.31	enriched_confirmed	42	GTGCGCA
+GTGCGTA	5.166	2.412	enriched_unconfirmed		
+GTGTTTA	5.457	1.508	enriched_unconfirmed		
+TAAAACA	4.688	1.283	enriched_unconfirmed		
+TACCGGA	10.983	6.027	enriched_confirmed	1	ACCGGAA
+TACGACA	12.901	8.898	enriched_confirmed	2	TACGTCA
+TACGCAA	6.929	2.745	enriched_unconfirmed		
+TACGCCA	6.133	2.176	enriched_unconfirmed		
+TACGGAA	7.877	5.802	enriched_confirmed	34	TACGGAA
+TACGGCA	7.04	3.933	enriched_confirmed	2	TACGTCA
+TACGTAA	13.382	6.727	enriched_confirmed	2	TACGTCA
+TACGTCA	20.991	12.621	enriched_confirmed	2	TACGTCA
+TACGTGA	6.001	2.711	enriched_unconfirmed		
+TCATAAA	5.252	3.064	enriched_unconfirmed		
+TCCCGGA	5.277	2.438	enriched_unconfirmed		
+TCCGCCA	7.347	4.125	enriched_confirmed	11	ATGGCGG
+TCCGGAA	16.93	9.605	enriched_confirmed	1	ACCGGAA
+TCCGGCA	5.31	3.514	enriched_unconfirmed		
+TCGTAAA	12.907	6.286	enriched_confirmed	7	GTCGTAA
+TCGTACA	4.424	3.435	enriched_unconfirmed		
+TGAATCA	4.583	2.116	enriched_unconfirmed		
+TGACGCA	13.634	7.557	enriched_confirmed	2	TACGTCA
+TGACTAA	5.685	3.946	enriched_confirmed	5	TGACTCA
+TGACTCA	15.043	9.854	enriched_confirmed	5	TGACTCA
+TGCGACA	10.986	5.153	enriched_confirmed	20	TGCGACA
+TGCGCAA	6.087	1.933	enriched_unconfirmed		
+TGCGGAA	9.777	5.649	enriched_confirmed	17	GGCGGAA
+TGCGTAA	7.884	4.435	enriched_confirmed	33	TGCGTAA
+AAACCCC	-5.327	-0.463	depleted_unconfirmed		
+AAAGTGG	-4.406	-2.595	depleted_unconfirmed		
+AACCCAC	-4.394	-4.734	depleted_confirmed		
+AACCCCA	-4.901	-1.47	depleted_unconfirmed		
+AACCCCC	-7.283	-2.815	depleted_unconfirmed		
+AACCGCT	-4.859	-1.977	depleted_unconfirmed		
+AAGACCA	-5.467	-0.993	depleted_unconfirmed		
+AAGACCC	-8.705	-4.534	depleted_confirmed		
+AAGCCCC	-4.883	-2.832	depleted_unconfirmed		
+AAGGACC	-4.423	-3.689	depleted_confirmed		
+AAGGGGG	-6.566	-5.209	depleted_confirmed		
+AAGGGTC	-9.054	-3.148	depleted_unconfirmed		
+AATCCCC	-5.114	-2.082	depleted_unconfirmed		
+AATCGAT	-4.659	-1.223	depleted_unconfirmed		
+AATGGAT	-4.474	-2.234	depleted_unconfirmed		
+AATGGGG	-5.383	-2.61	depleted_unconfirmed		
+AATTAAT	-4.778	-3.332	depleted_unconfirmed		
+AATTGAT	-4.861	-2.616	depleted_unconfirmed		
+ACATCCC	-5.546	-3.842	depleted_confirmed		
+ACCAAAG	-4.787	0.171	depleted_unconfirmed		
+ACCACCC	-6.276	-3.298	depleted_unconfirmed		
+ACCATAG	-4.512	-1.798	depleted_unconfirmed		
+ACCATCA	-5.383	-2.91	depleted_unconfirmed		
+ACCCACC	-7.267	-3.673	depleted_confirmed		
+ACCCAGG	-4.672	-1.9	depleted_unconfirmed		
+ACCCCAA	-4.75	-3.701	depleted_confirmed		
+ACCCCAC	-4.915	-2.743	depleted_unconfirmed		
+ACCCCAG	-5.644	-1.469	depleted_unconfirmed		
+ACCCCAT	-5.974	-3.576	depleted_unconfirmed		
+ACCCCCA	-7.418	-2.545	depleted_unconfirmed		
+ACCCCCC	-9.39	-6.08	depleted_confirmed		
+ACCCCCG	-6.335	-2.655	depleted_unconfirmed		
+ACCCCCT	-6.72	-3.046	depleted_unconfirmed		
+ACCCCTC	-6.908	-2.89	depleted_unconfirmed		
+ACCCCTG	-5.129	-1.386	depleted_unconfirmed		
+ACCCGCT	-5.281	-3.06	depleted_unconfirmed		
+ACCCTCA	-4.452	-1.896	depleted_unconfirmed		
+ACCCTGG	-4.9	-1.009	depleted_unconfirmed		
+ACCCTTG	-4.912	-2.205	depleted_unconfirmed		
+ACCGCTA	-5.33	-3.614	depleted_confirmed		
+ACCGGGG	-5.019	-2.278	depleted_unconfirmed		
+ACCGTTA	-8.7	-5.57	depleted_confirmed		
+ACCTTGG	-4.457	-1.372	depleted_unconfirmed		
+ACGACCC	-5.206	-2.45	depleted_unconfirmed		
+ACGGACC	-4.616	-0.787	depleted_unconfirmed		
+ACTGTCA	-4.49	-1.655	depleted_unconfirmed		
+AGACCAC	-5.729	-3.568	depleted_unconfirmed		
+AGACCCA	-5.632	-2.723	depleted_unconfirmed		
+AGACCCC	-10.656	-6.538	depleted_confirmed		
+AGACCCT	-8.815	-4.669	depleted_confirmed		
+AGAGGGG	-5.598	-3.262	depleted_unconfirmed		
+AGATGCA	-4.64	0.181	depleted_unconfirmed		
+AGATGCG	-4.94	-3.026	depleted_unconfirmed		
+AGATGCT	-7.465	-3.586	depleted_confirmed		
+AGATGGA	-5.051	-0.852	depleted_unconfirmed		
+AGCATCA	-5.823	-3.684	depleted_confirmed		
+AGCATCC	-5.304	-4.609	depleted_confirmed		
+AGCCAAG	-4.533	-1.049	depleted_unconfirmed		
+AGCCCAC	-4.931	-3.092	depleted_unconfirmed		
+AGCCCCC	-11.472	-6.413	depleted_confirmed		
+AGCCCCT	-6.65	-3.207	depleted_unconfirmed		
+AGCCCTC	-5.154	-2.114	depleted_unconfirmed		
+AGCCTTC	-4.714	-2.326	depleted_unconfirmed		
+AGCGGGA	-5.243	-2.447	depleted_unconfirmed		
+AGGACCA	-5.576	-5.068	depleted_confirmed		
+AGGACCC	-8.124	-3.426	depleted_unconfirmed		
+AGGAGGG	-4.446	-1.577	depleted_unconfirmed		
+AGGATCC	-4.652	-0.995	depleted_unconfirmed		
+AGGATGC	-4.543	-3.994	depleted_confirmed		
+AGGATGG	-5.638	-2.135	depleted_unconfirmed		
+AGGGACC	-4.724	-0.865	depleted_unconfirmed		
+AGGGATG	-5.205	-4.573	depleted_confirmed		
+AGGGGAT	-5.846	-2.067	depleted_unconfirmed		
+AGGGGCC	-4.45	-3.418	depleted_unconfirmed		
+AGGGGGA	-4.767	-4.432	depleted_confirmed		
+AGGGGGC	-7.152	-4.127	depleted_confirmed		
+AGGGGGG	-7.617	-6.718	depleted_confirmed		
+AGGGGTA	-5.465	-1.89	depleted_unconfirmed		
+AGGGGTC	-11.689	-6.174	depleted_confirmed		
+AGGGTCC	-8.766	-3.56	depleted_unconfirmed		
+AGGGTCG	-7.842	-5.191	depleted_confirmed		
+AGGTCCC	-4.777	-2.55	depleted_unconfirmed		
+AGGTGGG	-4.575	-1.443	depleted_unconfirmed		
+AGTACCC	-4.672	-2.805	depleted_unconfirmed		
+AGTGGGA	-4.726	-2.295	depleted_unconfirmed		
+AGTGGGC	-4.799	-2.352	depleted_unconfirmed		
+AGTGGGG	-5.424	-2.307	depleted_unconfirmed		
+AGTGGTC	-6.179	-3.589	depleted_confirmed		
+ATAACGG	-7.935	-4.632	depleted_confirmed		
+ATACCCC	-4.598	-4.648	depleted_confirmed		
+ATAGAAG	-4.798	-2.999	depleted_unconfirmed		
+ATAGATG	-4.866	-1.382	depleted_unconfirmed		
+ATAGCCA	-4.735	0.362	depleted_unconfirmed		
+ATAGCGG	-4.719	-2.834	depleted_unconfirmed		
+ATCAATC	-4.631	-3.805	depleted_confirmed		
+ATCCATA	-4.756	-1.571	depleted_unconfirmed		
+ATCCATC	-5.705	-2.986	depleted_unconfirmed		
+ATCCCAA	-5.238	-2.364	depleted_unconfirmed		
+ATCCCAC	-4.981	-0.502	depleted_unconfirmed		
+ATCCCCA	-4.502	-2.882	depleted_unconfirmed		
+ATCCCCC	-7.914	-4.376	depleted_confirmed		
+ATCCCTA	-5.165	-3.399	depleted_unconfirmed		
+ATCCGAG	-4.682	0.178	depleted_unconfirmed		
+ATCTCCC	-4.907	-3.691	depleted_confirmed		
+ATCTCTC	-4.401	-0.618	depleted_unconfirmed		
+ATGGACC	-5.578	-1.083	depleted_unconfirmed		
+ATGGATA	-4.835	-1.925	depleted_unconfirmed		
+ATGGATC	-5.631	-0.948	depleted_unconfirmed		
+ATGGGCC	-4.931	-2.238	depleted_unconfirmed		
+ATGGGGG	-8.415	-2.407	depleted_unconfirmed		
+ATGGGTC	-4.568	-2.039	depleted_unconfirmed		
+ATTAATA	-4.672	-1.591	depleted_unconfirmed		
+ATTAGAG	-4.682	-0.486	depleted_unconfirmed		
+ATTGATG	-6.137	-3.426	depleted_unconfirmed		
+ATTGGCC	-5.256	-2.847	depleted_unconfirmed		
+ATTGGGG	-5.715	-2.447	depleted_unconfirmed		
+ATTTTGG	-5.44	-2.624	depleted_unconfirmed		
+CAACTGG	-5.109	-3.381	depleted_unconfirmed		
+CACCCCC	-5.292	-2.328	depleted_unconfirmed		
+CAGACCC	-5.778	-4.667	depleted_confirmed		
+CAGCATC	-4.568	-4.222	depleted_confirmed		
+CAGCCAA	-4.633	-0.953	depleted_unconfirmed		
+CAGCCCC	-5.666	-3.25	depleted_unconfirmed		
+CAGGGGG	-5.993	-3.313	depleted_unconfirmed		
+CAGGGTC	-5.634	-3.228	depleted_unconfirmed		
+CATCAAC	-4.763	-2.422	depleted_unconfirmed		
+CATCCCA	-5.528	-2.751	depleted_unconfirmed		
+CATCCCC	-6.89	-4.272	depleted_confirmed		
+CATCTCA	-4.6	-1.559	depleted_unconfirmed		
+CATCTCC	-4.748	-2.058	depleted_unconfirmed		
+CCAAAAA	-6.711	-2.408	depleted_unconfirmed		
+CCAAGAG	-5.698	-0.901	depleted_unconfirmed		
+CCAAGCC	-4.912	-1.241	depleted_unconfirmed		
+CCAATAC	-4.933	-2.528	depleted_unconfirmed		
+CCAATTC	-4.736	-2.314	depleted_unconfirmed		
+CCACCCA	-4.565	-1.853	depleted_unconfirmed		
+CCACTAG	-4.693	-1.612	depleted_unconfirmed		
+CCACTCA	-4.526	-1.588	depleted_unconfirmed		
+CCACTGG	-4.496	-4.084	depleted_confirmed		
+CCAGGGA	-4.756	-1.759	depleted_unconfirmed		
+CCAGGGG	-5.733	-4.085	depleted_confirmed		
+CCATAGA	-4.891	-1.421	depleted_unconfirmed		
+CCATCAA	-6.604	-2.927	depleted_unconfirmed		
+CCATCAG	-5.722	-3.317	depleted_unconfirmed		
+CCATCCC	-4.488	-4.059	depleted_confirmed		
+CCATCGG	-5.158	-2.25	depleted_unconfirmed		
+CCATCTA	-5.298	-2.911	depleted_unconfirmed		
+CCCAAAA	-6.653	-2.8	depleted_unconfirmed		
+CCCAAGG	-5.856	-2.073	depleted_unconfirmed		
+CCCACCA	-6.556	-4.704	depleted_confirmed		
+CCCACCC	-5.771	-4.29	depleted_confirmed		
+CCCACCG	-5.601	-2.007	depleted_unconfirmed		
+CCCACGG	-5.585	-3.158	depleted_unconfirmed		
+CCCACTA	-5.493	-2.302	depleted_unconfirmed		
+CCCACTC	-6.434	-4.321	depleted_confirmed		
+CCCAGGG	-5.88	-1.912	depleted_unconfirmed		
+CCCATCA	-5.349	-1.55	depleted_unconfirmed		
+CCCATCC	-5.312	-2.742	depleted_unconfirmed		
+CCCATCG	-4.956	-1.924	depleted_unconfirmed		
+CCCCAAA	-7.119	-5.776	depleted_confirmed		
+CCCCAAG	-5.185	-1.951	depleted_unconfirmed		
+CCCCAGA	-5.204	-3.453	depleted_unconfirmed		
+CCCCAGG	-4.981	-2.627	depleted_unconfirmed		
+CCCCATC	-6.792	-2.863	depleted_unconfirmed		
+CCCCCAA	-7.847	-4.203	depleted_confirmed		
+CCCCCAC	-5.159	-1.608	depleted_unconfirmed		
+CCCCCAG	-7.187	-4.458	depleted_confirmed		
+CCCCCCA	-10.946	-4.61	depleted_confirmed		
+CCCCCCC	-8.459	-4.757	depleted_confirmed		
+CCCCCCG	-9.075	-5.13	depleted_confirmed		
+CCCCCGA	-7.651	-1.942	depleted_unconfirmed		
+CCCCCGC	-5.744	-2.74	depleted_unconfirmed		
+CCCCCTA	-5.464	-4.201	depleted_confirmed		
+CCCCCTC	-7.167	-5.863	depleted_confirmed		
+CCCCGAA	-5.641	0.018	depleted_unconfirmed		
+CCCCTAA	-5.309	-2.007	depleted_unconfirmed		
+CCCCTAG	-4.616	-0.742	depleted_unconfirmed		
+CCCCTCA	-6.033	-3.925	depleted_confirmed		
+CCCCTCC	-4.708	-3.32	depleted_unconfirmed		
+CCCCTCG	-5.619	-3.249	depleted_unconfirmed		
+CCCGCTA	-7.837	-3.479	depleted_unconfirmed		
+CCCGCTC	-4.575	-2.058	depleted_unconfirmed		
+CCCGTTA	-6.208	-2.954	depleted_unconfirmed		
+CCCTCTC	-5.173	-2.283	depleted_unconfirmed		
+CCGAGAA	-5.151	-0.139	depleted_unconfirmed		
+CCGCTAA	-4.516	-1.645	depleted_unconfirmed		
+CCGCTAG	-5.451	-3.644	depleted_confirmed		
+CCGTTAA	-5.186	-1.124	depleted_unconfirmed		
+CCGTTAG	-5.753	-3.972	depleted_confirmed		
+CCTCAAG	-4.719	-2.032	depleted_unconfirmed		
+CCTCTCC	-4.717	-0.764	depleted_unconfirmed		
+CCTGGGA	-4.388	-2.234	depleted_unconfirmed		
+CCTTCAA	-5.156	-2.808	depleted_unconfirmed		
+CCTTCTC	-4.819	-0.114	depleted_unconfirmed		
+CGAACCC	-5.443	-2.09	depleted_unconfirmed		
+CGAAGGC	-5.01	-1.687	depleted_unconfirmed		
+CGACCCC	-11.413	-5.787	depleted_confirmed		
+CGATGGA	-4.555	-0.248	depleted_unconfirmed		
+CGCCCCC	-7.002	-5.051	depleted_confirmed		
+CGGACCC	-5.792	-3.234	depleted_unconfirmed		
+CGGGAGA	-4.585	-3.437	depleted_unconfirmed		
+CGGGGTC	-7.056	-4.142	depleted_confirmed		
+CGGGTCC	-4.534	-1.269	depleted_unconfirmed		
+CGGTCCA	-4.462	-0.704	depleted_unconfirmed		
+CTACCCC	-5.006	-0.528	depleted_unconfirmed		
+CTATCCA	-5.256	-2.994	depleted_unconfirmed		
+CTCCCCC	-4.646	-2.729	depleted_unconfirmed		
+CTCCCTC	-5.57	-3.148	depleted_unconfirmed		
+CTCTCCC	-5.217	-1.732	depleted_unconfirmed		
+CTGGTCC	-4.51	-2.921	depleted_unconfirmed		
+CTGTCAA	-4.517	-1.579	depleted_unconfirmed		
+CTGTGGA	-4.439	-3.757	depleted_confirmed		
+CTTCTCC	-5.568	-1.759	depleted_unconfirmed		
+GAACCCC	-5.684	-3.247	depleted_unconfirmed		
+GAAGGCA	-5.657	-1.787	depleted_unconfirmed		
+GAAGGTA	-4.417	-0.843	depleted_unconfirmed		
+GAATCCC	-5.065	-0.063	depleted_unconfirmed		
+GACCACC	-10.269	-5.258	depleted_confirmed		
+GACCATC	-6.4	-4.702	depleted_confirmed		
+GACCCAC	-4.762	-3.438	depleted_unconfirmed		
+GACCCCA	-9.286	-5.128	depleted_confirmed		
+GACCCCC	-11.575	-7.075	depleted_confirmed		
+GACCCTA	-6.142	-2.843	depleted_unconfirmed		
+GACCCTC	-6.361	-5.322	depleted_confirmed		
+GAGACCC	-7.213	-3.917	depleted_confirmed		
+GAGATCC	-4.48	-2.032	depleted_unconfirmed		
+GAGATGC	-5.669	-2.248	depleted_unconfirmed		
+GAGCATC	-6.214	-4.275	depleted_confirmed		
+GAGCCCC	-5.679	-4.274	depleted_confirmed		
+GAGGACC	-5.046	-3.425	depleted_unconfirmed		
+GAGGGGC	-5.627	-4.039	depleted_confirmed		
+GATACCC	-5.477	-3.089	depleted_unconfirmed		
+GATAGCC	-5.338	-0.608	depleted_unconfirmed		
+GATCCCC	-5.733	-1.425	depleted_unconfirmed		
+GATGAGA	-4.453	-1.508	depleted_unconfirmed		
+GATGCCC	-5.097	-2.84	depleted_unconfirmed		
+GATGCGC	-5.063	-3.359	depleted_unconfirmed		
+GATGCTA	-6.774	-3.207	depleted_unconfirmed		
+GATGGAA	-5.48	-1.403	depleted_unconfirmed		
+GATGGGC	-5.127	-1.77	depleted_unconfirmed		
+GCATCAA	-4.532	-2.788	depleted_unconfirmed		
+GCATCCC	-7.97	-3.922	depleted_confirmed		
+GCATCTA	-5.953	-1.041	depleted_unconfirmed		
+GCCCACC	-8.178	-5.463	depleted_confirmed		
+GCCCCCA	-6.698	-3.651	depleted_confirmed		
+GCCCCCC	-11.121	-6.847	depleted_confirmed		
+GCCTTCA	-5.157	-1.859	depleted_unconfirmed		
+GCGACCC	-7.274	-2.76	depleted_unconfirmed		
+GCGCCCC	-5.021	-3.787	depleted_confirmed		
+GCGGGAA	-5.205	-0.907	depleted_unconfirmed		
+GGACCAA	-5.535	-3.381	depleted_unconfirmed		
+GGACCCC	-11.271	-5.682	depleted_confirmed		
+GGATACC	-4.488	-2.408	depleted_unconfirmed		
+GGATCCC	-5.547	-3.338	depleted_unconfirmed		
+GGATGCC	-5.05	-2.459	depleted_unconfirmed		
+GGCCCAA	-5.101	-3.324	depleted_unconfirmed		
+GGCCCCC	-5.885	-3.14	depleted_unconfirmed		
+GGGACCC	-8.041	-3.377	depleted_unconfirmed		
+GGGAGAA	-4.759	-4.469	depleted_confirmed		
+GGGCCCA	-4.762	-2.624	depleted_unconfirmed		
+GGGCCGA	-4.474	-2.634	depleted_unconfirmed		
+GGGCTAC	-4.672	-2.808	depleted_unconfirmed		
+GGGGACC	-4.578	-3.684	depleted_confirmed		
+GGGGAGA	-5.61	-4.06	depleted_confirmed		
+GGGGATA	-5.6	-2.474	depleted_unconfirmed		
+GGGGCCA	-6.799	-4.011	depleted_confirmed		
+GGGGCTA	-6.159	-3.445	depleted_unconfirmed		
+GGGGGAC	-4.691	-3.537	depleted_unconfirmed		
+GGGGGCA	-6.404	-2.432	depleted_unconfirmed		
+GGGGGGA	-8.589	-4.512	depleted_confirmed		
+GGGGGTA	-7.669	-3.959	depleted_confirmed		
+GGGGTAA	-4.705	-3.549	depleted_unconfirmed		
+GGGGTAC	-8.608	-4.525	depleted_confirmed		
+GGGGTCA	-6.84	-4.094	depleted_confirmed		
+GGGTACC	-7.147	-3.966	depleted_confirmed		
+GGGTCCA	-7.038	-3.279	depleted_unconfirmed		
+GGGTCGA	-6.214	-3.24	depleted_unconfirmed		
+GGGTCTA	-6.514	-4.013	depleted_confirmed		
+GGTACCA	-7.417	-4.271	depleted_confirmed		
+GGTAGAC	-4.634	0.167	depleted_unconfirmed		
+GGTCCAA	-5.346	-2.255	depleted_unconfirmed		
+GGTCCAC	-5.523	-3.984	depleted_confirmed		
+GGTCCCA	-5.056	-2.66	depleted_unconfirmed		
+GGTCTAC	-5.921	-1.5	depleted_unconfirmed		
+GGTCTTA	-4.866	-2.065	depleted_unconfirmed		
+GGTGGGA	-4.906	-2.363	depleted_unconfirmed		
+GGTTCGA	-4.472	-1.799	depleted_unconfirmed		
+GTACCCA	-4.442	-2.364	depleted_unconfirmed		
+TACCCCA	-5.423	-3.588	depleted_confirmed		
+TAGACCA	-5.376	-2.352	depleted_unconfirmed		
+TCCAAAA	-5.612	-1.27	depleted_unconfirmed		
+TCCATCA	-5.6	-1.9	depleted_unconfirmed		
+TCCCCAA	-5.457	-2.007	depleted_unconfirmed		
+TCTTCCA	-4.671	-2.2	depleted_unconfirmed		
+TGGACCA	-5.7	-4.225	depleted_confirmed		
+TGGCCCA	-5.458	-2.572	depleted_unconfirmed		
