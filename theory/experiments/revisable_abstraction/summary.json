@@ -1,0 +1,130 @@
+{
+  "stable": {
+    "risk": {
+      "exact": 0.7764717803281054,
+      "exact_ridge": 0.4675457948475278,
+      "fixed_family": 0.001138507678155854,
+      "row_unpooled": 0.03071200177110811,
+      "hierarchical_shrinkage": 0.002366884816592819,
+      "individual_revision": 0.001138507678155854,
+      "group_revision": 0.001138507678155854
+    },
+    "revisionRisk": {
+      "exact": 0.780486723308578,
+      "exact_ridge": 0.47591876006829625,
+      "fixed_family": 0.001138507678155853,
+      "row_unpooled": 0.033325514322644634,
+      "hierarchical_shrinkage": 0.0024823619259257998,
+      "individual_revision": 0.001138507678155853,
+      "group_revision": 0.001138507678155853
+    },
+    "exactRecall": 0.0014322916666666663,
+    "familyDetected": 40,
+    "oldDetected": 40,
+    "negativeCorrect": 0,
+    "negativeFalse": 0,
+    "zeroCorrect": 0,
+    "zeroFalse": 0,
+    "expandCorrect": 0,
+    "expandFalse": 0,
+    "rejectCount": 0,
+    "meanParameters": 1,
+    "winsVsHier": 18
+  },
+  "revision": {
+    "risk": {
+      "exact": 0.7764717803281054,
+      "exact_ridge": 0.46533978449258795,
+      "fixed_family": 0.5861385076781558,
+      "row_unpooled": 0.030712001771108104,
+      "hierarchical_shrinkage": 0.04072447021379719,
+      "individual_revision": 0.10860955361344866,
+      "group_revision": 0.018094615810411056
+    },
+    "revisionRisk": {
+      "exact": 0.7804867233085779,
+      "exact_ridge": 0.4670947186485373,
+      "fixed_family": 1.9468714295764467,
+      "row_unpooled": 0.03332551432264462,
+      "hierarchical_shrinkage": 0.07942142769417086,
+      "individual_revision": 0.036755613317618605,
+      "group_revision": 0.050044453527632905
+    },
+    "exactRecall": 0.0016927083333333332,
+    "familyDetected": 40,
+    "oldDetected": 40,
+    "negativeCorrect": 2,
+    "negativeFalse": 0.175,
+    "zeroCorrect": 0.7,
+    "zeroFalse": 0,
+    "expandCorrect": 2,
+    "expandFalse": 0.05,
+    "rejectCount": 0,
+    "meanParameters": 2.625,
+    "winsVsHier": 32
+  },
+  "reject": {
+    "risk": {
+      "exact": 0.7764717803281054,
+      "exact_ridge": 0.0006751466014785644,
+      "fixed_family": 0.001138507678155854,
+      "row_unpooled": 0.030712001771108104,
+      "hierarchical_shrinkage": 0.002366884816592819,
+      "individual_revision": 0.018599152211058526,
+      "group_revision": 0
+    },
+    "revisionRisk": {
+      "exact": 0.7804867233085779,
+      "exact_ridge": 0.0006554621496977735,
+      "fixed_family": 0.0011385076781558548,
+      "row_unpooled": 0.03332551432264462,
+      "hierarchical_shrinkage": 0.002482361925925803,
+      "individual_revision": 0.020182550802369928,
+      "group_revision": 0
+    },
+    "exactRecall": null,
+    "familyDetected": 3,
+    "oldDetected": 40,
+    "negativeCorrect": 0,
+    "negativeFalse": 0,
+    "zeroCorrect": 0,
+    "zeroFalse": 0,
+    "expandCorrect": 0,
+    "expandFalse": 0,
+    "rejectCount": 40,
+    "meanParameters": 0,
+    "winsVsHier": 40
+  },
+  "heterogeneous": {
+    "risk": {
+      "exact": 0.7834362516233743,
+      "exact_ridge": 0.6166290532403168,
+      "fixed_family": 1.4388086915367675,
+      "row_unpooled": 1.4127927070445285,
+      "hierarchical_shrinkage": 0.6201440575673642,
+      "individual_revision": 1.4227513056455756,
+      "group_revision": 1.4397930353370039
+    },
+    "revisionRisk": {
+      "exact": 0.8084489955209928,
+      "exact_ridge": 0.6161269431337447,
+      "fixed_family": 1.4386871599115476,
+      "row_unpooled": 1.409959373048365,
+      "hierarchical_shrinkage": 0.6190769454537671,
+      "individual_revision": 1.4168456302287946,
+      "group_revision": 1.43985291728369
+    },
+    "exactRecall": 0.001649305555555556,
+    "familyDetected": 6,
+    "oldDetected": 40,
+    "negativeCorrect": 0,
+    "negativeFalse": 0,
+    "zeroCorrect": 0,
+    "zeroFalse": 0,
+    "expandCorrect": 0.025,
+    "expandFalse": 0.15,
+    "rejectCount": 40,
+    "meanParameters": 0.15,
+    "winsVsHier": 0
+  }
+}
