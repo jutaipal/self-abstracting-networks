@@ -54,3 +54,6 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R011 — exact Sahu biological sequence maps (completed)
 [Interpretation](experiments/sahu_sequence_map/SAHU_RESULTS.md), [complete outputs](experiments/sahu_sequence_map/sahu_r011). 15k/5k/2k matched promoter/shuffled pairs; all 19 PWMs confirmed, redundant variants present. Held-out signal-neighbor AP .619854 raw 5mer UMAP vs .679355 motif UMAP; full motif .694228; balanced UMAP .670103. Promoter-only small cluster 100/2000 enriched in p53-like CATG-N6-CATG and related motifs; raw kmer small ETS group 101/2000. Demonstrated biological sequence discrimination, not activity prediction, causal grammar or validated subtypes. All raw outputs preserved. Next conditional composite spacing test.
+
+## R012 — conditional Sahu spacing (protocol)
+[Precommitted protocol](experiments/sahu_sequence_map/SAHU_GRAMMAR_PROTOCOL.md), [source](experiments/sahu_sequence_map/sahu_grammar.py). Paired conditional motif enrichment, nuisance controls including composition, held-out pair prediction, exploratory due to reused R011 confirmation. Not activity synergy. No results yet.

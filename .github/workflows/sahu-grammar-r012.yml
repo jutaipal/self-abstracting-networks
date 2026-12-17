@@ -1,0 +1,45 @@
+name: R012 conditional Sahu spacing
+on:
+  push:
+    branches: [self-abstraction-rewrite]
+    paths: ['workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_grammar.py','.github/workflows/sahu-grammar-r012.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: self-abstraction-rewrite
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3 umap-learn==0.5.7
+      - run: |
+          cd 'workstreams/self_abstracting/experiments/sahu_sequence_map'
+          mkdir -p sahu_r012
+          pip freeze > sahu_r012/environment.txt
+          python sahu_grammar.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r012-sahu-grammar
+          path: workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r012/
+      - name: Preserve outputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d 'workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r012' ]; then
+            git add -f 'workstreams/self_abstracting/experiments/sahu_sequence_map/sahu_r012'
+            git diff --cached --quiet || git commit -m 'R012: preserve conditional Sahu spacing outputs'
+            for attempt in 1 2 3; do
+              git pull --rebase origin self-abstraction-rewrite && git push origin HEAD:self-abstraction-rewrite && exit 0
+              sleep 2
+            done
+            exit 1
+          fi
