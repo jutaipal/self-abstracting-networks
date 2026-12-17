@@ -1,0 +1,37 @@
+name: MR005 joint alpha and free filters
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/mechanism_resolved/mr005.py'
+      - '.github/workflows/mechanism-resolved-joint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [41001,41002,41003]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy==2.4.6 scipy scikit-learn
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/jutaipal/motifscan.git@23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+      - run: |
+          python benchmarks/mechanism_resolved/mr005.py --seed ${{ matrix.seed }} --epochs 100 --out mr005.json
+          python -m pip freeze > environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mr005-${{ matrix.seed }}
+          path: |
+            mr005.json
+            environment.txt
