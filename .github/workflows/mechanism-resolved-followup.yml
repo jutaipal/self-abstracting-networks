@@ -1,0 +1,39 @@
+name: MR002 balanced recursive discovery
+on:
+  push:
+    branches: [mechanism-resolved-benchmarks]
+    paths:
+      - 'benchmarks/mechanism_resolved/mr002.py'
+      - '.github/workflows/mechanism-resolved-followup.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install numpy==2.4.6 scipy scikit-learn
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/jutaipal/motifscan.git@23e4fc8192a292f8a25c2bdb7f64f1abb25a84cb
+      - run: |
+          python benchmarks/mechanism_resolved/mr002.py --out mr002.json
+          python -m pip freeze > mr002-environment.txt
+          python - <<'PY'
+          import json,numpy as np
+          d=json.load(open('mr002.json'))
+          for name in [x['method'] for x in d[0]['results']]:
+              rs=[next(x for x in t['results'] if x['method']==name) for t in d]
+              print('AGG',name,round(float(np.mean([r['iid_excess'] for r in rs])),6), [round(float(np.mean([v['clean_recovery'] for r in rs for v in r['rows'][i:i+12] if v['clean_recovery'] is not None])),6) for i in range(0,48,12)],round(float(np.mean([sum(v['identity_selected'] for v in r['rows'] if v['beta']) for r in rs])),3))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mr002
+          path: |
+            mr002.json
+            mr002-environment.txt
