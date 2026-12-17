@@ -39,3 +39,9 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R009a — synthetic motif-map smoke test (completed)
 [Interpretation](experiments/sahu_sequence_map/SMOKE_RESULTS.md), [complete outputs](experiments/sahu_sequence_map/smoke). Actual motifscan, 9000/class, five proposals three confirmed. 5mer UMAP macro planted AP .2091 vs balanced motif UMAP .4140; rare .0195 vs .6545. Two candidate PWMs had zero hits due to strict > tied score threshold, so revise inclusive cutoff in separate stage. No Sahu results yet. Gapped matrix may be redundant; not proof of distinct motif identity.
+
+## R009b — inclusive PWM confirmation completed
+[Outputs](experiments/sahu_sequence_map/smoke_inclusive). Five matrices confirmed; balanced motif UMAP macro .6145, rare .5103; full .6629/.6650. Same seed cutoff sensitivity, not replication. Adding the missing features improves macro AP but lowers rare 2D AP.
+
+## R010 — recursively discover motif spacing grammar (protocol)
+[Protocol and source](experiments/sahu_sequence_map/GRAMMAR_PROTOCOL.md). Fixed previously learned PWMs, new activity data, exact consensus and exact-gap controls, independent conditional testing and pooled gap windows, matched no-grammar control. Save all inputs and outputs separately. No results yet.
