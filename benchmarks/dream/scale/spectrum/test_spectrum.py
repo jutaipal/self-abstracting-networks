@@ -35,3 +35,14 @@ for tilt in [False,True]:
     np.testing.assert_allclose(X.T@(w[:,None]*X),np.eye(op.d),atol=1e-12)
     np.testing.assert_allclose(op.backward(z),X.T@z,atol=1e-11)
 print('PASS product reference')
+for _ in range(100):
+    energy,variance=rng.exponential(size=(2,10))
+    weight=energy+variance
+    a=energy/weight
+    shared=energy.sum()/weight.sum()
+    def risk(z):return ((1-z)**2*energy+z*z*variance).sum()
+    gap=risk(shared)-risk(a)
+    np.testing.assert_allclose(gap,weight@((a-shared)**2),atol=1e-12)
+    pair=np.outer(weight,weight)*(a[:,None]-a[None,:])**2
+    np.testing.assert_allclose(gap,pair.sum()/(2*weight.sum()),atol=1e-12)
+print('PASS refinement identity')

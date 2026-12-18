@@ -84,7 +84,7 @@ def main():
             row[k+'_mse']=np.mean((y[s]-p[s])**2)
         res=score(y[design],p[design],idx)
         row.update({k:res[k] for k in ['pearson_score','spearman_score']})
-        row.update({k+'_r2':v['pearson_r2'] for k,v in res['subsets'].items()})
+        row.update({'subset_'+k+'_r2':v['pearson_r2'] for k,v in res['subsets'].items()})
         out.append(row)
     with open('results.tsv','w') as file:
         writer=csv.DictWriter(file,fieldnames=out[0],delimiter='\t',lineterminator='\n')
