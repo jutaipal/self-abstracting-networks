@@ -1,0 +1,148 @@
+{
+  "metadata": {
+    "archive_id": "2026-12-17-reachability-transfer-homology",
+    "descriptive_title": "Reachability, transfer, nonlinear composition, mechanism benchmarks and homology leakage",
+    "original_chat_title": null,
+    "original_chat_id": null,
+    "original_chat_url": null,
+    "archive_created_date": "2026-12-18",
+    "conversation_date_range": "Recovered segment includes 17–18 December 2026; first conversation date unknown.",
+    "timezone": "UTC (Europe/London GMT)",
+    "model_at_archiving": "GPT-6.2",
+    "reasoning_effort_at_archiving": null,
+    "historical_model_per_turn": null,
+    "historical_reasoning_effort_per_turn": null,
+    "completeness": "Partial archive of currently accessible user messages, not a full raw export. Earlier messages and intervening turns may be missing. Original order of visible messages is retained; archive numbers are not original message IDs.",
+    "timestamp_provenance": "Exact timestamps only where separately retrieved and unambiguously matched to prompt text. Other timestamps null; no fabricated timestamps. Archive request date 2026-12-18.",
+    "scope": "User messages only, including the Claude critique quoted by the user. No assistant/tool content or attachment bytes.",
+    "related_repository_commits": [
+      "2eac5158591a0f0914d57fcf76e42dc7b97a6dfc",
+      "54e78e50c0f28d9f80e34c95fe3da48727b7891c",
+      "17a3a738d5524a31e1b549303d38c45456738660"
+    ]
+  },
+  "prompts": [
+    {
+      "n": 1,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, what is the next direction, we need to do math again? prove it!"
+    },
+    {
+      "n": 2,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "formalise and continue please"
+    },
+    {
+      "n": 3,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, go on"
+    },
+    {
+      "n": 4,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, formalise and go on"
+    },
+    {
+      "n": 5,
+      "time": "2026-12-17T20:53:08Z",
+      "status": "visible_verbatim",
+      "prompt": "OK, commit, and then go on. In particular, claude criticises my \"humans do it therefore it must add value\" statement regarding self-abstraction.&#x20;\n\nClaude:&#x20;\n\n\"Humans do it\" doesn't show that it improves accuracy on a fixed dataset. Abstraction can't add information that isn't in the data, as your own README says. Its value is more likely in efficiency, and that's testable.\n\n- **Split the claim into separate, falsifiable predictions.** Self-abstraction should beat strong baselines on at least one of: IID error, out-of-distribution or compositional error, samples needed on a new task, or compute at a fixed error. If it gains nothing on all four, at matched budgets and with predictions written down in advance, the hypothesis is falsified.\n- **Test whether abstraction itself matters with an ablation.** Run the identical pipeline with the abstraction and revision step turned off (that is, recursive features-first). Any gap between the two is the value of abstraction; comparing against a weak CNN doesn't measure it.\n- **The efficiency idea is plausible and directly testable.** Plot accuracy against real inference FLOPs, memory or latency, compared with pruning, distillation and low-rank compression. At the moment your convolutions run densely, so fewer parameters doesn't mean fewer computations yet. Execute the factored or sparse form and measure it.\n- **Where humans really win is transfer.** Train on some contexts and test on new combinations, such as unseen TF-availability vectors or held-out motif pairs. Count how many samples each method needs to reach a target error. Reusable abstractions should need far fewer, and a fixed-capacity CNN shouldn't manage it.\n- **The \"neurons are slow\" point:** the brain's constraints are energy, wiring and latency, so reusing shared primitives saves spikes and connections. That supports the efficiency and transfer versions of your claim, not better IID accuracy given unlimited compute. Report results on that cost-versus-performance trade-off, not accuracy alone.\n\nthe counterarguments are constructive, can you formalise, does it reduce the # of computations, and help to generalise from few examples (where humans do well)"
+    },
+    {
+      "n": 6,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, go on, formalise where needed"
+    },
+    {
+      "n": 7,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, go on, formalise where needed"
+    },
+    {
+      "n": 8,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, try to find the path forward"
+    },
+    {
+      "n": 9,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, lets go back to the benchmarks and then to real seq to expression"
+    },
+    {
+      "n": 10,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, go on, path seems clear. Sequences generally have matrix type low dimensional features (PWMs) with not that highly specifici positioning (so CNNs do well)"
+    },
+    {
+      "n": 11,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "the point is CNN failure to recover mechanisms, and overfitting, and computational expense"
+    },
+    {
+      "n": 12,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "other chatgpt instance stated this\nis this the theoretical basis?",
+      "note": "Image attached before the text; image bytes and filename unavailable. Its content is not reconstructed."
+    },
+    {
+      "n": 13,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "OK, but is that true, I thought we were mostly concerned about path, not absolute detectability that has information theoretical bound"
+    },
+    {
+      "n": 14,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "yes, and overfitting to noise, and computational cost, and number of examples needed"
+    },
+    {
+      "n": 15,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "can we add these objectives to the repo, I want clearly written readme as we may not be able to solve everything with current models. But include current results also. Review also and see that the structure is good, and clearly separates identifiability from reachability, and the four objectives that are under the reachability. \n\nalso, can we make a trap that prevents holistic learner from reaching the solution? adversarial examples are often helpful for communication"
+    },
+    {
+      "n": 16,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "but can you build bigger trap that stops the descent regardless from where it starts? or is that theoretically not possible. or make the thing go around in orbits?"
+    },
+    {
+      "n": 17,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "but something realistic, with high dimensional noise and low dimensional rare features?"
+    },
+    {
+      "n": 18,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "can it just be data leakage that causes the problem? like what Carl de Boer suggests? [https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2](https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2)"
+    },
+    {
+      "n": 19,
+      "time": "2026-12-18T08:38:30Z",
+      "status": "visible_verbatim",
+      "prompt": "OK, try this, and add also data leakage to see how badly it damages the recovery of weak features. Please incorporate the hasfrag and injected leakage in some benchmarks. Review current state of the repo first"
+    },
+    {
+      "n": 20,
+      "time": null,
+      "date": "2026-12-18",
+      "status": "visible_verbatim",
+      "prompt": "OK, can you also load the prompts to the repo from this chat, identifying chat, the dates and model and level used? Can you also load the prompts from the other chatgpt chats to the repo, if they are not already there. Some have run out of scope and I cannot work with them any longer"
+    }
+  ]
+}
