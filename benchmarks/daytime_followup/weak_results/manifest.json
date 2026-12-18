@@ -1,0 +1,34 @@
+{
+  "first": 68702,
+  "seeds": 12,
+  "n_train": [
+    60,
+    160,
+    400
+  ],
+  "amplitudes": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "methods": [
+    "base",
+    "joint_unguarded",
+    "joint_1se",
+    "joint_2se",
+    "joint_replicated",
+    "marginal_1se",
+    "train_fit_1se",
+    "raw_1se"
+  ],
+  "noise": 1.5,
+  "nval": 120,
+  "repl_val": [
+    60,
+    60
+  ],
+  "test_n": 1800
+}

@@ -1,0 +1,47 @@
+{
+  "first": 68602,
+  "seeds": 12,
+  "noise": 2.5,
+  "train": 56,
+  "val": 48,
+  "stage1_noise": 1.5,
+  "phases": [
+    [
+      "repeat",
+      12
+    ],
+    [
+      "joint_only",
+      8
+    ],
+    [
+      "repeat",
+      12
+    ],
+    [
+      "replacement",
+      8
+    ],
+    [
+      "repeat",
+      12
+    ]
+  ],
+  "source_n": 2400,
+  "modes": [
+    "stable",
+    "switch",
+    "transient"
+  ],
+  "methods": [
+    "fresh",
+    "one_se",
+    "two_se",
+    "consecutive",
+    "pool",
+    "context_pool",
+    "frozen"
+  ],
+  "history_max": 48,
+  "half_life": 10
+}

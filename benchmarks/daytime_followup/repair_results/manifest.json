@@ -1,0 +1,19 @@
+{
+  "first": 68802,
+  "seeds": 8,
+  "n_train": [
+    160,
+    400
+  ],
+  "nval": 150,
+  "noise": 1.5,
+  "transfer_train": 80,
+  "methods": [
+    "corrupted",
+    "raw_residual",
+    "local_swap",
+    "joint_swap",
+    "original_learned"
+  ],
+  "skipped": []
+}
