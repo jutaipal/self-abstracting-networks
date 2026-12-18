@@ -1,11 +1,11 @@
-"""MR-TRAP: a staircase benchmark that is a trap for holistic (end-to-end) learning.
+"""MR-TRAP: a staircase benchmark that is a conditional screening challenge.
 
 Motivation. MR001's difficulty is signal strength: rare motifs carry little variance, so the
 gap closes with more data (see mini_ag/learning_curve). A trap for holistic learning must instead
 be hard for structural reasons, so that more data does not rescue it, while staying solvable in
 principle. This generator supplies that.
 
-Structure (all gates are exactly balanced, so every gated term has zero marginal correlation):
+Structure (independent insertion indicators in v2. Each gated child has zero marginal covariance with the target in population. Incidental word matches need not obey this):
 
   level 0   R          main effect beta_R                      marginally visible
   level 1   A_1..A_4   gamma_j * A_j * (2R - 1)                zero marginal; full strength inside R=1
@@ -27,9 +27,8 @@ not an impossible target.
 import sys, csv, json
 from pathlib import Path
 here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parent / 'mini_ag'))
 import numpy as np
-import run as R
+import observed as R
 from sklearn.linear_model import Ridge
 
 NA = NB = NC = NZ = 4
@@ -46,13 +45,15 @@ def design(seed):
     return r, ids, motifs, eff, prob
 
 def generate(r, n, motifs, prob):
-    """run.generate's placement (8 slots of 10bp, random strand) with per-motif probabilities."""
-    x = r.integers(0, 4, (n, R.L), dtype=np.int16); present = np.zeros((n, len(motifs)), np.int8)
+    """One available 8 bp slot per potential hit. Random placement and strand."""
+    slots = len(motifs)
+    assert R.K == 7
+    x = r.integers(0, 4, (n, 8 * slots), dtype=np.int16); present = np.zeros((n, len(motifs)), np.int8)
     for i in range(n):
         hits = np.flatnonzero(r.random(len(motifs)) < prob)
-        for j, s in zip(r.permutation(hits), r.permutation(8)):
+        for j, s in zip(r.permutation(hits), r.permutation(slots)):
             m = motifs[j]; m = m if r.random() < .5 else 3 - m[::-1]
-            p = s * 10 + int(r.integers(0, 4)); x[i, p:p + R.K] = m; present[i, j] = 1
+            p = s * 8 + int(r.integers(0, 2)); x[i, p:p + R.K] = m; present[i, j] = 1
     return x, present
 
 def target(present, eff):
@@ -87,14 +88,14 @@ def main(seed, n=24000):
         for j, nm in enumerate(names):
             rows.append(dict(seed=seed, n=n, view=vname, motif=nm, effect=round(float(eff[j]), 2),
                              n_seqs=int(mask.sum()), score=round(float(s[j]), 2), rank_of_8192=int(rank[j])))
-    with open(here / f'screening_{seed}.tsv', 'w') as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t'); w.writeheader(); w.writerows(rows)
+    with open(here / f'v2_screening_{seed}.tsv', 'w') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(rows)
     for vname, _, mask in views:
         sel = [d for d in rows if d['view'] == vname]
         top = lambda g: ' '.join(f"{d['motif']}:{d['rank_of_8192']}" for d in sel if d['motif'][0] in g)
         print(f"{vname:22s} n={int(mask.sum()):6d}  ranks  {top('R')}  |  {top('A')}  |  {top('B')}  |  {top('C')}  |  {top('Z')}", flush=True)
     json.dump(dict(seed=seed, n=n, signal_var=float(truth.var()), noise_var=SIGMA ** 2,
-                   effects={nm: round(float(e), 2) for nm, e in zip(names, eff)}), open(here / f'design_{seed}.json', 'w'), indent=1)
+                   effects={nm: round(float(e), 2) for nm, e in zip(names, eff)}), open(here / f'v2_design_{seed}.json', 'w'), indent=1)
     print('signal var %.2f  noise var %.2f' % (truth.var(), SIGMA ** 2))
 
 if __name__ == '__main__':

@@ -86,7 +86,7 @@ def main(seed, n):
         rows.append(dict(seed=seed, n_train=n, method=name, n_terms=len(terms),
                          test_excess=float(np.mean((m.predict(f[te]) - truth[te]) ** 2)), **recovered(terms, ids, names)))
         print(rows[-1], flush=True)
-    torch.manual_seed(seed); m = R.MiniAG()
+    torch.manual_seed(seed); m = R.MiniAG(length=x.shape[1])
     xt, xv, xe = R.tensor(x[tr]), R.tensor(x[va]), R.tensor(x[te])
     rng = np.random.default_rng(seed); yt = torch.tensor(y[tr], dtype=torch.float32)
     opt = torch.optim.AdamW(m.parameters(), lr=.002, weight_decay=.001); best = (1e30, None, 0); since = 0
@@ -104,7 +104,7 @@ def main(seed, n):
                      test_excess=float(np.mean((R.predict(bm, xe) - truth[te]) ** 2)),
                      **{g: None for g in 'RABCZ'}, best_epoch=best[2], epochs_run=e + 1))
     print(rows[-1], flush=True)
-    out = here / f'models_{seed}_{n}.tsv'
+    out = here / f'v2_models_{seed}_{n}.tsv'
     with open(out, 'w') as fh:
         w = csv.DictWriter(fh, fieldnames=list(dict.fromkeys(k for d in rows for k in d)), delimiter='\t'); w.writeheader(); w.writerows(rows)
 

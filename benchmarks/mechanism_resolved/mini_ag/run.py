@@ -39,10 +39,10 @@ class Block(nn.Module):
         super().__init__();self.net=nn.Sequential(nn.BatchNorm1d(c),nn.GELU(),nn.Conv1d(c,c,5,padding=2),nn.BatchNorm1d(c),nn.GELU(),nn.Conv1d(c,c,1))
     def forward(self,x):return x+self.net(x)
 class MiniAG(nn.Module):
-    def __init__(self,c=32):
-        super().__init__();self.stem=nn.Conv1d(4,c,15,padding=7);self.enc=Block(c);self.down=Block(c);self.attn=nn.TransformerEncoderLayer(c,4,2*c,dropout=.1,batch_first=True,norm_first=True,activation='gelu');self.pos=nn.Parameter(torch.zeros(1,20,c));self.dec=Block(c);self.head=nn.Sequential(nn.Linear(3*c,64),nn.GELU(),nn.Linear(64,1))
+    def __init__(self,c=32,length=L):
+        super().__init__();self.stem=nn.Conv1d(4,c,15,padding=7);self.enc=Block(c);self.down=Block(c);self.attn=nn.TransformerEncoderLayer(c,4,2*c,dropout=.1,batch_first=True,norm_first=True,activation='gelu');self.pos=nn.Parameter(torch.zeros(1,length//4,c));self.dec=Block(c);self.head=nn.Sequential(nn.Linear(3*c,64),nn.GELU(),nn.Linear(64,1))
     def forward(self,x):
-        z=self.enc(self.stem(x));q=self.down(F.max_pool1d(z,4));q=self.attn(q.transpose(1,2)+self.pos).transpose(1,2);d=self.dec(z+F.interpolate(q,size=80,mode='nearest'));return self.head(torch.cat([d.amax(-1),d.mean(-1),q.amax(-1)],1)).squeeze(1)
+        z=self.enc(self.stem(x));q=self.down(F.max_pool1d(z,4));q=self.attn(q.transpose(1,2)+self.pos).transpose(1,2);d=self.dec(z+F.interpolate(q,size=x.shape[-1],mode='nearest'));return self.head(torch.cat([d.amax(-1),d.mean(-1),q.amax(-1)],1)).squeeze(1)
 def predict(m,x):
     m.eval()
     with torch.no_grad():return torch.cat([(m(z)+m(z.flip((1,2))))/2 for z in x.split(256)]).numpy()

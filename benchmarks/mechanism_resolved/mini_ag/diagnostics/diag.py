@@ -67,7 +67,7 @@ def main(seed):
         sel = lc.bank(X[tr], tgt[tr], 64, True, int(.75 * N)); q = X[:, sel].toarray()
         rg = min([Ridge(alpha=l).fit(q[tr], tgt[tr]) for l in (1, 5, 20, 80)], key=lambda z: np.mean((z.predict(q[va]) - tgt[va]) ** 2))
         rr = ratios(ids, btgt, A, B, rg.predict(A[:, sel].toarray()), rg.predict(B[:, sel].toarray()))
-        rows.append(dict(seed=seed, arm=arm, sigma=sigma, width=width, dropped=drop, method='recursive64',
+        rows.append(dict(seed=seed, arm=arm, sigma=sigma, width=width, dropped=drop, active_total=int(np.count_nonzero(btgt)), method='recursive64',
                          params=65, best_epoch=None, train_excess=None,
                          test_excess=float(np.mean((rg.predict(q[te]) - truth[te]) ** 2)),
                          func_all=summarise(rr, 0, 48), func_13_48=summarise(rr, 12, 48), func_37_48=summarise(rr, 36, 48)))
@@ -86,13 +86,13 @@ def main(seed):
             else: since += 1
             if since >= PATIENCE: break
         m = best[1]; rr = ratios(ids, btgt, A, B, R.predict(m, at), R.predict(m, bt))
-        rows.append(dict(seed=seed, arm=arm, sigma=sigma, width=width, dropped=drop, method='mini_ag',
+        rows.append(dict(seed=seed, arm=arm, sigma=sigma, width=width, dropped=drop, active_total=int(np.count_nonzero(btgt)), method='mini_ag',
                          params=sum(p.numel() for p in m.parameters()), best_epoch=best[2],
                          train_excess=float(np.mean((R.predict(m, xt) - truth[tr]) ** 2)),
                          test_excess=float(np.mean((R.predict(m, xe) - truth[te]) ** 2)),
                          func_all=summarise(rr, 0, 48), func_13_48=summarise(rr, 12, 48), func_37_48=summarise(rr, 36, 48)))
         print(rows[-1], flush=True)
-        with open(here / f'diag_{seed}.tsv', 'w') as f:
+        with open(here / f'v2_diag_{seed}.tsv', 'w') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t'); w.writeheader(); w.writerows(rows)
 
 if __name__ == '__main__':

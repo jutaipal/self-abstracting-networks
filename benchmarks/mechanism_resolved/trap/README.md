@@ -1,3 +1,28 @@
+# MR-TRAP v2
+
+[New learned contrast tests, results and reproduction](CONTRASTS.md)
+
+The published v1 benchmark capped 17 possible insertions at eight. Exact
+enumeration (python check_legacy.py) gives 6.21% overflow and P(R | A) =
+0.486664. The original results below are descriptive for v1 only. Its
+exact-balance and asymptotic claims are withdrawn.
+
+Version 2 uses 17 slots of eight bases, 136 bases total. Latent insertion
+indicators are independent and the signs balance in population. For each
+child its sign is independent of its presence and has mean zero. Other
+terms do not induce covariance with that child, including the A1-dependent
+B terms because R is fair. This statement concerns independent latent
+indicators. Observed words can also occur incidentally, and sampling
+fluctuations remain. The changed length also changes the incidental match
+rate and CNN positional parameters. Do not combine the two versions.
+
+Run python trap.py 71001 24000 and python models.py 71001 24000 for v2.
+Outputs use a v2_ prefix. Selected identities in models.py are not
+intervention recoveries. The screen diagnostic uses supplied context
+masks, while the conditional model searches for them.
+
+## Historical v1 results and original interpretation (superseded)
+
 # MR-TRAP: a staircase benchmark, and what it actually traps
 
 MR001's difficulty is signal strength, so the gap closes with more data. A benchmark that tests
