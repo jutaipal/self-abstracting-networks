@@ -100,11 +100,51 @@ exactly what the CNN costs per sequence. The gain here is in data and training, 
 arithmetic of a forward pass. `cnn_pfm` at n=8000 reaches a mean of 0.79995, so it misses the 0.80
 set point by 5e-5 and is credited at 32000; `cnn_pfmtrain` carries that set point instead.
 
+## 4. `run4.py`: discovery restricted to the training subset
+
+Sections 2 and 3 discovered the motifs on the whole signal file, so validation and test sequences
+contributed to the dictionary every PFM arm used. `run4.py` reruns autoseed separately for each
+training size, on that subset's own reads, so nothing outside the training data is seen before the
+test set is scored. Architecture, split, optimiser, seeds and early stopping are unchanged;
+`count_threshold` becomes `'auto'`, since a threshold tuned for 50787 reads finds nothing in a
+1000-read subset.
+
+The dictionary itself now has to be learned, and its size scales with the data: **4 motifs at
+n=2000, 17 at 8000, 39 at 32000** (at most 42 are kept, so only the full-file run was capped).
+
+Mean test AUROC over two seeds, against the same arms discovered on the whole file:
+
+| n train | motifs | arm | train-only | whole-file | inflation | gain over `cnn_free` |
+|---|---|---|---|---|---|---|
+| 2000 | 4 | `cnn_pfm` | 0.728 | 0.770 | +0.042 | +0.019 |
+| 2000 | 4 | `cnn_pfmtrain` | 0.730 | 0.765 | +0.035 | +0.020 |
+| 8000 | 17 | `cnn_pfm` | 0.794 | 0.800 | +0.006 | +0.033 |
+| 8000 | 17 | `cnn_pfmtrain` | 0.797 | 0.802 | +0.005 | +0.036 |
+| 32000 | 39 | `cnn_pfm` | 0.830 | 0.831 | +0.000 | +0.022 |
+| 32000 | 39 | `cnn_pfmtrain` | 0.838 | 0.840 | +0.002 | +0.030 |
+
+- **The motif advantage survives, and the controls hold.** With discovery confined to the training
+  data the gain over the free network is +0.019 to +0.020 at n=2000, +0.033 to +0.036 at n=8000 and
+  +0.022 to +0.030 at n=32000, while `cnn_randfrozen` stays at or below the free baseline
+  everywhere (-0.008 to +0.004).
+- **But the leakage inflated the small-n result badly, and only the small-n result.** At n=2000 the
+  whole-file dictionary was worth an extra 0.035 to 0.042 AUROC - roughly twice the real effect -
+  because 4 motifs found in 1000 reads are a far worse dictionary than 42 found in 50787. At 8000
+  the inflation is 0.005 to 0.006 and at 32000 it is within noise.
+- **So the four-fold sample-efficiency claim does not hold in this form.** With an honest pipeline
+  the hybrid at n=2000 reaches 0.730 against the free network's 0.709, and the free network needs
+  about 4000 to 5000 sequences to match that, not 8000. The advantage peaks in the middle of the
+  range, where enough data exists to find a usable dictionary but not enough to learn the filters
+  from scratch.
+- **The leakage effect here is the mechanism this repo's leakage experiment describes,** arriving
+  in our own benchmark: a component fitted on data that includes the evaluation set flatters every
+  arm that uses it, most when that component is otherwise weakest.
+
 ## Scope
 
 Two seeds, one dataset, and a shuffled rather than genomic background, so the discriminative task
-is easier than a real enhancer-versus-genome comparison and leakage is not tested here. The 81574
-training point is omitted; the motif advantage shrinks with n (0.061 to 0.039 to about 0.028), so
-the trend matters more than that endpoint. The motifs were discovered on the full signal file,
-including sequences that later appear in validation and test, which inflates all PFM-using arms
-equally but should be redone with discovery restricted to each training subset.
+is easier than a real enhancer-versus-genome comparison. The 81574 training point is omitted. In
+`run4.py` both seeds share one training subset per size, so the seed varies model initialisation
+but not which sequences are seen; subset-to-subset variance in the discovered dictionary is
+therefore not measured. Sections 2 and 3 are retained as published but should be read with section
+4's inflation column; `run4.py` is the pipeline to extend.
