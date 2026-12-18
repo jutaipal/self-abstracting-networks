@@ -20,3 +20,4 @@ import SelfAbstraction.EfficiencyTransfer
 import SelfAbstraction.CompositionalTransfer
 import SelfAbstraction.NonlinearComposition
 import SelfAbstraction.AccessibleSignal
+import SelfAbstraction.RecursiveAccessibility
