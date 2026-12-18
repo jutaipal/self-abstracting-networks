@@ -1,0 +1,57 @@
+{
+  "ntrain": 300000,
+  "nvalidation": 20000,
+  "ntest": 20000,
+  "ndesigned": 71103,
+  "results": [
+    {
+      "model": "kmer_1_1",
+      "n_features": 4,
+      "ridge_alpha": 1000,
+      "validation_mse": 4.79941463470459,
+      "random_test": {
+        "r2_pearson": 0.1373583380073992,
+        "r2_variance": 0.1372845864459984,
+        "mse": 4.830435379590271,
+        "spearman": 0.38050148910093173
+      },
+      "designed_test": {
+        "r2_pearson": 0.06970163290348387,
+        "spearman": 0.28919682619409226
+      }
+    },
+    {
+      "model": "kmer_1_3",
+      "n_features": 84,
+      "ridge_alpha": 10,
+      "validation_mse": 3.596090316772461,
+      "random_test": {
+        "r2_pearson": 0.35444388326152687,
+        "r2_variance": 0.35443827141143325,
+        "mse": 3.6145687957949906,
+        "spearman": 0.6211610753226221
+      },
+      "designed_test": {
+        "r2_pearson": 0.4383553015330506,
+        "spearman": 0.6762250101851205
+      }
+    },
+    {
+      "model": "kmer_1_5",
+      "n_features": 1364,
+      "ridge_alpha": 100,
+      "validation_mse": 3.2831835746765137,
+      "random_test": {
+        "r2_pearson": 0.41133175824103946,
+        "r2_variance": 0.4113299521445878,
+        "mse": 3.2960262230064936,
+        "spearman": 0.6708432745803263
+      },
+      "designed_test": {
+        "r2_pearson": 0.5434995961603428,
+        "spearman": 0.7585179165732269
+      }
+    }
+  ],
+  "designed_test_note": "Activity units differ from random-train target. Pearson r2 and Spearman only; not official composite competition score."
+}
