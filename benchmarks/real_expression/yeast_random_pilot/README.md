@@ -14,6 +14,8 @@ Data source: Vaishnav et al., Nature 2022,
 https://doi.org/10.1038/s41586-022-04506-6
 https://github.com/1edv/evolution/blob/master/app/Random_testdata_complex_media.txt
 verified Git blob 56bc003786e8b9c8a7789ebccfe2caf9c2e514b3.
+[Pinned exact source file](https://github.com/1edv/evolution/blob/bf4a41983a82ac81b3ef60fa33fc0e253760c73d/app/Random_testdata_complex_media.txt).
+The upstream repository declares MIT (see [original notice](UPSTREAM_EVOLUTION_LICENSE.txt)); a separate data-specific licence was not identified. Raw input is linked rather than bundled. Result JSON files contain a subset of measured labels and prediction indices, alongside our generated model outputs. Cite Vaishnav et al. (2022); the upstream notice does not license the self-abstracting-networks project.
 3331 unique full sequence/expression records; one lacked the specified
 exact suffix; 3330 retained after trimming 14-base prefix and 13-base
 suffix. Variable insert length retained, not fixed N80. Expression
