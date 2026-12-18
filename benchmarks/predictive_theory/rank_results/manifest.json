@@ -1,0 +1,13 @@
+{
+  "first": 73001,
+  "seeds": 12,
+  "n": 20000,
+  "correlations": [
+    -0.7,
+    0.0,
+    0.7
+  ],
+  "oracle_scores": true,
+  "ap_exhaustive_checks": 12,
+  "model": "independent Bernoulli presence, continuous lognormal magnitude given presence"
+}

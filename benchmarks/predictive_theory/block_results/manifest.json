@@ -1,0 +1,14 @@
+{
+  "seed": 73501,
+  "replicates": 8000,
+  "blocks": 16,
+  "rows_per_block": 32,
+  "icc": [
+    0,
+    0.1,
+    0.5,
+    0.9
+  ],
+  "nominal_alpha": 0.05,
+  "description": "One fixed Gaussian paired-loss contrast; not competitive leaderboard data or multiple testing."
+}

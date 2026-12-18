@@ -1,0 +1,26 @@
+{
+  "backend": "SymPy 1.14.0",
+  "checks": {
+    "shrinkage_complete_square": {
+      "exact_symbolic_residual": "0",
+      "verified": true
+    },
+    "replicate_cross_risk": {
+      "exact_symbolic_residual": "0",
+      "verified": true
+    },
+    "replicate_model_difference": {
+      "exact_symbolic_residual": "0",
+      "verified": true
+    },
+    "ap_adjacent_swap_probability": {
+      "exact_symbolic_residual": "0",
+      "verified": true
+    },
+    "block_mean_variance": {
+      "exact_symbolic_residual": "0",
+      "verified": true
+    }
+  },
+  "domain_notes": "Rational identities assume A+V != 0, B*M != 0 where denominators occur; inequalities and probabilistic assumptions proved separately in THEORY.md."
+}

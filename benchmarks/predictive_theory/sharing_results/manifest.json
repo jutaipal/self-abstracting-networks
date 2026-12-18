@@ -1,0 +1,29 @@
+{
+  "first": 73101,
+  "seeds": 200,
+  "tasks": 5,
+  "features": 96,
+  "block_size": 8,
+  "conditions": [
+    "structured",
+    "scrambled",
+    "task_clusters"
+  ],
+  "n": [
+    50,
+    200,
+    800
+  ],
+  "methods": [
+    "local",
+    "complete_pool",
+    "global_eb",
+    "coordinate_eb",
+    "block_eb",
+    "random_block_eb",
+    "validation_global",
+    "known_covariance",
+    "known_mean"
+  ],
+  "notes": "Known covariance and known mean unfair oracle diagnostics. Block metadata provided without variance magnitudes. Paired nested noise draws, abstract coefficient estimates instead of real feature learners."
+}

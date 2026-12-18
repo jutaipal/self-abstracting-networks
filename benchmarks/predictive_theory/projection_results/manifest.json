@@ -1,0 +1,26 @@
+{
+  "first": 73301,
+  "seeds": 120,
+  "d": 48,
+  "cap": 10,
+  "n_train": [
+    64,
+    256,
+    1024
+  ],
+  "noise": 3.0,
+  "test_blocks": 80,
+  "pairs_per_block": 8,
+  "methods": [
+    "level",
+    "contrast",
+    "balanced",
+    "crossrep_balanced",
+    "unweighted",
+    "full",
+    "oracle_level",
+    "oracle_contrast",
+    "oracle_balanced"
+  ],
+  "description": "Orthogonal train design represented by sufficient statistics; true diagonal test geometry supplied equally to relevant methods; held-out correlated feature pairs."
+}
