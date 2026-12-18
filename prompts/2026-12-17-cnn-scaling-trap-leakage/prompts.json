@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "archive_id": "2026-12-17-cnn-scaling-trap-leakage",
+    "descriptive_title": "CNN scaling controls, the staircase trap, homology leakage, opening-paragraph wording and the PFM-initialised CNN",
+    "original_chat_title": null,
+    "original_chat_id": null,
+    "original_chat_url": null,
+    "archive_created_date": "2026-12-18",
+    "conversation_date_range": "17 December 2026 20:26 to 18 December 2026 14:15 (Europe/London).",
+    "timezone": "Europe/London (UTC+00:00)",
+    "model_at_archiving": "Claude (Opus 5 / Opus 5.5; the model was switched during the session)",
+    "reasoning_effort_at_archiving": null,
+    "historical_model_per_turn": "Partly known: the session began on Opus 5.5, was switched to Opus 5, back to Opus 5.5, and to Opus 5 again. Per-prompt attribution is not recorded here.",
+    "historical_reasoning_effort_per_turn": null,
+    "completeness": "Complete set of user messages for this session, in order, transcribed by the assistant from the live conversation rather than from an account export. Assistant and tool output, attachment bytes and two uploaded notebooks are not included; where a prompt consisted of or accompanied an attachment this is marked in square brackets.",
+    "timestamp_provenance": "Times are taken from the message headers of the session itself and are accurate to the minute. Null where the header was not retained in the assistant's record; no timestamps are inferred or fabricated.",
+    "scope": "User messages only. Prompts 16 to 29 are successive drafts of the repository's opening paragraph and are retained in full, since the wording is the user's own contribution.",
+    "related_repository_branches": [
+      "mr001-cnn-scaling",
+      "readme-scope-update",
+      "pfm-cnn-hybrid"
+    ]
+  },
+  "prompts": [
+    {
+      "n": 1,
+      "time": "2026-12-17T20:26",
+      "status": "visible_verbatim",
+      "prompt": "can you review my repo to summarise main findings and suggest future directions\nhttps://github.com/jutaipal/self-abstracting-networks"
+    },
+    {
+      "n": 2,
+      "time": "2026-12-17T20:29",
+      "status": "visible_verbatim",
+      "prompt": "can you run the CNN for longer, chatgpt does not have the compute?"
+    },
+    {
+      "n": 3,
+      "time": "2026-12-17T20:48",
+      "status": "visible_verbatim",
+      "prompt": "so is the repo correct, that the self-abstracting or features first adds value?"
+    },
+    {
+      "n": 4,
+      "time": "2026-12-17T20:49",
+      "status": "visible_verbatim",
+      "prompt": "how to prove or falsify it? it seems like it must add value as that is what humans do, could it be that it adds value in decreasing the number of computations? neurons are slow"
+    },
+    {
+      "n": 5,
+      "time": "2026-12-17T20:54",
+      "status": "visible_verbatim",
+      "prompt": "OK, will do. Any other ideas? Chatgpt seems to think that attention and CNN overfit, and the self-abstracting does less"
+    },
+    {
+      "n": 6,
+      "time": "2026-12-17T20:55",
+      "status": "visible_verbatim",
+      "prompt": "OK"
+    },
+    {
+      "n": 7,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "can you commit these, and record also number of computations to reach a set point?"
+    },
+    {
+      "n": 8,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "yes"
+    },
+    {
+      "n": 9,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "yes"
+    },
+    {
+      "n": 10,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "yes, we need to rewrite at some point. But can you find why conventional CNN approaches overfit and fail to find weak features, if they are in principle capable of finding them? there must be cases where they do get lost in more complicated tasks, we should be able to create a trap for holistic learning if fog is not enough"
+    },
+    {
+      "n": 11,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "is it more likely about data leakage, like suggested here? https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2\nif you add data leakage, will the features first or self-abstracting do better? or will they also fail to capture real features and overfit badly to the leaked data?"
+    },
+    {
+      "n": 12,
+      "time": "2026-12-18T08:49",
+      "status": "visible_verbatim",
+      "prompt": "commit please, and check the header text I wrote also"
+    },
+    {
+      "n": 13,
+      "time": "2026-12-18T08:53",
+      "status": "visible_verbatim",
+      "prompt": "OK, make these changes. Is my writeup OK in the beginning? Also load the prompts from this chat to \"prompts\" branch"
+    },
+    {
+      "n": 14,
+      "time": "2026-12-18T08:59",
+      "status": "visible_verbatim",
+      "prompt": "I think human written text has typos, if I fix it to AI then it looks I did not even write that..."
+    },
+    {
+      "n": 15,
+      "time": "2026-12-18T09:04",
+      "status": "visible_verbatim",
+      "prompt": "I fixed something by re-reading it, is the \"holistic\" the right word, or what is the technical term for the learning where algorithm and parameters are learned by graph without any order? so pure graph with objective function."
+    },
+    {
+      "n": 16,
+      "time": "2026-12-18T09:07",
+      "status": "visible_verbatim",
+      "prompt": "is this OK? This repo is an attempt to use AI to design better models that use \"feature first\" learning (close to the scientific approach used by humans), or \"self-abstraction\", and intermediate between \"feature first\" and holistic \"end-to-end\" learning used by AI which learns the features either during training or later. In other words, the \"feature first\" is the human approach which separates algorithm and data, whereas the end-to-end approach treats both as weights in a graph. Self-abstraction is an intermediate that imposes order to the learning path."
+    },
+    {
+      "n": 17,
+      "time": "2026-12-18T09:09",
+      "status": "visible_verbatim",
+      "prompt": "no, it separates algorithm (addition) from the parameters (numbers). and biophysics models have defined algorithm, and data is entirely separate. that is my meaning."
+    },
+    {
+      "n": 18,
+      "time": "2026-12-18T09:11",
+      "status": "visible_verbatim",
+      "prompt": "formally, AI still has algorithm and data, but these are mixed in the graph. Features are the data for the model (algorithm) that is generated. is that correct? or is the structure of the features still part of the algo (I guess yes)"
+    },
+    {
+      "n": 19,
+      "time": "2026-12-18T09:13",
+      "status": "visible_verbatim",
+      "prompt": "OK, but in computer code, instructions and data have similar meaning, where the instructions are the algo and the data is the values"
+    },
+    {
+      "n": 20,
+      "time": "2026-12-18T09:15",
+      "status": "visible_verbatim",
+      "prompt": "but what intermediate is the \"self abstraction\" in this frame. the current sentences read \nIn other words, the \"features first\" is the human approach which separates algorithm and parameters, whereas the end-to-end approach treats both as weights in a graph. Self-abstraction is an intermediate that imposes order to the learning path."
+    },
+    {
+      "n": 21,
+      "time": "2026-12-18T09:17",
+      "status": "visible_verbatim",
+      "prompt": "In other words, the \"features first\" is the human approach which separates algorithm and parameters, whereas the holistic \"end-to-end\" approach treats both as weights in a graph. Self-abstraction is an intermediate form, analogous to self-modifying code that imposes order to the learning path."
+    },
+    {
+      "n": 22,
+      "time": "2026-12-18T09:20",
+      "status": "visible_verbatim",
+      "prompt": "In other words, the \"features first\" is the human approach which separates algorithm and parameters, whereas the holistic \"end-to-end\" approach treats both as weights in a graph. Self-abstraction is an intermediate form, analogous to self-modifying code that only modifies algorithm, imposing order on the learning path."
+    },
+    {
+      "n": 23,
+      "time": "2026-12-18T09:24",
+      "status": "visible_verbatim",
+      "prompt": "In other words, the \"feature first\" is the human approach which separates algorithm and parameters, whereas the holistic \"end-to-end\" approach treats both as weights in a graph. Self-abstraction is an intermediate form that imposes order on the learning path, effectively being a self-modifying code that modifies the algorithm but fits the data. \nI think the self modifying code is the self-abstractor, not just analogous?"
+    },
+    {
+      "n": 24,
+      "time": "2026-12-18T09:27",
+      "status": "visible_verbatim",
+      "prompt": "how do I add the metaprogram with one word?"
+    },
+    {
+      "n": 25,
+      "time": "2026-12-18T09:27",
+      "status": "visible_verbatim",
+      "prompt": "effectively supervising a self-modifying... would be clearer but does it have the same meaning"
+    },
+    {
+      "n": 26,
+      "time": "2026-12-18T09:29",
+      "status": "visible_verbatim",
+      "prompt": "OK now?\nThe main current limitation of AI is lack of suitable data, but some architectural design choices and theoretical basis of the models used causes inefficient use of the available data, leading to the requirement of more data than what is information-theoretically needed for learning, and overfitting instead of learning rare features. This repo is an attempt to use AI to design better models that use \"feature first\" learning (close to the scientific approach used by humans), or \"self-abstraction\", and intermediate between \"feature first\" and holistic \"end-to-end\" learning used by AI which learns the features either during training or later. In other words, the \"feature first\" is the human approach which separates algorithm and parameters, whereas the holistic \"end-to-end\" approach treats both as weights in a graph. Self-abstraction is an intermediate form that imposes order on the learning path: effectively a metaprogram that modifies the algorithm but fits the data. \nThe repo contains \"mechanism aware\" benchmarks, code and math that is formalised. My contribution here is entirely conceptual and based on our experience in sequence modelling and feature extraction. The CS and math skills of the consumer level Claude and ChatGPT models used here greatly exceed mine. This paragraph, and the prompts are the only text or code in this repo that are written by me."
+    },
+    {
+      "n": 27,
+      "time": "2026-12-18T09:31",
+      "status": "visible_verbatim",
+      "prompt": "but now it lost the point that self-abstraction can act during training or on the graph?"
+    },
+    {
+      "n": 28,
+      "time": "2026-12-18T09:33",
+      "status": "visible_verbatim",
+      "prompt": "Self-abstraction is an intermediate form that self-abstracts the trained model and/or imposes order on the learning path: effectively a metaprogram that modifies the algorithm but fits the data."
+    },
+    {
+      "n": 29,
+      "time": "2026-12-18T09:36",
+      "status": "visible_verbatim",
+      "prompt": "still lost, the end to end also identifies features during training, but self-abstraction reorganises them or focuse more on them or crystallises them or something. What is the key difference?\nSelf-abstraction is an intermediate form that focuses on the features (rewrites the representation) during and/or after training: effectively a metaprogram that modifies the algorithm but fits the data."
+    },
+    {
+      "n": 30,
+      "time": "2026-12-18T09:38",
+      "status": "visible_verbatim",
+      "prompt": "so kind of mixer that tries to find the general from particular?"
+    },
+    {
+      "n": 31,
+      "time": "2026-12-18T09:39",
+      "status": "visible_verbatim",
+      "prompt": "but is it really intermediate form, or just end to end?"
+    },
+    {
+      "n": 32,
+      "time": "2026-12-18T09:41",
+      "status": "visible_verbatim",
+      "prompt": "but it is intermediate in the sense that it gets the features faster? [followed by the full opening paragraph, as revised at this point]"
+    },
+    {
+      "n": 33,
+      "time": "2026-12-18T09:45",
+      "status": "visible_verbatim",
+      "prompt": "should I make the repo public?"
+    },
+    {
+      "n": 34,
+      "time": "2026-12-18T09:51",
+      "status": "visible_verbatim",
+      "prompt": "so it could be useful?"
+    },
+    {
+      "n": 35,
+      "time": "2026-12-18T09:53",
+      "status": "visible_verbatim",
+      "prompt": "[attached clutter_1.ipynb] I have model that uses fixed PWMs and free filters,should we rework and add that? Earlier tests suggested that it works better than CNN"
+    },
+    {
+      "n": 36,
+      "time": "2026-12-18T09:55",
+      "status": "visible_verbatim",
+      "prompt": "[attached pfm-based_classifier__8_.ipynb]"
+    },
+    {
+      "n": 37,
+      "time": null,
+      "status": "visible_verbatim",
+      "prompt": "can you rework these and retest?"
+    },
+    {
+      "n": 38,
+      "time": "2026-12-18T09:59",
+      "status": "visible_verbatim",
+      "prompt": "can you use motifscan instead"
+    },
+    {
+      "n": 39,
+      "time": "2026-12-18T11:17",
+      "status": "visible_verbatim",
+      "prompt": "are they still running?"
+    },
+    {
+      "n": 40,
+      "time": "2026-12-18T13:01",
+      "status": "visible_verbatim",
+      "prompt": "but fixed filters + free ones? did you try that?"
+    },
+    {
+      "n": 41,
+      "time": "2026-12-18T13:02",
+      "status": "visible_verbatim",
+      "prompt": "make a fair comparison please"
+    },
+    {
+      "n": 42,
+      "time": "2026-12-18T14:15",
+      "status": "visible_verbatim",
+      "prompt": "can you commit? and include compute values as well"
+    },
+    {
+      "n": 43,
+      "time": "2026-12-18T14:15",
+      "status": "visible_verbatim",
+      "prompt": "OK"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 This branch preserves research instructions for the self-abstracting-networks project, separately from the scientific branches. Archive reviewed and extended on 2026-12-18. It includes the pre-existing mechanism-resolved recursive-accessibility archive without modification.
 
-**Coverage: 7 archived conversation groups, 77 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
+**Coverage: 8 archived conversation groups, 120 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
 
 | Conversation / local archive | Prompt records | Recorded timestamps | Marked fragments | Files |
 |---|---:|---:|---:|---|
@@ -13,11 +13,13 @@ This branch preserves research instructions for the self-abstracting-networks pr
 | AI Self Improvement Safety | 14 | 0 | 0 | [Readable](2026-12-16-research-direction-review/README.md) · [JSON](2026-12-16-research-direction-review/prompts.json) |
 | Mechanism-resolved benchmarks and recursive statistical accessibility | 13 | 13 | 1 | [Readable](2026-12-17-mechanism-resolved-recursive-accessibility/README.md) · [JSON](2026-12-17-mechanism-resolved-recursive-accessibility/prompts.json) |
 | Reachability, transfer, nonlinear composition, mechanism benchmarks and homology leakage | 20 | 2 | 0 | [Readable](2026-12-17-reachability-transfer-homology/README.md) · [JSON](2026-12-17-reachability-transfer-homology/prompts.json) |
+| CNN scaling controls, the staircase trap, homology leakage, opening-paragraph wording and the PFM-initialised CNN | 43 | 37 | 0 | [Readable](2026-12-17-cnn-scaling-trap-leakage/README.md) · [JSON](2026-12-17-cnn-scaling-trap-leakage/prompts.json) |
 
 ## Provenance and model settings
 
 - Archive IDs are descriptive local identifiers, not original ChatGPT conversation IDs. Known conversation titles are taken from recovered context; otherwise a descriptive title is assigned.
 - Dates and UTC timestamps are recorded only when recoverable. The dates in folder names indicate an associated conversation date, not verified timestamps for every prompt.
+- The 2026-12-17 CNN-scaling archive is from a Claude session (Opus 5.5 and Opus 5) and its times come from that session's own message headers, so they are accurate to the minute rather than recovered; its prompts were transcribed live rather than from an export.
 - GPT-6.2 is the model at creation of the new archive, not an assertion that it handled all historical turns. Historical per-turn model and reasoning-effort settings are unknown unless independently verified. The research-direction review includes a user's explicit report of High at one point.
 - Status distinguishes visible verbatim text, recovered quotes and incomplete fragments. Recovered excerpts have not been independently checked against a raw account export. Repeated short continuation prompts are preserved when present rather than deduplicating by wording across chats.
 - An earlier archive may use its own provenance fields and status vocabulary; preserve its original record.
