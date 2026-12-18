@@ -1,0 +1,93 @@
+{
+  "seed": 1729,
+  "n_train": 3117,
+  "n_validation": 1040,
+  "n_test": 1040,
+  "n_motifs": 9,
+  "motifs": [
+    {
+      "sign": 1,
+      "seed": "GCTCGCG",
+      "width": 7
+    },
+    {
+      "sign": 1,
+      "seed": "TGCGGGT",
+      "width": 7
+    },
+    {
+      "sign": -1,
+      "seed": "TAnnnnnnnTTA",
+      "width": 12
+    },
+    {
+      "sign": -1,
+      "seed": "TAAnnnnnAT",
+      "width": 10
+    },
+    {
+      "sign": -1,
+      "seed": "GTTnAAT",
+      "width": 7
+    },
+    {
+      "sign": -1,
+      "seed": "TGAnnnnAT",
+      "width": 9
+    },
+    {
+      "sign": -1,
+      "seed": "ACTATT",
+      "width": 6
+    },
+    {
+      "sign": -1,
+      "seed": "TTATG",
+      "width": 5
+    },
+    {
+      "sign": -1,
+      "seed": "TTCATG",
+      "width": 6
+    }
+  ],
+  "results": [
+    {
+      "model": "mononucleotide",
+      "n_features": 4,
+      "alpha": 100,
+      "validation_mse": 4.650918014044186,
+      "pearson_r2": 0.1401259596834276,
+      "spearman": 0.38089169757762,
+      "mse": 5.118194599314864
+    },
+    {
+      "model": "all_kmers_1_to_3",
+      "n_features": 84,
+      "alpha": 1,
+      "validation_mse": 3.609970261897738,
+      "pearson_r2": 0.36659082833754036,
+      "spearman": 0.620528698452605,
+      "mse": 3.7697031903773155
+    },
+    {
+      "model": "all_kmers_1_to_5",
+      "n_features": 1364,
+      "alpha": 10000,
+      "validation_mse": 3.8527179333881643,
+      "pearson_r2": 0.3070918385177801,
+      "spearman": 0.5669163388896405,
+      "mse": 4.16239264550582
+    },
+    {
+      "model": "feature_first_PWMs_plus_mono",
+      "n_features": 94,
+      "alpha": 1000,
+      "validation_mse": 4.397427043844055,
+      "pearson_r2": 0.1892802070411073,
+      "spearman": 0.44656031341430585,
+      "mse": 4.8246225040949575
+    }
+  ],
+  "seconds": 16.859475449
+}
