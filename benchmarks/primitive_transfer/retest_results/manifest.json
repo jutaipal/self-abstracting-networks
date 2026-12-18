@@ -1,0 +1,12 @@
+{
+  "first": 68101,
+  "seeds": 6,
+  "replicas": 2,
+  "conditions": "shared,mixed,unrelated",
+  "d": 48,
+  "n": 600,
+  "source_n": 2000,
+  "nval": 300,
+  "noise": 1.5,
+  "out": "transfer_pilot/retest_results"
+}
