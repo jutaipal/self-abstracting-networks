@@ -4,17 +4,26 @@ Under construction, AI generated with concept-level guidance from J. Taipale
 
 ## Objective
 
-Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, rather than primarily fitting the few mechanisms that dominate aggregate prediction error. Our main biological target is sequence-to-expression and tissue-specific gene regulation, but the problem is general. The aim is better prediction through a compact representation of general rules and statistically supported particulars, without memorising sampling noise.
+Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, without fitting unnecessary sampling noise, and with fewer computations and training examples. Our main biological target is sequence-to-expression and tissue-specific gene regulation, but the problem is general. The goal is a compact predictive representation of general rules and statistically supported particulars.
 
 ## Theory
 
-In systems with a long-tailed distribution of mechanism importance, strong signals can mask weak ones, and joint optimisation can become trapped in an inadequate representation (the *fog of war*). General rules typically require fewer degrees of freedom than memorising their individual instances; learning and fitting such rules can pool evidence and reduce residual variance, increasing statistical power for subsequent discoveries. We therefore propose **self-abstraction**: learning recursively revises its own representation, preserving supported computations while generalising, splitting, extending or reconstructing them in response to new evidence.
+Our central hypothesis concerns **the learning path through representational space**, not a change in fundamental information-theoretic limits. In systems with a long-tailed distribution of mechanism importance, strong signals can mask weak ones, and joint optimisation can follow a trajectory that fits sampling noise while genuine mechanisms remain unlearned (the *fog of war*). A compact, generalisable representation may be statistically supported and representable within the model but difficult to reach through conventional local updates.
 
-The statistical question is which mechanisms can be identified from the available evidence; the optimisation question is whether learning can reach the corresponding representation. Abstraction cannot create information that is absent from the data, and incorrect generalisation must remain reversible.
+Self-abstraction interleaves quantitative fitting, discovery, and reversible reconstruction of the representation. It seeks to remove unnecessary degrees of freedom, preserve supported computations, and restore or introduce particular distinctions when evidence warrants them. Reducing residual nuisance variation and reusing learned rules can improve the statistical power of subsequent discovery along this path. Coordinated reconstruction can make different learning trajectories accessible. The objective is not merely faster convergence to a training-loss minimum, but a path towards a representation that generalises better.
+
+The statistical question is what can be learned from the available evidence; the optimisation question is whether a specified learner can reach that representation within its budget. Abstraction cannot create information that is absent from the data or evade the information-theoretic bound for the same statistical model. Sparse estimation complexity explains why compact representations can be desirable, but does not by itself prove a path advantage. Incorrect generalisation must remain reversible.
 
 ## Falsifiable hypotheses
 
-Human abstraction motivates the project but does not establish an accuracy advantage. We distinguish four measurable outcomes: IID prediction and rare-mechanism recovery, generalisation to unseen combinations, target samples needed for transfer, and executed computation/memory/latency at a fixed error. Compare against strong conventional transfer and compression methods and the same recursive discovery pipeline without abstraction/revision. With the same data and model prior, abstraction creates no new information; its potential advantages come from inductive bias, statistically efficient reuse and computationally attainable representations. [Mathematical conditions and evaluation protocol](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
+Compare learning paths with matched data, available prior information, and, wherever possible, predictive hypothesis class and computation budget. The four primary outcomes are:
+
+- **Mechanism recovery:** functional recovery of genuine mechanisms and interactions, especially the rare ones, using independent perturbation tests.
+- **Noise rejection:** reduced memorisation of sampling noise and unsupported effects, at comparable genuine mechanism recovery.
+- **Computational efficiency:** actual discovery, training and inference cost (time, arithmetic, memory), at comparable prediction and mechanism recovery.
+- **Sample efficiency:** fewer training or new-task examples to reach prespecified prediction and mechanism-recovery targets, including unseen combinations.
+
+Measure held-out prediction alongside these outcomes. Distinguish statistical impossibility from failure of a learning path by using known-truth generators, oracle controls, noise replicates, and extended and compute-matched training. Ablate discovery, abstraction and revision separately; compare the same CNN architecture under different initialisations or learning procedures, and include strong conventional sparse, joint, transfer and compression methods. Human abstraction is motivation, not proof of these advantages. [Mathematical conditions and evaluation protocol](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
 
 ## Experimental support
 
