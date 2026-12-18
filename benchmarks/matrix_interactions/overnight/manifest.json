@@ -1,0 +1,75 @@
+{
+  "seeds": [
+    91001,
+    91002,
+    91003,
+    91004
+  ],
+  "conditions": [
+    "enriched",
+    "natural"
+  ],
+  "designs": [
+    [
+      "cnn64",
+      "cnn",
+      64,
+      0.001
+    ],
+    [
+      "attention64",
+      "attention",
+      64,
+      0.001
+    ],
+    [
+      "mlp64",
+      "mlp",
+      64,
+      0.001
+    ],
+    [
+      "cnn16_reg",
+      "cnn",
+      16,
+      0.1
+    ],
+    [
+      "attention32_reg",
+      "attention",
+      32,
+      0.1
+    ],
+    [
+      "mlp32_reg",
+      "mlp",
+      32,
+      0.1
+    ],
+    [
+      "quadratic16",
+      "quadratic",
+      16,
+      0.01
+    ],
+    [
+      "hybrid_cnn16",
+      "hybrid_cnn",
+      16,
+      0.1
+    ],
+    [
+      "hybrid_attention16",
+      "hybrid_attention",
+      16,
+      0.1
+    ]
+  ],
+  "batch": 128,
+  "lr": 0.001,
+  "torch": "2.8.0",
+  "device": "mps",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "source_sha256": "b921c6d7e69e39b60d0e19186f73be20c02f61e232ecaab54d1274af835e3541",
+  "generator_sha256": "85c66bde3b76477fd0f37216022f059f4291c7bc9b94844c64ff59596a564498"
+}
