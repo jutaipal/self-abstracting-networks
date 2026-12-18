@@ -1,0 +1,4 @@
+seed	n_train	method	n_terms	test_excess	R	A	B	C	Z	best_epoch	epochs_run
+71001	48000	recursive64	64	36.71847978437213	1	1	1	4	0		
+71001	48000	conditional	1808	1.1972853230758345	1	4	4	4	0		
+71001	48000	mini_ag	36417	0.9077894591067127						28	40
