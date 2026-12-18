@@ -54,3 +54,16 @@ The test is a numerical verification, not independent replicate performance. Use
 The 32-motif leashed model has 335 active columns (3 independent shape degrees per column = 1005, plus 69 readout/stringency values; nominal allocated tensor includes inactive padding and softmax redundancy). The mean column TV was .02823, max .08971, so the leash predictions improve without requiring the full allowed distortion. Val MSE continued falling at epoch 2: not converged. Shared alpha alone improved modestly; per-motif alphas slightly more. Initial catalogue is weaker than all k-mers and consists largely of correlated/composite motifs. Residual bank plus short k-mers improves the designed Pearson r² over 1–5-mers, though the random r² is lower. This is evidence of complementary predictive information, not of a statistically significant leaderboard improvement or proof that the residual motifs alone outperform 1–5-mers. The residual model changes both catalogue and background; ablate each next. The stronger designed-test result is measured on all designed sequences, not individual task subsets.
 
 Next: continue optimizing leashed residual bank from alpha-only checkpoint, try positional/multi-site pooling, test replication-supported residual feature discovery and duplicate merging; run on 1M train and the official scoring protocol with disjoint subset evaluation. Current exploration is still a 300k training sample, less than 5% of the 6.1m training shard.
+
+### Follow-up: leash on the richer residual catalogue
+
+Starting from the selected 50-motif per-alpha + 1–3-mer checkpoint, fit the same TV-bounded shape residuals for two epochs:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=6 python dream_scale.py scaled.npz --bank dream_residual_bank.json --out dream_scale_residual_leash.json --leash-epochs 2 --batch 2048 --threads 6 --background-k 3 --modes per_motif_alpha_leash --init-checkpoint dream_scale_residual_per_motif_alpha.pt
+python dream_export.py dream_scale_residual_leash_per_motif_alpha_leash.pt dream_residual_leashed_model.json
+```
+
+Validation MSE 3.43953 -> 3.40046 -> 3.37711. Random test Pearson r² **.39457** (variance R² .39432, Spearman .65258); designed Pearson r² **.59916** (Spearman .79536). Mean TV .014676, max TV .069231. Nominal parameters 3585 (active columns 498, 3 shape degrees per column, plus 185 output/stringency values = up to 1679 degrees before feature redundancies). Two epochs, 198 seconds on CPU; val still improving. The stronger catalogue leashed model gains 0.0152 designed r² over the same catalogue without leash, 0.0557 over 1–5-mer ridge on designed sequences, but remains 0.0168 behind the ridge on random sequences. No official composite score. One split, exploratory analysis with repeated read-only test assessments; use untouched data to confirm.
+
+Important: fixed and leashed PWM pooling is strand-invariant, while the short-k-mer background is orientation-specific. A strand-aware/position-aware PWM layer could improve prediction without changing the motif catalogue. Explicitly test this along with count/multiple-site pooling before increasing free neural-network capacity.
