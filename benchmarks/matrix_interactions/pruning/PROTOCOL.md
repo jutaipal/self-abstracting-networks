@@ -1,0 +1,13 @@
+# Statistical pruning after conditional feature discovery
+18 December 2026. Follow-up to overnight Mac matrix benchmark, separate numerical experiment. Same generator and original split sizes, source copied unchanged for data generation. Baseline uses the original overnight conditional discovery search. Candidate bank selection uses training data only, with the same conditional expansion and top-16 pair proposal screen. Two prespecified minimum joint-support settings: 8 (original) or 3 (earlier joint-revisit low-support control). No use of hidden true column identities or test data until evaluation.
+
+Seven methods: original conditional with validation greedy pair choice, full screened candidate pool with train-only ridge (all_s8/all_s3), training-only backward BIC on screened pool (bic_s8/bic_s3), and independent confirmation on the existing validation set using two-sided conditional OLS t-tests adjusted by Holm across **all** screened main and pair terms (holm_s8/holm_s3). Nonidentifiable coefficients under aliasing are not confirmed. BIC uses exact RSS change under single-term removal in the present OLS model, choosing best deletion until no BIC improvement. All new methods refit selected terms with ridge alpha=1 on train only, as does original. Design is allowed to include interactions without both main effects. OLS estimability uses pivoted QR; BIC may retain a representative of collinear features, so identity recovery can be ambiguous. Holm relies on correct model and independent, homoscedastic Gaussian errors; screening can omit signal, invalidating a literal global FWER claim. BIC uses the same data for screening and scoring; it is a predictive/description-length heuristic, not calibrated significance.
+
+Prior seeds 91001–91008 (some seen during earlier research) and 12 new seeds 91009–91020, both conditions. Report separate cohorts. No hyperparameter fitting to test outcomes. Primary comparison: independently measured excess MSE, true effect recovery, actual selected nontruth main and interaction counts, and number of coefficients. Report wall time and approximate dominant arithmetic counts (explicit matrix products and solve/QR/SVD estimates; not hardware counts, not full exact operation accounting). Scope: sparse synthetic numerical data; does not test representation learning or general neural superiority.
+
+Run with Python 3 + numpy + scipy:
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python prune.py --first 91001 --last 91020 --out results
+```
+
+A first one-seed smoke run preceded the full experiment (verified original risk matches archived value to numerical precision). Fresh seed range is reserved for confirmation of the observed direction.
