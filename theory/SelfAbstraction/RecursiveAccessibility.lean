@@ -17,16 +17,14 @@ theorem signed_support_exact (b a e s : ℝ)
   · subst s
     have h1 : ¬ 2*b < a*(-1)+e := by nlinarith [he'.2]
     have h2 : a*(-1)+e < -(2*b) := by nlinarith [he'.2]
-    simp [signedCode, h1, h2]
+    rw [signedCode, if_neg h1, if_pos h2]
   · subst s
     have h1 : ¬ 2*b < a*0+e := by nlinarith [he'.2]
     have h2 : ¬ a*0+e < -(2*b) := by nlinarith [he'.1]
-    simp [signedCode, h1, h2, show ¬ 2*b < e by linarith [he'.2],
-      show ¬ e < -(2*b) by linarith [he'.1]]
+    rw [signedCode, if_neg h1, if_neg h2]
   · subst s
     have h1 : 2*b < a*1+e := by nlinarith [he'.1]
-    have h2 : 2*b < a+e := by simpa using h1
-    simp [signedCode, h1, h2]
+    rw [signedCode, if_pos h1]
 
 /-- A restricted parent with too little alignment can hide a whole
     mechanism, even on the good event of bounded coordinate noise. -/
@@ -37,7 +35,7 @@ theorem no_query_detection (b mu e : ℝ)
   have he' := abs_le.mp he
   have h1 : ¬ 2*b < mu+e := by linarith [hm'.2, he'.2]
   have h2 : ¬ mu+e < -(2*b) := by linarith [hm'.1, he'.1]
-  simp [signedCode, h1, h2]
+  rw [signedCode, if_neg h1, if_neg h2]
 
 /-- The common scalar gain minimises the exact bias-variance risk.
     The probabilistic risk identity is derived separately. -/
