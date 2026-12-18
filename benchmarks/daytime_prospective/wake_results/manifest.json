@@ -1,0 +1,20 @@
+{
+  "first": 68502,
+  "seeds": 8,
+  "n_train": [
+    80,
+    200
+  ],
+  "nval": 100,
+  "noise": 1.5,
+  "conditions": [
+    "repeat",
+    "replacement",
+    "joint_only",
+    "unrelated"
+  ],
+  "source_n": 2400,
+  "stage1_n": 700,
+  "cap": 2,
+  "method_count": 8
+}

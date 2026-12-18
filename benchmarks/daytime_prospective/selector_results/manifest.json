@@ -1,0 +1,16 @@
+{
+  "first": 68401,
+  "seeds": 6,
+  "d": 48,
+  "n": 350,
+  "source_n": 2000,
+  "nval": 200,
+  "noise": 2.5,
+  "replicas": 1,
+  "conditions": [
+    "shared",
+    "mixed",
+    "unrelated"
+  ],
+  "note": "Frozen selector from CPT001; no test selection."
+}

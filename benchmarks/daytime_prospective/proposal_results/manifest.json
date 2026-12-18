@@ -1,0 +1,13 @@
+{
+  "first": 68510,
+  "seeds": 8,
+  "n_train": [
+    80,
+    200
+  ],
+  "nval": 100,
+  "noise": 1.5,
+  "top_k_proposals": 3,
+  "methods": 6,
+  "notes": "Synthetic source bank and stages as CPT002. Local search may have two rounds. Estimated operation proxy excludes source fit and test diagnostics."
+}
