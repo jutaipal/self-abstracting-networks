@@ -158,6 +158,8 @@ Next: benchmark the four reachability objectives jointly, with independent pertu
 | [Recursive discovery](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot) · [motif shoulders](https://github.com/jutaipal/self-abstracting-networks/tree/motifscan-shoulder-pilot) | Recursive and overlapping-feature tests |
 | [Eight-slide review](https://github.com/jutaipal/self-abstracting-networks/tree/research-integration/docs/ai_ml_review) | Research overview |
 
+[Third-party data, source references and licence notices](THIRD_PARTY_DATA.md).
+
 Exploratory research; positive and negative results retained. No general advantage over strong joint optimisation or existing constructive methods is established. Private; institutional IP and licence review pending.
 
 [Previous detailed README](README_DETAILED.md) retains branch-specific reproduction instructions, history and limitations. Run individual experiments in separate checkouts; scripts may overwrite outputs.
