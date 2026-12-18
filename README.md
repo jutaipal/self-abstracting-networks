@@ -4,46 +4,72 @@ Under construction, AI generated with concept-level guidance from J. Taipale
 
 ## Objective
 
-Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, without fitting unnecessary sampling noise, and with fewer computations and training examples. Our main biological target is sequence-to-expression and tissue-specific gene regulation, but the problem is general. The goal is a compact predictive representation of general rules and statistically supported particulars.
+Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
 
-## Theory
+The project is exploratory. Its objectives are intended to guide research beyond the current generation of models; none is assumed to be solved by the present prototypes.
 
-Our central hypothesis concerns **the learning path through representational space**, not a change in fundamental information-theoretic limits. In systems with a long-tailed distribution of mechanism importance, strong signals can mask weak ones, and joint optimisation can follow a trajectory that fits sampling noise while genuine mechanisms remain unlearned (the *fog of war*). A compact, generalisable representation may be statistically supported and representable within the model but difficult to reach through conventional local updates.
+## Theory: identifiability versus reachability
 
-Self-abstraction interleaves quantitative fitting, discovery, and reversible reconstruction of the representation. It seeks to remove unnecessary degrees of freedom, preserve supported computations, and restore or introduce particular distinctions when evidence warrants them. Reducing residual nuisance variation and reusing learned rules can improve the statistical power of subsequent discovery along this path. Coordinated reconstruction can make different learning trajectories accessible. The objective is not merely faster convergence to a training-loss minimum, but a path towards a representation that generalises better.
+The two strands answer different questions.
 
-The statistical question is what can be learned from the available evidence; the optimisation question is whether a specified learner can reach that representation within its budget. Abstraction cannot create information that is absent from the data or evade the information-theoretic bound for the same statistical model. Sparse estimation complexity explains why compact representations can be desirable, but does not by itself prove a path advantage. Incorrect generalisation must remain reversible.
+### A. Identifiability — what can be learned?
 
-## Falsifiable hypotheses
+Given the observations and assumptions, which mechanisms are distinguishable at controlled error? Information-theoretic bounds are properties of the statistical experiment, not of the learning algorithm. No abstraction creates information absent from the observations. Sparse structure and reuse of earlier evidence can reduce estimation complexity or increase the power of particular discovery tests, but they cannot evade the bound for the same information and model class.
 
-Compare learning paths with matched data, available prior information, and, wherever possible, predictive hypothesis class and computation budget. The four primary outcomes are:
+[Statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md).
 
-- **Mechanism recovery:** functional recovery of genuine mechanisms and interactions, especially the rare ones, using independent perturbation tests.
-- **Noise rejection:** reduced memorisation of sampling noise and unsupported effects, at comparable genuine mechanism recovery.
-- **Computational efficiency:** actual discovery, training and inference cost (time, arithmetic, memory), at comparable prediction and mechanism recovery.
-- **Sample efficiency:** fewer training or new-task examples to reach prespecified prediction and mechanism-recovery targets, including unseen combinations.
+### B. Reachability — how does learning get there?
 
-Measure held-out prediction alongside these outcomes. Distinguish statistical impossibility from failure of a learning path by using known-truth generators, oracle controls, noise replicates, and extended and compute-matched training. Ablate discovery, abstraction and revision separately; compare the same CNN architecture under different initialisations or learning procedures, and include strong conventional sparse, joint, transfer and compression methods. Human abstraction is motivation, not proof of these advantages. [Mathematical conditions and evaluation protocol](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
+**This is the central research hypothesis.** A generalisable representation may be statistically supported and expressible by the model but difficult to reach through conventional local updates. In systems with a long-tailed distribution of mechanism importance, strong effects can mask weaker ones. Along an inadequate learning path, a learner may fit sampling noise while genuine mechanisms remain unlearned (the *fog of war*).
 
-## Experimental support
+We propose **self-abstraction**: interleave quantitative fitting, feature discovery and reversible reconstruction of the representation. Pool supported computations, remove unnecessary degrees of freedom, and restore distinctions when evidence warrants them. Coordinated changes, sometimes involving temporary expansion followed by contraction, can open alternative paths. The aim is not merely faster minimisation of training loss, but a path towards better generalisation.
 
-On controlled benchmarks with known ground truth, the tested approaches:
+Reachability has four separately testable objectives:
 
-- **Recover ten times as many functional mechanisms as a conventional convolution/attention network**, including all rarest-quartile mechanisms versus none in two matched sequence datasets; excess prediction error is approximately 58-fold lower.
-- **Reduce prediction error by 97% compared with one-pass motif discovery** through recursive discovery and adaptive representation size, approaching the oracle that knows the true motif identities.
-- **Reduce prediction error by 38% and nearly double rare-mechanism predictive skill** through selective motif abstraction at the same feature-channel budget on degenerate, context-dependent sequence benchmarks.
-- **Reduce prediction error by 56% compared with broad features-first discovery plus joint fitting, and by 76% compared with restarted holistic optimisation**, under strong signal masking at equal final width.
-- **Enable discovery of previously masked interactions** by revising existing abstractions; in a restricted quantitative sequence-expression benchmark, this reduces error by 35% relative to the tested continuous feature representation.
-- **Recover additional rare matrix interactions and reduce representation size** through conditional discovery and revisitation of interaction partners.
+| Objective | Evidence required |
+|---|---|
+| **B1. Mechanism recovery** | Recover more genuine mechanisms and interactions, including rare ones, measured by independent functional interventions. |
+| **B2. Resistance to overfitting** | Fit less sampling noise and fewer unsupported effects at comparable genuine mechanism recovery. |
+| **B3. Computational efficiency** | Reduce actual discovery, training and inference time, arithmetic and memory at comparable predictive and mechanism recovery performance. |
+| **B4. Sample efficiency** | Require fewer initial or new-task examples to attain prespecified prediction and mechanism-recovery targets, including unseen combinations. |
 
-- **Reduce target samples fourfold** on a controlled shared linear task (32 vs 128 examples for a predeclared error target), compared with target-only ridge; the rank-matched unmodified anchor bank never reaches it on the tested grid. Ordinary PCA transfer is identical to reconstruction here, and large private effects reverse the advantage.
-- **Reduce executed arithmetic 7.1-fold and measured CPU latency 5.7-fold** for a selected larger exact rank-16 multi-output computation, with unchanged predictions. Small workloads can be slower; this is ordinary factored execution, not yet a neural architecture result.
+Compare the same data and available prior information, and where possible the same hypothesis class and budget. Measure prediction alongside all four objectives; distinguish training from inference cost and source from target sample cost. Use known-truth and oracle controls, replicated noise, extended training and strong joint, sparse, constructive and transfer baselines. Ablate discovery, abstraction and revision separately. Human learning motivates the hypothesis but does not prove it. Neither low-dimensionality nor the existence of a better endpoint establishes that a particular algorithm can reach it.
 
-[Transfer ablation and execution measurements](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/efficiency_transfer)
+[Reachability and optimisation](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md) · [Efficiency and transfer](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
 
-These results support the proposed learning principles in specific synthetic settings. They do not yet establish the superiority of a complete self-abstracting network on real gene expression, or an inherent inability of all CNNs to learn rare mechanisms. Classical residual fitting, pooling and shrinkage explain part of the observed gains; total computational and description costs are not matched.
+## Current results at a glance
 
-[Detailed experimental results](#detailed-experimental-results) · [Mechanism-resolved benchmarks](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks) · [Mathematical theory and proofs](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/README.md)
+The comparisons below are restricted experiments or analytical results, not claims of a universally superior learning algorithm.
+
+| Strand/objective | Current evidence | Outstanding question |
+|---|---|---|
+| A. Identifiability | Exact conditional detection boundaries, transfer bias–variance identities and compositional identifiability results under supplied models. | Unknown overlapping biological mechanisms and valid adaptive inference. |
+| B. Learning path | Exact strict-local-minimum trap: 0/100 deliberately trapped starts reach the global optimum with 4000 gradient steps; a paired rewrite plus the same number of gradient steps succeeds in 100/100. | Find useful coordinated rewrites in unknown large models. |
+| B1. Mechanisms | Exact-motif sequence benchmark: 40/40 recovered versus mean 4/40 for a small convolution/attention network on two datasets. Fresh degenerate-PWM pilot: pooled learner 44/113 active motif–context effects versus 4/113 for a CNN trained through 192 epochs. | Robust rare PWM and interaction discovery across strong CNNs, seeds and real perturbation data. |
+| B2. Noise | In the same PWM pilot, training-noise tracking .342 versus .459 and null-intervention MSE .381 versus 1.155 for the validation-selected extended CNN; test excess MSE 1.237 vs 3.592. | Replicate at matched mechanism recovery, with varied sample size and noise; early underfitting CNN has lower noise tracking. |
+| B3. Compute | PWM pilot: pooled discovery/fit 1.45 s vs 18.06 s for 48-epoch CNN budget; compiled exact-word lookup 6.1x faster at batch256 on one CPU, unchanged pooled predictions. | True continuous PWM execution, matched costs, tuned hardware/compiler controls and peak memory. |
+| B4. Samples | Shared linear transfer reaches a prespecified error with 32 vs 128 target examples; ordinary PCA ties. Partial revision improves zero-shot/few-shot risk in restricted changed-rule examples. | Distinct sample-count gains over equally informed strong transfer controls; negative transfer with private mechanisms. |
+
+**Real expression:** in a small yeast promoter resplit, fixed position-tolerant affinities reduce mean test MSE by 3.1% vs exact recursive discovery and 4.5% vs full 6-mer ridge. Learned matrix revisions do not improve on fixed affinities. This is not evidence of real mechanism recovery or superiority over a trained CNN.
+
+[Detailed experimental results](#detailed-experimental-results) · [Mathematical framework](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/README.md) · [Mechanism-resolved benchmark catalogue](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks).
+
+## Minimal adversarial example: a reachability trap
+
+All four target entries of a 2-by-2 matrix are +1, with diagonal measurements weighted four times more than cross measurements. The model is rank one, P = uv^T, with the same squared loss and ridge penalty throughout. The truth is identifiable and representable.
+
+```text
+Observed truth      Trapped prediction      After coordinated rewrite + refit
+[ 1   1 ]           [ +.5625  -.5625 ]      [ .9625  .9625 ]
+[ 1   1 ]           [ -.5625  +.5625 ]      [ .9625  .9625 ]
+                    Loss = .85449           Loss = .09199 (certified global optimum)
+```
+
+The trapped solution is a strict nonzero local minimum. Reversing either of two factor signs alone increases loss. Reversing both together preserves the strong diagonal computations and decreases loss, after which local descent reaches the exact regularized optimum. Temporary rank-two expansion offers an alternative anchor-preserving continuous route back to rank one. No extra data or permanent parameters are needed.
+
+From 100 deliberately perturbed trap starts, ordinary descent succeeds 0/100 after 4000 steps; the same gradient-step budget with one evaluated paired rewrite succeeds 100/100. Ordinary uniform random starts succeed 81/100, and a favourable positive start succeeds. This is a counterexample to reliable reachability by a specified local path, not an impossibility theorem for all holistic learning. The rewrite proposal is supplied in this toy problem.
+
+[Exact mathematical proof](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/REACHABILITY_TRAP.md) · [Reproducible numerical experiment](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/reachability_trap) · [Anchor-preserving expansion](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/ANCHOR_PATHS.md).
 
 ## The learning spectrum
 
@@ -63,13 +89,6 @@ Learning generates its own guardrails. New features can strengthen, polish, exte
 6. Repeat: correct abstractions can enable discovery of previously inaccessible features.
 
 Post-hoc model extraction reveals what is already encoded; residual discovery can recover what the graph missed if sufficient evidence remains.
-
-## Two mathematical strands
-
-- [Statistical identifiability and discovery power](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/STATISTICAL_IDENTIFIABILITY.md): what can be inferred from available evidence.
-- [Optimisation tractability](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md): what a learning trajectory can reach, even when the correct computation is supported.
-
-The same observations and prior constraints imply the same information limits. Partial learning can improve subsequent evidence; coordinated rewrites can avoid local barriers. Neither guarantees universal superiority.
 
 ## Detailed experimental results
 
@@ -101,6 +120,17 @@ The exact-word generator favours the exact-motif representation. These are small
 | [Quantitative sequence expression](https://github.com/jutaipal/self-abstracting-networks/tree/recursive-discovery-pilot/theory/experiments/raw_expression_recursive) | From combined noisy expression measurements, revised groups reduce excess MSE by 35% versus the tested continuous representation and beat variant-level shrinkage on 8/8 fresh seeds in the aligned condition. Known sequence sites and interaction language. |
 | [Sparse matrix interactions](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/matrix_interactions/JOINT_REVISIT.md) | All 40 main effects and three interactions recovered on 8/8 enriched seeds. Joint revisitation uses 9% fewer main channels than bulk conditional expansion at similar error; under natural sampling, low-support revisitation recovers the intermediate interaction on 8/8 rather than 5/8 seeds. |
 
+### Newer results: PWM mechanisms, computation and transfer
+
+| Experiment | Demonstrated result and limitation |
+|---|---|
+| [PWM CNN controls](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/cnn_pwm_controls) | Fresh MR004 main-effect seed: random CNN 2/113 (24 epochs), 4/113 (best checkpoint through 192); same architecture with feature initialization 23/113 (24); recursive pooling 44/113; known-PWM oracle 105/113. Pooled recovers only 1/28 rarest active strata, so rare recovery is far from solved. One dataset/initialization, no systematic CNN tuning. |
+| [PWM noise and measured execution](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/cnn_pwm_controls/README.md) | In that pilot, the extended CNN's best validation epoch is 46. Pooled training noise tracking .342 vs .459 for selected CNN, null intervention error .381 vs 1.155; 1.445s vs 18.056s fit through epoch48. Compiled dictionary gives identical pooled predictions (max difference 8.2e-7), batch256 .476 vs 2.890ms CNN raw input path. Naive Python scan is slower. Not a GPU or continuous-PWM execution result. |
+| [Conditional motif boundary revision](https://github.com/jutaipal/self-abstracting-networks/blob/mechanism-resolved-benchmarks/benchmarks/mechanism_resolved/revisable_pooling/CONDITIONAL_42005.md) | Negative fresh-seed result: frozen pooled excess MSE 1.200, marginal revision 1.217, conditional revision 1.228; all corrections 1.330. More precise local fitting alone does not solve generalisation. |
+| [Conditional reconstruction of interaction rules](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/experiments/nonlinear_composition/CONDITIONAL_RESULTS.md) · [same-evidence control](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/experiments/nonlinear_composition/SAME_EVIDENCE_RESULTS.md) | In 16 changed-span seeds, conditional proposals plus endpoint validation reduce held-out excess MSE 27% vs joint ridge (30% with soft residuals). Eight further seeds: partial revision 31% below tested same-evidence continuous regularization, wins 6/8, tie 1. Supplied favorable old/new subspaces and polynomial language; no improved target sample threshold against strongest controls. |
+| [Few-shot and exact low-rank execution](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/efficiency_transfer) | Shared targets: 32 vs 128 examples for target-only ridge at the fixed threshold; ordinary PCA identical, fixed abstraction fails for large private effects. Selected factored computation 7.1x fewer MACs, 5.7x lower CPU latency; small workloads slower. |
+| [Real yeast promoter pilot](https://github.com/jutaipal/self-abstracting-networks/tree/mechanism-resolved-benchmarks/benchmarks/real_expression/yeast_random_pilot) | 3330 measured reporter sequences. First splits: exact recursive discovery mean R² .618 vs .602 for full 6-mer ridge, but pooling/revision worse. Fresh shuffles with wider ridge grid: fixed affinity R² .646, exact .635, learned PWM .639, full 6-mer .629, short words .636. Overlapping splits of one library; no strong CNN comparison or known biological truth. |
+
 **What has not worked:** naive motif pooling; some neural graph-rewrite and post-hoc attribution reinforcement pilots; conservative individual boundary edits with little evidence; local edits that lose to conventional tree reconstruction. Under weak masking, joint/one-pass controls can win. The rarest independent matrix interaction remains undetectable when joint observations are absent or extremely sparse. MR004 pair discovery remains weak.
 
 **Scope:** these are benchmark-specific comparisons, not universal superiority or demonstrated improvement on real tissue-specific expression prediction. Equal feature-channel count or final width does not imply equal total description length or compute. The current positive results also admit classical statistical explanations (conditional residual fitting, pooling and shrinkage).
@@ -109,7 +139,7 @@ The exact-word generator favours the exact-motif representation. These are small
 
 [Signal masking](https://github.com/jutaipal/self-abstracting-networks/tree/formal-fog-theory/theory/experiments/masked_interactions): interleaved fitting and residual discovery beats tested broad one-pass and restarted holistic methods under strong masking, but not consistently under weak masking. [Anchor-preserving paths](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/ANCHOR_PATHS.md): exact expansion paths for restricted factorised models. [Revisable guardrails](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/REVERSIBLE_GUARDRAILS.md) and [recursive counterexamples](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/RECURSIVE_ICK.md): conditional revision recovers genuine corrections and avoids permanent rejection; conservative editing can lose rare effects.
 
-Next: learn unknown overlapping motifs and interactions, revise their boundaries, and test IID sequence-to-expression prediction against strong joint and constructive controls. Use supplied TF availability vectors, independent evidence, matched capacity and compute where possible. Prediction is primary; compression alone is not success.
+Next: benchmark the four reachability objectives jointly, with independent perturbation tests, repeated noise draws, power-law PWM and interaction mechanisms, sample-size and compute sweeps, and strong CNN controls at matched function class where possible. Learn overlapping motif affinities and context-dependent interactions from quantitative sequence-to-expression data; evaluate real perturbations and context transfer. Then improve the mathematical construction of coordinated edits for unknown features. Preserve negative results. Neither aggregate prediction nor compression alone is success.
 
 ## Start here
 
