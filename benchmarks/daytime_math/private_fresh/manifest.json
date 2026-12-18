@@ -1,0 +1,25 @@
+{
+  "first": 68936,
+  "seeds": 16,
+  "recurrence": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "n_train": [
+    80,
+    160
+  ],
+  "nval": 100,
+  "initial_train": 400,
+  "initial_val": 150,
+  "noise": 1.5,
+  "methods": [
+    "never",
+    "all",
+    "optional_1se",
+    "optional_2se"
+  ],
+  "skipped": [],
+  "separate": false
+}

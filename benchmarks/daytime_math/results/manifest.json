@@ -1,0 +1,31 @@
+{
+  "first": 68902,
+  "seeds": 8,
+  "conditions": [
+    "clean",
+    "one_swap",
+    "two_swaps",
+    "private"
+  ],
+  "methods": [
+    "fixed",
+    "random",
+    "finite_gain",
+    "projected",
+    "full_rank",
+    "raw_residual",
+    "hybrid",
+    "original"
+  ],
+  "n_train": [
+    160,
+    400
+  ],
+  "nval": 200,
+  "rounds": 2,
+  "proposals_per_group": 3,
+  "noise": 1.5,
+  "future_train": 80,
+  "nonlinear_noise": 1.0,
+  "skipped": []
+}
