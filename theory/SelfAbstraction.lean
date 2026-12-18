@@ -21,3 +21,4 @@ import SelfAbstraction.CompositionalTransfer
 import SelfAbstraction.NonlinearComposition
 import SelfAbstraction.AccessibleSignal
 import SelfAbstraction.RecursiveAccessibility
+import SelfAbstraction.EndogenousHierarchy
