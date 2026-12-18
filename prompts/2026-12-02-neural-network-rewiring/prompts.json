@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "archive_id": "2026-12-02-neural-network-rewiring",
+    "descriptive_title": "Neural Network Rewiring",
+    "original_chat_title": "Neural Network Rewiring",
+    "original_chat_id": null,
+    "original_chat_url": null,
+    "conversation_date": "2026-12-02",
+    "archive_created_date": "2026-12-18",
+    "timezone": "UTC (Europe/London GMT)",
+    "model_at_archiving": "GPT-6.2",
+    "historical_model_per_turn": null,
+    "historical_reasoning_effort_per_turn": null,
+    "user_reported_effort": null,
+    "completeness": "Partial recovered excerpts, not raw export; may omit turns. Wording as recovered from conversation context, not independently verified against original export. Numbering is archival.",
+    "notes": "Title appears in the recovered recent-conversation listing; original conversation identifier unavailable. Earliest quoted prompts retrieved with UTC timestamps; later excerpts have no independently matched timestamps."
+  },
+  "prompts": [
+    {
+      "n": 1,
+      "time": "2026-12-02T08:16:03Z",
+      "status": "recovered_quote",
+      "prompt": "I would like to build neural network that can internally rewire to abstract from lower layers. is there such a design, and how does human brain do it? so generalise from particulars, within network, without external information? is it known?"
+    },
+    {
+      "n": 2,
+      "time": "2026-12-02T08:21:10Z",
+      "status": "recovered_quote",
+      "prompt": "but network reading the network, when it \"dreams\" with more relaxed, more random state, inferring things from noise, would that work. it needs to replace connections in local graphs somehow I think"
+    },
+    {
+      "n": 3,
+      "time": "2026-12-02T08:23:47Z",
+      "status": "recovered_quote",
+      "prompt": "so competition between bottom heavy and top heavy local network on same inputs and outputs? and then replacement? or something more plastic and smooth? effectively the same"
+    },
+    {
+      "n": 4,
+      "time": null,
+      "status": "recovered_quote",
+      "prompt": "but mdl would decide, the one with less neurons, inherently prefers more abstract form"
+    },
+    {
+      "n": 5,
+      "time": null,
+      "status": "recovered_quote",
+      "prompt": "can we write this and try to compress existing network to more abstract?"
+    },
+    {
+      "n": 6,
+      "time": "2026-12-03T23:14:15Z",
+      "status": "recovered_quote",
+      "prompt": "OK, try it"
+    },
+    {
+      "n": 7,
+      "time": "2026-12-03T23:43:11Z",
+      "status": "recovered_fragment",
+      "prompt": "OK, can we transform and then use something"
+    },
+    {
+      "n": 8,
+      "time": null,
+      "status": "recovered_fragment",
+      "prompt": "but can you break the general to"
+    },
+    {
+      "n": 9,
+      "time": null,
+      "status": "recovered_quote",
+      "prompt": "OK, please go on"
+    },
+    {
+      "n": 10,
+      "time": null,
+      "status": "recovered_quote",
+      "prompt": "OK, but remember also that we need to prevent noise (high dimensional features) from icking, and only allow lower dimensional features to force particularization. could that be implemented or tried? again, signal is lower dimensional than most types of noise, and systematic error needs to be learned anyway. but memorizing high dimensional noise is not helpful. and could we somehow prevent flip-flopping back to the same wrong generalization, with memory? and try a different generalization?"
+    }
+  ]
+}
