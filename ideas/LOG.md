@@ -19,3 +19,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Several general profiles per input
 
 [Composition test](COMPOSE.md) on 20 fresh seeds per condition. Projection reduced mixed-input error by 62.2% against single-profile pooling. After adding a validation-tuned spectral control, the difference attributable to preliminary signed pooling was only 2.9% on mixed inputs. It remained substantial for separate and overlapping outputs. [The exact validation gain](THEORY.md) relates a one-dimensional change in abstraction to correlation with fresh evidence.
+
+## 19 December 2026 · From a linear table to a trained ReLU layer
+
+[Signed curvature](nonlinear/ALGEBRA.md) isolates nonlinear changes in slope. The initial test across 12 seeds recovered 23/24 rare bends on orthogonal directions after a compact refit, versus 0/24 before and 22/24 from a direct data moment with the same refit. With 768 examples the edit recovered 6/24. Separate the effect of the matrix from subsequent optimisation. The direct estimator is a serious alternative if starting from scratch.
