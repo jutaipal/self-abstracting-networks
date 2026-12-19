@@ -1,0 +1,96 @@
+{
+  "protocol": 2,
+  "menu": [
+    "plain",
+    "ind_pair",
+    "agree",
+    "label",
+    "hybrid",
+    "quad_label"
+  ],
+  "expanded": [
+    "plain",
+    "ind_pair",
+    "agree",
+    "label",
+    "hybrid",
+    "quad_label",
+    "carrier",
+    "flip_label",
+    "flip_warm",
+    "flip_mixed",
+    "flip_energy",
+    "additive"
+  ],
+  "stage": "pilot",
+  "design": {
+    "n": 512,
+    "width": 64,
+    "depth": 3,
+    "warm": 32,
+    "half": 8,
+    "cycles": 4
+  },
+  "first_seed": 21101,
+  "panel_count": 12,
+  "cells": [
+    [
+      "nested",
+      0.45
+    ],
+    [
+      "nested",
+      1.0
+    ],
+    [
+      "independent",
+      0.45
+    ],
+    [
+      "independent",
+      1.0
+    ],
+    [
+      "interaction",
+      0.45
+    ],
+    [
+      "interaction",
+      1.0
+    ],
+    [
+      "mixed",
+      0.45
+    ],
+    [
+      "mixed",
+      1.0
+    ]
+  ],
+  "script_sha256": "349281d1c2824c2838a25d41dfe5d9232d889e70e1238dab54b65a4fe30d866b",
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "model": "x86_64",
+  "cuda": null,
+  "tests": [
+    [
+      "ind_pair",
+      "rot_pair"
+    ],
+    [
+      "plain",
+      "agree"
+    ],
+    [
+      "agree",
+      "agree_back"
+    ],
+    [
+      "label_blend",
+      "hybrid"
+    ]
+  ],
+  "timing": "5 concurrent CPU workers, timing is diagnostic"
+}

@@ -259,6 +259,55 @@ def project(first,bases,final):
     first[ix] = (tmp+kept)*.5
 
 
+def feedback_maps(x, y, warm, z):
+    """Post-pilot diagnostic models only. No change to the planned comparisons."""
+    mean = x.mean(0)
+    h = x-mean
+    query = z-mean
+    def carrier(response):
+        mat = (h.T*(response-response.mean()))@h/len(h)
+        weights,vecs = torch.linalg.eigh(.5*(mat+mat.T))
+        def sign(a):
+            s = ((a@vecs[:,[0,-1]]).square()*weights[[0,-1]]).sum(1)
+            return torch.where(s>=0,1.,-1.)
+        return sign(h),sign(query)
+    def split(signal, response):
+        # Minimise residual sum of squares across one-dimensional two-level splits.
+        centered = signal-signal.mean()
+        v = h.T@centered/len(h)
+        proj = h@v - h.square().sum(1)*centered/len(h)
+        vals,ix = torch.sort(proj)
+        sums = response[ix].cumsum(0)
+        n = len(h)
+        counts = torch.arange(8,n-7,device=h.device)
+        left = sums[counts-1]
+        right = sums[-1]-left
+        objective = left.square()/counts+right.square()/(n-counts)
+        objective = objective.masked_fill(vals[counts-1]>=vals[counts],-torch.inf)
+        j = counts[objective.argmax()]
+        threshold = (vals[j]+vals[j-1])*.5
+        answer = torch.where(query@v<threshold,sums[j-1]/j,(sums[-1]-sums[j-1])/(n-j))
+        return torch.where(torch.isfinite(objective.max()),answer,response.mean())
+    g,gt = carrier(y)
+    w,wt = carrier(warm)
+    return {'carrier':gt,'flip_label':gt*split(y*g,y*g),
+            'flip_warm':wt*split(warm*w,warm*w),
+            'flip_mixed':wt*split(y*w,y*w),
+            'flip_energy':gt*split((y-g).square(),y*g),
+            'additive':gt+split(y-g,y-g)}
+
+
+def validation_pick(result, names, yv):
+    predictions = torch.stack([result[name] for name in names])
+    error = (predictions[:,:len(yv)]-yv).square().mean(1)
+    which = error.argmin()
+    return predictions[which],which
+
+
+MENU = ('plain','ind_pair','agree','label','hybrid','quad_label')
+EXTRAS = ('carrier','flip_label','flip_warm','flip_mixed','flip_energy','additive')
+
+
 def fit(data, queries, cfg, seed):
     x,y,xv,yv = data
     w,q = init(seed,cfg,x.device)
@@ -297,7 +346,11 @@ def fit(data, queries, cfg, seed):
     result['label_blend'],wb = blend(result['ind_pair'],result['quad_label'],yv)
     result['agree_blend'],wc = blend(result['ind_pair'],result['quad_agree'],yv)
     result['plain_blend'],wd = blend(result['plain'],result['quad_label'],yv)
-    diagnostics = torch.stack([initial_gap,overlap,wa,wb,wc,wd,(pred[0]-pred[1]).square().mean()])
+    result.update(feedback_maps(x,y,pred[0],z))
+    result['menu'],before = validation_pick(result,MENU,yv)
+    result['expanded'],after = validation_pick(result,MENU+EXTRAS,yv)
+    diagnostics = torch.stack([initial_gap,overlap,wa,wb,wc,wd,(pred[0]-pred[1]).square().mean(),
+                               before.float(),after.float()])
     return result,diagnostics
 
 
@@ -321,7 +374,7 @@ def trial(seed,rule,scale,cfg,device):
     if diag[0]>.001:
         raise ValueError('Initial rotation failed to preserve the network')
     diagnostics = dict(zip(['init_gap','subspace_overlap','hybrid_weight','label_weight',
-                            'agree_weight','plain_weight','warm_disagreement'],map(float,diag)))
+                            'agree_weight','plain_weight','warm_disagreement','menu_index','expanded_index'],map(float,diag)))
     return dict(seed=seed,rule=rule,scale=scale,diagnostics=diagnostics,
                 scores={key:dict(zip(metrics,map(float,v))) for key,v in zip(outputs,values)})
 
@@ -409,7 +462,9 @@ def tables(records,stage):
     secondary = [('plain',a) for a in arms if a!='plain' and ('plain',a) not in TESTS]
     secondary += [('label','agree'),('agree_blend','hybrid'),('quad_label','quad_agree'),
                   ('label_blend','agree_blend'),('plain_blend','label_blend'),
-                  ('ind_pair','weight_mean'),('late','agree'),('back','agree_back')]
+                  ('ind_pair','weight_mean'),('late','agree'),('back','agree_back'),
+                  ('menu','expanded'),('carrier','flip_label'),('additive','flip_label'),
+                  ('flip_energy','flip_label'),('flip_label','flip_mixed'),('flip_label','flip_warm')]
     primary,extras = [],[]
     for ref,method in list(TESTS)+secondary:
         diff = pooled[:,arms.index(ref)]-pooled[:,arms.index(method)]
@@ -450,7 +505,7 @@ def atomic(path,content):
 
 
 def manifest(stage,device):
-    return dict(protocol=1,stage=stage,design=asdict(design(stage)),
+    return dict(protocol=2,menu=list(MENU),expanded=list(MENU+EXTRAS),stage=stage,design=asdict(design(stage)),
                 first_seed=START[stage],panel_count=SIZE[stage],cells=[list(v) for v in cells(stage)],
                 script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 python=platform.python_version(),torch=str(torch.__version__),numpy=np.__version__,
@@ -487,7 +542,7 @@ def file_for(folder,job):
 
 def read_cell(path,job):
     r = json.loads(path.read_text())
-    if (r['seed'],r['rule'],r['scale'])!=job or len(r['scores'])!=29:
+    if (r['seed'],r['rule'],r['scale'])!=job or len(r['scores'])!=37:
         raise ValueError('Inconsistent trial in '+str(path))
     if not all(math.isfinite(v) for a in r['scores'].values() for v in a.values()):
         raise ValueError('Invalid scores in '+str(path))
@@ -584,12 +639,12 @@ def main():
                 if now-last>=300 or n==1:
                     package(root,states)
                     last = time.perf_counter()
-        package(root,states)
         if not args.report_only and len(records)<len(jobs):
             print('Paused. Repeat the same command to resume. Keep the entire output folder.')
             break
     if not states:
         ap.error('No results for the requested stage and output directory')
+    package(root,states)
     print('Results:',root/'matrix_results.zip',flush=True)
 
 
