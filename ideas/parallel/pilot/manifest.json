@@ -1,0 +1,74 @@
+{
+  "protocol": 1,
+  "stage": "pilot",
+  "design": {
+    "n": 512,
+    "width": 64,
+    "depth": 3,
+    "warm": 32,
+    "half": 8,
+    "cycles": 4
+  },
+  "first_seed": 21101,
+  "panel_count": 12,
+  "cells": [
+    [
+      "nested",
+      0.45
+    ],
+    [
+      "nested",
+      1.0
+    ],
+    [
+      "independent",
+      0.45
+    ],
+    [
+      "independent",
+      1.0
+    ],
+    [
+      "interaction",
+      0.45
+    ],
+    [
+      "interaction",
+      1.0
+    ],
+    [
+      "mixed",
+      0.45
+    ],
+    [
+      "mixed",
+      1.0
+    ]
+  ],
+  "script_sha256": "48d7119d6ff9236f232c5eae4df27f5b121b46da5133118bb87c6878b5268b3c",
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "model": "x86_64",
+  "cuda": null,
+  "tests": [
+    [
+      "ind_pair",
+      "rot_pair"
+    ],
+    [
+      "plain",
+      "agree"
+    ],
+    [
+      "agree",
+      "agree_back"
+    ],
+    [
+      "label_blend",
+      "hybrid"
+    ]
+  ],
+  "timing": "Concurrent CPU workers. Time diagnostics only. Experiment core run locally with 5 processes."
+}
