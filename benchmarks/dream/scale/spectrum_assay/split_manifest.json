@@ -1,0 +1,19 @@
+{
+  "ntrain": 1000000,
+  "ntrain_original": 300000,
+  "ntrain_new": 700000,
+  "nval": 20000,
+  "nrandom": 20000,
+  "ndesigned": 71103,
+  "nfresh": 50000,
+  "prior_unique_excluded": 1751207,
+  "fresh_eligible": 136718,
+  "train_sha256": "efb8d6d5407505be8b36990bc81230edb3937b3e6af6b776f323cb7a768b181c",
+  "train_y_sha256": "78575fd867e00a8b954b96bf8338851e56e6077170e4fda5dd5a8d7097015722",
+  "eval_x_sha256": "475193804a1e9afb267f3a58b6f136180bb55a4139c856258085c62cbcac6992",
+  "validation_y_sha256": "1b83880e862f00bdc3aebe392404c16a9cfbd9a04134f63104d80c0fc35edc74",
+  "original_holdout_seed": 9067,
+  "assay_holdout_seed": 9068,
+  "new_holdout_seed": 9069,
+  "new_train_seed": 17291
+}

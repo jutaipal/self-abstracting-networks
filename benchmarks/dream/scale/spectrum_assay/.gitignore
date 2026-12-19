@@ -1,0 +1,14 @@
+data/
+__pycache__/
+*.so
+*.log
+*.npy
+*.npz
+!scaled_corrections.npz
+dream_scale_data.py
+fixed.json
+inputs.sha256
+predict.cpp
+replay.py
+spectrum.py
+score_assay.py
