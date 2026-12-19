@@ -77,3 +77,7 @@ Exploratory R015 follow-up, specified after confirmation and before evaluating: 
 ### R014 evaluation
 
 [Prediction](experiments/sahu_sequence_map/sahu_r014/prediction.tsv) on 11,455 held-out matched pairs. Baseline logloss .52018, unspaced .51115, overall .50865. Primary improvement .00250 (paired 95% CI .00053–.00447), accuracy .73819 to .74003. Confirmed five .50847, exact and broad shortlists .50886 and .50888 respectively. Conditional on this fit and sample, weak spacing improves prediction beyond co-occurrence. One mixed window has a negative fixed-weight deletion cost. No evidence for five separate mechanisms or measured activity.
+
+## R015 — matched controls and family compression
+
+[Controls](experiments/sahu_sequence_map/sahu_r014/controls.tsv) specified in 53f1f7e. Five soft windows improve logloss .002679 vs .000050 for hard, −.000117 for one bp shorter gaps, .000622 for one bp longer. Averaging into two family coordinates retains 81.6% of the five-window gain, losing .000493 (nominal paired CI .000104 to .000882). The first family dominates. Same evaluation sample and soft-selected offsets, descriptive only. The [binary support](experiments/sahu_sequence_map/sahu_r014/hard_support.tsv) of 0–8 discordances per feature makes normal intervals unreliable for the hard gain.
