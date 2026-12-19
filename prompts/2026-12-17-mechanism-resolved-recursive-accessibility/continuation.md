@@ -1,6 +1,6 @@
 # Research continuation on the ideas branch
 
-These eighteen research messages follow entry 13 in [the original archive](README.md). The final eleven requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
+These twenty research messages follow entry 13 in [the original archive](README.md). The final thirteen requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
 
 ## 14
 
@@ -112,4 +112,16 @@ yes, can we mine the network for such patterns? I want specifically to detect th
 
 ```text
 OK, please go on. Do not commit fully to this direction, however, think also of alternatives, or combinations of approaches. But stay in the matrix world with experimental focus. Remember that the graph can be coded simply by evolved genomes, but at the same time, we may find a shortcut where evolution cannot or has not gone but which would be possible or more efficient with computers (e.g. running parallel networks or several different types of transformed networks that can be compared, transforming, rotating or rewiring massively, sleeping with two steps forward one backward etc). Give me also larger testbed to run on my 3060 if needed for statistically sound pattern discovery.
+```
+
+## 32
+
+```text
+should we make new test run for the 3060 or linux CPU?
+```
+
+## 33
+
+```text
+can you write the test?
 ```
