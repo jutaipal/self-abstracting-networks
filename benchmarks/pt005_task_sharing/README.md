@@ -36,3 +36,7 @@ See the generated README.txt for metric definitions and operation counts. The sc
 ## Pilot
 
 Linux CPU, seed 95001, all 12 combinations. At 2,048 rows per task the mixed differences were +0.0084 AP and +0.0023 correlation. At 8,192 they were +0.0001 and −0.0007. The runner starts at 96001. Its first four small cells were also used to check launch and reporting, so exclude 96001 in a fresh-seed sensitivity analysis. These checks do not establish efficacy.
+
+## Follow-up
+
+[PT006 and PT007](PARTIAL_SHARING.md) test continuous shrinkage and a two-fold decision rule on fresh seeds. The original runner is unchanged.
