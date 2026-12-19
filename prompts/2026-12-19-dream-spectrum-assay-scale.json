@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19",
+  "timezone": "Europe/London",
+  "chat_title": "Continue Find Sequence Modelling Competitions",
+  "model_family": "GPT-6.2",
+  "exact_model_variant": null,
+  "reasoning_effort": null,
+  "prompts": [
+    {
+      "role": "user",
+      "content": "OK, go on please"
+    }
+  ],
+  "context": "Continue the prior DREAM assay calibration ablation; apply the validation-fitted monotone observation map to the frozen contrast-spectrum model and scale residual fitting to nested 600k and 1M training sequences.",
+  "result_branch": "dream-spectrum-assay-scale",
+  "result_commit": "306038a02cddb5af6b6079cf5cf116f654be7e34",
+  "notes": "Exact selected UI model variant, reasoning setting and original chat identifier were not verified. Context is a summary, not a verbatim earlier prompt."
+}
