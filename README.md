@@ -10,6 +10,8 @@ The main current limitation of AI is lack of suitable data, but some architectur
 
 Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
 
+**Autonomous abstraction.** Can a learner discover which distinctions in its own graph it can safely forget, replace repeated computations with shared rules, and retain or restore rare exceptions supported by independent evidence? The decisive test is transfer to new combinations when the learner receives neither the correct grouping nor a list of irrelevant changes. Measure time to the same verified solution, including the cost of finding and checking any shortcut. [Research objective and first test](ideas/README.md#autonomous-abstraction).
+
 The project is exploratory. Its objectives are intended to guide research beyond the current generation of models; none is assumed to be solved by the present prototypes.
 
 ## Theory: identifiability versus reachability

@@ -6,6 +6,16 @@
 
 Start with a trained layer. Can it discover which of its own connections implement the same rule, replace them with a smaller computation, and keep genuine exceptions? A compact developmental program motivates looking for a repeated local operation. Universal approximation concerns expressivity. Evolution and genome size give no bound on how short a successful learning rule must be.
 
+## Autonomous abstraction
+
+The objective is to let a learner recognise an unnecessarily specific representation, propose a simpler shared rule, and preserve supported exceptions. A small global loss can hide the loss of a rare mechanism. Score the common rule and the exceptions separately on independent cases. Keep a reversible correction until the proposed simplification survives both checks.
+
+The [projection experiments](../replay_lab/REPORT.md) exposed a missing step. Supplying paired nuisance changes made a useful matrix edit possible. The same assumption erased useful variation on translated digits. Can the learner discover valid equivalences and the layer at which they hold from ordinary observations?
+
+A **wormhole in training time** is a coordinated edit that reaches the same independently verified behaviour sooner, including discovery and checking costs. Known identities such as composition, inverse images and distributivity suggest which edits to try. [A small graph test](routes/PROTOCOL.md) separates knowing the right answer as an evaluator from using it as a learner. It tests discovery within a given family. Discovering the family itself remains a separate objective.
+
+## Earlier findings
+
 **New nonlinear result.** [Can a trained ReLU network expose the rules it missed?](nonlinear/README.md) A signed matrix of the trained layer revealed useful directions, but their activation thresholds needed revision. On a rotated synthetic problem the original network recovered 0/24 rare changes in slope, the compact refit recovered 23/24 and a direct data estimate with the same refit recovered 22/24. On handwritten digits the edit compressed the network but gave no consistent predictive gain.
 
 **Earlier linear finding.** Compare the signed effects of inputs, pool those that agree, then let each input combine the resulting profiles. Keep a private correction where the shared model misses a supported effect. On a synthetic layer with overlapping outputs, pooling before spectral projection reduced error by **29.5%** versus a tuned spectral control and raised rare-effect recovery from **67.4% to 83.8%**. With multiple rules per input, most of the improvement came from projection itself. [Results and controls](COMPOSE.md)
