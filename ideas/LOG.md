@@ -11,3 +11,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · First algebraic test
 
 [Proof](THEORY.md) and [20-seed test](LAYER.md). Hard normalised spectral truncation helped on disjoint rules but showed no clear benefit over ordinary truncation on overlapping outputs. The pure cubic operation was particularly poor for rare effects. Next test a signed threshold on input similarity before averaging, allowing shared outputs. Use fresh seeds and include independent adverse controls.
+
+## 19 December 2026 · Signed row comparisons
+
+[One-step pooling](POOL.md) fixed the shared-output failure across 20 fresh seeds. One reusable profile per input failed when inputs mixed multiple rules. The compiled layer was smaller than the dense one in coherent cases. The experiment also points to a stronger control, applying sparsity after a spectral projection as well as before it.
