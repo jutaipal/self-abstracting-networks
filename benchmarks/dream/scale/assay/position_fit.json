@@ -1,0 +1,29 @@
+{
+  "fit": {
+    "positional_frozen": {
+      "val_mse": 3.266795565334412,
+      "val_high_quality_mse": 3.3369268300416253
+    },
+    "positional_fixed_cdf": {
+      "val_mse": 3.19936464311031,
+      "val_high_quality_mse": 3.2568277425153984
+    },
+    "positional_fit_cdf": {
+      "val_mse": 3.1906242236779354,
+      "val_high_quality_mse": 3.2386803612370105
+    }
+  },
+  "fixed_affine": [
+    7.670165320007525,
+    7.146042883237091
+  ],
+  "fitted_cdf": [
+    7.807325052113537,
+    6.419230581847967,
+    10.965117248951774,
+    2.003839898095162
+  ],
+  "training_center": 11.197110176086426,
+  "training_scale": 2.38088059425354,
+  "fitted_success": true
+}

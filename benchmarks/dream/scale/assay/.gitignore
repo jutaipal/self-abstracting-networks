@@ -1,0 +1,12 @@
+data/
+*.npy
+*.npz
+*.so
+*.log
+__pycache__/
+dream_scale_data.py
+dream_residual_leashed_model.json
+dream_position_results.fixed.json
+predict.cpp
+replay.py
+inputs.sha256
