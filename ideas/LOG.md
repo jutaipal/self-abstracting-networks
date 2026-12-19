@@ -51,3 +51,9 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Which paths can be replaced?
 
 [Inside the network](paths/README.md). The preplanned single-source test found 15/16 successful H3 shortcuts under weak distraction and 0/16 at H1. Shuffled labels also admitted shortcuts. Co-firing accompanied the common rule more reliably than the rare exception. Four signed path directions compressed the final two layers more faithfully than gate co-firing. A separate two-moment input transformation reduced strong-tag test MSE from 0.499 to 0.196 on 16 new seeds. Direct labels matched the result. On weak tags the edit raised rare MSE from 0.113 to 0.368. No training speedup has been established.
+
+## 19 December 2026 · Combining competing matrix operations
+
+[Parallel networks and 49 variants for the RTX 3060](parallel/README.md). On 12 pilot seeds, shrinking the input weights outside a shared span every two blocks reduced mean test MSE from .744 to .407. The direct-label version gave .400. Rewinding and rotating were less productive. A better average could hide a missed sign reversal.
+
+[Multiplicative correction and alternating projections](parallel/BANDS.md). A common sign estimate turned a rare reversal into a linear correlation. On 48 fresh seeds, restricting discrete candidates by how well their unrounded projections aligned on new cases reduced four-sign rare MSE from 1.235 to .113 at 2,048 training cases and five-sign rare MSE from 1.640 to .466 at 4,096. With five signs at 2,048 cases the check always fell back to the baseline. It also declined all Gaussian controls and missed useful jittered cases. This demonstrates a shortcut within a specific synthetic family. The larger neural suite awaits a GPU run.

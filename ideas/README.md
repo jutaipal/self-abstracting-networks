@@ -16,6 +16,8 @@ A **wormhole in training time** is a coordinated edit that reaches the same inde
 
 **Mining paths inside a trained network.** [Measured replacements and two output moments](paths/README.md). A common feature emerged alongside stronger co-firing. Signed path changes were better indicators of whether one edge could replace a group of branches. Two output moments sometimes exposed a compact rule and exception, with a rare-case failure under weak distraction.
 
+**Matrix alternatives.** [Parallel networks, alternating edits and a rare sign switch](parallel/README.md). An edit built from noisy labels matched two-network agreement in the pilot. Multiplication exposed a hidden exception, and alternating projection recovered discrete structure on fresh cases. [Independent replication and the continuous control](parallel/BANDS.md) · [RTX 3060 testbed](parallel/README.md#run-on-the-rtx-3060)
+
 ## Earlier findings
 
 **New nonlinear result.** [Can a trained ReLU network expose the rules it missed?](nonlinear/README.md) A signed matrix of the trained layer revealed useful directions, but their activation thresholds needed revision. On a rotated synthetic problem the original network recovered 0/24 rare changes in slope, the compact refit recovered 23/24 and a direct data estimate with the same refit recovered 22/24. On handwritten digits the edit compressed the network but gave no consistent predictive gain.
