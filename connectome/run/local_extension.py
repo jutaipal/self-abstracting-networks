@@ -6,7 +6,7 @@ Exploratory: adaptive parent selection not independently validated."""
 import argparse,itertools,json
 from pathlib import Path
 import numpy as np
-from frozen_extension import seeds,extend,frozen_shuffle
+from frozen_extension import extend,frozen_shuffle
 
 
 def parent_orders(emb):
@@ -48,15 +48,15 @@ def canonical(path,n):
  other=exchange(*path,n)
  return min(path,other) if all(other) else path
 
-def enumerate_paths(a,emb,n,norm=None,width=2):
+def enumerate_paths(a,emb,n,norm=None,width=2,kernel=extend):
  if norm is None:norm=normalizer(n,parent_orders(emb))
  out={}
  # Every valid order is enumerated, so retain just the canonical keys.
- for s,e in extend(a,emb).items():
+ for s,e in kernel(a,emb).items():
   if norm((s,))!=(s,):continue
   out[(s,)]=e
   if width==2:
-   for t,f in extend(a,e).items():
+   for t,f in kernel(a,e).items():
     if norm((s,t))==(s,t):out[(s,t)]=f
  return out
 
@@ -95,18 +95,60 @@ def local_peaks(scores,n,norm=None):
   if not higher:peaks.append(root)
  return peaks
 
+def counts(d):
+ return {k:len({tuple(sorted(p)) for p in v}) for k,v in d.items()}
+
+def null_count(rng):
+ hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques=_job
+ b,_=shuffle(hub,mask,rng,steps)
+ if cliques:
+  from extension_fast import clique_counts
+  return clique_counts(b,cliques,width)
+ return counts(enumerate_paths(b,emb,n,norm,width,kernel))
+
+def simulate(job,rng,draws,workers):
+ # Linux fork shares the immutable graph and parent. Replay the same
+ # proposal stream irrespective of worker count, including serial Python.
+ import multiprocessing as mp,copy
+ global _job
+ _job=job
+ try:
+  if workers==1:return [null_count(rng) for _ in range(draws)]
+  hub,_,steps=job[:3]
+  m=int(hub.sum())
+  states=[]
+  for _ in range(draws):
+   states.append(copy.deepcopy(rng))
+   rng.integers(m,size=(steps,2))
+  with mp.get_context('fork').Pool(min(draws,workers)) as pool:
+   return pool.map(null_count,states,chunksize=1)
+ finally:
+  del _job
+
+def clique_seeds(a):
+ m=np.triu(a&a.T,1)
+ for i,j in zip(*m.nonzero()):
+  r=np.flatnonzero(m[i]&m[j])
+  for u,v in zip(*m[np.ix_(r,r)].nonzero()):
+   yield tuple(map(int,(i,j,r[u],r[v])))
+
 def test(a,emb,rng,args):
  n=len(emb[0]);mask=np.zeros_like(a)
  for p in emb:mask[np.ix_(p,p)]=True
- hub,ha=frozen_shuffle(a,mask,rng,args.swaps*int(a.sum()))
- graphs=[a]
- for _ in range(args.draws):
-  b,_=frozen_shuffle(hub,mask,rng,args.swaps*int(a.sum()));graphs.append(b)
+ shuffle,kernel=frozen_shuffle,extend
+ if getattr(args,'engine','python')=='c':
+  from extension_fast import shuffle,extend as kernel
+ steps=args.swaps*int(a.sum())
+ hub,ha=shuffle(a,mask,rng,steps)
  norm=normalizer(n,parent_orders(emb))
  width=min(2,args.depth-n)
- obs=enumerate_paths(a,emb,n,norm,width)
- def count(d):return {k:len({tuple(sorted(p)) for p in v}) for k,v in d.items()}
- cs=[count(obs)]+[count(enumerate_paths(g,emb,n,norm,width)) for g in graphs[1:]]
+ obs=enumerate_paths(a,emb,n,norm,width,kernel)
+ cliques=None
+ if n==4 and kernel is not extend and len(parent_orders(emb))==24:
+  candidate=sorted({tuple(sorted(p)) for p in emb})
+  if len(set(emb))==24*len(candidate):cliques=candidate
+ job=(hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques)
+ cs=[counts(obs)]+simulate(job,rng,args.draws,getattr(args,'workers',1))
  keys=sorted(set().union(*(c.keys() for c in cs)))
  if not keys:return []
  H=np.array([[c.get(k,0) for k in keys] for c in cs],dtype=float)
@@ -114,25 +156,38 @@ def test(a,emb,rng,args):
  if not keys:return []
  # Integer numerator keeps equal excesses exactly tied.
  Z=H.astype(np.int64)*(args.draws+1)-H.sum(0,dtype=np.int64)
- maxima=Z.max(1);scores=dict(zip(keys,Z[0]))
+ # Pooled counts keep strata invariant to the observed row label.
+ bins=np.digitize(H.mean(0),[1,4,16,64]) if getattr(args,'stratified',False) else np.zeros(len(keys),int)
+ maxima={i:Z[:,bins==i].max(1) for i in np.unique(bins)}
+ scores=dict(zip(keys,Z[0]))
  peaks=local_peaks(scores,n,norm)
  index={k:i for i,k in enumerate(keys)};rows=[]
  for k in sorted(peaks,key=lambda k:(-scores[k],k)):
-  j=index[k];p=float(np.mean(maxima>=Z[0,j]))
+  j=index[k];p=min(1.,len(maxima)*float(np.mean(maxima[bins[j]]>=Z[0,j])))
   if k not in obs:continue
-  rows.append((dict(path=k,observed=int(H[0,j]),expected=float(H[1:,j].mean()),excess=float(Z[0,j]/args.draws),p=p,hub_accepted=ha,tests=len(keys)),obs[k]))
+  rows.append((dict(path=k,observed=int(H[0,j]),expected=float(H[1:,j].mean()),excess=float(Z[0,j]/args.draws),p=p,hub_accepted=ha,tests=len(keys),strata=len(maxima)),obs[k]))
  return rows
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--draws',type=int,default=199);p.add_argument('--depth',type=int,default=10);p.add_argument('--seed',type=int,default=731);p.add_argument('--alpha',type=float,default=.05);p.add_argument('--swaps',type=int,default=30);p.add_argument('--max-tests',type=int,default=10);args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--draws',type=int,default=199);p.add_argument('--depth',type=int,default=10);p.add_argument('--seed',type=int,default=731);p.add_argument('--alpha',type=float,default=.05);p.add_argument('--swaps',type=int,default=30);p.add_argument('--max-tests',type=int,default=10)
+ p.add_argument('--engine',choices=['c','python'],default='c')
+ p.add_argument('--workers',type=int,default=1)
+ p.add_argument('--animal',choices=['worm','fly'],default='worm')
+ p.add_argument('--stage',default='higher')
+ p.add_argument('--stratified',action='store_true')
+ p.add_argument('--output',default='local_extension_results.json')
+ args=p.parse_args()
+ if args.workers<1 or (args.engine=='c' and args.depth>33):p.error('invalid workers or depth')
+
  if min(args.draws,args.swaps,args.max_tests)<1 or args.depth<6 or not 0<args.alpha<1:p.error('invalid parameters')
- if 1/(args.draws+1)>args.alpha/args.max_tests:
+ if (5 if args.stratified else 1)/(args.draws+1)>args.alpha/args.max_tests:
   p.error('increase --draws: minimum attainable p exceeds alpha / max-tests')
  from source import circuit
- a=circuit('worm','higher')[0]>0
- ss=seeds(a,4095)
+ a=circuit(args.animal,args.stage)[0]>0
+ ss=list(clique_seeds(a))
  if not ss:raise RuntimeError("no reciprocal four-node seed")
  queue=[((),[q for s in ss for q in itertools.permutations(s)])];rng=np.random.default_rng(args.seed);rows=[];tested=0
+ print("nodes",len(a),"seed sets",len(ss),flush=True)
  while queue and tested<args.max_tests:
   path,emb=queue.pop(0);n=len(emb[0])
   if n>=args.depth:continue
@@ -142,8 +197,8 @@ def main():
    r['pass']=r['p']<=r['threshold']
    r['mni']=min(len({q[i] for q in e}) for i in range(len(e[0])))
    rows.append(r);print(r,flush=True)
-   if r['pass']:queue.append((path+r['path'],e))
-  Path('local_extension_results.json').write_text(json.dumps(dict(parameters=vars(args),rows=rows,tested=tested,pending=len(queue)),indent=2))
+   if r['pass'] and r['k']<args.depth:queue.append((path+r['path'],e))
+  Path(args.output).write_text(json.dumps(dict(parameters=vars(args),rows=rows,tested=tested,pending=len(queue)),indent=2))
  print('finished',tested,'parent tests;',len(queue),'pending',flush=True)
 if __name__=='__main__':main()
 

@@ -15,7 +15,7 @@ def planted(copies=16):
  np.fill_diagonal(a,False)
  return a,emb
 
-def run(seed,control=False,noise_level="dense"):
+def run(seed,control=False,noise_level="dense",*,engine="python",workers=1,draws=59,stratified=False):
  a,emb=planted()
  a=np.pad(a,((0,32),(0,32)))
  noise=np.random.default_rng(seed+1000)
@@ -26,7 +26,7 @@ def run(seed,control=False,noise_level="dense"):
   a[8*i+noise.integers(4,8),128+noise.integers(32)]=True
   a[128+noise.integers(32),8*i+noise.integers(4,8)]=True
  rng=np.random.default_rng(seed)
- args=SimpleNamespace(draws=59,depth=10,swaps=4)
+ args=SimpleNamespace(draws=draws,depth=10,swaps=4,engine=engine,workers=workers,stratified=stratified)
  if control:
   mask=np.zeros_like(a)
   for p in emb:mask[np.ix_(p,p)]=True
