@@ -1,0 +1,25 @@
+{
+  "archive_id": "2026-12-19-dream-assay-ablation",
+  "date": "2026-12-19",
+  "conversation_title": "Find Sequence Modelling Competitions (continuation)",
+  "conversation_id": null,
+  "model_family": "GPT-6.2",
+  "model_variant": null,
+  "reasoning_effort": null,
+  "notes": "Continuation of the Find Sequence Modelling Competitions discussion. The first prompt requested an audit of possible assay-specific shortcuts. The review and subsequent experiment did not establish prohibited leakage or misconduct. Exact conversation ID, per-turn timestamps, model variant and reasoning effort unavailable. Model family GPT-6.2.",
+  "result_commit": "0ac8ac502701301f2f14aa009616c7ee80c319c8",
+  "prompts": [
+    {
+      "order": 1,
+      "text": "can you continue find sequence modelling competitions chat, it has stopped accepting my prompts\ncheck from the paper and code how the winning competitors cheated from their code. they just did something to fit to the experimental details",
+      "status": "verbatim",
+      "timestamp": null
+    },
+    {
+      "order": 2,
+      "text": "OK, try that",
+      "status": "verbatim",
+      "timestamp": null
+    }
+  ]
+}
