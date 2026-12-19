@@ -39,7 +39,7 @@ def write(path, rows):
         w.writerows(rows)
 
 
-def split(root):
+def split(root, include_reserve=False):
     info = json.loads((OLD / 'input.json').read_text())
     raw = []
     for key in ['signal', 'background']:
@@ -66,6 +66,8 @@ def split(root):
     assert hashlib.sha1(f'blob {len(blob)}\0'.encode() + blob).hexdigest() == '036357d4bcb67022d7cbb9fad7c576d196afa37a'
     hold = [row for row in pairs[25000:] if excluded.isdisjoint(row[1:])]
     groups = dict(discover=pairs[:15000], confirm=hold[:11000], evaluate=hold[11000:])
+    if include_reserve:
+        groups["reserve"] = [row for row in pairs[22000:25000] if excluded.isdisjoint(row[1:])]
     for label, group in groups.items():
         print(label, len(group), hashlib.sha256(np.array([r[0] for r in group], '<i4').tobytes()).hexdigest())
     return groups

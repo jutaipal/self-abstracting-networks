@@ -85,3 +85,7 @@ Exploratory R015 follow-up, specified after confirmation and before evaluating: 
 ### R014–15 reproduction
 
 [Results and figure](experiments/sahu_sequence_map/SOFT_RESULTS.md). Three checks passed, including explicit site enumeration and strand invariance. Clean rerun reproduced all seven numerical files byte for byte. Primary model gains 21 correct rankings on 11,455 held-out pairs.
+
+## R016 — selective residuals, 19 December 2026
+
+[Protocol](experiments/sahu_sequence_map/RESIDUAL_PROTOCOL.md). Use discovery-only cross-validation for residual selection conditional on the fixed R015 catalogue. Among 3,000 records labelled unused in R011, 2,663 remain after excluding pilot overlaps. Evaluate those separately from the known R015 panel. Parent 61d17b9.
