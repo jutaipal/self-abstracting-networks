@@ -1,0 +1,15 @@
+# Detecting a possible shortcut inside a trained network
+
+Record the following before evaluating. A proposed shortcut replaces every outgoing path from a hidden unit with one direct connection to the scalar output. A unit qualifies as a candidate only in the top eight by mean squared effect of deleting it on the training inputs, within its layer. This rejects cheaply replaceable inactive neurons. It also means every ranking shares the cost of measuring importance. All decisions use only the original network and training inputs. No target, latent factor, matched augmentation, test input or intervention label is given to the miner.
+
+## Pilot
+
+Use 16 paired seeds 19101–19116. Train four width-32 ReLU layers with the existing Adam code, then inspect steps 0, 8, 32, 128 and 256. Take a random rotation of 12 signs with a 64-dimensional identity tag, and use disjoint states from opposite parity classes for training and evaluation. Each split has 512 cases balanced on the first four signs. Train on a two-bit parent and rarer four-bit exception with label noise. Compare weak and strong tags and a strong-tag control with shuffled training labels. No test labels are used for ranking. All interventions are independent copies.
+
+Measure the signed output effect of each deletion and fit a single coefficient on the source activation to reproduce it. Compare selection by this fit with selection by binary co-firing, ordinary local derivatives, the magnitude of a product of weight matrices, and the mean over all eligible units as an exact random-choice baseline. Use identical fitted coefficients for the ranking comparison. Also score a derivative-only edit with no fitted deletion coefficient. Evaluate the first three hidden layers separately. At each step pool the three layers equally within seed. The primary comparison is at step 256 on real labels. Report results for each tag strength.
+
+The error ratio is the squared output change after replacing the original paths divided by the squared change after deleting them. Zero is perfect and one is as bad as deletion. Count a functional shortcut if it leaves at most 10% of the squared deletion effect on unseen rows. Also measure the actual change in target MSE, including on the rare subset. For a stronger interpretation, inspect which selected sources correlate with the known parent or exception after selection. A faithful shortcut could preserve a mistake or carry an unrelated signal.
+
+## Mechanism
+
+Decompose each finite output change by its next-layer branches using the exact secant slope of every intervening ReLU. Their sum must equal the recomputed deletion effect. Quantify whether several branches contribute and whether their deviations cancel. Compare activity and path statistics over training, including a fixed source traced retrospectively from the final choice. Final selection cannot be used as a prospective early stopping rule. A direct bypass is a change of representation. Reduced time to train or to infer remains a separate question.
