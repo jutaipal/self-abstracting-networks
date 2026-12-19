@@ -1,6 +1,6 @@
 # Research continuation on the ideas branch
 
-These eight messages follow entry 13 in [the original archive](README.md). The final request is dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
+These ten research messages follow entry 13 in [the original archive](README.md). The final three requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
 
 ## 14
 
@@ -52,4 +52,16 @@ try to find pattern for the wormhole, how the network cannot naturally traverse
 
 ```text
 should we rerun larger test on my mac or rtx3060 on my linux? if so, give me code to run as in other chats
+```
+
+## 22
+
+```text
+OK, can you also check if circular paths in real brains could be what resolves the wormholes
+```
+
+## 23
+
+```text
+OK, can you redo the test, think also if the circular paths is what is all that is needed for the wormhole traverse
 ```
