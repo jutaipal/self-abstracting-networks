@@ -19,7 +19,7 @@ def canonical(path,n):
  w=(x&low)|((x>>n)<< (n+1))
  w|=((y>>(2*n+1))&1)<<n
  w|=((y>>n)&1)<<(2*n+1)
- return min(path,(z,w))
+ return min(path,(z,w)) if z else path
 
 def enumerate_paths(a,emb,n):
  out={}
@@ -36,6 +36,7 @@ def neighbours(path,n):
   for bit in range(2*(n+i)):
    q=list(path);q[i]=s^(1<<bit)
    if q[0]==0:continue
+   if len(q)==2 and not q[1]:continue
    yield canonical(tuple(q),n)
  if len(path)==2:
   x,y=path;low=(1<<n)-1
