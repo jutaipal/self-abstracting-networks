@@ -5,11 +5,7 @@ No confirmatory p-values: seed and beam selected on observed data."""
 import argparse,itertools,json
 from pathlib import Path
 import numpy as np
-from source import circuit
-from conditional_screen import decode
-from branch_null import randomise
 def seeds(a,code):
- target=decode(code,4)
  # Fully reciprocal clique has a unique unordered representation.
  if code!=4095:raise ValueError('pilot supports reciprocal clique 4095 only')
  mutual=a&a.T
@@ -43,6 +39,7 @@ def extend(a,embeddings):
    out.setdefault(sig,[]).append(p+(v,))
  return out
 def main():
+ from source import circuit
  p=argparse.ArgumentParser();p.add_argument('--draws',type=int,default=19);p.add_argument('--depth',type=int,default=10);p.add_argument('--beam',type=int,default=3);p.add_argument('--seed',type=int,default=729);args=p.parse_args()
  a=(circuit('worm','higher')[0]>0);ss=seeds(a,4095)
  if not ss:raise RuntimeError('no seed')
@@ -77,3 +74,4 @@ def main():
   Path('frozen_extension_results.json').write_text(json.dumps(dict(parameters=vars(args),seeds=ss,rows=rows),indent=2))
   if not beam:break
 if __name__=='__main__':main()
+

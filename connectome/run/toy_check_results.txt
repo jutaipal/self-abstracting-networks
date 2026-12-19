@@ -1,0 +1,20 @@
+731 False sparse {'path': (22,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.016666666666666666, 'hub_accepted': 239, 'tests': 39}
+731 False sparse {'path': (16, 3601), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.03333333333333333, 'hub_accepted': 130, 'tests': 73}
+[4, 5]
+731 True sparse {'path': (1, 512), 'observed': 56, 'expected': 49.3728813559322, 'excess': 6.627118644067797, 'p': 0.31666666666666665, 'hub_accepted': 235, 'tests': 37}
+[4]
+731 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.6440677966101694, 'excess': 20.35593220338983, 'p': 0.03333333333333333, 'hub_accepted': 313, 'tests': 38}
+[4]
+731 True dense {'path': (1, 16), 'observed': 73, 'expected': 61.389830508474574, 'excess': 11.610169491525424, 'p': 0.15, 'hub_accepted': 324, 'tests': 35}
+[4]
+732 False sparse {'path': (18, 604), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.016666666666666666, 'hub_accepted': 235, 'tests': 43}
+732 False sparse {'path': (48, 14400), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.016666666666666666, 'hub_accepted': 47, 'tests': 39}
+exact planted sets 16 of 16, total 16
+[4, 6, 8]
+732 True sparse {'path': (1, 16), 'observed': 60, 'expected': 52.6271186440678, 'excess': 7.372881355932203, 'p': 0.36666666666666664, 'hub_accepted': 213, 'tests': 37}
+[4]
+732 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.8135593220338984, 'excess': 20.1864406779661, 'p': 0.016666666666666666, 'hub_accepted': 282, 'tests': 40}
+732 False dense {'path': (3228,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.08333333333333333, 'hub_accepted': 168, 'tests': 232}
+[4, 6]
+732 True dense {'path': (1, 2), 'observed': 48, 'expected': 44.016949152542374, 'excess': 3.983050847457627, 'p': 0.75, 'hub_accepted': 300, 'tests': 35}
+[4]
