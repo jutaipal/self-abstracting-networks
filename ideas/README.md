@@ -14,6 +14,8 @@ The [projection experiments](../replay_lab/REPORT.md) exposed a missing step. Su
 
 A **wormhole in training time** is a coordinated edit that reaches the same independently verified behaviour sooner, including discovery and checking costs. Known identities such as composition, inverse images and distributivity suggest which edits to try. [A small graph test](routes/README.md) separates knowing the right answer as an evaluator from using it as a learner. It tests discovery within a given family. Discovering the family itself remains a separate objective.
 
+**Mining paths inside a trained network.** [Measured replacements and two output moments](paths/README.md). A common feature emerged alongside stronger co-firing. Signed path changes were better indicators of whether one edge could replace a group of branches. Two output moments sometimes exposed a compact rule and exception, with a rare-case failure under weak distraction.
+
 ## Earlier findings
 
 **New nonlinear result.** [Can a trained ReLU network expose the rules it missed?](nonlinear/README.md) A signed matrix of the trained layer revealed useful directions, but their activation thresholds needed revision. On a rotated synthetic problem the original network recovered 0/24 rare changes in slope, the compact refit recovered 23/24 and a direct data estimate with the same refit recovered 22/24. On handwritten digits the edit compressed the network but gave no consistent predictive gain.

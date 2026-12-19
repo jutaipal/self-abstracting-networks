@@ -1,0 +1,2411 @@
+section	task	step	metric	seeds	mean	se	method	layer	hinges
+fixed_source	shuffled	0	ratio	16	0.35022423	0.041922645			
+fixed_source	shuffled	0	parent	16	0.081546865	0.0072145816			
+fixed_source	shuffled	0	exception	16	0.065055371	0.0074938713			
+fixed_source	shuffled	0	cofire	16	0.2721057	0.01106173			
+fixed_source	shuffled	0	distant	16	0.23970035	0.011649138			
+fixed_source	shuffled	0	cancel	16	0.10894641	0.031409392			
+fixed_source	shuffled	8	ratio	16	0.37983399	0.024234461			
+fixed_source	shuffled	8	parent	16	0.077300535	0.0079725268			
+fixed_source	shuffled	8	exception	16	0.063016756	0.0076448025			
+fixed_source	shuffled	8	cofire	16	0.27534634	0.0088114589			
+fixed_source	shuffled	8	distant	16	0.24377656	0.0096604931			
+fixed_source	shuffled	8	cancel	16	0.12252146	0.03068293			
+fixed_source	shuffled	32	ratio	16	0.25825075	0.025748469			
+fixed_source	shuffled	32	parent	16	0.087154732	0.008697822			
+fixed_source	shuffled	32	exception	16	0.060184186	0.0059677879			
+fixed_source	shuffled	32	cofire	16	0.29146548	0.0084761113			
+fixed_source	shuffled	32	distant	16	0.25005374	0.01147116			
+fixed_source	shuffled	32	cancel	16	-0.065812665	0.04466263			
+fixed_source	shuffled	128	ratio	16	0.28895295	0.022286726			
+fixed_source	shuffled	128	parent	16	0.093968262	0.009094146			
+fixed_source	shuffled	128	exception	16	0.060160538	0.0060450755			
+fixed_source	shuffled	128	cofire	16	0.29916181	0.0081800741			
+fixed_source	shuffled	128	distant	16	0.25759586	0.010441704			
+fixed_source	shuffled	128	cancel	16	-0.059390032	0.040399184			
+fixed_source	shuffled	256	ratio	16	0.29009694	0.022418299			
+fixed_source	shuffled	256	parent	16	0.093787599	0.0091183806			
+fixed_source	shuffled	256	exception	16	0.060275926	0.0060583872			
+fixed_source	shuffled	256	cofire	16	0.29934691	0.0083949178			
+fixed_source	shuffled	256	distant	16	0.25796631	0.010615373			
+fixed_source	shuffled	256	cancel	16	-0.065060875	0.040093792			
+fixed_source	strong	0	ratio	16	0.42885957	0.058264965			
+fixed_source	strong	0	parent	16	0.11867099	0.012978576			
+fixed_source	strong	0	exception	16	0.058782722	0.0064444665			
+fixed_source	strong	0	cofire	16	0.27679888	0.014696009			
+fixed_source	strong	0	distant	16	0.22944515	0.015859496			
+fixed_source	strong	0	cancel	16	0.095850768	0.037126229			
+fixed_source	strong	8	ratio	16	0.33991156	0.0342074			
+fixed_source	strong	8	parent	16	0.22167442	0.013932038			
+fixed_source	strong	8	exception	16	0.058183406	0.0062781385			
+fixed_source	strong	8	cofire	16	0.3244064	0.013476667			
+fixed_source	strong	8	distant	16	0.27700526	0.013412053			
+fixed_source	strong	8	cancel	16	0.0084611949	0.051648247			
+fixed_source	strong	32	ratio	16	0.2401869	0.018577509			
+fixed_source	strong	32	parent	16	0.4211467	0.021200896			
+fixed_source	strong	32	exception	16	0.069362011	0.0087430728			
+fixed_source	strong	32	cofire	16	0.3954254	0.015013481			
+fixed_source	strong	32	distant	16	0.36925688	0.016978949			
+fixed_source	strong	32	cancel	16	-0.36015365	0.054700122			
+fixed_source	strong	128	ratio	16	0.26159076	0.015237845			
+fixed_source	strong	128	parent	16	0.44586288	0.023129598			
+fixed_source	strong	128	exception	16	0.083618681	0.0094659851			
+fixed_source	strong	128	cofire	16	0.38844406	0.013016499			
+fixed_source	strong	128	distant	16	0.36427556	0.014965625			
+fixed_source	strong	128	cancel	16	-0.36027548	0.055610523			
+fixed_source	strong	256	ratio	16	0.26283843	0.015212562			
+fixed_source	strong	256	parent	16	0.44468526	0.02303016			
+fixed_source	strong	256	exception	16	0.083834653	0.0095306249			
+fixed_source	strong	256	cofire	16	0.38758808	0.012791236			
+fixed_source	strong	256	distant	16	0.36207486	0.015006575			
+fixed_source	strong	256	cancel	16	-0.35381712	0.054158946			
+fixed_source	weak	0	ratio	16	0.4355316	0.040792151			
+fixed_source	weak	0	parent	16	0.18565184	0.017317241			
+fixed_source	weak	0	exception	16	0.10866407	0.0069667776			
+fixed_source	weak	0	cofire	16	0.33324036	0.011282892			
+fixed_source	weak	0	distant	16	0.27548505	0.0095338257			
+fixed_source	weak	0	cancel	16	0.13355887	0.034958658			
+fixed_source	weak	8	ratio	16	0.19607739	0.02613124			
+fixed_source	weak	8	parent	16	0.42279102	0.028986826			
+fixed_source	weak	8	exception	16	0.084219223	0.0058418208			
+fixed_source	weak	8	cofire	16	0.43137729	0.018858099			
+fixed_source	weak	8	distant	16	0.39504743	0.021912692			
+fixed_source	weak	8	cancel	16	0.0612036	0.050039461			
+fixed_source	weak	32	ratio	16	0.19058691	0.016917477			
+fixed_source	weak	32	parent	16	0.64064583	0.037203174			
+fixed_source	weak	32	exception	16	0.099176152	0.0088143205			
+fixed_source	weak	32	cofire	16	0.57481186	0.016953753			
+fixed_source	weak	32	distant	16	0.53709326	0.019921303			
+fixed_source	weak	32	cancel	16	-0.69519844	0.12149704			
+fixed_source	weak	128	ratio	16	0.18437739	0.011267195			
+fixed_source	weak	128	parent	16	0.6371889	0.036214883			
+fixed_source	weak	128	exception	16	0.10769219	0.0092900315			
+fixed_source	weak	128	cofire	16	0.5834453	0.020295424			
+fixed_source	weak	128	distant	16	0.54119908	0.023769227			
+fixed_source	weak	128	cancel	16	-0.46393047	0.12480462			
+fixed_source	weak	256	ratio	16	0.18966119	0.012536763			
+fixed_source	weak	256	parent	16	0.62612152	0.036092448			
+fixed_source	weak	256	exception	16	0.1063558	0.0087575564			
+fixed_source	weak	256	cofire	16	0.57398706	0.022043403			
+fixed_source	weak	256	distant	16	0.53026657	0.024448672			
+fixed_source	weak	256	cancel	16	-0.34939244	0.11409828			
+individual	shuffled		ratio	16	0.58606612	0.024737784	cofire		
+individual	shuffled		success	16	0.125	0.041666667	cofire		
+individual	shuffled		delta	16	0.0029216866	0.0056395065	cofire		
+individual	shuffled		rare_delta	16	-0.0053668166	0.028443437	cofire		
+individual	shuffled		alignment	16	0.10845523	0.0077368249	cofire		
+individual	shuffled		distortion	16	0.063209486	0.0080956543	cofire		
+individual	shuffled		ratio	16	0.30787445	0.023218437	derivative		
+individual	shuffled		success	16	0.27083333	0.045325469	derivative		
+individual	shuffled		delta	16	0.0054211538	0.0063515561	derivative		
+individual	shuffled		rare_delta	16	0.0098462538	0.021215066	derivative		
+individual	shuffled		alignment	16	0.10583265	0.008444748	derivative		
+individual	shuffled		distortion	16	0.029208636	0.0033248057	derivative		
+individual	shuffled		ratio	16	0.29009694	0.022418299	finite		
+individual	shuffled		success	16	0.29166667	0.041666667	finite		
+individual	shuffled		delta	16	0.01428512	0.0058237935	finite		
+individual	shuffled		rare_delta	16	0.0032004353	0.021494138	finite		
+individual	shuffled		alignment	16	0.10569434	0.007742899	finite		
+individual	shuffled		distortion	16	0.033047367	0.0057746786	finite		
+individual	shuffled		ratio	16	0.32555068	0.026340398	gradient_only		
+individual	shuffled		success	16	0.29166667	0.041666667	gradient_only		
+individual	shuffled		delta	16	0.0068107434	0.0059237703	gradient_only		
+individual	shuffled		rare_delta	16	0.051205482	0.021189387	gradient_only		
+individual	shuffled		alignment	16	0.10583265	0.008444748	gradient_only		
+individual	shuffled		distortion	16	0.031442656	0.0039594835	gradient_only		
+individual	shuffled		ratio	16	0.56088462	0.03532818	impact		
+individual	shuffled		success	16	0.16666667	0.043033148	impact		
+individual	shuffled		delta	16	0.022630208	0.0078779016	impact		
+individual	shuffled		rare_delta	16	-0.042165892	0.040607334	impact		
+individual	shuffled		alignment	16	0.1277894	0.014386587	impact		
+individual	shuffled		distortion	16	0.089920018	0.009344845	impact		
+individual	shuffled		ratio	16	0.57658783	0.02193928	random		
+individual	shuffled		success	16	0.109375	0.023408547	random		
+individual	shuffled		delta	16	-0.0019142794	0.0026350105	random		
+individual	shuffled		rare_delta	16	-0.0066138006	0.021555033	random		
+individual	shuffled		alignment	16	0.11057462	0.0054750165	random		
+individual	shuffled		distortion	16	0.056783681	0.0039388964	random		
+individual	shuffled		ratio	16	0.43091163	0.032331281	weights		
+individual	shuffled		success	16	0.20833333	0.051594932	weights		
+individual	shuffled		delta	16	-0.0037341731	0.0055909796	weights		
+individual	shuffled		rare_delta	16	-0.024756515	0.033494012	weights		
+individual	shuffled		alignment	16	0.096423515	0.0082314116	weights		
+individual	shuffled		distortion	16	0.048891811	0.0083914866	weights		
+individual	strong		ratio	16	0.44500395	0.019477089	cofire		
+individual	strong		success	16	0.0625	0.033592741	cofire		
+individual	strong		delta	16	0.0066927524	0.0033608556	cofire		
+individual	strong		rare_delta	16	0.068432275	0.037398946	cofire		
+individual	strong		alignment	16	0.43277138	0.025369445	cofire		
+individual	strong		distortion	16	0.02701338	0.0012956007	cofire		
+individual	strong		ratio	16	0.28171548	0.014905586	derivative		
+individual	strong		success	16	0.16666667	0.043033148	derivative		
+individual	strong		delta	16	0.0087680672	0.0020608453	derivative		
+individual	strong		rare_delta	16	0.033819987	0.027540624	derivative		
+individual	strong		alignment	16	0.44447287	0.023335568	derivative		
+individual	strong		distortion	16	0.025040613	0.0020009841	derivative		
+individual	strong		ratio	16	0.26283843	0.015212562	finite		
+individual	strong		success	16	0.22916667	0.039892796	finite		
+individual	strong		delta	16	0.006501878	0.0023048165	finite		
+individual	strong		rare_delta	16	0.033021413	0.029492967	finite		
+individual	strong		alignment	16	0.44612001	0.022766263	finite		
+individual	strong		distortion	16	0.023432575	0.0018268058	finite		
+individual	strong		ratio	16	0.29659703	0.015989438	gradient_only		
+individual	strong		success	16	0.16666667	0.043033148	gradient_only		
+individual	strong		delta	16	0.011087765	0.0020340386	gradient_only		
+individual	strong		rare_delta	16	0.042862558	0.034605152	gradient_only		
+individual	strong		alignment	16	0.44447287	0.023335568	gradient_only		
+individual	strong		distortion	16	0.027723803	0.0026452903	gradient_only		
+individual	strong		ratio	16	0.38835427	0.039614616	impact		
+individual	strong		success	16	0.14583333	0.042695628	impact		
+individual	strong		delta	16	0.01798948	0.0036046966	impact		
+individual	strong		rare_delta	16	0.040387133	0.044075697	impact		
+individual	strong		alignment	16	0.46883081	0.026158213	impact		
+individual	strong		distortion	16	0.045373711	0.0042845777	impact		
+individual	strong		ratio	16	0.54428296	0.0221945	random		
+individual	strong		success	16	0.067708333	0.016525006	random		
+individual	strong		delta	16	0.0079933642	0.0014655685	random		
+individual	strong		rare_delta	16	0.045692637	0.013266957	random		
+individual	strong		alignment	16	0.31346258	0.011562938	random		
+individual	strong		distortion	16	0.02984306	0.001695812	random		
+individual	strong		ratio	16	0.43635683	0.03947318	weights		
+individual	strong		success	16	0.14583333	0.042695628	weights		
+individual	strong		delta	16	0.010438968	0.0027409753	weights		
+individual	strong		rare_delta	16	0.10585564	0.039307806	weights		
+individual	strong		alignment	16	0.33566198	0.025763717	weights		
+individual	strong		distortion	16	0.030936354	0.0032792426	weights		
+individual	weak		ratio	16	0.34696304	0.034161615	cofire		
+individual	weak		success	16	0.3125	0.047810874	cofire		
+individual	weak		delta	16	0.022716791	0.0027495924	cofire		
+individual	weak		rare_delta	16	0.10635462	0.023053959	cofire		
+individual	weak		alignment	16	0.70209672	0.025279413	cofire		
+individual	weak		distortion	16	0.023085913	0.0032954535	cofire		
+individual	weak		ratio	16	0.19787027	0.014556127	derivative		
+individual	weak		success	16	0.4375	0.039892796	derivative		
+individual	weak		delta	16	0.021532348	0.003880729	derivative		
+individual	weak		rare_delta	16	0.080989993	0.029906995	derivative		
+individual	weak		alignment	16	0.64991522	0.032372565	derivative		
+individual	weak		distortion	16	0.019803469	0.0030693117	derivative		
+individual	weak		ratio	16	0.18966119	0.012536763	finite		
+individual	weak		success	16	0.4375	0.039892796	finite		
+individual	weak		delta	16	0.018804668	0.0031799422	finite		
+individual	weak		rare_delta	16	0.045368606	0.023429903	finite		
+individual	weak		alignment	16	0.63050906	0.033088276	finite		
+individual	weak		distortion	16	0.017186546	0.0025557176	finite		
+individual	weak		ratio	16	0.2050449	0.016072122	gradient_only		
+individual	weak		success	16	0.41666667	0.0372678	gradient_only		
+individual	weak		delta	16	0.023012599	0.0043466711	gradient_only		
+individual	weak		rare_delta	16	0.072372792	0.025894276	gradient_only		
+individual	weak		alignment	16	0.64991522	0.032372565	gradient_only		
+individual	weak		distortion	16	0.020762317	0.0033004946	gradient_only		
+individual	weak		ratio	16	0.30312066	0.030262548	impact		
+individual	weak		success	16	0.35416667	0.03687755	impact		
+individual	weak		delta	16	0.051850679	0.0061008535	impact		
+individual	weak		rare_delta	16	0.21878935	0.053826771	impact		
+individual	weak		alignment	16	0.70683315	0.029276801	impact		
+individual	weak		distortion	16	0.050906533	0.0066327413	impact		
+individual	weak		ratio	16	0.49032619	0.020489526	random		
+individual	weak		success	16	0.13802083	0.019661027	random		
+individual	weak		delta	16	0.025198017	0.00162541	random		
+individual	weak		rare_delta	16	0.1321875	0.014596028	random		
+individual	weak		alignment	16	0.51923084	0.012746289	random		
+individual	weak		distortion	16	0.027106439	0.0014103143	random		
+individual	weak		ratio	16	0.42345991	0.042317428	weights		
+individual	weak		success	16	0.22916667	0.058679528	weights		
+individual	weak		delta	16	0.018560974	0.0022430256	weights		
+individual	weak		rare_delta	16	0.11020827	0.022059148	weights		
+individual	weak		alignment	16	0.48478888	0.034179991	weights		
+individual	weak		distortion	16	0.020131838	0.0018710298	weights		
+layers	shuffled		ratio	16	0.56089704	0.039343755		1	
+layers	shuffled		success	16	0	0		1	
+layers	shuffled		alignment	16	0.13505603	0.013352233		1	
+layers	shuffled		cancel	16	-0.19625857	0.1131771		1	
+layers	shuffled		breadth	16	8.6778563	0.82477093		1	
+layers	shuffled		ratio	16	0.24241218	0.030382164		2	
+layers	shuffled		success	16	0.0625	0.0625		2	
+layers	shuffled		alignment	16	0.085205237	0.010527505		2	
+layers	shuffled		cancel	16	-0.10265461	0.087755282		2	
+layers	shuffled		breadth	16	6.410194	0.76007227		2	
+layers	shuffled		ratio	16	0.066981583	0.013029603		3	
+layers	shuffled		success	16	0.8125	0.10077822		3	
+layers	shuffled		alignment	16	0.096821745	0.012828764		3	
+layers	shuffled		cancel	16	0.10373056	0.049270066		3	
+layers	shuffled		breadth	16	5.6935666	0.50464186		3	
+layers	strong		ratio	16	0.42121232	0.028408979		1	
+layers	strong		success	16	0	0		1	
+layers	strong		alignment	16	0.42889211	0.039194619		1	
+layers	strong		cancel	16	-0.5025628	0.094675042		1	
+layers	strong		breadth	16	8.0999164	0.77529763		1	
+layers	strong		ratio	16	0.27935605	0.03325504		2	
+layers	strong		success	16	0.0625	0.0625		2	
+layers	strong		alignment	16	0.47765223	0.039527886		2	
+layers	strong		cancel	16	-0.46555529	0.1048898		2	
+layers	strong		breadth	16	4.9903603	0.70298466		2	
+layers	strong		ratio	16	0.087946923	0.015602104		3	
+layers	strong		success	16	0.625	0.125		3	
+layers	strong		alignment	16	0.43181569	0.054193939		3	
+layers	strong		cancel	16	-0.093333255	0.083739234		3	
+layers	strong		breadth	16	4.7878516	0.46942572		3	
+layers	weak		ratio	16	0.37497497	0.022004014		1	
+layers	weak		success	16	0	0		1	
+layers	weak		alignment	16	0.57292462	0.046623339		1	
+layers	weak		cancel	16	-0.69424968	0.23554684		1	
+layers	weak		breadth	16	7.2174628	0.64975805		1	
+layers	weak		ratio	16	0.14600712	0.021496		2	
+layers	weak		success	16	0.375	0.125		2	
+layers	weak		alignment	16	0.64274178	0.052089663		2	
+layers	weak		cancel	16	-0.1378703	0.092486042		2	
+layers	weak		breadth	16	4.5612261	0.48951452		2	
+layers	weak		ratio	16	0.048001458	0.0064908034		3	
+layers	weak		success	16	0.9375	0.0625		3	
+layers	weak		alignment	16	0.6758608	0.048073013		3	
+layers	weak		cancel	16	-0.21605733	0.14225398		3	
+layers	weak		breadth	16	4.5477837	0.68701699		3	
+complement	shuffled		mse	16	0.85907747	0.01242188	activation	0	1
+complement	shuffled		rare	16	1.8632652	0.053611989	activation	0	1
+complement	shuffled		parent	16	-0.0050224997	0.0096565733	activation	0	1
+complement	shuffled		exception	16	-0.0028881266	0.006850917	activation	0	1
+complement	shuffled		relative	16	1.0082784	0.017356619	activation	0	1
+complement	shuffled		mse	16	0.86141788	0.012650533	activation	0	2
+complement	shuffled		rare	16	1.8720009	0.0504764	activation	0	2
+complement	shuffled		parent	16	-0.0028973406	0.0098815543	activation	0	2
+complement	shuffled		exception	16	-0.0019993488	0.0069360458	activation	0	2
+complement	shuffled		relative	16	1.0173752	0.017738017	activation	0	2
+complement	shuffled		mse	16	0.87288628	0.013856837	activation	0	4
+complement	shuffled		rare	16	1.8893789	0.059922682	activation	0	4
+complement	shuffled		parent	16	-0.0035044013	0.010492301	activation	0	4
+complement	shuffled		exception	16	-0.003636778	0.0076369132	activation	0	4
+complement	shuffled		relative	16	1.0418646	0.018187065	activation	0	4
+complement	shuffled		mse	16	0.86086682	0.01148712	cofire	0	1
+complement	shuffled		rare	16	1.8829153	0.058986289	cofire	0	1
+complement	shuffled		parent	16	-0.0025638125	0.0087942784	cofire	0	1
+complement	shuffled		exception	16	-0.0044207162	0.0064539639	cofire	0	1
+complement	shuffled		relative	16	1.0024547	0.017579682	cofire	0	1
+complement	shuffled		mse	16	0.86530462	0.011433936	cofire	0	2
+complement	shuffled		rare	16	1.8693846	0.059644515	cofire	0	2
+complement	shuffled		parent	16	-0.0029668721	0.0089843543	cofire	0	2
+complement	shuffled		exception	16	-0.003002417	0.0062491911	cofire	0	2
+complement	shuffled		relative	16	1.0082819	0.017869053	cofire	0	2
+complement	shuffled		mse	16	0.87306907	0.010152368	cofire	0	4
+complement	shuffled		rare	16	1.8800778	0.063866215	cofire	0	4
+complement	shuffled		parent	16	-0.0030596418	0.0086425215	cofire	0	4
+complement	shuffled		exception	16	-0.0029744134	0.0064966036	cofire	0	4
+complement	shuffled		relative	16	1.0259659	0.017414126	cofire	0	4
+complement	shuffled		mse	16	0.85241819	0.011881298	linear	0	0
+complement	shuffled		rare	16	1.8579082	0.053710408	linear	0	0
+complement	shuffled		parent	16	-0.0043491367	0.0093492429	linear	0	0
+complement	shuffled		exception	16	-0.0022229103	0.0059630133	linear	0	0
+complement	shuffled		relative	16	0.99769835	0.016754111	linear	0	0
+complement	shuffled		mse	16	0.9057173	0.010831422	output	0	1
+complement	shuffled		rare	16	1.8326089	0.062713959	output	0	1
+complement	shuffled		parent	16	0.002929916	0.0086366777	output	0	1
+complement	shuffled		exception	16	0.0049657922	0.0083534521	output	0	1
+complement	shuffled		relative	16	1.1338586	0.021075069	output	0	1
+complement	shuffled		mse	16	0.94007871	0.011621634	output	0	2
+complement	shuffled		rare	16	1.8227242	0.090067738	output	0	2
+complement	shuffled		parent	16	0.0027047405	0.0088152534	output	0	2
+complement	shuffled		exception	16	0.0026953573	0.0116367	output	0	2
+complement	shuffled		relative	16	1.2165789	0.02446276	output	0	2
+complement	shuffled		mse	16	0.94916987	0.013919554	output	0	4
+complement	shuffled		rare	16	1.7008093	0.089186264	output	0	4
+complement	shuffled		parent	16	0.003888603	0.0095164397	output	0	4
+complement	shuffled		exception	16	0.016829945	0.013957324	output	0	4
+complement	shuffled		relative	16	1.2544476	0.024372645	output	0	4
+complement	shuffled		mse	16	0.88614049	0.01306755	paths	0	1
+complement	shuffled		rare	16	1.8999943	0.055519843	paths	0	1
+complement	shuffled		parent	16	-0.0060995595	0.0087490753	paths	0	1
+complement	shuffled		exception	16	-0.004161812	0.0072735812	paths	0	1
+complement	shuffled		relative	16	0.96721485	0.016717726	paths	0	1
+complement	shuffled		mse	16	0.89805922	0.012959895	paths	0	2
+complement	shuffled		rare	16	1.8988472	0.053165448	paths	0	2
+complement	shuffled		parent	16	-0.0061865946	0.0079828705	paths	0	2
+complement	shuffled		exception	16	-0.0033118224	0.006643882	paths	0	2
+complement	shuffled		relative	16	0.970935	0.015891445	paths	0	2
+complement	shuffled		mse	16	0.90918086	0.013043993	paths	0	4
+complement	shuffled		rare	16	1.921186	0.058095024	paths	0	4
+complement	shuffled		parent	16	-0.0028144013	0.0085235289	paths	0	4
+complement	shuffled		exception	16	-0.003144608	0.0075393561	paths	0	4
+complement	shuffled		relative	16	0.97581161	0.016055318	paths	0	4
+complement	shuffled		mse	16	0.86574127	0.015100986	random	0	1
+complement	shuffled		rare	16	1.8609554	0.06197948	random	0	1
+complement	shuffled		parent	16	-0.00094869505	0.0099173424	random	0	1
+complement	shuffled		exception	16	0.0037926299	0.0088057533	random	0	1
+complement	shuffled		relative	16	1.0389747	0.023929028	random	0	1
+complement	shuffled		mse	16	0.87277862	0.015923492	random	0	2
+complement	shuffled		rare	16	1.862171	0.06263056	random	0	2
+complement	shuffled		parent	16	0.00076979018	0.0097837704	random	0	2
+complement	shuffled		exception	16	0.0059717879	0.0097639816	random	0	2
+complement	shuffled		relative	16	1.055543	0.023456639	random	0	2
+complement	shuffled		mse	16	0.88319867	0.015462407	random	0	4
+complement	shuffled		rare	16	1.862362	0.060000333	random	0	4
+complement	shuffled		parent	16	0.00048859278	0.0096526443	random	0	4
+complement	shuffled		exception	16	0.0054925907	0.0097205589	random	0	4
+complement	shuffled		relative	16	1.0857639	0.023690309	random	0	4
+complement	shuffled		mse	16	0.93712438	0.014414241	activation	1	1
+complement	shuffled		rare	16	1.9295909	0.067019552	activation	1	1
+complement	shuffled		parent	16	-0.020113028	0.011609017	activation	1	1
+complement	shuffled		exception	16	-0.01115471	0.0065718792	activation	1	1
+complement	shuffled		relative	16	0.80209856	0.021962076	activation	1	1
+complement	shuffled		mse	16	0.94438464	0.014322581	activation	1	2
+complement	shuffled		rare	16	1.9297496	0.062204807	activation	1	2
+complement	shuffled		parent	16	-0.020411985	0.011617588	activation	1	2
+complement	shuffled		exception	16	-0.0094608289	0.0066306366	activation	1	2
+complement	shuffled		relative	16	0.81613314	0.022402064	activation	1	2
+complement	shuffled		mse	16	0.9479828	0.014393673	activation	1	4
+complement	shuffled		rare	16	1.9307691	0.060614126	activation	1	4
+complement	shuffled		parent	16	-0.019166754	0.011673525	activation	1	4
+complement	shuffled		exception	16	-0.008059572	0.0069727905	activation	1	4
+complement	shuffled		relative	16	0.82537426	0.023036434	activation	1	4
+complement	shuffled		mse	16	0.94168099	0.015147818	cofire	1	1
+complement	shuffled		rare	16	1.9233067	0.077225082	cofire	1	1
+complement	shuffled		parent	16	-0.021064097	0.01110228	cofire	1	1
+complement	shuffled		exception	16	-0.010361183	0.0083342145	cofire	1	1
+complement	shuffled		relative	16	0.78574383	0.016687358	cofire	1	1
+complement	shuffled		mse	16	0.95501088	0.016003578	cofire	1	2
+complement	shuffled		rare	16	1.9183297	0.077126527	cofire	1	2
+complement	shuffled		parent	16	-0.022871579	0.01172359	cofire	1	2
+complement	shuffled		exception	16	-0.0090802412	0.0088837284	cofire	1	2
+complement	shuffled		relative	16	0.79329963	0.020791311	cofire	1	2
+complement	shuffled		mse	16	0.96218456	0.015398729	cofire	1	4
+complement	shuffled		rare	16	1.9209407	0.077618563	cofire	1	4
+complement	shuffled		parent	16	-0.021683414	0.011327253	cofire	1	4
+complement	shuffled		exception	16	-0.0079594623	0.0083053977	cofire	1	4
+complement	shuffled		relative	16	0.8018121	0.018728404	cofire	1	4
+complement	shuffled		mse	16	0.92488156	0.014663687	linear	1	0
+complement	shuffled		rare	16	1.9205071	0.064692796	linear	1	0
+complement	shuffled		parent	16	-0.018555587	0.011697026	linear	1	0
+complement	shuffled		exception	16	-0.009062351	0.0061018446	linear	1	0
+complement	shuffled		relative	16	0.80250225	0.019523795	linear	1	0
+complement	shuffled		mse	16	0.95870856	0.013554896	output	1	1
+complement	shuffled		rare	16	1.9245544	0.06844136	output	1	1
+complement	shuffled		parent	16	-0.016542598	0.01175506	output	1	1
+complement	shuffled		exception	16	-0.0084324504	0.0077578853	output	1	1
+complement	shuffled		relative	16	0.78219385	0.019913828	output	1	1
+complement	shuffled		mse	16	0.98495337	0.013078298	output	1	2
+complement	shuffled		rare	16	1.9553937	0.074889122	output	1	2
+complement	shuffled		parent	16	-0.019447448	0.011616696	output	1	2
+complement	shuffled		exception	16	-0.01287686	0.0086990449	output	1	2
+complement	shuffled		relative	16	0.77930503	0.022521182	output	1	2
+complement	shuffled		mse	16	0.9990774	0.01523139	output	1	4
+complement	shuffled		rare	16	1.9249876	0.078774851	output	1	4
+complement	shuffled		parent	16	-0.020189451	0.011559631	output	1	4
+complement	shuffled		exception	16	-0.010056075	0.0096594612	output	1	4
+complement	shuffled		relative	16	0.77282417	0.02144656	output	1	4
+complement	shuffled		mse	16	0.9884382	0.018573276	paths	1	1
+complement	shuffled		rare	16	1.9404124	0.073614537	paths	1	1
+complement	shuffled		parent	16	-0.016814463	0.012524998	paths	1	1
+complement	shuffled		exception	16	-0.0017280468	0.0086478116	paths	1	1
+complement	shuffled		relative	16	0.73064154	0.027085793	paths	1	1
+complement	shuffled		mse	16	1.0205215	0.020919063	paths	1	2
+complement	shuffled		rare	16	1.9719552	0.080522468	paths	1	2
+complement	shuffled		parent	16	-0.017543826	0.013135695	paths	1	2
+complement	shuffled		exception	16	-0.002394929	0.010447137	paths	1	2
+complement	shuffled		relative	16	0.6934294	0.027768456	paths	1	2
+complement	shuffled		mse	16	1.0477754	0.017588702	paths	1	4
+complement	shuffled		rare	16	2.0003004	0.089720448	paths	1	4
+complement	shuffled		parent	16	-0.020912527	0.011971279	paths	1	4
+complement	shuffled		exception	16	-0.0057146468	0.010511749	paths	1	4
+complement	shuffled		relative	16	0.68839984	0.031228625	paths	1	4
+complement	shuffled		mse	16	0.93574113	0.014840361	random	1	1
+complement	shuffled		rare	16	1.9227929	0.060865285	random	1	1
+complement	shuffled		parent	16	-0.017568882	0.01172951	random	1	1
+complement	shuffled		exception	16	-0.0079904593	0.0055476114	random	1	1
+complement	shuffled		relative	16	0.81157703	0.018659479	random	1	1
+complement	shuffled		mse	16	0.95220669	0.014234508	random	1	2
+complement	shuffled		rare	16	1.9110423	0.062193847	random	1	2
+complement	shuffled		parent	16	-0.020721953	0.011388013	random	1	2
+complement	shuffled		exception	16	-0.0078132444	0.0058271557	random	1	2
+complement	shuffled		relative	16	0.8350356	0.022204776	random	1	2
+complement	shuffled		mse	16	0.96471182	0.017405525	random	1	4
+complement	shuffled		rare	16	1.9096592	0.061610775	random	1	4
+complement	shuffled		parent	16	-0.020533491	0.011729201	random	1	4
+complement	shuffled		exception	16	-0.0063305427	0.0051799357	random	1	4
+complement	shuffled		relative	16	0.86246185	0.02803069	random	1	4
+complement	shuffled		mse	16	1.1061903	0.027048505	activation	2	1
+complement	shuffled		rare	16	2.1007221	0.10628344	activation	2	1
+complement	shuffled		parent	16	-0.026625286	0.014655233	activation	2	1
+complement	shuffled		exception	16	-0.01627373	0.0094863716	activation	2	1
+complement	shuffled		relative	16	0.6496844	0.026979874	activation	2	1
+complement	shuffled		mse	16	1.114406	0.026243296	activation	2	2
+complement	shuffled		rare	16	2.1069671	0.11016716	activation	2	2
+complement	shuffled		parent	16	-0.028663745	0.015541089	activation	2	2
+complement	shuffled		exception	16	-0.016968453	0.0096222964	activation	2	2
+complement	shuffled		relative	16	0.64818372	0.027813236	activation	2	2
+complement	shuffled		mse	16	1.1246594	0.026565436	activation	2	4
+complement	shuffled		rare	16	2.1136574	0.10663984	activation	2	4
+complement	shuffled		parent	16	-0.02893956	0.016228874	activation	2	4
+complement	shuffled		exception	16	-0.016809362	0.010153397	activation	2	4
+complement	shuffled		relative	16	0.65756444	0.03050788	activation	2	4
+complement	shuffled		mse	16	1.1195451	0.026874509	cofire	2	1
+complement	shuffled		rare	16	2.1269576	0.098820528	cofire	2	1
+complement	shuffled		parent	16	-0.028482682	0.015029039	cofire	2	1
+complement	shuffled		exception	16	-0.021140925	0.01011498	cofire	2	1
+complement	shuffled		relative	16	0.63886863	0.030773504	cofire	2	1
+complement	shuffled		mse	16	1.1286296	0.027200705	cofire	2	2
+complement	shuffled		rare	16	2.1308617	0.0957145	cofire	2	2
+complement	shuffled		parent	16	-0.028724854	0.015053287	cofire	2	2
+complement	shuffled		exception	16	-0.020618361	0.0096076505	cofire	2	2
+complement	shuffled		relative	16	0.63004675	0.03082674	cofire	2	2
+complement	shuffled		mse	16	1.1362512	0.027834834	cofire	2	4
+complement	shuffled		rare	16	2.1360987	0.094773364	cofire	2	4
+complement	shuffled		parent	16	-0.028318581	0.01537367	cofire	2	4
+complement	shuffled		exception	16	-0.020677163	0.0096091397	cofire	2	4
+complement	shuffled		relative	16	0.62775825	0.032681715	cofire	2	4
+complement	shuffled		mse	16	1.0925603	0.026431291	linear	2	0
+complement	shuffled		rare	16	2.0517056	0.083503062	linear	2	0
+complement	shuffled		parent	16	-0.028571579	0.014650921	linear	2	0
+complement	shuffled		exception	16	-0.015279087	0.0086221933	linear	2	0
+complement	shuffled		relative	16	0.66823333	0.030546699	linear	2	0
+complement	shuffled		mse	16	1.1268837	0.02521195	output	2	1
+complement	shuffled		rare	16	2.0892626	0.088002907	output	2	1
+complement	shuffled		parent	16	-0.026013521	0.014742335	output	2	1
+complement	shuffled		exception	16	-0.012603795	0.0098651308	output	2	1
+complement	shuffled		relative	16	0.59713112	0.030033156	output	2	1
+complement	shuffled		mse	16	1.1354015	0.024966359	output	2	2
+complement	shuffled		rare	16	2.0771177	0.084721766	output	2	2
+complement	shuffled		parent	16	-0.025276727	0.013401785	output	2	2
+complement	shuffled		exception	16	-0.011100779	0.010047559	output	2	2
+complement	shuffled		relative	16	0.56392601	0.027415077	output	2	2
+complement	shuffled		mse	16	1.1497013	0.026345183	output	2	4
+complement	shuffled		rare	16	2.0950704	0.079684212	output	2	4
+complement	shuffled		parent	16	-0.024420868	0.013737988	output	2	4
+complement	shuffled		exception	16	-0.010229118	0.010607381	output	2	4
+complement	shuffled		relative	16	0.53199141	0.027244301	output	2	4
+complement	shuffled		mse	16	1.1520967	0.026202023	paths	2	1
+complement	shuffled		rare	16	2.0726447	0.086341444	paths	2	1
+complement	shuffled		parent	16	-0.024769208	0.014804104	paths	2	1
+complement	shuffled		exception	16	-0.0069111795	0.008251037	paths	2	1
+complement	shuffled		relative	16	0.53116046	0.032592728	paths	2	1
+complement	shuffled		mse	16	1.1578343	0.02698649	paths	2	2
+complement	shuffled		rare	16	2.1101445	0.093697668	paths	2	2
+complement	shuffled		parent	16	-0.01784294	0.01529153	paths	2	2
+complement	shuffled		exception	16	-0.004463135	0.0091239375	paths	2	2
+complement	shuffled		relative	16	0.48233251	0.033867342	paths	2	2
+complement	shuffled		mse	16	1.1644856	0.02783402	paths	2	4
+complement	shuffled		rare	16	2.0882428	0.08091408	paths	2	4
+complement	shuffled		parent	16	-0.016423159	0.016201737	paths	2	4
+complement	shuffled		exception	16	-0.0038154183	0.0093632822	paths	2	4
+complement	shuffled		relative	16	0.45017442	0.031395338	paths	2	4
+complement	shuffled		mse	16	1.1020101	0.025839199	random	2	1
+complement	shuffled		rare	16	2.012619	0.076784772	random	2	1
+complement	shuffled		parent	16	-0.030643027	0.014497786	random	2	1
+complement	shuffled		exception	16	-0.011987519	0.008800409	random	2	1
+complement	shuffled		relative	16	0.6620713	0.02881308	random	2	1
+complement	shuffled		mse	16	1.1058723	0.026031632	random	2	2
+complement	shuffled		rare	16	2.0099192	0.071272261	random	2	2
+complement	shuffled		parent	16	-0.029788144	0.014072757	random	2	2
+complement	shuffled		exception	16	-0.010850411	0.0085137656	random	2	2
+complement	shuffled		relative	16	0.66770475	0.028351253	random	2	2
+complement	shuffled		mse	16	1.1075402	0.026178621	random	2	4
+complement	shuffled		rare	16	2.0183666	0.070291341	random	2	4
+complement	shuffled		parent	16	-0.0294743	0.013431842	random	2	4
+complement	shuffled		exception	16	-0.011770694	0.0084394506	random	2	4
+complement	shuffled		relative	16	0.66877459	0.027340824	random	2	4
+complement	shuffled		mse	16	1.2075406	0.024105512	activation	3	1
+complement	shuffled		rare	16	2.112909	0.081630947	activation	3	1
+complement	shuffled		parent	16	-0.020883829	0.016682791	activation	3	1
+complement	shuffled		exception	16	0.0025913145	0.0086480189	activation	3	1
+complement	shuffled		relative	16	0.2428468	0.021004375	activation	3	1
+complement	shuffled		mse	16	1.2033414	0.023778772	activation	3	2
+complement	shuffled		rare	16	2.0988859	0.081834729	activation	3	2
+complement	shuffled		parent	16	-0.019089583	0.016735696	activation	3	2
+complement	shuffled		exception	16	0.004159191	0.0081954582	activation	3	2
+complement	shuffled		relative	16	0.23609632	0.020744549	activation	3	2
+complement	shuffled		mse	16	1.2049445	0.024381376	activation	3	4
+complement	shuffled		rare	16	2.1123919	0.080435244	activation	3	4
+complement	shuffled		parent	16	-0.019788547	0.016806227	activation	3	4
+complement	shuffled		exception	16	0.0020806255	0.0082562187	activation	3	4
+complement	shuffled		relative	16	0.23471319	0.020537145	activation	3	4
+complement	shuffled		mse	16	1.208787	0.023675634	cofire	3	1
+complement	shuffled		rare	16	2.1042184	0.080949321	cofire	3	1
+complement	shuffled		parent	16	-0.023090731	0.017024358	cofire	3	1
+complement	shuffled		exception	16	0.0029137285	0.0080427762	cofire	3	1
+complement	shuffled		relative	16	0.2368745	0.021788185	cofire	3	1
+complement	shuffled		mse	16	1.2080373	0.023859176	cofire	3	2
+complement	shuffled		rare	16	2.1099457	0.082249052	cofire	3	2
+complement	shuffled		parent	16	-0.021607131	0.017210191	cofire	3	2
+complement	shuffled		exception	16	0.0029807814	0.007993792	cofire	3	2
+complement	shuffled		relative	16	0.22498391	0.020936702	cofire	3	2
+complement	shuffled		mse	16	1.2060934	0.024300934	cofire	3	4
+complement	shuffled		rare	16	2.0987528	0.080063319	cofire	3	4
+complement	shuffled		parent	16	-0.018671182	0.017515523	cofire	3	4
+complement	shuffled		exception	16	0.0056152859	0.0081360625	cofire	3	4
+complement	shuffled		relative	16	0.2197911	0.020548864	cofire	3	4
+complement	shuffled		mse	16	1.2000358	0.024082448	linear	3	0
+complement	shuffled		rare	16	2.081126	0.079201187	linear	3	0
+complement	shuffled		parent	16	-0.022823419	0.016488945	linear	3	0
+complement	shuffled		exception	16	0.0029404793	0.0086156085	linear	3	0
+complement	shuffled		relative	16	0.26174787	0.024922675	linear	3	0
+complement	shuffled		mse	16	1.2099091	0.019669775	output	3	1
+complement	shuffled		rare	16	2.1227554	0.088030859	output	3	1
+complement	shuffled		parent	16	-0.021341609	0.014619232	output	3	1
+complement	shuffled		exception	16	0.0017356881	0.0072614002	output	3	1
+complement	shuffled		relative	16	0.21538706	0.019939684	output	3	1
+complement	shuffled		mse	16	1.2056286	0.020954155	output	3	2
+complement	shuffled		rare	16	2.120182	0.085535142	output	3	2
+complement	shuffled		parent	16	-0.018821603	0.015129178	output	3	2
+complement	shuffled		exception	16	0.003575509	0.0070858207	output	3	2
+complement	shuffled		relative	16	0.19474443	0.015557133	output	3	2
+complement	shuffled		mse	16	1.2049	0.021695614	output	3	4
+complement	shuffled		rare	16	2.0965488	0.08625706	output	3	4
+complement	shuffled		parent	16	-0.019446243	0.014937811	output	3	4
+complement	shuffled		exception	16	0.0052731275	0.0071688229	output	3	4
+complement	shuffled		relative	16	0.18663325	0.01562391	output	3	4
+complement	shuffled		mse	16	1.2064272	0.023323318	paths	3	1
+complement	shuffled		rare	16	2.1172251	0.090609562	paths	3	1
+complement	shuffled		parent	16	-0.017680987	0.015590084	paths	3	1
+complement	shuffled		exception	16	0.0051744021	0.008599784	paths	3	1
+complement	shuffled		relative	16	0.19315123	0.021897021	paths	3	1
+complement	shuffled		mse	16	1.2062522	0.022366811	paths	3	2
+complement	shuffled		rare	16	2.0925728	0.079898658	paths	3	2
+complement	shuffled		parent	16	-0.020486181	0.015608304	paths	3	2
+complement	shuffled		exception	16	0.006281982	0.0077433762	paths	3	2
+complement	shuffled		relative	16	0.17430637	0.022807815	paths	3	2
+complement	shuffled		mse	16	1.1988442	0.022243531	paths	3	4
+complement	shuffled		rare	16	2.0749912	0.079027061	paths	3	4
+complement	shuffled		parent	16	-0.018478276	0.015255528	paths	3	4
+complement	shuffled		exception	16	0.007835854	0.007766834	paths	3	4
+complement	shuffled		relative	16	0.16206689	0.023823972	paths	3	4
+complement	shuffled		mse	16	1.2024246	0.022460137	random	3	1
+complement	shuffled		rare	16	2.106044	0.08013416	random	3	1
+complement	shuffled		parent	16	-0.022359495	0.016022941	random	3	1
+complement	shuffled		exception	16	0.0041996098	0.0084490748	random	3	1
+complement	shuffled		relative	16	0.25079254	0.025607792	random	3	1
+complement	shuffled		mse	16	1.2053451	0.022196198	random	3	2
+complement	shuffled		rare	16	2.0819745	0.082305716	random	3	2
+complement	shuffled		parent	16	-0.023414142	0.01591406	random	3	2
+complement	shuffled		exception	16	0.006337086	0.0086472119	random	3	2
+complement	shuffled		relative	16	0.25139432	0.024679532	random	3	2
+complement	shuffled		mse	16	1.2112692	0.021945908	random	3	4
+complement	shuffled		rare	16	2.107836	0.083931373	random	3	4
+complement	shuffled		parent	16	-0.023996873	0.015855885	random	3	4
+complement	shuffled		exception	16	0.0036382093	0.0084085835	random	3	4
+complement	shuffled		relative	16	0.25491247	0.024962032	random	3	4
+complement	shuffled		mse	16	1.1813782	0.01994515	original	4	0
+complement	shuffled		rare	16	2.1308137	0.10068393	original	4	0
+complement	shuffled		parent	16	-0.016835075	0.013665853	original	4	0
+complement	shuffled		exception	16	0.0037765715	0.0084800568	original	4	0
+complement	shuffled		relative	16	0	0	original	4	0
+complement	strong		mse	16	0.52761739	0.0061188226	activation	0	1
+complement	strong		rare	16	2.4587474	0.050427128	activation	0	1
+complement	strong		parent	16	0.48106654	0.0039242139	activation	0	1
+complement	strong		exception	16	0.17604026	0.0052179018	activation	0	1
+complement	strong		relative	16	0.7757176	0.016480262	activation	0	1
+complement	strong		mse	16	0.52512678	0.0059133084	activation	0	2
+complement	strong		rare	16	2.4500477	0.058593074	activation	0	2
+complement	strong		parent	16	0.48404598	0.0041928152	activation	0	2
+complement	strong		exception	16	0.18076754	0.0048561221	activation	0	2
+complement	strong		relative	16	0.77457188	0.016876786	activation	0	2
+complement	strong		mse	16	0.52784602	0.0063209038	activation	0	4
+complement	strong		rare	16	2.4517903	0.06450564	activation	0	4
+complement	strong		parent	16	0.48772105	0.0041977269	activation	0	4
+complement	strong		exception	16	0.18360678	0.0057249066	activation	0	4
+complement	strong		relative	16	0.79045667	0.018468375	activation	0	4
+complement	strong		mse	16	0.38354483	0.011231331	cofire	0	1
+complement	strong		rare	16	2.0445923	0.083787323	cofire	0	1
+complement	strong		parent	16	0.65136924	0.012971184	cofire	0	1
+complement	strong		exception	16	0.31105378	0.01314769	cofire	0	1
+complement	strong		relative	16	0.69384262	0.030756642	cofire	0	1
+complement	strong		mse	16	0.37722254	0.012303381	cofire	0	2
+complement	strong		rare	16	2.0355706	0.09453482	cofire	0	2
+complement	strong		parent	16	0.66920647	0.014341677	cofire	0	2
+complement	strong		exception	16	0.33145481	0.015136496	cofire	0	2
+complement	strong		relative	16	0.71742363	0.034672706	cofire	0	2
+complement	strong		mse	16	0.37590837	0.012822204	cofire	0	4
+complement	strong		rare	16	2.0020669	0.11140861	cofire	0	4
+complement	strong		parent	16	0.6775566	0.014094498	cofire	0	4
+complement	strong		exception	16	0.3474516	0.016924528	cofire	0	4
+complement	strong		relative	16	0.7365524	0.034626502	cofire	0	4
+complement	strong		mse	16	0.53081853	0.0062490219	linear	0	0
+complement	strong		rare	16	2.5221877	0.045296877	linear	0	0
+complement	strong		parent	16	0.4764907	0.0038313696	linear	0	0
+complement	strong		exception	16	0.16476294	0.0046945875	linear	0	0
+complement	strong		relative	16	0.76353162	0.015819227	linear	0	0
+complement	strong		mse	16	0.30946443	0.0067044746	output	0	1
+complement	strong		rare	16	1.4262859	0.077482497	output	0	1
+complement	strong		parent	16	0.67690002	0.0080866069	output	0	1
+complement	strong		exception	16	0.41034825	0.013746633	output	0	1
+complement	strong		relative	16	0.70294322	0.034158471	output	0	1
+complement	strong		mse	16	0.20813723	0.005529113	output	0	2
+complement	strong		rare	16	0.78337921	0.053995158	output	0	2
+complement	strong		parent	16	0.72164257	0.0061709882	output	0	2
+complement	strong		exception	16	0.58611556	0.011641429	output	0	2
+complement	strong		relative	16	0.75253053	0.030793844	output	0	2
+complement	strong		mse	16	0.18516904	0.0055444599	output	0	4
+complement	strong		rare	16	0.84608611	0.075511443	output	0	4
+complement	strong		parent	16	0.78062628	0.0093655514	output	0	4
+complement	strong		exception	16	0.61448999	0.012297381	output	0	4
+complement	strong		relative	16	0.79374611	0.032668654	output	0	4
+complement	strong		mse	16	0.40153988	0.014227102	paths	0	1
+complement	strong		rare	16	2.0455861	0.094035691	paths	0	1
+complement	strong		parent	16	0.65702265	0.01948512	paths	0	1
+complement	strong		exception	16	0.32994743	0.018538548	paths	0	1
+complement	strong		relative	16	0.62989131	0.028298261	paths	0	1
+complement	strong		mse	16	0.39814761	0.015267713	paths	0	2
+complement	strong		rare	16	2.0845287	0.091003867	paths	0	2
+complement	strong		parent	16	0.6760534	0.020119288	paths	0	2
+complement	strong		exception	16	0.34715117	0.019608113	paths	0	2
+complement	strong		relative	16	0.65105349	0.033705136	paths	0	2
+complement	strong		mse	16	0.40309696	0.016067053	paths	0	4
+complement	strong		rare	16	2.0085093	0.10099087	paths	0	4
+complement	strong		parent	16	0.67099835	0.016565945	paths	0	4
+complement	strong		exception	16	0.35744893	0.019842553	paths	0	4
+complement	strong		relative	16	0.65933137	0.034133259	paths	0	4
+complement	strong		mse	16	0.53620149	0.0059152048	random	0	1
+complement	strong		rare	16	2.5024759	0.032464391	random	0	1
+complement	strong		parent	16	0.47714924	0.0042059222	random	0	1
+complement	strong		exception	16	0.1687335	0.0040715017	random	0	1
+complement	strong		relative	16	0.77941116	0.017612401	random	0	1
+complement	strong		mse	16	0.54242718	0.0061250939	random	0	2
+complement	strong		rare	16	2.5221106	0.034019528	random	0	2
+complement	strong		parent	16	0.47856897	0.0041140456	random	0	2
+complement	strong		exception	16	0.16839616	0.0039433657	random	0	2
+complement	strong		relative	16	0.79567916	0.019181249	random	0	2
+complement	strong		mse	16	0.55172429	0.0067243975	random	0	4
+complement	strong		rare	16	2.5394856	0.033790212	random	0	4
+complement	strong		parent	16	0.48164304	0.0047706467	random	0	4
+complement	strong		exception	16	0.16840855	0.0040446207	random	0	4
+complement	strong		relative	16	0.81820482	0.019675535	random	0	4
+complement	strong		mse	16	0.43411531	0.010471767	activation	1	1
+complement	strong		rare	16	2.0887303	0.086370978	activation	1	1
+complement	strong		parent	16	0.59863479	0.014736932	activation	1	1
+complement	strong		exception	16	0.29801606	0.013664938	activation	1	1
+complement	strong		relative	16	0.48194326	0.019007725	activation	1	1
+complement	strong		mse	16	0.42983305	0.011113053	activation	1	2
+complement	strong		rare	16	2.1412326	0.084069701	activation	1	2
+complement	strong		parent	16	0.60993086	0.015817893	activation	1	2
+complement	strong		exception	16	0.30096634	0.014373341	activation	1	2
+complement	strong		relative	16	0.48806606	0.020418453	activation	1	2
+complement	strong		mse	16	0.43173833	0.011833682	activation	1	4
+complement	strong		rare	16	2.1428219	0.093570934	activation	1	4
+complement	strong		parent	16	0.61053524	0.016795968	activation	1	4
+complement	strong		exception	16	0.30269154	0.014918041	activation	1	4
+complement	strong		relative	16	0.50503925	0.022056511	activation	1	4
+complement	strong		mse	16	0.42047126	0.0088695124	cofire	1	1
+complement	strong		rare	16	1.9265996	0.074229616	cofire	1	1
+complement	strong		parent	16	0.60940732	0.013769237	cofire	1	1
+complement	strong		exception	16	0.3280723	0.012042882	cofire	1	1
+complement	strong		relative	16	0.46254627	0.017364528	cofire	1	1
+complement	strong		mse	16	0.41627485	0.0094046105	cofire	1	2
+complement	strong		rare	16	1.9962835	0.083805721	cofire	1	2
+complement	strong		parent	16	0.6189643	0.01526945	cofire	1	2
+complement	strong		exception	16	0.3311597	0.012248141	cofire	1	2
+complement	strong		relative	16	0.4730989	0.021291782	cofire	1	2
+complement	strong		mse	16	0.42003283	0.0094360421	cofire	1	4
+complement	strong		rare	16	2.0307585	0.09632335	cofire	1	4
+complement	strong		parent	16	0.62250843	0.016831168	cofire	1	4
+complement	strong		exception	16	0.33387073	0.013278614	cofire	1	4
+complement	strong		relative	16	0.47975886	0.022146162	cofire	1	4
+complement	strong		mse	16	0.48200075	0.0073285035	linear	1	0
+complement	strong		rare	16	2.2832553	0.078034726	linear	1	0
+complement	strong		parent	16	0.54339125	0.0098274232	linear	1	0
+complement	strong		exception	16	0.24439952	0.0093385315	linear	1	0
+complement	strong		relative	16	0.52277545	0.015973149	linear	1	0
+complement	strong		mse	16	0.39621946	0.0077146771	output	1	1
+complement	strong		rare	16	1.8239865	0.077626201	output	1	1
+complement	strong		parent	16	0.62758404	0.013327816	output	1	1
+complement	strong		exception	16	0.35615917	0.010688927	output	1	1
+complement	strong		relative	16	0.45610074	0.020840636	output	1	1
+complement	strong		mse	16	0.39208838	0.0093296794	output	1	2
+complement	strong		rare	16	1.8695142	0.083823783	output	1	2
+complement	strong		parent	16	0.62985853	0.016039963	output	1	2
+complement	strong		exception	16	0.36459167	0.012624664	output	1	2
+complement	strong		relative	16	0.46156458	0.024242927	output	1	2
+complement	strong		mse	16	0.38473751	0.010361743	output	1	4
+complement	strong		rare	16	1.864528	0.095366573	output	1	4
+complement	strong		parent	16	0.63675648	0.016284893	output	1	4
+complement	strong		exception	16	0.37711986	0.013665517	output	1	4
+complement	strong		relative	16	0.47724932	0.024842739	output	1	4
+complement	strong		mse	16	0.43872739	0.0090521878	paths	1	1
+complement	strong		rare	16	1.8808303	0.086525862	paths	1	1
+complement	strong		parent	16	0.59457813	0.013322041	paths	1	1
+complement	strong		exception	16	0.32872736	0.013068846	paths	1	1
+complement	strong		relative	16	0.4160496	0.019883417	paths	1	1
+complement	strong		mse	16	0.44714465	0.011277916	paths	1	2
+complement	strong		rare	16	1.9173247	0.088615372	paths	1	2
+complement	strong		parent	16	0.58905526	0.016036492	paths	1	2
+complement	strong		exception	16	0.32738361	0.01439938	paths	1	2
+complement	strong		relative	16	0.4083117	0.019591235	paths	1	2
+complement	strong		mse	16	0.45187276	0.0103881	paths	1	4
+complement	strong		rare	16	1.9333953	0.098126842	paths	1	4
+complement	strong		parent	16	0.58635416	0.016075346	paths	1	4
+complement	strong		exception	16	0.32832422	0.014899631	paths	1	4
+complement	strong		relative	16	0.40434522	0.021957985	paths	1	4
+complement	strong		mse	16	0.48599906	0.007476752	random	1	1
+complement	strong		rare	16	2.2770466	0.085473876	random	1	1
+complement	strong		parent	16	0.54432006	0.0096171588	random	1	1
+complement	strong		exception	16	0.24687915	0.010368522	random	1	1
+complement	strong		relative	16	0.53196232	0.017117646	random	1	1
+complement	strong		mse	16	0.48990195	0.0074277871	random	1	2
+complement	strong		rare	16	2.2852851	0.082521041	random	1	2
+complement	strong		parent	16	0.5431123	0.0094509263	random	1	2
+complement	strong		exception	16	0.24574798	0.010149844	random	1	2
+complement	strong		relative	16	0.5338461	0.017240757	random	1	2
+complement	strong		mse	16	0.4917394	0.0071453661	random	1	4
+complement	strong		rare	16	2.2951417	0.081163958	random	1	4
+complement	strong		parent	16	0.54415894	0.0094090873	random	1	4
+complement	strong		exception	16	0.24551688	0.010239965	random	1	4
+complement	strong		relative	16	0.54550532	0.016614182	random	1	4
+complement	strong		mse	16	0.46775192	0.0083813513	activation	2	1
+complement	strong		rare	16	2.0152294	0.082361436	activation	2	1
+complement	strong		parent	16	0.56763676	0.012534337	activation	2	1
+complement	strong		exception	16	0.29950896	0.0098064156	activation	2	1
+complement	strong		relative	16	0.34158627	0.019066474	activation	2	1
+complement	strong		mse	16	0.46893898	0.010151341	activation	2	2
+complement	strong		rare	16	2.0673816	0.078471409	activation	2	2
+complement	strong		parent	16	0.57403612	0.014083168	activation	2	2
+complement	strong		exception	16	0.30125774	0.0096218806	activation	2	2
+complement	strong		relative	16	0.34787183	0.019141845	activation	2	2
+complement	strong		mse	16	0.46941078	0.0097873815	activation	2	4
+complement	strong		rare	16	2.0860753	0.079109907	activation	2	4
+complement	strong		parent	16	0.57528233	0.01300348	activation	2	4
+complement	strong		exception	16	0.30021637	0.0086623551	activation	2	4
+complement	strong		relative	16	0.35262415	0.019717401	activation	2	4
+complement	strong		mse	16	0.46137543	0.009019367	cofire	2	1
+complement	strong		rare	16	1.9890257	0.089907299	cofire	2	1
+complement	strong		parent	16	0.57306923	0.013255122	cofire	2	1
+complement	strong		exception	16	0.30849932	0.010565948	cofire	2	1
+complement	strong		relative	16	0.32520241	0.024766596	cofire	2	1
+complement	strong		mse	16	0.46427317	0.011215411	cofire	2	2
+complement	strong		rare	16	2.0363742	0.092362755	cofire	2	2
+complement	strong		parent	16	0.5770957	0.014602375	cofire	2	2
+complement	strong		exception	16	0.30966427	0.010114261	cofire	2	2
+complement	strong		relative	16	0.32783933	0.026124925	cofire	2	2
+complement	strong		mse	16	0.46613153	0.011609612	cofire	2	4
+complement	strong		rare	16	2.0671509	0.089225537	cofire	2	4
+complement	strong		parent	16	0.57716561	0.013744387	cofire	2	4
+complement	strong		exception	16	0.30895041	0.0093364833	cofire	2	4
+complement	strong		relative	16	0.32875083	0.027580953	cofire	2	4
+complement	strong		mse	16	0.501044	0.004776975	linear	2	0
+complement	strong		rare	16	2.2129812	0.099314149	linear	2	0
+complement	strong		parent	16	0.55019613	0.012744993	linear	2	0
+complement	strong		exception	16	0.26698897	0.0099393657	linear	2	0
+complement	strong		relative	16	0.38035722	0.018597925	linear	2	0
+complement	strong		mse	16	0.44880044	0.0080243395	output	2	1
+complement	strong		rare	16	1.9335605	0.091099705	output	2	1
+complement	strong		parent	16	0.5770284	0.01310094	output	2	1
+complement	strong		exception	16	0.31650358	0.009820808	output	2	1
+complement	strong		relative	16	0.32254437	0.02093044	output	2	1
+complement	strong		mse	16	0.45184964	0.0098588035	output	2	2
+complement	strong		rare	16	1.9299029	0.09395894	output	2	2
+complement	strong		parent	16	0.57636639	0.013452774	output	2	2
+complement	strong		exception	16	0.32203003	0.0086249284	output	2	2
+complement	strong		relative	16	0.30757879	0.020497267	output	2	2
+complement	strong		mse	16	0.45204	0.010173592	output	2	4
+complement	strong		rare	16	1.9851757	0.098884847	output	2	4
+complement	strong		parent	16	0.5749726	0.014061014	output	2	4
+complement	strong		exception	16	0.31726055	0.008379981	output	2	4
+complement	strong		relative	16	0.29392459	0.016308647	output	2	4
+complement	strong		mse	16	0.46742439	0.011009242	paths	2	1
+complement	strong		rare	16	1.9061788	0.093455432	paths	2	1
+complement	strong		parent	16	0.56568922	0.013068839	paths	2	1
+complement	strong		exception	16	0.32057376	0.013964007	paths	2	1
+complement	strong		relative	16	0.24875274	0.020963511	paths	2	1
+complement	strong		mse	16	0.47752604	0.013391489	paths	2	2
+complement	strong		rare	16	1.9408507	0.096696917	paths	2	2
+complement	strong		parent	16	0.56139364	0.014643119	paths	2	2
+complement	strong		exception	16	0.31838783	0.014409098	paths	2	2
+complement	strong		relative	16	0.2316757	0.021492723	paths	2	2
+complement	strong		mse	16	0.48667895	0.015531352	paths	2	4
+complement	strong		rare	16	2.0206519	0.11014924	paths	2	4
+complement	strong		parent	16	0.56157122	0.014621215	paths	2	4
+complement	strong		exception	16	0.31259213	0.014257651	paths	2	4
+complement	strong		relative	16	0.22989273	0.020069481	paths	2	4
+complement	strong		mse	16	0.5013057	0.0051490586	random	2	1
+complement	strong		rare	16	2.153025	0.10376701	random	2	1
+complement	strong		parent	16	0.55128196	0.013468013	random	2	1
+complement	strong		exception	16	0.27517529	0.0095482469	random	2	1
+complement	strong		relative	16	0.37251421	0.020521528	random	2	1
+complement	strong		mse	16	0.49896512	0.0056322252	random	2	2
+complement	strong		rare	16	2.1495666	0.10695218	random	2	2
+complement	strong		parent	16	0.55104014	0.013589082	random	2	2
+complement	strong		exception	16	0.27671355	0.010091257	random	2	2
+complement	strong		relative	16	0.37126926	0.020871271	random	2	2
+complement	strong		mse	16	0.50104256	0.006431121	random	2	4
+complement	strong		rare	16	2.124357	0.10264857	random	2	4
+complement	strong		parent	16	0.55107737	0.013428684	random	2	4
+complement	strong		exception	16	0.28113724	0.0096664015	random	2	4
+complement	strong		relative	16	0.37379676	0.02066693	random	2	4
+complement	strong		mse	16	0.50452385	0.01215143	activation	3	1
+complement	strong		rare	16	1.9991708	0.10384647	activation	3	1
+complement	strong		parent	16	0.53731715	0.015466779	activation	3	1
+complement	strong		exception	16	0.30121595	0.011422497	activation	3	1
+complement	strong		relative	16	0.12456552	0.015084267	activation	3	1
+complement	strong		mse	16	0.50384483	0.012327436	activation	3	2
+complement	strong		rare	16	2.0029345	0.10642237	activation	3	2
+complement	strong		parent	16	0.5398076	0.015177062	activation	3	2
+complement	strong		exception	16	0.30201304	0.011895631	activation	3	2
+complement	strong		relative	16	0.12029897	0.013387556	activation	3	2
+complement	strong		mse	16	0.50256794	0.012333531	activation	3	4
+complement	strong		rare	16	2.0275612	0.10826942	activation	3	4
+complement	strong		parent	16	0.54310387	0.015543153	activation	3	4
+complement	strong		exception	16	0.30230733	0.011380613	activation	3	4
+complement	strong		relative	16	0.11923918	0.01331466	activation	3	4
+complement	strong		mse	16	0.50467855	0.012632254	cofire	3	1
+complement	strong		rare	16	1.9957597	0.11059242	cofire	3	1
+complement	strong		parent	16	0.53578916	0.01625461	cofire	3	1
+complement	strong		exception	16	0.30109052	0.012711052	cofire	3	1
+complement	strong		relative	16	0.11459608	0.011826695	cofire	3	1
+complement	strong		mse	16	0.50346663	0.01290173	cofire	3	2
+complement	strong		rare	16	1.9878514	0.11132356	cofire	3	2
+complement	strong		parent	16	0.53438841	0.016723055	cofire	3	2
+complement	strong		exception	16	0.30164797	0.013027412	cofire	3	2
+complement	strong		relative	16	0.11042484	0.011863986	cofire	3	2
+complement	strong		mse	16	0.50334668	0.013270406	cofire	3	4
+complement	strong		rare	16	2.0019125	0.11374211	cofire	3	4
+complement	strong		parent	16	0.534173	0.01668301	cofire	3	4
+complement	strong		exception	16	0.30052372	0.012942016	cofire	3	4
+complement	strong		relative	16	0.10908086	0.011404588	cofire	3	4
+complement	strong		mse	16	0.50453123	0.01151046	linear	3	0
+complement	strong		rare	16	2.0216808	0.10314954	linear	3	0
+complement	strong		parent	16	0.53534985	0.015743885	linear	3	0
+complement	strong		exception	16	0.29754947	0.011200366	linear	3	0
+complement	strong		relative	16	0.13173987	0.016349019	linear	3	0
+complement	strong		mse	16	0.49983602	0.012897829	output	3	1
+complement	strong		rare	16	1.9704794	0.10319205	output	3	1
+complement	strong		parent	16	0.53286586	0.015352496	output	3	1
+complement	strong		exception	16	0.30335558	0.012188688	output	3	1
+complement	strong		relative	16	0.10991511	0.0098536268	output	3	1
+complement	strong		mse	16	0.49434264	0.01241622	output	3	2
+complement	strong		rare	16	1.9619323	0.098902031	output	3	2
+complement	strong		parent	16	0.53627821	0.015334909	output	3	2
+complement	strong		exception	16	0.30568555	0.012100958	output	3	2
+complement	strong		relative	16	0.10360547	0.0087802954	output	3	2
+complement	strong		mse	16	0.49025399	0.012618242	output	3	4
+complement	strong		rare	16	1.971048	0.10157032	output	3	4
+complement	strong		parent	16	0.53882838	0.015374477	output	3	4
+complement	strong		exception	16	0.30712865	0.011821332	output	3	4
+complement	strong		relative	16	0.099090368	0.0073366698	output	3	4
+complement	strong		mse	16	0.50300591	0.012958855	paths	3	1
+complement	strong		rare	16	1.9413393	0.10065948	paths	3	1
+complement	strong		parent	16	0.53140991	0.015508467	paths	3	1
+complement	strong		exception	16	0.30351435	0.012317075	paths	3	1
+complement	strong		relative	16	0.096664864	0.014141437	paths	3	1
+complement	strong		mse	16	0.50341518	0.012847854	paths	3	2
+complement	strong		rare	16	1.8830064	0.10217138	paths	3	2
+complement	strong		parent	16	0.53089843	0.015986859	paths	3	2
+complement	strong		exception	16	0.30810181	0.011719977	paths	3	2
+complement	strong		relative	16	0.085750856	0.01291259	paths	3	2
+complement	strong		mse	16	0.50113159	0.012928915	paths	3	4
+complement	strong		rare	16	1.8621474	0.099210051	paths	3	4
+complement	strong		parent	16	0.53028105	0.015971132	paths	3	4
+complement	strong		exception	16	0.31108095	0.011350635	paths	3	4
+complement	strong		relative	16	0.079191192	0.011951191	paths	3	4
+complement	strong		mse	16	0.50508711	0.012031095	random	3	1
+complement	strong		rare	16	2.015545	0.098842919	random	3	1
+complement	strong		parent	16	0.53410302	0.015123347	random	3	1
+complement	strong		exception	16	0.29749189	0.011427257	random	3	1
+complement	strong		relative	16	0.1291909	0.016202779	random	3	1
+complement	strong		mse	16	0.50556024	0.012486655	random	3	2
+complement	strong		rare	16	2.0088707	0.095619981	random	3	2
+complement	strong		parent	16	0.5345033	0.015577149	random	3	2
+complement	strong		exception	16	0.29874725	0.011268476	random	3	2
+complement	strong		relative	16	0.13005181	0.016566294	random	3	2
+complement	strong		mse	16	0.50673914	0.012506823	random	3	4
+complement	strong		rare	16	2.0123447	0.096680745	random	3	4
+complement	strong		parent	16	0.53484468	0.015543281	random	3	4
+complement	strong		exception	16	0.29876014	0.011463675	random	3	4
+complement	strong		relative	16	0.1326847	0.016548218	random	3	4
+complement	strong		mse	16	0.49935631	0.012472888	original	4	0
+complement	strong		rare	16	1.8851915	0.10483118	original	4	0
+complement	strong		parent	16	0.51876124	0.014488401	original	4	0
+complement	strong		exception	16	0.30568764	0.011946308	original	4	0
+complement	strong		relative	16	0	0	original	4	0
+complement	weak		mse	16	0.52387959	0.0054520531	activation	0	1
+complement	weak		rare	16	2.4654176	0.048968745	activation	0	1
+complement	weak		parent	16	0.48847779	0.0041943923	activation	0	1
+complement	weak		exception	16	0.18056741	0.006575054	activation	0	1
+complement	weak		relative	16	0.74257361	0.0094509469	activation	0	1
+complement	weak		mse	16	0.52340991	0.0056746078	activation	0	2
+complement	weak		rare	16	2.4704604	0.050030868	activation	0	2
+complement	weak		parent	16	0.49054016	0.0040852633	activation	0	2
+complement	weak		exception	16	0.18308183	0.0064646038	activation	0	2
+complement	weak		relative	16	0.74247281	0.0090650115	activation	0	2
+complement	weak		mse	16	0.5266691	0.0057282363	activation	0	4
+complement	weak		rare	16	2.477718	0.047900489	activation	0	4
+complement	weak		parent	16	0.493423	0.004111151	activation	0	4
+complement	weak		exception	16	0.1843554	0.0063113719	activation	0	4
+complement	weak		relative	16	0.74803083	0.0093216107	activation	0	4
+complement	weak		mse	16	0.33895596	0.020498169	cofire	0	1
+complement	weak		rare	16	2.1293629	0.22443689	cofire	0	1
+complement	weak		parent	16	0.7247816	0.026118433	cofire	0	1
+complement	weak		exception	16	0.35745491	0.035201318	cofire	0	1
+complement	weak		relative	16	0.49512497	0.028513823	cofire	0	1
+complement	weak		mse	16	0.29259243	0.024920034	cofire	0	2
+complement	weak		rare	16	1.7790013	0.21514394	cofire	0	2
+complement	weak		parent	16	0.76878563	0.028676518	cofire	0	2
+complement	weak		exception	16	0.44063057	0.042197715	cofire	0	2
+complement	weak		relative	16	0.44010123	0.03176124	cofire	0	2
+complement	weak		mse	16	0.27036686	0.027145657	cofire	0	4
+complement	weak		rare	16	1.5606025	0.23554469	cofire	0	4
+complement	weak		parent	16	0.78520212	0.027742768	cofire	0	4
+complement	weak		exception	16	0.49252054	0.047740297	cofire	0	4
+complement	weak		relative	16	0.41111046	0.034018078	cofire	0	4
+complement	weak		mse	16	0.53046098	0.0061976661	linear	0	0
+complement	weak		rare	16	2.5169803	0.044648954	linear	0	0
+complement	weak		parent	16	0.47606489	0.0038522944	linear	0	0
+complement	weak		exception	16	0.16460959	0.0047241582	linear	0	0
+complement	weak		relative	16	0.75289069	0.010061739	linear	0	0
+complement	weak		mse	16	0.23743534	0.006834494	output	0	1
+complement	weak		rare	16	1.1069275	0.042643756	output	0	1
+complement	weak		parent	16	0.79784726	0.0082767673	output	0	1
+complement	weak		exception	16	0.52512278	0.0098429032	output	0	1
+complement	weak		relative	16	0.35366045	0.012858594	output	0	1
+complement	weak		mse	16	0.12884078	0.0052455577	output	0	2
+complement	weak		rare	16	0.38409708	0.050550886	output	0	2
+complement	weak		parent	16	0.86011588	0.013922525	output	0	2
+complement	weak		exception	16	0.75896777	0.013092887	output	0	2
+complement	weak		relative	16	0.23030812	0.0085581648	output	0	2
+complement	weak		mse	16	0.079647183	0.0057073043	output	0	4
+complement	weak		rare	16	0.28280927	0.037009198	output	0	4
+complement	weak		parent	16	0.91680864	0.0057077805	output	0	4
+complement	weak		exception	16	0.83449086	0.011007113	output	0	4
+complement	weak		relative	16	0.18426238	0.0097494874	output	0	4
+complement	weak		mse	16	0.25361696	0.01473983	paths	0	1
+complement	weak		rare	16	1.2703179	0.15975466	paths	0	1
+complement	weak		parent	16	0.81792943	0.014037091	paths	0	1
+complement	weak		exception	16	0.51909818	0.02688668	paths	0	1
+complement	weak		relative	16	0.3486003	0.020742635	paths	0	1
+complement	weak		mse	16	0.15676041	0.019994551	paths	0	2
+complement	weak		rare	16	0.78697154	0.16154231	paths	0	2
+complement	weak		parent	16	0.89290433	0.018558056	paths	0	2
+complement	weak		exception	16	0.66379606	0.034839696	paths	0	2
+complement	weak		relative	16	0.24530037	0.024866104	paths	0	2
+complement	weak		mse	16	0.11036275	0.020032418	paths	0	4
+complement	weak		rare	16	0.47128282	0.14189415	paths	0	4
+complement	weak		parent	16	0.91458017	0.015745481	paths	0	4
+complement	weak		exception	16	0.77644879	0.037651403	paths	0	4
+complement	weak		relative	16	0.19262353	0.025689454	paths	0	4
+complement	weak		mse	16	0.53035493	0.0069704732	random	0	1
+complement	weak		rare	16	2.4667534	0.052688285	random	0	1
+complement	weak		parent	16	0.48826447	0.005495355	random	0	1
+complement	weak		exception	16	0.18218444	0.0081781236	random	0	1
+complement	weak		relative	16	0.7527855	0.011282046	random	0	1
+complement	weak		mse	16	0.52902867	0.0065130574	random	0	2
+complement	weak		rare	16	2.4176557	0.04618471	random	0	2
+complement	weak		parent	16	0.49046736	0.006364042	random	0	2
+complement	weak		exception	16	0.18806245	0.0078225727	random	0	2
+complement	weak		relative	16	0.75021026	0.011563952	random	0	2
+complement	weak		mse	16	0.53027144	0.0066252287	random	0	4
+complement	weak		rare	16	2.3976949	0.048831792	random	0	4
+complement	weak		parent	16	0.49290833	0.0067987921	random	0	4
+complement	weak		exception	16	0.19205636	0.0077846286	random	0	4
+complement	weak		relative	16	0.75135327	0.010907438	random	0	4
+complement	weak		mse	16	0.17607087	0.0098622072	activation	1	1
+complement	weak		rare	16	0.76513774	0.067450945	activation	1	1
+complement	weak		parent	16	0.84490681	0.011587094	activation	1	1
+complement	weak		exception	16	0.63802373	0.018357617	activation	1	1
+complement	weak		relative	16	0.2400218	0.015122807	activation	1	1
+complement	weak		mse	16	0.15185577	0.01127005	activation	1	2
+complement	weak		rare	16	0.67217305	0.062850794	activation	1	2
+complement	weak		parent	16	0.86673689	0.012384384	activation	1	2
+complement	weak		exception	16	0.68037289	0.019137608	activation	1	2
+complement	weak		relative	16	0.21802567	0.014880805	activation	1	2
+complement	weak		mse	16	0.13821495	0.011338766	activation	1	4
+complement	weak		rare	16	0.54106474	0.071713154	activation	1	4
+complement	weak		parent	16	0.87579296	0.011464542	activation	1	4
+complement	weak		exception	16	0.71792198	0.021718249	activation	1	4
+complement	weak		relative	16	0.19844076	0.014546606	activation	1	4
+complement	weak		mse	16	0.17125271	0.009643322	cofire	1	1
+complement	weak		rare	16	0.78465729	0.092564911	cofire	1	1
+complement	weak		parent	16	0.85450297	0.0099346833	cofire	1	1
+complement	weak		exception	16	0.64680989	0.018963304	cofire	1	1
+complement	weak		relative	16	0.22641201	0.013960483	cofire	1	1
+complement	weak		mse	16	0.13900238	0.010494958	cofire	1	2
+complement	weak		rare	16	0.65364086	0.071973553	cofire	1	2
+complement	weak		parent	16	0.88080423	0.010685634	cofire	1	2
+complement	weak		exception	16	0.69639614	0.01899635	cofire	1	2
+complement	weak		relative	16	0.19464169	0.013886771	cofire	1	2
+complement	weak		mse	16	0.12889312	0.011258701	cofire	1	4
+complement	weak		rare	16	0.5263956	0.071649897	cofire	1	4
+complement	weak		parent	16	0.88837812	0.012760261	cofire	1	4
+complement	weak		exception	16	0.7327125	0.021625282	cofire	1	4
+complement	weak		relative	16	0.18249172	0.014030659	cofire	1	4
+complement	weak		mse	16	0.26697013	0.0062050423	linear	1	0
+complement	weak		rare	16	1.362748	0.063724137	linear	1	0
+complement	weak		parent	16	0.75398578	0.0087912019	linear	1	0
+complement	weak		exception	16	0.46480806	0.011427595	linear	1	0
+complement	weak		relative	16	0.36989068	0.011379156	linear	1	0
+complement	weak		mse	16	0.13586169	0.0050614806	output	1	1
+complement	weak		rare	16	0.51984845	0.043493837	output	1	1
+complement	weak		parent	16	0.87848769	0.0069958834	output	1	1
+complement	weak		exception	16	0.71930068	0.012392842	output	1	1
+complement	weak		relative	16	0.18684103	0.0089242202	output	1	1
+complement	weak		mse	16	0.091577843	0.0060014943	output	1	2
+complement	weak		rare	16	0.36181438	0.035056203	output	1	2
+complement	weak		parent	16	0.91330623	0.0078888991	output	1	2
+complement	weak		exception	16	0.79799085	0.013648373	output	1	2
+complement	weak		relative	16	0.14334458	0.0093575487	output	1	2
+complement	weak		mse	16	0.070166707	0.0049892961	output	1	4
+complement	weak		rare	16	0.27122258	0.031111223	output	1	4
+complement	weak		parent	16	0.93115399	0.006812049	output	1	4
+complement	weak		exception	16	0.83862072	0.011439387	output	1	4
+complement	weak		relative	16	0.12565189	0.008183258	output	1	4
+complement	weak		mse	16	0.13309375	0.013557261	paths	1	1
+complement	weak		rare	16	0.51610188	0.11897487	paths	1	1
+complement	weak		parent	16	0.88256583	0.015661466	paths	1	1
+complement	weak		exception	16	0.72733444	0.029565188	paths	1	1
+complement	weak		relative	16	0.16492653	0.017221676	paths	1	1
+complement	weak		mse	16	0.09981447	0.014068254	paths	1	2
+complement	weak		rare	16	0.42241399	0.10281532	paths	1	2
+complement	weak		parent	16	0.90256766	0.012683254	paths	1	2
+complement	weak		exception	16	0.77205586	0.02930839	paths	1	2
+complement	weak		relative	16	0.1399069	0.016678269	paths	1	2
+complement	weak		mse	16	0.088621743	0.01245819	paths	1	4
+complement	weak		rare	16	0.33210664	0.088732315	paths	1	4
+complement	weak		parent	16	0.90612295	0.011479675	paths	1	4
+complement	weak		exception	16	0.81145816	0.028305411	paths	1	4
+complement	weak		relative	16	0.12526559	0.015924343	paths	1	4
+complement	weak		mse	16	0.25434888	0.0055561383	random	1	1
+complement	weak		rare	16	1.2452504	0.061787991	random	1	1
+complement	weak		parent	16	0.76660861	0.0076118025	random	1	1
+complement	weak		exception	16	0.49646859	0.011896538	random	1	1
+complement	weak		relative	16	0.35385693	0.010956731	random	1	1
+complement	weak		mse	16	0.25128599	0.005904194	random	1	2
+complement	weak		rare	16	1.2213527	0.062994574	random	1	2
+complement	weak		parent	16	0.77080284	0.0076583267	random	1	2
+complement	weak		exception	16	0.50352334	0.012205844	random	1	2
+complement	weak		relative	16	0.35042358	0.011291566	random	1	2
+complement	weak		mse	16	0.25082622	0.005663847	random	1	4
+complement	weak		rare	16	1.1849479	0.065952545	random	1	4
+complement	weak		parent	16	0.77286005	0.0074352386	random	1	4
+complement	weak		exception	16	0.51018948	0.012031763	random	1	4
+complement	weak		relative	16	0.34987367	0.011222965	random	1	4
+complement	weak		mse	16	0.11062349	0.0059944962	activation	2	1
+complement	weak		rare	16	0.39304359	0.02905103	activation	2	1
+complement	weak		parent	16	0.90160783	0.0093852513	activation	2	1
+complement	weak		exception	16	0.77207188	0.013778431	activation	2	1
+complement	weak		relative	16	0.12473274	0.0083526146	activation	2	1
+complement	weak		mse	16	0.10412072	0.0069281748	activation	2	2
+complement	weak		rare	16	0.36877918	0.02558398	activation	2	2
+complement	weak		parent	16	0.90468487	0.010042516	activation	2	2
+complement	weak		exception	16	0.78519009	0.013311655	activation	2	2
+complement	weak		relative	16	0.11975175	0.0084483956	activation	2	2
+complement	weak		mse	16	0.098246391	0.0073735856	activation	2	4
+complement	weak		rare	16	0.286741	0.027199838	activation	2	4
+complement	weak		parent	16	0.90245275	0.0113299	activation	2	4
+complement	weak		exception	16	0.80671223	0.012929113	activation	2	4
+complement	weak		relative	16	0.10970572	0.0087769873	activation	2	4
+complement	weak		mse	16	0.11475854	0.0070587036	cofire	2	1
+complement	weak		rare	16	0.35662383	0.045485986	cofire	2	1
+complement	weak		parent	16	0.89397709	0.011269122	cofire	2	1
+complement	weak		exception	16	0.77257641	0.016713748	cofire	2	1
+complement	weak		relative	16	0.12512798	0.0094812384	cofire	2	1
+complement	weak		mse	16	0.10224909	0.0068233005	cofire	2	2
+complement	weak		rare	16	0.34879733	0.043747692	cofire	2	2
+complement	weak		parent	16	0.89853494	0.011576808	cofire	2	2
+complement	weak		exception	16	0.78558578	0.017348912	cofire	2	2
+complement	weak		relative	16	0.1150755	0.0088741909	cofire	2	2
+complement	weak		mse	16	0.096233949	0.0072283469	cofire	2	4
+complement	weak		rare	16	0.28649495	0.045548521	cofire	2	4
+complement	weak		parent	16	0.89668858	0.011841815	cofire	2	4
+complement	weak		exception	16	0.80312782	0.016665146	cofire	2	4
+complement	weak		relative	16	0.10616757	0.0087466453	cofire	2	4
+complement	weak		mse	16	0.16012836	0.0065891606	linear	2	0
+complement	weak		rare	16	0.59882826	0.038287413	linear	2	0
+complement	weak		parent	16	0.85162815	0.0092046624	linear	2	0
+complement	weak		exception	16	0.67265037	0.013215888	linear	2	0
+complement	weak		relative	16	0.19175662	0.010904199	linear	2	0
+complement	weak		mse	16	0.093018224	0.0035802858	output	2	1
+complement	weak		rare	16	0.3150892	0.032002936	output	2	1
+complement	weak		parent	16	0.91248971	0.0079660847	output	2	1
+complement	weak		exception	16	0.80918353	0.010543173	output	2	1
+complement	weak		relative	16	0.10217904	0.0050079368	output	2	1
+complement	weak		mse	16	0.07454819	0.0019329643	output	2	2
+complement	weak		rare	16	0.28393026	0.026389361	output	2	2
+complement	weak		parent	16	0.92534833	0.0061288912	output	2	2
+complement	weak		exception	16	0.83761738	0.008120754	output	2	2
+complement	weak		relative	16	0.087090242	0.0039977638	output	2	2
+complement	weak		mse	16	0.063405521	0.0025066661	output	2	4
+complement	weak		rare	16	0.22592393	0.030782163	output	2	4
+complement	weak		parent	16	0.92745572	0.0074213637	output	2	4
+complement	weak		exception	16	0.85339011	0.0090951602	output	2	4
+complement	weak		relative	16	0.077766567	0.0037768709	output	2	4
+complement	weak		mse	16	0.090134415	0.0057081375	paths	2	1
+complement	weak		rare	16	0.24747762	0.042897164	paths	2	1
+complement	weak		parent	16	0.91651815	0.010016924	paths	2	1
+complement	weak		exception	16	0.82221487	0.017978696	paths	2	1
+complement	weak		relative	16	0.08807636	0.0098453499	paths	2	1
+complement	weak		mse	16	0.080826646	0.0046866452	paths	2	2
+complement	weak		rare	16	0.21651745	0.028894748	paths	2	2
+complement	weak		parent	16	0.92138327	0.008625171	paths	2	2
+complement	weak		exception	16	0.8400056	0.014289616	paths	2	2
+complement	weak		relative	16	0.076132887	0.0079828275	paths	2	2
+complement	weak		mse	16	0.076843755	0.0055401022	paths	2	4
+complement	weak		rare	16	0.1867597	0.024939697	paths	2	4
+complement	weak		parent	16	0.92060702	0.0091052633	paths	2	4
+complement	weak		exception	16	0.85059456	0.014060263	paths	2	4
+complement	weak		relative	16	0.070635858	0.0078559123	paths	2	4
+complement	weak		mse	16	0.14155636	0.0061599062	random	2	1
+complement	weak		rare	16	0.5165959	0.032691367	random	2	1
+complement	weak		parent	16	0.87049958	0.0096810638	random	2	1
+complement	weak		exception	16	0.71265661	0.013135011	random	2	1
+complement	weak		relative	16	0.16700253	0.01050336	random	2	1
+complement	weak		mse	16	0.13885692	0.0064945941	random	2	2
+complement	weak		rare	16	0.49801256	0.032161262	random	2	2
+complement	weak		parent	16	0.87279499	0.0092201373	random	2	2
+complement	weak		exception	16	0.71933273	0.013044417	random	2	2
+complement	weak		relative	16	0.16354168	0.010274625	random	2	2
+complement	weak		mse	16	0.13559756	0.0065605458	random	2	4
+complement	weak		rare	16	0.47660229	0.032430271	random	2	4
+complement	weak		parent	16	0.87676249	0.0082563343	random	2	4
+complement	weak		exception	16	0.72854198	0.012683772	random	2	4
+complement	weak		relative	16	0.15838195	0.010420603	random	2	4
+complement	weak		mse	16	0.087604502	0.0042013685	activation	3	1
+complement	weak		rare	16	0.19131232	0.029538696	activation	3	1
+complement	weak		parent	16	0.91531821	0.0097776157	activation	3	1
+complement	weak		exception	16	0.85617238	0.013437292	activation	3	1
+complement	weak		relative	16	0.039584535	0.0046563502	activation	3	1
+complement	weak		mse	16	0.085036454	0.0041366704	activation	3	2
+complement	weak		rare	16	0.18300512	0.026114182	activation	3	2
+complement	weak		parent	16	0.91550209	0.0096313794	activation	3	2
+complement	weak		exception	16	0.85910888	0.013451627	activation	3	2
+complement	weak		relative	16	0.037129826	0.0043422921	activation	3	2
+complement	weak		mse	16	0.083574652	0.0041841558	activation	3	4
+complement	weak		rare	16	0.18372447	0.025362746	activation	3	4
+complement	weak		parent	16	0.91512511	0.010037951	activation	3	4
+complement	weak		exception	16	0.86289061	0.013382941	activation	3	4
+complement	weak		relative	16	0.036172147	0.0043196782	activation	3	4
+complement	weak		mse	16	0.085968064	0.0044459874	cofire	3	1
+complement	weak		rare	16	0.17781012	0.021292396	cofire	3	1
+complement	weak		parent	16	0.91506177	0.010440672	cofire	3	1
+complement	weak		exception	16	0.85873819	0.013318169	cofire	3	1
+complement	weak		relative	16	0.038110613	0.004145112	cofire	3	1
+complement	weak		mse	16	0.083599176	0.003941321	cofire	3	2
+complement	weak		rare	16	0.1722733	0.018648308	cofire	3	2
+complement	weak		parent	16	0.91754865	0.010189216	cofire	3	2
+complement	weak		exception	16	0.865572	0.01274734	cofire	3	2
+complement	weak		relative	16	0.036586252	0.0039576597	cofire	3	2
+complement	weak		mse	16	0.0803386	0.0040489413	cofire	3	4
+complement	weak		rare	16	0.16232457	0.017659674	cofire	3	4
+complement	weak		parent	16	0.91787846	0.010096023	cofire	3	4
+complement	weak		exception	16	0.8692211	0.012517778	cofire	3	4
+complement	weak		relative	16	0.034847164	0.003886973	cofire	3	4
+complement	weak		mse	16	0.09518609	0.0058275164	linear	3	0
+complement	weak		rare	16	0.22389327	0.032343702	linear	3	0
+complement	weak		parent	16	0.91395823	0.0097383362	linear	3	0
+complement	weak		exception	16	0.83877416	0.015437311	linear	3	0
+complement	weak		relative	16	0.053060116	0.0095875584	linear	3	0
+complement	weak		mse	16	0.08602291	0.0041197489	output	3	1
+complement	weak		rare	16	0.18209774	0.02457835	output	3	1
+complement	weak		parent	16	0.91761134	0.0091857029	output	3	1
+complement	weak		exception	16	0.86068467	0.012448654	output	3	1
+complement	weak		relative	16	0.040187144	0.0045324968	output	3	1
+complement	weak		mse	16	0.079073315	0.0028919988	output	3	2
+complement	weak		rare	16	0.17888684	0.02350854	output	3	2
+complement	weak		parent	16	0.92090444	0.0086389687	output	3	2
+complement	weak		exception	16	0.86874328	0.011723018	output	3	2
+complement	weak		relative	16	0.035646864	0.0035290542	output	3	2
+complement	weak		mse	16	0.073779228	0.0026639303	output	3	4
+complement	weak		rare	16	0.16548638	0.019414698	output	3	4
+complement	weak		parent	16	0.92168219	0.0086706501	output	3	4
+complement	weak		exception	16	0.87653249	0.010755854	output	3	4
+complement	weak		relative	16	0.031742866	0.0025259073	output	3	4
+complement	weak		mse	16	0.084349407	0.0044163674	paths	3	1
+complement	weak		rare	16	0.16807691	0.019695936	paths	3	1
+complement	weak		parent	16	0.91979358	0.0098492725	paths	3	1
+complement	weak		exception	16	0.86583214	0.012428698	paths	3	1
+complement	weak		relative	16	0.033808573	0.0040007195	paths	3	1
+complement	weak		mse	16	0.086946845	0.0060830765	paths	3	2
+complement	weak		rare	16	0.16369076	0.019378422	paths	3	2
+complement	weak		parent	16	0.91969511	0.010163121	paths	3	2
+complement	weak		exception	16	0.8716961	0.01300005	paths	3	2
+complement	weak		relative	16	0.034937518	0.0079916667	paths	3	2
+complement	weak		mse	16	0.081698355	0.0045593919	paths	3	4
+complement	weak		rare	16	0.16452639	0.020495346	paths	3	4
+complement	weak		parent	16	0.92025188	0.0093174264	paths	3	4
+complement	weak		exception	16	0.87526846	0.012367605	paths	3	4
+complement	weak		relative	16	0.028968449	0.0052355206	paths	3	4
+complement	weak		mse	16	0.091774229	0.0057328471	random	3	1
+complement	weak		rare	16	0.21955709	0.036214794	random	3	1
+complement	weak		parent	16	0.91386694	0.0096208575	random	3	1
+complement	weak		exception	16	0.8461724	0.016723035	random	3	1
+complement	weak		relative	16	0.04844569	0.0089852611	random	3	1
+complement	weak		mse	16	0.090774927	0.0055857074	random	3	2
+complement	weak		rare	16	0.21480271	0.033476858	random	3	2
+complement	weak		parent	16	0.91479691	0.0095195879	random	3	2
+complement	weak		exception	16	0.84878649	0.016522556	random	3	2
+complement	weak		relative	16	0.047724834	0.0088180393	random	3	2
+complement	weak		mse	16	0.090112813	0.0056660085	random	3	4
+complement	weak		rare	16	0.21248413	0.034196591	random	3	4
+complement	weak		parent	16	0.91617059	0.0099534306	random	3	4
+complement	weak		exception	16	0.85138769	0.017112275	random	3	4
+complement	weak		relative	16	0.046727922	0.008341013	random	3	4
+complement	weak		mse	16	0.073209772	0.0035165299	original	4	0
+complement	weak		rare	16	0.14203737	0.020047284	original	4	0
+complement	weak		parent	16	0.92320765	0.0082126216	original	4	0
+complement	weak		exception	16	0.89876762	0.013188715	original	4	0
+complement	weak		relative	16	0	0	original	4	0
+levels	shuffled		mse	16	0.82204836	0.012840791	both	0	
+levels	shuffled		rare	16	1.9012674	0.1199221	both	0	
+levels	shuffled		parent	16	-0.010740536	0.010587242	both	0	
+levels	shuffled		exception	16	-0.012068415	0.011198464	both	0	
+levels	shuffled		relative	16	1.0718369	0.019404208	both	0	
+levels	shuffled		match_parent	16	0.11800611	0.017180069	both	0	
+levels	shuffled		match_exception	16	0.07770471	0.020918601	both	0	
+levels	shuffled		gates	16	1.8125	0.10077822	both	0	
+levels	shuffled		mse	16	0.73172198	0.0059421189	both_power	0	
+levels	shuffled		rare	16	1.7478421	0.069068483	both_power	0	
+levels	shuffled		parent	16	0.00087338677	0.0032707082	both_power	0	
+levels	shuffled		exception	16	0.0018245157	0.0068072816	both_power	0	
+levels	shuffled		relative	16	1.0216289	0.0059028025	both_power	0	
+levels	shuffled		match_parent	16	0.022101763	0.012937008	both_power	0	
+levels	shuffled		match_exception	16	0.048270893	0.02429576	both_power	0	
+levels	shuffled		gates	16	0.5625	0.12808688	both_power	0	
+levels	shuffled		mse	16	0.8777999	0.01790153	cofire	0	
+levels	shuffled		rare	16	2.0098739	0.088365802	cofire	0	
+levels	shuffled		parent	16	-0.010427974	0.012631925	cofire	0	
+levels	shuffled		exception	16	-0.017766141	0.010143137	cofire	0	
+levels	shuffled		relative	16	1.1011631	0.026644589	cofire	0	
+levels	shuffled		gates	16	-1	0	cofire	0	
+levels	shuffled		mse	16	0.81506966	0.012001795	first	0	
+levels	shuffled		rare	16	1.8831568	0.11809994	first	0	
+levels	shuffled		parent	16	-0.012543409	0.010824749	first	0	
+levels	shuffled		exception	16	-0.011277104	0.010791617	first	0	
+levels	shuffled		relative	16	1.0457869	0.017577397	first	0	
+levels	shuffled		match_parent	16	0.11763984	0.021334455	first	0	
+levels	shuffled		match_exception	16	0.080837095	0.022457105	first	0	
+levels	shuffled		gates	16	1.875	0.085391256	first	0	
+levels	shuffled		mse	16	0.82225936	0.01272417	first_pca	0	
+levels	shuffled		rare	16	1.8474587	0.11099646	first_pca	0	
+levels	shuffled		parent	16	-0.018723235	0.0097661215	first_pca	0	
+levels	shuffled		exception	16	-0.0099981716	0.010563873	first_pca	0	
+levels	shuffled		relative	16	1.048968	0.019704163	first_pca	0	
+levels	shuffled		match_parent	16	0.09904527	0.021078801	first_pca	0	
+levels	shuffled		match_exception	16	0.066931502	0.023231312	first_pca	0	
+levels	shuffled		gates	16	1.5	0.12909944	first_pca	0	
+levels	shuffled		mse	16	0.82254017	0.012048863	labels	0	
+levels	shuffled		rare	16	1.864759	0.10580638	labels	0	
+levels	shuffled		parent	16	-0.012736371	0.0092970695	labels	0	
+levels	shuffled		exception	16	-0.011961852	0.01122774	labels	0	
+levels	shuffled		relative	16	1.0730984	0.018750232	labels	0	
+levels	shuffled		match_parent	16	0.095889969	0.014499909	labels	0	
+levels	shuffled		match_exception	16	0.081072803	0.021010523	labels	0	
+levels	shuffled		gates	16	1.75	0.1118034	labels	0	
+levels	shuffled		mse	16	0.73071357	0.0057494976	labels_power	0	
+levels	shuffled		rare	16	1.7247811	0.05888329	labels_power	0	
+levels	shuffled		parent	16	0.00028583873	0.0032251126	labels_power	0	
+levels	shuffled		exception	16	1.6358216e-05	0.0062864005	labels_power	0	
+levels	shuffled		relative	16	1.0238148	0.0070383483	labels_power	0	
+levels	shuffled		match_parent	16	0.022590855	0.013178428	labels_power	0	
+levels	shuffled		match_exception	16	0.040694784	0.023849311	labels_power	0	
+levels	shuffled		gates	16	0.5	0.12909944	labels_power	0	
+levels	shuffled		mse	16	0.96715359	0.017578596	output	0	
+levels	shuffled		rare	16	2.0269851	0.11456877	output	0	
+levels	shuffled		parent	16	-0.001029831	0.014008778	output	0	
+levels	shuffled		exception	16	-0.016412956	0.014657749	output	0	
+levels	shuffled		relative	16	1.286892	0.025648394	output	0	
+levels	shuffled		gates	16	-1	0	output	0	
+levels	shuffled		mse	16	0.91600119	0.019960127	paths	0	
+levels	shuffled		rare	16	2.0545569	0.12714344	paths	0	
+levels	shuffled		parent	16	-0.014507715	0.013159531	paths	0	
+levels	shuffled		exception	16	-0.018912689	0.012311044	paths	0	
+levels	shuffled		relative	16	1.0502624	0.023373302	paths	0	
+levels	shuffled		gates	16	-1	0	paths	0	
+levels	shuffled		mse	16	0.71579703	0.0004961389	pca	0	
+levels	shuffled		rare	16	1.7480247	0.020382056	pca	0	
+levels	shuffled		parent	16	2.5860504e-34	1.4393595e-34	pca	0	
+levels	shuffled		exception	16	5.716748e-34	3.5044467e-34	pca	0	
+levels	shuffled		relative	16	1.0077743	0.0025881615	pca	0	
+levels	shuffled		match_parent	16	0	0	pca	0	
+levels	shuffled		match_exception	16	0	0	pca	0	
+levels	shuffled		gates	16	0	0	pca	0	
+levels	shuffled		mse	16	0.83255827	0.015583707	both	1	
+levels	shuffled		rare	16	1.89429	0.086856472	both	1	
+levels	shuffled		parent	16	-0.0053088605	0.012055517	both	1	
+levels	shuffled		exception	16	-0.0070470804	0.0064400599	both	1	
+levels	shuffled		relative	16	0.95605555	0.016886578	both	1	
+levels	shuffled		match_parent	16	0.10441811	0.015628903	both	1	
+levels	shuffled		match_exception	16	0.036840041	0.0083300175	both	1	
+levels	shuffled		gates	16	1.6875	0.11967839	both	1	
+levels	shuffled		mse	16	0.74535142	0.011687249	both_power	1	
+levels	shuffled		rare	16	1.7932607	0.05497387	both_power	1	
+levels	shuffled		parent	16	0.0039886145	0.0092438903	both_power	1	
+levels	shuffled		exception	16	0.00017195332	0.0037125489	both_power	1	
+levels	shuffled		relative	16	0.99704701	0.0095983214	both_power	1	
+levels	shuffled		match_parent	16	0.11196977	0.026004414	both_power	1	
+levels	shuffled		match_exception	16	0.0052413243	0.0035961607	both_power	1	
+levels	shuffled		gates	16	0.875	0.125	both_power	1	
+levels	shuffled		mse	16	0.82663626	0.014286323	first	1	
+levels	shuffled		rare	16	1.9056486	0.083177245	first	1	
+levels	shuffled		parent	16	-0.0056020714	0.012298608	first	1	
+levels	shuffled		exception	16	-0.0078911097	0.0077480369	first	1	
+levels	shuffled		relative	16	0.941024	0.018464581	first	1	
+levels	shuffled		match_parent	16	0.078553461	0.018021206	first	1	
+levels	shuffled		match_exception	16	0.047406251	0.01080131	first	1	
+levels	shuffled		gates	16	1.6875	0.11967839	first	1	
+levels	shuffled		mse	16	0.82947066	0.013130449	first_pca	1	
+levels	shuffled		rare	16	1.9330938	0.077484287	first_pca	1	
+levels	shuffled		parent	16	-0.0041699074	0.011155909	first_pca	1	
+levels	shuffled		exception	16	-0.010739575	0.0076029467	first_pca	1	
+levels	shuffled		relative	16	0.94833526	0.020028223	first_pca	1	
+levels	shuffled		match_parent	16	0.079815062	0.017318937	first_pca	1	
+levels	shuffled		match_exception	16	0.035906812	0.0093482379	first_pca	1	
+levels	shuffled		gates	16	1.5	0.12909944	first_pca	1	
+levels	shuffled		mse	16	0.71579703	0.0004961389	pca	1	
+levels	shuffled		rare	16	1.7480247	0.020382056	pca	1	
+levels	shuffled		parent	16	2.5860504e-34	1.4393595e-34	pca	1	
+levels	shuffled		exception	16	5.716748e-34	3.5044467e-34	pca	1	
+levels	shuffled		relative	16	1.0077743	0.0025881615	pca	1	
+levels	shuffled		match_parent	16	0	0	pca	1	
+levels	shuffled		match_exception	16	0	0	pca	1	
+levels	shuffled		gates	16	0	0	pca	1	
+levels	shuffled		mse	16	0.91989606	0.025444077	both	2	
+levels	shuffled		rare	16	1.9708796	0.10630203	both	2	
+levels	shuffled		parent	16	-0.014077049	0.011981924	both	2	
+levels	shuffled		exception	16	-0.010045985	0.011035846	both	2	
+levels	shuffled		relative	16	0.92184228	0.021879049	both	2	
+levels	shuffled		match_parent	16	0.068411129	0.013991408	both	2	
+levels	shuffled		match_exception	16	0.049807288	0.010458104	both	2	
+levels	shuffled		gates	16	1.6875	0.11967839	both	2	
+levels	shuffled		mse	16	0.75468052	0.0079432688	both_power	2	
+levels	shuffled		rare	16	1.8039561	0.044449384	both_power	2	
+levels	shuffled		parent	16	-0.00081811804	0.0035850074	both_power	2	
+levels	shuffled		exception	16	-0.0033530608	0.0031398511	both_power	2	
+levels	shuffled		relative	16	1.0038372	0.013384595	both_power	2	
+levels	shuffled		match_parent	16	0.043634303	0.011658505	both_power	2	
+levels	shuffled		match_exception	16	0.021959759	0.010662796	both_power	2	
+levels	shuffled		gates	16	1	0.15811388	both_power	2	
+levels	shuffled		mse	16	1.1251924	0.030199464	cofire	2	
+levels	shuffled		rare	16	2.1421513	0.075495685	cofire	2	
+levels	shuffled		parent	16	-0.030939402	0.01597051	cofire	2	
+levels	shuffled		exception	16	-0.013258764	0.012276375	cofire	2	
+levels	shuffled		relative	16	0.64516473	0.045050807	cofire	2	
+levels	shuffled		gates	16	-1	0	cofire	2	
+levels	shuffled		mse	16	0.90524477	0.023442704	first	2	
+levels	shuffled		rare	16	1.8629033	0.098879123	first	2	
+levels	shuffled		parent	16	-0.022609404	0.0099992328	first	2	
+levels	shuffled		exception	16	-0.0068750048	0.0094284671	first	2	
+levels	shuffled		relative	16	0.9180734	0.026180893	first	2	
+levels	shuffled		match_parent	16	0.067147553	0.014914587	first	2	
+levels	shuffled		match_exception	16	0.054813597	0.0074519221	first	2	
+levels	shuffled		gates	16	1.75	0.1118034	first	2	
+levels	shuffled		mse	16	0.94680589	0.023017847	first_pca	2	
+levels	shuffled		rare	16	1.862957	0.12360273	first_pca	2	
+levels	shuffled		parent	16	-0.031988025	0.010429411	first_pca	2	
+levels	shuffled		exception	16	-0.0061293893	0.011160796	first_pca	2	
+levels	shuffled		relative	16	0.91519245	0.021214024	first_pca	2	
+levels	shuffled		match_parent	16	0.08905305	0.015144437	first_pca	2	
+levels	shuffled		match_exception	16	0.065384011	0.010595706	first_pca	2	
+levels	shuffled		gates	16	1.9375	0.0625	first_pca	2	
+levels	shuffled		mse	16	1.1553332	0.029553832	output	2	
+levels	shuffled		rare	16	2.0700793	0.096138457	output	2	
+levels	shuffled		parent	16	-0.036159355	0.016490682	output	2	
+levels	shuffled		exception	16	-0.010432502	0.012975957	output	2	
+levels	shuffled		relative	16	0.54731299	0.031183263	output	2	
+levels	shuffled		gates	16	-1	0	output	2	
+levels	shuffled		mse	16	1.1854472	0.027818557	paths	2	
+levels	shuffled		rare	16	2.1849637	0.082920123	paths	2	
+levels	shuffled		parent	16	-0.030636295	0.015875518	paths	2	
+levels	shuffled		exception	16	-0.015410837	0.013518741	paths	2	
+levels	shuffled		relative	16	0.49589056	0.038886011	paths	2	
+levels	shuffled		gates	16	-1	0	paths	2	
+levels	shuffled		mse	16	0.73465481	0.0076860874	pca	2	
+levels	shuffled		rare	16	1.744746	0.038466615	pca	2	
+levels	shuffled		parent	16	0.001481674	0.0020423704	pca	2	
+levels	shuffled		exception	16	0.0037982263	0.0035740437	pca	2	
+levels	shuffled		relative	16	1.0004396	0.012432341	pca	2	
+levels	shuffled		match_parent	16	0.0097937293	0.0050356694	pca	2	
+levels	shuffled		match_exception	16	0.024981126	0.013856487	pca	2	
+levels	shuffled		gates	16	0.5625	0.20348526	pca	2	
+levels	shuffled		mse	16	1.0293636	0.029056815	both	3	
+levels	shuffled		rare	16	1.960545	0.12095478	both	3	
+levels	shuffled		parent	16	-0.01644055	0.014299849	both	3	
+levels	shuffled		exception	16	-0.0020415538	0.011994402	both	3	
+levels	shuffled		relative	16	0.85684269	0.025042306	both	3	
+levels	shuffled		match_parent	16	0.082875633	0.01539691	both	3	
+levels	shuffled		match_exception	16	0.039778054	0.0063561808	both	3	
+levels	shuffled		gates	16	1.9375	0.0625	both	3	
+levels	shuffled		mse	16	0.81733139	0.018809494	both_power	3	
+levels	shuffled		rare	16	1.8265979	0.059878979	both_power	3	
+levels	shuffled		parent	16	-0.0031551734	0.0077933233	both_power	3	
+levels	shuffled		exception	16	0.002881521	0.0049143878	both_power	3	
+levels	shuffled		relative	16	0.96909092	0.014844278	both_power	3	
+levels	shuffled		match_parent	16	0.065408456	0.014999993	both_power	3	
+levels	shuffled		match_exception	16	0.040240493	0.0095386129	both_power	3	
+levels	shuffled		gates	16	1.5	0.12909944	both_power	3	
+levels	shuffled		mse	16	1.0005975	0.025724475	first	3	
+levels	shuffled		rare	16	1.9639099	0.1207776	first	3	
+levels	shuffled		parent	16	-0.011902628	0.014381843	first	3	
+levels	shuffled		exception	16	-0.0048280966	0.010292719	first	3	
+levels	shuffled		relative	16	0.83726505	0.02522354	first	3	
+levels	shuffled		match_parent	16	0.086844544	0.013521585	first	3	
+levels	shuffled		match_exception	16	0.0363437	0.0056599865	first	3	
+levels	shuffled		gates	16	2	0	first	3	
+levels	shuffled		mse	16	1.0736852	0.028899348	first_pca	3	
+levels	shuffled		rare	16	2.0508388	0.14886503	first_pca	3	
+levels	shuffled		parent	16	-0.015580608	0.015159872	first_pca	3	
+levels	shuffled		exception	16	-0.0058540317	0.010801794	first_pca	3	
+levels	shuffled		relative	16	0.84628783	0.02592425	first_pca	3	
+levels	shuffled		match_parent	16	0.080953681	0.015282766	first_pca	3	
+levels	shuffled		match_exception	16	0.046712022	0.0072951156	first_pca	3	
+levels	shuffled		gates	16	2	0	first_pca	3	
+levels	shuffled		mse	16	0.7775547	0.01323205	pca	3	
+levels	shuffled		rare	16	1.7674718	0.037479123	pca	3	
+levels	shuffled		parent	16	-0.0013676513	0.0048369717	pca	3	
+levels	shuffled		exception	16	0.0038355494	0.0034391374	pca	3	
+levels	shuffled		relative	16	0.98286058	0.018619232	pca	3	
+levels	shuffled		match_parent	16	0.057597056	0.014116909	pca	3	
+levels	shuffled		match_exception	16	0.026533214	0.0070379005	pca	3	
+levels	shuffled		gates	16	1.375	0.20155644	pca	3	
+levels	shuffled		mse	16	1.1763183	0.01671309	original	4	
+levels	shuffled		rare	16	2.2013495	0.10435806	original	4	
+levels	shuffled		parent	16	-0.019695711	0.012075449	original	4	
+levels	shuffled		exception	16	-0.006452141	0.0090810585	original	4	
+levels	shuffled		relative	16	0	0	original	4	
+levels	shuffled		gates	16	-1	0	original	4	
+levels	strong		mse	16	0.22094434	0.019983395	both	0	
+levels	strong		rare	16	2.098382	0.41812757	both	0	
+levels	strong		parent	16	0.87059727	0.021126689	both	0	
+levels	strong		exception	16	0.63055434	0.036807431	both	0	
+levels	strong		relative	16	1.0575588	0.047462933	both	0	
+levels	strong		match_parent	16	0.86040363	0.028670564	both	0	
+levels	strong		match_exception	16	0.73341268	0.023459838	both	0	
+levels	strong		gates	16	2	0	both	0	
+levels	strong		mse	16	0.28499094	0.024443897	both_power	0	
+levels	strong		rare	16	2.1899791	0.2223166	both_power	0	
+levels	strong		parent	16	0.73744309	0.028375456	both_power	0	
+levels	strong		exception	16	0.49536042	0.031158687	both_power	0	
+levels	strong		relative	16	1.0092681	0.042590291	both_power	0	
+levels	strong		match_parent	16	0.85044746	0.02691811	both_power	0	
+levels	strong		match_exception	16	0.66247806	0.03300214	both_power	0	
+levels	strong		gates	16	2	0	both_power	0	
+levels	strong		mse	16	0.37722709	0.025699977	cofire	0	
+levels	strong		rare	16	2.0649359	0.17359789	cofire	0	
+levels	strong		parent	16	0.68210741	0.025687697	cofire	0	
+levels	strong		exception	16	0.34988273	0.035566137	cofire	0	
+levels	strong		relative	16	0.72802801	0.03835178	cofire	0	
+levels	strong		gates	16	-1	0	cofire	0	
+levels	strong		mse	16	0.27078167	0.013910241	first	0	
+levels	strong		rare	16	1.2845689	0.076123763	first	0	
+levels	strong		parent	16	0.76457046	0.015299593	first	0	
+levels	strong		exception	16	0.48489297	0.014867993	first	0	
+levels	strong		relative	16	0.81885267	0.039242961	first	0	
+levels	strong		match_parent	16	0.69651386	0.0082986984	first	0	
+levels	strong		match_exception	16	0.093498954	0.0064179872	first	0	
+levels	strong		gates	16	2	0	first	0	
+levels	strong		mse	16	0.27397198	0.014476434	first_pca	0	
+levels	strong		rare	16	1.2763812	0.08410037	first_pca	0	
+levels	strong		parent	16	0.76150228	0.015634707	first_pca	0	
+levels	strong		exception	16	0.48765437	0.015797468	first_pca	0	
+levels	strong		relative	16	0.83403549	0.041772072	first_pca	0	
+levels	strong		match_parent	16	0.68283457	0.0083796866	first_pca	0	
+levels	strong		match_exception	16	0.1003783	0.014104529	first_pca	0	
+levels	strong		gates	16	2	0	first_pca	0	
+levels	strong		mse	16	0.21994581	0.020273395	labels	0	
+levels	strong		rare	16	2.0801164	0.42133113	labels	0	
+levels	strong		parent	16	0.87066637	0.02117356	labels	0	
+levels	strong		exception	16	0.63224176	0.037157714	labels	0	
+levels	strong		relative	16	1.0609712	0.04779294	labels	0	
+levels	strong		match_parent	16	0.85973194	0.028751539	labels	0	
+levels	strong		match_exception	16	0.7321029	0.023473465	labels	0	
+levels	strong		gates	16	2	0	labels	0	
+levels	strong		mse	16	0.28544859	0.024440574	labels_power	0	
+levels	strong		rare	16	2.1881846	0.22285106	labels_power	0	
+levels	strong		parent	16	0.73702833	0.028523544	labels_power	0	
+levels	strong		exception	16	0.49516208	0.03116466	labels_power	0	
+levels	strong		relative	16	1.0082445	0.042335433	labels_power	0	
+levels	strong		match_parent	16	0.85010873	0.026971674	labels_power	0	
+levels	strong		match_exception	16	0.66247806	0.03300214	labels_power	0	
+levels	strong		gates	16	2	0	labels_power	0	
+levels	strong		mse	16	0.20886055	0.007256324	output	0	
+levels	strong		rare	16	0.95662865	0.061151924	output	0	
+levels	strong		parent	16	0.76847233	0.010390339	output	0	
+levels	strong		exception	16	0.58964731	0.014862157	output	0	
+levels	strong		relative	16	0.79757755	0.045040036	output	0	
+levels	strong		gates	16	-1	0	output	0	
+levels	strong		mse	16	0.41240236	0.018842044	paths	0	
+levels	strong		rare	16	2.2554854	0.13922115	paths	0	
+levels	strong		parent	16	0.68279314	0.020117615	paths	0	
+levels	strong		exception	16	0.34463206	0.021348406	paths	0	
+levels	strong		relative	16	0.67196508	0.036438953	paths	0	
+levels	strong		gates	16	-1	0	paths	0	
+levels	strong		mse	16	0.70606136	0.0045328119	pca	0	
+levels	strong		rare	16	1.9197839	0.070202464	pca	0	
+levels	strong		parent	16	0.043602393	0.0088079282	pca	0	
+levels	strong		exception	16	0.001086979	0.0058416175	pca	0	
+levels	strong		relative	16	1.0038073	0.0085971497	pca	0	
+levels	strong		match_parent	16	0.1772781	0.033934012	pca	0	
+levels	strong		match_exception	16	0.03551715	0.019865906	pca	0	
+levels	strong		gates	16	0.875	0.17969882	pca	0	
+levels	strong		mse	16	0.47444734	0.021394931	both	1	
+levels	strong		rare	16	2.4751583	0.1950661	both	1	
+levels	strong		parent	16	0.63121752	0.020235731	both	1	
+levels	strong		exception	16	0.35839051	0.029019837	both	1	
+levels	strong		relative	16	0.7323387	0.038076645	both	1	
+levels	strong		match_parent	16	0.6617381	0.013849962	both	1	
+levels	strong		match_exception	16	0.34275432	0.039913009	both	1	
+levels	strong		gates	16	2	0	both	1	
+levels	strong		mse	16	0.50362583	0.024731931	both_power	1	
+levels	strong		rare	16	2.5658243	0.20315043	both_power	1	
+levels	strong		parent	16	0.54941524	0.023848461	both_power	1	
+levels	strong		exception	16	0.26066033	0.028007836	both_power	1	
+levels	strong		relative	16	0.73055731	0.036187147	both_power	1	
+levels	strong		match_parent	16	0.59741884	0.01830675	both_power	1	
+levels	strong		match_exception	16	0.16958318	0.032196568	both_power	1	
+levels	strong		gates	16	2	0	both_power	1	
+levels	strong		mse	16	0.44610732	0.016556767	first	1	
+levels	strong		rare	16	2.5505434	0.14414127	first	1	
+levels	strong		parent	16	0.65271475	0.022480058	first	1	
+levels	strong		exception	16	0.30574281	0.02101821	first	1	
+levels	strong		relative	16	0.67563123	0.035611478	first	1	
+levels	strong		match_parent	16	0.64767248	0.012845292	first	1	
+levels	strong		match_exception	16	0.062330423	0.009976156	first	1	
+levels	strong		gates	16	2	0	first	1	
+levels	strong		mse	16	0.45478626	0.020642277	first_pca	1	
+levels	strong		rare	16	2.2417562	0.12913944	first_pca	1	
+levels	strong		parent	16	0.65132589	0.021499204	first_pca	1	
+levels	strong		exception	16	0.34802646	0.023541617	first_pca	1	
+levels	strong		relative	16	0.69305519	0.03202087	first_pca	1	
+levels	strong		match_parent	16	0.62599784	0.014289517	first_pca	1	
+levels	strong		match_exception	16	0.13792964	0.038493803	first_pca	1	
+levels	strong		gates	16	2	0	first_pca	1	
+levels	strong		mse	16	0.52456873	0.020956989	pca	1	
+levels	strong		rare	16	2.8642712	0.21584029	pca	1	
+levels	strong		parent	16	0.50831638	0.027195719	pca	1	
+levels	strong		exception	16	0.19553082	0.029187986	pca	1	
+levels	strong		relative	16	0.76109551	0.035114473	pca	1	
+levels	strong		match_parent	16	0.60148398	0.022373348	pca	1	
+levels	strong		match_exception	16	0.14277132	0.036896554	pca	1	
+levels	strong		gates	16	1.9375	0.0625	pca	1	
+levels	strong		mse	16	0.51572394	0.015638262	both	2	
+levels	strong		rare	16	2.3339486	0.2167459	both	2	
+levels	strong		parent	16	0.58115851	0.020427246	both	2	
+levels	strong		exception	16	0.31258954	0.018942474	both	2	
+levels	strong		relative	16	0.68346533	0.025479318	both	2	
+levels	strong		match_parent	16	0.60467227	0.018069397	both	2	
+levels	strong		match_exception	16	0.19693657	0.032012747	both	2	
+levels	strong		gates	16	2	0	both	2	
+levels	strong		mse	16	0.53248907	0.018370392	both_power	2	
+levels	strong		rare	16	2.6991706	0.17524266	both_power	2	
+levels	strong		parent	16	0.5261974	0.027856752	both_power	2	
+levels	strong		exception	16	0.21957327	0.022482983	both_power	2	
+levels	strong		relative	16	0.74274949	0.040366729	both_power	2	
+levels	strong		match_parent	16	0.58500361	0.021529631	both_power	2	
+levels	strong		match_exception	16	0.11218182	0.022539805	both_power	2	
+levels	strong		gates	16	2	0	both_power	2	
+levels	strong		mse	16	0.48721852	0.014562383	cofire	2	
+levels	strong		rare	16	2.028675	0.11011864	cofire	2	
+levels	strong		parent	16	0.56994185	0.017657515	cofire	2	
+levels	strong		exception	16	0.31442324	0.012810246	cofire	2	
+levels	strong		relative	16	0.31376527	0.022707591	cofire	2	
+levels	strong		gates	16	-1	0	cofire	2	
+levels	strong		mse	16	0.48026541	0.015548902	first	2	
+levels	strong		rare	16	2.4378508	0.1479774	first	2	
+levels	strong		parent	16	0.59986782	0.021442545	first	2	
+levels	strong		exception	16	0.27831768	0.013870384	first	2	
+levels	strong		relative	16	0.6190047	0.029005729	first	2	
+levels	strong		match_parent	16	0.6130483	0.016213857	first	2	
+levels	strong		match_exception	16	0.053056638	0.011239874	first	2	
+levels	strong		gates	16	2	0	first	2	
+levels	strong		mse	16	0.48114226	0.015746659	first_pca	2	
+levels	strong		rare	16	2.216041	0.16985965	first_pca	2	
+levels	strong		parent	16	0.62343535	0.019311313	first_pca	2	
+levels	strong		exception	16	0.32498709	0.01900609	first_pca	2	
+levels	strong		relative	16	0.62876848	0.029174531	first_pca	2	
+levels	strong		match_parent	16	0.59610965	0.013761596	first_pca	2	
+levels	strong		match_exception	16	0.09552798	0.019443851	first_pca	2	
+levels	strong		gates	16	1.9375	0.0625	first_pca	2	
+levels	strong		mse	16	0.46707217	0.016507757	output	2	
+levels	strong		rare	16	1.9588227	0.11138076	output	2	
+levels	strong		parent	16	0.57841508	0.019317133	output	2	
+levels	strong		exception	16	0.33188035	0.015371117	output	2	
+levels	strong		relative	16	0.289049	0.016811404	output	2	
+levels	strong		gates	16	-1	0	output	2	
+levels	strong		mse	16	0.49036334	0.019117639	paths	2	
+levels	strong		rare	16	1.8710357	0.14104678	paths	2	
+levels	strong		parent	16	0.56935034	0.021106513	paths	2	
+levels	strong		exception	16	0.33713837	0.01786124	paths	2	
+levels	strong		relative	16	0.22381498	0.016305425	paths	2	
+levels	strong		gates	16	-1	0	paths	2	
+levels	strong		mse	16	0.54346918	0.018916504	pca	2	
+levels	strong		rare	16	2.7312943	0.18692574	pca	2	
+levels	strong		parent	16	0.50129591	0.033486024	pca	2	
+levels	strong		exception	16	0.1936943	0.023294406	pca	2	
+levels	strong		relative	16	0.75460918	0.037760719	pca	2	
+levels	strong		match_parent	16	0.56762236	0.025061543	pca	2	
+levels	strong		match_exception	16	0.092746963	0.015537275	pca	2	
+levels	strong		gates	16	2	0	pca	2	
+levels	strong		mse	16	0.54852853	0.022814527	both	3	
+levels	strong		rare	16	2.2380516	0.23470001	both	3	
+levels	strong		parent	16	0.57567345	0.029195075	both	3	
+levels	strong		exception	16	0.33244634	0.027352331	both	3	
+levels	strong		relative	16	0.64387543	0.035128323	both	3	
+levels	strong		match_parent	16	0.57181982	0.020286651	both	3	
+levels	strong		match_exception	16	0.19953679	0.02929463	both	3	
+levels	strong		gates	16	2	0	both	3	
+levels	strong		mse	16	0.5385897	0.020781259	both_power	3	
+levels	strong		rare	16	2.2887125	0.18654019	both_power	3	
+levels	strong		parent	16	0.5323809	0.025437961	both_power	3	
+levels	strong		exception	16	0.27052998	0.026389465	both_power	3	
+levels	strong		relative	16	0.67021807	0.0383817	both_power	3	
+levels	strong		match_parent	16	0.53198032	0.01847793	both_power	3	
+levels	strong		match_exception	16	0.093590237	0.024125961	both_power	3	
+levels	strong		gates	16	2	0	both_power	3	
+levels	strong		mse	16	0.51249882	0.021273773	first	3	
+levels	strong		rare	16	2.4022548	0.22144377	first	3	
+levels	strong		parent	16	0.59338199	0.024987146	first	3	
+levels	strong		exception	16	0.28497851	0.022860012	first	3	
+levels	strong		relative	16	0.59037325	0.025751642	first	3	
+levels	strong		match_parent	16	0.56805388	0.016274261	first	3	
+levels	strong		match_exception	16	0.081776571	0.013443794	first	3	
+levels	strong		gates	16	1.9375	0.0625	first	3	
+levels	strong		mse	16	0.50817793	0.022390537	first_pca	3	
+levels	strong		rare	16	2.3167666	0.20815251	first_pca	3	
+levels	strong		parent	16	0.62923164	0.02617457	first_pca	3	
+levels	strong		exception	16	0.32797816	0.025258027	first_pca	3	
+levels	strong		relative	16	0.58392704	0.022422239	first_pca	3	
+levels	strong		match_parent	16	0.59449692	0.017526894	first_pca	3	
+levels	strong		match_exception	16	0.085839143	0.021141643	first_pca	3	
+levels	strong		gates	16	2	0	first_pca	3	
+levels	strong		mse	16	0.55912734	0.019460437	pca	3	
+levels	strong		rare	16	2.5384098	0.19173616	pca	3	
+levels	strong		parent	16	0.50177151	0.035165562	pca	3	
+levels	strong		exception	16	0.22100331	0.029945247	pca	3	
+levels	strong		relative	16	0.69886589	0.034658822	pca	3	
+levels	strong		match_parent	16	0.53594429	0.021425963	pca	3	
+levels	strong		match_exception	16	0.097379476	0.022316214	pca	3	
+levels	strong		gates	16	1.9375	0.0625	pca	3	
+levels	strong		mse	16	0.50820661	0.015103937	original	4	
+levels	strong		rare	16	1.8845729	0.11794728	original	4	
+levels	strong		parent	16	0.51844204	0.018082834	original	4	
+levels	strong		exception	16	0.31096707	0.017405962	original	4	
+levels	strong		relative	16	0	0	original	4	
+levels	strong		gates	16	-1	0	original	4	
+levels	weak		mse	16	0.036790994	0.0089249903	both	0	
+levels	weak		rare	16	0.32016779	0.093393589	both	0	
+levels	weak		parent	16	0.9808734	0.0047568864	both	0	
+levels	weak		exception	16	0.94380196	0.013093206	both	0	
+levels	weak		relative	16	0.14597861	0.013378344	both	0	
+levels	weak		match_parent	16	0.93701505	0.021034553	both	0	
+levels	weak		match_exception	16	0.85807076	0.051799723	both	0	
+levels	weak		gates	16	2	0	both	0	
+levels	weak		mse	16	0.19530217	0.026981687	both_power	0	
+levels	weak		rare	16	1.6006487	0.23936795	both_power	0	
+levels	weak		parent	16	0.83415238	0.029701722	both_power	0	
+levels	weak		exception	16	0.66846954	0.043772431	both_power	0	
+levels	weak		relative	16	0.33696555	0.034861382	both_power	0	
+levels	weak		match_parent	16	0.90681164	0.022967655	both_power	0	
+levels	weak		match_exception	16	0.77229137	0.034999743	both_power	0	
+levels	weak		gates	16	2	0	both_power	0	
+levels	weak		mse	16	0.27400839	0.025430314	cofire	0	
+levels	weak		rare	16	1.4661084	0.21231306	cofire	0	
+levels	weak		parent	16	0.76560494	0.024643768	cofire	0	
+levels	weak		exception	16	0.51189542	0.043007032	cofire	0	
+levels	weak		relative	16	0.41267725	0.032456365	cofire	0	
+levels	weak		gates	16	-1	0	cofire	0	
+levels	weak		mse	16	0.15118913	0.014851638	first	0	
+levels	weak		rare	16	0.83954287	0.058372868	first	0	
+levels	weak		parent	16	0.89799222	0.017087343	first	0	
+levels	weak		exception	16	0.62114486	0.018727876	first	0	
+levels	weak		relative	16	0.27598634	0.016654206	first	0	
+levels	weak		match_parent	16	0.75425846	0.011733831	first	0	
+levels	weak		match_exception	16	0.1731323	0.022528531	first	0	
+levels	weak		gates	16	2	0	first	0	
+levels	weak		mse	16	0.14619958	0.015315767	first_pca	0	
+levels	weak		rare	16	0.82350308	0.052323769	first_pca	0	
+levels	weak		parent	16	0.91106051	0.016848646	first_pca	0	
+levels	weak		exception	16	0.63049219	0.016896143	first_pca	0	
+levels	weak		relative	16	0.26860363	0.017548277	first_pca	0	
+levels	weak		match_parent	16	0.75762115	0.013127474	first_pca	0	
+levels	weak		match_exception	16	0.16557595	0.021530744	first_pca	0	
+levels	weak		gates	16	2	0	first_pca	0	
+levels	weak		mse	16	0.035711788	0.0085721317	labels	0	
+levels	weak		rare	16	0.32114921	0.086687675	labels	0	
+levels	weak		parent	16	0.98218469	0.0048650648	labels	0	
+levels	weak		exception	16	0.94616478	0.012956928	labels	0	
+levels	weak		relative	16	0.14602992	0.013139693	labels	0	
+levels	weak		match_parent	16	0.93701505	0.021034553	labels	0	
+levels	weak		match_exception	16	0.85914966	0.051886017	labels	0	
+levels	weak		gates	16	2	0	labels	0	
+levels	weak		mse	16	0.18757972	0.02509957	labels_power	0	
+levels	weak		rare	16	1.5088372	0.22713069	labels_power	0	
+levels	weak		parent	16	0.83771379	0.029106227	labels_power	0	
+levels	weak		exception	16	0.67873272	0.04230944	labels_power	0	
+levels	weak		relative	16	0.32468874	0.03229207	labels_power	0	
+levels	weak		match_parent	16	0.9059135	0.023957092	labels_power	0	
+levels	weak		match_exception	16	0.77410095	0.034677577	labels_power	0	
+levels	weak		gates	16	2	0	labels_power	0	
+levels	weak		mse	16	0.093204235	0.0081329472	output	0	
+levels	weak		rare	16	0.38765748	0.068908088	output	0	
+levels	weak		parent	16	0.91296047	0.0084017791	output	0	
+levels	weak		exception	16	0.82164013	0.020592179	output	0	
+levels	weak		relative	16	0.18365787	0.009421333	output	0	
+levels	weak		gates	16	-1	0	output	0	
+levels	weak		mse	16	0.13153594	0.012981824	paths	0	
+levels	weak		rare	16	0.58918253	0.10450946	paths	0	
+levels	weak		parent	16	0.8952221	0.012310911	paths	0	
+levels	weak		exception	16	0.74310176	0.026360122	paths	0	
+levels	weak		relative	16	0.2033739	0.01548699	paths	0	
+levels	weak		gates	16	-1	0	paths	0	
+levels	weak		mse	16	0.70836649	0.0094633942	pca	0	
+levels	weak		rare	16	1.8905633	0.053968633	pca	0	
+levels	weak		parent	16	0.04556899	0.01152154	pca	0	
+levels	weak		exception	16	0.00443517	0.0065648104	pca	0	
+levels	weak		relative	16	0.99752983	0.013330507	pca	0	
+levels	weak		match_parent	16	0.17134366	0.035104295	pca	0	
+levels	weak		match_exception	16	0.010219616	0.0061003521	pca	0	
+levels	weak		gates	16	0.9375	0.17001838	pca	0	
+levels	weak		mse	16	0.056418655	0.0089853007	both	1	
+levels	weak		rare	16	0.33415056	0.087366715	both	1	
+levels	weak		parent	16	0.96400165	0.010848325	both	1	
+levels	weak		exception	16	0.92513688	0.015891834	both	1	
+levels	weak		relative	16	0.15713562	0.010821325	both	1	
+levels	weak		match_parent	16	0.84331928	0.016151018	both	1	
+levels	weak		match_exception	16	0.70339024	0.060343918	both	1	
+levels	weak		gates	16	2	0	both	1	
+levels	weak		mse	16	0.11007891	0.021936645	both_power	1	
+levels	weak		rare	16	0.63155203	0.1490324	both_power	1	
+levels	weak		parent	16	0.91148242	0.022736287	both_power	1	
+levels	weak		exception	16	0.83352504	0.03275756	both_power	1	
+levels	weak		relative	16	0.22043507	0.024949151	both_power	1	
+levels	weak		match_parent	16	0.83909558	0.024375087	both_power	1	
+levels	weak		match_exception	16	0.72393287	0.0543446	both_power	1	
+levels	weak		gates	16	2	0	both_power	1	
+levels	weak		mse	16	0.095393653	0.012969395	first	1	
+levels	weak		rare	16	0.67589436	0.081578154	first	1	
+levels	weak		parent	16	0.97450663	0.013588599	first	1	
+levels	weak		exception	16	0.72591854	0.01732369	first	1	
+levels	weak		relative	16	0.20066393	0.013220328	first	1	
+levels	weak		match_parent	16	0.81650544	0.0080558346	first	1	
+levels	weak		match_exception	16	0.27740465	0.020051158	first	1	
+levels	weak		gates	16	2	0	first	1	
+levels	weak		mse	16	0.073149815	0.013269709	first_pca	1	
+levels	weak		rare	16	0.2327617	0.065487234	first_pca	1	
+levels	weak		parent	16	0.95732807	0.013079459	first_pca	1	
+levels	weak		exception	16	0.90123324	0.020903863	first_pca	1	
+levels	weak		relative	16	0.17043597	0.013084863	first_pca	1	
+levels	weak		match_parent	16	0.81305548	0.0060601336	first_pca	1	
+levels	weak		match_exception	16	0.44859902	0.030998064	first_pca	1	
+levels	weak		gates	16	2	0	first_pca	1	
+levels	weak		mse	16	0.12293172	0.021297526	pca	1	
+levels	weak		rare	16	0.73921413	0.17126681	pca	1	
+levels	weak		parent	16	0.8992806	0.023844049	pca	1	
+levels	weak		exception	16	0.79930251	0.046284389	pca	1	
+levels	weak		relative	16	0.24476865	0.02421005	pca	1	
+levels	weak		match_parent	16	0.84601755	0.024180195	pca	1	
+levels	weak		match_exception	16	0.66743889	0.065219327	pca	1	
+levels	weak		gates	16	2	0	pca	1	
+levels	weak		mse	16	0.047551067	0.012412167	both	2	
+levels	weak		rare	16	0.14681128	0.036929127	both	2	
+levels	weak		parent	16	0.96330332	0.01375546	both	2	
+levels	weak		exception	16	0.93867141	0.014355873	both	2	
+levels	weak		relative	16	0.13990953	0.010038253	both	2	
+levels	weak		match_parent	16	0.82911506	0.012314851	both	2	
+levels	weak		match_exception	16	0.56909391	0.052505924	both	2	
+levels	weak		gates	16	2	0	both	2	
+levels	weak		mse	16	0.062903582	0.011520379	both_power	2	
+levels	weak		rare	16	0.37865524	0.087019793	both_power	2	
+levels	weak		parent	16	0.96633663	0.010639576	both_power	2	
+levels	weak		exception	16	0.87555058	0.01532305	both_power	2	
+levels	weak		relative	16	0.15725346	0.012674939	both_power	2	
+levels	weak		match_parent	16	0.82112829	0.0040415165	both_power	2	
+levels	weak		match_exception	16	0.60132698	0.059994229	both_power	2	
+levels	weak		gates	16	2	0	both_power	2	
+levels	weak		mse	16	0.10038479	0.0087785954	cofire	2	
+levels	weak		rare	16	0.34639939	0.066579304	cofire	2	
+levels	weak		parent	16	0.90567992	0.010828815	cofire	2	
+levels	weak		exception	16	0.80480847	0.019085817	cofire	2	
+levels	weak		relative	16	0.10307138	0.0097814778	cofire	2	
+levels	weak		gates	16	-1	0	cofire	2	
+levels	weak		mse	16	0.093430948	0.012037976	first	2	
+levels	weak		rare	16	0.78824892	0.062453391	first	2	
+levels	weak		parent	16	0.98433557	0.014999785	first	2	
+levels	weak		exception	16	0.69529567	0.019268161	first	2	
+levels	weak		relative	16	0.1949172	0.0090595144	first	2	
+levels	weak		match_parent	16	0.81193366	0.009423657	first	2	
+levels	weak		match_exception	16	0.16772033	0.032088528	first	2	
+levels	weak		gates	16	1.875	0.085391256	first	2	
+levels	weak		mse	16	0.058359482	0.0099635927	first_pca	2	
+levels	weak		rare	16	0.29237411	0.073847224	first_pca	2	
+levels	weak		parent	16	0.97130395	0.010448508	first_pca	2	
+levels	weak		exception	16	0.87392161	0.025188555	first_pca	2	
+levels	weak		relative	16	0.14697242	0.0075649915	first_pca	2	
+levels	weak		match_parent	16	0.81496287	0.0051119305	first_pca	2	
+levels	weak		match_exception	16	0.61473952	0.063470403	first_pca	2	
+levels	weak		gates	16	2	0	first_pca	2	
+levels	weak		mse	16	0.070252911	0.0060301905	output	2	
+levels	weak		rare	16	0.20598624	0.026603353	output	2	
+levels	weak		parent	16	0.92125442	0.0090558754	output	2	
+levels	weak		exception	16	0.85623772	0.013157014	output	2	
+levels	weak		relative	16	0.075440207	0.0063392946	output	2	
+levels	weak		gates	16	-1	0	output	2	
+levels	weak		mse	16	0.080465068	0.0045411482	paths	2	
+levels	weak		rare	16	0.20917091	0.034690804	paths	2	
+levels	weak		parent	16	0.92690867	0.0090201195	paths	2	
+levels	weak		exception	16	0.8611024	0.012116688	paths	2	
+levels	weak		relative	16	0.064250363	0.0065406553	paths	2	
+levels	weak		gates	16	-1	0	paths	2	
+levels	weak		mse	16	0.097730719	0.017743099	pca	2	
+levels	weak		rare	16	0.56169827	0.10545969	pca	2	
+levels	weak		parent	16	0.94241356	0.014675828	pca	2	
+levels	weak		exception	16	0.81819091	0.026352412	pca	2	
+levels	weak		relative	16	0.1909117	0.016605226	pca	2	
+levels	weak		match_parent	16	0.82509631	0.013497562	pca	2	
+levels	weak		match_exception	16	0.4876016	0.051700591	pca	2	
+levels	weak		gates	16	2	0	pca	2	
+levels	weak		mse	16	0.071821515	0.0081609065	both	3	
+levels	weak		rare	16	0.24091091	0.066995491	both	3	
+levels	weak		parent	16	0.94665496	0.0093813638	both	3	
+levels	weak		exception	16	0.90762384	0.014914751	both	3	
+levels	weak		relative	16	0.14628343	0.010731638	both	3	
+levels	weak		match_parent	16	0.81645207	0.011169454	both	3	
+levels	weak		match_exception	16	0.70321404	0.061357648	both	3	
+levels	weak		gates	16	2	0	both	3	
+levels	weak		mse	16	0.082656634	0.0092264057	both_power	3	
+levels	weak		rare	16	0.35574745	0.078510542	both_power	3	
+levels	weak		parent	16	0.95295063	0.0099263651	both_power	3	
+levels	weak		exception	16	0.86374489	0.01944484	both_power	3	
+levels	weak		relative	16	0.16531564	0.010439781	both_power	3	
+levels	weak		match_parent	16	0.80784707	0.0053502894	both_power	3	
+levels	weak		match_exception	16	0.5736672	0.045211489	both_power	3	
+levels	weak		gates	16	2	0	both_power	3	
+levels	weak		mse	16	0.092470086	0.007479156	first	3	
+levels	weak		rare	16	0.83372107	0.047713382	first	3	
+levels	weak		parent	16	0.99272921	0.0092305747	first	3	
+levels	weak		exception	16	0.67294209	0.011212409	first	3	
+levels	weak		relative	16	0.18183481	0.0061791603	first	3	
+levels	weak		match_parent	16	0.80945467	0.0048098455	first	3	
+levels	weak		match_exception	16	0.10500349	0.033004812	first	3	
+levels	weak		gates	16	1.5	0.12909944	first	3	
+levels	weak		mse	16	0.091503463	0.019138926	first_pca	3	
+levels	weak		rare	16	0.44014119	0.11281336	first_pca	3	
+levels	weak		parent	16	0.94743906	0.019752301	first_pca	3	
+levels	weak		exception	16	0.8208284	0.031839582	first_pca	3	
+levels	weak		relative	16	0.16639243	0.017228584	first_pca	3	
+levels	weak		match_parent	16	0.80414818	0.007859518	first_pca	3	
+levels	weak		match_exception	16	0.58342713	0.082795329	first_pca	3	
+levels	weak		gates	16	1.9375	0.0625	first_pca	3	
+levels	weak		mse	16	0.069556442	0.0088213918	pca	3	
+levels	weak		rare	16	0.42574801	0.089842223	pca	3	
+levels	weak		parent	16	0.97294213	0.0085917978	pca	3	
+levels	weak		exception	16	0.8304386	0.027112437	pca	3	
+levels	weak		relative	16	0.15734023	0.0079921544	pca	3	
+levels	weak		match_parent	16	0.81746044	0.0034413196	pca	3	
+levels	weak		match_exception	16	0.48395076	0.059146331	pca	3	
+levels	weak		gates	16	2	0	pca	3	
+levels	weak		mse	16	0.07239687	0.0028489832	original	4	
+levels	weak		rare	16	0.11120432	0.010118327	original	4	
+levels	weak		parent	16	0.92676184	0.0088909005	original	4	
+levels	weak		exception	16	0.91441037	0.008162831	original	4	
+levels	weak		relative	16	0	0	original	4	
+levels	weak		gates	16	-1	0	original	4	
+track	independent	256	mse	16	0.016017521	0.0079813305	both	0	
+track	independent	256	rare	16	0.23130286	0.12802041	both	0	
+track	independent	256	parent	16	1.0001867	0.0031099263	both	0	
+track	independent	256	exception	16	0.9627109	0.017083698	both	0	
+track	independent	256	relative	16	0.09650791	0.0092892434	both	0	
+track	independent	256	match_parent	16	0.99967448	0.00032552306	both	0	
+track	independent	256	match_exception	16	0.98381361	0.0089419898	both	0	
+track	independent	256	gates	16	2	0	both	0	
+track	independent	256	mse	16	0.014785732	0.0078793239	diagonal_removed	0	
+track	independent	256	rare	16	0.064443925	0.036129206	diagonal_removed	0	
+track	independent	256	parent	16	1.0087912	0.0033773387	diagonal_removed	0	
+track	independent	256	exception	16	0.96310059	0.015931596	diagonal_removed	0	
+track	independent	256	relative	16	0.099737885	0.010586126	diagonal_removed	0	
+track	independent	256	match_parent	16	0.99967448	0.00032552306	diagonal_removed	0	
+track	independent	256	match_exception	16	0.98511199	0.0088431436	diagonal_removed	0	
+track	independent	256	gates	16	2	0	diagonal_removed	0	
+track	independent	256	mse	16	0.015963829	0.0079989689	labels	0	
+track	independent	256	rare	16	0.23100994	0.1283333	labels	0	
+track	independent	256	parent	16	0.99961595	0.0030701456	labels	0	
+track	independent	256	exception	16	0.96424224	0.017315167	labels	0	
+track	independent	256	relative	16	0.096542866	0.0092701214	labels	0	
+track	independent	256	match_parent	16	0.99967448	0.00032552306	labels	0	
+track	independent	256	match_exception	16	0.98381361	0.0089419898	labels	0	
+track	independent	256	gates	16	2	0	labels	0	
+track	independent	256	mse	16	0.014734567	0.007881944	labels_removed	0	
+track	independent	256	rare	16	0.065202443	0.036415274	labels_removed	0	
+track	independent	256	parent	16	1.0080286	0.0034723879	labels_removed	0	
+track	independent	256	exception	16	0.96214025	0.015973853	labels_removed	0	
+track	independent	256	relative	16	0.099125803	0.010409645	labels_removed	0	
+track	independent	256	match_parent	16	0.99967448	0.00032552306	labels_removed	0	
+track	independent	256	match_exception	16	0.98511199	0.0088431436	labels_removed	0	
+track	independent	256	gates	16	2	0	labels_removed	0	
+track	independent	256	mse	16	0.11511734	0.021129413	both	2	
+track	independent	256	rare	16	1.21035	0.32402548	both	2	
+track	independent	256	parent	16	1.0000719	0.0047853593	both	2	
+track	independent	256	exception	16	0.85544934	0.039083053	both	2	
+track	independent	256	relative	16	0.13023147	0.012867067	both	2	
+track	independent	256	match_parent	16	0.99058921	0.0035811857	both	2	
+track	independent	256	match_exception	16	0.89813152	0.02175277	both	2	
+track	independent	256	gates	16	2	0	both	2	
+track	independent	256	mse	16	0.10004056	0.020683511	diagonal_removed	2	
+track	independent	256	rare	16	1.1187719	0.30447613	diagonal_removed	2	
+track	independent	256	parent	16	1.0009323	0.0057587088	diagonal_removed	2	
+track	independent	256	exception	16	0.86471306	0.038202295	diagonal_removed	2	
+track	independent	256	relative	16	0.1219999	0.012850881	diagonal_removed	2	
+track	independent	256	match_parent	16	0.99156411	0.0036634415	diagonal_removed	2	
+track	independent	256	match_exception	16	0.90988409	0.021313455	diagonal_removed	2	
+track	independent	256	gates	16	2	0	diagonal_removed	2	
+track	independent	256	mse	16	0.11119546	0.0089026772	original	4	
+track	independent	256	rare	16	0.69648503	0.12054234	original	4	
+track	independent	256	parent	16	0.9859131	0.0065511293	original	4	
+track	independent	256	exception	16	0.83174483	0.02489262	original	4	
+track	independent	256	relative	16	0	0	original	4	
+track	independent	256	gates	16	-1	0	original	4	
+track	shuffled	256	mse	16	0.80839994	0.01066481	both	0	
+track	shuffled	256	rare	16	1.7001798	0.060445554	both	0	
+track	shuffled	256	parent	16	-0.011119437	0.0092713896	both	0	
+track	shuffled	256	exception	16	0.0054829519	0.0074127568	both	0	
+track	shuffled	256	relative	16	1.0407095	0.014926042	both	0	
+track	shuffled	256	match_parent	16	0.07750343	0.014106927	both	0	
+track	shuffled	256	match_exception	16	0.05970028	0.016773006	both	0	
+track	shuffled	256	gates	16	1.625	0.125	both	0	
+track	shuffled	256	mse	16	0.71504474	0.00011748624	diagonal_removed	0	
+track	shuffled	256	rare	16	1.713773	0.0092496424	diagonal_removed	0	
+track	shuffled	256	parent	16	1.4665547e-35	1.4584716e-34	diagonal_removed	0	
+track	shuffled	256	exception	16	-3.9927144e-35	1.9623566e-34	diagonal_removed	0	
+track	shuffled	256	relative	16	1.0054874	0.0014677318	diagonal_removed	0	
+track	shuffled	256	match_parent	16	0	0	diagonal_removed	0	
+track	shuffled	256	match_exception	16	0	0	diagonal_removed	0	
+track	shuffled	256	gates	16	0	0	diagonal_removed	0	
+track	shuffled	256	mse	16	0.81056721	0.010548445	labels	0	
+track	shuffled	256	rare	16	1.7135319	0.069528728	labels	0	
+track	shuffled	256	parent	16	-0.012565715	0.0088304986	labels	0	
+track	shuffled	256	exception	16	0.0033447468	0.0082194039	labels	0	
+track	shuffled	256	relative	16	1.0408039	0.015001912	labels	0	
+track	shuffled	256	match_parent	16	0.075605195	0.013543896	labels	0	
+track	shuffled	256	match_exception	16	0.059801318	0.016766071	labels	0	
+track	shuffled	256	gates	16	1.625	0.125	labels	0	
+track	shuffled	256	mse	16	0.71489707	1.6826615e-05	labels_removed	0	
+track	shuffled	256	rare	16	1.7162471	0.0046533833	labels_removed	0	
+track	shuffled	256	parent	16	-2.6566907e-35	6.6980186e-35	labels_removed	0	
+track	shuffled	256	exception	16	-1.2694784e-35	8.2611781e-35	labels_removed	0	
+track	shuffled	256	relative	16	1.0067636	0.0020450955	labels_removed	0	
+track	shuffled	256	match_parent	16	0	0	labels_removed	0	
+track	shuffled	256	match_exception	16	0	0	labels_removed	0	
+track	shuffled	256	gates	16	0	0	labels_removed	0	
+track	shuffled	256	mse	16	0.91905897	0.024184257	both	2	
+track	shuffled	256	rare	16	1.771393	0.079346716	both	2	
+track	shuffled	256	parent	16	-0.0089995071	0.01112852	both	2	
+track	shuffled	256	exception	16	0.0076735863	0.010451209	both	2	
+track	shuffled	256	relative	16	0.93087784	0.026822842	both	2	
+track	shuffled	256	match_parent	16	0.071037222	0.0078225019	both	2	
+track	shuffled	256	match_exception	16	0.059397107	0.0090105459	both	2	
+track	shuffled	256	gates	16	2	0	both	2	
+track	shuffled	256	mse	16	0.87831547	0.024460367	diagonal_removed	2	
+track	shuffled	256	rare	16	1.7696079	0.085515966	diagonal_removed	2	
+track	shuffled	256	parent	16	-0.0058063942	0.0099888961	diagonal_removed	2	
+track	shuffled	256	exception	16	0.0097756841	0.010511422	diagonal_removed	2	
+track	shuffled	256	relative	16	0.89355904	0.022323887	diagonal_removed	2	
+track	shuffled	256	match_parent	16	0.066293052	0.010610104	diagonal_removed	2	
+track	shuffled	256	match_exception	16	0.070336807	0.010609692	diagonal_removed	2	
+track	shuffled	256	gates	16	1.875	0.085391256	diagonal_removed	2	
+track	shuffled	256	mse	16	1.1515476	0.025254517	original	4	
+track	shuffled	256	rare	16	2.0906105	0.088345015	original	4	
+track	shuffled	256	parent	16	0.0010725214	0.014804281	original	4	
+track	shuffled	256	exception	16	0.011524046	0.012580252	original	4	
+track	shuffled	256	relative	16	0	0	original	4	
+track	shuffled	256	gates	16	-1	0	original	4	
+track	strong	0	mse	16	0.93038724	0.065361241	both	0	
+track	strong	0	rare	16	1.9858382	0.28122796	both	0	
+track	strong	0	parent	16	0.02118258	0.013156529	both	0	
+track	strong	0	exception	16	0.00087590542	0.0097881345	both	0	
+track	strong	0	relative	16	0.77593303	0.014393253	both	0	
+track	strong	0	match_parent	16	0.14457024	0.0209973	both	0	
+track	strong	0	match_exception	16	0.075072552	0.014407688	both	0	
+track	strong	0	gates	16	2	0	both	0	
+track	strong	8	mse	16	0.54928391	0.016186555	both	0	
+track	strong	8	rare	16	1.8438749	0.065681018	both	0	
+track	strong	8	parent	16	0.19209377	0.019301172	both	0	
+track	strong	8	exception	16	0.097820701	0.0099167205	both	0	
+track	strong	8	relative	16	0.77563487	0.028803096	both	0	
+track	strong	8	match_parent	16	0.53987993	0.030784759	both	0	
+track	strong	8	match_exception	16	0.071224104	0.013387459	both	0	
+track	strong	8	gates	16	2	0	both	0	
+track	strong	32	mse	16	0.24683562	0.016017064	both	0	
+track	strong	32	rare	16	1.4134767	0.15737945	both	0	
+track	strong	32	parent	16	0.75444688	0.029412062	both	0	
+track	strong	32	exception	16	0.51275926	0.028500536	both	0	
+track	strong	32	relative	16	0.81948873	0.037287366	both	0	
+track	strong	32	match_parent	16	0.73616797	0.014825688	both	0	
+track	strong	32	match_exception	16	0.34327533	0.064519014	both	0	
+track	strong	32	gates	16	2	0	both	0	
+track	strong	128	mse	16	0.24577825	0.020672372	both	0	
+track	strong	128	rare	16	2.4114026	0.36708881	both	0	
+track	strong	128	parent	16	0.87749821	0.016520024	both	0	
+track	strong	128	exception	16	0.59430746	0.031957053	both	0	
+track	strong	128	relative	16	1.0861095	0.063306509	both	0	
+track	strong	128	match_parent	16	0.88985721	0.02845426	both	0	
+track	strong	128	match_exception	16	0.68036449	0.027271759	both	0	
+track	strong	128	gates	16	2	0	both	0	
+track	strong	256	mse	16	0.24409993	0.02067292	both	0	
+track	strong	256	rare	16	2.4151523	0.38114679	both	0	
+track	strong	256	parent	16	0.88333446	0.017540275	both	0	
+track	strong	256	exception	16	0.59276705	0.033508481	both	0	
+track	strong	256	relative	16	1.0998983	0.067842946	both	0	
+track	strong	256	match_parent	16	0.89181301	0.028849951	both	0	
+track	strong	256	match_exception	16	0.67447112	0.027980305	both	0	
+track	strong	256	gates	16	2	0	both	0	
+track	strong	0	mse	16	0.92536134	0.069233569	diagonal_removed	0	
+track	strong	0	rare	16	1.9573776	0.28191289	diagonal_removed	0	
+track	strong	0	parent	16	0.017162205	0.012933902	diagonal_removed	0	
+track	strong	0	exception	16	0.0028555751	0.010400167	diagonal_removed	0	
+track	strong	0	relative	16	0.76688296	0.014303474	diagonal_removed	0	
+track	strong	0	match_parent	16	0.13198662	0.023591032	diagonal_removed	0	
+track	strong	0	match_exception	16	0.084244851	0.013105308	diagonal_removed	0	
+track	strong	0	gates	16	2	0	diagonal_removed	0	
+track	strong	8	mse	16	0.53977042	0.018233239	diagonal_removed	0	
+track	strong	8	rare	16	1.8910415	0.06287687	diagonal_removed	0	
+track	strong	8	parent	16	0.2022716	0.021756168	diagonal_removed	0	
+track	strong	8	exception	16	0.10006873	0.010393448	diagonal_removed	0	
+track	strong	8	relative	16	0.76571682	0.028396738	diagonal_removed	0	
+track	strong	8	match_parent	16	0.55917129	0.031665669	diagonal_removed	0	
+track	strong	8	match_exception	16	0.097928734	0.016872422	diagonal_removed	0	
+track	strong	8	gates	16	2	0	diagonal_removed	0	
+track	strong	32	mse	16	0.24414482	0.015650614	diagonal_removed	0	
+track	strong	32	rare	16	1.7702237	0.16184677	diagonal_removed	0	
+track	strong	32	parent	16	0.76360992	0.029623144	diagonal_removed	0	
+track	strong	32	exception	16	0.48621345	0.028261371	diagonal_removed	0	
+track	strong	32	relative	16	0.83311946	0.042301802	diagonal_removed	0	
+track	strong	32	match_parent	16	0.78470125	0.019431568	diagonal_removed	0	
+track	strong	32	match_exception	16	0.36918914	0.071933442	diagonal_removed	0	
+track	strong	32	gates	16	2	0	diagonal_removed	0	
+track	strong	128	mse	16	0.19668136	0.014033157	diagonal_removed	0	
+track	strong	128	rare	16	1.404586	0.17852623	diagonal_removed	0	
+track	strong	128	parent	16	0.81282509	0.0087715305	diagonal_removed	0	
+track	strong	128	exception	16	0.6332174	0.026680672	diagonal_removed	0	
+track	strong	128	relative	16	0.9523057	0.050371194	diagonal_removed	0	
+track	strong	128	match_parent	16	0.89254095	0.021264285	diagonal_removed	0	
+track	strong	128	match_exception	16	0.74675306	0.022140974	diagonal_removed	0	
+track	strong	128	gates	16	2	0	diagonal_removed	0	
+track	strong	256	mse	16	0.19601218	0.014329103	diagonal_removed	0	
+track	strong	256	rare	16	1.428441	0.19907751	diagonal_removed	0	
+track	strong	256	parent	16	0.81257519	0.0090768387	diagonal_removed	0	
+track	strong	256	exception	16	0.63200374	0.027636719	diagonal_removed	0	
+track	strong	256	relative	16	0.95012068	0.050669416	diagonal_removed	0	
+track	strong	256	match_parent	16	0.88244123	0.021915844	diagonal_removed	0	
+track	strong	256	match_exception	16	0.74776326	0.021062216	diagonal_removed	0	
+track	strong	256	gates	16	2	0	diagonal_removed	0	
+track	strong	256	mse	16	0.24479998	0.020740248	labels	0	
+track	strong	256	rare	16	2.4198245	0.38192975	labels	0	
+track	strong	256	parent	16	0.88327583	0.017562877	labels	0	
+track	strong	256	exception	16	0.59253968	0.033461852	labels	0	
+track	strong	256	relative	16	1.1006378	0.068033827	labels	0	
+track	strong	256	match_parent	16	0.8914874	0.028782065	labels	0	
+track	strong	256	match_exception	16	0.67447112	0.027980305	labels	0	
+track	strong	256	gates	16	2	0	labels	0	
+track	strong	256	mse	16	0.19606562	0.014341722	labels_removed	0	
+track	strong	256	rare	16	1.4011403	0.19230134	labels_removed	0	
+track	strong	256	parent	16	0.8134022	0.0087937006	labels_removed	0	
+track	strong	256	exception	16	0.63224367	0.027871846	labels_removed	0	
+track	strong	256	relative	16	0.94916456	0.050808481	labels_removed	0	
+track	strong	256	match_parent	16	0.88244123	0.021915844	labels_removed	0	
+track	strong	256	match_exception	16	0.74889361	0.020746395	labels_removed	0	
+track	strong	256	gates	16	2	0	labels_removed	0	
+track	strong	0	mse	16	0.97359558	0.066689263	both	2	
+track	strong	0	rare	16	1.9372159	0.26488379	both	2	
+track	strong	0	parent	16	0.0024889754	0.010318597	both	2	
+track	strong	0	exception	16	-0.0015473021	0.0077539661	both	2	
+track	strong	0	relative	16	0.56466384	0.017180063	both	2	
+track	strong	0	match_parent	16	0.083840155	0.010088668	both	2	
+track	strong	0	match_exception	16	0.056570992	0.010317274	both	2	
+track	strong	0	gates	16	2	0	both	2	
+track	strong	8	mse	16	0.64880384	0.0095208957	both	2	
+track	strong	8	rare	16	1.9059115	0.063833629	both	2	
+track	strong	8	parent	16	0.11820955	0.01507603	both	2	
+track	strong	8	exception	16	0.055771418	0.0067625792	both	2	
+track	strong	8	relative	16	0.55190717	0.025168457	both	2	
+track	strong	8	match_parent	16	0.29005831	0.028715871	both	2	
+track	strong	8	match_exception	16	0.058691812	0.012350809	both	2	
+track	strong	8	gates	16	2	0	both	2	
+track	strong	32	mse	16	0.52399331	0.019170655	both	2	
+track	strong	32	rare	16	2.2199324	0.18346967	both	2	
+track	strong	32	parent	16	0.55343316	0.033816578	both	2	
+track	strong	32	exception	16	0.29200419	0.021620694	both	2	
+track	strong	32	relative	16	0.56737615	0.036959483	both	2	
+track	strong	32	match_parent	16	0.53863622	0.027305532	both	2	
+track	strong	32	match_exception	16	0.089493629	0.01725093	both	2	
+track	strong	32	gates	16	2	0	both	2	
+track	strong	128	mse	16	0.50333607	0.023355405	both	2	
+track	strong	128	rare	16	2.1875816	0.14829497	both	2	
+track	strong	128	parent	16	0.60267537	0.023651903	both	2	
+track	strong	128	exception	16	0.34330865	0.019531712	both	2	
+track	strong	128	relative	16	0.68714841	0.043352008	both	2	
+track	strong	128	match_parent	16	0.59852024	0.020374757	both	2	
+track	strong	128	match_exception	16	0.1788902	0.032711569	both	2	
+track	strong	128	gates	16	2	0	both	2	
+track	strong	256	mse	16	0.50036527	0.024249691	both	2	
+track	strong	256	rare	16	2.1496562	0.14630153	both	2	
+track	strong	256	parent	16	0.60515662	0.0249748	both	2	
+track	strong	256	exception	16	0.35017873	0.02010084	both	2	
+track	strong	256	relative	16	0.68529342	0.042494781	both	2	
+track	strong	256	match_parent	16	0.59774499	0.021517413	both	2	
+track	strong	256	match_exception	16	0.18269356	0.028652807	both	2	
+track	strong	256	gates	16	2	0	both	2	
+track	strong	0	mse	16	0.9718438	0.066098952	diagonal_removed	2	
+track	strong	0	rare	16	1.921462	0.25758805	diagonal_removed	2	
+track	strong	0	parent	16	0.0029833669	0.0096451782	diagonal_removed	2	
+track	strong	0	exception	16	0.001278643	0.0071605624	diagonal_removed	2	
+track	strong	0	relative	16	0.56695919	0.017878795	diagonal_removed	2	
+track	strong	0	match_parent	16	0.080689677	0.011876727	diagonal_removed	2	
+track	strong	0	match_exception	16	0.048918093	0.0075912002	diagonal_removed	2	
+track	strong	0	gates	16	2	0	diagonal_removed	2	
+track	strong	8	mse	16	0.65030754	0.0097633646	diagonal_removed	2	
+track	strong	8	rare	16	1.9023238	0.066430337	diagonal_removed	2	
+track	strong	8	parent	16	0.11479758	0.014940368	diagonal_removed	2	
+track	strong	8	exception	16	0.053012636	0.0070381555	diagonal_removed	2	
+track	strong	8	relative	16	0.54767893	0.026837943	diagonal_removed	2	
+track	strong	8	match_parent	16	0.27989038	0.027455784	diagonal_removed	2	
+track	strong	8	match_exception	16	0.075396187	0.011710985	diagonal_removed	2	
+track	strong	8	gates	16	2	0	diagonal_removed	2	
+track	strong	32	mse	16	0.51734595	0.019619107	diagonal_removed	2	
+track	strong	32	rare	16	2.2845758	0.18578375	diagonal_removed	2	
+track	strong	32	parent	16	0.56232659	0.033283918	diagonal_removed	2	
+track	strong	32	exception	16	0.29178989	0.020777609	diagonal_removed	2	
+track	strong	32	relative	16	0.56132256	0.040080615	diagonal_removed	2	
+track	strong	32	match_parent	16	0.55029993	0.02558187	diagonal_removed	2	
+track	strong	32	match_exception	16	0.074569812	0.020857787	diagonal_removed	2	
+track	strong	32	gates	16	2	0	diagonal_removed	2	
+track	strong	128	mse	16	0.48085424	0.015429998	diagonal_removed	2	
+track	strong	128	rare	16	2.2157182	0.17153226	diagonal_removed	2	
+track	strong	128	parent	16	0.60985327	0.024788126	diagonal_removed	2	
+track	strong	128	exception	16	0.32909542	0.019724238	diagonal_removed	2	
+track	strong	128	relative	16	0.63141113	0.027349851	diagonal_removed	2	
+track	strong	128	match_parent	16	0.61101048	0.020880389	diagonal_removed	2	
+track	strong	128	match_exception	16	0.13149735	0.030826168	diagonal_removed	2	
+track	strong	128	gates	16	2	0	diagonal_removed	2	
+track	strong	256	mse	16	0.48094278	0.01332758	diagonal_removed	2	
+track	strong	256	rare	16	2.2300891	0.18559281	diagonal_removed	2	
+track	strong	256	parent	16	0.6140675	0.023474082	diagonal_removed	2	
+track	strong	256	exception	16	0.33251023	0.01935781	diagonal_removed	2	
+track	strong	256	relative	16	0.63044738	0.022578036	diagonal_removed	2	
+track	strong	256	match_parent	16	0.60267831	0.018252738	diagonal_removed	2	
+track	strong	256	match_exception	16	0.13299847	0.031875994	diagonal_removed	2	
+track	strong	256	gates	16	2	0	diagonal_removed	2	
+track	strong	0	mse	16	1.0536643	0.076825542	original	4	
+track	strong	0	rare	16	2.0469769	0.27036543	original	4	
+track	strong	0	parent	16	0.0068654052	0.013510079	original	4	
+track	strong	0	exception	16	0.0020000864	0.0075448589	original	4	
+track	strong	0	relative	16	0	0	original	4	
+track	strong	0	gates	16	-1	0	original	4	
+track	strong	8	mse	16	0.64969391	0.010349868	original	4	
+track	strong	8	rare	16	1.9463614	0.067462314	original	4	
+track	strong	8	parent	16	0.14404378	0.016333019	original	4	
+track	strong	8	exception	16	0.067379775	0.0059817487	original	4	
+track	strong	8	relative	16	0	0	original	4	
+track	strong	8	gates	16	-1	0	original	4	
+track	strong	32	mse	16	0.49582626	0.017500575	original	4	
+track	strong	32	rare	16	1.9829137	0.094441466	original	4	
+track	strong	32	parent	16	0.50178956	0.024739769	original	4	
+track	strong	32	exception	16	0.27491625	0.016659165	original	4	
+track	strong	32	relative	16	0	0	original	4	
+track	strong	32	gates	16	-1	0	original	4	
+track	strong	128	mse	16	0.4983257	0.018282355	original	4	
+track	strong	128	rare	16	1.860972	0.10818888	original	4	
+track	strong	128	parent	16	0.52433018	0.014644219	original	4	
+track	strong	128	exception	16	0.31648942	0.01641691	original	4	
+track	strong	128	relative	16	0	0	original	4	
+track	strong	128	gates	16	-1	0	original	4	
+track	strong	256	mse	16	0.49926969	0.018171561	original	4	
+track	strong	256	rare	16	1.8631438	0.10813403	original	4	
+track	strong	256	parent	16	0.52421937	0.014716096	original	4	
+track	strong	256	exception	16	0.31644389	0.016300068	original	4	
+track	strong	256	relative	16	0	0	original	4	
+track	strong	256	gates	16	-1	0	original	4	
+track	weak	0	mse	16	0.79499464	0.02800607	both	0	
+track	weak	0	rare	16	1.7553375	0.16358948	both	0	
+track	weak	0	parent	16	0.0050289394	0.0097183944	both	0	
+track	weak	0	exception	16	0.0048984418	0.0066901084	both	0	
+track	weak	0	relative	16	0.64249595	0.02151388	both	0	
+track	weak	0	match_parent	16	0.15436842	0.020111059	both	0	
+track	weak	0	match_exception	16	0.08158063	0.013329298	both	0	
+track	weak	0	gates	16	2	0	both	0	
+track	weak	8	mse	16	0.41721676	0.030467992	both	0	
+track	weak	8	rare	16	1.8572412	0.088536968	both	0	
+track	weak	8	parent	16	0.43807089	0.049145803	both	0	
+track	weak	8	exception	16	0.2270961	0.029009746	both	0	
+track	weak	8	relative	16	0.33403596	0.022860741	both	0	
+track	weak	8	match_parent	16	0.63449621	0.028839198	both	0	
+track	weak	8	match_exception	16	0.11468324	0.022483124	both	0	
+track	weak	8	gates	16	2	0	both	0	
+track	weak	32	mse	16	0.063837085	0.014596856	both	0	
+track	weak	32	rare	16	0.49784931	0.13749384	both	0	
+track	weak	32	parent	16	0.95422807	0.011745282	both	0	
+track	weak	32	exception	16	0.85860936	0.028964712	both	0	
+track	weak	32	relative	16	0.15734918	0.018609823	both	0	
+track	weak	32	match_parent	16	0.91433407	0.022290948	both	0	
+track	weak	32	match_exception	16	0.78886321	0.059402477	both	0	
+track	weak	32	gates	16	2	0	both	0	
+track	weak	128	mse	16	0.06244396	0.011035078	both	0	
+track	weak	128	rare	16	0.38614073	0.082800178	both	0	
+track	weak	128	parent	16	0.9766137	0.010050113	both	0	
+track	weak	128	exception	16	0.91955782	0.016178799	both	0	
+track	weak	128	relative	16	0.16278901	0.015596926	both	0	
+track	weak	128	match_parent	16	0.93540229	0.020578216	both	0	
+track	weak	128	match_exception	16	0.84150793	0.04520931	both	0	
+track	weak	128	gates	16	2	0	both	0	
+track	weak	256	mse	16	0.059870788	0.012227176	both	0	
+track	weak	256	rare	16	0.36549969	0.093526184	both	0	
+track	weak	256	parent	16	0.9780404	0.0099716988	both	0	
+track	weak	256	exception	16	0.91814085	0.017624613	both	0	
+track	weak	256	relative	16	0.17828271	0.018031532	both	0	
+track	weak	256	match_parent	16	0.93606148	0.02051723	both	0	
+track	weak	256	match_exception	16	0.84921457	0.044509692	both	0	
+track	weak	256	gates	16	2	0	both	0	
+track	weak	0	mse	16	0.79406419	0.02837947	diagonal_removed	0	
+track	weak	0	rare	16	1.7649664	0.16187561	diagonal_removed	0	
+track	weak	0	parent	16	0.0060206114	0.0096694419	diagonal_removed	0	
+track	weak	0	exception	16	0.0039778147	0.0069031329	diagonal_removed	0	
+track	weak	0	relative	16	0.63006969	0.017555817	diagonal_removed	0	
+track	weak	0	match_parent	16	0.15109271	0.022923425	diagonal_removed	0	
+track	weak	0	match_exception	16	0.089884388	0.015186759	diagonal_removed	0	
+track	weak	0	gates	16	2	0	diagonal_removed	0	
+track	weak	8	mse	16	0.41371107	0.029989469	diagonal_removed	0	
+track	weak	8	rare	16	1.9057135	0.084668595	diagonal_removed	0	
+track	weak	8	parent	16	0.44558816	0.049555362	diagonal_removed	0	
+track	weak	8	exception	16	0.22601903	0.02810527	diagonal_removed	0	
+track	weak	8	relative	16	0.33318421	0.024365676	diagonal_removed	0	
+track	weak	8	match_parent	16	0.64075515	0.02903475	diagonal_removed	0	
+track	weak	8	match_exception	16	0.13115579	0.018105726	diagonal_removed	0	
+track	weak	8	gates	16	2	0	diagonal_removed	0	
+track	weak	32	mse	16	0.071844229	0.013303971	diagonal_removed	0	
+track	weak	32	rare	16	0.50663817	0.13128853	diagonal_removed	0	
+track	weak	32	parent	16	0.94756013	0.0087016973	diagonal_removed	0	
+track	weak	32	exception	16	0.83423505	0.028882713	diagonal_removed	0	
+track	weak	32	relative	16	0.16532592	0.016737051	diagonal_removed	0	
+track	weak	32	match_parent	16	0.936115	0.020232297	diagonal_removed	0	
+track	weak	32	match_exception	16	0.809248	0.054140021	diagonal_removed	0	
+track	weak	32	gates	16	2	0	diagonal_removed	0	
+track	weak	128	mse	16	0.054944544	0.0074894163	diagonal_removed	0	
+track	weak	128	rare	16	0.32389327	0.097620147	diagonal_removed	0	
+track	weak	128	parent	16	0.95180491	0.0082906719	diagonal_removed	0	
+track	weak	128	exception	16	0.89698672	0.015953013	diagonal_removed	0	
+track	weak	128	relative	16	0.1471343	0.0076803732	diagonal_removed	0	
+track	weak	128	match_parent	16	0.93968978	0.019955417	diagonal_removed	0	
+track	weak	128	match_exception	16	0.91033354	0.01980964	diagonal_removed	0	
+track	weak	128	gates	16	2	0	diagonal_removed	0	
+track	weak	256	mse	16	0.052219108	0.0089280639	diagonal_removed	0	
+track	weak	256	rare	16	0.36841232	0.10052518	diagonal_removed	0	
+track	weak	256	parent	16	0.95615631	0.0079357643	diagonal_removed	0	
+track	weak	256	exception	16	0.90438637	0.018938473	diagonal_removed	0	
+track	weak	256	relative	16	0.16282058	0.0089790095	diagonal_removed	0	
+track	weak	256	match_parent	16	0.92037106	0.020268621	diagonal_removed	0	
+track	weak	256	match_exception	16	0.89940819	0.023956103	diagonal_removed	0	
+track	weak	256	gates	16	2	0	diagonal_removed	0	
+track	weak	256	mse	16	0.055465213	0.011364643	labels	0	
+track	weak	256	rare	16	0.34100762	0.089887875	labels	0	
+track	weak	256	parent	16	0.97847	0.0097614523	labels	0	
+track	weak	256	exception	16	0.92363696	0.017826192	labels	0	
+track	weak	256	relative	16	0.1727533	0.016681136	labels	0	
+track	weak	256	match_parent	16	0.93638531	0.020581511	labels	0	
+track	weak	256	match_exception	16	0.85066447	0.045160735	labels	0	
+track	weak	256	gates	16	2	0	labels	0	
+track	weak	256	mse	16	0.052210007	0.0082869658	labels_removed	0	
+track	weak	256	rare	16	0.37465001	0.10003958	labels_removed	0	
+track	weak	256	parent	16	0.95552039	0.0079644965	labels_removed	0	
+track	weak	256	exception	16	0.90257799	0.019031359	labels_removed	0	
+track	weak	256	relative	16	0.16207661	0.0080212922	labels_removed	0	
+track	weak	256	match_parent	16	0.92070415	0.020174376	labels_removed	0	
+track	weak	256	match_exception	16	0.89660129	0.023922358	labels_removed	0	
+track	weak	256	gates	16	2	0	labels_removed	0	
+track	weak	0	mse	16	0.80237372	0.027747409	both	2	
+track	weak	0	rare	16	1.7674995	0.16968159	both	2	
+track	weak	0	parent	16	0.0032995081	0.009882947	both	2	
+track	weak	0	exception	16	0.0037372038	0.0066179256	both	2	
+track	weak	0	relative	16	0.52732197	0.016977241	both	2	
+track	weak	0	match_parent	16	0.12828059	0.022915117	both	2	
+track	weak	0	match_exception	16	0.08132278	0.010638044	both	2	
+track	weak	0	gates	16	2	0	both	2	
+track	weak	8	mse	16	0.44473379	0.025526373	both	2	
+track	weak	8	rare	16	1.8088242	0.12373257	both	2	
+track	weak	8	parent	16	0.4231257	0.048110621	both	2	
+track	weak	8	exception	16	0.23337509	0.02577995	both	2	
+track	weak	8	relative	16	0.27527451	0.024419827	both	2	
+track	weak	8	match_parent	16	0.55719476	0.03376209	both	2	
+track	weak	8	match_exception	16	0.12153618	0.019924561	both	2	
+track	weak	8	gates	16	2	0	both	2	
+track	weak	32	mse	16	0.07812435	0.010119085	both	2	
+track	weak	32	rare	16	0.48821449	0.1359058	both	2	
+track	weak	32	parent	16	0.95162691	0.011207237	both	2	
+track	weak	32	exception	16	0.85660411	0.025693141	both	2	
+track	weak	32	relative	16	0.13936937	0.012019831	both	2	
+track	weak	32	match_parent	16	0.82386567	0.012681343	both	2	
+track	weak	32	match_exception	16	0.55580024	0.061417553	both	2	
+track	weak	32	gates	16	2	0	both	2	
+track	weak	128	mse	16	0.05977787	0.012381883	both	2	
+track	weak	128	rare	16	0.38300583	0.11955876	both	2	
+track	weak	128	parent	16	0.97001658	0.0073693829	both	2	
+track	weak	128	exception	16	0.91935034	0.019335796	both	2	
+track	weak	128	relative	16	0.14064342	0.016497978	both	2	
+track	weak	128	match_parent	16	0.83612278	0.010752537	both	2	
+track	weak	128	match_exception	16	0.616217	0.057849077	both	2	
+track	weak	128	gates	16	2	0	both	2	
+track	weak	256	mse	16	0.07774786	0.015113586	both	2	
+track	weak	256	rare	16	0.51350697	0.17554709	both	2	
+track	weak	256	parent	16	0.96610275	0.0078916255	both	2	
+track	weak	256	exception	16	0.88431507	0.025409424	both	2	
+track	weak	256	relative	16	0.17472681	0.018738179	both	2	
+track	weak	256	match_parent	16	0.8479644	0.015999166	both	2	
+track	weak	256	match_exception	16	0.57017009	0.050478536	both	2	
+track	weak	256	gates	16	2	0	both	2	
+track	weak	0	mse	16	0.80143249	0.027330188	diagonal_removed	2	
+track	weak	0	rare	16	1.7662369	0.16991198	diagonal_removed	2	
+track	weak	0	parent	16	0.0036639009	0.0096079851	diagonal_removed	2	
+track	weak	0	exception	16	0.0042375117	0.0068947761	diagonal_removed	2	
+track	weak	0	relative	16	0.53119054	0.017704186	diagonal_removed	2	
+track	weak	0	match_parent	16	0.12706099	0.022356323	diagonal_removed	2	
+track	weak	0	match_exception	16	0.092755742	0.012230968	diagonal_removed	2	
+track	weak	0	gates	16	2	0	diagonal_removed	2	
+track	weak	8	mse	16	0.44902726	0.024452348	diagonal_removed	2	
+track	weak	8	rare	16	1.8330851	0.12584446	diagonal_removed	2	
+track	weak	8	parent	16	0.42212393	0.047989288	diagonal_removed	2	
+track	weak	8	exception	16	0.23036534	0.024883574	diagonal_removed	2	
+track	weak	8	relative	16	0.27317453	0.022990251	diagonal_removed	2	
+track	weak	8	match_parent	16	0.5606654	0.032917922	diagonal_removed	2	
+track	weak	8	match_exception	16	0.12372792	0.020685377	diagonal_removed	2	
+track	weak	8	gates	16	2	0	diagonal_removed	2	
+track	weak	32	mse	16	0.071483521	0.011119986	diagonal_removed	2	
+track	weak	32	rare	16	0.47189948	0.12596278	diagonal_removed	2	
+track	weak	32	parent	16	0.95606568	0.011321228	diagonal_removed	2	
+track	weak	32	exception	16	0.86019447	0.026675056	diagonal_removed	2	
+track	weak	32	relative	16	0.13377702	0.013769288	diagonal_removed	2	
+track	weak	32	match_parent	16	0.82699763	0.012604474	diagonal_removed	2	
+track	weak	32	match_exception	16	0.58997362	0.064194058	diagonal_removed	2	
+track	weak	32	gates	16	2	0	diagonal_removed	2	
+track	weak	128	mse	16	0.065984504	0.016966254	diagonal_removed	2	
+track	weak	128	rare	16	0.49554713	0.22186741	diagonal_removed	2	
+track	weak	128	parent	16	0.97441935	0.005965001	diagonal_removed	2	
+track	weak	128	exception	16	0.9081693	0.027840309	diagonal_removed	2	
+track	weak	128	relative	16	0.14954385	0.022187281	diagonal_removed	2	
+track	weak	128	match_parent	16	0.8413426	0.012848465	diagonal_removed	2	
+track	weak	128	match_exception	16	0.58537933	0.051018377	diagonal_removed	2	
+track	weak	128	gates	16	2	0	diagonal_removed	2	
+track	weak	256	mse	16	0.065000154	0.011598525	diagonal_removed	2	
+track	weak	256	rare	16	0.32990783	0.094381565	diagonal_removed	2	
+track	weak	256	parent	16	0.96837731	0.0076662283	diagonal_removed	2	
+track	weak	256	exception	16	0.90674095	0.018544124	diagonal_removed	2	
+track	weak	256	relative	16	0.16099502	0.016803572	diagonal_removed	2	
+track	weak	256	match_parent	16	0.83926437	0.01438042	diagonal_removed	2	
+track	weak	256	match_exception	16	0.58538874	0.052864394	diagonal_removed	2	
+track	weak	256	gates	16	2	0	diagonal_removed	2	
+track	weak	0	mse	16	0.82131056	0.030225824	original	4	
+track	weak	0	rare	16	1.8184437	0.1741265	original	4	
+track	weak	0	parent	16	0.008378407	0.011814628	original	4	
+track	weak	0	exception	16	0.003387724	0.0064400936	original	4	
+track	weak	0	relative	16	0	0	original	4	
+track	weak	0	gates	16	-1	0	original	4	
+track	weak	8	mse	16	0.42556489	0.023405957	original	4	
+track	weak	8	rare	16	1.8119801	0.10556347	original	4	
+track	weak	8	parent	16	0.47809484	0.049463739	original	4	
+track	weak	8	exception	16	0.25918461	0.025071508	original	4	
+track	weak	8	relative	16	0	0	original	4	
+track	weak	8	gates	16	-1	0	original	4	
+track	weak	32	mse	16	0.064099254	0.0061738507	original	4	
+track	weak	32	rare	16	0.16932602	0.030444199	original	4	
+track	weak	32	parent	16	0.92103866	0.010066323	original	4	
+track	weak	32	exception	16	0.85770463	0.016260546	original	4	
+track	weak	32	relative	16	0	0	original	4	
+track	weak	32	gates	16	-1	0	original	4	
+track	weak	128	mse	16	0.057779286	0.0034523799	original	4	
+track	weak	128	rare	16	0.10038618	0.011809545	original	4	
+track	weak	128	parent	16	0.93673864	0.0089634269	original	4	
+track	weak	128	exception	16	0.91589827	0.0067707445	original	4	
+track	weak	128	relative	16	0	0	original	4	
+track	weak	128	gates	16	-1	0	original	4	
+track	weak	256	mse	16	0.071376408	0.0040291484	original	4	
+track	weak	256	rare	16	0.11291124	0.012180067	original	4	
+track	weak	256	parent	16	0.93529175	0.0090632571	original	4	
+track	weak	256	exception	16	0.91519234	0.0072444254	original	4	
+track	weak	256	relative	16	0	0	original	4	
+track	weak	256	gates	16	-1	0	original	4	
