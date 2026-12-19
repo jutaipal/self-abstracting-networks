@@ -163,6 +163,11 @@ def test(a,emb,rng,args):
   if len(set(emb))==24*len(candidate):cliques=candidate
  orders=parent_orders(emb) if kernel is not extend and n<=15 else None
  job=(hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques,orders)
+ if getattr(args,'checkpoint',None):
+  from overnight_counts import screen
+  result=screen(job,rng,args,obs,n,norm)
+  for r,_ in result:r['hub_accepted']=ha
+  return result
  cs=[counts(obs)]+simulate(job,rng,args.draws,getattr(args,'workers',1))
  keys=sorted(set().union(*(c.keys() for c in cs)))
  if not keys:return []
@@ -191,8 +196,16 @@ def main():
  p.add_argument('--animal',choices=['worm','fly'],default='worm')
  p.add_argument('--stage',default='higher')
  p.add_argument('--stratified',action='store_true')
+ p.add_argument('--grow-shoulders',action='store_true')
+ p.add_argument('--checkpoint',help='C stratified screen including singletons, cache directory')
+ p.add_argument('--model',type=int,choices=range(8101,8107))
  p.add_argument('--output',default='local_extension_results.json')
  args=p.parse_args()
+ if args.grow_shoulders and not args.checkpoint:p.error("shoulders require --checkpoint")
+ if args.checkpoint and (not args.stratified or args.engine!='c' or args.depth>16):
+  p.error('checkpoint requires --stratified, C and depth <=16')
+ if args.model and (args.animal!='worm' or args.stage not in ('early','higher')):
+  p.error('model requires a matched worm stage')
  if args.workers<1 or (args.engine=='c' and args.depth>33):p.error('invalid workers or depth')
 
  if min(args.draws,args.swaps,args.max_tests)<1 or args.depth<5 or not 0<args.alpha<1:p.error('invalid parameters')
@@ -200,8 +213,18 @@ def main():
   p.error('increase --draws: minimum attainable p exceeds alpha / max-tests')
  from source import circuit
  a=circuit(args.animal,args.stage)[0]>0
+ if args.model:
+  w=np.abs(np.load('models/worm%d.npz'%args.model)[args.stage])
+  if w.shape!=a.shape:raise ValueError('model stage shape mismatch')
+  np.fill_diagonal(w,-np.inf)
+  k=int(a.sum())
+  a[:]=False
+  a.flat[np.argpartition(w.ravel(),-k)[-k:]]=True
  ss=list(clique_seeds(a) if args.motif==4095 else shared_input_seeds(a))
- if not ss:raise RuntimeError("no matching four-node seed")
+ if not ss:
+  print("no matching four-node seed")
+  Path(args.output).write_text(json.dumps(dict(parameters=vars(args),rows=[],tested=0,pending=0,seed_sets=0)))
+  return
  queue=[((),[q for s in ss for q in itertools.permutations(s)] if args.motif==4095 else ss)];rng=np.random.default_rng(args.seed);rows=[];tested=0
  print("nodes",len(a),"seed sets",len(ss),flush=True)
  while queue and tested<args.max_tests:
@@ -213,8 +236,8 @@ def main():
    r['pass']=r['p']<=r['threshold']
    r['mni']=min(len({q[i] for q in e}) for i in range(len(e[0])))
    rows.append(r);print(r,flush=True)
-   if r['pass'] and r['k']<args.depth:queue.append((path+r['path'],e))
-  Path(args.output).write_text(json.dumps(dict(parameters=vars(args),rows=rows,tested=tested,pending=len(queue)),indent=2))
+   if r['pass'] and r['k']<args.depth and (args.grow_shoulders or r.get('kind')!='shoulder'):queue.append((path+r['path'],e))
+  Path(args.output).write_text(json.dumps(dict(parameters=vars(args),rows=rows,tested=tested,pending=len(queue),seed_sets=len(ss)),indent=2))
  print('finished',tested,'parent tests;',len(queue),'pending',flush=True)
 if __name__=='__main__':main()
 
