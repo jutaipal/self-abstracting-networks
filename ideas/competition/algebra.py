@@ -79,10 +79,14 @@ def rewire(x,net,mode,seed,views):
             proposal = x.T @ (x@w) @ corr(h)
         elif mode=='double':
             proposal = x.T @ (x @ (x.T @ (x@w)))
-        elif mode=='no_self':
+        elif mode in ('no_self','include_self','no_self_linear','no_self_shuffled'):
             gram = x@x.T
-            np.fill_diagonal(gram,0.)
-            proposal = x.T @ (gram @ center(h))
+            if mode!='include_self':
+                np.fill_diagonal(gram,0.)
+            features = center(h) if mode!='no_self_linear' else x@w
+            if mode=='no_self_shuffled':
+                features = np.random.default_rng(seed).permutation(features)
+            proposal = x.T @ (gram @ features)
         elif mode=='hebb':
             proposal = x.T @ center(h)
         elif mode=='shuffled':

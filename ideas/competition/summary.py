@@ -37,7 +37,7 @@ def report(file):
 
 
 if __name__=='__main__':
-    for file in ('edits.tsv','validation.tsv'):
+    for file in ('edits.tsv','validation.tsv','diagonal.tsv'):
         print(file)
         report(file)
     for code,scale,rows in groups(load('history.tsv')):
