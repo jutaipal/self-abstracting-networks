@@ -99,11 +99,14 @@ def counts(d):
  return {k:len({tuple(sorted(p)) for p in v}) for k,v in d.items()}
 
 def null_count(rng):
- hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques=_job
+ hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques,orders=_job
  b,_=shuffle(hub,mask,rng,steps)
  if cliques:
   from extension_fast import clique_counts
   return clique_counts(b,cliques,width)
+ if orders is not None:
+  from extension_fast import deep_counts
+  return deep_counts(b,emb,orders,width)
  return counts(enumerate_paths(b,emb,n,norm,width,kernel))
 
 def simulate(job,rng,draws,workers):
@@ -132,6 +135,17 @@ def clique_seeds(a):
   for u,v in zip(*m[np.ix_(r,r)].nonzero()):
    yield tuple(map(int,(i,j,r[u],r[v])))
 
+def shared_input_seeds(a):
+ # Code 602 has unique roles. Pair (i,j) is reciprocal, u drives both,
+ # v drives only i. All other directed edges must be absent.
+ for i,j in zip(*np.nonzero(a&a.T)):
+  upstream=a[:,i]&~a[i]&~a[j]
+  us=np.flatnonzero(upstream&a[:,j])
+  vs=np.flatnonzero(upstream&~a[:,j])
+  for u in us:
+   for v in vs[~(a[u,vs]|a[vs,u])]:
+    if u!=v:yield tuple(map(int,(i,u,j,v)))
+
 def test(a,emb,rng,args):
  n=len(emb[0]);mask=np.zeros_like(a)
  for p in emb:mask[np.ix_(p,p)]=True
@@ -147,7 +161,8 @@ def test(a,emb,rng,args):
  if n==4 and kernel is not extend and len(parent_orders(emb))==24:
   candidate=sorted({tuple(sorted(p)) for p in emb})
   if len(set(emb))==24*len(candidate):cliques=candidate
- job=(hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques)
+ orders=parent_orders(emb) if kernel is not extend and n<=15 else None
+ job=(hub,mask,steps,shuffle,emb,n,norm,width,kernel,cliques,orders)
  cs=[counts(obs)]+simulate(job,rng,args.draws,getattr(args,'workers',1))
  keys=sorted(set().union(*(c.keys() for c in cs)))
  if not keys:return []
@@ -172,6 +187,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--draws',type=int,default=199);p.add_argument('--depth',type=int,default=10);p.add_argument('--seed',type=int,default=731);p.add_argument('--alpha',type=float,default=.05);p.add_argument('--swaps',type=int,default=30);p.add_argument('--max-tests',type=int,default=10)
  p.add_argument('--engine',choices=['c','python'],default='c')
  p.add_argument('--workers',type=int,default=1)
+ p.add_argument('--motif',type=int,choices=[4095,602],default=4095)
  p.add_argument('--animal',choices=['worm','fly'],default='worm')
  p.add_argument('--stage',default='higher')
  p.add_argument('--stratified',action='store_true')
@@ -179,14 +195,14 @@ def main():
  args=p.parse_args()
  if args.workers<1 or (args.engine=='c' and args.depth>33):p.error('invalid workers or depth')
 
- if min(args.draws,args.swaps,args.max_tests)<1 or args.depth<6 or not 0<args.alpha<1:p.error('invalid parameters')
+ if min(args.draws,args.swaps,args.max_tests)<1 or args.depth<5 or not 0<args.alpha<1:p.error('invalid parameters')
  if (5 if args.stratified else 1)/(args.draws+1)>args.alpha/args.max_tests:
   p.error('increase --draws: minimum attainable p exceeds alpha / max-tests')
  from source import circuit
  a=circuit(args.animal,args.stage)[0]>0
- ss=list(clique_seeds(a))
- if not ss:raise RuntimeError("no reciprocal four-node seed")
- queue=[((),[q for s in ss for q in itertools.permutations(s)])];rng=np.random.default_rng(args.seed);rows=[];tested=0
+ ss=list(clique_seeds(a) if args.motif==4095 else shared_input_seeds(a))
+ if not ss:raise RuntimeError("no matching four-node seed")
+ queue=[((),[q for s in ss for q in itertools.permutations(s)] if args.motif==4095 else ss)];rng=np.random.default_rng(args.seed);rows=[];tested=0
  print("nodes",len(a),"seed sets",len(ss),flush=True)
  while queue and tested<args.max_tests:
   path,emb=queue.pop(0);n=len(emb[0])

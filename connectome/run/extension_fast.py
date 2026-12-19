@@ -61,3 +61,31 @@ def clique_counts(a,seeds,width):
     h=np.zeros(1<<18,np.int64)
     dll.histogram(a.ctypes.data,len(a),p.ctypes.data,len(p),width,h.ctypes.data)
     return {((k>>10,k&1023) if k&1023 else (k>>10,)):int(h[k]) for k in np.flatnonzero(h).tolist()}
+
+dll.deep_counts.argtypes=[P,I,P,ct.c_int,ct.c_int,P,ct.c_int,ct.c_int,I,P]
+dll.deep_counts.restype=I
+
+def deep_counts(a,emb,orders,width):
+    a=graph(a)
+    p=np.ascontiguousarray(emb,dtype=np.int64)
+    o=np.ascontiguousarray(orders,dtype=np.int64)
+    rows,k=p.shape
+    if not 1<=k<=15 or width not in (1,2) or p.min()<0 or p.max()>=len(a):
+        raise ValueError('invalid parent')
+    if o.ndim!=2 or o.shape[1]!=k or not np.array_equal(o[0],np.arange(k)) or not np.all(np.sort(o)==np.arange(k)):
+        raise ValueError('invalid parent permutations')
+    if max(rows,len(a),len(o)*k)>=2**31:raise OverflowError('graph too large')
+    # Estimate only to reduce reallocation. Always retry on overflow.
+    estimate=rows*min(len(a),int(2*k*a.sum()/len(a)))**width
+    for power in range(max(14,min(21,int(estimate).bit_length())),24):
+        keys=np.empty(1<<power,np.uint64)
+        m=dll.deep_counts(a.ctypes.data,len(a),p.ctypes.data,rows,k,o.ctypes.data,len(o),width,len(keys),keys.ctypes.data)
+        if m==-1:raise MemoryError('deep histogram')
+        if m>=0:
+            values,counts=np.unique(keys[:m],return_counts=True)
+            out={}
+            for v,c in zip(values.tolist(),counts.tolist()):
+                x,y=divmod(v,1<<(2*k+2))
+                out[(x,y) if y else (x,)]=c
+            return out
+    raise MemoryError('more than 8388608 unique extensions per graph')

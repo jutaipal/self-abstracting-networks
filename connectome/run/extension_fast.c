@@ -106,3 +106,85 @@ void histogram(const uint8_t *a,int64_t n,const int64_t *seeds,int64_t num,
         }
     }
 }
+
+/* Exact unique (signature, vertex set) counts for arbitrary parent roles.
+   A hash is only an index. Check the stored vertices on every matching key. */
+typedef struct {uint64_t key; int32_t row,u,v;} Entry;
+static uint64_t mix(uint64_t x){
+    x=(x^(x>>30))*UINT64_C(0xbf58476d1ce4e5b9);
+    x=(x^(x>>27))*UINT64_C(0x94d049bb133111eb);
+    return x^(x>>31);
+}
+static uint64_t perm(uint64_t x,const int64_t *o,int k){
+    uint64_t s=0;
+    for(int i=0;i<k;i++)
+        s|=((x>>o[i])&1)<<i | ((x>>(o[i]+k))&1)<<(i+k);
+    return s;
+}
+static uint64_t second(uint64_t x,int k,int forward,int reverse){
+    uint64_t low=(1ULL<<k)-1;
+    return (x&low)|((x&~low)<<1)|((uint64_t)forward<<k)|((uint64_t)reverse<<(2*k+1));
+}
+static int same(const Entry *e,const int64_t *emb,int k,const int *mark,int row){
+    const int64_t *p=emb+(int64_t)e->row*k;
+    if(mark[e->u]!=row || (e->v>=0 && mark[e->v]!=row))return 0;
+    for(int i=0;i<k;i++)if(mark[p[i]]!=row)return 0;
+    return 1;
+}
+int64_t deep_counts(const uint8_t *a,int64_t n,const int64_t *emb,int rows,int k,
+                    const int64_t *orders,int no,int width,int64_t cap,uint64_t *keys){
+    Entry *table=calloc((size_t)cap*2,sizeof(Entry));
+    int *mark=calloc(n,sizeof(int));
+    uint64_t *s=malloc(n*sizeof(*s)),*h=malloc(n*sizeof(*h));
+    int64_t used=0;
+    if(!table||!mark||!s||!h){used=-1;goto done;}
+    for(int i=0;i<n;i++)h[i]=mix(i+1);
+    for(int r=0;r<rows;r++){
+        int id=r+1;
+        const int64_t *p=emb+(int64_t)r*k;
+        uint64_t base=0;
+        for(int i=0;i<k;i++){mark[p[i]]=id;base^=h[p[i]];}
+        signatures(a,n,p,1,k,s);
+        for(int u=0;u<n;u++){
+            uint64_t x=s[u];
+            if(!x)continue;
+            int skip=0;
+            for(int t=1;t<no;t++)if(perm(x,orders+t*k,k)<x){skip=1;break;}
+            if(skip)continue;
+            mark[u]=id;
+            for(int v=-1;v<(width==1?0:n);v++){
+                uint64_t y=0;
+                if(v>=0){
+                    if(mark[v]==id)continue;
+                    int f=a[u*n+v],b=a[v*n+u];
+                    y=second(s[v],k,f,b);
+                    if(!y)continue;
+                    int reject=0;
+                    for(int t=0;t<no;t++){
+                        uint64_t z=t?perm(s[v],orders+t*k,k):s[v];
+                        uint64_t w=t?perm(x,orders+t*k,k):x;
+                        if((w==x && z<s[v]) || (z && (z<x || (z==x && second(w,k,b,f)<y)))){
+                            reject=1;break;
+                        }
+                    }
+                    if(reject)continue;
+                    mark[v]=id;
+                }
+                uint64_t key=(x<<(2*k+2))|y;
+                uint64_t mask=2*cap-1,slot=(base^h[u]^(v<0?0:h[v])^mix(key))&mask;
+                while(table[slot].key && !(table[slot].key==key && same(table+slot,emb,k,mark,id)))
+                    slot=(slot+1)&mask;
+                if(!table[slot].key){
+                    if(used==cap){used=-2;goto done;}
+                    table[slot]=(Entry){key,r,u,v};
+                    keys[used++]=key;
+                }
+                if(v>=0)mark[v]=0;
+            }
+            mark[u]=0;
+        }
+    }
+done:
+    free(table);free(mark);free(s);free(h);
+    return used;
+}
