@@ -1,0 +1,920 @@
+{
+  "parameters": {
+    "draws": 199,
+    "depth": 10,
+    "seed": 731,
+    "alpha": 0.05,
+    "swaps": 30,
+    "max_tests": 10,
+    "engine": "c",
+    "workers": 5,
+    "animal": "worm",
+    "stage": "whole",
+    "stratified": false,
+    "output": "worm_fast.json"
+  },
+  "rows": [
+    {
+      "path": [
+        7,
+        32
+      ],
+      "observed": 919,
+      "expected": 192.14070351758795,
+      "excess": 726.8592964824121,
+      "p": 0.175,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 10
+    },
+    {
+      "path": [
+        3,
+        7
+      ],
+      "observed": 485,
+      "expected": 28.78894472361809,
+      "excess": 456.2110552763819,
+      "p": 0.4,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 7
+    },
+    {
+      "path": [
+        16,
+        224
+      ],
+      "observed": 575,
+      "expected": 250.54773869346732,
+      "excess": 324.45226130653265,
+      "p": 0.57,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 7
+    },
+    {
+      "path": [
+        3,
+        12
+      ],
+      "observed": 155,
+      "expected": 22.13065326633166,
+      "excess": 132.86934673366835,
+      "p": 0.975,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 4
+    },
+    {
+      "path": [
+        48,
+        16
+      ],
+      "observed": 348,
+      "expected": 220.36683417085428,
+      "excess": 127.63316582914572,
+      "p": 0.975,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 14
+    },
+    {
+      "path": [
+        1,
+        14
+      ],
+      "observed": 162,
+      "expected": 45.07035175879397,
+      "excess": 116.92964824120602,
+      "p": 0.985,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 9
+    },
+    {
+      "path": [
+        48,
+        512
+      ],
+      "observed": 240,
+      "expected": 131.30653266331657,
+      "excess": 108.69346733668341,
+      "p": 0.995,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 14
+    },
+    {
+      "path": [
+        3,
+        384
+      ],
+      "observed": 156,
+      "expected": 52.266331658291456,
+      "excess": 103.73366834170854,
+      "p": 0.995,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 9
+    },
+    {
+      "path": [
+        16,
+        99
+      ],
+      "observed": 232,
+      "expected": 157.16582914572865,
+      "excess": 74.83417085427136,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 4
+    },
+    {
+      "path": [
+        3,
+        109
+      ],
+      "observed": 53,
+      "expected": 0.3768844221105528,
+      "excess": 52.62311557788945,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        16,
+        110
+      ],
+      "observed": 48,
+      "expected": 2.7185929648241207,
+      "excess": 45.28140703517588,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        48,
+        384
+      ],
+      "observed": 71,
+      "expected": 31.050251256281406,
+      "excess": 39.949748743718594,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 12
+    },
+    {
+      "path": [
+        61,
+        512
+      ],
+      "observed": 40,
+      "expected": 1.407035175879397,
+      "excess": 38.5929648241206,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        16,
+        109
+      ],
+      "observed": 40,
+      "expected": 2.2311557788944723,
+      "excess": 37.768844221105525,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        15,
+        512
+      ],
+      "observed": 40,
+      "expected": 3.6532663316582914,
+      "excess": 36.346733668341706,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 4
+    },
+    {
+      "path": [
+        48,
+        396
+      ],
+      "observed": 35,
+      "expected": 3.5326633165829144,
+      "excess": 31.467336683417084,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 4
+    },
+    {
+      "path": [
+        7,
+        16
+      ],
+      "observed": 46,
+      "expected": 15.050251256281408,
+      "excess": 30.949748743718594,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 7
+    },
+    {
+      "path": [
+        16,
+        560
+      ],
+      "observed": 44,
+      "expected": 13.467336683417086,
+      "excess": 30.532663316582916,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 5
+    },
+    {
+      "path": [
+        113,
+        512
+      ],
+      "observed": 34,
+      "expected": 6.336683417085427,
+      "excess": 27.66331658291457,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 4
+    },
+    {
+      "path": [
+        1,
+        451
+      ],
+      "observed": 25,
+      "expected": 2.2663316582914574,
+      "excess": 22.733668341708544,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        16,
+        203
+      ],
+      "observed": 16,
+      "expected": 4.9045226130653266,
+      "excess": 11.095477386934673,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        115,
+        16
+      ],
+      "observed": 13,
+      "expected": 3.5025125628140703,
+      "excess": 9.49748743718593,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 3
+    },
+    {
+      "path": [
+        240,
+        16
+      ],
+      "observed": 11,
+      "expected": 2.0050251256281406,
+      "excess": 8.99497487437186,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 5
+    },
+    {
+      "path": [
+        61,
+        480
+      ],
+      "observed": 9,
+      "expected": 0.020100502512562814,
+      "excess": 8.979899497487438,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        51,
+        99
+      ],
+      "observed": 9,
+      "expected": 0.22110552763819097,
+      "excess": 8.77889447236181,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        1,
+        999
+      ],
+      "observed": 9,
+      "expected": 1.6281407035175879,
+      "excess": 7.371859296482412,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        61,
+        16
+      ],
+      "observed": 8,
+      "expected": 1.07035175879397,
+      "excess": 6.9296482412060305,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        61,
+        996
+      ],
+      "observed": 6,
+      "expected": 0.0,
+      "excess": 6.0,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        49,
+        743
+      ],
+      "observed": 3,
+      "expected": 0.36683417085427134,
+      "excess": 2.6331658291457285,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        53,
+        363
+      ],
+      "observed": 3,
+      "expected": 0.37185929648241206,
+      "excess": 2.628140703517588,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        1,
+        206
+      ],
+      "observed": 5,
+      "expected": 2.5326633165829144,
+      "excess": 2.4673366834170856,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        53,
+        869
+      ],
+      "observed": 2,
+      "expected": 0.0,
+      "excess": 2.0,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        121,
+        1003
+      ],
+      "observed": 2,
+      "expected": 0.0,
+      "excess": 2.0,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        53,
+        102
+      ],
+      "observed": 2,
+      "expected": 0.04020100502512563,
+      "excess": 1.9597989949748744,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        49,
+        419
+      ],
+      "observed": 2,
+      "expected": 0.06532663316582915,
+      "excess": 1.934673366834171,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        49,
+        680
+      ],
+      "observed": 2,
+      "expected": 0.1407035175879397,
+      "excess": 1.8592964824120604,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        52,
+        431
+      ],
+      "observed": 2,
+      "expected": 0.4221105527638191,
+      "excess": 1.5778894472361809,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        18,
+        503
+      ],
+      "observed": 2,
+      "expected": 0.4271356783919598,
+      "excess": 1.5728643216080402,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        16,
+        604
+      ],
+      "observed": 2,
+      "expected": 0.7688442211055276,
+      "excess": 1.2311557788944723,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        18,
+        961
+      ],
+      "observed": 1,
+      "expected": 0.08542713567839195,
+      "excess": 0.914572864321608,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        18,
+        550
+      ],
+      "observed": 2,
+      "expected": 1.1457286432160805,
+      "excess": 0.8542713567839196,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        22,
+        103
+      ],
+      "observed": 1,
+      "expected": 0.19095477386934673,
+      "excess": 0.8090452261306532,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        49,
+        184
+      ],
+      "observed": 1,
+      "expected": 0.21105527638190955,
+      "excess": 0.7889447236180904,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        52,
+        308
+      ],
+      "observed": 1,
+      "expected": 0.22613065326633167,
+      "excess": 0.7738693467336684,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        18,
+        597
+      ],
+      "observed": 1,
+      "expected": 0.25125628140703515,
+      "excess": 0.7487437185929648,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        18,
+        696
+      ],
+      "observed": 1,
+      "expected": 0.2663316582914573,
+      "excess": 0.7336683417085427,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        17,
+        562
+      ],
+      "observed": 1,
+      "expected": 0.6381909547738693,
+      "excess": 0.36180904522613067,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        1,
+        604
+      ],
+      "observed": 1,
+      "expected": 0.6633165829145728,
+      "excess": 0.33668341708542715,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        17,
+        706
+      ],
+      "observed": 1,
+      "expected": 0.864321608040201,
+      "excess": 0.135678391959799,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        17,
+        581
+      ],
+      "observed": 1,
+      "expected": 0.8894472361809045,
+      "excess": 0.11055276381909548,
+      "p": 1.0,
+      "hub_accepted": 32555,
+      "tests": 3435,
+      "strata": 1,
+      "parent": [],
+      "k": 6,
+      "threshold": 0.005,
+      "pass": false,
+      "mni": 1
+    }
+  ],
+  "tested": 1,
+  "pending": 0
+}

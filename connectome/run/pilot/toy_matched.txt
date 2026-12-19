@@ -1,0 +1,50 @@
+stratified False
+731 False sparse {'path': (18, 604), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.013333333333333334, 'hub_accepted': 239, 'tests': 47, 'strata': 1}
+731 False sparse {'path': (48, 14400), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.0033333333333333335, 'hub_accepted': 55, 'tests': 57, 'strata': 1}
+exact planted sets 16 of 16, total 16
+[4, 6, 8]
+731 True sparse {'path': (1, 64), 'observed': 80, 'expected': 73.8428093645485, 'excess': 6.157190635451505, 'p': 0.4266666666666667, 'hub_accepted': 235, 'tests': 41, 'strata': 1}
+[4]
+731 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.6923076923076923, 'excess': 20.307692307692307, 'p': 0.006666666666666667, 'hub_accepted': 313, 'tests': 44, 'strata': 1}
+731 False dense {'path': (3228,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.08, 'hub_accepted': 149, 'tests': 303, 'strata': 1}
+[4, 6]
+731 True dense {'path': (1, 16), 'observed': 73, 'expected': 60.675585284280935, 'excess': 12.324414715719064, 'p': 0.08333333333333333, 'hub_accepted': 324, 'tests': 40, 'strata': 1}
+[4]
+732 False sparse {'path': (18, 604), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.0033333333333333335, 'hub_accepted': 235, 'tests': 45, 'strata': 1}
+732 False sparse {'path': (48, 14400), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.0033333333333333335, 'hub_accepted': 53, 'tests': 56, 'strata': 1}
+exact planted sets 16 of 16, total 16
+[4, 6, 8]
+732 True sparse {'path': (1, 16), 'observed': 60, 'expected': 53.30769230769231, 'excess': 6.6923076923076925, 'p': 0.35, 'hub_accepted': 213, 'tests': 40, 'strata': 1}
+[4]
+732 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.6521739130434783, 'excess': 20.347826086956523, 'p': 0.0033333333333333335, 'hub_accepted': 282, 'tests': 43, 'strata': 1}
+732 False dense {'path': (3228,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.04666666666666667, 'hub_accepted': 149, 'tests': 314, 'strata': 1}
+[4, 6]
+732 True dense {'path': (1, 64), 'observed': 78, 'expected': 74.03010033444816, 'excess': 3.9698996655518393, 'p': 0.7933333333333333, 'hub_accepted': 300, 'tests': 41, 'strata': 1}
+[4]
+stratified True
+731 False sparse {'path': (18, 604), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.016666666666666666, 'hub_accepted': 239, 'tests': 47, 'strata': 5}
+731 False sparse {'path': (48, 14400), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.01, 'hub_accepted': 55, 'tests': 57, 'strata': 3}
+exact planted sets 16 of 16, total 16
+[4, 6, 8]
+731 True sparse {'path': (1, 64), 'observed': 80, 'expected': 73.8428093645485, 'excess': 6.157190635451505, 'p': 0.15, 'hub_accepted': 235, 'tests': 41, 'strata': 5}
+[4]
+731 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.6923076923076923, 'excess': 20.307692307692307, 'p': 0.013333333333333334, 'hub_accepted': 313, 'tests': 44, 'strata': 4}
+731 False dense {'path': (3228,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.013333333333333334, 'hub_accepted': 149, 'tests': 303, 'strata': 4}
+731 False dense {'path': (14368,), 'observed': 16, 'expected': 0.06354515050167224, 'excess': 15.936454849498327, 'p': 0.013333333333333334, 'hub_accepted': 39, 'tests': 105, 'strata': 4}
+exact planted sets 16 of 16, total 16
+[4, 6, 7, 8]
+731 True dense {'path': (1, 16), 'observed': 73, 'expected': 60.675585284280935, 'excess': 12.324414715719064, 'p': 0.3333333333333333, 'hub_accepted': 324, 'tests': 40, 'strata': 4}
+[4]
+732 False sparse {'path': (18, 604), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.016666666666666666, 'hub_accepted': 235, 'tests': 45, 'strata': 5}
+732 False sparse {'path': (48, 14400), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.01, 'hub_accepted': 53, 'tests': 56, 'strata': 3}
+exact planted sets 16 of 16, total 16
+[4, 6, 8]
+732 True sparse {'path': (1, 16), 'observed': 60, 'expected': 53.30769230769231, 'excess': 6.6923076923076925, 'p': 1.0, 'hub_accepted': 213, 'tests': 40, 'strata': 5}
+[4]
+732 False dense {'path': (18, 16), 'observed': 21, 'expected': 0.6521739130434783, 'excess': 20.347826086956523, 'p': 0.013333333333333334, 'hub_accepted': 282, 'tests': 43, 'strata': 4}
+732 False dense {'path': (3228,), 'observed': 16, 'expected': 0.0, 'excess': 16.0, 'p': 0.013333333333333334, 'hub_accepted': 149, 'tests': 314, 'strata': 4}
+732 False dense {'path': (14368,), 'observed': 16, 'expected': 0.09364548494983277, 'excess': 15.906354515050166, 'p': 0.013333333333333334, 'hub_accepted': 47, 'tests': 105, 'strata': 4}
+exact planted sets 16 of 16, total 16
+[4, 6, 7, 8]
+732 True dense {'path': (1, 64), 'observed': 78, 'expected': 74.03010033444816, 'excess': 3.9698996655518393, 'p': 0.8999999999999999, 'hub_accepted': 300, 'tests': 41, 'strata': 5}
+[4]
