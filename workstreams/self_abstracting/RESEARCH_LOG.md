@@ -89,3 +89,7 @@ Exploratory R015 follow-up, specified after confirmation and before evaluating: 
 ## R016 — selective residuals, 19 December 2026
 
 [Protocol](experiments/sahu_sequence_map/RESIDUAL_PROTOCOL.md). Use discovery-only cross-validation for residual selection conditional on the fixed R015 catalogue. Among 3,000 records labelled unused in R011, 2,663 remain after excluding pilot overlaps. Evaluate those separately from the known R015 panel. Parent 61d17b9.
+
+### R016 discovery-only selection
+
+Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three active spacing coefficients). Mean CV pair losses .502283 pooled, .502123 selected, .502070 for the unconstrained CV winner AC+DE and .502191 for five separate coefficients. AC+DE and AC differ by .000054, below one paired SE of .000096. The selection heuristic is sensitive to folds. No evaluation panel used here.
