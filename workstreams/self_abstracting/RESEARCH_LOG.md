@@ -63,3 +63,7 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 
 ## R012 — conditional Sahu spacing completed (underpowered)
 [Interpretation](experiments/sahu_sequence_map/SAHU_GRAMMAR_RESULTS.md), [all raw outputs](experiments/sahu_sequence_map/sahu_r012). First run failed RC composition assertion, corrected 5ab5d9e; retry 50051538834 success. 1056 candidates per nuisance bank; 8 meet 20 discordant discovery pairs, ZERO meet 20 confirmation (max 10). One shortlisted broad p53-like pair, only 5 confirmation discordants, no eligible confirmation, zero accepted. Not evidence of no grammar. All-candidate ridge worsens pair logloss .52335->.54285 (motif) and .50070->.50466 (motif+composition); no new map augmentation. Reused R011 catalogue confirmation; exploratory. Next soft motif affinity, pooling and genuinely unused matched pairs, not lower cutoff after looking. No transcriptional activity measurements.
+
+## R014 — soft spacing discovery, 19 December 2026
+
+[Protocol](experiments/sahu_sequence_map/SOFT_PROTOCOL.md) e164bba. Of 1,056 contrasts, 1,014 have at least 50 effective discovery pairs. Median support 347.3. Top 12 overall, exact and broad [frozen](experiments/sahu_sequence_map/sahu_r014/locked.json) on 15,000 prior discovery pairs. Two strongest features are self pairs with 10 bp between starts. Discovery rankings are selected and cannot establish enrichment. New confirmation n=11,000, evaluation n=11,455, excluding the old first 25,000 pairs and overlap with the 6,085-pair pilot.
