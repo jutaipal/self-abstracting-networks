@@ -2,7 +2,7 @@
 
 This branch preserves research instructions for the self-abstracting-networks project, separately from the scientific branches. Archive extended on 2026-12-19. It includes the pre-existing mechanism-resolved recursive-accessibility archive without modification.
 
-**Coverage: 10 indexed conversation groups, 144 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
+**Coverage: 10 indexed conversation groups, 145 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
 
 | Conversation / local archive | Prompt records | Recorded timestamps | Marked fragments | Files |
 |---|---:|---:|---:|---|
@@ -11,7 +11,7 @@ This branch preserves research instructions for the self-abstracting-networks pr
 | Review GitHub Progress | 8 | 0 | 1 | [Readable](2026-12-14-review-github-progress/README.md) · [JSON](2026-12-14-review-github-progress/prompts.json) |
 | Motif Clustering Summary | 11 | 0 | 0 | [Readable](2026-12-15-motif-clustering-theory/README.md) · [JSON](2026-12-15-motif-clustering-theory/prompts.json) |
 | AI Self Improvement Safety | 14 | 0 | 0 | [Readable](2026-12-16-research-direction-review/README.md) · [JSON](2026-12-16-research-direction-review/prompts.json) |
-| Mechanism-resolved benchmarks and recursive statistical accessibility | 23 | 13 | 1 | [Readable](2026-12-17-mechanism-resolved-recursive-accessibility/README.md) · [JSON](2026-12-17-mechanism-resolved-recursive-accessibility/prompts.json) · [Continuation](2026-12-17-mechanism-resolved-recursive-accessibility/continuation.md) |
+| Mechanism-resolved benchmarks and recursive statistical accessibility | 24 | 13 | 1 | [Readable](2026-12-17-mechanism-resolved-recursive-accessibility/README.md) · [JSON](2026-12-17-mechanism-resolved-recursive-accessibility/prompts.json) · [Continuation](2026-12-17-mechanism-resolved-recursive-accessibility/continuation.md) |
 | Reachability, transfer, nonlinear composition, mechanism benchmarks and homology leakage | 20 | 2 | 0 | [Readable](2026-12-17-reachability-transfer-homology/README.md) · [JSON](2026-12-17-reachability-transfer-homology/prompts.json) |
 | CNN scaling controls, the staircase trap, homology leakage, opening-paragraph wording and the PFM-initialised CNN | 43 | 37 | 0 | [Readable](2026-12-17-cnn-scaling-trap-leakage/README.md) · [JSON](2026-12-17-cnn-scaling-trap-leakage/prompts.json) |
 | Overnight task sharing on Mac | 6 | 0 | 0 | [Readable](2026-12-19-overnight-task-sharing/README.md) · [JSON](2026-12-19-overnight-task-sharing/prompts.json) |

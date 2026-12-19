@@ -1,6 +1,6 @@
 # Research continuation on the ideas branch
 
-These ten research messages follow entry 13 in [the original archive](README.md). The final three requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
+These eleven research messages follow entry 13 in [the original archive](README.md). The final four requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
 
 ## 14
 
@@ -64,4 +64,10 @@ OK, can you also check if circular paths in real brains could be what resolves t
 
 ```text
 OK, can you redo the test, think also if the circular paths is what is all that is needed for the wormhole traverse
+```
+
+## 24
+
+```text
+there must be some kind of limit on the level of the feedback to force it to dampen. otherwise the network becomes unstable. this could be released upon sleep I think
 ```
