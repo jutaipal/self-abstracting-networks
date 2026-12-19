@@ -4,6 +4,8 @@ A shared direction can reduce average error while making the rare cases worse. O
 
 [Independent replication and figure](BANDS.md) · [Original comparison plan](PLAN.md) · [RTX 3060 runner](matrix_run.py)
 
+**[Completed RTX 3060 run and two-round follow-up](rtx3060/README.md).** The repeated agreement edit cut core MSE from .4552 to .2324 over 80 confirmation seeds. A single network using label moments achieved .2290. Alternating projection helped specifically on the sign-switch family. A separate test found that subtracting the first fit can expose another rule when the first direction is accurate.
+
 ## A pattern that ordinary correlation misses
 
 Let the latent coordinates be independent balanced signs. The learner sees a dense orthogonal mixture of the coordinates and Gaussian distractions. Write the clean response as
@@ -107,6 +109,6 @@ The later exploratory selectors compare the same validation budget across the or
 
 ## Local checks
 
-From this directory run `python -m unittest -v test_matrix`. The tests cover split integrity, interventions, compensated rotation, projection algebra, validation isolation, agreement between NumPy and PyTorch fits, resumption and partial reporting. The CPU checks also included a full-size discovery cell. CUDA execution and performance remain to be verified on the target machine.
+From this directory run `python -m unittest -v test_matrix`. The tests cover split integrity, interventions, compensated rotation, projection algebra, validation isolation, agreement between NumPy and PyTorch fits, resumption and partial reporting. The CPU checks also included a full-size discovery cell. The linked RTX 3060 archive contains the completed CUDA run.
 
 For the separate CPU studies run `python product.py`, `python bands.py` and `python replicate.py` in a scratch checkout. They regenerate their respective TSV files. The figure additionally requires Matplotlib and can be rebuilt with `python figure.py`. To reproduce historical pilot versions use the linked revisions. The current script with `--device cpu --stage pilot --out local` includes all later exploratory variants.

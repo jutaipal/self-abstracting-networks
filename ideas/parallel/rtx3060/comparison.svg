@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="331.2pt" viewBox="0 0 936 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 936 331.2 
+L 936 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 163.8 268.272 
+L 429.331915 268.272 
+L 429.331915 61.272 
+L 163.8 61.272 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 163.8 90.936567 
+L 374.018591 90.936567 
+L 374.018591 73.985386 
+L 163.8 73.985386 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #737d85"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 163.8 123.534992 
+L 271.123844 123.534992 
+L 271.123844 106.583811 
+L 163.8 106.583811 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #526c91"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 163.8 156.133417 
+L 269.531768 156.133417 
+L 269.531768 139.182236 
+L 163.8 139.182236 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #526c91"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 163.8 188.731843 
+L 241.149052 188.731843 
+L 241.149052 171.780661 
+L 163.8 171.780661 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #737d85"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 163.8 221.330268 
+L 234.70367 221.330268 
+L 234.70367 204.379087 
+L 163.8 204.379087 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #147e78"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 163.8 253.928693 
+L 234.842365 253.928693 
+L 234.842365 236.977512 
+L 163.8 236.977512 
+z
+" clip-path="url(#p612c4d52ff)" style="fill: #147e78"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mfce601cecd" d="M 0 0 
+L 0 3.5 
+" style="stroke: #222222; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mfce601cecd" x="163.8" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="163.8" y="285.417625" transform="rotate(-0 163.8 285.417625)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mfce601cecd" x="279.248659" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="279.248659" y="285.417625" transform="rotate(-0 279.248659 285.417625)">0.25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mfce601cecd" x="394.697317" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="394.697317" y="285.417625" transform="rotate(-0 394.697317 285.417625)">0.5</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle" x="296.565957" y="302.46825" transform="rotate(-0 296.565957 302.46825)">Mean squared error</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_9">
+    <path d="M 163.8 268.272 
+L 163.8 61.272 
+" style="fill: none; stroke: #222222; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 163.8 268.272 
+L 429.331915 268.272 
+" style="fill: none; stroke: #222222; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="86.081289" transform="rotate(-0 155.302979 86.081289)">Ordinary network</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="378.798166" y="86.081289" transform="rotate(-0 378.798166 86.081289)">0.455</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="118.679714" transform="rotate(-0 155.302979 118.679714)">Two-network edit</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="275.903418" y="118.679714" transform="rotate(-0 275.903418 118.679714)">0.232</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="151.278139" transform="rotate(-0 155.302979 151.278139)">Label-based edit</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="274.311342" y="151.278139" transform="rotate(-0 274.311342 151.278139)">0.229</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="183.876564" transform="rotate(-0 155.302979 183.876564)">No band candidates</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="245.928626" y="183.876564" transform="rotate(-0 245.928626 183.876564)">0.167</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="216.47499" transform="rotate(-0 155.302979 216.47499)">Full selection</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="239.483245" y="216.47499" transform="rotate(-0 239.483245 216.47499)">0.154</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="155.302979" y="249.073415" transform="rotate(-0 155.302979 249.073415)">Compact selection</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="239.62194" y="249.073415" transform="rotate(-0 239.62194 249.073415)">0.154</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="46.965957" y="40.572" transform="rotate(-0 46.965957 40.572)">a</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="78.829787" y="40.572" transform="rotate(-0 78.829787 40.572)">Mean error across core tasks</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_11">
+    <path d="M 647.068085 268.272 
+L 912.6 268.272 
+L 912.6 61.272 
+L 647.068085 61.272 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 647.068085 90.936567 
+L 765.661125 90.936567 
+L 765.661125 73.985386 
+L 647.068085 73.985386 
+z
+" clip-path="url(#p99872afb68)" style="fill: #737d85"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 647.068085 123.534992 
+L 855.846635 123.534992 
+L 855.846635 106.583811 
+L 647.068085 106.583811 
+z
+" clip-path="url(#p99872afb68)" style="fill: #526c91"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 647.068085 156.133417 
+L 857.08984 156.133417 
+L 857.08984 139.182236 
+L 647.068085 139.182236 
+z
+" clip-path="url(#p99872afb68)" style="fill: #526c91"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 647.068085 188.731843 
+L 737.493501 188.731843 
+L 737.493501 171.780661 
+L 647.068085 171.780661 
+z
+" clip-path="url(#p99872afb68)" style="fill: #737d85"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 647.068085 221.330268 
+L 649.762131 221.330268 
+L 649.762131 204.379087 
+L 647.068085 204.379087 
+z
+" clip-path="url(#p99872afb68)" style="fill: #147e78"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 647.068085 253.928693 
+L 649.762131 253.928693 
+L 649.762131 236.977512 
+L 647.068085 236.977512 
+z
+" clip-path="url(#p99872afb68)" style="fill: #147e78"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mfce601cecd" x="647.068085" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="647.068085" y="285.417625" transform="rotate(-0 647.068085 285.417625)">0</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mfce601cecd" x="754.716159" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="754.716159" y="285.417625" transform="rotate(-0 754.716159 285.417625)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mfce601cecd" x="862.364232" y="268.272" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #222222" x="862.364232" y="285.417625" transform="rotate(-0 862.364232 285.417625)">3</text>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: middle" x="779.834043" y="302.46825" transform="rotate(-0 779.834043 302.46825)">Mean squared error</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="patch_18">
+    <path d="M 647.068085 268.272 
+L 647.068085 61.272 
+" style="fill: none; stroke: #222222; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 647.068085 268.272 
+L 912.6 268.272 
+" style="fill: none; stroke: #222222; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="86.081289" transform="rotate(-0 638.571064 86.081289)">Ordinary network</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="770.4407" y="86.081289" transform="rotate(-0 770.4407 86.081289)">1.653</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="118.679714" transform="rotate(-0 638.571064 118.679714)">Two-network edit</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="860.626209" y="118.679714" transform="rotate(-0 860.626209 118.679714)">2.909</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="151.278139" transform="rotate(-0 638.571064 151.278139)">Label-based edit</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="861.869415" y="151.278139" transform="rotate(-0 861.869415 151.278139)">2.927</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="183.876564" transform="rotate(-0 638.571064 183.876564)">No band candidates</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="742.273076" y="183.876564" transform="rotate(-0 742.273076 183.876564)">1.260</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="216.47499" transform="rotate(-0 638.571064 216.47499)">Full selection</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="654.541705" y="216.47499" transform="rotate(-0 654.541705 216.47499)">0.038</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: end; fill: #222222" x="638.571064" y="249.073415" transform="rotate(-0 638.571064 249.073415)">Compact selection</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 14px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="654.541705" y="249.073415" transform="rotate(-0 654.541705 249.073415)">0.038</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="530.234043" y="40.572" transform="rotate(-0 530.234043 40.572)">b</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Liberation Sans'; text-anchor: start; fill: #222222" x="562.097872" y="40.572" transform="rotate(-0 562.097872 40.572)">Rare error on the noisy sign switch</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p612c4d52ff">
+   <rect x="163.8" y="61.272" width="265.531915" height="207"/>
+  </clipPath>
+  <clipPath id="p99872afb68">
+   <rect x="647.068085" y="61.272" width="265.531915" height="207"/>
+  </clipPath>
+ </defs>
+</svg>
