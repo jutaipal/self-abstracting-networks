@@ -259,7 +259,52 @@ def project(first,bases,final):
     first[ix] = (tmp+kept)*.5
 
 
-def feedback_maps(x, y, warm, z):
+
+BANDS = tuple('bands_'+str(k) for k in range(2,9))
+LINEAR = ('group_mean','least_squares')
+
+
+def alternating(h,response,query,nvalid):
+    """Vectorised second route. Only the alignment check uses validation features."""
+    weak = (response<0).to(h.dtype)
+    weak = weak-weak.mean()
+    mean = h.T@weak
+    inverse = torch.linalg.solve(h.T@h,h.T)
+    coeff = inverse@weak
+    w = coeff[:,None].expand(-1,len(BANDS))
+    k = torch.arange(2,9,dtype=h.dtype,device=h.device)
+    def standardise(u):
+        rms2 = (h@u).square().mean(0)
+        return (k/rms2.clamp_min(1.e-12)).sqrt(),rms2
+    def nearest(counts):
+        return torch.minimum(counts.round().clamp_min(0),k)
+    for _ in range(8):
+        scale,_ = standardise(w)
+        counts = ((h@w)*scale+k)*.5
+        w = inverse@(2*nearest(counts)-k)
+    scale,rms2 = standardise(w)
+    counts = ((query[:nvalid]@w)*scale+k)*.5
+    gaps = (counts-nearest(counts)).square().mean(0).sqrt()
+    gaps = torch.where(rms2<1.e-12,1.,gaps)
+    # Fit all two-level readouts simultaneously, learning thresholds on training rows.
+    directions = torch.cat((mean[:,None],coeff[:,None],w),1)
+    vals,ix = torch.sort(h@directions,dim=0)
+    sums = response[ix].cumsum(0)
+    n = len(h)
+    j = torch.arange(8,n-7,device=h.device)
+    a = sums[j-1]
+    b = sums[-1]-a
+    costs = a.square()/j[:,None]+b.square()/(n-j[:,None])
+    costs = costs.masked_fill(vals[j-1]>=vals[j],-torch.inf)
+    best,pos = costs.max(0)
+    col = torch.arange(len(best),device=h.device)
+    cut = j[pos]
+    mid = (vals[cut-1,col]+vals[cut,col])*.5
+    answer = torch.where(query@directions<mid,a[pos,col]/cut,b[pos,col]/(n-cut))
+    return torch.where(torch.isfinite(best),answer,response.mean()),gaps
+
+
+def feedback_maps(x, y, warm, z, nvalid):
     """Post-pilot diagnostic models only. No change to the planned comparisons."""
     mean = x.mean(0)
     h = x-mean
@@ -290,22 +335,31 @@ def feedback_maps(x, y, warm, z):
         return torch.where(torch.isfinite(objective.max()),answer,response.mean())
     g,gt = carrier(y)
     w,wt = carrier(warm)
-    return {'carrier':gt,'flip_label':gt*split(y*g,y*g),
+    pred,gaps = alternating(h,y*g,query,nvalid)
+    extra = dict(zip(LINEAR+BANDS,(pred*gt[:,None]).T))
+    return {**extra,'carrier':gt,'flip_label':gt*split(y*g,y*g),
             'flip_warm':wt*split(warm*w,warm*w),
             'flip_mixed':wt*split(y*w,y*w),
             'flip_energy':gt*split((y-g).square(),y*g),
-            'additive':gt+split(y-g,y-g)}
+            'additive':gt+split(y-g,y-g)},gaps
 
 
-def validation_pick(result, names, yv):
+def validation_pick(result, names, yv, gaps=None):
     predictions = torch.stack([result[name] for name in names])
     error = (predictions[:,:len(yv)]-yv).square().mean(1)
+    if gaps is not None:
+        error[-len(BANDS):].masked_fill_(gaps>=.10,torch.inf)
     which = error.argmin()
     return predictions[which],which
 
 
 MENU = ('plain','ind_pair','agree','label','hybrid','quad_label')
 EXTRAS = ('carrier','flip_label','flip_warm','flip_mixed','flip_energy','additive')
+
+
+CONTINUOUS = MENU+EXTRAS+LINEAR
+FULL = CONTINUOUS+BANDS
+N_ARMS = 49
 
 
 def fit(data, queries, cfg, seed):
@@ -346,11 +400,15 @@ def fit(data, queries, cfg, seed):
     result['label_blend'],wb = blend(result['ind_pair'],result['quad_label'],yv)
     result['agree_blend'],wc = blend(result['ind_pair'],result['quad_agree'],yv)
     result['plain_blend'],wd = blend(result['plain'],result['quad_label'],yv)
-    result.update(feedback_maps(x,y,pred[0],z))
+    alternatives,gaps = feedback_maps(x,y,pred[0],z,len(yv))
+    result.update(alternatives)
     result['menu'],before = validation_pick(result,MENU,yv)
     result['expanded'],after = validation_pick(result,MENU+EXTRAS,yv)
+    result['linear_menu'],lin = validation_pick(result,CONTINUOUS,yv)
+    result['band_menu'],bank = validation_pick(result,FULL,yv)
+    result['checked_menu'],guard = validation_pick(result,FULL,yv,gaps)
     diagnostics = torch.stack([initial_gap,overlap,wa,wb,wc,wd,(pred[0]-pred[1]).square().mean(),
-                               before.float(),after.float()])
+                               before.float(),after.float(),lin.float(),bank.float(),guard.float(),*gaps])
     return result,diagnostics
 
 
@@ -374,7 +432,11 @@ def trial(seed,rule,scale,cfg,device):
     if diag[0]>.001:
         raise ValueError('Initial rotation failed to preserve the network')
     diagnostics = dict(zip(['init_gap','subspace_overlap','hybrid_weight','label_weight',
-                            'agree_weight','plain_weight','warm_disagreement','menu_index','expanded_index'],map(float,diag)))
+                            'agree_weight','plain_weight','warm_disagreement','menu_index','expanded_index',
+                            'linear_index','band_index','checked_index',*['gap_'+str(k) for k in range(2,9)]],
+                           map(float,diag),strict=True))
+    if len(outputs)!=N_ARMS:
+        raise ValueError('Unexpected number of methods')
     return dict(seed=seed,rule=rule,scale=scale,diagnostics=diagnostics,
                 scores={key:dict(zip(metrics,map(float,v))) for key,v in zip(outputs,values)})
 
@@ -463,7 +525,8 @@ def tables(records,stage):
     secondary += [('label','agree'),('agree_blend','hybrid'),('quad_label','quad_agree'),
                   ('label_blend','agree_blend'),('plain_blend','label_blend'),
                   ('ind_pair','weight_mean'),('late','agree'),('back','agree_back'),
-                  ('menu','expanded'),('carrier','flip_label'),('additive','flip_label'),
+                  ('menu','expanded'),('expanded','linear_menu'),('linear_menu','band_menu'),
+                  ('linear_menu','checked_menu'),('band_menu','checked_menu'),('carrier','flip_label'),('additive','flip_label'),
                   ('flip_energy','flip_label'),('flip_label','flip_mixed'),('flip_label','flip_warm')]
     primary,extras = [],[]
     for ref,method in list(TESTS)+secondary:
@@ -505,7 +568,8 @@ def atomic(path,content):
 
 
 def manifest(stage,device):
-    return dict(protocol=2,menu=list(MENU),expanded=list(MENU+EXTRAS),stage=stage,design=asdict(design(stage)),
+    return dict(protocol=3,menu=list(MENU),expanded=list(MENU+EXTRAS),
+                linear_menu=list(CONTINUOUS),band_and_checked=list(FULL),arms=N_ARMS,stage=stage,design=asdict(design(stage)),
                 first_seed=START[stage],panel_count=SIZE[stage],cells=[list(v) for v in cells(stage)],
                 script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 python=platform.python_version(),torch=str(torch.__version__),numpy=np.__version__,
@@ -542,7 +606,7 @@ def file_for(folder,job):
 
 def read_cell(path,job):
     r = json.loads(path.read_text())
-    if (r['seed'],r['rule'],r['scale'])!=job or len(r['scores'])!=37:
+    if (r['seed'],r['rule'],r['scale'])!=job or len(r['scores'])!=N_ARMS:
         raise ValueError('Inconsistent trial in '+str(path))
     if not all(math.isfinite(v) for a in r['scores'].values() for v in a.values()):
         raise ValueError('Invalid scores in '+str(path))

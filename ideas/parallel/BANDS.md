@@ -39,3 +39,22 @@ The extra candidates slightly hurt average prediction with continuous inputs. Ca
 Use 48 fresh seeds, 26101 through 26148, and keep d = 128, the same rotation design and unit nuisance. Within each seed test k = 4 and 5 at 2,048 and 4,096 labelled examples. Compare binary, small deviations from binary (multiply signs by the absolute value of 1 plus 0.1 times a standard Gaussian, normalised to unit second moment), and Gaussian coordinates. Use n/4 noisy validation examples. The same prefixes, suffixes, labels and rotated directions are shared across geometries at a given width and n.
 
 Preselect two paired tests of held-out MSE on binary data, the four-sign case at 2,048 and the harder five-sign case at 4,096. Compare the restricted choice against the three unprojected options. Use the two-sided paired sign-flip test with Holm across both tests. Report paired whole-seed bootstrap intervals. The continuous and jittered cases, the effect of the restriction itself and all remaining comparisons are diagnostic. This check concerns a particular family of gates. It is independent of the neural network experiment.
+
+## Results of the independent check
+
+[Protocol recorded before scoring](https://github.com/jutaipal/self-abstracting-networks/blob/3098a0c422cd88f54d23c19c942d802c975b9913/ideas/parallel/BANDS.md) · [Replication code](replicate.py) · [Scores](replication/scores.tsv) · [Means](replication/means.tsv) · [Contrasts](replication/contrasts.tsv)
+
+| Fixed binary comparison | Test MSE before → checked | Rare MSE before → checked | Normalised change error before → checked | Test MSE wins / ties / losses |
+|---|---:|---:|---:|---:|
+| 4 signs, 2,048 examples | .1218 → .0213 | 1.235 → .113 | .370 → .048 | 44 / 4 / 0 |
+| 5 signs, 4,096 examples | .0668 → .0190 | 1.640 → .466 | .440 → .122 | 36 / 12 / 0 |
+
+The respective mean test MSE reductions were .1005 (95% paired bootstrap interval .0895 to .1102) and .0479 (.0397 to .0557). Both Holm-adjusted Monte Carlo p values were about .00002, the resolution limit here. The test uses 100,000 draws with a plus-one correction and assumes exchangeable signs under the null. Bootstrap intervals use 20,000 whole-seed draws and are unadjusted. These are two tests on fixed simulated designs. The study had 48 independent seeds, with other comparisons using the same seeds as diagnostics.
+
+**The check is conservative.** At 2,048 examples and five signs, the checked method reverted to baseline on every seed. At 4,096 it selected the correct k on 36/48 seeds. The unrestricted choice had lower mean MSE than the checked choice in both planned comparisons (.0139 and .0073). It can work even if the final projection is slightly blurred. With 10% jitter, four signs and 2,048 cases, MSE was .1287 at baseline, .0314 unrestricted and .1088 checked. Across all 192 Gaussian settings the check always returned to the continuous alternatives. That avoids the small average loss from trying extra candidates but leaves a difficult continuous problem unsolved.
+
+![Held-out score distributions at rounds zero through eight for binary and Gaussian switch coordinates](projection.png)
+
+Each column shows 2,048 unseen cases with slight horizontal jitter. Training rounds the projections of training rows only. The plot shows the unrounded test score under the four-sign candidate for the first replication seed, with 2,048 training examples. The red cases are marked using scoring information only. The right panel tracks the same candidate even when the selector rejects it. [Recreate the figure](figure.py).
+
+**Limits.** In these matched settings the unobserved gate reverses a common sign. The estimator is given the product form as a hypothesis and can propose evenly spaced discrete levels. These priors explain why the shortcut is possible. A dense orthogonal rotation hides the axes but preserves the linear geometry. There is no guarantee for arbitrary nonlinear encodings or other meanings of abstraction. The aggregate MSE for the rare switch is only one kind of generalisation. Even the correct number of levels can describe multiple distinct rules.

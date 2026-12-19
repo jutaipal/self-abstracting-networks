@@ -118,6 +118,30 @@ class MatrixTest(unittest.TestCase):
         for name in p:
             np.testing.assert_allclose(p[name][:-len(b)],q[name][:-len(b)])
 
+    def test_projection_implementations(self):
+        # Two implementations, same full-size problem, same switch, same predictions.
+        for shape in ('binary','jitter','continuous'):
+            (x,y,v,yv),(t,yt,r,a,b,dy) = bands.sample(343,4,shape,2048)
+            diag = {}
+            o,choices = bands.predict(x,y,v,yv,(t,a,b),diag)
+            z = np.concatenate((v,t,a,b))
+            h = x-x.mean(0)
+            q = z-x.mean(0)
+            g = product.base(h,y,np.concatenate((h,q)))
+            got,gaps = m.alternating(torch.tensor(h),torch.tensor(g[:len(h)]*y),torch.tensor(q),len(v))
+            for j,name in enumerate(bands.BASIC[1:]+bands.BANK):
+                np.testing.assert_allclose(got[:,j].numpy()*g[len(h):],o[name],atol=1.e-8)
+            np.testing.assert_allclose(gaps.numpy(),list(diag.values()),atol=1.e-8)
+            if choices['checked'] in bands.BANK:
+                self.assertLess(diag['gap_'+choices['checked'].split('_')[1]],.10)
+        diag = {}
+        fit,score = bands.sample(555,5,'binary',4096)
+        self.assertEqual(score[2].sum(),128)
+        self.assertEqual(len(fit[3]),1024)
+        t,_,_,a,b,_ = score
+        out,chosen = bands.predict(*fit,(t,a,b),diag)
+        self.assertTrue(all(np.isfinite(p).all() for p in out.values()))
+
     def test_stats(self):
         self.assertAlmostEqual(m.paired_p(np.ones(6)),2/64)
         self.assertEqual(m.paired_p(np.zeros(8)),1.)
@@ -139,7 +163,7 @@ class MatrixTest(unittest.TestCase):
             file=m.file_for(root/'smoke',job)
             m.atomic(file,json.dumps(record).encode())
             self.assertEqual(record,m.read_cell(file,job))
-            self.assertEqual(len(record['scores']),37)
+            self.assertEqual(len(record['scores']),49)
             m.package(root,{'smoke':(meta,[record]),'confirm':(meta,[])})
             with zipfile.ZipFile(root/'matrix_results.zip') as z:
                 self.assertIsNone(z.testzip())

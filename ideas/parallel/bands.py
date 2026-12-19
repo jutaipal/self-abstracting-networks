@@ -9,23 +9,27 @@ BASIC = ('product','mean','least_squares')
 BANK = tuple('bands_'+str(k) for k in SIZES)
 
 
-def sample(seed,k,continuous):
-    n,d = 2048,128
+def sample(seed,k,continuous,n=2048):
+    d = 128
     states,pool = m.latent(seed,n)
     rng = m.rng(seed,310)
     q = np.linalg.qr(rng.normal(size=(d,d)))[0]
     idx = slice(2,2+k)
     def encode(s,mag,nuisance):
         h = s.astype(float)
-        if continuous:
-            h[:,idx] *= mag
+        if continuous=='jitter':
+            h[:,idx] *= np.abs(1+.1*mag)/np.sqrt(1.01)
+        elif continuous in (True,'continuous'):
+            h[:,idx] *= np.abs(mag)
+        elif continuous not in (False,'binary'):
+            raise ValueError(continuous)
         return np.column_stack((h,nuisance))@q
     def output(s):
         rare = (s[:,idx]>0).all(1)
         return s[:,0]*s[:,1]*(1.-2.*rare),rare
     data = []
     for j,s in enumerate(states):
-        h = encode(s,abs(rng.normal(size=(len(s),k))),rng.normal(size=(len(s),d-16)))
+        h = encode(s,rng.normal(size=(len(s),k)),rng.normal(size=(len(s),d-16)))
         y,r = output(s)
         if j<2:
             y += rng.normal(scale=.35,size=len(s))
@@ -42,7 +46,7 @@ def sample(seed,k,continuous):
         off.extend(i-bit+256*ix)
         on.extend(i+256*ix)
     a,b = m.bits(np.array(off),16),m.bits(np.array(on),16)
-    mag = abs(rng.normal(size=(len(a),k)))
+    mag = rng.normal(size=(len(a),k))
     noise = rng.normal(size=(len(a),d-16))
     (x,y,_),(v,yv,_),(t,yt,r) = data
     return (x,y,v,yv),(t,yt,r,encode(a,mag,noise),encode(b,mag,noise),output(b)[0]-output(a)[0])
@@ -67,7 +71,7 @@ def splits(h,t,response):
     return np.where(np.isfinite(objective[pos,col]),ans,response.mean())
 
 
-def predict(x,y,v,yv,queries):
+def predict(x,y,v,yv,queries,diagnostics=None):
     mu = x.mean(0)
     x = x-mu
     z = np.concatenate((v,*queries))-mu
@@ -94,6 +98,17 @@ def predict(x,y,v,yv,queries):
     scores = {key:np.mean((p[:len(v)]-yv)**2) for key,p in out.items()}
     chosen = {name:min(keys,key=scores.get) for name,keys in
               [('baseline',BASIC),('expanded',BASIC+BANK)]}
+    if diagnostics is not None:
+        # The check sees validation features only. The final choice uses noisy labels.
+        rms2 = np.mean((x@w)**2,axis=0)
+        held = (z[:len(v)]@w)*np.sqrt(SIZES/np.maximum(1.e-12,rms2))
+        counts = (held+SIZES)*.5
+        nearest = np.clip(np.rint(counts),0,SIZES)
+        gap = np.sqrt(np.mean((counts-nearest)**2,axis=0))
+        gap[rms2<1.e-12] = 1.0
+        diagnostics.update(dict(zip(('gap_'+str(k) for k in SIZES),gap)))
+        allowed = tuple(name for name,error in zip(BANK,gap) if error<.10)
+        chosen['checked'] = min(BASIC+allowed,key=scores.get)
     for name,key in chosen.items():
         out[name] = out[key]
     return out,chosen
