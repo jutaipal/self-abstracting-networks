@@ -1,6 +1,6 @@
 # Where would a coordinated jump help?
 
-[Larger paired experiment and GPU runner](OVERNIGHT.md) · [Standalone script](wormhole.py)
+[Do circular paths suffice?](CIRCULAR.md) · [Larger paired experiment and GPU runner](OVERNIGHT.md) · [Standalone script](wormhole.py)
 
 **Look for a lost distinction inside a shared response.** A group of neurons can fire together across many layers while the small difference between their firing strengths carries the exception. Check whether an earlier layer predicts a repeatable residual that the later layers have discarded. Then ask whether every available local update is insensitive to that residual.
 
