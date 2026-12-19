@@ -19,3 +19,7 @@ Continuation of 2026-12-16-research-direction-review after record 14. Archive da
 8. great, go on in this direction
 
 9. did you stop?
+
+10. OK, can we try to improve the leash approach to PWMs? more general feature polishing or buffing? comment with 2 to 3 sentences
+
+11. OK, try that and see if it improves over leash. try if static friction combined with spring would help also, if that is easy to implement
