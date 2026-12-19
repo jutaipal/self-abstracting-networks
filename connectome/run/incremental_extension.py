@@ -23,14 +23,13 @@ def test(a,emb,rng,draws,steps):
  if not keys:return None
  H=np.array([[c.get(s,0) for s in keys] for c in cs],dtype=float)
  mu=(H.sum(0)-H)/draws
- sd=np.sqrt(np.maximum(((H*H).sum(0)-H*H)/draws-mu*mu,0))
- Z=(H-mu)/np.maximum(sd,1)
+ Z=H-mu  # Absolute background-subtracted excess; no fold change or variance division.
  # Symmetric eligibility; no observed-only screening.
  Z[:,H.max(0)<2]=-np.inf
  maxima=Z.max(1)
  if not np.isfinite(maxima[0]):return None
  j=int(np.argmax(Z[0]))
- return dict(signature=keys[j],observed=int(H[0,j]),expected=float(mu[0,j]),score=float(Z[0,j]),p=float(np.mean(maxima>=maxima[0])),frozen=int(mask.sum()),hub_accepted=ha,accepted=accepted,tests=len(keys))
+ return dict(signature=keys[j],observed=int(H[0,j]),expected=float(mu[0,j]),excess=float(Z[0,j]),p=float(np.mean(maxima>=maxima[0])),frozen=int(mask.sum()),hub_accepted=ha,accepted=accepted,tests=len(keys))
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--draws',type=int,default=199);p.add_argument('--depth',type=int,default=20);p.add_argument('--seed',type=int,default=730);p.add_argument('--alpha',type=float,default=.05);p.add_argument('--swaps',type=int,default=30);args=p.parse_args()
@@ -44,7 +43,7 @@ def main():
   if r is None:print('stop: no eligible extension');break
   # Bonferroni over predeclared maximum number of stages.
   r.update(k=k,threshold=args.alpha/(args.depth-4))
-  r['pass']=r['p']<=r['threshold']
+  r['pass']=r['excess']>0 and r['p']<=r['threshold']
   print(r,flush=True);rows.append(r)
   Path('incremental_results.json').write_text(json.dumps(dict(parameters=vars(args),rows=rows),indent=2))
   if not r['pass']:print('stop: no supported incremental extension');break
