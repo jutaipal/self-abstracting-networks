@@ -36,3 +36,21 @@ For one hinge per direction, the ratio is the threshold in the chosen orientatio
 Differentiating the Gaussian density instead gives $M=\mathbb E[(ZZ^\top-I) f(Z)]$. An affine function contributes zero. This motivates a strong control that replaces $f(Z)$ with the observed labels after fitting out affine effects, then uses the same axis search and refit. The empirical residuals are sample dependent. Training first may denoise that moment, but may also bias it or cost more. It cannot create additional observations.
 
 This uses established ideas from [Li's principal Hessian directions](https://doi.org/10.1080/01621459.1992.10476258) and [shallow network identification via derivatives](https://arxiv.org/abs/1804.01592). The experiment asks when the trained layer provides a useful starting point for revising itself. It makes no priority claim about Hessian methods.
+
+## Why removing a strong rule can reveal a weak one
+
+Here is a statistical reason for the [recursive experiment](README.md#adding-one-direction-at-a-time). It concerns estimation of the matrix before selecting an eigenvector.
+
+Suppose $Z\sim N(0,I_p)$ is the as-yet-unexplained input subspace and $Y=R(Z)+C+\eta$, where the centred common contribution $C$ is independent of $(Z,\eta)$. For a clean comparison the means have already been removed. Put $Q=ZZ^\top-I_p$. Consider the average of $YQ$ over $n$ independent samples. Removing $C$ does not change its expectation because $\mathbb E[CQ]=0$.
+
+**Exact variance reduction.** The difference in expected squared Frobenius estimation error between keeping $C$ and subtracting it is
+
+$$
+\frac{p(p+1)}{n}\operatorname{Var}(C).
+$$
+
+Indeed the extra error is the average of $CQ$. Its cross term with the remaining error vanishes by independence and centring. Its expected squared norm is $\operatorname{Var}(C)\mathbb E\|Q\|_F^2/n$. The $p$ diagonal entries of $Q$ each have second moment two, and the $p(p-1)$ ordered off-diagonal entries each have second moment one. For a fixed unit direction the same argument gives $2\operatorname{Var}(C)/n$. If a separately learned and centred approximation uses only common coordinates, replace $\operatorname{Var}(C)$ in the numerator by $\operatorname{Var}(C)-\operatorname{Var}(C-\widehat C)$ conditional on that fit, assuming both common terms are independent of the remaining signal and noise. A poor approximation can make the estimate worse.
+
+For the four common orthogonal hinges here, after exact population affine regression, $\operatorname{Var}(C)=1.32654$. To reproduce this number set $q=\Phi(-t)$ for each hinge. Its mean before scaling is $m=\phi(t)-tq$, its second moment is $(1+t^2)q-t\phi(t)$ and its linear coefficient is $q$. Sum $a^2[(1+t^2)q-t\phi(t)-m^2-q^2]$ over the first four terms. For $p=16$ and $n=768$ perfect subtraction removes 0.470 of expected squared matrix error.
+
+This is an oracle calculation. Reusing data to estimate directions and remove contributions, using sample means or sharing input coordinates can invalidate the independence step. The synthetic tests score prediction and interventions independently. This identity alone gives no guarantee on the success of adaptive eigenvector selection.

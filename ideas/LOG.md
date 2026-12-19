@@ -23,3 +23,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · From a linear table to a trained ReLU layer
 
 [Signed curvature](nonlinear/ALGEBRA.md) isolates nonlinear changes in slope. The initial test across 12 seeds recovered 23/24 rare bends on orthogonal directions after a compact refit, versus 0/24 before and 22/24 from a direct data moment with the same refit. With 768 examples the edit recovered 6/24. Separate the effect of the matrix from subsequent optimisation. The direct estimator is a serious alternative if starting from scratch.
+
+## 19 December 2026 · Testing the limits
+
+[Handwritten digit parity and residual growth](nonlinear/README.md). On scaled digits the edit used 8.42 units instead of 96 and lost 0.22 percentage points of accuracy. Its MSE rose from .1077 to .1218. In a fresh 20-seed synthetic comparison at 1,536 training examples the hybrid recovered 35/40 rare effects, versus 34/40 when growing from an affine model. Its extra benefit over direct growth was small and uncertain. With 768 training examples both missed most rare effects. The [variance identity](nonlinear/ALGEBRA.md) gives a conditional explanation for how residuals can help.

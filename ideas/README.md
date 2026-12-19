@@ -4,7 +4,9 @@
 
 Start with a trained layer. Can it discover which of its own connections implement the same rule, replace them with a smaller computation, and keep genuine exceptions? A compact developmental program motivates looking for a repeated local operation. Universal approximation concerns expressivity. Evolution and genome size give no bound on how short a successful learning rule must be.
 
-**Main finding.** Compare the signed effects of inputs, pool those that agree, then let each input combine the resulting profiles. Keep a private correction where the shared model misses a supported effect. On a synthetic layer with overlapping outputs, pooling before spectral projection reduced error by **29.5%** versus a tuned spectral control and raised rare-effect recovery from **67.4% to 83.8%**. With multiple rules per input, most of the improvement came from projection itself. [Results and controls](COMPOSE.md)
+**New nonlinear result.** [Can a trained ReLU network expose the rules it missed?](nonlinear/README.md) A signed matrix of the trained layer revealed useful directions, but their activation thresholds needed revision. On a rotated synthetic problem the original network recovered 0/24 rare changes in slope, the compact refit recovered 23/24 and a direct data estimate with the same refit recovered 22/24. On handwritten digits the edit compressed the network but gave no consistent predictive gain.
+
+**Earlier linear finding.** Compare the signed effects of inputs, pool those that agree, then let each input combine the resulting profiles. Keep a private correction where the shared model misses a supported effect. On a synthetic layer with overlapping outputs, pooling before spectral projection reduced error by **29.5%** versus a tuned spectral control and raised rare-effect recovery from **67.4% to 83.8%**. With multiple rules per input, most of the improvement came from projection itself. [Results and controls](COMPOSE.md)
 
 ## Four directions
 
@@ -33,7 +35,8 @@ Related work includes [bipartite spectral co-clustering](https://www.cse.iitb.ac
 3. [First test](LAYER.md) · A raw cubic pass fails on overlapping outputs.
 4. [Signed pooling](POOL.md) · Thresholding the agreement matrix gives a compact executable layer, but one template per input is too restrictive.
 5. [Combining templates](COMPOSE.md) · With several rules per input, let the input use their span. On scrambled controls validation rejects projection.
+6. [Nonlinear layer and recursive growth](nonlinear/README.md) · Extract directions from a network's weights or add them one at a time from its unexplained errors. [Derivation and limits](nonlinear/ALGEBRA.md).
 
-All learned-layer tests here use synthetic input identities, known noise scales and repeated measurements. The connectome comparison motivates a hypothesis about structure. It does not establish that an animal implements the operation. The decisive next test is to learn reusable profiles inside a nonlinear model without supplying input groups.
+The first linear tests use synthetic input identities and known noise scales. The nonlinear tests learn directions from continuous inputs. The connectome comparison motivates a hypothesis about structure. It does not establish that an animal implements the operation.
 
 For replication use Python 3.12 and NumPy 2.3.5. The graph test also uses SciPy 1.17.0 and scikit-learn 1.8.0. Each linked note includes its command. Run `OPENBLAS_NUM_THREADS=1 python -m unittest -v test_ideas` from this directory to check the algebra, executable rewrite, graph constraints and result counts.
