@@ -2,7 +2,7 @@
 
 This branch preserves research instructions for the self-abstracting-networks project, separately from the scientific branches. Archive extended on 2026-12-19. It includes the pre-existing mechanism-resolved recursive-accessibility archive without modification.
 
-**Coverage: 9 archived conversation groups, 122 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
+**Coverage: 9 archived conversation groups, 124 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
 
 | Conversation / local archive | Prompt records | Recorded timestamps | Marked fragments | Files |
 |---|---:|---:|---:|---|
@@ -14,7 +14,7 @@ This branch preserves research instructions for the self-abstracting-networks pr
 | Mechanism-resolved benchmarks and recursive statistical accessibility | 13 | 13 | 1 | [Readable](2026-12-17-mechanism-resolved-recursive-accessibility/README.md) · [JSON](2026-12-17-mechanism-resolved-recursive-accessibility/prompts.json) |
 | Reachability, transfer, nonlinear composition, mechanism benchmarks and homology leakage | 20 | 2 | 0 | [Readable](2026-12-17-reachability-transfer-homology/README.md) · [JSON](2026-12-17-reachability-transfer-homology/prompts.json) |
 | CNN scaling controls, the staircase trap, homology leakage, opening-paragraph wording and the PFM-initialised CNN | 43 | 37 | 0 | [Readable](2026-12-17-cnn-scaling-trap-leakage/README.md) · [JSON](2026-12-17-cnn-scaling-trap-leakage/prompts.json) |
-| Overnight task sharing on Mac | 2 | 0 | 0 | [Readable](2026-12-19-overnight-task-sharing/README.md) · [JSON](2026-12-19-overnight-task-sharing/prompts.json) |
+| Overnight task sharing on Mac | 4 | 0 | 0 | [Readable](2026-12-19-overnight-task-sharing/README.md) · [JSON](2026-12-19-overnight-task-sharing/prompts.json) |
 
 ## Provenance and model settings
 
