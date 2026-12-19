@@ -1,6 +1,6 @@
 # Research continuation on the ideas branch
 
-These eleven research messages follow entry 13 in [the original archive](README.md). The final four requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
+These twelve research messages follow entry 13 in [the original archive](README.md). The final five requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
 
 ## 14
 
@@ -70,4 +70,10 @@ OK, can you redo the test, think also if the circular paths is what is all that 
 
 ```text
 there must be some kind of limit on the level of the feedback to force it to dampen. otherwise the network becomes unstable. this could be released upon sleep I think
+```
+
+## 25
+
+```text
+OK, continue along. but first look at the hasse studies and comment briefly. can we spot general vs particular patterns on the neuronal circuits from correlation, or some matrix feature or hypergraph. could we cut sleep with hypergraph or something. sleep may be something that biology needs but matrix multiplier or matrix algebra can do with few recursive rounds or some kind of transformation. Comment first, briefly. then lets work on it
 ```
