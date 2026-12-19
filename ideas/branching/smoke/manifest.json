@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "stage": "smoke",
+  "seed_start": 31001,
+  "panels": 1,
+  "methods": [
+    "constant",
+    "one",
+    "parallel",
+    "recursive",
+    "branching",
+    "reversible"
+  ],
+  "tests": [
+    [
+      "parallel",
+      "branching"
+    ],
+    [
+      "recursive",
+      "branching"
+    ],
+    [
+      "branching",
+      "reversible"
+    ],
+    [
+      "parallel",
+      "recursive"
+    ]
+  ],
+  "proposals": 84,
+  "rounds": 3,
+  "cells": [
+    [
+      "independent",
+      0.45,
+      128
+    ],
+    [
+      "independent",
+      1.0,
+      128
+    ],
+    [
+      "nested",
+      0.45,
+      128
+    ],
+    [
+      "nested",
+      1.0,
+      128
+    ],
+    [
+      "switch",
+      0.45,
+      128
+    ],
+    [
+      "switch",
+      1.0,
+      128
+    ],
+    [
+      "overlap",
+      0.45,
+      128
+    ],
+    [
+      "overlap",
+      1.0,
+      128
+    ],
+    [
+      "gaussian",
+      0.45,
+      128
+    ],
+    [
+      "gaussian",
+      1.0,
+      128
+    ],
+    [
+      "smooth",
+      0.45,
+      128
+    ],
+    [
+      "smooth",
+      1.0,
+      128
+    ],
+    [
+      "shuffle",
+      0.45,
+      128
+    ],
+    [
+      "shuffle",
+      1.0,
+      128
+    ],
+    [
+      "pure_noise",
+      0.45,
+      128
+    ],
+    [
+      "pure_noise",
+      1.0,
+      128
+    ],
+    [
+      "independent",
+      1.0,
+      256
+    ],
+    [
+      "nested",
+      1.0,
+      256
+    ]
+  ],
+  "widths": [
+    128,
+    256
+  ],
+  "n_train": 2048,
+  "n_validation": 512,
+  "n_test": 2048,
+  "pairs": 512,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "torch": "2.6.0+cpu",
+  "device": "cpu",
+  "model": "x86_64",
+  "cuda": null,
+  "sha256": "76fcea2e351336bc07a4f152cae7b064895831535a655d19301c3e81f89fcd5c"
+}
