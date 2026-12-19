@@ -67,3 +67,9 @@ Reversible abstraction: test compact learned bank + dormant residual directions 
 ## R014 — soft spacing discovery, 19 December 2026
 
 [Protocol](experiments/sahu_sequence_map/SOFT_PROTOCOL.md) e164bba. Of 1,056 contrasts, 1,014 have at least 50 effective discovery pairs. Median support 347.3. Top 12 overall, exact and broad [frozen](experiments/sahu_sequence_map/sahu_r014/locked.json) on 15,000 prior discovery pairs. Two strongest features are self pairs with 10 bp between starts. Discovery rankings are selected and cannot establish enrichment. New confirmation n=11,000, evaluation n=11,455, excluding the old first 25,000 pairs and overlap with the 6,085-pair pilot.
+
+### R014 confirmation
+
+5/12 pass directional Holm .05 on 11,000 pairs. Four also pass the shared-sign maximum diagnostic (95th quantile 2.61124). GGGCATGT and GACATGT self and mixed features form a correlated family. The weaker TACGTCAT self feature is borderline (Holm .04572, maxT .06019). All 12 effective supports exceed 50. [All outcomes](experiments/sahu_sequence_map/sahu_r014/confirmation.tsv). Three unit checks pass. Locked evaluation unchanged.
+
+Exploratory R015 follow-up, specified after confirmation and before evaluating: on exactly the same splits and with identical unspaced nuisance model compare the five confirmed soft windows to their binary R012 versions, nearby displaced soft windows (+1 and −1 bp separately), and two family features obtained by averaging discovery-RMS-scaled columns {610,899,658} and {341,389}. Also drop each family in turn. Use the same ridge and paired loss CIs, rescale family means to unit discovery RMS. These contrasts are descriptive and the shortlist favours soft features. Evaluate whether five detections can be represented with two coordinates and whether precise offsets matter.
