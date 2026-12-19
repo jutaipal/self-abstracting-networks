@@ -2,8 +2,8 @@
 import csv
 from pathlib import Path
 import numpy as np
-from signals import generate,extract
 from fit import design
+from signals import generate,extract
 from evaluate import private_indices,score,compare
 
 def write(path,rows):
