@@ -1,0 +1,544 @@
+{
+  "seed": 732,
+  "parent": [
+    3,
+    7
+  ],
+  "support_67": {
+    "new_vertex": {
+      "169": 379,
+      "230": 407
+    },
+    "seed_sets": {
+      "(47, 55, 118, 260)": 317,
+      "(47, 55, 118, 261)": 274,
+      "(47, 55, 261, 267)": 195
+    }
+  },
+  "parameters": {
+    "depth": 7,
+    "draws": 199,
+    "swaps": 30,
+    "engine": "c",
+    "workers": 3,
+    "stratified": true
+  },
+  "rows": [
+    {
+      "path": [
+        448
+      ],
+      "observed": 2387,
+      "expected": 552.4522613065327,
+      "excess": 1834.5477386934674,
+      "p": 0.925,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        67
+      ],
+      "observed": 786,
+      "expected": 51.12562814070352,
+      "excess": 734.8743718592965,
+      "p": 0.025,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        328
+      ],
+      "observed": 365,
+      "expected": 96.93969849246231,
+      "excess": 268.0603015075377,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        513
+      ],
+      "observed": 349,
+      "expected": 107.26633165829146,
+      "excess": 241.73366834170855,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        259
+      ],
+      "observed": 251,
+      "expected": 17.2964824120603,
+      "excess": 233.7035175879397,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        15
+      ],
+      "observed": 564,
+      "expected": 335.9899497487437,
+      "excess": 228.01005025125627,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        205
+      ],
+      "observed": 191,
+      "expected": 1.6180904522613064,
+      "excess": 189.3819095477387,
+      "p": 0.05,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2241
+      ],
+      "observed": 151,
+      "expected": 16.21105527638191,
+      "excess": 134.7889447236181,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        16
+      ],
+      "observed": 550,
+      "expected": 429.4824120603015,
+      "excess": 120.51758793969849,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3017
+      ],
+      "observed": 94,
+      "expected": 0.271356783919598,
+      "excess": 93.7286432160804,
+      "p": 0.1,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        32
+      ],
+      "observed": 584,
+      "expected": 498.05527638190955,
+      "excess": 85.94472361809045,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        971
+      ],
+      "observed": 89,
+      "expected": 30.467336683417084,
+      "excess": 58.53266331658291,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2055
+      ],
+      "observed": 62,
+      "expected": 12.50251256281407,
+      "excess": 49.49748743718593,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        39
+      ],
+      "observed": 62,
+      "expected": 12.698492462311558,
+      "excess": 49.301507537688444,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2060
+      ],
+      "observed": 55,
+      "expected": 6.78391959798995,
+      "excess": 48.21608040201005,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        19
+      ],
+      "observed": 48,
+      "expected": 11.467336683417086,
+      "excess": 36.53266331658291,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        1027
+      ],
+      "observed": 48,
+      "expected": 11.743718592964823,
+      "excess": 36.256281407035175,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        1345
+      ],
+      "observed": 42,
+      "expected": 7.884422110552764,
+      "excess": 34.11557788944724,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        44
+      ],
+      "observed": 36,
+      "expected": 6.778894472361809,
+      "excess": 29.22110552763819,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2057
+      ],
+      "observed": 34,
+      "expected": 4.969849246231155,
+      "excess": 29.030150753768844,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        516
+      ],
+      "observed": 105,
+      "expected": 76.06532663316582,
+      "excess": 28.934673366834172,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        41
+      ],
+      "observed": 32,
+      "expected": 4.28643216080402,
+      "excess": 27.71356783919598,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3015
+      ],
+      "observed": 20,
+      "expected": 0.6934673366834171,
+      "excess": 19.306532663316585,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        29
+      ],
+      "observed": 20,
+      "expected": 2.3969849246231156,
+      "excess": 17.603015075376884,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        1037
+      ],
+      "observed": 19,
+      "expected": 2.492462311557789,
+      "excess": 16.507537688442213,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2308
+      ],
+      "observed": 22,
+      "expected": 5.793969849246231,
+      "excess": 16.20603015075377,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        775
+      ],
+      "observed": 15,
+      "expected": 0.135678391959799,
+      "excess": 14.864321608040202,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3535
+      ],
+      "observed": 20,
+      "expected": 6.5125628140703515,
+      "excess": 13.487437185929648,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        1743
+      ],
+      "observed": 19,
+      "expected": 6.015075376884422,
+      "excess": 12.984924623115578,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3072
+      ],
+      "observed": 20,
+      "expected": 11.160804020100503,
+      "excess": 8.839195979899497,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        779
+      ],
+      "observed": 8,
+      "expected": 0.020100502512562814,
+      "excess": 7.9798994974874375,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        331
+      ],
+      "observed": 8,
+      "expected": 0.45226130653266333,
+      "excess": 7.547738693467337,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        593
+      ],
+      "observed": 8,
+      "expected": 2.1055276381909547,
+      "excess": 5.894472361809045,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2380
+      ],
+      "observed": 6,
+      "expected": 0.3065326633165829,
+      "excess": 5.693467336683417,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3653
+      ],
+      "observed": 4,
+      "expected": 0.0,
+      "excess": 4.0,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        3153
+      ],
+      "observed": 2,
+      "expected": 0.23115577889447236,
+      "excess": 1.7688442211055277,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2636
+      ],
+      "observed": 2,
+      "expected": 0.2814070351758794,
+      "excess": 1.7185929648241205,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        594
+      ],
+      "observed": 2,
+      "expected": 0.7939698492462312,
+      "excess": 1.2060301507537687,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2627
+      ],
+      "observed": 1,
+      "expected": 0.05025125628140704,
+      "excess": 0.949748743718593,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        2634
+      ],
+      "observed": 1,
+      "expected": 0.07537688442211055,
+      "excess": 0.9246231155778895,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        537
+      ],
+      "observed": 1,
+      "expected": 0.2663316582914573,
+      "excess": 0.7336683417085427,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        1312
+      ],
+      "observed": 1,
+      "expected": 0.9396984924623115,
+      "excess": 0.06030150753768844,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    },
+    {
+      "path": [
+        780
+      ],
+      "observed": 8,
+      "expected": 7.984924623115578,
+      "excess": 0.01507537688442211,
+      "p": 1.0,
+      "hub_accepted": 29222,
+      "tests": 1166,
+      "strata": 5
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "parameters": {
+    "draws": 199,
+    "depth": 5,
+    "seed": 731,
+    "alpha": 0.05,
+    "swaps": 30,
+    "max_tests": 2,
+    "engine": "c",
+    "workers": 4,
+    "motif": 602,
+    "animal": "worm",
+    "stage": "early",
+    "stratified": true,
+    "output": "shared_early5.json"
+  },
+  "rows": [
+    {
+      "path": [
+        24
+      ],
+      "observed": 3,
+      "expected": 0.3768844221105528,
+      "excess": 2.6231155778894473,
+      "p": 0.52,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        144
+      ],
+      "observed": 3,
+      "expected": 0.3768844221105528,
+      "excess": 2.6231155778894473,
+      "p": 0.52,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        76
+      ],
+      "observed": 2,
+      "expected": 0.06030150753768844,
+      "excess": 1.9396984924623115,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        200
+      ],
+      "observed": 2,
+      "expected": 0.08040201005025126,
+      "excess": 1.9195979899497488,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        100
+      ],
+      "observed": 2,
+      "expected": 0.32663316582914576,
+      "excess": 1.6733668341708543,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        9
+      ],
+      "observed": 2,
+      "expected": 0.49246231155778897,
+      "excess": 1.5075376884422111,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        10
+      ],
+      "observed": 2,
+      "expected": 0.5326633165829145,
+      "excess": 1.4673366834170853,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        34
+      ],
+      "observed": 15,
+      "expected": 13.78894472361809,
+      "excess": 1.2110552763819096,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 2
+    },
+    {
+      "path": [
+        5
+      ],
+      "observed": 1,
+      "expected": 0.1306532663316583,
+      "excess": 0.8693467336683417,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    },
+    {
+      "path": [
+        49
+      ],
+      "observed": 1,
+      "expected": 0.271356783919598,
+      "excess": 0.7286432160804021,
+      "p": 1.0,
+      "hub_accepted": 1250,
+      "tests": 49,
+      "strata": 4,
+      "parent": [],
+      "k": 5,
+      "threshold": 0.025,
+      "pass": false,
+      "mni": 1
+    }
+  ],
+  "tested": 1,
+  "pending": 0
+}
