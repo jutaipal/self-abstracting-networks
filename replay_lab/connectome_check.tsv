@@ -1,0 +1,71 @@
+animal	level	threshold	control	motif	observed	expected	fold	trained_fold	trained_n
+fly	early	1	both	mutual	125	58.9798	2.11937		
+fly	early	1	both	bifan	41004	22014.89	1.862558		
+fly	early	1	both	share2	3664	3410.333	1.074382		
+fly	early	1	both	shortcut	4658	2905.04	1.60342		
+fly	early	1	both	cycle	308	487.7778	0.6314351		
+fly	early	1	degree	mutual	125	26.1206	4.785494	0.9962376	6
+fly	early	1	degree	bifan	41004	8702.925	4.71152	0.9702663	6
+fly	early	1	degree	share2	3664	3006.06	1.218871	0.9753409	6
+fly	early	1	degree	shortcut	4658	1373.196	3.392087	1.008278	6
+fly	early	1	degree	cycle	308	122.2312	2.519816	1.036317	6
+fly	early	1	recip	mutual	125	125	1	1	6
+fly	early	1	recip	bifan	41004	8734.121	4.694691	0.9685307	6
+fly	early	1	recip	share2	3664	3007.697	1.218208	0.9752272	6
+fly	early	1	recip	shortcut	4658	1357.98	3.430095	1.005164	6
+fly	early	1	recip	cycle	308	130.7172	2.356232	1.018218	6
+fly	early	3	degree	mutual	35	5.387755	6.496212	1.12	6
+fly	early	3	degree	bifan	5004	650.8571	7.688323	0.9678752	6
+fly	early	3	degree	share2	639	348.1633	1.835346	0.9804742	6
+fly	early	3	degree	shortcut	612	173.8776	3.519718	1.099281	6
+fly	early	3	degree	cycle	20	11.20408	1.785064	0.9287991	6
+fly	higher	1	both	mutual	129	127.6869	1.010284		
+fly	higher	1	both	bifan	910354	825070.5	1.103365		
+fly	higher	1	both	share2	29517	31940.1	0.9241361		
+fly	higher	1	both	shortcut	17239	15858.97	1.087019		
+fly	higher	1	both	cycle	1152	1210.131	0.9519628		
+fly	higher	1	degree	mutual	129	158.7688	0.812502	1.028639	6
+fly	higher	1	degree	bifan	910354	292509.2	3.112224	0.9945395	6
+fly	higher	1	degree	share2	29517	46486.08	0.6349643	0.99882	6
+fly	higher	1	degree	shortcut	17239	19259.48	0.8950916	1.006313	6
+fly	higher	1	degree	cycle	1152	1831.04	0.6291506	0.9883518	6
+fly	higher	1	recip	mutual	129	129	1	1	6
+fly	higher	1	recip	bifan	910354	292518.5	3.112124	0.9953473	6
+fly	higher	1	recip	share2	29517	46470.72	0.6351742	0.9995025	6
+fly	higher	1	recip	shortcut	17239	18677.4	0.9229869	1.005015	6
+fly	higher	1	recip	cycle	1152	1665.444	0.6917073	0.9901635	6
+fly	higher	3	degree	mutual	16	41.42857	0.3862069	1.079705	6
+fly	higher	3	degree	bifan	223286	45438.92	4.913981	1.000541	6
+fly	higher	3	degree	share2	11223	15957.29	0.7033151	0.9951647	6
+fly	higher	3	degree	shortcut	2188	3931.694	0.5565031	0.9965991	6
+fly	higher	3	degree	cycle	100	244.7959	0.4085035	1.040674	6
+worm	early	1	degree	mutual	27	2.708543	9.96846	0.7722772	6
+worm	early	1	degree	bifan	28	8.070352	3.469489	1.293264	6
+worm	early	1	degree	share2	24	7.708543	3.113429	1.260776	6
+worm	early	1	degree	shortcut	76	13.47236	5.641179	1.145254	6
+worm	early	1	degree	cycle	12	4.100503	2.926471	0.9151625	6
+worm	early	1	recip	mutual	27	27	1	1	6
+worm	early	1	recip	bifan	28	8.676768	3.227008	1.293264	6
+worm	early	1	recip	share2	24	8.090909	2.966292	1.273123	6
+worm	early	1	recip	shortcut	76	12.27273	6.192593	1.128682	6
+worm	early	1	recip	cycle	12	2.868687	4.183099	0.9787645	6
+worm	early	3	degree	mutual	3	0.1020408	29.4	2.375	6
+worm	early	3	degree	bifan	1	0.04081633	24.5	0	6
+worm	early	3	degree	share2	1	0.04081633	24.5	0	6
+worm	early	3	degree	shortcut	4	0.3469388	11.52941	0.9047619	6
+worm	early	3	degree	cycle	0	0.08163265	0	0	6
+worm	higher	1	degree	mutual	61	29.53266	2.06551	0.9761963	6
+worm	higher	1	degree	bifan	2914	1910.307	1.52541	0.9987699	6
+worm	higher	1	degree	share2	723	768.7136	0.9405324	0.9806045	6
+worm	higher	1	degree	shortcut	1113	685.2915	1.624126	0.9869334	6
+worm	higher	1	degree	cycle	159	141.5226	1.123495	1.041587	6
+worm	higher	1	recip	mutual	61	61	1	1	6
+worm	higher	1	recip	bifan	2914	1941.343	1.501022	0.9876022	6
+worm	higher	1	recip	share2	723	765.5657	0.9443997	0.9739586	6
+worm	higher	1	recip	shortcut	1113	670.6667	1.659543	0.9703233	6
+worm	higher	1	recip	cycle	159	142.8788	1.112831	1.043379	6
+worm	higher	3	degree	mutual	5	4	1.25	1.059761	6
+worm	higher	3	degree	bifan	164	78.83673	2.080249	1.085714	6
+worm	higher	3	degree	share2	130	66.65306	1.950398	1.108753	6
+worm	higher	3	degree	shortcut	78	50.87755	1.533093	1.041935	6
+worm	higher	3	degree	cycle	17	6.163265	2.758278	1.235294	6

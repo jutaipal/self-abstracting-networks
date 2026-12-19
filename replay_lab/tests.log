@@ -1,0 +1,16 @@
+test_analytic (test_replay.IndependentTests.test_analytic) ... ok
+test_blend_and_kernel (test_replay.IndependentTests.test_blend_and_kernel) ... ok
+test_files (test_replay.IndependentTests.test_files) ... ok
+test_high_retention_can_lose_a_rare_feature (test_replay.IndependentTests.test_high_retention_can_lose_a_rare_feature) ... ok
+test_mask (test_replay.IndependentTests.test_mask) ... ok
+test_partitions (test_replay.IndependentTests.test_partitions) ... ok
+test_prior_example (test_replay.IndependentTests.test_prior_example) ... ok
+test_projection (test_replay.IndependentTests.test_projection) ... ok
+test_readout_scope (test_replay.IndependentTests.test_readout_scope) ... ok
+test_schedules (test_replay.IndependentTests.test_schedules) ... ok
+test_zero_gain_is_normal_training (test_replay.IndependentTests.test_zero_gain_is_normal_training) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.528s
+
+OK

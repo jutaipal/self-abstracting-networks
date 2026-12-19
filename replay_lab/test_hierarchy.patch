@@ -1,0 +1,28 @@
+--- a/ideas/competition/test_hierarchy.py
++++ b/ideas/competition/test_hierarchy.py
+@@ -68,6 +68,25 @@
+         decoded = rec.decode(t,rec.threshold(x,m.shape[1]))
+         np.testing.assert_allclose(rec.predict(decoded,rules,beta),eff@[2.,-3.],atol=1e-9)
+ 
++    def test_compiled_example(self):
++        from compile_rules import example,Circuit
++        circuit,x,eff,p = example()
++        self.assertEqual(circuit.directions.shape,(136,4))
++        self.assertEqual(circuit.clauses.shape,(2,4))
++        self.assertTrue(rec.implies(circuit.clauses[1],circuit.clauses[0]))
++        self.assertAlmostEqual(np.mean((circuit(x)-eff@[2.,-3.])**2),.004832691127,places=6)
++        empty = Circuit(np.empty((3,0)),np.zeros(0),np.empty((0,0)),np.array([1.5]))
++        np.testing.assert_allclose(empty(np.ones((7,3))),1.5)
++
++    def test_adaptive_independent(self):
++        bits = np.array(list(itertools.product((0,1),repeat=8)))
++        bits = bits[bits.sum(1)%2==0]
++        y = 2.*bits[:,:2].prod(1)-3.*bits[:,2:6].prod(1)
++        rules,beta = joint.adaptive(bits,y)
++        self.assertEqual(len(rules),2)
++        self.assertFalse(rec.implies(rules[1],rules[0]))
++        np.testing.assert_allclose(rec.predict(bits,rules,beta),y,atol=1e-9)
++
+     def test_graph(self):
+         self.assertIsNone(recording.design(np.array([[0,1,2],[0,1,2]])))
+         p = np.array([[0,1,2],[1,2,0]])
