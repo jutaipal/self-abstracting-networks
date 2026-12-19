@@ -64,5 +64,35 @@ class FeedbackTests(unittest.TestCase):
         np.testing.assert_allclose(act[:,1]-act[:,2],d,atol=1e-12)
 
 
+    def test_gain_grid_matches_forward(self):
+        import choose_feedback as cf
+        x,y,xx,yy,vx,tx,eff = deep.challenge(9501,3)
+        maps = c.calibrate(xx,self.net,9501)
+        options = list(cf.candidates(xx,vx,tx,self.net,9501,'feedback'))
+        self.assertEqual(len(options),45)
+        for name,gain,t,v,p in options[1:]:
+            src,f = maps[name]
+            for arg,expect in ((vx,v),(tx,p)):
+                pred = c.sweep(arg,self.net,(src,f*(gain/.15)),t)[1]
+                np.testing.assert_allclose(pred,expect,atol=1e-12)
+
+    def test_control_without_preinstalled_decoder(self):
+        # Learn the exception coefficient from zero in the gate example.
+        # Test on larger common signals excluded from calibration.
+        g = np.repeat([1.,2.,3.,4.],16)
+        d = .5*((np.arange(64)%16==0)-1/16)
+        z = np.column_stack([g,d-g,-d-g])
+        h = np.maximum(z,0.)
+        f = r.release_map(h[:32],z[:32])
+        for available in (False,True):
+            a = np.maximum(z+h@f,0.) if available else h
+            feature = a[:,1]-a[:,2]
+            target = -.8*d
+            coef = np.linalg.lstsq(feature[:32,None],target[:32],rcond=None)[0][0]
+            self.assertAlmostEqual(coef,-.8 if available else 0.)
+            if available:
+                np.testing.assert_allclose(coef*feature[32:],target[32:],atol=1e-12)
+
+
 if __name__=='__main__':
     unittest.main()
