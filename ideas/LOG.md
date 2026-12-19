@@ -27,3 +27,9 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Testing the limits
 
 [Handwritten digit parity and residual growth](nonlinear/README.md). On scaled digits the edit used 8.42 units instead of 96 and lost 0.22 percentage points of accuracy. Its MSE rose from .1077 to .1218. In a fresh 20-seed synthetic comparison at 1,536 training examples the hybrid recovered 35/40 rare effects, versus 34/40 when growing from an affine model. Its extra benefit over direct growth was small and uncertain. With 768 training examples both missed most rare effects. The [variance identity](nonlinear/ALGEBRA.md) gives a conditional explanation for how residuals can help.
+
+## 19 December 2026 · Competing rules, co-firing and coordinated edits
+
+[Known rule versus memorised ID](competition/README.md). A paired cross-covariance transfers readout weights exactly when both sets of detectors exist in the four-unit example. In trained networks the input covariance explained most of the improvement. Suppressing self-similarity helped further with one-hot tags but failed with strong dense tags.
+
+[Across four layers](competition/WORMHOLE.md). Chain coverage was a poor predictor of a useful early shortcut. Predictable residuals lost across layers were more informative. In a constructed shared-mode network every gradient vanished at exact collapse. A coordinated edit transmitted the missing contrast without changing any gate. Perturbed starts also recovered under sufficiently long Adam training. These experiments distinguish exact obstruction from finite-time difficulty.

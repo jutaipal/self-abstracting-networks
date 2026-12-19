@@ -1,5 +1,7 @@
 # Can one matrix operation create a shared hidden unit?
 
+**Layer competition.** [Within- and between-layer co-firing](competition/README.md) and [a four-layer obstruction](competition/WORMHOLE.md). A shared response can survive while the rare contrast disappears. Co-firing alone was a weak predictor of the benefit of a shortcut.
+
 19 December 2026 · [Research log](LOG.md)
 
 Start with a trained layer. Can it discover which of its own connections implement the same rule, replace them with a smaller computation, and keep genuine exceptions? A compact developmental program motivates looking for a repeated local operation. Universal approximation concerns expressivity. Evolution and genome size give no bound on how short a successful learning rule must be.
