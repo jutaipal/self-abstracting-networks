@@ -4,6 +4,8 @@ The main current limitation of AI is lack of suitable data, but some architectur
 
 # Self-abstracting networks
 
+**On the ideas branch** · [Four hypotheses and the experiments that followed](ideas/README.md) · [Connectome comparison](ideas/CONNECTOME.md) · [Mathematical results](ideas/THEORY.md)
+
 ## Objective
 
 Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.

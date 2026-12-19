@@ -4,9 +4,11 @@
 
 Start with a trained layer. Can it discover which of its own connections implement the same rule, replace them with a smaller computation, and keep genuine exceptions? A compact developmental program motivates looking for a repeated local operation. Universal approximation concerns expressivity. Evolution and genome size give no bound on how short a successful learning rule must be.
 
+**Main finding.** Compare the signed effects of inputs, pool those that agree, then let each input combine the resulting profiles. Keep a private correction where the shared model misses a supported effect. On a synthetic layer with overlapping outputs, pooling before spectral projection reduced error by **29.5%** versus a tuned spectral control and raised rare-effect recovery from **67.4% to 83.8%**. With multiple rules per input, most of the improvement came from projection itself. [Results and controls](COMPOSE.md)
+
 ## Four directions
 
-- **Send a signal forward, back and forward again.** Test the cubic map $S \mapsto SS^\top S$ on a degree-normalised layer. If two inputs have similar effects, each can predict the other's connections. Ask whether a small coherent rule survives alongside larger rules. **First experiment below.**
+- **Send a signal forward, back and forward again.** Test the cubic map $S \mapsto SS^\top S$ on a degree-normalised layer. If two inputs have similar effects, each can predict the other's connections. Ask whether a small coherent rule survives alongside larger rules. [What worked and what failed](LAYER.md).
 - **Recover the ordering between particular and general.** For binary activity $H$ with examples in rows, estimate $P(j\mid i)=(H^\top H)_{ij}/(H^\top H)_{ii}$. If “terrier” implies “dog” much more often than the converse, orient the edge. Collapse exact ties and remove transitive edges to get covers. Test on withheld counterexamples and compare with symmetric correlations. Approximate implications can cycle.
 - **Separate an exception from an echo.** Mask one connection and predict it from alternating three-edge paths that cannot reuse it. A reproducible discrepancy on fresh observations warrants a private connection. Compare against the unconstrained cube, which can copy an edge back to itself.
 - **Learn the same local update everywhere.** A small shared network could map support, agreement of forward and backward predictions, and residual uncertainty to a pooling weight. Freeze it and transfer across widths and tasks. Require improvement over an explicit rule before adding that complexity.
@@ -17,9 +19,21 @@ The [earlier partition search](../archive/quotient_hasse_partitions.py) enumerat
 
 For a matrix of supported weights $B$, let $D_r,D_c$ be diagonal absolute row and column sums. Form $S=D_r^{-1/2} B D_c^{-1/2}$ with zero inverse for empty rows or columns. One step $SS^\top S$ cubes each singular value. A signed rank-one block with disjoint input and output support has normalised singular value one whatever its size or gain. Its two factors give one hidden unit. Nuisance modes with values below one decay. A single isolated spurious edge also survives, and overlapping rules can be lost.
 
-**Tests planned before running the comparisons**
+**Initial test plan**
 
 1. Count reciprocal pairs and rectangles (two senders with two shared targets) in the published worm chemical graph and comparably sized trained recurrent layers. Compare each to its own directed degree-preserving rewires. This checks structural motivation only.
 2. Learn a noisy linear map from observations. Compare the normalised operation with ordinary singular-value truncation, entrywise shrinkage and a matched version without normalisation. Use validation for tuning. Score clean prediction, weak rules, private exceptions, and compactness. Include overlapping and unstructured controls. Keep negative results.
 
 Related work includes [bipartite spectral co-clustering](https://www.cse.iitb.ac.in/~soumen/readings/papers/Dhillon2001BipartiteSpectral.pdf), [three-step link prediction](https://doi.org/10.1038/s41467-019-09177-y) and [local low-rank completion](https://www.jmlr.org/papers/v16/kiraly15a.html). No priority claim for these operations.
+
+## Evidence and code
+
+1. [Connectome comparison](CONNECTOME.md) · The worm chemical graph contained 2.10 times the expected rectangles versus 1.00 for the five trained RNNs under their own degree controls.
+2. [Algebra and proof](THEORY.md) · A normalised cube can extract one unit per coherent component. Adding or removing one direction gives a measurable change in abstraction.
+3. [First test](LAYER.md) · A raw cubic pass fails on overlapping outputs.
+4. [Signed pooling](POOL.md) · Thresholding the agreement matrix gives a compact executable layer, but one template per input is too restrictive.
+5. [Combining templates](COMPOSE.md) · With several rules per input, let the input use their span. On scrambled controls validation rejects projection.
+
+All learned-layer tests here use synthetic input identities, known noise scales and repeated measurements. The connectome comparison motivates a hypothesis about structure. It does not establish that an animal implements the operation. The decisive next test is to learn reusable profiles inside a nonlinear model without supplying input groups.
+
+For replication use Python 3.12 and NumPy 2.3.5. The graph test also uses SciPy 1.17.0 and scikit-learn 1.8.0. Each linked note includes its command. Run `OPENBLAS_NUM_THREADS=1 python -m unittest -v test_ideas` from this directory to check the algebra, executable rewrite, graph constraints and result counts.

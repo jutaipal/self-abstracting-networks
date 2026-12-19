@@ -15,3 +15,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Signed row comparisons
 
 [One-step pooling](POOL.md) fixed the shared-output failure across 20 fresh seeds. One reusable profile per input failed when inputs mixed multiple rules. The compiled layer was smaller than the dense one in coherent cases. The experiment also points to a stronger control, applying sparsity after a spectral projection as well as before it.
+
+## 19 December 2026 · Several general profiles per input
+
+[Composition test](COMPOSE.md) on 20 fresh seeds per condition. Projection reduced mixed-input error by 62.2% against single-profile pooling. After adding a validation-tuned spectral control, the difference attributable to preliminary signed pooling was only 2.9% on mixed inputs. It remained substantial for separate and overlapping outputs. [The exact validation gain](THEORY.md) relates a one-dimensional change in abstraction to correlation with fresh evidence.
