@@ -41,3 +41,9 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Temporary release of recurrent gain
 
 [Stability bound and offline replay](competition/SLEEP.md). A contracting waking mode forgets temporary activity once it settles. On 48 trained starts, bounded feedback at high gain changed rare-case predictions durably only when a separate weight update stored the change. On 64 fresh starts, raising gain during labelled replay lowered calibrated rare error from 1.411 to 1.343 but increased overall error from .411 to .425. Doubling the rare examples during replay gave 1.289 and .417. Crossing the contraction bound showed no clear extra rare benefit.
+
+## 19 December 2026 · Learning what to forget
+
+[Alternating projection and feedback](../replay_lab/REPORT.md) exposed the importance of knowing which transformations preserve a target. Projecting paired differences reduced synthetic MSE from 0.594 to 0.162, yet on translated digits a hard projection erased useful distinctions.
+
+[Graph programs and two informative probes](routes/README.md). With the pilot protocol fixed before scoring, split search reproduced every exhaustive training vote on 72 tasks. It solved 10/12 eight-step switch problems with a median 4.79× speedup on solved pairs. Commuting graphs hid order from all methods. A separate follow-up on single rules recovered the exact word on 22/24 tasks by choosing two graphs that broke this symmetry, versus 4/24 at random. The learner received a known program family. Discovering a valid equivalence inside a network remains open.

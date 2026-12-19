@@ -12,7 +12,7 @@ The objective is to let a learner recognise an unnecessarily specific representa
 
 The [projection experiments](../replay_lab/REPORT.md) exposed a missing step. Supplying paired nuisance changes made a useful matrix edit possible. The same assumption erased useful variation on translated digits. Can the learner discover valid equivalences and the layer at which they hold from ordinary observations?
 
-A **wormhole in training time** is a coordinated edit that reaches the same independently verified behaviour sooner, including discovery and checking costs. Known identities such as composition, inverse images and distributivity suggest which edits to try. [A small graph test](routes/PROTOCOL.md) separates knowing the right answer as an evaluator from using it as a learner. It tests discovery within a given family. Discovering the family itself remains a separate objective.
+A **wormhole in training time** is a coordinated edit that reaches the same independently verified behaviour sooner, including discovery and checking costs. Known identities such as composition, inverse images and distributivity suggest which edits to try. [A small graph test](routes/README.md) separates knowing the right answer as an evaluator from using it as a learner. It tests discovery within a given family. Discovering the family itself remains a separate objective.
 
 ## Earlier findings
 

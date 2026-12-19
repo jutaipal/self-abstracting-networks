@@ -4,7 +4,7 @@ The main current limitation of AI is lack of suitable data, but some architectur
 
 # Self-abstracting networks
 
-**On the ideas branch** · [When a coordinated jump helps](ideas/competition/WORMHOLE.md) · [Nonlinear self-abstraction and rare features](ideas/nonlinear/README.md) · [Four hypotheses and the experiments that followed](ideas/README.md) · [Connectome comparison](ideas/CONNECTOME.md) · [Mathematical results](ideas/THEORY.md)
+**On the ideas branch** · [Graph shortcuts and informative probes](ideas/routes/README.md) · [When a coordinated jump helps](ideas/competition/WORMHOLE.md) · [Nonlinear self-abstraction and rare features](ideas/nonlinear/README.md) · [Four hypotheses and the experiments that followed](ideas/README.md) · [Connectome comparison](ideas/CONNECTOME.md) · [Mathematical results](ideas/THEORY.md)
 
 ## Objective
 
