@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 
 def load(file):
     with (HERE / file).open() as f:
-        return [{k:(v if k in ('code','mode') else float(v)) for k,v in row.items()}
+        return [{k:(v if k in ('code','mode','method','start') else float(v)) for k,v in row.items()}
                 for row in csv.DictReader(f,delimiter='\t')]
 
 
