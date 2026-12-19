@@ -1,5 +1,7 @@
 # Does a feedback loop suffice to cross a wormhole?
 
+[Follow-up on damping and temporary release during replay](SLEEP.md)
+
 **The answer depends on where the distinction disappeared.** A return signal can open gates that still receive different inputs. A backward connection alone cannot reconstruct a distinction erased at every input to the recurrent computation. This is a statement about frozen dynamics. Learning can change what enters the circuit.
 
 ## Two networks that look identical when we record firing

@@ -37,3 +37,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Feedback, thresholds and calibration
 
 [Can a feedback loop recover a lost distinction?](competition/CIRCULAR.md) A rank-one return recovered a gated contrast exactly and failed on an information-destroying projection with the same firing matrices. The 32 perturbed starts still required a forward edit for rapid recovery among the methods tested. On 80 trained starts a fixed long loop hurt. Validation selection helped on 128 new starts, but output calibration alone was stronger. Combining the two lowered average error while increasing rare-case error. On a further 128 runs a single local correction with an exception check improved average MSE from .44183 to .43600. The rare-case difference remained uncertain.
+
+## 19 December 2026 · Temporary release of recurrent gain
+
+[Stability bound and offline replay](competition/SLEEP.md). A contracting waking mode forgets temporary activity once it settles. On 48 trained starts, bounded feedback at high gain changed rare-case predictions durably only when a separate weight update stored the change. On 64 fresh starts, raising gain during labelled replay lowered calibrated rare error from 1.411 to 1.343 but increased overall error from .411 to .425. Doubling the rare examples during replay gave 1.289 and .417. Crossing the contraction bound showed no clear extra rare benefit.
