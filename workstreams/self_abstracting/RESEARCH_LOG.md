@@ -81,3 +81,7 @@ Exploratory R015 follow-up, specified after confirmation and before evaluating: 
 ## R015 — matched controls and family compression
 
 [Controls](experiments/sahu_sequence_map/sahu_r014/controls.tsv) specified in 53f1f7e. Five soft windows improve logloss .002679 vs .000050 for hard, −.000117 for one bp shorter gaps, .000622 for one bp longer. Averaging into two family coordinates retains 81.6% of the five-window gain, losing .000493 (nominal paired CI .000104 to .000882). The first family dominates. Same evaluation sample and soft-selected offsets, descriptive only. The [binary support](experiments/sahu_sequence_map/sahu_r014/hard_support.tsv) of 0–8 discordances per feature makes normal intervals unreliable for the hard gain.
+
+### R014–15 reproduction
+
+[Results and figure](experiments/sahu_sequence_map/SOFT_RESULTS.md). Three checks passed, including explicit site enumeration and strand invariance. Clean rerun reproduced all seven numerical files byte for byte. Primary model gains 21 correct rankings on 11,455 held-out pairs.
