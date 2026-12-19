@@ -1,6 +1,6 @@
 # Research continuation on the ideas branch
 
-These twelve research messages follow entry 13 in [the original archive](README.md). The final five requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
+These eighteen research messages follow entry 13 in [the original archive](README.md). The final eleven requests are dated 19 December 2026. Earlier individual dates and all exact times in this continuation are unavailable. Codex (GPT-6) recorded this continuation. Historical models and reasoning levels remain unverified. [Machine-readable records](continuation.json)
 
 ## 14
 
@@ -76,4 +76,40 @@ there must be some kind of limit on the level of the feedback to force it to dam
 
 ```text
 OK, continue along. but first look at the hasse studies and comment briefly. can we spot general vs particular patterns on the neuronal circuits from correlation, or some matrix feature or hypergraph. could we cut sleep with hypergraph or something. sleep may be something that biology needs but matrix multiplier or matrix algebra can do with few recursive rounds or some kind of transformation. Comment first, briefly. then lets work on it
+```
+
+## 26
+
+```text
+OK, continue to finish, and then go on, comparing the sleep as relaxed feedback and matrix operation approaches separate and in combination, not committing to either branch yet. think also can we simply have alternate rounds of normal training and feedback using the matrix operations. try also combining these with rising temperature / noise. Creative thoughts often originate from altered mental states. I also asked another chat to collect info about pattern enrichment in normal connectomes vs anns, that is now in the repo, review that also to help thinking about this
+```
+
+## 27
+
+```text
+can you commit. no other work yet. just explain why you think your proposed direction is most productive. In that, also consider its potential for breakthroughs compared to incremental advances
+```
+
+## 28
+
+```text
+add this to objectives on idea branch, and possibly on main? try something small, think this way: everything in graphs is merely patterns. Can we make test cases where we know the desired outcome, and find wormholes in time to reach them without cheating. What should the testbed look like to prevent overfitting? Also, do you think higher abstraction level thoughts of thinking of known transformations and relationships would also work? or is experimental the path?
+```
+
+## 29
+
+```text
+explain why you think this is more productive than just thinking about matrix algebra and transformations therein, and discovering correlative patterns within the matrix. the operations there are more atomic and can approximate any function, so my intuition would be that all the higher level features you list already exist as patterns in a graph. just discussion, 2-3 sentences.
+```
+
+## 30
+
+```text
+yes, can we mine the network for such patterns? I want specifically to detect the wormholes (abstract pattern that can replace a particular pattern, sometimes these will fire together when the abstraction happens or forms(?)). Consider also paths to the key abstractions. But it could just be that some kind of matrix transformation already creates the wormholes, or different set of paths that is complementary to the original, allowing transformations to traverse the wormholes
+```
+
+## 31
+
+```text
+OK, please go on. Do not commit fully to this direction, however, think also of alternatives, or combinations of approaches. But stay in the matrix world with experimental focus. Remember that the graph can be coded simply by evolved genomes, but at the same time, we may find a shortcut where evolution cannot or has not gone but which would be possible or more efficient with computers (e.g. running parallel networks or several different types of transformed networks that can be compared, transforming, rotating or rewiring massively, sleeping with two steps forward one backward etc). Give me also larger testbed to run on my 3060 if needed for statistically sound pattern discovery.
 ```
