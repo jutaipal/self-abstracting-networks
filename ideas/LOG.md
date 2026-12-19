@@ -61,3 +61,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · RTX 3060 confirmation and recursive extraction
 
 [Archive, audit and controls](parallel/rtx3060/README.md). Repeated agreement edits reduced MSE from .4552 to .2324 in 80/80 seed panels, with little advantage from two networks. Direct-label edits gave .2290. Rotation and half rewind lost all 80 comparisons. The candidate projections helped on the sign switch alone. Selecting a replacement by geometry without checking its predictions hurt overall. On fresh low-nuisance independent tasks, subtracting the common fit before seeking a second direction cut MSE from .2855 for parallel fits to .00094. Under high nuisance parallel fitting won 21/24. On shuffled nested controls a better average could accompany worse rare predictions.
+
+## 19 December 2026 · Matched branching experiment ready
+
+[Four matrix searches](branching/README.md) share a budget of 84 proposals each. The test reserves 100 fresh seeds and adds 128 independent nuisance dimensions in a separate paired check, because coordinate rescaling alone need not change a least-squares projection. All 18 CPU smoke cells completed across a pause and resume. Seven checks passed locally. CUDA validation and the full comparison are pending.
