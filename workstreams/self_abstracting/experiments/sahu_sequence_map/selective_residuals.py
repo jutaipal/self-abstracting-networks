@@ -21,6 +21,29 @@ def spaces():
     return bank
 
 
+def basis(name):
+    """Return a fixed orthogonal completion in the order of the original features."""
+    q = spaces()[name]
+    basis_cols = list(q.T)
+    for e in E:
+        v = e.copy()
+        for b in basis_cols:
+            v -= (v @ b) * b
+        if np.linalg.norm(v) > 1e-10:
+            basis_cols.append(v / np.linalg.norm(v))
+    return q, np.column_stack(basis_cols)[:, q.shape[1]:]
+
+
+def encode_features(f, name):
+    active, memory = basis(name)
+    return f @ active, f @ memory
+
+
+def decode_features(scores, residuals, name):
+    active, memory = basis(name)
+    return scores @ active.T + residuals @ memory.T
+
+
 def data(cache, label):
     _, x, f = m.design(cache, label)
     return x, np.ascontiguousarray(f[:, IDX])

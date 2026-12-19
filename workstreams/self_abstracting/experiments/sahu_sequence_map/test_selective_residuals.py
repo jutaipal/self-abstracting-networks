@@ -12,6 +12,9 @@ class ResidualTests(unittest.TestCase):
         for key, q in bank.items():
             np.testing.assert_allclose(q.T@q, np.eye(q.shape[1]), atol=1e-14)
             np.testing.assert_allclose(q@q.T@sr.MEAN, sr.MEAN, atol=1e-14)
+            stored, dormant = sr.encode_features(x,key)
+            self.assertEqual(stored.shape[1]+dormant.shape[1],5)
+            np.testing.assert_allclose(sr.decode_features(stored,dormant,key),x,atol=1e-14)
             active = x@q
             memory = x - active@q.T
             np.testing.assert_allclose(memory@q, 0, atol=1e-14)

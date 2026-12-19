@@ -97,3 +97,7 @@ Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three 
 ### R016 results
 
 [Predictions](experiments/sahu_sequence_map/sahu_r016/prediction.tsv) and [paired intervals](experiments/sahu_sequence_map/sahu_r016/comparisons.tsv). One contrast AC restores 88.3% of the original R015 loss on the previously analysed 11,455 pairs. On 2,663 unused pairs pooling wins numerically, .486349 vs selected .486431 and full .486630. Primary gain −.000082 (95% CI −.000739 to +.000575). No confirmed benefit over pooling. Three of ten fold assignments chose AC and seven pooled. Discovery-only pooled null maximum p=.086. Keep the residual reversible but its extra predictive value remains uncertain.
+
+### R016 verification
+
+[Findings and reproduction](experiments/sahu_sequence_map/RESIDUAL_RESULTS.md). Seven tests passed. Batched and separate L-BFGS fits selected the same AC contrast. Maximum evaluation loss discrepancy 2.31e−8, maximum absolute reconstruction error 6.22e−15. Three active plus two dormant coordinates preserve five inputs. There is no demonstrated storage saving or robust gain over the two means on fresh pairs.
