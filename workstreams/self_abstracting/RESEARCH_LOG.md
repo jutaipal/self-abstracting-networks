@@ -93,3 +93,7 @@ Exploratory R015 follow-up, specified after confirmation and before evaluating: 
 ### R016 discovery-only selection
 
 Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three active spacing coefficients). Mean CV pair losses .502283 pooled, .502123 selected, .502070 for the unconstrained CV winner AC+DE and .502191 for five separate coefficients. AC+DE and AC differ by .000054, below one paired SE of .000096. The selection heuristic is sensitive to folds. No evaluation panel used here.
+
+### R016 results
+
+[Predictions](experiments/sahu_sequence_map/sahu_r016/prediction.tsv) and [paired intervals](experiments/sahu_sequence_map/sahu_r016/comparisons.tsv). One contrast AC restores 88.3% of the original R015 loss on the previously analysed 11,455 pairs. On 2,663 unused pairs pooling wins numerically, .486349 vs selected .486431 and full .486630. Primary gain −.000082 (95% CI −.000739 to +.000575). No confirmed benefit over pooling. Three of ten fold assignments chose AC and seven pooled. Discovery-only pooled null maximum p=.086. Keep the residual reversible but its extra predictive value remains uncertain.
