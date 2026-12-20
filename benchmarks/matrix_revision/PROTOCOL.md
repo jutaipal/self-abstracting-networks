@@ -40,3 +40,14 @@ improve prediction or functional recovery beyond well-fitted fixed-width
 controls. If unrestricted fitting already preserves the weak signal or
 a uniform constraint ties the adaptive one, report that. These tests do
 not demonstrate TF binding, biological mechanism recovery, or brain function.
+
+## Development note before seeds 501–510
+
+The code smoke test on seed 490 showed little drift with an isolated,
+representable dominant feature. Added a stress case with a second,
+unmodelled large component close to the first, and a plausible candidate
+for that component. This is a deliberately favourable candidate set.
+Added a free-update expansion control. Permute the selection rows
+independently too in the negative control. Keep seed 490 out of summaries.
+Use 768 independent observations per split, three contexts, 12 update
+attempts per fit, and one expansion trial. Hyperparameters are exploratory.
