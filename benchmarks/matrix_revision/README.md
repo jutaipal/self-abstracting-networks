@@ -4,6 +4,8 @@
 
 ## Does better prediction reveal the hidden effects?
 
+[60-seed Linux results, figure and raw data](linux_analysis/README.md) · In the rare 48:1 case, staged fitting with inhibition and shrinkage cut clean MSE by 55%. At 120:1 with high overlap and 256 examples, R² reached 0.99978 while decoy responses still outweighed the hidden signal. Joint fitting with inhibition performed better in the primary case.
+
 [The larger masking benchmark](FOG.md) learns the output profiles and tests three hidden weak components among 42 decoys. [Linux search](linux_fog.sh) · [30-seed results](fog_means.tsv) · [Paired contrasts](fog_paired.tsv). The staged model helped rare responses. Overall intervention skill still failed at extreme masking despite high predictive R².
 
 ## Can a weak shoulder survive repeated updates?

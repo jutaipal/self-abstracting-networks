@@ -1,0 +1,13 @@
+mode	positive_overall	positive_net	less_masking_vs_joint
+frozen_bank	12	9	
+known	70	0	
+known_gate	70	0	
+all_joint	56	49	
+all_gate	58	51	14
+matched	59	51	10
+matched_gate	60	51	
+expand	64	52	
+expand_gate	64	52	
+soft	67	64	14
+soft_gate	67	64	14
+oracle	72	72	18
