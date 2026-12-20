@@ -109,3 +109,7 @@ Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three 
 ### R017 similarity screen
 
 [Initial audit](experiments/sahu_sequence_map/sahu_r017/similarity.tsv) found no exact cross-panel matches. Seven reserve and 42 earlier evaluation pairs have an 80-mer within eight substitutions on either strand of discovery or R014 confirmation. One pair also links the two evaluation panels. Follow-up sensitivity will additionally exclude matches to the original R011 confirmation records, and for reserve to earlier evaluation. Inspect both directions between evaluation panels. Unchanged weights, no model retuning. Same study and offset homology remain concerns.
+
+### R017 sensitivity to sequence overlap
+
+[Expanded audit](experiments/sahu_sequence_map/sahu_r017/filtered_contrasts.tsv) includes original R011 confirmation and the opposite panel. Removed 10 reserve and 47 earlier evaluation pairs. AC gain −.000079 vs −.000082 before exclusion, earlier gain .000454 vs .000459. Exact and near matches under this metric do not explain the discrepancy. The first R017 normal-equation projection failed the cross-product tolerance (2.11e−6 vs 1e−6) before simulation. Proceed with weighted least squares and the original tolerance.
