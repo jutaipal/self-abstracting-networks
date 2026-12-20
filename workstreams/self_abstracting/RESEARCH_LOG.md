@@ -113,3 +113,7 @@ Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three 
 ### R017 sensitivity to sequence overlap
 
 [Expanded audit](experiments/sahu_sequence_map/sahu_r017/filtered_contrasts.tsv) includes original R011 confirmation and the opposite panel. Removed 10 reserve and 47 earlier evaluation pairs. AC gain −.000079 vs −.000082 before exclusion, earlier gain .000454 vs .000459. Exact and near matches under this metric do not explain the discrepancy. The first R017 normal-equation projection failed the cross-product tolerance (2.11e−6 vs 1e−6) before simulation. Proceed with weighted least squares and the original tolerance.
+
+### R017 pilot
+
+Direct weighted least squares retained 137 of 178 directions and passed the unchanged 1e−6 cross-product tolerance with 6.47e−12 or less. Four tests passed. 32 simulated training replicates per condition, 256 fixed-model draws. [Pilot](experiments/sahu_sequence_map/sahu_r017/pilot) suggested shrinkage can beat the hard gate at fitted strength. On the actual reserve panel no active update beat pooling. Proceed with frozen simulation settings. Pilot uses the same seed and is included in the larger run.

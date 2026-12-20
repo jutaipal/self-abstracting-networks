@@ -64,13 +64,15 @@ def prepare(cache, out):
     p = m.expit(z['pool'])
     w = p*(1.-p)
     g = f@directions
-    coeff = np.linalg.pinv(a.T@(w[:,None]*a),rcond=1e-9,hermitian=True) @ (a.T@(w[:,None]*g))
+    sw = np.sqrt(w[:,None])
+    coeff, _, rank, sv = np.linalg.lstsq(sw*a,sw*g,rcond=1e-10)
     r = g-a@coeff
     L = np.linalg.cholesky(r.T@(w[:,None]*r))
     h = np.linalg.inv(L.T)
     b = r@h
     np.testing.assert_allclose(b.T@(w[:,None]*b),np.eye(3),atol=1e-9)
     np.testing.assert_allclose(a.T@(w[:,None]*b),0,atol=1e-6)
+    print('weighted rank',rank,'of',len(sv),'max cross product',np.abs(a.T@(w[:,None]*b)).max())
     theta = b.T@(w*(z['full']-z['pool']))
     packed = {'theta':theta}
     for label,(a,f,z) in raw.items():
