@@ -27,3 +27,18 @@ which responses carry the mass, since prediction alone cannot identify
 a split. Fit using independent training rows, retain seeds 961–990 and
 keep development seeds separate. This is a small matrix example with
 known signatures. It does not establish discovery from arbitrary inputs.
+
+## Follow-up after seeds 961–990
+
+The identical-profile control has good prediction but a large allocation
+error. No data-dependent decomposition is unique for identical signatures
+on shared rows. Test a prior on wiring cost using fresh seeds 1001–1030.
+Compare constant cost, cost increasing with distance to the starting
+feature and a cost relative to the neighbourhood's average movement.
+Calculate movement with one preliminary local pass, pooling offsets
+weighted by mass over the two neighbours. All three use identical link
+support. Add a shared shift of +0.6 with equal output profiles, and a
+negative example where the weak component alone moves towards the strong
+one. The latter opposes the prior. Evaluate ordinary split/merge and
+permutation too. The additional preliminary fit costs extra. Treat the
+result as a choice of prior, never as identification from equal profiles.
