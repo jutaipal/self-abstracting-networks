@@ -59,3 +59,20 @@ initial and all eight updated states. Null and permuted responses ought
 to be allowed to fade. Score meaningful weak recovery by the error of
 the isolated predicted contribution on independent inputs. These
 thresholds are diagnostics only. All gates are trained by prediction.
+
+## Secondary probe after the first experiment
+
+The gate slowed drift but did not supply a restoring force. At equal
+output profiles on the first 30 seeds its weak MSE went from .00150
+after 8 steps to .00806 after 128 steps. Add a memory term on centre
+displacement, scaled by each channel's damping. Leave amplitudes free
+to turn off. Freeze the gate and choose the memory multiplier on a
+new set of noisy calibration tasks (seeds 1131–1170) by mean output
+loss at 64 steps. Compare uniform memory calibrated the same way,
+learned damping with and without memory, strength and similarity
+controls, the initial joint solver and a tuned scalar. Check sensitivity
+to a matched prior, moved weak features in either direction, incorrect
+weak strength, null and permutation. Use a fresh paired set of 30 seeds
+1201–1230. Record both 8 and 64 steps. This study tests sensitivity
+within the simulation family. It is not an independent validation
+of the biological hypothesis.
