@@ -101,3 +101,7 @@ Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three 
 ### R016 verification
 
 [Findings and reproduction](experiments/sahu_sequence_map/RESIDUAL_RESULTS.md). Seven tests passed. Batched and separate L-BFGS fits selected the same AC contrast. Maximum evaluation loss discrepancy 2.31e−8, maximum absolute reconstruction error 6.22e−15. Three active plus two dormant coordinates preserve five inputs. There is no demonstrated storage saving or robust gain over the two means on fresh pairs.
+
+## R017 — power and shrinkage, 20 December 2026
+
+[Protocol](experiments/sahu_sequence_map/POWER_PROTOCOL.md), [planning calculations](experiments/sahu_sequence_map/sahu_r017/planning.tsv). For a gain of .00045947, projected two-sided power on 2,663 independent pairs is 27.9–28.1%. Estimated pairs needed for 80% power range from 10,977 to 11,112 depending on variance source. Halving the assumed effect quadruples the required sample size. Assumes a stable gain and independent pairs. This does not establish the true effect.
