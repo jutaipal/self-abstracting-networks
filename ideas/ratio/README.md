@@ -1,0 +1,11 @@
+# Does sample size rescue reversible search?
+
+Run python -u ratio_run.py --device cuda --out run in a CUDA PyTorch environment. Repeat to resume. Ctrl-C pauses after a cell. Keep the entire folder and return run/ratio_results.zip after 2,800 confirmation cells. The 28 smoke cells are separate. [CPU smoke scores](smoke.tsv) and [verification](verify.py) check implementation only.
+
+Same four searches as [branching](../branching/README.md), nuisance SD 1, fresh seeds 32101–32200. Each seed shares latent states, rotation and held-out examples across sample sizes. The first 2,048 training examples are a subset of 4,096. Validation size stays 512. Training and evaluation have distinct full states but share subpatterns. The 256-input designs add 128 independent nuisance coordinates to the 128-input designs and rotate the result.
+
+- small and wide use 2,048 labels at 128 and 256 inputs. small_double and double use 4,096. Compare small with double at equal examples per coordinate.
+- random, pca, direct and recursive reduce 256 inputs to 64 using 2,048 labels. Random retains the first 64 randomly mixed coordinates. Direct sums normalised Gram matrices of first and second response moments. Recursive first keeps 128 directions, subtracts a ridge prediction from the response and recomputes the moment span to keep 64. All transforms use training data only. These add preprocessing cost.
+- Primary endpoint is reversible search test MSE averaged within seed across nested and independent tasks. Four planned contrasts compare double and recursive reduction each against wide, then recursive reduction against direct and PCA. Require a positive reduction, Holm-adjusted two-sided paired sign-flip p below .05 and a one-sided 98.75% whole-seed bootstrap upper bound below .05 on rare MSE worsening. The sign test assumes exchangeable signs. All other comparisons are diagnostic, including Gaussian inputs, conditional shuffling and pure noise. A ratio trend alone cannot prove a statistical threshold.
+
+The single-process script sets the active training size per cell. Do not interleave different cells in one process. Parallel numerical work uses PyTorch. No full confirmation results were used to prepare this test.
