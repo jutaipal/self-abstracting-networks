@@ -57,3 +57,15 @@ Report intervention skill over all satellites, charging nonzero effects
 on decoys. The soft screen follows initial fitting and estimates the
 remaining candidate evidence by partial regression. The numerical
 constants and eight steps are frozen before the pilot.
+
+## After the eight-seed pilot
+
+The primary regime was relatively easy for all-joint fitting. The
+staged method looked better with rare features. The high-ratio,
+low-data stress suggested positive hidden-only skill may coexist
+with negative overall intervention skill. Test primary, rare,
+hard4, hard120, null and permuted on fresh local seeds 2101–2130.
+Keep all models and thresholds fixed. Compare soft_gate to all_joint,
+all_gate, matched and soft. Count joint wins on clean error and
+intervention skill. Also report observable noisy R². Retain the
+original 3001–3060 search for independent Linux exploration.
