@@ -13,7 +13,7 @@ def power(z):
     return norm.sf(CUT-z) + norm.cdf(-CUT-z)
 
 
-def main():
+def main(out=HERE/'sahu_r017'):
     with (HERE/'sahu_r016/comparisons.tsv').open() as f:
         rows = {r['panel']: r for r in csv.DictReader(f, delimiter='\t')
                 if r['reference']=='pool' and r['model']=='selected'}
@@ -29,8 +29,7 @@ def main():
             result.append(dict(variance_source=panel, sd=sd, assumed_gain=gain,
                                power_at_2663=power(z), p_sign_reversal=norm.cdf(-z),
                                pairs_for_80pct=ceil((target*sd/gain)**2)))
-    out = HERE/'sahu_r017'
-    out.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True,parents=True)
     with (out/'planning.tsv').open('w',newline='') as f:
         w = csv.DictWriter(f,fieldnames=list(result[0]),delimiter='\t',lineterminator='\n')
         w.writeheader()
@@ -38,4 +37,7 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',type=Path,default=HERE/'sahu_r017')
+    main(parser.parse_args().out)
