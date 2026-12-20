@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from predictive import centre, deletion, solve, fit_new
+from predictive import WARM, centre, deletion, solve, fit_new
 from experiment import evaluate, PILOT
 from fog_cases import Setting, generate, evaluate as original
 from run import task
@@ -55,7 +55,7 @@ class TestCredit(unittest.TestCase):
                 np.testing.assert_allclose(left,right,atol=1e-8,rtol=1e-8)
 
     def test_no_validation_or_test_required(self):
-        for mode in ("recur","symmetric","head_press","staged_press"):
+        for mode in ("recur","symmetric","head_press","staged_press")+WARM:
             a = fit_new(mode,self.train,None,self.k,1.)
             b = fit_new(mode,self.train,self.val,self.k,1.)
             for z,zz in zip(a,b):
@@ -79,6 +79,29 @@ class TestCredit(unittest.TestCase):
         null = next(evaluate(3993,PILOT[6],("recur",)))
         self.assertIsNone(null["net"])
         self.assertEqual(null["weak_power"],0.)
+
+    def test_linux_panel(self):
+        from search import SEARCH, ARMS
+        from report import report
+        from run import run
+        from contextlib import redirect_stdout
+        import io
+        import zipfile
+        self.assertEqual(len(SEARCH),39)
+        self.assertEqual(len(set(p.case for p in SEARCH)),39)
+        self.assertEqual(len(set(ARMS)),21)
+        self.assertEqual(len([p for p in SEARCH if p.tau==1.65 and p.case!="missing"
+                              and not (p.null or p.permute)]),30)
+        with tempfile.TemporaryDirectory() as path,redirect_stdout(io.StringIO()):
+            out = Path(path)
+            run(out,1,[self.p],3988,1,ARMS)
+            report(out)
+            report(out,partial=True)
+            with zipfile.ZipFile(out/"credit_results.zip") as z:
+                self.assertIsNone(z.testzip())
+                self.assertEqual(len(z.read("raw.tsv").splitlines()),len(ARMS)+1)
+            with self.assertRaises(ValueError):
+                run(out,1,[self.p],3989,1,ARMS)
 
     def test_replay_resume(self):
         with tempfile.TemporaryDirectory() as path:
