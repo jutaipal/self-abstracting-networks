@@ -105,3 +105,7 @@ Batched solver for the ten prespecified subspaces, seed 9160, chooses AC (three 
 ## R017 — power and shrinkage, 20 December 2026
 
 [Protocol](experiments/sahu_sequence_map/POWER_PROTOCOL.md), [planning calculations](experiments/sahu_sequence_map/sahu_r017/planning.tsv). For a gain of .00045947, projected two-sided power on 2,663 independent pairs is 27.9–28.1%. Estimated pairs needed for 80% power range from 10,977 to 11,112 depending on variance source. Halving the assumed effect quadruples the required sample size. Assumes a stable gain and independent pairs. This does not establish the true effect.
+
+### R017 similarity screen
+
+[Initial audit](experiments/sahu_sequence_map/sahu_r017/similarity.tsv) found no exact cross-panel matches. Seven reserve and 42 earlier evaluation pairs have an 80-mer within eight substitutions on either strand of discovery or R014 confirmation. One pair also links the two evaluation panels. Follow-up sensitivity will additionally exclude matches to the original R011 confirmation records, and for reserve to earlier evaluation. Inspect both directions between evaluation panels. Unchanged weights, no model retuning. Same study and offset homology remain concerns.
