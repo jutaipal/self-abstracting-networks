@@ -1,6 +1,6 @@
 # When should a network add a feature instead of moving an existing one?
 
-20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [Suggested main text](MAIN_TEXT.md)
+20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [30-seed Linux replication](LARGER_801_830.md) · [Suggested main text](MAIN_TEXT.md)
 
 ## Objectives
 
