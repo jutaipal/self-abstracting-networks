@@ -1,0 +1,5 @@
+{"animal": "worm", "path": [3, 7], "width": 2, "shuffled": false, "ordered_parents": 970, "parents": 485, "types": 23618, "count": 3314801, "ownership_seconds": 2.5254087809998964, "reference_seconds": 20.01708093100001, "exact": true, "speedup": 7.926273592457597}
+{"animal": "fly", "path": [48, 224], "width": 2, "shuffled": true, "ordered_parents": 80, "parents": 40, "types": 5476, "count": 5800523, "ownership_seconds": 0.3778034590000061, "reference_seconds": 19.409099194999953, "exact": true, "speedup": 51.37353492308719}
+{"animal": "fly", "path": [48, 224], "width": 1, "shuffled": false, "ordered_parents": 20716, "parents": 10358, "types": 167, "count": 2235243, "ownership_seconds": 7.107936840999855, "reference_seconds": 98.41463963699994, "exact": true, "speedup": 13.845739184024067}
+{"graph": "core plus two interchangeable leaves", "vertices": 1000, "parents": 780, "exact_single_signature": 356062200, "exact_total": 366354430, "types": 5, "seconds": 0.30167146500002673}
+{"animal":"fly","path":[48,224],"width":2,"ordered_parents":20716,"parents":10358,"timeout_seconds":120,"completed":false}

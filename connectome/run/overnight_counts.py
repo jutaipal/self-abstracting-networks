@@ -32,7 +32,7 @@ def shoulders(scores,peaks,n,norm):
             result[k]=above[0]
     return result
 
-def screen(job,rng,args,obs,n,norm):
+def screen(job,rng,args,obs,n,norm,observed_counts=None):
     import local_extension as le
     hub,mask,steps,_,emb,_,_,width=job[:8]
     d=hashlib.sha256()
@@ -43,7 +43,7 @@ def screen(job,rng,args,obs,n,norm):
     folder=Path(args.checkpoint)/d.hexdigest()[:24]
     folder.mkdir(parents=True,exist_ok=True)
     print('parent',n,'ordered embeddings',len(emb),'cache',folder,flush=True)
-    observed=le.counts(obs)
+    observed=le.counts(obs) if observed_counts is None else observed_counts
     totals=Counter(observed)
     paths=[]
     for start in range(0,args.draws,32):
@@ -89,6 +89,6 @@ def screen(job,rng,args,obs,n,norm):
             w.writerow([k,observed[k],mu,z/draws,group[k],int(k in peaks),shoulder.get(k),p])
             if k in peaks or k in shoulder:
                 rows.append((dict(path=k,kind='peak' if k in peaks else 'shoulder',shoulder_of=shoulder.get(k),observed=observed[k],expected=mu,excess=z/draws,
-                                  p=p,tests=len(totals),strata=strata,cache=folder.name),obs[k]))
+                                  p=p,tests=len(totals),strata=strata,cache=folder.name),obs[k] if obs is not None else None))
     os.replace(tmp,folder/'scores.tsv')
     return rows
