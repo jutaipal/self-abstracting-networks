@@ -28,6 +28,8 @@ Given the observations and assumptions, which mechanisms are distinguishable at 
 
 We propose **self-abstraction**: interleave quantitative fitting, feature discovery and reversible reconstruction of the representation. Pool supported computations, remove unnecessary degrees of freedom, and restore distinctions when evidence warrants them. Coordinated changes, sometimes involving temporary expansion followed by contraction, can open alternative paths. The aim is not merely faster minimisation of training loss, but a path towards better generalisation.
 
+**When should a network add a feature instead of revising an existing one?** A learner should be able to improve a strong feature without losing a weaker one that overlaps it. Our [matrix revision experiments](https://github.com/jutaipal/self-abstracting-networks/tree/matrix-feature-revision/benchmarks/matrix_revision) use patterns of co-activation associated with prediction errors to propose new features alongside existing ones. The network refits them jointly and can revert an unsupported addition. In a synthetic test, limiting feature movement alone hurt prediction, while allowing a related feature to emerge improved prediction and preserved more of the weaker effect. Whether this transfers to measured gene expression remains open.
+
 Reachability has four separately testable objectives:
 
 | Objective | Evidence required |
