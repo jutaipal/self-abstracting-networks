@@ -65,3 +65,7 @@ The leading hypothesis is that normalising before a forward–backward–forward
 ## 19 December 2026 · Matched branching experiment ready
 
 [Four matrix searches](branching/README.md) share a budget of 84 proposals each. The test reserves 100 fresh seeds and adds 128 independent nuisance dimensions in a separate paired check, because coordinate rescaling alone need not change a least-squares projection. All 18 CPU smoke cells completed across a pause and resume. Seven checks passed locally. CUDA validation and the full comparison are pending.
+
+## 20 December 2026 · Revising the parent helps on nested rules
+
+[100-seed GPU verification](branching/results/README.md). At 128 inputs reversible search lowered high-nuisance MSE from .0925 to .0387 against branching. The gain came from nested exceptions. With 128 extra nuisance coordinates the advantage disappeared. All four primary comparisons passed. Pure noise exposed overfitting.
