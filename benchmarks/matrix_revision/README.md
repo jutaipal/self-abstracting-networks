@@ -2,6 +2,10 @@
 
 20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [30-seed Linux replication](LARGER_801_830.md) · [Suggested main text](MAIN_TEXT.md)
 
+## Can a feature split, move or share a detector?
+
+[Competitive matrix routing](ROUTING.md) uses recurrent matrix products and rectification to revise the connections to a local detector bank. [Figure](routes.svg) · [Code](routing.py) · [Test results](routing_run.tsv). The controlled tests use supplied output signatures and synthetic profiles. The original fixed-width and one-addition experiments follow below.
+
 ## Objectives
 
 Autoseed supplies distinct motifs. Their responses can overlap, so an
