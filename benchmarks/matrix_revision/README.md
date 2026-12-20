@@ -2,6 +2,10 @@
 
 20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [30-seed Linux replication](LARGER_801_830.md) · [Suggested main text](MAIN_TEXT.md)
 
+## Does better prediction reveal the hidden effects?
+
+[The larger masking benchmark](FOG.md) learns the output profiles and tests three hidden weak components among 42 decoys. [Linux search](linux_fog.sh) · [30-seed results](fog_means.tsv) · [Paired contrasts](fog_paired.tsv). The staged model helped rare responses. Overall intervention skill still failed at extreme masking despite high predictive R².
+
 ## Can a weak shoulder survive repeated updates?
 
 [Learned inhibition](INHIBITION.md) uses a differentiable estimate of how easily another feature could compensate for a soft reduction of the current one. [Trajectories](inhibition.svg) · [Matrix code](inhibition.py) · [Results](inhibition_run.tsv). The new gate training and its tests use SciPy in addition to NumPy. The earlier experiments below still run on NumPy alone.
