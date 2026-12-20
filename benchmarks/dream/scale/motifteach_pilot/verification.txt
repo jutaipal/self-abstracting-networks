@@ -1,0 +1,7 @@
+PASS actual motifteach second-order autograd with 100 orientations (smoke test).
+PASS GEMM equals conv1d; exact channel deletion; synthetic orthogonal and collapsed vectors.
+PASS native C++ forward vs PyTorch (1024 rows, max abs error 1.2053823017499354e-07).
+PASS original and confirm central 80bp exact/RC disjoint; designed and confirm exact/RC disjoint.
+The initial score invocation failed because fast_predict.so shadowed fast_predict.py;
+renamed shared library to fast_predict_native.so, then scored all five frozen models.
+No labels were scored before this fix. Score run finished successfully.
