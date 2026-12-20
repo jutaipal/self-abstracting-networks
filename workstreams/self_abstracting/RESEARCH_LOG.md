@@ -121,3 +121,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R017 results
 
 [Fixed-model draws](experiments/sahu_sequence_map/sahu_r017/power.tsv): under the locked selected logit, the 2,663-pair panel favoured pooling 30.75% of the time. Positive interval 7.39%, either-sided 8.01%, equal-risk rejection 4.71%. [Shrinkage simulation](experiments/sahu_sequence_map/sahu_r017/shrinkage.tsv): half step improved expected log loss by .000156 at fitted strength, hard gate .000077. Under pure pooling the hard gate activated in 5.47%. Strong effects favoured near-full updates. [Real panels](experiments/sahu_sequence_map/sahu_r017/retrospective.tsv): no active update improved the reserve point estimate. These are conditional simulations and retrospective sensitivity analyses, with no new empirical validation.
+
+### R017 verification
+
+[Results, equations and runner](experiments/sahu_sequence_map/POWER_RESULTS.md). Four tests passed. Same-seed replay reproduced all ten numerical archives and four summary/metadata files byte for byte. Linux CPU wrapper with local inputs and feature cache matched the pilot and audit. The selected model itself implies a smaller expected gain than the earlier observed comparison, hence substantially lower projected power. No additional real holdout was used.
