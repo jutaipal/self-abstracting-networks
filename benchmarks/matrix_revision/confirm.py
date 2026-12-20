@@ -1,4 +1,5 @@
 """Fresh-seed check of fixed-angle discovery after inspecting replication.tsv."""
+import argparse
 import csv
 from pathlib import Path
 
@@ -39,11 +40,19 @@ def run(seed, case, n=768):
 
 
 if __name__ == "__main__":
-    with Path("confirmation.tsv").open("x", newline="") as f:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--first", type=int, default=701)
+    parser.add_argument("--seeds", type=int, default=10)
+    parser.add_argument("--n", type=int, default=768, help="rows per split")
+    parser.add_argument("--out", type=Path, default=Path("new_confirmation.tsv"))
+    args = parser.parse_args()
+    if args.n < 64 or args.seeds < 1:
+        parser.error("Use at least 64 rows per split and one seed")
+    with args.out.open("x", newline="") as f:
         writer = None
-        for seed in range(701,711):
+        for seed in range(args.first, args.first+args.seeds):
             for case in CASES:
-                for row in run(seed, case):
+                for row in run(seed, case, args.n):
                     if writer is None:
                         writer = csv.DictWriter(f, row.keys(), delimiter="\t", lineterminator="\n")
                         writer.writeheader()

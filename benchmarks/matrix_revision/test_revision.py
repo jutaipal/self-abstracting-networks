@@ -79,6 +79,19 @@ class MatrixTests(unittest.TestCase):
                 self.assertAlmostEqual(np.sum((s-d*np.sum(d*s))**2),
                                        1-(align*cosine)**2)
 
+    def test_learned_expansion(self):
+        from discovery import discover
+        from pilot import problem
+        x,y,_,a,_,_,_ = problem(493, "missing", 128)
+        args = (x[:128],y[:128],a,(x[128:256],y[128:256]))
+        for seed in [None, 912]:
+            m = discover(*args, random_seed=seed, mode="fixed")
+            self.assertTrue(np.isfinite(m.predict(x[256:])).all())
+            self.assertEqual(m.w.shape[1], 3+int(m.added))
+            self.assertTrue(0 <= m.proposal < 16)
+            np.testing.assert_array_equal(m.predict(x), discover(
+                *args, random_seed=seed, mode="fixed").predict(x))
+
     def test_repeat(self):
         self.assertEqual(list(evaluate(492,"missing",128)),
                          list(evaluate(492,"missing",128)))

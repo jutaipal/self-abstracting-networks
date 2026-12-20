@@ -1,3 +1,11 @@
+# Matrix feature revision research branch
+
+[Objectives and runnable code](benchmarks/matrix_revision/README.md) · [Theory of feature overlap](benchmarks/matrix_revision/THEORY.md) · [Results and limitations](benchmarks/matrix_revision/RESULTS.md) · [Suggested main README paragraph](benchmarks/matrix_revision/MAIN_TEXT.md)
+
+This branch tests when to adapt an existing feature and when to add another. In synthetic experiments a second strong component could displace a weaker detector. Limiting motion alone hurt prediction. Using residual co-activation to propose an additional detector improved recovery. Real expression tests remain open.
+
+---
+
 Under construction, AI generated repo with concept-level guidance from J. Taipale.
 
 The main current limitation of AI is lack of suitable data, but some architectural design choices and theoretical basis of the models used causes inefficient use of the available data, leading to the requirement of more data than what is information-theoretically needed for learning, and overfitting instead of learning rare features. This repo is an attempt to use AI to design better models that use "feature first" learning (close to the scientific approach used by humans), or "self-abstraction", which is intermediate between "feature first" and the holistic "end-to-end" learning used by AI. Self-abstraction can learn the features either during training or post hoc from the graph. In other words, the "feature first" is the human approach which separates algorithm and parameters, whereas the holistic "end-to-end" approach treats both as weights in a graph. Self-abstraction reorganises the features themselves — pooling, splitting or extending them — by discrete reversible edits that gradient descent on a fixed graph does not reliably reach: effectively a metaprogram that modifies the algorithm but fits the data. The repo contains "mechanism aware" benchmarks, code and math that is formalised.
