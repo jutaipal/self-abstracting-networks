@@ -1,0 +1,17 @@
+data/
+test_subset_ids/
+public_leaderboard_ids/
+motifteach/
+__pycache__/
+*.npz
+*.so
+*.log
+*.npy
+dream_scale_data.py
+dream_residual_leashed_model.json
+dream_position_results.fixed.json
+predict.cpp
+replay.py
+inputs.sha256
+exclusions.py
+score_assay.py
