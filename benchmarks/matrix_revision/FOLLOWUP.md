@@ -26,3 +26,20 @@ The number of extra computations for spectral discovery is not matched.
 A random direction can be adequate if joint fitting can rotate the new
 channel. A tie would weaken the case for spectral proposals. This is a
 small exploratory replication within a known simulation family.
+
+## Fixed limit check on seeds 701–710
+
+After inspecting replication.tsv the fixed 0.35 radian control looked
+stronger than the adaptive constraint. Compare it on fresh seeds with
+matched random proposals, ordinary versus conditional screening and a
+wider network given one additional free random feature from the start.
+The primary comparison is spectral versus random, both with fixed
+limits and conditional screening, in dominant_variant. Include the
+wide model as a test of the benefit over simply adding capacity.
+
+Use at most 24 update iterations for the three static architectures,
+and 12 before plus 12 after proposing a feature. The reference code
+repeats the deterministic initial fit when calling fit with a bank.
+Search and validation cost extra and only expansion models can use
+validation to revert. There is no claim of matched wall time.
+The wide model always has four channels, so added=0 means no edit.
