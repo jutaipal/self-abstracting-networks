@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Europe/London",
+  "chat_title": "Continue Find Sequence Modelling Competitions",
+  "model_family": "GPT-6.2",
+  "exact_model_variant": null,
+  "reasoning_effort": null,
+  "prompts": [
+    {
+      "role": "user",
+      "content": "OK, can we also try CNN with motifteach approach? if the teaching helps?\n[https://github.com/jutaipal/motifteach](https://github.com/jutaipal/motifteach)\ncould motifteach also be used to teach many motifs and try to separate them to orthogonal within the network?"
+    }
+  ],
+  "context": "DREAM sequence-to-expression benchmark; compare shared PWM initialized CNN with existing motifteach profile loss and contribution orthogonality, small pilot.",
+  "research_branch": "dream-motifteach-pilot",
+  "protocol_and_checkpoints_commit": "77d63501656478c39d9329748c437abdfa8a00ef",
+  "notes": "Exact UI variant, reasoning setting and chat identifier not verified."
+}
