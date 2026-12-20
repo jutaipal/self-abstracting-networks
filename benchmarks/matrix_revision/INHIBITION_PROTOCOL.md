@@ -37,3 +37,25 @@ retain null amplitudes, or improve a final score after transient loss.
 
 This is a small mechanism study with a fixed dictionary size and no
 real sequence data. A geometric guarantee is not assumed.
+
+## Frozen design before evaluation
+
+Each task has two input positions, output profiles supplied to all methods,
+and nominal starting amplitudes 10 and 1. In the swapped stress the initial
+amplitudes are reversed. The learner is informed by these priors. The
+training seeds 1041–1088 have random displacements, amplitudes and profile
+angles. Fit gates on 96 noisy fitting and 96 noisy query rows per task.
+The outer loss weights predictions at steps 1, 3, 8 by .05, .15, .80.
+Evaluate on 192 fitting and 192 independent test rows per seed. Do not
+pool the same seed across conditions. The primary comparison is gated
+versus tuned scalar damping on 'toward'. Also compare joint fixed damping,
+a block diagonal solve, a squared cosine cost, frozen positions, strength
+alone and a cosine-conditioned gate. One fixed penalty is illustrative.
+
+A transient fade is any signed weak amplitude below 0.5. A crossing means
+its centre went below 0.5, the initial midpoint. Measure worst inward
+motion from 1 and also report reversals of the two centres. Include
+initial and all eight updated states. Null and permuted responses ought
+to be allowed to fade. Score meaningful weak recovery by the error of
+the isolated predicted contribution on independent inputs. These
+thresholds are diagnostics only. All gates are trained by prediction.
