@@ -7,3 +7,9 @@
 2. OK do that
 
 The second prompt accepts the proposed test of automatic residual retention after family pooling. See R016 on `sahu-selective-residuals`.
+
+## 20 December 2026
+
+OK, please go on. give me code to run on my rtx3060 or cpu if you need more regular compute
+
+Continuation on `sahu-residual-power`, R017. Per-turn model variant and reasoning setting unverified.
