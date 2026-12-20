@@ -2,6 +2,10 @@
 
 20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [30-seed Linux replication](LARGER_801_830.md) · [Suggested main text](MAIN_TEXT.md)
 
+## Can a feature earn its place by improving prediction?
+
+[Predictive deletion and Linux runner](credit/README.md) · On 16 fresh synthetic seeds with rare activations at 48:1, conditional shrinkage lowered clean MSE by 69% compared with the previous staged model. At 120:1 the penalty sometimes silenced real weak effects. The value of repeated feedback remains open.
+
 ## Does better prediction reveal the hidden effects?
 
 [60-seed Linux results, figure and raw data](linux_analysis/README.md) · In the rare 48:1 case, staged fitting with inhibition and shrinkage cut clean MSE by 55%. At 120:1 with high overlap and 256 examples, R² reached 0.99978 while decoy responses still outweighed the hidden signal. Joint fitting with inhibition performed better in the primary case.
