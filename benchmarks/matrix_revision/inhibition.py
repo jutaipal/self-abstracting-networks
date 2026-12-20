@@ -66,7 +66,8 @@ def design(name,a,q,cos):
     return np.stack(cols,axis=-1)
 
 
-def unroll(x,y,b,mode="joint",theta=None,steps=NSTEP,initial=None,penalty=.02):
+def unroll(x,y,b,mode="joint",theta=None,steps=NSTEP,initial=None,penalty=.02,
+           memory=0.):
     """Batched recurrence. All modes use the same data, steps and learning rate.
 
     The optional initial tuple contains arrays of shape (batch,2).
@@ -80,6 +81,7 @@ def unroll(x,y,b,mode="joint",theta=None,steps=NSTEP,initial=None,penalty=.02):
     w,a = [np.broadcast_to(s,(len(x),2)) for s in ((START,AMP) if initial is None else initial)]
     if steps < 1 or not all(np.isfinite(t).all() for t in (x,y,b,w,a)):
         raise ValueError("Invalid data or step count")
+    anchor = w
     states = [(w,a)]
     trace = []
     for _ in range(steps):
@@ -101,6 +103,12 @@ def unroll(x,y,b,mode="joint",theta=None,steps=NSTEP,initial=None,penalty=.02):
             g = g*moving[:,None]*moving[None,:]
             drive = drive*moving
         system = g+np.eye(4)*np.repeat(damping,2,axis=1)[:,None,:]
+        # A local quadratic penalty on centre displacement. Its coefficient
+        # is frozen within the current solve, differentiable across solves.
+        spring = memory*damping
+        system[:,1::2,1::2] += np.eye(2)*spring[:,None,:]
+        drive = drive.astype(system.dtype,copy=False)
+        drive[:,1::2] -= spring*(w-anchor)
         change = .8*solve(system,drive)
         w = w+change[:,1::2]
         a = a+change[:,::2]

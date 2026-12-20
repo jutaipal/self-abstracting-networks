@@ -76,3 +76,7 @@ weak strength, null and permutation. Use a fresh paired set of 30 seeds
 1201–1230. Record both 8 and 64 steps. This study tests sensitivity
 within the simulation family. It is not an independent validation
 of the biological hypothesis.
+
+The scalar calibration optimum was on the original grid boundary of
+100. Extended and refined the grid for both methods before testing.
+Both calibration tables are included. No test scores informed this.
