@@ -2,6 +2,10 @@
 
 20 December 2026 · [Theory](THEORY.md) · [Protocol](PROTOCOL.md) · [Follow-up design](FOLLOWUP.md) · [Results](RESULTS.md) · [30-seed Linux replication](LARGER_801_830.md) · [Suggested main text](MAIN_TEXT.md)
 
+## Can a weak shoulder survive repeated updates?
+
+[Learned inhibition](INHIBITION.md) uses a differentiable estimate of how easily another feature could compensate for a soft reduction of the current one. [Trajectories](inhibition.svg) · [Matrix code](inhibition.py) · [Results](inhibition_run.tsv). The new gate training and its tests use SciPy in addition to NumPy. The earlier experiments below still run on NumPy alone.
+
 ## Can a feature split, move or share a detector?
 
 [Competitive matrix routing](ROUTING.md) uses recurrent matrix products and rectification to revise the connections to a local detector bank. [Figure](routes.svg) · [Code](routing.py) · [Test results](routing_run.tsv). The controlled tests use supplied output signatures and synthetic profiles. The original fixed-width and one-addition experiments follow below.
