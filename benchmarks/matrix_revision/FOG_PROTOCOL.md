@@ -44,3 +44,16 @@ Use development seeds outside the reported trials. Local pilot seeds
 across conditions as independent replicates. Keep raw metrics, settings,
 elapsed training time and paired differences. These simulations cannot
 establish generalisation to measurements or to previously unseen families.
+
+## Development and controls added before the pilot
+
+Development seed 1981 showed high R² with very poor intervention skill
+when observations were scarce. Include two additional stress cases with
+256 fitting examples, threshold 1.65, correlation .97 and ratios 4
+and 120. Use them as secondary diagnostics. A matched comparator sees
+the same 54 columns from the beginning but moves only the original nine
+directions. This separates learning order from extra degrees of freedom.
+Report intervention skill over all satellites, charging nonzero effects
+on decoys. The soft screen follows initial fitting and estimates the
+remaining candidate evidence by partial regression. The numerical
+constants and eight steps are frozen before the pilot.
