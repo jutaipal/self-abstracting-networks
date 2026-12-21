@@ -7,7 +7,7 @@ def contrasts(prefix,comparisons):
     assert df.groupby(['case','method']).size().eq(16).all()
     rows=[]
     for case,block in df.groupby('case'):
-        for metric in ['mse','false','weak','private','axes','private_axis','absent_weak','absent_private','ms']:
+        for metric in (['weak_axis'] if 'weak_axis' in block else [])+['mse','false','weak','private','axes','private_axis','absent_weak','absent_private','ms']:
             wide=block.pivot(index='seed',columns='method',values=metric)
             for model,base in comparisons:
                 d=wide[model]-wide[base]
