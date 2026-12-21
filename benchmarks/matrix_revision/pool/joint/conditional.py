@@ -24,6 +24,7 @@ def evidence(v,y,bank,kind):
     scales=np.sqrt((x*x).sum(1,keepdims=True)+1e-8)
     x=x/scales
     masks=np.array(list(product([0.,1.],repeat=p))) if kind=='average' else np.vstack([1-np.eye(p),np.ones(p)])
+    if kind=="polynomial": masks=np.column_stack((np.ones((8,p-3)),list(product([0.,1.],repeat=3))))
     z=masks[None,:,:,None]
     # Simultaneous rank-one conditional updates on all regularized Gram matrices
     gram=x.transpose(0,2,1)@x
