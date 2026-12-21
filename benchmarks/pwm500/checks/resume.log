@@ -1,0 +1,6 @@
+  epoch 1/2 val 595.6 best 595.6 fit 1.3s
+  epoch 2/2 val 603.31 best 595.6 fit 2.3s
+  epoch 1/2 val 595.6 best 595.6 fit 0.7s
+resume epoch 1
+  epoch 2/2 val 603.31 best 595.6 fit 1.7s
+PASS exact CPU replay from one completed epoch, method I

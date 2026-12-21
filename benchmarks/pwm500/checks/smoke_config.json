@@ -1,0 +1,61 @@
+{
+  "stage": "smoke",
+  "grid": [
+    [
+      41000,
+      32,
+      "base",
+      "ABCDEFGHI"
+    ],
+    [
+      41000,
+      32,
+      "permutation",
+      "I"
+    ],
+    [
+      41000,
+      32,
+      "affinity",
+      "C"
+    ],
+    [
+      41000,
+      32,
+      "pairs",
+      "C"
+    ],
+    [
+      41000,
+      32,
+      "shuffled",
+      "E"
+    ],
+    [
+      41000,
+      32,
+      "early",
+      "I"
+    ]
+  ],
+  "cfg": {
+    "batch": 8,
+    "epochs": 2,
+    "test": 96,
+    "val": 48,
+    "reps": 1
+  },
+  "source": "2a6c7c24afb0614ed418c9f02b68845adebf38f80f6cebabbcd5de804eaacb59",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "device": "cpu",
+  "teacher": "0.1.0",
+  "code": {
+    "data.py": "718ad60cd0e1c1b68f54ac917284e94837a32203828fa52ec086acb0d8cd7548",
+    "fit.py": "92f3936dc9dbb11ca1c7efb6ed48d8617f91b1f87ed089adb40452e21867f274",
+    "metrics.py": "300da10592a2b8e4a411c219524afe59046b13ea315c2b9620d13043898a4adc",
+    "models.py": "6c588674d86ec3674fcc9601217b33e05f4d4396805eb0328ed142abfe7fa9b1",
+    "run.py": "db54574ff60e202cfd1652903837cc3b4ebe49b6a04978fa5703550ffd4e1316"
+  }
+}
