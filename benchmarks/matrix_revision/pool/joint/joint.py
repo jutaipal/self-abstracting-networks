@@ -62,7 +62,7 @@ def fit(x,y,v,rv,method,order):
         a=revise(x,y,w)
         b=revise(x,y-proj(x,a)) if method!='pooled' else zero
     return calibrate(v,rv,a,b),w
-def trial(seed,case,audit=None):
+def trial(seed,case,audit=None,methods=None,learner=fit):
     n=192 if case=='small' else 384
     g=np.random.default_rng(seed)
     group=g.permutation(T)//4
@@ -97,9 +97,9 @@ def trial(seed,case,audit=None):
         for k in range(j+1,3):h[:,:,k]-=s*dot(weights,h[:,:n,k])
     base=time.perf_counter()-start
     order=g.permutation(T)
-    for method in ['local','peer','stack','pooled','shuffle','joint','subtract','sharp','inclusive','fifth']:
+    for method in methods or ['local','peer','stack','pooled','shuffle','joint','subtract','sharp','inclusive','fifth']:
         start=time.perf_counter()
-        b,w=fit(x[:,:n],resid[:,:n],x[:,n:-E],resid[:,n:-E],method,order)
+        b,w=learner(x[:,:n],resid[:,:n],x[:,n:-E],resid[:,n:-E],method,order)
         if audit is not None: audit(method,u,beta,b)
         ms=1000*(base+time.perf_counter()-start)
         pred=(y-resid)[:,-E:]+proj(x[:,-E:],b)
@@ -115,6 +115,7 @@ def trial(seed,case,audit=None):
             matches.append((c[ii,jj]>.5)&(np.sign(e[i,top[jj]])==np.sign(beta[i])))
         yield dict(seed=seed,case=case,n=n,method=method,mse=((pred-clean[:,-E:])**2).mean(),
             weak=ok[:,2].mean() if case!='perm' else np.nan,private=ok[:,3].mean() if case!='perm' else np.nan,
+            private_axis=np.mean(np.asarray(matches)[:,3]) if case!="perm" else np.nan,
             axes=np.mean(matches)*4 if case!='perm' else np.nan,
             false=2*(other**2).sum()/T,ms=ms,
             mass=np.sum(w*(group[:,None]==group))/T if w is not None else np.nan)
