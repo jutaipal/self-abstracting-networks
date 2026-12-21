@@ -88,3 +88,14 @@ class Tests(unittest.TestCase):
             result=joint(train,k,edge.tau,"tangent")
         for u,v in zip(result,ref):
             np.testing.assert_allclose(u,v,atol=1e-7)
+    def test_replay_and_isolation(self):
+        train,val,(x,u,y,mu),k,*_=shifted(6097,WIDE)
+        x0,u0,y0=train
+        assert not np.shares_memory(x,x0)
+        rng=np.random.default_rng(660)
+        order=np.r_[np.arange(k),rng.permutation(np.arange(k,x0.shape[1]))]
+        for name in ("tangent","screen"):
+            w,b,o=joint(train,k,WIDE.tau,name)
+            ww,bb,oo=joint((x0[:,order],u0[:,order],y0),k,WIDE.tau,name)
+            for l,r in ((w[order],ww),(b[order],bb),(o,oo)):np.testing.assert_allclose(l,r,atol=1e-8)
+            for z,zz in zip((w,b,o),joint(train,k,WIDE.tau,name)):np.testing.assert_array_equal(z,zz)

@@ -3,7 +3,7 @@ import numpy as np
 from explore import activate,centre,diagprod,EPS,GPRIOR,ANGLE
 from attention import prep,revise_anchor,product_inverse,direct,NODES
 
-TANGENT=("tangent","score_only","still","damped","five","exact")
+TANGENT=("screen","tangent","score_only","still","damped","five","exact")
 JOINT=TANGENT+("joint","point","attenuated","joint_dense","conditional","feedback")
 
 
@@ -72,10 +72,15 @@ def joint(train,k,tau,mode):
     nuisance=np.column_stack((h,d)) if mode in TANGENT else h
     nodes=np.zeros(1) if mode in ("point","still") else NODES
     if mode=="five":nodes=NODES[::2]
-    val=x[:,k:,None]*np.cos(nodes)+u[:,k:,None]*np.sin(nodes)
+    angles=nodes
+    if mode=="screen":
+        current=centre(activate(x[:,k:],u[:,k:],np.zeros(m-k),tau)[0])
+        _,permission=attend_bank(nuisance,y,current[:,:,None],np.zeros(1),inv)
+        angles=permission[:,None]*nodes
+    val=x[:,k:,None]*np.cos(angles)+u[:,k:,None]*np.sin(angles)
     bank=centre(.1*np.logaddexp(0.,10*(val-tau)))
     weights,prob=attend_bank(nuisance,y,bank,nodes,inv,mode)
-    wc=weights@nodes
+    wc=np.sum(weights*angles,axis=1)
     if mode in ("attenuated","damped"):wc=prob*wc
     f=centre(activate(x[:,k:],u[:,k:],wc,tau)[0])
     bc=joint_head(h if mode=="score_only" else nuisance,y,f,prob,inv,mode)

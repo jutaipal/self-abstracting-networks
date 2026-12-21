@@ -24,7 +24,9 @@ WIDE=replace(edge,case="wide")
 PANELS["attn"]=(6101,8,DEV+(WIDE,),ATTN+("anchor_low","split","fixed"))
 
 PANELS["joint"]=(6101,8,DEV+(WIDE,),JOINT[len(TANGENT):])
-PANELS["tangent"]=(6101,8,(hard,edge,WIDE),TANGENT)
+PANELS["tangent"]=(6101,8,(hard,edge,WIDE),TANGENT[1:])
+CONFIRM=(hard,replace(edge,case="mid",n=512),edge,WIDE,PILOT[1],DEV[2],DEV[3])
+PANELS["confirm"]=(7101,16,CONFIRM,BASELINES+("anchor_low","split","fixed","tangent","still","damped","screen","exact"))
 
 def measure(seed,p,modes):
     source=shifted if p.case.startswith("wide") else generate
