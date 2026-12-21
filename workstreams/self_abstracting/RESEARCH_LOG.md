@@ -165,3 +165,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R019 results
 
 [Report and usage](experiments/r018/R019_RESULTS.md). 320 paired evaluations, 16 fresh synthetic seeds, identical replay. Held-out reconstruction error ≤5.33e−15. With ridge 1e−8 peak orthonormality defect .00894 in prediction space and ≤5.27e−10 after augmentation. Relative to R018b the full filter added one weak interaction in competing runs and lost one in shared runs. Mean excess MSE increased slightly in all signal conditions, despite improving over diagonal shrinkage. No consistent discovery gain. Leave the filter optional.
+
+### R018 Linux replication — 21 December 2026
+
+[Workstation report and raw outputs](experiments/r018/workstation/RESULTS.md). All 21,120 fits returned, 128 fresh seeds at each of 256/512/1024. Second residual axis improved competing prediction, but rank-two regression recovered more weak mechanisms and met the joint target more frequently (101/128 vs 97/128). Two-axis recurrence provided little beyond one pass. Permuted false family rates exceeded nominal calibration. No additional Sahu computation. Archive checkpoints remain in the uploaded archive; per-fit tables and metadata committed.

@@ -1,0 +1,33 @@
+{
+  "second": true,
+  "seed": 18200,
+  "count": 128,
+  "sizes": [
+    256,
+    512,
+    1024
+  ],
+  "cases": [
+    "shared",
+    "unrelated",
+    "competing",
+    "null",
+    "permuted"
+  ],
+  "python": "3.10.4 (main, Mar 31 2022, 08:41:55) [GCC 7.5.0]",
+  "numpy": "1.24.2",
+  "scipy": "1.14.1",
+  "sklearn": "1.7.2",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "code": {
+    "matrix.py": "0a059a37d9ba611c50a8f3c115ece2dd8cbe3878a27fef77615cb786bebcf62c",
+    "study.py": "540f5302ced254a41a63db65401327a96c3d30bc51816c2aa71a41a86389dc2d",
+    "run.py": "cbd1d4ecc19d07bb176c494cf3ec54aef6caa6d0ab191acf0fd72799dd20db95",
+    "second.py": "531200f7f038d2dabfd3f8c17339524c9668b1ddb83157d4ecd41c82d385c78a"
+  }
+}
