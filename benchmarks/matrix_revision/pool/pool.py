@@ -31,7 +31,7 @@ def signature(x,y):
 def shrink(b,var,cut=6):
     return b*expit(.5*b*b/(var+1e-10)-cut)
 
-def estimate(x,y,w,private=True,steps=4,agreement=False,cut=6):
+def estimate(x,y,w,private=True,steps=4,agreement=False,cut=6,covariance=False):
     n=x.shape[1]
     b=np.zeros((T,P))
     for _ in range(steps):
@@ -45,7 +45,10 @@ def estimate(x,y,w,private=True,steps=4,agreement=False,cut=6):
             a=(w+q*np.eye(T))/(1+q)
             mu=a@d
             scatter=a@(d*d)-mu*mu
-            shared=shrink(mu,(a*a)@var,cut+.5*scatter/((a*a)@var+1e-10))
+            variance=(a*a)@var
+            if covariance:
+                variance=((a@r)**2).sum(1,keepdims=True)/(n*n)
+            shared=shrink(mu,variance,cut+.5*scatter/(variance+1e-10))
         b=shared+shrink(d-shared,var,cut) if private else shared
     return b
 
@@ -55,21 +58,28 @@ def trial(seed,n,case,keep=None):
     idx=g.permutation(P)
     beta=np.zeros((T,P))
     for i in range(T):
-        k=i if case=='unrelated' else group[i]
+        k=i if case.endswith('unrelated') else group[i]
         beta[i,idx[7*k:7*k+7]]=[.55,-.5,.45,-.4,.18,-.18,.18]
         beta[i,idx[120+i]]=.42
     if case=='reverse':
         for i in range(T):
             if i%4==0: beta[i,idx[7*group[i]]]*=-1
     m=n+384
-    x=g.standard_normal((T,m,P))
+    aligned=case.startswith('aligned')
+    x=np.broadcast_to(g.standard_normal((1,m,P)),(T,m,P)) if aligned else g.standard_normal((T,m,P))
     r,z=g.normal(size=(2,T,m))
     t=np.tanh(r)
     h=np.stack([np.ones_like(t),t,z*(1-t*t)],2)
     root=120*np.tanh(r+(.08 if case=='misspec' else .02)*z)
     clean=root+mv(x,beta)
     noise=g.normal(size=r.shape)
+    if aligned and case!='aligned':
+        noise=np.sqrt(.4)*noise+np.sqrt(.6)*g.normal(size=(1,m))
     y=clean+noise
+    if case=='aligned_perm':
+        y[:,:n]=root[:,:n]+(y-root)[:,g.permutation(n)]
+        beta*=0
+        clean=root
     if case=='perm':
         y[:,:n]=root[:,:n]+g.permuted((y-root)[:,:n],axis=1)
         beta*=0
@@ -83,7 +93,7 @@ def trial(seed,n,case,keep=None):
     oracle=(group[:,None]==group).astype(float)-np.eye(T)
     oracle/=3
     order=g.permutation(T)
-    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle','agree','agree_strict','local_strict','agree_shuffled','agree_split','agree_only']:
+    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle','agree','agree_strict','local_strict','agree_shuffled','agree_split','agree_only']+(['cov','cov_strict'] if aligned else []):
         if keep and method not in keep: continue
         start=time.perf_counter()
         w=None
@@ -107,7 +117,8 @@ def trial(seed,n,case,keep=None):
                 w=signature(xt,u)
                 if method.endswith('shuffled'): w=w[order][:,order]
             b=estimate(xt,u,w,not method.endswith('only'),1 if method=='one_step' else 4,
-                       method.startswith('agree'),8 if method.endswith('strict') else 6)
+                       method.startswith(('agree','cov')),8 if method.endswith('strict') else 6,
+                       method.startswith('cov'))
         ms=1000*(time.perf_counter()-start+base)
         err=(b-beta)**2
         def rec(mask):
