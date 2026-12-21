@@ -111,6 +111,8 @@ def evaluate(job,p,cfg,n,case,meth,f,pack):
     dump(job/'metrics.json',stat)
 
 def archive(root,jobs):
+    from report import report
+    report(root)
     rows=[]
     for key in jobs:
         p=root/key/'metrics.json'

@@ -59,7 +59,7 @@ class Net(nn.Module):
         z=F.layer_norm(z,(M,))
         extra=0
         if self.method=='B':
-            tokens=F.adaptive_avg_pool1d(F.silu(s.sum(1)),16)
+            tokens=F.silu(s.sum(1)).unfold(2,16,15).mean(-1)
             t=self.project(tokens).transpose(1,2)+self.pos
             a=self.attend(t,t,t,need_weights=False)[0]
             extra=self.out((a+t).mean(1))
