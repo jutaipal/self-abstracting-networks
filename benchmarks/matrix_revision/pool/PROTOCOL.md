@@ -1,0 +1,5 @@
+# Learn pooling from predictive signatures
+Before pilot. New synthetic task, not directly comparable to the earlier single-output panel.
+Test if a smooth task attention matrix estimated from residual feature responses can transfer weak effects while a local innovation term restores private effects.
+16 contexts with independent observations, 512 candidate dimensions, shuffled shared effects, private effects, nonlinear dominant nuisance of amplitude 120 versus unit noise. No group labels supplied except to an oracle diagnostic.
+Use fresh independent test observations. Report clean test MSE, coefficient recovery (squared intervention error below half the true squared effect), total squared null coefficients per context, and timing separately. Compare to local shrinkage, uniform pooling, shuffled attention, no private correction, dense regression and oracle groups. Stress unrelated contexts, permuted residuals and an inaccurate dominant predictor. Check attention learned from disjoint observations. Pilot seeds 1–4, confirmation seeds 21001–21032, paired by seed. Primary comparison learned versus local at n=192. Preserve failures.
