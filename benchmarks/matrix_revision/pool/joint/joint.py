@@ -70,6 +70,10 @@ def trial(seed,case,audit=None,methods=None,learner=fit):
     axes=np.linalg.qr(g.normal(size=(T,D,15)))[0]
     u=np.stack([axes[k][:,[0,1,2,3+i]] for i,k in enumerate(group)])
     beta=np.tile([.65,-.42,.22,.30],(T,1))
+    if case=='mixed':
+        for family in range(T//4):
+            ix=np.flatnonzero(group==family)
+            beta[ix,2:]*=np.array([[0,0],[0,1],[1,0],[1,1]])
     if case=='flip':beta[::3,0]*=-1
     m=(u*beta[:,None,:])@u.transpose(0,2,1)
     N=n+V+E
@@ -105,7 +109,7 @@ def trial(seed,case,audit=None,methods=None,learner=fit):
         pred=(y-resid)[:,-E:]+proj(x[:,-E:],b)
         eff=np.diagonal(u.transpose(0,2,1)@b@u,axis1=1,axis2=2)
         ok=(eff-beta)**2<.5*beta**2
-        other=b-(u*eff[:,None,:])@u.transpose(0,2,1) if case!='perm' else b
+        other=b-(u*(eff*(beta!=0))[:,None,:])@u.transpose(0,2,1) if case!='perm' else b
         e,p=np.linalg.eigh(b)
         matches=[]
         for i in range(T):
@@ -113,9 +117,16 @@ def trial(seed,case,audit=None,methods=None,learner=fit):
             c=(u[i].T@p[i][:,top])**2
             ii,jj=linear_sum_assignment(-c)
             matches.append((c[ii,jj]>.5)&(np.sign(e[i,top[jj]])==np.sign(beta[i])))
-        yield dict(seed=seed,case=case,n=n,method=method,mse=((pred-clean[:,-E:])**2).mean(),
-            weak=ok[:,2].mean() if case!='perm' else np.nan,private=ok[:,3].mean() if case!='perm' else np.nan,
-            private_axis=np.mean(np.asarray(matches)[:,3]) if case!="perm" else np.nan,
+        present=beta!=0
+        def retained(field,j):
+            return field[present[:,j],j].mean() if present[:,j].any() else np.nan
+        extra={}
+        if case=='mixed':
+            extra=dict(absent_weak=np.mean(eff[~present[:,2],2]**2),
+                       absent_private=np.mean(eff[~present[:,3],3]**2))
+        yield dict(seed=seed,case=case,n=n,method=method,**extra,mse=((pred-clean[:,-E:])**2).mean(),
+            weak=retained(ok,2),private=retained(ok,3),
+            private_axis=retained(np.asarray(matches),3),
             axes=np.mean(matches)*4 if case!='perm' else np.nan,
             false=2*(other**2).sum()/T,ms=ms,
             mass=np.sum(w*(group[:,None]==group))/T if w is not None else np.nan)
