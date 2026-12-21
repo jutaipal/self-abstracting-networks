@@ -53,7 +53,7 @@ def synth(seed,n):
 def score(x,m):
     return ((x@m)*x).sum(1)
 
-def run(source,seed,n,data,perm):
+def run(source,seed,n,data,perm,inspect=None):
     x,y,truth,clean=data
     y=y.copy()
     if perm:
@@ -76,6 +76,7 @@ def run(source,seed,n,data,perm):
     r=y[:n]-linear[:n]
     base=time.perf_counter()-start
     def row(method,pred,m,seconds):
+        if inspect is not None and method!="linear": inspect(method,m)
         target=y[test] if clean is None else clean[test]
         err=np.mean((pred[test]-target)**2)
         out=dict(source=source,seed=seed,n=n,perm=int(perm),method=method,mse=err,
