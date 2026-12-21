@@ -1,0 +1,10 @@
+[
+  {
+    "date": "2026-12-21",
+    "model_variant": "GPT-6 Codex",
+    "effort": null,
+    "source": "current user turn",
+    "text": "stay in the matrix world, preferentially express things as matrix multiplications. Can you find matrix computation that separates residuals from more general predictions (optimally irrespective of their level of abstraction) and keeps features orthogonal, and allows them to fragment or merge. I want fully differentiable. Could have 3 matrices, one for residuals, another for preserving orthogonality. Or even as many residual matrices as there are features, that would somehow be analysed. Have the chain of thought in Lean4 or Russian if that helps. Use Finnish if you get lost.",
+    "context": "Continuation of matrix-exploration at 2d0856f0ae6f7139f425847ce102c7739851679a. Research on matrix-orthogonal-residuals."
+  }
+]
