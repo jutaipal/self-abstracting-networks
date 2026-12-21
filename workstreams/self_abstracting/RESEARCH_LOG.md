@@ -141,3 +141,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R018b protocol
 
 [Second direction](experiments/r018/SECOND.md). A dominant competing family can hide another group in the residual. Use a smooth orthogonal initialisation and power iteration in that complement. Freeze fresh seeds 18100–18123 and compare against matched two-axis and conventional controls. Prediction and independent confirmation remain separate endpoints.
+
+### R018b implementation
+
+[Complement model](experiments/r018/second.py) and [audit](experiments/r018/audit.py). Four tests passed, including reconstruction and complex-step vs finite-difference derivatives for both models. Competing seed 18000 reproduced 31 arrays exactly. Supplementary [null audit](experiments/r018/pilot/null_signs.tsv) averaged 7.28% family error for the first recursive model across 16 null designs and all context sign flips. Flips share the same underlying scores, so these are 16 independent units. Check on fresh seeds. Optional PyTorch check supplied but not executed.

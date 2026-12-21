@@ -38,6 +38,25 @@ class Checks(unittest.TestCase):
         fd = (step(1e-6)-step(-1e-6))/2e-6
         self.assertLess(np.linalg.norm(fd-cs)/np.linalg.norm(cs),1e-6)
 
+    def test_nested(self):
+        from second import nested,predict_nested
+        z = geometry(self.g,self.x,self.y)[-1]
+        score,u,v,gates,m,m2,p = nested(z)
+        np.testing.assert_allclose((u*v).sum(1),0,atol=1e-12)
+        np.testing.assert_allclose(m+m2+p,z,atol=1e-12)
+        for a,b in [(m,m2),(m2,p),(m,p)]:
+            np.testing.assert_allclose((a*b).sum(1),0,atol=1e-12)
+        z[3] *= 6
+        np.testing.assert_allclose(nested(z)[2][3],v[3],atol=1e-12)
+        args = [self.g,self.x,self.y,self.parts[-1][0][:32],self.parts[-1][1][:32]]
+        rng = np.random.default_rng(17993)
+        delta = [rng.normal(size=a.shape) for a in args]
+        def step(t,analytic=False):
+            return predict_nested(*(a+t*b for a,b in zip(args,delta)),analytic=analytic)
+        cs = step(1j*1e-20,True).imag/1e-20
+        fd = (step(1e-6)-step(-1e-6))/2e-6
+        self.assertLess(np.linalg.norm(fd-cs)/np.linalg.norm(cs),1e-6)
+
     def test_replay_and_splits(self):
         a,b = evaluate(17992,512,'shared')
         c,d = evaluate(17992,512,'shared')

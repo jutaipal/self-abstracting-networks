@@ -35,13 +35,14 @@ def summarize(out, rows):
     for r in rows:
         groups.setdefault((r['n'],r['case'],r['method']),[]).append(r)
         runs.setdefault((r['seed'],r['case'],r['method']),[]).append(r)
+    reference = "recursive2" if rows[-1]["method"]=="recursive2" else "recursive"
     summary, paired, costs = [], [], []
     for (n,case,method),data in groups.items():
         key = dict(n=n,case=case,method=method,seeds=len(data))
         m = np.array([[r[f] for f in FIELDS] for r in data])
         summary.append(dict(**key,**dict(zip(FIELDS,m.mean(0)))))
-        if method != 'recursive':
-            ref = groups[n,case,'recursive']
+        if method != reference:
+            ref = groups[n,case,reference]
             assert [r['seed'] for r in data] == [r['seed'] for r in ref]
             deltas = np.array([[r[f] for f in FIELDS] for r in ref])-m
             row = key.copy()
@@ -66,6 +67,7 @@ def summarize(out, rows):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('out',type=Path)
+    p.add_argument('--second',action='store_true')
     p.add_argument('--seed',type=int,default=18000)
     p.add_argument('--count',type=int,default=16)
     p.add_argument('--sizes',type=int,nargs='+',default=[512])
@@ -77,12 +79,12 @@ def main():
     out = args.out
     ck = out/'checkpoints'
     ck.mkdir(exist_ok=True,parents=True)
-    params = dict(seed=args.seed,count=args.count,sizes=args.sizes,cases=list(CASES),
+    params = dict(second=args.second,seed=args.seed,count=args.count,sizes=args.sizes,cases=list(CASES),
         python=sys.version,numpy=np.__version__,scipy=scipy.__version__,
         sklearn=sklearn.__version__,platform=platform.platform(),
         threads={k:os.getenv(k) for k in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS')},
         code={f:hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest()
-              for f in ('matrix.py','study.py','run.py')})
+              for f in ('matrix.py','study.py','run.py','second.py')})
     manifest = out/'parameters.json'
     if manifest.exists() and json.loads(manifest.read_text())!=params:
         raise ValueError('different run parameters or source, choose a new output directory')
@@ -94,14 +96,14 @@ def main():
     for i,(seed,n,case) in enumerate(jobs,1):
         file = ck/f'{seed}_{n}_{case}.npz'
         if not file.exists():
-            data,raw = evaluate(seed,n,case)
+            data,raw = evaluate(seed,n,case,args.second)
             tmp = file.with_suffix('.tmp')
             with tmp.open('wb') as f:
                 np.savez_compressed(f,rows=json.dumps(data),**raw)
             tmp.replace(file)
         with np.load(file,allow_pickle=False) as f:
             data = json.loads(f['rows'].item())
-        assert len(data)==8 and all((r['seed'],r['n'],r['case'])==(seed,n,case) for r in data)
+        assert len(data)==(11 if args.second else 8) and all((r['seed'],r['n'],r['case'])==(seed,n,case) for r in data)
         rows.extend(data)
         elapsed = time.monotonic()-start
         print(f'{i}/{len(jobs)} {i/len(jobs):.1%} {seed} {n} {case} '

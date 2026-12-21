@@ -94,7 +94,7 @@ def tune(g,x,y,kind):
     return c, fit, losses
 
 
-def evaluate(seed,n,case):
+def evaluate(seed,n,case,second=False):
     parts, labels, direction, beta = sample(seed,n,case)
     (g,x,y,_), (gc,xc,yc,_), (gt,xt,yt,mt) = parts
     ac,bc,hc,rc,dc,zc = geometry(gc,xc,yc)
@@ -103,7 +103,11 @@ def evaluate(seed,n,case):
     prep = perf_counter_ns()-start
     raw = dict(z=z, zc=zc, d=d, dc=dc, labels=labels, beta=beta, axis=direction)
     rows = []
-    for method in ('feature','ridge','group_lasso','row_eb','rrr','once','merge','recursive'):
+    methods = ('feature','ridge','group_lasso','row_eb','rrr','once','merge','recursive')
+    if second:
+        from second import nested
+        methods += ('rrr2','once2','recursive2')
+    for method in methods:
         start = perf_counter_ns()
         c = -1
         align = -1.
@@ -114,6 +118,15 @@ def evaluate(seed,n,case):
             score = fit(h,r,c)/d[:,None]
         elif method == 'row_eb':
             score = z * (.8*prob((z*z).sum(1), K, 4, .22))[:,None]
+        elif method == 'rrr2':
+            v = np.linalg.svd(h@(d[:,None]*z), full_matrices=False)[2][:2]
+            score = (z@v.T)@v
+        elif method in ('once2','recursive2'):
+            score,u,v,gates,_,_,_ = nested(z,0 if method=='once2' else 3)
+            raw[method+'_axis'] = u
+            raw[method+'_second'] = v
+            raw[method+'_gates'] = gates
+            align = ((u@direction)**2+(v@direction)**2).mean()
         elif method == 'rrr':
             v = np.linalg.svd(h@(d[:,None]*z), full_matrices=False)[2][0]
             score = (z@v)[:,None]*v
