@@ -5,6 +5,8 @@ from pathlib import Path
 from dataclasses import asdict,replace
 import numpy as np
 from explore import fit,BASELINES,ARMS,activate
+from attention import attention, ATTN
+from shift import shifted
 from experiment import PILOT, evaluate
 from fog_cases import generate,Setting
 import fog_model as fm
@@ -17,8 +19,12 @@ hard=PILOT[3]
 DEV=(hard,edge,replace(edge,case="perm",permute=True),replace(edge,case="null120",null=True))
 PANELS={"dev":(6101,8,DEV,BASELINES+ARMS)}
 
+WIDE=replace(edge,case="wide")
+PANELS["attn"]=(6101,8,DEV+(WIDE,),ATTN+("anchor_low","split","fixed"))
+
 def measure(seed,p,modes):
-    train,val,(x,u,y,mu),k,(ids,ang),live,xp,up,target=generate(seed,p)
+    source=shifted if p.case.startswith("wide") else generate
+    train,val,(x,u,y,mu),k,(ids,ang),live,xp,up,target=source(seed,p)
     f=p.families
     a=k-f
     scale=np.mean((y-train[2].mean(0))**2)
@@ -29,6 +35,8 @@ def measure(seed,p,modes):
         if mode in fm.MODES:
             w,b,offset,at,*_=fm.fit(mode,train,val,k,p.tau)
             assert np.array_equal(at,np.arange(len(w)))
+        elif mode in ATTN:
+            w,b,offset=attention(train,k,p.tau,mode)
         elif mode in pc.WARM:
             w,b,offset=pc.fit_new(mode,train,None,k,p.tau)
         else:
@@ -72,7 +80,7 @@ def run(name,workers,partial=False):
     out=Path(name)
     folder=out/"cells"
     folder.mkdir(exist_ok=True,parents=True)
-    sources=["pilot.py","explore.py","../fog_model.py","../gates.json","../fog_cases.py","../credit/experiment.py","../credit/predictive.py","../credit/report.py"]
+    sources=["attention.py","shift.py","pilot.py","explore.py","../fog_model.py","../gates.json","../fog_cases.py","../credit/experiment.py","../credit/predictive.py","../credit/report.py"]
     config=dict(first=first,count=count,cases=[asdict(p) for p in cases],modes=list(modes),
                 python=platform.python_version(),numpy=np.__version__,workers=workers,
                 sources={s:hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in sources})

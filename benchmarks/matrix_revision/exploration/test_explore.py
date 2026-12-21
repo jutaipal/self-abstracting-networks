@@ -42,3 +42,26 @@ class Tests(unittest.TestCase):
         def slope(eps):return (f(eps)-f(-eps))/(2*eps)
         np.testing.assert_allclose(slope(1e-5),slope(5e-6),rtol=1e-4,atol=1e-5)
         np.testing.assert_array_equal(f(0),f(0))
+    def test_shift(self):
+        from shift import shifted
+        train,val,(x,u,y,mu),k,(ids,ang),live,xp,up,t=shifted(6100,WIDE)
+        original=generate(6100,WIDE)
+        z=original[2]
+        for aa,bb in ((train[2],original[0][2]),(val[2],original[1][2]),(y,z[2]),(mu,z[3])):
+            np.testing.assert_array_equal(aa,bb)
+        def h(x,u,w):return activate(x,u,w,WIDE.tau)[0]
+        np.testing.assert_allclose(h(x[:,ids],u[:,ids],ang),h(z[0][:,ids],z[1][:,ids],original[4][1]),atol=1e-12)
+        f=WIDE.families
+        np.testing.assert_allclose(h(xp[:,live],up[:,live],ang[f:]),h(original[6][:,live],original[7][:,live],original[4][1][f:]),atol=1e-12)
+    def test_products(self):
+        from unittest.mock import patch
+        from attention import product_inverse
+        rng=np.random.default_rng(88)
+        z=rng.normal(size=(24,9))
+        a=z.T@z
+        np.testing.assert_allclose(product_inverse(a)@a,np.eye(9),atol=1e-10)
+        train,_,_,k,*_=generate(6099,edge)
+        dense=attention(train,k,edge.tau,"dense")
+        with patch("numpy.linalg.solve",side_effect=AssertionError):
+            alt=attention(train,k,edge.tau,"attend")
+        for u,v in zip(alt,dense):np.testing.assert_allclose(u,v,atol=1e-8)
