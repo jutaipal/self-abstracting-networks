@@ -1,0 +1,122 @@
+"""OPENBLAS_NUM_THREADS=1 python pool.py pilot | confirm"""
+import sys,time
+import numpy as np
+import pandas as pd
+from scipy.special import expit, softmax
+
+T,P=16,512
+
+def mv(x,b):
+    return (x@b[...,None])[...,0]
+
+
+def residual(h,y):
+    c=np.zeros((T,3))
+    basis=[]
+    for j in range(3):
+        v=np.eye(3)[j][None].repeat(T,0)
+        for w in basis:
+            v-=w*(mv(h,w)*mv(h,v)).sum(1,keepdims=True)
+        v/=np.sqrt((mv(h,v)**2).sum(1,keepdims=True)+1e-12)
+        basis.append(v)
+        c+=v*(mv(h,v)*y).sum(1,keepdims=True)
+    return c
+
+def signature(x,y):
+    s=mv(x.transpose(0,2,1),y)/np.sqrt((y*y).sum(1,keepdims=True)+1e-12)
+    a=s*expit(.5*s*s-5)
+    a/=np.sqrt((a*a).sum(1,keepdims=True)+1e-6)
+    return softmax(10*(a@a.T)-1e4*np.eye(T),axis=1)
+
+def shrink(b,var):
+    return b*expit(.5*b*b/(var+1e-10)-6)
+
+def estimate(x,y,w,private=True,steps=4):
+    n=x.shape[1]
+    b=np.zeros((T,P))
+    for _ in range(steps):
+        r=y-mv(x,b)
+        d=b+mv(x.transpose(0,2,1),r)/n
+        var=(r*r).mean(1,keepdims=True)/n
+        shared=0 if w is None else shrink(w@d,(w*w)@var)
+        b=shared+shrink(d-shared,var) if private else shared
+    return b
+
+def trial(seed,n,case):
+    g=np.random.default_rng(seed)
+    group=g.permutation(T)//4
+    idx=g.permutation(P)
+    beta=np.zeros((T,P))
+    for i in range(T):
+        k=i if case=='unrelated' else group[i]
+        beta[i,idx[7*k:7*k+7]]=[.55,-.5,.45,-.4,.18,-.18,.18]
+        beta[i,idx[120+i]]=.42
+    if case=='reverse':
+        for i in range(T):
+            if i%4==0: beta[i,idx[7*group[i]]]*=-1
+    m=n+384
+    x=g.standard_normal((T,m,P))
+    r,z=g.normal(size=(2,T,m))
+    t=np.tanh(r)
+    h=np.stack([np.ones_like(t),t,z*(1-t*t)],2)
+    root=120*np.tanh(r+(.08 if case=='misspec' else .02)*z)
+    clean=root+mv(x,beta)
+    noise=g.normal(size=r.shape)
+    y=clean+noise
+    if case=='perm':
+        y[:,:n]=root[:,:n]+g.permuted((y-root)[:,:n],axis=1)
+        beta*=0
+        clean=root
+    a,e=slice(n),slice(n,None)
+    start=time.perf_counter()
+    c=residual(h[:,a],y[:,a])
+    u=y[:,a]-mv(h[:,a],c)
+    base=time.perf_counter()-start
+    xt=x[:,a]
+    oracle=(group[:,None]==group).astype(float)-np.eye(T)
+    oracle/=3
+    order=g.permutation(T)
+    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle']:
+        start=time.perf_counter()
+        w=None
+        if method=='root': b=np.zeros_like(beta)
+        elif method=='dense':
+            # approximate minimum-norm solution via dual Richardson iteration
+            gram=xt@xt.transpose(0,2,1)/P
+            v=np.zeros_like(u)
+            for _ in range(32): v+=.4*(u-mv(gram,v))
+            b=mv(xt.transpose(0,2,1),v)/P
+        elif method.startswith('split'):
+            j=n//2
+            def part(s):
+                return y[:,s]-mv(h[:,s],residual(h[:,s],y[:,s]))
+            if method=='split': w=signature(xt[:,:j],part(slice(j)))
+            b=estimate(xt[:,j:],part(slice(j,n)),w)
+        else:
+            if method=='oracle': w=oracle
+            elif method=='uniform': w=(1-np.eye(T))/(T-1)
+            elif method!='local':
+                w=signature(xt,u)
+                if method=='shuffled': w=w[order][:,order]
+            b=estimate(xt,u,w,method!='shared_only',1 if method=='one_step' else 4)
+        ms=1000*(time.perf_counter()-start+base)
+        err=(b-beta)**2
+        def rec(mask):
+            return (err[mask]<.5*beta[mask]**2).mean() if mask.any() else np.nan
+        pred=mv(h[:,e],c)+mv(x[:,e],b)
+        yield dict(seed=seed,n=n,case=case,method=method,mse=((pred-clean[:,e])**2).mean(),
+                   weak=rec(abs(beta)==.18),private=rec(abs(beta)==.42),strong=rec(abs(beta)>=.45),
+                   false=(b[beta==0]**2).sum()/T,coef=err.sum()/T,ms=ms,
+                   mass=(w*oracle*3).sum()/T if w is not None else np.nan)
+
+if __name__=='__main__':
+    mode=sys.argv[1]
+    seeds={'pilot':range(1,5),'confirm':range(21001,21033)}[mode]
+    rows=[]
+    for seed in seeds:
+        for n,case in [(96,'shared'),(192,'shared'),(384,'shared'),(192,'unrelated'),(192,'perm'),(192,'misspec'),(192,'reverse')]:
+            rows.extend(trial(seed,n,case))
+        print(seed,flush=True)
+    df=pd.DataFrame(rows)
+    df.to_csv(mode+'.tsv',sep='\t',index=False,float_format='%.9g')
+    df.groupby(['case','n','method']).mean(numeric_only=True).drop(columns='seed').to_csv(mode+'_means.tsv',sep='\t',float_format='%.6g')
