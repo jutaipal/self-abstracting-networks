@@ -125,3 +125,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R017 verification
 
 [Results, equations and runner](experiments/sahu_sequence_map/POWER_RESULTS.md). Four tests passed. Same-seed replay reproduced all ten numerical archives and four summary/metadata files byte for byte. Linux CPU wrapper with local inputs and feature cache matched the pilot and audit. The selected model itself implies a smaller expected gain than the earlier observed comparison, hence substantially lower projected power. No additional real holdout was used.
+
+## R018 — differentiable abstraction, 21 December 2026
+
+[Derivation and pilot protocol](experiments/r018/PROTOCOL.md). Separate general fit, orthonormal residual coordinates and feature-specific conditional scores. Learn a shared response across contexts and preserve each feature’s private component. Test whether recursive evidence weighting improves confirmed weak recovery and independent excess risk over one pass and conventional learning. Synthetic only, no use of the Sahu reserve.
