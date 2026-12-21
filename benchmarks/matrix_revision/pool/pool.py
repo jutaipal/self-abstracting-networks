@@ -52,7 +52,7 @@ def estimate(x,y,w,private=True,steps=4,agreement=False,cut=6,covariance=False):
         b=shared+shrink(d-shared,var,cut) if private else shared
     return b
 
-def trial(seed,n,case,keep=None):
+def trial(seed,n,case,keep=None,budget=False):
     g=np.random.default_rng(seed)
     group=g.permutation(T)//4
     idx=g.permutation(P)
@@ -93,7 +93,7 @@ def trial(seed,n,case,keep=None):
     oracle=(group[:,None]==group).astype(float)-np.eye(T)
     oracle/=3
     order=g.permutation(T)
-    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle','agree','agree_strict','local_strict','agree_shuffled','agree_split','agree_only']+(['cov','cov_strict'] if aligned else []):
+    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle','agree','agree_strict','local_strict','agree_shuffled','agree_split','agree_only']+(['cov','cov_strict'] if aligned else [])+(['local_half','agree_half'] if budget else []):
         if keep and method not in keep: continue
         start=time.perf_counter()
         w=None
@@ -117,8 +117,8 @@ def trial(seed,n,case,keep=None):
                 w=signature(xt,u)
                 if method.endswith('shuffled'): w=w[order][:,order]
             b=estimate(xt,u,w,not method.endswith('only'),1 if method=='one_step' else 4,
-                       method.startswith(('agree','cov')),8 if method.endswith('strict') else 6,
-                       method.startswith('cov'))
+                       method.startswith(('agree','cov')),8 if method.endswith('strict') else 6+np.log(2)*method.endswith('half'),
+                       method.startswith('cov') or (aligned and method=='agree_half'))
         ms=1000*(time.perf_counter()-start+base)
         err=(b-beta)**2
         def rec(mask):
