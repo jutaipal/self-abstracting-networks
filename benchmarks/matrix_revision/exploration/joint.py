@@ -3,7 +3,8 @@ import numpy as np
 from explore import activate,centre,diagprod,EPS,GPRIOR,ANGLE
 from attention import prep,revise_anchor,product_inverse,direct,NODES
 
-JOINT=("joint","point","attenuated","joint_dense","conditional","feedback")
+TANGENT=("tangent","score_only","still","damped","five","exact")
+JOINT=TANGENT+("joint","point","attenuated","joint_dense","conditional","feedback")
 
 
 def attend_bank(h,y,bank,nodes,inv=product_inverse,mode="joint"):
@@ -62,20 +63,22 @@ def joint(train,k,tau,mode):
     x,u,yy=train
     n,m=x.shape
     y=centre(yy)
-    inv=direct if mode=="joint_dense" else product_inverse
+    inv=direct if mode in ("joint_dense","exact") else product_inverse
     a=x[:,:k],u[:,:k]
     w=np.zeros(k)
     for _ in range(6):
         w=revise_anchor(*a,y,w,tau,inv)
-    h=centre(activate(*a,w,tau)[0])
-    nodes=np.zeros(1) if mode=="point" else NODES
+    h,d=map(centre,activate(*a,w,tau))
+    nuisance=np.column_stack((h,d)) if mode in TANGENT else h
+    nodes=np.zeros(1) if mode in ("point","still") else NODES
+    if mode=="five":nodes=NODES[::2]
     val=x[:,k:,None]*np.cos(nodes)+u[:,k:,None]*np.sin(nodes)
     bank=centre(.1*np.logaddexp(0.,10*(val-tau)))
-    weights,prob=attend_bank(h,y,bank,nodes,inv,mode)
+    weights,prob=attend_bank(nuisance,y,bank,nodes,inv,mode)
     wc=weights@nodes
-    if mode=="attenuated":wc=prob*wc
+    if mode in ("attenuated","damped"):wc=prob*wc
     f=centre(activate(x[:,k:],u[:,k:],wc,tau)[0])
-    bc=joint_head(h,y,f,prob,inv,mode)
+    bc=joint_head(h if mode=="score_only" else nuisance,y,f,prob,inv,mode)
     target=y-f@bc
     for _ in range(2):
         w=revise_anchor(*a,target,w,tau,inv)

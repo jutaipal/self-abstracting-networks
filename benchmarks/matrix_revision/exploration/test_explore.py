@@ -80,3 +80,11 @@ class Tests(unittest.TestCase):
         ref=joint(train,k,WIDE.tau,"joint_dense")
         for u,v in zip(joint(train,k,WIDE.tau,"joint"),ref):
             np.testing.assert_allclose(u,v,atol=1e-7)
+    def test_tangent_product(self):
+        from unittest.mock import patch
+        train,_,_,k,*_=generate(6080,edge)
+        ref=joint(train,k,edge.tau,"exact")
+        with patch("numpy.linalg.solve",side_effect=AssertionError):
+            result=joint(train,k,edge.tau,"tangent")
+        for u,v in zip(result,ref):
+            np.testing.assert_allclose(u,v,atol=1e-7)

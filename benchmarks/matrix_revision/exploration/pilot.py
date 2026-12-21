@@ -5,7 +5,7 @@ from pathlib import Path
 from dataclasses import asdict,replace
 import numpy as np
 from explore import fit,BASELINES,ARMS,activate
-from joint import joint, JOINT
+from joint import joint, JOINT, TANGENT
 from attention import attention, ATTN
 from shift import shifted
 from experiment import PILOT, evaluate
@@ -23,7 +23,8 @@ PANELS={"dev":(6101,8,DEV,BASELINES+ARMS)}
 WIDE=replace(edge,case="wide")
 PANELS["attn"]=(6101,8,DEV+(WIDE,),ATTN+("anchor_low","split","fixed"))
 
-PANELS["joint"]=(6101,8,DEV+(WIDE,),JOINT)
+PANELS["joint"]=(6101,8,DEV+(WIDE,),JOINT[len(TANGENT):])
+PANELS["tangent"]=(6101,8,(hard,edge,WIDE),TANGENT)
 
 def measure(seed,p,modes):
     source=shifted if p.case.startswith("wide") else generate
