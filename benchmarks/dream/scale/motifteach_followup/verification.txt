@@ -1,0 +1,6 @@
+PASS checkpoint Git blob matches pinned parent.
+PASS native and analytic NumPy forward equality; 24 finite differences.
+PASS prior validation MSE reproduced (5.2825111603).
+PASS exact/RC disjoint checks on readout test inputs.
+PASS Gram-orthogonal basis and full-path OLS equality.
+PASS original residual gate rows exact upon same-seed rerun; independently reproduced real-bank gate in decoy experiment.
