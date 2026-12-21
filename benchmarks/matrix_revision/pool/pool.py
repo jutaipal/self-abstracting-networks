@@ -1,4 +1,4 @@
-"""OPENBLAS_NUM_THREADS=1 python pool.py pilot | confirm"""
+"""OPENBLAS_NUM_THREADS=1 python pool.py revised | confirm"""
 import sys,time
 import numpy as np
 import pandas as pd
@@ -28,10 +28,10 @@ def signature(x,y):
     a/=np.sqrt((a*a).sum(1,keepdims=True)+1e-6)
     return softmax(10*(a@a.T)-1e4*np.eye(T),axis=1)
 
-def shrink(b,var):
-    return b*expit(.5*b*b/(var+1e-10)-6)
+def shrink(b,var,cut=6):
+    return b*expit(.5*b*b/(var+1e-10)-cut)
 
-def estimate(x,y,w,private=True,steps=4):
+def estimate(x,y,w,private=True,steps=4,agreement=False,cut=6):
     n=x.shape[1]
     b=np.zeros((T,P))
     for _ in range(steps):
@@ -39,10 +39,17 @@ def estimate(x,y,w,private=True,steps=4):
         d=b+mv(x.transpose(0,2,1),r)/n
         var=(r*r).mean(1,keepdims=True)/n
         shared=0 if w is None else shrink(w@d,(w*w)@var)
-        b=shared+shrink(d-shared,var) if private else shared
+        if agreement:
+            # Add one local observation to the effective peer count
+            q=(w*w).sum(1,keepdims=True)
+            a=(w+q*np.eye(T))/(1+q)
+            mu=a@d
+            scatter=a@(d*d)-mu*mu
+            shared=shrink(mu,(a*a)@var,cut+.5*scatter/((a*a)@var+1e-10))
+        b=shared+shrink(d-shared,var,cut) if private else shared
     return b
 
-def trial(seed,n,case):
+def trial(seed,n,case,keep=None):
     g=np.random.default_rng(seed)
     group=g.permutation(T)//4
     idx=g.permutation(P)
@@ -76,7 +83,8 @@ def trial(seed,n,case):
     oracle=(group[:,None]==group).astype(float)-np.eye(T)
     oracle/=3
     order=g.permutation(T)
-    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle']:
+    for method in ['root','dense','local','uniform','shuffled','shared_only','learned','one_step','split','split_local','oracle','agree','agree_strict','local_strict','agree_shuffled','agree_split','agree_only']:
+        if keep and method not in keep: continue
         start=time.perf_counter()
         w=None
         if method=='root': b=np.zeros_like(beta)
@@ -86,32 +94,33 @@ def trial(seed,n,case):
             v=np.zeros_like(u)
             for _ in range(32): v+=.4*(u-mv(gram,v))
             b=mv(xt.transpose(0,2,1),v)/P
-        elif method.startswith('split'):
+        elif method.startswith('split') or method=='agree_split':
             j=n//2
             def part(s):
                 return y[:,s]-mv(h[:,s],residual(h[:,s],y[:,s]))
-            if method=='split': w=signature(xt[:,:j],part(slice(j)))
-            b=estimate(xt[:,j:],part(slice(j,n)),w)
+            if method!='split_local': w=signature(xt[:,:j],part(slice(j)))
+            b=estimate(xt[:,j:],part(slice(j,n)),w,agreement=method=='agree_split')
         else:
             if method=='oracle': w=oracle
             elif method=='uniform': w=(1-np.eye(T))/(T-1)
-            elif method!='local':
+            elif not method.startswith('local'):
                 w=signature(xt,u)
-                if method=='shuffled': w=w[order][:,order]
-            b=estimate(xt,u,w,method!='shared_only',1 if method=='one_step' else 4)
+                if method.endswith('shuffled'): w=w[order][:,order]
+            b=estimate(xt,u,w,not method.endswith('only'),1 if method=='one_step' else 4,
+                       method.startswith('agree'),8 if method.endswith('strict') else 6)
         ms=1000*(time.perf_counter()-start+base)
         err=(b-beta)**2
         def rec(mask):
             return (err[mask]<.5*beta[mask]**2).mean() if mask.any() else np.nan
         pred=mv(h[:,e],c)+mv(x[:,e],b)
         yield dict(seed=seed,n=n,case=case,method=method,mse=((pred-clean[:,e])**2).mean(),
-                   weak=rec(abs(beta)==.18),private=rec(abs(beta)==.42),strong=rec(abs(beta)>=.45),
+                   weak=rec(abs(beta)==.18),private=rec(abs(beta)==.42),strong=rec((abs(beta)>=.4)&(abs(beta)!=.42)),
                    false=(b[beta==0]**2).sum()/T,coef=err.sum()/T,ms=ms,
                    mass=(w*oracle*3).sum()/T if w is not None else np.nan)
 
 if __name__=='__main__':
     mode=sys.argv[1]
-    seeds={'pilot':range(1,5),'confirm':range(21001,21033)}[mode]
+    seeds={'revised':range(1,5),'confirm':range(21001,21033)}[mode]
     rows=[]
     for seed in seeds:
         for n,case in [(96,'shared'),(192,'shared'),(384,'shared'),(192,'unrelated'),(192,'perm'),(192,'misspec'),(192,'reverse')]:
