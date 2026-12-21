@@ -161,3 +161,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R019 implementation
 
 [Predictive frame](experiments/r018/predictive.py) and [tests](experiments/r018/test_predictive.py). Four tests passed including exact weighted orthogonality, duplicate predictors with ridge, repeated-eigenvalue derivatives and PyTorch gradcheck. The original R018b PyTorch gradcheck also passed here. [Pilot code](experiments/r018/r019.py) leaves all R018 files unchanged.
+
+### R019 results
+
+[Report and usage](experiments/r018/R019_RESULTS.md). 320 paired evaluations, 16 fresh synthetic seeds, identical replay. Held-out reconstruction error ≤5.33e−15. With ridge 1e−8 peak orthonormality defect .00894 in prediction space and ≤5.27e−10 after augmentation. Relative to R018b the full filter added one weak interaction in competing runs and lost one in shared runs. Mean excess MSE increased slightly in all signal conditions, despite improving over diagonal shrinkage. No consistent discovery gain. Leave the filter optional.
