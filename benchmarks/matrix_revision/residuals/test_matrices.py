@@ -79,3 +79,15 @@ class Tests(unittest.TestCase):
         a=ancestors(2,3)
         self.assertEqual(torch.where(a[:,15])[0].tolist(),[1,3,7])
         self.assertEqual(torch.where(a[:,8])[0].tolist(),[0,2,4])
+
+class Pilot(unittest.TestCase):
+    def test_replay(self):
+        from pilot import evaluate
+        one,two=list(evaluate(9078)),list(evaluate(9078))
+        self.assertEqual(len(one),70)
+        for l,r in zip(one,two):
+            l.pop("seconds")
+            r.pop("seconds")
+            self.assertEqual(l,r)
+            if l["arm"]=="merged" and l["case"]!="null":
+                self.assertAlmostEqual(l["net"],0)
