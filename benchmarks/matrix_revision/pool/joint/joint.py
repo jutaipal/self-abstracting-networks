@@ -62,7 +62,7 @@ def fit(x,y,v,rv,method,order):
         a=revise(x,y,w)
         b=revise(x,y-proj(x,a)) if method!='pooled' else zero
     return calibrate(v,rv,a,b),w
-def trial(seed,case):
+def trial(seed,case,audit=None):
     n=192 if case=='small' else 384
     g=np.random.default_rng(seed)
     group=g.permutation(T)//4
@@ -100,6 +100,7 @@ def trial(seed,case):
     for method in ['local','peer','stack','pooled','shuffle','joint','subtract','sharp','inclusive','fifth']:
         start=time.perf_counter()
         b,w=fit(x[:,:n],resid[:,:n],x[:,n:-E],resid[:,n:-E],method,order)
+        if audit is not None: audit(method,u,beta,b)
         ms=1000*(base+time.perf_counter()-start)
         pred=(y-resid)[:,-E:]+proj(x[:,-E:],b)
         eff=np.diagonal(u.transpose(0,2,1)@b@u,axis1=1,axis2=2)
