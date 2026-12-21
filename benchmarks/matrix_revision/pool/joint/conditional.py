@@ -40,11 +40,7 @@ def evidence(v,y,bank,kind):
     b=20*(c@rhs)
     rss=dot(y,y)-(rhs.swapaxes(-1,-2)@b)[:,:,0,0]
     loge=-.5*(ld+y.shape[1]*np.log(rss+1e-10))
-    if kind=='average':
-        weights=softmax(loge,axis=1)
-    else:
-        # Mixture of the full model and one-deletion neighbours
-        weights=softmax(loge,axis=1)
+    weights=softmax(loge,axis=1)
     coef=(weights[:,:,None]*b[:,:,:,0]).sum(1)/scales[:,0,:]
     return (np.stack(bank,axis=1)*coef[:,:,None,None]).sum(1)
 
