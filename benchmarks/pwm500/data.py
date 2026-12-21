@@ -79,7 +79,7 @@ class Panel:
         flat=x.reshape(-1,W)
         index=rows*(L//W)+slots
         flat[index]=np.where(keep,b,flat[index])
-    def block(self,n,g,case,probe=None):
+    def block(self,n,g,case,probe=None,counts=None):
         gc=g.uniform(.35,.65,(n,1))
         u=g.random((n,L))
         x=((u>(1-gc)/2).astype(np.uint8)+(u>.5)+(u>(1+gc)/2))
@@ -89,6 +89,8 @@ class Panel:
             used[np.arange(n),slot]=False
         row,col=np.where(used)
         ids=g.choice(M,size=len(row),p=self.rate)
+        if counts is not None:
+            counts+=np.bincount(ids,minlength=M)
         self.fill(x,row,col,ids,g)
         features=np.zeros((n,M),np.uint8)
         np.add.at(features,(row,ids),1)
@@ -105,9 +107,9 @@ class Panel:
         self.fill(x,np.arange(n),slot,probe,g)
         features[np.arange(n),probe]+=1
         return before,x,labels()-y
-    def sample(self,n,stream,case):
+    def sample(self,n,stream,case,counts=None):
         rng=self.rng(stream)
-        parts=[self.block(min(2048,n-i),rng,case) for i in range(0,n,2048)]
+        parts=[self.block(min(2048,n-i),rng,case,counts=counts) for i in range(0,n,2048)]
         return tuple(np.concatenate(z) for z in zip(*parts))
     def probes(self,reps,case):
         ids=np.repeat(np.arange(M),reps)

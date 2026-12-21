@@ -36,7 +36,7 @@ def report(root):
     write(root/'changes.tsv',changes)
     metrics=['r2','clean_r2','mse','clean_mse','weak','strong','weak95','held_false95',
              'inactive_power','inactive_error','contribution_overlap','activation_overlap','private',
-             'family_recovered','family_active','noise_tracking','wall_s','best_epoch','peak_mb']
+             'capped_weak30','capped_power30','family_recovered','family_active','noise_tracking','wall_s','best_epoch','peak_mb']
     summary=[]; pairs=[]
     for (n,case,method),records in sorted(grouped.items()):
         rec=dict(n=n,case=case,method=method,seeds=len(records))
@@ -68,3 +68,24 @@ def report(root):
         (root/'forecast.txt').write_text(msg+'\n')
         print(msg,flush=True)
 if __name__=='__main__':report(Path(sys.argv[1]))
+
+def compact(root):
+    """Small return bundle. Full per-row predictions remain in raw_results.zip."""
+    import zipfile
+    tmp=root/'results.zip.tmp'
+    with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(root.rglob('*')):
+            if p.is_file() and p.suffix in ('.tsv','.json','.py','.md','.txt','.sh','.npz') and p.name not in ('raw.npz','truth.npz'):
+                z.write(p,p.relative_to(root))
+        for p in sorted(root.glob('*/*/raw.npz')):
+            with np.load(p) as d:
+                delta=d['delta']
+            with np.load(p.parent.parent/'truth.npz') as truth:
+                ids=truth['train_counts']
+                effects=truth['delta']
+            buf=io.BytesIO()
+            np.savez(buf,counts=ids,pred=delta.reshape(len(ids),-1,8).mean(1),
+                     truth=effects.reshape(len(ids),-1,8).mean(1))
+            z.writestr(str(p.relative_to(root).with_name('effects.npz')),buf.getvalue())
+    os.replace(tmp,root/'results.zip')
+    print('Compact archive',root/'results.zip',flush=True)

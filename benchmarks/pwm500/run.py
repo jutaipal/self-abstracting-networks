@@ -37,11 +37,13 @@ def array_hash(x):
     return hashlib.sha256(x.tobytes()).hexdigest()
 
 def generate(p,cfg,n,case,f):
-    # Generate the largest training pool in all full panels, keeping budgets nested.
-    size=65536 if n>=16384 or cfg['test']==200000 else n
+    # Full training budgets are multiples of the generator block size.
+    # Common initial blocks yield exactly nested draws without unused sequences.
+    size=n
+    p.train_counts=np.zeros(M,np.int64)
     seqs=[]
     for stream,count in [(1,size),(2,cfg['val']),(3,cfg['test'])]:
-        x,clean,y=p.sample(count,stream,case)
+        x,clean,y=p.sample(count,stream,case,counts=p.train_counts if stream==1 else None)
         if stream==1:x,clean,y=x[:n],clean[:n],y[:n]
         seqs.append((x,clean,y))
     check_splits(*(s[0] for s in seqs))
@@ -130,6 +132,8 @@ def archive(root,jobs):
                     z.write(path,path.relative_to(root))
     atomic(root/'raw_results.zip',write)
     print('Archive',root/'raw_results.zip',flush=True)
+    from report import compact
+    compact(root)
 
 def main():
     parser=argparse.ArgumentParser()
@@ -177,7 +181,7 @@ def main():
         pack=generate(p,cfg,n,case,f)
         (tr,va,te),_,_,delta=pack
         p.save(folder/'panel.npz')
-        save_npz(folder/'truth.npz',train_clean=tr[1],train_y=tr[2],val_clean=va[1],
+        save_npz(folder/'truth.npz',train_counts=p.train_counts,train_clean=tr[1],train_y=tr[2],val_clean=va[1],
                  val_y=va[2],test_clean=te[1],test_y=te[2],delta=delta)
         for meth in methods:
             job=folder/meth

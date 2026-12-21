@@ -34,6 +34,14 @@ def recovery(panel,truth,estimate):
         family_active=int(real.sum()),family_mse=mean((ft-fp)**2),
         inactive_power=mean(estimate[hold]**2),inactive_error=mean((estimate[hold]-truth[hold])**2),
         intervention_mse=mean((truth-estimate)**2),tail_error=mean(error[kind==1]))
+    # Secondary matched prediction-power cap. Only shrink, never inflate a fit.
+    # Use calibration decoys only and report actual power on different IDs.
+    for tag,rms in [('10',.10),('30',.30),('50',.50)]:
+        scale=min(1.,rms/np.sqrt(mean(estimate[screen]**2)+1e-12))
+        adjusted=estimate*scale
+        accurate=(np.sum((truth-adjusted)**2,axis=1)<.5*effect**2)&(effect>1e-6)
+        result['capped_weak'+tag]=int((accurate&(kind==1)).sum())
+        result['capped_power'+tag]=mean(adjusted[hold]**2)
     for q in [90,95,99]:
         level=float(np.percentile(strength[screen],q))
         passed=strength>level
