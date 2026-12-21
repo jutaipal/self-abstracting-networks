@@ -133,3 +133,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R018 implementation
 
 [Matrix model](experiments/r018/matrix.py), [experiment](experiments/r018/study.py), [runner](experiments/r018/run.py). Three checks passed, including dual scores vs separate regressions, exact reopening, direct self-exclusion, directional derivatives through the full fit and same-seed numerical replay. NumPy CPU path tested. Optional tensor backend untested here. Pilot in progress. Exploratory time-to-solution criterion is at least two confirmed weak, zero false and excess MSE at most .035. Timing covers standalone fitting and ranking, excluding independent confirmation and test scoring.
+
+### R018 pilot
+
+[Raw evaluations](experiments/r018/pilot/raw.tsv), [means](experiments/r018/pilot/summary.tsv), [paired differences](experiments/r018/pilot/paired.tsv), [cost](experiments/r018/pilot/cost.tsv). Seeds 18000–18015. Shared weak recoveries of four and risk were .938/.02691 recursive, 1.063/.02766 once, .313/.03186 group lasso, 1.313/.04743 reduced rank and 1.625/.04621 merge alone. Merge lost both private mechanisms on average. Revision improved alignment but did not demonstrate added weak discoveries over one pass. Under competing structure recursive fell to .188/.04040 against group lasso .375/.03423. Recursive family errors 1/16 null and 0/16 permuted. No calibration claim. Checkpoints reproducible locally.
