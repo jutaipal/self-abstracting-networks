@@ -65,3 +65,18 @@ class Tests(unittest.TestCase):
         with patch("numpy.linalg.solve",side_effect=AssertionError):
             alt=attention(train,k,edge.tau,"attend")
         for u,v in zip(alt,dense):np.testing.assert_allclose(u,v,atol=1e-8)
+    def test_integrate(self):
+        from joint import attend_bank,product_inverse
+        rng=np.random.default_rng(531)
+        x,y,f=map(fm.centre,[rng.normal(size=(85,j)) for j in (6,3,15)])
+        f=f.reshape(85,5,3)
+        nodes=np.linspace(-.3,.3,3)
+        for name in ("joint","feedback"):
+            w,p=attend_bank(x,y,f,nodes,mode=name)
+            ww,pp=attend_bank(x,y,np.repeat(f,2,axis=2),np.repeat(nodes,2),mode=name)
+            np.testing.assert_allclose(w,ww[:,::2]*2,atol=1e-10)
+            np.testing.assert_allclose(p,pp,atol=1e-10)
+        train,_,_,k,*_=shifted(6070,WIDE)
+        ref=joint(train,k,WIDE.tau,"joint_dense")
+        for u,v in zip(joint(train,k,WIDE.tau,"joint"),ref):
+            np.testing.assert_allclose(u,v,atol=1e-7)

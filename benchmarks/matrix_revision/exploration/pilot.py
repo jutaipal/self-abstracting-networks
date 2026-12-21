@@ -5,6 +5,7 @@ from pathlib import Path
 from dataclasses import asdict,replace
 import numpy as np
 from explore import fit,BASELINES,ARMS,activate
+from joint import joint, JOINT
 from attention import attention, ATTN
 from shift import shifted
 from experiment import PILOT, evaluate
@@ -22,6 +23,8 @@ PANELS={"dev":(6101,8,DEV,BASELINES+ARMS)}
 WIDE=replace(edge,case="wide")
 PANELS["attn"]=(6101,8,DEV+(WIDE,),ATTN+("anchor_low","split","fixed"))
 
+PANELS["joint"]=(6101,8,DEV+(WIDE,),JOINT)
+
 def measure(seed,p,modes):
     source=shifted if p.case.startswith("wide") else generate
     train,val,(x,u,y,mu),k,(ids,ang),live,xp,up,target=source(seed,p)
@@ -35,6 +38,8 @@ def measure(seed,p,modes):
         if mode in fm.MODES:
             w,b,offset,at,*_=fm.fit(mode,train,val,k,p.tau)
             assert np.array_equal(at,np.arange(len(w)))
+        elif mode in JOINT:
+            w,b,offset=joint(train,k,p.tau,mode)
         elif mode in ATTN:
             w,b,offset=attention(train,k,p.tau,mode)
         elif mode in pc.WARM:
@@ -80,7 +85,7 @@ def run(name,workers,partial=False):
     out=Path(name)
     folder=out/"cells"
     folder.mkdir(exist_ok=True,parents=True)
-    sources=["attention.py","shift.py","pilot.py","explore.py","../fog_model.py","../gates.json","../fog_cases.py","../credit/experiment.py","../credit/predictive.py","../credit/report.py"]
+    sources=["joint.py","attention.py","shift.py","pilot.py","explore.py","../fog_model.py","../gates.json","../fog_cases.py","../credit/experiment.py","../credit/predictive.py","../credit/report.py"]
     config=dict(first=first,count=count,cases=[asdict(p) for p in cases],modes=list(modes),
                 python=platform.python_version(),numpy=np.__version__,workers=workers,
                 sources={s:hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in sources})
