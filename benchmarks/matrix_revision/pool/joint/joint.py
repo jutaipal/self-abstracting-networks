@@ -37,13 +37,24 @@ def calibrate(x,r,a,b):
     return a*u[:,:,None]+b*v[:,:,None]
 def fit(x,y,v,rv,method,order):
     zero=np.zeros((T,D,D))
+    if method=='fifth':
+        return calibrate(v,rv,np.linalg.matrix_power(moment(x,y),5),zero),None
     if method=='local':
         return calibrate(v,rv,revise(x,y),zero),None
     h=bound(moment(x,y)).reshape(T,-1)
     h=h/np.sqrt(dot(h,h)+1e-9)
     w=softmax(12*h@h.T-1e4*np.eye(T),axis=1)
     if method=='shuffle': w=w[order][:,order]
-    if method in ('stack','peer'):
+    if method in ('subtract','sharp','inclusive'):
+        if method=='inclusive':
+            q=(w*w).sum(1,keepdims=True)
+            a=revise(x,y,(w+q*np.eye(T))/(1+q))
+        else:
+            a=mix(w,revise(x,y))
+        s=proj(x,a)
+        r=y-s*dot(s,y)/(dot(s,s)+1e-8)
+        b=np.linalg.matrix_power(moment(x,r),5) if method=='sharp' else revise(x,r)
+    elif method in ('stack','peer'):
         local=revise(x,y)
         a=mix(w,local)
         b=local if method=='stack' else zero
@@ -86,7 +97,7 @@ def trial(seed,case):
         for k in range(j+1,3):h[:,:,k]-=s*dot(weights,h[:,:n,k])
     base=time.perf_counter()-start
     order=g.permutation(T)
-    for method in ['local','peer','stack','pooled','shuffle','joint']:
+    for method in ['local','peer','stack','pooled','shuffle','joint','subtract','sharp','inclusive','fifth']:
         start=time.perf_counter()
         b,w=fit(x[:,:n],resid[:,:n],x[:,n:-E],resid[:,n:-E],method,order)
         ms=1000*(base+time.perf_counter()-start)
