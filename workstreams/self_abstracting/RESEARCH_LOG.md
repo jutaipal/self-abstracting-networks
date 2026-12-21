@@ -137,3 +137,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R018 pilot
 
 [Raw evaluations](experiments/r018/pilot/raw.tsv), [means](experiments/r018/pilot/summary.tsv), [paired differences](experiments/r018/pilot/paired.tsv), [cost](experiments/r018/pilot/cost.tsv). Seeds 18000–18015. Shared weak recoveries of four and risk were .938/.02691 recursive, 1.063/.02766 once, .313/.03186 group lasso, 1.313/.04743 reduced rank and 1.625/.04621 merge alone. Merge lost both private mechanisms on average. Revision improved alignment but did not demonstrate added weak discoveries over one pass. Under competing structure recursive fell to .188/.04040 against group lasso .375/.03423. Recursive family errors 1/16 null and 0/16 permuted. No calibration claim. Checkpoints reproducible locally.
+
+### R018b protocol
+
+[Second direction](experiments/r018/SECOND.md). A dominant competing family can hide another group in the residual. Use a smooth orthogonal initialisation and power iteration in that complement. Freeze fresh seeds 18100–18123 and compare against matched two-axis and conventional controls. Prediction and independent confirmation remain separate endpoints.
