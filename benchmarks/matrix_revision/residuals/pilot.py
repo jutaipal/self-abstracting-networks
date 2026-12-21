@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,csv,hashlib,json,platform,time,zipfile
 import torch
 import numpy as np
-from matrices import basis,fragments,permits,support,ancestors
+from matrices import conditional,basis,fragments,permits,support,ancestors
 
 torch.set_default_dtype(torch.float64)
 torch.set_num_threads(1)
@@ -11,8 +11,8 @@ K,DEPTH=3,3
 M=K*2**DEPTH
 A=ancestors(K,DEPTH)
 REVERSE=torch.cat([torch.arange(b-1,a-1,-1) for a,b in ((0,3),(3,6),(6,12),(12,24))])
-CASES={"shallow":[3,4,5],"mixed":[3,9,22],"deep":[12,17,22],"null":[],"perm":[12,17,22]}
-ARMS=("merged","all","ridge","raw_gate","orthogonal","path_gate","reverse")
+CASES={"shallow":[3,4,5],"mixed":[3,9,22],"deep":[12,17,22],"weak":[12,17,22],"null":[],"perm":[12,17,22]}
+ARMS=("merged","all","ridge","raw_gate","orthogonal","path_gate","reverse","dual","dual_joint")
 
 
 def features(seed):
@@ -53,6 +53,9 @@ def model(x,y,name):
         return torch.cat((b.t@b.c,y.new_zeros((M-K,1))))
     order=REVERSE if name=="reverse" else torch.arange(M)
     b=basis(x[:,order],y)
+    if name in ("dual","dual_joint"):
+        c,_=conditional(x,y,b,K,name=="dual_joint")
+        return b.t@c
     g=permits(b,K)
     if name=="all":g=torch.ones_like(g)
     if name=="path_gate":
@@ -78,6 +81,7 @@ def evaluate(seed):
             b=torch.zeros(M,1)
             b[:K,0]=torch.tensor([120.,-15.,4.])
             if ids:b[ids,0]=torch.tensor([1.,-1.,1.])
+            if case=="weak":b[K:]*=.3
             raw=x0@b+noise[:n]
             if case=="perm":raw=raw[rng.permutation(n)]
             y=raw-raw.mean(0)
@@ -129,7 +133,7 @@ def main(out,first,count):
             rows.extend(evaluate(seed))
             save(out/"raw.tmp",rows)
             (out/"raw.tmp").replace(out/"raw.tsv")
-            print(len(rows),"of",70*count,flush=True)
+            print(len(rows),"of",2*len(CASES)*len(ARMS)*count,flush=True)
     means=[]
     for n in (256,1024):
         for case in CASES:
@@ -145,7 +149,7 @@ def main(out,first,count):
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("out",type=Path)
-    ap.add_argument("--first",type=int,default=9101)
-    ap.add_argument("--count",type=int,default=8)
+    ap.add_argument("--first",type=int,default=9301)
+    ap.add_argument("--count",type=int,default=24)
     args=ap.parse_args()
     main(args.out,args.first,args.count)

@@ -96,3 +96,27 @@ def fit(x,y,k):
     g=permits(b,k)
     weight=b.t@(g[:,None]*b.c)
     return weight,ym-xm@weight,b,g
+
+
+def conditional(x,y,b,k,joint=True):
+    """Order-independent decisions on original columns, output in Q coordinates.
+
+    Pass centred full rank x,y and the unlifted basis b. First k columns
+    define the shared subspace. No dependency on the number of levels.
+    """
+    n,p=y.shape
+    raw=b.t@b.c
+    norms2=b.t[k:].square().sum(1)
+    variance=b.error.square().sum()/((n-1-x.shape[1])*p)+1.e-12
+    g=support(raw[k:]/torch.sqrt(norms2[:,None]),variance)
+    if joint:
+        # Solve the simultaneous penalised problem by orthogonalising a lift.
+        penalty=torch.sqrt((1-g)/(g*norms2))
+        pad=torch.cat((x.new_zeros((len(g),k)),torch.diag(penalty)),dim=1)
+        a=basis(torch.cat((x,pad)),torch.cat((y,y.new_zeros((len(g),p)))))
+        weights=a.t@a.c
+    else:
+        weights=raw[k:]*g[:,None]
+        shared=b.t[:k,:k]@(b.q[:,:k].T@(y-x[:,k:]@weights))
+        weights=torch.cat((shared,weights))
+    return b.q.T@(x@weights),g

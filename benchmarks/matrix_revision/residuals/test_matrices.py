@@ -82,12 +82,35 @@ class Tests(unittest.TestCase):
 
 class Pilot(unittest.TestCase):
     def test_replay(self):
-        from pilot import evaluate
+        from pilot import evaluate,CASES,ARMS
         one,two=list(evaluate(9078)),list(evaluate(9078))
-        self.assertEqual(len(one),70)
+        self.assertEqual(len(one),2*len(CASES)*len(ARMS))
         for l,r in zip(one,two):
             l.pop("seconds")
             r.pop("seconds")
             self.assertEqual(l,r)
             if l["arm"]=="merged" and l["case"]!="null":
                 self.assertAlmostEqual(l["net"],0)
+    def test_dual(self):
+        from matrices import conditional
+        torch.manual_seed(8)
+        x=torch.randn(96,9)
+        x[:,4:]+=.9*x[:,:1]
+        y=torch.randn(96,2)
+        b=basis(x,y)
+        order=torch.tensor([1,0,7,2,5,6,4,3,8])
+        alt=basis(x[:,order],y)
+        for joint in (False,True):
+            c,g=conditional(x,y,b,2,joint)
+            cc,gg=conditional(x[:,order],y,alt,2,joint)
+            torch.testing.assert_close(b.q@c,alt.q@cc)
+            torch.testing.assert_close(g[order[2:]-2],gg)
+            if joint:
+                d=torch.cat((torch.zeros(2),(1-g)/g/b.t[2:].square().sum(1)))
+                reference=torch.linalg.solve(x.T@x+torch.diag(d),x.T@y)
+                torch.testing.assert_close(b.t@c,reference)
+        def predict(x):
+            b=basis(x,y)
+            c,g=conditional(x,y,b,2,True)
+            return b.q@c
+        self.assertTrue(torch.autograd.gradcheck(predict,(x.requires_grad_(),),fast_mode=True))
