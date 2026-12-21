@@ -129,3 +129,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ## R018 — differentiable abstraction, 21 December 2026
 
 [Derivation and pilot protocol](experiments/r018/PROTOCOL.md). Separate general fit, orthonormal residual coordinates and feature-specific conditional scores. Learn a shared response across contexts and preserve each feature’s private component. Test whether recursive evidence weighting improves confirmed weak recovery and independent excess risk over one pass and conventional learning. Synthetic only, no use of the Sahu reserve.
+
+### R018 implementation
+
+[Matrix model](experiments/r018/matrix.py), [experiment](experiments/r018/study.py), [runner](experiments/r018/run.py). Three checks passed, including dual scores vs separate regressions, exact reopening, direct self-exclusion, directional derivatives through the full fit and same-seed numerical replay. NumPy CPU path tested. Optional tensor backend untested here. Pilot in progress. Exploratory time-to-solution criterion is at least two confirmed weak, zero false and excess MSE at most .035. Timing covers standalone fitting and ranking, excluding independent confirmation and test scoring.
