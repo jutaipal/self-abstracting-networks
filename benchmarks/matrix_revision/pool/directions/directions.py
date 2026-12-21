@@ -102,6 +102,31 @@ def run(source,seed,n,data,perm):
         scale=(s[:n]@r)/(s[:n]@s[:n]+1e-12)
         yield row(name,linear+s*scale,m*scale,base+cost+time.perf_counter()-start)
     start=time.perf_counter()
+    def calibrate(m,name,cost):
+        s=score(x,m)
+        s-=s[:n].mean()
+        rv=y[val]-linear[val]
+        scale=(s[val]@rv)/(s[val]@s[val]+1e-12)
+        return row(name,linear+scale*s,scale*m,base+cost+time.perf_counter()-start)
+    yield calibrate(k@k@k,'cube_val',cost)
+    start=time.perf_counter()
+    m=np.zeros_like(k)
+    residual=r.copy()
+    eye=np.eye(d)
+    for j in range(4):
+        h=z.T@((residual-residual.mean())[:,None]*z)/n
+        f=eye-(h@h)/((h*h).sum()+1e-12)
+        for _ in range(4):
+            f=f@f
+        step=h@(eye-f)
+        s=score(z,step)
+        s-=s.mean()
+        scale=(s@residual)/(s@s+1e-12)
+        m+=scale*step
+        residual-=scale*s
+        if j in (0,3):
+            yield calibrate(m,'bounded' if j==0 else 'revise',0)
+    start=time.perf_counter()
     # Conventional centered quadratic ridge in the full matrix space
     candidates=[]
     for c in grid:
