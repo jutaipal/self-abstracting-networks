@@ -153,3 +153,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R018 interpretation and replication
 
 [Full report and Linux CPU runner](experiments/r018/README.md). Additional residual direction improved weak discovery on 10/24 fresh competing seeds with 14 ties and improved prediction on all 24. Reweighting vs one pass with two directions improved weak recovery on just one seed, with 23 ties. Rank-two regression found more total mechanisms. No unique recursive sensitivity advantage established over matched two-dimensional controls. Unrelated directions remain a failure case. Seed 17995 excluded from research outcomes exercised 256/512/1024 and resume, with five identical tables. The larger sample-size sweep was prepared but not run. No additional Sahu analysis.
+
+## R019 — orthogonal predictive contributions, 21 December 2026
+
+[Derivation and protocol](experiments/r018/R019_PROTOCOL.md). Whiten additive predictions across levels in the Fisher metric, maintaining an inverse and a singularity-safe augmented representation. Check the invariance of reconstruction and separately test whether an evidence-dependent filter improves sensitivity or prediction beyond diagonal shrinkage.
