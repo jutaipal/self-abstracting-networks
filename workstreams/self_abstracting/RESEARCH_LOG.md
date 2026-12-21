@@ -149,3 +149,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ### R018b fresh results
 
 [Raw results](experiments/r018/fresh/raw.tsv), [paired](experiments/r018/fresh/paired.tsv), [summary](experiments/r018/fresh/summary.tsv), [cost](experiments/r018/fresh/cost.tsv), [sign flips](experiments/r018/fresh/null_signs.tsv). On competing profiles, confirmed weak count .125 → .750 and excess MSE .03966 → .02368 after learning a second axis. One-pass two-axis .708/.02400, rank-two reduced-rank regression .667/.03416. Small incremental differences in sensitivity vs both. Unrelated profiles favour group lasso. No biological claims. Competing seed 18100 reproduced all 43 numerical arrays. Two-axis revision had 0/24 pure null and 2/24 permuted runs with false calls. Conditional sign-flip family error 3.37% across 24 pure-null seeds.
+
+### R018 interpretation and replication
+
+[Full report and Linux CPU runner](experiments/r018/README.md). Additional residual direction improved weak discovery on 10/24 fresh competing seeds with 14 ties and improved prediction on all 24. Reweighting vs one pass with two directions improved weak recovery on just one seed, with 23 ties. Rank-two regression found more total mechanisms. No unique recursive sensitivity advantage established over matched two-dimensional controls. Unrelated directions remain a failure case. Seed 17995 excluded from research outcomes exercised 256/512/1024 and resume, with five identical tables. The larger sample-size sweep was prepared but not run. No additional Sahu analysis.
