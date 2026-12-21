@@ -34,3 +34,32 @@ full-rank domain. Multiple overlapping soft changes generally do not
 commute. For nested raw deletion sets, the removed subspaces are nested
 and their projectors do commute. Successive differences are mutually
 orthogonal projectors, giving an exact multilevel decomposition.
+
+## Simultaneous overlapping merges
+
+Sequentially applying two gates whose subspaces overlap can make the
+result depend on the order. Instead solve one quadratic problem entirely
+in the m by p coefficient space. Let λⱼ=exp(aⱼ) be a smooth merge pressure
+for each proposed group.
+
+    minimise ||Z−C||²_F + Σⱼ λⱼ ||UⱼᵀZ||²_F
+    (I + Σⱼ λⱼ UⱼUⱼᵀ) Z = C
+
+The matrix is positive definite and has all eigenvalues at least one.
+The update is therefore unique, permutation independent in the group
+list and nonexpansive in C with fixed pressures and subspaces. For one
+group, Z=C−[λ/(1+λ)]U Uᵀ C. This is precisely the reversible gate above
+with retention sigmoid(−a). For strong joint pressure the limit is the
+orthogonal projection onto the common complement of all removed
+subspaces. Restore C before recalculating new pressures so that a
+feature can reappear. Repeating the shrinkage on its own output would
+eventually erase evidence. Overlapping requests both penalise shared
+directions, even when the requests coincide.
+
+The implementation stacks I and exp(aⱼ/2) Uⱼᵀ vertically and applies
+the same matrix-product recurrence, with targets C above zero rows.
+The tested batch uses equal-size sets. Different widths can share the
+same identity block by stacking their rows. An exact dense solve appears
+only as a test reference. Validated properties include reversed submission
+order, agreement with the single-merge formula, gradients and contraction.
+No predictive benefit is claimed for this extension yet.

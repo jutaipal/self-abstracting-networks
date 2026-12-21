@@ -153,3 +153,19 @@ class Blocks(unittest.TestCase):
         power=(full-merged).square().sum((1,2))
         torch.testing.assert_close(risk,(1-s).square()*power)
         torch.testing.assert_close(torch.autograd.grad(risk.sum(),s)[0],-2*(1-s)*power)
+    def test_overlap(self):
+        from groups import simultaneous,removed_space,revise
+        torch.manual_seed(934)
+        x,y=torch.randn(64,10),torch.randn(64,3)
+        b=basis(x,y)
+        groups=torch.tensor([[0,1,2],[1,2,3],[3,7,8],[2,6,9]])
+        logp=torch.randn(4,requires_grad=True)
+        s=simultaneous(b,groups,logp)
+        u=removed_space(b,groups)
+        gram=torch.eye(10)+(logp.exp()[:,None,None]*(u@u.transpose(-2,-1))).sum(0)
+        torch.testing.assert_close(s,torch.linalg.solve(gram,b.c))
+        torch.testing.assert_close(s,simultaneous(b,groups.flip(0),logp.flip(0)))
+        torch.testing.assert_close(simultaneous(b,groups[:1],logp[:1]),
+                                   revise(b,groups[:1],torch.sigmoid(-logp[:1]))[0])
+        self.assertLessEqual(float(s.detach().norm()),float(b.c.norm()))
+        self.assertTrue(torch.autograd.gradcheck(lambda l: simultaneous(b,groups,l),(logp,)))

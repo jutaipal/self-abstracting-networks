@@ -32,3 +32,19 @@ def revise(b,groups,retention):
     """One alternative prediction per row of groups. Preserve b.c for reversal."""
     u=removed_space(b,groups)
     return b.c-(1-retention[:,None,None])*(u@(u.transpose(-2,-1)@b.c))
+
+
+def simultaneous(b,groups,log_precision):
+    """Combine overlapping merge requests without an order or matrix solve.
+
+    Rows of groups are the sets of raw columns proposed for removal.
+    A single request gives retention sigmoid(-log_precision).
+    """
+    from matrices import basis
+    u=removed_space(b,groups)
+    m,p=b.c.shape
+    rows=(torch.exp(.5*log_precision)[:,None,None]*u.transpose(-2,-1)).reshape(-1,m)
+    design=torch.cat((torch.eye(m,device=rows.device,dtype=rows.dtype),rows))
+    target=torch.cat((b.c,b.c.new_zeros((len(rows),p))))
+    small=basis(design,target)
+    return small.t@small.c
