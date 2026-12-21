@@ -114,3 +114,42 @@ class Pilot(unittest.TestCase):
             c,g=conditional(x,y,b,2,True)
             return b.q@c
         self.assertTrue(torch.autograd.gradcheck(predict,(x.requires_grad_(),),fast_mode=True))
+
+class Blocks(unittest.TestCase):
+    def test_non_nested_groups(self):
+        from groups import batch_residuals,removed_space
+        torch.manual_seed(944)
+        x,y=torch.randn(50,10),torch.randn(50,3)
+        x[:,1:]+=.7*x[:,:1]
+        groups=torch.tensor([[2,4,5],[1,3,6],[2,5,7],[8,9,0]])
+        f=torch.randn(len(x),len(groups))
+        b=basis(x,y)
+        gains,scores=batch_residuals(b,groups,f)
+        u=removed_space(b,groups)
+        for j,ids in enumerate(groups):
+            keep=~torch.isin(torch.arange(x.shape[1]),ids)
+            z=x[:,keep]
+            ref=y-z@torch.linalg.lstsq(z,y).solution
+            torch.testing.assert_close(b.error+b.q@u[j]@(u[j].T@b.c),ref)
+            torch.testing.assert_close(gains[j],ref.square().sum()-b.error.square().sum())
+            torch.testing.assert_close(scores[j],f[:,j]@ref)
+        def objective(x):
+            return batch_residuals(basis(x,y),groups,f)
+        self.assertTrue(torch.autograd.gradcheck(objective,(x.requires_grad_(),),fast_mode=True))
+    def test_smooth_subtree(self):
+        from groups import revise
+        torch.manual_seed(91)
+        x,y=torch.randn(43,8),torch.randn(43,2)
+        b=basis(x,y)
+        groups=torch.tensor([[2,4,5],[1,3,6]])
+        s=torch.tensor([.28,.71],requires_grad=True)
+        def fn(s):
+            return b.q@revise(b,groups,s)
+        full=fn(torch.ones(2))
+        merged=fn(torch.zeros(2))
+        torch.testing.assert_close(full[0],b.q@b.c)
+        f=fn(s)
+        risk=(y-f).square().sum((1,2))-b.error.square().sum()
+        power=(full-merged).square().sum((1,2))
+        torch.testing.assert_close(risk,(1-s).square()*power)
+        torch.testing.assert_close(torch.autograd.grad(risk.sum(),s)[0],-2*(1-s)*power)
