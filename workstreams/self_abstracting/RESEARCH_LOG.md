@@ -157,3 +157,7 @@ Direct weighted least squares retained 137 of 178 directions and passed the unch
 ## R019 — orthogonal predictive contributions, 21 December 2026
 
 [Derivation and protocol](experiments/r018/R019_PROTOCOL.md). Whiten additive predictions across levels in the Fisher metric, maintaining an inverse and a singularity-safe augmented representation. Check the invariance of reconstruction and separately test whether an evidence-dependent filter improves sensitivity or prediction beyond diagonal shrinkage.
+
+### R019 implementation
+
+[Predictive frame](experiments/r018/predictive.py) and [tests](experiments/r018/test_predictive.py). Four tests passed including exact weighted orthogonality, duplicate predictors with ridge, repeated-eigenvalue derivatives and PyTorch gradcheck. The original R018b PyTorch gradcheck also passed here. [Pilot code](experiments/r018/r019.py) leaves all R018 files unchanged.
