@@ -6,6 +6,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
+**AI research agents:** Follow the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
+
 ## Objective
 
 Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
