@@ -2,6 +2,7 @@
 import ast,csv,ctypes as ct,json,os,subprocess,tempfile
 from pathlib import Path
 import numpy as np
+from excess_score import saved_score
 from graph_autoseed import decode,indexed
 with tempfile.TemporaryDirectory() as tmp:
     lib=Path(tmp)/'deletion.so'
@@ -51,11 +52,7 @@ def replay(d,cache):
         if len(folder)!=24 or any(c not in '0123456789abcdef' for c in folder):raise ValueError('cache key')
         with (cache/folder/'scores.tsv').open() as f:
             rows={ast.literal_eval(r['path']):r for r in csv.DictReader(f,delimiter='\t')}
-        scores={}
-        for p,r in rows.items():
-            z=float(r['excess'])*par['draws']
-            if abs(z)>=2**51 or abs(z-round(z))>.25:raise ArithmeticError('inexact score')
-            scores[p]=round(z)
+        scores={p:saved_score(r,par['draws']) for p,r in rows.items()}
         peaks,shoulders,ties=screen(parent,scores)
         old={tuple(r['path']) for r in d['rows'] if tuple(r['parent'])==parent and r['pass']}
         passed={p for p in peaks|set(shoulders) if float(rows[p]['adjusted_p_positive'])<=par['alpha']/par['max_tests']}
