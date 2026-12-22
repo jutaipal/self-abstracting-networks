@@ -1,0 +1,10 @@
+mode	n	gate	original	rescued	any_extra	any_gate
+same	512	512	0	512	512	512
+opposite	512	512	0	0	0	512
+weak	512	186	0	186	186	512
+common_only	512	0	0	0	0	512
+null	512	0	0	0	0	21
+spill	512	512	0	512	512	512
+half_spill	512	363	0	363	363	512
+matched_spill	512	5	0	5	5	512
+matched_plus	512	510	0	510	510	512
