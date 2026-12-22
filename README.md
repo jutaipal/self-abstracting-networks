@@ -1,5 +1,19 @@
 # Matrix feature revision research branch
 
+## Why keep features?
+
+**Experimental prediction is the goal.** We use three kinds of data to find out whether a model learns the right mechanisms.
+
+| Data | What we control | What we know |
+|---|---|---|
+| Simple synthetic | Generate features, backgrounds and effects from explicit rules. | We know the ground truth and can isolate one failure at a time. |
+| Feature-kept | Start with real sequences. Preserve selected sites in place, including their actual counts, spacing and co-occurrence. Redraw the remaining bases under a background model we can change. Assign outcomes using a recorded rule. | We know the ground truth for the constructed task while keeping the feature distribution close to the experimental data. |
+| Experimental | Predict measured outcomes from the original sequences. | We observe the outcome. The complete biological mechanism is unknown. |
+
+Feature keeping bridges simple simulations and experiments. For example, a rare site that occurs in seven original sequences can stay in those same seven sequences as we change the background. Its assigned effect is known. This lets us test whether a model recovers it and whether the recovery depends on background correlations. Check the resulting distribution against the original data.
+
+Keeping experimental labels while changing the background answers a separate robustness question. Those labels were measured on the original sequences. They do not establish the true effects of the edits.
+
 [Objectives and runnable code](benchmarks/matrix_revision/README.md) · [Theory of feature overlap](benchmarks/matrix_revision/THEORY.md) · [Results and limitations](benchmarks/matrix_revision/RESULTS.md) · [Suggested main README paragraph](benchmarks/matrix_revision/MAIN_TEXT.md)
 
 This branch tests when to adapt an existing feature and when to add another. In synthetic experiments a second strong component could displace a weaker detector. Limiting motion alone hurt prediction. Using residual co-activation to propose an additional detector improved recovery. Real expression tests remain open.
