@@ -1,0 +1,10 @@
+# Aggressive abstraction: reintegration checkpoint
+
+Correctness is primary; additional observations, memory and computation are permitted. Compare early, centrist, late and no abstraction; retain old graph and sufficient statistics; use matrix-based reversible fragmentation and reintegration. Prioritize power-law frequency and effect distributions, rare mechanism recovery, specificity, retention and catastrophic failures. Structural priors remain deferred.
+
+## Latest pilot
+32 known binary features, prevalence 0.5/rank^0.8, 16 tied pairs, four rare exceptions (indices 19,23,27,31; coefficient increment 1.5), seeds 100–139, discovery/confirmation/test sizes 2048/2048/4096. Historical fit uses discovery data, not extra observations. Contrast D = I[:,::2] - I[:,1::2]; pooled B = repeat(I16,2,axis=0). Residualize contrasts against pooled design; nominate by historical coefficient difference >0.65 or standardized contrast score >2.5; confirm abs(score)>2.5 and matching historical sign. Jointly refit accepted contrasts and pooled design.
+
+Inspected saved output: pooled recovery 0/4, excess MSE 0.170117283; history, release and combined each 4/4, 0.00497514977; exhaustive contrast screening 4/4, 0.00507426938. False discoveries per signal run 0,0,0,0,0.05 respectively; no-exception controls 0,0,0,0,0.075. This is a known-dictionary linear pilot, not evolving nonlinear graphs. Confirmation uses historical sign for all methods, and no-exception controls retain a general signal. Results inspected, not independently rerun in this commit.
+
+Earlier exploratory work: activation-state lattice and persistent seeds; structural priors deferred; timing pilot confounds timing with shared discovery statistics; power-law pooling can contaminate general rules; shoulder pilot with known dominant feature is too easy; historical memory comparison confounded by extra observations. Next: unknown or evolving feature identities, old graph vs sufficient statistics vs combined, independent confirmation and out-of-distribution tests. Earlier numeric summaries should be checked against raw artifacts before scientific reliance.
