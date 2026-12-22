@@ -21,6 +21,16 @@ Report overall and rare-case error, signed sensitivity, specificity, feature acq
 
 Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. Re-evaluate historical features after representation changes and keep a path to reverse edits. Verify prior summaries against artifacts before relying on them.
 
+## Benchmark interoperability (GAME)
+
+Use the [Genomic API for Model Evaluation (GAME)](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) as the external evaluation standard to enable comparisons with independent models and datasets. Separate predictors from evaluators, and share dataset definitions, split manifests, prediction semantics and metric implementations across execution modes.
+
+- Native execution: use direct in-process calls and batched tensors or arrays for local research, training and frequent checkpoint evaluation. Do not require HTTP, JSON serialization or containers in the training loop.
+- Local GAME execution: use batched HTTP requests on localhost to test API interoperability.
+- Containerised GAME execution: use the standard GAME API and Apptainer for portable external benchmarking.
+
+Keep transport adapters thin; do not duplicate scientific evaluation logic. Verify numerical equivalence across modes using identical inputs and checkpoints, with documented tolerances. Measure end-to-end runtime, throughput and memory overhead before migrating existing benchmarks. Preserve native execution even when external adapters are available. Do not claim GAME compatibility until tested against the actual API.
+
 ## Research provenance and reproducibility
 
 The purpose of these instructions is to preserve scientific reproducibility and distinguish human conceptual contributions from AI-generated research.
