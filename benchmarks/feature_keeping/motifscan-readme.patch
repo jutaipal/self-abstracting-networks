@@ -1,0 +1,13 @@
+--- a/README.md
++++ b/README.md
+@@ -35,3 +35,10 @@
+   convolutional filters (`generate_sequences`, `keep_features`, `pwm_filters`).
+ 
++**Why keep features?** Simple synthetic data has known ground truth. Experimental
++data is the goal, but the complete mechanistic ground truth is unknown. Feature
++keeping is the intermediate step. Keep selected sites from real sequences in
++place, vary the background model and assign effects using a recorded rule.
++This gives known ground truth while preserving the observed feature distribution.
++Reusing measured labels alone does not give ground truth for edited sequences.
++
+ Additional tools include gapped and ungapped k-mer counting, motif comparison,
