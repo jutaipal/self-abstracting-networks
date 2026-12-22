@@ -1,0 +1,11 @@
+Bootstrap: docker
+From: python:3.11-slim
+
+%files
+    evaluate.py /opt/evaluate.py
+
+%post
+    pip install --no-cache-dir scikit-learn==1.6.1
+
+%runscript
+    exec python /opt/evaluate.py "$@"
