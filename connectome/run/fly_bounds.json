@@ -1,0 +1,397 @@
+[
+  {
+    "parent": [],
+    "reported": 40,
+    "passed": 13,
+    "possible_peaks": [
+      [
+        48,
+        224
+      ]
+    ],
+    "possible_shoulders": [
+      [
+        112,
+        224
+      ]
+    ],
+    "excluded": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        7,
+        96
+      ],
+      [
+        7,
+        224
+      ],
+      [
+        7,
+        512
+      ],
+      [
+        7,
+        736
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        15,
+        224
+      ],
+      [
+        15,
+        512
+      ]
+    ]
+  },
+  {
+    "parent": [
+      48,
+      224
+    ],
+    "reported": 604,
+    "passed": 2,
+    "possible_peaks": [
+      [
+        7,
+        896
+      ]
+    ],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        1013,
+        2048
+      ]
+    ]
+  },
+  {
+    "parent": [
+      112,
+      224
+    ],
+    "reported": 251,
+    "passed": 0,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": []
+  },
+  {
+    "parent": [
+      7,
+      224
+    ],
+    "reported": 371,
+    "passed": 5,
+    "possible_peaks": [
+      [
+        192,
+        896
+      ]
+    ],
+    "possible_shoulders": [
+      [
+        16,
+        384
+      ]
+    ],
+    "excluded": [
+      [
+        192,
+        640
+      ],
+      [
+        192,
+        2048
+      ],
+      [
+        207,
+        1024
+      ]
+    ]
+  },
+  {
+    "parent": [
+      15,
+      224
+    ],
+    "reported": 372,
+    "passed": 4,
+    "possible_peaks": [
+      [
+        192,
+        896
+      ]
+    ],
+    "possible_shoulders": [
+      [
+        16,
+        384
+      ]
+    ],
+    "excluded": [
+      [
+        7,
+        384
+      ],
+      [
+        192,
+        640
+      ]
+    ]
+  },
+  {
+    "parent": [
+      7,
+      96
+    ],
+    "reported": 598,
+    "passed": 6,
+    "possible_peaks": [
+      [
+        448,
+        896
+      ]
+    ],
+    "possible_shoulders": [
+      [
+        16,
+        896
+      ]
+    ],
+    "excluded": [
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        655
+      ],
+      [
+        448,
+        2048
+      ],
+      [
+        704,
+        3456
+      ]
+    ]
+  },
+  {
+    "parent": [
+      7,
+      16
+    ],
+    "reported": 525,
+    "passed": 1,
+    "possible_peaks": [
+      [
+        1728,
+        3456
+      ]
+    ],
+    "possible_shoulders": [],
+    "excluded": []
+  },
+  {
+    "parent": [
+      7,
+      512
+    ],
+    "reported": 538,
+    "passed": 1,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        512,
+        3971
+      ]
+    ]
+  },
+  {
+    "parent": [
+      1,
+      7
+    ],
+    "reported": 726,
+    "passed": 13,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        2944
+      ],
+      [
+        448,
+        4992
+      ],
+      [
+        704,
+        3456
+      ],
+      [
+        1232,
+        2960
+      ],
+      [
+        1488,
+        2960
+      ],
+      [
+        1664,
+        3840
+      ],
+      [
+        1920,
+        3840
+      ],
+      [
+        2240,
+        5504
+      ],
+      [
+        2432,
+        5888
+      ],
+      [
+        2752,
+        5504
+      ],
+      [
+        2752,
+        7552
+      ],
+      [
+        2944,
+        5888
+      ]
+    ]
+  },
+  {
+    "parent": [
+      1,
+      15
+    ],
+    "reported": 470,
+    "passed": 6,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        7,
+        2944
+      ],
+      [
+        7,
+        4992
+      ],
+      [
+        14,
+        5888
+      ],
+      [
+        448,
+        4992
+      ],
+      [
+        1232,
+        2960
+      ],
+      [
+        1488,
+        2960
+      ]
+    ]
+  },
+  {
+    "parent": [
+      15,
+      16
+    ],
+    "reported": 236,
+    "passed": 0,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": []
+  },
+  {
+    "parent": [
+      7,
+      15
+    ],
+    "reported": 508,
+    "passed": 3,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        16,
+        399
+      ],
+      [
+        1728,
+        3456
+      ],
+      [
+        1728,
+        7552
+      ]
+    ]
+  },
+  {
+    "parent": [
+      15,
+      512
+    ],
+    "reported": 250,
+    "passed": 2,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": [
+      [
+        7,
+        2944
+      ],
+      [
+        23,
+        896
+      ]
+    ]
+  },
+  {
+    "parent": [
+      7,
+      736
+    ],
+    "reported": 364,
+    "passed": 0,
+    "possible_peaks": [],
+    "possible_shoulders": [],
+    "excluded": []
+  }
+]
