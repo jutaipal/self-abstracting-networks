@@ -1,14 +1,14 @@
 # Matrix feature revision research branch
 
-## Why keep features?
+## Feature keeping and ground truth
 
 **Experimental prediction is the goal.** We use three kinds of data to find out whether a model learns the right mechanisms.
 
-| Data | What we control | What we know |
+| Data | What we control | Ground truth |
 |---|---|---|
-| Simple synthetic | Generate features, backgrounds and effects from explicit rules. | We know the ground truth and can isolate one failure at a time. |
-| Feature-kept | Start with real sequences. Preserve selected sites in place, including their actual counts, spacing and co-occurrence. Redraw the remaining bases under a background model we can change. Assign outcomes using a recorded rule. | We know the ground truth for the constructed task while keeping the feature distribution close to the experimental data. |
-| Experimental | Predict measured outcomes from the original sequences. | We observe the outcome. The complete biological mechanism is unknown. |
+| Simple synthetic | Generate features, backgrounds and effects from explicit rules. | Known ground truth. We can isolate one failure at a time. |
+| Feature-kept | Start with real sequences. Preserve selected sites in place, including their actual counts, spacing and co-occurrence. Redraw the remaining bases under a background model we can change. Assign outcomes using a recorded rule. | Known ground truth for the constructed task. The feature distribution follows the real data. |
+| Experimental | Predict measured outcomes from the original sequences. | No mechanistic ground truth. We observe the experimental outcome. |
 
 Feature keeping bridges simple simulations and experiments. For example, a rare site that occurs in seven original sequences can stay in those same seven sequences as we change the background. Its assigned effect is known. This lets us test whether a model recovers it and whether the recovery depends on background correlations. Check the resulting distribution against the original data.
 
