@@ -1,0 +1,17 @@
+# Rare-mechanism benchmark (2026-12-22)
+
+Status: proposed protocol, not executed.
+
+Hypothesis: evidence-weighted teaching improves prediction of rare mechanisms even when global MSE barely changes. This is not established by the existing validation results.
+
+## Existing pilot
+20,000 training sequences, three seeds (1729, 9071, 12011), seven arms, 21 models. Mean paired best-validation standardized MSE changes versus task-only: full_fixed +0.002110; full_weak -0.000154; evidence_weak -0.000148; evidence_medium -0.000197; shuffled_weights -0.000038; decoy_weak +0.000212. Validation-only, not independent confirmation. Evidence gate selected 73/450 motif-fold instances versus 0/450 in available label-permuted controls. These are dependent instances, not independent discoveries.
+
+## Proposed evaluation
+1. Freeze existing best-validation checkpoints, catalogue, thresholds and analysis protocol before scoring untouched test sequences. Estimate motif prevalence exclusively on training sequences, with a fixed RC-aware sequence match rule independent of model outputs. Report prevalence, counts and uncertainty; predefine frequency bins (<0.1%, 0.1–1%, 1–10%, >=10%) and flag insufficient support rather than merging bins post hoc.
+2. For each motif and seed, compute paired test MSE difference between teacher and task-only on motif-positive sequences; report absolute and relative improvement, global MSE and equal-motif-weighted averages by frequency bin. Report overlap and use matched motif-negative controls (composition, position, other motif scores). Primary endpoint: macro-average paired improvement among motifs with training prevalence <1%; report all bins and individual motifs, including negative results.
+3. Use measured SNV pairs to compare predicted and observed expression differences for mutations disrupting or creating motifs. Report effect MSE, sign accuracy and correlation with counts; group by parent sequence and avoid counting multiple mutations as independent. Motif presence alone is not evidence of causality.
+4. Assess conditional incremental predictive value with nuisance models fitted on training folds only, and matched-sparsity orthogonal readouts. Compare task, full teaching, evidence teaching, shuffled evidence and decoy controls; report false-feature retention as well as true-feature sensitivity. Use identical held-out rows and paired comparisons across seeds; cluster bootstrap by independent sequence family, report seed variation and adjust per-motif tests for multiplicity (Holm). Audit exact/RC and near-homology leakage; catalogue inherited from 300k, not de novo 20k. If no untouched independent holdout exists, label results exploratory and obtain one before confirmation.
+5. Synthetic companion: power-law causal feature frequencies, known main and interaction effects, correlated decoys and high-dimensional noise. Measure rare-effect recovery, effect error, false positives/FDR, macro-mechanism accuracy, global MSE and compute-to-solution. Compare matched conventional optimization, feature-first without abstraction and ordinary shrinkage; include label permutation preserving dependence, multiple seeds and reproducibility checks. Use inexpensive pilots before scaling.
+
+No retraining needed for initial DREAM scoring. Do not infer causal recovery from orthogonality, motif matches or average MSE alone. No benchmark results are claimed here.
