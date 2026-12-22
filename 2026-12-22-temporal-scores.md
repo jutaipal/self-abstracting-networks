@@ -1,0 +1,3 @@
+2026-12-22 Codex, effort unspecified
+
+OK, please go on. I think we should rework the benchmark also, I want at least 4 scores. Prediction sensitivity, prediction specificity, retention of features, and catastrophic failure rate (some kind of # of wild outliers compared to ground truth). Can you think how to achieve? or suggest other metrics and summary stats from known ones used and your own ideas related to the project
