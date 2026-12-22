@@ -55,7 +55,7 @@ Reachability has four separately testable objectives:
 | Objective | Evidence required |
 |---|---|
 | **B1. Mechanism recovery** | Recover more genuine mechanisms and interactions, including rare ones, measured by independent functional interventions. |
-| **B2. Resistance to overfitting** | Fit less sampling noise and fewer unsupported effects at comparable genuine mechanism recovery. |
+| **B2. Resistance to overfitting** | Fit less sampling noise and fewer unsupported effects at comparable genuine mechanism recovery; evaluate local variant effects independently of aggregate sequence loss. |
 | **B3. Computational efficiency** | Reduce actual discovery, training and inference time, arithmetic and memory at comparable predictive and mechanism recovery performance. |
 | **B4. Sample efficiency** | Require fewer initial or new-task examples to attain prespecified prediction and mechanism-recovery targets, including unseen combinations. |
 
