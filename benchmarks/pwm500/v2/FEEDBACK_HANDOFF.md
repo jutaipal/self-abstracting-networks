@@ -1,0 +1,14 @@
+# Memory-mediated feedback research handoff
+
+Objective: recover rare strong mechanisms masked by dominant general patterns, without increasing false discoveries. Separate detector plasticity, historical memory and permission to predict. Suppress redundant learning, not established predictive contributions.
+
+## Preliminary results (reported in chat; not independently verified here)
+Eight-seed supplied-detector pilot: baseline MSE 0.03874, two-hit 0.00464, direct feedback 0.00395, memory-mediated feedback 0.00515. All recovered 2/2 weak features. False features per run 4, 0.25, 0.125, 0.25 respectively. Baseline stopping rule differed.
+Subsequent reported 480-run factorial pilot: 12 seeds, two masking strengths, five feedback variants, two-hit on/off, base/permuted labels. At stronger masking without two-hit, all recovered rare specialisation; false features/run none/direct 0.583, historical/conditional/evidence memory 0.250. With two-hit all variants reportedly recovered all genuine features without false discoveries. Ceiling effect; supplied detectors, not learned. Raw artifacts were not verified or committed in this handoff; treat numerical claims as provisional.
+
+## Proposed implementation
+Extend benchmarks/pwm500/v2 on a separate research branch, preserving existing runner. Six arms: baseline, two-hit, memory+two-hit, direct feedback+two-hit, memory-mediated feedback+two-hit, combined feedback+two-hit. Use learned convolutional detectors. For gradient matrix G, test G'=G(I-lambda P), where P represents confirmed redundant learning directions. Historical feedback M_t=rho M_(t-1)+(1-rho)P_t; use M instead of P. Define dimensions explicitly and ensure bounded reversible suppression. Protect independently supported residual directions and nested specialisations. Distinguish activation frequency, predictive evidence and historical representation memory. Two-hit evidence must come from independent partitions, not repeated epochs on the same observations.
+
+Start with inexpensive correctness and discriminating pilots. Larger trial: 4096 and 16384 training sequences, eight seeds, genuine and permuted labels, six arms (192 fits). Match training budgets, report compute, use paired splits and dependence-preserving permutations. Primary endpoint rare strong mechanism recovery at matched specificity; report conditional errors, retention, catastrophic errors and aggregate prediction. Include ordinary residual learning and independent ridge comparisons where feasible. Preserve seeds, raw outputs, checkpoints and negative results. Native execution; GAME adapter for external evaluation only.
+
+Status: larger runner not implemented or tested. No claim of learned-detector advantage. Provide resumable RTX 3060 nohup command after correctness checks. Do not escalate without permission.
