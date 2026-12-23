@@ -6,6 +6,14 @@ Test feature-first learning and self-abstraction against end-to-end baselines. S
 
 The main application is sequence-to-expression modelling and tissue-specific gene regulation. Test whether combining prior knowledge from in vitro experiments with end-to-end learning from cell-based measurements improves prediction and sample efficiency. These are research goals, not established results.
 
+## Scientific scope
+
+This repository investigates statistical learning theory, neural network architectures and computational modelling. Gene regulatory sequence and expression datasets provide real-world benchmarks for evaluating predictive accuracy, statistical sensitivity, mechanism recovery and sample efficiency.
+
+The biological sequence analyses are intended for understanding existing biological data and testing computational methods, not for designing, generating or engineering organisms or proteins. Synthetic sequences used in benchmarks serve as controlled computational test cases with known ground truth.
+
+Feature discovery, graph reconstruction and functional evaluation refer to computational operations and assessment of predictive models.
+
 ## Evaluation
 
 Treat additional information, memory and computation as explicit resources. Ask before costly runs or escalation.
