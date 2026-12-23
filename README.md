@@ -1,3 +1,25 @@
+# Matrix feature revision research branch
+
+## Feature keeping and ground truth
+
+**Experimental prediction is the goal.** We use three kinds of data to find out whether a model learns the right mechanisms.
+
+| Data | What we control | Ground truth |
+|---|---|---|
+| Simple synthetic | Generate features, backgrounds and effects from explicit rules. | Known ground truth. We can isolate one failure at a time. |
+| Feature-kept | Start with real sequences. Preserve selected sites in place, including their actual counts, spacing and co-occurrence. Redraw the remaining bases under a background model we can change. Assign outcomes using a recorded rule. | Known ground truth for the constructed task. The feature distribution follows the real data. |
+| Experimental | Predict measured outcomes from the original sequences. | No mechanistic ground truth. We observe the experimental outcome. |
+
+Feature keeping bridges simple simulations and experiments. For example, a rare site that occurs in seven original sequences can stay in those same seven sequences as we change the background. Its assigned effect is known. This lets us test whether a model recovers it and whether the recovery depends on background correlations. Check the resulting distribution against the original data.
+
+Keeping experimental labels while changing the background answers a separate robustness question. Those labels were measured on the original sequences. They do not establish the true effects of the edits.
+
+[Objectives and runnable code](benchmarks/matrix_revision/README.md) · [Theory of feature overlap](benchmarks/matrix_revision/THEORY.md) · [Results and limitations](benchmarks/matrix_revision/RESULTS.md) · [Suggested main README paragraph](benchmarks/matrix_revision/MAIN_TEXT.md)
+
+This branch tests when to adapt an existing feature and when to add another. In synthetic experiments a second strong component could displace a weaker detector. Limiting motion alone hurt prediction. Using residual co-activation to propose an additional detector improved recovery. Real expression tests remain open.
+
+---
+
 Under construction, AI generated repo with concept-level guidance from J. Taipale.
 
 The main current limitation of AI is lack of suitable data, but some architectural design choices and theoretical basis of the models used causes inefficient use of the available data, leading to the requirement of more data than what is information-theoretically needed for learning, and overfitting instead of learning rare features. This repo is an attempt to use AI to design better models that use "feature first" learning (close to the scientific approach used by humans), or "self-abstraction", which is intermediate between "feature first" and the holistic "end-to-end" learning used by AI. Self-abstraction can learn the features either during training or post hoc from the graph. In other words, the "feature first" is the human approach which separates algorithm and parameters, whereas the holistic "end-to-end" approach treats both as weights in a graph. Self-abstraction reorganises the features themselves — pooling, splitting or extending them — by discrete reversible edits that gradient descent on a fixed graph does not reliably reach: effectively a metaprogram that modifies the algorithm but fits the data. The repo contains "mechanism aware" benchmarks, code and math that is formalised.
@@ -45,7 +67,7 @@ Reachability has four separately testable objectives:
 | Objective | Evidence required |
 |---|---|
 | **B1. Mechanism recovery** | Recover more genuine mechanisms and interactions, including rare ones, measured by independent functional interventions. |
-| **B2. Resistance to overfitting** | Fit less sampling noise and fewer unsupported effects at comparable genuine mechanism recovery. |
+| **B2. Resistance to overfitting** | Fit less sampling noise and fewer unsupported effects at comparable genuine mechanism recovery; evaluate local variant effects independently of aggregate sequence loss. |
 | **B3. Computational efficiency** | Reduce actual discovery, training and inference time, arithmetic and memory at comparable predictive and mechanism recovery performance. |
 | **B4. Sample efficiency** | Require fewer initial or new-task examples to attain prespecified prediction and mechanism-recovery targets, including unseen combinations. |
 
