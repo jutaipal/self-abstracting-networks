@@ -1,0 +1,50 @@
+[
+ {
+  "date": "2026-12-23",
+  "time_utc": "22:30",
+  "assistant": "Claude",
+  "model_variant": "Claude Opus 5.6",
+  "effort": null,
+  "source": "Claude app session, live user message 1",
+  "status": "visible verbatim text",
+  "branch": "latency-lateral-pilot",
+  "commits": [],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim. Reasoning effort was not reported.",
+  "text": "can you review this repo\nhttps://github.com/jutaipal/self-abstracting-networks\nI want to investigate one possibility, that natural neural networks are good at self-abstracting because the neurons are slow, so shorter paths win. is there an equivalent in anns?"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "22:33",
+  "assistant": "Claude",
+  "model_variant": "Claude Opus 5.6",
+  "effort": null,
+  "source": "Claude app session, live user message 2",
+  "status": "visible verbatim text",
+  "branch": "latency-lateral-pilot",
+  "commits": [
+   "d96480f232085d566cbce4c37b7c8a51990ffa3b"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim. Reasoning effort was not reported.",
+  "text": "OK, consider also lateral effects, as in natural neurons, would weak connections within layer help in self-abstraction?"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "23:28",
+  "assistant": "Claude",
+  "model_variant": "Claude Opus 5.6",
+  "effort": null,
+  "source": "Claude app session, live user message 3",
+  "status": "visible verbatim text",
+  "branch": "latency-lateral-pilot",
+  "commits": [
+   "9cee90f28e9ec48611a33f24dd947b75d3775578",
+   "d96480f232085d566cbce4c37b7c8a51990ffa3b",
+   "097c8892cd14ad7d9ff532f0fa196fdbc100403d"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim. Reasoning effort was not reported.",
+  "text": "OK, try that, and commit, we should have negative results also in the repo"
+ }
+]
