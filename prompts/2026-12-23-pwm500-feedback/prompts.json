@@ -12,10 +12,11 @@
    "c29b6815129a0f3e26400d63e7c8199ec5f71a42",
    "546fa1c26103b3a6ba4919787f03a7942dc96e68",
    "1fcf72821564c193f99a60a6b146f8dc840f60e5",
-   "9ff39b59953ecbb60815570a5354d6a6d6005c4e"
+   "9ff39b59953ecbb60815570a5354d6a6d6005c4e",
+   "a93df2e (fix: confirm on held-out rows; see branch README)"
   ],
   "base": "feature-keeping at 50bab8f536496593cf162f720783c73ee625b64e",
-  "notes": "Transcribed live from the session rather than from an export, so the text is verbatim and the time comes from the session's own message header (timezone Europe/London, UTC+00:00). The session reported itself as Opus 5.6 in its opening product information and as Opus 5, model id claude-opus-5, in a later environment update; model_variant records the explicit model id and the discrepancy is left unresolved rather than reconstructed. Reasoning effort was not reported and is left unknown.",
+  "notes": "Transcribed live from the session rather than from an export, so the text is verbatim and the time comes from the session's own message header (timezone Europe/London, UTC+00:00). The session reported itself as Opus 5.6 in its opening product information and as Opus 5, model id claude-opus-5, in a later environment update; model_variant records the explicit model id and the discrepancy is left unresolved rather than reconstructed. Reasoning effort was not reported and is left unknown. Follow-up at 21:25 UTC was a pasted terminal log, not a research instruction; it exposed confirmation on fitting rows, fixed in a93df2e.",
   "text": "Extend `jutaipal/self-abstracting-networks`, starting from `feature-keeping`, with a PWM500 feedback experiment on a separate research branch.\nReuse `benchmarks/pwm500/v2`. Compare baseline, two-hit, memory + two-hit, direct feedback + two-hit, memory-mediated feedback + two-hit, and combined feedback.\nApply feedback to detector gradients, suppressing already explained learning directions while preserving independent residual predictive power. Make suppression reversible. Use matrix operations.\nRun a small correctness test, then prepare a resumable RTX 3060 runner: 4,096 and 16,384 training sequences, eight seeds, genuine and permuted labels. Prioritise rare strong mechanism recovery at matched specificity.\nCommit code and prompts, preserve main, and provide one nohup Linux command. Do not escalate."
  }
 ]
