@@ -1,0 +1,13 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%files
+    schema.py /app/schema.py
+    vep_metrics.py /app/vep_metrics.py
+    evaluator.py /app/evaluator.py
+
+%post
+    pip install --no-cache-dir numpy==2.2.6
+
+%runscript
+    exec python3 /app/evaluator.py "$@"
