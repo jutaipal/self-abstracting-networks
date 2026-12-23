@@ -49,4 +49,4 @@ Slowness favours whichever route is quickest, and that can be a lookup table. In
 - `gradient_laterals/`: latency, wiring, and fixed or backprop-trained lateral links (`run.sh`, about 35 min on 2 cores).
 - `hebbian/`: [protocol](hebbian/PROTOCOL.md), code, `results/` (`run.sh`, about 18 min). `results/contrasts.tsv` holds all contrasts, including nulls.
 
-Python 3.13, torch, numpy, pandas. Code and analysis by Claude Opus 5.6 from J. Taipale's prompts, logged in the `prompts` branch.
+Python 3.13, torch, numpy, pandas. Code and analysis by Claude Opus 5.6, directed by the user prompts logged in the `prompts` branch.
