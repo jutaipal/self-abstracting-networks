@@ -1,0 +1,6 @@
+# Collective residual leash pilot
+Run with NumPy: nohup python collective.py > collective.tsv 2> collective.err < /dev/null & 
+Seed 1729; 10000 replicates per scenario, eight supplied group members, two independent Gaussian estimates per member, SE .15. Same-seed rerun matched exactly. Fixed heuristic thresholds, no tuning. Initial integer dtype bug in wrong_group corrected before final run.
+Common component is mean of estimates; independent evidence gates deviations via clipped linear ramp. For identical true coefficients, mean variance is sigma²/k. Residuals retained in x, not destroyed. No actual convolutional training.
+Collective improves average MSE for correctly grouped features but worsens rare member MSE even for strong rare difference. Wrong group also loses versus free. Null residual gate active ~28.5%; not calibrated discovery. No permutation or independent group discovery; null scenario is explicit zero truth. Firm baseline uses one estimate, collective uses independent gate evidence; add matched two-estimate baseline before drawing comparative conclusions. Next test independent conditional evidence with exposure-dependent variance and rare-member protection, then PWM500. No claim of improved neural prediction.
+User prompt: "can you continue and commit any results and programs"
