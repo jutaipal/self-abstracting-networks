@@ -1,0 +1,70 @@
+[
+ {
+  "date": "2026-12-23",
+  "time_utc": "19:56",
+  "timestamp_raw": "2026-12-23T11:56:09-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message 1",
+  "status": "visible verbatim text",
+  "branch": "recurrent-abstraction",
+  "commits": [
+   "76b3940cbdf3c06aa8365306af8d5bc91713fd44"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim from the live user message. Model variant and reasoning effort were not reported and are left null rather than reconstructed.",
+  "text": "can you suggest how to achieve the aims of the self-abstracting networks. review current progress and try to find how to find a path to better model that allows feature abstraction and feature addition from prior knowledge"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "20:16",
+  "timestamp_raw": "2026-12-23T12:16:29-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message 2",
+  "status": "visible verbatim text",
+  "branch": "recurrent-abstraction",
+  "commits": [
+   "76b3940cbdf3c06aa8365306af8d5bc91713fd44"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim from the live user message.",
+  "text": "OK, sounds good. So new combined approach branch? but no rube goldberg machines please, principled designs. Based on matrix algebra, we know that neural networks capable of efficient abstraction can be defined by DNA sequence, so they cannot be that complicated. and math emerges from networks, not the other way around. also, did you consider the memory and feedback approaches, the layered design of backpropagating cnns tends not to have circularity, whereas real brains have a lot of such things. So think first and give me 3-5 bullet points, then lets go to work"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "20:20",
+  "timestamp_raw": "2026-12-23T12:20:50-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message 3",
+  "status": "visible verbatim text",
+  "branch": "recurrent-abstraction",
+  "commits": [
+   "76b3940cbdf3c06aa8365306af8d5bc91713fd44"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim from the live user message.",
+  "text": "OK, but do not just limit to biostuff, computers can do things that biological processes have difficulty to do, and a lot of the AI explosion comes from simplification of activations etc, and some efficient things, like a wheel, are rare in nature. you can run 2 parallel networks for example and average after few steps or between time points, or overload the network with both general and particular that way. do not take these ideas literally, just do not get bound by the bioframe, explore outside of it too. few comments please before going to work"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "20:21",
+  "timestamp_raw": "2026-12-23T12:21:48-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message 4",
+  "status": "visible verbatim text",
+  "branch": "recurrent-abstraction",
+  "commits": [
+   "76b3940cbdf3c06aa8365306af8d5bc91713fd44"
+  ],
+  "base": "main at de80cde431746abb20ec38475cdeb855c151ae24",
+  "notes": "Transcribed verbatim from the live user message.",
+  "text": "OK, try a quick test, large enough to separate the designs"
+ }
+]
