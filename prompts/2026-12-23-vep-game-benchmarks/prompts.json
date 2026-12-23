@@ -1,0 +1,61 @@
+[
+ {
+  "date": "2026-12-23",
+  "time_utc": "19:18",
+  "timestamp_raw": "2026-12-23T11:18:21-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-game-benchmarks",
+  "commits": [
+   "52622e8688fa03b2ccabf944782b024484f271f6",
+   "64dc8552da0e44eb8b1768972f144db09f2a748d",
+   "7995f6760ed0f61ec02270e57df6fe4063df38a0",
+   "27052483ca1fe6c60ec3283192f271479b04190b",
+   "35e0b63b2c52beeff5343915d1bd359e31bbe82f"
+  ],
+  "base": "feature-keeping at 50bab8f536496593cf162f720783c73ee625b64e",
+  "text": "OK, I have review of the literature, can you look at it and suggest what we should do next with the clutter analysis. it is related to variant effect prediction, which performs worse than overall prediction, partly because clutter averages to 0, and partly because overfitting compresses variant effects (due to memorization)"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "19:19",
+  "timestamp_raw": "2026-12-23T11:19:54-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message (pasted literature extraction summary)",
+  "status": "visible verbatim text",
+  "branch": "vep-game-benchmarks",
+  "text": "The Benchmarks, MPRA & synthetic data task (3db6344d) has finished, despite having looked stalled earlier. Its notes are in tmp/lit/notes_C_benchmarks.md. Seven of the eight papers were read in full; de Boer & Taipale is a perspective with no data, so it supplies an argument rather than numbers.\nHeadline: every paper that measures both levels shows the gap. Locus- or element-level r is 0.74–0.87, while variant-level r or ρ is 0.20–0.65. The test of your idea that better per-base effects come from training on designed variation or on short windows splits in two:\nDesigned variation helps. Fine-tuning Borzoi on synthetic MPRA labels raises variant accuracy while track predictions stay fixed. Random mutation of the input during AlphaGenome's distillation helps. Training on random promoters (the DREAM challenge) gives the best in-domain SNV accuracy.\nShort windows do not help. Every comparison of context length favours more context.\nPaper\nVerdict\nKey numbers\nAlphaGenome 2026 Nature ([doi](https://doi.org/10.1038/s41586-025-10014-0))\nMixed\nTracks: RNA r 0.78–0.80, DNase 0.86–0.87. Variants: eQTL effect ρ 0.49, sign auROC 0.80, CAGI5 r 0.55 zero-shot (0.65 with LASSO). A controlled 8 kb–1 Mb ablation favours 1 Mb for both training and inference; models trained on ≤32 kb stay worse even when run on 1 Mb. Removing random input mutation from distillation costs 0.06 eQTL sign auROC.\nBorzoi 2025 Nat Genet ([doi](https://doi.org/10.1038/s41588-024-02053-6))\nMixed\nGene level r 0.87 (0.58 for the cell-type-specific part); eQTL effect ρ 0.33; singleton-vs-common auROC 0.55. A 4-model ensemble adds 0.042 to eQTL effect ρ but only 0.01 to track r. A 4 kb scoring window beat 512 bp. Leakage control: eQTL ρ differs by < 0.03 between training and held-out windows.\nTraitGym 2025 (preprint, [doi](https://doi.org/10.1101/2025.02.11.637758))\nNeutral, leaning against the short-window idea\nVariant-only benchmark with no locus-level metrics. Enformer and Borzoi lead on complex non-disease traits (linear probing only). CADD, phyloP and GPN-MSA lead on Mendelian traits. Context length is not isolated from other model differences.\nlentiMPRA / Agarwal 2025 Nature ([doi](https://doi.org/10.1038/s41586-024-08430-9))\nSupports the gap; contradicts the short-window idea\nCleanest within-paper contrast. Element activity r ≈ 0.83, at the level of the assay's own replicate noise. Saturation mutagenesis of the same kind of elements: r 0.49–0.66. The 200 bp MPRA-trained model does not beat 196 kb Enformer (mean 0.578 vs 0.590).\nDREAM Challenge 2025 Nat Biotechnol ([doi](https://doi.org/10.1038/s41587-024-02414-w))\nMixed; strongest support for random-sequence training\nr² is 0.96 for random sequences, 0.78 for native sequences and 0.73 for SNV Δexpression. Models differ most on SNVs (14.6% spread vs 5%).\nWang…Battle 2026 (preprint, [doi](https://doi.org/10.64898/2026.11.02.763699))\nSupports designed variation; contradicts short windows\nMost direct test of decoupling. Synthetic MPRA supervision with track predictions held fixed raises CAGI5 r from 0.28 to 0.51, Siraj MPRA from 0.20 to 0.40 and GTEx eQTLs from 0.39 to 0.45. Lengthening inference context from 49 kb to 524 kb raises r from 0.39 to 0.45. With a fixed variant budget, more genes with fewer variants each works better.\nSun…Bush 2026 (preprint, [doi](https://doi.org/10.64898/2026.06.22.730889))\nSupports\nAgainst unselected nominal eQTLs, Borzoi and AlphaGenome reach ρ ≤ 0.138 with 50.2–54.7% direction concordance. The two models agree with each other at near chance beyond 35 kb.\nde Boer & Taipale 2024 Nature ([doi](https://doi.org/10.1038/s41586-023-06661-w))\nSupports, as argument only\nTraining on the reference genome confounds causal attribution through homology and functional clustering of elements.\nCaveats to carry into the review:\nPart of the gap is a metric artefact. Correlating across genes is an easier problem than ranking SNVs within one element.\nSun/Bush give a different explanation. Their preferred reason for weak correlation with nominal eQTLs is LD tagging rather than model error.\nBorzoi's leakage control bears on your own perspective. Variant ρ differs by less than 0.03 between training and held-out windows. This argues against the strongest form of the claim, made in your Hold out the genome paper, that the model memorises its training windows. It is one test, in one model, of one task.\nTwo sets of values were not available as numbers. Borzoi's per-locus saturation-mutagenesis ρ and TraitGym's per-model AUPRC appear only as plotted bars.\nEffect on the report: the main conclusions in reports/vep_false_attribution/report.md stand, but it is now out of date in three places:\nThe Coverage section still says this extraction did not finish.\nThe Wang/Battle and Borzoi results above are not yet in it: the decoupling numbers, the context sweep and the leakage control.\nThe lentiMPRA paired numbers are not yet in it: element r ≈ 0.83 against variant r 0.49–0.66.\n29s · 3k tokens · $0.31"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "19:36",
+  "timestamp_raw": "2026-12-23T11:36:00-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message with attached PDF variant_effects.pdf",
+  "status": "visible verbatim text",
+  "branch": "vep-game-benchmarks",
+  "attachments": [
+   "variant_effects.pdf"
+  ],
+  "text": "OK, here is the codon work summary, probably repetitive. Can you first think of the benchmarks, do they clearly separate overall performance (both at feature and total level) with sequence variants vs total sequence scoring? this could be important to add if not, before doing more work on models. Lets try to align the benchmark first to the objective, and to the GAME framework, before coding new models"
+ },
+ {
+  "date": "2026-12-23",
+  "time_utc": "19:42",
+  "timestamp_raw": "2026-12-23T11:42:32-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-game-benchmarks",
+  "text": "OK, but add the feature kept and raw Sahu and DREAM also there"
+ }
+]
