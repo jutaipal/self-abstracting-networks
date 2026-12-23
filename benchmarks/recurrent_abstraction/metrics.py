@@ -51,11 +51,11 @@ def evaluate_model(prob: Track1Problem, model: FittedModel) -> dict[str, float]:
 
     def grp_rec(name: str) -> float:
         mask = groups == name
-        return float(np.mean(recovered[mask]))
+        return float(np.mean(recovered[mask])) if np.any(mask) else 0.0
 
     def grp_cos(name: str) -> float:
         mask = groups == name
-        return float(np.mean(W_cos[mask]))
+        return float(np.mean(W_cos[mask])) if np.any(mask) else 0.0
 
     rare_mask = groups == "rare_missing"
     rare_eff_mse = float(np.mean(err_sq[rare_mask]) / prob.n_contexts)

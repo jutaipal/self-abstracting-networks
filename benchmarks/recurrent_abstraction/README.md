@@ -78,6 +78,46 @@ All metrics below are means over seeds `62001–62012`. `rare@95` is functional 
 - Even with twin replicas, `outlier_spike` MSE (`1.386`) remains well above oracle (`0.047`) because `_fit_ridge_half` uses un-Winsorized $Y_1$ in the ridge fit, inflating $\hat{\Sigma}_1$ on $D_1$.
 - **Next architectural refinement before Track 2:** adopt `twin_no_surprise` (simpler, cleaner nulls, best `pure_denovo`) + test **cross-fitted $K$-fold / full-$n$ confirmed refit** to eliminate the 50/50 low-$n$ power penalty while preserving exact null safety, then port directly to `PWM500 v2` / `vep-game-benchmarks`.
 
+## v2 Follow-up: Huber-Robust Ridge, Disjoint $K$-Fold Check, and Matrix Hasse Cover (`results_v2/`)
+
+Tested on 12 fresh blind confirmatory seeds (`64001–64012`, 768 fits across 8 scenarios including rare TF-family `family_hasse_low_n` and `family_hasse_perm` at $n=768$):
+
+- **Matrix Hasse Cover (`_kfold_readout_with_hasse`):** collapses each feature family $G_f$ into a pooled Level-1 parent ($z_{\text{parent}, f} = \sum_{m \in G_f} z_m$), gates Level-1 via the disjoint cross-replica U-statistic, tests individual family members as Level-2 exception (*ick*) children on strictly out-of-fold Level-1 residuals, verifies Hasse vs. member-only on out-of-fold MSE, and collapses back into a single executable readout matrix `B_exec` (zero extra inference cost; 100% reversible).
+- **1-step IRLS Huber-robust ridge (`_fit_ridge_robust`):** leaves clean/permuted rows at weight `1.0` while smoothly downweighting $>4.5\times$ median-norm outlier spikes.
+
+### Verified v2 confirmatory means (`results_v2/summary.tsv`, seeds `64001–64012`)
+
+| Scenario | Method | Clean MSE ↓ | Tot ↑ | ImpP / FamGen ↑ | Rare@95 / Exc ↑ | Decoy RMS ↓ | dSpec ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `main_hybrid` ($n=2048$) | `sgd_prior_init` | 0.821 | 0.75 | 0.82 | 0.33 | 0.144 | 0.96 |
+| `main_hybrid` | `varpro_single` | 0.189 | 1.00 | 1.00 | 1.00 | 0.151 | 0.99 |
+| `main_hybrid` | `twin_v1_nosurp` | **0.172** | 1.00 | 1.00 | 1.00 | **0.115** | 0.99 |
+| `main_hybrid` | `twin_v2_2h_hasse` | 0.210 | 0.97 | 1.00 | 0.94 | 0.126 | **1.00** |
+| `main_hybrid` | `twin_v2_3f_hasse` | 0.407 | 0.79 | 0.96 | 0.67 | 0.145 | 0.98 |
+| `pure_denovo` ($n=2048$) | `varpro_single` | 0.443 | 0.90 | 0.94 | 0.75 | 0.111 | 1.00 |
+| `pure_denovo` | `twin_v2_2h_hasse` | **0.316** | **0.91** | 0.94 | **0.85** | **0.097** | **1.00** |
+| `outlier_spike` (2% $\pm 25$) | `varpro_single` | 2.897 | 0.66 | 0.82 | 0.40 | 0.673 | 0.21 |
+| `outlier_spike` | `twin_v1_nosurp` | 1.396 | 0.46 | 0.54 | 0.23 | 0.240 | 0.90 |
+| `outlier_spike` | `twin_v2_2h_base` | **0.720** | 0.58 | 0.78 | 0.38 | **0.156** | **0.98** |
+| `outlier_spike` | `twin_v2_2h_hasse` | 0.741 | 0.57 | 0.74 | **0.40** | 0.175 | **0.98** |
+| `whole_label_perm` (null) | `varpro_single` | 34.690 | 0.08 | 0.12 | 0.04 | 1.444 | 0.11 |
+| `whole_label_perm` | `twin_v1_nosurp` | 22.220 | 0.00 | 0.00 | 0.00 | 0.115 | 0.94 |
+| `whole_label_perm` | `twin_v2_2h_hasse` | **22.089** | 0.00 | 0.00 | 0.00 | **0.005** | **1.00** |
+| `family_hasse_low_n` ($n=768$) | `sgd_prior_init` | 1.388 | 0.38 | 0.19 | 0.33 | 0.492 | 0.49 |
+| `family_hasse_low_n` | `varpro_single` | **0.436** | **0.61** | **0.40** | **0.85** | 0.438 | 0.43 |
+| `family_hasse_low_n` | `twin_v2_2h_base` | 0.465 | 0.45 | 0.15 | 0.81 | 0.268 | 0.82 |
+| `family_hasse_low_n` | `twin_v2_2h_hasse` | 0.447 | 0.55 | 0.38 | 0.62 | **0.248** | **0.84** |
+| `family_hasse_perm` ($n=768$, null) | `varpro_single` | 18.055 | 0.10 | 0.16 | 0.00 | 2.466 | 0.04 |
+| `family_hasse_perm` | `twin_v2_2h_hasse` | **11.814** | 0.00 | 0.00 | 0.00 | **0.110** | **0.96** |
+
+### Key v2 conclusions (positive & negative)
+
+1. **Huber-robust ridge (`_fit_ridge_robust`) is an unambiguous win:** cuts `outlier_spike` MSE nearly in half (`1.396 → 0.720–0.741`, 12/12 vs `varpro_single` and `sgd_prior_init`), improves `dSpec` to `0.98`, and tightens `whole_label_perm` `decoy_rms` to `0.005` (`dSpec = 1.00`).
+2. **Matrix Hasse Cover genuinely helps on rare motif families — with one clear exception tradeoff:** on `family_hasse_low_n`, adding Hasse to `twin_v2_2h_base` raised `total_rec` `+10.4 pp` (`0.450 → 0.554`, CI `[+2.5, +19.2]`) and **2.6× boosted rare family-general recovery** (`0.146 → 0.382`, CI `[+9.7, +38.9]`, 8/3/1 W/T/L) while adding zero harm on unstructured scenarios and keeping `family_hasse_perm` `dSpec = 0.96`. **Tradeoff:** exception (`rare@95`) recovery dropped `0.812 → 0.625` (`0/5/7`) because pooling all 4 members into Level-1 lets the exception partially contaminate its own parent before Level-2 tests it.
+3. **Negative findings on $K$-fold splitting:**
+   - **Overlapping 2/3-fold replicas leak across shared folds** under permutations (caught by `test_family_hasse_permutation_rejects_decoy_families`): parallel replicas must train on strictly disjoint data.
+   - **Strictly disjoint $K=3$ thirds (`twin_v2_3f_hasse`) hurt clean recovery** (`main_hybrid` MSE `0.407` vs `0.210`; `pure_denovo` MSE `1.367` vs `0.316`) because $n/3$ per replica starves rare-feature detector fitting vs. $K=2$ halves.
+
 ## Reproduce
 
 ```bash
@@ -85,4 +125,5 @@ cd benchmarks/recurrent_abstraction
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m unittest -v test_model.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 run_benchmark.py --seeds 12 --start-seed 62001 --n-train 2048 --workers 4 --out-dir results
 OPENBLAS_NUM_THREADS=1 python3 analyze.py results/raw.tsv
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 run_v2.py --seeds 12 --start-seed 64001 --n-train 2048 --workers 4 --out-dir results_v2
 ```

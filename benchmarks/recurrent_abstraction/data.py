@@ -77,10 +77,12 @@ class Track1Problem:
     Y_test_clean: np.ndarray   # (n_test, C)
     Y_test_noisy: np.ndarray   # (n_test, C)
     # Paired counterfactual intervention probes for each true (20) & decoy (16) mechanism
-    X_probe_pre: np.ndarray    # (36, n_probe, d) background with target component zeroed
-    X_probe_post: np.ndarray   # (36, n_probe, d) same background with target set to theta + 1.0
-    true_probe_delta: np.ndarray  # (36, C) exact mean clean effect of intervention
+    X_probe_pre: np.ndarray    # (N_p, n_probe, d) background with target component zeroed
+    X_probe_post: np.ndarray   # (N_p, n_probe, d) same background with target set to theta + 1.0
+    true_probe_delta: np.ndarray  # (N_p, C) exact mean clean effect of intervention
     noise_sd: float
+    prior_family_ids: np.ndarray | None = None  # (P0,) family group IDs (-1 for ungrouped)
+    n_true: int = 20
 
 
 def _orthonormal_directions(rng: np.random.Generator, d: int, k: int) -> np.ndarray:
@@ -111,6 +113,18 @@ def generate_problem(
     noise_sd: float = 0.5,
 ) -> Track1Problem:
     """Generate a reproducible paired Track 1 problem instance."""
+    if scenario in ("family_hasse", "family_hasse_perm"):
+        return _generate_family_hasse(
+            seed=seed,
+            scenario=scenario,
+            n_train=n_train,
+            n_val=n_val,
+            n_test=n_test,
+            n_probe=n_probe,
+            d=d,
+            n_contexts=n_contexts,
+            noise_sd=noise_sd,
+        )
     rng = np.random.default_rng(seed)
 
     # 20 orthogonal true directions + 8 independent decoy directions inside R^48
@@ -327,4 +341,164 @@ def generate_problem(
         X_probe_post=X_probe_post,
         true_probe_delta=true_probe_delta,
         noise_sd=noise_sd,
+    )
+
+
+def _generate_family_hasse(
+    seed: int,
+    scenario: str,
+    n_train: int = 768,
+    n_val: int = 512,
+    n_test: int = 2048,
+    n_probe: int = 128,
+    d: int = 48,
+    n_contexts: int = 6,
+    noise_sd: float = 0.5,
+) -> Track1Problem:
+    """Rare TF-family containment benchmark: general family rules + sparse exceptions + decoy families.
+
+    20 true orthogonal mechanisms:
+      - 0..3:   4 common strong anchors (amplitudes 18, 13, 9, 6; imperfect priors)
+      - 4..19:  4 rare motif families x 4 variants each (theta ~ 1.88, active ~3% of rows).
+                In each family, all 4 variants share a general rule (amp 2.4); variant 0 in each
+                family ALSO carries a strong particular exception (ick, amp 5.2, orthogonal/opposing).
+    16 decoy mechanisms:
+      - 4 all-decoy rare families x 4 variants each (zero true effect, grouped with family IDs 4..7
+        so the learner cannot tell active vs decoy families from family labels alone).
+    Group mapping for uniform metrics:
+      - anchor (4): strong anchors
+      - imp_prior (12): the 12 pure-general rare family variants (test of Hasse pooling!)
+      - rare_missing (4): the 4 particular-exception (ick) variants (test of child release!)
+    """
+    rng = np.random.default_rng(seed)
+    Q_all = _orthonormal_directions(rng, d, 36)
+    W_true = Q_all[:, :20]
+    W_decoy = Q_all[:, 20:36]
+
+    theta_true = np.array(
+        [0.70, 0.75, 0.80, 0.85] + [1.88] * 16,
+        dtype=np.float64,
+    )
+    theta_decoy = np.full(16, 1.88, dtype=np.float64)
+
+    V_shared = _orthonormal_directions(rng, n_contexts, 2)
+    P_perp = np.eye(n_contexts) - V_shared @ V_shared.T
+
+    B_shared = np.zeros((20, n_contexts), dtype=np.float64)
+    B_priv = np.zeros((20, n_contexts), dtype=np.float64)
+    has_private = np.zeros(20, dtype=bool)
+    group_names: list[str] = ["anchor"] * 4
+
+    # 4 strong anchors in rank-2 shared subspace
+    for j, amp in enumerate([18.0, 13.0, 9.0, 6.0]):
+        u = rng.normal(size=2)
+        u = u / np.maximum(np.linalg.norm(u), 1e-12)
+        B_shared[j] = amp * (u @ V_shared.T)
+
+    # 4 active rare families (indices 4..19)
+    for fam in range(4):
+        u_gen = rng.normal(size=2)
+        u_gen = u_gen / np.maximum(np.linalg.norm(u_gen), 1e-12)
+        b_gen = 2.4 * (u_gen @ V_shared.T)
+        for mem in range(4):
+            idx = 4 + 4 * fam + mem
+            B_shared[idx] = b_gen.copy()
+            if mem == 0:
+                # Particular exception (ick): strong private tissue exception + partial sign flip!
+                e_ctx = np.zeros(n_contexts)
+                e_ctx[int(rng.integers(0, n_contexts))] = float(rng.choice([-1.0, 1.0]))
+                v_p = P_perp @ e_ctx
+                v_p = v_p / np.maximum(np.linalg.norm(v_p), 1e-12)
+                B_priv[idx] = 5.2 * v_p
+                has_private[idx] = True
+                group_names.append("rare_missing")  # tracks exception recovery
+            else:
+                group_names.append("imp_prior")     # tracks rare family-general recovery
+
+    B_true = B_shared + B_priv
+
+    # Supply slightly imperfect priors (cos ~ 0.80-0.88) for all 20 true + 16 decoy variants
+    # along with family IDs: anchors=-1, active families=0..3, decoy families=4..7
+    W_prior_true = np.column_stack([
+        _perturb_direction(rng, W_true[:, j], float(rng.uniform(0.80, 0.88)))
+        for j in range(20)
+    ])
+    th_prior_true = np.clip(theta_true + rng.normal(0.0, 0.12, size=20), 0.3, 2.3)
+
+    W_prior_init = np.hstack([W_prior_true, W_decoy])
+    theta_prior_init = np.concatenate([th_prior_true, theta_decoy])
+    prior_init_is_decoy = np.array([False] * 20 + [True] * 16, dtype=bool)
+    prior_family_ids = np.array(
+        [-1] * 4
+        + [f for f in range(4) for _ in range(4)]
+        + [f for f in range(4, 8) for _ in range(4)],
+        dtype=np.int64,
+    )
+
+    def eval_truth(X: np.ndarray) -> np.ndarray:
+        Z = softplus_act(X @ W_true - theta_true[None, :])
+        return Z @ B_true
+
+    X_train = rng.normal(size=(n_train, d))
+    Y_train = eval_truth(X_train) + rng.normal(0.0, noise_sd, size=(n_train, n_contexts))
+    X_val = rng.normal(size=(n_val, d))
+    Y_val = eval_truth(X_val) + rng.normal(0.0, noise_sd, size=(n_val, n_contexts))
+    X_test = rng.normal(size=(n_test, d))
+    Y_test_clean = eval_truth(X_test)
+    Y_test_noisy = Y_test_clean + rng.normal(0.0, noise_sd, size=(n_test, n_contexts))
+
+    if scenario == "family_hasse_perm":
+        Y_train = Y_train[rng.permutation(n_train)]
+        Y_val = Y_val[rng.permutation(n_val)]
+
+    W_all_probes = np.hstack([W_true, W_decoy])
+    th_all_probes = np.concatenate([theta_true, theta_decoy])
+    X_bg = rng.normal(size=(n_probe, d))
+    X_probe_pre = np.empty((36, n_probe, d), dtype=np.float64)
+    X_probe_post = np.empty((36, n_probe, d), dtype=np.float64)
+    true_probe_delta = np.empty((36, n_contexts), dtype=np.float64)
+    for m in range(36):
+        w = W_all_probes[:, m]
+        th = th_all_probes[m]
+        proj = X_bg @ w
+        x_pre = X_bg - np.outer(proj, w)
+        x_post = x_pre + np.outer(np.full(n_probe, th + 1.0), w)
+        X_probe_pre[m] = x_pre
+        X_probe_post[m] = x_post
+        true_probe_delta[m] = (eval_truth(x_post) - eval_truth(x_pre)).mean(axis=0)
+
+    return Track1Problem(
+        seed=seed,
+        scenario=scenario,
+        d=d,
+        n_contexts=n_contexts,
+        W_true=W_true,
+        theta_true=theta_true,
+        B_true=B_true,
+        B_true_shared=B_shared,
+        B_true_priv=B_priv,
+        group_names=group_names,
+        has_private=has_private,
+        W_decoy=W_decoy,
+        theta_decoy=theta_decoy,
+        W_prior_init=W_prior_init,
+        theta_prior_init=theta_prior_init,
+        prior_init_is_decoy=prior_init_is_decoy,
+        W_prior_late=np.zeros((d, 0), dtype=np.float64),
+        theta_prior_late=np.zeros((0,), dtype=np.float64),
+        prior_late_is_decoy=np.zeros((0,), dtype=bool),
+        n_plastic=4,
+        X_train=X_train,
+        Y_train=Y_train,
+        X_val=X_val,
+        Y_val=Y_val,
+        X_test=X_test,
+        Y_test_clean=Y_test_clean,
+        Y_test_noisy=Y_test_noisy,
+        X_probe_pre=X_probe_pre,
+        X_probe_post=X_probe_post,
+        true_probe_delta=true_probe_delta,
+        noise_sd=noise_sd,
+        prior_family_ids=prior_family_ids,
+        n_true=20,
     )
