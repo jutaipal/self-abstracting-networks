@@ -1,0 +1,95 @@
+PASS metric diagnostics on pwm500_vep_independent_independent: oracle_slope=1.000, comp10x_r=1.000/slope=0.100, clutter_ens_lift_snv_r=+0.135, ens_slope=0.491, sign_flip=0.398
+PASS metric diagnostics on feature_kept_sahu: oracle_slope=1.000, comp10x_r=1.000/slope=0.100, clutter_ens_lift_snv_r=+0.185, ens_slope=0.466, sign_flip=0.880
+PASS native==GAME [synthetic] pwm500_vep_independent_independent (C=8): seqs=1608 vars=224 (neutral_ok=33) redraws=48 ins=628 | max_diff=0.00e+00 | native=0.097s game=0.337s
+PASS native==GAME [synthetic] pwm500_vep_independent_collinear (C=8): seqs=1609 vars=225 (neutral_ok=34) redraws=48 ins=628 | max_diff=0.00e+00 | native=0.087s game=0.303s
+PASS native==GAME [feature_kept] feature_kept_sahu (C=1): seqs=584 vars=139 (neutral_ok=80) redraws=120 ins=92 | max_diff=0.00e+00 | native=0.020s game=0.050s
+PASS native==GAME [feature_kept] feature_kept_dream (C=1): seqs=579 vars=136 (neutral_ok=80) redraws=120 ins=92 | max_diff=0.00e+00 | native=0.019s game=0.057s
+PASS native==GAME [experimental] exp_sahu_signal_vs_shuffle (C=1): seqs=187 vars=0 (neutral_ok=0) redraws=40 ins=0 | max_diff=0.00e+00 | native=0.006s game=0.022s
+PASS native==GAME [experimental] exp_dream_demo (C=1): seqs=1097 vars=0 (neutral_ok=0) redraws=40 ins=0 | max_diff=0.00e+00 | native=0.037s game=0.144s
+ALL FOUR-CELL VEP + GAME BENCHMARK TESTS PASSED
+[
+  {
+    "task_name": "pwm500_vep_independent_independent",
+    "tier": "synthetic",
+    "output_dim": 8,
+    "unique_sequences": 1608,
+    "n_variants": 224,
+    "neutral_checked": 33,
+    "n_redraws": 48,
+    "n_insertions": 628,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.0968,
+    "game_http_s": 0.3372
+  },
+  {
+    "task_name": "pwm500_vep_independent_collinear",
+    "tier": "synthetic",
+    "output_dim": 8,
+    "unique_sequences": 1609,
+    "n_variants": 225,
+    "neutral_checked": 34,
+    "n_redraws": 48,
+    "n_insertions": 628,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.0867,
+    "game_http_s": 0.303
+  },
+  {
+    "task_name": "feature_kept_sahu",
+    "tier": "feature_kept",
+    "output_dim": 1,
+    "unique_sequences": 584,
+    "n_variants": 139,
+    "neutral_checked": 80,
+    "n_redraws": 120,
+    "n_insertions": 92,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.02,
+    "game_http_s": 0.0501
+  },
+  {
+    "task_name": "feature_kept_dream",
+    "tier": "feature_kept",
+    "output_dim": 1,
+    "unique_sequences": 579,
+    "n_variants": 136,
+    "neutral_checked": 80,
+    "n_redraws": 120,
+    "n_insertions": 92,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.0195,
+    "game_http_s": 0.0574
+  },
+  {
+    "task_name": "exp_sahu_signal_vs_shuffle",
+    "tier": "experimental",
+    "output_dim": 1,
+    "unique_sequences": 187,
+    "n_variants": 0,
+    "neutral_checked": 0,
+    "n_redraws": 40,
+    "n_insertions": 0,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.006,
+    "game_http_s": 0.0222
+  },
+  {
+    "task_name": "exp_dream_demo",
+    "tier": "experimental",
+    "output_dim": 1,
+    "unique_sequences": 1097,
+    "n_variants": 0,
+    "neutral_checked": 0,
+    "n_redraws": 40,
+    "n_insertions": 0,
+    "max_pred_diff": 0.0,
+    "max_metric_diff": 0.0,
+    "native_s": 0.0371,
+    "game_http_s": 0.144
+  }
+]
