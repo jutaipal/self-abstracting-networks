@@ -140,6 +140,58 @@ Mean test AUROC over two seeds, against the same arms discovered on the whole fi
   in our own benchmark: a component fitted on data that includes the evaluation set flatters every
   arm that uses it, most when that component is otherwise weakest.
 
+## 5. `run4b.py` and `compute_flops4.py`: where the curves cross, and what it costs
+
+Section 4 left the 0.75 set point unresolved: every arm jumped from below it at n=2000 to above it
+at n=8000, so the grid could not say how much data the motif prior actually saves. `run4b.py` adds
+n=4000 and n=6000 through the same leakage-free pipeline (`run4.discover`, same split, same arms,
+same training loop) and writes `pfm_init_cnn_trainonly_intermediate.tsv`, leaving the run4 results
+untouched. `compute_flops4.py` then redoes the section 3 accounting over all five sizes.
+
+Mean test AUROC over two seeds, discovery on the training subset only:
+
+| n train | motifs | `cnn_free` | `cnn_pfm` | `cnn_pfmtrain` | `cnn_randfrozen` |
+|---|---|---|---|---|---|
+| 2000 | 4 | 0.7092 | 0.7281 | 0.7296 | 0.7133 |
+| 4000 | 8 | 0.7234 | **0.7681** | **0.7704** | 0.7252 |
+| 6000 | 14 | 0.7488 | 0.7838 | 0.7828 | 0.7389 |
+| 8000 | 17 | 0.7610 | 0.7941 | 0.7969 | 0.7534 |
+| 32000 | 39 | 0.8076 | 0.8301 | 0.8377 | 0.8022 |
+
+Training FLOPs to the first size whose mean test AUROC reaches each set point:
+
+| set point | `cnn_free` | `cnn_pfm` | `cnn_pfmtrain` | `cnn_randfrozen` |
+|---|---|---|---|---|
+| 0.75 | 1.169e12 (n=8000) | 9.186e11 (n=4000) | **8.818e11** (n=4000) | 1.169e12 (n=8000) |
+| 0.80 | 2.369e12 (n=32000) | **1.862e12** (n=32000) | 2.031e12 (n=32000) | 2.200e12 (n=32000) |
+
+- **The sample saving at 0.75 is about two-fold, not four-fold.** The PFM arms cross the set point
+  at n=4000 and the free network at n=8000; since the free network is still at 0.7488 with 6000
+  sequences, the true ratio is between 1.5x and 2x. This confirms the 4000-to-5000 estimate made in
+  section 4 from the endpoints alone.
+- **The advantage peaks at n=4000, at +0.045 to +0.047 over the free network,** against +0.019 to
+  +0.020 at n=2000 and +0.022 to +0.030 at n=32000. Eight motifs from 2000 training sequences are
+  enough to help substantially, four are not, and by 32000 the free network is learning its own
+  filters. `cnn_randfrozen` tracks the free baseline at every size (-0.010 to +0.004), so the
+  benefit is in the motif content rather than in having frozen channels.
+- **The two set points save compute for different reasons.** At 0.75 the PFM arms need 1.27x to
+  1.33x fewer training FLOPs, entirely because they need half the sequences; they actually take
+  *more* epochs there (12.0 to 12.5 against the free network's 10.5), which partly cancels the
+  data saving. At 0.80 every arm needs n=32000, so the 1.17x to 1.27x saving is entirely fewer
+  epochs to the best checkpoint (5.5 to 6.0 against 7.0).
+- **Per-sequence cost is identical across every arm and size:** 3.564e6 FLOPs forward and 9.462e6
+  forward plus backward, because conv1 is held at 128 output channels however many of them the
+  dictionary supplies (8, 16, 28, 34 or 78). This was measured at each size rather than assumed, so
+  the AUROC gain carries no inference premium.
+- **Discovery is cheap but no longer outside the budget.** autoseed took 9, 14, 28, 35 and 78
+  seconds at the five sizes. It is not a torch graph, so `FlopCounterMode` does not see it; the
+  underlying k-mer arithmetic is of order 1e7 operations, negligible against 1e12 of training, but
+  the wall-clock column is recorded in `pfm_init_cnn_trainonly_compute.tsv` rather than hidden.
+
+The weakest step in this evidence is epochs-to-best: it is a discrete count selected by patience-8
+early stopping on validation AUROC from two seeds, so the convergence component of the compute
+saving is much less firmly established than the sample component.
+
 ## Scope
 
 Two seeds, one dataset, and a shuffled rather than genomic background, so the discriminative task
@@ -147,4 +199,6 @@ is easier than a real enhancer-versus-genome comparison. The 81574 training poin
 `run4.py` both seeds share one training subset per size, so the seed varies model initialisation
 but not which sequences are seen; subset-to-subset variance in the discovered dictionary is
 therefore not measured. Sections 2 and 3 are retained as published but should be read with section
-4's inflation column; `run4.py` is the pipeline to extend.
+4's inflation column; `run4.py` and `run4b.py` are the pipeline to extend. The five sizes share
+one training subset each, so the set-point crossing is located on a single draw of the data;
+repeating the sweep over independent subsets is the first thing that should be done to it.
