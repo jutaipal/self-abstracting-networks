@@ -1,0 +1,22 @@
+[
+ {
+  "date": "2026-12-23",
+  "time_utc": "18:25",
+  "timestamp_raw": "2026-12-23T10:25:47-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, single opening user instruction",
+  "status": "visible verbatim text",
+  "branch": "pwm500-v2-feedback",
+  "commits": [
+   "b6720568a1b8a4bcd406388a019ce4414b0348b7",
+   "b339408c64c34046a5d1f4f8f98a143517aa45b2",
+   "7469445a388fc86ab6651e0dc1a6e6f2ffe221ce",
+   "54cbcf751e97a7e73730c2d37c25d71522f3e34a"
+  ],
+  "base": "feature-keeping at 50bab8f536496593cf162f720783c73ee625b64e",
+  "notes": "Transcribed verbatim from the live user message. Session metadata provided timestamp 2026-12-23T10:25:47-08:00 (18:25 UTC) and identified the assistant as Antigravity; model_variant and reasoning effort were not reported and are left null rather than reconstructed.",
+  "text": "can you Extend jutaipal/self-abstracting-networks, starting from feature-keeping, with a PWM500 feedback experiment on a separate research branch.\n\nReuse benchmarks/pwm500/v2. Compare baseline, two-hit, memory + two-hit, direct feedback + two-hit, memory-mediated feedback + two-hit, and combined feedback.\n\nApply feedback to detector gradients, suppressing already explained learning directions while preserving independent residual predictive power. Make suppression reversible. Use matrix operations.\n\nRun a small correctness test, then prepare a resumable RTX 3060 runner: 4,096 and 16,384 training sequences, eight seeds, genuine and permuted labels. Prioritise rare strong mechanism recovery at matched specificity.\n\nCommit code and prompts, preserve main, and provide one nohup Linux command. Do not escalate."
+ }
+]
