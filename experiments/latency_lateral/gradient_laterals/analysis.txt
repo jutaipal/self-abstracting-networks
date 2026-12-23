@@ -1,0 +1,320 @@
+                                       test20  test_end  test_best  train_end  share_h  share_z     edges  direct_frac  step20
+task    alpha latency  wiring lateral                                                                                         
+perm    0.3   early    0      excite    1.704     2.754      0.998      0.003    0.198    0.212  3028.125        1.480  100.00
+                              hat       1.648     2.783      0.997      0.005    0.201    0.202  3018.125        1.394  100.00
+                              inhibit   1.649     2.937      0.996      0.004    0.203    0.195  3023.875        1.271  100.00
+                              learned   1.663     2.803      0.997      0.003    0.204    0.205  3027.875        1.312  100.00
+                              none      1.655     2.791      0.997      0.006    0.202    0.189  3018.125        1.394  100.00
+                              random    1.661     2.720      0.997      0.005    0.196    0.194  3021.125        1.424  100.00
+                       1      excite    1.799     1.951      0.996      0.133    0.200    0.193   646.500        1.049  515.00
+                              hat       1.759     1.949      0.995      0.116    0.204    0.202   680.500        0.999  452.50
+                              inhibit   1.732     1.938      0.995      0.109    0.200    0.214   684.000        0.987  420.00
+                              learned   1.739     1.832      0.995      0.116    0.208    0.181   684.250        1.023  457.50
+                              none      1.749     1.870      0.995      0.121    0.205    0.203   686.375        1.015  502.50
+                              random    1.723     1.897      0.995      0.117    0.202    0.179   679.750        1.007  467.50
+              final    0      excite    1.570     1.889      0.998      0.000    0.202    0.199  3004.875        1.080  100.00
+                              hat       1.566     1.838      0.997      0.000    0.199    0.202  3002.000        1.037  100.00
+                              inhibit   1.567     1.855      0.996      0.000    0.201    0.189  2999.500        0.983  100.00
+                              learned   1.577     1.873      0.997      0.000    0.202    0.196  2999.375        1.023  100.00
+                              none      1.574     1.890      0.997      0.000    0.201    0.196  3004.000        1.023  100.00
+                              random    1.578     1.868      0.997      0.000    0.203    0.208  3005.500        1.036  100.00
+                       1      excite    1.726     1.957      0.997      0.093    0.210    0.205   714.375        1.179  347.50
+                              hat       1.717     1.900      0.996      0.082    0.192    0.197   748.125        1.145  327.50
+                              inhibit   1.689     1.870      0.995      0.077    0.204    0.188   760.875        1.168  320.00
+                              learned   1.701     1.863      0.995      0.081    0.198    0.204   753.625        1.186  332.50
+                              none      1.704     1.866      0.995      0.077    0.198    0.198   762.875        1.175  332.50
+                              random    1.728     1.885      0.996      0.086    0.193    0.211   735.875        1.105  340.00
+              reversed 0      none      1.762     5.788      0.997      0.008    0.197    0.185  3014.250        0.316  100.00
+                       1      none        NaN     2.474      0.994      0.432    0.211    0.200   274.875        0.019     NaN
+private 0.3   early    0      excite    0.134     0.251      0.052      0.003    0.203    0.218  2973.625        3.005   40.00
+                              hat       0.160     0.293      0.054      0.003    0.207    0.224  2991.625        2.564   40.00
+                              inhibit   0.185     0.364      0.056      0.002    0.206    0.215  2992.375        1.964   40.00
+                              learned   0.156     0.302      0.053      0.002    0.205    0.236  2989.875        2.242   40.00
+                              none      0.159     0.294      0.053      0.003    0.209    0.225  2987.125        2.601   40.00
+                              random    0.158     0.281      0.053      0.003    0.210    0.222  2987.875        2.533   40.00
+                       1      excite    0.081     0.037      0.031      0.075    0.209    0.206   254.500        1.000   60.00
+                              hat       0.092     0.044      0.033      0.069    0.212    0.218   278.750        1.000   60.00
+                              inhibit   0.107     0.048      0.033      0.064    0.218    0.188   302.500        1.000   60.00
+                              learned   0.092     0.044      0.032      0.068    0.216    0.190   283.000        1.000   60.00
+                              none      0.093     0.043      0.032      0.069    0.214    0.206   281.750        1.000   60.00
+                              random    0.091     0.042      0.032      0.070    0.211    0.219   274.875        1.000   60.00
+              final    0      excite    0.120     0.112      0.038      0.000    0.207    0.187  2954.750        0.755   40.00
+                              hat       0.149     0.112      0.044      0.000    0.206    0.201  2960.500        0.758   40.00
+                              inhibit   0.181     0.112      0.049      0.000    0.205    0.215  2961.000        0.761   40.00
+                              learned   0.144     0.106      0.043      0.000    0.207    0.198  2952.500        0.764   40.00
+                              none      0.148     0.108      0.043      0.000    0.208    0.205  2961.625        0.759   40.00
+                              random    0.148     0.110      0.043      0.000    0.207    0.200  2961.125        0.754   40.00
+                       1      excite    0.077     0.038      0.034      0.066    0.196    0.251   265.500        0.419   57.50
+                              hat       0.069     0.038      0.035      0.064    0.207    0.250   267.375        0.486   60.00
+                              inhibit   0.083     0.040      0.035      0.063    0.207    0.220   279.250        0.515   60.00
+                              learned   0.069     0.040      0.035      0.064    0.211    0.223   268.500        0.444   60.00
+                              none      0.069     0.042      0.035      0.063    0.211    0.212   271.875        0.463   60.00
+                              random    0.068     0.039      0.035      0.064    0.201    0.221   270.250        0.446   60.00
+              reversed 0      none      0.178     0.672      0.100      0.003    0.198    0.213  2977.125        0.383   40.00
+                       1      none      0.181     0.109      0.075      0.095    0.219    0.209   287.000        0.121   90.00
+shared  0.1   early    0      excite    0.532     0.758      0.337      0.002    0.599    0.892  3015.688        2.769   81.25
+                              inhibit   0.519     0.821      0.335      0.002    0.579    0.875  3014.625        2.510   80.00
+                              learned   0.524     0.795      0.332      0.002    0.594    0.898  3016.500        2.597   81.25
+                       1      excite    0.404     0.212      0.203      0.058    0.930    0.509   440.938        1.026  191.25
+                              inhibit   0.397     0.203      0.187      0.059    0.933    0.406   433.188        1.012  185.00
+                              learned   0.397     0.209      0.196      0.058    0.930    0.462   440.312        1.011  190.00
+              final    0      excite    0.500     0.380      0.328      0.000    0.510    0.661  2986.438        0.796   80.00
+                              inhibit   0.488     0.384      0.332      0.000    0.511    0.656  2984.812        0.798   80.00
+                              learned   0.495     0.382      0.331      0.000    0.514    0.648  2980.312        0.796   80.00
+                       1      excite    0.367     0.142      0.131      0.055    0.874    0.964   390.312        0.524  151.25
+                              inhibit   0.365     0.137      0.131      0.054    0.884    0.960   404.125        0.512  150.00
+                              learned   0.353     0.140      0.132      0.055    0.883    0.961   391.562        0.514  153.75
+        0.3   early    0      excite    0.541     0.715      0.341      0.002    0.592    0.821  3012.812        2.663   81.25
+                              hat       0.528     0.807      0.342      0.002    0.592    0.893  3015.000        2.622   81.25
+                              inhibit   0.495     0.792      0.321      0.002    0.537    0.865  3014.875        2.163   80.00
+                              learned   0.522     0.768      0.331      0.002    0.580    0.858  3012.125        2.318   81.25
+                              none      0.526     0.801      0.333      0.002    0.606    0.885  3018.500        2.713   81.25
+                              random    0.524     0.768      0.338      0.002    0.596    0.895  3018.375        2.642   81.25
+                       1      excite    0.409     0.211      0.204      0.060    0.939    0.594   429.375        1.025  203.75
+                              hat       0.402     0.201      0.187      0.059    0.924    0.563   435.938        1.007  192.50
+                              inhibit   0.400     0.198      0.179      0.058    0.937    0.505   437.438        1.013  177.50
+                              learned   0.402     0.206      0.193      0.058    0.930    0.469   438.312        0.998  187.50
+                              none      0.399     0.223      0.207      0.059    0.929    0.470   449.000        1.012  191.25
+                              random    0.405     0.202      0.194      0.058    0.928    0.469   437.250        1.015  191.25
+              final    0      excite    0.501     0.377      0.324      0.000    0.506    0.675  2980.250        0.823   81.25
+                              hat       0.492     0.386      0.331      0.000    0.514    0.657  2982.438        0.784   80.00
+                              inhibit   0.470     0.371      0.321      0.000    0.521    0.662  2985.812        0.790   80.00
+                              learned   0.492     0.380      0.329      0.000    0.516    0.657  2984.688        0.799   80.00
+                              none      0.496     0.381      0.329      0.000    0.512    0.651  2983.250        0.796   80.00
+                              random    0.499     0.392      0.340      0.000    0.512    0.661  2987.062        0.779   80.00
+                       1      excite    0.359     0.141      0.132      0.055    0.878    0.960   391.125        0.571  155.00
+                              hat       0.370     0.154      0.144      0.054    0.849    0.960   392.125        0.467  152.50
+                              inhibit   0.368     0.150      0.136      0.054    0.882    0.960   408.062        0.569  148.75
+                              learned   0.356     0.139      0.136      0.055    0.872    0.963   393.625        0.518  152.50
+                              none      0.360     0.144      0.133      0.055    0.872    0.966   395.750        0.495  152.50
+                              random    0.362     0.119      0.115      0.055    0.883    0.970   394.500        0.496  153.75
+              reversed 0      none      0.529     0.597      0.274      0.002    0.343    0.972  2981.812        0.259   87.50
+                       1      none      0.292     0.133      0.126      0.090    0.224    0.978   277.500        0.000  266.25
+        0.9   early    0      excite    0.496     0.528      0.344      0.005    0.638    0.807  3007.438        2.693  100.00
+                              inhibit   0.462     0.772      0.320      0.001    0.470    0.659  3018.125        1.467   80.00
+                              learned   0.516     0.655      0.323      0.001    0.551    0.755  3015.625        1.696   80.00
+                       1      excite    0.430     0.211      0.196      0.066    0.938    0.772   420.125        1.031  257.50
+                              inhibit   0.405     0.200      0.191      0.057    0.929    0.363   442.000        1.007  171.25
+                              learned   0.406     0.214      0.196      0.057    0.930    0.457   439.312        1.014  182.50
+              final    0      excite    0.441     0.347      0.289      0.000    0.530    0.791  2957.688        0.962   96.25
+                              inhibit   0.459     0.391      0.334      0.000    0.531    0.645  2987.625        0.782   78.75
+                              learned   0.480     0.370      0.320      0.000    0.523    0.668  2981.625        0.795   80.00
+                       1      excite    0.370     0.160      0.148      0.055    0.899    0.953   399.938        0.746  171.25
+                              inhibit   0.369     0.157      0.150      0.054    0.888    0.959   406.188        0.584  150.00
+                              learned   0.358     0.131      0.126      0.054    0.884    0.961   391.438        0.537  150.00
+missing {'perm': 8, 'private': 0, 'shared': 0}
+    family     task               contrast    metric   n    diff      lo      hi  wins       p    q_BH
+0     main   shared          latency|wire0    test20  16  0.0309  0.0118  0.0457     2  0.0058  0.0270
+1     main   shared   reversed-early|wire0    test20  16  0.0023 -0.0322  0.0339     6  0.8932  0.9404
+2     main   shared   reversed-final|wire0    test20  16  0.0332 -0.0028  0.0657     6  0.0866  0.2037
+3     main   shared          latency|wire1    test20  16  0.0388  0.0171  0.0619     3  0.0044  0.0270
+4     main   shared   reversed-early|wire1    test20  16 -0.1069 -0.1514 -0.0660    14  0.0002  0.0047
+5     main   shared   reversed-final|wire1    test20  16 -0.0682 -0.1204 -0.0228    14  0.0111  0.0371
+6     main   shared           wiring|final    test20  16 -0.1354 -0.1660 -0.1035    16  0.0000  0.0007
+7     main   shared           wiring|early    test20  16 -0.1275 -0.1543 -0.1020    16  0.0000  0.0007
+8    lat.3   shared       inhibit|final|w0    test20  16 -0.0260 -0.0371 -0.0152    13  0.0005  0.0083
+9    lat.3   shared       inhibit|final|w1    test20  16  0.0081 -0.0059  0.0223     7  0.2798  0.5075
+10   lat.3   shared       inhibit|early|w0    test20  16 -0.0317 -0.0448 -0.0146    14  0.0028  0.0270
+11   lat.3   shared       inhibit|early|w1    test20  16  0.0010 -0.0160  0.0180     9  0.9139  0.9404
+12   lat.3   shared        excite|final|w0    test20  16  0.0054 -0.0190  0.0260     7  0.6797  0.8036
+13   lat.3   shared        excite|final|w1    test20  16 -0.0008 -0.0226  0.0195     7  0.9469  0.9649
+14   lat.3   shared        excite|early|w0    test20  16  0.0150  0.0016  0.0277     5  0.0509  0.1362
+15   lat.3   shared        excite|early|w1    test20  16  0.0099 -0.0062  0.0255     7  0.2553  0.4711
+16   lat.3   shared           hat|final|w0    test20  16 -0.0037 -0.0152  0.0076     9  0.5425  0.7441
+17   lat.3   shared           hat|final|w1    test20  16  0.0096 -0.0079  0.0278     5  0.3313  0.5627
+18   lat.3   shared           hat|early|w0    test20  16  0.0014 -0.0090  0.0122     8  0.8085  0.8828
+19   lat.3   shared           hat|early|w1    test20  16  0.0028 -0.0113  0.0183     7  0.7224  0.8311
+20   lat.3   shared       learned|final|w0    test20  16 -0.0040 -0.0062 -0.0019    15  0.0025  0.0270
+21   lat.3   shared       learned|final|w1    test20  16 -0.0040 -0.0147  0.0074    10  0.4998  0.7179
+22   lat.3   shared       learned|early|w0    test20  16 -0.0048 -0.0065 -0.0030    14  0.0003  0.0055
+23   lat.3   shared       learned|early|w1    test20  16  0.0032 -0.0054  0.0130    12  0.5329  0.7441
+24   lat.3   shared        random|final|w0    test20  16  0.0036 -0.0050  0.0122     5  0.4458  0.6626
+25   lat.3   shared        random|final|w1    test20  16  0.0022 -0.0209  0.0286     9  0.8718  0.9282
+26   lat.3   shared        random|early|w0    test20  16 -0.0027 -0.0101  0.0056    10  0.5380  0.7441
+27   lat.3   shared        random|early|w1    test20  16  0.0056 -0.0106  0.0237     9  0.5459  0.7441
+28    main   shared          latency|wire0  test_end  16  0.4198  0.3646  0.4798     0  0.0000  0.0007
+29    main   shared   reversed-early|wire0  test_end  16 -0.2032 -0.3138 -0.0953    14  0.0030  0.0270
+30    main   shared   reversed-final|wire0  test_end  16  0.2166  0.1287  0.3083     1  0.0003  0.0054
+31    main   shared          latency|wire1  test_end  16  0.0797  0.0462  0.1195     1  0.0002  0.0033
+32    main   shared   reversed-early|wire1  test_end  16 -0.0903 -0.1370 -0.0335    14  0.0068  0.0270
+33    main   shared   reversed-final|wire1  test_end  16 -0.0106 -0.0586  0.0457    11  0.7076  0.8185
+34    main   shared           wiring|final  test_end  16 -0.2371 -0.2772 -0.2000    16  0.0000  0.0007
+35    main   shared           wiring|early  test_end  16 -0.5772 -0.6466 -0.5092    16  0.0000  0.0007
+36   lat.3   shared       inhibit|final|w0  test_end  16 -0.0094 -0.0320  0.0126     8  0.4398  0.6582
+37   lat.3   shared       inhibit|final|w1  test_end  16  0.0065 -0.0088  0.0221     6  0.4347  0.6582
+38   lat.3   shared       inhibit|early|w0  test_end  16 -0.0083 -0.0622  0.0501    10  0.7847  0.8708
+39   lat.3   shared       inhibit|early|w1  test_end  16 -0.0258 -0.0438 -0.0085    13  0.0132  0.0429
+40   lat.3   shared        excite|final|w0  test_end  16 -0.0035 -0.0205  0.0144     9  0.7048  0.8185
+41   lat.3   shared        excite|final|w1  test_end  16 -0.0028 -0.0275  0.0230     9  0.8325  0.8998
+42   lat.3   shared        excite|early|w0  test_end  16 -0.0853 -0.1460 -0.0229    11  0.0240  0.0714
+43   lat.3   shared        excite|early|w1  test_end  16 -0.0119 -0.0418  0.0217    11  0.4825  0.6980
+44   lat.3   shared           hat|final|w0  test_end  16  0.0053 -0.0166  0.0288     7  0.6783  0.8036
+45   lat.3   shared           hat|final|w1  test_end  16  0.0099 -0.0102  0.0326     6  0.3924  0.6221
+46   lat.3   shared           hat|early|w0  test_end  16  0.0059 -0.0493  0.0763    11  0.8966  0.9404
+47   lat.3   shared           hat|early|w1  test_end  16 -0.0228 -0.0406 -0.0051    10  0.0316  0.0905
+48   lat.3   shared       learned|final|w0  test_end  16 -0.0008 -0.0058  0.0048    10  0.7876  0.8708
+49   lat.3   shared       learned|final|w1  test_end  16 -0.0043 -0.0180  0.0115    11  0.6034  0.7762
+50   lat.3   shared       learned|early|w0  test_end  16 -0.0326 -0.0587 -0.0067    11  0.0327  0.0922
+51   lat.3   shared       learned|early|w1  test_end  16 -0.0170 -0.0287 -0.0068    14  0.0035  0.0270
+52   lat.3   shared        random|final|w0  test_end  16  0.0115 -0.0046  0.0279     6  0.2020  0.3791
+53   lat.3   shared        random|final|w1  test_end  16 -0.0243 -0.0452 -0.0021    11  0.0536  0.1404
+54   lat.3   shared        random|early|w0  test_end  16 -0.0325 -0.0747  0.0159    10  0.1951  0.3732
+55   lat.3   shared        random|early|w1  test_end  16 -0.0213 -0.0386 -0.0041    10  0.0317  0.0905
+56    main  private          latency|wire0    test20   8  0.0112  0.0090  0.0136     0  0.0078  0.0270
+57    main  private   reversed-early|wire0    test20   8  0.0185  0.0156  0.0217     0  0.0078  0.0270
+58    main  private   reversed-final|wire0    test20   8  0.0297  0.0263  0.0336     0  0.0078  0.0270
+59    main  private          latency|wire1    test20   8  0.0232  0.0204  0.0264     0  0.0078  0.0270
+60    main  private   reversed-early|wire1    test20   8  0.0883  0.0676  0.1095     0  0.0078  0.0270
+61    main  private   reversed-final|wire1    test20   8  0.1115  0.0931  0.1304     0  0.0078  0.0270
+62    main  private           wiring|final    test20   8 -0.0786 -0.0862 -0.0713     8  0.0078  0.0270
+63    main  private           wiring|early    test20   8 -0.0666 -0.0736 -0.0603     8  0.0078  0.0270
+64   lat.3  private       inhibit|final|w0    test20   8  0.0334  0.0301  0.0370     0  0.0078  0.0270
+65   lat.3  private       inhibit|final|w1    test20   8  0.0141  0.0115  0.0167     0  0.0078  0.0270
+66   lat.3  private       inhibit|early|w0    test20   8  0.0255  0.0226  0.0288     0  0.0078  0.0270
+67   lat.3  private       inhibit|early|w1    test20   8  0.0139  0.0105  0.0168     0  0.0078  0.0270
+68   lat.3  private        excite|final|w0    test20   8 -0.0285 -0.0315 -0.0251     8  0.0078  0.0270
+69   lat.3  private        excite|final|w1    test20   8  0.0075 -0.0120  0.0440     7  1.0000  1.0000
+70   lat.3  private        excite|early|w0    test20   8 -0.0247 -0.0274 -0.0213     8  0.0078  0.0270
+71   lat.3  private        excite|early|w1    test20   8 -0.0121 -0.0135 -0.0108     8  0.0078  0.0270
+72   lat.3  private           hat|final|w0    test20   8  0.0007 -0.0016  0.0034     5  0.6953  0.8176
+73   lat.3  private           hat|final|w1    test20   8 -0.0003 -0.0013  0.0008     4  0.6172  0.7812
+74   lat.3  private           hat|early|w0    test20   8  0.0011 -0.0009  0.0037     3  0.6250  0.7812
+75   lat.3  private           hat|early|w1    test20   8 -0.0007 -0.0015  0.0000     5  0.1406  0.2950
+76   lat.3  private       learned|final|w0    test20   8 -0.0037 -0.0041 -0.0033     8  0.0078  0.0270
+77   lat.3  private       learned|final|w1    test20   8 -0.0008 -0.0008 -0.0007     8  0.0078  0.0270
+78   lat.3  private       learned|early|w0    test20   8 -0.0030 -0.0034 -0.0026     8  0.0078  0.0270
+79   lat.3  private       learned|early|w1    test20   8 -0.0007 -0.0008 -0.0006     8  0.0078  0.0270
+80   lat.3  private        random|final|w0    test20   8 -0.0002 -0.0016  0.0015     5  0.8672  0.9282
+81   lat.3  private        random|final|w1    test20   8 -0.0010 -0.0025  0.0004     5  0.2500  0.4652
+82   lat.3  private        random|early|w0    test20   8 -0.0009 -0.0023  0.0005     6  0.2891  0.5198
+83   lat.3  private        random|early|w1    test20   8 -0.0012 -0.0025  0.0001     5  0.1562  0.3185
+84    main  private          latency|wire0  test_end   8  0.1855  0.1599  0.2110     0  0.0078  0.0270
+85    main  private   reversed-early|wire0  test_end   8  0.3782  0.3161  0.4502     0  0.0078  0.0270
+86    main  private   reversed-final|wire0  test_end   8  0.5636  0.5056  0.6239     0  0.0078  0.0270
+87    main  private          latency|wire1  test_end   8  0.0014 -0.0027  0.0054     3  0.5234  0.7418
+88    main  private   reversed-early|wire1  test_end   8  0.0662  0.0557  0.0789     0  0.0078  0.0270
+89    main  private   reversed-final|wire1  test_end   8  0.0676  0.0571  0.0824     0  0.0078  0.0270
+90    main  private           wiring|final  test_end   8 -0.0665 -0.0730 -0.0594     8  0.0078  0.0270
+91    main  private           wiring|early  test_end   8 -0.2506 -0.2771 -0.2236     8  0.0078  0.0270
+92   lat.3  private       inhibit|final|w0  test_end   8  0.0040  0.0003  0.0082     3  0.1172  0.2559
+93   lat.3  private       inhibit|final|w1  test_end   8 -0.0015 -0.0042  0.0012     5  0.3438  0.5747
+94   lat.3  private       inhibit|early|w0  test_end   8  0.0701  0.0392  0.0986     1  0.0156  0.0478
+95   lat.3  private       inhibit|early|w1  test_end   8  0.0045  0.0020  0.0073     1  0.0156  0.0478
+96   lat.3  private        excite|final|w0  test_end   8  0.0035 -0.0032  0.0106     3  0.3906  0.6221
+97   lat.3  private        excite|final|w1  test_end   8 -0.0035 -0.0062 -0.0008     6  0.0625  0.1555
+98   lat.3  private        excite|early|w0  test_end   8 -0.0426 -0.0773 -0.0112     6  0.0547  0.1404
+99   lat.3  private        excite|early|w1  test_end   8 -0.0060 -0.0078 -0.0039     8  0.0078  0.0270
+100  lat.3  private           hat|final|w0  test_end   8  0.0042 -0.0000  0.0090     3  0.1328  0.2871
+101  lat.3  private           hat|final|w1  test_end   8 -0.0036 -0.0059 -0.0012     7  0.0391  0.1072
+102  lat.3  private           hat|early|w0  test_end   8 -0.0009 -0.0180  0.0168     5  0.8828  0.9353
+103  lat.3  private           hat|early|w1  test_end   8  0.0006 -0.0020  0.0033     4  0.7031  0.8185
+104  lat.3  private       learned|final|w0  test_end   8 -0.0023 -0.0048  0.0005     5  0.1641  0.3312
+105  lat.3  private       learned|final|w1  test_end   8 -0.0019 -0.0037  0.0000     6  0.1172  0.2559
+106  lat.3  private       learned|early|w0  test_end   8  0.0086 -0.0118  0.0273     2  0.4219  0.6568
+107  lat.3  private       learned|early|w1  test_end   8  0.0007 -0.0007  0.0021     3  0.3672  0.5998
+108  lat.3  private        random|final|w0  test_end   8  0.0017 -0.0013  0.0042     3  0.3125  0.5393
+109  lat.3  private        random|final|w1  test_end   8 -0.0029 -0.0060  0.0003     6  0.1562  0.3185
+110  lat.3  private        random|early|w0  test_end   8 -0.0127 -0.0356  0.0107     5  0.3438  0.5747
+111  lat.3  private        random|early|w1  test_end   8 -0.0012 -0.0025  0.0001     5  0.1719  0.3438
+112   main     perm          latency|wire0    test20   8  0.0809  0.0586  0.1017     0  0.0078  0.0270
+113   main     perm   reversed-early|wire0    test20   8  0.1074  0.0607  0.1505     1  0.0156  0.0478
+114   main     perm   reversed-final|wire0    test20   8  0.1883  0.1434  0.2306     0  0.0078  0.0270
+115   main     perm          latency|wire1    test20   8  0.0456 -0.0106  0.1015     2  0.1953  0.3732
+116   main     perm           wiring|final    test20   8  0.1296  0.0847  0.1780     0  0.0078  0.0270
+117   main     perm           wiring|early    test20   8  0.0944  0.0527  0.1374     1  0.0156  0.0478
+118  lat.3     perm       inhibit|final|w0    test20   8 -0.0068 -0.0299  0.0186     5  0.5938  0.7762
+119  lat.3     perm       inhibit|final|w1    test20   8 -0.0144 -0.0752  0.0454     4  0.6719  0.8032
+120  lat.3     perm       inhibit|early|w0    test20   8 -0.0054 -0.0235  0.0135     4  0.6016  0.7762
+121  lat.3     perm       inhibit|early|w1    test20   8 -0.0169 -0.0802  0.0450     4  0.6094  0.7762
+122  lat.3     perm        excite|final|w0    test20   8 -0.0041 -0.0196  0.0116     4  0.6406  0.7812
+123  lat.3     perm        excite|final|w1    test20   8  0.0227 -0.0299  0.0847     3  0.5703  0.7581
+124  lat.3     perm        excite|early|w0    test20   8  0.0491  0.0325  0.0685     0  0.0078  0.0270
+125  lat.3     perm        excite|early|w1    test20   8  0.0501 -0.0297  0.1313     3  0.2969  0.5294
+126  lat.3     perm           hat|final|w0    test20   8 -0.0078 -0.0295  0.0149     5  0.5391  0.7441
+127  lat.3     perm           hat|final|w1    test20   8  0.0136 -0.0370  0.0663     3  0.6406  0.7812
+128  lat.3     perm           hat|early|w0    test20   8 -0.0073 -0.0221  0.0087     5  0.4297  0.6582
+129  lat.3     perm           hat|early|w1    test20   8  0.0098 -0.0437  0.0637     2  0.7500  0.8583
+130  lat.3     perm       learned|final|w0    test20   8  0.0028 -0.0018  0.0075     3  0.3047  0.5345
+131  lat.3     perm       learned|final|w1    test20   8 -0.0026 -0.0339  0.0378     6  0.9141  0.9404
+132  lat.3     perm       learned|early|w0    test20   8  0.0078  0.0018  0.0135     1  0.0625  0.1555
+133  lat.3     perm       learned|early|w1    test20   8 -0.0099 -0.0471  0.0284     5  0.6719  0.8032
+134  lat.3     perm        random|final|w0    test20   8  0.0042 -0.0097  0.0199     5  0.6406  0.7812
+135  lat.3     perm        random|final|w1    test20   8  0.0242 -0.0523  0.1079     4  0.5781  0.7637
+136  lat.3     perm        random|early|w0    test20   8  0.0059 -0.0114  0.0241     4  0.5547  0.7466
+137  lat.3     perm        random|early|w1    test20   8 -0.0259 -0.0733  0.0169     6  0.3516  0.5787
+138   main     perm          latency|wire0  test_end   8  0.9010  0.8327  0.9788     0  0.0078  0.0270
+139   main     perm   reversed-early|wire0  test_end   8  2.9962  2.4708  3.4988     0  0.0078  0.0270
+140   main     perm   reversed-final|wire0  test_end   8  3.8971  3.3601  4.3966     0  0.0078  0.0270
+141   main     perm          latency|wire1  test_end   8  0.0039 -0.1116  0.0882     2  0.9609  0.9700
+142   main     perm   reversed-early|wire1  test_end   8  0.6044  0.2989  1.0704     0  0.0078  0.0270
+143   main     perm   reversed-final|wire1  test_end   8  0.6083  0.2776  1.0912     0  0.0078  0.0270
+144   main     perm           wiring|final  test_end   8 -0.0246 -0.1184  0.1121     6  0.7891  0.8708
+145   main     perm           wiring|early  test_end   8 -0.9216 -1.0224 -0.8241     8  0.0078  0.0270
+146  lat.3     perm       inhibit|final|w0  test_end   8 -0.0358 -0.0770  0.0005     7  0.1172  0.2559
+147  lat.3     perm       inhibit|final|w1  test_end   8  0.0046 -0.0682  0.0730     3  0.9766  0.9811
+148  lat.3     perm       inhibit|early|w0  test_end   8  0.1458  0.0601  0.2231     2  0.0312  0.0905
+149  lat.3     perm       inhibit|early|w1  test_end   8  0.0687 -0.0010  0.1442     3  0.1406  0.2950
+150  lat.3     perm        excite|final|w0  test_end   8 -0.0014 -0.0425  0.0389     4  0.9609  0.9700
+151  lat.3     perm        excite|final|w1  test_end   8  0.0910 -0.0364  0.1959     2  0.1953  0.3732
+152  lat.3     perm        excite|early|w0  test_end   8 -0.0372 -0.1676  0.0835     4  0.6016  0.7762
+153  lat.3     perm        excite|early|w1  test_end   8  0.0817 -0.0194  0.1663     1  0.1562  0.3185
+154  lat.3     perm           hat|final|w0  test_end   8 -0.0524 -0.0852 -0.0152     7  0.0469  0.1270
+155  lat.3     perm           hat|final|w1  test_end   8  0.0337 -0.1098  0.1576     2  0.6484  0.7840
+156  lat.3     perm           hat|early|w0  test_end   8 -0.0085 -0.0951  0.0900     5  0.9062  0.9404
+157  lat.3     perm           hat|early|w1  test_end   8  0.0794  0.0023  0.1497     2  0.0938  0.2134
+158  lat.3     perm       learned|final|w0  test_end   8 -0.0178 -0.0346 -0.0008     6  0.1172  0.2559
+159  lat.3     perm       learned|final|w1  test_end   8 -0.0026 -0.0777  0.0671     4  0.9453  0.9649
+160  lat.3     perm       learned|early|w0  test_end   8  0.0117 -0.0773  0.0900     3  0.8047  0.8828
+161  lat.3     perm       learned|early|w1  test_end   8 -0.0378 -0.1015  0.0265     6  0.3047  0.5345
+162  lat.3     perm        random|final|w0  test_end   8 -0.0226 -0.0609  0.0139     5  0.3203  0.5484
+163  lat.3     perm        random|final|w1  test_end   8  0.0188 -0.1075  0.1294     3  0.7656  0.8669
+164  lat.3     perm        random|early|w0  test_end   8 -0.0709 -0.1292 -0.0170     6  0.0547  0.1404
+165  lat.3     perm        random|early|w1  test_end   8  0.0274 -0.0281  0.0906     4  0.4609  0.6756
+166  sweep   shared  inhibit|final|w0|a0.1    test20  16 -0.0075 -0.0117 -0.0030    14  0.0059  0.0270
+167  sweep   shared  inhibit|final|w0|a0.1  test_end  16  0.0034 -0.0104  0.0174     7  0.6425  0.7812
+168  sweep   shared  inhibit|final|w1|a0.1    test20  16  0.0049 -0.0037  0.0148     8  0.3502  0.5787
+169  sweep   shared  inhibit|final|w1|a0.1  test_end  16 -0.0063 -0.0249  0.0126     7  0.5342  0.7441
+170  sweep   shared  inhibit|early|w0|a0.1    test20  16 -0.0078 -0.0172  0.0065    14  0.2736  0.5004
+171  sweep   shared  inhibit|early|w0|a0.1  test_end  16  0.0203 -0.0222  0.0664     6  0.4235  0.6568
+172  sweep   shared  inhibit|early|w1|a0.1    test20  16 -0.0020 -0.0154  0.0130    11  0.7894  0.8708
+173  sweep   shared  inhibit|early|w1|a0.1  test_end  16 -0.0204 -0.0411  0.0009    12  0.0845  0.2009
+174  sweep   shared   excite|final|w0|a0.1    test20  16  0.0043 -0.0002  0.0089     5  0.0929  0.2134
+175  sweep   shared   excite|final|w0|a0.1  test_end  16 -0.0009 -0.0146  0.0140    10  0.9030  0.9404
+176  sweep   shared   excite|final|w1|a0.1    test20  16  0.0070 -0.0101  0.0230     5  0.4308  0.6582
+177  sweep   shared   excite|final|w1|a0.1  test_end  16 -0.0015 -0.0180  0.0156     9  0.8701  0.9282
+178  sweep   shared   excite|early|w0|a0.1    test20  16  0.0050 -0.0001  0.0104     7  0.0917  0.2132
+179  sweep   shared   excite|early|w0|a0.1  test_end  16 -0.0423 -0.0834 -0.0022    11  0.0667  0.1622
+180  sweep   shared   excite|early|w1|a0.1    test20  16  0.0054 -0.0119  0.0228     8  0.5596  0.7485
+181  sweep   shared   excite|early|w1|a0.1  test_end  16 -0.0111 -0.0263  0.0046    10  0.1815  0.3563
+182  sweep   shared  learned|final|w0|a0.1    test20  16 -0.0005 -0.0023  0.0016    11  0.6283  0.7812
+183  sweep   shared  learned|final|w0|a0.1  test_end  16  0.0010 -0.0053  0.0083    10  0.8163  0.8867
+184  sweep   shared  learned|final|w1|a0.1    test20  16 -0.0073 -0.0148 -0.0020    13  0.0018  0.0241
+185  sweep   shared  learned|final|w1|a0.1  test_end  16 -0.0037 -0.0161  0.0103    10  0.6062  0.7762
+186  sweep   shared  learned|early|w0|a0.1    test20  16 -0.0022 -0.0034 -0.0012    15  0.0006  0.0083
+187  sweep   shared  learned|early|w0|a0.1  test_end  16 -0.0058 -0.0407  0.0300     9  0.7550  0.8594
+188  sweep   shared  learned|early|w1|a0.1    test20  16 -0.0019 -0.0071  0.0052    13  0.6229  0.7812
+189  sweep   shared  learned|early|w1|a0.1  test_end  16 -0.0140 -0.0286 -0.0018    11  0.0640  0.1575
+190  sweep   shared  inhibit|final|w0|a0.9    test20  16 -0.0366 -0.0565 -0.0119    14  0.0092  0.0311
+191  sweep   shared  inhibit|final|w0|a0.9  test_end  16  0.0100 -0.0140  0.0357     8  0.4572  0.6748
+192  sweep   shared  inhibit|final|w1|a0.9    test20  16  0.0090 -0.0094  0.0284     7  0.3865  0.6221
+193  sweep   shared  inhibit|final|w1|a0.9  test_end  16  0.0129 -0.0193  0.0466     5  0.4827  0.6980
+194  sweep   shared  inhibit|early|w0|a0.9    test20  16 -0.0645 -0.0777 -0.0506    16  0.0000  0.0007
+195  sweep   shared  inhibit|early|w0|a0.9  test_end  16 -0.0287 -0.0938  0.0395    10  0.4219  0.6568
+196  sweep   shared  inhibit|early|w1|a0.9    test20  16  0.0057 -0.0097  0.0216     6  0.5089  0.7261
+197  sweep   shared  inhibit|early|w1|a0.9  test_end  16 -0.0232 -0.0437 -0.0015    12  0.0551  0.1404
+198  sweep   shared   excite|final|w0|a0.9    test20  16 -0.0542 -0.0896 -0.0174    14  0.0117  0.0385
+199  sweep   shared   excite|final|w0|a0.9  test_end  16 -0.0337 -0.0623 -0.0059    10  0.0356  0.0991
+200  sweep   shared   excite|final|w1|a0.9    test20  16  0.0101 -0.0227  0.0391     6  0.5522  0.7466
+201  sweep   shared   excite|final|w1|a0.9  test_end  16  0.0159 -0.0238  0.0492     4  0.4376  0.6582
+202  sweep   shared   excite|early|w0|a0.9    test20  16 -0.0300 -0.0662  0.0044    10  0.1380  0.2950
+203  sweep   shared   excite|early|w0|a0.9  test_end  16 -0.2722 -0.3275 -0.2171    16  0.0000  0.0007
+204  sweep   shared   excite|early|w1|a0.9    test20  16  0.0306  0.0079  0.0539     3  0.0198  0.0598
+205  sweep   shared   excite|early|w1|a0.9  test_end  16 -0.0120 -0.0348  0.0160    11  0.3875  0.6221
+206  sweep   shared  learned|final|w0|a0.9    test20  16 -0.0155 -0.0191 -0.0124    16  0.0000  0.0007
+207  sweep   shared  learned|final|w0|a0.9  test_end  16 -0.0113 -0.0170 -0.0054    13  0.0033  0.0270
+208  sweep   shared  learned|final|w1|a0.9    test20  16 -0.0022 -0.0163  0.0132     9  0.7817  0.8708
+209  sweep   shared  learned|final|w1|a0.9  test_end  16 -0.0128 -0.0266  0.0000    10  0.0814  0.1956
+210  sweep   shared  learned|early|w0|a0.9    test20  16 -0.0102 -0.0202  0.0056    15  0.1783  0.3533
+211  sweep   shared  learned|early|w0|a0.9  test_end  16 -0.1454 -0.1799 -0.1129    16  0.0000  0.0007
+212  sweep   shared  learned|early|w1|a0.9    test20  16  0.0074 -0.0059  0.0209     9  0.3090  0.5376
+213  sweep   shared  learned|early|w1|a0.9  test_end  16 -0.0096 -0.0238  0.0029     9  0.1976  0.3742
