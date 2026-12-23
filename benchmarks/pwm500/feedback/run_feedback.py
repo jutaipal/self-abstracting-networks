@@ -124,8 +124,12 @@ def run_job(root, p, cfg, n, perm, arm, device, method):
                  confirmed=gates['confirmed'].cpu().numpy(),
                  independent=gates['independent'].cpu().numpy())
 
+    # Confirmation reads the head rows x[cut:], never fitted by the weights. Its two
+    # halves are the two label blocks permuted separately above, so a permuted run
+    # keeps each block's dependence and the partitions stay disjoint.
     _, b, gates, fb, info = train_feedback(path, method, cfg, spec, x[:cut], (y[:cut] - mu) / sd,
-                                           v, (vy - mu) / sd, f, p.seed, snapshot)
+                                           v, (vy - mu) / sd, f, p.seed, snapshot,
+                                           confirm_x=x[cut:], confirm_y=(y[cut:] - mu) / sd)
     info['arm'] = arm
     info['method'] = method
     times = [max(1, cfg['epochs'] // 2), cfg['epochs']]

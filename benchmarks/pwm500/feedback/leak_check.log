@@ -1,0 +1,26 @@
+  epoch 1/12 val 1.2261 best 1.2261 conf 0 ind 270 fit 9.6s
+  epoch 2/12 val 1.2854 best 1.2261 conf 0 ind 245 fit 12.0s
+  epoch 3/12 val 1.1828 best 1.1828 conf 1 ind 221 fit 14.3s
+  epoch 4/12 val 1.1657 best 1.1657 conf 2 ind 189 fit 16.9s
+  epoch 5/12 val 1.1788 best 1.1657 conf 8 ind 163 fit 19.8s
+  epoch 6/12 val 1.277 best 1.1657 conf 8 ind 136 fit 22.1s
+  epoch 7/12 val 1.1841 best 1.1657 conf 12 ind 128 fit 24.8s
+  epoch 8/12 val 1.2125 best 1.1657 conf 18 ind 112 fit 27.5s
+  epoch 9/12 val 1.2212 best 1.1657 conf 26 ind 99 fit 29.8s
+  epoch 10/12 val 1.3871 best 1.1657 conf 44 ind 84 fit 32.5s
+  epoch 11/12 val 1.2913 best 1.1657 conf 48 ind 69 fit 35.0s
+  epoch 12/12 val 1.2634 best 1.1657 conf 48 ind 57 fit 37.9s
+fitting rows (old): permuted labels, confirmed per epoch [0, 0, 1, 2, 8, 8, 12, 18, 26, 44, 48, 48]
+  epoch 1/12 val 1.2261 best 1.2261 conf 0 ind 216 fit 2.8s
+  epoch 2/12 val 1.2854 best 1.2261 conf 0 ind 209 fit 5.4s
+  epoch 3/12 val 1.1828 best 1.1828 conf 0 ind 222 fit 8.1s
+  epoch 4/12 val 1.1657 best 1.1657 conf 0 ind 218 fit 10.9s
+  epoch 5/12 val 1.1788 best 1.1657 conf 0 ind 222 fit 13.8s
+  epoch 6/12 val 1.277 best 1.1657 conf 0 ind 228 fit 16.3s
+  epoch 7/12 val 1.1841 best 1.1657 conf 0 ind 216 fit 19.3s
+  epoch 8/12 val 1.2125 best 1.1657 conf 0 ind 211 fit 22.4s
+  epoch 9/12 val 1.2211 best 1.1657 conf 0 ind 222 fit 25.1s
+  epoch 10/12 val 1.3872 best 1.1657 conf 0 ind 211 fit 27.5s
+  epoch 11/12 val 1.2911 best 1.1657 conf 0 ind 227 fit 30.2s
+  epoch 12/12 val 1.2635 best 1.1657 conf 0 ind 219 fit 33.0s
+held-out rows (new): permuted labels, confirmed per epoch [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

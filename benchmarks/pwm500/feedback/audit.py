@@ -16,6 +16,7 @@ sys.path.append(str(HERE.parent))
 
 
 def check(root):
+    from data import M as data_M
     manifest = json.loads((root / 'config.json').read_text())
     arms = manifest['arms']
     target = manifest['cfg']['target']
@@ -72,6 +73,12 @@ def check(root):
                 if 'true_prior' in r:
                     assert r['true_prior'] == r['true_kept'] + r['true_lost']
             count += 1
+        # Specificity of confirmation, prespecified before any run: on permuted labels
+        # at realistic sizes no more than 2% of detectors may be confirmed. This is
+        # what exposed confirmation on fitting rows, so it is checked, not assumed.
+        if perm and n >= 4096:
+            worst = max(r['confirmed_count'] for r in rows)
+            assert worst <= .02 * data_M, f'{path.name} confirmed {worst} on permuted labels'
     # Within a cell the arms must differ only as specified: identical panels above,
     # and withheld gradient only where feedback is on.
     for (seed, n, perm, arm), held in suppression.items():

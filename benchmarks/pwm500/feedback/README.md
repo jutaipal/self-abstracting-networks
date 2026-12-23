@@ -142,6 +142,21 @@ its target, and runs the whole 12-job smoke stage on a synthetic motif panel fol
 by the audit: 120 rows, paired panels, label blocks, matched specificity recomputed
 from the saved effects, arm contrast and both archives.
 
+## Negative finding: confirmation on fitting rows (first long run, discarded)
+
+The first launch confirmed detectors on two halves of the rows the weights were fit
+on. On permuted labels it confirmed 30-43 of 628 detectors at n = 4096 (genuine
+labels: about 326), against about 1 expected from the permutation calibration, and
+validation loss rose from a best of 1.03 to 1.65 as detectors memorised label noise.
+`leak_check.py` reproduces the mechanism on a synthetic panel: confirmed detectors
+under permuted labels climb from 0 to 48 over 12 epochs when confirming on fitting
+rows and stay at 0 on held-out rows (`leak_check.log`). Confirmation now reads the
+held-out head rows `x[cut:]`, which adds no labels, and `audit.py` fails any permuted
+run at n >= 4096 with more than 2% of detectors confirmed. That first run, in
+`~/pwm500-feedback`, is superseded and must not be analysed as evidence. A residual
+dependence remains: head-row labels now shape plasticity through the gate, so head
+rows are not strictly independent of the weights; the test rows remain so.
+
 ## Limitations
 
 - **No result.** The mechanism is tested; the comparison is not run. Nothing here

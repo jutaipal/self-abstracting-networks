@@ -6,10 +6,10 @@ two-hit: genuine 1.000, one-sided 0.260, permuted max 0.119 median 0.017, active
 gradient retained: redundant 0.799, independent 0.993, inactive 1.000: ok
 withheld gradient ledger accounts for every removal and resets: ok
 six arms, feedback only where intended: ok
-  epoch 1/2 val 2.4952 best 2.4952 conf 0 ind 0 fit 1.2s
-  epoch 2/2 val 1.7535 best 1.7535 conf 0 ind 0 fit 1.5s
-  epoch 1/1 val 2.4952 best 2.4952 conf 0 ind 0 fit 0.4s
+  epoch 1/2 val 2.1253 best 2.1253 conf 0 ind 0 fit 1.0s
+  epoch 2/2 val 1.4997 best 1.4997 conf 0 ind 0 fit 1.4s
+  epoch 1/1 val 2.1253 best 2.1253 conf 0 ind 0 fit 0.3s
 resume epoch 1
-  epoch 2/2 val 1.7535 best 1.7535 conf 0 ind 0 fit 0.7s
-loop resumes exactly, 3.33e-05 of gradient mass withheld after warm-up: ok
+  epoch 2/2 val 1.4997 best 1.4997 conf 0 ind 0 fit 0.7s
+loop resumes exactly, 0.000194 of gradient mass withheld after warm-up: ok
 All feedback correctness checks passed

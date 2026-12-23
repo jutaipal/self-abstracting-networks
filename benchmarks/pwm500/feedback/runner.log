@@ -1,66 +1,66 @@
 permission head reproduces v2 joint and pooled exactly: ok
 matched specificity 0.990 at target 0.99, 80/80 recovered: ok
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.1s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.7s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.8s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.9s
   base: 10 rows, matched endpoint present, feedback off as specified
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.5s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.0s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.0s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.0s
   comb: 10 rows, matched endpoint present, feedback on as specified
 job path, row schema and feedback artifacts: ok
 Remaining 12 of 12 cpu {'batch': 8, 'epochs': 2, 'val': 32, 'test': 64, 'reps': 1, 'target': 0.99}
 Starting 67001 64 0 base
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.4s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 2.9s
-1/12 elapsed 3s ETA 34s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.3s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.8s
+1/12 elapsed 5s ETA 56s
 Starting 67001 64 0 hit
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.5s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.1s
-2/12 elapsed 6s ETA 32s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.4s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 5.2s
+2/12 elapsed 11s ETA 53s
 Starting 67001 64 0 mem
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.6s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.9s
-3/12 elapsed 10s ETA 31s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.5s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.9s
+3/12 elapsed 16s ETA 47s
 Starting 67001 64 0 dir
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.5s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.0s
-4/12 elapsed 14s ETA 27s
-Starting 67001 64 0 mmf
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 1.4s
-  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 3.2s
-5/12 elapsed 17s ETA 24s
-Starting 67001 64 0 comb
-  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.1s
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.0s
   epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.2s
-6/12 elapsed 22s ETA 22s
+4/12 elapsed 20s ETA 40s
+Starting 67001 64 0 mmf
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.1s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.1s
+5/12 elapsed 25s ETA 34s
+Starting 67001 64 0 comb
+  epoch 1/2 val 1.964 best 1.964 conf 0 ind 0 fit 2.0s
+  epoch 2/2 val 1.8266 best 1.8266 conf 0 ind 0 fit 4.0s
+6/12 elapsed 29s ETA 29s
 Starting 67001 64 1 base
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 2.0s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 3.7s
-7/12 elapsed 26s ETA 18s
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 1.8s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 3.9s
+7/12 elapsed 33s ETA 24s
 Starting 67001 64 1 hit
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 2.0s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 4.1s
-8/12 elapsed 30s ETA 15s
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 2.2s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 4.4s
+8/12 elapsed 38s ETA 19s
 Starting 67001 64 1 mem
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 1.9s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 3.7s
-9/12 elapsed 34s ETA 11s
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 2.3s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 4.4s
+9/12 elapsed 42s ETA 14s
 Starting 67001 64 1 dir
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 1.6s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 3.2s
-10/12 elapsed 37s ETA 7s
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 2.5s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 4.7s
+10/12 elapsed 47s ETA 9s
 Starting 67001 64 1 mmf
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 1.6s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 3.6s
-11/12 elapsed 41s ETA 4s
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 2.0s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 4.0s
+11/12 elapsed 51s ETA 5s
 Starting 67001 64 1 comb
-  epoch 1/2 val 2.3318 best 2.3318 conf 0 ind 0 fit 1.9s
-  epoch 2/2 val 2.1749 best 2.1749 conf 0 ind 0 fit 4.0s
-12/12 elapsed 45s ETA 0s
-/tmp/tmpqxs4u08o/stage/independent/smoke/compact.zip
-/tmp/tmpqxs4u08o/stage/independent/smoke/raw.zip
+  epoch 1/2 val 2.3318 best 2.3318 conf 1 ind 0 fit 2.2s
+  epoch 2/2 val 2.1749 best 2.1749 conf 1 ind 0 fit 4.2s
+12/12 elapsed 56s ETA 0s
+/tmp/tmpcy8n1pvg/stage/independent/smoke/compact.zip
+/tmp/tmpcy8n1pvg/stage/independent/smoke/raw.zip
 Remaining 0 of 12 cpu {'batch': 8, 'epochs': 2, 'val': 32, 'test': 64, 'reps': 1, 'target': 0.99}
-/tmp/tmpqxs4u08o/stage/independent/smoke/compact.zip
-/tmp/tmpqxs4u08o/stage/independent/smoke/raw.zip
+/tmp/tmpcy8n1pvg/stage/independent/smoke/compact.zip
+/tmp/tmpcy8n1pvg/stage/independent/smoke/raw.zip
 Verified 120 rows, paired panels, label blocks, matched specificity, arm contrast and archives
 smoke stage of 12 jobs, idempotent resume and audit: ok
 All runner checks passed

@@ -226,6 +226,8 @@ def test_loop_and_resume():
         x = rng.integers(0, 4, (n, 256), dtype=np.int64)
         v = rng.integers(0, 4, (nv, 256), dtype=np.int64)
         y = rng.standard_normal((n, C)).astype(np.float32)
+        cx = rng.integers(0, 4, (32, 256), dtype=np.int64)
+        cy = rng.standard_normal((32, C)).astype(np.float32)
         vy = rng.standard_normal((nv, C)).astype(np.float32)
         f = torch.zeros(2 * M, 4, W)
         cfg = dict(batch=8, epochs=2)
@@ -237,7 +239,8 @@ def test_loop_and_resume():
         def fit(folder, epochs):
             folder.mkdir(parents=True, exist_ok=True)
             return train_feedback(folder, 'A', dict(cfg, epochs=epochs), ARMS['comb'],
-                                  x, y, v, vy, f, 11, observe, warm=1)
+                                  x, y, v, vy, f, 11, observe, warm=1,
+                                  confirm_x=cx, confirm_y=cy)
 
         whole = fit(work / 'whole', 2)
         part = fit(work / 'split', 1)

@@ -39,8 +39,15 @@ def confirm(model, x, y, halves, bs, device):
 
 
 def train_feedback(job, method, cfg, arm, train_x, train_y, val_x, val_y,
-                   filters, seed, observe, lam=None, rho=.9, warm=None):
-    """Fit one arm. train_y and val_y are already standardised.
+                   filters, seed, observe, *, confirm_x, confirm_y,
+                   lam=None, rho=.9, warm=None):
+    """Fit one arm. train_y, val_y and confirm_y are already standardised.
+
+    confirm_x and confirm_y are labelled rows the weights are never fitted to.
+    They are required, with no default, because confirming on the fitting rows
+    lets detectors that memorised label noise look confirmed: on permuted labels
+    that confirmed about 7% of detectors where calibration allows about 0.1%.
+    The two confirmation partitions are the two halves of these rows.
 
     Returns (effective effects b, permission gates, info). The permission gates
     are evidence only; they do not alter the fitted weights.
@@ -61,8 +68,13 @@ def train_feedback(job, method, cfg, arm, train_x, train_y, val_x, val_y,
     fb = Feedback(lam=lam, rho=rho, source=arm['source'], device=device)
     y = tensor(train_y, device)
     vy = tensor(val_y, device)
-    # Fixed disjoint confirmation partitions, decided before any fitting.
-    halves = (slice(0, n // 2), slice(n // 2, n))
+    # Fixed disjoint confirmation partitions of rows outside the fitting set,
+    # decided before any fitting.
+    m = len(confirm_x)
+    if m < 2:
+        raise ValueError('need at least two confirmation rows')
+    cy = tensor(confirm_y, device)
+    halves = (slice(0, m // 2), slice(m // 2, m))
     ck = job / 'checkpoint.pt'
     history = []
     first = 0
@@ -113,7 +125,7 @@ def train_feedback(job, method, cfg, arm, train_x, train_y, val_x, val_y,
         if not np.isfinite(val):
             raise FloatingPointError('nonfinite validation loss')
         # Evidence and memory refresh. Every arm pays this cost so budgets match.
-        e, r, parts, z = confirm(model, train_x, y, halves, bs, device)
+        e, r, parts, z = confirm(model, confirm_x, cy, halves, bs, device)
         fb.observe(z.double(), b.double(), e.double(), r.double())
         permission = dict(confirmed=e, independent=r)
         stats = torch.stack(teach_stats).mean(0).tolist() if teach_stats else [None, None]
