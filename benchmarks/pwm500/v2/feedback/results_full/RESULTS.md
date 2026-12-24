@@ -407,3 +407,27 @@ mechanism recovery. The +0.25 belongs to the gated two-hit readout. Unlike the
 earlier null results, this one rests on an endpoint with a demonstrated positive
 control, so it distinguishes "the mechanism does not work" from "the measurement
 is broken" - which the shipped endpoint could not.
+
+### Is the calibrated bar tuned to its own null?
+
+The bar above is the 95th percentile of the permuted fits pooled over all eight
+seeds, so in sample it gives 5% false positives by construction and shows
+nothing. `calibration_check.py` recalibrates on seven seeds and applies the bar
+to the held-out eighth.
+
+The endpoint survives, slightly anti-conservative. Out-of-sample false positives
+run 0.057-0.087 (mean 0.064) against the nominal 0.05, and detection estimates
+shift by at most 0.003 (for example baseline at n=16384: 0.4843 in sample,
+0.4836 held out), so in-sample calibration was not inflating detection. Anyone
+quoting an exact false-positive rate should use 0.064, not 0.05.
+
+The contrasts are unchanged under held-out bars: `two_hit` and `memory_two_hit`
+still exactly zero, the feedback arms still null at n=4096 (p=0.13-0.97) and
+negative at n=16384 (-0.0195 to -0.0278, p=0.039-0.078).
+
+One asymmetry makes the negative conservative rather than fragile.
+`direct_feedback_two_hit` at n=16384 has the highest held-out false-positive
+rate of any arm (0.087 against baseline's 0.067) together with the lowest
+detection (0.456 against 0.484). Its null is heavier-tailed, so at a bar matched
+on false positives its detection would fall further below baseline, not rise
+toward it. Gradient feedback is not being penalised by a mis-set bar.
