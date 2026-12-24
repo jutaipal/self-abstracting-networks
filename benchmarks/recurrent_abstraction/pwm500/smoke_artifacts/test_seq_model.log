@@ -1,0 +1,18 @@
+/opt/pyenv/versions/3.12.16/lib/python3.12/site-packages/motifteach/formats.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/antigravity/pwm500-runs/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt' mode='r' encoding='UTF-8'>
+  text = open(path).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_cross_half_window_seeder_rejects_permuted_null (test_seq_model.TestTrack2SeqModel.test_cross_half_window_seeder_rejects_permuted_null) ... ok
+test_exact_reverse_complement_equivariance (test_seq_model.TestTrack2SeqModel.test_exact_reverse_complement_equivariance) ... ok
+test_mid_training_prior_addition_and_deterministic_replay (test_seq_model.TestTrack2SeqModel.test_mid_training_prior_addition_and_deterministic_replay) ... ok
+test_native_and_live_game_http_exact_equivalence (test_seq_model.TestTrack2SeqModel.test_native_and_live_game_http_exact_equivalence)
+Build a compact real-JASPAR PWM500-VEP bundle and verify exact Native == GAME HTTP. ... /opt/pyenv/versions/3.12.16/lib/python3.12/site-packages/motifteach/formats.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/antigravity/pwm500-runs/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt' mode='r' encoding='UTF-8'>
+  text = open(path).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_permuted_labels_zero_false_power (test_seq_model.TestTrack2SeqModel.test_permuted_labels_zero_false_power) ... ok
+test_prior_bank_stratification_and_no_overlap (test_seq_model.TestTrack2SeqModel.test_prior_bank_stratification_and_no_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.427s
+
+OK

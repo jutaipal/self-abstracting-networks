@@ -1,0 +1,32 @@
+[done] s=68001 n=128 perm=0 arm=cnn_denovo           mse=117.63 r2=0.025 decRMS=0.007 sec=2.5s (total=3.6s)
+[done] s=68001 n=128 perm=0 arm=cnn_prior_init       mse=114.72 r2=0.049 decRMS=0.174 sec=3.6s (total=12.5s)
+[done] s=68001 n=128 perm=0 arm=frozen_prior_ridge   mse=106.10 r2=0.120 decRMS=2.394 sec=0.8s (total=18.2s)
+[done] s=68001 n=128 perm=0 arm=varpro_prior         mse=149.28 r2=-0.238 decRMS=4.183 sec=2.8s (total=25.3s)
+[done] s=68001 n=128 perm=0 arm=twin_denovo          mse=117.75 r2=0.024 decRMS=0.000 sec=0.2s (total=25.8s)
+[done] s=68001 n=128 perm=0 arm=twin_prior_hasse     mse=118.30 r2=0.019 decRMS=1.040 sec=2.9s (total=33.9s)
+[done] s=68001 n=128 perm=0 arm=twin_mid_prior_add   mse=115.83 r2=0.040 decRMS=1.040 sec=1.9s (total=41.2s)
+[done] s=68001 n=128 perm=1 arm=cnn_denovo           mse=117.76 r2=0.024 decRMS=0.006 sec=0.3s (total=42.1s)
+[done] s=68001 n=128 perm=1 arm=cnn_prior_init       mse=117.50 r2=0.026 decRMS=0.059 sec=3.2s (total=50.6s)
+[done] s=68001 n=128 perm=1 arm=frozen_prior_ridge   mse=143.32 r2=-0.188 decRMS=2.261 sec=0.9s (total=56.8s)
+[done] s=68001 n=128 perm=1 arm=varpro_prior         mse=140.91 r2=-0.168 decRMS=3.568 sec=3.1s (total=65.5s)
+[done] s=68001 n=128 perm=1 arm=twin_denovo          mse=117.75 r2=0.024 decRMS=0.000 sec=0.2s (total=66.1s)
+[done] s=68001 n=128 perm=1 arm=twin_prior_hasse     mse=117.60 r2=0.025 decRMS=0.096 sec=3.2s (total=74.5s)
+[done] s=68001 n=128 perm=1 arm=twin_mid_prior_add   mse=117.59 r2=0.025 decRMS=0.088 sec=2.2s (total=82.1s)
+
+=== PWM500 v2 Track 2 summary (/home/antigravity/recurrent-abstraction-pwm500/independent/smoke) ===
+    n p arm                  |     MSE |     R2 |  rs@95 |  rsAP | supRS | misRS | hSp95 | decRMS |   act |   sec
+-----------------------------------------------------------------------------------------------------------------
+  128 0 cnn_denovo           |  117.63 |  0.025 |  0.000 | 0.125 | 0.000 | 0.000 | 0.906 |  0.007 |  64.0 |   2.5
+  128 0 cnn_prior_init       |  114.72 |  0.049 |  0.000 | 0.129 | 0.000 | 0.000 | 0.953 |  0.174 | 451.0 |   3.6
+  128 0 frozen_prior_ridge   |  106.10 |  0.120 |  0.000 | 0.142 | 0.000 | 0.000 | 0.922 |  2.394 | 427.0 |   0.8
+  128 0 twin_denovo          |  117.75 |  0.024 |  0.000 | 0.129 | 0.000 | 0.000 | 1.000 |  0.000 |   0.0 |   0.2
+  128 0 twin_mid_prior_add   |  115.83 |  0.040 |  0.000 | 0.178 | 0.000 | 0.000 | 0.969 |  1.040 |  15.0 |   1.9
+  128 0 twin_prior_hasse     |  118.30 |  0.019 |  0.000 | 0.174 | 0.000 | 0.000 | 0.969 |  1.040 |  19.0 |   2.9
+  128 0 varpro_prior         |  149.28 | -0.238 |  0.000 | 0.148 | 0.000 | 0.000 | 0.953 |  4.183 | 451.0 |   2.8
+  128 1 cnn_denovo           |  117.76 |  0.024 |  0.000 | 0.134 | 0.000 | 0.000 | 0.859 |  0.006 |  64.0 |   0.3
+  128 1 cnn_prior_init       |  117.50 |  0.026 |  0.000 | 0.146 | 0.000 | 0.000 | 0.891 |  0.059 | 451.0 |   3.2
+  128 1 frozen_prior_ridge   |  143.32 | -0.188 |  0.053 | 0.231 | 0.091 | 0.000 | 0.875 |  2.261 | 427.0 |   0.9
+  128 1 twin_denovo          |  117.75 |  0.024 |  0.000 | 0.129 | 0.000 | 0.000 | 1.000 |  0.000 |   0.0 |   0.2
+  128 1 twin_mid_prior_add   |  117.59 |  0.025 |  0.000 | 0.148 | 0.000 | 0.000 | 0.906 |  0.088 |   3.0 |   2.2
+  128 1 twin_prior_hasse     |  117.60 |  0.025 |  0.000 | 0.167 | 0.000 | 0.000 | 0.906 |  0.096 |   2.0 |   3.2
+  128 1 varpro_prior         |  140.91 | -0.168 |  0.000 | 0.210 | 0.000 | 0.000 | 0.906 |  3.568 | 451.0 |   3.1
