@@ -1,0 +1,13 @@
+n	arm	rare_strong_ap	specificity	clean_r2
+4096	baseline	0.1504	0.9584	-0.0568
+4096	combined_feedback	0.161	1.0	-0.004
+4096	direct_feedback_two_hit	0.1684	1.0	-0.0028
+4096	memory_feedback_two_hit	0.1532	1.0	-0.0025
+4096	memory_two_hit	0.1651	1.0	-0.0039
+4096	two_hit	0.182	1.0	-0.0025
+16384	baseline	0.1588	0.9985	-0.0183
+16384	combined_feedback	0.1565	1.0	-0.0001
+16384	direct_feedback_two_hit	0.1658	1.0	-0.0008
+16384	memory_feedback_two_hit	0.1548	1.0	-0.0005
+16384	memory_two_hit	0.1498	1.0	0.0001
+16384	two_hit	0.1776	1.0	-0.0003
