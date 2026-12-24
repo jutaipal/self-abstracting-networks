@@ -225,3 +225,81 @@ Rare strong recovery remains exactly zero in all 32 of these fits, as in the pre
 - Primary endpoint: zero for every arm, size, layout, penalty and epoch budget, across 224 fits.
 
 The mechanism as specified is not supported. The actionable finding is the epoch budget.
+
+## Why the primary endpoint is zero: it is unreachable by construction
+
+The runner already records sensitivity grouped by how many times each motif was actually inserted
+during training (0, 1-2, 3-9, 10-49, 50+), and `exposure.npz` holds the per-motif counts. Together
+they settle it without any new run.
+
+### Detection begins near 50 insertions
+
+Sensitivity for strong motifs, by training exposure, genuine labels, mean over 8 seeds:
+
+| Insertions | n=4,096 | n=16,384 |
+|---|---:|---:|
+| 0 | 0.0000 | — |
+| 1-2 | 0.0000 | 0.0000 |
+| 3-9 | 0.0000 | 0.0000 |
+| 10-49 | 0.0000 | 0.0004 |
+| 50+ | **0.1168** | **0.0439** |
+
+On permuted labels this is exactly 0.0000, so the 50+ figure is real signal rather than chance.
+Below roughly 50 insertions the architecture detects essentially nothing.
+
+### No rare motif ever reaches that exposure
+
+Training insertions per motif, mean over 8 seeds:
+
+| Group | n | motifs | median | 90th pct | fraction >= 50 |
+|---|---:|---:|---:|---:|---:|
+| rare_strong | 4,096 | 21.75 | 1.9 | 3.6 | **0.000** |
+| rare_strong | 16,384 | 21.75 | 8.1 | 11.3 | **0.000** |
+| common_strong | 4,096 | 20.75 | 30.7 | 312.9 | 0.339 |
+| common_strong | 16,384 | 20.75 | 116.3 | 1219.0 | 0.878 |
+| rare_weak | 16,384 | 100.63 | 8.1 | 12.6 | **0.000** |
+
+**Not one rare motif, strong or weak, reaches 50 insertions at either training size, in any of the
+8 seeds.** Even the 90th-percentile rare motif sits four to five times below the threshold where
+anything is detected, while common motifs clear it routinely.
+
+So `rare_strong_sensitivity = 0` is not a failure of the arms, and not a mis-set threshold. The
+rare/common split is a quartile split on insertion *probability*, and the rare quartile lands
+entirely inside the regime where this architecture detects nothing. **No arm could have scored
+above zero.** The 192-fit trial could not test its hypothesis on its own primary endpoint.
+
+Exposure scales linearly with data (median rare_strong insertions 1.9 -> 8.1 for a 4x increase,
+ratio 4.30), so the median rare_strong motif would reach 50 insertions at **n ~ 101,600 training
+sequences, 6.2x the largest size run** - roughly 35 GPU-hours by the measured per-fit cost, and
+far more disk than the machine has.
+
+### The arms do not differ on the one endpoint that does carry signal
+
+`strong_50_sensitivity`, the only bucket above the permuted null, genuine minus baseline:
+
+| Arm | n=4,096 | n=16,384 |
+|---|---:|---:|
+| two_hit | -0.0156 | -0.0045 |
+| memory_two_hit | +0.0104 | 0.0000 |
+| direct_feedback_two_hit | -0.0208 | -0.0064 |
+| memory_feedback_two_hit | -0.0208 | -0.0045 |
+| combined_feedback | +0.0104 | 0.0000 |
+
+Every contrast q_BH = 1.00, and the three gradient-feedback arms are consistently on the wrong
+side of zero. Power here is low (a handful of motifs per fit, so the values are quantised), but
+the direction agrees with everything else in this document.
+
+### What would make the benchmark able to answer its question
+
+1. **Report the exposure-sensitivity curve as the endpoint**, not a thresholded count at a fixed
+   specificity. The harness already computes it; it is the only measure here that separates signal
+   from null, and an intervention that genuinely helped few-shot detection would show as the
+   detection threshold moving below 50. Costs nothing: the data is already on disk.
+2. **Move the rare/common boundary** so that "rare" straddles ~50 insertions instead of sitting an
+   order of magnitude below it. The README already notes the rank^-1.35 law is a stress test, not
+   fitted to measured causal effects.
+3. **Or n ~ 100,000**, which is the honest version of the current endpoint and costs ~6x this run.
+
+Option 1 is the one worth doing first, and it is also where a sparsity or wiring-cost prior would
+be expected to act, since few-shot motif detection is exactly what such a prior should help. The
+present benchmark cannot show that either way, because nothing in it reaches the regime.

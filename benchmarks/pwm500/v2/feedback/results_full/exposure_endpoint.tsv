@@ -1,0 +1,13 @@
+n	contrast	diff	n_better	n_tot	p	q_BH
+4096	genuine - permuted (all arms)	0.1168	22	48	0.125	0.75
+4096	combined_feedback - baseline	0.0104	1	8	1.0	1.0
+4096	direct_feedback_two_hit - baseline	-0.0208	0	8	1.0	1.0
+4096	memory_feedback_two_hit - baseline	-0.0208	0	8	1.0	1.0
+4096	memory_two_hit - baseline	0.0104	1	8	1.0	1.0
+4096	two_hit - baseline	-0.0156	0	8	0.5	1.0
+16384	genuine - permuted (all arms)	0.0439	27	48	0.0625	0.75
+16384	combined_feedback - baseline	0.0	0	8	1.0	1.0
+16384	direct_feedback_two_hit - baseline	-0.0064	0	8	0.5	1.0
+16384	memory_feedback_two_hit - baseline	-0.0045	0	8	1.0	1.0
+16384	memory_two_hit - baseline	0.0	0	8	1.0	1.0
+16384	two_hit - baseline	-0.0045	0	8	1.0	1.0
