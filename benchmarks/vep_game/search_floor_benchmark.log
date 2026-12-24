@@ -1,0 +1,40 @@
+Loaded TFin3D compact atlas: 159 human TF motifs (W_pad=23)
+
+=== vep_3d_cooccupancy_unseen_pairs ===
+  additive_pwm               | p=   33 |   2.3s | seq_r=0.841 R2=0.697 | dinuc_dr=-0.843 | SNV_r=0.948 slp=0.628 null_rms=0.0231 med=0.0011 n/c=0.0020 z0=0%
+  continuous_c10_boltzmann   | p=   41 |   9.9s | seq_r=0.890 R2=0.768 | dinuc_dr=-0.892 | SNV_r=0.973 slp=0.636 null_rms=0.0281 med=0.0007 n/c=0.0030 z0=0%
+  search_floor_reservoir_c10 | p=   65 |  11.0s | seq_r=0.919 R2=0.812 | dinuc_dr=-0.851 | SNV_r=0.946 slp=0.626 null_rms=0.0113 med=0.0000 n/c=0.0005 z0=98% | z_occ=0.999 tau=-3.56 N=2.72
+  discrete_ste_c10           | p=   65 |  11.7s | seq_r=0.841 R2=0.671 | dinuc_dr=-0.729 | SNV_r=0.892 slp=0.490 null_rms=0.0000 med=0.0000 n/c=0.0000 z0=100% | z_occ=0.999 tau=-4.85 N=2.61
+  discrete_hard_from_sfr     | p=   10 |   0.6s | seq_r=0.790 R2=0.618 | dinuc_dr=-0.713 | SNV_r=0.791 slp=0.578 null_rms=0.0000 med=0.0000 n/c=0.0000 z0=100% | bound=1.31
+  discrete_hard_standalone   | p=   12 |   5.8s | seq_r=0.859 R2=0.735 | dinuc_dr=-0.856 | SNV_r=0.936 slp=0.766 null_rms=0.0000 med=0.0000 n/c=0.0000 z0=100% | bound=1.34
+  GAME HTTP equivalence: {'search_floor_reservoir_c10': {'max_pred_diff': 0.0, 'max_metric_diff': 0.0}, 'discrete_hard_from_sfr': {'max_pred_diff': 0.0, 'max_metric_diff': 0.0}}
+
+=== feature_kept_sahu_soft_pwm ===
+  additive_pwm               | p=  185 |   3.4s | seq_r=0.475 R2=0.214 | redr_rms(U/M)=0.825/0.921 | SNV_r=0.520 slp=0.180 null_rms=0.2014 med=0.1050 n/c=0.2812 z0=0%
+  continuous_c10_boltzmann   | p=  193 |  42.8s | seq_r=0.690 R2=0.462 | redr_rms(U/M)=0.593/0.491 | SNV_r=0.777 slp=0.488 null_rms=0.1278 med=0.0119 n/c=0.0217 z0=0%
+  search_floor_reservoir_c10 | p=  331 |  49.9s | seq_r=0.562 R2=0.306 | redr_rms(U/M)=0.920/0.904 | SNV_r=0.599 slp=0.388 null_rms=0.2828 med=0.0936 n/c=0.1250 z0=0% | z_occ=0.999 tau=-1.73 N=2.61
+  discrete_ste_c10           | p=  331 |  47.9s | seq_r=0.537 R2=0.287 | redr_rms(U/M)=0.826/0.771 | SNV_r=0.547 slp=0.327 null_rms=0.2650 med=0.0000 n/c=0.1305 z0=56% | z_occ=0.999 tau=-1.68 N=2.52
+  discrete_hard_from_sfr     | p=   48 |  18.2s | seq_r=0.648 R2=0.339 | redr_rms(U/M)=1.249/1.242 | SNV_r=0.527 slp=0.313 null_rms=0.1549 med=0.0296 n/c=0.0375 z0=48% | bound=4.67
+  discrete_hard_standalone   | p=   50 |  18.4s | seq_r=0.811 R2=0.647 | redr_rms(U/M)=0.000/0.000 | SNV_r=0.905 slp=0.815 null_rms=0.0000 med=0.0000 n/c=0.0000 z0=100% | bound=1.34
+
+
+Loaded TFin3D compact atlas: 159 human TF motifs (W_pad=23)
+
+=== exp_sahu_signal_vs_shuffle ===
+  additive_pwm               | p=  193 |   5.1s | AUROC=0.6742 AUPRC=0.7057 | dinuc_dAUC=-0.1485
+  continuous_c10_boltzmann   | p=  201 |  32.1s | AUROC=0.6310 AUPRC=0.6824 | dinuc_dAUC=-0.0916
+  search_floor_reservoir_c10 | p=  345 |  38.5s | AUROC=0.6491 AUPRC=0.6986 | dinuc_dAUC=-0.1816 | zero_occ=0.998 tau=-5.50 N=2.57
+  discrete_ste_c10           | p=  345 |  37.0s | AUROC=0.6464 AUPRC=0.6742 | dinuc_dAUC=-0.2327 | zero_occ=1.000 tau=-5.37 N=2.51
+  discrete_hard_from_sfr     | p=   50 |  14.8s | AUROC=0.6541 AUPRC=0.6670 | dinuc_dAUC=-0.1547 | bound=8.42/seq
+  discrete_hard_standalone   | p=   52 |  48.1s | AUROC=0.6815 AUPRC=0.6869 | dinuc_dAUC=-0.2149 | bound=9.85/seq
+
+
+Loaded TFin3D compact atlas: 159 human TF motifs (W_pad=23)
+
+=== exp_dream_demo ===
+  additive_pwm               | p= 1281 |  12.4s | seq_r=0.563 R2=0.316 | dinuc_dr=-0.032
+  continuous_c10_boltzmann   | p= 3625 | 120.8s | seq_r=0.554 R2=0.295 | dinuc_dr=-0.064
+  search_floor_reservoir_c10 | p= 3721 | 135.3s | seq_r=0.571 R2=0.322 | dinuc_dr=-0.081 | z_occ=0.832 tau=-0.21 N=2.64
+  discrete_ste_c10           | p= 3721 | 128.0s | seq_r=0.032 R2=-1.135 | dinuc_dr=-0.053 | z_occ=1.000 tau=+0.06 N=2.42
+  discrete_hard_from_sfr     | p=   34 | 145.5s | seq_r=0.413 R2=0.170 | dinuc_dr=+0.017 | bound=8.79
+

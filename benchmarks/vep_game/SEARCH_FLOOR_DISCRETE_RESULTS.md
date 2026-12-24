@@ -1,0 +1,99 @@
+# Search-Floor + Finite-TF-Reservoir and Pure Discrete `C=10` Occupancy Models
+
+Evaluates three occupancy physics regimes on identical scanned PWM inputs and splits through the four-cell GAME evaluator ([`evaluator.py`](evaluator.py)), directly testing whether adding a nonspecific DNA search floor ($\tau_{\text{ns}}$), finite TF copy-number reservoir ($N_k$), and/or pure discrete 0/1 integer binding eliminates residual neutral background wiggle without losing predictive power.
+
+## 1. Biophysical Formulations (`search_floor_models.py`)
+
+1. **Continuous baselines (`footprint_layer.py`)**:
+   - `additive_pwm`: independent per-motif sigmoid occupancy sum (no 3D steric competition, no search floor, no molecule cap).
+   - `continuous_c10_boltzmann`: occupancy-gated `C=10` 3D steric Boltzmann equilibrium (`w_comp = sigmoid(a) * exp(a)`), smooth everywhere without a hard search-energy dead-zone.
+
+2. **Piecewise-smooth search-floor + finite TF reservoir (`SearchFloorReservoirC10Net`)**:
+   - Excess specific affinity above a per-TF nonspecific DNA search floor $\tau_{\text{ns}, k}$:
+     $$w_{\text{eff}}(k, s, g) = \operatorname{ReLU}\!\left(e^{a(k, s, g)} - e^{\tau_{\text{ns}, k}}\right)$$
+     Whenever $a \le \tau_{\text{ns}, k}$, $w_{\text{eff}} = 0$ identically $\implies p = 0.0$ and exact $0.0$ SNV delta.
+   - Finite TF molecule reservoir $N_k = 1 + \operatorname{softplus}(\text{raw\_N}_k) \ge 1$ with sequence-wide demand $D_k = \sum_{s, g} w_{\text{eff}}(k, s, g)$ and `C=10` 3D steric competition $c_{\text{net}}$:
+     $$p(k, s, g) = \frac{w_{\text{eff}}(k, s, g)}{Z_k / N_k + w_{\text{eff}}(k, s, g) + \operatorname{ReLU}(D_k - w_{\text{eff}}) / N_k + \kappa\, c_{\text{net}}(k, s, g)}$$
+     Because $N_k \ge 1$ and $Z_k > 0$, this guarantees both **Pauli site exclusion** ($p \le 1$, no self-suppression on a single strong site) and an **exact sequence-wide molecule cap** ($\sum_{s, g} p(k, s, g) \le N_k$).
+   - Per-TF $\tau_{\text{ns}, k}$ is initialized purely from **unlabeled** training DNA background quantiles (`calibrate_search_floor_from_dna`: `q = 0.998` for fixed PWMs, `0.97` for de-novo filters) so heterogeneous motif widths (5–23 bp) avoid dead-ReLU initialization without peeking at labels.
+   - `discrete_ste_c10`: straight-through estimator variant (`ste_binary=True`) emitting hard $\{0, 1\}$ forward occupancies while passing smooth search-floor gradients backward.
+
+3. **Pure discrete integer binding (`PureDiscreteC10Model`)**:
+   - Hard search-floor cutoff ($a > \tau_{\text{ns}, k}$), greedy highest-affinity discrete placement respecting integer molecule budgets $\text{max\_copies}_k$ and `C=10` 3D steric clash overlap threshold (`clash_thr`, allowing opposite-groove co-binding), plus closed-form ridge (regression) or L2 logistic (classification) readout on exact integer bound counts and opposite-groove pair count.
+   - Evaluated in two modes:
+     - `discrete_hard_from_sfr`: inherits trained scanner, `aff_scale`/`aff_bias`, per-TF $\tau_{\text{ns}}$, and copy budgets from `search_floor_reservoir_c10` (selecting `tau_shift` and `clash_thr` on validation loss).
+     - `discrete_hard_standalone` (fixed-PWM tasks): **zero backpropagation** — raw fixed PWMs + raw TFin3D footprints, selecting only a global threshold spec (unlabeled quantile `q` or scalar `tau`) and global integer `max_copies` on validation loss.
+
+## 2. Unit Tests (`test_search_floor_models.py`)
+
+All 5 invariant suites passed (`OMP_NUM_THREADS=1`):
+- **Exact zero-wiggle below search floor**: on 15 sub-floor 1-bp background SNVs, `continuous_c10_boltzmann` wiggled (`max |Δ| = 4.15e-4`), whereas `search_floor_reservoir_c10`, `discrete_ste_c10`, and `discrete_hard` all gave exact **`0.0`** sub-floor occupancy and exact **`0.0`** SNV delta.
+- **Exact finite reservoir cap**: single strong site retains `p = 0.999` (no self-suppression); 8 strong repeated sites cap at `sum p = 2.166 <= 3.0` (`SearchFloorReservoirC10Net`) and exact integer `2` copies for budget `2` (`PureDiscreteC10Model`).
+- **3D steric clash vs. opposite-groove co-binding**: real TFin3D `SPI1`–`SPI1` same-groove overlap (`clash = 0.678 > 0.45`) is blocked, while opposite-groove `SPI1`–`SOX4` (`clash = 0.341 < 0.45`, `opp = 2.065`) co-binds.
+- **Reverse-complement equivariance & gradients**: `SearchFloorReservoirC10Net` RC diff `5.36e-7` (`p` diff `5.96e-7`), `PureDiscreteC10Model` RC diff `0.00e+00`, finite non-zero gradients on `tau_ns`, `raw_N`, `raw_Z`, and `scanner.weight`.
+- **Native == live localhost GAME HTTP equivalence**: exact **`0.0`** `max_pred_diff` and **`0.0`** `max_metric_diff` for both `search_floor_reservoir_c10` and `discrete_hard_from_sfr`.
+
+## 3. Four-Benchmark Evaluation Results
+
+Full raw outputs: [`search_floor_benchmark_results.json`](search_floor_benchmark_results.json) and [`search_floor_benchmark.log`](search_floor_benchmark.log). All runs executed single-threaded on CPU (`OMP_NUM_THREADS=1`, seed `17`).
+
+### Benchmark 1 — `vep_3d_cooccupancy_unseen_pairs` (8 real TFin3D TFs, 10 unseen pairs, 400/120/240)
+
+| Model | Params | Fit (s) | Unseen `seq_r` | Unseen `R²` | `SNV_r` | `SNV_slope` | `null_rms` | `null_med` | `null_p95` | `null/causal` | Exact-0 null SNVs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `additive_pwm` | 33 | 2.3 | 0.841 | 0.697 | 0.948 | 0.628 | 0.0231 | 0.0011 | 0.0258 | 0.0020 | 0% |
+| `continuous_c10_boltzmann` | 41 | 9.9 | 0.890 | 0.768 | **0.973** | 0.636 | 0.0281 | 0.0007 | 0.0317 | 0.0030 | 0% |
+| **`search_floor_reservoir_c10`** | 65 | 11.0 | **0.919** | **0.812** | 0.946 | 0.626 | **0.0113** | **0.0000** | **0.0000** | **0.0005** | **97.5%** |
+| `discrete_ste_c10` | 65 | 11.7 | 0.841 | 0.671 | 0.892 | 0.490 | **0.0000** | **0.0000** | **0.0000** | **0.0000** | **100%** |
+| `discrete_hard_from_sfr` | 10 | 0.6 | 0.790 | 0.618 | 0.791 | 0.578 | **0.0000** | **0.0000** | **0.0000** | **0.0000** | **100%** |
+| **`discrete_hard_standalone`** | **12** | 5.8 | 0.859 | 0.735 | 0.936 | **0.766** | **0.0000** | **0.0000** | **0.0000** | **0.0000** | **100%** |
+
+- `search_floor_reservoir_c10` leads total unseen-pair accuracy (`R² = 0.812`, `+0.044` over `continuous_c10_boltzmann` and `+0.115` over `additive_pwm`) while cutting `null_rms` **2.5×**, `null/causal` energy **6×**, and setting `97.5%` of neutral SNVs to exact `0.0` (`null_p95 = 0.0000`, `99.9%` of positions exact zero).
+- `discrete_hard_standalone` (`tau=0.0, max_copies=2`, 12 params, zero backprop) outperforms `additive_pwm` (`R² 0.735 vs 0.697`), achieves the sharpest SNV slope (`0.766`), and eliminates `100%` of neutral wiggle (`null_rms = 0.0000`).
+
+### Benchmark 2 — `feature_kept_sahu_soft_pwm` (1,500 real 80-bp human Sahu sequences, 48-word quantitative truth incl. 16 null decoys, realistic soft PWMs with 6/7 mismatch clutter; zero weight/active-status leakage)
+
+| Model | Params | Fit (s) | `seq_r` | `R²` | Redraw RMS (Unif / Markov) | `SNV_r` | `SNV_slope` | `null_rms` | `null_med` | `null/causal` | Exact-0 null SNVs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `additive_pwm` | 185 | 3.4 | 0.475 | 0.214 | 0.825 / 0.921 | 0.520 | 0.180 | 0.2014 | 0.1050 | 0.2812 | 0% |
+| `continuous_c10_boltzmann` | 193 | 42.8 | 0.690 | 0.462 | 0.593 / 0.491 | 0.777 | 0.488 | 0.1278 | 0.0119 | 0.0217 | 0% |
+| `search_floor_reservoir_c10` | 331 | 49.9 | 0.562 | 0.306 | 0.920 / 0.904 | 0.599 | 0.388 | 0.2828 | 0.0936 | 0.1250 | 0% |
+| `discrete_ste_c10` | 331 | 47.9 | 0.537 | 0.287 | 0.826 / 0.771 | 0.547 | 0.327 | 0.2650 | 0.0000 | 0.1305 | 55.6% |
+| `discrete_hard_from_sfr` | 48 | 18.2 | 0.648 | 0.339 | 1.249 / 1.242 | 0.527 | 0.313 | 0.1549 | 0.0296 | 0.0375 | 47.5% |
+| **`discrete_hard_standalone`** | **50** | 18.4 | **0.811** | **0.647** | **0.000 / 0.000** | **0.905** | **0.815** | **0.0000** | **0.0000** | **0.0000** | **100%** |
+
+- **Positive result**: `discrete_hard_standalone` (`tau=2.0, max_copies=4`, zero backprop) solves the post-feature-keeping wiggle completely (`redr_rms = 0.000 / 0.000` on both uniform and Markov site-preserving redraws, `null_rms = 0.0000`, `z0 = 100%`) while beating `continuous_c10_boltzmann` by **`+0.185 R²`** (`0.647 vs 0.462`) and lifting `SNV_slope` from `0.488` to **`0.815`**.
+- **Negative result**: gradient-trained `search_floor_reservoir_c10` failed to push per-motif `tau_ns` above 6/7 mismatch scores (`median tau = -1.73`, `R² = 0.306`, `z0 = 0%`). When many rare 7-mers have only a handful of exact carriers in mini-batches, SGD leaves $\tau_{\text{ns}}$ below 1-mismatch clutter so weak hits act as noisy proxies; explicit validation-set threshold selection (`discrete_hard_standalone`) avoids this trap.
+
+### Benchmark 3 — `exp_sahu_signal_vs_shuffle` (Real human STARR-seq vs. shuffled, 700/class, 48 Tier-1 human TF PFMs + TFin3D footprints)
+
+| Model | Params | Fit (s) | AUROC | AUPRC | `dinuc_full` ΔAUROC | Diagnostics |
+|---|---:|---:|---:|---:|---:|---|
+| `additive_pwm` | 193 | 5.1 | 0.6742 | **0.7057** | -0.1485 | continuous |
+| `continuous_c10_boltzmann` | 201 | 32.1 | 0.6310 | 0.6824 | -0.0916 | continuous |
+| `search_floor_reservoir_c10` | 345 | 38.5 | 0.6491 | 0.6986 | -0.1816 | `z_occ=0.998`, `tau=-5.50`, `N=2.57` |
+| `discrete_ste_c10` | 345 | 37.0 | 0.6464 | 0.6742 | -0.2327 | `z_occ=1.000`, `tau=-5.37`, `N=2.51` |
+| `discrete_hard_from_sfr` | 50 | 14.8 | 0.6541 | 0.6670 | -0.1547 | `8.42` sites/seq (`shift=0.0`) |
+| **`discrete_hard_standalone`** | **52** | 48.1 | **0.6815** | 0.6869 | -0.2149 | **`q=0.998, max_copies=2`**, `9.85` sites/seq |
+
+- On real human STARR-seq enhancers with known Tier-1 human PFMs, **`discrete_hard_standalone`** (`q=0.998`, integer copy cap `2`, discrete `C=10` clash exclusion, 52 params, zero backprop) achieved the **highest AUROC (`0.6815`)**, beating `additive_pwm` (`0.6742`) and beating `continuous_c10_boltzmann` (`0.6310`) by **`+0.0505` AUROC**, while dropping sharply (`-0.2149`) under dinucleotide shuffling (confirming motif-driven prediction rather than composition shortcutting).
+- Initializing `search_floor_reservoir_c10` via unlabeled background quantiles (`q = 0.998`) fixed an earlier dead-ReLU failure (`0.5897` when `init_tau = -0.5` killed 100% of long 15–23 bp human PFMs) and lifted it above `continuous_c10_boltzmann` (`0.6491 vs 0.6310`).
+
+### Benchmark 4 — `exp_dream_demo` (Real measured yeast promoter expression, 6,369 sequences, 32 de-novo learned filters — NO known PFMs)
+
+| Model | Params | Fit (s) | `seq_r` | `R²` | `dinuc_full` Δr | Diagnostics |
+|---|---:|---:|---:|---:|---:|---|
+| `additive_pwm` | 1,281 | 12.4 | 0.563 | 0.316 | -0.032 | continuous |
+| `continuous_c10_boltzmann` | 3,625 | 120.8 | 0.554 | 0.295 | -0.064 | continuous |
+| **`search_floor_reservoir_c10`** | 3,721 | 135.3 | **0.571** | **0.322** | **-0.081** | **`z_occ=0.832`**, `tau=-0.21`, `N=2.64` |
+| `discrete_ste_c10` | 3,721 | 128.0 | 0.032 | -1.135 | -0.053 | collapsed (`z_occ=1.000`) |
+| `discrete_hard_from_sfr` | 34 | 145.5 | 0.413 | 0.170 | +0.017 | `8.79` sites/seq (`shift=1.5`) |
+
+- **Positive result**: On real experimental yeast expression with de-novo motif discovery, **`search_floor_reservoir_c10` wins overall** (`seq_r = 0.571`, `R² = 0.322`), outperforming both `additive_pwm` (`0.563 / 0.316`) and `continuous_c10_boltzmann` (`0.554 / 0.295`) while zeroing `83.2%` of all positions and showing the strongest motif-dependence under dinucleotide shuffling (`dinuc_dr = -0.081`).
+- **Negative result**: Pure discrete models hurt when discovering motifs de novo or when graded weak-site affinity matters — `discrete_ste_c10` collapsed completely (`R² = -1.135`) due to hard binary gradient starvation on random initial filters, and post-hoc binarization (`discrete_hard_from_sfr`) lost nearly half the explained variance (`R² = 0.170 vs 0.322`).
+
+## 4. Summary & Practical Takeaway
+
+- **Does adding a nonspecific search floor + finite TF copy reservoir help with background wiggle?** **Yes.** Unlike 3D steric footprints alone (which leave isolated sub-threshold bases leaking smooth tails, `0%` exact-zero neutral SNVs), a search-floor dead-zone eliminates wiggle structurally: `search_floor_reservoir_c10` zeroes `83%–99.9%` of positions, cuts `null_rms` 2.5× and `null/causal` energy 6× (`97.5%` exact-zero neutral SNVs) on `vep_3d_cooccupancy_unseen_pairs` while winning total `R²` (`0.812`), and wins de-novo `exp_dream_demo` (`R² = 0.322`).
+- **Does a pure discrete model make sense?** **Yes — when motifs are known (fixed PWMs/PFMs), with a clear boundary condition.** `discrete_hard_standalone` achieved exact `0.0000` background-redraw and neutral-SNV wiggle (`z0 = 100%`), beat every continuous baseline on both `feature_kept_sahu_soft_pwm` (`R² = 0.647 vs 0.462`) and real human STARR-seq (`AUROC = 0.6815 vs 0.6742 / 0.6310`), and matched graded SNV ranking with superior calibration slope (`0.766` / `0.815`). However, pure discrete models fail at de-novo motif discovery (`discrete_ste_c10` collapse on DREAM) and lose accuracy where continuous graded affinity drives output (`exp_dream_demo` `R² = 0.170 vs 0.322`, `vep_3d` `0.735 vs 0.812`).
+- **Best hybrid path forward**: use `SearchFloorReservoirC10Net` (calibrated via unlabeled background quantiles, optionally with a gentle sparsity/L1 pressure pushing $\tau_{\text{ns}}$ upward) to learn or refine motifs end-to-end without gradient collapse, and use validation-calibrated hard search-floor cutoffs (`PureDiscreteC10Model` or elevated $\tau_{\text{ns}}$) whenever strict zero-wiggle invariance is required on known motif catalogs.
