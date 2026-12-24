@@ -56,23 +56,25 @@ def _load_split(bundle, split: str, max_n: int | None = None) -> tuple[torch.Ten
 
 
 def make_track2_model(name: str, out_dim: int, anchor: torch.Tensor, n_motifs: int, width: int) -> nn.Module:
-    max_dp = min(12, width - 2)
+    max_dp = min(8, width - 2)
     fp_half = max(3, width // 2 - 1)
     if name == 'short_kmer_cnn':
         return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5)
     if name == 'motif_unconstrained':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained')
+    if name == 'motif_within_max':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max')
     if name == 'motif_1d_steric':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
-                                 max_dp=max_dp, footprint_1d_half=fp_half, n_iters=4)
+                                 max_dp=max_dp, footprint_1d_half=fp_half, n_iters=2)
     if name == 'motif_3d_learned':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
-                                 max_dp=max_dp, n_iters=4)
+                                 max_dp=max_dp, n_iters=2)
     if name == 'san_net_matrix':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False)
     if name == 'san_net_matrix_3d':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=True,
-                            max_dp=max_dp, n_iters=4)
+                            max_dp=max_dp, n_iters=2)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -207,6 +209,7 @@ def main() -> None:
     p.add_argument('--models', nargs='+', default=[
         'short_kmer_cnn',
         'motif_unconstrained',
+        'motif_within_max',
         'motif_1d_steric',
         'motif_3d_learned',
         'san_net_matrix',

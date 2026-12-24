@@ -100,23 +100,30 @@ def make_model(
         return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5)
     if name == 'motif_unconstrained':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained')
+    if name == 'motif_within_max':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max')
     if name == 'motif_1d_steric':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric', footprint_1d_half=6)
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
+                                 max_dp=8, n_iters=2, footprint_1d_half=6)
     if name == 'motif_3d_learned':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned')
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
+                                 max_dp=8, n_iters=2)
     if name == 'motif_3d_learned_coop':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned', use_dimer_coop=True)
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
+                                 max_dp=8, n_iters=2, use_dimer_coop=True)
     if name == 'motif_3d_pfmc2_prior':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
-                                 fixed_clash_kernel=pfmc2_clash)
+                                 max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash)
     if name == 'motif_3d_pfmc2_full':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
-                                 fixed_clash_kernel=pfmc2_clash, init_pwms=pfmc2_pwms, freeze_pwms=False,
+                                 max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash,
+                                 init_pwms=pfmc2_pwms, freeze_pwms=False,
                                  init_tau=pfmc2_tau, use_dimer_coop=True, dimer_specs=pfmc2_dimers)
     if name == 'san_net_matrix':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False)
     if name == 'san_net_matrix_3d':
-        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=True)
+        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width,
+                            use_3d_steric=True, max_dp=8, n_iters=2)
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -255,11 +262,13 @@ def main() -> None:
     p = argparse.ArgumentParser(description='Run Track 1 PFMC2-3D-VEP overlap-rule comparison')
     p.add_argument('--bundle', type=Path, required=True)
     p.add_argument('--out-dir', type=Path, default=HERE)
-    p.add_argument('--epochs', type=int, default=70)
+    p.add_argument('--epochs', type=int, default=45)
+    p.add_argument('--lr', type=float, default=1.2e-2)
     p.add_argument('--seeds', type=int, nargs='+', default=[101, 102, 103])
     p.add_argument('--models', nargs='+', default=[
         'short_kmer_cnn',
         'motif_unconstrained',
+        'motif_within_max',
         'motif_1d_steric',
         'motif_3d_learned',
         'motif_3d_learned_coop',
@@ -291,7 +300,7 @@ def main() -> None:
             torch.manual_seed(sd)
             model = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-            tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=sd, epochs=args.epochs)
+            tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=sd, epochs=args.epochs, lr=args.lr)
 
             def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
                 with torch.no_grad():

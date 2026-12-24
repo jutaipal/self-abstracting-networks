@@ -99,6 +99,7 @@ class MotifOccupancyNet(nn.Module):
 
     Modes:
       - 'unconstrained': p = sigmoid(E), no clash kernel (independent additive over positions & filters)
+      - 'within_max':    p = sigmoid(E) then per-motif max over positions/strands (kills shifted self-flanks, no cross-filter exclusion)
       - '1d_steric':     p = competitive_occupancy(E, C_1d) with naive 1D footprint |dp| <= 6
       - '3d_learned':    p = competitive_occupancy(E, C_3d(pos, phi, r, R)) learned de novo (4 scalars/filter)
       - '3d_pfmc2':      p = competitive_occupancy(E, C_3d_fixed) using TFin3D PFMC2 geometry
@@ -110,8 +111,8 @@ class MotifOccupancyNet(nn.Module):
         n_motifs: int = 32,
         width: int = 14,
         mode: str = 'unconstrained',
-        max_dp: int = 12,
-        n_iters: int = 6,
+        max_dp: int = 8,
+        n_iters: int = 3,
         fixed_clash_kernel: np.ndarray | None = None,
         init_pwms: np.ndarray | None = None,
         freeze_pwms: bool = False,
@@ -137,13 +138,13 @@ class MotifOccupancyNet(nn.Module):
             if freeze_pwms:
                 self.conv.weight.requires_grad_(False)
         else:
-            nn.init.normal_(self.conv.weight, mean=0.0, std=0.25)
+            nn.init.normal_(self.conv.weight, mean=0.0, std=0.45)
 
-        self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.85)))
+        self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.9)))
         if init_tau is not None:
             self.tau = nn.Parameter(torch.as_tensor(init_tau, dtype=torch.float32))
         else:
-            self.tau = nn.Parameter(torch.full((n_motifs,), 4.0))
+            self.tau = nn.Parameter(torch.full((n_motifs,), 2.2))
 
         self.head = nn.Linear(n_motifs, out_dim)
 
@@ -152,6 +153,11 @@ class MotifOccupancyNet(nn.Module):
             self.register_buffer('fixed_clash', torch.as_tensor(c1d, dtype=torch.float32))
         elif mode == '3d_pfmc2':
             assert fixed_clash_kernel is not None
+            # Crop center window to 2*max_dp+1 if larger for fast CPU/GPU conv1d.
+            k_full = fixed_clash_kernel.shape[-1]
+            c_mid = k_full // 2
+            if c_mid > max_dp:
+                fixed_clash_kernel = fixed_clash_kernel[:, :, c_mid - max_dp:c_mid + max_dp + 1]
             self.register_buffer('fixed_clash', torch.as_tensor(fixed_clash_kernel, dtype=torch.float32))
         elif mode == '3d_learned':
             # 4 scalars per filter parameterizing its B-DNA cylindrical pose (pos, phi, r, R).
@@ -170,7 +176,7 @@ class MotifOccupancyNet(nn.Module):
                 self.coop_head = nn.Linear(16, out_dim, bias=False)
 
     def _get_clash_kernel(self) -> torch.Tensor | None:
-        if self.mode == 'unconstrained':
+        if self.mode in ('unconstrained', 'within_max'):
             return None
         if self.mode in ('1d_steric', '3d_pfmc2'):
             return self.fixed_clash
@@ -201,7 +207,12 @@ class MotifOccupancyNet(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         p = self.compute_occupancy(x)  # (B, 2M, P)
         M = self.M
-        occ_m = p[:, :M, :].sum(dim=2) + p[:, M:, :].sum(dim=2)  # (B, M)
+        if self.mode == 'within_max':
+            # Hard/sharp max over positions & strands per motif (kills same-filter flanks, allows cross-filter overlap).
+            p_u = p.unflatten(1, (2, M))
+            occ_m = p_u.amax(dim=(1, 3))
+        else:
+            occ_m = p[:, :M, :].sum(dim=2) + p[:, M:, :].sum(dim=2)  # (B, M)
         out = self.head(occ_m)
         if self.use_dimer_coop:
             P = p.shape[2]
@@ -226,12 +237,24 @@ class MotifOccupancyNet(nn.Module):
     @torch.no_grad()
     def overlap_diagnostics(self, x: torch.Tensor) -> dict[str, Any]:
         p = self.compute_occupancy(x)
-        mult = _compute_base_multiplicity(p, self.width, x.shape[2], thr=0.1)
+        if self.mode == 'within_max':
+            # Only the winning position/strand per motif actually contributes to the readout.
+            B, _, P = p.shape
+            p_u = p.unflatten(1, (2, self.M))  # (B, 2, M, P)
+            flat = p_u.permute(0, 2, 1, 3).reshape(B, self.M, 2 * P)
+            idx = flat.argmax(dim=2, keepdim=True)
+            mask = torch.zeros_like(flat).scatter_(2, idx, 1.0)
+            p_win = (flat * mask).reshape(B, self.M, 2, P).permute(0, 2, 1, 3).reshape(B, 2 * self.M, P)
+            mult = _compute_base_multiplicity(p_win, self.width, x.shape[2], thr=0.1)
+            active_ev = float((p_win > 0.1).to(torch.float32).sum(dim=(1, 2)).mean().item())
+        else:
+            mult = _compute_base_multiplicity(p, self.width, x.shape[2], thr=0.1)
+            active_ev = float((p > 0.1).to(torch.float32).sum(dim=(1, 2)).mean().item())
         return dict(
             per_pos_multiplicity=mult,
             mean_base_multiplicity=float(mult.mean().item()),
             p99_base_multiplicity=float(torch.quantile(mult.reshape(-1), 0.99).item()),
-            active_events_per_seq=float((p > 0.1).to(torch.float32).sum(dim=(1, 2)).mean().item()),
+            active_events_per_seq=active_ev,
         )
 
 
@@ -249,8 +272,8 @@ class SanMatrixNet(nn.Module):
         n_motifs: int = 32,
         width: int = 14,
         use_3d_steric: bool = False,
-        max_dp: int = 12,
-        n_iters: int = 6,
+        max_dp: int = 8,
+        n_iters: int = 3,
     ):
         super().__init__()
         self.out_dim = out_dim
@@ -262,13 +285,13 @@ class SanMatrixNet(nn.Module):
         self.register_buffer('anchor', anchor.clone(), persistent=False)
 
         self.conv = nn.Conv1d(4, n_motifs, width, bias=False)
-        nn.init.normal_(self.conv.weight, mean=0.0, std=0.25)
+        nn.init.normal_(self.conv.weight, mean=0.0, std=0.45)
         self.head = nn.Linear(n_motifs, out_dim)
         self.private = nn.Parameter(torch.zeros(n_motifs, out_dim))
 
         if use_3d_steric:
-            self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.85)))
-            self.tau = nn.Parameter(torch.full((n_motifs,), 4.0))
+            self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.9)))
+            self.tau = nn.Parameter(torch.full((n_motifs,), 2.2))
             self.pose_pos = nn.Parameter(torch.full((n_motifs,), (width + 1.0) * 0.5) + torch.randn(n_motifs) * 0.5)
             self.pose_phi = nn.Parameter(torch.linspace(0.0, 2.0 * math.pi, n_motifs + 1)[:-1])
             self.pose_log_r = nn.Parameter(torch.full((n_motifs,), math.log(12.0)))
