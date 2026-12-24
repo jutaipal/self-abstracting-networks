@@ -268,14 +268,29 @@ def build_feature_kept(
                 ))
 
             if add_neutral:
-                free_pos = np.flatnonzero(~covered)
-                if free_pos.size == 0:
+                flank_mask = np.zeros(80, dtype=bool)
+                for fid, pos, _ in active_sites:
+                    wlen = len(words[fid])
+                    flank_mask[max(0, pos - 6):min(80, pos + wlen + 6)] = True
+                flank_pos = np.flatnonzero(flank_mask & (~covered))
+                distant_pos = np.flatnonzero((~flank_mask) & (~covered))
+                pools = []
+                if flank_pos.size:
+                    pools.append(('flank', flank_pos))
+                if distant_pos.size:
+                    pools.append(('distant', distant_pos))
+                if not pools:
                     continue
                 kept_n = 0
-                for att in range(30):
+                used_pos = set()
+                for att in range(40):
                     if kept_n >= neutral_snvs_per_locus:
                         break
-                    mpos = int(free_pos[int(snv_rng.integers(free_pos.size))])
+                    pool_name, pool = pools[att % len(pools)]
+                    mpos = int(pool[int(snv_rng.integers(pool.size))])
+                    if mpos in used_pos:
+                        continue
+                    used_pos.add(mpos)
                     rb = ref_s[mpos]
                     ab = ALPHABET[(BASE_IDX[rb] + 1 + int(snv_rng.integers(3))) % 4]
                     alt_s = ref_s[:mpos] + ab + ref_s[mpos + 1:]
@@ -287,7 +302,7 @@ def build_feature_kept(
                         locus_id=locus_id,
                         split=f'{split_tag}_locus',
                         kind='neutral_bg',
-                        stratum='null',
+                        stratum=pool_name,
                         feature_id='none',
                         pos=mpos,
                         ref_base=rb,

@@ -270,14 +270,26 @@ def build_pwm500_vep(
                 ))
 
             if add_neutral:
-                free_bins = [b for b in range(n_bins) if b not in occupied_bins]
-                if not free_bins:
+                covered = np.zeros(L, dtype=bool)
+                flank_mask = np.zeros(L, dtype=bool)
+                for mid, slot, s0, s1 in sites_list[i]:
+                    covered[s0:s1] = True
+                    if panel.kind[mid] > 0:
+                        flank_mask[max(0, s0 - (W - 1)):min(L, s1 + (W - 1))] = True
+                flank_pos = np.flatnonzero(flank_mask & (~covered))
+                distant_pos = np.flatnonzero((~flank_mask) & (~covered))
+                cand_pools = []
+                if flank_pos.size:
+                    cand_pools.append(('flank', flank_pos))
+                if distant_pos.size:
+                    cand_pools.append(('distant', distant_pos))
+                if not cand_pools:
                     continue
                 n_cand = max(16, 8 * neutral_snvs_per_locus)
                 used_pos = set()
                 for att in range(n_cand):
-                    b_idx = free_bins[int(snv_rng.integers(len(free_bins)))]
-                    pos = int(b_idx * W + snv_rng.integers(W))
+                    pool_name, pool = cand_pools[att % len(cand_pools)]
+                    pos = int(pool[int(snv_rng.integers(pool.size))])
                     if pos in used_pos:
                         continue
                     used_pos.add(pos)
@@ -292,7 +304,7 @@ def build_pwm500_vep(
                         locus_id=locus_id,
                         split=f'{split_tag}_locus',
                         kind='neutral_bg',
-                        stratum='null',
+                        stratum=pool_name,
                         feature_id='none',
                         pos=pos,
                         ref_base=ALPHABET[ref_b],

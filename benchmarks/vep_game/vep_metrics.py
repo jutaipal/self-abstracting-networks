@@ -429,6 +429,30 @@ def evaluate_var_feature(bundle: Bundle, var_deltas: dict[str, np.ndarray]) -> d
                 held_neutral_spec95 = float((hold <= cut95).mean())
         neutral_energy = float(np.sum(np_mat ** 2))
         neutral_mean_sq = float(np.mean(np_mat ** 2))
+        by_n_stratum: dict[str, dict] = {}
+        n_strata = sorted({r.get('stratum', 'null') or 'null' for r in neutral_rows})
+        for ns in n_strata:
+            sub = [var_deltas[r['variant_id']] for r in neutral_rows if (r.get('stratum', 'null') or 'null') == ns]
+            if not sub:
+                continue
+            sub_mat = np.vstack(sub)
+            sub_max = np.abs(sub_mat).max(axis=1)
+            sub_msq = float(np.mean(sub_mat ** 2))
+            by_n_stratum[ns] = dict(
+                n=len(sub),
+                rms=float(np.sqrt(sub_msq)),
+                mean_abs=float(np.mean(np.abs(sub_mat))),
+                p95_max_abs=float(np.percentile(sub_max, 95)),
+                p99_max_abs=float(np.percentile(sub_max, 99)),
+                max_abs=float(sub_max.max()),
+            )
+        flank_ratio = None
+        if 'distant' in by_n_stratum:
+            d_rms = by_n_stratum['distant']['rms']
+            for fkey in ('flank_clash', 'flank'):
+                if fkey in by_n_stratum:
+                    flank_ratio = float(by_n_stratum[fkey]['rms'] / (d_rms + 1e-12))
+                    break
         out['neutral_clutter'] = dict(
             n=len(neutral_rows),
             all_chance_gain_checked=all(r.get('chance_gain_checked') == '1' for r in neutral_rows),
@@ -440,6 +464,8 @@ def evaluate_var_feature(bundle: Bundle, var_deltas: dict[str, np.ndarray]) -> d
             wild_rate_3sd=float(np.mean(np.abs(np_mat) > 3.0)),
             cut95=cut95,
             held_neutral_spec95=held_neutral_spec95,
+            by_stratum=by_n_stratum,
+            flank_to_distant_rms_ratio=flank_ratio,
         )
 
     # Causal SNVs stratified by frequency/effect class and prominence percentile.
@@ -461,6 +487,8 @@ def evaluate_var_feature(bundle: Bundle, var_deltas: dict[str, np.ndarray]) -> d
         if neutral_rows:
             out['null_to_causal_snv_energy_total'] = float(neutral_energy / (causal_energy + 1e-12))
             out['null_to_causal_snv_energy_per_snv'] = float(neutral_mean_sq / (causal_mean_sq + 1e-12))
+            for ns, ninfo in out['neutral_clutter']['by_stratum'].items():
+                ninfo['null_to_causal_snv_energy_per_snv'] = float((ninfo['rms'] ** 2) / (causal_mean_sq + 1e-12))
 
         # Prominence-percentile sign accuracy (tests whether signs stabilize only in top tail).
         nz_mask = np.abs(ct).max(axis=1) > 1e-6
@@ -529,6 +557,42 @@ def evaluate_var_feature(bundle: Bundle, var_deltas: dict[str, np.ndarray]) -> d
     return out
 
 
+def evaluate_clt_cancellation(bundle: Bundle, seq_total: dict, var_feature: dict) -> dict:
+    """Compare per-base neutral SNV clutter energy against whole-sequence keep-sites redraw variance.
+
+    Under independent additive local base effects across L_bg background bases, redrawing the full
+    background yields variance ~= 0.75 * L_bg * E[delta_1bp^2]. Values >> 1 indicate local
+    overlapping-filter clutter whose errors cancel across the sequence length (CLT suppression).
+    """
+    nc = var_feature.get('neutral_clutter') if var_feature.get('available') else None
+    redraws = seq_total.get('redraws') if seq_total.get('available') else None
+    if not nc or not redraws:
+        return dict(available=False)
+
+    seq_lens = [len(r['sequence']) for r in bundle.sequences if r['split'] == 'test']
+    mean_len = float(np.mean(seq_lens)) if seq_lens else 0.0
+    approx_bg_len = float(bundle.manifest.get('approx_bg_length', mean_len))
+    snv_rms = float(nc['rms'])
+    snv_msq = snv_rms ** 2
+
+    by_kind: dict[str, dict] = {}
+    for kind, rd in redraws.items():
+        if not kind.endswith('_keep_sites'):
+            continue
+        rd_rms = float(rd['pred_rms_diff'])
+        rd_msq = rd_rms ** 2
+        by_kind[kind] = dict(
+            neutral_snv_rms=snv_rms,
+            redraw_pred_rms=rd_rms,
+            approx_bg_len=approx_bg_len,
+            snv_to_redraw_rms_ratio=float(snv_rms / (rd_rms + 1e-12)),
+            clt_cancellation_ratio=float((0.75 * approx_bg_len * snv_msq) / (rd_msq + 1e-12)),
+        )
+    if not by_kind:
+        return dict(available=False)
+    return dict(available=True, by_redraw_kind=by_kind)
+
+
 def evaluate_all_four_cells(
     bundle: Bundle,
     seq_preds: dict[str, np.ndarray],
@@ -536,14 +600,19 @@ def evaluate_all_four_cells(
     ins_deltas: dict[str, np.ndarray],
 ) -> dict:
     """Assemble the complete 4-cell scorecard from raw predictions."""
+    seq_total = evaluate_seq_total(bundle, seq_preds)
+    seq_feature = evaluate_seq_feature(bundle, seq_preds, ins_deltas)
+    var_total = evaluate_var_total(bundle, var_deltas)
+    var_feature = evaluate_var_feature(bundle, var_deltas)
     return dict(
         task_name=bundle.manifest['task_name'],
         tier=bundle.manifest['tier'],
         has_mechanistic_truth=bool(bundle.manifest['has_mechanistic_truth']),
-        seq_total=evaluate_seq_total(bundle, seq_preds),
-        seq_feature=evaluate_seq_feature(bundle, seq_preds, ins_deltas),
-        var_total=evaluate_var_total(bundle, var_deltas),
-        var_feature=evaluate_var_feature(bundle, var_deltas),
+        seq_total=seq_total,
+        seq_feature=seq_feature,
+        var_total=var_total,
+        var_feature=var_feature,
+        clt_cancellation=evaluate_clt_cancellation(bundle, seq_total, var_feature),
     )
 
 
