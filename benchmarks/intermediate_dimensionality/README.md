@@ -160,3 +160,74 @@ The next step is not a better projection but a generator in which collapse actua
 design is found where an unconstrained free block demonstrably takes credit from supplied features,
 the projection machinery is a solution without a demonstrated problem, and only its credit-assignment
 property (point 3) is supported.
+
+---
+
+# Misspecification sweep: where collapse starts, and what it is not
+
+`misspec_sweep.py`. The ablation above showed the benchmark produced no collapse, so this sweep looks
+for the regime that does, by worsening the supplied features: `pert` is the SD of Gaussian noise added
+to the true log-odds matrices before the learner sees them. Warm start restored (`T0 = 15`),
+12 free filters, 5 seeds, nulls at the hardest level. `cos` is the mean cosine between each supplied
+filter and its true log-odds matrix.
+
+| pert | setting | excess MSE | supplied /12 | withheld /4 | leash share, supplied | cos init | cos final |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0.35 | `none` | 0.367 | 12.0 | 2.6 | 0.953 | 0.991 | 0.988 |
+| 0.35 | `phi` | 0.261 | 11.8 | 3.4 | 0.899 | 0.991 | 0.989 |
+| 0.35 | `phi_tan` | 0.268 | 12.0 | 3.4 | 0.958 | 0.991 | 0.986 |
+| 0.80 | `none` | 0.324 | 11.8 | 3.2 | 0.951 | 0.956 | 0.975 |
+| 0.80 | `phi` | 0.330 | 11.6 | 2.8 | 0.883 | 0.956 | 0.972 |
+| 0.80 | `phi_tan` | 0.314 | 12.0 | 2.8 | 0.957 | 0.956 | 0.973 |
+| 1.50 | `none` | 0.423 | 12.0 | 2.6 | 0.927 | 0.867 | 0.926 |
+| 1.50 | `phi` | 0.448 | 11.6 | 2.8 | 0.883 | 0.867 | 0.924 |
+| 1.50 | `phi_tan` | 0.479 | 11.8 | 2.6 | 0.941 | 0.867 | 0.926 |
+| 2.50 | `none` | 0.792 | 11.2 | 1.4 | 0.829 | 0.722 | 0.790 |
+| 2.50 | `phi` | 0.758 | 11.2 | 2.0 | 0.769 | 0.722 | 0.792 |
+| 2.50 | `phi_tan` | 0.692 | 11.6 | 2.6 | 0.839 | 0.722 | 0.792 |
+
+Nulls at `pert = 2.5` are clean: excess 13.36-13.44, 0/12 supplied motifs recovered in all settings.
+
+## 1. A collapse gradient exists, and misspecification is the knob
+
+Under no projection the leashed credit share falls monotonically with misspecification:
+0.953, 0.951, 0.927, 0.829. So the free block does progressively take over the supplied motifs'
+effects as the supplied features get worse. This is the regime the earlier experiments lacked. It is
+still a partial takeover, not a collapse to zero, over the range tested.
+
+## 2. The free block never blocks feature revision — a clean negative on the mechanism of concern
+
+Revision works and improves with misspecification: mean cosine gain (final minus initial) is -0.003,
++0.018, +0.059, +0.068 across the four levels, so the Gauss-Newton steps recover roughly 40-50% of
+the cosine deficit. Crucially this is **the same in all three settings**: `phi_tan - none` on final
+cosine is -0.0000 (SE 0.0020, n = 15 across `pert >= 0.8`). The worry that a free block absorbs the
+residual and thereby starves the features of gradient does not happen here at any misspecification
+level — not even with no projection at all. What varies between settings is only who is *credited*
+for an effect, not whether the features are learned.
+
+## 3. The tangent variant helps most where the features are worst
+
+At `pert = 2.5`, `phi_tan` is the best of the three on all four measures, paired against `none`:
+excess MSE -0.100 (SE 0.074, better on 3/5 seeds), withheld recovery +1.2 of 4 (SE 0.374, 4/5),
+supplied recovery +0.4 (SE 0.245), leash share +0.010 (SE 0.023). Only the withheld-recovery
+difference exceeds about 1.5 SE, so the honest claim is that the extended projection helps recover
+the *unsupplied* mechanisms when the supplied ones are badly wrong, and the rest is suggestive.
+
+At the intermediate level `pert = 1.5` it is a trade-off instead: `phi_tan` holds credit
+(+0.014, 4/5 seeds) but costs prediction (+0.056, better on only 1/5).
+
+## 4. `phi` alone is now wrong in seven conditions out of seven
+
+Residualising against the feature span alone lowers the leashed credit share at every misspecification
+level (-0.054, -0.068, -0.044, -0.060) and in both ablation conditions (-0.053, -0.069), never
+rising above `none` on more than 1 of 5 seeds in any of them. Including the feature tangent removes
+the effect every time. This is the most robust finding in the whole directory.
+
+## Where this leaves the direction
+
+Two of the three motivating worries are now answered negatively for this model class: the free block
+does not take over when the features are reasonable, and it never stops them being revised. What
+survives is narrower and better supported — *attribution*, not learning, is what residualisation
+protects, and the feature tangent is required for it to protect attribution rather than damage it.
+Whether attribution matters for the project's real objectives (mechanism recovery measured by
+intervention, transfer of supplied knowledge) is a separate question these runs do not settle.
