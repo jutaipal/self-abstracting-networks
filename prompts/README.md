@@ -2,7 +2,7 @@
 
 This branch preserves research instructions for the self-abstracting-networks project, separately from the scientific branches. Archive extended on 2026-12-19. It includes the pre-existing mechanism-resolved recursive-accessibility archive without modification.
 
-**Coverage: 10 indexed conversation groups, 149 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
+**Coverage: 11 indexed conversation groups, 166 recovered prompt records.** These are partial records, not a complete account-level ChatGPT export. Some old conversations exceed the accessible context. Only project-relevant user messages are included; assistant responses, unrelated conversations, hidden instructions, and attachment bytes are not included.
 
 | Conversation / local archive | Prompt records | Recorded timestamps | Marked fragments | Files |
 |---|---:|---:|---:|---|
@@ -16,6 +16,7 @@ This branch preserves research instructions for the self-abstracting-networks pr
 | CNN scaling controls, the staircase trap, homology leakage, opening-paragraph wording and the PFM-initialised CNN | 43 | 37 | 0 | [Readable](2026-12-17-cnn-scaling-trap-leakage/README.md) · [JSON](2026-12-17-cnn-scaling-trap-leakage/prompts.json) |
 | Overnight task sharing on Mac | 6 | 0 | 0 | [Readable](2026-12-19-overnight-task-sharing/README.md) · [JSON](2026-12-19-overnight-task-sharing/prompts.json) |
 | DREAM research continuation | 11 | 0 | 0 | [Readable](2026-12-19-dream-research-continuation/README.md) · [JSON](2026-12-19-dream-research-continuation/prompts.json) |
+| Compute accounting, STARR-seq leakage stress tests and gradient-weighted designs on MR001 | 17 | 1 | 2 | [Readable](2026-12-23-weighted-credit-leakage-stress/README.md) · [JSON](2026-12-23-weighted-credit-leakage-stress/prompts.json) |
 
 ## Provenance and model settings
 
