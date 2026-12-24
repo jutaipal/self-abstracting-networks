@@ -78,3 +78,57 @@ The per-fit outputs are 110 GB and stay on the machine that produced them, under
 `~/pwm500-v2-feedback/independent/full`, with `compact.zip` (7.6 MB) and `raw.zip` as written.
 Disk cost is worth noting: the stage wrote 110 GB, against a pre-run estimate of ~50 GB, because
 each fit stores two feature matrices sized by train + val + test + 2 x reps x probes.
+
+## Follow-up: is the memory bank "historical memory", or just more readout columns?
+
+`runner.py` hands the memory arms `np.column_stack((first_z, z))` — the mid-epoch activations
+concatenated with the final ones, 1,256 columns against the baseline's 628, two snapshots of the
+same 628 detectors. `baseline`, `two_hit` and `memory_two_hit` share *identical* trained
+detectors (feedback off, same init and batch order), so they differ only in what the readout
+receives. That makes the question answerable with no retraining: recompute the readout from the
+saved `e16`/`e32` matrices with the run's own `fit_confirmation_heads`, varying only the columns.
+
+Validated exact: seed 67001 at n=16,384 gives final-only 58.9434 (recorded `two_hit` 58.9434)
+and `[mid, final]` 54.3774 (recorded `memory_two_hit` 54.3774).
+
+Test MSE, each variant against the final-only readout, 8 seeds, paired exact sign-flip tests:
+
+| Variant | Columns | n=4,096 | n=16,384 | Carries new information? |
+|---|---:|---:|---:|---|
+| `[z_mid, z_final]` the memory arm | 1256 | -1.56 | -2.86 | — |
+| `[z_mid]` alone | 628 | -1.01 | -2.07 | an earlier checkpoint |
+| mean of the two readouts | 628 | -0.87 | -1.70 | ensembling |
+| `[z_final @ R, z_final]` rotated | 1256 | -1.19 | -1.22 | **no** |
+| `[z_final, z_final]` duplicated | 1256 | -0.42 | -0.81 | **no** |
+| `[z_final + e, z_final]` noise-matched | 1256 | -0.12 | -0.26 | **no** |
+
+Share of the memory arm's gain reproduced by each control:
+
+| | n=4,096 | n=16,384 |
+|---|---:|---:|
+| rotated copy (no information) | 76% | 43% |
+| duplicated columns (no information) | 27% | 29% |
+| mid-epoch features alone | 65% | 73% |
+| prediction averaging | 56% | 60% |
+| noise-matched second view | 8% | 9% |
+
+So most of the effect is not memory:
+
+- A **rotated copy of the final features**, which adds nothing whatsoever, reproduces 76% of the
+  gain at n=4,096 and is not distinguishable from the real bank there (+0.37, p=0.10).
+  Duplicating columns outright reproduces ~28% at both sizes. Both are regularisation artefacts:
+  the gate and ridge penalty are applied per column, so widening the matrix with redundant copies
+  lowers the effective penalty. Nothing historical is involved.
+- **Mid-epoch features alone** reproduce 65–73%. The mid-epoch network is simply better than the
+  final one, which is the overfitting result again (validation peaks at epoch 7–9 of 32). This is
+  early stopping wearing a different name.
+- The noise-matched second view reproduces almost nothing (8–9%), so it is not merely "any second
+  correlated view" — the two snapshots do differ in a structured way.
+- A residual does survive every control at n=16,384, where `[mid, final]` beats all six variants
+  8/8 seeds (q_BH = 0.014). So something beyond conditioning and early stopping is there, but it
+  is a minority of an already small aggregate effect, and it moves the primary endpoint not at all
+  (rare strong recovery stays at exactly zero for every variant).
+
+**Reading:** the `[mid, final]` bank is mostly early stopping plus a ridge-conditioning artefact.
+Fixing the epoch budget would be expected to absorb most of it. `memory_controls.py` regenerates
+the table; it takes about six minutes on CPU and needs no GPU.
