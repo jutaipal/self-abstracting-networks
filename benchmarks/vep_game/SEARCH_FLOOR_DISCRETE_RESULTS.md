@@ -97,3 +97,36 @@ Full raw outputs: [`search_floor_benchmark_results.json`](search_floor_benchmark
 - **Does adding a nonspecific search floor + finite TF copy reservoir help with background wiggle?** **Yes.** Unlike 3D steric footprints alone (which leave isolated sub-threshold bases leaking smooth tails, `0%` exact-zero neutral SNVs), a search-floor dead-zone eliminates wiggle structurally: `search_floor_reservoir_c10` zeroes `83%–99.9%` of positions, cuts `null_rms` 2.5× and `null/causal` energy 6× (`97.5%` exact-zero neutral SNVs) on `vep_3d_cooccupancy_unseen_pairs` while winning total `R²` (`0.812`), and wins de-novo `exp_dream_demo` (`R² = 0.322`).
 - **Does a pure discrete model make sense?** **Yes — when motifs are known (fixed PWMs/PFMs), with a clear boundary condition.** `discrete_hard_standalone` achieved exact `0.0000` background-redraw and neutral-SNV wiggle (`z0 = 100%`), beat every continuous baseline on both `feature_kept_sahu_soft_pwm` (`R² = 0.647 vs 0.462`) and real human STARR-seq (`AUROC = 0.6815 vs 0.6742 / 0.6310`), and matched graded SNV ranking with superior calibration slope (`0.766` / `0.815`). However, pure discrete models fail at de-novo motif discovery (`discrete_ste_c10` collapse on DREAM) and lose accuracy where continuous graded affinity drives output (`exp_dream_demo` `R² = 0.170 vs 0.322`, `vep_3d` `0.735 vs 0.812`).
 - **Best hybrid path forward**: use `SearchFloorReservoirC10Net` (calibrated via unlabeled background quantiles, optionally with a gentle sparsity/L1 pressure pushing $\tau_{\text{ns}}$ upward) to learn or refine motifs end-to-end without gradient collapse, and use validation-calibrated hard search-floor cutoffs (`PureDiscreteC10Model` or elevated $\tau_{\text{ns}}$) whenever strict zero-wiggle invariance is required on known motif catalogs.
+
+## 5. Adjustable Low-Weight Nucleosome Competition (`NucleosomeCompetitionField`)
+
+Added [`NucleosomeCompetitionField`](search_floor_models.py) as an optional (`use_nucleosome=True`) module inside `SearchFloorReservoirC10Net` (`K + 5` extra parameters):
+- **RC-symmetric weak sequence specificity** (`a_nuc`): GC vs. AT stiffness (`w_gc`), poly(dA:dT) tract exclusion (`w_polyA`), and zero-mean 10.5-bp helical rotational phasing (`w_rot`), over a `49-bp` core dyad window (`nuc_half_window=24`, configurable up to `73` for 147 bp on longer windows).
+- **Adjustable concentration-like coupling** $\alpha_{\text{nuc}} = \operatorname{softplus}(\text{raw\_alpha\_nuc} - \text{alpha\_shift})$, initialized very low (`init_alpha_nuc = 0.02`) and zero-anchored at `raw_alpha_nuc = 0` so AdamW weight decay never inflates $\alpha_{\text{nuc}}$ toward `softplus(0) = 0.693`.
+- **Mirny (2010) collaborative eviction**: TFs inside a nucleosome window multiply $(1 + q_i)$ into $Z_{\text{TF, window}}$, exponentially displacing the nucleosome when 2+ TFs co-occur (`p_nuc = w_nuc / (w_nuc + Z_TF_window)`), with per-TF nucleosome sensitivity $s_{\text{nuc}, k} = \operatorname{sigmoid}(\text{raw\_nuc\_sens}_k)$ (pioneer TFs can learn $s_{\text{nuc}, k} \to 0$) and leave-self-out steric pressure $B_{\text{nuc}} \ge 0$ preserving both exact zero sub-floor occupancy and the exact finite reservoir cap $\sum_{s, g} p \le N_k$.
+
+### Unit Verification (`test_search_floor_models.py`)
+- `alpha_nuc -> 0` recovers the naked-DNA model to `< 1e-6`; GC-rich `p_nuc = 0.959` vs. poly(dA:dT) `0.008`; matched-composition 10.5-bp in-phase affinity `+2.63` vs. anti-phase `+1.24`.
+- **Mirny collaborative boost**: adding a non-overlapping partner TF 22 bp away (outside the 17-bp 3D TF-TF kernel) drops `p_nuc` from `0.215 → 0.007` and boosts TF 1 occupancy `0.911 → 0.964` (`0.0` interaction on naked DNA).
+- Exact RC equivariance (`< 1e-5`), finite non-zero gradients on all nucleosome parameters, and exact `0.0` Native == live localhost GAME HTTP equivalence.
+
+### Controlled A/B Benchmark (`run_nucleosome_benchmark.py`, `init_alpha_nuc = 0.02`)
+
+Full raw outputs: [`nucleosome_benchmark_results.json`](nucleosome_benchmark_results.json) and [`nucleosome_benchmark.log`](nucleosome_benchmark.log).
+
+| Benchmark | Model | Params | Fit (s) | Primary Metric | Variant / Shuffle Control | Learned Nucleosome State |
+|---|---|---:|---:|---|---|---|
+| **`vep_nuc_collaborative`** (Mirny chromatin truth, 400/120/240) | `sfr_c10_no_nuc` | 65 | 12.1 | `seq_r=0.987`, `R²=0.967` | `SNV_r=0.922`, `slp=0.835`, `null_rms=0.0626`, `n/c=0.0045`, `z0=98%` | — |
+| | **`sfr_c10_with_nuc`** | 78 | 13.3 | **`seq_r=0.991`, `R²=0.981`** | **`SNV_r=0.930`, `slp=0.884`, `null_rms=0.0593`, `n/c=0.0037`**, `med=0.0000`, `z0=68%` | **`alpha=0.091`** (4.5× up), `pnuc=0.093`, `w(gc/pA/rot)=+1.05/+1.28/+1.69`, `basal=+0.99` |
+| **`vep_3d_cooccupancy`** (naked-DNA control, 400/120/240) | `sfr_c10_no_nuc` | 65 | 9.4 | `seq_r=0.919`, `R²=0.812` | `SNV_r=0.946`, `slp=0.638`, `null_rms=0.0171`, `n/c=0.0012`, `z0=96%` | — |
+| | `sfr_c10_with_nuc` | 78 | 13.7 | `seq_r=0.919`, `R²=0.813` | `SNV_r=0.946`, `slp=0.639`, `null_rms=0.0172`, `med=0.0000`, `n/c=0.0012`, `z0=21%` | **`alpha=0.015`** (shrank), `pnuc=0.005`, `basal=-0.09` |
+| **`exp_sahu_signal_vs_shuffle`** (real human STARR-seq, 48 PFMs) | `sfr_c10_no_nuc` | 345 | 30.9 | `AUROC=0.6491`, `AUPRC=0.6986` | `dinuc_dAUC=-0.1816` | — |
+| | **`sfr_c10_with_nuc`** | 398 | 39.5 | **`AUROC=0.6512`, `AUPRC=0.6989`** | `dinuc_dAUC=-0.1893` | **`alpha=0.030`**, `pnuc=0.019`, `w(gc/pA/rot)=+0.75/+0.55/+0.72`, `basal=+0.51` |
+| **`exp_dream_demo`** (real yeast promoters, 6,369 seqs, 32 learned filters) | `sfr_c10_no_nuc` | 3,721 | 120.2 | `seq_r=0.551`, `R²=0.298` | `dinuc_dr=-0.095` | — |
+| | **`sfr_c10_with_nuc`** | 3,758 | 140.6 | **`seq_r=0.564`, `R²=0.318`** | `dinuc_dr=-0.059` | `alpha=0.020`, `pnuc=0.001`, **`w_polyA=+1.06`** (grew from `+0.60`), `basal=-0.13` |
+
+### Honest Assessment of the Nucleosome Term
+- **Works as designed**: starting at very low `alpha_nuc = 0.02` lets the nucleosome term self-adjust upward where chromatin competition is present (`4.5×` growth on `vep_nuc_collaborative` cutting unexplained variance from `3.3% → 1.9%` and lifting `SNV_slope` `+0.049`; slight growth to `0.030` on human STARR-seq `+0.0021` AUROC) while shrinking down on naked DNA (`0.015`, preserving `R² = 0.813` and `null_rms = 0.0172`).
+- **Expected distributed micro-wiggle trade-off**: on naked DNA (`vep_3d_cooccupancy`), even a small `alpha_nuc = 0.015` introduces ~`1e-5` distributed sequence-wide perturbations when a background mutation alters GC/dinucleotide balance, reducing the strict `< 1e-7` exact-zero neutral SNV fraction from `96% → 21%` while leaving `null_rms` (`0.0172`) and `null_med` (`0.0000`) unchanged.
+- **Single-seed DREAM caveat**: on `exp_dream_demo`, `sfr_c10_with_nuc` gained `+0.020 R²` (`0.298 → 0.318`) with `w_polyA` rising to `+1.06`, but `alpha_nuc` remained small (`0.020`) and the gain is within typical single-seed de-novo SGD variance (`~±0.015 R²`, cf. `0.322` in Section 3 under a different RNG stream); multi-seed runs on longer genomic sequences (> 150 bp, where full 147-bp nucleosome positioning operates) are needed to quantify the true in-vivo nucleosome gain.
+

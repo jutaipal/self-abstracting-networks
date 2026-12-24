@@ -1,0 +1,20 @@
+
+=== vep_nuc_collaborative (init_alpha_nuc=0.02) ===
+  sfr_c10_no_nuc       | p=   65 |  12.1s | seq_r=0.987 R2=0.967 | dinuc_dr=-0.948 | SNV_r=0.922 slp=0.835 null_rms=0.0626 med=0.0000 n/c=0.0045 z0=98%
+  sfr_c10_with_nuc     | p=   78 |  13.3s | seq_r=0.991 R2=0.981 | dinuc_dr=-0.827 | SNV_r=0.930 slp=0.884 null_rms=0.0593 med=0.0000 n/c=0.0037 z0=68% | alpha=0.091 pnuc=0.093 w(gc/pA/rot)=+1.05/+1.28/+1.69 basal=+0.99
+  GAME HTTP equivalence: {'sfr_c10_with_nuc': {'max_pred_diff': 0.0, 'max_metric_diff': 0.0}}
+
+=== vep_3d_cooccupancy_unseen_pairs (init_alpha_nuc=0.02) ===
+  sfr_c10_no_nuc       | p=   65 |   9.4s | seq_r=0.919 R2=0.812 | dinuc_dr=-1.018 | SNV_r=0.946 slp=0.638 null_rms=0.0171 med=0.0000 n/c=0.0012 z0=96%
+  sfr_c10_with_nuc     | p=   78 |  13.7s | seq_r=0.919 R2=0.813 | dinuc_dr=-1.018 | SNV_r=0.946 slp=0.639 null_rms=0.0172 med=0.0000 n/c=0.0012 z0=21% | alpha=0.015 pnuc=0.005 w(gc/pA/rot)=+0.17/+0.36/+0.11 basal=-0.09
+
+=== exp_sahu_signal_vs_shuffle (init_alpha_nuc=0.02) ===
+  sfr_c10_no_nuc       | p=  345 |  30.9s | AUROC=0.6491 AUPRC=0.6986 | dinuc_dAUC=-0.1816
+  sfr_c10_with_nuc     | p=  398 |  39.5s | AUROC=0.6512 AUPRC=0.6989 | dinuc_dAUC=-0.1893 | alpha=0.030 pnuc=0.019 w(gc/pA/rot)=+0.75/+0.55/+0.72 basal=+0.51
+
+
+
+=== exp_dream_demo (init_alpha_nuc=0.02) ===
+  sfr_c10_no_nuc       | p= 3721 | 120.2s | seq_r=0.551 R2=0.298 | dinuc_dr=-0.095
+  sfr_c10_with_nuc     | p= 3758 | 140.6s | seq_r=0.564 R2=0.318 | dinuc_dr=-0.059 | alpha=0.020 pnuc=0.001 w(gc/pA/rot)=-0.15/+1.06/-0.16 basal=-0.13
+

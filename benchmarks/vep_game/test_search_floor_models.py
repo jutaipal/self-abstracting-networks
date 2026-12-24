@@ -259,10 +259,141 @@ def test_game_http_equivalence() -> None:
             return disc.predict(seqs_to_onehot(seqs))
 
         eq_disc = verify_native_game_equivalence(bundle, predict_disc, predictor_name="discrete_hard", batch_size=64, atol=1e-5)
+
+        sfr_nuc = SearchFloorReservoirC10Net(
+            scanner, footprints=fps, n_steps=2, init_tau_ns=-0.5, init_copy_number=2.0,
+            use_nucleosome=True, init_alpha_nuc=0.5, seed=5,
+        )
+        with torch.no_grad():
+            sfr_nuc.readout_w.fill_(0.8)
+            sfr_nuc.w_syn_opp.fill_(0.4)
+            sfr_nuc.w_nuc_basal.fill_(0.2)
+
+        @torch.no_grad()
+        def predict_nuc(seqs: list[str]) -> np.ndarray:
+            sfr_nuc.eval()
+            return sfr_nuc(seqs_to_onehot(seqs)).cpu().numpy().astype(np.float64)
+
+        eq_nuc = verify_native_game_equivalence(bundle, predict_nuc, predictor_name="search_floor_nuc", batch_size=64, atol=1e-5)
         print(
             f"PASS GAME HTTP equivalence: sfr pred_diff={eq_sfr['max_pred_diff']:.2e}, "
-            f"disc pred_diff={eq_disc['max_pred_diff']:.2e}"
+            f"disc pred_diff={eq_disc['max_pred_diff']:.2e}, nuc pred_diff={eq_nuc['max_pred_diff']:.2e}"
         )
+
+
+def test_nucleosome_competition_physics() -> None:
+    pwms, words = _make_two_word_pwms()
+    scanner = StrandTiedScanner(init_pwms=pwms, trainable=False)
+
+    # 1) Low initial alpha_nuc == 0.02 and exact recovery of naked-DNA model as alpha_nuc -> 0.
+    sfr_naked = SearchFloorReservoirC10Net(scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5, use_nucleosome=False, seed=7)
+    sfr_nuc = SearchFloorReservoirC10Net(scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5, use_nucleosome=True, init_alpha_nuc=0.02, seed=7)
+    assert abs(float(sfr_nuc.nucleosome.alpha_nuc().item()) - 0.02) < 1e-4
+
+    # Copy shared parameters and push alpha_nuc -> ~0 to confirm exact naked-DNA reduction.
+    with torch.no_grad():
+        sfr_naked.readout_w.copy_(torch.tensor([[1.1], [0.9]]))
+        sfr_nuc.readout_w.copy_(sfr_naked.readout_w)
+        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(-20.0)
+        seq_gc = list("GCGC" * 20)
+        seq_gc[20:27] = list(words[0])
+        x_test = seqs_to_onehot(["".join(seq_gc)])
+        y0, p0 = sfr_naked.forward_with_occupancy(x_test)
+        y1, p1, pn1 = sfr_nuc.forward_full(x_test)
+        assert float(torch.max(torch.abs(y1 - y0)).item()) < 1e-6
+        assert float(torch.max(torch.abs(p1 - p0)).item()) < 1e-6
+        assert float(pn1.max().item()) < 1e-6
+
+    # 2) Sequence specificity: GC-rich > poly(dA:dT) tract, and 10.5-bp WW phasing beats anti-phase.
+    with torch.no_grad():
+        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 1.0)  # alpha ~= 1.3
+        gc_seq = "GCGC" * 20
+        polya_seq = "AAAA" * 20
+        x_spec = seqs_to_onehot([gc_seq, polya_seq])
+        _, _, pn_spec = sfr_nuc.forward_full(x_spec)
+        mean_gc = float(pn_spec[0, 20:60].mean().item())
+        mean_pa = float(pn_spec[1, 20:60].mean().item())
+        assert mean_gc > mean_pa + 0.3, f"Expected GC p_nuc ({mean_gc}) >> polyA ({mean_pa})"
+
+        # Exact 10.5-bp phased WW vs 5.25-bp shifted WW at center dyad=40 (matched AT/GC composition).
+        phased = list("GC" * 40)
+        antiphased = list("GC" * 40)
+        for k in (-3, -2, -1, 0, 1, 2, 3):
+            p_in = 40 + int(round(k * 10.5))
+            if 1 <= p_in < 79:
+                phased[p_in] = "A"
+                phased[p_in + 1] = "T"
+            p_out = 40 + int(round((k + 0.5) * 10.5))
+            if 1 <= p_out < 79:
+                antiphased[p_out] = "A"
+                antiphased[p_out + 1] = "T"
+        a_ph = float(sfr_nuc.nucleosome.sequence_affinity(seqs_to_onehot(["".join(phased)]))[0, 0, 40].item())
+        a_ap = float(sfr_nuc.nucleosome.sequence_affinity(seqs_to_onehot(["".join(antiphased)]))[0, 0, 40].item())
+        assert a_ph > a_ap, f"Expected 10.5-bp in-phase affinity ({a_ph}) > anti-phase ({a_ap})"
+
+    # 3) Mirny collaborative competition: adding a non-overlapping partner TF 22 bp away
+    #    inside the same 49-bp nucleosome window strictly INCREASES TF 1's occupancy!
+    with torch.no_grad():
+        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 4.0)  # strong nucleosome
+        sfr_nuc.raw_Z.fill_(4.0)  # moderate single-TF affinity so nucleosome suppresses a lone TF
+        sfr_naked.raw_Z.fill_(4.0)
+        # Single TF (word[0] at pos 24) vs pair (word[0] at pos 24 + word[1] at pos 46, 22 bp apart > 17 bp 3D kernel!).
+        s_one = list("GCGC" * 20)
+        s_one[24:31] = list(words[0])
+        s_two = list(s_one)
+        s_two[46:53] = list(words[1])
+        x_pair = seqs_to_onehot(["".join(s_one), "".join(s_two)])
+
+        _, p_nk = sfr_naked.forward_with_occupancy(x_pair)
+        tf1_nk_one = float((p_nk[0, 0, 20:35].sum() + p_nk[0, 2, 20:35].sum()).item())
+        tf1_nk_two = float((p_nk[1, 0, 20:35].sum() + p_nk[1, 2, 20:35].sum()).item())
+        assert abs(tf1_nk_two - tf1_nk_one) < 1e-5, "Naked DNA should have no 22-bp interaction"
+
+        _, p_nu, pn_pair = sfr_nuc.forward_full(x_pair)
+        tf1_nu_one = float((p_nu[0, 0, 20:35].sum() + p_nu[0, 2, 20:35].sum()).item())
+        tf1_nu_two = float((p_nu[1, 0, 20:35].sum() + p_nu[1, 2, 20:35].sum()).item())
+        nuc_one = float(pn_pair[0, 25:55].mean().item())
+        nuc_two = float(pn_pair[1, 25:55].mean().item())
+        assert tf1_nu_one < tf1_nk_one, f"Nucleosome should suppress lonely TF1 ({tf1_nu_one} vs {tf1_nk_one})"
+        assert nuc_two < nuc_one, f"Partner TF should help evict nucleosome ({nuc_two} vs {nuc_one})"
+        assert tf1_nu_two > tf1_nu_one + 1e-3, f"Mirny collaborative boost failed: {tf1_nu_two} vs {tf1_nu_one}"
+
+        # Exact zero below search floor + finite reservoir cap still hold with nucleosome!
+        assert float(p_nu[0, :, 60:75].max().item()) == 0.0
+        assert float((p_nu[1, 0, :].sum() + p_nu[1, 2, :].sum()).item()) <= float(sfr_nuc.copy_numbers()[0].item()) + 1e-5
+
+    # 4) Exact RC equivariance and finite non-zero gradients on nucleosome parameters.
+    rng = np.random.default_rng(123)
+    seqs = ["".join("ACGT"[int(i)] for i in rng.integers(4, size=80)) for _ in range(6)]
+    seqs = [s[:22] + words[0] + s[29:48] + words[1] + s[55:] for s in seqs]
+    x_f = seqs_to_onehot(seqs)
+    x_r = seqs_to_onehot([rc(s) for s in seqs])
+    with torch.no_grad():
+        sfr_nuc.w_nuc_basal.fill_(0.3)
+        yf, pf, pnf = sfr_nuc.forward_full(x_f)
+        yr, pr, pnr = sfr_nuc.forward_full(x_r)
+        assert float(torch.max(torch.abs(yf - yr)).item()) < 1e-5
+        assert float(torch.max(torch.abs(pnr - pnf.flip(1))).item()) < 1e-5
+
+    sfr_nuc.zero_grad()
+    loss = (sfr_nuc(x_f) - torch.linspace(0.0, 2.0, len(seqs))).pow(2).mean()
+    loss.backward()
+    for pname, param in [
+        ("raw_alpha_nuc", sfr_nuc.nucleosome.raw_alpha_nuc),
+        ("w_gc", sfr_nuc.nucleosome.w_gc),
+        ("w_polyA", sfr_nuc.nucleosome.w_polyA),
+        ("w_rot", sfr_nuc.nucleosome.w_rot),
+        ("raw_nuc_sens", sfr_nuc.nucleosome.raw_nuc_sens),
+        ("w_nuc_basal", sfr_nuc.w_nuc_basal),
+    ]:
+        assert param.grad is not None and torch.isfinite(param.grad).all(), f"Non-finite grad for {pname}"
+        assert float(param.grad.abs().sum().item()) > 0.0, f"Zero grad for {pname}"
+
+    print(
+        f"PASS nucleosome physics: GC_pnuc={mean_gc:.3f} vs polyA={mean_pa:.3f} | "
+        f"rot(in/anti)={a_ph:+.2f}/{a_ap:+.2f} | Mirny TF1(1->2)={tf1_nu_one:.3f}->{tf1_nu_two:.3f} "
+        f"(nuc {nuc_one:.3f}->{nuc_two:.3f})"
+    )
 
 
 if __name__ == "__main__":
@@ -270,5 +401,6 @@ if __name__ == "__main__":
     test_finite_reservoir_cap()
     test_discrete_3d_clash_vs_opposite_groove()
     test_rc_equivariance_and_gradients()
+    test_nucleosome_competition_physics()
     test_game_http_equivalence()
-    print("ALL SEARCH-FLOOR & DISCRETE UNIT TESTS PASSED")
+    print("ALL SEARCH-FLOOR, DISCRETE & NUCLEOSOME UNIT TESTS PASSED")

@@ -41,8 +41,141 @@ from footprint_layer import (
 )
 
 
+class NucleosomeCompetitionField(nn.Module):
+    """Weak, distributed, concentration-scaled nucleosome specificity + Mirny collaborative competition.
+
+    Features:
+      - Strictly reverse-complement symmetric sequence specificity combining:
+          (1) GC vs. AT base-pair stiffness (SS - WW),
+          (2) poly(dA:dT) tract exclusion (AA / TT dinucleotide runs),
+          (3) 10.5-bp helical rotational phasing (WW vs. SS dinucleotides with zero-mean cosine).
+      - Adjustable concentration-like scale `alpha_nuc = softplus(raw_alpha_nuc)`, initialized
+        very low (`init_alpha_nuc=0.02`) so nucleosomes barely perturb naked-DNA tasks and
+        can smoothly grow on chromatin data or shrink toward 0 when not needed.
+      - Per-TF nucleosome sensitivity `s_nuc_k = sigmoid(raw_nuc_sens_k)` so pioneer TFs can
+        learn lower sensitivity while non-pioneers compete collaboratively against nucleosomes.
+      - Exact Mirny (2010) collaborative eviction: TFs inside a nucleosome footprint multiply
+        `(1 + q_i)` into `Z_TF_window`, exponentially displacing the nucleosome when 2+ TFs co-bind.
+    """
+
+    def __init__(
+        self,
+        K: int,
+        *,
+        nuc_half_window: int = 24,
+        init_alpha_nuc: float = 0.02,
+    ) -> None:
+        super().__init__()
+        self.K = int(K)
+        self.half_window = int(nuc_half_window)
+        k_len = 2 * self.half_window + 1
+        d = np.arange(-self.half_window, self.half_window + 1, dtype=np.float64)
+
+        # Even envelope (normalized to sum=1) and zero-mean 10.5-bp helical rotational phasing kernel.
+        sigma = max(4.0, 0.55 * self.half_window)
+        h_env = np.exp(-0.5 * (d / sigma) ** 2)
+        h_env = h_env / h_env.sum()
+
+        h_rot = h_env * np.cos(2.0 * math.pi * d / 10.5)
+        h_rot = h_rot - h_rot.mean()
+        h_rot = h_rot / max(float(np.abs(h_rot).sum()), 1e-8)
+
+        # Even nucleosome footprint occupancy boxcar for Mirny collaborative window pooling.
+        h_occ = np.ones(k_len, dtype=np.float64)
+        h_occ_avg = h_occ / float(k_len)
+
+        self.register_buffer("h_env", torch.tensor(h_env, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_rot", torch.tensor(h_rot, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_occ", torch.tensor(h_occ, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_occ_avg", torch.tensor(h_occ_avg, dtype=torch.float32).view(1, 1, k_len))
+
+        # Concentration-like nucleosome coupling alpha_nuc = softplus(raw_alpha_nuc - alpha_shift),
+        # anchored at raw_alpha_nuc=0 -> init_alpha_nuc so weight decay never pulls alpha_nuc up to 0.693.
+        a0 = max(float(init_alpha_nuc), 1e-4)
+        alpha_shift = -math.log(max(math.exp(a0) - 1.0, 1e-6))
+        self.register_buffer("alpha_shift", torch.tensor(alpha_shift, dtype=torch.float32))
+        self.raw_alpha_nuc = nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
+
+        # Weak biophysical specificity priors (all learnable, O(1) scale on random DNA).
+        self.w_gc = nn.Parameter(torch.tensor(0.50, dtype=torch.float32))
+        self.w_polyA = nn.Parameter(torch.tensor(0.60, dtype=torch.float32))
+        self.w_rot = nn.Parameter(torch.tensor(0.30, dtype=torch.float32))
+
+        # Per-TF sensitivity to nucleosome exclusion (sigmoid(+1.0) ~= 0.73 by default; pioneers -> 0).
+        self.raw_nuc_sens = nn.Parameter(torch.full((self.K,), 1.0, dtype=torch.float32))
+
+    def alpha_nuc(self) -> torch.Tensor:
+        return F.softplus(self.raw_alpha_nuc - self.alpha_shift)
+
+    def sequence_affinity(self, x_oh: torch.Tensor) -> torch.Tensor:
+        """Compute strictly RC-symmetric nucleosome log-affinity field [B, 1, L]."""
+        # x_oh: [B, 4, L] with channels (A, C, G, T).
+        x_a, x_c, x_g, x_t = x_oh[:, 0, :], x_oh[:, 1, :], x_oh[:, 2, :], x_oh[:, 3, :]
+        ww = x_a + x_t
+        ss = x_c + x_g
+        gc_minus_at = (ss - ww).unsqueeze(1)  # [B, 1, L]
+
+        # Symmetrized dinucleotide fields so rc(x) maps strictly to flip(field).
+        def _sym_dimer(pair: torch.Tensor) -> torch.Tensor:
+            return 0.5 * (F.pad(pair, (0, 1)) + F.pad(pair, (1, 0)))
+
+        aa_tt = _sym_dimer(x_a[:, :-1] * x_a[:, 1:] + x_t[:, :-1] * x_t[:, 1:]).unsqueeze(1) - 0.125
+        ww_di = _sym_dimer(ww[:, :-1] * ww[:, 1:])
+        ss_di = _sym_dimer(ss[:, :-1] * ss[:, 1:])
+        rot_di = (ww_di - ss_di).unsqueeze(1)
+
+        pad = self.half_window
+        f_gc = F.conv1d(gc_minus_at, self.h_env, padding=pad)
+        f_polyA = F.conv1d(aa_tt, self.h_env, padding=pad)
+        f_rot = F.conv1d(rot_di, self.h_rot, padding=pad)
+
+        # Factor 5.0 puts distributed weak nucleosome features at O(1) log-affinity scale.
+        a_nuc = 5.0 * (self.w_gc * f_gc - self.w_polyA * f_polyA + self.w_rot * f_rot)
+        return a_nuc.clamp(-6.0, 6.0)
+
+    def boltzmann_weight(self, x_oh: torch.Tensor) -> torch.Tensor:
+        """Concentration-scaled nucleosome Boltzmann weight w_nuc(d) = alpha_nuc * exp(a_nuc(d))."""
+        return self.alpha_nuc() * torch.exp(self.sequence_affinity(x_oh))
+
+    def apply_competition(
+        self,
+        w_nuc: torch.Tensor,
+        q: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Apply exact Mirny collaborative nucleosome-TF competition.
+
+        Args:
+            w_nuc: [B, 1, L] nucleosome Boltzmann weights >= 0.
+            q:     [B, 2K, L] pre-nucleosome TF binding odds >= 0 (exact 0 below search floor).
+
+        Returns:
+            p:     [B, 2K, L] post-nucleosome TF occupancy (strictly <= q/(1+q), exact 0 when q==0).
+            p_nuc: [B, L]     nucleosome dyad occupancy after collaborative TF eviction.
+        """
+        pad = self.half_window
+        q_pos = q.clamp_min(0.0)
+        ell_tf = torch.log1p(q_pos).sum(dim=1, keepdim=True)  # [B, 1, L]
+        log_z_tf = F.conv1d(ell_tf, self.h_occ, padding=pad)  # [B, 1, L]
+
+        p_nuc = (w_nuc / (w_nuc + torch.exp(log_z_tf.clamp_max(20.0)) + 1e-8)).squeeze(1)  # [B, L]
+
+        # Leave-self-out nucleosome competition pressure felt by each TF site (u, g).
+        ratio_d = w_nuc * torch.exp(-log_z_tf.clamp_max(60.0))  # [B, 1, L]
+        r_nuc = F.conv1d(ratio_d, self.h_occ_avg, padding=pad)  # [B, 1, L]
+        sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
+        s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
+        B_nuc = (s2 * r_nuc * (1.0 + q_pos)).clamp(0.0, 1e4)
+
+        p = q_pos / (1.0 + q_pos + B_nuc + 1e-8)
+        return p, p_nuc
+
+
 class SearchFloorReservoirC10Net(nn.Module):
     """Search-floor dead-zone + finite TF copy-number reservoir + C=10 3D steric competition.
+
+    Optionally includes `NucleosomeCompetitionField` (`use_nucleosome=True`) with a weak,
+    adjustable concentration-like coupling `alpha_nuc` (default `0.02`) and Mirny collaborative
+    nucleosome eviction.
 
     When `ste_binary=True`, uses a Straight-Through Estimator (STE) to emit exact binary
     {0, 1} site occupancies in the forward pass while keeping smooth search-floor gradients
@@ -61,6 +194,9 @@ class SearchFloorReservoirC10Net(nn.Module):
         ste_binary: bool = False,
         init_tau_ns: float = 0.0,
         init_copy_number: float = 2.0,
+        use_nucleosome: bool = False,
+        init_alpha_nuc: float = 0.02,
+        nuc_half_window: int = 24,
         seed: int = 0,
     ) -> None:
         super().__init__()
@@ -72,6 +208,7 @@ class SearchFloorReservoirC10Net(nn.Module):
         self.n_steps = n_steps
         self.train_footprints = train_footprints
         self.ste_binary = bool(ste_binary)
+        self.use_nucleosome = bool(use_nucleosome)
 
         rng = np.random.default_rng(seed)
         groove_logits = rng.normal(0.0, 0.3, size=(self.K, N_GROOVE_CH, self.k_len))
@@ -120,7 +257,7 @@ class SearchFloorReservoirC10Net(nn.Module):
 
         # Biophysical search-floor & finite-reservoir parameters per TF:
         #   tau_ns_k : log-affinity search floor (sites with a <= tau_ns_k have EXACT 0 excess!)
-        #   N_k      : finite TF molecule budget >= 0.5 (1 + softplus(raw_N))
+        #   N_k      : finite TF molecule budget >= 1.0 (1 + softplus(raw_N))
         #   Z_ns_k   : background search partition scale > 0 (softplus(raw_Z))
         self.tau_ns = nn.Parameter(torch.full((self.K,), float(init_tau_ns), dtype=torch.float32))
         raw_n_init = math.log(max(math.exp(max(init_copy_number - 1.0, 0.1)) - 1.0, 1e-3))
@@ -136,6 +273,17 @@ class SearchFloorReservoirC10Net(nn.Module):
         self.aff_bias = nn.Parameter(torch.zeros(self.K))
         self.readout_w = nn.Parameter(torch.zeros(self.K, out_dim))
         self.readout_b = nn.Parameter(torch.zeros(out_dim))
+
+        if self.use_nucleosome:
+            self.nucleosome = NucleosomeCompetitionField(
+                self.K,
+                nuc_half_window=nuc_half_window,
+                init_alpha_nuc=init_alpha_nuc,
+            )
+            self.w_nuc_basal = nn.Parameter(torch.zeros(out_dim, dtype=torch.float32))
+        else:
+            self.nucleosome = None
+            self.register_parameter("w_nuc_basal", None)
 
     def copy_numbers(self) -> torch.Tensor:
         return 1.0 + F.softplus(self.raw_N)
@@ -173,7 +321,8 @@ class SearchFloorReservoirC10Net(nn.Module):
         a: torch.Tensor,
         F_kern: torch.Tensor,
         F_clash: torch.Tensor,
-    ) -> torch.Tensor:
+        w_nuc: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
         K = self.K
         tau2 = torch.cat([self.tau_ns, self.tau_ns])[None, :, None].clamp(-6.0, 8.0)
         N_k = self.copy_numbers()  # [K], >= 1.0
@@ -196,7 +345,13 @@ class SearchFloorReservoirC10Net(nn.Module):
         c_net = F.relu(F.conv1d(O_w, F_clash, padding=self.half_window) - w_eff)
         kappa = F.softplus(self.raw_kappa)
 
-        p = w_eff / (Z_over_N + w_eff + other_demand + kappa * c_net + 1e-8)
+        denom_other = Z_over_N + other_demand + kappa * c_net + 1e-8
+        p_nuc: torch.Tensor | None = None
+        if self.nucleosome is not None and w_nuc is not None:
+            q1 = w_eff / denom_other
+            p, p_nuc = self.nucleosome.apply_competition(w_nuc, q1)
+        else:
+            p = w_eff / (denom_other + w_eff)
 
         if self.n_steps >= 2:
             M_coop = self.raw_clash.new_zeros((N_CHANNELS, N_CHANNELS))
@@ -218,14 +373,20 @@ class SearchFloorReservoirC10Net(nn.Module):
             other_demand2 = F.relu(D2_2 - w_eff2) / N2
             O_w2 = F.conv_transpose1d(w_eff2, F_clash, padding=self.half_window)
             c_net2 = F.relu(F.conv1d(O_w2, F_clash, padding=self.half_window) - w_eff2)
-            p = w_eff2 / (Z_over_N + w_eff2 + other_demand2 + kappa * c_net2 + 1e-8)
+            denom_other2 = Z_over_N + other_demand2 + kappa * c_net2 + 1e-8
+            if self.nucleosome is not None and w_nuc is not None:
+                q2 = w_eff2 / denom_other2
+                p, p_nuc = self.nucleosome.apply_competition(w_nuc, q2)
+            else:
+                p = w_eff2 / (denom_other2 + w_eff2)
 
         if self.ste_binary:
             p_hard = (p >= 0.5).to(p.dtype)
             p = p + (p_hard - p).detach()
-        return p
+        return p, p_nuc
 
-    def forward_with_occupancy(self, x_oh: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def forward_full(self, x_oh: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
+        """Forward pass returning (y, p_tf [B, 2K, L], p_nuc [B, L] or None)."""
         a_raw = self.scanner(x_oh)
         K = self.K
         s2 = torch.cat([self.aff_scale, self.aff_scale])[None, :, None]
@@ -239,19 +400,26 @@ class SearchFloorReservoirC10Net(nn.Module):
         F_w = F_kern * torch.sqrt(lam_c + 1e-12)[None, :, None]
         F_clash = F_w / torch.sqrt(F_w.pow(2).sum(dim=(1, 2), keepdim=True).clamp_min(1e-6))
 
-        p = self._equilibrium(a, F_kern, F_clash)
+        w_nuc = self.nucleosome.boltzmann_weight(x_oh) if self.nucleosome is not None else None
+        p, p_nuc = self._equilibrium(a, F_kern, F_clash, w_nuc=w_nuc)
 
         O_fin = F.conv_transpose1d(p, F_kern, padding=self.half_window)
         F01_self = (F_kern[:, 0, :] * F_kern[:, 1, :]).sum(dim=1)
         syn = (O_fin[:, 0, :] * O_fin[:, 1, :]).sum(dim=1) - torch.einsum("bul,u->b", p * p, F01_self)
         p_sum = p[:, :K, :].sum(dim=2) + p[:, K:, :].sum(dim=2)
         y = p_sum @ self.readout_w + self.readout_b[None, :] + syn[:, None] * self.w_syn_opp[None, :]
+        if self.w_nuc_basal is not None and p_nuc is not None:
+            y = y - p_nuc.mean(dim=1, keepdim=True) * self.w_nuc_basal[None, :]
         if self.out_dim == 1:
             y = y.squeeze(1)
+        return y, p, p_nuc
+
+    def forward_with_occupancy(self, x_oh: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        y, p, _ = self.forward_full(x_oh)
         return y, p
 
     def forward(self, x_oh: torch.Tensor) -> torch.Tensor:
-        y, _ = self.forward_with_occupancy(x_oh)
+        y, _, _ = self.forward_full(x_oh)
         return y
 
 
