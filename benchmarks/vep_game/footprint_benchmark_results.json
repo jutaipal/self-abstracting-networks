@@ -1,0 +1,1899 @@
+{
+  "vep_3d_cooccupancy": {
+    "task": "vep_3d_cooccupancy_unseen_pairs",
+    "models": {
+      "additive_pwm": {
+        "fit_s": 1.18,
+        "val_loss": 0.0634,
+        "params": 33,
+        "scores": {
+          "task_name": "vep_3d_cooccupancy_unseen_pairs",
+          "tier": "synthetic",
+          "has_mechanistic_truth": true,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 240,
+            "n": 240,
+            "pearson_r": 0.8431507253119309,
+            "spearman_rho": 0.6046190038021494,
+            "r2": 0.70490860688783,
+            "mse": 0.05924987392733462,
+            "p99_abs_err": 0.6990843759830472,
+            "worst1_abs_err": 0.7462190319391887,
+            "wild_rate_3sd": 0.0,
+            "clean_r": 0.8649571149622343,
+            "clean_r2": 0.7391758378320195,
+            "clean_mse": 0.05196255141664683,
+            "clean_p99_abs_err": 0.6554664318454742,
+            "clean_wild_rate_3sd": 0.0,
+            "redraws": {
+              "dinuc_full": {
+                "n": 80,
+                "pred_corr_with_orig": 0.006787606756775408,
+                "pred_rms_diff": 0.8274279110214804,
+                "pearson_r": -0.10297036278129831,
+                "mse": 0.701204293297449,
+                "delta_r": -0.9461210880932293,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "clash": {
+                "n": 127,
+                "pearson_r": 0.7393501225998927,
+                "spearman_rho": 0.42070327146606673,
+                "r2": 0.5026021558911663,
+                "mse": 0.06019848260529404,
+                "p99_abs_err": 0.7015773604347229,
+                "worst1_abs_err": 0.7183705094184876,
+                "wild_rate_3sd": 0.0
+              },
+              "compatible": {
+                "n": 75,
+                "pearson_r": 0.8897073120829975,
+                "spearman_rho": 0.8186913229018492,
+                "r2": 0.7481553961109532,
+                "mse": 0.07145326002200854,
+                "p99_abs_err": 0.6884441059191903,
+                "worst1_abs_err": 0.8019160769805909,
+                "wild_rate_3sd": 0.0
+              },
+              "opp_coop": {
+                "n": 8,
+                "pearson_r": 0.9884745161318297,
+                "spearman_rho": 0.9761904761904762,
+                "r2": 0.7861752281279942,
+                "mse": 0.03588246025020351,
+                "p99_abs_err": 0.45321679177574137,
+                "worst1_abs_err": 0.4759992779083251,
+                "wild_rate_3sd": 0.0
+              },
+              "single": {
+                "n": 30,
+                "pearson_r": 0.8869147362446517,
+                "spearman_rho": 0.32769744160177977,
+                "r2": 0.7534467150608354,
+                "mse": 0.03095694226785652,
+                "p99_abs_err": 0.3909581965496826,
+                "worst1_abs_err": 0.4006698970031738,
+                "wild_rate_3sd": 0.0
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": true,
+            "n": 269,
+            "snv_r": 0.924591355472047,
+            "snv_rho": 0.8410693966141934,
+            "snv_mse": 0.03610735907325871,
+            "snv_slope": 0.6745218849679508,
+            "snv_compression": 1.482531586128616,
+            "snv_sign_acc": 0.981651376146789,
+            "snv_sign_auroc": 0.7407407407407407,
+            "snv_p99_abs_err": 0.47723631551239004,
+            "snv_worst1_abs_err": 0.6239320373191833,
+            "snv_wild_rate_3sd": 0.0,
+            "within_locus": {
+              "n_loci": 34,
+              "mean_r": 0.9844560403600182,
+              "median_r": 0.9983946377984674,
+              "mean_rho": 0.9000553754741555,
+              "mean_slope": 0.7270379968294794
+            },
+            "train_locus": {
+              "n": 57,
+              "snv_r": 0.9255092461081132,
+              "snv_rho": 0.7533488944501876,
+              "snv_mse": 0.07930370371886274,
+              "snv_slope": 0.6737605720492393,
+              "snv_compression": 1.484206766445987,
+              "snv_sign_acc": 0.9824561403508771,
+              "snv_sign_auroc": 1.0,
+              "snv_p99_abs_err": 0.3987011399281311,
+              "snv_worst1_abs_err": 0.4005414433097839,
+              "snv_wild_rate_3sd": 0.0
+            },
+            "train_minus_test_r": 0.0009178906360662875,
+            "train_minus_test_slope": -0.0007613129187115097
+          },
+          "var_feature": {
+            "available": true,
+            "neutral_clutter": {
+              "n": 160,
+              "all_chance_gain_checked": true,
+              "rms": 0.024260762314175583,
+              "mean_abs": 0.00865357294678688,
+              "p95_max_abs": 0.048234111070632815,
+              "p99_max_abs": 0.0995868647098541,
+              "max_abs": 0.17537081241607666,
+              "wild_rate_3sd": 0.0,
+              "cut95": 0.025966143608093215,
+              "held_neutral_spec95": 0.875
+            },
+            "null_to_causal_snv_energy_total": 0.003004598006680661,
+            "null_to_causal_snv_energy_per_snv": 0.002046882392044148,
+            "prominence_sign_stability": {
+              "top_1pct": {
+                "n": 2,
+                "sign_acc": 1.0,
+                "slope": 1.1792187467892787
+              },
+              "top_10pct": {
+                "n": 11,
+                "sign_acc": 1.0,
+                "slope": 0.766369062624111
+              },
+              "mid_40pct": {
+                "n": 45,
+                "sign_acc": 1.0,
+                "slope": 0.6942512014975205
+              },
+              "bot_50pct": {
+                "n": 55,
+                "sign_acc": 0.9636363636363636,
+                "slope": 0.5842616655838209
+              }
+            },
+            "causal_strata": {
+              "all_causal": {
+                "n": 109,
+                "snv_r": 0.7517339816286739,
+                "snv_rho": 0.7439531635511702,
+                "snv_mse": 0.08824500969372666,
+                "snv_slope": 0.6745218849679507,
+                "snv_compression": 1.4825315861286161,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.7407407407407407,
+                "snv_p99_abs_err": 0.4882597483743287,
+                "snv_worst1_abs_err": 0.6930064595088958,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9855580156383364
+              },
+              "clash": {
+                "n": 59,
+                "snv_r": 0.7266220152822727,
+                "snv_rho": 0.7045444977405917,
+                "snv_mse": 0.08725471884634504,
+                "snv_slope": 0.6868849070094336,
+                "snv_compression": 1.455847973649341,
+                "snv_sign_acc": 0.9830508474576272,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.6514301517757423,
+                "snv_worst1_abs_err": 0.8975378179969787,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9661016949152542,
+                "found_spec95": 57,
+                "ap_vs_neutral": 0.9773497068800208
+              },
+              "compatible": {
+                "n": 38,
+                "snv_r": 0.8202484774201322,
+                "snv_rho": 0.8177490847716248,
+                "snv_mse": 0.08251528265186855,
+                "snv_slope": 0.6639711835885401,
+                "snv_compression": 1.506089457972163,
+                "snv_sign_acc": 0.9736842105263158,
+                "snv_sign_auroc": 0.7027027027027027,
+                "snv_p99_abs_err": 0.48747909503082276,
+                "snv_worst1_abs_err": 0.48847510102081304,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9210526315789473,
+                "found_spec95": 35,
+                "ap_vs_neutral": 0.9571300568056993
+              },
+              "opp_coop": {
+                "n": 5,
+                "snv_r": 0.9501630573267699,
+                "snv_rho": 0.9486832980505138,
+                "snv_mse": 0.09045523574155057,
+                "snv_slope": 0.6655215806204542,
+                "snv_compression": 1.5025808765926378,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.37565735489013674,
+                "snv_worst1_abs_err": 0.37784135318946843,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 5,
+                "ap_vs_neutral": 1.0
+              },
+              "single": {
+                "n": 7,
+                "snv_r": 0.35598059356537715,
+                "snv_rho": 0.6071428571428571,
+                "snv_mse": 0.12611724645758424,
+                "snv_slope": 0.6489093537426273,
+                "snv_compression": 1.5410472883961903,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.40261686009727476,
+                "snv_worst1_abs_err": 0.4032115525817871,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 7,
+                "ap_vs_neutral": 1.0
+              },
+              "kind_causal_disrupt": {
+                "n": 109,
+                "snv_r": 0.7517339816286739,
+                "snv_rho": 0.7439531635511702,
+                "snv_mse": 0.08824500969372666,
+                "snv_slope": 0.6745218849679507,
+                "snv_compression": 1.4825315861286161,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.7407407407407407,
+                "snv_p99_abs_err": 0.4882597483743287,
+                "snv_worst1_abs_err": 0.6930064595088958,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9855580156383364
+              }
+            }
+          }
+        }
+      },
+      "overlap_1d_boltzmann": {
+        "fit_s": 2.8,
+        "val_loss": 0.048,
+        "params": 34,
+        "scores": {
+          "task_name": "vep_3d_cooccupancy_unseen_pairs",
+          "tier": "synthetic",
+          "has_mechanistic_truth": true,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 240,
+            "n": 240,
+            "pearson_r": 0.8800189896407284,
+            "spearman_rho": 0.6621686140384382,
+            "r2": 0.7693376099743463,
+            "mse": 0.04631350777351436,
+            "p99_abs_err": 0.7211030285517869,
+            "worst1_abs_err": 0.8144559109446208,
+            "wild_rate_3sd": 0.0,
+            "clean_r": 0.9015660217876061,
+            "clean_r2": 0.8055162280382309,
+            "clean_mse": 0.03874592336947023,
+            "clean_p99_abs_err": 0.6635190873097983,
+            "clean_wild_rate_3sd": 0.0,
+            "redraws": {
+              "dinuc_full": {
+                "n": 80,
+                "pred_corr_with_orig": -0.043748186832309376,
+                "pred_rms_diff": 0.9141503587268754,
+                "pearson_r": -0.11938275752290266,
+                "mse": 0.8223150589923657,
+                "delta_r": -0.9994017471636311,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "clash": {
+                "n": 127,
+                "pearson_r": 0.8047602651469618,
+                "spearman_rho": 0.5042475159355081,
+                "r2": 0.6242245480043231,
+                "mse": 0.04547891045042129,
+                "p99_abs_err": 0.7475551143038932,
+                "worst1_abs_err": 0.8417747569580079,
+                "wild_rate_3sd": 0.0
+              },
+              "compatible": {
+                "n": 75,
+                "pearson_r": 0.8955592554400271,
+                "spearman_rho": 0.8388620199146515,
+                "r2": 0.7942112456786572,
+                "mse": 0.058386311022992125,
+                "p99_abs_err": 0.6863586269412236,
+                "worst1_abs_err": 0.7598182189178466,
+                "wild_rate_3sd": 0.0
+              },
+              "opp_coop": {
+                "n": 8,
+                "pearson_r": 0.9747507480560662,
+                "spearman_rho": 0.8809523809523809,
+                "r2": 0.91370601391036,
+                "mse": 0.014481205795681308,
+                "p99_abs_err": 0.21577026577777852,
+                "worst1_abs_err": 0.21667675383758533,
+                "wild_rate_3sd": 0.0
+              },
+              "single": {
+                "n": 30,
+                "pearson_r": 0.9023418429924086,
+                "spearman_rho": 0.46696329254727476,
+                "r2": 0.7757764872028738,
+                "mse": 0.028153242178336157,
+                "p99_abs_err": 0.46354881460510255,
+                "worst1_abs_err": 0.49105891029357907,
+                "wild_rate_3sd": 0.0
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": true,
+            "n": 269,
+            "snv_r": 0.9543592887633654,
+            "snv_rho": 0.8411002709284572,
+            "snv_mse": 0.026901316203534066,
+            "snv_slope": 0.7116892673698013,
+            "snv_compression": 1.4051076022204356,
+            "snv_sign_acc": 0.9724770642201835,
+            "snv_sign_auroc": 0.9907407407407407,
+            "snv_p99_abs_err": 0.49861699891571043,
+            "snv_worst1_abs_err": 0.5326709889335632,
+            "snv_wild_rate_3sd": 0.0,
+            "within_locus": {
+              "n_loci": 34,
+              "mean_r": 0.9708758731924403,
+              "median_r": 0.997553566841324,
+              "mean_rho": 0.896955103258304,
+              "mean_slope": 0.7192150233273045
+            },
+            "train_locus": {
+              "n": 57,
+              "snv_r": 0.9057612810498651,
+              "snv_rho": 0.7276945559143645,
+              "snv_mse": 0.0658254962240295,
+              "snv_slope": 0.7239440012138951,
+              "snv_compression": 1.3813223099068708,
+              "snv_sign_acc": 0.9473684210526315,
+              "snv_sign_auroc": 0.990909090909091,
+              "snv_p99_abs_err": 0.586975409432373,
+              "snv_worst1_abs_err": 0.5910536697082519,
+              "snv_wild_rate_3sd": 0.0
+            },
+            "train_minus_test_r": -0.04859800771350031,
+            "train_minus_test_slope": 0.012254733844093813
+          },
+          "var_feature": {
+            "available": true,
+            "neutral_clutter": {
+              "n": 160,
+              "all_chance_gain_checked": true,
+              "rms": 0.025024538060417375,
+              "mean_abs": 0.008549878746271134,
+              "p95_max_abs": 0.0521744966506958,
+              "p99_max_abs": 0.12248340785503364,
+              "max_abs": 0.16380131244659424,
+              "wild_rate_3sd": 0.0,
+              "cut95": 0.02791040539741509,
+              "held_neutral_spec95": 0.9
+            },
+            "null_to_causal_snv_energy_total": 0.0029920737996430797,
+            "null_to_causal_snv_energy_per_snv": 0.0020383502760002743,
+            "prominence_sign_stability": {
+              "top_1pct": {
+                "n": 2,
+                "sign_acc": 1.0,
+                "slope": 1.068209671313684
+              },
+              "top_10pct": {
+                "n": 11,
+                "sign_acc": 1.0,
+                "slope": 0.8748110793864359
+              },
+              "mid_40pct": {
+                "n": 45,
+                "sign_acc": 1.0,
+                "slope": 0.7063281723808246
+              },
+              "bot_50pct": {
+                "n": 55,
+                "sign_acc": 0.9454545454545454,
+                "slope": 0.6017185934487815
+              }
+            },
+            "causal_strata": {
+              "all_causal": {
+                "n": 109,
+                "snv_r": 0.8651650644170443,
+                "snv_rho": 0.7943993058974747,
+                "snv_mse": 0.06547025374246514,
+                "snv_slope": 0.7116892673698013,
+                "snv_compression": 1.4051076022204356,
+                "snv_sign_acc": 0.9724770642201835,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.5039462886323548,
+                "snv_worst1_abs_err": 0.5471714439697266,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.990492172800093
+              },
+              "clash": {
+                "n": 59,
+                "snv_r": 0.8863093397230574,
+                "snv_rho": 0.8351921890436085,
+                "snv_mse": 0.05298336765189666,
+                "snv_slope": 0.7393521460934273,
+                "snv_compression": 1.3525354667377083,
+                "snv_sign_acc": 0.9661016949152542,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.5037961746263123,
+                "snv_worst1_abs_err": 0.5039703068733216,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9322033898305084,
+                "found_spec95": 55,
+                "ap_vs_neutral": 0.9734553791835785
+              },
+              "compatible": {
+                "n": 38,
+                "snv_r": 0.849954767691477,
+                "snv_rho": 0.7873283373386646,
+                "snv_mse": 0.07715140757042364,
+                "snv_slope": 0.6820592089698582,
+                "snv_compression": 1.4661483737025423,
+                "snv_sign_acc": 0.9736842105263158,
+                "snv_sign_auroc": 0.972972972972973,
+                "snv_p99_abs_err": 0.5502870894723895,
+                "snv_worst1_abs_err": 0.5903725810661316,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9736842105263158,
+                "found_spec95": 37,
+                "ap_vs_neutral": 0.9945271662030665
+              },
+              "opp_coop": {
+                "n": 5,
+                "snv_r": 0.569606057179773,
+                "snv_rho": 0.6324555320336759,
+                "snv_mse": 0.10014490510539835,
+                "snv_slope": 0.6556983523752983,
+                "snv_compression": 1.5250915247498378,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.4244263837280273,
+                "snv_worst1_abs_err": 0.42450515722656246,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 5,
+                "ap_vs_neutral": 1.0
+              },
+              "single": {
+                "n": 7,
+                "snv_r": 0.7737747526110551,
+                "snv_rho": 0.6428571428571429,
+                "snv_mse": 0.08253727903767234,
+                "snv_slope": 0.7056210099315924,
+                "snv_compression": 1.4171913618288474,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.4872941860688781,
+                "snv_worst1_abs_err": 0.4962390789413452,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 7,
+                "ap_vs_neutral": 1.0
+              },
+              "kind_causal_disrupt": {
+                "n": 109,
+                "snv_r": 0.8651650644170443,
+                "snv_rho": 0.7943993058974747,
+                "snv_mse": 0.06547025374246514,
+                "snv_slope": 0.7116892673698013,
+                "snv_compression": 1.4051076022204356,
+                "snv_sign_acc": 0.9724770642201835,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.5039462886323548,
+                "snv_worst1_abs_err": 0.5471714439697266,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.990492172800093
+              }
+            }
+          }
+        }
+      },
+      "unconstrained_cnn": {
+        "fit_s": 3.36,
+        "val_loss": 0.0473,
+        "params": 5817,
+        "scores": {
+          "task_name": "vep_3d_cooccupancy_unseen_pairs",
+          "tier": "synthetic",
+          "has_mechanistic_truth": true,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 240,
+            "n": 240,
+            "pearson_r": 0.8928711919702151,
+            "spearman_rho": 0.6832887723745203,
+            "r2": 0.7968645203176034,
+            "mse": 0.040786521878581596,
+            "p99_abs_err": 0.6358936561580654,
+            "worst1_abs_err": 0.7849647070159912,
+            "wild_rate_3sd": 0.0,
+            "clean_r": 0.910616323316841,
+            "clean_r2": 0.8291364436495323,
+            "clean_mse": 0.034040198800194835,
+            "clean_p99_abs_err": 0.6121067017256926,
+            "clean_wild_rate_3sd": 0.0,
+            "redraws": {
+              "dinuc_full": {
+                "n": 80,
+                "pred_corr_with_orig": -0.10338083860736985,
+                "pred_rms_diff": 1.1199955581931413,
+                "pearson_r": -0.1266061755803738,
+                "mse": 1.2252643547423208,
+                "delta_r": -1.0194773675505888,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "clash": {
+                "n": 127,
+                "pearson_r": 0.832343098848752,
+                "spearman_rho": 0.5689386482939632,
+                "r2": 0.6709842878872234,
+                "mse": 0.039819727522091314,
+                "p99_abs_err": 0.6310316211775204,
+                "worst1_abs_err": 0.7071982648544312,
+                "wild_rate_3sd": 0.0
+              },
+              "compatible": {
+                "n": 75,
+                "pearson_r": 0.8998849646967944,
+                "spearman_rho": 0.8330298719772404,
+                "r2": 0.8019896022695544,
+                "mse": 0.05617943850140282,
+                "p99_abs_err": 0.7009060432054155,
+                "worst1_abs_err": 0.9404975913391114,
+                "wild_rate_3sd": 0.0
+              },
+              "opp_coop": {
+                "n": 8,
+                "pearson_r": 0.9793066211843947,
+                "spearman_rho": 0.9523809523809523,
+                "r2": 0.8939944867206251,
+                "mse": 0.01778904559676784,
+                "p99_abs_err": 0.181845568384018,
+                "worst1_abs_err": 0.18329628725433356,
+                "wild_rate_3sd": 0.0
+              },
+              "single": {
+                "n": 30,
+                "pearson_r": 0.9516514515715911,
+                "spearman_rho": 0.3757508342602892,
+                "r2": 0.9002089034555442,
+                "mse": 0.01252965343915439,
+                "p99_abs_err": 0.23839454559326176,
+                "worst1_abs_err": 0.2643258218002319,
+                "wild_rate_3sd": 0.0
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": true,
+            "n": 269,
+            "snv_r": 0.9560968507798128,
+            "snv_rho": 0.8592727535431656,
+            "snv_mse": 0.01360389061851379,
+            "snv_slope": 0.9650807937946624,
+            "snv_compression": 1.0361826765488065,
+            "snv_sign_acc": 0.9908256880733946,
+            "snv_sign_auroc": 0.7222222222222222,
+            "snv_p99_abs_err": 0.44340559799682605,
+            "snv_worst1_abs_err": 0.5455603186086019,
+            "snv_wild_rate_3sd": 0.0,
+            "within_locus": {
+              "n_loci": 34,
+              "mean_r": 0.9922488245458145,
+              "median_r": 0.9972430071474551,
+              "mean_rho": 0.9341583698485202,
+              "mean_slope": 1.0078356012097693
+            },
+            "train_locus": {
+              "n": 57,
+              "snv_r": 0.9128715659254111,
+              "snv_rho": 0.8038143189277358,
+              "snv_mse": 0.03129205953042052,
+              "snv_slope": 0.9527542327736727,
+              "snv_compression": 1.049588619605273,
+              "snv_sign_acc": 1.0,
+              "snv_sign_auroc": 1.0,
+              "snv_p99_abs_err": 0.589583493147582,
+              "snv_worst1_abs_err": 0.8398881675567627,
+              "snv_wild_rate_3sd": 0.0
+            },
+            "train_minus_test_r": -0.04322528485440169,
+            "train_minus_test_slope": -0.012326561020989724
+          },
+          "var_feature": {
+            "available": true,
+            "neutral_clutter": {
+              "n": 160,
+              "all_chance_gain_checked": true,
+              "rms": 0.021790921400031686,
+              "mean_abs": 0.006973762437701226,
+              "p95_max_abs": 0.037734878063201735,
+              "p99_max_abs": 0.11130490362644188,
+              "max_abs": 0.13763761520385742,
+              "wild_rate_3sd": 0.0,
+              "cut95": 0.016511172056198096,
+              "held_neutral_spec95": 0.875
+            },
+            "null_to_causal_snv_energy_total": 0.0012358375303423675,
+            "null_to_causal_snv_energy_per_snv": 0.0008419143175442589,
+            "prominence_sign_stability": {
+              "top_1pct": {
+                "n": 2,
+                "sign_acc": 1.0,
+                "slope": 1.2992294027732714
+              },
+              "top_10pct": {
+                "n": 11,
+                "sign_acc": 1.0,
+                "slope": 1.100929882760938
+              },
+              "mid_40pct": {
+                "n": 45,
+                "sign_acc": 1.0,
+                "slope": 0.9727316150528156
+              },
+              "bot_50pct": {
+                "n": 55,
+                "sign_acc": 0.9818181818181818,
+                "slope": 0.8690472242389012
+              }
+            },
+            "causal_strata": {
+              "all_causal": {
+                "n": 109,
+                "snv_r": 0.8496258337258252,
+                "snv_rho": 0.7869060657565621,
+                "snv_mse": 0.032875885279873694,
+                "snv_slope": 0.9650807937946624,
+                "snv_compression": 1.0361826765488065,
+                "snv_sign_acc": 0.9908256880733946,
+                "snv_sign_auroc": 0.7222222222222222,
+                "snv_p99_abs_err": 0.5524250847421266,
+                "snv_worst1_abs_err": 0.5893997015781403,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9908256880733946,
+                "found_spec95": 108,
+                "ap_vs_neutral": 0.9974666782680055
+              },
+              "clash": {
+                "n": 59,
+                "snv_r": 0.8663836857338891,
+                "snv_rho": 0.7845000662601153,
+                "snv_mse": 0.03226802863200021,
+                "snv_slope": 1.0180995308901206,
+                "snv_compression": 0.9822222382576915,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.511392220558739,
+                "snv_worst1_abs_err": 0.6181531417121887,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 59,
+                "ap_vs_neutral": 0.9965213401028905
+              },
+              "compatible": {
+                "n": 38,
+                "snv_r": 0.8235974054899156,
+                "snv_rho": 0.7768233310308797,
+                "snv_mse": 0.04153193147458298,
+                "snv_slope": 0.8872198988153563,
+                "snv_compression": 1.1271162891355697,
+                "snv_sign_acc": 0.9736842105263158,
+                "snv_sign_auroc": 0.6486486486486487,
+                "snv_p99_abs_err": 0.5226233191975024,
+                "snv_worst1_abs_err": 0.5606462614440918,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9736842105263158,
+                "found_spec95": 37,
+                "ap_vs_neutral": 0.9895562539953123
+              },
+              "opp_coop": {
+                "n": 5,
+                "snv_r": 0.9985974325091979,
+                "snv_rho": 0.9486832980505138,
+                "snv_mse": 0.005529166405020676,
+                "snv_slope": 0.9310281858097054,
+                "snv_compression": 1.0740813385046024,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.10574099449372294,
+                "snv_worst1_abs_err": 0.10585820881581309,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 5,
+                "ap_vs_neutral": 1.0
+              },
+              "single": {
+                "n": 7,
+                "snv_r": 0.9617836123940878,
+                "snv_rho": 0.5714285714285714,
+                "snv_mse": 0.01054265402270901,
+                "snv_slope": 0.9819271982852551,
+                "snv_compression": 1.0184054395746502,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.23282852295522682,
+                "snv_worst1_abs_err": 0.2414980120277405,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 7,
+                "ap_vs_neutral": 1.0
+              },
+              "kind_causal_disrupt": {
+                "n": 109,
+                "snv_r": 0.8496258337258252,
+                "snv_rho": 0.7869060657565621,
+                "snv_mse": 0.032875885279873694,
+                "snv_slope": 0.9650807937946624,
+                "snv_compression": 1.0361826765488065,
+                "snv_sign_acc": 0.9908256880733946,
+                "snv_sign_auroc": 0.7222222222222222,
+                "snv_p99_abs_err": 0.5524250847421266,
+                "snv_worst1_abs_err": 0.5893997015781403,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9908256880733946,
+                "found_spec95": 108,
+                "ap_vs_neutral": 0.9974666782680055
+              }
+            }
+          }
+        }
+      },
+      "tfin3d_c10_frozen": {
+        "fit_s": 10.13,
+        "val_loss": 0.0456,
+        "params": 41,
+        "scores": {
+          "task_name": "vep_3d_cooccupancy_unseen_pairs",
+          "tier": "synthetic",
+          "has_mechanistic_truth": true,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 240,
+            "n": 240,
+            "pearson_r": 0.9093808961095556,
+            "spearman_rho": 0.6785213284952863,
+            "r2": 0.8197491934828383,
+            "mse": 0.036191626766229015,
+            "p99_abs_err": 0.6258596319556426,
+            "worst1_abs_err": 0.6636337134857178,
+            "wild_rate_3sd": 0.0,
+            "clean_r": 0.9284020587387026,
+            "clean_r2": 0.851759579388585,
+            "clean_mse": 0.02953311692451642,
+            "clean_p99_abs_err": 0.5870871008055112,
+            "clean_wild_rate_3sd": 0.0,
+            "redraws": {
+              "dinuc_full": {
+                "n": 80,
+                "pred_corr_with_orig": -0.062394832701073176,
+                "pred_rms_diff": 0.9362180408181426,
+                "pearson_r": -0.12706087082357323,
+                "mse": 0.8946117432462473,
+                "delta_r": -1.036441766933129,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "clash": {
+                "n": 127,
+                "pearson_r": 0.8518264658651086,
+                "spearman_rho": 0.5429204161979753,
+                "r2": 0.7188958453030835,
+                "mse": 0.03402114377298259,
+                "p99_abs_err": 0.6266809858738709,
+                "worst1_abs_err": 0.6387361314468384,
+                "wild_rate_3sd": 0.0
+              },
+              "compatible": {
+                "n": 75,
+                "pearson_r": 0.9221055990649535,
+                "spearman_rho": 0.8442674253200569,
+                "r2": 0.8295034133837269,
+                "mse": 0.04837322995304131,
+                "p99_abs_err": 0.545771803204652,
+                "worst1_abs_err": 0.7134288775634765,
+                "wild_rate_3sd": 0.0
+              },
+              "opp_coop": {
+                "n": 8,
+                "pearson_r": 0.9756082596834967,
+                "spearman_rho": 0.9523809523809523,
+                "r2": 0.8878245481017477,
+                "mse": 0.018824438153485196,
+                "p99_abs_err": 0.2504087302286147,
+                "worst1_abs_err": 0.2543030203170775,
+                "wild_rate_3sd": 0.0
+              },
+              "single": {
+                "n": 30,
+                "pearson_r": 0.9355479737142828,
+                "spearman_rho": 0.4625139043381535,
+                "r2": 0.8442383787353365,
+                "mse": 0.019557247100673168,
+                "p99_abs_err": 0.37439108068786625,
+                "worst1_abs_err": 0.4094317797851562,
+                "wild_rate_3sd": 0.0
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": true,
+            "n": 269,
+            "snv_r": 0.9737633297030663,
+            "snv_rho": 0.8525195202624926,
+            "snv_mse": 0.01918906067211996,
+            "snv_slope": 0.7501945205608692,
+            "snv_compression": 1.3329876086703063,
+            "snv_sign_acc": 0.981651376146789,
+            "snv_sign_auroc": 0.9907407407407407,
+            "snv_p99_abs_err": 0.38596296250564566,
+            "snv_worst1_abs_err": 0.40238341986719767,
+            "snv_wild_rate_3sd": 0.0,
+            "within_locus": {
+              "n_loci": 34,
+              "mean_r": 0.9788588035816632,
+              "median_r": 0.9976818665137824,
+              "mean_rho": 0.8783534699631959,
+              "mean_slope": 0.7552687821887599
+            },
+            "train_locus": {
+              "n": 57,
+              "snv_r": 0.9339382797182842,
+              "snv_rho": 0.761781420391166,
+              "snv_mse": 0.049926250603322876,
+              "snv_slope": 0.7609662337712065,
+              "snv_compression": 1.3141187553673528,
+              "snv_sign_acc": 1.0,
+              "snv_sign_auroc": 1.0,
+              "snv_p99_abs_err": 0.5925896316886894,
+              "snv_worst1_abs_err": 0.7648162366714477,
+              "snv_wild_rate_3sd": 0.0
+            },
+            "train_minus_test_r": -0.03982504998478209,
+            "train_minus_test_slope": 0.01077171321033732
+          },
+          "var_feature": {
+            "available": true,
+            "neutral_clutter": {
+              "n": 160,
+              "all_chance_gain_checked": true,
+              "rms": 0.021472496632601066,
+              "mean_abs": 0.007408585026860237,
+              "p95_max_abs": 0.04231829047203055,
+              "p99_max_abs": 0.10460055947303767,
+              "max_abs": 0.1297776699066162,
+              "wild_rate_3sd": 0.0,
+              "cut95": 0.026144373416900592,
+              "held_neutral_spec95": 0.9
+            },
+            "null_to_causal_snv_energy_total": 0.002036057490161909,
+            "null_to_causal_snv_energy_per_snv": 0.001387064165168666,
+            "prominence_sign_stability": {
+              "top_1pct": {
+                "n": 2,
+                "sign_acc": 1.0,
+                "slope": 0.984527039407787
+              },
+              "top_10pct": {
+                "n": 11,
+                "sign_acc": 1.0,
+                "slope": 0.8334636175664888
+              },
+              "mid_40pct": {
+                "n": 45,
+                "sign_acc": 1.0,
+                "slope": 0.7298326861961797
+              },
+              "bot_50pct": {
+                "n": 55,
+                "sign_acc": 0.9636363636363636,
+                "slope": 0.7394823066554292
+              }
+            },
+            "causal_strata": {
+              "all_causal": {
+                "n": 109,
+                "snv_r": 0.9170878846733398,
+                "snv_rho": 0.8320508681392276,
+                "snv_mse": 0.04667969195356274,
+                "snv_slope": 0.7501945205608689,
+                "snv_compression": 1.332987608670307,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.3897241295922852,
+                "snv_worst1_abs_err": 0.4087138799629212,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9915624993472888
+              },
+              "clash": {
+                "n": 59,
+                "snv_r": 0.9162099292262149,
+                "snv_rho": 0.8426176787708329,
+                "snv_mse": 0.03843909480854462,
+                "snv_slope": 0.7782387960258752,
+                "snv_compression": 1.2849526457773144,
+                "snv_sign_acc": 0.9830508474576272,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.3811331508621979,
+                "snv_worst1_abs_err": 0.3841937685432434,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9322033898305084,
+                "found_spec95": 55,
+                "ap_vs_neutral": 0.9787638029862591
+              },
+              "compatible": {
+                "n": 38,
+                "snv_r": 0.9235004689024259,
+                "snv_rho": 0.8346008657236963,
+                "snv_mse": 0.05700882922421169,
+                "snv_slope": 0.7097466376940545,
+                "snv_compression": 1.4089534869076237,
+                "snv_sign_acc": 0.9736842105263158,
+                "snv_sign_auroc": 0.972972972972973,
+                "snv_p99_abs_err": 0.41365117820899977,
+                "snv_worst1_abs_err": 0.4277034886016846,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9736842105263158,
+                "found_spec95": 37,
+                "ap_vs_neutral": 0.990107933681985
+              },
+              "opp_coop": {
+                "n": 5,
+                "snv_r": 0.935221325080385,
+                "snv_rho": 0.6324555320336759,
+                "snv_mse": 0.05198537353662301,
+                "snv_slope": 0.7504411178827713,
+                "snv_compression": 1.3325495847313273,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.2967777869644165,
+                "snv_worst1_abs_err": 0.2967967221679687,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 5,
+                "ap_vs_neutral": 1.0
+              },
+              "single": {
+                "n": 7,
+                "snv_r": 0.9384555002109647,
+                "snv_rho": 0.6428571428571429,
+                "snv_mse": 0.05627392157586394,
+                "snv_slope": 0.7423080626160431,
+                "snv_compression": 1.3471495870269798,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.36874793143402096,
+                "snv_worst1_abs_err": 0.3719652423286438,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 7,
+                "ap_vs_neutral": 1.0
+              },
+              "kind_causal_disrupt": {
+                "n": 109,
+                "snv_r": 0.9170878846733398,
+                "snv_rho": 0.8320508681392276,
+                "snv_mse": 0.04667969195356274,
+                "snv_slope": 0.7501945205608689,
+                "snv_compression": 1.332987608670307,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.3897241295922852,
+                "snv_worst1_abs_err": 0.4087138799629212,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9915624993472888
+              }
+            }
+          }
+        }
+      },
+      "tfin3d_c10_anchored": {
+        "fit_s": 11.35,
+        "val_loss": 0.0457,
+        "params": 625,
+        "scores": {
+          "task_name": "vep_3d_cooccupancy_unseen_pairs",
+          "tier": "synthetic",
+          "has_mechanistic_truth": true,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 240,
+            "n": 240,
+            "pearson_r": 0.9095566051487991,
+            "spearman_rho": 0.6788824458757965,
+            "r2": 0.8200462913307086,
+            "mse": 0.03613197402663281,
+            "p99_abs_err": 0.6253555065989684,
+            "worst1_abs_err": 0.6631055368601481,
+            "wild_rate_3sd": 0.0,
+            "clean_r": 0.9285390888276573,
+            "clean_r2": 0.8519928534022201,
+            "clean_mse": 0.02948664303641142,
+            "clean_p99_abs_err": 0.5853380287306211,
+            "clean_wild_rate_3sd": 0.0,
+            "redraws": {
+              "dinuc_full": {
+                "n": 80,
+                "pred_corr_with_orig": -0.06238504637229639,
+                "pred_rms_diff": 0.9361875508066956,
+                "pearson_r": -0.12702858052463784,
+                "mse": 0.895203616055195,
+                "delta_r": -1.036585185673437,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "clash": {
+                "n": 127,
+                "pearson_r": 0.8523236113736201,
+                "spearman_rho": 0.5438226471691039,
+                "r2": 0.7199817451327876,
+                "mse": 0.03388972076264234,
+                "p99_abs_err": 0.6264041890560913,
+                "worst1_abs_err": 0.6378355052642822,
+                "wild_rate_3sd": 0.0
+              },
+              "compatible": {
+                "n": 75,
+                "pearson_r": 0.9220423400480184,
+                "spearman_rho": 0.8456045519203413,
+                "r2": 0.829132055395676,
+                "mse": 0.048478591507236615,
+                "p99_abs_err": 0.5481327646418773,
+                "worst1_abs_err": 0.7136456000518798,
+                "wild_rate_3sd": 0.0
+              },
+              "opp_coop": {
+                "n": 8,
+                "pearson_r": 0.9755917454793238,
+                "spearman_rho": 0.9523809523809523,
+                "r2": 0.8876963717277497,
+                "mse": 0.01884594774568413,
+                "p99_abs_err": 0.24990165623016344,
+                "worst1_abs_err": 0.25377611525726307,
+                "wild_rate_3sd": 0.0
+              },
+              "single": {
+                "n": 30,
+                "pearson_r": 0.9357408678933683,
+                "spearman_rho": 0.4625139043381535,
+                "r2": 0.8457516477054504,
+                "mse": 0.01936724281760261,
+                "p99_abs_err": 0.3722958570226288,
+                "worst1_abs_err": 0.4096240643692016,
+                "wild_rate_3sd": 0.0
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": true,
+            "n": 269,
+            "snv_r": 0.973798286524017,
+            "snv_rho": 0.8523792402743852,
+            "snv_mse": 0.019171006302774157,
+            "snv_slope": 0.7503078837714211,
+            "snv_compression": 1.332786209007297,
+            "snv_sign_acc": 0.981651376146789,
+            "snv_sign_auroc": 0.9907407407407407,
+            "snv_p99_abs_err": 0.38645226487052914,
+            "snv_worst1_abs_err": 0.40370146731122336,
+            "snv_wild_rate_3sd": 0.0,
+            "within_locus": {
+              "n_loci": 34,
+              "mean_r": 0.978842900064282,
+              "median_r": 0.9975987373389387,
+              "mean_rho": 0.8783534699631959,
+              "mean_slope": 0.7553554774033769
+            },
+            "train_locus": {
+              "n": 57,
+              "snv_r": 0.9336046173148793,
+              "snv_rho": 0.761781420391166,
+              "snv_mse": 0.049970725840530056,
+              "snv_slope": 0.7610452206412521,
+              "snv_compression": 1.3139823664583374,
+              "snv_sign_acc": 1.0,
+              "snv_sign_auroc": 1.0,
+              "snv_p99_abs_err": 0.5937723142028801,
+              "snv_worst1_abs_err": 0.7661669971313476,
+              "snv_wild_rate_3sd": 0.0
+            },
+            "train_minus_test_r": -0.040193669209137695,
+            "train_minus_test_slope": 0.010737336869831027
+          },
+          "var_feature": {
+            "available": true,
+            "neutral_clutter": {
+              "n": 160,
+              "all_chance_gain_checked": true,
+              "rms": 0.021470109238060767,
+              "mean_abs": 0.007400697842240333,
+              "p95_max_abs": 0.04224712252616874,
+              "p99_max_abs": 0.10473219275474543,
+              "max_abs": 0.12974441051483154,
+              "wild_rate_3sd": 0.0,
+              "cut95": 0.026110661029815633,
+              "held_neutral_spec95": 0.9
+            },
+            "null_to_causal_snv_energy_total": 0.0020350840193310137,
+            "null_to_causal_snv_energy_per_snv": 0.001386400988165122,
+            "prominence_sign_stability": {
+              "top_1pct": {
+                "n": 2,
+                "sign_acc": 1.0,
+                "slope": 0.984495636999088
+              },
+              "top_10pct": {
+                "n": 11,
+                "sign_acc": 1.0,
+                "slope": 0.8337840403519824
+              },
+              "mid_40pct": {
+                "n": 45,
+                "sign_acc": 1.0,
+                "slope": 0.7302643830204392
+              },
+              "bot_50pct": {
+                "n": 55,
+                "sign_acc": 0.9636363636363636,
+                "slope": 0.7391840792247307
+              }
+            },
+            "causal_strata": {
+              "all_causal": {
+                "n": 109,
+                "snv_r": 0.9172149141223374,
+                "snv_rho": 0.832778412172699,
+                "snv_mse": 0.046635286247111614,
+                "snv_slope": 0.750307883771421,
+                "snv_compression": 1.3327862090072973,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.3909114357820892,
+                "snv_worst1_abs_err": 0.4101254305047989,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9912113911620792
+              },
+              "clash": {
+                "n": 59,
+                "snv_r": 0.9163085949327523,
+                "snv_rho": 0.8458334420385286,
+                "snv_mse": 0.03837609739624094,
+                "snv_slope": 0.7784781415512216,
+                "snv_compression": 1.2845575830907294,
+                "snv_sign_acc": 0.9830508474576272,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.380938538716774,
+                "snv_worst1_abs_err": 0.38438107613945005,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9322033898305084,
+                "found_spec95": 55,
+                "ap_vs_neutral": 0.9779783341595532
+              },
+              "compatible": {
+                "n": 38,
+                "snv_r": 0.9237052657277217,
+                "snv_rho": 0.8324123227429078,
+                "snv_mse": 0.05700571596764479,
+                "snv_slope": 0.7096631232388022,
+                "snv_compression": 1.4091192951327967,
+                "snv_sign_acc": 0.9736842105263158,
+                "snv_sign_auroc": 0.972972972972973,
+                "snv_p99_abs_err": 0.41511976020547875,
+                "snv_worst1_abs_err": 0.42933439089202885,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9736842105263158,
+                "found_spec95": 37,
+                "ap_vs_neutral": 0.990107933681985
+              },
+              "opp_coop": {
+                "n": 5,
+                "snv_r": 0.9352898096813068,
+                "snv_rho": 0.6324555320336759,
+                "snv_mse": 0.0518925395447832,
+                "snv_slope": 0.7506680665765847,
+                "snv_compression": 1.332146716404884,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.296547033542633,
+                "snv_worst1_abs_err": 0.29656682705307,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 5,
+                "ap_vs_neutral": 1.0
+              },
+              "single": {
+                "n": 7,
+                "snv_r": 0.93881771061758,
+                "snv_rho": 0.6428571428571429,
+                "snv_mse": 0.056196650008933084,
+                "snv_slope": 0.7423611799723184,
+                "snv_compression": 1.3470531959083427,
+                "snv_sign_acc": 1.0,
+                "snv_sign_auroc": null,
+                "snv_p99_abs_err": 0.3683079877627945,
+                "snv_worst1_abs_err": 0.37150151819229127,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 1.0,
+                "found_spec95": 7,
+                "ap_vs_neutral": 1.0
+              },
+              "kind_causal_disrupt": {
+                "n": 109,
+                "snv_r": 0.9172149141223374,
+                "snv_rho": 0.832778412172699,
+                "snv_mse": 0.046635286247111614,
+                "snv_slope": 0.750307883771421,
+                "snv_compression": 1.3327862090072973,
+                "snv_sign_acc": 0.981651376146789,
+                "snv_sign_auroc": 0.9907407407407407,
+                "snv_p99_abs_err": 0.3909114357820892,
+                "snv_worst1_abs_err": 0.4101254305047989,
+                "snv_wild_rate_3sd": 0.0,
+                "rate_spec95": 0.9541284403669725,
+                "found_spec95": 104,
+                "ap_vs_neutral": 0.9912113911620792
+              }
+            }
+          }
+        }
+      }
+    },
+    "game_equiv": {
+      "max_pred_diff": 0.0,
+      "max_metric_diff": 0.0,
+      "native_s": 0.1182,
+      "game_http_s": 0.2056
+    }
+  },
+  "exp_sahu_signal_vs_shuffle": {
+    "task": "exp_sahu_signal_vs_shuffle",
+    "models": {
+      "additive_pwm": {
+        "fit_s": 8.2,
+        "val_loss": 0.6295,
+        "params": 193,
+        "scores": {
+          "task_name": "exp_sahu_signal_vs_shuffle",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "classification",
+            "n_test": 410,
+            "auroc": 0.6866785927251043,
+            "auprc": 0.6962965423864367,
+            "positive_fraction": 0.47560975609756095,
+            "brier_sigmoid": 0.22247710299096704,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.12176769508103953,
+                "pred_rms_diff": 1.1308163943448313,
+                "auroc": 0.444,
+                "delta_auroc": -0.24267859272510434
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 69,
+                "positive_fraction": 0.43478260869565216,
+                "auroc": 0.6820512820512821
+              },
+              "gc_low": {
+                "n": 18,
+                "positive_fraction": 0.4444444444444444,
+                "auroc": 0.75
+              },
+              "gc_mid": {
+                "n": 323,
+                "positive_fraction": 0.48606811145510836,
+                "auroc": 0.6861330673010514
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "overlap_1d_boltzmann": {
+        "fit_s": 20.52,
+        "val_loss": 0.6254,
+        "params": 194,
+        "scores": {
+          "task_name": "exp_sahu_signal_vs_shuffle",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "classification",
+            "n_test": 410,
+            "auroc": 0.6880381633870006,
+            "auprc": 0.6999237603055909,
+            "positive_fraction": 0.47560975609756095,
+            "brier_sigmoid": 0.22158922257465888,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.1273787203076407,
+                "pred_rms_diff": 1.1122260591959146,
+                "auroc": 0.4408,
+                "delta_auroc": -0.2472381633870006
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 69,
+                "positive_fraction": 0.43478260869565216,
+                "auroc": 0.7136752136752137
+              },
+              "gc_low": {
+                "n": 18,
+                "positive_fraction": 0.4444444444444444,
+                "auroc": 0.775
+              },
+              "gc_mid": {
+                "n": 323,
+                "positive_fraction": 0.48606811145510836,
+                "auroc": 0.6829099838845829
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "unconstrained_cnn": {
+        "fit_s": 47.14,
+        "val_loss": 0.5758,
+        "params": 34657,
+        "scores": {
+          "task_name": "exp_sahu_signal_vs_shuffle",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "classification",
+            "n_test": 410,
+            "auroc": 0.7899821109123435,
+            "auprc": 0.7953406183708455,
+            "positive_fraction": 0.47560975609756095,
+            "brier_sigmoid": 0.18958206288093796,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.4057283067815004,
+                "pred_rms_diff": 1.7705653789231568,
+                "auroc": 0.6888,
+                "delta_auroc": -0.10118211091234353
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 69,
+                "positive_fraction": 0.43478260869565216,
+                "auroc": 0.823076923076923
+              },
+              "gc_low": {
+                "n": 18,
+                "positive_fraction": 0.4444444444444444,
+                "auroc": 0.825
+              },
+              "gc_mid": {
+                "n": 323,
+                "positive_fraction": 0.48606811145510836,
+                "auroc": 0.7840917811372881
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "tfin3d_c10_frozen": {
+        "fit_s": 77.13,
+        "val_loss": 0.6352,
+        "params": 201,
+        "scores": {
+          "task_name": "exp_sahu_signal_vs_shuffle",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "classification",
+            "n_test": 410,
+            "auroc": 0.6747048300536672,
+            "auprc": 0.6885298204749032,
+            "positive_fraction": 0.47560975609756095,
+            "brier_sigmoid": 0.22493623855932962,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.08782045703714102,
+                "pred_rms_diff": 1.095041380095114,
+                "auroc": 0.4664,
+                "delta_auroc": -0.20830483005366723
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 69,
+                "positive_fraction": 0.43478260869565216,
+                "auroc": 0.7017094017094017
+              },
+              "gc_low": {
+                "n": 18,
+                "positive_fraction": 0.4444444444444444,
+                "auroc": 0.7875
+              },
+              "gc_mid": {
+                "n": 323,
+                "positive_fraction": 0.48606811145510836,
+                "auroc": 0.6704013506254317
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "tfin3d_c10_anchored": {
+        "fit_s": 77.62,
+        "val_loss": 0.6352,
+        "params": 3705,
+        "scores": {
+          "task_name": "exp_sahu_signal_vs_shuffle",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "classification",
+            "n_test": 410,
+            "auroc": 0.6747048300536672,
+            "auprc": 0.6885298204749032,
+            "positive_fraction": 0.47560975609756095,
+            "brier_sigmoid": 0.22493623855932962,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.08782045703714102,
+                "pred_rms_diff": 1.095041380095114,
+                "auroc": 0.4664,
+                "delta_auroc": -0.20830483005366723
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 69,
+                "positive_fraction": 0.43478260869565216,
+                "auroc": 0.7017094017094017
+              },
+              "gc_low": {
+                "n": 18,
+                "positive_fraction": 0.4444444444444444,
+                "auroc": 0.7875
+              },
+              "gc_mid": {
+                "n": 323,
+                "positive_fraction": 0.48606811145510836,
+                "auroc": 0.6704013506254317
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      }
+    },
+    "game_equiv": {
+      "max_pred_diff": 0.0,
+      "max_metric_diff": 0.0,
+      "native_s": 0.4143,
+      "game_http_s": 0.7957
+    }
+  },
+  "exp_dream_demo": {
+    "task": "exp_dream_demo",
+    "models": {
+      "additive_pwm": {
+        "fit_s": 13.46,
+        "val_loss": 3.8004,
+        "params": 1537,
+        "scores": {
+          "task_name": "exp_dream_demo",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 1057,
+            "n": 1057,
+            "pearson_r": 0.5570295675660116,
+            "spearman_rho": 0.5750859158009378,
+            "r2": 0.30492649055857857,
+            "mse": 3.8690919581196996,
+            "p99_abs_err": 5.923383818251968,
+            "worst1_abs_err": 7.265766098394221,
+            "wild_rate_3sd": 0.10879848628192999,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.8121586825661159,
+                "pred_rms_diff": 0.9470188016304082,
+                "pearson_r": 0.41961417578092597,
+                "mse": 4.573664949798396,
+                "delta_r": -0.13741539178508566,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 128,
+                "pearson_r": 0.40284355252924464,
+                "spearman_rho": 0.45337474139455647,
+                "r2": 0.10796886015602158,
+                "mse": 3.613569022682406,
+                "p99_abs_err": 5.721532405936895,
+                "worst1_abs_err": 7.3635439115600585,
+                "wild_rate_3sd": 0.078125
+              },
+              "gc_low": {
+                "n": 264,
+                "pearson_r": 0.3329422215780432,
+                "spearman_rho": 0.35163534890350323,
+                "r2": 0.07143914742069335,
+                "mse": 4.482267706820422,
+                "p99_abs_err": 6.638997411018067,
+                "worst1_abs_err": 7.041454285176595,
+                "wild_rate_3sd": 0.125
+              },
+              "gc_mid": {
+                "n": 665,
+                "pearson_r": 0.5400423240090194,
+                "spearman_rho": 0.5683522560486586,
+                "r2": 0.28781735382159057,
+                "mse": 3.67484915823847,
+                "p99_abs_err": 5.311057052612308,
+                "worst1_abs_err": 6.970184504237582,
+                "wild_rate_3sd": 0.10827067669172932
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "overlap_1d_boltzmann": {
+        "fit_s": 37.25,
+        "val_loss": 3.9019,
+        "params": 1538,
+        "scores": {
+          "task_name": "exp_dream_demo",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 1057,
+            "n": 1057,
+            "pearson_r": 0.5589612047880022,
+            "spearman_rho": 0.5546512539709524,
+            "r2": 0.30608388663849284,
+            "mse": 3.862649370674878,
+            "p99_abs_err": 5.632857844343281,
+            "worst1_abs_err": 6.87325674371338,
+            "wild_rate_3sd": 0.10122989593188268,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.7472057767533704,
+                "pred_rms_diff": 1.0211811664152257,
+                "pearson_r": 0.3801381480158319,
+                "mse": 4.583681927041923,
+                "delta_r": -0.17882305677217025,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 128,
+                "pearson_r": 0.4376252416847402,
+                "spearman_rho": 0.4887151365095954,
+                "r2": 0.1497092532772295,
+                "mse": 3.4444809888232246,
+                "p99_abs_err": 5.659086832130136,
+                "worst1_abs_err": 7.323501511199951,
+                "wild_rate_3sd": 0.0859375
+              },
+              "gc_low": {
+                "n": 264,
+                "pearson_r": 0.34697172119919517,
+                "spearman_rho": 0.333019101989424,
+                "r2": 0.10306157649646686,
+                "mse": 4.329622683864909,
+                "p99_abs_err": 5.7435231208801305,
+                "worst1_abs_err": 6.5527880686442055,
+                "wild_rate_3sd": 0.125
+              },
+              "gc_mid": {
+                "n": 665,
+                "pearson_r": 0.5306295475100437,
+                "spearman_rho": 0.5320659869072664,
+                "r2": 0.2717504601518763,
+                "mse": 3.7577540296144925,
+                "p99_abs_err": 5.466752859025879,
+                "worst1_abs_err": 6.68294915233503,
+                "wild_rate_3sd": 0.09473684210526316
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "unconstrained_cnn": {
+        "fit_s": 32.71,
+        "val_loss": 4.2267,
+        "params": 24529,
+        "scores": {
+          "task_name": "exp_dream_demo",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 1057,
+            "n": 1057,
+            "pearson_r": 0.499835119184713,
+            "spearman_rho": 0.5022826937278121,
+            "r2": 0.18022526590283572,
+            "mse": 4.5632350939600315,
+            "p99_abs_err": 6.164791569489747,
+            "worst1_abs_err": 7.849503339988016,
+            "wild_rate_3sd": 0.13528855250709557,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.9062467902374781,
+                "pred_rms_diff": 0.6030354934965131,
+                "pearson_r": 0.5007537632024665,
+                "mse": 4.373678455255317,
+                "delta_r": 0.0009186440177534339,
+                "diagnostic_regime": "cancelling_wiggle"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 128,
+                "pearson_r": 0.2925731298647709,
+                "spearman_rho": 0.3161022746618579,
+                "r2": -0.2075591959371752,
+                "mse": 4.8917558015486655,
+                "p99_abs_err": 6.955127992630016,
+                "worst1_abs_err": 7.861764355285644,
+                "wild_rate_3sd": 0.140625
+              },
+              "gc_low": {
+                "n": 264,
+                "pearson_r": 0.32850354676184274,
+                "spearman_rho": 0.3424793403479721,
+                "r2": 0.10157924892126691,
+                "mse": 4.3367780458455405,
+                "p99_abs_err": 5.587500483514408,
+                "worst1_abs_err": 6.8363268870035805,
+                "wild_rate_3sd": 0.14015151515151514
+              },
+              "gc_mid": {
+                "n": 665,
+                "pearson_r": 0.4438280876308046,
+                "spearman_rho": 0.46872743697533065,
+                "r2": 0.11048073930571278,
+                "mse": 4.589902778367371,
+                "p99_abs_err": 5.904311033605962,
+                "worst1_abs_err": 8.038714437447684,
+                "wild_rate_3sd": 0.13233082706766916
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      },
+      "c10_denovo_boltzmann": {
+        "fit_s": 138.04,
+        "val_loss": 3.8092,
+        "params": 3881,
+        "scores": {
+          "task_name": "exp_dream_demo",
+          "tier": "experimental",
+          "has_mechanistic_truth": false,
+          "seq_total": {
+            "available": true,
+            "prediction_type": "regression",
+            "n_test": 1057,
+            "n": 1057,
+            "pearson_r": 0.5557046926098742,
+            "spearman_rho": 0.5657615597094344,
+            "r2": 0.30779365850757,
+            "mse": 3.8531320110013927,
+            "p99_abs_err": 5.678137214809605,
+            "worst1_abs_err": 7.041286683194247,
+            "wild_rate_3sd": 0.11258278145695365,
+            "redraws": {
+              "dinuc_full": {
+                "n": 100,
+                "pred_corr_with_orig": 0.7353131729540295,
+                "pred_rms_diff": 1.0376600240295055,
+                "pearson_r": 0.38937353398929153,
+                "mse": 4.6275689279199375,
+                "delta_r": -0.16633115862058268,
+                "diagnostic_regime": "real_distributed_signal"
+              }
+            }
+          },
+          "seq_feature": {
+            "available": true,
+            "carrier_strata": {
+              "gc_high": {
+                "n": 128,
+                "pearson_r": 0.4031421058834455,
+                "spearman_rho": 0.43467508648360065,
+                "r2": 0.1341013380391448,
+                "mse": 3.5077077939130787,
+                "p99_abs_err": 6.1866779271008365,
+                "worst1_abs_err": 7.308740063293457,
+                "wild_rate_3sd": 0.0703125
+              },
+              "gc_low": {
+                "n": 264,
+                "pearson_r": 0.32708613062659214,
+                "spearman_rho": 0.34249307975843096,
+                "r2": 0.08295180871621088,
+                "mse": 4.4266947954693565,
+                "p99_abs_err": 6.107940243964845,
+                "worst1_abs_err": 6.551848381551107,
+                "wild_rate_3sd": 0.13257575757575757
+              },
+              "gc_mid": {
+                "n": 665,
+                "pearson_r": 0.5347054837060365,
+                "spearman_rho": 0.5496359127686495,
+                "r2": 0.28450912311478027,
+                "mse": 3.691919566922839,
+                "p99_abs_err": 5.166727820971681,
+                "worst1_abs_err": 6.826439899309429,
+                "wild_rate_3sd": 0.11278195488721804
+              }
+            },
+            "carrier_strata_note": "Predictive strata on test sequences (not mechanistic ground truth)."
+          },
+          "var_total": {
+            "available": false
+          },
+          "var_feature": {
+            "available": false
+          }
+        }
+      }
+    },
+    "game_equiv": null
+  }
+}

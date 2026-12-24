@@ -1,0 +1,25 @@
+Loaded TFin3D compact atlas: 159 human TF motifs (W_pad=23)
+
+=== vep_3d_cooccupancy_unseen_pairs ===
+  additive_pwm             | params=    33 | fit=  1.2s | seq_r=0.843 R2=0.705 | SNV_r=0.925 slope=0.675 null_rms=0.0243 null/causal=0.0020
+  overlap_1d_boltzmann     | params=    34 | fit=  2.8s | seq_r=0.880 R2=0.769 | SNV_r=0.954 slope=0.712 null_rms=0.0250 null/causal=0.0020
+  unconstrained_cnn        | params=  5817 | fit=  3.4s | seq_r=0.893 R2=0.797 | SNV_r=0.956 slope=0.965 null_rms=0.0218 null/causal=0.0008
+  tfin3d_c10_frozen        | params=    41 | fit= 10.1s | seq_r=0.909 R2=0.820 | SNV_r=0.974 slope=0.750 null_rms=0.0215 null/causal=0.0014
+  tfin3d_c10_anchored      | params=   625 | fit= 11.3s | seq_r=0.910 R2=0.820 | SNV_r=0.974 slope=0.750 null_rms=0.0215 null/causal=0.0014
+  GAME equivalence check: {'max_pred_diff': 0.0, 'max_metric_diff': 0.0, 'native_s': 0.1182, 'game_http_s': 0.2056}
+
+=== exp_sahu_signal_vs_shuffle ===
+  additive_pwm             | params=   193 | fit=  8.2s | AUROC=0.6867 AUPRC=0.6963 | dinuc_dAUROC=-0.2427
+  overlap_1d_boltzmann     | params=   194 | fit= 20.5s | AUROC=0.6880 AUPRC=0.6999 | dinuc_dAUROC=-0.2472
+  unconstrained_cnn        | params= 34657 | fit= 47.1s | AUROC=0.7900 AUPRC=0.7953 | dinuc_dAUROC=-0.1012
+  tfin3d_c10_frozen        | params=   201 | fit= 77.1s | AUROC=0.6747 AUPRC=0.6885 | dinuc_dAUROC=-0.2083
+  tfin3d_c10_anchored      | params=  3705 | fit= 77.6s | AUROC=0.6747 AUPRC=0.6885 | dinuc_dAUROC=-0.2083
+  GAME equivalence check: {'max_pred_diff': 0.0, 'max_metric_diff': 0.0, 'native_s': 0.4143, 'game_http_s': 0.7957}
+
+=== exp_dream_demo ===
+  additive_pwm             | params=  1537 | fit= 13.5s | seq_r=0.557 R2=0.305
+  overlap_1d_boltzmann     | params=  1538 | fit= 37.2s | seq_r=0.559 R2=0.306
+  unconstrained_cnn        | params= 24529 | fit= 32.7s | seq_r=0.500 R2=0.180
+  c10_denovo_boltzmann     | params=  3881 | fit=138.0s | seq_r=0.556 R2=0.308
+
+Saved full benchmark results to benchmarks/vep_game/footprint_benchmark_results.json

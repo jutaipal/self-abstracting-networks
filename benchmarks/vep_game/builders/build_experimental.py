@@ -303,7 +303,8 @@ def build_sahu_signal_vs_shuffle(
     shuf_idx = rng.choice(len(shuf_list), size=n_take, replace=False) if n_take < len(shuf_list) else np.arange(len(shuf_list))
 
     seq_rows = []
-    test_for_rd = []
+    test_sig_for_rd = []
+    test_shuf_for_rd = []
     counts = dict(train=0, val=0, test=0)
     idx_counter = 0
     for label, pool, chosen in ((1, sig_list, sig_idx), (0, shuf_list, shuf_idx)):
@@ -321,8 +322,12 @@ def build_sahu_signal_vs_shuffle(
                 carrier_group=_gc_stratum(s),
                 label_0=str(label),
             ))
-            if sp == 'test' and len(test_for_rd) < n_redraw_test:
-                test_for_rd.append((sid, s))
+            if sp == 'test':
+                if label == 1 and len(test_sig_for_rd) < n_redraw_test // 2:
+                    test_sig_for_rd.append((sid, s))
+                elif label == 0 and len(test_shuf_for_rd) < (n_redraw_test - n_redraw_test // 2):
+                    test_shuf_for_rd.append((sid, s))
+    test_for_rd = test_sig_for_rd + test_shuf_for_rd
     write_tsv(out_dir / 'sequences.tsv', seq_rows)
 
     redraw_rows = [
