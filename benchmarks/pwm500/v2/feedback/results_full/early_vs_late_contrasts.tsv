@@ -1,0 +1,13 @@
+budget	n	contrast	mean_a	mean_b	diff	n_better	p	q_BH
+32 epochs (mid=16, final=32)	4096	mid_final - final	76.359	77.609	-1.249	8	0.0078125	0.01875
+32 epochs (mid=16, final=32)	4096	mid - final	76.427	77.609	-1.182	7	0.015625	0.026785714285714284
+32 epochs (mid=16, final=32)	4096	mid_final - mid	76.359	76.427	-0.068	3	0.875	0.875
+32 epochs (mid=16, final=32)	16384	mid_final - final	71.562	73.666	-2.104	8	0.0078125	0.01875
+32 epochs (mid=16, final=32)	16384	mid - final	71.796	73.666	-1.87	8	0.0078125	0.01875
+32 epochs (mid=16, final=32)	16384	mid_final - mid	71.562	71.796	-0.234	7	0.0234375	0.03125
+8 epochs (mid=4, final=8)	4096	mid_final - final	76.976	76.793	0.183	4	0.4453125	0.534375
+8 epochs (mid=4, final=8)	4096	mid - final	78.824	76.793	2.031	1	0.015625	0.026785714285714284
+8 epochs (mid=4, final=8)	4096	mid_final - mid	76.976	78.824	-1.848	7	0.0234375	0.03125
+8 epochs (mid=4, final=8)	16384	mid_final - final	71.593	71.632	-0.038	6	0.5703125	0.6221590909090909
+8 epochs (mid=4, final=8)	16384	mid - final	72.437	71.632	0.805	0	0.0078125	0.01875
+8 epochs (mid=4, final=8)	16384	mid_final - mid	71.593	72.437	-0.843	8	0.0078125	0.01875

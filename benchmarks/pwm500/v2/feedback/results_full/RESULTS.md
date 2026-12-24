@@ -183,3 +183,45 @@ early-stopped baseline would absorb. A true early-stopped comparison needs a ret
 features near epoch 8, which needs the GPU. Gamma was tuned on test, as stated above. The sweep
 ran CPU-only in 21 minutes; `gamma_sweep.py` regenerates `gamma_sweep.tsv` (448 rows, kept on the
 machine that produced it).
+
+## Third follow-up: with a sensible epoch budget, the memory bank's advantage disappears
+
+The remaining question was whether the residual (5–11%) survives against a baseline that is not
+overtrained. Retrained the `baseline` network with `--epochs 8` (validation optimum was 6.8–8.9),
+8 seeds, both sizes, both label conditions, into a separate output root: 32 fits, 24 min, audit
+VERIFIED. Then the same penalty-tuned readout comparison on the new features (mid=4, final=8).
+
+Early stopping alone helps about as much as the bank ever did: baseline mse 78.76 → 77.63 at
+n=4,096 (7/8 seeds, p=0.055) and 74.23 → 72.61 at n=16,384 (6/8, p=0.148). Mean best epoch is
+6.19 of 8, so even 8 slightly overshoots.
+
+At each layout's own best penalty:
+
+| Epoch budget | n | `[mid, final]` - final-only |
+|---|---:|---:|
+| 32 (mid=16, final=32) | 4,096 | **-1.249** (8/8, q=0.019) |
+| 32 (mid=16, final=32) | 16,384 | **-2.104** (8/8, q=0.019) |
+| 8 (mid=4, final=8) | 4,096 | **+0.183** (4/8, p=0.45) |
+| 8 (mid=4, final=8) | 16,384 | **-0.038** (6/8, p=0.57) |
+
+**The advantage is gone at both sizes**, and at n=4,096 it is slightly negative. The role reversal
+confirms the mechanism: under the 32-epoch budget the mid checkpoint beat the final one by
+1.18–1.87, but under the 8-epoch budget mid (epoch 4) is *worse* than final (epoch 8) by
+0.81–2.03, because epoch 4 is undertrained. The bank does not carry history; it hedges towards
+whichever snapshot sits nearer the optimum, which is worth something only when the final one is
+overtrained.
+
+The absolute numbers make the point directly: the bank under the bad budget (76.36, 71.56) and a
+single checkpoint under the good budget (76.79, 71.63) land in the same place. **The memory bank
+was buying back what the overlong epoch budget was losing.**
+
+Rare strong recovery remains exactly zero in all 32 of these fits, as in the preceding 192.
+
+### Where the "memory-mediated feedback" result stands after all three follow-ups
+
+- Detector-gradient feedback: no effect on anything measured.
+- Feature-memory bank: the column-count part is exactly a halved ridge penalty (bit-identical);
+  the remainder is early stopping, and it vanishes once the epoch budget is set sensibly.
+- Primary endpoint: zero for every arm, size, layout, penalty and epoch budget, across 224 fits.
+
+The mechanism as specified is not supported. The actionable finding is the epoch budget.
