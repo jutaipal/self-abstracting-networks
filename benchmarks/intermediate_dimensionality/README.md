@@ -107,3 +107,56 @@ Writes `projection_summary.csv` (one row per seed x setting x null) and `project
 (one row per motif, with its true, leashed and free intervention effects). About 12 minutes on two
 CPU cores. Python 3.13.18, NumPy 2.5.3, pandas 3.0.5. All randomness is seeded from the loop seed;
 rerunning with the same seed reproduces the stored tables.
+
+---
+
+# Ablation: remove the features-first credit ordering (negative result)
+
+`ablation_no_warm_start.py`, same generator and seeds, `T0 = 0` so the free readout is fitted from
+the first step, with 12 and with 24 free filters. **The prediction recorded before running was that
+`phi` would lose credit badly and `phi_tan` would hold it, with collapse appearing under `none`. The
+collapse did not appear.**
+
+| free filters | setting | excess MSE | supplied /12 | withheld /4 | rarest 6 /6 | leash share, supplied |
+|---:|---|---:|---:|---:|---:|---:|
+| 12 | `none` | 0.346 | 12.0 | 2.6 | 4.6 | 0.958 |
+| 12 | `phi` | 0.345 | 12.0 | 2.6 | 4.6 | 0.905 |
+| 12 | `phi_tan` | 0.758 | 12.0 | 3.0 | 5.0 | 0.957 |
+| 24 | `none` | 0.297 | 12.0 | 3.6 | 5.6 | 0.946 |
+| 24 | `phi` | 0.313 | 12.0 | 3.4 | 5.4 | 0.877 |
+| 24 | `phi_tan` | 0.344 | 12.0 | 3.2 | 5.2 | 0.953 |
+
+## What this changes
+
+1. **There is no collapse in this generator, with or without the warm start.** Without any
+   projection and without credit ordering the leashed block still carried 92-97% of the supplied
+   motifs' intervention effects on every seed, and giving the free block twice the capacity did not
+   change that (0.946). The collapse the whole design was built to detect does not occur here, so
+   this benchmark cannot test the remedy. Either the generator is too favourable — strong, clearly
+   separated motifs and an analytic leashed solve that claims them first — or collapse needs
+   conditions this design does not create (near-duplicate or correlated features, much weaker
+   supplied effects, or a free block that can represent the supplied features exactly).
+2. **The prediction gain reported above was contingent on the warm start.** With `T0 = 0` the
+   advantage of residualisation disappears: 0.346 (`none`) vs 0.345 (`phi`) at 12 free filters, and
+   0.297 vs 0.313 at 24. The earlier 0.367 -> 0.261 improvement should therefore be attributed to
+   the combination of credit ordering and residualisation, not to residualisation alone.
+3. **The one finding that replicates across all four conditions is the credit effect of the tangent
+   term.** `phi` lowers the leashed credit share every time (-0.054 SE 0.027 with warm start;
+   -0.053 SE 0.016 at 12 free filters and -0.069 SE 0.029 at 24 without), losing on 0/5, 0/5 and 1/5
+   seeds respectively, while `phi_tan` is neutral to slightly positive (+0.005, -0.001, +0.006).
+   Residualising against the feature span alone reliably moves credit off the features; including
+   the feature tangent reliably does not.
+4. **`phi_tan` is not free of cost.** The 0.758 mean excess at 12 free filters is one divergent seed
+   (seed 1, excess 2.436; the other four are 0.295-0.400, i.e. comparable to `none`). The extended
+   design removes 384 columns' worth of the free block's variance while the supplied features are
+   still badly misspecified, and that appears able to destabilise the Gauss-Newton path.
+5. **One null leak.** At 24 free filters with `phi_tan`, the shuffled-response runs scored a mean of
+   0.4/12 supplied motifs as "recovered". Small, but not zero, so the intervention criterion is not
+   perfectly specific at that capacity.
+
+## Consequence for the research direction
+
+The next step is not a better projection but a generator in which collapse actually happens. Until a
+design is found where an unconstrained free block demonstrably takes credit from supplied features,
+the projection machinery is a solution without a demonstrated problem, and only its credit-assignment
+property (point 3) is supported.
