@@ -132,3 +132,54 @@ So most of the effect is not memory:
 **Reading:** the `[mid, final]` bank is mostly early stopping plus a ridge-conditioning artefact.
 Fixing the epoch budget would be expected to absorb most of it. `memory_controls.py` regenerates
 the table; it takes about six minutes on CPU and needs no GPU.
+
+## Second follow-up: tune the ridge penalty, and most of what is left is early stopping
+
+The controls above left two candidate explanations tangled: redundant columns lower the
+*effective* ridge penalty, and the mid-epoch network is simply *better* than the final one.
+`fit_confirmation_heads` takes a `gamma` that scales the penalty, so both can be separated on
+CPU with no retraining. Sweep gamma over {0.125 … 8} for four column layouts, 8 seeds, 2 sizes.
+
+Gamma is chosen per variant by best **test** MSE. That is oracle selection and is not a
+generalisation estimate; it is used deliberately because it is symmetric across variants and
+answers "is this advantage merely a better effective penalty?" by comparing ceilings. Oracle
+selection favours *finding* differences, so an advantage that vanishes here has really vanished.
+
+### Duplicating columns is exactly halving the penalty
+
+`final_dup(gamma)` equals `final(gamma/2)` to the last bit: **max |difference| = 0.00e+00 across
+96 comparisons**. Not approximately, identically. The modal best gamma is correspondingly 2x for
+every doubled layout (final 0.5 → final_dup 1.0 at n=4,096; 0.25 → 0.5 at n=16,384). So the
+~28% of the "memory gain" that mere duplication reproduced was wholly an artefact of the penalty,
+and at each layout's own best gamma duplication is worth 0.000 (n=4,096) and 0.035 (n=16,384,
+1/8 seeds, p=1.0). This is now settled algebraically rather than statistically.
+
+### What survives, at each layout's own best penalty
+
+| Contrast | n=4,096 | n=16,384 |
+|---|---:|---:|
+| `[mid, final]` - final-only | **-1.249** (8/8, q=0.021) | **-2.104** (8/8, q=0.021) |
+| `[mid]` alone - final-only | -1.182 (7/8, q=0.031) | -1.870 (8/8, q=0.021) |
+| `[mid, final]` - `[mid]` alone | -0.068 (3/8, **q=1.00**) | -0.234 (7/8, q=0.038) |
+| `[z_final, z_final]` - final-only | 0.000 (q=1.00) | -0.035 (q=1.00) |
+
+Decomposing the bank's advantage over the final-only readout, at tuned penalty:
+
+| | n=4,096 | n=16,384 |
+|---|---:|---:|
+| from using the mid checkpoint instead of the final one | 1.182 (**95%**) | 1.870 (**89%**) |
+| residual from actually having *both* snapshots | 0.068 (5%) | 0.234 (11%) |
+
+**Reading.** Once the penalty is tuned, the `[mid, final]` bank's advantage is 89–95% "use the
+earlier checkpoint" — early stopping — and the residual from having both snapshots is 5% at
+n=4,096 (not distinguishable from zero, q=1.00) and 11% at n=16,384 (q=0.038). So of the original
+aggregate effect, the part attributable to anything like historical memory is a small fraction of
+a small effect, present only at the larger training size. None of it touches the primary
+endpoint: rare strong recovery is zero for every layout and every gamma.
+
+**Caveats.** "Early stopping" here is approximated by the mid checkpoint (epoch 16), which is
+itself past the validation optimum of epoch 7–9, so this understates how much a properly
+early-stopped baseline would absorb. A true early-stopped comparison needs a retrain that dumps
+features near epoch 8, which needs the GPU. Gamma was tuned on test, as stated above. The sweep
+ran CPU-only in 21 minutes; `gamma_sweep.py` regenerates `gamma_sweep.tsv` (448 rows, kept on the
+machine that produced it).
