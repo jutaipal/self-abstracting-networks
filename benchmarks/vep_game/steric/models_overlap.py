@@ -27,6 +27,7 @@ import torch.nn.functional as F
 from pfmc2_geometry import (
     build_1d_clash_kernel,
     build_differentiable_3d_clash_kernel,
+    competitive_occupancy_1d_fast,
     competitive_occupancy_torch,
 )
 
@@ -44,13 +45,11 @@ def seqs_to_onehot(seqs: list[str], device: torch.device | str = 'cpu') -> torch
 
 def _compute_base_multiplicity(act_2m: torch.Tensor, width: int, seq_len: int, thr: float = 0.1) -> torch.Tensor:
     """Count simultaneously active (filter, strand, offset) windows covering each nucleotide (B, L)."""
-    # act_2m: (B, 2M, P) where P = L - W + 1 (or L if padded).
     active = (act_2m > thr).to(torch.float32).sum(dim=1, keepdim=True)  # (B, 1, P)
     B, _, P = active.shape
     if P == seq_len:
         kernel = torch.ones((1, 1, width), device=act_2m.device, dtype=torch.float32)
         return F.conv1d(active, kernel, padding=width // 2)[:, 0, :seq_len]
-    # Exact footprint coverage: an active window at start p covers bases [p, p + W - 1].
     kernel = torch.ones((1, 1, width), device=act_2m.device, dtype=torch.float32)
     return F.conv_transpose1d(active, kernel)[:, 0, :seq_len]
 
@@ -81,7 +80,6 @@ class ShortKmerCNN(nn.Module):
     def overlap_diagnostics(self, x: torch.Tensor) -> dict[str, Any]:
         _, h_fwd = self._encode_one(x)
         _, h_rev = self._encode_one(x.flip((1, 2)))
-        # Normalize activity scale relative to per-channel 90th percentile on batch so threshold is comparable.
         h = torch.cat([h_fwd, h_rev.flip(2)], dim=1)  # (B, 2C, L)
         scale = h.amax(dim=(0, 2), keepdim=True).clamp(min=1e-4)
         h_norm = h / scale
@@ -100,7 +98,7 @@ class MotifOccupancyNet(nn.Module):
     Modes:
       - 'unconstrained': p = sigmoid(E), no clash kernel (independent additive over positions & filters)
       - 'within_max':    p = sigmoid(E) then per-motif max over positions/strands (kills shifted self-flanks, no cross-filter exclusion)
-      - '1d_steric':     p = competitive_occupancy(E, C_1d) with naive 1D footprint |dp| <= 6
+      - '1d_steric':     p = competitive_occupancy_1d_fast(E, footprint_half=6)
       - '3d_learned':    p = competitive_occupancy(E, C_3d(pos, phi, r, R)) learned de novo (4 scalars/filter)
       - '3d_pfmc2':      p = competitive_occupancy(E, C_3d_fixed) using TFin3D PFMC2 geometry
     """
@@ -128,8 +126,12 @@ class MotifOccupancyNet(nn.Module):
         self.mode = mode
         self.max_dp = max_dp
         self.n_iters = n_iters
+        self.footprint_1d_half = footprint_1d_half
         self.use_dimer_coop = use_dimer_coop
         self.dimer_specs = dimer_specs or []
+        self.clash_scale: float = 1.0
+        self.warmup_within_max: bool = False
+        self.center_filters: bool = (init_pwms is None)
 
         self.conv = nn.Conv1d(4, n_motifs, width, bias=False)
         if init_pwms is not None:
@@ -140,27 +142,22 @@ class MotifOccupancyNet(nn.Module):
         else:
             nn.init.normal_(self.conv.weight, mean=0.0, std=0.45)
 
-        self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.9)))
+        self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.85)))
         if init_tau is not None:
             self.tau = nn.Parameter(torch.as_tensor(init_tau, dtype=torch.float32))
         else:
-            self.tau = nn.Parameter(torch.full((n_motifs,), 2.2))
+            self.tau = nn.Parameter(torch.full((n_motifs,), 3.5))
 
         self.head = nn.Linear(n_motifs, out_dim)
 
-        if mode == '1d_steric':
-            c1d = build_1d_clash_kernel(n_motifs, footprint_half=footprint_1d_half, max_dp=max_dp)
-            self.register_buffer('fixed_clash', torch.as_tensor(c1d, dtype=torch.float32))
-        elif mode == '3d_pfmc2':
+        if mode == '3d_pfmc2':
             assert fixed_clash_kernel is not None
-            # Crop center window to 2*max_dp+1 if larger for fast CPU/GPU conv1d.
             k_full = fixed_clash_kernel.shape[-1]
             c_mid = k_full // 2
             if c_mid > max_dp:
                 fixed_clash_kernel = fixed_clash_kernel[:, :, c_mid - max_dp:c_mid + max_dp + 1]
             self.register_buffer('fixed_clash', torch.as_tensor(fixed_clash_kernel, dtype=torch.float32))
         elif mode == '3d_learned':
-            # 4 scalars per filter parameterizing its B-DNA cylindrical pose (pos, phi, r, R).
             self.pose_pos = nn.Parameter(torch.full((n_motifs,), (width + 1.0) * 0.5) + torch.randn(n_motifs) * 0.5)
             self.pose_phi = nn.Parameter(torch.linspace(0.0, 2.0 * math.pi, n_motifs + 1)[:-1])
             self.pose_log_r = nn.Parameter(torch.full((n_motifs,), math.log(12.0)))
@@ -170,15 +167,14 @@ class MotifOccupancyNet(nn.Module):
             if self.dimer_specs:
                 self.dimer_head = nn.Linear(len(self.dimer_specs), out_dim, bias=False)
             else:
-                # De novo compact motif-width grazing-distance interaction head over non-clashing nearby pairs.
                 self.coop_proj = nn.Linear(n_motifs, 16, bias=False)
                 self.coop_conv = nn.Conv1d(16, 16, kernel_size=11, padding=5, groups=16, bias=False)
                 self.coop_head = nn.Linear(16, out_dim, bias=False)
 
     def _get_clash_kernel(self) -> torch.Tensor | None:
-        if self.mode in ('unconstrained', 'within_max'):
+        if self.mode in ('unconstrained', 'within_max', '1d_steric'):
             return None
-        if self.mode in ('1d_steric', '3d_pfmc2'):
+        if self.mode == '3d_pfmc2':
             return self.fixed_clash
         if self.mode == '3d_learned':
             pfm_pos = self.pose_pos.clamp(1.0, float(self.width))
@@ -191,7 +187,7 @@ class MotifOccupancyNet(nn.Module):
 
     def compute_occupancy(self, x: torch.Tensor) -> torch.Tensor:
         w = self.conv.weight
-        if self.conv.weight.requires_grad:
+        if self.center_filters:
             w = w - w.mean(dim=1, keepdim=True)
         filt = torch.cat([w, w.flip((1, 2))], dim=0)  # (2M, 4, W)
         scores = F.conv1d(x, filt)                     # (B, 2M, P)
@@ -199,16 +195,19 @@ class MotifOccupancyNet(nn.Module):
         alpha_2m = torch.cat([alpha, alpha], dim=0)[None, :, None]
         tau_2m = torch.cat([self.tau, self.tau], dim=0)[None, :, None]
         energy = alpha_2m * (scores - tau_2m)
+        if self.mode in ('unconstrained', 'within_max') or self.warmup_within_max:
+            return torch.sigmoid(energy.clamp(-12.0, 12.0))
+        if self.mode == '1d_steric':
+            return competitive_occupancy_1d_fast(
+                energy, footprint_half=self.footprint_1d_half, n_iters=self.n_iters, clash_scale=self.clash_scale
+            )
         clash = self._get_clash_kernel()
-        if clash is None:
-            return torch.sigmoid(energy.clamp(-20.0, 20.0))
-        return competitive_occupancy_torch(energy, clash, n_iters=self.n_iters)
+        return competitive_occupancy_torch(energy, clash, n_iters=self.n_iters, clash_scale=self.clash_scale)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         p = self.compute_occupancy(x)  # (B, 2M, P)
         M = self.M
-        if self.mode == 'within_max':
-            # Hard/sharp max over positions & strands per motif (kills same-filter flanks, allows cross-filter overlap).
+        if self.mode == 'within_max' or self.warmup_within_max:
             p_u = p.unflatten(1, (2, M))
             occ_m = p_u.amax(dim=(1, 3))
         else:
@@ -238,9 +237,8 @@ class MotifOccupancyNet(nn.Module):
     def overlap_diagnostics(self, x: torch.Tensor) -> dict[str, Any]:
         p = self.compute_occupancy(x)
         if self.mode == 'within_max':
-            # Only the winning position/strand per motif actually contributes to the readout.
             B, _, P = p.shape
-            p_u = p.unflatten(1, (2, self.M))  # (B, 2, M, P)
+            p_u = p.unflatten(1, (2, self.M))
             flat = p_u.permute(0, 2, 1, 3).reshape(B, self.M, 2 * P)
             idx = flat.argmax(dim=2, keepdim=True)
             mask = torch.zeros_like(flat).scatter_(2, idx, 1.0)
@@ -282,6 +280,8 @@ class SanMatrixNet(nn.Module):
         self.use_3d_steric = use_3d_steric
         self.max_dp = max_dp
         self.n_iters = n_iters
+        self.clash_scale: float = 1.0
+        self.warmup_within_max: bool = False
         self.register_buffer('anchor', anchor.clone(), persistent=False)
 
         self.conv = nn.Conv1d(4, n_motifs, width, bias=False)
@@ -290,8 +290,8 @@ class SanMatrixNet(nn.Module):
         self.private = nn.Parameter(torch.zeros(n_motifs, out_dim))
 
         if use_3d_steric:
-            self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.9)))
-            self.tau = nn.Parameter(torch.full((n_motifs,), 2.2))
+            self.log_alpha = nn.Parameter(torch.full((n_motifs,), math.log(0.85)))
+            self.tau = nn.Parameter(torch.full((n_motifs,), 3.5))
             self.pose_pos = nn.Parameter(torch.full((n_motifs,), (width + 1.0) * 0.5) + torch.randn(n_motifs) * 0.5)
             self.pose_phi = nn.Parameter(torch.linspace(0.0, 2.0 * math.pi, n_motifs + 1)[:-1])
             self.pose_log_r = nn.Parameter(torch.full((n_motifs,), math.log(12.0)))
@@ -312,6 +312,10 @@ class SanMatrixNet(nn.Module):
         alpha_2m = torch.cat([alpha, alpha], dim=0)[None, :, None]
         tau_2m = torch.cat([self.tau, self.tau], dim=0)[None, :, None]
         energy = alpha_2m * (s - tau_2m)
+        if self.warmup_within_max:
+            p = torch.sigmoid(energy.clamp(-12.0, 12.0))
+            z = p.unflatten(1, (2, self.M)).amax(dim=(1, 3))
+            return z, p
         clash = build_differentiable_3d_clash_kernel(
             self.pose_pos.clamp(1.0, float(self.width)),
             self.pose_phi,
@@ -321,7 +325,7 @@ class SanMatrixNet(nn.Module):
             max_dp=self.max_dp,
             soft_temp_A=2.0,
         )
-        p = competitive_occupancy_torch(energy, clash, n_iters=self.n_iters)
+        p = competitive_occupancy_torch(energy, clash, n_iters=self.n_iters, clash_scale=self.clash_scale)
         z = p[:, :self.M, :].sum(dim=2) + p[:, self.M:, :].sum(dim=2)
         return z, p
 

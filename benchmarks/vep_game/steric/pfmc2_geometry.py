@@ -354,8 +354,9 @@ def build_differentiable_3d_clash_kernel(
 def competitive_occupancy_torch(
     energy: torch.Tensor,
     clash_kernel: torch.Tensor,
-    n_iters: int = 6,
+    n_iters: int = 4,
     damping: float = 0.5,
+    clash_scale: float = 1.0,
 ) -> torch.Tensor:
     """Differentiable competitive steric occupancy solver via exact clique-Langmuir fixed point.
 
@@ -364,17 +365,45 @@ def competitive_occupancy_torch(
       - Exact on every disjoint clique: p_i = sigma(E_i) * (1 - sum_{j != i} C_ij p_j)
         has fixed point p_i = a_i / (1 + sum_{k in clique} a_k).
       - On chains / overlapping 3D graphs, strong sites suppress weak flanking neighbors
-        and free non-clashing downstream sites in ~4-6 damped conv1d steps.
+        and free non-clashing downstream sites in a few damped conv1d steps.
     """
-    pad = clash_kernel.shape[-1] // 2
-    e_clamped = energy.clamp(-20.0, 20.0)
+    e_clamped = energy.clamp(-12.0, 12.0)
     sig = torch.sigmoid(e_clamped)
+    if clash_scale <= 0.0:
+        return sig
+    pad = clash_kernel.shape[-1] // 2
     a = torch.exp(e_clamped)
-    # Initialize at exact 1-step clique Langmuir normalization.
-    comp0 = F.conv1d(a, clash_kernel, padding=pad)
+    comp0 = clash_scale * F.conv1d(a, clash_kernel, padding=pad)
     p = a / (1.0 + a + comp0)
     for _ in range(n_iters):
-        blocked = F.conv1d(p, clash_kernel, padding=pad)
+        blocked = clash_scale * F.conv1d(p, clash_kernel, padding=pad)
+        free = torch.clamp(1.0 - blocked, min=0.0, max=1.0)
+        p_next = sig * free
+        p = (1.0 - damping) * p + damping * p_next
+    return p
+
+
+def competitive_occupancy_1d_fast(
+    energy: torch.Tensor,
+    footprint_half: int = 6,
+    n_iters: int = 4,
+    damping: float = 0.5,
+    clash_scale: float = 1.0,
+) -> torch.Tensor:
+    """Exact O(M) equivalent of competitive_occupancy_torch for uniform 1D footprint |dp| <= footprint_half."""
+    e_clamped = energy.clamp(-12.0, 12.0)
+    sig = torch.sigmoid(e_clamped)
+    if clash_scale <= 0.0:
+        return sig
+    k = 2 * footprint_half + 1
+    ones = torch.ones((1, 1, k), device=energy.device, dtype=energy.dtype)
+    a = torch.exp(e_clamped)
+    tot_a = F.conv1d(a.sum(dim=1, keepdim=True), ones, padding=footprint_half)
+    comp0 = clash_scale * (tot_a - a).clamp(min=0.0)
+    p = a / (1.0 + a + comp0)
+    for _ in range(n_iters):
+        tot_p = F.conv1d(p.sum(dim=1, keepdim=True), ones, padding=footprint_half)
+        blocked = clash_scale * (tot_p - p).clamp(min=0.0)
         free = torch.clamp(1.0 - blocked, min=0.0, max=1.0)
         p_next = sig * free
         p = (1.0 - damping) * p + damping * p_next

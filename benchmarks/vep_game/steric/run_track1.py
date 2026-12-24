@@ -1,9 +1,14 @@
 """Track 1 runner: Evaluate overlap rules, 3D steric competition, and clutter on PFMC2-3D-VEP.
 
-Trains all model variants across multiple seeds on identical splits, evaluates all four VEP cells
-via the unified evaluator (`evaluate_native` + `evaluate_ensemble_stability`), verifies native vs.
-GAME HTTP equivalence on a trained checkpoint, measures local filter-overlap multiplicity and its
-correlation with neutral-SNV clutter, and records wall-clock time, parameter count, and peak memory.
+Supports two clean experiments on the exact same PFMC2-3D-VEP bundle:
+  - Experiment 1A (overlap-rule isolation with calibrated PFMC2 PWMs, zero de novo confound):
+      pfmc2_unconstrained, pfmc2_within_max, pfmc2_1d_steric, pfmc2_3d_steric, pfmc2_3d_steric_coop
+  - Experiment 1B (de novo discovery from random filters):
+      short_kmer_cnn, motif_unconstrained, motif_within_max, motif_1d_steric_cold,
+      motif_1d_steric_staged, motif_3d_learned_staged, motif_3d_pfmc2_prior_staged,
+      san_net_matrix, san_net_matrix_3d_staged
+
+Saves incremental JSON/TSV after every model and supports `--resume`.
 """
 from __future__ import annotations
 
@@ -95,35 +100,56 @@ def make_model(
     pfmc2_dimers: list[dict],
     n_motifs: int = 24,
     width: int = 14,
-) -> nn.Module:
-    if name == 'short_kmer_cnn':
-        return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5)
-    if name == 'motif_unconstrained':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained')
-    if name == 'motif_within_max':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max')
-    if name == 'motif_1d_steric':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
-                                 max_dp=8, n_iters=2, footprint_1d_half=6)
-    if name == 'motif_3d_learned':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
-                                 max_dp=8, n_iters=2)
-    if name == 'motif_3d_learned_coop':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
-                                 max_dp=8, n_iters=2, use_dimer_coop=True)
-    if name == 'motif_3d_pfmc2_prior':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
-                                 max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash)
-    if name == 'motif_3d_pfmc2_full':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
+) -> tuple[nn.Module, bool]:
+    """Return (model, use_staged_steric)."""
+    # --- Experiment 1A: Supplied calibrated PFMC2 PWMs (isolates overlap rule cleanly) ---
+    if name == 'pfmc2_unconstrained':
+        return MotifOccupancyNet(out_dim, len(pfmc2_pwms), width, mode='unconstrained',
+                                 init_pwms=pfmc2_pwms, freeze_pwms=True, init_tau=pfmc2_tau), False
+    if name == 'pfmc2_within_max':
+        return MotifOccupancyNet(out_dim, len(pfmc2_pwms), width, mode='within_max',
+                                 init_pwms=pfmc2_pwms, freeze_pwms=True, init_tau=pfmc2_tau), False
+    if name == 'pfmc2_1d_steric':
+        return MotifOccupancyNet(out_dim, len(pfmc2_pwms), width, mode='1d_steric',
+                                 max_dp=8, n_iters=4, footprint_1d_half=6,
+                                 init_pwms=pfmc2_pwms, freeze_pwms=True, init_tau=pfmc2_tau), False
+    if name == 'pfmc2_3d_steric':
+        return MotifOccupancyNet(out_dim, len(pfmc2_pwms), width, mode='3d_pfmc2',
                                  max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash,
-                                 init_pwms=pfmc2_pwms, freeze_pwms=False,
-                                 init_tau=pfmc2_tau, use_dimer_coop=True, dimer_specs=pfmc2_dimers)
+                                 init_pwms=pfmc2_pwms, freeze_pwms=True, init_tau=pfmc2_tau), False
+    if name == 'pfmc2_3d_steric_coop':
+        return MotifOccupancyNet(out_dim, len(pfmc2_pwms), width, mode='3d_pfmc2',
+                                 max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash,
+                                 init_pwms=pfmc2_pwms, freeze_pwms=True, init_tau=pfmc2_tau,
+                                 use_dimer_coop=True, dimer_specs=pfmc2_dimers), False
+
+    # --- Experiment 1B: De novo discovery (random filter initialization) ---
+    if name == 'short_kmer_cnn':
+        return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5), False
+    if name == 'motif_unconstrained':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained'), False
+    if name == 'motif_within_max':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max'), False
+    if name == 'motif_1d_steric_cold':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
+                                 max_dp=8, n_iters=2, footprint_1d_half=6), False
+    if name == 'motif_1d_steric_staged':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
+                                 max_dp=8, n_iters=2, footprint_1d_half=6), 'unconstrained_warm'
+    if name == 'motif_1d_steric_maxwarm':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
+                                 max_dp=8, n_iters=2, footprint_1d_half=6), 'maxwarm'
+    if name == 'motif_3d_learned_maxwarm':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
+                                 max_dp=8, n_iters=2), 'maxwarm'
+    if name == 'motif_3d_pfmc2_prior_maxwarm':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
+                                 max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash), 'maxwarm'
     if name == 'san_net_matrix':
-        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False)
-    if name == 'san_net_matrix_3d':
+        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False), 'none'
+    if name == 'san_net_matrix_3d_maxwarm':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width,
-                            use_3d_steric=True, max_dp=8, n_iters=2)
+                            use_3d_steric=True, max_dp=8, n_iters=2), 'maxwarm'
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -134,23 +160,52 @@ def train_one(
     x_va: torch.Tensor,
     y_va: torch.Tensor,
     seed: int,
-    epochs: int = 80,
+    epochs: int = 45,
     batch_size: int = 128,
-    lr: float = 8e-3,
+    lr: float = 1.2e-2,
     weight_decay: float = 1e-4,
+    staged_steric: str | bool = 'none',
 ) -> dict:
+    if staged_steric is True:
+        staged_steric = 'unconstrained_warm'
+    elif staged_steric is False:
+        staged_steric = 'none'
     torch.manual_seed(seed)
     np.random.seed(seed)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
 
     n = x_tr.shape[0]
     best_val = float('inf')
     best_state = None
     best_epoch = 0
+    warm_end = max(1, (2 * epochs) // 5)
+    ramp_end = max(warm_end + 1, (3 * epochs) // 5)
     t0 = time.perf_counter()
 
     for ep in range(1, epochs + 1):
+        if staged_steric == 'maxwarm':
+            if ep <= warm_end:
+                model.warmup_within_max = True
+                model.clash_scale = 0.0
+            else:
+                model.warmup_within_max = False
+                model.clash_scale = 1.0
+        elif staged_steric == 'unconstrained_warm' and hasattr(model, 'clash_scale'):
+            model.warmup_within_max = False
+            if ep <= warm_end:
+                model.clash_scale = 0.0
+            elif ep < ramp_end:
+                model.clash_scale = float(ep - warm_end) / float(ramp_end - warm_end)
+            else:
+                model.clash_scale = 1.0
+        else:
+            if hasattr(model, 'warmup_within_max'):
+                model.warmup_within_max = False
+            if hasattr(model, 'clash_scale'):
+                model.clash_scale = 1.0
+
         model.train()
         perm = torch.randperm(n)
         for i in range(0, n, batch_size):
@@ -159,11 +214,13 @@ def train_one(
             pred = model(x_tr[idx])
             loss = F.mse_loss(pred, y_tr[idx])
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            torch.nn.utils.clip_grad_norm_(params, 5.0)
             opt.step()
         sched.step()
 
-        if ep % 2 == 0 or ep == epochs:
+        # Select checkpoint only once full steric competition is active.
+        can_select = (staged_steric == 'none') or (staged_steric == 'maxwarm' and ep > warm_end) or (ep >= ramp_end)
+        if can_select and (ep % 2 == 0 or ep == epochs):
             model.eval()
             with torch.no_grad():
                 v_loss = float(F.mse_loss(model(x_va), y_va).item())
@@ -175,6 +232,10 @@ def train_one(
     train_s = time.perf_counter() - t0
     if best_state is not None:
         model.load_state_dict(best_state)
+    if hasattr(model, 'warmup_within_max'):
+        model.warmup_within_max = False
+    if hasattr(model, 'clash_scale'):
+        model.clash_scale = 1.0
     model.eval()
     return dict(train_s=round(train_s, 3), best_val_mse=round(best_val, 5), best_epoch=best_epoch)
 
@@ -185,7 +246,6 @@ def compute_overlap_clutter_corr(model: nn.Module, bundle, var_deltas: dict[str,
     x_te = seqs_to_onehot(test_seqs)
     diag = model.overlap_diagnostics(x_te)
 
-    # Correlate local filter-overlap multiplicity at variant pos with |delta_y_hat| on test neutral SNVs.
     neutral_rows = [r for r in bundle.variants if r['split'] == 'test_locus' and r['kind'] == 'neutral_bg' and r['variant_id'] in var_deltas]
     corr_mult_clutter = None
     flank_clash_mult = None
@@ -193,7 +253,7 @@ def compute_overlap_clutter_corr(model: nn.Module, bundle, var_deltas: dict[str,
     if neutral_rows:
         uniq_refs = list({r['ref_seq'] for r in neutral_rows})
         ref_idx = {s: i for i, s in enumerate(uniq_refs)}
-        ref_mult = model.overlap_diagnostics(seqs_to_onehot(uniq_refs))['per_pos_multiplicity'].numpy()  # (U, L)
+        ref_mult = model.overlap_diagnostics(seqs_to_onehot(uniq_refs))['per_pos_multiplicity'].numpy()
         mult_vals, abs_deltas = [], []
         fc_m, dist_m = [], []
         for r in neutral_rows:
@@ -258,6 +318,28 @@ def _extract_row(name: str, per_seed: list[dict], ens: dict, n_params: int) -> d
     )
 
 
+def _save_state(out_dir: Path, bundle_manifest: dict, epochs: int, seeds: list[int],
+                game_check: dict | None, all_results: dict[str, dict]) -> None:
+    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+    summary_rows = [v['summary'] for v in all_results.values()]
+    out_json = out_dir / 'track1_results.json'
+    out_tsv = out_dir / 'track1_results.tsv'
+    out_json.write_text(json.dumps(dict(
+        bundle_manifest=bundle_manifest,
+        epochs=epochs,
+        seeds=seeds,
+        peak_rss_mb=round(peak_mb, 1),
+        game_equivalence_check=game_check,
+        summary_table=summary_rows,
+        models=all_results,
+    ), indent=2))
+    if summary_rows:
+        with out_tsv.open('w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()), delimiter='\t')
+            w.writeheader()
+            w.writerows(summary_rows)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description='Run Track 1 PFMC2-3D-VEP overlap-rule comparison')
     p.add_argument('--bundle', type=Path, required=True)
@@ -265,19 +347,25 @@ def main() -> None:
     p.add_argument('--epochs', type=int, default=45)
     p.add_argument('--lr', type=float, default=1.2e-2)
     p.add_argument('--seeds', type=int, nargs='+', default=[101, 102, 103])
+    p.add_argument('--resume', action='store_true')
     p.add_argument('--models', nargs='+', default=[
+        'pfmc2_unconstrained',
+        'pfmc2_within_max',
+        'pfmc2_1d_steric',
+        'pfmc2_3d_steric',
+        'pfmc2_3d_steric_coop',
         'short_kmer_cnn',
         'motif_unconstrained',
         'motif_within_max',
-        'motif_1d_steric',
-        'motif_3d_learned',
-        'motif_3d_learned_coop',
-        'motif_3d_pfmc2_prior',
-        'motif_3d_pfmc2_full',
+        'motif_1d_steric_cold',
+        'motif_1d_steric_staged',
+        'motif_3d_learned_staged',
+        'motif_3d_pfmc2_prior_staged',
         'san_net_matrix',
-        'san_net_matrix_3d',
+        'san_net_matrix_3d_staged',
     ])
     args = p.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
 
     if not (args.bundle / 'manifest.json').exists():
         build_pfmc2_3d_vep(args.bundle)
@@ -289,18 +377,26 @@ def main() -> None:
     pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers = _load_pfmc2_panel(args.bundle)
 
     all_results: dict[str, dict] = {}
-    summary_rows: list[dict] = []
     game_check: dict | None = None
+    out_json = args.out_dir / 'track1_results.json'
+    if args.resume and out_json.exists():
+        prev = json.loads(out_json.read_text())
+        all_results = prev.get('models', {})
+        game_check = prev.get('game_equivalence_check')
 
     for mname in args.models:
+        if args.resume and mname in all_results:
+            print(f'[{mname:27s}] skipped (already in track1_results.json)', flush=True)
+            continue
         per_seed = []
         seed_seq_preds, seed_var_deltas, seed_ins_deltas = [], [], []
         n_params = 0
         for sd in args.seeds:
             torch.manual_seed(sd)
-            model = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
+            model, staged = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-            tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=sd, epochs=args.epochs, lr=args.lr)
+            tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=sd, epochs=args.epochs,
+                                lr=args.lr, staged_steric=staged)
 
             def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
                 with torch.no_grad():
@@ -314,7 +410,7 @@ def main() -> None:
             seed_var_deltas.append(ev['raw']['var_deltas'])
             seed_ins_deltas.append(ev['raw']['ins_deltas'])
 
-            if game_check is None and mname == 'motif_3d_learned':
+            if game_check is None and mname in ('pfmc2_3d_steric_coop', 'motif_3d_learned_staged'):
                 eq = verify_native_game_equivalence(args.bundle, predict_fn)
                 game_check = dict(
                     model=f'{mname}_s{sd}',
@@ -326,39 +422,22 @@ def main() -> None:
 
         ens = evaluate_ensemble_stability(bundle, seed_seq_preds, seed_var_deltas, seed_ins_deltas)
         row = _extract_row(mname, per_seed, ens, n_params)
-        summary_rows.append(row)
         all_results[mname] = dict(
             n_params=n_params,
             summary=row,
             ensemble={k: v for k, v in ens.items() if k != 'ensemble_scores'},
             per_seed=per_seed,
         )
+        _save_state(args.out_dir, bundle.manifest, args.epochs, args.seeds, game_check, all_results)
         print(
-            f"[{mname:22s}] seq_r={row['seq_r']:.3f} snv_r={row['snv_r']:.3f} slope={row['snv_slope']:.3f} "
-            f"compat3d_r={row['compat3d_snv_r']:.3f} neut_rms={row['neut_rms']:.3f} "
-            f"(clash={row['flank_clash_rms']:.3f} dist={row['distant_rms']:.3f}) "
-            f"clt={row['clt_ratio_uni']:.2f} mult={row['base_mult']:.2f} "
-            f"flip={row['sign_flip_rate']:.3f} t={row['train_s']:.1f}s",
+            f"[{mname:27s}] seq_r={row['seq_r']:.3f} snv_r={row['snv_r']:.3f} slope={row['snv_slope']:.3f} "
+            f"compat3d_r={row['compat3d_snv_r']:.3f} dimer_r={row['dimer_snv_r']:.3f} "
+            f"neut={row['neut_rms']:.3f} (clash={row['flank_clash_rms']:.3f} dist={row['distant_rms']:.3f}) "
+            f"clt={row['clt_ratio_uni']:.2f} mult={row['base_mult']:.2f} flip={row['sign_flip_rate']:.3f} t={row['train_s']:.1f}s",
             flush=True,
         )
 
-    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
-    out_json = args.out_dir / 'track1_results.json'
-    out_tsv = args.out_dir / 'track1_results.tsv'
-    out_json.write_text(json.dumps(dict(
-        bundle_manifest=bundle.manifest,
-        epochs=args.epochs,
-        seeds=args.seeds,
-        peak_rss_mb=round(peak_mb, 1),
-        game_equivalence_check=game_check,
-        summary_table=summary_rows,
-        models=all_results,
-    ), indent=2))
-    with out_tsv.open('w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(summary_rows[0].keys()), delimiter='\t')
-        w.writeheader()
-        w.writerows(summary_rows)
-    print(f'Wrote {out_tsv} and {out_json} (peak RSS {peak_mb:.1f} MB)', flush=True)
+    print(f'Completed requested models. Saved {args.out_dir / "track1_results.tsv"}', flush=True)
 
 
 if __name__ == '__main__':
