@@ -395,6 +395,8 @@ def main() -> None:
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda')
     parser.add_argument('--mode', choices=['independent', 'aligned', 'opposed'], default='independent')
     parser.add_argument('--batch', type=int, default=None, help='Override batch size')
+    parser.add_argument('--epochs', type=int, default=None, help='Override epoch budget')
+    parser.add_argument('--arms', default=None, help='Comma-separated subset of arms to run')
     parser.add_argument('--lam', type=float, default=0.75, help='Max reversible suppression strength in [0, 1)')
     parser.add_argument('--rho', type=float, default=0.80, help='Historical feedback EMA retention in [0, 1)')
     parser.add_argument('--beta', type=float, default=0.50, help='Combined feedback direct blend weight in [0, 1]')
@@ -403,6 +405,8 @@ def main() -> None:
     cfg, sizes, seeds = stage_plan(args.stage)
     if args.batch is not None:
         cfg['batch'] = args.batch
+    if args.epochs is not None:
+        cfg['epochs'] = args.epochs
 
     if args.device == 'cuda' and not torch.cuda.is_available():
         raise SystemExit('CUDA unavailable. Check NVIDIA driver and PyTorch CUDA installation.')
@@ -413,7 +417,8 @@ def main() -> None:
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
 
-    grid = [(s, n, k, arm) for s in seeds for n in sizes for k in (0, 1) for arm in ARM_ORDER]
+    arms = ARM_ORDER if args.arms is None else [a for a in ARM_ORDER if a in set(args.arms.split(','))]
+    grid = [(s, n, k, arm) for s in seeds for n in sizes for k in (0, 1) for arm in arms]
     root = args.out.resolve() / args.mode / args.stage
     root.mkdir(parents=True, exist_ok=True)
 
@@ -442,7 +447,7 @@ def main() -> None:
         mode=args.mode,
         cfg=cfg,
         hyperparams=dict(lam=args.lam, rho=args.rho, beta=args.beta),
-        arms=ARM_ORDER,
+        arms=arms,
         grid=[list(j) for j in grid],
         source=DIGEST,
         torch=str(torch.__version__),
