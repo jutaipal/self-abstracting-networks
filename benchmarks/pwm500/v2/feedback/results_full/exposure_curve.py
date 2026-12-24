@@ -11,8 +11,13 @@ Python rather than the pinned venv:
     python exposure_curve.py RUN_ROOT [OUT_DIR]
     e.g. python exposure_curve.py ~/pwm500-v2-feedback/independent/full .
 
-Writes exposure_curve.svg, exposure_curve.tsv, and a working PNG under .cache/ for
-checking. NOT YET RUN: written while the machine holding the data was disconnected.
+Only STRONG effects are plotted. A "hit" requires the recovered signed effect to reach
+half the true weight (sequence.py line 146), and median |weight| is 6.80 for strong
+motifs against 1.515 for weak, so the bar is 3.40 against 0.76. Weak sensitivity is
+therefore measured against a far lower bar and is not a visual peer of strong
+sensitivity; both are kept in exposure_curve.tsv but only strong is drawn.
+
+Writes exposure_curve.svg, exposure_curve.tsv, and a working PNG under .cache/.
 """
 import os, sys, glob
 import numpy as np, pandas as pd
@@ -64,46 +69,44 @@ for k, v in counts.items():
           f'frac>=50={np.mean(v >= 50):.3f}')
 
 apply_figure_style()
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 2.9), layout='constrained')
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 2.9), layout='constrained')
 
 xs = np.arange(len(BUCKETS))
-for kind, colour in (('strong', TEAL), ('weak', OCHRE)):
-    for perm, style in ((0, '-'), (1, ':')):
-        s = curve[(curve.kind == kind) & (curve.perm == perm)].set_index('bucket').sensitivity
-        ax.plot(xs, [s.get(l, np.nan) for _, _, l in BUCKETS], style, color=colour,
-                marker='o' if perm == 0 else None, ms=3.5, lw=1.4 if perm == 0 else 1.0)
-s = curve[(curve.kind == 'strong') & (curve.perm == 0)].set_index('bucket').sensitivity
-ax.annotate('strong effects', (xs[-1], s.get('50+', 0)), xytext=(-2, 6),
-            textcoords='offset points', color=TEAL, ha='right', fontsize=8)
-s = curve[(curve.kind == 'weak') & (curve.perm == 0)].set_index('bucket').sensitivity
-ax.annotate('weak effects', (xs[-1], s.get('50+', 0)), xytext=(-2, -12),
-            textcoords='offset points', color=OCHRE, ha='right', fontsize=8)
-ax.annotate('permuted labels (dotted)', (0.02, 0.9), xycoords='axes fraction',
-            color=GREY, fontsize=8)
+for perm, colour, style, lab in ((0, TEAL, '-', 'genuine labels'), (1, GREY, ':', 'permuted labels')):
+    s = curve[(curve.kind == 'strong') & (curve.perm == perm)].set_index('bucket').sensitivity
+    ys = [s.get(l, np.nan) for _, _, l in BUCKETS]
+    ax.plot(xs, ys, style, color=colour, marker='o' if perm == 0 else None, ms=3.5,
+            lw=1.5 if perm == 0 else 1.0)
+    if perm == 0:
+        ax.annotate(lab, (xs[-1], ys[-1]), xytext=(-4, 6), textcoords='offset points',
+                    color=colour, ha='right', fontsize=8)
+    else:
+        ax.annotate(lab, (xs[2], ys[2]), xytext=(0, 6), textcoords='offset points',
+                    color=colour, ha='center', fontsize=8)
 ax.set_xticks(xs); ax.set_xticklabels([l for _, _, l in BUCKETS])
 ax.set_xlabel('Times the motif was inserted during training')
-ax.set_ylabel('Sensitivity')
-ax.set_title('Detection needs about 50 insertions')
+ax.set_ylabel('Strong-effect sensitivity')
+ax.set_title('Recovery needs about 50 insertions')
 ax.margins(0.06)
+ax.set_ylim(-0.005, 0.105)
 panel_letter(ax, 'a')
 
-order = ['rare_strong', 'common_strong', 'rare_weak', 'common_weak']
-order = [k for k in order if k in counts]
-pos = np.arange(len(order))
+order = [k for k in ('rare_strong', 'common_strong', 'rare_weak', 'common_weak') if k in counts]
+rng = np.random.default_rng(0)
 for i, k in enumerate(order):
     v = np.clip(counts[k], 0.5, None)
-    bx.scatter(np.full(v.size, i) + np.random.default_rng(0).normal(0, 0.06, v.size), v,
-               s=3, alpha=0.25, lw=0,
+    bx.scatter(i + rng.normal(0, 0.07, v.size), v, s=3, alpha=0.2, lw=0,
                color=TEAL if 'strong' in k else OCHRE)
-    bx.plot([i - 0.22, i + 0.22], [np.median(v)] * 2, color='#222222', lw=1.6, zorder=3)
-bx.axhline(50, color=SLATE, lw=1.0, ls='--')
-bx.annotate('detection threshold', (len(order) - 0.5, 55), color=SLATE, fontsize=8, ha='right')
+    bx.plot([i - 0.24, i + 0.24], [np.median(v)] * 2, color='#222222', lw=1.6, zorder=3)
+bx.axhline(50, color=SLATE, lw=1.0, ls='--', zorder=2)
+bx.annotate('50 insertions', (-0.42, 72), color=SLATE, fontsize=8, ha='left', va='bottom')
 bx.set_yscale('log')
 bx.set_yticks([1, 10, 100, 1000]); bx.set_yticklabels(['1', '10', '100', '1k'])
-bx.set_xticks(pos); bx.set_xticklabels([k.replace('_', '\n') for k in order])
+bx.set_xticks(np.arange(len(order)))
+bx.set_xticklabels([k.replace('_', '\n') for k in order])
 bx.set_ylabel('Insertions during training')
 bx.set_title('No rare motif reaches it')
-bx.margins(0.06)
+bx.margins(0.08)
 panel_letter(bx, 'b')
 
 svg = os.path.join(OUT, 'exposure_curve.svg')
