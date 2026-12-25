@@ -130,3 +130,37 @@ Full raw outputs: [`nucleosome_benchmark_results.json`](nucleosome_benchmark_res
 - **Expected distributed micro-wiggle trade-off**: on naked DNA (`vep_3d_cooccupancy`), even a small `alpha_nuc = 0.015` introduces ~`1e-5` distributed sequence-wide perturbations when a background mutation alters GC/dinucleotide balance, reducing the strict `< 1e-7` exact-zero neutral SNV fraction from `96% → 21%` while leaving `null_rms` (`0.0172`) and `null_med` (`0.0000`) unchanged.
 - **Single-seed DREAM caveat**: on `exp_dream_demo`, `sfr_c10_with_nuc` gained `+0.020 R²` (`0.298 → 0.318`) with `w_polyA` rising to `+1.06`, but `alpha_nuc` remained small (`0.020`) and the gain is within typical single-seed de-novo SGD variance (`~±0.015 R²`, cf. `0.322` in Section 3 under a different RNG stream); multi-seed runs on longer genomic sequences (> 150 bp, where full 147-bp nucleosome positioning operates) are needed to quantify the true in-vivo nucleosome gain.
 
+## 6. Full-Dataset 147-bp Flanked Nucleosome Audit (`no_nuc` vs `flat_nuc` vs `spec_nuc`)
+
+To test whether a full **147-bp nucleosome** (`nuc_half_window = 73`) masking an 80-bp variable insert produces a measurable effect across the entire datasets — and to separate **sequence-blind 147-bp steric masking + Mirny multi-TF collaborative eviction (`flat_nuc`, `w_gc = w_polyA = w_rot = 0` frozen)** from **intrinsic nucleosome sequence specificity (`spec_nuc`)** — we updated [`SearchFloorReservoirC10Net`](search_floor_models.py) and [`NucleosomeCompetitionField`](search_floor_models.py) with:
+1. **Constant 100-bp flanks (`left_flank`, `right_flank`, `280 bp` total)** so every 147-bp dyad overlapping the 80-bp insert wraps continuous DNA (zero artificial zero-padding): DREAM preserves its exact 17-bp 5' (`TGCATTTTTTTCACATC`) and 13-bp 3' (`GGTTACGGCTGTT`) assay flanks extended to 100 bp; Sahu uses RC-symmetric 100-bp neutral flanks.
+2. **Separated chemical potential `mu_nuc` and coupling gate `alpha_nuc`**: `calibrate_search_floor_from_dna` initializes `mu_nuc` to unlabeled training `median(log Z_TF_window)` so `cov_nuc` starts responsive near `~0.5` even with `K = 32–48` TFs (eliminating dead-sigmoid saturation at `cov = 0.0005`), while `alpha_nuc` starts low (`0.05`) and scales both `B_nuc` and `w_nuc_basal`.
+
+Full raw outputs: [`flanked_nucleosome_full_results.json`](flanked_nucleosome_full_results.json), [`flanked_nucleosome_full.log`](flanked_nucleosome_full.log), [`run_flanked_nucleosome_full.py`](run_flanked_nucleosome_full.py), and [`run_flanked_sahu_full.py`](run_flanked_sahu_full.py).
+
+### 6.1 Model-Free Dataset-Wide 147-bp Biophysical Scan
+- **Full DREAM (`N = 5,197` intact unique yeast promoters, real flanks extended to 100 bp)**:
+  - Strong composition/NDR signal in the data itself: 147-bp `f_gc` has `r = +0.3551` (`t = +27.37`); controlling for GC in standardized multiple regression, **`f_polyA` has a strong positive partial effect (`β_gc = +1.616`, `β_polyA = +0.962`)**, while 10.5-bp rotational phasing is null (`β_rot = +0.0002`).
+  - A 5-feature 147-bp nucleosome-ONLY ridge predictor explains **`r = 0.4074`, `R² = 0.1653`** on held-out DREAM test promoters.
+- **Full Sahu (`N = 30,000`: 15,000 `a_signal.seq` + 15,000 `80bpshuffled.seq`)**:
+  - Marginal composition is near chance: `f_gc` `AUROC = 0.4979` (`z = -0.47`), `f_polyA` `AUROC = 0.5084` (`z = +2.15`).
+  - **Positional confounder caught**: `a_signal.seq` has anchored positional GC/AT shifts across positions `0..79` (e.g. `pos 16..23: +3.67%` GC, `pos 64..71: -5.17%` GC), which creates a spurious spatial-mean 10.5-bp cosine score (`AUROC = 0.5784`).
+  - Controlling for positional and dinucleotide composition via translation-invariant per-sequence FFT (`n_fft = 105`, `k = 10` = exact `10.5 bp`, `N = 15,000` vs exact dinucleotide shuffles) leaves a real but weak **`+4.6%` power enrichment (`ratio = 1.0460`, `z = +3.97`)**.
+
+### 6.2 Full-Dataset 3-Way Model Comparison (`100-bp flanks`, `147-bp nucleosome`, `init_alpha_nuc = 0.05`)
+
+| Dataset | Arm | Params | Fit (s) | Primary Test Metric | Secondary / Shuffle | Learned Nucleosome State |
+|---|---|---:|---:|---|---|---|
+| **Full Sahu STARR-seq** (`N = 30,000`: 18,018 / 5,950 / 6,032, 48 fixed human PFMs, 8 ep, seed 17) | `no_nuc` | 345 | 441.1 | `AUROC = 0.70175`, `AUPRC = 0.71631` | `val_bce = 0.62231`, `dinuc_dAUC = -0.19155` | — |
+| | **`flat_nuc`** (sequence-blind 147-bp masking + Mirny eviction) | 396 | 641.9 | **`AUROC = 0.70444`** (`+0.00269`), **`AUPRC = 0.71874`** (`+0.00243`) | **`val_bce = 0.62056`**, `dinuc_dAUC = -0.19244` | **`alpha = 0.153`** (`3.1×` up), `cov = 0.379`, `w(gc/pA/rot) = 0/0/0`, `basal = +1.506` |
+| | **`spec_nuc`** (+ GC / poly-A / 10.5-bp specificity) | 399 | 624.4 | **`AUROC = 0.70539`** (`+0.00364` vs `no`, `+0.00095` vs `flat`), **`AUPRC = 0.71882`** (`+0.00251` vs `no`, `+0.00008` vs `flat`) | `val_bce = 0.62103`, `dinuc_dAUC = -0.18999` | **`alpha = 0.124`** (`2.5×` up), `cov = 0.499`, `w(gc/pA/rot) = +1.27/+1.60/+0.63`, `basal = +1.626` |
+| **Full DREAM yeast promoters** (`N = 5,197`: 3,129 / 1,011 / 1,057, 32 trainable 9-bp filters, 25 ep, 3 seeds 17–19) | **`no_nuc`** | 3,721 | 41.6/seed | **`r = 0.5547 ± 0.0152`, `R² = 0.3052 ± 0.0175`** | `dinuc_dr = -0.0977` | — |
+| | `flat_nuc` | 3,756 | 76.1/seed | `r = 0.5398 ± 0.0189`, `R² = 0.2866 ± 0.0235` | `dinuc_dr = -0.0594` | `alpha = 0.034` (shrank), `cov = 0.654`, `basal = -0.305` |
+| | `spec_nuc` | 3,759 | 74.9/seed | `r = 0.5444 ± 0.0073`, `R² = 0.2920 ± 0.0100` | `dinuc_dr = -0.0577` | `alpha = 0.034` (shrank), `cov = 0.644`, **`w_polyA = +1.08 ± 0.19`**, `w_gc = -0.08`, `w_rot = -0.02` |
+
+### 6.3 Paired Audit & Key Scientific Conclusions
+- **147-bp nucleosome masking + Mirny multi-TF eviction DOES have a real effect on full 30,000-sequence human STARR-seq (`flat_nuc` vs `no_nuc`)**: with fixed human TF PFMs, adding a sequence-blind 147-bp nucleosome lowers validation BCE (`0.62231 → 0.62056`), lifts held-out test AUROC (`+0.00269`) and AUPRC (`+0.00243`), drives `alpha_nuc` up `3.1×` (`0.050 → 0.153`), and produces clear multi-TF eviction on active enhancers (`cov_nuc = 0.3755` on signal vs `0.4604` on shuffled, `Δcov = -0.0849`). Moreover, the per-TF sensitivity parameter `s_nuc` independently ranks canonical pioneer factors lowest (`PBX1 = 0.33–0.38`, `AR = 0.48–0.52`, `ELK1 = 0.48–0.57`, `SPI1/PU.1 = 0.57–0.61`) and non-pioneers highest (`SPDEF = 0.90–0.91`, `MEF2A = 0.88–0.89`, `CDX2 = 0.89`).
+- **Intrinsic nucleosome sequence specificity (`spec_nuc` vs `flat_nuc`) is still statistically indistinguishable from zero on Sahu**: on `N_test = 6,032` (`B = 1,000` paired bootstrap), `spec_nuc - flat_nuc` gives `ΔAUROC = +0.00095 ± 0.00077` (`95% CI [-0.00048, +0.00241]`, `z = +1.22`), `ΔAUPRC = +0.00008 ± 0.00073` (`95% CI [-0.00136, +0.00145]`, `z = +0.05`), `Δtest_BCE = -0.00038 ± 0.00046` (`z = -0.84`), and prediction correlation `r = 0.99569`. Thus `~75%–97%` of the Sahu nucleosome gain comes from **sequence-blind 147-bp masking + collaborative TF eviction**, not intrinsic histone-DNA specificity.
+- **Negative result on de-novo DREAM (`N = 5,197`, 3 seeds)**: even though model-free 147-bp GC + poly(dA:dT) explains `R² = 0.1653` and `spec_nuc` reliably learns positive poly(dA:dT) exclusion (`w_polyA = +1.08 ± 0.19` across all 3 seeds), 32 trainable 9-bp filters already absorb GC/poly-A directly, so adding nucleosome masking slightly hurts (`spec - no = -0.0132 ± 0.0128 R²`, `spec - flat = +0.0054 ± 0.0146 R²`) and `alpha_nuc` shrinks (`0.050 → 0.034`).
+
+

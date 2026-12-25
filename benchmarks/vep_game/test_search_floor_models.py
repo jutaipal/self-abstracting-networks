@@ -290,23 +290,24 @@ def test_nucleosome_competition_physics() -> None:
     sfr_nuc = SearchFloorReservoirC10Net(scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5, use_nucleosome=True, init_alpha_nuc=0.02, seed=7)
     assert abs(float(sfr_nuc.nucleosome.alpha_nuc().item()) - 0.02) < 1e-4
 
-    # Copy shared parameters and push alpha_nuc -> ~0 to confirm exact naked-DNA reduction.
+    # Copy shared parameters and push alpha_nuc -> ~0 to confirm exact naked-DNA reduction on y and p_TF.
     with torch.no_grad():
         sfr_naked.readout_w.copy_(torch.tensor([[1.1], [0.9]]))
         sfr_nuc.readout_w.copy_(sfr_naked.readout_w)
+        sfr_nuc.w_nuc_basal.fill_(0.5)
         sfr_nuc.nucleosome.raw_alpha_nuc.fill_(-20.0)
         seq_gc = list("GCGC" * 20)
         seq_gc[20:27] = list(words[0])
         x_test = seqs_to_onehot(["".join(seq_gc)])
         y0, p0 = sfr_naked.forward_with_occupancy(x_test)
-        y1, p1, pn1 = sfr_nuc.forward_full(x_test)
+        y1, p1, _ = sfr_nuc.forward_full(x_test)
         assert float(torch.max(torch.abs(y1 - y0)).item()) < 1e-6
         assert float(torch.max(torch.abs(p1 - p0)).item()) < 1e-6
-        assert float(pn1.max().item()) < 1e-6
 
     # 2) Sequence specificity: GC-rich > poly(dA:dT) tract, and 10.5-bp WW phasing beats anti-phase.
     with torch.no_grad():
-        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 1.0)  # alpha ~= 1.3
+        sfr_nuc.nucleosome.mu_nuc.fill_(0.5)
+        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 1.0)
         gc_seq = "GCGC" * 20
         polya_seq = "AAAA" * 20
         x_spec = seqs_to_onehot([gc_seq, polya_seq])
@@ -334,7 +335,8 @@ def test_nucleosome_competition_physics() -> None:
     # 3) Mirny collaborative competition: adding a non-overlapping partner TF 22 bp away
     #    inside the same 49-bp nucleosome window strictly INCREASES TF 1's occupancy!
     with torch.no_grad():
-        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 4.0)  # strong nucleosome
+        sfr_nuc.nucleosome.mu_nuc.fill_(2.0)
+        sfr_nuc.nucleosome.raw_alpha_nuc.fill_(float(sfr_nuc.nucleosome.alpha_shift.item()) + 2.0)
         sfr_nuc.raw_Z.fill_(4.0)  # moderate single-TF affinity so nucleosome suppresses a lone TF
         sfr_naked.raw_Z.fill_(4.0)
         # Single TF (word[0] at pos 24) vs pair (word[0] at pos 24 + word[1] at pos 46, 22 bp apart > 17 bp 3D kernel!).
@@ -380,6 +382,7 @@ def test_nucleosome_competition_physics() -> None:
     loss.backward()
     for pname, param in [
         ("raw_alpha_nuc", sfr_nuc.nucleosome.raw_alpha_nuc),
+        ("mu_nuc", sfr_nuc.nucleosome.mu_nuc),
         ("w_gc", sfr_nuc.nucleosome.w_gc),
         ("w_polyA", sfr_nuc.nucleosome.w_polyA),
         ("w_rot", sfr_nuc.nucleosome.w_rot),
@@ -396,11 +399,60 @@ def test_nucleosome_competition_physics() -> None:
     )
 
 
+def test_flanked_147bp_nucleosome() -> None:
+    pwms, words = _make_two_word_pwms()
+    scanner = StrandTiedScanner(init_pwms=pwms, trainable=False)
+    rng = np.random.default_rng(77)
+    flank_L = "".join("ACGT"[int(i)] for i in rng.integers(4, size=100))
+    flank_R = rc(flank_L)  # exact RC-symmetric flanks
+
+    net = SearchFloorReservoirC10Net(
+        scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5,
+        use_nucleosome=True, init_alpha_nuc=1.5, nuc_half_window=73,
+        left_flank=flank_L, right_flank=flank_R, seed=9,
+    )
+    with torch.no_grad():
+        net.readout_w.copy_(torch.tensor([[1.0], [0.8]]))
+        net.w_nuc_basal.fill_(0.4)
+
+    seqs = ["".join("ACGT"[int(i)] for i in rng.integers(4, size=80)) for _ in range(4)]
+    seqs = [s[:20] + words[0] + s[27:52] + words[1] + s[59:] for s in seqs]
+    x_f = seqs_to_onehot(seqs)
+    x_r = seqs_to_onehot([rc(s) for s in seqs])
+    with torch.no_grad():
+        yf, pf, cov_f = net.forward_full(x_f)
+        yr, pr, cov_r = net.forward_full(x_r)
+        assert cov_f.shape == (4, 80)
+        assert float(torch.max(torch.abs(yf - yr)).item()) < 1e-5
+        assert float(torch.max(torch.abs(cov_r - cov_f.flip(1))).item()) < 1e-5
+
+    # Verify a poly-T flank (like DREAM's TGCATTTTTTTCACATC) lowers 5' nucleosome masking vs a GC-rich flank!
+    fl_gc = "GCGC" * 25
+    fl_pa = "GCGC" * 20 + "T" * 20
+    net_gc = SearchFloorReservoirC10Net(
+        scanner, footprints=None, n_steps=1, init_tau_ns=0.0, use_nucleosome=True,
+        init_alpha_nuc=1.5, nuc_half_window=73, left_flank=fl_gc, right_flank=fl_gc, seed=9,
+    )
+    net_pa = SearchFloorReservoirC10Net(
+        scanner, footprints=None, n_steps=1, init_tau_ns=0.0, use_nucleosome=True,
+        init_alpha_nuc=1.5, nuc_half_window=73, left_flank=fl_pa, right_flank=fl_gc, seed=9,
+    )
+    with torch.no_grad():
+        x_empty = seqs_to_onehot(["ACGT" * 20])
+        _, _, cov_gc = net_gc.forward_full(x_empty)
+        _, _, cov_pa = net_pa.forward_full(x_empty)
+        m_gc = float(cov_gc[0, :20].mean().item())
+        m_pa = float(cov_pa[0, :20].mean().item())
+        assert m_gc > m_pa + 0.10, f"Expected GC flank masking ({m_gc}) > poly-T flank ({m_pa})"
+    print(f"PASS flanked 147-bp nucleosome: RC diff={float(torch.max(torch.abs(yf - yr))):.2e} | 5' mask(GC/polyT)={m_gc:.3f}/{m_pa:.3f}")
+
+
 if __name__ == "__main__":
     test_exact_zero_wiggle_below_search_floor()
     test_finite_reservoir_cap()
     test_discrete_3d_clash_vs_opposite_groove()
     test_rc_equivariance_and_gradients()
     test_nucleosome_competition_physics()
+    test_flanked_147bp_nucleosome()
     test_game_http_equivalence()
     print("ALL SEARCH-FLOOR, DISCRETE & NUCLEOSOME UNIT TESTS PASSED")

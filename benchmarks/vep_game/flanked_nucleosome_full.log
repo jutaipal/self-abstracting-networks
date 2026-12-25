@@ -1,0 +1,58 @@
+=== FULL-DATASET 147-BP FLANKED NUCLEOSOME AUDIT ===
+
+--- DREAM (N=5,197 intact yeast promoters, 100-bp real flanks, 3 seeds x 3 arms) ---
+=== FULL DREAM (N=5,197 intact yeast promoters, 100-bp real flanks, 147-bp nucleosome) ===
+  [s=17] no_nuc   |  45.4s | r=0.5582 R2=0.3082 | alpha=0.000 cov=0.000
+  [s=17] flat_nuc |  80.2s | r=0.5167 R2=0.2578 | alpha=0.034 cov=0.684
+  [s=17] spec_nuc |  75.0s | r=0.5388 R2=0.2831 | alpha=0.035 cov=0.663
+  [s=18] no_nuc   |  40.1s | r=0.5713 R2=0.3250 | alpha=0.000 cov=0.000
+  [s=18] flat_nuc |  73.0s | r=0.5631 R2=0.3153 | alpha=0.034 cov=0.582
+  [s=18] spec_nuc |  73.1s | r=0.5547 R2=0.3060 | alpha=0.034 cov=0.597
+  [s=19] no_nuc   |  39.2s | r=0.5346 R2=0.2825 | alpha=0.000 cov=0.000
+  [s=19] flat_nuc |  75.1s | r=0.5397 R2=0.2868 | alpha=0.034 cov=0.696
+  [s=19] spec_nuc |  76.4s | r=0.5396 R2=0.2869 | alpha=0.034 cov=0.672
+  SUMMARY: {
+  "no_nuc": {
+    "r_mean": 0.5547015478957611,
+    "r_std": 0.015164406783626246,
+    "r2_mean": 0.30523823043454257,
+    "r2_std": 0.017506659899612524,
+    "alpha_mean": 0.0,
+    "cov_mean": 0.0
+  },
+  "flat_nuc": {
+    "r_mean": 0.5398138450660831,
+    "r_std": 0.018932526043875384,
+    "r2_mean": 0.28661873726278325,
+    "r2_std": 0.023474354154634457,
+    "alpha_mean": 0.03424932310978571,
+    "cov_mean": 0.6538650790850321
+  },
+  "spec_nuc": {
+    "r_mean": 0.5443774486505201,
+    "r_std": 0.007326063833851006,
+    "r2_mean": 0.2920162865065806,
+    "r2_std": 0.010021286632126768,
+    "alpha_mean": 0.03411035488049189,
+    "cov_mean": 0.6438808639844259
+  }
+}
+  PAIRED DELTAS: {
+  "spec_minus_no_r2_mean": -0.013221943927961943,
+  "spec_minus_no_r2_std": 0.012750725136809646,
+  "spec_minus_flat_r2_mean": 0.0053975492437973544,
+  "spec_minus_flat_r2_std": 0.01459992081561247
+}
+
+Saved flanked 147-bp full-dataset results to /tmp/flanked_dream_cal.json
+
+--- SAHU (N=30,000: 18,018 train / 5,950 val / 6,032 test, 100-bp RC flanks, 48 fixed PFMs, 8 epochs) ---
+no_nuc   : val_bce=0.62231 AUROC=0.70175 AUPRC=0.71631 dinuc_dAUC=-0.19155 fit=441.1s
+flat_nuc : val_bce=0.62056 AUROC=0.70444 AUPRC=0.71874 dinuc_dAUC=-0.19244 alpha=0.153 cov=0.379 basal=+1.506 fit=641.9s
+spec_nuc : val_bce=0.62103 AUROC=0.70539 AUPRC=0.71882 dinuc_dAUC=-0.18999 alpha=0.124 cov=0.499 w(gc/pA/rot)=+1.27/+1.60/+0.63 basal=+1.626 fit=624.4s
+
+Paired bootstrap (spec_nuc - flat_nuc, N_test=6,032, B=1,000):
+  dAUROC = +0.00095 ± 0.00077 (95% CI [-0.00048, +0.00241], z = +1.22)
+  dAUPRC = +0.00008 ± 0.00073 (95% CI [-0.00136, +0.00145], z = +0.05)
+  dBCE   = -0.00038 ± 0.00046 (z = -0.84), pred_corr = 0.99569
+  Eviction cov_nuc (signal vs shuffled): flat_nuc 0.3755 vs 0.4604 (-0.0849); spec_nuc 0.4976 vs 0.5854 (-0.0877)
