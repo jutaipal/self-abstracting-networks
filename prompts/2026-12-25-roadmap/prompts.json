@@ -91,5 +91,53 @@
    "23f87cc0d9d141d03a7cf41612602602d8fc9fbd"
   ],
   "text": "can you add these to the roadmap also, as progress and challenges type thing, suggest models. Do we need more intelligence than the frontier models have, or is there no solution? I suspect there is better solutions than currently used, as human thought seems to be able to abstract aggressively and learn from few examples, and reject abstractions fast. Suggest a roadmap"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:41",
+  "timestamp_raw": "2026-12-25T14:41:40-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "roadmap",
+  "commits": [
+   "a3be7d4043251519ab2cc2b32da75dd80bae53e0",
+   "775accc12934844e859c8d3e161ff7fd684fe61e"
+  ],
+  "text": "also, is the problem correctly framed? or is the framing itself the problem? review reasoning helper repo if that is helpful. we may not arrive at a solution because of flaws in reasoning itself. even then, brute force should find a way"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:45",
+  "timestamp_raw": "2026-12-25T14:45:17-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "algo-eval-ic50",
+  "commits": [
+   "4cc130027a7fd9db44735bf118d74055ed20768f"
+  ],
+  "text": "Not sure,  for me this is just intuitive, and I am investigating why we cannot solve something that seems close but far at the same time. I like your algo evaluator. but can we have empirical test with reasonable compute that does not fail because of false negatives. to progress, we need reliable signal"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:46",
+  "timestamp_raw": "2026-12-25T14:46:41-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "algo-eval-ic50",
+  "commits": [
+   "a3be7d4043251519ab2cc2b32da75dd80bae53e0",
+   "775accc12934844e859c8d3e161ff7fd684fe61e",
+   "4cc130027a7fd9db44735bf118d74055ed20768f"
+  ],
+  "text": "yes, respect information theory, make eval with 50%. add to roadmap exhaustive enumeration of algorithms thing you mentioned. We are dangerously close to new kind of science... "
  }
 ]
