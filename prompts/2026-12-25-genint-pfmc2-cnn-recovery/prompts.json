@@ -128,5 +128,20 @@
    "TFin3D:pfmc2-steric-envelope@8e837ac27e6207e2b59d49fcd520f35466865a98"
   ],
   "text": "OK, can we make a helper that uses motifscan to learn PWMs from HT-SELEX reads, and adds the structural data from existing c2 models, or rederives from Rohs database / PDB / Alphafold 3. Can you find few HT-SELEX read examples from ENA and try?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "21:58",
+  "timestamp_raw": "2026-12-25T13:58:32-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:pfmc2-steric-envelope",
+  "commits": [
+   "TFin3D:pfmc2-steric-envelope@17b2f2635794dd37863da4dfeea30f3c89c491c0"
+  ],
+  "text": "can you add small helpers to convert admc2 to .pfm and .adm?"
  }
 ]
