@@ -292,3 +292,83 @@ on added copies of the multiplicity motif. Excess MSE also remains far above zer
 out-of-family variance), so most of that structure is still unexplained.
 
 Five seeds; single generator, single noise level, one free-block design.
+
+---
+
+# Direct tests of the out-of-family effects, and a capacity sweep
+
+`oof_eval.py`. The spectrum result above inferred out-of-family capture from excess MSE alone. These
+two contrasts test the out-of-family terms directly, and one of them turns out not to be a valid
+measurement.
+
+**Interaction**, as a difference in differences on matched backgrounds:
+`DiD = [f(i+,j+) - f(i+,j-)] - [f(i-,j+) - f(i-,j-)]`, where `+` inserts the motif and `-` inserts a
+position-shuffled version at the same place. Main effects and the multiplicity term cancel exactly,
+so the truth is the `gamma * maxpool_i * maxpool_j` term alone.
+
+**Multiplicity**, one real site against two at non-overlapping positions, scored as the fraction of
+the count component that the model's contrast captures.
+
+| arm | excess | interaction true | captured by leash | by free | captured fraction | recovered /1 |
+|---|---:|---:|---:|---:|---:|---:|
+| `leashed_only` | 1.354 | 0.955 | 0.103 | 0.000 | 0.045 | 0.0 |
+| `none` | 1.164 | 0.955 | 0.098 | 0.003 | 0.063 | 0.0 |
+| `phi` | 1.222 | 0.955 | 0.108 | -0.051 | -0.004 | 0.0 |
+| `phi_tan` | 1.214 | 0.955 | 0.084 | -0.004 | 0.021 | 0.0 |
+| `free_only` | 5.540 | 0.955 | 0.000 | 0.107 | 0.075 | 0.0 |
+
+## 1. No arm recovers the interaction, including the one built to
+
+Recovery is **0 of 5 seeds in every arm**. Per-seed captured fractions run from -0.42 to +0.46 with no
+consistent sign, and the free block's own contribution to the contrast is indistinguishable from noise
+(-0.065 to +0.046 across seeds for `none`). `free_only`, which has the product channels and no leashed
+block competing for the effect, captures -0.02 to +0.19. The small positive leakage in the leashed
+column (about 0.10) is what a linear readout on max-pool scores can mimic of a product through
+correlation, not interaction learning.
+
+This overturns the reading in the previous section. The intermediate arm's advantage over
+features-first is **not** out-of-family capture. The interaction and multiplicity terms carry 22% of
+the signal variance and remain essentially unmodelled by every arm, which is also why excess MSE stays
+near 1.16 against a noise floor of 1.0.
+
+## 2. The multiplicity statistic is invalid, and the null proves it
+
+Shuffled-response runs score `mult_captured` at 0.769, 0.651, -1.042, -0.896, 0.781 on the five seeds
+— almost exactly the values obtained analytically by predicting zero for the contrast
+(0.796, 0.649, -1.093, -0.914, 0.691). A model fitted to shuffled labels predicts a flat contrast, and
+on this statistic that scores `1 - |true| / |count part|`, which is large whenever the true contrast
+is small. The cause is in the generator: adding a second real site raises the motif's max-pool score
+as well as its count, so `beta_c * delta_max` largely cancels `delta * delta_count`, and for the
+seeds where `beta_c` is negative the true contrast sits near zero. **No claim is made from the
+multiplicity numbers.** The fix is to choose a multiplicity motif with positive `beta`, or to place
+the second copy as a weakened site so that the max is unchanged while the count still increases.
+
+## 3. Free capacity buys in-family discovery, not out-of-family capture
+
+Sweeping the free block on arm `none` (filters 4, 8, 12, 20; products over the first `min(6, m)`):
+
+| free filters | excess | supplied /12 | withheld /4 | rarest 6 /6 | interaction recovered | leash share |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1.243 | 10.2 | 1.0 | 2.8 | 0.0 | 0.968 |
+| 8 | 1.259 | 10.4 | 1.0 | 3.0 | 0.0 | 0.964 |
+| 12 | 1.164 | 10.2 | 2.2 | 4.0 | 0.0 | 0.954 |
+| 20 | 1.178 | 10.6 | 2.4 | 4.4 | 0.0 | 0.935 |
+
+Withheld-motif and rare-stratum recovery rise with capacity (1.0 to 2.4 of 4, and 2.8 to 4.4 of 6)
+while excess MSE is flat beyond 12 filters and shows no reliable trend per seed, and the interaction is
+never recovered at any capacity. So what the free block contributes is **more features of the same
+kind**, scaling with how many it is allowed.
+
+## What this means for the direction
+
+The intermediate point still beats features-first and free-only on prediction and on rare-mechanism
+recovery, and that result stands. But the mechanism is in-family feature discovery, not the
+intermediate expressiveness the design was built to provide. As tested, "intermediate dimensionality"
+has delivered "more PWMs", and the out-of-family promise is unmet.
+
+The most likely cause is in the learner rather than the idea: the count and product channels receive
+**no filter gradient** (the documented partial-gradient approximation), so the free filters are shaped
+only by what their max-pool channels explain, and the product channels are then products of filters
+that were never optimised to interact. Fixing that — a full gradient through the product and count
+channels — is the next thing to try, and it is a prerequisite for any claim about out-of-family
+capture from this family of experiments.
