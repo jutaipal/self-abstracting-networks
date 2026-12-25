@@ -86,3 +86,44 @@ The following five problems are at research-level mathematical difficulty where 
 ### Operational guideline for model escalation
 - **Code, refactoring, experiment runners, TSV audits:** standard coding agents (Claude Sonnet/Opus, Gemini Pro, GPT-5.x).
 - **New proofs, minimax bounds, identifiability theorems, statistical-mechanics derivations:** escalate to **max-reasoning / Deep Think / Pro-tier** models, require **independent verification by a second model family**, and ground-truth check with **Lean 4** (for proofs) or **SymPy + exact small-$K$ brute force** (for physics and gradients).
+
+---
+
+## 4. Progress & Challenges on the Core Self-Abstraction / Search Problem
+
+### 4.1 Information-theoretic limits vs. the search problem (settled distinction)
+- **Information-theoretic limits cannot be breached** for a fixed dataset, noise model, and prior/hypothesis class (`formal-fog-theory` Strand A).
+- Legitimate gains over standard end-to-end learning come from only two sources:
+  1. **Closing the computational-to-statistical (reachability) gap:** SGD on an overparameterized network often operates far below the information limit on rare, masked mechanisms (e.g., `MR001`: CNN `4/40` vs recursive discovery `40/40` on identical data).
+  2. **Tightening the hypothesis class with genuine prior information:** Supplying `TFin3D` crystal geometry or HT-SELEX motifs lowers sample complexity by adding real physical bits, not by violating information theory.
+
+### 4.2 Honest progress ledger on combining features-first with end-to-end
+
+| Area | Status | Evidence from repository |
+|---|---|---|
+| **Preventing collapse in hybrid leashed + free differentiable models** | **Real headway** | `intermediate-dimensionality`: variable projection on leashed features + residualising the free block against `span([1, Φ, ∂Φ/∂θ])` on unlabelled sequences prevents credit theft (`phi` alone dropped leash share `0.953 → 0.899` on 5/5 seeds; `phi_tan` restored `0.958`, cut excess MSE `0.367 → 0.268`, and improved withheld/rarest-6 recovery `+0.8` motifs). |
+| **Diagnosing why gradient search stalls** | **Real headway** | `REACHABILITY_TRAP` / `ANCHOR_PATHS` (0/100 trapped local descent vs 100/100 paired rewrite); `pwm500-v2-feedback-results` (identified displacement noise from co-active motifs behind the `0/192` rare-strong floor); `recurrent-abstraction` (`TwinHasseSeqNet` disjoint-half agreement gating for noise-resistant polishing, GPU run pending). |
+| **Structured physical priors vs. blind search** | **Real headway** | `TFin3D@admc3-fiberseq`, `TFin3D@pfmc2-footprint`, `genint-pfmc2-cnn-recovery`, and `intermediate-dimensionality` helical-phase controls show strong real-data and zero-shot gains when physical structure constrains the search space. |
+| **Autonomous invention of non-local rewrites ("wormholes")** | **Unsolved** | Every successful rewrite so far (`REACHABILITY_TRAP`, `MR004` pooling, `matrix-feature-revision`, `TwinHasseSeqNet` Hasse cover) used a **hand-designed rewrite family**. No general algorithm yet invents new reusable primitives or coordinated jumps from an arbitrary trained graph. |
+| **Real-data superiority of graph rewriting over strong CNNs** | **Not yet shown** | `persistent_wake_sleep.py` (digits) compressed ~50% but trailed fixed factorization (`73.51%` vs `74.60%`); small yeast pilot did not beat fixed affinities; `PWM500 v2` rare-strong recovery is still `0/192` in completed GPU runs. |
+
+### 4.3 Is there a solution — and do we need more intelligence than frontier models have?
+- **Almost certainly there *are* much better search algorithms than standard SGD** — we do not need to believe the problem is unsolvable, nor wait for superhuman intelligence.
+- **Why human cognition abstracts aggressively, learns from few examples, and rejects bad abstractions fast (without breaching information theory):**
+  1. **Compiled compositional priors:** Humans start with a rich library of reusable structural primitives (symmetry, containment, 3D geometry, causality), shrinking effective search dimension before seeing new data.
+  2. **Residual peeling / conditioning:** Instead of nudging all parameters simultaneously (where strong co-active signals inject displacement noise into rare directions), humans hold confirmed strong explanations fixed and inspect the *residual*.
+  3. **Aggressive discrete hypothesis proposal + fast falsification:** Propose a bold, low-dimensional structural abstraction, test it immediately against targeted counterexamples (active/matched contrasts), and **discard it in seconds** if falsified — rather than spending 100 epochs of slow gradient descent.
+  4. **Memory of rejected abstractions:** Track *why* and *under what conditioning context* an abstraction failed so search does not repeatedly re-discover the same noise-driven dead ends.
+- **Where frontier models hit a ceiling today:** Not on implementing or testing known search operators, but on **inventing genuinely new optimization/abstraction theory from scratch in a single pass**. The productive strategy is pairing **max-reasoning models** with **explicit algorithmic search engines** (variable-projection peeling, anytime-valid e-value rejection, DreamCoder-style library learning, e-graphs/program synthesis) inside fast Track 1 + Track 2 falsification loops.
+
+---
+
+## 5. Staged Roadmap for the Search & Self-Abstraction Problem
+
+| Stage | Goal & Falsifiable Milestone | Core Mechanism to Test | Recommended Models & Tools |
+|---|---|---|---|
+| **Stage A — Real-data hybrid win (near-term)** | Beat strong matched-capacity 2-layer / dilated CNNs on real GM12878 Fiber-seq, Agarwal/Sahu MPRA, and DREAM yeast on the four-cell GAME scorecard. | Compose `TFin3D` `.admc3` + `SearchFloorReservoirC10Net` + `1KX5` nucleosome with the **tangent-orthogonal free block** (`span([1, Φ, ∂Φ/∂θ])`) + neutral-pair invariance (`λ ≈ 10`). | Standard coding agents (**Claude Sonnet/Opus, Gemini Pro, GPT-5.x**) + GPU benchmark runner. |
+| **Stage B — Break the `PWM500 v2` `0/192` rare-strong wall** | Lift `rare_strong_found_spec95` cleanly above `0` (and above permuted-label null) at `N = 4,096` and `16,384`, while proving where the minimax SNR floor lies. | Combine (1) search-floor sparsification (`τ_ns`), (2) iterative orthogonal **residual peeling** (VarPro subtraction of confirmed strong motifs), (3) **fast rejection** via disjoint twin-half agreement (`TwinHasseSeqNet`) or anytime-valid **e-values / data thinning** so false abstractions are killed in 1–2 steps. | **GPT-5.4 Pro / o3-pro** or **Gemini 3.1 Pro Deep Think** for the minimax displacement-noise SNR bound and e-value fast-rejection test; standard coding agents for GPU runs. |
+| **Stage C — Autonomous rewrite & library discovery (replacing hand-coded rewrite templates)** | On Track 1 + Track 2 overlapping-mechanism benchmarks, autonomously propose reusable primitives / rewrites that beat fixed-architecture SGD and random restarts *without* supplying the rewrite family in advance. | Move from hand-coded rewrites to **two-speed wake–sleep library learning**: extract recurring subgraphs/co-activation motifs from residuals using **e-graphs (`egg`) / symbolic program compression (DreamCoder / Stitch-style anti-unification)** or **spectral/tensor decomposition**, then evaluate via anchor-preserving temporary expansion + fast falsification. | **Gemini 3.1 Pro Deep Think** or **Claude Opus 5 (extended thinking)** + **GPT-5.4 Pro** (cross-checked) for designing the compression/rewrite proposal objective; **egg (e-graphs)**, **Stitch / DreamCoder-style anti-unification**, **SymPy**, and **Lean 4** (for anchor-preservation / MDL bounds). |
+| **Stage D — Persistent falsification memory & closed-loop self-abstraction** | Demonstrate faster rare-mechanism acquisition and lower catastrophic error across sequential/multi-context tasks (e.g., tissue-specific regulation) while keeping rejected-edit history bounded and queryable. | Separate **executable graph** from **statistical evidence & rejected-hypothesis store** (`AGENTS.md` / `README.md` Step 5), re-triggering dormant hypotheses only when conditioning context changes (e.g., after a strong masking mechanism is peeled or revised). | **GPT-5.4 Pro / Gemini 3.1 Pro Deep Think** for valid adaptive re-testing rules (anytime-valid / alpha-investing / e-process control); **Lean 4** to verify false-discovery control across re-triggers. |
+
