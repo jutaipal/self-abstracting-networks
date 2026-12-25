@@ -67,6 +67,12 @@ ARM_SPECS: dict[str, dict] = {
         primary_readout='two_hit',
         description='No detector feedback, final features only, independent two-hit gate on Q3, Q4',
     ),
+    'wiring_cost': dict(
+        feedback_mode='none',
+        use_feature_memory=False,
+        primary_readout='two_hit',
+        description='two_hit + L1 on head.weight (detector-to-context effects), weight --wiring-lambda',
+    ),
     'memory_two_hit': dict(
         feedback_mode='none',
         use_feature_memory=True,
@@ -92,7 +98,8 @@ ARM_SPECS: dict[str, dict] = {
         description='Combined feedback Q_t = beta P_t + (1-beta) M_t + historical feature memory + two-hit gate',
     ),
 }
-ARM_ORDER = list(ARM_SPECS.keys())
+# wiring_cost is opt-in via --arms, so the default six arms / 192 fits are unchanged.
+ARM_ORDER = [a for a in ARM_SPECS if a != 'wiring_cost']
 
 
 def stage_plan(stage: str) -> tuple[dict, list[int], list[int]]:
@@ -127,6 +134,7 @@ def run_job(
     arm: str,
     fb_cfg: FeedbackConfig,
     device: torch.device,
+    wiring_lambda: float = 0.0,
 ) -> None:
     path = root / f'{panel.seed}_{n}_{perm}_{arm}'
     path.mkdir(parents=True, exist_ok=True)
@@ -183,6 +191,7 @@ def run_job(
         fb_cfg=fb_cfg,
         device=device,
         observe=snapshot,
+        wiring_lambda=wiring_lambda if arm == 'wiring_cost' else 0.0,
     )
 
     mid_epoch = max(1, int(cfg['epochs']) // 2)
@@ -407,6 +416,7 @@ def main() -> None:
                         help='Panel construction: power-law (default) or factorial grid')
     parser.add_argument('--epochs', type=int, default=None, help='Override epoch budget')
     parser.add_argument('--arms', default=None, help='Comma-separated subset of arms to run')
+    parser.add_argument('--wiring-lambda', type=float, default=0.0, help='L1 weight on head.weight, wiring_cost arm only')
     parser.add_argument('--lam', type=float, default=0.75, help='Max reversible suppression strength in [0, 1)')
     parser.add_argument('--rho', type=float, default=0.80, help='Historical feedback EMA retention in [0, 1)')
     parser.add_argument('--beta', type=float, default=0.50, help='Combined feedback direct blend weight in [0, 1]')
@@ -427,7 +437,7 @@ def main() -> None:
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
 
-    arms = ARM_ORDER if args.arms is None else [a for a in ARM_ORDER if a in set(args.arms.split(','))]
+    arms = ARM_ORDER if args.arms is None else [a for a in ARM_SPECS if a in set(args.arms.split(','))]
     if args.sizes is not None:
         wanted = {int(v) for v in args.sizes.split(',')}
         sizes = [v for v in sizes if v in wanted]
@@ -469,7 +479,7 @@ def main() -> None:
         grid_cell=args.grid_cell,
         grid_decoys=args.grid_decoys,
         cfg=cfg,
-        hyperparams=dict(lam=args.lam, rho=args.rho, beta=args.beta),
+        hyperparams=dict(lam=args.lam, rho=args.rho, beta=args.beta, wiring_lambda=args.wiring_lambda),
         arms=arms,
         grid=[list(j) for j in grid],
         source=DIGEST,
@@ -503,7 +513,7 @@ def main() -> None:
             panel = panel_class(args.source, seed, args.mode)
         fb_cfg = make_feedback_config(arm, lam=args.lam, rho=args.rho, beta=args.beta)
         print(f'[{len(grid) - len(todo) + idx}/{len(grid)}] seed={seed} n={n} perm={perm} arm={arm}', flush=True)
-        run_job(root, panel, cfg, n, perm, arm, fb_cfg, device)
+        run_job(root, panel, cfg, n, perm, arm, fb_cfg, device, args.wiring_lambda)
         elapsed = time.monotonic() - t0
         eta = elapsed * (len(todo) - idx) / idx
         print(f'  done | elapsed {elapsed:.0f}s | rough ETA {eta:.0f}s', flush=True)

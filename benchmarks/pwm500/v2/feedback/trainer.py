@@ -48,6 +48,7 @@ def train_with_feedback(
     fb_cfg: FeedbackConfig,
     device: torch.device,
     observe: Callable[[Net, torch.Tensor, int], None],
+    wiring_lambda: float = 0.0,
 ) -> tuple[dict, list[dict]]:
     """Train learned convolutional detectors with optional reversible gradient feedback.
 
@@ -119,6 +120,8 @@ def train_with_feedback(
             opt.zero_grad(set_to_none=True)
             pred, _, _ = model(onehot(tensor(train_x[idx], device)))
             loss = F.mse_loss(pred, y[idx])
+            if wiring_lambda > 0.0:
+                loss = loss + wiring_lambda * model.head.weight.abs().mean()
             loss.backward()
 
             # Apply reversible matrix feedback to detector gradients BEFORE clipping/step.
