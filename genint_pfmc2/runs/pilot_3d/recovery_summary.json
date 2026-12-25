@@ -1,0 +1,386 @@
+{
+  "mode": "3d_steric",
+  "pfm_discovery": {
+    "n_seqlets": 1085,
+    "n_clusters": 8,
+    "n_matched": 8,
+    "per_tf": [
+      {
+        "name": "ZBTB20_ID-3922",
+        "matched": true,
+        "true_cons": "TTAATGTATAGA",
+        "rec_cons": "CTATACATT",
+        "pfm_corr": 0.9782,
+        "ic_cos": 0.9948,
+        "shift": 2,
+        "rc": 1,
+        "n_seqlets": 115
+      },
+      {
+        "name": "GATA3_ID-3823",
+        "matched": true,
+        "true_cons": "AGATAAGATCT",
+        "rec_cons": "GATAAGATC",
+        "pfm_corr": 0.9748,
+        "ic_cos": 0.9995,
+        "shift": 1,
+        "rc": 0,
+        "n_seqlets": 82
+      },
+      {
+        "name": "FOXC2_ID-0407",
+        "matched": true,
+        "true_cons": "GTAAATAAACA",
+        "rec_cons": "TAAATAAACAAACA",
+        "pfm_corr": 0.9637,
+        "ic_cos": 0.9759,
+        "shift": 1,
+        "rc": 0,
+        "n_seqlets": 51
+      },
+      {
+        "name": "PBX1_ID-3090",
+        "matched": true,
+        "true_cons": "TTGATTGACA",
+        "rec_cons": "TGTCAATCA",
+        "pfm_corr": 0.9841,
+        "ic_cos": 0.9909,
+        "shift": 1,
+        "rc": 1,
+        "n_seqlets": 126
+      },
+      {
+        "name": "RARA_ID-3538",
+        "matched": true,
+        "true_cons": "AAAGGTCACG",
+        "rec_cons": "CGTGACCTT",
+        "pfm_corr": 0.9824,
+        "ic_cos": 0.9973,
+        "shift": 1,
+        "rc": 1,
+        "n_seqlets": 155
+      },
+      {
+        "name": "BARHL2_ID-2788",
+        "matched": true,
+        "true_cons": "CTAAACGGT",
+        "rec_cons": "ACCGTTTA",
+        "pfm_corr": 0.9679,
+        "ic_cos": 0.9909,
+        "shift": 1,
+        "rc": 1,
+        "n_seqlets": 129
+      },
+      {
+        "name": "MAFG_ID-3266",
+        "matched": true,
+        "true_cons": "TGCTGACGTG",
+        "rec_cons": "TACGTCAGCA",
+        "pfm_corr": 0.9924,
+        "ic_cos": 0.9973,
+        "shift": 0,
+        "rc": 1,
+        "n_seqlets": 103
+      },
+      {
+        "name": "SPI1_ID-0123",
+        "matched": true,
+        "true_cons": "AAAAAGCGGAAGTA",
+        "rec_cons": "TACTTCCGCT",
+        "pfm_corr": 0.849,
+        "ic_cos": 0.9981,
+        "shift": 4,
+        "rc": 1,
+        "n_seqlets": 28
+      }
+    ]
+  },
+  "oracle_pfm_epistasis": {
+    "n_pairs_evaluated": 3456,
+    "epistasis_rms": 0.17291531543574015,
+    "epistasis_max_abs": 1.1854652166366577,
+    "orientation_asymmetry": 0.13053772812364278,
+    "identifiable": true
+  },
+  "oracle_pfm_50pct_anchors": {
+    "identifiable": true,
+    "fit_r": 0.8482266057046877,
+    "fit_rmse": 0.0917493666817352,
+    "couplings": {
+      "rg_scale": 1.5,
+      "j_clash": 7.169096946716309,
+      "j_coop": 0.625095546245575,
+      "coop_readout": 0.11233174055814743
+    },
+    "pose_recovery": {
+      "summary": {
+        "n_targets": 4,
+        "mae_pos_bp": 0.141,
+        "median_err_pos_bp": 0.112,
+        "mae_phi_deg": 16.95,
+        "median_err_phi_deg": 17.6,
+        "mae_phi_mod180_deg": 16.95,
+        "mae_r_A": 1.46
+      },
+      "per_tf": [
+        {
+          "name": "GATA3_ID-3823",
+          "true_pos": 1.594,
+          "rec_pos": 1.608,
+          "abs_err_pos_bp": 0.014,
+          "true_phi": 84.87,
+          "rec_phi": 90.84,
+          "abs_err_phi_deg": 5.97,
+          "abs_err_phi_mod180_deg": 5.97,
+          "true_r_A": 9.6,
+          "rec_r_A": 9.61,
+          "abs_err_r_A": 0.0
+        },
+        {
+          "name": "PBX1_ID-3090",
+          "true_pos": 4.145,
+          "rec_pos": 3.819,
+          "abs_err_pos_bp": 0.326,
+          "true_phi": 219.84,
+          "rec_phi": 193.22,
+          "abs_err_phi_deg": 26.61,
+          "abs_err_phi_mod180_deg": 26.61,
+          "true_r_A": 12.59,
+          "rec_r_A": 11.68,
+          "abs_err_r_A": 0.91
+        },
+        {
+          "name": "BARHL2_ID-2788",
+          "true_pos": 4.476,
+          "rec_pos": 4.276,
+          "abs_err_pos_bp": 0.2,
+          "true_phi": 247.26,
+          "rec_phi": 222.5,
+          "abs_err_phi_deg": 24.76,
+          "abs_err_phi_mod180_deg": 24.76,
+          "true_r_A": 11.34,
+          "rec_r_A": 9.71,
+          "abs_err_r_A": 1.62
+        },
+        {
+          "name": "MAFG_ID-3266",
+          "true_pos": 6.476,
+          "rec_pos": 6.499,
+          "abs_err_pos_bp": 0.023,
+          "true_phi": 264.99,
+          "rec_phi": 275.43,
+          "abs_err_phi_deg": 10.44,
+          "abs_err_phi_mod180_deg": 10.44,
+          "true_r_A": 18.69,
+          "rec_r_A": 15.4,
+          "abs_err_r_A": 3.29
+        }
+      ]
+    }
+  },
+  "oracle_pfm_1_anchor": {
+    "identifiable": true,
+    "fit_r": 0.8102041143345995,
+    "fit_rmse": 0.1025919096866192,
+    "couplings": {
+      "rg_scale": 1.5,
+      "j_clash": 25.0,
+      "j_coop": 6.0,
+      "coop_readout": 0.009999999776482582
+    },
+    "pose_recovery": {
+      "summary": {
+        "n_targets": 7,
+        "mae_pos_bp": 0.6,
+        "median_err_pos_bp": 0.49,
+        "mae_phi_deg": 36.27,
+        "median_err_phi_deg": 27.16,
+        "mae_phi_mod180_deg": 26.24,
+        "mae_r_A": 2.21
+      },
+      "per_tf": [
+        {
+          "name": "ZBTB20_ID-3922",
+          "true_pos": 9.125,
+          "rec_pos": 7.268,
+          "abs_err_pos_bp": 1.857,
+          "true_phi": 55.98,
+          "rec_phi": 290.87,
+          "abs_err_phi_deg": 125.11,
+          "abs_err_phi_mod180_deg": 54.89,
+          "true_r_A": 8.87,
+          "rec_r_A": 13.03,
+          "abs_err_r_A": 4.16
+        },
+        {
+          "name": "GATA3_ID-3823",
+          "true_pos": 1.594,
+          "rec_pos": 1.609,
+          "abs_err_pos_bp": 0.015,
+          "true_phi": 84.87,
+          "rec_phi": 57.71,
+          "abs_err_phi_deg": 27.16,
+          "abs_err_phi_mod180_deg": 27.16,
+          "true_r_A": 9.6,
+          "rec_r_A": 11.03,
+          "abs_err_r_A": 1.42
+        },
+        {
+          "name": "FOXC2_ID-0407",
+          "true_pos": 3.249,
+          "rec_pos": 4.21,
+          "abs_err_pos_bp": 0.961,
+          "true_phi": 150.87,
+          "rec_phi": 165.32,
+          "abs_err_phi_deg": 14.45,
+          "abs_err_phi_mod180_deg": 14.45,
+          "true_r_A": 17.85,
+          "rec_r_A": 15.41,
+          "abs_err_r_A": 2.45
+        },
+        {
+          "name": "PBX1_ID-3090",
+          "true_pos": 4.145,
+          "rec_pos": 4.664,
+          "abs_err_pos_bp": 0.519,
+          "true_phi": 219.84,
+          "rec_phi": 248.57,
+          "abs_err_phi_deg": 28.74,
+          "abs_err_phi_mod180_deg": 28.74,
+          "true_r_A": 12.59,
+          "rec_r_A": 14.39,
+          "abs_err_r_A": 1.8
+        },
+        {
+          "name": "RARA_ID-3538",
+          "true_pos": 5.441,
+          "rec_pos": 5.167,
+          "abs_err_pos_bp": 0.274,
+          "true_phi": 233.14,
+          "rec_phi": 195.8,
+          "abs_err_phi_deg": 37.33,
+          "abs_err_phi_mod180_deg": 37.33,
+          "true_r_A": 13.79,
+          "rec_r_A": 15.87,
+          "abs_err_r_A": 2.08
+        },
+        {
+          "name": "BARHL2_ID-2788",
+          "true_pos": 4.476,
+          "rec_pos": 4.56,
+          "abs_err_pos_bp": 0.084,
+          "true_phi": 247.26,
+          "rec_phi": 248.72,
+          "abs_err_phi_deg": 1.46,
+          "abs_err_phi_mod180_deg": 1.46,
+          "true_r_A": 11.34,
+          "rec_r_A": 13.49,
+          "abs_err_r_A": 2.15
+        },
+        {
+          "name": "MAFG_ID-3266",
+          "true_pos": 6.476,
+          "rec_pos": 5.986,
+          "abs_err_pos_bp": 0.49,
+          "true_phi": 264.99,
+          "rec_phi": 284.67,
+          "abs_err_phi_deg": 19.67,
+          "abs_err_phi_mod180_deg": 19.67,
+          "true_r_A": 18.69,
+          "rec_r_A": 20.1,
+          "abs_err_r_A": 1.41
+        }
+      ]
+    }
+  },
+  "end_to_end_denovo_pfmc2": {
+    "diagnostics": {
+      "n_pairs_evaluated": 3456,
+      "epistasis_rms": 0.20076604773168671,
+      "epistasis_max_abs": 0.9787249565124512,
+      "orientation_asymmetry": 0.1345726548590594,
+      "identifiable": true
+    },
+    "fit_r": 0.8267067176896874,
+    "fit_rmse": 0.10726887036781156,
+    "couplings": {
+      "rg_scale": 1.5,
+      "j_clash": 3.515972852706909,
+      "j_coop": 0.2788524329662323,
+      "coop_readout": 0.05145324394106865
+    },
+    "pose_recovery": {
+      "summary": {
+        "n_targets": 4,
+        "mae_pos_bp": 0.315,
+        "median_err_pos_bp": 0.337,
+        "mae_phi_deg": 12.48,
+        "median_err_phi_deg": 11.35,
+        "mae_phi_mod180_deg": 12.48,
+        "mae_r_A": 1.61
+      },
+      "per_tf": [
+        {
+          "name": "GATA3_ID-3823",
+          "true_pos": 1.594,
+          "rec_pos": 2.037,
+          "abs_err_pos_bp": 0.443,
+          "true_phi": 84.87,
+          "rec_phi": 88.5,
+          "abs_err_phi_deg": 3.64,
+          "abs_err_phi_mod180_deg": 3.64,
+          "true_r_A": 9.6,
+          "rec_r_A": 8.87,
+          "abs_err_r_A": 0.74
+        },
+        {
+          "name": "PBX1_ID-3090",
+          "true_pos": 4.145,
+          "rec_pos": 3.815,
+          "abs_err_pos_bp": 0.33,
+          "true_phi": 219.84,
+          "rec_phi": 205.33,
+          "abs_err_phi_deg": 14.5,
+          "abs_err_phi_mod180_deg": 14.5,
+          "true_r_A": 12.59,
+          "rec_r_A": 10.66,
+          "abs_err_r_A": 1.93
+        },
+        {
+          "name": "BARHL2_ID-2788",
+          "true_pos": 4.476,
+          "rec_pos": 4.132,
+          "abs_err_pos_bp": 0.344,
+          "true_phi": 247.26,
+          "rec_phi": 223.69,
+          "abs_err_phi_deg": 23.57,
+          "abs_err_phi_mod180_deg": 23.57,
+          "true_r_A": 11.34,
+          "rec_r_A": 9.19,
+          "abs_err_r_A": 2.14
+        },
+        {
+          "name": "MAFG_ID-3266",
+          "true_pos": 6.476,
+          "rec_pos": 6.62,
+          "abs_err_pos_bp": 0.144,
+          "true_phi": 264.99,
+          "rec_phi": 256.8,
+          "abs_err_phi_deg": 8.2,
+          "abs_err_phi_mod180_deg": 8.2,
+          "true_r_A": 18.69,
+          "rec_r_A": 17.08,
+          "abs_err_r_A": 1.61
+        }
+      ]
+    },
+    "downstream_clash": {
+      "n_pairs": 3728,
+      "clash_pearson_r": 0.9781,
+      "clash_auroc": 0.9978,
+      "clash_acc": 0.9898,
+      "n_v03_files_parsed": 8
+    },
+    "elapsed_sec": 24.75
+  }
+}

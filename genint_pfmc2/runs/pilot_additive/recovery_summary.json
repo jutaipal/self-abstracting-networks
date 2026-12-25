@@ -1,0 +1,174 @@
+{
+  "mode": "additive",
+  "pfm_discovery": {
+    "n_seqlets": 1338,
+    "n_clusters": 6,
+    "n_matched": 6,
+    "per_tf": [
+      {
+        "name": "ZBTB20_ID-3922",
+        "matched": false
+      },
+      {
+        "name": "GATA3_ID-3823",
+        "matched": true,
+        "true_cons": "AGATAAGATCT",
+        "rec_cons": "GATCTTATCT",
+        "pfm_corr": 0.9842,
+        "ic_cos": 0.9993,
+        "shift": 0,
+        "rc": 1,
+        "n_seqlets": 87
+      },
+      {
+        "name": "FOXC2_ID-0407",
+        "matched": true,
+        "true_cons": "GTAAATAAACA",
+        "rec_cons": "TAAATAAACAAACA",
+        "pfm_corr": 0.9697,
+        "ic_cos": 0.9893,
+        "shift": 1,
+        "rc": 0,
+        "n_seqlets": 47
+      },
+      {
+        "name": "PBX1_ID-3090",
+        "matched": true,
+        "true_cons": "TTGATTGACA",
+        "rec_cons": "TATCAATCA",
+        "pfm_corr": 0.9834,
+        "ic_cos": 0.9906,
+        "shift": 1,
+        "rc": 1,
+        "n_seqlets": 118
+      },
+      {
+        "name": "RARA_ID-3538",
+        "matched": true,
+        "true_cons": "AAAGGTCACG",
+        "rec_cons": "AAGGTCA",
+        "pfm_corr": 0.9733,
+        "ic_cos": 0.9966,
+        "shift": 1,
+        "rc": 0,
+        "n_seqlets": 138
+      },
+      {
+        "name": "BARHL2_ID-2788",
+        "matched": true,
+        "true_cons": "CTAAACGGT",
+        "rec_cons": "ACCGTTTA",
+        "pfm_corr": 0.9682,
+        "ic_cos": 0.9924,
+        "shift": 1,
+        "rc": 1,
+        "n_seqlets": 177
+      },
+      {
+        "name": "MAFG_ID-3266",
+        "matched": false
+      },
+      {
+        "name": "SPI1_ID-0123",
+        "matched": true,
+        "true_cons": "AAAAAGCGGAAGTA",
+        "rec_cons": "GTACTTCCGCTT",
+        "pfm_corr": 0.8989,
+        "ic_cos": 0.9992,
+        "shift": 3,
+        "rc": 1,
+        "n_seqlets": 16
+      }
+    ]
+  },
+  "oracle_pfm_epistasis": {
+    "n_pairs_evaluated": 3456,
+    "epistasis_rms": 0.05659637504650294,
+    "epistasis_max_abs": 0.6521891355514526,
+    "orientation_asymmetry": 0.04807583215060057,
+    "identifiable": true
+  },
+  "oracle_pfm_50pct_anchors": {
+    "identifiable": false,
+    "fit_r": 0.10475804666018645,
+    "fit_rmse": 0.0560131171395327,
+    "couplings": {
+      "rg_scale": 1.5,
+      "j_clash": 2.235436201095581,
+      "j_coop": 0.05000000074505806,
+      "coop_readout": 0.009999999776482582
+    },
+    "pose_recovery": {
+      "summary": {
+        "n_targets": 0,
+        "identifiable": false
+      },
+      "per_tf": [
+        {
+          "name": "GATA3_ID-3823",
+          "identifiable": false
+        },
+        {
+          "name": "PBX1_ID-3090",
+          "identifiable": false
+        },
+        {
+          "name": "BARHL2_ID-2788",
+          "identifiable": false
+        },
+        {
+          "name": "MAFG_ID-3266",
+          "identifiable": false
+        }
+      ]
+    }
+  },
+  "oracle_pfm_1_anchor": {
+    "identifiable": false,
+    "fit_r": 0.09059373598272162,
+    "fit_rmse": 0.05674338063421199,
+    "couplings": {
+      "rg_scale": 1.5,
+      "j_clash": 25.0,
+      "j_coop": 6.0,
+      "coop_readout": 0.009999999776482582
+    },
+    "pose_recovery": {
+      "summary": {
+        "n_targets": 0,
+        "identifiable": false
+      },
+      "per_tf": [
+        {
+          "name": "ZBTB20_ID-3922",
+          "identifiable": false
+        },
+        {
+          "name": "GATA3_ID-3823",
+          "identifiable": false
+        },
+        {
+          "name": "FOXC2_ID-0407",
+          "identifiable": false
+        },
+        {
+          "name": "PBX1_ID-3090",
+          "identifiable": false
+        },
+        {
+          "name": "RARA_ID-3538",
+          "identifiable": false
+        },
+        {
+          "name": "BARHL2_ID-2788",
+          "identifiable": false
+        },
+        {
+          "name": "MAFG_ID-3266",
+          "identifiable": false
+        }
+      ]
+    }
+  },
+  "end_to_end_denovo_pfmc2": null
+}
