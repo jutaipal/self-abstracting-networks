@@ -44,6 +44,7 @@ from admc2 import (  # noqa: E402
     _sinkhorn_to_marginals,
     _step_mi_bits,
     compute_admc2_pmi_tables,
+    fit_denoised_dinuc_from_boltzmann_ism,
     fit_denoised_dinuc_from_counts,
     fit_denoised_dinuc_from_energy_residuals,
     sample_admc2_instance,
@@ -408,14 +409,21 @@ def recover_dinuc_from_cnn_2bp_ism(
     seq_len: int = 80,
     n_bg: int = 16,
     seed: int = 4040,
+    ism_mode: str = 'boltzmann',
 ) -> dict:
-    """Recover Rows 28-44 dinucleotides strictly from a trained CNN via adjacent 2-bp double-mutant ISM."""
+    """Recover Rows 28-44 dinucleotides strictly from a trained CNN via adjacent 2-bp double-mutant ISM.
+
+    `ism_mode='boltzmann'` uses ProBound-style additive-plus-dinucleotide free-energy modeling through
+    the saturating Boltzmann occupancy link (`fit_denoised_dinuc_from_boltzmann_ism`, Rube et al. 2022)
+    to eliminate sigmoid-saturation false positives; `ism_mode='raw'` computes raw occupancy residuals.
+    """
     net.eval()
     rng = np.random.default_rng(seed)
     bg_cand = rng.integers(0, 4, size=(n_bg * 8, seq_len), dtype=np.int64)
     bg_y = predict_batched(net, bg_cand)
     keep = np.argsort(np.abs(bg_y))[:n_bg]
     bgs = bg_cand[keep]
+    y0_bg = float(np.mean(bg_y[keep]))
 
     denoised_blocks: list[Admc2DinucBlock] = []
     dense_blocks: list[Admc2DinucBlock] = []
@@ -426,9 +434,6 @@ def recover_dinuc_from_cnn_2bp_ism(
         W = am.mono_probs.shape[1]
         cons = _best_admc2_consensus(am)
         p0 = seq_len // 2 - W // 2
-
-        dd_mean = np.zeros((16, W - 1), dtype=np.float64)
-        dd_se = np.zeros((16, W - 1), dtype=np.float64)
 
         # Build all 16 * (W - 1) double-mutant queries across n_bg backgrounds in one batched forward pass
         seq_list = []
@@ -443,22 +448,35 @@ def recover_dinuc_from_cnn_2bp_ism(
         all_q = np.concatenate(seq_list, axis=0)
         preds = predict_batched(net, all_q, batch_size=1024).reshape(W - 1, 4, 4, n_bg)
 
-        for j in range(W - 1):
-            a0, b0 = int(cons[j]), int(cons[j + 1])
-            # Exact double-mutant epistasis per background relative to consensus (a0, b0):
-            # dd[a, b, bg] = f(a, b) - f(a, b0) - f(a0, b) + f(a0, b0)
-            y_j = preds[j]  # (4, 4, n_bg)
-            dd_bg = y_j - y_j[:, b0:b0 + 1, :] - y_j[a0:a0 + 1, :, :] + y_j[a0:a0 + 1, b0:b0 + 1, :]
-            dd_mean[:, j] = dd_bg.mean(axis=2).ravel()
-            dd_se[:, j] = (dd_bg.std(axis=2, ddof=1) / math.sqrt(n_bg)).ravel()
+        if ism_mode == 'boltzmann':
+            blk_den, diag_den = fit_denoised_dinuc_from_boltzmann_ism(
+                am.mono_probs, preds, y0=y0_bg,
+                beta_scale=1.5, l2_mono=1e-3, l2_dinuc=1e-2,
+                min_occ_resid=0.06, z_min=4.0, min_mi_bits=0.05, prior_alpha=15.0,
+            )
+            blk_raw, _ = fit_denoised_dinuc_from_boltzmann_ism(
+                am.mono_probs, preds, y0=y0_bg,
+                beta_scale=1.5, l2_mono=1e-3, l2_dinuc=1e-2, unfiltered=True,
+            )
+            eff_key = 'max_occ_resid'
+        else:
+            dd_mean = np.zeros((16, W - 1), dtype=np.float64)
+            dd_se = np.zeros((16, W - 1), dtype=np.float64)
+            for j in range(W - 1):
+                a0, b0 = int(cons[j]), int(cons[j + 1])
+                y_j = preds[j]
+                dd_bg = y_j - y_j[:, b0:b0 + 1, :] - y_j[a0:a0 + 1, :, :] + y_j[a0:a0 + 1, b0:b0 + 1, :]
+                dd_mean[:, j] = dd_bg.mean(axis=2).ravel()
+                dd_se[:, j] = (dd_bg.std(axis=2, ddof=1) / math.sqrt(n_bg)).ravel()
+            blk_den, diag_den = fit_denoised_dinuc_from_energy_residuals(
+                am.mono_probs, dd_mean, dd_se=dd_se,
+                beta_scale=5.5, z_min=4.0, min_mi_bits=0.05, min_max_dd=0.12, prior_alpha=15.0,
+            )
+            blk_raw, _ = fit_denoised_dinuc_from_energy_residuals(
+                am.mono_probs, dd_mean, dd_se=dd_se, beta_scale=5.5, unfiltered=True,
+            )
+            eff_key = 'max_abs_dd'
 
-        blk_den, diag_den = fit_denoised_dinuc_from_energy_residuals(
-            am.mono_probs, dd_mean, dd_se=dd_se,
-            beta_scale=5.5, z_min=4.0, min_mi_bits=0.05, min_max_dd=0.12, prior_alpha=15.0,
-        )
-        blk_raw, _ = fit_denoised_dinuc_from_energy_residuals(
-            am.mono_probs, dd_mean, dd_se=dd_se, beta_scale=5.5, unfiltered=True,
-        )
         denoised_blocks.append(blk_den)
         dense_blocks.append(blk_raw)
 
@@ -478,7 +496,7 @@ def recover_dinuc_from_cnn_2bp_ism(
                     true_mi_bits=round(float(am.dinuc.mi_bits[j]), 4),
                     cnn_raw_mi_bits=round(float(diag_den['raw_mi_bits'][j]), 4),
                     cnn_denoised_mi_bits=round(float(blk_den.mi_bits[j]), 4),
-                    cnn_max_dd=round(float(diag_den['max_abs_dd'][j]), 4),
+                    cnn_max_dd=round(float(diag_den[eff_key][j]), 4),
                     cnn_max_z=round(float(diag_den['max_z'][j]), 2),
                     pred_active=pred_act,
                 )
