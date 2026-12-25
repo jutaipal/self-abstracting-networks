@@ -25,3 +25,4 @@ except `convex_shared_head.py`, which recomputes its baseline from scratch.
 | `plot_huddinge_kmer_map.py`, `plot_huddinge_trees.py` | `huddinge_kmer_map*` | Huddinge-distance layout of 7-mers and climbing-tree motif families coloured by enrichment |
 | `plot_sequence_read_clusters.py` | `sequence_read_clusters*` | reads clustered by Huddinge motif families (presence, evidence weight, position): maps, combinations, positions, barcodes |
 | `plot_sahu_spacing_grammar.py` | `sahu_spacing_*` | spacing and orientation grammar between motif families in the Sahu promoters, with sensitivity bound |
+| `plot_catalogue_bridge.py` | `catalogue_bridge_*` | when a feature catalogue beats testing every candidate: catalogues from separate pairs, from the same data, and label-free |

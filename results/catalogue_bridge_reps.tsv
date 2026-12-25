@@ -1,0 +1,161 @@
+rep	strategy	K	discoveries	validated
+0	direct	8192	461	417
+0	independent z>1.0	4742	485	436
+0	independent z>1.5	3282	505	451
+0	independent z>2.0	2189	516	458
+0	independent z>2.5	1460	505	452
+0	independent z>3.0	962	466	430
+0	independent z>3.5	668	421	395
+0	independent z>4.0	462	357	344
+0	same data f=0.5	1890	242	231
+0	same data f=0.7	1395	331	311
+0	same data f=0.9	818	233	223
+0	label-free K=256	256	217	209
+0	label-free K=512	512	327	307
+0	label-free K=1024	1024	385	342
+0	label-free K=2048	2048	379	340
+0	label-free K=4096	4096	366	339
+1	direct	8192	452	408
+1	independent z>1.0	4740	475	421
+1	independent z>1.5	3362	489	432
+1	independent z>2.0	2282	496	441
+1	independent z>2.5	1515	497	447
+1	independent z>3.0	999	460	420
+1	independent z>3.5	656	406	380
+1	independent z>4.0	466	344	327
+1	same data f=0.5	1858	233	225
+1	same data f=0.7	1475	303	284
+1	same data f=0.9	842	239	225
+1	label-free K=256	256	223	220
+1	label-free K=512	512	333	320
+1	label-free K=1024	1024	385	348
+1	label-free K=2048	2048	374	340
+1	label-free K=4096	4096	366	334
+2	direct	8192	461	417
+2	independent z>1.0	4755	483	435
+2	independent z>1.5	3353	503	453
+2	independent z>2.0	2314	498	451
+2	independent z>2.5	1515	489	447
+2	independent z>3.0	1000	459	426
+2	independent z>3.5	665	416	391
+2	independent z>4.0	458	349	333
+2	same data f=0.5	1872	245	242
+2	same data f=0.7	1431	314	302
+2	same data f=0.9	834	248	229
+2	label-free K=256	256	224	220
+2	label-free K=512	512	333	318
+2	label-free K=1024	1024	387	347
+2	label-free K=2048	2048	377	340
+2	label-free K=4096	4096	368	340
+3	direct	8192	478	426
+3	independent z>1.0	4703	502	444
+3	independent z>1.5	3315	521	457
+3	independent z>2.0	2268	513	450
+3	independent z>2.5	1511	507	446
+3	independent z>3.0	982	477	426
+3	independent z>3.5	666	419	380
+3	independent z>4.0	453	357	335
+3	same data f=0.5	1862	242	231
+3	same data f=0.7	1473	324	305
+3	same data f=0.9	793	227	218
+3	label-free K=256	256	223	217
+3	label-free K=512	512	343	320
+3	label-free K=1024	1024	394	344
+3	label-free K=2048	2048	394	347
+3	label-free K=4096	4096	390	350
+4	direct	8192	430	387
+4	independent z>1.0	4693	464	409
+4	independent z>1.5	3335	486	427
+4	independent z>2.0	2244	490	432
+4	independent z>2.5	1485	485	437
+4	independent z>3.0	1013	475	431
+4	independent z>3.5	680	420	392
+4	independent z>4.0	475	360	335
+4	same data f=0.5	1901	221	213
+4	same data f=0.7	1495	286	269
+4	same data f=0.9	923	237	220
+4	label-free K=256	256	217	212
+4	label-free K=512	512	321	308
+4	label-free K=1024	1024	381	342
+4	label-free K=2048	2048	366	328
+4	label-free K=4096	4096	357	320
+5	direct	8192	489	437
+5	independent z>1.0	4619	521	457
+5	independent z>1.5	3169	536	475
+5	independent z>2.0	2122	532	468
+5	independent z>2.5	1404	522	462
+5	independent z>3.0	932	480	432
+5	independent z>3.5	629	414	381
+5	independent z>4.0	447	355	331
+5	same data f=0.5	1976	245	236
+5	same data f=0.7	1472	321	305
+5	same data f=0.9	825	261	246
+5	label-free K=256	256	218	216
+5	label-free K=512	512	346	321
+5	label-free K=1024	1024	405	354
+5	label-free K=2048	2048	406	356
+5	label-free K=4096	4096	403	357
+6	direct	8192	433	395
+6	independent z>1.0	4679	468	422
+6	independent z>1.5	3344	481	430
+6	independent z>2.0	2303	482	433
+6	independent z>2.5	1530	478	434
+6	independent z>3.0	1001	459	419
+6	independent z>3.5	667	413	386
+6	independent z>4.0	458	347	332
+6	same data f=0.5	1906	212	207
+6	same data f=0.7	1453	298	287
+6	same data f=0.9	850	219	205
+6	label-free K=256	256	220	214
+6	label-free K=512	512	332	314
+6	label-free K=1024	1024	374	337
+6	label-free K=2048	2048	375	336
+6	label-free K=4096	4096	366	338
+7	direct	8192	459	407
+7	independent z>1.0	4786	485	422
+7	independent z>1.5	3418	493	432
+7	independent z>2.0	2286	495	436
+7	independent z>2.5	1512	488	436
+7	independent z>3.0	1000	467	426
+7	independent z>3.5	707	429	395
+7	independent z>4.0	487	366	341
+7	same data f=0.5	1915	240	233
+7	same data f=0.7	1467	301	281
+7	same data f=0.9	856	242	224
+7	label-free K=256	256	217	212
+7	label-free K=512	512	332	312
+7	label-free K=1024	1024	383	342
+7	label-free K=2048	2048	376	333
+7	label-free K=4096	4096	376	336
+8	direct	8192	440	390
+8	independent z>1.0	4754	460	408
+8	independent z>1.5	3346	471	418
+8	independent z>2.0	2292	486	433
+8	independent z>2.5	1542	486	436
+8	independent z>3.0	1036	471	426
+8	independent z>3.5	712	419	385
+8	independent z>4.0	487	354	334
+8	same data f=0.5	1885	245	233
+8	same data f=0.7	1399	303	287
+8	same data f=0.9	798	228	215
+8	label-free K=256	256	222	212
+8	label-free K=512	512	326	307
+8	label-free K=1024	1024	378	335
+8	label-free K=2048	2048	365	326
+8	label-free K=4096	4096	354	325
+9	direct	8192	455	408
+9	independent z>1.0	4803	475	431
+9	independent z>1.5	3367	485	439
+9	independent z>2.0	2312	490	445
+9	independent z>2.5	1532	474	434
+9	independent z>3.0	996	455	422
+9	independent z>3.5	683	413	386
+9	independent z>4.0	470	355	339
+9	same data f=0.5	1895	236	231
+9	same data f=0.7	1446	311	295
+9	same data f=0.9	813	224	209
+9	label-free K=256	256	218	215
+9	label-free K=512	512	339	321
+9	label-free K=1024	1024	382	349
+9	label-free K=2048	2048	373	340
+9	label-free K=4096	4096	365	337
