@@ -372,3 +372,90 @@ only by what their max-pool channels explain, and the product channels are then 
 that were never optimised to interact. Fixing that — a full gradient through the product and count
 channels — is the next thing to try, and it is a prerequisite for any claim about out-of-family
 capture from this family of experiments.
+
+## Spectrum v2: exact free-block gradient, and footprint-structured interaction channels (25 Dec 2026)
+
+Model: Claude Sonnet 5.5 (prompt log: `prompts` branch, `2026-12-24-intermediate-dimensionality.md`).
+Code: `spectrum_v2.py` (learner, generator, evaluation, resumable driver), `analyze_v2.py`.
+Data: `v2_*` (helical generator, 5 seeds, includes shuffled-response nulls), `v2c_*` (controls, 3 seeds),
+`v2p_*` (helical-period mismatch, 3 seeds), `pilot_summary.csv`, `v2_means.csv`, `v2_paired.csv`.
+The only difference between the committed `spectrum_v2.py` and the file that produced the results is the
+`sys.path` line (environment-specific absolute path replaced by the file's own directory).
+
+### Question
+(1) Does giving count and product channels of the free block their exact filter gradient let the
+intermediate architecture capture interactions? (2) Would a structured, shared-rule interaction block
+with a per-motif structural prior (the role a PFMC2 footprint atlas could play) help, and how accurate must the
+prior be? PFMC2 itself (jutaipal/TFin3D branches `pfmc2-*`, written by another agent) was read but **no
+PFMC2 atlas value was used here**: the prior is a synthetic face angle per motif with controlled error.
+
+### Design (changes relative to `spectrum_test.py`, which is untouched)
+- New generator. f = sum_k beta_k maxpool_k + gamma * sum_{i<j} o_i o_j (h_ij - clash_ij), o = soft site occupancy,
+  h_ij = -cos(phi_j - phi_i + 2 pi (p_j - p_i)/10.5) (`helical`), a spacing window around 15 bp (`window`, wrong rule),
+  or gamma = 0 (`null`). gamma is calibrated per seed so the interaction term has variance 1.0 (main effects ~9-13, noise 1).
+  Multiplicity and the old product-of-max-pools terms are removed.
+- Free block: max-pool, soft-count and pairwise-product channels, now with the exact filter Jacobian
+  (`free_partial` arm = old max-pool-only gradient, `free_full` = exact).
+- `fp` channels: two shared-rule channels (helical synergy, steric clash) summed over all pairs of the 12 leashed filters,
+  using a per-motif angle phi_hat = phi + N(0, sigma_phi): `fp0` oracle, `fp45`, `fp90`, `fprand` (uninformative).
+  The filter gradient flows through site occupancy only; positions are treated as constants (documented approximation).
+- Readout re-solved at the final filters (v1 did not). Free and fp channels enter after T0 = 15 of 60 steps.
+- Metric `pair_captured`: matched sequences with motifs i, j planted at the best vs worst true spacing in 12-40 bp;
+  predicted / true contrast, pooled over the 15 pairs of the six most frequent motifs. `pair_rec` = pairs with ratio in [0.5, 1.5].
+
+### Verification
+Scores, argmax and tangents identical to `projection_test.py` (max abs diff 0.0). Full free-block Jacobian vs central
+finite differences: relative error 1.9e-10; the old max-pool-only gradient is off by 100% of the signal on this
+channel set. fp-channel derivative vs finite differences: 1.2e-10 (syn), 1.9e-10 (clash). 20 duplicated fits are bit-identical
+(max abs difference 0.0); the seed-0 grid rows equal the separately run pilot exactly. Shuffled-response nulls (4 arms x 5 seeds):
+0 of 12 supplied and 0 of 4 withheld motifs recovered, pair_captured -0.015 to -0.007, mean |pair contrast| 0.024-0.029
+(real fits >= 0.095).
+
+### Results (helical generator, 5 seeds; mean excess test MSE, noise variance 1 subtracted)
+| arm | excess | pair_captured | pairs recovered /15 | withheld motifs recovered /4 |
+|---|---:|---:|---:|---:|
+| leashed_only | 1.667 | -0.054 | 0.8 | 0.4 |
+| free_partial | 1.448 | -0.041 | 0.8 | 2.0 |
+| free_full | 1.541 | -0.048 | 0.6 | 1.0 |
+| fp0 (oracle angles) | 1.241 | 0.931 | 13.2 | 0.6 |
+| fp45 | 1.454 | 0.259 | 4.0 | 0.6 |
+| fp90 | 1.551 | -0.026 | 0.8 | 0.4 |
+| fprand | 1.555 | -0.049 | 0.6 | 0.4 |
+| free_fp45 | 1.252 | 0.276 | 4.2 | 1.4 |
+| free_only | 8.615 | 0.012 | 0.2 | 0.2 |
+
+Paired contrasts (mean, SE; seeds lower/higher):
+- Exact gradient did not help. free_full - free_partial: excess +0.093 (SE 0.101; 3 lower, 2 higher); withheld-motif recovery -1.0
+  (SE 0.316; 4 lower, 0 higher); pair_captured -0.007 (SE 0.016). Position-blind product channels capture none of the
+  interaction with or without the exact gradient (free_full - leashed_only pair_captured +0.006, SE 0.005).
+  So the earlier 0/5 interaction result was not caused by the partial gradient; the exact gradient instead cost in-family discovery.
+- Structured channel: fp0 - leashed_only excess -0.427 (SE 0.027; 5/5 lower), pair_captured +0.985 (SE 0.101; 5/5 higher).
+  fp45 - leashed_only: -0.213 (SE 0.006; 5/5), +0.313 (SE 0.065; 5/5).
+- Part of the gain is angle-independent. fprand - leashed_only excess -0.112 (SE 0.008; 5/5) comes from the steric-clash channel
+  (generator contains a clash term in every interacting variant). The angle information adds fp45 - fprand -0.101 (SE 0.009; 5/5)
+  and fp0 - fp45 -0.213 (SE 0.023; 5/5). At 90 degrees error the angle information is gone (fp90 - fprand pair_captured +0.02).
+- Complementary with the free block: free_fp45 - fp45 excess -0.201 (SE 0.065; 5/5) with withheld recovery +0.8 (SE 0.200; 4 higher);
+  free_fp45 - free_full excess -0.289 (SE 0.036; 5/5).
+- Free block still helps on its own vs features-first: free_full - leashed_only excess -0.126 (SE 0.064; 5/5), withheld +0.6 (SE 0.245).
+
+Controls (3 seeds):
+- Wrong rule (`window`): all fp arms equal, including fprand (excess 1.481 vs leashed_only 1.712; -0.231, SE <= 0.002, 3/3), i.e. the clash channel only;
+  pair_captured ~0 for every arm (fp0 -0.013, SE 0.013). A wrong angle rule is harmless (no spurious capture) but not helpful.
+- No interaction (`null`): fp arms vs leashed_only excess +0.001 (SE 0.001), predicted pair-contrast magnitude +0.000 (SE <= 0.001): the structured
+  channels invent nothing. free_full - leashed_only: excess -0.239 (SE 0.084; 3/3), withheld +1.3 (SE 0.667).
+- Period mismatch (true 10.2, assumed 10.5): pair_captured fp0 0.640 (matched period 0.931), fp45 0.191, fprand -0.014;
+  fp0 - leashed_only excess -0.331 (SE 0.009; 3/3).
+
+### Interpretation (demonstrated / not demonstrated)
+Demonstrated (synthetic): position-blind free product channels cannot represent phase-dependent interaction regardless of gradient;
+a two-parameter shared-rule channel can, if its structural prior is roughly right (error <= ~45 degrees gives a partial capture, 90 degrees none);
+it costs nothing when no interaction exists, and it is robust to a wrong rule but not helped by it; it is complementary to a free block.
+Not demonstrated: that real interactions follow this rule; that any PFMC2 footprint has the accuracy mapped to these angle errors; any benefit on DREAM/PWM500
+or any real expression data (ai-gpu was offline). The fp channel has the same functional form as the generator (oracle arm is circular by design); the informative
+quantities are noise and period tolerance and the controls. Seeds: 5 (helical), 3 (controls, period). `lam` selected the grid maximum (10) in most fp fits, so ridge strength was not fully tuned.
+The exact-gradient result is a single learner configuration (eta 0.5, 60 steps); it may differ under another schedule.
+Speculation: a PFMC2-style atlas could supply the per-motif prior and the clash geometry in real data.
+
+### Next
+Test on real data (DREAM or PWM500 with spacing-aware footprints for supplied PWMs) when ai-gpu is back, with a spacing-shuffled control; replace the synthetic
+angle error by the real atlas error on a held-out structure set.
