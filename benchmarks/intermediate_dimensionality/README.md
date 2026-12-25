@@ -428,7 +428,9 @@ Paired contrasts (mean, SE; seeds lower/higher):
 - Exact gradient did not help. free_full - free_partial: excess +0.093 (SE 0.101; 3 lower, 2 higher); withheld-motif recovery -1.0
   (SE 0.316; 4 lower, 0 higher); pair_captured -0.007 (SE 0.016). Position-blind product channels capture none of the
   interaction with or without the exact gradient (free_full - leashed_only pair_captured +0.006, SE 0.005).
-  So the earlier 0/5 interaction result was not caused by the partial gradient; the exact gradient instead cost in-family discovery.
+  On this generator the exact gradient therefore did not help and cost in-family discovery. This does not test the earlier
+  generator (interaction = product of two max-pool scores, which product channels can in principle express), so whether the partial
+  gradient caused the earlier 0/5 interaction result remains untested.
 - Structured channel: fp0 - leashed_only excess -0.427 (SE 0.027; 5/5 lower), pair_captured +0.985 (SE 0.101; 5/5 higher).
   fp45 - leashed_only: -0.213 (SE 0.006; 5/5), +0.313 (SE 0.065; 5/5).
 - Part of the gain is angle-independent. fprand - leashed_only excess -0.112 (SE 0.008; 5/5) comes from the steric-clash channel
