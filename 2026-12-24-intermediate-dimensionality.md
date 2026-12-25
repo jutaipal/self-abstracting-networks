@@ -42,7 +42,7 @@ controlled synthetic generator with known ground truth in the cloud container in
 
 Research-branch commits made after the entry above: 7507a88 (no-warm-start ablation), c95d925
 (misspecification sweep), b1a2b56 (spectrum test), 3dbb5b3 (out-of-family interventions); the
-spectrum-v2 / footprint-channel work follows in later commits on the same branch. The prompts
+spectrum-v2 / footprint-channel work is commit f2e23a7, with a README correction in 1bb5d26, on the same branch. The prompts
 below were not logged earlier. Quotation marks are the user's own; effort level was not recorded
 and no other metadata has been reconstructed.
 
