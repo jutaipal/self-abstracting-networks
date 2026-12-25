@@ -171,5 +171,65 @@
    "c96e02a (local jutaipal/reasoning_helper:info-theory-exploratory-guardrails)"
   ],
   "text": "OK, add that if you think it is coherent. \n\nregarding the practical stuff, if we go full wolfram and enumerate all algos, do we detect the known working ones? that could be a start? the problem is if the better algo needs bigger model to prove itself? most algos do nothing, that is why brute force is so slow.\n\nthink first, then move into testing"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:11",
+  "timestamp_raw": "2026-12-25T15:11:27-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:info-theory-exploratory-guardrails",
+  "commits": [
+   "c96e02afc5485e5e6ee487ecb98e073cb81dec96"
+  ],
+  "text": "how do I attach the project here?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:17",
+  "timestamp_raw": "2026-12-25T15:17:08-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:info-theory-exploratory-guardrails",
+  "commits": [
+   "c96e02afc5485e5e6ee487ecb98e073cb81dec96"
+  ],
+  "text": "yes, how do we attach here?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:19",
+  "timestamp_raw": "2026-12-25T15:19:27-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "algo-eval-ic50",
+  "commits": [
+   "fd03e845a368039e7a129df538ba7d8ee896fd6e"
+  ],
+  "text": "OK, please do, can we find the correct algo by hill climbing somehow, or combining local max algos?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:23",
+  "timestamp_raw": "2026-12-25T15:23:56-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "algo-eval-ic50",
+  "commits": [
+   "fd03e845a368039e7a129df538ba7d8ee896fd6e"
+  ],
+  "text": "OK, please go on. Wolfram is expensive though. but any spot that looks promising could be added to existing stuff, so proving the whole self-extracting thing in the meta!!"
  }
 ]
