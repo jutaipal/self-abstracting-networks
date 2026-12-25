@@ -1,12 +1,14 @@
-"""Track 2 runner: Evaluate overlap rules on PWM500-VEP, Feature-Kept (Sahu/DREAM), and Raw DREAM.
+"""Track 2 runner: Evaluate overlap rules on Feature-Kept (Sahu/DREAM), PWM500-VEP, and Raw DREAM.
 
 Tests whether the filter-overlap / steric-competition findings from Track 1 (PFMC2-3D-VEP) hold on
 standard benchmarks whose ground truth does NOT enforce 3D steric exclusion:
   - feature_kept_dream (80-bp real yeast DREAM backgrounds, 32 active + 16 null exact words)
   - feature_kept_sahu  (80-bp real human Sahu backgrounds, 32 active + 16 null exact words)
+  - exp_dream_demo     (real measured yeast expression on DREAM 2022 demo_train.txt)
   - pwm500_vep_indep   (256-bp JASPAR 2024 628 PWMs, C=8 contexts, independent backgrounds)
   - pwm500_vep_collin  (256-bp JASPAR 2024 628 PWMs, C=8 contexts, collinear decoy clusters)
-  - exp_dream_demo     (real measured yeast expression on DREAM 2022 demo_train.txt)
+
+Saves incremental JSON/TSV after every (task, model) pair and supports `--resume`.
 """
 from __future__ import annotations
 
@@ -16,13 +18,11 @@ import json
 import math
 import resource
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 HERE = Path(__file__).resolve().parent
 VEP_DIR = HERE.parent
@@ -55,26 +55,26 @@ def _load_split(bundle, split: str, max_n: int | None = None) -> tuple[torch.Ten
     return seqs_to_onehot(seqs), torch.as_tensor(y, dtype=torch.float32)
 
 
-def make_track2_model(name: str, out_dim: int, anchor: torch.Tensor, n_motifs: int, width: int) -> nn.Module:
-    max_dp = min(8, width - 2)
+def make_track2_model(name: str, out_dim: int, anchor: torch.Tensor, n_motifs: int, width: int) -> tuple[nn.Module, str]:
+    max_dp = min(8, max(4, width - 2))
     fp_half = max(3, width // 2 - 1)
     if name == 'short_kmer_cnn':
-        return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5)
+        return ShortKmerCNN(out_dim=out_dim, channels=48, kernel_size=5), 'none'
     if name == 'motif_unconstrained':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained')
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='unconstrained'), 'none'
     if name == 'motif_within_max':
-        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max')
-    if name == 'motif_1d_steric':
+        return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='within_max'), 'none'
+    if name == 'motif_1d_steric_maxwarm':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
-                                 max_dp=max_dp, footprint_1d_half=fp_half, n_iters=2)
-    if name == 'motif_3d_learned':
+                                 max_dp=max_dp, footprint_1d_half=fp_half, n_iters=2), 'maxwarm'
+    if name == 'motif_3d_learned_maxwarm':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
-                                 max_dp=max_dp, n_iters=2)
+                                 max_dp=max_dp, n_iters=2), 'maxwarm'
     if name == 'san_net_matrix':
-        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False)
-    if name == 'san_net_matrix_3d':
+        return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False), 'none'
+    if name == 'san_net_matrix_3d_maxwarm':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=True,
-                            max_dp=max_dp, n_iters=2)
+                            max_dp=max_dp, n_iters=2), 'maxwarm'
     raise ValueError(f'Unknown model: {name}')
 
 
@@ -130,66 +130,26 @@ def _summarize_task(task: str, name: str, per_seed: list[dict], ens: dict, n_par
     )
 
 
-def run_bundle(
-    task_name: str,
-    bundle_dir: Path,
-    models: list[str],
-    seeds: list[int],
-    epochs: int,
-    n_motifs: int,
-    width: int,
-    lr: float = 8e-3,
-) -> tuple[list[dict], dict]:
-    bundle = load_bundle(bundle_dir)
-    x_tr, y_tr = _load_split(bundle, 'train')
-    x_va, y_va = _load_split(bundle, 'val')
-    # Standardize target during training and invert at prediction time (matching benchmarks/pwm500 protocol).
-    y_mean = y_tr.mean(dim=0, keepdim=True)
-    y_std = y_tr.std(dim=0, keepdim=True).clamp(min=1e-4)
-    y_tr_n = (y_tr - y_mean) / y_std
-    y_va_n = (y_va - y_mean) / y_std
-    ym_np = y_mean.numpy().astype(np.float64)
-    ys_np = y_std.numpy().astype(np.float64)
-    anchor = x_tr[:96]
-
-    rows: list[dict] = []
-    details: dict = {}
-    for mname in models:
-        per_seed = []
-        s_seq, s_var, s_ins = [], [], []
-        n_params = 0
-        for sd in seeds:
-            torch.manual_seed(sd)
-            model = make_track2_model(mname, bundle.output_dim, anchor, n_motifs=n_motifs, width=width)
-            n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-            tr_info = train_one(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs=epochs, lr=lr)
-
-            def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
-                with torch.no_grad():
-                    raw = _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
-                return raw * ys_np + ym_np
-
-            ev = evaluate_native(bundle, predict_fn, predictor_name=f'{task_name}_{mname}_s{sd}')
-            ov = compute_overlap_clutter_corr(model, bundle, ev['raw']['var_deltas'])
-            per_seed.append(dict(seed=sd, train=tr_info, eval_s=round(ev['runtime_s'], 3),
-                                 scores=ev['scores'], overlap=ov))
-            s_seq.append(ev['raw']['seq_preds'])
-            s_var.append(ev['raw']['var_deltas'])
-            s_ins.append(ev['raw']['ins_deltas'])
-
-        ens = evaluate_ensemble_stability(bundle, s_seq, s_var, s_ins)
-        row = _summarize_task(task_name, mname, per_seed, ens, n_params)
-        rows.append(row)
-        details[mname] = dict(n_params=n_params, summary=row,
-                              ensemble={k: v for k, v in ens.items() if k != 'ensemble_scores'},
-                              per_seed=per_seed)
-        print(
-            f"[{task_name:18s} | {mname:19s}] seq_r={row['seq_r']} snv_r={row['snv_r']} "
-            f"slope={row['snv_slope']} neut={row['neut_rms']} (flk={row['flank_rms']} dst={row['distant_rms']}) "
-            f"clt={row['clt_ratio']} mult={row['base_mult']} flip={row['sign_flip_rate']} t={row['train_s']}s",
-            flush=True,
-        )
-    return rows, details
+def _save_state(out_dir: Path, epochs: int, seeds: list[int], all_details: dict[str, dict]) -> None:
+    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+    all_rows = []
+    for tname, tdict in all_details.items():
+        for mname, mdict in tdict.items():
+            all_rows.append(mdict['summary'])
+    out_json = out_dir / 'track2_results.json'
+    out_tsv = out_dir / 'track2_results.tsv'
+    out_json.write_text(json.dumps(dict(
+        epochs=epochs,
+        seeds=seeds,
+        peak_rss_mb=round(peak_mb, 1),
+        summary_table=all_rows,
+        tasks=all_details,
+    ), indent=2))
+    if all_rows:
+        with out_tsv.open('w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()), delimiter='\t')
+            w.writeheader()
+            w.writerows(all_rows)
 
 
 def main() -> None:
@@ -197,87 +157,128 @@ def main() -> None:
     p.add_argument('--data-dir', type=Path, required=True, help='Dir with jaspar2024.txt, a_signal.seq, demo_train.txt')
     p.add_argument('--work-dir', type=Path, required=True, help='Scratch dir for generated bundles')
     p.add_argument('--out-dir', type=Path, default=HERE)
-    p.add_argument('--epochs', type=int, default=40)
+    p.add_argument('--epochs', type=int, default=35)
+    p.add_argument('--lr', type=float, default=1.2e-2)
     p.add_argument('--seeds', type=int, nargs='+', default=[201, 202])
+    p.add_argument('--resume', action='store_true')
     p.add_argument('--tasks', nargs='+', default=[
         'feature_kept_dream',
         'feature_kept_sahu',
+        'exp_dream_demo',
         'pwm500_vep_indep',
         'pwm500_vep_collin',
-        'exp_dream_demo',
     ])
     p.add_argument('--models', nargs='+', default=[
         'short_kmer_cnn',
         'motif_unconstrained',
         'motif_within_max',
-        'motif_1d_steric',
-        'motif_3d_learned',
+        'motif_1d_steric_maxwarm',
+        'motif_3d_learned_maxwarm',
         'san_net_matrix',
-        'san_net_matrix_3d',
+        'san_net_matrix_3d_maxwarm',
     ])
     args = p.parse_args()
     args.work_dir.mkdir(parents=True, exist_ok=True)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
 
     task_specs = {
         'feature_kept_dream': dict(
             builder=lambda d: build_feature_kept(args.data_dir / 'demo_train.txt', 'dream', d,
                                                  max_seqs=2500, n_redraw_test=80, n_train_snv_loci=60, n_test_snv_loci=100),
-            n_motifs=32, width=9, epochs=args.epochs,
+            n_motifs=24, width=9, epochs=args.epochs,
         ),
         'feature_kept_sahu': dict(
             builder=lambda d: build_feature_kept(args.data_dir / 'a_signal.seq', 'sahu', d,
                                                  max_seqs=2500, n_redraw_test=80, n_train_snv_loci=60, n_test_snv_loci=100),
-            n_motifs=32, width=9, epochs=args.epochs,
+            n_motifs=24, width=9, epochs=args.epochs,
+        ),
+        'exp_dream_demo': dict(
+            builder=lambda d: build_dream_demo(args.data_dir / 'demo_train.txt', d, n_redraw_test=100),
+            n_motifs=24, width=11, epochs=args.epochs,
         ),
         'pwm500_vep_indep': dict(
             builder=lambda d: build_pwm500_vep(args.data_dir / 'jaspar2024.txt', d, seed=67001,
                                                power_mode='independent', bg_mode='independent',
                                                n_train=1024, n_val=256, n_test=256, n_redraw_loci=48,
                                                n_train_snv_loci=48, n_test_snv_loci=96),
-            n_motifs=32, width=16, epochs=max(25, args.epochs - 10),
+            n_motifs=24, width=16, epochs=max(25, args.epochs - 5),
         ),
         'pwm500_vep_collin': dict(
             builder=lambda d: build_pwm500_vep(args.data_dir / 'jaspar2024.txt', d, seed=67002,
                                                power_mode='independent', bg_mode='collinear',
                                                n_train=1024, n_val=256, n_test=256, n_redraw_loci=48,
                                                n_train_snv_loci=48, n_test_snv_loci=96),
-            n_motifs=32, width=16, epochs=max(25, args.epochs - 10),
-        ),
-        'exp_dream_demo': dict(
-            builder=lambda d: build_dream_demo(args.data_dir / 'demo_train.txt', d, n_redraw_test=100),
-            n_motifs=32, width=11, epochs=args.epochs,
+            n_motifs=24, width=16, epochs=max(25, args.epochs - 5),
         ),
     }
 
-    all_rows: list[dict] = []
-    all_details: dict = {}
+    all_details: dict[str, dict] = {}
+    out_json = args.out_dir / 'track2_results.json'
+    if args.resume and out_json.exists():
+        all_details = json.loads(out_json.read_text()).get('tasks', {})
+
     for tname in args.tasks:
         spec = task_specs[tname]
         bdir = args.work_dir / tname
         if not (bdir / 'manifest.json').exists():
             spec['builder'](bdir)
-        rows, details = run_bundle(
-            tname, bdir, args.models, args.seeds,
-            epochs=spec['epochs'], n_motifs=spec['n_motifs'], width=spec['width'],
-        )
-        all_rows.extend(rows)
-        all_details[tname] = details
+        bundle = load_bundle(bdir)
+        x_tr, y_tr = _load_split(bundle, 'train')
+        x_va, y_va = _load_split(bundle, 'val')
+        y_mean = y_tr.mean(dim=0, keepdim=True)
+        y_std = y_tr.std(dim=0, keepdim=True).clamp(min=1e-4)
+        y_tr_n = (y_tr - y_mean) / y_std
+        y_va_n = (y_va - y_mean) / y_std
+        ym_np = y_mean.numpy().astype(np.float64)
+        ys_np = y_std.numpy().astype(np.float64)
+        anchor = x_tr[:96]
 
-    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
-    out_json = args.out_dir / 'track2_results.json'
-    out_tsv = args.out_dir / 'track2_results.tsv'
-    out_json.write_text(json.dumps(dict(
-        epochs=args.epochs,
-        seeds=args.seeds,
-        peak_rss_mb=round(peak_mb, 1),
-        summary_table=all_rows,
-        tasks=all_details,
-    ), indent=2))
-    with out_tsv.open('w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()), delimiter='\t')
-        w.writeheader()
-        w.writerows(all_rows)
-    print(f'Wrote {out_tsv} and {out_json} (peak RSS {peak_mb:.1f} MB)', flush=True)
+        tdict = all_details.setdefault(tname, {})
+        for mname in args.models:
+            if args.resume and mname in tdict:
+                print(f'[{tname:18s} | {mname:25s}] skipped (cached)', flush=True)
+                continue
+            per_seed = []
+            s_seq, s_var, s_ins = [], [], []
+            n_params = 0
+            for sd in args.seeds:
+                torch.manual_seed(sd)
+                model, staged = make_track2_model(mname, bundle.output_dim, anchor,
+                                                  n_motifs=spec['n_motifs'], width=spec['width'])
+                n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+                tr_info = train_one(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd,
+                                    epochs=spec['epochs'], lr=args.lr, staged_steric=staged)
+
+                def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
+                    with torch.no_grad():
+                        raw = _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
+                    return raw * ys_np + ym_np
+
+                ev = evaluate_native(bundle, predict_fn, predictor_name=f'{tname}_{mname}_s{sd}')
+                ov = compute_overlap_clutter_corr(model, bundle, ev['raw']['var_deltas'])
+                per_seed.append(dict(seed=sd, train=tr_info, eval_s=round(ev['runtime_s'], 3),
+                                     scores=ev['scores'], overlap=ov))
+                s_seq.append(ev['raw']['seq_preds'])
+                s_var.append(ev['raw']['var_deltas'])
+                s_ins.append(ev['raw']['ins_deltas'])
+
+            ens = evaluate_ensemble_stability(bundle, s_seq, s_var, s_ins)
+            row = _summarize_task(tname, mname, per_seed, ens, n_params)
+            tdict[mname] = dict(
+                n_params=n_params,
+                summary=row,
+                ensemble={k: v for k, v in ens.items() if k != 'ensemble_scores'},
+                per_seed=per_seed,
+            )
+            _save_state(args.out_dir, args.epochs, args.seeds, all_details)
+            print(
+                f"[{tname:18s} | {mname:25s}] seq_r={row['seq_r']} snv_r={row['snv_r']} "
+                f"slope={row['snv_slope']} neut={row['neut_rms']} (flk={row['flank_rms']} dst={row['distant_rms']}) "
+                f"clt={row['clt_ratio']} mult={row['base_mult']} flip={row['sign_flip_rate']} t={row['train_s']}s",
+                flush=True,
+            )
+
+    print(f'Completed requested Track 2 tasks. Saved {args.out_dir / "track2_results.tsv"}', flush=True)
 
 
 if __name__ == '__main__':
