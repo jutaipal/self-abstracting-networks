@@ -155,5 +155,21 @@
    "4cc1300c88823c9cf3527549e084208db704224a"
   ],
   "text": "remember to load all prompts. should the reasoning helper somehow tell the model to consider information theory always first, then maybe bayes (or are these the same thing). To me there is always also something by Kolmogorov, or type theory thing like Martin L\u00f6f lurking around. But suspect we do not need to discover new foundation to mathematics for improving the model, but it can be that some axioms that prevent Banach\u2013Tarski problem are needed. \n\nMost improtantly, when searching for solution, take nothing for granted, this is creative, exploratory research, no axiom or assumption can be safe. Only the verifiable results count."
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:07",
+  "timestamp_raw": "2026-12-25T15:07:01-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "algo-eval-ic50",
+  "commits": [
+   "56200556a6c03f7a8d82add459659f4c0fbc450e",
+   "c96e02a (local jutaipal/reasoning_helper:info-theory-exploratory-guardrails)"
+  ],
+  "text": "OK, add that if you think it is coherent. \n\nregarding the practical stuff, if we go full wolfram and enumerate all algos, do we detect the known working ones? that could be a start? the problem is if the better algo needs bigger model to prove itself? most algos do nothing, that is why brute force is so slow.\n\nthink first, then move into testing"
  }
 ]

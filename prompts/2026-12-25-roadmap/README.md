@@ -1,11 +1,11 @@
 # Future research directions, roadmap review & IC50 algorithm evaluator (roadmap, algo-eval-ic50)
 
-Ten verbatim user prompts from an Antigravity session on 2026-12-25 (22:24–23:02 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
+Eleven verbatim user prompts from an Antigravity session on 2026-12-25 (22:24–23:07 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
 
 | Field | Value |
 |---|---|
-| Prompt records | 10 |
-| Recorded timestamps | 10 |
+| Prompt records | 11 |
+| Recorded timestamps | 11 |
 | Marked fragments | 0 |
 | Research branches | `roadmap`, `algo-eval-ic50`, `jutaipal/TFin3D:roadmap` |
 | Base | `main` at `7817d17c4eb0e2bb57706774417afc214b034a32` |
