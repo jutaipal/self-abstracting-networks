@@ -431,3 +431,77 @@ rate of any arm (0.087 against baseline's 0.067) together with the lowest
 detection (0.456 against 0.484). Its null is heavier-tailed, so at a bar matched
 on false positives its detection would fall further below baseline, not rise
 toward it. Gradient feedback is not being penalised by a mis-set bar.
+
+## Correction: the calibrated endpoint above used the wrong null
+
+**The two sections above overstate detection by roughly 15x. Their arm
+conclusions stand; their positive-control claim does not.** `decoy_null.py`
+reproduces what follows.
+
+### What was wrong
+
+The bar was the 95th percentile of responses in **permuted-label** fits. A
+permuted fit has learned nothing, so its responses are small and the bar it
+yields is far too lenient. The control that matters is different: in a genuine
+fit, inserting a motif carrying *exactly zero* weight still moves the
+prediction, because the model has learned real structure and the insertion
+displaces whatever else that slot would have held. Those zero-weight decoys
+clear the permuted bar 4-6x over.
+
+The permuted null answers "did the model learn anything". The endpoint has to
+answer "is this motif's response its own", and the control for that is the
+decoys of the same genuine fit.
+
+Exposure-matched decoy bars, baseline, n=16384, against the 0.1961 used above:
+
+| insertions | 3-9 | 10-29 | 30-99 | 100-299 | 300-999 | 1000+ |
+|---|---|---|---|---|---|---|
+| decoy bar | 0.750 | 0.961 | 0.823 | 1.100 | 1.001 | 0.539 |
+
+### What the corrected endpoint reads
+
+Baseline detection is **0.0324**, not the 0.4843 reported above. The same bar on
+permuted fits gives **0.0000**, so what remains is real but small. Nothing
+saturates; the claim that detection "reaches 1.000 in the best-exposed strong
+cells" was an artefact of the lenient bar and is withdrawn.
+
+The arm contrasts are unchanged in direction and still null to negative:
+
+| arm | detection | delta vs baseline | seeds up | p |
+|---|---|---|---|---|
+| two_hit | 0.0324 | +0.0000 | 0/8 | 1.000 |
+| memory_two_hit | 0.0324 | +0.0000 | 0/8 | 1.000 |
+| direct_feedback_two_hit | 0.0292 | -0.0031 | 0/8 | 0.031 |
+| memory_feedback_two_hit | 0.0319 | -0.0005 | 2/8 | 0.750 |
+| combined_feedback | 0.0304 | -0.0020 | 1/8 | 0.125 |
+
+So the conclusion that gradient feedback and the feature-memory bank do not
+improve mechanism recovery survives the correction, and `direct_feedback`
+remains negative on every seed.
+
+### The factorial grid, scored correctly
+
+`grid.py` places motifs on a 5x5 grid of target insertion count by effect size,
+17 per cell, realised counts landing on target (3, 9, 30, 103, 302 at n=16384).
+A 16-fit baseline pilot at 8 epochs, scored against its own decoy bar of 0.336:
+
+| amplitude | 3 | 10 | 30 | 100 | 300 |
+|---|---|---|---|---|---|
+| 1  | 0.002 | 0.037 | 0.033 | 0.009 | 0.014 |
+| 2  | 0.009 | 0.034 | 0.031 | 0.045 | 0.044 |
+| 4  | 0.036 | 0.022 | 0.037 | 0.015 | 0.075 |
+| 8  | 0.037 | 0.018 | 0.014 | 0.077 | 0.145 |
+| 16 | 0.029 | 0.048 | 0.061 | 0.144 | 0.358 |
+
+Permuted fits under the same bar are 0.000 in 21 of 25 cells and at most 0.015.
+
+The floor behaves: the weakest, rarest cell reads 0.002, at the null, as a motif
+of weight 1 inserted three times should. The ceiling does not saturate - the top
+cell reaches 0.358, not the ~1.0 predicted from the earlier mis-calibrated
+surface. Only 6 of 25 cells clear 0.05, so the usable frontier sits in the
+amplitude >= 8, insertions >= 100 corner and the grid should be re-centred
+upward before it is used to score a mechanism.
+
+Scored under the lenient permuted bar, this same pilot showed a flat plateau of
+0.08-0.15 across the whole grid and a floor of 0.125 well above null. That
+plateau was entirely an artefact of the bar.

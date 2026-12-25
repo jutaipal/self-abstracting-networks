@@ -45,6 +45,7 @@ from data import C, DIGEST, M, check_splits  # noqa: E402
 from fit import atomic, batches, dump, tensor  # noqa: E402
 from models import onehot  # noqa: E402
 from power import PowerPanel  # noqa: E402
+from grid import GridPanel  # noqa: E402
 from run import save_npz  # noqa: E402
 
 from feedback_op import FeedbackConfig  # noqa: E402
@@ -395,6 +396,10 @@ def main() -> None:
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda')
     parser.add_argument('--mode', choices=['independent', 'aligned', 'opposed'], default='independent')
     parser.add_argument('--batch', type=int, default=None, help='Override batch size')
+    parser.add_argument('--sizes', default=None,
+                        help='Comma-separated subset of the stage training-set sizes')
+    parser.add_argument('--panel', choices=['power', 'grid'], default='power',
+                        help='Panel construction: power-law (default) or factorial grid')
     parser.add_argument('--epochs', type=int, default=None, help='Override epoch budget')
     parser.add_argument('--arms', default=None, help='Comma-separated subset of arms to run')
     parser.add_argument('--lam', type=float, default=0.75, help='Max reversible suppression strength in [0, 1)')
@@ -418,6 +423,11 @@ def main() -> None:
     torch.backends.cudnn.deterministic = True
 
     arms = ARM_ORDER if args.arms is None else [a for a in ARM_ORDER if a in set(args.arms.split(','))]
+    if args.sizes is not None:
+        wanted = {int(v) for v in args.sizes.split(',')}
+        sizes = [v for v in sizes if v in wanted]
+        if not sizes:
+            parser.error(f'--sizes {args.sizes} matches none of this stage\'s sizes')
     grid = [(s, n, k, arm) for s in seeds for n in sizes for k in (0, 1) for arm in arms]
     root = args.out.resolve() / args.mode / args.stage
     root.mkdir(parents=True, exist_ok=True)
@@ -434,6 +444,7 @@ def main() -> None:
         HERE / 'test_feedback.py',
         HERE / 'launch.sh',
         V2_DIR / 'power.py',
+        V2_DIR / 'grid.py',
         V2_DIR / 'sequence.py',
         PWM500_DIR / 'data.py',
         PWM500_DIR / 'fit.py',
@@ -445,6 +456,7 @@ def main() -> None:
     config = dict(
         stage=args.stage,
         mode=args.mode,
+        panel=args.panel,
         cfg=cfg,
         hyperparams=dict(lam=args.lam, rho=args.rho, beta=args.beta),
         arms=arms,
@@ -476,7 +488,8 @@ def main() -> None:
     panel = None
     for idx, (seed, n, perm, arm) in enumerate(todo, 1):
         if panel is None or panel.seed != seed:
-            panel = PowerPanel(args.source, seed, args.mode)
+            panel_class = GridPanel if args.panel == 'grid' else PowerPanel
+            panel = panel_class(args.source, seed, args.mode)
         fb_cfg = make_feedback_config(arm, lam=args.lam, rho=args.rho, beta=args.beta)
         print(f'[{len(grid) - len(todo) + idx}/{len(grid)}] seed={seed} n={n} perm={perm} arm={arm}', flush=True)
         run_job(root, panel, cfg, n, perm, arm, fb_cfg, device)
