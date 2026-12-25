@@ -1,19 +1,19 @@
-# genint-PFMC2 generative model & CNN-attribution-to-PFMC2 recovery (genint-pfmc2-cnn-recovery)
+# genint-PFMC2 & ADMC2 denoised dinucleotide CNN recovery (genint-pfmc2-cnn-recovery)
 
-Two verbatim user prompts from an Antigravity session on 2026-12-25 (16:01–16:04 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
+Seven verbatim user prompts from an Antigravity session on 2026-12-25 (16:01–16:59 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
 
 | Field | Value |
 |---|---|
-| Prompt records | 2 |
-| Recorded timestamps | 2 |
+| Prompt records | 7 |
+| Recorded timestamps | 7 |
 | Marked fragments | 0 |
-| Research branch | `genint-pfmc2-cnn-recovery` |
+| Research branches | `genint-pfmc2-cnn-recovery`, `jutaipal/TFin3D:pfmc2-steric-envelope` |
 | Base | `main` at `63122a7b059579a99ddb9008150b24fbce521c7b` |
-| Structural prior | `jutaipal/TFin3D` `pfmc2-steric-envelope` at `41054984a1e64c5da8bd58ffdf1e8635033f5376` |
 | Assistant | Antigravity |
 | Model variant | Not reported |
 | Reasoning effort | Not reported |
 
-## Associated commits on `genint-pfmc2-cnn-recovery`
+## Associated commits
 
-- `cb105ed` (`cb105ed55da89c8570f512cc465f2ae401d29821`)
+- `self-abstracting-networks` (`genint-pfmc2-cnn-recovery`): `cb105ed`, `1f60278` (`1f60278f191db96e8f8e2cb7bc644d3af4766658`)
+- `jutaipal/TFin3D` (`pfmc2-steric-envelope`): `4105498`, `e81dfa6` (`e81dfa649f718673161fb51bec340ee90c1f4567`)
