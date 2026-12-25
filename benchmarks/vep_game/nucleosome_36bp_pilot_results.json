@@ -1,0 +1,513 @@
+{
+  "pilot_agarwal_200bp": {
+    "dataset": "Agarwal_2025_lentiMPRA_200bp_joint",
+    "n_train": 4000,
+    "n_val": 1500,
+    "n_test": 4000,
+    "seq_len": 200,
+    "nuc_width": 147,
+    "core_width": 73,
+    "arm_width": 37,
+    "epochs": 8,
+    "seed": 17,
+    "source": "Agarwal et al. 2025 Nature (Zenodo 10558183, Table S7 + Table S9, 55,338 x 200-bp chromosomal human CREs, 10 official chromosome folds)",
+    "arms": {
+      "no_nuc": {
+        "params": 445,
+        "fit_s": 246.2,
+        "val_mse": 0.95652,
+        "mean_r": 0.38153,
+        "mean_r2": 0.14797,
+        "r_hepg2": 0.44362,
+        "r_k562": 0.3092,
+        "r_wtc11": 0.39176,
+        "r2_hepg2": 0.19666,
+        "r2_k562": 0.0953,
+        "r2_wtc11": 0.15196
+      },
+      "flat_nuc": {
+        "params": 498,
+        "fit_s": 358.8,
+        "val_mse": 0.95035,
+        "mean_r": 0.38497,
+        "mean_r2": 0.15075,
+        "r_hepg2": 0.44868,
+        "r_k562": 0.31026,
+        "r_wtc11": 0.39596,
+        "r2_hepg2": 0.20124,
+        "r2_k562": 0.09588,
+        "r2_wtc11": 0.15512,
+        "alpha_nuc": 0.0832,
+        "mu_nuc": 3.52,
+        "mean_cov_nuc": 0.4761,
+        "w_gc": 0.0,
+        "w_polyA": 0.0,
+        "w_rot": 0.0,
+        "w_nuc_basal": [
+          0.792,
+          -0.117,
+          -0.716
+        ]
+      },
+      "spec_nuc": {
+        "params": 501,
+        "fit_s": 336.9,
+        "val_mse": 0.94604,
+        "mean_r": 0.39021,
+        "mean_r2": 0.15573,
+        "r_hepg2": 0.45647,
+        "r_k562": 0.30017,
+        "r_wtc11": 0.41399,
+        "r2_hepg2": 0.20825,
+        "r2_k562": 0.08893,
+        "r2_wtc11": 0.17001,
+        "alpha_nuc": 0.0876,
+        "mu_nuc": 3.524,
+        "mean_cov_nuc": 0.518,
+        "w_gc": 1.784,
+        "w_polyA": 1.069,
+        "w_rot": 1.183,
+        "w_nuc_basal": [
+          0.821,
+          0.342,
+          -0.998
+        ]
+      },
+      "two_zone_36bp": {
+        "params": 504,
+        "fit_s": 362.1,
+        "val_mse": 0.94442,
+        "mean_r": 0.39405,
+        "mean_r2": 0.15888,
+        "r_hepg2": 0.45916,
+        "r_k562": 0.30393,
+        "r_wtc11": 0.41906,
+        "r2_hepg2": 0.21077,
+        "r2_k562": 0.09138,
+        "r2_wtc11": 0.17449,
+        "alpha_nuc": 0.0962,
+        "mu_nuc": 2.853,
+        "mean_cov_nuc": 0.5486,
+        "w_gc": 1.745,
+        "w_polyA": 0.944,
+        "w_rot": 1.259,
+        "w_nuc_basal": [
+          0.83,
+          0.39,
+          -1.026
+        ],
+        "w_arm_evict": 0.3801,
+        "w_arm_mask": 0.6125,
+        "w_polyA_arm": -0.2819
+      }
+    },
+    "paired_bootstrap_n4000_b1000": {
+      "flat_nuc_minus_no_nuc": {
+        "dr": 0.00344,
+        "dr_se": 0.00106,
+        "dr_z": 3.24,
+        "dr_ci95": [
+          0.00141,
+          0.00559
+        ],
+        "dr2": 0.00278,
+        "dr2_se": 0.00086,
+        "dr2_z": 3.22
+      },
+      "spec_nuc_minus_no_nuc": {
+        "dr": 0.00868,
+        "dr_se": 0.00285,
+        "dr_z": 3.05,
+        "dr_ci95": [
+          0.00332,
+          0.01415
+        ],
+        "dr2": 0.00777,
+        "dr2_se": 0.00238,
+        "dr2_z": 3.26
+      },
+      "spec_nuc_minus_flat_nuc": {
+        "dr": 0.00524,
+        "dr_se": 0.00232,
+        "dr_z": 2.26,
+        "dr_ci95": [
+          0.00078,
+          0.00977
+        ],
+        "dr2": 0.00498,
+        "dr2_se": 0.00196,
+        "dr2_z": 2.55
+      },
+      "two_zone_36bp_minus_no_nuc": {
+        "dr": 0.01253,
+        "dr_se": 0.00298,
+        "dr_z": 4.21,
+        "dr_ci95": [
+          0.00679,
+          0.01826
+        ],
+        "dr2": 0.01091,
+        "dr2_se": 0.00251,
+        "dr2_z": 4.35
+      },
+      "two_zone_36bp_minus_flat_nuc": {
+        "dr": 0.00909,
+        "dr_se": 0.00249,
+        "dr_z": 3.64,
+        "dr_ci95": [
+          0.00414,
+          0.01399
+        ],
+        "dr2": 0.00813,
+        "dr2_se": 0.00212,
+        "dr2_z": 3.84
+      },
+      "two_zone_36bp_minus_spec_nuc": {
+        "dr": 0.00384,
+        "dr_se": 0.00079,
+        "dr_z": 4.89,
+        "dr_ci95": [
+          0.00234,
+          0.0054
+        ],
+        "dr2": 0.00315,
+        "dr2_se": 0.00065,
+        "dr2_z": 4.82
+      }
+    }
+  },
+  "pilot_dream71k_high_depth": {
+    "dataset": "DREAM_71k_high_depth_yeast",
+    "n_train": 4500,
+    "n_val": 850,
+    "n_test_rand": 999,
+    "n_zeroshot_native": 964,
+    "n_zeroshot_tiling": 2653,
+    "epochs": 20,
+    "seed": 17,
+    "source": "Rafi et al. 2025 Nature Biotechnology (DREAM Zenodo 7395397, 71,103 high-depth ~100 cells/promoter yeast sequences)",
+    "arms": {
+      "no_nuc": {
+        "params": 3721,
+        "fit_s": 191.0,
+        "val_mse": 0.14828,
+        "rand_r": 0.75314,
+        "rand_r2": 0.56716,
+        "native_r": 0.27335,
+        "native_r2": -0.64385,
+        "tiling_all_r": 0.50781,
+        "tiling_polyA_r": 0.40128,
+        "tiling_tf_r": 0.53564
+      },
+      "flat_nuc": {
+        "params": 3756,
+        "fit_s": 312.2,
+        "val_mse": 0.14043,
+        "rand_r": 0.76901,
+        "rand_r2": 0.59114,
+        "native_r": 0.29459,
+        "native_r2": -0.58773,
+        "tiling_all_r": 0.57002,
+        "tiling_polyA_r": 0.45726,
+        "tiling_tf_r": 0.57993,
+        "alpha_nuc": 0.0307,
+        "mean_cov_nuc": 0.9751,
+        "w_gc": 0.0,
+        "w_polyA": 0.0,
+        "w_rot": 0.0,
+        "w_nuc_basal": 0.295
+      },
+      "spec_nuc": {
+        "params": 3759,
+        "fit_s": 307.9,
+        "val_mse": 0.13724,
+        "rand_r": 0.76593,
+        "rand_r2": 0.58355,
+        "native_r": 0.29229,
+        "native_r2": -0.64874,
+        "tiling_all_r": 0.58273,
+        "tiling_polyA_r": 0.44127,
+        "tiling_tf_r": 0.60097,
+        "alpha_nuc": 0.0312,
+        "mean_cov_nuc": 0.9132,
+        "w_gc": 1.441,
+        "w_polyA": 1.191,
+        "w_rot": 0.93,
+        "w_nuc_basal": 0.311
+      },
+      "two_zone_36bp": {
+        "params": 3762,
+        "fit_s": 317.7,
+        "val_mse": 0.138,
+        "rand_r": 0.77367,
+        "rand_r2": 0.59555,
+        "native_r": 0.28039,
+        "native_r2": -0.64052,
+        "tiling_all_r": 0.56518,
+        "tiling_polyA_r": 0.46163,
+        "tiling_tf_r": 0.56814,
+        "alpha_nuc": 0.0322,
+        "mean_cov_nuc": 0.8527,
+        "w_gc": 1.271,
+        "w_polyA": 1.569,
+        "w_rot": 0.459,
+        "w_nuc_basal": 0.318,
+        "w_arm_evict": 0.57,
+        "w_arm_mask": 0.4042,
+        "w_polyA_arm": 1.5148
+      }
+    },
+    "paired_bootstrap_b1000": {
+      "rand_test_n999": {
+        "flat_nuc_minus_no_nuc": {
+          "dr": 0.01587,
+          "dr_se": 0.00874,
+          "dr_z": 1.82,
+          "dr_ci95": [
+            -0.00181,
+            0.03281
+          ],
+          "dr2": 0.02398,
+          "dr2_se": 0.01348,
+          "dr2_z": 1.78
+        },
+        "spec_nuc_minus_no_nuc": {
+          "dr": 0.01279,
+          "dr_se": 0.0086,
+          "dr_z": 1.49,
+          "dr_ci95": [
+            -0.00454,
+            0.02979
+          ],
+          "dr2": 0.01639,
+          "dr2_se": 0.01334,
+          "dr2_z": 1.23
+        },
+        "two_zone_36bp_minus_no_nuc": {
+          "dr": 0.02053,
+          "dr_se": 0.00807,
+          "dr_z": 2.54,
+          "dr_ci95": [
+            0.00392,
+            0.03621
+          ],
+          "dr2": 0.02839,
+          "dr2_se": 0.01243,
+          "dr2_z": 2.28
+        },
+        "two_zone_36bp_minus_spec_nuc": {
+          "dr": 0.00773,
+          "dr_se": 0.00371,
+          "dr_z": 2.09,
+          "dr_ci95": [
+            0.00071,
+            0.01492
+          ],
+          "dr2": 0.012,
+          "dr2_se": 0.00583,
+          "dr2_z": 2.06
+        }
+      },
+      "native_zeroshot_n964": {
+        "flat_nuc_minus_no_nuc": {
+          "dr": 0.02124,
+          "dr_se": 0.01213,
+          "dr_z": 1.75,
+          "dr_ci95": [
+            -0.00386,
+            0.04467
+          ],
+          "dr2": 0.05613,
+          "dr2_se": 0.01992,
+          "dr2_z": 2.82
+        },
+        "spec_nuc_minus_no_nuc": {
+          "dr": 0.01894,
+          "dr_se": 0.01192,
+          "dr_z": 1.59,
+          "dr_ci95": [
+            -0.00458,
+            0.04162
+          ],
+          "dr2": -0.00489,
+          "dr2_se": 0.02003,
+          "dr2_z": -0.24
+        },
+        "two_zone_36bp_minus_no_nuc": {
+          "dr": 0.00703,
+          "dr_se": 0.01254,
+          "dr_z": 0.56,
+          "dr_ci95": [
+            -0.01767,
+            0.03196
+          ],
+          "dr2": 0.00333,
+          "dr2_se": 0.02173,
+          "dr2_z": 0.15
+        },
+        "two_zone_36bp_minus_spec_nuc": {
+          "dr": -0.0119,
+          "dr_se": 0.00741,
+          "dr_z": -1.61,
+          "dr_ci95": [
+            -0.0266,
+            0.00266
+          ],
+          "dr2": 0.00822,
+          "dr2_se": 0.01243,
+          "dr2_z": 0.66
+        }
+      },
+      "tiling_all_n2653": {
+        "flat_nuc_minus_no_nuc": {
+          "dr": 0.06221,
+          "dr_se": 0.00936,
+          "dr_z": 6.65,
+          "dr_ci95": [
+            0.04212,
+            0.07889
+          ],
+          "dr2": 0.07203,
+          "dr2_se": 0.01199,
+          "dr2_z": 6.01
+        },
+        "spec_nuc_minus_no_nuc": {
+          "dr": 0.07493,
+          "dr_se": 0.00907,
+          "dr_z": 8.26,
+          "dr_ci95": [
+            0.05523,
+            0.09108
+          ],
+          "dr2": 0.092,
+          "dr2_se": 0.01144,
+          "dr2_z": 8.04
+        },
+        "two_zone_36bp_minus_no_nuc": {
+          "dr": 0.05738,
+          "dr_se": 0.00911,
+          "dr_z": 6.3,
+          "dr_ci95": [
+            0.0376,
+            0.07411
+          ],
+          "dr2": 0.07034,
+          "dr2_se": 0.01151,
+          "dr2_z": 6.11
+        },
+        "two_zone_36bp_minus_spec_nuc": {
+          "dr": -0.01755,
+          "dr_se": 0.00468,
+          "dr_z": -3.75,
+          "dr_ci95": [
+            -0.02689,
+            -0.0086
+          ],
+          "dr2": -0.02166,
+          "dr2_se": 0.00605,
+          "dr2_z": -3.58
+        }
+      },
+      "tiling_polyA_n454": {
+        "flat_nuc_minus_no_nuc": {
+          "dr": 0.05598,
+          "dr_se": 0.02628,
+          "dr_z": 2.13,
+          "dr_ci95": [
+            0.0063,
+            0.10937
+          ],
+          "dr2": 0.20579,
+          "dr2_se": 0.03396,
+          "dr2_z": 6.06
+        },
+        "spec_nuc_minus_no_nuc": {
+          "dr": 0.03998,
+          "dr_se": 0.02632,
+          "dr_z": 1.52,
+          "dr_ci95": [
+            -0.00987,
+            0.09175
+          ],
+          "dr2": 0.1689,
+          "dr2_se": 0.03198,
+          "dr2_z": 5.28
+        },
+        "two_zone_36bp_minus_no_nuc": {
+          "dr": 0.06035,
+          "dr_se": 0.02327,
+          "dr_z": 2.59,
+          "dr_ci95": [
+            0.01517,
+            0.1075
+          ],
+          "dr2": 0.25067,
+          "dr2_se": 0.0323,
+          "dr2_z": 7.76
+        },
+        "two_zone_36bp_minus_spec_nuc": {
+          "dr": 0.02037,
+          "dr_se": 0.01934,
+          "dr_z": 1.05,
+          "dr_ci95": [
+            -0.01713,
+            0.0597
+          ],
+          "dr2": 0.08177,
+          "dr2_se": 0.02323,
+          "dr2_z": 3.52
+        }
+      },
+      "tiling_tf_n2199": {
+        "flat_nuc_minus_no_nuc": {
+          "dr": 0.04429,
+          "dr_se": 0.00984,
+          "dr_z": 4.5,
+          "dr_ci95": [
+            0.02554,
+            0.0641
+          ],
+          "dr2": 0.04916,
+          "dr2_se": 0.01282,
+          "dr2_z": 3.83
+        },
+        "spec_nuc_minus_no_nuc": {
+          "dr": 0.06534,
+          "dr_se": 0.00953,
+          "dr_z": 6.86,
+          "dr_ci95": [
+            0.04699,
+            0.08353
+          ],
+          "dr2": 0.08103,
+          "dr2_se": 0.01241,
+          "dr2_z": 6.53
+        },
+        "two_zone_36bp_minus_no_nuc": {
+          "dr": 0.03251,
+          "dr_se": 0.00937,
+          "dr_z": 3.47,
+          "dr_ci95": [
+            0.01425,
+            0.05117
+          ],
+          "dr2": 0.03836,
+          "dr2_se": 0.01219,
+          "dr2_z": 3.15
+        },
+        "two_zone_36bp_minus_spec_nuc": {
+          "dr": -0.03283,
+          "dr_se": 0.00433,
+          "dr_z": -7.59,
+          "dr_ci95": [
+            -0.04102,
+            -0.02426
+          ],
+          "dr2": -0.04268,
+          "dr2_se": 0.00573,
+          "dr2_z": -7.45
+        }
+      }
+    }
+  }
+}

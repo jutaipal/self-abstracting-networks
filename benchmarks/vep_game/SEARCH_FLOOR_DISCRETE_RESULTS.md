@@ -163,4 +163,42 @@ Full raw outputs: [`flanked_nucleosome_full_results.json`](flanked_nucleosome_fu
 - **Intrinsic nucleosome sequence specificity (`spec_nuc` vs `flat_nuc`) is still statistically indistinguishable from zero on Sahu**: on `N_test = 6,032` (`B = 1,000` paired bootstrap), `spec_nuc - flat_nuc` gives `ΔAUROC = +0.00095 ± 0.00077` (`95% CI [-0.00048, +0.00241]`, `z = +1.22`), `ΔAUPRC = +0.00008 ± 0.00073` (`95% CI [-0.00136, +0.00145]`, `z = +0.05`), `Δtest_BCE = -0.00038 ± 0.00046` (`z = -0.84`), and prediction correlation `r = 0.99569`. Thus `~75%–97%` of the Sahu nucleosome gain comes from **sequence-blind 147-bp masking + collaborative TF eviction**, not intrinsic histone-DNA specificity.
 - **Negative result on de-novo DREAM (`N = 5,197`, 3 seeds)**: even though model-free 147-bp GC + poly(dA:dT) explains `R² = 0.1653` and `spec_nuc` reliably learns positive poly(dA:dT) exclusion (`w_polyA = +1.08 ± 0.19` across all 3 seeds), 32 trainable 9-bp filters already absorb GC/poly-A directly, so adding nucleosome masking slightly hurts (`spec - no = -0.0132 ± 0.0128 R²`, `spec - flat = +0.0054 ± 0.0146 R²`) and `alpha_nuc` shrinks (`0.050 → 0.034`).
 
+## 7. Literature Datasets & Two-Zone 36-bp Outer-Wrap Nucleosome Pilot
+
+### 7.1 Suitable Public Literature Datasets Identified
+1. **Agarwal et al. 2025 (*Nature*, Zenodo `10558183`, `Table S7` + `Table S9`)** — **`55,338` × 200-bp chromosomally integrated human cis-regulatory elements** (`HepG2`, `K562`, `WTC11`, 10 official chromosome-held-out folds). Variable length `200 bp > 147 bp` lets a full nucleosome position and unwrap inside real human chromatin rather than episomal plasmid.
+2. **Rafi et al. 2025 (*Nature Biotechnology*, DREAM Zenodo `7395397`)** — **`71,103` high-depth (~100 cells/promoter, ~50× lower noise than `demo_train.txt`) yeast promoters**, including `6,349` random promoters, `964` native yeast promoters, `46,236` SNV pairs, and **`2,653` causal 1-bp tilings** (`polyA`, `polyA.RC`, `Skn7`, `Mot3`, `Ume6`, `Mga1`, `Azf1`).
+3. **Additional reference datasets for future follow-ups**: Raveh-Sadka et al. 2012 (*Nat Genet*) / Sharon et al. 2012 (*Nat Biotechnol*) / Lubliner et al. 2015 (*Genome Res*) designed yeast poly(dA:dT)–TF libraries (`103–150 bp`); Zhu, Farnung, ..., Taipale 2018 (*Nature*, NCAP-SELEX) direct 147/200-bp nucleosome-bound TF end-binding vs. dyad maps; Chereji et al. 2018 (*Genome Biol*, `GSE97290`) & Oberbeckmann et al. 2021 (ODM-seq, `GSE141051`) chemical-cleavage yeast nucleosome dyad maps.
+
+### 7.2 Model-Free 36-bp / 0–160 bp Spacing Findings
+- **DREAM 71k causal 1-bp tiling (`2,653` paired insertions)**:
+  - Non-AT yeast TFs (`Skn7`, `Mot3`, `Ume6`) show consistently larger causal activation inside `pos 0–29` (`d = 10–39 bp` from DREAM's built-in 5' `TTTTTTT` flank, e.g. `Skn7 +0.309/+0.149/+0.235`) and drop for `pos 30–75` (`+0.100/+0.136/+0.078/+0.092`).
+  - `polyA` (`AAAAAAA`) vs `polyA.RC` (`TTTTTTT`) shows clear directional asymmetry: `polyA` is weak right next to the 5' `TTTTTTT` (`pos 10–19: +0.001 ± 0.033`) and jumps 3× at `pos 40–75` (`+0.322/+0.291/+0.270`), consistent with directional RSC remodeler displacement toward 5' of poly(dA).
+- **Agarwal 2025 200-bp chromosomal human chromatin (`N = 55,338`, `d = 7..160 bp`)**:
+  - `poly(A/T)_5+` ↔ TF spacing shows no uniform 36-bp step across the 3 cell lines (`[7–36] − [37–73]`: K562 `t = +0.92`, HepG2 `t = -0.53`, WTC11 `t = +0.24`), whereas **TF ↔ TF spacing** in K562 shows a steric-clash dip at `7–18 bp` (`-0.166 ± 0.058, t = -2.87`) rising into a peak at `19–36 bp` (`+0.100 ± 0.058`, contrast `t = +3.24`; HepG2 TF–TF also peaks at `19–36 bp`).
+
+### 7.3 Two-Zone 36-bp Outer-Wrap Nucleosome Kernel (`nuc_two_zone=True, nuc_core_half_window=36`)
+Added optional two-zone pooling to [`NucleosomeCompetitionField`](search_floor_models.py) (`+3` parameters: `raw_w_arm_evict`, `raw_w_arm_mask`, `w_polyA_arm`), splitting the 147-bp nucleosome into the tightly wrapped central **73-bp H3/H4 tetrasome core** (`|d| ≤ 36 bp`, weight `1.0`) and the more easily unwrapped **outer 37-bp H2A/H2B arms** (`36 < |d| ≤ 73 bp`, learnable weights `w_arm_evict, w_arm_mask ∈ (0, 1)` plus outer-arm poly(dA:dT) peel `w_polyA_arm`). Verified in [`test_two_zone_36bp_nucleosome`](test_search_floor_models.py) (`boxcar_limit_diff = 0.00e+00`, `RC_diff = 7.15e-07`).
+
+### 7.4 Dual-System 4-Arm Pilot Results (`run_nucleosome_36bp_pilot.py`)
+
+Full raw outputs: [`nucleosome_36bp_pilot_results.json`](nucleosome_36bp_pilot_results.json) and [`nucleosome_36bp_pilot.log`](nucleosome_36bp_pilot.log).
+
+| Pilot Dataset | Arm | Params | Fit (s) | Primary Held-Out Metric | Zero-Shot / Cell-Line Breakdown | Learned Nucleosome State |
+|---|---|---:|---:|---|---|---|
+| **Pilot 1: Agarwal 2025 200-bp human lentiMPRA** (`4,000` train folds 1–7 / `1,500` val / `4,000` test folds 9–10, 48 fixed human PFMs, 8 ep) | `no_nuc` | 445 | 246.2 | `mean_r = 0.3815`, `R² = 0.1480` | `HepG2 0.4436 / K562 0.3092 / WTC11 0.3918` | — |
+| | `flat_nuc` | 498 | 358.8 | `mean_r = 0.3850` (`+0.0034`, `z = +3.24`), `R² = 0.1507` | `0.4487 / 0.3103 / 0.3960` | `alpha = 0.083`, `cov = 0.476` |
+| | `spec_nuc` | 501 | 336.9 | `mean_r = 0.3902` (`+0.0052` vs `flat`, `z = +2.26`), `R² = 0.1557` | `0.4565 / 0.3002 / 0.4140` | `alpha = 0.088`, `cov = 0.518`, `w(gc/pA/rot) = +1.78/+1.07/+1.18` |
+| | **`two_zone_36bp`** | 504 | 362.1 | **`mean_r = 0.3941` (`+0.0038` vs `spec`, `z = +4.89`; `+0.0125` vs `no`, `z = +4.21`), `R² = 0.1589`** | **`0.4592 / 0.3039 / 0.4191`** (beats `spec_nuc` on all 3 cell lines) | `alpha = 0.096`, `cov = 0.549`, **`arm_evict = 0.380`, `arm_mask = 0.613`**, `w_pA_arm = -0.282` |
+| **Pilot 2: DREAM 71k high-depth yeast** (`4,500` train / `850` val / `999` test random, 32 learned filters, real 100-bp flanks, 20 ep) | `no_nuc` | 3,721 | 191.0 | `rand_r = 0.7531`, `R² = 0.5672` | `native = 0.2733`, `tile(all/pA/TF) = 0.5078 / 0.4013 / 0.5356` | — |
+| | `flat_nuc` | 3,756 | 312.2 | `rand_r = 0.7690`, `R² = 0.5911` (`z = +1.82`) | `native = 0.2946`, `tile = 0.5700` (`z = +6.65`) `/ 0.4573 / 0.5799` | `alpha = 0.031`, `cov = 0.615` |
+| | `spec_nuc` | 3,759 | 307.9 | `rand_r = 0.7659`, `R² = 0.5836` (`z = +1.49`) | `native = 0.2923`, **`tile = 0.5827` (`z = +8.26`)** `/ 0.4413 /` **`0.6010`** | `alpha = 0.031`, `w(gc/pA/rot) = +1.44/+1.19/+0.93` |
+| | **`two_zone_36bp`** | 3,762 | 317.7 | **`rand_r = 0.7737`, `R² = 0.5956`** (`+0.0205` vs `no`, `z = +2.54`; `+0.0077` vs `spec`, `z = +2.09`) | `native = 0.2804`, `tile = 0.5652` (`z = +6.30`) `/` **`0.4616`** (`z = +2.59`) `/ 0.5681` | `alpha = 0.032`, **`arm_evict = 0.570`, `arm_mask = 0.404`, `w_pA_arm = +1.515`** |
+
+### 7.5 Key Pilot Takeaways
+- **Both real chromosomal/high-depth systems independently learn softer outer 36-bp arms than the central 73-bp tetrasome core**: `w_arm_mask = 0.613` and `w_arm_evict = 0.380` on 200-bp human lentiMPRA; `w_arm_mask = 0.404`, `w_arm_evict = 0.570`, and strong outer-arm poly(dA:dT) peel `w_polyA_arm = +1.515` on high-depth DREAM yeast promoters.
+- **On 200-bp human chromosomal chromatin (`L > 147 bp`), every biophysical layer stacks significantly**: `no_nuc (0.3815) → flat_nuc (0.3850, z = +3.24) → spec_nuc (0.3902, z = +2.26) → two_zone_36bp (0.3941, z = +4.89 over spec_nuc)`.
+- **On high-depth (~100-cell) yeast DREAM, nucleosome physics produces a large zero-shot causal perturbation gain** (`tile_r = 0.5078 → 0.5652–0.5827`, `z = +6.30` to `+8.26`), with `two_zone_36bp` winning held-out random `R²` (`0.5956`, `z = +2.09` vs `spec_nuc`) and causal `polyA/T` tiling (`0.4616`), while `spec_nuc` remains strongest on non-polyA TF tiling (`0.6010`) — single-seed pilot caveat applies; multi-seed scaling on the full `55k` Agarwal library and `71k` DREAM test set is the natural next step.
+
+
 

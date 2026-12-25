@@ -447,6 +447,63 @@ def test_flanked_147bp_nucleosome() -> None:
     print(f"PASS flanked 147-bp nucleosome: RC diff={float(torch.max(torch.abs(yf - yr))):.2e} | 5' mask(GC/polyT)={m_gc:.3f}/{m_pa:.3f}")
 
 
+def test_two_zone_36bp_nucleosome() -> None:
+    pwms, words = _make_two_word_pwms()
+    scanner = StrandTiedScanner(init_pwms=pwms, trainable=False)
+    rng = np.random.default_rng(101)
+    flank_L = "".join("ACGT"[int(i)] for i in rng.integers(4, size=80))
+    flank_R = rc(flank_L)
+
+    net_flat = SearchFloorReservoirC10Net(
+        scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5,
+        use_nucleosome=True, init_alpha_nuc=1.0, nuc_half_window=73, nuc_two_zone=False,
+        left_flank=flank_L, right_flank=flank_R, seed=11,
+    )
+    net_tz = SearchFloorReservoirC10Net(
+        scanner, footprints=None, n_steps=2, init_tau_ns=0.0, init_copy_number=2.5,
+        use_nucleosome=True, init_alpha_nuc=1.0, nuc_half_window=73, nuc_two_zone=True, nuc_core_half_window=36,
+        left_flank=flank_L, right_flank=flank_R, seed=11,
+    )
+    # 1) Exact reduction to flat 147-bp boxcar when w_arm_evict -> 1, w_arm_mask -> 1, w_polyA_arm -> 0.
+    with torch.no_grad():
+        net_flat.readout_w.copy_(torch.tensor([[1.0], [0.8]]))
+        net_flat.w_nuc_basal.fill_(0.4)
+        net_tz.readout_w.copy_(net_flat.readout_w)
+        net_tz.w_nuc_basal.copy_(net_flat.w_nuc_basal)
+        net_tz.nucleosome.raw_w_arm_evict.fill_(20.0)
+        net_tz.nucleosome.raw_w_arm_mask.fill_(20.0)
+        net_tz.nucleosome.w_polyA_arm.fill_(0.0)
+        seqs = ["".join("ACGT"[int(i)] for i in rng.integers(4, size=200)) for _ in range(4)]
+        seqs = [s[:40] + words[0] + s[47:120] + words[1] + s[127:] for s in seqs]
+        x = seqs_to_onehot(seqs)
+        y_fl, _, cov_fl = net_flat.forward_full(x)
+        y_tz, _, cov_tz = net_tz.forward_full(x)
+        boxcar_diff = float(torch.max(torch.abs(y_fl - y_tz)).item())
+        assert boxcar_diff < 1e-5, f"Two-zone boxcar limit mismatch: {boxcar_diff}"
+
+        # 2) Strict RC equivariance and non-zero gradients when two-zone arms are active (w_arm=0.5).
+        net_tz.nucleosome.raw_w_arm_evict.fill_(0.0)
+        net_tz.nucleosome.raw_w_arm_mask.fill_(0.0)
+        net_tz.nucleosome.w_polyA_arm.fill_(0.5)
+        xr = seqs_to_onehot([rc(s) for s in seqs])
+        yf, _, cf = net_tz.forward_full(x)
+        yr, _, cr = net_tz.forward_full(xr)
+        rc_diff = float(torch.max(torch.abs(yf - yr)).item())
+        assert rc_diff < 1e-5 and float(torch.max(torch.abs(cr - cf.flip(1))).item()) < 1e-5
+
+    net_tz.zero_grad()
+    loss = (net_tz(x) - torch.linspace(-1.0, 1.0, len(seqs))).pow(2).mean()
+    loss.backward()
+    for nm, prm in [
+        ("raw_w_arm_evict", net_tz.nucleosome.raw_w_arm_evict),
+        ("raw_w_arm_mask", net_tz.nucleosome.raw_w_arm_mask),
+        ("w_polyA_arm", net_tz.nucleosome.w_polyA_arm),
+    ]:
+        assert prm.grad is not None and torch.isfinite(prm.grad).all() and float(prm.grad.abs().sum()) > 0.0, f"Bad grad {nm}"
+
+    print(f"PASS two-zone 36-bp nucleosome: boxcar_limit_diff={boxcar_diff:.2e} | RC_diff={rc_diff:.2e} | grads OK")
+
+
 if __name__ == "__main__":
     test_exact_zero_wiggle_below_search_floor()
     test_finite_reservoir_cap()
@@ -454,5 +511,6 @@ if __name__ == "__main__":
     test_rc_equivariance_and_gradients()
     test_nucleosome_competition_physics()
     test_flanked_147bp_nucleosome()
+    test_two_zone_36bp_nucleosome()
     test_game_http_equivalence()
     print("ALL SEARCH-FLOOR, DISCRETE & NUCLEOSOME UNIT TESTS PASSED")

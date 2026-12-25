@@ -65,10 +65,14 @@ class NucleosomeCompetitionField(nn.Module):
         *,
         nuc_half_window: int = 24,
         init_alpha_nuc: float = 0.02,
+        two_zone: bool = False,
+        core_half_window: int = 36,
     ) -> None:
         super().__init__()
         self.K = int(K)
         self.half_window = int(nuc_half_window)
+        self.two_zone = bool(two_zone)
+        self.core_half_window = min(int(core_half_window), max(self.half_window - 1, 1))
         k_len = 2 * self.half_window + 1
         d = np.arange(-self.half_window, self.half_window + 1, dtype=np.float64)
 
@@ -81,14 +85,22 @@ class NucleosomeCompetitionField(nn.Module):
         h_rot = h_rot - h_rot.mean()
         h_rot = h_rot / max(float(np.abs(h_rot).sum()), 1e-8)
 
-        # Even nucleosome footprint occupancy boxcar for Mirny collaborative window pooling.
+        # Even nucleosome footprint occupancy boxcar + two-zone split:
+        #   inner H3/H4 tetrasome core: |d| <= core_half_window (73 bp when core_half_window=36)
+        #   outer H2A/H2B peelable arms: core_half_window < |d| <= half_window (~37 bp each end)
         h_occ = np.ones(k_len, dtype=np.float64)
         h_occ_avg = h_occ / float(k_len)
+        h_core = (np.abs(d) <= self.core_half_window).astype(np.float64)
+        h_arm = (np.abs(d) > self.core_half_window).astype(np.float64)
+        h_arm_norm = h_arm / max(float(h_arm.sum()), 1.0)
 
         self.register_buffer("h_env", torch.tensor(h_env, dtype=torch.float32).view(1, 1, k_len))
         self.register_buffer("h_rot", torch.tensor(h_rot, dtype=torch.float32).view(1, 1, k_len))
         self.register_buffer("h_occ", torch.tensor(h_occ, dtype=torch.float32).view(1, 1, k_len))
         self.register_buffer("h_occ_avg", torch.tensor(h_occ_avg, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_core", torch.tensor(h_core, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_arm", torch.tensor(h_arm, dtype=torch.float32).view(1, 1, k_len))
+        self.register_buffer("h_arm_norm", torch.tensor(h_arm_norm, dtype=torch.float32).view(1, 1, k_len))
 
         # Separate nucleosome chemical potential `mu_nuc` (midpoint vs log Z_TF_window) from
         # low-weight adjustable coupling gate `alpha_nuc = softplus(raw_alpha_nuc - alpha_shift)`
@@ -105,11 +117,34 @@ class NucleosomeCompetitionField(nn.Module):
         self.w_polyA = nn.Parameter(torch.tensor(0.60, dtype=torch.float32))
         self.w_rot = nn.Parameter(torch.tensor(0.30, dtype=torch.float32))
 
+        if self.two_zone:
+            # Outer ~36-bp H2A/H2B arm weights relative to inner ~73-bp H3/H4 core (init 0.5).
+            self.raw_w_arm_evict = nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
+            self.raw_w_arm_mask = nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
+            self.w_polyA_arm = nn.Parameter(torch.tensor(0.0, dtype=torch.float32))
+        else:
+            self.register_parameter("raw_w_arm_evict", None)
+            self.register_parameter("raw_w_arm_mask", None)
+            self.register_parameter("w_polyA_arm", None)
+
         # Per-TF sensitivity to nucleosome exclusion (sigmoid(+1.0) ~= 0.73 by default; pioneers -> 0).
         self.raw_nuc_sens = nn.Parameter(torch.full((self.K,), 1.0, dtype=torch.float32))
 
     def alpha_nuc(self) -> torch.Tensor:
         return F.softplus(self.raw_alpha_nuc - self.alpha_shift)
+
+    def evict_kernel(self) -> torch.Tensor:
+        if not self.two_zone:
+            return self.h_occ
+        w_arm = torch.sigmoid(self.raw_w_arm_evict)
+        return self.h_core + w_arm * self.h_arm
+
+    def mask_kernel(self) -> torch.Tensor:
+        if not self.two_zone:
+            return self.h_occ_avg
+        w_arm = torch.sigmoid(self.raw_w_arm_mask)
+        k = self.h_core + w_arm * self.h_arm
+        return k / k.sum().clamp_min(1e-6)
 
     def sequence_affinity(self, x_oh: torch.Tensor) -> torch.Tensor:
         """Compute strictly RC-symmetric nucleosome log-affinity field [B, 1, L]."""
@@ -135,6 +170,9 @@ class NucleosomeCompetitionField(nn.Module):
 
         # Factor 5.0 puts distributed weak nucleosome features at O(1) log-affinity scale.
         a_nuc = 5.0 * (self.w_gc * f_gc - self.w_polyA * f_polyA + self.w_rot * f_rot)
+        if self.two_zone:
+            f_polyA_arm = F.conv1d(aa_tt, self.h_arm_norm, padding=pad)
+            a_nuc = a_nuc - 5.0 * self.w_polyA_arm * f_polyA_arm
         return a_nuc.clamp(-6.0, 6.0)
 
     def log_boltzmann_weight(self, x_oh: torch.Tensor) -> torch.Tensor:
@@ -173,18 +211,20 @@ class NucleosomeCompetitionField(nn.Module):
             ell_tf_ext = F.pad(ell_tf, (left_pad, right_pad))  # [B, 1, L_ext]
         else:
             ell_tf_ext = ell_tf
-        log_z_tf = F.conv1d(ell_tf_ext, self.h_occ, padding=pad)  # [B, 1, L_ext]
+        h_ev = self.evict_kernel()
+        h_mk = self.mask_kernel()
+        log_z_tf = F.conv1d(ell_tf_ext, h_ev, padding=pad)  # [B, 1, L_ext]
 
         # Mirny dyad occupancy p_nuc(d) = sigmoid(mu_nuc + a_nuc(d) - log_z_tf(d))
         diff = (log_w_nuc - log_z_tf).clamp(-20.0, 20.0)
         p_nuc_dyad = torch.sigmoid(diff)  # [B, 1, L_ext]
-        cov_ext = F.conv1d(p_nuc_dyad, self.h_occ_avg, padding=pad).squeeze(1)  # [B, L_ext]
+        cov_ext = F.conv1d(p_nuc_dyad, h_mk, padding=pad).squeeze(1)  # [B, L_ext]
         cov_nuc = cov_ext[:, left_pad : left_pad + L]
 
         # Leave-self-out nucleosome competition odds scaled by adjustable coupling alpha_nuc.
         alpha = self.alpha_nuc()
         ratio_d = torch.exp(diff.clamp(-30.0, 12.0))  # [B, 1, L_ext]
-        r_nuc_ext = F.conv1d(ratio_d, self.h_occ_avg, padding=pad)  # [B, 1, L_ext]
+        r_nuc_ext = F.conv1d(ratio_d, h_mk, padding=pad)  # [B, 1, L_ext]
         r_nuc = r_nuc_ext[:, :, left_pad : left_pad + L]
         sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
         s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
@@ -221,6 +261,8 @@ class SearchFloorReservoirC10Net(nn.Module):
         use_nucleosome: bool = False,
         init_alpha_nuc: float = 0.02,
         nuc_half_window: int = 24,
+        nuc_two_zone: bool = False,
+        nuc_core_half_window: int = 36,
         left_flank: str = "",
         right_flank: str = "",
         seed: int = 0,
@@ -316,6 +358,8 @@ class SearchFloorReservoirC10Net(nn.Module):
                 self.K,
                 nuc_half_window=nuc_half_window,
                 init_alpha_nuc=init_alpha_nuc,
+                two_zone=nuc_two_zone,
+                core_half_window=nuc_core_half_window,
             )
             self.w_nuc_basal = nn.Parameter(torch.zeros(out_dim, dtype=torch.float32))
         else:
@@ -355,7 +399,7 @@ class SearchFloorReservoirC10Net(nn.Module):
             ell_tf = torch.log1p(q_init.clamp_min(0.0)).sum(dim=1, keepdim=True)
             if self.left_pad > 0 or self.right_pad > 0:
                 ell_tf = F.pad(ell_tf, (self.left_pad, self.right_pad))
-            log_z = F.conv1d(ell_tf, self.nucleosome.h_occ, padding=self.nucleosome.half_window)
+            log_z = F.conv1d(ell_tf, self.nucleosome.evict_kernel(), padding=self.nucleosome.half_window)
             L = x_oh.shape[2]
             med_lz = float(log_z[:, :, self.left_pad : self.left_pad + L].median().item())
             self.nucleosome.mu_nuc.fill_(float(np.clip(med_lz, -2.0, 10.0)))

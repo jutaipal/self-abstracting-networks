@@ -1,0 +1,39 @@
+=== TWO-ZONE 36-BP OUTER-WRAP NUCLEOSOME DUAL-SYSTEM LITERATURE PILOT ===
+
+--- PILOT 1: Agarwal 2025 200-bp human chromosomal lentiMPRA (N_train=4,000, N_val=1,500, N_test=4,000 held-out chr folds 9-10) ---
+  no_nuc        | val_mse=0.95652 | mean_r=0.38153 mean_R2=0.14797 (HepG2=0.4436 K562=0.3092 WTC11=0.3918) | alpha=0.000 cov=0.000 arm(ev/mk/pA)=None/None/None
+  flat_nuc      | val_mse=0.95035 | mean_r=0.38497 mean_R2=0.15075 (HepG2=0.4487 K562=0.3103 WTC11=0.3960) | alpha=0.083 cov=0.476 arm(ev/mk/pA)=None/None/None
+  spec_nuc      | val_mse=0.94604 | mean_r=0.39021 mean_R2=0.15573 (HepG2=0.4565 K562=0.3002 WTC11=0.4140) | alpha=0.088 cov=0.518 arm(ev/mk/pA)=None/None/None
+  two_zone_36bp | val_mse=0.94442 | mean_r=0.39405 mean_R2=0.15888 (HepG2=0.4592 K562=0.3039 WTC11=0.4191) | alpha=0.096 cov=0.549 arm(ev/mk/pA)=0.3801/0.6125/-0.2819
+  boot flat_nuc_minus_no_nuc       : dr=+0.00344 ± 0.00106 (z=+3.24) dR2=+0.00278 (z=+3.22)
+  boot spec_nuc_minus_no_nuc       : dr=+0.00868 ± 0.00285 (z=+3.05) dR2=+0.00777 (z=+3.26)
+  boot spec_nuc_minus_flat_nuc     : dr=+0.00524 ± 0.00232 (z=+2.26) dR2=+0.00498 (z=+2.55)
+  boot two_zone_36bp_minus_no_nuc  : dr=+0.01253 ± 0.00298 (z=+4.21) dR2=+0.01091 (z=+4.35)
+  boot two_zone_36bp_minus_flat_nuc: dr=+0.00909 ± 0.00249 (z=+3.64) dR2=+0.00813 (z=+3.84)
+  boot two_zone_36bp_minus_spec_nuc: dr=+0.00384 ± 0.00079 (z=+4.89) dR2=+0.00315 (z=+4.82)
+
+--- PILOT 2: DREAM 71k high-depth yeast promoters (N_train=4,500, N_val=850, N_test=999, native=964, causal tiling=2,653) ---
+  no_nuc        | val_mse=0.14828 | rand_r=0.75314 (R2=0.56716) | native_r=0.27335 | tile(all/pA/TF)=0.5078/0.4013/0.5356 | alpha=0.000 arm(ev/mk/pA)=None/None/None
+  flat_nuc      | val_mse=0.14043 | rand_r=0.76901 (R2=0.59114) | native_r=0.29459 | tile(all/pA/TF)=0.5700/0.4573/0.5799 | alpha=0.031 arm(ev/mk/pA)=None/None/None
+  spec_nuc      | val_mse=0.13724 | rand_r=0.76593 (R2=0.58355) | native_r=0.29229 | tile(all/pA/TF)=0.5827/0.4413/0.6010 | alpha=0.031 arm(ev/mk/pA)=None/None/None
+  two_zone_36bp | val_mse=0.13800 | rand_r=0.77367 (R2=0.59555) | native_r=0.28039 | tile(all/pA/TF)=0.5652/0.4616/0.5681 | alpha=0.032 arm(ev/mk/pA)=0.57/0.4042/1.5148
+  boot [rand_test_n999] flat_nuc_minus_no_nuc       : dr=+0.01587 ± 0.00874 (z=+1.82)
+  boot [rand_test_n999] spec_nuc_minus_no_nuc       : dr=+0.01279 ± 0.00860 (z=+1.49)
+  boot [rand_test_n999] two_zone_36bp_minus_no_nuc  : dr=+0.02053 ± 0.00807 (z=+2.54)
+  boot [rand_test_n999] two_zone_36bp_minus_spec_nuc: dr=+0.00773 ± 0.00371 (z=+2.09)
+  boot [native_zeroshot_n964] flat_nuc_minus_no_nuc       : dr=+0.02124 ± 0.01213 (z=+1.75)
+  boot [native_zeroshot_n964] spec_nuc_minus_no_nuc       : dr=+0.01894 ± 0.01192 (z=+1.59)
+  boot [native_zeroshot_n964] two_zone_36bp_minus_no_nuc  : dr=+0.00703 ± 0.01254 (z=+0.56)
+  boot [native_zeroshot_n964] two_zone_36bp_minus_spec_nuc: dr=-0.01190 ± 0.00741 (z=-1.61)
+  boot [tiling_all_n2653] flat_nuc_minus_no_nuc       : dr=+0.06221 ± 0.00936 (z=+6.65)
+  boot [tiling_all_n2653] spec_nuc_minus_no_nuc       : dr=+0.07493 ± 0.00907 (z=+8.26)
+  boot [tiling_all_n2653] two_zone_36bp_minus_no_nuc  : dr=+0.05738 ± 0.00911 (z=+6.30)
+  boot [tiling_all_n2653] two_zone_36bp_minus_spec_nuc: dr=-0.01755 ± 0.00468 (z=-3.75)
+  boot [tiling_polyA_n454] flat_nuc_minus_no_nuc       : dr=+0.05598 ± 0.02628 (z=+2.13)
+  boot [tiling_polyA_n454] spec_nuc_minus_no_nuc       : dr=+0.03998 ± 0.02632 (z=+1.52)
+  boot [tiling_polyA_n454] two_zone_36bp_minus_no_nuc  : dr=+0.06035 ± 0.02327 (z=+2.59)
+  boot [tiling_polyA_n454] two_zone_36bp_minus_spec_nuc: dr=+0.02037 ± 0.01934 (z=+1.05)
+  boot [tiling_tf_n2199] flat_nuc_minus_no_nuc       : dr=+0.04429 ± 0.00984 (z=+4.50)
+  boot [tiling_tf_n2199] spec_nuc_minus_no_nuc       : dr=+0.06534 ± 0.00953 (z=+6.86)
+  boot [tiling_tf_n2199] two_zone_36bp_minus_no_nuc  : dr=+0.03251 ± 0.00937 (z=+3.47)
+  boot [tiling_tf_n2199] two_zone_36bp_minus_spec_nuc: dr=-0.03283 ± 0.00433 (z=-7.59)
