@@ -231,3 +231,64 @@ survives is narrower and better supported — *attribution*, not learning, is wh
 protects, and the feature tangent is required for it to protect attribution rather than damage it.
 Whether attribution matters for the project's real objectives (mechanism recovery measured by
 intervention, transfer of supplied knowledge) is a separate question these runs do not settle.
+
+---
+
+# The learning spectrum on an out-of-family generator
+
+`spectrum_test.py`. Every run above put PWM filters beside PWM features, so the free block could only
+do what the feature family already does. Here the generator contains structure no PWM max-pool can
+express and the free block is given channels that can express it, so the free block has a real job
+and the three points of the spectrum can be compared on the same data.
+
+Generator: `sum_k beta_k maxpool_k + 0.15 * maxpool_0 * maxpool_3 + 0.80 * count_1 + N(0,1)`.
+Variance decomposition on seed 0: main effects 9.16, interaction 1.22, multiplicity 0.98; the supplied
+main effects alone explain 78% of the signal, so 22% is outside the feature family. The interacting
+pair and the multiplicity motif are all *supplied* motifs, so features-first has the right parts and
+the wrong function of them. Supplied features are perturbed at SD 0.8.
+
+Free-block channels from 12 free filters: max-pool score, soft site count, and the 15 pairwise
+products of the first 6 filters (52 columns with the leashed block). The filters are revised by
+Gauss-Newton through the max-pool channels only; the count and product channels are recomputed each
+step but do not contribute to the filter gradient — a documented partial-gradient approximation.
+
+| arm | excess MSE | supplied /12 | withheld /4 | rarest 6 /6 | leash share |
+|---|---:|---:|---:|---:|---:|
+| `leashed_only` (features-first) | 1.354 | 10.2 | 0.8 | 2.6 | 1.000 |
+| `none` (intermediate) | **1.164** | 10.2 | **2.2** | 4.0 | 0.954 |
+| `phi` | 1.222 | 10.6 | 1.6 | 3.6 | 0.898 |
+| `phi_tan` | 1.214 | 10.4 | **2.2** | **4.2** | 0.950 |
+| `free_only` (end-to-end-like) | 5.540 | 2.2 | 1.0 | 1.2 | 0.000 |
+
+Nulls clean: shuffled-response excess 10.4-11.2, 0/12 supplied motifs recovered in every arm.
+
+## 1. The intermediate point beats both ends, and it is the strongest result here
+
+Against features-first, paired per seed: excess MSE **-0.190 (SE 0.053, better on 5/5 seeds)**,
+withheld-motif recovery **+1.4 of 4 (SE 0.245, 5/5)**, rarest-six recovery **+1.4 (SE 0.245, 5/5)**,
+with supplied-motif recovery exactly unchanged (10.2 vs 10.2). The free block adds mechanisms without
+disturbing the supplied ones, which is the division of labour the design intended. Against
+`free_only`, every leashed arm is better by a wide margin (1.16-1.22 vs 5.54), but that arm has to
+discover 12 motifs from scratch within the same 60 Gauss-Newton steps and no warm start, so the fair
+statement is *at matched budget*, not that end-to-end cannot reach this.
+
+## 2. With a genuinely out-of-family free block, residualisation stops paying
+
+`none` is now the best arm. `phi_tan - none` is +0.050 excess MSE (SE 0.025, better on 1/5) with
+identical withheld recovery, and `phi - none` is +0.058 (1/5) and **-0.6 withheld motifs (SE 0.245,
+0/5)**. The leash-share ordering is unchanged — `phi` 0.898 against `none` 0.954 and `phi_tan` 0.950,
+now 8 of 8 conditions — but when the free block is doing work the feature family cannot do,
+projecting it off the feature span costs recovery and buys nothing. The projection machinery earns
+its place only in the same-family, badly-misspecified corner identified in the sweep above.
+
+## 3. What is not measured
+
+`rec_pair` and `rec_mult` saturate at 1.0 for every leashed arm because they test intervention
+recovery of the motifs that *participate* in the out-of-family terms, not of the interaction and
+multiplicity effects themselves. So the claim that the free block captures the out-of-family
+structure rests on excess MSE alone. A direct test would intervene on the second site of a pair and
+on added copies of the multiplicity motif. Excess MSE also remains far above zero in every arm
+(1.16 against a noise floor of 1.0 in excess terms is a residual of the same order as the
+out-of-family variance), so most of that structure is still unexplained.
+
+Five seeds; single generator, single noise level, one free-block design.
