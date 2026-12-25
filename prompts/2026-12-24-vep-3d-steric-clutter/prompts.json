@@ -107,5 +107,115 @@
    "d23bf298d2dada1fbadf20101b27f7e87e8be9f1"
   ],
   "text": "you decide, and go on, please"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:33",
+  "timestamp_raw": "2026-12-25T02:33:21-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-3d-steric-clutter",
+  "text": "but the idea works or does not work? what is the benefit expressed in %"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:38",
+  "timestamp_raw": "2026-12-25T02:38:55-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "main",
+  "commits": [
+   "63122a7b059579a99ddb9008150b24fbce521c7b"
+  ],
+  "text": "OK, but should we update the repo main readme to indicate this branch of the research work"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:40",
+  "timestamp_raw": "2026-12-25T02:40:21-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "main",
+  "commits": [
+   "63122a7b059579a99ddb9008150b24fbce521c7b"
+  ],
+  "text": "I mean the opening sentences and paragraphs seem to limit the repo, from them it is not clear what is in"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:42",
+  "timestamp_raw": "2026-12-25T02:42:03-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-3d-steric-clutter",
+  "text": "OK, I see, has all this been committed to self-abstracting-networks, and not tfin3d?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:45",
+  "timestamp_raw": "2026-12-25T02:45:37-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-3d-steric-clutter",
+  "text": "but are the pfme2 etc and some cnn work in the tfin3d, or all in self abstracting?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:58",
+  "timestamp_raw": "2026-12-25T02:58:36-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:pfmc2-steric-envelope",
+  "commits": [
+   "TFin3D:main@e3320dd6187f046883c58446c90cc4a9095435e5",
+   "TFin3D:pfmc2-steric-envelope@41054984a1e64c5da8bd58ffdf1e8635033f5376"
+  ],
+  "text": "can you give me list of relevant branches to send via slack? just short list with one sentence descriptors. Should we cross ref from tfin3d, and add to that design the features that characterise steric hindrance from self-abstracting-network approach"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "10:59",
+  "timestamp_raw": "2026-12-25T02:59:28-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:pfmc2-steric-envelope",
+  "text": "can you suggest updates to tfin3d, including main readme"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "11:00",
+  "timestamp_raw": "2026-12-25T03:00:08-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:pfmc2-steric-envelope",
+  "commits": [
+   "TFin3D:main@e3320dd6187f046883c58446c90cc4a9095435e5",
+   "TFin3D:pfmc2-steric-envelope@41054984a1e64c5da8bd58ffdf1e8635033f5376"
+  ],
+  "text": "OK, please do this"
  }
 ]
