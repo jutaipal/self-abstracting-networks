@@ -71,3 +71,30 @@ Raw artifacts: [`results/dsl_stage1_screen.tsv`](results/dsl_stage1_screen.tsv),
 1. **Positive control passed:** Enumeration cleanly separated `one_pass` (`M50 = 2.3`) from `greedy_peel` (`M50 = 19.3`) and surfaced a faster, stronger held-out combination (`tail_enrich + batch_peel + pwm_polish_1 + twin_half`, `M50 = 24.3`).
 2. **Missing primitive diagnosed:** Even the best of all 72 DSL algorithms still collapses at `M_bg = 48` (`0.08` vs Oracle `0.75`, `r = 0.97`). Because each individually 1-step-polished strong motif leaves ~15–20% approximation error, 48 imperfect strong motifs accumulate enough residual variance to drown the rare motifs. Pushing $M_{50}$ from `24` toward `>48` therefore requires adding a **joint continuous bank-refinement primitive** (e.g., VarPro / Gauss–Newton / Adam polishing of all peeled PWMs jointly between peeling rounds).
 
+---
+
+## Adding the Missing Primitive: Interleaved Discrete Peeling ↔ Joint Continuous Bank Refinement (`test_joint_refine.py`)
+
+Adding `joint_refine_bank` (short validation-gated AdamW polishing of all peeled PWMs, thresholds `tau`, and linear weights simultaneously between discrete peeling batches) immediately lifted $M_{50}$ further on the exact same held-out Stage 2 seeds (`10, 11`):
+
+Command:
+```bash
+OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python benchmarks/algo_eval_ic50/test_joint_refine.py
+```
+
+| Method | `M50_rec` | `M50_ratio` | `M_bg = 0` | `M_bg = 4` | `M_bg = 16` | `M_bg = 48` |
+|---|---:|---:|---:|---:|---:|---:|
+| `oracle_true_pwms` *(information ceiling)* | **`>48`** | **`>48`** | `1.00` (`r=0.99`) | `1.00` (`r=0.99`) | `1.00` (`r=0.98`) | `0.75` (`r=0.97`) |
+| **`interleaved_peel_joint_refine`** *(closed loop)* | **`29.6`** | **`31.3`** | `1.00` (`r=0.86`) | `1.00` (`r=0.89`) | `0.92` (`r=0.74`) | `0.17` (`r=0.34`) |
+| `peel_then_joint_refine` *(post-hoc composition)* | `30.1` | `24.8` | `1.00` (`r=0.84`) | `0.92` (`r=0.86`) | `0.83` (`r=0.68`) | `0.25` (`r=0.22`) |
+| `hillclimb_best` *(11/54 evals on single M=48 seed)* | `25.8` | `23.7` | `1.00` (`r=0.84`) | `1.00` (`r=0.88`) | `0.75` (`r=0.63`) | `0.17` (`r=0.25`) |
+| `dsl_v1_winner_no_joint` *(v1 DSL ceiling)* | `24.3` | `20.6` | `1.00` (`r=0.78`) | `0.92` (`r=0.78`) | `0.75` (`r=0.61`) | `0.08` (`r=0.13`) |
+
+Raw artifacts: [`results/hillclimb_trace.json`](results/hillclimb_trace.json), [`results/joint_refine_m50.tsv`](results/joint_refine_m50.tsv), [`results/joint_refine_summary.json`](results/joint_refine_summary.json).
+
+### Meta-search takeaways
+- **Monotonic `M50_ratio` progression across generations:** `one_pass` (`1.3`) → `cnn_sgd` (`4.3`) → `discrete_peel` (`16.6`) → `dsl_v1_winner` (`20.6`) → `peel_then_joint_refine` (`24.8`) → **`interleaved_peel_joint_refine` (`31.3`, 7.3× above `cnn_sgd`)**.
+- **Hill-climbing lesson (negative/diagnostic):** Coordinate hill-climbing converged in `11/54` evaluations (5× faster than full grid), but optimizing on a **single noisy near-floor seed (`M_bg = 48`, seed 0)** selected `post_only` (`M50_ratio = 23.7`) and missed `interleaved` (`M50_ratio = 31.3`). Meta-level hill-climbing should therefore score candidates on a **multi-rung objective** (e.g., `M_bg = 16` + `M_bg = 48`) rather than one noisy point.
+- **Remaining gap (`31.3` vs Oracle `>48`):** Still clean headroom at `M_bg = 48` (`0.17, r = 0.34` vs Oracle `0.75, r = 0.97`) for testing bank-pruning/merging of duplicate shifted filters and larger-scale Track 2 (`PWM500`) transfer.
+
+
