@@ -1,0 +1,316 @@
+{
+  "finite_sample_count_benchmark": {
+    "N=150": {
+      "n_train_sites": 150,
+      "true_coupled_steps": 6,
+      "true_indep_steps": 73,
+      "step_tp": 6,
+      "step_fp": 0,
+      "step_tn": 73,
+      "step_fn": 0,
+      "step_sensitivity": 1.0,
+      "step_specificity": 1.0,
+      "mean_test_ll_mono_bits": -10.5898,
+      "mean_test_ll_dense_adm_bits": -10.3868,
+      "mean_test_ll_denoised_admc2_bits": -10.03,
+      "gain_denoised_over_mono_bits": 0.5598,
+      "gain_denoised_over_dense_bits": 0.3567
+    },
+    "N=400": {
+      "n_train_sites": 400,
+      "true_coupled_steps": 6,
+      "true_indep_steps": 73,
+      "step_tp": 6,
+      "step_fp": 0,
+      "step_tn": 73,
+      "step_fn": 0,
+      "step_sensitivity": 1.0,
+      "step_specificity": 1.0,
+      "mean_test_ll_mono_bits": -10.4216,
+      "mean_test_ll_dense_adm_bits": -9.9401,
+      "mean_test_ll_denoised_admc2_bits": -9.8063,
+      "gain_denoised_over_mono_bits": 0.6153,
+      "gain_denoised_over_dense_bits": 0.1338
+    },
+    "N=1000": {
+      "n_train_sites": 1000,
+      "true_coupled_steps": 6,
+      "true_indep_steps": 73,
+      "step_tp": 6,
+      "step_fp": 0,
+      "step_tn": 73,
+      "step_fn": 0,
+      "step_sensitivity": 1.0,
+      "step_specificity": 1.0,
+      "mean_test_ll_mono_bits": -10.4522,
+      "mean_test_ll_dense_adm_bits": -9.8732,
+      "mean_test_ll_denoised_admc2_bits": -9.8243,
+      "gain_denoised_over_mono_bits": 0.6279,
+      "gain_denoised_over_dense_bits": 0.0489
+    }
+  },
+  "cnn_training": {
+    "n_train": 16000,
+    "epochs": 22,
+    "test_r": 0.9661,
+    "test_r2": 0.9317,
+    "train_sec": 452.1
+  },
+  "cnn_dinuc_recovery": {
+    "step_detection": {
+      "n_total_steps": 79,
+      "n_true_coupled": 6,
+      "n_true_indep": 73,
+      "tp": 6,
+      "fp": 9,
+      "tn": 64,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.8767,
+      "step_auroc": 1.0
+    },
+    "heldout_scoring_r": {
+      "coupled_tfs_mono_pfmc2": 0.655,
+      "coupled_tfs_dense_adm": 0.9317,
+      "coupled_tfs_denoised_admc2": 0.9437,
+      "mono_only_tfs_mono_pfmc2": 1.0,
+      "mono_only_tfs_dense_adm": 0.9932,
+      "mono_only_tfs_denoised_admc2": 0.9989
+    },
+    "coupled_steps_detail": [
+      {
+        "tf": "ZBTB20_ID-3922",
+        "step_1based": 6,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.1213,
+        "cnn_denoised_mi_bits": 0.118,
+        "cnn_max_dd": 0.7352,
+        "cnn_max_z": 21.77,
+        "pred_active": true
+      },
+      {
+        "tf": "GATA3_ID-3823",
+        "step_1based": 3,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8559,
+        "cnn_raw_mi_bits": 0.6283,
+        "cnn_denoised_mi_bits": 0.6042,
+        "cnn_max_dd": 1.512,
+        "cnn_max_z": 51.95,
+        "pred_active": true
+      },
+      {
+        "tf": "GATA3_ID-3823",
+        "step_1based": 7,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8559,
+        "cnn_raw_mi_bits": 0.636,
+        "cnn_denoised_mi_bits": 0.6118,
+        "cnn_max_dd": 1.3367,
+        "cnn_max_z": 33.36,
+        "pred_active": true
+      },
+      {
+        "tf": "GATA3_ID-3823",
+        "step_1based": 8,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.0545,
+        "cnn_denoised_mi_bits": 0.0528,
+        "cnn_max_dd": 0.3226,
+        "cnn_max_z": 7.19,
+        "pred_active": true
+      },
+      {
+        "tf": "FOXC2_ID-0407",
+        "step_1based": 3,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.071,
+        "cnn_denoised_mi_bits": 0.0684,
+        "cnn_max_dd": 0.507,
+        "cnn_max_z": 18.68,
+        "pred_active": true
+      },
+      {
+        "tf": "FOXC2_ID-0407",
+        "step_1based": 4,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8559,
+        "cnn_raw_mi_bits": 0.6726,
+        "cnn_denoised_mi_bits": 0.6469,
+        "cnn_max_dd": 1.6874,
+        "cnn_max_z": 34.57,
+        "pred_active": true
+      },
+      {
+        "tf": "FOXC2_ID-0407",
+        "step_1based": 8,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8315,
+        "cnn_raw_mi_bits": 0.6293,
+        "cnn_denoised_mi_bits": 0.6053,
+        "cnn_max_dd": 1.112,
+        "cnn_max_z": 17.55,
+        "pred_active": true
+      },
+      {
+        "tf": "PBX1_ID-3090",
+        "step_1based": 2,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.222,
+        "cnn_denoised_mi_bits": 0.2155,
+        "cnn_max_dd": 0.809,
+        "cnn_max_z": 36.88,
+        "pred_active": true
+      },
+      {
+        "tf": "PBX1_ID-3090",
+        "step_1based": 3,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.1831,
+        "cnn_denoised_mi_bits": 0.1774,
+        "cnn_max_dd": 0.6656,
+        "cnn_max_z": 27.33,
+        "pred_active": true
+      },
+      {
+        "tf": "PBX1_ID-3090",
+        "step_1based": 4,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.2049,
+        "cnn_denoised_mi_bits": 0.197,
+        "cnn_max_dd": 0.7915,
+        "cnn_max_z": 43.65,
+        "pred_active": true
+      },
+      {
+        "tf": "PBX1_ID-3090",
+        "step_1based": 5,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8559,
+        "cnn_raw_mi_bits": 0.7035,
+        "cnn_denoised_mi_bits": 0.6769,
+        "cnn_max_dd": 1.7839,
+        "cnn_max_z": 60.39,
+        "pred_active": true
+      },
+      {
+        "tf": "PBX1_ID-3090",
+        "step_1based": 6,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.0566,
+        "cnn_denoised_mi_bits": 0.0543,
+        "cnn_max_dd": 0.6339,
+        "cnn_max_z": 14.4,
+        "pred_active": true
+      },
+      {
+        "tf": "MAFG_ID-3266",
+        "step_1based": 5,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.0555,
+        "cnn_denoised_mi_bits": 0.0536,
+        "cnn_max_dd": 0.583,
+        "cnn_max_z": 14.56,
+        "pred_active": true
+      },
+      {
+        "tf": "MAFG_ID-3266",
+        "step_1based": 6,
+        "is_true_coupled": true,
+        "true_mi_bits": 0.8559,
+        "cnn_raw_mi_bits": 0.6854,
+        "cnn_denoised_mi_bits": 0.6593,
+        "cnn_max_dd": 1.7874,
+        "cnn_max_z": 51.74,
+        "pred_active": true
+      },
+      {
+        "tf": "MAFG_ID-3266",
+        "step_1based": 9,
+        "is_true_coupled": false,
+        "true_mi_bits": 0.0,
+        "cnn_raw_mi_bits": 0.0533,
+        "cnn_denoised_mi_bits": 0.0516,
+        "cnn_max_dd": 0.3743,
+        "cnn_max_z": 19.14,
+        "pred_active": true
+      }
+    ]
+  },
+  "cnn_3d_pose_recovery": {
+    "identifiable": true,
+    "fit_r": 0.6586,
+    "summary": {
+      "n_targets": 4,
+      "mae_pos_bp": 0.823,
+      "median_err_pos_bp": 0.935,
+      "mae_phi_deg": 41.72,
+      "median_err_phi_deg": 38.17,
+      "mae_phi_mod180_deg": 41.72,
+      "mae_r_A": 1.76
+    },
+    "per_tf": [
+      {
+        "name": "GATA3_ID-3823",
+        "true_pos": 1.594,
+        "rec_pos": 2.519,
+        "abs_err_pos_bp": 0.925,
+        "true_phi": 84.87,
+        "rec_phi": 128.16,
+        "abs_err_phi_deg": 43.29,
+        "abs_err_phi_mod180_deg": 43.29,
+        "true_r_A": 9.6,
+        "rec_r_A": 7.0,
+        "abs_err_r_A": 2.6
+      },
+      {
+        "name": "PBX1_ID-3090",
+        "true_pos": 4.145,
+        "rec_pos": 3.762,
+        "abs_err_pos_bp": 0.383,
+        "true_phi": 219.84,
+        "rec_phi": 187.27,
+        "abs_err_phi_deg": 32.56,
+        "abs_err_phi_mod180_deg": 32.56,
+        "true_r_A": 12.59,
+        "rec_r_A": 12.64,
+        "abs_err_r_A": 0.05
+      },
+      {
+        "name": "BARHL2_ID-2788",
+        "true_pos": 4.476,
+        "rec_pos": 3.439,
+        "abs_err_pos_bp": 1.037,
+        "true_phi": 247.26,
+        "rec_phi": 189.28,
+        "abs_err_phi_deg": 57.97,
+        "abs_err_phi_mod180_deg": 57.97,
+        "true_r_A": 11.34,
+        "rec_r_A": 7.0,
+        "abs_err_r_A": 4.34
+      },
+      {
+        "name": "MAFG_ID-3266",
+        "true_pos": 6.476,
+        "rec_pos": 5.53,
+        "abs_err_pos_bp": 0.946,
+        "true_phi": 264.99,
+        "rec_phi": 231.93,
+        "abs_err_phi_deg": 33.06,
+        "abs_err_phi_mod180_deg": 33.06,
+        "true_r_A": 18.69,
+        "rec_r_A": 18.64,
+        "abs_err_r_A": 0.04
+      }
+    ]
+  },
+  "n_44row_admc2_files_verified": 8
+}

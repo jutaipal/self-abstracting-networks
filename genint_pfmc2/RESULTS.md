@@ -84,4 +84,30 @@ On the `3d_steric` CNN (`800` held-out test sequences, `4.9 s`), gradient×input
 ## 4. Verification & Reproducibility
 
 - Unit tests: `python3 -m unittest genint_pfmc2/test_genint_pfmc2.py -v` → **`4/4 OK`** (exact Boltzmann steric exclusion vs. additive, noiseless PyTorch-to-TFin3D equivalence & pose inversion, v0.3 `evidence_flag = 4` round-trip parsing, and incoherent noise rejection to `ND`).
-- Raw artifacts committed under `genint_pfmc2/runs/pilot_3d/` and `genint_pfmc2/runs/pilot_additive/` (`panel_metadata.json`, `sample_genint_pfmc2.tsv`, `train_summary.json`, `recovery_summary.json`, and `recovered_pfmc2/*.pfmc2`; large `.pt` checkpoints excluded).
+- Raw artifacts committed under `genint_pfmc2/runs/pilot_3d/`, `genint_pfmc2/runs/pilot_additive/`, and `genint_pfmc2/runs/pilot_admc2/` (`panel_metadata.json`, `sample_genint_pfmc2.tsv`, `train_summary.json`, `recovery_summary.json`, `admc2_summary.json`, `recovered_pfmc2/*.pfmc2`, and `recovered_admc2/*.admc2`; large `.pt` checkpoints excluded).
+
+---
+
+## 5. ADMC2 (PFMC2 v0.4, 44 Rows): Denoised Adjacent-Dinucleotide Extension ([`admc2_pilot.py`](admc2_pilot.py))
+
+Format implemented in `jutaipal/TFin3D` (`pfmc2-steric-envelope@e81dfa6`, `pfmc2/admc2.py`): Rows 1–27 stay identical to `.pfmc2` v0.3 (Row 21 version `0.4`), Row 28 records per-step mutual information `MI_j` in bits (`0.0` when replaced by mononucleotide product), and Rows 29–44 store the full `16 × (W - 1)` adjacent-dinucleotide matrix (`AA..TT`, `first_base * 4 + second_base`). Non-significant steps are replaced by exact $P_j(a)\,P_{j+1}(b)$ (`PMI = 0`); significant steps use mononucleotide-product Dirichlet shrinkage preserving exact marginals.
+
+We planted **6 true adjacent-dinucleotide couplings** across 4 of the 8 `TFin3D` motifs (`GATA3`, `FOXC2`, `PBX1`, `MAFG`), leaving **73/79 steps** (and 4/8 TFs completely) strictly independent mononucleotide (`MI = 0`).
+
+### A. Finite-Sample HT-SELEX Count Overfitting Benchmark (Held-Out Log2-Likelihood, Bits/Site)
+
+| Training sites / motif | Step sensitivity (`n=6`) | Step specificity (`n=73`) | Mono `.pfmc2` LL | Unfiltered dense `.adm` LL | **Denoised `.admc2` LL** | Gain vs. Mono | Gain vs. Dense ADM |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| `N = 150` | **`1.000`** (`6/6`) | **`1.000`** (`73/73`) | `-10.590` | `-10.387` | **`-10.030`** | **`+0.560`** | **`+0.357`** |
+| `N = 400` | **`1.000`** (`6/6`) | **`1.000`** (`73/73`) | `-10.422` | `-9.940` | **`-9.806`** | **`+0.615`** | **`+0.134`** |
+| `N = 1000` | **`1.000`** (`6/6`) | **`1.000`** (`73/73`) | `-10.452` | `-9.873` | **`-9.824`** | **`+0.628`** | **`+0.049`** |
+
+### B. End-to-End `genint-ADMC2` → Black-Box CNN (`16,000` Seqs, `test r = 0.9661`) → 44-Row `.admc2` Recovery
+
+- **Adjacent 2-bp double-mutant ISM step detection:** **`AUROC = 1.0000`** (`6/6` true coupled steps at `0.628–0.704 bits` vs. `73/73` independent null steps at `0.000–0.222 bits`; at fixed threshold `min_mi = 0.05 bits`, `sensitivity = 1.000`, `specificity = 0.877`, `9/73` FPs).
+- **Why those `9/73` null steps reached `0.05–0.22 bits` in raw CNN occupancy (diagnostic finding):** On strong mononucleotide columns near occupancy saturation ($o = a/(1+a) \approx 0.98$), two independent mutations exhibit non-zero curvature in raw occupancy space even when free energy $\Delta G$ is strictly additive. Computing 2-bp ISM in logit/free-energy space $\text{logit}(\hat{o}) = \ln\frac{\hat{o}}{1-\hat{o}}$ (rather than raw $o$) is the principled next refinement to eliminate sigmoid-curvature false positives.
+- **Held-out motif scoring correlation (400 diverse single/double-mutant sites per TF):**
+  - **Coupled TFs (`4` TFs):** Mono `.pfmc2` = `0.6550` → Dense `.adm` = `0.9317` → **Denoised `.admc2` = `0.9437`** (`+0.289` over `.pfmc2`, beating unfiltered dense `.adm`).
+  - **Mono-only TFs (`4` TFs):** Mono `.pfmc2` = `1.0000`, Dense `.adm` = `0.9932` (noise overfitting), **Denoised `.admc2` = `0.9989`**.
+- **3D pose recovery & 44-row `.admc2` verification:** Hidden-TF 3D inversion passed coherence (`fit_r = 0.6586`, `0/4` `180°` flips, `mae_pos = 0.823 bp`, `mae_phi = 41.72°`, `mae_r = 1.76 Å`; noisier than `pilot_3d`'s `12.48°` because the same `16k` sample budget simultaneously learns 6 non-linear dinucleotide steps and 3D spacing syntax). All `8/8` serialized 44-row `.admc2` files in [`runs/pilot_admc2/recovered_admc2/`](runs/pilot_admc2/recovered_admc2/) parsed cleanly via `TFin3D/pfmc2/steric_kernel.py`.
+
