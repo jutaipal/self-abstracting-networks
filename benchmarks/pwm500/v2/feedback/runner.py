@@ -46,6 +46,7 @@ from fit import atomic, batches, dump, tensor  # noqa: E402
 from models import onehot  # noqa: E402
 from power import PowerPanel  # noqa: E402
 from grid import GridPanel  # noqa: E402
+import grid as grid_defaults  # noqa: E402
 from run import save_npz  # noqa: E402
 
 from feedback_op import FeedbackConfig  # noqa: E402
@@ -396,6 +397,10 @@ def main() -> None:
     parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda')
     parser.add_argument('--mode', choices=['independent', 'aligned', 'opposed'], default='independent')
     parser.add_argument('--batch', type=int, default=None, help='Override batch size')
+    parser.add_argument('--grid-cell', type=int, default=None,
+                        help='Active motifs per grid cell (grid panel only)')
+    parser.add_argument('--grid-decoys', type=int, default=None,
+                        help='Zero-weight decoys per insertion rung (grid panel only)')
     parser.add_argument('--sizes', default=None,
                         help='Comma-separated subset of the stage training-set sizes')
     parser.add_argument('--panel', choices=['power', 'grid'], default='power',
@@ -453,10 +458,16 @@ def main() -> None:
         PWM500_DIR / 'metrics.py',
     ]
 
+    if args.grid_cell is not None:
+        grid_defaults.PER_CELL = args.grid_cell
+    if args.grid_decoys is not None:
+        grid_defaults.DECOYS_PER_COUNT = args.grid_decoys
     config = dict(
         stage=args.stage,
         mode=args.mode,
         panel=args.panel,
+        grid_cell=args.grid_cell,
+        grid_decoys=args.grid_decoys,
         cfg=cfg,
         hyperparams=dict(lam=args.lam, rho=args.rho, beta=args.beta),
         arms=arms,

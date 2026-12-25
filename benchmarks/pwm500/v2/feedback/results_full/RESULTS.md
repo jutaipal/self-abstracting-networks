@@ -505,3 +505,68 @@ upward before it is used to score a mechanism.
 Scored under the lenient permuted bar, this same pilot showed a flat plateau of
 0.08-0.15 across the whole grid and a floor of 0.125 well above null. That
 plateau was entirely an artefact of the bar.
+
+## What actually limits recovery: displacement noise from co-active motifs
+
+Three GridPanel pilots, scored by `grid_frontier.py`. Each is 16 baseline fits,
+8 seeds x 2 permutations, n=16384, 8 epochs. All three use the same amplitude
+ladder (8 to 128) and the same insertion rungs (10 to 1000); only the share of
+insertions carrying a real effect differs.
+
+### Re-centring upward does not work
+
+Raising the amplitude ladder from 1-16 to 8-128 raised the top cell from 0.358
+to 0.609, but raised the exposure-matched decoy bars from 0.336 to 7.5-11.7 -
+roughly 22-35x against an 8x change in amplitude. The frontier did not widen:
+4 of 25 cells cleared 0.05, against 6 of 25 before.
+
+Both knobs available - amplitude and exposure - move the signal and its null
+together, so the endpoint is close to scale-invariant and cannot be fixed by
+tuning either.
+
+### Sparsity does work, with a monotone dose-response
+
+The insertion budget is fixed at 8*n, so taking it from active motifs gives it
+to zero-weight decoys. That single manipulation - the share of insertions
+carrying a real effect - moves everything:
+
+| active share | active motifs | bar@10 | bar@100 | bar@1000 | top cell | cells >0.05 |
+|---|---|---|---|---|---|---|
+| 66% | 300 | 7.80 | 7.59 | 7.52 | 0.609 | 4/25 |
+| 44% | 200 | 5.88 | 6.34 | 5.41 | 0.703 | 8/25 |
+| 22% | 100 | 4.92 | 4.41 | 3.92 | 0.812 | 10/25 |
+
+Monotone in the bars at every rung, in the top cell, and in frontier width.
+Permuted fits read exactly 0.000 in all 25 cells of all three runs.
+
+The middle point was run precisely because the first comparison had only two
+points and changed two constants at once (`--grid-cell` 12 to 4 and
+`--grid-decoys` 31 to 71). Those are not separable confounds but one
+manipulation, since the budget is fixed; the third dose establishes the trend
+rather than resting on a single contrast.
+
+### What this says
+
+A motif is recoverable to the extent its own effect stands out against the
+displacement artefact of everything else inserted alongside it. Not its absolute
+effect size, and not its exposure: both of those scale the null with the signal.
+This is a capacity constraint, which is the same thing that left wiring cost as
+the only surviving mechanism in the latency and lateral pilots on the
+`latency-lateral-pilot` branch.
+
+It also explains the earlier nulls without appeal to any property of the
+mechanisms tested. In a 628-motif panel with ~500 carrying effects, the
+displacement floor sits above almost every motif's own contribution, so no
+readout-side or feedback-side change could have moved per-motif recovery.
+
+### Caveats
+
+Sparsifying raises the decoys' share of inserted motifs, so the sparse panels
+are less like the dense regime the benchmark was built to model. The gain in
+resolution is bought with realism, exactly as the grid buys resolution by
+discarding the power-law frequency distribution.
+
+The 22% run resolves 10 of 25 cells, enough to score a mechanism against a
+frontier rather than against a single cell, but the usable range still sits in
+the amplitude >= 32, insertions >= 300 corner. Cells below that are at null in
+all three runs.
