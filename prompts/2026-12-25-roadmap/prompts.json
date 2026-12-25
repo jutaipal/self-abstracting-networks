@@ -59,5 +59,37 @@
    "2d86a4317a13165b5b8b43c000446d564e5fd725"
   ],
   "text": "OK good to list problems and suggested tools to solve! roadmap to both please"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:36",
+  "timestamp_raw": "2026-12-25T14:36:11-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "roadmap",
+  "commits": [
+   "12f06939a8f156f68d64e2d5a0c33856af4177e6",
+   "23f87cc0d9d141d03a7cf41612602602d8fc9fbd"
+  ],
+  "text": "OK, but before doing more work, can you comment on whether we have made any headway on the more abstract issue, the self-abstracting networks themselves (combining features first with end to end, injecting features to fully differentiable models etc). Basically what I mean is the search problem. I do not believe that the information theoretical limit can be breached? am I wrong on that also? lets discuss first"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:39",
+  "timestamp_raw": "2026-12-25T14:39:31-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "roadmap",
+  "commits": [
+   "12f06939a8f156f68d64e2d5a0c33856af4177e6",
+   "23f87cc0d9d141d03a7cf41612602602d8fc9fbd"
+  ],
+  "text": "can you add these to the roadmap also, as progress and challenges type thing, suggest models. Do we need more intelligence than the frontier models have, or is there no solution? I suspect there is better solutions than currently used, as human thought seems to be able to abstract aggressively and learn from few examples, and reject abstractions fast. Suggest a roadmap"
  }
 ]
