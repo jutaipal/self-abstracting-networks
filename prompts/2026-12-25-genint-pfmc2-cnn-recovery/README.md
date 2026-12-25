@@ -1,11 +1,11 @@
 # genint-PFMC2 & ADMC2 denoised dinucleotide CNN recovery (genint-pfmc2-cnn-recovery)
 
-Ten verbatim user prompts from an Antigravity session on 2026-12-25 (16:01–21:58 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
+Eleven verbatim user prompts from an Antigravity session on 2026-12-25 (16:01–22:05 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
 
 | Field | Value |
 |---|---|
-| Prompt records | 10 |
-| Recorded timestamps | 10 |
+| Prompt records | 11 |
+| Recorded timestamps | 11 |
 | Marked fragments | 0 |
 | Research branches | `genint-pfmc2-cnn-recovery`, `jutaipal/TFin3D:pfmc2-steric-envelope` |
 | Base | `main` at `63122a7b059579a99ddb9008150b24fbce521c7b` |

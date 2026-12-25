@@ -143,5 +143,22 @@
    "TFin3D:pfmc2-steric-envelope@17b2f2635794dd37863da4dfeea30f3c89c491c0"
   ],
   "text": "can you add small helpers to convert admc2 to .pfm and .adm?"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "22:05",
+  "timestamp_raw": "2026-12-25T14:05:18-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:main,TFin3D:pfmc2-steric-envelope,self-abstracting-networks:main",
+  "commits": [
+   "TFin3D:main@4553998894ab2703cde7e347510e95e48711f6f6",
+   "TFin3D:pfmc2-steric-envelope@993f40189b574e8900ccddfb361a57de86867fe0",
+   "self-abstracting-networks:main@7817d17c4eb0e2bb57706774417afc214b034a32"
+  ],
+  "text": "can you add relevant references and links to other repos to the repo?"
  }
 ]
