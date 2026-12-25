@@ -1,0 +1,15 @@
+quantity	value
+pairs (discovery/confirmation/evaluation)	20314/15236/15237
+canonical 7-mers tested	8192
+7-mers enriched (discovery Bonferroni) / replicated	340/264
+7-mers depleted (discovery Bonferroni) / replicated	166/101
+motif families	9
+spacing/orientation features tested	23328
+marginal-position test: replicated vs mono / both controls	371/89
+spacing test (positions held fixed): replicated vs mono	206
+spacing test: replicated vs dinucleotide shuffle	134
+spacing test: replicated vs both controls	77
+   of these, overlapping windows (separation < 9 bp)	75
+   of these, separate sites (separation >= 9 bp)	2
+separate-site tests	20412
+planted 20-bp rule detected at	0.2%:no, 0.4%:no, 0.9%:no, 1.4%:no, 1.9%:no, 3.0%:yes
