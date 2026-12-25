@@ -1,0 +1,416 @@
+{
+  "seed": 101,
+  "epochs": 45,
+  "rows": [
+    {
+      "model": "motif_unconstrained",
+      "active_mean_cos": 0.4656,
+      "active_rec_065": "0/16",
+      "active_rec_075": "0/16",
+      "rare_strong_065": "0/4",
+      "common_strong_065": "0/4",
+      "rare_weak_065": "0/4",
+      "common_weak_065": "0/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": null,
+      "cross_clash_gt07": null,
+      "cross_compat_lt02": null,
+      "corr_3d_clash": null,
+      "clash_on_true_clash": null,
+      "clash_on_true_compat": null
+    },
+    {
+      "model": "motif_within_max",
+      "active_mean_cos": 0.689,
+      "active_rec_065": "11/16",
+      "active_rec_075": "6/16",
+      "rare_strong_065": "3/4",
+      "common_strong_065": "4/4",
+      "rare_weak_065": "2/4",
+      "common_weak_065": "2/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": null,
+      "cross_clash_gt07": null,
+      "cross_compat_lt02": null,
+      "corr_3d_clash": null,
+      "clash_on_true_clash": null,
+      "clash_on_true_compat": null
+    },
+    {
+      "model": "motif_1d_steric_maxwarm",
+      "active_mean_cos": 0.7144,
+      "active_rec_065": "13/16",
+      "active_rec_075": "7/16",
+      "rare_strong_065": "4/4",
+      "common_strong_065": "4/4",
+      "rare_weak_065": "3/4",
+      "common_weak_065": "2/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": null,
+      "cross_clash_gt07": null,
+      "cross_compat_lt02": null,
+      "corr_3d_clash": null,
+      "clash_on_true_clash": null,
+      "clash_on_true_compat": null
+    },
+    {
+      "model": "motif_3d_learned_maxwarm",
+      "active_mean_cos": 0.7383,
+      "active_rec_065": "11/16",
+      "active_rec_075": "8/16",
+      "rare_strong_065": "3/4",
+      "common_strong_065": "4/4",
+      "rare_weak_065": "2/4",
+      "common_weak_065": "2/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": 0.4416,
+      "cross_clash_gt07": 0.1789,
+      "cross_compat_lt02": 0.6742,
+      "corr_3d_clash": 0.0772,
+      "clash_on_true_clash": 0.252,
+      "clash_on_true_compat": 0.1967
+    },
+    {
+      "model": "san_net_matrix",
+      "active_mean_cos": 0.6201,
+      "active_rec_065": "6/16",
+      "active_rec_075": "3/16",
+      "rare_strong_065": "1/4",
+      "common_strong_065": "3/4",
+      "rare_weak_065": "1/4",
+      "common_weak_065": "1/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": null,
+      "cross_clash_gt07": null,
+      "cross_compat_lt02": null,
+      "corr_3d_clash": null,
+      "clash_on_true_clash": null,
+      "clash_on_true_compat": null
+    },
+    {
+      "model": "san_net_matrix_3d_maxwarm",
+      "active_mean_cos": 0.7238,
+      "active_rec_065": "11/16",
+      "active_rec_075": "9/16",
+      "rare_strong_065": "3/4",
+      "common_strong_065": "4/4",
+      "rare_weak_065": "2/4",
+      "common_weak_065": "2/4",
+      "null_false_065": "0/8",
+      "self_flank_clash": 0.4814,
+      "cross_clash_gt07": 0.194,
+      "cross_compat_lt02": 0.6439,
+      "corr_3d_clash": 0.0682,
+      "clash_on_true_clash": 0.2863,
+      "clash_on_true_compat": 0.2369
+    }
+  ],
+  "models": {
+    "motif_unconstrained": {
+      "train": {
+        "train_s": 6.956,
+        "best_val_mse": 5.5213,
+        "best_epoch": 45
+      },
+      "audit": {
+        "active_mean_cos": 0.4656,
+        "active_recovered_065": 0,
+        "active_recovered_075": 0,
+        "null_mean_cos": 0.4008,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 0,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.4408,
+            "recovered_065": 0,
+            "recovered_075": 0
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.549,
+            "recovered_065": 0,
+            "recovered_075": 0
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.3843,
+            "recovered_065": 0,
+            "recovered_075": 0
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.4884,
+            "recovered_065": 0,
+            "recovered_075": 0
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4008,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {}
+      }
+    },
+    "motif_within_max": {
+      "train": {
+        "train_s": 11.923,
+        "best_val_mse": 2.16927,
+        "best_epoch": 42
+      },
+      "audit": {
+        "active_mean_cos": 0.689,
+        "active_recovered_065": 11,
+        "active_recovered_075": 6,
+        "null_mean_cos": 0.4509,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 10,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.7409,
+            "recovered_065": 3,
+            "recovered_075": 2
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.8182,
+            "recovered_065": 4,
+            "recovered_075": 3
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.5633,
+            "recovered_065": 2,
+            "recovered_075": 0
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.6334,
+            "recovered_065": 2,
+            "recovered_075": 1
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4509,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {}
+      }
+    },
+    "motif_1d_steric_maxwarm": {
+      "train": {
+        "train_s": 22.594,
+        "best_val_mse": 1.91962,
+        "best_epoch": 45
+      },
+      "audit": {
+        "active_mean_cos": 0.7144,
+        "active_recovered_065": 13,
+        "active_recovered_075": 7,
+        "null_mean_cos": 0.4505,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 13,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.7808,
+            "recovered_065": 4,
+            "recovered_075": 2
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.8172,
+            "recovered_065": 4,
+            "recovered_075": 3
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.6494,
+            "recovered_065": 3,
+            "recovered_075": 1
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.6101,
+            "recovered_065": 2,
+            "recovered_075": 1
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4505,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {}
+      }
+    },
+    "motif_3d_learned_maxwarm": {
+      "train": {
+        "train_s": 58.182,
+        "best_val_mse": 1.31248,
+        "best_epoch": 45
+      },
+      "audit": {
+        "active_mean_cos": 0.7383,
+        "active_recovered_065": 11,
+        "active_recovered_075": 8,
+        "null_mean_cos": 0.4292,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 11,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.7827,
+            "recovered_065": 3,
+            "recovered_075": 2
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.8567,
+            "recovered_065": 4,
+            "recovered_075": 3
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.6458,
+            "recovered_065": 2,
+            "recovered_075": 1
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.6681,
+            "recovered_065": 2,
+            "recovered_075": 2
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4292,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {
+          "learned_self_flank_mean": 0.4416,
+          "learned_cross_overlap_mean": 0.243,
+          "learned_cross_clash_gt07_frac": 0.1789,
+          "learned_cross_compat_lt02_frac": 0.6742,
+          "n_aligned_pairs": 1188,
+          "corr_learned_vs_true_3d_clash": 0.0772,
+          "learned_clash_on_true_clash": 0.252,
+          "learned_clash_on_true_compat": 0.1967
+        }
+      }
+    },
+    "san_net_matrix": {
+      "train": {
+        "train_s": 9.463,
+        "best_val_mse": 3.03872,
+        "best_epoch": 44
+      },
+      "audit": {
+        "active_mean_cos": 0.6201,
+        "active_recovered_065": 6,
+        "active_recovered_075": 3,
+        "null_mean_cos": 0.4247,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 6,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.6518,
+            "recovered_065": 1,
+            "recovered_075": 1
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.6956,
+            "recovered_065": 3,
+            "recovered_075": 1
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.5244,
+            "recovered_065": 1,
+            "recovered_075": 0
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.6085,
+            "recovered_065": 1,
+            "recovered_075": 1
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4247,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {}
+      }
+    },
+    "san_net_matrix_3d_maxwarm": {
+      "train": {
+        "train_s": 105.743,
+        "best_val_mse": 1.25091,
+        "best_epoch": 42
+      },
+      "audit": {
+        "active_mean_cos": 0.7238,
+        "active_recovered_065": 11,
+        "active_recovered_075": 9,
+        "null_mean_cos": 0.4373,
+        "null_false_065": 0,
+        "unique_filters_for_matched_active": 11,
+        "by_stratum": {
+          "rare_strong": {
+            "n": 4,
+            "mean_cos": 0.7681,
+            "recovered_065": 3,
+            "recovered_075": 2
+          },
+          "common_strong": {
+            "n": 4,
+            "mean_cos": 0.8236,
+            "recovered_065": 4,
+            "recovered_075": 4
+          },
+          "rare_weak": {
+            "n": 4,
+            "mean_cos": 0.6236,
+            "recovered_065": 2,
+            "recovered_075": 1
+          },
+          "common_weak": {
+            "n": 4,
+            "mean_cos": 0.6798,
+            "recovered_065": 2,
+            "recovered_075": 2
+          },
+          "null": {
+            "n": 8,
+            "mean_cos": 0.4373,
+            "recovered_065": 0,
+            "recovered_075": 0
+          }
+        },
+        "geometry_3d": {
+          "learned_self_flank_mean": 0.4814,
+          "learned_cross_overlap_mean": 0.2661,
+          "learned_cross_clash_gt07_frac": 0.194,
+          "learned_cross_compat_lt02_frac": 0.6439,
+          "n_aligned_pairs": 1118,
+          "corr_learned_vs_true_3d_clash": 0.0682,
+          "learned_clash_on_true_clash": 0.2863,
+          "learned_clash_on_true_compat": 0.2369
+        }
+      }
+    }
+  }
+}

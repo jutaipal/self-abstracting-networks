@@ -356,3 +356,46 @@ class SanMatrixNet(nn.Module):
             p99_base_multiplicity=float(torch.quantile(mult.reshape(-1), 0.99).item()),
             active_events_per_seq=float((act > 0.1).to(torch.float32).sum(dim=(1, 2)).mean().item()),
         )
+
+
+def _dinuc_rc_features(x: torch.Tensor) -> torch.Tensor:
+    """RC-symmetric standardized 16-dinucleotide frequencies (B, 16) with O(1/L) 1-bp sensitivity."""
+    def _one(t: torch.Tensor) -> torch.Tensor:
+        pair = torch.einsum('bil,bjl->bij', t[:, :, :-1], t[:, :, 1:]) / max(1, t.shape[2] - 1)
+        return pair.reshape(t.shape[0], 16)
+    return (0.5 * (_one(x) + _one(x.flip((1, 2)))) - 0.0625) * 20.0
+
+
+class DinucCompWrapper(nn.Module):
+    """Decompose predictor into low-capacity RC dinucleotide composition + sparse motif-width model."""
+
+    def __init__(self, backbone: nn.Module, out_dim: int):
+        super().__init__()
+        self.backbone = backbone
+        self.comp_head = nn.Linear(16, out_dim, bias=False)
+        nn.init.zeros_(self.comp_head.weight)
+
+    @property
+    def clash_scale(self) -> float:
+        return getattr(self.backbone, 'clash_scale', 1.0)
+
+    @clash_scale.setter
+    def clash_scale(self, val: float) -> None:
+        if hasattr(self.backbone, 'clash_scale'):
+            self.backbone.clash_scale = val
+
+    @property
+    def warmup_within_max(self) -> bool:
+        return getattr(self.backbone, 'warmup_within_max', False)
+
+    @warmup_within_max.setter
+    def warmup_within_max(self, val: bool) -> None:
+        if hasattr(self.backbone, 'warmup_within_max'):
+            self.backbone.warmup_within_max = val
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.backbone(x) + self.comp_head(_dinuc_rc_features(x))
+
+    @torch.no_grad()
+    def overlap_diagnostics(self, x: torch.Tensor) -> dict[str, Any]:
+        return self.backbone.overlap_diagnostics(x)

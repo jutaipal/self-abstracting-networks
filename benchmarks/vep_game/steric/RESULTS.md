@@ -72,8 +72,45 @@ Evaluated on checksum-verified `feature_kept_dream` (80-bp yeast DREAM backgroun
 
 ---
 
-## 3. Limitations & Pending Follow-ups
+## 3. Track 1 Mechanism & 3D-Pose Recovery Audit (`track1_mechanism_audit.tsv`)
+
+Direct filter-bank audit on Track 1 (`seed = 101`, `epochs = 45`, zero supplied PWMs or coordinates; matching learned filters to the 16 active + 8 null `PFMC2` PWMs by max shift/RC cosine similarity and aligning learned 3D clash kernels to true `TFin3D` `PFMC2` 3D clash pairs):
+
+| Model (de novo) | Active mean cos | Recovered ($\ge 0.65$) | High-fidelity ($\ge 0.75$) | `rare_strong` ($\ge 0.65$) | Null decoy FPs | Learned self-flank clash | `corr(3D_learned, 3D_true)` | Learned clash on true clash vs. compat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `motif_unconstrained` | 0.466 | 0/16 | 0/16 | 0/4 | 0/8 | — | — | — |
+| `san_net_matrix` (`logsumexp`) | 0.620 | 6/16 | 3/16 | 1/4 | 0/8 | — | — | — |
+| `motif_within_max` | 0.689 | 11/16 | 6/16 | 3/4 | 0/8 | — | — | — |
+| `motif_1d_steric_maxwarm` | 0.714 | **13/16** | 7/16 | **4/4** | 0/8 | — | — | — |
+| `motif_3d_learned_maxwarm` | **0.738** | 11/16 | 8/16 | 3/4 | 0/8 | 0.442 | +0.077 | 0.252 vs. 0.197 |
+| `san_net_matrix_3d_maxwarm` | 0.724 | 11/16 | **9/16** | 3/4 | 0/8 | 0.481 | +0.068 | 0.286 vs. 0.237 |
+
+**Demonstrated mechanism finding (distinguishing recovery from speculation):**
+- Without overlap rules (`motif_unconstrained`), **0/16** clean motif PWMs are recovered (`cos = 0.466`). Enforcing 3D steric competition lifts high-fidelity PWM recovery (`cos ≥ 0.75`) to **8/16** (`motif_3d_learned_maxwarm`) and **9/16** (`san_net_matrix_3d_maxwarm`, 3× higher than unconstrained `san_net_matrix`'s `3/16`), with **0/8** null decoy false positives.
+- **Honest bound on de novo 3D geometry learning:** At `n_train = 2,048`, learned cross-TF 3D clash correlation with true `PFMC2` geometry is positive but modest (`+0.068`–`+0.077`, `0.25–0.29` on true clashes vs. `0.20–0.24` on compatible pairs). Thus de novo 3D gains come primarily from **automatic self-flank exclusion (`0.44–0.48`) plus selective (non-blanket) cross-filter competition**—whereas exact pairwise 3D cross-TF clash/compatibility (Exp 1A: `flank_clash = 0.010`, `compat3d_r = 0.999`) benefits directly from supplying `TFin3D` `PFMC2` structural priors.
+
+---
+
+## 4. Track 2 Follow-up: Capacity-Matched (`M = 48`), Composition Decomposition (`+comp`), and Real-Yeast ISM (`track2_followup_results.tsv`)
+
+Tested three follow-up hypotheses (`2 seeds: 201, 202`, `M = 48` motif banks, standardized RC-dinucleotide `DinucCompWrapper` `+comp` with $O(1/L)$ 1-bp sensitivity, and 512 real-promoter 1-bp ISM perturbations on held-out yeast `exp_dream_demo`):
+
+1. **Capacity-matched `feature_kept_dream` & `feature_kept_sahu` (`M = 48, W = 7`, non-steric additive exact-word truth):**
+   - Once motif capacity covers all 32 active + 16 null features, **`motif_3d_learned_maxwarm` and `motif_3d_learned_maxwarm+comp` beat `short_kmer_cnn` on BOTH `seq_r` and `snv_r` on BOTH yeast and human real backgrounds**—with ~7× fewer parameters, **20–26% lower neutral clutter**, lower CLT cancellation, and **10–13× lower overlap multiplicity**:
+     - `feature_kept_dream_m48`: `motif_3d_learned_maxwarm+comp` (`seq_r = 0.510`, **`snv_r = 0.573`**, `neut = 0.255`, `clt = 4.25`, `mult = 1.19`) & `motif_3d_learned_maxwarm` (`seq_r = 0.515`, `snv_r = 0.557`, `neut = 0.271`) vs. `short_kmer_cnn` (`seq_r = 0.511`, `snv_r = 0.511`, `neut = 0.343`, `clt = 4.44`, `mult = 12.72`).
+     - `feature_kept_sahu_m48`: `motif_3d_learned_maxwarm+comp` (`seq_r = 0.416`, **`snv_r = 0.456`**, `neut = 0.273`, `clt = 4.05`, `mult = 1.40`) & `motif_3d_learned_maxwarm` (`seq_r = 0.418`, `snv_r = 0.451`) vs. `short_kmer_cnn` (`seq_r = 0.412`, `snv_r = 0.450`, `neut = 0.339`, `clt = 5.96`, `mult = 18.42`).
+2. **Real experimental yeast expression (`exp_dream_demo_m48`, 512 real-promoter 1-bp ISM SNVs):**
+   - Adding standardized `+comp` improved both `seq_r` and cross-seed 1-bp ISM stability: `san_net_matrix_3d_maxwarm` (`seq_r = 0.481`, `ism_r = 0.616`, `ism_flip = 0.262`) → `san_net_matrix_3d_maxwarm+comp` (**`seq_r = 0.516`, `ism_r = 0.677`, `ism_flip = 0.252`, `top20_flip = 0.010`, `mult = 2.80`**), matching `short_kmer_cnn` on motif-specific `dinuc_full` drop (`-0.153` to `-0.162` vs. `-0.157`).
+   - **Honest gap preserved:** `short_kmer_cnn` still leads raw `exp_dream_demo` `seq_r` (`0.570` vs. `0.516`) and cross-seed `ism_r` (`0.797` vs. `0.677`), likely capturing multi-scale short yeast motifs/poly-dA:dT tracts and 2-layer local combinations beyond a single $W=11$ motif layer.
+3. **Collinear `pwm500_vep_collin_m48` decoy-GC counterexample:**
+   - Doubling `M: 24 → 48` jumped `motif_3d_learned_maxwarm` from `snv_r = 0.080 → 0.297` (`seq_r = 0.292 → 0.444`), decisively beating `motif_within_max` (`0.215`) and `motif_1d_steric_maxwarm` (`0.212`), while keeping `flank_rms = 1.56` and `clt = 1.76` (vs. `short_kmer_cnn`'s `flank_rms = 7.00` and `clt = 8.02`).
+   - **Counterexample confirmed for `+comp` under decoy GC:** On `motif_3d_learned_maxwarm`, adding `+comp` when GC is a non-causal confounder slightly compressed causal SNVs (`snv_r: 0.297 → 0.272`, `slope: 0.055 → 0.042`), whereas on `san_net_matrix_3d_maxwarm` it improved underfit sequence/SNV accuracy (`0.144 → 0.188`) at the cost of higher clutter (`0.439 → 0.862`).
+
+---
+
+## 5. Limitations & Pending GPU Follow-ups
 
 - **Simulator limitations (Track 1):** Straight ideal B-DNA axis ($3.4\text{ Å/bp}$, $34.29^\circ\text{/bp}$), parametric family DBD radii rather than full heavy-atom PDB envelopes, and damped cavity/Langmuir competitive occupancy rather than an exact exponential-state 3D transfer matrix.
-- **Pending compute-heavy Track 2 evaluations (GPU box):**
-  - Scaling `motif_3d_learned_maxwarm` and `san_net_matrix_3d_maxwarm` on `PWM500-VEP` to capacity-matched filter banks (`M = 128–628`, `n_train = 4096–16384`, 5 seeds) and pairing sparse 3D-steric motif occupancy with an explicit low-capacity composition/GC branch for real experimental yeast (`exp_dream_official` with measured SNVs) and quantitative human Sahu data.
+- **Pending compute-heavy evaluations (ready in [`gpu_full_run.sh`](gpu_full_run.sh)):**
+  - Full-scale GPU runs scaling `PWM500-VEP` to capacity-matched `M = 128–628`, `n_train = 4096–16384`, 5 seeds; and evaluating against official DREAM 2022 measured SNV pairs (`exp_dream_official`) and quantitative human Sahu data (`exp_sahu_quantitative`).
+

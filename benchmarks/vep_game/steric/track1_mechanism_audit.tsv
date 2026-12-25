@@ -1,0 +1,7 @@
+model	active_mean_cos	active_rec_065	active_rec_075	rare_strong_065	common_strong_065	rare_weak_065	common_weak_065	null_false_065	self_flank_clash	cross_clash_gt07	cross_compat_lt02	corr_3d_clash	clash_on_true_clash	clash_on_true_compat
+motif_unconstrained	0.4656	0/16	0/16	0/4	0/4	0/4	0/4	0/8						
+motif_within_max	0.689	11/16	6/16	3/4	4/4	2/4	2/4	0/8						
+motif_1d_steric_maxwarm	0.7144	13/16	7/16	4/4	4/4	3/4	2/4	0/8						
+motif_3d_learned_maxwarm	0.7383	11/16	8/16	3/4	4/4	2/4	2/4	0/8	0.4416	0.1789	0.6742	0.0772	0.252	0.1967
+san_net_matrix	0.6201	6/16	3/16	1/4	3/4	1/4	1/4	0/8						
+san_net_matrix_3d_maxwarm	0.7238	11/16	9/16	3/4	4/4	2/4	2/4	0/8	0.4814	0.194	0.6439	0.0682	0.2863	0.2369
