@@ -37,3 +37,38 @@ than an initial condition, so orthogonal initialisation is unnecessary, while th
 dPhi/dtheta and out-of-sample residualisation remain the two leaks. The user's own computer `ai-gpu`
 was offline, so the DREAM training-size sweep discussed was not run and the test was done on a
 controlled synthetic generator with known ground truth in the cloud container instead.
+
+## Addendum 2026-12-25 — later prompts of the same session
+
+Research-branch commits made after the entry above: 7507a88 (no-warm-start ablation), c95d925
+(misspecification sweep), b1a2b56 (spectrum test), 3dbb5b3 (out-of-family interventions); the
+spectrum-v2 / footprint-channel work follows in later commits on the same branch. The prompts
+below were not logged earlier. Quotation marks are the user's own; effort level was not recorded
+and no other metadata has been reconstructed.
+
+Answered under Claude Opus 5:
+
+User: "OK, please do"
+
+User: "please go on, see if we can make progress"
+
+User: "please figure out what to do next"
+
+User: "OK, please go on"
+
+Answered under Claude Sonnet 5.6 (switched by the user with /model before this prompt):
+
+User: "OK, what is the most productive direction now? can you also look at the .pfmc2 approach that gemini neon is doing"
+
+Answered under Claude Sonnet 5.5 (model switched again before this prompt):
+
+User: "what , can you look what is in the repos, I think you have access to them"
+
+User: "it is another agent who wrote those, please ignore that and look what is in there and figure out if it would help"
+
+User: "OK, try that"
+
+Context: the user's computer `ai-gpu` remained offline, so no DREAM or PWM500 run was possible. The
+assistant could not identify "gemini neon"; the user clarified that the `jutaipal/TFin3D`
+`pfmc2-*` branches were written by another agent. The assistant read those branches and tested,
+in synthetic data only, whether footprint-structured interaction channels would help.
