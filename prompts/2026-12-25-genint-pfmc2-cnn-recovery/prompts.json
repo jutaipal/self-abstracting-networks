@@ -101,5 +101,32 @@
    "TFin3D:pfmc2-steric-envelope@e81dfa649f718673161fb51bec340ee90c1f4567"
   ],
   "text": "1"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "19:29",
+  "timestamp_raw": "2026-12-25T11:29:30-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "genint-pfmc2-cnn-recovery",
+  "text": "in summary, how well does it work? 2-3 sentences max answer"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "19:32",
+  "timestamp_raw": "2026-12-25T11:32:58-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "TFin3D:pfmc2-steric-envelope",
+  "commits": [
+   "TFin3D:pfmc2-steric-envelope@8e837ac27e6207e2b59d49fcd520f35466865a98"
+  ],
+  "text": "OK, can we make a helper that uses motifscan to learn PWMs from HT-SELEX reads, and adds the structural data from existing c2 models, or rederives from Rohs database / PDB / Alphafold 3. Can you find few HT-SELEX read examples from ENA and try?"
  }
 ]
