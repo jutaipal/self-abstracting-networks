@@ -104,5 +104,21 @@
    "1f35717b3d88d8a9a50b84d66357d5c932cfd082 (jutaipal/reasoning_helper:review)"
   ],
   "text": "OK, add review branch to temporally review. measure change in what and how somehow over time"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "01:45",
+  "timestamp_raw": "2026-12-25T17:45:23-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "review",
+  "commits": [
+   "2662367fdc48b43eb421700aa4692ef437eb1e4d",
+   "49bdbce1f09744b977348b9e14b8a8330a693766 (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "OK, but we do need references, some quotes are clearly moltke etc. so add scientific style references to the relevant literature, or footnote style quotes if they are more appropriate"
  }
 ]
