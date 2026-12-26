@@ -10,7 +10,7 @@
 - **Commander's Intent & Scoreboard:** [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), [AGENTS.md](AGENTS.md), [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md).
 - **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_consolidated` (`benchmarks/algo_eval_ic50/test_rung1_consolidate.py`; $M_{50,\text{rec}} = 33.4$, $M_{50,\text{ratio}} = 43.2$ — 10$\times$ above `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
 - **Rung 2 3-Way Mix Champion:** `mixed_3way_interleaved` (`benchmarks/algo_eval_ic50/test_rung2_interleaved_bridge.py`, promoted from `pilot/rung2-interleaved-bridge`; **`M50_rare > 40`**, **`M50_rare_r > 40`**, `mean_test_R² = 0.9340` vs. Oracle `0.955`, `sup_rec = 1.00`, `exc_rec = 0.81`, `M_bg = 40`: `rare = 0.67`, `R² = 0.9705`).
-- **Rung 3 3D Helical Steric & Co-Binding Champion (GAME-verified):** `tfin3d_diff_tm` (`benchmarks/algo_eval_ic50/rung3_3d_steric_game.py`, promoted from `pilot/rung3-3d-steric-game`; **`test_R² = 0.8872`**, **`clash MAE = 0.051`**, **`cobind MAE = 0.038`** vs. `naive_1d_overlap` `0.735`, `additive_pwm_ridge` `0.417`, `cnn_sgd` `0.408`; Native == Local GAME HTTP verified `0.00e+00`).
+- **Rung 3 3D Helical Steric & Co-Binding + Rare Hybrid Champion (GAME-verified):** `tfin3d_diff_tm_hybrid` (`benchmarks/algo_eval_ic50/rung3_3d_steric_game.py`, promoted from `pilot/rung3-full-hybrid`; **`test_R² = 0.9453`** vs. Oracle `0.9618`, **`rare_rec = 0.75`**, **`clash MAE = 0.042`**, **`cobind MAE = 0.059`** vs. `naive_1d_overlap` `0.735`, `additive_pwm_ridge` `0.417`, `cnn_sgd` `0.408`; Native == Local GAME HTTP verified `0.00e+00`).
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
