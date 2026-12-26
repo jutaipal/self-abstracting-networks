@@ -346,5 +346,20 @@
    "3b523d4ce8da3c98d6324ad3e746deab4e93f1ba (jutaipal/reasoning_helper:review)"
   ],
   "text": "yes, that is correct, restating the basic issue of precision, defined the better old school way (clarify that if you use the word, the dimensions are conflated in the new definition). Yes, run lean4. then compare with reasoning helper to see if we have overlap, and think if something should be added there. for example the \"assuming static\", or retrying what worked before? so dynamic systems escape static attempts to solve them. keep here if belongs here of course, but add to helper if helps in practice based on theory here"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:40",
+  "timestamp_raw": "2026-12-26T03:40:25-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [
+   "71841594abbc1b6eaafd8be5553b6cd558c89b29 (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "can we formalise precision vs accuracy. what is the best design (I think again 1 at a time fails miserably, but there is optimum of # of experiments from this perspective, and it relates to the consecutive ones also. gets bit more complicated in math but is more realistic"
  }
 ]
