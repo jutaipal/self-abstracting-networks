@@ -6,9 +6,10 @@
 - **Promotion rule:** A candidate developed on a feature/pilot branch is promoted to `flagship` (via an atomic, revertible merge/commit) **only when it strictly beats the current `flagship` champion** on the locked scoreboard without violating any integrity constraint in [MISSION.md](MISSION.md).
 - **Retraction rule:** Any candidate that underperforms the current champion—even if mathematically promising—**retracts to its own branch to gather strength** rather than staying on `flagship`. Every promotion must remain cleanly reversible (`git revert` / branch pointer) if a regression is later discovered.
 
-## Current Flagship Champion
+## Current Flagship Champions
 - **Commander's Intent & Scoreboard:** [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), [AGENTS.md](AGENTS.md), [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md).
-- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_peel_joint_refine` (`benchmarks/algo_eval_ic50/test_joint_refine.py`; $M_{50,\text{rec}} = 29.6$, $M_{50,\text{ratio}} = 31.3$ vs. `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
+- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_consolidated` (`benchmarks/algo_eval_ic50/test_rung1_consolidate.py`; $M_{50,\text{rec}} = 33.4$, $M_{50,\text{ratio}} = 43.2$ — 10$\times$ above `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
+- **Rung 2 3-Way Mix Champion:** `mixed_3way_bridge` (`benchmarks/algo_eval_ic50/test_rung2_3way_mix.py`; `mean_test_R² = 0.929` vs. Oracle `0.955`, `sup_rec = 1.00`, `exc_rec = 0.81`, `M50_rare = 33.4 / r=29.7`).
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
