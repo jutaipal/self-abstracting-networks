@@ -48,6 +48,7 @@ from models import (  # noqa: E402
     PrixFixeLegNetPure,
     encode_dna_and_pos_channels,
 )
+from models_v2 import PrixFixeLegNetStatMechV2  # noqa: E402
 
 OFFICIAL_WEIGHTS = {
     "all": 1.0,
@@ -118,6 +119,10 @@ def score_official_weighted(subset_r2: Dict[str, float], subset_rho: Dict[str, f
 
 
 def build_model(arch: str, channels: int, blocks: int) -> torch.nn.Module:
+    if arch == "statmech_v2":
+        return PrixFixeLegNetStatMechV2(
+            bio_dim=20, channels=channels, n_blocks=blocks, n_statmech_species=max(24, channels // 4), footprint=8
+        )
     if arch == "biophys":
         return PrixFixeLegNetBiophys(bio_dim=20, channels=channels, n_blocks=blocks)
     if arch == "pure":
@@ -142,7 +147,7 @@ def train_and_save(
     seed: int = 42,
 ) -> Path:
     set_seed(seed)
-    biophys = arch == "biophys"
+    biophys = arch in ("biophys", "statmech_v2")
     model = build_model(arch, channels, blocks).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"[{arch}] device={device} | params={n_params:,} | train={len(tr_dna):,} | val={len(va_dna):,}")
@@ -216,7 +221,7 @@ def train_and_save(
 def load_game_predictor(ckpt_path: Path, device: torch.device, batch_size: int = 512):
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     arch = ckpt["arch"]
-    biophys = arch == "biophys"
+    biophys = arch in ("biophys", "statmech_v2")
     model = build_model(arch, ckpt["channels"], ckpt["blocks"]).to(device)
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
@@ -247,7 +252,7 @@ def run_smoke_test() -> None:
     out_dir = Path("/tmp/dream_6m_smoke")
     device = torch.device("cpu")
     ckpt = train_and_save(
-        arch="biophys",
+        arch="statmech_v2",
         tr_dna=seqs[:192], tr_y=ys[:192],
         va_dna=seqs[192:], va_y=ys[192:],
         channels=32, blocks=2, epochs=2, batch_size=64, lr=3e-3,
@@ -264,17 +269,17 @@ def run_smoke_test() -> None:
         server.shutdown()
         server.server_close()
     assert diff < 1e-12, f"GAME mismatch: {diff}"
-    # Also verify full 1.7M-param GPU architecture instantiates cleanly
-    big = build_model("biophys", channels=256, blocks=6)
+    # Also verify full GPU-scale architecture instantiates cleanly
+    big = build_model("statmech_v2", channels=256, blocks=6)
     n_big = sum(p.numel() for p in big.parameters())
-    print(f"Full GPU scale `PrixFixeLegNetBiophys(c=256, b=6)` params = {n_big:,}")
+    print(f"Full GPU scale `PrixFixeLegNetStatMechV2(c=256, b=6)` params = {n_big:,}")
     print(f"Stage 2 smoke test + GAME HTTP equivalence PASS (max_abs_diff = {diff:.2e})!")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke-test", action="store_true")
-    ap.add_argument("--arch", choices=["pure", "biophys"], default="biophys")
+    ap.add_argument("--arch", choices=["pure", "biophys", "statmech_v2"], default="statmech_v2")
     ap.add_argument("--train-file", type=Path, default=None)
     ap.add_argument("--max-rows", type=int, default=None)
     ap.add_argument("--channels", type=int, default=256)
