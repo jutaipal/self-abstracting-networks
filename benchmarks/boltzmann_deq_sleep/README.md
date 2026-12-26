@@ -59,13 +59,54 @@ Falsifiable Track-1 benchmark testing whether a **dampened cyclic equilibrium la
    - On fixed affinities, a plain 24-unit MLP (`0.1824`) **beat the globally-contractive additive DEQ (`0.3455`) by nearly 2×**!
    - **Root cause:** Guaranteeing global Banach contractivity for $z^\star = \sigma(a + W z^\star)$ requires $\|W\|_1 \le 3.5$ across *all* ~15–20 overlapping neighbours of a site, capping every individual steric inhibition weight at $|W_{ij}| \lesssim 0.3$—an order of magnitude too weak to express hard Boltzmann steric exclusion ($E_{\text{clash}} \to +\infty$)!
    - **Constructive implication:** For hard steric exclusion on DNA, replace additive contractive DEQs with **divisive normalisation / competitive Boltzmann equilibrium** ($z_i^\star = \frac{w_i}{1 + w_i + \sum_{j \in \text{clash}(i)} c_{ij} z_j^\star}$, or damped Bethe belief propagation), which stays strictly bounded in $[0, 1]$ and stable even as repulsion $c_{ij} \to \infty$!
-3. **Honest Negative / Mixed Finding on Alternating Wake–Sleep ("Drunken AI"):**
+3. **Honest Negative / Mixed Finding on Alternating Wake–Sleep ("Drunken AI") on Additive DEQ:**
    - Perturbing motif filters directly during drunken phases hurt MSE (`1.049` vs. `0.881` in Pilot 1).
-   - Restricting relaxation/noise strictly to the lateral coupling (`sleep_drunken_deq_adam`) eliminated the MSE penalty (`0.610` vs. `0.602`) and gave a consistent small lift in `RareTF3` across all three runs (`0.359` vs. `0.333`; `0.972` vs. `0.938`; `0.696` vs. `0.656`), **but did not beat monotonic `warm_deq_adam` on overall MSE, flank clutter, or 3-TF cascade error**. Future wake–sleep tests should pair relaxed phases with a divisive-normalisation equilibrium (removing the additive contraction cap first) rather than additive `monDEQ`.
+   - Restricting relaxation/noise strictly to lateral couplings (`sleep_drunken_deq_adam`) eliminated the MSE penalty (`0.610` vs. `0.602`) and gave a consistent small lift in `RareTF3` across all three runs (`0.359` vs. `0.333`; `0.972` vs. `0.938`; `0.696` vs. `0.656`), **but did not beat monotonic `warm_deq_adam` on overall MSE, flank clutter, or 3-TF cascade error**.
+
+---
+
+## Follow-Up Test (`run_saddle_bakeoff.py` → `saddle_bakeoff_results.json`): Divisive Cavity Equilibrium & Pitchfork Saddle Escape
+
+### Part 1: Divisive Cavity Boltzmann Equilibrium Breaks Past the MLP Ceiling (Fixed Affinities, 4 seeds)
+
+Replacing the global additive row-sum cap with **Divisive Cavity Boltzmann Equilibrium** ($z_i^\star = \sigma(a_i + \sum_j C^+_{ij} z_j^\star) \prod_{j\neq i}(1 - C^-_{ij} z_j^\star)$, $C^-_{ij} \in (0,1)$, damped fixed-point trace) **crushed every baseline by 2.5×–4.7×**:
+
+| Model | Test MSE | SNV $r$ | Flank Clutter | 3TF-Epi MAE | Rare TF3 Ratio |
+|---|---:|---:|---:|---:|---:|
+| Additive `monDEQ` (capped `||W||_1 <= 3.5`) | `0.3455` | `0.8613` | `0.1716` | `1.1432` | `0.9381` |
+| Plain 24-unit MLP (`mlp_fixed_aff`) | `0.1824` | `0.9012` | `0.1375` | `1.0241` | `0.9311` |
+| **Divisive Cavity Boltzmann DEQ** | **`0.0743 ± 0.0115`** | **`0.9726`** | **`0.0555`** | **`0.6357`** | `1.0823` |
+
+### Part 2A: Pitchfork Saddle Escape Bake-Off on Factorised `W = U * V` (`init = 0.02`, `wd = 0.008`, 4 seeds)
+
+| Method | Test MSE | SNV $r$ | Flank Clutter | 3TF-Epi MAE | Rare TF3 Ratio | Active `W` |
+|---|---:|---:|---:|---:|---:|---:|
+| `baseline_uv` | `0.4750` | `0.8288` | `0.2014` | `1.2251` | `0.8829` | `4.0` |
+| `temperature_langevin` | `0.4827` | `0.8240` | `0.2114` | `1.2413` | `0.8891` | `3.8` |
+| `spectral_kick` | `0.4477` | `0.8317` | `0.2092` | `1.2452` | `0.8766` | `5.0` |
+| `total_weight_waves` ("brain waves") | `0.4326` | `0.8502` | `0.1895` | `1.3069` | `0.8340` | `3.8` |
+| `waves_temp_sleep` | `0.4293` | `0.8504` | `0.1892` | `1.3134` | `0.8287` | `4.0` |
+| **`chessboard_dropout` (red-black spatial mask)** | **`0.3870`** | `0.8478` | **`0.1780`** | **`1.1358`** | **`0.9988`** | **`5.5`** |
+
+### Part 2B: Exact $2 \times 2$ Coupled-Sign Reachability Trap Escape (30 trapped starts; unnormalised trap loss `6.519`, global optimum `0.1991`)
+
+| Method | Escaped | Mean Final Loss | Why |
+|---|---:|---:|---|
+| `baseline_gd` | `0/30 (0.0%)` | `6.5190` | Strict local minimum |
+| `total_weight_waves` (waves alone, zero noise) | `0/30 (0.0%)` | `6.5190` | Symmetric decay shrinks toward 0 but preserves coupled-sign symmetry |
+| `chessboard_sublattice` (diag/off-diag mask alone) | `0/30 (0.0%)` | `6.5190` | Masking preserves coupled-sign symmetry |
+| `temperature_langevin` (pure thermal noise) | `28/30 (93.3%)` | `0.6217` | Brute-force noise escapes most starts, leaves 2/30 trapped |
+| **`waves_temp_sleep` (brain waves + thermal kick + sober sleep)** | **`30/30 (100.0%)`** | **`0.1991`** | **High-decay sleep wave lowers barrier near 0; small thermal kick breaks symmetry; sober phase hits exact global optimum** |
+
+### Mechanistic Synthesis
+Two distinct saddle classes require two complementary mechanisms:
+1. **Competitive / masking pitchfork saddles (`W = U * V` on overlapping spatial sites):** **Chessboard (red–black sublattice) masking** won decisively (`0.3870` vs. `0.4750` baseline, `RareTF3 = 0.9988`, highest active `W = 5.5`) by silencing clashing competitors on alternating steps so hidden couplings get unmasked gradients without injecting weight noise.
+2. **Non-local coupled-sign local minima ($2 \times 2$ reachability trap):** Neither waves alone (`0/30`) nor masking alone (`0/30`) break sign symmetry; **brain waves + temperature + sober sleep (`waves_temp_sleep`)** achieved **`30/30 (100.0%)`** escape to the exact certified global optimum (`0.1991`) via barrier-lowering parametric shrinkage + small symmetry-breaking kicks (stochastic resonance).
 
 ## Reproduce
 
 ```bash
 python3 benchmarks/boltzmann_deq_sleep/run_benchmark.py
 python3 benchmarks/boltzmann_deq_sleep/run_diagnostic.py
+PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_saddle_bakeoff.py
 ```
