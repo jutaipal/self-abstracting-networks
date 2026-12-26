@@ -1,0 +1,49 @@
+{
+  "M50_rare_rec": ">40",
+  "M50_rare_r": ">40",
+  "mean_sup_rec": 1.0,
+  "mean_exc_rec": 0.875,
+  "mean_test_r2": 0.938,
+  "by_m_bg": {
+    "0": {
+      "sup_rec": 1.0,
+      "exc_rec": 1.0,
+      "exc_r": 0.979,
+      "rare_rec": 1.0,
+      "rare_r": 0.8257,
+      "null_rms": 0.014,
+      "test_r2": 0.8812,
+      "train_sec": 13.12
+    },
+    "4": {
+      "sup_rec": 1.0,
+      "exc_rec": 1.0,
+      "exc_r": 0.9171,
+      "rare_rec": 1.0,
+      "rare_r": 0.9097,
+      "null_rms": 0.0603,
+      "test_r2": 0.9355,
+      "train_sec": 15.685
+    },
+    "16": {
+      "sup_rec": 1.0,
+      "exc_rec": 1.0,
+      "exc_r": 1.0093,
+      "rare_rec": 1.0,
+      "rare_r": 0.8108,
+      "null_rms": 0.0479,
+      "test_r2": 0.9661,
+      "train_sec": 8.03
+    },
+    "40": {
+      "sup_rec": 1.0,
+      "exc_rec": 0.5,
+      "exc_r": 0.4252,
+      "rare_rec": 0.5,
+      "rare_r": 0.5398,
+      "null_rms": 0.0557,
+      "test_r2": 0.9692,
+      "train_sec": 11.08
+    }
+  }
+}

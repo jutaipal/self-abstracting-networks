@@ -134,5 +134,35 @@ Raw artifacts: [`results/rung2_3way_results.tsv`](results/rung2_3way_results.tsv
 - **Mixing beats every pure paradigm:** `mixed_3way_bridge` preserves `1.00` top-down supplied recovery (zero collapse), recovers `81%` of hidden flanking exceptions (`exc_rec = 0.81` vs `0.00` for top-down and `0.69` for bottom-up, and `0.50` vs `0.00` at `M_bg = 40`), achieves `M50_rare = 33.4`, and reaches `mean_test_R² = 0.929` (vs Oracle `0.955`).
 - **Diagnostic detail preserved:** Pure `bottom_up_only` still edged out `mixed_3way_bridge` on `M50_rare_r` (`35.2` vs `29.7`) because `mixed_3way_bridge` ran a single-pass bottom-up stage rather than full interleaved consolidation on the residual — a clean next upgrade.
 
+---
+
+## Rung 2 v2: Upgraded `mixed_3way_v2` (`test_rung2_v2.py`)
+
+Upgrading `mixed_3way_bridge` with interleaved bottom-up consolidation (protecting top-down supplied motifs) plus a second-pass middle-ground *ick* split check on the cleaner post-peeling residual closed that gap completely on the exact same Rung 2 seeds (`20, 21`):
+
+- **`mixed_3way_v2`:** **`M50_rare = >40` (`r: >40`)**, **`sup = 1.00`**, **`exc = 0.88`**, **`mean_test_R² = 0.938`** (vs Oracle `>40`, `1.00`, `1.00`, `0.955`) — dominating every pure paradigm and `mixed_3way_v1` on every metric simultaneously (`1.00` across supplied, exception, and rare recovery on all 6 runs at `M_bg ∈ {0, 4, 16}`).
+- Raw artifacts: [`results/rung2_v2_results.tsv`](results/rung2_v2_results.tsv), [`results/rung2_v2_summary.json`](results/rung2_v2_summary.json).
+
+---
+
+## Rung 3: Realistic Degenerate 9-bp PWM + Power-Law Masking Bridge (`test_rung3_degenerate_bridge.py`)
+
+Stress-tests whether Rung 1–2 gains survive realistic fuzzy 9-bp PWMs (`conc = 0.25`, `L = 100` bp, `N_train = 2,400`, power-law masking density `M_bg ∈ {8, 24, 60}`, 6 rare strong targets at `p = 0.06, β = ±2.0`, 4 null controls, seeds `30, 31`):
+
+| Method | `M50_rec` | `M50_ratio` | `M_bg = 8` | `M_bg = 24` | `M_bg = 60` |
+|---|---:|---:|---|---|---|
+| `oracle_true_pwms` *(information ceiling)* | **`>60`** | **`>60`** | `1.00` (`r=0.97`, `R²=0.93`) | `0.92` (`r=0.98`, `R²=0.95`) | `0.92` (`r=0.96`, `R²=0.95`) |
+| **`mixed_75pct_prior_gapped`** *(75% perturbed priors + gapped BU)* | **`31.3`** | **`26.4`** | **`0.92` (`r=0.78`, `R²=0.88`)** | **`0.67` (`r=0.54`, `R²=0.86`)** | **`0.08` (`r=0.13`, `R²=0.76`)** |
+| `bottom_up_gapped_consolidated` *(+ `3-gap2-3` seeds, zero priors)* | `<8` | `<8` | `0.42` (`r=0.46`, `R²=0.73`) | `0.08` (`r=0.09`, `R²=0.55`) | `0.00` (`r=0.00`, `R²=0.27`) |
+| `bottom_up_kmer6_consolidated` *(contiguous 6-mer, zero priors)* | `<8` | `<8` | `0.42` (`r=0.44`, `R²=0.65`) | `0.17` (`r=0.06`, `R²=0.51`) | `0.00` (`r=0.08`, `R²=0.21`) |
+| `cnn_sgd` *(end-to-end 9-bp RC CNN)* | `<8` | `<8` | `0.08` (`r=0.19`, `R²=0.54`) | `0.00` (`r=0.11`, `R²=0.29`) | `0.00` (`r=0.07`, `R²=0.20`) |
+
+Raw artifacts: [`results/rung3_degenerate_results.tsv`](results/rung3_degenerate_results.tsv), [`results/rung3_degenerate_summary.json`](results/rung3_degenerate_summary.json).
+
+### Diagnostic conclusion from Rung 3 (direct bridge to `PWM500`)
+1. **Top-down + bottom-up mixing is decisive under realistic degeneracy:** Every zero-prior baseline (`cnn_sgd`, `kmer6`, `gapped`) collapses below 50% already at `M_bg = 8` (`M50 < 8`, `R² = 0.20–0.27` at `M_bg = 60`), whereas `mixed_75pct_prior_gapped` sustains **`M50_rec = 31.3` (`M50_ratio = 26.4`)** and **`R² = 0.88 → 0.86 → 0.76`**.
+2. **Next missing primitive diagnosed:** Even with 75% priors, `mixed_75pct_prior_gapped` drops to `0.08` at `M_bg = 60` (`R² = 0.76` vs Oracle `0.95`) because the remaining 15 uncatalogued fuzzy 9-bp background motifs have too many mismatches for exact-match 6-mer / `3-gap2-3` seeds to peel cleanly. Closing `M_bg = 60` toward the Oracle points directly to **mismatch-tolerant / Huddinge-neighborhood seed pooling** (like `autoseed`) or a **tangent-orthogonal free CNN block** alongside the discrete peeler.
+
+
 
 
