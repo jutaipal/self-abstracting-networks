@@ -103,10 +103,31 @@ Two distinct saddle classes require two complementary mechanisms:
 1. **Competitive / masking pitchfork saddles (`W = U * V` on overlapping spatial sites):** **Chessboard (red–black sublattice) masking** won decisively (`0.3870` vs. `0.4750` baseline, `RareTF3 = 0.9988`, highest active `W = 5.5`) by silencing clashing competitors on alternating steps so hidden couplings get unmasked gradients without injecting weight noise.
 2. **Non-local coupled-sign local minima ($2 \times 2$ reachability trap):** Neither waves alone (`0/30`) nor masking alone (`0/30`) break sign symmetry; **brain waves + temperature + sober sleep (`waves_temp_sleep`)** achieved **`30/30 (100.0%)`** escape to the exact certified global optimum (`0.1991`) via barrier-lowering parametric shrinkage + small symmetry-breaking kicks (stochastic resonance).
 
+---
+
+## Decisive De Novo Raw-DNA Test (`run_denovo_divisive.py` + `divisive_kernel.c` → `denovo_divisive_results.json`, 6 seeds, matched Adam)
+
+All models trained **strictly de novo from raw 1-hot DNA sequences** (zero supplied motifs or 3D rules; exact C-kernel gradients verified `< 1e-5` against finite differences; `N_train = 280`, `N_test = 240`, `140` epochs):
+
+| Model | Test MSE | SNV $r$ | Flank Clutter | 3TF-Epi MAE | Rare TF3 Ratio | PWM $r$ | Steric AUROC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `unconstrained_cnn_adam` (8 filters + 16-unit MLP) | `0.7411` | `0.7007` | `0.4501` | `1.1877` | `0.6026` | — | — |
+| `divisive_cold_adam` | `0.4408` | `0.8183` | **`0.3386`** | `0.5647` | `0.8230` | **`0.562`** | `0.5524` |
+| **`divisive_warm_adam`** | **`0.3974`** | **`0.8207`** | `0.3612` | **`0.4352`** | **`0.8816`** | `0.511` | `0.5355` |
+| `divisive_chessboard` | `0.3989` | `0.8020` | `0.3616` | `0.7126` | `0.6265` | `0.505` | **`0.5578`** |
+| `divisive_chess_waves_sleep` | **`0.3973`** | `0.8169` | `0.3469` | `0.6953` | `0.7492` | `0.478` | `0.5539` |
+| `divisive_shuffled_null` | `3.4420` | `0.0246` | `0.8832` | `1.4729` | `-0.0795` | `0.277` | `0.4489` |
+
+### Key Conclusions (Honest Synthesis of Positive & Negative Findings)
+1. **Decisive de novo win over matched Adam CNN and additive DEQ:** `divisive_warm_adam` cut Test MSE **−46.4%** below the matched Adam 8-filter 2-layer CNN (`0.3974` vs. `0.7411`) and **−34.0%** below additive `warm_deq_adam` (`0.6017`), boosted 1-bp SNV $r$ by **+12.0 points** (`0.8207` vs. `0.7007`), cut neutral flank clutter **−20%** (`0.361` vs. `0.450`), boosted rare-TF3 recovery from **`0.603 → 0.882`**, and slashed **3-TF displacement cascade error 2.73×** (`0.4352` vs. `1.1877`, vs. `1.53` for additive DEQ).
+2. **Better physics beats saddle-escape band-aids (honest negative on chessboard/waves here):** Because `C^- = sigmoid(r_inh)` has no `U * V` pitchfork saddle at `0`, masking half the incoming spatial sites during training (`divisive_chessboard`) disrupted the exact 3-TF cascade (`3TF-Epi` worsened `0.435 → 0.713`, `RareTF3` dropped `0.882 → 0.627`). Adding sober wave crests (`divisive_chess_waves_sleep`) recovered most of that drop (`SNV r = 0.817`, `TestMSE = 0.3973`), yet simple **`divisive_warm_adam` remained the overall winner**. Use chessboard/waves+sleep specifically where true saddles/coupled local minima exist (sparse `U * V` pruning or non-local sign traps), not unconditionally.
+3. **Remaining gap isolated cleanly:** Comparing de novo `divisive_warm_adam` (`TestMSE = 0.397`, `SNV r = 0.821`) against fixed-affinity `divisive_cavity_deq` (`TestMSE = 0.074`, `SNV r = 0.973`, `Clutter = 0.056`) shows that **~80% of the remaining error comes from motif-filter sharpening/shift ambiguity on $N = 280$ sequences** (not the equilibrium layer)—pointing directly to combining curated `TFin3D` priors (calibrated via minimal-$p_{\text{cal}}$ residual interfaces) with a **Divisive Cavity Boltzmann DEQ** on Track 2 (`PWM500`, `genint-PFMC2`, `DREAM`).
+
 ## Reproduce
 
 ```bash
 python3 benchmarks/boltzmann_deq_sleep/run_benchmark.py
 python3 benchmarks/boltzmann_deq_sleep/run_diagnostic.py
 PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_saddle_bakeoff.py
+PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_denovo_divisive.py
 ```
