@@ -72,3 +72,15 @@ Context: the user's computer `ai-gpu` remained offline, so no DREAM or PWM500 ru
 assistant could not identify "gemini neon"; the user clarified that the `jutaipal/TFin3D`
 `pfmc2-*` branches were written by another agent. The assistant read those branches and tested,
 in synthetic data only, whether footprint-structured interaction channels would help.
+
+User: "try those, if they are not already run on the repo by other threads"
+
+User: "OK do that"
+
+Answered under Claude Sonnet 5.5 (reasoning level not recorded):
+
+Context: checked the repos first. Other threads had already run the helical-phase test on real yeast data
+(negative) and part of the steric/nucleosome work. The non-duplicated test, footprint-structured pair
+channels on the Agarwal human lentiMPRA with a spacing-shuffled control, was run on ai-gpu.
+Code and results are in `self-abstracting-networks`, branch `intermediate-dimensionality`, commits
+`fce9e2d` (script) and `b43c149` (results, README section). The result was negative for geometry-specific gain.
