@@ -286,5 +286,20 @@
    "9ea0203d5dee4d1a62253c0dcf314ad6a4ed13d9 (jutaipal/reasoning_helper:review)"
   ],
   "text": "can we also frame some of it as the answer-question imbalance. In a system that is compressed, we have n questions, but strictly less than n answers that improve the model. and is it mathematically true that higher level concepts are more visible? i.e. answers to more questions. and is there always something that is an answer to only 1 question, or is that always.  noise if the answer has lower dimensionality (seems to be the case intuitively, but not sure)"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:29",
+  "timestamp_raw": "2026-12-26T03:29:13-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [
+   "a50d93867cbdc447c794b8c5d16e38f32f55c545 (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "OK so epistasis can hide concepts? also, in practice some answers are more valuable than others. the noise or systematic error in the current model affects probability of correctness, and our ability to inject prior knowledge is poor. therefore, RCT can be rational even if it is not efficient integrated over the whole. should we add this?"
  }
 ]
