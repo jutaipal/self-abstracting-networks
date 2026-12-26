@@ -134,7 +134,7 @@ class Net(nn.Module):
         self.mf = mf
         if mf:
             W = torch.randn(mf, 4, 11, generator=g) * 0.3
-            W *= (self.F0.flatten(1).norm(dim=1).mean() if self.leash else 6.0) / W.flatten(1).norm(dim=1, keepdim=True)
+            W *= (self.F0.flatten(1).norm(dim=1).mean() if self.leash else 6.0) / W.flatten(1).norm(dim=1)[:, None, None]
             self.W = nn.Parameter(W)
             self.thr_f = nn.Parameter(torch.zeros(mf))
             self.bf = nn.Parameter(torch.zeros(2 * mf, 3))
