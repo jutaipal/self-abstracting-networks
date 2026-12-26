@@ -432,5 +432,33 @@
       "58b8a379984709e4cb70fe55c5ca897d972adca0 (jutaipal/reasoning_helper:review)"
     ],
     "text": "no proofs without lean4 accepted here. note if not formalised, it is suspect"
+  },
+  {
+    "date": "2026-12-26",
+    "time_utc": "12:00",
+    "timestamp_raw": "2026-12-26T04:00:19-08:00",
+    "assistant": "Antigravity",
+    "model_variant": null,
+    "effort": null,
+    "source": "Antigravity session, live user message",
+    "status": "visible verbatim text",
+    "branch": "jutaipal/reasoning_helper:review",
+    "commits": [],
+    "text": "why are some not formalized?"
+  },
+  {
+    "date": "2026-12-26",
+    "time_utc": "12:01",
+    "timestamp_raw": "2026-12-26T04:01:21-08:00",
+    "assistant": "Antigravity",
+    "model_variant": null,
+    "effort": null,
+    "source": "Antigravity session, live user message",
+    "status": "visible verbatim text",
+    "branch": "jutaipal/reasoning_helper:review",
+    "commits": [
+      "80cdeb16747124ec1868f883a6fd41adc06024e0 (jutaipal/reasoning_helper:review)"
+    ],
+    "text": "OK, do bucket 1 and load mathlib if not too clunky to do bucket 2"
   }
 ]
