@@ -1,0 +1,49 @@
+[
+  {
+    "date": "2026-12-26",
+    "time_utc": "17:20",
+    "timestamp_raw": "2026-12-26T09:20:26-08:00",
+    "assistant": "Antigravity",
+    "model_variant": null,
+    "effort": null,
+    "source": "Antigravity session, live user message",
+    "status": "visible verbatim text",
+    "branch": "feature-injection-neural-pilot",
+    "commits": [
+      "3bb07d92a5c93076a762217f26154fca983c862d",
+      "30072d548edc76cd3428fe8dbe56ebc9d37e0067 (jutaipal/reasoning_helper:research/feature-injection-overhead)"
+    ],
+    "text": "also, can you try to solve the feature injection overhead from information theoretical perspective. We are modifying something we do not understand. this must come at a cost similar to the power stuff on theory of power branch"
+  },
+  {
+    "date": "2026-12-26",
+    "time_utc": "17:34",
+    "timestamp_raw": "2026-12-26T09:34:39-08:00",
+    "assistant": "Antigravity",
+    "model_variant": null,
+    "effort": null,
+    "source": "Antigravity session, live user message",
+    "status": "visible verbatim text",
+    "branch": "feature-injection-neural-pilot",
+    "commits": [
+      "3bb07d92a5c93076a762217f26154fca983c862d"
+    ],
+    "text": "but should this be on self-abstracting-networks, or is reasoning helper the right repo? also, can you comment on why the problem stated in SAR is hard? why has it not been solved?"
+  },
+  {
+    "date": "2026-12-26",
+    "time_utc": "17:46",
+    "timestamp_raw": "2026-12-26T09:46:44-08:00",
+    "assistant": "Antigravity",
+    "model_variant": null,
+    "effort": null,
+    "source": "Antigravity session, live user message",
+    "status": "visible verbatim text",
+    "branch": "feature-injection-neural-pilot",
+    "commits": [
+      "3bb07d92a5c93076a762217f26154fca983c862d",
+      "30072d548edc76cd3428fe8dbe56ebc9d37e0067 (jutaipal/reasoning_helper:research/feature-injection-overhead)"
+    ],
+    "text": "yes, split the repos as you correctly identified. regarding the discussion, you say basically that features first works. and end to end does. but nothing else is for certain, or is only in particular cases? there must be else, probably general, where point 1 is converted to differentiable via some means."
+  }
+]
