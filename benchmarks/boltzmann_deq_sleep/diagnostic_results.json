@@ -1,0 +1,240 @@
+{
+  "part_a_fixed_aff": {
+    "mlp_fixed_aff": {
+      "test_mse": {
+        "mean": 0.1824,
+        "se": 0.023
+      },
+      "test_r": {
+        "mean": 0.9561,
+        "se": 0.0044
+      },
+      "snv_r": {
+        "mean": 0.9012,
+        "se": 0.0084
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1375,
+        "se": 0.0115
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.0241,
+        "se": 0.0307
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9311,
+        "se": 0.0974
+      }
+    },
+    "pairwise_fixed_aff": {
+      "test_mse": {
+        "mean": 0.3741,
+        "se": 0.0161
+      },
+      "test_r": {
+        "mean": 0.9068,
+        "se": 0.0036
+      },
+      "snv_r": {
+        "mean": 0.8526,
+        "se": 0.0127
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1627,
+        "se": 0.0225
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.2,
+        "se": 0.0477
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9902,
+        "se": 0.0528
+      }
+    },
+    "deq_directW_fixed_aff": {
+      "test_mse": {
+        "mean": 0.3455,
+        "se": 0.0187
+      },
+      "test_r": {
+        "mean": 0.9143,
+        "se": 0.0041
+      },
+      "snv_r": {
+        "mean": 0.8613,
+        "se": 0.0149
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1716,
+        "se": 0.0216
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.1432,
+        "se": 0.0217
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9381,
+        "se": 0.0467
+      }
+    },
+    "deq_uv_fixed_aff": {
+      "test_mse": {
+        "mean": 0.434,
+        "se": 0.0777
+      },
+      "test_r": {
+        "mean": 0.8877,
+        "se": 0.0245
+      },
+      "snv_r": {
+        "mean": 0.8373,
+        "se": 0.0249
+      },
+      "flank_clutter_rms": {
+        "mean": 0.2054,
+        "se": 0.0204
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.2216,
+        "se": 0.1131
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8528,
+        "se": 0.0207
+      }
+    },
+    "sleep_deq_fixed_aff": {
+      "test_mse": {
+        "mean": 0.3531,
+        "se": 0.0252
+      },
+      "test_r": {
+        "mean": 0.9133,
+        "se": 0.0029
+      },
+      "snv_r": {
+        "mean": 0.8583,
+        "se": 0.0138
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1705,
+        "se": 0.0226
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.1362,
+        "se": 0.0157
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9721,
+        "se": 0.0484
+      }
+    }
+  },
+  "part_b_denovo_adam": {
+    "pairwise_adam": {
+      "test_mse": {
+        "mean": 0.6719,
+        "se": 0.0483
+      },
+      "test_r": {
+        "mean": 0.831,
+        "se": 0.0101
+      },
+      "snv_r": {
+        "mean": 0.7175,
+        "se": 0.0226
+      },
+      "flank_clutter_rms": {
+        "mean": 0.4455,
+        "se": 0.0338
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.4945,
+        "se": 0.0273
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8478,
+        "se": 0.0931
+      }
+    },
+    "cold_deq_adam": {
+      "test_mse": {
+        "mean": 0.6583,
+        "se": 0.0547
+      },
+      "test_r": {
+        "mean": 0.8319,
+        "se": 0.0121
+      },
+      "snv_r": {
+        "mean": 0.7308,
+        "se": 0.0252
+      },
+      "flank_clutter_rms": {
+        "mean": 0.4152,
+        "se": 0.0387
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.4691,
+        "se": 0.0439
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.7501,
+        "se": 0.1203
+      }
+    },
+    "warm_deq_adam": {
+      "test_mse": {
+        "mean": 0.6017,
+        "se": 0.072
+      },
+      "test_r": {
+        "mean": 0.8472,
+        "se": 0.0122
+      },
+      "snv_r": {
+        "mean": 0.7373,
+        "se": 0.0209
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3865,
+        "se": 0.014
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.5289,
+        "se": 0.0339
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.656,
+        "se": 0.1332
+      }
+    },
+    "sleep_drunken_deq_adam": {
+      "test_mse": {
+        "mean": 0.6102,
+        "se": 0.0679
+      },
+      "test_r": {
+        "mean": 0.8448,
+        "se": 0.012
+      },
+      "snv_r": {
+        "mean": 0.7376,
+        "se": 0.0211
+      },
+      "flank_clutter_rms": {
+        "mean": 0.4053,
+        "se": 0.0174
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.509,
+        "se": 0.022
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.6958,
+        "se": 0.1243
+      }
+    }
+  }
+}
