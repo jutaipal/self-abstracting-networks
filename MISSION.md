@@ -54,16 +54,16 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ---
 
-## 5. Theoretical Principles of "How" (Practice Stays in the Fog)
+## 5. Theoretical Principles of "How" (and Released Discretion)
 
 Only **mathematical and information-theoretic invariants** belong in *how* (subject to their stated assumptions; see [`jutaipal/reasoning_helper`](https://github.com/jutaipal/reasoning_helper)):
 
-1. **Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$ (Shannon, 1948; Cover & Thomas, 2006)—lossy compression into low-bit concepts cannot create predictive information and irreversibly merges distinct states.
+1. **Sufficiency & Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$ (Shannon, 1948; Cover & Thomas, 2006)—compression itself is not the flaw (a sufficient statistic can have $C \ll S$); verbal concepts fail when selected for communicability rather than predictive sufficiency for $Y$.
 2. **Strict Concavity & Orthogonal Allocation:** Under any strictly concave information gain, allocating budget to unmeasured orthogonal residual directions strictly dominates over-verifying correlated, already-known directions (Jensen, 1906).
-3. **Shannon Conditioning vs. Support Restriction:** Conditioning on true prior information cannot increase conditional entropy ($H(Y \mid X, \text{Prior}) \le H(Y \mid X)$; Shannon, 1948), whereas excluding the true mechanism from the hypothesis support imposes an irreducible error floor (cf. Sutton, 2019).
+3. **Expected Conditioning vs. Misspecification & Support Exclusion:** Under the true joint distribution, conditioning reduces entropy *on average* ($H(Y \mid X, Z) \le H(Y \mid X)$, though not necessarily for every realisation $Z = z$; Shannon, 1948; Cover & Thomas, 2006), whereas misspecified priors add KL excess loss and excluding the true mechanism from the hypothesis support imposes an irreducible approximation floor (cf. Sutton, 2019).
 4. **Compressibility & Cycle–Budget Law:** Simultaneous excitation exposes interactions invisible to one-factor-at-a-time probes when $k < X$ (Fisher, 1935; Candès & Tao, 2006; Donoho, 2006), and optimal batch width is governed by the cost geometry ($\alpha/\beta$) rather than fixed convention.
 
-**All practice stays in the fog:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely released to future executors.[^auftragstaktik]
+**All practice is released discretion:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely delegated to future executors.[^command-by-intent]
 
 ---
 
@@ -81,6 +81,6 @@ Only **mathematical and information-theoretic invariants** belong in *how* (subj
 - Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society*, 106(6), 467–482.
 - Sutton, R. S. (2019). *The Bitter Lesson*. http://www.incompleteideas.net/IncIdeas/BitterLesson.html
 
-[^auftragstaktik]: Moltke (1871) formulated *Auftragstaktik* (mission command) around the observation that *"no plan of operations extends with any certainty beyond the first encounter with the enemy's main force"* (Hughes, 1993), complementing Clausewitz's (1832) concepts of *friction* and the *fog of war*.
+[^command-by-intent]: Moltke (1871) formulated command by intent around the observation that *"no plan of operations extends with any certainty beyond the first encounter with the enemy's main force"* (Hughes, 1993), complementing Clausewitz's (1832) concepts of *friction* and the *fog of war*.
 
 
