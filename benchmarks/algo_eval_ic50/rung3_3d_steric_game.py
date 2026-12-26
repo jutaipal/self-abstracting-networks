@@ -57,7 +57,11 @@ from eval_ic50 import (  # noqa: E402
     scan_pwms_torch,
     set_seed,
     fit_cnn_sgd,
+    _encode_canonical_kmers,
+    _kmer_id_to_pwm,
 )
+from enumerate_algos import polish_pwm_from_residual, score_kmers  # noqa: E402
+from test_joint_refine import joint_refine_bank  # noqa: E402
 from transfer_matrix_statmech import exact_transfer_matrix  # noqa: E402
 from torch_transfer_matrix import torch_exact_transfer_matrix  # noqa: E402
 
@@ -601,10 +605,183 @@ def make_3d_transfer_matrix_predictor(
     return predict_dna, learned_coop
 
 
+def make_3d_tm_full_hybrid_predictor(
+    pwms: np.ndarray,
+    taus: np.ndarray,
+    phis: np.ndarray,
+    train_dna: List[str],
+    y_tr: np.ndarray,
+    val_dna: List[str],
+    y_va: np.ndarray,
+    width: int = 7,
+    seq_len: int = 80,
+    seed: int = 30,
+):
+    """
+    Full Rung 3 Hybrid (`tfin3d_diff_tm_hybrid`):
+      1. Differentiable 3D B-DNA transfer-matrix layer on supplied priors (learns coop_energy).
+      2. Interleaved bottom-up residual peeling + joint continuous PWM refinement on the
+         exact 3D residual to recover withheld rare motifs.
+      3. Joint Ridge over [Phi_3d_transfer_matrix, Phi_rare_peeled].
+    """
+    pred_3d_fn, learned_coop = make_3d_transfer_matrix_predictor(
+        pwms, taus, phis, "exact_3d", train_dna, y_tr, val_dna, y_va
+    )
+    seqs_tr = dna_to_ints(train_dna)
+    seqs_va = dna_to_ints(val_dna)
+    n_tr = len(seqs_tr)
+    half = n_tr // 2
+    M = len(pwms)
+
+    def _featurize_3d(seqs: np.ndarray) -> np.ndarray:
+        all_sites = scan_candidate_sites(seqs, pwms, taus)
+        occ = np.zeros((len(seqs), M), dtype=np.float32)
+        for n, sites in enumerate(all_sites):
+            K = len(sites)
+            if K == 0:
+                continue
+            h = np.array([s[2] for s in sites], dtype=np.float64)
+            J = np.zeros((K, K), dtype=np.float64)
+            for i in range(K):
+                pi, mi, _ = sites[i]
+                for j in range(i + 1, K):
+                    pj, mj, _ = sites[j]
+                    J[i, j] = helical_3d_interaction(
+                        pi, float(phis[mi]), pj, float(phis[mj]),
+                        max_axial_bp=12, coop_energy=learned_coop,
+                    )
+            res = exact_transfer_matrix(h, J)
+            for i, (_, mi, _) in enumerate(sites):
+                occ[n, mi] = float(res.marginals[i])
+        return occ
+
+    Phi_tr_3d = _featurize_3d(seqs_tr)
+    Phi_va_3d = _featurize_3d(seqs_va)
+    w_cur, best_va = fit_oracle_ridge(Phi_tr_3d, y_tr, Phi_va_3d, y_va)
+    resid = y_tr - (np.hstack([Phi_tr_3d, np.ones((n_tr, 1), dtype=np.float32)]) @ w_cur)
+
+    # Precompute 6-mer presence matrix on train
+    x_tr_oh = torch.from_numpy(onehot_from_ints(seqs_tr))
+    x_va_oh = torch.from_numpy(onehot_from_ints(seqs_va))
+    rng = np.random.default_rng(seed + 99)
+    bg_oh = torch.from_numpy(onehot_from_ints(rng.integers(0, 4, size=(256, seq_len), dtype=np.int8)))
+    kmers_tr = _encode_canonical_kmers(seqs_tr, 6)
+    pres = np.zeros((n_tr, 4 ** 6), dtype=np.float32)
+    row_idx = np.broadcast_to(np.arange(n_tr)[:, None], kmers_tr.shape)
+    pres[row_idx, kmers_tr] = 1.0
+    counts = pres.sum(axis=0)
+    valid_mask = counts >= 12.0
+
+    bu_pwms: List[np.ndarray] = []
+    bu_taus: List[float] = []
+    bu_tr_cols: List[np.ndarray] = []
+    bu_va_cols: List[np.ndarray] = []
+    used_kmers: List[int] = []
+
+    consec_rej = 0
+    for step in range(16):
+        if len(bu_pwms) >= 10:
+            break
+        scores = score_kmers(pres, counts, valid_mask, resid, "kmer6_tail_enrich")
+        for u in used_kmers:
+            scores[u] = -1.0
+        top_cands = np.argsort(scores)[-6:][::-1]
+        accepted = 0
+        for cid in top_cands:
+            if accepted >= 3 or len(bu_pwms) >= 10 or scores[cid] <= 0:
+                break
+            used_kmers.append(int(cid))
+            pwm = polish_pwm_from_residual(_kmer_id_to_pwm(int(cid), 6, width), x_tr_oh, resid, width)
+            with torch.no_grad():
+                p_t = torch.from_numpy(pwm[None, :, :])
+                sc_bg = scan_pwms_torch(bg_oh, p_t).numpy()[:, 0]
+                p99 = float(np.percentile(sc_bg, 99.0))
+                max_s = float(np.sum(pwm.max(axis=0)))
+                tau_c = p99 + 0.22 * max(max_s - p99, 1.0)
+                o_tr = torch.sigmoid(2.5 * (scan_pwms_torch(x_tr_oh, p_t)[:, 0] - tau_c)).numpy()
+                o_va = torch.sigmoid(2.5 * (scan_pwms_torch(x_va_oh, p_t)[:, 0] - tau_c)).numpy()
+
+            existing = np.column_stack([Phi_tr_3d] + bu_tr_cols) if bu_tr_cols else Phi_tr_3d
+            o_c = o_tr - o_tr.mean()
+            e_c = existing - existing.mean(axis=0, keepdims=True)
+            corrs = np.abs(e_c.T @ o_c) / (np.sqrt(np.sum(e_c * e_c, axis=0) * np.sum(o_c * o_c)) + 1e-8)
+            if float(np.max(corrs)) > 0.65:
+                continue
+
+            o1, r1 = o_tr[:half], resid[:half]
+            o2, r2 = o_tr[half:], resid[half:]
+            o1c, r1c = o1 - o1.mean(), r1 - r1.mean()
+            o2c, r2c = o2 - o2.mean(), r2 - r2.mean()
+            c1 = float(np.sum(o1c * r1c)) / (float(np.sqrt(np.sum(o1c * o1c) * np.sum(r1c * r1c))) + 1e-8)
+            c2 = float(np.sum(o2c * r2c)) / (float(np.sqrt(np.sum(o2c * o2c) * np.sum(r2c * r2c))) + 1e-8)
+            t1, t2 = c1 * np.sqrt(half), c2 * np.sqrt(n_tr - half)
+            if not ((t1 * t2 > 0.0) and min(abs(t1), abs(t2)) >= 2.2):
+                continue
+
+            mat_tr_try = np.column_stack([Phi_tr_3d] + bu_tr_cols + [o_tr])
+            mat_va_try = np.column_stack([Phi_va_3d] + bu_va_cols + [o_va])
+            w_try, va_try = fit_oracle_ridge(mat_tr_try, y_tr, mat_va_try, y_va)
+            if va_try < best_va - 2e-3:
+                bu_pwms.append(pwm)
+                bu_taus.append(tau_c)
+                bu_tr_cols.append(o_tr)
+                bu_va_cols.append(o_va)
+                w_cur, best_va = w_try, va_try
+                accepted += 1
+
+        if accepted > 0:
+            consec_rej = 0
+            mat_tr_all = np.column_stack([Phi_tr_3d] + bu_tr_cols)
+            resid = y_tr - (np.hstack([mat_tr_all, np.ones((n_tr, 1), dtype=np.float32)]) @ w_cur)
+        else:
+            consec_rej += 1
+            if consec_rej >= 2:
+                break
+
+    # Continuous joint refinement of the bottom-up rare PWM bank on the 3D residual
+    if bu_pwms:
+        y_tr_res = y_tr - (Phi_tr_3d @ w_cur[:M])
+        y_va_res = y_va - (Phi_va_3d @ w_cur[:M])
+        w_bu_init = np.append(w_cur[M:-1], w_cur[-1]).astype(np.float32)
+        bu_arr, bu_tau_arr, _, _ = joint_refine_bank(
+            np.stack(bu_pwms, axis=0), np.array(bu_taus, dtype=np.float32),
+            w_bu_init, x_tr_oh, y_tr_res, x_va_oh, y_va_res,
+            steps=30, lr=0.06, seed=seed + 777,
+        )
+        with torch.no_grad():
+            p_t = torch.from_numpy(bu_arr)
+            bu_tr_mat = torch.sigmoid(2.5 * (scan_pwms_torch(x_tr_oh, p_t) - torch.from_numpy(bu_tau_arr[None, :]))).numpy()
+            bu_va_mat = torch.sigmoid(2.5 * (scan_pwms_torch(x_va_oh, p_t) - torch.from_numpy(bu_tau_arr[None, :]))).numpy()
+        w_final, _ = fit_oracle_ridge(
+            np.hstack([Phi_tr_3d, bu_tr_mat]), y_tr,
+            np.hstack([Phi_va_3d, bu_va_mat]), y_va,
+        )
+    else:
+        bu_arr = np.zeros((0, 4, width), dtype=np.float32)
+        bu_tau_arr = np.zeros(0, dtype=np.float32)
+        w_final = w_cur
+
+    def predict_dna(dna_list: List[str]) -> np.ndarray:
+        seqs = dna_to_ints(dna_list)
+        Phi_3d = _featurize_3d(seqs)
+        if len(bu_arr) > 0:
+            x_oh = torch.from_numpy(onehot_from_ints(seqs))
+            with torch.no_grad():
+                bu_occ = torch.sigmoid(
+                    2.5 * (scan_pwms_torch(x_oh, torch.from_numpy(bu_arr)) - torch.from_numpy(bu_tau_arr[None, :]))
+                ).numpy()
+            Phi = np.hstack([Phi_3d, bu_occ])
+        else:
+            Phi = Phi_3d
+        return (Phi @ w_final[:-1] + w_final[-1]).astype(np.float64)
+
+    return predict_dna, learned_coop, len(bu_arr)
+
+
 def main() -> None:
-    print("=" * 92)
-    print("Rung 3: 3D Helical Steric Clash & Co-Binding Benchmark (GAME-Compatible)")
-    print("=" * 92)
+    print("=" * 102)
+    print("Rung 3: 3D Helical Steric Clash & Co-Binding + Rare Motif Hybrid Benchmark (GAME-Compatible)")
+    print("=" * 102)
     bundle = make_rung3_bundle(seed=30)
     evaluator = Rung3GameEvaluator(bundle)
 
@@ -632,7 +809,7 @@ def main() -> None:
     dt_1d = time.perf_counter() - t0
     m_1d = evaluator.evaluate(pred_1d)
 
-    # 4. TFin3D differentiable O(L) transfer-matrix 3D steric/cooperative layer
+    # 4. TFin3D differentiable O(L) transfer-matrix (supplied priors only)
     t0 = time.perf_counter()
     pred_3d, learned_coop = make_3d_transfer_matrix_predictor(
         bundle.sup_pwms, bundle.sup_taus, bundle.sup_phis, "exact_3d",
@@ -641,7 +818,17 @@ def main() -> None:
     dt_3d = time.perf_counter() - t0
     m_3d_native = evaluator.evaluate(pred_3d)
 
-    # 5. Standard end-to-end 1D CNN baseline
+    # 5. Full Hybrid: TFin3D differentiable O(L) transfer-matrix + bottom-up rare peeling
+    t0 = time.perf_counter()
+    pred_hyb, hyb_coop, n_bu = make_3d_tm_full_hybrid_predictor(
+        bundle.sup_pwms, bundle.sup_taus, bundle.sup_phis,
+        bundle.train_dna, bundle.y_tr, bundle.val_dna, bundle.y_va,
+        width=bundle.width, seq_len=bundle.seq_len, seed=30,
+    )
+    dt_hyb = time.perf_counter() - t0
+    m_hyb_native = evaluator.evaluate(pred_hyb)
+
+    # 6. Standard end-to-end 1D CNN baseline
     t0 = time.perf_counter()
     cnn_mod, _ = fit_cnn_sgd(
         dna_to_ints(bundle.train_dna), bundle.y_tr,
@@ -653,24 +840,25 @@ def main() -> None:
         lambda dna: cnn_mod(torch.from_numpy(onehot_from_ints(dna_to_ints(dna)))).detach().numpy().astype(np.float64)
     )
 
-    # 6. Verify GAME Native vs. Local HTTP numerical equivalence on `tfin3d_diff_tm`
-    server, url = start_local_game_server(pred_3d)
+    # 7. Verify GAME Native vs. Local HTTP numerical equivalence on `tfin3d_diff_tm_hybrid`
+    server, url = start_local_game_server(pred_hyb)
     try:
         http_client = make_http_game_client(url)
         t_nat0 = time.perf_counter()
-        p_nat = pred_3d(bundle.test_dna)
+        p_nat = pred_hyb(bundle.test_dna)
         dt_nat = (time.perf_counter() - t_nat0) * 1000.0
         t_http0 = time.perf_counter()
         p_http = http_client(bundle.test_dna)
         dt_http = (time.perf_counter() - t_http0) * 1000.0
         max_diff = float(np.max(np.abs(p_nat - p_http)))
-        m_3d_http = evaluator.evaluate(http_client)
+        m_hyb_http = evaluator.evaluate(http_client)
     finally:
         server.shutdown()
         server.server_close()
 
     rows = [
         ("oracle_3d_transfer_matrix", m_oracle, 0.0),
+        (f"tfin3d_diff_tm_hybrid (+{n_bu}bu)", m_hyb_native, dt_hyb),
         (f"tfin3d_diff_tm (coop={learned_coop:.2f})", m_3d_native, dt_3d),
         ("naive_1d_overlap", m_1d, dt_1d),
         ("additive_pwm_ridge", m_add, dt_add),
@@ -678,17 +866,18 @@ def main() -> None:
     ]
     for name, m, dt in rows:
         print(
-            f"{name:<30s} | R2={m['test_r2']:.4f} | clash_r={m['clash_ratio']:+.3f} (MAE={m['clash_mae']:.3f}) | "
-            f"cobind_r={m['cobind_ratio']:+.3f} (MAE={m['cobind_mae']:.3f}) | null={m['null_rms']:.3f} | {dt:.1f}s"
+            f"{name:<32s} | R2={m['test_r2']:.4f} | clash_r={m['clash_ratio']:+.3f} (MAE={m['clash_mae']:.3f}) | "
+            f"cobind_r={m['cobind_ratio']:+.3f} (MAE={m['cobind_mae']:.3f}) | rare={m['rare_rec']:.2f} | null={m['null_rms']:.3f} | {dt:.1f}s"
         )
-    print("-" * 92)
+    print("-" * 102)
     print(f"GAME Native vs Local HTTP max_abs_diff = {max_diff:.2e} (native={dt_nat:.1f}ms, http={dt_http:.1f}ms)")
     assert max_diff < 1e-12, f"GAME equivalence failed: {max_diff}"
-    assert m_3d_native == m_3d_http, "GAME evaluator metrics mismatch!"
+    assert m_hyb_native == m_hyb_http, "GAME evaluator metrics mismatch!"
     print("GAME Native == Local HTTP VERIFIED IDENTICAL!")
 
     out = {
         "oracle_3d_transfer_matrix": m_oracle,
+        "tfin3d_diff_tm_hybrid": {**m_hyb_native, "learned_coop_energy": round(hyb_coop, 4), "n_bu_added": n_bu},
         "tfin3d_diff_tm": {**m_3d_native, "learned_coop_energy": round(learned_coop, 4), "true_coop_energy": 1.4},
         "naive_1d_overlap": m_1d,
         "additive_pwm_ridge": m_add,
