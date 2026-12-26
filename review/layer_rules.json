@@ -1,0 +1,23 @@
+{
+  "WHAT": [
+    "MISSION.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "HOW_THEORY": [
+    "README_DETAILED.md",
+    "RESEARCH_SUMMARY.md"
+  ],
+  "HOW_PRACTICE": [
+    "experiments/*",
+    "archive/*.py",
+    "requirements.txt"
+  ],
+  "RESULTS": [
+    "LEADERBOARD.tsv",
+    "results/*",
+    "archive/*.tsv",
+    "THIRD_PARTY_DATA.md",
+    "SHA256SUMS"
+  ]
+}

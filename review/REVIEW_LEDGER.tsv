@@ -1,0 +1,49 @@
+idx	date	commit	what_churn	how_theory_churn	how_practice_churn	results_churn	how_to_what_ratio	what_jaccard_drift	how_theory_jaccard_drift	how_practice_jaccard_drift	what_vocab	how_vocab	subject
+1	2026-12-12	ddc98fd	24	0	0	0	0.0	0.0	0.0	0.0	206	0	Initialize research snapshot
+2	2026-12-12	edf6a1b	0	0	129	701	inf	0.0	0.0	1.0	206	222	Preserve latest wake-sleep experiment and results
+3	2026-12-12	95b7837	0	0	5135	34625	inf	0.0	0.0	0.9121	206	2527	Preserve verified historical research scripts and results
+4	2026-12-12	1b3e7f3	0	0	121	165	inf	0.0	0.0	0.0047	206	2539	Complete research snapshot with original wake-sleep sources and checksums
+5	2026-12-12	7e37599	0	0	125	71	inf	0.0	0.0	0.0147	206	2577	Test end-to-end wake-sleep convolutional graph rewriting
+6	2026-12-12	664d651	0	0	92	194	inf	0.0	0.0	0.0039	206	2587	Evaluate adaptive convolution rank and residual capacity in wake-sleep
+7	2026-12-12	a10edfb	0	0	98	374	inf	0.0	0.0	0.0077	206	2607	Compare downstream Jacobian, exact output and hybrid wake-sleep rewriting
+8	2026-12-12	d3939a0	0	83	90	65	inf	0.0	1.0	0.0046	206	2922	Test persistent wake-phase sensitivity and document research progress
+9	2026-12-16	059cf8c	112	0	0	0	0.0	0.8375	0.0	0.0	638	2922	Explain principal research aims, branch map and repository roadmap
+10	2026-12-16	5f32aea	40	0	0	0	0.0	0.1505	0.0	0.0	640	2922	Point project README to organised research integration and concise review
+11	2026-12-17	9666266	11	0	0	0	0.0	0.1281	0.0	0.0	734	2922	Clarify self-abstraction as intermediate and post-hoc learning schedule
+12	2026-12-17	bd54827	2	0	0	0	0.0	0.0291	0.0	0.0	756	2922	Link positive intermediate-schedule benchmark and its negative control
+13	2026-12-17	f1082df	136	121	0	0	0.89	0.7179	0.4169	0.0	353	3279	Condense project overview around recursively revisable representations
+14	2026-12-17	8e042c4	20	0	0	0	0.0	0.2926	0.0	0.0	499	3279	Lead README with quantified experimental results and limitations
+15	2026-12-17	6160208	19	0	0	0	0.0	0.1307	0.0	0.0	574	3279	Highlight direct CNN rare-mechanism failures and matched intervention recovery at top of README
+16	2026-12-17	9f0fb92	81	0	0	0	0.0	0.1549	0.0	0.0	629	3279	Clarify objective and theory; lead with concise experimental gains and move detailed results lower
+17	2026-12-17	134c873	9	0	0	0	0.0	0.091	0.0	0.0	692	3279	Separate falsifiable accuracy, transfer and execution hypotheses; add qualified experimental gains
+18	2026-12-17	bc820a6	2	0	0	0	0.0	0.0072	0.0	0.0	697	3279	Update README.md
+19	2026-12-18	e3f7536	17	0	0	0	0.0	0.1617	0.0	0.0	735	3279	Clarify central learning-path hypothesis and four primary scientific objectives
+20	2026-12-18	2eac515	96	0	0	0	0.0	0.3537	0.0	0.0	880	3279	Organize README into identifiability and reachability with four objectives, current results and exact adversarial trap
+21	2026-12-18	b358e56	3	0	0	0	0.0	0.0435	0.0	0.0	920	3279	Update README.md
+22	2026-12-18	6c095c0	3	0	0	0	0.0	0.0	0.0	0.0	920	3279	Update README.md
+23	2026-12-18	0fe9fda	2	0	0	0	0.0	0.0086	0.0	0.0	924	3279	Update README.md
+24	2026-12-18	17a3a73	2	0	0	0	0.0	0.0494	0.0	0.0	972	3279	Add homology leakage stress test and distinguish masked failure from causal learning damage
+25	2026-12-18	237906d	2	0	0	0	0.0	0.0162	0.0	0.0	986	3279	Update README.md
+26	2026-12-18	b7fe999	2	0	0	0	0.0	0.0	0.0	0.0	986	3279	Update README.md
+27	2026-12-18	62b9856	0	0	0	24	0.0	0.0	0.0	0.0	986	3279	Document verified third-party dataset licences, source attribution and unresolved exact-file provenance
+28	2026-12-18	3362f0e	0	0	0	4	0.0	0.0	0.0	0.0	986	3279	Record verified CC BY licence and attribution for original Wisconsin biopsy data
+29	2026-12-18	b9f6701	2	0	0	0	0.0	0.004	0.0	0.0	990	3279	Link external data and licence provenance from main README
+30	2026-12-18	c1faef2	0	0	0	4	0.0	0.0	0.0	0.0	990	3279	Record author-confirmed Sahu sequence provenance and explicit publication licence attribution
+31	2026-12-20	f3b5029	3	0	0	0	0.0	0.0188	0.0	0.0	1007	3279	Update README.md
+32	2026-12-20	b44fb82	5	0	0	0	0.0	0.0	0.0	0.0	1007	3279	Update README.md
+33	2026-12-20	52210a4	2	0	0	0	0.0	0.0223	0.0	0.0	1030	3279	Describe reversible feature discovery for overlapping signals in the README
+34	2026-12-22	e8a2b0a	10	0	0	0	0.0	0.0347	0.0	0.0	1067	3279	Add mandatory AI research provenance and prompt logging policy
+35	2026-12-22	c10d347	2	0	0	0	0.0	0.0037	0.0	0.0	1071	3279	Link mandatory AI research instructions from README
+36	2026-12-22	36e5b5f	15	0	0	0	0.0	0.063	0.0	0.0	1143	3279	Add common predictor research priorities and two evaluation tracks
+37	2026-12-22	e5de7bf	28	0	0	0	0.0	0.0173	0.0	0.0	1149	3279	Align research objectives and reversible feature edits with README
+38	2026-12-22	a002486	10	0	0	0	0.0	0.0401	0.0	0.0	1197	3279	Document GAME interoperability and native benchmark execution
+39	2026-12-23	2e62216	8	0	0	0	0.0	0.0156	0.0	0.0	1216	3279	Clarify scientific scope of computational sequence benchmarks
+40	2026-12-23	de80cde	8	0	0	0	0.0	0.0	0.0	0.0	1216	3279	Clarify scientific scope of computational sequence benchmarks
+41	2026-12-25	63122a7	13	0	0	0	0.0	0.0574	0.0	0.0	1290	3279	Document active VEP/GAME and TFin3D 3D-steric tracks in main README
+42	2026-12-25	7817d17	13	0	0	0	0.0	0.0733	0.0	0.0	1392	3279	Add related repositories, scientific references, and genint-pfmc2-cnn-recovery links to main README
+43	2026-12-25	dd3fc7f	1	0	0	0	0.0	0.0163	0.0	0.0	1415	3279	Cite ProBound, PyProBound, and MotifCentral in main README references
+44	2026-12-26	bf004c2	52	0	0	7	0.0	0.0818	0.0	0.0	1541	3279	Add Moltke Auftragstaktik MISSION.md and LEADERBOARD.tsv
+45	2026-12-26	73bd313	3	0	0	0	0.0	0.0115	0.0	0.0	1559	3279	Emphasise theory and practice together to push through the fog of war
+46	2026-12-26	914b2e1	31	0	0	0	0.0	0.0569	0.0	0.0	1653	3279	Future-proof MISSION.md with principled 'how' vs fog, composability, anti-Goodhart rules, and solving-biology link
+47	2026-12-26	d34b76c	15	0	0	0	0.0	0.0379	0.0	0.0	1659	3279	Keep only theoretical invariants in MISSION.md §5; leave all practice in the fog
+48	2026-12-26	374cba7	2	0	0	0	0.0	0.0012	0.0	0.0	1657	3279	Avoid cross-repo branch link in MISSION.md §5
