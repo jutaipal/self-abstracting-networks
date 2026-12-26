@@ -123,6 +123,36 @@ All models trained **strictly de novo from raw 1-hot DNA sequences** (zero suppl
 2. **Better physics beats saddle-escape band-aids (honest negative on chessboard/waves here):** Because `C^- = sigmoid(r_inh)` has no `U * V` pitchfork saddle at `0`, masking half the incoming spatial sites during training (`divisive_chessboard`) disrupted the exact 3-TF cascade (`3TF-Epi` worsened `0.435 → 0.713`, `RareTF3` dropped `0.882 → 0.627`). Adding sober wave crests (`divisive_chess_waves_sleep`) recovered most of that drop (`SNV r = 0.817`, `TestMSE = 0.3973`), yet simple **`divisive_warm_adam` remained the overall winner**. Use chessboard/waves+sleep specifically where true saddles/coupled local minima exist (sparse `U * V` pruning or non-local sign traps), not unconditionally.
 3. **Remaining gap isolated cleanly:** Comparing de novo `divisive_warm_adam` (`TestMSE = 0.397`, `SNV r = 0.821`) against fixed-affinity `divisive_cavity_deq` (`TestMSE = 0.074`, `SNV r = 0.973`, `Clutter = 0.056`) shows that **~80% of the remaining error comes from motif-filter sharpening/shift ambiguity on $N = 280$ sequences** (not the equilibrium layer)—pointing directly to combining curated `TFin3D` priors (calibrated via minimal-$p_{\text{cal}}$ residual interfaces) with a **Divisive Cavity Boltzmann DEQ** on Track 2 (`PWM500`, `genint-PFMC2`, `DREAM`).
 
+---
+
+## Pre-Registered Falsifier: Continuous Multi-Scale Interfering Chess Waves (`run_chess_waves.py` → `chess_waves_results.json`, 6 seeds)
+
+Tested continuous traveling/interfering spatial–temporal waves across wavelengths $\Lambda \in \{2, 4, 8\}$ bp with golden-ratio incommensurate frequencies against plain `divisive_warm_adam`, discrete chessboard, single-wavelength wave, and a **mean-and-variance-matched iid random soft-dropout control** (`random_soft_drop_null`):
+
+### Test A: De Novo Raw-DNA DCBE (No `U * V` Saddle, 6 seeds)
+
+| Method | Test MSE | SNV $r$ | Flank Clutter | 3TF-Epi MAE | Rare TF3 Ratio | PWM $r$ |
+|---|---:|---:|---:|---:|---:|---:|
+| **`divisive_warm_adam` (no waves)** | **`0.3974`** | **`0.8207`** | `0.3612` | **`0.4352`** | **`0.8816`** | **`0.511`** |
+| `discrete_chessboard` | `0.3989` | `0.8020` | `0.3616` | `0.7126` | `0.6265` | `0.505` |
+| `single_chess_wave` ($\Lambda=2$) | `0.4341` | `0.7990` | `0.3788` | `0.7118` | `0.7412` | `0.498` |
+| `multiscale_chess_waves` ($\Lambda\in\{2,4,8\}$) | `0.4147` | `0.8140` | `0.3611` | `0.6151` | `0.8057` | `0.479` |
+| `multiscale_waves_aff_lat` | `0.4113` | `0.8105` | **`0.3528`** | `0.6080` | `0.7998` | `0.486` |
+| `random_soft_drop_null` (matched iid control) | `0.4039` | `0.8182` | `0.3547` | `0.6354` | `0.7702` | `0.486` |
+
+### Test B: Factorised `U * V` Pitchfork Saddle Regime (`init = 0.02`, `wd = 0.008`, 6 seeds)
+
+| Method | Test MSE | SNV $r$ | Flank Clutter | 3TF-Epi MAE | Rare TF3 Ratio | Active `W` |
+|---|---:|---:|---:|---:|---:|---:|
+| `baseline_uv` | `0.4594` | `0.8293` | `0.2101` | `1.2367` | `0.8801` | `4.0` |
+| `discrete_chessboard` | `0.4266` | `0.8316` | **`0.1933`** | `1.2617` | **`0.9692`** | `4.7` |
+| `single_chess_wave` ($\Lambda=2$) | `0.4258` | `0.8318` | `0.2133` | **`1.1462`** | `0.9676` | `4.5` |
+| `multiscale_chess_waves` ($\Lambda\in\{2,4,8\}$) | `0.4954` | `0.8092` | `0.2204` | `1.1511` | `0.9459` | `4.7` |
+| `random_soft_drop_null` (matched iid control) | `0.4451` | `0.8306` | `0.2032` | `1.2486` | `0.8955` | `4.0` |
+| `multiscale_waves_sleep` | **`0.4211`** | **`0.8439`** | `0.1958` | `1.3024` | `0.8682` | `4.2` |
+
+**Falsification Verdict & Go-Decision:** Multi-scale interfering chess waves are **cleanly falsified on de novo DCBE**—they lost to plain `divisive_warm_adam` across every primary metric (`0.415` vs. `0.397` MSE; `0.615` vs. `0.435` 3TF-Epi; `0.806` vs. `0.882` RareTF3), lost even to the variance-matched `random_soft_drop_null` control (`0.404` MSE, `0.818` SNV $r$), and worsened MSE on the `U * V` saddle (`0.495` vs. `0.459` baseline). (On `U * V`, `single_chess_wave` tied `discrete_chessboard` and beat the random null.) **Decision:** Drop spatial wave modulation for DCBE and proceed straight to **Track 2: Divisive Cavity Boltzmann Equilibrium paired with calibrated `TFin3D` priors**.
+
 ## Reproduce
 
 ```bash
@@ -130,4 +160,5 @@ python3 benchmarks/boltzmann_deq_sleep/run_benchmark.py
 python3 benchmarks/boltzmann_deq_sleep/run_diagnostic.py
 PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_saddle_bakeoff.py
 PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_denovo_divisive.py
+PYTHONPATH=benchmarks/boltzmann_deq_sleep python3 benchmarks/boltzmann_deq_sleep/run_chess_waves.py
 ```

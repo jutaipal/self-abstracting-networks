@@ -1,0 +1,301 @@
+{
+  "n_seeds": 6,
+  "test_a_denovo_dcbe": {
+    "divisive_warm_adam": {
+      "test_mse": {
+        "mean": 0.3974,
+        "se": 0.04
+      },
+      "snv_r": {
+        "mean": 0.8207,
+        "se": 0.0091
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3612,
+        "se": 0.0317
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.4352,
+        "se": 0.0858
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8816,
+        "se": 0.0769
+      },
+      "pwm_r": {
+        "mean": 0.5114,
+        "se": 0.0443
+      }
+    },
+    "discrete_chessboard": {
+      "test_mse": {
+        "mean": 0.3989,
+        "se": 0.0309
+      },
+      "snv_r": {
+        "mean": 0.802,
+        "se": 0.0111
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3616,
+        "se": 0.0303
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.7126,
+        "se": 0.118
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.6265,
+        "se": 0.0755
+      },
+      "pwm_r": {
+        "mean": 0.5048,
+        "se": 0.0556
+      }
+    },
+    "single_chess_wave": {
+      "test_mse": {
+        "mean": 0.4341,
+        "se": 0.0381
+      },
+      "snv_r": {
+        "mean": 0.799,
+        "se": 0.0151
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3788,
+        "se": 0.0319
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.7118,
+        "se": 0.1228
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.7412,
+        "se": 0.0893
+      },
+      "pwm_r": {
+        "mean": 0.4977,
+        "se": 0.0511
+      }
+    },
+    "multiscale_chess_waves": {
+      "test_mse": {
+        "mean": 0.4147,
+        "se": 0.0469
+      },
+      "snv_r": {
+        "mean": 0.814,
+        "se": 0.0112
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3611,
+        "se": 0.0326
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.6151,
+        "se": 0.1528
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8057,
+        "se": 0.1139
+      },
+      "pwm_r": {
+        "mean": 0.4795,
+        "se": 0.0406
+      }
+    },
+    "multiscale_waves_aff_lat": {
+      "test_mse": {
+        "mean": 0.4113,
+        "se": 0.0472
+      },
+      "snv_r": {
+        "mean": 0.8105,
+        "se": 0.0123
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3528,
+        "se": 0.0296
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.608,
+        "se": 0.1547
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.7998,
+        "se": 0.1062
+      },
+      "pwm_r": {
+        "mean": 0.4863,
+        "se": 0.0398
+      }
+    },
+    "random_soft_drop_null": {
+      "test_mse": {
+        "mean": 0.4039,
+        "se": 0.0537
+      },
+      "snv_r": {
+        "mean": 0.8182,
+        "se": 0.0125
+      },
+      "flank_clutter_rms": {
+        "mean": 0.3547,
+        "se": 0.036
+      },
+      "cascade_3tf_mae": {
+        "mean": 0.6354,
+        "se": 0.1251
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.7702,
+        "se": 0.1007
+      },
+      "pwm_r": {
+        "mean": 0.4858,
+        "se": 0.0449
+      }
+    }
+  },
+  "test_b_uv_saddle": {
+    "baseline_uv": {
+      "test_mse": {
+        "mean": 0.4594,
+        "se": 0.0286
+      },
+      "snv_r": {
+        "mean": 0.8293,
+        "se": 0.0189
+      },
+      "flank_clutter_rms": {
+        "mean": 0.2101,
+        "se": 0.0197
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.2367,
+        "se": 0.0715
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8801,
+        "se": 0.0765
+      },
+      "mean_active_W": 4.0
+    },
+    "discrete_chessboard": {
+      "test_mse": {
+        "mean": 0.4266,
+        "se": 0.0433
+      },
+      "snv_r": {
+        "mean": 0.8316,
+        "se": 0.014
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1933,
+        "se": 0.0211
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.2617,
+        "se": 0.029
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9692,
+        "se": 0.042
+      },
+      "mean_active_W": 4.7
+    },
+    "single_chess_wave": {
+      "test_mse": {
+        "mean": 0.4258,
+        "se": 0.0367
+      },
+      "snv_r": {
+        "mean": 0.8318,
+        "se": 0.0137
+      },
+      "flank_clutter_rms": {
+        "mean": 0.2133,
+        "se": 0.0203
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.1462,
+        "se": 0.0938
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9676,
+        "se": 0.0538
+      },
+      "mean_active_W": 4.5
+    },
+    "multiscale_chess_waves": {
+      "test_mse": {
+        "mean": 0.4954,
+        "se": 0.0146
+      },
+      "snv_r": {
+        "mean": 0.8092,
+        "se": 0.0112
+      },
+      "flank_clutter_rms": {
+        "mean": 0.2204,
+        "se": 0.0223
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.1511,
+        "se": 0.0627
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.9459,
+        "se": 0.0411
+      },
+      "mean_active_W": 4.7
+    },
+    "random_soft_drop_null": {
+      "test_mse": {
+        "mean": 0.4451,
+        "se": 0.0375
+      },
+      "snv_r": {
+        "mean": 0.8306,
+        "se": 0.0197
+      },
+      "flank_clutter_rms": {
+        "mean": 0.2032,
+        "se": 0.0176
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.2486,
+        "se": 0.0675
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8955,
+        "se": 0.0664
+      },
+      "mean_active_W": 4.0
+    },
+    "multiscale_waves_sleep": {
+      "test_mse": {
+        "mean": 0.4211,
+        "se": 0.039
+      },
+      "snv_r": {
+        "mean": 0.8439,
+        "se": 0.0165
+      },
+      "flank_clutter_rms": {
+        "mean": 0.1958,
+        "se": 0.0183
+      },
+      "cascade_3tf_mae": {
+        "mean": 1.3024,
+        "se": 0.0414
+      },
+      "rare_tf3_ratio": {
+        "mean": 0.8682,
+        "se": 0.0703
+      },
+      "mean_active_W": 4.2
+    }
+  }
+}
