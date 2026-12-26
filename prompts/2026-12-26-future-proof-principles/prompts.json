@@ -225,5 +225,20 @@
    "a2fc0c1097496583268c87964dffc25348e18dd6 (jutaipal/reasoning_helper:review)"
   ],
   "text": "OK, few things. Should we develop something mentioned in reasoning helper here as well, keeping only the part that is immutable and theoretic. So what remains to be discovered is equals what is true - what has already been discovered. What has already been discovered is a function of methods and their application. It is easy for people to understand aspects of this, some other things are harder:\n\n-  idea that incomplete or defective algos have prevented finding something, making it more likely that what remains is what was shielded by that."
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:11",
+  "timestamp_raw": "2026-12-26T03:11:53-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [
+   "1faeb09e2dd2fb24caaf859401a3f03f76f4b65b (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "people also assume static, so they think what worked before still works. Instead, early search tends to find answers that are common to many questions (high level concepts), leaving lower level concepts, and pure values underrepresented for modelling"
  }
 ]
