@@ -8,6 +8,17 @@
     "rare_rec": 1.0,
     "null_rms": 0.0575
   },
+  "tfin3d_diff_tm_hybrid": {
+    "test_r2": 0.9453,
+    "clash_ratio": 0.8161,
+    "clash_mae": 0.0417,
+    "cobind_ratio": 1.1573,
+    "cobind_mae": 0.0591,
+    "rare_rec": 0.75,
+    "null_rms": 0.0563,
+    "learned_coop_energy": 1.8756,
+    "n_bu_added": 5
+  },
   "tfin3d_diff_tm": {
     "test_r2": 0.8872,
     "clash_ratio": 0.7773,
@@ -48,8 +59,8 @@
   },
   "game_equivalence": {
     "max_abs_diff": 0.0,
-    "native_ms": 135.54,
-    "http_ms": 185.49,
+    "native_ms": 120.63,
+    "http_ms": 173.83,
     "metrics_identical": true
   }
 }
