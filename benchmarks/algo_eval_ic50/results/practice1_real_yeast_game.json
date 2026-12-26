@@ -1,0 +1,45 @@
+{
+  "dataset": {
+    "source": "Vaishnav et al., Nature (2022) Random_testdata_complex_media.txt",
+    "sha256": "094961bd5f207958306d663123f3150a201566bba9f8eb0b2924dd5e3bd693d6",
+    "n_train": 1634,
+    "n_val": 513,
+    "n_test": 528
+  },
+  "kmer6_ridge": {
+    "test_r2": 0.4498,
+    "pearson_r": 0.6727,
+    "spearman_rho": 0.6839,
+    "test_mse": 8.8231
+  },
+  "cnn_sgd_tuned": {
+    "test_r2": 0.4417,
+    "pearson_r": 0.6673,
+    "spearman_rho": 0.6597,
+    "test_mse": 8.9542
+  },
+  "interleaved_consolidated": {
+    "test_r2": 0.2809,
+    "pearson_r": 0.5475,
+    "spearman_rho": 0.5517,
+    "test_mse": 11.5323,
+    "n_pwms": 29
+  },
+  "hybrid_ic_plus_kmer6_resid": {
+    "test_r2": 0.3623,
+    "pearson_r": 0.621,
+    "spearman_rho": 0.6172,
+    "test_mse": 10.2261
+  },
+  "null_permuted_cnn": {
+    "test_r2": -0.0163,
+    "pearson_r": -0.1255,
+    "spearman_rho": -0.1383,
+    "test_mse": 16.2989
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 25.01,
+    "http_ms": 121.04
+  }
+}
