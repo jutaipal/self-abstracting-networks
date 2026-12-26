@@ -1,0 +1,109 @@
+{
+  "panel": "Vaishnav et al. 2022 Panel 1 (N=2,675, zero canonical overlap)",
+  "yeast_pfmc2_tfs": [
+    "RAP1",
+    "GAL4",
+    "MCM1",
+    "PHO4",
+    "NDT80",
+    "PUT3",
+    "LEU3",
+    "PPR1",
+    "MATALPHA2",
+    "TBF1",
+    "INO2",
+    "INO4",
+    "AFT2",
+    "TYE7",
+    "CEP3",
+    "FKH1",
+    "FZF1"
+  ],
+  "n_yeast_pfmc2": 17,
+  "standalone": {
+    "1. statmech_v21_1d": {
+      "test_r2": 0.631,
+      "pearson_r": 0.8009,
+      "spearman_rho": 0.7967,
+      "test_mse": 5.9176,
+      "params": 49461,
+      "seconds": 81.6
+    },
+    "2. statmech_3d_denovo": {
+      "test_r2": 0.6319,
+      "pearson_r": 0.7973,
+      "spearman_rho": 0.8013,
+      "test_mse": 5.9037,
+      "params": 50906,
+      "seconds": 98.8
+    },
+    "3. statmech_3d_yeast_pfmc2": {
+      "test_r2": 0.6141,
+      "pearson_r": 0.7853,
+      "spearman_rho": 0.7889,
+      "test_mse": 6.1891,
+      "params": 50653,
+      "seconds": 77.5
+    },
+    "4. statmech_3d_combined": {
+      "test_r2": 0.6262,
+      "pearson_r": 0.7927,
+      "spearman_rho": 0.7926,
+      "test_mse": 5.9953,
+      "params": 52098,
+      "seconds": 98.5
+    }
+  },
+  "hybrids": {
+    "hybrid(statmech_v21_1d + mk)": {
+      "test_r2": 0.6583,
+      "pearson_r": 0.8115,
+      "spearman_rho": 0.8135,
+      "test_mse": 5.4794,
+      "stack_weights": [
+        0.64,
+        0.3563,
+        0.1706
+      ]
+    },
+    "hybrid(statmech_3d_denovo + mk)": {
+      "test_r2": 0.6572,
+      "pearson_r": 0.8109,
+      "spearman_rho": 0.8184,
+      "test_mse": 5.4979,
+      "stack_weights": [
+        0.6158,
+        0.3868,
+        0.0875
+      ]
+    },
+    "hybrid(statmech_3d_yeast_pfmc2 + mk)": {
+      "test_r2": 0.6431,
+      "pearson_r": 0.8022,
+      "spearman_rho": 0.809,
+      "test_mse": 5.7229,
+      "stack_weights": [
+        0.6598,
+        0.3597,
+        -0.0986
+      ]
+    },
+    "hybrid(statmech_3d_combined + mk)": {
+      "test_r2": 0.6542,
+      "pearson_r": 0.8089,
+      "spearman_rho": 0.8168,
+      "test_mse": 5.5455,
+      "stack_weights": [
+        0.6659,
+        0.3604,
+        -0.278
+      ]
+    }
+  },
+  "val_selected_winner": "hybrid(statmech_v21_1d + mk)",
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 322.77,
+    "http_ms": 513.33
+  }
+}

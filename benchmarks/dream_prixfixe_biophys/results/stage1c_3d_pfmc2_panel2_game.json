@@ -1,0 +1,65 @@
+{
+  "panel": "de Boer et al. 2019 Panel 2 (N=8,033, zero canonical overlap)",
+  "yeast_pfmc2_tfs": [],
+  "n_yeast_pfmc2": 0,
+  "standalone": {
+    "1. statmech_v21_1d": {
+      "test_r2": 0.7733,
+      "pearson_r": 0.8825,
+      "spearman_rho": 0.8798,
+      "test_mse": 4.2363,
+      "params": 49461,
+      "seconds": 246.6
+    },
+    "2. statmech_3d_denovo": {
+      "test_r2": 0.7712,
+      "pearson_r": 0.8791,
+      "spearman_rho": 0.8752,
+      "test_mse": 4.2755,
+      "params": 50906,
+      "seconds": 299.1
+    }
+  },
+  "hybrids": {
+    "hybrid(statmech_v21_1d + mk)": {
+      "test_r2": 0.7852,
+      "pearson_r": 0.8865,
+      "spearman_rho": 0.8872,
+      "test_mse": 4.015,
+      "stack_weights": [
+        0.7006,
+        0.2936,
+        0.1223
+      ]
+    },
+    "hybrid(statmech_3d_denovo + mk)": {
+      "test_r2": 0.7833,
+      "pearson_r": 0.8852,
+      "spearman_rho": 0.8854,
+      "test_mse": 4.0492,
+      "stack_weights": [
+        0.7052,
+        0.3087,
+        -0.0905
+      ]
+    },
+    "hybrid(v21_1d + 3d_denovo + mk)": {
+      "test_r2": 0.7944,
+      "pearson_r": 0.8916,
+      "spearman_rho": 0.8908,
+      "test_mse": 3.843,
+      "stack_weights": [
+        0.3784,
+        0.3881,
+        0.2401,
+        -0.0006
+      ]
+    }
+  },
+  "val_selected_winner": "hybrid(v21_1d + 3d_denovo + mk)",
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 2612.41,
+    "http_ms": 2805.61
+  }
+}
