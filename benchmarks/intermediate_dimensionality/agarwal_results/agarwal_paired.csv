@@ -1,0 +1,17 @@
+n_train,contrast,dr,se,n_pos,of
+4000,free - leashed,0.00861,0.00342,4,5
+4000,fp_all - leashed,-0.0086,0.00077,0,5
+4000,fp_all - fp_all_shuf,-0.00569,0.00168,0,5
+4000,fp_all - fp_nofp,-0.00676,0.00179,0,5
+4000,fp_atlas - fp_all,8e-05,0.00061,3,5
+4000,fp_all_free - free,-0.00526,0.00122,0,5
+4000,fp_all_free - fp_all_free_shuf,-0.00426,0.00131,0,5
+4000,free_only - leashed,-0.05356,0.00319,0,5
+30000,free - leashed,-0.00146,0.00261,2,5
+30000,fp_all - leashed,0.00493,0.00022,5,5
+30000,fp_all - fp_all_shuf,0.00076,0.00034,4,5
+30000,fp_all - fp_nofp,0.00059,0.00026,4,5
+30000,fp_atlas - fp_all,-0.00062,0.00021,0,5
+30000,fp_all_free - free,0.00371,0.00073,5,5
+30000,fp_all_free - fp_all_free_shuf,0.0002,0.00118,3,5
+30000,free_only - leashed,-0.01762,0.00623,0,5
