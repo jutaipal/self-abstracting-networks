@@ -56,7 +56,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ## 5. Theoretical Principles of "How" (Practice Stays in the Fog)
 
-Only **mathematical and information-theoretic invariants** belong in *how* (subject to their stated assumptions; see [`jutaipal/reasoning_helper/PRINCIPLES_OF_HOW.md`](https://github.com/jutaipal/reasoning_helper/blob/future-proof-principles/PRINCIPLES_OF_HOW.md)):
+Only **mathematical and information-theoretic invariants** belong in *how* (subject to their stated assumptions; see [`jutaipal/reasoning_helper`](https://github.com/jutaipal/reasoning_helper)):
 
 1. **Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$—lossy compression into low-bit concepts cannot create predictive information and irreversibly merges distinct states.
 2. **Strict Concavity & Orthogonal Allocation:** Under any strictly concave information gain, allocating budget to unmeasured orthogonal residual directions strictly dominates over-verifying correlated, already-known directions.
