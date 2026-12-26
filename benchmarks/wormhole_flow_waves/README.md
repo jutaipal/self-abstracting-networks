@@ -152,11 +152,46 @@ Raw per-seed metrics are saved in [`actvar_theory_results.json`](actvar_theory_r
 
 ---
 
+## 4c. Follow-Up: Scale-Invariant Flow-Variance vs. Waved Dropout & Phase-Flipped Flow Waves (`run_flowvar_and_phase_study.py`)
+
+To resolve the two open questions left by §4–4b, we ran a 10-arm × 5-seed × 5-testbed (`250`-run) confound-controlled study (`flowvar_kernel.c`, gradients verified to `1.0e-10` / `2.85e-10`, exact assert-verified mean LR and per-layer cumulative WD) adding:
+- **Regime S3 (`equal_var_hard_escape`)**: $\sigma_{\text{core}} = \sigma_{\text{decoy}} = 1.0$ (zero input-variance shortcut!), `36` decoys (`Din = 40, N_train = 180`), pre-memorized deep trap (`test_R² ≈ -0.21`).
+- **`dropout_wave`**: pulsed stochastic dropout decaying to `0` during a sober consolidation phase (`frac >= 0.78`).
+- **`flowvar_wave_only`**: scale-invariant deterministic centered output-flow variance $\mathcal{R}_{\text{flowvar}}(t) = \frac{\beta(t)}{2}\sum_k \tilde{w}_{2,k}^2 \operatorname{Var}_i(h_{i,k})$.
+- **`oop_wave_enc_first`** vs. **`oop_wave_dec_first`**: $\pi/2$ phase flip testing whether starting *encoder-fast* (`cos²`) vs. PR #7's accidental *decoder-fast* (`sin²`) start fixes `ModAdd-23` Escape (`M2`), plus encoder-biased **`enc_fast_oop_wave`**.
+
+### Summary Table (`5` Seeds, Exact Matched Mean LR & Cumulative WD)
+
+| Arm | S1 High-Var Decoys (`R²`, `t_85`) | S2 High-Var Core (`R²`, `CoreFrac`) | S3 Equal-Var 36-Decoy Trap (`R²`, `CoreFrac`) | M1 ModAdd Init (`Acc`, `Grok`) | M2 ModAdd Escape (`Acc`, `Grok`, `t_grok`) |
+|---|---:|---:|---:|---:|---:|
+| `plain_adamw` | `+0.8357` (`2416`) | `+0.9863` (`0.666`) | `+0.2368` (`0.338`) | **`0.8679`** (`3/5`) | `0.8821` (`3/5`, `3048`) |
+| `dropout_03` (constant) | `+0.8559` (`1848`) | `+0.9621` (`0.734`) | `+0.2355` (`0.375`) | `0.3717` (`0/5`) | `0.5632` (`0/5`, `3600`) |
+| **`dropout_wave` (pulsed + sober)** | `+0.8735` (`1656`) | **`+0.9903` (`0.794`)** | **`+0.2967` (`0.381`)** | `0.4991` (`0/5`) | `0.8094` (`1/5`, `3480`) |
+| `actvar_wave_only` | `+0.8406` (`1232`) | `+0.9729` (`0.547`) | `+0.1937` (`0.309`) | `0.6868` (`1/5`) | `0.8878` (`2/5`, `3156`) |
+| `flowvar_wave_only` | `+0.8703` (`1200`) | `+0.9804` (`0.684`) | `+0.1225` (`0.287`) | `0.5708` (`0/5`) | `0.6575` (`0/5`, `3600`) |
+| **`enc_fast_static`** | **`+0.8842`** (`1864`) | `+0.9887` (`0.698`) | `+0.2846` (`0.360`) | `0.7576` (`2/5`) | **`0.9340`** (`4/5`, `2556`) |
+| `oop_wave_dec_first` | `+0.8467` (`2256`) | `+0.9872` (`0.676`) | `+0.2545` (`0.343`) | `0.7245` (`2/5`) | `0.8792` (`3/5`, `2748`) |
+| **`oop_wave_enc_first`** | `+0.8517` (`2152`) | `+0.9878` (`0.683`) | `+0.2579` (`0.345`) | `0.7321` (`1/5`) | **`0.9283`** (`4/5`, **`2460`**) |
+| **`enc_fast_oop_wave`** | `+0.8777` (`1832`) | `+0.9889` (`0.701`) | `+0.2901` (`0.362`) | `0.6877` (`0/5`) | `0.9104` (`3/5`, `3048`) |
+| `enc_fast_oop_flowvar` | `+0.8390` (`1648`) | `+0.9732` (`0.628`) | `+0.0808` (`0.263`) | `0.6472` (`0/5`) | `0.5821` (`0/5`, `3600`) |
+
+### Key Conclusions & Honest Falsifications (§4c)
+1. **Confirmed — Waved Dropout (`dropout_wave`) beats constant `dropout_03` on 5/5 testbeds and wins #1 on both `S2` and `S3`:** Pulsing dropout off during a sober consolidation phase fixed constant Dropout's bias on `S2` (`+0.9621 → +0.9903`, #1), jumped `+6.1` pts to #1 on the equal-variance 36-decoy hard trap `S3` (`+0.2967`, `CoreFrac = 0.3814`), and lifted `M2` by `+24.6` pts (`0.5632 → 0.8094`), though dropout still lags non-dropout arms on algebraic `ModAdd`.
+2. **Confirmed — Initial phase matters (`oop_wave_enc_first` beats `oop_wave_dec_first` on 5/5 testbeds):** Flipping only the starting phase by $\pi/2$ (encoder-fast first, identical mean LR, cumulative WD, and final `||W|| = 26.2`) boosted `M2` Escape by `+4.9` pts (`0.8792 → 0.9283 ± 0.038`, `4/5` grokked, fastest `t_grok = 2460`).
+3. **Confirmed — `enc_fast_static` & `enc_fast_oop_wave` beat `plain_adamw` on 4/5 testbeds (`S1`, `S2`, `S3`, `M2`)**, with `enc_fast_static` winning #1 on `S1` (`+0.8842`) and `M2` (`0.9340`, `4/5`), and `enc_fast_oop_wave` #2 on `S3` (`+0.2901`).
+4. **Falsified — Deterministic `flowvar_wave_only` is NOT equivalent to waved stochastic Dropout in nonlinear traps:** Although it fixed `actvar_wave`'s `CoreFrac` collapse on `S2` (`0.684` vs `0.547`) and kept fast `S1` escape (`t_85 = 1200`), its direct shrinkage gradient on `W2` starved learning on the equal-variance 36-decoy trap `S3` (`+0.1225` vs `+0.2967` `dropout_wave` and `+0.2368` `plain_adamw`) and hurt `ModAdd` (`0.5708` / `0.6575`). Stochastic sub-network silencing during `dropout_wave` breaks co-adaptation without globally collapsing `W2`.
+5. **Seed-sensitivity audit on `M1` (`ModAdd-23` From-Init):** On fresh seeds (`1000+s`), `plain_adamw` itself reached `0.8679 ± 0.047` (`3/5` grokked), beating all wave arms — proving the `+15` pt `From-Init` wave gap on 5 seeds in §3 was seed-sensitive, whereas the `M2` Escape and `S1–S3` gains of `enc_fast` / `oop_wave_enc_first` / `dropout_wave` replicate cleanly.
+
+Raw per-seed outputs are saved in [`flowvar_phase_results.json`](flowvar_phase_results.json).
+
+---
+
 ## 5. Reproduction
 
 ```bash
 cd benchmarks/wormhole_flow_waves
 python3 run_wormhole_bakeoff.py --seeds 5 --mod-steps 3600 --seq-steps 2600 --jobs 4 --out results_wormhole.json
 python3 run_actvar_theory_test.py
+python3 run_flowvar_and_phase_study.py --seeds 5 --jobs 4 --out flowvar_phase_results.json
 ```
 
