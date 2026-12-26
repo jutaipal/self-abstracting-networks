@@ -1,0 +1,105 @@
+{
+  "dataset": "Agarwal et al. / MPRA-LegNet Human K562 + HepG2 -> Few-Shot Unseen WTC11 iPSC (200-bp core, official folds 1-8/9/10)",
+  "partA_multicell": {
+    "multitask_legnet_pure": {
+      "K562": {
+        "r2": 0.2569,
+        "r": 0.5345,
+        "mse": 0.1838
+      },
+      "HepG2": {
+        "r2": 0.187,
+        "r": 0.4392,
+        "mse": 0.4625
+      },
+      "Diff_K_minus_H": {
+        "r2": -0.0839,
+        "r": 0.3072,
+        "mse": 0.1652
+      }
+    },
+    "conditional_mu_statmech": {
+      "K562": {
+        "r2": 0.2622,
+        "r": 0.5224,
+        "mse": 0.1825
+      },
+      "HepG2": {
+        "r2": 0.1316,
+        "r": 0.3997,
+        "mse": 0.494
+      },
+      "Diff_K_minus_H": {
+        "r2": 0.0001,
+        "r": 0.3421,
+        "mse": 0.1524
+      }
+    },
+    "conditional_mu_pfmc2_64tf": {
+      "K562": {
+        "r2": 0.3217,
+        "r": 0.5729,
+        "mse": 0.1678
+      },
+      "HepG2": {
+        "r2": 0.1919,
+        "r": 0.4587,
+        "mse": 0.4597
+      },
+      "Diff_K_minus_H": {
+        "r2": 0.0042,
+        "r": 0.2339,
+        "mse": 0.1518
+      }
+    }
+  },
+  "partB_fewshot_unseen_wtc11": {
+    "N=100": {
+      "from_scratch_legnet": {
+        "r2": -0.0022,
+        "r": -0.0973,
+        "mse": 1.0427
+      },
+      "transfer_legnet_pure_head": {
+        "r2": 0.1752,
+        "r": 0.4347,
+        "mse": 0.8581
+      },
+      "transfer_cond_mu_statmech": {
+        "r2": 0.2045,
+        "r": 0.473,
+        "mse": 0.8276
+      },
+      "transfer_cond_mu_pfmc2_64tf": {
+        "r2": 0.1743,
+        "r": 0.4348,
+        "mse": 0.8591
+      }
+    },
+    "N=250": {
+      "from_scratch_legnet": {
+        "r2": -0.0098,
+        "r": -0.0981,
+        "mse": 1.0506
+      },
+      "transfer_legnet_pure_head": {
+        "r2": 0.1747,
+        "r": 0.4392,
+        "mse": 0.8587
+      },
+      "transfer_cond_mu_statmech": {
+        "r2": 0.1661,
+        "r": 0.4525,
+        "mse": 0.8676
+      },
+      "transfer_cond_mu_pfmc2_64tf": {
+        "r2": 0.2428,
+        "r": 0.5046,
+        "mse": 0.7878
+      }
+    }
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0
+  }
+}
