@@ -1,0 +1,53 @@
+{
+  "panel": "de Boer et al. 2019 (N=8,033 intact 80-bp, zero canonical overlap)",
+  "n_train": 4849,
+  "n_val": 1625,
+  "n_test": 1559,
+  "prixfixe_legnet_pure": {
+    "test_r2": 0.7576,
+    "pearson_r": 0.8724,
+    "spearman_rho": 0.8725,
+    "test_mse": 4.5303,
+    "params_per_model": 43681
+  },
+  "prixfixe_legnet_biophys": {
+    "test_r2": 0.7509,
+    "pearson_r": 0.8737,
+    "spearman_rho": 0.8725,
+    "test_mse": 4.6557,
+    "params_per_model": 47686
+  },
+  "multi_kmer_polyAT_ridge": {
+    "test_r2": 0.6811,
+    "pearson_r": 0.8253,
+    "spearman_rho": 0.8547,
+    "test_mse": 5.9597
+  },
+  "hybrid_pure_plus_mk": {
+    "test_r2": 0.7639,
+    "pearson_r": 0.8741,
+    "spearman_rho": 0.8755,
+    "test_mse": 4.4127,
+    "stack_weights": [
+      0.7413,
+      0.2311,
+      0.2688
+    ]
+  },
+  "hybrid_biophys_plus_mk": {
+    "test_r2": 0.7655,
+    "pearson_r": 0.875,
+    "spearman_rho": 0.8755,
+    "test_mse": 4.3821,
+    "stack_weights": [
+      0.7882,
+      0.1932,
+      0.4914
+    ]
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 1880.6,
+    "http_ms": 2928.53
+  }
+}
