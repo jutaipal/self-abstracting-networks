@@ -1,0 +1,196 @@
+{
+  "config": {
+    "n_train_1kb": 25000,
+    "n_val_500bp": 400,
+    "n_test_500bp": 800,
+    "channels": 96,
+    "blocks": 4,
+    "epochs": 12,
+    "batch_size": 64,
+    "device": "cuda"
+  },
+  "models": {
+    "fiberseq_pure_cnn_c96": {
+      "params": 250466,
+      "train_s": 601.2,
+      "locus": {
+        "m6a_bce": 0.33833,
+        "m6a_bp_r": 0.7054,
+        "acc50_pooled_r": 0.68168,
+        "acc50_per_win_mean_r": 0.64101,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": null,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.42627
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.13244,
+        "all_rho": 0.14299,
+        "strong_r": 0.17599,
+        "strong_sign_acc": 0.6522,
+        "low_d5mc_r": 0.16974
+      },
+      "single_mol_auroc": 0.78278,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.02087,
+        "all_rho": 0.06837,
+        "sign_acc": 0.5021,
+        "strong_n": 88,
+        "strong_r": 0.04561,
+        "strong_sign_acc": 0.5114
+      },
+      "top_learned_mu_tfs": null
+    },
+    "fiberseq_statmech_wide_c96": {
+      "params": 264511,
+      "train_s": 851.2,
+      "locus": {
+        "m6a_bce": 0.33728,
+        "m6a_bp_r": 0.71219,
+        "acc50_pooled_r": 0.68957,
+        "acc50_per_win_mean_r": 0.64521,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": 0.00206,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.44753
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.12137,
+        "all_rho": 0.15321,
+        "strong_r": 0.12511,
+        "strong_sign_acc": 0.6377,
+        "low_d5mc_r": 0.22605
+      },
+      "single_mol_auroc": 0.78164,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.06538,
+        "all_rho": 0.09042,
+        "sign_acc": 0.5436,
+        "strong_n": 88,
+        "strong_r": 0.07252,
+        "strong_sign_acc": 0.5682
+      },
+      "top_learned_mu_tfs": null
+    },
+    "fiberseq_ddg_121tf_1kx5_c96": {
+      "params": 281913,
+      "train_s": 1009.8,
+      "locus": {
+        "m6a_bce": 0.33727,
+        "m6a_bp_r": 0.71751,
+        "acc50_pooled_r": 0.70308,
+        "acc50_per_win_mean_r": 0.65061,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": -0.00716,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.46514
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.14716,
+        "all_rho": 0.16231,
+        "strong_r": 0.21903,
+        "strong_sign_acc": 0.6522,
+        "low_d5mc_r": 0.20331
+      },
+      "single_mol_auroc": 0.78435,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.08223,
+        "all_rho": 0.08814,
+        "sign_acc": 0.5187,
+        "strong_n": 88,
+        "strong_r": 0.11238,
+        "strong_sign_acc": 0.5682
+      },
+      "top_learned_mu_tfs": [
+        [
+          "ZBTB20",
+          0.819
+        ],
+        [
+          "ATF6B",
+          0.722
+        ],
+        [
+          "ESR2",
+          0.716
+        ],
+        [
+          "FOXO1",
+          0.684
+        ],
+        [
+          "SRF",
+          0.672
+        ],
+        [
+          "E2F8",
+          0.652
+        ],
+        [
+          "MSX1",
+          0.635
+        ],
+        [
+          "CTCF",
+          0.625
+        ],
+        [
+          "EMX1",
+          0.582
+        ],
+        [
+          "AR",
+          0.572
+        ],
+        [
+          "PAX4",
+          0.562
+        ],
+        [
+          "SOX12",
+          0.557
+        ]
+      ]
+    },
+    "hybrid_ensemble": {
+      "weights": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "locus": {
+        "m6a_bce": 0.33689,
+        "m6a_bp_r": 0.71801,
+        "acc50_pooled_r": 0.70086,
+        "acc50_per_win_mean_r": 0.64972,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": -0.00368,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.45968
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.14021,
+        "all_rho": 0.16453,
+        "strong_r": 0.17926,
+        "strong_sign_acc": 0.6522,
+        "low_d5mc_r": 0.21602
+      },
+      "single_mol_auroc": 0.78373,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.07671,
+        "all_rho": 0.08721,
+        "sign_acc": 0.5311,
+        "strong_n": 88,
+        "strong_r": 0.09814,
+        "strong_sign_acc": 0.5455
+      }
+    }
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0
+  }
+}
