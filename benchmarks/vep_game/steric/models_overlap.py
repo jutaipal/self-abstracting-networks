@@ -139,6 +139,9 @@ class MotifOccupancyNet(nn.Module):
         dinuc_l1: float = 2e-3,
         dinuc_l2: float = 2e-3,
         use_probound_ns: bool = False,
+        use_steric_syntax: bool = False,
+        syntax_channels: int = 24,
+        syntax_kernel: int = 11,
     ):
         super().__init__()
         self.out_dim = out_dim
@@ -155,6 +158,8 @@ class MotifOccupancyNet(nn.Module):
         self.dinuc_l1 = float(dinuc_l1)
         self.dinuc_l2 = float(dinuc_l2)
         self.use_probound_ns = use_probound_ns
+        self.use_steric_syntax = use_steric_syntax
+        self.dinuc_enabled: bool = True
         self.clash_scale: float = 1.0
         self.warmup_within_max: bool = False
         self.center_filters: bool = (init_pwms is None)
@@ -176,7 +181,7 @@ class MotifOccupancyNet(nn.Module):
                 'dinuc_rc_perm', torch.tensor(DINUC_RC_PERM_LIST, dtype=torch.long), persistent=False
             )
             if dinuc_sparse:
-                # Per-step sparsity gate initialized near 0.05 (sigmoid(-3.0)) so steps stay off
+                # Per-step sparsity gate initialized near 0.08 (sigmoid(-2.5)) so steps stay off
                 # unless gradient evidence overcomes the L1 gate penalty.
                 self.dinuc_gate_logits = nn.Parameter(torch.full((n_motifs, 1, width - 1), -2.5))
 
@@ -213,6 +218,13 @@ class MotifOccupancyNet(nn.Module):
                 self.coop_conv = nn.Conv1d(16, 16, kernel_size=11, padding=5, groups=16, bias=False)
                 self.coop_head = nn.Linear(16, out_dim, bias=False)
 
+        if use_steric_syntax:
+            # Lightweight RC-symmetric 2nd layer operating ONLY on sparse 3D-steric occupancy maps
+            # (never on raw overlapping k-mer soup), capturing local motif syntax & spacing.
+            self.syntax_conv = nn.Conv1d(n_motifs, syntax_channels, kernel_size=syntax_kernel, padding=syntax_kernel // 2)
+            self.syntax_head = nn.Linear(syntax_channels * 2, out_dim, bias=False)
+            nn.init.zeros_(self.syntax_head.weight)
+
     def effective_dinuc_weights(self) -> tuple[torch.Tensor, torch.Tensor | None]:
         """Return double-centered, optionally sparse-gated (M, 16, W-1) dinucleotide weights and gates."""
         w4 = self.dinuc_weight.view(self.M, 4, 4, self.width - 1)
@@ -224,7 +236,7 @@ class MotifOccupancyNet(nn.Module):
         return wd, None
 
     def regularization_loss(self) -> torch.Tensor:
-        if not self.use_admc2_dinuc:
+        if not self.use_admc2_dinuc or not self.dinuc_enabled:
             return self.conv.weight.new_zeros(())
         wd, gates = self.effective_dinuc_weights()
         reg = self.dinuc_l2 * (wd * wd).mean()
@@ -252,7 +264,7 @@ class MotifOccupancyNet(nn.Module):
             w = w - w.mean(dim=1, keepdim=True)
         filt = torch.cat([w, w.flip((1, 2))], dim=0)  # (2M, 4, W)
         scores = F.conv1d(x, filt)                     # (B, 2M, P)
-        if self.use_admc2_dinuc:
+        if self.use_admc2_dinuc and self.dinuc_enabled:
             wd, _ = self.effective_dinuc_weights()
             wd_rc = wd[:, self.dinuc_rc_perm, :].flip(2)
             filt_d = torch.cat([wd, wd_rc], dim=0)     # (2M, 16, W-1)
@@ -302,6 +314,13 @@ class MotifOccupancyNet(nn.Module):
                 u = self.coop_proj(p_strand_sum.transpose(1, 2)).transpose(1, 2)  # (B, 16, P)
                 nb = self.coop_conv(u)
                 out = out + self.coop_head((u * nb).sum(dim=2))
+        if self.use_steric_syntax:
+            p_occ = p[:, :M, :] + p[:, M:, :]  # (B, M, P)
+            hf = F.gelu(self.syntax_conv(p_occ))
+            hr = F.gelu(self.syntax_conv(p_occ.flip(2)))
+            sf = torch.cat([hf.mean(dim=2), hf.amax(dim=2)], dim=1)
+            sr = torch.cat([hr.mean(dim=2), hr.amax(dim=2)], dim=1)
+            out = out + self.syntax_head(0.5 * (sf + sr))
         return out
 
     @torch.no_grad()

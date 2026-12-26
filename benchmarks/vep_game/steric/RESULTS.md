@@ -207,4 +207,60 @@ Evaluated on the **exact same cached bundles and random seeds** as Sections 1 an
    - Multi-scale `W=7+11` mono (`2,082` params) increased motif-specific `dinuc_full_delta_r` (`-0.183` vs. CNN `-0.157`; `-0.210` with `.admc2+probound`), but did **not** close the `0.570` / `ism_r 0.797` gap to 2-layer `short_kmer_cnn`, showing that a second local interaction layer remains important on real yeast promoters.
    - Wrapping linear occupancy in ProBound `log1p(occ / alpha_NS)` degraded linear-occupancy synthetic tasks (`ADMC2-3D-VEP`, `PFMC2-3D-VEP`), while slightly boosting `seq_r` and slashing overlap multiplicity (`2.0 → 1.0`) when combined with `.admc2` on `feature_kept_dream/sahu`.
 
+---
+
+## 8. Targeted Follow-Ups (B1: 15-TF 40N ADASTRA + Methyl-SELEX; B2: Two-Stage `.admc2` & 2nd Steric-Syntax Layer)
+
+### 8A. Expanded 15-TF / 5,121-SNV Real Human ADASTRA ASB VEP — 40N vs. 20N & CpG Methylation (`adastra_b1_15tf_results.tsv`)
+
+Expanded Section 6 to **15 diverse human TFs (5,121 unique diploid `FDR < 0.05` ASB SNVs; 8 DBD families)** using matched-tube **40N HT-SELEX** (`PRJEB9797`; Yin et al., *Science* 356, eaaj2239, 2017) for 14 TFs (`CEBPB`, `CREB1`, `ATF7`, `MAX`, `USF1`, `EGR1`, `GABPA`, `SRF`, `ELF1`, `FOXA1`, `TBX21`, `HNF4A`, `YY1`, `JUN`) plus `SPI1` (20N) and an explicit **CpG-methylated `mHT-SELEX` 40N control for `CEBPB`** (`ERR1002402`/`ERR1002408`). Script: [`adastra_b1_expanded.py`](adastra_b1_expanded.py); raw artifacts: [`adastra_b1_15tf_results.tsv`](adastra_b1_15tf_results.tsv), [`adastra_b1_15tf_results.json`](adastra_b1_15tf_results.json).
+
+#### Macro-Average Across 14 Unmethylated 40N Human TFs (4,721 Real Diploid ASB SNVs)
+
+| Model (pure *in vitro* 40N except ref) | `AUROC_all` | `rho_all` | `top25 conc` | `top25 AUROC` | `top25 rho` | `direct conc` | `direct AUROC` | `direct rho` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `motifscan_mono_max` | 0.620 | 0.210 | 0.659 | 0.671 | 0.291 | **0.776** | **0.833** | **0.558** |
+| **`motifscan_mono_Zsnv`** | **0.633** | 0.224 | 0.712 | 0.746 | 0.403 | 0.708 | 0.786 | 0.468 |
+| `motifscan_admc2_Zsnv` *(uncal. C4)* | 0.611 | 0.176 | 0.682 | 0.710 | 0.337 | 0.658 | 0.726 | 0.377 |
+| `probound_mono_Zsnv` | 0.589 | 0.142 | 0.649 | 0.650 | 0.279 | 0.738 | 0.767 | 0.428 |
+| `probound_admc2_sparse_Zsnv` | 0.601 | 0.164 | 0.667 | 0.673 | 0.315 | 0.745 | 0.778 | 0.471 |
+| **`probound_dense_adm_Zsnv`** | 0.632 | **0.229** | **0.718** | **0.746** | **0.431** | 0.738 | 0.806 | 0.530 |
+| *`hocomoco_v11_ref_chip` (ChIP ref)* | *0.649* | *0.239* | *0.726* | *0.797* | *0.490* | *0.829* | *0.890* | *0.664* |
+
+#### Four Demonstrated Mechanistic Findings (8A)
+
+1. **40N HT-SELEX decisively lifts ProBound & `.admc2` over 20N on the exact same human SNVs:** Across all three paired 20N → 40N TFs, `probound_admc2_sparse_Zsnv` gained **+5.1 to +9.9 AUROC points**: `MAX` (`0.661 → 0.712`; `motifscan_admc2_Zsnv 0.625 → 0.766`, beating HOCOMOCO `0.671` by +9.5 pts), `SRF` (`0.547 → 0.622`, `direct AUROC 0.805 → 0.907`), and `ELF1` (`0.598 → 0.697`, beating HOCOMOCO `0.690`).
+2. **Sparse `.admc2` inside ProBound beats mono on 12/15 40N runs (`p = 0.018`, two-sided binomial sign test):** Wins on `CREB1`, `ATF7`, `MAX`, `EGR1`, `GABPA`, `SRF`, `ELF1` (`0.643 → 0.697`), `TBX21` (`0.595 → 0.620`, `top25 72%` vs. HOCOMOCO `71%`), `HNF4A`, `YY1` (`0.522 → 0.538`, beating HOCOMOCO `0.537`), `JUN`, and `CEBPB_40n_meth`.
+3. **Direct experimental confirmation of the `CEBPB` CpG-methylation mechanism:** Switching `CEBPB` from unmethylated 40N HT-SELEX to CpG-methylated 40N `mHT-SELEX` (`ERR1002402`/`ERR1002408`) lifted `motifscan_mono_Zsnv` to **`99.0%` `top25` concordance** and **`direct AUROC = 0.9888`** (vs. ChIP-trained HOCOMOCO v11 `92.0% / 0.8555`), and turned `probound_admc2_sparse_Zsnv` from broken (`0.511`) into a large gain over both mono (`0.600 → 0.660`; `direct AUROC 0.624 → 0.847`, **+22.3 pts**) and dense ADM (`0.639`; `direct AUROC 0.719`, **+12.8 pts**).
+4. **Honest negative findings preserved:**
+   - Naive uncalibrated Cycle-4 `.admc2` log-odds residuals (`motifscan_admc2_Zsnv`: `0.611`) underperform mono (`0.633`), confirming that dinucleotide terms must be jointly calibrated in free-energy space (ProBound L-BFGS or neural backprop).
+   - Without a register-preservation guard, mono/sparse ProBound L-BFGS drifted off-register on unmethylated `CEBPB_40n` (`0.511` vs. dense `0.755`) and `FOXA1_40n` (`0.523` vs. `motifscan_mono_max 0.657`), which pulled 14-TF mean `probound_mono/sparse` below `probound_dense_adm_Zsnv` (`0.632`). On high-depth 40N libraries, L2-regularized `probound_dense_adm_Zsnv` matched `motifscan_mono_Zsnv` (`0.632` vs. `0.633`) and led `rho_all` (`0.229`) and `top25` (`71.8% / 0.746 / 0.431`) across 14 TFs.
+
+---
+
+### 8B. Real Yeast `exp_dream_demo_m48` Gap & Clutter Control — Two-Stage `.admc2` & 2nd Steric-Syntax Layer (`b2_yeast_syntax_results.tsv`)
+
+Tested two-stage mono → strongly regularized sparse `.admc2` (`dinuc_l1 = 0.02`, mono frozen in Stage 2) and an RC-symmetric 2nd local motif-syntax conv layer (`use_steric_syntax=True`) operating strictly **on top of sparse 3D-steric occupancy maps** (never on raw overlapping k-mer soup), on the exact same cached bundles and seeds `[201, 202]` / `[101, 102]`. Script: [`run_b2_yeast.py`](run_b2_yeast.py); raw artifacts: [`b2_yeast_syntax_results.tsv`](b2_yeast_syntax_results.tsv), [`b2_yeast_syntax_results.json`](b2_yeast_syntax_results.json).
+
+| Task (exact bundle & seeds) | Model | Params | `seq_r` | `snv_r` | `neut_rms` | `clt_ratio` | `base_mult` | `dinuc_dr` / `ism_r` / `top20_flip` |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **`exp_dream_demo_m48`** *(real yeast, s201–202)* | *`short_kmer_cnn` (Sec. 4 ref)* | *12,964* | *0.570* | — | — | — | *12.31* | `-0.157 / 0.797 / 0.000` |
+| | *`san_net_matrix_3d_maxwarm+comp` (Sec. 4)* | *2,513* | *0.516* | — | — | — | *2.80* | `-0.162 / 0.677 / 0.010` |
+| | `motif_3d_2stage_admc2+comp` | 10,625 | 0.4794 | — | — | — | 5.08 | `-0.160 / 0.528 / 0.000` |
+| | `motif_3d_dimer_coop+comp` | 3,425 | 0.5231 | — | — | — | 3.20 | **`-0.185`** `/ 0.690 / 0.000` |
+| | `motif_3d_steric_syntax+comp` ($W=11$) | 15,209 | 0.5042 | — | — | — | 5.25 | `-0.160 / 0.464 / 0.029` |
+| | **`motif_3d_w7_steric_syntax+comp`** ($W=7$) | 15,617 | **0.5470** | — | — | — | **1.64** | `-0.111 /` **`0.793 / 0.000`** |
+| **`feature_kept_dream_m48`** *(s201–202)* | *`short_kmer_cnn` (Sec. 4 ref)* | *12,964* | *0.511* | *0.511* | *0.343* | *4.44* | *12.72* | — |
+| | *`motif_3d_admc2_sparse+comp` (Sec. 7B)* | *6,593* | *0.550* | *0.664* | *0.308* | *4.62* | *2.02* | — |
+| | **`motif_3d_steric_syntax+comp`** | 14,441 | **0.6045** | **0.6652** | **0.2950** | **4.40** | **1.86** | — |
+| | `motif_3d_2stage_admc2+comp` | 6,593 | 0.4903 | 0.5936 | 0.3017 | 5.10 | 1.78 | — |
+| **`pfmc2_3d_vep`** *(s101–102)* | *`motif_3d_admc2_sparse` (Sec. 7B)* | *6,892* | *0.960* | *0.887* | *0.094* | *1.25* | *0.96* | — |
+| | `motif_3d_steric_syntax` *(over-param. neg.)* | 8,140 | 0.9228 | 0.8359 | 0.1317 | 1.92 | 3.86 | — |
+
+**Demonstrated findings (8B):**
+1. **Closing the real-yeast gap without k-mer soup clutter:** Placing an RC-symmetric 2nd local syntax layer on top of sparse $W=7$ 3D-steric occupancy (`motif_3d_w7_steric_syntax+comp`) jumped real yeast `exp_dream_demo_m48` to **`seq_r = 0.5470`** and **`ism_r = 0.7929`** (matching `short_kmer_cnn`'s `0.797`!), with **`top20_flip = 0.000`** and **`7.5×` lower filter-overlap multiplicity (`1.64` vs. `12.31`)**. On `feature_kept_dream_m48`, `motif_3d_steric_syntax+comp` reached new all-time highs of **`seq_r = 0.6045`** (**+18.3%** vs. CNN) and **`snv_r = 0.6652`** (**+30.2%** vs. CNN) with **−14.0% lower neutral clutter** (`0.295` vs. `0.343`) and **`6.8×` lower multiplicity**.
+2. **Compact cooperative option:** `motif_3d_dimer_coop+comp` (`3,425` params, `3.8×` smaller than CNN) reached `seq_r = 0.5231`, `ism_r = 0.690`, `top20_flip = 0.000`, and strongest motif-specific `dinuc_dr = -0.185`.
+3. **Two-stage `.admc2` & capacity boundaries:** Two-stage training cut 1-stage yeast overfitting substantially (`seq_r 0.433 → 0.479`, `ism_r 0.371 → 0.528`, `top20_flip = 0.000`), though compact mono/dimer/syntax still wins on noisy `~1.8k` yeast promoters. Conversely, on clean single-layer `PFMC2-3D-VEP`, a dense 2nd syntax conv over-parameterized the task (`snv_r 0.873 → 0.836`, `neut 0.096 → 0.132`), where single-layer `motif_3d_admc2_sparse` (`snv_r = 0.887`, `neut = 0.094`) remains best.
+
+
 

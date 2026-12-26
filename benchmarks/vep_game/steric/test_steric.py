@@ -165,6 +165,16 @@ class TestStericGeometryAndVep(unittest.TestCase):
         ).eval()
         self.assertLess(float((ms(x) - ms(x_rc)).abs().max().item()), 1e-5)
 
+        # 2nd local steric-syntax layer RC invariance
+        syn = MotifOccupancyNet(
+            out_dim=3, n_motifs=6, width=10, mode='3d_learned',
+            use_steric_syntax=True, syntax_channels=8, syntax_kernel=7,
+        )
+        with torch.no_grad():
+            syn.syntax_head.weight.normal_(0.0, 0.3)
+        syn.eval()
+        self.assertLess(float((syn(x) - syn(x_rc)).abs().max().item()), 1e-5)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
