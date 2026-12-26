@@ -32,6 +32,22 @@ from pfmc2_geometry import (
 )
 
 
+def resolve_device(device: torch.device | str = 'auto') -> torch.device:
+    if isinstance(device, torch.device):
+        return device
+    if str(device).lower() == 'auto':
+        return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    return torch.device(device)
+
+
+def model_device(model: nn.Module) -> torch.device:
+    for p in model.parameters():
+        return p.device
+    for b in model.buffers():
+        return b.device
+    return torch.device('cpu')
+
+
 def seqs_to_onehot(seqs: list[str], device: torch.device | str = 'cpu') -> torch.Tensor:
     lut = np.zeros(128, dtype=np.int64)
     lut[ord('A')] = 0
@@ -41,6 +57,42 @@ def seqs_to_onehot(seqs: list[str], device: torch.device | str = 'cpu') -> torch
     arr = np.stack([lut[np.frombuffer(s.encode('ascii'), dtype=np.uint8)] for s in seqs], axis=0)
     t = torch.as_tensor(arr, dtype=torch.long, device=device)
     return F.one_hot(t, num_classes=4).permute(0, 2, 1).to(torch.float32)
+
+
+@torch.no_grad()
+def predict_batched(
+    model: nn.Module,
+    seqs: list[str],
+    batch_size: int = 512,
+    device: torch.device | str | None = None,
+) -> np.ndarray:
+    """Chunked GPU/CPU inference from raw DNA strings to float64 numpy array."""
+    if not seqs:
+        return np.zeros((0, 0), dtype=np.float64)
+    dev = model_device(model) if device is None else resolve_device(device)
+    model.eval()
+    outs: list[np.ndarray] = []
+    for i in range(0, len(seqs), batch_size):
+        x = seqs_to_onehot(seqs[i:i + batch_size], device=dev)
+        outs.append(model(x).detach().cpu().numpy().astype(np.float64))
+    return np.concatenate(outs, axis=0)
+
+
+@torch.no_grad()
+def predict_tensor_batched(
+    model: nn.Module,
+    x: torch.Tensor,
+    batch_size: int = 512,
+    device: torch.device | str | None = None,
+) -> np.ndarray:
+    """Chunked GPU/CPU inference from a CPU or GPU one-hot tensor to float64 numpy array."""
+    dev = model_device(model) if device is None else resolve_device(device)
+    model.eval()
+    outs: list[np.ndarray] = []
+    for i in range(0, x.shape[0], batch_size):
+        xb = x[i:i + batch_size].to(dev, non_blocking=True)
+        outs.append(model(xb).detach().cpu().numpy().astype(np.float64))
+    return np.concatenate(outs, axis=0)
 
 
 def _compute_base_multiplicity(act_2m: torch.Tensor, width: int, seq_len: int, thr: float = 0.1) -> torch.Tensor:

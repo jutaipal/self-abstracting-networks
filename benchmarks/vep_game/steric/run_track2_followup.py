@@ -41,6 +41,8 @@ from models_overlap import (  # noqa: E402
     MotifOccupancyNet,
     SanMatrixNet,
     ShortKmerCNN,
+    predict_batched,
+    resolve_device,
     seqs_to_onehot,
 )
 from run_track1 import compute_overlap_clutter_corr, train_one  # noqa: E402
@@ -176,6 +178,8 @@ def main() -> None:
     p.add_argument('--epochs', type=int, default=40)
     p.add_argument('--lr', type=float, default=1.2e-2)
     p.add_argument('--seeds', type=int, nargs='+', default=[201, 202])
+    p.add_argument('--device', type=str, default='auto')
+    p.add_argument('--eval-batch-size', type=int, default=512)
     p.add_argument('--resume', action='store_true')
     p.add_argument('--tasks', nargs='+', default=[
         'exp_dream_demo_m48',
@@ -195,6 +199,8 @@ def main() -> None:
     args = p.parse_args()
     args.work_dir.mkdir(parents=True, exist_ok=True)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    dev = resolve_device(args.device)
+    print(f'[run_track2_followup] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
     task_specs = {
         'exp_dream_demo_m48': dict(
@@ -261,11 +267,11 @@ def main() -> None:
                                                     n_motifs=spec['n_motifs'], width=spec['width'])
                 n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
                 tr_info = train_one(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd,
-                                    epochs=spec['epochs'], lr=args.lr, staged_steric=staged)
+                                    epochs=spec['epochs'], lr=args.lr, staged_steric=staged,
+                                    device=dev, eval_batch_size=args.eval_batch_size)
 
                 def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
-                    with torch.no_grad():
-                        raw = _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
+                    raw = predict_batched(_m, seqs, batch_size=args.eval_batch_size)
                     return raw * ys_np + ym_np
 
                 ev = evaluate_native(bundle, predict_fn, predictor_name=f'{tname}_{mname}_s{sd}')

@@ -43,6 +43,9 @@ from models_overlap import (  # noqa: E402
     MultiScaleMotifOccupancyNet,
     ShortKmerCNN,
     _onehot_to_dinuc,
+    predict_batched,
+    predict_tensor_batched,
+    resolve_device,
     seqs_to_onehot,
 )
 from pfmc2_geometry import build_3d_clash_kernel, competitive_occupancy_torch, load_tfin3d_clean_atlas  # noqa: E402
@@ -348,7 +351,10 @@ def run_2a_admc2_3d_vep(
     epochs: int = 40,
     lr: float = 1.2e-2,
     resume: bool = True,
+    device: torch.device | str = 'auto',
+    eval_batch_size: int = 512,
 ) -> None:
+    dev = resolve_device(device)
     print('\n=== 2A: ADMC2-3D-VEP (Coupled Dinucleotide + 3D Steric Ground Truth) ===', flush=True)
     ds = build_admc2_3d_dataset(seed=7701)
     kinds = np.array(ds['var_kinds'])
@@ -407,12 +413,15 @@ def run_2a_admc2_3d_vep(
                     use_admc2_dinuc=True, dinuc_sparse=True, dinuc_l1=2e-3, dinuc_l2=2e-3, use_probound_ns=True,
                 ), 'maxwarm'
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-            tr = train_one(model, ds['x_tr'], y_tr_n, ds['x_va'], y_va_n, seed=sd, epochs=epochs, lr=lr, staged_steric=staged)
+            tr = train_one(
+                model, ds['x_tr'], y_tr_n, ds['x_va'], y_va_n, seed=sd, epochs=epochs, lr=lr,
+                staged_steric=staged, device=dev, eval_batch_size=eval_batch_size,
+            )
+            p_te = predict_tensor_batched(model, ds['x_te'], batch_size=eval_batch_size) * ys_np + ym_np
+            p_ur = predict_tensor_batched(model, x_uniq_r, batch_size=eval_batch_size) * ys_np + ym_np
+            p_al = predict_tensor_batched(model, x_alts, batch_size=eval_batch_size) * ys_np + ym_np
             with torch.no_grad():
-                p_te = model(ds['x_te']).numpy().astype(np.float64) * ys_np + ym_np
-                p_ur = model(x_uniq_r).numpy().astype(np.float64) * ys_np + ym_np
-                p_al = model(x_alts).numpy().astype(np.float64) * ys_np + ym_np
-                diag = model.overlap_diagnostics(ds['x_te'][:128])
+                diag = model.overlap_diagnostics(ds['x_te'][:128].to(dev))
             rmap = dict(zip(uniq_refs, p_ur))
             p_rf = np.vstack([rmap[s] for s in ds['var_refs']])
             d_pred = p_al - p_rf
@@ -510,30 +519,35 @@ def run_2b_existing_bundles(
     suites: list[str],
     lr: float = 1.2e-2,
     resume: bool = True,
+    device: torch.device | str = 'auto',
+    eval_batch_size: int = 512,
+    seeds_override: list[int] | None = None,
+    epochs_override: int | None = None,
 ) -> None:
+    dev = resolve_device(device)
     all_specs = {
         'pfmc2': dict(
             name='pfmc2_3d_vep',
             bundle_dir=pfmc2_dir,
-            n_motifs=24, width=14, epochs=45, seeds=[101, 102], run_ism=False,
+            n_motifs=24, width=14, epochs=epochs_override or 45, seeds=seeds_override or [101, 102], run_ism=False,
             models=['motif_3d_mono', 'motif_3d_admc2_sparse', 'motif_3d_admc2_dense', 'motif_3d_probound_ns'],
         ),
         'fk_dream': dict(
             name='feature_kept_dream_m48',
             bundle_dir=work_dir / 'feature_kept_dream',
-            n_motifs=48, width=7, epochs=40, seeds=[201, 202], run_ism=False,
+            n_motifs=48, width=7, epochs=epochs_override or 40, seeds=seeds_override or [201, 202], run_ism=False,
             models=['motif_3d_admc2_sparse+comp', 'motif_3d_probound_ns+comp', 'motif_3d_admc2_probound+comp'],
         ),
         'fk_sahu': dict(
             name='feature_kept_sahu_m48',
             bundle_dir=work_dir / 'feature_kept_sahu',
-            n_motifs=48, width=7, epochs=40, seeds=[201, 202], run_ism=False,
+            n_motifs=48, width=7, epochs=epochs_override or 40, seeds=seeds_override or [201, 202], run_ism=False,
             models=['motif_3d_admc2_sparse+comp', 'motif_3d_probound_ns+comp', 'motif_3d_admc2_probound+comp'],
         ),
         'yeast': dict(
             name='exp_dream_demo_m48',
             bundle_dir=work_dir / 'exp_dream_demo',
-            n_motifs=48, width=11, epochs=40, seeds=[201, 202], run_ism=True,
+            n_motifs=48, width=11, epochs=epochs_override or 40, seeds=seeds_override or [201, 202], run_ism=True,
             models=[
                 'motif_3d_admc2_sparse+comp',
                 'motif_3d_probound_ns+comp',
@@ -574,11 +588,13 @@ def run_2b_existing_bundles(
                 torch.manual_seed(sd)
                 model, staged = make_track2b_model(mname, bundle.output_dim, sp['n_motifs'], sp['width'])
                 n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                tr = train_one(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs=sp['epochs'], lr=lr, staged_steric=staged)
+                tr = train_one(
+                    model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs=sp['epochs'], lr=lr,
+                    staged_steric=staged, device=dev, eval_batch_size=eval_batch_size,
+                )
 
                 def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
-                    with torch.no_grad():
-                        raw = _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
+                    raw = predict_batched(_m, seqs, batch_size=eval_batch_size)
                     return raw * ys_np + ym_np
 
                 ev = evaluate_native(bundle, predict_fn, predictor_name=f'{tname}_{mname}_s{sd}')
@@ -619,31 +635,37 @@ def run_2b_existing_bundles(
 
 def main() -> None:
     p = argparse.ArgumentParser(description='Track 2: Sparse ADMC2 + ProBound NS + Multi-scale 3D Steric VEP')
-    p.add_argument(
-        '--work-dir',
-        type=Path,
-        default=Path('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ad9c70b3-dcbe-4db2-a0ae-8f4c551a3924/scratch/track2_bundles'),
-    )
-    p.add_argument(
-        '--pfmc2-dir',
-        type=Path,
-        default=Path('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ad9c70b3-dcbe-4db2-a0ae-8f4c551a3924/scratch/pfmc2_3d_vep'),
-    )
+    p.add_argument('--work-dir', type=Path, default=HERE / 'work' / 'track2_bundles')
+    p.add_argument('--pfmc2-dir', type=Path, default=HERE / 'work' / 'pfmc2_3d_vep')
     p.add_argument('--out-dir', type=Path, default=HERE)
     p.add_argument('--suites', nargs='+', default=['2a', 'pfmc2', 'fk_dream', 'fk_sahu', 'yeast'])
     p.add_argument('--seeds-2a', type=int, nargs='+', default=[301, 302])
     p.add_argument('--epochs-2a', type=int, default=40)
+    p.add_argument('--seeds-2b', type=int, nargs='+', default=None)
+    p.add_argument('--epochs-2b', type=int, default=None)
+    p.add_argument('--device', type=str, default='auto')
+    p.add_argument('--eval-batch-size', type=int, default=512)
     p.add_argument('--no-resume', action='store_true')
     args = p.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    dev = resolve_device(args.device)
+    print(f'[run_admc2_probound_vep] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
     out_json = args.out_dir / 'admc2_probound_vep_results.json'
     state = json.loads(out_json.read_text()) if (not args.no_resume and out_json.exists()) else dict(track_2a=[], track_2b=[])
     t0 = time.perf_counter()
     if '2a' in args.suites:
-        run_2a_admc2_3d_vep(args.out_dir, state, seeds=args.seeds_2a, epochs=args.epochs_2a, resume=(not args.no_resume))
+        run_2a_admc2_3d_vep(
+            args.out_dir, state, seeds=args.seeds_2a, epochs=args.epochs_2a,
+            resume=(not args.no_resume), device=dev, eval_batch_size=args.eval_batch_size,
+        )
     sub_2b = [s for s in args.suites if s != '2a']
     if sub_2b:
-        run_2b_existing_bundles(args.out_dir, state, args.work_dir, args.pfmc2_dir, suites=sub_2b, resume=(not args.no_resume))
+        run_2b_existing_bundles(
+            args.out_dir, state, args.work_dir, args.pfmc2_dir, suites=sub_2b,
+            resume=(not args.no_resume), device=dev, eval_batch_size=args.eval_batch_size,
+            seeds_override=args.seeds_2b, epochs_override=args.epochs_2b,
+        )
     print(f'\nCompleted suites {args.suites} in {time.perf_counter() - t0:.1f}s.', flush=True)
 
 

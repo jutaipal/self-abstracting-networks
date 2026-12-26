@@ -32,7 +32,11 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-TFIN3D_PFMC2 = Path('/home/antigravity/jutaipal/TFin3D/pfmc2')
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from pfmc2_geometry import default_tfin3d_repo  # noqa: E402
+
+TFIN3D_PFMC2 = default_tfin3d_repo() / 'pfmc2'
 if str(TFIN3D_PFMC2) not in sys.path:
     sys.path.insert(0, str(TFIN3D_PFMC2))
 

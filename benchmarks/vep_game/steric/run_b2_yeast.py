@@ -32,8 +32,14 @@ for d in (str(VEP_DIR), str(HERE)):
         sys.path.insert(0, d)
 
 from evaluator import evaluate_native  # noqa: E402
-from models_overlap import DinucCompWrapper, MotifOccupancyNet, seqs_to_onehot  # noqa: E402
-from run_track1 import compute_overlap_clutter_corr, train_one  # noqa: E402
+from models_overlap import (  # noqa: E402
+    DinucCompWrapper,
+    MotifOccupancyNet,
+    predict_batched,
+    resolve_device,
+    seqs_to_onehot,
+)
+from run_track1 import _eval_mse_batched, compute_overlap_clutter_corr, train_one  # noqa: E402
 from run_track2 import _load_split, _summarize_task  # noqa: E402
 from run_track2_followup import _build_real_ism_panel, _compute_ism_stability  # noqa: E402
 from schema import load_bundle  # noqa: E402
@@ -58,15 +64,23 @@ def train_two_stage_admc2(
     lr_s1: float = 1.2e-2,
     lr_s2: float = 4e-3,
     batch_size: int = 128,
+    device: torch.device | str = 'auto',
+    eval_batch_size: int = 512,
 ) -> dict:
     """Stage 1: pure mono + 3D steric maxwarm. Stage 2: unlock strongly regularized sparse ADMC2."""
+    dev = resolve_device(device)
+    if dev.type == 'cuda':
+        torch.cuda.synchronize()
     t0 = time.perf_counter()
     _set_dinuc_enabled(model, False)
-    s1 = train_one(model, x_tr, y_tr, x_va, y_va, seed=seed, epochs=epochs_s1, lr=lr_s1, staged_steric='maxwarm')
+    s1 = train_one(
+        model, x_tr, y_tr, x_va, y_va, seed=seed, epochs=epochs_s1, lr=lr_s1,
+        staged_steric='maxwarm', device=dev, eval_batch_size=eval_batch_size,
+    )
 
-    # Save Stage 1 state so Stage 2 only wins if validation MSE improves!
+    # Save Stage 1 state on CPU so Stage 2 only wins if validation MSE improves!
     best_val = float(s1['best_val_mse'])
-    best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+    best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     best_stage = 1
 
     # Stage 2: enable sparse ADMC2, freeze mono conv filters so dinucleotides only learn true residuals!
@@ -85,31 +99,35 @@ def train_two_stage_admc2(
         perm = torch.randperm(n)
         for i in range(0, n, batch_size):
             idx = perm[i:i + batch_size]
+            xb = x_tr[idx].to(dev, non_blocking=True)
+            yb = y_tr[idx].to(dev, non_blocking=True)
             opt.zero_grad(set_to_none=True)
-            loss = F.mse_loss(model(x_tr[idx]), y_tr[idx]) + model.regularization_loss()
+            loss = F.mse_loss(model(xb), yb) + model.regularization_loss()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 5.0)
             opt.step()
         sched.step()
         if ep % 2 == 0 or ep == epochs_s2:
             model.eval()
-            with torch.no_grad():
-                v_loss = float(F.mse_loss(model(x_va), y_va).item())
+            v_loss = _eval_mse_batched(model, x_va, y_va, dev, batch_size=eval_batch_size)
             if v_loss < best_val:
                 best_val = v_loss
-                best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 best_stage = 2
 
     if hasattr(tgt, 'conv'):
         tgt.conv.weight.requires_grad_(True)
-    model.load_state_dict(best_state)
+    model.load_state_dict({k: v.to(dev) for k, v in best_state.items()})
     _set_dinuc_enabled(model, best_stage == 2)
     model.eval()
+    if dev.type == 'cuda':
+        torch.cuda.synchronize()
     return dict(
         train_s=round(time.perf_counter() - t0, 3),
         best_val_mse=round(best_val, 5),
         best_epoch=epochs_s1 if best_stage == 1 else (epochs_s1 + epochs_s2),
         best_stage=best_stage,
+        device=str(dev),
     )
 
 
@@ -158,24 +176,23 @@ def make_b2_model(name: str, out_dim: int, n_motifs: int, width: int) -> tuple[n
 
 def main() -> None:
     p = argparse.ArgumentParser(description='B2: Yeast two-stage ADMC2 & 2nd steric-syntax layer evaluation')
-    p.add_argument(
-        '--work-dir',
-        type=Path,
-        default=Path('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ad9c70b3-dcbe-4db2-a0ae-8f4c551a3924/scratch/track2_bundles'),
-    )
-    p.add_argument(
-        '--pfmc2-dir',
-        type=Path,
-        default=Path('/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ad9c70b3-dcbe-4db2-a0ae-8f4c551a3924/scratch/pfmc2_3d_vep'),
-    )
+    p.add_argument('--work-dir', type=Path, default=HERE / 'work' / 'track2_bundles')
+    p.add_argument('--pfmc2-dir', type=Path, default=HERE / 'work' / 'pfmc2_3d_vep')
     p.add_argument('--out-dir', type=Path, default=HERE)
+    p.add_argument('--seeds', type=int, nargs='+', default=None)
+    p.add_argument('--epochs', type=int, default=None)
+    p.add_argument('--device', type=str, default='auto')
+    p.add_argument('--eval-batch-size', type=int, default=512)
     args = p.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    dev = resolve_device(args.device)
+    print(f'[run_b2_yeast] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
     specs = [
         dict(
             name='exp_dream_demo_m48',
             bundle_dir=args.work_dir / 'exp_dream_demo',
-            n_motifs=48, width=11, epochs=40, seeds=[201, 202], run_ism=True,
+            n_motifs=48, width=11, epochs=args.epochs or 40, seeds=args.seeds or [201, 202], run_ism=True,
             models=[
                 'motif_3d_2stage_admc2+comp',
                 'motif_3d_dimer_coop+comp',
@@ -186,13 +203,13 @@ def main() -> None:
         dict(
             name='feature_kept_dream_m48',
             bundle_dir=args.work_dir / 'feature_kept_dream',
-            n_motifs=48, width=7, epochs=40, seeds=[201, 202], run_ism=False,
+            n_motifs=48, width=7, epochs=args.epochs or 40, seeds=args.seeds or [201, 202], run_ism=False,
             models=['motif_3d_steric_syntax+comp', 'motif_3d_2stage_admc2+comp'],
         ),
         dict(
             name='pfmc2_3d_vep',
             bundle_dir=args.pfmc2_dir,
-            n_motifs=24, width=14, epochs=45, seeds=[101, 102], run_ism=False,
+            n_motifs=24, width=14, epochs=args.epochs or 45, seeds=args.seeds or [101, 102], run_ism=False,
             models=['motif_3d_steric_syntax'],
         ),
     ]
@@ -228,13 +245,18 @@ def main() -> None:
                 model, mode = make_b2_model(mname, bundle.output_dim, sp['n_motifs'], sp['width'])
                 n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
                 if mode == 'two_stage':
-                    tr = train_two_stage_admc2(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs_s1=sp['epochs'], epochs_s2=20)
+                    tr = train_two_stage_admc2(
+                        model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs_s1=sp['epochs'], epochs_s2=20,
+                        device=dev, eval_batch_size=args.eval_batch_size,
+                    )
                 else:
-                    tr = train_one(model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs=sp['epochs'], lr=1.2e-2, staged_steric=mode)
+                    tr = train_one(
+                        model, x_tr, y_tr_n, x_va, y_va_n, seed=sd, epochs=sp['epochs'], lr=1.2e-2,
+                        staged_steric=mode, device=dev, eval_batch_size=args.eval_batch_size,
+                    )
 
                 def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
-                    with torch.no_grad():
-                        raw = _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
+                    raw = predict_batched(_m, seqs, batch_size=args.eval_batch_size)
                     return raw * ys_np + ym_np
 
                 ev = evaluate_native(bundle, predict_fn, predictor_name=f'{tname}_{mname}_s{sd}')

@@ -39,6 +39,9 @@ from models_overlap import (  # noqa: E402
     MotifOccupancyNet,
     SanMatrixNet,
     ShortKmerCNN,
+    model_device,
+    predict_batched,
+    resolve_device,
     seqs_to_onehot,
 )
 from pfmc2_geometry import Pfmc2Motif, build_3d_clash_kernel  # noqa: E402
@@ -139,18 +142,37 @@ def make_model(
     if name == 'motif_1d_steric_maxwarm':
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='1d_steric',
                                  max_dp=8, n_iters=2, footprint_1d_half=6), 'maxwarm'
-    if name == 'motif_3d_learned_maxwarm':
+    if name in ('motif_3d_learned_maxwarm', 'motif_3d_learned_staged'):
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=n_motifs, width=width, mode='3d_learned',
                                  max_dp=8, n_iters=2), 'maxwarm'
-    if name == 'motif_3d_pfmc2_prior_maxwarm':
+    if name in ('motif_3d_pfmc2_prior_maxwarm', 'motif_3d_pfmc2_prior_staged'):
         return MotifOccupancyNet(out_dim=out_dim, n_motifs=len(pfmc2_pwms), width=width, mode='3d_pfmc2',
                                  max_dp=8, n_iters=2, fixed_clash_kernel=pfmc2_clash), 'maxwarm'
     if name == 'san_net_matrix':
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width, use_3d_steric=False), 'none'
-    if name == 'san_net_matrix_3d_maxwarm':
+    if name in ('san_net_matrix_3d_maxwarm', 'san_net_matrix_3d_staged'):
         return SanMatrixNet(out_dim=out_dim, anchor=anchor, n_motifs=n_motifs, width=width,
                             use_3d_steric=True, max_dp=8, n_iters=2), 'maxwarm'
     raise ValueError(f'Unknown model: {name}')
+
+
+def _eval_mse_batched(
+    model: nn.Module,
+    x: torch.Tensor,
+    y: torch.Tensor,
+    dev: torch.device,
+    batch_size: int = 512,
+) -> float:
+    total_se = 0.0
+    total_el = 0
+    with torch.no_grad():
+        for i in range(0, x.shape[0], batch_size):
+            xb = x[i:i + batch_size].to(dev, non_blocking=True)
+            yb = y[i:i + batch_size].to(dev, non_blocking=True)
+            diff = model(xb) - yb
+            total_se += float((diff * diff).sum().item())
+            total_el += int(diff.numel())
+    return total_se / max(1, total_el)
 
 
 def train_one(
@@ -165,6 +187,8 @@ def train_one(
     lr: float = 1.2e-2,
     weight_decay: float = 1e-4,
     staged_steric: str | bool = 'none',
+    device: torch.device | str = 'auto',
+    eval_batch_size: int = 512,
 ) -> dict:
     if staged_steric is True:
         staged_steric = 'unconstrained_warm'
@@ -172,6 +196,8 @@ def train_one(
         staged_steric = 'none'
     torch.manual_seed(seed)
     np.random.seed(seed)
+    dev = resolve_device(device)
+    model.to(dev)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
@@ -182,6 +208,8 @@ def train_one(
     best_epoch = 0
     warm_end = max(1, (2 * epochs) // 5)
     ramp_end = max(warm_end + 1, (3 * epochs) // 5)
+    if dev.type == 'cuda':
+        torch.cuda.synchronize()
     t0 = time.perf_counter()
 
     for ep in range(1, epochs + 1):
@@ -210,9 +238,11 @@ def train_one(
         perm = torch.randperm(n)
         for i in range(0, n, batch_size):
             idx = perm[i:i + batch_size]
+            xb = x_tr[idx].to(dev, non_blocking=True)
+            yb = y_tr[idx].to(dev, non_blocking=True)
             opt.zero_grad(set_to_none=True)
-            pred = model(x_tr[idx])
-            loss = F.mse_loss(pred, y_tr[idx])
+            pred = model(xb)
+            loss = F.mse_loss(pred, yb)
             if hasattr(model, 'regularization_loss'):
                 loss = loss + model.regularization_loss()
             loss.backward()
@@ -224,28 +254,35 @@ def train_one(
         can_select = (staged_steric == 'none') or (staged_steric == 'maxwarm' and ep > warm_end) or (ep >= ramp_end)
         if can_select and (ep % 2 == 0 or ep == epochs):
             model.eval()
-            with torch.no_grad():
-                v_loss = float(F.mse_loss(model(x_va), y_va).item())
+            v_loss = _eval_mse_batched(model, x_va, y_va, dev, batch_size=eval_batch_size)
             if v_loss < best_val:
                 best_val = v_loss
                 best_epoch = ep
-                best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
+    if dev.type == 'cuda':
+        torch.cuda.synchronize()
     train_s = time.perf_counter() - t0
     if best_state is not None:
-        model.load_state_dict(best_state)
+        model.load_state_dict({k: v.to(dev) for k, v in best_state.items()})
     if hasattr(model, 'warmup_within_max'):
         model.warmup_within_max = False
     if hasattr(model, 'clash_scale'):
         model.clash_scale = 1.0
     model.eval()
-    return dict(train_s=round(train_s, 3), best_val_mse=round(best_val, 5), best_epoch=best_epoch)
+    return dict(train_s=round(train_s, 3), best_val_mse=round(best_val, 5), best_epoch=best_epoch, device=str(dev))
 
 
-def compute_overlap_clutter_corr(model: nn.Module, bundle, var_deltas: dict[str, np.ndarray]) -> dict:
+def compute_overlap_clutter_corr(
+    model: nn.Module,
+    bundle,
+    var_deltas: dict[str, np.ndarray],
+    batch_size: int = 256,
+) -> dict:
     """Measure local overlap multiplicity on test sequences and its correlation with neutral SNV |delta|."""
+    dev = model_device(model)
     test_seqs = [r['sequence'] for r in bundle.sequences if r['split'] == 'test'][:256]
-    x_te = seqs_to_onehot(test_seqs)
+    x_te = seqs_to_onehot(test_seqs, device=dev)
     diag = model.overlap_diagnostics(x_te)
 
     neutral_rows = [r for r in bundle.variants if r['split'] == 'test_locus' and r['kind'] == 'neutral_bg' and r['variant_id'] in var_deltas]
@@ -255,7 +292,11 @@ def compute_overlap_clutter_corr(model: nn.Module, bundle, var_deltas: dict[str,
     if neutral_rows:
         uniq_refs = list({r['ref_seq'] for r in neutral_rows})
         ref_idx = {s: i for i, s in enumerate(uniq_refs)}
-        ref_mult = model.overlap_diagnostics(seqs_to_onehot(uniq_refs))['per_pos_multiplicity'].numpy()
+        mult_chunks = []
+        for i in range(0, len(uniq_refs), batch_size):
+            x_ch = seqs_to_onehot(uniq_refs[i:i + batch_size], device=dev)
+            mult_chunks.append(model.overlap_diagnostics(x_ch)['per_pos_multiplicity'].detach().cpu().numpy())
+        ref_mult = np.concatenate(mult_chunks, axis=0)
         mult_vals, abs_deltas = [], []
         fc_m, dist_m = [], []
         for r in neutral_rows:
@@ -349,6 +390,8 @@ def main() -> None:
     p.add_argument('--epochs', type=int, default=45)
     p.add_argument('--lr', type=float, default=1.2e-2)
     p.add_argument('--seeds', type=int, nargs='+', default=[101, 102, 103])
+    p.add_argument('--device', type=str, default='auto')
+    p.add_argument('--eval-batch-size', type=int, default=512)
     p.add_argument('--resume', action='store_true')
     p.add_argument('--models', nargs='+', default=[
         'pfmc2_unconstrained',
@@ -361,13 +404,16 @@ def main() -> None:
         'motif_within_max',
         'motif_1d_steric_cold',
         'motif_1d_steric_staged',
-        'motif_3d_learned_staged',
-        'motif_3d_pfmc2_prior_staged',
+        'motif_1d_steric_maxwarm',
+        'motif_3d_learned_maxwarm',
+        'motif_3d_pfmc2_prior_maxwarm',
         'san_net_matrix',
-        'san_net_matrix_3d_staged',
+        'san_net_matrix_3d_maxwarm',
     ])
     args = p.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    dev = resolve_device(args.device)
+    print(f'[run_track1] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
     if not (args.bundle / 'manifest.json').exists():
         build_pfmc2_3d_vep(args.bundle)
@@ -398,11 +444,11 @@ def main() -> None:
             model, staged = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
             tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=sd, epochs=args.epochs,
-                                lr=args.lr, staged_steric=staged)
+                                lr=args.lr, staged_steric=staged, device=dev,
+                                eval_batch_size=args.eval_batch_size)
 
             def predict_fn(seqs: list[str], _m=model) -> np.ndarray:
-                with torch.no_grad():
-                    return _m(seqs_to_onehot(seqs)).numpy().astype(np.float64)
+                return predict_batched(_m, seqs, batch_size=args.eval_batch_size)
 
             ev = evaluate_native(bundle, predict_fn, predictor_name=f'{mname}_s{sd}')
             ov = compute_overlap_clutter_corr(model, bundle, ev['raw']['var_deltas'])
@@ -412,7 +458,7 @@ def main() -> None:
             seed_var_deltas.append(ev['raw']['var_deltas'])
             seed_ins_deltas.append(ev['raw']['ins_deltas'])
 
-            if game_check is None and mname in ('pfmc2_3d_steric_coop', 'motif_3d_learned_staged'):
+            if game_check is None and mname in ('pfmc2_3d_steric_coop', 'motif_3d_learned_maxwarm', 'motif_3d_learned_staged'):
                 eq = verify_native_game_equivalence(args.bundle, predict_fn)
                 game_check = dict(
                     model=f'{mname}_s{sd}',

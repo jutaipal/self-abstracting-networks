@@ -40,6 +40,7 @@ from pfmc2_geometry import (  # noqa: E402
     Pfmc2Motif,
     build_3d_clash_kernel,
     competitive_occupancy_torch,
+    default_tfin3d_repo,
     load_tfin3d_clean_atlas,
     pad_pfm_to_width,
 )
@@ -330,7 +331,7 @@ def _select_special_pairs(
 
 def build_pfmc2_3d_vep(
     out_dir: Path,
-    tfin3d_repo: Path = Path('/home/antigravity/jutaipal/TFin3D'),
+    tfin3d_repo: Path | None = None,
     git_ref: str = 'origin/pfmc2-homology-transfer',
     seed: int = 71001,
     n_train: int = 2048,
@@ -344,7 +345,7 @@ def build_pfmc2_3d_vep(
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
 
-    all_motifs, tfin3d_sha = load_tfin3d_clean_atlas(tfin3d_repo, git_ref)
+    all_motifs, tfin3d_sha = load_tfin3d_clean_atlas(default_tfin3d_repo() if tfin3d_repo is None else tfin3d_repo, git_ref)
     motifs, pwms, probs = select_diverse_panel(all_motifs, n_motifs=24)
     M = len(motifs)
     max_dp = 12
@@ -839,7 +840,7 @@ def build_pfmc2_3d_vep(
 def main() -> None:
     p = argparse.ArgumentParser(description='Build Track 1 PFMC2-3D-VEP benchmark bundle')
     p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--tfin3d', type=Path, default=Path('/home/antigravity/jutaipal/TFin3D'))
+    p.add_argument('--tfin3d', type=Path, default=None)
     p.add_argument('--seed', type=int, default=71001)
     p.add_argument('--n-train', type=int, default=2048)
     p.add_argument('--n-val', type=int, default=512)

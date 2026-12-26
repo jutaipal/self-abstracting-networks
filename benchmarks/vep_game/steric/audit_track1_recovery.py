@@ -185,6 +185,7 @@ def main() -> None:
     p.add_argument('--out-dir', type=Path, default=HERE)
     p.add_argument('--epochs', type=int, default=45)
     p.add_argument('--seed', type=int, default=101)
+    p.add_argument('--device', type=str, default='auto')
     p.add_argument('--models', nargs='+', default=[
         'motif_unconstrained',
         'motif_within_max',
@@ -194,6 +195,10 @@ def main() -> None:
         'san_net_matrix_3d_maxwarm',
     ])
     args = p.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    from models_overlap import resolve_device
+    dev = resolve_device(args.device)
+    print(f'[audit_track1] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
     if not (args.bundle / 'manifest.json').exists():
         build_pfmc2_3d_vep(args.bundle)
@@ -210,7 +215,8 @@ def main() -> None:
     for mname in args.models:
         torch.manual_seed(args.seed)
         model, staged = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
-        tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=args.seed, epochs=args.epochs, lr=0.012, staged_steric=staged)
+        tr_info = train_one(model, x_tr, y_tr, x_va, y_va, seed=args.seed, epochs=args.epochs, lr=0.012,
+                            staged_steric=staged, device=dev)
         aud = audit_model(model, panel_meta, pfmc2_pwms, pfmc2_clash)
         out_models[mname] = dict(train=tr_info, audit=aud)
         geo = aud['geometry_3d']

@@ -131,12 +131,29 @@ def parse_pfmc2_text(
     )
 
 
+def default_tfin3d_repo() -> Path:
+    """Locate sibling TFin3D repository portably across cloud VM and local GPU containers."""
+    import os
+    env = os.environ.get('TFIN3D_REPO')
+    if env:
+        return Path(env)
+    candidates = [
+        Path(__file__).resolve().parents[4] / 'TFin3D',
+        Path('/workspace/TFin3D'),
+        Path('/home/antigravity/jutaipal/TFin3D'),
+    ]
+    for cand in candidates:
+        if cand.exists():
+            return cand
+    return candidates[0]
+
+
 def load_tfin3d_clean_atlas(
-    tfin3d_repo: Path | str = Path('/home/antigravity/jutaipal/TFin3D'),
+    tfin3d_repo: Path | str | None = None,
     git_ref: str = 'origin/pfmc2-homology-transfer',
 ) -> tuple[list[Pfmc2Motif], str]:
     """Load one clean calibrated PFMC2 record per clean motif from TFin3D git ref."""
-    repo = str(tfin3d_repo)
+    repo = str(default_tfin3d_repo() if tfin3d_repo is None else tfin3d_repo)
     commit_sha = subprocess.check_output(['git', '-C', repo, 'rev-parse', git_ref], text=True).strip()
 
     def git_show(rel_path: str) -> str:
