@@ -1,0 +1,55 @@
+{
+  "oracle_3d_transfer_matrix": {
+    "test_r2": 0.9618,
+    "clash_ratio": 1.0,
+    "clash_mae": 0.0,
+    "cobind_ratio": 1.0,
+    "cobind_mae": 0.0,
+    "rare_rec": 1.0,
+    "null_rms": 0.0575
+  },
+  "tfin3d_diff_tm": {
+    "test_r2": 0.8872,
+    "clash_ratio": 0.7773,
+    "clash_mae": 0.0514,
+    "cobind_ratio": 1.1056,
+    "cobind_mae": 0.0384,
+    "rare_rec": 0.0,
+    "null_rms": 0.056,
+    "learned_coop_energy": 1.8756,
+    "true_coop_energy": 1.4
+  },
+  "naive_1d_overlap": {
+    "test_r2": 0.7567,
+    "clash_ratio": 0.8788,
+    "clash_mae": 0.0358,
+    "cobind_ratio": -0.7452,
+    "cobind_mae": 0.7348,
+    "rare_rec": 0.0,
+    "null_rms": 0.0625
+  },
+  "additive_pwm_ridge": {
+    "test_r2": 0.7963,
+    "clash_ratio": 0.0149,
+    "clash_mae": 0.2378,
+    "cobind_ratio": -0.0037,
+    "cobind_mae": 0.4174,
+    "rare_rec": 0.0,
+    "null_rms": 0.0543
+  },
+  "cnn_sgd": {
+    "test_r2": 0.6124,
+    "clash_ratio": 0.1107,
+    "clash_mae": 0.2142,
+    "cobind_ratio": 0.0218,
+    "cobind_mae": 0.4078,
+    "rare_rec": 0.0,
+    "null_rms": 0.1069
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 135.54,
+    "http_ms": 185.49,
+    "metrics_identical": true
+  }
+}
