@@ -57,10 +57,10 @@ from models_3d import (  # noqa: E402
     build_pfmc2_3d_clash_kernel,
     compute_yeast_pfmc2_3d_tracks,
 )
-from biophys_adapter import BiophysStatMechAdapter  # noqa: E402
+from biophys_adapter import BiophysStatMechAdapter, resolve_tfin3d_dir  # noqa: E402
 
 WTC11_PATH = Path("/tmp/human_mpra_data/WTC11_averaged.tsv")
-HUMAN_ATLAS_JSON = Path("/home/antigravity/jutaipal/TFin3D/pfmc2/atlas_v03/atlas_v03_compact.json")
+HUMAN_ATLAS_JSON = resolve_tfin3d_dir() / "pfmc2" / "atlas_v03" / "atlas_v03_compact.json"
 ACGT_SET = set("ACGT")
 
 
