@@ -36,6 +36,7 @@ sys.path.insert(0, str(DREAM_DIR))
 
 from models_v2 import StrandEquivariantStem  # noqa: E402
 from models_3d import Helical3DStericLayer  # noqa: E402
+from fast_statmech import statmech_1d_dp  # noqa: E402
 
 TWO_PI = 2.0 * math.pi
 BDNA_TWIST_RAD = TWO_PI / 10.5
@@ -85,30 +86,9 @@ class ConditionalThermodynamicStericLayer(nn.Module):
         E = (beta * raw_scores[:, :, offset : offset + n_starts] + mu).clamp(-15.0, 15.0)
         E_tot = torch.logsumexp(E, dim=1)  # [N, n_starts]
 
-        # Exact O(L) forward DP in log-space
-        alpha_list = [raw_scores.new_zeros((N,))]
-        for t in range(1, L + 1):
-            prev = alpha_list[t - 1]
-            if t >= w:
-                alpha_list.append(torch.logaddexp(prev, alpha_list[t - w] + E_tot[:, t - w]))
-            else:
-                alpha_list.append(prev)
-        alpha_dp = torch.stack(alpha_list, dim=1)  # [N, L+1]
+        # Exact O(L) forward-backward DP in log-space (OpenMP C / TorchScript accelerated)
+        alpha_dp, beta_dp = statmech_1d_dp(E_tot, w)
         log_z = alpha_dp[:, L]
-
-        # Exact O(L) backward DP in log-space
-        beta_list: List[Optional[torch.Tensor]] = [None] * (L + 1)
-        beta_list[L] = raw_scores.new_zeros((N,))
-        for t in range(L - 1, -1, -1):
-            nxt = beta_list[t + 1]
-            assert nxt is not None
-            if t + w <= L:
-                b_next = beta_list[t + w]
-                assert b_next is not None
-                beta_list[t] = torch.logaddexp(nxt, b_next + E_tot[:, t])
-            else:
-                beta_list[t] = nxt
-        beta_dp = torch.stack([b for b in beta_list if b is not None], dim=1)  # [N, L+1]
 
         p_free = torch.exp((alpha_dp[:, :L] + beta_dp[:, 1:] - log_z[:, None]).clamp(-30.0, 0.0)).unsqueeze(1)
         log_p_start = (
@@ -225,14 +205,32 @@ class BiophysStatMechAdapter(nn.Module):
         }
 
 
+def resolve_tfin3d_dir() -> Path:
+    """Resolve companion `TFin3D` repository path via env var or sibling checkout."""
+    import os
+    env_p = os.environ.get("TFIN3D_DIR")
+    if env_p and Path(env_p).exists():
+        return Path(env_p)
+    repo_root = THIS_DIR.parent.parent
+    for cand in [
+        repo_root.parent / "TFin3D",
+        Path("/home/antigravity/jutaipal/TFin3D"),
+    ]:
+        if cand.exists():
+            return cand
+    return repo_root.parent / "TFin3D"
+
+
 def load_human_atlas_v03_pwms(
-    atlas_json: Path = Path("/home/antigravity/jutaipal/TFin3D/pfmc2/atlas_v03/atlas_v03_compact.json"),
+    atlas_json: Optional[Path] = None,
     max_tfs: int = 64,
 ) -> List[Dict]:
     """
     Load representative human v0.3 PFMC2 entries (PWMs + Row-24 3D footprints) from `TFin3D/pfmc2/atlas_v03/`.
     Prioritizes Tier-1 human crystal structures, then Tier-2 orthologs, then Tier-3 paralogs.
     """
+    if atlas_json is None:
+        atlas_json = resolve_tfin3d_dir() / "pfmc2" / "atlas_v03" / "atlas_v03_compact.json"
     if not atlas_json.exists():
         return []
     data = json.loads(atlas_json.read_text())

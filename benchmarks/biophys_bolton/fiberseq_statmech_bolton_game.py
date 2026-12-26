@@ -39,13 +39,17 @@ import torch.nn.functional as F
 THIS_DIR = Path(__file__).resolve().parent
 DREAM_DIR = THIS_DIR.parent / "dream_prixfixe_biophys"
 ALGO_DIR = THIS_DIR.parent / "algo_eval_ic50"
-TFIN3D_DIR = Path("/home/antigravity/jutaipal/TFin3D/pfmc2")
-for p in (THIS_DIR, DREAM_DIR, ALGO_DIR, TFIN3D_DIR):
-    sys.path.insert(0, str(p))
+sys.path.insert(0, str(THIS_DIR))
+sys.path.insert(0, str(DREAM_DIR))
+sys.path.insert(0, str(ALGO_DIR))
+from biophys_adapter import resolve_tfin3d_dir  # noqa: E402
+TFIN3D_DIR = resolve_tfin3d_dir() / "pfmc2"
+sys.path.insert(0, str(TFIN3D_DIR))
 
 from eval_ic50 import set_seed  # noqa: E402
 from models import LegNetBlock  # noqa: E402
 from models_v2 import StrandEquivariantStem  # noqa: E402
+from fast_statmech import joint_tf_nuc_dp  # noqa: E402
 from rung3_3d_steric_game import make_http_game_client, start_local_game_server  # noqa: E402
 from fiberseq_layer import fiberseq_masked_bce_loss, split_x8_tensor  # noqa: E402
 from pilot_fiberseq_gm12878 import _eval_predictions  # noqa: E402
@@ -106,34 +110,9 @@ class JointTFNucleosomeStatMechLayer(nn.Module):
         beta_nuc = torch.exp(self.log_beta_nuc).clamp(0.25, 4.0)
         E_nuc = (beta_nuc * raw_nuc[:, 0, off_nuc : off_nuc + n_nuc_s] + self.mu_nuc).clamp(-15.0, 15.0)  # [N, n_nuc_s]
 
-        # Forward DP: alpha[0..L]
-        alpha_list = [raw_tf.new_zeros((N,))]
-        for t in range(1, L + 1):
-            cur = alpha_list[t - 1]
-            if t >= w_tf:
-                cur = torch.logaddexp(cur, alpha_list[t - w_tf] + E_tf_tot[:, t - w_tf])
-            if t >= w_nuc:
-                cur = torch.logaddexp(cur, alpha_list[t - w_nuc] + E_nuc[:, t - w_nuc])
-            alpha_list.append(cur)
-        alpha = torch.stack(alpha_list, dim=1)  # [N, L+1]
+        # Exact O(L) forward-backward DP in log-space (OpenMP C / TorchScript accelerated)
+        alpha, beta_dp = joint_tf_nuc_dp(E_tf_tot, E_nuc, w_tf, w_nuc)
         log_z = alpha[:, L]
-
-        # Backward DP: beta_dp[0..L]
-        beta_list: List[torch.Tensor | None] = [None] * (L + 1)
-        beta_list[L] = raw_tf.new_zeros((N,))
-        for t in range(L - 1, -1, -1):
-            cur = beta_list[t + 1]
-            assert cur is not None
-            if t + w_tf <= L:
-                b_tf = beta_list[t + w_tf]
-                assert b_tf is not None
-                cur = torch.logaddexp(cur, b_tf + E_tf_tot[:, t])
-            if t + w_nuc <= L:
-                b_nuc = beta_list[t + w_nuc]
-                assert b_nuc is not None
-                cur = torch.logaddexp(cur, b_nuc + E_nuc[:, t])
-            beta_list[t] = cur
-        beta_dp = torch.stack([b for b in beta_list if b is not None], dim=1)  # [N, L+1]
 
         # Exact base-level free DNA probability
         p_free = torch.exp((alpha[:, :L] + beta_dp[:, 1:] - log_z[:, None]).clamp(-30.0, 0.0)).unsqueeze(1)

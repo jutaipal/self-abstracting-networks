@@ -32,9 +32,11 @@ import torch.nn.functional as F
 THIS_DIR = Path(__file__).resolve().parent
 DREAM_DIR = THIS_DIR.parent / "dream_prixfixe_biophys"
 ALGO_DIR = THIS_DIR.parent / "algo_eval_ic50"
-TFIN3D_DIR = Path("/home/antigravity/jutaipal/TFin3D/pfmc2")
-for p in (THIS_DIR, DREAM_DIR, ALGO_DIR, TFIN3D_DIR):
+for p in (THIS_DIR, DREAM_DIR, ALGO_DIR):
     sys.path.insert(0, str(p))
+from biophys_adapter import resolve_tfin3d_dir  # noqa: E402
+TFIN3D_DIR = resolve_tfin3d_dir() / "pfmc2"
+sys.path.insert(0, str(TFIN3D_DIR))
 
 from eval_ic50 import set_seed  # noqa: E402
 from models import LegNetBlock  # noqa: E402

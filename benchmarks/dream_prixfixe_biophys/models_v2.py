@@ -31,6 +31,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from models import LegNetBlock
+from fast_statmech import statmech_1d_dp
 
 
 class StrandEquivariantStem(nn.Module):
@@ -137,29 +138,9 @@ class ThermodynamicStericLayer(nn.Module):
         # Combined binding energy across all M competing species at each start s: [N, n_starts]
         E_tot = torch.logsumexp(E, dim=1)
 
-        # Forward pass: alpha[0..L]
-        alpha_list = [raw_scores.new_zeros((N,))]
-        for t in range(1, L + 1):
-            prev = alpha_list[t - 1]
-            if t >= w:
-                bound = alpha_list[t - w] + E_tot[:, t - w]
-                alpha_list.append(torch.logaddexp(prev, bound))
-            else:
-                alpha_list.append(prev)
-        alpha = torch.stack(alpha_list, dim=1)  # [N, L+1]
+        # Exact O(L) forward-backward DP in log-space (OpenMP C / TorchScript accelerated)
+        alpha, beta_dp = statmech_1d_dp(E_tot, w)
         log_z = alpha[:, L]  # [N]
-
-        # Backward pass: beta_dp[0..L]
-        beta_list = [None] * (L + 1)
-        beta_list[L] = raw_scores.new_zeros((N,))
-        for t in range(L - 1, -1, -1):
-            nxt = beta_list[t + 1]
-            if t + w <= L:
-                bound = beta_list[t + w] + E_tot[:, t]
-                beta_list[t] = torch.logaddexp(nxt, bound)
-            else:
-                beta_list[t] = nxt
-        beta_dp = torch.stack(beta_list, dim=1)  # [N, L+1]
 
         # Exact base-level free DNA probability: P(base t unbound) = exp(alpha[t] + beta_dp[t+1] - logZ)
         p_free = torch.exp((alpha[:, :L] + beta_dp[:, 1:] - log_z[:, None]).clamp(-30.0, 0.0)).unsqueeze(1)
