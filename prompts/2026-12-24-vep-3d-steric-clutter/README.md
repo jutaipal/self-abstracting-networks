@@ -1,11 +1,11 @@
 # 3D steric filter overlap, flanking weak sites & variant clutter (vep-3d-steric-clutter)
 
-Sixteen verbatim user prompts from an Antigravity session on 2026-12-24–2026-12-25 (08:59–11:00 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
+Eighteen verbatim user prompts from an Antigravity session on 2026-12-24–2026-12-26 (08:59–00:34 UTC; raw metadata timestamps `-08:00`). Verbatim; no reconstructed text or metadata.
 
 | Field | Value |
 |---|---|
-| Prompt records | 16 |
-| Recorded timestamps | 16 |
+| Prompt records | 18 |
+| Recorded timestamps | 18 |
 | Marked fragments | 0 |
 | Research branches | `vep-3d-steric-clutter`, `main` (README update), `jutaipal/TFin3D` `main` & `pfmc2-steric-envelope` |
 | Base | `vep-game-benchmarks` at `35e0b63b2c52beeff5343915d1bd359e31bbe82f` |
@@ -16,7 +16,7 @@ Sixteen verbatim user prompts from an Antigravity session on 2026-12-24–2026-1
 
 ## Associated commits on `self-abstracting-networks`
 
-- `vep-3d-steric-clutter`: `fe96bc7`, `ee8ea33`, `367dcca`, `eee26e0`, `fd23c2b`, `fd94c96`, `d23bf29` (`d23bf298d2dada1fbadf20101b27f7e87e8be9f1`)
+- `vep-3d-steric-clutter`: `fe96bc7`, `ee8ea33`, `367dcca`, `eee26e0`, `fd23c2b`, `fd94c96`, `d23bf29` (`d23bf298d2dada1fbadf20101b27f7e87e8be9f1`), `0a8b3c1` (`0a8b3c11d083da5699dc9d88b503650b22a695f3`)
 - `main`: `63122a7` (`63122a7b059579a99ddb9008150b24fbce521c7b`)
 
 ## Associated commits on `jutaipal/TFin3D`

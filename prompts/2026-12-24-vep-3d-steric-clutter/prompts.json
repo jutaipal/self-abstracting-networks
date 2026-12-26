@@ -217,5 +217,32 @@
    "TFin3D:pfmc2-steric-envelope@41054984a1e64c5da8bd58ffdf1e8635033f5376"
   ],
   "text": "OK, please do this"
+ },
+ {
+  "date": "2026-12-25",
+  "time_utc": "23:12",
+  "timestamp_raw": "2026-12-25T15:12:59-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-3d-steric-clutter",
+  "text": "are we improving the variant effect predictions?"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "00:34",
+  "timestamp_raw": "2026-12-25T16:34:38-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "vep-3d-steric-clutter",
+  "commits": [
+   "0a8b3c11d083da5699dc9d88b503650b22a695f3"
+  ],
+  "text": "do both please"
  }
 ]
