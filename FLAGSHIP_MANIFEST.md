@@ -23,11 +23,11 @@
     - `frozen_trunk + bolt_on (+5k)` lifted frozen `human_legnet_pure` (`+0.3309`) → **`+0.3451`** (`r: +0.5810 → +0.5920`, `ρ: +0.4535 → +0.4776`).
     - Standalone `human_statmech_v21` (`+0.3552`, `ρ = +0.5001`) and **`human_statmech + 64-TF human TFin3D PFMC2 v0.3` (`+0.3572`, `-3.9% MSE`)** both beat `human_legnet_pure` standalone.
     - **`hybrid_human_biophys` Champion:** **`test_R² = +0.4084`** (`r = 0.6394`, `ρ = 0.5059`, `MSE = 0.6224`, **-11.6% MSE** vs. `human_legnet_pure`; GAME Native == Local HTTP verified `0.00e+00`).
-- **Practice #3 Real Human GM12878 `chr20` 20× Fiber-seq & Zero-Shot Phased Diploid Allelic VEP (GAME-verified, promoted from `pilot/fiberseq-statmech-bolton`):**
-  - **Dataset:** Zenodo `23596422` (`chr20:1–41 Mb` train / `42–48 Mb` val / `49–63 Mb` held-out test: `800` 500-bp windows + `600` phased diploid het-SNPs `HP=1` vs. `HP=2`, `69` strong allelic).
+- **Practice #3 Real Human GM12878 `chr20` 20× Fiber-seq & Zero-Shot Phased Diploid Allelic VEP (GAME-verified, promoted from `pilot/fiberseq-statmech-bolton` & `pilot/fiberseq-statmech-pfmc2-v2`):**
+  - **Dataset:** Zenodo `23596422` (`chr20:1–41 Mb` train / `42–48 Mb` val / `49–63 Mb` held-out test: `800 × 500 bp` windows + `600` phased diploid het-SNPs `HP=1` vs. `HP=2`, `69` strong allelic + `391` held-out single DNA fibers).
   - **Massive leap over locked `TFin3D` prior best (`121tf_5base_3d_admc3`: `BCE = 0.35093`, `m6A bp r = 0.6125`, `acc50 r = 0.6238`, `VEP r = +0.0916`, strong `r = +0.1341..+0.1952`):**
-    - **`frozen_cnn + joint_tf_nuc_statmech_bolt (+5k, step0=0.0)`:** **`m6A BCE = 0.34142`**, **`m6A bp r = 0.6772`** (**+0.0647 `r`**), **`50-bp acc r = 0.6566`** (**+0.0328 `r`**), zero-shot VEP `all r = +0.1196`, strong allelic `r = +0.2461` (`fiberseq_pure_cnn` 37k hit `VEP all r = +0.1211`, strong `r = +0.2494`).
-    - Standalone **`fiberseq_joint_tf_nuc_sm (28k)`** (`JointTFNucleosomeStatMechLayer`: exact differentiable $O(L)$ simultaneous 10-bp TF + 147-bp nucleosome steric competition, `5.55e-15` conservation error) reached `m6A bp r = 0.6739` and **`+0.2445` unsupervised nucleosome occupancy correlation** vs. `fibertools ns/nl` with zero `ns/nl` supervision.
+    - **Best single model (`statmech_wide + 64TF human PFMC2 v0.3`, 42k):** **`m6A BCE = 0.34084`**, **`m6A bp r = 0.6811`** (**+0.0686 `r`** vs. `TFin3D` prior, +0.0042 vs. matched-RF `fiberseq_pure_cnn` `0.6769`), **`50-bp acc r = 0.6612`**, zero-shot single-molecule AUROC **`0.7733`** (vs. `pure_cnn` `0.7719`).
+    - **Champion (`hybrid_ensemble w=(0.20, 0.24, 0.56)`):** **`m6A BCE = 0.34064`**, **`m6A bp r = 0.6830`** (**+0.0705 `r`** vs. `TFin3D` prior), **`50-bp acc r = 0.6607`**, zero-shot single-molecule AUROC **`0.7736`** (`fiberseq_pure_cnn` retained best zero-shot allelic VEP `+0.1211`, strong `+0.2494`; `hybrid_ensemble` `+0.1098`, strong `+0.2134`).
     - **GAME Native == Local HTTP verified (`max_abs_diff = 0.00e+00`).**
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
