@@ -570,3 +570,21 @@ The 22% run resolves 10 of 25 cells, enough to score a mechanism against a
 frontier rather than against a single cell, but the usable range still sits in
 the amplitude >= 32, insertions >= 300 corner. Cells below that are at null in
 all three runs.
+
+## Feedback arms on the sparse grid: no gain, direction negative
+
+The power panel left one objection open: its detection floor (about 0.03) leaves little room to show a gain. The sparse grid (100 actives, `--grid-cell 4 --grid-decoys 71`) is where detection is measurable, so `direct_feedback_two_hit` and `combined_feedback` were run there (32 fits, seeds 67001-67008, n=16384, 8 epochs, default `lam=0.75 rho=0.80 beta=0.50`), next to the existing baseline fits, which share the same panels.
+
+**Design fixed before looking.** Every arm is read through the same `two_hit` readout (the baseline's own `joint` readout is what confounded the first arm comparison). Primary region: amplitude >= 32 and >= 300 insertions (3 x 2 cells). Statistic: per-seed mean detection against the arm's own exposure-matched decoy bars. Exact paired sign-flip over 8 seeds, Holm over the two feedback contrasts. Secondary: the baseline's bars for every arm. Script `grid_arm_compare.py`, data `grid_arm_compare_pwm500-grid-sparse-fb.tsv`.
+
+| arm | detection (own bars) | difference to `two_hit` | seeds better / worse | p | Holm |
+|---|---|---|---|---|---|
+| `two_hit` | 0.3555 | | | | |
+| `direct_feedback_two_hit` | 0.3359 | -0.0195 | 1 / 5 | 0.094 | 0.19 |
+| `combined_feedback` | 0.3398 | -0.0156 | 0 / 4 | 0.125 | 0.19 |
+
+With the baseline's bars for every arm: `direct_feedback_two_hit` -0.0195 (p=0.094, Holm 0.125), `combined_feedback` -0.0169 (p=0.0625, Holm 0.125). Permuted-label detection is exactly 0.0000 for every arm under both bar choices.
+
+**Reading.** Feedback gives no gain on the grid either, and the point estimates are negative for both arms and both bar choices, matching the power-panel direction (`direct_feedback` -0.003). Nothing here is significant after Holm, so this is "no evidence of benefit, a consistent hint of harm", not demonstrated harm. Per-seed detection moves in steps of 1/96, so several seeds tie exactly (hence better + worse < 8).
+
+**Limits.** Default feedback hyperparameters, not tuned for this panel. 8 epochs, n=16384 only. The sparse panel is less realistic than the dense one (see the sparsity section). The minimum attainable Holm value with two contrasts and 8 seeds is 0.0156, so a real but small effect (about 0.02 here) could not reach significance.
