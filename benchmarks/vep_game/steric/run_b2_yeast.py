@@ -183,6 +183,7 @@ def main() -> None:
     p.add_argument('--epochs', type=int, default=None)
     p.add_argument('--device', type=str, default='auto')
     p.add_argument('--eval-batch-size', type=int, default=512)
+    p.add_argument('--max-new-models', type=int, default=0)
     args = p.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     dev = resolve_device(args.device)
@@ -218,8 +219,11 @@ def main() -> None:
     out_tsv = args.out_dir / 'b2_yeast_syntax_results.tsv'
     all_rows = json.loads(out_json.read_text()).get('rows', []) if out_json.exists() else []
     done = {(r['task'], r['model']) for r in all_rows}
+    n_ran = 0
 
     for sp in specs:
+        if args.max_new_models > 0 and n_ran >= args.max_new_models:
+            break
         tname = sp['name']
         print(f'\n=== B2: {tname} ===', flush=True)
         bundle = load_bundle(sp['bundle_dir'])
@@ -234,6 +238,8 @@ def main() -> None:
         ism_refs, ism_alts = _build_real_ism_panel(bundle) if sp['run_ism'] else ([], [])
 
         for mname in sp['models']:
+            if args.max_new_models > 0 and n_ran >= args.max_new_models:
+                break
             if (tname, mname) in done:
                 print(f'  {mname:34s} | skipped (cached)', flush=True)
                 continue
@@ -280,6 +286,7 @@ def main() -> None:
                 d_rs = [v for v in d_rs if v is not None]
                 row['dinuc_full_delta_r'] = round(float(np.mean(d_rs)), 4) if d_rs else None
             all_rows.append(row)
+            n_ran += 1
 
             peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
             out_json.write_text(json.dumps(dict(peak_rss_mb=round(peak_mb, 1), rows=all_rows), indent=2))

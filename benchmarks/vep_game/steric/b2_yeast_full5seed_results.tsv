@@ -1,0 +1,8 @@
+task	model	n_params	train_s	seq_r	seq_clean_r	redraw_rms	snv_r	snv_slope	all_causal_spec95	neut_rms	flank_rms	distant_rms	null_causal_e	clt_ratio	base_mult	corr_mult_clut	ens_seq_lift	ens_snv_lift	sign_flip_rate	ism_n_snvs	ism_snv_rms	ism_snv_p95	ism_cross_seed_r	ism_sign_flip_all	ism_sign_flip_top20	dinuc_full_delta_r
+exp_dream_demo_m48	motif_3d_2stage_admc2+comp	10625	85.0076	0.4708		1.6956									5.2561		0.0748			512	0.4944	1.0162	0.4052	0.7031	0.2255	-0.1426
+exp_dream_demo_m48	motif_3d_dimer_coop+comp	3425	59.3532	0.4962		1.5857									4.2687		0.0534			512	0.4218	0.8413	0.5372	0.6445	0.0784	-0.1955
+exp_dream_demo_m48	motif_3d_steric_syntax+comp	15209	68.2968	0.4696		1.6742									5.8259		0.0709			512	0.4912	0.9662	0.4079	0.7168	0.1765	-0.1495
+exp_dream_demo_m48	motif_3d_w7_steric_syntax+comp	15617	64.2384	0.5377		1.2498									2.5232		0.028			512	0.3494	0.7284	0.7253	0.5234	0.0	-0.1344
+feature_kept_dream_m48	motif_3d_steric_syntax+comp	14441	30.651	0.6204	0.6912	1.3667	0.6957	0.3986	0.5034	0.3353	0.3506	0.3293	0.0872	3.6816	2.7632	0.1152	0.1044	0.1184	0.5882							
+feature_kept_dream_m48	motif_3d_2stage_admc2+comp	6593	36.6592	0.4836	0.5392	1.1826	0.5806	0.2461	0.4629	0.3132	0.3448	0.3006	0.1797	4.3152	2.3853	0.2116	0.0959	0.0958	0.609							
+pfmc2_3d_vep	motif_3d_steric_syntax	8140	103.692	0.9648	0.9767	0.7487	0.9055	0.6513	0.8971	0.0988		0.0931	0.0073	1.4259	4.6078	0.166	0.0092	0.035	0.4733							
