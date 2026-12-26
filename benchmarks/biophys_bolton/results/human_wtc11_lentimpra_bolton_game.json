@@ -1,0 +1,61 @@
+{
+  "dataset": "Agarwal et al. / MPRA-LegNet Human WTC11 iPSC lentiMPRA (200-bp genomic core, folds 1-8/9/10)",
+  "n_train": 4000,
+  "n_val": 1000,
+  "n_test": 1000,
+  "n_human_pfmc2_tfs": 64,
+  "bolton_step0_identity_diff": 0.0,
+  "human_legnet_pure": {
+    "test_r2": 0.3309,
+    "pearson_r": 0.581,
+    "spearman_rho": 0.4535,
+    "test_mse": 0.7039,
+    "params": 20417
+  },
+  "frozen_trunk_plus_bolton": {
+    "test_r2": 0.3451,
+    "pearson_r": 0.592,
+    "spearman_rho": 0.4776,
+    "test_mse": 0.689,
+    "adapter_params": 5463
+  },
+  "human_statmech_v21": {
+    "test_r2": 0.3552,
+    "pearson_r": 0.6043,
+    "spearman_rho": 0.5001,
+    "test_mse": 0.6783,
+    "params": 23261
+  },
+  "human_statmech_pfmc2_64tf": {
+    "test_r2": 0.3572,
+    "pearson_r": 0.6006,
+    "spearman_rho": 0.4931,
+    "test_mse": 0.6762,
+    "params": 23491
+  },
+  "multi_kmer_polyAT_ridge": {
+    "test_r2": 0.3214,
+    "pearson_r": 0.5673,
+    "spearman_rho": 0.4396,
+    "test_mse": 0.7139
+  },
+  "hybrid_human_biophys": {
+    "test_r2": 0.4084,
+    "pearson_r": 0.6394,
+    "spearman_rho": 0.5059,
+    "test_mse": 0.6224,
+    "stack_weights": [
+      0.2168,
+      0.2021,
+      0.3351,
+      0.4423,
+      0.1491
+    ]
+  },
+  "val_selected_winner": "hybrid_human_biophys",
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 6934.58,
+    "http_ms": 10480.43
+  }
+}
