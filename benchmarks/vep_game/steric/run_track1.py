@@ -393,6 +393,8 @@ def main() -> None:
     p.add_argument('--device', type=str, default='auto')
     p.add_argument('--eval-batch-size', type=int, default=512)
     p.add_argument('--resume', action='store_true')
+    p.add_argument('--max-new-seeds', type=int, default=0,
+                   help='If >0, stop cleanly after training this many new (model, seed) runs (cached for --resume)')
     p.add_argument('--models', nargs='+', default=[
         'pfmc2_unconstrained',
         'pfmc2_within_max',
@@ -412,6 +414,7 @@ def main() -> None:
     ])
     args = p.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    seed_cache_dir = args.out_dir / '_seed_cache'
     dev = resolve_device(args.device)
     print(f'[run_track1] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
@@ -432,6 +435,8 @@ def main() -> None:
         all_results = prev.get('models', {})
         game_check = prev.get('game_equivalence_check')
 
+    n_new_seeds = 0
+    stop_early = False
     for mname in args.models:
         if args.resume and mname in all_results:
             print(f'[{mname:27s}] skipped (already in track1_results.json)', flush=True)
@@ -440,6 +445,25 @@ def main() -> None:
         seed_seq_preds, seed_var_deltas, seed_ins_deltas = [], [], []
         n_params = 0
         for sd in args.seeds:
+            sc_json = seed_cache_dir / f'{mname}_s{sd}.json'
+            sc_npz = seed_cache_dir / f'{mname}_s{sd}.npz'
+            if args.resume and sc_json.exists() and sc_npz.exists():
+                cached = json.loads(sc_json.read_text())
+                arrs = np.load(sc_npz, allow_pickle=True)
+                n_params = int(cached['n_params'])
+                per_seed.append(cached['entry'])
+                def _unwrap(a):
+                    return a.item() if (isinstance(a, np.ndarray) and a.dtype == object and a.ndim == 0) else a
+                seed_seq_preds.append(_unwrap(arrs['seq_preds']))
+                seed_var_deltas.append(_unwrap(arrs['var_deltas']))
+                seed_ins_deltas.append(_unwrap(arrs['ins_deltas']))
+                print(f'  [{mname:27s} s{sd}] loaded from seed cache', flush=True)
+                continue
+
+            if args.max_new_seeds > 0 and n_new_seeds >= args.max_new_seeds:
+                stop_early = True
+                break
+
             torch.manual_seed(sd)
             model, staged = make_model(mname, bundle.output_dim, anchor, pfmc2_pwms, pfmc2_clash, pfmc2_tau, pfmc2_dimers)
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -452,11 +476,29 @@ def main() -> None:
 
             ev = evaluate_native(bundle, predict_fn, predictor_name=f'{mname}_s{sd}')
             ov = compute_overlap_clutter_corr(model, bundle, ev['raw']['var_deltas'])
-            per_seed.append(dict(seed=sd, train=tr_info, eval_s=round(ev['runtime_s'], 3),
-                                 scores=ev['scores'], overlap=ov))
+            entry = dict(seed=sd, train=tr_info, eval_s=round(ev['runtime_s'], 3),
+                         scores=ev['scores'], overlap=ov)
+            per_seed.append(entry)
             seed_seq_preds.append(ev['raw']['seq_preds'])
             seed_var_deltas.append(ev['raw']['var_deltas'])
             seed_ins_deltas.append(ev['raw']['ins_deltas'])
+
+            if args.resume:
+                seed_cache_dir.mkdir(parents=True, exist_ok=True)
+                sc_json.write_text(json.dumps(dict(n_params=n_params, entry=entry)))
+                np.savez_compressed(
+                    sc_npz,
+                    seq_preds=ev['raw']['seq_preds'],
+                    var_deltas=ev['raw']['var_deltas'],
+                    ins_deltas=ev['raw']['ins_deltas'],
+                )
+            n_new_seeds += 1
+            print(
+                f"  [{mname:27s} s{sd}] seq_r={entry['scores']['seq_total']['pearson_r']:.3f} "
+                f"snv_r={entry['scores']['var_total']['snv_r']:.3f} "
+                f"neut={entry['scores']['var_feature']['neutral_clutter']['rms']:.3f} t={tr_info['train_s']:.1f}s",
+                flush=True,
+            )
 
             if game_check is None and mname in ('pfmc2_3d_steric_coop', 'motif_3d_learned_maxwarm', 'motif_3d_learned_staged'):
                 eq = verify_native_game_equivalence(args.bundle, predict_fn)
@@ -467,6 +509,10 @@ def main() -> None:
                     native_s=round(eq['native_s'], 4),
                     game_http_s=round(eq['game_http_s'], 4),
                 )
+
+        if stop_early:
+            print(f'Reached --max-new-seeds={args.max_new_seeds}; partial seeds cached for --resume.', flush=True)
+            break
 
         ens = evaluate_ensemble_stability(bundle, seed_seq_preds, seed_var_deltas, seed_ins_deltas)
         row = _extract_row(mname, per_seed, ens, n_params)

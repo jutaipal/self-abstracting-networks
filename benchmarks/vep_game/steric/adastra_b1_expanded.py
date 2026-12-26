@@ -108,6 +108,7 @@ def get_tf_specs() -> list[dict]:
 
 
 def _save_state(out_dir: Path, state: dict) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
     out_json = out_dir / 'adastra_b1_15tf_results.json'
     out_tsv = out_dir / 'adastra_b1_15tf_results.tsv'
     out_json.write_text(json.dumps(state, indent=2))
