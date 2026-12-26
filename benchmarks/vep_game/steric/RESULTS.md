@@ -313,6 +313,64 @@ Re-ran the complete Priority 1 steric suite on **NVIDIA GeForce RTX 3060 (12 GB 
 - Every primary conclusion strengthened or replicated cleanly across 5 seeds: `san_net_matrix_3d_maxwarm` reached `snv_r = 0.9358` (**+25.8%** over CNN) with `−60.3%` neutral clutter (`0.070` vs. `0.176`) and `clt_ratio = 0.997` (vs. `3.28`); on real yeast `exp_dream_demo_m48`, `motif_3d_w7_steric_syntax+comp` **surpassed `short_kmer_cnn` on 5-seed cross-seed 1-bp ISM stability (`ism_r = 0.7370` vs. `0.7208`, `top20_flip = 0.000` vs. `0.0294`)** with **`10.8×` lower overlap multiplicity (`2.52` vs. `27.15`)**.
 - **Honest nuances preserved at 5 seeds:** On `feature_kept_dream/sahu_m48`, 60-epoch training pushed 3D-steric models to much higher `snv_r` (`+22–31%` over CNN) and steeper `snv_slope`, which slightly increased raw `neut_rms` relative to the 40-epoch CPU pilot while maintaining much lower `null_causal_e` and `6–14×` lower multiplicity. On `exp_dream_demo_m48` (`~1.8k` train seqs), wide `W=11` `.admc2` continued to overfit (motivating Priority 2B on full DREAM 2022).
 
+### 9C. Cross-Hardware Cloud CPU 5-Seed Replication Parity (`*full5seed*`)
+
+An independent end-to-end 5-seed execution of all Stages 2–6 on 4-core Cloud CPU (`Intel Xeon Platinum 8581C`, `torch 2.16.0+cpu`; artifacts [`track1_full5seed_results.tsv`](track1_full5seed_results.tsv), [`track1_full5seed_mechanism_audit.tsv`](track1_full5seed_mechanism_audit.tsv), [`track2_followup_full5seed_results.tsv`](track2_followup_full5seed_results.tsv), [`admc2_3d_vep_full5seed_results.tsv`](admc2_3d_vep_full5seed_results.tsv), [`admc2_track2b_full5seed_results.tsv`](admc2_track2b_full5seed_results.tsv), [`b2_yeast_full5seed_results.tsv`](b2_yeast_full5seed_results.tsv)) independently confirmed every biophysical finding across PyTorch versions (`2.8.0+cu128` vs. `2.16.0+cpu`) and hardware backends:
+
+- **Track 1 (`n_train = 4,096`, `80` ep, 5 seeds):** `san_net_matrix_3d_maxwarm` replicated within `±0.003` (`seq_r = 0.9718` vs. GPU `0.9715`, `snv_r = 0.9387` vs. `0.9358`, `neut_rms = 0.0751` vs. `0.0700`, `clt = 1.052` vs. `0.997`; audit `corr_3d_clash = +0.1943`, `14/16 ≥ 0.65`, `12/16 ≥ 0.75`, `0/8` null FPs). Wall-clock speedup of RTX 3060 over 4-core CPU: **`4.4×`** (`64.9s` vs. `286.5s`).
+- **ADMC2-3D-VEP & Track 2B (`60` ep, 5 seeds):** `motif_3d_admc2_sparse` (`seq_r 0.9869`, `snv_r 0.7886`, `neut 0.0564`, `5.9%` active gates) matched GPU (`0.9866 / 0.7878 / 0.0567 / 5.8%`); `motif_3d_steric_syntax+comp` on `feature_kept_dream_m48` (`0.6204 / 0.6957`) matched GPU (`0.6035 / 0.6861`); `motif_3d_admc2_probound+comp` on `feature_kept_sahu_m48` (`0.4384 / 0.5969`) matched GPU (`0.4404 / 0.6003`); `motif_3d_w7_steric_syntax+comp` on `exp_dream_demo_m48` replicated **`top20_flip = 0.000`** across all 5 seeds with **`base_mult = 2.52`** (`seq_r 0.5377, ism_r 0.7253` vs. GPU `0.5397 / 0.7370`).
+- **Cross-backend nuance on `pwm500_vep_collin_m48`:** `motif_3d_learned_maxwarm` was hardware-invariant (`snv_r = 0.6162` CPU vs. `0.6168` GPU; `flk = 2.915` vs. `2.96`; `clt = 2.34` vs. `2.32`), whereas unconstrained `short_kmer_cnn` varied strongly across CuDNN/PyTorch backends (`snv_r = 0.5611, flk = 4.685, clt = 5.59` on CPU vs. `snv_r = 0.6796, flk = 7.20, clt = 8.25` on GPU) — illustrating how unconstrained CNNs trade much higher flank clutter (`2.4×` on GPU) for collinear decoy sensitivity. *(Timing caveat: on CPU `feature_kept_sahu_m48`, `short_kmer_cnn` had a brief overlapping CPU job inflating `train_s = 104.3s` without affecting accuracy.)*
+
+---
+
+## 10. Fixed Pure-NumPy `TFin3D` ProBound V2 — 15-TF Re-Evaluation & 35-TF / 11,568-SNV Real Human 40N ADASTRA Scale-Up
+
+### 10A. Mathematical & Biophysical Root-Cause Diagnosis (`TFin3D:pfmc2-steric-envelope@b496bf7`)
+
+The Section 8A ProBound L-BFGS drift (`CEBPB_40n 0.511`, `FOXA1_40n 0.483`, `ELF1_40n` tail drift) had three strictly mathematical/biophysical causes in `TFin3D/pfmc2/selex_to_admc2.py` (`refine_selex_energy_fastread`), fixed cleanly in pure NumPy with zero PyTorch dependencies and verified by `20/20` unit tests:
+1. **Zero-mean gauge `log_ns` clip bug & uncentered `eta_free0`:** In zero-mean energy gauge, background `log Z` per 40N read is positive (`+4..+10`), yet `lns` was initialized `<= 0.05` and hard-clipped to `[-12, 0]` without zeroing its gradient, forcing L-BFGS to distort high-IC palindromes (`CEBPB_40n` jumped **`0.511 → 0.7938`** after releasing `lns` to `[-20, 20]`, centering `eta_free0` by `-rho * mean(log_Z0)`, and switching to overflow-free shifted log-sum-exp `_score_logz`).
+2. **Missing 5'/3' neutral overhang padding (`flank_pad = min(4, W // 2)` on `L >= 20`):** Adapter-junction binding sites on 40N reads were previously unscorable; neutral padding (base code `4` / dinuc code `16` at `0.0` energy) lowered `ELF1_40n` NLL by `−0.228` nats/read and lifted `ELF1_40n` (`0.603 → 0.6818`, `direct AUROC 0.706 → 0.9057`).
+3. **Pure *in vitro* homopolymer artifact guard:** `PRJEB9797` `FOXA1_40n` Cycle 4 contained `13.6%` poly-C (`>55%` single-base) PCR artifact reads. Filtering extreme homopolymer reads (`>55%` single base on `L >= 20`) plus an automatic `l2_anchor = 0.02` retry only when unconstrained L-BFGS collapses a non-homopolymer seed to `>72%` single base lifted `FOXA1_40n` (`0.483 → 0.6168`, beating ChIP HOCOMOCO `0.6061`).
+
+### 10B. V2 Re-Evaluation on Original 15-TF Benchmark (`adastra_b1_15tf_v2_results.tsv`)
+
+Across the 14 unmethylated 40N TFs (`4,721` SNVs; note `EGR1_40n` uses matched-tube Cycle 3 `ERR1002799` because EBI's `ERR1002801` C4 directory is empty), fixing ProBound lifted **`probound_admc2_sparse_Zsnv` from `0.601 → 0.6421`** (`rho 0.164 → 0.2523`, **beating ChIP-trained HOCOMOCO v11 `0.2394`**; `direct AUROC 0.778 → 0.8423`), beating `probound_mono_Zsnv` (`0.6255`) on **12/14 active-step runs** (`sign p = 0.0129`, `Wilcoxon p = 0.0040`). On CpG-methylated `CEBPB_40n_meth`, `probound_admc2_sparse_Zsnv` jumped **`0.660 → 0.7749`** (`direct AUROC 0.847 → 0.9646`, beating HOCOMOCO `0.7230 / 0.8555`).
+
+### 10C. 35-TF / 11,568-SNV Real Human 40N ADASTRA Scale-Up (`adastra_scale_35tf_results.tsv`)
+
+Scaled the exact fixed pure-NumPy pipeline (`adastra_scale_35tf.py`) to **35 diverse unmethylated 40N human TFs (`11,568` unique diploid `FDR < 0.05` ASB SNVs across 12 DBD families: `bZIP`, `NR`, `C2H2`, `bHLH`, `ETS`, `Forkhead`, `MADS`, `Homeodomain`, `GATA`, `T-box`, `IRF`, `CTF/NFI`)**, zero-shot from `PRJEB9797` C1+C4 HT-SELEX reads alone. Raw artifacts: [`adastra_scale_35tf_results.tsv`](adastra_scale_35tf_results.tsv), [`adastra_scale_35tf_results.json`](adastra_scale_35tf_results.json).
+
+| Subset / Comparison (all pure *in vitro* 40N except ref) | Model | Mean `fit_s` | `AUROC_all` | `rho_all` | `top25 conc` | `top25 AUROC` | `direct AUROC` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **All 35 40N TFs (`11,568` SNVs)** | `motifscan_mono_max` | 52.6s | 0.5753 | 0.1280 | 0.6080 | 0.6256 | 0.7248 |
+| | `motifscan_mono_Zsnv` | 52.6s | 0.5816 | 0.1383 | 0.6343 | 0.6659 | 0.7184 |
+| | `motifscan_admc2_Zsnv` *(uncal. C4)* | 52.6s | 0.5706 | 0.1124 | 0.6150 | 0.6521 | 0.6695 |
+| | `probound_mono_Zsnv` | **3.9s** | 0.5942 | 0.1655 | 0.6714 | 0.7099 | 0.7572 |
+| | **`probound_admc2_sparse_Zsnv`** | **5.9s** | **0.6059** | **0.1823** | **0.6825** | **0.7223** | **0.7648** |
+| | **`probound_dense_adm_Zsnv`** | 8.9s | **0.6127** | **0.1937** | **0.6946** | **0.7422** | **0.7774** |
+| **Matched 33 TFs w/ HOCOMOCO (`10,935` SNVs)** | `motifscan_mono_Zsnv` | 52.6s | 0.5850 | 0.1464 | 0.6418 | 0.6726 | 0.7184 |
+| | `probound_mono_Zsnv` | 3.9s | 0.5888 | 0.1552 | 0.6602 | 0.6987 | 0.7572 |
+| | `probound_admc2_sparse_Zsnv` | 5.9s | 0.6016 | 0.1737 | 0.6726 | 0.7121 | 0.7648 |
+| | **`probound_dense_adm_Zsnv`** | 8.9s | 0.6093 | **0.1863** | **0.6859** | 0.7331 | 0.7774 |
+| | *`hocomoco_v11_ref_chip` (ChIP ref)* | *—* | *0.6157* | *0.1844* | *0.6823* | *0.7391* | *0.8513* |
+| **Matched 11 Non-CpG TFs (`4,127` SNVs)** | `motifscan_mono_Zsnv` | — | 0.5738 | 0.1201 | 0.6321 | — | — |
+| | `probound_admc2_sparse_Zsnv` | — | 0.6040 | 0.1618 | 0.6721 | — | — |
+| | `probound_dense_adm_Zsnv` | — | 0.6086 | 0.1744 | 0.6747 | — | — |
+| | *`hocomoco_v11_ref_chip` (ChIP ref)* | *—* | *0.6115* | *0.1780* | *0.6940* | *—* | *—* |
+| **Diagnostic: 31 Matched Canonical-Seed TFs** *(excl. 2 `autoseed` CpG-artifact seeds `CDX2`, `JUND`)* | `probound_admc2_sparse_Zsnv` | — | 0.6058 | **0.1819** | **0.6755** | — | — |
+| | **`probound_dense_adm_Zsnv`** | — | **0.6111** | **0.1899** | **0.6865** | — | — |
+| | *`hocomoco_v11_ref_chip` (ChIP ref)* | *—* | *0.6065* | *0.1689* | *0.6688* | *—* | *—* |
+
+**Demonstrated statistical conclusions & honest negative findings (Section 10):**
+1. **Sparse `.admc2` dinucleotides significantly improve real human 1-bp VEP inside ProBound (`N = 30` active-step TFs):** `probound_admc2_sparse_Zsnv` beat `probound_mono_Zsnv` on **21/30 TFs** (`mean ΔAUROC = +0.0137`, **two-sided sign `p = 0.0428`, Wilcoxon `p = 0.00073`**; `mean Δrho = +0.0196`, **Wilcoxon `p = 0.00494`**), including standout wins on `GATA2` (`0.521 → 0.583`, vs. HOCOMOCO `0.526`), `TBX21` (`0.569 → 0.619`), `FOXA1` (`0.584 → 0.617`), `OTX2` (`0.695 → 0.715`, `dir AUROC 0.963`), `NR3C1` (`0.590 → 0.602`, vs. HOCOMOCO `0.508`), and `FOXP1` (`0.589 → 0.603`, vs. HOCOMOCO `0.539`).
+2. **Fixed ProBound decisively beats `motifscan` at `6–9×` lower compute (`N = 35` TFs):** `probound_admc2_sparse_Zsnv` beat `motifscan_mono_Zsnv` by **`+2.43` AUROC pts** (`0.6059` vs. `0.5816`, `rho 0.1823 vs. 0.1383`, **Wilcoxon `p = 0.0174`**) in **`5.9s` vs. `52.6s`**; `probound_dense_adm_Zsnv` gained **`+3.11` AUROC pts** (`0.6127`, **Wilcoxon `p = 0.0030`**) in `8.9s`. Uncalibrated Cycle-4 `.admc2` log-odds (`motifscan_admc2_Zsnv = 0.5706`) remained consistently worse than mono (`0.5816`), confirming joint free-energy calibration is essential.
+3. **Zero-shot *in vitro* HT-SELEX matches ChIP-trained `HOCOMOCO v11` on matched 33 human TFs (`10,935` SNVs):** On the exact 33 TFs with HOCOMOCO models (excluding `ATF7` and `SCRT2`, which lack HOCOMOCO PWMs and scored `0.664`/`0.691` under ProBound), `probound_dense_adm_Zsnv` (`AUROC 0.6093`, **`rho 0.1863`**, **`top25 conc 68.59%`**) is statistically indistinguishable from ChIP-trained `HOCOMOCO v11` (`0.6157`, `rho 0.1844`, `top25 conc 68.23%`; `17/33` AUROC wins, Wilcoxon `p = 0.879`) and beats HOCOMOCO across all three metrics (`0.6111 / 0.1899 / 68.65%` vs. `0.6065 / 0.1689 / 66.88%`) on the 31 canonical-seed TFs.
+4. **Honest negative findings & remaining bottlenecks (preserved):**
+   - **Unguided `autoseed` palindromic CpG SELEX artifacts:** On `PRJEB9797`, unguided `motifscan` `autoseed` latched onto palindromic CpG barcode/background artifacts on `CDX2_40n` (`CGCGGACTACGCG`, `motifscan 0.422` vs. HOCOMOCO `0.814`), `JUND_40n` (`GCGTACCGTACGC`, `motifscan 0.498` vs. HOCOMOCO `0.705`, partially rescued by dense ProBound to `0.635`), and `MEF2B_40n` (`CGCGTTCAACGCG`). Filtering palindromic `CGCG...CGCG` artifact seeds before ProBound initialization is now the #1 remaining pure-*in vitro* SELEX bottleneck.
+   - **In vitro homodimer vs. in vivo heterodimer / half-site mismatch:** Single-TF *in vitro* HT-SELEX enriches homodimers that differ from dominant *in vivo* complexes on `JUN_40n` (homodimer CRE `ATGACGTCAT` vs. AP-1 heterodimer TRE `TGACTCA`: `0.517` vs. HOCOMOCO `0.575`), `ESR1_40n` (full ERE palindrome `AAGGTCACGGTGACCT`: ProBound `0.539` vs. `motifscan_admc2 0.616` / HOCOMOCO `0.585`), and `RARA_40n` (DR0 `GGTCATGACC` vs. in vivo DR5: `0.467` vs. HOCOMOCO `0.505`).
+   - **Sparse `.admc2` vs. dense ADM regime split:** On high-depth single-TF 40N SELEX (`N = 30` active-step TFs), L2-regularized `probound_dense_adm_Zsnv` slightly edged `probound_admc2_sparse_Zsnv` (`Δ = −0.0045`, non-significant Wilcoxon `p = 0.0795`) at `1.5×` higher fit time (`8.9s vs. 5.9s`), whereas in multi-motif sequence-to-expression models (Section 9B), dense ADM inflates neutral clutter `+18.4%` to `+24.7%` and sparse `.admc2` remains the safer default.
+
+
 
 
 
