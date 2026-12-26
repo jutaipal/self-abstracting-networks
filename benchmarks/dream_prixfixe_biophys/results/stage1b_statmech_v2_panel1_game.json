@@ -1,0 +1,85 @@
+{
+  "panel": "Vaishnav et al. 2022 Panel 1 (N=2,675, zero canonical overlap)",
+  "n_train": 1634,
+  "n_val": 513,
+  "n_test": 528,
+  "statmech_exactness": {
+    "logz_err": 2.220446049250313e-16,
+    "p_free_err": 7.771561172376096e-16,
+    "prob_conservation_err": 4.440892098500626e-16
+  },
+  "legnet_rcstem_directional": {
+    "test_r2": 0.5498,
+    "pearson_r": 0.742,
+    "spearman_rho": 0.7493,
+    "test_mse": 7.219,
+    "params_per_model": 45241
+  },
+  "legnet_statmech_v2": {
+    "test_r2": 0.634,
+    "pearson_r": 0.7987,
+    "spearman_rho": 0.7971,
+    "test_mse": 5.8698,
+    "params_per_model": 51909
+  },
+  "multi_kmer_polyAT_ridge": {
+    "test_r2": 0.5815,
+    "pearson_r": 0.7629,
+    "spearman_rho": 0.7893,
+    "test_mse": 6.7107
+  },
+  "hybrid_dir_mk": {
+    "test_r2": 0.6005,
+    "pearson_r": 0.7754,
+    "spearman_rho": 0.7885,
+    "test_mse": 6.4061,
+    "stack_weights": [
+      0.5246,
+      0.5133,
+      -0.2819
+    ]
+  },
+  "hybrid_statmech_v2_mk": {
+    "test_r2": 0.6563,
+    "pearson_r": 0.8102,
+    "spearman_rho": 0.8162,
+    "test_mse": 5.5114,
+    "stack_weights": [
+      0.6601,
+      0.3672,
+      -0.1377
+    ]
+  },
+  "hybrid_dir_statmech_v2_mk": {
+    "test_r2": 0.6557,
+    "pearson_r": 0.8097,
+    "spearman_rho": 0.8155,
+    "test_mse": 5.5218,
+    "stack_weights": [
+      0.0899,
+      0.611,
+      0.3342,
+      -0.2187
+    ]
+  },
+  "hybrid_statmech_v2_mk_rare7": {
+    "test_r2": 0.6526,
+    "pearson_r": 0.8079,
+    "spearman_rho": 0.8158,
+    "test_mse": 5.5704,
+    "stack_weights": [
+      0.6764,
+      0.3658,
+      1.0795,
+      -0.2523
+    ],
+    "rare7_lam": 30.0,
+    "rare7_k": 192
+  },
+  "val_selected_winner": "hybrid_statmech_v2_mk_rare7",
+  "game_equivalence": {
+    "max_abs_diff": 0.0,
+    "native_ms": 384.53,
+    "http_ms": 822.12
+  }
+}
