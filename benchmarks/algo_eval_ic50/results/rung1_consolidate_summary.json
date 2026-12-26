@@ -1,0 +1,92 @@
+{
+  "oracle_true_pwms": {
+    "M50_rec": ">48",
+    "M50_ratio": ">48",
+    "by_m_bg": {
+      "0": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.9919,
+        "test_r2": 0.7916,
+        "null_rms": 0.0376
+      },
+      "4": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.9896,
+        "test_r2": 0.8801,
+        "null_rms": 0.057
+      },
+      "16": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.985,
+        "test_r2": 0.9594,
+        "null_rms": 0.046
+      },
+      "48": {
+        "rare_rec_frac": 0.75,
+        "rare_mean_ratio": 0.9741,
+        "test_r2": 0.9826,
+        "null_rms": 0.2139
+      }
+    }
+  },
+  "interleaved_consolidated": {
+    "M50_rec": "33.4",
+    "M50_ratio": "43.2",
+    "by_m_bg": {
+      "0": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.854,
+        "test_r2": 0.6815,
+        "null_rms": 0.0258
+      },
+      "4": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.8783,
+        "test_r2": 0.8463,
+        "null_rms": 0.0411
+      },
+      "16": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.8761,
+        "test_r2": 0.9052,
+        "null_rms": 0.0418
+      },
+      "48": {
+        "rare_rec_frac": 0.25,
+        "rare_mean_ratio": 0.4592,
+        "test_r2": 0.8826,
+        "null_rms": 0.2584
+      }
+    }
+  },
+  "interleaved_no_consolidate": {
+    "M50_rec": "29.6",
+    "M50_ratio": "31.3",
+    "by_m_bg": {
+      "0": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.8553,
+        "test_r2": 0.6978,
+        "null_rms": 0.0283
+      },
+      "4": {
+        "rare_rec_frac": 1.0,
+        "rare_mean_ratio": 0.8889,
+        "test_r2": 0.8505,
+        "null_rms": 0.0395
+      },
+      "16": {
+        "rare_rec_frac": 0.9166,
+        "rare_mean_ratio": 0.7414,
+        "test_r2": 0.8876,
+        "null_rms": 0.0497
+      },
+      "48": {
+        "rare_rec_frac": 0.1667,
+        "rare_mean_ratio": 0.3425,
+        "test_r2": 0.8481,
+        "null_rms": 0.2752
+      }
+    }
+  }
+}

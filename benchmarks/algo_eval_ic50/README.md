@@ -97,4 +97,42 @@ Raw artifacts: [`results/hillclimb_trace.json`](results/hillclimb_trace.json), [
 - **Hill-climbing lesson (negative/diagnostic):** Coordinate hill-climbing converged in `11/54` evaluations (5× faster than full grid), but optimizing on a **single noisy near-floor seed (`M_bg = 48`, seed 0)** selected `post_only` (`M50_ratio = 23.7`) and missed `interleaved` (`M50_ratio = 31.3`). Meta-level hill-climbing should therefore score candidates on a **multi-rung objective** (e.g., `M_bg = 16` + `M_bg = 48`) rather than one noisy point.
 - **Remaining gap (`31.3` vs Oracle `>48`):** Still clean headroom at `M_bg = 48` (`0.17, r = 0.34` vs Oracle `0.75, r = 0.97`) for testing bank-pruning/merging of duplicate shifted filters and larger-scale Track 2 (`PWM500`) transfer.
 
+---
+
+## Experiment 1: Middle-Ground Bank Consolidation on Rung 1 (`test_rung1_consolidate.py`)
+
+Adding a middle-ground consolidation operator (`consolidate_bank`: merge post-refinement duplicate/shifted filters with `|corr| > 0.65` and prune weak filters whose removal does not worsen validation MSE by `> 1e-3`) pushed **`M50_ratio` from `31.3` → `43.2`** (**10× above `cnn_sgd`**) on the exact same held-out Stage 2 seeds (`10, 11`):
+
+| Method | `M50_rec` | `M50_ratio` | `M_bg = 0` | `M_bg = 4` | `M_bg = 16` | `M_bg = 48` |
+|---|---:|---:|---:|---:|---:|---:|
+| `oracle_true_pwms` *(ceiling)* | **`>48`** | **`>48`** | `1.00` (`r=0.99`) | `1.00` (`r=0.99`) | `1.00` (`r=0.98`) | `0.75` (`r=0.97`) |
+| **`interleaved_consolidated`** *(+ merge/prune)* | **`33.4`** | **`43.2`** | `1.00` (`r=0.85`) | `1.00` (`r=0.88`) | **`1.00` (`r=0.88`)** | **`0.25` (`r=0.46`, `R²=0.88`)** |
+| `interleaved_no_consolidate` *(prev best)* | `29.6` | `31.3` | `1.00` (`r=0.86`) | `1.00` (`r=0.89`) | `0.92` (`r=0.74`) | `0.17` (`r=0.34`, `R²=0.85`) |
+
+Raw artifacts: [`results/rung1_consolidate_m50.tsv`](results/rung1_consolidate_m50.tsv), [`results/rung1_consolidate_summary.json`](results/rung1_consolidate_summary.json).
+
+---
+
+## Experiment 2 (Rung 2): Full 3-Way Mix — Top-Down + Bottom-Up + Middle-Ground Split Bridge (`test_rung2_3way_mix.py`)
+
+Tests all three directions simultaneously across `M_bg ∈ {0, 4, 16, 40}` (fresh seeds `20, 21`):
+- **Top-down:** `4 + M_bg` supplied PWMs perturbed with Gaussian noise (`SD = 0.45`).
+- **Middle-ground exception (*ick*):** 2 supplied general motifs hide a supported 3' flanking base that flips the effect sign (`+2.0 → -2.0`).
+- **Bottom-up:** 6 withheld rare motifs (`p = 0.08, β = ±2.0`) absent from priors + 4 null controls (`β = 0.0`).
+
+| Method | `M50_rare` (`r`) | `sup_rec` (top-down) | `exc_rec` (*ick* split) | `mean_test_R²` | `M_bg = 40` (`R²`, `exc`) |
+|---|---:|---:|---:|---:|---|
+| `oracle_full_truth` *(ceiling)* | **`>40`** (`>40`) | `1.00` | `1.00` | **`0.955`** | `R²=0.98`, `exc=1.00` |
+| **`mixed_3way_bridge`** *(Top-Down + Split Bridge + Bottom-Up)* | **`33.4`** (`29.7`) | **`1.00`** | **`0.81`** | **`0.929`** | **`R²=0.969`, `exc=0.50`** |
+| `bottom_up_only` *(zero priors, consolidated)* | `31.9` (`35.2`) | `0.94` | `0.69` | `0.868` | `R²=0.887`, `exc=0.00` |
+| `top_down_refined` *(refine supplied PWMs only)* | `<0` (`<0`) | `1.00` | `0.00` | `0.707` | `R²=0.936`, `exc=0.00` |
+| `top_down_only` *(frozen supplied PWMs)* | `<0` (`<0`) | `1.00` | `0.00` | `0.685` | `R²=0.91`, `exc=0.00` |
+
+Raw artifacts: [`results/rung2_3way_results.tsv`](results/rung2_3way_results.tsv), [`results/rung2_3way_summary.json`](results/rung2_3way_summary.json).
+
+### Takeaways from Experiment 2
+- **Mixing beats every pure paradigm:** `mixed_3way_bridge` preserves `1.00` top-down supplied recovery (zero collapse), recovers `81%` of hidden flanking exceptions (`exc_rec = 0.81` vs `0.00` for top-down and `0.69` for bottom-up, and `0.50` vs `0.00` at `M_bg = 40`), achieves `M50_rare = 33.4`, and reaches `mean_test_R² = 0.929` (vs Oracle `0.955`).
+- **Diagnostic detail preserved:** Pure `bottom_up_only` still edged out `mixed_3way_bridge` on `M50_rare_r` (`35.2` vs `29.7`) because `mixed_3way_bridge` ran a single-pass bottom-up stage rather than full interleaved consolidation on the residual — a clean next upgrade.
+
+
 
