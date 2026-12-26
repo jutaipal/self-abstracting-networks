@@ -303,6 +303,45 @@ Raw outputs are saved in [`graph_wave_relax_results.json`](graph_wave_relax_resu
 
 ---
 
+## 4h. Kitchen-Sink Graph/Flow Matrix, Orthogonal Axes & Proximal Edge Deletion (`graph_ops_kernel.c`, `run_graph_kitchen_sink.py`, `physarum_vs_l1_control_results.json`, `track2_dna/run_track2_physarum_sw.py`)
+
+Testing 6 elementary graph/flow operations solo and in combination (Fiedler/triangle Min-Cut bridge pruning, Fiedler Min-Cut repulsion, Percolation-Annealed Small-World, Physarum/Kirchhoff edge-conductance relaxation, Max-Flow congestion rerouting, and function-preserving Vertex Contraction + orthogonal rebirth), plus a strict **matched pulsed-L1 proximal soft-thresholding null**, uncovered a **phase-transition leap** and a clean 4-axis orthogonal decomposition:
+
+### Track-1 Highlights (`5` Seeds, `S3` = 40-D Equal-Variance Hard Trap `test_R² = -0.21` at start)
+
+| Arm | S1 High-Var (`R²`, `t_85`) | S2 High-Var Core (`R²`) | **S3 Equal-Var 36-Decoy (`R²`, `Abs85`, `t_85`, `CoreFrac`, `Spars`, `EffRk`)** | M2 ModAdd (`Acc`, `Grok`, `t_grok`) |
+|---|---:|---:|---:|---:|
+| `plain_adamw` | `+0.8328` (`2416`) | `+0.9860` | `+0.2379` (`0/5`, `2600`, `0.337`, `0.257`, `12.48`) | `0.8821` (`3/5`, `3048`) |
+| `enc_fast_small_world_lap` (row graph only) | `+0.9567` (`856`) | `+0.9953` | `+0.4371` (`0/5`, `2600`, `0.484`, `0.334`, `7.92`) | `0.8915` (`3/5`, `2952`) |
+| **`annealed_sw_mincut`** (Fiedler/tri cut) | `+0.9514` (`824`) | `+0.9946` | `+0.4317` (`0/5`, `2600`, `0.477`, `0.329`, `8.25`) | **`0.9359`** (**`5/5`**, `2460`) |
+| `physarum_flow_relax` (edge flow solo) | `+0.9721` (`544`) | `+0.9941` | `+0.6156` (`0/5`, `2600`, `0.564`, `0.415`, `7.67`) | `0.9226` (`4/5`, `2724`) |
+| `sw_plus_physarum` (dual, zero dropout) | `+0.9869` (`376`) | `+0.9960` | `+0.7213` (`1/5`, `2360`, `0.670`, `0.474`, `5.82`) | `0.9292` (**`5/5`**, `2472`) |
+| `l1_wave_null` (pulsed proximal L1 → sober) | `+0.9895` (`352`) | `+0.9950` | `+0.8333` (`5/5`, `688`, `0.756`, `0.563`, `5.19`) | `0.9311` (`4/5`, **`2316`**) |
+| **`sw_plus_l1_null`** (Small-World × Prox-L1) | **`+0.9934` (`264`)** | **`+0.9965`** | **`+0.8957` (`5/5`, `552`, `0.848`, `0.622`, `4.33`)** | `0.9000` (`4/5`, `2820`) |
+| **`sw_l1_drop_null`** (SW × Prox-L1 × DropWave) | `+0.9923` (`304`) | `+0.9957` | **`+0.9026` (`5/5`, `416`, `0.887`, `0.630`, `3.88`)** | `0.5453` (`0/5`, `3600`) |
+
+### Track-2 Real-DNA Physarum vs. Matched L1 (`3` Seeds, 16 Tier-1 Human PDB TFs, `M1 = 24`)
+
+| Arm (all from identical 100-ep Wake ckpt, zero priors) | Test $R^2$ | 1-bp SNV $r$ | Flank Clutter | Clash $r$ | Opp $r$ | Rare $r$ | Rare/6 | Motif ColSp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `wake_plain_adamw` | `+0.5710 ± 0.037` | `+0.4264` | `0.2087` | `+0.2414` | `+0.2643` | `+0.5461` | `2.67` | `0.082` |
+| `wake_enc_fast_drop_wave` | `+0.6274 ± 0.008` | `+0.4917` | `0.1880` | `+0.2549` | `+0.3582` | `+0.5990` | **`3.33`** | `0.085` |
+| **`wake_enc_fast_l1_null`** | **`+0.6384 ± 0.023`** | `+0.4923` | `0.1810` | `+0.2907` | **`+0.3612`** | `+0.6667` | `2.00` | `0.179` |
+| `wake_enc_fast_physarum` (zero dropout) | `+0.6349 ± 0.016` | `+0.4916` | `0.1829` | **`+0.2914`** | `+0.3415` | `+0.6171` | `2.67` | **`0.387`** |
+| **`wake_enc_fast_physarum_drop`** | `+0.6330 ± 0.013` | **`+0.4987`** | **`0.1558`** | `+0.2557` | `+0.3499` | **`+0.6954`** | `2.00` | `0.374` |
+
+### Unified Theoretical Synthesis (What Works, Why, and What Was Orthogonal vs. Equivalent)
+1. **Four genuinely orthogonal axes on the bipartite graph $W_1 \in \mathbb{R}^{H \times D}$:**
+   - **Vertex-space row graph (`Small-World Graph-Laplacian` + `Fiedler Min-Cut`):** Collapses `EffectiveRank` (`12.48 → 4.33 ≈ true rank 4`), preserves cluster consensus ($L\mathbf{1}_c = 0$), and maintains spectral gap $\lambda_2 > 0$ (`annealed_sw_mincut` won #1 on `M2` `0.9359 / 5-of-5`; adding `SW` on top of `l1_wave` STILL jumped `S3` `+0.833 → +0.896`, cut seed std `2.6×`, and lifted `CoreFrac` `0.756 → 0.848`). Requires redundant capacity ($H / K \gg 1$).
+   - **Edge-space bipartite pruning (`Pulsed Proximal L1` vs. `Physarum Conductance`):** Both act on the **same** within-neuron edge-sparsity axis (`Sparsity`), with a crisp mathematical trade-off: proximal L1's exact dead-zone at `0` deletes decoy edges completely (`S3: +0.896/+0.903`, `5/5`, `t_85 = 416`, with the sober phase removing L1's classical bias!), whereas scale-free Physarum (`1 - g_max = 0`) spares weak-scale true features (`M2`: `sw_plus_physarum` `5/5` `0.9292` vs `sw_plus_l1` `4/5` `0.9000`; Track-2 DNA: `2.2×` cleaner motif column sparsity `0.387` vs `0.179`, `-25%` flank clutter `0.1558`, `Rare_r +0.6954`). Their exact mathematical union is **zero-bias proximal Physarum**: $w_{kd} \leftarrow \operatorname{sign}(w_{kd})\max(0, |w_{kd}| - \lambda(t)(1 - g_{kd}))$.
+   - **Stochastic gate space (`Waved Dropout`):** Orthogonal to both graph axes on noisy decoy traps (`S3: +0.8957 → +0.9026`, `t_85: 552 → 416`, `CoreFrac = 0.887`; Track-2 clutter `0.183 → 0.156`), harmful on noiseless algebraic `M2`.
+   - **Plasticity flow ratio (`Post-Wake enc_fast`):** Accelerates representation reorganization faster than decoder re-memorization once Wake motifs form.
+2. **Falsified / inferior operations:** `flow_congestion_reroute` (batch-shared congestion throttling hurt `S3` `+0.163` and `M2` `0.724`), and periodic dense `vertex_contract_rebirth` inside `kitchen_sink_all` (re-injected dense noise, raising `EffRk` `4.92 → 9.09` and costing `-20.7` pts on `S3`).
+
+Raw outputs are saved in [`graph_kitchen_sink_results.json`](graph_kitchen_sink_results.json), [`physarum_vs_l1_control_results.json`](physarum_vs_l1_control_results.json), and [`track2_dna/track2_physarum_sw_results.json`](track2_dna/track2_physarum_sw_results.json).
+
+---
+
 ## 5. Reproduction
 
 ```bash
@@ -313,8 +352,10 @@ python3 run_flowvar_and_phase_study.py --seeds 5 --jobs 4 --out flowvar_phase_re
 python3 run_matched_dropout_synthesis.py --seeds 5 --jobs 6 --out matched_dropout_synthesis_results.json
 python3 run_graph_wave_relax_study.py --seeds 5 --jobs 6 --out graph_wave_relax_results.json
 python3 run_small_world_lap_study.py --seeds 5 --jobs 6 --out small_world_lap_results.json
+python3 run_graph_kitchen_sink.py --seeds 5 --jobs 6 --out graph_kitchen_sink_results.json
 cd track2_dna && python3 run_track2_dna_flowwave.py --seeds 3 --jobs 6 --out track2_dna_flowwave_results.json
 python3 run_track2_closed_loop_sleep.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_closed_loop_results.json
 python3 run_track2_connection_laplacian.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_connection_lap_results.json
+python3 run_track2_physarum_sw.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_physarum_sw_results.json
 ```
 
