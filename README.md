@@ -6,11 +6,11 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
-**AI research agents:** Follow the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
+**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
 ## Objective
 
-Develop learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
+Turn biology into a quantitative, predictive hard science by developing learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
 
 The project is exploratory. Its objectives are intended to guide research beyond the current generation of models; none is assumed to be solved by the present prototypes.
 
