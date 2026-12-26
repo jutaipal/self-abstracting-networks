@@ -1,12 +1,21 @@
 # Flagship Trunk Manifest (`self-abstracting-networks@flagship`)
 
-This `flagship` branch is the consolidated trunk combining:
-- **Commander's Intent & Scoreboard (`main`):** [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), [AGENTS.md](AGENTS.md), [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md).
-- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Algorithm Evaluator (`algo-eval-ic50`):** `benchmarks/algo_eval_ic50/` (including `eval_ic50.py`, `enumerate_algos.py`, `test_joint_refine.py`, and the pure-NumPy `pilot_wide_orthogonal_peel.py`).
+## Reversible Promotion & Retraction Policy (*Auftragstaktik*)
+
+- **`flagship` holds ONLY the current best verified model** on [LEADERBOARD.tsv](LEADERBOARD.tsv).
+- **Promotion rule:** A candidate developed on a feature/pilot branch is promoted to `flagship` (via an atomic, revertible merge/commit) **only when it strictly beats the current `flagship` champion** on the locked scoreboard without violating any integrity constraint in [MISSION.md](MISSION.md).
+- **Retraction rule:** Any candidate that underperforms the current champion—even if mathematically promising—**retracts to its own branch to gather strength** rather than staying on `flagship`. Every promotion must remain cleanly reversible (`git revert` / branch pointer) if a regression is later discovered.
+
+## Current Flagship Champion
+- **Commander's Intent & Scoreboard:** [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), [AGENTS.md](AGENTS.md), [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md).
+- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_peel_joint_refine` (`benchmarks/algo_eval_ic50/test_joint_refine.py`; $M_{50,\text{rec}} = 29.6$, $M_{50,\text{ratio}} = 31.3$ vs. `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
   - Pinned commit SHA: `3434cc2` (includes 121-TF `PFMC2`/`ADMC2`/`ADMC3` atlas, 3D steric envelope kernel, `1KX5` nucleosome model, exact NumPy `pfmc2/transfer_matrix_statmech.py`, and gradchecked differentiable PyTorch $O(L)$ transfer-matrix + 1-step implicit finite-reservoir layer `pfmc2/torch_transfer_matrix.py`).
+
+## Retracted Candidates (Gathering Strength on Branches)
+- **`pilot/diff-varpro-orthogonal`** (retracted from `flagship` at `6dfc676`): differentiable closed-form Variable Projection (`torch.linalg.solve` inside autograd, `float64` `gradcheck` passed) improved $M_{\text{bg}} = 48$ `test_R2` (`0.8748` vs. `0.8481`) but trailed on primary $M_{50}$ (`25.8 / 25.6` vs. `29.6 / 31.3`) with fixed $\lambda = 1.0$. Retracted to its own branch until CV-tuned $\lambda$ / scheduling beats `interleaved_peel_joint_refine` on $M_{50}$.
 
 ## Related Theory
 - [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) (backed by compiler-verified Lean 4 proofs).
