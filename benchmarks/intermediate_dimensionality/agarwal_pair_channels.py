@@ -206,7 +206,7 @@ def fit_one(arm_name, data, seed, n_train, shuffle_y, dev, epochs, bs=256, lr=0.
     best, best_state = np.inf, None
     for ep in range(epochs):
         net.train()
-        net.gate = 0.0 if ep < warm else 1.0
+        net.gate = 0.0 if (ep < warm and net.leash) else 1.0
         order = torch.tensor(rng.permutation(len(Xt)), device=dev)
         for i in range(0, len(Xt), bs):
             idx = order[i:i + bs]
@@ -230,6 +230,9 @@ def fit_one(arm_name, data, seed, n_train, shuffle_y, dev, epochs, bs=256, lr=0.
     rec = dict(arm=arm_name, n_train=n_train, seed=seed, shuffled_y=int(shuffle_y), val_mse=best,
                r_hepg2=r[0], r_k562=r[1], r_wtc11=r[2], mean_r=float(np.mean(r)), mean_r2=float(np.mean(r2)),
                n_params=sum(p.numel() for p in net.parameters() if p.requires_grad))
+    for nme in ('clash', 'near', 'far', 'helical'):
+        rec['w_' + nme] = float('nan')
+    rec['leash_shift'] = float('nan')
     if net.leash and net.fpn:
         w = net.wfp.detach().cpu().numpy()
         for k, nme in enumerate(net.fpn):
