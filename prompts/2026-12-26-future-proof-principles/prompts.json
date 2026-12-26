@@ -1,0 +1,47 @@
+[
+ {
+  "date": "2026-12-26",
+  "time_utc": "01:29",
+  "timestamp_raw": "2026-12-25T17:29:23-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "future-proof-mission-how",
+  "commits": [],
+  "text": "can you review\nhttps://github.com/jutaipal/solving-biology\nto see if it is future proof. can we write instructions that will help future tools that we do not know. it is the same problem as fog of war"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "01:33",
+  "timestamp_raw": "2026-12-25T17:33:20-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "future-proof-mission-how",
+  "commits": [
+   "914b2e15af317b0e59626a009762a21dd1bb7c80",
+   "f1d44cfc1339770c2f91fcf620fc03bdd001041a (jutaipal/reasoning_helper:future-proof-principles)"
+  ],
+  "text": "OK, can you review the subordinate repos, reasoning helper and self-abstracting networks, and commit the improvements?"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "01:34",
+  "timestamp_raw": "2026-12-25T17:34:42-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "future-proof-mission-how",
+  "commits": [
+   "914b2e15af317b0e59626a009762a21dd1bb7c80",
+   "f1d44cfc1339770c2f91fcf620fc03bdd001041a (jutaipal/reasoning_helper:future-proof-principles)"
+  ],
+  "text": "can we write some theoretically sound principles about how? add branch if we can. if these are also in the fog, lets leave them there"
+ }
+]
