@@ -287,6 +287,7 @@ def main():
     ap.add_argument('--nulls', nargs='*', default=[]); ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args()
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    torch.backends.cudnn.deterministic = True; torch.backends.cudnn.benchmark = False   # GPU atomics gave 5e-11 run-to-run differences otherwise
     X, folds, Y = load_agarwal(a.pkl)
     pw, lo, hi, phi, tfs = load_atlas(a.atlas)
     data = (X, folds, Y, pw, lo, hi, phi)
