@@ -1,0 +1,71 @@
+{
+  "dataset": "GM12878 chr20 20x PacBio HiFi Fiber-seq (Zenodo 23596422, 500-bp windows + 600 phased het-SNPs)",
+  "statmech_tf_nuc_conservation_err": 5.551115123125783e-15,
+  "bolton_step0_diff": 0.0,
+  "fiberseq_pure_cnn": {
+    "params": 37542,
+    "locus": {
+      "m6a_bce": 0.34143,
+      "m6a_bp_r": 0.67686,
+      "acc50_pooled_r": 0.65648,
+      "acc50_per_win_mean_r": 0.61085,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": null,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40311
+    },
+    "vep": {
+      "all_r": 0.12109,
+      "all_rho": 0.08537,
+      "strong_n": 69,
+      "strong_r": 0.24943,
+      "strong_sign_acc": 0.5797,
+      "low_d5mc_r": 0.15862
+    }
+  },
+  "frozen_cnn_plus_statmech_bolt": {
+    "adapter_params": 5150,
+    "locus": {
+      "m6a_bce": 0.34142,
+      "m6a_bp_r": 0.67718,
+      "acc50_pooled_r": 0.65665,
+      "acc50_per_win_mean_r": 0.61065,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": -0.13646,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40193
+    },
+    "vep": {
+      "all_r": 0.11963,
+      "all_rho": 0.08386,
+      "strong_n": 69,
+      "strong_r": 0.2461,
+      "strong_sign_acc": 0.5797,
+      "low_d5mc_r": 0.15789
+    }
+  },
+  "fiberseq_joint_tf_nuc_sm": {
+    "params": 28683,
+    "locus": {
+      "m6a_bce": 0.34177,
+      "m6a_bp_r": 0.6739,
+      "acc50_pooled_r": 0.64859,
+      "acc50_per_win_mean_r": 0.60949,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": 0.24445,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40131
+    },
+    "vep": {
+      "all_r": 0.10713,
+      "all_rho": 0.08338,
+      "strong_n": 69,
+      "strong_r": 0.21446,
+      "strong_sign_acc": 0.5942,
+      "low_d5mc_r": 0.14172
+    }
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0
+  }
+}
