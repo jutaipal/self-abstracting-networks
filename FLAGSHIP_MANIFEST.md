@@ -29,6 +29,13 @@
     - **Best single model (`statmech_wide + 64TF human PFMC2 v0.3`, 42k):** **`m6A BCE = 0.34084`**, **`m6A bp r = 0.6811`** (**+0.0686 `r`** vs. `TFin3D` prior, +0.0042 vs. matched-RF `fiberseq_pure_cnn` `0.6769`), **`50-bp acc r = 0.6612`**, zero-shot single-molecule AUROC **`0.7733`** (vs. `pure_cnn` `0.7719`).
     - **Champion (`hybrid_ensemble w=(0.20, 0.24, 0.56)`):** **`m6A BCE = 0.34064`**, **`m6A bp r = 0.6830`** (**+0.0705 `r`** vs. `TFin3D` prior), **`50-bp acc r = 0.6607`**, zero-shot single-molecule AUROC **`0.7736`** (`fiberseq_pure_cnn` retained best zero-shot allelic VEP `+0.1211`, strong `+0.2494`; `hybrid_ensemble` `+0.1098`, strong `+0.2134`).
     - **GAME Native == Local HTTP verified (`max_abs_diff = 0.00e+00`).**
+- **Practice #4 Multi-Cell Human lentiMPRA (`K562 + HepG2` → Few-Shot Unseen `WTC11` iPSC) with Cell-State Chemical Potentials $\mu_m(c)$ (GAME-verified, promoted from `pilot/human-3cell-conditional-mu`):**
+  - **Strict cross-cell-line zero-canonical-overlap splits** (`K562` 3000/800/800 + `HepG2` 3000/800/800 + `73` shared fold-10 differential enhancers → unseen `WTC11` iPSC test `1000`).
+  - **Part A (Joint `K562 + HepG2`):** `conditional_mu_pfmc2_64tf` beat `multitask_legnet_pure` on all 3 tasks: **`K562 R² = +0.3217`** vs. `+0.2569` (**`+0.0648 R²`**), **`HepG2 R² = +0.1919`** vs. `+0.1870`, **`Diff(K562 - HepG2) R² = +0.0042`** vs. `-0.0839` (`conditional_mu_statmech` hit highest differential `r = +0.3421` vs. `+0.3072`).
+  - **Part B (Few-shot transfer to unseen `WTC11` iPSC, adapting ONLY 16 scalar chemical potentials $\mu_m(\text{WTC11})$ + 33-param linear head):**
+    - `N = 100`: `cond_mu_sm` **`+0.2045`** (`r = +0.4730`) vs. `multitask_legnet_pure` head `+0.1752` (from-scratch `-0.0022`).
+    - `N = 250`: **`cond_mu_pfmc2_64tf`** **`+0.2428`** (`r = +0.5046`, **`+39.0%` relative $R^2$** over `multitask_legnet_pure` transfer `+0.1747`; from-scratch `-0.0098`).
+  - **GAME Native == Local HTTP verified (`max_abs_diff = 0.00e+00`).**
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
