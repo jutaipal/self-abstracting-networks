@@ -213,6 +213,8 @@ def train_one(
             opt.zero_grad(set_to_none=True)
             pred = model(x_tr[idx])
             loss = F.mse_loss(pred, y_tr[idx])
+            if hasattr(model, 'regularization_loss'):
+                loss = loss + model.regularization_loss()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, 5.0)
             opt.step()

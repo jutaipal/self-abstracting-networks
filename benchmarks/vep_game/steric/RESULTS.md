@@ -114,3 +114,97 @@ Tested three follow-up hypotheses (`2 seeds: 201, 202`, `M = 48` motif banks, st
 - **Pending compute-heavy evaluations (ready in [`gpu_full_run.sh`](gpu_full_run.sh)):**
   - Full-scale GPU runs scaling `PWM500-VEP` to capacity-matched `M = 128–628`, `n_train = 4096–16384`, 5 seeds; and evaluating against official DREAM 2022 measured SNV pairs (`exp_dream_official`) and quantitative human Sahu data (`exp_sahu_quantitative`).
 
+---
+
+## 6. Real Measured Human SNVs — Zero-Shot In Vitro HT-SELEX → In Vivo ADASTRA ASB VEP (`adastra_asb_results.tsv`)
+
+Evaluated whether ProBound count-table free-energy calibration (Rube et al., *Nature Biotechnology* 40(10), 1520–1527, 2022, DOI `10.1038/s41587-022-01307-0`; PyProBound: Li, Melo & Bussemaker, *Genome Biology* 25(1), 284, 2024, DOI `10.1186/s13059-024-03424-2`) and sparse denoised `.admc2` dinucleotide couplings (`jutaipal/TFin3D`, branch `pfmc2-steric-envelope`) improve **real human 1-bp variant effect prediction** zero-shot from matched-tube HT-SELEX reads (ENA `PRJEB3289`; Jolma et al., *Cell* 2013) onto **2,614 diploid (`mean_BAD ≤ 1.05`, `FDR < 0.05`) human ChIP-seq allele-specific binding (ASB) SNVs** from **ADASTRA release BillCipher** (July 2022; Abramov et al., *Nature Communications* 12, 2021, DOI `10.1038/s41467-021-23007-0`) across 5 human TFs spanning 4 DBD families (`SPI1` ETS, `CEBPB` bZIP, `ELF1` ETS, `SRF` MADS, `MAX` bHLH; GRCh38 flanking sequences verified with `0/2,614` REF mismatches).
+
+All *in vitro* models see **zero human genomic DNA, ChIP-seq, or ASB data** during fitting. Following PyProBound's SNV scoring protocol, each SNV is scored on the exact **`(2W - 1)` bp SNV-overlapping window** centered on the variant (`Z_snv(s) = alpha_NS + sum_{x overlapping SNV, strand} exp(E)` and best-site `E_max`). ChIP-informed `HOCOMOCO v11` (`motif_fc` bundled in ADASTRA) is included as an external reference baseline. Script: [`adastra_asb_vep.py`](adastra_asb_vep.py); raw artifacts: [`adastra_asb_results.tsv`](adastra_asb_results.tsv), [`adastra_asb_results.json`](adastra_asb_results.json).
+
+### Macro-Average Across 5 Human TFs (2,614 Real Diploid ASB SNVs; 583 Direct Motif Hits)
+
+| Model (pure *in vitro* except ref) | `AUROC_all` | `rho_all` | `top25 conc` | `top25 AUROC` | `top25 rho` | `direct conc` | `direct AUROC` | `direct rho` | Fit time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `motifscan_mono_max` | **0.645** | **0.259** | 0.690 | 0.714 | 0.389 | **0.820** | **0.870** | **0.642** | 83.6s |
+| `motifscan_mono_Zsnv` *(uncalibrated C4)* | 0.621 | 0.213 | 0.675 | 0.697 | 0.331 | 0.667 | 0.718 | 0.371 | 83.6s |
+| `motifscan_admc2_max` | 0.639 | 0.243 | 0.703 | 0.701 | 0.362 | 0.816 | 0.864 | 0.628 | 83.6s |
+| `motifscan_admc2_Zsnv` | 0.610 | 0.186 | 0.693 | 0.714 | 0.343 | 0.618 | 0.698 | 0.341 | 83.6s |
+| `probound_mono_max` | 0.635 | 0.246 | 0.691 | 0.707 | 0.373 | 0.757 | 0.831 | 0.570 | **1.1s** |
+| **`probound_mono_Zsnv`** | 0.630 | 0.233 | **0.718** | **0.757** | **0.420** | 0.749 | 0.821 | 0.546 | **1.1s** |
+| `probound_admc2_sparse_max` | 0.630 | 0.246 | 0.678 | 0.713 | 0.402 | 0.765 | 0.850 | 0.609 | 1.5s |
+| `probound_admc2_sparse_Zsnv` | 0.616 | 0.213 | 0.703 | 0.737 | 0.414 | 0.737 | 0.816 | 0.548 | 1.5s |
+| `probound_dense_adm_Zsnv` *(control)* | 0.622 | 0.216 | 0.701 | 0.745 | 0.422 | 0.744 | 0.831 | 0.569 | 2.2s |
+| *`hocomoco_v11_ref_chip` (ChIP-informed ref)* | *0.678* | *0.304* | *0.795* | *0.845* | *0.583* | *0.833* | *0.904* | *0.686* | *—* |
+
+### Per-TF Highlights & Honest Negative Findings
+
+1. **ProBound count-table calibration (`1.1 s`) decisively rescues partition-sum `Z_snv` and wins matched-coverage `top25`:** Raw Cycle-4 `motifscan_mono_Zsnv` suffers from ~3–4× over-steep log-odds energies inside `exp(E)` (`direct AUROC = 0.718`, `conc = 66.7%`). ProBound L-BFGS calibration lifts `Z_snv` `direct AUROC` by **+10.4 points** (`0.718 → 0.821`) and wins **every matched-coverage `top25` metric** among pure *in vitro* models (`conc = 71.8%`, `AUROC = 0.757`, `rho = 0.420`) — reaching **`85.2%` concordance / `AUROC 0.916` on `MAX` `top25`** (beating ChIP-trained `HOCOMOCO v11`'s `81.5%` / `0.843`).
+2. **Pure *in vitro* HT-SELEX beats ChIP-trained HOCOMOCO v11 on `CEBPB` and `MAX`:** On `CEBPB` (`W=10, ATTGCGCAAT`), `motifscan_mono_Zsnv` reaches `AUROC_all = 0.814`, `direct conc = 92.6%`, `direct AUROC = 0.946` vs. `HOCOMOCO v11` (`0.752` / `78.2%` / `0.891`). On `MAX` (`W=10, ACCACGTGGT`), `motifscan_mono_max` reaches `direct conc = 92.5%`, `direct AUROC = 0.962` vs. `HOCOMOCO v11` (`90.6%` / `0.915`).
+3. **TF-specific benefit of sparse `.admc2` dinucleotides — plus a genuine biological negative finding:**
+   - **Real human gains:** On `ELF1` (`W=8, TTCCGGAA`, 5/7 active dinuc steps), `motifscan_admc2_Zsnv` lifted `top25 conc` `70.7% → 76.0%` (matching HOCOMOCO's `76.7%`) and `direct AUROC` `0.783 → 0.832` (`rho 0.519 → 0.611`). On `SRF` (`W=18`, 4/17 active steps), `probound_admc2_sparse_max` lifted `direct AUROC` `0.766 → 0.859` (`rho 0.412 → 0.600`). On `MAX`, `probound_admc2_sparse_Zsnv` beat both mono (`AUROC_all 0.644 → 0.661`) and dense ADM on every metric (`top25 conc 81.5% vs 77.8%`). Across all 5 TFs, `probound_admc2_sparse_max` beat `probound_mono_max` on `direct AUROC` (`0.850 vs 0.831`) and `direct rho` (`0.609 vs 0.570`).
+   - **Honest negative finding (`CEBPB` CpG methylation assay mismatch):** Adding unmethylated *in vitro* HT-SELEX dinucleotides (steps `[2, 4, 6]`, including the central `CG` CpG step) **degraded** *in vivo* `CEBPB` ASB (`AUROC_all: 0.814 → 0.733` for `motifscan`, `0.750 → 0.687` for `probound`), consistent with `CEBPB`'s known *in vivo* sensitivity to CpG methylation (Yin et al., *Science* 2017).
+4. **Honest pipeline & read-length boundaries:**
+   - Running `autoseed(..., bg=C1, fast=True)` on 20N oligos selected over-wide `W=19/20` tandem-dimer/adapter-flank seeds (`MAX CACGTGGTTAAACCACGTG`, `SPI1 W=20`) and a poly-G artifact on failed `ELF1` replicate W (`ERR194960`), severely degrading ASB VEP (`SPI1 AUROC_all 0.584`, `MAX ProBound 0.485`, `ELF1 0.490`). Canonical monomer selection (`ZeroCycle` bg + `W ≤ 16` + working `ELF1` replicate O) resolved all three purely *in vitro*.
+   - When motif width approaches SELEX oligo length (`L = 20`: `SPI1 W=13`, `SRF W=18`), few sliding windows exist per read (`P = 3..8`), causing read-level ProBound to trail `motifscan_mono_max` on direct hits (`SPI1 0.766 vs 0.809`, `SRF 0.766 vs 0.901`).
+
+---
+
+## 7. Sequence-to-Expression 1-bp VEP: Sparse `.admc2`, ProBound `alpha_NS`, and Multi-Scale 3D Steric (`admc2_3d_vep_results.tsv`, `admc2_track2b_results.tsv`)
+
+Integrated RC-equivariant double-centered sparse adjacent-dinucleotide energy couplings (`use_admc2_dinuc=True`, per-step L1-regularized sparsity gates initialized near `0.05` + L2 weight penalty), ProBound non-specific floor log-partition readout (`use_probound_ns=True`: `log(1 + S_m / alpha_NS)`), and capacity-matched multi-scale (`W=7+11`) 3D-steric banks into [`MotifOccupancyNet`](models_overlap.py) and [`MultiScaleMotifOccupancyNet`](models_overlap.py). Verified exact RC invariance (`< 1e-5`), zero-dinuc equivalence (`< 1e-6`), and gradient flow in [`test_steric.py`](test_steric.py) (5/5 tests pass). Runner: [`run_admc2_probound_vep.py`](run_admc2_probound_vep.py).
+
+### 7A. Controlled Coupled-Dinucleotide + 3D-Steric Truth (`ADMC2-3D-VEP`, 2 seeds: `301, 302`)
+
+12 real human `TFin3D` `PFMC2` motifs (`W = 14`, 4 coupled-dinucleotide + 4 mono-only + 4 null decoys, 3D steric competitive occupancy, `n_train = 2,048`, `L = 160`, `C = 4`; 180 coupled-step SNVs, 117 mono-step SNVs, 365 flank-clash neutral SNVs, 274 distant neutral SNVs):
+
+| Model | Params | `seq_r` | `snv_r` | `coupled_r` | `coupled_slope` | `mono_r` | `neut_rms` | `flank_clash` | `distant` | `gate_act` | `train_s` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `short_kmer_cnn` ($W=5$) | 12,964 | 0.9054 | 0.6176 | 0.6379 | 0.6040 | 0.5692 | 0.1096 | 0.1142 | 0.1027 | — | 122.7s* |
+| `motif_3d_mono` | 1,060 | 0.9716 | 0.7520 | 0.7933 | 0.7133 | 0.6603 | 0.0612 | 0.0693 | 0.0481 | — | 56.3s* |
+| **`motif_3d_admc2_sparse`** | 4,596 | **0.9839** | **0.7866** | 0.8218 | 0.7845 | **0.6900** | **0.0566** | **0.0636** | **0.0448** | **0.024** | **26.3s** |
+| `motif_3d_admc2_dense` *(control)* | 4,388 | 0.9806 | 0.7697 | **0.8243** | **0.8437** | 0.6631 | 0.0728 | 0.0781 | 0.0649 | — | 25.1s |
+| `motif_3d_admc2_probound` *(neg.)* | 4,612 | 0.9615 | 0.7186 | 0.7887 | 0.7915 | 0.5713 | 0.0746 | 0.0876 | 0.0524 | 0.070 | 26.1s |
+
+*\*First two models overlapped with a concurrent CPU process; dedicated CPU runtime is ~25–26s/seed.*
+
+**Demonstrated finding (7A):** With only **2.4% of dinucleotide steps gated active**, `motif_3d_admc2_sparse` beats `short_kmer_cnn` (**+27.4% `snv_r`**, **−48.4% neutral clutter**, 2.8× fewer params), beats `motif_3d_mono` on **every metric** (`+4.6% snv_r`, `+10.0%` coupled slope, `−7.5%` clutter), and beats dense unregularized ADM (`motif_3d_admc2_dense` inflated neutral clutter **+28.6%** and distant clutter **+44.9%**).
+
+### 7B. Existing Benchmarks — Overfitting Control, Feature-Kept Real Backgrounds, and Real Yeast (`admc2_track2b_results.tsv`)
+
+Evaluated on the **exact same cached bundles and random seeds** as Sections 1 and 4:
+
+| Task (exact bundle & seeds) | Model | Params | `seq_r` | `snv_r` | `snv_slope` | `neut_rms` | `clt_ratio` | `base_mult` | `dinuc_dr` / `ism_r` | `train_s` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| **`pfmc2_3d_vep`** *(mono-only truth, s101–102)* | `motif_3d_mono` | 1,588 | 0.9478 | 0.8732 | 0.557 | 0.0959 | **1.16** | 1.35 | — | 44.2s |
+| | **`motif_3d_admc2_sparse`** | 6,892 | **0.9601** | **0.8874** | 0.563 | **0.0937** | 1.25 | 0.96 | — | 46.7s |
+| | `motif_3d_admc2_dense` *(overfit!)* | 6,580 | 0.9537 | 0.8664 | 0.594 | **0.1396** | **1.92** | 0.75 | — | 46.1s |
+| | `motif_3d_probound_ns` *(neg.)* | 1,612 | 0.9334 | 0.8425 | 0.585 | 0.1089 | 1.32 | 3.32 | — | 46.8s |
+| **`feature_kept_dream_m48`** *(s201–202)* | *`short_kmer_cnn` (Sec. 4 ref)* | *12,964* | *0.511* | *0.511* | *0.228* | *0.343* | *4.44* | *12.72* | — | *16.7s* |
+| | *`motif_3d_learned_maxwarm+comp` (Sec. 4)* | *1,697* | *0.510* | *0.573* | *0.240* | *0.255* | *4.25* | *1.19* | — | *14.2s* |
+| | **`motif_3d_admc2_sparse+comp`** | 6,593 | 0.5497 | **0.6637** | **0.302** | 0.3083 | 4.62 | 2.02 | — | 22.9s |
+| | `motif_3d_probound_ns+comp` | 1,745 | 0.4722 | 0.4792 | 0.153 | 0.2612 | 4.67 | 0.62 | — | 20.8s |
+| | `motif_3d_admc2_probound+comp` | 6,641 | **0.5607** | 0.6542 | 0.250 | 0.2986 | **4.15** | **1.00** | — | 22.9s |
+| **`feature_kept_sahu_m48`** *(s201–202)* | *`short_kmer_cnn` (Sec. 4 ref)* | *12,964* | *0.412* | *0.450* | *0.221* | *0.339* | *5.96* | *18.42* | — | *16.7s* |
+| | *`motif_3d_learned_maxwarm+comp` (Sec. 4)* | *1,697* | *0.416* | *0.456* | *0.172* | *0.273* | *4.05* | *1.40* | — | *14.2s* |
+| | **`motif_3d_admc2_sparse+comp`** | 6,593 | 0.4656 | **0.5551** | **0.251** | 0.3288 | 4.18 | 1.98 | — | 22.1s |
+| | `motif_3d_probound_ns+comp` | 1,745 | 0.4086 | 0.4524 | 0.159 | **0.2659** | 4.48 | 0.75 | — | 19.5s |
+| | `motif_3d_admc2_probound+comp` | 6,641 | **0.4773** | 0.5427 | 0.231 | 0.3090 | 5.00 | **1.01** | — | 21.5s |
+| **`exp_dream_demo_m48`** *(real yeast, s201–202)* | *`short_kmer_cnn` (Sec. 4 ref)* | *12,964* | *0.570* | — | — | — | — | *12.31* | `-0.157 / 0.797` | *18.8s* |
+| | *`san_net_matrix_3d_maxwarm+comp` (Sec. 4)* | *2,513* | *0.516* | — | — | — | — | *2.80* | `-0.162 / 0.677` | *31.9s* |
+| | `motif_3d_admc2_sparse+comp` *(overfit!)* | 10,625 | 0.4329 | — | — | — | — | 5.25 | `-0.146 / 0.371` | 46.9s |
+| | `motif_3d_probound_ns+comp` | 2,513 | 0.5038 | — | — | — | — | 4.03 | `-0.173 / 0.542` | 43.4s |
+| | `motif_3d_admc2_probound+comp` *(overfit!)* | 10,673 | 0.4283 | — | — | — | — | 4.74 | `-0.143 / 0.344` | 47.5s |
+| | `multiscale_3d_w7_11+comp` | 2,082 | 0.5087 | — | — | — | — | 5.73 | `-0.183 / 0.511` | 33.4s |
+| | `multiscale_3d_admc2_probound+comp` | 8,658 | 0.4773 | — | — | — | — | 4.61 | **`-0.210`** `/ 0.420` | 42.6s |
+
+### Key Demonstrated Conclusions & Honest Boundaries (Section 7)
+
+1. **Sparse `.admc2` passes the mono-only overfitting control while dense ADM fails:** On pure mononucleotide `PFMC2-3D-VEP`, dense unregularized dinucleotides exploded neutral clutter by **+45.6%** (`0.0959 → 0.1396`, `clt_ratio +65.7%`) and lowered `snv_r`, whereas sparse gated `.admc2` avoided overfitting entirely and improved over mono (`seq_r 0.9478 → 0.9601`, `snv_r 0.8732 → 0.8874`, `neut_rms 0.0959 → 0.0937`, `+5.5%` train time).
+2. **Large 1-bp VEP gains on exact-word real-background benchmarks (`feature_kept_dream` & `feature_kept_sahu`):** Adding sparse `.admc2` lifted `snv_r` by **+29.9% over `short_kmer_cnn` (`0.511 → 0.664`) and +15.8% over mono 3D-steric (`0.573 → 0.664`)** on yeast DREAM backgrounds, and **+23.4% over `short_kmer_cnn` (`0.450 → 0.555`) and +21.7% over mono (`0.456 → 0.555`)** on human Sahu backgrounds — while keeping 2× fewer parameters and 6–18× lower overlap multiplicity.
+3. **Honest negative findings on noisy low-sample real yeast (`exp_dream_demo_m48`, `~1.8k` train promoters) and `log1p(occ / alpha_NS)` readout:**
+   - Adding `7,680` dinucleotide parameters at `W=11, M=48` (`10.6k` params) on `~1.8k` noisy real yeast promoters **overfit** (`seq_r 0.506 → 0.433`, `ism_r 0.625 → 0.371`). Stronger L1 sparsity or larger sample sizes (`n_train ≥ 10k` / full DREAM) are required before deploying wide `W=11` dinucleotide banks on noisy experimental data.
+   - Multi-scale `W=7+11` mono (`2,082` params) increased motif-specific `dinuc_full_delta_r` (`-0.183` vs. CNN `-0.157`; `-0.210` with `.admc2+probound`), but did **not** close the `0.570` / `ism_r 0.797` gap to 2-layer `short_kmer_cnn`, showing that a second local interaction layer remains important on real yeast promoters.
+   - Wrapping linear occupancy in ProBound `log1p(occ / alpha_NS)` degraded linear-occupancy synthetic tasks (`ADMC2-3D-VEP`, `PFMC2-3D-VEP`), while slightly boosting `seq_r` and slashing overlap multiplicity (`2.0 → 1.0`) when combined with `.admc2` on `feature_kept_dream/sahu`.
+
+

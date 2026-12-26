@@ -111,6 +111,60 @@ class TestStericGeometryAndVep(unittest.TestCase):
             self.assertIn('flank_clash', sc['var_feature']['neutral_clutter']['by_stratum'])
             self.assertIn('distant', sc['var_feature']['neutral_clutter']['by_stratum'])
 
+    def test_admc2_dinuc_and_probound_ns(self):
+        """Verify exact RC invariance, zero-dinuc equivalence, and gradient flow for ADMC2 + ProBound NS."""
+        torch.manual_seed(7)
+        seqs = [
+            'ACGTACGTACGTACGTTTGCAATCGATCGATCGATCGGATCCAAATTTCCCGGGAAATTT',
+            'GCTAGCTAGCTAGCTAACGTTTGCAACTGACTGACTGACTGGCCAATTGGCCAATTGGCC',
+            'TTTTAAAACCCCGGGGACGTACGTACGTACGTACGTACGTTGCATGCATGCATGCATGCA',
+        ]
+        x = seqs_to_onehot(seqs)
+        x_rc = x.flip((1, 2))
+
+        from models_overlap import MultiScaleMotifOccupancyNet
+
+        m_base = MotifOccupancyNet(out_dim=3, n_motifs=6, width=10, mode='3d_learned').eval()
+        m_admc2 = MotifOccupancyNet(
+            out_dim=3, n_motifs=6, width=10, mode='3d_learned',
+            use_admc2_dinuc=True, dinuc_sparse=True, use_probound_ns=False,
+        ).eval()
+        # Copy shared weights and zero dinuc_weight -> exact equivalence with mono baseline
+        with torch.no_grad():
+            for name, p in m_base.named_parameters():
+                dict(m_admc2.named_parameters())[name].copy_(p)
+            m_admc2.dinuc_weight.zero_()
+        self.assertLess(float((m_base(x) - m_admc2(x)).abs().max().item()), 1e-6)
+
+        # Non-zero random dinuc weights + ProBound NS must remain strictly RC-invariant
+        m_full = MotifOccupancyNet(
+            out_dim=3, n_motifs=6, width=10, mode='3d_learned',
+            use_admc2_dinuc=True, dinuc_sparse=True, use_probound_ns=True,
+        )
+        with torch.no_grad():
+            m_full.dinuc_weight.normal_(0.0, 0.5)
+            m_full.dinuc_gate_logits.normal_(0.0, 1.0)
+        m_full.eval()
+        y_f = m_full(x)
+        y_r = m_full(x_rc)
+        self.assertLess(float((y_f - y_r).abs().max().item()), 1e-5)
+
+        # Gradient flow through dinuc_weight, dinuc_gate_logits, log_alpha_ns, and regularization_loss
+        m_full.train()
+        loss = (m_full(x) ** 2).mean() + m_full.regularization_loss()
+        loss.backward()
+        self.assertIsNotNone(m_full.dinuc_weight.grad)
+        self.assertGreater(float(m_full.dinuc_weight.grad.abs().sum().item()), 0.0)
+        self.assertGreater(float(m_full.dinuc_gate_logits.grad.abs().sum().item()), 0.0)
+        self.assertGreater(float(m_full.log_alpha_ns.grad.abs().sum().item()), 0.0)
+
+        # MultiScaleMotifOccupancyNet RC invariance
+        ms = MultiScaleMotifOccupancyNet(
+            out_dim=3, widths=(7, 11), motifs_per_scale=(4, 4), mode='3d_learned',
+            use_admc2_dinuc=True, dinuc_sparse=True, use_probound_ns=True,
+        ).eval()
+        self.assertLess(float((ms(x) - ms(x_rc)).abs().max().item()), 1e-5)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
