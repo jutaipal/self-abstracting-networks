@@ -6,7 +6,7 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
-**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. Part of the [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology) campaign; see also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
+**Research intent (delegation by intent):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. Related to [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology); see also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
 ## Objective
 

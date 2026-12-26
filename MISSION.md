@@ -1,7 +1,7 @@
-# Commander's Intent (*Auftragstaktik*)
+# Research Intent and Objectives
 
 > **Nothing is sacred except predictive performance.**
-> Follow Helmuth von Moltke's principle of mission command (*Auftragstaktik*): this document specifies the **objective**, the **scoreboard**, and the **inviolable scientific constraints**. Every algorithm, representation, and prototype in this repository is expendable.
+> Following the principle of delegation by intent—formulated in operational strategy by Helmuth von Moltke (1871)—this document specifies the **objective**, the **scoreboard**, and the **inviolable scientific constraints**. Every algorithm, representation, and prototype in this repository is expendable.
 
 ---
 
@@ -9,14 +9,14 @@
 
 Turn biology into a **quantitative, predictive hard science**—one in which biological outcomes and regulatory states can be predicted accurately from sequence, structure, and quantitative measurements rather than described retroactively through low-information verbal concepts.
 
-Within this repository, that mission reduces to a concrete machine-learning and statistical-modelling target:
+Within this repository, that goal reduces to a concrete machine-learning and statistical-modelling target:
 - **Beat strong end-to-end baselines** on out-of-sample sequence-to-expression prediction, 1-bp variant-effect prediction (VEP) calibration, rare/weak mechanism recovery, and sample efficiency.
 - **Solve the prior-integration problem:** demonstrate architectures and training methods that genuinely combine high-information in vitro biophysical priors (such as TF–DNA binding energies and 3D steric geometry from [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D)) with holistic cell-based measurements without rigidly handicapping the learner.
 
-For the campaign-level terrain and directives, see [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology). For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
+For the broader biological terrain and directives, see [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology). For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
 
 ### Theory and practice together
-**Principled solutions push through the fog of war.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with ruthless empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
+**Principled solutions navigate incomplete information.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with rigorous empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
 
 ---
 
@@ -32,9 +32,9 @@ If you are a human researcher or a next-generation AI model:
 
 ---
 
-## 3. Victory Criteria (The Scoreboard)
+## 3. Evaluation Criteria (The Scoreboard)
 
-A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERBOARD.tsv) across matched data, priors, and budgets:
+A method advances the project only when it improves on [LEADERBOARD.tsv](LEADERBOARD.tsv) across matched data, priors, and budgets:
 
 1. **Out-of-sample & doubly-unseen predictive accuracy:** Lower error / higher correlation on held-out, homology-clean sequences *and* unseen cellular/combinatorial contexts (reporting the doubly-held-out quadrant separately from singly-held-out margins).
 2. **1-bp Variant-Effect Prediction (VEP) & calibration:** Accurate local variant effects without flank clutter or aggregate-vs-local cancellation (GAME-compatible where applicable).
@@ -44,12 +44,12 @@ A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERB
 
 ---
 
-## 4. Inviolable Constraints (Rules of War, Not Tactics)
+## 4. Inviolable Scientific Constraints (Method Released)
 
-Everything about *how* you solve the problem is free. Only these scientific integrity constraints are fixed:
+Everything about *how* you solve the problem is released discretion. Only these scientific integrity constraints are fixed:
 
 1. **Zero data leakage & pre-commitment:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes; commit predictions before measurement on prospective tests.
-2. **No proxy, ceiling, or coverage gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, coverage over the reference domain, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). Pair any assay reproducibility ceiling with a decision-utility / signal-to-noise floor (never claim victory on a noisy ceiling). State explicitly what prior information each method sees.
+2. **No proxy, ceiling, or coverage gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, coverage over the reference domain, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). Pair any assay reproducibility ceiling with a decision-utility / signal-to-noise floor (never claim success on a noisy ceiling). State explicitly what prior information each method sees.
 3. **Full reproducibility and provenance:** Commit code, seeds, raw numerical outputs, negative results, and verbatim prompts per [AGENTS.md](AGENTS.md). Keep scientific scope strictly to computational modelling and understanding of biological data.
 
 ---
@@ -63,7 +63,7 @@ Only **mathematical and information-theoretic invariants** belong in *how* (subj
 3. **Expected Conditioning vs. Misspecification & Support Exclusion:** Under the true joint distribution, conditioning reduces entropy *on average* ($H(Y \mid X, Z) \le H(Y \mid X)$, though not necessarily for every realisation $Z = z$; Shannon, 1948; Cover & Thomas, 2006), whereas misspecified priors add KL excess loss and excluding the true mechanism from the hypothesis support imposes an irreducible approximation floor (cf. Sutton, 2019).
 4. **Compressibility & Cycle–Budget Law:** Simultaneous excitation exposes interactions invisible to one-factor-at-a-time probes when $k < X$ (Fisher, 1935; Candès & Tao, 2006; Donoho, 2006), and optimal batch width is governed by the cost geometry ($\alpha/\beta$) rather than fixed convention.
 
-**All practice is released discretion:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely delegated to future executors.[^command-by-intent]
+**All practice is released discretion:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical implementation choices—not invariants—and remain completely delegated to future executors.[^delegation-by-intent]
 
 ---
 
@@ -81,6 +81,6 @@ Only **mathematical and information-theoretic invariants** belong in *how* (subj
 - Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society*, 106(6), 467–482.
 - Sutton, R. S. (2019). *The Bitter Lesson*. http://www.incompleteideas.net/IncIdeas/BitterLesson.html
 
-[^command-by-intent]: Moltke (1871) formulated command by intent around the observation that *"no plan of operations extends with any certainty beyond the first encounter with the enemy's main force"* (Hughes, 1993), complementing Clausewitz's (1832) concepts of *friction* and the *fog of war*.
+[^delegation-by-intent]: Moltke (1871) formulated delegation by intent around the observation that detailed plans do not survive first contact with unexpected conditions (*"no plan of operations extends with any certainty beyond the first encounter with the enemy's main force"*; Hughes, 1993), complementing Clausewitz's (1832) concepts of *friction* and incomplete information (*fog*).
 
 
