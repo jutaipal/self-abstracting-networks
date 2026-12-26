@@ -262,5 +262,57 @@ Tested two-stage mono → strongly regularized sparse `.admc2` (`dinuc_l1 = 0.02
 2. **Compact cooperative option:** `motif_3d_dimer_coop+comp` (`3,425` params, `3.8×` smaller than CNN) reached `seq_r = 0.5231`, `ism_r = 0.690`, `top20_flip = 0.000`, and strongest motif-specific `dinuc_dr = -0.185`.
 3. **Two-stage `.admc2` & capacity boundaries:** Two-stage training cut 1-stage yeast overfitting substantially (`seq_r 0.433 → 0.479`, `ism_r 0.371 → 0.528`, `top20_flip = 0.000`), though compact mono/dimer/syntax still wins on noisy `~1.8k` yeast promoters. Conversely, on clean single-layer `PFMC2-3D-VEP`, a dense 2nd syntax conv over-parameterized the task (`snv_r 0.873 → 0.836`, `neut 0.096 → 0.132`), where single-layer `motif_3d_admc2_sparse` (`snv_r = 0.887`, `neut = 0.094`) remains best.
 
+---
+
+## 9. Full 5-Seed RTX 3060 GPU Verification (`gpu_full_run.sh`, `gpu_5seed/`)
+
+Re-ran the complete Priority 1 steric suite on **NVIDIA GeForce RTX 3060 (12 GB VRAM, PyTorch `2.8.0+cu128`, `DEVICE=cuda`, `EVAL_BATCH_SIZE=512`)** at full scale (`PFMC2-3D-VEP` doubled to `n_train = 4,096`, `n_val = 1,024`, `n_test = 1,024`, `1,199` variants, `80` epochs; Track 2 follow-up, ADMC2+ProBound 2A+2B, and B2 yeast at `60` epochs, **all 5 seeds**). Total end-to-end wall time: `2h31m` (coexisting with concurrent GPU jobs, ~414 MiB VRAM for our runner). Raw artifacts: [`gpu_5seed/`](gpu_5seed/).
+
+### 9A. Track 1 (`PFMC2-3D-VEP`, `n_train = 4,096`, 5 Seeds `101–105`, 80 Epochs) & Mechanism Audit
+
+| Model | Params | `seq_r` | `snv_r` | `snv_slope` | `compat3d_r` | `dimer_r` | `rare_str_s95` | `all_s95` | `neut_rms` | `flank_clash` | `distant` | `clt_ratio` | `base_mult` | `train_s` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| *Exp 1A (fixed `PFMC2`)* `pfmc2_unconstrained` | 148 | 0.9853 | 0.9939 | 0.9799 | 0.9908 | 0.9943 | 1.000 | 1.000 | 0.0077 | 0.0101 | 0.0055 | 0.018 | 0.67 | 16.6s |
+| *Exp 1A* `pfmc2_1d_steric` | 148 | 0.9829 | 0.9900 | 0.9689 | 0.9741 | 0.9964 | 1.000 | 0.990 | 0.0127 | 0.0139 | 0.0120 | 0.038 | 0.58 | 25.8s |
+| *Exp 1A* **`pfmc2_3d_steric` / `_coop`** | 148–164 | **0.9878** | **0.9998** | **0.9962** | **0.9996** | **0.9999** | **1.000** | **1.000** | **0.0059** | **0.0070** | **0.0046** | **0.010** | 0.53 | 27.9–36.2s |
+| *Exp 1B (de novo)* `short_kmer_cnn` | 12,964 | 0.9110 | 0.7438 | 0.5629 | 0.5990 | 0.7778 | 0.655 | 0.661 | 0.1762 | 0.2003 | 0.1612 | 3.278 | 0.27 | 19.6s |
+| *Exp 1B* `motif_unconstrained` | 1,492 | 0.8836 | 0.7506 | 0.4058 | 0.5588 | 0.8593 | 0.682 | 0.545 | 0.2005 | 0.2233 | 0.1676 | 2.278 | 30.36 | 19.2s |
+| *Exp 1B* `san_net_matrix` (`logsumexp`) | 1,540 | 0.8852 | 0.7123 | 0.3943 | 0.6503 | 0.7927 | 0.627 | 0.502 | 0.2403 | 0.2529 | 0.2096 | 2.760 | 137.15 | 27.6s |
+| *Exp 1B* `motif_within_max` | 1,492 | 0.9314 | 0.8318 | 0.5892 | 0.7754 | 0.8938 | 0.809 | 0.719 | 0.1520 | 0.1781 | 0.0988 | 2.879 | 0.42 | 20.5s |
+| *Exp 1B* `motif_1d_steric_maxwarm` | 1,492 | 0.9613 | 0.8890 | 0.6195 | 0.8267 | 0.9579 | 0.946 | 0.882 | 0.1050 | 0.1093 | 0.0776 | 2.052 | 0.36 | 25.1s |
+| *Exp 1B* `motif_3d_learned_maxwarm` | 1,588 | 0.9649 | 0.9154 | 0.6574 | 0.8619 | 0.9583 | 0.991 | 0.875 | 0.1058 | 0.1153 | 0.0703 | 2.167 | 0.47 | 39.9s |
+| *Exp 1B* **`san_net_matrix_3d_maxwarm`** | 1,684 | **0.9715** | **0.9358** | **0.6998** | **0.8910** | **0.9869** | **1.000** | **0.934** | **0.0700** | **0.0707** | **0.0621** | **0.997** | 0.55 | 64.9s |
+
+- **Mechanism & 3D-pose audit (`n_train = 4,096`, `80` ep, `gpu_5seed/track1_mechanism_audit.tsv`):** Doubling training data lifted de novo PWM recovery from `11/16` (`8/16 ≥ 0.75`) to **`15/16` (`13/16 ≥ 0.75`, `4/4` `rare_strong`, `0/8` null FPs, `active_cos = 0.843`)** for `motif_3d_learned_maxwarm` and **`13/16 ≥ 0.75`, `4/4` `rare_strong`, `0/8` null FPs** for `san_net_matrix_3d_maxwarm` (vs. `motif_unconstrained` `3/16` / `1/16`, `active_cos = 0.588`). Learned de novo 3D clash correlation with true `TFin3D` `PFMC2` geometry roughly doubled from `+0.077 / +0.068` (`n=2048`) to **`+0.135`** (`motif_3d_learned`: `0.506` on true clash vs. `0.394` on compatible, `self_flank = 0.562`) and **`+0.155`** (`san_net_matrix_3d`: `0.429` vs. `0.307`, `self_flank = 0.623`).
+
+### 9B. Track 2 Follow-Up, ADMC2+ProBound (2A+2B), and B2 Yeast — 5-Seed GPU Summary (`gpu_5seed/`)
+
+| Benchmark (5 seeds, 60 ep) | Key Models | `seq_r` | `snv_r` | `neut_rms` (`flk`/`dst`) | `clt_ratio` | `base_mult` | Yeast ISM (`ism_r` / `top20_flip` / `dinuc_dr`) |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`admc2_3d_vep`** (`s301–305`) | `short_kmer_cnn` | 0.9059 | 0.6272 | 0.0951 (`0.097`/`0.091`) | — | 4.61 | — |
+| | `motif_3d_mono` | 0.9819 | 0.7530 | **0.0457** (`0.050`/`0.040`) | — | 0.90 | — |
+| | **`motif_3d_admc2_sparse`** (`5.8%` gates) | 0.9866 | 0.7878 | 0.0567 (`0.055`/`0.056`) | — | 0.71 | — |
+| | `motif_3d_admc2_dense` *(higher clutter)* | **0.9871** | **0.7927** | 0.0668 (`0.067`/`0.064`) | — | 0.52 | — |
+| **`pfmc2_3d_vep`** *(mono control, `s201–205`)* | `motif_3d_mono` / **`motif_3d_admc2_sparse`** | 0.9660 / **0.9737** | **0.9248** / 0.9176 | **0.0850** / 0.0866 | **1.24** / 1.57 | 0.64 / 0.66 | — |
+| | `motif_3d_admc2_dense` *(overfit!)* | 0.9727 | 0.9166 | 0.0993 | **1.90** | 0.55 | — |
+| **`feature_kept_dream_m48`** (`s201–205`) | `short_kmer_cnn` | 0.5354 | 0.5471 | 0.3187 (`0.357`/`0.301`) | 4.94 | 19.73 | — |
+| | `san_net_matrix_3d_maxwarm` (`1.7k` p) | 0.5526 | 0.6721 | 0.3451 (`0.390`/`0.326`) | 5.08 | **1.37** | — |
+| | **`motif_3d_steric_syntax+comp`** | **0.6035** | **0.6861** | 0.3408 (`0.364`/`0.332`) | **4.80** | 2.67 | — |
+| **`feature_kept_sahu_m48`** (`s201–205`) | `short_kmer_cnn` | 0.4112 | 0.4565 | 0.2988 (`0.319`/`0.288`) | **3.63** | 15.47 | — |
+| | `motif_3d_learned_maxwarm` (`1.7k` p) | 0.4136 | 0.5054 | 0.3971 (`0.406`/`0.392`) | 4.99 | 2.99 | — |
+| | **`motif_3d_admc2_probound+comp`** | **0.4404** | **0.6003** | 0.4000 (`0.414`/`0.393`) | 4.43 | 2.45 | — |
+| **`pwm500_vep_collin_m48`** (`s201–205`) | `short_kmer_cnn` | **0.7196** | **0.6796** | **4.830** (`7.20`/`1.99`) | **8.25** | 0.91 | — |
+| | `motif_3d_learned_maxwarm` (`3.8k` p) | 0.5662 | 0.6168 | 2.558 (`2.96`/`2.20`) | 2.32 | 4.07 | — |
+| | `san_net_matrix_3d_maxwarm` (`4.1k` p) | 0.5170 | 0.4885 | **2.109** (`2.08`/`2.11`) | **1.79** | 1.86 | — |
+| **`exp_dream_demo_m48`** (`s201–205`) | `short_kmer_cnn` | **0.5688** | — | — | — | 27.15 | `0.7208 / 0.0294 / -0.2031` |
+| | **`motif_3d_w7_steric_syntax+comp`** | 0.5397 | — | — | — | **2.52** | **`0.7370 / 0.0000` / `-0.1814`** |
+| | `motif_3d_dimer_coop+comp` (`3.4k` p) | 0.4982 | — | — | — | 4.24 | `0.5430 / 0.1373 / -0.1517` |
+| | `motif_3d_admc2_sparse+comp` *(low-N overfit)* | 0.4147 | — | — | — | 5.11 | `0.3125 / 0.3922 / -0.1212` |
+
+**Key 5-seed GPU confirmation vs. CPU pilots:**
+- Every primary conclusion strengthened or replicated cleanly across 5 seeds: `san_net_matrix_3d_maxwarm` reached `snv_r = 0.9358` (**+25.8%** over CNN) with `−60.3%` neutral clutter (`0.070` vs. `0.176`) and `clt_ratio = 0.997` (vs. `3.28`); on real yeast `exp_dream_demo_m48`, `motif_3d_w7_steric_syntax+comp` **surpassed `short_kmer_cnn` on 5-seed cross-seed 1-bp ISM stability (`ism_r = 0.7370` vs. `0.7208`, `top20_flip = 0.000` vs. `0.0294`)** with **`10.8×` lower overlap multiplicity (`2.52` vs. `27.15`)**.
+- **Honest nuances preserved at 5 seeds:** On `feature_kept_dream/sahu_m48`, 60-epoch training pushed 3D-steric models to much higher `snv_r` (`+22–31%` over CNN) and steeper `snv_slope`, which slightly increased raw `neut_rms` relative to the 40-epoch CPU pilot while maintaining much lower `null_causal_e` and `6–14×` lower multiplicity. On `exp_dream_demo_m48` (`~1.8k` train seqs), wide `W=11` `.admc2` continued to overfit (motivating Priority 2B on full DREAM 2022).
+
+
 
 

@@ -1,0 +1,6 @@
+task	model	n_params	seq_r	snv_r_all	snv_slope_all	snv_r_coupled	snv_slope_coupled	snv_r_mono	neut_rms	flank_rms	distant_rms	base_mult	dinuc_gate_active	train_s
+admc2_3d_vep	short_kmer_cnn	12964	0.9059	0.6272	0.8398	0.647	0.6447	0.5769	0.0951	0.0974	0.0911	4.6129		12.0396
+admc2_3d_vep	motif_3d_mono	1060	0.9819	0.753	0.7951	0.83	0.7707	0.635	0.0457	0.0496	0.0397	0.9021		20.9948
+admc2_3d_vep	motif_3d_admc2_sparse	4596	0.9866	0.7878	0.7987	0.8201	0.7764	0.7052	0.0567	0.0551	0.0564	0.7123	0.0577	31.7484
+admc2_3d_vep	motif_3d_admc2_dense	4388	0.9871	0.7927	0.8693	0.8543	0.8245	0.6953	0.0668	0.0669	0.0639	0.5225		28.7368
+admc2_3d_vep	motif_3d_admc2_probound	4612	0.9669	0.7437	0.7763	0.7989	0.7222	0.6443	0.0703	0.0792	0.0559	2.0106	0.0933	34.2814
