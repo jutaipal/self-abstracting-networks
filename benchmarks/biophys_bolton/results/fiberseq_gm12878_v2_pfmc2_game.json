@@ -1,0 +1,93 @@
+{
+  "fiberseq_pure_cnn": {
+    "params": 37542,
+    "locus": {
+      "m6a_bce": 0.34143,
+      "m6a_bp_r": 0.67686,
+      "acc50_pooled_r": 0.65648,
+      "acc50_per_win_mean_r": 0.61085,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": null,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40311
+    },
+    "vep": {
+      "all_r": 0.12109,
+      "all_rho": 0.08537,
+      "strong_r": 0.24943,
+      "strong_sign_acc": 0.5797,
+      "low_d5mc_r": 0.15862
+    },
+    "single_mol_auroc": 0.77193
+  },
+  "statmech_wide": {
+    "params": 41783,
+    "locus": {
+      "m6a_bce": 0.34175,
+      "m6a_bp_r": 0.67619,
+      "acc50_pooled_r": 0.65717,
+      "acc50_per_win_mean_r": 0.60916,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": -0.10895,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40058
+    },
+    "vep": {
+      "all_r": 0.1018,
+      "all_rho": 0.08063,
+      "strong_r": 0.19497,
+      "strong_sign_acc": 0.5362,
+      "low_d5mc_r": 0.1603
+    },
+    "single_mol_auroc": 0.77027
+  },
+  "statmech_wide_pfmc2_64tf": {
+    "params": 42903,
+    "locus": {
+      "m6a_bce": 0.34084,
+      "m6a_bp_r": 0.68105,
+      "acc50_pooled_r": 0.66122,
+      "acc50_per_win_mean_r": 0.61677,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": 0.08299,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.4132
+    },
+    "vep": {
+      "all_r": 0.10613,
+      "all_rho": 0.08097,
+      "strong_r": 0.20128,
+      "strong_sign_acc": 0.5507,
+      "low_d5mc_r": 0.12656
+    },
+    "single_mol_auroc": 0.77329
+  },
+  "hybrid_ensemble": {
+    "weights": [
+      0.2,
+      0.24,
+      0.56
+    ],
+    "locus": {
+      "m6a_bce": 0.34064,
+      "m6a_bp_r": 0.68299,
+      "acc50_pooled_r": 0.66072,
+      "acc50_per_win_mean_r": 0.6154,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": 0.03371,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.40878
+    },
+    "vep": {
+      "all_r": 0.10975,
+      "all_rho": 0.08093,
+      "strong_r": 0.2134,
+      "strong_sign_acc": 0.5652,
+      "low_d5mc_r": 0.14232
+    },
+    "single_mol_auroc": 0.77358
+  },
+  "game_equivalence": {
+    "max_abs_diff": 0.0
+  }
+}
