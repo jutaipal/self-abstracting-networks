@@ -54,13 +54,14 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ---
 
-## 5. Theoretically Sound Principles of "How" (vs. What Stays in the Fog)
+## 5. Theoretical Principles of "How" (Practice Stays in the Fog)
 
-While concrete methods are released, five information-theoretic and statistical invariants of *how* hold across model families (subject to their stated assumptions; see [`jutaipal/reasoning_helper`](https://github.com/jutaipal/reasoning_helper)):
+Only **mathematical and information-theoretic invariants** belong in *how* (subject to their stated assumptions; see [`jutaipal/reasoning_helper/PRINCIPLES_OF_HOW.md`](https://github.com/jutaipal/reasoning_helper/blob/future-proof-principles/PRINCIPLES_OF_HOW.md)):
 
-1. **Preserve information before compressing (Data Processing Inequality):** Do not bottleneck inputs through low-bit verbal concepts before prediction works; learn abstractions for predictive sufficiency.
-2. **Orthogonalise and allocate to residuals (Strict Concavity):** Spending budget on unmeasured orthogonal residual directions strictly beats over-verifying correlated, already-known features under concave information gain.
-3. **Integrate biophysical priors softly:** True prior information cannot increase conditional entropy, but rigid architectural constraints that forbid data from overriding a misspecified prior harm generalisation.
-4. **Separate evidence gathering from prediction edits, and keep structural edits reversible:** Gate additions, splits, or merges on independent evidence (using temporary expansion where needed to preserve strong anchors) to escape local-minimum reachability traps without losing established mechanisms.
-5. **Leave Level-6 instantiations in the fog:** Specific neural architectures, rewrite heuristics, loss schedules, and optimisers are *not* invariants and must remain replaceable as future tools improve.
+1. **Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$—lossy compression into low-bit concepts cannot create predictive information and irreversibly merges distinct states.
+2. **Strict Concavity & Orthogonal Allocation:** Under any strictly concave information gain, allocating budget to unmeasured orthogonal residual directions strictly dominates over-verifying correlated, already-known directions.
+3. **Shannon Conditioning vs. Support Restriction:** Conditioning on true prior information cannot increase conditional entropy ($H(Y \mid X, \text{Prior}) \le H(Y \mid X)$), whereas excluding the true mechanism from the hypothesis support imposes an irreducible error floor.
+4. **Compressibility & Cycle–Budget Law:** Simultaneous excitation exposes interactions invisible to one-factor-at-a-time probes when $k < X$, and optimal batch width is governed by the cost geometry ($\alpha/\beta$) rather than fixed convention.
+
+**All practice stays in the fog:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely released to future executors.
 
