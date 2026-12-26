@@ -58,10 +58,29 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 Only **mathematical and information-theoretic invariants** belong in *how* (subject to their stated assumptions; see [`jutaipal/reasoning_helper`](https://github.com/jutaipal/reasoning_helper)):
 
-1. **Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$—lossy compression into low-bit concepts cannot create predictive information and irreversibly merges distinct states.
-2. **Strict Concavity & Orthogonal Allocation:** Under any strictly concave information gain, allocating budget to unmeasured orthogonal residual directions strictly dominates over-verifying correlated, already-known directions.
-3. **Shannon Conditioning vs. Support Restriction:** Conditioning on true prior information cannot increase conditional entropy ($H(Y \mid X, \text{Prior}) \le H(Y \mid X)$), whereas excluding the true mechanism from the hypothesis support imposes an irreducible error floor.
-4. **Compressibility & Cycle–Budget Law:** Simultaneous excitation exposes interactions invisible to one-factor-at-a-time probes when $k < X$, and optimal batch width is governed by the cost geometry ($\alpha/\beta$) rather than fixed convention.
+1. **Data Processing Inequality:** $I(f(X); Y) \le I(X; Y)$ (Shannon, 1948; Cover & Thomas, 2006)—lossy compression into low-bit concepts cannot create predictive information and irreversibly merges distinct states.
+2. **Strict Concavity & Orthogonal Allocation:** Under any strictly concave information gain, allocating budget to unmeasured orthogonal residual directions strictly dominates over-verifying correlated, already-known directions (Jensen, 1906).
+3. **Shannon Conditioning vs. Support Restriction:** Conditioning on true prior information cannot increase conditional entropy ($H(Y \mid X, \text{Prior}) \le H(Y \mid X)$; Shannon, 1948), whereas excluding the true mechanism from the hypothesis support imposes an irreducible error floor (cf. Sutton, 2019).
+4. **Compressibility & Cycle–Budget Law:** Simultaneous excitation exposes interactions invisible to one-factor-at-a-time probes when $k < X$ (Fisher, 1935; Candès & Tao, 2006; Donoho, 2006), and optimal batch width is governed by the cost geometry ($\alpha/\beta$) rather than fixed convention.
 
-**All practice stays in the fog:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely released to future executors.
+**All practice stays in the fog:** specific neural architectures, training loops, optimisers, loss schedules, reversible graph edits, temporary expansion, and evidence-vs-execution gating are practical tactics—not invariants—and remain completely released to future executors.[^auftragstaktik]
+
+---
+
+## References
+
+- Candès, E. J., & Tao, T. (2006). Near-optimal signal recovery from random projections: Universal encoding strategies? *IEEE Transactions on Information Theory*, 52(12), 5406–5425.
+- Clausewitz, C. von (1832). *Vom Kriege* (*On War*). Edited and translated by M. Howard & P. Paret (1976), Princeton University Press.
+- Cover, T. M., & Thomas, J. A. (2006). *Elements of Information Theory* (2nd ed.). Wiley-Interscience.
+- Donoho, D. L. (2006). Compressed sensing. *IEEE Transactions on Information Theory*, 52(4), 1289–1306.
+- Fisher, R. A. (1935). *The Design of Experiments*. Oliver and Boyd.
+- Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. *Papers in Monetary Economics*, Reserve Bank of Australia, Vol. 1; Strathern, M. (1997), *European Review*, 5(3), 305–321.
+- Jensen, J. L. W. V. (1906). Sur les fonctions convexes et les inégalités entre les valeurs moyennes. *Acta Mathematica*, 30(1), 175–193.
+- Moltke, H. von (1871). *Über Strategie* (*On Strategy*), in *Militärische Werke*, Vol. II, Part 2, pp. 287–293; English translation in Hughes, D. J. (Ed.) (1993), *Moltke on the Art of War: Selected Writings*, Presidio Press.
+- Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal*, 27(3), 379–423; 27(4), 623–656.
+- Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society*, 106(6), 467–482.
+- Sutton, R. S. (2019). *The Bitter Lesson*. http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+
+[^auftragstaktik]: Moltke (1871) formulated *Auftragstaktik* (mission command) around the observation that *"no plan of operations extends with any certainty beyond the first encounter with the enemy's main force"* (Hughes, 1993), complementing Clausewitz's (1832) concepts of *friction* and the *fog of war*.
+
 
