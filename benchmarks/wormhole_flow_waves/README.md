@@ -118,9 +118,45 @@ Raw per-seed metrics are preserved verbatim in [`results_wormhole.json`](results
 
 ---
 
+## 4b. Direct Verification & Variance-Inverted Counterexample (`run_actvar_theory_test.py`)
+
+To directly test the mechanistic deduction in Finding #3—that the 11.6× decoy-trap speedup came from **pure unsupervised pulsed hidden-activation variance contraction** $\mathcal{R}_{\text{var}}(t) = \frac{\beta(t)}{2NH}\sum_{i=1}^N \|h_i - \bar{h}\|_2^2 \approx \frac{\beta(t)}{2H}\operatorname{tr}(W_1 \Sigma_X W_1^\top)$ (zero labels, zero off-diagonal push)—and to falsify any over-claim that it is a universal abstraction oracle, we ran a 6-arm, 5-seed (`60`-run) double-dissociation across two variance regimes:
+
+1. **Regime 1 (`high_var_decoys_escape`, $\sigma_{\text{core}} = 1.0, \sigma_{\text{decoy}} = 1.25$, pre-memorized trap `test_R² ≈ 0.06`):**
+
+| Arm | Train $R^2$ | Test $R^2$ (`mean ± std`) | Best $R^2$ | Abs ≥ 0.85 | $t_{0.85}$ | Core Weight Frac |
+|---|---:|---:|---:|---:|---:|---:|
+| `plain_adamw` | `1.0000` | `+0.8682 ± 0.021` | `+0.8682` | `4/5` | `2128` | `0.7360` |
+| `enc_fast_static_ratio` | `1.0000` | `+0.9192 ± 0.013` | `+0.9192` | `5/5` | `1480` | `0.8011` |
+| `actvar_const` (unsupervised, constant) | `0.9999` | `+0.8351 ± 0.016` | `+0.8804` | `5/5` | `264` | `0.6902` |
+| `actvar_wave_only` (unsupervised, pulsed) | `1.0000` | `+0.8834 ± 0.020` | `+0.8883` | `5/5` | `256` | `0.7636` |
+| **`actvar_wave_enc_fast`** | **`1.0000`** | **`+0.9282 ± 0.013`** | **`+0.9282`** | **`5/5`** | **`176`** | `0.8274` |
+| `dropout_03` | `0.9936` | `+0.9260 ± 0.017` | `+0.9286` | `5/5` | `752` | **`0.8907`** |
+
+2. **Regime 2 — Variance-Inverted Counterexample (`high_var_core_counterex`, $\sigma_{\text{core}} = 1.60 > \sigma_{\text{decoy}} = 0.55$, trap `test_R² ≈ 0.936`):**
+
+| Arm | Train $R^2$ | Test $R^2$ (`mean ± std`) | Best $R^2$ | Abs ≥ 0.85 | $t_{0.85}$ | Core Weight Frac |
+|---|---:|---:|---:|---:|---:|---:|
+| `plain_adamw` | `1.0000` | `+0.9897 ± 0.002` | `+0.9897` | `5/5` | `40` | `0.6987` |
+| **`enc_fast_static_ratio`** | **`1.0000`** | **`+0.9923 ± 0.001`** | **`+0.9923`** | **`5/5`** | `40` | `0.7393` |
+| `actvar_const` (unsupervised, constant) | `1.0000` | `+0.9621 ± 0.007` | `+0.9712` | `5/5` | `40` | `0.4256` |
+| `actvar_wave_only` (unsupervised, pulsed) | `1.0000` | `+0.9810 ± 0.003` | `+0.9810` | `5/5` | `40` | `0.5699` |
+| `actvar_wave_enc_fast` | `1.0000` | `+0.9865 ± 0.002` | `+0.9865` | `5/5` | `40` | `0.6442` |
+| `dropout_03` | `0.9946` | `+0.9761 ± 0.004` | `+0.9792` | `5/5` | `40` | **`0.8057`** |
+
+### Verified Invariant & Scope Boundary
+- **Confirmed mechanism:** Pure unsupervised pulsed activation-variance contraction (`actvar_wave_only`, zero labels, zero off-diagonal push) reproduced the **8.3× escape speedup** (`t_85 = 256` vs `2128`) while eliminating `actvar_const`'s permanent bias (`+0.8834` vs `+0.8351`). Pairing it with the *Phys. Rev. E* 2025 fast encoder-to-decoder ratio (`actvar_wave_enc_fast`) won **#1 overall** in Regime 1 (`Test R² = +0.9282 ± 0.013`, `t_85 = 176` — **12.1× faster than AdamW** and **4.3× faster than Dropout**).
+- **Confirmed counterexample & scope boundary:** When signal variance exceeds decoy variance ($\sigma_{\text{core}} = 1.60 > \sigma_{\text{decoy}} = 0.55$; note gradient descent also resists deep trapping here, `trap test_R² ≈ 0.936`), $\operatorname{tr}(W_1 \Sigma_X W_1^\top)$ penalizes the core directions `(1.6/0.55)² = 8.46×` harder than decoys, **crushing `CoreFrac`** (`0.6987 → 0.4256` constant, `0.5699` pulsed) and hurting `Test R²` (`0.9897 → 0.9621` / `0.9810`). Thus pulsed activation-variance contraction is a **variance-selective anisotropic denoiser**, not a variance-invariant abstraction oracle. By contrast, `enc_fast_static_ratio` is variance-agnostic and improved over `plain_adamw` in **both** regimes (`+5.1` pts in Regime 1, `+0.26` pts in Regime 2).
+
+Raw per-seed metrics are saved in [`actvar_theory_results.json`](actvar_theory_results.json).
+
+---
+
 ## 5. Reproduction
 
 ```bash
 cd benchmarks/wormhole_flow_waves
 python3 run_wormhole_bakeoff.py --seeds 5 --mod-steps 3600 --seq-steps 2600 --jobs 4 --out results_wormhole.json
+python3 run_actvar_theory_test.py
 ```
+
