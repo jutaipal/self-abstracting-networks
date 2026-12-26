@@ -17,10 +17,16 @@
   - **de Boer et al. 2019 ($N = 8{,}033$, 3$\times$ scaling panel):** `hybrid(statmech_v21_1d + statmech_3d_denovo + mk_ridge)` — **`test_R² = +0.7944`** (`r = 0.8916`, `ρ = 0.8908`, `MSE = 3.8430`, **-15.2% MSE** vs. `prixfixe_legnet_pure` `+0.7576`). Standalone `legnet_statmech_v2` remains the best single model (`+0.7808`, `r = 0.8840`, **-9.6% MSE** vs. `prixfixe_legnet_pure`).
   - **DREAM 2022 6.7M GPU Pipeline (`ready_for_gpu`):** `benchmarks/dream_prixfixe_biophys/train_dream_6m_gpu.py` (default `--arch statmech_v2`, 2.87M params at `c=256, b=6`, official 9-subset weighted private-leaderboard scorer + GAME HTTP export; `--smoke-test` verified `max_abs_diff = 0.00e+00`).
   - **GAME Native == Local HTTP verified (`max_abs_diff = 0.00e+00`) on all panels.**
+- **Practice #2 Real Human WTC11 iPSC lentiMPRA & Boltable Foundation-Model Adapter (GAME-verified, promoted from `pilot/human-biophys-bolton-starrseq`):**
+  - **Boltable [`BiophysStatMechAdapter`](benchmarks/biophys_bolton/biophys_adapter.py):** Zero-init residual adapter (`step0_diff = 0.0e+00`) for AlphaGenome / Borzoi / LegNet supporting STARR-seq/MPRA, Fiber-seq base-pair accessibility, sc-Multiome combinatorial TF overexpression (conditional $\mu_m(c)$), and TRIP-seq chromatin FiLM gating.
+  - **Human WTC11 lentiMPRA (`200-bp` genomic enhancers/promoters, official chromosome-clean folds `1–8/9/10`, $N = 4000 / 1000 / 1000$):**
+    - `frozen_trunk + bolt_on (+5k)` lifted frozen `human_legnet_pure` (`+0.3309`) → **`+0.3451`** (`r: +0.5810 → +0.5920`, `ρ: +0.4535 → +0.4776`).
+    - Standalone `human_statmech_v21` (`+0.3552`, `ρ = +0.5001`) and **`human_statmech + 64-TF human TFin3D PFMC2 v0.3` (`+0.3572`, `-3.9% MSE`)** both beat `human_legnet_pure` standalone.
+    - **`hybrid_human_biophys` Champion:** **`test_R² = +0.4084`** (`r = 0.6394`, `ρ = 0.5059`, `MSE = 0.6224`, **-11.6% MSE** vs. `human_legnet_pure`; GAME Native == Local HTTP verified `0.00e+00`).
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
-  - Pinned commit SHA: `bce07a0` (includes 121-TF human `PFMC2`/`ADMC2`/`ADMC3` atlas, multi-species `generate_pfmc2.py`, 17-TF *S. cerevisiae* 3D `.pfmc2` v0.3 atlas in `pfmc2/yeast_atlas/`, 3D steric envelope kernel, `1KX5` nucleosome model, exact NumPy `pfmc2/transfer_matrix_statmech.py`, and gradchecked differentiable PyTorch $O(L)$ transfer-matrix + 1-step implicit finite-reservoir layer `pfmc2/torch_transfer_matrix.py`).
+  - Pinned commit SHA: `3e2c286` (includes 159-TF human `PFMC2` v0.3 atlas + `1KX5` nucleosome clash atlas, multi-species `generate_pfmc2.py`, 23-TF *S. cerevisiae* 3D `.pfmc2` v0.3 atlas with fungal ortholog transfer for `REB1`/`GCN4`/`CBF1`/`SPT15`/`SWI4`/`HSF1`, 3D steric envelope kernel, exact NumPy `pfmc2/transfer_matrix_statmech.py`, and gradchecked differentiable PyTorch $O(L)$ transfer-matrix + 1-step implicit finite-reservoir layer `pfmc2/torch_transfer_matrix.py`).
 
 ## Retracted Candidates (Gathering Strength on Branches)
 - **`pilot/diff-varpro-orthogonal`** (retracted from `flagship` at `6dfc676`): differentiable closed-form Variable Projection (`torch.linalg.solve` inside autograd, `float64` `gradcheck` passed) improved $M_{\text{bg}} = 48$ `test_R2` (`0.8748` vs. `0.8481`) but trailed on primary $M_{50}$ (`25.8 / 25.6` vs. `29.6 / 31.3`) with fixed $\lambda = 1.0$. Retracted to its own branch until CV-tuned $\lambda$ / scheduling beats `interleaved_peel_joint_refine` on $M_{50}$.
