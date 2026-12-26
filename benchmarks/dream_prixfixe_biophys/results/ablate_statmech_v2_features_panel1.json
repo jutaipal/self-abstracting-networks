@@ -1,0 +1,100 @@
+{
+  "0. full_statmech_v2": {
+    "test_r2": 0.6196,
+    "pearson_r": 0.7929,
+    "spearman_rho": 0.791,
+    "test_mse": 6.1009,
+    "params": 51909,
+    "seconds": 65.8,
+    "config": {
+      "use_bio_channels": true,
+      "use_statmech": true,
+      "use_pos_lse": true,
+      "use_bio_skip": true
+    }
+  },
+  "1. -statmech_layer": {
+    "test_r2": 0.5772,
+    "pearson_r": 0.7642,
+    "spearman_rho": 0.761,
+    "test_mse": 6.7804,
+    "params": 49265,
+    "seconds": 48.6,
+    "config": {
+      "use_bio_channels": true,
+      "use_statmech": false,
+      "use_pos_lse": true,
+      "use_bio_skip": true
+    }
+  },
+  "2. -pos_lse_pool": {
+    "test_r2": 0.6284,
+    "pearson_r": 0.7974,
+    "spearman_rho": 0.7947,
+    "test_mse": 5.959,
+    "params": 49461,
+    "seconds": 56.6,
+    "config": {
+      "use_bio_channels": true,
+      "use_statmech": true,
+      "use_pos_lse": false,
+      "use_bio_skip": true
+    }
+  },
+  "3. -bio_skip_20d": {
+    "test_r2": 0.6105,
+    "pearson_r": 0.7876,
+    "spearman_rho": 0.7849,
+    "test_mse": 6.2463,
+    "params": 50909,
+    "seconds": 58.0,
+    "config": {
+      "use_bio_channels": true,
+      "use_statmech": true,
+      "use_pos_lse": true,
+      "use_bio_skip": false
+    }
+  },
+  "4. -bio_channels_2d": {
+    "test_r2": 0.5737,
+    "pearson_r": 0.7616,
+    "spearman_rho": 0.7612,
+    "test_mse": 6.8365,
+    "params": 51813,
+    "seconds": 56.5,
+    "config": {
+      "use_bio_channels": false,
+      "use_statmech": true,
+      "use_pos_lse": true,
+      "use_bio_skip": true
+    }
+  },
+  "5. statmech_ONLY": {
+    "test_r2": 0.623,
+    "pearson_r": 0.7946,
+    "spearman_rho": 0.7988,
+    "test_mse": 6.0452,
+    "params": 48365,
+    "seconds": 54.8,
+    "config": {
+      "use_bio_channels": false,
+      "use_statmech": true,
+      "use_pos_lse": false,
+      "use_bio_skip": false
+    }
+  },
+  "6. base_directional": {
+    "test_r2": 0.5378,
+    "pearson_r": 0.7366,
+    "spearman_rho": 0.7409,
+    "test_mse": 7.4125,
+    "params": 45721,
+    "seconds": 48.8,
+    "config": {
+      "use_bio_channels": false,
+      "use_statmech": false,
+      "use_pos_lse": false,
+      "use_bio_skip": false
+    }
+  }
+}
