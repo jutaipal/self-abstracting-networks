@@ -11,12 +11,16 @@ Turn biology into a **quantitative, predictive hard science**—one in which bio
 
 Within this repository, that mission reduces to a concrete machine-learning and statistical-modelling target:
 - **Beat strong end-to-end baselines** on out-of-sample sequence-to-expression prediction, 1-bp variant-effect prediction (VEP) calibration, rare/weak mechanism recovery, and sample efficiency.
-- **Solve the prior-integration problem:** demonstrate architectures and training methods that genuinely combine high-information in vitro biophysical priors (such as TF–DNA binding energies and 3D steric geometry from [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D)) with holistic cell-based measurements without rigidly handicapping the learner.
+- **Solve the prior-integration problem (calibration first, architecture second):** demonstrate architectures and training methods that combine high-information in vitro biophysical priors (such as TF–DNA binding energies and 3D steric geometry from [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D)) with holistic cell-based measurements without rigidly handicapping the learner. Because independent assays sit on distinct unknown monotone/nonlinear scales and library biases, separate **assay-specific calibration/nuisance layers** (anchored on shared reference controls where available) from the **shared biophysical core** before enforcing prior agreement.
+- **Preserve value-free distributional sufficiency during abstraction:** do not collapse internal representations onto a single scalar loss (such as global MSE) that discards rare or asymmetric-cost mechanisms; keep supported residuals intact down to the empirical assay reproducibility ceiling (`P2`) and branch (`H_split`) when cross-context or cross-assay residuals exceed `P2`.
 
-For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
+For the theoretical foundations across the ecosystem, see:
+- [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) — wide active learning vs. concept-based wedges (`F01–F42`).
+- [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology) — L1–L7 terrain, reproducibility ceilings (`P2`), composability (`Criterion C`), and command-by-intent doctrine.
+- [`jutaipal/composable-science`](https://github.com/jutaipal/composable-science) — formal communication laws (Blackwell sufficiency, fact–value separation, physical calibration anchors, provenance-checked composition, and `H_split` context branching).
 
 ### Theory and practice together
-**Principled solutions push through the fog of war.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with ruthless empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
+**Principled solutions push through the fog of war—only when empirically coupled.** Pure theory without empirical testing drifts past the culminating point into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$, `P2`-gated residuals, and anchored cross-assay calibration) with ruthless empirical evaluation—keeping every principle that measurably improves held-out prediction and discarding any that does not.
 
 ---
 
@@ -35,9 +39,9 @@ If you are a human researcher or a next-generation AI model:
 
 A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERBOARD.tsv) across matched data, priors, and budgets:
 
-1. **Out-of-sample predictive accuracy:** Lower error / higher correlation on held-out, homology-clean sequences and unseen combinatorial contexts.
+1. **Out-of-sample predictive accuracy:** Lower error / higher correlation on held-out, homology-clean sequences and unseen combinatorial contexts, reported relative to the empirical assay reproducibility ceiling (`P2`) where available.
 2. **1-bp Variant-Effect Prediction (VEP) & calibration:** Accurate local variant effects without flank clutter or aggregate-vs-local cancellation (GAME-compatible where applicable).
-3. **Rare and weak mechanism recovery:** High signed sensitivity and specificity on long-tailed, rare, or masked mechanisms—not just dominant motifs.
+3. **Rare and weak mechanism recovery:** High signed sensitivity and specificity on long-tailed, rare, or masked mechanisms—not just dominant motifs—preserving cross-context `H_split` distinctions rather than averaging conflicting contexts.
 4. **Sample and cycle efficiency:** Reach prespecified prediction and recovery targets with fewer examples, fewer experimental cycles, and quantified wall-clock / memory cost.
 
 ---
@@ -46,6 +50,6 @@ A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERB
 
 Everything about *how* you solve the problem is free. Only these scientific integrity constraints are fixed:
 
-1. **Zero data leakage:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes.
-2. **No proxy gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). State explicitly what prior information each method sees.
+1. **Zero data leakage & explicit provenance dependence:** Strict independence between discovery, validation/selection, and test splits, including homology filtering and tracking shared input libraries, reagent lots, or experimental barcodes (`F08`, `F17`). Never select hyperparameters or models on test outcomes.
+2. **No proxy gaming & power-gated negatives:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, empirical `P2` ceilings, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). Separate low-power dropout from powered neutral calls (`F23`) and state explicitly what prior information and calibration anchors each method sees.
 3. **Full reproducibility and provenance:** Commit code, seeds, raw numerical outputs, negative results, and verbatim prompts per [AGENTS.md](AGENTS.md). Keep scientific scope strictly to computational modelling and understanding of biological data.
