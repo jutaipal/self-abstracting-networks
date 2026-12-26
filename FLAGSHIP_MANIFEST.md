@@ -11,6 +11,10 @@
 - **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_consolidated` (`benchmarks/algo_eval_ic50/test_rung1_consolidate.py`; $M_{50,\text{rec}} = 33.4$, $M_{50,\text{ratio}} = 43.2$ — 10$\times$ above `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
 - **Rung 2 3-Way Mix Champion:** `mixed_3way_interleaved` (`benchmarks/algo_eval_ic50/test_rung2_interleaved_bridge.py`, promoted from `pilot/rung2-interleaved-bridge`; **`M50_rare > 40`**, **`M50_rare_r > 40`**, `mean_test_R² = 0.9340` vs. Oracle `0.955`, `sup_rec = 1.00`, `exc_rec = 0.81`, `M_bg = 40`: `rare = 0.67`, `R² = 0.9705`).
 - **Rung 3 3D Helical Steric & Co-Binding + Rare Hybrid Champion (GAME-verified):** `tfin3d_diff_tm_hybrid` (`benchmarks/algo_eval_ic50/rung3_3d_steric_game.py`, promoted from `pilot/rung3-full-hybrid`; **`test_R² = 0.9453`** vs. Oracle `0.9618`, **`rare_rec = 0.75`**, **`clash MAE = 0.042`**, **`cobind MAE = 0.059`** vs. `naive_1d_overlap` `0.735`, `additive_pwm_ridge` `0.417`, `cnn_sgd` `0.408`; Native == Local GAME HTTP verified `0.00e+00`).
+- **Practice #1 Real Measured Yeast Promoter Expression Champion (GAME-verified):** `biophys_joint_hybrid` (`benchmarks/algo_eval_ic50/practice1_speculative_yeast.py`, promoted from `pilot/practice1-real-yeast-game`):
+  - **Vaishnav et al. 2022 ($N = 2{,}675$):** **`test_R² = +0.5876`** (`r = 0.7667`, `ρ = 0.7881`, **-25.1% MSE** vs. `kmer6_ridge` `+0.4498` and `cnn_sgd_tuned` `+0.4417`). Replacing max-1-site with biophysical `logsumexp` + `sum_occ` + poly(dA:dT) alone lifted the 40-PWM model from `+0.2809` $\to$ `+0.5092`.
+  - **de Boer et al. 2019 ($N = 8{,}033$, 3$\times$ scaling panel):** **`test_R² = +0.6955`** (`r = 0.8343`, `ρ = 0.8570`, **-19.6% MSE** vs. `cnn_sgd_tuned` `+0.6213` and `kmer6_ridge` `+0.6114`).
+  - **GAME Native == Local HTTP verified (`max_abs_diff = 0.00e+00`) on both panels.**
 - **Pinned Companion Biophysics Trunk (`TFin3D@flagship`):**
   - Repository: `https://github.com/jutaipal/TFin3D`
   - Branch: `flagship`
