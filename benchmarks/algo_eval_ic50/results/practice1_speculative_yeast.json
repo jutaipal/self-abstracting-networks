@@ -1,0 +1,106 @@
+{
+  "panel1_vaishnav2022": {
+    "n_train": 1634,
+    "n_val": 513,
+    "n_test": 528,
+    "kmer6_ridge": {
+      "test_r2": 0.4498,
+      "pearson_r": 0.6727,
+      "spearman_rho": 0.6839,
+      "test_mse": 8.8231
+    },
+    "cnn_sgd_tuned": {
+      "test_r2": 0.4417,
+      "pearson_r": 0.6673,
+      "spearman_rho": 0.6597,
+      "test_mse": 8.9542
+    },
+    "multi_kmer_polyAT_ridge": {
+      "test_r2": 0.5815,
+      "pearson_r": 0.7629,
+      "spearman_rho": 0.7893,
+      "test_mse": 6.7107
+    },
+    "biophys_lse_pwms": {
+      "test_r2": 0.5092,
+      "pearson_r": 0.7138,
+      "spearman_rho": 0.7125,
+      "test_mse": 7.8701
+    },
+    "biophys_multiscale_cnn": {
+      "test_r2": 0.5178,
+      "pearson_r": 0.7221,
+      "spearman_rho": 0.7265,
+      "test_mse": 7.7323
+    },
+    "biophys_joint_hybrid": {
+      "test_r2": 0.5876,
+      "pearson_r": 0.7667,
+      "spearman_rho": 0.7881,
+      "test_mse": 6.6129,
+      "stack_weights": [
+        0.7124,
+        0.0641,
+        0.232,
+        -0.0746
+      ]
+    },
+    "game_equivalence": {
+      "max_abs_diff": 0.0,
+      "native_ms": 346.31,
+      "http_ms": 585.95
+    }
+  },
+  "panel2_deboer2019": {
+    "n_train": 4849,
+    "n_val": 1625,
+    "n_test": 1559,
+    "kmer6_ridge": {
+      "test_r2": 0.6114,
+      "pearson_r": 0.7865,
+      "spearman_rho": 0.811,
+      "test_mse": 7.2633
+    },
+    "cnn_sgd_tuned": {
+      "test_r2": 0.6213,
+      "pearson_r": 0.7883,
+      "spearman_rho": 0.7957,
+      "test_mse": 7.0779
+    },
+    "multi_kmer_polyAT_ridge": {
+      "test_r2": 0.6811,
+      "pearson_r": 0.8253,
+      "spearman_rho": 0.8547,
+      "test_mse": 5.9597
+    },
+    "biophys_lse_pwms": {
+      "test_r2": 0.6381,
+      "pearson_r": 0.7989,
+      "spearman_rho": 0.8128,
+      "test_mse": 6.7637
+    },
+    "biophys_multiscale_cnn": {
+      "test_r2": 0.6664,
+      "pearson_r": 0.819,
+      "spearman_rho": 0.8335,
+      "test_mse": 6.235
+    },
+    "biophys_joint_hybrid": {
+      "test_r2": 0.6955,
+      "pearson_r": 0.8343,
+      "spearman_rho": 0.857,
+      "test_mse": 5.6901,
+      "stack_weights": [
+        0.5869,
+        -0.0109,
+        0.4509,
+        -0.4247
+      ]
+    },
+    "game_equivalence": {
+      "max_abs_diff": 0.0,
+      "native_ms": 1132.87,
+      "http_ms": 1783.82
+    }
+  }
+}
