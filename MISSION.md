@@ -13,7 +13,7 @@ Within this repository, that mission reduces to a concrete machine-learning and 
 - **Beat strong end-to-end baselines** on out-of-sample sequence-to-expression prediction, 1-bp variant-effect prediction (VEP) calibration, rare/weak mechanism recovery, and sample efficiency.
 - **Solve the prior-integration problem:** demonstrate architectures and training methods that genuinely combine high-information in vitro biophysical priors (such as TF–DNA binding energies and 3D steric geometry from [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D)) with holistic cell-based measurements without rigidly handicapping the learner.
 
-For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
+For the campaign-level terrain and directives, see [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology). For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
 
 ### Theory and practice together
 **Principled solutions push through the fog of war.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with ruthless empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
@@ -26,7 +26,8 @@ All current methods in this repository—including **self-abstraction, Hasse lat
 
 If you are a human researcher or a next-generation AI model:
 - You are **explicitly authorised—and expected—to discard, replace, or bypass** any current architecture, loss function, or structural edit rule if an alternative wins cleanly on the locked scoreboard.
-- Do not preserve an elegant idea that loses on out-of-sample predictive accuracy, VEP calibration, or rare-mechanism recovery.
+- **Ontology and capability-shift bypass:** You are also authorised to replace the intermediate representation or problem decomposition (for example, moving from 1D motif grammars to full 3D biophysical or multi-modal state models, or bypassing intermediate benchmarks if a new capability solves a higher-level estimand directly), *provided* you beat the locked scoreboard on the exact same provenance-clean held-out splits.
+- Do not preserve an elegant idea that loses on out-of-sample predictive accuracy, VEP calibration, composability, or rare-mechanism recovery.
 - Read [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md) first as a **map of the terrain and known dead ends** (for example: naive Hasse traversal did not consistently beat random restarts; historical-median Jacobian sketches did not beat fixed factorisation), so you do not waste compute repeating failed paths.
 
 ---
@@ -35,10 +36,11 @@ If you are a human researcher or a next-generation AI model:
 
 A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERBOARD.tsv) across matched data, priors, and budgets:
 
-1. **Out-of-sample predictive accuracy:** Lower error / higher correlation on held-out, homology-clean sequences and unseen combinatorial contexts.
+1. **Out-of-sample & doubly-unseen predictive accuracy:** Lower error / higher correlation on held-out, homology-clean sequences *and* unseen cellular/combinatorial contexts (reporting the doubly-held-out quadrant separately from singly-held-out margins).
 2. **1-bp Variant-Effect Prediction (VEP) & calibration:** Accurate local variant effects without flank clutter or aggregate-vs-local cancellation (GAME-compatible where applicable).
-3. **Rare and weak mechanism recovery:** High signed sensitivity and specificity on long-tailed, rare, or masked mechanisms—not just dominant motifs.
-4. **Sample and cycle efficiency:** Reach prespecified prediction and recovery targets with fewer examples, fewer experimental cycles, and quantified wall-clock / memory cost.
+3. **Composability without re-measuring the composite:** Predict the behaviour of unseen multi-motif / multi-element combinations from separately characterised parts, with predictions committed before measurement.
+4. **Rare and weak mechanism recovery:** High signed sensitivity and specificity on long-tailed, rare, or masked mechanisms—not just dominant motifs.
+5. **Sample and cycle efficiency:** Reach prespecified prediction and recovery targets with fewer examples, fewer experimental cycles, and quantified wall-clock / memory cost.
 
 ---
 
@@ -46,6 +48,19 @@ A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERB
 
 Everything about *how* you solve the problem is free. Only these scientific integrity constraints are fixed:
 
-1. **Zero data leakage:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes.
-2. **No proxy gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). State explicitly what prior information each method sees.
+1. **Zero data leakage & pre-commitment:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes; commit predictions before measurement on prospective tests.
+2. **No proxy, ceiling, or coverage gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, coverage over the reference domain, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). Pair any assay reproducibility ceiling with a decision-utility / signal-to-noise floor (never claim victory on a noisy ceiling). State explicitly what prior information each method sees.
 3. **Full reproducibility and provenance:** Commit code, seeds, raw numerical outputs, negative results, and verbatim prompts per [AGENTS.md](AGENTS.md). Keep scientific scope strictly to computational modelling and understanding of biological data.
+
+---
+
+## 5. Theoretically Sound Principles of "How" (vs. What Stays in the Fog)
+
+While concrete methods are released, five information-theoretic and statistical invariants of *how* hold across model families (subject to their stated assumptions; see [`jutaipal/reasoning_helper`](https://github.com/jutaipal/reasoning_helper)):
+
+1. **Preserve information before compressing (Data Processing Inequality):** Do not bottleneck inputs through low-bit verbal concepts before prediction works; learn abstractions for predictive sufficiency.
+2. **Orthogonalise and allocate to residuals (Strict Concavity):** Spending budget on unmeasured orthogonal residual directions strictly beats over-verifying correlated, already-known features under concave information gain.
+3. **Integrate biophysical priors softly:** True prior information cannot increase conditional entropy, but rigid architectural constraints that forbid data from overriding a misspecified prior harm generalisation.
+4. **Separate evidence gathering from prediction edits, and keep structural edits reversible:** Gate additions, splits, or merges on independent evidence (using temporary expansion where needed to preserve strong anchors) to escape local-minimum reachability traps without losing established mechanisms.
+5. **Leave Level-6 instantiations in the fog:** Specific neural architectures, rewrite heuristics, loss schedules, and optimisers are *not* invariants and must remain replaceable as future tools improve.
+
