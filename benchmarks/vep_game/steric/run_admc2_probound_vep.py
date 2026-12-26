@@ -523,6 +523,7 @@ def run_2b_existing_bundles(
     eval_batch_size: int = 512,
     seeds_override: list[int] | None = None,
     epochs_override: int | None = None,
+    max_new_models: int = 0,
 ) -> None:
     dev = resolve_device(device)
     all_specs = {
@@ -559,8 +560,11 @@ def run_2b_existing_bundles(
     }
     rows = state.setdefault('track_2b', [])
     done = {(r['task'], r['model']) for r in rows}
+    n_ran = 0
 
     for sk in suites:
+        if max_new_models > 0 and n_ran >= max_new_models:
+            break
         if sk not in all_specs:
             continue
         sp = all_specs[sk]
@@ -578,6 +582,8 @@ def run_2b_existing_bundles(
         ism_refs, ism_alts = _build_real_ism_panel(bundle) if sp['run_ism'] else ([], [])
 
         for mname in sp['models']:
+            if max_new_models > 0 and n_ran >= max_new_models:
+                break
             if resume and (tname, mname) in done:
                 print(f'  {mname:34s} | skipped (cached)', flush=True)
                 continue
@@ -618,6 +624,7 @@ def run_2b_existing_bundles(
                 d_rs = [v for v in d_rs if v is not None]
                 row['dinuc_full_delta_r'] = round(float(np.mean(d_rs)), 4) if d_rs else None
             rows.append(row)
+            n_ran += 1
             _save_all(out_dir, state)
             extra = (
                 f" dinuc_dr={row.get('dinuc_full_delta_r')} ism_r={row.get('ism_cross_seed_r')} "
@@ -645,6 +652,7 @@ def main() -> None:
     p.add_argument('--epochs-2b', type=int, default=None)
     p.add_argument('--device', type=str, default='auto')
     p.add_argument('--eval-batch-size', type=int, default=512)
+    p.add_argument('--max-new-models', type=int, default=0)
     p.add_argument('--no-resume', action='store_true')
     args = p.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -665,6 +673,7 @@ def main() -> None:
             args.out_dir, state, args.work_dir, args.pfmc2_dir, suites=sub_2b,
             resume=(not args.no_resume), device=dev, eval_batch_size=args.eval_batch_size,
             seeds_override=args.seeds_2b, epochs_override=args.epochs_2b,
+            max_new_models=args.max_new_models,
         )
     print(f'\nCompleted suites {args.suites} in {time.perf_counter() - t0:.1f}s.', flush=True)
 
