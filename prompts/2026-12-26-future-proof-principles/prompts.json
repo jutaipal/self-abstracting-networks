@@ -361,5 +361,33 @@
    "71841594abbc1b6eaafd8be5553b6cd558c89b29 (jutaipal/reasoning_helper:review)"
   ],
   "text": "can we formalise precision vs accuracy. what is the best design (I think again 1 at a time fails miserably, but there is optimum of # of experiments from this perspective, and it relates to the consecutive ones also. gets bit more complicated in math but is more realistic"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:44",
+  "timestamp_raw": "2026-12-26T03:44:01-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [],
+  "text": "OK, is that lean4 proven also?"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:47",
+  "timestamp_raw": "2026-12-26T03:47:29-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [
+   "be3b70388e80200d875d80cf3a528e197b1c5c23 (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "probably we should not verify calculus, can we just cite it? to stay true to the charles and diana thing (iterating over our own rules)"
  }
 ]
