@@ -331,5 +331,20 @@
    "f91505f47f5c5b41a29b236a9809314a5060080a (jutaipal/reasoning_helper:review)"
   ],
   "text": "before that, I also want argument for high throughput (a set of large-scale experiments where precision between measurements is high). Problem with combining individual measurements from different labs is that the origin of variance is different, creating a massive calibration problem. Accuracy is better, but precision is more important. Again, intuitively, correct me again if I am wrong. If known stuff is easy to prove, best to prove to be sure (iterating our own rules)"
+ },
+ {
+  "date": "2026-12-26",
+  "time_utc": "11:38",
+  "timestamp_raw": "2026-12-26T03:38:27-08:00",
+  "assistant": "Antigravity",
+  "model_variant": null,
+  "effort": null,
+  "source": "Antigravity session, live user message",
+  "status": "visible verbatim text",
+  "branch": "jutaipal/reasoning_helper:review",
+  "commits": [
+   "3b523d4ce8da3c98d6324ad3e746deab4e93f1ba (jutaipal/reasoning_helper:review)"
+  ],
+  "text": "yes, that is correct, restating the basic issue of precision, defined the better old school way (clarify that if you use the word, the dimensions are conflated in the new definition). Yes, run lean4. then compare with reasoning helper to see if we have overlap, and think if something should be added there. for example the \"assuming static\", or retrying what worked before? so dynamic systems escape static attempts to solve them. keep here if belongs here of course, but add to helper if helps in practice based on theory here"
  }
 ]
