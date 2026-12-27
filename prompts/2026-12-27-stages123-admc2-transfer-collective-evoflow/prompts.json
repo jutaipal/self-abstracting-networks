@@ -1,0 +1,28 @@
+{
+  "session_id": "c48a313b-5f41-43e6-98de-7446bfd0567c",
+  "date": "2026-12-27",
+  "branches": [
+    "pilot/stage1-statmech-v3-admc2",
+    "pilot/stage2-160tf-combing-transfer",
+    "pilot/stage3-unified-collective-evoflow",
+    "flagship"
+  ],
+  "commits": {
+    "stage1_pilot": "6fe046d",
+    "stage1_flagship_merge": "3d0349b",
+    "stage2_pilot": "d01e8f5",
+    "stage2_flagship_merge": "ff3ac80",
+    "stage3_pilot": "b74d7c4",
+    "stage3_flagship_merge": "c72184c"
+  },
+  "user_prompts_verbatim": [
+    {
+      "index": 1,
+      "prompt": "OK, can you suggest future direction, read also the review chat, it did suggest something"
+    },
+    {
+      "index": 2,
+      "prompt": "OK, start from the beginning, 1, 2 then 3. The edit approach to fiber.seq to me seems very promising, as it mirrors what happens in cells (nucleosomes are displaced, and remodelled). Maybe collective movement needs to be added? not sure if that actually happens, but nucleosomes are pushed against obstacles, this is well established and clear in the data. Can you figure out what stops the nucleosomes at open chromatin borders, we may be missing a feature"
+    }
+  ]
+}
