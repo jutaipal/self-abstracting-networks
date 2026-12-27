@@ -188,19 +188,38 @@ class ConditionalJointTFNucStericLayer(nn.Module):
 class HumanDDGPWMPrior(nn.Module):
     """
     Lightweight, unsaturated raw calibrated Delta-Delta-G PWM log-odds scanner + PDB `1KX5`
-    crystal nucleosome clash buffers for all 121 unique human TFs in `TFin3D/pfmc2/atlas_v03/`.
+    crystal nucleosome clash buffers for all human TFs in `TFin3D/pfmc2/atlas_v03/`.
+    Automatically loads all 160 unique Tier 1-4 TFs (including Tier-4 Boltz-2 C2H2 ZFs &
+    POU/T-box dimers) when `atlas_v03_index.tsv` + `.pfmc2` files are present, falling
+    back seamlessly to the 121-TF `atlas_v03_compact.json`.
     Zero sigmoid saturation so 1-bp variants flow linearly into the statistical mechanics layer.
     """
 
-    def __init__(self, max_tfs: int = 159, atlas_dir: Optional[Path] = None):
+    def __init__(self, max_tfs: int = 200, atlas_dir: Optional[Path] = None):
         super().__init__()
         if atlas_dir is None:
-            atlas_dir = resolve_tfin3d_dir() / "pfmc2" / "atlas_v03"
+            cand_dirs = [
+                resolve_tfin3d_dir() / "pfmc2" / "atlas_v03",
+                Path("/tmp/tfin3d_pfmc2_footprint/pfmc2/atlas_v03"),
+            ]
+            # Prefer the directory with the largest Tier 1-4 index (e.g. 160 TFs)
+            best_dir = cand_dirs[0]
+            best_lines = 0
+            for d in cand_dirs:
+                idx_p = d / "atlas_v03_index.tsv"
+                if idx_p.exists():
+                    n_ln = sum(1 for _ in idx_p.open())
+                    if n_ln > best_lines:
+                        best_lines = n_ln
+                        best_dir = d
+            atlas_dir = best_dir
+
+        idx_tsv = atlas_dir / "atlas_v03_index.tsv"
         atlas_json = atlas_dir / "atlas_v03_compact.json"
         clash_tsv = atlas_dir / "nucleosome_159tf_clash_atlas.tsv"
-        assert atlas_json.exists(), f"Missing TFin3D human atlas: {atlas_json}"
+        if not clash_tsv.exists():
+            clash_tsv = resolve_tfin3d_dir() / "pfmc2" / "atlas_v03" / "nucleosome_159tf_clash_atlas.tsv"
 
-        raw = sorted(json.loads(atlas_json.read_text())["entries"], key=lambda e: (e.get("tier", 9), e.get("tf", "")))
         clash_by_tf: Dict[str, Dict[str, float]] = {}
         if clash_tsv.exists():
             with clash_tsv.open() as f:
@@ -214,18 +233,41 @@ class HumanDDGPWMPrior(nn.Module):
 
         pwms, tf_names = [], []
         seen = set()
-        for e in raw:
-            tf = e.get("tf")
-            pfm_raw = e.get("pfm")
-            if not tf or tf in seen or not pfm_raw:
-                continue
-            pfm = np.array(pfm_raw, dtype=np.float64)
-            probs = (pfm + 0.25) / (pfm.sum(axis=0, keepdims=True) + 1.0)
-            pwms.append(np.log2(probs / 0.25).astype(np.float32))
-            tf_names.append(tf)
-            seen.add(tf)
-            if len(pwms) >= max_tfs:
-                break
+        if idx_tsv.exists():
+            rows = sorted(csv.DictReader(idx_tsv.open(), delimiter="\t"), key=lambda r: (int(r["tier"]), r["tf"]))
+            for r in rows:
+                tf = r["tf"]
+                if tf in seen:
+                    continue
+                p_file = atlas_dir / r["pfmc2_relpath"]
+                if not p_file.exists():
+                    continue
+                lines = [ln.strip().split("\t") for ln in p_file.read_text().splitlines() if ln.strip()]
+                if len(lines) < 4:
+                    continue
+                pfm = np.array([[float(x) for x in lines[b]] for b in range(4)], dtype=np.float64)
+                probs = (pfm + 0.25) / (pfm.sum(axis=0, keepdims=True) + 1.0)
+                pwms.append(np.log2(probs / 0.25).astype(np.float32))
+                tf_names.append(tf)
+                seen.add(tf)
+                if len(pwms) >= max_tfs:
+                    break
+        elif atlas_json.exists():
+            raw = sorted(json.loads(atlas_json.read_text())["entries"], key=lambda e: (e.get("tier", 9), e.get("tf", "")))
+            for e in raw:
+                tf = e.get("tf")
+                pfm_raw = e.get("pfm")
+                if not tf or tf in seen or not pfm_raw:
+                    continue
+                pfm = np.array(pfm_raw, dtype=np.float64)
+                probs = (pfm + 0.25) / (pfm.sum(axis=0, keepdims=True) + 1.0)
+                pwms.append(np.log2(probs / 0.25).astype(np.float32))
+                tf_names.append(tf)
+                seen.add(tf)
+                if len(pwms) >= max_tfs:
+                    break
+        else:
+            raise FileNotFoundError(f"Missing TFin3D human atlas in {atlas_dir}")
 
         self.n_tfs = len(pwms)
         self.tf_names = tf_names
