@@ -1,6 +1,6 @@
 """Distinguish a candidate's leading change from the rest of the update."""
 import numpy as np
-from component import candidates, predict, calibrate, write_batch, masks, STEPS, world
+from component import candidates, predict, calibrate, write_batch, masks, N, world
 
 
 def split_scale(base, raw, check, y):
