@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-27",
+    "assistant": "Codex",
+    "model_variant": "GPT-6",
+    "effort": null,
+    "branches": [
+      "analytical-plumber-pilot"
+    ],
+    "commits": [
+      "a79c5dbccdb295d6a2bc0c9a90a991349fce6edc"
+    ],
+    "scope": "Verbatim research excerpt only",
+    "prompt": "OK, memory to keep the old version if the edit did damage."
+  },
+  {
+    "date": "2026-12-27",
+    "assistant": "Codex",
+    "model_variant": "GPT-6",
+    "effort": null,
+    "branches": [
+      "analytical-plumber-pilot"
+    ],
+    "commits": [
+      "a79c5dbccdb295d6a2bc0c9a90a991349fce6edc"
+    ],
+    "scope": "Verbatim research excerpt only",
+    "prompt": "Continue the self-abstracting-networks work in jutaipal/self-abstracting-networks on analytical-plumber-pilot, starting from benchmarks/midstream_crystallisation/PLUMBER.md. Implement and test memory that keeps the pre-edit network and restores it if an analytical edit damages predictions, especially weak features supported by prior evidence. Compare against unedited and always-edited trajectories on fresh paired seeds. Use separate confirmation evidence for rollback and untouched test data for reporting. Keep it a small, inexpensive CPU pilot, follow the repo and user instructions, preserve seeds, code, results and negative findings, commit the work on a research branch leaving main unchanged, and report concisely."
+  }
+]
