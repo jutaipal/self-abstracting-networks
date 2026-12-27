@@ -1,0 +1,365 @@
+{
+  "name": "fly_whole_ge5_recip_vshard_step1",
+  "null_mode": "reciprocal",
+  "vertical_shard": true,
+  "max_step": 1,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 8,
+  "null_sec": 7.3,
+  "grow_sec": 25.47,
+  "reciprocity_k2": {
+    "n_nodes": 2952,
+    "n_edges": 14787,
+    "obs_mutual_pairs": 101,
+    "exp_mutual_pairs": 59.49,
+    "fold": 1.7,
+    "z": 7.14
+  },
+  "labels": [
+    "CN",
+    "DN-SEZ",
+    "DN-VNC",
+    "KC",
+    "LHN",
+    "LN",
+    "MB-FBN",
+    "MB-FFN",
+    "MBIN",
+    "MBON",
+    "NA",
+    "PN",
+    "PN-somato",
+    "RGN",
+    "ascending",
+    "pre-DN-SEZ",
+    "pre-DN-VNC",
+    "sensory"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 2,
+      "n_peaks": 1,
+      "n_shoulders": 1,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LHN",
+            "LHN",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=LHN B=LHN C=PN | B->A C->A C->B",
+          "kind": "peak",
+          "observed": 37,
+          "expected": 23.9296,
+          "excess": 13.0704,
+          "residual": 13.0704,
+          "p": 0.025,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 3,
+          "bilateral": {
+            "n_sets": 89,
+            "n_neurons": 110,
+            "left": 42,
+            "right": 38,
+            "cross": 9
+          }
+        },
+        {
+          "key_lab_names": [
+            "LN",
+            "LN",
+            "NA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=LN B=LN C=NA | A->B A->C B->C",
+          "kind": "shoulder",
+          "observed": 5,
+          "expected": 0.5678,
+          "excess": 4.4322,
+          "residual": 4.4322,
+          "p": 0.025,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 3,
+          "bilateral": {
+            "n_sets": 7,
+            "n_neurons": 17,
+            "left": 0,
+            "right": 0,
+            "cross": 7
+          }
+        }
+      ]
+    },
+    "4": {
+      "n_selected": 2,
+      "n_peaks": 1,
+      "n_shoulders": 1,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LHN",
+            "LHN",
+            "PN",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=LHN B=LHN C=PN D=PN | B->A C->A C->B D->A D->B",
+          "kind": "peak",
+          "observed": 16,
+          "expected": 3.4975,
+          "excess": 12.5025,
+          "residual": 10.5957,
+          "p": 0.02,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "vertical_excess": 10.5957,
+          "vertical_z": 4.457,
+          "vertical_p": 4.149e-06,
+          "vertical_f0": 0.1461,
+          "bilateral": {
+            "n_sets": 32,
+            "n_neurons": 62,
+            "left": 17,
+            "right": 13,
+            "cross": 2
+          }
+        },
+        {
+          "key_lab_names": [
+            "LHN",
+            "LHN",
+            "MBON",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=LHN B=LHN C=MBON D=PN | B->A C->A C->B D->A D->B",
+          "kind": "shoulder",
+          "observed": 6,
+          "expected": 0.7839,
+          "excess": 5.2161,
+          "residual": 4.7891,
+          "p": 0.02,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "vertical_excess": 4.7891,
+          "vertical_z": 3.243,
+          "vertical_p": 0.0005907,
+          "vertical_f0": 0.0327,
+          "bilateral": {
+            "n_sets": 25,
+            "n_neurons": 38,
+            "left": 15,
+            "right": 10,
+            "cross": 0
+          }
+        }
+      ]
+    },
+    "5": {
+      "n_selected": 2,
+      "n_peaks": 2,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LHN",
+            "LHN",
+            "LN",
+            "PN",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=LHN B=LHN C=LN D=PN E=PN | B->A D->A D->B D->C E->A E->B E->C",
+          "kind": "peak",
+          "observed": 8,
+          "expected": 0.3518,
+          "excess": 7.6482,
+          "residual": 6.4015,
+          "p": 0.01,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 7,
+          "vertical_excess": 6.4015,
+          "vertical_z": 4.072,
+          "vertical_p": 2.332e-05,
+          "vertical_f0": 0.0999,
+          "bilateral": {
+            "n_sets": 17,
+            "n_neurons": 46,
+            "left": 6,
+            "right": 9,
+            "cross": 2
+          }
+        },
+        {
+          "key_lab_names": [
+            "LHN",
+            "LHN",
+            "MBON",
+            "PN",
+            "pre-DN-VNC"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=LHN B=LHN C=MBON D=PN E=pre-DN-VNC | B->A B->E C->A C->B D->A D->B E->A",
+          "kind": "peak",
+          "observed": 4,
+          "expected": 0.0,
+          "excess": 4.0,
+          "residual": 3.9999,
+          "p": 0.01,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 7,
+          "vertical_excess": 3.9999,
+          "vertical_z": 4.0,
+          "vertical_p": 3.171e-05,
+          "vertical_f0": 0.0,
+          "bilateral": {
+            "n_sets": 12,
+            "n_neurons": 25,
+            "left": 7,
+            "right": 5,
+            "cross": 0
+          }
+        }
+      ]
+    },
+    "6": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  },
+  "families": [
+    {
+      "rep_k": 3,
+      "rep_motif": "A=LHN B=LHN C=PN | B->A C->A C->B",
+      "size": 5,
+      "n_neurons": 128,
+      "rep_neurons": 110,
+      "rep_occurrences": 89
+    },
+    {
+      "rep_k": 3,
+      "rep_motif": "A=LN B=LN C=NA | A->B A->C B->C",
+      "size": 1,
+      "n_neurons": 17,
+      "rep_neurons": 17,
+      "rep_occurrences": 7
+    }
+  ]
+}

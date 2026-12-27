@@ -1,0 +1,250 @@
+{
+  "name": "fly_early_ge3_edge_vshard_step2",
+  "null_mode": "edge",
+  "vertical_shard": true,
+  "max_step": 2,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 6,
+  "null_sec": 0.49,
+  "grow_sec": 28.4,
+  "reciprocity_k2": {
+    "n_nodes": 468,
+    "n_edges": 1389,
+    "obs_mutual_pairs": 35,
+    "exp_mutual_pairs": 11.2,
+    "fold": 3.12,
+    "z": 9.88
+  },
+  "labels": [
+    "LN",
+    "PN",
+    "PN-somato"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 2,
+      "n_peaks": 1,
+      "n_shoulders": 1,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LN",
+            "LN",
+            "LN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=LN B=LN C=LN | B->C C->A C->B",
+          "kind": "peak",
+          "observed": 14,
+          "expected": 3.5678,
+          "excess": 10.4322,
+          "residual": 10.4322,
+          "p": 0.025,
+          "phi_trim": 1.623,
+          "min_undir_deg": 1,
+          "n_edges": 3,
+          "bilateral": {
+            "n_sets": 47,
+            "n_neurons": 49,
+            "left": 9,
+            "right": 24,
+            "cross": 14
+          }
+        },
+        {
+          "key_lab_names": [
+            "LN",
+            "LN",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=LN B=LN C=PN | A->B B->A C->A C->B",
+          "kind": "shoulder",
+          "observed": 6,
+          "expected": 0.1307,
+          "excess": 5.8693,
+          "residual": 5.8693,
+          "p": 0.05,
+          "phi_trim": 1.26,
+          "min_undir_deg": 2,
+          "n_edges": 4,
+          "bilateral": {
+            "n_sets": 6,
+            "n_neurons": 12,
+            "left": 2,
+            "right": 4,
+            "cross": 0
+          }
+        }
+      ]
+    },
+    "4": {
+      "n_selected": 1,
+      "n_peaks": 1,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LN",
+            "LN",
+            "LN",
+            "LN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=LN B=LN C=LN D=LN | C->B C->D D->A D->B D->C",
+          "kind": "peak",
+          "observed": 8,
+          "expected": 0.6231,
+          "excess": 7.3769,
+          "residual": 5.5693,
+          "p": 0.01,
+          "phi_trim": 1.432,
+          "min_undir_deg": 1,
+          "n_edges": 5,
+          "vertical_excess": 5.5693,
+          "vertical_z": 2.814,
+          "vertical_p": 0.002446,
+          "vertical_f0": 0.1736,
+          "bilateral": {
+            "n_sets": 66,
+            "n_neurons": 29,
+            "left": 6,
+            "right": 45,
+            "cross": 15
+          }
+        }
+      ]
+    },
+    "5": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    },
+    "6": {
+      "n_selected": 1,
+      "n_peaks": 1,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "LN",
+            "LN",
+            "LN",
+            "LN",
+            "LN",
+            "PN"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=LN B=LN C=LN D=LN E=LN F=PN | C->A C->B C->D C->E D->A D->B D->C D->F E->B E->F",
+          "kind": "peak",
+          "observed": 5,
+          "expected": 0.0151,
+          "excess": 4.9849,
+          "residual": 4.8139,
+          "p": 0.005,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 10,
+          "vertical_excess": 4.8139,
+          "vertical_z": 4.407,
+          "vertical_p": 5.231e-06,
+          "vertical_f0": 0.0233,
+          "bilateral": {
+            "n_sets": 131,
+            "n_neurons": 40,
+            "left": 11,
+            "right": 95,
+            "cross": 25
+          }
+        }
+      ]
+    }
+  },
+  "families": [
+    {
+      "rep_k": 3,
+      "rep_motif": "A=LN B=LN C=LN | B->C C->A C->B",
+      "size": 4,
+      "n_neurons": 75,
+      "rep_neurons": 49,
+      "rep_occurrences": 47
+    }
+  ]
+}

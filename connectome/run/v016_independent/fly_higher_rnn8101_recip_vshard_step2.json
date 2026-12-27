@@ -1,0 +1,37 @@
+{
+  "name": "fly_higher_rnn8101_recip_vshard_step2",
+  "null_mode": "reciprocal",
+  "vertical_shard": true,
+  "max_step": 2,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 6,
+  "null_sec": 1.07,
+  "grow_sec": 3.82,
+  "reciprocity_k2": {
+    "n_nodes": 482,
+    "n_edges": 2667,
+    "obs_mutual_pairs": 13,
+    "exp_mutual_pairs": 15.78,
+    "fold": 0.82,
+    "z": -0.67
+  },
+  "labels": [
+    "CN",
+    "KC",
+    "MB-FBN",
+    "MB-FFN",
+    "MBIN",
+    "MBON"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  },
+  "families": []
+}

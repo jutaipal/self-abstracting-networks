@@ -1,0 +1,171 @@
+{
+  "name": "worm_bio_ge3_recip_vshard_step2",
+  "null_mode": "reciprocal",
+  "vertical_shard": true,
+  "max_step": 2,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 8,
+  "null_sec": 0.26,
+  "grow_sec": 3.61,
+  "reciprocity_k2": {
+    "n_nodes": 279,
+    "n_edges": 745,
+    "obs_mutual_pairs": 29,
+    "exp_mutual_pairs": 8.06,
+    "fold": 3.6,
+    "z": 9.95
+  },
+  "labels": [
+    "I",
+    "IM",
+    "M",
+    "MI",
+    "MS",
+    "S",
+    "SI"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 2,
+      "n_peaks": 2,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "I",
+            "S",
+            "S"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=I B=S C=S | B->A C->A C->B",
+          "kind": "peak",
+          "observed": 11,
+          "expected": 3.8744,
+          "excess": 7.1256,
+          "residual": 7.1256,
+          "p": 0.02,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 3
+        },
+        {
+          "key_lab_names": [
+            "M",
+            "M",
+            "M"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=M B=M C=M | B->A B->C C->A C->B",
+          "kind": "peak",
+          "observed": 4,
+          "expected": 0.6683,
+          "excess": 3.3317,
+          "residual": 3.3317,
+          "p": 0.04,
+          "phi_trim": 1.054,
+          "min_undir_deg": 2,
+          "n_edges": 4
+        }
+      ]
+    },
+    "4": {
+      "n_selected": 1,
+      "n_peaks": 1,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "I",
+            "S",
+            "S",
+            "S"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=I B=S C=S D=S | B->A C->A C->B D->A D->B",
+          "kind": "peak",
+          "observed": 4,
+          "expected": 0.0704,
+          "excess": 3.9296,
+          "residual": 3.8005,
+          "p": 0.02,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "vertical_excess": 3.8005,
+          "vertical_z": 3.471,
+          "vertical_p": 0.0002589,
+          "vertical_f0": 0.0181
+        }
+      ]
+    },
+    "5": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    },
+    "6": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  },
+  "families": [
+    {
+      "rep_k": 3,
+      "rep_motif": "A=I B=S C=S | B->A C->A C->B",
+      "size": 2,
+      "n_neurons": 36,
+      "rep_neurons": 36,
+      "rep_occurrences": 20
+    },
+    {
+      "rep_k": 3,
+      "rep_motif": "A=M B=M C=M | B->A B->C C->A C->B",
+      "size": 1,
+      "n_neurons": 10,
+      "rep_neurons": 10,
+      "rep_occurrences": 6
+    }
+  ]
+}

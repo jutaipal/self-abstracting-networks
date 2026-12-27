@@ -1,0 +1,88 @@
+{
+  "name": "worm_rnn8106_e745_recip_vshard_step2",
+  "null_mode": "reciprocal",
+  "vertical_shard": true,
+  "max_step": 2,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 6,
+  "null_sec": 0.27,
+  "grow_sec": 0.99,
+  "reciprocity_k2": {
+    "n_nodes": 279,
+    "n_edges": 745,
+    "obs_mutual_pairs": 3,
+    "exp_mutual_pairs": 3.43,
+    "fold": 0.88,
+    "z": -0.27
+  },
+  "labels": [
+    "I",
+    "IM",
+    "M",
+    "MI",
+    "MS",
+    "S",
+    "SI"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 1,
+      "n_peaks": 1,
+      "n_shoulders": 0,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "M",
+            "M",
+            "S"
+          ],
+          "key_adj": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=M B=M C=S | A->B B->C C->A",
+          "kind": "peak",
+          "observed": 5,
+          "expected": 1.0302,
+          "excess": 3.9698,
+          "residual": 3.9698,
+          "p": 0.04,
+          "phi_trim": 1.0,
+          "min_undir_deg": 2,
+          "n_edges": 3
+        }
+      ]
+    },
+    "4": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    },
+    "5": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  },
+  "families": [
+    {
+      "rep_k": 3,
+      "rep_motif": "A=M B=M C=S | A->B B->C C->A",
+      "size": 1,
+      "n_neurons": 14,
+      "rep_neurons": 14,
+      "rep_occurrences": 5
+    }
+  ]
+}

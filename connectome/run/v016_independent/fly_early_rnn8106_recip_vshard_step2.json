@@ -1,0 +1,34 @@
+{
+  "name": "fly_early_rnn8106_recip_vshard_step2",
+  "null_mode": "reciprocal",
+  "vertical_shard": true,
+  "max_step": 2,
+  "n_null": 199,
+  "alpha": 0.05,
+  "min_count": 4,
+  "k_max": 6,
+  "null_sec": 0.55,
+  "grow_sec": 1.21,
+  "reciprocity_k2": {
+    "n_nodes": 468,
+    "n_edges": 1389,
+    "obs_mutual_pairs": 6,
+    "exp_mutual_pairs": 3.82,
+    "fold": 1.57,
+    "z": 1.45
+  },
+  "labels": [
+    "LN",
+    "PN",
+    "PN-somato"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  },
+  "families": []
+}
