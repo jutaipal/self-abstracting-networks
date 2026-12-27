@@ -10,9 +10,9 @@ Respects information theory by pairing every candidate algorithm against:
 
 Sweeps co-active masking motif count M_bg in {4, 16, 36, 72} while holding the 6 rare target
 motifs and 4 null control motifs fixed, measuring:
-  - Rare recovery fraction (0.5 <= pred/true <= 1.5 and > 3 * null_rms)
+  - Paired rare recovery (relative L2 error <= 0.5) and historical recovery
   - Continuous rare signed effect ratio & Oracle-normalized fraction
-  - Null-motif false-positive RMS
+  - Control mean-effect error RMS and historical raw RMS
   - Interpolated M50 (50% rare-recovery threshold in M_bg, log-linear)
   - Wall-clock runtime (s)
 
@@ -28,13 +28,17 @@ import json
 import math
 import os
 import time
-from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+if __package__:
+    from .paired_recovery import EvalMetrics, PairedInterventions, evaluate_predictor, paired_summary
+else:
+    from paired_recovery import EvalMetrics, PairedInterventions, evaluate_predictor, paired_summary
 
 ALPHABET = "ACGT"
 RC_IDX = np.array([3, 2, 1, 0], dtype=np.int64)
@@ -190,10 +194,10 @@ def generate_interventions(
     betas: np.ndarray,
     motif_indices: List[int],
     rng: np.random.Generator,
-) -> Dict[int, Tuple[np.ndarray, np.ndarray, float]]:
+) -> PairedInterventions:
     """For each motif k, create matched (with_motif, with_shuffled_motif) sequence pairs in context."""
     w = probs.shape[2]
-    out: Dict[int, Tuple[np.ndarray, np.ndarray, float]] = {}
+    out = PairedInterventions()
     for k in motif_indices:
         # Context sequences with background distribution (excluding motif k planting)
         p_ctx = plant_probs.copy()
@@ -212,8 +216,7 @@ def generate_interventions(
             neg_seqs[i, pos : pos + w] = shuf
         occ_pos = compute_occupancies(pos_seqs, lo_pwms, tau)
         occ_neg = compute_occupancies(neg_seqs, lo_pwms, tau)
-        true_delta = float(np.mean((occ_pos - occ_neg) @ betas))
-        out[k] = (pos_seqs, neg_seqs, true_delta)
+        out.add(k, pos_seqs, neg_seqs, occ_pos - occ_neg, betas)
     return out
 
 
@@ -464,58 +467,6 @@ def fit_discrete_peel(
 # ---------------- Evaluation & M50 ----------------
 
 
-@dataclass
-class EvalMetrics:
-    rare_rec_frac: float
-    rare_mean_ratio: float
-    null_rms: float
-    test_r2: float
-    train_sec: float
-
-
-def evaluate_predictor(
-    predict_fn,
-    interventions: Dict[int, Tuple[np.ndarray, np.ndarray, float]],
-    rare_ids: List[int],
-    null_ids: List[int],
-    seqs_te: np.ndarray,
-    y_te: np.ndarray,
-    train_sec: float,
-) -> EvalMetrics:
-    # Test R^2
-    pred_te = predict_fn(seqs_te)
-    ss_res = float(np.sum((y_te - pred_te) ** 2))
-    ss_tot = float(np.sum((y_te - y_te.mean()) ** 2)) + 1e-12
-    test_r2 = 1.0 - ss_res / ss_tot
-
-    # Null RMS
-    null_deltas = []
-    for k in null_ids:
-        pos_s, neg_s, _ = interventions[k]
-        d = float(np.mean(predict_fn(pos_s) - predict_fn(neg_s)))
-        null_deltas.append(d)
-    null_rms = float(np.sqrt(np.mean(np.square(null_deltas))))
-
-    # Rare recovery & continuous signed ratio
-    ratios = []
-    recovered = 0
-    for k in rare_ids:
-        pos_s, neg_s, true_d = interventions[k]
-        pred_d = float(np.mean(predict_fn(pos_s) - predict_fn(neg_s)))
-        ratio = pred_d / true_d if abs(true_d) > 1e-6 else 0.0
-        ratios.append(float(np.clip(ratio, -0.5, 1.5)))
-        if 0.5 <= ratio <= 1.5 and abs(pred_d) > max(3.0 * null_rms, 0.15):
-            recovered += 1
-
-    return EvalMetrics(
-        rare_rec_frac=recovered / len(rare_ids),
-        rare_mean_ratio=float(np.mean(ratios)),
-        null_rms=null_rms,
-        test_r2=test_r2,
-        train_sec=train_sec,
-    )
-
-
 def compute_m50(m_vals: List[int], y_vals: List[float], target: float = 0.50) -> str:
     """Log1p-linear interpolation of the 50% recovery threshold M50 (handles M_bg=0)."""
     if all(v >= target for v in y_vals):
@@ -654,7 +605,8 @@ def run_benchmark(
                         "m_bg": m_bg,
                         "seed": seed,
                         "method": name,
-                        "rare_rec_frac": round(met.rare_rec_frac, 4),
+                        **met.paired_fields(),
+                        "rare_rec_frac": met.rare_rec_frac,
                         "rare_mean_ratio": round(met.rare_mean_ratio, 4),
                         "oracle_norm_ratio": round(ora_norm, 4),
                         "null_rms": round(met.null_rms, 4),
@@ -667,7 +619,7 @@ def run_benchmark(
                 f"oracle={m_ora.rare_rec_frac:.2f} (r={m_ora.rare_mean_ratio:.2f}) | "
                 f"peel={m_peel.rare_rec_frac:.2f} (r={m_peel.rare_mean_ratio:.2f}, {dt_peel:.1f}s) | "
                 f"cnn={m_cnn.rare_rec_frac:.2f} (r={m_cnn.rare_mean_ratio:.2f}, {dt_cnn:.1f}s) | "
-                f"null={m_null.rare_rec_frac:.2f} (rms={m_null.null_rms:.3f})",
+                f"null={m_null.rare_rec_frac:.2f} (error_rms={m_null.null_error_rms:.3f})",
                 flush=True,
             )
 
@@ -692,6 +644,7 @@ def run_benchmark(
             r2_m = float(np.mean([r["test_r2"] for r in sub]))
             sec_m = float(np.mean([r["train_sec"] for r in sub]))
             by_m[str(m_bg)] = {
+                **paired_summary(sub),
                 "rare_rec_frac": round(rec_m, 4),
                 "rare_mean_ratio": round(rat_m, 4),
                 "oracle_norm_ratio": round(on_m, 4),
@@ -702,6 +655,8 @@ def run_benchmark(
             rec_curve.append(rec_m)
             ratio_curve.append(rat_m)
         summary[name] = {
+            "metric": "paired_v2",
+            "legacy_M50_rec": compute_m50(m_bg_list, [by_m[str(m)]["legacy_rare_rec_frac"] for m in m_bg_list]),
             "M50_rec": compute_m50(m_bg_list, rec_curve, 0.50),
             "M50_ratio": compute_m50(m_bg_list, ratio_curve, 0.50),
             "by_m_bg": by_m,
@@ -730,7 +685,7 @@ def main() -> None:
     p.add_argument("--seq-len", type=int, default=80)
     p.add_argument("--width", type=int, default=7)
     p.add_argument("--cnn-epochs", type=int, default=35)
-    p.add_argument("--out-dir", type=str, default="benchmarks/algo_eval_ic50/results")
+    p.add_argument("--out-dir", type=str, default="benchmarks/algo_eval_ic50/results/paired_v2")
     args = p.parse_args()
     run_benchmark(
         args.m_bg,
