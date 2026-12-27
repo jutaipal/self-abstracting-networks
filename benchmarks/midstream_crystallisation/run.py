@@ -12,8 +12,9 @@ STEPS = (1, 2, 3, 6, 10, 18, 32, 56, 100, 178, 316, 562, 1000)
 ARMS = dict(base=-1, start=0, random=56, svd=56, shake=56, project=56,
             shake_project=56, init=56, pull=56, shuffled=56, shake_pull=56,
             early=18, late=178, prior_start=0, fixed=56)
-NAMES = list(ARMS)
-A = len(NAMES)
+FOLLOW = dict(base=-1, start=0, mid=56, random=178, svd=178, project=178,
+              shake=178, init=178, pull=178, shuffled=178, gate=178,
+              gate_wrong=178, gate_init=178, gate_svd=178)
 SCALE = np.sqrt(K*1.6)
 
 
@@ -40,6 +41,8 @@ def world(seed, count, kind):
             + (factors()*[1., .8])@factors().T)
     x, y = sparse(rng), sparse(rng)
     block = 1.6*np.outer(x, y)
+    if kind == 'weak':
+        block *= .5 / 1.6
     truth = bulk + (0 if kind == 'null' else block)
     labels = truth + rng.normal(scale=.3, size=truth.shape)
     order = split.permutation(N*N).reshape(N, N)
@@ -77,9 +80,13 @@ def discover(name, R, train, check, paths, templates, wrong, direction):
             g -= (g@z)@z.T
     if name in ('start','random'):
         return direction, None, -1, -1
-    if name in ('svd','shake','project','shake_project'):
+    if name == 'gate_svd':
+        l, _, h = np.linalg.svd(g)
+        L, H = l[:,:1].T, h[:1]
+    elif name in ('svd','shake','project','shake_project'):
         return np.linalg.svd(g)[0][:,0], None, -1, -1
-    L, H = wrong if name == 'shuffled' else templates
+    else:
+        L, H = wrong if name in ('shuffled','gate_wrong') else templates
     T = L[:,:,None]*H[:,None,:]
     dots = (T*g).sum((1,2))
     energy = (T*T*train).sum((1,2))
@@ -89,14 +96,24 @@ def discover(name, R, train, check, paths, templates, wrong, direction):
                 - np.log1p(energy*SCALE**4/var))
     j = np.argmax(score)
     sign = np.sign(dots[j])
-    passed = int(sign*(R[check]@T[j][check]) > 0)
+    evidence = sign*(R[check]@T[j][check])
+    if name.startswith('gate'):
+        # Heuristic only. No assumption of independence for inferential claims.
+        cutoff = 2*np.linalg.norm(T[j][check])*np.sqrt(np.mean(R[check]**2))
+        if evidence <= cutoff:
+            return np.zeros(N), None, j, 0  # both factors zero, exactly base
+    passed = int(evidence > 0)
     if not passed:
         return np.linalg.svd(R*train)[0][:,0], None, j, passed
     return L[j], sign*H[j], j, passed
 
 
 def run(spec):
-    seed, count, kind = spec
+    seed, count, kind, follow = spec
+    arms = FOLLOW if follow else ARMS
+    NAMES = list(arms)
+    A = len(NAMES)
+    spec = seed, count, kind
     Y, train, check, test, truth, block, templates, wrong, related, rng = world(*spec)
     # All arms cloned at initialisation, then verified identical at their fork.
     a, b = np.zeros((2,A,N))
@@ -112,6 +129,7 @@ def run(spec):
     assert rare.any()
     # 'unknown' labels masked out, even for an unused portion of the training pool.
     visible = np.where(train | check, Y, 0.)
+    half = .25 if kind == 'weak' else .8
     for t in range(max(STEPS)+1):
         paths = U@V.transpose(0,2,1)
         pred = a[:,:,None]+b[:,None,:]+paths+u[:,:,None]*v[:,None,:]
@@ -123,28 +141,28 @@ def run(spec):
             e = err[:,rare]
             metrics = [np.sqrt(np.mean(err[:,test]**2,1)),
                        np.sqrt(np.mean(e**2,1)), np.sqrt(np.mean(err[:,other]**2,1)),
-                       np.mean(abs(e) <= .8,1), np.mean(abs(err[:,test]) > 1.6,1),
+                       np.mean(abs(e) <= half,1), np.mean(abs(err[:,test]) > 1.6,1),
                        (pred[:,rare]*np.sign(block[rare])).mean(1)
                        - (truth[rare]*np.sign(block[rare])).mean()
-                       + (0 if kind == 'null' else 1.6)]
+                       + (0 if kind == 'null' else 2*half)]
             for i, name in enumerate(NAMES):
-                if i and t <= ARMS[name]:
+                if i and t <= arms[name]:
                     continue  # identical to base
                 rows.append((seed, name, t, rare.sum(), hit[i], accepted[i],
                              *('%.7g'%m[i] for m in metrics)))
         if t == max(STEPS):
             break
         for i, name in enumerate(NAMES):
-            if ARMS[name] != t:
+            if arms[name] != t:
                 continue
             assert np.array_equal(pred[i], pred[0])
             left, right, j, passed = discover(name, R[i], train, check, paths[i],
                                                templates, wrong, direction)
             if j >= 0:
-                hit[i] = int(j == related) if name != 'shuffled' else -1
+                hit[i] = int(j == related) if name not in ('shuffled','gate_wrong','gate_svd') else -1
                 accepted[i] = passed
             u[i] = SCALE*left
-            if right is not None and name != 'init':
+            if right is not None and name not in ('init','gate_init'):
                 u0[i], v0[i] = u[i], SCALE*right
                 if name == 'fixed':
                     # Scalar GD confined to the selected rank-one direction.
@@ -174,14 +192,21 @@ if __name__ == '__main__':
     cli.add_argument('--seeds', type=int, default=24)
     cli.add_argument('--workers', type=int, default=4)
     cli.add_argument('--out', type=Path, default=Path('results'))
+    cli.add_argument('--follow', action='store_true')
     args = cli.parse_args()
+    conditions = ([(512,'signal'),(512,'weak'),(512,'null')] if args.follow else
+                  [(512,'signal'), (162,'signal'), (512,'null'), (512,'perm')])
+    if args.follow and args.first == 72101:
+        args.first = 73101
+    if args.follow and args.out == Path('results'):
+        args.out = Path('follow')
     args.out.mkdir(exist_ok=True,parents=True)
     with ProcessPoolExecutor(args.workers) as pool:
-        for n, kind in [(512,'signal'), (162,'signal'), (512,'null'), (512,'perm')]:
+        for n, kind in conditions:
             with (args.out/f'{kind}{n}.tsv').open('w') as f:
                 w = csv.writer(f, delimiter='\t', lineterminator='\n')
                 w.writerow(HEADER)
-                for rows in pool.map(run, [(s,n,kind) for s in
+                for rows in pool.map(run, [(s,n,kind,args.follow) for s in
                                            range(args.first,args.first+args.seeds)]):
                     w.writerows(rows)
                     f.flush()
