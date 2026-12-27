@@ -100,10 +100,31 @@ Verified on all 3 trained `dcbe_tfin3d_p2_gated` checkpoints using thin localhos
 
 ---
 
+## 3c. Full-Data (`N = 800`) Cycle-0 Silence & Continuous Multi-Timescale Flow-Wave Benchmark (`run_track2_flowwave_full.py`)
+
+Testing both lessons from §3b and Track 1 (`PR #7` §4l) on **100% of `N_train = 800`** (zero 20% discovery split loss, identical 3 seeds `1000, 1137, 1274`, identical probes, `|z| >= 2.8`, label-free Cycle-0 random-DNA silence $\lambda_{\text{null}} = 0.25$):
+
+| Arm (`N_train = 800`, 3 Seeds) | Test $R^2$ | Test MSE | SNV $r$ | Flank Clutter | Clash MAE ($r$) | Opp-Groove MAE ($r$) | Exception MAE ($r$) | 3-TF Cascade MAE ($r$) | Rare-TF $r$ (Found/6, cos) | Null RMS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `dcbe_tfin3d_reskmer_unpruned` (PR #6 baseline) | `0.8371 ± 0.003` | `0.3625` | `0.8173` | `0.1060` | `0.366 (+0.69)` | `0.291 (+0.75)` | `0.317 (+0.57)` | `0.371 (+0.45)` | **`0.852 (5.0/6, 0.710)`** | `0.555` |
+| **`reskmer_full_cycle0_discrete`** *(ALL-TIME 3-SEED #1!)* | **`0.8534 ± 0.008`** | **`0.3267`** | **`0.8328`** | `0.0902` | `0.344 (+0.70)` | **`0.286 (+0.75)`** | **`0.310 (+0.61)`** | `0.362 (+0.52)` | `0.848 (4.3/6, 0.697)` | `0.534` |
+| `reskmer_full_cycle0_flowwave` *(2/3 peak, 1/3 destabilized)* | `0.8388 ± 0.042` | `0.3594` | `0.8221` | `0.0877` | `0.342 (+0.70)` | `0.317 (+0.71)` | `0.356 (+0.56)` | **`0.342 (+0.56)`** | `0.824 (4.7/6, 0.697)` | `0.580` |
+| `reskmer_full_cycle0_flowwave_rev_null` *(reversed phase)* | `0.8264 ± 0.006` | `0.3865` | `0.8100` | **`0.0771`** | **`0.322 (+0.71)`** | `0.340 (+0.64)` | `0.358 (+0.47)` | `0.348 (+0.49)` | `0.747 (3.0/6, 0.711)` | **`0.454`** |
+
+### Verified Findings & Honest Stability Trade-Off (§3c)
+1. **New All-Time 3-Seed Track-2 Champion — `reskmer_full_cycle0_discrete`:** Keeping 100% of `N = 800` for discovery + discrete 3-phase stop-gradient shielding + label-free Cycle-0 random-DNA silence beat PR #6's baseline on **3/3 seeds** with tight variance (`R² = 0.8534 ± 0.008`, `−9.9%` MSE vs PR #6, `4.2×` lower MSE than 2L RC-CNN; all-time best `SNV_r = 0.8328 ± 0.001`, `Opp-Groove = 0.286`, `Exception = 0.310 (+0.61)`; `−15%` Flank Clutter; restoring `Rare_r = 0.848` over `p2_gated`'s `0.811`).
+2. **Continuous flow-wave (`reskmer_full_cycle0_flowwave`) showed higher ceiling (`R² = 0.8836` on Seed 0 — all-time single-seed record, `0.8500` on Seed 1, highest `Rare_found = 4.7/6`), but destabilized on Seed 2 (`R² = 0.7828`, `Null = 0.768`, `Exc = 0.500`):**
+   - **Why (Law-1 Feature-Injection Protection):** Removing hard stop-gradient on the already-consolidated `TFin3D` prior branch (`dm > 0` during post-seeding exploration) allowed a noisy 6-mer seed on Seed 2 to corrupt the prior branch. **Architectural synthesis:** keep **hard stop-gradient shielding on consolidated priors** during exploratory sharpening, and apply continuous encoder/decoder flow-waves **within** the exploratory/post-consolidation phases rather than leaking gradients back into unverified priors.
+3. **Phase-order control confirmed on 3/3 seeds:** Reversing the initial wave phase (`flowwave_rev_null`, starting readout-fast right after seeding at matched average LR) hurt rare-TF consolidation on every seed (`Rare_found = 3.0/6` vs `4.7/6`, `Rare_r = 0.747` vs `0.824`, `R² = 0.8264`).
+
+Raw per-seed metrics are preserved verbatim in [`results_track2_flowwave_full.json`](results_track2_flowwave_full.json).
+
+---
+
 ## 4. Next Concrete Step & Deferred Abstract TODOs
 
 ### Immediate Next Engineering Step
-- **Full-Data (`N = 800`) `reskmer_dcbe` + Cycle-0 Random-DNA Variance Silence** (combining `5.0/6` full-data rare discovery with the `−21%` clutter / `+1.3` pts `SNV_r` / `+1.2` pts `R²` gain of Cycle-0 silence without sacrificing 20% of discovery sequences at small $N$), then scale to real yeast / human MPRA/STARR-seq libraries (`N >= 5,000`) where a dedicated `P2` validation split has full statistical power, and wrap `game_adapter.py` into containerized Apptainer GAME benchmarks.
+- **Shielded Flow-Wave Factor-DCBE + Real MPRA/STARR-seq Scaling:** Combine `reskmer_full_cycle0_discrete`'s hard prior shielding during Phase 2 with continuous encoder/decoder flow-waves during Phase 3 joint consolidation (zero prior leakage + higher ceiling), scale to real yeast / human MPRA/STARR-seq libraries (`N >= 5,000`) where a dedicated `P2` validation split has full statistical power, and wrap [`game_adapter.py`](game_adapter.py) into containerized Apptainer GAME benchmarks.
 
 ### Deferred Abstract Research Backlog (TODOs — Not Yet Tested at Scale)
 - **Graph-spectral / Fiedler / max-cut anti-consolidation waves** on non-Euclidean interaction graphs (Erdős–Rényi / sparse regulatory motifs) — deferred until a concrete saddle/consolidation bottleneck appears after feature-first seeding.
@@ -122,7 +143,13 @@ python3 run_track2.py --seed-ids 2 --n-train 800 --n-test 240 --epochs 90 --out 
 
 # P2-gated + Cycle-0 silence + Local GAME HTTP equivalence benchmark
 python3 run_track2_p2_game.py --seed-ids 0,1,2 --n-train 800 --n-test 240 --epochs 90 --out results_track2_p2_game.json
+
+# Full-data (N=800) Cycle-0 silence + continuous flow-wave benchmark
+python3 run_track2_flowwave_full.py --seed-ids 0 --jobs 3 --out fw_seed0.json
+python3 run_track2_flowwave_full.py --seed-ids 1 --jobs 3 --out fw_seed1.json
+python3 run_track2_flowwave_full.py --seed-ids 2 --jobs 3 --out fw_seed2.json
 ```
 
 `libtrack2.so` is compiled automatically from `track2_kernel.c` (`gcc -O3 -march=native -fopenmp -shared -fPIC`) at runtime and is excluded from version control.
+
 
