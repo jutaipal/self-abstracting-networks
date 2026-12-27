@@ -1,0 +1,326 @@
+{
+  "config": {
+    "n_train_1kb": 25000,
+    "n_val_500bp": 400,
+    "n_test_500bp": 800,
+    "channels": 96,
+    "blocks": 4,
+    "epochs": 12,
+    "batch_size": 64,
+    "seed": 17,
+    "atlas_version": "v03_160tf",
+    "device": "cuda"
+  },
+  "locked_flagship_121tf_reference": {
+    "params": 281913,
+    "train_s": 1009.8,
+    "locus": {
+      "m6a_bce": 0.33727,
+      "m6a_bp_r": 0.71751,
+      "acc50_pooled_r": 0.70308,
+      "acc50_per_win_mean_r": 0.65061,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": -0.00716,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.46514
+    },
+    "vep_gm12878_het_snps": {
+      "all_r": 0.14716,
+      "all_rho": 0.16231,
+      "strong_r": 0.21903,
+      "strong_sign_acc": 0.6522,
+      "low_d5mc_r": 0.20331
+    },
+    "single_mol_auroc": 0.78435,
+    "adastra_k562_chr20": {
+      "n_snps": 241,
+      "all_r": 0.08223,
+      "all_rho": 0.08814,
+      "sign_acc": 0.5187,
+      "strong_n": 88,
+      "strong_r": 0.11238,
+      "strong_sign_acc": 0.5682
+    },
+    "top_learned_mu_tfs": [
+      [
+        "ZBTB20",
+        0.819
+      ],
+      [
+        "ATF6B",
+        0.722
+      ],
+      [
+        "ESR2",
+        0.716
+      ],
+      [
+        "FOXO1",
+        0.684
+      ],
+      [
+        "SRF",
+        0.672
+      ],
+      [
+        "E2F8",
+        0.652
+      ],
+      [
+        "MSX1",
+        0.635
+      ],
+      [
+        "CTCF",
+        0.625
+      ],
+      [
+        "EMX1",
+        0.582
+      ],
+      [
+        "AR",
+        0.572
+      ],
+      [
+        "PAX4",
+        0.562
+      ],
+      [
+        "SOX12",
+        0.557
+      ]
+    ]
+  },
+  "locked_flagship_pure_cnn_reference": {
+    "params": 250466,
+    "train_s": 601.2,
+    "locus": {
+      "m6a_bce": 0.33833,
+      "m6a_bp_r": 0.7054,
+      "acc50_pooled_r": 0.68168,
+      "acc50_per_win_mean_r": 0.64101,
+      "m5c_bce": null,
+      "m5c_bp_r": null,
+      "internal_cov_nuc_vs_fibertools_r": null,
+      "neg_pred_acc50_vs_fibertools_nuc_r": 0.42627
+    },
+    "vep_gm12878_het_snps": {
+      "all_r": 0.13244,
+      "all_rho": 0.14299,
+      "strong_r": 0.17599,
+      "strong_sign_acc": 0.6522,
+      "low_d5mc_r": 0.16974
+    },
+    "single_mol_auroc": 0.78278,
+    "adastra_k562_chr20": {
+      "n_snps": 241,
+      "all_r": 0.02087,
+      "all_rho": 0.06837,
+      "sign_acc": 0.5021,
+      "strong_n": 88,
+      "strong_r": 0.04561,
+      "strong_sign_acc": 0.5114
+    },
+    "top_learned_mu_tfs": null
+  },
+  "models": {
+    "fiberseq_ddg_160tf_admc2_c96": {
+      "params": 290751,
+      "n_known_tfs": 160,
+      "n_admc2_selex_tfs": 4,
+      "mean_denovo_admc2_gate": 0.0525,
+      "train_s": 957.9,
+      "locus": {
+        "m6a_bce": 0.33844,
+        "m6a_bp_r": 0.70753,
+        "acc50_pooled_r": 0.68962,
+        "acc50_per_win_mean_r": 0.64511,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": -0.01907,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.45086
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.16476,
+        "all_rho": 0.15608,
+        "strong_r": 0.29871,
+        "strong_sign_acc": 0.6812,
+        "low_d5mc_r": 0.21184
+      },
+      "single_mol_auroc": 0.78424,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.02747,
+        "all_rho": 0.05618,
+        "sign_acc": 0.5021,
+        "strong_n": 88,
+        "strong_r": 0.09,
+        "strong_sign_acc": 0.5341
+      },
+      "top_learned_mu_tfs": [
+        [
+          "ZNF787",
+          1.308
+        ],
+        [
+          "ESR2",
+          0.836
+        ],
+        [
+          "POU3F1",
+          0.751
+        ],
+        [
+          "EMX1",
+          0.747
+        ],
+        [
+          "HNF1A",
+          0.733
+        ],
+        [
+          "ZBTB20",
+          0.725
+        ],
+        [
+          "CENPB",
+          0.711
+        ],
+        [
+          "FOXO1",
+          0.711
+        ],
+        [
+          "ELF3",
+          0.679
+        ],
+        [
+          "SOX12",
+          0.667
+        ],
+        [
+          "SPI1",
+          0.665
+        ],
+        [
+          "PAX4",
+          0.648
+        ],
+        [
+          "ATF6B",
+          0.645
+        ],
+        [
+          "ZBTB18",
+          0.642
+        ],
+        [
+          "GLI2",
+          0.624
+        ]
+      ]
+    },
+    "fiberseq_ddg_160tf_admc2_cycle0_c96": {
+      "params": 290751,
+      "n_known_tfs": 160,
+      "n_admc2_selex_tfs": 4,
+      "mean_denovo_admc2_gate": 0.0522,
+      "train_s": 742.9,
+      "locus": {
+        "m6a_bce": 0.33775,
+        "m6a_bp_r": 0.71734,
+        "acc50_pooled_r": 0.7058,
+        "acc50_per_win_mean_r": 0.65255,
+        "m5c_bce": null,
+        "m5c_bp_r": null,
+        "internal_cov_nuc_vs_fibertools_r": 0.08138,
+        "neg_pred_acc50_vs_fibertools_nuc_r": 0.465
+      },
+      "vep_gm12878_het_snps": {
+        "all_r": 0.16705,
+        "all_rho": 0.15724,
+        "strong_r": 0.30062,
+        "strong_sign_acc": 0.6667,
+        "low_d5mc_r": 0.20298
+      },
+      "single_mol_auroc": 0.78438,
+      "adastra_k562_chr20": {
+        "n_snps": 241,
+        "all_r": 0.08138,
+        "all_rho": 0.09029,
+        "sign_acc": 0.5187,
+        "strong_n": 88,
+        "strong_r": 0.14328,
+        "strong_sign_acc": 0.5568
+      },
+      "top_learned_mu_tfs": [
+        [
+          "ZNF787",
+          1.307
+        ],
+        [
+          "SOX12",
+          0.894
+        ],
+        [
+          "ESR2",
+          0.882
+        ],
+        [
+          "FOXO1",
+          0.824
+        ],
+        [
+          "ELF3",
+          0.781
+        ],
+        [
+          "GLI2",
+          0.757
+        ],
+        [
+          "EMX1",
+          0.729
+        ],
+        [
+          "ATF6B",
+          0.71
+        ],
+        [
+          "MSX1",
+          0.709
+        ],
+        [
+          "CTCF",
+          0.674
+        ],
+        [
+          "ZSCAN5A",
+          0.648
+        ],
+        [
+          "HNF1A",
+          0.634
+        ],
+        [
+          "PAX4",
+          0.623
+        ],
+        [
+          "VDR",
+          0.623
+        ],
+        [
+          "ZNF771",
+          0.566
+        ]
+      ]
+    }
+  },
+  "game_equivalence": {
+    "model": "fiberseq_ddg_160tf_admc2_cycle0_c96",
+    "n_windows": 20,
+    "max_abs_diff": 0.0
+  }
+}
