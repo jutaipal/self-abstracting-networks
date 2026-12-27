@@ -35,6 +35,7 @@ from eval_ic50 import (
     compute_m50,
     compute_occupancies,
     evaluate_predictor,
+    paired_summary,
     fit_oracle_ridge,
     scan_pwms_torch,
     set_seed,
@@ -347,14 +348,15 @@ def run_hillclimb_demo(prob48: dict) -> Tuple[dict, List[dict]]:
             mod.predict, prob48["interventions"], prob48["rare_ids"], prob48["null_ids"],
             prob48["seqs_te"], prob48["y_te"], dt
         )
-        # Continuous objective for smooth hill-climbing: rare_mean_ratio + 0.5*rare_rec_frac - 2*null_rms
-        score = met.rare_mean_ratio + 0.5 * met.rare_rec_frac - 2.0 * met.null_rms
+        # Continuous objective for smooth hill-climbing: rare_mean_ratio + 0.5*rare_rec_frac - 2*null_error_rms
+        score = met.rare_mean_ratio + 0.5 * met.rare_rec_frac - 2.0 * met.null_error_rms
         cache[key] = (score, met.rare_rec_frac, met.rare_mean_ratio)
         trace.append({
             "eval_idx": len(trace) + 1,
             "cfg": dict(cfg),
             "score": round(score, 4),
-            "rare_rec_frac": round(met.rare_rec_frac, 4),
+            **met.paired_fields(),
+            "rare_rec_frac": met.rare_rec_frac,
             "rare_mean_ratio": round(met.rare_mean_ratio, 4),
             "test_r2": round(met.test_r2, 4),
             "sec": round(dt, 2),
@@ -386,7 +388,7 @@ def run_hillclimb_demo(prob48: dict) -> Tuple[dict, List[dict]]:
 
 
 def main() -> None:
-    out_dir = "benchmarks/algo_eval_ic50/results"
+    out_dir = "benchmarks/algo_eval_ic50/results/paired_v2"
     os.makedirs(out_dir, exist_ok=True)
 
     print("=== PART A: Coordinate Hill-Climbing on M_bg=48 (seed=0) ===", flush=True)
@@ -460,7 +462,8 @@ def main() -> None:
             ]:
                 rows.append({
                     "m_bg": m_bg, "seed": seed, "method": name,
-                    "rare_rec_frac": round(met.rare_rec_frac, 4),
+                    **met.paired_fields(),
+                    "rare_rec_frac": met.rare_rec_frac,
                     "rare_mean_ratio": round(met.rare_mean_ratio, 4),
                     "null_rms": round(met.null_rms, 4),
                     "test_r2": round(met.test_r2, 4),
@@ -495,12 +498,17 @@ def main() -> None:
             rec_c.append(rm)
             rat_c.append(ratm)
             by_m[str(m_bg)] = {
+                **paired_summary(sub),
                 "rare_rec_frac": round(rm, 4), "rare_mean_ratio": round(ratm, 4),
                 "null_rms": round(nrms, 4), "test_r2": round(r2m, 4), "train_sec": round(sm, 2),
             }
         m50_rec = compute_m50(m_bg_list, rec_c, 0.50)
         m50_rat = compute_m50(m_bg_list, rat_c, 0.50)
-        summary[name] = {"M50_rec": m50_rec, "M50_ratio": m50_rat, "by_m_bg": by_m}
+        summary[name] = {
+            "metric": "paired_v2", "M50_rec": m50_rec, "M50_ratio": m50_rat,
+            "legacy_M50_rec": compute_m50(m_bg_list, [by_m[str(m)]["legacy_rare_rec_frac"] for m in m_bg_list]),
+            "by_m_bg": by_m,
+        }
         cstr = "  ".join(f"M{m}:{by_m[str(m)]['rare_rec_frac']:.2f}(r={by_m[str(m)]['rare_mean_ratio']:.2f})" for m in m_bg_list)
         print(f"M50_rec={m50_rec:>5s} | M50_r={m50_rat:>5s} | {cstr} | {name}")
 
