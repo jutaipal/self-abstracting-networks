@@ -1,0 +1,3648 @@
+[
+  {
+    "tag": "fw_cx_ring_cxother",
+    "seed_desc": "A=CX_other:ACh B=Ring:GABA C=Ring:GABA | B->A B->C C->A C->B",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 7.93,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 4,
+    "mni_final": 32,
+    "n_neurons_final": 89,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "Ring:GABA",
+      "Ring:GABA"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 407,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 32,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 29
+            },
+            {
+              "name": "ExR1",
+              "n": 2
+            },
+            {
+              "name": "ExR4",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM3_CX_d1",
+              "n": 6
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 6
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 57,
+          "top_celltypes": [
+            {
+              "name": "ER3d",
+              "n": 32
+            },
+            {
+              "name": "ER3m",
+              "n": 13
+            },
+            {
+              "name": "ER4m",
+              "n": 10
+            },
+            {
+              "name": "ER3a_a,ER3a_d",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 57
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 57,
+          "top_celltypes": [
+            {
+              "name": "ER3d",
+              "n": 32
+            },
+            {
+              "name": "ER3m",
+              "n": 13
+            },
+            {
+              "name": "ER4m",
+              "n": 10
+            },
+            {
+              "name": "ER3a_a,ER3a_d",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 57
+            }
+          ]
+        }
+      ],
+      "left": 23,
+      "right": 69,
+      "cross": 315,
+      "exact_lr_homologs": 1
+    },
+    "sample_instances": [
+      [
+        40,
+        432,
+        1471
+      ],
+      [
+        40,
+        1471,
+        432
+      ],
+      [
+        40,
+        432,
+        1691
+      ],
+      [
+        40,
+        1691,
+        432
+      ],
+      [
+        40,
+        1471,
+        1691
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ring_cxother",
+    "seed_desc": "A=CX_other:ACh B=Ring:GABA C=Ring:GABA | B->A B->C C->A C->B",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 32.48,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 14,
+    "mni_final": 5,
+    "n_neurons_final": 35,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          1,
+          2
+        ],
+        "out_to_roles": [
+          1,
+          2
+        ],
+        "att_deg": 4,
+        "observed_mni": 27,
+        "expected_mni": 21.8283,
+        "excess": 5.1717,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 1200,
+        "final_role_mni": 21,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 5,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          1,
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 3,
+        "observed_mni": 12,
+        "expected_mni": 0.9192,
+        "excess": 11.0808,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 1200,
+        "final_role_mni": 11,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          1,
+          2,
+          4
+        ],
+        "out_to_roles": [],
+        "att_deg": 3,
+        "observed_mni": 5,
+        "expected_mni": 0.4343,
+        "excess": 4.5657,
+        "p": 0.03,
+        "n_sig_candidates": 5,
+        "n_twins_collapsed": 0,
+        "n_instances": 202,
+        "final_role_mni": 5,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 101,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 19,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 19
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM1_CX_d2",
+              "n": 4
+            },
+            {
+              "name": "DM3_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "ER4m",
+              "n": 7
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "ER4m",
+              "n": 7
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "ER4m",
+              "n": 6
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "ER2",
+              "n": 5
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "ER2",
+              "n": 7
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 7
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 1,
+      "cross": 100,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        1959,
+        1616,
+        1831,
+        1691,
+        1815,
+        431
+      ],
+      [
+        1959,
+        1831,
+        1616,
+        1691,
+        1815,
+        431
+      ],
+      [
+        1959,
+        1616,
+        1831,
+        1691,
+        1815,
+        1891
+      ],
+      [
+        1959,
+        1831,
+        1616,
+        1691,
+        1815,
+        1891
+      ],
+      [
+        1089,
+        1471,
+        1831,
+        432,
+        431,
+        1432
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ring_cxother",
+    "seed_desc": "A=CX_other:ACh B=Ring:GABA C=Ring:GABA | B->A B->C C->A C->B",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 38.42,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 12,
+    "mni_final": 5,
+    "n_neurons_final": 42,
+    "mean_consensus_edge_prob": 0.914,
+    "min_consensus_edge_prob": 0.535,
+    "role_label_names": [
+      "CX_other:ACh",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA",
+      "Ring:GABA"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.717,
+        0.08
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.392,
+        0.061
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.971,
+        0.14
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.994,
+        0.0,
+        0.905
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.535,
+        0.841,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          1,
+          2
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 18,
+        "expected_mni": 10.6667,
+        "excess": 7.3333,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 1200,
+        "final_role_mni": 17,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 5,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          1,
+          3
+        ],
+        "out_to_roles": [
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 15,
+        "expected_mni": 0.0,
+        "excess": 15.0,
+        "p": 0.04,
+        "n_sig_candidates": 7,
+        "n_twins_collapsed": 0,
+        "n_instances": 945,
+        "final_role_mni": 5,
+        "mean_consensus_edge_prob": 0.963,
+        "min_consensus_edge_prob": 0.721
+      },
+      {
+        "k": 6,
+        "added_role": "Ring:GABA",
+        "in_from_roles": [
+          4
+        ],
+        "out_to_roles": [
+          3,
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 5,
+        "expected_mni": 0.0,
+        "excess": 5.0,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 622,
+        "final_role_mni": 5,
+        "mean_consensus_edge_prob": 0.914,
+        "min_consensus_edge_prob": 0.535
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 399,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 23,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 23
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM1_CX_d2",
+              "n": 5
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 5
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "ER4m",
+              "n": 9
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "ER4m",
+              "n": 9
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "ER2",
+              "n": 5
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "ER2",
+              "n": 7
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Ring:GABA",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "ER2",
+              "n": 8
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "EBa1",
+              "n": 8
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 399,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        59,
+        1471,
+        403,
+        1437,
+        431,
+        449
+      ],
+      [
+        59,
+        1471,
+        403,
+        1437,
+        431,
+        83
+      ],
+      [
+        210,
+        1471,
+        403,
+        1437,
+        431,
+        449
+      ],
+      [
+        210,
+        1471,
+        403,
+        1437,
+        431,
+        83
+      ],
+      [
+        345,
+        1471,
+        1409,
+        1437,
+        431,
+        449
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_colgaba",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh D=Col:GABA | A->B A->C A->D B->C B->D C->D",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 23.95,
+    "k0": 4,
+    "k_final": 7,
+    "n_consensus_edges": 16,
+    "mni_final": 9,
+    "n_neurons_final": 58,
+    "mean_consensus_edge_prob": 0.887,
+    "min_consensus_edge_prob": 0.543,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "Col:GABA",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.245,
+        0.043
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.862,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.713,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.691
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.543,
+        0.926,
+        0.0,
+        0.649
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.032,
+        0.809,
+        0.043,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "1": [
+        {
+          "at_k": 4,
+          "kind": "parallel",
+          "observed": 9,
+          "expected": 4.6263,
+          "p": 0.03
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          1,
+          2,
+          3
+        ],
+        "att_deg": 4,
+        "observed_mni": 10,
+        "expected_mni": 0.0,
+        "excess": 10.0,
+        "p": 0.03,
+        "n_sig_candidates": 4,
+        "n_twins_collapsed": 1,
+        "n_instances": 64,
+        "final_role_mni": 10,
+        "mean_consensus_edge_prob": 0.959,
+        "min_consensus_edge_prob": 0.734
+      },
+      {
+        "k": 6,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          4
+        ],
+        "out_to_roles": [
+          3,
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 10,
+        "expected_mni": 0.0,
+        "excess": 10.0,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 76,
+        "final_role_mni": 10,
+        "mean_consensus_edge_prob": 0.927,
+        "min_consensus_edge_prob": 0.553
+      },
+      {
+        "k": 7,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          4,
+          5
+        ],
+        "out_to_roles": [
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.0,
+        "excess": 9.0,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 94,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 0.887,
+        "min_consensus_edge_prob": 0.543
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 85,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 8
+            },
+            {
+              "name": "ExR1",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 2
+            },
+            {
+              "name": "DM1_CX_p",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 8
+            },
+            {
+              "name": "ExR1",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 4
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM3__prim",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 9
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Col:GABA",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "EL",
+              "n": 9
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM4_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 6
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 3
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_p",
+              "n": 2
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 17,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 14
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 3
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 5
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_p",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 22,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 11
+            },
+            {
+              "name": "PEG",
+              "n": 5
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 4
+            },
+            {
+              "name": "ExR8",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 5
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 5
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 85,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        1958,
+        1818,
+        1445,
+        1241,
+        2023,
+        1013,
+        126
+      ],
+      [
+        1958,
+        1818,
+        1445,
+        236,
+        2023,
+        1013,
+        126
+      ],
+      [
+        1958,
+        1818,
+        1445,
+        236,
+        2023,
+        1013,
+        345
+      ],
+      [
+        1958,
+        1818,
+        1445,
+        236,
+        2023,
+        345,
+        1013
+      ],
+      [
+        1958,
+        1818,
+        1445,
+        236,
+        2023,
+        126,
+        345
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_colgaba",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh D=Col:GABA | A->B A->C A->D B->C B->D C->D",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 7.53,
+    "k0": 4,
+    "k_final": 5,
+    "n_consensus_edges": 11,
+    "mni_final": 8,
+    "n_neurons_final": 37,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "Col:GABA",
+      "CX_other:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          1,
+          2
+        ],
+        "out_to_roles": [
+          1,
+          2,
+          3
+        ],
+        "att_deg": 5,
+        "observed_mni": 8,
+        "expected_mni": 0.1616,
+        "excess": 7.8384,
+        "p": 0.03,
+        "n_sig_candidates": 4,
+        "n_twins_collapsed": 0,
+        "n_instances": 24,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 24,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 8
+            },
+            {
+              "name": "EPG",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 7
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 4
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_p",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 7
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Col:GABA",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "EL",
+              "n": 8
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d2",
+              "n": 2
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 7
+            },
+            {
+              "name": "EPG",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 2
+            },
+            {
+              "name": "DM4_CX_p",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 1,
+      "right": 4,
+      "cross": 19,
+      "exact_lr_homologs": 1
+    },
+    "sample_instances": [
+      [
+        179,
+        741,
+        346,
+        389,
+        463
+      ],
+      [
+        179,
+        741,
+        346,
+        389,
+        1845
+      ],
+      [
+        179,
+        1654,
+        346,
+        389,
+        463
+      ],
+      [
+        179,
+        1654,
+        346,
+        389,
+        1132
+      ],
+      [
+        179,
+        1654,
+        346,
+        389,
+        1845
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_colgaba",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh D=Col:GABA | A->B A->C A->D B->C B->D C->D",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 3.97,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 6,
+    "mni_final": 10,
+    "n_neurons_final": 43,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "Col:GABA"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 26,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 11
+            },
+            {
+              "name": "EPG",
+              "n": 1
+            },
+            {
+              "name": "ExR1",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 3
+            },
+            {
+              "name": "DM1_CX_v",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 8
+            },
+            {
+              "name": "ExR1",
+              "n": 1
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 4
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM3__prim",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 9
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Col:GABA",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "EL",
+              "n": 11
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 1,
+      "right": 4,
+      "cross": 21,
+      "exact_lr_homologs": 1
+    },
+    "sample_instances": [
+      [
+        13,
+        1410,
+        712,
+        1023
+      ],
+      [
+        13,
+        1410,
+        1860,
+        1023
+      ],
+      [
+        179,
+        386,
+        1440,
+        407
+      ],
+      [
+        179,
+        741,
+        346,
+        389
+      ],
+      [
+        179,
+        1654,
+        346,
+        389
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_clique",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh | A->B A->C B->A B->C C->A C->B",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 21.19,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 15,
+    "mni_final": 13,
+    "n_neurons_final": 58,
+    "mean_consensus_edge_prob": 0.878,
+    "min_consensus_edge_prob": 0.418,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.785,
+        0.924,
+        0.038
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.937,
+        0.038,
+        0.013
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.228,
+        0.418,
+        0.962
+      ],
+      [
+        0.0,
+        0.013,
+        0.658,
+        0.0,
+        0.0,
+        0.241
+      ],
+      [
+        0.911,
+        0.025,
+        0.152,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.076,
+        0.038,
+        0.949,
+        0.62,
+        0.025,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "1": [
+        {
+          "at_k": 4,
+          "kind": "parallel",
+          "observed": 12,
+          "expected": 0.3131,
+          "p": 0.04
+        }
+      ],
+      "0": [
+        {
+          "at_k": 4,
+          "kind": "parallel",
+          "observed": 12,
+          "expected": 0.3131,
+          "p": 0.04
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 26,
+        "expected_mni": 4.2929,
+        "excess": 21.7071,
+        "p": 0.04,
+        "n_sig_candidates": 15,
+        "n_twins_collapsed": 0,
+        "n_instances": 122,
+        "final_role_mni": 26,
+        "mean_consensus_edge_prob": 0.931,
+        "min_consensus_edge_prob": 0.557
+      },
+      {
+        "k": 5,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          0,
+          2
+        ],
+        "out_to_roles": [
+          0
+        ],
+        "att_deg": 3,
+        "observed_mni": 21,
+        "expected_mni": 0.0,
+        "excess": 21.0,
+        "p": 0.04,
+        "n_sig_candidates": 10,
+        "n_twins_collapsed": 2,
+        "n_instances": 75,
+        "final_role_mni": 21,
+        "mean_consensus_edge_prob": 0.89,
+        "min_consensus_edge_prob": 0.587
+      },
+      {
+        "k": 6,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          2,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 13,
+        "expected_mni": 0.0,
+        "excess": 13.0,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 79,
+        "final_role_mni": 13,
+        "mean_consensus_edge_prob": 0.878,
+        "min_consensus_edge_prob": 0.418
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 79,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 7
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 6
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM4_CX_v",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 10
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 6
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 8
+            },
+            {
+              "name": "EPG",
+              "n": 4
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_v",
+              "n": 3
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_p",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 15,
+          "top_celltypes": [
+            {
+              "name": "PEG",
+              "n": 7
+            },
+            {
+              "name": "EPG",
+              "n": 4
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 2
+            },
+            {
+              "name": "ExR8",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 26,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 14
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 9
+            },
+            {
+              "name": "PEG",
+              "n": 2
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d2",
+              "n": 4
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM4_CX_v",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 16
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 5
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 3
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_d2",
+              "n": 4
+            },
+            {
+              "name": "DM4_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 4,
+      "right": 8,
+      "cross": 67,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        1067,
+        543,
+        2022,
+        1860,
+        476,
+        13
+      ],
+      [
+        1067,
+        543,
+        2022,
+        1860,
+        130,
+        13
+      ],
+      [
+        1067,
+        543,
+        2022,
+        1860,
+        551,
+        13
+      ],
+      [
+        543,
+        1067,
+        2022,
+        1860,
+        63,
+        13
+      ],
+      [
+        178,
+        1959,
+        1330,
+        976,
+        1123,
+        1410
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_clique",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh | A->B A->C B->A B->C C->A C->B",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 12.28,
+    "k0": 3,
+    "k_final": 5,
+    "n_consensus_edges": 13,
+    "mni_final": 7,
+    "n_neurons_final": 39,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "Col:GABA",
+      "CX_other:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Col:GABA",
+        "in_from_roles": [
+          0,
+          1,
+          2
+        ],
+        "out_to_roles": [],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.4747,
+        "excess": 8.5253,
+        "p": 0.04,
+        "n_sig_candidates": 25,
+        "n_twins_collapsed": 0,
+        "n_instances": 156,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 5,
+        "added_role": "CX_other:ACh",
+        "in_from_roles": [
+          0
+        ],
+        "out_to_roles": [
+          0,
+          1,
+          3
+        ],
+        "att_deg": 4,
+        "observed_mni": 7,
+        "expected_mni": 0.7879,
+        "excess": 6.2121,
+        "p": 0.03,
+        "n_sig_candidates": 18,
+        "n_twins_collapsed": 0,
+        "n_instances": 40,
+        "final_role_mni": 7,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 40,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 7
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 3
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM3_CX_d1",
+              "n": 3
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "EPG",
+              "n": 6
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM1_CX_d2",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 6
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 2
+            },
+            {
+              "name": "EPG",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM2_CX_p",
+              "n": 2
+            },
+            {
+              "name": "DM3_CX_p",
+              "n": 2
+            },
+            {
+              "name": "DM1_CX_p",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Col:GABA",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "EL",
+              "n": 8
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM1_CX_d2",
+              "n": 3
+            },
+            {
+              "name": "DM3_CX_d1",
+              "n": 2
+            },
+            {
+              "name": "DM2_CX_d1",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 6
+            },
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 3
+            },
+            {
+              "name": "EPG",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM3_CX_p",
+              "n": 4
+            },
+            {
+              "name": "DM1_CX_p",
+              "n": 1
+            },
+            {
+              "name": "DM4_CX_d1",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 4,
+      "right": 1,
+      "cross": 35,
+      "exact_lr_homologs": 1
+    },
+    "sample_instances": [
+      [
+        1123,
+        178,
+        1330,
+        1023,
+        13
+      ],
+      [
+        1123,
+        178,
+        1330,
+        1193,
+        13
+      ],
+      [
+        1123,
+        178,
+        1633,
+        1023,
+        13
+      ],
+      [
+        1123,
+        178,
+        1633,
+        1193,
+        13
+      ],
+      [
+        1959,
+        178,
+        1330,
+        1023,
+        13
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_ach_clique",
+    "seed_desc": "A=CX_other:ACh B=CX_other:ACh C=CX_other:ACh | A->B A->C B->A B->C C->A C->B",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 4.62,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 6,
+    "mni_final": 41,
+    "n_neurons_final": 41,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "CX_other:ACh",
+      "CX_other:ACh",
+      "CX_other:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 48,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 41,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 14
+            },
+            {
+              "name": "EPG",
+              "n": 13
+            },
+            {
+              "name": "PFNv",
+              "n": 11
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_v",
+              "n": 6
+            },
+            {
+              "name": "DM1_CX_v",
+              "n": 4
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 41,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 14
+            },
+            {
+              "name": "EPG",
+              "n": 13
+            },
+            {
+              "name": "PFNv",
+              "n": 11
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_v",
+              "n": 6
+            },
+            {
+              "name": "DM1_CX_v",
+              "n": 4
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "CX_other:ACh",
+          "n_unique_neurons": 41,
+          "top_celltypes": [
+            {
+              "name": "PEN_b(PEN2)",
+              "n": 14
+            },
+            {
+              "name": "EPG",
+              "n": 13
+            },
+            {
+              "name": "PFNv",
+              "n": 11
+            },
+            {
+              "name": "PEN_a(PEN1)",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DM4_CX_v",
+              "n": 6
+            },
+            {
+              "name": "DM1_CX_v",
+              "n": 4
+            },
+            {
+              "name": "DM1_CX_d2",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "left": 20,
+      "right": 9,
+      "cross": 19,
+      "exact_lr_homologs": 4
+    },
+    "sample_instances": [
+      [
+        40,
+        1573,
+        1710
+      ],
+      [
+        40,
+        1710,
+        1573
+      ],
+      [
+        1573,
+        40,
+        1710
+      ],
+      [
+        1573,
+        1710,
+        40
+      ],
+      [
+        1710,
+        40,
+        1573
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_tang_glu",
+    "seed_desc": "A=Tang:Glu B=Tang:Glu C=Tang:Glu D=Tang:Glu | B->C B->D C->A C->B C->D D->A D->B D->C",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 3.72,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 8,
+    "mni_final": 11,
+    "n_neurons_final": 27,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 16,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6Z",
+              "n": 2
+            },
+            {
+              "name": "FB1B",
+              "n": 2
+            },
+            {
+              "name": "FB7H",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 6
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 5
+            },
+            {
+              "name": "FB7A",
+              "n": 2
+            },
+            {
+              "name": "FB2I_a",
+              "n": 2
+            },
+            {
+              "name": "FB2E",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 10
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 16,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        28,
+        8,
+        52,
+        510
+      ],
+      [
+        28,
+        8,
+        510,
+        52
+      ],
+      [
+        28,
+        767,
+        52,
+        510
+      ],
+      [
+        28,
+        767,
+        510,
+        52
+      ],
+      [
+        257,
+        510,
+        52,
+        1804
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_tang_glu",
+    "seed_desc": "A=Tang:Glu B=Tang:Glu C=Tang:Glu D=Tang:Glu | B->C B->D C->A C->B C->D D->A D->B D->C",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 3.5,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 8,
+    "mni_final": 11,
+    "n_neurons_final": 27,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 16,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6Z",
+              "n": 2
+            },
+            {
+              "name": "FB1B",
+              "n": 2
+            },
+            {
+              "name": "FB7H",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 6
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 5
+            },
+            {
+              "name": "FB7A",
+              "n": 2
+            },
+            {
+              "name": "FB2I_a",
+              "n": 2
+            },
+            {
+              "name": "FB2E",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 10
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 16,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        28,
+        8,
+        52,
+        510
+      ],
+      [
+        28,
+        8,
+        510,
+        52
+      ],
+      [
+        28,
+        767,
+        52,
+        510
+      ],
+      [
+        28,
+        767,
+        510,
+        52
+      ],
+      [
+        257,
+        510,
+        52,
+        1804
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cx_tang_glu",
+    "seed_desc": "A=Tang:Glu B=Tang:Glu C=Tang:Glu D=Tang:Glu | B->C B->D C->A C->B C->D D->A D->B D->C",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 3.7,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 8,
+    "mni_final": 11,
+    "n_neurons_final": 27,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu",
+      "Tang:Glu"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 16,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6Z",
+              "n": 2
+            },
+            {
+              "name": "FB1B",
+              "n": 2
+            },
+            {
+              "name": "FB7H",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 6
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 5
+            },
+            {
+              "name": "FB7A",
+              "n": 2
+            },
+            {
+              "name": "FB2I_a",
+              "n": 2
+            },
+            {
+              "name": "FB2E",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 10
+            },
+            {
+              "name": "LALv1_dorsal",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Tang:Glu",
+          "n_unique_neurons": 12,
+          "top_celltypes": [
+            {
+              "name": "FB1D",
+              "n": 4
+            },
+            {
+              "name": "FB7A",
+              "n": 3
+            },
+            {
+              "name": "FB2I_a",
+              "n": 3
+            },
+            {
+              "name": "FB6E",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "DL1_dorsal",
+              "n": 12
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 16,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        28,
+        8,
+        52,
+        510
+      ],
+      [
+        28,
+        8,
+        510,
+        52
+      ],
+      [
+        28,
+        767,
+        52,
+        510
+      ],
+      [
+        28,
+        767,
+        510,
+        52
+      ],
+      [
+        257,
+        510,
+        52,
+        1804
+      ]
+    ]
+  }
+]

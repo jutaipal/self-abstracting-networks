@@ -1,0 +1,6449 @@
+[
+  {
+    "tag": "larva_2pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=PN D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 9.38,
+    "k0": 4,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 8,
+    "n_neurons_final": 46,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "PN",
+      "PN",
+      "LN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "LN",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 2.0202,
+        "excess": 5.9798,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 34,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 17,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "56",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 13
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 7
+            },
+            {
+              "name": "26",
+              "n": 3
+            },
+            {
+              "name": "56",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "PN",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 16
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 7
+            },
+            {
+              "name": "12",
+              "n": 5
+            },
+            {
+              "name": "32",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 16
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 7
+            },
+            {
+              "name": "12",
+              "n": 5
+            },
+            {
+              "name": "32",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "LN",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "LN",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "41",
+              "n": 2
+            },
+            {
+              "name": "28",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 6,
+      "right": 9,
+      "cross": 2,
+      "exact_lr_homologs": 2
+    },
+    "sample_instances": [
+      [
+        395,
+        532,
+        252,
+        825,
+        978
+      ],
+      [
+        395,
+        532,
+        825,
+        252,
+        978
+      ],
+      [
+        395,
+        1462,
+        252,
+        825,
+        978
+      ],
+      [
+        395,
+        1462,
+        825,
+        252,
+        978
+      ],
+      [
+        532,
+        986,
+        252,
+        825,
+        978
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=PN D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 10.02,
+    "k0": 4,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 8,
+    "n_neurons_final": 46,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "PN",
+      "PN",
+      "LN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "LN",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 2.0202,
+        "excess": 5.9798,
+        "p": 0.03,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 34,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 17,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "56",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 13
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 7
+            },
+            {
+              "name": "26",
+              "n": 3
+            },
+            {
+              "name": "56",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "PN",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 16
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 7
+            },
+            {
+              "name": "12",
+              "n": 5
+            },
+            {
+              "name": "32",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 16
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 7
+            },
+            {
+              "name": "12",
+              "n": 5
+            },
+            {
+              "name": "32",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "LN",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "LN",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "41",
+              "n": 2
+            },
+            {
+              "name": "28",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 6,
+      "right": 9,
+      "cross": 2,
+      "exact_lr_homologs": 2
+    },
+    "sample_instances": [
+      [
+        395,
+        532,
+        252,
+        825,
+        978
+      ],
+      [
+        395,
+        532,
+        825,
+        252,
+        978
+      ],
+      [
+        395,
+        1462,
+        252,
+        825,
+        978
+      ],
+      [
+        395,
+        1462,
+        825,
+        252,
+        978
+      ],
+      [
+        532,
+        986,
+        252,
+        825,
+        978
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=PN D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 4.61,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 5,
+    "mni_final": 16,
+    "n_neurons_final": 62,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "PN",
+      "PN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 32,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 16
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 4
+            },
+            {
+              "name": "46",
+              "n": 2
+            },
+            {
+              "name": "32",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 19,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 19
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 9
+            },
+            {
+              "name": "26",
+              "n": 3
+            },
+            {
+              "name": "41",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "PN",
+          "n_unique_neurons": 30,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 30
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 13
+            },
+            {
+              "name": "12",
+              "n": 8
+            },
+            {
+              "name": "32",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 30,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 30
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 13
+            },
+            {
+              "name": "12",
+              "n": 8
+            },
+            {
+              "name": "32",
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "left": 17,
+      "right": 13,
+      "cross": 2,
+      "exact_lr_homologs": 4
+    },
+    "sample_instances": [
+      [
+        2067,
+        1908,
+        966,
+        972
+      ],
+      [
+        2067,
+        1908,
+        972,
+        966
+      ],
+      [
+        2080,
+        2077,
+        56,
+        1490
+      ],
+      [
+        2080,
+        2077,
+        1490,
+        56
+      ],
+      [
+        287,
+        458,
+        1011,
+        1626
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 4.79,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 5,
+    "mni_final": 6,
+    "n_neurons_final": 38,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 25,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 7
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 13
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 6
+            },
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "12",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 15,
+      "right": 10,
+      "cross": 0,
+      "exact_lr_homologs": 9
+    },
+    "sample_instances": [
+      [
+        2067,
+        1908,
+        19,
+        966
+      ],
+      [
+        2067,
+        1908,
+        19,
+        972
+      ],
+      [
+        176,
+        1447,
+        19,
+        1452
+      ],
+      [
+        287,
+        458,
+        1,
+        1011
+      ],
+      [
+        287,
+        458,
+        1,
+        1626
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 9.73,
+    "k0": 4,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 4,
+    "n_neurons_final": 25,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "pre-DN-VNC",
+        "in_from_roles": [
+          1
+        ],
+        "out_to_roles": [
+          0
+        ],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 0.7273,
+        "excess": 3.2727,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 12,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 12,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 7
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 4
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "48",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 7,
+      "right": 5,
+      "cross": 0,
+      "exact_lr_homologs": 5
+    },
+    "sample_instances": [
+      [
+        176,
+        1447,
+        19,
+        1452,
+        389
+      ],
+      [
+        705,
+        1690,
+        987,
+        56,
+        877
+      ],
+      [
+        1093,
+        1092,
+        1725,
+        824,
+        1692
+      ],
+      [
+        1093,
+        1092,
+        1725,
+        929,
+        1692
+      ],
+      [
+        1093,
+        1092,
+        1725,
+        1020,
+        1692
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_2lhn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN | B->A C->A C->B D->A D->B",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 4.7,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 5,
+    "mni_final": 6,
+    "n_neurons_final": 38,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 25,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 7
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 13
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 6
+            },
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "12",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 15,
+      "right": 10,
+      "cross": 0,
+      "exact_lr_homologs": 9
+    },
+    "sample_instances": [
+      [
+        2067,
+        1908,
+        19,
+        966
+      ],
+      [
+        2067,
+        1908,
+        19,
+        972
+      ],
+      [
+        176,
+        1447,
+        19,
+        1452
+      ],
+      [
+        287,
+        458,
+        1,
+        1011
+      ],
+      [
+        287,
+        458,
+        1,
+        1626
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_lhn_predn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN E=pre-DN-VNC | B->A B->E C->A C->B D->A D->B E->A",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 5.0,
+    "k0": 5,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 4,
+    "n_neurons_final": 25,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 12,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 7
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 4
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "48",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 7,
+      "right": 5,
+      "cross": 0,
+      "exact_lr_homologs": 5
+    },
+    "sample_instances": [
+      [
+        176,
+        1447,
+        19,
+        1452,
+        389
+      ],
+      [
+        287,
+        458,
+        1,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1,
+        1626,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1626,
+        2261
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_lhn_predn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN E=pre-DN-VNC | B->A B->E C->A C->B D->A D->B E->A",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 4.88,
+    "k0": 5,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 4,
+    "n_neurons_final": 25,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 12,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 7
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 4
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "48",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 7,
+      "right": 5,
+      "cross": 0,
+      "exact_lr_homologs": 5
+    },
+    "sample_instances": [
+      [
+        176,
+        1447,
+        19,
+        1452,
+        389
+      ],
+      [
+        287,
+        458,
+        1,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1,
+        1626,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1626,
+        2261
+      ]
+    ]
+  },
+  {
+    "tag": "larva_mbon_pn_lhn_predn",
+    "seed_desc": "A=LHN B=LHN C=MBON D=PN E=pre-DN-VNC | B->A B->E C->A C->B D->A D->B E->A",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 4.58,
+    "k0": 5,
+    "k_final": 5,
+    "n_consensus_edges": 7,
+    "mni_final": 4,
+    "n_neurons_final": 25,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "LHN",
+      "LHN",
+      "MBON",
+      "PN",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 12,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "LHN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "PN",
+          "n_unique_neurons": 7,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 7
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 4
+            },
+            {
+              "name": "32",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "58",
+              "n": 2
+            },
+            {
+              "name": "48",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 7,
+      "right": 5,
+      "cross": 0,
+      "exact_lr_homologs": 5
+    },
+    "sample_instances": [
+      [
+        176,
+        1447,
+        19,
+        1452,
+        389
+      ],
+      [
+        287,
+        458,
+        1,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1,
+        1626,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1011,
+        2261
+      ],
+      [
+        287,
+        458,
+        1421,
+        1626,
+        2261
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2mbin_2mbon",
+    "seed_desc": "A=MBIN B=MBIN C=MBON D=MBON | A->C A->D B->C B->D",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 5.7,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 4,
+    "mni_final": 24,
+    "n_neurons_final": 55,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "MBIN",
+      "MBIN",
+      "MBON",
+      "MBON"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 33,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "MBIN",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 24
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 22
+            },
+            {
+              "name": "74",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "MBIN",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 24
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 22
+            },
+            {
+              "name": "74",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 31,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 31
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 18
+            },
+            {
+              "name": "64",
+              "n": 8
+            },
+            {
+              "name": "82",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "MBON",
+          "n_unique_neurons": 31,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 31
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 18
+            },
+            {
+              "name": "64",
+              "n": 8
+            },
+            {
+              "name": "82",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 33,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        2436,
+        747,
+        1,
+        480
+      ],
+      [
+        2436,
+        747,
+        480,
+        1
+      ],
+      [
+        747,
+        2436,
+        1,
+        480
+      ],
+      [
+        747,
+        2436,
+        480,
+        1
+      ],
+      [
+        2436,
+        747,
+        1,
+        1421
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2mbin_2mbon",
+    "seed_desc": "A=MBIN B=MBIN C=MBON D=MBON | A->C A->D B->C B->D",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 27.1,
+    "k0": 4,
+    "k_final": 8,
+    "n_consensus_edges": 12,
+    "mni_final": 4,
+    "n_neurons_final": 30,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "MBIN",
+      "MBIN",
+      "MBON",
+      "MBON",
+      "MB-FFN",
+      "LN",
+      "PN",
+      "MB-FBN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "MB-FFN",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 2,
+        "observed_mni": 10,
+        "expected_mni": 1.7677,
+        "excess": 8.2323,
+        "p": 0.04,
+        "n_sig_candidates": 4,
+        "n_twins_collapsed": 0,
+        "n_instances": 128,
+        "final_role_mni": 10,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "LN",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 0.8182,
+        "excess": 3.1818,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 24,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 7,
+        "added_role": "PN",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 1.1414,
+        "excess": 2.8586,
+        "p": 0.02,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 28,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 8,
+        "added_role": "MB-FBN",
+        "in_from_roles": [
+          4,
+          6
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 0.9293,
+        "excess": 3.0707,
+        "p": 0.02,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 60,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 15,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "MBIN",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "MBIN",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 4
+            },
+            {
+              "name": "64",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "MBON",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 4
+            },
+            {
+              "name": "64",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "MB-FFN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "MB-FFN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "38",
+              "n": 2
+            },
+            {
+              "name": "66",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "LN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "32",
+              "n": 3
+            },
+            {
+              "name": "75",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "PN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 2
+            },
+            {
+              "name": "79",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 7,
+          "label": "MB-FBN",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "MB-FBN",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "79",
+              "n": 4
+            },
+            {
+              "name": "60",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 15,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        1814,
+        756,
+        509,
+        1218,
+        1812,
+        356,
+        309,
+        281
+      ],
+      [
+        1814,
+        756,
+        1218,
+        509,
+        1812,
+        356,
+        309,
+        281
+      ],
+      [
+        756,
+        1814,
+        509,
+        1218,
+        1812,
+        356,
+        309,
+        281
+      ],
+      [
+        756,
+        1814,
+        1218,
+        509,
+        1812,
+        356,
+        309,
+        281
+      ],
+      [
+        1814,
+        756,
+        509,
+        1218,
+        1812,
+        356,
+        309,
+        417
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2mbin_2mbon",
+    "seed_desc": "A=MBIN B=MBIN C=MBON D=MBON | A->C A->D B->C B->D",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 7.94,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 4,
+    "mni_final": 24,
+    "n_neurons_final": 55,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "MBIN",
+      "MBIN",
+      "MBON",
+      "MBON"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 33,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "MBIN",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 24
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 22
+            },
+            {
+              "name": "74",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "MBIN",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "MBIN",
+              "n": 24
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "57",
+              "n": 22
+            },
+            {
+              "name": "74",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "MBON",
+          "n_unique_neurons": 31,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 31
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 18
+            },
+            {
+              "name": "64",
+              "n": 8
+            },
+            {
+              "name": "82",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "MBON",
+          "n_unique_neurons": 31,
+          "top_celltypes": [
+            {
+              "name": "MBON",
+              "n": 31
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "59",
+              "n": 18
+            },
+            {
+              "name": "64",
+              "n": 8
+            },
+            {
+              "name": "82",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 33,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        2436,
+        747,
+        1,
+        480
+      ],
+      [
+        2436,
+        747,
+        480,
+        1
+      ],
+      [
+        747,
+        2436,
+        1,
+        480
+      ],
+      [
+        747,
+        2436,
+        480,
+        1
+      ],
+      [
+        2436,
+        747,
+        1,
+        1421
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2pnsom_2predn",
+    "seed_desc": "A=PN-somato B=PN-somato C=pre-DN-VNC D=pre-DN-VNC | A->C A->D B->C B->D",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 14.66,
+    "k0": 4,
+    "k_final": 6,
+    "n_consensus_edges": 9,
+    "mni_final": 4,
+    "n_neurons_final": 18,
+    "mean_consensus_edge_prob": 0.889,
+    "min_consensus_edge_prob": 0.6,
+    "role_label_names": [
+      "PN-somato",
+      "PN-somato",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.6,
+        0.6,
+        0.8,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 1.2121,
+        "excess": 6.7879,
+        "p": 0.02,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 36,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "pre-DN-VNC",
+        "in_from_roles": [],
+        "out_to_roles": [
+          2,
+          3,
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 4,
+        "expected_mni": 0.404,
+        "excess": 3.596,
+        "p": 0.03,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 20,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 0.889,
+        "min_consensus_edge_prob": 0.6
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 5,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN-somato",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 5
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 3
+            },
+            {
+              "name": "71",
+              "n": 1
+            },
+            {
+              "name": "52",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN-somato",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 5
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 3
+            },
+            {
+              "name": "71",
+              "n": 1
+            },
+            {
+              "name": "52",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 2
+            },
+            {
+              "name": "50",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 2
+            },
+            {
+              "name": "50",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "52",
+              "n": 1
+            },
+            {
+              "name": "44",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 5
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "46",
+              "n": 2
+            },
+            {
+              "name": "78",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 5,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        269
+      ],
+      [
+        530,
+        34,
+        29,
+        265,
+        290,
+        269
+      ],
+      [
+        34,
+        530,
+        265,
+        29,
+        290,
+        269
+      ],
+      [
+        530,
+        34,
+        265,
+        29,
+        290,
+        269
+      ],
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        565
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2pnsom_2predn",
+    "seed_desc": "A=PN-somato B=PN-somato C=pre-DN-VNC D=pre-DN-VNC | A->C A->D B->C B->D",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 13.8,
+    "k0": 4,
+    "k_final": 6,
+    "n_consensus_edges": 8,
+    "mni_final": 4,
+    "n_neurons_final": 21,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "PN-somato",
+      "PN-somato",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC",
+      "PN-somato"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 1.2121,
+        "excess": 6.7879,
+        "p": 0.02,
+        "n_sig_candidates": 7,
+        "n_twins_collapsed": 0,
+        "n_instances": 36,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "PN-somato",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 0.8586,
+        "excess": 3.1414,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 36,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 9,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN-somato",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 4
+            },
+            {
+              "name": "26",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN-somato",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 4
+            },
+            {
+              "name": "26",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "50",
+              "n": 3
+            },
+            {
+              "name": "31",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "50",
+              "n": 3
+            },
+            {
+              "name": "31",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "50",
+              "n": 2
+            },
+            {
+              "name": "68",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "PN-somato",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 5
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "18",
+              "n": 4
+            },
+            {
+              "name": "27",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 9,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        170
+      ],
+      [
+        34,
+        530,
+        265,
+        29,
+        290,
+        170
+      ],
+      [
+        530,
+        34,
+        29,
+        265,
+        290,
+        170
+      ],
+      [
+        530,
+        34,
+        265,
+        29,
+        290,
+        170
+      ],
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        172
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2pnsom_2predn",
+    "seed_desc": "A=PN-somato B=PN-somato C=pre-DN-VNC D=pre-DN-VNC | A->C A->D B->C B->D",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 12.95,
+    "k0": 4,
+    "k_final": 6,
+    "n_consensus_edges": 8,
+    "mni_final": 4,
+    "n_neurons_final": 21,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "PN-somato",
+      "PN-somato",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC",
+      "PN-somato"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 4.1919,
+        "excess": 3.8081,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 36,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "PN-somato",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 1.0101,
+        "excess": 2.9899,
+        "p": 0.03,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 36,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 9,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN-somato",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 4
+            },
+            {
+              "name": "26",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN-somato",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "46",
+              "n": 4
+            },
+            {
+              "name": "26",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "50",
+              "n": 3
+            },
+            {
+              "name": "31",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "50",
+              "n": 3
+            },
+            {
+              "name": "31",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "50",
+              "n": 2
+            },
+            {
+              "name": "68",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "PN-somato",
+          "n_unique_neurons": 5,
+          "top_celltypes": [
+            {
+              "name": "PN-somato",
+              "n": 5
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "18",
+              "n": 4
+            },
+            {
+              "name": "27",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 9,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        170
+      ],
+      [
+        34,
+        530,
+        265,
+        29,
+        290,
+        170
+      ],
+      [
+        530,
+        34,
+        29,
+        265,
+        290,
+        170
+      ],
+      [
+        530,
+        34,
+        265,
+        29,
+        290,
+        170
+      ],
+      [
+        34,
+        530,
+        29,
+        265,
+        290,
+        172
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2sens_2pn",
+    "seed_desc": "A=PN B=PN C=sensory D=sensory | C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 40.81,
+    "k0": 4,
+    "k_final": 7,
+    "n_consensus_edges": 11,
+    "mni_final": 19,
+    "n_neurons_final": 127,
+    "mean_consensus_edge_prob": 0.911,
+    "min_consensus_edge_prob": 0.562,
+    "role_label_names": [
+      "PN",
+      "PN",
+      "sensory",
+      "sensory",
+      "LHN",
+      "PN",
+      "LHN"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.864
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.598
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.562,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "LHN",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 52,
+        "expected_mni": 34.3939,
+        "excess": 17.6061,
+        "p": 0.05,
+        "n_sig_candidates": 5,
+        "n_twins_collapsed": 0,
+        "n_instances": 1516,
+        "final_role_mni": 52,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "PN",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 43,
+        "expected_mni": 32.9293,
+        "excess": 10.0707,
+        "p": 0.04,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 1428,
+        "final_role_mni": 42,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 7,
+        "added_role": "LHN",
+        "in_from_roles": [
+          0,
+          5
+        ],
+        "out_to_roles": [
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 19,
+        "expected_mni": 0.0,
+        "excess": 19.0,
+        "p": 0.04,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 338,
+        "final_role_mni": 19,
+        "mean_consensus_edge_prob": 0.911,
+        "min_consensus_edge_prob": 0.562
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 134,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN",
+          "n_unique_neurons": 19,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 19
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 8
+            },
+            {
+              "name": "32",
+              "n": 3
+            },
+            {
+              "name": "17",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN",
+          "n_unique_neurons": 25,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 25
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 10
+            },
+            {
+              "name": "32",
+              "n": 4
+            },
+            {
+              "name": "17",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "sensory",
+          "n_unique_neurons": 38,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 38
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "2",
+              "n": 14
+            },
+            {
+              "name": "1",
+              "n": 8
+            },
+            {
+              "name": "5",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "sensory",
+          "n_unique_neurons": 38,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 38
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "2",
+              "n": 14
+            },
+            {
+              "name": "1",
+              "n": 8
+            },
+            {
+              "name": "5",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "LHN",
+          "n_unique_neurons": 30,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 30
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 6
+            },
+            {
+              "name": "28",
+              "n": 5
+            },
+            {
+              "name": "53",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "PN",
+          "n_unique_neurons": 26,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 26
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 11
+            },
+            {
+              "name": "28",
+              "n": 4
+            },
+            {
+              "name": "12",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "LHN",
+          "n_unique_neurons": 33,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 33
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "47",
+              "n": 8
+            },
+            {
+              "name": "53",
+              "n": 5
+            },
+            {
+              "name": "38",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "left": 35,
+      "right": 32,
+      "cross": 67,
+      "exact_lr_homologs": 6
+    },
+    "sample_instances": [
+      [
+        1011,
+        1073,
+        1557,
+        1560,
+        1449,
+        1484,
+        458
+      ],
+      [
+        1011,
+        1073,
+        1560,
+        1557,
+        1449,
+        1484,
+        458
+      ],
+      [
+        1011,
+        1073,
+        1557,
+        1560,
+        1449,
+        1484,
+        1459
+      ],
+      [
+        1011,
+        1073,
+        1560,
+        1557,
+        1449,
+        1484,
+        1459
+      ],
+      [
+        1011,
+        1073,
+        1557,
+        1560,
+        1449,
+        1484,
+        1748
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2sens_2pn",
+    "seed_desc": "A=PN B=PN C=sensory D=sensory | C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 47.01,
+    "k0": 4,
+    "k_final": 8,
+    "n_consensus_edges": 12,
+    "mni_final": 4,
+    "n_neurons_final": 32,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "PN",
+      "PN",
+      "sensory",
+      "sensory",
+      "LHN",
+      "PN",
+      "LN",
+      "KC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "LHN",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 52,
+        "expected_mni": 34.3939,
+        "excess": 17.6061,
+        "p": 0.05,
+        "n_sig_candidates": 8,
+        "n_twins_collapsed": 0,
+        "n_instances": 1516,
+        "final_role_mni": 52,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "PN",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 43,
+        "expected_mni": 32.9293,
+        "excess": 10.0707,
+        "p": 0.04,
+        "n_sig_candidates": 7,
+        "n_twins_collapsed": 0,
+        "n_instances": 1428,
+        "final_role_mni": 42,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 7,
+        "added_role": "LN",
+        "in_from_roles": [
+          0,
+          5
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 12,
+        "expected_mni": 3.6869,
+        "excess": 8.3131,
+        "p": 0.04,
+        "n_sig_candidates": 8,
+        "n_twins_collapsed": 0,
+        "n_instances": 216,
+        "final_role_mni": 12,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 8,
+        "added_role": "KC",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 4,
+        "expected_mni": 0.6768,
+        "excess": 3.3232,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 134,
+        "final_role_mni": 4,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 67,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "17",
+              "n": 3
+            },
+            {
+              "name": "10",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "17",
+              "n": 2
+            },
+            {
+              "name": "10",
+              "n": 1
+            },
+            {
+              "name": "25",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "sensory",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "2",
+              "n": 3
+            },
+            {
+              "name": "5",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "sensory",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "2",
+              "n": 3
+            },
+            {
+              "name": "5",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "LHN",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "LHN",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "28",
+              "n": 5
+            },
+            {
+              "name": "53",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "PN",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "28",
+              "n": 2
+            },
+            {
+              "name": "22",
+              "n": 2
+            },
+            {
+              "name": "17",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "LN",
+          "n_unique_neurons": 4,
+          "top_celltypes": [
+            {
+              "name": "LN",
+              "n": 4
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "28",
+              "n": 2
+            },
+            {
+              "name": "32",
+              "n": 1
+            },
+            {
+              "name": "17",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 7,
+          "label": "KC",
+          "n_unique_neurons": 6,
+          "top_celltypes": [
+            {
+              "name": "KC",
+              "n": 6
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "40",
+              "n": 4
+            },
+            {
+              "name": "30",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "left": 12,
+      "right": 0,
+      "cross": 55,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        625,
+        622,
+        990,
+        1528,
+        901,
+        991,
+        1549,
+        1137
+      ],
+      [
+        625,
+        622,
+        1528,
+        990,
+        901,
+        991,
+        1549,
+        1137
+      ],
+      [
+        625,
+        622,
+        990,
+        1528,
+        901,
+        991,
+        1549,
+        1540
+      ],
+      [
+        625,
+        622,
+        1528,
+        990,
+        901,
+        991,
+        1549,
+        1540
+      ],
+      [
+        625,
+        622,
+        990,
+        1528,
+        937,
+        991,
+        1549,
+        1137
+      ]
+    ]
+  },
+  {
+    "tag": "larva_2sens_2pn",
+    "seed_desc": "A=PN B=PN C=sensory D=sensory | C->A C->B D->A D->B",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 10.51,
+    "k0": 4,
+    "k_final": 4,
+    "n_consensus_edges": 4,
+    "mni_final": 107,
+    "n_neurons_final": 220,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "PN",
+      "PN",
+      "sensory",
+      "sensory"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 600,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "PN",
+          "n_unique_neurons": 107,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 107
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 23
+            },
+            {
+              "name": "12",
+              "n": 14
+            },
+            {
+              "name": "17",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "PN",
+          "n_unique_neurons": 107,
+          "top_celltypes": [
+            {
+              "name": "PN",
+              "n": 107
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "22",
+              "n": 23
+            },
+            {
+              "name": "12",
+              "n": 14
+            },
+            {
+              "name": "17",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "sensory",
+          "n_unique_neurons": 113,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 113
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "3",
+              "n": 30
+            },
+            {
+              "name": "2",
+              "n": 22
+            },
+            {
+              "name": "1",
+              "n": 17
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "sensory",
+          "n_unique_neurons": 113,
+          "top_celltypes": [
+            {
+              "name": "sensory",
+              "n": 113
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "3",
+              "n": 30
+            },
+            {
+              "name": "2",
+              "n": 22
+            },
+            {
+              "name": "1",
+              "n": 17
+            }
+          ]
+        }
+      ],
+      "left": 213,
+      "right": 179,
+      "cross": 208,
+      "exact_lr_homologs": 48
+    },
+    "sample_instances": [
+      [
+        3,
+        4,
+        2,
+        2465
+      ],
+      [
+        3,
+        4,
+        2465,
+        2
+      ],
+      [
+        4,
+        3,
+        2,
+        2465
+      ],
+      [
+        4,
+        3,
+        2465,
+        2
+      ],
+      [
+        3,
+        1452,
+        5,
+        2744
+      ]
+    ]
+  },
+  {
+    "tag": "larva_4predn",
+    "seed_desc": "A=pre-DN-VNC B=pre-DN-VNC C=pre-DN-VNC D=pre-DN-VNC | C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 24.02,
+    "k0": 4,
+    "k_final": 6,
+    "n_consensus_edges": 8,
+    "mni_final": 22,
+    "n_neurons_final": 122,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "2": [
+        {
+          "at_k": 5,
+          "kind": "parallel",
+          "observed": 32,
+          "expected": 17.6263,
+          "p": 0.04
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 37,
+        "expected_mni": 6.6667,
+        "excess": 30.3333,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 628,
+        "final_role_mni": 37,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "pre-DN-VNC",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          4
+        ],
+        "att_deg": 2,
+        "observed_mni": 22,
+        "expected_mni": 9.7071,
+        "excess": 12.2929,
+        "p": 0.04,
+        "n_sig_candidates": 4,
+        "n_twins_collapsed": 1,
+        "n_instances": 328,
+        "final_role_mni": 22,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 164,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 24
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 6
+            },
+            {
+              "name": "92",
+              "n": 5
+            },
+            {
+              "name": "52",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 32,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 32
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "92",
+              "n": 6
+            },
+            {
+              "name": "85",
+              "n": 5
+            },
+            {
+              "name": "73",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 34,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 34
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 8
+            },
+            {
+              "name": "78",
+              "n": 4
+            },
+            {
+              "name": "73",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 34,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 34
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 8
+            },
+            {
+              "name": "78",
+              "n": 4
+            },
+            {
+              "name": "73",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 22,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 22
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 5
+            },
+            {
+              "name": "70",
+              "n": 5
+            },
+            {
+              "name": "92",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 47,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 47
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 13
+            },
+            {
+              "name": "78",
+              "n": 7
+            },
+            {
+              "name": "84",
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "left": 1,
+      "right": 2,
+      "cross": 161,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        510,
+        362,
+        311,
+        444,
+        1841,
+        268
+      ],
+      [
+        510,
+        362,
+        444,
+        311,
+        1841,
+        268
+      ],
+      [
+        510,
+        362,
+        311,
+        444,
+        1841,
+        316
+      ],
+      [
+        510,
+        362,
+        444,
+        311,
+        1841,
+        316
+      ],
+      [
+        1865,
+        362,
+        311,
+        2009,
+        1841,
+        268
+      ]
+    ]
+  },
+  {
+    "tag": "larva_4predn",
+    "seed_desc": "A=pre-DN-VNC B=pre-DN-VNC C=pre-DN-VNC D=pre-DN-VNC | C->A C->B D->A D->B",
+    "null_tier": "hemi_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 27.88,
+    "k0": 4,
+    "k_final": 7,
+    "n_consensus_edges": 10,
+    "mni_final": 8,
+    "n_neurons_final": 46,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 37,
+        "expected_mni": 6.6667,
+        "excess": 30.3333,
+        "p": 0.04,
+        "n_sig_candidates": 14,
+        "n_twins_collapsed": 0,
+        "n_instances": 628,
+        "final_role_mni": 37,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 6,
+        "added_role": "pre-DN-VNC",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          4
+        ],
+        "att_deg": 2,
+        "observed_mni": 22,
+        "expected_mni": 9.7071,
+        "excess": 12.2929,
+        "p": 0.04,
+        "n_sig_candidates": 6,
+        "n_twins_collapsed": 0,
+        "n_instances": 328,
+        "final_role_mni": 22,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 7,
+        "added_role": "pre-DN-VNC",
+        "in_from_roles": [],
+        "out_to_roles": [
+          2,
+          3
+        ],
+        "att_deg": 2,
+        "observed_mni": 8,
+        "expected_mni": 1.2424,
+        "excess": 6.7576,
+        "p": 0.03,
+        "n_sig_candidates": 6,
+        "n_twins_collapsed": 0,
+        "n_instances": 290,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 145,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "78",
+              "n": 2
+            },
+            {
+              "name": "52",
+              "n": 2
+            },
+            {
+              "name": "77",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 10,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 10
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "84",
+              "n": 3
+            },
+            {
+              "name": "78",
+              "n": 2
+            },
+            {
+              "name": "52",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "77",
+              "n": 2
+            },
+            {
+              "name": "73",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "71",
+              "n": 2
+            },
+            {
+              "name": "77",
+              "n": 2
+            },
+            {
+              "name": "73",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 8
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "70",
+              "n": 4
+            },
+            {
+              "name": "68",
+              "n": 2
+            },
+            {
+              "name": "84",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 14,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 14
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "52",
+              "n": 2
+            },
+            {
+              "name": "70",
+              "n": 2
+            },
+            {
+              "name": "58",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 9
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "62",
+              "n": 4
+            },
+            {
+              "name": "73",
+              "n": 3
+            },
+            {
+              "name": "85",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 145,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        2408,
+        2373,
+        410,
+        2588,
+        2654,
+        1117,
+        292
+      ],
+      [
+        2408,
+        2373,
+        2588,
+        410,
+        2654,
+        1117,
+        292
+      ],
+      [
+        2408,
+        2373,
+        410,
+        2588,
+        2654,
+        1117,
+        1232
+      ],
+      [
+        2408,
+        2373,
+        2588,
+        410,
+        2654,
+        1117,
+        1232
+      ],
+      [
+        2408,
+        2373,
+        410,
+        2588,
+        2654,
+        1117,
+        1433
+      ]
+    ]
+  },
+  {
+    "tag": "larva_4predn",
+    "seed_desc": "A=pre-DN-VNC B=pre-DN-VNC C=pre-DN-VNC D=pre-DN-VNC | C->A C->B D->A D->B",
+    "null_tier": "l7_cluster_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 17.46,
+    "k0": 4,
+    "k_final": 5,
+    "n_consensus_edges": 6,
+    "mni_final": 37,
+    "n_neurons_final": 139,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "pre-DN-VNC",
+      "DN-VNC"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "DN-VNC",
+        "in_from_roles": [
+          2,
+          3
+        ],
+        "out_to_roles": [],
+        "att_deg": 2,
+        "observed_mni": 37,
+        "expected_mni": 23.3636,
+        "excess": 13.6364,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 628,
+        "final_role_mni": 37,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 157,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 55,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 55
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "77",
+              "n": 8
+            },
+            {
+              "name": "92",
+              "n": 7
+            },
+            {
+              "name": "84",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 55,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 55
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "77",
+              "n": 8
+            },
+            {
+              "name": "92",
+              "n": 7
+            },
+            {
+              "name": "84",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 52,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 52
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 8
+            },
+            {
+              "name": "73",
+              "n": 7
+            },
+            {
+              "name": "84",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "pre-DN-VNC",
+          "n_unique_neurons": 52,
+          "top_celltypes": [
+            {
+              "name": "pre-DN-VNC",
+              "n": 52
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 8
+            },
+            {
+              "name": "73",
+              "n": 7
+            },
+            {
+              "name": "84",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "DN-VNC",
+          "n_unique_neurons": 37,
+          "top_celltypes": [
+            {
+              "name": "DN-VNC",
+              "n": 37
+            }
+          ],
+          "top_clusters": [
+            {
+              "name": "85",
+              "n": 5
+            },
+            {
+              "name": "70",
+              "n": 5
+            },
+            {
+              "name": "87",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "left": 2,
+      "right": 5,
+      "cross": 150,
+      "exact_lr_homologs": 1
+    },
+    "sample_instances": [
+      [
+        381,
+        554,
+        429,
+        445,
+        290
+      ],
+      [
+        381,
+        554,
+        445,
+        429,
+        290
+      ],
+      [
+        554,
+        381,
+        429,
+        445,
+        290
+      ],
+      [
+        554,
+        381,
+        445,
+        429,
+        290
+      ],
+      [
+        381,
+        554,
+        429,
+        445,
+        462
+      ]
+    ]
+  }
+]

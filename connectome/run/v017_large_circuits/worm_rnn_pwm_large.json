@@ -1,0 +1,1600 @@
+[
+  {
+    "tag": "worm_ss_i",
+    "seed_desc": "A=I B=S C=S | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.9,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 4,
+    "mni_final": 27,
+    "n_neurons_final": 55,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "I",
+      "S",
+      "S"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 49,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "I",
+          "n_unique_neurons": 27
+        },
+        {
+          "role": 1,
+          "label": "S",
+          "n_unique_neurons": 28
+        },
+        {
+          "role": 2,
+          "label": "S",
+          "n_unique_neurons": 28
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        14,
+        1,
+        22
+      ],
+      [
+        14,
+        22,
+        1
+      ],
+      [
+        47,
+        143,
+        144
+      ],
+      [
+        47,
+        144,
+        143
+      ],
+      [
+        47,
+        143,
+        149
+      ]
+    ]
+  },
+  {
+    "tag": "worm_ss_i",
+    "seed_desc": "A=I B=S C=S | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 1.31,
+    "k0": 3,
+    "k_final": 4,
+    "n_consensus_edges": 6,
+    "mni_final": 7,
+    "n_neurons_final": 32,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "I",
+      "S",
+      "S",
+      "S"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "S",
+        "in_from_roles": [],
+        "out_to_roles": [
+          1,
+          2
+        ],
+        "att_deg": 2,
+        "observed_mni": 7,
+        "expected_mni": 1.0707,
+        "excess": 5.9293,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 34,
+        "final_role_mni": 7,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 17,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "I",
+          "n_unique_neurons": 13
+        },
+        {
+          "role": 1,
+          "label": "S",
+          "n_unique_neurons": 12
+        },
+        {
+          "role": 2,
+          "label": "S",
+          "n_unique_neurons": 12
+        },
+        {
+          "role": 3,
+          "label": "S",
+          "n_unique_neurons": 7
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        93,
+        68,
+        81,
+        75
+      ],
+      [
+        93,
+        81,
+        68,
+        75
+      ],
+      [
+        56,
+        69,
+        74,
+        82
+      ],
+      [
+        56,
+        74,
+        69,
+        82
+      ],
+      [
+        79,
+        68,
+        98,
+        89
+      ]
+    ]
+  },
+  {
+    "tag": "worm_ii_i",
+    "seed_desc": "A=I B=I C=I | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 1.83,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 4,
+    "mni_final": 32,
+    "n_neurons_final": 56,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "I",
+      "I",
+      "I"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 107,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "I",
+          "n_unique_neurons": 32
+        },
+        {
+          "role": 1,
+          "label": "I",
+          "n_unique_neurons": 44
+        },
+        {
+          "role": 2,
+          "label": "I",
+          "n_unique_neurons": 44
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        47,
+        71,
+        79
+      ],
+      [
+        47,
+        79,
+        71
+      ],
+      [
+        47,
+        96,
+        116
+      ],
+      [
+        47,
+        116,
+        96
+      ],
+      [
+        47,
+        96,
+        275
+      ]
+    ]
+  },
+  {
+    "tag": "worm_ii_i",
+    "seed_desc": "A=I B=I C=I | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 3.54,
+    "k0": 3,
+    "k_final": 5,
+    "n_consensus_edges": 9,
+    "mni_final": 5,
+    "n_neurons_final": 24,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "I",
+      "I",
+      "I",
+      "I",
+      "S"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "I",
+        "in_from_roles": [],
+        "out_to_roles": [
+          1,
+          2
+        ],
+        "att_deg": 2,
+        "observed_mni": 23,
+        "expected_mni": 16.4242,
+        "excess": 6.5758,
+        "p": 0.04,
+        "n_sig_candidates": 4,
+        "n_twins_collapsed": 0,
+        "n_instances": 170,
+        "final_role_mni": 22,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      },
+      {
+        "k": 5,
+        "added_role": "S",
+        "in_from_roles": [
+          3
+        ],
+        "out_to_roles": [
+          1,
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 5,
+        "expected_mni": 0.6061,
+        "excess": 4.3939,
+        "p": 0.04,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 16,
+        "final_role_mni": 5,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 8,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "I",
+          "n_unique_neurons": 5
+        },
+        {
+          "role": 1,
+          "label": "I",
+          "n_unique_neurons": 9
+        },
+        {
+          "role": 2,
+          "label": "I",
+          "n_unique_neurons": 9
+        },
+        {
+          "role": 3,
+          "label": "I",
+          "n_unique_neurons": 5
+        },
+        {
+          "role": 4,
+          "label": "S",
+          "n_unique_neurons": 6
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        47,
+        96,
+        116,
+        91,
+        72
+      ],
+      [
+        47,
+        116,
+        96,
+        91,
+        72
+      ],
+      [
+        142,
+        55,
+        66,
+        253,
+        115
+      ],
+      [
+        142,
+        66,
+        55,
+        253,
+        115
+      ],
+      [
+        161,
+        55,
+        118,
+        154,
+        144
+      ]
+    ]
+  },
+  {
+    "tag": "worm_mm_m",
+    "seed_desc": "A=M B=M C=M | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 2.05,
+    "k0": 3,
+    "k_final": 5,
+    "n_consensus_edges": 11,
+    "mni_final": 8,
+    "n_neurons_final": 33,
+    "mean_consensus_edge_prob": 0.852,
+    "min_consensus_edge_prob": 0.467,
+    "role_label_names": [
+      "M",
+      "M",
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.667,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.3,
+        0.0
+      ],
+      [
+        0.733,
+        1.0,
+        0.933,
+        0.0,
+        0.567
+      ],
+      [
+        1.0,
+        0.467,
+        0.0,
+        0.033,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "M",
+        "in_from_roles": [
+          1
+        ],
+        "out_to_roles": [
+          0,
+          1,
+          2
+        ],
+        "att_deg": 4,
+        "observed_mni": 10,
+        "expected_mni": 3.5758,
+        "excess": 6.4242,
+        "p": 0.03,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 72,
+        "final_role_mni": 10,
+        "mean_consensus_edge_prob": 0.965,
+        "min_consensus_edge_prob": 0.875
+      },
+      {
+        "k": 5,
+        "added_role": "M",
+        "in_from_roles": [
+          3
+        ],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 3,
+        "observed_mni": 8,
+        "expected_mni": 0.9394,
+        "excess": 7.0606,
+        "p": 0.03,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 30,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 0.852,
+        "min_consensus_edge_prob": 0.467
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 25,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 8
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 8
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 8
+        },
+        {
+          "role": 3,
+          "label": "M",
+          "n_unique_neurons": 8
+        },
+        {
+          "role": 4,
+          "label": "M",
+          "n_unique_neurons": 16
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        183,
+        187,
+        180,
+        198,
+        209
+      ],
+      [
+        163,
+        187,
+        198,
+        180,
+        138
+      ],
+      [
+        163,
+        187,
+        180,
+        198,
+        138
+      ],
+      [
+        181,
+        187,
+        198,
+        180,
+        138
+      ],
+      [
+        181,
+        187,
+        180,
+        198,
+        138
+      ]
+    ]
+  },
+  {
+    "tag": "worm_mm_m",
+    "seed_desc": "A=M B=M C=M | B->A B->C C->A C->B",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 0,
+    "collapse_twins": true,
+    "elapsed_sec": 1.01,
+    "k0": 3,
+    "k_final": 4,
+    "n_consensus_edges": 6,
+    "mni_final": 7,
+    "n_neurons_final": 30,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "M",
+        "in_from_roles": [
+          1
+        ],
+        "out_to_roles": [
+          0
+        ],
+        "att_deg": 2,
+        "observed_mni": 7,
+        "expected_mni": 2.596,
+        "excess": 4.404,
+        "p": 0.03,
+        "n_sig_candidates": 2,
+        "n_twins_collapsed": 0,
+        "n_instances": 16,
+        "final_role_mni": 7,
+        "mean_consensus_edge_prob": 1.0,
+        "min_consensus_edge_prob": 1.0
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 16,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 7
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 9
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 11
+        },
+        {
+          "role": 3,
+          "label": "M",
+          "n_unique_neurons": 10
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        163,
+        164,
+        171,
+        166
+      ],
+      [
+        163,
+        164,
+        171,
+        182
+      ],
+      [
+        183,
+        198,
+        209,
+        181
+      ],
+      [
+        168,
+        164,
+        171,
+        182
+      ],
+      [
+        195,
+        187,
+        180,
+        188
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8101_top3",
+    "seed_desc": "top_k3_mni=22",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.52,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 22,
+    "n_neurons_final": 22,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 8,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 22
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 22
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 22
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        42,
+        205,
+        184
+      ],
+      [
+        184,
+        42,
+        205
+      ],
+      [
+        205,
+        184,
+        42
+      ],
+      [
+        42,
+        205,
+        199
+      ],
+      [
+        199,
+        42,
+        205
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8102_top3",
+    "seed_desc": "top_k3_mni=21",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.51,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 21,
+    "n_neurons_final": 21,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 8,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 21
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 21
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 21
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        88,
+        169,
+        160
+      ],
+      [
+        160,
+        88,
+        169
+      ],
+      [
+        169,
+        160,
+        88
+      ],
+      [
+        120,
+        218,
+        190
+      ],
+      [
+        190,
+        120,
+        218
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8103_top3",
+    "seed_desc": "top_k3_mni=17",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.54,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 17,
+    "n_neurons_final": 48,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 25,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 17
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 20
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 20
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        53,
+        202,
+        215
+      ],
+      [
+        112,
+        36,
+        199
+      ],
+      [
+        138,
+        112,
+        199
+      ],
+      [
+        138,
+        199,
+        102
+      ],
+      [
+        138,
+        231,
+        202
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8104_top3",
+    "seed_desc": "top_k3_mni=21",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.54,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 21,
+    "n_neurons_final": 62,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "S"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 28,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 23
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 24
+        },
+        {
+          "role": 2,
+          "label": "S",
+          "n_unique_neurons": 21
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        23,
+        200,
+        65
+      ],
+      [
+        36,
+        34,
+        104
+      ],
+      [
+        87,
+        163,
+        7
+      ],
+      [
+        95,
+        165,
+        104
+      ],
+      [
+        102,
+        28,
+        266
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8105_top3",
+    "seed_desc": "top_k3_mni=28",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.58,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 28,
+    "n_neurons_final": 28,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 12,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 28
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 28
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 28
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        23,
+        36,
+        174
+      ],
+      [
+        36,
+        174,
+        23
+      ],
+      [
+        174,
+        23,
+        36
+      ],
+      [
+        117,
+        248,
+        127
+      ],
+      [
+        127,
+        117,
+        248
+      ]
+    ]
+  },
+  {
+    "tag": "rnn_wormwhole8106_top3",
+    "seed_desc": "top_k3_mni=22",
+    "null_tier": "type_recip",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 0.53,
+    "k0": 3,
+    "k_final": 3,
+    "n_consensus_edges": 3,
+    "mni_final": 22,
+    "n_neurons_final": 22,
+    "mean_consensus_edge_prob": 1.0,
+    "min_consensus_edge_prob": 1.0,
+    "role_label_names": [
+      "M",
+      "M",
+      "M"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [],
+    "biology": {
+      "n_unique_vertex_sets": 9,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "M",
+          "n_unique_neurons": 22
+        },
+        {
+          "role": 1,
+          "label": "M",
+          "n_unique_neurons": 22
+        },
+        {
+          "role": 2,
+          "label": "M",
+          "n_unique_neurons": 22
+        }
+      ],
+      "left": 0,
+      "right": 0,
+      "cross": 0,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        51,
+        67,
+        239
+      ],
+      [
+        67,
+        239,
+        51
+      ],
+      [
+        239,
+        51,
+        67
+      ],
+      [
+        53,
+        127,
+        233
+      ],
+      [
+        127,
+        233,
+        53
+      ]
+    ]
+  }
+]

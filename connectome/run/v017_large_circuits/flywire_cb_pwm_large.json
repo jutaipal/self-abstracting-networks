@@ -1,0 +1,2722 @@
+[
+  {
+    "tag": "fw_cb_gaba_ffl",
+    "seed_desc": "A=Cent:ACh B=Cent:ACh C=Cent:GABA | B->A C->A C->B",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 79.86,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 12,
+    "mni_final": 24,
+    "n_neurons_final": 204,
+    "mean_consensus_edge_prob": 0.779,
+    "min_consensus_edge_prob": 0.473,
+    "role_label_names": [
+      "Cent:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:GABA",
+      "Cent:ACh",
+      "Cent:GABA"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.957,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.811,
+        0.003,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.055,
+        0.073,
+        0.0
+      ],
+      [
+        0.473,
+        0.098,
+        0.027,
+        0.0,
+        0.003,
+        0.0
+      ],
+      [
+        0.668,
+        0.0,
+        0.494,
+        0.942,
+        0.0,
+        0.0
+      ],
+      [
+        0.573,
+        0.006,
+        0.595,
+        0.838,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "2": [
+        {
+          "at_k": 5,
+          "kind": "parallel",
+          "observed": 23,
+          "expected": 0.0,
+          "p": 0.04
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [
+          0
+        ],
+        "att_deg": 3,
+        "observed_mni": 82,
+        "expected_mni": 0.0,
+        "excess": 82.0,
+        "p": 0.05,
+        "n_sig_candidates": 25,
+        "n_twins_collapsed": 0,
+        "n_instances": 258,
+        "final_role_mni": 76,
+        "mean_consensus_edge_prob": 0.86,
+        "min_consensus_edge_prob": 0.655
+      },
+      {
+        "k": 5,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          2,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 39,
+        "expected_mni": 0.0,
+        "excess": 39.0,
+        "p": 0.04,
+        "n_sig_candidates": 8,
+        "n_twins_collapsed": 0,
+        "n_instances": 288,
+        "final_role_mni": 39,
+        "mean_consensus_edge_prob": 0.81,
+        "min_consensus_edge_prob": 0.41
+      },
+      {
+        "k": 6,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          2,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 24,
+        "expected_mni": 1.5455,
+        "excess": 22.4545,
+        "p": 0.04,
+        "n_sig_candidates": 6,
+        "n_twins_collapsed": 1,
+        "n_instances": 328,
+        "final_role_mni": 24,
+        "mean_consensus_edge_prob": 0.779,
+        "min_consensus_edge_prob": 0.473
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 328,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 32,
+          "top_celltypes": [
+            {
+              "name": "AVLP154",
+              "n": 2
+            },
+            {
+              "name": "CB0709",
+              "n": 2
+            },
+            {
+              "name": "AVLP500",
+              "n": 2
+            },
+            {
+              "name": "VES072",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 20
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 7
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 50,
+          "top_celltypes": [
+            {
+              "name": "CB3264",
+              "n": 3
+            },
+            {
+              "name": "CB2100",
+              "n": 3
+            },
+            {
+              "name": "CB0923",
+              "n": 2
+            },
+            {
+              "name": "AVLP157",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 21
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 12
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 10
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 28,
+          "top_celltypes": [
+            {
+              "name": "CB0851",
+              "n": 2
+            },
+            {
+              "name": "AVLP535",
+              "n": 2
+            },
+            {
+              "name": "AVLP544",
+              "n": 2
+            },
+            {
+              "name": "AVLP082",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 19
+            },
+            {
+              "name": "VLPa2",
+              "n": 3
+            },
+            {
+              "name": "ALl1_ventral",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "CB0718",
+              "n": 2
+            },
+            {
+              "name": "AVLP076",
+              "n": 2
+            },
+            {
+              "name": "AVLP084",
+              "n": 2
+            },
+            {
+              "name": "AVLP082",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 21
+            },
+            {
+              "name": "TRdm",
+              "n": 2
+            },
+            {
+              "name": "VLPp1",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 73,
+          "top_celltypes": [
+            {
+              "name": "CB1205",
+              "n": 4
+            },
+            {
+              "name": "CB2100",
+              "n": 4
+            },
+            {
+              "name": "AVLP164",
+              "n": 3
+            },
+            {
+              "name": "PVLP070",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 26
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 12
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 36,
+          "top_celltypes": [
+            {
+              "name": "AVLP479",
+              "n": 4
+            },
+            {
+              "name": "CB0817",
+              "n": 2
+            },
+            {
+              "name": "CB2516",
+              "n": 2
+            },
+            {
+              "name": "CB3186",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 27
+            },
+            {
+              "name": "VLPl4_anterior",
+              "n": 7
+            },
+            {
+              "name": "VLPa2",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "left": 103,
+      "right": 169,
+      "cross": 56,
+      "exact_lr_homologs": 14
+    },
+    "sample_instances": [
+      [
+        5337,
+        1134,
+        5286,
+        12310,
+        3882,
+        3010
+      ],
+      [
+        5337,
+        1134,
+        5286,
+        12310,
+        3882,
+        4412
+      ],
+      [
+        5337,
+        1134,
+        5286,
+        12310,
+        3882,
+        5515
+      ],
+      [
+        5348,
+        924,
+        5881,
+        2707,
+        836,
+        12271
+      ],
+      [
+        5348,
+        924,
+        5881,
+        2707,
+        836,
+        7082
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cb_gaba_ffl",
+    "seed_desc": "A=Cent:ACh B=Cent:ACh C=Cent:GABA | B->A C->A C->B",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 64.92,
+    "k0": 3,
+    "k_final": 5,
+    "n_consensus_edges": 9,
+    "mni_final": 39,
+    "n_neurons_final": 238,
+    "mean_consensus_edge_prob": 0.81,
+    "min_consensus_edge_prob": 0.41,
+    "role_label_names": [
+      "Cent:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:GABA",
+      "Cent:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.882,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.84,
+        0.003
+      ],
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.031,
+        0.042
+      ],
+      [
+        0.49,
+        0.09,
+        0.01,
+        0.0,
+        0.007
+      ],
+      [
+        0.747,
+        0.0,
+        0.41,
+        0.924,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "2": [
+        {
+          "at_k": 5,
+          "kind": "parallel",
+          "observed": 23,
+          "expected": 0.2222,
+          "p": 0.04
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [
+          0,
+          1
+        ],
+        "out_to_roles": [
+          0
+        ],
+        "att_deg": 3,
+        "observed_mni": 82,
+        "expected_mni": 3.2828,
+        "excess": 78.7172,
+        "p": 0.05,
+        "n_sig_candidates": 10,
+        "n_twins_collapsed": 0,
+        "n_instances": 258,
+        "final_role_mni": 76,
+        "mean_consensus_edge_prob": 0.86,
+        "min_consensus_edge_prob": 0.655
+      },
+      {
+        "k": 5,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          2,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 39,
+        "expected_mni": 3.2929,
+        "excess": 35.7071,
+        "p": 0.04,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 288,
+        "final_role_mni": 39,
+        "mean_consensus_edge_prob": 0.81,
+        "min_consensus_edge_prob": 0.41
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 288,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 44,
+          "top_celltypes": [
+            {
+              "name": "AVLP154",
+              "n": 2
+            },
+            {
+              "name": "CB0709",
+              "n": 2
+            },
+            {
+              "name": "AVLP500",
+              "n": 2
+            },
+            {
+              "name": "VES072",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 29
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 8
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 64,
+          "top_celltypes": [
+            {
+              "name": "CB1205",
+              "n": 4
+            },
+            {
+              "name": "CB3264",
+              "n": 3
+            },
+            {
+              "name": "CB2100",
+              "n": 3
+            },
+            {
+              "name": "CB0923",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 29
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 14
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 44,
+          "top_celltypes": [
+            {
+              "name": "CB0851",
+              "n": 2
+            },
+            {
+              "name": "CB1632",
+              "n": 2
+            },
+            {
+              "name": "AVLP535",
+              "n": 2
+            },
+            {
+              "name": "PVLP093",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 30
+            },
+            {
+              "name": "VLPa2",
+              "n": 4
+            },
+            {
+              "name": "VLPp&l1_anterior",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 39,
+          "top_celltypes": [
+            {
+              "name": "AVLP479",
+              "n": 4
+            },
+            {
+              "name": "CB0718",
+              "n": 2
+            },
+            {
+              "name": "AVLP076",
+              "n": 2
+            },
+            {
+              "name": "AVLP084",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 33
+            },
+            {
+              "name": "VLPa2",
+              "n": 2
+            },
+            {
+              "name": "TRdm",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 95,
+          "top_celltypes": [
+            {
+              "name": "CB1205",
+              "n": 5
+            },
+            {
+              "name": "CB2100",
+              "n": 4
+            },
+            {
+              "name": "CB3667",
+              "n": 3
+            },
+            {
+              "name": "CB2202",
+              "n": 3
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 34
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 18
+            },
+            {
+              "name": "VLPl&p2_lateral",
+              "n": 11
+            }
+          ]
+        }
+      ],
+      "left": 78,
+      "right": 139,
+      "cross": 71,
+      "exact_lr_homologs": 22
+    },
+    "sample_instances": [
+      [
+        2317,
+        7689,
+        9731,
+        1312,
+        3003
+      ],
+      [
+        2317,
+        7689,
+        9731,
+        1312,
+        3035
+      ],
+      [
+        11900,
+        2696,
+        9750,
+        4775,
+        3035
+      ],
+      [
+        11900,
+        2696,
+        9750,
+        4775,
+        3003
+      ],
+      [
+        10023,
+        9668,
+        7759,
+        9200,
+        6973
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cb_an_negfb",
+    "seed_desc": "A=AN:ACh B=Cent:ACh C=Cent:GABA | A->B B->C C->A",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 73.7,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 12,
+    "mni_final": 8,
+    "n_neurons_final": 61,
+    "mean_consensus_edge_prob": 0.823,
+    "min_consensus_edge_prob": 0.487,
+    "role_label_names": [
+      "AN:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.026
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.846,
+        0.872,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.667,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.538,
+        0.051,
+        0.0,
+        0.0,
+        0.026
+      ],
+      [
+        0.0,
+        1.0,
+        0.077,
+        0.513,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.949,
+        0.026,
+        0.487,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          1,
+          2
+        ],
+        "out_to_roles": [
+          1
+        ],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.0707,
+        "excess": 8.9293,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 18,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 0.852,
+        "min_consensus_edge_prob": 0.667
+      },
+      {
+        "k": 5,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [
+          1
+        ],
+        "out_to_roles": [
+          1,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.0,
+        "excess": 9.0,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 16,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 0.826,
+        "min_consensus_edge_prob": 0.562
+      },
+      {
+        "k": 6,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          2,
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 8,
+        "expected_mni": 0.0,
+        "excess": 8.0,
+        "p": 0.03,
+        "n_sig_candidates": 6,
+        "n_twins_collapsed": 0,
+        "n_instances": 39,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 0.823,
+        "min_consensus_edge_prob": 0.487
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 39,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "AN:ACh",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "AN_AVLP_PVLP_10",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_18",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_PVLP_9",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_PVLP_2",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "na",
+              "n": 11
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "CB2202",
+              "n": 2
+            },
+            {
+              "name": "AVLP315",
+              "n": 2
+            },
+            {
+              "name": "AVLP370a",
+              "n": 2
+            },
+            {
+              "name": "AVLP018",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "AVLP080",
+              "n": 2
+            },
+            {
+              "name": "CB3652",
+              "n": 2
+            },
+            {
+              "name": "AVLP544",
+              "n": 2
+            },
+            {
+              "name": "AVLP079",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPa2",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "AVLP315",
+              "n": 2
+            },
+            {
+              "name": "AVLP370b",
+              "n": 2
+            },
+            {
+              "name": "AVLP509",
+              "n": 1
+            },
+            {
+              "name": "PVLP013",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 1
+            },
+            {
+              "name": "ALl1_ventral",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "PVLP019",
+              "n": 2
+            },
+            {
+              "name": "CB0653",
+              "n": 2
+            },
+            {
+              "name": "AVLP082",
+              "n": 1
+            },
+            {
+              "name": "AVLP076",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 7
+            },
+            {
+              "name": "VESa1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "PVLP135",
+              "n": 3
+            },
+            {
+              "name": "CB1205",
+              "n": 3
+            },
+            {
+              "name": "CB1678",
+              "n": 2
+            },
+            {
+              "name": "PVLP061",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 10
+            },
+            {
+              "name": "putative_primary",
+              "n": 10
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 18,
+      "right": 8,
+      "cross": 13,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        836
+      ],
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        5781
+      ],
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        7457
+      ],
+      [
+        7297,
+        12229,
+        10610,
+        2080,
+        3233,
+        1043
+      ],
+      [
+        7297,
+        12229,
+        10610,
+        2080,
+        3233,
+        5781
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cb_an_negfb",
+    "seed_desc": "A=AN:ACh B=Cent:ACh C=Cent:GABA | A->B B->C C->A",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 71.85,
+    "k0": 3,
+    "k_final": 6,
+    "n_consensus_edges": 12,
+    "mni_final": 8,
+    "n_neurons_final": 61,
+    "mean_consensus_edge_prob": 0.823,
+    "min_consensus_edge_prob": 0.487,
+    "role_label_names": [
+      "AN:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.026
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.846,
+        0.872,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.667,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.538,
+        0.051,
+        0.0,
+        0.0,
+        0.026
+      ],
+      [
+        0.0,
+        1.0,
+        0.077,
+        0.513,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.949,
+        0.026,
+        0.487,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 4,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          1,
+          2
+        ],
+        "out_to_roles": [
+          1
+        ],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.0,
+        "excess": 9.0,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 18,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 0.852,
+        "min_consensus_edge_prob": 0.667
+      },
+      {
+        "k": 5,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [
+          1
+        ],
+        "out_to_roles": [
+          1,
+          3
+        ],
+        "att_deg": 3,
+        "observed_mni": 9,
+        "expected_mni": 0.0808,
+        "excess": 8.9192,
+        "p": 0.03,
+        "n_sig_candidates": 1,
+        "n_twins_collapsed": 0,
+        "n_instances": 16,
+        "final_role_mni": 9,
+        "mean_consensus_edge_prob": 0.826,
+        "min_consensus_edge_prob": 0.562
+      },
+      {
+        "k": 6,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          2,
+          4
+        ],
+        "att_deg": 3,
+        "observed_mni": 8,
+        "expected_mni": 0.0,
+        "excess": 8.0,
+        "p": 0.03,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 39,
+        "final_role_mni": 8,
+        "mean_consensus_edge_prob": 0.823,
+        "min_consensus_edge_prob": 0.487
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 39,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "AN:ACh",
+          "n_unique_neurons": 11,
+          "top_celltypes": [
+            {
+              "name": "AN_AVLP_PVLP_10",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_18",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_PVLP_9",
+              "n": 2
+            },
+            {
+              "name": "AN_AVLP_PVLP_2",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "na",
+              "n": 11
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "CB2202",
+              "n": 2
+            },
+            {
+              "name": "AVLP315",
+              "n": 2
+            },
+            {
+              "name": "AVLP370a",
+              "n": 2
+            },
+            {
+              "name": "AVLP018",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 8,
+          "top_celltypes": [
+            {
+              "name": "AVLP080",
+              "n": 2
+            },
+            {
+              "name": "CB3652",
+              "n": 2
+            },
+            {
+              "name": "AVLP544",
+              "n": 2
+            },
+            {
+              "name": "AVLP079",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPa2",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "AVLP315",
+              "n": 2
+            },
+            {
+              "name": "AVLP370b",
+              "n": 2
+            },
+            {
+              "name": "AVLP509",
+              "n": 1
+            },
+            {
+              "name": "PVLP013",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 6
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 1
+            },
+            {
+              "name": "ALl1_ventral",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 9,
+          "top_celltypes": [
+            {
+              "name": "PVLP019",
+              "n": 2
+            },
+            {
+              "name": "CB0653",
+              "n": 2
+            },
+            {
+              "name": "AVLP082",
+              "n": 1
+            },
+            {
+              "name": "AVLP076",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 7
+            },
+            {
+              "name": "VESa1",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 24,
+          "top_celltypes": [
+            {
+              "name": "PVLP135",
+              "n": 3
+            },
+            {
+              "name": "CB1205",
+              "n": 3
+            },
+            {
+              "name": "CB1678",
+              "n": 2
+            },
+            {
+              "name": "PVLP061",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "VLPl1_or_VLPl5",
+              "n": 10
+            },
+            {
+              "name": "putative_primary",
+              "n": 10
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 18,
+      "right": 8,
+      "cross": 13,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        836
+      ],
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        5781
+      ],
+      [
+        12207,
+        12229,
+        10610,
+        2080,
+        3233,
+        7457
+      ],
+      [
+        7297,
+        12229,
+        10610,
+        2080,
+        3233,
+        1043
+      ],
+      [
+        7297,
+        12229,
+        10610,
+        2080,
+        3233,
+        5781
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cb_ach_gaba_glu",
+    "seed_desc": "A=Cent:ACh B=Cent:ACh C=Cent:GABA D=Cent:Glu | B->A B->C D->B D->C",
+    "null_tier": "hemi_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 56.35,
+    "k0": 4,
+    "k_final": 6,
+    "n_consensus_edges": 10,
+    "mni_final": 32,
+    "n_neurons_final": 280,
+    "mean_consensus_edge_prob": 0.829,
+    "min_consensus_edge_prob": 0.51,
+    "role_label_names": [
+      "Cent:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:Glu",
+      "Cent:ACh",
+      "Cent:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.002
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.606
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.079,
+        0.085
+      ],
+      [
+        0.51,
+        0.755,
+        0.898,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.637,
+        0.888,
+        0.0,
+        0.004,
+        0.0
+      ]
+    ],
+    "twin_roles": {
+      "0": [
+        {
+          "at_k": 4,
+          "kind": "clique",
+          "observed": 23,
+          "expected": 0.0,
+          "p": 0.04
+        }
+      ]
+    },
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [],
+        "out_to_roles": [
+          0,
+          1,
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 51,
+        "expected_mni": 6.0303,
+        "excess": 44.9697,
+        "p": 0.04,
+        "n_sig_candidates": 22,
+        "n_twins_collapsed": 1,
+        "n_instances": 446,
+        "final_role_mni": 51,
+        "mean_consensus_edge_prob": 0.874,
+        "min_consensus_edge_prob": 0.531
+      },
+      {
+        "k": 6,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          1,
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 32,
+        "expected_mni": 0.0,
+        "excess": 32.0,
+        "p": 0.04,
+        "n_sig_candidates": 15,
+        "n_twins_collapsed": 0,
+        "n_instances": 482,
+        "final_role_mni": 32,
+        "mean_consensus_edge_prob": 0.829,
+        "min_consensus_edge_prob": 0.51
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 429,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 81,
+          "top_celltypes": [
+            {
+              "name": "CL328,IB070,IB071",
+              "n": 3
+            },
+            {
+              "name": "PS265",
+              "n": 3
+            },
+            {
+              "name": "PLP021",
+              "n": 3
+            },
+            {
+              "name": "AVLP154",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 51
+            },
+            {
+              "name": "DM5_central",
+              "n": 7
+            },
+            {
+              "name": "LALv1_ventral",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 35,
+          "top_celltypes": [
+            {
+              "name": "AVLP154",
+              "n": 2
+            },
+            {
+              "name": "LAL141",
+              "n": 2
+            },
+            {
+              "name": "CB0038",
+              "n": 2
+            },
+            {
+              "name": "PVLP070",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 23
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 5
+            },
+            {
+              "name": "MD_SA1__prim",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 32,
+          "top_celltypes": [
+            {
+              "name": "VES018",
+              "n": 2
+            },
+            {
+              "name": "CB0867",
+              "n": 2
+            },
+            {
+              "name": "CB0754",
+              "n": 2
+            },
+            {
+              "name": "CB0781",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 29
+            },
+            {
+              "name": "TRdm",
+              "n": 2
+            },
+            {
+              "name": "VLPl4_anterior",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:Glu",
+          "n_unique_neurons": 40,
+          "top_celltypes": [
+            {
+              "name": "PS137",
+              "n": 4
+            },
+            {
+              "name": "IB031",
+              "n": 4
+            },
+            {
+              "name": "CB0036",
+              "n": 2
+            },
+            {
+              "name": "CB0571",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 30
+            },
+            {
+              "name": "DM2_or_DM3_posterior",
+              "n": 8
+            },
+            {
+              "name": "SLPal1",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 74,
+          "top_celltypes": [
+            {
+              "name": "CB2100",
+              "n": 4
+            },
+            {
+              "name": "AVLP520",
+              "n": 2
+            },
+            {
+              "name": "CB0038",
+              "n": 2
+            },
+            {
+              "name": "CRE108",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 34
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 10
+            },
+            {
+              "name": "VLPl&p1_lateral",
+              "n": 5
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 61,
+          "top_celltypes": [
+            {
+              "name": "CB0038",
+              "n": 2
+            },
+            {
+              "name": "PVLP061",
+              "n": 2
+            },
+            {
+              "name": "PLP032",
+              "n": 2
+            },
+            {
+              "name": "PS062",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 38
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 5
+            },
+            {
+              "name": "VLPa1_lateral",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 46,
+      "right": 127,
+      "cross": 256,
+      "exact_lr_homologs": 10
+    },
+    "sample_instances": [
+      [
+        3220,
+        10501,
+        294,
+        3469,
+        10721,
+        854
+      ],
+      [
+        3220,
+        10501,
+        294,
+        3469,
+        10721,
+        5819
+      ],
+      [
+        3220,
+        10501,
+        294,
+        3469,
+        10721,
+        1197
+      ],
+      [
+        7745,
+        10812,
+        6331,
+        543,
+        2519,
+        8854
+      ],
+      [
+        7745,
+        10812,
+        6331,
+        543,
+        2519,
+        11338
+      ]
+    ]
+  },
+  {
+    "tag": "fw_cb_ach_gaba_glu",
+    "seed_desc": "A=Cent:ACh B=Cent:ACh C=Cent:GABA D=Cent:Glu | B->A B->C D->B D->C",
+    "null_tier": "hemilineage_dale",
+    "fuzzy_mismatches": 1,
+    "collapse_twins": true,
+    "elapsed_sec": 81.52,
+    "k0": 4,
+    "k_final": 7,
+    "n_consensus_edges": 13,
+    "mni_final": 13,
+    "n_neurons_final": 133,
+    "mean_consensus_edge_prob": 0.783,
+    "min_consensus_edge_prob": 0.286,
+    "role_label_names": [
+      "Cent:ACh",
+      "Cent:ACh",
+      "Cent:GABA",
+      "Cent:Glu",
+      "Cent:GABA",
+      "Cent:ACh",
+      "Cent:ACh"
+    ],
+    "consensus_adj": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pwm_edge_prob": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.678,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.773,
+        0.91
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.039
+      ],
+      [
+        0.984,
+        0.337,
+        0.0,
+        0.0,
+        0.0,
+        0.012,
+        0.376
+      ],
+      [
+        0.286,
+        0.0,
+        0.953,
+        0.0,
+        0.0,
+        0.0,
+        0.008
+      ],
+      [
+        0.008,
+        0.0,
+        0.875,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "twin_roles": {},
+    "steps": [
+      {
+        "k": 5,
+        "added_role": "Cent:GABA",
+        "in_from_roles": [
+          0
+        ],
+        "out_to_roles": [
+          0,
+          1
+        ],
+        "att_deg": 3,
+        "observed_mni": 43,
+        "expected_mni": 0.3636,
+        "excess": 42.6364,
+        "p": 0.04,
+        "n_sig_candidates": 5,
+        "n_twins_collapsed": 0,
+        "n_instances": 150,
+        "final_role_mni": 43,
+        "mean_consensus_edge_prob": 0.866,
+        "min_consensus_edge_prob": 0.52
+      },
+      {
+        "k": 6,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          2
+        ],
+        "out_to_roles": [
+          0,
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 24,
+        "expected_mni": 0.0,
+        "excess": 24.0,
+        "p": 0.04,
+        "n_sig_candidates": 6,
+        "n_twins_collapsed": 0,
+        "n_instances": 144,
+        "final_role_mni": 24,
+        "mean_consensus_edge_prob": 0.801,
+        "min_consensus_edge_prob": 0.389
+      },
+      {
+        "k": 7,
+        "added_role": "Cent:ACh",
+        "in_from_roles": [
+          2,
+          4
+        ],
+        "out_to_roles": [
+          2
+        ],
+        "att_deg": 3,
+        "observed_mni": 13,
+        "expected_mni": 0.0,
+        "excess": 13.0,
+        "p": 0.03,
+        "n_sig_candidates": 3,
+        "n_twins_collapsed": 0,
+        "n_instances": 255,
+        "final_role_mni": 13,
+        "mean_consensus_edge_prob": 0.783,
+        "min_consensus_edge_prob": 0.286
+      }
+    ],
+    "biology": {
+      "n_unique_vertex_sets": 206,
+      "role_identities": [
+        {
+          "role": 0,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 20,
+          "top_celltypes": [
+            {
+              "name": "PVLP135",
+              "n": 2
+            },
+            {
+              "name": "AVLP505",
+              "n": 2
+            },
+            {
+              "name": "VES005",
+              "n": 2
+            },
+            {
+              "name": "AVLP154",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 14
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 3
+            },
+            {
+              "name": "VLPl&p2_posterior",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 1,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 17,
+          "top_celltypes": [
+            {
+              "name": "PVLP151",
+              "n": 3
+            },
+            {
+              "name": "PVLP070",
+              "n": 3
+            },
+            {
+              "name": "ATL037",
+              "n": 2
+            },
+            {
+              "name": "VES011",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 15
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "role": 2,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 13,
+          "top_celltypes": [
+            {
+              "name": "VES018",
+              "n": 2
+            },
+            {
+              "name": "PVLP011",
+              "n": 2
+            },
+            {
+              "name": "AVLP079",
+              "n": 2
+            },
+            {
+              "name": "IB009",
+              "n": 1
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 13
+            }
+          ]
+        },
+        {
+          "role": 3,
+          "label": "Cent:Glu",
+          "n_unique_neurons": 16,
+          "top_celltypes": [
+            {
+              "name": "IB031",
+              "n": 4
+            },
+            {
+              "name": "AVLP536",
+              "n": 2
+            },
+            {
+              "name": "AVLP016",
+              "n": 2
+            },
+            {
+              "name": "5-HTPLP01",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 12
+            },
+            {
+              "name": "DM2_or_DM3_posterior",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "role": 4,
+          "label": "Cent:GABA",
+          "n_unique_neurons": 21,
+          "top_celltypes": [
+            {
+              "name": "CB2695",
+              "n": 2
+            },
+            {
+              "name": "CB0718",
+              "n": 2
+            },
+            {
+              "name": "PVLP130",
+              "n": 2
+            },
+            {
+              "name": "AVLP080",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 17
+            },
+            {
+              "name": "MX3",
+              "n": 2
+            },
+            {
+              "name": "VLPa2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "role": 5,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 33,
+          "top_celltypes": [
+            {
+              "name": "PLP163",
+              "n": 2
+            },
+            {
+              "name": "AVLP500",
+              "n": 2
+            },
+            {
+              "name": "CB2514",
+              "n": 2
+            },
+            {
+              "name": "CB1842",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 13
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 3
+            },
+            {
+              "name": "DL1_ventral",
+              "n": 3
+            }
+          ]
+        },
+        {
+          "role": 6,
+          "label": "Cent:ACh",
+          "n_unique_neurons": 34,
+          "top_celltypes": [
+            {
+              "name": "CB0923",
+              "n": 2
+            },
+            {
+              "name": "LAL200",
+              "n": 2
+            },
+            {
+              "name": "AVLP500",
+              "n": 2
+            },
+            {
+              "name": "CB2514",
+              "n": 2
+            }
+          ],
+          "top_hemilineages": [
+            {
+              "name": "putative_primary",
+              "n": 15
+            },
+            {
+              "name": "VLPl2_medial",
+              "n": 3
+            },
+            {
+              "name": "DL1_ventral",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "left": 83,
+      "right": 71,
+      "cross": 52,
+      "exact_lr_homologs": 0
+    },
+    "sample_instances": [
+      [
+        5546,
+        963,
+        6331,
+        9368,
+        3658,
+        11338,
+        3048
+      ],
+      [
+        5546,
+        963,
+        6331,
+        9368,
+        3658,
+        11338,
+        7391
+      ],
+      [
+        5546,
+        963,
+        6331,
+        9368,
+        3658,
+        11338,
+        1135
+      ],
+      [
+        5546,
+        963,
+        6331,
+        9368,
+        3658,
+        6974,
+        3048
+      ],
+      [
+        5546,
+        963,
+        6331,
+        9368,
+        3658,
+        6974,
+        7391
+      ]
+    ]
+  }
+]
