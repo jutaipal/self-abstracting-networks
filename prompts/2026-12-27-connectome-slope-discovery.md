@@ -62,3 +62,8 @@
 > OK, is this new or useful for people who study such things?
 13. `2026-12-27T21:39:32Z`
 > OK, continue along. Should I contact some researchers in the field? can you name some, not really my area
+
+14. `2026-12-27T22:04:33Z`
+> OK, sounds good, should we try to still improve or are we good?
+15. `2026-12-27T22:07:09Z`
+> OK, lets polish, I will send email tomorrow
