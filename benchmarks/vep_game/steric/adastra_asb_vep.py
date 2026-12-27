@@ -44,6 +44,7 @@ from admc2 import DINUC_RC_PERM  # noqa: E402
 from selex_to_admc2 import (  # noqa: E402
     _encode_seq_file,
     _pad_or_trim_dinuc_to_pwm,
+    learn_motif_with_motifscan,
     prepare_sequence_file,
     refine_selex_energy_fastread,
 )
@@ -253,82 +254,23 @@ def learn_canonical_selex_motif(
     max_reads: int = 50000,
     max_canonical_width: int = 16,
 ) -> dict:
-    """Pure in vitro motifscan autoseed + denoised ADMC2 block, selecting the top canonical core motif.
+    """Pure in vitro motifscan autoseed + denoised ADMC2 block, delegating to TFin3D's canonical pipeline.
 
-    Purely in vitro selection rule (zero genomic/ChIP/ASB information):
-      1. Exclude contamination-flagged motifs and >70% homopolymer artifacts.
-      2. Avoid full-read-length (W >= 19 on 20N oligos) adapter/tandem-dimer seeds with `fold=inf`
-         when a clean core motif (8 <= W <= max_canonical_width, fold >= 15) is present; otherwise
-         retain the top enriched motif (e.g. SRF 18-bp CArG-box with fold > 5000).
+    Includes clonal PCR deduplication (L >= 20), contamination/homopolymer filtering, canonical core
+    width preference, pure in vitro 1st-order Markov dinucleotide matched-null fallback (zero genomic
+    or ChIP priors), and low-IC flank trimming for W > 14.
     """
-    import tss_motif as tm
-
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td)
-        sig_seq = prepare_sequence_file(c4_path, tmp, 'signal', max_reads=max_reads)
-        bg_seq = prepare_sequence_file(bg_path, tmp, 'background', max_reads=max_reads)
-        res = tm.autoseed(str(sig_seq), str(bg_seq), adm=False, fast=False, svg=False, orient=True)
-        motifs = res.get('motifs', [])
-        if not motifs:
-            raise RuntimeError(f'No motifs found in {c4_path}')
-
-        def _is_homopolymer(cons: str) -> bool:
-            return max(cons.count(b) for b in BASES) / max(len(cons), 1) > 0.72
-
-        clean = []
-        for m in motifs:
-            if (m.get('best_match') or {}).get('contamination', {}).get('warning', False):
-                continue
-            arr = np.asarray(m['counts'], dtype=np.float64)
-            cons = ''.join(BASES[i] for i in arr.argmax(axis=0))
-            if _is_homopolymer(cons):
-                continue
-            clean.append((m, arr, cons, float(m.get('fold', 0.0) or 0.0)))
-        if not clean:
-            m0 = motifs[0]
-            arr0 = np.asarray(m0['counts'], dtype=np.float64)
-            clean = [(m0, arr0, ''.join(BASES[i] for i in arr0.argmax(axis=0)), float(m0.get('fold', 0.0) or 0.0))]
-
-        # Prefer canonical core width <= max_canonical_width if strongly enriched (fold >= 15 and finite),
-        # unless the top motif itself is a finite high-fold dimeric box (like SRF W=18, fold=6000) with no
-        # strongly enriched shorter core!
-        top_m, top_arr, top_cons, top_fold = clean[0]
-        chosen_tuple = clean[0]
-        if top_arr.shape[1] > max_canonical_width:
-            cores = [t for t in clean if 8 <= t[1].shape[1] <= max_canonical_width and math.isfinite(t[3]) and t[3] >= 15.0]
-            if cores:
-                # Choose core if top motif has non-finite fold (0 bg counts) or core has >= 5% of top fold
-                if (not math.isfinite(top_fold)) or (cores[0][3] >= 0.05 * top_fold):
-                    chosen_tuple = cores[0]
-
-        chosen, counts, cons, fold = chosen_tuple
-        W = counts.shape[1]
-        seed = chosen.get('refined_seed') or chosen.get('original_seed') or ''
-        # Trim very low-IC (< 0.15 bits) flanking columns if W > 16 so ProBound has sliding windows on 20N reads
-        p_tmp = (counts + 0.5) / (counts.sum(axis=0, keepdims=True) + 2.0)
-        ic = np.sum(p_tmp * np.log2(p_tmp / 0.25), axis=0)
-        if W > 14:
-            lo, hi = 0, W
-            while hi - lo > 12 and ic[lo] < 0.25:
-                lo += 1
-            while hi - lo > 12 and ic[hi - 1] < 0.25:
-                hi -= 1
-            if hi - lo < W:
-                counts = counts[:, lo:hi]
-                W = counts.shape[1]
-                cons = ''.join(BASES[i] for i in counts.argmax(axis=0))
-                seed = cons
-
-        dinuc_block, dinuc_diag = _pad_or_trim_dinuc_to_pwm(counts, seed, sig_seq, bg_seq)
-        return dict(
-            counts=counts,
-            width=W,
-            consensus=cons,
-            refined_seed=seed,
-            fold=fold,
-            dinuc_block=dinuc_block,
-            dinuc_diag=dinuc_diag,
-        )
+    return learn_motif_with_motifscan(
+        signal_path=c4_path,
+        background_path=bg_path,
+        motif_index=0,
+        max_reads=max_reads,
+        fast=False,
+        max_canonical_width=max_canonical_width,
+        dedup=True,
+        markov1_fallback=True,
+        trim_low_ic_flanks=True,
+    )
 
 
 def encode_strings(seqs: list[str]) -> np.ndarray:

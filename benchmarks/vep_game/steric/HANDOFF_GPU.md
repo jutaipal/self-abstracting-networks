@@ -12,16 +12,15 @@
 
 ## 2. Where the Research Stands (Completed & Cross-Hardware Verified on RTX 3060 GPU + Cloud CPU)
 
-Read `benchmarks/vep_game/steric/CROSS_REPO_SYNTHESIS.md` and `benchmarks/vep_game/steric/RESULTS.md` (Sections 1–10) for full tables and negative findings. Summary:
+Read `benchmarks/vep_game/steric/CROSS_REPO_SYNTHESIS.md` and `benchmarks/vep_game/steric/RESULTS.md` (Sections 1–12) for full tables and negative findings. Summary:
 
-1. **Full 5-seed `gpu_full_run.sh` suite (Stages 1–6) COMPLETED & VERIFIED ON BOTH RTX 3060 GPU (`d99593e`, `gpu_5seed/`) AND CLOUD CPU (`RESULTS.md` §9):**
-   - **Track 1 (`n_train = 4,096`, `80` ep, 5 seeds):** De novo `san_net_matrix_3d_maxwarm` reached **`snv_r = 0.9358–0.9387`** (`+25.6–25.8%` vs. `short_kmer_cnn 0.744–0.747`), `rare_strong_spec95 = 0.991–1.000`, `all_causal_spec95 = 0.933–0.934`, `−60–68%` clash clutter (`0.071` vs. `0.200–0.225`, `clt 1.00–1.05` vs. `3.28–3.63`), `12–13/16` motifs `≥ 0.75`, and `corr_3d_clash = +0.155–0.194`.
-   - **Track 2 (`M = 48`, `60` ep, 5 seeds):** `motif_3d_learned_maxwarm` on `pwm500_vep_collin_m48` achieved hardware-invariant `snv_r = 0.616–0.617` with `−38–59%` lower flank clutter (`2.92–2.96` vs. CNN `4.69–7.20`); `motif_3d_steric_syntax+comp` hit `0.604–0.620 / 0.686–0.696` on `feature_kept_dream_m48`; `motif_3d_admc2_probound+comp` hit `0.438–0.440 / 0.597–0.600` on `feature_kept_sahu_m48`; `motif_3d_w7_steric_syntax+comp` hit **`top20_flip = 0.000`** across all 5 seeds on real yeast `exp_dream_demo_m48` (`ism_r = 0.737` vs. CNN `0.721` on GPU; `10.8×` lower overlap multiplicity `2.52`).
-   - **Sparse `.admc2` overfitting control (5 seeds):** Beat CNN on `ADMC2-3D-VEP` (`0.788–0.789` vs. `0.627–0.634`, `−39–40%` clutter) while curbing dense ADM clutter inflation (`+18.4%` on `ADMC2`, `+17–25%` on mono-only `PFMC2`).
-2. **Fixed pure-NumPy `TFin3D` ProBound (`b496bf7`) + 35-TF / 11,568-SNV Real Human 40N ADASTRA Scale-Up COMPLETED (`RESULTS.md` §10):**
-   - Fixed zero-mean gauge `log_ns` clip bug + `eta_free0` centering + overflow-free log-sum-exp, added 5'/3' neutral overhang padding (`flank_pad`), and added pure-*in vitro* homopolymer filtering/guard (`20/20` unit tests pass, zero PyTorch).
-   - **35 unmethylated 40N human TFs (`11,568` diploid SNVs, 12 DBD families, zero-shot):** `probound_admc2_sparse_Zsnv` beat `probound_mono_Zsnv` on **21/30 active-step TFs (`sign p = 0.0428`, `Wilcoxon p = 0.00073`)**, beat `motifscan_mono_Zsnv` by `+2.43` AUROC pts (`Wilcoxon p = 0.0174`) at `9×` lower fit time (`5.9s vs. 52.6s`), and on matched 33 TFs `probound_dense_adm_Zsnv` (`0.6093 / rho 0.1863 / top25 68.6%`) matched ChIP-trained `HOCOMOCO v11` (`0.6157 / 0.1844 / 68.2%`, `17/33` wins, `p = 0.879`) and beat HOCOMOCO across all 3 metrics on the 31 canonical-seed TFs.
-   - **Remaining SELEX bottlenecks identified:** Unguided `autoseed` palindromic `CGCG...CGCG` artifacts (`CDX2`, `JUND`, `MEF2B`) and *in vitro* homodimer vs. *in vivo* heterodimer/half-site mismatch (`JUN`, `ESR1`, `RARA`).
+1. **Full 5-seed `gpu_full_run.sh` suite (Stages 1–6) + GPU Priority 2A/2B/2C (`5623a63`, `96fd9cb`) COMPLETED & VERIFIED (`RESULTS.md` §9 & §11):**
+   - **Track 1–2 (`80`/`60` ep, 5 seeds, GPU + Cloud CPU):** De novo `san_net_matrix_3d_maxwarm` reached `snv_r = 0.9358–0.9387` (`+25.6%` vs. CNN), `−60–68%` clash clutter; sparse `.admc2` beat CNN on `ADMC2-3D-VEP` (`0.788–0.789`) while preventing dense-ADM clutter inflation (`+18.4–24.7%`).
+   - **Official DREAM 2022 (`500k`, `39,904` real measured SNVs) & Sahu GP5d STARR-seq (`200k` canonical-hash split):** `motif_3d_w7_admc2_syntax+comp` reached `P_sc 0.4545` / `snv_r 0.5974` (`+0.0316` over CNN `c128`), `motif_3d_admc2_sparse+comp` hit `+37.0%` native-yeast OOD (`0.5779`), and every 3D-steric model beat CNN `c48/c128` on human GP5d STARR-seq (`AUROC 0.5789`, `ism_r 0.9272`, `3.8×` lower top-20% ISM sign flips).
+2. **Markov-Guarded Pure-NumPy `TFin3D` (`2bd10b1`) + Complete 57-TF / 13,777-SNV 40N + 28-TF / 7,497-SNV Paired `mHT-SELEX` Real Human ADASTRA Scale-Up COMPLETED (`RESULTS.md` §10 & §12):**
+   - Pure *in vitro* `TFin3D` fixes (`21/21` unit tests, zero PyTorch, zero genomic priors): zero-mean `log_ns` + shifted log-sum-exp + `flank_pad` + homopolymer guard (`b496bf7`), plus clonal PCR dedup on `L >= 20`, 1st-order Markov dinucleotide matched-null seed fallback, and shift-aware PFM correlation ProBound drift guard (`2bd10b1`). Recovered `CDX2` (`0.422→0.716`/`0.675`), `ATF7` (`0.517→0.685`/`0.674`), `JUND` (`0.562→0.612`), and `MEF2B` (`0.535→0.548`/`0.566`).
+   - **All 57 unmethylated 40N human TFs (`13,777` diploid SNVs, 16 DBD families, zero-shot):** `probound_admc2_sparse_Zsnv` (`0.6168`, `6.1s`, `40.3%` active steps) is #1 overall, beating `probound_mono_Zsnv` (`0.6088`) on **`32/47` active-step TFs (`sign p = 0.0186`, `Wilcoxon p = 0.00374`)** and beating `motifscan_mono_Zsnv` (`0.5944`, `54.7s`) by **`+2.24` AUROC pts (`p = 0.0206`)** at `8.9×` faster speed; on 54 matched TFs, `probound_dense_adm_Zsnv` (`0.6185`, `rho 0.2050 > 0.2028`, `t25c 70.3% > 69.6%`) splits **`27/54` AUROC wins (`p = 0.857`)** with ChIP-trained `HOCOMOCO v11`.
+   - **All 28 paired CpG-methylated `mHT-SELEX` TFs (`7,497` paired SNVs, zero-shot):** Independently replicated sparse `.admc2` gain (`18/23` active-step wins, `sign p = 0.0106`, `Wilcoxon p = 0.0274`). Pure *in vitro* CpG retention in `m_cons` (`16` TFs, `+0.0092`) vs. CpG eviction (`12` TFs, `−0.0225`) significantly predicts *in vivo* ASB gain (**Mann-Whitney `p = 0.0270`**), and selecting `mHT-SELEX` iff `m_cons` retains `CG` lifts 28-TF `pbS`/`pbD` (`0.6130`/`0.6138`) **above ChIP `HOCOMOCO v11` (`0.6127`)** (`CEBPB_meth 0.8131 / dirA 0.975`) and 54-TF matched `pbD` to `0.6204 / rho 0.2078` (`28/54` AUROC wins, `p = 0.945`).
 
 ## 3. Hardware & Environment in `agy-gpu`
 
@@ -31,11 +30,11 @@ Read `benchmarks/vep_game/steric/CROSS_REPO_SYNTHESIS.md` and `benchmarks/vep_ga
 
 ## 4. Immediate GPU-Only Priorities (confirm scope with user before long runs)
 
-- *(Completed & cross-verified on RTX 3060 GPU `d99593e` + Cloud CPU)* `gpu_full_run.sh` full 5-seed suite (Stages 1–6) and fixed-ProBound 35-TF ADASTRA 40N scale-up.
+- *(Completed & verified)* `gpu_full_run.sh` full 5-seed suite (Stages 1–6), capacity-matched `PWM500-VEP` (`16k`, `M=128–256`), official DREAM 2022 (`50k`/`500k`, `39,904` real measured SNVs), canonical-split Sahu GP5d STARR-seq (`200k`), AND Markov-guarded complete 57-TF unmethylated + 28-TF paired `mHT-SELEX` ADASTRA scale-up.
 - **Next GPU-scale benchmarks (ask user before starting costly runs):**
-  1. **Capacity-matched `PWM500-VEP` (`M = 128–628`, `n_train = 16k–64k`, 5 seeds):** test whether 3D steric occupancy + sparse `.admc2` scales to hundreds of motifs on independent and collinear decoy backgrounds.
-  2. **Official DREAM 2022 (`exp_dream_official`, `6.7M` sequences + measured paired SNVs):** test `motif_3d_w7_steric_syntax+comp` and sparse `.admc2` on real measured 1-bp yeast SNVs (outside the `~1.8k` demo overfitting regime).
-  3. **Quantitative human Sahu (`exp_sahu_quantitative`, Zenodo 5101420 / GEO GSE180158)** and **palindromic-CpG-artifact-filtered `autoseed` + full 57-TF `PRJEB9797` + `mHT-SELEX` ADASTRA scale-up** (testing whether rejecting `CGCG...CGCG` artifact seeds recovers `CDX2`, `JUND`, and `MEF2B`).
+  1. **Full `6.07M` DREAM 2022 training + non-saturating log-linear / softplus high-expression readout** for `motif_3d_admc2_sparse+comp`.
+  2. **Human quantitative MPRA (`human_mpra_data.tar.gz`, Zenodo `10633252`) + hybrid *in vitro* `.admc2` initialization:** test whether initializing `MotifOccupancyNet` with our 57+28 pure *in vitro* ProBound `.admc2` kernels improves quantitative human 1-bp SNV delta-expression and sample efficiency over de novo CNNs.
+  3. **GAME HTTP interoperability adapter (`AGENTS.md`)** verifying numerical equivalence across native in-process and localhost HTTP modes.
 
 ## 5. Standing Rules (`AGENTS.md`)
 

@@ -447,8 +447,71 @@ Trained on intact 110-bp random yeast promoters at `n_train = 50,000` (16 ep) an
 - **Every 3D-steric model decisively outperformed both capacity-matched CNNs and `within_max` on real 170-bp human enhancers:** With **17× fewer parameters** than `short_kmer_cnn_c128`, `motif_3d_learned+comp` (`4,913` params) lifted `AUROC` (`0.5644 → 0.5785`), `AUPRC` (`0.5979 → 0.6160`), `dinuc_spec_AUROC` (`0.5490 → 0.5575`), and 1-bp ISM cross-seed correlation (`0.8391 → 0.8970`), while slashing top-20% ISM sign flips **2.7×** (`0.1863 → 0.0686`).
 - **Sparse `.admc2` self-regularization on noisy binary human STARR-seq:** `motif_3d_admc2_sparse+comp` automatically kept dinucleotide gates nearly closed (`0.1%` active) rather than overfitting, reaching the highest `AUROC = 0.5789` and highest 1-bp ISM stability (**`ism_xseed_r = 0.9272`** vs. CNN `0.839–0.878`), while `motif_3d_w7_steric_syntax+comp` achieved the **lowest top-20% ISM sign-flip rate (`0.0490` — `3.8×` lower than CNN `c128`)**.
 
+---
 
+## 12. Pure *In Vitro* Markov-Guarded Seeding, Complete 57-TF / 13,777-SNV 40N Scale-Up, and 28-TF Paired `mHT-SELEX` Audit
 
+### 12A. Pure *In Vitro* Root-Cause Fix for `PRJEB9797` Seeding & Drift (`TFin3D:pfmc2-steric-envelope@2bd10b1`)
 
+Diagnostic inspection of the Section 10C unguided `autoseed` failures (`CDX2`, `JUND`, `MEF2B`) and `ATF7` uncovered two purely *in vitro* library artifacts in ENA `PRJEB9797` — solved strictly from SELEX reads with **zero genomic, ChIP, or motif-database priors** (`TFin3D/pfmc2/selex_to_admc2.py`, verified by `21/21` pure-NumPy tests):
 
+1. **Clonal PCR jackpots (`prepare_sequence_file(..., dedup=True)`):** Exact identical 40N read duplicates (e.g., `179` copies of a single 40N read in `ATF7` Cycle 4) hijacked `autoseed`, burying canonical `ATGACGTCAT` at rank `[5]`. Exact-read deduplication when `L >= 20` (leaving short `L < 20` libraries untouched) cleanly removes PCR jackpots.
+2. **Global Cycle 1 → Cycle 4 `CG` dinucleotide drift & 1st-order Markov matched-null seed fallback (`learn_motif_with_motifscan`):** Across `PRJEB9797`, global `CG` dinucleotide frequency drifts up `1.13–1.21×` from C1 to C4 even for non-CpG TFs, causing 0-order `autoseed` to score gapped 2-CpG noise seeds (`ACGTnnnnnnACGT`, `mkv_fold = 1.64–2.39`, Markov-adjusted `adj_fold = 0.94–1.10`) above weaker real ungapped motifs. When `autoseed`'s chosen seed fails the 1st-order Markov C1→C4 dinucleotide drift null (`adj_fold < 1.35`), `TFin3D` falls back to the top Markov-adjusted ungapped 8-mer multinomial-1 PWM (rejecting `>= 5/8` single-base runs, `>= 7/8` purine/pyrimidine 2-base tracts, and post-alignment `> 72%` homopolymers).
+3. **Shift-aware PFM Pearson correlation ProBound drift guard (`refine_selex_energy_fastread`):** Checking `_shift_pfm_corr(p_eq0, p_init, max_shift=2)` across both strands and `±2 bp` shifts cleanly separates bulk-CG L-BFGS drift (`0.61–0.71` on weak libraries like `CDX2`) from all healthy TFs (`0.89–0.98`). When `seed_pfm_corr < 0.75`, unconstrained L-BFGS automatically retries with `l2_anchor = 0.02`. *(Negative result preserved: adding a fixed per-read 1st-order Markov background drift offset `bg_drift(s)` directly to ProBound logits over-corrected and degraded `8/9` TFs because bottom-75% reads still carry weak/flanking binding signal, and was discarded in favor of the PFM correlation guard.)*
+4. **Matched-tube C1 background (`bg = c1`):** All upgraded and newly added TFs in [`adastra_scale_57tf_meth.py`](adastra_scale_57tf_meth.py) use matched-tube Cycle 1 reads instead of unmatched `ZeroCycle_40N`, and `adastra_asb_vep.py` delegates `learn_canonical_selex_motif` directly to `TFin3D`.
 
+**End-to-end validation on all 4 previously degraded 40N TFs (zero external priors):**
+
+| TF (`family`) | Old consensus → New consensus | `motifscan_mono_Zsnv` | `probound_admc2_sparse_Zsnv` | `probound_dense_adm_Zsnv` | ChIP `HOCOMOCO v11` |
+|---|---|---:|---:|---:|---:|
+| **`CDX2_40n`** (`Homeodomain`, `n=302`) | `CGCGGACTACGCG` → **`CGTTTACGAC`** | `0.4222 →` **`0.7159`** (`+29.4`) | `0.5099 →` **`0.6749`** (`+16.5`, `dirA 0.838`) | `0.5755` *(sparse `+9.9`)* | `0.8137` |
+| **`ATF7_40n`** (`bZIP`, `n=400`) | `GATAATAAGGTGATA` → **`ATGACGTCAT`** | `0.5170 →` **`0.6854`** (`+16.8`) | `0.6642 →` **`0.6735`** (`+0.9`) | `0.6390` *(sparse `+3.5`)* | *N/A* |
+| **`JUND_40n`** (`bZIP`, `n=286`) | `GCGTACCGTACGC` → **`GATGACGTCA`** | `0.4976 →` **`0.5530`** (`+5.5`) | `0.5619 →` **`0.6119`** (`+5.0`, vs `pbM 0.5605`) | `0.6132` | `0.7046` |
+| **`MEF2B_40n`** (`MADS`, `n=400`) | `CGCGTTCAACGCG` → `CACGCGTGGC` | `0.5015 →` `0.5263` (`+2.5`) | `0.5354 →` `0.5480` (`+1.3`) | `0.5557 →` **`0.5662`** | `0.5039` |
+
+*(Honest note on `MEF2B_40n`: the unmethylated `MEF2B_eDBD` library in `PRJEB9797` genuinely lacks strong MADS CArG enrichment; the guard prevents `CGCG...CGCG` artifact collapse and yields a modest gain over HOCOMOCO `0.5039`.)*
+
+### 12B. Complete 57-TF / 13,777-SNV Unmethylated 40N Scale-Up (`adastra_scale_57tf_results.tsv`)
+
+Completed the **entire** ENA `PRJEB9797` 40N × ADASTRA BillCipher diploid (`mean_BAD <= 1.05`, `FDR < 0.05`) human overlap: **57 human TFs (`13,777` unique diploid SNVs across 16 DBD families)**, upgrading the 4 TFs above and adding all 22 remaining human TFs (`ERG`, `ATF3`, `TBX3`, `MEIS2`, `RXRA`, `RFX1`, `GATA6`, `RUNX3`, `E2F1`, `GATA4`, `KLF5`, `CLOCK`, `KLF11`, `RFX5`, `CEBPG`, `TEAD1`, `MYOD1`, `ETV5`, `MAFG`, `RXRB`, `SP2`, `SIX2`). Raw artifacts: [`adastra_scale_57tf_results.tsv`](adastra_scale_57tf_results.tsv), [`adastra_scale_57tf_results.json`](adastra_scale_57tf_results.json).
+
+| Subset / Comparison (pure *in vitro* 40N except ref) | Model | Mean `fit_s` | `AUROC_all` | `rho_all` | `top25 conc` | `top25 AUROC` | `direct AUROC` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **All 57 40N TFs (`13,777` SNVs, 16 families)** | `motifscan_mono_max` | 54.7s | 0.5900 | 0.1563 | 0.6349 | 0.6408 | 0.7613 |
+| | `motifscan_mono_Zsnv` | 54.7s | 0.5944 | 0.1665 | 0.6543 | 0.6924 | 0.7460 |
+| | `motifscan_admc2_Zsnv` *(uncal. C4)* | 54.7s | 0.5853 | 0.1453 | 0.6447 | 0.6724 | 0.7193 |
+| | `probound_mono_Zsnv` | **4.0s** | 0.6088 | 0.1909 | 0.6919 | 0.7199 | 0.7834 |
+| | **`probound_admc2_sparse_Zsnv`** *(40.3% active steps)* | **6.1s** | **0.6168** | **0.2033** | **0.6975** | **0.7362** | **0.7903** |
+| | `probound_dense_adm_Zsnv` | 8.9s | 0.6163 | **0.2037** | **0.7059** | **0.7489** | **0.7944** |
+| **Matched 54 TFs w/ HOCOMOCO (`13,073` SNVs)** | `motifscan_mono_Zsnv` | 54.7s | 0.5975 | 0.1685 | 0.6559 | 0.6940 | 0.7460 |
+| | `probound_mono_Zsnv` | 4.0s | 0.6085 | 0.1882 | 0.6868 | 0.7206 | 0.7834 |
+| | `probound_admc2_sparse_Zsnv` | 6.1s | 0.6171 | 0.2017 | 0.6927 | 0.7330 | 0.7903 |
+| | **`probound_dense_adm_Zsnv`** | 8.9s | **0.6185** | **0.2050** | **0.7033** | **0.7474** | **0.7944** |
+| | *`hocomoco_v11_ref_chip` (ChIP ref)* | *—* | *0.6252* | *0.2028* | *0.6957* | *0.7521* | *0.8389* |
+| **Matched 54 TFs + Pure *In Vitro* CpG-Retention `mHT-SELEX` Selector** *(Section 12C)* | `probound_admc2_sparse_Zsnv` | 6.1s | **0.6198** | **0.2070** | 0.6929 | — | — |
+| | **`probound_dense_adm_Zsnv`** | 8.9s | **0.6204** | **0.2078** | **0.7007** | — | — |
+
+**Demonstrated statistical conclusions across all 57 unmethylated TFs:**
+1. **Sparse `.admc2` (`40.3%` active steps, `244/606`) is now the #1 overall pure *in vitro* AUROC predictor across 57 TFs (`0.6168` vs. dense `0.6163` and mono `0.6088`) at `31%` lower fit cost than dense ADM (`6.14s` vs. `8.92s`):** Inside ProBound across the `47` active-step TFs, `probound_admc2_sparse_Zsnv` beat `probound_mono_Zsnv` on **`32/47` TFs (`mean ΔAUROC = +0.0097`, two-sided sign `p = 0.0186`, Wilcoxon `p = 0.00374`)**, **`31/47` on Spearman `rho` (`+0.0151`, sign `p = 0.0400`, Wilcoxon `p = 0.00499`)**, and **`+0.0197` on `top25 AUROC` (`Wilcoxon p = 0.0254`)**. On `RXRB` (`0.7660` vs dense `0.7071` and HOCOMOCO `0.6700`, `+5.9` pts over dense) and `CDX2` (`0.6749` vs `0.5755`, `+9.9` pts over dense), sparse `.admc2` actively prevented dense ADM overfitting.
+2. **ProBound `.admc2` beats `motifscan_mono_Zsnv` by `+2.24` AUROC pts at `8.9×` faster speed (`N = 57` TFs):** `0.6168` vs. `0.5944` (`Wilcoxon p = 0.0206`), `rho +0.0369` (`p = 0.0298`), `top25 conc +4.33%` (`p = 0.0201`), in `6.14s` vs. `54.68s`.
+3. **Zero-shot pure *in vitro* HT-SELEX matches ChIP-trained `HOCOMOCO v11` at 54-TF scale (`13,073` SNVs):** `probound_dense_adm_Zsnv` (`0.6185`, **`rho 0.2050 > 0.2028`**, **`top25 conc 70.3% > 69.6%`**) splits **`27/54` exact 50/50 AUROC wins (`sign p = 1.0`, `Wilcoxon p = 0.857`)**, and `probound_admc2_sparse_Zsnv` wins `29/54` on Spearman `rho` (`Wilcoxon p = 0.411` AUROC, `p = 0.853` `rho`). Standout new TF wins over HOCOMOCO: `CEBPG` (`0.8237/0.8261` vs `0.6416`, `+18.5` pts), `TBX3` (`0.6009` vs `0.4823`, `+11.9` pts), `ETV5` (`0.7538/0.7708` vs `0.6723`, `+9.9` pts), `RXRB` (`0.7660` vs `0.6700`, `+9.6` pts), `ATF3` (`0.6057` vs `0.5314`, `+7.4` pts), `RFX1` (`0.6562/0.6700` vs `msZ 0.4612` & HOCOMOCO `0.6132`), and `GATA6` (`+7.5` pts sparse dinuc gain `0.5728 → 0.6477`).
+4. **Honest negative findings preserved in the 22 newly added TFs:**
+   - **Homodimer vs. monomer mismatch persists on `GATA4` (`W=17` `GATAAGGACTCCTTATC`, `0.558` vs monomeric HOCOMOCO `0.782`), `RFX5` (`W=17` tandem `TAGCAACGCATAGCAAC`, `0.523` vs `msZ 0.608` / HOCOMOCO `0.597`), and `MAFG` (`0.578` vs `0.797`).**
+   - **`MYOD1` (`CAACAGCTGT`, `n=55`):** `probound_mono_Zsnv` (`0.6098`) matched HOCOMOCO (`0.6032`) and `motifscan_admc2_Zsnv` hit `0.6759`, whereas `probound_admc2_sparse/dense` dropped to `0.5185/0.5000` (6 active steps on a small 55-SNV E-box set).
+   - **`KLF11` (`n=71`, no HOCOMOCO):** low overall signal (`0.4689`).
+
+### 12C. 28-TF Paired CpG-Methylated `mHT-SELEX` vs. Unmethylated `HT-SELEX` Audit (`adastra_mhtselex_paired_results.tsv`)
+
+Evaluated all **28 human TFs with matched CpG-methylated `mHT-SELEX` (`c1+c4`) FASTQ pairs in `PRJEB9797` (`7,497` paired diploid SNVs on the exact same human variants)**. Raw artifacts: [`adastra_mhtselex_paired_results.tsv`](adastra_mhtselex_paired_results.tsv), [`adastra_mhtselex_paired_results.json`](adastra_mhtselex_paired_results.json).
+
+1. **Independent replication of sparse `.admc2` on methylated DNA (`28` TFs, `23` active-step TFs, `41.5%` active steps `122/294`):** Inside `mHT-SELEX`, `probound_admc2_sparse_Zsnv` (`0.6034`, `rho 0.1779`, `6.23s`) again beat `probound_mono_Zsnv` (`0.5971`, `rho 0.1661`) on **`18/23` active-step TFs (`mean ΔAUROC = +0.0077`, two-sided sign `p = 0.0106`, Wilcoxon `p = 0.0274`)**, while preventing dense-ADM overfitting on `CDX2_meth` (`0.6972` vs `0.5779`, **`+11.9` pts**), `SP2_meth` (`0.5413` vs `0.4683`, **`+7.3` pts**), and `E2F1_meth` (`0.6086` vs `0.5533`, **`+5.5` pts**).
+2. **Global unstratified replacement is neutral (`mean Δ = −0.0044` sparse, `p = 0.973`; `−0.0054` dense, `p = 0.814`) — because CpG methylation is bi-directional across TFs!**
+3. **Pure *in vitro* CpG-retention stratification cleanly separates MethylPlus vs. MethylMinus *in vivo* VEP deltas (zero genomic or literature labels):** Partitioning the 28 paired TFs strictly by whether the *in vitro* `mHT-SELEX` consensus **retains `CG`** (`16` TFs: mCpG-tolerant / MethylPlus) vs. **evicts `CG`** (`12` TFs: mCpG-repelled / MethylMinus):
+
+| Pure *In Vitro* `mHT-SELEX` Stratum | `N` TFs | TFs | `pbM` mean `Δ` | `pbS` mean `Δ` (wins) | `pbD` mean `Δ` (wins) | Biological Mechanism Observed |
+|---|---:|---|---:|---:|---:|---|
+| **`CpG_RETAINED`** (`CG` in `m_cons`) | 16 | `CEBPB`, `ATF2`, `YY1`, `ESR1`, `NFIC`, `CDX2`, `SP1`, `JUND`, `EGR1`, `GATA3`, `ATF3`, `GABPA`, `E2F1`, `KLF5`, `USF1`, `SP2` | `+0.0062` | **`+0.0092`** (`9/16`) | **`+0.0065`** (`10/16`) | MethylPlus / mCpG-tolerant TFs gain sharp specificity (`CEBPB_meth` **`0.8131` / `dirA 0.975`** `+9.0` pts over HOCOMOCO; `ATF2 +0.059/+0.075`; `NFIC +0.041`; `USF1 +0.040`; `KLF5 +0.031`; `CDX2 +0.022`; `GABPA +0.018/+0.072`) |
+| **`CpG_EVICTED_BY_METH`** (`CG` lost in `m_cons`) | 12 | `ELF1`, `CREB1`, `MEF2B`, `FLI1`, `JUN`, `IRF4`, `NR2C1`, `MAX`, `FOXP1`, `GATA2`, `ERG`, `CLOCK` | `−0.0129` | **`−0.0225`** (`4/12`) | **`−0.0213`** (`5/12`) | MethylMinus TFs lose their unmethylated-promoter CpG site (`CLOCK` `CACGTG→CATGTG` `−0.086/−0.101`; `GATA2 −0.090/−0.100`; `ELF1` `CCGGAA→GGAAGCAGGAAGT` `−0.071`; `MAX` `CACGTG→CACATG` `−0.014/−0.032`). *Mechanistic exception:* on `JUN` (`ATGACGTCAT→ATGACTCAT`, `+0.024`) and `ERG` (`ACCGGATATCCGGT→ACAGGAAGTG`, `+0.029`), mCpG fortuitously evicted the *in vitro* CpG homodimer and exposed the dominant *in vivo* AP-1/monomer! |
+| **One-sided Mann-Whitney U (`RETAINED > EVICTED`)** | 28 | — | `p = 0.0599` | **`p = 0.0270`** (`+0.0317` gap) | **`p = 0.0497`** (`+0.0278` gap) | Pure *in vitro* CpG retention significantly predicts *in vivo* human ASB gain under `mHT-SELEX` |
+
+4. **Zero-shot pure *in vitro* CpG-retention methylation selector surpasses ChIP-trained `HOCOMOCO v11` on the 28 paired TFs:** Selecting `mHT-SELEX` iff `m_cons` retains `CG` (`16` TFs) and unmethylated `HT-SELEX` otherwise (`12` TFs) lifts 28-TF macro AUROC on **`probound_admc2_sparse_Zsnv` (`0.6078 → 0.6130`, `+0.0053`)** and **`probound_dense_adm_Zsnv` (`0.6100 → 0.6138`, `+0.0037`)** — **both exceeding ChIP-trained `HOCOMOCO v11` (`0.6127`)** — and lifts the full 54-TF matched panel to **`0.6198 / rho 0.2070` (`sparse`, `28/54` `rho` wins)** and **`0.6204 / rho 0.2078 / t25c 70.1%` (`dense`, `28/54` AUROC wins, `29/54` `rho` wins, `Wilcoxon p = 0.945` vs. HOCOMOCO `0.6252`)**.
