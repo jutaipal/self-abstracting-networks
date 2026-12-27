@@ -70,3 +70,21 @@
 
 16. `2026-12-27T22:27:21Z`
 > lets do adult flywire and signed neurotransmitter also!
+
+17. `2026-12-27T22:45:00Z`
+> for the subgraphs identified, what is the computational reason or logic for their structure?
+
+18. `2026-12-27T22:50:00Z`
+> but would building CNN out of such primitives help? I presume it has been tried?
+
+19. `2026-12-27T22:55:00Z`
+> OK, but can we find larger overrepresented motifs, or are they too few to identify?
+
+## Follow-up prompt (autoseed_graph v0.1.7 frozen-core fuzzy Graph-PWM large-circuit discovery)
+
+- **Resulting commits:**
+  - `autoseed_graph` `main`: `aef3ab3` (v0.1.7)
+  - `self-abstracting-networks` `connectome-extension`: `5802909`
+
+20. `2026-12-27T23:05:00Z`
+> OK, lets work on this, to find larger circuits
