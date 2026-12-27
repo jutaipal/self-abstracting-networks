@@ -6,6 +6,13 @@
 - **Promotion rule:** A candidate developed on a feature/pilot branch is promoted to `flagship` (via an atomic, revertible merge/commit) **only when it strictly beats the current `flagship` champion** on the locked scoreboard without violating any integrity constraint in [MISSION.md](MISSION.md).
 - **Retraction rule:** Any candidate that underperforms the current champion—even if mathematically promising—**retracts to its own branch to gather strength** rather than staying on `flagship`. Every promotion must remain cleanly reversible (`git revert` / branch pointer) if a regression is later discovered.
 
+### How to read these rankings
+
+Promotion applies to a named endpoint and evaluation version. It is separate from permission to explore, falsify or revisit. Retain trade-offs and competing methods when different objectives have different winners. A suspected invalid comparison warrants an audit even if it lowers the recorded best score. Preserve the original record and qualify affected claims pending a fair rerun.
+
+- **Rung 1 remains provisional.** The [independent audit](benchmarks/algo_eval_ic50/audit_nulls/README.md) found that the historical threshold can reject perfect predictions. The sweep also changes compute and capacity. Do not attribute the entire difference to merge/prune.
+- **Prediction and recovery can diverge.** In the [64-filter synthetic study](https://github.com/jutaipal/self-abstracting-networks/blob/addd9830d2ddfcfe5971afea91464ce68e0b32b6/benchmarks/wormhole_flow_waves/overnight_results/overnight_master_results.json), the static fast encoder averaged R² 0.6185 and 3.4 of 6 rare features recovered. Physarum plus dropout reached 0.6806 and 2.6. The small-world two-hit combination reached 0.6661 and 3.6. These five seeds support further tests. The best mean R² does not establish better rare recovery.
+
 ## Current Flagship Champions (Single Unified Trunk: Practical + Theory + High-Velocity Watchlist)
 
 > **Governance note:** Keep **one** `flagship` trunk rather than splitting into disconnected theory vs. practical branches (*theory and practice together*, [MISSION.md](MISSION.md)). Practical champions hold the best verified models on real measured biological data; Theory champions hold the best general learning/self-abstraction algorithms on mechanistic ladders; High-Velocity Runners-Up track the fastest-improving methods targeted for Practical Flagship integration.
@@ -13,7 +20,7 @@
 - **Commander's Intent & Scoreboard:** [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), [AGENTS.md](AGENTS.md), [RESEARCH_SUMMARY.md](RESEARCH_SUMMARY.md).
 
 ### A. Theory Flagship Champions (Mechanistic & General Self-Abstraction Ladders)
-- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_consolidated` (`benchmarks/algo_eval_ic50/test_rung1_consolidate.py`; $M_{50,\text{rec}} = 33.4$, $M_{50,\text{ratio}} = 43.2$ — 10$\times$ above `cnn_sgd` $6.5 / 4.3$, Oracle $> 48$).
+- **Rung 1 $\text{IC}_{50}$ ($M_{50}$) Champion:** `interleaved_consolidated` (`benchmarks/algo_eval_ic50/test_rung1_consolidate.py`; $M_{50,\text{rec}} = 33.4$, $M_{50,\text{ratio}} = 43.2$ — about 5.1× and 10.0× the respective `cnn_sgd` values $6.5 / 4.3$, Oracle $> 48$).
 - **Rung 2 3-Way Mix Champion:** `mixed_3way_interleaved` (`benchmarks/algo_eval_ic50/test_rung2_interleaved_bridge.py`, promoted from `pilot/rung2-interleaved-bridge`; **`M50_rare > 40`**, **`M50_rare_r > 40`**, `mean_test_R² = 0.9340` vs. Oracle `0.955`, `sup_rec = 1.00`, `exc_rec = 0.81`, `M_bg = 40`: `rare = 0.67`, `R² = 0.9705`).
 - **Rung 3 3D Helical Steric & Co-Binding + Rare Hybrid Champion (GAME-verified):** `tfin3d_diff_tm_hybrid` (`benchmarks/algo_eval_ic50/rung3_3d_steric_game.py`, promoted from `pilot/rung3-full-hybrid`; **`test_R² = 0.9453`** vs. Oracle `0.9618`, **`rare_rec = 0.75`**, **`clash MAE = 0.042`**, **`cobind MAE = 0.059`** vs. `naive_1d_overlap` `0.735`, `additive_pwm_ridge` `0.417`, `cnn_sgd` `0.408`; Native == Local GAME HTTP verified `0.00e+00`).
 - **General Neural Self-Abstraction / Sleep-Reorganization Champions (`wormhole-flow-wave-pilot`, PR #7, `1,385`-run C99 study, zero biological priors):**
