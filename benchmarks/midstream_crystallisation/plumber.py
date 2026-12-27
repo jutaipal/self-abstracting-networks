@@ -51,11 +51,11 @@ def analytical(W,g,u,v,arm,rng):
         p = u.copy()
     else:
         if arm=='random':
-            p = rng.normal(size=N)
+            p = rng.normal(size=u.size)
             p /= np.linalg.norm(p)
         else:
             p = np.linalg.svd(target,full_matrices=False)[0][:,0]
-        p = p*np.sqrt(N)
+        p = p*np.sqrt(u.size)
     for _ in range(2):
         q = (target.T@p)/(W.T@(p*p)+L)
         p = (target@q)/(W@(q*q)+L)
@@ -88,7 +88,7 @@ def visit(arm,W,g,U,V,rng):
             mode = 'flat'
         if direction is not None:
             if arm=='kick':
-                direction = rng.normal(size=2*N)
+                direction = rng.normal(size=2*u.size)
             proposals.append((mode,*line(W,g,u,v,direction/np.linalg.norm(direction))))
     best,mode = 1e-10,'none'
     for name,p,q in proposals:
