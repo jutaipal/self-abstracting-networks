@@ -6,7 +6,7 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
-**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
+**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. Judge progress by independent prediction, rare-mechanism recovery and resource use. All methods and benchmarks are open to challenge. See the [Rung 1 audit](benchmarks/algo_eval_ic50/audit_nulls/README.md) for a case where a metric penalises exact predictions. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
 ## Objective
 
