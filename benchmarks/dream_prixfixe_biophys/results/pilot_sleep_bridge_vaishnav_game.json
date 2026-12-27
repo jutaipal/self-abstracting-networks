@@ -1,0 +1,270 @@
+{
+  "dataset": "Vaishnav2022_Random_testdata_complex_media",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mk_ridge": {
+    "test_r2": 0.5815,
+    "pearson_r": 0.7629,
+    "spearman_rho": 0.7893,
+    "test_mse": 6.7107
+  },
+  "arms": {
+    "flagship_32ep": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.38153,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.6439,
+        "pearson_r": 0.8043,
+        "spearman_rho": 0.8024,
+        "test_mse": 5.71
+      },
+      "hybrid_mk": {
+        "test_r2": 0.66,
+        "pearson_r": 0.8124,
+        "spearman_rho": 0.8177,
+        "test_mse": 5.4521
+      },
+      "hybrid_weights": [
+        0.7007,
+        0.3318,
+        -0.1741
+      ],
+      "elapsed_s": 284.2
+    },
+    "flagship_44ep_matched": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.37221,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.6461,
+        "pearson_r": 0.8051,
+        "spearman_rho": 0.804,
+        "test_mse": 5.6758
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6606,
+        "pearson_r": 0.8128,
+        "spearman_rho": 0.818,
+        "test_mse": 5.4423
+      },
+      "hybrid_weights": [
+        0.7317,
+        0.3103,
+        -0.2755
+      ],
+      "elapsed_s": 245.0
+    },
+    "sleep_enc_fast": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.37026,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.6458,
+        "pearson_r": 0.804,
+        "spearman_rho": 0.8025,
+        "test_mse": 5.6799
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6588,
+        "pearson_r": 0.8117,
+        "spearman_rho": 0.8164,
+        "test_mse": 5.4713
+      },
+      "hybrid_weights": [
+        0.7333,
+        0.3055,
+        -0.2903
+      ],
+      "elapsed_s": 519.4
+    },
+    "sleep_physarum_drop": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.36931,
+      "stem_col_sparsity": 0.1389,
+      "single": {
+        "test_r2": 0.646,
+        "pearson_r": 0.8039,
+        "spearman_rho": 0.8016,
+        "test_mse": 5.6775
+      },
+      "hybrid_mk": {
+        "test_r2": 0.661,
+        "pearson_r": 0.813,
+        "spearman_rho": 0.8165,
+        "test_mse": 5.4363
+      },
+      "hybrid_weights": [
+        0.731,
+        0.3187,
+        -0.4446
+      ],
+      "elapsed_s": 191.3
+    },
+    "sleep_twohalf_2hit_phys": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.36661,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.645,
+        "pearson_r": 0.8036,
+        "spearman_rho": 0.8021,
+        "test_mse": 5.6932
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6602,
+        "pearson_r": 0.8125,
+        "spearman_rho": 0.8169,
+        "test_mse": 5.4493
+      },
+      "hybrid_weights": [
+        0.7403,
+        0.315,
+        -0.4567
+      ],
+      "elapsed_s": 152.7
+    },
+    "sleep_lat_inhib_static": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.37198,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.643,
+        "pearson_r": 0.8034,
+        "spearman_rho": 0.8021,
+        "test_mse": 5.7246
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6581,
+        "pearson_r": 0.8113,
+        "spearman_rho": 0.8158,
+        "test_mse": 5.4822
+      },
+      "hybrid_weights": [
+        0.7338,
+        0.3043,
+        -0.2116
+      ],
+      "elapsed_s": 129.7
+    },
+    "sleep_lat_inhib_wave": {
+      "n_species": 24,
+      "n_params": 51909,
+      "mean_val_mse_norm": 0.37072,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.6446,
+        "pearson_r": 0.8041,
+        "spearman_rho": 0.803,
+        "test_mse": 5.699
+      },
+      "hybrid_mk": {
+        "test_r2": 0.659,
+        "pearson_r": 0.8118,
+        "spearman_rho": 0.8164,
+        "test_mse": 5.4687
+      },
+      "hybrid_weights": [
+        0.7382,
+        0.3044,
+        -0.2713
+      ],
+      "elapsed_s": 123.3
+    },
+    "flagship_m48_44ep_matched": {
+      "n_species": 48,
+      "n_params": 57501,
+      "mean_val_mse_norm": 0.3757,
+      "stem_col_sparsity": 0.0,
+      "single": {
+        "test_r2": 0.6364,
+        "pearson_r": 0.7978,
+        "spearman_rho": 0.795,
+        "test_mse": 5.8314
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6505,
+        "pearson_r": 0.8066,
+        "spearman_rho": 0.8102,
+        "test_mse": 5.6043
+      },
+      "hybrid_weights": [
+        0.6988,
+        0.3514,
+        -0.4461
+      ],
+      "elapsed_s": 121.9
+    },
+    "sleep_m48_physarum_drop": {
+      "n_species": 48,
+      "n_params": 57501,
+      "mean_val_mse_norm": 0.38098,
+      "stem_col_sparsity": 0.1296,
+      "single": {
+        "test_r2": 0.63,
+        "pearson_r": 0.794,
+        "spearman_rho": 0.79,
+        "test_mse": 5.9333
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6479,
+        "pearson_r": 0.805,
+        "spearman_rho": 0.8088,
+        "test_mse": 5.6462
+      },
+      "hybrid_weights": [
+        0.6644,
+        0.3759,
+        -0.3491
+      ],
+      "elapsed_s": 118.2
+    },
+    "sleep_m48_sw_2hit_prox_drop": {
+      "n_species": 48,
+      "n_params": 57501,
+      "mean_val_mse_norm": 0.37999,
+      "stem_col_sparsity": 0.0008,
+      "single": {
+        "test_r2": 0.6297,
+        "pearson_r": 0.7939,
+        "spearman_rho": 0.7896,
+        "test_mse": 5.9382
+      },
+      "hybrid_mk": {
+        "test_r2": 0.6477,
+        "pearson_r": 0.8049,
+        "spearman_rho": 0.8085,
+        "test_mse": 5.6495
+      },
+      "hybrid_weights": [
+        0.6708,
+        0.3694,
+        -0.3379
+      ],
+      "elapsed_s": 153.0
+    }
+  },
+  "game_http_check": {
+    "arm": "sleep_physarum_drop",
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "best_single": {
+    "arm": "flagship_44ep_matched",
+    "test_R2": 0.6461
+  },
+  "best_hybrid": {
+    "arm": "sleep_physarum_drop",
+    "test_R2": 0.661
+  },
+  "total_elapsed_s": 2043.8
+}
