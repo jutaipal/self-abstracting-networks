@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-27",
+    "assistant": "Codex",
+    "model_variant": "GPT-6",
+    "effort": null,
+    "branches": [
+      "midstream-crystallisation-pilot"
+    ],
+    "commits": [
+      "22d38b28135a51f2de5aa050300b0fab3d1491ae"
+    ],
+    "prompt": "OK, but can we somehow combine approaches that have different balances of type I and type II errors? is this worth pursuing? do not blindly reject high type I or type II, if the balance is information theoretically useful in some contexts, think of the low level vs high level agent guidance in the repo"
+  }
+]
