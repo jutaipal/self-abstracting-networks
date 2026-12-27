@@ -29,8 +29,8 @@ def fetch():
         assert x.celltype.isna().sum()==346
         assert f.sum(0).corr(csv('inputs',index_col=0).dendrite_input)>.93
         fly=f.to_numpy(dtype=int)
-        lab=x.celltype.fillna('NA').values.astype(str)
-        side=x.variable.fillna('NA').values.astype(str)
+        lab=np.asarray(x.celltype.fillna('NA').tolist(),dtype=str)
+        side=np.asarray(x.variable.fillna('NA').tolist(),dtype=str)
         assert fly[:,lab=='sensory'].sum()==0
     a=loadmat(D/'worm.mat',simplify_cells=True)
     t=loadmat(D/'type.mat',simplify_cells=True)['NeuronType_ordered']

@@ -1,0 +1,10749 @@
+{
+  "summaries": {
+    "fly_slope16.json": {
+      "file": "fly_slope16.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "whole",
+        "motif": 4095,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 20,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 11,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 800,
+        "max_parent_sets": 12000,
+        "model": null,
+        "checkpoint": "fly_slope16_cache",
+        "output": "fly_slope16.json"
+      },
+      "seed_sets": 3,
+      "tested": 5,
+      "pending": 0,
+      "passing_total": 22,
+      "passing_peaks": 17,
+      "passing_shoulders": 5,
+      "passing_shoulders_outside_128": 3,
+      "max_k_pass": 8,
+      "passing_by_k": {
+        "6": 7,
+        "7": 7,
+        "8": 8
+      }
+    },
+    "fly_slope16_compact.json": {
+      "file": "fly_slope16_compact.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "whole",
+        "motif": 4095,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 20,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 11,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "compact",
+        "max_w2_sets": 800,
+        "max_parent_sets": 12000,
+        "model": null,
+        "checkpoint": "fly_slope16_compact_cache",
+        "output": "fly_slope16_compact.json"
+      },
+      "seed_sets": 3,
+      "tested": 3,
+      "pending": 3,
+      "passing_total": 17,
+      "passing_peaks": 11,
+      "passing_shoulders": 6,
+      "passing_shoulders_outside_128": 6,
+      "max_k_pass": 8,
+      "passing_by_k": {
+        "6": 7,
+        "7": 5,
+        "8": 5
+      }
+    },
+    "fly_slope16_deep.json": {
+      "file": "fly_slope16_deep.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "whole",
+        "motif": 4095,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 20,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "compact",
+        "max_w2_sets": 100,
+        "max_parent_sets": 4000,
+        "model": null,
+        "checkpoint": "fly_slope16_deep_cache",
+        "output": "fly_slope16_deep.json"
+      },
+      "seed_sets": 3,
+      "tested": 4,
+      "pending": 2,
+      "passing_total": 18,
+      "passing_peaks": 11,
+      "passing_shoulders": 7,
+      "passing_shoulders_outside_128": 6,
+      "max_k_pass": 8,
+      "passing_by_k": {
+        "6": 7,
+        "7": 9,
+        "8": 2
+      }
+    },
+    "fly_slope16_spine.json": {
+      "file": "fly_slope16_spine.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "whole",
+        "motif": 4095,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 12,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 24,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 1,
+        "beam_order": "compact",
+        "max_w2_sets": 100,
+        "max_parent_sets": 5000,
+        "model": null,
+        "checkpoint": "fly_slope16_spine_cache",
+        "output": "fly_slope16_spine.json"
+      },
+      "seed_sets": 3,
+      "tested": 6,
+      "pending": 0,
+      "passing_total": 17,
+      "passing_peaks": 13,
+      "passing_shoulders": 4,
+      "passing_shoulders_outside_128": 3,
+      "max_k_pass": 11,
+      "passing_by_k": {
+        "6": 7,
+        "7": 3,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 1
+      }
+    },
+    "fly_early_602.json": {
+      "file": "fly_early_602.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": null,
+        "checkpoint": "fly_early_602_cache",
+        "output": "fly_early_602.json"
+      },
+      "seed_sets": 3032,
+      "tested": 5,
+      "pending": 0,
+      "passing_total": 15,
+      "passing_peaks": 15,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 7,
+      "passing_by_k": {
+        "5": 6,
+        "6": 5,
+        "7": 4
+      }
+    },
+    "fly_early_602_deep16.json": {
+      "file": "fly_early_602_deep16.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 16,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 24,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 1,
+        "beam_order": "compact",
+        "max_w2_sets": 1,
+        "max_parent_sets": 20000,
+        "model": null,
+        "checkpoint": "fly_early_602_deep16_cache",
+        "output": "fly_early_602_deep16.json"
+      },
+      "seed_sets": 3032,
+      "tested": 5,
+      "pending": 0,
+      "passing_total": 9,
+      "passing_peaks": 7,
+      "passing_shoulders": 2,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 8,
+      "passing_by_k": {
+        "5": 4,
+        "6": 3,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "fly_early_602_beam3.json": {
+      "file": "fly_early_602_beam3.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 18,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 24,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 3,
+        "beam_order": "compact",
+        "max_w2_sets": 1,
+        "max_parent_sets": 15000,
+        "model": null,
+        "checkpoint": "fly_early_602_deep16_cache",
+        "output": "fly_early_602_beam3.json"
+      },
+      "seed_sets": 3032,
+      "tested": 15,
+      "pending": 0,
+      "passing_total": 21,
+      "passing_peaks": 19,
+      "passing_shoulders": 2,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 9,
+      "passing_by_k": {
+        "5": 4,
+        "6": 7,
+        "7": 4,
+        "8": 4,
+        "9": 2
+      }
+    },
+    "worm_slope16.json": {
+      "file": "worm_slope16.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 4095,
+        "depth": 16,
+        "draws": 1999,
+        "max_tests": 20,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 12,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "max_w2_sets": 1200,
+        "model": null,
+        "checkpoint": "worm_slope16_cache",
+        "output": "worm_slope16.json"
+      },
+      "seed_sets": 6,
+      "tested": 2,
+      "pending": 0,
+      "passing_total": 1,
+      "passing_peaks": 1,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 6,
+      "passing_by_k": {
+        "6": 1
+      }
+    },
+    "worm_higher_4095.json": {
+      "file": "worm_higher_4095.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 4095,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": null,
+        "checkpoint": "worm_higher_4095_cache",
+        "output": "worm_higher_4095.json"
+      },
+      "seed_sets": 4,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602.json": {
+      "file": "worm_higher_602.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "max_w2_sets": 1500,
+        "model": null,
+        "checkpoint": "worm_higher_602_cache",
+        "output": "worm_higher_602.json"
+      },
+      "seed_sets": 1391,
+      "tested": 3,
+      "pending": 0,
+      "passing_total": 2,
+      "passing_peaks": 2,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 6,
+      "passing_by_k": {
+        "6": 2
+      }
+    },
+    "worm_whole_602.json": {
+      "file": "worm_whole_602.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": null,
+        "checkpoint": "worm_whole_602_cache",
+        "output": "worm_whole_602.json"
+      },
+      "seed_sets": 8088,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 1,
+      "passing_peaks": 1,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 1
+      }
+    },
+    "worm_higher_602_m8101.json": {
+      "file": "worm_higher_602_m8101.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8101,
+        "checkpoint": "worm_higher_602_m8101_cache",
+        "output": "worm_higher_602_m8101.json"
+      },
+      "seed_sets": 41,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602_m8102.json": {
+      "file": "worm_higher_602_m8102.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8102,
+        "checkpoint": "worm_higher_602_m8102_cache",
+        "output": "worm_higher_602_m8102.json"
+      },
+      "seed_sets": 91,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602_m8103.json": {
+      "file": "worm_higher_602_m8103.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8103,
+        "checkpoint": "worm_higher_602_m8103_cache",
+        "output": "worm_higher_602_m8103.json"
+      },
+      "seed_sets": 16,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602_m8104.json": {
+      "file": "worm_higher_602_m8104.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8104,
+        "checkpoint": "worm_higher_602_m8104_cache",
+        "output": "worm_higher_602_m8104.json"
+      },
+      "seed_sets": 11,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602_m8105.json": {
+      "file": "worm_higher_602_m8105.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8105,
+        "checkpoint": "worm_higher_602_m8105_cache",
+        "output": "worm_higher_602_m8105.json"
+      },
+      "seed_sets": 73,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_higher_602_m8106.json": {
+      "file": "worm_higher_602_m8106.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "higher",
+        "motif": 602,
+        "depth": 12,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1500,
+        "max_parent_sets": 0,
+        "model": 8106,
+        "checkpoint": "worm_higher_602_m8106_cache",
+        "output": "worm_higher_602_m8106.json"
+      },
+      "seed_sets": 5,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_whole_602_m8101.json": {
+      "file": "worm_whole_602_m8101.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8101,
+        "checkpoint": "worm_whole_602_m8101_cache",
+        "output": "worm_whole_602_m8101.json"
+      },
+      "seed_sets": 184,
+      "tested": 3,
+      "pending": 0,
+      "passing_total": 3,
+      "passing_peaks": 3,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 3
+      }
+    },
+    "worm_whole_602_m8102.json": {
+      "file": "worm_whole_602_m8102.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8102,
+        "checkpoint": "worm_whole_602_m8102_cache",
+        "output": "worm_whole_602_m8102.json"
+      },
+      "seed_sets": 92,
+      "tested": 3,
+      "pending": 0,
+      "passing_total": 4,
+      "passing_peaks": 4,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 4
+      }
+    },
+    "worm_whole_602_m8103.json": {
+      "file": "worm_whole_602_m8103.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8103,
+        "checkpoint": "worm_whole_602_m8103_cache",
+        "output": "worm_whole_602_m8103.json"
+      },
+      "seed_sets": 47,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_whole_602_m8104.json": {
+      "file": "worm_whole_602_m8104.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8104,
+        "checkpoint": "worm_whole_602_m8104_cache",
+        "output": "worm_whole_602_m8104.json"
+      },
+      "seed_sets": 107,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "worm_whole_602_m8105.json": {
+      "file": "worm_whole_602_m8105.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8105,
+        "checkpoint": "worm_whole_602_m8105_cache",
+        "output": "worm_whole_602_m8105.json"
+      },
+      "seed_sets": 167,
+      "tested": 3,
+      "pending": 0,
+      "passing_total": 2,
+      "passing_peaks": 2,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 2
+      }
+    },
+    "worm_whole_602_m8106.json": {
+      "file": "worm_whole_602_m8106.json",
+      "parameters": {
+        "animal": "worm",
+        "stage": "whole",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8106,
+        "checkpoint": "worm_whole_602_m8106_cache",
+        "output": "worm_whole_602_m8106.json"
+      },
+      "seed_sets": 143,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "fly_early_602_m8101.json": {
+      "file": "fly_early_602_m8101.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8101,
+        "checkpoint": "fly_early_602_m8101_cache",
+        "output": "fly_early_602_m8101.json"
+      },
+      "seed_sets": 28,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "fly_early_602_m8102.json": {
+      "file": "fly_early_602_m8102.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8102,
+        "checkpoint": "fly_early_602_m8102_cache",
+        "output": "fly_early_602_m8102.json"
+      },
+      "seed_sets": 50,
+      "tested": 2,
+      "pending": 0,
+      "passing_total": 1,
+      "passing_peaks": 1,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 1
+      }
+    },
+    "fly_early_602_m8103.json": {
+      "file": "fly_early_602_m8103.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8103,
+        "checkpoint": "fly_early_602_m8103_cache",
+        "output": "fly_early_602_m8103.json"
+      },
+      "seed_sets": 19,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "fly_early_602_m8104.json": {
+      "file": "fly_early_602_m8104.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8104,
+        "checkpoint": "fly_early_602_m8104_cache",
+        "output": "fly_early_602_m8104.json"
+      },
+      "seed_sets": 40,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "fly_early_602_m8105.json": {
+      "file": "fly_early_602_m8105.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8105,
+        "checkpoint": "fly_early_602_m8105_cache",
+        "output": "fly_early_602_m8105.json"
+      },
+      "seed_sets": 38,
+      "tested": 1,
+      "pending": 0,
+      "passing_total": 0,
+      "passing_peaks": 0,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 0,
+      "passing_by_k": {}
+    },
+    "fly_early_602_m8106.json": {
+      "file": "fly_early_602_m8106.json",
+      "parameters": {
+        "animal": "fly",
+        "stage": "early",
+        "motif": 602,
+        "depth": 10,
+        "draws": 1999,
+        "max_tests": 10,
+        "seed": 731,
+        "swaps": 30,
+        "alpha": 0.05,
+        "workers": 8,
+        "stratified": true,
+        "grow_shoulders": true,
+        "strategy": "beam",
+        "beam_width": 2,
+        "beam_order": "excess",
+        "max_w2_sets": 1,
+        "max_parent_sets": 10000,
+        "model": 8106,
+        "checkpoint": "fly_early_602_m8106_cache",
+        "output": "fly_early_602_m8106.json"
+      },
+      "seed_sets": 58,
+      "tested": 2,
+      "pending": 0,
+      "passing_total": 1,
+      "passing_peaks": 1,
+      "passing_shoulders": 0,
+      "passing_shoulders_outside_128": 0,
+      "max_k_pass": 5,
+      "passing_by_k": {
+        "5": 1
+      }
+    }
+  },
+  "fly_passing_audit": [
+    {
+      "path": [
+        48,
+        224
+      ],
+      "k": 6,
+      "unique_sets": 10358,
+      "ordered_embeddings": 20716,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        61,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            60
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 10358,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 17,
+        "density": 0.5667,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        48,
+        224
+      ],
+      "kind": "peak",
+      "observed": 10358,
+      "expected": 37.40670335167584,
+      "excess": 10320.593296648323,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224
+      ],
+      "k": 6,
+      "unique_sets": 9463,
+      "ordered_embeddings": 113556,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        91,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 9463,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 18,
+        "density": 0.6,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        112,
+        224
+      ],
+      "kind": "shoulder",
+      "observed": 9463,
+      "expected": 0.47073536768384194,
+      "excess": 9462.529264632316,
+      "p": 0.0025,
+      "rank_pooled": 218,
+      "predicted_skirt": 0.0,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        224
+      ],
+      "k": 6,
+      "unique_sets": 3851,
+      "ordered_embeddings": 23106,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        23,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 3851,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 18,
+        "density": 0.6,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        7,
+        224
+      ],
+      "kind": "peak",
+      "observed": 3851,
+      "expected": 0.0895447723861931,
+      "excess": 3850.910455227614,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        16
+      ],
+      "k": 6,
+      "unique_sets": 1747,
+      "ordered_embeddings": 10482,
+      "mni": 5,
+      "role_distinct_counts": [
+        6,
+        6,
+        6,
+        5,
+        29,
+        544
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            5
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            116
+          ],
+          [
+            "LHN",
+            82
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1747,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 16,
+        "density": 0.5333,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        7,
+        16
+      ],
+      "kind": "peak",
+      "observed": 1747,
+      "expected": 7.717858929464732,
+      "excess": 1739.2821410705353,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        512
+      ],
+      "k": 6,
+      "unique_sets": 1365,
+      "ordered_embeddings": 8190,
+      "mni": 5,
+      "role_distinct_counts": [
+        6,
+        6,
+        6,
+        5,
+        29,
+        341
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            5
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            65
+          ],
+          [
+            "LHN",
+            49
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1365,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 16,
+        "density": 0.5333,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        7,
+        512
+      ],
+      "kind": "peak",
+      "observed": 1365,
+      "expected": 17.68734367183592,
+      "excess": 1347.3126563281642,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        1,
+        7
+      ],
+      "k": 6,
+      "unique_sets": 1004,
+      "ordered_embeddings": 2008,
+      "mni": 5,
+      "role_distinct_counts": [
+        5,
+        6,
+        6,
+        5,
+        49,
+        29
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MB-FBN",
+            10
+          ],
+          [
+            "NA",
+            10
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            5
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1004,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 16,
+        "density": 0.5333,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        1,
+        7
+      ],
+      "kind": "peak",
+      "observed": 1004,
+      "expected": 35.32216108054027,
+      "excess": 968.6778389194598,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15
+      ],
+      "k": 6,
+      "unique_sets": 558,
+      "ordered_embeddings": 3348,
+      "mni": 5,
+      "role_distinct_counts": [
+        6,
+        6,
+        6,
+        5,
+        29,
+        16
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            5
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 558,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 19,
+        "density": 0.6333,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [],
+      "step": [
+        7,
+        15
+      ],
+      "kind": "peak",
+      "observed": 558,
+      "expected": 0.0005002501250625312,
+      "excess": 557.999499749875,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        192
+      ],
+      "k": 7,
+      "unique_sets": 406746,
+      "mni": null,
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "note": "skipped_emb_over_100k",
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224
+      ],
+      "step": [
+        192
+      ],
+      "kind": "peak",
+      "observed": 406746,
+      "expected": 113942.46873436718,
+      "excess": 292803.53126563283,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        48,
+        224,
+        7
+      ],
+      "k": 7,
+      "unique_sets": 163635,
+      "mni": null,
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "note": "skipped_emb_over_100k",
+      "source": "fly_slope16.json",
+      "parent": [
+        48,
+        224
+      ],
+      "step": [
+        7
+      ],
+      "kind": "peak",
+      "observed": 163635,
+      "expected": 398.1365682841421,
+      "excess": 163236.86343171587,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        7
+      ],
+      "k": 7,
+      "unique_sets": 147333,
+      "mni": null,
+      "topology": {
+        "k": 7,
+        "edges": 21,
+        "density": 0.5,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "note": "skipped_emb_over_100k",
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224
+      ],
+      "step": [
+        7
+      ],
+      "kind": "peak",
+      "observed": 147333,
+      "expected": 370.9624812406203,
+      "excess": 146962.03751875937,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        1,
+        7,
+        448
+      ],
+      "k": 7,
+      "unique_sets": 52428,
+      "ordered_embeddings": 104856,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        4,
+        4,
+        2,
+        23,
+        23,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MB-FBN",
+            5
+          ],
+          [
+            "NA",
+            5
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 52428,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 19,
+        "density": 0.4524,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        448
+      ],
+      "kind": "peak",
+      "observed": 52428,
+      "expected": 433.14457228614305,
+      "excess": 51994.855427713854,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        448
+      ],
+      "k": 7,
+      "unique_sets": 33522,
+      "ordered_embeddings": 201132,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        23,
+        16,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 33522,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 22,
+        "density": 0.5238,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        448
+      ],
+      "kind": "peak",
+      "observed": 33522,
+      "expected": 253.12156078039018,
+      "excess": 33268.87843921961,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        1,
+        7,
+        15
+      ],
+      "k": 7,
+      "unique_sets": 8422,
+      "ordered_embeddings": 16844,
+      "mni": 5,
+      "role_distinct_counts": [
+        5,
+        6,
+        6,
+        5,
+        49,
+        29,
+        16
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MB-FBN",
+            10
+          ],
+          [
+            "NA",
+            10
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            5
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 8422,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        15
+      ],
+      "kind": "peak",
+      "observed": 8422,
+      "expected": 44.02501250625313,
+      "excess": 8377.974987493746,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        55
+      ],
+      "k": 7,
+      "unique_sets": 7677,
+      "ordered_embeddings": 92124,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        76,
+        76,
+        7
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            76
+          ]
+        ],
+        [
+          [
+            "KC",
+            76
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 7677,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 23,
+        "density": 0.5476,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224
+      ],
+      "step": [
+        55
+      ],
+      "kind": "shoulder",
+      "observed": 7677,
+      "expected": 0.2046023011505753,
+      "excess": 7676.795397698849,
+      "p": 0.0025,
+      "rank_pooled": 132,
+      "predicted_skirt": 2886.110606534124,
+      "min_g_adj": 148.64501616815465
+    },
+    {
+      "path": [
+        48,
+        224,
+        55
+      ],
+      "k": 7,
+      "unique_sets": 6405,
+      "ordered_embeddings": 12810,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        41,
+        75,
+        7
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            41
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 6405,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 22,
+        "density": 0.5238,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        48,
+        224
+      ],
+      "step": [
+        55
+      ],
+      "kind": "shoulder",
+      "observed": 6405,
+      "expected": 0.21310655327663833,
+      "excess": 6404.786893446723,
+      "p": 0.0025,
+      "rank_pooled": 246,
+      "predicted_skirt": 559.2221841890445,
+      "min_g_adj": 283.52482350549343
+    },
+    {
+      "path": [
+        112,
+        224,
+        59
+      ],
+      "k": 7,
+      "unique_sets": 3945,
+      "ordered_embeddings": 15780,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        3,
+        2,
+        2,
+        65,
+        65,
+        3
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 3945,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 23,
+        "density": 0.5476,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224
+      ],
+      "step": [
+        59
+      ],
+      "kind": "peak",
+      "observed": 3945,
+      "expected": 0.6218109054527263,
+      "excess": 3944.3781890945475,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        207
+      ],
+      "k": 7,
+      "unique_sets": 3313,
+      "ordered_embeddings": 13252,
+      "mni": 1,
+      "role_distinct_counts": [
+        2,
+        2,
+        1,
+        1,
+        82,
+        82,
+        1
+      ],
+      "obligatory_roles": [
+        2,
+        3,
+        6
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            80
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            80
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 3313,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 24,
+        "density": 0.5714,
+        "reciprocal_pairs": 8,
+        "max_scc": 5,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224
+      ],
+      "step": [
+        207
+      ],
+      "kind": "peak",
+      "observed": 3313,
+      "expected": 3.2521260630315156,
+      "excess": 3309.7478739369685,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        1,
+        7,
+        2944
+      ],
+      "k": 7,
+      "unique_sets": 1825,
+      "ordered_embeddings": 3650,
+      "mni": 2,
+      "role_distinct_counts": [
+        2,
+        4,
+        4,
+        3,
+        27,
+        4,
+        66
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "CN",
+            6
+          ],
+          [
+            "MB-FBN",
+            5
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ],
+          [
+            "LHN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1825,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        2944
+      ],
+      "kind": "shoulder",
+      "observed": 1825,
+      "expected": 6.7903951975988,
+      "excess": 1818.2096048024011,
+      "p": 0.0025,
+      "rank_pooled": 208,
+      "predicted_skirt": 583.0580412526365,
+      "min_g_adj": 23.765102060427814
+    },
+    {
+      "path": [
+        1,
+        7,
+        2752
+      ],
+      "k": 7,
+      "unique_sets": 1774,
+      "ordered_embeddings": 1774,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        4,
+        2,
+        3,
+        22,
+        4,
+        66
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MB-FBN",
+            5
+          ],
+          [
+            "NA",
+            5
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ],
+          [
+            "LHN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1774,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        2752
+      ],
+      "kind": "shoulder",
+      "observed": 1774,
+      "expected": 10.47423711855928,
+      "excess": 1763.5257628814406,
+      "p": 0.0025,
+      "rank_pooled": 181,
+      "predicted_skirt": 445.88849067358115,
+      "min_g_adj": 30.02153881666452
+    },
+    {
+      "path": [
+        1,
+        7,
+        1488
+      ],
+      "k": 7,
+      "unique_sets": 1551,
+      "ordered_embeddings": 3102,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        1,
+        23,
+        39
+      ],
+      "obligatory_roles": [
+        0,
+        4
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "LN",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "KC",
+            39
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1551,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 21,
+        "density": 0.5,
+        "reciprocal_pairs": 7,
+        "max_scc": 6,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        1488
+      ],
+      "kind": "shoulder",
+      "observed": 1551,
+      "expected": 1.44072036018009,
+      "excess": 1549.5592796398198,
+      "p": 0.0025,
+      "rank_pooled": 278,
+      "predicted_skirt": 2.5903163969276273,
+      "min_g_adj": 225.40823081443648
+    },
+    {
+      "path": [
+        7,
+        15,
+        1728
+      ],
+      "k": 7,
+      "unique_sets": 1277,
+      "ordered_embeddings": 2554,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        2,
+        3,
+        4,
+        16,
+        66
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ],
+          [
+            "LHN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1277,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 23,
+        "density": 0.5476,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        1728
+      ],
+      "kind": "shoulder",
+      "observed": 1277,
+      "expected": 8.011505752876438,
+      "excess": 1268.9884942471235,
+      "p": 0.0025,
+      "rank_pooled": 114,
+      "predicted_skirt": 426.91005205512994,
+      "min_g_adj": 17.079741095227213
+    },
+    {
+      "path": [
+        1,
+        7,
+        1920
+      ],
+      "k": 7,
+      "unique_sets": 1209,
+      "ordered_embeddings": 2418,
+      "mni": 2,
+      "role_distinct_counts": [
+        2,
+        4,
+        4,
+        3,
+        16,
+        6,
+        89
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "MB-FBN",
+            3
+          ]
+        ],
+        [
+          [
+            "CN",
+            2
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            87
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1209,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 20,
+        "density": 0.4762,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        1,
+        7
+      ],
+      "step": [
+        1920
+      ],
+      "kind": "shoulder",
+      "observed": 1209,
+      "expected": 6.744872436218109,
+      "excess": 1202.2551275637818,
+      "p": 0.0025,
+      "rank_pooled": 211,
+      "predicted_skirt": 76.69162250098782,
+      "min_g_adj": 63.746246534837
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648
+      ],
+      "k": 7,
+      "unique_sets": 517,
+      "ordered_embeddings": 1034,
+      "mni": 4,
+      "role_distinct_counts": [
+        4,
+        6,
+        6,
+        4,
+        22,
+        15,
+        7
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "NA",
+            2
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "KC",
+            5
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 517,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 23,
+        "density": 0.5476,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        3648
+      ],
+      "kind": "shoulder",
+      "observed": 517,
+      "expected": 2.7733866933466733,
+      "excess": 514.2266133066533,
+      "p": 0.0025,
+      "rank_pooled": 150,
+      "predicted_skirt": 150.46695249880216,
+      "min_g_adj": 84.4489289878882
+    },
+    {
+      "path": [
+        48,
+        224,
+        55,
+        896
+      ],
+      "k": 8,
+      "unique_sets": 98901,
+      "ordered_embeddings": 197802,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        41,
+        75,
+        7,
+        91
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            41
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 98901,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 25,
+        "density": 0.4464,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        48,
+        224,
+        55
+      ],
+      "step": [
+        896
+      ],
+      "kind": "peak",
+      "observed": 98901,
+      "expected": 23612.11555777889,
+      "excess": 75288.88444222111,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        448,
+        7168
+      ],
+      "k": 8,
+      "unique_sets": 84677,
+      "ordered_embeddings": 508062,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        20,
+        14,
+        91,
+        19
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "MB-FFN",
+            6
+          ],
+          [
+            "MBON",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 84677,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 25,
+        "density": 0.4464,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_compact.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        448,
+        7168
+      ],
+      "kind": "shoulder",
+      "observed": 84677,
+      "expected": 2.7293646823411706,
+      "excess": 84674.27063531766,
+      "p": 0.0025,
+      "rank_pooled": 5528,
+      "predicted_skirt": 25138.068853618126,
+      "min_g_adj": 8003.4110632322145
+    },
+    {
+      "path": [
+        48,
+        224,
+        55,
+        640
+      ],
+      "k": 8,
+      "unique_sets": 79204,
+      "ordered_embeddings": 79204,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        41,
+        75,
+        7,
+        61
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            41
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            60
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 79204,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 24,
+        "density": 0.4286,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        48,
+        224,
+        55
+      ],
+      "step": [
+        640
+      ],
+      "kind": "shoulder",
+      "observed": 79204,
+      "expected": 12728.269634817409,
+      "excess": 66475.7303651826,
+      "p": 0.0025,
+      "rank_pooled": 22,
+      "predicted_skirt": 0.0,
+      "min_g_adj": 22.090397791378724
+    },
+    {
+      "path": [
+        112,
+        224,
+        59,
+        896
+      ],
+      "k": 8,
+      "unique_sets": 74634,
+      "ordered_embeddings": 298536,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        3,
+        2,
+        2,
+        65,
+        65,
+        3,
+        90
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            88
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 74634,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224,
+        59
+      ],
+      "step": [
+        896
+      ],
+      "kind": "peak",
+      "observed": 74634,
+      "expected": 4381.756378189095,
+      "excess": 70252.2436218109,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        59,
+        640
+      ],
+      "k": 8,
+      "unique_sets": 71075,
+      "ordered_embeddings": 142150,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        3,
+        2,
+        2,
+        65,
+        65,
+        3,
+        46
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            46
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 71075,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 25,
+        "density": 0.4464,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224,
+        59
+      ],
+      "step": [
+        640
+      ],
+      "kind": "shoulder",
+      "observed": 71075,
+      "expected": 18504.24212106053,
+      "excess": 52570.75787893947,
+      "p": 0.0025,
+      "rank_pooled": 12,
+      "predicted_skirt": 0.0,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        59,
+        8832
+      ],
+      "k": 8,
+      "unique_sets": 64158,
+      "ordered_embeddings": 128316,
+      "mni": 1,
+      "role_distinct_counts": [
+        2,
+        2,
+        1,
+        2,
+        62,
+        62,
+        1,
+        17
+      ],
+      "obligatory_roles": [
+        2,
+        6
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            62
+          ]
+        ],
+        [
+          [
+            "KC",
+            62
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            17
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 64158,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224,
+        59
+      ],
+      "step": [
+        8832
+      ],
+      "kind": "peak",
+      "observed": 64158,
+      "expected": 416.77338669334665,
+      "excess": 63741.22661330665,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        1472,
+        2944
+      ],
+      "k": 8,
+      "unique_sets": 62758,
+      "ordered_embeddings": 753096,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        7,
+        16,
+        76,
+        76
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "KC",
+            76
+          ]
+        ],
+        [
+          [
+            "KC",
+            76
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 62758,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 27,
+        "density": 0.4821,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_compact.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        1472,
+        2944
+      ],
+      "kind": "shoulder",
+      "observed": 62758,
+      "expected": 0.10855427713856929,
+      "excess": 62757.89144572286,
+      "p": 0.0025,
+      "rank_pooled": 6417,
+      "predicted_skirt": 3981.417556964252,
+      "min_g_adj": 15051.932690698544
+    },
+    {
+      "path": [
+        112,
+        224,
+        59,
+        7
+      ],
+      "k": 8,
+      "unique_sets": 60126,
+      "ordered_embeddings": 240504,
+      "mni": 2,
+      "role_distinct_counts": [
+        3,
+        3,
+        2,
+        2,
+        65,
+        65,
+        3,
+        23
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "KC",
+            65
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 60126,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224,
+        59
+      ],
+      "step": [
+        7
+      ],
+      "kind": "peak",
+      "observed": 60126,
+      "expected": 105.53176588294147,
+      "excess": 60020.468234117056,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        48,
+        224,
+        55,
+        15
+      ],
+      "k": 8,
+      "unique_sets": 52441,
+      "ordered_embeddings": 104882,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        41,
+        75,
+        7,
+        16
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            41
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 52441,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        48,
+        224,
+        55
+      ],
+      "step": [
+        15
+      ],
+      "kind": "peak",
+      "observed": 52441,
+      "expected": 77.81890945472736,
+      "excess": 52363.18109054527,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        112,
+        224,
+        59,
+        8576
+      ],
+      "k": 8,
+      "unique_sets": 41392,
+      "ordered_embeddings": 165568,
+      "mni": 1,
+      "role_distinct_counts": [
+        2,
+        2,
+        1,
+        2,
+        62,
+        62,
+        1,
+        11
+      ],
+      "obligatory_roles": [
+        2,
+        6
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            62
+          ]
+        ],
+        [
+          [
+            "KC",
+            62
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "KC",
+            11
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 41392,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16.json",
+      "parent": [
+        112,
+        224,
+        59
+      ],
+      "step": [
+        8576
+      ],
+      "kind": "peak",
+      "observed": 41392,
+      "expected": 284.33316658329164,
+      "excess": 41107.66683341671,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        2496,
+        4992
+      ],
+      "k": 8,
+      "unique_sets": 38463,
+      "ordered_embeddings": 461556,
+      "mni": 2,
+      "role_distinct_counts": [
+        4,
+        4,
+        4,
+        2,
+        22,
+        5,
+        75,
+        75
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ],
+        [
+          [
+            "KC",
+            75
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 38463,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 27,
+        "density": 0.4821,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_compact.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        2496,
+        4992
+      ],
+      "kind": "shoulder",
+      "observed": 38463,
+      "expected": 0.11605802901450725,
+      "excess": 38462.883941970984,
+      "p": 0.0025,
+      "rank_pooled": 7682,
+      "predicted_skirt": 3291.460642085948,
+      "min_g_adj": 3549.1289703610955
+    },
+    {
+      "path": [
+        7,
+        15,
+        448,
+        7296
+      ],
+      "k": 8,
+      "unique_sets": 29725,
+      "ordered_embeddings": 59450,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        19,
+        13,
+        91,
+        2
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 29725,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_compact.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        448,
+        7296
+      ],
+      "kind": "shoulder",
+      "observed": 29725,
+      "expected": 0.8594297148574287,
+      "excess": 29724.140570285144,
+      "p": 0.0025,
+      "rank_pooled": 8284,
+      "predicted_skirt": 7106.234815958162,
+      "min_g_adj": 4569.362470948059
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        896
+      ],
+      "k": 8,
+      "unique_sets": 29725,
+      "ordered_embeddings": 59450,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        19,
+        13,
+        2,
+        91
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 29725,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        7,
+        15,
+        3648
+      ],
+      "step": [
+        896
+      ],
+      "kind": "peak",
+      "observed": 29725,
+      "expected": 225.54427213606803,
+      "excess": 29499.455727863933,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        16,
+        399
+      ],
+      "k": 8,
+      "unique_sets": 1945,
+      "ordered_embeddings": 3890,
+      "mni": 1,
+      "role_distinct_counts": [
+        2,
+        2,
+        1,
+        1,
+        12,
+        6,
+        321,
+        1
+      ],
+      "obligatory_roles": [
+        2,
+        3,
+        7
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "NA",
+            3
+          ],
+          [
+            "DN-SEZ",
+            1
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            78
+          ],
+          [
+            "LHN",
+            44
+          ]
+        ],
+        [
+          [
+            "NA",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1945,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 8,
+        "max_scc": 5,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_compact.json",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        16,
+        399
+      ],
+      "kind": "peak",
+      "observed": 1945,
+      "expected": 0.0,
+      "excess": 1945.0,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67
+      ],
+      "k": 8,
+      "unique_sets": 1479,
+      "ordered_embeddings": 1479,
+      "mni": 3,
+      "role_distinct_counts": [
+        4,
+        4,
+        5,
+        4,
+        22,
+        14,
+        3,
+        9
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "NA",
+            2
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ],
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ],
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            4
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ],
+          [
+            "KC",
+            1
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            3
+          ],
+          [
+            "CN",
+            3
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 1479,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 26,
+        "density": 0.4643,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_deep.json",
+      "parent": [
+        7,
+        15,
+        3648
+      ],
+      "step": [
+        67
+      ],
+      "kind": "peak",
+      "observed": 1479,
+      "expected": 14.704852426213106,
+      "excess": 1464.2951475737868,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67,
+        1792
+      ],
+      "k": 9,
+      "unique_sets": 87771,
+      "ordered_embeddings": 87771,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        19,
+        13,
+        2,
+        5,
+        91
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            2
+          ],
+          [
+            "CN",
+            2
+          ]
+        ],
+        [
+          [
+            "KC",
+            89
+          ],
+          [
+            "MBIN",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 87771,
+        "other": 0
+      },
+      "topology": {
+        "k": 9,
+        "edges": 29,
+        "density": 0.4028,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_spine.json",
+      "parent": [
+        7,
+        15,
+        3648,
+        67
+      ],
+      "step": [
+        1792
+      ],
+      "kind": "peak",
+      "observed": 87771,
+      "expected": 667.6198099049525,
+      "excess": 87103.38019009505,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67,
+        47104
+      ],
+      "k": 9,
+      "unique_sets": 4171,
+      "ordered_embeddings": 4171,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        19,
+        13,
+        2,
+        5,
+        13
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            10
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            5
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            2
+          ],
+          [
+            "CN",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "MB-FFN",
+            3
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 4171,
+        "other": 0
+      },
+      "topology": {
+        "k": 9,
+        "edges": 30,
+        "density": 0.4167,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_spine.json",
+      "parent": [
+        7,
+        15,
+        3648,
+        67
+      ],
+      "step": [
+        47104
+      ],
+      "kind": "peak",
+      "observed": 4171,
+      "expected": 0.30865432716358177,
+      "excess": 4170.691345672836,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67,
+        47104,
+        3584
+      ],
+      "k": 10,
+      "unique_sets": 224728,
+      "mni": null,
+      "topology": {
+        "k": 10,
+        "edges": 33,
+        "density": 0.3667,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "note": "skipped_emb_over_100k",
+      "source": "fly_slope16_spine.json",
+      "parent": [
+        7,
+        15,
+        3648,
+        67,
+        47104
+      ],
+      "step": [
+        3584
+      ],
+      "kind": "peak",
+      "observed": 224728,
+      "expected": 1940.1570785392696,
+      "excess": 222787.84292146072,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67,
+        47104,
+        326
+      ],
+      "k": 10,
+      "unique_sets": 2766,
+      "ordered_embeddings": 2766,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        3,
+        3,
+        2,
+        18,
+        12,
+        2,
+        5,
+        10,
+        2
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "MBON",
+            1
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            2
+          ]
+        ],
+        [
+          [
+            "NA",
+            9
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "NA",
+            4
+          ],
+          [
+            "CN",
+            3
+          ]
+        ],
+        [
+          [
+            "MBON",
+            2
+          ]
+        ],
+        [
+          [
+            "pre-DN-VNC",
+            2
+          ],
+          [
+            "CN",
+            2
+          ]
+        ],
+        [
+          [
+            "MBON",
+            4
+          ],
+          [
+            "MB-FFN",
+            2
+          ]
+        ],
+        [
+          [
+            "CN",
+            1
+          ],
+          [
+            "pre-DN-VNC",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 2766,
+        "other": 0
+      },
+      "topology": {
+        "k": 10,
+        "edges": 34,
+        "density": 0.3778,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_slope16_spine.json",
+      "parent": [
+        7,
+        15,
+        3648,
+        67,
+        47104
+      ],
+      "step": [
+        326
+      ],
+      "kind": "shoulder",
+      "observed": 2766,
+      "expected": 0.38519259629814906,
+      "excess": 2765.614807403702,
+      "p": 0.0025,
+      "rank_pooled": 1646,
+      "predicted_skirt": 298.6550885774974,
+      "min_g_adj": 25.789784642563845
+    },
+    {
+      "path": [
+        7,
+        15,
+        3648,
+        67,
+        47104,
+        326,
+        7168
+      ],
+      "k": 11,
+      "unique_sets": 150902,
+      "mni": null,
+      "topology": {
+        "k": 11,
+        "edges": 37,
+        "density": 0.3364,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      },
+      "note": "skipped_emb_over_100k",
+      "source": "fly_slope16_spine.json",
+      "parent": [
+        7,
+        15,
+        3648,
+        67,
+        47104,
+        326
+      ],
+      "step": [
+        7168
+      ],
+      "kind": "peak",
+      "observed": 150902,
+      "expected": 1233.0765382691345,
+      "excess": 149668.92346173085,
+      "p": 0.0025,
+      "rank_pooled": null,
+      "predicted_skirt": null,
+      "min_g_adj": null
+    }
+  ],
+  "fly_early_passing_audit": [
+    {
+      "path": [
+        160
+      ],
+      "k": 5,
+      "unique_sets": 4716,
+      "ordered_embeddings": 4716,
+      "mni": 36,
+      "role_distinct_counts": [
+        36,
+        66,
+        37,
+        123,
+        97
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            20
+          ],
+          [
+            "PN-somato",
+            15
+          ]
+        ],
+        [
+          [
+            "PN",
+            46
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ],
+        [
+          [
+            "LN",
+            21
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ],
+        [
+          [
+            "PN",
+            81
+          ],
+          [
+            "PN-somato",
+            33
+          ]
+        ],
+        [
+          [
+            "PN",
+            37
+          ],
+          [
+            "LN",
+            32
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 374,
+        "right_only": 3113,
+        "bilateral": 1229,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        160
+      ],
+      "kind": "peak",
+      "observed": 4716,
+      "expected": 943.8919459729865,
+      "excess": 3772.1080540270136,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        12
+      ],
+      "k": 5,
+      "unique_sets": 1969,
+      "ordered_embeddings": 1969,
+      "mni": 44,
+      "role_distinct_counts": [
+        45,
+        86,
+        44,
+        136,
+        119
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            24
+          ],
+          [
+            "PN-somato",
+            19
+          ]
+        ],
+        [
+          [
+            "PN",
+            55
+          ],
+          [
+            "PN-somato",
+            19
+          ]
+        ],
+        [
+          [
+            "LN",
+            25
+          ],
+          [
+            "PN-somato",
+            18
+          ]
+        ],
+        [
+          [
+            "PN",
+            75
+          ],
+          [
+            "PN-somato",
+            46
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            61
+          ],
+          [
+            "LN",
+            42
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 127,
+        "right_only": 652,
+        "bilateral": 1190,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        12
+      ],
+      "kind": "peak",
+      "observed": 1969,
+      "expected": 882.4697348674338,
+      "excess": 1086.5302651325662,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        3
+      ],
+      "k": 5,
+      "unique_sets": 1850,
+      "ordered_embeddings": 1850,
+      "mni": 45,
+      "role_distinct_counts": [
+        47,
+        71,
+        45,
+        194,
+        115
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            29
+          ],
+          [
+            "PN-somato",
+            17
+          ]
+        ],
+        [
+          [
+            "PN",
+            41
+          ],
+          [
+            "PN-somato",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            26
+          ],
+          [
+            "PN-somato",
+            18
+          ]
+        ],
+        [
+          [
+            "PN",
+            112
+          ],
+          [
+            "PN-somato",
+            59
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            49
+          ],
+          [
+            "LN",
+            39
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 187,
+        "right_only": 798,
+        "bilateral": 865,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        3
+      ],
+      "kind": "peak",
+      "observed": 1850,
+      "expected": 935.2476238119059,
+      "excess": 914.7523761880941,
+      "p": 0.005
+    },
+    {
+      "path": [
+        5
+      ],
+      "k": 5,
+      "unique_sets": 1235,
+      "ordered_embeddings": 1235,
+      "mni": 32,
+      "role_distinct_counts": [
+        34,
+        48,
+        32,
+        150,
+        49
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            21
+          ],
+          [
+            "PN-somato",
+            12
+          ]
+        ],
+        [
+          [
+            "PN",
+            24
+          ],
+          [
+            "PN-somato",
+            12
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            12
+          ]
+        ],
+        [
+          [
+            "PN",
+            83
+          ],
+          [
+            "PN-somato",
+            42
+          ]
+        ],
+        [
+          [
+            "PN",
+            24
+          ],
+          [
+            "LN",
+            13
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 493,
+        "right_only": 276,
+        "bilateral": 466,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        5
+      ],
+      "kind": "peak",
+      "observed": 1235,
+      "expected": 292.6678339169585,
+      "excess": 942.3321660830416,
+      "p": 0.005
+    },
+    {
+      "path": [
+        20
+      ],
+      "k": 5,
+      "unique_sets": 456,
+      "ordered_embeddings": 456,
+      "mni": 12,
+      "role_distinct_counts": [
+        15,
+        32,
+        12,
+        80,
+        16
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            11
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ],
+          [
+            "PN-somato",
+            12
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            8
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            37
+          ],
+          [
+            "PN-somato",
+            35
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            11
+          ],
+          [
+            "LN",
+            5
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 8,
+        "right_only": 150,
+        "bilateral": 298,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        20
+      ],
+      "kind": "peak",
+      "observed": 456,
+      "expected": 45.44622311155578,
+      "excess": 410.55377688844425,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65
+      ],
+      "k": 5,
+      "unique_sets": 381,
+      "ordered_embeddings": 381,
+      "mni": 12,
+      "role_distinct_counts": [
+        12,
+        32,
+        15,
+        71,
+        16
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            8
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ],
+          [
+            "PN-somato",
+            12
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            11
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            35
+          ],
+          [
+            "PN",
+            34
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            11
+          ],
+          [
+            "LN",
+            5
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 10,
+        "right_only": 92,
+        "bilateral": 279,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [],
+      "step": [
+        65
+      ],
+      "kind": "peak",
+      "observed": 381,
+      "expected": 59.817408704352175,
+      "excess": 321.1825912956478,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        832
+      ],
+      "k": 6,
+      "unique_sets": 4861,
+      "ordered_embeddings": 4861,
+      "mni": 29,
+      "role_distinct_counts": [
+        29,
+        46,
+        30,
+        75,
+        31,
+        38
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            10
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            10
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 203,
+        "right_only": 3418,
+        "bilateral": 1240,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160
+      ],
+      "step": [
+        832
+      ],
+      "kind": "peak",
+      "observed": 4861,
+      "expected": 474.1495747873937,
+      "excess": 4386.850425212607,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        336
+      ],
+      "k": 6,
+      "unique_sets": 4861,
+      "ordered_embeddings": 4861,
+      "mni": 29,
+      "role_distinct_counts": [
+        29,
+        46,
+        30,
+        75,
+        38,
+        31
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            10
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            10
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 203,
+        "right_only": 3418,
+        "bilateral": 1240,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160
+      ],
+      "step": [
+        336
+      ],
+      "kind": "peak",
+      "observed": 4861,
+      "expected": 475.7713856928464,
+      "excess": 4385.228614307153,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        12,
+        640
+      ],
+      "k": 6,
+      "unique_sets": 3604,
+      "ordered_embeddings": 3604,
+      "mni": 29,
+      "role_distinct_counts": [
+        30,
+        67,
+        29,
+        99,
+        58,
+        99
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            15
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ],
+        [
+          [
+            "PN",
+            48
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ],
+        [
+          [
+            "LN",
+            17
+          ],
+          [
+            "PN-somato",
+            11
+          ]
+        ],
+        [
+          [
+            "PN",
+            60
+          ],
+          [
+            "PN-somato",
+            27
+          ]
+        ],
+        [
+          [
+            "LN",
+            29
+          ],
+          [
+            "PN-somato",
+            28
+          ]
+        ],
+        [
+          [
+            "PN",
+            56
+          ],
+          [
+            "PN-somato",
+            30
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 164,
+        "right_only": 1371,
+        "bilateral": 2069,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        12
+      ],
+      "step": [
+        640
+      ],
+      "kind": "peak",
+      "observed": 3604,
+      "expected": 1906.3541770885442,
+      "excess": 1697.6458229114558,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        12,
+        320
+      ],
+      "k": 6,
+      "unique_sets": 3159,
+      "ordered_embeddings": 3159,
+      "mni": 28,
+      "role_distinct_counts": [
+        28,
+        55,
+        28,
+        81,
+        61,
+        78
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            15
+          ],
+          [
+            "PN-somato",
+            13
+          ]
+        ],
+        [
+          [
+            "PN",
+            39
+          ],
+          [
+            "PN-somato",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ],
+          [
+            "PN-somato",
+            11
+          ]
+        ],
+        [
+          [
+            "PN",
+            51
+          ],
+          [
+            "PN-somato",
+            27
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            31
+          ],
+          [
+            "LN",
+            30
+          ]
+        ],
+        [
+          [
+            "LN",
+            28
+          ],
+          [
+            "PN-somato",
+            25
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 130,
+        "right_only": 1560,
+        "bilateral": 1469,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        12
+      ],
+      "step": [
+        320
+      ],
+      "kind": "peak",
+      "observed": 3159,
+      "expected": 653.8224112056027,
+      "excess": 2505.1775887943973,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        12,
+        3
+      ],
+      "k": 6,
+      "unique_sets": 1599,
+      "ordered_embeddings": 1599,
+      "mni": 36,
+      "role_distinct_counts": [
+        36,
+        64,
+        37,
+        112,
+        106,
+        104
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            20
+          ],
+          [
+            "PN-somato",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            36
+          ],
+          [
+            "PN-somato",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            17
+          ]
+        ],
+        [
+          [
+            "PN",
+            59
+          ],
+          [
+            "PN-somato",
+            40
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            55
+          ],
+          [
+            "LN",
+            36
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            46
+          ],
+          [
+            "LN",
+            33
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 102,
+        "right_only": 443,
+        "bilateral": 1054,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        12
+      ],
+      "step": [
+        3
+      ],
+      "kind": "peak",
+      "observed": 1599,
+      "expected": 847.4527263631816,
+      "excess": 751.5472736368184,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        20,
+        672
+      ],
+      "k": 6,
+      "unique_sets": 956,
+      "ordered_embeddings": 956,
+      "mni": 6,
+      "role_distinct_counts": [
+        8,
+        22,
+        6,
+        54,
+        8,
+        20
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            4
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            15
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            3
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            31
+          ],
+          [
+            "PN-somato",
+            18
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            4
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            12
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 10,
+        "right_only": 486,
+        "bilateral": 460,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        20
+      ],
+      "step": [
+        672
+      ],
+      "kind": "peak",
+      "observed": 956,
+      "expected": 19.50825412706353,
+      "excess": 936.4917458729365,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        20,
+        320
+      ],
+      "k": 6,
+      "unique_sets": 773,
+      "ordered_embeddings": 773,
+      "mni": 10,
+      "role_distinct_counts": [
+        11,
+        25,
+        10,
+        39,
+        12,
+        46
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            7
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            17
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            6
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            27
+          ],
+          [
+            "PN-somato",
+            11
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            7
+          ],
+          [
+            "LN",
+            5
+          ]
+        ],
+        [
+          [
+            "LN",
+            21
+          ],
+          [
+            "PN-somato",
+            17
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 10,
+        "right_only": 359,
+        "bilateral": 404,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        20
+      ],
+      "step": [
+        320
+      ],
+      "kind": "peak",
+      "observed": 773,
+      "expected": 108.10055027513756,
+      "excess": 664.8994497248624,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320
+      ],
+      "k": 6,
+      "unique_sets": 750,
+      "ordered_embeddings": 750,
+      "mni": 9,
+      "role_distinct_counts": [
+        9,
+        25,
+        9,
+        39,
+        12,
+        48
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            5
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            17
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            5
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            28
+          ],
+          [
+            "PN-somato",
+            10
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            7
+          ],
+          [
+            "LN",
+            5
+          ]
+        ],
+        [
+          [
+            "LN",
+            25
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 7,
+        "right_only": 201,
+        "bilateral": 542,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_deep16.json",
+      "parent": [
+        65
+      ],
+      "step": [
+        320
+      ],
+      "kind": "peak",
+      "observed": 750,
+      "expected": 86.59329664832416,
+      "excess": 663.4067033516758,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        672
+      ],
+      "k": 6,
+      "unique_sets": 652,
+      "ordered_embeddings": 652,
+      "mni": 7,
+      "role_distinct_counts": [
+        7,
+        23,
+        9,
+        40,
+        10,
+        21
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            4
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            15
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            5
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            24
+          ],
+          [
+            "PN-somato",
+            14
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            6
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            12
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 10,
+        "right_only": 254,
+        "bilateral": 388,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_deep16.json",
+      "parent": [
+        65
+      ],
+      "step": [
+        672
+      ],
+      "kind": "peak",
+      "observed": 652,
+      "expected": 18.990495247623812,
+      "excess": 633.0095047523762,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544
+      ],
+      "k": 6,
+      "unique_sets": 429,
+      "ordered_embeddings": 429,
+      "mni": 7,
+      "role_distinct_counts": [
+        7,
+        21,
+        9,
+        40,
+        9,
+        21
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            4
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            15
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            5
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            27
+          ],
+          [
+            "PN-somato",
+            11
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            5
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 34,
+        "right_only": 185,
+        "bilateral": 210,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 9,
+        "density": 0.3,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_deep16.json",
+      "parent": [
+        65
+      ],
+      "step": [
+        544
+      ],
+      "kind": "shoulder",
+      "observed": 429,
+      "expected": 62.02451225612806,
+      "excess": 366.97548774387195,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        832,
+        48
+      ],
+      "k": 7,
+      "unique_sets": 62636,
+      "ordered_embeddings": 62636,
+      "mni": 29,
+      "role_distinct_counts": [
+        29,
+        45,
+        30,
+        74,
+        30,
+        34,
+        152
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            10
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            7
+          ]
+        ],
+        [
+          [
+            "PN",
+            90
+          ],
+          [
+            "PN-somato",
+            39
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 2429,
+        "right_only": 40216,
+        "bilateral": 19991,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160,
+        832
+      ],
+      "step": [
+        48
+      ],
+      "kind": "peak",
+      "observed": 62636,
+      "expected": 40990.643821910955,
+      "excess": 21645.356178089045,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        336,
+        48
+      ],
+      "k": 7,
+      "unique_sets": 62636,
+      "ordered_embeddings": 62636,
+      "mni": 29,
+      "role_distinct_counts": [
+        29,
+        45,
+        30,
+        74,
+        34,
+        30,
+        152
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            10
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "PN",
+            90
+          ],
+          [
+            "PN-somato",
+            39
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 2429,
+        "right_only": 40216,
+        "bilateral": 19991,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160,
+        336
+      ],
+      "step": [
+        48
+      ],
+      "kind": "peak",
+      "observed": 62636,
+      "expected": 40959.45322661331,
+      "excess": 21676.546773386694,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        832,
+        320
+      ],
+      "k": 7,
+      "unique_sets": 11667,
+      "ordered_embeddings": 11667,
+      "mni": 25,
+      "role_distinct_counts": [
+        25,
+        44,
+        26,
+        73,
+        31,
+        38,
+        62
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            10
+          ]
+        ],
+        [
+          [
+            "PN",
+            50
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 159,
+        "right_only": 6116,
+        "bilateral": 5392,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160,
+        832
+      ],
+      "step": [
+        320
+      ],
+      "kind": "peak",
+      "observed": 11667,
+      "expected": 5383.868934467234,
+      "excess": 6283.131065532766,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        160,
+        336,
+        320
+      ],
+      "k": 7,
+      "unique_sets": 11667,
+      "ordered_embeddings": 11667,
+      "mni": 25,
+      "role_distinct_counts": [
+        25,
+        44,
+        26,
+        73,
+        38,
+        31,
+        62
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "PN",
+            35
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "LN",
+            19
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "PN",
+            62
+          ],
+          [
+            "PN-somato",
+            7
+          ]
+        ],
+        [
+          [
+            "LN",
+            22
+          ],
+          [
+            "PN",
+            10
+          ]
+        ],
+        [
+          [
+            "LN",
+            23
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ],
+        [
+          [
+            "PN",
+            50
+          ],
+          [
+            "PN-somato",
+            6
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 159,
+        "right_only": 6116,
+        "bilateral": 5392,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602.json",
+      "parent": [
+        160,
+        336
+      ],
+      "step": [
+        320
+      ],
+      "kind": "peak",
+      "observed": 11667,
+      "expected": 5397.129064532266,
+      "excess": 6269.870935467734,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544,
+        1344
+      ],
+      "k": 7,
+      "unique_sets": 1357,
+      "ordered_embeddings": 1357,
+      "mni": 4,
+      "role_distinct_counts": [
+        4,
+        18,
+        6,
+        27,
+        6,
+        18,
+        18
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "PN",
+            15
+          ],
+          [
+            "PN-somato",
+            2
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ],
+          [
+            "PN-somato",
+            2
+          ]
+        ],
+        [
+          [
+            "PN",
+            24
+          ],
+          [
+            "LN",
+            2
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ],
+          [
+            "PN-somato",
+            2
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            12
+          ],
+          [
+            "PN-somato",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 68,
+        "right_only": 482,
+        "bilateral": 807,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        544
+      ],
+      "step": [
+        1344
+      ],
+      "kind": "peak",
+      "observed": 1357,
+      "expected": 39.230115057528764,
+      "excess": 1317.7698849424712,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320,
+        1344
+      ],
+      "k": 7,
+      "unique_sets": 1168,
+      "ordered_embeddings": 1168,
+      "mni": 6,
+      "role_distinct_counts": [
+        6,
+        17,
+        6,
+        23,
+        8,
+        42,
+        17
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "PN-somato",
+            3
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ],
+          [
+            "PN-somato",
+            3
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            3
+          ],
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            17
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ],
+        [
+          [
+            "PN-somato",
+            4
+          ],
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "LN",
+            24
+          ],
+          [
+            "PN-somato",
+            9
+          ]
+        ],
+        [
+          [
+            "PN",
+            10
+          ],
+          [
+            "PN-somato",
+            5
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 8,
+        "right_only": 394,
+        "bilateral": 766,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        320
+      ],
+      "step": [
+        1344
+      ],
+      "kind": "peak",
+      "observed": 1168,
+      "expected": 32.31615807903952,
+      "excess": 1135.6838419209605,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544,
+        2688
+      ],
+      "k": 7,
+      "unique_sets": 559,
+      "ordered_embeddings": 559,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        18,
+        4,
+        11,
+        17
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "LN",
+            17
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 24,
+        "right_only": 304,
+        "bilateral": 231,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        544
+      ],
+      "step": [
+        2688
+      ],
+      "kind": "shoulder",
+      "observed": 559,
+      "expected": 10.872936468234117,
+      "excess": 548.1270635317659,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320,
+        1120
+      ],
+      "k": 7,
+      "unique_sets": 559,
+      "ordered_embeddings": 559,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        18,
+        4,
+        17,
+        11
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "LN",
+            17
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 24,
+        "right_only": 304,
+        "bilateral": 231,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 12,
+        "density": 0.2857,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        320
+      ],
+      "step": [
+        1120
+      ],
+      "kind": "peak",
+      "observed": 559,
+      "expected": 11.424212106053027,
+      "excess": 547.575787893947,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        672,
+        2688
+      ],
+      "k": 7,
+      "unique_sets": 535,
+      "ordered_embeddings": 535,
+      "mni": 4,
+      "role_distinct_counts": [
+        4,
+        15,
+        5,
+        20,
+        5,
+        13,
+        19
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "PN",
+            14
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "PN",
+            12
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ],
+        [
+          [
+            "LN",
+            18
+          ],
+          [
+            "PN-somato",
+            1
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 6,
+        "right_only": 242,
+        "bilateral": 287,
+        "other": 0
+      },
+      "topology": {
+        "k": 7,
+        "edges": 13,
+        "density": 0.3095,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_deep16.json",
+      "parent": [
+        65,
+        672
+      ],
+      "step": [
+        2688
+      ],
+      "kind": "shoulder",
+      "observed": 535,
+      "expected": 13.66383191595798,
+      "excess": 521.336168084042,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544,
+        2688,
+        576
+      ],
+      "k": 8,
+      "unique_sets": 2487,
+      "ordered_embeddings": 2487,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        18,
+        4,
+        11,
+        16,
+        20
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            20
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 43,
+        "right_only": 1393,
+        "bilateral": 1051,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 14,
+        "density": 0.25,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        544,
+        2688
+      ],
+      "step": [
+        576
+      ],
+      "kind": "peak",
+      "observed": 2487,
+      "expected": 494.73636818409204,
+      "excess": 1992.263631815908,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320,
+        1120,
+        544
+      ],
+      "k": 8,
+      "unique_sets": 2487,
+      "ordered_embeddings": 2487,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        18,
+        4,
+        16,
+        11,
+        20
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            18
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "PN",
+            20
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 43,
+        "right_only": 1393,
+        "bilateral": 1051,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 14,
+        "density": 0.25,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        320,
+        1120
+      ],
+      "step": [
+        544
+      ],
+      "kind": "peak",
+      "observed": 2487,
+      "expected": 509.78939469734865,
+      "excess": 1977.2106053026514,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        672,
+        2688,
+        576
+      ],
+      "k": 8,
+      "unique_sets": 2243,
+      "ordered_embeddings": 2243,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        14,
+        4,
+        19,
+        4,
+        12,
+        16,
+        20
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            14
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            12
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            20
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 10,
+        "right_only": 841,
+        "bilateral": 1392,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 15,
+        "density": 0.2679,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_deep16.json",
+      "parent": [
+        65,
+        672,
+        2688
+      ],
+      "step": [
+        576
+      ],
+      "kind": "peak",
+      "observed": 2243,
+      "expected": 451.58379189594797,
+      "excess": 1791.416208104052,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544,
+        2688,
+        2688
+      ],
+      "k": 8,
+      "unique_sets": 1146,
+      "ordered_embeddings": 1146,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        16,
+        4,
+        11,
+        16,
+        12
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            16
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            10
+          ],
+          [
+            "LN",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 23,
+        "right_only": 519,
+        "bilateral": 604,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 15,
+        "density": 0.2679,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        544,
+        2688
+      ],
+      "step": [
+        2688
+      ],
+      "kind": "peak",
+      "observed": 1146,
+      "expected": 27.418209104552275,
+      "excess": 1118.5817908954477,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320,
+        1120,
+        2688
+      ],
+      "k": 8,
+      "unique_sets": 1146,
+      "ordered_embeddings": 1146,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        16,
+        4,
+        16,
+        11,
+        12
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            16
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "LN",
+            16
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "PN",
+            10
+          ],
+          [
+            "LN",
+            2
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 23,
+        "right_only": 519,
+        "bilateral": 604,
+        "other": 0
+      },
+      "topology": {
+        "k": 8,
+        "edges": 15,
+        "density": 0.2679,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        320,
+        1120
+      ],
+      "step": [
+        2688
+      ],
+      "kind": "peak",
+      "observed": 1146,
+      "expected": 27.263131565782892,
+      "excess": 1118.736868434217,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        544,
+        2688,
+        2688,
+        1088
+      ],
+      "k": 9,
+      "unique_sets": 5094,
+      "ordered_embeddings": 5094,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        16,
+        4,
+        11,
+        15,
+        12,
+        19
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            16
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "LN",
+            15
+          ]
+        ],
+        [
+          [
+            "PN",
+            10
+          ],
+          [
+            "LN",
+            2
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 42,
+        "right_only": 2103,
+        "bilateral": 2949,
+        "other": 0
+      },
+      "topology": {
+        "k": 9,
+        "edges": 17,
+        "density": 0.2361,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        544,
+        2688,
+        2688
+      ],
+      "step": [
+        1088
+      ],
+      "kind": "peak",
+      "observed": 5094,
+      "expected": 894.5827913956979,
+      "excess": 4199.417208604302,
+      "p": 0.0025
+    },
+    {
+      "path": [
+        65,
+        320,
+        1120,
+        2688,
+        1056
+      ],
+      "k": 9,
+      "unique_sets": 5094,
+      "ordered_embeddings": 5094,
+      "mni": 3,
+      "role_distinct_counts": [
+        3,
+        13,
+        3,
+        16,
+        4,
+        15,
+        11,
+        12,
+        19
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            13
+          ]
+        ],
+        [
+          [
+            "LN",
+            3
+          ]
+        ],
+        [
+          [
+            "PN",
+            16
+          ]
+        ],
+        [
+          [
+            "LN",
+            4
+          ]
+        ],
+        [
+          [
+            "LN",
+            15
+          ]
+        ],
+        [
+          [
+            "PN",
+            11
+          ]
+        ],
+        [
+          [
+            "PN",
+            10
+          ],
+          [
+            "LN",
+            2
+          ]
+        ],
+        [
+          [
+            "PN",
+            19
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 42,
+        "right_only": 2103,
+        "bilateral": 2949,
+        "other": 0
+      },
+      "topology": {
+        "k": 9,
+        "edges": 17,
+        "density": 0.2361,
+        "reciprocal_pairs": 1,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      },
+      "source": "fly_early_602_beam3.json",
+      "parent": [
+        65,
+        320,
+        1120,
+        2688
+      ],
+      "step": [
+        1056
+      ],
+      "kind": "peak",
+      "observed": 5094,
+      "expected": 895.8939469734868,
+      "excess": 4198.106053026513,
+      "p": 0.0025
+    }
+  ],
+  "worm_passing_audit": [
+    {
+      "path": [
+        3,
+        7
+      ],
+      "k": 6,
+      "unique_sets": 485,
+      "ordered_embeddings": 970,
+      "mni": 7,
+      "role_distinct_counts": [
+        7,
+        7,
+        8,
+        8,
+        42,
+        20
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "I",
+            7
+          ]
+        ],
+        [
+          [
+            "I",
+            7
+          ]
+        ],
+        [
+          [
+            "I",
+            5
+          ],
+          [
+            "M",
+            3
+          ]
+        ],
+        [
+          [
+            "I",
+            5
+          ],
+          [
+            "M",
+            3
+          ]
+        ],
+        [
+          [
+            "M",
+            38
+          ],
+          [
+            "I",
+            3
+          ]
+        ],
+        [
+          [
+            "M",
+            20
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 0,
+        "bilateral": 485,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 17,
+        "density": 0.5667,
+        "reciprocal_pairs": 6,
+        "max_scc": 4,
+        "nontrivial_sccs": 1
+      }
+    },
+    {
+      "path": [
+        5
+      ],
+      "k": 5,
+      "unique_sets": 61466,
+      "ordered_embeddings": 61466,
+      "mni": 81,
+      "role_distinct_counts": [
+        81,
+        93,
+        84,
+        177,
+        101
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "I",
+            41
+          ],
+          [
+            "S",
+            23
+          ]
+        ],
+        [
+          [
+            "I",
+            46
+          ],
+          [
+            "S",
+            36
+          ]
+        ],
+        [
+          [
+            "I",
+            41
+          ],
+          [
+            "S",
+            28
+          ]
+        ],
+        [
+          [
+            "S",
+            69
+          ],
+          [
+            "I",
+            67
+          ]
+        ],
+        [
+          [
+            "M",
+            55
+          ],
+          [
+            "I",
+            38
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 2516,
+        "right_only": 4187,
+        "bilateral": 54763,
+        "other": 0
+      },
+      "topology": {
+        "k": 5,
+        "edges": 7,
+        "density": 0.35,
+        "reciprocal_pairs": 1,
+        "max_scc": 2,
+        "nontrivial_sccs": 1
+      }
+    },
+    {
+      "path": [
+        1,
+        549
+      ],
+      "k": 6,
+      "unique_sets": 468,
+      "ordered_embeddings": 468,
+      "mni": 1,
+      "role_distinct_counts": [
+        1,
+        9,
+        3,
+        13,
+        2,
+        4
+      ],
+      "obligatory_roles": [
+        0
+      ],
+      "role_top_types": [
+        [
+          [
+            "I",
+            1
+          ]
+        ],
+        [
+          [
+            "I",
+            9
+          ]
+        ],
+        [
+          [
+            "I",
+            3
+          ]
+        ],
+        [
+          [
+            "I",
+            13
+          ]
+        ],
+        [
+          [
+            "I",
+            2
+          ]
+        ],
+        [
+          [
+            "I",
+            4
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 0,
+        "right_only": 19,
+        "bilateral": 449,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 2,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      }
+    },
+    {
+      "path": [
+        5,
+        545
+      ],
+      "k": 6,
+      "unique_sets": 404,
+      "ordered_embeddings": 404,
+      "mni": 5,
+      "role_distinct_counts": [
+        5,
+        15,
+        12,
+        18,
+        7,
+        13
+      ],
+      "obligatory_roles": [],
+      "role_top_types": [
+        [
+          [
+            "I",
+            5
+          ]
+        ],
+        [
+          [
+            "I",
+            15
+          ]
+        ],
+        [
+          [
+            "I",
+            12
+          ]
+        ],
+        [
+          [
+            "I",
+            18
+          ]
+        ],
+        [
+          [
+            "I",
+            7
+          ]
+        ],
+        [
+          [
+            "I",
+            13
+          ]
+        ]
+      ],
+      "hemisphere": {
+        "left_only": 3,
+        "right_only": 0,
+        "bilateral": 401,
+        "other": 0
+      },
+      "topology": {
+        "k": 6,
+        "edges": 10,
+        "density": 0.3333,
+        "reciprocal_pairs": 2,
+        "max_scc": 3,
+        "nontrivial_sccs": 1
+      }
+    }
+  ],
+  "confirmatory_fly_whole": [
+    {
+      "label": "fly_k6_peak_(7,15)",
+      "parent": [],
+      "step": [
+        7,
+        15
+      ],
+      "k": 6,
+      "kind": "peak",
+      "observed": 558,
+      "confirm_expected": 0.0,
+      "confirm_sd": 0.0,
+      "confirm_max_null": 0,
+      "confirm_excess": 558.0,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15
+        ],
+        "k": 6,
+        "unique_sets": 558,
+        "ordered_embeddings": 3348,
+        "mni": 5,
+        "role_distinct_counts": [
+          6,
+          6,
+          6,
+          5,
+          29,
+          16
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              10
+            ],
+            [
+              "CN",
+              5
+            ]
+          ],
+          [
+            [
+              "NA",
+              5
+            ],
+            [
+              "CN",
+              4
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 558,
+          "other": 0
+        },
+        "topology": {
+          "k": 6,
+          "edges": 19,
+          "density": 0.6333,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k6_shoulder_(112,224)",
+      "parent": [],
+      "step": [
+        112,
+        224
+      ],
+      "k": 6,
+      "kind": "shoulder",
+      "observed": 9463,
+      "confirm_expected": 0.4168,
+      "confirm_sd": 1.027,
+      "confirm_max_null": 9,
+      "confirm_excess": 9462.58,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          112,
+          224
+        ],
+        "k": 6,
+        "unique_sets": 9463,
+        "ordered_embeddings": 113556,
+        "mni": 2,
+        "role_distinct_counts": [
+          4,
+          4,
+          4,
+          2,
+          91,
+          91
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "KC",
+              89
+            ],
+            [
+              "MBIN",
+              1
+            ]
+          ],
+          [
+            [
+              "KC",
+              89
+            ],
+            [
+              "MBIN",
+              1
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 9463,
+          "other": 0
+        },
+        "topology": {
+          "k": 6,
+          "edges": 18,
+          "density": 0.6,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k7_shoulder_(7,15,3648)",
+      "parent": [
+        7,
+        15
+      ],
+      "step": [
+        3648
+      ],
+      "k": 7,
+      "kind": "shoulder",
+      "observed": 517,
+      "confirm_expected": 2.7876,
+      "confirm_sd": 2.3987,
+      "confirm_max_null": 13,
+      "confirm_excess": 514.21,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15,
+          3648
+        ],
+        "k": 7,
+        "unique_sets": 517,
+        "ordered_embeddings": 1034,
+        "mni": 4,
+        "role_distinct_counts": [
+          4,
+          6,
+          6,
+          4,
+          22,
+          15,
+          7
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "NA",
+              2
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              10
+            ],
+            [
+              "CN",
+              4
+            ]
+          ],
+          [
+            [
+              "NA",
+              5
+            ],
+            [
+              "CN",
+              4
+            ]
+          ],
+          [
+            [
+              "KC",
+              5
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 517,
+          "other": 0
+        },
+        "topology": {
+          "k": 7,
+          "edges": 23,
+          "density": 0.5476,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k7_shoulder_(48,224,55)",
+      "parent": [
+        48,
+        224
+      ],
+      "step": [
+        55
+      ],
+      "k": 7,
+      "kind": "shoulder",
+      "observed": 6405,
+      "confirm_expected": 0.0902,
+      "confirm_sd": 0.6869,
+      "confirm_max_null": 8,
+      "confirm_excess": 6404.91,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          48,
+          224,
+          55
+        ],
+        "k": 7,
+        "unique_sets": 6405,
+        "ordered_embeddings": 12810,
+        "mni": 2,
+        "role_distinct_counts": [
+          4,
+          4,
+          4,
+          2,
+          41,
+          75,
+          7
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "KC",
+              41
+            ]
+          ],
+          [
+            [
+              "KC",
+              75
+            ]
+          ],
+          [
+            [
+              "NA",
+              3
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 6405,
+          "other": 0
+        },
+        "topology": {
+          "k": 7,
+          "edges": 22,
+          "density": 0.5238,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k8_peak_(7,15,3648,67)",
+      "parent": [
+        7,
+        15,
+        3648
+      ],
+      "step": [
+        67
+      ],
+      "k": 8,
+      "kind": "peak",
+      "observed": 1479,
+      "confirm_expected": 16.1964,
+      "confirm_sd": 39.7892,
+      "confirm_max_null": 327,
+      "confirm_excess": 1462.8,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15,
+          3648,
+          67
+        ],
+        "k": 8,
+        "unique_sets": 1479,
+        "ordered_embeddings": 1479,
+        "mni": 3,
+        "role_distinct_counts": [
+          4,
+          4,
+          5,
+          4,
+          22,
+          14,
+          3,
+          9
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "NA",
+              2
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ],
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ],
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              10
+            ],
+            [
+              "CN",
+              4
+            ]
+          ],
+          [
+            [
+              "NA",
+              5
+            ],
+            [
+              "CN",
+              4
+            ]
+          ],
+          [
+            [
+              "MBON",
+              2
+            ],
+            [
+              "KC",
+              1
+            ]
+          ],
+          [
+            [
+              "pre-DN-VNC",
+              3
+            ],
+            [
+              "CN",
+              3
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 1479,
+          "other": 0
+        },
+        "topology": {
+          "k": 8,
+          "edges": 26,
+          "density": 0.4643,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k9_peak_(7,15,3648,67,47104)",
+      "parent": [
+        7,
+        15,
+        3648,
+        67
+      ],
+      "step": [
+        47104
+      ],
+      "k": 9,
+      "kind": "peak",
+      "observed": 4171,
+      "confirm_expected": 0.2986,
+      "confirm_sd": 1.0045,
+      "confirm_max_null": 8,
+      "confirm_excess": 4170.7,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15,
+          3648,
+          67,
+          47104
+        ],
+        "k": 9,
+        "unique_sets": 4171,
+        "ordered_embeddings": 4171,
+        "mni": 1,
+        "role_distinct_counts": [
+          1,
+          3,
+          3,
+          2,
+          19,
+          13,
+          2,
+          5,
+          13
+        ],
+        "obligatory_roles": [
+          0
+        ],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              1
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              10
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              5
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "pre-DN-VNC",
+              2
+            ],
+            [
+              "CN",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "MB-FFN",
+              3
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 4171,
+          "other": 0
+        },
+        "topology": {
+          "k": 9,
+          "edges": 30,
+          "density": 0.4167,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k10_shoulder_(7,15,3648,67,47104,326)",
+      "parent": [
+        7,
+        15,
+        3648,
+        67,
+        47104
+      ],
+      "step": [
+        326
+      ],
+      "k": 10,
+      "kind": "shoulder",
+      "observed": 2766,
+      "confirm_expected": 0.6854,
+      "confirm_sd": 8.782,
+      "confirm_max_null": 157,
+      "confirm_excess": 2765.31,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15,
+          3648,
+          67,
+          47104,
+          326
+        ],
+        "k": 10,
+        "unique_sets": 2766,
+        "ordered_embeddings": 2766,
+        "mni": 1,
+        "role_distinct_counts": [
+          1,
+          3,
+          3,
+          2,
+          18,
+          12,
+          2,
+          5,
+          10,
+          2
+        ],
+        "obligatory_roles": [
+          0
+        ],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              1
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              9
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              4
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "pre-DN-VNC",
+              2
+            ],
+            [
+              "CN",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "MB-FFN",
+              2
+            ]
+          ],
+          [
+            [
+              "CN",
+              1
+            ],
+            [
+              "pre-DN-VNC",
+              1
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 2766,
+          "other": 0
+        },
+        "topology": {
+          "k": 10,
+          "edges": 34,
+          "density": 0.3778,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_k11_peak_(7,15,3648,67,47104,326,7168)",
+      "parent": [
+        7,
+        15,
+        3648,
+        67,
+        47104,
+        326
+      ],
+      "step": [
+        7168
+      ],
+      "k": 11,
+      "kind": "peak",
+      "observed": 150902,
+      "confirm_expected": 1334.7134,
+      "confirm_sd": 1389.7647,
+      "confirm_max_null": 7361,
+      "confirm_excess": 149567.29,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.016,
+      "draws": 499,
+      "seed": 99991,
+      "embedding_audit": {
+        "path": [
+          7,
+          15,
+          3648,
+          67,
+          47104,
+          326,
+          7168
+        ],
+        "k": 11,
+        "unique_sets": 150902,
+        "ordered_embeddings": 150902,
+        "mni": 1,
+        "role_distinct_counts": [
+          1,
+          3,
+          3,
+          2,
+          18,
+          12,
+          2,
+          5,
+          10,
+          2,
+          91
+        ],
+        "obligatory_roles": [
+          0
+        ],
+        "role_top_types": [
+          [
+            [
+              "MBON",
+              1
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              2
+            ]
+          ],
+          [
+            [
+              "NA",
+              9
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "NA",
+              4
+            ],
+            [
+              "CN",
+              3
+            ]
+          ],
+          [
+            [
+              "MBON",
+              2
+            ]
+          ],
+          [
+            [
+              "pre-DN-VNC",
+              2
+            ],
+            [
+              "CN",
+              2
+            ]
+          ],
+          [
+            [
+              "MBON",
+              4
+            ],
+            [
+              "MB-FFN",
+              2
+            ]
+          ],
+          [
+            [
+              "CN",
+              1
+            ],
+            [
+              "pre-DN-VNC",
+              1
+            ]
+          ],
+          [
+            [
+              "KC",
+              89
+            ],
+            [
+              "MBIN",
+              1
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 150902,
+          "other": 0
+        },
+        "topology": {
+          "k": 11,
+          "edges": 37,
+          "density": 0.3364,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    }
+  ],
+  "confirmatory_fly_early": [
+    {
+      "label": "fly_early_k6_shoulder_(65,544)",
+      "parent": [
+        65
+      ],
+      "step": [
+        544
+      ],
+      "k": 6,
+      "kind": "shoulder",
+      "observed": 429,
+      "confirm_expected": 64.3888,
+      "confirm_sd": 51.4612,
+      "confirm_max_null": 273,
+      "confirm_excess": 364.61,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.008,
+      "draws": 499,
+      "seed": 99992,
+      "embedding_audit": {
+        "path": [
+          65,
+          544
+        ],
+        "k": 6,
+        "unique_sets": 429,
+        "ordered_embeddings": 429,
+        "mni": 7,
+        "role_distinct_counts": [
+          7,
+          21,
+          9,
+          40,
+          9,
+          21
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "PN-somato",
+              4
+            ],
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              15
+            ],
+            [
+              "PN-somato",
+              5
+            ]
+          ],
+          [
+            [
+              "PN-somato",
+              5
+            ],
+            [
+              "LN",
+              4
+            ]
+          ],
+          [
+            [
+              "PN",
+              27
+            ],
+            [
+              "PN-somato",
+              11
+            ]
+          ],
+          [
+            [
+              "PN-somato",
+              5
+            ],
+            [
+              "LN",
+              4
+            ]
+          ],
+          [
+            [
+              "PN",
+              13
+            ],
+            [
+              "PN-somato",
+              5
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 34,
+          "right_only": 185,
+          "bilateral": 210,
+          "other": 0
+        },
+        "topology": {
+          "k": 6,
+          "edges": 9,
+          "density": 0.3,
+          "reciprocal_pairs": 1,
+          "max_scc": 3,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_early_k7_shoulder_(65,544,2688)",
+      "parent": [
+        65,
+        544
+      ],
+      "step": [
+        2688
+      ],
+      "k": 7,
+      "kind": "shoulder",
+      "observed": 559,
+      "confirm_expected": 10.523,
+      "confirm_sd": 6.5065,
+      "confirm_max_null": 44,
+      "confirm_excess": 548.48,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.008,
+      "draws": 499,
+      "seed": 99992,
+      "embedding_audit": {
+        "path": [
+          65,
+          544,
+          2688
+        ],
+        "k": 7,
+        "unique_sets": 559,
+        "ordered_embeddings": 559,
+        "mni": 3,
+        "role_distinct_counts": [
+          3,
+          13,
+          3,
+          18,
+          4,
+          11,
+          17
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              13
+            ]
+          ],
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              18
+            ]
+          ],
+          [
+            [
+              "LN",
+              4
+            ]
+          ],
+          [
+            [
+              "PN",
+              11
+            ]
+          ],
+          [
+            [
+              "LN",
+              17
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 24,
+          "right_only": 304,
+          "bilateral": 231,
+          "other": 0
+        },
+        "topology": {
+          "k": 7,
+          "edges": 12,
+          "density": 0.2857,
+          "reciprocal_pairs": 1,
+          "max_scc": 3,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_early_k8_peak_(65,544,2688,2688)",
+      "parent": [
+        65,
+        544,
+        2688
+      ],
+      "step": [
+        2688
+      ],
+      "k": 8,
+      "kind": "peak",
+      "observed": 1146,
+      "confirm_expected": 28.7555,
+      "confirm_sd": 60.2719,
+      "confirm_max_null": 312,
+      "confirm_excess": 1117.24,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.008,
+      "draws": 499,
+      "seed": 99992,
+      "embedding_audit": {
+        "path": [
+          65,
+          544,
+          2688,
+          2688
+        ],
+        "k": 8,
+        "unique_sets": 1146,
+        "ordered_embeddings": 1146,
+        "mni": 3,
+        "role_distinct_counts": [
+          3,
+          13,
+          3,
+          16,
+          4,
+          11,
+          16,
+          12
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              13
+            ]
+          ],
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              16
+            ]
+          ],
+          [
+            [
+              "LN",
+              4
+            ]
+          ],
+          [
+            [
+              "PN",
+              11
+            ]
+          ],
+          [
+            [
+              "LN",
+              16
+            ]
+          ],
+          [
+            [
+              "PN",
+              10
+            ],
+            [
+              "LN",
+              2
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 23,
+          "right_only": 519,
+          "bilateral": 604,
+          "other": 0
+        },
+        "topology": {
+          "k": 8,
+          "edges": 15,
+          "density": 0.2679,
+          "reciprocal_pairs": 1,
+          "max_scc": 3,
+          "nontrivial_sccs": 1
+        }
+      }
+    },
+    {
+      "label": "fly_early_k9_peak_(65,544,2688,2688,1088)",
+      "parent": [
+        65,
+        544,
+        2688,
+        2688
+      ],
+      "step": [
+        1088
+      ],
+      "k": 9,
+      "kind": "peak",
+      "observed": 5094,
+      "confirm_expected": 885.5351,
+      "confirm_sd": 456.3642,
+      "confirm_max_null": 2414,
+      "confirm_excess": 4208.46,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.008,
+      "draws": 499,
+      "seed": 99992,
+      "embedding_audit": {
+        "path": [
+          65,
+          544,
+          2688,
+          2688,
+          1088
+        ],
+        "k": 9,
+        "unique_sets": 5094,
+        "ordered_embeddings": 5094,
+        "mni": 3,
+        "role_distinct_counts": [
+          3,
+          13,
+          3,
+          16,
+          4,
+          11,
+          15,
+          12,
+          19
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              13
+            ]
+          ],
+          [
+            [
+              "LN",
+              3
+            ]
+          ],
+          [
+            [
+              "PN",
+              16
+            ]
+          ],
+          [
+            [
+              "LN",
+              4
+            ]
+          ],
+          [
+            [
+              "PN",
+              11
+            ]
+          ],
+          [
+            [
+              "LN",
+              15
+            ]
+          ],
+          [
+            [
+              "PN",
+              10
+            ],
+            [
+              "LN",
+              2
+            ]
+          ],
+          [
+            [
+              "PN",
+              19
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 42,
+          "right_only": 2103,
+          "bilateral": 2949,
+          "other": 0
+        },
+        "topology": {
+          "k": 9,
+          "edges": 17,
+          "density": 0.2361,
+          "reciprocal_pairs": 1,
+          "max_scc": 3,
+          "nontrivial_sccs": 1
+        }
+      }
+    }
+  ],
+  "confirmatory_worm_whole": [
+    {
+      "label": "worm_whole_k6_peak_(3,7)",
+      "parent": [],
+      "step": [
+        3,
+        7
+      ],
+      "k": 6,
+      "kind": "peak",
+      "observed": 485,
+      "confirm_expected": 27.9619,
+      "confirm_sd": 16.4317,
+      "confirm_max_null": 92,
+      "confirm_excess": 457.04,
+      "confirm_p_raw": 0.002,
+      "confirm_p_bonf": 0.002,
+      "draws": 499,
+      "seed": 99993,
+      "embedding_audit": {
+        "path": [
+          3,
+          7
+        ],
+        "k": 6,
+        "unique_sets": 485,
+        "ordered_embeddings": 970,
+        "mni": 7,
+        "role_distinct_counts": [
+          7,
+          7,
+          8,
+          8,
+          42,
+          20
+        ],
+        "obligatory_roles": [],
+        "role_top_types": [
+          [
+            [
+              "I",
+              7
+            ]
+          ],
+          [
+            [
+              "I",
+              7
+            ]
+          ],
+          [
+            [
+              "I",
+              5
+            ],
+            [
+              "M",
+              3
+            ]
+          ],
+          [
+            [
+              "I",
+              5
+            ],
+            [
+              "M",
+              3
+            ]
+          ],
+          [
+            [
+              "M",
+              38
+            ],
+            [
+              "I",
+              3
+            ]
+          ],
+          [
+            [
+              "M",
+              20
+            ]
+          ]
+        ],
+        "hemisphere": {
+          "left_only": 0,
+          "right_only": 0,
+          "bilateral": 485,
+          "other": 0
+        },
+        "topology": {
+          "k": 6,
+          "edges": 17,
+          "density": 0.5667,
+          "reciprocal_pairs": 6,
+          "max_scc": 4,
+          "nontrivial_sccs": 1
+        }
+      }
+    }
+  ]
+}
