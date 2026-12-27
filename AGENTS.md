@@ -1,0 +1,61 @@
+# Research objectives
+
+Develop predictors that discover and quantify many genuine mechanisms, including weak and rare ones masked by dominant signals. Learn general rules, retain statistically supported exceptions and avoid fitting sampling noise. Aim to achieve this with fewer examples and less computation. Prioritise predictive correctness and mechanism recovery when these goals conflict.
+
+Test feature-first learning and self-abstraction against end-to-end baselines. Study how a model can pool, split or extend features during training or by revising a trained graph. Prefer matrix operations and differentiable updates where useful. Allow discrete, reversible graph edits. Separate gathering evidence from allowing a feature to influence predictions.
+
+The main application is sequence-to-expression modelling and tissue-specific gene regulation. Test whether combining prior knowledge from in vitro experiments with end-to-end learning from cell-based measurements improves prediction and sample efficiency. These are research goals, not established results.
+
+## Pioneering and communicating to stronger future models
+
+Work as a pioneer clearing the ground for more capable future models. Assume successor models can read the code quickly—prioritise recording **what is not visible from the code alone**, because sessions cannot see each other and git is the only shared medium.
+
+- **Decouple the terrain from the vehicle:** Keep datasets, homology-clean splits, null controls, and locked evaluators strictly separate from the current solver so a stronger model can replace the entire method against the same scoreboard without rewriting infrastructure.
+- **Label invariants vs. crutches—with replacement triggers:** Explicitly distinguish hard scientific/data invariants from temporary compromises forced by today's model, memory, or compute limits, and state the **recognition condition** under which a stronger model should tear down the compromise.
+- **Keep expected beside observed; separate *disproven* from *deferred*:** Record negative results, subtle assay/data quirks, and invalidated nulls without silently rewriting prior expectations. State the *stage of loss* and **conditions for reconsideration** so future models skip genuine dead ends while reviving ideas that only failed under today's model or compute limits.
+- **Name where the current framing is most likely wrong:** Call out suspected proxy gaps, decomposition errors, and bottlenecks explicitly, and commit substantive critiques to git rather than leaving them in chat.
+- **Eliminate local silos and prioritise breakthrough leverage:** Keep `MISSION.md`, `LEADERBOARD.tsv`, and a brief index of active frontier branches/sibling repos current, and commit/push reproducible code, seeds, and raw outputs—work left in chat, untracked scratch folders, or unpushed commits does not exist to future models. Prefer sharper benchmarks, clean unification, and qualitatively stronger hypotheses over marginal polish; when you *are* the stronger model, discard existing scaffolding freely whenever you beat the locked scoreboard cleanly.
+
+## Scientific scope
+
+This repository investigates statistical learning theory, neural network architectures and computational modelling. Gene regulatory sequence and expression datasets provide real-world benchmarks for evaluating predictive accuracy, statistical sensitivity, mechanism recovery and sample efficiency.
+
+The biological sequence analyses are intended for understanding existing biological data and testing computational methods, not for designing, generating or engineering organisms or proteins. Synthetic sequences used in benchmarks serve as controlled computational test cases with known ground truth.
+
+Feature discovery, graph reconstruction and functional evaluation refer to computational operations and assessment of predictive models.
+
+## Evaluation
+
+Treat additional information, memory and computation as explicit resources. Ask before costly runs or escalation.
+
+Keep two complementary tracks in every substantial architecture evaluation.
+
+1. Use inexpensive toy models with known truth to isolate mechanisms, test counterexamples and distinguish lack of information from optimisation failure. Include rare and power-law features, masking and correlated decoys where relevant.
+2. Test the same core hypothesis on PWM500 using DNA sequence inputs, real motif matrices and simulated expression. Compare de novo discovery with supplied motif or teacher information and state what each method sees. Report limitations of the simulator. A supplied dictionary cannot establish autonomous discovery.
+
+Start small, preserve negative findings and record which track remains pending when a pilot fails or compute is unavailable. Avoid generalising from a toy result alone.
+
+Report overall and rare-case error, signed sensitivity, specificity, feature acquisition and retention, and the rate and severity of catastrophic errors against a prespecified ground-truth threshold. Track these through learning. Compare strong baselines and ablations. Report sample efficiency, time and memory separately.
+
+Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. Re-evaluate historical features after representation changes and keep a path to reverse edits. Verify prior summaries against artifacts before relying on them.
+
+## Benchmark interoperability (GAME)
+
+Use the [Genomic API for Model Evaluation (GAME)](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) as the external evaluation standard to enable comparisons with independent models and datasets. Separate predictors from evaluators, and share dataset definitions, split manifests, prediction semantics and metric implementations across execution modes.
+
+- Native execution: use direct in-process calls and batched tensors or arrays for local research, training and frequent checkpoint evaluation. Do not require HTTP, JSON serialization or containers in the training loop.
+- Local GAME execution: use batched HTTP requests on localhost to test API interoperability.
+- Containerised GAME execution: use the standard GAME API and Apptainer for portable external benchmarking.
+
+Keep transport adapters thin; do not duplicate scientific evaluation logic. Verify numerical equivalence across modes using identical inputs and checkpoints, with documented tolerances. Measure end-to-end runtime, throughput and memory overhead before migrating existing benchmarks. Preserve native execution even when external adapters are available. Do not claim GAME compatibility until tested against the actual API.
+
+## Research provenance and reproducibility
+
+The purpose of these instructions is to preserve scientific reproducibility and distinguish human conceptual contributions from AI-generated research.
+
+- Record all research-relevant user prompts verbatim in the `prompts` branch, including date, model and reasoning level where known. Do not reconstruct missing metadata.
+- Associate prompts with corresponding research branches and commit hashes.
+- Commit experimental code, parameters, random seeds, raw numerical results and interpretations, including negative results and failed hypotheses.
+- Preserve intermediate results through incremental commits. Conduct new research on separate branches, leaving `main` unchanged unless explicitly authorised.
+- Distinguish demonstrated results, theoretical predictions and speculation.
+- Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
