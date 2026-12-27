@@ -31,3 +31,20 @@
 > Commit code, tests, intermediate results and research conclusions to `connectome-extension`, leaving main unchanged. Record the prompts on the prompts branch.
 >
 > Exercise independent scientific judgement. The proposed slope method is a hypothesis, not a requirement to defend. If another approach better achieves the mission, investigate it and document why.
+
+## Follow-up prompts (autoseed_graph v0.1.4–v0.1.5 upgrade & connectome discovery campaign)
+
+- **Resulting commits:**
+  - `autoseed_graph` `main`: `ce6dea2` (v0.1.4), `d427a2b` (v0.1.5), `7bc6fe3`, `862a96b`
+  - `self-abstracting-networks` `connectome-extension`: `37fd730`
+
+2. > can you commit to the repo?
+3. > but not to autoseed graph? what is there?
+4. > yes please update, do you need access?
+5. > how large patterns can it now find, and does it follow the autoseed principles?
+6. > OK, could we improve?
+7. > lets start with 3, that could lead to new discoveries. then go with 1+2, finally 3+5 unless completing earlier priorities justify reprioritisation
+8. > OK, can we run search, or should we get access to gpu or bigger cpu?
+9. > OK, lets go!
+10. `2026-12-27T20:21:27Z`
+> Please commit, and think if we need to improve something to recover only the independently enriched network motifs. Also comment on whether the findings are new and what they mean
