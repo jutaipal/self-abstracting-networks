@@ -29,6 +29,8 @@ Feature discovery, graph reconstruction and functional evaluation refer to compu
 
 Treat additional information, memory and computation as explicit resources. Ask before costly runs or escalation.
 
+Default to [benchmark ladders](benchmarks/ladders/README.md) for claims about learning and scale. Prefer quarter-log₁₀ checkpoints within a few independent runs for training progress. For sample efficiency use half-log₁₀ nested training sizes and fresh fits at each size. Treat checkpoints and nested rungs as paired observations. Refine near transitions on validation data. Test how often a cheap screen rejects later winners. Use a different design when it tests the question better and record why.
+
 Keep two complementary tracks in every substantial architecture evaluation.
 
 1. Use inexpensive toy models with known truth to isolate mechanisms, test counterexamples and distinguish lack of information from optimisation failure. Include rare and power-law features, masking and correlated decoys where relevant.
