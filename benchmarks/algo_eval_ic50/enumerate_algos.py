@@ -43,6 +43,7 @@ from eval_ic50 import (
     compute_m50,
     compute_occupancies,
     evaluate_predictor,
+    paired_summary,
     fit_oracle_ridge,
     generate_dataset,
     generate_interventions,
@@ -392,7 +393,7 @@ def make_problem(m_bg: int, seed: int, n_train: int = 2400, n_val: int = 500, n_
 
 
 def main() -> None:
-    out_dir = "benchmarks/algo_eval_ic50/results"
+    out_dir = "benchmarks/algo_eval_ic50/results/paired_v2"
     os.makedirs(out_dir, exist_ok=True)
 
     all_specs = [
@@ -439,7 +440,8 @@ def main() -> None:
             "spec": spec,
             "name": spec.name,
             "n_feat": len(model.pwms),
-            "rare_rec_frac": round(met.rare_rec_frac, 4),
+            **met.paired_fields(),
+            "rare_rec_frac": met.rare_rec_frac,
             "rare_mean_ratio": round(met.rare_mean_ratio, 4),
             "null_rms": round(met.null_rms, 4),
             "test_r2": round(met.test_r2, 4),
@@ -448,29 +450,29 @@ def main() -> None:
         if (idx + 1) % 18 == 0:
             print(f"  screened {idx + 1}/{len(all_specs)} ({time.perf_counter() - t_s1:.1f}s elapsed)", flush=True)
 
-    # Sort by (rare_rec_frac, rare_mean_ratio, test_r2, -null_rms)
+    # Sort by (rare_rec_frac, rare_mean_ratio, test_r2, -null_error_rms)
     screen_rows.sort(
-        key=lambda r: (r["rare_rec_frac"], r["rare_mean_ratio"], r["test_r2"], -r["null_rms"]),
+        key=lambda r: (r["rare_rec_frac"], r["rare_mean_ratio"], r["test_r2"], -r["null_error_rms"]),
         reverse=True,
     )
-    n_killed = sum(1 for r in screen_rows if r["rare_rec_frac"] < 0.50 or r["null_rms"] > 0.10)
+    n_killed = sum(1 for r in screen_rows if r["rare_rec_frac"] < 0.50 or r["null_error_rms"] > 0.10)
     print(f"Stage 1 finished in {time.perf_counter() - t_s1:.1f}s. Killed {n_killed}/{len(all_specs)} weak/noisy algos.", flush=True)
     print("\nTop 10 Stage-1 Survivors:")
     for r in screen_rows[:10]:
         print(
             f"  rec={r['rare_rec_frac']:.2f} r={r['rare_mean_ratio']:.2f} R2={r['test_r2']:.3f} "
-            f"null={r['null_rms']:.3f} k={r['n_feat']:2d} t={r['train_sec']:.2f}s | {r['name']}"
+            f"null_error={r['null_error_rms']:.3f} k={r['n_feat']:2d} t={r['train_sec']:.2f}s | {r['name']}"
         )
     print("\nBottom 5 Stage-1 (do-nothing / failed):")
     for r in screen_rows[-5:]:
         print(
             f"  rec={r['rare_rec_frac']:.2f} r={r['rare_mean_ratio']:.2f} R2={r['test_r2']:.3f} "
-            f"null={r['null_rms']:.3f} k={r['n_feat']:2d} t={r['train_sec']:.2f}s | {r['name']}"
+            f"null_error={r['null_error_rms']:.3f} k={r['n_feat']:2d} t={r['train_sec']:.2f}s | {r['name']}"
         )
 
     # Save Stage 1 screen TSV
     with open(os.path.join(out_dir, "dsl_stage1_screen.tsv"), "w", newline="") as f:
-        cols = ["name", "n_feat", "rare_rec_frac", "rare_mean_ratio", "null_rms", "test_r2", "train_sec"]
+        cols = ["name", "n_feat", "rare_rec_frac", "legacy_rare_rec_frac", "null_error_rms", "relative_errors", "rare_mean_ratio", "null_rms", "test_r2", "train_sec"]
         w = csv.DictWriter(f, fieldnames=cols, delimiter="\t")
         w.writeheader()
         for r in screen_rows:
@@ -508,7 +510,8 @@ def main() -> None:
             )
             s2_rows.append({
                 "m_bg": m_bg, "seed": seed, "method": "oracle_true_pwms",
-                "rare_rec_frac": round(mo.rare_rec_frac, 4), "rare_mean_ratio": round(mo.rare_mean_ratio, 4),
+                **mo.paired_fields(),
+                "rare_rec_frac": mo.rare_rec_frac, "rare_mean_ratio": round(mo.rare_mean_ratio, 4),
                 "null_rms": round(mo.null_rms, 4), "test_r2": round(mo.test_r2, 4), "train_sec": round(dt_o, 3),
             })
 
@@ -528,7 +531,8 @@ def main() -> None:
                 )
                 s2_rows.append({
                     "m_bg": m_bg, "seed": seed, "method": spec.name,
-                    "rare_rec_frac": round(met.rare_rec_frac, 4), "rare_mean_ratio": round(met.rare_mean_ratio, 4),
+                    **met.paired_fields(),
+                    "rare_rec_frac": met.rare_rec_frac, "rare_mean_ratio": round(met.rare_mean_ratio, 4),
                     "null_rms": round(met.null_rms, 4), "test_r2": round(met.test_r2, 4), "train_sec": round(dt, 3),
                 })
 
@@ -552,12 +556,17 @@ def main() -> None:
             rec_c.append(rm)
             rat_c.append(ratm)
             by_m[str(m_bg)] = {
+                **paired_summary(sub),
                 "rare_rec_frac": round(rm, 4), "rare_mean_ratio": round(ratm, 4),
                 "null_rms": round(nrms, 4), "test_r2": round(r2m, 4), "train_sec": round(sm, 2),
             }
         m50_rec = compute_m50(m_bg_list, rec_c, 0.50)
         m50_rat = compute_m50(m_bg_list, rat_c, 0.50)
-        s2_summary[name] = {"M50_rec": m50_rec, "M50_ratio": m50_rat, "by_m_bg": by_m}
+        s2_summary[name] = {
+            "metric": "paired_v2", "M50_rec": m50_rec, "M50_ratio": m50_rat,
+            "legacy_M50_rec": compute_m50(m_bg_list, [by_m[str(m)]["legacy_rare_rec_frac"] for m in m_bg_list]),
+            "by_m_bg": by_m,
+        }
         cstr = "  ".join(f"M{m}:{by_m[str(m)]['rare_rec_frac']:.2f}(r={by_m[str(m)]['rare_mean_ratio']:.2f})" for m in m_bg_list)
         print(f"M50_rec={m50_rec:>5s} | M50_r={m50_rat:>5s} | {cstr} | {name}")
 
