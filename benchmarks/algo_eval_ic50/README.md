@@ -4,6 +4,17 @@
 **Date:** `2026-12-25`  
 **Assistant:** Antigravity *(Model variant / reasoning level: Not reported to agent runtime)*
 
+## Paired recovery v2
+
+The historical tables below use the original mean-effect gate. An edit to a zero-coefficient motif can still alter other active sites. The old gate counted those changes as noise and rejected three of six exact predictions at M_bg 48, seed 10. See the [audit and raw control panels](https://github.com/jutaipal/self-abstracting-networks/tree/62f6a6a82e6e1665780637d6afef3544f3334b0c/benchmarks/algo_eval_ic50/audit_nulls).
+
+For target k, compare the predicted and true total changes for each matched intervention pair. Divide the L2 norm of these errors by the norm of the target's own contribution, βₖ Δoccupancyₖ. A target counts as recovered at relative error ≤ 0.5. A perfect predictor has error zero. Omitting only k from an otherwise exact predictor gives one. A target with no measurable direct change raises an error. This evaluates functional fidelity in the additive simulator. It does not establish internal representation or calibrate a statistical significance test.
+
+- Rung 1 defaults to `results/paired_v2/`. The four runners report `rare_rec_frac` and `M50_rec` under v2 alongside `legacy_rare_rec_frac` and `legacy_M50_rec`. Per-run `relative_errors` follow the rare target order. The signed ratio and its M50 retain their original definitions.
+- `null_error_rms` measures RMS error across the control mean effects. The original raw `null_rms` is retained for comparison. Screening and hill-climbing use the corrected control error. Re-running search can therefore select different candidates. The two scores compare the same fitted predictor within a run.
+- Regenerate interventions to retain pair-level truth. Historical aggregate files cannot be rescored. No previous leaderboard entry has been re-ranked. Other rungs use separate evaluators.
+- From this directory run `nohup python -m unittest -v test_paired_recovery` for seven NumPy-only checks. All seven passed. The scoring module also matched paired errors and recovery on all 224 model-by-setting rows of the independent audit replay. Summary generation was smoke-tested separately with a NumPy predictor. Full training requires PyTorch and remains untested under v2.
+
 ## Motivation
 
 Single-point hard benchmarks (such as `PWM500 v2` at `M = 628`, where all 6 arms scored `0/192`) suffer from **false negatives**: a 3× improvement in search still scores `0`, leaving no experimental gradient.
