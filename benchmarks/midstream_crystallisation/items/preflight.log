@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-10, atol=1e-10
+
+Mismatched elements: 8192 / 8192 (100%)
+Max absolute difference among violations: 0.74731336
+Max relative difference among violations: 189.88689473
+ ACTUAL: array([[[ 0.570471,  0.552506, -0.539706, ..., -1.005169, -0.192952,
+         -0.135087],
+        [ 0.294917,  0.602093, -0.387668, ..., -0.162937,  0.274219,...
+ DESIRED: array([[[ 0.575134,  0.552523, -0.539758, ..., -1.009422, -0.192168,
+         -0.133644],
+        [ 0.290033,  0.603353, -0.392404, ..., -0.163125,  0.27576 ,...
