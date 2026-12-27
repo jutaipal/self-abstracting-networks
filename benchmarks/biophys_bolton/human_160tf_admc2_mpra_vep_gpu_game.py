@@ -641,6 +641,7 @@ def train_single_cell_arm(
     lr: float = 3e-3,
     weight_decay: float = 2e-2,
     cycle0_lambda: float = 0.0,
+    cycle0_mode: str = "full",  # "full" (p_null.var + s_null) | "stem_only" (F.relu(s_null)^2 only, matching Fiber-seq)
     sleep_physarum: bool = False,
     device: torch.device = torch.device("cuda"),
 ) -> Tuple[float, float]:
@@ -696,13 +697,17 @@ def train_single_cell_arm(
                     pred = model(xin, bb)
                     loss = F.mse_loss(pred, yb) + model.reg_loss()
                     if cycle0_lambda > 0.0:
-                        # Cycle-0 Null Silence: suppress spurious variance & de novo motif firing on shuffled DNA
+                        # Cycle-0 Null Silence: suppress spurious de novo motif firing on shuffled DNA
                         n_null = max(16, len(xb) // 4)
                         x_null = make_block_shuffled_null_x7(xb[:n_null])
-                        p_null, s_null = model._forward_one(x_null, bb[:n_null])
-                        loss = loss + cycle0_lambda * (
-                            p_null.var(unbiased=False) + 0.25 * F.relu(s_null).pow(2).mean()
-                        )
+                        if cycle0_mode == "stem_only":
+                            _, s_null = model.stem(x_null)
+                            loss = loss + cycle0_lambda * F.relu(s_null).pow(2).mean()
+                        else:
+                            p_null, s_null = model._forward_one(x_null, bb[:n_null])
+                            loss = loss + cycle0_lambda * (
+                                p_null.var(unbiased=False) + 0.25 * F.relu(s_null).pow(2).mean()
+                            )
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(params, 5.0)
@@ -879,6 +884,7 @@ def main() -> None:
             for arm in arm_list:
                 set_seed(seed)
                 c0_lam = 0.0
+                c0_mode = "full"
                 use_sleep = False
                 if arm == "pure":
                     mode = "pure"
@@ -898,6 +904,15 @@ def main() -> None:
                 elif arm == "160tf_cycle0":
                     mode = "statmech_v3"
                     c0_lam = 0.05
+                    c0_mode = "full"
+                    m = HumanStatMechV3Net(
+                        bio_dim=20, channels=args.channels, n_blocks=args.blocks, n_denovo=32,
+                        atlas_version="v03_160tf", use_admc2_dinuc=True, use_admc2_stem=True,
+                    )
+                elif arm == "160tf_cycle0_stem":
+                    mode = "statmech_v3"
+                    c0_lam = 0.02
+                    c0_mode = "stem_only"
                     m = HumanStatMechV3Net(
                         bio_dim=20, channels=args.channels, n_blocks=args.blocks, n_denovo=32,
                         atlas_version="v03_160tf", use_admc2_dinuc=True, use_admc2_stem=True,
@@ -916,7 +931,7 @@ def main() -> None:
                 dt, _ = train_single_cell_arm(
                     m, mode, x7_tr, bio_tr, y_tr_n, x7_va, bio_va, y_va_n,
                     epochs=args.epochs, bs=args.batch_size, lr=3e-3, weight_decay=2e-2,
-                    cycle0_lambda=c0_lam, sleep_physarum=use_sleep, device=device,
+                    cycle0_lambda=c0_lam, cycle0_mode=c0_mode, sleep_physarum=use_sleep, device=device,
                 )
                 p_va = predict_model(m, mode, x7_va, bio_va, y_mean, y_std, bs=args.batch_size, device=device)
                 p_te = predict_model(m, mode, x7_te, bio_te, y_mean, y_std, bs=args.batch_size, device=device)
