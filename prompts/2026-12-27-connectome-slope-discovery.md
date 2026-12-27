@@ -48,3 +48,12 @@
 9. > OK, lets go!
 10. `2026-12-27T20:21:27Z`
 > Please commit, and think if we need to improve something to recover only the independently enriched network motifs. Also comment on whether the findings are new and what they mean
+
+## Follow-up prompt (motifscan dangling-base review, autoseed_graph v0.1.6, independent-enrichment rerun)
+
+- **Resulting commits:**
+  - `autoseed_graph` `main`: `e5091bd` (v0.1.6)
+  - `self-abstracting-networks` `connectome-extension`: $(git rev-parse --short connectome-extension)
+
+11. `2026-12-27T20:28:11Z`
+> yes, please go on. review the motifscan repo to see if the approach there that suppresses dangling bases is helpful if generalised, then go on
