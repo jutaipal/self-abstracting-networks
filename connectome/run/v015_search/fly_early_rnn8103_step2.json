@@ -1,0 +1,26 @@
+{
+  "name": "fly_early_rnn8103_step2",
+  "n_nodes": 468,
+  "n_edges": 1389,
+  "n_null": 199,
+  "k0": 3,
+  "k_max": 6,
+  "max_step": 2,
+  "alpha": 0.05,
+  "min_count": 4,
+  "null_sec": 0.37,
+  "grow_sec": 1.01,
+  "labels": [
+    "LN",
+    "PN",
+    "PN-somato"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "worm_M_recip": {
+    "seed": "A=M B=M C=M | B->C C->A C->B",
+    "n_all": 2,
+    "n_dangling": 1,
+    "n_closed": 1,
+    "closed_motifs": [
+      {
+        "motif": "A=M B=M C=M D=M | C->B C->D D->A D->B D->C",
+        "kind": "peak",
+        "added_degree": 2,
+        "observed": 4,
+        "expected": 0.08,
+        "residual": 3.92,
+        "p": 0.005
+      }
+    ]
+  },
+  "worm_S_recip": {
+    "seed": "A=S B=S C=S | B->C C->A C->B",
+    "n_all": 1,
+    "n_dangling": 1,
+    "n_closed": 0,
+    "closed_motifs": []
+  },
+  "fly_LN_recip": {
+    "seed": "A=LN B=LN C=LN | B->C C->A C->B",
+    "n_all": 4,
+    "n_dangling": 1,
+    "n_closed": 3,
+    "closed_motifs": [
+      {
+        "motif": "A=LN B=LN C=LN D=LN | C->B C->D D->A D->B D->C",
+        "kind": "peak",
+        "added_degree": 2,
+        "observed": 8,
+        "expected": 0.628,
+        "residual": 7.372,
+        "p": 0.01
+      },
+      {
+        "motif": "A=LN B=LN C=LN D=PN | B->C C->A C->B D->B D->C",
+        "kind": "peak",
+        "added_degree": 2,
+        "observed": 5,
+        "expected": 0.09,
+        "residual": 4.91,
+        "p": 0.01
+      },
+      {
+        "motif": "A=LN B=LN C=LN D=PN | B->C C->A C->B D->A D->B",
+        "kind": "shoulder",
+        "added_degree": 2,
+        "observed": 5,
+        "expected": 0.553,
+        "residual": 4.447,
+        "p": 0.01
+      }
+    ]
+  },
+  "fly_PN_LN_recip": {
+    "seed": "A=LN B=LN C=PN | A->B B->A C->A C->B",
+    "n_all": 4,
+    "n_dangling": 4,
+    "n_closed": 0,
+    "closed_motifs": []
+  }
+}

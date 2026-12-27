@@ -1,0 +1,26 @@
+{
+  "name": "fly_early_left_ge3_step1",
+  "n_nodes": 233,
+  "n_edges": 512,
+  "n_null": 199,
+  "k0": 3,
+  "k_max": 10,
+  "max_step": 1,
+  "alpha": 0.05,
+  "min_count": 3,
+  "null_sec": 0.15,
+  "grow_sec": 0.6,
+  "labels": [
+    "LN",
+    "PN",
+    "PN-somato"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  }
+}

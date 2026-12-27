@@ -1,0 +1,40 @@
+{
+  "name": "fly_left_ge3_step1",
+  "n_nodes": 1299,
+  "n_edges": 7174,
+  "n_null": 199,
+  "k0": 3,
+  "k_max": 5,
+  "max_step": 1,
+  "alpha": 0.05,
+  "min_count": 4,
+  "null_sec": 1.97,
+  "grow_sec": 10.55,
+  "labels": [
+    "CN",
+    "DN-SEZ",
+    "DN-VNC",
+    "KC",
+    "LHN",
+    "LN",
+    "MB-FBN",
+    "MB-FFN",
+    "MBIN",
+    "MBON",
+    "PN",
+    "PN-somato",
+    "RGN",
+    "ascending",
+    "pre-DN-SEZ",
+    "pre-DN-VNC",
+    "sensory"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  }
+}

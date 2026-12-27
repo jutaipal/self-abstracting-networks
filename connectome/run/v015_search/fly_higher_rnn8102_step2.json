@@ -1,0 +1,29 @@
+{
+  "name": "fly_higher_rnn8102_step2",
+  "n_nodes": 482,
+  "n_edges": 2667,
+  "n_null": 199,
+  "k0": 3,
+  "k_max": 6,
+  "max_step": 2,
+  "alpha": 0.05,
+  "min_count": 4,
+  "null_sec": 0.76,
+  "grow_sec": 3.85,
+  "labels": [
+    "CN",
+    "KC",
+    "MB-FBN",
+    "MB-FFN",
+    "MBIN",
+    "MBON"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "worm_rnn_8104_e745_step2",
+  "n_nodes": 279,
+  "n_edges": 745,
+  "n_null": 199,
+  "k0": 3,
+  "k_max": 10,
+  "max_step": 2,
+  "alpha": 0.05,
+  "min_count": 4,
+  "null_sec": 0.19,
+  "grow_sec": 0.54,
+  "labels": [
+    "I",
+    "IM",
+    "M",
+    "MI",
+    "MS",
+    "S",
+    "SI"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 0,
+      "n_peaks": 0,
+      "n_shoulders": 0,
+      "motifs": []
+    }
+  }
+}
