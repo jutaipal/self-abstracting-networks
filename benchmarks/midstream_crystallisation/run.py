@@ -60,7 +60,7 @@ def world(seed, count, kind):
     templates = left[:,:,0], right[:,0,:]
     wrong = tuple(z[:,src.permutation(N)] for z in templates)
     return (labels, train, check, test, truth, block, templates, wrong,
-            int(np.argmin(ids)), init)
+            int(np.argmin(ids)), init, tasks[0] != 0)
 
 
 def unit(v):
@@ -108,13 +108,13 @@ def discover(name, R, train, check, paths, templates, wrong, direction):
     return L[j], sign*H[j], j, passed
 
 
-def run(spec):
+def run(spec, audit=None):
     seed, count, kind, follow = spec
     arms = FOLLOW if follow else ARMS
     NAMES = list(arms)
     A = len(NAMES)
     spec = seed, count, kind
-    Y, train, check, test, truth, block, templates, wrong, related, rng = world(*spec)
+    Y, train, check, test, truth, block, templates, wrong, related, rng, source_mask = world(*spec)
     # All arms cloned at initialisation, then verified identical at their fork.
     a, b = np.zeros((2,A,N))
     U, V = [np.repeat(rng.normal(0,.12,(1,N,2)), A, axis=0) for _ in range(2)]
@@ -137,6 +137,8 @@ def run(spec):
         if t in STEPS:
             if not np.isfinite(pred).all():
                 raise ArithmeticError(spec)
+            if audit is not None and t in (316,1000):
+                audit(t, NAMES, pred.copy(), truth.copy(), test.copy(), block.copy(), source_mask.copy())
             err = pred-truth
             e = err[:,rare]
             metrics = [np.sqrt(np.mean(err[:,test]**2,1)),
