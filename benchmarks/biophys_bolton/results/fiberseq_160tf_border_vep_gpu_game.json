@@ -1,0 +1,106 @@
+{
+  "config": {
+    "channels": 96,
+    "blocks": 4,
+    "epochs": 12,
+    "batch_size": 64,
+    "n_known_tfs": 160,
+    "n_border_motifs": 6,
+    "params": 295547,
+    "device": "cuda"
+  },
+  "border_rc_symmetry_err": 1.7881393432617188e-06,
+  "train_s": 345.4,
+  "locus": {
+    "m6a_bce": 0.33687,
+    "m6a_bp_r": 0.72148,
+    "acc50_pooled_r": 0.71111,
+    "acc50_per_win_mean_r": 0.65556,
+    "m5c_bce": null,
+    "m5c_bp_r": null,
+    "internal_cov_nuc_vs_fibertools_r": 0.15634,
+    "neg_pred_acc50_vs_fibertools_nuc_r": 0.47086
+  },
+  "vep_gm12878_het_snps": {
+    "all_r": 0.14099,
+    "all_rho": 0.15867,
+    "strong_r": 0.16293,
+    "strong_sign_acc": 0.6232,
+    "low_d5mc_r": 0.16137
+  },
+  "single_mol_auroc": 0.78393,
+  "adastra_k562_chr20": {
+    "n_snps": 241,
+    "all_r": 0.03025,
+    "all_rho": 0.06711,
+    "sign_acc": 0.5228,
+    "strong_n": 88,
+    "strong_r": 0.05036,
+    "strong_sign_acc": 0.5682
+  },
+  "top15_learned_mu_tfs": [
+    [
+      "ZNF787",
+      1.276
+    ],
+    [
+      "SOX12",
+      0.855
+    ],
+    [
+      "ZBTB20",
+      0.827
+    ],
+    [
+      "ESR2",
+      0.813
+    ],
+    [
+      "ZSCAN5A",
+      0.771
+    ],
+    [
+      "ATF6B",
+      0.7
+    ],
+    [
+      "CTCF",
+      0.661
+    ],
+    [
+      "HNF1A",
+      0.656
+    ],
+    [
+      "VDR",
+      0.64
+    ],
+    [
+      "EMX1",
+      0.634
+    ],
+    [
+      "MAX",
+      0.618
+    ],
+    [
+      "POU3F2",
+      0.596
+    ],
+    [
+      "FOXO1",
+      0.593
+    ],
+    [
+      "ELF3",
+      0.586
+    ],
+    [
+      "POU1F1",
+      0.586
+    ]
+  ],
+  "game_equivalence": {
+    "max_abs_diff": 0.0
+  }
+}

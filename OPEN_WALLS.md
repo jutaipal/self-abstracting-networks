@@ -4,12 +4,9 @@ Per [AGENTS.md](AGENTS.md) (*"Mark where you gave up because it was too hard—a
 
 ---
 
-## Wall 1 — DREAM 6.7M Native `High`-Expression Tail Regression in `PrixFixeLegNetStatMechV2`
-- **Goal:** Match or beat `PrixFixeLegNetPureDirectional` (`High r² = 0.3511`) on the DREAM 2022 private native-`High` yeast promoter subset while keeping `statmech_v2`'s wins on the other 8/9 subsets (`All r² = 0.9055`, `Challenging r² = 0.8454`, `SNVs r² = 0.6616`).
-- **Where I stopped:** Verified on `de Boer 2019` (`N = 8,033`) and `Vaishnav 2022` (`N = 2,675`) (`flagship-sleep-pilot: pilot_statmech_hightail_fix_game.py`) that replacing `LayerNorm` with `BatchNorm1d` hurts overall $R^2$ badly (`-1.4` to `-3.8` pts), while keeping `LayerNorm` + adding a zero-init un-normalized magnitude bypass (`mag_bypass`) shaved Top-10% random-promoter `High` MSE on both datasets (`6.257 → 6.183`, `7.138 → 7.121`) without harming overall $R^2$. Did not re-train on the full 6.7M DREAM dataset due to runtime/GPU budget.
-- **Clues toward a solution:** `LayerNorm` is an **invariant** when fusing heterogeneous scales (`f_lse`, `occ_sum`, `log_z_norm`, `x_bio`), not a bug to remove; furthermore, `statmech_v2_baseline` already beat `pure_dir` by `-11.7%` MSE on random-DNA Top-10% `High`. The DREAM `High` failure is therefore specific to **native ultra-high yeast promoters** (likely dense cooperative homotypic clusters hitting `ThermodynamicStericLayer`'s hard clamp `E.clamp(-15, 15)` or `occ` hard-core saturation `L/w = 10` rather than `LayerNorm` alone).
-- **Likely unlock:** Unclamped / soft-saturated log-partition energy (`logZ`) bypass + per-block residual gating tested directly on native yeast promoters (not random-DNA top decile).
-- **Smallest discriminating experiment:** Train `statmech_v2_mag_bypass` vs. `statmech_v2_baseline` for 1 epoch on a 500k stratified DREAM subset and score specifically on the official `High` native promoter subset (`Evaluation.ipynb` indices).
+## Wall 1 (LARGELY CRACKED in Stage 1 — Residual `High` Tail Gap `0.3176` vs `0.3511`) — DREAM 6.7M Native `High`-Expression Tail Regression
+- **Progress (`flagship@3d0349b`, `models_v3_admc2.py`):** Adding L1-gated double-centered `.admc2` adjacent-dinucleotides + an unnormalized direct ProBound/thermodynamic additive skip (bypassing `LayerNorm`) recovered **`+0.0511`** on DREAM 6.7M native `High` (`0.2665 → 0.3176`) while sweeping the entire benchmark to a new single-model champion (**`P_score = 0.7656`, `S_score = 0.8205`, `All r² = 0.9143`, `Challenging = 0.8808`, `Tiling = 0.8830`, `Yeast = 0.7220`**).
+- **Remaining gap:** Native `High` (`0.3176`) still trails `pure_dir` (`0.3511`) by `-0.0335`, confirming the clue below: hard-core steric saturation (`L/w = 10`) and `E.clamp(-15, 15)` still compress ultra-dense homotypic clusters on native yeast promoters. Unclamped `logZ` + adaptive soft-core overlap remains the cleanest next unlock.
 
 ---
 
@@ -22,12 +19,9 @@ Per [AGENTS.md](AGENTS.md) (*"Mark where you gave up because it was too hard—a
 
 ---
 
-## Wall 3 — Few-Shot Unseen Cell-Type Transfer (`K562 + HepG2 → WTC11`) When De Novo Motifs Miss Target-Lineage TFs
-- **Goal:** Beat both frozen linear probing (`+0.493 / +0.508`) and full fine-tuning (`+0.543` at $N=1000$) on unseen `WTC11` iPSC lentiMPRA by adapting only low-dimensional cell-state chemical potentials $\mu_m(c)$.
-- **Where I stopped:** On `flagship` (`human_lentimpra_3cell_gpu_game.py`), adapting scalar $\mu_m(\text{WTC11})$ beat full fine-tuning at $N=100, 250$ (`+0.485 / +0.497` vs `+0.476 / +0.494`) but trailed frozen linear probing and lost at $N=1000$ because de novo motifs trained on `K562 + HepG2` lacked WTC11 pluripotency TFs (`POU5F1/SOX2/NANOG`).
-- **Clues toward a solution:** `TFin3D@flagship` (`3e2c286`) already contains 159 human PDB crystal TFs (including pluripotency factors), and switching from saturated sigmoids to **raw unsaturated $\Delta\Delta G$** unlocked a 4× jump on `ADASTRA` in Practice #3 (`Fiber-seq`).
-- **Likely unlock:** Pre-loading the full unsaturated 159-TF `TFin3D` $\Delta\Delta G$ bank inside `ConditionalThermodynamicStericLayer` and fitting sparse $\mu_m(\text{WTC11})$ with 2-hit coincidence shielding (so inactive TFs stay at $\mu_m \ll 0$ while active pluripotency TFs turn on from $N=100$ examples).
-- **Smallest discriminating experiment:** Compare 159-TF unsaturated $\Delta\Delta G$ `cond_mu(WTC11)` with 2-hit sparse regularization against frozen linear probe and full fine-tuning at $N = 100, 250, 1000$ on the locked `WTC11` fold-10 split.
+## Wall 3 (CRACKED at `N = 100, 250` in Stage 2!) — Few-Shot Unseen Cell-Type Transfer (`K562 + HepG2 → WTC11`)
+- **Progress (`flagship@ff3ac80`, `human_160tf_combing_transfer_gpu_game.py`):** Pre-loading all **160 Tier 1–4 human `TFin3D` raw-$\Delta\Delta G$ TFs** + 32 plastic `.admc2` de novo motifs + split-batch gradient-SNR combing inside `JointCondStatMech160TF` **beat ALL locked baselines** at `N = 100` (`+0.4945 ± 0.0041` vs. `PureLegNet_probe +0.4925`) and `N = 250` (`+0.5147 ± 0.0093` vs. `PureLegNet_probe +0.5081`, `+0.0180` over prior `CondStatMech_48`), jumped `+0.0276 R²` at `N = 1000` (`+0.5393`, within `0.0036` of full fine-tuning `+0.5429` with a completely frozen trunk), and set new overall champions on `HepG2` (`+0.6149`), `K562` (`+0.6646` single), and `Δ(K562-HepG2)` (`r = +0.6724`, `R² = +0.4494`).
+- **Remaining frontier:** At `N = 1000`, `combed_ft` (`+0.5386`) did not surpass `mu_only` (`+0.5393`); unfreezing a low-rank LoRA on only the 32 plastic `.admc2` slots (keeping the 160 TFs anchored) with stronger L2 anchoring should beat full FT at `N = 1000` too.
 
 ---
 
@@ -37,3 +31,12 @@ Per [AGENTS.md](AGENTS.md) (*"Mark where you gave up because it was too hard—a
 - **Clues toward a solution:** Direct gradient descent on continuous 3D pose angles from random init hits local phase-wrapping minima; extracting 2nd-order spacing–orientation interaction profiles first (or initializing from discrete phase bins on 10.5-bp helical period) bypasses the phase-wrapping barrier.
 - **Likely unlock:** Two-stage discovery: discrete 10.5-bp phase-bin screening on pairwise motif spacing residuals → continuous differentiable 3D pose refinement.
 - **Smallest discriminating experiment:** On the 16-TF `track2_data.py` benchmark (known 3D crystal clash + opposite-groove truth), initialize `Helical3DStericLayer` angles from pairwise spacing-residual Fourier phase at period `10.5` bp and compare `Clash r`, `Opp r`, and angle MAE against random angle init.
+
+---
+
+## Wall 5 — Fiber-seq Locus-vs-VEP Broad-Border Shortcut (Observed in Both Stage 3b EvoFlow & Equilibrium Fiber-seq)
+- **Goal:** Simultaneously achieve Stage 3b's broad-border locus accessibility gains (`BCE = 0.33687`, `bp_r = 0.7215`, `acc50 = 0.7111`; EvoFlow `Boltz cov_r = +0.2454`, zero-shot `m6a_r = -0.7618`, `z = -5.83`) AND retain/exceed `fiberseq_ddg_121tf_1kx5_c96`'s sharp 1-bp allelic VEP (`GM12878 het-SNP VEP = +0.1472`, `strong = +0.2190`, `ADASTRA = +0.0822`; EvoFlow `160tf_1kx5_4op VEP = +0.0731 / str = +0.1414`).
+- **Where I stopped:** In BOTH independent architectures (`fiberseq_collective_evoflow_gpu_game.py` AND `fiberseq_160tf_border_vep_gpu_game.py`), adding 80–160 bp `gc_local_80` / `unmeth_cpg_80` / `gc_cliff_120` / `pin_gc_73` border features substantially improved every locus-level chromatin metric, **yet** dipped 1-bp allelic VEP (`EvoFlow: +0.0731 → -0.0322`; `Equilibrium: +0.1472 → +0.1410`, `strong: +0.2190 → +0.1629`, `ADASTRA: +0.0822 → +0.0302`).
+- **Clues toward a solution:** Two coupled causes observed directly in learned weights: (1) broad GC/unmethylated-CpG island tracks explain so much locus-scale variance during bulk training that the optimizer reduces gradient pressure on individual sharp TF motifs (`CTCF`, `ETS`, etc.), and (2) `gc_local_80` learned negative nucleosome-stabilizing weight (`-0.323`) opposing `unmeth_cpg_80` (`+0.219`), so a single `C ↔ T` SNP inside a non-CpG motif creates a broad 80-bp GC offset with the opposite sign of TF motif disruption.
+- **Likely unlock:** (a) **Modality-dropout training** (randomly dropping the broad `b_even` 80–160 bp tracks on 50% of training batches so TF $\Delta\Delta G$ channels must carry full locus + variant signal), and (b) **stop-gradient / reference-background centering** on broad GC tracks during 1-bp VEP evaluation (or decoupling `gc_local_80` from `unmeth_cpg_80` by orthogonalizing CpG against GC!).
+- **Smallest discriminating experiment:** Re-train `FiberSeqDDG160TFBorderNet` with `p_drop_border = 0.5` during training and evaluate on the exact locked `chr20:49-63 Mb` locus + 600 het-SNP VEP + 241 ADASTRA suite.
