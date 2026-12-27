@@ -41,7 +41,7 @@ from models_overlap import (  # noqa: E402
     ShortKmerCNN,
     resolve_device,
 )
-from schema import dinucleotide_shuffle  # noqa: E402
+from schema import canon, dinucleotide_shuffle, split_bucket_from_canon  # noqa: E402
 
 ALPHABET = 'ACGT'
 LUT = np.full(128, 255, dtype=np.uint8)
@@ -51,45 +51,80 @@ LUT[ord('G')] = 2
 LUT[ord('T')] = 3
 
 
-def read_fasta_u8(path: Path, max_seqs: int, seq_len: int = 170, sample_seed: int = 77001) -> tuple[np.ndarray, list[str]]:
-    """Read multi-line FASTA.gz, uniformly subsample up to max_seqs without alphabetical bias."""
-    seqs_all: list[str] = []
+def _iter_fasta_seqs(path: Path, seq_len: int = 170):
     cur: list[str] = []
+    valid_set = set(ALPHABET)
     with gzip.open(path, 'rt') as f:
         for ln in f:
             if ln.startswith('>'):
                 if cur:
                     s = ''.join(cur).upper()
-                    if len(s) == seq_len and set(s) <= set(ALPHABET):
-                        seqs_all.append(s)
+                    if len(s) == seq_len and set(s) <= valid_set:
+                        yield s
                     cur = []
             else:
                 cur.append(ln.strip())
     if cur:
         s = ''.join(cur).upper()
-        if len(s) == seq_len and set(s) <= set(ALPHABET):
-            seqs_all.append(s)
-    rng = np.random.default_rng(sample_seed)
-    idx = rng.permutation(len(seqs_all))
-    if max_seqs < len(idx):
-        idx = idx[:max_seqs]
-    chosen = [seqs_all[int(i)] for i in idx]
-    xs = np.empty((len(chosen), seq_len), dtype=np.uint8)
-    for k, s in enumerate(chosen):
-        xs[k] = LUT[np.frombuffer(s.encode('ascii'), dtype=np.uint8)]
-    return xs, chosen[:512]
+        if len(s) == seq_len and set(s) <= valid_set:
+            yield s
 
 
-def load_sahu_split(data_dir: Path, split: str, max_per_class: int) -> tuple[np.ndarray, np.ndarray, list[str]]:
-    pos_fn = data_dir / f'GP5d_ranEnh_GRE1and2_common_seqs_{split}.fasta.gz'
-    neg_fn = data_dir / f'Input_for_common_seqs_{split}.fasta.gz'
-    seed_off = {'train': 1, 'val': 2, 'test': 3}.get(split, 9)
-    xp, pos_raw = read_fasta_u8(pos_fn, max_per_class, sample_seed=77000 + seed_off)
-    xn, _ = read_fasta_u8(neg_fn, max_per_class, sample_seed=77100 + seed_off)
-    m = min(len(xp), len(xn))
-    x = np.concatenate([xp[:m], xn[:m]], axis=0)
-    y = np.concatenate([np.ones(m, dtype=np.float32), np.zeros(m, dtype=np.float32)], axis=0)
-    return x, y, pos_raw
+def load_sahu_canonical_splits(
+    data_dir: Path,
+    max_train_per_class: int,
+    max_val_per_class: int,
+    max_test_per_class: int,
+    seq_len: int = 170,
+    seed: int = 77001,
+) -> dict[str, tuple[np.ndarray, np.ndarray, list[str]]]:
+    """Pool Zenodo common_seqs splits (fixing Zenodo's alphabetical positive-file split bug)
+    and re-split strictly by canonical sequence hash (0..6 train, 7 val, 8..9 test) with zero RC leakage."""
+    pos_files = [data_dir / f'GP5d_ranEnh_GRE1and2_common_seqs_{sp}.fasta.gz' for sp in ('train', 'val', 'test')]
+    neg_files = [data_dir / f'Input_for_common_seqs_{sp}.fasta.gz' for sp in ('train', 'val', 'test')]
+
+    pos_canon: dict[str, str] = {}
+    for pf in pos_files:
+        for s in _iter_fasta_seqs(pf, seq_len=seq_len):
+            pos_canon.setdefault(canon(s), s)
+
+    neg_canon: dict[str, str] = {}
+    for nf in neg_files:
+        for s in _iter_fasta_seqs(nf, seq_len=seq_len):
+            k = canon(s)
+            if k in pos_canon:
+                continue
+            neg_canon.setdefault(k, s)
+
+    buckets: dict[str, dict[int, list[str]]] = {
+        'train': {0: [], 1: []},
+        'val': {0: [], 1: []},
+        'test': {0: [], 1: []},
+    }
+    for label, cmap in ((1, pos_canon), (0, neg_canon)):
+        for s in cmap.values():
+            b = split_bucket_from_canon(s)
+            sp = 'train' if b < 7 else ('val' if b == 7 else 'test')
+            buckets[sp][label].append(s)
+
+    rng = np.random.default_rng(seed)
+    caps = {'train': max_train_per_class, 'val': max_val_per_class, 'test': max_test_per_class}
+    out = {}
+    for sp in ('train', 'val', 'test'):
+        pos_l = buckets[sp][1]
+        neg_l = buckets[sp][0]
+        m = min(len(pos_l), len(neg_l), caps[sp])
+        pi = rng.choice(len(pos_l), size=m, replace=False) if m < len(pos_l) else np.arange(len(pos_l))
+        ni = rng.choice(len(neg_l), size=m, replace=False) if m < len(neg_l) else np.arange(len(neg_l))
+        pos_sel = [pos_l[int(i)] for i in pi]
+        neg_sel = [neg_l[int(i)] for i in ni]
+        all_s = pos_sel + neg_sel
+        xs = np.empty((len(all_s), seq_len), dtype=np.uint8)
+        for k, s in enumerate(all_s):
+            xs[k] = LUT[np.frombuffer(s.encode('ascii'), dtype=np.uint8)]
+        ys = np.concatenate([np.ones(m, dtype=np.float32), np.zeros(m, dtype=np.float32)], axis=0)
+        out[sp] = (xs, ys, pos_sel[:512])
+    return out
 
 
 def u8_to_onehot(xb_u8: torch.Tensor) -> torch.Tensor:
@@ -274,10 +309,16 @@ def main() -> None:
     dev = resolve_device(args.device)
     print(f'[run_p2_sahu_starrseq] device={dev}' + (f' ({torch.cuda.get_device_name(dev)})' if dev.type == 'cuda' else ''), flush=True)
 
-    x_tr, y_tr, _ = load_sahu_split(args.sahu_dir, 'train', args.max_train_per_class)
-    x_va, y_va, _ = load_sahu_split(args.sahu_dir, 'val', args.max_val_per_class)
-    x_te, y_te, pos_raw = load_sahu_split(args.sahu_dir, 'test', args.max_test_per_class)
-    print(f'Loaded GP5d STARR-seq: train={len(x_tr)}, val={len(x_va)}, test={len(x_te)}', flush=True)
+    splits = load_sahu_canonical_splits(
+        args.sahu_dir,
+        max_train_per_class=args.max_train_per_class,
+        max_val_per_class=args.max_val_per_class,
+        max_test_per_class=args.max_test_per_class,
+    )
+    x_tr, y_tr, _ = splits['train']
+    x_va, y_va, _ = splits['val']
+    x_te, y_te, pos_raw = splits['test']
+    print(f'Loaded canonical-hash GP5d STARR-seq: train={len(x_tr)}, val={len(x_va)}, test={len(x_te)}', flush=True)
 
     # Dinuc-shuffled active test enhancers for motif-specificity control
     rng = np.random.default_rng(77112)

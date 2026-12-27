@@ -1,0 +1,8 @@
+task	n_train	model	n_params	auroc	auprc	dinuc_spec_auroc	dinuc_pdrop	base_mult	gate_act	ism_xseed_r	ism_flip_all	ism_flip_top20	train_s
+sahu_gp5d_starrseq	200000	short_kmer_cnn_c48	12673	0.5654	0.5992	0.5389	-0.0273	1.545		0.8782	0.4668	0.1765	81.99
+sahu_gp5d_starrseq	200000	short_kmer_cnn_c128	84993	0.5644	0.5979	0.549	-0.0285	1.181		0.8391	0.2578	0.1863	221.52
+sahu_gp5d_starrseq	200000	motif_within_max+comp	4529	0.5729	0.6085	0.5471	-0.0337	4.147		0.8827	0.5605	0.098	93.49
+sahu_gp5d_starrseq	200000	motif_3d_learned+comp	4913	0.5785	0.616	0.5575	-0.045	2.802		0.897	0.4473	0.0686	614.56
+sahu_gp5d_starrseq	200000	motif_3d_admc2_sparse+comp	21233	0.5789	0.6157	0.5458	-0.0425	2.119	0.001	0.9272	0.3867	0.0588	657.12
+sahu_gp5d_starrseq	200000	motif_3d_w7_steric_syntax+comp	58865	0.5771	0.6156	0.5559	-0.0448	1.516		0.9157	0.3125	0.049	741.83
+sahu_gp5d_starrseq	200000	motif_3d_w7_admc2_syntax+comp	68657	0.5767	0.6156	0.5619	-0.0462	1.353	0.0	0.9232	0.3359	0.1078	753.12

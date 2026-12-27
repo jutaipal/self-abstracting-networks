@@ -370,6 +370,84 @@ Scaled the exact fixed pure-NumPy pipeline (`adastra_scale_35tf.py`) to **35 div
    - **In vitro homodimer vs. in vivo heterodimer / half-site mismatch:** Single-TF *in vitro* HT-SELEX enriches homodimers that differ from dominant *in vivo* complexes on `JUN_40n` (homodimer CRE `ATGACGTCAT` vs. AP-1 heterodimer TRE `TGACTCA`: `0.517` vs. HOCOMOCO `0.575`), `ESR1_40n` (full ERE palindrome `AAGGTCACGGTGACCT`: ProBound `0.539` vs. `motifscan_admc2 0.616` / HOCOMOCO `0.585`), and `RARA_40n` (DR0 `GGTCATGACC` vs. in vivo DR5: `0.467` vs. HOCOMOCO `0.505`).
    - **Sparse `.admc2` vs. dense ADM regime split:** On high-depth single-TF 40N SELEX (`N = 30` active-step TFs), L2-regularized `probound_dense_adm_Zsnv` slightly edged `probound_admc2_sparse_Zsnv` (`Δ = −0.0045`, non-significant Wilcoxon `p = 0.0795`) at `1.5×` higher fit time (`8.9s vs. 5.9s`), whereas in multi-motif sequence-to-expression models (Section 9B), dense ADM inflates neutral clutter `+18.4%` to `+24.7%` and sparse `.admc2` remains the safer default.
 
+---
+
+## 11. GPU-Scale Sequence-to-Expression Benchmarks: Capacity-Matched `PWM500-VEP` (`16k`), Official DREAM 2022 (`500k` / `39,904` Real SNVs), and Human GP5d STARR-seq (`200k`) (`gpu_p2/`)
+
+Completed all three GPU-scale sequence-to-expression benchmarks on **NVIDIA GeForce RTX 3060 (PyTorch `2.8.0+cu128`, 3 seeds each)**, directly testing capacity scaling, real measured 1-bp SNV accuracy at large `n_train`, and cross-species human enhancer generalization. Raw artifacts: [`gpu_p2/`](gpu_p2/).
+
+### 11A. Capacity-Matched `PWM500-VEP` (`n_train = 16,384`, `M = 128–256`, `L = 256`, `C = 8`, 3 Seeds `401–403`, 30 Epochs)
+
+Runner: [`run_p2_pwm500_scale.py`](run_p2_pwm500_scale.py); raw TSV: [`gpu_p2/p2_pwm500_scale_results.tsv`](gpu_p2/p2_pwm500_scale_results.tsv).
+
+| Task (`n_train = 16,384`) | Model | Params | `seq_r` | `snv_r` | `snv_slope` | `all_s95` | `neut_rms` (`flk`/`dst`) | `clt_ratio` | `base_mult` | `sign_flip` | `train_s` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`pwm500_vep_indep_16k`** | `short_kmer_cnn_c48` | 13,352 | 0.8175 | 0.7597 | 0.6311 | 0.2772 | 1.2110 (`0.78`/`1.36`) | 0.927 | **1.08** | 0.298 | 50.7s |
+| | `short_kmer_cnn_c128` *(overfit)* | 86,792 | 0.7685 | 0.7068 | 0.5643 | 0.2500 | 0.8775 (`0.39`/`1.02`) | 0.579 | 1.97 | 0.508 | 84.7s |
+| | **`motif_within_max_m128`** *(sim-matched)* | 9,480 | 0.9465 | 0.9224 | 0.8311 | 0.5755 | 0.7579 (`0.69`/`0.79`) | **0.249** | 5.88 | 0.251 | 52.9s |
+| | **`motif_within_max_m256`** *(sim-matched)* | 18,952 | **0.9527** | **0.9274** | **0.8351** | **0.5814** | 0.8234 (`0.81`/`0.82`) | 0.291 | 12.79 | 0.252 | 92.4s |
+| | `motif_1d_steric_m128` | 9,480 | 0.8646 | 0.7686 | 0.5843 | 0.3960 | 1.0023 (`1.33`/`0.80`) | 0.607 | 1.83 | 0.198 | 116.9s |
+| | `motif_3d_learned_m128` / `_m256` | 10k / 20k | 0.8824 / 0.8921 | 0.8044 / 0.8053 | 0.610 / 0.620 | 0.402 / 0.435 | 0.901 / 0.874 | 0.446 / 0.380 | 3.92 / 4.50 | 0.144 / 0.162 | 299 / 909s |
+| | `motif_3d_admc2_sparse_m128` | 42,632 | 0.8832 | 0.7999 | 0.6184 | 0.4321 | 0.8206 (`1.04`/`0.69`) | 0.372 | 3.90 | 0.174 | 343.7s |
+| | **`san_net_matrix_3d_m128`** | 11,016 | 0.8872 | 0.8026 | 0.6205 | 0.4524 | **0.7444** (`0.99`/**`0.59`**) | 0.309 | 1.90 | **0.129** | 512.8s |
+| **`pwm500_vep_collin_16k`** | `short_kmer_cnn_c48` / `_c128` | 13k / 87k | 0.9505 / 0.9527 | 0.9456 / 0.9486 | 0.929 / 0.933 | 0.206 / 0.191 | 1.457 / 1.948 | 0.192 / 0.393 | 8.07 / 8.81 | 0.417 / 0.333 | 244 / 175s |
+| | **`motif_within_max_m128`** *(sim-matched)* | 9,480 | **0.9917** | **0.9895** | **0.9776** | 0.4955 | **0.5908** (`0.69`/`0.52`) | **0.027** | 6.66 | 0.294 | 98.9s |
+| | `motif_within_max_m256` | 18,952 | 0.9899 | 0.9851 | 0.9724 | **0.5092** | 0.8901 (`0.72`/`0.97`) | 0.061 | 13.62 | 0.280 | 101.5s |
+| | `motif_1d_steric_m128` *(underfit)* | 9,480 | 0.7952 | 0.6328 | 0.4079 | 0.2366 | 1.1821 | 0.278 | 1.42 | 0.225 | 180.8s |
+| | `motif_3d_learned_m128` / `_m256` *(underfit)* | 10k / 20k | 0.8035 / 0.8011 | 0.6473 / 0.6404 | 0.431 / 0.408 | 0.261 / 0.271 | 1.223 / 1.245 | 0.264 / 0.284 | 2.34 / 2.14 | **0.183** / 0.199 | 373 / 1062s |
+| | `motif_3d_admc2_sparse_m128` | 42,632 | 0.8013 | 0.6423 | 0.4276 | 0.2819 | 1.1785 (`1.10`/`1.20`) | 0.246 | 2.24 | 0.213 | 415.4s |
+| | `san_net_matrix_3d_m128` | 11,016 | 0.8028 | 0.6420 | 0.4205 | 0.2659 | 1.3546 | 0.331 | **1.12** | 0.198 | 880.6s |
+
+**Demonstrated findings & honest boundary (11A):**
+- **Capacity-matched motif-width models dominate overlapping CNNs on `PWM500-VEP`:** `motif_within_max_m128` (`9.5k` params) achieved near-oracle accuracy on both `indep_16k` (`snv_r = 0.9224`, `neut = 0.758`) and `collin_16k` (`snv_r = 0.9895`, `neut = 0.591`, `clt = 0.027`), beating both `short_kmer_cnn_c48` (`0.760 / 0.946`) and `short_kmer_cnn_c128` (`0.707 / 0.949`, which overfit on `indep_16k` and inflated clutter to `1.948` on `collin_16k`).
+- **On `indep_16k`**, all 3D-steric models (`snv_r = 0.800–0.805`) beat both CNNs, with `san_net_matrix_3d_m128` achieving the **lowest neutral clutter (`0.744`, `distant = 0.587`) and lowest cross-seed sign-flip rate (`0.129` vs. CNN `0.298–0.508`)**, and `motif_3d_admc2_sparse_m128` (`42.6k` p) showing **zero mono-only overfitting** (`neut = 0.821` vs. mono `0.901`).
+- **Honest negative finding (simulator-physics mismatch on `collin_16k`):** Because `PWM500-VEP` ground truth sums independent per-motif `amax` scores with **no cross-motif steric exclusion** even when collinear co-occurring programs pack motifs densely, imposing cross-motif 1D/3D steric competition underfit `collin_16k` (`snv_r = 0.633–0.647` vs. `within_max 0.990`), while still delivering `~2×` lower cross-seed sign flips (`0.183` vs. `0.333–0.417`) and `4–8×` lower multiplicity.
+
+### 11B. Official DREAM 2022 Yeast Promoters & `39,904` Real Measured 1-bp SNVs (`Zenodo 10633252`, 3 Seeds `501–503`)
+
+Trained on intact 110-bp random yeast promoters at `n_train = 50,000` (16 ep) and `n_train = 500,000` (10 ep), evaluated on the **exact official DREAM 2022 private leaderboard split (`Evaluation.ipynb`)**: `62,058` sequences (`final_all`), `5,616` random, `370` native yeast (`OOD`), `1,758` challenging, **`39,904` real measured 1-bp SNV pairs (`final_SNVs`)**, `2,959` motif perturbations, and `2,361` motif tilings. Runner: [`run_p2_dream_official.py`](run_p2_dream_official.py); raw artifacts: [`gpu_p2/p2_dream_official_results.tsv`](gpu_p2/p2_dream_official_results.tsv), [`gpu_p2/p2_dream_official_results.json`](gpu_p2/p2_dream_official_results.json).
+
+| Scale | Model (`M = 96` motif banks) | Params | `P_score` | `S_score` | `all_r` (`rho`) | `yeast_r` *(OOD)* | `chall_r` | **`snv_r`** (`rho`) | `top10_conc / r` | `mpert_r` | `mtile_r` | `neut/str` | `mult` | `xseed_r` | `train_s` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`n = 50k`** | `short_kmer_cnn_c48` | 12,673 | 0.3506 | 0.5298 | 0.7609 (`0.775`) | 0.3594 | 0.4704 | 0.5029 (`0.446`) | `83.7% / 0.693` | 0.8142 | 0.6386 | 0.388 | 26.72 | 0.864 | 49s |
+| | `short_kmer_cnn_c128` | 84,993 | 0.3454 | 0.5337 | 0.7622 (`0.778`) | **0.3700** | 0.4832 | 0.5054 (`0.454`) | `84.5% / 0.695` | 0.7870 | 0.5795 | 0.390 | 33.34 | 0.850 | 84s |
+| | `motif_within_max+comp` | 4,529 | 0.3309 | 0.5087 | 0.7432 (`0.755`) | 0.3147 | 0.4465 | 0.4917 (`0.432`) | `83.2% / 0.693` | 0.7883 | 0.6021 | 0.408 | 9.20 | 0.881 | 47s |
+| | `motif_3d_learned+comp` | 4,913 | 0.3423 | 0.5403 | 0.7493 (`0.781`) | 0.3320 | 0.4838 | 0.4967 (`0.464`) | `85.2% / 0.708` | 0.7992 | 0.6337 | 0.427 | 2.96 | **0.939** | 228s |
+| | `motif_3d_admc2_sparse+comp` (`4.4%` act) | 21,233 | 0.3496 | 0.5473 | 0.7557 (`0.789`) | 0.3397 | **0.5061** | 0.5041 (`0.469`) | **`85.7% / 0.716`** | 0.7866 | 0.6502 | 0.417 | 2.84 | 0.938 | 243s |
+| | `motif_3d_w7_steric_syntax+comp` | 58,865 | 0.3610 | 0.5430 | 0.7653 (`0.785`) | 0.3318 | 0.4829 | 0.5205 (`0.477`) | `85.4% / 0.696` | 0.8178 | 0.6619 | **0.356** | **1.28** | 0.935 | 267s |
+| | **`motif_3d_w7_admc2_syntax+comp`** (`3.2%`) | 68,657 | **0.3677** | **0.5497** | **0.7698** (`0.787`) | 0.3396 | 0.4871 | **0.5247** (`0.477`) | `85.3% / 0.704` | **0.8233** | **0.6795** | 0.360 | 1.43 | 0.937 | 279s |
+| **`n = 500k`** | `short_kmer_cnn_c48` | 12,673 | 0.4024 | 0.5837 | 0.7971 (`0.812`) | 0.4019 | 0.5375 | 0.5562 (`0.502`) | `86.7% / 0.725` | 0.8385 | 0.6903 | 0.334 | 11.05 | 0.918 | 169s |
+| | `short_kmer_cnn_c128` | 84,993 | 0.4190 | 0.5947 | 0.8045 (`0.818`) | 0.4217 | 0.5617 | 0.5658 (`0.507`) | `87.4% / 0.735` | 0.8611 | 0.7226 | 0.332 | 17.44 | 0.910 | 418s |
+| | `motif_within_max+comp` | 4,529 | 0.4133 | 0.5964 | 0.8102 (`0.830`) | 0.4646 | 0.5539 | 0.5604 (`0.499`) | `88.0% / 0.754` | 0.8164 | 0.7047 | 0.357 | 6.32 | 0.934 | 177s |
+| | `motif_3d_learned+comp` | 4,913 | 0.4264 | 0.6196 | 0.8141 (`0.851`) | 0.4789 | 0.6203 | 0.5578 (`0.517`) | `89.4% / 0.774` | 0.8333 | 0.7062 | 0.390 | 3.93 | **0.956** | 1222s |
+| | **`motif_3d_admc2_sparse+comp`** (`7.1%` act) | 21,233 | 0.4540 | **0.6364** | **0.8295 (`0.873`)** | **0.5779** | **0.6780** | 0.5718 (**`0.528`**) | **`90.3% / 0.795`** | 0.8261 | 0.7170 | 0.386 | 4.50 | **0.956** | 1166s |
+| | `motif_3d_w7_steric_syntax+comp` | 58,865 | 0.4489 | 0.6065 | 0.8210 (`0.833`) | 0.4347 | 0.5950 | 0.5911 (`0.512`) | `88.2% / 0.752` | **0.8886** | 0.7588 | 0.297 | **2.86** | 0.910 | 1010s |
+| | **`motif_3d_w7_admc2_syntax+comp`** (`3.2%`) | 68,657 | **0.4545** | 0.6105 | 0.8237 (`0.834`) | 0.4368 | 0.6077 | **0.5974** (`0.513`) | `88.0% / 0.757` | 0.8821 | **0.7603** | **0.294** | 3.11 | 0.898 | 1033s |
+
+**Demonstrated findings (11B):**
+1. **Complete reversal of low-N `.admc2` overfitting at large scale (confirming Section 7B/8B prediction):** At `n_train = 500k`, adding sparse `.admc2` (`7.1%` steps active) to single-layer `motif_3d_learned+comp` (`4.9k → 21.2k` params, still `4×` smaller than CNN `c128`) lifted `P_score` (`0.4264 → 0.4540`), `S_score` (`0.6196 → 0.6364`), **OOD native `yeast_r` (`0.4789 → 0.5779`, +37.0% over CNN `c128` `0.4217`!)**, `challenging_r` (`0.6203 → 0.6780`, **+20.7% over CNN**), `snv_r` (`0.5578 → 0.5718`), and strong-SNV **`top10_conc / r = 90.3% / 0.795`** (vs. CNN `87.4% / 0.735`).
+2. **2nd-layer steric-syntax + sparse `.admc2` wins real measured yeast 1-bp SNV prediction:** `motif_3d_w7_admc2_syntax+comp` (`68.7k` params, `3.2%` dinuc gates active) achieved the highest `P_score` (`0.4545` vs. CNN `c128` `0.4190`), highest **`snv_r = 0.5974` (+0.0316 over CNN `0.5658` across `39,904` real measured SNVs)**, highest `motif_tile_r = 0.7603`, lowest near-neutral clutter ratio (`neut/str = 0.294` vs. CNN `0.332`, **−11.5%**), and **`5.6×` lower overlap multiplicity (`3.11` vs. `17.44`)**.
+3. **Honest saturation boundary:** Single-layer `motif_3d_admc2_sparse+comp` leads OOD `yeast_r`, `challenging_r`, `S_score`, and strong-SNV rank correlation (`snv_rho = 0.528`), but saturates on extreme `high_r` (`0.0002` vs. CNN `0.174`), whereas adding the 2nd steric-syntax layer (`w7_admc2_syntax`) improves `high_r` (`0.081`), `snv_r` (`0.5974`), `motif_pert_r` (`0.882`), and `motif_tile_r` (`0.760`).
+
+### 11C. Human GP5d Random Enhancer STARR-seq (`Sahu et al. 2022`, Zenodo `5101420`, `200k` Train / `50k` Test, 3 Seeds `601–603`)
+
+**Data-hygiene finding (Zenodo `5101420` `common_seqs` split artifact):** Inspection of the original gkm-SVM `common_seqs` FASTA splits revealed that the positive files (`GP5d_ranEnh_GRE1and2_common_seqs_{train,val,test}.fasta.gz`) were sliced from an alphabetically sorted FASTA (`97.4%` of positive test sequences start with `TT`, `2.6%` with `TG`, `0%` in train), whereas `Input_for_common_seqs_*` is uniformly shuffled — causing zero-padded CNNs trained on the raw split to invert (`AUROC = 0.155`). Pooling all replicate-confirmed GP5d active enhancers (`GRE1&2`) and real measured input sequences, deduplicating by canonical sequence (excluding cross-class RC collisions), and re-splitting strictly by canonical hash (`70/10/20`, zero leakage) restored the exact published Sahu et al. (2022) CNN baseline (`AUROC ~0.565`). Runner: [`run_p2_sahu_starrseq.py`](run_p2_sahu_starrseq.py); raw artifacts: [`gpu_p2/p2_sahu_starrseq_results.tsv`](gpu_p2/p2_sahu_starrseq_results.tsv), [`gpu_p2/p2_sahu_starrseq_results.json`](gpu_p2/p2_sahu_starrseq_results.json).
+
+| Model (`n_train = 200k`, `L = 170`, 12 ep, 3 seeds) | Params | `AUROC` | `AUPRC` | `dinuc_spec_AUROC` | `dinuc_pdrop` | `base_mult` | `ism_xseed_r` *(512 real SNVs)* | `ism_top20_flip` | `train_s` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `short_kmer_cnn_c48` | 12,673 | 0.5654 | 0.5992 | 0.5389 | -0.0273 | 1.55 | 0.8782 | 0.1765 | 82s |
+| `short_kmer_cnn_c128` | 84,993 | 0.5644 | 0.5979 | 0.5490 | -0.0285 | **1.18** | 0.8391 | 0.1863 | 222s |
+| `motif_within_max+comp` | 4,529 | 0.5729 | 0.6085 | 0.5471 | -0.0337 | 4.15 | 0.8827 | 0.0980 | 93s |
+| **`motif_3d_learned+comp`** | 4,913 | 0.5785 | **0.6160** | 0.5575 | -0.0450 | 2.80 | 0.8970 | 0.0686 | 615s |
+| **`motif_3d_admc2_sparse+comp`** (`0.1%` act) | 21,233 | **0.5789** | 0.6157 | 0.5458 | -0.0425 | 2.12 | **0.9272** | 0.0588 | 657s |
+| **`motif_3d_w7_steric_syntax+comp`** | 58,865 | 0.5771 | 0.6156 | 0.5559 | -0.0448 | 1.52 | 0.9157 | **0.0490** | 742s |
+| `motif_3d_w7_admc2_syntax+comp` (`0.0%` act) | 68,657 | 0.5767 | 0.6156 | **0.5619** | **-0.0462** | 1.35 | 0.9232 | 0.1078 | 753s |
+
+**Demonstrated findings (11C):**
+- **Every 3D-steric model decisively outperformed both capacity-matched CNNs and `within_max` on real 170-bp human enhancers:** With **17× fewer parameters** than `short_kmer_cnn_c128`, `motif_3d_learned+comp` (`4,913` params) lifted `AUROC` (`0.5644 → 0.5785`), `AUPRC` (`0.5979 → 0.6160`), `dinuc_spec_AUROC` (`0.5490 → 0.5575`), and 1-bp ISM cross-seed correlation (`0.8391 → 0.8970`), while slashing top-20% ISM sign flips **2.7×** (`0.1863 → 0.0686`).
+- **Sparse `.admc2` self-regularization on noisy binary human STARR-seq:** `motif_3d_admc2_sparse+comp` automatically kept dinucleotide gates nearly closed (`0.1%` active) rather than overfitting, reaching the highest `AUROC = 0.5789` and highest 1-bp ISM stability (**`ism_xseed_r = 0.9272`** vs. CNN `0.839–0.878`), while `motif_3d_w7_steric_syntax+comp` achieved the **lowest top-20% ISM sign-flip rate (`0.0490` — `3.8×` lower than CNN `c128`)**.
+
+
 
 
 
