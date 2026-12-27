@@ -36,18 +36,32 @@ def decide(y, old, edited, weights):
     return change.mean(1), (change@weights)/weights.sum()
 
 
-def fit(seed, train, target, check, confirmation, bank, rng):
+def initial_factors(seed,rng,width=3,n=N):
+    """Keep the original three columns identical when adding capacity."""
+    if width < 3 or width > n:
+        raise ValueError('width must be between 3 and the table size')
+    factors = [rng.normal(0,.12,(1,n,3)) for _ in range(2)]
+    if width == 3:
+        return factors
+    extra = np.random.default_rng([seed,437])
+    return [np.concatenate((v,extra.normal(0,.12,(1,n,width-3))),axis=2)
+            for v in factors]
+
+
+def fit(seed, train, target, check, confirmation, bank, rng, width=3, diagnostics=None):
     """Only visible labels enter. Diagnostic snapshots never feed back."""
+    n = len(train)
+    assert train.shape==(n,n)
     assert not (train & check).any() and np.all(target[~train]==0)
     assert np.all(confirmation[~check]==0)
     groups = np.array_split(np.random.default_rng([seed,215]).permutation(
         np.flatnonzero(check)),len(EDITS))
-    assert all(len(x)==32 for x in groups)
+    assert all(len(x)>0 for x in groups)
     assert len(np.unique(np.concatenate(groups)))==check.sum()
     assert all(t+TRIAL<next_t for t,next_t in zip(EDITS,EDITS[1:]))
-    W = train*(N/train.sum())
-    a,b = np.zeros((2,K,N))
-    U,V = [np.repeat(rng.normal(0,.12,(1,N,3)),K,axis=0) for _ in range(2)]
+    W = train*(n/train.sum())
+    a,b = np.zeros((2,K,n))
+    U,V = [np.repeat(x,K,axis=0) for x in initial_factors(seed,rng,width,n)]
     U[:,:,2] = V[:,:,2] = 0.
     state = (a,b,U,V)
     keep = np.zeros(K,int)
@@ -85,8 +99,12 @@ def fit(seed, train, target, check, confirmation, bank, rng):
         if t==FORK:
             assert np.all(pred==pred[0])
             p,q = proposal((target-pred[0])*train,train,bank)
-            importance = 1.+N*N*np.outer(p,q)**2
-            p,q = SCALE*p,SCALE*q
+            if diagnostics is not None:
+                diagnostics['chosen'] = int(np.argmax(abs(bank[0]@p)))
+                diagnostics['fork_rmse'] = np.sqrt(np.mean((target[train]-pred[0][train])**2))
+            importance = 1.+n*n*np.outer(p,q)**2
+            scale = SCALE*np.sqrt(n/N)
+            p,q = scale*p,scale*q
             state[2][:,:,2] = p
             assert np.all(state[3][:,:,2]==0)
         if t in EDITS:
@@ -118,13 +136,16 @@ def fmt(row):
     return [format(v,'.9g') if isinstance(v,(float,np.floating)) else str(v) for v in row]
 
 
-def run(spec, poison=False):
+def run(spec, poison=False, width=3, diagnostics=None, dataset=None):
     seed,kind = spec
-    y,train,check,test,truth,block,bank,wrong,_,rng,_ = world(seed,512,'weak' if kind=='wrong' else kind)
+    y,train,check,test,truth,block,bank,wrong,related,rng,_ = (world(seed,512,'weak' if kind=='wrong' else kind)
+        if dataset is None else dataset(seed,kind))
     if poison:
         y[test] = np.nan
     target,confirm = np.where(train,y,0.),np.where(check,y,0.)
-    snapshots,audits = fit(seed,train,target,check,confirm,wrong if kind=='wrong' else bank,rng)
+    snapshots,audits = fit(seed,train,target,check,confirm,wrong if kind=='wrong' else bank,rng,width,diagnostics)
+    if diagnostics is not None:
+        diagnostics['hit'] = int(diagnostics['chosen']==related) if kind!='wrong' else -1
     # Offline evaluation begins after all edit choices. Endpoint-only selection is
     # a separate comparison using the full confirmation set without sequential edits.
     rare,other = test & (block!=0),test & (block==0)
@@ -140,6 +161,8 @@ def run(spec, poison=False):
                 use = np.sum((pred[i][check]-confirm[check])**2)<np.sum((pred[0][check]-confirm[check])**2)
                 models.append((method,'whole',pred[i if use else 0],keep[i] if use else 0))
         for method,policy,z,n in models:
+            if diagnostics is not None:
+                diagnostics[t,method,policy] = np.sqrt(np.mean((z[train]-target[train])**2))
             err = z-truth
             signal = err if kind=='null' else err+block
             rows.append(fmt((seed,t,method,policy,rmse(err,test),rmse(err,rare),rmse(err,other),
