@@ -282,8 +282,20 @@ def compute_overlap_clutter_corr(
     """Measure local overlap multiplicity on test sequences and its correlation with neutral SNV |delta|."""
     dev = model_device(model)
     test_seqs = [r['sequence'] for r in bundle.sequences if r['split'] == 'test'][:256]
-    x_te = seqs_to_onehot(test_seqs, device=dev)
-    diag = model.overlap_diagnostics(x_te)
+    te_mult_chunks = []
+    te_ev_weighted = 0.0
+    for i in range(0, len(test_seqs), batch_size):
+        chunk = test_seqs[i:i + batch_size]
+        x_ch = seqs_to_onehot(chunk, device=dev)
+        d_ch = model.overlap_diagnostics(x_ch)
+        te_mult_chunks.append(d_ch['per_pos_multiplicity'].detach().cpu().numpy())
+        te_ev_weighted += float(d_ch['active_events_per_seq']) * len(chunk)
+    te_mult = np.concatenate(te_mult_chunks, axis=0)
+    diag = dict(
+        mean_base_multiplicity=float(te_mult.mean()),
+        p99_base_multiplicity=float(np.quantile(te_mult.reshape(-1), 0.99)),
+        active_events_per_seq=float(te_ev_weighted / max(1, len(test_seqs))),
+    )
 
     neutral_rows = [r for r in bundle.variants if r['split'] == 'test_locus' and r['kind'] == 'neutral_bg' and r['variant_id'] in var_deltas]
     corr_mult_clutter = None
