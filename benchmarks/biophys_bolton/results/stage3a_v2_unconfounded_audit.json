@@ -1,0 +1,116 @@
+{
+  "discovery_collective": {
+    "interior_by_spacing": {
+      "tight_130_165": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "canon_165_205": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "loose_205_260": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "across_gap_260_500": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      }
+    },
+    "lag2_same_r": NaN,
+    "lag2_null_r": NaN,
+    "lag3_same_r": NaN,
+    "lag3_null_r": NaN,
+    "push_dx1_ge15_mean_dx2": NaN,
+    "pull_dx1_lem15_mean_dx2": NaN,
+    "border_fixed_rank_std": {
+      "1": 21.13,
+      "2": 23.21,
+      "3": 23.73,
+      "4": 24.18
+    },
+    "border_fixed_rank_same_r": {
+      "1_to_2": 0.4349,
+      "2_to_3": 0.5124,
+      "3_to_4": 0.5473
+    },
+    "border_fixed_rank_null_r": {
+      "1_to_2": -0.0061,
+      "2_to_3": -0.0108,
+      "3_to_4": -0.0359
+    }
+  },
+  "confirm_collective": {
+    "interior_by_spacing": {
+      "tight_130_165": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "canon_165_205": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "loose_205_260": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      },
+      "across_gap_260_500": {
+        "n": 0,
+        "same_mol_r": NaN,
+        "null_r": NaN,
+        "same_dir": NaN
+      }
+    },
+    "lag2_same_r": NaN,
+    "lag2_null_r": NaN,
+    "lag3_same_r": NaN,
+    "lag3_null_r": NaN,
+    "push_dx1_ge15_mean_dx2": NaN,
+    "pull_dx1_lem15_mean_dx2": NaN,
+    "border_fixed_rank_std": {
+      "1": 21.63,
+      "2": 22.81,
+      "3": 24.08,
+      "4": 24.42
+    },
+    "border_fixed_rank_same_r": {
+      "1_to_2": 0.4067,
+      "2_to_3": 0.4937,
+      "3_to_4": 0.5517
+    },
+    "border_fixed_rank_null_r": {
+      "1_to_2": 0.0008,
+      "2_to_3": -0.0084,
+      "3_to_4": 0.0293
+    }
+  },
+  "heldout_sharpness": {
+    "160tf_only": {
+      "r": 0.1569,
+      "auroc": 0.6197
+    },
+    "phys_9_only": {
+      "r": 0.2374,
+      "auroc": 0.6533
+    },
+    "combined": {
+      "r": 0.209,
+      "auroc": 0.654
+    }
+  }
+}
