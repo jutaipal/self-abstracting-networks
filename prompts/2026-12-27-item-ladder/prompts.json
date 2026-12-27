@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-12-27",
+    "assistant": "Codex",
+    "model_variant": "GPT-6",
+    "effort": null,
+    "branches": [
+      "analytical-plumber-pilot"
+    ],
+    "commits": [
+      "41e20a935c37988ae404fa8c9c85fe258ff402c7",
+      "3b49171399ec05749ffe86ecebde3a88f0e579a2",
+      "fdad15c9ce510454df164bcc170e2aaac3d42642"
+    ],
+    "prompt": "Continue the self-abstracting-networks research in jutaipal/self-abstracting-networks on analytical-plumber-pilot. Start from benchmarks/midstream_crystallisation/HIERARCHY.md and the existing code and results. Run a small inexpensive CPU pilot here to test how the number of independent items per context versus the number of labelled pairs per item affects hierarchical transfer. Compare linear and hierarchical baselines, separate familiar-pair and new-item validation and untouched test sets, and use fresh paired seeds and controls. Follow the repo and user instructions, use nohup, preserve seeds, prompts, code, results and negative findings, commit on the research branch leaving main unchanged, and report concisely. Do not escalate, purchase credits or start costly work. If the interface indicates that continuing requires paid credits or the included allowance is still exhausted, stop and let me know."
+  }
+]
