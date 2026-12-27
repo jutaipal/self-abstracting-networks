@@ -2,6 +2,8 @@
 
 **Pilot, 27 December 2026.** A noisy related example helped a matrix network recover a rare interaction. The largest durable gain came from choosing a useful direction. Briefly pulling both factors towards the source accelerated learning and also copied some wrong edges. Suppressing the dominant path during discovery hurt. These results concern interpolation across unseen pairs of familiar entities in a deliberately favourable simulation.
 
+[Component checks and long-run results](COMPONENTS.md) extend this pilot across 88 additional worlds. Checking individual rows and columns reduced false transfers at a cost to rare recovery. A single scale on the prediction change accounted for most of the reduction.
+
 ## Fresh follow-up
 
 Each entry is a mean of 24 world-level RMSEs on unseen pairs in the rare block. Lower is better. The null column measures error in that same region with the interaction switched off. Every method finishes at the indicated total step. Insertions here occur at 178 unless specified.
