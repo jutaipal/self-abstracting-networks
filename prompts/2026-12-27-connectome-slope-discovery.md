@@ -67,3 +67,6 @@
 > OK, sounds good, should we try to still improve or are we good?
 15. `2026-12-27T22:07:09Z`
 > OK, lets polish, I will send email tomorrow
+
+16. `2026-12-27T22:27:21Z`
+> lets do adult flywire and signed neurotransmitter also!
