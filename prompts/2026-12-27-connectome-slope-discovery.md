@@ -88,3 +88,10 @@
 
 20. `2026-12-27T23:05:00Z`
 > OK, lets work on this, to find larger circuits
+
+21. `2026-12-27T23:46:00Z`
+> OK, check the code, then provide few slides for summary, make it clear and human readable, short but understandable to general reader (non-neuroscience biologist for example)
+
+- **Resulting commits:**
+  - `autoseed_graph` `main`: `64a8a56` (full 17/17 pytest pass + `grow_pwm` input validation & MNI guard)
+  - `self-abstracting-networks` `connectome-extension`: `1d6dc25` (6-slide general-biologist summary deck PDF + PNGs)
