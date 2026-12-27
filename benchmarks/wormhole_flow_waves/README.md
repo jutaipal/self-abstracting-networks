@@ -342,6 +342,57 @@ Raw outputs are saved in [`graph_kitchen_sink_results.json`](graph_kitchen_sink_
 
 ---
 
+## 4i. Discrete 2-Hit Contagion (Bootstrap Percolation & Two-Pass Coincidence) & Zero-Bias Proximal Physarum (`run_discrete_2hit_and_prox_physarum.py`, `track2_dna/run_track2_discrete_2hit.py`)
+
+Breaking out of continuum flow (where 1 noisy pass or 1 weak edge spreads indefinitely) into **discrete $r = 2$ complex contagion / coincidence detection**:
+- **2-Hit Graph Bootstrap Percolation (`bootstrap_2hit_graph`):** Binary signed edge votes $B_{kd} = \mathbb{I}(|W_{1,kd}| \ge 0.35\max_{d'}|W_{1,kd'}|)$; edges confirmed by $\ge 2$ peers in $G_+$ are **immune (`threshold = 0`)**, while 1-hit singletons undergo exact proximal deletion.
+- **Two-Pass 2-Hit Coincidence Detection (`twopass_2hit_coincidence`):** Splits training data into two disjoint passes $(A, B)$ and passes updates strictly on discrete sign agreement $\operatorname{sign}(g^{(A)}) = \operatorname{sign}(g^{(B)})$, suppressing 1-hit conflicts and retracting unconfirmed edges.
+- **Zero-Bias Proximal Physarum (`prox_physarum`):** $w_{kd} \leftarrow \operatorname{sign}(w_{kd})\max(0, |w_{kd}| - \lambda(t)(1 - g_{kd}))$ (exact dead-zone on decoys, zero threshold on core edges).
+
+### Track-1 Discrete 2-Hit Results (`5` Seeds)
+
+| Arm | S1 (`R²`, `t_85`) | S2 (`R²`) | S3 Equal-Var 36-Decoy (`R²`, `Abs85`, `t_85`, `Core`) | M2 ModAdd (`Acc`, `Grok`, `t_grok`) |
+|---|---:|---:|---:|---:|
+| `plain_adamw` | `+0.8328` (`2416`) | `+0.9860` | `+0.2379 ± 0.113` (`0/5`, `2600`, `0.337`) | `0.8821` (`3/5`, `3048`) |
+| `twopass_2hit_coincidence` *(pure 2-hit solo)* | `+0.9505` (`896`) | `+0.9936` | `+0.5624 ± 0.135` (`0/5`, `2600`, `0.528`) | `0.8519` (`1/5`, `3492`) |
+| `prox_physarum_solo` | `+0.9836` (`368`) | `+0.9927` | `+0.8149 ± 0.064` (`5/5`, `640`, `0.715`) | `0.8962` (`4/5`, `2976`) |
+| **`bootstrap_2hit_graph`** *(r=2 percolation)* | `+0.9899` (`248`) | `+0.9945` | `+0.8790 ± 0.015` (`5/5`, `376`, `0.793`) | `0.8830` (`3/5`, `2808`) |
+| **`twopass_2hit_sw_prox`** | `+0.9923` (**`224`**) | `+0.9956` | `+0.8778 ± 0.025` (`5/5`, `368`, `0.795`) | `0.6745` (`1/5`, `3504`) |
+| `twopass_2hit_sw_prox_drop` | `+0.9928` (`280`) | `+0.9959` | `+0.8649 ± 0.035` (`5/5`, **`336`**, `0.815`) | `0.4019` (`0/5`, `3600`) |
+| **`sw_plus_l1`** | **`+0.9934`** (`264`) | **`+0.9965`** | `+0.8957 ± 0.024` (`5/5`, `552`, `0.848`) | `0.9000` (`4/5`, `2820`) |
+| **`sw_l1_drop`** | `+0.9923` (`280`) | `+0.9959` | **`+0.8969 ± 0.025`** (`5/5`, `400`, **`0.878`**) | `0.5387` (`0/5`, `3600`) |
+
+### Track-2 Real-DNA Discrete 2-Hit Results (`3` Seeds, 16 Human PDB TFs, `M1 = 24`)
+
+| Arm (all from identical 100-ep Wake ckpt) | Test $R^2$ | SNV $r$ | Flank Clutter | Clash $r$ | Opp $r$ | Rare $r$ | Rare/6 | ColSp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `wake_plain_adamw` | `+0.5710 ± 0.037` | `+0.4264` | `0.2087` | `+0.2414` | `+0.2643` | `+0.5461` | `2.67` | `0.082` |
+| `wake_enc_fast_drop_wave` | `+0.6274 ± 0.008` | `+0.4917` | `0.1880` | `+0.2549` | `+0.3582` | `+0.5990` | **`3.33`** | `0.085` |
+| `wake_enc_fast_prox_phys` | `+0.6293 ± 0.014` | `+0.4635` | `0.1929` | `+0.3043` | `+0.2556` | `+0.6403` | `2.33` | `0.377` |
+| `wake_twopass_2hit_only` | `+0.5885 ± 0.039` | `+0.4509` | `0.1917` | **`+0.3073`** | `+0.3039` | `+0.5662` | `2.00` | `0.103` |
+| `wake_twopass_2hit_prox_phys` | `+0.5731 ± 0.051` | `+0.4174` | `0.1914` | `+0.2389` | `+0.1748` | `+0.4962` | `2.00` | `0.431` |
+| `wake_twopass_2hit_prox_drop` | `+0.5589 ± 0.068` | `+0.4072` | **`0.1750`** | `+0.2306` | `+0.1507` | `+0.4707` | `1.00` | **`0.437`** |
+
+- **Exact statistical takeaway on discrete 2-hit:** On Track 1 (`N/2 = 100` full-batch passes), pure 2-hit coincidence jumped `S3` `+0.238 → +0.562` (+136%) and `S1` `+0.833 → +0.951` (`5/5`), while `bootstrap_2hit_graph` achieved the **tightest `S3` seed variance (`±0.015`)** and `twopass_2hit_sw_prox` achieved the **fastest escape times of the entire benchmark (`S1 t_85 = 224` [10.8× AdamW], `S3 t_85 = 336` with drop)**. On Track-2 minibatch DNA (`100` seqs/pass where a rare TF appears only ~3 times per pass), splitting minibatches in half starved rare-TF passes (`Rare/6: 2.67 → 2.00`), even though `wake_twopass_2hit_only` beat `wake_plain_adamw` on Test $R^2$, SNV $r$, Clutter, Clash $r$, and Opp $r$ — establishing that two-pass coincidence requires **full-epoch / cross-epoch passes** rather than sub-splitting small minibatches when rare events have low incidence.
+
+---
+
+## 4j. Consolidated Best-Performers Leaderboard (All Studies, PR #7)
+
+| Regime | Best Performer | Score vs. `plain_adamw` | Why It Won |
+|---|---|---|---|
+| **Track 1 — `S1` High-Var Decoys Escape** | `sw_plus_l1` (accuracy) / `twopass_2hit_sw_prox` (speed) | **`+0.9934 ± 0.002`** (`t_85=264`) / **`t_85=224`** (`10.8×`) vs. `+0.8328` (`2416`) | Row-graph Small-World pooling × exact proximal edge deletion + 2-hit acceleration |
+| **Track 1 — `S2` Variance-Inverted Counterex** | **`sw_plus_l1`** / **`sw_plus_physarum`** | **`+0.9965 ± 0.001`** / **`+0.9960 ± 0.001`** vs. `+0.9860` | Scale-invariant consensus ($L\mathbf{1}_c = 0$) + sober de-biasing (zero counterexample loss) |
+| **Track 1 — `S3` Equal-Var 36-Decoy Trap** | **`sw_l1_drop`** / **`sw_plus_l1`** / **`bootstrap_2hit_graph`** | **`+0.9026`** (`5/5`, `t_85=416`, `Core=0.887`) / **`+0.8957`** (`5/5`) / **`±0.015`** (`t_85=376`) vs. `+0.2379` (`0/5`) | 4 orthogonal axes: `enc_fast` × Small-World `L_SW` × proximal edge deletion × waved dropout |
+| **Track 1 — `M2` `ModAdd-23` Escape** | **`annealed_sw_mincut`** / **`sw_plus_physarum`** / **`sparse_expander_lap`** | **`0.9359`** (`5/5`, `t=2460`) / **`0.9292`** (`5/5`, `t=2472`) / **`0.9349`** (`5/5`, `t=2388`) vs. `0.8821` (`3/5`) | Expander spectral gap ($\lambda_2 > 0$) + Fiedler Min-Cut / zero-bias Physarum (no dropout!) |
+| **Track 2 — Real 16-TF DNA (De Novo RC-CNN, `M1=24`, Test $R^2$)** | **`wake_enc_fast_l1_null`** / **`wake_enc_fast_physarum`** | **`+0.6384`** / **`+0.6349`** vs. `+0.5710` (and `+0.378` PR #6 90-ep CNN) | Post-Wake `enc_fast` + pulsed edge/column sparsity → sober consolidation |
+| **Track 2 — Real 16-TF DNA (SNV $r$, Flank Clutter, Rare $r$)** | **`wake_enc_fast_physarum_drop`** | **`SNV_r +0.4987`**, **`Clutter 0.1558`** (`-25%`), **`Rare_r +0.6954`** (`+15` pts), `ColSp 0.374` | Column-group Physarum prunes noisy motif flanks while waved dropout reduces co-adaptation |
+| **Track 2 — Real 16-TF DNA (Rare TFs Found / 6 & Seed Stability)** | **`wake_enc_fast_drop_wave`** | **`3.33 / 6`**, **`+0.6274 ± 0.008`** (`4.6×` tighter std), `Opp_r +0.3582` | Post-Wake `enc_fast` + waved spatial channel dropout without aggressive weight pruning |
+
+Raw outputs are saved in [`discrete_2hit_results.json`](discrete_2hit_results.json) and [`track2_dna/track2_discrete_2hit_results.json`](track2_dna/track2_discrete_2hit_results.json).
+
+---
+
 ## 5. Reproduction
 
 ```bash
@@ -353,9 +404,11 @@ python3 run_matched_dropout_synthesis.py --seeds 5 --jobs 6 --out matched_dropou
 python3 run_graph_wave_relax_study.py --seeds 5 --jobs 6 --out graph_wave_relax_results.json
 python3 run_small_world_lap_study.py --seeds 5 --jobs 6 --out small_world_lap_results.json
 python3 run_graph_kitchen_sink.py --seeds 5 --jobs 6 --out graph_kitchen_sink_results.json
+python3 run_discrete_2hit_and_prox_physarum.py --seeds 5 --jobs 6 --out discrete_2hit_results.json
 cd track2_dna && python3 run_track2_dna_flowwave.py --seeds 3 --jobs 6 --out track2_dna_flowwave_results.json
 python3 run_track2_closed_loop_sleep.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_closed_loop_results.json
 python3 run_track2_connection_laplacian.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_connection_lap_results.json
 python3 run_track2_physarum_sw.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_physarum_sw_results.json
+python3 run_track2_discrete_2hit.py --seeds 3 --sleep-epochs 90 --jobs 6 --out track2_discrete_2hit_results.json
 ```
 
