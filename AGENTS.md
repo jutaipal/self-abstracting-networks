@@ -6,6 +6,8 @@ Test feature-first learning and self-abstraction against end-to-end baselines. S
 
 The main application is sequence-to-expression modelling and tissue-specific gene regulation. Test whether combining prior knowledge from in vitro experiments with end-to-end learning from cell-based measurements improves prediction and sample efficiency. These are research goals, not established results.
 
+Read [MISSION.md](MISSION.md) for the objectives. Choose a method and test appropriate to the claim. Earlier summaries, benchmark choices, failure labels and tactical advice here are revisable. If an evaluator rewards the wrong outcome, document a counterexample and compare a versioned alternative. Preserve historical evidence and the scientific integrity requirements. [Example audit](benchmarks/algo_eval_ic50/audit_nulls/README.md).
+
 ## Pioneering and communicating to stronger future models
 
 Work as a pioneer clearing the ground for more capable future models. Assume successor models can read the code quickly—prioritise recording **what is not visible from the code alone**, because sessions cannot see each other and git is the only shared medium.
@@ -28,20 +30,20 @@ Feature discovery, graph reconstruction and functional evaluation refer to compu
 
 Treat additional information, memory and computation as explicit resources. Ask before costly runs or escalation.
 
-Keep two complementary tracks in every substantial architecture evaluation.
+For a substantial architecture claim, seek both a controlled test and a relevant transfer test. The following are defaults. Substitute a more discriminating test when justified and explain what it measures.
 
 1. Use inexpensive toy models with known truth to isolate mechanisms, test counterexamples and distinguish lack of information from optimisation failure. Include rare and power-law features, masking and correlated decoys where relevant.
-2. Test the same core hypothesis on PWM500 using DNA sequence inputs, real motif matrices and simulated expression. Compare de novo discovery with supplied motif or teacher information and state what each method sees. Report limitations of the simulator. A supplied dictionary cannot establish autonomous discovery.
+2. One option is to test the same core hypothesis on PWM500 using DNA sequence inputs, real motif matrices and simulated expression. Compare de novo discovery with supplied motif or teacher information and state what each method sees. Report limitations of the simulator. A supplied dictionary cannot establish autonomous discovery.
 
 Start small, preserve negative findings and record which track remains pending when a pilot fails or compute is unavailable. Avoid generalising from a toy result alone.
 
 Report overall and rare-case error, signed sensitivity, specificity, feature acquisition and retention, and the rate and severity of catastrophic errors against a prespecified ground-truth threshold. Track these through learning. Compare strong baselines and ablations. Report sample efficiency, time and memory separately.
 
-Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. Re-evaluate historical features after representation changes and keep a path to reverse edits. Verify prior summaries against artifacts before relying on them.
+Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. For revision experiments, re-evaluate historical features after representation changes and preserve checkpoints for comparison. Verify prior summaries against artifacts before relying on them.
 
 ## Benchmark interoperability (GAME)
 
-Use the [Genomic API for Model Evaluation (GAME)](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) as the external evaluation standard to enable comparisons with independent models and datasets. Separate predictors from evaluators, and share dataset definitions, split manifests, prediction semantics and metric implementations across execution modes.
+For compatible external genomics comparisons, prefer the [Genomic API for Model Evaluation (GAME)](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) as the external evaluation standard to enable comparisons with independent models and datasets. Separate predictors from evaluators, and share dataset definitions, split manifests, prediction semantics and metric implementations across execution modes.
 
 - Native execution: use direct in-process calls and batched tensors or arrays for local research, training and frequent checkpoint evaluation. Do not require HTTP, JSON serialization or containers in the training loop.
 - Local GAME execution: use batched HTTP requests on localhost to test API interoperability.
