@@ -21,7 +21,7 @@ def proposal(g, train, bank):
     return L[j], np.sign(d[j])*H[j]
 
 
-def candidates(y, train, bank, wrong, rng):
+def candidates(y, train, bank, wrong, rng, l1=0.):
     """Train all shadow networks, never seeing check or test outcomes."""
     assert np.all(y[~train] == 0)
     # base, SVD, related pull, shuffled pull, related initialisation
@@ -61,6 +61,10 @@ def candidates(y, train, bank, wrong, rng):
             dv[2:4] += PULL*(q[2:4]-v[2:4])
         u += LR*du
         v += LR*dv
+        if l1 and t >= FORK+LENGTH:
+            # Proximal L1 step on the new factors only. Zero entries can regrow.
+            for factor in (u,v):
+                factor[:] = np.sign(factor)*np.maximum(abs(factor)-LR*l1,0.)
 
 
 def calibrate(base, candidate, check, y, order):
@@ -104,7 +108,7 @@ def masks(test, block, source):
             test & target & ~source, test & ~target & source]
 
 
-def evaluate(spec, policy=predict, poison=False):
+def evaluate(spec, policy=predict, poison=False, l1=0.):
     seed,kind = spec
     y,train,check,test,truth,block,bank,wrong,_,rng,source = world(seed,512,kind)
     perm = np.random.default_rng([8801,seed])
@@ -113,7 +117,7 @@ def evaluate(spec, policy=predict, poison=False):
         y[test] = np.nan
     regions = masks(test,block,source)
     records = []
-    for t, pred, template, fork in candidates(np.where(train,y,0.),train,bank,wrong,rng):
+    for t, pred, template, fork in candidates(np.where(train,y,0.),train,bank,wrong,rng,l1):
         outputs = policy(pred,template,fork,check,np.where(check,y,0.),order)
         errors = np.stack(list(outputs.values()))-truth
         assert np.isfinite(errors).all()
