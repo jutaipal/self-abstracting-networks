@@ -50,6 +50,7 @@ from models import (  # noqa: E402
 )
 from models_v2 import PrixFixeLegNetStatMechV2  # noqa: E402
 from models_3d import PrixFixeLegNetStatMechV21  # noqa: E402
+from models_v3_admc2 import PrixFixeLegNetStatMechV3ADMC2  # noqa: E402
 
 OFFICIAL_WEIGHTS = {
     "all": 1.0,
@@ -171,6 +172,10 @@ def strings_to_u8(dna_list: List[str], L: int = 80) -> np.ndarray:
 
 
 def build_model(arch: str, channels: int, blocks: int) -> nn.Module:
+    if arch == "statmech_v3_admc2":
+        return PrixFixeLegNetStatMechV3ADMC2(
+            bio_dim=20, channels=channels, n_blocks=blocks, n_statmech_species=max(24, channels // 4), footprint=8
+        )
     if arch == "statmech_v2":
         return PrixFixeLegNetStatMechV2(
             bio_dim=20, channels=channels, n_blocks=blocks, n_statmech_species=max(24, channels // 4), footprint=8
@@ -331,7 +336,7 @@ def train_one_arch(
     seed: int = 42,
 ) -> Tuple[Path, Dict, np.ndarray]:
     set_seed(seed)
-    biophys = arch in ("biophys", "statmech_v2", "statmech_3d")
+    biophys = arch in ("biophys", "statmech_v2", "statmech_3d", "statmech_v3_admc2")
     model = build_model(arch, channels, blocks).to(device)
     encoder = GPUDreamBatchEncoder(L=80, include_biophys=biophys).to(device)
     n_params = sum(p.numel() for p in model.parameters())
@@ -378,7 +383,8 @@ def train_one_arch(
             with torch.amp.autocast(device_type=device.type, enabled=amp_enabled):
                 pred = model(x, xb) if biophys else model(x)
                 raw_loss = F.mse_loss(pred, yb)
-                loss = raw_loss / float(grad_accum)
+                reg_loss = model.regularization_loss() if hasattr(model, "regularization_loss") else 0.0
+                loss = (raw_loss + reg_loss) / float(grad_accum)
             loss_acc += float(raw_loss.item())
             loss_cnt += 1
             scaler.scale(loss).backward()
@@ -462,7 +468,7 @@ def train_one_arch(
 def load_game_predictor(ckpt_path: Path, device: torch.device, batch_size: int = 512):
     ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     arch = ckpt["arch"]
-    biophys = arch in ("biophys", "statmech_v2", "statmech_3d")
+    biophys = arch in ("biophys", "statmech_v2", "statmech_3d", "statmech_v3_admc2")
     model = build_model(arch, ckpt["channels"], ckpt["blocks"]).to(device)
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
@@ -526,6 +532,7 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--amp", action="store_true")
     ap.add_argument("--out-dir", type=Path, default=Path("/tmp/dream2022/runs"))
+    ap.add_argument("--out-json", type=Path, default=Path(THIS_DIR) / "results" / "dream2022_6m_gpu_game.json")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
@@ -555,7 +562,7 @@ def main() -> None:
         flush=True,
     )
 
-    res_path = Path(THIS_DIR) / "results" / "dream2022_6m_gpu_game.json"
+    res_path = args.out_json
     res_path.parent.mkdir(parents=True, exist_ok=True)
     all_res: Dict = {
         "config": {
