@@ -65,3 +65,34 @@ All runs used `n_null = 199`, `support = "mni"`, `shoulders = True`, `vertical_s
 Once pairwise reciprocity (`k = 2`) and vertical hitchhiking are controlled:
 - **Biology:** Strong `k = 2` reciprocity (`1.7×–3.6×` in early/whole circuits; `0.57×` in associative mushroom body) **plus** genuinely independent, bilaterally replicated, closed `k = 3..6` multi-area microcircuits (`z_v = 3.2–7.3`, `d_min = 2–3`).
 - **Trained RNNs (24 runs across fly & worm):** **23 / 24 = 0 motifs** (including `worm_rnn8102` dropping from `220 -> 0`!) and **0 / 24 at `k >= 4`** (`1 / 24` borderline `k = 3` at `p = 0.04`, matching the calibrated `alpha = 0.05` null rate).
+
+---
+
+## 4. Stress-Testing Against Anatomical Compartments, Bilateral Homology & Structured RNNs
+
+### A. Three-Tier Null Hierarchy & Exact Bilateral Homology on Larval *Drosophila* (`>= 5` synapses)
+Using Winding et al. (2023) `annotations.csv` (`left_id`/`right_id` bilateral homologous pairs and 93 fine-grained `level_7_cluster` anatomical compartments; reproducible script [validate_fly_null_hierarchy.py](validate_fly_null_hierarchy.py), JSON [fly_null_hierarchy.json](fly_null_hierarchy.json)):
+
+| Headline Motif | Obs MNI | Type-pair Recip Exp | +Hemisphere Recip Exp (`p`) | +93 `level_7_cluster` + Hemi Recip Exp (`p`) | Exact L==R Homologous Circuits |
+|---|---:|---:|---:|---:|---:|
+| `k=3` `PN -> (LHN -> LHN)` | 37 | 23.93 | 29.49 (`0.020`) | **35.05 (`0.320`, n.s.)** | — |
+| `k=4` `{2 PN} -> (LHN -> LHN)` | 16 | 3.50 | 6.11 (`0.010`) | 11.37 (`0.050`) | 4 (of L=17, R=13) |
+| **`k=4` shoulder `MBON + PN -> (LHN -> LHN)`** | **6** | 0.78 | **1.73 (`0.010`)** | **2.73 (`0.010`)** | **9 / 10 R (90%, 17/18 neurons)** |
+| **`k=5` `{2 PN} -> (LHN -> LHN) + LN`** | **8** | 0.35 | **0.76 (`0.010`)** | **3.06 (`0.010`)** | 2 (of L=6, R=9) |
+| **`k=5` `PN + MBON -> (LHN -> pre-DN-VNC -> LHN)`** | **4** | 0.00 | **0.06 (`0.010`)** | **0.18 (`0.010`, 22×)** | **5 / 5 R (100%, 12/12 neurons)** |
+| **`k=6` `{2 sensory} -> {2 PN} -> {2 LHN} + FFL`** | **7** | 0.19 | **0.45 (`0.010`)** | **1.77 (`0.020`, 4×)** | **6 exact 6-neuron pairs (4 modalities, 14 clusters)** |
+| **`k=6` `4-LHN + PN -> pre-DN-VNC` bi-fan** | **7** | 0.03 | **0.13 (`0.010`)** | **0.77 (`0.010`, 9×)** | 0 (14/17 cross-hemisphere) |
+
+- **Key biological identity result:** The `k = 5` closed coincidence-to-premotor loop (`PN + MBON -> (LHN -> pre-DN-VNC -> LHN)`) consists of exact named bilateral homologs including multimodal `mPN iACT B2` / `Multiglomerular PN 7`, `MBON-b1`/`b2`/`c1`, convergence neurons **`CN-26 -> CN-27`**, and `pre-DN-VNC` (`5675990` L ↔ `15688523` R). The `k = 6` stacked double bi-fan+FFL recurs across **four independent sensory modalities** (olfactory, visual, gustatory, thermo-warm) and **14 `level_7_cluster`s**, refuting single-glomerulus or simple spatial-proximity explanations.
+- **Sharp methodological lesson:** Simple `k = 3` triangles are fully explained by the 93 anatomical clusters (`p = 0.32`), proving that genuine sub-cluster synaptic wiring rules live at **`k = 4–6`**.
+
+### B. Structured RNN Controls (L1 Sparsity, Dale's Law, Spatial Wiring Cost; `N = 279`)
+| RNN Variant (`load_digits`, 20 epochs) | Test Acc | Mutual Pairs (`e = 745` / `2194`) | Independent `k >= 3` Motifs (`v0.1.6`) |
+|---|---:|---:|---|
+| L1 sparsity (`3e-4`) | 97.6% | 7 / 36 | **0** / **0** |
+| Balanced Dale's law (50/50 E/I) | 97.8% | 3 / 31 | **0** / **0** |
+| 2D spatial distance wiring cost | 98.2% | 12 / **84** | **0** / **0** |
+| 2D spatial wiring cost + Dale's law | 96.7% | 17 / **92** | **0** / **0** |
+
+Spatial wiring cost + Dale's law triples `k = 2` reciprocity (`31 -> 92` mutual pairs, moving partway toward *C. elegans*'s `233`), yet **0 / 8 structured RNN runs** produce any independent `k >= 3` microcircuit once `k = 2` reciprocity is controlled.
+

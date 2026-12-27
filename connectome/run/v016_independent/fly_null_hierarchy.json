@@ -1,0 +1,93 @@
+[
+  {
+    "title": "k=3 PN->(LHN->LHN)",
+    "motif": "A=LHN B=LHN C=PN | B->A C->A C->B",
+    "observed_mni": 37,
+    "exp_type_recip": 23.9296,
+    "exp_hemisphere_recip": 29.495,
+    "p_hemisphere_recip": 0.02,
+    "exp_l7_cluster_recip": 35.051,
+    "p_l7_cluster_recip": 0.32,
+    "sets_left": 42,
+    "sets_right": 38,
+    "exact_homologous_lr_circuits": 15
+  },
+  {
+    "title": "k=4 {2PN}->(LHN->LHN)",
+    "motif": "A=LHN B=LHN C=PN D=PN | B->A C->A C->B D->A D->B",
+    "observed_mni": 16,
+    "exp_type_recip": 3.4975,
+    "exp_hemisphere_recip": 6.111,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 11.374,
+    "p_l7_cluster_recip": 0.05,
+    "sets_left": 17,
+    "sets_right": 13,
+    "exact_homologous_lr_circuits": 4
+  },
+  {
+    "title": "k=4 MBON+PN->(LHN->LHN)",
+    "motif": "A=LHN B=LHN C=MBON D=PN | B->A C->A C->B D->A D->B",
+    "observed_mni": 6,
+    "exp_type_recip": 0.7839,
+    "exp_hemisphere_recip": 1.727,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 2.727,
+    "p_l7_cluster_recip": 0.01,
+    "sets_left": 15,
+    "sets_right": 10,
+    "exact_homologous_lr_circuits": 9
+  },
+  {
+    "title": "k=5 {2PN}->(LHN->LHN)+LN",
+    "motif": "A=LHN B=LHN C=LN D=PN E=PN | B->A D->A D->B D->C E->A E->B E->C",
+    "observed_mni": 8,
+    "exp_type_recip": 0.3518,
+    "exp_hemisphere_recip": 0.758,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 3.061,
+    "p_l7_cluster_recip": 0.01,
+    "sets_left": 6,
+    "sets_right": 9,
+    "exact_homologous_lr_circuits": 2
+  },
+  {
+    "title": "k=5 PN+MBON->(LHN->preDN->LHN)",
+    "motif": "A=LHN B=LHN C=MBON D=PN E=pre-DN-VNC | B->A B->E C->A C->B D->A D->B E->A",
+    "observed_mni": 4,
+    "exp_type_recip": 0.0,
+    "exp_hemisphere_recip": 0.061,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 0.182,
+    "p_l7_cluster_recip": 0.01,
+    "sets_left": 7,
+    "sets_right": 5,
+    "exact_homologous_lr_circuits": 5
+  },
+  {
+    "title": "k=6 {2sens}->{2PN}->{2LHN}+FFL",
+    "motif": "A=LHN B=LHN C=PN D=PN E=sensory F=sensory | B->A C->A C->B D->A D->B E->C E->D F->C F->D",
+    "observed_mni": 7,
+    "exp_type_recip": 0.1859,
+    "exp_hemisphere_recip": 0.455,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 1.768,
+    "p_l7_cluster_recip": 0.02,
+    "sets_left": 30,
+    "sets_right": 39,
+    "exact_homologous_lr_circuits": 6
+  },
+  {
+    "title": "k=6 4LHN+PN->preDN bi-fan",
+    "motif": "A=LHN B=LHN C=LHN D=LHN E=PN F=pre-DN-VNC | B->A C->A C->F D->A D->F E->A E->B E->D",
+    "observed_mni": 7,
+    "exp_type_recip": 0.0302,
+    "exp_hemisphere_recip": 0.131,
+    "p_hemisphere_recip": 0.01,
+    "exp_l7_cluster_recip": 0.768,
+    "p_l7_cluster_recip": 0.01,
+    "sets_left": 1,
+    "sets_right": 2,
+    "exact_homologous_lr_circuits": 0
+  }
+]
