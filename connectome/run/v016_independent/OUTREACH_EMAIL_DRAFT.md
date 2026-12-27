@@ -28,8 +28,31 @@ Jussi Taipale
 
 ---
 
-## Email 2: Benjamin Pedigo / Joshua Vogelstein (Johns Hopkins) or Gregory Jefferis (MRC LMB)
+## Email 2: Gregory Jefferis (MRC LMB) / Sebastian Seung & Mala Murthy (Princeton — FlyWire) / Ashok Litwin-Kumar (Columbia)
 
-*(Use the same 1-page `outreach_summary.pdf`, swapping the closing question to:)*
-- For **Benjamin Pedigo / Joshua Vogelstein**: *"Given your work on statistical connectome nulls and bilateral symmetry in the larval brain, I'd love your thoughts on the null hierarchy (grouped reciprocal-dyad + 93-cluster nulls and parent-anchored vertical shard pruning) and whether this kind of calibrated `k = 4–6` motif screen would be useful to the statistical connectomics community."*
-- For **Gregory Jefferis / Ashok Litwin-Kumar**: *"Given your work on `PN -> LHN` / `MBON -> LHN` integration (and connectome-constrained RNNs), I'd love your quick take on whether these `k = 4–6` `PN+MBON -> LHN -> pre-DN` circuits and the sharp biology-vs-RNN gap hold up on adult FlyWire with neurotransmitter signs."*
+**Subject:** Signed-neurotransmitter `k = 3–6` microcircuit discovery on adult FlyWire v783 (and larval *Drosophila*)
+
+Attach: `flywire_signed_summary.pdf` (and optionally `outreach_summary.pdf`).
+
+Dear Greg / Sebastian / Mala / Ashok,
+
+I come from DNA motif discovery (Autoseed), and we recently generalised that framework to labelled directed graphs (`autoseed_graph` v0.1.6, C/OpenMP, https://github.com/jutaipal/autoseed_graph) with MNI hub control, parallel-slope shoulder detection, grouped reciprocal-dyad nulls, and parent-anchored vertical shard pruning to eliminate dangling-leaf hitchhiking.
+
+We ran it directly on the adult **FlyWire v783** connectome using Dale's-law signed neurotransmitter labels (`ACh`, `GABA`, `Glu`, `DA/Mod`) under strict **hemisphere + Dale's-law reciprocal-dyad nulls** and **developmental hemilineage (`ito_lee_hemilineage`) stress tests** (1-page summary attached; runtimes 17–97 s on CPU):
+
+1. **12,548-neuron Whole Central Brain (`>= 50` syn, 97 s):** Strong `k = 2` reciprocity is dominated by fast E–I feedback (`ACh⇄Glu`: **7.88×**; `ACh⇄GABA`: **4.95×**), while neuromodulators sit at ~`1.0×`. At `k = 3`, the #1 motif across the entire central brain is an **incoherent GABAergic disinhibition FFL** (`Cent:GABA -| (Cent:ACh -> Cent:ACh)`, 207 MNI, 91 exact L==R cell-type homologs, **3.1× even against 196 developmental hemilineages, `p = 0.02`**), alongside an ascending-sensory negative feedback shoulder (`AN:ACh -> Cent:ACh -> Cent:GABA -| AN:ACh`, `p = 0.02` vs. 196 hemilineages).
+2. **Olfactory + LH + MB + Descending (`4,136` neurons, 72 s):** Direct adult conservation of the larval `sensory -> PN -> LHN` architecture, now neurotransmitter-resolved: `ORN_DL1 (ACh) -> {DL1_adPN ⇄ DL1_adPN (ACh)} -> {2 LHLN:GABA + 1 LHLN:Glu}` (**18× vs. 68 developmental hemilineages, `p = 0.02`**), plus cholinergic `DN` steering hierarchies flanked by GABA/Glu inhibitory `DN` shoulders (`p = 0.02` vs. 68 hemilineages).
+3. **Central Complex (`2,120` neurons, 17 s):** Cleanly separates **lineage-wired** compass projections (`EPG/PEN -> EL`, explained by 31 hemilineages, `p = 0.24–1.00`) from **sub-lineage synaptic clustering** (`{hDeltaA:ACh ⇄ FB4Z:Glu}` and 14-edge `{3 hDeltaH:ACh} ⇄ {2 FB5R/U:Glu}`; `{4 ER4d:GABA}` ring cliques at **411×**; `{3 ER4m:GABA} -| EPG` at **120×**, all `p = 0.02` vs. 31 hemilineages; and a 3-NT `{2 ER4m:GABA} -| EPG -> PFL2 |- Delta7:Glu` compass-to-steering circuit discovered via `max_step = 2`).
+4. **Comparison to 32 matched trained RNNs (24 standard + 8 with L1, Dale's law, or spatial wiring cost):** Even spatial+Dale RNNs produce **0 independent `k >= 3` microcircuits** once `k = 2` reciprocity is controlled.
+
+Because connectomics isn't my primary field, I'd love your quick reaction: do any of these sub-hemilineage signed circuits (such as the brain-wide `Cent:GABA` IFFL dominance, dual GABA+Glu `LHLN` co-targeting by `adPN`s, or the `hDelta ⇄ FB` `ACh⇄Glu` cliques) stand out as biologically interesting, and would `autoseed_graph` be useful to your group?
+
+Best regards,  
+Jussi Taipale
+
+---
+
+## Email 3: Benjamin Pedigo / Joshua Vogelstein (Johns Hopkins)
+
+*(Use `outreach_summary.pdf` + `flywire_signed_summary.pdf`, closing with:)*
+*"Given your work on statistical connectome nulls and bilateral symmetry in larval and adult Drosophila, I'd love your thoughts on the null hierarchy (grouped reciprocal-dyad + 93-cluster / 196-hemilineage nulls and parent-anchored vertical shard pruning) and whether this kind of calibrated `k = 3–6` motif screen would be useful to the statistical connectomics community."*

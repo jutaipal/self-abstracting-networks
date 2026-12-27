@@ -1,0 +1,3110 @@
+{
+  "name": "flywire_olf_lh_mb_dn_ge15_signed_hemi_step1",
+  "n_nodes": 4136,
+  "n_edges": 28485,
+  "hemi_null": true,
+  "k0": 3,
+  "k_max": 6,
+  "max_step": 1,
+  "n_null": 99,
+  "alpha": 0.05,
+  "min_count": 5,
+  "null_sec": 8.03,
+  "grow_sec": 63.61,
+  "reciprocity_k2_signed": {
+    "TOTAL": {
+      "obs": 4135,
+      "exp": 2993.0,
+      "fold": 1.38,
+      "z": 51.81
+    },
+    "ACh<->GABA": {
+      "obs": 1079,
+      "exp": 625.31,
+      "fold": 1.73,
+      "z": 36.14
+    },
+    "ACh<->Mod": {
+      "obs": 1000,
+      "exp": 829.06,
+      "fold": 1.21,
+      "z": 19.59
+    },
+    "ACh<->ACh": {
+      "obs": 541,
+      "exp": 359.76,
+      "fold": 1.5,
+      "z": 23.97
+    },
+    "ACh<->DA": {
+      "obs": 404,
+      "exp": 370.9,
+      "fold": 1.09,
+      "z": 8.2
+    },
+    "ACh<->Glu": {
+      "obs": 249,
+      "exp": 81.39,
+      "fold": 3.06,
+      "z": 32.82
+    },
+    "GABA<->Mod": {
+      "obs": 206,
+      "exp": 194.88,
+      "fold": 1.06,
+      "z": 2.71
+    },
+    "Mod<->Mod": {
+      "obs": 178,
+      "exp": 158.63,
+      "fold": 1.12,
+      "z": 6.34
+    },
+    "DA<->Mod": {
+      "obs": 131,
+      "exp": 130.33,
+      "fold": 1.01,
+      "z": 0.8
+    },
+    "GABA<->GABA": {
+      "obs": 114,
+      "exp": 77.8,
+      "fold": 1.47,
+      "z": 8.48
+    },
+    "GABA<->Glu": {
+      "obs": 65,
+      "exp": 41.02,
+      "fold": 1.58,
+      "z": 7.07
+    },
+    "DA<->GABA": {
+      "obs": 49,
+      "exp": 40.82,
+      "fold": 1.2,
+      "z": 3.64
+    },
+    "DA<->DA": {
+      "obs": 46,
+      "exp": 43.78,
+      "fold": 1.05,
+      "z": 2.15
+    },
+    "Glu<->Glu": {
+      "obs": 28,
+      "exp": 5.51,
+      "fold": 5.08,
+      "z": 12.14
+    },
+    "Glu<->Mod": {
+      "obs": 24,
+      "exp": 27.53,
+      "fold": 0.87,
+      "z": -1.38
+    },
+    "DA<->Glu": {
+      "obs": 21,
+      "exp": 6.31,
+      "fold": 3.33,
+      "z": 8.17
+    }
+  },
+  "labels": [
+    "ALLN:ACh",
+    "ALLN:DA",
+    "ALLN:GABA",
+    "ALLN:Glu",
+    "ALLN:Mod",
+    "ALPN:ACh",
+    "ALPN:GABA",
+    "ALPN:Glu",
+    "DAN:DA",
+    "DAN:GABA",
+    "DN:ACh",
+    "DN:DA",
+    "DN:GABA",
+    "DN:Glu",
+    "DN:Mod",
+    "LHLN:ACh",
+    "LHLN:GABA",
+    "LHLN:Glu",
+    "MBON:ACh",
+    "MBON:GABA",
+    "MBON:Glu",
+    "olfactory:ACh",
+    "olfactory:DA",
+    "olfactory:GABA",
+    "olfactory:Mod"
+  ],
+  "levels": {
+    "3": {
+      "n_selected": 6,
+      "n_peaks": 4,
+      "n_shoulders": 2,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh | B->A C->A C->B",
+          "kind": "peak",
+          "observed": 126,
+          "expected": 53.8182,
+          "excess": 72.1818,
+          "residual": 72.1818,
+          "p": 0.05,
+          "min_undir_deg": 2,
+          "n_edges": 3,
+          "nt_set": [
+            "ACh"
+          ],
+          "has_inhibitory": false,
+          "has_excitatory": true,
+          "biology": {
+            "n_sets": 584,
+            "capped": false,
+            "n_neurons": 265,
+            "left": 148,
+            "right": 219,
+            "cross": 217,
+            "exact_homolog_celltype_tuples": 81,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNa02",
+                  "DNa13",
+                  "DNde003"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNa13",
+                  "DNde003",
+                  "DNg88"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNg73",
+                  "DNge019",
+                  "DNge027"
+                ],
+                "count": 7
+              },
+              {
+                "types": [
+                  "DNa13",
+                  "DNg88",
+                  "MDN"
+                ],
+                "count": 7
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALPN:ACh",
+            "ALPN:ACh"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALPN:ACh C=ALPN:ACh | A->B A->C C->B",
+          "kind": "peak",
+          "observed": 55,
+          "expected": 38.9394,
+          "excess": 16.0606,
+          "residual": 16.0606,
+          "p": 0.05,
+          "min_undir_deg": 2,
+          "n_edges": 3,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "biology": {
+            "n_sets": 209,
+            "capped": false,
+            "n_neurons": 160,
+            "left": 68,
+            "right": 53,
+            "cross": 88,
+            "exact_homolog_celltype_tuples": 16,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DL2v_adPN",
+                  "DL2v_adPN",
+                  "lLN8"
+                ],
+                "count": 15
+              },
+              {
+                "types": [
+                  "M_l2PN10t19b",
+                  "VP3+_l2PN",
+                  "l2LN22"
+                ],
+                "count": 9
+              },
+              {
+                "types": [
+                  "M_lPNm11D",
+                  "VP1d+VP4_l2PN1",
+                  "lLN2X02"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "V_ilPN",
+                  "V_l2PN",
+                  "l2LN19"
+                ],
+                "count": 8
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:Mod | A->C B->C C->A C->B",
+          "kind": "peak",
+          "observed": 29,
+          "expected": 13.6667,
+          "excess": 15.3333,
+          "residual": 15.3333,
+          "p": 0.05,
+          "min_undir_deg": 1,
+          "n_edges": 4,
+          "nt_set": [
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "biology": {
+            "n_sets": 211,
+            "capped": false,
+            "n_neurons": 63,
+            "left": 125,
+            "right": 67,
+            "cross": 19,
+            "exact_homolog_celltype_tuples": 11,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2P_b",
+                  "lLN2T_c"
+                ],
+                "count": 60
+              },
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2P_c",
+                  "lLN2T_c"
+                ],
+                "count": 30
+              },
+              {
+                "types": [
+                  "il3LN6",
+                  "lLN2P_b",
+                  "lLN2T_c"
+                ],
+                "count": 24
+              },
+              {
+                "types": [
+                  "lLN2F_b",
+                  "lLN2P_b",
+                  "lLN2T_c"
+                ],
+                "count": 18
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:ACh",
+            "ALLN:GABA",
+            "ALLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:ACh B=ALLN:GABA C=ALLN:GABA | A->B A->C B->A C->A",
+          "kind": "shoulder",
+          "observed": 21,
+          "expected": 7.3737,
+          "excess": 13.6263,
+          "residual": 13.6263,
+          "p": 0.05,
+          "min_undir_deg": 1,
+          "n_edges": 4,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "biology": {
+            "n_sets": 121,
+            "capped": false,
+            "n_neurons": 46,
+            "left": 12,
+            "right": 28,
+            "cross": 81,
+            "exact_homolog_celltype_tuples": 3,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "il3LN6",
+                  "lLN2T_d",
+                  "lLN2X02"
+                ],
+                "count": 16
+              },
+              {
+                "types": [
+                  "il3LN6",
+                  "lLN2F_b",
+                  "lLN2X02"
+                ],
+                "count": 16
+              },
+              {
+                "types": [
+                  "il3LN6",
+                  "lLN2F_a",
+                  "lLN2X02"
+                ],
+                "count": 16
+              },
+              {
+                "types": [
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2X12"
+                ],
+                "count": 12
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA | B->A C->A",
+          "kind": "peak",
+          "observed": 50,
+          "expected": 37.6869,
+          "excess": 12.3131,
+          "residual": 12.3131,
+          "p": 0.05,
+          "min_undir_deg": 1,
+          "n_edges": 2,
+          "nt_set": [
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "biology": {
+            "n_sets": 200,
+            "capped": false,
+            "n_neurons": 77,
+            "left": 58,
+            "right": 55,
+            "cross": 87,
+            "exact_homolog_celltype_tuples": 12,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "ALIN6",
+                  "lLN2X02",
+                  "lLN2X04"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2X02",
+                  "lLN2X02",
+                  "lLN2X04"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04"
+                ],
+                "count": 11
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA | A->B A->C B->A B->C",
+          "kind": "shoulder",
+          "observed": 11,
+          "expected": 1.9091,
+          "excess": 9.0909,
+          "residual": 9.0909,
+          "p": 0.05,
+          "min_undir_deg": 2,
+          "n_edges": 4,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "biology": {
+            "n_sets": 22,
+            "capped": false,
+            "n_neurons": 28,
+            "left": 6,
+            "right": 16,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1860",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB2729",
+                  "DL1_adPN",
+                  "DL1_adPN"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "CB2880",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DC3_adPN",
+                  "DC3_adPN",
+                  "LHAV4g1a"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "4": {
+      "n_selected": 7,
+      "n_peaks": 4,
+      "n_shoulders": 3,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh | B->A C->B C->D D->A D->B",
+          "kind": "peak",
+          "observed": 48,
+          "expected": 4.6869,
+          "excess": 43.3131,
+          "residual": 37.0361,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "nt_set": [
+            "ACh"
+          ],
+          "has_inhibitory": false,
+          "has_excitatory": true,
+          "vertical_z": 11.044,
+          "vertical_f0": 0.087,
+          "biology": {
+            "n_sets": 197,
+            "capped": false,
+            "n_neurons": 142,
+            "left": 26,
+            "right": 70,
+            "cross": 101,
+            "exact_homolog_celltype_tuples": 8,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNa13",
+                  "DNae005",
+                  "DNde003",
+                  "DNg88"
+                ],
+                "count": 6
+              },
+              {
+                "types": [
+                  "DNg21",
+                  "DNge019",
+                  "DNge027",
+                  "DNp14"
+                ],
+                "count": 5
+              },
+              {
+                "types": [
+                  "DNbe003",
+                  "DNg75",
+                  "DNge035",
+                  "DNpe027"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNbe003",
+                  "DNg75",
+                  "DNge035",
+                  "DNp56"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:Glu"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:Glu | B->A B->C B->D C->A C->D",
+          "kind": "shoulder",
+          "observed": 24,
+          "expected": 3.101,
+          "excess": 20.899,
+          "residual": 16.7464,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "nt_set": [
+            "ACh",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 5.922,
+          "vertical_f0": 0.0576,
+          "biology": {
+            "n_sets": 124,
+            "capped": false,
+            "n_neurons": 109,
+            "left": 10,
+            "right": 49,
+            "cross": 65,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNge036",
+                  "DNge037",
+                  "DNge055",
+                  "DNge056"
+                ],
+                "count": 6
+              },
+              {
+                "types": [
+                  "DNge036",
+                  "DNge036",
+                  "DNge037",
+                  "DNge055"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNg61",
+                  "DNge036",
+                  "DNge037",
+                  "DNge055"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNg54",
+                  "DNg61",
+                  "DNge036",
+                  "DNge055"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:Mod D=ALLN:Mod | A->C A->D B->C B->D C->A C->B D->A D->B",
+          "kind": "peak",
+          "observed": 22,
+          "expected": 4.1919,
+          "excess": 17.8081,
+          "residual": 13.1376,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 4.132,
+          "vertical_f0": 0.3056,
+          "biology": {
+            "n_sets": 96,
+            "capped": false,
+            "n_neurons": 49,
+            "left": 57,
+            "right": 32,
+            "cross": 7,
+            "exact_homolog_celltype_tuples": 7,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 30
+              },
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2P_c",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "il3LN6",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2F_b",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 9
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA D=ALLN:Mod | B->A C->A D->B D->C",
+          "kind": "peak",
+          "observed": 16,
+          "expected": 2.6768,
+          "excess": 13.3232,
+          "residual": 12.4395,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 4,
+          "nt_set": [
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 5.963,
+          "vertical_f0": 0.0712,
+          "biology": {
+            "n_sets": 101,
+            "capped": false,
+            "n_neurons": 55,
+            "left": 37,
+            "right": 64,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 7,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 17
+              },
+              {
+                "types": [
+                  "lLN2P_c",
+                  "lLN2T_d",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 16
+              },
+              {
+                "types": [
+                  "LN60b",
+                  "lLN2P_c",
+                  "lLN2P_c",
+                  "lLN2X05"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b"
+                ],
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:GABA"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:GABA | B->A B->C B->D C->A C->D",
+          "kind": "shoulder",
+          "observed": 16,
+          "expected": 1.6364,
+          "excess": 14.3636,
+          "residual": 12.1721,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 5,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 5.556,
+          "vertical_f0": 0.0304,
+          "biology": {
+            "n_sets": 110,
+            "capped": false,
+            "n_neurons": 82,
+            "left": 24,
+            "right": 31,
+            "cross": 55,
+            "exact_homolog_celltype_tuples": 13,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNg105",
+                  "DNg74_b",
+                  "DNge139",
+                  "DNp23"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNg105",
+                  "DNg74_a",
+                  "DNge139",
+                  "DNp23"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNg105",
+                  "DNg93",
+                  "DNge139",
+                  "DNp23"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNbe003",
+                  "DNg52",
+                  "DNg75",
+                  "DNge035"
+                ],
+                "count": 8
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:Glu"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:Glu | A->B A->C A->D B->A B->C B->D",
+          "kind": "peak",
+          "observed": 11,
+          "expected": 0.1919,
+          "excess": 10.8081,
+          "residual": 9.9166,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 6,
+          "nt_set": [
+            "ACh",
+            "GABA",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 6.956,
+          "vertical_f0": 0.0985,
+          "biology": {
+            "n_sets": 47,
+            "capped": false,
+            "n_neurons": 42,
+            "left": 27,
+            "right": 20,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1860",
+                  "LHPD4d1",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1664",
+                  "CB2733",
+                  "DL1_adPN",
+                  "DL1_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB2729",
+                  "CB2733",
+                  "DL1_adPN",
+                  "DL1_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB2731",
+                  "CB2757",
+                  "DM2_lPN",
+                  "DM2_lPN"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA | A->B A->C A->D B->A B->C B->D",
+          "kind": "shoulder",
+          "observed": 11,
+          "expected": 0.404,
+          "excess": 10.596,
+          "residual": 8.7246,
+          "p": 0.04,
+          "min_undir_deg": 2,
+          "n_edges": 6,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 4.007,
+          "vertical_f0": 0.2069,
+          "biology": {
+            "n_sets": 31,
+            "capped": false,
+            "n_neurons": 28,
+            "left": 6,
+            "right": 25,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 1,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1860",
+                  "LHCENT3",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "CB2880",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1664",
+                  "CB2729",
+                  "DL1_adPN",
+                  "DL1_adPN"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "5": {
+      "n_selected": 11,
+      "n_peaks": 5,
+      "n_shoulders": 6,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh E=DN:ACh | B->A C->B C->D D->A D->B E->A E->B E->D",
+          "kind": "peak",
+          "observed": 14,
+          "expected": 0.1313,
+          "excess": 13.8687,
+          "residual": 12.6695,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "ACh"
+          ],
+          "has_inhibitory": false,
+          "has_excitatory": true,
+          "vertical_z": 8.064,
+          "vertical_f0": 0.0277,
+          "biology": {
+            "n_sets": 56,
+            "capped": false,
+            "n_neurons": 67,
+            "left": 17,
+            "right": 22,
+            "cross": 17,
+            "exact_homolog_celltype_tuples": 5,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNa13",
+                  "DNae005",
+                  "DNae007",
+                  "DNde003",
+                  "DNg88"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNa02",
+                  "DNa16",
+                  "DNg75",
+                  "DNpe023",
+                  "DNpe024"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNa02",
+                  "DNa11",
+                  "DNa16",
+                  "DNg75",
+                  "DNpe023"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNa02",
+                  "DNa16",
+                  "DNae007",
+                  "DNg75",
+                  "DNpe024"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Glu",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA D=ALLN:Glu E=ALLN:Mod | B->A C->A D->B D->C E->B E->C",
+          "kind": "peak",
+          "observed": 14,
+          "expected": 0.4343,
+          "excess": 13.5657,
+          "residual": 11.4477,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 6,
+          "nt_set": [
+            "GABA",
+            "Glu",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 6.328,
+          "vertical_f0": 0.1595,
+          "biology": {
+            "n_sets": 119,
+            "capped": false,
+            "n_neurons": 66,
+            "left": 54,
+            "right": 35,
+            "cross": 30,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1266",
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11",
+                  "vLN24"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2P_c",
+                  "lLN2T_d",
+                  "lLN2T_d",
+                  "lLN2X11",
+                  "v2LN3A1_b"
+                ],
+                "count": 9
+              },
+              {
+                "types": [
+                  "AL-MBDL1",
+                  "LN60b",
+                  "lLN2P_c",
+                  "lLN2P_c",
+                  "lLN2X05"
+                ],
+                "count": 8
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod",
+            "ALLN:Mod",
+            "ALPN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:Mod D=ALLN:Mod E=ALPN:ACh | A->C A->D B->C B->D C->A C->B D->A D->B E->A E->B E->C E->D",
+          "kind": "peak",
+          "observed": 13,
+          "expected": 0.3535,
+          "excess": 12.6465,
+          "residual": 11.1665,
+          "p": 0.03,
+          "min_undir_deg": 3,
+          "n_edges": 12,
+          "nt_set": [
+            "ACh",
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 5.256,
+          "vertical_f0": 0.0833,
+          "biology": {
+            "n_sets": 49,
+            "capped": false,
+            "n_neurons": 54,
+            "left": 28,
+            "right": 17,
+            "cross": 4,
+            "exact_homolog_celltype_tuples": 4,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DM2_lPN",
+                  "lLN2P_b",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 10
+              },
+              {
+                "types": [
+                  "VL2a_adPN",
+                  "lLN2P_b",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 7
+              },
+              {
+                "types": [
+                  "VL2a_adPN",
+                  "il3LN6",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "VC3_adPN",
+                  "lLN2P_b",
+                  "lLN2P_b",
+                  "lLN2T_c",
+                  "lLN2T_c"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:Glu",
+            "DN:Glu"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:Glu E=DN:Glu | B->A B->C B->D B->E C->A C->D C->E",
+          "kind": "peak",
+          "observed": 12,
+          "expected": 0.1717,
+          "excess": 11.8283,
+          "residual": 10.6915,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 7,
+          "nt_set": [
+            "ACh",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 6.867,
+          "vertical_f0": 0.0545,
+          "biology": {
+            "n_sets": 34,
+            "capped": false,
+            "n_neurons": 46,
+            "left": 0,
+            "right": 13,
+            "cross": 21,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNg54",
+                  "DNg61",
+                  "DNge036",
+                  "DNge055",
+                  "DNge055"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNb08",
+                  "DNg16",
+                  "DNg75",
+                  "DNg96",
+                  "DNge040"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNb08",
+                  "DNg16",
+                  "DNg96",
+                  "DNg97",
+                  "DNge040"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNg100",
+                  "DNg16",
+                  "DNg96",
+                  "DNge040",
+                  "DNge042"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "LHLN:Glu"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA E=LHLN:Glu | A->B A->C A->D A->E B->A B->C B->D B->E",
+          "kind": "peak",
+          "observed": 11,
+          "expected": 0.0202,
+          "excess": 10.9798,
+          "residual": 10.0242,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "ACh",
+            "GABA",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 6.614,
+          "vertical_f0": 0.0887,
+          "biology": {
+            "n_sets": 54,
+            "capped": false,
+            "n_neurons": 42,
+            "left": 27,
+            "right": 27,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 1,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1860",
+                  "LHCENT3",
+                  "LHPD4d1",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "LHPD4d1",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "CB2880",
+                  "LHPD4d1",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1664",
+                  "CB2729",
+                  "CB2733",
+                  "DL1_adPN",
+                  "DL1_adPN"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh E=DN:ACh | C->D C->E D->A D->B E->A E->B E->D",
+          "kind": "shoulder",
+          "observed": 14,
+          "expected": 0.3939,
+          "excess": 13.6061,
+          "residual": 10.0034,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 7,
+          "nt_set": [
+            "ACh"
+          ],
+          "has_inhibitory": false,
+          "has_excitatory": true,
+          "vertical_z": 4.456,
+          "vertical_f0": 0.0833,
+          "biology": {
+            "n_sets": 61,
+            "capped": false,
+            "n_neurons": 68,
+            "left": 7,
+            "right": 18,
+            "cross": 36,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNb08",
+                  "DNbe003",
+                  "DNg16",
+                  "DNge050",
+                  "DNpe027"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNae005",
+                  "DNb08",
+                  "DNg16",
+                  "DNge050",
+                  "DNp56"
+                ],
+                "count": 3
+              },
+              {
+                "types": [
+                  "DNbe003",
+                  "DNg16",
+                  "DNg97",
+                  "DNge035",
+                  "DNpe027"
+                ],
+                "count": 3
+              },
+              {
+                "types": [
+                  "DNae005",
+                  "DNb08",
+                  "DNg75",
+                  "DNge050",
+                  "DNp56"
+                ],
+                "count": 3
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "olfactory:ACh"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA E=olfactory:ACh | A->B A->C A->D B->A B->C B->D E->A E->B",
+          "kind": "shoulder",
+          "observed": 11,
+          "expected": 0.0808,
+          "excess": 10.9192,
+          "residual": 8.9976,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 4.927,
+          "vertical_f0": 0.182,
+          "biology": {
+            "n_sets": 742,
+            "capped": false,
+            "n_neurons": 131,
+            "left": 69,
+            "right": 391,
+            "cross": 282,
+            "exact_homolog_celltype_tuples": 1,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1860",
+                  "CB2880",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "LHCENT3",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              },
+              {
+                "types": [
+                  "CB1664",
+                  "CB2729",
+                  "DL1_adPN",
+                  "DL1_adPN",
+                  "ORN_DL1"
+                ],
+                "count": 67
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:ACh",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "motif": "A=ALLN:ACh B=ALLN:GABA C=ALLN:GABA D=ALLN:GABA E=ALLN:Mod | A->C A->D C->B D->B E->C E->D",
+          "kind": "shoulder",
+          "observed": 13,
+          "expected": 0.7374,
+          "excess": 12.2626,
+          "residual": 8.6551,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 6,
+          "nt_set": [
+            "ACh",
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 4.149,
+          "vertical_f0": 0.2716,
+          "biology": {
+            "n_sets": 121,
+            "capped": false,
+            "n_neurons": 59,
+            "left": 11,
+            "right": 98,
+            "cross": 12,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB3633",
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "AL-MBDL1",
+                  "LN60b",
+                  "lLN2P_c",
+                  "lLN2P_c",
+                  "lLN2X05"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b",
+                  "v2LN3A1_a"
+                ],
+                "count": 6
+              },
+              {
+                "types": [
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b",
+                  "lLN2X09"
+                ],
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "LHLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA E=LHLN:GABA | A->B A->C A->D A->E B->A B->C B->D B->E",
+          "kind": "shoulder",
+          "observed": 9,
+          "expected": 0.0202,
+          "excess": 8.9798,
+          "residual": 8.4796,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 5.834,
+          "vertical_f0": 0.0473,
+          "biology": {
+            "n_sets": 20,
+            "capped": false,
+            "n_neurons": 24,
+            "left": 2,
+            "right": 18,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "CB2880",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "LHCENT3",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "CB1860",
+                  "LHCENT3",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "CB2678",
+                  "DC3_adPN",
+                  "DC3_adPN",
+                  "LHAV4g1a",
+                  "LHAV4g1b"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh E=DN:ACh | B->A C->D C->E D->B D->E E->A E->B",
+          "kind": "shoulder",
+          "observed": 11,
+          "expected": 0.2525,
+          "excess": 10.7475,
+          "residual": 8.4362,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 7,
+          "nt_set": [
+            "ACh"
+          ],
+          "has_inhibitory": false,
+          "has_excitatory": true,
+          "vertical_z": 4.401,
+          "vertical_f0": 0.0534,
+          "biology": {
+            "n_sets": 30,
+            "capped": false,
+            "n_neurons": 50,
+            "left": 0,
+            "right": 12,
+            "cross": 18,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNg21",
+                  "DNg73",
+                  "DNge019",
+                  "DNge027",
+                  "DNp14"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNae005",
+                  "DNb08",
+                  "DNge007",
+                  "DNge050",
+                  "DNp56"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNa06",
+                  "DNa16",
+                  "DNae005",
+                  "DNde003",
+                  "DNge033"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "DNa06",
+                  "DNa16",
+                  "DNae005",
+                  "DNde003",
+                  "DNge006"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA D=ALLN:GABA E=ALLN:Mod | B->A C->A D->B D->C E->B E->C",
+          "kind": "shoulder",
+          "observed": 10,
+          "expected": 0.3232,
+          "excess": 9.6768,
+          "residual": 8.0865,
+          "p": 0.03,
+          "min_undir_deg": 2,
+          "n_edges": 6,
+          "nt_set": [
+            "GABA",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 4.846,
+          "vertical_f0": 0.1196,
+          "biology": {
+            "n_sets": 163,
+            "capped": false,
+            "n_neurons": 57,
+            "left": 62,
+            "right": 61,
+            "cross": 40,
+            "exact_homolog_celltype_tuples": 5,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "lLN2P_b",
+                  "lLN2X02",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 51
+              },
+              {
+                "types": [
+                  "l2LN20",
+                  "lLN2X02",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 18
+              },
+              {
+                "types": [
+                  "ALIN6",
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 17
+              },
+              {
+                "types": [
+                  "lLN2P_c",
+                  "lLN2X02",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11"
+                ],
+                "count": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "6": {
+      "n_selected": 6,
+      "n_peaks": 5,
+      "n_shoulders": 1,
+      "motifs": [
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "LHLN:Glu",
+            "olfactory:ACh"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA E=LHLN:Glu F=olfactory:ACh | A->B A->C A->D A->E B->A B->C B->D B->E F->A F->B",
+          "kind": "peak",
+          "observed": 11,
+          "expected": 0.0,
+          "excess": 11.0,
+          "residual": 10.6987,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 10,
+          "nt_set": [
+            "ACh",
+            "GABA",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 8.08,
+          "vertical_f0": 0.0274,
+          "biology": {
+            "n_sets": 1029,
+            "capped": false,
+            "n_neurons": 145,
+            "left": 183,
+            "right": 453,
+            "cross": 393,
+            "exact_homolog_celltype_tuples": 1,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1664",
+                  "CB2729",
+                  "CB2733",
+                  "DL1_adPN",
+                  "DL1_adPN",
+                  "ORN_DL1"
+                ],
+                "count": 134
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "LHCENT3",
+                  "LHPD4d1",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              },
+              {
+                "types": [
+                  "CB1860",
+                  "CB2880",
+                  "LHPD4d1",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "LHPD4d1",
+                  "ORN_VM7d",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 120
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:Glu",
+            "DN:Glu"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh E=DN:Glu F=DN:Glu | C->A C->D C->E C->F D->A D->E D->F E->B F->B",
+          "kind": "peak",
+          "observed": 11,
+          "expected": 0.0202,
+          "excess": 10.9798,
+          "residual": 9.8339,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 9,
+          "nt_set": [
+            "ACh",
+            "Glu"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 6.067,
+          "vertical_f0": 0.0972,
+          "biology": {
+            "n_sets": 62,
+            "capped": false,
+            "n_neurons": 66,
+            "left": 0,
+            "right": 0,
+            "cross": 62,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNg61",
+                  "DNge036",
+                  "DNge037",
+                  "DNge055",
+                  "DNge055",
+                  "DNge059"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNge036",
+                  "DNge036",
+                  "DNge037",
+                  "DNge055",
+                  "DNge055",
+                  "DNge059"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNa13",
+                  "DNg105",
+                  "DNge119",
+                  "DNge119",
+                  "DNp04",
+                  "DNpe045"
+                ],
+                "count": 4
+              },
+              {
+                "types": [
+                  "DNg54",
+                  "DNg61",
+                  "DNge036",
+                  "DNge055",
+                  "DNge055",
+                  "DNge059"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Glu",
+            "ALLN:Glu",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA D=ALLN:Glu E=ALLN:Glu F=ALLN:Mod | B->A C->A D->B D->C E->B E->C F->B F->C",
+          "kind": "peak",
+          "observed": 8,
+          "expected": 0.0202,
+          "excess": 7.9798,
+          "residual": 7.3962,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 8,
+          "nt_set": [
+            "GABA",
+            "Glu",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 5.597,
+          "vertical_f0": 0.0431,
+          "biology": {
+            "n_sets": 92,
+            "capped": false,
+            "n_neurons": 50,
+            "left": 29,
+            "right": 33,
+            "cross": 30,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1266",
+                  "lLN2P_b",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11",
+                  "vLN24"
+                ],
+                "count": 12
+              },
+              {
+                "types": [
+                  "lLN2P_c",
+                  "lLN2T_d",
+                  "lLN2T_d",
+                  "lLN2X11",
+                  "v2LN3A1_b",
+                  "vLN26"
+                ],
+                "count": 9
+              },
+              {
+                "types": [
+                  "ALBN1",
+                  "CB1673",
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b"
+                ],
+                "count": 6
+              },
+              {
+                "types": [
+                  "ALBN1",
+                  "lLN1_bc",
+                  "lLN2F_a",
+                  "lLN2F_a",
+                  "lLN2P_b",
+                  "v2LN3A1_b"
+                ],
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:GABA",
+            "ALLN:Glu",
+            "ALLN:Mod"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=ALLN:GABA B=ALLN:GABA C=ALLN:GABA D=ALLN:GABA E=ALLN:Glu F=ALLN:Mod | B->C B->D C->A C->E D->A D->E E->A F->C F->D",
+          "kind": "peak",
+          "observed": 6,
+          "expected": 0.0101,
+          "excess": 5.9899,
+          "residual": 5.7294,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 9,
+          "nt_set": [
+            "GABA",
+            "Glu",
+            "Mod"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": false,
+          "vertical_z": 4.96,
+          "vertical_f0": 0.0271,
+          "biology": {
+            "n_sets": 76,
+            "capped": false,
+            "n_neurons": 48,
+            "left": 34,
+            "right": 34,
+            "cross": 8,
+            "exact_homolog_celltype_tuples": 2,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "LN60b",
+                  "lLN2P_a",
+                  "lLN2P_c",
+                  "lLN2P_c",
+                  "lLN2T_d",
+                  "lLN2T_e"
+                ],
+                "count": 34
+              },
+              {
+                "types": [
+                  "l2LN20",
+                  "lLN2X02",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "lLN2X11",
+                  "v2LN32"
+                ],
+                "count": 18
+              },
+              {
+                "types": [
+                  "l2LN20",
+                  "lLN2T_e",
+                  "lLN2X02",
+                  "lLN2X04",
+                  "lLN2X04",
+                  "v2LN32"
+                ],
+                "count": 6
+              },
+              {
+                "types": [
+                  "LN60b",
+                  "lLN1_bc",
+                  "lLN2P_a",
+                  "lLN2P_c",
+                  "lLN2P_c",
+                  "lLN2T_d"
+                ],
+                "count": 6
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:ACh",
+            "DN:GABA"
+          ],
+          "key_adj": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "motif": "A=DN:ACh B=DN:ACh C=DN:ACh D=DN:ACh E=DN:ACh F=DN:GABA | C->D C->E D->A D->B E->A E->B E->D F->A F->B F->D",
+          "kind": "peak",
+          "observed": 6,
+          "expected": 0.0101,
+          "excess": 5.9899,
+          "residual": 5.6816,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 10,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 4.785,
+          "vertical_f0": 0.0227,
+          "biology": {
+            "n_sets": 94,
+            "capped": false,
+            "n_neurons": 37,
+            "left": 1,
+            "right": 10,
+            "cross": 83,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "DNb08",
+                  "DNbe003",
+                  "DNg16",
+                  "DNg74_a",
+                  "DNge050",
+                  "DNpe027"
+                ],
+                "count": 8
+              },
+              {
+                "types": [
+                  "DNae005",
+                  "DNb08",
+                  "DNg74_a",
+                  "DNg75",
+                  "DNge050",
+                  "DNp56"
+                ],
+                "count": 5
+              },
+              {
+                "types": [
+                  "DNae005",
+                  "DNb08",
+                  "DNg16",
+                  "DNg74_a",
+                  "DNge050",
+                  "DNp56"
+                ],
+                "count": 5
+              },
+              {
+                "types": [
+                  "DNbe003",
+                  "DNg100",
+                  "DNg74_a",
+                  "DNg75",
+                  "DNge035",
+                  "DNpe027"
+                ],
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "key_lab_names": [
+            "ALPN:ACh",
+            "ALPN:ACh",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "LHLN:GABA",
+            "LHLN:GABA"
+          ],
+          "key_adj": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "motif": "A=ALPN:ACh B=ALPN:ACh C=LHLN:GABA D=LHLN:GABA E=LHLN:GABA F=LHLN:GABA | A->B A->C A->D A->E A->F B->A B->C B->D B->E B->F",
+          "kind": "shoulder",
+          "observed": 5,
+          "expected": 0.0,
+          "excess": 5.0,
+          "residual": 4.8343,
+          "p": 0.01,
+          "min_undir_deg": 2,
+          "n_edges": 10,
+          "nt_set": [
+            "ACh",
+            "GABA"
+          ],
+          "has_inhibitory": true,
+          "has_excitatory": true,
+          "vertical_z": 4.127,
+          "vertical_f0": 0.0184,
+          "biology": {
+            "n_sets": 5,
+            "capped": false,
+            "n_neurons": 14,
+            "left": 0,
+            "right": 5,
+            "cross": 0,
+            "exact_homolog_celltype_tuples": 0,
+            "top_cell_type_tuples": [
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "CB1860",
+                  "LHCENT3",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "CB1509",
+                  "CB1860",
+                  "CB1860",
+                  "CB2880",
+                  "VM7d_adPN",
+                  "VM7d_adPN"
+                ],
+                "count": 2
+              },
+              {
+                "types": [
+                  "CB2678",
+                  "DC3_adPN",
+                  "DC3_adPN",
+                  "LHAV4g1a",
+                  "LHAV4g1a",
+                  "LHAV4g1b"
+                ],
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
