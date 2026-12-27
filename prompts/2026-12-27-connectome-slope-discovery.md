@@ -57,3 +57,8 @@
 
 11. `2026-12-27T20:28:11Z`
 > yes, please go on. review the motifscan repo to see if the approach there that suppresses dangling bases is helpful if generalised, then go on
+
+12. `2026-12-27T21:37:27Z`
+> OK, is this new or useful for people who study such things?
+13. `2026-12-27T21:39:32Z`
+> OK, continue along. Should I contact some researchers in the field? can you name some, not really my area
