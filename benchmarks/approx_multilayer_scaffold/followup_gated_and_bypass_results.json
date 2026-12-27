@@ -1,0 +1,197 @@
+{
+  "part_a_track1_gated": {
+    "mild": {
+      "L1_only_r2": 0.5947379654737471,
+      "L1_only_snv": 0.5815786224955721,
+      "gated_scaffold_r2": 0.6754754290982413,
+      "gated_scaffold_std": 0.028615099582137954,
+      "gated_scaffold_snv": 0.651460082736285,
+      "mean_kappa_init": 0.26078133402462095,
+      "mean_gate_final": 0.2848325769106547
+    },
+    "moderate": {
+      "L1_only_r2": 0.53680478664382,
+      "L1_only_snv": 0.483612545329749,
+      "gated_scaffold_r2": 0.5540232177800606,
+      "gated_scaffold_std": 0.021088378549563736,
+      "gated_scaffold_snv": 0.526524152455058,
+      "mean_kappa_init": 0.11762867378443369,
+      "mean_gate_final": 0.1319334457317988
+    },
+    "severe": {
+      "L1_only_r2": 0.2968997782363062,
+      "L1_only_snv": 0.30108384689782436,
+      "gated_scaffold_r2": 0.3130432484719745,
+      "gated_scaffold_std": 0.042399036147803985,
+      "gated_scaffold_snv": 0.3266946012716028,
+      "mean_kappa_init": 0.0110160220333033,
+      "mean_gate_final": 0.05675214777390162
+    }
+  },
+  "part_b_wtc11_bypass": {
+    "N_4000": {
+      "dna_only": {
+        "test_r2_mean": 0.14262943436268044,
+        "pearson_r_mean": 0.43258290471964544,
+        "spearman_rho_mean": 0.34211716322160823,
+        "params": 16097,
+        "seeds": [
+          {
+            "test_r2": 0.10231374692970052,
+            "pearson_r": 0.43301629984724,
+            "spearman_rho": 0.33589785889716584,
+            "test_mse": 0.9804056286811829,
+            "params": 16097,
+            "train_s": 46.98
+          },
+          {
+            "test_r2": 0.18294512179566036,
+            "pearson_r": 0.43214950959205095,
+            "spearman_rho": 0.3483364675460507,
+            "test_mse": 0.8923444151878357,
+            "params": 16097,
+            "train_s": 45.63
+          }
+        ]
+      },
+      "dna_plus_L1_only": {
+        "test_r2_mean": 0.2453644677779806,
+        "pearson_r_mean": 0.5009735512379101,
+        "spearman_rho_mean": 0.39831026318794943,
+        "params": 16342,
+        "seeds": [
+          {
+            "test_r2": 0.24005057222101145,
+            "pearson_r": 0.4975868088263888,
+            "spearman_rho": 0.3979428696913781,
+            "test_mse": 0.8299767971038818,
+            "params": 16342,
+            "train_s": 56.45
+          },
+          {
+            "test_r2": 0.25067836333494975,
+            "pearson_r": 0.5043602936494315,
+            "spearman_rho": 0.39867765668452076,
+            "test_mse": 0.8183696866035461,
+            "params": 16342,
+            "train_s": 71.96
+          }
+        ]
+      },
+      "dna_plus_wrong_L23_null": {
+        "test_r2_mean": 0.25329277543043727,
+        "pearson_r_mean": 0.5160466901237821,
+        "spearman_rho_mean": 0.393036665818301,
+        "params": 48370,
+        "seeds": [
+          {
+            "test_r2": 0.21691455665300285,
+            "pearson_r": 0.49321108378215256,
+            "spearman_rho": 0.38051664135824953,
+            "test_mse": 0.8552446961402893,
+            "params": 48370,
+            "train_s": 66.7
+          },
+          {
+            "test_r2": 0.2896709942078717,
+            "pearson_r": 0.5388822964654116,
+            "spearman_rho": 0.4055566902783525,
+            "test_mse": 0.7757840156555176,
+            "params": 48370,
+            "train_s": 81.01
+          }
+        ]
+      },
+      "dna_plus_approx_L123": {
+        "test_r2_mean": 0.2504069964044596,
+        "pearson_r_mean": 0.5170305551432175,
+        "spearman_rho_mean": 0.39837820642862376,
+        "params": 48370,
+        "seeds": [
+          {
+            "test_r2": 0.20792381767604629,
+            "pearson_r": 0.4923155199398699,
+            "spearman_rho": 0.3865196397960054,
+            "test_mse": 0.8650639653205872,
+            "params": 48370,
+            "train_s": 66.63
+          },
+          {
+            "test_r2": 0.29289017513287297,
+            "pearson_r": 0.5417455903465651,
+            "spearman_rho": 0.4102367730612422,
+            "test_mse": 0.7722681760787964,
+            "params": 48370,
+            "train_s": 84.16
+          }
+        ]
+      }
+    },
+    "N_18499": {
+      "dna_only": {
+        "test_r2_mean": 0.34675529540300665,
+        "pearson_r_mean": 0.603084980557516,
+        "spearman_rho_mean": 0.48430077812982236,
+        "params": 16097,
+        "seeds": [
+          {
+            "test_r2": 0.34675529540300665,
+            "pearson_r": 0.603084980557516,
+            "spearman_rho": 0.48430077812982236,
+            "test_mse": 0.7134395241737366,
+            "params": 16097,
+            "train_s": 175.28
+          }
+        ]
+      },
+      "dna_plus_L1_only": {
+        "test_r2_mean": 0.41691321273718507,
+        "pearson_r_mean": 0.6468636307476868,
+        "spearman_rho_mean": 0.54005134250863,
+        "params": 16342,
+        "seeds": [
+          {
+            "test_r2": 0.41691321273718507,
+            "pearson_r": 0.6468636307476868,
+            "spearman_rho": 0.54005134250863,
+            "test_mse": 0.636816680431366,
+            "params": 16342,
+            "train_s": 173.41
+          }
+        ]
+      },
+      "dna_plus_wrong_L23_null": {
+        "test_r2_mean": 0.419669463549324,
+        "pearson_r_mean": 0.6547190353323108,
+        "spearman_rho_mean": 0.5448101340789673,
+        "params": 48370,
+        "seeds": [
+          {
+            "test_r2": 0.419669463549324,
+            "pearson_r": 0.6547190353323108,
+            "spearman_rho": 0.5448101340789673,
+            "test_mse": 0.6338064670562744,
+            "params": 48370,
+            "train_s": 199.23
+          }
+        ]
+      },
+      "dna_plus_approx_L123": {
+        "test_r2_mean": 0.3951793698444922,
+        "pearson_r_mean": 0.6487157098507598,
+        "spearman_rho_mean": 0.5351761270992661,
+        "params": 48370,
+        "seeds": [
+          {
+            "test_r2": 0.3951793698444922,
+            "pearson_r": 0.6487157098507598,
+            "spearman_rho": 0.5351761270992661,
+            "test_mse": 0.6605532765388489,
+            "params": 48370,
+            "train_s": 141.45
+          }
+        ]
+      }
+    }
+  }
+}
