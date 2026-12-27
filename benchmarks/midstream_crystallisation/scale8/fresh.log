@@ -1,0 +1,6 @@
+Unpadded implementation reproduces original first-seed GD, refit and adaptive scores
+accepted 23 of 32
+gd cross within overall catastrophic [0.91083676 0.69757653 0.90755948 0.06806414] fallback minus arm -0.598992677346931 [-0.73645713 -0.45449007]
+refit cross within overall catastrophic [0.4296467  0.4527696  0.43065689 0.01305868] fallback minus arm -0.1178026136300413 [-0.24794311 -0.01233929]
+adaptive cross within overall catastrophic [0.41452914 0.41725049 0.414929   0.01204806] fallback minus arm -0.10268505723638757 [-0.22104094  0.00091738]
+fallback cross within overall catastrophic [0.31184408 0.3514734  0.31296511 0.00248683] fallback minus arm 0.0 [0. 0.]
