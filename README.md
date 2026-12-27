@@ -60,6 +60,8 @@ Compare the same data and available prior information, and where possible the sa
 
 [Reachability and optimisation](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/OPTIMISATION_TRACTABILITY.md) · [Efficiency and transfer](https://github.com/jutaipal/self-abstracting-networks/blob/formal-fog-theory/theory/EFFICIENCY_TRANSFER.md).
 
+[Benchmark ladders and cost planner](benchmarks/ladders/README.md) covers when to reuse training checkpoints, when to refit on nested data subsets and how to test whether a small pilot misses later winners.
+
 ## Current results at a glance
 
 The comparisons below are restricted experiments or analytical results, not claims of a universally superior learning algorithm.
