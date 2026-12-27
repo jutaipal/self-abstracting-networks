@@ -86,3 +86,30 @@ Directly measuring split-batch $(A, B)$ gradient cosine SNR $\cos(g_\ell^{(A)}, 
    - *Upper-Layer Shortcut Lock-In:* Conversely, freezing/slowing an *imperfect* L1 early while L2/L3 run fast (`l1_warmup_combing +0.513`, `precision_weighted_combing +0.487` in `test_true_combing_backprop.py`, and `combing_depth_schedule +0.265` vs `uniform +0.275` on real WTC11 `N=4,000`) lets L2/L3 memorize noisy L1 outputs before L1 can denoise.
 2. **Linear local auxiliary losses backfired (`deep_sup_combing`):** Hurt on both Track 1 (`+0.479` vs `+0.555`) and WTC11 (`+0.244` vs `+0.275`) because forcing L1 to predict a strongly nonlinear 3-layer target through a linear readout pulls L1 motifs toward additive shortcuts.
 3. **What genuinely worked — Adaptive Gradient-SNR Combing (`snr_adaptive_combing`):** Measuring per-layer split-batch gradient cosine SNR automatically matches the real bottom-up convergence arrow of time (letting L1 denoise early when `SNR_1 = 0.60`, then progressively locking L1 as `SNR_1 → 0.11` while L2/L3 keep learning at `SNR = 0.34–0.45`). Under aggressive abstraction (Regime C), it achieved **`2.76×` higher L2/L3 sparsity (`47.7%` vs `17.3%`)** at **#1 `Test R²` (`+0.6239`)**, lower clutter (`0.0749`), and higher L1 motif fidelity (`PWMcos = 0.969`).
+
+
+---
+
+## 4. Real Heterotypic Layer-2 Priors (`CAP-SELEX` + PDB `1KX5`) + Law-1 Bayes-Damped Raw-DNA Bypass (`real_l2_priors.py`, `benchmark_real_heterotypic_l2.py`)
+
+Evaluated on **3 real human lentiMPRA cell lines** (`WTC11`, `HepG2`, `K562`; canonical-RC deduplicated 200-bp genomic cores, official chromosome-disjoint folds `1–8 / 9 / 10`) using:
+- **L1:** Full `160` unique human `TFin3D` `atlas_v03` TFs (`70` Tier-1, `12` Tier-2, `55` Tier-3, **`23` Tier-4 Boltz-2**) at `4-bp` (`<= 12 bp` direct 3D contact) resolution.
+- **L2A:** Direct PDB `1KX5` nucleosome pioneer/gyre-clasher profiles (`121/160` direct, 39 family-imputed).
+- **L2B:** **`119` exact experimentally confirmed CAP-SELEX TF–TF heterodimers** (`Jolma 2015` + `Xie 2025`, `1,898` rows) with signed zero-init cell-state weights (`v_cap_exact`, `p_cal = 119` vs. `25,600` dense `paircoop`) + heterotypic family-pair compatibility `J_cap_fam` (`fam_i != fam_j`).
+- **Coupling:** Law-1 Bayes-damped scalar gate (`g_sc ← κ̂` from train alignment) onto a **normally initialized** (non-starved) 4-block RC-equivariant Raw-DNA ResConvNet (`81.5k` params).
+
+### Full 3-Cell-Line Results (`real_heterotypic_l2_results.json`, `N = 2,000` × 3 seeds & Full Scale × 2 seeds)
+
+| Cell & Scale | `dna_only` (`R²` / `r` / `ρ`) | `hard_L1_only` (327p) | `hard_wrong_null` (612p) | `hard_real_full` (612p) | `dna_plus_L1_only` | `dna_plus_wrong_null` | **`dna_plus_real_full`** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **WTC11 `N=2k`** | `+0.1596` / `+0.412` / `+0.329` | `+0.2579` / `+0.512` | `+0.2567` / `+0.511` | `+0.2556` / `+0.510` | `+0.2650` / `+0.524` | `+0.2772` / `+0.535` | `+0.2721` / `+0.535` / `+0.429` |
+| **WTC11 `18.5k`** | `+0.3414` / `+0.613` / `+0.502` | `+0.3284` / `+0.574` | `+0.3316` / `+0.576` | `+0.3303` / `+0.575` | **`+0.4123`** / **`+0.648`** | `+0.3912` / `+0.641` | **`+0.4119`** / `+0.646` / `+0.525` |
+| **HepG2 `N=2k`** | `+0.1214` / `+0.369` / `+0.362` | `+0.2464` / `+0.501` | `+0.2469` / `+0.502` | **`+0.2489`** / **`+0.504`** | `+0.2291` / `+0.491` | `+0.2293` / `+0.488` | **`+0.2305`** / **`+0.506`** / **`+0.497`** |
+| **HepG2 `49.2k`** | `+0.4044` / `+0.638` / `+0.626` | `+0.3526` / `+0.594` | `+0.3562` / `+0.597` | `+0.3562` / **`+0.597`** | `+0.4212` / **`+0.669`** | `+0.4378` / `+0.665` | `+0.4367` / `+0.664` / `+0.656` |
+| **K562 `N=2k`** | `+0.1440` / `+0.393` / `+0.349` | `+0.2309` / `+0.490` | `+0.2275` / `+0.487` | `+0.2259` / `+0.486` (`cap` `+0.2308`) | `+0.2383` / `+0.495` | `+0.2423` / `+0.500` | `+0.2319` / `+0.485` (`1kx5` **`+0.501`**) |
+| **K562 `78.7k`** | `+0.4877` / `+0.707` / `+0.639` | `+0.3372` / `+0.581` | **`+0.3471`** / `+0.589` | `+0.3414` / `+0.584` | `+0.5099` / **`+0.723`** | `+0.5094` / `+0.718` | **`+0.5114`** / `+0.722` / `+0.657` |
+
+### Key Conclusions & Honest Null-Control Findings
+1. **Universal win across all 6 (cell × scale) regimes — including full K562 (`78.7k`):** Keeping the Raw-DNA trunk normally initialized (fixing gradient starvation) + Law-1 Bayes-damped analytical scaffolding beat `dna_only` everywhere (`+0.071 R²` on WTC11 full, `+0.032 R²` on HepG2 full, **`+0.024 R²` on K562 full** — zero high-$N$ Bitter-Lesson regression!).
+2. **Where real `CAP-SELEX` + `1KX5` beat `wrong_null`:** On `HepG2 N = 2,000` (where `Ets×Forkhead`/`Ets×bZIP`/`Ets×IRF` are active), `dna_plus_real_full` beat `dna_plus_wrong_null` by **`+0.0181 r / +0.0177 ρ` on 3/3 seeds** (and `hard_capselex_only` beat `hard_wrong_null` on 3/3 seeds on both `HepG2 N=2k` and `K562 N=2k`); on `WTC11` full, `dna_plus_real_full` beat `wrong_null` by **`+0.0207 R²` (2/2 seeds)**; on `K562` full, `dna_plus_real_full` hit **#1 `R²` (`+0.5114 ± 0.0035`)** with `3.3×` lower variance than `wrong_null`.
+3. **Honest ceiling caught by `hard_wrong_null` at high $N$:** On `K562` full, `hard_wrong_null` (`+0.3471`) beat `hard_real_full` (`+0.3414`) because strictly excluding `fam_i == fam_j` in `J_cap_fam` blocked homotypic clustering (`GATA×GATA`, `KLF×SP`, `ETS×ETS`) while `119` CAP-SELEX pairs cover `< 1%` of pairs (missing `GATA1–TAL1` and `OCT4–SOX2`), and `1KX5` nucleosome clash has modest leverage in 200-bp episomal lentiMPRA compared to endogenous 1-kb chromatin Fiber-seq.
