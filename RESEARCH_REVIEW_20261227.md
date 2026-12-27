@@ -38,3 +38,7 @@ Unify the observations into one simple discriminating experiment rather than add
 Practical second priority: use this controlled local discovery procedure with the strongest existing biophysical model, testing VEP and ordinary prediction independently on fresh data. Prior integration is already useful; forcing all problems into an increasingly complex sleep architecture is unnecessary until simpler controls fail.
 
 This is a synthesis and proposed experiment, not a claim of further results. No existing model or evaluator changed.
+
+## Follow-up — rare-exposure experiment, 27 December 2026
+
+[First pilot](benchmarks/rare_balance/PILOT_RESULTS.md) and [protected residual direction](benchmarks/rare_balance/RESULTS.md), branch `rare-exposure-balance-20261227`: 12 + 12 paired seeds. Discovery nominated all six rare mechanisms, but rank-three weighting (even oracle) recovered none. Ordinary rank four and both protected residual variants acquired all six; ordinary rank four beat weighted methods in clean test MSE. Natural calibration reduced many false permutation responses but did not remove them and was harmful for full ridge. Negative for this controlled rank-constrained setting, not a neural feature-discovery falsification. PWM500, true concurrent feature discovery, epistasis, and full merge/split remain pending. Do not scale exposure weighting until a matched nonlinear pilot shows an acquisition gain.
