@@ -42,6 +42,10 @@ A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERB
 
 ---
 
+## Does the evaluation predict performance at the intended scale?
+
+A pilot measures a method under the conditions tested. Validate its ability to identify promising designs at larger scale before using it to rule them out. Compare learning thresholds, gains with additional resources and evidence for saturation separately for each objective. Preserve uncertainty about untested regimes, including rare mechanisms that have had little opportunity to appear. See [benchmark ladders](benchmarks/ladders/README.md) for economical designs.
+
 ## 4. Inviolable Constraints (Rules of War, Not Tactics)
 
 Everything about *how* you solve the problem is free. Only these scientific integrity constraints are fixed:
