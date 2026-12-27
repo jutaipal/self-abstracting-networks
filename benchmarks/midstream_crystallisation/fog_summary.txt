@@ -1,0 +1,69 @@
+condition protocol step arm cross delta lo hi any_wrong remaining_from_stalls newly_wrong
+# shared stalls by retrospective definition 12
+shared trial 662 gd 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared trial 662 local 0.38008 -0.00000 -0.00000 0.00000 12 12 0
+shared trial 662 restart 0.52993 0.14985 -0.01713 0.31513 20 4 16
+shared trial 662 refit 0.18031 -0.19977 -0.30670 -0.10190 0 0 0
+shared trial 662 random_extra 0.22052 -0.15956 -0.25557 -0.07535 2 2 0
+shared trial 662 plumber_extra 0.19301 -0.18707 -0.29235 -0.09069 0 0 0
+shared trial 662 guard 0.18625 -0.19383 -0.29867 -0.09821 0 0 0
+shared trial 662 select_restart 0.24215 -0.13792 -0.23117 -0.05530 4 4 0
+shared trial 662 select_random_extra 0.21809 -0.16198 -0.25794 -0.07807 2 2 0
+shared trial 662 select_refit 0.18031 -0.19977 -0.30670 -0.10190 0 0 0
+shared trial 1778 gd 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared trial 1778 local 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared trial 1778 restart 0.50140 0.12133 -0.04020 0.28514 18 4 14
+shared trial 1778 refit 0.18032 -0.19976 -0.30670 -0.10190 0 0 0
+shared trial 1778 random_extra 0.19958 -0.18049 -0.28510 -0.08506 1 1 0
+shared trial 1778 plumber_extra 0.18032 -0.19976 -0.30670 -0.10190 0 0 0
+shared trial 1778 guard 0.18032 -0.19976 -0.30670 -0.10190 0 0 0
+shared trial 1778 select_restart 0.24258 -0.13750 -0.23078 -0.05478 4 4 0
+shared trial 1778 select_random_extra 0.19958 -0.18049 -0.28510 -0.08506 1 1 0
+shared trial 1778 select_refit 0.18032 -0.19976 -0.30670 -0.10190 0 0 0
+shared immediate 662 gd 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared immediate 662 random_extra 0.38008 -0.00000 -0.00000 0.00000 12 12 0
+shared immediate 662 plumber_extra 0.38008 -0.00000 -0.00000 -0.00000 12 12 0
+shared immediate 1778 gd 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared immediate 1778 random_extra 0.38008 0.00000 0.00000 0.00000 12 12 0
+shared immediate 1778 plumber_extra 0.38008 0.00000 0.00000 0.00000 12 12 0
+# shared gd final within, wrong, catastrophic, excess 0.213848 0.098958 0.050087 0.016664
+# shared local final within, wrong, catastrophic, excess 0.213848 0.098958 0.050087 0.016664
+# shared restart final within, wrong, catastrophic, excess 0.229883 0.164063 0.085012 0.029927
+# shared refit final within, wrong, catastrophic, excess 0.181286 0.0 0.0 0.0
+# shared random_extra final within, wrong, catastrophic, excess 0.183557 0.010417 0.006039 0.001851
+# shared plumber_extra final within, wrong, catastrophic, excess 0.181286 0.0 0.0 0.0
+# shared guard final within, wrong, catastrophic, excess 0.181286 0.0 0.0 0.0
+# scramble stalls by retrospective definition 52
+scramble trial 662 gd 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble trial 662 local 1.24472 -0.00000 -0.00000 -0.00000 52 52 0
+scramble trial 662 restart 1.33720 0.09248 -0.04648 0.23085 56 45 11
+scramble trial 662 refit 1.35881 0.11408 0.00954 0.21884 57 49 8
+scramble trial 662 random_extra 1.21717 -0.02755 -0.07081 0.02122 56 52 4
+scramble trial 662 plumber_extra 1.23057 -0.01415 -0.10076 0.07497 62 51 11
+scramble trial 662 guard 1.23150 -0.01322 -0.09991 0.07574 62 51 11
+scramble trial 662 select_restart 1.36134 0.11662 0.01075 0.22357 57 49 8
+scramble trial 662 select_random_extra 1.22103 -0.02369 -0.06723 0.02490 56 52 4
+scramble trial 662 select_refit 1.36211 0.11739 0.01346 0.22239 57 49 8
+scramble trial 1778 gd 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble trial 1778 local 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble trial 1778 restart 1.33900 0.09427 -0.04466 0.23235 56 45 11
+scramble trial 1778 refit 1.35884 0.11411 0.00956 0.21886 57 49 8
+scramble trial 1778 random_extra 1.24999 0.00527 -0.05013 0.06167 51 50 1
+scramble trial 1778 plumber_extra 1.30110 0.05638 -0.05294 0.16284 53 47 6
+scramble trial 1778 guard 1.30110 0.05638 -0.05294 0.16284 53 47 6
+scramble trial 1778 select_restart 1.36235 0.11763 0.01161 0.22464 57 49 8
+scramble trial 1778 select_random_extra 1.24999 0.00527 -0.05013 0.06167 51 50 1
+scramble trial 1778 select_refit 1.36214 0.11742 0.01349 0.22242 57 49 8
+scramble immediate 662 gd 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble immediate 662 random_extra 1.24472 -0.00000 -0.00000 0.00000 52 52 0
+scramble immediate 662 plumber_extra 1.24472 -0.00000 -0.00000 -0.00000 52 52 0
+scramble immediate 1778 gd 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble immediate 1778 random_extra 1.24472 0.00000 0.00000 0.00000 52 52 0
+scramble immediate 1778 plumber_extra 1.24472 0.00000 0.00000 0.00000 52 52 0
+# scramble gd final within, wrong, catastrophic, excess 0.268432 0.440104 0.287238 0.140168
+# scramble local final within, wrong, catastrophic, excess 0.268432 0.440104 0.287238 0.140168
+# scramble restart final within, wrong, catastrophic, excess 0.269153 0.505208 0.324707 0.160844
+# scramble refit final within, wrong, catastrophic, excess 0.234517 0.484375 0.329975 0.174286
+# scramble random_extra final within, wrong, catastrophic, excess 0.255627 0.4375 0.291787 0.146406
+# scramble plumber_extra final within, wrong, catastrophic, excess 0.236268 0.453125 0.310984 0.165402
+# scramble guard final within, wrong, catastrophic, excess 0.236268 0.453125 0.310984 0.165402
