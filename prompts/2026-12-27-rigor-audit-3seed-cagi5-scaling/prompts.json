@@ -1,0 +1,22 @@
+{
+  "session_id": "c48a313b-5f41-43e6-98de-7446bfd0567c",
+  "date": "2026-12-27",
+  "branches": [
+    "pilot/rigor-audit-3seed-vep-scaling",
+    "flagship"
+  ],
+  "commits": {
+    "rigor_audit_pilot": "6468249",
+    "rigor_audit_flagship_merge": "3a72d37"
+  },
+  "user_prompts_verbatim": [
+    {
+      "index": 1,
+      "prompt": "can you comment on this also from claude\nWhat does not survive scrutiny. Every lentiMPRA and fiber-seq \"champion\" is a val-stacked ensemble of three different architectures compared against single models, and there is no same-architecture seed-ensemble control anywhere in flagship \u2014 so the +0.016 to +0.027 per-cell-line wins are unattributed. The zero-shot VEP claims are noise: ADASTRA n=241, r = 0.082, 95% CI [\u22120.045, 0.206], p \u2248 0.20, so \"4\u00d7 the pure CNN\" is 4\u00d7 of nothing, and the 600 het-SNP \u0394r = 0.015 has near-identical CIs. I was also too generous before: the PWM controls show pooling recovers 1/28 of the rarest stratum against the oracle's 24/28, so rare-mechanism recovery remains unsolved by your method too.\nThe one experiment that settles it. You train on 18.5k\u201378.7k lentiMPRA sequences out of the >680,000 Agarwal et al. measured, which places every human result inside the small-N regime where the prior helps. Scale the same three architectures to the full dataset: if the gain decays toward +0.01 as it did at DREAM 6.6M, the scaling curve in point 1 becomes the paper, and the per-cell-line wins were never the story."
+    },
+    {
+      "index": 2,
+      "prompt": "OK, go on please"
+    }
+  ]
+}
