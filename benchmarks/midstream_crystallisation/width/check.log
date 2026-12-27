@@ -1,0 +1,54 @@
+replayed 32 weak
+replayed 32 signal
+replayed 32 null
+replayed 32 wrong
+replayed 32 perm
+replayed 64 weak
+replayed 64 signal
+replayed 64 null
+replayed 64 wrong
+replayed 64 perm
+Nested initialisation, paired splits, forced rollback/acceptance and masked replay passed
+OK weak
+OK signal
+OK null
+OK wrong
+OK perm
+Forced restore, forced keep, masked replay and previous baseline checks passed
+ratio 0.5 eigenvalue 0.006 none gain 0.0
+ratio 1.0 eigenvalue 0.0 none gain 0.0
+ratio 1.5 eigenvalue -0.006 neg gain 1.8e-05
+ratio 3.0 eigenvalue -0.024 neg gain 0.000288
+Masked replays and shared arms OK
+ms 81101 gd 25.398
+ms 81101 hybrid 94.3
+ms 81101 plumber 36.664
+ms 81101 alternate 40.411
+ms 81102 hybrid 44.572
+ms 81102 gd 23.676
+ms 81102 plumber 27.792
+ms 81102 alternate 24.413
+ms 81103 hybrid 40.19
+ms 81103 alternate 24.476
+ms 81103 gd 24.085
+ms 81103 plumber 31.001
+ms 81104 alternate 27.038
+ms 81104 gd 24.077
+ms 81104 hybrid 38.345
+ms 81104 plumber 25.53
+ms 81105 gd 18.42
+ms 81105 plumber 38.479
+ms 81105 hybrid 27.403
+ms 81105 alternate 26.195
+ms 81106 hybrid 41.117
+ms 81106 plumber 32.541
+ms 81106 gd 14.047
+ms 81106 alternate 24.458
+ms 81107 alternate 31.828
+ms 81107 gd 18.381
+ms 81107 plumber 30.708
+ms 81107 hybrid 40.211
+ms 81108 alternate 28.311
+ms 81108 hybrid 56.767
+ms 81108 plumber 31.336
+ms 81108 gd 18.211
