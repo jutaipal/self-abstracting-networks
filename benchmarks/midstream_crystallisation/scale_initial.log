@@ -1,0 +1,18 @@
+/workspace/scratch/3c0ee16c242f/pilot/logjam.py:71: RuntimeWarning: overflow encountered in matmul
+  u,v = u+a*(g@v-p.L*u),v+b*(g.swapaxes(-1,-2)@u-p.L*v)
+/workspace/scratch/3c0ee16c242f/pilot/logjam.py:70: RuntimeWarning: invalid value encountered in multiply
+  g = w*(y-u@v.swapaxes(-1,-2))
+/workspace/scratch/3c0ee16c242f/pilot/logjam.py:71: RuntimeWarning: invalid value encountered in matmul
+  u,v = u+a*(g@v-p.L*u),v+b*(g.swapaxes(-1,-2)@u-p.L*v)
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/workspace/scratch/3c0ee16c242f/pilot/jam_scale.py", line 179, in run
+    history,sites,events = fit(seed,data,val)
+                           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3c0ee16c242f/pilot/jam_scale.py", line 131, in fit
+    z = train(z,w,y,sched)
+        ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3c0ee16c242f/pilot/logjam.py", line 72, in train
+    assert np.isfinite(u).all() and np.isfinite(v).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
