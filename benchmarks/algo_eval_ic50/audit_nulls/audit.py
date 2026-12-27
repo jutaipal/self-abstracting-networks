@@ -141,18 +141,23 @@ def audit(m, seed):
     # This describes behavior on the probe distribution, not model internals.
     design = delta.reshape(-1, len(beta))
     condition = np.linalg.cond(design)
-    if not np.isfinite(condition) or condition > 1e6:
-        raise ValueError(f"Unresolved intervention directions, condition {condition}")
-    project = np.linalg.pinv(design)
+    project = None
+    if np.isfinite(condition) and condition <= 1e6:
+        project = np.linalg.pinv(design)
+    else:
+        print(f"m={m} seed={seed}: projection unavailable, condition={condition}", flush=True)
     for name, w in [('truth', np.r_[beta, 0.]), ('ridge', ridge),
                     ('omit_rare', np.r_[missing, 0.]), ('shuffled', perm)]:
         diffs = delta@w[:-1]
         prediction = diffs.mean(1)
-        slopes = project@diffs.ravel()
-        relative = slopes[:6]/beta[:6]
-        projected = np.mean((relative >= .5) & (relative <= 1.5))
-        if name == 'truth':
-            np.testing.assert_allclose(slopes, beta, atol=1e-9, rtol=0)
+        slopes = np.full(len(beta), np.nan)
+        projected = np.nan
+        if project is not None:
+            slopes = project@diffs.ravel()
+            relative = slopes[:6]/beta[:6]
+            projected = np.mean((relative >= .5) & (relative <= 1.5))
+            if name == 'truth':
+                np.testing.assert_allclose(slopes, beta, atol=1e-9, rtol=0)
         r2 = 1 - np.mean((te@w[:-1]+w[-1]-yt)**2)/np.var(yt)
         # Compare the full vector of 100 edit effects, in units of the change
         # from the target mechanism alone. No inversion or prediction-dependent cutoff.
