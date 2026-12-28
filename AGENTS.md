@@ -61,15 +61,17 @@ The purpose of these instructions is to preserve scientific reproducibility and 
 - Distinguish demonstrated results, theoretical predictions and speculation.
 - Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
 
-## Research reports (PDF format and style)
+## Human-readable PDF reports (preferred style template)
 
-When producing a PDF summary report for a completed study or milestone, follow this default structure unless the user specifies otherwise:
+When producing a **human-readable summary `.pdf`** (research brief / milestone overview), use the airy 3–4 page two-layer style established by `Protein_DMS_Self_Abstraction_Report.pdf` as the preferred template.
 
-- **Length and pacing:** Target a **3–4 page PDF** research brief with generous whitespace and no dense walls of prose (short 2–3 sentence section leads, airy line spacing, compact scannable tables, and 1–2 line bullets).
-- **Two-layer readability (general reader + domain specialist):**
-  - Open each section with plain-English sentences that any scientifically literate reader can follow without jargon or acronym chains (what the biological/scientific question is, what we did, and why the result matters).
-  - Match the visual, terminological, and interpretive conventions **familiar to experts in the target scientific domain** (e.g., for protein DMS, the style of the Lehner and Rocklin labs—folding/binding free energies, 3D contact maps, replicate noise ceilings; for regulatory genomics, sequence logos, VEP/SNV calibration, spacing/orientation syntax), placing exact quantitative metrics, mathematical/MDL formulations, nuanced caveats, and negative findings in compact tables or clearly labeled **"For Specialists"** callout boxes rather than burying them inside dense paragraphs.
-- **Nature-style figures:**
-  - Bold lowercase panel labels (`a`, `b`, `c`) placed cleanly at the top-left of each panel.
-  - Clean sans-serif typography (`Helvetica`/`Arial`/`DejaVu Sans`), thin left/bottom axes only (no top/right spines, outward ticks), colorblind-safe muted scientific palette (e.g., *Nature*/Okabe–Ito blue, vermilion, bluish-green, amber, slate), direct labels with zero overlapping text, and concise self-contained legends.
-- **Provenance and verification:** Include collegial prior-art citations (without claiming novelty for established theory), relevant verbatim user prompts, data provenance/hashes, and a signature block (model/agent, repository/branch, date, hardware). Always visually inspect every rendered page of the PDF before committing.
+- **Scope boundary (PDF briefs only):** Apply this template **only** to human-readable summary `.pdf` reports—**not** to technical specifications, formal proofs, architecture docs, full manuscripts, raw scoreboards, or agent-to-agent engineering handoffs (e.g., `MISSION.md`, `OPEN_WALLS.md`, `LEADERBOARD.tsv`, JSON/TSV logs). The brief style is intentionally sparse and high-level (sacrificing exhaustive technical precision for overview clarity), so keep complete exact details, code, and machine-readable data in the repository markdown/JSON artifacts.
+- **Prioritize optimal visuals (highest human bandwidth):** Communication bandwidth with humans is highest through **images**, not walls of text. Invest primary effort in designing high-information, self-explanatory figures that carry the core scientific claim, quantitative comparisons, and failure modes at a glance, using short prose only to frame what the eye should notice.
+- **Nature-style figure conventions:**
+  - Bold lowercase panel labels (`a`, `b`, `c`) at top-left; clean sans-serif typography (`Helvetica`/`Arial`/`DejaVu Sans`).
+  - Thin left/bottom axes only (`~0.8 pt`, no top/right spines, outward ticks), subtle light gridlines, colorblind-safe muted scientific palette (*Nature* / Okabe–Ito: ink slate, blue, bluish-green, vermilion, amber, neutral gray).
+  - Direct annotations, concise non-overlapping legends, zero clipped/colliding labels, and 300-DPI export.
+- **Length, pacing & two-layer readability:**
+  - Target **3–4 pages** with generous whitespace: header + 3-column KPI strip on Page 1, short 2–3 sentence plain-English leads, compact scannable tables, and clearly labeled **"For Specialists"** callout boxes for technical/mathematical details, caveats, and negative results.
+  - Use domain-native conventions familiar to specialists in the target field (e.g., for protein DMS, Lehner/Rocklin labs—folding/binding free energies, 3D contact maps, replicate noise ceilings; for regulatory genomics, sequence logos, VEP/SNV calibration, spacing/orientation syntax) alongside plain-English framing for general scientific readers.
+- **Provenance & visual verification:** Include collegial prior-art citations (without claiming novelty for established theory), relevant verbatim user prompts, data provenance/hashes, and a signature block (agent/model, repo/branch, date, hardware). Always visually inspect every rendered page before committing.
