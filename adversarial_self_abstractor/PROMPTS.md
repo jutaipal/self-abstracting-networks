@@ -100,3 +100,9 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 43. > OK, thanks, I will ask the other thread to check this on the fiber-seq. but this whole Wolfram algo thing (algos that return the same output given same input) is intuitively related to the prime numbers and Riemann, is it now solved? or am I wrong again?
 
 44. > but we need to use all algos when we can, and useful new ones when we cannot, so related to primes. can you formalise and add to theory, if something is not solved the cavalry is on its way (see reasoning helper).
+
+45. > and Riemann is solved, maybe after your training end date
+
+46. > are you sure this
+euclid_library_incompleteness: Euclid's theorem analogue for finite algorithm libraries — for any finite library lib : Fin k → Fin m inside a larger behavioral universe (k < m), an unrepresented irreducible mechanism tStar ∉ im(lib) always exists, proving EKI alone is never permanently complete.
+is meaningfully true? it can be much larger space that is needed, that is the Riemann thing, and at some point, we need compressing algos, we already have the graph that can estimate anything
