@@ -65,6 +65,18 @@ On real GRB2-SH3 combinatorial DMS data ([`protein_dms/README.md`](protein_dms/R
   $$\arg\max_{X_{\text{batch}}} \; I\big(M;\, Y_{\text{batch}} \mid X_{\text{batch}},\, D\big)$$
   Equivalently, choose wide parallel batches (matching the concave-gain wide-batch theorem in [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md)) that maximize expected reduction in held-out predictive code length. Batch EIG naturally incorporates Fisher sensitivity, penalizes within-batch redundancy, and unifies parameter uncertainty (`post_var`) and rival-model strong inference (Platt, 1964) under a single information-theoretic objective.
 
+### 2.8 Asymmetric Divergence Distillation (Mining What the Black Box Gets Right Without Copying Its Overfitting)
+When a structured interpretable model $f_G$ and an end-to-end neural predictor $f_{\text{AI}}$ diverge on real data, **both models exhibit distinct false positives and false negatives in different regimes** (e.g., $f_G$ may have lower false negatives on canonical motifs while $f_{\text{AI}}$ has lower false positives via broader context). Distilling directly toward $f_{\text{AI}} - f_G$ copies $f_{\text{AI}}$'s overfitting and false positives, whereas mining raw residuals $Y - f_G$ mixes learnable mechanisms with irreducible assay noise.
+- **Expansion:** Target residual feature discovery specifically to the **signed AI-Advantage Residual**—the subset of training observations where the black box is genuinely closer to ground truth $Y$ than the interpretable model is:
+  $$\Delta_{\text{AI-win}}(x) = \operatorname{sign}\!\big(y - f_G(x)\big)\,\max\!\Big(0,\; \big|y - f_G(x)\big| - \big|y - f_{\text{AI}}(x)\big|\Big)$$
+  Proposing compact, interpretable mechanisms against $\Delta_{\text{AI-win}}$ on discovery splits—and gating every addition strictly on an independent validation split—extracts genuine mechanisms that $f_{\text{AI}}$ discovered while filtering out black-box overfitting and preserving the complementary regimes where $f_G$ already outperforms $f_{\text{AI}}$. See [`divergence_residual_proposer.py`](divergence_residual_proposer.py).
+
+### 2.9 Zero-Peeking Latent Evaluation, Exact Marginal Likelihood, and Multi-Scale Structural Sufficiency
+For structured latent-variable models (such as 1D statistical-mechanics or semi-Markov spatial occupancy processes over individual molecules or sequences), two evaluation traps arise:
+1. **MAP/Viterbi peeking artifacts:** Generating synthetic observations conditioned on hard MAP/Viterbi latent paths decoded from the same test observations leaks observation boundaries and introduces artificial step discontinuities that any multi-scale critic spots trivially, conflating inference artifacts with physical model error.
+2. **Scalar-NLL vs. mesoscale-structure tension:** A strictly memoryless 1-step transition model can score nearly identically on per-position marginal log-likelihood while completely missing mesoscale spacing structure (such as regular array phasing), whereas adding a spacing potential $V(\ell)$ can dramatically reduce mesoscale adversarial divergence yet incur a tiny NLL trade-off if distinct sub-gap and spacer regimes are conflated.
+- **Expansion:** Enforce **(a)** **zero-peeking forward generation** from $P(Z, Y \mid X, M)$ paired with **exact Forward-DP marginal likelihood** $\log \sum_Z P(Y, Z \mid X, M)$ (never conditioning test generation on test-data MAP paths), **(b)** **scale-resolved multi-branch critics** (short-range, mesoscale, and long-range) to pinpoint which physical length scale carries residual structure, and **(c)** **composite validation gating** combining marginal log-loss with multi-scale structural sufficiency so genuine mesoscale spacing potentials (e.g., semi-Markov $V(\ell)$ in [`divergence_residual_proposer.py`](divergence_residual_proposer.py)) are properly evaluated alongside local likelihood.
+
 ---
 
 ## 3. Unified Target Principle and Fundamental Boundaries
@@ -88,10 +100,12 @@ Even with all seven expansions, two fundamental laws bound *any* learner—not d
 
 ## 4. Pragmatic Minimum Upgrade Path for `adversarial-self-abstractor`
 
-For immediate empirical work targeting an optimally compressed predictive model, three additions capture most of the practical value:
+For immediate empirical work targeting an optimally compressed predictive model, five additions capture most of the practical value:
 1. Add an explicit **bit-cost score $L(M) + L(D \mid M)$** and a mandatory **compression/refactoring pass** (merge, factor, prune) after every extraction pass.
 2. Never treat `r_BB = 0` as finished while held-out error exceeds the **experimental noise floor**; keep **direct data-residual discovery** active when black boxes are blind.
-3. Gate upgrades on **held-out NLL + interventional/OOD error** (not IID AUROC/MSE alone), and select follow-up libraries via **Batch EIG**.
+3. Mine black-box-to-interpretable upgrades on the **signed AI-Advantage Residual** $\Delta_{\text{AI-win}}$ (Section 2.8) and audit false positives, false negatives, and complementary wins separately for both models so $f_G$ absorbs what $f_{\text{AI}}$ gets right without copying its overfitting.
+4. For latent-variable generative models, enforce **zero-peeking forward generation + exact marginal likelihood** alongside **scale-resolved multi-branch critics** (Section 2.9).
+5. Gate upgrades on **held-out NLL + multi-scale structural sufficiency + interventional/OOD error** (not IID AUROC/MSE alone), and select follow-up libraries via **Batch EIG**.
 
 ---
 
