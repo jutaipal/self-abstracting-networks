@@ -265,9 +265,10 @@ class ThreeStateFoldingBindingModel(_BaseBiophysDMS):
     Z(x) = 1 + exp(-dG_fold(x)) + exp(-dG_fold(x) - dG_bind(x))
     p_bound(x) = exp(-dG_fold - dG_bind) / Z(x)
     """
-    def __init__(self, wt_seq: str, l2: float = 3e-3):
+    def __init__(self, wt_seq: str, l2: float = 3e-3, l2_bind_mult: float = 3.5):
         super().__init__(wt_seq, name="H3_three_state_fold_bind")
         self.l2 = float(l2)
+        self.l2_bind_mult = float(l2_bind_mult)
         self.y_min = nn.Parameter(torch.tensor(0.0))
         self.log_amp = nn.Parameter(torch.tensor(0.5))
         self.dg_f_wt = nn.Parameter(torch.tensor(-1.5))
@@ -286,7 +287,15 @@ class ThreeStateFoldingBindingModel(_BaseBiophysDMS):
         return self.y_min + torch.exp(self.log_amp) * p_bound
 
     def reg_loss(self) -> torch.Tensor:
-        return self.ddg_f.reg(self.l2) + self.ddg_b.reg(self.l2)
+        # Sparse binding-interface penalty: folding spans the core, binding is localized on a surface patch
+        tb = self.ddg_b.table()
+        return self.ddg_f.reg(self.l2) + self.ddg_b.reg(self.l2 * self.l2_bind_mult) + (self.l2 * 0.5) * tb.abs().mean()
+
+    @torch.no_grad()
+    def site_binding_sensitivity(self) -> np.ndarray:
+        """Per-residue RMS |ddG_bind| across 19 substitutions (for independent structural interface checks)."""
+        tb = self.ddg_b.table().cpu().numpy()
+        return np.sqrt(np.mean(tb ** 2, axis=1))
 
 
 # --------------------------------------------------------------------------- H4: Additive + 3D-Contact Pairwise
@@ -331,6 +340,7 @@ class ComposedThermodynamicContactModel(_BaseBiophysDMS):
         three_state: bool = True,
         l2_single: float = 2.5e-3,
         l2_pair: float = 4e-3,
+        l2_bind_mult: float = 3.5,
         rank: int = 2,
     ):
         super().__init__(wt_seq, name=f"H5_composed_{'3state' if three_state else '2state'}_{len(active_pairs)}pairs")
@@ -338,6 +348,7 @@ class ComposedThermodynamicContactModel(_BaseBiophysDMS):
         self.active_pairs = [(int(i), int(j)) for (i, j) in active_pairs]
         self.l2_single = float(l2_single)
         self.l2_pair = float(l2_pair)
+        self.l2_bind_mult = float(l2_bind_mult)
 
         self.y_min = nn.Parameter(torch.tensor(0.0))
         self.log_amp = nn.Parameter(torch.tensor(0.5))
@@ -367,8 +378,16 @@ class ComposedThermodynamicContactModel(_BaseBiophysDMS):
     def reg_loss(self) -> torch.Tensor:
         loss = self.ddg_f.reg(self.l2_single) + self.pair_tbl.reg(self.l2_pair)
         if self.ddg_b is not None:
-            loss = loss + self.ddg_b.reg(self.l2_single)
+            tb = self.ddg_b.table()
+            loss = loss + self.ddg_b.reg(self.l2_single * self.l2_bind_mult) + (self.l2_single * 0.5) * tb.abs().mean()
         return loss
+
+    @torch.no_grad()
+    def site_binding_sensitivity(self) -> np.ndarray | None:
+        if self.ddg_b is None:
+            return None
+        tb = self.ddg_b.table().cpu().numpy()
+        return np.sqrt(np.mean(tb ** 2, axis=1))
 
     @torch.no_grad()
     def pair_coupling_norms(self) -> list[tuple[tuple[int, int], float]]:

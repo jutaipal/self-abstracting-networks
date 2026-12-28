@@ -55,6 +55,32 @@ def load_grb2_sh3_domain(csv_path: Path, span_1idx=(159, 214)):
     return singles, doubles, wt_chars
 
 
+def _ligand_min_distances(pdb_path: Path, prot_chain: str = "A", lig_chain: str = "B") -> np.ndarray:
+    """Compute per-residue minimum heavy-atom distance (A) from SH3 (chain A) to bound Gab2 peptide (chain B)."""
+    prot_res = {}
+    lig_xyz = []
+    with open(pdb_path) as fh:
+        for ln in fh:
+            if not ln.startswith("ATOM  "):
+                continue
+            ch = ln[21].strip()
+            atom = ln[12:16].strip()
+            if atom.startswith("H"):
+                continue
+            xyz = np.array([float(ln[30:38]), float(ln[38:46]), float(ln[46:54])], dtype=float)
+            if ch == prot_chain:
+                prot_res.setdefault(ln[22:27].strip(), []).append(xyz)
+            elif ch == lig_chain:
+                lig_xyz.append(xyz)
+    lig_arr = np.stack(lig_xyz, axis=0)
+    dists = []
+    for k in prot_res:
+        p_arr = np.stack(prot_res[k], axis=0)
+        d = np.sqrt(np.sum((p_arr[:, None, :] - lig_arr[None, :, :]) ** 2, axis=-1))
+        dists.append(float(d.min()))
+    return np.array(dists, dtype=np.float64)
+
+
 def run_grb2_sh3_campaign(csv_path: Path, pdb_path: Path, out_dir: Path, n_doubles_main: int = 8000, seed: int = 42):
     out_dir.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -98,6 +124,30 @@ def run_grb2_sh3_campaign(csv_path: Path, pdb_path: Path, out_dir: Path, n_doubl
     print("\nTop learned 3D-contact pairwise couplings on real GRB2-SH3:")
     for c in top_couplings[:8]:
         print(f"  {c['pair_grb2_1idx']} (0-idx {c['pair_0idx']}): norm={c['norm']:.2f}, Cbeta_dist={c['cb_dist_A']} A")
+
+    # Independent structural check (model NEVER saw chain B ligand!): compare learned |ddG_bind| vs 2VWF chain-B distance
+    lig_dists = _ligand_min_distances(pdb_path, "A", "B")
+    bind_sens_model = res["final_model"] if getattr(res["final_model"], "ddg_b", None) is not None else res["fitted_portfolio"]["H3_three_state_fold_bind"]
+    bind_sens = bind_sens_model.site_binding_sensitivity()
+    interface_mask = lig_dists <= 5.0
+    bind_validation = {
+        "model_source": bind_sens_model.name,
+        "n_interface_residues_le5A": int(interface_mask.sum()),
+        "mean_ddg_bind_interface": round(float(bind_sens[interface_mask].mean()), 4),
+        "mean_ddg_bind_non_interface": round(float(bind_sens[~interface_mask].mean()), 4),
+        "fold_enrichment_at_interface": round(float(bind_sens[interface_mask].mean() / max(bind_sens[~interface_mask].mean(), 1e-6)), 2),
+        "corr_with_neg_ligand_dist": round(pearson_r(-lig_dists, bind_sens), 4),
+        "top8_binding_sites_grb2_1idx": [
+            {"pos_1idx": int(i + 159), "aa": wt_seq[int(i)], "ddg_bind_rms": round(float(bind_sens[i]), 3), "lig_dist_A": round(float(lig_dists[i]), 2)}
+            for i in np.argsort(-bind_sens)[:8]
+        ],
+    }
+    print(
+        f"\n[Independent 2VWF Chain-B Ligand Validation ({bind_sens_model.name})] "
+        f"interface (<=5A, n={bind_validation['n_interface_residues_le5A']}) mean |ddG_bind|={bind_validation['mean_ddg_bind_interface']:.3f} "
+        f"vs non-interface {bind_validation['mean_ddg_bind_non_interface']:.3f} "
+        f"({bind_validation['fold_enrichment_at_interface']}x enrichment, r={bind_validation['corr_with_neg_ligand_dist']:.3f})"
+    )
 
     # 2. 100% REAL-DATA Active Protein DMS Design Cycle (singles + 400 doubles -> +600 real experimental doubles)
     print("\n[Real-Data Active DMS Design Cycle] Undersampled (singles + 400 doubles) -> +600 real measured doubles...")
@@ -173,6 +223,7 @@ def run_grb2_sh3_campaign(csv_path: Path, pdb_path: Path, out_dir: Path, n_doubl
         "portfolio": res["portfolio"],
         "compose_history": res["compose_history"],
         "top_learned_couplings": top_couplings,
+        "independent_ligand_interface_validation": bind_validation,
         "top_experiment_recommendations": advice["top_recommendations"][:10],
         "active_design_cycle": active_summary,
     }

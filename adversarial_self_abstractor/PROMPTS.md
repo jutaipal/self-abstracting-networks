@@ -42,3 +42,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 14. > OK, can we now build some early stuff for the DMS on protein domains?
 
 15. > can you try a simple run using domainome dataset? or some other well structured dataset?
+
+16. > you, please run one more round to test if the self-abstraction principle works. then write short pdf report, for the DMS part, in style of Lehner and Rocklin labs, human readable, no dense prose please. Sign it and add the relevant prompts

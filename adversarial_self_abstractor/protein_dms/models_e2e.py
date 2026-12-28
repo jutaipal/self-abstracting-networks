@@ -301,3 +301,92 @@ def detect_residual_epistatic_pairs(
 
     scored.sort(key=lambda d: -d["score"])
     return scored[:top_k]
+
+
+def extract_epistatic_pairs_from_rbb(
+    r_bb,
+    tr_seqs,
+    tr_residuals,
+    wt_seq: str,
+    dist_matrix: np.ndarray | None = None,
+    contact_cutoff_A: float = 8.5,
+    min_pair_obs: int = 3,
+    top_k: int = 16,
+    device=None,
+):
+    """True Black-Box-to-Biophysics Self-Abstraction: extract residue pairs directly from r_BB!
+
+    For every training double mutant x_{ij}, evaluates r_BB's exact denoised pairwise epistasis:
+        eps_BB(i, j) = r_BB(x_{ij}) - r_BB(x_i) - r_BB(x_j) + r_BB(wt)
+    Strictly train-only (zero val/test leakage). Combines r_BB's denoised pairwise interaction
+    energy with raw train residual SNR and gentle 3D contact proximity prior.
+    """
+    from .encoding import apply_mutations
+
+    idx, is_mut = encode_aa_delta_indices(tr_seqs, wt_seq)
+    dbl_rows = []
+    single_needed = {wt_seq}
+    dbl_info = []
+    for r in range(len(tr_seqs)):
+        mpos = np.flatnonzero(is_mut[r])
+        if len(mpos) != 2:
+            continue
+        i, j = int(mpos[0]), int(mpos[1])
+        si = apply_mutations(wt_seq, [(i, tr_seqs[r][i])])
+        sj = apply_mutations(wt_seq, [(j, tr_seqs[r][j])])
+        single_needed.add(si)
+        single_needed.add(sj)
+        dbl_rows.append(r)
+        dbl_info.append((i, j, tr_seqs[r], si, sj, float(tr_residuals[r])))
+
+    if not dbl_info:
+        return detect_residual_epistatic_pairs(
+            tr_seqs, tr_residuals, wt_seq, dist_matrix=dist_matrix,
+            contact_cutoff_A=contact_cutoff_A, min_pair_obs=min_pair_obs, top_k=top_k,
+        )
+
+    # Batch-evaluate r_BB on unique singles + wt and on training doubles
+    uniq_s = list(single_needed)
+    s_pred_map = dict(zip(uniq_s, predict_protein_nn(r_bb, uniq_s, device=device)))
+    dbl_seqs = [d[2] for d in dbl_info]
+    d_preds = predict_protein_nn(r_bb, dbl_seqs, device=device)
+    wt_p = float(s_pred_map[wt_seq])
+
+    pair_bb_eps = {}
+    pair_raw = {}
+    for (i, j, _, si, sj, raw_r), dp in zip(dbl_info, d_preds):
+        eps = float(dp) - float(s_pred_map[si]) - float(s_pred_map[sj]) + wt_p
+        key = (i, j)
+        pair_bb_eps.setdefault(key, []).append(eps)
+        pair_raw.setdefault(key, []).append(raw_r)
+
+    base_rms = float(np.sqrt(np.mean(np.asarray(tr_residuals) ** 2))) + 1e-6
+    all_eps = np.concatenate([np.asarray(v) for v in pair_bb_eps.values()])
+    eps_rms_global = float(np.sqrt(np.mean(all_eps ** 2))) + 1e-6
+
+    scored = []
+    for (i, j), eps_vals in pair_bb_eps.items():
+        if len(eps_vals) < min_pair_obs:
+            continue
+        ev = np.asarray(eps_vals, dtype=float)
+        rv = np.asarray(pair_raw[(i, j)], dtype=float)
+        bb_snr = (float(np.sqrt(np.mean(ev ** 2))) / eps_rms_global) * np.sqrt(min(len(ev), 25))
+        raw_snr = (float(np.sqrt(np.mean(rv ** 2))) / base_rms) * np.sqrt(min(len(rv), 25))
+        # Weight r_BB's denoised epistasis (65%) + raw train residual (35%)
+        comb = 0.65 * bb_snr + 0.35 * raw_snr
+        dist = float(dist_matrix[i, j]) if dist_matrix is not None else float("nan")
+        if dist_matrix is not None:
+            prox_mult = 1.8 if dist <= contact_cutoff_A else (1.2 if dist <= 12.0 else 0.75)
+        else:
+            prox_mult = 1.0
+        scored.append({
+            "pair": (i, j),
+            "score": float(comb * prox_mult),
+            "rbb_eps_rms": round(float(np.sqrt(np.mean(ev ** 2))), 4),
+            "raw_resid_rms": round(float(np.sqrt(np.mean(rv ** 2))), 4),
+            "n_obs": len(ev),
+            "dist_A": round(dist, 2) if np.isfinite(dist) else None,
+        })
+
+    scored.sort(key=lambda d: -d["score"])
+    return scored[:top_k]

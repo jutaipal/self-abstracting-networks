@@ -31,6 +31,7 @@ from .models_e2e import (
     ProteinAttentionNet,
     ProteinDilatedCNN,
     detect_residual_epistatic_pairs,
+    extract_epistatic_pairs_from_rbb,
     predict_protein_nn,
     train_protein_nn,
     train_protein_residual_hunter,
@@ -107,13 +108,14 @@ def run_portfolio_and_whitening(
     ]
     portfolio_results = {}
     fitted_portfolio = {}
+    fitted_rbb = {}
     for idx_m, mod in enumerate(portfolio_models):
         mod.fit_dms(tr_s, tr_y, va_s, va_y, epochs=420, lr=0.05, seed=seed + idx_m, device=dev)
         p_tr = mod.predict(tr_s)
         p_va = mod.predict(va_s)
         p_te = mod.predict(te_s)
         val_mse = float(np.mean((va_y - p_va) ** 2))
-        _, r_info = train_protein_residual_hunter(
+        r_bb_m, r_info = train_protein_residual_hunter(
             tr_s, tr_y, p_tr, va_s, va_y, p_va, te_s, te_y, p_te,
             wt_seq=wt_seq, epochs=26, seed=seed + 10 + idx_m, device=dev,
         )
@@ -124,6 +126,7 @@ def run_portfolio_and_whitening(
             "residual_hunter": r_info,
         }
         fitted_portfolio[mod.name] = mod
+        fitted_rbb[mod.name] = r_bb_m
         print(
             f"[Portfolio {mod.name:<25}] val_mse={val_mse:.5f} | test_r={m_te['test_r']:.4f} "
             f"(d2={m_te['unseen_doubles_r']:.4f}, d3={m_te['unseen_triples_r']:.4f}) | "
@@ -134,37 +137,47 @@ def run_portfolio_and_whitening(
     h2_val = portfolio_results["H2_two_state_boltzmann"]["val_mse"]
     h3_val = portfolio_results["H3_three_state_fold_bind"]["val_mse"]
     use_three_state = h3_val < h2_val * 0.995
-    cur_model = fitted_portfolio["H3_three_state_fold_bind" if use_three_state else "H2_two_state_boltzmann"]
+    bb_key = "H3_three_state_fold_bind" if use_three_state else "H2_two_state_boltzmann"
+    cur_model = fitted_portfolio[bb_key]
+    cur_rbb = fitted_rbb[bb_key]
     cur_val_mse = min(h2_val, h3_val)
     active_pairs: list[tuple[int, int]] = []
     compose_history = []
 
     print(f"\n[Compose] Selected backbone={'3-state' if use_three_state else '2-state'} (val_mse={cur_val_mse:.5f})")
 
-    # 4. Iterative Residual-Hunter-Guided Whitening (add sparse specific pairwise couplings where r_BB sees signal!)
+    # 4. Iterative Black-Box-to-Biophysics Self-Abstraction (extract pairs directly from r_BB's denoised epistasis!)
     for rnd in range(1, max_compose_rounds + 1):
         tr_resid = tr_y - cur_model.predict(tr_s)
-        cands = detect_residual_epistatic_pairs(
-            tr_s, tr_resid, wt_seq, dist_matrix=dist_matrix,
-            contact_cutoff_A=contact_cutoff_A, min_pair_obs=3, top_k=pairs_per_round + len(active_pairs) + 6,
+        cands = extract_epistatic_pairs_from_rbb(
+            cur_rbb, tr_s, tr_resid, wt_seq, dist_matrix=dist_matrix,
+            contact_cutoff_A=contact_cutoff_A, min_pair_obs=3,
+            top_k=pairs_per_round + len(active_pairs) + 8, device=dev,
         )
         new_pairs = [c["pair"] for c in cands if c["pair"] not in active_pairs][:pairs_per_round]
         if not new_pairs:
             break
         trial_pairs = active_pairs + new_pairs
-        trial = ComposedThermodynamicContactModel(
-            wt_seq, active_pairs=trial_pairs, three_state=use_three_state,
-            l2_single=2.5e-3, l2_pair=4e-3, rank=2,
-        ).fit_dms(tr_s, tr_y, va_s, va_y, epochs=460, lr=0.04, seed=seed + 100 + rnd, device=dev)
+        # Also test 3-state upgrade during Compose Round 1 if currently 2-state and val_mse improves!
+        state_options = [True] if use_three_state else ([False, True] if rnd == 1 else [False])
+        best_trial, best_t_vmse, best_ts = None, float("inf"), use_three_state
+        for ts_opt in state_options:
+            cand_m = ComposedThermodynamicContactModel(
+                wt_seq, active_pairs=trial_pairs, three_state=ts_opt,
+                l2_single=2.5e-3, l2_pair=4e-3, rank=2,
+            ).fit_dms(tr_s, tr_y, va_s, va_y, epochs=480, lr=0.04, seed=seed + 100 + rnd + int(ts_opt), device=dev)
+            vm = float(np.mean((va_y - cand_m.predict(va_s)) ** 2))
+            if vm < best_t_vmse:
+                best_trial, best_t_vmse, best_ts = cand_m, vm, ts_opt
 
-        t_va_pred = trial.predict(va_s)
-        t_val_mse = float(np.mean((va_y - t_va_pred) ** 2))
+        trial, t_val_mse = best_trial, best_t_vmse
         accepted = t_val_mse < cur_val_mse - 1e-4
 
         step_rec = {
             "round": rnd,
             "proposed_pairs": new_pairs,
             "total_pairs": len(trial_pairs),
+            "three_state": best_ts,
             "val_mse_before": round(cur_val_mse, 5),
             "val_mse_after": round(t_val_mse, 5),
             "accepted": accepted,
@@ -173,10 +186,11 @@ def run_portfolio_and_whitening(
             cur_model = trial
             cur_val_mse = t_val_mse
             active_pairs = trial_pairs
+            use_three_state = best_ts
             p_tr = cur_model.predict(tr_s)
             p_va = cur_model.predict(va_s)
             p_te = cur_model.predict(te_s)
-            _, r_info = train_protein_residual_hunter(
+            cur_rbb, r_info = train_protein_residual_hunter(
                 tr_s, tr_y, p_tr, va_s, va_y, p_va, te_s, te_y, p_te,
                 wt_seq=wt_seq, epochs=26, seed=seed + 200 + rnd, device=dev,
             )
@@ -184,7 +198,7 @@ def run_portfolio_and_whitening(
             step_rec["test_metrics"] = m_te
             step_rec["residual_hunter"] = r_info
             print(
-                f"[Compose Round {rnd}] ACCEPTED +{len(new_pairs)} pairs {new_pairs} | "
+                f"[Compose Round {rnd}] ACCEPTED ({'3-state' if use_three_state else '2-state'}) +{len(new_pairs)} r_BB-extracted pairs {new_pairs} | "
                 f"val_mse={t_val_mse:.5f} | test_r={m_te['test_r']:.4f} "
                 f"(d2={m_te['unseen_doubles_r']:.4f}, d3={m_te['unseen_triples_r']:.4f}) | "
                 f"r_BB_resR2={r_info['residual_test_r2']:.4f} var_left={r_info['blackbox_var_fraction_remaining']:.4f}"
@@ -203,6 +217,7 @@ def run_portfolio_and_whitening(
         "portfolio": portfolio_results,
         "compose_history": compose_history,
         "final_model": cur_model,
+        "final_rbb": cur_rbb,
         "fitted_portfolio": fitted_portfolio,
         "f_bb1": f_bb1,
         "f_bb2": f_bb2,
@@ -269,22 +284,80 @@ def advise_protein_dms_experiments(
     epistemic_bb = np.abs(p_bb1 - p_bb2)
     ai_vs_bio = np.abs(0.5 * (p_bb1 + p_bb2) - p_bio)
 
-    # Strong-inference disagreement between rival biophysical hypotheses (H2 vs H4)
-    if "H2_two_state_boltzmann" in fitted_portfolio and "H4_additive_3d_contacts" in fitted_portfolio:
+    # Fisher transition-sensitivity weight w_dyn = 4 * p * (1 - p) in [0.15, 1.0]:
+    # prevents dead-floor unfolded mutants (where linear models extrapolate to -inf) from dominating!
+    if hasattr(final_bio, "y_min") and hasattr(final_bio, "log_amp"):
+        y_lo = float(final_bio.y_min.detach().cpu().item())
+        amp = float(np.exp(final_bio.log_amp.detach().cpu().item()))
+        p_hat = np.clip((p_bio - y_lo) / max(amp, 1e-6), 0.04, 0.96)
+    else:
+        lo, hi = float(np.percentile(p_bio, 5)), float(np.percentile(p_bio, 95))
+        p_hat = np.clip((p_bio - lo) / max(hi - lo, 1e-6), 0.04, 0.96)
+    w_dyn = 4.0 * p_hat * (1.0 - p_hat)  # peaks at 1.0 near folding/binding midpoint, drops on flat floor!
+
+    # Strong-inference disagreement between rival biophysical hypotheses (prefer H2 vs H3; fallback H2 vs H4 weighted by w_dyn)
+    if "H2_two_state_boltzmann" in fitted_portfolio and "H3_three_state_fold_bind" in fitted_portfolio:
+        p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
+        p_h3 = fitted_portfolio["H3_three_state_fold_bind"].predict(cands)
+        strong_inf = w_dyn * np.abs(p_h2 - p_h3)
+    elif "H2_two_state_boltzmann" in fitted_portfolio and "H4_additive_3d_contacts" in fitted_portfolio:
         p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
         p_h4 = fitted_portfolio["H4_additive_3d_contacts"].predict(cands)
-        strong_inf = np.abs(p_h2 - p_h4)
+        strong_inf = w_dyn * np.abs(p_h2 - p_h4)
     else:
         strong_inf = np.zeros(len(cands), dtype=np.float64)
 
     unc = final_bio.sequence_uncertainty(cands)
-    # Normalize components to comparable scales
+
     def _norm(v):
         s = float(np.std(v))
         return (v - float(np.mean(v))) / s if s > 1e-9 else np.zeros_like(v)
 
-    priority = 1.5 * _norm(epistemic_bb) + 1.2 * _norm(strong_inf) + 0.8 * _norm(ai_vs_bio) + 0.6 * _norm(unc)
-    order = np.argsort(-priority)
+    base_priority = (
+        1.4 * _norm(w_dyn * epistemic_bb)
+        + 1.0 * _norm(strong_inf)
+        + 1.1 * _norm(w_dyn * ai_vs_bio)
+        + 0.7 * _norm(unc)
+    )
+
+    # Greedy site-pair & residue diversity reranking so selected library tiles the whole domain!
+    _, is_mut_c = encode_aa_delta_indices(cands, wt_seq)
+    cand_pos = [tuple(np.flatnonzero(is_mut_c[r]).tolist()) for r in range(len(cands))]
+    pair_cnt = {}
+    site_cnt = np.zeros(L, dtype=np.float64)
+    raw_order = np.argsort(-base_priority)
+    # Rerank top 1500 candidates greedily for coverage diversity
+    selected = []
+    used = set()
+    n_rerank = min(len(cands), 1000)
+    top_pool = raw_order[: min(len(cands), 2500)].tolist()
+    for _ in range(n_rerank):
+        best_idx = -1
+        best_sc = -1e18
+        for idx_c in top_pool:
+            if idx_c in used:
+                continue
+            ps = cand_pos[idx_c]
+            p_pen = 0.8 * pair_cnt.get(ps, 0)
+            s_pen = 0.08 * sum(site_cnt[p] for p in ps)
+            sc = float(base_priority[idx_c]) - p_pen - s_pen
+            if sc > best_sc:
+                best_sc = sc
+                best_idx = idx_c
+        if best_idx < 0:
+            break
+        used.add(best_idx)
+        selected.append(best_idx)
+        ps = cand_pos[best_idx]
+        pair_cnt[ps] = pair_cnt.get(ps, 0) + 1
+        for p in ps:
+            site_cnt[p] += 1.0
+    # Append any remaining candidates in priority order
+    for idx_c in raw_order:
+        if int(idx_c) not in used:
+            selected.append(int(idx_c))
+    order = np.array(selected, dtype=np.int64)
+    priority = base_priority
 
     top_recs = []
     for k in order[:20]:

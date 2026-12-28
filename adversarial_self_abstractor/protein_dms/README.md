@@ -50,23 +50,23 @@ Locked zero-leakage mutational-order split (`train = 2,345`, `val = 800`, `test 
 
 ---
 
-## Track 2A Real Combinatorial DMS: Human GRB2 C-SH3 ([`../runs/protein_dms_grb2_sh3/grb2_sh3_summary.json`](../runs/protein_dms_grb2_sh3/grb2_sh3_summary.json))
+## Track 2A Real Combinatorial DMS: Human GRB2 C-SH3 ([`../runs/protein_dms_grb2_sh3_v2/grb2_sh3_summary.json`](../runs/protein_dms_grb2_sh3_v2/grb2_sh3_summary.json))
 
-Real ProteinGym v1.3 / Faure et al. `GRB2_HUMAN_Faure_2021.csv` (`L = 56`, residues 159–214) paired with crystal structure `2VWF.pdb` (`train = 5,279` [879 singles + 4,400 doubles], `val = 1,355`, `test = 2,400` unseen doubles):
+Real ProteinGym v1.3 / Faure et al. `GRB2_HUMAN_Faure_2021.csv` (`L = 56`, residues 159–214) paired with crystal structure `2VWF.pdb` (`train = 5,279` [879 singles + 4,400 doubles], `val = 1,355`, `test = 2,400` unseen doubles). Full visual research brief: **[`Protein_DMS_Self_Abstraction_Report.pdf`](Protein_DMS_Self_Abstraction_Report.pdf)**.
 
-| Model | Val MSE | Unseen Doubles Test $r$ | Test $R^2$ | `r_BB` Residual $R^2$ | `r_BB` Var Left |
+| Model (Round 2: direct `r_BB`-extracted epistasis + sparse 3-state) | Val MSE | Unseen Doubles Test $r$ | Test $R^2$ | `r_BB` Residual $R^2$ | `r_BB` Var Left |
 |---|---:|---:|---:|---:|---:|
-| `f_BB1` (Dilated CNN) | — | 0.9015 | 0.8092 | — | — |
+| `f_BB1` (Dilated CNN) | — | 0.9000 | 0.8062 | — | — |
 | `f_BB2` (Mutation-Set Transformer) | — | 0.9133 | 0.8275 | — | — |
 | `H1_additive` | 0.06729 | 0.8324 | 0.6803 | 0.3193 | 0.1026 |
 | `H2_two_state_boltzmann` | 0.04524 | 0.9001 | 0.8023 | 0.0841 | 0.0237 |
-| `H3_three_state_fold_bind` | 0.04773 | 0.9031 | 0.8066 | 0.0559 | 0.0190 |
+| `H3_three_state_fold_bind` (sparse `ddG_b`) | 0.04398 | 0.9067 | 0.8143 | 0.0459 | 0.0157 |
 | `H4_additive_3d_contacts` | 0.07285 | 0.8047 | 0.6111 | 0.1464 | 0.0574 |
-| **`H5_composed` (2-state + 8 pairs)** | **0.04215** | **0.9039** | **0.8108** | **0.0508** | **0.0154** |
+| **`H5_composed` (3-state + 8 `r_BB` pairs)** | **0.04049** | **0.9095** | **0.8212** | **0.0255** | **0.0100** |
 
-- **6.7× residual black-box reduction** (`var_left`: `0.1026 -> 0.0154`), beating `f_BB1` CNN (`0.9015`) and within `0.009` of `f_BB2` Transformer (`0.9133`).
-- **Top 6 learned pairwise couplings are all genuine long-range 3D hydrophobic-core / Trp-cage contacts in `2VWF.pdb`:** `Y160–I183` (`6.83 Å`), `W194–N207` (`5.13 Å`), `V161–W194` (`7.47 Å`), `E174–G203` (`6.51 Å`), `L175–G203` (`3.88 Å`), `F165–V209` (`5.30 Å`).
-- **Honest real-data active-design lesson:** On the 100% real-data active cycle (`singles + 400 doubles` $\to$ `+600` real unqueried doubles), naive `|H2 - H4|` disagreement slightly trailed random (`+0.0062` vs `+0.0096` for `f_bio`, `+0.0230` vs `+0.0237` for `f_BB2`) because linear `H4` diverges to $-\infty$ on doubly-dead unfolded mutants (`V3E:T53W`, `bb1_vs_bb2 = 0.012`, `h2_vs_h4 = 2.62`) on the flat lower asymptote. Next iteration will weight strong-inference disagreement by dynamic-range Fisher sensitivity $p(1-p)$ and enforce site-pair diversity.
+- **10.3× residual black-box reduction** (`var_left`: `0.1026 -> 0.0100`, `r_BB` $R^2$: `0.3193 -> 0.0255`), beating `f_BB1` CNN (`0.9000`) and within `0.0038` of `f_BB2` Transformer (`0.9133`).
+- **7/7 top `r_BB`-extracted couplings are genuine direct 3D contacts in `2VWF.pdb`:** `Y160–I183` (`6.83 Å`), `L175–G203` (`3.88 Å`), `V161–W194` (`7.47 Å`), `A163–F177` (`4.87 Å`), `W194–R207` (`5.13 Å`), `A163–R179` (`5.31 Å`), `A163–G180` (`4.76 Å`).
+- **100% Real-Data Active DMS Design fixed (Round 1 $\to$ Round 2):** Weighting strong-inference disagreement by folding-transition Fisher sensitivity $4\hat{p}(1-\hat{p})$ + greedy pair diversity flipped `+600` real experimental doubles from `0.65×` random (Round 1 naive `|H2 - H4|` dead-floor trap: `+0.0062`) to **`2.28×` random (`+0.0330` vs `+0.0145`, reaching `r = 0.9001` with 1,000 doubles — matching `H2` trained on 4,400 doubles, a 4.4× experimental data-efficiency gain!)**.
 
 ---
 
