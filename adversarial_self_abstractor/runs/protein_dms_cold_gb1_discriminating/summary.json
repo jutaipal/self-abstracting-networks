@@ -1,0 +1,1087 @@
+{
+  "dataset": "SPG1_STRSG_Olson_2014 (Protein G GB1, L=56, C=20, COMPLETELY COLD)",
+  "pdb": "2QMT.pdb",
+  "split_sizes": {
+    "train": 5288,
+    "val": 1357,
+    "test_unseen_doubles": 2400
+  },
+  "black_box_delta_cnn": {
+    "elapsed_s": 4.63,
+    "test_r": 0.9592,
+    "test_r2": 0.9194,
+    "test_mse": 0.36251,
+    "test_nll_bits": 1.3152,
+    "test_mdl_bits": 10.7774,
+    "k_eff": 200145
+  },
+  "pdb_train_pairs": [
+    [
+      33,
+      53,
+      5.23
+    ],
+    [
+      28,
+      31,
+      6.03
+    ],
+    [
+      17,
+      28,
+      5.01
+    ],
+    [
+      2,
+      17,
+      5.54
+    ],
+    [
+      2,
+      49,
+      4.88
+    ],
+    [
+      38,
+      53,
+      5.81
+    ],
+    [
+      38,
+      55,
+      6.28
+    ],
+    [
+      44,
+      51,
+      5.11
+    ],
+    [
+      22,
+      46,
+      6.31
+    ],
+    [
+      29,
+      32,
+      5.42
+    ],
+    [
+      17,
+      25,
+      5.57
+    ],
+    [
+      3,
+      14,
+      6.31
+    ]
+  ],
+  "modes": {
+    "1_SIMPLE_only": {
+      "schedule": [
+        "simple"
+      ],
+      "compose_in_latent_energy": false,
+      "elapsed_s": 0.217,
+      "val_stats": {
+        "val_mse": 4.55912,
+        "val_r2": -0.0008,
+        "nll_bits": 3.1415,
+        "param_bits": 0.0,
+        "mdl_bits": 3.1415,
+        "k_eff": 1
+      },
+      "test_stats": {
+        "test_r": 0.0,
+        "test_r2": -0.011,
+        "test_mse": 4.54651,
+        "test_nll_bits": 3.1395,
+        "test_mdl_bits": 3.1395,
+        "k_eff": 1
+      },
+      "term_provenance": [],
+      "blind_hessian_pairs_3d": [],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": 0.0034,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.178,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        }
+      ]
+    },
+    "2_FQW_1round_simplest": {
+      "schedule": [
+        "simple",
+        "fqw_jth"
+      ],
+      "compose_in_latent_energy": false,
+      "elapsed_s": 22.755,
+      "val_stats": {
+        "val_mse": 0.58647,
+        "val_r2": 0.8713,
+        "nll_bits": 1.6622,
+        "param_bits": 0.0467,
+        "mdl_bits": 1.7089,
+        "k_eff": 988
+      },
+      "test_stats": {
+        "test_r": 0.9498,
+        "test_r2": 0.8918,
+        "test_mse": 0.48636,
+        "test_nll_bits": 1.5272,
+        "test_mdl_bits": 1.5739,
+        "k_eff": 988
+      },
+      "term_provenance": [
+        {
+          "round": 2,
+          "name": "none|w1|mean|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 987,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        }
+      ],
+      "blind_hessian_pairs_3d": [
+        {
+          "round": 2,
+          "pair": [
+            32,
+            33
+          ],
+          "dist_A": 5.29
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            33
+          ],
+          "dist_A": 12.31
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            38
+          ],
+          "dist_A": 4.02
+        },
+        {
+          "round": 2,
+          "pair": [
+            29,
+            33
+          ],
+          "dist_A": 6.26
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            53
+          ],
+          "dist_A": 5.23
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            32
+          ],
+          "dist_A": 10.36
+        },
+        {
+          "round": 2,
+          "pair": [
+            32,
+            38
+          ],
+          "dist_A": 8.35
+        },
+        {
+          "round": 2,
+          "pair": [
+            38,
+            53
+          ],
+          "dist_A": 5.81
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": 0.0034,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.152,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|mean|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 1.4326,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 22.571,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 38,
+            "budget_hit": false,
+            "elapsed_s": 22.56,
+            "geometry_profile": {
+              "locality_score": 0.1739,
+              "shift_equivariance_score": 0.2522,
+              "flip_invariance_score": 0.2778,
+              "pos_uniformity": 0.9211,
+              "interaction_ratio": 5.9125,
+              "interaction_peak": 11.5927,
+              "hessian_rank1_fit": 0.9986,
+              "hessian_sparsity": 0.1952,
+              "top_hessian_pairs": [
+                [
+                  32,
+                  33
+                ],
+                [
+                  25,
+                  33
+                ],
+                [
+                  33,
+                  38
+                ],
+                [
+                  29,
+                  33
+                ],
+                [
+                  33,
+                  53
+                ],
+                [
+                  25,
+                  32
+                ],
+                [
+                  32,
+                  38
+                ],
+                [
+                  38,
+                  53
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.58647,
+          "val_r2": 0.8713,
+          "nll_bits": 1.6622,
+          "param_bits": 0.0467,
+          "mdl_bits": 1.7089,
+          "k_eff": 988
+        }
+      ]
+    },
+    "3_MIXED_output_additive_blind": {
+      "schedule": [
+        "simple",
+        "fqw_jth",
+        "algo_eki"
+      ],
+      "compose_in_latent_energy": false,
+      "elapsed_s": 48.185,
+      "val_stats": {
+        "val_mse": 0.54392,
+        "val_r2": 0.8806,
+        "nll_bits": 1.6078,
+        "param_bits": 0.0511,
+        "mdl_bits": 1.6589,
+        "k_eff": 1081
+      },
+      "test_stats": {
+        "test_r": 0.9433,
+        "test_r2": 0.8804,
+        "test_mse": 0.53778,
+        "test_nll_bits": 1.5996,
+        "test_mdl_bits": 1.6507,
+        "k_eff": 1081
+      },
+      "term_provenance": [
+        {
+          "round": 2,
+          "name": "none|w1|mean|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 987,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        },
+        {
+          "round": 3,
+          "name": "EKI:AlgoLib_SpectralFFT_Periodic",
+          "source": "EKI:algo_library",
+          "k_eff": 93,
+          "prior_name": "AlgoLib_SpectralFFT_Periodic",
+          "citation": "Cooley-Tukey FFT; spectral nucleosome/helical phasing"
+        }
+      ],
+      "blind_hessian_pairs_3d": [
+        {
+          "round": 2,
+          "pair": [
+            32,
+            33
+          ],
+          "dist_A": 5.29
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            33
+          ],
+          "dist_A": 12.31
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            38
+          ],
+          "dist_A": 4.02
+        },
+        {
+          "round": 2,
+          "pair": [
+            29,
+            33
+          ],
+          "dist_A": 6.26
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            53
+          ],
+          "dist_A": 5.23
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            32
+          ],
+          "dist_A": 10.36
+        },
+        {
+          "round": 2,
+          "pair": [
+            32,
+            38
+          ],
+          "dist_A": 8.35
+        },
+        {
+          "round": 2,
+          "pair": [
+            38,
+            53
+          ],
+          "dist_A": 5.81
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": 0.0034,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.209,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|mean|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 1.4326,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 23.765,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 38,
+            "budget_hit": false,
+            "elapsed_s": 23.754,
+            "geometry_profile": {
+              "locality_score": 0.1739,
+              "shift_equivariance_score": 0.2522,
+              "flip_invariance_score": 0.2778,
+              "pos_uniformity": 0.9211,
+              "interaction_ratio": 5.9125,
+              "interaction_peak": 11.5927,
+              "hessian_rank1_fit": 0.9986,
+              "hessian_sparsity": 0.1952,
+              "top_hessian_pairs": [
+                [
+                  32,
+                  33
+                ],
+                [
+                  25,
+                  33
+                ],
+                [
+                  33,
+                  38
+                ],
+                [
+                  29,
+                  33
+                ],
+                [
+                  33,
+                  53
+                ],
+                [
+                  25,
+                  32
+                ],
+                [
+                  32,
+                  38
+                ],
+                [
+                  38,
+                  53
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.58647,
+          "val_r2": 0.8713,
+          "nll_bits": 1.6622,
+          "param_bits": 0.0467,
+          "mdl_bits": 1.7089,
+          "k_eff": 988
+        },
+        {
+          "round": 3,
+          "tier": "algo_eki",
+          "source": "EKI:algo_library",
+          "candidate_name": "EKI:AlgoLib_SpectralFFT_Periodic",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.05,
+          "sel_margin_bits": 0.0232,
+          "elapsed_s": 24.163,
+          "eki_candidates_evaluated": [
+            {
+              "prior_name": "AlgoLib_GrandCanonical_Order1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0885,
+              "mdl_bits": 1.7287,
+              "k_eff": 114
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.285,
+              "mdl_bits": 1.9287,
+              "k_eff": 1812
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag2",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0871,
+              "mdl_bits": 1.8009,
+              "k_eff": 1662
+            },
+            {
+              "prior_name": "AlgoLib_SpectralFFT_Periodic",
+              "source": "EKI:algo_library",
+              "val_r2": 0.0725,
+              "mdl_bits": 1.6122,
+              "k_eff": 93
+            },
+            {
+              "prior_name": "AlgoLib_HierarchicalLowRankContacts",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1127,
+              "mdl_bits": 1.7427,
+              "k_eff": 74
+            }
+          ],
+          "val_mse": 0.54392,
+          "val_r2": 0.8806,
+          "nll_bits": 1.6078,
+          "param_bits": 0.0511,
+          "mdl_bits": 1.6589,
+          "k_eff": 1081
+        }
+      ]
+    },
+    "4_MIXED_latent_energy_blind": {
+      "schedule": [
+        "simple",
+        "fqw_jth",
+        "algo_eki"
+      ],
+      "compose_in_latent_energy": true,
+      "elapsed_s": 70.088,
+      "val_stats": {
+        "val_mse": 0.51267,
+        "val_r2": 0.8875,
+        "nll_bits": 1.5652,
+        "param_bits": 0.051,
+        "mdl_bits": 1.6161,
+        "k_eff": 1078
+      },
+      "test_stats": {
+        "test_r": 0.9373,
+        "test_r2": 0.8761,
+        "test_mse": 0.5573,
+        "test_nll_bits": 1.6254,
+        "test_mdl_bits": 1.6763,
+        "k_eff": 1078
+      },
+      "term_provenance": [
+        {
+          "round": 2,
+          "name": "none|w1|mean|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 987,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        },
+        {
+          "round": 3,
+          "name": "LatentEKI:AlgoLib_SpectralFFT_Periodic",
+          "source": "EKI:algo_library[latent_energy]",
+          "k_eff": 90,
+          "prior_name": "AlgoLib_SpectralFFT_Periodic",
+          "citation": "Cooley-Tukey FFT; spectral nucleosome/helical phasing",
+          "composed_in_latent_energy": true
+        }
+      ],
+      "blind_hessian_pairs_3d": [
+        {
+          "round": 2,
+          "pair": [
+            32,
+            33
+          ],
+          "dist_A": 5.29
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            33
+          ],
+          "dist_A": 12.31
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            38
+          ],
+          "dist_A": 4.02
+        },
+        {
+          "round": 2,
+          "pair": [
+            29,
+            33
+          ],
+          "dist_A": 6.26
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            53
+          ],
+          "dist_A": 5.23
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            32
+          ],
+          "dist_A": 10.36
+        },
+        {
+          "round": 2,
+          "pair": [
+            32,
+            38
+          ],
+          "dist_A": 8.35
+        },
+        {
+          "round": 2,
+          "pair": [
+            38,
+            53
+          ],
+          "dist_A": 5.81
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": 0.0034,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.221,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|mean|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 1.4326,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 27.069,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 38,
+            "budget_hit": false,
+            "elapsed_s": 27.059,
+            "geometry_profile": {
+              "locality_score": 0.1739,
+              "shift_equivariance_score": 0.2522,
+              "flip_invariance_score": 0.2778,
+              "pos_uniformity": 0.9211,
+              "interaction_ratio": 5.9125,
+              "interaction_peak": 11.5927,
+              "hessian_rank1_fit": 0.9986,
+              "hessian_sparsity": 0.1952,
+              "top_hessian_pairs": [
+                [
+                  32,
+                  33
+                ],
+                [
+                  25,
+                  33
+                ],
+                [
+                  33,
+                  38
+                ],
+                [
+                  29,
+                  33
+                ],
+                [
+                  33,
+                  53
+                ],
+                [
+                  25,
+                  32
+                ],
+                [
+                  32,
+                  38
+                ],
+                [
+                  38,
+                  53
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.58647,
+          "val_r2": 0.8713,
+          "nll_bits": 1.6622,
+          "param_bits": 0.0467,
+          "mdl_bits": 1.7089,
+          "k_eff": 988
+        },
+        {
+          "round": 3,
+          "tier": "algo_eki",
+          "source": "EKI:algo_library[latent_energy]",
+          "candidate_name": "LatentEKI:AlgoLib_SpectralFFT_Periodic",
+          "composed_in_latent_energy": true,
+          "accepted": true,
+          "mdl_gain_bits": 0.0928,
+          "sel_margin_bits": 0.0232,
+          "elapsed_s": 42.773,
+          "eki_candidates_evaluated": [
+            {
+              "prior_name": "AlgoLib_GrandCanonical_Order1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0885,
+              "mdl_bits": 1.7287,
+              "k_eff": 114
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.285,
+              "mdl_bits": 1.9287,
+              "k_eff": 1812
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag2",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0871,
+              "mdl_bits": 1.8009,
+              "k_eff": 1662
+            },
+            {
+              "prior_name": "AlgoLib_SpectralFFT_Periodic",
+              "source": "EKI:algo_library",
+              "val_r2": 0.0725,
+              "mdl_bits": 1.6122,
+              "k_eff": 93
+            },
+            {
+              "prior_name": "AlgoLib_HierarchicalLowRankContacts",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1127,
+              "mdl_bits": 1.7427,
+              "k_eff": 74
+            }
+          ],
+          "val_mse": 0.51267,
+          "val_r2": 0.8875,
+          "nll_bits": 1.5652,
+          "param_bits": 0.051,
+          "mdl_bits": 1.6161,
+          "k_eff": 1078
+        }
+      ]
+    },
+    "5_MIXED_latent_energy_EKI_pdb": {
+      "schedule": [
+        "simple",
+        "fqw_jth",
+        "eki"
+      ],
+      "compose_in_latent_energy": true,
+      "elapsed_s": 22.193,
+      "val_stats": {
+        "val_mse": 0.58647,
+        "val_r2": 0.8713,
+        "nll_bits": 1.6622,
+        "param_bits": 0.0467,
+        "mdl_bits": 1.7089,
+        "k_eff": 988
+      },
+      "test_stats": {
+        "test_r": 0.9498,
+        "test_r2": 0.8918,
+        "test_mse": 0.48636,
+        "test_nll_bits": 1.5272,
+        "test_mdl_bits": 1.5739,
+        "k_eff": 988
+      },
+      "term_provenance": [
+        {
+          "round": 2,
+          "name": "none|w1|mean|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 987,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        }
+      ],
+      "blind_hessian_pairs_3d": [
+        {
+          "round": 2,
+          "pair": [
+            32,
+            33
+          ],
+          "dist_A": 5.29
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            33
+          ],
+          "dist_A": 12.31
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            38
+          ],
+          "dist_A": 4.02
+        },
+        {
+          "round": 2,
+          "pair": [
+            29,
+            33
+          ],
+          "dist_A": 6.26
+        },
+        {
+          "round": 2,
+          "pair": [
+            33,
+            53
+          ],
+          "dist_A": 5.23
+        },
+        {
+          "round": 2,
+          "pair": [
+            25,
+            32
+          ],
+          "dist_A": 10.36
+        },
+        {
+          "round": 2,
+          "pair": [
+            32,
+            38
+          ],
+          "dist_A": 8.35
+        },
+        {
+          "round": 2,
+          "pair": [
+            38,
+            53
+          ],
+          "dist_A": 5.81
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": 0.0034,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.194,
+          "val_mse": 4.55912,
+          "val_r2": -0.0008,
+          "nll_bits": 3.1415,
+          "param_bits": 0.0,
+          "mdl_bits": 3.1415,
+          "k_eff": 1
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|mean|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 1.4326,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 18.795,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 38,
+            "budget_hit": false,
+            "elapsed_s": 18.785,
+            "geometry_profile": {
+              "locality_score": 0.1739,
+              "shift_equivariance_score": 0.2522,
+              "flip_invariance_score": 0.2778,
+              "pos_uniformity": 0.9211,
+              "interaction_ratio": 5.9125,
+              "interaction_peak": 11.5927,
+              "hessian_rank1_fit": 0.9986,
+              "hessian_sparsity": 0.1952,
+              "top_hessian_pairs": [
+                [
+                  32,
+                  33
+                ],
+                [
+                  25,
+                  33
+                ],
+                [
+                  33,
+                  38
+                ],
+                [
+                  29,
+                  33
+                ],
+                [
+                  33,
+                  53
+                ],
+                [
+                  25,
+                  32
+                ],
+                [
+                  32,
+                  38
+                ],
+                [
+                  38,
+                  53
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.58647,
+          "val_r2": 0.8713,
+          "nll_bits": 1.6622,
+          "param_bits": 0.0467,
+          "mdl_bits": 1.7089,
+          "k_eff": 988
+        },
+        {
+          "round": 3,
+          "tier": "eki",
+          "source": "EKI:pdb_2qmt",
+          "candidate_name": "EKI:EKI_PDB_2QMT_Top12_Contacts",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": -0.0834,
+          "sel_margin_bits": 0.0232,
+          "elapsed_s": 3.18,
+          "eki_candidates_evaluated": [
+            {
+              "prior_name": "EKI_PDB_2QMT_Top12_Contacts",
+              "source": "EKI:pdb_2qmt",
+              "val_r2": -0.1093,
+              "mdl_bits": 1.7455,
+              "k_eff": 181
+            }
+          ],
+          "val_mse": 0.58647,
+          "val_r2": 0.8713,
+          "nll_bits": 1.6622,
+          "param_bits": 0.0467,
+          "mdl_bits": 1.7089,
+          "k_eff": 988
+        }
+      ]
+    }
+  }
+}

@@ -106,3 +106,9 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 46. > are you sure this
 euclid_library_incompleteness: Euclid's theorem analogue for finite algorithm libraries — for any finite library lib : Fin k → Fin m inside a larger behavioral universe (k < m), an unrepresented irreducible mechanism tStar ∉ im(lib) always exists, proving EKI alone is never permanently complete.
 is meaningfully true? it can be much larger space that is needed, that is the Riemann thing, and at some point, we need compressing algos, we already have the graph that can estimate anything
+
+47. > OK, is it now good? do we need more theory?
+
+48. > OK, I guess practice what you preach, we are in the end doing science, so as long as the old simplest model fits, we do more experiments. Can you suggest one that would be discriminating. do the new add-ons to adversarial-self-abstractor slow it down, for example, or is currently not suitable to some domains?
+
+49. > OK, review what the other threads have added, and lets try

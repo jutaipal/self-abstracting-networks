@@ -422,6 +422,21 @@ def run_mixed_self_abstraction(
                 weights_tr=w_adv_t, pool_stride=pool_stride_l2, seed=seed + 23 * r_idx,
             )
         elif tier in ("eki", "algo_eki"):
+            if tier == "algo_eki" and algo_library_priors is None and len(composed.terms) >= 1:
+                # Refresh sparse contact candidates from the CURRENT differentiable residual Hessian!
+                from .abstraction_discovery import profile_blackbox_geometry
+                def _cur_res_bb(x: torch.Tensor) -> torch.Tensor:
+                    ob = blackbox_fn(x)
+                    return (ob.squeeze(-1) if ob.ndim > 1 else ob) - composed(x)
+                prof_res = profile_blackbox_geometry(
+                    _cur_res_bb, X_tr[: min(len(X_tr), 120)],
+                    weights=w_adv_np[: min(len(X_tr), 120)],
+                    window_width=local_w, n_hess_samples=16, n_hess_pairs=16, seed=seed + r_idx,
+                )
+                hp_res = prof_res.get("top_hessian_pairs", [])
+                if hp_res:
+                    last_hess_pairs = [tuple(p) for p in hp_res]
+
             priors_use = (
                 list(eki_priors or [])
                 if tier == "eki"
