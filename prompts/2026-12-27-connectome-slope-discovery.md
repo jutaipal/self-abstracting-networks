@@ -174,3 +174,8 @@
 > OK, go on please, can you again give me color picture for wall also. I kind of like the style
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `f9fb196` (Track K Multi-Mode Shoulder RI-MWS Smooth Autoseed discovering 12 continuous modes up to 45.4x enrichment: 0.795 clean / 0.781 rot-90 / 0.892 Gray-Box Helper on grayscale; 0.804 RGB-MWS-AS / 0.871 RGB-Gray Helper beating RGB-CNN 0.849, 0.740/0.669 fog & 0.806 rot-90 beating RGB-CNN; plus 2 new 2400x2400 300-DPI wall prints: Morlet Wavelet Cat Tapestry & Prussian-Blue/Gold Nocturne Constellation)
+
+37. `2026-12-28T16:29:49Z`
+> OK, benchmark analogously to self-abstracting-networks. catastropic error also etc
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `4705fbb` (Track L Canonical SAN Vision Benchmark: strict zero-homology unseen-breed split incl. hairless Sphynx n=33, 3-seed learning curves N=40..480, catastrophic error |y-p|>0.85 & >0.95, Tail-95% NLL, Brier, ECE, B2 neutral-background clutter, B1 8% rare-override mechanism, and B3 compute/MDL audit. Key results: 17p MM-MWS-AS MDL outperforms 241k CNN by +0.125 AUC at N=100, hits 84.8% recall with 0.0% cat error on unseen hairless Sphynx vs CNN 63.6% / 12.1% cat error, cuts catastrophic errors 12.5x on unseen breeds [0.4% vs 5.0%], 28x on 90-deg rotation [0.4% vs 11.3%], 77x on PGD 0.02 [1.3% vs 100.0%], and hits 0.971 AUC / 0.0% cat error on B1 rare override; honestly documents failure modes in un-abstained 88% fog [26.7% cat err vs RI-MWS Raw 0.0%], heavy noise 0.15, and B2 border-clutter flip rate [31.7% vs CNN 19.2%] due to global spatial pooling.)
