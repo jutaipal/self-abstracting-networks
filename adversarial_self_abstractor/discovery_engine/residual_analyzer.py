@@ -307,7 +307,10 @@ class ResidualAnalyzer:
         max_pair = (-1, -1)
         for i in range(D):
             for j in range(i + 1, D):
-                c = abs(float(np.corrcoef(X_dev[:, i] * X_dev[:, j], z_dev)[0, 1]))
+                prod = X_dev[:, i] * X_dev[:, j]
+                if float(np.std(prod)) < 1e-12 or float(np.std(z_dev)) < 1e-12:
+                    continue
+                c = abs(float(np.corrcoef(prod, z_dev)[0, 1]))
                 if c > max_pair_corr:
                     max_pair_corr = c
                     max_pair = (i, j)

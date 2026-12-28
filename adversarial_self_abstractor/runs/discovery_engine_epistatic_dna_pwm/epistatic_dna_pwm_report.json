@@ -1,0 +1,201 @@
+{
+  "benchmark": "PowerLawEpistaticDNA120bp (18 Zipf TF motifs + spacing dimer + steric repression + 3-TF switch + weak tail + rare catastrophic dimers)",
+  "splits": {
+    "train": 1400,
+    "dev": 500,
+    "confirm_interventional": 1000
+  },
+  "f45_confirmation_metrics": {
+    "Additive_MotifCount_Ridge": {
+      "overall_r2": 0.5616,
+      "noiseless_r2": 0.567,
+      "overall_mae": 1.0839,
+      "p99_abs_error": 3.8224,
+      "catastrophic_error_rate_gt1p5": 0.261,
+      "extreme_catastrophic_rate_gt2p5": 0.068,
+      "catastrophic_mean_severity": 2.2177,
+      "spacing_gated_dimer_mae": 1.4591,
+      "spacing_gated_dimer_cat_rate": 0.4569,
+      "steric_repression_silenced_mae": 1.1535,
+      "steric_repression_silenced_cat_rate": 0.216,
+      "three_tf_and_not_mae": 1.9931,
+      "three_tf_and_not_cat_rate": 0.6981,
+      "weak_tail_tf_mae": 1.0182,
+      "weak_tail_tf_cat_rate": 0.2433,
+      "rare_catastrophic_dimer_mae": 2.2497,
+      "rare_catastrophic_dimer_cat_rate": 0.7526,
+      "vep_r": 0.5647,
+      "vep_mae": 0.0519,
+      "vep_catastrophic_rate_gt1p5": 0.0063,
+      "vep_p99_abs_error": 1.0348
+    },
+    "EndToEnd_DilatedCNN": {
+      "overall_r2": 0.4729,
+      "noiseless_r2": 0.4732,
+      "overall_mae": 1.1301,
+      "p99_abs_error": 4.195,
+      "catastrophic_error_rate_gt1p5": 0.266,
+      "extreme_catastrophic_rate_gt2p5": 0.107,
+      "catastrophic_mean_severity": 2.492,
+      "spacing_gated_dimer_mae": 1.2967,
+      "spacing_gated_dimer_cat_rate": 0.3276,
+      "steric_repression_silenced_mae": 1.0089,
+      "steric_repression_silenced_cat_rate": 0.24,
+      "three_tf_and_not_mae": 1.6748,
+      "three_tf_and_not_cat_rate": 0.434,
+      "weak_tail_tf_mae": 1.2847,
+      "weak_tail_tf_cat_rate": 0.3233,
+      "rare_catastrophic_dimer_mae": 2.7204,
+      "rare_catastrophic_dimer_cat_rate": 0.8557,
+      "vep_r": 0.0546,
+      "vep_mae": 0.1818,
+      "vep_catastrophic_rate_gt1p5": 0.0187,
+      "vep_p99_abs_error": 1.8008
+    },
+    "BlackBox_HistGBDT": {
+      "overall_r2": 0.9465,
+      "noiseless_r2": 0.9594,
+      "overall_mae": 0.1898,
+      "p99_abs_error": 2.4266,
+      "catastrophic_error_rate_gt1p5": 0.018,
+      "extreme_catastrophic_rate_gt2p5": 0.007,
+      "catastrophic_mean_severity": 2.3732,
+      "spacing_gated_dimer_mae": 0.3651,
+      "spacing_gated_dimer_cat_rate": 0.0172,
+      "steric_repression_silenced_mae": 0.2467,
+      "steric_repression_silenced_cat_rate": 0.024,
+      "three_tf_and_not_mae": 0.5327,
+      "three_tf_and_not_cat_rate": 0.1132,
+      "weak_tail_tf_mae": 0.2382,
+      "weak_tail_tf_cat_rate": 0.0167,
+      "rare_catastrophic_dimer_mae": 0.5008,
+      "rare_catastrophic_dimer_cat_rate": 0.0619,
+      "vep_r": 0.9904,
+      "vep_mae": 0.0119,
+      "vep_catastrophic_rate_gt1p5": 0.0,
+      "vep_p99_abs_error": 0.3263
+    },
+    "Discovery_Engine": {
+      "overall_r2": 0.9817,
+      "noiseless_r2": 0.9963,
+      "overall_mae": 0.026,
+      "p99_abs_error": 0.0849,
+      "catastrophic_error_rate_gt1p5": 0.002,
+      "extreme_catastrophic_rate_gt2p5": 0.002,
+      "catastrophic_mean_severity": 2.776,
+      "spacing_gated_dimer_mae": 0.033,
+      "spacing_gated_dimer_cat_rate": 0.0,
+      "steric_repression_silenced_mae": 0.0434,
+      "steric_repression_silenced_cat_rate": 0.0,
+      "three_tf_and_not_mae": 0.0203,
+      "three_tf_and_not_cat_rate": 0.0,
+      "weak_tail_tf_mae": 0.0314,
+      "weak_tail_tf_cat_rate": 0.0,
+      "rare_catastrophic_dimer_mae": 0.0322,
+      "rare_catastrophic_dimer_cat_rate": 0.0,
+      "vep_r": 0.9999,
+      "vep_mae": 0.0007,
+      "vep_catastrophic_rate_gt1p5": 0.0,
+      "vep_p99_abs_error": 0.0289
+    }
+  },
+  "mechanism_recovery_and_retention": {
+    "weak_tail_recovered_of_4": 4,
+    "weak_tail_found": [
+      "M7",
+      "M8",
+      "M9",
+      "M10"
+    ],
+    "rare_catastrophic_dimers_recovered_of_2": 2,
+    "rare_dimers": {
+      "M11*M12": true,
+      "M13*M14": true
+    },
+    "false_positive_decoys_used": [],
+    "discovered_terms": [
+      "M2",
+      "prox_M0_M1",
+      "relu(M4)*relu(M5)*(1-clip(M6))",
+      "M11*M12",
+      "M13*M14",
+      "prox_M2_M3",
+      "M7",
+      "M9",
+      "M8",
+      "M10"
+    ],
+    "final_equation": "Y = +0.014 +2.389(\u00b10.02)*M2 +2.773(\u00b10.02)*prox_M0_M1 +3.192(\u00b10.02)*relu(M4)*relu(M5)*(1-clip(M6)) +3.554(\u00b10.05)*M11*M12 -3.423(\u00b10.05)*M13*M14 -1.952(\u00b10.03)*prox_M2_M3 +1.024(\u00b10.02)*M7 +0.922(\u00b10.03)*M9 -0.979(\u00b10.03)*M8 -0.934(\u00b10.03)*M10  |  log(sigma^2) = -2.688",
+    "feature_acquisition_retention_trace": [
+      {
+        "iter": 0,
+        "stage": "init",
+        "n_terms": 2.0,
+        "dev_r2": 0.41567,
+        "dev_nll": 1.77169
+      },
+      {
+        "iter": 2,
+        "stage": "improve_model",
+        "n_terms": 3.0,
+        "dev_r2": 0.62052,
+        "dev_nll": 1.55943
+      },
+      {
+        "iter": 6,
+        "stage": "improve_model",
+        "n_terms": 4.0,
+        "dev_r2": 0.73471,
+        "dev_nll": 1.37678
+      },
+      {
+        "iter": 8,
+        "stage": "improve_model",
+        "n_terms": 5.0,
+        "dev_r2": 0.81997,
+        "dev_nll": 1.18313
+      },
+      {
+        "iter": 10,
+        "stage": "improve_model",
+        "n_terms": 6.0,
+        "dev_r2": 0.90119,
+        "dev_nll": 0.88333
+      },
+      {
+        "iter": 12,
+        "stage": "improve_model",
+        "n_terms": 7.0,
+        "dev_r2": 0.92695,
+        "dev_nll": 0.733
+      },
+      {
+        "iter": 14,
+        "stage": "improve_model",
+        "n_terms": 8.0,
+        "dev_r2": 0.94694,
+        "dev_nll": 0.57621
+      },
+      {
+        "iter": 16,
+        "stage": "improve_model",
+        "n_terms": 9.0,
+        "dev_r2": 0.96578,
+        "dev_nll": 0.35727
+      },
+      {
+        "iter": 18,
+        "stage": "improve_model",
+        "n_terms": 10.0,
+        "dev_r2": 0.98127,
+        "dev_nll": 0.05134
+      }
+    ]
+  },
+  "reusable_holdout_audit": {
+    "total_dev_queries": 64,
+    "cv_checks_triggered": 0,
+    "cv_rejections": 0
+  },
+  "wall_clock_s": 120.2
+}

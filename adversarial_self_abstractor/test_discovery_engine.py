@@ -205,3 +205,54 @@ def test_epistatic_operators_and_catastrophic_metrics():
     met = compute_epistatic_and_catastrophic_metrics(y_obs, y_clean, m.predict_mean(X_co), masks)
     assert met["noiseless_r2"] > 0.995
     assert met["catastrophic_error_rate_gt1p5"] == 0.0
+
+
+def test_wu2016_gb1_four_site_model_and_f45_metrics():
+    from adversarial_self_abstractor.discovery_engine.wu2016_gb1_benchmark import (
+        FourSiteEpistaticModel,
+        compute_f45_gb1_metrics,
+        encode_4site_compact_phys,
+        encode_4site_features,
+    )
+
+    rng = np.random.default_rng(31)
+    X_idx = rng.integers(0, 20, size=(120, 4), dtype=np.int64)
+    assert encode_4site_features(X_idx).shape == (120, 100)
+    assert encode_4site_compact_phys(X_idx).shape == (120, 20)
+
+    # Synthetic positive heavy-tailed fitness with a strong pairwise epistatic peak
+    y = np.maximum(0.0, 0.3 * (X_idx[:, 0] == 1) + 0.3 * (X_idx[:, 1] == 2) + 3.8 * ((X_idx[:, 0] < 5) & (X_idx[:, 1] < 5)))
+    m0 = FourSiteEpistaticModel(order=0).fit_data(X_idx[:80], y[:80], X_idx[80:100], y[80:100], epochs=40, seed=0, device="cpu")
+    m3 = FourSiteEpistaticModel(order=3).fit_data(X_idx[:80], y[:80], X_idx[80:100], y[80:100], epochs=40, seed=0, device="cpu")
+    p0 = m0.predict(X_idx[100:])
+    p3 = m3.predict(X_idx[100:])
+    met = compute_f45_gb1_metrics(y[100:], p3, p0, y_va=y[80:100], pred_va=m3.predict(X_idx[80:100]))
+    for key in (
+        "overall_r",
+        "overall_r2",
+        "catastrophic_error_rate_gt1p5",
+        "p99_abs_error",
+        "top100_peak_recall_at_200",
+        "confirm_nll_bits",
+        "cov_95",
+    ):
+        assert key in met
+
+
+def test_epistatic_dna_pwm_oracle_and_syntax_features():
+    from adversarial_self_abstractor.discovery_engine.epistatic_dna_pwm_benchmark import (
+        HiddenPowerLawDNAOracle,
+        extract_dna_syntax_features,
+    )
+
+    oracle = HiddenPowerLawDNAOracle(seq_len=120, sigma=0.2, seed=19)
+    seqs, y_obs, y_clean, masks = oracle.sample_sequences(100, seed=21, interventional=True)
+    assert len(seqs) == 100
+    assert all(len(s) == 120 for s in seqs)
+    X, names = extract_dna_syntax_features(seqs)
+    assert X.shape == (100, 33)
+    assert "M0" in names and "prox_M0_M1" in names and "prox_M2_M3" in names
+    assert masks["spacing_gated_dimer"].sum() > 0
+    assert masks["three_tf_and_not"].sum() > 0
+    assert masks["rare_catastrophic_dimer"].sum() > 0
+    assert np.isfinite(y_obs).all() and np.isfinite(y_clean).all()
