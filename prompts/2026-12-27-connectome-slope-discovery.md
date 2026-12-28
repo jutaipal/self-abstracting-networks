@@ -110,3 +110,9 @@
 - **Resulting commits:**
   - `autoseed_graph` `main`: `4f7432f`, `d1e7ec2` (macOS CI fixed — 4/4 Linux+macOS jobs green — + ASan/UBSan C harness)
   - `self-abstracting-networks` `connectome-extension`: `da18eb4` (200-null FWER, overlapping common+rare & noisy k=10 dropout stress tests, strict zero-leakage OOS L/R splits, validation report & 4-panel summary figure)
+
+25. `2026-12-28T00:31:58Z` / `10:50:03Z`
+> also, do we need to update main?
+> OK, add the link, few words or one sentence
+
+- **Resulting commit:** `self-abstracting-networks` `main`: `0c45823` (added index links to `connectome-extension` and `jutaipal/autoseed_graph` in `README.md`)
