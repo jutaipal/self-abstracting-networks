@@ -60,3 +60,8 @@ M4_protein_grb2_sh3	R5_FQW	A8_FQW_Routed_SAN	0.8470	0.9205	0.445	2.494	NA	NA	NA	
 M5_domainome_pf00046	R5_FQW	A8_M5_hier_pos_only	0.4747	0.6933	1.113	2.159	NA	NA	NA	NA	NA	NA	NA	1306	0	3	1	1	28.9	ablation_step1_hier_pos
 M5_domainome_pf00046	R5_FQW	A8_M5_plus_ctx_bilinear	0.4965	0.7157	1.092	2.743	NA	NA	NA	NA	NA	NA	NA	2751	0	3	1	1	43.1	ablation_step2_ctx_bilinear
 M5_domainome_pf00046	R5_FQW	A8_FQW_Routed_SAN_full	0.5480	0.7430	1.050	2.820	NA	NA	NA	NA	NA	NA	NA	3077	0	3	1	1	70.1	champion_M5_wall3_cracked_FQW_hess_pairs
+M3_real_dream_yeast_N8k	R6_FQW_V2	A8_FQW_Routed_v2	0.3534	0.5974	1.196	1.949	NA	NA	NA	NA	NA	NA	NA	224	1	3	1	1	17.0	champion_M3_blind_FQW_v2_5of5
+M6_cold_domainome_pf00096_zf	R6_COLD	B0_E2E_CNN	0.3024	0.5939	1.202	67.609	NA	NA	NA	NA	NA	NA	NA	46409	64	0	1	0	7.0	cold_M6_CNN_wins_R2
+M6_cold_domainome_pf00096_zf	R6_COLD	A8_FQW_Routed_v2	0.1890	0.5309	1.308	6.361	NA	NA	NA	NA	NA	NA	NA	3152	0	3	1	1	14.6	cold_M6_negative_unpruned_pairs
+M7_cold_human_k562_lentimpra	R6_COLD	B0_E2E_CNN	0.3848	0.6247	1.165	28.553	NA	NA	NA	NA	NA	NA	NA	26873	64	0	1	0	82.3	cold_M7_CNN_wins_R2
+M7_cold_human_k562_lentimpra	R6_COLD	A8_FQW_Routed_v2	0.2831	0.5398	1.242	2.639	NA	NA	NA	NA	NA	NA	NA	846	5	3	1	1	35.2	cold_M7_negative_1layer_cap

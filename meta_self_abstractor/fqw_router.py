@@ -222,17 +222,17 @@ def blind_fqw_route(
     bg_active_frac = float(np.mean(pos_var > 0.15))
 
     # 7. Blind Routing Decisions (ZERO domain labels!)
+    # Decouple motif strand symmetry (flip_inv >= 0.55) from full positional directionality (flip_inv < 0.88):
+    #   - Unstranded synthetic DNA (M1/M2): flip_inv ~ 0.97 -> rc=True, use_pos=False
+    #   - Directional promoters with RC motifs (M3 yeast): flip_inv ~ 0.74 -> rc=True, use_pos=True
+    #   - Aligned proteins (M4/M5/M6): flip_inv ~ 0.19 -> rc=False, use_pos=True
     inferred_rc = bool(flip_invariance_score >= 0.55)
-    # Positional structure is present whenever flip invariance is absent (directional or aligned sequences)
-    # AND shift equivariance is not dominant (or positional spread is localized)
-    inferred_pos = bool((not inferred_rc) and (shift_equivariance_score < 0.55))
-    # Context-conditioned bilinear modulation activates when sequences are non-RC positional AND
-    # have dense varying background across samples (e.g., cross-homolog proteins or directional promoters)
-    inferred_ctx_bilinear = bool(inferred_pos and bg_active_frac > 0.50)
-    # Sparse long-range Hessian pairs activate when positional + significant off-diagonal Hessian exists
-    inferred_hess_pairs = top_hessian_pairs if (inferred_pos and interaction_peak > 0.12) else []
+    inferred_pos = bool((flip_invariance_score < 0.88) and (shift_equivariance_score < 0.65))
+    # Context-conditioned bilinear modulation activates on non-RC aligned sequences with varying background
+    inferred_ctx_bilinear = bool((not inferred_rc) and inferred_pos and bg_active_frac > 0.50)
+    # Sparse long-range Hessian pairs activate when non-RC positional + significant off-diagonal Hessian exists
+    inferred_hess_pairs = top_hessian_pairs if ((not inferred_rc) and inferred_pos and interaction_peak > 0.12) else []
     # Degenerate peeling is most useful when shift-invariant local motifs exist (high locality or shift_equiv)
-    # OR when priors are supplied; disable unnecessary peels on pure positional non-motif tasks!
     inferred_n_peels = 2 if (inferred_rc or shift_equivariance_score >= 0.45) else (1 if locality_score >= 0.22 else 0)
 
     return {

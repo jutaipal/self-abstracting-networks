@@ -104,7 +104,17 @@ Integrating `adversarial-self-abstractor`'s **FQW Jacobian/Hessian geometry prof
 
 ---
 
+## Meta-Round 6: Decoupled M3 Champion + Untouched Cold Stress Tests (`runs/round6_cold_verify.json`)
+
+- **M3 Real DREAM Yeast (`A8_FQW_Routed_v2`):** Decoupling motif strand symmetry (`flip_inv >= 0.55`) from directional positioning (`flip_inv < 0.88`) jumped blind `A8` to a **new champion `R² = 0.3534, r = 0.5974, NLL = 1.196, MDL = 1.949b`** with **`224` active parameters (`119×` smaller than `B0_E2E_CNN`'s `0.3433`)**, completing a **5/5 sweep across M1–M5**.
+- **M6 Untouched Cold (`Domainome 1.0 PF00096` C2H2 Zinc Fingers, 14 train / 5 unseen `L=22` human domains):** `B0_E2E_CNN` `R² = 0.3024 (r = 0.5939, MDL = 67.6b)` vs blind `A8_FQW_Routed_v2` `R² = 0.1890 (r = 0.5309, MDL = 6.36b, 3,152 params)`. *Diagnosis:* Unconditionally activating 10 `50×3` Hessian pairs + context-bilinear on a small 14-domain family overfit without validation/MDL gating of optional modules.
+- **M7 Untouched Cold (`Agarwal et al. Human K562 lentiMPRA`, 200-bp enhancers, official fold 10 held out):** `B0_E2E_CNN` `R² = 0.3848 (r = 0.6247, MDL = 28.6b)` vs blind `A8_FQW_Routed_v2` `R² = 0.2831 (r = 0.5398, MDL = 2.64b, 846 params, K=5)`. *Diagnosis:* 1-layer `36`-slot bank with uniform L1 underfits 50+ cooperative human enhancer TFs across 200 bp; closing M7 requires a wider 2-layer hierarchical motif composition bank.
+
+**Visual 4-page human-readable brief:** [`Meta_Self_Abstractor_Report.pdf`](Meta_Self_Abstractor_Report.pdf) (reproducible via [`generate_meta_report.py`](generate_meta_report.py)).
+
+---
+
 ## Remaining Open Refinements (per `AGENTS.md`)
 
-1. **Decoupling motif RC-symmetry from positional directionality (`M3` DREAM Yeast):** Blind FQW measured `flip_invariance = 0.743` on yeast promoters (between `0.967` unstranded M1 and `0.19` proteins), disabling `use_pos` and giving `0.3285` vs `A7`'s `0.3507`. Setting `use_pos = (flip_inv < 0.88 and shift_equiv < 0.65)` decouples RC-symmetric motifs (`flip_inv >= 0.55`) from directional TSS gradients (`flip_inv < 0.88`).
-2. **Next cold cross-domain verification:** Test `A8_FQW_Routed_SAN` completely cold on a brand-new unseen Pfam family in Domainome 1.0 (e.g., SH3 or WW domains) and a non-yeast human enhancer dataset (lentiMPRA / CAGI5 VEP) to verify zero overfitting to M1–M5.
+1. **Validation/MDL gating of optional FQW modules (`M6` fix):** Only retain `hessian_pairs` and `ctx_bilinear` when validation NLL improves (preventing small-`N` cross-domain overfitting on `PF00096`).
+2. **2-layer hierarchical motif composition (`M7` fix):** Scale `A8` from a 1-layer 36-slot bank to a wider 2-layer competitive motif-grammar bank (`K=96–128`) for complex 200-bp human enhancers.
