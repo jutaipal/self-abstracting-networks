@@ -1,0 +1,650 @@
+"""Adversarial Self-Abstractor Constructor & Optimal Experimental Design Advisor.
+
+Uses BOTH the biophysical model (G_bio, f_bio) and the end-to-end neural models
+(G_E2E generating the feed, D_AI + D_kmer critics, and f_BB1 + f_BB2 diverse predictors) to:
+  1. Audit the 5-way generative gap (Real vs keep_features, keep_features vs G_bio,
+     Real vs G_bio, Real vs G_E2E ceiling, and G_E2E feed vs G_bio).
+  2. Detect specific biophysical errors & missing features from the E2E feed (missing motifs
+     from critic attributions, spacing/orientation/co-occurrence gaps, TSS/anchor gaps,
+     affinity spectrum mismatches, and adjacent-dinucleotide ADM couplings).
+  3. Autonomously upgrade the biophysical model with reversible validation gating.
+  4. Design and rank optimal large-scale experiments using 2-black-box epistemic disagreement
+     (|f_BB1 - f_BB2|), AI-vs-biophys disagreement, and exact Bayesian parameter uncertainty
+     from genint-syntax's posterior variance tensors.
+"""
+from __future__ import annotations
+
+import copy
+import math
+from collections import Counter
+import numpy as np
+
+import tss_motif as tm
+from tss_motif.genint_syntax import _scan_motif_hits
+
+from .models_e2e import (
+    critic_attributions,
+    evaluate_kmer_critic,
+    pearson_r,
+    predict_expression,
+    train_critic,
+)
+
+
+def _rc_str(s):
+    return s.translate(str.maketrans("ACGTacgt", "TGCAtgca"))[::-1]
+
+
+def _canon_kmer(s, stranded=False):
+    return s if stranded else min(s, _rc_str(s))
+
+
+def _hamming(a, b):
+    return sum(x != y for x, y in zip(a, b))
+
+
+# --------------------------------------------------------------------------- 1. Five-way Adversarial Critic Audit
+
+def audit_generative_gaps(
+    real_train,
+    real_val,
+    real_test,
+    bio_model,
+    e2e_gen,
+    stranded=False,
+    seed=0,
+    critic_epochs=12,
+    device=None,
+):
+    """Run the 5-way adversarial critic audit on locked test splits (both CNN & 6-mer critics).
+
+    Returns dict with test AUROCs for:
+      - gap1_real_vs_keepfeat  : missing motifs / ADM / flanks / background
+      - gap2_keepfeat_vs_bio   : missing syntax / anchor / affinity / overlaps
+      - total_real_vs_bio      : total biophysical generative gap (target -> 0.50)
+      - ceiling_real_vs_e2e    : end-to-end neural generator ceiling
+      - feed_e2e_vs_bio        : E2E-feed vs biophysical gap (drives constructor)
+    """
+    L = len(real_train[0])
+    n_tr, n_va, n_te = len(real_train), len(real_val), len(real_test)
+
+    # Generate matched-size splits from G_bio and G_E2E
+    bio_tr = bio_model.generate(n_tr, seed=seed + 101, length=L)["sequences"]
+    bio_va = bio_model.generate(n_va, seed=seed + 102, length=L)["sequences"]
+    bio_te = bio_model.generate(n_te, seed=seed + 103, length=L)["sequences"]
+
+    e2e_tr = e2e_gen.sample(n_tr, L, seed=seed + 201, device=device)
+    e2e_va = e2e_gen.sample(n_va, L, seed=seed + 202, device=device)
+    e2e_te = e2e_gen.sample(n_te, L, seed=seed + 203, device=device)
+
+    # keep_features (Gap 1 diagnostic): preserve current motifs in real sequences, redraw rest
+    mats_kf = [m["probs"] for m in bio_model.gen_model["motifs"]]
+    if mats_kf:
+        kf_tr = tm.keep_features(real_train, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 301)["sequences"]
+        kf_va = tm.keep_features(real_val, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 302)["sequences"]
+        kf_te = tm.keep_features(real_test, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 303)["sequences"]
+    else:
+        kf_tr, kf_va, kf_te = bio_tr, bio_va, bio_te
+
+    pairs = {
+        "gap1_real_vs_keepfeat": (real_train, kf_tr, real_val, kf_va, real_test, kf_te),
+        "gap2_keepfeat_vs_bio": (kf_tr, bio_tr, kf_va, bio_va, kf_te, bio_te),
+        "total_real_vs_bio": (real_train, bio_tr, real_val, bio_va, real_test, bio_te),
+        "ceiling_real_vs_e2e": (real_train, e2e_tr, real_val, e2e_va, real_test, e2e_te),
+        "feed_e2e_vs_bio": (e2e_tr, bio_tr, e2e_va, bio_va, e2e_te, bio_te),
+    }
+
+    report = {}
+    feed_critic = None
+    for tag, (ptr, ntr, pva, nva, pte, nte) in pairs.items():
+        cnn_m, cnn_info = train_critic(
+            ptr, ntr, pva, nva, pte, nte,
+            stranded=stranded, epochs=critic_epochs, seed=seed, device=device,
+        )
+        km_info = evaluate_kmer_critic(ptr, ntr, pte, nte, k=6, stranded=stranded)
+        report[tag] = {
+            "cnn_val_auroc": round(cnn_info["val_auroc"], 4),
+            "cnn_test_auroc": round(cnn_info["test_auroc"], 4),
+            "kmer6_test_auroc": round(km_info["test_auroc"], 4),
+            "top_pos_6mers": km_info["top_pos_kmers"][:5],
+        }
+        if tag == "feed_e2e_vs_bio":
+            feed_critic = cnn_m
+
+    return report, feed_critic, {"e2e_feed": e2e_tr, "bio_gen": bio_tr, "e2e_val": e2e_va, "bio_val": bio_va}
+
+
+# --------------------------------------------------------------------------- 2. Error Detectors on the E2E Feed
+
+def extract_missing_motif_from_e2e_feed(
+    e2e_seqs,
+    bio_seqs,
+    feed_critic,
+    bio_model,
+    k=8,
+    stranded=False,
+    min_fold=2.2,
+    min_count=25,
+    device=None,
+):
+    """Detect an unmodeled motif from the E2E feed using critic attributions + k-mer enrichment.
+
+    Masks out all positions already explained by existing motifs in `bio_model`, finds the
+    highest-attribution enriched k-mer seed in high-confidence E2E sequences, aligns matching
+    instances (<=1 mismatch) from `e2e_seqs`, and returns a candidate PFM dict (or None).
+    """
+    gm = bio_model.gen_model
+    e2e_codes = tm.generate._as_codes(e2e_seqs)
+    bio_codes = tm.generate._as_codes(bio_seqs)
+
+    # Mask positions already covered by existing motifs (strong hits)
+    def _existing_masks(codes):
+        masks = [np.zeros(len(c), dtype=bool) for c in codes]
+        for m_idx, mot in enumerate(gm["motifs"]):
+            W = mot["width"]
+            hs = _scan_motif_hits(codes, mot, gm["strong_thrs"][m_idx])
+            for r, seq_h in enumerate(hs):
+                for st, _, _ in seq_h:
+                    masks[r][max(0, st - 1) : min(len(codes[r]), st + W + 1)] = True
+        return masks
+
+    e2e_masks = _existing_masks(e2e_codes)
+    bio_masks = _existing_masks(bio_codes)
+
+    # Critic probabilities & per-position signed attributions on E2E feed
+    probs, _, pos_imp = critic_attributions(feed_critic, e2e_seqs, device=device)
+    # Focus on E2E sequences that critic confidently separates from G_bio
+    thr_p = max(0.58, float(np.quantile(probs, 0.55)))
+    hi_idx = np.flatnonzero(probs >= thr_p)
+    if len(hi_idx) < 40:
+        hi_idx = np.arange(len(e2e_seqs))
+
+    # Score candidate k-mers in unmasked windows weighted by positive critic attribution
+    attr_scores = Counter()
+    e2e_cnt = Counter()
+    for r in hi_idx:
+        s = e2e_seqs[r]
+        mk = e2e_masks[r]
+        imp = pos_imp[r]
+        L = len(s)
+        for i in range(L - k + 1):
+            if mk[i : i + k].any():
+                continue
+            sub = s[i : i + k]
+            if "N" in sub:
+                continue
+            ck = _canon_kmer(sub, stranded=stranded)
+            w_imp = float(np.sum(np.maximum(imp[i : i + k], 0.0)))
+            e2e_cnt[ck] += 1
+            attr_scores[ck] += w_imp
+
+    bio_cnt = Counter()
+    for r, s in enumerate(bio_seqs):
+        mk = bio_masks[r]
+        L = len(s)
+        for i in range(L - k + 1):
+            if mk[i : i + k].any():
+                continue
+            sub = s[i : i + k]
+            if "N" in sub:
+                continue
+            bio_cnt[_canon_kmer(sub, stranded=stranded)] += 1
+
+    scale = len(hi_idx) / max(len(bio_seqs), 1)
+    best_seed = None
+    best_score = 0.0
+    best_stats = None
+
+    for ck, c_e in e2e_cnt.items():
+        if c_e < min_count:
+            continue
+        c_b = bio_cnt.get(ck, 0) * scale
+        fold = (c_e + 1.0) / (c_b + 1.0)
+        z = (c_e - c_b) / math.sqrt(c_b + 2.0)
+        if fold < min_fold or z < 4.5:
+            continue
+        # Combine attribution weight and statistical excess
+        sc = float(attr_scores[ck]) * math.log(fold) * min(z, 30.0)
+        if sc > best_score:
+            best_score = sc
+            best_seed = ck
+            best_stats = {"seed": ck, "e2e_count": int(c_e), "bio_exp": round(c_b, 2), "fold": round(fold, 2), "z": round(z, 2)}
+
+    if best_seed is None:
+        return None
+
+    # Build PFM from all <=1-mismatch occurrences of best_seed in unmasked E2E feed
+    bases = "ACGT"
+    b2i = {b: i for i, b in enumerate(bases)}
+    counts = np.full((4, k), 0.5, dtype=float)
+    n_inst = 0
+    rc_seed = _rc_str(best_seed)
+    for r, s in enumerate(e2e_seqs):
+        mk = e2e_masks[r]
+        L = len(s)
+        i = 0
+        while i <= L - k:
+            if mk[i : i + k].any():
+                i += 1
+                continue
+            sub = s[i : i + k]
+            if _hamming(sub, best_seed) <= 1:
+                for j, ch in enumerate(sub):
+                    counts[b2i[ch], j] += 1.0
+                n_inst += 1
+                i += k
+            elif (not stranded) and _hamming(sub, rc_seed) <= 1:
+                rsub = _rc_str(sub)
+                for j, ch in enumerate(rsub):
+                    counts[b2i[ch], j] += 1.0
+                n_inst += 1
+                i += k
+            else:
+                i += 1
+
+    if n_inst < min_count:
+        return None
+
+    return {
+        "name": f"Extracted_{best_seed}",
+        "counts": counts,
+        "discovery_stats": {**best_stats, "n_aligned_instances": n_inst},
+    }
+
+
+def detect_adm_dinucleotide_from_e2e_feed(e2e_seqs, bio_seqs, bio_model, mi_thr=0.10, g_thr=25.0):
+    """Detect adjacent-dinucleotide couplings in E2E feed inside existing PWM motifs.
+
+    Tests every step j -> j+1 of every PWM motif via mutual information & G-test comparing
+    E2E feed instances vs G_bio (which has zero dinucleotide coupling for PWMs).
+    Returns list of (motif_idx, adm_dict, max_mi, coupled_steps) for motifs exceeding thresholds.
+    """
+    gm = bio_model.gen_model
+    e2e_codes = tm.generate._as_codes(e2e_seqs)
+    upgrades = []
+
+    for m_idx, mot in enumerate(gm["motifs"]):
+        if mot["kind"] == "adm":
+            continue
+        W = mot["width"]
+        if W < 2:
+            continue
+        hs = _scan_motif_hits(e2e_codes, mot, gm["strong_thrs"][m_idx])
+        insts = []
+        for r, seq_h in enumerate(hs):
+            c = e2e_codes[r]
+            for st, sd, _ in seq_h:
+                w = c[st : st + W]
+                if (w < 4).all():
+                    insts.append((3 - w[::-1]) if sd == 1 else w)
+        if len(insts) < 60:
+            continue
+        arr = np.stack(insts, axis=0)  # (K, W)
+        K = len(arr)
+
+        mono = np.zeros((4, W), dtype=float)
+        for j in range(W):
+            mono[:, j] = (np.bincount(arr[:, j], minlength=4) + 0.5) / (K + 2.0)
+
+        trans = np.zeros((16, W - 1), dtype=float)
+        coupled_steps = []
+        max_mi = 0.0
+        for j in range(W - 1):
+            # Joint 4x4 count matrix
+            idx_di = arr[:, j].astype(int) * 4 + arr[:, j + 1].astype(int)
+            obs = np.bincount(idx_di, minlength=16).reshape(4, 4).astype(float)
+            p_joint = (obs + 0.25) / (K + 4.0)
+            p_ind = np.outer(p_joint.sum(axis=1), p_joint.sum(axis=0))
+            mi = float(np.sum(p_joint * np.log2(np.maximum(p_joint, 1e-12) / np.maximum(p_ind, 1e-12))))
+            g_stat = 2.0 * K * mi * math.log(2.0)
+            if mi > max_mi:
+                max_mi = mi
+            if mi >= mi_thr and g_stat >= g_thr:
+                coupled_steps.append((j, round(mi, 4), round(g_stat, 1)))
+                # Dirichlet-shrunk conditional P(b|a) toward independent mono[:, j+1]
+                prior_n = 2.0
+                cond = (obs + prior_n * mono[:, j + 1][None, :]) / (obs.sum(axis=1, keepdims=True) + prior_n)
+                trans[:, j] = cond.ravel()
+            else:
+                # Denoised: exact independent mononucleotide product (ADMC2 principle!)
+                cond = np.tile(mono[:, j + 1][None, :], (4, 1))
+                trans[:, j] = cond.ravel()
+
+        if coupled_steps:
+            upgrades.append((m_idx, {"mono": mono, "trans": trans}, max_mi, coupled_steps))
+    return upgrades
+
+
+def diagnose_and_upgrade_step(
+    bio_model,
+    e2e_feed,
+    e2e_val,
+    feed_critic,
+    train_seqs,
+    val_seqs,
+    anchors_train=None,
+    anchors_val=None,
+    train_y=None,
+    val_y=None,
+    stranded=False,
+    available_struct3d=None,
+    seed=0,
+    device=None,
+):
+    """Run one autonomous Adversarial Self-Abstractor step fed by G_E2E.
+
+    1. Diagnoses the largest discrepancy between E2E feed (G_E2E) and G_bio across:
+       missing motifs, spacing/orientation/co-occurrence syntax, TSS/anchor positioning,
+       Boltzmann/Fermi-Dirac affinity, ADM dinucleotides, and 3D structural priors.
+    2. Proposes prioritized candidate upgrades.
+    3. Tests the top candidate(s) with a reversible validation gate (accept only if E2E-vs-bio
+       validation AUROC drops closer to 0.50 or validation expression R^2 improves).
+    """
+    L = len(train_seqs[0])
+    bio_gen_tr = bio_model.generate(len(e2e_feed), seed=seed + 11, length=L)["sequences"]
+    bio_gen_va = bio_model.generate(len(e2e_val), seed=seed + 12, length=L)["sequences"]
+
+    # Current validation AUROC on E2E feed vs G_bio (note: zero touch of real test split!)
+    _, cur_info = train_critic(
+        e2e_feed, bio_gen_tr, e2e_val, bio_gen_va,
+        stranded=stranded, epochs=10, seed=seed, device=device,
+    )
+    cur_val_auc = cur_info["val_auroc"]
+    cur_val_r = None
+    if train_y is not None and val_y is not None:
+        bio_model.fit_expression(train_seqs, train_y, anchors=anchors_train)
+        cur_val_r = pearson_r(val_y, bio_model.predict_expression(val_seqs, anchors=anchors_val))
+
+    # Run all diagnostics on E2E feed vs G_bio
+    cmp_e2e = tm.compare_syntax_sequences(
+        e2e_feed, bio_gen_tr, bio_model.gen_model,
+        real_anchors=anchors_train[: len(e2e_feed)] if anchors_train is not None else None,
+        gen_anchors=anchors_train[: len(bio_gen_tr)] if anchors_train is not None else None,
+    )
+    candidates = []
+
+    # Diagnostic A: Missing motif from E2E critic attributions
+    cand_motif = extract_missing_motif_from_e2e_feed(
+        e2e_feed, bio_gen_tr, feed_critic, bio_model, k=8, stranded=stranded, device=device
+    )
+    if cand_motif is not None:
+        fold = cand_motif["discovery_stats"]["fold"]
+        candidates.append((fold * 2.0, "add_motif", cand_motif))
+
+    # Diagnostic B: Pairwise spacing / orientation / co-occurrence syntax
+    syn_js = cmp_e2e["syntax"]["mean_spacing_ori_js"]
+    cooc_mae = cmp_e2e["cooccurrence"]["corr_mae"]
+    if not bio_model.use_syntax:
+        sev = (0.0 if np.isnan(syn_js) else syn_js * 6.0) + cooc_mae * 5.0
+        if sev > 0.4:
+            candidates.append((sev, "enable_syntax", {"syn_js": syn_js, "cooc_mae": cooc_mae}))
+    elif not bio_model.use_weak_smoothing:
+        sev = (0.0 if np.isnan(syn_js) else syn_js * 4.0) + 0.8
+        candidates.append((sev, "enable_weak_smoothing", {"syn_js": syn_js}))
+
+    # Diagnostic C: Anchor / TSS positional distribution
+    anc_js_vals = [v["anchor_js"] for v in cmp_e2e["sites"].values() if not np.isnan(v["anchor_js"])]
+    max_anc_js = max(anc_js_vals) if anc_js_vals else 0.0
+    if (not bio_model.use_anchor) and max_anc_js > 0.12:
+        candidates.append((max_anc_js * 6.0, "enable_anchor", {"max_anchor_js": round(max_anc_js, 4)}))
+
+    # Diagnostic D: Affinity distribution mismatch (raw PFM -> Fermi-Dirac / Boltzmann)
+    aff_ks_vals = [v["affinity_ks"] for v in cmp_e2e["sites"].values() if not np.isnan(v["affinity_ks"])]
+    max_aff_ks = max(aff_ks_vals) if aff_ks_vals else 0.0
+    if bio_model.affinity_mode == "pfm" and max_aff_ks > 0.08:
+        candidates.append((max_aff_ks * 5.0, "upgrade_affinity_fermi_dirac", {"max_aff_ks": round(max_aff_ks, 4)}))
+
+    # Diagnostic E: Adjacent-dinucleotide ADM coupling in E2E feed
+    adm_ups = detect_adm_dinucleotide_from_e2e_feed(e2e_feed, bio_gen_tr, bio_model)
+    if adm_ups:
+        top_mi = max(u[2] for u in adm_ups)
+        candidates.append((top_mi * 8.0, "upgrade_adm", {"upgrades": adm_ups, "top_mi": round(top_mi, 4)}))
+
+    # Diagnostic F: 3D structural prior (.pfmc2/.admc2) if available and not yet enabled
+    if (not bio_model.use_struct3d) and available_struct3d:
+        candidates.append((1.2, "enable_struct3d", {"n_struct": len(available_struct3d)}))
+
+    candidates.sort(key=lambda x: -x[0])
+
+    # Try candidates in priority order with reversible validation gate
+    for sev, action, payload in candidates:
+        trial = copy.deepcopy(bio_model)
+        desc = ""
+        if action == "add_motif":
+            trial.motifs.append(payload)
+            desc = f"Add E2E-extracted motif {payload['name']} (fold={payload['discovery_stats']['fold']}, z={payload['discovery_stats']['z']})"
+        elif action == "enable_syntax":
+            trial.use_syntax = True
+            trial.use_weak_smoothing = True
+            trial.cooccurrence = "parametric"
+            desc = f"Enable genint-syntax (spacing+orientation+Ising co-occurrence+weak smoothing; E2E syn_js={payload['syn_js']:.3f})"
+        elif action == "enable_weak_smoothing":
+            trial.use_weak_smoothing = True
+            desc = f"Enable weak-match hierarchical smoothing (E2E syn_js={payload['syn_js']:.3f})"
+        elif action == "enable_anchor":
+            trial.use_anchor = True
+            desc = f"Enable two-scale TSS/anchor positioning (E2E max_anchor_js={payload['max_anchor_js']:.3f})"
+        elif action == "upgrade_affinity_fermi_dirac":
+            trial.affinity_mode = "fermi_dirac"
+            desc = f"Upgrade PFM -> deconvolved Fermi-Dirac affinity model (E2E max_aff_ks={payload['max_aff_ks']:.3f})"
+        elif action == "upgrade_adm":
+            names_up = []
+            for m_idx, adm_d, mi_val, steps in payload["upgrades"]:
+                trial.motifs[m_idx] = dict(trial.motifs[m_idx])
+                trial.motifs[m_idx]["adm"] = adm_d
+                names_up.append(f"{trial.motifs[m_idx]['name']}(MI={mi_val:.2f})")
+            desc = "Upgrade PWM -> denoised ADM for " + ", ".join(names_up)
+        elif action == "enable_struct3d":
+            trial.use_struct3d = True
+            for m in trial.motifs:
+                if m["name"] in available_struct3d:
+                    m["struct3d"] = available_struct3d[m["name"]]
+            desc = f"Enable TFin3D 3D steric/grazing structural prior ({payload['n_struct']} motifs)"
+
+        trial.fit_generative(train_seqs, anchors=anchors_train)
+        t_gen_tr = trial.generate(len(e2e_feed), seed=seed + 11, length=L)["sequences"]
+        t_gen_va = trial.generate(len(e2e_val), seed=seed + 12, length=L)["sequences"]
+        _, t_info = train_critic(
+            e2e_feed, t_gen_tr, e2e_val, t_gen_va,
+            stranded=stranded, epochs=10, seed=seed, device=device,
+        )
+        new_val_auc = t_info["val_auroc"]
+        new_val_r = None
+        if train_y is not None and val_y is not None:
+            trial.fit_expression(train_seqs, train_y, anchors=anchors_train)
+            new_val_r = pearson_r(val_y, trial.predict_expression(val_seqs, anchors=anchors_val))
+
+        auc_gain = cur_val_auc - new_val_auc  # positive = critic got closer to 0.50!
+        r_gain = (new_val_r - cur_val_r) if (new_val_r is not None and cur_val_r is not None) else 0.0
+        accepted = (auc_gain > 0.005) or (r_gain > 0.005)
+
+        if accepted:
+            return trial, {
+                "accepted": True,
+                "action": action,
+                "description": desc,
+                "val_e2e_auc_before": round(cur_val_auc, 4),
+                "val_e2e_auc_after": round(new_val_auc, 4),
+                "val_expr_r_before": round(cur_val_r, 4) if cur_val_r is not None else None,
+                "val_expr_r_after": round(new_val_r, 4) if new_val_r is not None else None,
+            }
+
+    return bio_model, {
+        "accepted": False,
+        "action": "stop",
+        "description": "No further candidate upgrade improved validation critic AUROC or expression r.",
+        "val_e2e_auc_before": round(cur_val_auc, 4),
+        "val_e2e_auc_after": round(cur_val_auc, 4),
+        "val_expr_r_before": round(cur_val_r, 4) if cur_val_r is not None else None,
+        "val_expr_r_after": round(cur_val_r, 4) if cur_val_r is not None else None,
+    }
+
+
+# --------------------------------------------------------------------------- 3. Optimal Experimental Design Advisor
+
+def advise_optimal_experiments(
+    bio_model,
+    e2e_gen,
+    f_bb1=None,
+    f_bb2=None,
+    seq_length=100,
+    anchor_val=None,
+    n_candidates_per_pair=24,
+    n_e2e_pool=800,
+    seed=0,
+    device=None,
+):
+    """Design and rank large-scale follow-up experiments to maximally improve BOTH models.
+
+    Uses generative design + 2-black-box epistemic triage:
+      - If |f_BB1 - f_BB2| is small AND |f_E2E - f_bio| is large -> EXTRACTION_TARGET
+        (both black boxes agree on a real pattern missing from G_bio/f_bio -> code it!)
+      - If |f_BB1 - f_BB2| is large OR biophysical posterior variance Var(psi_AB(d, o)) is high
+        -> EXPERIMENT_TARGET (data is insufficient -> run targeted MPRA/STARR-seq/CAP-SELEX!).
+
+    Returns dict with ranked recommendations and designed candidate oligo sequences.
+    """
+    rng = np.random.default_rng(seed)
+    gm = bio_model.gen_model
+    motifs = gm["motifs"]
+    names = gm["names"]
+    M = len(motifs)
+    sp = gm["spacing"]
+    post_var = sp["post_var"]
+    d_vals = sp["d_vals"]
+    has_expr = (f_bb1 is not None) and (f_bb2 is not None) and (bio_model.expr_weights is not None)
+
+    def _score_probes(probe_seqs):
+        if not has_expr or not probe_seqs:
+            return np.zeros(len(probe_seqs)), np.zeros(len(probe_seqs)), np.zeros(len(probe_seqs))
+        p1 = predict_expression(f_bb1, probe_seqs, device=device)
+        p2 = predict_expression(f_bb2, probe_seqs, device=device)
+        anc_arr = np.full(len(probe_seqs), float(anchor_val)) if anchor_val is not None else None
+        pb = bio_model.predict_expression(probe_seqs, anchors=anc_arr)
+        epistemic = np.abs(p1 - p2)
+        ai_vs_bio = np.abs(0.5 * (p1 + p2) - pb)
+        return epistemic, ai_vs_bio, pb
+
+    # Helper: synthesize a clean neutral Markov background sequence with planted motif(s)
+    from tss_motif.genint_syntax import _sample_single_site_bases
+    from tss_motif.generate import _bridge, decode
+
+    def _design_pair_probes(a, b, d, o, n_probes=8):
+        Wa, Wb = motifs[a]["width"], motifs[b]["width"]
+        span = Wa + d + Wb
+        if span >= seq_length - 4 or d < -min(Wa, Wb) + 1:
+            return []
+        sd1, sd2 = o // 2, o % 2
+        fx = np.full((n_probes, seq_length), 4, dtype=np.uint8)
+        for i in range(n_probes):
+            st1 = int(rng.integers(4, max(5, seq_length - span - 4)))
+            st2 = st1 + Wa + d
+            ba = _sample_single_site_bases(rng, motifs[a], gm["affinities"][a], gm["base_freq"], gm["bg_trans"])
+            bb = _sample_single_site_bases(rng, motifs[b], gm["affinities"][b], gm["base_freq"], gm["bg_trans"])
+            if sd1:
+                ba = (3 - ba[::-1]).astype(np.uint8)
+            if sd2:
+                bb = (3 - bb[::-1]).astype(np.uint8)
+            fx[i, st1 : st1 + Wa] = ba
+            if d >= 0:
+                fx[i, st2 : st2 + Wb] = bb
+            else:
+                fx[i, st1 + Wa : st2 + Wb] = bb[-d:]
+        codes = _bridge(rng, seq_length, fx, gm["pi"], gm["T"])
+        return decode(codes)
+
+    recommendations = []
+    designed_library = []  # list of (priority_score, tag, sequence)
+
+    # 1. Pairwise spacing & orientation sweep candidates (short-range d in [-2, 16])
+    ori_names = ("++", "+-", "-+", "--")
+    short_d = [int(d) for d in d_vals if -2 <= d <= 16]
+    for a in range(M):
+        for b in range(a if not bio_model.stranded else 0, M):
+            # Pick top-uncertainty & structural-grazing spacings for this pair
+            cell_scores = []
+            for d in short_d:
+                di = d - sp["d_min"]
+                for o in range(4):
+                    pv = float(post_var[a, b, di, o])
+                    s3 = abs(float(sp["psi0_struct"][a, b, di, o])) if sp["has_struct"][a] and sp["has_struct"][b] else 0.0
+                    cell_scores.append((pv * (1.0 + 0.5 * s3), d, o, pv))
+            cell_scores.sort(reverse=True)
+            top_cells = cell_scores[: max(4, n_candidates_per_pair // 4)]
+            probes = []
+            for _, d, o, pv in top_cells:
+                probes.extend(_design_pair_probes(a, b, d, o, n_probes=4))
+            if not probes:
+                continue
+            ep, ab, _ = _score_probes(probes)
+            mean_pv = float(np.mean([c[3] for c in top_cells]))
+            mean_ep = float(np.mean(ep))
+            mean_ab = float(np.mean(ab))
+            # Triage: high epistemic disagreement or high posterior variance -> EXPERIMENT; else if ab >> ep -> EXTRACTION
+            triage = "EXPERIMENT_TARGET" if (mean_ep > 0.15 or mean_pv > 0.25 or not has_expr) else (
+                "EXTRACTION_TARGET" if mean_ab > 2.0 * max(mean_ep, 0.02) else "LOW_PRIORITY"
+            )
+            priority = mean_ep * 2.0 + mean_ab * 1.0 + 0.5 * math.sqrt(mean_pv)
+            d_list = sorted({c[1] for c in top_cells})
+            recommendations.append({
+                "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+                "target": f"{names[a]} + {names[b]} (d={d_list[:6]})",
+                "triage": triage,
+                "priority_score": round(priority, 4),
+                "epistemic_bb1_vs_bb2": round(mean_ep, 4),
+                "disagreement_ai_vs_bio": round(mean_ab, 4),
+                "biophys_post_var": round(mean_pv, 4),
+            })
+            for s, e_s, ab_s in zip(probes, ep, ab):
+                designed_library.append((float(e_s * 2.0 + ab_s + 0.5 * math.sqrt(mean_pv)), f"pair:{names[a]}_{names[b]}", s))
+
+    # 2. Affinity titration candidates per motif (strong / moderate / weak)
+    for m in range(M):
+        W = motifs[m]["width"]
+        if W >= seq_length - 6:
+            continue
+        aff = gm["affinities"][m]
+        probes = []
+        for beta_scale in (0.45, 0.75, 1.15):
+            aff_tmp = dict(aff, beta=max(0.25, aff["beta"] * beta_scale))
+            fx = np.full((6, seq_length), 4, dtype=np.uint8)
+            for i in range(6):
+                st = int(rng.integers(5, seq_length - W - 5))
+                fx[i, st : st + W] = _sample_single_site_bases(rng, motifs[m], aff_tmp, gm["base_freq"], gm["bg_trans"])
+            probes.extend(decode(_bridge(rng, seq_length, fx, gm["pi"], gm["T"])))
+        ep, ab, _ = _score_probes(probes)
+        mean_ep, mean_ab = float(np.mean(ep)), float(np.mean(ab))
+        # Uncertainty proxy: fewer observed excess sites => higher (beta, mu) uncertainty
+        eff_n = float(gm["soft_counts"][:, m].sum())
+        aff_unc = 1.0 / math.sqrt(eff_n + 5.0)
+        priority = mean_ep * 2.0 + mean_ab * 1.0 + aff_unc
+        triage = "EXPERIMENT_TARGET" if (mean_ep > 0.12 or eff_n < 100) else (
+            "EXTRACTION_TARGET" if mean_ab > 2.0 * max(mean_ep, 0.02) else "LOW_PRIORITY"
+        )
+        recommendations.append({
+            "assay": "Affinity Titration MPRA / Fiber-SELEX",
+            "target": f"{names[m]} (beta={aff['beta']:.2f}, eff_n={eff_n:.0f})",
+            "triage": triage,
+            "priority_score": round(priority, 4),
+            "epistemic_bb1_vs_bb2": round(mean_ep, 4),
+            "disagreement_ai_vs_bio": round(mean_ab, 4),
+            "biophys_post_var": round(aff_unc, 4),
+        })
+        for s, e_s, ab_s in zip(probes, ep, ab):
+            designed_library.append((float(e_s * 2.0 + ab_s + aff_unc), f"aff:{names[m]}", s))
+
+    # 3. E2E counterfactual pool ranked by 2-black-box epistemic disagreement (active learning pool)
+    if e2e_gen is not None and has_expr:
+        e2e_pool = e2e_gen.sample(n_e2e_pool, seq_length, seed=seed + 777, device=device)
+        ep, ab, _ = _score_probes(e2e_pool)
+        for s, e_s, ab_s in zip(e2e_pool, ep, ab):
+            designed_library.append((float(e_s * 2.5 + ab_s * 1.0), "e2e_active_probe", s))
+
+    recommendations.sort(key=lambda r: -r["priority_score"])
+    designed_library.sort(key=lambda x: -x[0])
+
+    return {
+        "recommendations": recommendations[:15],
+        "designed_sequences": [s for (_, _, s) in designed_library],
+        "designed_metadata": [(round(sc, 4), tag) for (sc, tag, _) in designed_library],
+    }

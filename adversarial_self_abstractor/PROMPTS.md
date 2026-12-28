@@ -1,0 +1,26 @@
+# Verbatim User Prompts — `adversarial-self-abstractor`
+
+Per `AGENTS.md`, verbatim user prompts that guided this branch:
+
+1. > can you improve on the genint approach on motifscan? I want to preserve motif co-occurrence and spacing and orientation preferences, in addition to individual motif occurrence. I also want some kind of smoothing, where motif spacing and orientation is estimated from weaker matches if there are not enough matches to get reliable counts. User defined parameters for this. The overall idea "mission" for this branch, is to build an interpretable, generative model for TF binding and sequence to expression, which can be investigated by end-to-end learning to check if AI can tell the output from the input. Ultimately, the AI would write the generative interpretable model until it can no longer distinguish the input from output, self-extracting the features and the weights to an interpretable model. Where relevant, use also the self-extracting-networks repo (or do you think this project belongs there?). Discuss first
+
+2. > 1. your suggestion seems good
+   > 2. yes
+   > 3. have both approaches, it will be difficult to preserve the affinities. think how to correct for the undersampling in a principled way. undersample intentionally to see what the problems are. note that motifs can be spaced both with respect to each other, and a position like TSS. this needs to be included
+   > 4. yes, for example like tfin3d repo. start with PWMs, but go with .adm and use structure to help like .pfmc2 or .admc2 also
+   > 5. synthetic first, and some cases like Sahu
+   >
+   > So just to restate, the overall objective is: build generative AI models, and biophysically based generative models in such a way that the AI model tries to:
+   > 1) detect errors made by or features lacking in the biophysical model, and then
+   > 2) agentically code and improve the biophysical model, and
+   > 3) advise which large-scale experiments would optimally improve both models
+   > The models will be used to understand gene expression, and protein affinity to other proteins and DNA. These will also be combined to models predicting gene expression from DNA sequence.
+   > Generative design is used to enable comparison of models to each other, and to design the experiments that would optimally improve themodels.
+
+3. > OK, I like genint-syntax (genint stands for generative interpretable). But would Self-Extracting-Generative-Model or self-abstracting-by-distillation-to-interpretable-model or something be better name for the branch in self-abstracting-networks, suggest please
+
+4. > adversarial-self-extractor? this could also be done with 2 black boxes, no?
+
+5. > OK, build now, use both biophys and end-to-end as the other side, end-to-end as the one that generates the feed to the adversarial constructor
+
+6. > or should it be self-abstractor? to fit the repo?

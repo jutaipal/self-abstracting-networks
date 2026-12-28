@@ -1,0 +1,829 @@
+{
+  "e2e_baselines": {
+    "e2e_gen_stats": {
+      "val_nll_nats": 1.3075576424598694,
+      "val_bits_per_bp": 1.8864069264533179
+    },
+    "f_bb1_test_r": 0.896,
+    "f_bb1_vep": {
+      "vep_r": 0.539,
+      "neutral_flank_mae": 0.0854,
+      "n_variants": 1440
+    },
+    "f_bb2_test_r": 0.9273
+  },
+  "self_abstraction_history": [
+    {
+      "iteration": 0,
+      "n_motifs": 6,
+      "config": {
+        "use_syntax": false,
+        "use_anchor": false,
+        "affinity_mode": "pfm",
+        "n_adm": 0,
+        "use_struct3d": false
+      },
+      "audit": {
+        "gap1_real_vs_keepfeat": {
+          "cnn_val_auroc": 0.7286,
+          "cnn_test_auroc": 0.7221,
+          "kmer6_test_auroc": 0.6119,
+          "top_pos_6mers": [
+            [
+              "TCACGT",
+              0.5892285108566284
+            ],
+            [
+              "GTCACG",
+              0.5697271823883057
+            ],
+            [
+              "ACGTGA",
+              0.5623592734336853
+            ],
+            [
+              "CGTGAC",
+              0.558923065662384
+            ],
+            [
+              "CACGTG",
+              0.5453874468803406
+            ]
+          ]
+        },
+        "gap2_keepfeat_vs_bio": {
+          "cnn_val_auroc": 0.8471,
+          "cnn_test_auroc": 0.8464,
+          "kmer6_test_auroc": 0.6187,
+          "top_pos_6mers": [
+            [
+              "CATACC",
+              0.507953405380249
+            ],
+            [
+              "GACTCG",
+              0.5016941428184509
+            ],
+            [
+              "ACTCGC",
+              0.49910813570022583
+            ],
+            [
+              "AAATCC",
+              0.49063369631767273
+            ],
+            [
+              "GAGGCG",
+              0.4663332402706146
+            ]
+          ]
+        },
+        "total_real_vs_bio": {
+          "cnn_val_auroc": 0.9075,
+          "cnn_test_auroc": 0.9186,
+          "kmer6_test_auroc": 0.7438,
+          "top_pos_6mers": [
+            [
+              "GTCACG",
+              0.49641984701156616
+            ],
+            [
+              "ACGTGT",
+              0.49514883756637573
+            ],
+            [
+              "CACGTG",
+              0.48297935724258423
+            ],
+            [
+              "TCACGT",
+              0.48250314593315125
+            ],
+            [
+              "ACGTGA",
+              0.4419092833995819
+            ]
+          ]
+        },
+        "ceiling_real_vs_e2e": {
+          "cnn_val_auroc": 0.622,
+          "cnn_test_auroc": 0.5985,
+          "kmer6_test_auroc": 0.6176,
+          "top_pos_6mers": [
+            [
+              "TACTAT",
+              0.5670350193977356
+            ],
+            [
+              "TGATAC",
+              0.5447037816047668
+            ],
+            [
+              "TATCTA",
+              0.5385195016860962
+            ],
+            [
+              "AGGATG",
+              0.537284791469574
+            ],
+            [
+              "ACGTGA",
+              0.5314028263092041
+            ]
+          ]
+        },
+        "feed_e2e_vs_bio": {
+          "cnn_val_auroc": 0.9153,
+          "cnn_test_auroc": 0.9099,
+          "kmer6_test_auroc": 0.7076,
+          "top_pos_6mers": [
+            [
+              "GATCTG",
+              0.518606424331665
+            ],
+            [
+              "TTCAGT",
+              0.5052315592765808
+            ],
+            [
+              "CTTTTG",
+              0.4619733393192291
+            ],
+            [
+              "GGCTGT",
+              0.4577808976173401
+            ],
+            [
+              "TCTGGT",
+              0.45261648297309875
+            ]
+          ]
+        }
+      },
+      "expr_test_r": 0.7257,
+      "expr_test_r2": 0.5256,
+      "vep": {
+        "vep_r": 0.1356,
+        "neutral_flank_mae": 0.0035,
+        "n_variants": 1440
+      },
+      "upgrade": {
+        "accepted": true,
+        "action": "enable_anchor",
+        "description": "Enable two-scale TSS/anchor positioning (E2E max_anchor_js=0.959)",
+        "val_e2e_auc_before": 0.896,
+        "val_e2e_auc_after": 0.838,
+        "val_expr_r_before": 0.7034,
+        "val_expr_r_after": 0.7071
+      }
+    },
+    {
+      "iteration": 1,
+      "n_motifs": 6,
+      "config": {
+        "use_syntax": false,
+        "use_anchor": true,
+        "affinity_mode": "pfm",
+        "n_adm": 0,
+        "use_struct3d": false
+      },
+      "audit": {
+        "gap1_real_vs_keepfeat": {
+          "cnn_val_auroc": 0.6808,
+          "cnn_test_auroc": 0.6777,
+          "kmer6_test_auroc": 0.6045,
+          "top_pos_6mers": [
+            [
+              "TCACGT",
+              0.576708972454071
+            ],
+            [
+              "CGTGAC",
+              0.5725462436676025
+            ],
+            [
+              "ACGTGA",
+              0.5638023614883423
+            ],
+            [
+              "GTCACG",
+              0.5621486902236938
+            ],
+            [
+              "CACGTG",
+              0.5564492344856262
+            ]
+          ]
+        },
+        "gap2_keepfeat_vs_bio": {
+          "cnn_val_auroc": 0.6425,
+          "cnn_test_auroc": 0.6832,
+          "kmer6_test_auroc": 0.5588,
+          "top_pos_6mers": [
+            [
+              "GATTGG",
+              0.5964690446853638
+            ],
+            [
+              "GTTTGC",
+              0.5936934351921082
+            ],
+            [
+              "CATGAT",
+              0.5791373252868652
+            ],
+            [
+              "ATCATT",
+              0.5488474369049072
+            ],
+            [
+              "CCACAT",
+              0.5485655069351196
+            ]
+          ]
+        },
+        "total_real_vs_bio": {
+          "cnn_val_auroc": 0.8484,
+          "cnn_test_auroc": 0.8736,
+          "kmer6_test_auroc": 0.6631,
+          "top_pos_6mers": [
+            [
+              "TCACGT",
+              0.5273152589797974
+            ],
+            [
+              "GTCACG",
+              0.523749589920044
+            ],
+            [
+              "CACGTG",
+              0.5157963633537292
+            ],
+            [
+              "ACGTGA",
+              0.5076148509979248
+            ],
+            [
+              "TCCCGT",
+              0.5018492937088013
+            ]
+          ]
+        },
+        "ceiling_real_vs_e2e": {
+          "cnn_val_auroc": 0.5425,
+          "cnn_test_auroc": 0.5599,
+          "kmer6_test_auroc": 0.6075,
+          "top_pos_6mers": [
+            [
+              "CTTAGG",
+              0.5297368168830872
+            ],
+            [
+              "TTCCCC",
+              0.5190664529800415
+            ],
+            [
+              "TGTACT",
+              0.4949008524417877
+            ],
+            [
+              "TCACGT",
+              0.4842749536037445
+            ],
+            [
+              "CTATGC",
+              0.48281019926071167
+            ]
+          ]
+        },
+        "feed_e2e_vs_bio": {
+          "cnn_val_auroc": 0.8421,
+          "cnn_test_auroc": 0.8282,
+          "kmer6_test_auroc": 0.6615,
+          "top_pos_6mers": [
+            [
+              "TGCTGT",
+              0.49865034222602844
+            ],
+            [
+              "TGAGAT",
+              0.47213807702064514
+            ],
+            [
+              "AATTTA",
+              0.46807438135147095
+            ],
+            [
+              "AGTTAC",
+              0.46599817276000977
+            ],
+            [
+              "TTCTAG",
+              0.4599100351333618
+            ]
+          ]
+        }
+      },
+      "expr_test_r": 0.7272,
+      "expr_test_r2": 0.5282,
+      "vep": {
+        "vep_r": 0.1367,
+        "neutral_flank_mae": 0.0021,
+        "n_variants": 1440
+      },
+      "upgrade": {
+        "accepted": true,
+        "action": "add_motif",
+        "description": "Add E2E-extracted motif Extracted_GTCACGTG (fold=24.14, z=21.43)",
+        "val_e2e_auc_before": 0.8312,
+        "val_e2e_auc_after": 0.7635,
+        "val_expr_r_before": 0.7071,
+        "val_expr_r_after": 0.8142
+      }
+    },
+    {
+      "iteration": 2,
+      "n_motifs": 7,
+      "config": {
+        "use_syntax": false,
+        "use_anchor": true,
+        "affinity_mode": "pfm",
+        "n_adm": 0,
+        "use_struct3d": false
+      },
+      "audit": {
+        "gap1_real_vs_keepfeat": {
+          "cnn_val_auroc": 0.6185,
+          "cnn_test_auroc": 0.6297,
+          "kmer6_test_auroc": 0.5439,
+          "top_pos_6mers": [
+            [
+              "TGGCTT",
+              0.6400765776634216
+            ],
+            [
+              "TTGCCT",
+              0.6116975545883179
+            ],
+            [
+              "CTGCAC",
+              0.564253032207489
+            ],
+            [
+              "CATGAA",
+              0.560655951499939
+            ],
+            [
+              "TTTGCC",
+              0.5451081991195679
+            ]
+          ]
+        },
+        "gap2_keepfeat_vs_bio": {
+          "cnn_val_auroc": 0.6052,
+          "cnn_test_auroc": 0.5558,
+          "kmer6_test_auroc": 0.5509,
+          "top_pos_6mers": [
+            [
+              "CTGCTG",
+              0.5714808106422424
+            ],
+            [
+              "TGATTT",
+              0.5543815493583679
+            ],
+            [
+              "TTCGCC",
+              0.5295733213424683
+            ],
+            [
+              "CAGGAA",
+              0.525931715965271
+            ],
+            [
+              "CCTCAA",
+              0.5223181247711182
+            ]
+          ]
+        },
+        "total_real_vs_bio": {
+          "cnn_val_auroc": 0.8429,
+          "cnn_test_auroc": 0.8421,
+          "kmer6_test_auroc": 0.6041,
+          "top_pos_6mers": [
+            [
+              "TCCCAA",
+              0.5931718945503235
+            ],
+            [
+              "TCCGTC",
+              0.5409740805625916
+            ],
+            [
+              "CCCAAT",
+              0.5130744576454163
+            ],
+            [
+              "AAAGCA",
+              0.5026480555534363
+            ],
+            [
+              "AACATC",
+              0.4933089017868042
+            ]
+          ]
+        },
+        "ceiling_real_vs_e2e": {
+          "cnn_val_auroc": 0.5247,
+          "cnn_test_auroc": 0.5457,
+          "kmer6_test_auroc": 0.5986,
+          "top_pos_6mers": [
+            [
+              "TGGTCC",
+              0.6167003512382507
+            ],
+            [
+              "TCACGT",
+              0.5468874573707581
+            ],
+            [
+              "CACGTG",
+              0.49389970302581787
+            ],
+            [
+              "AGGTCA",
+              0.4911804497241974
+            ],
+            [
+              "GTCACG",
+              0.4901169240474701
+            ]
+          ]
+        },
+        "feed_e2e_vs_bio": {
+          "cnn_val_auroc": 0.8215,
+          "cnn_test_auroc": 0.8113,
+          "kmer6_test_auroc": 0.6411,
+          "top_pos_6mers": [
+            [
+              "GTCGGT",
+              0.48638173937797546
+            ],
+            [
+              "ATTAAA",
+              0.4753778278827667
+            ],
+            [
+              "CCCTTG",
+              0.45570582151412964
+            ],
+            [
+              "CTATCG",
+              0.447201669216156
+            ],
+            [
+              "AGGGTA",
+              0.4385870397090912
+            ]
+          ]
+        }
+      },
+      "expr_test_r": 0.8228,
+      "expr_test_r2": 0.6767,
+      "vep": {
+        "vep_r": 0.215,
+        "neutral_flank_mae": 0.002,
+        "n_variants": 1440
+      },
+      "upgrade": {
+        "accepted": true,
+        "action": "enable_syntax",
+        "description": "Enable genint-syntax (spacing+orientation+Ising co-occurrence+weak smoothing; E2E syn_js=0.760)",
+        "val_e2e_auc_before": 0.8262,
+        "val_e2e_auc_after": 0.6452,
+        "val_expr_r_before": 0.8142,
+        "val_expr_r_after": 0.9811
+      }
+    },
+    {
+      "iteration": 3,
+      "n_motifs": 7,
+      "config": {
+        "use_syntax": true,
+        "use_anchor": true,
+        "affinity_mode": "pfm",
+        "n_adm": 0,
+        "use_struct3d": false
+      },
+      "audit": {
+        "gap1_real_vs_keepfeat": {
+          "cnn_val_auroc": 0.6338,
+          "cnn_test_auroc": 0.6352,
+          "kmer6_test_auroc": 0.5616,
+          "top_pos_6mers": [
+            [
+              "TGTGCT",
+              0.5638589859008789
+            ],
+            [
+              "CATTTA",
+              0.5352469682693481
+            ],
+            [
+              "GTAACA",
+              0.5296977162361145
+            ],
+            [
+              "GCGTGC",
+              0.5275962948799133
+            ],
+            [
+              "GCCCCG",
+              0.5274062156677246
+            ]
+          ]
+        },
+        "gap2_keepfeat_vs_bio": {
+          "cnn_val_auroc": 0.6166,
+          "cnn_test_auroc": 0.6072,
+          "kmer6_test_auroc": 0.5954,
+          "top_pos_6mers": [
+            [
+              "CCATGG",
+              0.5857391357421875
+            ],
+            [
+              "CCCGTC",
+              0.5655891299247742
+            ],
+            [
+              "CACGGA",
+              0.5315384268760681
+            ],
+            [
+              "CTCGTC",
+              0.529098629951477
+            ],
+            [
+              "AGGGAT",
+              0.5108938217163086
+            ]
+          ]
+        },
+        "total_real_vs_bio": {
+          "cnn_val_auroc": 0.6848,
+          "cnn_test_auroc": 0.6616,
+          "kmer6_test_auroc": 0.6062,
+          "top_pos_6mers": [
+            [
+              "GGTACG",
+              0.6010941863059998
+            ],
+            [
+              "TATTAT",
+              0.5679295659065247
+            ],
+            [
+              "TTCCCT",
+              0.5671817064285278
+            ],
+            [
+              "TAGATA",
+              0.5585686564445496
+            ],
+            [
+              "GTCCAC",
+              0.5374003648757935
+            ]
+          ]
+        },
+        "ceiling_real_vs_e2e": {
+          "cnn_val_auroc": 0.6129,
+          "cnn_test_auroc": 0.6272,
+          "kmer6_test_auroc": 0.6376,
+          "top_pos_6mers": [
+            [
+              "CTCCCT",
+              0.6185727119445801
+            ],
+            [
+              "ACATCC",
+              0.5658105611801147
+            ],
+            [
+              "ACGTGA",
+              0.5472193956375122
+            ],
+            [
+              "TCACGT",
+              0.5385627150535583
+            ],
+            [
+              "CACGTG",
+              0.5287074446678162
+            ]
+          ]
+        },
+        "feed_e2e_vs_bio": {
+          "cnn_val_auroc": 0.6438,
+          "cnn_test_auroc": 0.6444,
+          "kmer6_test_auroc": 0.6143,
+          "top_pos_6mers": [
+            [
+              "CTTCAT",
+              0.6287558078765869
+            ],
+            [
+              "TGGTCC",
+              0.5660416483879089
+            ],
+            [
+              "TCTAAC",
+              0.5591920018196106
+            ],
+            [
+              "CCTGGC",
+              0.5402954816818237
+            ],
+            [
+              "GACGTG",
+              0.5263087749481201
+            ]
+          ]
+        }
+      },
+      "expr_test_r": 0.9836,
+      "expr_test_r2": 0.9673,
+      "vep": {
+        "vep_r": 0.9364,
+        "neutral_flank_mae": 0.0118,
+        "n_variants": 1440
+      },
+      "upgrade": {
+        "accepted": false,
+        "action": "stop",
+        "description": "No further candidate upgrade improved validation critic AUROC or expression r.",
+        "val_e2e_auc_before": 0.6228,
+        "val_e2e_auc_after": 0.6228,
+        "val_expr_r_before": 0.9811,
+        "val_expr_r_after": 0.9811
+      }
+    }
+  ],
+  "final_top_expression_weights": [
+    [
+      "occ_sum:C_weak",
+      4.038227760748011
+    ],
+    [
+      "occ_sum:D_softaff",
+      2.6887861102312156
+    ],
+    [
+      "occ_sum:E_adm",
+      2.3316265366501154
+    ],
+    [
+      "anchor_occ:TATA_tss",
+      2.1490489326291824
+    ],
+    [
+      "occ_sum:B_dimer",
+      2.0625725473369374
+    ],
+    [
+      "occ_sum:Extracted_GTCACGTG",
+      2.021636984584485
+    ],
+    [
+      "occ_max:C_weak",
+      1.6964580580822037
+    ],
+    [
+      "syn:A_anchor__B_dimer_d4_+-",
+      1.5722075992424405
+    ],
+    [
+      "occ_sum:A_anchor",
+      1.3586959145179172
+    ],
+    [
+      "anchor_occ:C_weak",
+      1.2507521549036784
+    ],
+    [
+      "syn:A_anchor__C_weak_d2_++",
+      1.024688545599763
+    ],
+    [
+      "syn:A_anchor__B_dimer_d6_++",
+      0.9225802647163912
+    ]
+  ],
+  "experiment_recommendations": [
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + TATA_tss (d=[13, 14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.8236,
+      "epistemic_bb1_vs_bb2": 0.9547,
+      "disagreement_ai_vs_bio": 1.6782,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + C_weak (d=[13, 14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.7676,
+      "epistemic_bb1_vs_bb2": 1.0104,
+      "disagreement_ai_vs_bio": 1.5107,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "B_dimer + B_dimer (d=[-2, -1, 0, 1])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.6904,
+      "epistemic_bb1_vs_bb2": 0.4808,
+      "disagreement_ai_vs_bio": 2.4929,
+      "biophys_post_var": 19.9977
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "C_weak + TATA_tss (d=[12, 13, 14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.6384,
+      "epistemic_bb1_vs_bb2": 0.9148,
+      "disagreement_ai_vs_bio": 1.5726,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "C_weak + C_weak (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.4685,
+      "epistemic_bb1_vs_bb2": 0.8163,
+      "disagreement_ai_vs_bio": 1.5998,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "A_anchor + A_anchor (d=[-2, -1, 0, 1])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.3671,
+      "epistemic_bb1_vs_bb2": 0.5537,
+      "disagreement_ai_vs_bio": 2.0236,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + A_anchor (d=[15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.2735,
+      "epistemic_bb1_vs_bb2": 0.8705,
+      "disagreement_ai_vs_bio": 1.2965,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + B_dimer (d=[12, 14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.2606,
+      "epistemic_bb1_vs_bb2": 0.7077,
+      "disagreement_ai_vs_bio": 1.609,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + E_adm (d=[15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.2484,
+      "epistemic_bb1_vs_bb2": 1.0193,
+      "disagreement_ai_vs_bio": 0.9738,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TATA_tss + D_softaff (d=[13, 14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 5.1722,
+      "epistemic_bb1_vs_bb2": 0.937,
+      "disagreement_ai_vs_bio": 1.0622,
+      "biophys_post_var": 20.0
+    }
+  ],
+  "active_design_cycle": {
+    "base_N500": {
+      "bio_test_r": 0.9794,
+      "bb1_test_r": 0.6672
+    },
+    "plus400_random": {
+      "bio_test_r": 0.9786,
+      "bb1_test_r": 0.6928
+    },
+    "plus400_designed": {
+      "bio_test_r": 0.9637,
+      "bb1_test_r": 0.8086
+    }
+  }
+}
