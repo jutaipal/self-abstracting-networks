@@ -220,3 +220,14 @@
 > can we actually make portraits, so excess individual human over others?
 
 - **Resulting commits:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `7cb5286` & `art`: `3896803` (Track Q Series IV Individual Excess Portraits 'Person i minus All Other Humans' using 240 other LFW humans as the statistical null across 39-40 multi-photo observations per subject, inverted strictly from random noise with zero single-photo filter and zero neural networks: Print 12 Serena Williams, Print 13 Junichiro Koizumi, Print 14 Donald Rumsfeld [all 2400x2400 @ 300 DPI] + Pure Differential Auras. All 3 are immediately recognizable visually and cleanly identified 3/3 by zero-NN 2x2-quadrant RI-MWS [0.60, 0.97, 1.00; 83.5% real held-out 4-class test acc vs 61.2% for 241k RGB-CNN]; unseen RGB-CNN identifies Excess Serena at 0.85 and lifts target prob 50x over non-targets for Koizumi/Rumsfeld. Scientifically confirms individuality lives in spatial/color displacement over shared human texture modes [0-1 spatially pooled modes vs 12 for Human vs Noise].)
+
+47. `2026-12-28T18:08:46Z`
+> they are kind of recognizable. But does the autoseed approach now, after the compression issues were fixed outperform other feature ID or classification methods? or provide orthogonal information?
+
+48. `2026-12-28T18:12:13Z`
+> why 17 parameter? the features should be discovered from the images, no?
+
+49. `2026-12-28T18:13:57Z`
+> yes please. can we test with larger training set, and make single image - all other humans like mona lisa or something
+
+- **Resulting commits:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `bbd78c5` & `art`: `f099c59` (Updated SCALE_HIERARCHY_REPORT.md with explicit supervised/unsupervised/total parameter accounting [MM-MWS-AS: 17 sup + 380 unsup = 397 total vs RI-MWS Raw 85 total vs CNN-Std 241,089 sup]; Track R larger-N Zero-Homology scaling N=100..2,400 across ALL 25 dog breeds tested on all 795 unseen-breed images: MM-MWS-AS leads at N=100 [0.656 vs 0.632], Helper leads N=300..1,200 [0.673/0.757/0.784] and cuts N=2,400 clean catastrophic errors 4.5%->2.7%, while CNN-Std climbs to 0.837 vs fixed scattering plateau 0.700/0.673, yet at N=2,400 MM-MWS-AS still halves Sphynx [4.0% vs 8.0%] & 90-deg rot [4.3% vs 7.3%] cat errors and rescues PGD 0.02/0.04 to 0.569/0.483 AUC [4.3%/9.0% cat err vs RI-MWS Raw 17.3%/37.7% & CNN 100%]; Track S Series V Print 15 Excess Mona Lisa [Y=1, 3.2x sfumato] & Print 16 Excess Girl with a Pearl Earring [Y=1 6.8x, BY=1 71.8x ultramarine turban] curated on origin/art.)
