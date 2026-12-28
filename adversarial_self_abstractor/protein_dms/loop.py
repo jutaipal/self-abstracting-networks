@@ -38,6 +38,7 @@ from .models_biophys import (
 from .models_e2e import (
     ProteinAttentionNet,
     ProteinDilatedCNN,
+    compute_dms_ai_advantage_weights,
     detect_residual_epistatic_pairs,
     extract_epistatic_pairs_from_rbb,
     predict_protein_nn,
@@ -155,12 +156,15 @@ def run_portfolio_and_whitening(
 
     print(f"\n[Compose] Selected backbone={'3-state' if use_three_state else '2-state'} (val_mse={cur_val_mse:.5f})")
 
-    # 4. Iterative Black-Box-to-Biophysics Self-Abstraction (extract pairs directly from r_BB's denoised epistasis!)
+    # 4. Iterative Black-Box-to-Biophysics Self-Abstraction (continuously weighted by AI-advantage over f_bio!)
+    p_bb2_tr = predict_protein_nn(f_bb2, tr_s, device=dev)
     for rnd in range(1, max_compose_rounds + 1):
-        tr_resid = tr_y - cur_model.predict(tr_s)
+        bio_tr_p = cur_model.predict(tr_s)
+        tr_resid = tr_y - bio_tr_p
+        ai_adv_w = compute_dms_ai_advantage_weights(tr_y, bio_tr_p, p_bb2_tr)
         cands = extract_epistatic_pairs_from_rbb(
             cur_rbb, tr_s, tr_resid, wt_seq, dist_matrix=dist_matrix,
-            contact_cutoff_A=contact_cutoff_A, min_pair_obs=3,
+            ai_adv_weights=ai_adv_w, contact_cutoff_A=contact_cutoff_A, min_pair_obs=3,
             top_k=pairs_per_round + len(active_pairs) + 8, device=dev,
         )
         new_pairs = [c["pair"] for c in cands if c["pair"] not in active_pairs][:pairs_per_round]

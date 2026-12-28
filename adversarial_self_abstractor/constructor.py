@@ -124,6 +124,35 @@ def audit_generative_gaps(
 
 # --------------------------------------------------------------------------- 2. Error Detectors on the E2E Feed
 
+def compute_continuous_ai_advantage(y, pred_bio, pred_ai, task="regression", tau=None) -> np.ndarray:
+    """Continuous per-example AI-advantage weight w_adv(x_i) >= 0 (no hard discrete threshold).
+
+    Measures how much BETTER the AI model classifies or predicts each data point x_i than f_bio:
+        delta_i = loss(y_i, f_bio(x_i)) - loss(y_i, f_AI(x_i))
+        w_adv(x_i) = softplus(delta_i / tau) / mean(...)
+    Automatically suppresses noisy outliers where BOTH models have large loss (delta_i ~ 0)
+    and focuses continuous feature extraction onto genuine mechanisms learned by the AI.
+    """
+    y_a = np.asarray(y, dtype=np.float64)
+    pb = np.asarray(pred_bio, dtype=np.float64)
+    pa = np.asarray(pred_ai, dtype=np.float64)
+    if task == "activity":
+        eps = 1e-6
+        p_b = np.clip(pb, eps, 1.0 - eps)
+        p_a = np.clip(pa, eps, 1.0 - eps)
+        loss_bio = -(y_a * np.log(p_b) + (1.0 - y_a) * np.log(1.0 - p_b))
+        loss_ai = -(y_a * np.log(p_a) + (1.0 - y_a) * np.log(1.0 - p_a))
+    else:
+        loss_bio = (y_a - pb) ** 2
+        loss_ai = (y_a - pa) ** 2
+    delta = loss_bio - loss_ai
+    scale = float(tau) if tau is not None else max(float(np.std(delta)), 1e-4)
+    z = np.clip(delta / scale, -20.0, 20.0)
+    # Numerically stable softplus(z) = log(1 + exp(z))
+    w = np.log1p(np.exp(-np.abs(z))) + np.maximum(z, 0.0)
+    return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
+
+
 def extract_missing_motif_from_e2e_feed(
     e2e_seqs,
     bio_seqs,
@@ -162,11 +191,13 @@ def extract_missing_motif_from_e2e_feed(
     existing_probs = [m["probs"] for m in gm["motifs"]]
 
     probs, _, pos_imp = critic_attributions(feed_critic, e2e_seqs, device=device)
-    thr_p = max(0.55, float(np.quantile(probs, 0.50)))
-    hi_idx = np.flatnonzero(probs >= thr_p)
-    if len(hi_idx) < 40:
-        hi_idx = np.arange(len(e2e_seqs))
-    scale = len(hi_idx) / max(len(bio_seqs), 1)
+    # Continuous critic log-odds advantage weights across ALL sequences (no hard discrete cutoff!)
+    p_clip = np.clip(probs.astype(np.float64), 1e-4, 1.0 - 1e-4)
+    logits = np.log(p_clip / (1.0 - p_clip))
+    w_seq = np.log1p(np.exp(-np.abs(logits))) + np.maximum(logits, 0.0)
+    w_seq = w_seq / max(float(np.mean(w_seq)), 1e-9)
+    total_w = float(np.sum(w_seq))
+    scale = total_w / max(len(bio_seqs), 1)
 
     bases = "ACGT"
     b2i = {b: i for i, b in enumerate(bases)}
@@ -175,7 +206,10 @@ def extract_missing_motif_from_e2e_feed(
     for k in k_values:
         attr_scores = Counter()
         e2e_cnt = Counter()
-        for r in hi_idx:
+        for r in range(len(e2e_seqs)):
+            wr = float(w_seq[r])
+            if wr < 0.05:
+                continue
             s = e2e_seqs[r]
             mk = e2e_masks[r]
             imp = pos_imp[r]
@@ -187,8 +221,8 @@ def extract_missing_motif_from_e2e_feed(
                 if "N" in sub:
                     continue
                 ck = _canon_kmer(sub, stranded=stranded)
-                w_imp = float(np.sum(np.maximum(imp[i : i + k], 0.0)))
-                e2e_cnt[ck] += 1
+                w_imp = wr * float(np.sum(np.maximum(imp[i : i + k], 0.0)))
+                e2e_cnt[ck] += wr
                 attr_scores[ck] += w_imp
 
         bio_cnt = Counter()
@@ -229,6 +263,7 @@ def extract_missing_motif_from_e2e_feed(
         rc_seed = _rc_str(seed_k)
         max_mm = 1 if k >= 7 else 0
         for r, s in enumerate(e2e_seqs):
+            wr = float(w_seq[r])
             mk = e2e_masks[r]
             L = len(s)
             i = flank
@@ -243,13 +278,13 @@ def extract_missing_motif_from_e2e_feed(
                     continue
                 if _hamming(sub, seed_k) <= max_mm:
                     for j, ch in enumerate(ext):
-                        counts[b2i[ch], j] += 1.0
+                        counts[b2i[ch], j] += wr
                     n_inst += 1
                     i += k
                 elif (not stranded) and _hamming(sub, rc_seed) <= max_mm:
                     rext = _rc_str(ext)
                     for j, ch in enumerate(rext):
-                        counts[b2i[ch], j] += 1.0
+                        counts[b2i[ch], j] += wr
                     n_inst += 1
                     i += k
                 else:

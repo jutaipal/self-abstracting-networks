@@ -20,6 +20,7 @@ A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black 
    - **Residual Black-Box Hunter $r_{\text{BB}}(X) \to Y - f_{\text{bio}}(X)$:**
      - Regression: $R^2_{\text{test}}(Y - f_{\text{bio}}(X),\; r_{\text{BB}}(X)) \to 0.00$ (`blackbox_var_fraction_remaining` $\to 0$).
      - Binary activity: $\Delta\text{AUROC} = \text{AUROC}(\text{logit}(f_{\text{bio}}) + r_{\text{BB}}) - \text{AUROC}(f_{\text{bio}}) \to 0.00$.
+   - **Continuous AI-Advantage Residual Targeting (never discrete-only):** Always inspect *which data points the AI classifies or predicts strictly better than the biophysical model* using a **continuous per-example advantage weight** $w_{\text{adv}}(x_i) = \operatorname{softplus}((\ell(y_i, f_{\text{bio}}(x_i)) - \ell(y_i, f_{\text{AI}}(x_i))) / \tau)$ (or continuous critic log-odds margin for $P(X)$). This automatically suppresses noisy points where *both* models fail and concentrates feature extraction onto genuine missing mechanisms. Extract features **continuously** (advantage-weighted soft PWMs/ADMs, continuous energy/shape fields, smooth spacing kernels, low-rank SVD/differentiable updates) rather than relying solely on hard binary cutoffs or discrete k-mer counts.
    - **1-bp Variant-Effect Prediction (VEP):** matches or beats end-to-end baselines with low neutral-flank false-positive clutter.
 
 3. **When You Hit a Data Wall (Not a Model Wall) — Optimal Experimental Design:**

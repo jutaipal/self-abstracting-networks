@@ -303,27 +303,48 @@ def detect_residual_epistatic_pairs(
     return scored[:top_k]
 
 
+def compute_dms_ai_advantage_weights(tr_y, bio_tr_pred, ai_tr_pred, tau: float | None = None) -> np.ndarray:
+    """Continuous per-mutant AI-advantage weight w_adv(x_i) >= 0 (train-only, no discrete cutoff).
+
+    Up-weights mutants where the AI model predicts strictly better than f_bio:
+        delta_i = (y_i - f_bio(x_i))^2 - (y_i - f_AI(x_i))^2
+        w_adv(x_i) = softplus(delta_i / tau) / mean(...)
+    Automatically down-weights noisy experimental outliers where BOTH models have large error!
+    """
+    y_a = np.asarray(tr_y, dtype=np.float64)
+    eb = (y_a - np.asarray(bio_tr_pred, dtype=np.float64)) ** 2
+    ea = (y_a - np.asarray(ai_tr_pred, dtype=np.float64)) ** 2
+    delta = eb - ea
+    scale = float(tau) if tau is not None else max(float(np.std(delta)), 1e-4)
+    z = np.clip(delta / scale, -20.0, 20.0)
+    w = np.log1p(np.exp(-np.abs(z))) + np.maximum(z, 0.0)
+    return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
+
+
 def extract_epistatic_pairs_from_rbb(
     r_bb,
     tr_seqs,
     tr_residuals,
     wt_seq: str,
     dist_matrix: np.ndarray | None = None,
+    ai_adv_weights: np.ndarray | None = None,
     contact_cutoff_A: float = 8.5,
     min_pair_obs: int = 3,
     top_k: int = 16,
     device=None,
 ):
-    """True Black-Box-to-Biophysics Self-Abstraction: extract residue pairs directly from r_BB!
+    """True Black-Box-to-Biophysics Self-Abstraction: extract residue pairs continuously from r_BB!
 
     For every training double mutant x_{ij}, evaluates r_BB's exact denoised pairwise epistasis:
         eps_BB(i, j) = r_BB(x_{ij}) - r_BB(x_i) - r_BB(x_j) + r_BB(wt)
-    Strictly train-only (zero val/test leakage). Combines r_BB's denoised pairwise interaction
-    energy with raw train residual SNR and gentle 3D contact proximity prior.
+    and weights each mutant continuously by `ai_adv_weights[r]` (how much better the AI predicts
+    mutant r than f_bio, filtering out experimental noise outliers where both fail!).
+    Strictly train-only (zero val/test leakage).
     """
     from .encoding import apply_mutations
 
     idx, is_mut = encode_aa_delta_indices(tr_seqs, wt_seq)
+    w_all = np.ones(len(tr_seqs), dtype=np.float64) if ai_adv_weights is None else np.asarray(ai_adv_weights, dtype=np.float64)
     dbl_rows = []
     single_needed = {wt_seq}
     dbl_info = []
@@ -337,7 +358,7 @@ def extract_epistatic_pairs_from_rbb(
         single_needed.add(si)
         single_needed.add(sj)
         dbl_rows.append(r)
-        dbl_info.append((i, j, tr_seqs[r], si, sj, float(tr_residuals[r])))
+        dbl_info.append((i, j, tr_seqs[r], si, sj, float(tr_residuals[r]), float(w_all[r])))
 
     if not dbl_info:
         return detect_residual_epistatic_pairs(
@@ -354,11 +375,13 @@ def extract_epistatic_pairs_from_rbb(
 
     pair_bb_eps = {}
     pair_raw = {}
-    for (i, j, _, si, sj, raw_r), dp in zip(dbl_info, d_preds):
+    pair_w = {}
+    for (i, j, _, si, sj, raw_r, wr), dp in zip(dbl_info, d_preds):
         eps = float(dp) - float(s_pred_map[si]) - float(s_pred_map[sj]) + wt_p
         key = (i, j)
         pair_bb_eps.setdefault(key, []).append(eps)
         pair_raw.setdefault(key, []).append(raw_r)
+        pair_w.setdefault(key, []).append(wr)
 
     base_rms = float(np.sqrt(np.mean(np.asarray(tr_residuals) ** 2))) + 1e-6
     all_eps = np.concatenate([np.asarray(v) for v in pair_bb_eps.values()])
@@ -370,9 +393,14 @@ def extract_epistatic_pairs_from_rbb(
             continue
         ev = np.asarray(eps_vals, dtype=float)
         rv = np.asarray(pair_raw[(i, j)], dtype=float)
-        bb_snr = (float(np.sqrt(np.mean(ev ** 2))) / eps_rms_global) * np.sqrt(min(len(ev), 25))
-        raw_snr = (float(np.sqrt(np.mean(rv ** 2))) / base_rms) * np.sqrt(min(len(rv), 25))
-        # Weight r_BB's denoised epistasis (65%) + raw train residual (35%)
+        wv = np.maximum(np.asarray(pair_w[(i, j)], dtype=float), 1e-6)
+        w_sum = float(np.sum(wv))
+        # Continuous AI-advantage weighted RMS for both r_BB epistasis and raw residual!
+        ev_wrms = float(np.sqrt(np.sum(wv * (ev ** 2)) / w_sum))
+        rv_wrms = float(np.sqrt(np.sum(wv * (rv ** 2)) / w_sum))
+        eff_n = min(w_sum, 25.0)
+        bb_snr = (ev_wrms / eps_rms_global) * np.sqrt(eff_n)
+        raw_snr = (rv_wrms / base_rms) * np.sqrt(eff_n)
         comb = 0.65 * bb_snr + 0.35 * raw_snr
         dist = float(dist_matrix[i, j]) if dist_matrix is not None else float("nan")
         if dist_matrix is not None:
@@ -382,8 +410,8 @@ def extract_epistatic_pairs_from_rbb(
         scored.append({
             "pair": (i, j),
             "score": float(comb * prox_mult),
-            "rbb_eps_rms": round(float(np.sqrt(np.mean(ev ** 2))), 4),
-            "raw_resid_rms": round(float(np.sqrt(np.mean(rv ** 2))), 4),
+            "rbb_eps_rms": round(ev_wrms, 4),
+            "raw_resid_rms": round(rv_wrms, 4),
             "n_obs": len(ev),
             "dist_A": round(dist, 2) if np.isfinite(dist) else None,
         })

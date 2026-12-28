@@ -62,7 +62,8 @@ Read `iter_XX.json` and `summary.json`:
 2. **Is `Gap 2` (`keep_features vs G_bio`) $\gg 0.55$?**
    - Check pairwise spacing/orientation JS, co-occurrence MAE, affinity KS, negative-$d$ overlaps, or higher-order (3+ site) clustering / 3D steric clashes (`TFin3D` `.pfmc2`/`.admc2`).
 3. **Is `residual_hunter` still non-empty (`residual_test_r2 > 0.03` or `residual_delta_auroc > 0.015`)?**
-   - Inspect `r_BB` attributions (`critic_attributions`) on validation sequences to see which nonlinear/cooperative/positional/steric effects `f_bio` lacks.
+   - Compute the **continuous per-example AI-advantage weight** $w_{\text{adv}}(x_i) = \operatorname{softplus}((\ell(y_i, f_{\text{bio}}(x_i)) - \ell(y_i, f_{\text{AI}}(x_i))) / \tau)$ on the **train split** to pinpoint the exact data points where the AI outperforms `f_bio` (filtering out measurement-noise outliers where both fail!).
+   - Extract features **continuously** from those advantage-weighted examples (soft `w_adv`-weighted attribution PWMs/ADMs, continuous spacing/shape/contact-energy fields, low-rank differentiable residual factorizations — not just hard discrete thresholds or discrete k-mer buckets).
 
 ---
 

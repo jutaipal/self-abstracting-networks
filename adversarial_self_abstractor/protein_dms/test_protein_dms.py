@@ -116,3 +116,19 @@ def test_mdl_compression_batch_eig_and_cli_dms_parser():
 
     args = build_parser().parse_args(["dms", "--dataset", "x.csv", "--out", "out_dir", "--span", "1:22"])
     assert args.cmd == "dms" and args.span == "1:22" and not args.no_compress
+
+
+def test_continuous_ai_advantage_filters_noise_outliers():
+    from adversarial_self_abstractor.constructor import compute_continuous_ai_advantage
+    from adversarial_self_abstractor.protein_dms.models_e2e import compute_dms_ai_advantage_weights
+
+    # Point 0: AI nails it, bio fails (true missing mechanism -> highest weight!)
+    # Point 1: BOTH fail equally (noisy outlier -> low weight!)
+    # Point 2: bio beats AI (lowest weight!)
+    y = np.array([2.0, 2.0, 2.0])
+    pred_bio = np.array([0.0, 0.0, 2.0])
+    pred_ai = np.array([2.0, 0.0, 0.0])
+    w_dna = compute_continuous_ai_advantage(y, pred_bio, pred_ai, task="regression")
+    w_dms = compute_dms_ai_advantage_weights(y, pred_bio, pred_ai)
+    assert w_dna[0] > w_dna[1] > w_dna[2] > 0.0
+    assert w_dms[0] > w_dms[1] > w_dms[2] > 0.0
