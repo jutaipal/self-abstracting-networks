@@ -12,9 +12,13 @@ if str(_SAN_ROOT) not in sys.path:
     sys.path.insert(0, str(_SAN_ROOT))
 
 from adversarial_self_abstractor.autoseed_md import (
+    analyze_protein_3d_voxels,
     autoseed_md_basins,
     compute_basin_lifetimes_and_msm,
+    compute_local_residue_frame_3d,
     decompose_within_voxel_thermodynamics,
+    kabsch_align_trajectory,
+    mist_entropy_correction,
     pairwise_mi_correction,
     voxelize_trajectory,
 )
@@ -165,3 +169,56 @@ def test_twin_boltzmann_product_sigmoid_beats_single_sigmoid_on_3state_protein()
         f"Twin-Boltzmann should strictly beat single sigmoid on 3-state landscape: twin={r_twin['val_r2']}, single={r_single['val_r2']}"
     )
     assert r_twin["mdl_bits"] < r_single["mdl_bits"] - 0.5
+
+
+def test_protein_3d_voxel_kabsch_local_frame_and_mist():
+    """Verify SE(3) Kabsch alignment, det-1 local (N, CA, C) 3D frame, 3D rotamer Autoseed discovery,
+    and MIST pairwise coupling recovery on a synthetic tumbling 3-residue 3D protein trajectory."""
+    rng = np.random.default_rng(11)
+    T = 1200
+    # 3 residues, 4 atoms each (N, CA, C, SC_tip) = 12 atoms
+    base = np.zeros((12, 3), dtype=np.float64)
+    specs = []
+    for r in range(3):
+        cx = r * 3.8
+        base[4 * r + 0] = [cx - 1.2, 0.8, 0.0]   # N
+        base[4 * r + 1] = [cx, 0.0, 0.0]         # CA
+        base[4 * r + 2] = [cx + 1.2, 0.8, 0.0]   # C
+        base[4 * r + 3] = [cx, -1.5, 0.0]        # SC tip
+        specs.append({
+            "res_idx": r + 1, "label": f"V{r+1}",
+            "n_idx": 4 * r + 0, "ca_idx": 4 * r + 1, "c_idx": 4 * r + 2, "sc_indices": [4 * r + 3],
+        })
+
+    # Residue 0 & 1 are strongly coupled 2-state 3D rotamer switches; Residue 2 is rigid single-state
+    state = np.zeros(T, dtype=np.int64)
+    for t in range(1, T):
+        state[t] = 1 - state[t - 1] if rng.random() < 0.04 else state[t - 1]
+
+    coords = np.zeros((T, 12, 3), dtype=np.float64)
+    energies = np.zeros(T, dtype=np.float64)
+    for t in range(T):
+        c = base + rng.normal(0.0, 0.08, size=(12, 3))
+        if state[t] == 1:
+            c[3] += np.array([0.0, 0.0, 2.2])   # Res 0 jumps 2.2 A in 3D
+            c[7] += np.array([0.0, 0.0, 2.2])   # Res 1 coupled jump!
+        # Apply random global SE(3) rotation + translation (tumbling in solution!)
+        A = rng.normal(size=(3, 3))
+        Q, _ = np.linalg.qr(A)
+        if np.linalg.det(Q) < 0:
+            Q[:, 0] *= -1.0
+        shift = rng.uniform(-10.0, 10.0, size=3)
+        coords[t] = c @ Q.T + shift
+        energies[t] = -10.0 + (0.4 if state[t] == 1 else 0.0) + rng.normal(0.0, 0.2)
+
+    aligned = kabsch_align_trajectory(coords, np.array([1, 5, 9]))
+    out = analyze_protein_3d_voxels(aligned, energies, specs, dt_ps=1.0, kBT=0.596, seed=0)
+
+    # Res 0 & 1 must each autonomously discover 2 3D rotamer basins; rigid Res 2 discovers 1!
+    sc_basins = {r["label"]: r["n_basins"] for r in out["sidechain_per_residue"]}
+    assert sc_basins["V1"] == 2 and sc_basins["V2"] == 2 and sc_basins["V3"] == 1, f"Unexpected 3D basins: {sc_basins}"
+    # MIST must identify (V1, V2) as the #1 coupled pair and subtract positive mutual information!
+    top_pair = out["sidechain_mist"]["top_pairs"][0]
+    assert {top_pair["label_i"], top_pair["label_j"]} == {"V1", "V2"}, f"Expected V1-V2 top MIST pair, got {top_pair}"
+    assert out["sidechain_mist"]["mist_gauss_nats"] > 0.8, f"Expected strong MIST coupling, got {out['sidechain_mist']}"
+

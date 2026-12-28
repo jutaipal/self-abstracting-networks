@@ -433,3 +433,318 @@ def pairwise_mi_correction(voxels: np.ndarray, pairs: list[tuple[int, int]] | No
         mi_map[(i, j)] = round(mi, 4)
         total_mi += mi
     return {"pair_mi_nats": mi_map, "total_pair_mi_nats": round(total_mi, 4)}
+
+
+# ---------------------------------------------------------------------------
+# Protein 3D-Voxel Autoseed-MD + MIST (Maximum Information Spanning Tree)
+# ---------------------------------------------------------------------------
+
+
+def kabsch_align_trajectory(coords: np.ndarray, align_indices: np.ndarray) -> np.ndarray:
+    """Exact SE(3) Kabsch superposition of `(T, N, 3)` trajectory onto frame 0 using `align_indices`."""
+    X = np.asarray(coords, dtype=np.float64)
+    idx = np.asarray(align_indices, dtype=np.int64)
+    ref_sub = X[0, idx]
+    ref_com = ref_sub.mean(axis=0)
+    P = ref_sub - ref_com  # (M, 3)
+
+    aligned = np.empty_like(X)
+    aligned[0] = X[0] - ref_com
+    for t in range(1, X.shape[0]):
+        sub = X[t, idx]
+        com = sub.mean(axis=0)
+        Q = sub - com
+        H = Q.T @ P
+        U, _, Vt = np.linalg.svd(H)
+        d_sign = np.linalg.det(Vt.T @ U.T)
+        D = np.diag([1.0, 1.0, -1.0 if d_sign < 0.0 else 1.0])
+        R = Vt.T @ D @ U.T
+        aligned[t] = (X[t] - com) @ R.T
+    return aligned
+
+
+def compute_local_residue_frame_3d(
+    coords: np.ndarray,
+    n_idx: int,
+    ca_idx: int,
+    c_idx: int,
+    target_indices: list[int],
+) -> np.ndarray:
+    """Project target atom(s) centroid into the exact right-handed `(N, Cα, C)` local 3D frame (det J = 1).
+
+    Removes both global rigid-body tumbling AND local backbone drift so side-chain conformations
+    form crisp 3D Cartesian clouds (in Å) directly suitable for 3D Autoseed voxelization.
+    """
+    X = np.asarray(coords, dtype=np.float64)
+    r_n = X[:, n_idx, :]
+    r_ca = X[:, ca_idx, :]
+    r_c = X[:, c_idx, :]
+    r_tgt = X[:, target_indices, :].mean(axis=1)  # (T, 3)
+
+    v1 = r_n - r_ca
+    e1 = v1 / np.maximum(np.linalg.norm(v1, axis=1, keepdims=True), 1e-12)
+    v2 = r_c - r_ca
+    v2_orth = v2 - np.sum(v2 * e1, axis=1, keepdims=True) * e1
+    e2 = v2_orth / np.maximum(np.linalg.norm(v2_orth, axis=1, keepdims=True), 1e-12)
+    e3 = np.cross(e1, e2)
+
+    rel = r_tgt - r_ca
+    x_loc = np.sum(rel * e1, axis=1)
+    y_loc = np.sum(rel * e2, axis=1)
+    z_loc = np.sum(rel * e3, axis=1)
+    return np.stack([x_loc, y_loc, z_loc], axis=1)
+
+
+def mist_entropy_correction(
+    coords_3d_list: list[np.ndarray],
+    basin_matrix: np.ndarray | None = None,
+    labels: list[str] | None = None,
+) -> dict:
+    """Maximum Information Spanning Tree (MIST) pairwise mutual-information correction across 3D sites.
+
+    Computes exact 3D Gaussian mutual information `I_gauss(i; j) = 0.5 * ln(det(S_i) det(S_j) / det(S_ij))`
+    (plus discrete 3D-basin MI `I_basin(b_i; b_j)` when provided) and extracts the Maximum Spanning Tree
+    via Kruskal's algorithm, yielding a guaranteed information-theoretic upper-bound entropy correction:
+      S_MIST = sum_i S_i - sum_{(i,j) in MST} I(i; j).
+    """
+    n = len(coords_3d_list)
+    if n <= 1:
+        return {"mist_gauss_nats": 0.0, "mist_basin_nats": 0.0, "top_pairs": [], "mst_edges": []}
+
+    # Precompute 3x3 covariances and log-determinants for each site
+    centered = [np.asarray(c, dtype=np.float64) - np.mean(c, axis=0, keepdims=True) for c in coords_3d_list]
+    T = centered[0].shape[0]
+    covs = [(c.T @ c) / max(T - 1, 1) + 1e-8 * np.eye(c.shape[1]) for c in centered]
+    logdets = [float(np.linalg.slogdet(S)[1]) for S in covs]
+
+    edges = []
+    basin_edges = []
+    for i in range(n):
+        ci = centered[i]
+        for j in range(i + 1, n):
+            cj = centered[j]
+            cij = (ci.T @ cj) / max(T - 1, 1)
+            S_ij = np.block([[covs[i], cij], [cij.T, covs[j]]])
+            sign, ld_ij = np.linalg.slogdet(S_ij)
+            mi_g = max(0.0, 0.5 * (logdets[i] + logdets[j] - float(ld_ij))) if sign > 0 else 0.0
+            edges.append((mi_g, i, j))
+            if basin_matrix is not None:
+                bi = basin_matrix[:, i]
+                bj = basin_matrix[:, j]
+                # Fast discrete MI only when both sites actually have >=2 states
+                if int(bi.max()) > 0 and int(bj.max()) > 0:
+                    c1 = Counter(bi.tolist())
+                    c2 = Counter(bj.tolist())
+                    c12 = Counter(zip(bi.tolist(), bj.tolist()))
+                    mi_b = 0.0
+                    for (a, b), cnt in c12.items():
+                        pab = cnt / float(T)
+                        mi_b += pab * math.log(max(pab / max((c1[a] / T) * (c2[b] / T), 1e-15), 1e-15))
+                    mi_b = max(0.0, mi_b)
+                else:
+                    mi_b = 0.0
+                basin_edges.append((mi_b, i, j))
+
+    def _kruskal_mst(edge_list):
+        parent = list(range(n))
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        mst = []
+        tot = 0.0
+        for w, u, v in sorted(edge_list, key=lambda x: -x[0]):
+            ru, rv = find(u), find(v)
+            if ru != rv:
+                parent[ru] = rv
+                mst.append((w, u, v))
+                tot += w
+                if len(mst) == n - 1:
+                    break
+        return tot, mst
+
+    mist_g, mst_g = _kruskal_mst(edges)
+    mist_b, _ = _kruskal_mst(basin_edges) if basin_edges else (0.0, [])
+
+    lbl = labels if labels is not None else [str(i) for i in range(n)]
+    top_pairs = [
+        {"i": int(i), "j": int(j), "label_i": lbl[i], "label_j": lbl[j], "mi_gauss_nats": round(float(w), 4)}
+        for w, i, j in sorted(edges, key=lambda x: -x[0])[:15]
+    ]
+    mst_summary = [
+        {"i": int(i), "j": int(j), "label_i": lbl[i], "label_j": lbl[j], "mi_gauss_nats": round(float(w), 4)}
+        for w, i, j in mst_g[:15]
+    ]
+    return {
+        "mist_gauss_nats": round(float(mist_g), 4),
+        "mist_basin_nats": round(float(mist_b), 4),
+        "top_pairs": top_pairs,
+        "mst_edges": mst_summary,
+    }
+
+
+def _block_se(x: np.ndarray, n_blocks: int = 8) -> float:
+    """Block-averaged standard error accounting for MD time autocorrelation."""
+    arr = np.asarray(x, dtype=np.float64)
+    n = len(arr)
+    if n < 2 * n_blocks:
+        return float(np.std(arr) / max(math.sqrt(n), 1.0)) if n > 1 else 0.0
+    bsize = n // n_blocks
+    means = [float(np.mean(arr[k * bsize : (k + 1) * bsize])) for k in range(n_blocks)]
+    return float(np.std(means, ddof=1) / math.sqrt(n_blocks))
+
+
+def analyze_protein_3d_voxels(
+    coords_aligned: np.ndarray,
+    energies_kcal: np.ndarray,
+    residue_specs: list[dict],
+    dt_ps: float = 1.0,
+    kBT: float = 0.59616,
+    backbone_voxel_A: float = 0.40,
+    sidechain_voxel_A: float = 0.35,
+    min_peak_frac: float = 0.015,
+    entropy_method: str = "quasi_harmonic",
+    seed: int = 0,
+) -> dict:
+    """Full hierarchical 3D-Voxel Autoseed-MD analysis of an all-atom protein trajectory.
+
+    Each `residue_specs[i]` dict must contain:
+      `{"res_idx": int, "label": str, "n_idx": int, "ca_idx": int, "c_idx": int, "sc_indices": list[int]}`
+
+    Decomposes every residue into:
+      1. Backbone 3D Cartesian voxels (Cα in Kabsch-aligned global frame),
+      2. Side-chain 3D Cartesian voxels (distal heavy-atom centroid in exact det-1 `(N, Cα, C)` frame),
+    discovers exact 3D metastable basins (zero arbitrary k), residence lifetimes, within-3D-voxel
+    entropy (`S_qh` AND `S_knn`), conditional enthalpy `<H>_b`, thermodynamic self-consistency audits,
+    and MIST pairwise mutual-information entropy correction across all residues.
+    """
+    X = np.asarray(coords_aligned, dtype=np.float64)
+    E = np.asarray(energies_kcal, dtype=np.float64)
+    T = X.shape[0]
+    min_pk = max(12, int(round(min_peak_frac * T)))
+
+    def _run_3d_site(r3: np.ndarray, vox_A: float, site_seed: int):
+        lo = np.min(r3, axis=0) - 0.5 * vox_A
+        hi = np.max(r3, axis=0) + 0.5 * vox_A
+        span = np.maximum(hi - lo, vox_A * 3.0)
+        n_bins = [max(4, min(32, int(math.ceil(s / vox_A)))) for s in span]
+        bounds = [(float(lo[d]), float(lo[d] + n_bins[d] * vox_A)) for d in range(3)]
+        vox, _, _ = voxelize_trajectory(r3, bounds=bounds, n_bins=n_bins, periodic=False)
+        bas = autoseed_md_basins(vox, n_bins=n_bins, periodic=False, min_peak_count=min_pk, smooth_radius=1, merge_radius=2)
+        kin = compute_basin_lifetimes_and_msm(bas["basin_ids"], dt=dt_ps, lag=1)
+        th = decompose_within_voxel_thermodynamics(
+            r3, E, bas["basin_ids"], bounds=bounds, periodic=False, kBT=kBT,
+            entropy_method=entropy_method, seed=site_seed,
+        )
+        # Also record k-NN total entropy alongside QH to measure within-3D-voxel anharmonicity!
+        pops = np.array([b["population"] for b in th["per_basin"]], dtype=np.float64)
+        pops = pops / max(float(pops.sum()), 1e-12)
+        s_knn_avg = float(np.sum(pops * np.array([b["S_within_knn"] for b in th["per_basin"]], dtype=np.float64)))
+        th["S_total_knn"] = round(float(th["S_macro"] + s_knn_avg), 4)
+        return bas, kin, th
+
+    bb_coords_list = []
+    bb_basin_cols = []
+    bb_labels = []
+    bb_results = []
+
+    sc_coords_list = []
+    sc_basin_cols = []
+    sc_labels = []
+    sc_results = []
+
+    for i, sp in enumerate(residue_specs):
+        lbl = sp["label"]
+        # 1. Global-frame backbone Cα 3D trajectory
+        r_ca = X[:, sp["ca_idx"], :]
+        bas_b, kin_b, th_b = _run_3d_site(r_ca, backbone_voxel_A, seed + 17 * i)
+        bb_coords_list.append(r_ca)
+        bb_basin_cols.append(bas_b["basin_ids"])
+        bb_labels.append(lbl)
+        bb_results.append({
+            "res_idx": sp["res_idx"],
+            "label": lbl,
+            "n_basins": bas_b["n_basins"],
+            "S_macro": th_b["S_macro"],
+            "S_within_qh": th_b["S_within_avg"],
+            "S_total_qh": th_b["S_total"],
+            "S_total_knn": th_b["S_total_knn"],
+            "mean_lifetime_ps": round(float(np.mean([k["mean_lifetime"] for k in kin_b["basin_kinetics"]])), 2),
+            "rmsf_A": round(float(np.sqrt(np.mean(np.sum((r_ca - r_ca.mean(axis=0)) ** 2, axis=1)))), 3),
+        })
+
+        # 2. Local (N, Cα, C)-frame side-chain 3D trajectory (skip GLY with no side-chain heavy atoms)
+        if sp["sc_indices"]:
+            r_sc = compute_local_residue_frame_3d(X, sp["n_idx"], sp["ca_idx"], sp["c_idx"], sp["sc_indices"])
+            bas_s, kin_s, th_s = _run_3d_site(r_sc, sidechain_voxel_A, seed + 1000 + 17 * i)
+            sc_coords_list.append(r_sc)
+            sc_basin_cols.append(bas_s["basin_ids"])
+            sc_labels.append(lbl)
+            sc_results.append({
+                "res_idx": sp["res_idx"],
+                "label": lbl,
+                "n_basins": bas_s["n_basins"],
+                "S_macro": th_s["S_macro"],
+                "S_within_qh": th_s["S_within_avg"],
+                "S_total_qh": th_s["S_total"],
+                "S_total_knn": th_s["S_total_knn"],
+                "max_self_consistency_err_kcal": th_s["max_self_consistency_err"],
+                "self_consistency_pairs": th_s["self_consistency_pairs"],
+                "per_basin": th_s["per_basin"],
+                "kinetics": kin_s["basin_kinetics"],
+                "mean_lifetime_ps": round(float(np.mean([k["mean_lifetime"] for k in kin_s["basin_kinetics"]])), 2),
+            })
+
+    bb_basin_mat = np.stack(bb_basin_cols, axis=1) if bb_basin_cols else np.zeros((T, 0), dtype=np.int64)
+    sc_basin_mat = np.stack(sc_basin_cols, axis=1) if sc_basin_cols else np.zeros((T, 0), dtype=np.int64)
+
+    bb_mist = mist_entropy_correction(bb_coords_list, bb_basin_mat, bb_labels)
+    sc_mist = mist_entropy_correction(sc_coords_list, sc_basin_mat, sc_labels)
+
+    s_bb_1st_qh = float(sum(r["S_total_qh"] for r in bb_results))
+    s_bb_1st_knn = float(sum(r["S_total_knn"] for r in bb_results))
+    s_sc_1st_qh = float(sum(r["S_total_qh"] for r in sc_results))
+    s_sc_1st_knn = float(sum(r["S_total_knn"] for r in sc_results))
+
+    s_bb_mist_qh = s_bb_1st_qh - bb_mist["mist_gauss_nats"]
+    s_bb_mist_knn = s_bb_1st_knn - bb_mist["mist_gauss_nats"]
+    s_sc_mist_qh = s_sc_1st_qh - sc_mist["mist_gauss_nats"]
+    s_sc_mist_knn = s_sc_1st_knn - sc_mist["mist_gauss_nats"]
+
+    s_tot_qh = s_bb_mist_qh + s_sc_mist_qh
+    s_tot_knn = s_bb_mist_knn + s_sc_mist_knn
+    H_mean = float(np.mean(E))
+    H_se = _block_se(E, n_blocks=8)
+
+    multi_state_sc = [r for r in sc_results if r["n_basins"] >= 2]
+    multi_state_sc.sort(key=lambda r: (-r["n_basins"], -r["S_macro"]))
+
+    return {
+        "n_frames": int(T),
+        "n_residues": len(residue_specs),
+        "n_sidechain_sites": len(sc_results),
+        "n_multistate_sidechains": len(multi_state_sc),
+        "kBT_kcal": round(float(kBT), 5),
+        "H_mean_kcal": round(H_mean, 3),
+        "H_se_kcal": round(H_se, 3),
+        "S_backbone_1st_qh_nats": round(s_bb_1st_qh, 3),
+        "S_backbone_mist_corr_nats": round(bb_mist["mist_gauss_nats"], 3),
+        "S_backbone_mist_qh_nats": round(s_bb_mist_qh, 3),
+        "S_sidechain_1st_qh_nats": round(s_sc_1st_qh, 3),
+        "S_sidechain_mist_corr_nats": round(sc_mist["mist_gauss_nats"], 3),
+        "S_sidechain_mist_qh_nats": round(s_sc_mist_qh, 3),
+        "S_total_3d_mist_qh_nats": round(s_tot_qh, 3),
+        "S_total_3d_mist_knn_nats": round(s_tot_knn, 3),
+        "TS_total_3d_mist_qh_kcal": round(kBT * s_tot_qh, 3),
+        "TS_total_3d_mist_knn_kcal": round(kBT * s_tot_knn, 3),
+        "F_total_qh_kcal": round(H_mean - kBT * s_tot_qh, 3),
+        "F_total_knn_kcal": round(H_mean - kBT * s_tot_knn, 3),
+        "backbone_mist": bb_mist,
+        "sidechain_mist": sc_mist,
+        "top_multistate_sidechains": multi_state_sc[:12],
+        "backbone_per_residue": bb_results,
+        "sidechain_per_residue": sc_results,
+    }

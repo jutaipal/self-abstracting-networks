@@ -120,3 +120,7 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 52. > OK, add the twin-boltzmann and start with this
 
 53. > OK, please add as candidate solver
+
+54. > OK, but is it beginning to work? for enthalpy and entropy or only one?
+
+55. > OK, push this and try with protein 3D voxels

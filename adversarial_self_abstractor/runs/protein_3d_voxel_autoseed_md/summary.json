@@ -1,0 +1,1350 @@
+{
+  "exp1_tripeptide_GVG_2ns": {
+    "elapsed_s": 90.08,
+    "n_basins": 3,
+    "thermo": {
+      "H_total": -187.8572,
+      "S_macro": 0.8705,
+      "S_within_avg": -2.5277,
+      "S_total": -1.6573,
+      "F_gibbs": -186.8692,
+      "F_partition_lse": -187.0794,
+      "max_self_consistency_err": 1.4836,
+      "self_consistency_pairs": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "dF_occ": 0.2654,
+          "dF_thermo": 0.1047,
+          "abs_err": 0.1607
+        },
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "dF_occ": 1.2726,
+          "dF_thermo": -0.211,
+          "abs_err": 1.4836
+        }
+      ],
+      "per_basin": [
+        {
+          "basin": 0,
+          "count": 2274,
+          "population": 0.5685,
+          "enthalpy_H": -187.8354,
+          "S_within_qh": -2.451,
+          "S_within_knn": -2.5099,
+          "S_within_used": -2.451,
+          "F_basin": -186.3742
+        },
+        {
+          "basin": 1,
+          "count": 1457,
+          "population": 0.36425,
+          "enthalpy_H": -187.8404,
+          "S_within_qh": -2.635,
+          "S_within_knn": -2.6632,
+          "S_within_used": -2.635,
+          "F_basin": -186.2695
+        },
+        {
+          "basin": 2,
+          "count": 269,
+          "population": 0.06725,
+          "enthalpy_H": -188.1321,
+          "S_within_qh": -2.5948,
+          "S_within_knn": -2.6683,
+          "S_within_used": -2.5948,
+          "F_basin": -186.5852
+        }
+      ]
+    },
+    "kinetics": [
+      {
+        "basin": 0,
+        "population": 0.5685,
+        "n_visits": 16,
+        "mean_lifetime": 71.062,
+        "median_lifetime": 0.75,
+        "self_stay_prob": 0.993
+      },
+      {
+        "basin": 1,
+        "population": 0.36425,
+        "n_visits": 6,
+        "mean_lifetime": 121.417,
+        "median_lifetime": 146.75,
+        "self_stay_prob": 0.9966
+      },
+      {
+        "basin": 2,
+        "population": 0.06725,
+        "n_visits": 10,
+        "mean_lifetime": 13.45,
+        "median_lifetime": 4.0,
+        "self_stay_prob": 0.9628
+      }
+    ]
+  },
+  "exp2_wt_gb1_1p2ns": {
+    "elapsed_s": 113.88,
+    "summary": {
+      "n_frames": 2400,
+      "n_residues": 56,
+      "n_sidechain_sites": 52,
+      "n_multistate_sidechains": 18,
+      "kBT_kcal": 0.59616,
+      "H_mean_kcal": -1390.36,
+      "H_se_kcal": 1.554,
+      "S_backbone_1st_qh_nats": 45.682,
+      "S_backbone_mist_corr_nats": 102.569,
+      "S_backbone_mist_qh_nats": -56.887,
+      "S_sidechain_1st_qh_nats": -41.801,
+      "S_sidechain_mist_corr_nats": 6.001,
+      "S_sidechain_mist_qh_nats": -47.802,
+      "S_total_3d_mist_qh_nats": -104.69,
+      "S_total_3d_mist_knn_nats": -135.098,
+      "TS_total_3d_mist_qh_kcal": -62.412,
+      "TS_total_3d_mist_knn_kcal": -80.54,
+      "F_total_qh_kcal": -1327.948,
+      "F_total_knn_kcal": -1309.82,
+      "top_multistate_sidechains": [
+        {
+          "res_idx": 32,
+          "label": "Q32",
+          "n_basins": 5,
+          "S_macro": 1.396,
+          "S_within_qh": 0.3481,
+          "S_total_qh": 1.7441,
+          "S_total_knn": 1.0093,
+          "max_self_consistency_err_kcal": 9.0392,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.3686,
+              "dF_thermo": -2.5553,
+              "abs_err": 2.9238
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 0.6795,
+              "dF_thermo": -0.7863,
+              "abs_err": 1.4658
+            },
+            {
+              "pair": [
+                0,
+                3
+              ],
+              "dF_occ": 0.6281,
+              "dF_thermo": 6.9688,
+              "abs_err": 6.3408
+            },
+            {
+              "pair": [
+                0,
+                4
+              ],
+              "dF_occ": 1.3849,
+              "dF_thermo": 10.4241,
+              "abs_err": 9.0392
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1041,
+              "population": 0.43375,
+              "enthalpy_H": -1390.7382,
+              "S_within_qh": 1.0404,
+              "S_within_knn": 0.0135,
+              "S_within_used": 1.0404,
+              "F_basin": -1391.3585
+            },
+            {
+              "basin": 1,
+              "count": 561,
+              "population": 0.23375,
+              "enthalpy_H": -1394.2826,
+              "S_within_qh": -0.6187,
+              "S_within_knn": -0.754,
+              "S_within_used": -0.6187,
+              "F_basin": -1393.9138
+            },
+            {
+              "basin": 2,
+              "count": 333,
+              "population": 0.13875,
+              "enthalpy_H": -1391.7133,
+              "S_within_qh": 0.7237,
+              "S_within_knn": -0.2467,
+              "S_within_used": 0.7237,
+              "F_basin": -1392.1448
+            },
+            {
+              "basin": 3,
+              "count": 363,
+              "population": 0.15125,
+              "enthalpy_H": -1384.6949,
+              "S_within_qh": -0.5121,
+              "S_within_knn": -0.8229,
+              "S_within_used": -0.5121,
+              "F_basin": -1384.3896
+            },
+            {
+              "basin": 4,
+              "count": 102,
+              "population": 0.0425,
+              "enthalpy_H": -1380.6754,
+              "S_within_qh": 0.4344,
+              "S_within_knn": -1.3548,
+              "S_within_used": 0.4344,
+              "F_basin": -1380.9344
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.43375,
+              "n_visits": 9,
+              "mean_lifetime": 57.833,
+              "median_lifetime": 4.0,
+              "self_stay_prob": 0.9914
+            },
+            {
+              "basin": 1,
+              "population": 0.23375,
+              "n_visits": 172,
+              "mean_lifetime": 1.631,
+              "median_lifetime": 1.0,
+              "self_stay_prob": 0.6946
+            },
+            {
+              "basin": 2,
+              "population": 0.13875,
+              "n_visits": 178,
+              "mean_lifetime": 0.935,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.4655
+            },
+            {
+              "basin": 3,
+              "population": 0.15125,
+              "n_visits": 74,
+              "mean_lifetime": 2.453,
+              "median_lifetime": 1.5,
+              "self_stay_prob": 0.7961
+            },
+            {
+              "basin": 4,
+              "population": 0.0425,
+              "n_visits": 71,
+              "mean_lifetime": 0.718,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.3039
+            }
+          ],
+          "mean_lifetime_ps": 12.71
+        },
+        {
+          "res_idx": 56,
+          "label": "E56",
+          "n_basins": 4,
+          "S_macro": 1.1333,
+          "S_within_qh": 0.656,
+          "S_total_qh": 1.7893,
+          "S_total_knn": 0.9385,
+          "max_self_consistency_err_kcal": 4.7399,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.3452,
+              "dF_thermo": 4.3646,
+              "abs_err": 4.0193
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 1.4898,
+              "dF_thermo": -3.2501,
+              "abs_err": 4.7399
+            },
+            {
+              "pair": [
+                0,
+                3
+              ],
+              "dF_occ": 0.6618,
+              "dF_thermo": 2.6613,
+              "abs_err": 1.9994
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1217,
+              "population": 0.50708,
+              "enthalpy_H": -1391.6691,
+              "S_within_qh": 1.0598,
+              "S_within_knn": -0.2066,
+              "S_within_used": 1.0598,
+              "F_basin": -1392.3009
+            },
+            {
+              "basin": 1,
+              "count": 682,
+              "population": 0.28417,
+              "enthalpy_H": -1387.7242,
+              "S_within_qh": 0.3558,
+              "S_within_knn": 0.0118,
+              "S_within_used": 0.3558,
+              "F_basin": -1387.9363
+            },
+            {
+              "basin": 2,
+              "count": 100,
+              "population": 0.04167,
+              "enthalpy_H": -1395.5067,
+              "S_within_qh": 0.0744,
+              "S_within_knn": -1.7482,
+              "S_within_used": 0.0744,
+              "F_basin": -1395.551
+            },
+            {
+              "basin": 3,
+              "count": 401,
+              "population": 0.16708,
+              "enthalpy_H": -1389.5881,
+              "S_within_qh": 0.0863,
+              "S_within_knn": -0.123,
+              "S_within_used": 0.0863,
+              "F_basin": -1389.6396
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.50708,
+              "n_visits": 131,
+              "mean_lifetime": 4.645,
+              "median_lifetime": 2.5,
+              "self_stay_prob": 0.8931
+            },
+            {
+              "basin": 1,
+              "population": 0.28417,
+              "n_visits": 39,
+              "mean_lifetime": 8.744,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.9428
+            },
+            {
+              "basin": 2,
+              "population": 0.04167,
+              "n_visits": 84,
+              "mean_lifetime": 0.595,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.16
+            },
+            {
+              "basin": 3,
+              "population": 0.16708,
+              "n_visits": 76,
+              "mean_lifetime": 2.638,
+              "median_lifetime": 1.5,
+              "self_stay_prob": 0.8105
+            }
+          ],
+          "mean_lifetime_ps": 4.16
+        },
+        {
+          "res_idx": 4,
+          "label": "K4",
+          "n_basins": 3,
+          "S_macro": 1.0073,
+          "S_within_qh": 1.1669,
+          "S_total_qh": 2.1742,
+          "S_total_knn": 1.3478,
+          "max_self_consistency_err_kcal": 3.285,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.1405,
+              "dF_thermo": -3.1444,
+              "abs_err": 3.285
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 0.6812,
+              "dF_thermo": -1.5052,
+              "abs_err": 2.1864
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1138,
+              "population": 0.47417,
+              "enthalpy_H": -1389.286,
+              "S_within_qh": 0.6113,
+              "S_within_knn": 0.173,
+              "S_within_used": 0.6113,
+              "F_basin": -1389.6504
+            },
+            {
+              "basin": 1,
+              "count": 899,
+              "population": 0.37458,
+              "enthalpy_H": -1391.5517,
+              "S_within_qh": 2.0854,
+              "S_within_knn": 0.8479,
+              "S_within_used": 2.0854,
+              "F_basin": -1392.7949
+            },
+            {
+              "basin": 2,
+              "count": 363,
+              "population": 0.15125,
+              "enthalpy_H": -1390.7776,
+              "S_within_qh": 0.6341,
+              "S_within_knn": -0.3913,
+              "S_within_used": 0.6341,
+              "F_basin": -1391.1556
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.47417,
+              "n_visits": 143,
+              "mean_lifetime": 3.979,
+              "median_lifetime": 1.0,
+              "self_stay_prob": 0.8743
+            },
+            {
+              "basin": 1,
+              "population": 0.37458,
+              "n_visits": 74,
+              "mean_lifetime": 6.074,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.9187
+            },
+            {
+              "basin": 2,
+              "population": 0.15125,
+              "n_visits": 185,
+              "mean_lifetime": 0.981,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.4904
+            }
+          ],
+          "mean_lifetime_ps": 3.68
+        },
+        {
+          "res_idx": 28,
+          "label": "K28",
+          "n_basins": 3,
+          "S_macro": 0.9689,
+          "S_within_qh": 0.9877,
+          "S_total_qh": 1.9565,
+          "S_total_knn": 1.6025,
+          "max_self_consistency_err_kcal": 3.4865,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.2486,
+              "dF_thermo": -1.9544,
+              "abs_err": 2.203
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 0.8403,
+              "dF_thermo": -2.6461,
+              "abs_err": 3.4865
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1261,
+              "population": 0.52542,
+              "enthalpy_H": -1389.4624,
+              "S_within_qh": 0.7891,
+              "S_within_knn": 0.5147,
+              "S_within_used": 0.7891,
+              "F_basin": -1389.9328
+            },
+            {
+              "basin": 1,
+              "count": 831,
+              "population": 0.34625,
+              "enthalpy_H": -1391.0179,
+              "S_within_qh": 1.4582,
+              "S_within_knn": 0.9752,
+              "S_within_used": 1.4582,
+              "F_basin": -1391.8872
+            },
+            {
+              "basin": 2,
+              "count": 308,
+              "population": 0.12833,
+              "enthalpy_H": -1392.2623,
+              "S_within_qh": 0.5311,
+              "S_within_knn": 0.199,
+              "S_within_used": 0.5311,
+              "F_basin": -1392.5789
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.52542,
+              "n_visits": 82,
+              "mean_lifetime": 7.689,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.935
+            },
+            {
+              "basin": 1,
+              "population": 0.34625,
+              "n_visits": 25,
+              "mean_lifetime": 16.62,
+              "median_lifetime": 1.5,
+              "self_stay_prob": 0.9711
+            },
+            {
+              "basin": 2,
+              "population": 0.12833,
+              "n_visits": 103,
+              "mean_lifetime": 1.495,
+              "median_lifetime": 1.0,
+              "self_stay_prob": 0.6656
+            }
+          ],
+          "mean_lifetime_ps": 8.6
+        },
+        {
+          "res_idx": 55,
+          "label": "T55",
+          "n_basins": 3,
+          "S_macro": 0.59,
+          "S_within_qh": -2.4888,
+          "S_total_qh": -1.8988,
+          "S_total_knn": -1.9742,
+          "max_self_consistency_err_kcal": 1.8253,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.8778,
+              "dF_thermo": -0.6757,
+              "abs_err": 1.5535
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 2.0311,
+              "dF_thermo": 3.8564,
+              "abs_err": 1.8253
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1901,
+              "population": 0.79208,
+              "enthalpy_H": -1390.2986,
+              "S_within_qh": -2.4215,
+              "S_within_knn": -2.478,
+              "S_within_used": -2.4215,
+              "F_basin": -1388.855
+            },
+            {
+              "basin": 1,
+              "count": 436,
+              "population": 0.18167,
+              "enthalpy_H": -1391.1057,
+              "S_within_qh": -2.6419,
+              "S_within_knn": -2.772,
+              "S_within_used": -2.6419,
+              "F_basin": -1389.5307
+            },
+            {
+              "basin": 2,
+              "count": 63,
+              "population": 0.02625,
+              "enthalpy_H": -1387.0618,
+              "S_within_qh": -3.4609,
+              "S_within_knn": -3.727,
+              "S_within_used": -3.4609,
+              "F_basin": -1384.9986
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.79208,
+              "n_visits": 5,
+              "mean_lifetime": 190.1,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.9979
+            },
+            {
+              "basin": 1,
+              "population": 0.18167,
+              "n_visits": 56,
+              "mean_lifetime": 3.893,
+              "median_lifetime": 3.0,
+              "self_stay_prob": 0.8716
+            },
+            {
+              "basin": 2,
+              "population": 0.02625,
+              "n_visits": 53,
+              "mean_lifetime": 0.594,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.1587
+            }
+          ],
+          "mean_lifetime_ps": 64.86
+        },
+        {
+          "res_idx": 21,
+          "label": "V21",
+          "n_basins": 3,
+          "S_macro": 0.5385,
+          "S_within_qh": -2.6206,
+          "S_total_qh": -2.0821,
+          "S_total_knn": -2.1454,
+          "max_self_consistency_err_kcal": 7.132,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 1.1711,
+              "dF_thermo": -2.8174,
+              "abs_err": 3.9886
+            },
+            {
+              "pair": [
+                0,
+                2
+              ],
+              "dF_occ": 1.7489,
+              "dF_thermo": -5.3831,
+              "abs_err": 7.132
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 2011,
+              "population": 0.83792,
+              "enthalpy_H": -1389.7872,
+              "S_within_qh": -2.6172,
+              "S_within_knn": -2.691,
+              "S_within_used": -2.6172,
+              "F_basin": -1388.227
+            },
+            {
+              "basin": 1,
+              "count": 282,
+              "population": 0.1175,
+              "enthalpy_H": -1392.5977,
+              "S_within_qh": -2.6055,
+              "S_within_knn": -2.5929,
+              "S_within_used": -2.6055,
+              "F_basin": -1391.0444
+            },
+            {
+              "basin": 2,
+              "count": 107,
+              "population": 0.04458,
+              "enthalpy_H": -1395.2339,
+              "S_within_qh": -2.7237,
+              "S_within_knn": -2.7903,
+              "S_within_used": -2.7237,
+              "F_basin": -1393.6101
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.83792,
+              "n_visits": 3,
+              "mean_lifetime": 335.167,
+              "median_lifetime": 355.5,
+              "self_stay_prob": 0.999
+            },
+            {
+              "basin": 1,
+              "population": 0.1175,
+              "n_visits": 1,
+              "mean_lifetime": 141.0,
+              "median_lifetime": 141.0,
+              "self_stay_prob": 0.9965
+            },
+            {
+              "basin": 2,
+              "population": 0.04458,
+              "n_visits": 2,
+              "mean_lifetime": 26.75,
+              "median_lifetime": 26.75,
+              "self_stay_prob": 0.9813
+            }
+          ],
+          "mean_lifetime_ps": 167.64
+        },
+        {
+          "res_idx": 36,
+          "label": "D36",
+          "n_basins": 2,
+          "S_macro": 0.6878,
+          "S_within_qh": -1.211,
+          "S_total_qh": -0.5232,
+          "S_total_knn": -0.6928,
+          "max_self_consistency_err_kcal": 5.1158,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.1236,
+              "dF_thermo": -4.9922,
+              "abs_err": 5.1158
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1324,
+              "population": 0.55167,
+              "enthalpy_H": -1388.1655,
+              "S_within_qh": -1.2837,
+              "S_within_knn": -1.4325,
+              "S_within_used": -1.2837,
+              "F_basin": -1387.4002
+            },
+            {
+              "basin": 1,
+              "count": 1076,
+              "population": 0.44833,
+              "enthalpy_H": -1393.0609,
+              "S_within_qh": -1.1214,
+              "S_within_knn": -1.3168,
+              "S_within_used": -1.1214,
+              "F_basin": -1392.3924
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.55167,
+              "n_visits": 6,
+              "mean_lifetime": 110.333,
+              "median_lifetime": 108.0,
+              "self_stay_prob": 0.9962
+            },
+            {
+              "basin": 1,
+              "population": 0.44833,
+              "n_visits": 5,
+              "mean_lifetime": 107.6,
+              "median_lifetime": 34.5,
+              "self_stay_prob": 0.9954
+            }
+          ],
+          "mean_lifetime_ps": 108.97
+        },
+        {
+          "res_idx": 1,
+          "label": "M1",
+          "n_basins": 2,
+          "S_macro": 0.6632,
+          "S_within_qh": 1.8862,
+          "S_total_qh": 2.5494,
+          "S_total_knn": 1.5796,
+          "max_self_consistency_err_kcal": 2.8736,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.2961,
+              "dF_thermo": 3.1696,
+              "abs_err": 2.8736
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1492,
+              "population": 0.62167,
+              "enthalpy_H": -1391.438,
+              "S_within_qh": 2.09,
+              "S_within_knn": 1.0981,
+              "S_within_used": 2.09,
+              "F_basin": -1392.6839
+            },
+            {
+              "basin": 1,
+              "count": 908,
+              "population": 0.37833,
+              "enthalpy_H": -1388.5895,
+              "S_within_qh": 1.5513,
+              "S_within_knn": 0.6178,
+              "S_within_used": 1.5513,
+              "F_basin": -1389.5143
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.62167,
+              "n_visits": 21,
+              "mean_lifetime": 35.524,
+              "median_lifetime": 1.5,
+              "self_stay_prob": 0.9866
+            },
+            {
+              "basin": 1,
+              "population": 0.37833,
+              "n_visits": 21,
+              "mean_lifetime": 21.619,
+              "median_lifetime": 2.0,
+              "self_stay_prob": 0.9769
+            }
+          ],
+          "mean_lifetime_ps": 28.57
+        },
+        {
+          "res_idx": 39,
+          "label": "V39",
+          "n_basins": 2,
+          "S_macro": 0.6609,
+          "S_within_qh": -2.4465,
+          "S_total_qh": -1.7856,
+          "S_total_knn": -1.8645,
+          "max_self_consistency_err_kcal": 6.3753,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.3077,
+              "dF_thermo": 6.6831,
+              "abs_err": 6.3753
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1503,
+              "population": 0.62625,
+              "enthalpy_H": -1392.9365,
+              "S_within_qh": -2.5781,
+              "S_within_knn": -2.6528,
+              "S_within_used": -2.5781,
+              "F_basin": -1391.3996
+            },
+            {
+              "basin": 1,
+              "count": 897,
+              "population": 0.37375,
+              "enthalpy_H": -1386.0436,
+              "S_within_qh": -2.226,
+              "S_within_knn": -2.3118,
+              "S_within_used": -2.226,
+              "F_basin": -1384.7165
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.62625,
+              "n_visits": 15,
+              "mean_lifetime": 50.1,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.9907
+            },
+            {
+              "basin": 1,
+              "population": 0.37375,
+              "n_visits": 15,
+              "mean_lifetime": 29.9,
+              "median_lifetime": 15.5,
+              "self_stay_prob": 0.9833
+            }
+          ],
+          "mean_lifetime_ps": 40.0
+        },
+        {
+          "res_idx": 13,
+          "label": "K13",
+          "n_basins": 2,
+          "S_macro": 0.6451,
+          "S_within_qh": 2.2071,
+          "S_total_qh": 2.8522,
+          "S_total_knn": 1.8054,
+          "max_self_consistency_err_kcal": 2.964,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.3789,
+              "dF_thermo": 3.3429,
+              "abs_err": 2.964
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1569,
+              "population": 0.65375,
+              "enthalpy_H": -1391.3503,
+              "S_within_qh": 2.488,
+              "S_within_knn": 1.3587,
+              "S_within_used": 2.488,
+              "F_basin": -1392.8335
+            },
+            {
+              "basin": 1,
+              "count": 831,
+              "population": 0.34625,
+              "enthalpy_H": -1388.4911,
+              "S_within_qh": 1.6767,
+              "S_within_knn": 0.7856,
+              "S_within_used": 1.6767,
+              "F_basin": -1389.4906
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.65375,
+              "n_visits": 36,
+              "mean_lifetime": 21.792,
+              "median_lifetime": 1.0,
+              "self_stay_prob": 0.9777
+            },
+            {
+              "basin": 1,
+              "population": 0.34625,
+              "n_visits": 35,
+              "mean_lifetime": 11.871,
+              "median_lifetime": 1.0,
+              "self_stay_prob": 0.9579
+            }
+          ],
+          "mean_lifetime_ps": 16.83
+        },
+        {
+          "res_idx": 44,
+          "label": "T44",
+          "n_basins": 2,
+          "S_macro": 0.6446,
+          "S_within_qh": -2.497,
+          "S_total_qh": -1.8524,
+          "S_total_knn": -1.9768,
+          "max_self_consistency_err_kcal": 4.4072,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.3811,
+              "dF_thermo": 4.7883,
+              "abs_err": 4.4072
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1571,
+              "population": 0.65458,
+              "enthalpy_H": -1392.0099,
+              "S_within_qh": -2.4897,
+              "S_within_knn": -2.6352,
+              "S_within_used": -2.4897,
+              "F_basin": -1390.5256
+            },
+            {
+              "basin": 1,
+              "count": 829,
+              "population": 0.34542,
+              "enthalpy_H": -1387.2342,
+              "S_within_qh": -2.5108,
+              "S_within_knn": -2.5953,
+              "S_within_used": -2.5108,
+              "F_basin": -1385.7373
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.65458,
+              "n_visits": 31,
+              "mean_lifetime": 25.339,
+              "median_lifetime": 0.5,
+              "self_stay_prob": 0.9809
+            },
+            {
+              "basin": 1,
+              "population": 0.34542,
+              "n_visits": 31,
+              "mean_lifetime": 13.371,
+              "median_lifetime": 9.5,
+              "self_stay_prob": 0.9626
+            }
+          ],
+          "mean_lifetime_ps": 19.36
+        },
+        {
+          "res_idx": 19,
+          "label": "E19",
+          "n_basins": 2,
+          "S_macro": 0.6077,
+          "S_within_qh": 1.0874,
+          "S_total_qh": 1.6951,
+          "S_total_knn": 0.7895,
+          "max_self_consistency_err_kcal": 2.3559,
+          "self_consistency_pairs": [
+            {
+              "pair": [
+                0,
+                1
+              ],
+              "dF_occ": 0.5158,
+              "dF_thermo": 2.8717,
+              "abs_err": 2.3559
+            }
+          ],
+          "per_basin": [
+            {
+              "basin": 0,
+              "count": 1689,
+              "population": 0.70375,
+              "enthalpy_H": -1391.3266,
+              "S_within_qh": 0.8935,
+              "S_within_knn": 0.2541,
+              "S_within_used": 0.8935,
+              "F_basin": -1391.8593
+            },
+            {
+              "basin": 1,
+              "count": 711,
+              "population": 0.29625,
+              "enthalpy_H": -1388.0648,
+              "S_within_qh": 1.5479,
+              "S_within_knn": 0.0102,
+              "S_within_used": 1.5479,
+              "F_basin": -1388.9876
+            }
+          ],
+          "kinetics": [
+            {
+              "basin": 0,
+              "population": 0.70375,
+              "n_visits": 84,
+              "mean_lifetime": 10.054,
+              "median_lifetime": 4.75,
+              "self_stay_prob": 0.9503
+            },
+            {
+              "basin": 1,
+              "population": 0.29625,
+              "n_visits": 85,
+              "mean_lifetime": 4.182,
+              "median_lifetime": 1.5,
+              "self_stay_prob": 0.8817
+            }
+          ],
+          "mean_lifetime_ps": 7.12
+        }
+      ]
+    },
+    "core_vs_surface_entropy": {
+      "n_core": 12,
+      "core_mean_S_qh": -0.4314,
+      "core_mean_S_knn": -0.8768,
+      "n_surface": 17,
+      "surf_mean_S_qh": 0.0195,
+      "surf_mean_S_knn": -0.6213
+    },
+    "top_sidechain_mist_pairs": [
+      {
+        "i": 0,
+        "j": 51,
+        "label_i": "M1",
+        "label_j": "E56",
+        "mi_gauss_nats": 0.4837,
+        "seq_sep": 55,
+        "crystal_dist_A": 25.79,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 5,
+        "j": 28,
+        "label_i": "I6",
+        "label_j": "K31",
+        "mi_gauss_nats": 0.4124,
+        "seq_sep": 25,
+        "crystal_dist_A": 13.96,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 1,
+        "j": 32,
+        "label_i": "Q2",
+        "label_j": "N35",
+        "mi_gauss_nats": 0.4105,
+        "seq_sep": 33,
+        "crystal_dist_A": 23.77,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 12,
+        "j": 29,
+        "label_i": "E15",
+        "label_j": "Q32",
+        "mi_gauss_nats": 0.3422,
+        "seq_sep": 17,
+        "crystal_dist_A": 19.62,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 32,
+        "j": 37,
+        "label_i": "N35",
+        "label_j": "E42",
+        "mi_gauss_nats": 0.3254,
+        "seq_sep": 7,
+        "crystal_dist_A": 14.09,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 39,
+        "j": 51,
+        "label_i": "T44",
+        "label_j": "E56",
+        "mi_gauss_nats": 0.3006,
+        "seq_sep": 12,
+        "crystal_dist_A": 11.44,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 12,
+        "j": 13,
+        "label_i": "E15",
+        "label_j": "T16",
+        "mi_gauss_nats": 0.2981,
+        "seq_sep": 1,
+        "crystal_dist_A": 6.97,
+        "is_contact_8.5A": true
+      },
+      {
+        "i": 29,
+        "j": 39,
+        "label_i": "Q32",
+        "label_j": "T44",
+        "mi_gauss_nats": 0.28,
+        "seq_sep": 12,
+        "crystal_dist_A": 18.8,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 0,
+        "j": 39,
+        "label_i": "M1",
+        "label_j": "T44",
+        "mi_gauss_nats": 0.2638,
+        "seq_sep": 43,
+        "crystal_dist_A": 15.46,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 13,
+        "j": 29,
+        "label_i": "T16",
+        "label_j": "Q32",
+        "mi_gauss_nats": 0.2483,
+        "seq_sep": 16,
+        "crystal_dist_A": 12.49,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 8,
+        "j": 16,
+        "label_i": "K10",
+        "label_j": "E19",
+        "mi_gauss_nats": 0.2425,
+        "seq_sep": 9,
+        "crystal_dist_A": 29.8,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 1,
+        "j": 8,
+        "label_i": "Q2",
+        "label_j": "K10",
+        "mi_gauss_nats": 0.2393,
+        "seq_sep": 8,
+        "crystal_dist_A": 28.18,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 19,
+        "j": 51,
+        "label_i": "D22",
+        "label_j": "E56",
+        "mi_gauss_nats": 0.2151,
+        "seq_sep": 34,
+        "crystal_dist_A": 26.05,
+        "is_contact_8.5A": false
+      },
+      {
+        "i": 1,
+        "j": 16,
+        "label_i": "Q2",
+        "label_j": "E19",
+        "mi_gauss_nats": 0.2089,
+        "seq_sep": 17,
+        "crystal_dist_A": 4.58,
+        "is_contact_8.5A": true
+      },
+      {
+        "i": 1,
+        "j": 51,
+        "label_i": "Q2",
+        "label_j": "E56",
+        "mi_gauss_nats": 0.2066,
+        "seq_sep": 54,
+        "crystal_dist_A": 24.68,
+        "is_contact_8.5A": false
+      }
+    ],
+    "nonlocal_mist_contact_hits_top10": "0/10"
+  },
+  "exp3_gb1_mutant_cycle_vs_olson2014": {
+    "mutants": [
+      {
+        "mutant": "W43A",
+        "exp_dms_score": -4.6052,
+        "ddH_kcal": 19.301,
+        "ddH_se_kcal": 1.908,
+        "neg_T_ddS_qh_kcal": -5.22,
+        "neg_T_ddS_knn_kcal": -8.922,
+        "ddG_qh_kcal": 14.081,
+        "ddG_knn_kcal": 10.379,
+        "dS_fold_total_nats": 2.028,
+        "elapsed_s": 55.18
+      },
+      {
+        "mutant": "K28A",
+        "exp_dms_score": -2.4465,
+        "ddH_kcal": 9.044,
+        "ddH_se_kcal": 1.84,
+        "neg_T_ddS_qh_kcal": 3.167,
+        "neg_T_ddS_knn_kcal": -0.924,
+        "ddG_qh_kcal": 12.211,
+        "ddG_knn_kcal": 8.12,
+        "dS_fold_total_nats": -11.15,
+        "elapsed_s": 38.55
+      },
+      {
+        "mutant": "V39A",
+        "exp_dms_score": -2.382,
+        "ddH_kcal": 8.277,
+        "ddH_se_kcal": 2.455,
+        "neg_T_ddS_qh_kcal": 1.338,
+        "neg_T_ddS_knn_kcal": -2.076,
+        "ddG_qh_kcal": 9.615,
+        "ddG_knn_kcal": 6.201,
+        "dS_fold_total_nats": -4.321,
+        "elapsed_s": 38.06
+      },
+      {
+        "mutant": "F30A",
+        "exp_dms_score": -0.988,
+        "ddH_kcal": 15.936,
+        "ddH_se_kcal": 2.119,
+        "neg_T_ddS_qh_kcal": 2.437,
+        "neg_T_ddS_knn_kcal": -2.64,
+        "ddG_qh_kcal": 18.373,
+        "ddG_knn_kcal": 13.296,
+        "dS_fold_total_nats": -8.365,
+        "elapsed_s": 40.23
+      },
+      {
+        "mutant": "E19A",
+        "exp_dms_score": 0.9264,
+        "ddH_kcal": -0.673,
+        "ddH_se_kcal": 2.183,
+        "neg_T_ddS_qh_kcal": 7.335,
+        "neg_T_ddS_knn_kcal": 1.983,
+        "ddG_qh_kcal": 6.662,
+        "ddG_knn_kcal": 1.31,
+        "dS_fold_total_nats": -18.385,
+        "elapsed_s": 35.74
+      },
+      {
+        "mutant": "D40A",
+        "exp_dms_score": 1.2761,
+        "ddH_kcal": 10.684,
+        "ddH_se_kcal": 1.978,
+        "neg_T_ddS_qh_kcal": -1.066,
+        "neg_T_ddS_knn_kcal": -6.08,
+        "ddG_qh_kcal": 9.618,
+        "ddG_knn_kcal": 4.604,
+        "dS_fold_total_nats": -2.374,
+        "elapsed_s": 35.62
+      }
+    ],
+    "correlations": {
+      "r_ddH_vs_destab": 0.617,
+      "r_neg_T_ddS_vs_destab": -0.5723,
+      "r_ddG_qh_vs_destab": 0.4491,
+      "r_ddG_knn_vs_destab": 0.5949,
+      "r_ddH_vs_TdS_compensation": 0.8342
+    }
+  }
+}
