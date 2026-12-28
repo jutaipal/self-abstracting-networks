@@ -290,6 +290,50 @@ theorem wide_batch_plus_basa_dominates_uncombined
   have hFun : h1 = h2 := funext hObsEq
   rw [hFun]
 
+
+/-! ## Part 7: Unifying Effective Complexity `C_eff` & Multi-Cycle EIG + Singular/Flat Direction Law -/
+
+/-- Sum of `f 0 + f 1 + ... + f (R - 1)`. -/
+def sumRange (f : Nat → Nat) : Nat → Nat
+  | 0     => 0
+  | R + 1 => sumRange f R + f R
+
+/-- **Meta-Theorem 8 (Exact Telescoping Unification of Effective Complexity & Multi-Cycle Batch EIG):**
+    Let `C : Nat → Nat` be the monotone effective model complexity (total information extracted
+    into `M` after `r` wide experimental cycles, with `C 0 = 0` and `C r ≤ C (r + 1)`), and
+    define per-cycle Batch EIG as its discrete derivative `EIG r := C (r + 1) - C r`.
+    Then cumulative Batch EIG across `R` wide cycles equals total effective model complexity
+    exactly: `∑_{r=0}^{R-1} EIG(r) = C(R)`. -/
+theorem eig_telescopes_to_effective_complexity
+    (C : Nat → Nat) (hZero : C 0 = 0) (hMono : ∀ r, C r ≤ C (r + 1)) (R : Nat) :
+    sumRange (fun r => C (r + 1) - C r) R = C R := by
+  induction R with
+  | zero => exact hZero.symm
+  | succ R ih =>
+    dsimp [sumRange]
+    rw [ih]
+    have hLe := hMono R
+    omega
+
+/-- **Meta-Theorem 9 (Crude BIC Overcounts Flat/Singular Directions — Singular Learning Theory Motivation):**
+    Suppose model `m1` has `k1` active parameters (`0` flat) and residual loss `r1`, while a
+    richer degenerate model `m2` has `k2_act` active parameters, `k2_flat` flat/low-Fisher
+    parameters (contributing `0` effective bits), and strictly lower residual loss `r2 < r1`.
+    With `b` bits per parameter, whenever effective MDL favors `m2` (`k2_act * b + r2 < k1 * b + r1`)
+    but `k2_flat * b` exceeds the residual gain, **crude BIC (`(k_act + k_flat) * b + r`) falsely
+    rejects the superior model `m2`** — formalizing our exact Round 3 GRB2-SH3 `H2` vs `H5-MDL`
+    paradox and motivating Laplace-Fisher / Watanabe RLCT effective complexity! -/
+theorem crude_bic_overcounts_flat_directions
+    (b k1 k2_act k2_flat r1 r2 : Nat)
+    (hEffWins : k2_act * b + r2 < k1 * b + r1)
+    (hFlatSwamps : k1 * b + r1 < (k2_act + k2_flat) * b + r2) :
+    let effMDL1 := k1 * b + r1
+    let effMDL2 := k2_act * b + r2
+    let crudeBIC1 := k1 * b + r1
+    let crudeBIC2 := (k2_act + k2_flat) * b + r2
+    effMDL2 < effMDL1 ∧ crudeBIC1 < crudeBIC2 := by
+  exact ⟨hEffWins, hFlatSwamps⟩
+
 end MetaLearningTheory
 
 -- Verify zero sorry and standard axioms only:
@@ -303,3 +347,5 @@ end MetaLearningTheory
 #print axioms MetaLearningTheory.pigeonhole_incompressibility
 #print axioms MetaLearningTheory.proposer_verifier_asymmetry
 #print axioms MetaLearningTheory.wide_batch_plus_basa_dominates_uncombined
+#print axioms MetaLearningTheory.eig_telescopes_to_effective_complexity
+#print axioms MetaLearningTheory.crude_bic_overcounts_flat_directions

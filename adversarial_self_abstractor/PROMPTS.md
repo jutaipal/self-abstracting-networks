@@ -70,3 +70,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 28. > is the cavalry is on the way useful for reasoning helper?
 
 29. > OK, please commit both, remember to log the prompts
+
+30. > OK, but lets do the math still, if you can. tell me what is hard. do we need to solve Kolmogorov complexity or something like that?

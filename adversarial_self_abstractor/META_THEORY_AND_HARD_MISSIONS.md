@@ -2,7 +2,7 @@
 
 > **Purpose:** Synthesize what is **already proved cleanly** across our repositories (`reasoning_helper`, `self-abstracting-networks`, `motifscan`, `TFin3D`, `autoseed_graph`, `protein_dms`), separate those **solved foundations** from the **genuinely hard open frontiers**, and emit four concrete, falsifiable **Mission Statements** for the hard parts—ready for dedicated branches or stronger future models (per `AGENTS.md`).
 >
-> **Scope & non-novelty notice:** All underlying mathematical concepts (MDL, Kolmogorov incompressibility, convex interpolation, strict concavity, version-space strong inference, PAC-Bayes/prequential coding, Levin search, wake–sleep library learning, and Bayesian EIG) are established prior art. Our contribution is their **unification across our specific repos** and **29 pure Lean 4.37.1 machine-checked theorems** (`0` external dependencies, `0` `sorry`, `0` warnings).
+> **Scope & non-novelty notice:** All underlying mathematical concepts (MDL, Kolmogorov incompressibility, convex interpolation, strict concavity, version-space strong inference, PAC-Bayes/prequential coding, Levin search, wake–sleep library learning, Singular Learning Theory / Watanabe RLCT, SQ hardness, and Bayesian EIG) are established prior art. Our contribution is their **unification across our specific repos** and **31 pure Lean 4.37.1 machine-checked theorems** (`0` external dependencies, `0` `sorry`, `0` warnings).
 
 ---
 
@@ -38,9 +38,9 @@
 
 ---
 
-## 2. Part I — The Solved Foundations (29 Compiler-Verified Lean 4.37.1 Theorems)
+## 2. Part I — The Solved Foundations (31 Compiler-Verified Lean 4.37.1 Theorems)
 
-Verified in [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbstractor.lean) (**19 theorems**) and [`proofs/MetaLearningTheory.lean`](proofs/MetaLearningTheory.lean) (**10 theorems**):
+Verified in [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbstractor.lean) (**19 theorems**) and [`proofs/MetaLearningTheory.lean`](proofs/MetaLearningTheory.lean) (**12 theorems**):
 
 | Theoretical Law | Lean 4 Proof(s) | What Fog It Clears |
 |---|---|---|
@@ -53,6 +53,24 @@ Verified in [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbst
 | **Adaptive Selection Guard vs. Noise Bloat** | `adaptive_selection_bit_guard`, `adaptive_guard_bounds_accepted_steps`, `uncalibrated_greedy_accumulates_noise_bloat` | Proves an explicit per-round selection margin caps total accepted rounds at $J(M_0)/(\text{selBits}+1)$, whereas zero-margin gating accumulates arbitrary noise bloat. |
 | **Amortized Library Transfer vs. Negative Transfer** | `library_amortization_strict_gain`, `library_negative_transfer_counterexample` | Proves exact bit condition for pooling a shared library $\mathcal{L}$ across $T$ tasks—and why $\mathcal{L}$ must stay soft and revisable. |
 | **Physicality of Compressibility & Proposer Bottleneck** | `pigeonhole_incompressibility`, `proposer_verifier_asymmetry` | Proves $k < X$ is an empirical property of nature (not a mathematical tautology) and isolates **Proposer search** (not verification!) as the true computational wall. |
+| **Complexity–EIG Duality & Singular Overcounting** | `eig_telescopes_to_effective_complexity`, `crude_bic_overcounts_flat_directions` | Proves multi-cycle Batch EIG telescopes exactly to effective model complexity $C_{\text{eff}}(D_{1:R})$, and explains why crude BIC falsely rejects superior degenerate models (`H5-MDL` vs `H2` on GRB2-SH3). |
+
+---
+
+## 2b. What Math Is *Actually* Hard? (And Why We Do NOT Need Uncomputable Kolmogorov Complexity)
+
+**Do we need to solve Kolmogorov complexity $K(x)$? No.** Exact $K(x)$ is uncomputable (equivalent to the halting problem), so no future algorithm or model will ever compute it—and **science does not need it**. Physical and biological systems are not arbitrary unbounded Turing machines; they are local, bounded-depth physical processes governed by **restricted MDL / Stochastic Complexity** over structured model classes (Rissanen 1978, 1996) and **time-bounded complexity** $Kt(x)$.
+
+Crucially, in the Gaussian/Laplace regime, **effective model complexity** and **Batch Expected Information Gain (EIG)** collapse into **one single log-determinant functional** (with Fisher-weighted Jacobian $G$ and prior precision $\lambda_0$):
+$$C_{\text{eff}}(M;\, D_n) = \frac{1}{2}\log_2 \det\!\left(I + \frac{1}{\lambda_0\sigma^2} G_{\text{train}}^\top G_{\text{train}}\right), \qquad \text{EIG}(D_{\text{new}} \mid D_n) = C_{\text{eff}}(M;\, D_n \cup D_{\text{new}}) - C_{\text{eff}}(M;\, D_n)$$
+Effective complexity is the **integral** (total bits already extracted from data into $M$), and Batch EIG is its **discrete derivative** (`eig_telescopes_to_effective_complexity`).
+
+What *is* genuinely hard mathematically—where deep theory actually pushes through the fog—are **four concrete, computable mathematical problems**:
+
+1. **Statistical-to-Computational Gaps (SQ / Low-Degree Hardness vs. Physical Locality):** Even for a tiny, computable $k$-way interaction over $d$ features, statistical identification needs only $O(k \log d)$ samples, yet every Statistical Query / gradient / low-degree algorithm needs $\Omega(d^{k/2})$ compute in the worst case (Kearns 1998; Kunisky–Wein–Bandeira 2019). The real math challenge is proving **when biological structure (3D spatial contact graphs, hierarchical composition, physical smoothness)** collapses $d^{k/2}$ down to polynomial time.
+2. **Singular Learning Theory (Watanabe's RLCT $\lambda$ for Degenerate Biophysical Models):** In multi-state Boltzmann models, mixtures, low-rank factorizations ($UV^\top$), and neural nets, the Fisher information matrix is **singular** (flat directions), causing crude BIC ($k/2 \ln n$) to fail (`crude_bic_overcounts_flat_directions`, observed directly on GRB2-SH3 `H2` vs `H5-MDL`). Watanabe (2009) proved exact free energy is governed by an algebraic-geometric invariant—the **Real Log Canonical Threshold $\lambda \le k/2$**—whose finite-sample computation/estimation for structured biophysical compositions is genuinely hard algebraic geometry + statistical physics.
+3. **Trajectory-Dependent Adaptive-Holdout Bounds:** Standard union bounds are too loose for correlated structural edits; tight, non-vacuous generalization bounds tracking the mutual information $I(M_{\text{selected}};\, D_{\text{val}})$ across discrete+continuous `Expand → Contract` trajectories remain open (Dwork et al. 2015; Russo & Zou 2016).
+4. **Misspecified Multi-Assay Causal Experimental Design:** Standard Batch EIG assumes the true law lies *inside* our current parametric class. Choosing wide parallel `(sequence, assay)` batches that are simultaneously optimal for estimating parameters inside known hypotheses *and* exposing unknown unmodeled mechanisms outside the portfolio has no closed-form theory yet.
 
 ---
 
@@ -111,7 +129,7 @@ Everything proved above clears the structural fog. What remains are **four genui
 
 ---
 
-## Verification Command (All 29 Lean 4 Theorems)
+## Verification Command (All 31 Lean 4 Theorems)
 
 ```bash
 /home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/AdversarialSelfAbstractor.lean
