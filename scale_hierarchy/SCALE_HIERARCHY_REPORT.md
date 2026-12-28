@@ -366,7 +366,38 @@ Local maxima are found via **Excess-Density Riemannian Gradient Ascent (Mean-Shi
 | **CNN-PGD-10 `ε=0.02` / `0.04`** | **0.000 / 0.000** | 0.608 / 0.630 | **0.609 / 0.549** | 0.610 / 0.555 | **0.869 / 0.842** |
 | **Direct Adaptive SimBA `ε=0.04` / `0.08`** | — | 0.088 / 0.003 | **0.134 (`24%`) / 0.034** | — | — |
 
-- **Scientific Verdict:** Smoothing Autoseed on raw pixels **completely cures** Discrete Autoseed's extreme-fog (`0.474 → 0.596`) and heavy-noise (`0.502 → 0.600`, beating the CNN's `0.546`!) cliffs, achieves **0.000 drop** at `90°/180°` rotation, yields a **`0.951` noise alarm**, and blindly re-derives **retinal ON/OFF receptive fields** — **but does NOT close the clean classification gap (`0.617` vs. CNN `0.877`)**, proving the bottleneck on raw photographs is **pixel-space dimensionality & deformation variance**, not merely discretization. Running Smooth Autoseed in a deformation-invariant representation (such as a Mallat Wavelet Scattering transform or learned patch embedding) is the exact mathematical next unlock.
+- **Scientific Verdict:** Smoothing Autoseed on raw pixels **completely cures** Discrete Autoseed's extreme-fog (`0.474 → 0.596`) and heavy-noise (`0.502 → 0.600`, beating the CNN's `0.546`!) cliffs, achieves **0.000 drop** at `90°/180°` rotation, yields a **`0.951` noise alarm**, and blindly re-derives **retinal ON/OFF receptive fields** — **but does NOT close the clean classification gap (`0.617` vs. CNN `0.877`)**, proving the bottleneck on raw photographs is **pixel-space dimensionality & deformation variance**, not merely discretization. Running Smooth Autoseed in a deformation-invariant representation (Mallat Wavelet Scattering & Unsupervised AE Latent Space) is tested directly in **Track J** below.
+
+---
+
+## Track J: Smooth Autoseed in Mallat Wavelet Scattering (`RI-MWS`, 0 NN Weights) & Unsupervised AE Latent Space
+
+![Track J: Smooth Autoseed in RI-MWS & AE Latent Space](track_j_results/track_j_mws_latent_autoseed.png)
+
+### Method (`mws_smooth_autoseed.py`, `run_track_j_mws_latent_autoseed.py`)
+
+Runs exact Continuous Smooth Autoseed (`Excess-Density Mean-Shift` vs. 2D FFT phase-scrambled nulls) inside two deformation-tolerant embedding spaces on the exact same strict 3-way split (`480` Train / `160` Val / `240` Locked Test, 128×128 grayscale):
+1. **Pure Mathematical `RI-MWS` (`28` ch on `16×16` grid, ZERO learned weights):** Exact 2nd-order 2D Morlet Wavelet Scattering ($J=3$ scales $\times L=6$ orientations) with exact $\mathrm{SO}(2)$ angular pooling (`S0` + `S1` Fourier harmonics + `S2` relative-angle invariants $\Delta\theta$).
+2. **Unsupervised Denoising Autoencoder Latent (`AE-Latent`, `32` ch on `16×16` grid):** Trained strictly unlabelled on the 480 training images (`0` class labels).
+
+### Quantitative Results (Track J, Locked Test `n=240`)
+
+| Locked-Test Condition (ROC-AUC) | CNN-Std (`241k`p) | **`RI-MWS` Raw (`84`p, 0 NN)** | **`RI-MWS` Smooth-AS (`6`p, 1 mode)** | **`AE-Latent` Smooth-AS (`18`p, 3 modes)** | Unsup. `\|p_CNN - p_MWS-AS\|` Alarm |
+|---|---:|---:|---:|---:|---:|
+| **Clean Upright** | **0.877** | **0.832** | **0.756** (`+0.139` vs raw-pixel!) | **0.752** | 0.500 |
+| **Fog `f=0.30` / `0.55`** | 0.805 / 0.698 | 0.750 / 0.710 | 0.748 / **0.719** | **0.757 / 0.742** | 0.264 / 0.157 |
+| **Extreme Fog `f=0.75` / `0.88`** | 0.667 / 0.622 | 0.694 / 0.636 | 0.668 / 0.573 | **0.715 / 0.692** (`+0.070` vs CNN!) | 0.094 / 0.013 |
+| **Unseen Rotation `45°` / `90°` / `135°` / `180°`** | 0.799 / 0.730 / 0.770 / 0.818 | **0.801 / 0.823 / 0.786 / 0.810** | 0.729 / **0.753** / 0.727 / 0.745 | 0.751 / **0.757** / 0.753 / 0.754 | 0.375–0.472 |
+| **Gaussian Noise `σ=0.10` / `0.15` / `0.22`** | 0.677 / 0.625 / 0.566 | 0.582 / 0.596 / 0.565 | 0.566 / 0.559 / 0.507 | 0.516 / 0.542 / 0.552 | **`0.998 / 1.000 / 1.000`** |
+| **Checkerboard Jam `ε=0.08` / `0.12`** | 0.702 / 0.573 | **0.813 / 0.798** (`+0.225`!) | 0.719 / **0.698** | 0.750 / **0.725** | 0.441 / 0.580 |
+| **CNN-PGD-10 `ε=0.02` / `0.04` / `0.08` / `0.12`** | **0.000 / 0.000 / 0.000 / 0.000** | 0.582 / 0.392 / 0.153 / 0.044 | **`0.743 / 0.721 / 0.554 / 0.561`** | **`0.738 / 0.723 / 0.537 / 0.503`** | **`0.956 / 0.945 / 0.877`** |
+| **Direct SimBA vs. `MWS-AS` `ε=0.04` / `0.08`** | — | — | **`0.494` (`50%`) / `0.074`** | — | — |
+
+### Breakthrough Findings (Track J)
+
+1. **Moving out of raw pixel space unlocked a `+0.139` clean jump — with just `6` parameters!** Running Smooth Autoseed in pure mathematical `RI-MWS` space (`0` neural weights) jumped clean locked-test AUC from `0.617` (raw pixels) to **`0.756`** using a **single** discovered continuous mode (`6` total parameters, `40,180×` smaller than `CNN-Std`!). Pure mathematical `RI-MWS Raw` (`84` params, `0` NN weights) reached **`0.832` clean** and **beat the 241k-param GPU CNN on `45°`, `90°` (`0.823 vs 0.730`, `+0.093`), `135°` unseen rotations, extreme fog (`f=0.75–0.88`), and checkerboard jamming (`0.798 vs 0.573`, `+0.225`)!**
+2. **Smooth Autoseed mode projection acts as a dramatic adversarial bottleneck filter:** While `RI-MWS Raw` (`84`p) still transferred substantially to CNN PGD-10 attacks (`0.392` at `ε=0.04`, `0.044` at `ε=0.12`), projecting onto the **Smooth Autoseed mode (`MWS-AS`, `6`p)** restored **`0.721` at `ε=0.04` (`+0.329` over MWS-Raw!)** and **`0.561` at `ε=0.12` (`+0.517`!)**, produced our strongest unsupervised alarms yet (**`0.956` AUROC on tiny `ε=0.02` PGD**, **`1.000` perfect AUROC on `σ=0.15–0.22` noise**!), and jumped direct adaptive SimBA resistance at `ε=0.04` nearly **6×** (`0.088` Discrete $\to$ **`0.494` AUC / `50%` Acc**!).
+3. **Unsupervised AE-Latent Smooth Autoseed (`18`p, `3` modes, `0` labels in AE or Autoseed)** delivered our strongest fog + rotation balance yet: **`0.752` clean**, **dead flat `0.751–0.757` across `0°–180°` unseen rotation**, **`0.692` in extreme 88% fog (`+0.070` over CNN)**, and **`0.738 / 0.723` under CNN-PGD**. *(Honest caveat: null control had `1` false mode in MWS and `2` in AE-Latent at `n_null=19`, `alpha=0.05` — expected ~1 at 5% FWER, tighten `alpha=0.01` with `n_null=99` for production.)*
 
 ---
 

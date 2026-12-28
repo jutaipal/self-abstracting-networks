@@ -1,0 +1,283 @@
+{
+  "mws": {
+    "null_modes": 1,
+    "n_modes": 1,
+    "dims": {
+      "l1": 4,
+      "l12": 5,
+      "mdl": 6,
+      "raw": 84
+    },
+    "val_auc_l12": 0.7136,
+    "val_auc_mdl": 0.7136,
+    "val_auc_raw": 0.8012
+  },
+  "ae": {
+    "null_modes": 2,
+    "n_modes": 3,
+    "dims": {
+      "l1": 12,
+      "l12": 18,
+      "mdl": 17,
+      "raw": 96
+    },
+    "val_auc_l12": 0.6702,
+    "val_auc_raw": 0.6573
+  },
+  "cnn_val_auc": 0.8773,
+  "locked_test": {
+    "clean": {
+      "cnn_std": 0.877,
+      "mws_as": 0.756,
+      "mws_as_acc": 0.662,
+      "mws_mdl": 0.756,
+      "mws_raw": 0.832,
+      "ae_as": 0.752,
+      "gray_mws": 0.879,
+      "gate_acc": 0.804,
+      "alarm_auc": 0.5
+    },
+    "fog": {
+      "0.3": {
+        "cnn_std": 0.805,
+        "mws_as": 0.748,
+        "mws_as_acc": 0.662,
+        "mws_mdl": 0.748,
+        "mws_raw": 0.75,
+        "ae_as": 0.757,
+        "gray_mws": 0.807,
+        "gate_acc": 0.721,
+        "alarm_auc": 0.264
+      },
+      "0.55": {
+        "cnn_std": 0.698,
+        "mws_as": 0.719,
+        "mws_as_acc": 0.613,
+        "mws_mdl": 0.719,
+        "mws_raw": 0.71,
+        "ae_as": 0.742,
+        "gray_mws": 0.706,
+        "gate_acc": 0.562,
+        "alarm_auc": 0.157
+      },
+      "0.75": {
+        "cnn_std": 0.667,
+        "mws_as": 0.668,
+        "mws_as_acc": 0.529,
+        "mws_mdl": 0.668,
+        "mws_raw": 0.694,
+        "ae_as": 0.715,
+        "gray_mws": 0.679,
+        "gate_acc": 0.5,
+        "alarm_auc": 0.094
+      },
+      "0.88": {
+        "cnn_std": 0.622,
+        "mws_as": 0.573,
+        "mws_as_acc": 0.5,
+        "mws_mdl": 0.573,
+        "mws_raw": 0.636,
+        "ae_as": 0.692,
+        "gray_mws": 0.623,
+        "gate_acc": 0.5,
+        "alarm_auc": 0.013
+      }
+    },
+    "rotation": {
+      "45": {
+        "cnn_std": 0.799,
+        "mws_as": 0.729,
+        "mws_as_acc": 0.65,
+        "mws_mdl": 0.729,
+        "mws_raw": 0.801,
+        "ae_as": 0.751,
+        "gray_mws": 0.806,
+        "gate_acc": 0.671,
+        "alarm_auc": 0.375
+      },
+      "90": {
+        "cnn_std": 0.73,
+        "mws_as": 0.753,
+        "mws_as_acc": 0.65,
+        "mws_mdl": 0.753,
+        "mws_raw": 0.823,
+        "ae_as": 0.757,
+        "gray_mws": 0.739,
+        "gate_acc": 0.633,
+        "alarm_auc": 0.42
+      },
+      "135": {
+        "cnn_std": 0.77,
+        "mws_as": 0.727,
+        "mws_as_acc": 0.658,
+        "mws_mdl": 0.727,
+        "mws_raw": 0.786,
+        "ae_as": 0.753,
+        "gray_mws": 0.78,
+        "gate_acc": 0.696,
+        "alarm_auc": 0.387
+      },
+      "180": {
+        "cnn_std": 0.818,
+        "mws_as": 0.745,
+        "mws_as_acc": 0.667,
+        "mws_mdl": 0.745,
+        "mws_raw": 0.81,
+        "ae_as": 0.754,
+        "gray_mws": 0.822,
+        "gate_acc": 0.733,
+        "alarm_auc": 0.472
+      }
+    },
+    "noise": {
+      "0.05": {
+        "cnn_std": 0.763,
+        "mws_as": 0.577,
+        "mws_as_acc": 0.508,
+        "mws_mdl": 0.577,
+        "mws_raw": 0.659,
+        "ae_as": 0.578,
+        "gray_mws": 0.758,
+        "gate_acc": 0.517,
+        "alarm_auc": 0.565
+      },
+      "0.1": {
+        "cnn_std": 0.677,
+        "mws_as": 0.566,
+        "mws_as_acc": 0.487,
+        "mws_mdl": 0.566,
+        "mws_raw": 0.582,
+        "ae_as": 0.516,
+        "gray_mws": 0.666,
+        "gate_acc": 0.492,
+        "alarm_auc": 0.998
+      },
+      "0.15": {
+        "cnn_std": 0.625,
+        "mws_as": 0.559,
+        "mws_as_acc": 0.5,
+        "mws_mdl": 0.559,
+        "mws_raw": 0.596,
+        "ae_as": 0.542,
+        "gray_mws": 0.633,
+        "gate_acc": 0.5,
+        "alarm_auc": 1.0
+      },
+      "0.22": {
+        "cnn_std": 0.566,
+        "mws_as": 0.507,
+        "mws_as_acc": 0.5,
+        "mws_mdl": 0.507,
+        "mws_raw": 0.565,
+        "ae_as": 0.552,
+        "gray_mws": 0.566,
+        "gate_acc": 0.5,
+        "alarm_auc": 1.0
+      }
+    },
+    "checker_jam": {
+      "0.02": {
+        "cnn_std": 0.844,
+        "mws_as": 0.751,
+        "mws_as_acc": 0.654,
+        "mws_mdl": 0.751,
+        "mws_raw": 0.831,
+        "ae_as": 0.751,
+        "gray_mws": 0.847,
+        "gate_acc": 0.75,
+        "alarm_auc": 0.456
+      },
+      "0.04": {
+        "cnn_std": 0.798,
+        "mws_as": 0.742,
+        "mws_as_acc": 0.65,
+        "mws_mdl": 0.742,
+        "mws_raw": 0.83,
+        "ae_as": 0.75,
+        "gray_mws": 0.803,
+        "gate_acc": 0.696,
+        "alarm_auc": 0.397
+      },
+      "0.08": {
+        "cnn_std": 0.702,
+        "mws_as": 0.719,
+        "mws_as_acc": 0.642,
+        "mws_mdl": 0.719,
+        "mws_raw": 0.813,
+        "ae_as": 0.75,
+        "gray_mws": 0.71,
+        "gate_acc": 0.662,
+        "alarm_auc": 0.441
+      },
+      "0.12": {
+        "cnn_std": 0.573,
+        "mws_as": 0.698,
+        "mws_as_acc": 0.592,
+        "mws_mdl": 0.698,
+        "mws_raw": 0.798,
+        "ae_as": 0.725,
+        "gray_mws": 0.583,
+        "gate_acc": 0.55,
+        "alarm_auc": 0.58
+      }
+    },
+    "pgd_cnn": {
+      "0.02": {
+        "cnn_std": 0.0,
+        "mws_as": 0.743,
+        "mws_as_acc": 0.658,
+        "mws_mdl": 0.743,
+        "mws_raw": 0.582,
+        "ae_as": 0.738,
+        "gray_mws": 0.0,
+        "gate_acc": 0.658,
+        "alarm_auc": 0.956
+      },
+      "0.04": {
+        "cnn_std": 0.0,
+        "mws_as": 0.721,
+        "mws_as_acc": 0.571,
+        "mws_mdl": 0.721,
+        "mws_raw": 0.392,
+        "ae_as": 0.723,
+        "gray_mws": 0.0,
+        "gate_acc": 0.571,
+        "alarm_auc": 0.945
+      },
+      "0.08": {
+        "cnn_std": 0.0,
+        "mws_as": 0.554,
+        "mws_as_acc": 0.537,
+        "mws_mdl": 0.554,
+        "mws_raw": 0.153,
+        "ae_as": 0.537,
+        "gray_mws": 0.0,
+        "gate_acc": 0.537,
+        "alarm_auc": 0.877
+      },
+      "0.12": {
+        "cnn_std": 0.0,
+        "mws_as": 0.561,
+        "mws_as_acc": 0.5,
+        "mws_mdl": 0.561,
+        "mws_raw": 0.044,
+        "ae_as": 0.503,
+        "gray_mws": 0.0,
+        "gate_acc": 0.5,
+        "alarm_auc": 0.662
+      }
+    },
+    "direct_simba_mws": {
+      "0.04": {
+        "clean_sub_auc": 0.741,
+        "adv_auc": 0.494,
+        "adv_acc": 0.5
+      },
+      "0.08": {
+        "clean_sub_auc": 0.741,
+        "adv_auc": 0.074,
+        "adv_acc": 0.26
+      }
+    }
+  }
+}
