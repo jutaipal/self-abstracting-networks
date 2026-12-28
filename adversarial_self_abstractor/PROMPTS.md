@@ -54,3 +54,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 20. > can you read the new additions from the other thread and redo 1 more round, report again. here, comment also if it works, and how well if yes
 
 21. > can you write the report in less dense prose, so that a general reader would understand the main points, and a specialist the new discoveries? add this to the repo instructions for reports, I like 3 or 4 page PDF with this structure, figures in Nature style. redo the pdf please
+
+22. > add also that style should be familiar to domain experts to the instruction
