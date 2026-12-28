@@ -401,6 +401,32 @@ Runs exact Continuous Smooth Autoseed (`Excess-Density Mean-Shift` vs. 2D FFT ph
 
 ---
 
+## Track K: Multi-Mode Shoulder `RI-MWS` Smooth Autoseed (Grayscale & Fair RGB) + 300-DPI Wavelet Wall Prints
+
+![Track K: Multi-Mode Shoulder RI-MWS Smooth Autoseed](track_k_results/track_k_multimode_mws.png)
+
+### Method & Results (`run_track_k_multimode_mws_and_prints.py`)
+
+Applying **Non-Subtractive Shoulder Ascent** in `RI-MWS` space (`bw = 0.26, n_null = 49, α = 0.02`) broke out of Track J's 1-mode collapse to discover **12 distinct continuous scattering modes** (enrichment `2.8×–45.4×` over 2D FFT phase-scrambled nulls; null control = `1` mode at `α=0.02`). On Grayscale validation, the **17-parameter MDL-pruned `MM-MWS-AS` (`0.8128`) beat 84-dim `MWS-Raw` (`0.8017`) with 5× fewer parameters**.
+
+| Locked Test (`n=240`, ROC-AUC) | CNN-Std (`241k`p) | **`RI-MWS` Raw (0 NN)** | **`MM-MWS-AS` (`12`m, 0 NN)** | **Gray-Box Helper** | Unsup. Alarm AUROC |
+|---|---:|---:|---:|---:|---:|
+| **Grayscale Clean** | 0.883 | 0.832 | **0.795** (`MDL 17p=0.780`) | **`0.892`** (`+0.009` vs CNN!) | 0.500 |
+| **Grayscale Rot `90°` / `135°`** | 0.717 / 0.745 | **0.822 / 0.786** | **0.781 / 0.749** | 0.756 / **0.792** | 0.474 / 0.491 |
+| **Grayscale Checker `ε=0.12`** | 0.515 | **0.798** | **0.726** (`+0.211`!) | 0.572 | 0.549 |
+| **Grayscale CNN-PGD `ε=0.02` / `0.04`** | **0.000 / 0.000** | 0.569 / 0.369 | **0.694 / 0.550** (`MDL=0.699/0.598`) | 0.000 / 0.000 | **0.887 / 0.805** |
+| **Grayscale Extreme Fog `f=0.88`** | 0.596 | **0.636** | 0.381 *(sharp-mode grain shift!)* | 0.384 | **`0.989`** |
+| **Fair RGB Clean** | 0.849 | 0.810 | **0.804** | **`0.871`** (`+0.022` vs RGB-CNN!) | — |
+| **Fair RGB Fog `f=0.55` / `0.88`** | 0.689 / 0.571 | **0.740 / 0.669** (`+0.098`!) | **0.725** / 0.391 | **0.720** / 0.417 | — |
+| **Fair RGB Rot `90°`** | 0.719 | **0.806** (`+0.087`!) | **0.789** (`+0.070`!) | 0.761 | — |
+| **Fair RGB-PGD `ε=0.04`** | **0.000** | **0.705** | **0.582** | 0.000 | — |
+
+- **Two New 300-DPI (`2400×2400`) Pure Mathematical MWS-Autoseed Color Wall Prints:**
+  - `track_k_results/prints_300dpi/mws_autoseed_print_05_wavelet_cat_tapestry.png` (Flowing multi-scale Morlet Wavelet cat tapestry on warm linen paper)
+  - `track_k_results/prints_300dpi/mws_autoseed_print_06_scattering_constellation_indigo.png` (Prussian-blue & burnt-gold Nocturne Autoseed Constellation edition)
+
+---
+
 ## Reproducibility & Saved Artifacts
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:

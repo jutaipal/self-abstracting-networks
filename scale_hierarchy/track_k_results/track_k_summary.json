@@ -1,0 +1,127 @@
+{
+  "null_false_modes": 1,
+  "n_shoulder_modes": 12,
+  "dims": {
+    "mws_as": 126,
+    "mdl": 17,
+    "mws_raw": 84
+  },
+  "gray_locked": {
+    "clean": {
+      "cnn": 0.883,
+      "mws_as": 0.795,
+      "mws_mdl": 0.78,
+      "mws_raw": 0.832,
+      "gray": 0.892,
+      "alarm": 0.5
+    },
+    "fog_55": {
+      "cnn": 0.703,
+      "mws_as": 0.646,
+      "mws_mdl": 0.648,
+      "mws_raw": 0.71,
+      "gray": 0.7,
+      "alarm": 0.608
+    },
+    "fog_88": {
+      "cnn": 0.596,
+      "mws_as": 0.381,
+      "mws_mdl": 0.373,
+      "mws_raw": 0.636,
+      "gray": 0.384,
+      "alarm": 0.989
+    },
+    "rot_90": {
+      "cnn": 0.717,
+      "mws_as": 0.781,
+      "mws_mdl": 0.769,
+      "mws_raw": 0.822,
+      "gray": 0.756,
+      "alarm": 0.474
+    },
+    "rot_135": {
+      "cnn": 0.745,
+      "mws_as": 0.749,
+      "mws_mdl": 0.734,
+      "mws_raw": 0.786,
+      "gray": 0.792,
+      "alarm": 0.491
+    },
+    "noise_15": {
+      "cnn": 0.599,
+      "mws_as": 0.394,
+      "mws_mdl": 0.376,
+      "mws_raw": 0.596,
+      "gray": 0.54,
+      "alarm": 0.803
+    },
+    "checker_12": {
+      "cnn": 0.515,
+      "mws_as": 0.726,
+      "mws_mdl": 0.702,
+      "mws_raw": 0.798,
+      "gray": 0.572,
+      "alarm": 0.549
+    },
+    "pgd_02": {
+      "cnn": 0.0,
+      "mws_as": 0.694,
+      "mws_mdl": 0.699,
+      "mws_raw": 0.569,
+      "gray": 0.0,
+      "alarm": 0.887
+    },
+    "pgd_04": {
+      "cnn": 0.0,
+      "mws_as": 0.55,
+      "mws_mdl": 0.598,
+      "mws_raw": 0.369,
+      "gray": 0.0,
+      "alarm": 0.805
+    },
+    "pgd_08": {
+      "cnn": 0.0,
+      "mws_as": 0.396,
+      "mws_mdl": 0.391,
+      "mws_raw": 0.143,
+      "gray": 0.0,
+      "alarm": 0.759
+    }
+  },
+  "rgb_locked": {
+    "clean": {
+      "rgb_cnn": 0.849,
+      "rgb_mws_as": 0.804,
+      "rgb_mws_raw": 0.81,
+      "rgb_gray": 0.871
+    },
+    "fog_55": {
+      "rgb_cnn": 0.689,
+      "rgb_mws_as": 0.725,
+      "rgb_mws_raw": 0.74,
+      "rgb_gray": 0.72
+    },
+    "fog_88": {
+      "rgb_cnn": 0.571,
+      "rgb_mws_as": 0.391,
+      "rgb_mws_raw": 0.669,
+      "rgb_gray": 0.417
+    },
+    "rot_90": {
+      "rgb_cnn": 0.719,
+      "rgb_mws_as": 0.789,
+      "rgb_mws_raw": 0.806,
+      "rgb_gray": 0.761
+    },
+    "pgd_04": {
+      "rgb_cnn": 0.0,
+      "rgb_mws_as": 0.582,
+      "rgb_mws_raw": 0.705,
+      "rgb_gray": 0.0
+    }
+  },
+  "prints": [
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_k_results/prints_300dpi/mws_autoseed_print_05_wavelet_cat_tapestry.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_k_results/prints_300dpi/mws_autoseed_print_06_scattering_constellation_indigo.png"
+  ]
+}
