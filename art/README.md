@@ -77,3 +77,11 @@ Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **J
 - [Single Iconic Painting minus 240 Humans (`track_s_iconic_excess_portraits.png`)](compression_audit/track_s_iconic_excess_portraits.png)
 - [EvoFlow Diffusion on Zero-NN Autoseed Features (`track_t_evoflow_autoseed.png`)](compression_audit/track_t_evoflow_autoseed.png)
 - [4-Domain Oriented EvoFlow & Paired Counterfactual Falsification (`track_u_diverse_evoflow_counterfactuals.png`)](compression_audit/track_u_diverse_evoflow_counterfactuals.png)
+
+### Prints 19–24 — Track AA: Dual-Sign `128×128` EvoFlow & Zero-NN Forbidden-Hole Anti-Image Art (`2400×2400` @ 300 DPI)
+- **Print 19 (`mws_autoseed_print_19_evoflow128_botanical_mona_lisa.png`):** Positive `128×128` Oriented EvoFlow (`r = 0.930`, 27-ch zero-NN blueprint) — Mona Lisa fused seamlessly into vibrant magenta botanical petals.
+- **Print 20 (`mws_autoseed_print_20_evoflow128_flower_human_avoid_cat.png`):** Obstacle-Avoiding Dual-Sign EvoFlow (APG + Blueprint Mode-Projection) — `Flower → Human` midpoint steered strictly around the forbidden `Cat` manifold (`60.1%` reduction in Cat intrusion across 12 bridges: `0.503 → 0.201`).
+- **Print 21 (`mws_autoseed_print_21_evoflow128_anti_cat.png`):** On-Manifold Negative-Flow `Anti-Cat` (Autoseed Blueprint Complement + 90° S1 orientation inversion + APG repulsion; `mode r = +0.016`).
+- **Print 22 (`mws_autoseed_print_22_evoflow128_anti_mona_lisa.png`):** On-Manifold Negative-Flow `Anti-Mona Lisa` (spectral violet anti-portrait with `P(Human) = 0.0000`, `mode r = +0.019`).
+- **Print 23 (`mws_autoseed_print_23_zeronn_forbidden_hole_anti_cat.png`):** Pure **Zero-NN Forbidden-Hole Anti-Cat** (`256×256` Fourier-preconditioned Autoseed-Anomaly inversion, zero neural weights) — exact negative twin of Print 10 (`Hole-Align = +0.732` vs `Pos-Align = +0.331`; Real Cat: `+0.246` vs `+0.819`).
+- **Print 24 (`mws_autoseed_print_24_zeronn_forbidden_hole_anti_human.png`):** Pure **Zero-NN Forbidden-Hole Anti-Human** (`256×256` zero neural weights) — exact negative twin of Print 11 (`Hole-Align = +0.762` vs `Pos-Align = +0.266`; Real Human: `+0.210` vs `+0.761`).
