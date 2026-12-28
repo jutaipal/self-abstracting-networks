@@ -100,3 +100,13 @@
 > can you please sign the slides and add references to the bottom?
 
 - **Resulting commit:** `self-abstracting-networks` `connectome-extension`: `8f0d8b3`
+
+23. `2026-12-28T00:27:53Z`
+> this is what Astra said about the repo ... [5-priority validation roadmap + overlapping common/rare stress test] ... What do you think?
+
+24. `2026-12-28T00:29:54Z`
+> yes, thanks
+
+- **Resulting commits:**
+  - `autoseed_graph` `main`: `4f7432f`, `d1e7ec2` (macOS CI fixed — 4/4 Linux+macOS jobs green — + ASan/UBSan C harness)
+  - `self-abstracting-networks` `connectome-extension`: `da18eb4` (200-null FWER, overlapping common+rare & noisy k=10 dropout stress tests, strict zero-leakage OOS L/R splits, validation report & 4-panel summary figure)
