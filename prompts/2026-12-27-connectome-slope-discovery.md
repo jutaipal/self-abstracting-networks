@@ -169,3 +169,8 @@
 > OK, try to run it on the MWS transformed, or latent space of the other models
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `5e9a58e` (Track J Smooth Autoseed in Rotation-Invariant 2D Mallat Wavelet Scattering RI-MWS & Unsupervised Denoising AE Latent Space: RI-MWS Raw 0.832 clean / 0.823 rot-90 beating 241k CNN 0.730 with 0 NN weights; 6-param RI-MWS Smooth-AS jumps +0.139 over raw-pixel Smooth-AS to 0.756 clean, rescues PGD eps=0.04 from MWS-Raw 0.392 to 0.721, hits 0.956 PGD & 1.000 Noise unsupervised alarm AUROC, and jumps Direct SimBA eps=0.04 to 0.494; AE-Latent Smooth-AS hits 0.752 clean, 0.751-0.757 across 180 deg rotation, and 0.692 in 88% fog beating CNN 0.622 by +0.070)
+
+36. `2026-12-28T16:22:49Z`
+> OK, go on please, can you again give me color picture for wall also. I kind of like the style
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `f9fb196` (Track K Multi-Mode Shoulder RI-MWS Smooth Autoseed discovering 12 continuous modes up to 45.4x enrichment: 0.795 clean / 0.781 rot-90 / 0.892 Gray-Box Helper on grayscale; 0.804 RGB-MWS-AS / 0.871 RGB-Gray Helper beating RGB-CNN 0.849, 0.740/0.669 fog & 0.806 rot-90 beating RGB-CNN; plus 2 new 2400x2400 300-DPI wall prints: Morlet Wavelet Cat Tapestry & Prussian-Blue/Gold Nocturne Constellation)
