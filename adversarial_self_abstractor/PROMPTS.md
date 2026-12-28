@@ -134,3 +134,5 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 59. > is the approach used in Morgunova et al 2025 that tracks waters helpful here
 
 60. > OK, please add and cite Helmut, I think he originated the per mut approach, they just helped us on the paper
+
+61. > are we making progress, would adversarial-self-abstractor help, or are we way beyond naive AI model already? check one more time and then go on

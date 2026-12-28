@@ -973,14 +973,15 @@ def discover_autoseed_hydration_sites(
     shell_radius_A: float = 8.0,
     voxel_size_A: float = 0.50,
     min_g_peak: float = 1.5,
+    min_poisson_z: float = 3.5,
     min_spacing_A: float = 2.2,
     max_sites: int = 40,
 ) -> dict:
     """Parameter-free 3D Autoseed discovery of hydration sites R_1..R_K above bulk water density.
 
-    Combines Huddinge-1 3D local-maxima peak finding (`autoseed_md_basins`) with physical water-water
-    steric spacing (`min_spacing_A = 2.2 A`) so hydration sites are discovered directly from MD with
-    zero arbitrary k-means clustering.
+    Combines Huddinge-1 3D local-maxima peak finding (`autoseed_md_basins`), a Poisson shot-noise
+    significance gate (`count >= mu + min_poisson_z * sqrt(mu)` eliminating false bulk-water peaks),
+    and physical water-water steric spacing (`min_spacing_A = 2.2 A`).
     """
     W = np.asarray(water_O_coords, dtype=np.float64)  # (T, N_w, 3)
     T, N_w, _ = W.shape
@@ -1001,7 +1002,8 @@ def discover_autoseed_hydration_sites(
 
     dV = float(voxel_size_A ** 3)
     expected_bulk_per_vox = T * RHO_BULK_WATER_A3 * dV
-    min_cnt = max(8, int(round(min_g_peak * expected_bulk_per_vox)))
+    poisson_thr = expected_bulk_per_vox + float(min_poisson_z) * math.sqrt(max(expected_bulk_per_vox, 1e-6))
+    min_cnt = max(8, int(math.ceil(max(min_g_peak * expected_bulk_per_vox, poisson_thr))))
 
     bas = autoseed_md_basins(vox, n_bins=n_b, periodic=False, min_peak_count=min_cnt, smooth_radius=1, merge_radius=2)
     if bas["n_basins"] == 0:
@@ -1052,6 +1054,8 @@ def permutation_reduce_waters(
     site_centers: np.ndarray,
     dt_ps: float = 0.5,
     buffer_pool_mult: float = 2.5,
+    bulk_dS_trans_offset: float = 0.0,
+    bulk_dS_rot_offset: float = 0.0,
     seed: int = 0,
 ) -> dict:
     """Grubmüller Permutation Reduction (`Per|Mut`; Reinhard & Grubmüller 2007; Heinz & Grubmüller 2021).
@@ -1125,10 +1129,10 @@ def permutation_reduce_waters(
         s_r_qh = min(S_ROT_BULK_C2_NATS, 0.5 * (3.0 * math.log(2.0 * math.pi * math.e) + float(ld_r)))
         s_r_knn = min(S_ROT_BULK_C2_NATS, _so3_c2_knn_entropy(R_k, k=5, max_samples=1200, seed=seed + 97 * k_i))
 
-        dS_t_qh = s_t_qh - S_TRANS_BULK_NATS
-        dS_t_knn = s_t_knn - S_TRANS_BULK_NATS
-        dS_r_qh = s_r_qh - S_ROT_BULK_C2_NATS
-        dS_r_knn = s_r_knn - S_ROT_BULK_C2_NATS
+        dS_t_qh = (s_t_qh - S_TRANS_BULK_NATS) - float(bulk_dS_trans_offset)
+        dS_t_knn = (s_t_knn - S_TRANS_BULK_NATS) - float(bulk_dS_trans_offset)
+        dS_r_qh = (s_r_qh - S_ROT_BULK_C2_NATS) - float(bulk_dS_rot_offset)
+        dS_r_knn = (s_r_knn - S_ROT_BULK_C2_NATS) - float(bulk_dS_rot_offset)
 
         tot_dS_trans_qh += dS_t_qh
         tot_dS_trans_knn += dS_t_knn

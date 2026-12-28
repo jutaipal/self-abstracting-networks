@@ -1,0 +1,150 @@
+{
+  "wt_md_elapsed_s": 94.19,
+  "regime1_unseen_positions_5fold_cv": {
+    "naive_sequence_CNN_unseen_pos": {
+      "spearman": 0.3018,
+      "pearson": 0.2966,
+      "r2": -0.0765
+    },
+    "wt_autoseed_md_3d_only_unseen_pos": {
+      "spearman": 0.4133,
+      "pearson": 0.3941,
+      "r2": 0.1276
+    },
+    "tfin3d_v3_water_pack_unseen_pos": {
+      "spearman": 0.4016,
+      "pearson": 0.3256,
+      "r2": 0.0862
+    },
+    "joint_tfin3d_v3_plus_autoseed_md_unseen_pos": {
+      "spearman": 0.4721,
+      "pearson": 0.4033,
+      "r2": 0.1066
+    }
+  },
+  "regime2_asa_residual_audit": {
+    "top10_overpredicted_are_1FCC_IgG_interface": "5/10",
+    "top12_most_negative_resid_positions": [
+      {
+        "pos1": 27,
+        "wt_aa": "E",
+        "mean_resid_y_minus_3d": -5.1957,
+        "mae_3d": 5.1957,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 31,
+        "wt_aa": "K",
+        "mean_resid_y_minus_3d": -3.4952,
+        "mae_3d": 3.4952,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 35,
+        "wt_aa": "N",
+        "mean_resid_y_minus_3d": -3.0819,
+        "mae_3d": 3.0819,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 41,
+        "wt_aa": "G",
+        "mean_resid_y_minus_3d": -2.9512,
+        "mae_3d": 2.9512,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 11,
+        "wt_aa": "T",
+        "mean_resid_y_minus_3d": -2.4868,
+        "mae_3d": 2.4868,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 43,
+        "wt_aa": "W",
+        "mean_resid_y_minus_3d": -2.3033,
+        "mae_3d": 2.3033,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 34,
+        "wt_aa": "A",
+        "mean_resid_y_minus_3d": -2.0613,
+        "mae_3d": 2.3546,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 28,
+        "wt_aa": "K",
+        "mean_resid_y_minus_3d": -1.7603,
+        "mae_3d": 1.7603,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 45,
+        "wt_aa": "Y",
+        "mean_resid_y_minus_3d": -1.5522,
+        "mae_3d": 1.7253,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 19,
+        "wt_aa": "E",
+        "mean_resid_y_minus_3d": -1.4173,
+        "mae_3d": 1.4173,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 23,
+        "wt_aa": "A",
+        "mean_resid_y_minus_3d": -1.3711,
+        "mae_3d": 1.5634,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 37,
+        "wt_aa": "N",
+        "mean_resid_y_minus_3d": -1.3088,
+        "mae_3d": 1.3088,
+        "is_1FCC_IgG_interface": false
+      }
+    ]
+  },
+  "regime3_low_n_150_eki_fusion": {
+    "naive_cnn": {
+      "test_r": 0.107,
+      "test_r2": -0.0103,
+      "test_mse": 3.51566,
+      "test_nll_bits": 2.954,
+      "test_mdl_bits": 336.529,
+      "k_eff": 200145
+    },
+    "blind_fqw_jth": {
+      "test_r": 0.0,
+      "test_r2": -0.0033,
+      "test_mse": 3.49146,
+      "test_nll_bits": 2.949,
+      "test_mdl_bits": 2.9507,
+      "k_eff": 1
+    },
+    "mixed_eki_3d_thermo": {
+      "test_r": 0.5407,
+      "test_r2": 0.171,
+      "test_mse": 2.88494,
+      "test_nll_bits": 2.8114,
+      "test_mdl_bits": 2.8197,
+      "k_eff": 5,
+      "provenance": [
+        {
+          "round": 1,
+          "name": "EKI:3D_Voxel_TFin3Dv3_AutoseedMD",
+          "source": "EKI:3d_thermo",
+          "k_eff": 4,
+          "prior_name": "3D_Voxel_TFin3Dv3_AutoseedMD",
+          "citation": "TFin3D v3 GIST water + Autoseed-MD 3D conformational entropy (Grubm\u00fcller Per|Mut)"
+        }
+      ]
+    }
+  }
+}
