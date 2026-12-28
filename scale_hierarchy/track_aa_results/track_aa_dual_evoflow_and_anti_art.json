@@ -1,0 +1,40 @@
+{
+  "runtime_sec": 1551.4,
+  "evoflow128_blueprint_ch": 27,
+  "evoflow128_fidelity_r": 0.9299,
+  "evoflow128_class_recovery_acc": 0.8,
+  "auditor_heldout_acc": 0.805,
+  "obstacle_avoidance_12bridges": {
+    "unconstrained_cat_prob": 0.5026,
+    "repelled_cat_prob": 0.2008,
+    "relative_cat_reduction_pct": 60.06,
+    "preserved_flower_plus_human_prob": 0.2877
+  },
+  "negative_evoflow_anti_portraits": {
+    "anti_cat_p_cat": 0.6758,
+    "anti_cat_mode_r": 0.0158,
+    "anti_human_p_human": 0.0,
+    "anti_human_mode_r": -0.4087,
+    "anti_mona_p_human": 0.0,
+    "anti_mona_mode_r": 0.0193,
+    "anti_flower_p_flower": 0.0023
+  },
+  "zeronn_forbidden_hole_inversion": {
+    "cat_hole_align": 0.7318,
+    "cat_pos_align": 0.331,
+    "real_cat_hole_align": 0.2461,
+    "real_cat_pos_align": 0.8191,
+    "hum_hole_align": 0.762,
+    "hum_pos_align": 0.2662,
+    "real_hum_hole_align": 0.2102,
+    "real_hum_pos_align": 0.7609
+  },
+  "prints_300dpi": [
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_19_evoflow128_botanical_mona_lisa.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_20_evoflow128_flower_human_avoid_cat.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_21_evoflow128_anti_cat.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_22_evoflow128_anti_mona_lisa.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_23_zeronn_forbidden_hole_anti_cat.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aa_results/prints_300dpi/mws_autoseed_print_24_zeronn_forbidden_hole_anti_human.png"
+  ]
+}
