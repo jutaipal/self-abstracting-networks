@@ -1,0 +1,17 @@
+# Prompts — `e-to-d-translation-mission` (Translating Existing Knowledge $E$ into Data $D$)
+
+- **Date:** 2026-12-28
+- **Assistant / Model:** Antigravity — Gemini (High reasoning)
+- **Associated branch & commit:**
+  - `e-to-d-translation-mission`: `3deab55` (`e_to_d_mission/MISSION.md`)
+
+## Verbatim Prompts
+
+1. `2026-12-28T18:43:14Z`
+> OK, lets think a bit, look at the self-abstracting-networks repo. We have Data (D) which we know how to inject, and existing knowledge (E) which we fail to incorporate well. Bitter lesson and all. Can you review the repo (use gitingest to summarise) and comment. We have attempted to EKI the graph, and EKI between cycles of the adversarial self abstractor. Where can we go, or is the current path OK?
+
+2. `2026-12-28T19:17:52Z`
+> OK, I like this, translate E to D and feed it, rather than injecting. this is like the 3rd way (it did fail I think though, not very popular). If you agree, can you add mission to the repo ? but I also think this is the road well travelled? or is it?
+
+3. `2026-12-28T19:18:54Z`
+> also, naive feeding leads to catastrophic forgetting, so we need to feed the medicine with the food?
