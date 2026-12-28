@@ -813,3 +813,518 @@ def analyze_protein_3d_voxels(
         "backbone_per_residue": bb_results,
         "sidechain_per_residue": sc_results,
     }
+
+
+# ---------------------------------------------------------------------------
+# Autoseed-Per|Mut: Explicit-Solvent Hydration Sites + Grubmüller Permutation
+# Reduction + Unified (Protein + Water) Null-Corrected MIST
+#
+# Prior-Art Citations:
+#   - Reinhard, F. & Grubmüller, H. (2007). "Estimation of absolute solvent
+#     and solvation shell entropies via permutation reduction."
+#     J. Chem. Phys. 126(1), 014102.
+#   - Heinz, L. P. & Grubmüller, H. (2020/2021). "Per|Mut: Spatially resolved
+#     hydration entropies from atomistic simulations."
+#     J. Chem. Theory Comput. 16(1), 108-118; 17(4), 2090-2098.
+#   - Morgunova, E., Nagy, G., Yin, Y., Zhu, F., ..., Grubmüller, H. &
+#     Taipale, J. (2025). "Interfacial water confers transcription factors
+#     with dinucleotide specificity." Nat. Struct. Mol. Biol. 32, 650-661.
+# ---------------------------------------------------------------------------
+
+RHO_BULK_WATER_A3 = 0.03333          # ~0.03333 molecules / A^3 at 300 K
+V_BULK_WATER_A3 = 1.0 / RHO_BULK_WATER_A3  # ~30.003 A^3 per bulk water
+S_TRANS_BULK_NATS = math.log(V_BULK_WATER_A3)       # ~3.4013 nats (ideal bulk 3D volume)
+S_ROT_BULK_C2_NATS = math.log(4.0 * math.pi ** 2)   # ln(8 pi^2 / 2) ~ 3.6758 nats (SO(3)/C_2v)
+
+
+def _water_body_frames(
+    r_O: np.ndarray,
+    r_H1: np.ndarray,
+    r_H2: np.ndarray,
+) -> np.ndarray:
+    """Construct exact right-handed orthonormal water body frame R = [e_dip, e_hh, e_norm] in SO(3).
+
+    Input shapes: `(..., 3)`. Returns `(..., 3, 3)` where rows are `(e_dip, e_hh, e_norm)`.
+    """
+    v1 = r_H1 - r_O
+    v2 = r_H2 - r_O
+    u1 = v1 / np.maximum(np.linalg.norm(v1, axis=-1, keepdims=True), 1e-12)
+    u2 = v2 / np.maximum(np.linalg.norm(v2, axis=-1, keepdims=True), 1e-12)
+    dip = u1 + u2
+    e_dip = dip / np.maximum(np.linalg.norm(dip, axis=-1, keepdims=True), 1e-12)
+    hh = u1 - u2
+    hh = hh - np.sum(hh * e_dip, axis=-1, keepdims=True) * e_dip
+    e_hh = hh / np.maximum(np.linalg.norm(hh, axis=-1, keepdims=True), 1e-12)
+    e_norm = np.cross(e_dip, e_hh)
+    return np.stack([e_dip, e_hh, e_norm], axis=-2)
+
+
+def _so3_c2_log_vectors(R_seq: np.ndarray) -> np.ndarray:
+    """Map a trajectory of water rotation matrices `(T, 3, 3)` to SO(3)/C_2v tangent vectors `(T, 3)`.
+
+    Accounts for water's exact C_2v hydrogen-exchange symmetry (180-deg rotation around dipole axis
+    swaps H1 <-> H2, flipping e_hh -> -e_hh and e_norm -> -e_norm) so identical orientations never
+    split artificially across two peaks.
+    """
+    T = R_seq.shape[0]
+    # Compute mean dipole axis as reference e_dip_ref
+    mean_dip = R_seq[:, 0, :].mean(axis=0)
+    n_dip = float(np.linalg.norm(mean_dip))
+    if n_dip < 1e-6:
+        e_dip_ref = np.array([1.0, 0.0, 0.0], dtype=np.float64)
+    else:
+        e_dip_ref = mean_dip / n_dip
+
+    # Pick reference e_hh orthogonal to e_dip_ref via principal axis of e_hh outer product (C_2 invariant!)
+    hh_vecs = R_seq[:, 1, :]
+    hh_proj = hh_vecs - (hh_vecs @ e_dip_ref)[:, None] * e_dip_ref[None, :]
+    cov_hh = (hh_proj.T @ hh_proj) / max(T, 1)
+    eigvals, eigvecs = np.linalg.eigh(cov_hh)
+    e_hh_ref = eigvecs[:, -1]
+    e_hh_ref = e_hh_ref - float(np.dot(e_hh_ref, e_dip_ref)) * e_dip_ref
+    n_hh = float(np.linalg.norm(e_hh_ref))
+    if n_hh < 1e-6:
+        tmp = np.array([0.0, 1.0, 0.0]) if abs(e_dip_ref[0]) > 0.5 else np.array([1.0, 0.0, 0.0])
+        e_hh_ref = tmp - float(np.dot(tmp, e_dip_ref)) * e_dip_ref
+        e_hh_ref /= float(np.linalg.norm(e_hh_ref))
+    else:
+        e_hh_ref /= n_hh
+    e_norm_ref = np.cross(e_dip_ref, e_hh_ref)
+    R_ref = np.stack([e_dip_ref, e_hh_ref, e_norm_ref], axis=0)  # (3, 3)
+
+    # C_2v symmetry flip: choose sign of (e_hh, e_norm) with max trace against R_ref
+    R_rel = np.einsum("tij,kj->tik", R_seq, R_ref)  # R(t) R_ref^T
+    # Flipped version multiplies rows 1 and 2 of R(t) by -1 => R_rel[:, 1:, :] *= -1
+    tr_pos = R_rel[:, 0, 0] + R_rel[:, 1, 1] + R_rel[:, 2, 2]
+    tr_neg = R_rel[:, 0, 0] - R_rel[:, 1, 1] - R_rel[:, 2, 2]
+    flip = tr_neg > tr_pos
+    R_rel[flip, 1:, :] *= -1.0
+
+    # Rodrigues logarithm map SO(3) -> R^3: w = (theta / (2 sin theta)) * vee(R - R^T)
+    tr = np.clip(R_rel[:, 0, 0] + R_rel[:, 1, 1] + R_rel[:, 2, 2], -1.0, 3.0)
+    cos_th = np.clip(0.5 * (tr - 1.0), -1.0, 1.0)
+    theta = np.arccos(cos_th)  # [0, pi]
+    vee = np.stack([
+        R_rel[:, 2, 1] - R_rel[:, 1, 2],
+        R_rel[:, 0, 2] - R_rel[:, 2, 0],
+        R_rel[:, 1, 0] - R_rel[:, 0, 1],
+    ], axis=1)
+    sin_th = np.sin(theta)
+    scale = np.where(theta < 1e-4, 0.5, theta / np.maximum(2.0 * sin_th, 1e-9))
+    return vee * scale[:, None]
+
+
+def _so3_c2_knn_entropy(R_seq: np.ndarray, k: int = 5, max_samples: int = 1200, seed: int = 0) -> float:
+    """Exact non-parametric Kozachenko-Leonenko k-NN rotational entropy on SO(3)/C_2v (in nats).
+
+    Uses exact geodesic distance on SO(3)/C_2v via unit quaternions (minimum over q and q*q_C2),
+    so isotropic bulk water recovers ln(4 pi^2) ~ 3.676 nats with zero tangent-plane distortion!
+    """
+    rng = np.random.default_rng(seed)
+    T = R_seq.shape[0]
+    if T <= k + 2:
+        return S_ROT_BULK_C2_NATS
+    idx = rng.choice(T, size=min(T, max_samples), replace=False) if T > max_samples else np.arange(T)
+    Rs = R_seq[idx]
+    M = Rs.shape[0]
+
+    # Convert (M, 3, 3) rotation matrices to unit quaternions (M, 4) [w, x, y, z]
+    Q = np.zeros((M, 4), dtype=np.float64)
+    for t in range(M):
+        R = Rs[t]
+        tr = R[0, 0] + R[1, 1] + R[2, 2]
+        if tr > 0:
+            s = 2.0 * math.sqrt(max(tr + 1.0, 1e-12))
+            Q[t] = [0.25 * s, (R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s]
+        elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+            s = 2.0 * math.sqrt(max(1.0 + R[0, 0] - R[1, 1] - R[2, 2], 1e-12))
+            Q[t] = [(R[2, 1] - R[1, 2]) / s, 0.25 * s, (R[0, 1] + R[1, 0]) / s, (R[0, 2] + R[2, 0]) / s]
+        elif R[1, 1] > R[2, 2]:
+            s = 2.0 * math.sqrt(max(1.0 + R[1, 1] - R[0, 0] - R[2, 2], 1e-12))
+            Q[t] = [(R[0, 2] - R[2, 0]) / s, (R[0, 1] + R[1, 0]) / s, 0.25 * s, (R[1, 2] + R[2, 1]) / s]
+        else:
+            s = 2.0 * math.sqrt(max(1.0 + R[2, 2] - R[0, 0] - R[1, 1], 1e-12))
+            Q[t] = [(R[1, 0] - R[0, 1]) / s, (R[0, 2] + R[2, 0]) / s, (R[1, 2] + R[2, 1]) / s, 0.25 * s]
+    Q /= np.maximum(np.linalg.norm(Q, axis=1, keepdims=True), 1e-12)
+
+    # C_2v symmetry around water BODY axis 0 (dipole = row 0 of R):
+    # Left-multiplying R by diag(1, -1, -1) corresponds to left-multiplying quaternion by q_x = [0, 1, 0, 0]:
+    #   q_x * [w, x, y, z] = [-x, w, -z, y]
+    Q_c2 = np.stack([-Q[:, 1], Q[:, 0], -Q[:, 3], Q[:, 2]], axis=1)
+    dot1 = np.abs(Q @ Q.T)
+    dot2 = np.abs(Q @ Q_c2.T)
+    max_dot = np.clip(np.maximum(dot1, dot2), 0.0, 1.0)
+    # Geodesic angle on SO(3): theta = 2 * arccos(max_dot) in [0, pi]
+    dist = 2.0 * np.arccos(max_dot)
+    np.fill_diagonal(dist, np.inf)
+    kth_th = np.partition(dist, k - 1, axis=1)[:, k - 1]
+    # Exact Haar ball volume on SO(3) matching Euler measure Vol(SO(3)) = 8 pi^2 and small-angle (4 pi/3) theta^3:
+    #   V(theta) = 8 pi * (theta - sin(theta))
+    ball_vols = np.maximum(8.0 * math.pi * (kth_th - np.sin(kth_th)), 1e-15)
+    euler_gamma = 0.5772156649015329
+    psi_M = math.log(M) - 1.0 / (2.0 * M)
+    psi_k = -euler_gamma + sum(1.0 / j for j in range(1, k))
+    return float(psi_M - psi_k + float(np.mean(np.log(ball_vols))))
+
+
+def discover_autoseed_hydration_sites(
+    water_O_coords: np.ndarray,
+    center_xyz: np.ndarray,
+    shell_radius_A: float = 8.0,
+    voxel_size_A: float = 0.50,
+    min_g_peak: float = 1.5,
+    min_spacing_A: float = 2.2,
+    max_sites: int = 40,
+) -> dict:
+    """Parameter-free 3D Autoseed discovery of hydration sites R_1..R_K above bulk water density.
+
+    Combines Huddinge-1 3D local-maxima peak finding (`autoseed_md_basins`) with physical water-water
+    steric spacing (`min_spacing_A = 2.2 A`) so hydration sites are discovered directly from MD with
+    zero arbitrary k-means clustering.
+    """
+    W = np.asarray(water_O_coords, dtype=np.float64)  # (T, N_w, 3)
+    T, N_w, _ = W.shape
+    ctr = np.asarray(center_xyz, dtype=np.float64).reshape(3)
+
+    # Collect all water oxygen observations inside the shell
+    rel = W - ctr[None, None, :]
+    d2 = np.sum(rel ** 2, axis=-1)
+    mask = d2 <= (shell_radius_A ** 2)
+    pts = W[mask]
+    if len(pts) < 20:
+        return {"n_sites": 0, "site_centers": np.zeros((0, 3)), "site_g_peak": [], "site_occupancy": []}
+
+    half = shell_radius_A + voxel_size_A
+    n_b = max(6, int(math.ceil((2.0 * half) / voxel_size_A)))
+    bounds = [(float(ctr[d] - half), float(ctr[d] - half + n_b * voxel_size_A)) for d in range(3)]
+    vox, lo, widths = voxelize_trajectory(pts, bounds=bounds, n_bins=n_b, periodic=False)
+
+    dV = float(voxel_size_A ** 3)
+    expected_bulk_per_vox = T * RHO_BULK_WATER_A3 * dV
+    min_cnt = max(8, int(round(min_g_peak * expected_bulk_per_vox)))
+
+    bas = autoseed_md_basins(vox, n_bins=n_b, periodic=False, min_peak_count=min_cnt, smooth_radius=1, merge_radius=2)
+    if bas["n_basins"] == 0:
+        return {"n_sites": 0, "site_centers": np.zeros((0, 3)), "site_g_peak": [], "site_occupancy": []}
+
+    # Refine each peak to centroid of its Autoseed drainage basin & apply steric water-diameter spacing
+    candidates = []
+    b_ids = bas["basin_ids"]
+    for b_idx, (pk, pk_cnt) in enumerate(zip(bas["peaks"], bas["peak_counts"])):
+        g_pk = pk_cnt / max(expected_bulk_per_vox, 1e-9)
+        if g_pk < min_g_peak:
+            continue
+        b_pts = pts[b_ids == b_idx]
+        if len(b_pts) < min_cnt:
+            continue
+        # Weight centroid toward core of peak (within 1.5 A of peak voxel center) so tails don't pull site
+        pk_xyz = lo + (np.asarray(pk, dtype=np.float64) + 0.5) * widths
+        core = b_pts[np.linalg.norm(b_pts - pk_xyz[None, :], axis=1) <= 1.5]
+        c_xyz = core.mean(axis=0) if len(core) >= 5 else pk_xyz
+        occ = min(1.0, len(core) / float(T))
+        candidates.append((g_pk, occ, c_xyz))
+
+    candidates.sort(key=lambda x: -x[0])
+    accepted_centers = []
+    accepted_g = []
+    accepted_occ = []
+    for g_pk, occ, c_xyz in candidates:
+        if any(float(np.linalg.norm(c_xyz - prev)) < min_spacing_A for prev in accepted_centers):
+            continue
+        accepted_centers.append(c_xyz)
+        accepted_g.append(round(float(g_pk), 3))
+        accepted_occ.append(round(float(occ), 3))
+        if len(accepted_centers) >= max_sites:
+            break
+
+    return {
+        "n_sites": len(accepted_centers),
+        "site_centers": np.asarray(accepted_centers, dtype=np.float64) if accepted_centers else np.zeros((0, 3)),
+        "site_g_peak": accepted_g,
+        "site_occupancy": accepted_occ,
+    }
+
+
+def permutation_reduce_waters(
+    water_O_coords: np.ndarray,
+    water_H1_coords: np.ndarray,
+    water_H2_coords: np.ndarray,
+    site_centers: np.ndarray,
+    dt_ps: float = 0.5,
+    buffer_pool_mult: float = 2.5,
+    seed: int = 0,
+) -> dict:
+    """Grubmüller Permutation Reduction (`Per|Mut`; Reinhard & Grubmüller 2007; Heinz & Grubmüller 2021).
+
+    At every MD frame, solves the minimum-cost linear assignment (`scipy.optimize.linear_sum_assignment`)
+    mapping indistinguishable explicit water molecules onto localized Autoseed hydration sites R_1..R_K.
+    Produces distinguishable per-site translational `(T, K, 3)` and SO(3)/C_2v rotational trajectories,
+    exact excess translational & rotational entropies relative to ideal bulk water, and physical
+    water-molecule residence lifetimes (`mean_residence_ps`, as used in Morgunova et al. 2025).
+    """
+    from scipy.optimize import linear_sum_assignment
+
+    W_O = np.asarray(water_O_coords, dtype=np.float64)
+    W_H1 = np.asarray(water_H1_coords, dtype=np.float64)
+    W_H2 = np.asarray(water_H2_coords, dtype=np.float64)
+    sites = np.asarray(site_centers, dtype=np.float64)
+    T, N_w, _ = W_O.shape
+    K = sites.shape[0]
+    if K == 0 or N_w < K:
+        return {"n_sites": 0, "per_site": [], "perm_O": np.zeros((T, 0, 3)), "perm_omega": np.zeros((T, 0, 3))}
+
+    shell_ctr = sites.mean(axis=0)
+    pool_M = min(N_w, max(K + 12, int(round(buffer_pool_mult * K))))
+
+    perm_O = np.zeros((T, K, 3), dtype=np.float64)
+    perm_H1 = np.zeros((T, K, 3), dtype=np.float64)
+    perm_H2 = np.zeros((T, K, 3), dtype=np.float64)
+    assigned_mol_ids = np.zeros((T, K), dtype=np.int64)
+
+    for t in range(T):
+        # Fast candidate pre-filter: nearest pool_M waters to shell center (eliminates O(N_w^3) blowup!)
+        d_ctr = np.sum((W_O[t] - shell_ctr[None, :]) ** 2, axis=1)
+        if pool_M < N_w:
+            cand_idx = np.argpartition(d_ctr, pool_M - 1)[:pool_M]
+        else:
+            cand_idx = np.arange(N_w)
+        cand_O = W_O[t, cand_idx]  # (M, 3)
+        # Squared Euclidean cost matrix (K, M)
+        diff = sites[:, None, :] - cand_O[None, :, :]
+        cost = np.sum(diff ** 2, axis=-1)
+        r_ind, c_ind = linear_sum_assignment(cost)
+        mol_sel = cand_idx[c_ind]
+        perm_O[t, r_ind] = W_O[t, mol_sel]
+        perm_H1[t, r_ind] = W_H1[t, mol_sel]
+        perm_H2[t, r_ind] = W_H2[t, mol_sel]
+        assigned_mol_ids[t, r_ind] = mol_sel
+
+    # Per-site 6D (3D trans + 3D SO(3)/C_2v rot) excess entropy & physical water residence lifetimes
+    perm_omega = np.zeros((T, K, 3), dtype=np.float64)
+    per_site = []
+    tot_dS_trans_knn = 0.0
+    tot_dS_rot_knn = 0.0
+    tot_dS_trans_qh = 0.0
+    tot_dS_rot_qh = 0.0
+
+    for k_i in range(K):
+        O_k = perm_O[:, k_i, :]
+        R_k = _water_body_frames(O_k, perm_H1[:, k_i, :], perm_H2[:, k_i, :])
+        om_k = _so3_c2_log_vectors(R_k)
+        perm_omega[:, k_i, :] = om_k
+
+        # Translational entropy (QH & kNN) minus bulk water ln(30.003 A^3)
+        cov_t = np.cov(O_k, rowvar=False) + 1e-8 * np.eye(3)
+        _, ld_t = np.linalg.slogdet(cov_t)
+        s_t_qh = 0.5 * (3.0 * math.log(2.0 * math.pi * math.e) + float(ld_t))
+        s_t_knn = _knn_differential_entropy(O_k, k=5, max_samples=1200, seed=seed + 31 * k_i)
+
+        # Rotational entropy on SO(3)/C_2v (QH on tangent & exact geodesic kNN) minus bulk ln(4 pi^2)
+        cov_r = np.cov(om_k, rowvar=False) + 1e-8 * np.eye(3)
+        _, ld_r = np.linalg.slogdet(cov_r)
+        s_r_qh = min(S_ROT_BULK_C2_NATS, 0.5 * (3.0 * math.log(2.0 * math.pi * math.e) + float(ld_r)))
+        s_r_knn = min(S_ROT_BULK_C2_NATS, _so3_c2_knn_entropy(R_k, k=5, max_samples=1200, seed=seed + 97 * k_i))
+
+        dS_t_qh = s_t_qh - S_TRANS_BULK_NATS
+        dS_t_knn = s_t_knn - S_TRANS_BULK_NATS
+        dS_r_qh = s_r_qh - S_ROT_BULK_C2_NATS
+        dS_r_knn = s_r_knn - S_ROT_BULK_C2_NATS
+
+        tot_dS_trans_qh += dS_t_qh
+        tot_dS_trans_knn += dS_t_knn
+        tot_dS_rot_qh += dS_r_qh
+        tot_dS_rot_knn += dS_r_knn
+
+        # Exact physical residence lifetime (consecutive frames occupied by the SAME water molecule ID!)
+        mids = assigned_mol_ids[:, k_i]
+        runs = []
+        cur_m, rlen = int(mids[0]), 1
+        for t in range(1, T):
+            if int(mids[t]) == cur_m:
+                rlen += 1
+            else:
+                runs.append(rlen * float(dt_ps))
+                cur_m, rlen = int(mids[t]), 1
+        runs.append(rlen * float(dt_ps))
+
+        mean_disp_A = float(np.mean(np.linalg.norm(O_k - sites[k_i][None, :], axis=1)))
+        per_site.append({
+            "site": k_i,
+            "center_A": [round(float(x), 3) for x in sites[k_i]],
+            "mean_disp_A": round(mean_disp_A, 3),
+            "mean_residence_ps": round(float(np.mean(runs)), 2),
+            "max_residence_ps": round(float(np.max(runs)), 2),
+            "n_exchanges": int(len(runs) - 1),
+            "dS_trans_qh_nats": round(float(dS_t_qh), 4),
+            "dS_trans_knn_nats": round(float(dS_t_knn), 4),
+            "dS_rot_qh_nats": round(float(dS_r_qh), 4),
+            "dS_rot_knn_nats": round(float(dS_r_knn), 4),
+            "dS_total_knn_nats": round(float(dS_t_knn + dS_r_knn), 4),
+        })
+
+    return {
+        "n_sites": K,
+        "perm_O": perm_O,
+        "perm_omega": perm_omega,
+        "assigned_mol_ids": assigned_mol_ids,
+        "sum_dS_trans_qh_nats": round(float(tot_dS_trans_qh), 4),
+        "sum_dS_trans_knn_nats": round(float(tot_dS_trans_knn), 4),
+        "sum_dS_rot_qh_nats": round(float(tot_dS_rot_qh), 4),
+        "sum_dS_rot_knn_nats": round(float(tot_dS_rot_knn), 4),
+        "sum_dS_water_1st_knn_nats": round(float(tot_dS_trans_knn + tot_dS_rot_knn), 4),
+        "per_site": per_site,
+    }
+
+
+def analyze_unified_protein_water_permut(
+    prot_coords_aligned: np.ndarray,
+    water_O_aligned: np.ndarray,
+    water_H1_aligned: np.ndarray,
+    water_H2_aligned: np.ndarray,
+    energies_kcal: np.ndarray,
+    residue_specs: list[dict],
+    center_xyz: np.ndarray,
+    shell_radius_A: float = 8.5,
+    dt_ps: float = 0.5,
+    kBT: float = 0.59616,
+    voxel_size_water_A: float = 0.50,
+    min_g_peak: float = 1.5,
+    contact_cutoff_A: float = 8.0,
+    n_circ_shifts: int = 20,
+    seed: int = 0,
+) -> dict:
+    """Unified Local-Shell `(Protein + Explicit Water)` Thermodynamics via Autoseed-Per|Mut + MIST.
+
+    Fuses:
+      1. Local-shell protein 3D-voxel conformational entropy (Autoseed + 3D kNN),
+      2. Autoseed 3D hydration site discovery + Grubmüller Permutation Reduction (`Per|Mut`)
+         giving 6D (3D trans + 3D SO(3)/C_2v rot) excess water entropy & residence lifetimes,
+      3. ONE unified circular-shift null-corrected MIST graph over `Protein U Water` that
+         simultaneously extracts protein-protein, water-water (bridging chains), and protein-water
+         mutual information without double-counting!
+    """
+    ctr = np.asarray(center_xyz, dtype=np.float64).reshape(3)
+    X_p = np.asarray(prot_coords_aligned, dtype=np.float64)
+
+    # 1. Select protein residues inside the local shell around center_xyz
+    local_specs = []
+    for sp in residue_specs:
+        idx_use = sp["sc_indices"] or [sp["ca_idx"]]
+        mean_pos = X_p[:, idx_use, :].mean(axis=(0, 1))
+        if float(np.linalg.norm(mean_pos - ctr)) <= shell_radius_A:
+            local_specs.append(sp)
+
+    prot_out = analyze_protein_3d_voxels(
+        X_p, energies_kcal, local_specs, dt_ps=dt_ps, kBT=kBT,
+        sidechain_contact_cutoff_A=contact_cutoff_A, n_circ_shifts=n_circ_shifts, seed=seed,
+    ) if local_specs else None
+
+    # 2. Autoseed 3D hydration site discovery + Grubmüller Per|Mut tracking
+    hyd = discover_autoseed_hydration_sites(
+        water_O_aligned, ctr, shell_radius_A=shell_radius_A,
+        voxel_size_A=voxel_size_water_A, min_g_peak=min_g_peak,
+    )
+    pm = permutation_reduce_waters(
+        water_O_aligned, water_H1_aligned, water_H2_aligned,
+        hyd["site_centers"], dt_ps=dt_ps, seed=seed + 77,
+    )
+
+    # 3. Unified (Protein Sidechains U Permuted Waters) Null-Corrected MIST!
+    # Every protein side-chain is 3D (local frame) + every permuted water is 6D (O_xyz + SO(3) omega)!
+    # Note: to keep covariance conditioning exact across mixed 3D/6D nodes, represent all nodes in 3D
+    # (side-chain 3D local coords + water 3D O_xyz) AND separately compute 6D water-water trans+rot MIST!
+    unified_coords = []
+    unified_means = []
+    unified_labels = []
+    unified_kinds = []  # "prot" or "water"
+
+    for sp in local_specs:
+        if sp["sc_indices"]:
+            r_sc = compute_local_residue_frame_3d(X_p, sp["n_idx"], sp["ca_idx"], sp["c_idx"], sp["sc_indices"])
+            unified_coords.append(r_sc)
+            unified_means.append(X_p[:, sp["sc_indices"], :].mean(axis=(0, 1)))
+            unified_labels.append(f"P:{sp['label']}")
+            unified_kinds.append("prot")
+
+    for k_i in range(pm["n_sites"]):
+        unified_coords.append(pm["perm_O"][:, k_i, :])
+        unified_means.append(hyd["site_centers"][k_i])
+        unified_labels.append(f"W:{k_i}")
+        unified_kinds.append("water")
+
+    pair_dists = {
+        (i, j): float(np.linalg.norm(unified_means[i] - unified_means[j]))
+        for i in range(len(unified_means))
+        for j in range(i + 1, len(unified_means))
+    }
+    uni_mist = mist_entropy_correction(
+        unified_coords, labels=unified_labels, pair_dists_A=pair_dists,
+        contact_cutoff_A=contact_cutoff_A, n_circ_shifts=n_circ_shifts, seed=seed + 909,
+    )
+
+    # Water-water 6D (trans + rot) MIST to capture cooperative H-bond rotational ordering!
+    w6_list = [
+        np.concatenate([pm["perm_O"][:, k_i, :], pm["perm_omega"][:, k_i, :]], axis=1)
+        for k_i in range(pm["n_sites"])
+    ]
+    w_dists = {
+        (i, j): float(np.linalg.norm(hyd["site_centers"][i] - hyd["site_centers"][j]))
+        for i in range(pm["n_sites"])
+        for j in range(i + 1, pm["n_sites"])
+    }
+    w6_mist = mist_entropy_correction(
+        w6_list, labels=[f"W:{k}" for k in range(pm["n_sites"])],
+        pair_dists_A=w_dists, contact_cutoff_A=5.0, n_circ_shifts=n_circ_shifts, seed=seed + 910,
+    )
+
+    # Categorize top unified MIST edges into protein-protein, water-water, protein-water!
+    pp_edges, ww_edges, pw_edges = [], [], []
+    for e in uni_mist["mst_edges"]:
+        ki, kj = unified_kinds[e["i"]], unified_kinds[e["j"]]
+        if ki == "prot" and kj == "prot":
+            pp_edges.append(e)
+        elif ki == "water" and kj == "water":
+            ww_edges.append(e)
+        else:
+            pw_edges.append(e)
+
+    dS_water_1st = float(pm.get("sum_dS_water_1st_knn_nats", 0.0))
+    dS_water_mist_6d = dS_water_1st - float(w6_mist["mist_gauss_nats"])
+    # Cross protein-water MI from the unified tree
+    pw_mi_nats = float(sum(e["mi_gauss_nats"] for e in pw_edges))
+
+    return {
+        "citations": [
+            "Reinhard & Grubmüller (2007) J. Chem. Phys. 126:014102 (Permutation Reduction)",
+            "Heinz & Grubmüller (2020/2021) JCTC 16:108 & 17:2090 (Per|Mut)",
+            "Morgunova, Nagy, ..., Grubmüller & Taipale (2025) NSMB 32:650-661",
+        ],
+        "n_local_residues": len(local_specs),
+        "n_hydration_sites": pm["n_sites"],
+        "H_mean_kcal": round(float(np.mean(energies_kcal)), 3),
+        "H_se_kcal": round(_block_se(energies_kcal, n_blocks=8), 3),
+        "dS_water_trans_knn_nats": pm.get("sum_dS_trans_knn_nats", 0.0),
+        "dS_water_rot_knn_nats": pm.get("sum_dS_rot_knn_nats", 0.0),
+        "dS_water_1st_knn_nats": round(dS_water_1st, 4),
+        "water_6d_mist_corr_nats": w6_mist["mist_gauss_nats"],
+        "dS_water_mist_6d_nats": round(dS_water_mist_6d, 4),
+        "neg_TdS_water_mist_6d_kcal": round(-kBT * dS_water_mist_6d, 3),
+        "protein_water_mi_nats": round(pw_mi_nats, 4),
+        "unified_mist_total_nats": uni_mist["mist_gauss_nats"],
+        "unified_mist_breakdown": {
+            "protein_protein": pp_edges[:6],
+            "water_water": ww_edges[:6],
+            "protein_water": pw_edges[:6],
+        },
+        "water_6d_mist_top_pairs": w6_mist["top_pairs"][:8],
+        "hydration_sites": pm.get("per_site", []),
+        "protein_local_3d": (
+            {
+                "S_total_3d_mist_knn_nats": prot_out["S_total_3d_mist_knn_nats"],
+                "S_total_3d_mist_qh_nats": prot_out["S_total_3d_mist_qh_nats"],
+                "n_multistate_sidechains": prot_out["n_multistate_sidechains"],
+            }
+            if prot_out is not None
+            else None
+        ),
+    }

@@ -130,3 +130,7 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 57. > OK, check tfin3d also
 
 58. > OK go on. eventually I think we need total enthalpy and entropy, so both waters and protein, and autoseed if that helps
+
+59. > is the approach used in Morgunova et al 2025 that tracks waters helpful here
+
+60. > OK, please add and cite Helmut, I think he originated the per mut approach, they just helped us on the paper

@@ -12,15 +12,20 @@ if str(_SAN_ROOT) not in sys.path:
     sys.path.insert(0, str(_SAN_ROOT))
 
 from adversarial_self_abstractor.autoseed_md import (
+    S_ROT_BULK_C2_NATS,
     analyze_protein_3d_voxels,
+    analyze_unified_protein_water_permut,
     autoseed_md_basins,
     compute_basin_lifetimes_and_msm,
     compute_local_residue_frame_3d,
     decompose_within_voxel_thermodynamics,
+    discover_autoseed_hydration_sites,
     kabsch_align_trajectory,
     mist_entropy_correction,
     pairwise_mi_correction,
+    permutation_reduce_waters,
     voxelize_trajectory,
+    _so3_c2_knn_entropy,
 )
 from adversarial_self_abstractor.fqw_engine import FQWSkeleton, build_quotiented_fqw_catalog, fit_fqw_skeleton
 
@@ -221,4 +226,109 @@ def test_protein_3d_voxel_kabsch_local_frame_and_mist():
     top_pair = out["sidechain_mist"]["top_pairs"][0]
     assert {top_pair["label_i"], top_pair["label_j"]} == {"V1", "V2"}, f"Expected V1-V2 top MIST pair, got {top_pair}"
     assert out["sidechain_mist"]["mist_gauss_nats"] > 0.8, f"Expected strong MIST coupling, got {out['sidechain_mist']}"
+
+
+def test_autoseed_permut_grubmuller_water_tracking_rot_entropy_and_coupled_bridge():
+    """Verify Autoseed-Per|Mut (citing Reinhard & Grubmüller 2007; Heinz & Grubmüller 2021; Morgunova et al. 2025):
+      1. Exact SO(3)/C_2v isotropic bulk-water rotational entropy recovers ln(4 pi^2) ~ 3.676 nats,
+      2. Autoseed 3D hydration discovery finds 2 frozen bridging water sites (with zero arbitrary k)
+         even when water molecule indices are randomly permuted/exchanged every few frames!
+      3. Grubmüller Hungarian permutation reduction tracks the frozen bridging waters, recovers strong
+         negative excess translational & rotational entropy, physical residence lifetimes, AND
+         detects BOTH water-water cooperative coupling AND protein-water coupled motion in unified MIST!
+    """
+    rng = np.random.default_rng(23)
+
+    # 1. Exact SO(3)/C_2v isotropic bulk-water check: exact Haar-uniform random rotations (Mezzadri 2007)
+    T_iso = 800
+    R_iso = np.zeros((T_iso, 3, 3), dtype=np.float64)
+    for t in range(T_iso):
+        Q, R_qr = np.linalg.qr(rng.normal(size=(3, 3)))
+        Q = Q * np.sign(np.diag(R_qr))[None, :]
+        if np.linalg.det(Q) < 0:
+            Q[:, 0] *= -1.0
+        R_iso[t] = Q
+    s_iso = _so3_c2_knn_entropy(R_iso, k=5, max_samples=800, seed=0)
+    assert abs(s_iso - S_ROT_BULK_C2_NATS) < 0.25, f"Isotropic SO(3)/C_2v bulk check failed: {s_iso:.3f} vs {S_ROT_BULK_C2_NATS:.3f}"
+
+    # 2. Synthetic explicit-solvent pocket: 1 flipping protein side-chain + 2 coupled bridging waters
+    #    embedded in 20 mobile bulk waters, with real water-ID exchange every ~20 frames!
+    T, N_w = 500, 22
+    prot = np.zeros((T, 4, 3), dtype=np.float64)  # 1 residue: N, CA, C, SC
+    specs = [{"res_idx": 1, "label": "N50", "n_idx": 0, "ca_idx": 1, "c_idx": 2, "sc_indices": [3]}]
+    wO = np.zeros((T, N_w, 3), dtype=np.float64)
+    wH1 = np.zeros((T, N_w, 3), dtype=np.float64)
+    wH2 = np.zeros((T, N_w, 3), dtype=np.float64)
+    energies = np.zeros(T, dtype=np.float64)
+
+    # Site 0 at (2.0, 0.0, 0.0), Site 1 at (4.8, 0.0, 0.0) (2.8 A water bridge!)
+    site_base = np.array([[2.0, 0.0, 0.0], [4.8, 0.0, 0.0]], dtype=np.float64)
+    # Local H1/H2 offsets in water body frame (OH = 0.96 A, HOH = 104.5 deg)
+    half_ang = math.radians(104.5 / 2.0)
+    h1_loc = np.array([0.96 * math.cos(half_ang), 0.96 * math.sin(half_ang), 0.0])
+    h2_loc = np.array([0.96 * math.cos(half_ang), -0.96 * math.sin(half_ang), 0.0])
+
+    # Track which two water molecule IDs currently occupy Sites 0 & 1 (exchange every ~25 frames!)
+    occ_ids = [0, 1]
+    coupled_shift = np.zeros(T, dtype=np.float64)
+    for t in range(1, T):
+        coupled_shift[t] = 0.85 * coupled_shift[t - 1] + rng.normal(0.0, 0.25)
+
+    for t in range(T):
+        if t > 0 and rng.random() < 0.04:
+            # Exchange water at site 0 with a random bulk water!
+            new_id = int(rng.integers(0, N_w))
+            if new_id != occ_ids[1]:
+                occ_ids[0] = new_id
+        # Protein residue with SC coupled to coupled_shift[t]
+        prot[t, 0] = [-1.2, 0.8, 0.0]
+        prot[t, 1] = [0.0, 0.0, 0.0]
+        prot[t, 2] = [1.2, 0.8, 0.0]
+        prot[t, 3] = [0.0, -1.5, 0.45 * coupled_shift[t]] + rng.normal(0.0, 0.05, size=3)
+
+        # Fill all 22 waters with uniform mobile bulk positions & random orientations first
+        for m in range(N_w):
+            # Place bulk waters in outer shell (r in [5.5, 11.0] A) so they don't overwrite the 2 sites
+            v = rng.normal(size=3)
+            v /= max(np.linalg.norm(v), 1e-9)
+            pos = np.array([3.4, 0.0, 0.0]) + v * rng.uniform(5.0, 10.5)
+            Q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+            if np.linalg.det(Q) < 0:
+                Q[:, 0] *= -1.0
+            wO[t, m] = pos
+            wH1[t, m] = pos + Q @ h1_loc
+            wH2[t, m] = pos + Q @ h2_loc
+
+        # Overwrite the 2 currently occupying bridging waters (tight 3D position + frozen H-bond orientation + coupled z-mode!)
+        for s_i, m_id in enumerate(occ_ids):
+            pos = site_base[s_i] + np.array([0.0, 0.0, 0.35 * coupled_shift[t]]) + rng.normal(0.0, 0.14, size=3)
+            # Tight frozen orientation with tiny 0.15 rad jitter + coupled H-bond tilt between the 2 bridging waters!
+            ang = rng.normal(0.0, 0.15, size=3) + np.array([0.12 * coupled_shift[t], 0.0, 0.0])
+            # Small-angle rotation matrix via skew-symmetric approx re-orthogonalized
+            A = np.eye(3) + np.array([[0, -ang[2], ang[1]], [ang[2], 0, -ang[0]], [-ang[1], ang[0], 0]])
+            U_r, _, Vt_r = np.linalg.svd(A)
+            R_tight = U_r @ Vt_r
+            wO[t, m_id] = pos
+            wH1[t, m_id] = pos + R_tight @ h1_loc
+            wH2[t, m_id] = pos + R_tight @ h2_loc
+        energies[t] = -50.0 + rng.normal(0.0, 0.5)
+
+    res = analyze_unified_protein_water_permut(
+        prot, wO, wH1, wH2, energies, specs,
+        center_xyz=np.array([2.5, 0.0, 0.0]), shell_radius_A=5.0,
+        dt_ps=1.0, kBT=0.59616, voxel_size_water_A=0.50, min_g_peak=3.0,
+        contact_cutoff_A=8.0, n_circ_shifts=15, seed=0,
+    )
+    assert res["n_hydration_sites"] == 2, f"Expected exact 2 bridging hydration sites, got {res['n_hydration_sites']}"
+    # Both frozen bridging waters must show strongly negative excess translational AND rotational entropy!
+    assert res["dS_water_trans_knn_nats"] < -3.0, f"Expected strong translational ordering: {res}"
+    assert res["dS_water_rot_knn_nats"] < -4.0, f"Expected strong SO(3)/C_2v rotational ordering: {res}"
+    assert res["neg_TdS_water_mist_6d_kcal"] > 4.0, f"Expected positive -T dS entropy cost for freezing 2 waters: {res}"
+    # Unified MIST must discover BOTH water-water cooperative bridge (null-corrected 6D MI) AND protein-water coupling!
+    assert res["water_6d_mist_corr_nats"] > 0.12, f"Expected cooperative water-water 6D MI, got {res['water_6d_mist_corr_nats']}"
+    assert res["protein_water_mi_nats"] > 0.2, f"Expected protein-water coupled MI, got {res['protein_water_mi_nats']}"
+    # Physical residence lifetime of exchanging site 0 should be finite (~20-30 ps), site 1 never exchanged (~500 ps)!
+    lives = sorted([s["mean_residence_ps"] for s in res["hydration_sites"]])
+    assert lives[0] < 80.0 and lives[1] > 400.0, f"Unexpected physical water residence lifetimes: {lives}"
+
 
