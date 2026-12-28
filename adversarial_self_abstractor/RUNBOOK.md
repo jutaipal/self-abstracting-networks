@@ -67,13 +67,13 @@ Read `iter_XX.json` and `summary.json`:
 
 ---
 
-## Step 3 — Agentically Code a New Biophysical Mechanism (Full Solver Autonomy)
+## Step 3 — Choose & Alternate Proposer Tiers (`SIMPLE` / `FQW-JTH` / `EKI` / `MIXED`)
 
-If the built-in constructor switches plateau before the black box is empty:
-1. Form a crisp mechanistic hypothesis from Step 2's diagnostics.
-2. Code the new biophysical mechanism cleanly in `adversarial_self_abstractor/` (keep `motifscan` clean; store any proposed `motifscan` patches in `motifscan_patches/`).
-3. Gate the edit **reversibly on validation splits** (`val` critic AUROC toward `0.50`, or `val` residual hunter toward `0`).
-4. Keep previous iteration snapshots untouched; commit only reproducible improvements (and log honest negative results if an idea fails).
+Keep **zero-prior discovery (`FQW-JTH`)** cleanly separated from **existing-knowledge injection (`EKI`, Human or LLM)** via [`proposer_router.py`](proposer_router.py), [`fqw_engine.py`](fqw_engine.py), and [`eki.py`](eki.py):
+1. **Default (`MIXED`):** Alternate rounds `("simple", "fqw_jth", "eki", "fqw_jth")` with continuous `w_adv(x_i)` residual peeling between rounds and downward MDL compression at the end. Always preserve per-term provenance (`SIMPLE`, `FQW-JTH:*`, `EKI:human`, `EKI:llm`).
+2. **If a task is slow or very large:** Start with `simple` and `fqw_tier="fast"` + `max_round_seconds=<budget>` (subsampled Hessian triage, fewer restarts/steps) before deciding whether to run `standard` or `expanded`.
+3. **If `simple` + `standard` `FQW-JTH` + `EKI` still leave a non-empty black box:** Escalate to `fqw_tier="expanded"` (`192` syntactic skeletons including multi-filter lateral Boltzmann competition `local_multi` and adjacent-pair coupling `local_adm`, quotiented automatically), or code a new biophysical mechanism cleanly in `adversarial_self_abstractor/` (keep `motifscan` clean; store any proposed `motifscan` patches in `motifscan_patches/`).
+4. Gate every edit **reversibly on validation splits / MDL** (`val` critic AUROC toward `0.50`, or `val` MDL bits strictly down). Keep previous iteration snapshots untouched; commit only reproducible improvements (and log honest negative results if an idea fails).
 
 ---
 

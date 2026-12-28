@@ -27,6 +27,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import itertools
 import math
+import time
 import numpy as np
 import torch
 import torch.nn as nn
@@ -37,8 +38,37 @@ from .abstraction_discovery import profile_blackbox_geometry, quotient_operator_
 
 SYMMETRIES = ("none", "shift", "shift_flip", "perm")
 SCOPES = ("w1", "local_w", "pairwise", "global")
+SCOPES_EXPANDED = ("w1", "local_w", "local_multi", "local_adm", "pairwise", "global")
 POOLINGS = ("sum", "mean", "max", "boltzmann_lse")
 GATES = ("identity", "sigmoid")
+
+# Compute-budget presets for FQW-JTH ("fast" for large/slow tasks, "standard", "expanded" matrix)
+FQW_TIER_CONFIGS = {
+    "fast": {
+        "scopes": SCOPES,
+        "top_k_skeletons": 3,
+        "n_restarts": 3,
+        "steps": 180,
+        "n_hess_samples": 12,
+        "n_hess_pairs": 10,
+    },
+    "standard": {
+        "scopes": SCOPES,
+        "top_k_skeletons": 5,
+        "n_restarts": 4,
+        "steps": 240,
+        "n_hess_samples": 24,
+        "n_hess_pairs": 12,
+    },
+    "expanded": {
+        "scopes": SCOPES_EXPANDED,
+        "top_k_skeletons": 7,
+        "n_restarts": 5,
+        "steps": 260,
+        "n_hess_samples": 24,
+        "n_hess_pairs": 14,
+    },
+}
 
 
 @dataclass(frozen=True)
@@ -98,6 +128,18 @@ class FQWOperator(nn.Module):
         elif sk.symmetry == "perm":
             # Full position-permutation invariance -> single channel vector (C,) shared across all L!
             self.w_ch = nn.Parameter(torch.randn(C) * 0.1)
+        elif sk.scope == "local_multi":
+            # Expanded matrix: multi-filter (2-motif) lateral Boltzmann competition
+            self.kw = self.local_w
+            self.W_loc = nn.Parameter(torch.randn(max(2, n_filters), C, self.kw) * 0.15)
+            self.b_loc = nn.Parameter(torch.zeros(max(2, n_filters)))
+            self.w_mix = nn.Parameter(torch.ones(max(2, n_filters)))
+        elif sk.scope == "local_adm":
+            # Expanded matrix: 1st-order local window + adjacent-position dinucleotide/pair coupling!
+            self.kw = self.local_w
+            self.W_loc = nn.Parameter(torch.randn(1, C, self.kw) * 0.15)
+            self.W_adj = nn.Parameter(torch.randn(1, C * C, max(1, self.kw - 1)) * 0.05)
+            self.b_loc = nn.Parameter(torch.zeros(1))
         else:
             # Translation-equivariant ("shift" or "shift_flip") local kernel of width 1 or local_w
             kw = 1 if sk.scope == "w1" else self.local_w
@@ -130,6 +172,11 @@ class FQWOperator(nn.Module):
             return (self.C - 1) * self.L + 2
         if sk.symmetry == "perm":
             return (self.C - 1) + 2
+        if sk.scope == "local_multi":
+            K_m = self.W_loc.shape[0]
+            return K_m * ((self.C - 1) * self.kw + 2) + 2
+        if sk.scope == "local_adm":
+            return (self.C - 1) * self.kw + (self.C - 1) * (self.C - 1) * max(1, self.kw - 1) + 3
         # Translation-equivariant local kernel (C-1 gauge-fixed per position * kw * n_filters)
         return self.n_filters * ((self.C - 1) * self.kw + 1) + 2
 
@@ -169,6 +216,36 @@ class FQWOperator(nn.Module):
             wc = self.w_ch - self.w_ch.mean()
             s = torch.einsum("bcl,c->bl", X, wc).unsqueeze(1)  # (B, 1, L)
             raw = self._pool(s, beta_override=beta_override).squeeze(-1)
+        elif sk.scope == "local_multi":
+            Wc = self.W_loc - self.W_loc.mean(dim=1, keepdim=True)  # (K_m, C, kw)
+            s_fwd = F.conv1d(X, Wc)  # (B, K_m, L_w)
+            if sk.symmetry == "shift_flip":
+                s_rev = F.conv1d(X, torch.flip(Wc, dims=[1, 2]))
+                s_all = torch.cat([s_fwd, s_rev], dim=-1)
+            else:
+                s_all = s_fwd
+            # Local lateral Boltzmann competition across filters at every position!
+            comp = F.softmax(s_all, dim=1) * s_all
+            pooled = self._pool(comp, beta_override=beta_override) + self.b_loc[None, :]
+            raw = (pooled * self.w_mix[None, :]).sum(dim=-1)
+        elif sk.scope == "local_adm":
+            Wc = self.W_loc - self.W_loc.mean(dim=1, keepdim=True)
+            s_fwd = F.conv1d(X, Wc)  # (B, 1, L - kw + 1)
+            # Adjacent outer-product feature tensor: (B, C*C, L-1)
+            X_adj = (X[:, :, :-1].unsqueeze(2) * X[:, :, 1:].unsqueeze(1)).reshape(X.shape[0], self.C * self.C, self.L - 1)
+            Wa = self.W_adj - self.W_adj.mean(dim=1, keepdim=True)
+            s_adj_fwd = F.conv1d(X_adj, Wa)
+            s_fwd = s_fwd + s_adj_fwd
+            if sk.symmetry == "shift_flip":
+                s_rev = F.conv1d(X, torch.flip(Wc, dims=[1, 2]))
+                X_rc = torch.flip(X, dims=[1, 2])
+                X_adj_rc = (X_rc[:, :, :-1].unsqueeze(2) * X_rc[:, :, 1:].unsqueeze(1)).reshape(X.shape[0], self.C * self.C, self.L - 1)
+                s_rev = s_rev + F.conv1d(X_adj_rc, Wa)
+                s_all = torch.cat([s_fwd, s_rev], dim=-1)
+            else:
+                s_all = s_fwd
+            pooled = self._pool(s_all, beta_override=beta_override) + self.b_loc[None, :]
+            raw = pooled.sum(dim=-1)
         else:
             Wc = self.W_loc - self.W_loc.mean(dim=1, keepdim=True)  # (K, C, kw)
             s_fwd = F.conv1d(X, Wc)  # (B, K, L_out)
@@ -187,19 +264,28 @@ class FQWOperator(nn.Module):
         return z
 
 
-def build_quotiented_fqw_catalog(C: int = 4, L: int = 24, local_w: int = 8, seed: int = 0) -> dict:
-    """Enumerate all 128 syntactic (symmetry, scope, pooling, gate) tuples and collapse
-    behaviorally identical ones via finite-probe quotienting (Finite Quotiented Wolfram).
+def build_quotiented_fqw_catalog(
+    C: int = 4,
+    L: int = 24,
+    local_w: int = 8,
+    scopes: tuple[str, ...] = SCOPES,
+    seed: int = 0,
+) -> dict:
+    """Enumerate all syntactic `(symmetry, scope, pooling, gate)` tuples (128 standard,
+    192 expanded) and collapse behaviorally identical ones via finite-probe quotienting.
     """
     torch.manual_seed(seed)
     X_probe = torch.randn(48, C, L)
 
     # Shared deterministic reference weights per structural type so identical mathematical
     # formulas evaluate identically on X_probe regardless of syntactic spelling!
+    kw_eff = min(local_w, L)
     ref_W_pos = torch.randn(C, L) * 0.5
     ref_w_ch = torch.randn(C) * 0.5
     ref_W_loc1 = torch.randn(1, C, 1) * 0.5
-    ref_W_locW = torch.randn(1, C, min(local_w, L)) * 0.5
+    ref_W_locW = torch.randn(1, C, kw_eff) * 0.5
+    ref_W_multi = torch.randn(2, C, kw_eff) * 0.5
+    ref_W_adj = torch.randn(1, C * C, max(1, kw_eff - 1)) * 0.25
     ref_w_add = torch.randn(C, L) * 0.3
     ref_U = torch.randn(3, C, L) * 0.4
     ref_V = torch.randn(3, C, L) * 0.4
@@ -207,7 +293,7 @@ def build_quotiented_fqw_catalog(C: int = 4, L: int = 24, local_w: int = 8, seed
     all_skeletons: dict[str, FQWSkeleton] = {}
     ops: dict[str, callable] = {}
 
-    for sym, scp, pool, gate in itertools.product(SYMMETRIES, SCOPES, POOLINGS, GATES):
+    for sym, scp, pool, gate in itertools.product(SYMMETRIES, scopes, POOLINGS, GATES):
         sk = FQWSkeleton(sym, scp, pool, gate)
         all_skeletons[sk.name] = sk
         mod = FQWOperator(sk, C=C, L=L, local_w=local_w, n_filters=1, pair_rank=3)
@@ -217,8 +303,14 @@ def build_quotiented_fqw_catalog(C: int = 4, L: int = 24, local_w: int = 8, seed
             if hasattr(mod, "w_ch"):
                 mod.w_ch.copy_(ref_w_ch)
             if hasattr(mod, "W_loc"):
-                mod.W_loc.copy_(ref_W_loc1 if mod.kw == 1 else ref_W_locW)
+                if sk.scope == "local_multi":
+                    mod.W_loc.copy_(ref_W_multi)
+                    mod.w_mix.fill_(1.0)
+                else:
+                    mod.W_loc.copy_(ref_W_loc1 if mod.kw == 1 else ref_W_locW)
                 mod.b_loc.zero_()
+            if hasattr(mod, "W_adj"):
+                mod.W_adj.copy_(ref_W_adj)
             if hasattr(mod, "w_add"):
                 mod.w_add.copy_(ref_w_add)
                 mod.U.copy_(ref_U)
@@ -269,6 +361,10 @@ def score_fqw_skeleton_by_geometry(sk: FQWSkeleton, prof: dict) -> float:
     # 2. Scope alignment
     if sk.scope == "local_w":
         s_scp = 0.70 * loc + 0.30 * shf
+    elif sk.scope == "local_multi":
+        s_scp = 0.55 * loc + 0.35 * shf + 0.10 * has_inter
+    elif sk.scope == "local_adm":
+        s_scp = 0.50 * loc + 0.25 * shf + 0.25 * has_sparse_inter
     elif sk.scope == "pairwise":
         s_scp = 0.55 * has_sparse_inter + 0.45 * sp * (1.0 - 0.5 * r1)
     elif sk.scope == "global":
@@ -325,7 +421,7 @@ def fit_fqw_skeleton(
     y_var_va = max(float(torch.var(y_va).item()), 1e-8)
 
     # Multi-restart only needed for non-convex local/pairwise skeletons; 1 restart suffices for convex linear
-    n_runs = n_restarts if (sk.scope in ("local_w", "pairwise") or sk.gate == "sigmoid") else 1
+    n_runs = n_restarts if (sk.scope in ("local_w", "local_multi", "local_adm", "pairwise") or sk.gate == "sigmoid") else 1
     for r_i in range(n_runs):
         torch.manual_seed(seed + 101 * r_i)
         mod = FQWOperator(sk, C=C, L=L, local_w=local_w, n_filters=1, pair_rank=4, active_pairs=active_pairs).to(dev)
@@ -367,10 +463,10 @@ def fit_fqw_skeleton(
         param_bits_per_sample = (0.5 * k_eff * math.log2(max(N_tr, 2))) / float(N_tr)
         mdl_bits = nll_bits + param_bits_per_sample
 
-    # If the fitted operator has a translation-equivariant local kernel W_loc, also compute
+    # If the fitted operator has a single translation-equivariant local kernel W_loc, also compute
     # its smooth Boltzmann-responsibility PFM (zero discrete cutoffs!)
     extracted_pfm = None
-    if hasattr(best_mod, "W_loc") and best_mod.kw >= 4:
+    if hasattr(best_mod, "W_loc") and best_mod.W_loc.shape[0] == 1 and best_mod.kw >= 4:
         with torch.no_grad():
             Wc = best_mod.W_loc - best_mod.W_loc.mean(dim=1, keepdim=True)  # (1, C, W)
             # Align sign with out_scale so positive energy = high target
@@ -420,23 +516,35 @@ def discover_abstraction_fqw(
     y_va: torch.Tensor,
     weights_tr: np.ndarray | None = None,
     local_w: int = 8,
-    top_k_skeletons: int = 4,
-    n_restarts: int = 4,
-    steps: int = 240,
+    fqw_tier: str = "standard",
+    top_k_skeletons: int | None = None,
+    n_restarts: int | None = None,
+    steps: int | None = None,
+    max_seconds: float | None = None,
     seed: int = 0,
 ) -> dict:
-    """Full end-to-end FQW + Local Jacobian/Hessian Abstraction Discovery.
+    """Full end-to-end FQW-JTH (Finite Quotiented Wolfram + Jacobian/Hessian Triage).
 
-    1. Enumerate 128 syntactic operator tuples -> behavioral quotient catalog Q << 128.
-    2. Profile black box's local Jacobian + cross-position Hessian geometry (zero domain hints).
-    3. Shortlist top-K quotiented skeletons by geometry score.
-    4. Fit continuous parameters inside each shortlisted skeleton and select winner by MDL.
+    Supports three compute tiers (`fqw_tier = "fast" | "standard" | "expanded"`) plus
+    an optional wall-clock budget `max_seconds` so slow workloads gracefully cap work.
     """
+    t0 = time.perf_counter()
+    if fqw_tier not in FQW_TIER_CONFIGS:
+        raise ValueError(f"Unknown fqw_tier={fqw_tier!r}; expected one of {tuple(FQW_TIER_CONFIGS)}")
+    cfg = FQW_TIER_CONFIGS[fqw_tier]
+    k_top = int(top_k_skeletons) if top_k_skeletons is not None else int(cfg["top_k_skeletons"])
+    n_rst = int(n_restarts) if n_restarts is not None else int(cfg["n_restarts"])
+    n_stp = int(steps) if steps is not None else int(cfg["steps"])
+
     _, C, L = X_tr.shape
-    catalog = build_quotiented_fqw_catalog(C=C, L=L, local_w=local_w, seed=seed)
+    catalog = build_quotiented_fqw_catalog(C=C, L=L, local_w=local_w, scopes=cfg["scopes"], seed=seed)
     profile = profile_blackbox_geometry(
-        blackbox_fn, X_tr[: min(len(X_tr), 120)], weights=None if weights_tr is None else weights_tr[: min(len(X_tr), 120)],
-        window_width=local_w, seed=seed,
+        blackbox_fn, X_tr[: min(len(X_tr), 120)],
+        weights=None if weights_tr is None else weights_tr[: min(len(X_tr), 120)],
+        window_width=local_w,
+        n_hess_samples=int(cfg["n_hess_samples"]),
+        n_hess_pairs=int(cfg["n_hess_pairs"]),
+        seed=seed,
     )
 
     scored_q = [
@@ -445,24 +553,31 @@ def discover_abstraction_fqw(
     ]
     scored_q.sort(key=lambda x: -x[0])
 
-    # Always evaluate top-K geometry-matched quotiented skeletons
-    shortlist = scored_q[: max(1, int(top_k_skeletons))]
+    shortlist = scored_q[: max(1, k_top)]
     w_t = None if weights_tr is None else torch.from_numpy(np.asarray(weights_tr, dtype=np.float32)).to(X_tr.device)
 
     fitted = []
     hess_pairs = profile.get("top_hessian_pairs") or None
-    for geom_sc, sk in shortlist:
+    budget_hit = False
+    for idx_s, (geom_sc, sk) in enumerate(shortlist):
+        if max_seconds is not None and idx_s >= 1 and (time.perf_counter() - t0) >= float(max_seconds):
+            budget_hit = True
+            break
         res = fit_fqw_skeleton(
             sk, X_tr, y_tr, X_va, y_va,
             weights_tr=w_t, active_pairs=hess_pairs if sk.scope == "pairwise" else None,
-            local_w=local_w, n_restarts=n_restarts, steps=steps, seed=seed,
+            local_w=local_w, n_restarts=n_rst, steps=n_stp, seed=seed,
         )
         res["geom_score"] = round(float(geom_sc), 4)
+        res["source"] = f"FQW-JTH:{fqw_tier}"
         fitted.append(res)
 
     fitted.sort(key=lambda d: d["mdl_bits"])
     winner = fitted[0]
     return {
+        "fqw_tier": fqw_tier,
+        "budget_hit": budget_hit,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
         "n_syntactic": catalog["n_syntactic"],
         "n_quotient": catalog["n_quotient"],
         "compression_ratio": catalog["compression_ratio"],
