@@ -1,0 +1,2093 @@
+{
+  "summary": {
+    "n_total": 200,
+    "elapsed_sec": 86.7,
+    "by_topology": {
+      "ER_typed": {
+        "n": 50,
+        "grow_fwer": 0.02,
+        "grow_fwer_ci95": [
+          0.0035,
+          0.105
+        ],
+        "grow_fp_k3": 1,
+        "grow_fp_k4": 0,
+        "grow_fp_k5": 0,
+        "pwm_fwer": 0.04,
+        "pwm_fwer_ci95": [
+          0.011,
+          0.1346
+        ],
+        "pwm_fp_count": 2
+      },
+      "Hub_rich": {
+        "n": 50,
+        "grow_fwer": 0.02,
+        "grow_fwer_ci95": [
+          0.0035,
+          0.105
+        ],
+        "grow_fp_k3": 1,
+        "grow_fp_k4": 1,
+        "grow_fp_k5": 0,
+        "pwm_fwer": 0.02,
+        "pwm_fwer_ci95": [
+          0.0035,
+          0.105
+        ],
+        "pwm_fp_count": 1
+      },
+      "Recip_rich": {
+        "n": 50,
+        "grow_fwer": 0.08,
+        "grow_fwer_ci95": [
+          0.0315,
+          0.1884
+        ],
+        "grow_fp_k3": 4,
+        "grow_fp_k4": 0,
+        "grow_fp_k5": 0,
+        "pwm_fwer": 0.0,
+        "pwm_fwer_ci95": [
+          0.0,
+          0.0714
+        ],
+        "pwm_fp_count": 0
+      },
+      "Lineage_blocks": {
+        "n": 50,
+        "grow_fwer": 0.0,
+        "grow_fwer_ci95": [
+          0.0,
+          0.0714
+        ],
+        "grow_fp_k3": 0,
+        "grow_fp_k4": 0,
+        "grow_fp_k5": 0,
+        "pwm_fwer": 0.02,
+        "pwm_fwer_ci95": [
+          0.0035,
+          0.105
+        ],
+        "pwm_fp_count": 1
+      }
+    },
+    "overall": {
+      "n": 200,
+      "grow_fwer": 0.03,
+      "grow_fwer_ci95": [
+        0.0138,
+        0.0639
+      ],
+      "grow_fp_count": 6,
+      "pwm_fwer": 0.02,
+      "pwm_fwer_ci95": [
+        0.0078,
+        0.0503
+      ],
+      "pwm_fp_count": 4
+    }
+  },
+  "trials": [
+    {
+      "topo": "ER_typed",
+      "trial": 7,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 4,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 10,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 14,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 6,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 11,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 12,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 2,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 5,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 1,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 0,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 9,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 8,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 13,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 15,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 16,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 21,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 17,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 3,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 1,
+      "pwm_steps": 1
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 22,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 20,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 19,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 18,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 24,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 25,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 31,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 26,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 23,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 32,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 29,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 1,
+      "pwm_steps": 1
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 27,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 28,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 34,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 40,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 33,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 35,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 30,
+      "fp_k3": 1,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 49,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 43,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 39,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 42,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 38,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 41,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 44,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 37,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 45,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 36,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 46,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 47,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "ER_typed",
+      "trial": 48,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 4,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 6,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 5,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 3,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 13,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 7,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 2,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 0,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 9,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 1,
+      "fp_k3": 1,
+      "fp_k4": 1,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 20,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 17,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 12,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 25,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 11,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 8,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 15,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 10,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 29,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 19,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 21,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 16,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 26,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 1,
+      "pwm_steps": 1
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 34,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 14,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 27,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 18,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 22,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 24,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 23,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 33,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 32,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 28,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 30,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 41,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 31,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 36,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 39,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 35,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 42,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 44,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 37,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 40,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 38,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 43,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 1,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 46,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 0,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 47,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 45,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 48,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 5,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 4,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 6,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 3,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 2,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Hub_rich",
+      "trial": 49,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 9,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 7,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 12,
+      "fp_k3": 1,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 8,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 10,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 21,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 13,
+      "fp_k3": 1,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 14,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 18,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 16,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 11,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 19,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 15,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 17,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 20,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 22,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 27,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 24,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 23,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 26,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 25,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 29,
+      "fp_k3": 1,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 35,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 28,
+      "fp_k3": 1,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 1,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 36,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 34,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 32,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 33,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 30,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 31,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 40,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 39,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 37,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 38,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 43,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 41,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 44,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 46,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 42,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 47,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 45,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 48,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Recip_rich",
+      "trial": 49,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 3,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 4,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 0,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 7,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 1,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 13,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 6,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 10,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 2,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 5,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 14,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 12,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 15,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 8,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 11,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 9,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 1,
+      "pwm_steps": 1
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 21,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 17,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 19,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 16,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 23,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 20,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 22,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 18,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 26,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 25,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 24,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 28,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 27,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 30,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 29,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 34,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 31,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 32,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 33,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 36,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 40,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 35,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 38,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 37,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 42,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 39,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 43,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 41,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 45,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 44,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 48,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 47,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 46,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    },
+    {
+      "topo": "Lineage_blocks",
+      "trial": 49,
+      "fp_k3": 0,
+      "fp_k4": 0,
+      "fp_k5": 0,
+      "fp_any_grow": 0,
+      "fp_pwm": 0,
+      "pwm_steps": 0
+    }
+  ]
+}
