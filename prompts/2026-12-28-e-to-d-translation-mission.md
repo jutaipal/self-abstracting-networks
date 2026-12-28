@@ -20,3 +20,20 @@
 > I was thinking injecting the features to the data as it is, not alternating. I know it comes at a cost, but injecting always does, no? test your fastest test and DNA test also.
 
 - **Resulting commit:** `e-to-d-translation-mission`: `7762c93` (`run_gb1_e_to_d_test.py`, `run_dna_e_to_d_test.py`, `RESULTS.md`, raw JSONs)
+
+5. `2026-12-28T19:27:53Z`
+> how about just math. For features fi, and observations oi, solve to find optimal algorithm a to derive oi within error e. assume solution is low dimensional, and that there is high dimensional random noise. I know probably hard for current tools, but the cavalry is coming. when can this be solved? graph may be optimal in the general, but we never have general. we want particular algo, as no general algo that is optimal for all particulars exists. is this the formalism we want? and if it is, write it down and leave for the next models to solve please. if not, lets discuss to find the formal definition of the objective
+
+6. `2026-12-28T19:33:35Z`
+> so use approximate solver on the graph and then train?
+
+7. `2026-12-28T19:34:22Z`
+> reweigh the features to allow the AI to learn, then extract to interpretable and reweigh them back to what they were?
+
+8. `2026-12-28T19:34:59Z`
+> so kind of mixture of analytical prior, D injection and adversarial-self-abstraction
+
+9. `2026-12-28T20:29:03Z`
+> OK, the predictive performance is bit shorthand, it means generalisable predictive performance (performance - overfitting) in most case (unless it is a search algorithm, for which memorising is key)
+
+- **Resulting commit:** `e-to-d-translation-mission`: `b2e2c06` (`e_to_d_mission/PARTICULAR_ALGORITHM_FORMALISM.md`)
