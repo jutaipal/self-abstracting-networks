@@ -1,0 +1,45 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Python 3.12.16
+ef88af0d81b9134ac95509d5931a99dbcd40414fed3d20c8ae5d20c1c7a8fddc  results.csv
+Verified CompressionSearch.lean
+Verified SearchBarrier.lean
+Verified CertifiedSearch.lean
+Verified Conditional.lean
+Verified Trace.lean
+Verified Demo.lean
+'CompressionSearch.rare_break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.envelope_le_iff' depends on axioms: [propext, Quot.sound]
+'CompressionSearch.lower' depends on axioms: [propext, Quot.sound]
+'CompressionSearch.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.consistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.certified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.extension_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.incumbent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Block.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.add_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.search_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Transfer.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Transfer.distance_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Transfer.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.net_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Barrier.greedy_stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.scan_replay' depends on axioms: [propext]
+'CompressionSearch.search_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Demo.caps_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompressionSearch.Demo.demo_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Two runs match the committed CSV byte for byte.
+Greedy misses in 16/64 worlds. Worst loss 6 bits.
+tol=0 reverse=false exact=64/64 worst_loss=0 scored_mean=7.593750 scored_range=6..11
+tol=0 reverse=true exact=64/64 worst_loss=0 scored_mean=7.984375 scored_range=2..16
+tol=3 reverse=false exact=32/64 worst_loss=3 scored_mean=5.546875 scored_range=4..10
+tol=3 reverse=true exact=30/64 worst_loss=3 scored_mean=6.234375 scored_range=2..14
+Checked 256 Lean rows including the witness, trace length and gap.
+Additive control with known groups matches 64/64 optima in six scores each.
+Best mask vs 48 raw bits before the common switch bit: 30 wins, 19 ties, 15 losses.
+Checked 26208 reachability cases by exhaustive expansion.
