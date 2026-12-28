@@ -60,3 +60,18 @@ The purpose of these instructions is to preserve scientific reproducibility and 
 - Preserve intermediate results through incremental commits. Conduct new research on separate branches, leaving `main` unchanged unless explicitly authorised.
 - Distinguish demonstrated results, theoretical predictions and speculation.
 - Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
+
+## Human-readable PDF reports (preferred style template)
+
+When producing a **human-readable summary `.pdf`** (research brief / milestone overview), use the airy 3–4 page two-layer style established by `Protein_DMS_Self_Abstraction_Report.pdf` as the preferred template.
+
+- **Scope boundary (PDF briefs only):** Apply this template **only** to human-readable summary `.pdf` reports—**not** to technical specifications, formal proofs, architecture docs, full manuscripts, raw scoreboards, or agent-to-agent engineering handoffs (e.g., `MISSION.md`, `OPEN_WALLS.md`, `LEADERBOARD.tsv`, JSON/TSV logs). The brief style is intentionally sparse and high-level (sacrificing exhaustive technical precision for overview clarity), so keep complete exact details, code, and machine-readable data in the repository markdown/JSON artifacts.
+- **Prioritize optimal visuals (highest human bandwidth):** Communication bandwidth with humans is highest through **images**, not walls of text. Invest primary effort in designing high-information, self-explanatory figures that carry the core scientific claim, quantitative comparisons, and failure modes at a glance, using short prose only to frame what the eye should notice.
+- **Nature-style figure conventions:**
+  - Bold lowercase panel labels (`a`, `b`, `c`) at top-left; clean sans-serif typography (`Helvetica`/`Arial`/`DejaVu Sans`).
+  - Thin left/bottom axes only (`~0.8 pt`, no top/right spines, outward ticks), subtle light gridlines, colorblind-safe muted scientific palette (*Nature* / Okabe–Ito: ink slate, blue, bluish-green, vermilion, amber, neutral gray).
+  - Direct annotations, concise non-overlapping legends, zero clipped/colliding labels, and 300-DPI export.
+- **Length, pacing & two-layer readability:**
+  - Target **3–4 pages** with generous whitespace: header + 3-column KPI strip on Page 1, short 2–3 sentence plain-English leads, compact scannable tables, and clearly labeled **"For Specialists"** callout boxes for technical/mathematical details, caveats, and negative results.
+  - Use domain-native conventions familiar to specialists in the target field alongside plain-English framing for general scientific readers.
+- **Provenance & visual verification:** Include collegial prior-art citations, relevant verbatim user prompts, data provenance/hashes, and a signature block (agent/model, repo/branch, date, hardware). Always visually inspect every rendered page before committing.
