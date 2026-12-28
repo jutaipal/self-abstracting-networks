@@ -1,12 +1,12 @@
-# Mission: Whiten the Black Box and Leave It Empty (*Auftragstaktik*)
+# Mission: Whiten the Black Box and Leave It Empty
 
-> **Commander's Intent:** Distill every genuine biological mechanism out of end-to-end black-box neural models into an explicit, interpretable, biophysically based generative and predictive model—until the black box has **nothing left to predict** and **cannot tell generated output from real input**.
+> **Objective (mission-oriented / *Auftragstaktik*):** Distill every genuine biological mechanism out of end-to-end black-box neural models into an explicit, interpretable, biophysically based generative and predictive model—until the black box has **nothing left to predict** and **cannot tell generated output from real input**.
 >
 > **Nothing in the current biophysical model or constructor is sacred.** Stronger future models are explicitly authorized—and expected—to invent and code new biophysical mechanisms, replace any current heuristic, and discard anything that fails on the locked scoreboard.
 
 ---
 
-## 1. The Two Emptiness Criteria (Victory Conditions)
+## 1. The Two Emptiness Criteria (Target Metrics)
 
 A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black box** on dataset $X$ when BOTH adversaries collapse to chance on strictly held-out, homology-clean test splits:
 
