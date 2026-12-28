@@ -497,6 +497,24 @@ To test what pure null-subtracted Autoseed looks like with **zero photograph ove
   - `track_m_results/prints_300dpi/mws_autoseed_print_07_platonic_excess_cat_monochrome.png`
   - `track_m_results/prints_300dpi/mws_autoseed_print_08_platonic_excess_cat_rgb.png`
 
+---
+
+## Track N: Visual Forensics — Compression Artifact Audit (Triggered by Human Inspection of the Art)
+
+Human visual inspection of Track M's pure scattering-mode inversions raised a sharp scientific hypothesis: **does Autoseed pick up JPEG compression artifacts?** `scale_hierarchy/run_track_n_compression_audit.py` ran a 4-part causal audit:
+
+1. **N1 — Oxford-IIIT Dataset Compression Metadata Forensics:** Raw JPEG quantization table step size gives **AUC = `0.490`** (`Cat Qstep = 9.22` vs `Dog = 10.13`, pure chance), and `128×128` Wang–Bovik `8×8` DCT blockiness gives **AUC = `0.469`** (`1.0107` vs `1.0166`). Raw `bytes/px` gives `0.596` (dogs sit in slightly more textured/grassy scenes). Differential JPEG quality is **not** a label shortcut.
+2. **N2 — Causal Smoking-Gun Test on Pure Structureless JPEG Noise:** Compressing structureless 2D FFT phase-scrambled noise at `Q=85`, `Q=55`, and `Q=30` increases `8×8` blockiness from `0.999` → `1.054` → `1.239` → `1.410` and induces a small but genuine excess over a lossless null (`1.2× → 1.3× → 1.4× → 1.7×`, `2` modes at `Q=30` whose inversion visibly shows boxy grid blocks), which drops back when calibrated against a codec-matched JPEG null (`1` mode, `1.4×`). Compared to real cats (`7.3×–41.2×`), pure JPEG blocking is an order of magnitude weaker — *but nonzero* at heavy compression.
+3. **N3 — Causal Interventions on Held-Out Test Pets (THE HIDDEN FAILURE MODE CAUGHT BY VISUAL INSPECTION!):**
+   - **Uniform JPEG equalization (`Q=95/75/50/30`):** `MM-MWS-AS MDL` barely moves (`0.813 → 0.814 → 0.808 → 0.797 → 0.791`, losing only `-0.022` even at `Q=30`, more stable than `CNN-Std`'s `-0.060` and `RI-MWS Raw`'s `-0.082`).
+   - **Random `0–7px` sub-block shifts (breaking `8×8` grid alignment):** `MM-MWS-AS MDL` holds at `0.802` (`RI-MWS Raw = 0.841`, `CNN-Std = 0.862`).
+   - **Gaussian de-blocking blur (`σ = 0.8`, `σ = 1.2`):** **SMOKING-GUN SENSITIVITY!** Without retraining, `CNN-Std` (`0.877 → 0.821 → 0.787`) and `RI-MWS Raw` (`0.832 → 0.786 → 0.786`) degrade gracefully, whereas **`MM-MWS-AS MDL` collapses (`0.813 → 0.640 → 0.472`)** — proving its original unit-sphere modes over-indexed on the finest `j=0` pixel-scale high-frequency sharpness/ringing absent from blurred inputs!
+4. **N4 — Clean De-Blocked + Codec-Matched-Null Retraining & Visual Separation:**
+   - Retraining on **JPEG-equalized (`Q=75`) + randomly sub-block-shifted + de-blocked (`σ=0.9`)** images calibrated against a **strict codec-matched de-blocked null** still discovers **`12` genuine excess modes (`15.1×` max enrichment)** and recovers **`0.777` test AUC** (nearly matching `RI-MWS Raw 0.789`, `CNN 0.829`).
+   - Visually, comparing **Print 7** (original) vs. **Print 9** (`track_n_results/mws_autoseed_print_09_deblocked_codec_null_excess_cat.png`, de-blocked codec-matched null) vs. **100% lossless synthetic faces (`11` modes, `20.7×`, zero JPEG ever)** separates the two causes cleanly: the **crisp `j=0` fractal crunch** in Print 7 came from high-frequency sharpness/edge detail (and disappeared in silky, broad-folded Print 9), while the **broad morphogenetic caustic folds** are an intrinsic mathematical property of 2nd-order `J=3` Morlet wavelet-scattering inversion.
+
+All prints (`Prints 1–9`) and this visual-forensics audit are curated on the repository's **`art`** branch under `art/`.
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -555,4 +573,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_l_san
 
 # Track M (Pure Mathematical Scattering-Mode Inversion: Zero Photos, Zero Brushstrokes, Zero NNs + Independent CNN Audit)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_m_pure_mode_inversion.py
+
+# Track N (Visual Forensics & JPEG Compression Artifact Audit + De-Blocked Codec-Matched Print 9)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_n_compression_audit.py
 ```

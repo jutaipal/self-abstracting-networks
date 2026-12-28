@@ -1,0 +1,109 @@
+{
+  "elapsed_sec": 432.0,
+  "n1_dataset_forensics": {
+    "n_total": 3680,
+    "n_png": 3,
+    "cat_median_bpp": 0.5364,
+    "dog_median_bpp": 0.6167,
+    "auc_from_bpp": 0.5957,
+    "cat_mean_jpeg_qstep": 9.22,
+    "dog_mean_jpeg_qstep": 10.13,
+    "auc_from_jpeg_qstep": 0.4901,
+    "auc_from_resolution": 0.5061,
+    "auc_from_aspect": 0.4953,
+    "test_128_blockiness_cat": 1.0107,
+    "test_128_blockiness_dog": 1.0166,
+    "auc_from_128_blockiness": 0.4685
+  },
+  "n2_jpeg_noise_smoking_gun": {
+    "lossless_noise_vs_lossless_null": {
+      "n_modes": 1,
+      "max_enrichment": 1.21,
+      "blockiness_8x8": 0.9988
+    },
+    "jpeg_Q85_noise_vs_lossless_null": {
+      "n_modes": 1,
+      "max_enrichment": 1.27,
+      "blockiness_8x8": 1.0535
+    },
+    "jpeg_Q55_noise_vs_lossless_null": {
+      "n_modes": 1,
+      "max_enrichment": 1.38,
+      "blockiness_8x8": 1.2389
+    },
+    "jpeg_Q30_noise_vs_lossless_null": {
+      "n_modes": 2,
+      "max_enrichment": 1.66,
+      "blockiness_8x8": 1.4103
+    },
+    "jpeg_Q30_noise_vs_CODEC_MATCHED_null": {
+      "n_modes": 1,
+      "max_enrichment": 1.44,
+      "blockiness_8x8": 1.4103
+    }
+  },
+  "n3_causal_interventions": {
+    "Original_Test": {
+      "cnn_std": 0.8772,
+      "mws_raw": 0.8317,
+      "mws_mdl": 0.8131,
+      "blockiness_8x8": 1.0136
+    },
+    "Uniform_JPEG_Q95": {
+      "cnn_std": 0.8761,
+      "mws_raw": 0.8313,
+      "mws_mdl": 0.8135,
+      "blockiness_8x8": 1.019
+    },
+    "Uniform_JPEG_Q75": {
+      "cnn_std": 0.8731,
+      "mws_raw": 0.8142,
+      "mws_mdl": 0.8082,
+      "blockiness_8x8": 1.1801
+    },
+    "Uniform_JPEG_Q50": {
+      "cnn_std": 0.8492,
+      "mws_raw": 0.7844,
+      "mws_mdl": 0.7974,
+      "blockiness_8x8": 1.3561
+    },
+    "Uniform_JPEG_Q30": {
+      "cnn_std": 0.8169,
+      "mws_raw": 0.75,
+      "mws_mdl": 0.7908,
+      "blockiness_8x8": 1.5472
+    },
+    "SubBlock_Shift_0_7px": {
+      "cnn_std": 0.8622,
+      "mws_raw": 0.8406,
+      "mws_mdl": 0.8024,
+      "blockiness_8x8": 0.9583
+    },
+    "Deblock_Blur_s0.8": {
+      "cnn_std": 0.8213,
+      "mws_raw": 0.7858,
+      "mws_mdl": 0.6401,
+      "blockiness_8x8": 1.0156
+    },
+    "Deblock_Blur_s1.2": {
+      "cnn_std": 0.7867,
+      "mws_raw": 0.786,
+      "mws_mdl": 0.4722,
+      "blockiness_8x8": 1.0181
+    }
+  },
+  "n4_clean_retrain": {
+    "orig_modes": 12,
+    "clean_modes": 12,
+    "clean_max_enr": 15.05,
+    "clean_auc_cnn": 0.8294,
+    "clean_auc_mws_raw": 0.7892,
+    "clean_auc_mws_mdl": 0.7766,
+    "lossless_syn_modes": 11,
+    "jpeg_q30_artifact_mode": {
+      "enrichment": 1.43,
+      "cos": 0.998
+    }
+  },
+  "print_09": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_n_results/mws_autoseed_print_09_deblocked_codec_null_excess_cat.png"
+}
