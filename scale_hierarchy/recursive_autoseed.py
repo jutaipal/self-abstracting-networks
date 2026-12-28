@@ -642,11 +642,15 @@ class RecursiveAutoseed2D(nn.Module):
         out["total_unsup_params"] = int(tot_unsup)
         return out
 
-    def forward_maps(self, x_bchw, fg_tau=2.2):
+    def forward_maps(self, x_bchw, fg_tau=2.2, masked_lse=False, topdown_v2=None, topdown_v4=None, td_strength=0.0):
         """Differentiable forward pass producing:
           - F_v1, M_v2, M_v4, M_it spatial activation maps
           - W_fg_v4 (N, 1, h2, w2) and W_fg_v2 (N, 1, h1, w1): Null-falsified zero-box FG_MASK!
-          - feat_vec: Low-bandwidth FG_MASK-gated + Competitive LSE_beta multi-level readout vector!"""
+          - feat_vec: Low-bandwidth FG_MASK-gated + Competitive LSE_beta multi-level readout vector!
+        When `masked_lse=True`, computes LogSumExp strictly under the FG_MASK measure
+        LSE_FG(M, W) = (1/beta) * log(sum_u W(u) * exp(beta * M(u))) so outer clutter cannot
+        hijack spatial max! When `topdown_v2/v4` are provided (from training-set |w_m| importance),
+        applies biological IT->V4 top-down biased competition with ZERO extra parameters."""
         F1 = self.v1(x_bchw)
         N, C1, h1, w1 = F1.shape
         M_v2 = apply_field_modes(F1.reshape(N, C1, h1 * w1), self.levels["v2"]).reshape(N, -1, h1, w1)
@@ -660,8 +664,6 @@ class RecursiveAutoseed2D(nn.Module):
         M_it = apply_field_modes(F3.reshape(N, C3, h3 * w3), self.levels["it"]).reshape(N, -1, h3, w3)
 
         # ---- NULL-FALSIFIED FOREGROUND MASK (FG_MASK, ZERO BOUNDING BOXES!) ----
-        # Combines mid-level V4 constellation peak + top-down upsampled IT super-constellation support!
-        # Pure background / uniform clutter / alien textures lack coherent V4+IT constellation support.
         E_v4 = torch.logsumexp(4.0 * M_v4, dim=1, keepdim=True) / 4.0  # (N, 1, h2, w2)
         E_it_up = F.interpolate(
             torch.logsumexp(4.0 * M_it, dim=1, keepdim=True) / 4.0,
@@ -669,10 +671,28 @@ class RecursiveAutoseed2D(nn.Module):
             mode="bilinear",
             align_corners=False,
         )
-        # Per-image standardized multi-level structural excess -> spatially smoothed figure-ground field
         E_v4_z = (E_v4 - E_v4.mean(dim=(2, 3), keepdim=True)) / (E_v4.std(dim=(2, 3), keepdim=True) + 1e-4)
         E_it_z = (E_it_up - E_it_up.mean(dim=(2, 3), keepdim=True)) / (E_it_up.std(dim=(2, 3), keepdim=True) + 1e-4)
         S_raw = 0.55 * E_v4_z + 0.45 * E_it_z
+
+        # Optional Top-Down IT -> V4 Biased Competition (Desimone & Duncan 1995):
+        # Amplifies patches carrying task-discriminative V2/V4 constellation evidence (zero extra params, SO(2)-equivariant!)
+        if td_strength > 0.0 and (topdown_v2 is not None or topdown_v4 is not None):
+            S_td = torch.zeros_like(S_raw)
+            if topdown_v4 is not None:
+                wv4 = topdown_v4.to(x_bchw.device)[None, :, None, None]
+                ev4_td = (M_v4 * wv4).sum(dim=1, keepdim=True)
+                ev4_td = (ev4_td - ev4_td.mean(dim=(2, 3), keepdim=True)) / (ev4_td.std(dim=(2, 3), keepdim=True) + 1e-4)
+                S_td = S_td + 0.60 * ev4_td
+            if topdown_v2 is not None:
+                wv2 = topdown_v2.to(x_bchw.device)[None, :, None, None]
+                ev2_td = (M_v2 * wv2).sum(dim=1, keepdim=True)
+                if ev2_td.shape[2:] != (h2, w2):
+                    ev2_td = F.avg_pool2d(ev2_td, kernel_size=self.stride_v4, stride=self.stride_v4)
+                ev2_td = (ev2_td - ev2_td.mean(dim=(2, 3), keepdim=True)) / (ev2_td.std(dim=(2, 3), keepdim=True) + 1e-4)
+                S_td = S_td + 0.40 * ev2_td
+            S_raw = S_raw + td_strength * S_td
+
         S_fg = F.conv2d(F.pad(S_raw, (1, 1, 1, 1), mode="reflect"), self.fg_smooth)
 
         W_fg_v4 = torch.softmax(fg_tau * S_fg.reshape(N, 1, h2 * w2), dim=-1).reshape(N, 1, h2, w2)
@@ -681,26 +701,30 @@ class RecursiveAutoseed2D(nn.Module):
         W_fg_it = F.avg_pool2d(W_fg_v4, kernel_size=self.stride_it, stride=self.stride_it) if self.stride_it > 1 else W_fg_v4
         W_fg_it = W_fg_it / (W_fg_it.sum(dim=(2, 3), keepdim=True) + 1e-8)
 
-        # ---- FG_MASK-GATED + COMPETITIVE LOGSUMEXP (BIASED COMPETITION) READOUT ----
-        # For every level (V1 raw summary, V2 modes, V4 constellations, IT super-constellations):
-        #   1) FG_MASK-weighted spatial mean (ignores background / outer botanical clutter!)
-        #   2) Competitive spatial LSE_beta (soft-max over spatial sites -> invariant to clutter dilution!)
+        # ---- FG_MASK-GATED + (MASKED) COMPETITIVE LOGSUMEXP READOUT ----
         def pool_fg_and_lse(M, W, beta=6.0):
             fg_mean = (M * W).sum(dim=(2, 3))  # (N, K)
             flat = M.reshape(N, M.shape[1], -1)
-            lse = (torch.logsumexp(beta * flat, dim=-1) - math.log(flat.shape[-1])) / beta
+            if masked_lse:
+                log_w = torch.log(W.reshape(N, 1, -1).clamp(min=1e-7))
+                lse = torch.logsumexp(beta * flat + log_w, dim=-1) / beta
+            else:
+                lse = (torch.logsumexp(beta * flat, dim=-1) - math.log(flat.shape[-1])) / beta
             return torch.cat([fg_mean, lse], dim=1)
 
         f_v1_mu = (F1 * W_fg_v2).sum(dim=(2, 3))
         f_v1_sd = torch.sqrt(((F1 - f_v1_mu[:, :, None, None]) ** 2 * W_fg_v2).sum(dim=(2, 3)) + 1e-6)
         f1_flat = F1.reshape(N, F1.shape[1], -1)
-        f_v1_lse = (torch.logsumexp(4.0 * f1_flat, dim=-1) - math.log(f1_flat.shape[-1])) / 4.0
-        f_v1_fg = torch.cat([f_v1_mu, f_v1_sd, f_v1_lse], dim=1)  # FG-masked mean + std + competitive peak!
-        f_v2 = pool_fg_and_lse(M_v2, W_fg_v2, beta=6.0)           # 2 * K_v2
-        f_v4 = pool_fg_and_lse(M_v4, W_fg_v4, beta=5.0)           # 2 * K_v4
-        f_it = pool_fg_and_lse(M_it, W_fg_it, beta=4.0)           # 2 * K_it
+        if masked_lse:
+            log_w2 = torch.log(W_fg_v2.reshape(N, 1, -1).clamp(min=1e-7))
+            f_v1_lse = torch.logsumexp(4.0 * f1_flat + log_w2, dim=-1) / 4.0
+        else:
+            f_v1_lse = (torch.logsumexp(4.0 * f1_flat, dim=-1) - math.log(f1_flat.shape[-1])) / 4.0
+        f_v1_fg = torch.cat([f_v1_mu, f_v1_sd, f_v1_lse], dim=1)
+        f_v2 = pool_fg_and_lse(M_v2, W_fg_v2, beta=6.0)
+        f_v4 = pool_fg_and_lse(M_v4, W_fg_v4, beta=5.0)
+        f_it = pool_fg_and_lse(M_it, W_fg_it, beta=4.0)
 
-        # Also return no-FG global-mean ablation vector so we can isolate FG_MASK's exact causal lift!
         feat_full = torch.cat([f_v1_fg, f_v2, f_v4, f_it], dim=1)
         feat_nofg = torch.cat([
             F1.mean(dim=(2, 3)), F1.std(dim=(2, 3)), F1.amax(dim=(2, 3)),
@@ -717,11 +741,18 @@ class RecursiveAutoseed2D(nn.Module):
         )
 
     @torch.no_grad()
-    def extract_features(self, imgs, bs=48, fg_tau=2.2):
+    def extract_features(self, imgs, bs=48, fg_tau=2.2, masked_lse=False, topdown_v2=None, topdown_v4=None, td_strength=0.0):
         X = self._to_tensor(imgs)
         fulls, nofgs, masks = [], [], []
         for i in range(0, X.shape[0], bs):
-            out = self.forward_maps(X[i:i + bs].to(self.device), fg_tau=fg_tau)
+            out = self.forward_maps(
+                X[i:i + bs].to(self.device),
+                fg_tau=fg_tau,
+                masked_lse=masked_lse,
+                topdown_v2=topdown_v2,
+                topdown_v4=topdown_v4,
+                td_strength=td_strength,
+            )
             fulls.append(out["feat_full"].cpu().numpy())
             nofgs.append(out["feat_nofg"].cpu().numpy())
             masks.append(out["W_fg_v4"][:, 0].cpu().numpy())
@@ -831,3 +862,279 @@ class RecursiveAutoseed1D(nn.Module):
         l2_lse = (torch.logsumexp(6.0 * M2, dim=-1) - math.log(M2.shape[-1])) / 6.0
         f_rec = torch.cat([M1.mean(dim=-1), l2_fg, l2_lse], dim=1).cpu().numpy()
         return f_flat_l1, f_rec, W_fg[:, 0].cpu().numpy()
+
+
+# ==============================================================================
+# 7. MODALITY 3 — ARBITRARY CONTINUOUS-ATTRIBUTED GRAPHS & MANIFOLDS
+#    (CONNECTOMES, CPU NETLISTS, GRNs, SPATIAL TRANSCRIPTOMICS, MOLECULES!)
+# ==============================================================================
+def lift_graph_diffusion_constellations(M_nkv, A_norm_nvv):
+    """Exact permutation-equivariant multi-hop graph/manifold constellation lifting (ZERO NN weights!):
+      Given node activation field M: (N, K, V) and row-normalized adjacency A: (N, V, V),
+      returns (N, 5*K, V):
+        1) center M
+        2) 1-hop neighborhood mean: A M
+        3) 1-hop Laplacian contrast / dipole: |M - A M|
+        4) 1-hop neighborhood dispersion (quadrupole analog): sqrt(max(0, A(M^2) - (A M)^2))
+        5) 2-hop outer surround: A (A M)
+    Exact graph/manifold generalization of SO2RingLifter2D!"""
+    # (N, V, V) @ (N, V, K) -> (N, V, K) -> transpose -> (N, K, V)
+    Mt = M_nkv.transpose(1, 2)
+    h1 = torch.bmm(A_norm_nvv, Mt)
+    h2 = torch.bmm(A_norm_nvv, h1)
+    h1_sq = torch.bmm(A_norm_nvv, Mt * Mt)
+    disp = torch.sqrt((h1_sq - h1 * h1).clamp(min=0.0) + 1e-6)
+    contrast = torch.abs(Mt - h1)
+    return torch.cat([
+        M_nkv,
+        h1.transpose(1, 2),
+        contrast.transpose(1, 2),
+        disp.transpose(1, 2),
+        h2.transpose(1, 2),
+    ], dim=1)
+
+
+class RecursiveAutoseedGraph(nn.Module):
+    """Exact same universal Recursive Autoseed engine applied to arbitrary continuous-attributed
+    graphs / manifolds (G = (V, E), X in R^{V x C0}):
+      - Level 1 (L1): 1-hop continuous neighborhood field vs. Node-Feature Permuted Null N_1
+                      (same node attributes, random wiring!)
+      - Level 2 (L2): 2-hop permutation-equivariant diffusion constellation lifting vs.
+                      Node-Permuted L1 Null N_2 (exact same marginal L1 nodes, zero multi-hop niche!)
+      - FG_MASK_graph: Zero-label graph-diffused Level-2 excess mask pinpointing functional
+                       cellular niches / regulatory circuits / hardware modules inside cluttered graphs!"""
+    def __init__(self, device="cuda"):
+        super().__init__()
+        self.device = torch.device(device)
+        self.levels = {}
+
+    @staticmethod
+    def _row_normalize(A_nvv):
+        deg = A_norm = A_nvv.sum(dim=-1, keepdim=True).clamp(min=1e-6)
+        return A_nvv / deg
+
+    @torch.no_grad()
+    def fit_unsupervised(self, X_nvc_np, A_nvv_np, n_null=19, max_l1=12, max_l2=14, seed=42):
+        rng = np.random.default_rng(seed)
+        X = torch.from_numpy(X_nvc_np).float().to(self.device).transpose(1, 2)  # (N, C0, V)
+        A = self._row_normalize(torch.from_numpy(A_nvv_np).float().to(self.device))  # (N, V, V)
+        N, C0, V = X.shape
+
+        # Level 1: local 1-hop attributed neighborhood vs. node-permuted null N_1 (exact same nodes, broken wiring!)
+        F1 = lift_graph_diffusion_constellations(X, A)[:, :3 * C0, :]  # center + 1-hop mean + 1-hop contrast
+        F1_nulls = []
+        for _ in range(n_null):
+            X_sh = permute_spatial_null(X, rng)
+            F1_nulls.append(lift_graph_diffusion_constellations(X_sh, A)[:, :3 * C0, :])
+
+        self.levels["l1"] = discover_field_shoulder_modes(
+            F1, F1_nulls, pca_dim=min(24, 3 * C0), max_modes=max_l1, alpha=0.06, min_enrich=1.08, device=self.device, seed=seed
+        )
+        M1 = apply_field_modes(F1, self.levels["l1"])  # (N, K1, V)
+
+        # Level 2: multi-hop diffusion constellation lifting vs. node-permuted L1 null N_2!
+        F2 = lift_graph_diffusion_constellations(M1, A)  # (N, 5*K1, V)
+        F2_nulls = []
+        for _ in range(n_null):
+            M1_sh = permute_spatial_null(M1, rng)
+            F2_nulls.append(lift_graph_diffusion_constellations(M1_sh, A))
+
+        self.levels["l2"] = discover_field_shoulder_modes(
+            F2, F2_nulls, pca_dim=28, max_modes=max_l2, alpha=0.06, min_enrich=1.06, device=self.device, seed=seed + 100
+        )
+        return dict(
+            l1_modes=self.levels["l1"]["n_modes"],
+            l1_enrich=round(float(np.mean([m["enrich"] for m in self.levels["l1"]["modes"]])), 3),
+            l2_modes=self.levels["l2"]["n_modes"],
+            l2_enrich=round(float(np.mean([m["enrich"] for m in self.levels["l2"]["modes"]])), 3),
+        )
+
+    @torch.no_grad()
+    def extract_features(self, X_nvc_np, A_nvv_np, fg_tau=2.8):
+        X = torch.from_numpy(X_nvc_np).float().to(self.device).transpose(1, 2)  # (N, C0, V)
+        A = self._row_normalize(torch.from_numpy(A_nvv_np).float().to(self.device))
+        C0 = X.shape[1]
+
+        F1 = lift_graph_diffusion_constellations(X, A)[:, :3 * C0, :]
+        M1 = apply_field_modes(F1, self.levels["l1"])  # (N, K1, V)
+        F2 = lift_graph_diffusion_constellations(M1, A)
+        M2 = apply_field_modes(F2, self.levels["l2"])  # (N, K2, V)
+
+        # Zero-box Graph FG_MASK: graph-diffused Level-2 constellation excess!
+        E2 = torch.logsumexp(4.0 * M2, dim=1, keepdim=True) / 4.0  # (N, 1, V)
+        # Smooth 1-hop on the graph so coherent multi-node niches stand out from isolated nodes!
+        E2_sm = 0.5 * E2 + 0.5 * torch.bmm(A, E2.transpose(1, 2)).transpose(1, 2)
+        E2_z = (E2_sm - E2_sm.mean(dim=-1, keepdim=True)) / (E2_sm.std(dim=-1, keepdim=True) + 1e-4)
+        W_fg = torch.softmax(fg_tau * E2_z, dim=-1)  # (N, 1, V)
+        log_w = torch.log(W_fg.clamp(min=1e-7))
+
+        # Flat baseline (node features mean/max + L1 mean/max) vs Recursive L1+L2+Masked-LSE+FG_MASK!
+        f_flat = torch.cat([X.mean(dim=-1), X.amax(dim=-1), M1.mean(dim=-1), M1.amax(dim=-1)], dim=1).cpu().numpy()
+        l1_fg = (M1 * W_fg).sum(dim=-1)
+        l2_fg = (M2 * W_fg).sum(dim=-1)
+        l2_mlse = torch.logsumexp(5.0 * M2 + log_w, dim=-1) / 5.0
+        f_rec = torch.cat([
+            (X * W_fg).sum(dim=-1),
+            l1_fg,
+            l2_fg,
+            l2_mlse,
+        ], dim=1).cpu().numpy()
+        return f_flat, f_rec, W_fg[:, 0].cpu().numpy()
+
+
+# ==============================================================================
+# 8. MODALITY 4 — SPATIOTEMPORAL 2D+t VIDEO / MOTION STREAMS (`MT/V4` + `FG_MASK_2Dt`)
+# ==============================================================================
+class RecursiveAutoseedVideo(nn.Module):
+    """Exact same universal Recursive Autoseed engine applied to 2D+t spatiotemporal video clips
+    (N, T, H, W):
+      - V1: Per-frame exact SO(2)-invariant 2D Morlet Scattering (J=2 -> H/4 x W/4) +
+            temporal motion energy |I(t+1) - I(t)| & signed brightness change (I(t+1) - I(t))
+      - L1 (V2 spatial-motion primitives): vs. space-time phase-scrambled null N_1
+      - L2 (MT/V4 spatiotemporal trajectory constellations): spatial SO(2) ring + DIRECTED
+            temporal motion dipole (M(t+1) - M(t-1)) + temporal surround + spatial-temporal
+            co-occurrence vs. FRAME-SHUFFLED & SPATIALLY-SHUFFLED null N_2!
+            (Destroys coherent motion trajectory while preserving identical static frames!)
+      - Dynamic Zero-Box FG_MASK_2Dt(t, y, x): automatically tracks the coherent moving gesture
+            across space AND time while rejecting 75% static + flickering background clutter!"""
+    def __init__(self, T=12, H=48, W=48, device="cuda"):
+        super().__init__()
+        self.T, self.H, self.W = T, H, W
+        self.device = torch.device(device)
+        self.mws = RotationInvariantMWS2D(H=H, W=W, J=2, L=6, device=device)  # stride=4 -> 12x12 grid!
+        self.lifter2d = SO2RingLifter2D(device=device)
+        self.levels = {}
+        k = torch.tensor([[1.0, 2.0, 1.0], [2.0, 4.0, 2.0], [1.0, 2.0, 1.0]], device=self.device) / 16.0
+        self.register_buffer("fg_smooth", k[None, None, :, :])
+
+    @torch.no_grad()
+    def _encode_v1_video(self, clips_nthw, bs=24):
+        """clips_nthw: (N, T, H, W) tensor -> (N, C1, T, h, w) where h=H//4, w=W//4."""
+        N, T, H, W = clips_nthw.shape
+        h, w = H // 4, W // 4
+        # Temporal frame differences (motion energy & signed temporal gradient, pooled to h x w)
+        d_fwd = torch.zeros_like(clips_nthw)
+        d_fwd[:, :-1] = clips_nthw[:, 1:] - clips_nthw[:, :-1]
+        d_fwd[:, -1] = d_fwd[:, -2]
+        d_abs = F.avg_pool2d(torch.abs(d_fwd).reshape(N * T, 1, H, W), 4, 4).view(N, T, 1, h, w)
+        d_sgn = F.avg_pool2d(d_fwd.reshape(N * T, 1, H, W), 4, 4).view(N, T, 1, h, w)
+
+        # Spatial 2nd-order RI-MWS per frame (zero NN!)
+        flat = clips_nthw.reshape(N * T, 1, H, W)
+        sc_chunks = []
+        for i in range(0, flat.shape[0], bs * T):
+            xb = flat[i:i + bs * T].to(self.device)
+            # Mild local normalization per frame
+            mu = xb.mean(dim=(2, 3), keepdim=True)
+            sd = xb.std(dim=(2, 3), keepdim=True).clamp(min=0.05)
+            sc_chunks.append(self.mws((xb - mu) / sd))
+        sc = torch.cat(sc_chunks, dim=0).view(N, T, -1, h, w)  # (N, T, 13, h, w) for J=2!
+        mot = torch.cat([d_abs.to(self.device), d_sgn.to(self.device)], dim=2)  # (N, T, 2, h, w)
+        out = torch.cat([sc, mot], dim=2).permute(0, 2, 1, 3, 4).contiguous()  # (N, 15, T, h, w)
+        return out
+
+    def _lift_2dt(self, M_nkthw, shuffle_time_space_rng=None):
+        """Lifts M: (N, K, T, h, w) -> (N, 9*K, T, h//2, w//2):
+        6*K spatial SO(2) ring features + temporal surround + DIRECTED temporal motion dipole
+        (M(t+1) - M(t-1)) + spatial-temporal flux (center_t * |M(t+1) - M(t-1)|)!"""
+        N, K, T, h, w = M_nkthw.shape
+        # First downsample spatial grid 12x12 -> 6x6
+        M_p = F.avg_pool2d(M_nkthw.permute(0, 2, 1, 3, 4).reshape(N * T, K, h, w), 2, 2)
+        h2, w2 = M_p.shape[2], M_p.shape[3]
+        M_p = M_p.view(N, T, K, h2, w2).permute(0, 2, 1, 3, 4).contiguous()  # (N, K, T, h2, w2)
+
+        if shuffle_time_space_rng is not None:
+            # Exact Level-2 spatiotemporal null N_2: permute BOTH time frames AND spatial tiles!
+            out_sh = torch.empty_like(M_p)
+            for i in range(N):
+                t_perm = torch.from_numpy(shuffle_time_space_rng.permutation(T)).to(M_p.device)
+                m_i = M_p[i, :, t_perm, :, :]  # frame-shuffled!
+                s_perm = torch.from_numpy(shuffle_time_space_rng.permutation(h2 * w2)).to(M_p.device)
+                out_sh[i] = m_i.reshape(K, T, h2 * w2)[:, :, s_perm].reshape(K, T, h2, w2)
+            M_p = out_sh
+
+        # Spatial SO(2) ring lifting per frame (stride=1 since already pooled to 6x6)
+        sp_in = M_p.permute(0, 2, 1, 3, 4).reshape(N * T, K, h2, w2)
+        sp_lift = self.lifter2d(sp_in, stride=1).view(N, T, 6 * K, h2, w2).permute(0, 2, 1, 3, 4)  # (N, 6K, T, h2, w2)
+
+        # Temporal neighborhood lifting along T (pad replicate on ends)
+        M_tp = F.pad(M_p.reshape(N * K, T, h2 * w2).transpose(1, 2), (1, 1), mode="replicate").transpose(1, 2).reshape(N, K, T + 2, h2, w2)
+        t_prev = M_tp[:, :, :-2]
+        t_next = M_tp[:, :, 2:]
+        t_sur = 0.5 * (t_prev + t_next)
+        t_dip = t_next - t_prev                      # Directed temporal motion (expanding vs contracting / forward vs reverse!)
+        t_flux = M_p * torch.abs(t_dip)              # Active motion co-occurrence!
+        return torch.cat([sp_lift, t_sur, t_dip, t_flux], dim=1)  # (N, 9*K, T, h2, w2)
+
+    @torch.no_grad()
+    def fit_unsupervised(self, clips_np, n_null=15, seed=42):
+        rng = np.random.default_rng(seed)
+        clips = torch.from_numpy(clips_np).float()  # (N, T, H, W)
+        N, T, H, W = clips.shape
+        F1 = self._encode_v1_video(clips)  # (N, C1, T, h, w)
+        _, C1, _, h1, w1 = F1.shape
+
+        # Level 1 Null: 3D FFT space-time phase-scrambled clips!
+        F1_nulls = []
+        for _ in range(n_null):
+            Fc = np.fft.rfftn(clips_np, axes=(1, 2, 3))
+            ph = rng.uniform(0, 2 * np.pi, size=Fc.shape)
+            scr = np.fft.irfftn(np.abs(Fc) * np.exp(1j * ph), s=(T, H, W), axes=(1, 2, 3)).astype(np.float32)
+            scr = np.clip(scr, 0.0, 1.0)
+            F1_nulls.append(self._encode_v1_video(torch.from_numpy(scr)).reshape(N, C1, T * h1 * w1))
+
+        self.levels["v2"] = discover_field_shoulder_modes(
+            F1.reshape(N, C1, T * h1 * w1), F1_nulls, pca_dim=0, max_modes=12, alpha=0.07, min_enrich=1.12, device=self.device, seed=seed
+        )
+        M1 = apply_field_modes(F1.reshape(N, C1, T * h1 * w1), self.levels["v2"]).reshape(N, -1, T, h1, w1)
+
+        # Level 2 (MT/V4): Spatiotemporal trajectory constellations vs. frame+space-shuffled null N_2!
+        F2 = self._lift_2dt(M1)  # (N, 9*K1, T, h2, w2)
+        _, C2, _, h2, w2 = F2.shape
+        F2_nulls = [self._lift_2dt(M1, shuffle_time_space_rng=rng).reshape(N, C2, T * h2 * w2) for _ in range(n_null)]
+        self.levels["mt"] = discover_field_shoulder_modes(
+            F2.reshape(N, C2, T * h2 * w2), F2_nulls, pca_dim=28, max_modes=14, alpha=0.07, min_enrich=1.08, device=self.device, seed=seed + 100
+        )
+        return dict(
+            v2_modes=self.levels["v2"]["n_modes"],
+            mt_modes=self.levels["mt"]["n_modes"],
+            mt_enrich=round(float(np.mean([m["enrich"] for m in self.levels["mt"]["modes"]])), 3),
+        )
+
+    @torch.no_grad()
+    def extract_features(self, clips_np, fg_tau=2.6):
+        clips = torch.from_numpy(clips_np).float()
+        N, T, H, W = clips.shape
+        F1 = self._encode_v1_video(clips)
+        _, C1, _, h1, w1 = F1.shape
+        M1 = apply_field_modes(F1.reshape(N, C1, T * h1 * w1), self.levels["v2"]).reshape(N, -1, T, h1, w1)
+        F2 = self._lift_2dt(M1)
+        _, C2, _, h2, w2 = F2.shape
+        M2 = apply_field_modes(F2.reshape(N, C2, T * h2 * w2), self.levels["mt"]).reshape(N, -1, T, h2, w2)
+
+        # Dynamic 2D+t Zero-Box FG_MASK(t, y, x): smoothed MT/V4 constellation excess per frame!
+        E2 = torch.logsumexp(4.0 * M2, dim=1, keepdim=True) / 4.0  # (N, 1, T, h2, w2)
+        E2_sp = F.conv2d(
+            F.pad(E2.permute(0, 2, 1, 3, 4).reshape(N * T, 1, h2, w2), (1, 1, 1, 1), mode="reflect"),
+            self.fg_smooth,
+        ).view(N, T, 1, h2, w2).permute(0, 2, 1, 3, 4)
+        E2_z = (E2_sp - E2_sp.mean(dim=(3, 4), keepdim=True)) / (E2_sp.std(dim=(3, 4), keepdim=True) + 1e-4)
+        W_fg = torch.softmax(fg_tau * E2_z.reshape(N, 1, T, h2 * w2), dim=-1).reshape(N, 1, T, h2, w2)  # per-frame spatial mask!
+        # Also global space-time mask
+        W_st = W_fg / float(T)
+        log_wst = torch.log(W_st.reshape(N, 1, -1).clamp(min=1e-7))
+
+        # True static per-frame baseline (STRICTLY static spatial scattering F1[:, :-2], zero motion channels!)
+        f_static = torch.cat([
+            F1[:, :-2].mean(dim=(2, 3, 4)),
+            F1[:, :-2].std(dim=(2, 3, 4)),
+            F1[:, :-2].amax(dim=(2, 3, 4)),
+        ], dim=1).cpu().numpy()
+
+        m2_fg = (M2 * W_st).sum(dim=(2, 3, 4))
+        m2_mlse = torch.logsumexp(5.0 * M2.reshape(N, M2.shape[1], -1) + log_wst, dim=-1) / 5.0
+        # Temporal early-vs-late asymmetry under FG_MASK (captures arrow of time cleanly!)
+        m2_early = (M2[:, :, :T // 2] * W_fg[:, :, :T // 2]).sum(dim=(3, 4)).mean(dim=2)
+        m2_late  = (M2[:, :, T // 2:] * W_fg[:, :, T // 2:]).sum(dim=(3, 4)).mean(dim=2)
+        f_rec = torch.cat([m2_fg, m2_mlse, m2_late - m2_early], dim=1).cpu().numpy()
+        return f_static, f_rec, W_fg[:, 0].cpu().numpy()
