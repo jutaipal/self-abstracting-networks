@@ -142,3 +142,8 @@
 > lets try fair comparison, and more "helper" style model than an attempt to win over those overfit monsters (what is the technical term for that?)
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `9064cab` (Track E Fair Vision Adversarial Self-Abstractor on 3-way split 128x128 grayscale Oxford-IIIT Pets: Portfolio->Falsify->Compose + MDL pruning compressed f_white to 17 params at 0.744 locked-test AUC; Gray-Box Hybrid beats 241k-param CNN-Std on 17/17 non-PGD conditions; unsupervised |p_CNN - p_white| alarm detects tiny eps=0.02 CNN-PGD attacks at 0.909 AUROC, rescuing accuracy from 0.0% to 67.9% while separate 22.5k CNN-Compact collapsed to 0.4%)
+
+31. `2026-12-28T15:11:57Z`
+> OK, do the loops also view the residuals and try to extract new features from the images that AI classifies right and the mechanistic model wrong? is the mechanistic model generative also, I want generative
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `dc43af2` (Track F Generative Vision ASA: explicit CNN_right & f_white_wrong saliency mining extracting 8 cat + 8 dog generative parts; zero-NN mechanistic G0/G1/G2 synthesis with honest D_AI=1.000 generative wall; G2+White 17-param val AUC 0.707->0.758, r_BB gap +0.098->+0.069, pure G2_only 0.735 AUC in extreme fog f=0.88 beating 241k-param CNN 0.644 by +0.091, Gray-Box Helper 0.887 clean / 0.750 fog-0.55 / 0.699 fog-0.88, PGD 70% GateAcc & 0.897 Alarm AUROC)
