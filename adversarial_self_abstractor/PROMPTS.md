@@ -64,3 +64,9 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 25. > OK, add, and should we need to adapt the findings to the practical runner?
 
 26. > I want the theory because I think theory helps to push through the fog. So lets work on the theory more. Solve the easy parts, the, generate mission statements for the hard parts. Just meta our repos
+
+27. > if we need some deep math, do not worry, the cavalry is on the way, we just need to wait until september for the winged hussars or something
+
+28. > is the cavalry is on the way useful for reasoning helper?
+
+29. > OK, please commit both, remember to log the prompts

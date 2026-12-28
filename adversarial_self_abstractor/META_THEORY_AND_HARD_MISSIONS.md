@@ -58,7 +58,7 @@ Verified in [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbst
 
 ## 3. Part II — Mission Statements for the Four Truly Hard Problems
 
-Everything proved above clears the structural fog. What remains are **four genuinely hard, open research problems** that cannot be settled by simple algebra alone—each needs dedicated algorithmic breakthroughs and locked empirical benchmarks.
+Everything proved above clears the structural fog. What remains are **four genuinely hard, open research problems** that cannot be settled by simple algebra alone—each needs dedicated algorithmic breakthroughs and locked empirical benchmarks. (Per **F43: Capability-Horizon Triage** in `reasoning_helper` branch `feat/capability-horizon-triage`, these four missions intentionally invest today in locked terrain, nulls, and discriminating experiments rather than brittle solver crutches, so stronger future models can attack them directly.)
 
 ---
 
