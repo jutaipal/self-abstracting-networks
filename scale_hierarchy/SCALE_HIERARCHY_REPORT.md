@@ -248,17 +248,60 @@ Applying the `adversarial-self-abstractor` loop (`Portfolio → Falsify → Comp
 
 ---
 
+## Track F: Generative Vision Adversarial Self-Abstractor (`G0 → G1 → G2` & `CNN_right & f_white_wrong` Residual Mining)
+
+![Track F: Generative Vision Adversarial Self-Abstractor](track_f_results/track_f_generative_asa.png)
+
+### Method (`gen_vision_asa.py`, `run_track_f_generative_asa.py`)
+
+Directly implementing BOTH missing pieces from `adversarial-self-abstractor` on the exact same strict 3-way split (`480` Train / `160` Val / `240` Locked Test, 128×128 grayscale):
+
+1. **Explicit `CNN_right & f_white_wrong` Residual Mining:** Isolates the exact `40` training cats and `40` training dogs where `CNN-Std` is confident and right while Track E's 17-param `f_white` is wrong. Computes CNN input-gradient saliency on those exact missed photos and clusters the top-saliency regions into **8 Cat & 8 Dog explicit generative visual part templates** (with learned spatial priors `(cy, cx, size)`):
+   - Visually, **Cat residual parts** isolate sharp upper-face vertical eye/ear cores (`y=0.39`) and V/Y-shaped eye-nose geometry (`y=0.45`).
+   - **Dog residual parts** isolate lower broad vertical hanging floppy ear lobes (`y=0.55`) and horizontal broad snouts (`y=0.46`).
+2. **Pure-Mechanistic 3-Level Generative Image Model `G_mech(X | class)` (Zero Neural Generator Weights):**
+   - `G0`: Class-conditional 2D FFT amplitude spectrum + exact empirical pixel CDF.
+   - `G1`: `G0` + spatial foreground luminance/variance envelope + Portilla–Simoncelli / FRAME multi-scale Gabor energy projection.
+   - `G2`: `G1` + low-rank probabilistic PCA coarse head/ear/body eigen-silhouette ($K=12$) + compositional rendering of the residual-mined Cat/Dog visual parts.
+3. **Both Emptiness Criteria Evaluated:**
+   - **Criterion 1 (Generative Emptiness):** `D_AI` (GPU CNN critic) and `D_patch` (2D contour-patch critic = visual analogue of `D_kmer`) trained on Real vs. `G0`, `G1`, `G2`.
+   - **Criterion 2 (Generative Bayes & Upgraded White-Box):** Explicit generative log-likelihoods (`ll_struct`, `ll_freq`, `ll_parts`) composed with Track E's `f_white` and MDL-pruned back to **17 parameters**.
+
+### Quantitative Results (Track F)
+
+- **Criterion 1 — Generative Emptiness (`Real vs G_mech` AUROC; target `0.50`):**
+  - `G0`: `D_AI = 1.0000`, `D_patch = 1.0000`
+  - `G1`: `D_AI = 1.0000`, `D_patch = 1.0000`
+  - `G2`: `D_AI = 1.0000`, `D_patch = 1.0000`
+  - **Honest Generative Wall:** Visually (Row 1 of the figure), `G2` clearly begins forming centered coarse dark/light head silhouettes over `G0/G1`, **but** Gabor-projection ringing ripples and blurry 32×32 eigen-modes remain trivially distinguishable (`1.000`) from sharp, occlusion-bounded natural photographs. Unlike 1D DNA sequences (where 10 motifs + background approaches `D_kmer = 0.56`), driving `D_AI → 0.50` on raw 2D photographs requires sharp occlusion-aware compositional rendering (analysis-by-synthesis).
+- **Criterion 2 — Predictive Whitening & Locked-Test Performance (`n=240`):**
+  - On Validation (`n=160`): adding `G2`'s generative likelihood + residual-mined templates jumped our **17-parameter** MDL-pruned model from `0.707 → 0.758` (`+0.051` AUC), shrank `r_BB` residual gap from `+0.098 → +0.069`, and lowered MDL bit-cost from `207.2 → 196.9 bits`!
+
+| Locked-Test Condition (`n=240`, ROC-AUC) | CNN-Std (`241k`p) | Track-E `f_white` (`17`p) | **Pure `G2` Gen (`16`p)** | **Track-F `G2+White` (`17`p)** | **Gray-Box Helper** | **Gate Acc / Alarm AUROC** |
+|---|---:|---:|---:|---:|---:|---|
+| **Clean Upright** | 0.885 | 0.744 | 0.690 | **0.747** (`69.6%`) | **0.887** | `75.4%` / `0.500` |
+| **Fog `f=0.55`** | 0.716 | 0.661 | 0.709 | **0.683** | **0.750** (`+0.034`) | `59.2%` / `0.450` |
+| **Extreme Fog `f=0.88`** (12% contrast + grain) | 0.644 | 0.625 | **0.735** (`+0.091` vs CNN!) | **0.677** | **0.699** (`+0.055`) | `50.8%` / `0.311` |
+| **Rotation `90°` / `180°`** | 0.714 / 0.805 | **0.752** / 0.745 | 0.590 / 0.592 | 0.703 / 0.698 | **0.734 / 0.820** | `65.4%` / `72.1%` |
+| **Checkerboard Jam `ε=0.08`** | 0.617 | 0.760 | 0.719 | **0.765** (`+0.148` vs CNN!) | **0.672** | `63.7%` / `0.539` |
+| **CNN-Std PGD-10 `ε=0.02` / `0.04`** | **0.000 / 0.000** | 0.728 / 0.672 | 0.680 / 0.673 | **0.743 / 0.698** | 0.000 / 0.000 | **`70.0% / 65.8%`** (`0.897 / 0.883`) |
+
+- **Headline Takeaway (Track F):** Even before `G_mech` can synthesize photorealistic pixels (`D_AI = 1.000`), its **generative likelihood + `CNN_right & f_white_wrong` residual-mined part templates** deliver a striking robustness win: in **extreme noisy fog (`f=0.88`, 12% contrast left)**, pure generative **`G2_only` (`16` params) hits `0.735` AUC — beating the 241k-param CNN (`0.644`) by `+0.091` AUC** — and the **Gray-Box Helper** boosts CNN performance to `0.887` (clean), `0.750` (`f=0.55` fog), and `0.699` (`f=0.88` fog), while rescuing PGD `ε=0.02` accuracy from `0.0% → 70.0%` (`0.897` alarm AUROC). The honest trade-off: upright spatial priors in `G2` reduce pure `90°` rotation invariance (`0.752 → 0.703`).
+
+---
+
 ## Reproducibility & Saved Artifacts
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:
 
-- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`
-- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`
+- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`, `scale_hierarchy/gen_vision_asa.py`
+- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`
 - **Track A outputs:** `scale_hierarchy/track_a_results/track_a_cpu_hierarchy.json`, `track_a_brain_hierarchy.json`, `track_a_cpu_vs_brain.{pdf,png}`
 - **Track B outputs:** `scale_hierarchy/track_b_results/track_b_scale_images.json`, `track_b_scale_images.{pdf,png}`
 - **Track C outputs:** `scale_hierarchy/track_c_results/track_c_visual_constellations.json`, `track_c_visual_constellations.{pdf,png}`
 - **Track D outputs:** `scale_hierarchy/track_d_results/track_d_sim2_robustness.json`, `track_d_sim2_robustness.{pdf,png}`
 - **Track E outputs:** `scale_hierarchy/track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_e_vision_asa.json`, `track_e_vision_asa.{pdf,png}`
+- **Track F outputs:** `scale_hierarchy/track_f_results/track_f_generative_asa.json`, `track_f_generative_asa.{pdf,png}`
 
 ```bash
 # Track A (CPU netlists + biological connectomes + figure)
@@ -276,4 +319,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_d_sim
 
 # Track E (Fair Vision Adversarial Self-Abstractor & Gray-Box Helper Benchmark)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_e_vision_asa.py
+
+# Track F (Generative Vision ASA: G0->G1->G2 synthesis, D_AI critics & CNN_right/f_white_wrong residual mining)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_f_generative_asa.py
 ```
