@@ -1,6 +1,6 @@
 # Autoseed Generative Art & Visual Forensics (`art` branch)
 
-This branch curates **11 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
+This branch curates **14 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
 
 > **Core Artistic & Scientific Principle ("Null-Subtracted Excess Art"):**
 > Given a population of images and its exact 2D FFT phase-scrambled random twin (identical power spectrum, zero structure), Autoseed extracts only the visual invariants that occur strictly **in excess of chance** — with **zero neural network weights**.
@@ -29,6 +29,13 @@ This branch curates **11 print-ready (`2400×2400 @ 300 DPI`) zero-neural-networ
 10. **[Print 10 — The Platonic Excess Cat in Color (De-Blocked 0th+1st+2nd-Order Opponent Scattering)](prints_300dpi/mws_autoseed_print_10_platonic_excess_cat_color.png):** Pure color inversion of the unaligned Oxford-IIIT cat population (`Y=12, RG=2, BY=5` excess modes; codec-matched de-blocked null). Condenses from random noise into a radiant warm-amber & violet morphogenetic vortex (`P(Cat) = 1.000` on `MM-MWS-AS`, `0.997` on an unseen 241k-param `RGB-CNN`).
 11. **[Print 11 — The Platonic Excess Human in Color (De-Blocked 0th+1st+2nd-Order Opponent Scattering)](prints_300dpi/mws_autoseed_print_11_platonic_excess_human_color.png):** Pure color inversion of 200 public LFW human portraits (`Y=12, RG=7, BY=3` excess modes — **3.5× more Red–Green excess modes** than cats!). Because human portraits are face-aligned, the null-subtracted scattering field condenses from pure random noise into a haunting luminous human face with indigo-violet eye sockets, amber-terracotta nose/cheeks, and sculpted wavelet-interference mouth (`P(Human) = 1.000` on `MM-MWS-AS`, `0.700` on an unseen `RGB-CNN` vs. `0.001` on noise null).
 
+### Series IV — Individual Excess Portraits: `Person i minus All Other Humans` (Track Q)
+*Each portrait uses **240 other humans as the statistical null**, inverting `Human_Mean + α · (Person_i − Humanity)` strictly from random noise across 39–40 multi-photo observations of each public figure (zero single-photo filter, zero neural network). All three are immediately recognizable to the human eye AND cleanly identified (`3/3`) by a zero-NN `RI-MWS` identity classifier (`83.5%` real test acc vs. `61.2%` for a 241k-param `RGB-CNN`)!*
+
+12. **[Print 12 — Individual Excess Portrait: Serena Williams](prints_300dpi/mws_autoseed_print_12_excess_portrait_serena_williams.png):** Warm bronze-terracotta scattering caricature emerging from 39 photos minus humanity (`P(Serena) = 0.85` on unseen `RGB-CNN`, `0.60` on zero-NN `RI-MWS`).
+13. **[Print 13 — Individual Excess Portrait: Junichiro Koizumi](prints_300dpi/mws_autoseed_print_13_excess_portrait_junichiro_koizumi.png):** Olive-gold elongated facial excess emerging from 40 photos minus humanity (`P(Koizumi) = 0.97` on zero-NN `RI-MWS`).
+14. **[Print 14 — Individual Excess Portrait: Donald Rumsfeld](prints_300dpi/mws_autoseed_print_14_excess_portrait_donald_rumsfeld.png):** High forehead, recessed brow/glasses zone, and ruddy sculpted contours emerging from 40 photos minus humanity (`P(Rumsfeld) = 1.00` on zero-NN `RI-MWS`).
+
 ---
 
 ## Is *Platonic Excess Cat* the First Example of a New Art Style?
@@ -54,3 +61,4 @@ Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **J
 - [Pure Scattering-Mode Inversion & Independent CNN Audit (`track_m_pure_mode_inversion.png`)](compression_audit/track_m_pure_mode_inversion.png)
 - [Compression Artifact Visual Forensics Audit (`track_n_compression_audit.png`)](compression_audit/track_n_compression_audit.png)
 - [Platonic Excess Cat vs. Platonic Excess Human Audit (`track_p_platonic_cat_and_human.png`)](compression_audit/track_p_platonic_cat_and_human.png)
+- [Individual Excess Portraits & 4-Class Identity Audit (`track_q_individual_excess_portraits.png`)](compression_audit/track_q_individual_excess_portraits.png)
