@@ -1,0 +1,176 @@
+{
+  "dataset": "DLG4_HUMAN_Faure_2021 (PSD95-PDZ3, L=84, C=20, Twin-Boltzmann test)",
+  "split_sizes": {
+    "train": 4221,
+    "val": 1046,
+    "test_unseen_doubles": 1709
+  },
+  "black_box_delta_cnn": {
+    "test_r": 0.8814,
+    "test_r2": 0.7765,
+    "test_mse": 0.03725,
+    "test_nll_bits": -0.3263,
+    "test_mdl_bits": 16.6224,
+    "k_eff": 286161
+  },
+  "autonomous_fqw_jth": {
+    "elapsed_s": 34.539,
+    "val_stats": {
+      "val_mse": 0.07049,
+      "val_r2": 0.5957,
+      "nll_bits": 0.1339,
+      "param_bits": 0.0791,
+      "mdl_bits": 0.213,
+      "k_eff": 1336
+    },
+    "test_stats": {
+      "test_r": 0.8195,
+      "test_r2": 0.6208,
+      "test_mse": 0.0632,
+      "test_nll_bits": 0.0551,
+      "test_mdl_bits": 0.1343,
+      "k_eff": 1336
+    },
+    "term_provenance": [
+      {
+        "round": 1,
+        "name": "perm|w1|sum|identity",
+        "source": "SIMPLE",
+        "k_eff": 21,
+        "prior_name": null,
+        "citation": null
+      },
+      {
+        "round": 2,
+        "name": "none|w1|sum|sigmoid",
+        "source": "FQW-JTH:standard",
+        "k_eff": 1314,
+        "prior_name": null,
+        "citation": null,
+        "is_latent_envelope": true
+      }
+    ],
+    "history": [
+      {
+        "round": 0,
+        "tier": "init_mean",
+        "accepted": true,
+        "val_mse": 0.17447,
+        "val_r2": -0.0007,
+        "nll_bits": 0.7876,
+        "param_bits": 0.0001,
+        "mdl_bits": 0.7877,
+        "k_eff": 1
+      },
+      {
+        "round": 1,
+        "tier": "simple",
+        "source": "SIMPLE",
+        "candidate_name": "perm|w1|sum|identity",
+        "composed_in_latent_energy": false,
+        "accepted": true,
+        "mdl_gain_bits": 0.153,
+        "sel_margin_bits": 0.0158,
+        "elapsed_s": 0.281,
+        "val_mse": 0.14089,
+        "val_r2": 0.1919,
+        "nll_bits": 0.6334,
+        "param_bits": 0.0013,
+        "mdl_bits": 0.6347,
+        "k_eff": 22
+      },
+      {
+        "round": 2,
+        "tier": "fqw_jth",
+        "source": "FQW-JTH:standard",
+        "candidate_name": "none|w1|sum|sigmoid",
+        "composed_in_latent_energy": false,
+        "accepted": true,
+        "mdl_gain_bits": 0.4217,
+        "sel_margin_bits": 0.02,
+        "elapsed_s": 34.188,
+        "fqw_meta": {
+          "fqw_tier": "standard",
+          "n_syntactic": 192,
+          "n_quotient": 57,
+          "budget_hit": false,
+          "elapsed_s": 34.171,
+          "geometry_profile": {
+            "locality_score": 0.0559,
+            "shift_equivariance_score": 0.0555,
+            "flip_invariance_score": 0.0,
+            "pos_uniformity": 0.969,
+            "interaction_ratio": 0.3648,
+            "interaction_peak": 0.7459,
+            "hessian_rank1_fit": 0.9965,
+            "hessian_sparsity": 0.2736,
+            "top_hessian_pairs": [
+              [
+                12,
+                14
+              ],
+              [
+                12,
+                77
+              ],
+              [
+                12,
+                79
+              ],
+              [
+                12,
+                27
+              ],
+              [
+                5,
+                12
+              ],
+              [
+                12,
+                49
+              ],
+              [
+                12,
+                30
+              ],
+              [
+                12,
+                56
+              ]
+            ]
+          }
+        },
+        "val_mse": 0.07049,
+        "val_r2": 0.5957,
+        "nll_bits": 0.1339,
+        "param_bits": 0.0791,
+        "mdl_bits": 0.213,
+        "k_eff": 1336
+      }
+    ]
+  },
+  "direct_single_sigmoid": {
+    "val_r2": 0.6583,
+    "mdl_bits": 0.0933,
+    "test_stats": {
+      "test_r": 0.8522,
+      "test_r2": 0.7182,
+      "test_mse": 0.04697,
+      "test_nll_bits": -0.159,
+      "test_mdl_bits": -0.0783,
+      "k_eff": 1362
+    }
+  },
+  "direct_twin_product_sigmoid": {
+    "val_r2": 0.6202,
+    "mdl_bits": 0.2489,
+    "test_stats": {
+      "test_r": 0.8383,
+      "test_r2": 0.6932,
+      "test_mse": 0.05113,
+      "test_nll_bits": -0.0977,
+      "test_mdl_bits": 0.0624,
+      "k_eff": 2703
+    }
+  }
+}

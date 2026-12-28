@@ -40,7 +40,7 @@ SYMMETRIES = ("none", "shift", "shift_flip", "perm")
 SCOPES = ("w1", "local_w", "pairwise", "global")
 SCOPES_EXPANDED = ("w1", "local_w", "local_multi", "local_adm", "pairwise", "global")
 POOLINGS = ("sum", "mean", "max", "boltzmann_lse")
-GATES = ("identity", "sigmoid")
+GATES = ("identity", "sigmoid", "product_sigmoid")
 
 # Compute-budget presets for FQW-JTH ("fast" for large/slow tasks, "standard", "expanded" matrix)
 FQW_TIER_CONFIGS = {
@@ -123,11 +123,21 @@ class FQWOperator(nn.Module):
                 self.V = nn.Parameter(torch.randn(pair_rank, C, L) * 0.05)
             self.pair_scale = nn.Parameter(torch.ones(1))
         elif sk.scope == "global" or (sk.symmetry == "none" and sk.scope in ("w1", "local_w")):
-            # Position-specific (no translation sharing) -> C x L weight matrix
-            self.W_pos = nn.Parameter(torch.randn(C, L) * 0.05)
+            # Position-specific (no translation sharing); 2 channels for Twin-Boltzmann product_sigmoid!
+            if sk.gate == "product_sigmoid":
+                self.W_pos = nn.Parameter(torch.randn(2, C, L) * 0.05)
+                self.out_scale = nn.Parameter(torch.ones(2))
+                self.out_bias = nn.Parameter(torch.tensor([1.0, 0.5]))
+            else:
+                self.W_pos = nn.Parameter(torch.randn(C, L) * 0.05)
         elif sk.symmetry == "perm":
             # Full position-permutation invariance -> single channel vector (C,) shared across all L!
-            self.w_ch = nn.Parameter(torch.randn(C) * 0.1)
+            if sk.gate == "product_sigmoid":
+                self.w_ch = nn.Parameter(torch.randn(2, C) * 0.1)
+                self.out_scale = nn.Parameter(torch.ones(2))
+                self.out_bias = nn.Parameter(torch.tensor([1.0, 0.5]))
+            else:
+                self.w_ch = nn.Parameter(torch.randn(C) * 0.1)
         elif sk.scope == "local_multi":
             # Expanded matrix: multi-filter (2-motif) lateral Boltzmann competition
             self.kw = self.local_w
@@ -144,14 +154,17 @@ class FQWOperator(nn.Module):
             # Translation-equivariant ("shift" or "shift_flip") local kernel of width 1 or local_w
             kw = 1 if sk.scope == "w1" else self.local_w
             self.kw = kw
-            self.W_loc = nn.Parameter(torch.randn(n_filters, C, kw) * 0.15)
-            self.b_loc = nn.Parameter(torch.zeros(n_filters))
+            n_f_eff = max(2, n_filters) if sk.gate == "product_sigmoid" else n_filters
+            self.W_loc = nn.Parameter(torch.randn(n_f_eff, C, kw) * 0.15)
+            self.b_loc = nn.Parameter(torch.zeros(n_f_eff))
 
-        # Scalar readout affine parameters + learnable inverse temperature + affine range for sigmoid gate
-        self.out_scale = nn.Parameter(torch.ones(1))
-        self.out_bias = nn.Parameter(torch.zeros(1))
+        # Scalar readout affine parameters + learnable inverse temperature + affine range for sigmoid gates
+        if not hasattr(self, "out_scale"):
+            self.out_scale = nn.Parameter(torch.ones(1))
+        if not hasattr(self, "out_bias"):
+            self.out_bias = nn.Parameter(torch.zeros(1))
         self.log_beta = nn.Parameter(torch.tensor(math.log(2.5)))
-        if sk.gate == "sigmoid":
+        if sk.gate in ("sigmoid", "product_sigmoid"):
             self.gate_scale = nn.Parameter(torch.ones(1))
             self.gate_shift = nn.Parameter(torch.zeros(1))
 
@@ -175,16 +188,16 @@ class FQWOperator(nn.Module):
             with torch.no_grad():
                 thr = 0.03 * float(self.W_pos.abs().max().item() + 1e-8)
                 n_act = int((self.W_pos.abs() > thr).sum().item())
-            return max(4, n_act + 2)
+            return max(4, n_act + (4 if sk.gate == "product_sigmoid" else 2))
         if sk.symmetry == "perm":
-            return (self.C - 1) + 2
+            return (2 * (self.C - 1) + 4) if sk.gate == "product_sigmoid" else ((self.C - 1) + 2)
         if sk.scope == "local_multi":
             K_m = self.W_loc.shape[0]
             return K_m * ((self.C - 1) * self.kw + 2) + 2
         if sk.scope == "local_adm":
             return (self.C - 1) * self.kw + (self.C - 1) * (self.C - 1) * max(1, self.kw - 1) + 3
         # Translation-equivariant local kernel (C-1 gauge-fixed per position * kw * n_filters)
-        return self.n_filters * ((self.C - 1) * self.kw + 1) + 2
+        return self.W_loc.shape[0] * ((self.C - 1) * self.kw + 1) + 2
 
     def _pool(self, s: torch.Tensor, beta_override: float | None = None) -> torch.Tensor:
         # s: (B, K, M) -> (B, K)
@@ -215,10 +228,22 @@ class FQWOperator(nn.Module):
                 cross = (u_pos.sum(dim=-1) * v_pos.sum(dim=-1) - (u_pos * v_pos).sum(dim=-1)).sum(dim=-1)
             raw = add_term + self.pair_scale * cross
         elif sk.scope == "global" or (sk.symmetry == "none" and sk.scope in ("w1", "local_w")):
+            if sk.gate == "product_sigmoid":
+                # Twin-Boltzmann (e.g. 3-state fold * bind): two positional energy channels (B, 2, L)
+                s = torch.einsum("bcl,kcl->bkl", X, self.W_pos)  # (B, 2, L)
+                pooled2 = self._pool(s, beta_override=beta_override)  # (B, 2)
+                z2 = torch.clamp(pooled2 * self.out_scale[None, :] + self.out_bias[None, :], -10.0, 10.0)
+                return self.gate_scale * (torch.sigmoid(z2[:, 0]) * torch.sigmoid(z2[:, 1])) + self.gate_shift
             # Position-specific (works for both one-hot AND general continuous tensors!)
             s = (X * self.W_pos[None, :, :]).sum(dim=1, keepdim=True)  # (B, 1, L)
             raw = self._pool(s, beta_override=beta_override).squeeze(-1)
         elif sk.symmetry == "perm":
+            if sk.gate == "product_sigmoid":
+                wc = self.w_ch - self.w_ch.mean(dim=1, keepdim=True)  # (2, C)
+                s = torch.einsum("bcl,kc->bkl", X, wc)  # (B, 2, L)
+                pooled2 = self._pool(s, beta_override=beta_override)
+                z2 = torch.clamp(pooled2 * self.out_scale[None, :] + self.out_bias[None, :], -10.0, 10.0)
+                return self.gate_scale * (torch.sigmoid(z2[:, 0]) * torch.sigmoid(z2[:, 1])) + self.gate_shift
             wc = self.w_ch - self.w_ch.mean()
             s = torch.einsum("bcl,c->bl", X, wc).unsqueeze(1)  # (B, 1, L)
             raw = self._pool(s, beta_override=beta_override).squeeze(-1)
@@ -262,11 +287,18 @@ class FQWOperator(nn.Module):
             else:
                 s_all = s_fwd
             pooled = self._pool(s_all, beta_override=beta_override) + self.b_loc[None, :]
+            if sk.gate == "product_sigmoid" and pooled.shape[1] >= 2:
+                # Twin-Boltzmann cooperative local AND-gate: sigma(s_1) * sigma(s_2)!
+                z2 = torch.clamp(self.out_scale * pooled[:, :2] + self.out_bias, -10.0, 10.0)
+                return self.gate_scale * (torch.sigmoid(z2[:, 0]) * torch.sigmoid(z2[:, 1])) + self.gate_shift
             raw = pooled.sum(dim=-1)
 
         z = self.out_scale * raw + self.out_bias
         if sk.gate == "sigmoid":
-            return self.gate_scale * torch.sigmoid(z) + self.gate_shift
+            return self.gate_scale * torch.sigmoid(torch.clamp(z, -10.0, 10.0)) + self.gate_shift
+        if sk.gate == "product_sigmoid":
+            # Fallback for pairwise/local_adm with product_sigmoid -> symmetric squared sigmoid
+            return self.gate_scale * (torch.sigmoid(torch.clamp(z, -10.0, 10.0)) ** 2) + self.gate_shift
         return z
 
 
@@ -287,8 +319,11 @@ def build_quotiented_fqw_catalog(
     # formulas evaluate identically on X_probe regardless of syntactic spelling!
     kw_eff = min(local_w, L)
     ref_W_pos = torch.randn(C, L) * 0.5
+    ref_W_pos2 = torch.randn(2, C, L) * 0.5
     ref_w_ch = torch.randn(C) * 0.5
+    ref_w_ch2 = torch.randn(2, C) * 0.5
     ref_W_loc1 = torch.randn(1, C, 1) * 0.5
+    ref_W_loc1_2 = torch.randn(2, C, 1) * 0.5
     ref_W_locW = torch.randn(1, C, kw_eff) * 0.5
     ref_W_multi = torch.randn(2, C, kw_eff) * 0.5
     ref_W_adj = torch.randn(1, C * C, max(1, kw_eff - 1)) * 0.25
@@ -305,13 +340,14 @@ def build_quotiented_fqw_catalog(
         mod = FQWOperator(sk, C=C, L=L, local_w=local_w, n_filters=1, pair_rank=3)
         with torch.no_grad():
             if hasattr(mod, "W_pos"):
-                mod.W_pos.copy_(ref_W_pos)
+                mod.W_pos.copy_(ref_W_pos2 if mod.W_pos.ndim == 3 else ref_W_pos)
             if hasattr(mod, "w_ch"):
-                mod.w_ch.copy_(ref_w_ch)
+                mod.w_ch.copy_(ref_w_ch2 if mod.w_ch.ndim == 2 else ref_w_ch)
             if hasattr(mod, "W_loc"):
-                if sk.scope == "local_multi":
-                    mod.W_loc.copy_(ref_W_multi)
-                    mod.w_mix.fill_(1.0)
+                if mod.W_loc.shape[0] == 2:
+                    mod.W_loc.copy_(ref_W_loc1_2 if mod.kw == 1 else ref_W_multi)
+                    if hasattr(mod, "w_mix"):
+                        mod.w_mix.fill_(1.0)
                 else:
                     mod.W_loc.copy_(ref_W_loc1 if mod.kw == 1 else ref_W_locW)
                 mod.b_loc.zero_()
@@ -391,12 +427,16 @@ def score_fqw_skeleton_by_geometry(sk: FQWSkeleton, prof: dict) -> float:
     else:  # mean (identical to sum for linear, shrunk by 1/L inside nonlinear gates)
         s_pool = 0.55 * (1.0 - loc) + 0.25 * (1.0 - shf)
 
-    # 4. Output gate alignment (sigmoid envelope when global non-local rank-1 Hessian dominates)
+    # 4. Output gate alignment (sigmoid / twin-Boltzmann product_sigmoid when global nonlinear Hessian dominates)
     rank1_global = has_inter * r1 * (1.0 - sp) * (1.0 - loc)
+    rank2_global = has_inter * (1.0 - sp) * (1.0 - loc) * (0.65 + 0.35 * (1.0 - r1))
     if sk.gate == "sigmoid":
         s_gate = 0.90 * rank1_global + 0.10 * has_inter
+    elif sk.gate == "product_sigmoid":
+        # Twin-Boltzmann (e.g. 3-state fold*bind or 2-TF AND): rises whenever global nonlinear Hessian is non-rank-1 or strong!
+        s_gate = 0.88 * rank2_global + 0.12 * has_inter
     else:
-        s_gate = 1.0 - 0.85 * rank1_global
+        s_gate = 1.0 - 0.85 * max(rank1_global, rank2_global)
 
     return float(0.30 * s_sym + 0.32 * s_scp + 0.16 * s_pool + 0.22 * s_gate)
 
@@ -429,8 +469,8 @@ def fit_fqw_skeleton(
     best_val_mse = float("inf")
     y_var_va = max(float(torch.var(y_va).item()), 1e-8)
 
-    # Multi-restart only needed for non-convex local/pairwise skeletons; 1 restart suffices for convex linear
-    n_runs = n_restarts if (sk.scope in ("local_w", "local_multi", "local_adm", "pairwise") or sk.gate == "sigmoid") else 1
+    # Multi-restart only needed for non-convex local/pairwise/nonlinear skeletons; 1 restart suffices for convex linear
+    n_runs = n_restarts if (sk.scope in ("local_w", "local_multi", "local_adm", "pairwise") or sk.gate in ("sigmoid", "product_sigmoid")) else 1
     for r_i in range(n_runs):
         torch.manual_seed(seed + 101 * r_i)
         mod = FQWOperator(sk, C=C, L=L, local_w=local_w, n_filters=1, pair_rank=4, active_pairs=active_pairs).to(dev)

@@ -36,12 +36,12 @@ def _to_oh(seqs, dev):
 
 
 def test_expanded_fqw_matrix_quotients_cleanly():
-    """Verify expanded FQW-JTH matrix (192 syntactic tuples) collapses cleanly via behavioral quotienting."""
+    """Verify expanded FQW-JTH matrix (288 syntactic tuples with Twin-Boltzmann gate) collapses cleanly via behavioral quotienting."""
     q_std = build_quotiented_fqw_catalog(C=4, L=24, local_w=8, seed=0)
     q_exp = build_quotiented_fqw_catalog(C=4, L=24, local_w=8, scopes=SCOPES_EXPANDED, seed=0)
-    assert q_std["n_syntactic"] == 128 and q_std["n_quotient"] < 45
-    assert q_exp["n_syntactic"] == 192 and q_exp["n_quotient"] > q_std["n_quotient"]
-    assert q_exp["n_quotient"] < 80, f"Expected strong behavioral compression, got {q_exp['n_quotient']}/192"
+    assert q_std["n_syntactic"] == 192 and q_std["n_quotient"] < 70
+    assert q_exp["n_syntactic"] == 288 and q_exp["n_quotient"] > q_std["n_quotient"]
+    assert q_exp["n_quotient"] < 105, f"Expected strong behavioral compression, got {q_exp['n_quotient']}/288"
 
 
 def test_mixed_fqw_jth_and_eki_beats_either_alone_and_rejects_bad_eki_prior():

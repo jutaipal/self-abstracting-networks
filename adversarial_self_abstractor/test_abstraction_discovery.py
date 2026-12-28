@@ -187,7 +187,7 @@ def test_end_to_end_fqw_discovers_pwm_sigmoid_and_contacts_blindly():
         to_oh(seqs[340:], dev), torch.from_numpy(y1[340:]).to(dev),
         local_w=8, top_k_skeletons=4, n_restarts=4, steps=220, seed=0,
     )
-    assert res1["n_syntactic"] == 128 and res1["n_quotient"] < 45
+    assert res1["n_syntactic"] == 192 and res1["n_quotient"] < 70
     assert res1["winner"]["skeleton"].symmetry == "shift_flip"
     assert res1["winner"]["skeleton"].scope == "local_w"
     assert res1["winner"]["val_r2"] > 0.80
