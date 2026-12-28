@@ -138,3 +138,5 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 61. > are we making progress, would adversarial-self-abstractor help, or are we way beyond naive AI model already? check one more time and then go on
 
 62. > OK, the other thread is also working but I do not think this overlaps
+
+63. > OK, beware of overfitting please, and estimate how much MD we need if MD helps
