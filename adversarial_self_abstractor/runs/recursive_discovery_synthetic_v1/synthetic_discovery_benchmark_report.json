@@ -1,0 +1,2774 @@
+{
+  "benchmark_config": {
+    "n_train": 700,
+    "n_dev": 300,
+    "n_confirm": 800,
+    "exp_budget": 72,
+    "seed": 2026,
+    "ground_truth_isolated_from_discovery_system": true
+  },
+  "cycle_verification_summary": {
+    "cycle1_discriminator_exposes_omitted_mechanism": true,
+    "cycle2_existing_discriminator_fails_and_invented_succeeds": true,
+    "cycle3_oof_residual_analysis_reveals_predictive_structure": true,
+    "cycle4_identifies_unresolvable_question_requiring_new_data": true,
+    "cycle5_proposed_experiments_beat_random_sampling": true,
+    "cycle6_new_observations_improve_recovery_and_calibrated_prediction": true,
+    "all_6_cycles_demonstrated": true
+  },
+  "confirmation_evaluation_untouched": {
+    "baseline_linear_obs": {
+      "confirm_mse": 1.55584,
+      "confirm_r2": 0.4088,
+      "noiseless_truth_mse": 1.18264,
+      "noiseless_truth_r2": 0.4702,
+      "confirm_nll_nats": 1.6483,
+      "oracle_bayes_nll_nats": 0.8149,
+      "nll_gap_to_oracle_nats": 0.8334,
+      "cov_68": 0.765,
+      "cov_95": 0.9637,
+      "pit_ks_stat": 0.0594,
+      "pit_ks_p": 0.006819
+    },
+    "baseline_linear_interventional": {
+      "confirm_mse": 5.80665,
+      "confirm_r2": 0.1917,
+      "noiseless_truth_mse": 5.00673,
+      "noiseless_truth_r2": 0.2331,
+      "confirm_nll_nats": 2.4757,
+      "oracle_bayes_nll_nats": 1.1732,
+      "nll_gap_to_oracle_nats": 1.3025,
+      "cov_68": 0.6225,
+      "cov_95": 0.8462,
+      "pit_ks_stat": 0.1098,
+      "pit_ks_p": 7.529e-09
+    },
+    "pre_experiment_obs": {
+      "confirm_mse": 0.39858,
+      "confirm_r2": 0.8485,
+      "noiseless_truth_mse": 0.00985,
+      "noiseless_truth_r2": 0.9956,
+      "confirm_nll_nats": 0.8439,
+      "oracle_bayes_nll_nats": 0.8149,
+      "nll_gap_to_oracle_nats": 0.029,
+      "cov_68": 0.6987,
+      "cov_95": 0.9463,
+      "pit_ks_stat": 0.0355,
+      "pit_ks_p": 0.2595
+    },
+    "pre_experiment_interventional": {
+      "confirm_mse": 1.00322,
+      "confirm_r2": 0.8603,
+      "noiseless_truth_mse": 0.25333,
+      "noiseless_truth_r2": 0.9612,
+      "confirm_nll_nats": 1.3636,
+      "oracle_bayes_nll_nats": 1.1732,
+      "nll_gap_to_oracle_nats": 0.1904,
+      "cov_68": 0.7325,
+      "cov_95": 0.9663,
+      "pit_ks_stat": 0.0521,
+      "pit_ks_p": 0.02498
+    },
+    "post_experiment_obs": {
+      "confirm_mse": 0.39576,
+      "confirm_r2": 0.8496,
+      "noiseless_truth_mse": 0.00933,
+      "noiseless_truth_r2": 0.9958,
+      "confirm_nll_nats": 0.8389,
+      "oracle_bayes_nll_nats": 0.8149,
+      "nll_gap_to_oracle_nats": 0.0239,
+      "cov_68": 0.7087,
+      "cov_95": 0.9513,
+      "pit_ks_stat": 0.0417,
+      "pit_ks_p": 0.121
+    },
+    "post_experiment_interventional": {
+      "confirm_mse": 0.87622,
+      "confirm_r2": 0.878,
+      "noiseless_truth_mse": 0.08237,
+      "noiseless_truth_r2": 0.9874,
+      "confirm_nll_nats": 1.2144,
+      "oracle_bayes_nll_nats": 1.1732,
+      "nll_gap_to_oracle_nats": 0.0412,
+      "cov_68": 0.645,
+      "cov_95": 0.9437,
+      "pit_ks_stat": 0.0504,
+      "pit_ks_p": 0.03313
+    }
+  },
+  "mechanism_recovery_audit": {
+    "pre_experiment": {
+      "recovered_true_causal_driver_x0_without_x1": true,
+      "recovered_saturating_tanh_x0": true,
+      "recovered_oscillatory_sin_x2": true,
+      "recovered_bilinear_x2x3": true,
+      "recovered_rare_corner_x3x4": true,
+      "recovered_heteroscedasticity_x4": true,
+      "false_positive_noise_var_x5": false,
+      "mechanisms_recovered_count_out_of_5": 5
+    },
+    "post_experiment": {
+      "recovered_true_causal_driver_x0_without_x1": true,
+      "recovered_saturating_tanh_x0": true,
+      "recovered_oscillatory_sin_x2": true,
+      "recovered_bilinear_x2x3": true,
+      "recovered_rare_corner_x3x4": true,
+      "recovered_heteroscedasticity_x4": true,
+      "false_positive_noise_var_x5": false,
+      "mechanisms_recovered_count_out_of_5": 5
+    }
+  },
+  "prospective_active_learning_baselines": {
+    "budget": 12,
+    "strategies": {
+      "random": {
+        "budget": 12,
+        "winner_name": "M14_var_square_x4",
+        "hypothesis_entropy_bits": 0.3631,
+        "true_vs_rival_log_bf": 0.788,
+        "confirm_interventional_mse": 0.87253,
+        "confirm_interventional_r2": 0.8785,
+        "confirm_interventional_nll_nats": 1.218,
+        "confirm_mean_structural_var": 0.00129,
+        "winner_recovers_true_causal_driver": true,
+        "posterior_weight_on_true_causal_driver": 0.9308
+      },
+      "uncertainty_sampling": {
+        "budget": 12,
+        "winner_name": "M14_var_square_x4",
+        "hypothesis_entropy_bits": 0.6271,
+        "true_vs_rival_log_bf": 0.256,
+        "confirm_interventional_mse": 0.87159,
+        "confirm_interventional_r2": 0.8787,
+        "confirm_interventional_nll_nats": 1.2257,
+        "confirm_mean_structural_var": 0.06301,
+        "winner_recovers_true_causal_driver": true,
+        "posterior_weight_on_true_causal_driver": 0.8718
+      },
+      "qbc_disagreement": {
+        "budget": 12,
+        "winner_name": "M14_var_square_x4",
+        "hypothesis_entropy_bits": 0.4321,
+        "true_vs_rival_log_bf": 0.519,
+        "confirm_interventional_mse": 0.87645,
+        "confirm_interventional_r2": 0.878,
+        "confirm_interventional_nll_nats": 1.2246,
+        "confirm_mean_structural_var": 0.00091,
+        "winner_recovers_true_causal_driver": true,
+        "posterior_weight_on_true_causal_driver": 0.9113
+      },
+      "coreset_diversity": {
+        "budget": 12,
+        "winner_name": "M14_var_square_x4",
+        "hypothesis_entropy_bits": 0.2118,
+        "true_vs_rival_log_bf": 1.551,
+        "confirm_interventional_mse": 0.86119,
+        "confirm_interventional_r2": 0.8801,
+        "confirm_interventional_nll_nats": 1.2135,
+        "confirm_mean_structural_var": 4e-05,
+        "winner_recovers_true_causal_driver": true,
+        "posterior_weight_on_true_causal_driver": 0.9665
+      },
+      "discovery_eig_optimized": {
+        "budget": 12,
+        "winner_name": "M14_var_square_x4",
+        "hypothesis_entropy_bits": 0.079,
+        "true_vs_rival_log_bf": 2.812,
+        "confirm_interventional_mse": 0.87274,
+        "confirm_interventional_r2": 0.8785,
+        "confirm_interventional_nll_nats": 1.2153,
+        "confirm_mean_structural_var": 0.00012,
+        "winner_recovers_true_causal_driver": true,
+        "posterior_weight_on_true_causal_driver": 0.9903
+      }
+    }
+  },
+  "validation_controls": {
+    "negative_control_real_vs_real_discriminators": {
+      "passed": true,
+      "details": [
+        {
+          "name": "D0_LinearLogisticRawXY",
+          "dev_auroc": 0.52,
+          "succeeded": false
+        },
+        {
+          "name": "D1_MLPRawXY",
+          "dev_auroc": 0.4986,
+          "succeeded": false
+        },
+        {
+          "name": "D2_ResidualSpaceGBDT",
+          "dev_auroc": 0.5034,
+          "succeeded": false
+        },
+        {
+          "name": "D3_InteractionTailForest",
+          "dev_auroc": 0.4916,
+          "succeeded": false
+        }
+      ]
+    },
+    "negative_control_shuffled_oof_residuals": {
+      "passed": true,
+      "oof_r2": -0.0186,
+      "perm_p": 0.9552
+    },
+    "deliberately_introduced_deficiency": {
+      "tested": true,
+      "removed_term": "x2*x3",
+      "discriminator_detected": true,
+      "discriminator_best_auroc": 0.6292,
+      "oof_residual_r2_exposed": 0.5569,
+      "exact_mechanism_reproposed": true,
+      "passed": true
+    },
+    "anti_copying_final_model": {
+      "median_nn_dist_train": 1.0041,
+      "median_nn_dist_dev": 0.9918,
+      "train_to_dev_nn_ratio": 1.0124,
+      "near_exact_copy_frac": 0.0,
+      "passed_anti_copying": true
+    }
+  },
+  "epistemic_caveats": [
+    "Failure to discriminate does not establish model correctness.",
+    "Accurate prediction does not establish mechanistic uniqueness.",
+    "Agreement between models does not establish low uncertainty when they share assumptions or training data."
+  ],
+  "discovery_run_details": {
+    "final_equation": "Y = -0.005 +1.584(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.980(\u00b10.03)*sin(2.28*x2-0.06) +3.323(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.471 +0.396*x4^2",
+    "final_parameters": [
+      {
+        "term": "intercept",
+        "coef": -0.0045,
+        "se": 0.0205,
+        "z": -0.22
+      },
+      {
+        "term": "tanh(1.25*x0)",
+        "kind": "tanh",
+        "vars": [
+          0
+        ],
+        "provenance": "residual_specialized_tanh",
+        "coef": 1.5838,
+        "se": 0.0284,
+        "z": 55.76
+      },
+      {
+        "term": "x2*x3",
+        "kind": "prod",
+        "vars": [
+          2,
+          3
+        ],
+        "provenance": "residual_interaction_prod",
+        "coef": 0.8779,
+        "se": 0.0195,
+        "z": 45.07
+      },
+      {
+        "term": "sin(2.28*x2-0.06)",
+        "kind": "sin",
+        "vars": [
+          2
+        ],
+        "provenance": "residual_invented_sin",
+        "coef": 0.9801,
+        "se": 0.0282,
+        "z": 34.79
+      },
+      {
+        "term": "gate(x3>1.26 & x4>1.21; s=7.8)",
+        "kind": "threshold_pair",
+        "vars": [
+          3,
+          4
+        ],
+        "provenance": "residual_rare_corner",
+        "coef": 3.3227,
+        "se": 0.3888,
+        "z": 8.55
+      }
+    ],
+    "final_pool": {
+      "n_competing_hypotheses": 2,
+      "hypothesis_entropy_bits": 0.5237,
+      "hypotheses": [
+        {
+          "name": "M14_var_square_x4",
+          "posterior_weight": 0.8819,
+          "equation": "Y = -0.005 +1.584(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.980(\u00b10.03)*sin(2.28*x2-0.06) +3.323(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.471 +0.396*x4^2",
+          "nll_nats": 0.89666,
+          "nll_bits": 1.2936,
+          "mdl_nats": 304.385,
+          "mdl_per_sample": 0.96938,
+          "mse": 0.39707,
+          "r2": 0.83972,
+          "k_eff": 13.0,
+          "n_terms": 4.0,
+          "n_variance_terms": 1.0,
+          "param_nats": 42.961,
+          "struct_nats": 11.0,
+          "total_model_nats": 53.961
+        },
+        {
+          "name": "M14_var_square_x4_both_x0_x1",
+          "posterior_weight": 0.1181,
+          "equation": "Y = -0.004 +1.632(\u00b10.05)*tanh(1.25*x0) +0.880(\u00b10.02)*x2*x3 +0.981(\u00b10.03)*sin(2.28*x2-0.06) +3.325(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8) -0.060(\u00b10.05)*tanh(1.25*x1)  |  log(sigma^2) = -1.474 +0.397*x4^2",
+          "nll_nats": 0.89786,
+          "nll_bits": 1.29534,
+          "mdl_nats": 308.407,
+          "mdl_per_sample": 0.98219,
+          "mse": 0.3978,
+          "r2": 0.83943,
+          "k_eff": 15.0,
+          "n_terms": 5.0,
+          "n_variance_terms": 1.0,
+          "param_nats": 49.57,
+          "struct_nats": 13.0,
+          "total_model_nats": 62.57
+        }
+      ]
+    },
+    "final_discriminator_audit": {
+      "any_succeeded": false,
+      "best_discriminator": {
+        "name": "D2_ResidualSpaceGBDT",
+        "family": "gradient_boosted_trees",
+        "representation": "residual_and_variance_space",
+        "dev_auroc": 0.5073,
+        "auroc_ci_low": 0.4616,
+        "auroc_ci_high": 0.5436,
+        "p_value": 0.3766,
+        "neg_control_auroc": 0.4773,
+        "neg_control_passed": true,
+        "succeeded": false,
+        "elapsed_s": 0.362,
+        "diagnostics": {
+          "primary_discrepancy_channel": "mean_mechanism",
+          "mean_residual_disc_corr": 0.1152,
+          "var_residual_disc_corr": 0.0736,
+          "tail_rate_real_gt2p5sd": 0.0255,
+          "tail_rate_gen_gt2p5sd": 0.0127,
+          "top_discriminative_features": [
+            [
+              "resid_r",
+              0.0906
+            ],
+            [
+              "z_std",
+              0.0557
+            ],
+            [
+              "z^2",
+              0.0461
+            ],
+            [
+              "|r|",
+              0.0434
+            ],
+            [
+              "|x5|",
+              0.0156
+            ],
+            [
+              "x4",
+              0.0149
+            ]
+          ],
+          "top_suspected_vars": [
+            5,
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "all_results": [
+        {
+          "name": "D0_LinearLogisticRawXY",
+          "family": "linear_classifier",
+          "representation": "raw_xy",
+          "dev_auroc": 0.4813,
+          "auroc_ci_low": 0.4364,
+          "auroc_ci_high": 0.5306,
+          "p_value": 0.7913,
+          "neg_control_auroc": 0.5335,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.19,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.4282,
+            "var_residual_disc_corr": 0.0554,
+            "tail_rate_real_gt2p5sd": 0.0255,
+            "tail_rate_gen_gt2p5sd": 0.0127,
+            "top_discriminative_features": [
+              [
+                "y",
+                0.0167
+              ],
+              [
+                "x0",
+                0.0066
+              ],
+              [
+                "x1",
+                0.0042
+              ],
+              [
+                "x2",
+                0.0017
+              ],
+              [
+                "x3",
+                0.0014
+              ],
+              [
+                "x4",
+                0.0011
+              ]
+            ],
+            "top_suspected_vars": [
+              3,
+              5,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "name": "D1_MLPRawXY",
+          "family": "neural_mlp",
+          "representation": "raw_xy",
+          "dev_auroc": 0.4953,
+          "auroc_ci_low": 0.4529,
+          "auroc_ci_high": 0.5468,
+          "p_value": 0.5816,
+          "neg_control_auroc": 0.4782,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.279,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.1567,
+            "var_residual_disc_corr": 0.0291,
+            "tail_rate_real_gt2p5sd": 0.0255,
+            "tail_rate_gen_gt2p5sd": 0.0127,
+            "top_discriminative_features": [
+              [
+                "x4",
+                1.4432
+              ],
+              [
+                "x5",
+                1.3906
+              ],
+              [
+                "y",
+                1.3578
+              ],
+              [
+                "x3",
+                1.3483
+              ],
+              [
+                "x1",
+                1.3425
+              ],
+              [
+                "x2",
+                1.2933
+              ]
+            ],
+            "top_suspected_vars": [
+              2,
+              3,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "name": "D2_ResidualSpaceGBDT",
+          "family": "gradient_boosted_trees",
+          "representation": "residual_and_variance_space",
+          "dev_auroc": 0.5073,
+          "auroc_ci_low": 0.4616,
+          "auroc_ci_high": 0.5436,
+          "p_value": 0.3766,
+          "neg_control_auroc": 0.4773,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.362,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.1152,
+            "var_residual_disc_corr": 0.0736,
+            "tail_rate_real_gt2p5sd": 0.0255,
+            "tail_rate_gen_gt2p5sd": 0.0127,
+            "top_discriminative_features": [
+              [
+                "resid_r",
+                0.0906
+              ],
+              [
+                "z_std",
+                0.0557
+              ],
+              [
+                "z^2",
+                0.0461
+              ],
+              [
+                "|r|",
+                0.0434
+              ],
+              [
+                "|x5|",
+                0.0156
+              ],
+              [
+                "x4",
+                0.0149
+              ]
+            ],
+            "top_suspected_vars": [
+              5,
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "name": "D3_InteractionTailForest",
+          "family": "extra_trees_tail_interaction",
+          "representation": "pairwise_interaction_and_tail_space",
+          "dev_auroc": 0.4742,
+          "auroc_ci_low": 0.438,
+          "auroc_ci_high": 0.5152,
+          "p_value": 0.8682,
+          "neg_control_auroc": 0.5085,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.358,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.365,
+            "var_residual_disc_corr": 0.1913,
+            "tail_rate_real_gt2p5sd": 0.0255,
+            "tail_rate_gen_gt2p5sd": 0.0127,
+            "top_discriminative_features": [
+              [
+                "z^2",
+                0.0447
+              ],
+              [
+                "r",
+                0.0386
+              ],
+              [
+                "z",
+                0.0351
+              ],
+              [
+                "x2*x5*z",
+                0.0332
+              ],
+              [
+                "x3*x4*z",
+                0.0298
+              ],
+              [
+                "x3",
+                0.0278
+              ]
+            ],
+            "top_suspected_vars": [
+              3,
+              4,
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "name": "D4_SpectralKernelMMDTest",
+          "family": "kernel_two_sample_statistical_test",
+          "representation": "standardized_joint_kernel_and_tail_ks",
+          "dev_auroc": 0.4963,
+          "auroc_ci_low": 0.4482,
+          "auroc_ci_high": 0.5358,
+          "p_value": 0.06229,
+          "neg_control_auroc": 0.5469,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.375,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.3631,
+            "var_residual_disc_corr": 0.4011,
+            "tail_rate_real_gt2p5sd": 0.0255,
+            "tail_rate_gen_gt2p5sd": 0.0127,
+            "top_discriminative_features": [
+              [
+                "1.2*z^2",
+                0.4991
+              ],
+              [
+                "1.5*z",
+                0.3868
+              ],
+              [
+                "x0",
+                0.3275
+              ],
+              [
+                "x1",
+                0.3253
+              ],
+              [
+                "x5",
+                0.2733
+              ],
+              [
+                "x3",
+                0.2531
+              ]
+            ],
+            "top_suspected_vars": [
+              0,
+              1,
+              5,
+              3
+            ],
+            "mmd2_dev": -0.00167,
+            "mmd_perm_p": 1.0,
+            "ks_z_stat": 0.1051,
+            "ks_abs_z_stat": 0.0732,
+            "two_sample_p_value": 0.062293448918725236
+          }
+        }
+      ],
+      "regression_bank_size": 2
+    },
+    "final_residual_report": {
+      "oof_resid_r2_by_model": {
+        "Ridge": -0.0194,
+        "RandomForest": -0.0808,
+        "HistGBDT": -0.128,
+        "MLP": -0.061
+      },
+      "best_oof_model": "Ridge",
+      "best_oof_r2": -0.0194,
+      "best_dev_resid_r2": -0.0165,
+      "reproducible_predictable_fraction": 0.0,
+      "oof_perm_p_value": 0.9602,
+      "signed_summary": {
+        "dev_mean_resid": -0.0753,
+        "dev_std_resid": 0.6256,
+        "dev_mse": 0.39707,
+        "dev_skew": -0.0673,
+        "dev_excess_kurtosis": 1.6544
+      },
+      "conditional_bias_max_abs": 0.1716,
+      "heteroscedasticity": {
+        "log_z2_oof_r2": -0.08,
+        "detected": false,
+        "top_variance_drivers": [
+          {
+            "var": 5,
+            "spearman_abs_x_vs_abs_z": -0.0194,
+            "p_abs": 0.5974,
+            "spearman_x_vs_abs_z": -0.0724
+          },
+          {
+            "var": 3,
+            "spearman_abs_x_vs_abs_z": -0.0191,
+            "p_abs": 0.6041,
+            "spearman_x_vs_abs_z": 0.0857
+          },
+          {
+            "var": 2,
+            "spearman_abs_x_vs_abs_z": -0.0142,
+            "p_abs": 0.7003,
+            "spearman_x_vs_abs_z": -0.0122
+          }
+        ]
+      },
+      "calibration": {
+        "pit_ks_stat": 0.0898,
+        "pit_ks_p": 0.0118,
+        "cov_50": 0.5064,
+        "cov_68": 0.7006,
+        "cov_90": 0.8822,
+        "cov_95": 0.9204,
+        "mean_abs_coverage_error": 0.0179
+      },
+      "distributional_tail_gap": {
+        "z_tail_quantiles_obs_1_5_95_99": [
+          -2.585,
+          -1.879,
+          1.531,
+          2.553
+        ],
+        "z_tail_quantiles_gen_1_5_95_99": [
+          -2.178,
+          -1.528,
+          1.717,
+          2.812
+        ],
+        "max_tail_quantile_gap": 0.4074,
+        "rare_event_rate_gt2p5sd_obs": 0.0255,
+        "rare_event_rate_gt2p5sd_gen": 0.0223,
+        "max_pairwise_xixj_z_corr": 0.0812,
+        "max_pairwise_vars": [
+          1,
+          3
+        ],
+        "ks_obs_vs_gen_stat": 0.1178,
+        "ks_obs_vs_gen_p": 0.02548
+      },
+      "quadrant_audit": {
+        "model_dev_r2": 0.8397,
+        "blackbox_dev_r2": 0.788,
+        "ai_wins_frac": 0.2452,
+        "g_wins_frac": 0.4299,
+        "model_beats_blackbox_overall": true,
+        "g_wins_mean_ood_score": 0.0284,
+        "ai_wins_mean_ood_score": 0.028
+      },
+      "noise_floor_diagnosis": {
+        "measurement_noise_var": 0.0189,
+        "residual_var": 0.39707,
+        "excess_var_above_measurement_noise": 0.37817,
+        "residual_to_noise_ratio": 21.009,
+        "status": "UNEXPLAINED_VARIANCE_ABOVE_MEASUREMENT_NOISE_POSSIBLE_MISSING_VARIABLE",
+        "do_not_assume_irreducible_noise": true
+      },
+      "n_candidate_mean_terms": 0,
+      "candidate_mean_preview": [],
+      "candidate_variance_preview": []
+    },
+    "discriminator_invention_history": [
+      {
+        "invented": true,
+        "discriminator_name": "D1_MLPRawXY",
+        "family": "neural_mlp",
+        "representation": "raw_xy",
+        "succeeded": false,
+        "result": {
+          "name": "D1_MLPRawXY",
+          "family": "neural_mlp",
+          "representation": "raw_xy",
+          "dev_auroc": 0.5195,
+          "auroc_ci_low": 0.4746,
+          "auroc_ci_high": 0.5624,
+          "p_value": 0.2039,
+          "neg_control_auroc": 0.543,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.441,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.0474,
+            "var_residual_disc_corr": 0.0584,
+            "tail_rate_real_gt2p5sd": 0.0067,
+            "tail_rate_gen_gt2p5sd": 0.01,
+            "top_discriminative_features": [
+              [
+                "x2",
+                1.424
+              ],
+              [
+                "x1",
+                1.4217
+              ],
+              [
+                "x3",
+                1.4166
+              ],
+              [
+                "x4",
+                1.4068
+              ],
+              [
+                "x5",
+                1.3252
+              ],
+              [
+                "y",
+                1.2956
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              2,
+              5,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "invented": true,
+        "discriminator_name": "D2_ResidualSpaceGBDT",
+        "family": "gradient_boosted_trees",
+        "representation": "residual_and_variance_space",
+        "succeeded": true,
+        "result": {
+          "name": "D2_ResidualSpaceGBDT",
+          "family": "gradient_boosted_trees",
+          "representation": "residual_and_variance_space",
+          "dev_auroc": 0.6192,
+          "auroc_ci_low": 0.569,
+          "auroc_ci_high": 0.661,
+          "p_value": 2.169e-07,
+          "neg_control_auroc": 0.4914,
+          "neg_control_passed": true,
+          "succeeded": true,
+          "elapsed_s": 0.698,
+          "diagnostics": {
+            "primary_discrepancy_channel": "variance_or_tail",
+            "mean_residual_disc_corr": 0.0659,
+            "var_residual_disc_corr": 0.2215,
+            "tail_rate_real_gt2p5sd": 0.0067,
+            "tail_rate_gen_gt2p5sd": 0.03,
+            "top_discriminative_features": [
+              [
+                "|r|",
+                0.1027
+              ],
+              [
+                "resid_r",
+                0.0852
+              ],
+              [
+                "x2",
+                0.0764
+              ],
+              [
+                "|x2|",
+                0.0359
+              ],
+              [
+                "x3",
+                0.0226
+              ],
+              [
+                "|x4|",
+                0.0221
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              3,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "invented": true,
+        "discriminator_name": "D3_InteractionTailForest",
+        "family": "extra_trees_tail_interaction",
+        "representation": "pairwise_interaction_and_tail_space",
+        "succeeded": true,
+        "result": {
+          "name": "D3_InteractionTailForest",
+          "family": "extra_trees_tail_interaction",
+          "representation": "pairwise_interaction_and_tail_space",
+          "dev_auroc": 0.5809,
+          "auroc_ci_low": 0.535,
+          "auroc_ci_high": 0.6283,
+          "p_value": 0.0003011,
+          "neg_control_auroc": 0.5138,
+          "neg_control_passed": true,
+          "succeeded": true,
+          "elapsed_s": 0.494,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.2013,
+            "var_residual_disc_corr": 0.2452,
+            "tail_rate_real_gt2p5sd": 0.0167,
+            "tail_rate_gen_gt2p5sd": 0.01,
+            "top_discriminative_features": [
+              [
+                "z^2",
+                0.0738
+              ],
+              [
+                "z",
+                0.0569
+              ],
+              [
+                "r",
+                0.0534
+              ],
+              [
+                "|x4|",
+                0.0487
+              ],
+              [
+                "x3*x4*z",
+                0.0415
+              ],
+              [
+                "x4*x5*z",
+                0.0411
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              0,
+              1,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "invented": true,
+        "discriminator_name": "D4_SpectralKernelMMDTest",
+        "family": "kernel_two_sample_statistical_test",
+        "representation": "standardized_joint_kernel_and_tail_ks",
+        "succeeded": false,
+        "result": {
+          "name": "D4_SpectralKernelMMDTest",
+          "family": "kernel_two_sample_statistical_test",
+          "representation": "standardized_joint_kernel_and_tail_ks",
+          "dev_auroc": 0.5257,
+          "auroc_ci_low": 0.4881,
+          "auroc_ci_high": 0.572,
+          "p_value": 0.06581,
+          "neg_control_auroc": 0.4946,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 1.631,
+          "diagnostics": {
+            "primary_discrepancy_channel": "variance_or_tail",
+            "mean_residual_disc_corr": 0.0085,
+            "var_residual_disc_corr": 0.6372,
+            "tail_rate_real_gt2p5sd": 0.02,
+            "tail_rate_gen_gt2p5sd": 0.0167,
+            "top_discriminative_features": [
+              [
+                "1.2*z^2",
+                0.6372
+              ],
+              [
+                "x1",
+                0.2385
+              ],
+              [
+                "x0",
+                0.2344
+              ],
+              [
+                "x3",
+                0.0934
+              ],
+              [
+                "x4",
+                0.0588
+              ],
+              [
+                "1.5*z",
+                0.0085
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              1,
+              0,
+              5
+            ],
+            "mmd2_dev": -0.00181,
+            "mmd_perm_p": 1.0,
+            "ks_z_stat": 0.1067,
+            "ks_abs_z_stat": 0.0733,
+            "two_sample_p_value": 0.06580849821915531
+          }
+        }
+      }
+    ],
+    "regression_bank_names": [
+      "D2_ResidualSpaceGBDT",
+      "D3_InteractionTailForest"
+    ],
+    "experiment_dossiers_issued": [
+      {
+        "iter": 17,
+        "existing_data_insufficient_report": "Compute actions on existing data (N=700) saturated while uncertainty remains: competing_hypotheses=3 (entropy=1.217 bits), noise_floor_status=NOISE_FLOOR_UNKNOWN_REPLICATES_RECOMMENDED.",
+        "dossiers": [
+          {
+            "experiment_id": "EXP_INTERVENTION_EIG",
+            "experiment_type": "INTERVENTION_DISCRIMINATING",
+            "what_remains_unknown": "Mechanistic identity among 3 competing hypotheses (entropy=1.22 bits; top rivals: ['M14_var_square_x4', 'M14_var_square_x4_swap_x0_to_x1', 'M14_var_square_x4_both_x0_x1']).",
+            "why_existing_data_cannot_resolve": "Existing data exhibits strong input collinearity ['(x0, x1: r=1.00)'], making rival hypotheses nearly indistinguishable on dev (delta MDL within plausibility window).",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4",
+              "M14_var_square_x4_swap_x0_to_x1",
+              "M14_var_square_x4_both_x0_x1"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred_on_batch": -0.3036,
+                "std_pred_on_batch": 2.0666,
+                "min_pred": -5.4646,
+                "max_pred": 3.966
+              },
+              "M14_var_square_x4_swap_x0_to_x1": {
+                "mean_pred_on_batch": -0.4332,
+                "std_pred_on_batch": 2.5815,
+                "min_pred": -5.811,
+                "max_pred": 7.0175
+              },
+              "M14_var_square_x4_both_x0_x1": {
+                "mean_pred_on_batch": -0.2988,
+                "std_pred_on_batch": 2.1128,
+                "min_pred": -5.5776,
+                "max_pred": 4.0806
+              }
+            },
+            "required_measurements": "Measure target response Y at 36 optimized decorrelated/high-EIG input settings X_batch.",
+            "approximate_sample_size": 8,
+            "expected_information_gain_bits": 43.0294,
+            "expected_uncertainty_reduction": 1.3492,
+            "expected_decision_loss_reduction": 1.1615,
+            "experimental_cost": 36.0,
+            "progress_per_unit_cost": 1.1953,
+            "falsification_criteria": "Preferred hypothesis 'M14_var_square_x4' is falsified if observed batch outcomes deviate from its predictions by RMS > 1.633 while matching rival 'M14_var_square_x4_swap_x0_to_x1' (log Bayes factor < -3.0).",
+            "proposed_inputs_preview": [
+              [
+                -2.487,
+                2.294,
+                -2.027,
+                -2.5,
+                0.016,
+                0.517
+              ],
+              [
+                2.212,
+                -2.5,
+                -2.109,
+                2.5,
+                0.057,
+                -0.858
+              ],
+              [
+                2.423,
+                -2.398,
+                1.307,
+                -1.942,
+                0.028,
+                -1.941
+              ],
+              [
+                0.395,
+                0.319,
+                0.281,
+                0.211,
+                -1.196,
+                1.483
+              ],
+              [
+                -2.434,
+                2.419,
+                0.997,
+                -0.457,
+                -0.014,
+                -1.695
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_RARE_INTERACTION",
+            "experiment_type": "RARE_INTERACTION_PROBE",
+            "what_remains_unknown": "Localized rare-event / corner interaction regime exhibiting large tail residuals despite low marginal frequency.",
+            "why_existing_data_cannot_resolve": "Too few observations (<5%) fall inside the suspected tail corner to accurately identify threshold boundaries and effect size.",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4 (no/weak rare corner)",
+              "Localized thresholded interaction hypothesis"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred": -0.5045,
+                "mean_sd": 0.5844
+              },
+              "rare_corner_alt": {
+                "expected_tail_shift_abs": 1.3278
+              }
+            },
+            "required_measurements": "Targeted enrichment sampling of Y at 18 inputs concentrated in suspected rare high-residual corners.",
+            "approximate_sample_size": 18,
+            "expected_information_gain_bits": 9.6817,
+            "expected_uncertainty_reduction": 0.3635,
+            "expected_decision_loss_reduction": 0.6029,
+            "experimental_cost": 18.0,
+            "progress_per_unit_cost": 0.5379,
+            "falsification_criteria": "Preferred model is falsified in this corner if observed mean residual exceeds +2.5 SE (or |z| > 2.5 in >25% of targeted probes).",
+            "proposed_inputs_preview": [
+              [
+                0.395,
+                0.319,
+                0.281,
+                0.211,
+                -1.196,
+                1.483
+              ],
+              [
+                -0.193,
+                -0.106,
+                -0.044,
+                0.766,
+                -0.561,
+                -0.324
+              ],
+              [
+                -0.546,
+                -0.448,
+                -0.783,
+                -0.064,
+                -0.443,
+                0.466
+              ],
+              [
+                -0.296,
+                -0.4,
+                -0.7,
+                -0.419,
+                -0.31,
+                0.636
+              ],
+              [
+                -1.159,
+                -1.011,
+                -0.143,
+                -0.593,
+                -0.041,
+                -0.238
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_REPLICATE_CALIBRATION",
+            "experiment_type": "REPLICATE_NOISE_CALIBRATION",
+            "what_remains_unknown": "True measurement noise variance sigma^2_meas vs unmodeled mechanisms or unobserved latent variables.",
+            "why_existing_data_cannot_resolve": "Without repeat measurements at identical inputs/units, measurement noise is confounded with missing variables and subtle mechanisms.",
+            "competing_hypotheses_distinguished": [
+              "Irreducible measurement noise",
+              "Unexplained systematic mechanism or missing covariate"
+            ],
+            "predictions_by_hypothesis": {
+              "pure_measurement_noise": {
+                "expected_within_replicate_var": 0.3974
+              },
+              "missing_variable_or_mechanism": {
+                "expected_within_replicate_var_lt": 0.1987
+              }
+            },
+            "required_measurements": "3 technical replicates at 10 stratified input conditions.",
+            "approximate_sample_size": 30,
+            "expected_information_gain_bits": 6.0,
+            "expected_uncertainty_reduction": 0.1987,
+            "expected_decision_loss_reduction": 0.1891,
+            "experimental_cost": 18.0,
+            "progress_per_unit_cost": 0.3333,
+            "falsification_criteria": "Pure-noise hypothesis is falsified if within-replicate variance is < 0.65 * model residual variance (F-test p < 0.01).",
+            "proposed_inputs_preview": [
+              [
+                0.111,
+                0.059,
+                -0.804,
+                -2.152,
+                1.212,
+                -0.482
+              ],
+              [
+                -2.408,
+                -2.367,
+                -1.713,
+                1.194,
+                0.626,
+                -0.702
+              ],
+              [
+                -0.269,
+                -0.378,
+                1.018,
+                1.033,
+                -0.252,
+                -0.443
+              ],
+              [
+                -1.736,
+                -1.669,
+                -0.182,
+                1.482,
+                -0.04,
+                -0.114
+              ],
+              [
+                0.084,
+                0.003,
+                -0.167,
+                -0.256,
+                -0.535,
+                -0.221
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "iter": 20,
+        "existing_data_insufficient_report": "Compute actions on existing data (N=727) saturated while uncertainty remains: competing_hypotheses=2 (entropy=0.514 bits), noise_floor_status=NOISE_FLOOR_UNKNOWN_REPLICATES_RECOMMENDED.",
+        "dossiers": [
+          {
+            "experiment_id": "EXP_RARE_INTERACTION",
+            "experiment_type": "RARE_INTERACTION_PROBE",
+            "what_remains_unknown": "Localized rare-event / corner interaction regime exhibiting large tail residuals despite low marginal frequency.",
+            "why_existing_data_cannot_resolve": "Too few observations (<5%) fall inside the suspected tail corner to accurately identify threshold boundaries and effect size.",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4 (no/weak rare corner)",
+              "Localized thresholded interaction hypothesis"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred": -0.8237,
+                "mean_sd": 0.9311
+              },
+              "rare_corner_alt": {
+                "expected_tail_shift_abs": 1.3457
+              }
+            },
+            "required_measurements": "Targeted enrichment sampling of Y at 18 inputs concentrated in suspected rare high-residual corners.",
+            "approximate_sample_size": 18,
+            "expected_information_gain_bits": 9.3274,
+            "expected_uncertainty_reduction": 0.9553,
+            "expected_decision_loss_reduction": 0.9774,
+            "experimental_cost": 18.0,
+            "progress_per_unit_cost": 0.5182,
+            "falsification_criteria": "Preferred model is falsified in this corner if observed mean residual exceeds +2.5 SE (or |z| > 2.5 in >25% of targeted probes).",
+            "proposed_inputs_preview": [
+              [
+                0.057,
+                0.092,
+                0.844,
+                -0.965,
+                -2.305,
+                -0.331
+              ],
+              [
+                -0.44,
+                -0.603,
+                -0.948,
+                1.429,
+                1.713,
+                1.345
+              ],
+              [
+                -0.371,
+                -0.202,
+                -0.277,
+                0.305,
+                -2.487,
+                -0.258
+              ],
+              [
+                -0.221,
+                -0.02,
+                -0.39,
+                0.074,
+                1.755,
+                -0.228
+              ],
+              [
+                -0.648,
+                -0.609,
+                -1.125,
+                1.271,
+                1.817,
+                1.009
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_REPLICATE_CALIBRATION",
+            "experiment_type": "REPLICATE_NOISE_CALIBRATION",
+            "what_remains_unknown": "True measurement noise variance sigma^2_meas vs unmodeled mechanisms or unobserved latent variables.",
+            "why_existing_data_cannot_resolve": "Without repeat measurements at identical inputs/units, measurement noise is confounded with missing variables and subtle mechanisms.",
+            "competing_hypotheses_distinguished": [
+              "Irreducible measurement noise",
+              "Unexplained systematic mechanism or missing covariate"
+            ],
+            "predictions_by_hypothesis": {
+              "pure_measurement_noise": {
+                "expected_within_replicate_var": 0.4021
+              },
+              "missing_variable_or_mechanism": {
+                "expected_within_replicate_var_lt": 0.201
+              }
+            },
+            "required_measurements": "3 technical replicates at 10 stratified input conditions.",
+            "approximate_sample_size": 30,
+            "expected_information_gain_bits": 6.0,
+            "expected_uncertainty_reduction": 0.201,
+            "expected_decision_loss_reduction": 0.1902,
+            "experimental_cost": 18.0,
+            "progress_per_unit_cost": 0.3333,
+            "falsification_criteria": "Pure-noise hypothesis is falsified if within-replicate variance is < 0.65 * model residual variance (F-test p < 0.01).",
+            "proposed_inputs_preview": [
+              [
+                0.111,
+                0.059,
+                -0.804,
+                -2.152,
+                1.212,
+                -0.482
+              ],
+              [
+                -1.182,
+                -1.167,
+                1.11,
+                -0.053,
+                -0.119,
+                -0.837
+              ],
+              [
+                1.175,
+                1.184,
+                -0.819,
+                -0.314,
+                0.096,
+                0.344
+              ],
+              [
+                -0.29,
+                -0.269,
+                1.374,
+                -0.538,
+                0.519,
+                -0.034
+              ],
+              [
+                -0.992,
+                -0.961,
+                -0.541,
+                -0.528,
+                2.145,
+                -1.003
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_INTERVENTION_EIG",
+            "experiment_type": "EXTRAPOLATION_EXPLORATION",
+            "what_remains_unknown": "Mechanistic identity among 2 competing hypotheses (entropy=0.51 bits; top rivals: ['M14_var_square_x4', 'M14_var_square_x4_both_x0_x1']).",
+            "why_existing_data_cannot_resolve": "Existing data exhibits strong input collinearity and limited support, making rival hypotheses nearly indistinguishable on dev (delta MDL within plausibility window).",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4",
+              "M14_var_square_x4_both_x0_x1"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred_on_batch": -0.7043,
+                "std_pred_on_batch": 1.4409,
+                "min_pred": -6.5592,
+                "max_pred": 2.7429
+              },
+              "M14_var_square_x4_both_x0_x1": {
+                "mean_pred_on_batch": -0.7051,
+                "std_pred_on_batch": 1.4529,
+                "min_pred": -6.6798,
+                "max_pred": 2.7389
+              }
+            },
+            "required_measurements": "Measure target response Y at 36 optimized decorrelated/high-EIG input settings X_batch.",
+            "approximate_sample_size": 80,
+            "expected_information_gain_bits": 0.5322,
+            "expected_uncertainty_reduction": 0.0161,
+            "expected_decision_loss_reduction": 0.1271,
+            "experimental_cost": 36.0,
+            "progress_per_unit_cost": 0.0148,
+            "falsification_criteria": "Preferred hypothesis 'M14_var_square_x4' is falsified if observed batch outcomes deviate from its predictions by RMS > 0.160 while matching rival 'M14_var_square_x4_both_x0_x1' (log Bayes factor < -3.0).",
+            "proposed_inputs_preview": [
+              [
+                -0.274,
+                -0.581,
+                -1.046,
+                1.515,
+                1.465,
+                1.234
+              ],
+              [
+                0.057,
+                0.092,
+                0.844,
+                -0.965,
+                -2.305,
+                -0.331
+              ],
+              [
+                -0.859,
+                -1.033,
+                1.496,
+                1.308,
+                -1.857,
+                0.171
+              ],
+              [
+                -0.221,
+                -0.02,
+                -0.39,
+                0.074,
+                1.755,
+                -0.228
+              ],
+              [
+                -2.161,
+                2.109,
+                1.93,
+                -2.401,
+                -0.436,
+                0.36
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "iter": 22,
+        "existing_data_insufficient_report": "Compute actions on existing data (N=727) saturated while uncertainty remains: competing_hypotheses=2 (entropy=0.514 bits), noise_floor_status=UNEXPLAINED_VARIANCE_ABOVE_MEASUREMENT_NOISE_POSSIBLE_MISSING_VARIABLE.",
+        "dossiers": [
+          {
+            "experiment_id": "EXP_IMPROVED_MEASUREMENT_COVARIATE",
+            "experiment_type": "IMPROVED_MEASUREMENT_COVARIATE",
+            "what_remains_unknown": "Unexplained excess variance (0.3831) exceeding replicate measurement noise (0.0189) despite zero predictable OOF residual from current X.",
+            "why_existing_data_cannot_resolve": "All measured inputs X have been exhausted by nonlinear OOF learners and discriminators; remaining variance likely originates from an unmeasured latent variable or experimental condition.",
+            "competing_hypotheses_distinguished": [
+              "Intrinsic unobservable stochasticity",
+              "Missing measurable state variable / confounder U"
+            ],
+            "predictions_by_hypothesis": {
+              "intrinsic_stochasticity": {
+                "expected_r2_of_new_covariate_on_resid": 0.0
+              },
+              "missing_covariate_U": {
+                "expected_r2_of_new_covariate_on_resid": 0.953
+              }
+            },
+            "required_measurements": "Instrument / record candidate unmeasured environmental or internal state variable(s) alongside X and Y on ~30 new observations.",
+            "approximate_sample_size": 30,
+            "expected_information_gain_bits": 40.0,
+            "expected_uncertainty_reduction": 0.3831,
+            "expected_decision_loss_reduction": 0.619,
+            "experimental_cost": 45.0,
+            "progress_per_unit_cost": 0.8889,
+            "falsification_criteria": "Intrinsic-stochasticity hypothesis is falsified if newly measured covariate explains >15% of OOF residual variance (p < 0.01).",
+            "proposed_inputs_preview": [
+              [
+                1.405,
+                1.22,
+                0.509,
+                -0.3,
+                2.421,
+                -0.28
+              ],
+              [
+                -1.767,
+                -1.585,
+                1.687,
+                1.219,
+                0.128,
+                -1.052
+              ],
+              [
+                0.237,
+                0.396,
+                0.942,
+                -0.906,
+                -2.051,
+                -0.417
+              ],
+              [
+                -0.558,
+                -0.744,
+                -0.44,
+                -0.058,
+                -0.178,
+                0.638
+              ],
+              [
+                -0.63,
+                -0.861,
+                1.813,
+                1.276,
+                -1.744,
+                -0.148
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_RARE_INTERACTION",
+            "experiment_type": "RARE_INTERACTION_PROBE",
+            "what_remains_unknown": "Localized rare-event / corner interaction regime exhibiting large tail residuals despite low marginal frequency.",
+            "why_existing_data_cannot_resolve": "Too few observations (<5%) fall inside the suspected tail corner to accurately identify threshold boundaries and effect size.",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4 (no/weak rare corner)",
+              "Localized thresholded interaction hypothesis"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred": -0.4882,
+                "mean_sd": 0.6811
+              },
+              "rare_corner_alt": {
+                "expected_tail_shift_abs": 1.3487
+              }
+            },
+            "required_measurements": "Targeted enrichment sampling of Y at 12 inputs concentrated in suspected rare high-residual corners.",
+            "approximate_sample_size": 12,
+            "expected_information_gain_bits": 6.0288,
+            "expected_uncertainty_reduction": 0.5527,
+            "expected_decision_loss_reduction": 0.7434,
+            "experimental_cost": 12.0,
+            "progress_per_unit_cost": 0.5024,
+            "falsification_criteria": "Preferred model is falsified in this corner if observed mean residual exceeds +2.5 SE (or |z| > 2.5 in >25% of targeted probes).",
+            "proposed_inputs_preview": [
+              [
+                -0.423,
+                -0.365,
+                0.294,
+                0.837,
+                -0.464,
+                -0.325
+              ],
+              [
+                -0.558,
+                -0.744,
+                -0.44,
+                -0.058,
+                -0.178,
+                0.638
+              ],
+              [
+                1.405,
+                1.22,
+                0.509,
+                -0.3,
+                2.421,
+                -0.28
+              ],
+              [
+                -0.608,
+                -0.631,
+                -0.282,
+                -0.05,
+                -0.274,
+                0.618
+              ],
+              [
+                -0.622,
+                -0.481,
+                -0.44,
+                0.174,
+                -0.295,
+                0.684
+              ]
+            ]
+          },
+          {
+            "experiment_id": "EXP_INTERVENTION_EIG",
+            "experiment_type": "EXTRAPOLATION_EXPLORATION",
+            "what_remains_unknown": "Mechanistic identity among 2 competing hypotheses (entropy=0.51 bits; top rivals: ['M14_var_square_x4', 'M14_var_square_x4_both_x0_x1']).",
+            "why_existing_data_cannot_resolve": "Existing data exhibits strong input collinearity and limited support, making rival hypotheses nearly indistinguishable on dev (delta MDL within plausibility window).",
+            "competing_hypotheses_distinguished": [
+              "M14_var_square_x4",
+              "M14_var_square_x4_both_x0_x1"
+            ],
+            "predictions_by_hypothesis": {
+              "M14_var_square_x4": {
+                "mean_pred_on_batch": -0.2647,
+                "std_pred_on_batch": 1.1159,
+                "min_pred": -2.6115,
+                "max_pred": 2.2213
+              },
+              "M14_var_square_x4_both_x0_x1": {
+                "mean_pred_on_batch": -0.2626,
+                "std_pred_on_batch": 1.1131,
+                "min_pred": -2.606,
+                "max_pred": 2.2122
+              }
+            },
+            "required_measurements": "Measure target response Y at 21 optimized decorrelated/high-EIG input settings X_batch.",
+            "approximate_sample_size": 80,
+            "expected_information_gain_bits": 0.0593,
+            "expected_uncertainty_reduction": 0.0017,
+            "expected_decision_loss_reduction": 0.0413,
+            "experimental_cost": 21.0,
+            "progress_per_unit_cost": 0.0028,
+            "falsification_criteria": "Preferred hypothesis 'M14_var_square_x4' is falsified if observed batch outcomes deviate from its predictions by RMS > 0.130 while matching rival 'M14_var_square_x4_both_x0_x1' (log Bayes factor < -3.0).",
+            "proposed_inputs_preview": [
+              [
+                1.405,
+                1.22,
+                0.509,
+                -0.3,
+                2.421,
+                -0.28
+              ],
+              [
+                -1.767,
+                -1.585,
+                1.687,
+                1.219,
+                0.128,
+                -1.052
+              ],
+              [
+                0.237,
+                0.396,
+                0.942,
+                -0.906,
+                -2.051,
+                -0.417
+              ],
+              [
+                -0.558,
+                -0.744,
+                -0.44,
+                -0.058,
+                -0.178,
+                0.638
+              ],
+              [
+                -0.63,
+                -0.861,
+                1.813,
+                1.276,
+                -1.744,
+                -0.148
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "final_experiment_dossiers": [
+      {
+        "experiment_id": "EXP_IMPROVED_MEASUREMENT_COVARIATE",
+        "experiment_type": "IMPROVED_MEASUREMENT_COVARIATE",
+        "what_remains_unknown": "Unexplained excess variance (0.3782) exceeding replicate measurement noise (0.0189) despite zero predictable OOF residual from current X.",
+        "why_existing_data_cannot_resolve": "All measured inputs X have been exhausted by nonlinear OOF learners and discriminators; remaining variance likely originates from an unmeasured latent variable or experimental condition.",
+        "competing_hypotheses_distinguished": [
+          "Intrinsic unobservable stochasticity",
+          "Missing measurable state variable / confounder U"
+        ],
+        "predictions_by_hypothesis": {
+          "intrinsic_stochasticity": {
+            "expected_r2_of_new_covariate_on_resid": 0.0
+          },
+          "missing_covariate_U": {
+            "expected_r2_of_new_covariate_on_resid": 0.952
+          }
+        },
+        "required_measurements": "Instrument / record candidate unmeasured environmental or internal state variable(s) alongside X and Y on ~30 new observations.",
+        "approximate_sample_size": 30,
+        "expected_information_gain_bits": 40.0,
+        "expected_uncertainty_reduction": 0.3782,
+        "expected_decision_loss_reduction": 0.615,
+        "experimental_cost": 45.0,
+        "progress_per_unit_cost": 0.8889,
+        "falsification_criteria": "Intrinsic-stochasticity hypothesis is falsified if newly measured covariate explains >15% of OOF residual variance (p < 0.01).",
+        "proposed_inputs_preview": [
+          [
+            -0.536,
+            -0.516,
+            -1.538,
+            1.88,
+            1.726,
+            -0.486
+          ],
+          [
+            -0.627,
+            -0.716,
+            -0.293,
+            -0.346,
+            -1.711,
+            0.039
+          ],
+          [
+            -0.513,
+            -0.366,
+            -1.12,
+            -1.12,
+            1.818,
+            -0.499
+          ],
+          [
+            -1.553,
+            -1.615,
+            -0.415,
+            -0.807,
+            0.072,
+            0.045
+          ],
+          [
+            -0.691,
+            -0.934,
+            1.61,
+            1.268,
+            -1.973,
+            -0.12
+          ]
+        ]
+      },
+      {
+        "experiment_id": "EXP_RARE_INTERACTION",
+        "experiment_type": "RARE_INTERACTION_PROBE",
+        "what_remains_unknown": "Localized rare-event / corner interaction regime exhibiting large tail residuals despite low marginal frequency.",
+        "why_existing_data_cannot_resolve": "Too few observations (<5%) fall inside the suspected tail corner to accurately identify threshold boundaries and effect size.",
+        "competing_hypotheses_distinguished": [
+          "M14_var_square_x4 (no/weak rare corner)",
+          "Localized thresholded interaction hypothesis"
+        ],
+        "predictions_by_hypothesis": {
+          "M14_var_square_x4": {
+            "mean_pred": -0.6124,
+            "mean_sd": 0.8772
+          },
+          "rare_corner_alt": {
+            "expected_tail_shift_abs": 1.3517
+          }
+        },
+        "required_measurements": "Targeted enrichment sampling of Y at 18 inputs concentrated in suspected rare high-residual corners.",
+        "approximate_sample_size": 18,
+        "expected_information_gain_bits": 10.1314,
+        "expected_uncertainty_reduction": 0.7955,
+        "expected_decision_loss_reduction": 0.8919,
+        "experimental_cost": 18.0,
+        "progress_per_unit_cost": 0.5629,
+        "falsification_criteria": "Preferred model is falsified in this corner if observed mean residual exceeds +2.5 SE (or |z| > 2.5 in >25% of targeted probes).",
+        "proposed_inputs_preview": [
+          [
+            -0.536,
+            -0.516,
+            -1.538,
+            1.88,
+            1.726,
+            -0.486
+          ],
+          [
+            -0.666,
+            -0.454,
+            -1.447,
+            1.631,
+            1.669,
+            -0.635
+          ],
+          [
+            -0.627,
+            -0.716,
+            -0.293,
+            -0.346,
+            -1.711,
+            0.039
+          ],
+          [
+            -0.513,
+            -0.366,
+            -1.12,
+            -1.12,
+            1.818,
+            -0.499
+          ],
+          [
+            -0.45,
+            -0.556,
+            -1.522,
+            1.892,
+            1.868,
+            -0.43
+          ]
+        ]
+      },
+      {
+        "experiment_id": "EXP_INTERVENTION_EIG",
+        "experiment_type": "EXTRAPOLATION_EXPLORATION",
+        "what_remains_unknown": "Mechanistic identity among 2 competing hypotheses (entropy=0.52 bits; top rivals: ['M14_var_square_x4', 'M14_var_square_x4_both_x0_x1']).",
+        "why_existing_data_cannot_resolve": "Existing data exhibits strong input collinearity and limited support, making rival hypotheses nearly indistinguishable on dev (delta MDL within plausibility window).",
+        "competing_hypotheses_distinguished": [
+          "M14_var_square_x4",
+          "M14_var_square_x4_both_x0_x1"
+        ],
+        "predictions_by_hypothesis": {
+          "M14_var_square_x4": {
+            "mean_pred_on_batch": -0.4284,
+            "std_pred_on_batch": 1.1845,
+            "min_pred": -2.7079,
+            "max_pred": 2.0632
+          },
+          "M14_var_square_x4_both_x0_x1": {
+            "mean_pred_on_batch": -0.4244,
+            "std_pred_on_batch": 1.1798,
+            "min_pred": -2.6929,
+            "max_pred": 2.0576
+          }
+        },
+        "required_measurements": "Measure target response Y at 36 optimized decorrelated/high-EIG input settings X_batch.",
+        "approximate_sample_size": 80,
+        "expected_information_gain_bits": 0.9044,
+        "expected_uncertainty_reduction": 0.0467,
+        "expected_decision_loss_reduction": 0.2162,
+        "experimental_cost": 36.0,
+        "progress_per_unit_cost": 0.0251,
+        "falsification_criteria": "Preferred hypothesis 'M14_var_square_x4' is falsified if observed batch outcomes deviate from its predictions by RMS > 0.146 while matching rival 'M14_var_square_x4_both_x0_x1' (log Bayes factor < -3.0).",
+        "proposed_inputs_preview": [
+          [
+            -0.536,
+            -0.516,
+            -1.538,
+            1.88,
+            1.726,
+            -0.486
+          ],
+          [
+            -0.627,
+            -0.716,
+            -0.293,
+            -0.346,
+            -1.711,
+            0.039
+          ],
+          [
+            -0.513,
+            -0.366,
+            -1.12,
+            -1.12,
+            1.818,
+            -0.499
+          ],
+          [
+            -1.553,
+            -1.615,
+            -0.415,
+            -0.807,
+            0.072,
+            0.045
+          ],
+          [
+            -0.691,
+            -0.934,
+            1.61,
+            1.268,
+            -1.973,
+            -0.12
+          ]
+        ]
+      }
+    ],
+    "intermediate_models": [
+      {
+        "iter": 0,
+        "stage": "init",
+        "equation": "Y = -0.005 +1.062(\u00b10.05)*x0  |  log(sigma^2) = +0.653",
+        "dev_score": {
+          "nll_nats": 1.63078,
+          "nll_bits": 2.35272,
+          "mdl_nats": 494.303,
+          "mdl_per_sample": 1.64768,
+          "mse": 1.48014,
+          "r2": 0.40704,
+          "k_eff": 3.0,
+          "n_terms": 1.0,
+          "n_variance_terms": 0.0,
+          "param_nats": 9.827,
+          "struct_nats": 2.0,
+          "total_model_nats": 11.827
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 3,
+          "hypothesis_entropy_bits": 1.441,
+          "hypotheses": [
+            {
+              "name": "M0_linear",
+              "posterior_weight": 0.5009,
+              "equation": "Y = -0.005 +1.062(\u00b10.05)*x0  |  log(sigma^2) = +0.653",
+              "nll_nats": 1.63078,
+              "nll_bits": 2.35272,
+              "mdl_nats": 494.303,
+              "mdl_per_sample": 1.64768,
+              "mse": 1.48014,
+              "r2": 0.40704,
+              "k_eff": 3.0,
+              "n_terms": 1.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 9.827,
+              "struct_nats": 2.0,
+              "total_model_nats": 11.827
+            },
+            {
+              "name": "M0_linear_swap_x0_to_x1",
+              "posterior_weight": 0.3484,
+              "equation": "Y = -0.003 +1.090(\u00b10.05)*x1  |  log(sigma^2) = +0.655",
+              "nll_nats": 1.6332,
+              "nll_bits": 2.35621,
+              "mdl_nats": 495.029,
+              "mdl_per_sample": 1.6501,
+              "mse": 1.48859,
+              "r2": 0.40365,
+              "k_eff": 3.0,
+              "n_terms": 1.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 9.827,
+              "struct_nats": 2.0,
+              "total_model_nats": 11.827
+            },
+            {
+              "name": "M0_linear_both_x0_x1",
+              "posterior_weight": 0.1506,
+              "equation": "Y = -0.004 +0.988(\u00b10.84)*x0 +0.076(\u00b10.87)*x1  |  log(sigma^2) = +0.654",
+              "nll_nats": 1.63126,
+              "nll_bits": 2.3534,
+              "mdl_nats": 496.706,
+              "mdl_per_sample": 1.65569,
+              "mse": 1.48055,
+              "r2": 0.40687,
+              "k_eff": 4.0,
+              "n_terms": 2.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 13.102,
+              "struct_nats": 4.0,
+              "total_model_nats": 17.102
+            }
+          ]
+        }
+      },
+      {
+        "iter": 2,
+        "stage": "improve_model",
+        "proposal": "add:x2*x3 (bilinear interaction x2*x3)",
+        "equation": "Y = +0.021 +1.052(\u00b10.04)*x0 +0.921(\u00b10.04)*x2*x3  |  log(sigma^2) = +0.145",
+        "dev_score": {
+          "nll_nats": 1.40244,
+          "nll_bits": 2.0233,
+          "mdl_nats": 428.277,
+          "mdl_per_sample": 1.42759,
+          "mse": 0.94978,
+          "r2": 0.61951,
+          "k_eff": 4.0,
+          "n_terms": 2.0,
+          "n_variance_terms": 0.0,
+          "param_nats": 13.102,
+          "struct_nats": 4.5,
+          "total_model_nats": 17.602
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 2,
+          "hypothesis_entropy_bits": 0.8847,
+          "hypotheses": [
+            {
+              "name": "M2_add_prod_x2_3",
+              "posterior_weight": 0.6972,
+              "equation": "Y = +0.021 +1.052(\u00b10.04)*x0 +0.921(\u00b10.04)*x2*x3  |  log(sigma^2) = +0.145",
+              "nll_nats": 1.40244,
+              "nll_bits": 2.0233,
+              "mdl_nats": 428.277,
+              "mdl_per_sample": 1.42759,
+              "mse": 0.94978,
+              "r2": 0.61951,
+              "k_eff": 4.0,
+              "n_terms": 2.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 13.102,
+              "struct_nats": 4.5,
+              "total_model_nats": 17.602
+            },
+            {
+              "name": "M2_add_prod_x2_3_swap_x0_to_x1",
+              "posterior_weight": 0.3028,
+              "equation": "Y = +0.022 +1.079(\u00b10.04)*x1 +0.921(\u00b10.04)*x2*x3  |  log(sigma^2) = +0.148",
+              "nll_nats": 1.408,
+              "nll_bits": 2.03132,
+              "mdl_nats": 429.945,
+              "mdl_per_sample": 1.43315,
+              "mse": 0.96193,
+              "r2": 0.61464,
+              "k_eff": 4.0,
+              "n_terms": 2.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 13.102,
+              "struct_nats": 4.5,
+              "total_model_nats": 17.602
+            }
+          ]
+        }
+      },
+      {
+        "iter": 6,
+        "stage": "improve_model",
+        "proposal": "add:sin(2.28*x2-0.06) (oscillatory residual pattern on x2)",
+        "equation": "Y = +0.069 +1.024(\u00b10.03)*x0 +0.913(\u00b10.03)*x2*x3 +1.029(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.516",
+        "dev_score": {
+          "nll_nats": 1.14233,
+          "nll_bits": 1.64803,
+          "mdl_nats": 355.311,
+          "mdl_per_sample": 1.18437,
+          "mse": 0.57485,
+          "r2": 0.76971,
+          "k_eff": 7.0,
+          "n_terms": 3.0,
+          "n_variance_terms": 0.0,
+          "param_nats": 22.929,
+          "struct_nats": 6.5,
+          "total_model_nats": 29.429
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 3,
+          "hypothesis_entropy_bits": 1.4301,
+          "hypotheses": [
+            {
+              "name": "M6_add_sin_x2",
+              "posterior_weight": 0.5506,
+              "equation": "Y = +0.069 +1.024(\u00b10.03)*x0 +0.913(\u00b10.03)*x2*x3 +1.029(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.516",
+              "nll_nats": 1.14233,
+              "nll_bits": 1.64803,
+              "mdl_nats": 355.311,
+              "mdl_per_sample": 1.18437,
+              "mse": 0.57485,
+              "r2": 0.76971,
+              "k_eff": 7.0,
+              "n_terms": 3.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 22.929,
+              "struct_nats": 6.5,
+              "total_model_nats": 29.429
+            },
+            {
+              "name": "M6_add_sin_x2_swap_x0_to_x1",
+              "posterior_weight": 0.2676,
+              "equation": "Y = +0.070 +1.050(\u00b10.03)*x1 +0.912(\u00b10.03)*x2*x3 +1.028(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.506",
+              "nll_nats": 1.14714,
+              "nll_bits": 1.65497,
+              "mdl_nats": 356.754,
+              "mdl_per_sample": 1.18918,
+              "mse": 0.58042,
+              "r2": 0.76748,
+              "k_eff": 7.0,
+              "n_terms": 3.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 22.929,
+              "struct_nats": 6.5,
+              "total_model_nats": 29.429
+            },
+            {
+              "name": "M6_add_sin_x2_both_x0_x1",
+              "posterior_weight": 0.1818,
+              "equation": "Y = +0.069 +1.234(\u00b10.47)*x0 +0.913(\u00b10.03)*x2*x3 +1.029(\u00b10.04)*sin(2.28*x2-0.06) -0.216(\u00b10.49)*x1  |  log(sigma^2) = -0.514",
+              "nll_nats": 1.14218,
+              "nll_bits": 1.64782,
+              "mdl_nats": 357.527,
+              "mdl_per_sample": 1.19176,
+              "mse": 0.57448,
+              "r2": 0.76986,
+              "k_eff": 8.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 26.204,
+              "struct_nats": 8.5,
+              "total_model_nats": 34.704
+            }
+          ]
+        }
+      },
+      {
+        "iter": 8,
+        "stage": "improve_model",
+        "proposal": "specialize:linear(x0)->tanh(1.25*x0)",
+        "equation": "Y = +0.069 +1.569(\u00b10.04)*tanh(1.25*x0) +0.920(\u00b10.03)*x2*x3 +1.022(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.726",
+        "dev_score": {
+          "nll_nats": 1.01083,
+          "nll_bits": 1.45832,
+          "mdl_nats": 317.265,
+          "mdl_per_sample": 1.05755,
+          "mse": 0.43998,
+          "r2": 0.82374,
+          "k_eff": 8.0,
+          "n_terms": 3.0,
+          "n_variance_terms": 0.0,
+          "param_nats": 26.204,
+          "struct_nats": 6.5,
+          "total_model_nats": 32.704
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 3,
+          "hypothesis_entropy_bits": 1.2675,
+          "hypotheses": [
+            {
+              "name": "M8_spec_tanh_x0",
+              "posterior_weight": 0.613,
+              "equation": "Y = +0.069 +1.569(\u00b10.04)*tanh(1.25*x0) +0.920(\u00b10.03)*x2*x3 +1.022(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.726",
+              "nll_nats": 1.01083,
+              "nll_bits": 1.45832,
+              "mdl_nats": 317.265,
+              "mdl_per_sample": 1.05755,
+              "mse": 0.43998,
+              "r2": 0.82374,
+              "k_eff": 8.0,
+              "n_terms": 3.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 26.204,
+              "struct_nats": 6.5,
+              "total_model_nats": 32.704
+            },
+            {
+              "name": "M8_spec_tanh_x0_swap_x0_to_x1",
+              "posterior_weight": 0.296,
+              "equation": "Y = +0.071 +1.588(\u00b10.04)*tanh(1.25*x1) +0.919(\u00b10.03)*x2*x3 +1.019(\u00b10.04)*sin(2.28*x2-0.06)  |  log(sigma^2) = -0.722",
+              "nll_nats": 1.01568,
+              "nll_bits": 1.46532,
+              "mdl_nats": 318.721,
+              "mdl_per_sample": 1.0624,
+              "mse": 0.44454,
+              "r2": 0.82191,
+              "k_eff": 8.0,
+              "n_terms": 3.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 26.204,
+              "struct_nats": 6.5,
+              "total_model_nats": 32.704
+            },
+            {
+              "name": "M8_spec_tanh_x0_both_x0_x1",
+              "posterior_weight": 0.091,
+              "equation": "Y = +0.069 +1.032(\u00b10.55)*tanh(1.25*x0) +0.919(\u00b10.03)*x2*x3 +1.021(\u00b10.04)*sin(2.28*x2-0.06) +0.545(\u00b10.56)*tanh(1.25*x1)  |  log(sigma^2) = -0.726",
+              "nll_nats": 1.01133,
+              "nll_bits": 1.45904,
+              "mdl_nats": 321.079,
+              "mdl_per_sample": 1.07026,
+              "mse": 0.44035,
+              "r2": 0.82359,
+              "k_eff": 10.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 32.755,
+              "struct_nats": 8.5,
+              "total_model_nats": 41.255
+            }
+          ]
+        }
+      },
+      {
+        "iter": 11,
+        "stage": "improve_model",
+        "proposal": "add:gate(x3>1.26 & x4>1.21; s=7.8) (rare localized corner interaction on (x3, x4))",
+        "equation": "Y = +0.025 +1.583(\u00b10.03)*tanh(1.25*x0) +0.890(\u00b10.03)*x2*x3 +1.003(\u00b10.03)*sin(2.28*x2-0.06) +3.274(\u00b10.27)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -0.922",
+        "dev_score": {
+          "nll_nats": 0.96294,
+          "nll_bits": 1.38922,
+          "mdl_nats": 309.583,
+          "mdl_per_sample": 1.03194,
+          "mse": 0.40272,
+          "r2": 0.83866,
+          "k_eff": 12.0,
+          "n_terms": 4.0,
+          "n_variance_terms": 0.0,
+          "param_nats": 39.306,
+          "struct_nats": 9.0,
+          "total_model_nats": 48.306
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 3,
+          "hypothesis_entropy_bits": 1.2636,
+          "hypotheses": [
+            {
+              "name": "M11_add_threshold_pair_x3_4",
+              "posterior_weight": 0.6283,
+              "equation": "Y = +0.025 +1.583(\u00b10.03)*tanh(1.25*x0) +0.890(\u00b10.03)*x2*x3 +1.003(\u00b10.03)*sin(2.28*x2-0.06) +3.274(\u00b10.27)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -0.922",
+              "nll_nats": 0.96294,
+              "nll_bits": 1.38922,
+              "mdl_nats": 309.583,
+              "mdl_per_sample": 1.03194,
+              "mse": 0.40272,
+              "r2": 0.83866,
+              "k_eff": 12.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 39.306,
+              "struct_nats": 9.0,
+              "total_model_nats": 48.306
+            },
+            {
+              "name": "M11_add_threshold_pair_x3_4_swap_x0_to_x1",
+              "posterior_weight": 0.2721,
+              "equation": "Y = +0.028 +1.601(\u00b10.03)*tanh(1.25*x1) +0.889(\u00b10.03)*x2*x3 +1.001(\u00b10.03)*sin(2.28*x2-0.06) +3.233(\u00b10.27)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -0.913",
+              "nll_nats": 0.96852,
+              "nll_bits": 1.39727,
+              "mdl_nats": 311.257,
+              "mdl_per_sample": 1.03752,
+              "mse": 0.40725,
+              "r2": 0.83685,
+              "k_eff": 12.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 39.306,
+              "struct_nats": 9.0,
+              "total_model_nats": 48.306
+            },
+            {
+              "name": "M11_add_threshold_pair_x3_4_both_x0_x1",
+              "posterior_weight": 0.0996,
+              "equation": "Y = +0.026 +1.332(\u00b10.50)*tanh(1.25*x0) +0.890(\u00b10.03)*x2*x3 +1.003(\u00b10.03)*sin(2.28*x2-0.06) +3.267(\u00b10.27)*gate(x3>1.26 & x4>1.21; s=7.8) +0.255(\u00b10.51)*tanh(1.25*x1)  |  log(sigma^2) = -0.921",
+              "nll_nats": 0.963,
+              "nll_bits": 1.38931,
+              "mdl_nats": 313.267,
+              "mdl_per_sample": 1.04422,
+              "mse": 0.40272,
+              "r2": 0.83866,
+              "k_eff": 14.0,
+              "n_terms": 5.0,
+              "n_variance_terms": 0.0,
+              "param_nats": 45.858,
+              "struct_nats": 11.0,
+              "total_model_nats": 56.858
+            }
+          ]
+        }
+      },
+      {
+        "iter": 14,
+        "stage": "improve_model",
+        "proposal": "add_variance:x4^2 (conditional variance grows with |x4| (rho=0.224))",
+        "equation": "Y = +0.004 +1.566(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.990(\u00b10.03)*sin(2.28*x2-0.06) +3.302(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.497 +0.382*x4^2",
+        "dev_score": {
+          "nll_nats": 0.89101,
+          "nll_bits": 1.28546,
+          "mdl_nats": 290.267,
+          "mdl_per_sample": 0.96756,
+          "mse": 0.39741,
+          "r2": 0.84079,
+          "k_eff": 13.0,
+          "n_terms": 4.0,
+          "n_variance_terms": 1.0,
+          "param_nats": 42.582,
+          "struct_nats": 11.0,
+          "total_model_nats": 53.582
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 3,
+          "hypothesis_entropy_bits": 1.217,
+          "hypotheses": [
+            {
+              "name": "M14_var_square_x4",
+              "posterior_weight": 0.6704,
+              "equation": "Y = +0.004 +1.566(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.990(\u00b10.03)*sin(2.28*x2-0.06) +3.302(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.497 +0.382*x4^2",
+              "nll_nats": 0.89101,
+              "nll_bits": 1.28546,
+              "mdl_nats": 290.267,
+              "mdl_per_sample": 0.96756,
+              "mse": 0.39741,
+              "r2": 0.84079,
+              "k_eff": 13.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 42.582,
+              "struct_nats": 11.0,
+              "total_model_nats": 53.582
+            },
+            {
+              "name": "M14_var_square_x4_swap_x0_to_x1",
+              "posterior_weight": 0.2199,
+              "equation": "Y = +0.008 +1.583(\u00b10.03)*tanh(1.25*x1) +0.878(\u00b10.02)*x2*x3 +0.991(\u00b10.03)*sin(2.28*x2-0.06) +3.262(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.469 +0.374*x4^2",
+              "nll_nats": 0.89844,
+              "nll_bits": 1.29618,
+              "mdl_nats": 292.496,
+              "mdl_per_sample": 0.97499,
+              "mse": 0.40249,
+              "r2": 0.83876,
+              "k_eff": 13.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 42.582,
+              "struct_nats": 11.0,
+              "total_model_nats": 53.582
+            },
+            {
+              "name": "M14_var_square_x4_both_x0_x1",
+              "posterior_weight": 0.1097,
+              "equation": "Y = +0.004 +1.624(\u00b10.43)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.990(\u00b10.03)*sin(2.28*x2-0.06) +3.303(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8) -0.058(\u00b10.43)*tanh(1.25*x1)  |  log(sigma^2) = -1.497 +0.382*x4^2",
+              "nll_nats": 0.89086,
+              "nll_bits": 1.28525,
+              "mdl_nats": 293.888,
+              "mdl_per_sample": 0.97963,
+              "mse": 0.39743,
+              "r2": 0.84079,
+              "k_eff": 15.0,
+              "n_terms": 5.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 49.133,
+              "struct_nats": 13.0,
+              "total_model_nats": 62.133
+            }
+          ]
+        }
+      },
+      {
+        "iter": 17,
+        "stage": "post_experiment_update",
+        "equation": "Y = +0.000 +1.578(\u00b10.03)*tanh(1.25*x0) +0.882(\u00b10.02)*x2*x3 +0.977(\u00b10.03)*sin(2.28*x2-0.06) +3.304(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.459 +0.368*x4^2",
+        "dev_score": {
+          "nll_nats": 0.90494,
+          "nll_bits": 1.30556,
+          "mdl_nats": 302.507,
+          "mdl_per_sample": 0.97899,
+          "mse": 0.40205,
+          "r2": 0.83783,
+          "k_eff": 13.0,
+          "n_terms": 4.0,
+          "n_variance_terms": 1.0,
+          "param_nats": 42.828,
+          "struct_nats": 11.0,
+          "total_model_nats": 53.828
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 2,
+          "hypothesis_entropy_bits": 0.5138,
+          "hypotheses": [
+            {
+              "name": "M14_var_square_x4",
+              "posterior_weight": 0.8853,
+              "equation": "Y = +0.000 +1.578(\u00b10.03)*tanh(1.25*x0) +0.882(\u00b10.02)*x2*x3 +0.977(\u00b10.03)*sin(2.28*x2-0.06) +3.304(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.459 +0.368*x4^2",
+              "nll_nats": 0.90494,
+              "nll_bits": 1.30556,
+              "mdl_nats": 302.507,
+              "mdl_per_sample": 0.97899,
+              "mse": 0.40205,
+              "r2": 0.83783,
+              "k_eff": 13.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 42.828,
+              "struct_nats": 11.0,
+              "total_model_nats": 53.828
+            },
+            {
+              "name": "M14_var_square_x4_both_x0_x1",
+              "posterior_weight": 0.1147,
+              "equation": "Y = +0.000 +1.627(\u00b10.05)*tanh(1.25*x0) +0.884(\u00b10.02)*x2*x3 +0.977(\u00b10.03)*sin(2.28*x2-0.06) +3.306(\u00b10.38)*gate(x3>1.26 & x4>1.21; s=7.8) -0.061(\u00b10.05)*tanh(1.25*x1)  |  log(sigma^2) = -1.462 +0.370*x4^2",
+              "nll_nats": 0.90636,
+              "nll_bits": 1.3076,
+              "mdl_nats": 306.595,
+              "mdl_per_sample": 0.99222,
+              "mse": 0.40288,
+              "r2": 0.83749,
+              "k_eff": 15.0,
+              "n_terms": 5.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 49.417,
+              "struct_nats": 13.0,
+              "total_model_nats": 62.417
+            }
+          ]
+        }
+      },
+      {
+        "iter": 22,
+        "stage": "post_experiment_update",
+        "equation": "Y = -0.005 +1.584(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.980(\u00b10.03)*sin(2.28*x2-0.06) +3.323(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.471 +0.396*x4^2",
+        "dev_score": {
+          "nll_nats": 0.89666,
+          "nll_bits": 1.2936,
+          "mdl_nats": 304.385,
+          "mdl_per_sample": 0.96938,
+          "mse": 0.39707,
+          "r2": 0.83972,
+          "k_eff": 13.0,
+          "n_terms": 4.0,
+          "n_variance_terms": 1.0,
+          "param_nats": 42.961,
+          "struct_nats": 11.0,
+          "total_model_nats": 53.961
+        },
+        "pool_summary": {
+          "n_competing_hypotheses": 2,
+          "hypothesis_entropy_bits": 0.5237,
+          "hypotheses": [
+            {
+              "name": "M14_var_square_x4",
+              "posterior_weight": 0.8819,
+              "equation": "Y = -0.005 +1.584(\u00b10.03)*tanh(1.25*x0) +0.878(\u00b10.02)*x2*x3 +0.980(\u00b10.03)*sin(2.28*x2-0.06) +3.323(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8)  |  log(sigma^2) = -1.471 +0.396*x4^2",
+              "nll_nats": 0.89666,
+              "nll_bits": 1.2936,
+              "mdl_nats": 304.385,
+              "mdl_per_sample": 0.96938,
+              "mse": 0.39707,
+              "r2": 0.83972,
+              "k_eff": 13.0,
+              "n_terms": 4.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 42.961,
+              "struct_nats": 11.0,
+              "total_model_nats": 53.961
+            },
+            {
+              "name": "M14_var_square_x4_both_x0_x1",
+              "posterior_weight": 0.1181,
+              "equation": "Y = -0.004 +1.632(\u00b10.05)*tanh(1.25*x0) +0.880(\u00b10.02)*x2*x3 +0.981(\u00b10.03)*sin(2.28*x2-0.06) +3.325(\u00b10.39)*gate(x3>1.26 & x4>1.21; s=7.8) -0.060(\u00b10.05)*tanh(1.25*x1)  |  log(sigma^2) = -1.474 +0.397*x4^2",
+              "nll_nats": 0.89786,
+              "nll_bits": 1.29534,
+              "mdl_nats": 308.407,
+              "mdl_per_sample": 0.98219,
+              "mse": 0.3978,
+              "r2": 0.83943,
+              "k_eff": 15.0,
+              "n_terms": 5.0,
+              "n_variance_terms": 1.0,
+              "param_nats": 49.57,
+              "struct_nats": 13.0,
+              "total_model_nats": 62.57
+            }
+          ]
+        }
+      }
+    ],
+    "negative_findings": [
+      {
+        "iter": 3,
+        "type": "invented_discriminator_failed",
+        "invented": true,
+        "discriminator_name": "D1_MLPRawXY",
+        "family": "neural_mlp",
+        "representation": "raw_xy",
+        "succeeded": false,
+        "result": {
+          "name": "D1_MLPRawXY",
+          "family": "neural_mlp",
+          "representation": "raw_xy",
+          "dev_auroc": 0.5195,
+          "auroc_ci_low": 0.4746,
+          "auroc_ci_high": 0.5624,
+          "p_value": 0.2039,
+          "neg_control_auroc": 0.543,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 0.441,
+          "diagnostics": {
+            "primary_discrepancy_channel": "mean_mechanism",
+            "mean_residual_disc_corr": 0.0474,
+            "var_residual_disc_corr": 0.0584,
+            "tail_rate_real_gt2p5sd": 0.0067,
+            "tail_rate_gen_gt2p5sd": 0.01,
+            "top_discriminative_features": [
+              [
+                "x2",
+                1.424
+              ],
+              [
+                "x1",
+                1.4217
+              ],
+              [
+                "x3",
+                1.4166
+              ],
+              [
+                "x4",
+                1.4068
+              ],
+              [
+                "x5",
+                1.3252
+              ],
+              [
+                "y",
+                1.2956
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              2,
+              5,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "iter": 12,
+        "type": "invented_discriminator_failed",
+        "invented": true,
+        "discriminator_name": "D4_SpectralKernelMMDTest",
+        "family": "kernel_two_sample_statistical_test",
+        "representation": "standardized_joint_kernel_and_tail_ks",
+        "succeeded": false,
+        "result": {
+          "name": "D4_SpectralKernelMMDTest",
+          "family": "kernel_two_sample_statistical_test",
+          "representation": "standardized_joint_kernel_and_tail_ks",
+          "dev_auroc": 0.5257,
+          "auroc_ci_low": 0.4881,
+          "auroc_ci_high": 0.572,
+          "p_value": 0.06581,
+          "neg_control_auroc": 0.4946,
+          "neg_control_passed": true,
+          "succeeded": false,
+          "elapsed_s": 1.631,
+          "diagnostics": {
+            "primary_discrepancy_channel": "variance_or_tail",
+            "mean_residual_disc_corr": 0.0085,
+            "var_residual_disc_corr": 0.6372,
+            "tail_rate_real_gt2p5sd": 0.02,
+            "tail_rate_gen_gt2p5sd": 0.0167,
+            "top_discriminative_features": [
+              [
+                "1.2*z^2",
+                0.6372
+              ],
+              [
+                "x1",
+                0.2385
+              ],
+              [
+                "x0",
+                0.2344
+              ],
+              [
+                "x3",
+                0.0934
+              ],
+              [
+                "x4",
+                0.0588
+              ],
+              [
+                "1.5*z",
+                0.0085
+              ]
+            ],
+            "top_suspected_vars": [
+              4,
+              1,
+              0,
+              5
+            ],
+            "mmd2_dev": -0.00181,
+            "mmd_perm_p": 1.0,
+            "ks_z_stat": 0.1067,
+            "ks_abs_z_stat": 0.0733,
+            "two_sample_p_value": 0.06580849821915531
+          }
+        }
+      }
+    ],
+    "cost_ledger": {
+      "wall_clock_s": 106.363,
+      "model_fits": 57,
+      "discriminator_evals": 102,
+      "residual_audits": 9,
+      "experimental_observations_acquired": 56,
+      "replicate_measurements_acquired": 30,
+      "total_experimental_cost": 74.0,
+      "total_compute_cost_units": 24.2
+    },
+    "action_trajectory": [
+      {
+        "iter": 1,
+        "action": "extract_residual_structure",
+        "best_disc": "D0_LinearLogisticRawXY",
+        "best_auc": 0.4863,
+        "pool_entropy_bits": 1.441,
+        "n_train": 700
+      },
+      {
+        "iter": 2,
+        "action": "improve_model",
+        "best_disc": "D0_LinearLogisticRawXY",
+        "best_auc": 0.5194,
+        "pool_entropy_bits": 1.441,
+        "n_train": 700
+      },
+      {
+        "iter": 3,
+        "action": "invent_discriminator",
+        "best_disc": "D0_LinearLogisticRawXY",
+        "best_auc": 0.5136,
+        "pool_entropy_bits": 0.8847,
+        "n_train": 700
+      },
+      {
+        "iter": 4,
+        "action": "invent_discriminator",
+        "best_disc": "D1_MLPRawXY",
+        "best_auc": 0.495,
+        "pool_entropy_bits": 0.8847,
+        "n_train": 700
+      },
+      {
+        "iter": 5,
+        "action": "extract_residual_structure",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.6632,
+        "pool_entropy_bits": 0.8847,
+        "n_train": 700
+      },
+      {
+        "iter": 6,
+        "action": "improve_model",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.6763,
+        "pool_entropy_bits": 0.8847,
+        "n_train": 700
+      },
+      {
+        "iter": 7,
+        "action": "extract_residual_structure",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.6723,
+        "pool_entropy_bits": 1.4301,
+        "n_train": 700
+      },
+      {
+        "iter": 8,
+        "action": "improve_model",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.5876,
+        "pool_entropy_bits": 1.4301,
+        "n_train": 700
+      },
+      {
+        "iter": 9,
+        "action": "invent_discriminator",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.5664,
+        "pool_entropy_bits": 1.2675,
+        "n_train": 700
+      },
+      {
+        "iter": 10,
+        "action": "extract_residual_structure",
+        "best_disc": "D3_InteractionTailForest",
+        "best_auc": 0.6193,
+        "pool_entropy_bits": 1.2675,
+        "n_train": 700
+      },
+      {
+        "iter": 11,
+        "action": "improve_model",
+        "best_disc": "D3_InteractionTailForest",
+        "best_auc": 0.5744,
+        "pool_entropy_bits": 1.2675,
+        "n_train": 700
+      },
+      {
+        "iter": 12,
+        "action": "invent_discriminator",
+        "best_disc": "D3_InteractionTailForest",
+        "best_auc": 0.5595,
+        "pool_entropy_bits": 1.2636,
+        "n_train": 700
+      },
+      {
+        "iter": 13,
+        "action": "extract_residual_structure",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.6089,
+        "pool_entropy_bits": 1.2636,
+        "n_train": 700
+      },
+      {
+        "iter": 14,
+        "action": "improve_model",
+        "best_disc": "D3_InteractionTailForest",
+        "best_auc": 0.5489,
+        "pool_entropy_bits": 1.2636,
+        "n_train": 700
+      },
+      {
+        "iter": 15,
+        "action": "extract_residual_structure",
+        "best_disc": "D0_LinearLogisticRawXY",
+        "best_auc": 0.5326,
+        "pool_entropy_bits": 1.217,
+        "n_train": 700
+      },
+      {
+        "iter": 16,
+        "action": "simplify_model",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.5133,
+        "pool_entropy_bits": 1.217,
+        "n_train": 700
+      },
+      {
+        "iter": 17,
+        "action": "acquire_experimental_data",
+        "best_disc": "D1_MLPRawXY",
+        "best_auc": 0.5008,
+        "pool_entropy_bits": 1.217,
+        "n_train": 700
+      },
+      {
+        "iter": 18,
+        "action": "extract_residual_structure",
+        "best_disc": "D4_SpectralKernelMMDTest",
+        "best_auc": 0.5084,
+        "pool_entropy_bits": 0.5138,
+        "n_train": 727
+      },
+      {
+        "iter": 19,
+        "action": "simplify_model",
+        "best_disc": "D1_MLPRawXY",
+        "best_auc": 0.5045,
+        "pool_entropy_bits": 0.5138,
+        "n_train": 727
+      },
+      {
+        "iter": 20,
+        "action": "acquire_experimental_data",
+        "best_disc": "D4_SpectralKernelMMDTest",
+        "best_auc": 0.518,
+        "pool_entropy_bits": 0.5138,
+        "n_train": 727
+      },
+      {
+        "iter": 21,
+        "action": "extract_residual_structure",
+        "best_disc": "D3_InteractionTailForest",
+        "best_auc": 0.5249,
+        "pool_entropy_bits": 0.5138,
+        "n_train": 727
+      },
+      {
+        "iter": 22,
+        "action": "acquire_experimental_data",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.5503,
+        "pool_entropy_bits": 0.5138,
+        "n_train": 727
+      },
+      {
+        "iter": 23,
+        "action": "extract_residual_structure",
+        "best_disc": "D2_ResidualSpaceGBDT",
+        "best_auc": 0.4981,
+        "pool_entropy_bits": 0.5237,
+        "n_train": 742
+      },
+      {
+        "iter": 24,
+        "action": "simplify_model",
+        "best_disc": "D1_MLPRawXY",
+        "best_auc": 0.4924,
+        "pool_entropy_bits": 0.5237,
+        "n_train": 742
+      }
+    ]
+  }
+}

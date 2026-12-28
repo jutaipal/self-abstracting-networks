@@ -28,7 +28,7 @@ A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black 
      - $f_{\text{BB1}} \approx f_{\text{BB2}} \neq f_{\text{bio}}$ $\implies$ **`EXTRACTION_TARGET`** (mechanism is already in the data—code it into $G_{\text{bio}}/f_{\text{bio}}$).
      - $f_{\text{BB1}} \neq f_{\text{BB2}}$ or high `post_var` $\implies$ **`EXPERIMENT_TARGET`** (data is insufficient—use generative design to emit the exact MPRA / STARR-seq / CAP-SELEX / fiber-SELEX library that maximally reduces uncertainty for *both* models).
 
-4. **Expanded Target for Optimal Compression (see [`GENERAL_LEARNING_PRINCIPLE.md`](GENERAL_LEARNING_PRINCIPLE.md)):**
+4. **Expanded Target for Optimal Compression & Recursive Uncertainty-Aware Discovery (see [`GENERAL_LEARNING_PRINCIPLE.md`](GENERAL_LEARNING_PRINCIPLE.md) & [`RECURSIVE_DISCOVERY_DESIGN.md`](RECURSIVE_DISCOVERY_DESIGN.md)):**
    - Emptying the black box alone is necessary but **not sufficient** to guarantee an optimally compressed predictive model (it lacks explicit $L(M)$ compression pressure, can stop prematurely when black boxes are blind in sample-starved or rare-feature regimes, and tests IID mean/AUROC rather than full probabilistic and interventional sufficiency).
    - Toward a general optimally compressing learner/predictor (built on established MDL, prequential coding, causal invariance, library learning, and Bayesian EIG—no novelty claims):
      1. **Score total description length $L(\mathcal{L}) + L(M \mid \mathcal{L}) + L_{\text{obs+int}}(D \mid M)$** and run a **downward compression/refactoring pass** (merge, factor, prune, abstract into a soft reusable library $\mathcal{L}$) after extraction passes.
