@@ -474,6 +474,7 @@ def extract_gradient_patch_proposals(
     batch_size: int = 64,
     rng: Optional[np.random.Generator] = None,
     g_cur_fn: Optional[Callable[[torch.Tensor], torch.Tensor]] = None,
+    search_bin_margin: int = 0,
 ) -> list[np.ndarray]:
     """Open f_AI via 1st-order input gradients of the FUNCTIONAL DIVERGENCE (f_AI(X) - G(X))
     weighted by signed Delta_AI_win, and cluster aligned continuous attribution patches into
@@ -528,8 +529,8 @@ def extract_gradient_patch_proposals(
                 # Restrict to positions near active bins of this sequence
                 act_bins = np.where(w_mask[seq_i] > 0)[0]
                 for b_idx in act_bins:
-                    c0 = max(half, int(b_idx * bin_bp))
-                    c1 = min(seq_len - width + half, int((b_idx + 1) * bin_bp))
+                    c0 = max(half, int((b_idx - search_bin_margin) * bin_bp))
+                    c1 = min(seq_len - width + half, int((b_idx + 1 + search_bin_margin) * bin_bp))
                     if c1 <= c0:
                         continue
                     # Pick top 1-2 peak positions inside this bin (non-overlapping)
