@@ -1,0 +1,49 @@
+{
+  "elapsed_sec": 4.39,
+  "section1": {
+    "triples_verified": 10000,
+    "class_counts": {
+      "linearOrFlat": 150,
+      "upperHalfPlateau": 75,
+      "lowerHalfPlateau": 75,
+      "negPeak": 3197,
+      "posShoulder": 1633,
+      "posPeak": 3284,
+      "negShoulder": 1586
+    },
+    "gaussian_tail_class": "negShoulder",
+    "gaussian_bell_class": "posShoulder",
+    "exp_skirt_D_add": -18.0,
+    "exp_skirt_D_log": 4.440892098500626e-16,
+    "exp_skirt_mult_sq": 0.0
+  },
+  "section2": {
+    "n_mc_trials": 50000,
+    "bound_uniform": 0.55,
+    "max_mc_observed": 0.516399,
+    "exact_sharp_witness": 0.55,
+    "violations": 0,
+    "bound_nonuniform": 0.54,
+    "sharp_nonuniform": 0.54,
+    "detect_threshold": 1.1
+  },
+  "section3": {
+    "naive_linear_leakage": -0.9,
+    "barycentric_linear_err": 0.0,
+    "saddle_iso_lap": 0.0,
+    "saddle_dir_pos": 0.25,
+    "saddle_dir_neg": -0.25
+  },
+  "section4": {
+    "n_trials": 5000,
+    "alpha": 0.05,
+    "fwer_by_R": {
+      "R=15": 0.0,
+      "R=19": 0.0468,
+      "R=49": 0.034,
+      "R=99": 0.0436
+    },
+    "fwer_naive_unoptimized_null": 0.6706,
+    "fwer_silent_fallback": 1.0
+  }
+}

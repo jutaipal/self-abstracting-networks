@@ -1,0 +1,46 @@
+=== COMPILER VERSIONS ===
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Lake version 5.0.0-128a1e6 (Lean version 4.16.0)
+
+=== LAKE BUILD ===
+✔ [2589/2591] Built AutoseedTheory.Generalisation
+✔ [2590/2591] Built AutoseedTheory
+Build completed successfully.
+
+=== ZERO SORRY / ADMIT / AXIOM GREP ===
+ZERO occurrences of sorry, admit, or axiom in AutoseedTheory/
+
+=== AXIOM AUDIT (VerifyAxioms.lean) ===
+'AutoseedTheory.posPeak_iff_strictLocalMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.negPeak_iff_strictLocalMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.posShoulder_iff_strictMonotone_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.negShoulder_iff_strictMonotone_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.classification_unique_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.exponential_skirt_is_negShoulder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.gaussian_tail_and_bell_paradox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.multiplicative_square_vanishes_on_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.log_curv_vanishes_on_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.additive_concave_implies_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.barycentric_background_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.barycentric_noise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.background_noise_curv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.background_noise_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.guaranteed_detection_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.impossibility_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.smooth_feature_scale_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.rejection_not_mechanism_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.naive_nonuniform_linear_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.barycentric_vanishes_on_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.graph_laplacian_strict_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.graph_laplacian_strict_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.graph_laplacian_noise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.saddle_invisible_to_isotropic_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.classification_positive_affine_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.classification_negation_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.recursive_avg_pooling_erases_detectable_feature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AutoseedTheory.recursive_avg_pooling_loss_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.empPValue_rank_fwer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.min_replicates_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoseedTheory.silent_fallback_destroys_fwer' depends on axioms: [propext, Classical.choice, Quot.sound]
