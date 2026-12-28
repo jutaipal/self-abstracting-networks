@@ -16,3 +16,11 @@
 > then go on
 
 - **Resulting commit:** `meta-self-abstractor`: `dd1961e` (Meta-Round 4: A7 multi-scale degenerate-peel cracks Wall 1 & Wall 2 + cold M5 Domainome Wall 3)
+
+4. `2026-12-28T16:15:01Z`
+> can you look at the new FQW approach in the repo, would that help the self.abstractor?
+
+5. `2026-12-28T16:17:17Z`
+> OK, try it!
+
+- **Resulting commit:** `meta-self-abstractor`: `bc92355` (Meta-Round 5: Blind FQW-routed A8 cracks Wall 3 on M5 Domainome R2=0.548, M4 GRB2 r=0.9205, M1 R2=0.908, M2 R2=0.951)
