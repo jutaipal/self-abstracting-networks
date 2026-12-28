@@ -25,3 +25,8 @@ Separate proposal, confirmation and locked evaluation by independent units. Acco
 Can we recover a masked interaction invisible in all single-feature means, distinguish a search failure from exact observational ambiguity, and spend one new observation where it can change the answer?
 
 Before running the pilot, expect joint search to beat marginal screening, expect no observational method to resolve identical candidate columns with fair hidden identities, and expect deliberate disagreement to outperform random sampling when the generator permits it. A matched simple method may achieve all of this. Such a result would constrain the case for more complex machinery.
+
+## Research on particular-algorithm-objective
+
+- [Identifiability pilot](README.md) and [operator recovery](operator_recovery/README.md) cover evidence and reconstruction.
+- [Compression and search in Lean 4](compression/README.md) gives a stopping certificate for the combined model and residual cost, and an exact example of a search barrier. Preserve the feasibility constraints above. A simple solver given the decomposition tied the optimum with fewer average evaluations in the toy example.
