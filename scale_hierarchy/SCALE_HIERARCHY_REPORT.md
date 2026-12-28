@@ -636,6 +636,31 @@ Combining two goals in `scale_hierarchy/run_track_u_diverse_evoflow_counterfactu
   - **`CF2: Outer Botanical Clutter` (Causal B2 test — grafting flower modes onto the outer 2-cell ring while keeping the center cat blueprint untouched):** `CNN-Std` suffers a **`2.65×` larger logit shock** (`|Δlogit| = 1.824`, `ΔP = +0.006`, flip rate `12.5%`) than `MM-MWS-AS` (`|Δlogit| = 0.687`, `ΔP = +0.115`, flip rate `17.5%`).
   - **Honest Scientific Diagnostic:** `MM-MWS-AS`'s low downstream bandwidth keeps its logit perturbations **`1.8×–2.65×` smaller** than `CNN-Std`'s overconfident logits (explaining its lower catastrophic-error rate on extreme OOD/adversarial inputs), **yet** its decision flip rate is slightly higher (`35.0%` vs `17.5%` on CF1; `17.5%` vs `12.5%` on CF2) because its conservative calibrated logits sit closer to `0` and its global spatial pooling still averages outer botanical clutter into the feature vector — pointing directly to the next architectural step: **multi-level recursive continuous Autoseed (`V2 → V4 → IT`) with localized foreground masking (`FG_MASK`)**.
 
+---
+
+## Track V: Universal Recursive Multi-Level Continuous Autoseed (`V1 → V2 → V4 → IT`) + Null-Falsified `FG_MASK`
+
+Generalizing the Autoseed operator into a single domain-agnostic recursive functor (`scale_hierarchy/recursive_autoseed.py`, `scale_hierarchy/run_track_v_recursive_fgmask_generalisation.py`) where **every hierarchy level $\ell$** applies the **exact same unsupervised non-subtractive Riemannian shoulder discovery** against a level-matched structural null $\mathcal{N}_\ell$:
+- **Level 1 (`V1 → V2`):** Group-equivariant scattering (in 2D: `RI-MWS` + **exact `SO(2)`-invariant gauge-covariant radial-vs-tangential curvature** $\sum_q z_{\text{ori}}(u+re^{i\phi_q})e^{-2i\phi_q}$ distinguishing concentric eyes/faces from radial whiskers/pointed ears with zero learned weights; in 1D: complex Morlet scattering) vs. **FFT phase-scrambled null $\mathcal{N}_1$**.
+- **Level 2 (`V2 → V4`):** Equivariant spatial-constellation lifting (`SO(2)` circular harmonics $m=0,1,2$ + outer surround + relative dipole phase in 2D; directed order dipoles + co-occurrence in 1D) vs. **post-pooling tile-shuffled null $\mathcal{N}_2$** (exact same marginal `V2` activations and identical local smoothness, isolating pure multi-part constellation geometry).
+- **Level 3 (`V4 → IT`):** Recursive object-level constellation lifting (`8×8 → 4×4`) vs. **tile-shuffled `V4` null $\mathcal{N}_3$**.
+- **Null-Falsified Zero-Box `FG_MASK` + Competitive `LSE` Readout:** Spatially smoothed multi-level `V4 + IT` constellation excess generates a soft figure–ground mask $W_{\text{FG}}(u)$ with **zero bounding-box supervision**, paired with `FG_MASK`-weighted mean/std and competitive `LogSumExp` pooling (`191` supervised params vs `241,089` for `CNN-Std` — **`1,262×` lower supervised bandwidth**, `7,604` unsupervised mode/PCA params).
+
+### Four-Part Experimental Audit (`track_v_results/track_v_recursive_fgmask_generalisation.{json,pdf,png}`):
+1. **Cross-Modality Proof (`1D` Continuous Composite Motifs in `80%` Clutter):** On planted directed `Pulse_A → Pulse_B` streams vs. exact marginal-matched controls (same pulses reversed/separated), the **exact same engine** jumps from `Flat L1 = 0.639` → **`Recursive L1→L2 + FG_MASK = 0.924`** (`+0.285` AUC; `1D-CNN = 1.000`), and zero-box `FG_MASK_1D` localizes the hidden composite motif inside `80%` clutter **`87.3%`** of the time (`64.9%` mass in motif window vs `15.6%` uniform = **`4.16×`**).
+2. **Exact Track R Zero-Homology Scaling (`N = 100..2,400`, Grayscale `128×128`, All `795` Unseen-Breed Pets):**
+   - **Smashes Flat-MWS's `0.700` Ceiling at Every $N$:** `Flat MWS = 0.700` → `RM-NoFG = 0.734` → **`RM + FG_MASK = 0.757`** (`+0.057` AUC, **`Cat85 = 1.6%` vs `CNN 5.0%`** — `3.1×` lower catastrophic error!).
+   - **Beats `CNN-Std` Outright at Low $N$ & Extends `RM-Helper` to `N = 2,400`:** `N=100` (`RM+FG 0.655` vs `CNN 0.630`, `Helper 0.660`), `N=300` (`RM+FG 0.690` vs `CNN 0.618`, **`0.0%` cat err!**), `N=700` (`Helper 0.733` vs `0.727`), `N=1200` (`Helper 0.759` vs `0.746`), and **`N=2400` (`RM-Helper 0.847` vs `CNN 0.843`)**.
+   - **Hairless Sphynx (`100` Extreme Zero-Homology OOD Cats — Headline Win):** `Flat MWS = 0.611` → `RM-NoFG = 0.750` → **`RM + FG_MASK = 0.795` (beats `241k` `CNN-Std 0.783` outright with zero NN weights!)** while slashing catastrophic error **`13×` (`0.5%` vs `CNN 6.5%`)**; `RM-Helper = 0.804`.
+   - **`90°` Rotation (`795`):** `RM + FG_MASK` holds **`0.753`** vs `CNN-Std` collapse to `0.680` (**`+0.073`**, `Cat85 = 2.1%` vs `6.0%`).
+   - **Dense Fog (`795`):** `RM-NoFG` beats `CNN-Std` (`0.631` vs `0.602`); `RM + FG_MASK` cuts catastrophic error **`10×` (`4.9%` vs `47.5%`)**.
+   - **CNN-Transfer PGD (`ε = 0.02 / 0.04`):** `CNN-Std = 0.000` (`100%` cat err), `Flat MWS = 0.276 / 0.088`, **`RM + FG_MASK = 0.523 / 0.311` (`4.3% / 11.0%` cat err)**.
+   - **Honest Negative Result #1 (Direct White-Box PGD on Differentiable `RM-Autoseed`):** Under full white-box $\ell_\infty$ gradient access to `RM-Autoseed` itself (`ε = 0.02`), `RM + FG_MASK` drops to `AUC = 0.000` (`100%` cat err) — proving smooth scattering resists CNN-transfer attacks and natural OOD, NOT adaptive white-box gradient attacks without certified smoothing/abstention.
+3. **Paired RGB Counterfactuals (`64×64`, `n = 120` Held-Out Cats):**
+   - **Clean RGB Cat-vs-Dog AUC catches `241k` `PetRGBCNN64`:** `CNN = 0.819`, `Flat MWS = 0.778`, **`RM + FG_MASK = 0.816`** (within `0.003` AUC with zero NN weights!).
+   - **Real Oxford-102 Flower Border (`CF2`) & Honest Negative Result #2:** `RM + FG_MASK` achieves the **lowest `|Δlogit|` shock (`0.905` vs `CNN 0.948`, `Flat 1.280`)** and focuses `1.14×` onto the central cat (`64.3%` vs `56.2%` uniform), cutting flip rate vs Flat (`61.7% → 52.5%`), **yet** still flips more often than `CNN` (`25.0%`) and lags `CNN` on grayscale `B2 Flower Border` (`0.590` vs `0.678`) because unmasked `LSE` still sees peak flower border energy and `35.7%` of soft `FG_MASK` weight still leaks onto high-contrast flowers.
+4. **4-Kingdom Unsupervised Hierarchy (`Cats / Dogs / Humans / Flowers`, Zero Discovery Labels):** Single unsupervised `V1→V2→V4→IT` reaches `80.8%` (`RM-NoFG`) / `78.8%` (`RM+FG`) clean 4-way accuracy (vs `85.2%` 4-class RGB CNN) and **beats `CNN4` on `90°` Rotation OOD (`80.2%` vs `80.0%`)**, with visually confirmed zero-box `FG_MASK` locking onto cat/dog/human faces and blossoms while rotating identically with the subject.
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -718,4 +743,7 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_
 
 # Track U (4-Domain Oriented 27-ch EvoFlow + Paired Counterfactual Falsification, Print 18)
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_u_diverse_evoflow_counterfactuals.py
+
+# Track V (Universal Recursive Multi-Level Continuous Autoseed V1->V2->V4->IT + FG_MASK across 1D & 2D)
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_v_recursive_fgmask_generalisation.py
 ```
