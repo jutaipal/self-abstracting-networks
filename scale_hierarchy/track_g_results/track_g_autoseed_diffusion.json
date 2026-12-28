@@ -1,0 +1,59 @@
+{
+  "real_cat_prob": 0.222,
+  "n_autoseed_peaks": 5,
+  "n_part_patches": 5,
+  "pure_autoseed": {
+    "d_ai_auc": 1.0,
+    "cat_prob": 0.222,
+    "faithfulness_r": 1.0
+  },
+  "unseeded_12steps": {
+    "d_ai_auc": 0.824,
+    "cat_prob": 0.557,
+    "faithfulness_r": 0.0
+  },
+  "unseeded_18steps": {
+    "d_ai_auc": 0.864,
+    "cat_prob": 0.509,
+    "faithfulness_r": 0.0
+  },
+  "unseeded_50steps": {
+    "d_ai_auc": 0.62,
+    "cat_prob": 0.26,
+    "faithfulness_r": 0.0
+  },
+  "sdedit_sweep": {
+    "0.35": {
+      "n_steps": 12,
+      "d_ai_auc": 0.995,
+      "cat_prob": 0.703,
+      "faithfulness_r": 0.993
+    },
+    "0.5": {
+      "n_steps": 15,
+      "d_ai_auc": 0.974,
+      "cat_prob": 0.626,
+      "faithfulness_r": 0.983
+    },
+    "0.65": {
+      "n_steps": 18,
+      "d_ai_auc": 0.94,
+      "cat_prob": 0.528,
+      "faithfulness_r": 0.964
+    },
+    "0.8": {
+      "n_steps": 22,
+      "d_ai_auc": 0.893,
+      "cat_prob": 0.353,
+      "faithfulness_r": 0.9
+    }
+  },
+  "controllable_edit_corrs": [
+    0.984,
+    0.989,
+    0.975,
+    0.94,
+    0.99,
+    0.984
+  ]
+}

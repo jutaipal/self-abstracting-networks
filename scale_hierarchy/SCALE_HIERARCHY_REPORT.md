@@ -290,18 +290,51 @@ Directly implementing BOTH missing pieces from `adversarial-self-abstractor` on 
 
 ---
 
+## Track G: Pure Autoseed Generative Cats & Autoseed-Seeded Diffusion (SDEdit on RTX 3060)
+
+![Track G: Autoseed Generative Cats & Autoseed-Seeded Diffusion](track_g_results/track_g_autoseed_diffusion.png)
+
+### Method (`run_track_g_autoseed_diffusion.py`)
+
+1. **Ringing-Free Pure Autoseed Cat Generator (`G_autoseed`, Zero NN Weights):** Combines a 14-mode smooth probabilistic PCA cat eigen-manifold (`64×64`, trained on 1,000 Oxford-IIIT cats) with 5 Autoseed-discovered local contour/part patches and gentle $1/f$ micro-grain (eliminating Track F's wavy Gabor ringing).
+2. **Self-Contained 64×64 Cat Diffusion U-Net:** Trained on the exact same 1,000 real Oxford-IIIT cats (220 epochs, cosine schedule, EMA, 16×16 self-attention on RTX 3060; 188 real cats held out for independent `D_AI` critic evaluation).
+3. **Controlled SDEdit Sweep & Controllability Test:** Compares **Pure Autoseed (`0` NN steps)**, **Autoseed-Seeded Diffusion (`SDEdit`, `t0 = 0.35 → 0.80`, 12–22 DDIM steps)**, and **Unseeded DDIM from pure noise** (`12`, `18`, and `50` steps), plus 6 explicit spatial edits (`Shift Left/Center/Right`, `Zoom Out/In`, `Mirror Flip`) of a single Autoseed blueprint.
+
+### Quantitative Results (Track G)
+
+| Generation Method | DDIM Steps | `D_AI` Critic AUROC (↓ `0.50` = Real) | Cat-ness `P(Cat)` (Real=`0.222`, Dog=`0.084`) | Layout Faithfulness `r` to Seed (↑) |
+|---|---:|---:|---:|---:|
+| **Pure Autoseed `G_autoseed`** (zero NN) | 0 | `1.000` | `0.222` | `1.000` |
+| **Autoseed $\to$ Diffusion (`t0=0.35`)** | 12 | `0.995` | `0.703` | `0.993` |
+| **Autoseed $\to$ Diffusion (`t0=0.50`)** | 15 | `0.974` | `0.626` | `0.983` |
+| **Autoseed $\to$ Diffusion (`t0=0.65`)** | 18 | `0.940` | `0.528` | `0.964` |
+| **Autoseed $\to$ Diffusion (`t0=0.80`)** | 22 | `0.893` | `0.353` | `0.900` |
+| **Unseeded DDIM (from pure noise)** | 12 | `0.824` | `0.557` | `0.000` |
+| **Unseeded DDIM (from pure noise)** | 18 | `0.864` | `0.509` | `0.000` |
+| **Unseeded DDIM (from pure noise)** | **50** | **`0.620`** | `0.260` | `0.000` |
+| **Controllable 6-Edit Test (`t0=0.52`)** | 16 | — | — | **Mean `r = 0.977`** (`0.940–0.990`) |
+
+### Honest Assessment: Is Seeding Diffusion with Autoseed Helpful?
+
+- **What Pure Autoseed (`Row A`) actually looks like:** Without neural weights, unaligned 14-mode PCA + 5 Autoseed patches produces soft, grainy foreground silhouettes rather than crisp recognizable cats (`D_AI = 1.000`).
+- **Where Autoseed-Seeded Diffusion IS genuinely helpful (Controllability, `Row C`):** Editing an Autoseed blueprint's position, zoom, or reflection steers diffusion cleanly (**mean layout faithfulness `r = 0.977`**) while diffusion synthesizes fur, shading, and facial features (`Zoom In` renders a recognizable cat eye/muzzle directly onto the enlarged head blob).
+- **Where pixel-space SDEdit seeding is NOT helpful (Unconditional Realism / Speedup, `Row D`):** Starting from a blurry off-manifold pixel blueprint (`G_autoseed`) **hurts** `D_AI` photorealism (`0.893–0.974`) compared to unseeded DDIM from pure noise (`0.824` at 12 steps, `0.620` at 50 steps), because the diffusion model cannot fully erase the seed's low-frequency blurriness without raising `t0 → 1.0`. To combine Autoseed's structural control *without* hurting diffusion realism, the right architecture is **sparse structural conditioning** (ControlNet-style conditioning on Autoseed's discrete contour/part-constellation map) rather than noising a blurry pixel-space blueprint.
+
+---
+
 ## Reproducibility & Saved Artifacts
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:
 
 - **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`, `scale_hierarchy/gen_vision_asa.py`
-- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`
+- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`, `scale_hierarchy/run_track_g_autoseed_diffusion.py`
 - **Track A outputs:** `scale_hierarchy/track_a_results/track_a_cpu_hierarchy.json`, `track_a_brain_hierarchy.json`, `track_a_cpu_vs_brain.{pdf,png}`
 - **Track B outputs:** `scale_hierarchy/track_b_results/track_b_scale_images.json`, `track_b_scale_images.{pdf,png}`
 - **Track C outputs:** `scale_hierarchy/track_c_results/track_c_visual_constellations.json`, `track_c_visual_constellations.{pdf,png}`
 - **Track D outputs:** `scale_hierarchy/track_d_results/track_d_sim2_robustness.json`, `track_d_sim2_robustness.{pdf,png}`
 - **Track E outputs:** `scale_hierarchy/track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_e_vision_asa.json`, `track_e_vision_asa.{pdf,png}`
 - **Track F outputs:** `scale_hierarchy/track_f_results/track_f_generative_asa.json`, `track_f_generative_asa.{pdf,png}`
+- **Track G outputs:** `scale_hierarchy/track_g_results/track_g_autoseed_diffusion.json`, `track_g_autoseed_diffusion.{pdf,png}`
 
 ```bash
 # Track A (CPU netlists + biological connectomes + figure)
@@ -322,4 +355,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_e_vis
 
 # Track F (Generative Vision ASA: G0->G1->G2 synthesis, D_AI critics & CNN_right/f_white_wrong residual mining)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_f_generative_asa.py
+
+# Track G (Pure Autoseed Generative Cats & Autoseed-Seeded Diffusion SDEdit on RTX 3060)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_g_autoseed_diffusion.py
 ```
