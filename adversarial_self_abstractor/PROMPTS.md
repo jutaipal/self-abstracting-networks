@@ -62,3 +62,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 24. > OK, do we need more theory, or is this the learning theory, I mean all of it?
 
 25. > OK, add, and should we need to adapt the findings to the practical runner?
+
+26. > I want the theory because I think theory helps to push through the fog. So lets work on the theory more. Solve the easy parts, the, generate mission statements for the hard parts. Just meta our repos
