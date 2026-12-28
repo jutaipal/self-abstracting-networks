@@ -36,20 +36,28 @@ Map any candidate white-box / `ComposedAbstractionModel` computation DAG into a 
 2. **Behavioral & Derivative-Geometry Quotienting:** Extend `adversarial_self_abstractor/abstraction_discovery.py` (`quotient_operator_catalog` + `profile_blackbox_geometry`) to verify functional equivalence on a standardized domain-agnostic probe suite: two DAGs with matching standardized output behavior and matching `J/H` invariants (`locality`, `shift_equivariance`, `flip_invariance`, `interaction_ratio`, `hessian_rank1`, `hessian_sparsity`) merge into the same canonical equivalence class $[A]$.
 - **Tracked metadata per class:** canonical representative, syntactic alias count (how many surface forms collapsed into $[A]$), and internal code length $s([A])$.
 
-### Stage 2 — Surviving Graph Corpus & Dual Matched Nulls
+### Stage 2 — Surviving Graph Corpus & Triple Matched Nulls (Including FQW Fiber Projection Null!)
 Collect computation DAGs across diverse `ASA` runs, synthetic mechanism benchmarks (B1/B2/shift/reachability traps), and biological/vision/hardware domains:
 - **Observed Corpus ($\mathcal{G}_{\text{surv}}$):** Computation DAGs that pass full `ASA` falsification (validation NLL/MDL + zero-homology OOD + neutral-flank VEP clutter + catastrophic-error audits).
-- **Null 1 — Structural Null ($\mathcal{N}_{\text{struct}}$):** Arity- and type-preserving configuration-model rewirings of $\mathcal{G}_{\text{surv}}$ (identical to Track A's CPU/connectome null).
-- **Null 2 — Overfit / Failed-Falsification Null ($\mathcal{N}_{\text{fail}}$):** Computation DAGs that fit training data well **but fail** OOD, VEP clutter, or catastrophic-error gates. Requiring excess compression over $\mathcal{N}_{\text{fail}}$ filters out memorization idioms.
+- **Null 1 — FQW Fiber Projection Null ($\mathcal{N}_{\text{FQW-fiber}}$, Semantic / I/O-Preserving Null):**
+  Project canonical short **Finite Quotiented Wolfram (`FQW`)** equivalence classes $[A]$ upward into **longer algorithms of length $L$ that preserve the exact same input–output relationship** — the behavioral fiber $\mathcal{F}_L([A]) = \{ P : |P| = L,\; \mathrm{IO}(P) \equiv \mathrm{IO}([A]) \}$ — via two complementary mechanisms:
+  1. *Forward FQW Composition Quotienting (exact at medium length $d = 2, 3$):* Compose depth-2/3 DAGs from canonical `FQW` primitives (`Q_1`), quotient by probe-set I/O correlation (`|corr| >= 0.999` up to affine gauge), and directly measure the **empirical fiber probability** $p_{\text{FQW}}(L; [A]) = |\mathcal{F}_L([A])| / |\mathcal{P}_L|$ (exact simplicity-bias null!) and the **minimal representative** $P^*([A]) = \arg\min_{P \in [A]} |P|$.
+  2. *Backward Semantics-Preserving Fiber Expansion (scalable to arbitrary length $L \gg 3$):* Starting from a short canonical FQW core $P^*([A])$ of length $L_0 < L$, run a randomized neutral-rewrite walk (identity/gauge insertions, parallel branch splits $W = W_1 + W_2$, low-rank serial factorizations, symmetry unfoldings, equivalent re-parenthesizations) verified at every step on the I/O probe set (`|corr| >= 0.999`) until length reaches $L$.
+  - **What $\mathcal{N}_{\text{FQW-fiber}}$ buys us that rewiring cannot:**
+    - *Cancels algorithmic simplicity bias:* normalizes observed usage $f([A])$ against the FQW fiber measure $p_{\text{FQW}}(L; [A])$ so I/O behaviors that happen to be easy for random longer programs to hit are not mistaken for genuine discoveries — while **low-fiber (algorithmically rare) classes that still strictly compress multiple tasks** stand out cleanly.
+    - *Cancels I/O-forced & bloat sub-motifs:* a sub-DAG motif $M$ is only certified if it compresses $\mathcal{G}_{\text{surv}}$ strictly more than length-matched I/O-equivalent expansions in $\mathcal{N}_{\text{FQW-fiber}}(L, [G])$.
+    - *Exact downward compression:* any observed $P_{\text{obs}} \in \mathcal{F}_L([A])$ with $|P^*([A])| < |P_{\text{obs}}|$ compresses immediately via $P_{\text{obs}} \mapsto P^*([A])$.
+- **Null 2 — Structural Rewiring Null ($\mathcal{N}_{\text{struct}}$):** Arity- and type-preserving configuration-model rewirings of $\mathcal{G}_{\text{surv}}$ (identical to Track A's CPU/connectome null, controlling pure graph-degree topology).
+- **Null 3 — Overfit / Failed-Falsification Null ($\mathcal{N}_{\text{fail}}$):** Computation DAGs that fit training data well **but fail** OOD, VEP clutter, or catastrophic-error gates. Requiring excess compression over $\mathcal{N}_{\text{fail}}$ filters out memorization idioms.
 
 ### Stage 3 — Hierarchical RG Graph-Compression Discovery (`autoseed_algo`)
 Run **Track A's Hierarchical RG Graph Autoseed** (enhanced with **non-subtractive shoulder search** so abundant shallow compressors cannot mask rare deep compressors) on the equivalence-quotiented DAG corpus $\mathcal{G}_{\text{surv}}$:
-- **Admissibility Gate (both required):**
+- **Admissibility Gate (all required):**
   1. Strict graph compression: $\Delta L_{\text{graph}}([A]) > 0$ (zero incompressible algos kept).
-  2. Empirical null excess: $p_{\text{emp}}([A]) \le \alpha$ against both $\mathcal{N}_{\text{struct}}$ and $\mathcal{N}_{\text{fail}}$.
+  2. Empirical null excess: $p_{\text{emp}}([A]) \le \alpha$ against **$\mathcal{N}_{\text{FQW-fiber}}$**, $\mathcal{N}_{\text{struct}}$, and $\mathcal{N}_{\text{fail}}$.
 - **Recursive RG Coarsening:** Contract accepted Level-1 compressing classes into macro-nodes and repeat to discover Level-2 / Level-3 hierarchical algorithmic motifs (analogous to `Half-Adder -> Full-Adder -> 2-bit slice` in Track A).
 - **Record per certified class $[A] \in \mathcal{L}$:**
-  - Frequency of use $f([A]) = n([A]) / |\mathcal{G}_{\text{surv}}|$,
+  - Observed usage frequency $f([A]) = n([A]) / |\mathcal{G}_{\text{surv}}|$ **and** FQW fiber null probability $p_{\text{FQW}}([A])$ (giving both empirical rarity $1/f([A])$ and algorithmic rarity $1/p_{\text{FQW}}([A])$!),
   - Per-occurrence compression $s_{\text{net}}([A]) = \Delta L_{\text{graph}}([A]) / n([A])$,
   - Total compression $\Delta L_{\text{graph}}([A])$,
   - Historical **post-peeling lift** $\hat{U}([A] \mid \mathcal{C}_{\text{common}})$ on residual NLL, tail-95% NLL, catastrophic error, and B2 clutter after common classes have already fired,
@@ -57,10 +65,10 @@ Run **Track A's Hierarchical RG Graph Autoseed** (enhanced with **non-subtractiv
 
 ### Stage 4 — Two-Phase `reasoning_helper` Integration in `proposer_router.py` (`EKI` + `FQW`)
 Keep `ASA`'s reversible MDL acceptance gate completely intact, and upgrade only the **prior library & proposal order**:
-- **Phase A (Fast Bulk Peeling):** Run `Tier 0 (simple)` + high-frequency compressing classes ($f([A]) \ge f_{\text{hi}}$) first to clear bulk variance cheaply and expose the true residual $r = Y - f_{\text{common}}(X)$ and AI-advantage weight $w_{\text{adv}}(x_i)$.
+- **Phase A (Fast Bulk Peeling):** Run `Tier 0 (simple)` + high-frequency / high-fiber compressing classes first to clear bulk variance cheaply and expose the true residual $r = Y - f_{\text{common}}(X)$ and AI-advantage weight $w_{\text{adv}}(x_i)$.
 - **Phase B (Rare-Compressor Exploration):** Once Phase A plateaus (validation NLL still above noise floor, or catastrophic-error / OOD / B2 clutter remains), rank remaining certified graph-compressing classes $[A] \in \mathcal{L}$ by:
 
-$$\text{Priority}([A] \mid r) \;\propto\; \underbrace{\mathbb{I}[\Delta L_{\text{graph}}([A]) > 0 \;\wedge\; p_{\text{emp}} \le \alpha]}_{\text{strictly compressing \& non-null}} \cdot \underbrace{\frac{s_{\text{net}}([A])}{(f([A]) + \tau)^\gamma}}_{\text{deep \& rare compressor bonus}} \cdot \underbrace{\text{Sim}\!\big(\text{geom}([A]),\, \text{profile}_{J,H}(r)\big)}_{\text{residual } J/H \text{ match}} \cdot \underbrace{\hat{U}([A] \mid \mathcal{C}_{\text{common}})}_{\text{post-peeling yield}}$$
+$$\text{Priority}([A] \mid r) \;\propto\; \underbrace{\mathbb{I}[\Delta L_{\text{graph}}([A]) > 0 \;\wedge\; p_{\text{emp}} \le \alpha]}_{\text{strictly compressing \& non-null}} \cdot \underbrace{\frac{s_{\text{net}}([A])}{(f([A]) + \tau)^\gamma \cdot (p_{\text{FQW}}([A]) + \tau_0)^\beta}}_{\text{deep, rare-use \& low-fiber compressor bonus}} \cdot \underbrace{\text{Sim}\!\big(\text{geom}([A]),\, \text{profile}_{J,H}(r)\big)}_{\text{residual } J/H \text{ match}} \cdot \underbrace{\hat{U}([A] \mid \mathcal{C}_{\text{common}})}_{\text{post-peeling yield}}$$
 
 - **Soft Reversible MDL Acceptance Gate:** Every proposed class is injected as a soft `EKIPrior` and accepted **only** if it lowers full two-part MDL $L(\mathcal{L}) + L(M \mid \mathcal{L}) + L_{\text{obs+int}}(D \mid M)$ on validation without regressing OOD/clutter/catastrophic error. Bad priors are rejected cleanly (zero forced transfer).
 
@@ -68,12 +76,13 @@ $$\text{Priority}([A] \mid r) \;\propto\; \underbrace{\mathbb{I}[\Delta L_{\text
 Evaluate under a **strict Zero-Homology Task Split** (preventing meta-homology leakage):
 - **Meta-Train Task Families (mine $\mathcal{L}$):** Synthetic sequence/motif syntax, reachability-trap factorizations, and 1D shift/clutter tasks (with planted rare deep algorithmic mechanisms alongside abundant shallow ones).
 - **Held-Out Unseen Meta-Test Task Families (evaluate $\mathcal{L}$):** Unseen domains/mechanism combinations (e.g., 2D vision shifts/clutter/Fog-0.88 norm collapse, unseen protein/VEP interaction structures).
-- **Five Head-to-Head Controls (equal proposal/compute budget):**
+- **Six Head-to-Head Controls (equal proposal/compute budget):**
   1. `FQW-flat` (no learned prior — baseline),
-  2. `Unfiltered-Library` (keeps incompressible $n=1$ algos — tests whether the strict compression gate prevents bloat & slows search),
+  2. `Unfiltered-Library` (keeps incompressible $n=1$ algos — tests whether the strict compression gate prevents bloat),
   3. `Freq-Prior` (standard DreamCoder/Stitch frequency-weighted prior — favors common algos),
   4. `No-Equivalence Rarity` (rarity-weighted *without* Stage 1 equivalence quotienting — tests aliasing failure),
-  5. **`autoseed_algo`** (Equivalence + Strict Graph Compression $\Delta L_{\text{graph}} > 0$ + Dual Null + Rarity-Prioritized Phase B).
+  5. `Rewiring-Only Null` (omits $\mathcal{N}_{\text{FQW-fiber}}$ — tests whether simplicity bias and I/O-forced bloat leak spurious motifs),
+  6. **`autoseed_algo`** (Equivalence + Strict Graph Compression $\Delta L_{\text{graph}} > 0$ + **FQW Fiber Projection Null** $\mathcal{N}_{\text{FQW-fiber}}$ + Rarity-Prioritized Phase B).
 - **Primary Scoreboard Metrics:**
   - Rounds / compute to recover **rare & reachability-trapped mechanisms** (B1),
   - Locked-test NLL, **Tail-95% NLL**, and **Catastrophic Error Rate (`|y - p| > 0.85`)**,
