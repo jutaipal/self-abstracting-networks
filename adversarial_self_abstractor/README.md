@@ -102,6 +102,17 @@ Official Sahu et al. (2022) Zenodo 5101420 GP5d 170-bp random enhancers (`GRE1&2
 
 ---
 
+### Track 3: Protein Domain DMS (`protein_dms/` — First-Principles Portfolio $\to$ Falsify $\to$ Compose)
+
+Standalone 20-AA protein domain DMS package in [`protein_dms/`](protein_dms/README.md) with zero-leakage mutational-order splitting (train: WT + 85% singles + fraction of doubles; test: unseen doubles + all triples), two diverse black boxes (`ProteinDilatedCNN` + WT-delta mutation-set `ProteinAttentionNet`), Residual Black-Box Hunter (`r_BB`), and a 4-model statistical-mechanics portfolio (`H1` additive, `H2` two-state Boltzmann folding, `H3` three-state folding+binding, `H4` additive + 3D contacts) composing into `H5`.
+
+On a 56-aa globular domain benchmark with 3-state folding+binding + 5 hidden long-range tertiary 3D-contact couplings ([`runs/protein_dms_track1_v2/protein_dms_track1_summary.json`](runs/protein_dms_track1_v2/protein_dms_track1_summary.json)):
+- **Black-box baselines:** `f_BB1` (Dilated CNN) test $r = 0.9039$ (unseen triples `0.8742`), `f_BB2` (Mutation-Set Transformer) test $r = 0.9040$ (unseen triples `0.8918`), ensemble `0.9185`.
+- **Biophysical Portfolio $\to$ Compose:** `H1` (`0.8730`) $\to$ `H2` (`0.9152`) $\to$ `H3` (`0.9318`) $\to$ **`H5_composed` (`0.9632`, unseen doubles `0.9725`, unseen triples `0.9523`, +0.059 over both black boxes!)**, recovering 3/5 true hidden contacts as the top-3 residual-ranked pairs in Round 1 and reducing residual black-box variance remaining to **`0.0001`**.
+- **Active Protein DMS Design Cycle** (`singles + 250 doubles` $\to$ `+350`): Strong-Inference + Dual-Disagreement designed doubles improved `f_bio` by **`+0.0203`** (vs `-0.0003` random) and `f_BB2` Transformer by **`+0.0384`** (vs `+0.0218` random, **1.8×** larger neural gain).
+
+---
+
 ## Open Walls & Clues for Next Iteration (per `AGENTS.md`)
 
 1. **Closing the remaining `0.7504` `Gap 1` on Sahu 80-bp (`Real vs keep_features`):**

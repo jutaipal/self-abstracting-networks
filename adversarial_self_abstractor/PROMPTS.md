@@ -35,4 +35,8 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 
 11. > OK,  fix this please
 
-12. > OK, is it better to start from literature search? I would think best would be indepedent discovery, with collegial rule, so if it discovers something already known, cite it in the report. be careful in adapting published works, this can bias direction. my colleague said, "I dont read papers, I write them". That is bit brash, but has a point. If we indepently, from first principles arrive at a known direction, this is better than taking what is known. Can you add this. But collegial is key for science also, so even if independently discovered, we should cite prior art. Prior theory can also be useful, but is already embedded in LLMs so tends to be specialist
+12. > OK, and is the structure now flexible, so if I want to run it for DMS data on proteins, does it adapt well? should the model generate ensebles of biophysical models first when booting a new research area?
+
+13. > OK, is it better to start from literature search? I would think best would be indepedent discovery, with collegial rule, so if it discovers something already known, cite it in the report. be careful in adapting published works, this can bias direction. my colleague said, "I dont read papers, I write them". That is bit brash, but has a point. If we indepently, from first principles arrive at a known direction, this is better than taking what is known. Can you add this. But collegial is key for science also, so even if independently discovered, we should cite prior art. Prior theory can also be useful, but is already embedded in LLMs so tends to be specialist
+
+14. > OK, can we now build some early stuff for the DMS on protein domains?

@@ -6,3 +6,7 @@ timestamp	run_name	dataset	task	iter	n_motifs	real_vs_bio_cnn_auc	real_vs_bio_k6
 2026-12-28T11:19Z	sahu_track2b_activity	GP5d_ranEnh_170bp	activity	0	1	NA	NA	NA	NA	NA	NA	AUC=0.5450	AUC=0.4902	NA	baseline	N=12k reservoir-sampled; biophys beats both CNNs by +0.055
 2026-12-28T11:53Z	cli_test_sahu_iter1	a_signal.seq	binding	0	14	0.8684	0.5801	0.8099	0.5903	0.5472	0.8029	NA	NA	NA	baseline	pos_bg=False,bg_k=1,adm=0
 2026-12-28T11:54Z	cli_test_sahu_iter1	a_signal.seq	binding	1	14	0.7499	0.5619	0.7604	0.5264	0.5532	0.734	NA	NA	NA	enable_position_specific_bg	pos_bg=True,bg_k=1,adm=0
+2026-12-28T12:37Z	protein_dms_track1	Synthetic56aaDMS	dms_protein	0	0	NA	NA	NA	NA	NA	NA	r=0.8724	r=0.9296	0.0579	H1_additive_flat	flat (L,20) table baseline; d2=0.8995, d3=0.8600
+2026-12-28T12:37Z	protein_dms_track1	Synthetic56aaDMS	dms_protein	1	5	NA	NA	NA	NA	NA	NA	r=0.9339	r=0.9296	0.0022	H5_composed_flat	3-state + 5 pairs (flat table); beats f_BB1(0.9124) & f_BB2(0.9296)
+2026-12-28T12:42Z	protein_dms_track1_v2	Synthetic56aaDMS	dms_protein	0	0	NA	NA	NA	NA	NA	NA	r=0.8730	r=0.9040	NA	H1_additive_phys	hierarchical AA-physics + residue residual; d2=0.8887, d3=0.8587
+2026-12-28T12:42Z	protein_dms_track1_v2	Synthetic56aaDMS	dms_protein	1	5	NA	NA	NA	NA	NA	NA	r=0.9632	r=0.9040	0.0001	H5_composed_phys	3-state + 5 pairs (3/5 true contacts in top-3); d2=0.9725, d3=0.9523; active design +0.0203 bio / +0.0384 Attn vs -0.0003 / +0.0218 random

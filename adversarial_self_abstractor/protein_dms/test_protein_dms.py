@@ -1,0 +1,86 @@
+"""Fast unit tests for protein_dms encoding, biophysical hypotheses, and residual hunter."""
+import sys
+from pathlib import Path
+import numpy as np
+
+_SAN_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(_SAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(_SAN_ROOT))
+
+from adversarial_self_abstractor.protein_dms.encoding import (
+    AA_ALPHABET,
+    apply_mutations,
+    encode_aa_onehot,
+    hamming_orders,
+    parse_mutant_code,
+    seq_to_mutant_code,
+    split_dms_mutational_order,
+)
+from adversarial_self_abstractor.protein_dms.models_biophys import (
+    AdditiveEnergyModel,
+    ComposedThermodynamicContactModel,
+    ThreeStateFoldingBindingModel,
+    TwoStateThermodynamicModel,
+)
+from adversarial_self_abstractor.protein_dms.models_e2e import (
+    ProteinAttentionNet,
+    ProteinDilatedCNN,
+    predict_protein_nn,
+    train_protein_nn,
+)
+
+
+def test_mutant_parsing_and_zero_leakage_split():
+    wt = "ACDEFGHIKLMNPQRSTVWY"
+    s = parse_mutant_code("A1V:D3E", wt)
+    assert s[0] == "V" and s[2] == "E"
+    assert seq_to_mutant_code(s, wt) == "A1V:D3E"
+    assert encode_aa_onehot([wt, s]).shape == (2, 20, 20)
+
+    # Verify zero sequence overlap between train/val/test and all triples in test
+    rng = np.random.default_rng(0)
+    seqs = [wt]
+    for i in range(20):
+        seqs.append(apply_mutations(wt, [(i, AA_ALPHABET[(i + 1) % 20])]))
+    for k in range(40):
+        i, j = rng.choice(20, size=2, replace=False)
+        seqs.append(apply_mutations(wt, [(int(i), AA_ALPHABET[(int(i) + 2) % 20]), (int(j), AA_ALPHABET[(int(j) + 3) % 20])]))
+    for k in range(10):
+        ps = rng.choice(20, size=3, replace=False)
+        seqs.append(apply_mutations(wt, [(int(p), AA_ALPHABET[(int(p) + 4) % 20]) for p in ps]))
+    y = rng.normal(size=len(seqs))
+    sp = split_dms_mutational_order(seqs, y, wt, seed=0)
+    tr_set, va_set, te_set = set(sp["train"][0]), set(sp["val"][0]), set(sp["test"][0])
+    assert not (tr_set & va_set) and not (tr_set & te_set) and not (va_set & te_set)
+    assert (sp["train"][2] < 3).all() and (sp["val"][2] < 3).all()
+    assert (sp["test"][2] == 3).sum() == 10
+
+
+def test_biophys_portfolio_and_blackbox_smoke():
+    wt = "MQYKLILNGKTLKGETTTEAVD"
+    rng = np.random.default_rng(3)
+    seqs = [wt]
+    for i in range(len(wt)):
+        for k in range(1, 5):
+            seqs.append(apply_mutations(wt, [(i, AA_ALPHABET[(i + k) % 20])]))
+    for _ in range(100):
+        i, j = rng.choice(len(wt), size=2, replace=False)
+        seqs.append(apply_mutations(wt, [(int(i), AA_ALPHABET[(int(i) + 1) % 20]), (int(j), AA_ALPHABET[(int(j) + 2) % 20])]))
+    y = rng.normal(size=len(seqs))
+    tr_s, va_s = seqs[:140], seqs[140:]
+    tr_y, va_y = y[:140], y[140:]
+
+    for mod in (
+        AdditiveEnergyModel(wt),
+        TwoStateThermodynamicModel(wt),
+        ThreeStateFoldingBindingModel(wt),
+        ComposedThermodynamicContactModel(wt, active_pairs=[(2, 15)], three_state=True),
+    ):
+        mod.fit_dms(tr_s, tr_y, va_s, va_y, epochs=15, lr=0.05)
+        p = mod.predict(va_s)
+        assert p.shape == (len(va_s),) and np.all(np.isfinite(p))
+
+    m1, _ = train_protein_nn(ProteinDilatedCNN(hidden=16), tr_s, tr_y, va_s, va_y, epochs=2, batch_size=32)
+    m2, _ = train_protein_nn(ProteinAttentionNet(seq_len=len(wt), wt_seq=wt, d_model=16, n_heads=2, n_layers=1), tr_s, tr_y, va_s, va_y, epochs=2, batch_size=32)
+    assert predict_protein_nn(m1, va_s).shape == (len(va_s),)
+    assert predict_protein_nn(m2, va_s).shape == (len(va_s),)
