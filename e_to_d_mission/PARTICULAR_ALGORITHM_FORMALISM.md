@@ -14,7 +14,28 @@
    Throughout this repository, "predictive performance" is shorthand for **generalisable predictive performance** (true out-of-sample, homology-clean, observational + interventional predictive fidelity—i.e., signal fit *minus* overfitting / noise memorization), never training fit or homology-leaked IID accuracy.
 3. **The Predictor-vs.-Search Memorization Duality (Critical Distinction):**
    - **For the *predictive* algorithm $a^*$:** Memorization of finite-sample noise is overfitting. $a^*$ must compress away unsupported high-dimensional degrees of freedom while retaining statistically supported general rules and genuine rare particulars.
-   - **For the *search / discovery* algorithm $\mathcal{S}$:** Memorization is **essential**. To avoid re-exploring falsified paths, forgetting dormant sub-threshold signals until dominant effects are peeled away, or repeating redundant experiments, $\mathcal{S}$ should maintain an explicit memorizing evidence ledger (provenance, rejected edits, conditioning contexts, and lookup caches) **strictly separated** from the executable predictor $a^*$.
+   - **For the *search / discovery* algorithm $\mathcal{S}$:** Memorization is **essential**. To avoid re-exploring falsified paths, forgetting dormant sub-threshold signals until dominant effects are peeled away, or repeating redundant experiments, $\mathcal{S}$ should maintain an explicit memorizing evidence ledger (provenance, rejected edits, conditioning contexts, counterexamples, and lookup caches) **strictly separated** from the executable predictor $a^*$.
+
+### 1b. Exact Memorization Taxonomy: Correlates, Temporary Scaffold Collapse & Counterexamples
+
+Because "memorization" conflates three mathematically distinct operations, future models must obey three exact rules:
+
+1. **The 3×3 Memorization Rule (Noise vs. Repeatable Correlates vs. Causal Mechanisms):**
+
+   | What is being memorized | Search / Discovery Engine ($\mathcal{S}$, Ledger $\mathcal{M}$) | Non-Causal IID Predictor *(stationary correlates)* | Causal / Interventional Predictor ($a^*$) |
+   |---|---|---|---|
+   | **Irreducible noise $\eta_i$** | Audit/provenance only | **Not OK** *(overfitting)* | **Not OK** *(overfitting + Robinson bias)* |
+   | **Repeatable correlates / confounders $z_{\text{corr}}$** | **OK / essential** *(cache, index)* | **OK** *(valid under stationary IID)* | **Not OK** unconstrained *(credit theft: `homology_leakage` `0/20`, Fiber-seq Wall 5)*; **OK *only*** if cross-fitted & quarantined as a deconfounder (`ModDrop` / Double-ML) |
+   | **Genuine causal mechanisms & particulars** | **OK / essential** | **OK** | **Required** |
+
+2. **Temporary Correlate Memorization $\to$ Annealed Collapse (Expand $\to$ Transfer $\to$ Contract):**
+   Temporarily memorizing correlates *during training* is formally valuable when structured as a dissolving scaffold:
+   $$\hat{o}(t) \;=\; f_{\text{causal}}(x) \;+\; \beta(t)\, g_{\text{mem}}(z_{\text{corr}})$$
+   - *Phase 1 (Temporary memorization, $\beta \approx 1$):* $g_{\text{mem}}$ rapidly absorbs strong correlates ($z_{\text{corr}}$), reducing residual variance (deconfounding) and opening a smooth convex-loss bridge (`wormhole_midpoint_loss_no_barrier`) across reachability traps.
+   - *Phase 2 (Guided collapse, $\beta(t) \to 0$ or `ModDrop` $p_{\text{drop}}(t): 0 \to 1$):* Gradually penalizing/annealing $g_{\text{mem}}$ (or extracting mechanisms from $g_{\text{mem}}$ into $f_{\text{causal}}$ before contracting) forces causal structure to migrate into the compact pathway $f_{\text{causal}}(x)$ while non-causal shortcuts and row-level noise dissolve. **Invariant:** collapse must be *gradual* or distillation-guided; abrupt deletion while $f_{\text{causal}} \approx 0$ discards the transfer and resets $f_{\text{causal}}$ to cold start.
+
+3. **Counterexample Memory (Falsification Bank in $\mathcal{M}$):**
+   Memorizing **statistically supported (replicated or interventional) counterexamples** (*ick* witnesses $(x^*, o^*)$) inside the search ledger $\mathcal{M}$ is formally valuable and high-leverage: a single verified counterexample eliminates an entire class of false hypotheses (`active_query_strictly_shrinks_version_space`) and prevents $\mathcal{S}$ from oscillating back to already-falsified models—even when $(x^*, o^*)$ is too rare to move bulk IID loss. **Noise safeguard:** because individual observations contain random noise $\eta_i$, unverified single-draw outliers must be weighted by SNR/replicate support rather than treated as noiseless hard falsifiers (preventing false rejection of $a^*$).
 
 ---
 
