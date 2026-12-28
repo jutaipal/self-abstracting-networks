@@ -56,3 +56,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 21. > can you write the report in less dense prose, so that a general reader would understand the main points, and a specialist the new discoveries? add this to the repo instructions for reports, I like 3 or 4 page PDF with this structure, figures in Nature style. redo the pdf please
 
 22. > add also that style should be familiar to domain experts to the instruction
+
+23. > OK, can you do the math and lean4 now. Specifically, can you show that the adversarial self abstractor is optimal in the general case, and the loop cannot be compressed to simpler self-abstracting forms except in special cases. This could be right intuitively, if not find path forward from the theory

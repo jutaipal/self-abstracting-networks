@@ -21,6 +21,7 @@ A closed-loop framework pitting **end-to-end generative & predictive neural mode
   - Autonomous E2E-fed error detectors (attribution-weighted missing motif extraction, ADM adjacent-dinucleotide MI/$G$-test, spacing/orientation/co-occurrence JS, anchor/TSS JS, affinity KS) with reversible validation gating.
   - `advise_optimal_experiments`: ranked assay recommendations + generatively designed oligo libraries.
 - [`MISSION.md`](MISSION.md) & [`GENERAL_LEARNING_PRINCIPLE.md`](GENERAL_LEARNING_PRINCIPLE.md): target emptying criteria, plus an audit (with established prior-art citations and no novelty claims) of the seven extensions required to expand adversarial self-abstraction into a general optimally compressing learner/predictor (explicit MDL $L(M) + L(D \mid M)$ + downward compression, noise-floor / direct-residual checks against black-box blindness, proper NLL + interventional gating, non-local search, library reuse, and Batch EIG).
+- [`THEORY_OPTIMALITY_AND_IRREDUCIBILITY.md`](THEORY_OPTIMALITY_AND_IRREDUCIBILITY.md) & [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbstractor.lean): 16 compiler-verified pure Lean 4.37.1 theorems (zero `sorry`, standard axioms only) proving 3 counterexamples to basic one-way ASA, conditional global MDL optimality of Bidirectional ASA (BASA), 4 loop-irreducibility theorems, and 4 exact special-case collapse theorems.
 - [`PROMPTS.md`](PROMPTS.md): verbatim user prompts per `AGENTS.md`.
 - [`test_adversarial_self_abstractor.py`](test_adversarial_self_abstractor.py): unit/smoke tests (`2/2` passing).
 
