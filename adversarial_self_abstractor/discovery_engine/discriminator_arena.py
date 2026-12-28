@@ -497,19 +497,183 @@ class SpectralKernelTwoSampleDiscriminator(BaseDiscriminator):
         return s_real, s_gen, diag
 
 
+class ResidualSpaceNeuralMLPDiscriminator(BaseDiscriminator):
+    """Stage 5 invented discriminator: neural MLP operating in standardized residual + variance space.
+
+    Combines deep smooth decision boundaries with residual-space normalization, catching smooth
+    nonlinear residual manifolds and conditional-variance interactions missed by both raw-XY MLPs
+    and axis-aligned tree splits.
+    """
+
+    name = "D5_ResidualSpaceMLP"
+    family = "neural_mlp_residual_space"
+    representation = "residual_variance_and_quadratic_space"
+
+    def build_features(self, X: np.ndarray, y: np.ndarray, model: InterpretableGenerativeModel) -> Tuple[np.ndarray, List[str]]:
+        D = X.shape[1]
+        mu = model.predict_mean(X)
+        sd = np.sqrt(np.maximum(model.predict_aleatoric_var(X), 1e-6))
+        r = y - mu
+        z = np.clip(r / sd, -8.0, 8.0)
+        F = np.column_stack([X, X ** 2, np.abs(X), r, np.abs(r), z, z ** 2, z ** 3])
+        names = (
+            [f"x{j}" for j in range(D)]
+            + [f"x{j}^2" for j in range(D)]
+            + [f"|x{j}|" for j in range(D)]
+            + ["r", "|r|", "z", "z^2", "z^3"]
+        )
+        return F, names
+
+    def fit_and_score(self, X_tr, y_real_tr, y_gen_tr, X_dev, y_real_dev, y_gen_dev, model, seed=0):
+        F_tr_p, names = self.build_features(X_tr, y_real_tr, model)
+        F_tr_n, _ = self.build_features(X_tr, y_gen_tr, model)
+        F_dv_p, _ = self.build_features(X_dev, y_real_dev, model)
+        F_dv_n, _ = self.build_features(X_dev, y_gen_dev, model)
+
+        scaler = StandardScaler()
+        X_fit = scaler.fit_transform(np.vstack([F_tr_p, F_tr_n]))
+        y_fit = np.concatenate([np.ones(len(F_tr_p)), np.zeros(len(F_tr_n))])
+        clf = MLPClassifier(
+            hidden_layer_sizes=(64, 32),
+            activation="tanh",
+            alpha=3e-2,
+            max_iter=260,
+            early_stopping=True,
+            n_iter_no_change=14,
+            random_state=seed,
+        )
+        clf.fit(X_fit, y_fit)
+        s_real = clf.predict_proba(scaler.transform(F_dv_p))[:, 1]
+        s_gen = clf.predict_proba(scaler.transform(F_dv_n))[:, 1]
+        imp = np.linalg.norm(clf.coefs_[0], axis=1)
+        diag = _extract_linear_or_tree_diagnostics(X_dev, y_real_dev, y_gen_dev, s_real, s_gen, model, names, imp)
+        return s_real, s_gen, diag
+
+
+class DynamicResidualTargetedDiscriminator(BaseDiscriminator):
+    """Stage 6 dynamically synthesized discriminator: inspects ONLY train residuals to synthesize
+    custom Fourier spectral probes, top 2-way/3-way residual-coupled interactions, and conditional
+    variance/skewness features, then fits a regularized classifier & evaluates strictly on dev."""
+
+    name = "D6_DynamicSynthesizedCritic"
+    family = "dynamic_synthesized_representation"
+    representation = "train_synthesized_spectral_higher_order_tail"
+
+    def __init__(self):
+        self._spec: Optional[Dict[str, Any]] = None
+
+    def _synthesize_spec_on_train(self, X_tr: np.ndarray, y_real_tr: np.ndarray, model: InterpretableGenerativeModel) -> Dict[str, Any]:
+        D = X_tr.shape[1]
+        mu = model.predict_mean(X_tr)
+        sd = np.sqrt(np.maximum(model.predict_aleatoric_var(X_tr), 1e-6))
+        z = np.clip((y_real_tr - mu) / sd, -8.0, 8.0)
+
+        # 1. Discover top spectral frequencies on train residuals per variable
+        freqs_selected: List[Tuple[int, float]] = []
+        freq_grid = np.linspace(1.0, 5.5, 19)
+        for j in range(D):
+            best_c, best_w = 0.0, 2.0
+            for w in freq_grid:
+                cs = abs(float(np.corrcoef(np.sin(w * X_tr[:, j]), z)[0, 1]))
+                cc = abs(float(np.corrcoef(np.cos(w * X_tr[:, j]), z)[0, 1]))
+                c = max(cs, cc)
+                if c > best_c:
+                    best_c, best_w = c, float(w)
+            freqs_selected.append((j, best_w))
+
+        # 2. Discover top 2-way and 3-way interaction monomials coupled to z or z^2 on train
+        pairs = []
+        for i in range(D):
+            for j in range(i + 1, D):
+                pij = X_tr[:, i] * X_tr[:, j]
+                sc = max(
+                    abs(float(np.corrcoef(pij, z)[0, 1])),
+                    abs(float(np.corrcoef(pij, z ** 2)[0, 1])),
+                )
+                pairs.append((sc, i, j))
+        pairs.sort(reverse=True)
+        top_pairs = [(i, j) for _, i, j in pairs[: min(6, len(pairs))]]
+
+        triples = []
+        if D >= 3:
+            for i in range(min(D, 6)):
+                for j in range(i + 1, min(D, 6)):
+                    for k in range(j + 1, min(D, 6)):
+                        pijk = X_tr[:, i] * X_tr[:, j] * X_tr[:, k]
+                        sc = abs(float(np.corrcoef(pijk, z)[0, 1]))
+                        triples.append((sc, i, j, k))
+            triples.sort(reverse=True)
+        top_triples = [(i, j, k) for _, i, j, k in triples[:3]]
+
+        return {
+            "freqs": freqs_selected,
+            "top_pairs": top_pairs,
+            "top_triples": top_triples,
+        }
+
+    def build_features(self, X: np.ndarray, y: np.ndarray, model: InterpretableGenerativeModel) -> Tuple[np.ndarray, List[str]]:
+        assert self._spec is not None, "Spec must be synthesized on train first."
+        mu = model.predict_mean(X)
+        sd = np.sqrt(np.maximum(model.predict_aleatoric_var(X), 1e-6))
+        z = np.clip((y - mu) / sd, -8.0, 8.0)
+        z2 = z ** 2
+        z3 = z ** 3
+        cols = [z[:, None], z2[:, None], z3[:, None], (np.abs(z) > 2.2).astype(np.float64)[:, None]]
+        names = ["z", "z^2", "z^3", "tail_|z|>2.2"]
+
+        for j, w in self._spec["freqs"]:
+            s_j = np.sin(w * X[:, j])
+            c_j = np.cos(w * X[:, j])
+            cols.extend([(s_j * z)[:, None], (c_j * z)[:, None], (np.abs(X[:, j]) * z2)[:, None]])
+            names.extend([f"sin({w:.1f}x{j})*z", f"cos({w:.1f}x{j})*z", f"|x{j}|*z^2"])
+        for i, j in self._spec["top_pairs"]:
+            pij = X[:, i] * X[:, j]
+            cols.extend([(pij * z)[:, None], (pij * z2)[:, None]])
+            names.extend([f"x{i}x{j}*z", f"x{i}x{j}*z^2"])
+        for i, j, k in self._spec["top_triples"]:
+            pijk = X[:, i] * X[:, j] * X[:, k]
+            cols.append((pijk * z)[:, None])
+            names.append(f"x{i}x{j}x{k}*z")
+        return np.hstack(cols), names
+
+    def fit_and_score(self, X_tr, y_real_tr, y_gen_tr, X_dev, y_real_dev, y_gen_dev, model, seed=0):
+        self._spec = self._synthesize_spec_on_train(X_tr, y_real_tr, model)
+        F_tr_p, names = self.build_features(X_tr, y_real_tr, model)
+        F_tr_n, _ = self.build_features(X_tr, y_gen_tr, model)
+        F_dv_p, _ = self.build_features(X_dev, y_real_dev, model)
+        F_dv_n, _ = self.build_features(X_dev, y_gen_dev, model)
+
+        scaler = StandardScaler()
+        X_fit = scaler.fit_transform(np.vstack([F_tr_p, F_tr_n]))
+        y_fit = np.concatenate([np.ones(len(F_tr_p)), np.zeros(len(F_tr_n))])
+        clf = LogisticRegression(C=0.25, max_iter=300, random_state=seed)
+        clf.fit(X_fit, y_fit)
+        s_real = clf.predict_proba(scaler.transform(F_dv_p))[:, 1]
+        s_gen = clf.predict_proba(scaler.transform(F_dv_n))[:, 1]
+        imp = np.abs(clf.coef_.ravel())
+        diag = _extract_linear_or_tree_diagnostics(X_dev, y_real_dev, y_gen_dev, s_real, s_gen, model, names, imp)
+        diag["synthesized_spec"] = {
+            "top_pairs": self._spec["top_pairs"],
+            "top_triples": self._spec["top_triples"],
+        }
+        return s_real, s_gen, diag
+
+
 class DiscriminatorArena:
     """Manages active discriminators, progressive discriminator invention, and historical regression suite."""
 
-    def __init__(self, auroc_threshold: float = 0.56, alpha: float = 0.01):
+    def __init__(self, auroc_threshold: float = 0.57, alpha: float = 0.005):
         self.auroc_threshold = float(auroc_threshold)
         self.alpha = float(alpha)
-        # Ordered invention ladder from simple -> neural -> residual-space -> interaction/tail -> kernel two-sample
+        # Ordered invention ladder from simple -> raw neural -> residual trees -> tail forest -> kernel test -> residual neural -> dynamic synthesizer
         self.invention_catalog: List[Callable[[], BaseDiscriminator]] = [
             LinearLogisticRawXYDiscriminator,
             MLPRawXYDiscriminator,
             ResidualSpaceGBDTDiscriminator,
             InteractionTailForestDiscriminator,
             SpectralKernelTwoSampleDiscriminator,
+            ResidualSpaceNeuralMLPDiscriminator,
+            DynamicResidualTargetedDiscriminator,
         ]
         # Start with Stage 0 discriminator only; additional discriminators are invented on demand!
         self.active_discriminators: List[BaseDiscriminator] = [self.invention_catalog[0]()]

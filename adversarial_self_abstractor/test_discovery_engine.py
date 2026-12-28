@@ -5,13 +5,17 @@ import numpy as np
 
 from adversarial_self_abstractor.discovery_engine import (
     DiscriminatorArena,
+    DynamicResidualTargetedDiscriminator,
     ExperimentalDesigner,
     HypothesisPool,
     InterpretableGenerativeModel,
     OperatorTerm,
     ResidualAnalyzer,
+    ResidualSpaceNeuralMLPDiscriminator,
+    ReusableHoldoutGate,
     VarianceTerm,
 )
+from adversarial_self_abstractor.discovery_engine.dna_adapter import DNADiscriminatorArena
 from adversarial_self_abstractor.discovery_engine.synthetic_benchmark import (
     HiddenSyntheticOracle,
     run_synthetic_discovery_benchmark,
@@ -123,3 +127,49 @@ def test_full_synthetic_6_cycles_end_to_end():
     assert rep["validation_controls"]["negative_control_shuffled_oof_residuals"]["passed"]
     assert rep["validation_controls"]["deliberately_introduced_deficiency"]["passed"]
     assert rep["validation_controls"]["anti_copying_final_model"]["passed_anti_copying"]
+
+
+def test_dynamic_synthesized_discriminator_and_reusable_holdout_gate():
+    rng = np.random.default_rng(123)
+    X_tr = rng.normal(0, 1, size=(400, 4))
+    X_dv = rng.normal(0, 1, size=(200, 4))
+    # Pure 3-way interaction + heteroscedasticity -> zero marginal correlation
+    y_tr = 1.4 * X_tr[:, 0] * X_tr[:, 1] * X_tr[:, 2] + rng.normal(0, 0.3 + 0.4 * np.abs(X_tr[:, 3]))
+    y_dv = 1.4 * X_dv[:, 0] * X_dv[:, 1] * X_dv[:, 2] + rng.normal(0, 0.3 + 0.4 * np.abs(X_dv[:, 3]))
+
+    m0 = InterpretableGenerativeModel(terms=[OperatorTerm("linear", (0,), ())]).fit(X_tr, y_tr, seed=0)
+    y_g_tr = m0.sample_conditional(X_tr, seed=1)
+    y_g_dv = m0.sample_conditional(X_dv, seed=2)
+
+    d6 = DynamicResidualTargetedDiscriminator()
+    r6 = d6.evaluate(X_tr, y_tr, y_g_tr, X_dv, y_dv, y_g_dv, m0, auroc_threshold=0.56, alpha=0.01, seed=0)
+    assert r6.succeeded, f"Dynamic synthesized critic should detect 3-way/het discrepancy, got {r6.to_dict()}"
+    assert (0, 1, 2) in r6.diagnostics["synthesized_spec"]["top_triples"]
+
+    d5 = ResidualSpaceNeuralMLPDiscriminator()
+    r5 = d5.evaluate(X_tr, y_tr, y_g_tr, X_dv, y_dv, y_g_dv, m0, auroc_threshold=0.56, alpha=0.01, seed=0)
+    assert r5.neg_control_passed
+
+    gate = ReusableHoldoutGate(base_margin_nats=1.0, multiplicity_coef=0.35)
+    m_before = gate.current_margin_nats(1)
+    gate.record_queries(50)
+    m_after = gate.current_margin_nats(10)
+    assert m_after > m_before
+
+
+def test_dna_discriminator_arena_positional_signal():
+    rng = np.random.default_rng(17)
+    bases = np.array(list("ACGT"))
+    # Generate 80-bp sequences where real has a strong TSS positional signal at pos 39-40 (C/G) and gen is uniform
+    arr_real = rng.integers(0, 4, size=(400, 80))
+    arr_real[:, 39] = 1  # C
+    arr_real[:, 40] = 2  # G
+    arr_gen = rng.integers(0, 4, size=(400, 80))
+    real_s = ["".join(bases[row]) for row in arr_real]
+    gen_s = ["".join(bases[row]) for row in arr_gen]
+
+    arena = DNADiscriminatorArena(auroc_threshold=0.55, alpha=0.01)
+    res = arena.evaluate_all(real_s[:250], gen_s[:250], real_s[250:], gen_s[250:], stranded=True, seed=0)
+    assert res["DNA_D1_PositionalProfileGBDT"]["auroc"] > 0.90
+    assert res["DNA_D1_PositionalProfileGBDT"]["succeeded"]
+    assert abs(res["DNA_D1_PositionalProfileGBDT"]["neg_control_auroc"] - 0.5) < 0.12

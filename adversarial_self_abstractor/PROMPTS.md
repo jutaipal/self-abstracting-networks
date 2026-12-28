@@ -148,3 +148,10 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
     > [Recursive, uncertainty-aware scientific discovery system specification (§1-§7) + architecture diagram `docs/recursive_discovery_architecture.png`]
 
 64. > OK, please review the design for clarity and correctness, and if OK, add it to repo. and implement to see if it works in practice
+
+
+65. > please merge if safe
+
+66. > OK, what to do next?
+
+67. > OK, do all, if something in 3 needs to be done first, before doing 2, do that, otherwise numerical order

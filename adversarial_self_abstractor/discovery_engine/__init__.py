@@ -23,6 +23,8 @@ from .generative_model import (
 from .discriminator_arena import (
     DiscriminatorArena,
     DiscriminatorResult,
+    DynamicResidualTargetedDiscriminator,
+    ResidualSpaceNeuralMLPDiscriminator,
 )
 from .residual_analyzer import (
     ResidualAnalyzer,
@@ -36,12 +38,14 @@ from .experimental_design import (
 from .controller import (
     ActionType,
     RecursiveDiscoveryController,
+    ReusableHoldoutGate,
 )
 
 __all__ = [
     "ActionType",
     "DiscriminatorArena",
     "DiscriminatorResult",
+    "DynamicResidualTargetedDiscriminator",
     "ExperimentDossier",
     "ExperimentalDesigner",
     "HypothesisPool",
@@ -50,6 +54,8 @@ __all__ = [
     "RecursiveDiscoveryController",
     "ResidualAnalyzer",
     "ResidualDiagnosticReport",
+    "ResidualSpaceNeuralMLPDiscriminator",
+    "ReusableHoldoutGate",
     "UncertaintyDecomposition",
     "VarianceTerm",
     "compare_active_learning_baselines",

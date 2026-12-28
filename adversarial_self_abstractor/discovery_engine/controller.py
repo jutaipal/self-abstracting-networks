@@ -22,6 +22,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
+from sklearn.model_selection import KFold
+
 from .discriminator_arena import DiscriminatorArena
 from .experimental_design import ExperimentDossier, ExperimentalDesigner
 from .generative_model import (
@@ -40,6 +42,77 @@ class ActionType(str, Enum):
     ACQUIRE_EXPERIMENTAL_DATA = "acquire_experimental_data"
     SIMPLIFY_MODEL = "simplify_model"
     STOP = "stop"
+
+
+class ReusableHoldoutGate:
+    """Tracks adaptive dev-split access count and guards against reusable-holdout overfitting.
+
+    Combines an adaptive log-multiplicity selection surcharge (growing with total evaluated
+    proposals on dev) with a 3-fold train-CV corroboration check whenever a proposal clears the
+    base margin by less than 2x, preventing selection drift over long recursive runs.
+    """
+
+    def __init__(self, base_margin_nats: float = 1.0, multiplicity_coef: float = 0.35):
+        self.base_margin_nats = float(base_margin_nats)
+        self.multiplicity_coef = float(multiplicity_coef)
+        self.total_dev_queries: int = 0
+        self.cv_checks_triggered: int = 0
+        self.cv_rejections: int = 0
+
+    def record_queries(self, k: int) -> None:
+        self.total_dev_queries += int(max(k, 0))
+
+    def current_margin_nats(self, iter_idx: int) -> float:
+        return self.base_margin_nats + self.multiplicity_coef * math.log(2.0 + iter_idx + 0.15 * self.total_dev_queries)
+
+    def verify_marginal_candidate(
+        self,
+        cur_model: InterpretableGenerativeModel,
+        cand_model: InterpretableGenerativeModel,
+        dev_gain_nats: float,
+        margin_nats: float,
+        X_tr: np.ndarray,
+        y_tr: np.ndarray,
+        seed: int = 0,
+    ) -> Tuple[bool, Dict[str, Any]]:
+        """If dev_gain is marginal (< 2.5 * margin), require 3-fold train-CV NLL improvement too."""
+        if dev_gain_nats <= margin_nats:
+            return False, {"cv_checked": False, "passed": False}
+        if dev_gain_nats >= 2.5 * margin_nats:
+            return True, {"cv_checked": False, "passed": True}
+
+        self.cv_checks_triggered += 1
+        kf = KFold(n_splits=3, shuffle=True, random_state=seed)
+        cur_cv, cand_cv = [], []
+        for tr_i, va_i in kf.split(X_tr):
+            m_cur = InterpretableGenerativeModel(
+                terms=list(cur_model.terms),
+                variance_terms=list(cur_model.variance_terms),
+                ridge_lambda=cur_model.ridge_lambda,
+                var_ridge=cur_model.var_ridge,
+                var_names=cur_model.var_names,
+            ).fit(X_tr[tr_i], y_tr[tr_i], seed=seed, n_irls=2)
+            m_cnd = InterpretableGenerativeModel(
+                terms=list(cand_model.terms),
+                variance_terms=list(cand_model.variance_terms),
+                ridge_lambda=cand_model.ridge_lambda,
+                var_ridge=cand_model.var_ridge,
+                var_names=cand_model.var_names,
+            ).fit(X_tr[tr_i], y_tr[tr_i], seed=seed, n_irls=2)
+            cur_cv.append(m_cur.nll_nats(X_tr[va_i], y_tr[va_i]))
+            cand_cv.append(m_cnd.nll_nats(X_tr[va_i], y_tr[va_i]))
+        cv_gain = float(np.mean(cur_cv) - np.mean(cand_cv))
+        passed = cv_gain > 0.002
+        if not passed:
+            self.cv_rejections += 1
+        return passed, {"cv_checked": True, "cv_nll_gain_nats": round(cv_gain, 5), "passed": passed}
+
+    def summary(self) -> Dict[str, int]:
+        return {
+            "total_dev_queries": self.total_dev_queries,
+            "cv_checks_triggered": self.cv_checks_triggered,
+            "cv_rejections": self.cv_rejections,
+        }
 
 
 class RecursiveDiscoveryController:
@@ -75,6 +148,7 @@ class RecursiveDiscoveryController:
         self.residual_analyzer = ResidualAnalyzer(n_folds=5)
         self.designer = ExperimentalDesigner(domain_bounds=domain_bounds)
         self.pool = HypothesisPool(max_hypotheses=6, plausibility_delta_nats_per_sample=0.04)
+        self.holdout_gate = ReusableHoldoutGate(base_margin_nats=1.0, multiplicity_coef=0.35)
 
         # Persistent logs & ledgers
         self.history: List[Dict[str, Any]] = []
@@ -148,8 +222,8 @@ class RecursiveDiscoveryController:
 
         cur_score = cur_model.mdl_score(X_dev, y_dev, n_train_ref=len(X_tr))
         cur_mdl = cur_score["mdl_nats"]
-        # Multiplicity-adjusted selection margin (accounts for adaptive hypothesis selection across rounds!)
-        sel_margin_nats = 1.0 + 0.35 * math.log(2.0 + iter_idx)
+        # Multiplicity-adjusted reusable-holdout selection margin
+        sel_margin_nats = self.holdout_gate.current_margin_nats(iter_idx)
 
         candidates: List[Tuple[str, InterpretableGenerativeModel]] = []
 
@@ -202,6 +276,7 @@ class RecursiveDiscoveryController:
         evaluated_log = []
 
         # Pass 1: Mean-mechanism candidates first
+        self.holdout_gate.record_queries(len(candidates))
         for desc, cand_m in candidates:
             fitted = self._fit_model(cand_m, X_tr, y_tr, seed=self.seed + iter_idx)
             sc = fitted.mdl_score(X_dev, y_dev, n_train_ref=len(X_tr))
@@ -215,6 +290,7 @@ class RecursiveDiscoveryController:
 
         # Pass 2: If no mean mechanism clears the MDL gate, evaluate heteroscedastic variance candidates
         if best_gain <= sel_margin_nats and var_candidates:
+            self.holdout_gate.record_queries(len(var_candidates))
             for desc, cand_m in var_candidates:
                 fitted = self._fit_model(cand_m, X_tr, y_tr, seed=self.seed + iter_idx)
                 sc = fitted.mdl_score(X_dev, y_dev, n_train_ref=len(X_tr))
@@ -227,19 +303,23 @@ class RecursiveDiscoveryController:
                     best_sc = sc
 
         if best_cand is not None and best_gain > sel_margin_nats:
+            cv_ok, cv_info = self.holdout_gate.verify_marginal_candidate(
+                cur_model, best_cand, best_gain, sel_margin_nats, X_tr, y_tr, seed=self.seed + iter_idx
+            )
             # Verify against historical discriminator regression suite AND anti-copying audit!
             reg_check = self.arena.run_regression_suite(
                 best_cand, baseline_reg_scores, X_tr, y_tr, X_dev, y_dev, seed=self.seed + 77 * iter_idx
             )
             self.cost_ledger["discriminator_evals"] += reg_check["n_tests"]
             ac_audit = best_cand.anti_copying_audit(X_tr, y_tr, X_dev, y_dev, seed=self.seed + iter_idx)
-            if reg_check["passed"] and ac_audit["passed_anti_copying"]:
+            if cv_ok and reg_check["passed"] and ac_audit["passed_anti_copying"]:
                 self.pool.discover_collinear_rivals(best_cand, X_tr, y_tr, X_dev, y_dev, seed=self.seed + iter_idx)
                 return self.pool.preferred, {
                     "accepted": True,
                     "selected_proposal": best_desc,
                     "mdl_gain_nats": round(best_gain, 3),
                     "sel_margin_nats": round(sel_margin_nats, 3),
+                    "reusable_holdout_cv": cv_info,
                     "new_score": best_sc,
                     "regression_suite": reg_check,
                     "anti_copying": ac_audit,
@@ -248,9 +328,10 @@ class RecursiveDiscoveryController:
             else:
                 self.negative_findings.append({
                     "iter": iter_idx,
-                    "type": "rejected_by_regression_or_anticopy",
+                    "type": "rejected_by_cv_regression_or_anticopy",
                     "proposal": best_desc,
                     "mdl_gain_nats": round(best_gain, 3),
+                    "reusable_holdout_cv": cv_info,
                     "regression_suite": reg_check,
                     "anti_copying": ac_audit,
                 })
@@ -354,8 +435,17 @@ class RecursiveDiscoveryController:
         y_dev: np.ndarray,
         oracle_obs_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None,
         oracle_replicate_fn: Optional[Callable[[np.ndarray, int], Dict[str, Any]]] = None,
+        oracle_new_covariate_fn: Optional[Callable[[np.ndarray, np.ndarray], Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
-        """Run the full recursive discovery loop without ever touching ground truth or confirmation data."""
+        """Run the full recursive discovery loop without ever touching ground truth or confirmation data.
+
+        Optional opaque experimental hooks:
+          - `oracle_obs_fn(X_query) -> y_query`: acquire new interventional / rare-event observations.
+          - `oracle_replicate_fn(X_query, n_rep) -> dict`: acquire technical replicates for noise floor.
+          - `oracle_new_covariate_fn(X_tr, X_dev) -> {"name": str, "col_train": ..., "col_dev": ...}`:
+            instrument/measure a newly proposed unmeasured covariate when replicates prove unexplained
+            excess variance above measurement noise.
+        """
         t_start = time.perf_counter()
         X_tr = np.asarray(X_train, dtype=np.float64).copy()
         y_tr = np.asarray(y_train, dtype=np.float64).ravel().copy()
@@ -376,6 +466,8 @@ class RecursiveDiscoveryController:
         failed_improve_streak = 0
         simplified_sig = ""
         replicates_acquired = False
+        rare_probe_acquired = False
+        covariate_acquired = False
         remaining_exp_budget = int(self.experimental_budget)
 
         for it in range(1, self.max_iterations + 1):
@@ -574,18 +666,93 @@ class RecursiveDiscoveryController:
                     "dossiers": [d.to_dict(include_inputs=True) for d in dossiers],
                 })
 
-                # Decide whether to run interventional batch or replicate calibration
+                # Decide which concrete experiment dossier to execute:
+                #   1. Interventional disambiguation when competing hypotheses have high entropy
+                #   2. Targeted rare-event probe when tail-risk corner is flagged and not yet probed
+                #   3. Replicate calibration to separate measurement noise from missing covariates
+                #   4. New covariate instrumentation when replicates confirm excess unexplained variance!
                 acquired_summary: Dict[str, Any] = {
                     "existing_data_insufficient": True,
                     "dossiers_count": len(dossiers),
                     "top_dossier": dossiers[0].to_dict(),
                 }
+                rare_dossier = next((d for d in dossiers if d.experiment_type == "RARE_INTERACTION_PROBE"), None)
+                cov_dossier = next((d for d in dossiers if d.experiment_type == "IMPROVED_MEASUREMENT_COVARIATE"), None)
+                has_unmodeled_tail = bool(
+                    last_res_report is not None
+                    and (
+                        last_res_report.distributional_tail_gap.get("rare_event_rate_gt2p5sd_obs", 0.0) > 0.025
+                        or any(t.kind == "threshold_pair" for t, _, _ in last_res_report.candidate_mean_terms)
+                    )
+                )
                 need_replicates_now = (
                     (not replicates_acquired)
                     and oracle_replicate_fn is not None
                     and (not has_competing or self.cost_ledger["experimental_observations_acquired"] > 0)
                 )
-                if (not need_replicates_now) and has_competing and oracle_obs_fn is not None and eff_batch >= 10:
+                need_covariate_now = (
+                    replicates_acquired
+                    and (not covariate_acquired)
+                    and oracle_new_covariate_fn is not None
+                    and cov_dossier is not None
+                )
+                need_rare_probe_now = (
+                    (not rare_probe_acquired)
+                    and rare_dossier is not None
+                    and rare_dossier.proposed_inputs is not None
+                    and has_unmodeled_tail
+                    and oracle_obs_fn is not None
+                    and eff_batch >= 10
+                    and (not has_competing or self.cost_ledger["experimental_observations_acquired"] > 0)
+                )
+
+                if need_covariate_now:
+                    cov_out = oracle_new_covariate_fn(X_tr, X_dv)
+                    col_tr = np.asarray(cov_out["col_train"], dtype=np.float64).reshape(-1, 1)
+                    col_dv = np.asarray(cov_out["col_dev"], dtype=np.float64).reshape(-1, 1)
+                    cov_name = str(cov_out.get("name", f"x{X_tr.shape[1]}"))
+                    X_tr = np.hstack([X_tr, col_tr])
+                    X_dv = np.hstack([X_dv, col_dv])
+                    if self.var_names is not None:
+                        self.var_names = list(self.var_names) + [cov_name]
+                    covariate_acquired = True
+                    self.cost_ledger["total_experimental_cost"] += float(self.designer.cost_new_measurement_setup)
+                    remaining_exp_budget = max(0, remaining_exp_budget - 10)
+                    # Refit pool on expanded covariate space so residual analyzer can discover the new mechanism!
+                    refit = []
+                    for h in self.pool.hypotheses:
+                        h2 = h.clone()
+                        h2.var_names = list(self.var_names) if self.var_names is not None else None
+                        refit.append(self._fit_model(h2, X_tr, y_tr, seed=self.seed + it))
+                    self.pool.update(refit, X_dv, y_dv, n_train=len(X_tr))
+                    cur_model = self.pool.preferred
+                    failed_improve_streak = 0
+                    last_res_model_sig = ""
+                    acquired_summary["acquired_type"] = "new_covariate_measurement"
+                    acquired_summary["new_covariate_name"] = cov_name
+                    acquired_summary["new_n_features"] = int(X_tr.shape[1])
+                elif need_rare_probe_now:
+                    n_r = min(len(rare_dossier.proposed_inputs), max(12, min(20, remaining_exp_budget)))
+                    X_new = rare_dossier.proposed_inputs[:n_r]
+                    y_new = oracle_obs_fn(X_new)
+                    dev_mask = (np.arange(len(X_new)) % 4) == 3
+                    tr_mask = ~dev_mask
+                    X_tr = np.vstack([X_tr, X_new[tr_mask]])
+                    y_tr = np.concatenate([y_tr, y_new[tr_mask]])
+                    X_dv = np.vstack([X_dv, X_new[dev_mask]])
+                    y_dv = np.concatenate([y_dv, y_new[dev_mask]])
+                    remaining_exp_budget -= len(X_new)
+                    rare_probe_acquired = True
+                    self.cost_ledger["experimental_observations_acquired"] += len(X_new)
+                    self.cost_ledger["total_experimental_cost"] += float(len(X_new) * self.designer.cost_per_observation)
+                    refit = [self._fit_model(h.clone(), X_tr, y_tr, seed=self.seed + it) for h in self.pool.hypotheses]
+                    self.pool.update(refit, X_dv, y_dv, n_train=len(X_tr))
+                    cur_model = self.pool.preferred
+                    failed_improve_streak = 0
+                    last_res_model_sig = ""
+                    acquired_summary["acquired_type"] = "rare_interaction_probe"
+                    acquired_summary["n_acquired"] = len(X_new)
+                elif (not need_replicates_now) and has_competing and oracle_obs_fn is not None and eff_batch >= 10:
                     # Prioritize discriminating competing hypotheses with optimized interventional batch!
                     X_new = dossiers[0].proposed_inputs[:eff_batch]
                     y_new = oracle_obs_fn(X_new)
@@ -687,6 +854,7 @@ class RecursiveDiscoveryController:
             "history": self.history,
             "experiment_dossiers_issued": self.experiment_dossiers_issued,
             "negative_findings": self.negative_findings,
+            "reusable_holdout_audit": self.holdout_gate.summary(),
             "cost_ledger": self.cost_ledger,
             "final_X_train": X_tr,
             "final_y_train": y_tr,

@@ -1,0 +1,353 @@
+{
+  "dataset": "GRB2_HUMAN_Faure_2021 (sha256=0a60d0e1855ebe79) + 2VWF.pdb",
+  "splits": {
+    "train": 3629,
+    "val": 905,
+    "confirm_unseen_doubles": 1500,
+    "real_al_pool": 4500
+  },
+  "dev_evaluations": {
+    "H1_additive": {
+      "val_r": 0.841,
+      "val_nll_bits": 0.1536,
+      "k_eff": 1393
+    },
+    "H2_two_state_boltzmann": {
+      "val_r": 0.8557,
+      "val_nll_bits": 0.0576,
+      "k_eff": 1399
+    },
+    "H3_three_state_fold_bind": {
+      "val_r": 0.8822,
+      "val_nll_bits": -0.075,
+      "k_eff": 2797
+    },
+    "H4_additive_3d_contacts": {
+      "val_r": 0.8318,
+      "val_nll_bits": 0.2072,
+      "k_eff": 4153
+    },
+    "H5_composed_3state_contacts": {
+      "val_r": 0.9074,
+      "val_nll_bits": -0.2758,
+      "k_eff": 3017
+    }
+  },
+  "untouched_confirmation_evaluations": {
+    "H1_additive": {
+      "confirm_r": 0.821,
+      "confirm_r2": 0.6425,
+      "confirm_nll_bits": 0.1195,
+      "cov_68": 0.7093,
+      "cov_95": 0.962
+    },
+    "H2_two_state_boltzmann": {
+      "confirm_r": 0.8511,
+      "confirm_r2": 0.6876,
+      "confirm_nll_bits": 0.003,
+      "cov_68": 0.7113,
+      "cov_95": 0.9727
+    },
+    "H3_three_state_fold_bind": {
+      "confirm_r": 0.8759,
+      "confirm_r2": 0.7342,
+      "confirm_nll_bits": -0.1173,
+      "cov_68": 0.72,
+      "cov_95": 0.956
+    },
+    "H4_additive_3d_contacts": {
+      "confirm_r": 0.8055,
+      "confirm_r2": 0.591,
+      "confirm_nll_bits": 0.1998,
+      "cov_68": 0.7167,
+      "cov_95": 0.9607
+    },
+    "H5_composed_3state_contacts": {
+      "confirm_r": 0.8935,
+      "confirm_r2": 0.7829,
+      "confirm_nll_bits": -0.2595,
+      "cov_68": 0.7267,
+      "cov_95": 0.9513
+    }
+  },
+  "discriminator_arena_progression": {
+    "H1_additive": {
+      "initial_D0_auroc": 0.5127,
+      "initial_D0_succeeded": false,
+      "inventions_triggered": [
+        {
+          "name": "D1_MLPRawXY",
+          "family": "neural_mlp",
+          "dev_auroc": 0.5405,
+          "succeeded": false,
+          "primary_channel": "mean_mechanism"
+        },
+        {
+          "name": "D2_ResidualSpaceGBDT",
+          "family": "gradient_boosted_trees",
+          "dev_auroc": 0.6418,
+          "succeeded": true,
+          "primary_channel": "variance_or_tail"
+        },
+        {
+          "name": "D3_InteractionTailForest",
+          "family": "extra_trees_tail_interaction",
+          "dev_auroc": 0.5868,
+          "succeeded": true,
+          "primary_channel": "variance_or_tail"
+        }
+      ],
+      "best_after_invention": "D2_ResidualSpaceGBDT",
+      "best_auroc": 0.6547,
+      "all_discriminators": {
+        "D0_LinearLogisticRawXY": 0.5097,
+        "D1_MLPRawXY": 0.4997,
+        "D2_ResidualSpaceGBDT": 0.6547,
+        "D3_InteractionTailForest": 0.6033
+      }
+    },
+    "H2_two_state_boltzmann": {
+      "best_discriminator": "D3_InteractionTailForest",
+      "best_auroc": 0.6613,
+      "any_succeeded": true,
+      "all_discriminators": {
+        "D0_LinearLogisticRawXY": 0.5302,
+        "D1_MLPRawXY": 0.638,
+        "D2_ResidualSpaceGBDT": 0.65,
+        "D3_InteractionTailForest": 0.6613
+      }
+    },
+    "H3_three_state_fold_bind": {
+      "best_discriminator": "D3_InteractionTailForest",
+      "best_auroc": 0.6407,
+      "any_succeeded": true,
+      "all_discriminators": {
+        "D0_LinearLogisticRawXY": 0.5288,
+        "D1_MLPRawXY": 0.6153,
+        "D2_ResidualSpaceGBDT": 0.6322,
+        "D3_InteractionTailForest": 0.6407
+      }
+    },
+    "H5_composed_3state_contacts": {
+      "best_discriminator": "D3_InteractionTailForest",
+      "best_auroc": 0.596,
+      "any_succeeded": true,
+      "all_discriminators": {
+        "D0_LinearLogisticRawXY": 0.5188,
+        "D1_MLPRawXY": 0.5038,
+        "D2_ResidualSpaceGBDT": 0.5895,
+        "D3_InteractionTailForest": 0.596
+      }
+    }
+  },
+  "discriminator_negative_control_real_vs_real": {
+    "D0_LinearLogisticRawXY": 0.5321,
+    "D1_MLPRawXY": 0.5329,
+    "D2_ResidualSpaceGBDT": 0.4764,
+    "D3_InteractionTailForest": 0.4974
+  },
+  "uncertainty_4way_confirmation": {
+    "competing_hypotheses": {
+      "H2_two_state_boltzmann": 0.003,
+      "H3_three_state_fold_bind": 0.0298,
+      "H5_composed_3state_contacts": 0.9672
+    },
+    "mean_aleatoric_var": 0.04424,
+    "mean_param_var": 0.03063,
+    "mean_structural_var": 0.00023,
+    "max_structural_var": 0.00655,
+    "mean_ood_score": 0.3388,
+    "ensemble_confirm_r": 0.8934
+  },
+  "oof_residual_audit": {
+    "H1_additive": {
+      "val_residual_mse": 0.07489,
+      "rf_residual_val_r2": 0.1994,
+      "top_residual_drivers": [
+        [
+          "sum_single_eff",
+          0.55
+        ],
+        [
+          "prod_single_eff",
+          0.1902
+        ],
+        [
+          "inv_min_3d_dist",
+          0.0659
+        ],
+        [
+          "abs_aa_delta_norm",
+          0.0369
+        ]
+      ]
+    },
+    "H5_composed_3state_contacts": {
+      "val_residual_mse": 0.04345,
+      "rf_residual_val_r2": 0.1505,
+      "top_residual_drivers": [
+        [
+          "mut_count",
+          0.2862
+        ],
+        [
+          "sum_single_eff",
+          0.28
+        ],
+        [
+          "abs_aa_delta_norm",
+          0.0941
+        ],
+        [
+          "inv_min_3d_dist",
+          0.0791
+        ]
+      ]
+    }
+  },
+  "prospective_real_active_learning": {
+    "evaluated_model_family": "Adaptive H5 (3-state Boltzmann + freshly discovered 3D contacts) from underdetermined 40% singles + 150 doubles",
+    "base_train_size": 501,
+    "base_confirm_r": 0.6143,
+    "base_confirm_nll_bits": 0.6538,
+    "by_budget": {
+      "150": {
+        "eig_bits_ratio_vs_random": 3.94,
+        "strategies": {
+          "random": {
+            "confirm_r": 0.6667,
+            "delta_r_vs_base": 0.0524,
+            "confirm_nll_bits": 0.5101,
+            "delta_nll_bits_vs_base": -0.1437,
+            "cov_95": 0.9487
+          },
+          "uncertainty_sampling": {
+            "confirm_r": 0.6833,
+            "delta_r_vs_base": 0.0691,
+            "confirm_nll_bits": 0.5025,
+            "delta_nll_bits_vs_base": -0.1513,
+            "cov_95": 0.968
+          },
+          "qbc_disagreement": {
+            "confirm_r": 0.6609,
+            "delta_r_vs_base": 0.0466,
+            "confirm_nll_bits": 0.6187,
+            "delta_nll_bits_vs_base": -0.0351,
+            "cov_95": 0.96
+          },
+          "coreset_diversity": {
+            "confirm_r": 0.6433,
+            "delta_r_vs_base": 0.029,
+            "confirm_nll_bits": 0.576,
+            "delta_nll_bits_vs_base": -0.0778,
+            "cov_95": 0.9627
+          },
+          "discovery_eig_optimized": {
+            "confirm_r": 0.6944,
+            "delta_r_vs_base": 0.0802,
+            "confirm_nll_bits": 0.4992,
+            "delta_nll_bits_vs_base": -0.1546,
+            "cov_95": 0.9547
+          }
+        }
+      },
+      "350": {
+        "eig_bits_ratio_vs_random": 2.6,
+        "strategies": {
+          "random": {
+            "confirm_r": 0.7414,
+            "delta_r_vs_base": 0.1271,
+            "confirm_nll_bits": 0.328,
+            "delta_nll_bits_vs_base": -0.3258,
+            "cov_95": 0.96
+          },
+          "uncertainty_sampling": {
+            "confirm_r": 0.7138,
+            "delta_r_vs_base": 0.0996,
+            "confirm_nll_bits": 0.5067,
+            "delta_nll_bits_vs_base": -0.1471,
+            "cov_95": 0.9647
+          },
+          "qbc_disagreement": {
+            "confirm_r": 0.7134,
+            "delta_r_vs_base": 0.0991,
+            "confirm_nll_bits": 0.5558,
+            "delta_nll_bits_vs_base": -0.098,
+            "cov_95": 0.9633
+          },
+          "coreset_diversity": {
+            "confirm_r": 0.6268,
+            "delta_r_vs_base": 0.0126,
+            "confirm_nll_bits": 0.5735,
+            "delta_nll_bits_vs_base": -0.0803,
+            "cov_95": 0.958
+          },
+          "discovery_eig_optimized": {
+            "confirm_r": 0.701,
+            "delta_r_vs_base": 0.0868,
+            "confirm_nll_bits": 0.5343,
+            "delta_nll_bits_vs_base": -0.1195,
+            "cov_95": 0.9693
+          }
+        }
+      }
+    }
+  },
+  "experiment_dossiers": [
+    {
+      "experiment_id": "GRB2_EXP_MULTI_ASSAY_APCA_VS_BPCA",
+      "experiment_type": "INTERVENTION_DISCRIMINATING",
+      "what_remains_unknown": "Separation of folding free-energy changes (ddG_fold) from direct Gab2 ligand-binding free-energy changes (ddG_bind) across all 56 GRB2-SH3 residues.",
+      "why_existing_data_cannot_resolve": "Single-assay binding PCA (bPCA) observes only the product p_fold * p_bind, creating an exact physical gauge degeneracy between folding destabilization and interface binding loss.",
+      "competing_hypotheses_distinguished": [
+        "H2_two_state_boltzmann (folding-only)",
+        "H3/H5_three_state_fold_bind (separate folding + binding)"
+      ],
+      "predictions_by_hypothesis": {
+        "H2_folding_only": {
+          "expected_apca_vs_bpca_corr": 0.95,
+          "interface_specificity": 0.0
+        },
+        "H3_H5_fold_plus_bind": {
+          "expected_apca_vs_bpca_corr": 0.65,
+          "interface_residuals_at_2VWF_chainB": 1.0
+        }
+      },
+      "required_measurements": "Paired abundance PCA (aPCA) on the top 300 Batch-EIG single & double mutants covering high-structural-variance transition residues.",
+      "approximate_sample_size": 300,
+      "expected_information_gain_bits": 346.61,
+      "expected_uncertainty_reduction": 0.0309,
+      "expected_decision_loss_reduction": 0.1757,
+      "experimental_cost": 300.0,
+      "progress_per_unit_cost": 1.1554,
+      "falsification_criteria": "H2 folding-only hypothesis is falsified if >=5 interface residues show neutral aPCA (|ddG_fold| < 0.3 kcal/mol) while strongly impairing bPCA (ddG_bind > 1.2 kcal/mol, p < 1e-4)."
+    },
+    {
+      "experiment_id": "GRB2_EXP_BATCH_EIG_DOUBLES",
+      "experiment_type": "INTERVENTION_DISCRIMINATING",
+      "what_remains_unknown": "Pairwise 3D-contact epistasis couplings J_ij in the Boltzmann transition zone where Fisher sensitivity 4p(1-p) peaks.",
+      "why_existing_data_cannot_resolve": "Random double-mutant sampling wastes most measurements on the flat unfolded dead floor (4p(1-p) ~ 0) where pairwise couplings are unobservable.",
+      "competing_hypotheses_distinguished": [
+        "H2_two_state_boltzmann (global epistasis only)",
+        "H5_composed_3state_contacts (specific 3D contact couplings)"
+      ],
+      "predictions_by_hypothesis": {
+        "H2_global_only": {
+          "confirm_r_baseline": 0.8511
+        },
+        "H5_specific_3d_contacts": {
+          "confirm_r_target": 0.8935
+        }
+      },
+      "required_measurements": "Measure bPCA DMS scores on the top 350 Batch-EIG optimized transition-zone double mutants.",
+      "approximate_sample_size": 350,
+      "expected_information_gain_bits": 346.61,
+      "expected_uncertainty_reduction": 0.0306,
+      "expected_decision_loss_reduction": 0.175,
+      "experimental_cost": 350.0,
+      "progress_per_unit_cost": 0.9903,
+      "falsification_criteria": "Global-epistasis-only H2 is falsified if H5 beats H2 by >= 0.02 bits/variant held-out NLL on targeted transition-zone double mutants."
+    }
+  ],
+  "wall_clock_s": 51.22
+}
