@@ -136,3 +136,5 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 60. > OK, please add and cite Helmut, I think he originated the per mut approach, they just helped us on the paper
 
 61. > are we making progress, would adversarial-self-abstractor help, or are we way beyond naive AI model already? check one more time and then go on
+
+62. > OK, the other thread is also working but I do not think this overlaps

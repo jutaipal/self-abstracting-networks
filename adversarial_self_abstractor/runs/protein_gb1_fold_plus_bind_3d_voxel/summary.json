@@ -1,0 +1,168 @@
+{
+  "apo_md_s": 106.37,
+  "bound_1fcc_md_s": 441.73,
+  "bound_vs_apo_sc_freezing_nats": {
+    "igg_interface_mean": -0.4874,
+    "non_interface_mean": -0.3997
+  },
+  "bound_1fcc_permut_summary": {
+    "n_hydration_sites": 5,
+    "dS_water_rot_knn_nats": -11.8695,
+    "water_6d_mist_corr_nats": 0.6739,
+    "protein_water_mi_nats": 0.0053
+  },
+  "regime1_unseen_positions_5fold_cv": {
+    "1_monomer_fold_only_2QMT": {
+      "spearman": 0.5266,
+      "pearson": 0.4316,
+      "r2": 0.1449
+    },
+    "2_fold_plus_bind_linear_2QMT_1FCC": {
+      "spearman": 0.6411,
+      "pearson": 0.6526,
+      "r2": 0.4037
+    },
+    "3_fold_plus_bind_TWIN_BOLTZMANN_2QMT_1FCC": {
+      "spearman": 0.6916,
+      "pearson": 0.6838,
+      "r2": 0.4339
+    }
+  },
+  "regime2_round2_asa_residual_audit": {
+    "iface_before_vs_after": {
+      "E27": {
+        "mean_resid_before": -5.01,
+        "mean_resid_after": -0.914,
+        "mae_before": 5.01,
+        "mae_after": 0.929
+      },
+      "K31": {
+        "mean_resid_before": -3.737,
+        "mean_resid_after": -0.753,
+        "mae_before": 3.737,
+        "mae_after": 1.21
+      },
+      "N35": {
+        "mean_resid_before": -3.295,
+        "mean_resid_after": -3.546,
+        "mae_before": 3.295,
+        "mae_after": 3.546
+      },
+      "W43": {
+        "mean_resid_before": -1.89,
+        "mean_resid_after": 0.099,
+        "mae_before": 1.89,
+        "mae_after": 0.307
+      },
+      "K28": {
+        "mean_resid_before": -3.306,
+        "mean_resid_after": 2.683,
+        "mae_before": 3.306,
+        "mae_after": 2.683
+      },
+      "D40": {
+        "mean_resid_before": 1.304,
+        "mean_resid_after": -0.217,
+        "mae_before": 1.312,
+        "mae_after": 0.434
+      },
+      "E42": {
+        "mean_resid_before": 0.607,
+        "mean_resid_after": 0.702,
+        "mae_before": 0.607,
+        "mae_after": 0.702
+      }
+    },
+    "top10_iface_after": "1/10",
+    "new_top10_residuals": [
+      {
+        "pos1": 35,
+        "wt_aa": "N",
+        "mean_resid_after": -3.546,
+        "mae_after": 3.546,
+        "is_1FCC_IgG_interface": true
+      },
+      {
+        "pos1": 52,
+        "wt_aa": "F",
+        "mean_resid_after": -1.656,
+        "mae_after": 1.777,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 39,
+        "wt_aa": "V",
+        "mean_resid_after": -1.623,
+        "mae_after": 1.892,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 23,
+        "wt_aa": "A",
+        "mean_resid_after": -1.587,
+        "mae_after": 1.644,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 56,
+        "wt_aa": "E",
+        "mean_resid_after": -1.394,
+        "mae_after": 1.394,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 34,
+        "wt_aa": "A",
+        "mean_resid_after": -1.378,
+        "mae_after": 1.872,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 14,
+        "wt_aa": "G",
+        "mean_resid_after": -1.283,
+        "mae_after": 1.283,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 26,
+        "wt_aa": "A",
+        "mean_resid_after": -1.242,
+        "mae_after": 2.0,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 5,
+        "wt_aa": "L",
+        "mean_resid_after": -1.229,
+        "mae_after": 1.38,
+        "is_1FCC_IgG_interface": false
+      },
+      {
+        "pos1": 37,
+        "wt_aa": "N",
+        "mean_resid_after": -1.15,
+        "mae_after": 1.175,
+        "is_1FCC_IgG_interface": false
+      }
+    ]
+  },
+  "regime3_low_n_150_eki_fold_bind": {
+    "test_r": 0.7567,
+    "test_r2": 0.5397,
+    "test_mse": 1.60174,
+    "test_nll_bits": 2.3869,
+    "test_mdl_bits": 2.3919,
+    "k_eff": 3,
+    "provenance": [
+      {
+        "round": 1,
+        "name": "EKI:3D_Fold2QMT_Bind1FCC_TwinBoltzmann",
+        "source": "EKI:3d_fold_bind",
+        "k_eff": 2,
+        "prior_name": "3D_Fold2QMT_Bind1FCC_TwinBoltzmann",
+        "citation": "ASA-directed 2QMT+1FCC TFin3D v3 GIST water + Autoseed-Per|Mut (Grubm\u00fcller 2007/2021)"
+      }
+    ]
+  }
+}
