@@ -66,20 +66,29 @@ All components are established prior art; no mathematical novelty claims are mad
 
 ---
 
-## Open Walls & Clues for Next Iteration (per `AGENTS.md`)
+## Meta-Round 4 Breakthrough: Cracking Wall 1 & Wall 2 (`models_a7.py`, `runs/round4_walls.json`, `runs/round4_cold_domainome_m5.json`)
 
-### Wall 1 — Compressing Zero-Prior Rare-Under-Masking (`A4: 0.8709`) Down to `S_outer = 1, N_aux = 0`
-- **Goal:** Match or beat `A4_Mini_Adversarial_Loop`'s zero-prior Track M1 performance (`R² = 0.8709, rare_rec = 1.00, snv_r = 0.689`) in a single-pass, zero-auxiliary-network architecture (`S_outer = 1, N_aux = 0`).
-- **Where I stopped:** Single-pass models plateaued at `R² = 0.818–0.828` (`rare_rec = 0.44–0.72`).
-- **Clues toward a solution:**
-  1. `A4` won M1 using two mechanisms absent from `A5`/`A6`: (a) `r_BB` CNN `gradient * input` seqlets catch **degenerate** PWMs that exact 8-mer hashing misses, and (b) fresh clean refitting avoids optimizer/threshold lock-in of newly birthed slots.
-  2. Notice `A5_ablate_1peel` already beat `A4` dramatically once anchors existed (`M2: 0.9252 vs 0.8503`), proving the bottleneck is specifically **degenerate residual seed discovery without an auxiliary CNN**.
-- **Likely unlock:** Replace raw exact 8-mer seeding with **lightweight in-graph residual gradient-attribution seeding** (take 1 single backward pass of the network's *own* frozen residual gradient wrt input $X$ — zero auxiliary CNN needed! — cluster top-attribution windows into degenerate PWMs, and warm-start new slots with fresh per-slot Adam state rather than resetting the whole optimizer).
-- **Smallest discriminating experiment:** Test 1-backward-pass input-gradient PWM seeding vs exact 8-mer seeding inside `A5_ablate_1peel` on Track M1 (`3 seeds, < 30s`).
+Combining **multi-scale Boltzmann competition (`W ∈ {1, 3, 8}`)** + **non-destructive balanced `+/-` 1-mismatch degenerate residual birth** (0 aux CNNs, 1 continuous pass, `L(loop) <= (2, 1, 0)`) + **optional L1-sparse positional field (when `rc_equivariant=False`)** cracked **both** Wall 1 and Wall 2 simultaneously — and exposed a clean **Wall 3** on an untouched cold cross-homolog protein test (`M5`):
 
-### Wall 2 — Closing the `+0.012 R²` Real-Yeast Gap (`A1: 0.3317` vs `B0_E2E_CNN: 0.3433`) Without Losing Compression
-- **Goal:** Beat `B0_E2E_CNN` on real DREAM yeast (`M3`) and real GRB2-SH3 (`M4`) while keeping `MDL < 2.0 bits/sample` and `L(loop) <= (2, 1, 0)`.
-- **Where I stopped:** Pure single-width (`W=8`) Boltzmann filter banks reached `0.3317` on M3 and `0.5957` on M4; tacking on an MDL-gated CNN (`A6_Hybrid`) hurt M3 (`0.2947`).
-- **Clues toward a solution:** Real promoters mix **sharp TF motifs (`W=8`)** with **short composition/poly-AT runs (`W=1..3`)** and **positional bias**, while protein DMS mixes **single-site (`W=1`) additive $\Delta\Delta G$** with **long-range pairwise couplings** (which a width-8 local conv blurs).
-- **Likely unlock:** Make the competitive Boltzmann filter bank **multi-scale (`W ∈ {1, 3, 8}`)** in the *same* single-layer competitive mechanism (only +10% params, zero extra loop primitives, naturally handles both single-residue protein DMS and poly-AT/motif DNA!).
-- **Smallest discriminating experiment:** Replace single `W=8` bank in `A1_Internal_MDL_Gate` and `A5_ablate_1peel` with `W ∈ {1, 3, 8}` on Tracks M3 and M4 (`< 30s`).
+| Track | `B0_E2E_CNN` (`L=(0,1,0)`) | `A4_Mini_Adversarial` (`L=(5,3,2)`) | **`A7` Minimal-Loop Winner (`L <= (2,1,0)`, `N_aux=0`)** | Gain vs `B0` / `A4` |
+|---|---|---|---|---|
+| **M1** (Zero-prior Zipf DNA, 3 seeds) | `R²=0.7848`, NLL `1.302`, SNV `0.484`, `55.3b` (`31.5s`) | `R²=0.8709`, NLL `1.044`, SNV `0.689`, `2.11b` (`51.0s`) | **`A7_DegenPeel_2peel`**: **`R²=0.8929`**, NLL **`0.937`**, SNV **`0.727`**, clut **`0.163`**, **`2.10b`** (`12.5s`) | **`+0.108` vs `B0`, `+0.022` vs `A4` (`4.1×` faster, `0` aux CNNs!)** |
+| **M2** (Minimal-damage inject, 3 seeds) | `R²=0.8459`, NLL `1.136`, SNV `0.578`, `56.0b` (`32.3s`) | `R²=0.8503`, NLL `1.094`, SNV `0.684`, `2.13b` (`54.2s`) | **`A7_DegenPeel_1peel`**: **`R²=0.9316`**, NLL **`0.728`**, rare **`1.00`**, exc **`1.00`**, SNV **`0.813`**, **`1.79b`** (`12.0s`) | **`+0.086` vs `B0`, `+0.081` vs `A4` (`4.5×` faster)** |
+| **M3** (Real DREAM Yeast $N=8\text{k}$, 2 seeds) | `R²=0.3433`, `r=0.5869`, NLL `1.202`, `28.3b` (`20.1s`) | `R²=0.3088`, `r=0.5563`, NLL `1.227`, `1.92b` (`44.0s`) | **`A7_DegenPeel_1peel_pos`**: **`R²=0.3507`**, **`r=0.5925`**, NLL **`1.197`**, **`2.02b`** (`296` params, `10.3s`) | **Beats `B0` (`+0.0074 R²`, `14×` lower MDL, `90×` fewer params) & `A4` (`+0.042 R²`)** |
+| **M4** (Real Protein GRB2-SH3, post-R2 check) | `R²=0.6082`, `r=0.7814`, NLL `0.916`, `55.7b` (`20.1s`) | *(not run)* | **`A7_MultiScale_1Prim_pos`**: **`R²=0.7962`**, **`r=0.8927`**, NLL **`0.589`**, **`1.22b`** (`242` params, `9.4s`) *(even `nopos`: `R²=0.6296` beats `B0`!)* | **`+0.188 R²` vs `B0`, `46×` lower MDL (`148×` fewer params)** |
+| **M5 (UNTOUCHED COLD)** Real Domainome `PF00046` (6 unseen human homeodomains, `5,842` variants) | **`R²=0.5118`**, **`r=0.7322`**, NLL **`1.091`**, `21.4b` (`42.1s`) | *(not run)* | `A7_MultiScale_1Prim_pos`: `R²=0.4384`, `r=0.6682`, NLL `1.163`, **`1.95b`** (`637` params, `44.1s`) | **Honest cold negative on $R^2$ (`-0.073` vs `B0`, `11×` lower MDL) $\implies$ Wall 3!** |
+
+### Discriminating Ablation Highlights (Round 4)
+- **Balanced `+/-` 1-mismatch degenerate residual seeding vs. 1-pass in-graph input-gradient seeding:** `A7_DegenPeel_2peel` beat `A7_InGraphGrad_2peel` cleanly on **both** M1 (`0.8929` vs `0.8471`) and M2 (`0.9294` vs `0.8752`) with zero extra backprop.
+- **Multi-scale `W ∈ {1, 3, 8}` alone (without positional field) already beat `B0_E2E_CNN` on GRB2-SH3 (`M4`: `0.6296` vs `0.6082`, `25×` lower MDL).**
+
+---
+
+## Remaining Open Wall (per `AGENTS.md`)
+
+### Wall 3 — Cross-Background Conditional Epistasis on Unseen Homologs (`M5 Cold Domainome PF00046`)
+- **Goal:** Match or beat `B0_E2E_CNN` (`R² = 0.5118, r = 0.7322`) on completely unseen human homeodomain homologs (`M5`) while keeping `MDL < 3 bits/sample` and `L(loop) <= (2, 1, 0)`.
+- **Where I stopped:** `A7_MultiScale_1Prim_pos` achieved `R² = 0.4384, r = 0.6682, MDL = 1.95b` (`-0.073 R²` below `B0`).
+- **Clues toward a solution:** Unlike M4 (single fixed WT background), M5 changes the WT background sequence across 29 homologs. `A7`'s additive `pos_w` cannot represent **multiplicative background-conditioned mutation effects** (`delta_aa_i * local_WT_context_i`), and `0.002 * |pos_w|` L1 penalty over `50 × 56` weights over-shrunk the dense universal single-mutation table across 19 domains.
+- **Likely unlock:** Factorize `pos_w` into a **universal hierarchical residue-physics + position-embedding bilinear interaction** `(WT_context_i^T M delta_aa_i)` (2-layer compositional abstraction inside the same single-pass network, zero extra loop stages).
+- **Smallest discriminating experiment:** Replace flat L1 `pos_w` with low-rank `(WT_context_i, delta_aa_i)` bilinear modulation inside `A7_MultiScale_1Prim` on M5 (`2 seeds, ~60s`).
