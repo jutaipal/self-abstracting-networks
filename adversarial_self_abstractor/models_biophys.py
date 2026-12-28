@@ -21,12 +21,16 @@ if _MOTIFSCAN_ROOT.is_dir() and str(_MOTIFSCAN_ROOT) not in sys.path:
     sys.path.insert(0, str(_MOTIFSCAN_ROOT))
 
 import tss_motif as tm
-from tss_motif.genint_syntax import (
+from .genint_syntax_ext import (
     _compute_3d_steric_prior,
     _hit_posterior,
     _resolve_anchors,
     _scan_motif_hits,
     _sigmoid,
+    compare_syntax_sequences,
+    deduplicate_motifs,
+    fit_syntax_model,
+    generate_syntax_sequences,
 )
 
 
@@ -51,6 +55,8 @@ class BiophysicalModel:
         stranded=False,
         anchor=None,
         markov_order=2,
+        bg_components=1,
+        position_specific_bg=False,
         use_syntax=True,
         use_weak_smoothing=True,
         use_anchor=True,
@@ -67,6 +73,8 @@ class BiophysicalModel:
         self.stranded = bool(stranded)
         self.anchor = anchor
         self.markov_order = int(markov_order)
+        self.bg_components = int(bg_components)
+        self.position_specific_bg = bool(position_specific_bg)
         self.use_syntax = bool(use_syntax)
         self.use_weak_smoothing = bool(use_weak_smoothing)
         self.use_anchor = bool(use_anchor)
@@ -83,6 +91,7 @@ class BiophysicalModel:
         self.expr_weights = None
         self.expr_feature_names = None
         self.expr_bias = 0.0
+        self.expr_is_binary = False
         self.expr_pair_specs = []  # top active (m1, m2, d, o) interaction features
 
     def _effective_motifs(self):
@@ -102,10 +111,12 @@ class BiophysicalModel:
         if not self.use_syntax:
             # v1-style independent placement (still using genint-syntax framework with flat spacing
             # and optional flat anchor so comparisons are apple-to-apple!)
-            self.gen_model = tm.fit_syntax_model(
+            self.gen_model = fit_syntax_model(
                 train_seqs,
                 mots,
                 markov_order=self.markov_order,
+                bg_components=self.bg_components,
+                position_specific_bg=self.position_specific_bg,
                 anchor=anc,
                 stranded=self.stranded,
                 strong_pvalue=self.strong_pvalue,
@@ -121,10 +132,12 @@ class BiophysicalModel:
             )
         else:
             w_pv = self.weak_pvalue if self.use_weak_smoothing else self.strong_pvalue
-            self.gen_model = tm.fit_syntax_model(
+            self.gen_model = fit_syntax_model(
                 train_seqs,
                 mots,
                 markov_order=self.markov_order,
+                bg_components=self.bg_components,
+                position_specific_bg=self.position_specific_bg,
                 anchor=anc,
                 stranded=self.stranded,
                 strong_pvalue=self.strong_pvalue,
@@ -144,7 +157,7 @@ class BiophysicalModel:
     def generate(self, n, seed=0, length=None, anchor=None):
         if self.gen_model is None:
             raise RuntimeError("Call fit_generative() first")
-        return tm.generate_syntax_sequences(
+        return generate_syntax_sequences(
             self.gen_model,
             n,
             seed=seed,
@@ -324,18 +337,37 @@ class BiophysicalModel:
 
         return Phi, names
 
-    def fit_expression(self, train_seqs, train_y, anchors=None, l2=1.0):
-        """Fit explicit interpretable linear-thermodynamic expression weights via Ridge."""
+    def fit_expression(self, train_seqs, train_y, anchors=None, l2=1.0, binary=False):
+        """Fit explicit interpretable linear-thermodynamic weights (Ridge or L2-Logistic)."""
         if self.gen_model is None:
             self.fit_generative(train_seqs, anchors=anchors)
         self.expr_pair_specs = self._select_expression_pairs(max_pairs=48)
         Phi, names = self.extract_expression_features(train_seqs, anchors=anchors, pair_specs=self.expr_pair_specs)
         y = np.asarray(train_y, dtype=np.float64)
-        # Augment with intercept
         X = np.hstack([np.ones((len(Phi), 1), dtype=np.float64), Phi])
         reg = np.full(X.shape[1], float(l2), dtype=np.float64)
         reg[0] = 1e-6
-        w = np.linalg.solve(X.T @ X + np.diag(reg), X.T @ y)
+        self.expr_is_binary = bool(binary)
+        if not binary:
+            w = np.linalg.solve(X.T @ X + np.diag(reg), X.T @ y)
+        else:
+            # IRLS / Newton L2-regularized logistic regression
+            w = np.zeros(X.shape[1], dtype=np.float64)
+            p0 = float(np.clip(y.mean(), 1e-4, 1.0 - 1e-4))
+            w[0] = np.log(p0 / (1.0 - p0))
+            for _ in range(25):
+                eta = np.clip(X @ w, -20.0, 20.0)
+                p = _sigmoid(eta)
+                W_d = np.maximum(p * (1.0 - p), 1e-6)
+                grad = X.T @ (y - p) - reg * w
+                H = (X.T * W_d) @ X + np.diag(reg)
+                try:
+                    step = np.linalg.solve(H, grad)
+                except np.linalg.LinAlgError:
+                    break
+                w += step
+                if float(np.max(np.abs(step))) < 1e-5:
+                    break
         self.expr_bias = float(w[0])
         self.expr_weights = w[1:].copy()
         self.expr_feature_names = names
@@ -345,7 +377,8 @@ class BiophysicalModel:
         if self.expr_weights is None:
             raise RuntimeError("Call fit_expression() first")
         Phi, _ = self.extract_expression_features(seqs, anchors=anchors, pair_specs=self.expr_pair_specs)
-        return self.expr_bias + Phi @ self.expr_weights
+        lin = self.expr_bias + Phi @ self.expr_weights
+        return _sigmoid(lin) if self.expr_is_binary else lin
 
     def top_expression_weights(self, k=12):
         if self.expr_weights is None:

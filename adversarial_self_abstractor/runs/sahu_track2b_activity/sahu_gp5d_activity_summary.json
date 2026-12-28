@@ -1,0 +1,141 @@
+{
+  "dataset": "Sahu et al. 2022 GP5d random enhancers 170-bp (GRE1&2 Active vs real Input)",
+  "splits": {
+    "n_train": 12000,
+    "n_val": 3000,
+    "n_test": 4000
+  },
+  "motifs_deduped": [
+    "CATGnnnnnnCATGT"
+  ],
+  "dropped_siblings": [
+    [
+      "TGCCnGGGC",
+      "CATGnnnnnnCATGT",
+      0.9
+    ],
+    [
+      "ACATGCC",
+      "CATGnnnnnnCATGT",
+      0.97
+    ],
+    [
+      "ACATGnnnnnAC",
+      "CATGnnnnnnCATGT",
+      0.981
+    ],
+    [
+      "TGCCCGG",
+      "CATGnnnnnnCATGT",
+      0.883
+    ],
+    [
+      "TGCCnnGGC",
+      "CATGnnnnnnCATGT",
+      0.928
+    ],
+    [
+      "ACAnnnnnnGACA",
+      "CATGnnnnnnCATGT",
+      0.977
+    ],
+    [
+      "GCCnnnnCA",
+      "CATGnnnnnnCATGT",
+      0.93
+    ]
+  ],
+  "test_auroc": {
+    "f_bb1_dilated_cnn": 0.4902,
+    "f_bb2_multiscale_cnn": 0.4709,
+    "bb_ensemble": 0.4704,
+    "biophys_v1_indep": 0.545,
+    "biophys_v2_syntax": 0.5312
+  },
+  "e2e_gen_stats": {
+    "val_nll_nats": 1.3678869207700093,
+    "val_bits_per_bp": 1.973443677091767
+  },
+  "top_biophys_weights": [
+    [
+      "score_sum:CATGnnnnnnCATGT",
+      0.40286341789703445
+    ],
+    [
+      "occ_max:CATGnnnnnnCATGT",
+      -0.14504654997189273
+    ],
+    [
+      "anchor_occ:CATGnnnnnnCATGT",
+      0.14385980848209756
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d6_+-",
+      0.006395284481255096
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d17_+-",
+      0.005500692499849375
+    ],
+    [
+      "occ_sum:CATGnnnnnnCATGT",
+      0.0039523656864355805
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d15_-+",
+      0.0030022237123212593
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d13_-+",
+      0.002429194564252252
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d4_++",
+      0.0021216631592931314
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d24_++",
+      0.001873088319424046
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d5_-+",
+      0.0012963450881367006
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d17_-+",
+      0.0010055751602308903
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d22_++",
+      0.0008728410233970858
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d4_--",
+      0.0008109650239056703
+    ],
+    [
+      "syn:CATGnnnnnnCATGT__CATGnnnnnnCATGT_d25_++",
+      0.0005858582715305474
+    ]
+  ],
+  "experiment_recommendations": [
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATGT + CATGnnnnnnCATGT (d=[-1])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.8992,
+      "epistemic_bb1_vs_bb2": 0.1445,
+      "disagreement_ai_vs_bio": 0.3742,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Affinity Titration MPRA / Fiber-SELEX",
+      "target": "CATGnnnnnnCATGT (beta=1.36, eff_n=484)",
+      "triage": "EXTRACTION_TARGET",
+      "priority_score": 0.4984,
+      "epistemic_bb1_vs_bb2": 0.1056,
+      "disagreement_ai_vs_bio": 0.2419,
+      "biophys_post_var": 0.0452
+    }
+  ]
+}

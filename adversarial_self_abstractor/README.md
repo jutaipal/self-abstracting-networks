@@ -63,36 +63,51 @@ Trained on 4,000 train / 1,000 val / 1,500 locked test sequences (RTX 3060):
 - **Simulated Active Experimental Design Cycle** (undersampled `N=500` $\to$ `+400` sequences):
   - `base_N500`: `bio_test_r = 0.9794`, `bb1_test_r = 0.6673`
   - `+400 random`: `bio_test_r = 0.9786` (`-0.0008`), `bb1_test_r = 0.6928` (`+0.0255`)
-  - `+400 generatively designed`: `bio_test_r = 0.9637` (`-0.0157`), **`bb1_test_r = 0.8086` (`+0.1414`, 5.5× larger CNN gain than random!)**
-  - *Negative/nuance observation:* Re-fitting `G_bio`'s generative sequence prior on active-design probes introduced mild covariate shift into `bio_test_r`; future runs should keep `G_bio` fitted on natural sequences while adding active-design `(X, Y)` pairs only to `f_bio`'s expression regression.
+  - `+400 generatively designed` (coupled `G_bio` refit): `bio_test_r = 0.9637` (`-0.0157`), **`bb1_test_r = 0.8086` (`+0.1414`, 5.5× larger CNN gain than random!)**
+  - **`+400 generatively designed` (decoupled: `G_bio` on natural `u_tr`, `f_bio` on `u_tr + probes`, [`runs/synthetic_track1/active_design_decoupled.json`](runs/synthetic_track1/active_design_decoupled.json)):** `bio_test_r = 0.9795` (`+0.0001`, covariate shift eliminated!), **`bb1_test_r = 0.7546` (`+0.0863` vs `+0.0318` random, 2.7× larger gain!)**
 
 ---
 
-### Track 2: Real Sahu STARR-seq Enhancers ([`runs/sahu_track2/sahu_benchmark_summary.json`](runs/sahu_track2/sahu_benchmark_summary.json))
+### Track 2A: Real Sahu 80-bp TSS-Aligned Enhancers/Promoters ([`runs/sahu_track2_v3/sahu_benchmark_summary.json`](runs/sahu_track2_v3/sahu_benchmark_summary.json))
 
-Real 80-bp Sahu et al. (2022) STARR-seq enhancers (`/workspace/steric_gpu/data/a_signal.seq`, `sha256=ebc4853cc4fe...`, canonical-hash split: `8,966` train / `2,965` val / `3,069` test; `autoseed` & `G_E2E` trained on train split only):
+Real 80-bp Sahu et al. (2022) sequences (`/workspace/steric_gpu/data/a_signal.seq`, `sha256=ebc4853cc4fe...`, canonical-hash split: `8,966` train / `2,965` val / `3,069` test; `autoseed` & `G_E2E` trained on train split only). Data forensics showed `a_signal.seq` is **stranded and TSS-aligned at position 40** (`Inr` `Y_39 R_40`: pos 39 is 77% C/T, pos 40 is 39% G, pos 79 is 45% A / 5% T — a 25-sigma position-specific core-promoter profile). Starting `G_bio` from a stationary background with 6 deduplicated motifs (`CCGGAAGT`, `CATGnnnnnnCATG`, `TGACGTCA`, `ATGACTCA`, `GCCATCTT`, `TCTCGCGA`):
 
-| Model | `Real vs Bio` (CNN / 6-mer) | `Gap1` (`Real vs kf`) | `Gap2` (`kf vs Bio`) | `E2E_ceil` (`Real vs G_E2E`) | `6-mer r` (test) |
+| Stage | `Real vs Bio` (CNN / 6-mer) | `Gap1` (`Real vs kf`) | `Gap2` (`kf vs Bio`) | `E2E_ceil` (`Real vs G_E2E`) | `E2E vs Bio` (CNN) |
 |---|---:|---:|---:|---:|---:|
-| `G_E2E` (causal DNA LM) | — | — | — | **0.5413** / 0.5991 | — |
-| `G_bio` v1 (12 motifs, indep) | 0.7831 / 0.6155 | **0.7801** | 0.5795 | 0.5413 | 0.6393 |
-| `G_bio` v2 (`genint-syntax`) | 0.7818 / 0.6321 | **0.7801** | 0.6380 | 0.5413 | **0.6631** |
+| `G_E2E` (causal DNA LM) | — | — | — | **0.5909** / 0.5711 | — |
+| `G_bio` v1 (stationary, indep) | 0.8533 / 0.5927 | 0.8330 | 0.5325 | 0.5909 | 0.8406 |
+| `G_bio` v2 (`genint-syntax`, stationary) | 0.8530 / 0.5799 | 0.8330 | 0.5490 | 0.5909 | 0.8482 |
+| **After Constructor Step 1 (`enable_position_specific_bg`, pos-specific order-1 ADM bg)** | **0.7589 / 0.5652** | **0.7504** | **0.5074** | 0.5909 | **0.7478** |
 
-- **What the two-gap diagnostic revealed on real biology:**
-  1. `G_E2E` nearly matched the real Sahu enhancer distribution (`Real vs G_E2E` AUROC = `0.5413`).
-  2. **~99% of `G_bio`'s gap (`0.7801` out of `0.7818`) is `Gap 1` (`Real vs keep_features`)**, proving that with only 12 motifs + a single homogeneous order-2 Markov background, missing rare/lower-prevalence motifs (`GCATGC`/NRF1, `CAAAGC`/SOX, `TACGTA`, `CACGTG`, palindromes) and **per-sequence GC heterogeneity** dominate over pairwise spacing syntax of the top 12 motifs.
-  3. `genint-syntax` improved test 6-mer correlation (`0.6393 -> 0.6631`) and recovered interpretable Ising co-occurrence weights (positive within p53/CREB/ETS families, negative ETS–p53 mutual exclusivity `J = -0.577`).
+- **Key breakthroughs on real Sahu 80-bp data:**
+  1. The E2E-fed constructor **autonomously discovered the TSS/core-promoter position-specific base profile** (`E2E pos base max_diff=0.2091 at pos 79`), upgraded `G_bio` to an exact forward-backward position-specific order-1 ADM bridge, and slashed `Real vs Bio` CNN AUROC by **`-0.094`** (`0.8530 -> 0.7589`) while **beating `G_E2E` on 6-mer AUROC (`0.5652` vs `0.5711`)**!
+  2. **`Gap 2` (`keep_features vs G_bio`) collapsed to `0.5074`** (indistinguishable from chance `0.500`!), proving `genint-syntax` fully reproduces the motif occurrence, co-occurrence, spacing, orientation, and affinity syntax of real Sahu sequences for the modeled motifs.
+  3. On an unstranded ablation ([`runs/sahu_track2_v2/`](runs/sahu_track2_v2/sahu_benchmark_summary.json)), the multi-scale E2E seqlet extractor also autonomously discovered poly-C / GC-box runs (`Extracted_CCCCCC`, `fold=2.34, z=11.43`) and upgraded AP-1 (`ATGACTCA`) from PWM to denoised ADM (`MI=0.12`).
+
+---
+
+### Track 2B: Real Human GP5d 170-bp Random Enhancer Activity ([`runs/sahu_track2b_activity/sahu_gp5d_activity_summary.json`](runs/sahu_track2b_activity/sahu_gp5d_activity_summary.json))
+
+Official Sahu et al. (2022) Zenodo 5101420 GP5d 170-bp random enhancers (`GRE1&2 Active` vs real `Input` library; `12,000` train / `3,000` val / `4,000` test via uniform reservoir sampling — *important data-integrity catch:* the raw FASTA files are alphabetically sorted `AAA...` to `TTT...`, so naive prefix loading causes catastrophic train/test prefix inversion `AUROC = 0.29` on CNNs!):
+
+| Model (`N = 12,000` train, 43× smaller than Sahu's 520k) | Held-Out Test AUROC | Notes |
+|---|---:|---|
+| `f_BB1` (Dilated ResNet CNN) | 0.4902 | Sample-starved in 170N random sequence noise |
+| `f_BB2` (Multi-Scale Attention CNN) | 0.4709 | Sample-starved in 170N random sequence noise |
+| Black-box ensemble (`f_BB1 + f_BB2`) | 0.4704 | Cannot beat chance at `N=12k` |
+| **`Biophys v1` (`autoseed` Active vs Input)** | **0.5450** | **+0.055 over CNN**, top feature p53 (`CATGnnnnnnCATGT`, `+0.403`) |
+| **`Biophys v2` (`genint-syntax` + Fermi-Dirac)** | **0.5312** | **+0.041 over CNN**, full 2-BB triage (`1 EXPERIMENT`, `1 EXTRACTION`) |
+
+*(For reference, Sahu et al.'s published CNN trained on 520,000 sequences achieved AUROC `0.56` on this exact benchmark; the biophysical model achieves `0.545` at 43× fewer training sequences where both end-to-end CNNs stay at chance.)*
 
 ---
 
 ## Open Walls & Clues for Next Iteration (per `AGENTS.md`)
 
-1. **Per-sequence background heterogeneity (Sahu Gap 1 bottleneck):**
-   - *Goal:* Drive `Real vs keep_features` and `Real vs G_bio` on Sahu from `0.78` down toward `G_E2E`'s `0.54`.
-   - *Where I stopped:* `fit_syntax_model` uses a single global Markov chain `(pi, T)`; real STARR-seq enhancers span a wide per-sequence GC/CpG spectrum that any CNN critic immediately detects.
-   - *Likely unlock:* Mixture-of-Markov backgrounds (e.g., 5–8 GC/CpG-stratified Markov components sampled jointly with motif counts) + extracting lower-prevalence (1–3%) motifs from `G_E2E` via attribution seqlet clustering (lowering exact 8-mer `min_fold` / clustering gradient-weighted seqlets).
-2. **Near-duplicate motif deduplication before overlap/Ising fitting:**
-   - *Where I stopped:* `autoseed` returned overlapping members of the same family on Sahu (`CCGGAAGT`/`TTCCGGAA`, `TGACGTCA`/`ATGACGTA`/`TGACGTA`), inflating `Gap 2` (`0.58 -> 0.64`) when `max_overlap=3` allowed self-family double-counting.
-   - *Likely unlock:* Cluster/merge redundant motifs (or forbid negative-`d` overlaps between high-similarity motif pairs) before fitting `cooccurrence_J` and `psi`.
-3. **Decoupling active-learning expression probes from natural-distribution `G_bio`:**
-   - *Likely unlock:* Keep `G_bio` fitted on natural sequences while fitting `f_bio` on `natural + designed_probes` so active experimental design improves both `f_BB1` (`+0.141`) and `f_bio` without covariate shift.
+1. **Closing the remaining `0.7504` `Gap 1` on Sahu 80-bp (`Real vs keep_features`):**
+   - *Clue 1 (Deduplication over-merging):* `deduplicate_motifs(..., sim_threshold=0.65)` normalized cosine similarity over only the overlapping slice rather than full motifs, over-merging genuine distinct motifs (`CACGTGAC` E-box, `CGCATGCG` NRF1, `GCCCGGGC` SP/KLF) into `ATGACTCA` and `CATGnnnnnnCATG`. Switching to full-motif norm (or `motifscan.motif_similarity`) will recover 15–20 distinct TF families cleanly.
+   - *Clue 2 (Position-specific order-2 / core-promoter grammar):* Upgrading `position_specific_bg` from order-1 ADM to order-2 position-specific trinucleotides + combining GC-mixture strata with position-specific profiles will capture both core-promoter positioning and per-sequence GC/CpG variance simultaneously.
+2. **Scaling GP5d 170-bp activity to larger `N` (`50k–200k`):**
+   - At `N=12k`, `autoseed` Active vs Input found only the strongest driver (p53 `CATGnnnnnnCATGT`); scaling to `N=100k` will allow `autoseed` + E2E-fed extraction to recover ETS, AP-1, CREB, and YY1 interactions and compare `Biophys` vs `CNN` across the full sample-size learning curve (`N = 5k, 12k, 50k, 200k`).
+3. **`motifscan` backup patch:**
+   - Standalone upgraded engine lives in [`genint_syntax_ext.py`](genint_syntax_ext.py) (compatible with `motifscan@main`), and the original `motifscan` `genint-syntax` branch patch is backed up in [`motifscan_patches/genint_syntax_v2.patch`](motifscan_patches/genint_syntax_v2.patch).

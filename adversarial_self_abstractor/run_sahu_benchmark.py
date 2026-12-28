@@ -39,6 +39,7 @@ from adversarial_self_abstractor.constructor import (
     audit_generative_gaps,
     diagnose_and_upgrade_step,
 )
+from adversarial_self_abstractor.genint_syntax_ext import compare_syntax_sequences, deduplicate_motifs
 from adversarial_self_abstractor.models_biophys import BiophysicalModel
 from adversarial_self_abstractor.models_e2e import train_e2e_generator
 
@@ -84,17 +85,19 @@ def run_sahu_campaign(out_dir: Path, data_path="/workspace/steric_gpu/data/a_sig
     tr_seqs, va_seqs, te_seqs, sha256 = load_sahu_splits(data_path)
     print(f"Loaded Sahu: train={len(tr_seqs)}, val={len(va_seqs)}, test={len(te_seqs)}, sha256={sha256[:12]}...")
 
-    # 1. Discover motifs strictly on TRAIN split only (dinucleotide-shuffled background)
+    # 1. Discover motifs strictly on TRAIN split only (dinucleotide-shuffled background),
+    #    then deduplicate sibling motifs to prevent self-family overlap double-counting!
     t0 = time.perf_counter()
     train_seq_file = out_dir / "sahu_train_only.seq"
     train_seq_file.write_text("\n".join(tr_seqs) + "\n")
-    auto = tm.autoseed(str(train_seq_file), "dinucleotide_shuffle", top_n=80, fast=True)
+    auto = tm.autoseed(str(train_seq_file), "dinucleotide_shuffle", top_n=100, fast=True)
     train_seq_file.unlink(missing_ok=True)
-    discovered = auto["motifs"][:12]
-    motifs = [
-        {"name": m.get("best_match", {}).get("tf") or m.get("refined_seed") or f"M{i+1}", "counts": m["counts"]}
-        for i, m in enumerate(discovered)
-    ]
+    raw_motifs = []
+    for i, m in enumerate(auto["motifs"][:25]):
+        nm = m.get("best_match", {}).get("tf") or m.get("refined_seed") or f"M{i+1}"
+        raw_motifs.append({"name": nm, "counts": m["counts"]})
+    motifs, dropped_dups = deduplicate_motifs(raw_motifs, sim_threshold=0.65)
+    motifs = motifs[:12]
     # Ensure unique names
     seen_n = {}
     for m in motifs:
@@ -104,23 +107,25 @@ def run_sahu_campaign(out_dir: Path, data_path="/workspace/steric_gpu/data/a_sig
             m["name"] = f"{nm}_{seen_n[nm]}"
         else:
             seen_n[nm] = 1
-    print(f"Autoseed on train split ({time.perf_counter()-t0:.1f}s): {len(motifs)} motifs -> {[m['name'] for m in motifs]}")
+    print(f"Autoseed on train split ({time.perf_counter()-t0:.1f}s): {len(raw_motifs)} raw -> {len(motifs)} deduped (dropped {len(dropped_dups)} siblings): {[m['name'] for m in motifs]}")
 
     # 2. Train E2E Neural DNA Generator G_E2E strictly on TRAIN split
     t0 = time.perf_counter()
     e2e_gen, e2e_stats = train_e2e_generator(tr_seqs, va_seqs, hidden=64, epochs=16, seed=42, device=dev)
     print(f"G_E2E trained in {time.perf_counter()-t0:.1f}s | val_bits/bp={e2e_stats['val_bits_per_bp']:.4f}")
 
-    # 3. Compare G_bio v1 (independent placement, raw PFM) vs G_bio v2 (genint-syntax)
+    # 3. Compare G_bio v1 (independent placement, raw PFM, stationary bg) vs G_bio v2 (genint-syntax)
+    #    Note: a_signal.seq is TSS-aligned at pos 40 (Inr Y_39 R_40); we start with position_specific_bg=False
+    #    so the E2E-fed adversarial constructor must AUTONOMOUSLY discover the position-specific promoter profile!
     bio_v1 = BiophysicalModel(
-        motifs, stranded=False, anchor="center", markov_order=2,
+        motifs, stranded=True, anchor=40.0, markov_order=2, position_specific_bg=False,
         use_syntax=False, use_weak_smoothing=False, use_anchor=False,
         affinity_mode="pfm", cooccurrence="empirical", use_struct3d=False,
         strong_pvalue=3.5, weak_pvalue=3.5,
     ).fit_generative(tr_seqs)
 
     bio_v2 = BiophysicalModel(
-        motifs, stranded=False, anchor="center", markov_order=2,
+        motifs, stranded=True, anchor=40.0, markov_order=2, position_specific_bg=False,
         use_syntax=True, use_weak_smoothing=True, use_anchor=True,
         affinity_mode="fermi_dirac", cooccurrence="parametric", use_struct3d=False,
         strong_pvalue=3.5, weak_pvalue=2.0, min_pair_counts=60.0,
@@ -130,11 +135,11 @@ def run_sahu_campaign(out_dir: Path, data_path="/workspace/steric_gpu/data/a_sig
     n_ev_tr, n_ev_va, n_ev_te = min(3500, len(tr_seqs)), min(1500, len(va_seqs)), min(1500, len(te_seqs))
     audit_v1, _, _ = audit_generative_gaps(
         tr_seqs[:n_ev_tr], va_seqs[:n_ev_va], te_seqs[:n_ev_te],
-        bio_v1, e2e_gen, stranded=False, seed=10, critic_epochs=10, device=dev,
+        bio_v1, e2e_gen, stranded=True, seed=10, critic_epochs=10, device=dev,
     )
     audit_v2, feed_critic_v2, feeds_v2 = audit_generative_gaps(
         tr_seqs[:n_ev_tr], va_seqs[:n_ev_va], te_seqs[:n_ev_te],
-        bio_v2, e2e_gen, stranded=False, seed=10, critic_epochs=10, device=dev,
+        bio_v2, e2e_gen, stranded=True, seed=10, critic_epochs=10, device=dev,
     )
 
     print("\n--- Sahu Locked Test Critic AUROCs (CNN / 6-mer) ---")
@@ -147,36 +152,46 @@ def run_sahu_campaign(out_dir: Path, data_path="/workspace/steric_gpu/data/a_sig
             f"| E2E_vs_Bio={aud['feed_e2e_vs_bio']['cnn_test_auroc']:.4f}"
         )
 
-    # 4. Run 2 autonomous E2E-fed Adversarial Self-Abstractor rounds on Sahu
+    # 4. Run up to 5 autonomous E2E-fed Adversarial Self-Abstractor rounds on Sahu
+    #    (expected to autonomously trigger GC-mixture background + extract missing rare motifs!)
     bio_cur = bio_v2
     feed_critic = feed_critic_v2
     feeds = feeds_v2
     constructor_steps = []
-    for step in range(2):
+    for step in range(5):
         bio_next, info = diagnose_and_upgrade_step(
             bio_cur, feeds["e2e_feed"], feeds["e2e_val"], feed_critic,
-            tr_seqs, va_seqs, stranded=False, seed=50 + step, device=dev,
+            tr_seqs, va_seqs, stranded=True, seed=50 + step, device=dev,
         )
         print(f"[Sahu Constructor Step {step+1}] {info['action']} | accepted={info['accepted']} | {info['description']}")
         if info["accepted"]:
             bio_cur = bio_next
             aud_next, feed_critic, feeds = audit_generative_gaps(
                 tr_seqs[:n_ev_tr], va_seqs[:n_ev_va], te_seqs[:n_ev_te],
-                bio_cur, e2e_gen, stranded=False, seed=20 + step, critic_epochs=10, device=dev,
+                bio_cur, e2e_gen, stranded=True, seed=20 + step, critic_epochs=10, device=dev,
             )
             info["locked_test_real_vs_bio_cnn"] = aud_next["total_real_vs_bio"]["cnn_test_auroc"]
             info["locked_test_real_vs_bio_kmer6"] = aud_next["total_real_vs_bio"]["kmer6_test_auroc"]
+            info["locked_test_gap1_kf_cnn"] = aud_next["gap1_real_vs_keepfeat"]["cnn_test_auroc"]
+            info["locked_test_gap2_kf_vs_bio_cnn"] = aud_next["gap2_keepfeat_vs_bio"]["cnn_test_auroc"]
             info["locked_test_e2e_vs_bio_cnn"] = aud_next["feed_e2e_vs_bio"]["cnn_test_auroc"]
+            print(
+                f"   -> Locked test after Step {step+1}: Real_vs_Bio={info['locked_test_real_vs_bio_cnn']:.4f}/{info['locked_test_real_vs_bio_kmer6']:.4f} "
+                f"| Gap1={info['locked_test_gap1_kf_cnn']:.4f} | Gap2={info['locked_test_gap2_kf_vs_bio_cnn']:.4f} "
+                f"| E2E_vs_Bio={info['locked_test_e2e_vs_bio_cnn']:.4f}"
+            )
             constructor_steps.append(info)
         else:
             constructor_steps.append(info)
             break
 
-    # 5. Syntax comparison metrics (v1 vs v2 vs final) + top learned Ising J_AB & spacing peaks + Experiment Advice
+    # 5. Syntax comparison metrics (v1 vs v2 vs final) + top learned Ising J_AB & Experiment Advice
     gen_v1_te = bio_v1.generate(len(te_seqs), seed=99, length=80)
     gen_v2_te = bio_v2.generate(len(te_seqs), seed=99, length=80)
-    cmp_v1 = tm.compare_syntax_sequences(te_seqs, gen_v1_te, bio_v2.gen_model)
-    cmp_v2 = tm.compare_syntax_sequences(te_seqs, gen_v2_te, bio_v2.gen_model)
+    gen_fin_te = bio_cur.generate(len(te_seqs), seed=99, length=80)
+    cmp_v1 = compare_syntax_sequences(te_seqs, gen_v1_te, bio_v2.gen_model)
+    cmp_v2 = compare_syntax_sequences(te_seqs, gen_v2_te, bio_v2.gen_model)
+    cmp_fin = compare_syntax_sequences(te_seqs, gen_fin_te, bio_cur.gen_model)
 
     # Extract top learned Ising co-occurrence weights J_AB
     J = bio_v2.gen_model["cooccurrence_J"]
@@ -195,18 +210,36 @@ def run_sahu_campaign(out_dir: Path, data_path="/workspace/steric_gpu/data/a_sig
         "e2e_gen_stats": e2e_stats,
         "audit_v1": audit_v1,
         "audit_v2_syntax": audit_v2,
+        "dropped_sibling_motifs": dropped_dups,
+        "final_motifs": [m["name"] for m in bio_cur.motifs],
+        "final_bg_components": bio_cur.bg_components,
         "syntax_compare_test": {
             "v1": {
                 "kmer6_r": round(cmp_v1["kmers"][6]["r"], 4),
+                "gc_ks": round(cmp_v1["gc"]["gc_ks"], 4),
+                "gc_std_real": round(cmp_v1["gc"]["real_std"], 4),
+                "gc_std_gen": round(cmp_v1["gc"]["generated_std"], 4),
                 "cooc_mae": round(cmp_v1["cooccurrence"]["corr_mae"], 4),
                 "mean_spacing_ori_js": round(cmp_v1["syntax"]["mean_spacing_ori_js"], 4),
                 "mean_aff_ks": round(float(np.nanmean([v["affinity_ks"] for v in cmp_v1["sites"].values()])), 4),
             },
             "v2_syntax": {
                 "kmer6_r": round(cmp_v2["kmers"][6]["r"], 4),
+                "gc_ks": round(cmp_v2["gc"]["gc_ks"], 4),
+                "gc_std_real": round(cmp_v2["gc"]["real_std"], 4),
+                "gc_std_gen": round(cmp_v2["gc"]["generated_std"], 4),
                 "cooc_mae": round(cmp_v2["cooccurrence"]["corr_mae"], 4),
                 "mean_spacing_ori_js": round(cmp_v2["syntax"]["mean_spacing_ori_js"], 4),
                 "mean_aff_ks": round(float(np.nanmean([v["affinity_ks"] for v in cmp_v2["sites"].values()])), 4),
+            },
+            "v2_final_after_constructor": {
+                "kmer6_r": round(cmp_fin["kmers"][6]["r"], 4),
+                "gc_ks": round(cmp_fin["gc"]["gc_ks"], 4),
+                "gc_std_real": round(cmp_fin["gc"]["real_std"], 4),
+                "gc_std_gen": round(cmp_fin["gc"]["generated_std"], 4),
+                "cooc_mae": round(cmp_fin["cooccurrence"]["corr_mae"], 4),
+                "mean_spacing_ori_js": round(cmp_fin["syntax"]["mean_spacing_ori_js"], 4),
+                "mean_aff_ks": round(float(np.nanmean([v["affinity_ks"] for v in cmp_fin["sites"].values()])), 4),
             },
         },
         "top_ising_cooccurrence_J": [(a, b, v) for (_, a, b, v) in top_J[:10]],

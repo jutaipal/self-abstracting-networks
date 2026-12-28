@@ -1,0 +1,599 @@
+{
+  "dataset": {
+    "path": "/workspace/steric_gpu/data/a_signal.seq",
+    "sha256": "ebc4853cc4fe55f2d27072678c0bd8183dc88ce13ff0cf85dc75231860fe46b1",
+    "n_train": 8966,
+    "n_val": 2965,
+    "n_test": 3069
+  },
+  "discovered_motifs_train_only": [
+    "CCGGAAGT",
+    "CATGnnnnnnCATG",
+    "TGACGTCA",
+    "ATGACTCA",
+    "GCCATCTT",
+    "TCTCGCGA"
+  ],
+  "e2e_gen_stats": {
+    "val_nll_nats": 1.364833652973175,
+    "val_bits_per_bp": 1.969038742782768
+  },
+  "audit_v1": {
+    "gap1_real_vs_keepfeat": {
+      "cnn_val_auroc": 0.8143,
+      "cnn_test_auroc": 0.833,
+      "kmer6_test_auroc": 0.6212,
+      "top_pos_6mers": [
+        [
+          "GGGGCA",
+          1.1809183359146118
+        ],
+        [
+          "AGAGCG",
+          1.1018478870391846
+        ],
+        [
+          "AGTGGA",
+          1.0790672302246094
+        ],
+        [
+          "ATTGTA",
+          1.0520217418670654
+        ],
+        [
+          "GTCGCA",
+          1.0354986190795898
+        ]
+      ]
+    },
+    "gap2_keepfeat_vs_bio": {
+      "cnn_val_auroc": 0.5502,
+      "cnn_test_auroc": 0.5325,
+      "kmer6_test_auroc": 0.5192,
+      "top_pos_6mers": [
+        [
+          "TCGTAG",
+          1.208113193511963
+        ],
+        [
+          "CACGCT",
+          1.1362727880477905
+        ],
+        [
+          "AAGGTT",
+          1.100951075553894
+        ],
+        [
+          "AGGTGT",
+          1.0372878313064575
+        ],
+        [
+          "AACAGG",
+          1.0267064571380615
+        ]
+      ]
+    },
+    "total_real_vs_bio": {
+      "cnn_val_auroc": 0.8429,
+      "cnn_test_auroc": 0.8533,
+      "kmer6_test_auroc": 0.5927,
+      "top_pos_6mers": [
+        [
+          "CCTTCC",
+          1.3855279684066772
+        ],
+        [
+          "GTATGA",
+          1.2918763160705566
+        ],
+        [
+          "GCTGGC",
+          1.1766237020492554
+        ],
+        [
+          "CTGGGA",
+          1.1676480770111084
+        ],
+        [
+          "CCTGGC",
+          1.0490237474441528
+        ]
+      ]
+    },
+    "ceiling_real_vs_e2e": {
+      "cnn_val_auroc": 0.5681,
+      "cnn_test_auroc": 0.5909,
+      "kmer6_test_auroc": 0.5711,
+      "top_pos_6mers": [
+        [
+          "CCCGAA",
+          0.9404966831207275
+        ],
+        [
+          "TCCCCG",
+          0.9333854913711548
+        ],
+        [
+          "ACAAAA",
+          0.9196177124977112
+        ],
+        [
+          "AGAAAA",
+          0.9150119423866272
+        ],
+        [
+          "GAAGGC",
+          0.8789451122283936
+        ]
+      ]
+    },
+    "feed_e2e_vs_bio": {
+      "cnn_val_auroc": 0.8303,
+      "cnn_test_auroc": 0.8406,
+      "kmer6_test_auroc": 0.5816,
+      "top_pos_6mers": [
+        [
+          "CCTTCC",
+          1.2103288173675537
+        ],
+        [
+          "CGTCAT",
+          1.2042139768600464
+        ],
+        [
+          "CAGTCA",
+          1.1824595928192139
+        ],
+        [
+          "GCGTTA",
+          1.156731367111206
+        ],
+        [
+          "CTCTGC",
+          1.1354800462722778
+        ]
+      ]
+    }
+  },
+  "audit_v2_syntax": {
+    "gap1_real_vs_keepfeat": {
+      "cnn_val_auroc": 0.8143,
+      "cnn_test_auroc": 0.833,
+      "kmer6_test_auroc": 0.6212,
+      "top_pos_6mers": [
+        [
+          "GGGGCA",
+          1.1809183359146118
+        ],
+        [
+          "AGAGCG",
+          1.1018478870391846
+        ],
+        [
+          "AGTGGA",
+          1.0790672302246094
+        ],
+        [
+          "ATTGTA",
+          1.0520217418670654
+        ],
+        [
+          "GTCGCA",
+          1.0354986190795898
+        ]
+      ]
+    },
+    "gap2_keepfeat_vs_bio": {
+      "cnn_val_auroc": 0.5565,
+      "cnn_test_auroc": 0.549,
+      "kmer6_test_auroc": 0.5265,
+      "top_pos_6mers": [
+        [
+          "CCAATA",
+          1.1806608438491821
+        ],
+        [
+          "CTCGGC",
+          1.1338318586349487
+        ],
+        [
+          "CAGTAC",
+          1.1072834730148315
+        ],
+        [
+          "ACACTG",
+          1.1061630249023438
+        ],
+        [
+          "CGGTAG",
+          1.0581927299499512
+        ]
+      ]
+    },
+    "total_real_vs_bio": {
+      "cnn_val_auroc": 0.8403,
+      "cnn_test_auroc": 0.853,
+      "kmer6_test_auroc": 0.5799,
+      "top_pos_6mers": [
+        [
+          "CGGTTA",
+          1.2364445924758911
+        ],
+        [
+          "CTTAGC",
+          1.2295187711715698
+        ],
+        [
+          "ATTTGC",
+          1.1585075855255127
+        ],
+        [
+          "CGGGCA",
+          1.1128504276275635
+        ],
+        [
+          "GTATGA",
+          1.1046876907348633
+        ]
+      ]
+    },
+    "ceiling_real_vs_e2e": {
+      "cnn_val_auroc": 0.5681,
+      "cnn_test_auroc": 0.5909,
+      "kmer6_test_auroc": 0.5711,
+      "top_pos_6mers": [
+        [
+          "CCCGAA",
+          0.9404966831207275
+        ],
+        [
+          "TCCCCG",
+          0.9333854913711548
+        ],
+        [
+          "ACAAAA",
+          0.9196177124977112
+        ],
+        [
+          "AGAAAA",
+          0.9150119423866272
+        ],
+        [
+          "GAAGGC",
+          0.8789451122283936
+        ]
+      ]
+    },
+    "feed_e2e_vs_bio": {
+      "cnn_val_auroc": 0.8395,
+      "cnn_test_auroc": 0.8482,
+      "kmer6_test_auroc": 0.5829,
+      "top_pos_6mers": [
+        [
+          "CCCCGA",
+          1.4373669624328613
+        ],
+        [
+          "ACCGAA",
+          1.335607647895813
+        ],
+        [
+          "AGATCA",
+          1.183836817741394
+        ],
+        [
+          "ATAGTC",
+          1.0968536138534546
+        ],
+        [
+          "CTCACA",
+          1.0820815563201904
+        ]
+      ]
+    }
+  },
+  "dropped_sibling_motifs": [
+    [
+      "TTCCGGAA",
+      "CCGGAAGT",
+      0.751
+    ],
+    [
+      "GACATGTC",
+      "CATGnnnnnnCATG",
+      0.894
+    ],
+    [
+      "TGCCCGGA",
+      "CATGnnnnnnCATG",
+      0.746
+    ],
+    [
+      "TGCCnnGACA",
+      "CATGnnnnnnCATG",
+      0.925
+    ],
+    [
+      "ACGTCAT",
+      "TGACGTCA",
+      0.87
+    ],
+    [
+      "GCCCGGGC",
+      "CATGnnnnnnCATG",
+      0.861
+    ],
+    [
+      "CACGTGAC",
+      "ATGACTCA",
+      0.654
+    ],
+    [
+      "GTCGTAAA",
+      "TGACGTCA",
+      0.692
+    ],
+    [
+      "CATGnnnnGGC",
+      "CATGnnnnnnCATG",
+      0.966
+    ],
+    [
+      "CGCATGCG",
+      "CATGnnnnnnCATG",
+      0.691
+    ],
+    [
+      "ACGTnnnnnnACGT",
+      "TGACGTCA",
+      0.691
+    ],
+    [
+      "TGACnCAGC",
+      "ATGACTCA",
+      0.869
+    ],
+    [
+      "TGCCnnGAC",
+      "CATGnnnnnnCATG",
+      0.91
+    ],
+    [
+      "TGACTCA",
+      "ATGACTCA",
+      0.976
+    ],
+    [
+      "ACGTnnnnnnnACGT",
+      "TGACGTCA",
+      0.786
+    ],
+    [
+      "TGCCCGG",
+      "CATGnnnnnnCATG",
+      0.835
+    ],
+    [
+      "GTCAnnnnnnnnnGAC",
+      "TGACGTCA",
+      0.716
+    ],
+    [
+      "ACAnnnnnnGGCA",
+      "CATGnnnnnnCATG",
+      0.924
+    ],
+    [
+      "ACGTnnnnnnnnnGCG",
+      "TGACGTCA",
+      0.827
+    ]
+  ],
+  "final_motifs": [
+    "CCGGAAGT",
+    "CATGnnnnnnCATG",
+    "TGACGTCA",
+    "ATGACTCA",
+    "GCCATCTT",
+    "TCTCGCGA"
+  ],
+  "final_bg_components": 1,
+  "syntax_compare_test": {
+    "v1": {
+      "kmer6_r": 0.6212,
+      "gc_ks": 0.0345,
+      "gc_std_real": 0.0598,
+      "gc_std_gen": 0.0557,
+      "cooc_mae": 0.0208,
+      "mean_spacing_ori_js": 0.8956,
+      "mean_aff_ks": 0.0342
+    },
+    "v2_syntax": {
+      "kmer6_r": 0.6238,
+      "gc_ks": 0.031,
+      "gc_std_real": 0.0598,
+      "gc_std_gen": 0.0551,
+      "cooc_mae": 0.0203,
+      "mean_spacing_ori_js": 0.884,
+      "mean_aff_ks": 0.0284
+    },
+    "v2_final_after_constructor": {
+      "kmer6_r": 0.572,
+      "gc_ks": 0.0407,
+      "gc_std_real": 0.0598,
+      "gc_std_gen": 0.0552,
+      "cooc_mae": 0.0248,
+      "mean_spacing_ori_js": 0.8606,
+      "mean_aff_ks": 0.0313
+    }
+  },
+  "top_ising_cooccurrence_J": [
+    [
+      "CCGGAAGT",
+      "CATGnnnnnnCATG",
+      -0.625
+    ],
+    [
+      "CATGnnnnnnCATG",
+      "ATGACTCA",
+      -0.118
+    ],
+    [
+      "CCGGAAGT",
+      "TCTCGCGA",
+      -0.107
+    ],
+    [
+      "CATGnnnnnnCATG",
+      "TGACGTCA",
+      -0.1
+    ],
+    [
+      "CCGGAAGT",
+      "TGACGTCA",
+      -0.097
+    ],
+    [
+      "CATGnnnnnnCATG",
+      "GCCATCTT",
+      -0.089
+    ],
+    [
+      "CCGGAAGT",
+      "ATGACTCA",
+      -0.087
+    ],
+    [
+      "CATGnnnnnnCATG",
+      "TCTCGCGA",
+      -0.084
+    ],
+    [
+      "ATGACTCA",
+      "GCCATCTT",
+      -0.084
+    ],
+    [
+      "TGACGTCA",
+      "ATGACTCA",
+      -0.045
+    ]
+  ],
+  "constructor_steps": [
+    {
+      "accepted": true,
+      "action": "enable_position_specific_bg",
+      "description": "Upgrade stationary Markov -> position-specific order-1 ADM background (E2E pos base max_diff=0.2091 at pos 79)",
+      "val_e2e_auc_before": 0.8374,
+      "val_e2e_auc_after": 0.7497,
+      "val_expr_r_before": null,
+      "val_expr_r_after": null,
+      "locked_test_real_vs_bio_cnn": 0.7589,
+      "locked_test_real_vs_bio_kmer6": 0.5652,
+      "locked_test_gap1_kf_cnn": 0.7504,
+      "locked_test_gap2_kf_vs_bio_cnn": 0.5074,
+      "locked_test_e2e_vs_bio_cnn": 0.7478
+    },
+    {
+      "accepted": false,
+      "action": "stop",
+      "description": "No further candidate upgrade improved validation critic AUROC or expression r.",
+      "val_e2e_auc_before": 0.7406,
+      "val_e2e_auc_after": 0.7406,
+      "val_expr_r_before": null,
+      "val_expr_r_after": null
+    }
+  ],
+  "experiment_recommendations": [
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CCGGAAGT + CCGGAAGT (d=[10, 13, 14, 15])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CCGGAAGT + CATGnnnnnnCATG (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CCGGAAGT + TGACGTCA (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + CCGGAAGT (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + CATGnnnnnnCATG (d=[15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + TGACGTCA (d=[15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + ATGACTCA (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + GCCATCTT (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "CATGnnnnnnCATG + TCTCGCGA (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    },
+    {
+      "assay": "Spacing/Orientation MPRA or CAP-SELEX",
+      "target": "TGACGTCA + CCGGAAGT (d=[14, 15, 16])",
+      "triage": "EXPERIMENT_TARGET",
+      "priority_score": 2.2361,
+      "epistemic_bb1_vs_bb2": 0.0,
+      "disagreement_ai_vs_bio": 0.0,
+      "biophys_post_var": 20.0
+    }
+  ]
+}

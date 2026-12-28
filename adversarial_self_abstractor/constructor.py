@@ -20,9 +20,16 @@ from collections import Counter
 import numpy as np
 
 import tss_motif as tm
-from tss_motif.genint_syntax import _scan_motif_hits
+from .genint_syntax_ext import (
+    _normalize_cols,
+    _sample_single_site_bases,
+    _scan_motif_hits,
+    compare_syntax_sequences,
+    motif_pfm_similarity,
+)
 
 from .models_e2e import (
+    auroc_score,
     critic_attributions,
     evaluate_kmer_critic,
     pearson_r,
@@ -79,10 +86,11 @@ def audit_generative_gaps(
 
     # keep_features (Gap 1 diagnostic): preserve current motifs in real sequences, redraw rest
     mats_kf = [m["probs"] for m in bio_model.gen_model["motifs"]]
+    ps_bg = bool(getattr(bio_model, "position_specific_bg", False))
     if mats_kf:
-        kf_tr = tm.keep_features(real_train, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 301)["sequences"]
-        kf_va = tm.keep_features(real_val, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 302)["sequences"]
-        kf_te = tm.keep_features(real_test, mats_kf, pvalue=bio_model.strong_pvalue, order=1, rescan=True, seed=seed + 303)["sequences"]
+        kf_tr = tm.keep_features(real_train, mats_kf, pvalue=bio_model.strong_pvalue, order=1, position_specific=ps_bg, rescan=True, seed=seed + 301)["sequences"]
+        kf_va = tm.keep_features(real_val, mats_kf, pvalue=bio_model.strong_pvalue, order=1, position_specific=ps_bg, rescan=True, seed=seed + 302)["sequences"]
+        kf_te = tm.keep_features(real_test, mats_kf, pvalue=bio_model.strong_pvalue, order=1, position_specific=ps_bg, rescan=True, seed=seed + 303)["sequences"]
     else:
         kf_tr, kf_va, kf_te = bio_tr, bio_va, bio_te
 
@@ -121,23 +129,24 @@ def extract_missing_motif_from_e2e_feed(
     bio_seqs,
     feed_critic,
     bio_model,
-    k=8,
+    k_values=(8, 7, 6),
     stranded=False,
-    min_fold=2.2,
-    min_count=25,
+    min_fold=1.7,
+    min_count=20,
+    sim_reject=0.62,
     device=None,
 ):
-    """Detect an unmodeled motif from the E2E feed using critic attributions + k-mer enrichment.
+    """Multi-scale attribution-guided missing motif detector on the E2E feed (k=6,7,8).
 
-    Masks out all positions already explained by existing motifs in `bio_model`, finds the
-    highest-attribution enriched k-mer seed in high-confidence E2E sequences, aligns matching
-    instances (<=1 mismatch) from `e2e_seqs`, and returns a candidate PFM dict (or None).
+    Masks out positions already covered by existing motifs in `bio_model`, scores candidate
+    6/7/8-mers in high-attribution E2E windows vs G_bio, extends 6/7-mer seeds to 8 bp via
+    aligned flanking bases in `e2e_seqs`, checks novelty against existing motifs via
+    `motif_pfm_similarity`, and optionally annotates the best TF match via `motifscan.best_motif`.
     """
     gm = bio_model.gen_model
     e2e_codes = tm.generate._as_codes(e2e_seqs)
     bio_codes = tm.generate._as_codes(bio_seqs)
 
-    # Mask positions already covered by existing motifs (strong hits)
     def _existing_masks(codes):
         masks = [np.zeros(len(c), dtype=bool) for c in codes]
         for m_idx, mot in enumerate(gm["motifs"]):
@@ -150,109 +159,132 @@ def extract_missing_motif_from_e2e_feed(
 
     e2e_masks = _existing_masks(e2e_codes)
     bio_masks = _existing_masks(bio_codes)
+    existing_probs = [m["probs"] for m in gm["motifs"]]
 
-    # Critic probabilities & per-position signed attributions on E2E feed
     probs, _, pos_imp = critic_attributions(feed_critic, e2e_seqs, device=device)
-    # Focus on E2E sequences that critic confidently separates from G_bio
-    thr_p = max(0.58, float(np.quantile(probs, 0.55)))
+    thr_p = max(0.55, float(np.quantile(probs, 0.50)))
     hi_idx = np.flatnonzero(probs >= thr_p)
     if len(hi_idx) < 40:
         hi_idx = np.arange(len(e2e_seqs))
-
-    # Score candidate k-mers in unmasked windows weighted by positive critic attribution
-    attr_scores = Counter()
-    e2e_cnt = Counter()
-    for r in hi_idx:
-        s = e2e_seqs[r]
-        mk = e2e_masks[r]
-        imp = pos_imp[r]
-        L = len(s)
-        for i in range(L - k + 1):
-            if mk[i : i + k].any():
-                continue
-            sub = s[i : i + k]
-            if "N" in sub:
-                continue
-            ck = _canon_kmer(sub, stranded=stranded)
-            w_imp = float(np.sum(np.maximum(imp[i : i + k], 0.0)))
-            e2e_cnt[ck] += 1
-            attr_scores[ck] += w_imp
-
-    bio_cnt = Counter()
-    for r, s in enumerate(bio_seqs):
-        mk = bio_masks[r]
-        L = len(s)
-        for i in range(L - k + 1):
-            if mk[i : i + k].any():
-                continue
-            sub = s[i : i + k]
-            if "N" in sub:
-                continue
-            bio_cnt[_canon_kmer(sub, stranded=stranded)] += 1
-
     scale = len(hi_idx) / max(len(bio_seqs), 1)
-    best_seed = None
-    best_score = 0.0
-    best_stats = None
 
-    for ck, c_e in e2e_cnt.items():
-        if c_e < min_count:
-            continue
-        c_b = bio_cnt.get(ck, 0) * scale
-        fold = (c_e + 1.0) / (c_b + 1.0)
-        z = (c_e - c_b) / math.sqrt(c_b + 2.0)
-        if fold < min_fold or z < 4.5:
-            continue
-        # Combine attribution weight and statistical excess
-        sc = float(attr_scores[ck]) * math.log(fold) * min(z, 30.0)
-        if sc > best_score:
-            best_score = sc
-            best_seed = ck
-            best_stats = {"seed": ck, "e2e_count": int(c_e), "bio_exp": round(c_b, 2), "fold": round(fold, 2), "z": round(z, 2)}
-
-    if best_seed is None:
-        return None
-
-    # Build PFM from all <=1-mismatch occurrences of best_seed in unmasked E2E feed
     bases = "ACGT"
     b2i = {b: i for i, b in enumerate(bases)}
-    counts = np.full((4, k), 0.5, dtype=float)
-    n_inst = 0
-    rc_seed = _rc_str(best_seed)
-    for r, s in enumerate(e2e_seqs):
-        mk = e2e_masks[r]
-        L = len(s)
-        i = 0
-        while i <= L - k:
-            if mk[i : i + k].any():
-                i += 1
+
+    candidates = []
+    for k in k_values:
+        attr_scores = Counter()
+        e2e_cnt = Counter()
+        for r in hi_idx:
+            s = e2e_seqs[r]
+            mk = e2e_masks[r]
+            imp = pos_imp[r]
+            L = len(s)
+            for i in range(L - k + 1):
+                if mk[i : i + k].any():
+                    continue
+                sub = s[i : i + k]
+                if "N" in sub:
+                    continue
+                ck = _canon_kmer(sub, stranded=stranded)
+                w_imp = float(np.sum(np.maximum(imp[i : i + k], 0.0)))
+                e2e_cnt[ck] += 1
+                attr_scores[ck] += w_imp
+
+        bio_cnt = Counter()
+        for r, s in enumerate(bio_seqs):
+            mk = bio_masks[r]
+            L = len(s)
+            for i in range(L - k + 1):
+                if mk[i : i + k].any():
+                    continue
+                sub = s[i : i + k]
+                if "N" in sub:
+                    continue
+                bio_cnt[_canon_kmer(sub, stranded=stranded)] += 1
+
+        # Prefer stronger fold for shorter k (6-mers have higher background rate)
+        fold_req = min_fold if k >= 7 else max(1.45, min_fold - 0.2)
+        z_req = 4.0 if k >= 7 else 5.0
+        for ck, c_e in e2e_cnt.items():
+            if c_e < min_count:
                 continue
-            sub = s[i : i + k]
-            if _hamming(sub, best_seed) <= 1:
-                for j, ch in enumerate(sub):
-                    counts[b2i[ch], j] += 1.0
-                n_inst += 1
-                i += k
-            elif (not stranded) and _hamming(sub, rc_seed) <= 1:
-                rsub = _rc_str(sub)
-                for j, ch in enumerate(rsub):
-                    counts[b2i[ch], j] += 1.0
-                n_inst += 1
-                i += k
-            else:
-                i += 1
+            c_b = bio_cnt.get(ck, 0) * scale
+            fold = (c_e + 1.0) / (c_b + 1.0)
+            z = (c_e - c_b) / math.sqrt(c_b + 2.0)
+            if fold < fold_req or z < z_req:
+                continue
+            # Slight bonus for longer specific seeds (8 > 7 > 6)
+            sc = float(attr_scores[ck]) * math.log(fold) * min(z, 30.0) * (1.0 + 0.15 * (k - 6))
+            candidates.append((sc, k, ck, int(c_e), round(c_b, 2), round(fold, 2), round(z, 2)))
 
-    if n_inst < min_count:
-        return None
+    candidates.sort(key=lambda x: -x[0])
 
-    return {
-        "name": f"Extracted_{best_seed}",
-        "counts": counts,
-        "discovery_stats": {**best_stats, "n_aligned_instances": n_inst},
-    }
+    # Build aligned PFM (width 8, extending 6/7-mers by 1 bp flanks) for top novel candidate
+    for _, k, seed_k, c_e, c_b, fold, z in candidates[:15]:
+        flank = (8 - k) // 2
+        W_out = k + 2 * flank  # 8 for k=8 or k=6; 7 for k=7
+        counts = np.full((4, W_out), 0.5, dtype=float)
+        n_inst = 0
+        rc_seed = _rc_str(seed_k)
+        max_mm = 1 if k >= 7 else 0
+        for r, s in enumerate(e2e_seqs):
+            mk = e2e_masks[r]
+            L = len(s)
+            i = flank
+            while i <= L - k - flank:
+                if mk[i : i + k].any():
+                    i += 1
+                    continue
+                sub = s[i : i + k]
+                ext = s[i - flank : i + k + flank]
+                if "N" in ext:
+                    i += 1
+                    continue
+                if _hamming(sub, seed_k) <= max_mm:
+                    for j, ch in enumerate(ext):
+                        counts[b2i[ch], j] += 1.0
+                    n_inst += 1
+                    i += k
+                elif (not stranded) and _hamming(sub, rc_seed) <= max_mm:
+                    rext = _rc_str(ext)
+                    for j, ch in enumerate(rext):
+                        counts[b2i[ch], j] += 1.0
+                    n_inst += 1
+                    i += k
+                else:
+                    i += 1
+        if n_inst < min_count:
+            continue
+        p_new = _normalize_cols(counts)
+        if any(motif_pfm_similarity(p_new, ep) >= sim_reject for ep in existing_probs):
+            continue
+        # Optional TF family annotation via motifscan.best_motif
+        tf_tag = ""
+        try:
+            bm = tm.best_motif(counts)
+            if bm and bm.get("score", 0.0) >= 0.45 and bm.get("tf"):
+                tf_tag = f"_{bm['tf']}"
+        except Exception:
+            pass
+        return {
+            "name": f"Extracted_{seed_k}{tf_tag}",
+            "counts": counts,
+            "discovery_stats": {
+                "seed": seed_k,
+                "k": k,
+                "e2e_count": c_e,
+                "bio_exp": c_b,
+                "fold": fold,
+                "z": z,
+                "n_aligned_instances": n_inst,
+                "tf_match": tf_tag.lstrip("_") or None,
+            },
+        }
+    return None
 
 
-def detect_adm_dinucleotide_from_e2e_feed(e2e_seqs, bio_seqs, bio_model, mi_thr=0.10, g_thr=25.0):
+def detect_adm_dinucleotide_from_e2e_feed(e2e_seqs, bio_seqs, bio_model, mi_thr=0.07, g_thr=18.0):
     """Detect adjacent-dinucleotide couplings in E2E feed inside existing PWM motifs.
 
     Tests every step j -> j+1 of every PWM motif via mutual information & G-test comparing
@@ -356,16 +388,35 @@ def diagnose_and_upgrade_step(
         cur_val_r = pearson_r(val_y, bio_model.predict_expression(val_seqs, anchors=anchors_val))
 
     # Run all diagnostics on E2E feed vs G_bio
-    cmp_e2e = tm.compare_syntax_sequences(
+    cmp_e2e = compare_syntax_sequences(
         e2e_feed, bio_gen_tr, bio_model.gen_model,
         real_anchors=anchors_train[: len(e2e_feed)] if anchors_train is not None else None,
         gen_anchors=anchors_train[: len(bio_gen_tr)] if anchors_train is not None else None,
     )
     candidates = []
 
-    # Diagnostic A: Missing motif from E2E critic attributions
+    # Diagnostic 0a: Position-specific base composition (e.g. TSS/Inr Y_{-1}R_{+1}, core-promoter profile)
+    pos_max_diff = cmp_e2e.get("pos_composition", {}).get("max_abs_diff", 0.0)
+    if (not bio_model.position_specific_bg) and pos_max_diff > 0.06:
+        candidates.append((pos_max_diff * 40.0, "enable_position_specific_bg", {
+            "max_abs_diff": round(pos_max_diff, 4),
+            "peak_pos": cmp_e2e.get("pos_composition", {}).get("peak_pos", -1),
+        }))
+
+    # Diagnostic 0b: Per-sequence GC heterogeneity (single Markov vs GC-stratified Mixture-of-Markov)
+    gc_ks = cmp_e2e["gc"].get("gc_ks", 0.0)
+    gc_std_r = cmp_e2e["gc"].get("real_std", 0.0)
+    gc_std_g = cmp_e2e["gc"].get("generated_std", 0.0)
+    if bio_model.bg_components == 1 and (not np.isnan(gc_ks)) and gc_ks > 0.055 and gc_std_r > gc_std_g + 0.01:
+        candidates.append((gc_ks * 18.0, "enable_bg_mixture", {
+            "gc_ks": round(gc_ks, 4),
+            "e2e_gc_std": round(gc_std_r, 4),
+            "bio_gc_std": round(gc_std_g, 4),
+        }))
+
+    # Diagnostic A: Missing motif from E2E critic attributions (multi-scale k=6,7,8)
     cand_motif = extract_missing_motif_from_e2e_feed(
-        e2e_feed, bio_gen_tr, feed_critic, bio_model, k=8, stranded=stranded, device=device
+        e2e_feed, bio_gen_tr, feed_critic, bio_model, k_values=(8, 7, 6), stranded=stranded, device=device
     )
     if cand_motif is not None:
         fold = cand_motif["discovery_stats"]["fold"]
@@ -391,8 +442,8 @@ def diagnose_and_upgrade_step(
     # Diagnostic D: Affinity distribution mismatch (raw PFM -> Fermi-Dirac / Boltzmann)
     aff_ks_vals = [v["affinity_ks"] for v in cmp_e2e["sites"].values() if not np.isnan(v["affinity_ks"])]
     max_aff_ks = max(aff_ks_vals) if aff_ks_vals else 0.0
-    if bio_model.affinity_mode == "pfm" and max_aff_ks > 0.08:
-        candidates.append((max_aff_ks * 5.0, "upgrade_affinity_fermi_dirac", {"max_aff_ks": round(max_aff_ks, 4)}))
+    if bio_model.affinity_mode == "pfm" and max_aff_ks > 0.035:
+        candidates.append((max_aff_ks * 10.0, "upgrade_affinity_fermi_dirac", {"max_aff_ks": round(max_aff_ks, 4)}))
 
     # Diagnostic E: Adjacent-dinucleotide ADM coupling in E2E feed
     adm_ups = detect_adm_dinucleotide_from_e2e_feed(e2e_feed, bio_gen_tr, bio_model)
@@ -410,9 +461,21 @@ def diagnose_and_upgrade_step(
     for sev, action, payload in candidates:
         trial = copy.deepcopy(bio_model)
         desc = ""
-        if action == "add_motif":
+        if action == "enable_position_specific_bg":
+            trial.position_specific_bg = True
+            desc = (
+                f"Upgrade stationary Markov -> position-specific order-1 ADM background "
+                f"(E2E pos base max_diff={payload['max_abs_diff']} at pos {payload['peak_pos']})"
+            )
+        elif action == "enable_bg_mixture":
+            trial.bg_components = 6
+            desc = (
+                f"Upgrade homogeneous Markov -> 6-component GC-stratified Mixture-of-Markov "
+                f"(E2E gc_std={payload['e2e_gc_std']} vs bio={payload['bio_gc_std']}, gc_ks={payload['gc_ks']})"
+            )
+        elif action == "add_motif":
             trial.motifs.append(payload)
-            desc = f"Add E2E-extracted motif {payload['name']} (fold={payload['discovery_stats']['fold']}, z={payload['discovery_stats']['z']})"
+            desc = f"Add E2E-extracted motif {payload['name']} (k={payload['discovery_stats']['k']}, fold={payload['discovery_stats']['fold']}, z={payload['discovery_stats']['z']})"
         elif action == "enable_syntax":
             trial.use_syntax = True
             trial.use_weak_smoothing = True
@@ -526,7 +589,6 @@ def advise_optimal_experiments(
         return epistemic, ai_vs_bio, pb
 
     # Helper: synthesize a clean neutral Markov background sequence with planted motif(s)
-    from tss_motif.genint_syntax import _sample_single_site_bases
     from tss_motif.generate import _bridge, decode
 
     def _design_pair_probes(a, b, d, o, n_probes=8):

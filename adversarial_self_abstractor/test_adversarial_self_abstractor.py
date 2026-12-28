@@ -67,3 +67,40 @@ def test_e2e_generator_and_biophys_roundtrip():
     m2, _ = train_expression_model(MultiScaleExpressionNet(hidden=12), tr, y_tr, va, y_va, epochs=2, batch_size=32, seed=1)
     assert predict_expression(m1, va).shape == (len(va),)
     assert predict_expression(m2, va).shape == (len(va),)
+
+
+def test_gc_mixture_and_deduplication_and_binary_readout():
+    from adversarial_self_abstractor.genint_syntax_ext import compare_syntax_sequences, deduplicate_motifs
+    rng = np.random.default_rng(11)
+    # Create bimodal GC dataset: half 30% GC, half 70% GC
+    seqs, y = [], []
+    for i in range(240):
+        p = [0.35, 0.15, 0.15, 0.35] if i < 120 else [0.15, 0.35, 0.35, 0.15]
+        s = "".join(rng.choice(list("ACGT"), size=60, p=p))
+        if i % 2 == 0:
+            s = s[:20] + "GATAAGAT" + s[28:]
+            y.append(1.0)
+        else:
+            y.append(0.0)
+        seqs.append(s)
+
+    # Deduplication catches near-identical sibling
+    raw_m = [
+        {"name": "GATA1", "counts": _pwm("GATAAGAT")},
+        {"name": "GATA_dup", "counts": _pwm("GATAAGAC")},
+        {"name": "EBOX", "counts": _pwm("CACGTGAC")},
+    ]
+    kept, dropped = deduplicate_motifs(raw_m, sim_threshold=0.65)
+    assert len(kept) == 2 and len(dropped) == 1
+
+    # Single Markov fails to match bimodal GC std; 4-component GC mixture captures it!
+    bio_k1 = BiophysicalModel(kept, bg_components=1, markov_order=1).fit_generative(seqs)
+    bio_k4 = BiophysicalModel(kept, bg_components=4, markov_order=1).fit_generative(seqs)
+    c1 = compare_syntax_sequences(seqs, bio_k1.generate(240, seed=3, length=60), bio_k1.gen_model)
+    c4 = compare_syntax_sequences(seqs, bio_k4.generate(240, seed=3, length=60), bio_k4.gen_model)
+    assert c4["gc"]["gc_ks"] < c1["gc"]["gc_ks"] - 0.10, f"GC mixture didn't improve KS: {c4['gc']} vs {c1['gc']}"
+
+    # Binary logistic readout produces calibrated probabilities in (0, 1)
+    bio_k4.fit_expression(seqs, np.array(y), binary=True)
+    probs = bio_k4.predict_expression(seqs[:20])
+    assert probs.min() > 0.0 and probs.max() < 1.0 and auroc_score(y[:20], probs) > 0.85

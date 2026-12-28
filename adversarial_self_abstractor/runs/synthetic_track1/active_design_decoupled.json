@@ -1,0 +1,18 @@
+{
+  "base_N500": {
+    "bio_test_r": 0.9794,
+    "bb1_test_r": 0.6683
+  },
+  "plus400_random": {
+    "bio_test_r": 0.9814,
+    "bio_delta": 0.002,
+    "bb1_test_r": 0.7001,
+    "bb1_delta": 0.0318
+  },
+  "plus400_designed_decoupled": {
+    "bio_test_r": 0.9795,
+    "bio_delta": 0.0001,
+    "bb1_test_r": 0.7546,
+    "bb1_delta": 0.0863
+  }
+}

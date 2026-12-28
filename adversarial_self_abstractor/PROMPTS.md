@@ -24,3 +24,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 5. > OK, build now, use both biophys and end-to-end as the other side, end-to-end as the one that generates the feed to the adversarial constructor
 
 6. > or should it be self-abstractor? to fit the repo?
+
+7. > OK, commit this, and continue along. if you need to commit to motifscan, give me the diff and commit message once we are bit farther along (before that keep the diff or helper scripts in the self-abstracting-network as backup)

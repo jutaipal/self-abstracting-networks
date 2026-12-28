@@ -38,7 +38,7 @@ if str(_SAN_ROOT) not in sys.path:
     sys.path.insert(0, str(_SAN_ROOT))
 
 import tss_motif as tm
-from tss_motif.genint_syntax import _prepare_motif, _score_windows_1seq, _sigmoid
+from adversarial_self_abstractor.genint_syntax_ext import _prepare_motif, _score_windows_1seq, _sigmoid
 
 from adversarial_self_abstractor.constructor import (
     advise_optimal_experiments,
@@ -439,7 +439,10 @@ def run_synthetic_campaign(out_dir: Path):
             use_syntax=True, use_weak_smoothing=True, use_anchor=True, affinity_mode="fermi_dirac",
             cooccurrence="parametric", use_struct3d=True,
         )
-        b_m.fit_generative(comb_s, anchors=comb_tss)
+        # Decoupled active learning: fit G_bio sequence distribution on NATURAL sequences (u_tr)
+        # so designed probe libraries do not cause covariate shift in G_bio, while fitting f_bio
+        # expression weights on natural + designed probes!
+        b_m.fit_generative(u_tr, anchors=u_tss)
         b_m.fit_expression(comb_s, comb_y, anchors=comb_tss)
         c_m, _ = train_expression_model(DilatedSequenceNet(hidden=48, stranded=True), comb_s, comb_y, va_seqs[:400], va_y[:400], epochs=16, seed=7, device=dev)
         br = pearson_r(te_y, b_m.predict_expression(te_seqs, anchors=te_tss))
