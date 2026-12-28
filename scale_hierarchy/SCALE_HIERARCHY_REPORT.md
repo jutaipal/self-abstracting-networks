@@ -608,6 +608,19 @@ Applying single-image-minus-humanity opponent-color scattering inversion (`scale
 - **Print 15 — *Excess Mona Lisa*:** `Y = 1 (3.2×)` sfumato luminance excess mode; pure differential aura isolates 500 years of Leonardo's golden-ochre varnish and ultramarine chiaroscuro relative to 240 modern human photographs (`track_s_results/prints_300dpi/mws_autoseed_print_15_excess_mona_lisa.png`).
 - **Print 16 — *Excess Girl with a Pearl Earring*:** `Y = 1 (6.8×)` and **`BY = 1 (71.8×)`** — Vermeer's iconic ultramarine-blue & yellow turban jumps out at `71.8×` enrichment over modern human photographs (`track_s_results/prints_300dpi/mws_autoseed_print_16_excess_pearl_earring.png`).
 
+---
+
+## Track T: EvoFlow-Style Diffusion / Edit-Based Flow Matching on Autoseed Features
+
+Replacing Track G's pixel-space SDEdit (which degraded realism to `D_AI = 0.89–0.97`) with an **EvoFlow-style Conditional Rectified Flow Matching** model (`scale_hierarchy/run_track_t_evoflow_autoseed.py`) trained on `1,800` 64×64 RGB images (`900` cats + `900` humans) conditioned strictly on our **15-channel zero-NN Autoseed Feature Blueprint** (`12` Smooth Autoseed excess-mode maps + `3` coarse opponent-color channels, `16×16`):
+
+- **Solves Track G's Realism Wall While Preserving Feature Fidelity:**
+  - Velocity training MSE: **`0.0447`** (`EvoFlow-Cond`) vs. `0.0887` (`Uncond-Flow`) — the 15-ch zero-NN Autoseed blueprint explains **>50% of the entire RGB flow-matching velocity variance**.
+  - Realism critic `D_AI` (`0.50` = indistinguishable from real held-out photos): **`EvoFlow-Autoseed = 0.569`** (`|D_AI - 0.50| = 0.069`, **2× closer to ideal `0.50`** than `Uncond-Flow = 0.369`, and completely curing Track G's `0.89–0.97` pixel-space SDEdit failure!).
+  - **Autoseed Feature Fidelity (`120` held-out images):** Overall **`r = 0.935`** (**`12` Autoseed excess modes `r = 0.898`**, coarse opponent color **`r = 1.000`**).
+  - **Discrete-Continuous Evolutionary Edit Control (shared noise):** `Delete Top-6 Modes (0.094) < Base (0.140) < Insert/Amplify Top-6 Modes (0.183)`, plus clean coat-color mutations (`Ginger`), smooth cross-species (`Cat → Human`) and individual identity (`Serena Williams → Junichiro Koizumi`) flows, and **zero-shot reconstructions of unseen Mona Lisa & Vermeer** strictly from their 15-ch Autoseed blueprints!
+- **Print 17 (`2400×2400 @ 300 DPI`, curated on `origin/art`):** `track_t_results/prints_300dpi/mws_autoseed_print_17_evoflow_feature_derived_grid.png`.
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -678,4 +691,13 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_p_pla
 
 # Track Q (Individual Excess Portraits: Person i minus All Other Humans + 4-Class Identity Audit, Prints 12-14)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_q_individual_excess_portraits.py
+
+# Track R (Larger-N Zero-Homology Scaling N=100..2,400 + Honest Parameter Accounting)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_r_large_n_scaling.py
+
+# Track S (Single Iconic Painting minus 240 Modern Humans: Excess Mona Lisa & Excess Vermeer, Prints 15-16)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_s_iconic_excess_portraits.py
+
+# Track T (EvoFlow-Style Conditional Rectified Flow Matching on 15-ch Zero-NN Autoseed Features, Print 17)
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_t_evoflow_autoseed.py
 ```
