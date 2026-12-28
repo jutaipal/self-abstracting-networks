@@ -136,3 +136,9 @@
 > yes, rotation covariant is good. can we classify images better with the features? do they push through the fog, or are they more resilient to adversarial images?
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `2ea1e20` (Track D rotation-covariant SIM(2) Autoseed vs. PyTorch CNN & HOG on 360-deg rotated synthetic faces + Oxford-IIIT Pets across clean, dense fog, unseen rotation OOD, Gaussian noise, CNN PGD-10 transfer, checkerboard jamming, and direct adaptive SimBA attacks)
+
+30. `2026-12-28T14:40:16Z` / `14:47:08Z`
+> but look into adversarial-self-abstractor. can we use that with autoseed as one tool to build better image classifier
+> lets try fair comparison, and more "helper" style model than an attempt to win over those overfit monsters (what is the technical term for that?)
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `9064cab` (Track E Fair Vision Adversarial Self-Abstractor on 3-way split 128x128 grayscale Oxford-IIIT Pets: Portfolio->Falsify->Compose + MDL pruning compressed f_white to 17 params at 0.744 locked-test AUC; Gray-Box Hybrid beats 241k-param CNN-Std on 17/17 non-PGD conditions; unsupervised |p_CNN - p_white| alarm detects tiny eps=0.02 CNN-PGD attacks at 0.909 AUROC, rescuing accuracy from 0.0% to 67.9% while separate 22.5k CNN-Compact collapsed to 0.4%)
