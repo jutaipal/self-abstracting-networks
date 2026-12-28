@@ -62,10 +62,29 @@ BASA is the structural core of **stationary, single-task scientific model discov
 
 ---
 
+## Part 6 — Generative Residual Theory (`proofs/GenerativeResiduals.lean`)
+
+When pitting a **generative black box** $G_{\text{E2E}}$ ($p_{\text{BB}}$) against an interpretable **Boltzmann biophysical generator** $G_{\text{bio}}$ ($p_{\text{bio}}(x) = \frac{1}{Z(\theta)}e^{-E_{\text{bio}}(x)}$), a Bayes-optimal discriminator $D^*(x) = \frac{p_{\text{BB}}(x)}{p_{\text{BB}}(x) + p_{\text{bio}}(x)}$ has log-odds
+$$s^*(x) = \log\frac{D^*(x)}{1 - D^*(x)} = \log\frac{p_{\text{BB}}(x)}{p_{\text{bio}}(x)} = -\big(E_{\text{BB}}(x) - E_{\text{bio}}(x)\big) + c$$
+which plays the exact role of the missing energy / Hamiltonian residual. Exponentially tilting $G_{\text{bio}}$ by a newly extracted feature $\psi(x)$ with weight $\alpha$ ($p_{\text{bio}}^{\text{new}}(x) = \frac{1}{Z(\alpha)}p_{\text{bio}}(x)e^{\alpha\psi(x)}$) changes KL divergence by $\Delta\operatorname{KL} = \alpha\,\mathbb{E}_{p_{\text{BB}}}[\psi] - \log\mathbb{E}_{p_{\text{bio}}}[e^{\alpha\psi}]$.
+
+Seven additional Lean 4 theorems in [`proofs/GenerativeResiduals.lean`](proofs/GenerativeResiduals.lean) formalize the **four exact mathematical differences** from supervised regression residuals:
+
+| Lean 4 Theorem | Mathematical Law | Operational Consequence in `constructor.py` |
+|---|---|---|
+| `two_triangle_log_ratio_identity`, `faithful_e2e_recovers_true_physics`, `e2e_artifact_creates_spurious_positive_residual` | $\log\frac{p_{\text{E2E}}}{p_{\text{bio}}} = \log\frac{p_{\text{data}}}{p_{\text{bio}}} - \log\frac{p_{\text{data}}}{p_{\text{E2E}}}$; faithful E2E recovers exact missing physics, while E2E hallucination creates spurious positive residuals even when `G_bio` is exact. | Modulate `w_pos` by capped rejection-sampling real-fidelity weight $w_{\text{fid}}(x) = \min(1, p_{\text{data}}/p_{\text{E2E}}) = \exp(-\max(0, -s_{\text{real vs E2E}}(x)))$ and keep the real-data validation gate (`compute_generative_residual_weights`). |
+| `partition_recoil_strict_on_unmatched_support`, `tilting_overshoot_reduces_target_likelihood` | Boosting an active mode by $k > 1$ strictly steals normalized probability from all outside states via $Z(k) = k w_A + w_B$; overshooting $k > k^*$ strictly lowers target likelihood. | Never fit generative weights $\alpha$ on positive residual samples alone; always optimize discriminatively against $p_{\text{bio}}$ (exact partition/cumulant balance). |
+| `onesided_e2e_residual_blind_to_hallucinated_repulsion` | Any extractor reading `G_bio` only on `supp(G_E2E)` is provably blind to which forbidden/clash state `G_bio` hallucinates (`s*(x) < 0`). | Use **two-sided** continuous weights: `w_pos = softplus(s*)` on `G_E2E` (missing attractions, `mode="attract"`) AND `w_neg = softplus(-s*)` on `G_bio` (hallucinated repulsions, `mode="repel"`). |
+| `bounded_js_weight_vs_exploding_density_ratio` | Signed JS/TV critic weight $|2D(x)-1| = \frac{|p-q|}{p+q} \le 1$ stays bounded even at zero support overlap ($q=0$), whereas raw importance ratio $p/q$ exceeds any bound $M$. | Use bounded/linear-tail continuous weights (`softplus(logit)` / JS) instead of exploding raw $e^{s^*}$ density ratios. |
+
+---
+
 ## Verification Command
 
 ```bash
 /home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/AdversarialSelfAbstractor.lean
+/home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/MetaLearningTheory.lean
+/home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/GenerativeResiduals.lean
 ```
 
 Verified with **Lean 4.37.1** (exit code `0`, zero warnings, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).

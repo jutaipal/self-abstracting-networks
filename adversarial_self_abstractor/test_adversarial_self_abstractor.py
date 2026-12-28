@@ -204,3 +204,80 @@ def test_continuous_boltzmann_pwm_extractor_recovers_degenerate_motif_with_noise
     sim = motif_pfm_similarity(p_ext, true_pfm)
     assert sim > 0.80, f"Continuous extracted PFM similarity too low ({sim:.3f}); stats={extracted['discovery_stats']}"
     assert extracted["discovery_stats"]["method"] == "continuous_boltzmann_pwm"
+
+
+def test_two_sided_generative_residuals_and_real_fidelity_gating():
+    """Verify (1) Two-Triangle real-fidelity gating suppresses G_E2E hallucination artifacts
+    in favor of true missing motifs, and (2) negative-residual mode='repel' extracts forbidden
+    features hallucinated by G_bio (invisible to one-sided E2E extraction)."""
+    from adversarial_self_abstractor.constructor import (
+        compute_generative_residual_weights,
+        extract_missing_motif_continuous_e2e,
+    )
+    from adversarial_self_abstractor.genint_syntax_ext import motif_pfm_similarity
+
+    rng = np.random.default_rng(7)
+    bases = np.array(list("ACGT"))
+    N = 320
+
+    # --- Test 1: Two-Triangle real-fidelity gating ---
+    # Real data has TRUE_MOTIF ("GATAAGAT"); G_E2E generates TRUE_MOTIF (first 140)
+    # PLUS a neural hallucination artifact ("CCCCCCCC", next 140); G_bio has neither.
+    real_seqs, e2e_seqs, bio_seqs = [], [], []
+    for i in range(N):
+        sr = "".join(rng.choice(bases, size=48))
+        se = "".join(rng.choice(bases, size=48))
+        sb = "".join(rng.choice(bases, size=48))
+        if i < 160:
+            p = int(rng.integers(5, 35))
+            sr = sr[:p] + "GATAAGAT" + sr[p + 8 :]
+        if i < 140:
+            p = int(rng.integers(5, 35))
+            se = se[:p] + "GATAAGAT" + se[p + 8 :]
+        elif i < 280:
+            p = int(rng.integers(5, 35))
+            se = se[:p] + "CCCCCCCC" + se[p + 8 :]
+        real_seqs.append(sr)
+        e2e_seqs.append(se)
+        bio_seqs.append(sb)
+
+    feed_critic, _ = train_critic(e2e_seqs, bio_seqs, e2e_seqs[::4], bio_seqs[::4], epochs=22, batch_size=64, seed=0)
+    fid_critic, _ = train_critic(real_seqs, e2e_seqs, real_seqs[::4], e2e_seqs[::4], epochs=22, batch_size=64, seed=1)
+
+    gw = compute_generative_residual_weights(e2e_seqs, bio_seqs, feed_critic, real_vs_e2e_critic=fid_critic)
+    # Real-fidelity weight must be strictly higher on true-motif E2E seqs than hallucinated poly-C seqs!
+    assert float(np.mean(gw["w_fidelity"][:140])) > 1.5 * float(np.mean(gw["w_fidelity"][140:280])), (
+        f"Expected w_fidelity to suppress E2E hallucination: true={gw['w_fidelity'][:140].mean():.3f}, "
+        f"halluc={gw['w_fidelity'][140:280].mean():.3f}"
+    )
+
+    true_pfm = _pwm("GATAAGAT")
+    ext_fid = extract_missing_motif_continuous_e2e(
+        e2e_seqs, bio_seqs, feed_critic=feed_critic, real_vs_e2e_critic=fid_critic,
+        width=8, n_restarts=6, steps=140, seed=0,
+    )
+    assert ext_fid is not None and ext_fid["discovery_stats"]["real_fidelity_gated"] is True
+    p_fid = ext_fid["counts"] / ext_fid["counts"].sum(axis=0, keepdims=True)
+    sim_true = motif_pfm_similarity(p_fid, true_pfm)
+    assert sim_true > 0.85, f"Real-fidelity gated extractor failed to pick true motif over hallucination: sim={sim_true:.3f}, {ext_fid['discovery_stats']}"
+
+    # --- Test 2: Two-sided negative residual (mode='repel') detects G_bio hallucination ---
+    # G_E2E is clean random background; G_bio hallucinates forbidden clash motif "CACGTGAC".
+    clean_e2e = ["".join(rng.choice(bases, size=48)) for _ in range(N)]
+    halluc_bio = []
+    for i in range(N):
+        sb = "".join(rng.choice(bases, size=48))
+        if i < 160:
+            p = int(rng.integers(5, 35))
+            sb = sb[:p] + "CACGTGAC" + sb[p + 8 :]
+        halluc_bio.append(sb)
+
+    repel_critic, _ = train_critic(clean_e2e, halluc_bio, clean_e2e[::4], halluc_bio[::4], epochs=22, batch_size=64, seed=2)
+    ext_repel = extract_missing_motif_continuous_e2e(
+        clean_e2e, halluc_bio, feed_critic=repel_critic, mode="repel",
+        width=8, n_restarts=6, steps=140, seed=0,
+    )
+    assert ext_repel is not None and ext_repel["discovery_stats"]["sign"] == -1
+    p_rep = ext_repel["counts"] / ext_repel["counts"].sum(axis=0, keepdims=True)
+    sim_rep = motif_pfm_similarity(p_rep, _pwm("CACGTGAC"))
+    assert sim_rep > 0.85, f"Repel mode failed to recover G_bio hallucinated motif: sim={sim_rep:.3f}, {ext_repel['discovery_stats']}"

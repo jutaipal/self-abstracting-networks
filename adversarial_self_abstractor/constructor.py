@@ -153,6 +153,65 @@ def compute_continuous_ai_advantage(y, pred_bio, pred_ai, task="regression", tau
     return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
 
 
+def compute_generative_residual_weights(
+    e2e_seqs,
+    bio_seqs,
+    feed_critic,
+    real_vs_e2e_critic=None,
+    device=None,
+) -> dict:
+    """Two-sided continuous generative residual weights with Two-Triangle real-fidelity gating.
+
+    Uses the exact log-density-ratio residual s*(x) = logit(D(x)) = log(p_E2E(x) / p_bio(x)):
+      - Positive side (x ~ G_E2E, s*(x) > 0 -> missing attractions):
+            w_pos(x) = softplus(s_e2e(x)) * w_fidelity(x)
+        where Two-Triangle real-fidelity weighting (when `real_vs_e2e_critic` is supplied) is:
+            w_fidelity(x) = min(1, p_data(x) / p_E2E(x)) = exp(-max(0, -logit(D_{real vs E2E}(x))))
+        automatically suppressing G_E2E hallucination artifacts (s_{real vs E2E} < 0) while
+        giving full weight (1.0) where G_E2E is faithful or conservative (s_{real vs E2E} >= 0)!
+      - Negative side (x ~ G_bio, s*(x) < 0 -> hallucinated repulsions / forbidden syntax):
+            w_neg(x) = softplus(-s_bio(x))
+        focusing continuously onto sequences that G_bio over-produces and D flags as fake.
+    All weights are bounded/linear-tail (avoiding raw density-ratio exp(s*) explosion under
+    support mismatch) and mean-normalized to 1.0.
+    """
+    p_e2e, _, pos_imp_e2e = critic_attributions(feed_critic, e2e_seqs, device=device)
+    p_bio, _, pos_imp_bio = critic_attributions(feed_critic, bio_seqs, device=device)
+
+    pe = np.clip(p_e2e.astype(np.float64), 1e-4, 1.0 - 1e-4)
+    pb = np.clip(p_bio.astype(np.float64), 1e-4, 1.0 - 1e-4)
+    s_e2e = np.log(pe / (1.0 - pe))
+    s_bio = np.log(pb / (1.0 - pb))
+
+    # Numerically stable softplus(s) for missing attractions (s > 0 on E2E)
+    w_pos = np.log1p(np.exp(-np.abs(s_e2e))) + np.maximum(s_e2e, 0.0)
+    # Numerically stable softplus(-s) for hallucinated repulsions (s < 0 on bio)
+    ns_bio = -s_bio
+    w_neg = np.log1p(np.exp(-np.abs(ns_bio))) + np.maximum(ns_bio, 0.0)
+
+    # Two-Triangle real-fidelity modulation: min(1, p_data / p_E2E) = exp(-max(0, -s_fid))
+    # Suppresses G_E2E hallucinations (s_fid < 0) without penalizing faithful/conservative E2E (s_fid >= 0).
+    w_fid = np.ones(len(e2e_seqs), dtype=np.float64)
+    if real_vs_e2e_critic is not None:
+        p_fid, _, _ = critic_attributions(real_vs_e2e_critic, e2e_seqs, device=device)
+        pf = np.clip(p_fid.astype(np.float64), 1e-4, 1.0 - 1e-4)
+        s_fid = np.log(pf / (1.0 - pf))
+        w_fid = np.exp(-np.maximum(0.0, -s_fid))
+        w_pos = w_pos * w_fid
+
+    w_pos = w_pos / max(float(np.mean(w_pos)), 1e-9)
+    w_neg = w_neg / max(float(np.mean(w_neg)), 1e-9)
+    return {
+        "w_pos": w_pos,
+        "w_neg": w_neg,
+        "w_fidelity": w_fid,
+        "s_e2e": s_e2e,
+        "s_bio": s_bio,
+        "pos_imp_e2e": pos_imp_e2e,
+        "pos_imp_bio": pos_imp_bio,
+    }
+
+
 def _seqs_to_onehot_tensor(seqs, device):
     """Vectorized DNA -> (N, 4, L) float32 one-hot tensor."""
     import torch
@@ -178,6 +237,9 @@ def extract_missing_motif_continuous_e2e(
     feed_critic=None,
     bio_model=None,
     ai_adv_weights=None,
+    bio_repulsion_weights=None,
+    real_vs_e2e_critic=None,
+    mode: str = "attract",
     width: int = 8,
     n_restarts: int = 6,
     steps: int = 140,
@@ -190,20 +252,27 @@ def extract_missing_motif_continuous_e2e(
     seed: int = 0,
     device=None,
 ):
-    """Fully continuous, zero-k-mer-discretization missing motif extractor.
+    """Fully continuous, zero-k-mer-discretization two-sided generative motif extractor.
 
     Learns a differentiable log-odds PWM M in R^{4 x W} directly by gradient ascent on
     the continuous Boltzmann free-energy pooling score:
         z(x) = (1 / beta) * logsumexp_{i, strand}(beta * conv1d(x, M)) + b
-    weighted continuously per sequence by AI-advantage w_adv(x_i) >= 0 (either supplied
-    via `ai_adv_weights = compute_continuous_ai_advantage(...)` or derived continuously from
-    `feed_critic` log-odds softplus weights). Extracts the final PFM continuously via smooth
-    Boltzmann site responsibilities times w_adv(x_i) * gate(z(x_i)), with zero k-mer tables,
-    zero Hamming cutoffs, and zero hard probability thresholds.
+    with TWO-SIDED continuous generative residual weights and Two-Triangle real-fidelity gating:
+      - `mode="attract"` (default): extracts missing attractions enriched in `e2e_seqs`
+        (weighted by `w_pos = softplus(s_e2e) * exp(-|s_{real vs E2E}|)`) vs `bio_seqs`
+        (weighted by `w_neg = softplus(-s_bio)` when `feed_critic` or `bio_repulsion_weights`
+        is provided, enforcing exact partition-function balance).
+      - `mode="repel"`: extracts hallucinated/forbidden features over-produced in `bio_seqs`
+        (weighted by `w_neg = softplus(-s_bio)`) vs `e2e_seqs` (weighted by `w_pos`), catching
+        negative-residual (`s*(x) < 0`) steric clashes or forbidden syntax invisible to one-sided
+        E2E-only extraction.
+    Zero k-mer tables, zero Hamming cutoffs, and zero hard probability thresholds.
     """
     import torch
     import torch.nn.functional as F
 
+    if mode not in ("attract", "repel"):
+        raise ValueError(f"Unknown mode={mode!r}; expected 'attract' or 'repel'")
     if len(e2e_seqs) < 12 or len(bio_seqs) < 12:
         return None
     L = len(e2e_seqs[0])
@@ -241,32 +310,61 @@ def extract_missing_motif_continuous_e2e(
                     valid[r] = (cs[width:] - cs[:-width]) == 0
             return valid
 
-        valid_pos_np = _valid_window_mask(e2e_codes)
-        valid_neg_np = _valid_window_mask(bio_codes)
+        valid_e2e_np = _valid_window_mask(e2e_codes)
+        valid_bio_np = _valid_window_mask(bio_codes)
     else:
-        valid_pos_np = np.ones((len(e2e_seqs), L - width + 1), dtype=bool)
-        valid_neg_np = np.ones((len(bio_seqs), L - width + 1), dtype=bool)
+        valid_e2e_np = np.ones((len(e2e_seqs), L - width + 1), dtype=bool)
+        valid_bio_np = np.ones((len(bio_seqs), L - width + 1), dtype=bool)
 
-    # Continuous per-sequence AI-advantage weights (no hard cutoff!)
-    pos_imp = None
+    # Two-sided continuous generative residual weights + Two-Triangle real-fidelity gating
+    pos_imp_e2e = None
+    pos_imp_bio = None
+    gen_w = None
+    if feed_critic is not None and (ai_adv_weights is None or bio_repulsion_weights is None):
+        gen_w = compute_generative_residual_weights(
+            e2e_seqs, bio_seqs, feed_critic, real_vs_e2e_critic=real_vs_e2e_critic, device=device
+        )
+        pos_imp_e2e = gen_w["pos_imp_e2e"]
+        pos_imp_bio = gen_w["pos_imp_bio"]
+
     if ai_adv_weights is not None:
-        w_seq = np.asarray(ai_adv_weights, dtype=np.float64)
-        w_seq = np.maximum(w_seq, 0.0)
-        w_seq = w_seq / max(float(np.mean(w_seq)), 1e-9)
-    elif feed_critic is not None:
-        probs, _, pos_imp = critic_attributions(feed_critic, e2e_seqs, device=device)
-        p_clip = np.clip(probs.astype(np.float64), 1e-4, 1.0 - 1e-4)
-        logits = np.log(p_clip / (1.0 - p_clip))
-        w_seq = np.log1p(np.exp(-np.abs(logits))) + np.maximum(logits, 0.0)
-        w_seq = w_seq / max(float(np.mean(w_seq)), 1e-9)
+        w_e2e = np.maximum(np.asarray(ai_adv_weights, dtype=np.float64), 0.0)
+        if real_vs_e2e_critic is not None:
+            p_fid, _, _ = critic_attributions(real_vs_e2e_critic, e2e_seqs, device=device)
+            pf = np.clip(p_fid.astype(np.float64), 1e-4, 1.0 - 1e-4)
+            w_e2e = w_e2e * np.exp(-np.maximum(0.0, -np.log(pf / (1.0 - pf))))
+        w_e2e = w_e2e / max(float(np.mean(w_e2e)), 1e-9)
+    elif gen_w is not None:
+        w_e2e = gen_w["w_pos"]
     else:
-        w_seq = np.ones(len(e2e_seqs), dtype=np.float64)
+        w_e2e = np.ones(len(e2e_seqs), dtype=np.float64)
 
-    X_pos = _seqs_to_onehot_tensor(e2e_seqs, dev)  # (N+, 4, L)
-    X_neg = _seqs_to_onehot_tensor(bio_seqs, dev)  # (N-, 4, L)
+    if bio_repulsion_weights is not None:
+        w_bio = np.maximum(np.asarray(bio_repulsion_weights, dtype=np.float64), 0.0)
+        w_bio = w_bio / max(float(np.mean(w_bio)), 1e-9)
+    elif gen_w is not None:
+        w_bio = gen_w["w_neg"]
+    else:
+        w_bio = np.ones(len(bio_seqs), dtype=np.float64)
+
+    # Orient positive vs negative target according to mode ("attract" vs "repel")
+    if mode == "attract":
+        pos_seqs, neg_seqs = e2e_seqs, bio_seqs
+        valid_pos_np, valid_neg_np = valid_e2e_np, valid_bio_np
+        w_seq, w_bg = w_e2e, w_bio
+        pos_imp = pos_imp_e2e
+    else:
+        pos_seqs, neg_seqs = bio_seqs, e2e_seqs
+        valid_pos_np, valid_neg_np = valid_bio_np, valid_e2e_np
+        w_seq, w_bg = w_bio, w_e2e
+        pos_imp = pos_imp_bio
+
+    X_pos = _seqs_to_onehot_tensor(pos_seqs, dev)  # (N+, 4, L)
+    X_neg = _seqs_to_onehot_tensor(neg_seqs, dev)  # (N-, 4, L)
     valid_pos = torch.from_numpy(valid_pos_np).to(dev)  # (N+, L_w)
     valid_neg = torch.from_numpy(valid_neg_np).to(dev)  # (N-, L_w)
     w_pos_t = torch.from_numpy((w_seq / max(float(np.sum(w_seq)), 1e-9)).astype(np.float32)).to(dev)
+    w_neg_t = torch.from_numpy((w_bg / max(float(np.sum(w_bg)), 1e-9)).astype(np.float32)).to(dev)
 
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
@@ -278,7 +376,7 @@ def extract_missing_motif_continuous_e2e(
     p_seq_sample = w_seq / max(float(np.sum(w_seq)), 1e-9)
     L_w = L - width + 1
     for k_i in range(n_guided):
-        r_idx = int(rng.choice(len(e2e_seqs), p=p_seq_sample))
+        r_idx = int(rng.choice(len(pos_seqs), p=p_seq_sample))
         v_idx = np.flatnonzero(valid_pos_np[r_idx])
         if len(v_idx) == 0:
             continue
@@ -310,6 +408,7 @@ def extract_missing_motif_continuous_e2e(
         return z, s_all
 
     # Anneal inverse temperature beta smoothly: broad scan -> sharp Boltzmann binding energy
+    # Weighted on BOTH sides (w_pos_t on target side, w_neg_t on background side)
     for step in range(steps):
         beta_t = 1.5 + 1.5 * (step / max(steps - 1, 1))
         opt.zero_grad(set_to_none=True)
@@ -317,7 +416,7 @@ def extract_missing_motif_continuous_e2e(
         z_pos, _ = _boltzmann_pool(X_pos, valid_pos, Wc, b, beta_t)
         z_neg, _ = _boltzmann_pool(X_neg, valid_neg, Wc, b, beta_t)
         loss_pos = (w_pos_t[:, None] * F.softplus(-z_pos)).sum(dim=0)
-        loss_neg = F.softplus(z_neg).mean(dim=0)
+        loss_neg = (w_neg_t[:, None] * F.softplus(z_neg)).sum(dim=0)
         reg = l2 * (Wc ** 2).mean(dim=(1, 2))
         loss = (loss_pos + loss_neg + reg).sum()
         loss.backward()
@@ -333,18 +432,17 @@ def extract_missing_motif_continuous_e2e(
         z_pos_np = z_pos.cpu().numpy()
         z_neg_np = z_neg.cpu().numpy()
 
-        # Rank restarts by continuous advantage-weighted discriminative separation
+        # Rank restarts by continuous two-sided weighted discriminative separation
         ranked = []
-        y_all = np.concatenate([np.ones(len(e2e_seqs)), np.zeros(len(bio_seqs))])
+        y_all = np.concatenate([np.ones(len(pos_seqs)), np.zeros(len(neg_seqs))])
         for k_i in range(K):
             zp = z_pos_np[:, k_i]
             zn = z_neg_np[:, k_i]
             auc = auroc_score(y_all, np.concatenate([zp, zn]))
-            # Weighted separation in logit space
             w_mean_pos = float(np.sum(w_seq * zp) / max(float(np.sum(w_seq)), 1e-9))
-            mean_neg = float(np.mean(zn))
+            w_mean_neg = float(np.sum(w_bg * zn) / max(float(np.sum(w_bg)), 1e-9))
             std_neg = max(float(np.std(zn)), 1e-4)
-            z_sep = (w_mean_pos - mean_neg) / std_neg
+            z_sep = (w_mean_pos - w_mean_neg) / std_neg
             ranked.append((z_sep * max(auc - 0.5, 0.0), k_i, auc, z_sep))
         ranked.sort(key=lambda x: -x[0])
 
@@ -375,7 +473,7 @@ def extract_missing_motif_continuous_e2e(
             ic_bits = float(np.sum(2.0 + np.sum(p_new * np.log2(np.clip(p_new, 1e-12, 1.0)), axis=0)))
             if ic_bits < min_ic:
                 continue
-            if any(motif_pfm_similarity(p_new, ep) >= sim_reject for ep in existing_probs):
+            if mode == "attract" and any(motif_pfm_similarity(p_new, ep) >= sim_reject for ep in existing_probs):
                 continue
 
             bases = "ACGT"
@@ -388,14 +486,18 @@ def extract_missing_motif_continuous_e2e(
             except Exception:
                 pass
             eff_n = float(w_eff.sum().item())
-            bg_gate_mean = float(np.mean(1.0 / (1.0 + np.exp(-2.0 * (z_neg_np[:, k_i] - bg_ref)))))
+            bg_gate_mean = float(np.sum(w_bg * (1.0 / (1.0 + np.exp(-2.0 * (z_neg_np[:, k_i] - bg_ref))))) / max(float(np.sum(w_bg)), 1e-9))
             pos_gate_mean = float(np.sum(w_seq * (1.0 / (1.0 + np.exp(-2.0 * (z_pos_np[:, k_i] - bg_ref))))) / max(float(np.sum(w_seq)), 1e-9))
             fold_est = (pos_gate_mean + 1e-3) / (bg_gate_mean + 1e-3)
+            prefix = "ContExtracted" if mode == "attract" else "ContHallucRepel"
             return {
-                "name": f"ContExtracted_{cons}{tf_tag}",
+                "name": f"{prefix}_{cons}{tf_tag}",
                 "counts": counts,
                 "discovery_stats": {
                     "method": "continuous_boltzmann_pwm",
+                    "mode": mode,
+                    "sign": +1 if mode == "attract" else -1,
+                    "real_fidelity_gated": real_vs_e2e_critic is not None,
                     "consensus": cons,
                     "k": width,
                     "auroc": round(float(auc), 4),
@@ -651,6 +753,7 @@ def diagnose_and_upgrade_step(
     val_y=None,
     stranded=False,
     available_struct3d=None,
+    real_vs_e2e_critic=None,
     round_idx=1,
     seed=0,
     device=None,
@@ -711,6 +814,7 @@ def diagnose_and_upgrade_step(
     # keep continuous-weighted k-mer extractor as fallback if continuous filter finds no novel motif.
     cand_motif = extract_missing_motif_continuous_e2e(
         e2e_feed, bio_gen_tr, feed_critic=feed_critic, bio_model=bio_model,
+        real_vs_e2e_critic=real_vs_e2e_critic,
         width=8, stranded=stranded, seed=seed, device=device,
     )
     if cand_motif is None:
