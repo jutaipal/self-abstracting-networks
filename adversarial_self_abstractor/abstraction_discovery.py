@@ -307,10 +307,12 @@ def profile_blackbox_geometry(
     interaction_ratio = float(h_off_accum / max(j_norm_accum, 1e-8))
 
     # Analyze rank-1 structure vs sparsity of off-diagonal interaction matrix H_accum
-    # Fill diagonal with row-max proxy only for SVD rank-1 check on symmetric off-diag structure
     off_vals = H_accum[np.triu_indices(k_pos, k=1)]
     off_sq = off_vals ** 2
     total_off_sq = float(np.sum(off_sq))
+    mean_j_per_sample = j_norm_accum / max(n_h, 1)
+    # Peak (max) off-diagonal interaction ratio avoids O(1/L^2) dilution on sparse contacts (even 1-3 pairs!)
+    interaction_peak = float(np.max(off_vals) / max(mean_j_per_sample, 1e-8)) if len(off_vals) > 0 else 0.0
     if total_off_sq > 1e-12:
         # Sparsity: fraction of squared off-diagonal interaction energy in the top 15% of pairs
         n_top_pairs = max(1, int(np.ceil(0.15 * len(off_sq))))
@@ -340,14 +342,31 @@ def profile_blackbox_geometry(
     ent = -float(np.sum(p_dist * np.log(np.clip(p_dist, 1e-12, 1.0))))
     pos_uniformity = float(np.clip(ent / max(np.log(float(L)), 1e-6), 0.0, 1.0))
 
+    # Extract top sparse cross-position pairs directly from H_accum (for Hessian-guided sparse pairwise FQW!)
+    top_hessian_pairs = []
+    if len(off_vals) > 0:
+        max_h = float(np.max(off_vals))
+        if max_h > 1e-8:
+            pair_list = []
+            for a_i in range(k_pos):
+                for b_i in range(a_i + 1, k_pos):
+                    val = float(H_accum[a_i, b_i])
+                    if val >= 0.25 * max_h:
+                        p_a, p_b = int(global_top_pos[a_i]), int(global_top_pos[b_i])
+                        pair_list.append((val, min(p_a, p_b), max(p_a, p_b)))
+            pair_list.sort(key=lambda x: -x[0])
+            top_hessian_pairs = [(pa, pb) for _, pa, pb in pair_list[:8]]
+
     return {
         "locality_score": round(locality_score, 4),
         "shift_equivariance_score": round(shift_equivariance_score, 4),
         "flip_invariance_score": round(flip_invariance_score, 4),
         "pos_uniformity": round(pos_uniformity, 4),
         "interaction_ratio": round(interaction_ratio, 4),
+        "interaction_peak": round(interaction_peak, 4),
         "hessian_rank1_fit": round(hessian_rank1_fit, 4),
         "hessian_sparsity": round(hessian_sparsity, 4),
+        "top_hessian_pairs": top_hessian_pairs,
     }
 
 

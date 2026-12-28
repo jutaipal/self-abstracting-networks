@@ -86,3 +86,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 36. > OK, but is there even more higher level reason, I want to identify arbitrary helpful abstractions
 
 37. > yes, can we do this without going full Wolfram, or is that proven optimal by theory? but there must only be certain number of algorithms for a finite set of objects that are different from each other. can we just wolfram them from that direction?
+
+38. > OK, can we implement the FQW with Jacobian and Hessian locally and give it a try, does it find PWMs?
