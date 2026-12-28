@@ -80,3 +80,9 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 33. > OK, did you add the heuristic and theory thing also as for others? can you also comment on theory of the residuals. If I have generative interpretable model and generative black box model, the black box can judge the samples and the residual wrongly classified or weighed samples can be used to extract features and weights to feed into the generative interpretable model. is the math different?
 
 34. > please do, do lean4 also
+
+35. > in short, what did we achieve. Also, in another chat, ASA did not discover simple abstractions like PWMs for sequences. why is that and can we improve?
+
+36. > OK, but is there even more higher level reason, I want to identify arbitrary helpful abstractions
+
+37. > yes, can we do this without going full Wolfram, or is that proven optimal by theory? but there must only be certain number of algorithms for a finite set of objects that are different from each other. can we just wolfram them from that direction?
