@@ -96,3 +96,7 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 41. > OK, please merge, is the idea of the other operators that they can run on larger matrices than the wolfram? and can we take something from graph autoseed? hierarchical wolfram on averages, or just mining commonly used algorithms to implant the versions that are too large for the FQW
 
 42. > OK, please add this
+
+43. > OK, thanks, I will ask the other thread to check this on the fiber-seq. but this whole Wolfram algo thing (algos that return the same output given same input) is intuitively related to the prime numbers and Riemann, is it now solved? or am I wrong again?
+
+44. > but we need to use all algos when we can, and useful new ones when we cannot, so related to primes. can you formalise and add to theory, if something is not solved the cavalry is on its way (see reasoning helper).

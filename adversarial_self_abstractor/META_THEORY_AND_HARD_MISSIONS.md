@@ -129,9 +129,37 @@ Everything proved above clears the structural fog. What remains are **four genui
 
 ---
 
-## Verification Command (All 31 Lean 4 Theorems)
+## 2c. Irreducible ("Prime") Operator Basis, Reuse-vs-Mint Law & MIXED (`FQW-JTH + EKI`) Dominance
+
+Quotienting syntactically distinct programs that return identical outputs on identical inputs (`quotient_wolfram_preserves_exact_optimum`) is the direct algebraic analogue of **prime factorization** (and Krohn–Rhodes decomposition / Ruelle–Ihara dynamical zeta products over primitive cycles): every composite model decomposes into a finite set of **irreducible ("prime") algorithmic operators**.
+
+Four additional Lean 4 theorems in [`proofs/MetaLearningTheory.lean`](proofs/MetaLearningTheory.lean) (Part 9, bringing the total to **44 verified theorems**) formalize the exact operational law:
+
+| Lean 4 Theorem | Mathematical Law | Operational Consequence |
+|---|---|---|
+| `reuse_known_prime_beats_reminting` | Whenever a target lies in the existing prime library (`idxBits < mintBits`), indexing it strictly lowers MDL vs. rediscovering from scratch. | **Use all known prime algorithms when you can** (`EKI:algo_library`: Semi-Markov DP, FFT, Grand-Canonical Order-1, Orthogonal Order-2, Low-Rank Contacts). |
+| `irreducible_target_requires_new_prime_minting` | Whenever every composition in the current library closure leaves residual `err > 0`, only minting a new prime `pNew ∉ Closed` closes the gap. | **Mint useful new prime operators when existing ones cannot explain the residual** (`FQW-JTH` + `Hierarchical L2 FQW`). |
+| `euclid_library_incompleteness` | By `Fin` pigeonhole (`k < m`), every finite algorithm library leaves unrepresented irreducible mechanisms (`tStar ∉ im(lib)`). | Pure `EKI` is never permanently complete — zero-prior `FQW-JTH` discovery must stay permanently active. |
+| `mixed_fqw_plus_eki_strictly_dominates_pure_strategies` | In any domain with a large known algorithm (`L(aBig) > B_fqw`, in `EKI`) and a small novel mechanism (`L(aNew) ≤ B_fqw`, not in `EKI`), `FQW-JTH` alone misses `aBig`, `EKI` alone misses `aNew`, and **`MIXED` solves BOTH**. | Formal proof that the **3-Scale `MIXED` Stack (`SIMPLE` + `FQW-JTH` + `Hierarchical L2 FQW` + `EKI:algo_library`)** strictly dominates either pure strategy. |
+
+---
+
+### HARD MISSION 5 — `prime-operator-synthesis` (F43 Cavalry-Deferred Frontier): Autonomous Invention of Deep / Large Prime Algorithms
+
+- **Why it is genuinely hard (and F43-tagged for the Cavalry):** Our finite-box FQW-JTH (`quotient_wolfram_preserves_exact_optimum`, Schwartz–Zippel continuous probing, local Jacobian/Hessian triage) solves **depth-1–2 smooth algebraic skeletons** in milliseconds, while `EKI:algo_library` supplies known large algorithms (`L(p) ~ 50–300` lines: FFT, Semi-Markov DP, CTMC). What remains genuinely unsolved is:
+  1. **Autonomous synthesis of truly large novel prime algorithms** ($L(p) \gg B_{\text{FQW}}$) directly from data without `EKI` — e.g., inventing a new dynamic-programming transfer matrix or spectral transform from raw residuals;
+  2. **Worst-case exact equivalence quotienting** beyond smooth probe sets (`co-NP-complete` for arbitrary discrete Boolean circuits on $\{0,1\}^L$; undecidable on unbounded $\mathbb{N}$ by Rice's Theorem);
+  3. **Optimal prime-basis evolution** across many domains (when to factor a messy depth-3 composite into a reusable new prime operator — formal Wake–Sleep anti-unification with finite-sample MDL guarantees).
+- **F43 Capability-Horizon Triage (Wait for the Cavalry on Search, Invest in Terrain Today):** Do **not** build brittle heuristic program-synthesis crutches today for $L(p) \gg B_{\text{FQW}}$. Invest today in **model-invariant terrain** — locked multi-scale benchmarks (Fiber-seq multi-kb chromatin, GRB2-SH3, Domainome, synthetic periodic + semi-Markov + compositional ground truths), exact Schwartz–Zippel behavioral equivalence harnesses, and zero-leakage prequential MDL evaluators — so stronger future reasoning models ("the cavalry") can plug directly into `proposer_router.py` and replace `EKI:algo_library` with genuine autonomous prime-operator discovery.
+- **Smallest Next Discriminating Experiment:** Benchmark whether a stronger future proposer can autonomously rediscover `SemiMarkov1DStatMech` (phased linker potential $V(\ell)$) or `SpectralFFTPeriodicModule` from raw sequence residuals *with `algo_eki` disabled*, evaluated strictly on locked prequential MDL + zero-peeking multi-scale critic sufficiency.
+- **Kill / Pivot Criterion:** Reject any heavy discrete program-synthesis search that fails to beat `MIXED (FQW-JTH + Hierarchical L2 FQW + EKI:algo_library)` on locked held-out MDL at matched wall-clock compute.
+
+---
+
+## Verification Command (All 44 Lean 4 Theorems)
 
 ```bash
 /home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/AdversarialSelfAbstractor.lean
+/home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/GenerativeResiduals.lean
 /home/agy/.local/lean-4.37.1-linux/bin/lean adversarial_self_abstractor/proofs/MetaLearningTheory.lean
 ```

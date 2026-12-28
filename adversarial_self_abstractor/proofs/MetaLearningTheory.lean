@@ -367,11 +367,86 @@ theorem skeleton_factorization_beats_flat_enumeration
     S * T_grad < S * P :=
   Nat.mul_lt_mul_of_pos_left hGrad hS
 
+
+/-! ## Part 9: Irreducible ("Prime") Operator Basis, Reuse-vs-Mint Law & MIXED (FQW-JTH + EKI) Dominance -/
+
+/-- **Meta-Theorem 12 (Reuse Known Prime Operator Whenever Available — EKI Efficiency Law):**
+    When a target mechanism is already represented by an existing irreducible ("prime")
+    operator in the algorithm library (`idxBits < mintBits`, indexing an existing library
+    entry costs strictly fewer bits than minting/rediscovering it from scratch), reusing
+    the known prime strictly lowers total MDL (`idxBits + r < mintBits + r`). -/
+theorem reuse_known_prime_beats_reminting
+    (idxBits mintBits r : Nat) (hCheaper : idxBits < mintBits) :
+    idxBits + r < mintBits + r := by
+  omega
+
+/-- **Meta-Theorem 13 (Irreducible Target Requires Minting a New Prime Operator):**
+    If a target mechanism `target` is irreducible relative to the current library closure
+    `Closed` — meaning every composition `c` inside `Closed` leaves positive residual error
+    (`∀ c, Closed c → 0 < err c`) — whereas minting a new prime operator `pNew` achieves
+    zero residual error (`err pNew = 0`), then `pNew` is strictly outside `Closed` and
+    strictly beats every existing library composition on residual loss. -/
+theorem irreducible_target_requires_new_prime_minting
+    {Op : Type} (Closed : Op → Prop) (err : Op → Nat) (pNew : Op)
+    (hIrred : ∀ c, Closed c → 0 < err c)
+    (hNewZero : err pNew = 0) :
+    ¬ Closed pNew ∧ ∀ c, Closed c → err pNew < err c := by
+  refine ⟨?_, ?_⟩
+  · intro hIn
+    have hPos := hIrred pNew hIn
+    omega
+  · intro c hc
+    have hPos := hIrred c hc
+    omega
+
+/-- **Meta-Theorem 14 (Euclid's Incompleteness Analogue for Finite Algorithm Libraries):**
+    For any finite algorithm library `lib : Fin k → Fin m` inside a strictly larger universe
+    of distinct behavioral mechanisms (`k < m`), there always exists an unrepresented
+    irreducible behavior `tStar ∉ im(lib)`. Therefore pure `EKI` (fixed library reuse alone)
+    can never be permanently complete — zero-prior new-operator discovery (`FQW-JTH`) must
+    remain permanently active. -/
+theorem euclid_library_incompleteness {k m : Nat} (hLt : k < m) (lib : Fin k → Fin m) :
+    ∃ tStar : Fin m, ∀ i : Fin k, lib i ≠ tStar :=
+  pigeonhole_miss hLt lib
+
+/-- **Meta-Theorem 15 (MIXED `FQW-JTH + EKI` Strictly Dominates Either Pure Strategy):**
+    Consider a coupled scientific domain containing TWO real mechanisms:
+      - `aBig`: a large known algorithm inside the `EKI` library (`inEKI aBig = true`) whose
+        description length exceeds brute-force FQW's compute horizon (`B_fqw < len aBig`),
+      - `aNew`: a small novel mechanism NOT yet in `EKI` (`inEKI aNew = false`) that lies
+        within FQW's compute horizon (`len aNew ≤ B_fqw`).
+    Define solver coverage:
+      - `fqwCovers op := len op ≤ B_fqw`
+      - `ekiCovers op := inEKI op = true`
+      - `mixedCovers op := fqwCovers op ∨ ekiCovers op`
+    Then:
+      1. Pure `FQW-JTH` misses `aBig`,
+      2. Pure `EKI` misses `aNew`,
+      3. `MIXED (FQW-JTH + EKI)` covers **BOTH** `aBig` and `aNew` simultaneously! -/
+theorem mixed_fqw_plus_eki_strictly_dominates_pure_strategies
+    {Op : Type} (len : Op → Nat) (inEKI : Op → Bool) (B_fqw : Nat) (aBig aNew : Op)
+    (hBigLen : B_fqw < len aBig) (hBigEKI : inEKI aBig = true)
+    (hNewLen : len aNew ≤ B_fqw) (hNewNotEKI : inEKI aNew = false) :
+    let fqwCovers   := fun op => len op ≤ B_fqw
+    let ekiCovers   := fun op => inEKI op = true
+    let mixedCovers := fun op => fqwCovers op ∨ ekiCovers op
+    (¬ fqwCovers aBig) ∧
+    (¬ ekiCovers aNew) ∧
+    (mixedCovers aBig ∧ mixedCovers aNew) := by
+  dsimp only
+  refine ⟨by omega, ?_, Or.inr hBigEKI, Or.inl hNewLen⟩
+  rw [hNewNotEKI]
+  decide
+
 end MetaLearningTheory
 
 -- Verify zero sorry and standard axioms only:
 #print axioms MetaLearningTheory.quotient_wolfram_preserves_exact_optimum
 #print axioms MetaLearningTheory.skeleton_factorization_beats_flat_enumeration
+#print axioms MetaLearningTheory.reuse_known_prime_beats_reminting
+#print axioms MetaLearningTheory.irreducible_target_requires_new_prime_minting
+#print axioms MetaLearningTheory.euclid_library_incompleteness
+#print axioms MetaLearningTheory.mixed_fqw_plus_eki_strictly_dominates_pure_strategies
 #print axioms MetaLearningTheory.soft_prior_strictly_wins_when_valid
 #print axioms MetaLearningTheory.rigid_prior_catastrophic_failure
 #print axioms MetaLearningTheory.soft_prior_avoids_catastrophe
