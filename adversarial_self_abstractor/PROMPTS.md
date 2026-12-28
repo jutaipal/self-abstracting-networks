@@ -50,3 +50,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 18. > I care about the end result, will it yield optimally compressed predictive model?
 
 19. > OK, can you commit this to that branch, and note to main. Add relevant citations, no novelty claims
+
+20. > can you read the new additions from the other thread and redo 1 more round, report again. here, comment also if it works, and how well if yes
