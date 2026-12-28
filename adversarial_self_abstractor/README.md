@@ -20,6 +20,7 @@ A closed-loop framework pitting **end-to-end generative & predictive neural mode
   - 5-way critic audit (`Real vs keep_features`, `keep_features vs G_bio`, `Real vs G_bio`, `Real vs G_E2E` ceiling, `G_E2E feed vs G_bio`).
   - Autonomous E2E-fed error detectors (attribution-weighted missing motif extraction, ADM adjacent-dinucleotide MI/$G$-test, spacing/orientation/co-occurrence JS, anchor/TSS JS, affinity KS) with reversible validation gating.
   - `advise_optimal_experiments`: ranked assay recommendations + generatively designed oligo libraries.
+- [`MISSION.md`](MISSION.md) & [`GENERAL_LEARNING_PRINCIPLE.md`](GENERAL_LEARNING_PRINCIPLE.md): target emptying criteria, plus an audit (with established prior-art citations and no novelty claims) of the seven extensions required to expand adversarial self-abstraction into a general optimally compressing learner/predictor (explicit MDL $L(M) + L(D \mid M)$ + downward compression, noise-floor / direct-residual checks against black-box blindness, proper NLL + interventional gating, non-local search, library reuse, and Batch EIG).
 - [`PROMPTS.md`](PROMPTS.md): verbatim user prompts per `AGENTS.md`.
 - [`test_adversarial_self_abstractor.py`](test_adversarial_self_abstractor.py): unit/smoke tests (`2/2` passing).
 
