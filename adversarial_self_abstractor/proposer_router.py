@@ -399,7 +399,13 @@ def run_mixed_self_abstraction(
         w_adv_t = torch.from_numpy(w_adv_np.astype(np.float32)).to(X_tr.device)
 
         cand = None
+        replace_cand = None
         latent_cand_pack = None
+        only_linear_simple = (
+            len(composed.terms) >= 1
+            and composed.latent_envelope_idx is None
+            and all(m.get("source") == "SIMPLE" for m in composed.term_meta)
+        )
 
         if tier == "simple":
             cand = run_simple_round(composed, X_tr, y_tr, X_va, y_va, weights_tr=w_adv_t, seed=seed + r_idx)
@@ -410,6 +416,15 @@ def run_mixed_self_abstraction(
                 weights_tr=w_adv_np, fqw_tier=use_tier, local_w=local_w,
                 max_seconds=max_round_seconds, seed=seed + 13 * r_idx,
             )
+            if only_linear_simple:
+                # Nonlinear Boltzmann gates cannot compose additively after linear SIMPLE without breaking monotonicity;
+                # ALSO allow FQW-JTH to compete as a clean full replacement of the linear SIMPLE baseline!
+                fresh_comp = ComposedAbstractionModel(base_mean=float(composed.base_mean)).to(X_tr.device)
+                replace_cand = run_fqw_jth_round(
+                    fresh_comp, blackbox_fn, X_tr, y_tr, X_va, y_va,
+                    weights_tr=None, fqw_tier=use_tier, local_w=local_w,
+                    max_seconds=max_round_seconds, seed=seed + 13 * r_idx,
+                )
             fqw_rounds_done += 1
             hp = cand.get("fqw_meta", {}).get("geometry_profile", {}).get("top_hessian_pairs", [])
             if hp:
@@ -499,35 +514,56 @@ def run_mixed_self_abstraction(
                 composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
                 weights_tr=w_adv_t, local_w=local_w, seed=seed + 29 * r_idx,
             )
+            if only_linear_simple:
+                fresh_comp = ComposedAbstractionModel(base_mean=float(composed.base_mean)).to(X_tr.device)
+                replace_cand = run_minloop_san_round(
+                    fresh_comp, blackbox_fn, X_tr, y_tr, X_va, y_va,
+                    weights_tr=None, local_w=local_w, seed=seed + 29 * r_idx,
+                )
         else:
             raise ValueError(
                 f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'eki', or 'algo_eki'"
             )
 
-        if cand is None and latent_cand_pack is None:
+        if cand is None and replace_cand is None and latent_cand_pack is None:
             history.append({
                 "round": r_idx, "tier": tier, "accepted": False, "reason": "no_candidate",
                 "elapsed_s": round(time.perf_counter() - t_r, 3), **cur_stats,
             })
             continue
 
-        # Reversible MDL gate: pick strictly better between output-additive cand and latent-energy cand!
+        # Reversible MDL gate: pick strictly best among output-additive, direct replacement (over linear SIMPLE), and latent-energy!
         sel_margin = max(min_mdl_gain_bits, 0.01 * math.log2(2.0 + r_idx))
         trial_stats_out = (
             _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
             if cand is not None else None
         )
-        use_latent = (
-            latent_cand_pack is not None
-            and (trial_stats_out is None or latent_cand_pack["stats"]["mdl_bits"] < trial_stats_out["mdl_bits"])
-        )
+        trial_stats_rep = None
+        if replace_cand is not None:
+            fresh_ev = ComposedAbstractionModel(base_mean=float(composed.base_mean)).to(X_tr.device)
+            trial_stats_rep = _eval_with_candidate(
+                fresh_ev, replace_cand["model"], int(replace_cand["k_eff"]), X_va, y_va, N_tr
+            )
+
+        best_mode = "out"
+        trial_stats = trial_stats_out
+        if trial_stats_rep is not None and (trial_stats is None or trial_stats_rep["mdl_bits"] < trial_stats["mdl_bits"]):
+            best_mode = "replace"
+            trial_stats = trial_stats_rep
+        if latent_cand_pack is not None and (trial_stats is None or latent_cand_pack["stats"]["mdl_bits"] < trial_stats["mdl_bits"]):
+            best_mode = "latent"
+            trial_stats = latent_cand_pack["stats"]
+
+        use_latent = (best_mode == "latent")
+        use_replace = (best_mode == "replace")
 
         if use_latent:
-            trial_stats = latent_cand_pack["stats"]
             cand_name = latent_cand_pack["name"]
             cand_source = latent_cand_pack["source"]
+        elif use_replace:
+            cand_name = replace_cand["name"]
+            cand_source = replace_cand.get("source", tier)
         else:
-            trial_stats = trial_stats_out
             cand_name = cand["name"]
             cand_source = cand.get("source", tier)
 
@@ -540,15 +576,17 @@ def run_mixed_self_abstraction(
             "source": cand_source,
             "candidate_name": cand_name,
             "composed_in_latent_energy": bool(use_latent),
+            "replaced_linear_simple": bool(use_replace),
             "accepted": bool(accepted),
             "mdl_gain_bits": round(float(mdl_gain), 4),
             "sel_margin_bits": round(float(sel_margin), 4),
             "elapsed_s": round(time.perf_counter() - t_r, 3),
         }
-        if cand is not None and "fqw_meta" in cand:
-            entry["fqw_meta"] = cand["fqw_meta"]
-        if cand is not None and "eki_candidates_evaluated" in cand:
-            entry["eki_candidates_evaluated"] = cand["eki_candidates_evaluated"]
+        chosen_cand = replace_cand if use_replace else cand
+        if chosen_cand is not None and "fqw_meta" in chosen_cand:
+            entry["fqw_meta"] = chosen_cand["fqw_meta"]
+        if chosen_cand is not None and "eki_candidates_evaluated" in chosen_cand:
+            entry["eki_candidates_evaluated"] = chosen_cand["eki_candidates_evaluated"]
 
         if accepted:
             if use_latent:
@@ -567,17 +605,24 @@ def run_mixed_self_abstraction(
                 )
                 used_priors.add(latent_cand_pack["prior_name"])
             else:
-                composed.add_term(cand["model"], {
+                if use_replace:
+                    while len(composed.terms) > 0:
+                        composed.remove_term(0)
+                composed.add_term(chosen_cand["model"], {
                     "round": r_idx,
-                    "name": cand["name"],
-                    "source": cand.get("source", tier),
-                    "k_eff": int(cand["k_eff"]),
-                    "extracted_pfm": cand.get("extracted_pfm"),
-                    "prior_name": cand.get("prior_name"),
-                    "citation": cand.get("citation"),
+                    "name": chosen_cand["name"],
+                    "source": chosen_cand.get("source", tier),
+                    "k_eff": int(chosen_cand["k_eff"]),
+                    "extracted_pfm": chosen_cand.get("extracted_pfm"),
+                    "prior_name": chosen_cand.get("prior_name"),
+                    "citation": chosen_cand.get("citation"),
                 })
-                if cand.get("prior_name"):
-                    used_priors.add(cand["prior_name"])
+                if chosen_cand.get("prior_name"):
+                    used_priors.add(chosen_cand["prior_name"])
+                if use_replace and chosen_cand.get("fqw_meta"):
+                    hp_r = chosen_cand["fqw_meta"].get("geometry_profile", {}).get("top_hessian_pairs", [])
+                    if hp_r:
+                        last_hess_pairs = [tuple(p) for p in hp_r]
             cur_stats = trial_stats
         entry.update(cur_stats)
         history.append(entry)

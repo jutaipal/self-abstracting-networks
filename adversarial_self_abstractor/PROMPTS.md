@@ -124,3 +124,9 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 54. > OK, but is it beginning to work? for enthalpy and entropy or only one?
 
 55. > OK, push this and try with protein 3D voxels
+
+56. > OK, check what the other thread is doing, and make a plan what to do next
+
+57. > OK, check tfin3d also
+
+58. > OK go on. eventually I think we need total enthalpy and entropy, so both waters and protein, and autoseed if that helps
