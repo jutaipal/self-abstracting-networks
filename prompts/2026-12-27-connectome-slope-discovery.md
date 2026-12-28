@@ -200,3 +200,8 @@
 > and we should only use algos that compress graphs, as we already have all the algos and the incompressible ones do not compress by definition
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `8a7a24f` (Added formal research plan `scale_hierarchy/AUTOSEED_ALGO_PLAN.md` unifying canonical algorithmic equivalence quotienting [structural + algebraic + J/H behavioral], equivalence-quotiented frequency of use, hard graph-compression admissibility [Delta L_graph > 0 eliminating all incompressible algos by definition, validated against dual structural + overfit nulls], and a two-phase reasoning_helper proposal policy prioritizing rare deep compressors after common bulk peelers saturate, evaluated on a 5-control Zero-Homology Meta-Benchmark.)
+
+43. `2026-12-28T17:16:13Z`
+> OK, for null, can we also use the finite quotient wolfram thing and somehow project it to longer algos that have the same input output relationship
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `3638770` (Updated `scale_hierarchy/AUTOSEED_ALGO_PLAN.md` to add the exact I/O-preserving FQW Fiber Projection Null N_FQW-fiber: projecting canonical short Finite Quotiented Wolfram classes upward into length-L I/O-equivalent fibers via both forward depth-2/3 composition quotienting and scalable backward semantics-preserving neutral-rewrite walks, simultaneously cancelling algorithmic simplicity bias, eliminating I/O-forced/bloat sub-motifs, providing exact minimal-representative downward compression, and adding a 6th Rewiring-Only Null ablation to Stage 5.)
