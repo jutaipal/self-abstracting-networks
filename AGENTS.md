@@ -27,16 +27,24 @@ Feature discovery, graph reconstruction and functional evaluation refer to compu
 
 ## Evaluation
 
+- **Never rely on a single 1D summary statistic (`reasoning_helper` F45):** Every scalar summary ($R^2$, Pearson $r$, MSE, AUROC, accuracy) compresses high-dimensional error and mechanism space onto 1 dimension, routinely masking rare/weak-feature blindness, epistatic failures, miscalibration, feature loss, and catastrophic tail spikes. Never judge, compare, select models, or declare a benchmark "solved" from $R^2$ (or any single scalar) alone.
+- **Require a multi-metric evaluation vector on every benchmark and scoreboard:** Always report and track through learning:
+  1. **Overall fit & probabilistic calibration:** overall error plus strictly proper log-loss (NLL), interval coverage, and PIT/calibration checks.
+  2. **Weak, rare, and power-law tail performance:** separate error, recall, precision, signed sensitivity, specificity against correlated decoys, and **feature acquisition and retention** across learning/iterations.
+  3. **Catastrophic error rate and severity:** $\Pr(|y - \hat{y}| > \tau_{\text{cat}})$ against a prespecified ground-truth threshold, mean catastrophic severity, and tail quantiles ($q_{99}$), reported both overall and inside rare/epistatic strata.
+  4. **Epistatic / non-additive structure check:** Do not rely solely on predominantly additive benchmarks. Always report an explicit additive baseline ceiling (e.g., Ridge / GAM / additive biophysical model) and either include genuinely non-additive/epistatic ground-truth structure (sign/XOR, AND/repression, higher-order interactions under power-law feature frequencies) or stratify real datasets into strong-epistasis and sign-epistasis subsets so additive variance cannot disguise non-additive failure.
+  5. **Interventional / OOD robustness & resource accounting:** Evaluate on independent interventional/OOD shifts alongside observational splits, and report sample efficiency, wall-clock time, and memory separately.
+
 Treat additional information, memory and computation as explicit resources. Ask before costly runs or escalation.
 
 Keep two complementary tracks in every substantial architecture evaluation.
 
-1. Use inexpensive toy models with known truth to isolate mechanisms, test counterexamples and distinguish lack of information from optimisation failure. Include rare and power-law features, masking and correlated decoys where relevant.
-2. Test the same core hypothesis on PWM500 using DNA sequence inputs, real motif matrices and simulated expression. Compare de novo discovery with supplied motif or teacher information and state what each method sees. Report limitations of the simulator. A supplied dictionary cannot establish autonomous discovery.
+1. Use inexpensive toy models with known truth to isolate mechanisms, test counterexamples and distinguish lack of information from optimisation failure. Include rare and power-law features, genuinely non-additive/epistatic interactions, masking and correlated decoys where relevant.
+2. Test the same core hypothesis on PWM500 using DNA sequence inputs, real motif matrices and simulated expression (and/or strongly epistatic real biological benchmarks). Compare de novo discovery with supplied motif or teacher information and state what each method sees. Report limitations of the simulator. A supplied dictionary cannot establish autonomous discovery.
 
 Start small, preserve negative findings and record which track remains pending when a pilot fails or compute is unavailable. Avoid generalising from a toy result alone.
 
-Report overall and rare-case error, signed sensitivity, specificity, feature acquisition and retention, and the rate and severity of catastrophic errors against a prespecified ground-truth threshold. Track these through learning. Compare strong baselines and ablations. Report sample efficiency, time and memory separately.
+Compare strong baselines and ablations across the full multi-metric vector above.
 
 Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. Re-evaluate historical features after representation changes and keep a path to reverse edits. Verify prior summaries against artifacts before relying on them.
 
