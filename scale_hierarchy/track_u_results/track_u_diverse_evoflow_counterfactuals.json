@@ -1,0 +1,31 @@
+{
+  "elapsed_sec": 518.8,
+  "n_modes": 20,
+  "blueprint_channels": 27,
+  "realism_d_ai_4domain": 0.5689,
+  "feature_fidelity_r": {
+    "overall": 0.9341,
+    "autoseed_modes": 0.8893,
+    "oriented_s1": 0.8875,
+    "coarse_color": 0.9995
+  },
+  "counterfactual_falsification": {
+    "delete_fur_modes": {
+      "cnn_mean_dlogit": 2.0608,
+      "cnn_p_drop": 0.1051,
+      "cnn_flip_rate": 0.175,
+      "mws_mean_dlogit": 1.1275,
+      "mws_p_drop": 0.2178,
+      "mws_flip_rate": 0.35
+    },
+    "outer_botanical_clutter": {
+      "cnn_mean_dlogit": 1.8242,
+      "cnn_p_drop": 0.0062,
+      "cnn_flip_rate": 0.125,
+      "mws_mean_dlogit": 0.6867,
+      "mws_p_drop": 0.1148,
+      "mws_flip_rate": 0.175
+    }
+  },
+  "print_18": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_u_results/prints_300dpi/mws_autoseed_print_18_evoflow_4domain_botanical_portraits.png"
+}
