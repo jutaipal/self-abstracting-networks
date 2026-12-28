@@ -1,6 +1,6 @@
 # Autoseed Generative Art & Visual Forensics (`art` branch)
 
-This branch curates **16 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
+This branch curates **17 print-ready (`2400×2400 @ 300 DPI`) artworks** produced by the **Autoseed** statistical excess-over-null discovery framework (Prints 1–16 pure zero-neural-network mathematical synthesis; Print 17 EvoFlow rectified flow matching conditioned strictly on 15-channel zero-NN Autoseed blueprints) — alongside the **Visual Forensics & Compression Artifact Audit**.
 
 > **Core Artistic & Scientific Principle ("Null-Subtracted Excess Art"):**
 > Given a population of images and its exact 2D FFT phase-scrambled random twin (identical power spectrum, zero structure), Autoseed extracts only the visual invariants that occur strictly **in excess of chance** — with **zero neural network weights**.
@@ -42,6 +42,11 @@ This branch curates **16 print-ready (`2400×2400 @ 300 DPI`) zero-neural-networ
 15. **[Print 15 — Excess Mona Lisa](prints_300dpi/mws_autoseed_print_15_excess_mona_lisa.png):** Leonardo da Vinci's *Mona Lisa* minus 240 modern humans (`Y=1` at `3.2×` sfumato excess mode) — luminous golden-ochre Renaissance forehead & enigmatic smile suspended in cobalt-ultramarine chiaroscuro interference ripples.
 16. **[Print 16 — Excess Girl with a Pearl Earring](prints_300dpi/mws_autoseed_print_16_excess_pearl_earring.png):** Vermeer's *Girl with a Pearl Earring* minus 240 modern humans (`Y=1` at `6.8×`, **`BY=1` at `71.8×`** ultramarine-and-gold turban enrichment!) — iridescent stained-glass wavelet caustics framed in deep museum charcoal.
 
+### Series VI — EvoFlow Feature-Derived Diffusion on Zero-NN Autoseed Blueprints (Track T)
+*Trains a conditional Rectified Flow Matching U-Net conditioned strictly on 15-channel zero-NN Autoseed Feature Blueprints (`12` Smooth Autoseed excess-mode maps + `3` coarse opponent-color channels) — cutting velocity MSE in half (`0.0447` vs `0.0887`), achieving near-ideal realism (`D_AI = 0.569`, curing Track G's `0.89–0.97` SDEdit wall), `r = 0.935` feature fidelity (`r = 0.898` on 12 Autoseed modes), monotonic Insert/Delete mode control, and zero-shot reconstructions of unseen Mona Lisa & Vermeer!*
+
+17. **[Print 17 — EvoFlow Feature-Derived Contact Sheet (4×4 Grid)](prints_300dpi/mws_autoseed_print_17_evoflow_feature_derived_grid.png):** 4×4 gallery plate pairing EvoFlow Platonic Cat & Human generations, cross-species `Cat → Human` evolutionary flow, and zero-shot Mona Lisa & Vermeer reconstructions generated strictly from 15-ch Autoseed blueprints.
+
 ---
 
 ## Is *Platonic Excess Cat* the First Example of a New Art Style?
@@ -69,3 +74,4 @@ Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **J
 - [Platonic Excess Cat vs. Platonic Excess Human Audit (`track_p_platonic_cat_and_human.png`)](compression_audit/track_p_platonic_cat_and_human.png)
 - [Individual Excess Portraits & 4-Class Identity Audit (`track_q_individual_excess_portraits.png`)](compression_audit/track_q_individual_excess_portraits.png)
 - [Single Iconic Painting minus 240 Humans (`track_s_iconic_excess_portraits.png`)](compression_audit/track_s_iconic_excess_portraits.png)
+- [EvoFlow Diffusion on Zero-NN Autoseed Features (`track_t_evoflow_autoseed.png`)](compression_audit/track_t_evoflow_autoseed.png)

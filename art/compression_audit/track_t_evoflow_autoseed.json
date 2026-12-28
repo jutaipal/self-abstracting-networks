@@ -1,0 +1,19 @@
+{
+  "elapsed_sec": 886.4,
+  "n_modes": 12,
+  "realism_d_ai": {
+    "evoflow_autoseed": 0.5689,
+    "unconditional_flow": 0.3686
+  },
+  "feature_fidelity_r": {
+    "overall": 0.9345,
+    "autoseed_12_modes": 0.8979,
+    "coarse_color": 0.9996
+  },
+  "edit_controllability": {
+    "delete_top6": 0.0935,
+    "base": 0.14,
+    "insert_top6": 0.1832
+  },
+  "print_17": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_t_results/prints_300dpi/mws_autoseed_print_17_evoflow_feature_derived_grid.png"
+}
