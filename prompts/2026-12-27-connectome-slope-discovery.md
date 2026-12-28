@@ -179,3 +179,11 @@
 > OK, benchmark analogously to self-abstracting-networks. catastropic error also etc
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `4705fbb` (Track L Canonical SAN Vision Benchmark: strict zero-homology unseen-breed split incl. hairless Sphynx n=33, 3-seed learning curves N=40..480, catastrophic error |y-p|>0.85 & >0.95, Tail-95% NLL, Brier, ECE, B2 neutral-background clutter, B1 8% rare-override mechanism, and B3 compute/MDL audit. Key results: 17p MM-MWS-AS MDL outperforms 241k CNN by +0.125 AUC at N=100, hits 84.8% recall with 0.0% cat error on unseen hairless Sphynx vs CNN 63.6% / 12.1% cat error, cuts catastrophic errors 12.5x on unseen breeds [0.4% vs 5.0%], 28x on 90-deg rotation [0.4% vs 11.3%], 77x on PGD 0.02 [1.3% vs 100.0%], and hits 0.971 AUC / 0.0% cat error on B1 rare override; honestly documents failure modes in un-abstained 88% fog [26.7% cat err vs RI-MWS Raw 0.0%], heavy noise 0.15, and B2 border-clutter flip rate [31.7% vs CNN 19.2%] due to global spatial pooling.)
+
+38. `2026-12-28T16:31:03Z`
+> and is autoseed now new art form or just a copy of something previously discovered?
+
+39. `2026-12-28T16:42:50Z`
+> OK, lets call print 6 "In Print 6, the glowing constellation graph hovering over the discrete scattering field is literally those discovered MM-MWS-AS invariants." and do the inversion thing you suggest. then think if we consider the current autoseed autoseed_data, can we run autoseed_algo for algorithms to improve adversarial-self-abstractor priors
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `90ae7da` (Track M Pure Mathematical Scattering-Mode Inversion "The Platonic Excess Cat" directly from random noise via differentiable Morlet Wavelet Scattering with zero photos, zero brushstroke filters, and zero neural networks: 6 single-mode archetypes cos=0.989-0.998; Monochrome & RGB Platonic Excess Cat inversions rated P(Cat)=0.823-0.899 by a completely independent unseen 241k-param CNN vs 0.281 on phase-scrambled null and 0.725 on real test cats; 2 edge-to-edge 2400x2400 300-DPI bandlimited prints Print 7 & Print 8 + official Print 6 caption in GALLERY_CAPTIONS.md + theoretical architecture for discrete & continuous `autoseed_algo` to learn falsified EKI/FQW priors for `adversarial-self-abstractor`.)
