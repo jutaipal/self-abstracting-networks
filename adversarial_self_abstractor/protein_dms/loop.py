@@ -220,13 +220,14 @@ def advise_protein_dms_experiments(
     existing_seqs: set[str],
     dist_matrix: np.ndarray | None = None,
     n_pool: int = 2500,
+    candidate_pool: list[str] | None = None,
     seed: int = 0,
     device=None,
 ):
     """Dual-Disagreement Strong-Inference DMS Mutant Advisor.
 
-    Generates a candidate pool of novel double & triple mutants (weighted toward 3D contacts
-    and high-leverage positions) and scores every mutant by:
+    Scores a candidate pool (either generatively sampled or provided from real unqueried
+    experimental variants) of novel double & triple mutants by:
       1. 2-Black-Box Epistemic Disagreement: |f_BB1(x) - f_BB2(x)|
       2. Strong-Inference Biophysical Disagreement: |f_H2(x) - f_H4(x)| (global folding vs direct contacts!)
       3. AI-vs-Biophysical Disagreement: |0.5*(f_BB1 + f_BB2) - f_bio(x)|
@@ -236,28 +237,31 @@ def advise_protein_dms_experiments(
     L = len(wt_seq)
     contacts = extract_contact_pairs(dist_matrix, cutoff_A=8.5, min_seq_sep=3)
 
-    cands = []
-    seen = set(existing_seqs)
-    tries = 0
-    while len(cands) < n_pool and tries < n_pool * 8:
-        tries += 1
-        # Mix 65% 3D-contact double mutants, 25% random double mutants, 10% triple mutants
-        u = rng.random()
-        if contacts and u < 0.65:
-            i, j = contacts[int(rng.integers(0, len(contacts)))]
-            pos_list = [i, j]
-        elif u < 0.90:
-            pos_list = rng.choice(L, size=2, replace=False).tolist()
-        else:
-            pos_list = rng.choice(L, size=3, replace=False).tolist()
-        muts = []
-        for p in pos_list:
-            alts = [a for a in AA_ALPHABET if a != wt_seq[p]]
-            muts.append((int(p), alts[int(rng.integers(0, len(alts)))]))
-        s = apply_mutations(wt_seq, muts)
-        if s not in seen:
-            seen.add(s)
-            cands.append(s)
+    if candidate_pool is not None:
+        cands = [s for s in candidate_pool if s not in existing_seqs]
+    else:
+        cands = []
+        seen = set(existing_seqs)
+        tries = 0
+        while len(cands) < n_pool and tries < n_pool * 8:
+            tries += 1
+            # Mix 65% 3D-contact double mutants, 25% random double mutants, 10% triple mutants
+            u = rng.random()
+            if contacts and u < 0.65:
+                i, j = contacts[int(rng.integers(0, len(contacts)))]
+                pos_list = [i, j]
+            elif u < 0.90:
+                pos_list = rng.choice(L, size=2, replace=False).tolist()
+            else:
+                pos_list = rng.choice(L, size=3, replace=False).tolist()
+            muts = []
+            for p in pos_list:
+                alts = [a for a in AA_ALPHABET if a != wt_seq[p]]
+                muts.append((int(p), alts[int(rng.integers(0, len(alts)))]))
+            s = apply_mutations(wt_seq, muts)
+            if s not in seen:
+                seen.add(s)
+                cands.append(s)
 
     p_bb1 = predict_protein_nn(f_bb1, cands, device=device)
     p_bb2 = predict_protein_nn(f_bb2, cands, device=device)

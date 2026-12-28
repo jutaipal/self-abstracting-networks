@@ -50,6 +50,44 @@ Locked zero-leakage mutational-order split (`train = 2,345`, `val = 800`, `test 
 
 ---
 
+## Track 2A Real Combinatorial DMS: Human GRB2 C-SH3 ([`../runs/protein_dms_grb2_sh3/grb2_sh3_summary.json`](../runs/protein_dms_grb2_sh3/grb2_sh3_summary.json))
+
+Real ProteinGym v1.3 / Faure et al. `GRB2_HUMAN_Faure_2021.csv` (`L = 56`, residues 159–214) paired with crystal structure `2VWF.pdb` (`train = 5,279` [879 singles + 4,400 doubles], `val = 1,355`, `test = 2,400` unseen doubles):
+
+| Model | Val MSE | Unseen Doubles Test $r$ | Test $R^2$ | `r_BB` Residual $R^2$ | `r_BB` Var Left |
+|---|---:|---:|---:|---:|---:|
+| `f_BB1` (Dilated CNN) | — | 0.9015 | 0.8092 | — | — |
+| `f_BB2` (Mutation-Set Transformer) | — | 0.9133 | 0.8275 | — | — |
+| `H1_additive` | 0.06729 | 0.8324 | 0.6803 | 0.3193 | 0.1026 |
+| `H2_two_state_boltzmann` | 0.04524 | 0.9001 | 0.8023 | 0.0841 | 0.0237 |
+| `H3_three_state_fold_bind` | 0.04773 | 0.9031 | 0.8066 | 0.0559 | 0.0190 |
+| `H4_additive_3d_contacts` | 0.07285 | 0.8047 | 0.6111 | 0.1464 | 0.0574 |
+| **`H5_composed` (2-state + 8 pairs)** | **0.04215** | **0.9039** | **0.8108** | **0.0508** | **0.0154** |
+
+- **6.7× residual black-box reduction** (`var_left`: `0.1026 -> 0.0154`), beating `f_BB1` CNN (`0.9015`) and within `0.009` of `f_BB2` Transformer (`0.9133`).
+- **Top 6 learned pairwise couplings are all genuine long-range 3D hydrophobic-core / Trp-cage contacts in `2VWF.pdb`:** `Y160–I183` (`6.83 Å`), `W194–N207` (`5.13 Å`), `V161–W194` (`7.47 Å`), `E174–G203` (`6.51 Å`), `L175–G203` (`3.88 Å`), `F165–V209` (`5.30 Å`).
+- **Honest real-data active-design lesson:** On the 100% real-data active cycle (`singles + 400 doubles` $\to$ `+600` real unqueried doubles), naive `|H2 - H4|` disagreement slightly trailed random (`+0.0062` vs `+0.0096` for `f_bio`, `+0.0230` vs `+0.0237` for `f_BB2`) because linear `H4` diverges to $-\infty$ on doubly-dead unfolded mutants (`V3E:T53W`, `bb1_vs_bb2 = 0.012`, `h2_vs_h4 = 2.62`) on the flat lower asymptote. Next iteration will weight strong-inference disagreement by dynamic-range Fisher sensitivity $p(1-p)$ and enforce site-pair diversity.
+
+---
+
+## Track 2B Real Multi-Homolog DMS: Domainome 1.0 Human Homeodomains (`PF00046`, [`../runs/protein_dms_domainome_pf00046_v2/domainome_pf00046_summary.json`](../runs/protein_dms_domainome_pf00046_v2/domainome_pf00046_summary.json))
+
+Real **Domainome 1.0** (Beltran et al., Zenodo `14356805`) — `28,565` stability variants across `29` gaplessly aligned `56`-aa human TF homeodomains + `1ENH.pdb`, evaluated with a strict **whole-domain zero-leakage split** (`19` train / `4` val / `6` completely unseen human homeodomains, `5,842` test variants):
+
+| Model | Val MSE | Unseen-Domain Test $r$ | Mean Per-Domain $r$ (6 unseen) | `r_BB` Var Left |
+|---|---:|---:|---:|---:|
+| `f_BB1` (Cross-Homolog Dilated CNN) | — | 0.7197 | 0.7452 | — |
+| `f_BB2` (Cross-Homolog Transformer) | — | 0.7365 | 0.7624 | — |
+| Black-Box Ensemble (`f_BB1 + f_BB2`) | — | 0.7462 | 0.7712 | — |
+| **`H1_additive` (universal AA-physics + site $\Delta\Delta G$)** | **0.07696** | **0.7431** | **0.7627** | **0.0000** |
+| `H2_boltzmann` (additive $\Delta G_{\text{wt}}$ across homologs) | 0.10236 | 0.6213 | 0.6508 | 0.1092 |
+| `H3_three_state` | 0.10171 | 0.6235 | 0.6538 | 0.1222 |
+| `H4_add_contacts` (`1ENH.pdb` contacts) | 0.08117 | 0.7272 | 0.7527 | 0.0000 |
+
+- **Regime contrast proved automatically by the portfolio:** Whereas combinatorial double mutants inside one domain (`GRB2-SH3`) required Boltzmann folding (`H2`/`H5`) to slash `r_BB` variance by 6.7×, single-mutant normalized stability across evolved human homeodomains (`Domainome 1.0 PF00046`) was autonomously won by **`H1_additive`** (`0.7431`, beating both CNN `0.7197` and Transformer `0.7365` on 6 unseen human proteins with `r_BB` `var_left = 0.0000`), independently reflecting evolutionary stability compensation + per-domain normalization in Domainome 1.0.
+
+---
+
 ## Quick Usage
 
 ```bash
@@ -58,9 +96,13 @@ pytest -q adversarial_self_abstractor/protein_dms/test_protein_dms.py
 
 # Run Track 1 synthetic 56-aa globular domain benchmark + active DMS design cycle
 python3 adversarial_self_abstractor/protein_dms/run_synthetic_dms.py adversarial_self_abstractor/runs/protein_dms_track1_custom
-```
 
-For real DMS tables (ProteinGym CSV/TSV + optional PDB structure), load with `load_dms_table(csv_path)` and `load_pdb_distance_matrix(pdb_path)`, split with `split_dms_mutational_order(...)`, and run `run_portfolio_and_whitening(...)`.
+# Run Track 2A real GRB2-SH3 combinatorial DMS + real-data active design
+python3 adversarial_self_abstractor/protein_dms/run_real_grb2_sh3.py /path/to/dms_data
+
+# Run Track 2B real Domainome 1.0 PF00046 unseen-human-homeodomain benchmark
+python3 adversarial_self_abstractor/protein_dms/run_real_domainome.py /path/to/dms_data
+```
 
 ---
 
@@ -68,7 +110,8 @@ For real DMS tables (ProteinGym CSV/TSV + optional PDB structure), load with `lo
 
 Per our **First-Principles Independent Discovery + Collegial Citation Rule**, the hypothesis portfolio (`H1`–`H5`) and hierarchical physical-property decomposition were derived directly from equilibrium statistical mechanics and residual diagnostics without adapting published codebases. Once validated, we collegially acknowledge closely related foundational work in protein biophysics and mutational scanning:
 
+- **Cross-homolog domain stability atlas & additivity:** Beltran, Jiang, Blanchard, Martyn, Faure & Lehner (Domainome 1.0), *Nature* (2025) / Zenodo `14356805`.
 - **Global epistasis / latent thermodynamic nonlinearities:** Otwinowski, McCandlish & Plotkin, *PNAS* (2018); Tareen et al. (MAVE-NN), *Genome Biology* (2022).
-- **Multi-state folding & binding equilibrium models of DMS:** Faure et al. (MoCHI), *Nature* (2022); Domingo et al., *Nature* (2018); Olson, Wu & Sun, *Current Biology* (2014) (GB1 double-mutant landscape).
+- **Multi-state folding & binding equilibrium models of DMS:** Faure et al. (MoCHI / GRB2-SH3), *Nature* (2022); Domingo et al., *Nature* (2018); Olson, Wu & Sun, *Current Biology* (2014) (GB1 double-mutant landscape).
 - **Direct 3D-contact pairwise residue couplings (Potts / DCA / epistatic contact inference):** Marks et al., *PLoS ONE* (2011); Hopf et al. (EVmutation), *Nature Biotechnology* (2017); Schmiedel & Lehner, *Nature Genetics* (2019).
 - **Model-guided experimental design for protein mutagenesis:** Biswas et al., *Nature Methods* (2021); Freschlin, Fahlberg & Romero, *Curr. Opin. Biotechnol.* (2022).

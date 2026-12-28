@@ -1,0 +1,226 @@
+{
+  "dataset": "Domainome 1.0 (Beltran et al., Zenodo 14356805) \u2014 PF00046 Human Homeodomains (L=56)",
+  "sha256_prefix": "d51e28772201eb05",
+  "pdb": "1ENH.pdb",
+  "split_domains": {
+    "train": [
+      "O14813_PF00046_92",
+      "O75360_PF00046_71",
+      "P20264_PF00046_408",
+      "P20265_PF00046_356",
+      "P23759_PF00046_219",
+      "P32243_PF00046_40",
+      "P35548_PF00046_144",
+      "Q15699_PF00046_134",
+      "Q15911_PF00046_2147",
+      "Q15911_PF00046_2244",
+      "Q15911_PF00046_2643",
+      "Q5SQQ9_PF00046_102",
+      "Q86UP3_PF00046_2086",
+      "Q86UP3_PF00046_2183",
+      "Q86UP3_PF00046_2562",
+      "Q8NFW5_PF00046_73",
+      "Q96QS3_PF00046_330",
+      "Q9BZM3_PF00046_204",
+      "Q9UBX0_PF00046_110"
+    ],
+    "val": [
+      "P39880_PF00046_1246",
+      "P49335_PF00046_280",
+      "P56915_PF00046_162",
+      "Q9H161_PF00046_216"
+    ],
+    "test_unseen": [
+      "O15266_PF00046_119",
+      "O43186_PF00046_41",
+      "O95076_PF00046_155",
+      "P28360_PF00046_174",
+      "P54821_PF00046_96",
+      "Q9C0A1_PF00046_1859"
+    ]
+  },
+  "split_variants": {
+    "train": 18863,
+    "val": 3860,
+    "test": 5842
+  },
+  "black_box_baselines": {
+    "f_BB1_cnn": {
+      "test_r": 0.7197,
+      "test_r2": 0.5085,
+      "mean_unseen_domain_r": 0.7452,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.7661,
+        "O43186_PF00046_41": 0.8196,
+        "O95076_PF00046_155": 0.8264,
+        "P28360_PF00046_174": 0.7345,
+        "P54821_PF00046_96": 0.7089,
+        "Q9C0A1_PF00046_1859": 0.6159
+      }
+    },
+    "f_BB2_transformer": {
+      "test_r": 0.7365,
+      "test_r2": 0.5217,
+      "mean_unseen_domain_r": 0.7624,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.7856,
+        "O43186_PF00046_41": 0.8399,
+        "O95076_PF00046_155": 0.8183,
+        "P28360_PF00046_174": 0.7385,
+        "P54821_PF00046_96": 0.7002,
+        "Q9C0A1_PF00046_1859": 0.6922
+      }
+    },
+    "bb_ensemble": {
+      "test_r": 0.7462,
+      "test_r2": 0.5483,
+      "mean_unseen_domain_r": 0.7712,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.7909,
+        "O43186_PF00046_41": 0.8482,
+        "O95076_PF00046_155": 0.8379,
+        "P28360_PF00046_174": 0.7547,
+        "P54821_PF00046_96": 0.7185,
+        "Q9C0A1_PF00046_1859": 0.677
+      }
+    }
+  },
+  "portfolio": {
+    "H1_additive": {
+      "val_mse": 0.07696,
+      "test_r": 0.7431,
+      "test_r2": 0.542,
+      "mean_unseen_domain_r": 0.7627,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.8099,
+        "O43186_PF00046_41": 0.8277,
+        "O95076_PF00046_155": 0.8167,
+        "P28360_PF00046_174": 0.679,
+        "P54821_PF00046_96": 0.7172,
+        "Q9C0A1_PF00046_1859": 0.7257
+      },
+      "residual_hunter": {
+        "residual_test_r": -0.0055,
+        "residual_test_r2": -0.0756,
+        "blackbox_var_fraction_remaining": 0.0,
+        "bio_only_test_r": 0.7431,
+        "bio_plus_residual_test_r": 0.7262
+      }
+    },
+    "H2_boltzmann": {
+      "val_mse": 0.10236,
+      "test_r": 0.6213,
+      "test_r2": 0.3853,
+      "mean_unseen_domain_r": 0.6508,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.6771,
+        "O43186_PF00046_41": 0.7305,
+        "O95076_PF00046_155": 0.6922,
+        "P28360_PF00046_174": 0.5995,
+        "P54821_PF00046_96": 0.5976,
+        "Q9C0A1_PF00046_1859": 0.6079
+      },
+      "residual_hunter": {
+        "residual_test_r": 0.4224,
+        "residual_test_r2": 0.1772,
+        "blackbox_var_fraction_remaining": 0.1092,
+        "bio_only_test_r": 0.6213,
+        "bio_plus_residual_test_r": 0.7034
+      }
+    },
+    "H3_three_state": {
+      "val_mse": 0.10171,
+      "test_r": 0.6235,
+      "test_r2": 0.388,
+      "mean_unseen_domain_r": 0.6538,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.6785,
+        "O43186_PF00046_41": 0.7349,
+        "O95076_PF00046_155": 0.6954,
+        "P28360_PF00046_174": 0.6031,
+        "P54821_PF00046_96": 0.5992,
+        "Q9C0A1_PF00046_1859": 0.6118
+      },
+      "residual_hunter": {
+        "residual_test_r": 0.4532,
+        "residual_test_r2": 0.1994,
+        "blackbox_var_fraction_remaining": 0.1222,
+        "bio_only_test_r": 0.6235,
+        "bio_plus_residual_test_r": 0.7145
+      }
+    },
+    "H4_add_contacts": {
+      "val_mse": 0.08117,
+      "test_r": 0.7272,
+      "test_r2": 0.5011,
+      "mean_unseen_domain_r": 0.7527,
+      "per_domain_r": {
+        "O15266_PF00046_119": 0.7626,
+        "O43186_PF00046_41": 0.8024,
+        "O95076_PF00046_155": 0.7998,
+        "P28360_PF00046_174": 0.7247,
+        "P54821_PF00046_96": 0.7364,
+        "Q9C0A1_PF00046_1859": 0.6905
+      },
+      "residual_hunter": {
+        "residual_test_r": 0.0043,
+        "residual_test_r2": -0.0311,
+        "blackbox_var_fraction_remaining": 0.0,
+        "bio_only_test_r": 0.7272,
+        "bio_plus_residual_test_r": 0.7253
+      }
+    }
+  },
+  "compose_history": [
+    {
+      "round": 1,
+      "proposed_pairs": [
+        [
+          17,
+          21
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          50,
+          53
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          21,
+          50
+        ],
+        [
+          17,
+          49
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          29,
+          39
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          29,
+          32
+        ]
+      ],
+      "total_pairs": 10,
+      "val_mse_before": 0.07696,
+      "val_mse_after": 0.07678,
+      "accepted": false
+    }
+  ],
+  "top_learned_3d_contacts": []
+}
