@@ -646,6 +646,9 @@ class PostHocInterpreter:
                 continue
             op = it["raw_op"]; theta = it["theta"]; op_id = it["op_id"]; otype = it["otype"]
             role = "cooperative/positive" if theta >= 0 else "antagonistic/contrast"
+            parents: list[str] = []
+            syntax_kind = "higher_order"
+            param_label = ""
             if isinstance(op, dict):
                 pat = op.get("pattern", "")
                 if otype in ("AsymOffset", "AsymmetricOffsetComposition"):
@@ -655,19 +658,38 @@ class PostHocInterpreter:
                     bp_off = off * self.bin_bp
                     dir_s = "downstream" if bp_off > 0 else ("upstream" if bp_off < 0 else "co-localized")
                     desc = f"Oriented syntax: '{na}' paired with '{nb}' {abs(bp_off)} bp {dir_s} (δ={bp_off:+d} bp, θ={theta:+.3f})."
+                    parents = [pa, pb]
+                    syntax_kind = "asym_offset"
+                    param_label = f"δ = {bp_off:+d} bp"
                 elif otype in ("CenterSurr", "CenterSurroundFactor"):
                     m_c = re.match(r"(\w+)\(([^,]+),\s*r=(\d+)\)", pat)
                     cmode, pid, rout = (m_c.group(1), m_c.group(2), int(m_c.group(3))) if m_c else ("dog", "?", 2)
                     pn = id_to_bio_name.get(pid, pid)
+                    parents = [pid]
                     if cmode == "dog":
                         desc = f"NDR center-vs-flank contrast around '{pn}' (±{rout*self.bin_bp} bp surround, θ={theta:+.3f})."
+                        syntax_kind = "center_surround_dog"
+                        param_label = f"DoG ±{rout*self.bin_bp} bp"
                     else:
                         desc = f"Directional chromatin boundary edge across '{pn}' (±{rout*self.bin_bp} bp step, θ={theta:+.3f})."
+                        syntax_kind = "center_surround_edge"
+                        param_label = f"Edge ±{rout*self.bin_bp} bp"
                 elif otype in ("StericComp", "CompetitivePartitionFactor"):
                     parts = pat.split(" vs ")
                     pa, pb = (parts[0], parts[1]) if len(parts) == 2 else (pat, "?")
                     na, nb = id_to_bio_name.get(pa, pa), id_to_bio_name.get(pb, pb)
                     desc = f"Shea-Ackers steric competition / saturation between '{na}' and '{nb}' (θ={theta:+.3f})."
+                    parents = [pa, pb]
+                    syntax_kind = "steric_comp"
+                    param_label = "Shea–Ackers"
+                elif otype in ("L2MS", "MultiScalePoolFactor"):
+                    m_m = re.match(r"([^,]+),\s*r=(\d+)", pat)
+                    pid, rad = (m_m.group(1), int(m_m.group(2))) if m_m else (pat, 2)
+                    pn = id_to_bio_name.get(pid, pid)
+                    desc = f"Level-2 multi-scale domain pooling of '{pn}' (±{rad*self.bin_bp} bp, θ={theta:+.3f})."
+                    parents = [pid]
+                    syntax_kind = "multiscale_pool"
+                    param_label = f"Pool ±{rad*self.bin_bp} bp"
                 else:
                     desc = f"Higher-order composition {otype} ({pat}, θ={theta:+.3f})."
             else:
@@ -676,26 +698,42 @@ class PostHocInterpreter:
                     bp_off = op.signed_offset * self.bin_bp
                     dir_s = "downstream" if bp_off > 0 else ("upstream" if bp_off < 0 else "co-localized")
                     desc = f"Oriented syntax: '{na}' paired with '{nb}' {abs(bp_off)} bp {dir_s} (δ={bp_off:+d} bp, θ={theta:+.3f})."
+                    parents = [op.parent_a, op.parent_b]
+                    syntax_kind = "asym_offset"
+                    param_label = f"δ = {bp_off:+d} bp"
                 elif hasattr(op, "contrast_mode"):
                     pn = id_to_bio_name.get(op.parent_id, op.parent_id)
                     bp_r = op.radius_out * self.bin_bp
-                    desc = (
-                        f"NDR center-vs-flank contrast around '{pn}' (±{bp_r} bp surround, θ={theta:+.3f})."
-                        if op.contrast_mode == "dog"
-                        else f"Directional chromatin boundary edge across '{pn}' (±{bp_r} bp step, θ={theta:+.3f})."
-                    )
+                    parents = [op.parent_id]
+                    if op.contrast_mode == "dog":
+                        desc = f"NDR center-vs-flank contrast around '{pn}' (±{bp_r} bp surround, θ={theta:+.3f})."
+                        syntax_kind = "center_surround_dog"
+                        param_label = f"DoG ±{bp_r} bp"
+                    else:
+                        desc = f"Directional chromatin boundary edge across '{pn}' (±{bp_r} bp step, θ={theta:+.3f})."
+                        syntax_kind = "center_surround_edge"
+                        param_label = f"Edge ±{bp_r} bp"
                 elif hasattr(op, "gamma_a"):
                     na, nb = id_to_bio_name.get(op.parent_a, op.parent_a), id_to_bio_name.get(op.parent_b, op.parent_b)
                     desc = f"Shea-Ackers steric competition: '{na}' vs '{nb}' (γ=({op.gamma_a:.2f},{op.gamma_b:.2f}), θ={theta:+.3f})."
+                    parents = [op.parent_a, op.parent_b]
+                    syntax_kind = "steric_comp"
+                    param_label = f"γ=({op.gamma_a:.1f},{op.gamma_b:.1f})"
                 elif hasattr(op, "parent_id"):
                     pn = id_to_bio_name.get(op.parent_id, op.parent_id)
-                    desc = f"Level-2 multi-scale domain pooling of '{pn}' (±{op.pool_radius_bins*self.bin_bp} bp, θ={theta:+.3f})."
+                    bp_r = op.pool_radius_bins * self.bin_bp
+                    desc = f"Level-2 multi-scale domain pooling of '{pn}' (±{bp_r} bp, θ={theta:+.3f})."
+                    parents = [op.parent_id]
+                    syntax_kind = "multiscale_pool"
+                    param_label = f"Pool ±{bp_r} bp"
                 else:
                     desc = f"Higher-order operator {otype} (θ={theta:+.3f})."
 
             resolved = {
                 "op_id": op_id, "class": otype, "theta": round(theta, 4), "role": role,
-                "tier": "HIGHER_ORDER_SYNTAX", "interpretation": desc,
+                "tier": "HIGHER_ORDER_SYNTAX", "parents": parents,
+                "syntax_kind": syntax_kind, "param_label": param_label,
+                "interpretation": desc,
             }
             interp_items[idx] = resolved
             circuits.append(desc)
