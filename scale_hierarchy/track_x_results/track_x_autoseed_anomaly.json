@@ -1,0 +1,124 @@
+{
+  "elapsed_sec": 169.4,
+  "part1_continuous_craters": {
+    "discovery": {
+      "h_core": 0.388,
+      "n_neg_modes": 12,
+      "n_shoulder_craters": 1,
+      "top_depl": 5.155,
+      "top_crater_z": 6.79
+    },
+    "interior_crater": {
+      "iforest": 0.0469,
+      "ocsvm": 0.6995,
+      "mahalanobis": 0.0235,
+      "global_kde": 0.136,
+      "autoseed_hole_only": 0.9986,
+      "autoseed_full": 0.9977
+    },
+    "flank_shoulder": {
+      "iforest": 0.5199,
+      "ocsvm": 0.8655,
+      "mahalanobis": 0.5455,
+      "global_kde": 0.8471,
+      "autoseed_hole_only": 1.0,
+      "autoseed_full": 0.9999
+    },
+    "outer_tail": {
+      "iforest": 0.9875,
+      "ocsvm": 0.9638,
+      "mahalanobis": 0.992,
+      "global_kde": 0.9629,
+      "autoseed_hole_only": 0.6177,
+      "autoseed_full": 0.9872
+    },
+    "pure_null_fpr": 0.0
+  },
+  "part2_dna_anti_motifs": {
+    "recovered_restriction": true,
+    "recovered_neg_shoulder": true,
+    "restriction_entry": {
+      "kmer": "GAATTC",
+      "obs": 1,
+      "exp_null": 64.2,
+      "pred_nbr": 64.0,
+      "depl_null": 42.8,
+      "depl_nbr": 42.64,
+      "z_null": 7.89,
+      "z_shoulder": 7.81,
+      "p_null_fwer": 0.0333,
+      "p_sh_fwer": 0.0333,
+      "kind": "both"
+    },
+    "shoulder_entry": {
+      "kmer": "CACGTC",
+      "obs": 78,
+      "exp_null": 125.1,
+      "pred_nbr": 299.3,
+      "depl_null": 1.59,
+      "depl_nbr": 3.81,
+      "z_null": 3.78,
+      "z_shoulder": 12.77,
+      "p_null_fwer": 0.0333,
+      "p_sh_fwer": 0.0333,
+      "kind": "negative_shoulder"
+    },
+    "n_total_discovered": 2,
+    "pure_null_fp_count": 0,
+    "stage_b_null_only_auc": 0.75,
+    "stage_b_full_auc": 0.8971
+  },
+  "part3_real_brain_and_cpu": {
+    "drosophila_brain": {
+      "discovery": {
+        "h_core": 0.743,
+        "n_neg_modes": 12,
+        "n_shoulder_craters": 0,
+        "top_depl": 10.575,
+        "top_crater_z": 0.0
+      },
+      "fault_aucs": {
+        "iforest": 0.6014,
+        "ocsvm": 0.7735,
+        "mahalanobis": 0.5118,
+        "global_kde": 0.6227,
+        "autoseed_hole_only": 0.9195,
+        "autoseed_full": 0.9227
+      }
+    },
+    "iscas85_cpu": {
+      "discovery": {
+        "h_core": 0.18,
+        "n_neg_modes": 12,
+        "n_shoulder_craters": 0,
+        "top_depl": 6193.736,
+        "top_crater_z": 0.0
+      },
+      "fault_aucs": {
+        "iforest": 0.5847,
+        "ocsvm": 0.2541,
+        "mahalanobis": 0.6327,
+        "global_kde": 0.8244,
+        "autoseed_hole_only": 0.875,
+        "autoseed_full": 0.9089
+      }
+    }
+  },
+  "part4_vision_defects": {
+    "discovery": {
+      "h_core": 1.168,
+      "n_neg_modes": 12,
+      "n_shoulder_craters": 0,
+      "top_depl": 11.149,
+      "top_crater_z": 0.0
+    },
+    "defect_aucs": {
+      "mahalanobis": 0.6161,
+      "iforest": 0.6192,
+      "ocsvm": 0.6334,
+      "global_kde": 0.6214,
+      "autoseed_hole_only": 0.7671,
+      "autoseed_full": 0.7731
+    }
+  }
+}

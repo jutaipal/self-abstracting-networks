@@ -680,6 +680,28 @@ Extending `scale_hierarchy/recursive_autoseed.py` so the **exact same unsupervis
 4. **Part 3 — Modality 4: `RecursiveAutoseedVideo` (`2D+t` Spatiotemporal Motion & Dynamic Zero-Box `FG_MASK_2Dt`):**
    - On expanding vs. exact time-reversed moving gestures inside `75%` static + flickering clutter (where pure static per-frame scattering gets chance **`0.553` AUC**), `RecursiveAutoseedVideo` (`V2=12 → MT/V4=14`, `5.67×` enrichment over frame+space-shuffled null $\mathcal{N}_2$) hits **`1.000` AUC** (beating supervised `3D-CNN = 0.999` with zero NN weights!) and tracks the moving target across all 12 frames via zero-box **`FG_MASK_2Dt`** with **`6.1 px` mean error** (of `48 px`, **`3.05×`** target mass enrichment over uniform).
 
+---
+
+## Track X: `Autoseed-Anomaly` — Discovery of Depleted Patterns, Local Minima & Negative Shoulders
+
+Formalizing the exact negative-selection dual of Autoseed (`scale_hierarchy/AUTOSEED_ANOMALY_MISSION.md`, `scale_hierarchy/autoseed_anomaly.py`, `scale_hierarchy/run_track_x_autoseed_anomaly.py`): discovering **Class I Null-Depleted Negative Modes (Anti-Motifs)** via gradient ascent on deficit density $\mathcal{D}_h(x) = p_{\text{null}}(x) - p_{\text{obs}}(x)$ and **Class II Interior Local Minima & Negative Shoulders** via zero-center annular shell craters (calibrated by FWER smooth-KDE bootstrap nulls) and discrete trimmed 1-edit neighborhood prediction — then scoring test instances by violation of discovered forbidden holes (`track_x_results/track_x_autoseed_anomaly.{json,pdf,png}`):
+
+1. **Part 1 — Continuous Interior Crater & Flank Negative Shoulder ($\mathbb{R}^3$) + Pure-Null FPR Audit:**
+   - **Interior Crater** (carved inside dense Cluster 1 core): classical detectors collapse (`Mahalanobis = 0.024`, `IsoForest = 0.047`, `Global KDE = 0.136`, `OC-SVM = 0.700`) → **`Autoseed-Anomaly = 0.999` (`Full = 0.998`)**, explicitly discovering the crater (`z = 6.79`).
+   - **Flank Negative Shoulder** (notch on Cluster 2 slope): `Mah = 0.545`, `IF = 0.520`, `KDE = 0.847`, `OC-SVM = 0.866` → **`Autoseed-Anomaly = 1.000`**.
+   - **Classic Outer Tail:** **`Autoseed-Full = 0.987`**.
+   - **Mandatory Guardrail (`10` hole-free smooth null datasets):** **`0 / 10` false craters (`FPR = 0%`)**.
+2. **Part 2 — Genomics (`1D` DNA Anti-Motifs & Negative Shoulders, 400kb):**
+   - Recovers **exactly the 2 planted forbidden 6-mers out of 4,096 (`0` false positives on healthy DNA AND `0` false positives on Pure Dinucleotide Markov Null)**:
+     - **`GAATTC` (Restriction-Site Palindrome):** `obs = 1` vs `64.2` expected (**`42.8×` depleted**, `z_null = 7.89`).
+     - **`CACGTC` (Pure 1-Edit Negative Shoulder inside degenerate E-box family):** `obs = 78` vs `125.1` null (`1.6×` — missed by standard null-depletion!) vs `299.3` 1-edit neighborhood prediction (**`3.8×` depleted**, **`z_sh = 12.77`**).
+   - **Stage B Pathogenic Sequence Detection:** `Null-Depletion Only = 0.750` → **`+ Negative Shoulder = 0.897` (`+0.147` AUC)**.
+3. **Part 3 — Real Drosophila Connectome (`fly.npz`) & Real Silicon CPU (`c3540+c6288`) Anti-Motifs & Degree-Matched Fault Detection:**
+   - **Drosophila Brain (`fly.npz`):** Discovers **12 genuine biological anti-motifs (`10.6×` depleted vs. degree-matched rewired null)**; detects subtle degree-matched wiring faults at **`0.923` AUC** (vs `Mah 0.512`, `IF 0.601`, `KDE 0.623`, `OC-SVM 0.773`).
+   - **ISCAS-85 CPU (`c3540+c6288`):** Discovers **12 genuine forbidden CPU wiring anti-motifs (`6,193.7×` depleted)**; detects degree-matched hardware Trojans at **`0.909` AUC** (vs `OC-SVM 0.254`, `IF 0.585`, `Mah 0.633`, `KDE 0.824`).
+4. **Part 4 — Real Continuous Vision Inspection (Subtle Interior Phase Defects in Unseen-Breed Oxford-IIIT Cats):**
+   - Discovers **12 natural-image scattering anti-motifs (`11.15×` depleted vs. phase-scrambled null)** and detects subtle brightness- & spectrum-matched `32×32` interior phase splices at **`0.773` AUC** (crushing `Mah 0.616`, `IF 0.619`, `KDE 0.621`, `OC-SVM 0.633` by `+14–16` points).
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -768,4 +790,7 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_
 
 # Track W (Universal Multi-Modality Autoseed: Graphs/Brain-vs-CPU + 2D+t Video + Vision Clutter/EoT-PGD Audit)
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_w_universal_modalities_and_fixes.py
+
+# Track X (`Autoseed-Anomaly`: Depleted Anti-Motifs, Local Minima & Negative Shoulders across 4 Domains)
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_x_autoseed_anomaly.py
 ```
