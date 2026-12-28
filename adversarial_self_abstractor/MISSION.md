@@ -29,7 +29,15 @@ A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black 
 
 ---
 
-## 2. Fixed Evaluation Protocol vs. Replaceable Solver
+## 2. Scientific Discovery Principle: First-Principles First, Collegial Attribution After
+
+- **Derive from first principles and data—do not start with a literature search for modeling recipes:** Starting from published pipelines anchors the search on existing conventions, specialist heuristics, and field blind spots. When booting a new domain (e.g., protein DMS, RNA splicing, chromatin), derive mechanisms directly from physics, statistical mechanics, symmetry, and the empirical residuals exposed by `D_AI` and `r_BB`.
+- **Boot new domains with a compact hypothesis portfolio (Portfolio $\to$ Falsify $\to$ Compose):** Rather than committing to one pre-chosen model or building a permanent weighted black-box ensemble, start by proposing 3–5 mechanistically distinct, interpretable biophysical hypotheses. Audit all of them against the same locked `D_AI` and `r_BB` scoreboard, discard hypotheses that fail to reduce the black-box residual, and compose only the surviving orthogonal mechanisms into a single clean white-box model. Disagreement between rival surviving biophysical hypotheses also identifies high-leverage "strong inference" experiments.
+- **Collegial prior-art rule (post-discovery):** Good science is collegial. *After* an independently derived mechanism or mathematical form earns its place on the locked scoreboard, check prior literature and **explicitly cite prior art** in the report whenever your independent derivation arrives at or overlaps a known concept—clearly stating what is shared and what differs. (Use published datasets, experimental benchmarks, and physical structures freely for evaluation, while keeping hypothesis generation independent.)
+
+---
+
+## 3. Fixed Evaluation Protocol vs. Replaceable Solver
 
 **Fixed Evaluation Protocol (never weaken or leak):**
 - Canonical reverse-complement homology-clean train / val / test splits (`cli.py:_canonical_split`).

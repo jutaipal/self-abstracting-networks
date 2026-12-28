@@ -4,6 +4,15 @@ When prompted with **"run the adversarial-self-abstractor for `[X]`"**, follow t
 
 ---
 
+## Step 0 — Booting a New Domain (First-Principles Portfolio, No Literature-Recipe Anchoring)
+
+If `[X]` is in a **new domain** (e.g., protein DMS, RNA splicing, chromatin accessibility) where no domain adapter exists yet:
+1. **Do not start by copying published modeling pipelines**—derive a small, diverse portfolio of **3–5 mechanistically distinct biophysical hypotheses** directly from first principles (thermodynamics, symmetry, physical structure, sequence statistics) and adapt the data/alphabet/split layer cleanly (e.g., 20-AA without RC + mutational-order/position-block splits for protein DMS).
+2. Evaluate every hypothesis in the portfolio against the same locked `D_AI` / `r_BB` scoreboard.
+3. **Falsify and compose:** Discard weak hypotheses and merge only surviving orthogonal mechanisms into a single interpretable white-box model before entering iterative refinement.
+
+---
+
 ## Step 1 — Run the Locked Evaluation Baseline + 1st Autonomous Iteration
 
 Pick the task mode matching `[X]` and run from the `self-abstracting-networks` repo root (always write to a **new** `--out` directory so earlier runs/iterations are never overwritten):
@@ -75,6 +84,7 @@ Stop when either:
 
 Report:
 1. Updated [`WHITENING_SCOREBOARD.tsv`](WHITENING_SCOREBOARD.tsv) progression.
-2. Extracted interpretable mechanisms & weights (motifs, ADMs, Ising $J_{AB}$, spacing/orientation potentials, TSS anchors, 3D sterics).
-3. Top ranked **Optimal Experiment Recommendations** (MPRA / STARR-seq / CAP-SELEX / fiber-SELEX designs + oligo libraries).
-4. Any remaining open walls logged with **Goal / Where I stopped / Clues / Likely unlock**.
+2. Extracted interpretable mechanisms & weights (motifs, ADMs, Ising $J_{AB}$, spacing/orientation potentials, TSS anchors, 3D sterics, or domain-specific physical parameters).
+3. **Post-discovery prior-art check (collegial rule):** After independent discovery and verification on the locked scoreboard, check prior literature for any independently rediscovered mechanisms or mathematical forms and cite prior art collegially in the report (noting shared principles and differences).
+4. Top ranked **Optimal Experiment Recommendations** (including both black-box epistemic disagreement `|f_BB1 - f_BB2|` and rival-biophysical-hypothesis strong-inference probes, plus concrete oligo/mutant libraries).
+5. Any remaining open walls logged with **Goal / Where I stopped / Clues / Likely unlock**.

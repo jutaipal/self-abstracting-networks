@@ -30,3 +30,9 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 8. > is the adversarial process now set up so that it can be triggered by prompt of the style "run the adversarial-self-abstractor for [X]", and the model would run the generator, build AI to discriminate and attempt to build better biophysics based generator? The idea is to have auftragstaktik (please forgive my German spelling, few years from school) here too, next model will be better, and the overall frame is general way to distill from black box model to mechanistic model = whiten the black box and leave it empty (that is the mission here).
 
 9. > yes please, and run 1 iteration to test (keep older iterations of course if it goes off track). and give me prompt to give other models please
+
+10. > OK, load the prompt. Is the militaristic framing helpful, will the models understand or can it take them off the target?
+
+11. > OK,  fix this please
+
+12. > OK, is it better to start from literature search? I would think best would be indepedent discovery, with collegial rule, so if it discovers something already known, cite it in the report. be careful in adapting published works, this can bias direction. my colleague said, "I dont read papers, I write them". That is bit brash, but has a point. If we indepently, from first principles arrive at a known direction, this is better than taking what is known. Can you add this. But collegial is key for science also, so even if independently discovered, we should cite prior art. Prior theory can also be useful, but is already embedded in LLMs so tends to be specialist
