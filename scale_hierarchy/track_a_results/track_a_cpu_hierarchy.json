@@ -1,0 +1,1605 @@
+{
+  "synth_32bit_alu": {
+    "name": "synth_32bit_alu",
+    "n_nodes_raw": 354,
+    "n_edges_raw": 544,
+    "hierarchy_depth": 4,
+    "final_compression_ratio": 2.46,
+    "max_raw_nodes_per_super": 21,
+    "total_sec": 2.2,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 354,
+        "n_edges_in": 544,
+        "n_labels_in": 5,
+        "n_selected_total": 2,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=AND B=OR C=XOR | A->B C->A",
+            "kind": "peak",
+            "observed": 64,
+            "expected": 48.04,
+            "excess": 15.96,
+            "p": 0.03,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 2
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=INPUT C=OR | A->C B->A",
+            "kind": "shoulder",
+            "observed": 64,
+            "expected": 48.616,
+            "excess": 15.384,
+            "p": 0.03,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 2
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L1_M0",
+            "source_k": 3,
+            "motif": "A=AND B=OR C=XOR | A->B C->A",
+            "observed_mni": 64,
+            "expected_mni": 48.04,
+            "p": 0.03,
+            "n_packed_disjoint": 64,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 3
+          }
+        ],
+        "n_nodes_out": 226,
+        "n_edges_out": 416,
+        "compression_ratio": 1.57,
+        "elapsed_sec": 0.79
+      },
+      {
+        "level": 1,
+        "n_nodes_in": 226,
+        "n_edges_in": 416,
+        "n_labels_in": 4,
+        "n_selected_total": 5,
+        "n_selected_with_ge1_super": 5,
+        "n_selected_with_ge2_super": 3,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=L1_M0 B=L1_M0 C=L1_M0 | B->A C->A C->B",
+            "kind": "peak",
+            "observed": 31,
+            "expected": 1.444,
+            "excess": 29.556,
+            "p": 0.02,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=INPUT C=L1_M0 D=L1_M0 | A->D B->A B->D D->C",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 0.556,
+            "excess": 31.444,
+            "p": 0.03,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M0 B=L1_M0 C=L1_M0 | B->C C->A",
+            "kind": "shoulder",
+            "observed": 30,
+            "expected": 22.172,
+            "excess": 7.828,
+            "p": 0.02,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 1,
+            "n_edges": 2
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=INPUT C=INPUT D=L1_M0 | A->D B->A B->D C->A C->D",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 0.0,
+            "excess": 32.0,
+            "p": 0.03,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=INPUT C=L1_M0 | A->C B->A B->C",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 0.818,
+            "excess": 31.182,
+            "p": 0.02,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L2_M0",
+            "source_k": 3,
+            "motif": "A=L1_M0 B=L1_M0 C=L1_M0 | B->A C->A C->B",
+            "observed_mni": 31,
+            "expected_mni": 1.444,
+            "p": 0.02,
+            "n_packed_disjoint": 13,
+            "n_super_children": 3,
+            "raw_nodes_per_instance": 9
+          },
+          {
+            "super_type": "L2_M1",
+            "source_k": 4,
+            "motif": "A=AND B=INPUT C=L1_M0 D=L1_M0 | A->D B->A B->D D->C",
+            "observed_mni": 32,
+            "expected_mni": 0.556,
+            "p": 0.03,
+            "n_packed_disjoint": 6,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 8
+          }
+        ],
+        "n_nodes_out": 182,
+        "n_edges_out": 341,
+        "compression_ratio": 1.95,
+        "elapsed_sec": 0.61
+      },
+      {
+        "level": 2,
+        "n_nodes_in": 182,
+        "n_edges_in": 341,
+        "n_labels_in": 6,
+        "n_selected_total": 7,
+        "n_selected_with_ge1_super": 7,
+        "n_selected_with_ge2_super": 2,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=L1_M0 B=L2_M0 C=L2_M0 | B->A C->A C->B",
+            "kind": "peak",
+            "observed": 8,
+            "expected": 0.929,
+            "excess": 7.071,
+            "p": 0.04,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M0 B=L2_M0 C=L2_M1 | B->A C->A C->B",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.505,
+            "excess": 4.495,
+            "p": 0.04,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=INPUT C=INPUT D=L2_M0 | A->D B->A B->D C->A C->D",
+            "kind": "peak",
+            "observed": 13,
+            "expected": 0.131,
+            "excess": 12.869,
+            "p": 0.03,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=AND C=INPUT D=L2_M0 | A->B A->D B->D C->A C->D",
+            "kind": "peak",
+            "observed": 13,
+            "expected": 0.131,
+            "excess": 12.869,
+            "p": 0.03,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=AND C=L2_M0 | A->B A->C B->C",
+            "kind": "peak",
+            "observed": 13,
+            "expected": 0.758,
+            "excess": 12.242,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=INPUT C=L2_M0 | A->C B->A B->C",
+            "kind": "shoulder",
+            "observed": 13,
+            "expected": 3.283,
+            "excess": 9.717,
+            "p": 0.0,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L3_M0",
+            "source_k": 3,
+            "motif": "A=L1_M0 B=L2_M0 C=L2_M0 | B->A C->A C->B",
+            "observed_mni": 8,
+            "expected_mni": 0.929,
+            "p": 0.04,
+            "n_packed_disjoint": 4,
+            "n_super_children": 3,
+            "raw_nodes_per_instance": 21
+          },
+          {
+            "super_type": "L3_M1",
+            "source_k": 4,
+            "motif": "A=AND B=INPUT C=INPUT D=L2_M0 | A->D B->A B->D C->A C->D",
+            "observed_mni": 13,
+            "expected_mni": 0.131,
+            "p": 0.03,
+            "n_packed_disjoint": 5,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 12
+          }
+        ],
+        "n_nodes_out": 159,
+        "n_edges_out": 296,
+        "compression_ratio": 2.23,
+        "elapsed_sec": 0.45
+      },
+      {
+        "level": 3,
+        "n_nodes_in": 159,
+        "n_edges_in": 296,
+        "n_labels_in": 7,
+        "n_selected_total": 2,
+        "n_selected_with_ge1_super": 2,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=AND B=INPUT C=INPUT D=L3_M1 | A->D B->A B->D C->A C->D",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.01,
+            "excess": 4.99,
+            "p": 0.01,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=INPUT C=L3_M1 | A->C B->A B->C",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.414,
+            "excess": 4.586,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L4_M0",
+            "source_k": 4,
+            "motif": "A=AND B=INPUT C=INPUT D=L3_M1 | A->D B->A B->D C->A C->D",
+            "observed_mni": 5,
+            "expected_mni": 0.01,
+            "p": 0.01,
+            "n_packed_disjoint": 5,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 15
+          }
+        ],
+        "n_nodes_out": 144,
+        "n_edges_out": 271,
+        "compression_ratio": 2.46,
+        "elapsed_sec": 0.34
+      }
+    ]
+  },
+  "synth_32bit_alu_NULL": {
+    "name": "synth_32bit_alu_NULL",
+    "n_nodes_raw": 354,
+    "n_edges_raw": 544,
+    "hierarchy_depth": 0,
+    "final_compression_ratio": 1.0,
+    "max_raw_nodes_per_super": 1,
+    "total_sec": 0.38,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 354,
+        "n_edges_in": 544,
+        "n_labels_in": 5,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 354,
+        "n_edges_out": 544,
+        "compression_ratio": 1.0,
+        "elapsed_sec": 0.38
+      }
+    ]
+  },
+  "iscas85_c6288": {
+    "name": "iscas85_c6288",
+    "n_nodes_raw": 2448,
+    "n_edges_raw": 4800,
+    "hierarchy_depth": 4,
+    "final_compression_ratio": 5.08,
+    "max_raw_nodes_per_super": 38,
+    "total_sec": 10.64,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 2448,
+        "n_edges_in": 4800,
+        "n_labels_in": 4,
+        "n_selected_total": 8,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=NOR B=NOR C=NOT D=NOT | B->A C->A D->B D->C",
+            "kind": "peak",
+            "observed": 16,
+            "expected": 0.01,
+            "excess": 15.99,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 4
+          },
+          {
+            "k": 3,
+            "motif": "A=NOR B=NOR C=NOR | B->A C->A C->B",
+            "kind": "peak",
+            "observed": 464,
+            "expected": 1.667,
+            "excess": 462.333,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=NOR C=NOT | A->B A->C C->B",
+            "kind": "shoulder",
+            "observed": 15,
+            "expected": 0.03,
+            "excess": 14.97,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=NOR B=NOR C=NOR D=NOR | C->B C->D D->A D->B",
+            "kind": "peak",
+            "observed": 464,
+            "expected": 1.273,
+            "excess": 462.727,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=NOR C=NOR D=NOR | A->C C->B D->B D->C",
+            "kind": "peak",
+            "observed": 240,
+            "expected": 0.283,
+            "excess": 239.717,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          },
+          {
+            "k": 4,
+            "motif": "A=NOR B=NOR C=NOR D=NOT | B->A C->A C->B D->C",
+            "kind": "peak",
+            "observed": 31,
+            "expected": 0.0,
+            "excess": 31.0,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L1_M0",
+            "source_k": 4,
+            "motif": "A=NOR B=NOR C=NOT D=NOT | B->A C->A D->B D->C",
+            "observed_mni": 16,
+            "expected_mni": 0.01,
+            "p": 0.04,
+            "n_packed_disjoint": 16,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 4
+          },
+          {
+            "super_type": "L1_M1",
+            "source_k": 3,
+            "motif": "A=NOR B=NOR C=NOR | B->A C->A C->B",
+            "observed_mni": 464,
+            "expected_mni": 1.667,
+            "p": 0.05,
+            "n_packed_disjoint": 449,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 3
+          }
+        ],
+        "n_nodes_out": 1502,
+        "n_edges_out": 3373,
+        "compression_ratio": 1.63,
+        "elapsed_sec": 4.4
+      },
+      {
+        "level": 1,
+        "n_nodes_in": 1502,
+        "n_edges_in": 3373,
+        "n_labels_in": 5,
+        "n_selected_total": 23,
+        "n_selected_with_ge1_super": 23,
+        "n_selected_with_ge2_super": 12,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=NOR D=NOR | B->A B->C C->A D->B D->C",
+            "kind": "peak",
+            "observed": 202,
+            "expected": 0.0,
+            "excess": 202.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=L1_M1 D=NOR | B->A C->A C->B C->D D->B",
+            "kind": "peak",
+            "observed": 110,
+            "expected": 0.0,
+            "excess": 110.0,
+            "p": 0.05,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=NOR D=NOR | A->B A->C A->D B->C D->B",
+            "kind": "shoulder",
+            "observed": 106,
+            "expected": 0.0,
+            "excess": 106.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M0 B=L1_M1 C=NOR D=NOR | A->B A->C A->D D->B D->C",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.0,
+            "excess": 5.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M1 B=L1_M1 C=NOR | B->A B->C C->A",
+            "kind": "peak",
+            "observed": 321,
+            "expected": 1.182,
+            "excess": 319.818,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=L1_M1 C=L1_M1 D=NOR | A->B C->B C->D D->B",
+            "kind": "peak",
+            "observed": 210,
+            "expected": 0.384,
+            "excess": 209.616,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L2_M0",
+            "source_k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=NOR D=NOR | B->A B->C C->A D->B D->C",
+            "observed_mni": 202,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 202,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 8
+          },
+          {
+            "super_type": "L2_M1",
+            "source_k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=L1_M1 D=NOR | B->A C->A C->B C->D D->B",
+            "observed_mni": 110,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 7,
+            "n_super_children": 3,
+            "raw_nodes_per_instance": 10
+          }
+        ],
+        "n_nodes_out": 875,
+        "n_edges_out": 2119,
+        "compression_ratio": 2.8,
+        "elapsed_sec": 3.33
+      },
+      {
+        "level": 2,
+        "n_nodes_in": 875,
+        "n_edges_in": 2119,
+        "n_labels_in": 7,
+        "n_selected_total": 14,
+        "n_selected_with_ge1_super": 14,
+        "n_selected_with_ge2_super": 6,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=AND B=L2_M0 C=L2_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "kind": "peak",
+            "observed": 174,
+            "expected": 0.0,
+            "excess": 174.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M0 B=L2_M0 C=NOR D=NOR | A->B A->C A->D D->B D->C",
+            "kind": "peak",
+            "observed": 14,
+            "expected": 0.0,
+            "excess": 14.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=L2_M1 C=L2_M1 D=NOR | A->B C->A C->B C->D D->A",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.02,
+            "excess": 4.98,
+            "p": 0.05,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M0 B=L2_M0 C=NOR | B->A B->C C->A",
+            "kind": "peak",
+            "observed": 174,
+            "expected": 1.253,
+            "excess": 172.747,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M1 B=L2_M1 C=L2_M1 | A->B C->A C->B",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.667,
+            "excess": 4.333,
+            "p": 0.05,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=L1_M0 C=L2_M0 D=NOR | A->D B->C B->D D->C",
+            "kind": "peak",
+            "observed": 14,
+            "expected": 0.232,
+            "excess": 13.768,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L3_M0",
+            "source_k": 4,
+            "motif": "A=AND B=L2_M0 C=L2_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "observed_mni": 174,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 82,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 18
+          },
+          {
+            "super_type": "L3_M1",
+            "source_k": 4,
+            "motif": "A=L1_M0 B=L2_M0 C=NOR D=NOR | A->B A->C A->D D->B D->C",
+            "observed_mni": 14,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 8,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 14
+          }
+        ],
+        "n_nodes_out": 605,
+        "n_edges_out": 1636,
+        "compression_ratio": 4.05,
+        "elapsed_sec": 1.57
+      },
+      {
+        "level": 3,
+        "n_nodes_in": 605,
+        "n_edges_in": 1636,
+        "n_labels_in": 9,
+        "n_selected_total": 33,
+        "n_selected_with_ge1_super": 33,
+        "n_selected_with_ge2_super": 26,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=AND B=L3_M0 C=L3_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "kind": "peak",
+            "observed": 40,
+            "expected": 0.0,
+            "excess": 40.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=L2_M0 C=L3_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "kind": "shoulder",
+            "observed": 23,
+            "expected": 0.0,
+            "excess": 23.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=L2_M0 C=L3_M0 D=NOR | A->B A->D B->C B->D D->C",
+            "kind": "shoulder",
+            "observed": 22,
+            "expected": 0.0,
+            "excess": 22.0,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L3_M0 B=L3_M0 C=L3_M0 D=NOR | B->A B->C C->A C->D D->A",
+            "kind": "peak",
+            "observed": 17,
+            "expected": 0.0,
+            "excess": 17.0,
+            "p": 0.05,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L3_M0 B=L3_M0 C=L3_M0 D=NOR | B->A C->A C->B C->D D->B",
+            "kind": "peak",
+            "observed": 16,
+            "expected": 0.0,
+            "excess": 16.0,
+            "p": 0.05,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L2_M0 B=L3_M0 C=L3_M0 D=L3_M0 | A->B C->A C->B C->D D->B",
+            "kind": "peak",
+            "observed": 15,
+            "expected": 0.01,
+            "excess": 14.99,
+            "p": 0.05,
+            "n_super_nodes": 4,
+            "n_prev_level_super": 3,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L4_M0",
+            "source_k": 4,
+            "motif": "A=AND B=L3_M0 C=L3_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "observed_mni": 40,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 26,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 38
+          },
+          {
+            "super_type": "L4_M1",
+            "source_k": 4,
+            "motif": "A=AND B=L2_M0 C=L3_M0 D=NOR | A->C A->D C->B C->D D->B",
+            "observed_mni": 23,
+            "expected_mni": 0.0,
+            "p": 0.05,
+            "n_packed_disjoint": 15,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 28
+          }
+        ],
+        "n_nodes_out": 482,
+        "n_edges_out": 1382,
+        "compression_ratio": 5.08,
+        "elapsed_sec": 1.33
+      }
+    ]
+  },
+  "iscas85_c6288_NULL": {
+    "name": "iscas85_c6288_NULL",
+    "n_nodes_raw": 2448,
+    "n_edges_raw": 4800,
+    "hierarchy_depth": 0,
+    "final_compression_ratio": 1.0,
+    "max_raw_nodes_per_super": 1,
+    "total_sec": 2.4,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 2448,
+        "n_edges_in": 4800,
+        "n_labels_in": 4,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 2448,
+        "n_edges_out": 4800,
+        "compression_ratio": 1.0,
+        "elapsed_sec": 2.39
+      }
+    ]
+  },
+  "iscas85_c1355": {
+    "name": "iscas85_c1355",
+    "n_nodes_raw": 587,
+    "n_edges_raw": 1064,
+    "hierarchy_depth": 4,
+    "final_compression_ratio": 2.72,
+    "max_raw_nodes_per_super": 18,
+    "total_sec": 2.11,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 587,
+        "n_edges_in": 1064,
+        "n_labels_in": 6,
+        "n_selected_total": 8,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=AND B=NAND C=NAND | A->B A->C C->B",
+            "kind": "peak",
+            "observed": 40,
+            "expected": 0.121,
+            "excess": 39.879,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=NAND B=NAND C=NAND | B->A C->A C->B",
+            "kind": "shoulder",
+            "observed": 40,
+            "expected": 0.697,
+            "excess": 39.303,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=INPUT B=NAND C=NAND | A->B A->C C->B",
+            "kind": "shoulder",
+            "observed": 32,
+            "expected": 1.242,
+            "excess": 30.758,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=NAND B=NAND C=NAND D=NAND | C->B C->D D->A D->B",
+            "kind": "peak",
+            "observed": 40,
+            "expected": 0.465,
+            "excess": 39.535,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=INPUT C=NAND D=NAND | A->D B->C B->D D->C",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 0.303,
+            "excess": 31.697,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          },
+          {
+            "k": 4,
+            "motif": "A=INPUT B=INPUT C=NAND D=NAND | A->D B->C B->D D->C",
+            "kind": "shoulder",
+            "observed": 32,
+            "expected": 0.545,
+            "excess": 31.455,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 4
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L1_M0",
+            "source_k": 3,
+            "motif": "A=AND B=NAND C=NAND | A->B A->C C->B",
+            "observed_mni": 40,
+            "expected_mni": 0.121,
+            "p": 0.05,
+            "n_packed_disjoint": 40,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 3
+          },
+          {
+            "super_type": "L1_M1",
+            "source_k": 3,
+            "motif": "A=NAND B=NAND C=NAND | B->A C->A C->B",
+            "observed_mni": 40,
+            "expected_mni": 0.697,
+            "p": 0.05,
+            "n_packed_disjoint": 31,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 3
+          }
+        ],
+        "n_nodes_out": 445,
+        "n_edges_out": 851,
+        "compression_ratio": 1.32,
+        "elapsed_sec": 0.62
+      },
+      {
+        "level": 1,
+        "n_nodes_in": 445,
+        "n_edges_in": 851,
+        "n_labels_in": 8,
+        "n_selected_total": 9,
+        "n_selected_with_ge1_super": 9,
+        "n_selected_with_ge2_super": 2,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=NAND D=NAND | B->A B->C C->A D->B D->C",
+            "kind": "shoulder",
+            "observed": 11,
+            "expected": 0.0,
+            "excess": 11.0,
+            "p": 0.04,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M1 B=L1_M1 C=NAND | B->A B->C C->A",
+            "kind": "shoulder",
+            "observed": 11,
+            "expected": 0.091,
+            "excess": 10.909,
+            "p": 0.05,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=INPUT B=L1_M0 C=NAND D=NAND | A->B A->D B->C B->D D->C",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 0.0,
+            "excess": 32.0,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M1 B=NAND C=NAND D=NAND | A->B A->D C->A C->D D->B",
+            "kind": "peak",
+            "observed": 14,
+            "expected": 0.0,
+            "excess": 14.0,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L1_M0 B=NAND C=NAND D=NAND | A->B A->D C->A C->D D->B",
+            "kind": "shoulder",
+            "observed": 4,
+            "expected": 0.0,
+            "excess": 4.0,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L1_M0 B=NAND C=NAND | A->B A->C C->B",
+            "kind": "peak",
+            "observed": 36,
+            "expected": 0.071,
+            "excess": 35.929,
+            "p": 0.05,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L2_M0",
+            "source_k": 4,
+            "motif": "A=L1_M1 B=L1_M1 C=NAND D=NAND | B->A B->C C->A D->B D->C",
+            "observed_mni": 11,
+            "expected_mni": 0.0,
+            "p": 0.04,
+            "n_packed_disjoint": 11,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 8
+          },
+          {
+            "super_type": "L2_M1",
+            "source_k": 4,
+            "motif": "A=INPUT B=L1_M0 C=NAND D=NAND | A->B A->D B->C B->D D->C",
+            "observed_mni": 32,
+            "expected_mni": 0.0,
+            "p": 0.04,
+            "n_packed_disjoint": 32,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 6
+          }
+        ],
+        "n_nodes_out": 316,
+        "n_edges_out": 636,
+        "compression_ratio": 1.86,
+        "elapsed_sec": 0.55
+      },
+      {
+        "level": 2,
+        "n_nodes_in": 316,
+        "n_edges_in": 636,
+        "n_labels_in": 10,
+        "n_selected_total": 14,
+        "n_selected_with_ge1_super": 14,
+        "n_selected_with_ge2_super": 4,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=L2_M0 B=L2_M0 C=NAND D=NAND | A->B A->D B->C B->D D->C",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.0,
+            "excess": 5.0,
+            "p": 0.02,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M0 B=L2_M0 C=NAND | A->B A->C B->C",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.515,
+            "excess": 4.485,
+            "p": 0.04,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=L2_M0 B=NAND C=NAND D=NAND | A->B A->D C->A C->D D->B",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.0,
+            "excess": 5.0,
+            "p": 0.02,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M1 B=NAND C=NAND | A->B A->C C->B",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 1.586,
+            "excess": 30.414,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M0 B=NAND C=NAND | A->B A->C C->B",
+            "kind": "shoulder",
+            "observed": 11,
+            "expected": 0.263,
+            "excess": 10.737,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M0 B=NAND C=NAND | A->B C->A C->B",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.061,
+            "excess": 4.939,
+            "p": 0.04,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L3_M0",
+            "source_k": 4,
+            "motif": "A=L2_M0 B=NAND C=NAND D=NAND | A->B A->D C->A C->D D->B",
+            "observed_mni": 5,
+            "expected_mni": 0.0,
+            "p": 0.02,
+            "n_packed_disjoint": 5,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 11
+          },
+          {
+            "super_type": "L3_M1",
+            "source_k": 3,
+            "motif": "A=L2_M1 B=NAND C=NAND | A->B A->C C->B",
+            "observed_mni": 32,
+            "expected_mni": 1.586,
+            "p": 0.04,
+            "n_packed_disjoint": 26,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 8
+          }
+        ],
+        "n_nodes_out": 249,
+        "n_edges_out": 533,
+        "compression_ratio": 2.36,
+        "elapsed_sec": 0.42
+      },
+      {
+        "level": 3,
+        "n_nodes_in": 249,
+        "n_edges_in": 533,
+        "n_labels_in": 12,
+        "n_selected_total": 16,
+        "n_selected_with_ge1_super": 16,
+        "n_selected_with_ge2_super": 11,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=AND B=L3_M1 C=L3_M1 D=NAND | A->B A->C B->C B->D C->D",
+            "kind": "peak",
+            "observed": 7,
+            "expected": 0.051,
+            "excess": 6.949,
+            "p": 0.02,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=L2_M0 B=L3_M1 C=L3_M1 D=NAND | B->A B->D C->B C->D D->A",
+            "kind": "peak",
+            "observed": 5,
+            "expected": 0.03,
+            "excess": 4.97,
+            "p": 0.02,
+            "n_super_nodes": 3,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 4,
+            "motif": "A=AND B=L2_M1 C=L3_M1 D=NAND | A->B A->C B->C B->D C->D",
+            "kind": "shoulder",
+            "observed": 5,
+            "expected": 0.121,
+            "excess": 4.879,
+            "p": 0.02,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 5
+          },
+          {
+            "k": 3,
+            "motif": "A=L3_M1 B=L3_M1 C=NAND | A->B A->C B->C",
+            "kind": "peak",
+            "observed": 14,
+            "expected": 0.687,
+            "excess": 13.313,
+            "p": 0.04,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=AND B=L3_M1 C=L3_M1 | A->B A->C C->B",
+            "kind": "peak",
+            "observed": 7,
+            "expected": 1.141,
+            "excess": 5.859,
+            "p": 0.04,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 2,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=L2_M0 B=L3_M1 C=NAND | B->A B->C C->A",
+            "kind": "shoulder",
+            "observed": 6,
+            "expected": 1.424,
+            "excess": 4.576,
+            "p": 0.04,
+            "n_super_nodes": 2,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L4_M0",
+            "source_k": 4,
+            "motif": "A=AND B=L3_M1 C=L3_M1 D=NAND | A->B A->C B->C B->D C->D",
+            "observed_mni": 7,
+            "expected_mni": 0.051,
+            "p": 0.02,
+            "n_packed_disjoint": 7,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 18
+          },
+          {
+            "super_type": "L4_M1",
+            "source_k": 3,
+            "motif": "A=L2_M0 B=L3_M1 C=NAND | B->A B->C C->A",
+            "observed_mni": 6,
+            "expected_mni": 1.424,
+            "p": 0.04,
+            "n_packed_disjoint": 6,
+            "n_super_children": 2,
+            "raw_nodes_per_instance": 17
+          }
+        ],
+        "n_nodes_out": 216,
+        "n_edges_out": 462,
+        "compression_ratio": 2.72,
+        "elapsed_sec": 0.51
+      }
+    ]
+  },
+  "iscas85_c880": {
+    "name": "iscas85_c880",
+    "n_nodes_raw": 443,
+    "n_edges_raw": 729,
+    "hierarchy_depth": 0,
+    "final_compression_ratio": 1.0,
+    "max_raw_nodes_per_super": 1,
+    "total_sec": 0.34,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 443,
+        "n_edges_in": 729,
+        "n_labels_in": 7,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 443,
+        "n_edges_out": 729,
+        "compression_ratio": 1.0,
+        "elapsed_sec": 0.34
+      }
+    ]
+  },
+  "iscas85_c499": {
+    "name": "iscas85_c499",
+    "n_nodes_raw": 243,
+    "n_edges_raw": 408,
+    "hierarchy_depth": 1,
+    "final_compression_ratio": 1.36,
+    "max_raw_nodes_per_super": 3,
+    "total_sec": 0.42,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 243,
+        "n_edges_in": 408,
+        "n_labels_in": 5,
+        "n_selected_total": 1,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=AND B=INPUT C=XOR | A->C B->C",
+            "kind": "peak",
+            "observed": 32,
+            "expected": 22.697,
+            "excess": 9.303,
+            "p": 0.04,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 2
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L1_M0",
+            "source_k": 3,
+            "motif": "A=AND B=INPUT C=XOR | A->C B->C",
+            "observed_mni": 32,
+            "expected_mni": 22.697,
+            "p": 0.04,
+            "n_packed_disjoint": 32,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 3
+          }
+        ],
+        "n_nodes_out": 179,
+        "n_edges_out": 344,
+        "compression_ratio": 1.36,
+        "elapsed_sec": 0.25
+      },
+      {
+        "level": 1,
+        "n_nodes_in": 179,
+        "n_edges_in": 344,
+        "n_labels_in": 6,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 179,
+        "n_edges_out": 344,
+        "compression_ratio": 1.36,
+        "elapsed_sec": 0.17
+      }
+    ]
+  },
+  "iscas85_c432": {
+    "name": "iscas85_c432",
+    "n_nodes_raw": 196,
+    "n_edges_raw": 336,
+    "hierarchy_depth": 0,
+    "final_compression_ratio": 1.0,
+    "max_raw_nodes_per_super": 1,
+    "total_sec": 0.17,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 196,
+        "n_edges_in": 336,
+        "n_labels_in": 6,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 196,
+        "n_edges_out": 336,
+        "compression_ratio": 1.0,
+        "elapsed_sec": 0.17
+      }
+    ]
+  },
+  "iscas85_c3540": {
+    "name": "iscas85_c3540",
+    "n_nodes_raw": 1719,
+    "n_edges_raw": 2936,
+    "hierarchy_depth": 2,
+    "final_compression_ratio": 1.23,
+    "max_raw_nodes_per_super": 6,
+    "total_sec": 4.39,
+    "levels": [
+      {
+        "level": 0,
+        "n_nodes_in": 1719,
+        "n_edges_in": 2936,
+        "n_labels_in": 7,
+        "n_selected_total": 3,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 4,
+            "motif": "A=BUFF B=NAND C=NAND D=NOT | A->B A->D D->C",
+            "kind": "peak",
+            "observed": 129,
+            "expected": 53.828,
+            "excess": 75.172,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 3
+          },
+          {
+            "k": 4,
+            "motif": "A=BUFF B=BUFF C=NAND D=NOT | A->C B->D D->C",
+            "kind": "peak",
+            "observed": 120,
+            "expected": 64.071,
+            "excess": 55.929,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 3
+          },
+          {
+            "k": 3,
+            "motif": "A=BUFF B=NAND C=NOT | A->C C->B",
+            "kind": "peak",
+            "observed": 129,
+            "expected": 80.606,
+            "excess": 48.394,
+            "p": 0.05,
+            "n_super_nodes": 0,
+            "n_prev_level_super": 0,
+            "min_undir_deg": 1,
+            "n_edges": 2
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L1_M0",
+            "source_k": 4,
+            "motif": "A=BUFF B=NAND C=NAND D=NOT | A->B A->D D->C",
+            "observed_mni": 129,
+            "expected_mni": 53.828,
+            "p": 0.05,
+            "n_packed_disjoint": 69,
+            "n_super_children": 0,
+            "raw_nodes_per_instance": 4
+          }
+        ],
+        "n_nodes_out": 1512,
+        "n_edges_out": 2660,
+        "compression_ratio": 1.14,
+        "elapsed_sec": 1.51
+      },
+      {
+        "level": 1,
+        "n_nodes_in": 1512,
+        "n_edges_in": 2660,
+        "n_labels_in": 8,
+        "n_selected_total": 1,
+        "n_selected_with_ge1_super": 1,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [
+          {
+            "k": 3,
+            "motif": "A=BUFF B=L1_M0 C=NOT | A->B A->C C->B",
+            "kind": "peak",
+            "observed": 60,
+            "expected": 0.172,
+            "excess": 59.828,
+            "p": 0.05,
+            "n_super_nodes": 1,
+            "n_prev_level_super": 1,
+            "min_undir_deg": 2,
+            "n_edges": 3
+          }
+        ],
+        "contractions": [
+          {
+            "super_type": "L2_M0",
+            "source_k": 3,
+            "motif": "A=BUFF B=L1_M0 C=NOT | A->B A->C C->B",
+            "observed_mni": 60,
+            "expected_mni": 0.172,
+            "p": 0.05,
+            "n_packed_disjoint": 60,
+            "n_super_children": 1,
+            "raw_nodes_per_instance": 6
+          }
+        ],
+        "n_nodes_out": 1392,
+        "n_edges_out": 2480,
+        "compression_ratio": 1.23,
+        "elapsed_sec": 1.53
+      },
+      {
+        "level": 2,
+        "n_nodes_in": 1392,
+        "n_edges_in": 2480,
+        "n_labels_in": 9,
+        "n_selected_total": 0,
+        "n_selected_with_ge1_super": 0,
+        "n_selected_with_ge2_super": 0,
+        "top_selected": [],
+        "contractions": [],
+        "n_nodes_out": 1392,
+        "n_edges_out": 2480,
+        "compression_ratio": 1.23,
+        "elapsed_sec": 1.34
+      }
+    ]
+  }
+}
