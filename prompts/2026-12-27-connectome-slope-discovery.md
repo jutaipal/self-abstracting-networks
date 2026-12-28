@@ -131,3 +131,8 @@
 > OK go on please
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `83c3889` (Track C hierarchical scale-invariant visual constellations fusing Track B 2D Visual Patch-PWMs with Track A `autoseed_graph` via exact 2D cross-image spatial null: AUC 0.988 on multi-scale synthetic assembled-face vs. part-soup; 0 false constellations on real-cat spatial shuffle, AUC 0.839 vs. phase-scrambled, honest L2 vs L1 diagnosis on unconstrained Oxford-IIIT cat-vs-dog)
+
+29. `2026-12-28T14:18:32Z`
+> yes, rotation covariant is good. can we classify images better with the features? do they push through the fog, or are they more resilient to adversarial images?
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `2ea1e20` (Track D rotation-covariant SIM(2) Autoseed vs. PyTorch CNN & HOG on 360-deg rotated synthetic faces + Oxford-IIIT Pets across clean, dense fog, unseen rotation OOD, Gaussian noise, CNN PGD-10 transfer, checkerboard jamming, and direct adaptive SimBA attacks)
