@@ -236,3 +236,20 @@
 > and can you do evoflow style diffusion on the autoseed features to generate some feature.derived images?
 
 - **Resulting commits:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `aab1a55` & `art`: `9a670dd` (Track T EvoFlow-style Conditional Rectified Flow Matching on 15-ch zero-NN Autoseed Feature Blueprints [12 Smooth Autoseed excess-mode maps + 3 coarse opponent-color channels] trained on 1,800 RGB cats & humans: cuts velocity MSE in half [0.0447 vs 0.0887 uncond], achieves near-ideal realism D_AI=0.569 [2x closer to 0.50 than uncond 0.369, completely solving Track G's 0.89-0.97 pixel-SDEdit wall], r=0.935 feature fidelity [12 Autoseed modes r=0.898, color r=1.000], monotonic discrete Insert/Delete mode control [0.094 < 0.140 < 0.183], seamless Serena->Koizumi identity flow, Cat->Human flow, ginger coat mutation, and zero-shot reconstructions of unseen Mona Lisa & Vermeer from Autoseed features alone; Print 17 curated on origin/art.)
+
+51. `2026-12-28T18:52:00Z`
+> OK, I like Donald also, kind of relevant, tried to classify the fog. Missed false knowns, though (overabstractions, false abstractions) in his 4-way matrix. what is the correct matrix?
+
+52. `2026-12-28T18:55:00Z`
+> should we state that in that repo somewhere?
+
+53. `2026-12-28T18:58:00Z`
+> I was thinking reasoning helper? commit there if you feel useful, add others in brief if useful there also.
+> lets discuss the evoflow more, should we train on more diverse sets to have more features to evoflow?
+
+- **Resulting commit:** `reasoning_helper` `feat/epistemic-matrix-false-knowns`: `2b2bde7` (Added `EPISTEMIC_MATRIX.md` defining the 4 x 2 Epistemic-Ontological Matrix spotlighting 1F False Knowns / overabstractions and 2F Tacit False Shortcuts plus 5 concise operational checks, linked from `README.md`.)
+
+54. `2026-12-28T19:04:43Z`
+> try bit of both, first, do you think we are making progress. My intuition is that autoseed is principled string algorithm (from our work with Esko Ukkonen), and therefore its extensions also, if done in a principled way, beat end to end eventually, because they push through the fog. And probably are more resilient to catastrophic error. Natural networks have evolved under extreme adversarial conditions, and tend to use feature extraction and low downstream bandwidth, with limited memorisation at complex feature level. So I think we can beat the other methods if they do not effectively have this DNA
+
+- **Resulting commits:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `067f2bd` & `art`: `e987624` (Track U: 4-domain Oriented EvoFlow on 2,400 RGB images [Cats + Dogs + Humans + Oxford-102 Flowers] conditioned on a 27-ch zero-NN Oriented Autoseed Blueprint [20 diverse Smooth Autoseed modes + 4 exact zero-NN oriented S1 angle channels + 3 coarse opponent-color channels] — achieves D_AI=0.569 realism across all 4 diverse kingdoms and r=0.934 feature fidelity [20 modes r=0.889, 4 oriented S1 r=0.887, color r=1.000], visibly sharper oriented zero-shot Mona Lisa & Vermeer reconstructions, seamless Flower->Cat->Human flows, and botanical mode-grafts [Print 18 curated on origin/art]; plus paired EvoFlow counterfactual falsification [n=40 held-out cats, identical noise x_0] proving MM-MWS-AS suffers 1.8x smaller logit shock on CF1 Delete Fur [1.127 vs CNN 2.061] and 2.65x smaller logit shock on CF2 Outer Botanical Clutter [0.687 vs CNN 1.824], while honestly exposing MWS's higher flip rate [35.0%/17.5% vs CNN 17.5%/12.5%] due to conservative calibrated logits and global spatial pooling without FG_MASK.)
