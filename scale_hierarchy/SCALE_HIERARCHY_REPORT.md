@@ -546,6 +546,22 @@ Implementing Stages 1–5 of `scale_hierarchy/AUTOSEED_ALGO_PLAN.md` end-to-end 
   2. Reversible MDL gating achieved **`0` negative transfer** on the out-of-library `T4` control across all methods.
   3. *Honest caveats:* On `T3_Epistatic_Pair`, `autoseed_algo` ranked `R3` at position `3` (1 step outside `B=2`, hitting `100%` recovery at `B=3`), because `R3`'s `p_FQW` was `2×` larger than `R1`/`R2`. And while `N_FQW-fiber` cleanly eliminated the simplicity-bias and overfit distractors (`5` vs `7` classes in `Rewiring_Only`), both tied on T1–T3 accuracy here because the leaked distractors were high-frequency and ranked below the rare classes — showing `N_FQW-fiber`'s biggest accuracy impact arises when *low-frequency* simplicity-bias distractors enter the library.
 
+---
+
+## Track P: Platonic Excess Cat (Color) & Platonic Excess Human (Color) — Pure 0th+1st+2nd-Order Scattering Inversion
+
+Extending Track M & Track N's codec-matched de-blocked opponent-color (`Y, R–G, B–Y`) Morlet Wavelet Scattering inversion (`scale_hierarchy/run_track_p_platonic_cat_and_human_color.py`) to **two biological species populations** (`200` Oxford-IIIT RGB Cats and `200` public LFW RGB Human portraits, zero photos in synthesis, zero brushstroke filters, zero neural networks), adding exact population-average coarse Order-0 scattering excess ($\Delta S_0 = \mathbb{E}_{\text{pop}}[I * \phi_J] - \mathbb{E}_{\text{null}}[I * \phi_J]$):
+
+- **Opponent-Color Mode Discovery (Codec-Matched De-Blocked Null):**
+  - **Cats:** `Y = 12, RG = 2, BY = 5` (richer Blue–Yellow amber/slate contrast).
+  - **Humans:** `Y = 12, RG = 7, BY = 3` (**3.5× more Red–Green excess modes** capturing skin/lip/cheek chromaticity).
+- **Independent Cat-vs-Human Audit (Unseen 241k-param `RGB-CNN` trained on real Cats vs Humans, NEVER used during inversion):**
+  - `Platonic Excess Cat (Print 10)`: `MM-MWS-AS P(Cat) = 1.000`, **Unseen `RGB-CNN` `P(Cat) = 0.997`**.
+  - `Platonic Excess Human (Print 11)`: `MM-MWS-AS P(Cat) = 0.000` (`100%` Human), **Unseen `RGB-CNN` `P(Cat) = 0.300`** (`70%` Human — a `+0.697` swing toward Human vs. `0.999` Cat on Phase-Scrambled Null and `0.997` on Platonic Excess Cat!).
+- **Two New Edge-to-Edge 300-DPI (`2400×2400`) Pure Bandlimited Color Prints (also curated on `origin/art`):**
+  - **Print 10:** `track_p_results/prints_300dpi/mws_autoseed_print_10_platonic_excess_cat_color.png` (Unaligned cat population -> radiant warm-amber & violet morphogenetic fur-and-contour vortex).
+  - **Print 11:** `track_p_results/prints_300dpi/mws_autoseed_print_11_platonic_excess_human_color.png` (Aligned human population -> haunting luminous Francis-Bacon/Munch-like morphogenetic human face with indigo-violet eye sockets, amber cheekbones, and sculpted wavelet-interference mouth emerging strictly from random noise!).
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -610,4 +626,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_n_com
 
 # Track O (`autoseed_algo`: Equivalence, Strict Graph Compression, FQW Fiber Null & Rare-Compressor Zero-Homology Benchmark)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_o_autoseed_algo.py
+
+# Track P (Platonic Excess Cat & Platonic Excess Human in Color: 0th+1st+2nd-Order Opponent Scattering Inversion)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_p_platonic_cat_and_human_color.py
 ```

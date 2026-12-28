@@ -1,0 +1,39 @@
+{
+  "elapsed_sec": 755.3,
+  "cat_modes": {
+    "Y": 12,
+    "RG": 2,
+    "BY": 5
+  },
+  "human_modes": {
+    "Y": 12,
+    "RG": 7,
+    "BY": 3
+  },
+  "audit": {
+    "phase_scrambled_null": {
+      "p_cat_mws_as": 0.0283,
+      "p_cat_indep_rgb_cnn": 0.9989
+    },
+    "platonic_excess_cat_color": {
+      "p_cat_mws_as": 1.0,
+      "p_cat_indep_rgb_cnn": 0.9965
+    },
+    "platonic_excess_human_color": {
+      "p_cat_mws_as": 0.0001,
+      "p_cat_indep_rgb_cnn": 0.3004
+    },
+    "real_test_cats": {
+      "p_cat_mws_as": 0.9779,
+      "p_cat_indep_rgb_cnn": 0.9542
+    },
+    "real_test_humans": {
+      "p_cat_mws_as": 0.0198,
+      "p_cat_indep_rgb_cnn": 0.0071
+    }
+  },
+  "prints": [
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_p_results/prints_300dpi/mws_autoseed_print_10_platonic_excess_cat_color.png",
+    "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_p_results/prints_300dpi/mws_autoseed_print_11_platonic_excess_human_color.png"
+  ]
+}
