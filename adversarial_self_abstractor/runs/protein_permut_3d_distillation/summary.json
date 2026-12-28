@@ -1,0 +1,117 @@
+{
+  "n_train_folds": 7,
+  "n_train_boxes": 377,
+  "n_test_gb1_boxes": 56,
+  "train_folds": [
+    {
+      "pdb": "1UBQ",
+      "n_res": 76,
+      "n_hyd_sites": 60,
+      "elapsed_s": 150.4
+    },
+    {
+      "pdb": "1CRN",
+      "n_res": 46,
+      "n_hyd_sites": 60,
+      "elapsed_s": 158.3
+    },
+    {
+      "pdb": "1VII",
+      "n_res": 36,
+      "n_hyd_sites": 60,
+      "elapsed_s": 162.1
+    },
+    {
+      "pdb": "2CI2",
+      "n_res": 65,
+      "n_hyd_sites": 60,
+      "elapsed_s": 169.1
+    },
+    {
+      "pdb": "1SHG",
+      "n_res": 57,
+      "n_hyd_sites": 60,
+      "elapsed_s": 171.9
+    },
+    {
+      "pdb": "1BDD",
+      "n_res": 60,
+      "n_hyd_sites": 60,
+      "elapsed_s": 177.9
+    },
+    {
+      "pdb": "1E0L",
+      "n_res": 37,
+      "n_hyd_sites": 60,
+      "elapsed_s": 179.4
+    }
+  ],
+  "test_gb1_md_elapsed_s": 226.4,
+  "distill_inference_ms_56_res": 242.28,
+  "zero_shot_unseen_gb1_distillation_metrics": {
+    "S_sc_knn (3D sidechain S)": {
+      "aa_only_baseline": {
+        "pearson": 0.9649,
+        "spearman": 0.9436,
+        "r2": 0.9291
+      },
+      "distilled_3d_voxel": {
+        "pearson": 0.9643,
+        "spearman": 0.9372,
+        "r2": 0.9212
+      },
+      "delta_r_over_aa_only": -0.0006
+    },
+    "S_bb_knn (3D backbone S)": {
+      "aa_only_baseline": {
+        "pearson": 0.4822,
+        "spearman": 0.4133,
+        "r2": 0.1269
+      },
+      "distilled_3d_voxel": {
+        "pearson": 0.8087,
+        "spearman": 0.78,
+        "r2": 0.6489
+      },
+      "delta_r_over_aa_only": 0.3265
+    },
+    "mist_sc_deg (MIST coupling)": {
+      "aa_only_baseline": {
+        "pearson": 0.3542,
+        "spearman": 0.4268,
+        "r2": 0.0936
+      },
+      "distilled_3d_voxel": {
+        "pearson": 0.1889,
+        "spearman": 0.2436,
+        "r2": -0.0392
+      },
+      "delta_r_over_aa_only": -0.1653
+    },
+    "permut_water_rot_order (SO3)": {
+      "aa_only_baseline": {
+        "pearson": 0.2912,
+        "spearman": 0.3411,
+        "r2": -0.1005
+      },
+      "distilled_3d_voxel": {
+        "pearson": 0.4436,
+        "spearman": 0.4935,
+        "r2": -0.1299
+      },
+      "delta_r_over_aa_only": 0.1524
+    }
+  },
+  "fixed_unseen_4000_doubles_from_singles_only": {
+    "tfin3d_v3_delta_only": {
+      "spearman": 0.6253,
+      "pearson": 0.6341,
+      "r2": 0.3748
+    },
+    "tfin3d_v3_plus_distilled_permut_3d": {
+      "spearman": 0.6282,
+      "pearson": 0.6343,
+      "r2": 0.3606
+    }
+  }
+}

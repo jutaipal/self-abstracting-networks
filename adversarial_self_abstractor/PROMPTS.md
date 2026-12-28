@@ -141,6 +141,8 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 
 63. > OK, beware of overfitting please, and estimate how much MD we need if MD helps
 
+64. > OK, please go on
+
 
 63. > can you review adversarial-self-abstractor? I want to add design as follows, if it is not already there
     > [Recursive, uncertainty-aware scientific discovery system specification (§1-§7) + architecture diagram `docs/recursive_discovery_architecture.png`]
