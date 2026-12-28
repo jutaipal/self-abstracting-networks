@@ -95,3 +95,8 @@
 - **Resulting commits:**
   - `autoseed_graph` `main`: `64a8a56` (full 17/17 pytest pass + `grow_pwm` input validation & MNI guard)
   - `self-abstracting-networks` `connectome-extension`: `1d6dc25` (6-slide general-biologist summary deck PDF + PNGs)
+
+22. `2026-12-28T00:05:19Z`
+> can you please sign the slides and add references to the bottom?
+
+- **Resulting commit:** `self-abstracting-networks` `connectome-extension`: `8f0d8b3`
