@@ -1,0 +1,425 @@
+{
+  "elapsed_sec": 64.9,
+  "part1_2_genomics": {
+    "ecoli_len": 4641652,
+    "n_anti4": 6,
+    "top_anti4": [
+      {
+        "code": 114,
+        "kmer": "CTAG",
+        "obs": 559,
+        "exp_null": 5810.7,
+        "pred_nbr": 4398.7,
+        "depl_null": 10.39,
+        "depl_nbr": 7.86,
+        "z_null": 68.89,
+        "z_sh": 57.89,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 66,
+        "kmer": "CAAG",
+        "obs": 6327,
+        "exp_null": 12881.2,
+        "pred_nbr": 12006.1,
+        "depl_null": 2.04,
+        "depl_nbr": 1.9,
+        "z_null": 57.75,
+        "z_sh": 51.83,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 126,
+        "kmer": "CTTG",
+        "obs": 6301,
+        "exp_null": 12890.1,
+        "pred_nbr": 12060.4,
+        "depl_null": 2.05,
+        "depl_nbr": 1.91,
+        "z_null": 54.85,
+        "z_sh": 52.44,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 202,
+        "kmer": "TAGG",
+        "obs": 2637,
+        "exp_null": 6555.3,
+        "pred_nbr": 5196.3,
+        "depl_null": 2.49,
+        "depl_nbr": 1.97,
+        "z_null": 48.4,
+        "z_sh": 35.5,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 92,
+        "kmer": "CCTA",
+        "obs": 2580,
+        "exp_null": 6518.8,
+        "pred_nbr": 5111.3,
+        "depl_null": 2.53,
+        "depl_nbr": 1.98,
+        "z_null": 46.25,
+        "z_sh": 35.4,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      }
+    ],
+    "n_anti6_total": 564,
+    "n_anti6_null": 559,
+    "n_anti6_pure_shoulder": 5,
+    "top_null6": [
+      {
+        "code": 1482,
+        "kmer": "CCTAGG",
+        "obs": 7,
+        "exp_null": 309.2,
+        "pred_nbr": 108.9,
+        "depl_null": 41.23,
+        "depl_nbr": 14.53,
+        "z_null": 15.96,
+        "z_sh": 9.72,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 3442,
+        "kmer": "TCCTAG",
+        "obs": 10,
+        "exp_null": 304.3,
+        "pred_nbr": 105.3,
+        "depl_null": 28.98,
+        "depl_nbr": 10.03,
+        "z_null": 16.0,
+        "z_sh": 9.25,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 1832,
+        "kmer": "CTAGGA",
+        "obs": 11,
+        "exp_null": 302.5,
+        "pred_nbr": 106.6,
+        "depl_null": 26.31,
+        "depl_nbr": 9.27,
+        "z_null": 16.08,
+        "z_sh": 9.21,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 3530,
+        "kmer": "TCTAGG",
+        "obs": 12,
+        "exp_null": 301.6,
+        "pred_nbr": 128.5,
+        "depl_null": 24.13,
+        "depl_nbr": 10.28,
+        "z_null": 16.68,
+        "z_sh": 10.24,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 2661,
+        "kmer": "GGCGCC",
+        "obs": 53,
+        "exp_null": 1244.7,
+        "pred_nbr": 1543.0,
+        "depl_null": 23.27,
+        "depl_nbr": 28.84,
+        "z_null": 33.78,
+        "z_sh": 37.92,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 1480,
+        "kmer": "CCTAGA",
+        "obs": 13,
+        "exp_null": 292.5,
+        "pred_nbr": 137.5,
+        "depl_null": 21.67,
+        "depl_nbr": 10.19,
+        "z_null": 16.34,
+        "z_sh": 10.58,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 2418,
+        "kmer": "GCCTAG",
+        "obs": 22,
+        "exp_null": 428.8,
+        "pred_nbr": 196.6,
+        "depl_null": 19.06,
+        "depl_nbr": 8.74,
+        "z_null": 18.62,
+        "z_sh": 12.42,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      },
+      {
+        "code": 1825,
+        "kmer": "CTAGAC",
+        "obs": 15,
+        "exp_null": 286.9,
+        "pred_nbr": 135.8,
+        "depl_null": 18.51,
+        "depl_nbr": 8.76,
+        "z_null": 16.05,
+        "z_sh": 10.33,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "both"
+      }
+    ],
+    "top_pure_sh6": [
+      {
+        "code": 1445,
+        "kmer": "CCGGCC",
+        "obs": 490,
+        "exp_null": 867.2,
+        "pred_nbr": 943.4,
+        "depl_null": 1.77,
+        "depl_nbr": 1.92,
+        "z_null": 12.81,
+        "z_sh": 14.75,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "pure_neg_shoulder"
+      },
+      {
+        "code": 1684,
+        "kmer": "CGGCCA",
+        "obs": 667,
+        "exp_null": 1052.4,
+        "pred_nbr": 1221.1,
+        "depl_null": 1.58,
+        "depl_nbr": 1.83,
+        "z_null": 11.88,
+        "z_sh": 15.85,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "pure_neg_shoulder"
+      },
+      {
+        "code": 1938,
+        "kmer": "CTGCAG",
+        "obs": 636,
+        "exp_null": 802.0,
+        "pred_nbr": 1161.7,
+        "depl_null": 1.26,
+        "depl_nbr": 1.83,
+        "z_null": 5.3,
+        "z_sh": 15.42,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "pure_neg_shoulder"
+      },
+      {
+        "code": 3734,
+        "kmer": "TGGCCG",
+        "obs": 682,
+        "exp_null": 1057.2,
+        "pred_nbr": 1229.1,
+        "depl_null": 1.55,
+        "depl_nbr": 1.8,
+        "z_null": 11.54,
+        "z_sh": 15.6,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "pure_neg_shoulder"
+      },
+      {
+        "code": 3267,
+        "kmer": "TATAAT",
+        "obs": 324,
+        "exp_null": 573.9,
+        "pred_nbr": 558.7,
+        "depl_null": 1.77,
+        "depl_nbr": 1.72,
+        "z_null": 10.43,
+        "z_sh": 9.92,
+        "p_null_fwer": 0.0333,
+        "p_sh_fwer": 0.0333,
+        "kind": "pure_neg_shoulder"
+      }
+    ],
+    "oos_rep_null_frac": 0.9911,
+    "oos_rep_shoulder_frac": 1.0,
+    "pure_null_3mb_fp": 0,
+    "phage_screening": {
+      "Phage_T4_lytic": {
+        "iforest": 0.9318,
+        "ocsvm": 0.9601,
+        "mahalanobis": 0.949,
+        "global_kde": 0.959,
+        "autoseed_dna_motifs": 0.9787,
+        "autoseed_hybrid": 0.9833
+      },
+      "Phage_T7_lytic": {
+        "iforest": 0.9797,
+        "ocsvm": 0.984,
+        "mahalanobis": 0.9792,
+        "global_kde": 0.9884,
+        "autoseed_dna_motifs": 0.9946,
+        "autoseed_hybrid": 0.9956
+      },
+      "Phage_Lambda_temperate": {
+        "iforest": 0.8091,
+        "ocsvm": 0.8074,
+        "mahalanobis": 0.8373,
+        "global_kde": 0.756,
+        "autoseed_dna_motifs": 0.5207,
+        "autoseed_hybrid": 0.7437
+      },
+      "All_Phages_Pooled": {
+        "iforest": 0.9157,
+        "ocsvm": 0.9348,
+        "mahalanobis": 0.9324,
+        "global_kde": 0.9251,
+        "autoseed_dna_motifs": 0.8945,
+        "autoseed_hybrid": 0.9399
+      }
+    }
+  },
+  "part3_brain_and_acyclic_cpu": {
+    "fly_normal_mean": {
+      "log_in": 2.218,
+      "log_out": 2.321,
+      "log_tot": 3.084,
+      "clust": 0.081,
+      "recip": 0.024,
+      "nbr_in": 2.705,
+      "nbr_out": 2.689,
+      "nbr_clust": 0.066,
+      "nbr_recip": 0.028
+    },
+    "fly_top_antimotifs": [
+      {
+        "rank": 1,
+        "depl_fold": 10.575,
+        "profile": {
+          "log_in": 1.339,
+          "log_out": 3.14,
+          "log_tot": 3.292,
+          "clust": 0.032,
+          "recip": 0.001,
+          "nbr_in": 3.193,
+          "nbr_out": 2.697,
+          "nbr_clust": 0.019,
+          "nbr_recip": 0.009
+        }
+      },
+      {
+        "rank": 2,
+        "depl_fold": 9.244,
+        "profile": {
+          "log_in": 2.655,
+          "log_out": 2.84,
+          "log_tot": 3.449,
+          "clust": 0.019,
+          "recip": 0.003,
+          "nbr_in": 2.786,
+          "nbr_out": 2.734,
+          "nbr_clust": 0.019,
+          "nbr_recip": 0.009
+        }
+      },
+      {
+        "rank": 3,
+        "depl_fold": 8.922,
+        "profile": {
+          "log_in": 1.898,
+          "log_out": 2.588,
+          "log_tot": 2.983,
+          "clust": 0.031,
+          "recip": 0.001,
+          "nbr_in": 2.859,
+          "nbr_out": 2.634,
+          "nbr_clust": 0.018,
+          "nbr_recip": 0.007
+        }
+      }
+    ],
+    "acyclic_cpu_discovery": {
+      "h_core": 0.18,
+      "n_neg_modes": 12,
+      "n_shoulder_craters": 0,
+      "top_depl": 12363.527,
+      "top_crater_z": 0.0
+    },
+    "acyclic_cpu_top_antimotifs": [
+      {
+        "rank": 1,
+        "depl_fold": 12363.527,
+        "profile": {
+          "log_in": 1.099,
+          "log_out": 0.693,
+          "log_tot": 1.386,
+          "clust": 0.0,
+          "nbr_in": 1.099,
+          "nbr_out": 1.195,
+          "nbr_clust": 0.088
+        }
+      },
+      {
+        "rank": 2,
+        "depl_fold": 10929.745,
+        "profile": {
+          "log_in": 1.099,
+          "log_out": 1.099,
+          "log_tot": 1.609,
+          "clust": 0.167,
+          "nbr_in": 1.099,
+          "nbr_out": 0.867,
+          "nbr_clust": 0.109
+        }
+      }
+    ],
+    "acyclic_cpu_trojan_aucs": {
+      "iforest": 0.6629,
+      "ocsvm": 0.3348,
+      "mahalanobis": 0.6982,
+      "global_kde": 0.8485,
+      "autoseed_hole_only": 0.7419,
+      "autoseed_full": 0.8687
+    }
+  },
+  "part4_clinical_breast_cancer": {
+    "discovery": {
+      "h_core": 1.394,
+      "n_neg_modes": 0,
+      "n_shoulder_craters": 0,
+      "top_depl": 1.0,
+      "top_crater_z": 0.0
+    },
+    "malignant_aucs": {
+      "iforest": 0.9551,
+      "ocsvm": 0.9702,
+      "mahalanobis": 0.953,
+      "global_kde": 0.9483,
+      "autoseed_hole_only": 0.6299,
+      "autoseed_full": 0.9471
+    }
+  }
+}
