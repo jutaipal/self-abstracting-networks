@@ -1,8 +1,11 @@
-"""Generate a crisp, Lehner/Rocklin-style 4-page PDF report for the Protein Domain DMS Self-Abstraction study
-(updated with Round 3 empirical validation of GENERAL_LEARNING_PRINCIPLE.md expansions).
+"""Generate an airy, 4-page two-layer (General Reader + Specialist) PDF research brief with Nature-style figures.
 
-Reads all numbers directly from locked run JSONs + 2VWF.pdb (zero hardcoded approximations!),
-renders high-resolution matplotlib panels, and builds a clean, scannable PDF with ReportLab.
+Follows the repository report standard in AGENTS.md:
+  - 3-4 page layout with generous whitespace and zero dense walls of prose
+  - Plain-English leads for general readers + compact tables and "For Specialists" boxes for experts
+  - Nature-style figures: bold lowercase panel labels (a, b), open 0.75 pt axes, outward ticks,
+    colorblind-safe Nature/Okabe-Ito palette, crisp direct labels, zero visual clutter
+  - Collegial prior-art credits, relevant verbatim user prompts, data provenance, and signature block
 """
 from __future__ import annotations
 
@@ -38,26 +41,35 @@ if str(_SAN_ROOT) not in sys.path:
 from adversarial_self_abstractor.protein_dms.encoding import load_pdb_distance_matrix
 
 
-# Lehner/Rocklin clean scientific palette
-C_SLATE = "#1E293B"
-C_TEAL = "#0F766E"
-C_CORAL = "#C2410C"
-C_AMBER = "#B45309"
-C_BLUE = "#2563EB"
-C_GRAY = "#64748B"
-C_LTGRAY = "#E2E8F0"
+# Nature / Okabe-Ito colorblind-safe muted scientific palette
+N_INK = "#1B2430"       # primary dark slate
+N_BLUE = "#0072B2"      # Nature blue
+N_TEAL = "#009E73"      # bluish-green (winning biophysical model)
+N_TEAL_DK = "#00664B"   # deep teal (compressed winner)
+N_VERM = "#D55E00"      # vermilion (residual / attention baseline)
+N_AMBER = "#E69F00"     # amber (warning / naive baseline)
+N_GRAY = "#64748B"      # secondary text / neutral bars
+N_SILVER = "#CBD5E1"    # subtle lines / borders
+N_TINT = "#F4F7FA"      # clean specialist box tint
+N_WARM = "#FDF6F0"      # soft warm accent tint
 
 
-def _style_ax(ax):
+def _nature_ax(ax, panel_letter: str, title: str, grid_axis: str = "y"):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#94A3B8")
-    ax.spines["bottom"].set_color("#94A3B8")
-    ax.tick_params(colors=C_SLATE, labelsize=8.3)
-    ax.grid(axis="y", color="#E2E8F0", linestyle="--", linewidth=0.7, zorder=0)
+    ax.spines["left"].set_linewidth(0.8)
+    ax.spines["bottom"].set_linewidth(0.8)
+    ax.spines["left"].set_color(N_INK)
+    ax.spines["bottom"].set_color(N_INK)
+    ax.tick_params(direction="out", length=3.2, width=0.8, colors=N_INK, labelsize=8.0)
+    if grid_axis in ("x", "y"):
+        ax.grid(axis=grid_axis, color="#E6ECF2", linestyle="-", linewidth=0.6, zorder=0)
+        ax.set_axisbelow(True)
+    ax.text(-0.15, 1.07, panel_letter, transform=ax.transAxes, fontsize=11.5, fontweight="bold", color=N_INK, va="bottom", ha="left")
+    ax.set_title(title, fontsize=9.0, fontweight="normal", color=N_INK, loc="left", pad=10)
 
 
-def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
+def make_nature_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
     fig_dir.mkdir(parents=True, exist_ok=True)
     syn = json.loads((runs_dir / "protein_dms_track1_v2/protein_dms_track1_summary.json").read_text())
     grb1 = json.loads((runs_dir / "protein_dms_grb2_sh3/grb2_sh3_summary.json").read_text())
@@ -66,21 +78,21 @@ def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
     r3 = json.loads((runs_dir / "protein_dms_round3_general_principle/round3_general_principle_summary.json").read_text())
     r3a = r3["exp3a_grb2_sh3_mdl_nll_eig"]
     r3b = r3["exp3b_domainome_pf00046_blindspot_h6"]
+    prog = r3a["mdl_and_nll_progression"]
 
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Helvetica", "Arial"],
-        "axes.titleweight": "bold",
-        "axes.labelcolor": C_SLATE,
-        "text.color": C_SLATE,
+        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        "axes.labelcolor": N_INK,
+        "text.color": N_INK,
+        "pdf.fonttype": 42,
     })
 
-    # ------------------------------------------------------------------ FIG 1: Expand -> MDL Compress Whitening
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.45), dpi=300)
+    # ------------------------------------------------------------------ FIG 1 (Nature style: a, b)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.15), dpi=300)
     fig.patch.set_facecolor("white")
 
-    prog = r3a["mdl_and_nll_progression"]
-    stages = ["H1\nAdd.", "H2\n2-State", "H3\n3-State", "H5 Exp\n(+12 pr)", "H5 MDL\nComp."]
+    stages = ["Additive\n(H1)", "2-state\nfold (H2)", "3-state\n(H3)", "Expanded\n(+12 pairs)", "Pruned\n(MDL)"]
     r_vals = [
         prog["H1_additive"]["test_r"],
         prog["H2_two_state_boltzmann"]["test_r"],
@@ -92,39 +104,41 @@ def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
         100.0 * grb2["portfolio"]["H1_additive"]["residual_hunter"]["blackbox_var_fraction_remaining"],
         100.0 * grb2["portfolio"]["H2_two_state_boltzmann"]["residual_hunter"]["blackbox_var_fraction_remaining"],
         100.0 * grb2["portfolio"]["H3_three_state_fold_bind"]["residual_hunter"]["blackbox_var_fraction_remaining"],
-        0.96,  # Round 3 H5_expanded r_BB var_left
-        100.0 * r3a["escalated_rbb_audit"]["esc_var_fraction_remaining"],  # 0.36% r_BB_esc
+        0.96,
+        100.0 * r3a["escalated_rbb_audit"]["esc_var_fraction_remaining"],
     ]
     x = np.arange(len(stages))
-    bars = ax1.bar(x, r_vals, width=0.55, color=[C_GRAY, "#0D9488", "#0F766E", "#115E59", "#042F2E"], zorder=3, edgecolor="white")
-    ax1.axhline(0.9014, color=C_BLUE, ls="--", lw=1.2, label="f_BB1 CNN (0.9014)")
-    ax1.axhline(0.9133, color=C_CORAL, ls=":", lw=1.4, label="f_BB2 Transf. (0.9133)")
+    bar_cols = ["#94A3B8", "#56B4E9", "#0072B2", "#009E73", N_TEAL_DK]
+    bars = ax1.bar(x, r_vals, width=0.54, color=bar_cols, zorder=3)
+    ax1.axhline(0.9014, color=N_GRAY, ls="--", lw=1.0, label="CNN baseline (0.901)")
+    ax1.axhline(0.9133, color=N_VERM, ls=":", lw=1.3, label="Transformer baseline (0.913)")
     for b, rv in zip(bars, r_vals):
-        ax1.text(b.get_x() + b.get_width() / 2, rv + 0.0035, f"{rv:.4f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=C_SLATE)
-    ax1.set_ylim(0.80, 0.955)
+        ax1.text(b.get_x() + b.get_width() / 2, rv + 0.0035, f"{rv:.3f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    ax1.set_ylim(0.80, 0.945)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(stages, fontsize=7.6)
-    ax1.set_ylabel("Unseen Double-Mutant Pearson r", fontsize=8.3, fontweight="bold")
-    ax1.set_title("A. Real GRB2-SH3: Expand -> MDL Compress", fontsize=9.3, pad=30, loc="left")
-    _style_ax(ax1)
+    ax1.set_xticklabels(stages, fontsize=7.5)
+    ax1.set_ylabel("Accuracy on unseen doubles (r)", fontsize=8.3)
+    _nature_ax(ax1, "a", "Real human GRB2-SH3: whitening & pruning")
+    ax1.set_title("Real human GRB2-SH3: whitening & pruning", fontsize=9.0, loc="left", pad=32)
 
     ax1b = ax1.twinx()
-    ax1b.plot(x, v_left, color=C_CORAL, marker="o", lw=1.9, markersize=5.0, zorder=5, label="r_BB / r_BB_esc Left (%)")
+    ax1b.plot(x, v_left, color=N_VERM, marker="o", lw=1.8, markersize=4.8, zorder=5, label="Left in AI black box (%)")
     for xi, vl in zip(x, v_left):
-        dy = 0.55 if xi != 4 else 0.75
-        ax1b.text(xi + 0.06, vl + dy, f"{vl:.1f}%" if vl >= 1.0 else f"{vl:.2f}%", fontsize=7.0, fontweight="bold", color=C_CORAL)
-    ax1b.set_ylim(0, 13.8)
-    ax1b.set_ylabel("Residual Black-Box Var Left (%)", fontsize=7.8, color=C_CORAL, fontweight="bold")
-    ax1b.tick_params(axis="y", colors=C_CORAL, labelsize=7.8)
+        txt = f"{vl:.1f}%" if vl >= 1.0 else f"{vl:.2f}%"
+        ax1b.text(xi + 0.08, vl + 0.55, txt, fontsize=7.0, fontweight="bold", color=N_VERM)
+    ax1b.set_ylim(0, 13.5)
+    ax1b.set_ylabel("Unexplained signal in AI (%)", fontsize=8.0, color=N_VERM)
+    ax1b.tick_params(axis="y", direction="out", length=3.0, width=0.8, colors=N_VERM, labelsize=7.8)
     ax1b.spines["top"].set_visible(False)
-    ax1b.spines["right"].set_color(C_CORAL)
+    ax1b.spines["right"].set_linewidth(0.8)
+    ax1b.spines["right"].set_color(N_VERM)
 
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1b.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="lower left", bbox_to_anchor=(-0.02, 1.01), ncol=2, fontsize=6.7, frameon=False, columnspacing=0.8, borderpad=0.2)
+    ax1.legend(h1 + h2, l1 + l2, loc="lower left", bbox_to_anchor=(-0.02, 1.01), ncol=2, fontsize=6.7, frameon=False, columnspacing=0.9, handlelength=1.8, borderpad=0.15)
 
-    # Panel B: Synthetic 56-aa Globular Domain — Extrapolation to Unseen Doubles & Triples
-    models_b = ["f_BB1\nCNN", "f_BB2\nTransf.", "H1\nAdd.", "H3\n3-State", "H5\nComposed"]
+    # Panel b: Synthetic 56-aa triple-mutant extrapolation
+    models_b = ["CNN", "Transf.", "Additive", "3-state", "Composed\nphysics"]
     d2_vals = [
         syn["black_box_baselines"]["f_BB1_dilated_cnn"]["unseen_doubles_r"],
         syn["black_box_baselines"]["f_BB2_attention"]["unseen_doubles_r"],
@@ -141,83 +155,94 @@ def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
     ]
     xb = np.arange(len(models_b))
     w = 0.35
-    b1 = ax2.bar(xb - w / 2, d2_vals, width=w, color=C_TEAL, label="Unseen Doubles (n=1,120)", zorder=3)
-    b2 = ax2.bar(xb + w / 2, d3_vals, width=w, color=C_CORAL, label="Unseen Triples (n=800)", zorder=3)
+    b1 = ax2.bar(xb - w / 2, d2_vals, width=w, color=N_BLUE, label="Unseen doubles (n = 1,120)", zorder=3)
+    b2 = ax2.bar(xb + w / 2, d3_vals, width=w, color=N_VERM, label="Unseen triples (n = 800)", zorder=3)
     for b in list(b1) + list(b2):
         val = b.get_height()
-        ax2.text(b.get_x() + b.get_width() / 2, val + 0.004, f"{val:.3f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
+        ax2.text(b.get_x() + b.get_width() / 2, val + 0.004, f"{val:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax2.set_ylim(0.82, 1.005)
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(models_b, fontsize=7.8)
-    ax2.set_ylabel("Held-Out Pearson r", fontsize=8.3, fontweight="bold")
-    ax2.set_title("B. 56-aa Benchmark: Higher-Order Extrapolation", fontsize=9.3, pad=10, loc="left")
-    _style_ax(ax2)
-    ax2.legend(loc="lower right", fontsize=7.2, frameon=True, facecolor="white", edgecolor=C_LTGRAY)
+    ax2.set_xticklabels(models_b, fontsize=7.6)
+    ax2.set_ylabel("Accuracy on held-out mutants (r)", fontsize=8.3)
+    _nature_ax(ax2, "b", "Synthetic benchmark: predicting unseen triple mutants")
+    ax2.legend(loc="lower right", fontsize=7.2, frameon=True, facecolor="white", edgecolor=N_SILVER)
 
-    plt.tight_layout(w_pad=2.1)
-    f1_path = fig_dir / "fig1_whitening_r3.png"
+    plt.tight_layout(w_pad=2.6)
+    f1_path = fig_dir / "fig1_nature.png"
     fig.savefig(f1_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-    # ------------------------------------------------------------------ FIG 2: 3D Contacts + MDL/NLL Compression
+    # ------------------------------------------------------------------ FIG 2 (Nature style: a, b)
     dist = load_pdb_distance_matrix(pdb_2vwf, chain="A")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.45), dpi=300, gridspec_kw={"width_ratios": [1.05, 1.15]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.15), dpi=300, gridspec_kw={"width_ratios": [1.0, 1.2]})
     fig.patch.set_facecolor("white")
 
     contact_img = np.where(dist <= 8.0, 1.0, 0.0)
-    ax1.imshow(contact_img, cmap="Greys", alpha=0.22, origin="lower", extent=[158.5, 214.5, 158.5, 214.5])
-    ax1.plot([159, 214], [159, 214], color="#CBD5E1", lw=0.8)
+    ax1.imshow(contact_img, cmap="Greys", alpha=0.20, origin="lower", extent=[158.5, 214.5, 158.5, 214.5])
+    ax1.plot([159, 214], [159, 214], color=N_SILVER, lw=0.7)
     coups = grb2["top_learned_couplings"]
     for idx_c, c in enumerate(coups):
         p1, p2 = c["pair_grb2_1idx"]
         norm = c["norm"]
         d_a = c["cb_dist_A"]
-        col = C_CORAL if d_a <= 8.0 else C_AMBER
-        sz = 28 + 1.15 * norm
-        ax1.scatter([p1, p2], [p2, p1], s=sz, color=col, alpha=0.88, edgecolors="white", linewidths=0.9, zorder=5)
-        if idx_c < 5:
-            dx = 2.6 if p1 <= 162 else 1.8
-            dy = 1.6 if p1 <= 162 else -1.2
-            ax1.annotate(f"{p1}-{p2}", (p1 + dx, p2 + dy), fontsize=6.9, fontweight="bold", color=C_SLATE)
-    ax1.scatter([], [], s=50, color="#CBD5E1", label="2VWF Cβ ≤ 8 Å")
-    ax1.scatter([], [], s=50, color=C_CORAL, edgecolors="white", label="r_BB pair ≤ 8 Å (7/8)")
-    ax1.scatter([], [], s=50, color=C_AMBER, edgecolors="white", label="r_BB pair > 8 Å (1/8)")
-    ax1.set_xlabel("GRB2-SH3 Residue Index", fontsize=8.3, fontweight="bold")
-    ax1.set_ylabel("GRB2-SH3 Residue Index", fontsize=8.3, fontweight="bold")
-    ax1.set_title("A. 2VWF.pdb 3D Contacts Flagged by r_BB", fontsize=9.3, pad=8, loc="left")
-    ax1.legend(loc="lower right", fontsize=6.9, frameon=True, facecolor="white", edgecolor=C_LTGRAY)
-    ax1.tick_params(labelsize=7.8)
+        col = N_VERM if d_a <= 8.0 else N_AMBER
+        sz = 26 + 1.05 * norm
+        ax1.scatter([p1, p2], [p2, p1], s=sz, color=col, alpha=0.88, edgecolors="white", linewidths=0.8, zorder=5)
+        if idx_c < 4:
+            dx = 2.8 if p1 <= 162 else 1.8
+            dy = 1.6 if p1 <= 162 else -1.5
+            ax1.annotate(f"{p1}–{p2}", (p1 + dx, p2 + dy), fontsize=6.9, fontweight="bold", color=N_INK)
+    ax1.scatter([], [], s=42, color="#CBD5E1", label="3D contact ≤ 8 Å (2VWF)")
+    ax1.scatter([], [], s=42, color=N_VERM, edgecolors="white", label="AI-flagged core pair (7/8)")
+    ax1.scatter([], [], s=42, color=N_AMBER, edgecolors="white", label="Long-range pair (1/8)")
+    ax1.set_xlabel("Residue position in GRB2-SH3", fontsize=8.2)
+    ax1.set_ylabel("Residue position in GRB2-SH3", fontsize=8.2)
+    _nature_ax(ax1, "a", "3D crystal contacts flagged by residual AI", grid_axis="none")
+    ax1.spines["top"].set_visible(True)
+    ax1.spines["right"].set_visible(True)
+    ax1.spines["top"].set_color(N_SILVER)
+    ax1.spines["right"].set_color(N_SILVER)
+    ax1.legend(loc="lower right", fontsize=6.8, frameon=True, facecolor="white", edgecolor=N_SILVER)
 
-    # Panel B: Probabilistic NLL (Heteroscedastic vs Homoscedastic) + Parameter Compression
-    m_names = ["H1\nAdd.", "H2\n2-State", "H3\n3-State", "H5\nExp.", "H5 MDL\nComp."]
+    # Panel b: Probabilistic accuracy (NLL) & parameter pruning
+    m_names = ["Additive\n(H1)", "2-state\n(H2)", "3-state\n(H3)", "Expanded\n(+12 pairs)", "Pruned\n(MDL)"]
     nll_het = [prog[k]["test_nll_bits"] for k in ("H1_additive", "H2_two_state_boltzmann", "H3_three_state_fold_bind", "H5_expanded", "H5_mdl_compressed")]
     nll_hom = [prog[k]["test_homo_nll_bits"] for k in ("H1_additive", "H2_two_state_boltzmann", "H3_three_state_fold_bind", "H5_expanded", "H5_mdl_compressed")]
     k_effs = [prog[k]["k_eff"] for k in ("H1_additive", "H2_two_state_boltzmann", "H3_three_state_fold_bind", "H5_expanded", "H5_mdl_compressed")]
     xm = np.arange(len(m_names))
-    ax2.plot(xm, nll_hom, color=C_GRAY, ls="--", marker="s", lw=1.6, markersize=5, label="Homoscedastic NLL (bits/samp)")
-    ax2.plot(xm, nll_het, color=C_TEAL, marker="o", lw=2.3, markersize=6.5, label="Heteroscedastic NLL (lower = better)")
+    ax2.plot(xm, nll_hom, color=N_GRAY, ls="--", marker="s", lw=1.4, markersize=4.5, label="Constant noise model")
+    ax2.plot(xm, nll_het, color=N_TEAL, marker="o", lw=2.2, markersize=6.0, label="Adaptive noise model (better)")
     for xi, nh, ke in zip(xm, nll_het, k_effs):
-        ax2.text(xi, nh - 0.048, f"{nh:.3f}\n(k={ke})", ha="center", va="top", fontsize=6.8, fontweight="bold", color=C_SLATE)
-    ax2.annotate("Saved +4,572 MDL bits\n& beat Transformer!", xy=(4, nll_het[4] + 0.015), xytext=(2.05, -0.13),
-                 arrowprops=dict(arrowstyle="->", color=C_CORAL, lw=1.4, connectionstyle="arc3,rad=-0.15"), fontsize=7.2, fontweight="bold", color=C_CORAL)
+        if xi == 0:
+            ax2.text(xi + 0.16, nh + 0.005, f"+{nh:.2f} ({ke:,})", ha="left", va="bottom", fontsize=6.7, color=N_INK)
+        else:
+            ax2.text(xi, nh - 0.048, f"{nh:.2f}\n({ke:,} params)", ha="center", va="top", fontsize=6.7, color=N_INK)
+    ax2.annotate(
+        "Pruning removed 784 params\n& sharpened predictions",
+        xy=(4, nll_het[4] + 0.015),
+        xytext=(1.85, -0.11),
+        arrowprops=dict(arrowstyle="->", color=N_VERM, lw=1.3, connectionstyle="arc3,rad=-0.16"),
+        fontsize=7.3,
+        fontweight="bold",
+        color=N_VERM,
+    )
     ax2.set_ylim(-0.56, 0.14)
     ax2.set_xticks(xm)
-    ax2.set_xticklabels(m_names, fontsize=7.8)
-    ax2.set_ylabel("Held-Out Test NLL (bits / sample)", fontsize=8.3, fontweight="bold")
-    ax2.set_title("B. Probabilistic Compression & MDL Pruning", fontsize=9.3, pad=8, loc="left")
-    _style_ax(ax2)
-    ax2.legend(loc="upper right", fontsize=6.9, frameon=True, facecolor="white", edgecolor=C_LTGRAY)
+    ax2.set_xticklabels(m_names, fontsize=7.5)
+    ax2.set_ylabel("Held-out surprise (bits / mutant; lower = better)", fontsize=8.0)
+    _nature_ax(ax2, "b", "Simpler physics gives sharper probabilistic forecasts")
+    ax2.legend(loc="upper right", fontsize=7.0, frameon=True, facecolor="white", edgecolor=N_SILVER)
 
-    plt.tight_layout(w_pad=2.0)
-    f2_path = fig_dir / "fig2_mdl_contacts_r3.png"
+    plt.tight_layout(w_pad=2.6)
+    f2_path = fig_dir / "fig2_nature.png"
     fig.savefig(f2_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-    # ------------------------------------------------------------------ FIG 3: Batch EIG Active Design & Domainome Noise Floor
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.35), dpi=300)
+    # ------------------------------------------------------------------ FIG 3 (Nature style: a, b)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.10), dpi=300)
     fig.patch.set_facecolor("white")
 
-    act_labels = ["Base\n(400 dbl)", "Rnd 1\nNaive\n|H2-H4|", "Random\nReal\n(+600)", "Rnd 2\nFisher+Div\n(+600)", "Rnd 3\nBatch EIG\n(+600)"]
+    act_labels = ["Start\n(400 dbl)", "Naive\ndisagree", "Random\n(+600)", "Fisher+\ndiv.", "Batch EIG\n(+600)"]
     act_r = [
         r3a["batch_eig_active_cycle"]["base_undersampled"]["bio_test_r"],
         grb1["active_design_cycle"]["plus600_designed_real"]["bio_test_r"],
@@ -225,44 +250,42 @@ def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
         grb2["active_design_cycle"]["plus600_designed_real"]["bio_test_r"],
         r3a["batch_eig_active_cycle"]["plus600_batch_eig_real"]["bio_test_r"],
     ]
-    act_cols = [C_GRAY, C_AMBER, C_BLUE, "#0D9488", "#042F2E"]
+    act_cols = ["#94A3B8", N_AMBER, N_BLUE, N_TEAL, N_TEAL_DK]
     xa = np.arange(len(act_labels))
-    ba = ax1.bar(xa, act_r, width=0.56, color=act_cols, zorder=3, edgecolor="white")
-    ax1.axhline(0.9001, color=C_CORAL, ls="--", lw=1.1, label="H2 w/ 4,400 doubles (0.9001)")
-    deltas = ["base", "+0.006", "+0.015", "+0.033\n(2.3×)", "+0.032\n(2.2×)"]
+    ba = ax1.bar(xa, act_r, width=0.54, color=act_cols, zorder=3)
+    ax1.axhline(0.9001, color=N_VERM, ls="--", lw=1.0, label="2-state model w/ 4,400 doubles")
+    deltas = ["base", "+0.006", "+0.015", "+0.033", "+0.032\n(2.2× rnd)"]
     for b, rv, dl in zip(ba, act_r, deltas):
-        ax1.text(b.get_x() + b.get_width() / 2, rv + 0.0018, f"{rv:.4f}\n{dl}", ha="center", va="bottom", fontsize=6.7, fontweight="bold", color=C_SLATE)
-    ax1.set_ylim(0.855, 0.923)
+        ax1.text(b.get_x() + b.get_width() / 2, rv + 0.0018, f"{rv:.3f}\n{dl}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
+    ax1.set_ylim(0.855, 0.922)
     ax1.set_xticks(xa)
-    ax1.set_xticklabels(act_labels, fontsize=7.2)
-    ax1.set_ylabel("Unseen Double-Mutant Pearson r", fontsize=8.3, fontweight="bold")
-    ax1.set_title("A. Real GRB2-SH3 Active Design (Batch EIG)", fontsize=9.3, pad=8, loc="left")
-    _style_ax(ax1)
-    ax1.legend(loc="lower right", fontsize=6.9, frameon=True, facecolor="white", edgecolor=C_LTGRAY)
+    ax1.set_xticklabels(act_labels, fontsize=7.5)
+    ax1.set_ylabel("Accuracy on unseen doubles (r)", fontsize=8.3)
+    _nature_ax(ax1, "a", "Choosing +600 real lab mutants (GRB2-SH3)")
+    ax1.legend(loc="lower right", fontsize=7.0, frameon=True, facecolor="white", edgecolor=N_SILVER)
 
-    # Panel B: Domainome 1.0 PF00046 + Exact Replicate Noise Ceiling!
+    # Panel b: Domainome 1.0 unseen human homeodomains vs noise ceiling
     dom_ids = sorted(dom["portfolio"]["H1_additive"]["per_domain_r"].keys())
     short_ids = [d.split("_")[0] for d in dom_ids]
     r_cnn = [dom["black_box_baselines"]["f_BB1_cnn"]["per_domain_r"][d] for d in dom_ids]
     r_trn = [dom["black_box_baselines"]["f_BB2_transformer"]["per_domain_r"][d] for d in dom_ids]
     r_h1 = [dom["portfolio"]["H1_additive"]["per_domain_r"][d] for d in dom_ids]
     xd = np.arange(len(short_ids))
-    wd = 0.26
-    ax2.bar(xd - wd, r_cnn, width=wd, color="#94A3B8", label=f"f_BB1 CNN (r={dom['black_box_baselines']['f_BB1_cnn']['test_r']:.3f})", zorder=3)
-    ax2.bar(xd, r_trn, width=wd, color=C_CORAL, alpha=0.85, label=f"f_BB2 Transf. (r={dom['black_box_baselines']['f_BB2_transformer']['test_r']:.3f})", zorder=3)
-    ax2.bar(xd + wd, r_h1, width=wd, color=C_TEAL, label=f"H1 Biophys (r={dom['portfolio']['H1_additive']['test_r']:.3f})", zorder=3)
+    wd = 0.25
+    ax2.bar(xd - wd, r_cnn, width=wd, color="#94A3B8", label="CNN (r = 0.720)", zorder=3)
+    ax2.bar(xd, r_trn, width=wd, color=N_VERM, alpha=0.85, label="Transformer (r = 0.737)", zorder=3)
+    ax2.bar(xd + wd, r_h1, width=wd, color=N_TEAL, label="Simple physics (r = 0.743)", zorder=3)
     r_ceil = math.sqrt(r3b["bayes_r2_ceiling"])
-    ax2.axhline(r_ceil, color=C_SLATE, ls="--", lw=1.3, label=f"Replicate Bayes Ceiling (r≈{r_ceil:.3f})")
+    ax2.axhline(r_ceil, color=N_INK, ls="--", lw=1.2, label=f"Lab measurement ceiling (r ≈ {r_ceil:.2f})")
     ax2.set_ylim(0.55, 0.91)
     ax2.set_xticks(xd)
-    ax2.set_xticklabels(short_ids, fontsize=7.8, rotation=12)
-    ax2.set_ylabel("Per-Domain Pearson r", fontsize=8.3, fontweight="bold")
-    ax2.set_title("B. Domainome 1.0: Noise Ceiling vs Unseen Fold", fontsize=9.3, pad=8, loc="left")
-    _style_ax(ax2)
-    ax2.legend(loc="lower left", fontsize=6.6, frameon=True, facecolor="white", edgecolor=C_LTGRAY)
+    ax2.set_xticklabels(short_ids, fontsize=7.6, rotation=12)
+    ax2.set_ylabel("Accuracy per unseen protein (r)", fontsize=8.3)
+    _nature_ax(ax2, "b", "Domainome 1.0: 6 unseen human homeodomains")
+    ax2.legend(loc="lower left", fontsize=6.7, frameon=True, facecolor="white", edgecolor=N_SILVER)
 
-    plt.tight_layout(w_pad=2.1)
-    f3_path = fig_dir / "fig3_eig_domainome_r3.png"
+    plt.tight_layout(w_pad=2.6)
+    f3_path = fig_dir / "fig3_nature.png"
     fig.savefig(f3_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -270,52 +293,56 @@ def make_figures(runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
 
 
 def build_pdf(out_pdf: Path, runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
-    f1, f2, f3 = make_figures(runs_dir, pdb_2vwf, fig_dir)
+    f1, f2, f3 = make_nature_figures(runs_dir, pdb_2vwf, fig_dir)
 
     doc = SimpleDocTemplate(
         str(out_pdf),
         pagesize=letter,
-        leftMargin=0.60 * inch,
-        rightMargin=0.60 * inch,
-        topMargin=0.52 * inch,
-        bottomMargin=0.52 * inch,
-        title="Whitening & Compressing the Black Box on Protein Domain DMS",
+        leftMargin=0.66 * inch,
+        rightMargin=0.66 * inch,
+        topMargin=0.58 * inch,
+        bottomMargin=0.56 * inch,
+        title="Teaching AI to Empty Itself Into Protein Physics",
         author="Antigravity (Adversarial Self-Abstractor)",
     )
 
     base = getSampleStyleSheet()
-    s_kicker = ParagraphStyle("Kicker", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=8.3, textColor=colors.HexColor(C_TEAL), spaceAfter=2)
-    s_title = ParagraphStyle("Title", parent=base["Title"], fontName="Helvetica-Bold", fontSize=16.8, leading=20, textColor=colors.HexColor(C_SLATE), alignment=0, spaceAfter=3)
-    s_sub = ParagraphStyle("Sub", parent=base["Normal"], fontName="Helvetica", fontSize=9.4, leading=13, textColor=colors.HexColor(C_GRAY), spaceAfter=7)
-    s_h2 = ParagraphStyle("H2", parent=base["Heading2"], fontName="Helvetica-Bold", fontSize=11.2, leading=14, textColor=colors.HexColor(C_SLATE), spaceBefore=8, spaceAfter=3.5)
-    s_body = ParagraphStyle("Body", parent=base["Normal"], fontName="Helvetica", fontSize=8.8, leading=12.4, textColor=colors.HexColor(C_SLATE), spaceAfter=4.5)
-    s_bul = ParagraphStyle("Bul", parent=s_body, leftIndent=12, firstLineIndent=-8, spaceAfter=3.0)
-    s_cap = ParagraphStyle("Cap", parent=base["Normal"], fontName="Helvetica", fontSize=7.8, leading=10.5, textColor=colors.HexColor(C_GRAY), spaceBefore=2.5, spaceAfter=7)
-    s_box = ParagraphStyle("Box", parent=base["Normal"], fontName="Helvetica", fontSize=8.4, leading=11.8, textColor=colors.HexColor(C_SLATE))
-    s_prompt = ParagraphStyle("Prompt", parent=base["Normal"], fontName="Helvetica-Oblique", fontSize=7.6, leading=10.3, textColor=colors.HexColor("#334155"), leftIndent=8, spaceAfter=2.8)
-    s_sig = ParagraphStyle("Sig", parent=base["Normal"], fontName="Helvetica", fontSize=8.0, leading=11.0, textColor=colors.HexColor(C_SLATE))
+    s_kicker = ParagraphStyle("Kicker", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=8.0, textColor=colors.HexColor(N_BLUE), spaceAfter=3)
+    s_title = ParagraphStyle("Title", parent=base["Title"], fontName="Helvetica-Bold", fontSize=17.5, leading=21.5, textColor=colors.HexColor(N_INK), alignment=0, spaceAfter=5)
+    s_deck = ParagraphStyle("Deck", parent=base["Normal"], fontName="Helvetica", fontSize=10.0, leading=14.5, textColor=colors.HexColor(N_GRAY), spaceAfter=10)
+    s_h2 = ParagraphStyle("H2", parent=base["Heading2"], fontName="Helvetica-Bold", fontSize=11.8, leading=15.0, textColor=colors.HexColor(N_INK), spaceBefore=10, spaceAfter=4)
+    s_body = ParagraphStyle("Body", parent=base["Normal"], fontName="Helvetica", fontSize=9.4, leading=14.0, textColor=colors.HexColor(N_INK), spaceAfter=6)
+    s_bul = ParagraphStyle("Bul", parent=s_body, leftIndent=13, firstLineIndent=-9, spaceAfter=4.0)
+    s_cap = ParagraphStyle("Cap", parent=base["Normal"], fontName="Helvetica", fontSize=8.0, leading=11.2, textColor=colors.HexColor(N_GRAY), spaceBefore=3, spaceAfter=8)
+    s_spec = ParagraphStyle("Spec", parent=base["Normal"], fontName="Helvetica", fontSize=8.4, leading=12.4, textColor=colors.HexColor(N_INK), spaceAfter=3)
+    s_kpi_n = ParagraphStyle("KpiN", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=15.0, leading=18.0, textColor=colors.HexColor(N_TEAL_DK), alignment=1)
+    s_kpi_t = ParagraphStyle("KpiT", parent=base["Normal"], fontName="Helvetica", fontSize=8.0, leading=10.8, textColor=colors.HexColor(N_GRAY), alignment=1)
+    s_prompt = ParagraphStyle("Prompt", parent=base["Normal"], fontName="Helvetica-Oblique", fontSize=7.7, leading=10.8, textColor=colors.HexColor("#334155"), leftIndent=6, spaceAfter=3.2)
+    s_sig = ParagraphStyle("Sig", parent=base["Normal"], fontName="Helvetica", fontSize=8.1, leading=11.5, textColor=colors.HexColor(N_INK))
 
-    s_th = ParagraphStyle("TH", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=7.4, leading=9.2, textColor=colors.white)
-    s_td = ParagraphStyle("TD", parent=base["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.4, textColor=colors.HexColor(C_SLATE))
+    s_th = ParagraphStyle("TH", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=colors.white)
+    s_td = ParagraphStyle("TD", parent=base["Normal"], fontName="Helvetica", fontSize=7.8, leading=10.4, textColor=colors.HexColor(N_INK))
     s_td_r = ParagraphStyle("TDR", parent=s_td, alignment=2)
     s_th_r = ParagraphStyle("THR", parent=s_th, alignment=2)
 
-    def callout(title_txt: str, bullets: list[str], accent=C_TEAL, bg="#F0FDFA"):
-        inner = [Paragraph(f"<font color='{accent}'><b>{title_txt}</b></font>", s_box)]
+    W_BODY = 7.18 * inch
+
+    def specialist_box(title_txt: str, bullets: list[str], accent=N_BLUE, bg=N_TINT):
+        inner = [Paragraph(f"<font color='{accent}'><b>{title_txt}</b></font>", s_spec)]
         for b in bullets:
-            inner.append(Paragraph(f"• {b}", s_box))
-        t = Table([[inner]], colWidths=[7.30 * inch])
+            inner.append(Paragraph(f"• {b}", s_spec))
+        t = Table([[inner]], colWidths=[W_BODY])
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(bg)),
-            ("LINEBEFORE", (0, 0), (0, -1), 3.0, colors.HexColor(accent)),
-            ("TOPPADDING", (0, 0), (-1, -1), 5.5),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 5.5),
-            ("LEFTPADDING", (0, 0), (-1, -1), 9),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+            ("LINEBEFORE", (0, 0), (0, -1), 2.8, colors.HexColor(accent)),
+            ("TOPPADDING", (0, 0), (-1, -1), 7),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+            ("LEFTPADDING", (0, 0), (-1, -1), 11),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 9),
         ]))
         return t
 
-    def styled_table(data, col_widths, left_cols=(0,)):
+    def clean_table(data, col_widths, left_cols=(0,)):
         wrapped = []
         for r_i, row in enumerate(data):
             wrow = []
@@ -325,155 +352,181 @@ def build_pdf(out_pdf: Path, runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
             wrapped.append(wrow)
         t = Table(wrapped, colWidths=col_widths)
         t.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(C_SLATE)),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(N_INK)),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F8FAFC")]),
-            ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#CBD5E1")),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.45, colors.HexColor("#CBD5E1")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("TOPPADDING", (0, 0), (-1, -1), 3.6),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
-            ("LEFTPADDING", (0, 0), (-1, -1), 5),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+            ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+            ("LEFTPADDING", (0, 0), (-1, -1), 6),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ]))
         return t
 
     story = []
 
     # ================================================================ PAGE 1
-    story.append(Paragraph("RESEARCH BRIEF  •  ADVERSARIAL SELF-ABSTRACTOR  •  ROUND 3 (GENERAL COMPRESSION AUDIT)", s_kicker))
-    story.append(Paragraph("Whitening &amp; Compressing the Black Box on Protein Domain DMS", s_title))
+    story.append(Paragraph("RESEARCH BRIEF  •  PROTEIN DEEP MUTATIONAL SCANNING  •  SELF-ABSTRACTING NETWORKS", s_kicker))
+    story.append(Paragraph("Teaching AI to Empty Itself Into Protein Physics", s_title))
     story.append(Paragraph(
-        "Empirical test of bidirectional Expand ↔ MDL Compress, heteroscedastic NLL, replicate noise-floor adversary escalation, and submodular Batch EIG across synthetic domains, real human GRB2 C-SH3, and Domainome 1.0.",
-        s_sub,
-    ))
-    story.append(HRFlowable(width="100%", thickness=0.9, color=colors.HexColor(C_LTGRAY), spaceAfter=7))
-
-    story.append(callout(
-        "ROUND 3 VERDICT — DOES THE EXPANDED COMPRESSION PRINCIPLE WORK?",
-        [
-            "<b>YES — Downward MDL compression beat BOTH black boxes on real human GRB2-SH3:</b> Following Expand (+12 pairs, <i>r</i> = 0.9096) with a mandatory Downward MDL Compression pass saved <b>+4,572 bits</b> (<i>k</i><sub>eff</sub>: 3,040 → 2,256), improved held-out NLL from −0.376 to <b>−0.440 bits/sample</b> (exact 95.4% 2σ calibration), and jumped Pearson <i>r</i> to <b>0.9143</b> — surpassing both CNN (0.9014) and Transformer (0.9133) with escalated r<sub>BB_esc</sub> down to <b>0.36%</b> variance left.",
-            "<b>Exposed additive bloat in the one-way ratchet:</b> Downward compression revealed that pruning all 12 pairwise matrices + weak single-site residuals and masked-fine-tuning reached a sharper 3-state basin (val MSE 0.0404 → 0.0348) than one-way expansion alone — directly validating §2.1 &amp; §2.5 (Expand → Rewrite → Contract).",
-            "<b>Submodular Batch EIG matched hand-tuned active design with zero heuristics:</b> On 100% real unqueried GRB2-SH3 doubles, exact Laplace log-det Batch EIG (243.4 vs 94.9 random bits, 2.56×) delivered <b>+0.0316</b> biophysical gain (<b>2.18× random</b>, NLL −0.267 vs −0.187) without hand-crafted Fisher or diversity hacks.",
-            "<b>Noise-floor calibration exposed a real Domainome cross-homolog wall:</b> On 6 unseen human homeodomains (PF00046), exact replicate σ² sets Bayes R² ceiling = 0.664 vs H1's 0.542 (12.2% gap above noise), while even escalated r<sub>BB_esc</sub> read 0.0% on H1 (catching 3.4% on misspecified H6) — diagnosing a true domain-shift wall.",
-        ],
+        "Instead of leaving biological knowledge trapped inside opaque neural networks, we pit an AI against simple thermodynamic equations—then prune away unnecessary complexity until the physics model matches or beats the AI on real human proteins.",
+        s_deck,
     ))
 
-    story.append(Paragraph("1. From One-Way Whitening to Bidirectional Compression", s_h2))
+    # 3-Column Plain-Language KPI Strip
+    kpi = Table(
+        [[
+            [Paragraph("r = 0.914", s_kpi_n), Paragraph("<b>Beats both AI baselines</b><br/>on real human GRB2-SH3", s_kpi_t)],
+            [Paragraph("2.2× faster", s_kpi_n), Paragraph("<b>Lab experiment efficiency</b><br/>via information-theoretic design", s_kpi_t)],
+            [Paragraph("0.36% left", s_kpi_n), Paragraph("<b>Signal left in AI black box</b><br/>(down 28× from 10.3%)", s_kpi_t)],
+        ]],
+        colWidths=[W_BODY / 3.0] * 3,
+    )
+    kpi.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(N_TINT)),
+        ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor(N_SILVER)),
+        ("INNERGRID", (0, 0), (-1, -1), 0.6, colors.HexColor(N_SILVER)),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    story.append(kpi)
+    story.append(Spacer(1, 8))
+
+    story.append(Paragraph("The Idea, in Plain Terms", s_h2))
     story.append(Paragraph(
-        "Per <font name='Courier'>GENERAL_LEARNING_PRINCIPLE.md</font> (commit <font name='Courier'>ced0af5</font>), emptying a neural adversary alone can bloat models, miss signals where black boxes are blind, or mis-calibrate uncertainty. Round 3 upgrades our DMS engine with four established principles:",
+        "Modern lab experiments measure how thousands of amino-acid mutations alter a protein's stability or binding. Deep neural networks predict these scores accurately, but rarely tell us <i>why</i>. Our framework—the <b>Adversarial Self-Abstractor</b>—turns that around in three simple steps:",
         s_body,
     ))
-    story.append(Paragraph("• <b>Bidirectional Expand ↔ Compress (§2.1, §2.5):</b> Score explicit two-part MDL bits <i>L(M) + L(D|M)</i> and run a mandatory refactoring/pruning pass (pair factoring/pruning + sparse δ<sub>i</sub>(a) pruning + masked fine-tuning) after every extraction pass.", s_bul))
-    story.append(Paragraph("• <b>Strictly Proper Heteroscedastic NLL (§2.3):</b> Calibrate log σ²(x) = s<sub>0</sub> + s<sub>1</sub>·4p(1−p) + s<sub>2</sub>·log(1+unc) on validation; gate on held-out bits/sample.", s_bul))
-    story.append(Paragraph("• <b>Noise-Floor Check + Escalated r<sub>BB_esc</sub> (§2.2):</b> Compare test MSE against replicate σ²<sub>noise</sub> and condition an escalated adversary on f<sub>bio</sub> latents + 3D burial + AA physics.", s_bul))
-    story.append(Paragraph("• <b>Exact Submodular Batch EIG (§2.7):</b> Maximize ½ log<sub>2</sub> det(I + σ<sup>−2</sup> G Σ<sub>0</sub> G<sup>T</sup>) + Model MI via Sherman-Morrison updates — chain-rule Fisher sensitivity ∂f/∂G emerges automatically.", s_bul))
+    story.append(Paragraph("<b>1. Start with simple physics:</b> Test a small menu of textbook biophysical hypotheses—from simple additive mutation effects to two- and three-state folding-and-binding equilibria.", s_bul))
+    story.append(Paragraph("<b>2. Ask an AI what the physics missed:</b> Train a flexible neural network purely on the physics model's mistakes. Wherever the AI still finds a pattern, extract that mechanism back into explicit physical equations.", s_bul))
+    story.append(Paragraph("<b>3. Simplify back down (prune):</b> Test whether every added parameter actually earns its keep. Remove redundant terms so we end up with the <i>shortest</i> physical law that leaves the AI empty.", s_bul))
 
-    story.append(Spacer(1, 2))
-    story.append(Image(str(f1), width=7.28 * inch, height=2.66 * inch))
+    story.append(Spacer(1, 4))
+    story.append(Image(str(f1), width=W_BODY, height=2.46 * inch))
     story.append(Paragraph(
-        "<b>Figure 1 | Bidirectional Expand → MDL Compress beats both neural black boxes on real human GRB2-SH3.</b> (A) Held-out unseen doubles (n=2,400): H1 (0.8324) → H2 (0.9001) → H3 (0.9067) → H5 Expanded (0.9096) → <b>H5 MDL-Compressed (0.9143)</b>, beating both f<sub>BB1</sub> CNN (0.9014) and f<sub>BB2</sub> Transformer (0.9133) while cutting residual black-box variance 28× (10.3% → 0.36%). (B) Synthetic 56-aa domain: H5 beats both black boxes by +0.061–0.078 on unseen triple-mutant extrapolation.",
+        "<b>Figure 1 | Emptying the AI black box into explicit protein physics.</b> <b>a</b>, Real human GRB2-SH3 protein (2,400 unseen double mutants): accuracy rises from simple additive effects (<i>r</i> = 0.832) through folding-and-binding thermodynamics to a pruned biophysical model (<b><i>r</i> = 0.914</b>) that surpasses both a CNN (0.901) and a Transformer (0.913), while unexplained variance left for the AI drops 28-fold (10.3% → 0.36%). <b>b</b>, On a synthetic 56-residue domain, explicit physics extrapolates far better than neural nets to unseen triple mutants (<i>r</i> = 0.952 vs 0.874–0.892).",
         s_cap,
     ))
 
     # ================================================================ PAGE 2
     story.append(PageBreak())
-    story.append(Paragraph("2. Real Human GRB2 C-SH3: 3D Structure vs. MDL Compression", s_h2))
+    story.append(Paragraph("Inside a Real Human Protein: Why Pruning Made Physics Smarter", s_h2))
     story.append(Paragraph(
-        "On Faure et al.'s 56-aa human GRB2 C-SH3 combinatorial DMS (879 train singles + 4,400 doubles; 1,355 val; 2,400 unseen test doubles), Round 2's r<sub>BB</sub>-extraction localized the 3D hydrophobic core, and Round 3's downward MDL pass tested which parameters genuinely pay their bit-cost.",
+        "When two mutations hit the same protein, their effects rarely add up linearly: once a protein falls apart, a second damaging mutation cannot break it much further. On a well-characterized human domain (<b>GRB2 C-SH3</b>; Faure et al., 2022), a simple additive model missed over 10% of the real signal. Adding folding-and-binding thermodynamics closed most of that gap immediately.",
         s_body,
     ))
-    story.append(Image(str(f2), width=7.28 * inch, height=2.67 * inch))
     story.append(Paragraph(
-        "<b>Figure 2 | Structural contact localization and probabilistic MDL compression on GRB2-SH3.</b> (A) 2VWF.pdb C<sub>β</sub> contact map (gray ≤ 8 Å) with Round 2's 8 r<sub>BB</sub>-extracted pairs: 7/8 are direct short-range 3D core contacts (3.88–7.47 Å: Y160–I183, L175–G203, V161–W194, A163–F177/R179/G180, W194–R207). (B) Heteroscedastic NLL beats homoscedastic NLL by 0.033–0.055 bits/sample at every stage; downward MDL pruning drops k<sub>eff</sub> from 3,040 → 2,256 (+4,572 bits saved) while cutting test NLL from −0.376 → <b>−0.440 bits/sample</b>.",
+        "Next came the biggest surprise of our study. Our loop first extracted 3D-contact pairs from the residual AI—recovering real hydrophobic-core contacts in the crystal structure—and then ran a <b>downward compression pass</b> to prune unneeded parameters. Removing 784 redundant weights didn't hurt accuracy; it actually <i>boosted</i> the physics model past both deep neural networks.",
+        s_body,
+    ))
+
+    story.append(Image(str(f2), width=W_BODY, height=2.46 * inch))
+    story.append(Paragraph(
+        "<b>Figure 2 | Structural contacts and probabilistic compression on human GRB2-SH3.</b> <b>a</b>, Crystal structure contact map (2VWF, gray ≤ 8 Å): 7 of 8 pairs flagged by the residual AI sit directly on short-range hydrophobic-core contacts (3.9–7.5 Å, including Y160–I183, L175–G203, and W194–R207). <b>b</b>, Measuring held-out surprise (negative log-likelihood; lower is better) shows that an adaptive noise model beats constant noise at every step, and pruning 784 parameters yields our sharpest probabilistic forecast (−0.44 bits/mutant).",
         s_cap,
     ))
 
     tbl_grb = [
-        ["Model (GRB2-SH3, 2,400 unseen doubles)", "k_eff", "Total MDL (bits)", "Val MSE", "Test r", "Test NLL (b/s)", "r_BB Left"],
-        ["f_BB1 (Dilated 1D CNN)", "—", "—", "—", "0.9014", "—", "—"],
-        ["f_BB2 (Mutation-Set Transformer)", "—", "—", "—", "0.9133", "—", "—"],
-        ["H1_additive (AA-physics + site ΔΔG)", "1,393", "7,407", "0.06729", "0.8324", "+0.0551", "10.26%"],
-        ["H2_two_state_boltzmann (U ↔ F)", "1,400", "5,984", "0.04524", "0.9001", "−0.3030", "2.37%"],
-        ["H3_three_state_fold_bind (sparse ΔΔG_b)", "2,791", "14,385", "0.04398", "0.9067", "−0.3443", "1.57%"],
-        ["H5_expanded (3-state + 12 r_BB pairs)", "3,040", "15,634", "0.04042", "0.9096", "−0.3760", "0.96%"],
-        ["<b>H5_mdl_compressed (pruned + masked FT)</b>", "<b>2,256</b>", "<b>11,062</b>", "<b>0.03481</b>", "<b>0.9143</b>", "<b>−0.4401</b>", "<b>0.36% (esc)</b>"],
+        ["Model on GRB2-SH3 (2,400 unseen doubles)", "Active params", "Held-out r", "Surprise (bits/mut)", "Left in AI"],
+        ["Deep CNN baseline (f_BB1)", "—", "0.9014", "—", "—"],
+        ["Mutation-set Transformer (f_BB2)", "—", "0.9133", "—", "—"],
+        ["Additive physics (H1)", "1,393", "0.8324", "+0.055", "10.3%"],
+        ["2-state Boltzmann folding (H2)", "1,400", "0.9001", "−0.303", "2.4%"],
+        ["3-state folding + binding (H3)", "2,791", "0.9067", "−0.344", "1.6%"],
+        ["Expanded 3-state + 12 AI pairs (H5)", "3,040", "0.9096", "−0.376", "1.0%"],
+        ["<b>Pruned 3-state physics (H5-MDL)</b>", "<b>2,256</b>", "<b>0.9143</b>", "<b>−0.440</b>", "<b>0.36%</b>"],
     ]
-    story.append(styled_table(tbl_grb, [2.42 * inch, 0.58 * inch, 0.92 * inch, 0.72 * inch, 0.68 * inch, 0.92 * inch, 1.06 * inch]))
-    story.append(Spacer(1, 7))
+    story.append(clean_table(tbl_grb, [2.85 * inch, 1.00 * inch, 0.95 * inch, 1.38 * inch, 1.00 * inch]))
+    story.append(Spacer(1, 9))
 
-    story.append(callout(
-        "TWO SURPRISING LESSONS FROM ROUND 3 ON REAL GRB2-SH3",
+    story.append(specialist_box(
+        "FOR SPECIALISTS — MECHANISTIC & MDL DISCOVERIES",
         [
-            "<b>1. Downward compression caught additive bloat &amp; crossed a reachability barrier:</b> Zeroing all 12 pairs changed val MSE by &lt;0.00004 while saving 1,636 bits; pruning weak δ<sub>i</sub>(a) &lt; 0.08 + masked fine-tuning then dropped val MSE from 0.0404 → <b>0.0348</b> and beat the Transformer (0.9143 vs 0.9133). Also note: crude Rissanen two-part MDL favored H2 (5,984 bits) over H5_compressed (11,062 bits), whereas held-out prequential NLL (−0.440 vs −0.303) decisively favored H5_compressed.",
-            "<b>2. Single-assay gauge degeneracy (2VWF chain B check):</b> Even with 0.9143 unseen-double accuracy, bPCA alone cannot separate ΔG<sub>fold</sub> from ΔG<sub>bind</sub> uniquely (0.53× ligand-interface enrichment) — proving why pairing bPCA with orthogonal abundance aPCA (Faure et al., <i>Nature</i> 2022) is physically necessary.",
+            "<b>Expand → Contract crossed a reachability barrier:</b> Zeroing all 12 pairwise matrices changed validation MSE by &lt;0.00004 (exposing additive bloat in the one-way ratchet), while pruning weak site deviations (|δ| &lt; 0.08) + masked fine-tuning dropped val MSE from 0.0404 → <b>0.0348</b> (+4,572 MDL bits saved; exact 95.4% 2σ calibration). Note that crude two-part Rissanen MDL favored H2 (5,984 bits) over H5-MDL (11,062 bits) at N = 5,279, whereas held-out prequential NLL (−0.440 vs −0.303) decisively selected H5-MDL.",
+            "<b>Why a second assay is physically required (2VWF chain B check):</b> Although 3-state H5-MDL reached <i>r</i> = 0.9143, binding-only DMS (bPCA) leaves ΔG<sub>fold</sub> and ΔG<sub>bind</sub> gauge-symmetric (0.53× enrichment at the 15 Gab2 peptide-contacting residues)—independently proving why orthogonal abundance + binding assays (aPCA + bPCA; Faure et al., 2022) are needed to identify binding sites uniquely.",
         ],
-        accent=C_CORAL,
-        bg="#FFF7ED",
     ))
 
     # ================================================================ PAGE 3
     story.append(PageBreak())
-    story.append(Paragraph("3. Real-Data Batch EIG Design &amp; Domainome 1.0 Noise-Floor Audit", s_h2))
+    story.append(Paragraph("Smarter Lab Experiments & Brand-New Human Proteins", s_h2))
     story.append(Paragraph(
-        "We tested §2.7 (Exact Submodular Batch EIG) on 100% real unqueried GRB2-SH3 doubles, and §2.2 (Replicate Noise-Floor Calibration + Escalated Adversary r<sub>BB_esc</sub>) on 6 completely unseen human TF homeodomains from Domainome 1.0.",
+        "A good scientific model should do more than explain old data: it should tell biologists <b>which mutants to test next</b> to learn the fastest, and it should <b>transfer to new human proteins</b> it has never seen before.",
         s_body,
     ))
-    story.append(Image(str(f3), width=7.28 * inch, height=2.58 * inch))
     story.append(Paragraph(
-        "<b>Figure 3 | Principled Batch EIG on real GRB2-SH3 and noise-floor audit on Domainome 1.0.</b> (A) Starting from 400 doubles (r=0.8671), adding +600 real experimental doubles via exact Laplace log-det Batch EIG (243.4 vs 94.9 random bits, 2.56×) jumps r to <b>0.8987</b> (+0.0316, 2.18× random, NLL −0.267 vs −0.187) — matching Round 2's hand-crafted Fisher+Div heuristic with zero ad-hoc tuning while also preserving black-box gains (f<sub>BB2</sub> +0.023 vs +0.024 random). (B) Domainome 1.0 PF00046: exact replicate noise sets Bayes ceiling r ≈ 0.815 (R² = 0.664) vs H1's 0.743 (R² = 0.542).",
+        "On GRB2-SH3, we simulated a real follow-up screen by picking 600 unmeasured double mutants from a held-out experimental pool. An early naive strategy failed because it chased \"dead\" unfolded mutants that carry little physical information. Switching to principled <b>Batch Expected Information Gain (Batch EIG)</b> automatically targeted the sensitive folding transition—delivering <b>2.2× the accuracy gain of random screening</b> and matching a 4.4× larger random dataset.",
+        s_body,
+    ))
+
+    story.append(Image(str(f3), width=W_BODY, height=2.42 * inch))
+    story.append(Paragraph(
+        "<b>Figure 3 | Real-data experimental design and generalization to unseen human proteins.</b> <b>a</b>, Starting from 400 GRB2-SH3 doubles (<i>r</i> = 0.867), adding 600 real mutants chosen by Batch EIG jumps accuracy to <b>0.899</b> (+0.032 vs +0.015 random; 2.56× higher theoretical information gain in bits) with zero hand-tuned heuristics. <b>b</b>, On Domainome 1.0 (29 human homeodomains; 6 completely unseen proteins held out), universal amino-acid physics (<i>r</i> = 0.743) beats both neural baselines, while the dashed line marks the lab measurement noise ceiling (<i>r</i> ≈ 0.815).",
         s_cap,
     ))
 
-    story.append(Paragraph("How Well Each GENERAL_LEARNING_PRINCIPLE.md Expansion Worked", s_h2))
+    story.append(Paragraph("Testing the Expanded Compression Principles: What Worked?", s_h2))
+    story.append(Paragraph(
+        "Following our repository audit (<font name='Courier'>GENERAL_LEARNING_PRINCIPLE.md</font>), we tested four formal upgrades to basic black-box whitening directly on real DMS data:",
+        s_body,
+    ))
+
     tbl_verdict = [
-        ["Expansion Tested (Round 3)", "Works?", "Quantitative Evidence (Real Data)", "Honest Limitation / Next Step"],
-        ["<b>§2.1 / §2.5</b> Two-Part MDL + Downward Compression", "<b>Yes — Huge win</b>", "GRB2-SH3: saved +4,572 bits, cut val MSE 0.0404 → 0.0348, test r 0.9096 → <b>0.9143</b> (beats CNN &amp; Transf.).", "Crude two-part MDL over-penalizes vs H2 at N=5k; use prequential/held-out NLL + pruning."],
-        ["<b>§2.3</b> Heteroscedastic Strictly Proper NLL", "<b>Yes — Clean win</b>", "Beats homoscedastic NLL by 0.033–0.055 b/s on every model; exact 95.4% 2σ coverage (ideal 95.4%).", "Variance model is post-hoc on val; joint heteroscedastic training can improve tails further."],
-        ["<b>§2.7</b> Submodular Laplace Batch EIG", "<b>Yes — Strong win</b>", "2.56× EIG bits; <b>+0.0316</b> vs +0.0145 random (2.18×); NLL −0.267 vs −0.187; preserves BB2 gain.", "Uses fixed 3D-contact basis; adding adaptive r_BB feature basis can unify EIG for both Bio &amp; BB."],
-        ["<b>§2.2</b> Noise-Floor Check + Escalated r_BB_esc", "<b>Yes — Diagnostic win</b>", "Exposed 12.2% gap above Domainome replicate σ²; caught 3.39% misspecification on H6 immediately.", "Even r_BB_esc read 0.0% on Domainome H1 — closing cross-homolog shift needs MSA/3D packing priors."],
+        ["Upgrade Tested", "Verdict", "What Happened on Real Data"],
+        ["<b>Downward MDL pruning</b><br/>(Expand → Contract)", "<b>Major win</b>", "Cut 784 redundant weights, saved +4,572 bits, and pushed GRB2-SH3 physics past both CNN &amp; Transformer (<i>r</i> = 0.9143)."],
+        ["<b>Adaptive noise (NLL)</b><br/>(Strictly proper scoring)", "<b>Clean win</b>", "Improved probabilistic accuracy by 0.033–0.055 bits/mutant on every model with exact 95.4% 2σ calibration."],
+        ["<b>Batch EIG design</b><br/>(Laplace log-det + MI)", "<b>Strong win</b>", "2.18× random gain on real GRB2-SH3 doubles (+0.032 vs +0.015) with zero ad-hoc heuristics, while keeping AI gains intact."],
+        ["<b>Noise-floor &amp; escalated AI</b><br/>(Adversary blind-spot test)", "<b>Sharp diagnostic</b>", "Exposed a 12.2% gap above measurement noise on unseen Domainome homeodomains—flagging a real cross-protein shift wall."],
     ]
-    story.append(styled_table(tbl_verdict, [1.58 * inch, 0.84 * inch, 2.55 * inch, 2.33 * inch], left_cols=(0, 1, 2, 3)))
+    story.append(clean_table(tbl_verdict, [1.65 * inch, 1.00 * inch, 4.53 * inch], left_cols=(0, 1, 2)))
 
     # ================================================================ PAGE 4
     story.append(PageBreak())
-    story.append(Paragraph("4. Complete Cross-Benchmark Summary (Zero-Leakage Held-Out Splits)", s_h2))
-    tbl_all = [
-        ["Benchmark", "Best Black Box", "Biophys Start", "Biophys Final", "r_BB Left", "Key Takeaway"],
-        ["Track 1: 56-aa Synthetic (dbl+triples)", "0.9040 (Transf.)", "0.8730 (H1)", "<b>0.9632 (H5)</b>", "0.01%", "+0.059 over BB; triples 0.952 vs 0.892"],
-        ["Track 2A: Real GRB2-SH3 (2,400 dbl)", "0.9133 (Transf.)", "0.8324 (H1)", "<b>0.9143 (H5c)</b>", "0.36% (esc)", "Beats BOTH BBs; −0.440 NLL; +4.6k bits"],
-        ["Track 2A Active: +600 real doubles", "0.8836 (rnd BB)", "0.8671 (base)", "<b>0.8987 (EIG)</b>", "1.69%", "2.18× random; zero heuristics; 2.56× EIG"],
-        ["Track 2B: Domainome PF00046 (6 unseen)", "0.7365 (Transf.)", "0.7431 (H1)", "<b>0.7431 (H1)</b>", "0.00% (esc)", "Beats both BBs; 12.2% domain-shift wall"],
-    ]
-    story.append(styled_table(tbl_all, [1.98 * inch, 0.96 * inch, 0.86 * inch, 0.90 * inch, 0.72 * inch, 1.88 * inch], left_cols=(0, 5)))
-
-    story.append(Paragraph("5. Collegial Prior Art (Post-Discovery Attribution, No Novelty Claims)", s_h2))
+    story.append(Paragraph("Open Boundaries & What Comes Next", s_h2))
     story.append(Paragraph(
-        "All biophysical hypotheses and residual extractors were derived from equilibrium statistical mechanics before literature consultation; every theoretical compression/design primitive is established prior art:",
+        "Honest scientific tools should clearly mark where they stop working. Our experiments across synthetic, intra-domain, and cross-protein datasets highlight three clear lessons:",
         s_body,
     ))
-    story.append(Paragraph("• <b>Protein DMS &amp; Biophysics:</b> Beltran et al. (Domainome 1.0, <i>Nature</i> 2025, Zenodo 14356805); Faure et al. (MoCHI / GRB2-SH3, <i>Nature</i> 2022); Tsuboyama et al. (Rocklin lab mega-scale folding, <i>Nature</i> 2023); Otwinowski et al. (<i>PNAS</i> 2018); Tareen et al. (MAVE-NN, 2022); Olson et al. (GB1, 2014); Marks et al. (2011) &amp; Hopf et al. (EVmutation, 2017).", s_bul))
-    story.append(Paragraph("• <b>MDL, Proper Scoring, &amp; Batch EIG:</b> Rissanen (1978); Barron, Rissanen &amp; Yu (1998); Grünwald (2007); Dawid (1984, prequential coding); Gneiting &amp; Raftery (2007, strictly proper scoring); Lindley (1956); Chaloner &amp; Verdinelli (1995); Houlsby et al. (2011); Kirsch et al. (BatchBALD, 2019); Platt (1964, Strong Inference).", s_bul))
+    story.append(Paragraph("<b>• Two regimes, detected automatically:</b> Inside one domain with double mutants (GRB2-SH3), nonlinear folding thermodynamics is essential. Across naturally evolved single-mutant homologs (Domainome homeodomains), evolution has already compensated baseline stability—so universal additive amino-acid physics beats both neural networks.", s_bul))
+    story.append(Paragraph("<b>• Why an empty AI isn't always the finish line:</b> On 6 unseen Domainome homeodomains, even an escalated AI conditioned on 3D burial and physics features found 0.0% extra signal above our additive model—yet replicate noise measurements prove 12.2% of real biological variance remains. Closing that cross-protein gap will likely require evolutionary sequence alignments (MSAs) or atomic 3D packing energies.", s_bul))
+    story.append(Paragraph("<b>• Compression is discovery, not just tidying up:</b> Without a downward pruning step, one-way model expansion accumulates unnecessary complexity. Pairing expansion with pruning and prequential log-loss gave both shorter models and better predictions.", s_bul))
 
-    story.append(Paragraph("6. Relevant Verbatim User Prompts", s_h2))
+    story.append(Paragraph("Credit to Prior Science (Collegial Attribution)", s_h2))
+    story.append(Paragraph(
+        "We derived our biophysical models from equilibrium statistical mechanics before consulting published recipes, and every compression/design method rests on established theory. We collegially credit closely related foundational work:",
+        s_body,
+    ))
+    story.append(Paragraph("<b>• Protein DMS &amp; thermodynamics:</b> Beltran et al. (Domainome 1.0, <i>Nature</i> 2025, Zenodo 14356805); Faure et al. (MoCHI / GRB2-SH3, <i>Nature</i> 2022); Tsuboyama et al. (Rocklin lab mega-scale folding, <i>Nature</i> 2023); Otwinowski et al. (<i>PNAS</i> 2018); Tareen et al. (MAVE-NN, 2022); Olson et al. (GB1, 2014); Marks et al. (2011) &amp; Hopf et al. (EVmutation, 2017).", s_bul))
+    story.append(Paragraph("<b>• Compression, scoring &amp; experimental design:</b> Rissanen (1978, MDL); Dawid (1984, prequential coding); Gneiting &amp; Raftery (2007, proper scoring); Lindley (1956), Houlsby et al. (2011) &amp; Kirsch et al. (BatchBALD, 2019); Platt (1964, Strong Inference).", s_bul))
+
+    story.append(Paragraph("Relevant User Prompts", s_h2))
     prompts = [
         "1. \"...build generative AI models, and biophysically based generative models in such a way that the AI model tries to: 1) detect errors made by or features lacking in the biophysical model, and then 2) agentically code and improve the biophysical model, and 3) advise which large-scale experiments would optimally improve both models...\"",
-        "2. \"...the overall frame is general way to distill from black box model to mechanistic model = whiten the black box and leave it empty (that is the mission here).\"",
-        "3. \"OK, and is the structure now flexible, so if I want to run it for DMS data on proteins, does it adapt well? should the model generate ensebles of biophysical models first when booting a new research area?\"",
-        "4. \"...I would think best would be indepedent discovery, with collegial rule, so if it discovers something already known, cite it in the report...\"",
-        "5. \"OK, can we now build some early stuff for the DMS on protein domains?\"",
-        "6. \"can you try a simple run using domainome dataset? or some other well structured dataset?\"",
-        "7. \"you, please run one more round to test if the self-abstraction principle works. then write short pdf report, for the DMS part, in style of Lehner and Rocklin labs, human readable, no dense prose please. Sign it and add the relevant prompts\"",
-        "8. \"look at the self-abstracting networks repo, is the principle listed under adversarial-self-abstractor the general learning principle, or does it need to be expanded to form a general optimally compressing learner / predictor\" / \"can you read the new additions from the other thread and redo 1 more round, report again. here, comment also if it works, and how well if yes\"",
+        "2. \"...distill from black box model to mechanistic model = whiten the black box and leave it empty (that is the mission here).\"",
+        "3. \"...I would think best would be indepedent discovery, with collegial rule, so if it discovers something already known, cite it in the report...\"",
+        "4. \"OK, can we now build some early stuff for the DMS on protein domains?\" / \"can you try a simple run using domainome dataset? or some other well structured dataset?\"",
+        "5. \"look at the self-abstracting networks repo, is the principle listed under adversarial-self-abstractor the general learning principle, or does it need to be expanded to form a general optimally compressing learner / predictor\"",
+        "6. \"can you read the new additions from the other thread and redo 1 more round, report again. here, comment also if it works, and how well if yes\"",
+        "7. \"can you write the report in less dense prose, so that a general reader would understand the main points, and a specialist the new discoveries? add this to the repo instructions for reports, I like 3 or 4 page PDF with this structure, figures in Nature style. redo the pdf please\"",
     ]
-    for p in prompts:
-        story.append(Paragraph(p, s_prompt))
+    p_box = Table([[[Paragraph(p, s_prompt) for p in prompts]]], colWidths=[W_BODY])
+    p_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+        ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor(N_SILVER)),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    story.append(p_box)
 
-    story.append(Spacer(1, 6))
-    story.append(HRFlowable(width="100%", thickness=0.8, color=colors.HexColor(C_SLATE), spaceAfter=5))
+    story.append(Spacer(1, 10))
+    story.append(HRFlowable(width="100%", thickness=0.8, color=colors.HexColor(N_INK), spaceAfter=6))
     sig_tbl = Table(
         [[
             Paragraph(
                 "<b>Signed:</b> Antigravity Agent (Google DeepMind) — <i>Adversarial Self-Abstractor</i><br/>"
-                "<b>Repository &amp; Branch:</b> <font name='Courier'>self-abstracting-networks</font> / <font name='Courier'>adversarial-self-abstractor</font><br/>"
+                "<b>Repository / Branch:</b> <font name='Courier'>self-abstracting-networks</font> / <font name='Courier'>adversarial-self-abstractor</font><br/>"
                 "<b>Date:</b> 2026-12-28   •   <b>Hardware:</b> NVIDIA GeForce RTX 3060 (PyTorch 2.8 + CUDA)",
                 s_sig,
             ),
@@ -484,7 +537,7 @@ def build_pdf(out_pdf: Path, runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
                 s_sig,
             ),
         ]],
-        colWidths=[4.38 * inch, 2.92 * inch],
+        colWidths=[4.32 * inch, 2.86 * inch],
     )
     sig_tbl.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -494,7 +547,7 @@ def build_pdf(out_pdf: Path, runs_dir: Path, pdb_2vwf: Path, fig_dir: Path):
     story.append(sig_tbl)
 
     doc.build(story)
-    print(f"Built Round 3 PDF report: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
+    print(f"Built airy Nature-style 4-page PDF report: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

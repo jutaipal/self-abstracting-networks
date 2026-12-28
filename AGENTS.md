@@ -60,3 +60,16 @@ The purpose of these instructions is to preserve scientific reproducibility and 
 - Preserve intermediate results through incremental commits. Conduct new research on separate branches, leaving `main` unchanged unless explicitly authorised.
 - Distinguish demonstrated results, theoretical predictions and speculation.
 - Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
+
+## Research reports (PDF format and style)
+
+When producing a PDF summary report for a completed study or milestone, follow this default structure unless the user specifies otherwise:
+
+- **Length and pacing:** Target a **3–4 page PDF** research brief with generous whitespace and no dense walls of prose (short 2–3 sentence section leads, airy line spacing, compact scannable tables, and 1–2 line bullets).
+- **Two-layer readability (general reader + specialist):**
+  - Open each section with plain-English sentences that any scientifically literate reader can follow without jargon or acronym chains (what the biological/scientific question is, what we did, and why the result matters).
+  - Put exact quantitative metrics, mathematical/MDL formulations, nuanced caveats, and negative findings in compact tables or clearly labeled **"For Specialists"** callout boxes rather than burying them inside dense paragraphs.
+- **Nature-style figures:**
+  - Bold lowercase panel labels (`a`, `b`, `c`) placed cleanly at the top-left of each panel.
+  - Clean sans-serif typography (`Helvetica`/`Arial`/`DejaVu Sans`), thin left/bottom axes only (no top/right spines, outward ticks), colorblind-safe muted scientific palette (e.g., *Nature*/Okabe–Ito blue, vermilion, bluish-green, amber, slate), direct labels with zero overlapping text, and concise self-contained legends.
+- **Provenance and verification:** Include collegial prior-art citations (without claiming novelty for established theory), relevant verbatim user prompts, data provenance/hashes, and a signature block (model/agent, repository/branch, date, hardware). Always visually inspect every rendered page of the PDF before committing.
