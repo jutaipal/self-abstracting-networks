@@ -38,7 +38,7 @@ SLATE = "#64748b"
 plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial"]
 
 
-def new_slide(slide_num, total=6, title="", subtitle=""):
+def new_slide(slide_num, total=6, title="", subtitle="", refs=""):
     fig = plt.figure(figsize=(13.333, 7.5), dpi=180)
     fig.patch.set_facecolor(BG)
     ax = fig.add_axes([0, 0, 1, 1])
@@ -54,11 +54,15 @@ def new_slide(slide_num, total=6, title="", subtitle=""):
         ax.text(0.65, 7.72, subtitle, fontsize=11.5, color=MUTED, va="center", ha="left")
         ax.plot([0.65, 15.35], [7.38, 7.38], color=BORDER, lw=1.0)
 
-    # Subtle footer
-    ax.plot([0.65, 15.35], [0.58, 0.58], color="#e2e8f0", lw=0.8)
-    ax.text(0.65, 0.30, "autoseed_graph v0.1.7  ·  Recurring Circuit Modules in Biological Brains vs. Trained AI",
-            fontsize=8.5, color=SLATE, va="center", ha="left")
-    ax.text(15.35, 0.30, f"{slide_num} / {total}", fontsize=8.8, fontweight="bold", color=SLATE, va="center", ha="right")
+    # Bottom references strip (above thin footer divider)
+    if refs:
+        ax.text(0.65, 0.78, refs, fontsize=7.3, color=SLATE, va="center", ha="left", linespacing=1.22)
+
+    # Subtle signed footer
+    ax.plot([0.65, 15.35], [0.50, 0.50], color="#e2e8f0", lw=0.8)
+    ax.text(0.65, 0.25, "Jussi Taipale  ·  autoseed_graph v0.1.7 (github.com/jutaipal/autoseed_graph)  ·  Prepared with Antigravity AI",
+            fontsize=8.1, color=SLATE, va="center", ha="left")
+    ax.text(15.35, 0.25, f"{slide_num} / {total}", fontsize=8.6, fontweight="bold", color=SLATE, va="center", ha="right")
     return fig, ax
 
 
@@ -91,13 +95,20 @@ def node_circle(ax, x, y, r, label, sub="", color=BLUE, fontsize=9.2, subsize=7.
 
 
 def slide_1():
-    fig, ax = new_slide(1, 6)
+    fig, ax = new_slide(
+        1, 6,
+        refs="References: Nitta et al. (2015) eLife [Autoseed]; Cook et al. (2019) Nature [C. elegans]; Winding et al. (2023) Science [larval Drosophila];\n"
+             "Dorkenwald et al. (2024) & Schlegel et al. (2024) Nature [FlyWire v783]; Eckstein et al. (2024) Cell [neurotransmitters].",
+    )
     # Hero title block
-    ax.text(0.8, 7.65, "BIOLOGICAL NETWORKS  ·  COMPUTATIONAL DISCOVERY", fontsize=10.5, fontweight="bold", color=BLUE)
-    ax.text(0.8, 6.75, "Finding Reusable Circuit Modules\nin Animal Brains — and Testing AI",
+    ax.text(0.8, 7.82, "BIOLOGICAL NETWORKS  ·  COMPUTATIONAL DISCOVERY", fontsize=10.5, fontweight="bold", color=BLUE)
+    ax.text(0.8, 6.90, "Finding Reusable Circuit Modules\nin Animal Brains — and Testing AI",
             fontsize=29, fontweight="bold", color=INK, va="center", linespacing=1.18)
-    ax.text(0.8, 5.45, "Generalising DNA motif discovery (Autoseed) from 1D sequences to whole-brain wiring diagrams",
+    ax.text(0.8, 5.66, "Generalising DNA motif discovery (Autoseed) from 1D sequences to whole-brain wiring diagrams",
             fontsize=13.5, color=MUTED, va="center")
+    # Author & repo signature line
+    ax.text(0.8, 5.14, "Jussi Taipale   ·   github.com/jutaipal/autoseed_graph   ·   github.com/jutaipal/self-abstracting-networks   ·   Dec 2026 (with Antigravity AI)",
+            fontsize=9.6, fontweight="bold", color=SLATE, va="center")
 
     # 3-step visual analogy cards
     # Card 1: DNA
@@ -151,6 +162,8 @@ def slide_2():
         2, 6,
         title="Why Finding True Circuit Motifs Is Tricky — And How We Solved It",
         subtitle="Three statistical traps that fool standard graph-motif searches, and our solutions in autoseed_graph v0.1.7",
+        refs="References: Milo et al. (2002) Science; Maslov & Sneppen (2002) Science; Bringmann & Nijssen (2008) [MNI support]; Nitta et al. (2015) eLife;\n"
+             "Toivonen et al. (2020) Genome Res. [Autoseed]; github.com/jutaipal/motifscan & github.com/jutaipal/autoseed_graph (v0.1.7).",
     )
 
     traps = [
@@ -182,18 +195,18 @@ def slide_2():
 
     for idx, (hdr, col, soft, ec, p1, p2, fhdr, ftxt) in enumerate(traps):
         x = 0.65 + idx * 4.98
-        card(ax, x, 2.38, 4.72, 4.65, fc="white", ec=ec, lw=1.6)
-        ax.add_patch(FancyBboxPatch((x, 6.38), 4.72, 0.65, boxstyle="round,pad=0.04,rounding_size=0.16",
+        card(ax, x, 2.52, 4.72, 4.55, fc="white", ec=ec, lw=1.6)
+        ax.add_patch(FancyBboxPatch((x, 6.42), 4.72, 0.65, boxstyle="round,pad=0.04,rounding_size=0.16",
                                     facecolor=soft, edgecolor="none", zorder=2))
-        ax.text(x + 0.22, 6.70, hdr, fontsize=12.5, fontweight="bold", color=col, va="center", zorder=3)
-        ax.text(x + 0.22, 6.08, p1, fontsize=9.8, fontweight="bold", color=INK, va="top", linespacing=1.32)
-        ax.text(x + 0.22, 4.98, p2, fontsize=9.5, color=MUTED, va="top", linespacing=1.32)
-        ax.plot([x + 0.22, x + 4.50], [3.85, 3.85], color="#e2e8f0", lw=1.0)
-        ax.text(x + 0.22, 3.62, fhdr, fontsize=10.5, fontweight="bold", color=GREEN, va="top")
-        ax.text(x + 0.22, 3.24, ftxt, fontsize=9.5, color=INK, va="top", linespacing=1.32)
+        ax.text(x + 0.22, 6.74, hdr, fontsize=12.5, fontweight="bold", color=col, va="center", zorder=3)
+        ax.text(x + 0.22, 6.14, p1, fontsize=9.8, fontweight="bold", color=INK, va="top", linespacing=1.30)
+        ax.text(x + 0.22, 5.06, p2, fontsize=9.5, color=MUTED, va="top", linespacing=1.30)
+        ax.plot([x + 0.22, x + 4.50], [3.95, 3.95], color="#e2e8f0", lw=1.0)
+        ax.text(x + 0.22, 3.74, fhdr, fontsize=10.5, fontweight="bold", color=GREEN, va="top")
+        ax.text(x + 0.22, 3.36, ftxt, fontsize=9.5, color=INK, va="top", linespacing=1.30)
 
     # Bottom pipeline bar
-    card(ax, 0.65, 0.90, 14.70, 1.15, fc=LIGHT, ec=BORDER, lw=1.2)
+    card(ax, 0.65, 1.15, 14.70, 1.08, fc=LIGHT, ec=BORDER, lw=1.2)
     steps = [
         ("1. Find clean core", "3–5 cells\n(no hitchhikers)"),
         ("2. Freeze core wires", "Rewire external\nnetwork 99×"),
@@ -203,10 +216,10 @@ def slide_2():
     ]
     for i, (st, sd) in enumerate(steps):
         sx = 0.95 + i * 2.92
-        ax.text(sx, 1.66, st, fontsize=9.8, fontweight="bold", color=BLUE, va="center")
-        ax.text(sx, 1.22, sd, fontsize=8.6, color=MUTED, va="center", linespacing=1.2)
+        ax.text(sx, 1.88, st, fontsize=9.8, fontweight="bold", color=BLUE, va="center")
+        ax.text(sx, 1.44, sd, fontsize=8.6, color=MUTED, va="center", linespacing=1.2)
         if i < 4:
-            arrow(ax, sx + 2.38, 1.48, sx + 2.78, 1.48, color=SLATE, lw=1.8, shrink=2)
+            arrow(ax, sx + 2.38, 1.70, sx + 2.78, 1.70, color=SLATE, lw=1.8, shrink=2)
     return fig
 
 
@@ -215,10 +228,12 @@ def slide_3():
         3, 6,
         title="Proof It Works: Zero False Positives, Full Recovery Under Noise",
         subtitle="Before trusting any biological discovery, we stress-tested the algorithm on synthetic benchmarks and strict controls",
+        refs="References: Winding et al. (2023) Science [93 larval level_7_clusters & exact L/R neuron pairs]; Schlegel et al. (2024) Nature [196 FlyWire\n"
+             "hemilineages]; Dorkenwald et al. (2024) Nature; validation suite: autoseed_graph/tests/check_pwm_grow.py & check_independent.py.",
     )
 
     # Left: Bar chart embedded cleanly (plenty of left margin for y-labels)
-    ax_bar = fig.add_axes([0.195, 0.18, 0.365, 0.56])
+    ax_bar = fig.add_axes([0.195, 0.21, 0.365, 0.54])
     cats = [
         "Random network + hubs\n(0 planted extensions)",
         "6 trained AI networks\n(seeded on top triad)",
@@ -280,10 +295,10 @@ def slide_3():
         ),
     ]
     for i, (t, col, soft, ec, body) in enumerate(checks):
-        cy = 5.20 - i * 2.02
-        card(ax, 9.35, cy, 5.95, 1.78, fc=soft, ec=ec, lw=1.3)
+        cy = 5.30 - i * 1.98
+        card(ax, 9.35, cy, 5.95, 1.76, fc=soft, ec=ec, lw=1.3)
         ax.text(9.60, cy + 1.46, t, fontsize=11.0, fontweight="bold", color=col, va="center")
-        ax.text(9.60, cy + 1.12, body, fontsize=9.2, color=INK, va="top", linespacing=1.32)
+        ax.text(9.60, cy + 1.12, body, fontsize=9.1, color=INK, va="top", linespacing=1.30)
     return fig
 
 
@@ -292,10 +307,12 @@ def slide_4():
         4, 6,
         title="Animal Brains Are Built From Circuit Modules — Trained AI Networks Are Not",
         subtitle="Direct comparison of whole biological connectomes vs. 32 matched trained recurrent neural networks (RNNs)",
+        refs="References: Cook et al. (2019) Nature; Winding et al. (2023) Science; Dorkenwald et al. (2024) Nature; Zador (2019) Nat. Commun.\n"
+             "[genomic bottleneck hypothesis]; Song et al. (2016) PLoS Comput. Biol. [Dale's-law RNNs].",
     )
 
     # Top half: clean comparison chart (panel left) + structured RNN controls (panel right)
-    ax_c = fig.add_axes([0.195, 0.28, 0.365, 0.47])
+    ax_c = fig.add_axes([0.195, 0.29, 0.365, 0.46])
     systems = [
         "AI: Standard RNNs (24)",
         "AI: Sparse+Dale+Spatial (8)",
@@ -337,9 +354,9 @@ def slide_4():
     ax_c.grid(axis="x", linestyle=":", alpha=0.45)
 
     # Right side: Why the contrast matters
-    card(ax, 9.25, 4.15, 6.05, 2.90, fc=RED_SOFT, ec="#fca5a5", lw=1.4)
-    ax.text(9.50, 6.72, "Even 'Biologically Constrained' AI Lacks Motifs", fontsize=11.5, fontweight="bold", color=RED)
-    ax.text(9.50, 6.30,
+    card(ax, 9.25, 4.22, 6.05, 2.86, fc=RED_SOFT, ec="#fca5a5", lw=1.4)
+    ax.text(9.50, 6.76, "Even 'Biologically Constrained' AI Lacks Motifs", fontsize=11.5, fontweight="bold", color=RED)
+    ax.text(9.50, 6.34,
             "We trained artificial neural networks with:\n"
             "  • L1 sparsity (encouraging few, strong wires)\n"
             "  • Dale's law (strict excitatory vs. inhibitory cells)\n"
@@ -347,23 +364,23 @@ def slide_4():
             "  • Spatial + Dale combined\n\n"
             "Result: 0 / 32 AI networks formed recurring ≥4-cell\n"
             "circuit motifs, and 0 / 6 grew past 3 cells under grow_pwm.",
-            fontsize=9.4, color=INK, va="top", linespacing=1.35)
+            fontsize=9.3, color=INK, va="top", linespacing=1.34)
 
-    card(ax, 9.25, 1.10, 6.05, 2.75, fc=BLUE_SOFT, ec="#93c5fd", lw=1.4)
-    ax.text(9.50, 3.52, "Why Do Real Brains Have Them?", fontsize=11.5, fontweight="bold", color=BLUE)
-    ax.text(9.50, 3.10,
+    card(ax, 9.25, 1.22, 6.05, 2.72, fc=BLUE_SOFT, ec="#93c5fd", lw=1.4)
+    ax.text(9.50, 3.62, "Why Do Real Brains Have Them?", fontsize=11.5, fontweight="bold", color=BLUE)
+    ax.text(9.50, 3.20,
             "A fruit fly genome has ~14,000 genes — far too few to\n"
             "specify 16.8 million synapses one by one.\n\n"
             "Evolution solves this via developmental compression:\n"
             "reusing compact, genetically encoded circuit subroutines\n"
             "(filters, pipelines, compasses) across the brain.\n"
             "Gradient descent in AI has no such genome bottleneck.",
-            fontsize=9.4, color=INK, va="top", linespacing=1.35)
+            fontsize=9.3, color=INK, va="top", linespacing=1.34)
 
     # Bottom highlight strip on left
-    card(ax, 0.70, 1.05, 8.20, 0.72, fc=LIGHT, ec=BORDER, lw=1.0)
-    ax.text(4.80, 1.41, "Takeaway: Standard AI uses distributed, unique weights — not repeated micro-circuits.",
-            ha="center", va="center", fontsize=9.3, fontweight="bold", color=INK)
+    card(ax, 0.70, 1.22, 8.20, 0.64, fc=LIGHT, ec=BORDER, lw=1.0)
+    ax.text(4.80, 1.54, "Takeaway: Standard AI uses distributed, unique weights — not repeated micro-circuits.",
+            ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
     return fig
 
 
@@ -372,6 +389,8 @@ def slide_5():
         5, 6,
         title="Three Real Circuits Discovered Blindly in the Adult Fly Brain",
         subtitle="Recovered purely from wiring topology & +/- neurotransmitter sign — zero prior neuroanatomy",
+        refs="References: Mangan & Alon (2003) PNAS & Alon (2007) Nat. Rev. Genet. [IFFL]; Bates et al. (2020) Curr. Biol. [olfactory LH]; Turner-Evans\n"
+             "et al. (2017) & Hulse et al. (2021) eLife [central-complex ring attractor]; Dorkenwald et al. (2024) & Schlegel et al. (2024) Nature.",
     )
 
     # Legend pill at top-right (well clear of subtitle!)
@@ -380,7 +399,7 @@ def slide_5():
             ha="center", va="center", fontsize=8.2, fontweight="bold", color=INK)
 
     # Panel 1: Brain-wide Gain & Noise Filter (#1 motif)
-    card(ax, 0.65, 1.05, 4.70, 6.05, fc="white", ec=BORDER, lw=1.4)
+    card(ax, 0.65, 1.22, 4.70, 5.88, fc="white", ec=BORDER, lw=1.4)
     ax.add_patch(FancyBboxPatch((0.65, 6.45), 4.70, 0.65, boxstyle="round,pad=0.04,rounding_size=0.15",
                                 facecolor=RED_SOFT, edgecolor="none", zorder=2))
     ax.text(0.88, 6.78, "1. Brain-Wide Gain Control (#1 Hit)", fontsize=11.3, fontweight="bold", color=RED, va="center", zorder=3)
@@ -405,7 +424,7 @@ def slide_5():
             fontsize=9.1, color=MUTED, va="top", linespacing=1.32)
 
     # Panel 2: 3-Stage Smell Pipeline (8 roles)
-    card(ax, 5.65, 1.05, 4.70, 6.05, fc="white", ec=BORDER, lw=1.4)
+    card(ax, 5.65, 1.22, 4.70, 5.88, fc="white", ec=BORDER, lw=1.4)
     ax.add_patch(FancyBboxPatch((5.65, 6.45), 4.70, 0.65, boxstyle="round,pad=0.04,rounding_size=0.15",
                                 facecolor=BLUE_SOFT, edgecolor="none", zorder=2))
     ax.text(5.88, 6.78, "2. 3-Stage Smell Pipeline (8 Roles)", fontsize=11.3, fontweight="bold", color=BLUE, va="center", zorder=3)
@@ -440,7 +459,7 @@ def slide_5():
             fontsize=9.1, color=MUTED, va="top", linespacing=1.32)
 
     # Panel 3: Internal Compass Ring (7 roles)
-    card(ax, 10.65, 1.05, 4.70, 6.05, fc="white", ec=BORDER, lw=1.4)
+    card(ax, 10.65, 1.22, 4.70, 5.88, fc="white", ec=BORDER, lw=1.4)
     ax.add_patch(FancyBboxPatch((10.65, 6.45), 4.70, 0.65, boxstyle="round,pad=0.04,rounding_size=0.15",
                                 facecolor=GREEN_SOFT, edgecolor="none", zorder=2))
     ax.text(10.88, 6.78, "3. Internal Compass Ring (7 Roles)", fontsize=11.3, fontweight="bold", color=GREEN, va="center", zorder=3)
@@ -483,6 +502,8 @@ def slide_6():
         6, 6,
         title="Big-Picture Takeaway: Brains Use ~6–8-Role Reusable Subroutines",
         subtitle="Removing the exact-matching barrier reveals a natural scale for biological circuit motifs",
+        refs="References: Milo et al. (2002) Science; Alon (2007) Nat. Rev. Genet.; Nitta et al. (2015) eLife; Zador (2019) Nat. Commun.; Winding et al.\n"
+             "(2023) Science; Dorkenwald et al. (2024) & Schlegel et al. (2024) Nature; Code & data: github.com/jutaipal/autoseed_graph.",
     )
 
     # Visual scale diagram across the top half
@@ -522,10 +543,10 @@ def slide_6():
     ]
     for i, (th, tc, tb) in enumerate(takeaways):
         tx = 0.65 + i * 4.98
-        card(ax, tx, 1.05, 4.72, 2.95, fc="white", ec=BORDER, lw=1.3)
+        card(ax, tx, 1.22, 4.72, 2.78, fc="white", ec=BORDER, lw=1.3)
         ax.add_patch(Rectangle((tx + 0.04, 3.90), 4.64, 0.10, facecolor=tc, edgecolor="none", zorder=3))
         ax.text(tx + 0.24, 3.55, th, fontsize=12.0, fontweight="bold", color=tc, va="center")
-        ax.text(tx + 0.24, 3.12, tb, fontsize=9.9, color=INK, va="top", linespacing=1.42)
+        ax.text(tx + 0.24, 3.12, tb, fontsize=9.9, color=INK, va="top", linespacing=1.40)
     return fig
 
 
