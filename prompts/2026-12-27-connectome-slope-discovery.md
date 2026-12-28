@@ -116,3 +116,12 @@
 > OK, add the link, few words or one sentence
 
 - **Resulting commit:** `self-abstracting-networks` `main`: `0c45823` (added index links to `connectome-extension` and `jutaipal/autoseed_graph` in `README.md`)
+
+26. `2026-12-28T12:41:18Z`
+> can we now look into grns? or should we try to expand the autoseed paradigm to arbitrary isometrically expanding forms (make it scale invariant)?
+
+27. `2026-12-28T12:45:35Z` / `12:50:39Z`
+> maybe the theory first, our grns are still bit under development and we would need access to that data. I would like to try both your directions. i.e. can autoseed find parts of cats in images, or whatever you think is potentially the easiest use case, and whether we can find hierarchical structures (should we analyse CPU wirings for that?
+> OK, please go on, commit the plan and objective in the spirit of our repos
+
+- **Branch & Mission commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `c3b850f` (`scale_hierarchy/MISSION.md`)
