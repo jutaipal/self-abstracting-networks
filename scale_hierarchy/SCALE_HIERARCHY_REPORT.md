@@ -427,20 +427,62 @@ Applying **Non-Subtractive Shoulder Ascent** in `RI-MWS` space (`bw = 0.26, n_nu
 
 ---
 
+## Track L: Canonical `self-abstracting-networks` Vision Benchmark (Catastrophic Error, Zero-Homology, Clutter & Rare Mechanisms)
+
+To evaluate our vision models on the exact scientific axes defined in the main `self-abstracting-networks` repository (`README.md` objectives **B1, B2, B3**, **Zero-Homology splits**, **Catastrophic Error Rate**, **Tail-95% NLL**, **Brier**, **ECE**, and **3-seed data-efficiency curves**), `scale_hierarchy/run_track_l_san_benchmark.py` benchmarks all five model families (`CNN-Std` `241,089`p, `CNN-Compact` `22,501`p, zero-NN `RI-MWS Raw` `85`p, zero-NN `MM-MWS-AS MDL` `17`p, and `Helper (CNN+MWS Gate)`) under a strict **Zero-Homology Unseen-Breed Split**:
+
+- **Zero-Homology Split:** Train (`480`) + Val (`160`) + Homologous Test (`160`) contain 8 cat breeds and 21 dog breeds; **Novel-Breed Test (`240`)** consists solely of **4 completely unseen cat breeds** (including the **hairless `Sphynx`**, `n=33`) and **4 completely unseen dog breeds**.
+
+### 1. 3-Seed Data-Efficiency Learning Curves (Unseen-Breed ROC-AUC)
+
+| `N_train` | `CNN-Std` (`241k`p) | `CNN-Compact` (`22.5k`p) | `RI-MWS Raw` (`85`p, 0 NN) | `MM-MWS-AS MDL` (`17`p, 0 NN) |
+|---|---:|---:|---:|---:|
+| **`40`** | `0.608 ± 0.063` | `0.550 ± 0.085` | **`0.720 ± 0.024`** (`+0.112`) | `0.671 ± 0.029` (`+0.063`) |
+| **`100`** | `0.603 ± 0.075` | `0.672 ± 0.021` | `0.716 ± 0.011` (`+0.113`) | **`0.728 ± 0.018`** (`+0.125`) |
+| **`200`** | `0.731 ± 0.066` | `0.732 ± 0.032` | **`0.758 ± 0.024`** | `0.734 ± 0.022` |
+| **`480`** | **`0.814 ± 0.014`** | `0.791 ± 0.006` | `0.807 ± 0.000` | `0.779 ± 0.001` |
+
+In the low-data regime (`N=40–100`), zero-NN `RI-MWS` and `17`-parameter `MM-MWS-AS MDL` outperform `CNN-Std` by **`+0.112` to `+0.125` AUC** on unseen breeds with **3×–4× lower seed-to-seed variance**. At `N=480`, `CNN-Std` edges ahead by `+0.007` over `RI-MWS Raw`, while combining them in `Helper (CNN+MWS Gate)` lifts unseen-breed AUC to **`0.846`** (`+0.032` above `CNN-Std`) and homologous AUC to **`0.905`**.
+
+### 2. Catastrophic Error (`|y - p| > 0.85` & `> 0.95`), Tail-95% NLL & Calibration (`SAN_VISION_BENCHMARK_SCOREBOARD.tsv`)
+
+| Condition | Model | ROC-AUC | NLL | Tail-95% NLL | Brier | ECE | CatErr `>0.85` | CatErr `>0.95` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Homologous Clean** | `CNN-Std` / `MM-MWS-MDL` / `Helper` | `0.898` / `0.893` / **`0.905`** | `0.408` / `0.452` / **`0.400`** | `1.564` / **`1.127`** / `1.340` | `0.131` / `0.141` / **`0.127`** | `0.064` / `0.130` / `0.077` | `2.5%` / **`0.6%`** / `2.5%` | `0.0%` / `0.0%` / `0.0%` |
+| **Novel-Breed Clean** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` / `Helper` | `0.814` / `0.808` / `0.778` / **`0.846`** | `0.554` / `0.537` / `0.565` / **`0.492`** | `1.860` / `1.378` / **`1.309`** / `1.552` | `0.179` / `0.179` / `0.192` / **`0.162`** | `0.090` / `0.105` / **`0.043`** / `0.072` | `5.0%` / `1.7%` / **`0.4%`** / `2.5%` | `1.3%` / `0.8%` / **`0.0%`** / `0.4%` |
+| **Unseen Hairless Sphynx (`n=33`)** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` / `Helper` | Recall: `63.6%` / `78.8%` / **`84.8%`** / `78.8%` | — | — | — | — | `12.1%` / **`0.0%`** / **`0.0%`** / `3.0%` | — |
+| **Novel Fog `f=0.55`** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` / `Helper` | `0.680` / **`0.814`** / `0.754` / `0.716` | `0.656` / **`0.560`** / `0.604` / `0.629` | `1.294` / **`1.066`** / `1.523` / `1.255` | `0.229` / **`0.188`** / `0.205` / `0.218` | `0.111` / `0.093` / **`0.091`** / `0.104` | `2.1%` / **`0.4%`** / `1.3%` / `0.8%` | `0.4%` / **`0.0%`** / `0.4%` / **`0.0%`** |
+| **Novel Rot `90°`** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` / `Helper` | `0.574` / **`0.801`** / `0.772` / `0.704` | `0.863` / **`0.539`** / `0.573` / `0.653` | `2.359` / `1.420` / **`1.338`** / `1.824` | `0.303` / **`0.181`** / `0.195` / `0.229` | `0.244` / `0.081` / **`0.046`** / `0.145` | `11.3%` / `1.3%` / **`0.4%`** / `3.8%` | `2.5%` / `0.4%` / **`0.0%`** / `0.4%` |
+| **Novel PGD `ε=0.02`** | `CNN-Std` / `CNN-Cmp` / `MWS-Raw` / `MWS-MDL` / `Helper` | `0.000` / `0.000` / `0.673` / **`0.692`** / `0.539` | `12.72` / `5.45` / `0.666` / **`0.634`** / `3.120` | `13.82` / `7.39` / `1.527` / **`1.356`** / `11.92` | `1.000` / `0.978` / `0.233` / **`0.222`** / `0.354` | `1.000` / `0.989` / `0.125` / **`0.060`** / `0.390` | `100%` / `99.6%` / `1.7%` / **`1.3%`** / `25.0%` | `100%` / `93.3%` / `0.8%` / **`0.0%`** / `25.0%` |
+| **Novel PGD `ε=0.04`** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` | `0.000` / `0.489` / **`0.599`** | `13.80` / `0.857` / **`0.766`** | `13.82` / `2.184` / **`1.668`** | `1.000` / `0.305` / **`0.280`** | `1.000` / `0.210` / **`0.198`** | `100%` / `8.3%` / **`2.5%`** | `100%` / `0.8%` / **`0.0%`** |
+| **Novel Fog `f=0.88` *(failure mode)*** | `CNN-Std` / `MWS-Raw` / `MWS-MDL` | `0.572` / **`0.753`** / `0.409` | `0.905` / **`0.689`** / `1.065` | `1.711` / **`1.264`** / `2.653` | `0.336` / **`0.248`** / `0.366` | `0.297` / **`0.160`** / `0.298` | `0.0%` / **`0.0%`** / `26.7%` | `0.0%` / `0.0%` / `0.0%` |
+| **Novel Noise `σ=0.15` *(failure mode)*** | `CNN-Std` / `CNN-Cmp` / `MWS-Raw` / `MWS-MDL` | `0.503` / `0.507` / **`0.678`** / `0.544` | `1.566` / **`1.002`** / `1.359` / `1.588` | `4.562` / **`2.680`** / `3.510` / `3.442` | `0.427` / **`0.349`** / `0.421` / `0.456` | `0.411` / **`0.303`** / `0.429` / `0.456` | `41.7%` / **`21.7%`** / `45.0%` / `49.6%` | `28.3%` / **`1.7%`** / `16.3%` / `37.5%` |
+
+- **Massive Catastrophic-Error Reduction:** On clean unseen breeds, `MM-MWS-AS MDL` cuts confident catastrophic errors (`|y-p|>0.85`) **12.5×** (`0.4%` vs `CNN-Std 5.0%`, `0.0%` at `>0.95`) with the best calibration (`ECE = 0.043`). On `90°` rotated unseen breeds, catastrophic errors drop **28×** (`0.4%` vs `11.3%`). Under `ε=0.02` CNN-PGD, catastrophic errors drop **77×** (`1.3%` vs `100.0%`, `0.0%` at `>0.95` vs `100.0%`). On the unseen **hairless Sphynx cat** (`n=33`), `CNN-Std` fails on `36%` of cats with **`12.1%` confident catastrophic errors**, whereas `17`-parameter `MM-MWS-AS MDL` reaches **`84.8%` recall with `0.0%` catastrophic errors**.
+- **Two Honest Failure Modes Exposed by Proper Scoring:**
+  1. **Extreme 88% Fog (`Novel_Fog_0.88`):** `RI-MWS Raw` retains `0.753` AUC and **`0.0%`** catastrophic error, whereas `MM-MWS-AS MDL` suffers **`26.7%` catastrophic error** (`0.409` AUC). Reason: 88% contrast washout collapses scattering vectors toward the origin, where radial unit-sphere projection (`v / ||v||`) amplifies near-zero noise and shifts the linear intercept. Fixing this requires norm-aware gating (abstaining or falling back to `RI-MWS Raw` whenever scattering norm drops below the Track K OOD floor, which flags `Fog 0.88` at `0.989` AUROC).
+  2. **Heavy White Noise (`Novel_Noise_0.15`):** All models suffer `21.7%–49.6%` catastrophic error when forced to predict without abstention, because white noise floods high-frequency `j=0,1` scales and pushes linear decision margins into one half-space. Because `Smooth-AS` already detects `Noise 0.15` at `1.000` AUROC (Track J), catastrophic errors under uncalibrated forced prediction prove that **OOD abstention** (rather than forced classification) is mandatory once inputs leave the scattering manifold.
+
+### 3. B2 Neutral-Background Clutter, B1 Rare Mechanism Recovery & B3 Efficiency
+
+- **B2 Neutral-Background "Flank Clutter" (14px border perturbation, ~39% of pixels):**
+  - `CNN-Std`: `mean |Δlogit| = 1.075` (`95% = 2.514`), decision flip rate = **`19.2%`**.
+  - `CNN-Compact`: `mean |Δlogit| = 0.727` (`95% = 1.673`), flip rate = `22.5%`.
+  - `RI-MWS Raw`: `mean |Δlogit| = 0.907` (`95% = 2.139`), flip rate = `24.2%`.
+  - `MM-MWS-AS MDL`: `mean |Δlogit| = 0.872` (`95% = 1.827`), flip rate = **`31.7%`**.
+  - **Honest B2 diagnosis:** While `MM-MWS-AS` produces smaller logit shifts than `CNN-Std` (`0.872` vs `1.075`), it has a *higher* binary flip rate (`31.7%` vs `19.2%`) for two coupled reasons: (i) global spatial pooling (`mean`/`max`/`p90` over the whole frame without foreground localization) lets border clutter enter scattering moments directly, and (ii) better-calibrated smaller logits sit closer to `0` than an overconfident CNN's large-magnitude logits. Passing B2 cleanly in 2D vision will require localized foreground/saliency masking rather than global frame pooling.
+- **B1 Rare High-Effect-Size Mechanism Override (`8%` rare geometric ear+eye pair overriding `50%` common weak stripe cue):** On the causal rare-override test (`n=49` pos vs `49` stripe-matched neg), `RI-MWS Raw` hits **`1.000` AUC (`0.0%` cat err)** and `MM-MWS-AS` hits **`0.971` AUC (`0.0%` cat err)** versus `CNN-Std` `0.956` AUC (`6.1%` cat err, `tail95_nll = 2.098` vs `0.921`).
+- **B3 Compute & Capacity Audit:** `MM-MWS-AS MDL` uses **`17` parameters (`204.3` MDL bits)** — **`14,182×` fewer parameters** than `CNN-Std` (`241,089`p) and **`1,324×` fewer** than `CNN-Compact` (`22,501`p) — with `0.24 s` linear head fit (`22.3 s` unsupervised mode discovery) vs `28.0 s` GPU CNN training (`3.56 ms/img` scattering inference vs `0.36 ms/img` batched GPU CNN).
+
+---
+
 ## Reproducibility & Saved Artifacts
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:
 
-- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`, `scale_hierarchy/gen_vision_asa.py`, `scale_hierarchy/smooth_autoseed.py`
-- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`, `scale_hierarchy/run_track_g_autoseed_diffusion.py`, `scale_hierarchy/run_track_h_part_distortion_and_prints.py`, `scale_hierarchy/run_track_i_smooth_autoseed.py`
-- **Track I outputs:** `scale_hierarchy/track_i_results/track_i_smooth_autoseed.json`, `track_i_smooth_autoseed.{pdf,png}`
-- **Track A outputs:** `scale_hierarchy/track_a_results/track_a_cpu_hierarchy.json`, `track_a_brain_hierarchy.json`, `track_a_cpu_vs_brain.{pdf,png}`
-- **Track B outputs:** `scale_hierarchy/track_b_results/track_b_scale_images.json`, `track_b_scale_images.{pdf,png}`
-- **Track C outputs:** `scale_hierarchy/track_c_results/track_c_visual_constellations.json`, `track_c_visual_constellations.{pdf,png}`
-- **Track D outputs:** `scale_hierarchy/track_d_results/track_d_sim2_robustness.json`, `track_d_sim2_robustness.{pdf,png}`
-- **Track E outputs:** `scale_hierarchy/track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_e_vision_asa.json`, `track_e_vision_asa.{pdf,png}`
-- **Track F outputs:** `scale_hierarchy/track_f_results/track_f_generative_asa.json`, `track_f_generative_asa.{pdf,png}`
-- **Track G outputs:** `scale_hierarchy/track_g_results/track_g_autoseed_diffusion.json`, `track_g_autoseed_diffusion.{pdf,png}`
+- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`, `scale_hierarchy/gen_vision_asa.py`, `scale_hierarchy/smooth_autoseed.py`, `scale_hierarchy/mws_smooth_autoseed.py`
+- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`, `scale_hierarchy/run_track_g_autoseed_diffusion.py`, `scale_hierarchy/run_track_h_part_distortion_and_prints.py`, `scale_hierarchy/run_track_i_smooth_autoseed.py`, `scale_hierarchy/run_track_j_mws_latent_autoseed.py`, `scale_hierarchy/run_track_k_multimode_rgb_prints.py`, `scale_hierarchy/run_track_l_san_benchmark.py`
+- **Track A–L outputs:** `scale_hierarchy/track_{a..l}_results/` — including `track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_l_results/SAN_VISION_BENCHMARK_SCOREBOARD.tsv`, `track_l_results/track_l_san_benchmark.json`, `track_l_results/track_l_san_benchmark.{pdf,png}`, and 300-DPI wall prints in `track_h_results/prints_300dpi/` and `track_k_results/prints_300dpi/`.
 
 ```bash
 # Track A (CPU netlists + biological connectomes + figure)
@@ -464,4 +506,19 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_f_gen
 
 # Track G (Pure Autoseed Generative Cats & Autoseed-Seeded Diffusion SDEdit on RTX 3060)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_g_autoseed_diffusion.py
+
+# Track H (Wide-eyes part distortion & 4 print-ready 300-DPI pure G_autoseed prints)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_h_part_distortion_and_prints.py
+
+# Track I (Continuous Smooth Probabilistic Autoseed on S^143)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_i_smooth_autoseed.py
+
+# Track J (Smooth Autoseed in Rotation-Invariant 2D MWS & Unsupervised AE Latent Space)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_j_mws_latent_autoseed.py
+
+# Track K (Multi-Mode Shoulder RI-MWS Smooth Autoseed: Grayscale, Fair RGB & 300-DPI Wall Prints)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_k_multimode_rgb_prints.py
+
+# Track L (Canonical self-abstracting-networks Vision Benchmark: Catastrophic Error, Zero-Homology, Clutter & B1/B2/B3)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_l_san_benchmark.py
 ```
