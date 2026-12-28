@@ -1,0 +1,4 @@
+iter_tag	mechanisms	n_params	val_auc	val_acc	val_nll	rbb_comb_auc	rbb_delta_auc	rbb_delta_nll	mdl_total_bits	mdl_model_bits	mdl_data_bits
+iter_00_M0_AS	M0(SIM2_AS)	93	0.6144	0.575	0.668	0.8103	0.1959	0.1352	494.7	340.5	154.2
+iter_01_composed	M0_SIM2_AS+M2_RadialBlobs+M3_GaborSO2	213	0.7072	0.6625	0.6313	0.7911	0.0839	0.0744	925.5	779.8	145.7
+iter_02_MDL_pruned	MDL(16/212)	17	0.7067	0.6875	0.6281	0.8044	0.0977	0.0959	207.2	62.2	145.0
