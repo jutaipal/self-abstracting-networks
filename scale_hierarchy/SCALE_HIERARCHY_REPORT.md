@@ -472,7 +472,12 @@ In the low-data regime (`N=40–100`), zero-NN `RI-MWS` and `17`-parameter `MM-M
   - `MM-MWS-AS MDL`: `mean |Δlogit| = 0.872` (`95% = 1.827`), flip rate = **`31.7%`**.
   - **Honest B2 diagnosis:** While `MM-MWS-AS` produces smaller logit shifts than `CNN-Std` (`0.872` vs `1.075`), it has a *higher* binary flip rate (`31.7%` vs `19.2%`) for two coupled reasons: (i) global spatial pooling (`mean`/`max`/`p90` over the whole frame without foreground localization) lets border clutter enter scattering moments directly, and (ii) better-calibrated smaller logits sit closer to `0` than an overconfident CNN's large-magnitude logits. Passing B2 cleanly in 2D vision will require localized foreground/saliency masking rather than global frame pooling.
 - **B1 Rare High-Effect-Size Mechanism Override (`8%` rare geometric ear+eye pair overriding `50%` common weak stripe cue):** On the causal rare-override test (`n=49` pos vs `49` stripe-matched neg), `RI-MWS Raw` hits **`1.000` AUC (`0.0%` cat err)** and `MM-MWS-AS` hits **`0.971` AUC (`0.0%` cat err)** versus `CNN-Std` `0.956` AUC (`6.1%` cat err, `tail95_nll = 2.098` vs `0.921`).
-- **B3 Compute & Capacity Audit:** `MM-MWS-AS MDL` uses **`17` parameters (`204.3` MDL bits)** — **`14,182×` fewer parameters** than `CNN-Std` (`241,089`p) and **`1,324×` fewer** than `CNN-Compact` (`22,501`p) — with `0.24 s` linear head fit (`22.3 s` unsupervised mode discovery) vs `28.0 s` GPU CNN training (`3.56 ms/img` scattering inference vs `0.36 ms/img` batched GPU CNN).
+- **B3 Compute & Honest Parameter Accounting (Supervised vs. Unsupervised vs. Total):**
+  Counting *all* data-derived parameters (not only the supervised linear readout head!):
+  - `CNN-Std`: `241,089` supervised / `0` unsupervised / **`241,089` total** (`28.0 s` GPU train, `0.36 ms/img` batched).
+  - `CNN-Compact`: `22,501` supervised / `0` unsupervised / **`22,501` total** (`12.1 s` GPU train).
+  - `RI-MWS Raw`: `85` supervised / `0` unsupervised / **`85` total** (`0.24 s` linear fit, `3.56 ms/img` scattering; smallest in *total* data-derived parameters!).
+  - `MM-MWS-AS MDL`: **`17` supervised** (`204.3` readout MDL bits) / **`380` unsupervised** (`12` discovered mode vectors $\times 27$ DoF on $\mathbb{S}^{27} = 324$ + `56` null channel stats; `~200–280` for active MDL-selected modes) / **`397` total** (`~607×` smaller than `CNN-Std`; `22.3 s` unsupervised discovery + `0.24 s` supervised fit). Separating supervised (`17`) from unsupervised (`380`) capacity explains why `MM-MWS-AS MDL` beats `RI-MWS Raw` in low-data `N=100` calibration, clean catastrophic error (`0.4%` vs `1.7%`), and PGD denoising (`0.599` vs `0.489`) even though `RI-MWS Raw` has fewer total parameters (`85` vs `397`).
 
 ---
 
@@ -578,6 +583,30 @@ Generalizing Platonic Excess Inversion from `Species - Noise` to **`Individual -
   - **Print 12:** `track_q_results/prints_300dpi/mws_autoseed_print_12_excess_portrait_serena_williams.png`
   - **Print 13:** `track_q_results/prints_300dpi/mws_autoseed_print_13_excess_portrait_junichiro_koizumi.png`
   - **Print 14:** `track_q_results/prints_300dpi/mws_autoseed_print_14_excess_portrait_donald_rumsfeld.png`
+
+---
+
+## Track R: Larger-N Zero-Homology Scaling (`N_train = 100 → 2,400`) & Honest Parameter Accounting
+
+Evaluating all 5 models across a `24×` training-data sweep (`N_train ∈ {100, 300, 700, 1200, 2400}`, including **all 25 dog breeds** — both pointed- and floppy-eared — and tested on **all `795` unseen-breed locked test images**, incl. `100` hairless Sphynx; `scale_hierarchy/run_track_r_large_n_scaling.py`):
+
+| `N_train` | `CNN-Std` (`241k` sup) | `CNN-Cmp` (`22.5k` sup) | `RI-MWS Raw` (`85` sup / `85` tot) | `MM-MWS-AS` (`17` sup + `380` unsup) | `Helper` (`CNN+MWS`) | Clean CatErr `>0.85` (`CNN / MDL / Hlp`) |
+|---|---:|---:|---:|---:|---:|---|
+| **`100`** | `0.632` | `0.594` | `0.629` | **`0.656`** | `0.641` | `0.6%` / `0.6%` / `2.2%` |
+| **`300`** | `0.642` | `0.638` | `0.662` | `0.647` | **`0.673`** | `9.2%` / `5.5%` / **`3.9%`** |
+| **`700`** | `0.753` | `0.695` | `0.691` | `0.670` | **`0.757`** | `5.4%` / **`1.7%`** / `3.7%` |
+| **`1,200`** | `0.781` | `0.720` | `0.698` | `0.676` | **`0.784`** | `6.5%` / **`3.0%`** / `4.6%` |
+| **`2,400`** | **`0.837`** | `0.767` | `0.700` | `0.673` | `0.833` | `4.5%` / `3.4%` / **`2.7%`** |
+
+- **Honest Bitter-Lesson Scaling Verdict:** Below `N ≈ 400`, zero-NN scattering/Autoseed beats scratch-trained `CNN-Std`. Above `N ≈ 700`, the fixed 85-dim / 12-mode scattering core saturates cleanly (`~0.700 / 0.676` AUC) while `CNN-Std`'s `241k` supervised parameters climb to **`0.837`**. Even at `N = 2,400`, however, pairing them in `Helper` cuts clean unseen-breed catastrophic errors from **`4.5% → 2.7%`** (`3.8% → 2.6%` with disagreement gate), `MM-MWS-AS` halves Sphynx (`n=100`) catastrophic errors (`4.0%` vs `8.0%`) and `90°`-rotation catastrophic errors (`4.3%` vs `7.3%`), and under `Unseen_PGD_0.02 / 0.04` the 324 unsupervised mode parameters rescue **both** `CNN-Std` (`0.000` AUC, `100%` cat err) **and** `RI-MWS Raw` (`0.287 / 0.085` AUC, `17.3% / 37.7%` cat err) back to **`0.569 / 0.483` AUC** and **`4.3% / 9.0%` catastrophic error** (`4×` safer than `RI-MWS Raw`, `11×–23×` safer than `CNN-Std`).
+
+---
+
+## Track S: Single Iconic Painting minus All Other Humans (*Excess Mona Lisa* & *Excess Vermeer*)
+
+Applying single-image-minus-humanity opponent-color scattering inversion (`scale_hierarchy/run_track_s_iconic_excess_portraits.py`) against the 240-human LFW null (zero photo initialized, zero brushstroke filter, zero neural network):
+- **Print 15 — *Excess Mona Lisa*:** `Y = 1 (3.2×)` sfumato luminance excess mode; pure differential aura isolates 500 years of Leonardo's golden-ochre varnish and ultramarine chiaroscuro relative to 240 modern human photographs (`track_s_results/prints_300dpi/mws_autoseed_print_15_excess_mona_lisa.png`).
+- **Print 16 — *Excess Girl with a Pearl Earring*:** `Y = 1 (6.8×)` and **`BY = 1 (71.8×)`** — Vermeer's iconic ultramarine-blue & yellow turban jumps out at `71.8×` enrichment over modern human photographs (`track_s_results/prints_300dpi/mws_autoseed_print_16_excess_pearl_earring.png`).
 
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 

@@ -1,0 +1,33 @@
+{
+  "elapsed_sec": 180.6,
+  "paintings": {
+    "mona_lisa": {
+      "title": "Excess Mona Lisa",
+      "modes": {
+        "Y": 1,
+        "RG": 0,
+        "BY": 0
+      },
+      "max_enrichment": {
+        "Y": 3.21,
+        "RG": 0.0,
+        "BY": 0.0
+      },
+      "print_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_s_results/prints_300dpi/mws_autoseed_print_15_excess_mona_lisa.png"
+    },
+    "pearl_earring": {
+      "title": "Excess Girl with a Pearl Earring",
+      "modes": {
+        "Y": 1,
+        "RG": 0,
+        "BY": 1
+      },
+      "max_enrichment": {
+        "Y": 6.78,
+        "RG": 0.0,
+        "BY": 71.84
+      },
+      "print_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_s_results/prints_300dpi/mws_autoseed_print_16_excess_pearl_earring.png"
+    }
+  }
+}
