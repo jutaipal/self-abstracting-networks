@@ -125,3 +125,4 @@
 > OK, please go on, commit the plan and objective in the spirit of our repos
 
 - **Branch & Mission commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `c3b850f` (`scale_hierarchy/MISSION.md`)
+- **Results commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `6ad706e` (Track A hierarchical RG Autoseed on ISCAS-85 CPU netlists vs. larval/adult Drosophila & C. elegans connectomes vs. trained RNNs + Track B scale-invariant 2D isometric Autoseed on synthetic multi-scale scenes & real Oxford-IIIT Pet cat photos + `SCALE_HIERARCHY_REPORT.md` & visually verified figures)
