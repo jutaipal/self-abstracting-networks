@@ -147,3 +147,8 @@
 > OK, do the loops also view the residuals and try to extract new features from the images that AI classifies right and the mechanistic model wrong? is the mechanistic model generative also, I want generative
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `dc43af2` (Track F Generative Vision ASA: explicit CNN_right & f_white_wrong saliency mining extracting 8 cat + 8 dog generative parts; zero-NN mechanistic G0/G1/G2 synthesis with honest D_AI=1.000 generative wall; G2+White 17-param val AUC 0.707->0.758, r_BB gap +0.098->+0.069, pure G2_only 0.735 AUC in extreme fog f=0.88 beating 241k-param CNN 0.644 by +0.091, Gray-Box Helper 0.887 clean / 0.750 fog-0.55 / 0.699 fog-0.88, PGD 70% GateAcc & 0.897 Alarm AUROC)
+
+32. `2026-12-28T15:23:15Z`
+> OK, but show me some cat images made by the autoseed generative! and also can we use the seeds to seed diffusion? is that helpful for image generation?
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `5f9c2c7` (Track G Pure Autoseed generative cat gallery + 64x64 Cat DDPM SDEdit seeding benchmark on RTX 3060: strong controllable layout editing r=0.977 across shift/zoom/flip, honest negative for pixel-space SDEdit unconditional realism vs. unseeded DDIM 0.89-0.97 vs. 0.62-0.82 D_AI AUROC)
