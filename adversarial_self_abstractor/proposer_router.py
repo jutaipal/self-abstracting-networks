@@ -27,6 +27,7 @@ from .algo_library_eki import build_algo_library_eki_priors
 from .eki import EKIPrior, evaluate_eki_prior
 from .fqw_engine import FQWOperator, FQWSkeleton, discover_abstraction_fqw, fit_fqw_skeleton
 from .hierarchical_fqw import run_hierarchical_fqw_round
+from .minloop_san_solver import run_minloop_san_round
 
 
 def _compute_continuous_ai_advantage(y, pred_bio, pred_ai, tau: float | None = None) -> np.ndarray:
@@ -493,9 +494,14 @@ def run_mixed_self_abstraction(
                             "source": f"{pr.source}[latent_energy]",
                             "citation": pr.citation,
                         }
+        elif tier == "minloop_san":
+            cand = run_minloop_san_round(
+                composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
+                weights_tr=w_adv_t, local_w=local_w, seed=seed + 29 * r_idx,
+            )
         else:
             raise ValueError(
-                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'eki', or 'algo_eki'"
+                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'eki', or 'algo_eki'"
             )
 
         if cand is None and latent_cand_pack is None:

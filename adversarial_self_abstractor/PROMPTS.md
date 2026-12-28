@@ -118,3 +118,5 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 51. > OK, but can we build autoseed type approach inside the MD and enumerate frequent states, and calculate entropy from them, or life during the MD. We need entropy and enthalpy, but I think they can be within-voxel as long as the borders are far enough
 
 52. > OK, add the twin-boltzmann and start with this
+
+53. > OK, please add as candidate solver
