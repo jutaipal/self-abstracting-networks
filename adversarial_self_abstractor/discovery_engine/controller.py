@@ -240,7 +240,7 @@ class RecursiveDiscoveryController:
             )
             candidates.append((f"add:{term.format_expr(self.var_names)} ({reason})", m_add))
 
-            # Option B: Specialize linear(j) -> tanh(j) in place
+            # Option B: Specialize linear(j) -> tanh(j) or linear(a) -> repression(a,b) or prod(i,j) -> and_not_triple(i,j,k) in place
             if term.kind == "tanh" and len(term.vars) == 1:
                 j = term.vars[0]
                 if any(t.kind == "linear" and t.vars == (j,) for t in cur_model.terms):
@@ -254,6 +254,32 @@ class RecursiveDiscoveryController:
                         name=f"M{iter_idx}_spec_tanh_x{j}",
                     )
                     candidates.append((f"specialize:linear(x{j})->{term.format_expr(self.var_names)}", m_spec))
+            elif term.kind == "repression" and len(term.vars) == 2:
+                a = term.vars[0]
+                if any(t.kind == "linear" and t.vars == (a,) for t in cur_model.terms):
+                    new_terms = [term if (t.kind == "linear" and t.vars == (a,)) else t for t in cur_model.terms]
+                    m_spec = InterpretableGenerativeModel(
+                        terms=new_terms,
+                        variance_terms=list(cur_model.variance_terms),
+                        ridge_lambda=cur_model.ridge_lambda,
+                        var_ridge=cur_model.var_ridge,
+                        var_names=cur_model.var_names,
+                        name=f"M{iter_idx}_spec_rep_x{a}_{term.vars[1]}",
+                    )
+                    candidates.append((f"specialize:linear(x{a})->{term.format_expr(self.var_names)}", m_spec))
+            elif term.kind == "and_not_triple" and len(term.vars) == 3:
+                pair_sig = f"prod({min(term.vars[0], term.vars[1])},{max(term.vars[0], term.vars[1])})"
+                if any(t.signature() == pair_sig for t in cur_model.terms):
+                    new_terms = [term if t.signature() == pair_sig else t for t in cur_model.terms]
+                    m_spec = InterpretableGenerativeModel(
+                        terms=new_terms,
+                        variance_terms=list(cur_model.variance_terms),
+                        ridge_lambda=cur_model.ridge_lambda,
+                        var_ridge=cur_model.var_ridge,
+                        var_names=cur_model.var_names,
+                        name=f"M{iter_idx}_spec_andnot_{term.vars[0]}_{term.vars[1]}_{term.vars[2]}",
+                    )
+                    candidates.append((f"specialize:{pair_sig}->{term.format_expr(self.var_names)}", m_spec))
 
         # Heteroscedastic variance candidates: evaluate ONLY after mean-mechanism candidates so
         # the variance head does not absorb explainable conditional-mean / rare-corner structure as noise!

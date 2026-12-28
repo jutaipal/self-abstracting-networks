@@ -173,3 +173,35 @@ def test_dna_discriminator_arena_positional_signal():
     assert res["DNA_D1_PositionalProfileGBDT"]["auroc"] > 0.90
     assert res["DNA_D1_PositionalProfileGBDT"]["succeeded"]
     assert abs(res["DNA_D1_PositionalProfileGBDT"]["neg_control_auroc"] - 0.5) < 0.12
+
+
+def test_epistatic_operators_and_catastrophic_metrics():
+    from adversarial_self_abstractor.discovery_engine.epistatic_powerlaw_benchmark import (
+        HiddenPowerLawEpistaticOracle,
+        compute_epistatic_and_catastrophic_metrics,
+    )
+
+    oracle = HiddenPowerLawEpistaticOracle(seed=77)
+    X_co, masks = oracle.sample_interventional_and_rare_confirmation(300, seed=78)
+    y_clean = oracle.true_mean_noiseless(X_co)
+    y_obs = oracle.observe(X_co, seed=79)
+
+    # Exact mechanistic model using new epistatic operators recovers noiseless truth exactly
+    exact_terms = [
+        OperatorTerm("prod", (0, 1), ()),
+        OperatorTerm("prod", (2, 3), ()),
+        OperatorTerm("repression", (4, 5), (4.0,)),
+        OperatorTerm("and_not_triple", (6, 7, 8), ()),
+        OperatorTerm("linear", (9,), ()),
+        OperatorTerm("linear", (10,), ()),
+        OperatorTerm("linear", (11,), ()),
+        OperatorTerm("linear", (12,), ()),
+        OperatorTerm("prod", (13, 14), ()),
+        OperatorTerm("prod", (15, 16), ()),
+    ]
+    X_tr = oracle.sample_observational_inputs(600, seed=80)
+    y_tr = oracle.observe(X_tr, seed=81)
+    m = InterpretableGenerativeModel(terms=exact_terms).fit(X_tr, y_tr, seed=0)
+    met = compute_epistatic_and_catastrophic_metrics(y_obs, y_clean, m.predict_mean(X_co), masks)
+    assert met["noiseless_r2"] > 0.995
+    assert met["catastrophic_error_rate_gt1p5"] == 0.0

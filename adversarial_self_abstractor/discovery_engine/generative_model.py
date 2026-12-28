@@ -85,13 +85,26 @@ class OperatorTerm:
             center = self.params[0] if len(self.params) > 0 else 0.0
             width = max(abs(self.params[1]) if len(self.params) > 1 else 1.0, 0.1)
             return np.exp(-0.5 * ((X[:, self.vars[0]] - center) / width) ** 2).astype(np.float64)
+        if self.kind == "repression":
+            # Shea-Ackers / steric mutual-exclusion repression: x_i / (1 + k * ReLU(x_j))
+            k = max(self.params[0] if len(self.params) > 0 else 4.0, 0.1)
+            xj_pos = np.maximum(X[:, self.vars[1]], 0.0)
+            return (X[:, self.vars[0]] / (1.0 + k * xj_pos)).astype(np.float64)
+        if self.kind == "triple_prod":
+            return (X[:, self.vars[0]] * X[:, self.vars[1]] * X[:, self.vars[2]]).astype(np.float64)
+        if self.kind == "and_not_triple":
+            # 3-way combinatorial gate: ReLU(x_i) * ReLU(x_j) * (1 - clamp(x_k, 0, 1))
+            ai = np.maximum(X[:, self.vars[0]], 0.0)
+            aj = np.maximum(X[:, self.vars[1]], 0.0)
+            ak = np.clip(X[:, self.vars[2]], 0.0, 1.0)
+            return (ai * aj * (1.0 - ak)).astype(np.float64)
         raise ValueError(f"Unknown OperatorTerm kind={self.kind!r}")
 
     def n_nonlinear_params(self) -> int:
-        if self.kind in ("linear", "square", "abs", "prod"):
+        if self.kind in ("linear", "square", "abs", "prod", "triple_prod", "and_not_triple"):
             return 0
-        if self.kind == "tanh":
-            return 2 if (len(self.params) > 1 and abs(self.params[1]) > 1e-4) else 1
+        if self.kind in ("tanh", "repression"):
+            return 2 if (self.kind == "tanh" and len(self.params) > 1 and abs(self.params[1]) > 1e-4) else 1
         if self.kind in ("sin", "cos", "sigmoid", "bump"):
             return 2
         if self.kind == "threshold_pair":
@@ -104,7 +117,12 @@ class OperatorTerm:
 
     def signature(self) -> str:
         """Coarse structural signature for deduplication (ignoring minor parameter drift)."""
-        v = ",".join(str(i) for i in (sorted(self.vars) if self.kind == "prod" else self.vars))
+        if self.kind in ("prod", "triple_prod"):
+            v = ",".join(str(i) for i in sorted(self.vars))
+        elif self.kind == "and_not_triple":
+            v = f"{min(self.vars[0], self.vars[1])},{max(self.vars[0], self.vars[1])}|not:{self.vars[2]}"
+        else:
+            v = ",".join(str(i) for i in self.vars)
         if self.kind == "threshold_pair" and len(self.params) >= 5:
             sgn = f"{'+' if self.params[3] >= 0 else '-'}{'+' if self.params[4] >= 0 else '-'}"
             return f"{self.kind}({v}:{sgn})"
@@ -149,6 +167,13 @@ class OperatorTerm:
             c = self.params[0] if len(self.params) > 0 else 0.0
             w = self.params[1] if len(self.params) > 1 else 1.0
             return f"exp(-0.5*(({_vn(self.vars[0])}-{c:.2f})/{w:.2f})^2)"
+        if self.kind == "repression":
+            k = self.params[0] if len(self.params) > 0 else 4.0
+            return f"{_vn(self.vars[0])}/(1+{k:.1f}*relu({_vn(self.vars[1])}))"
+        if self.kind == "triple_prod":
+            return f"{_vn(self.vars[0])}*{_vn(self.vars[1])}*{_vn(self.vars[2])}"
+        if self.kind == "and_not_triple":
+            return f"relu({_vn(self.vars[0])})*relu({_vn(self.vars[1])})*(1-clip({_vn(self.vars[2])}))"
         return f"{self.kind}({self.vars})"
 
 

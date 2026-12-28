@@ -206,8 +206,11 @@ def _extract_linear_or_tree_diagnostics(
     var_focus = []
     for j in range(D):
         # Correlation of |x_j| and x_j with discriminator score s_real
-        c_lin = abs(float(np.corrcoef(X_dev[:, j], s_real)[0, 1])) if np.std(s_real) > 1e-8 else 0.0
-        c_abs = abs(float(np.corrcoef(np.abs(X_dev[:, j]), s_real)[0, 1])) if np.std(s_real) > 1e-8 else 0.0
+        xj_sd = float(np.std(X_dev[:, j]))
+        axj_sd = float(np.std(np.abs(X_dev[:, j])))
+        s_sd = float(np.std(s_real))
+        c_lin = abs(float(np.corrcoef(X_dev[:, j], s_real)[0, 1])) if (s_sd > 1e-8 and xj_sd > 1e-8) else 0.0
+        c_abs = abs(float(np.corrcoef(np.abs(X_dev[:, j]), s_real)[0, 1])) if (s_sd > 1e-8 and axj_sd > 1e-8) else 0.0
         var_focus.append((max(c_lin, c_abs), j))
     var_focus.sort(reverse=True)
 

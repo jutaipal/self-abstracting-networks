@@ -155,3 +155,6 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 66. > OK, what to do next?
 
 67. > OK, do all, if something in 3 needs to be done first, before doing 2, do that, otherwise numerical order
+
+
+68. > OK, go on, but think also, these benchmarks are probably almost completely additive, and the recovery of weak features and resistance to catastrophic errors may be better metrics. Can you think of benchmarks with more epistatic structure? but also keep the power-law distributed feature frequencies

@@ -399,85 +399,174 @@ class ResidualAnalyzer:
         r_oof: np.ndarray,
         bb_oof_pred: np.ndarray,
     ) -> List[Tuple[OperatorTerm, float, str]]:
-        """Translate OOF residual structure into explicit mathematical operators (1D nonlinear,
-        oscillatory, saturating, bilinear interaction, and localized rare-corner interactions)."""
-        D = X_train.shape[1]
+        """Translate OOF residual structure into explicit mathematical operators:
+          - 1D linear, nonlinear (square/abs/sin/tanh) including weak rare power-law tail drivers
+          - Pairwise bilinear epistasis (x_i * x_j) & competitive repression (x_i / (1 + k*relu(x_j)))
+          - 3-way combinatorial epistasis (triple_prod & and_not_triple)
+          - Catastrophic-tail enriched rare localized interactions (scored by both R^2 and tail t-stat!)
+        """
+        N_tr, D = X_train.shape
         existing_sigs = {t.signature() for t in model.terms}
         proposals: List[Tuple[OperatorTerm, float, str]] = []
         r_var = max(float(np.var(r_oof)), 1e-12)
+        r_sd = math.sqrt(r_var)
 
-        # Rank variables by marginal nonlinear association with OOF residuals (and bb_oof_pred)
+        def _corr_r2_and_t(feat: np.ndarray) -> Tuple[float, float]:
+            f_sd = float(np.std(feat))
+            if f_sd < 1e-9:
+                return 0.0, 0.0
+            c = float(np.corrcoef(feat, r_oof)[0, 1])
+            if np.isnan(c):
+                return 0.0, 0.0
+            r2 = c * c
+            t_stat = abs(c) * math.sqrt(max(N_tr - 2, 1) / max(1.0 - r2, 1e-9))
+            return r2, t_stat
+
+        # Identify catastrophic-error tail points (|r_oof| > 2.2 * sd) to surface rare/weak mechanisms!
+        cat_mask = np.abs(r_oof) > 2.2 * r_sd
+        n_cat = int(np.sum(cat_mask))
+
+        # 1. Single-variable proposals (including weak/rare linear drivers via t-stat!)
+        #    Skip expensive Nelder-Mead sin/tanh fits on variables with near-zero marginal/nonlinear signal when D > 10.
         for j in range(D):
             xj = X_train[:, j]
-            # 1a. Linear (if missing)
-            t_lin = OperatorTerm("linear", (j,), (), provenance="residual_linear")
-            if t_lin.signature() not in existing_sigs:
-                c = float(np.corrcoef(xj, r_oof)[0, 1]) ** 2
-                if c > 0.02:
-                    proposals.append((t_lin, c, f"linear residual correlation on x{j}"))
+            r2_lin, t_lin = _corr_r2_and_t(xj)
+            t_lin_op = OperatorTerm("linear", (j,), (), provenance="residual_linear")
+            if t_lin_op.signature() not in existing_sigs and (r2_lin > 0.008 or t_lin > 3.2):
+                proposals.append((t_lin_op, r2_lin + 0.003 * max(0.0, t_lin - 3.0), f"linear/weak-tail residual on x{j} (t={t_lin:.1f})"))
 
-            # 1b. Square / abs
             for kind, vals in (("square", xj ** 2), ("abs", np.abs(xj))):
                 t_q = OperatorTerm(kind, (j,), (), provenance=f"residual_{kind}")
                 if t_q.signature() not in existing_sigs:
-                    c = float(np.corrcoef(vals, r_oof)[0, 1]) ** 2
-                    if c > 0.025:
-                        proposals.append((t_q, c, f"{kind} residual signal on x{j}"))
+                    r2_q, t_q_st = _corr_r2_and_t(vals)
+                    if r2_q > 0.025 and t_q_st > 4.0:
+                        proposals.append((t_q, r2_q, f"{kind} residual signal on x{j}"))
 
-            # 1c. Oscillatory sin(w*x + phi)
-            t_sin_sig = f"sin({j})"
-            if t_sin_sig not in existing_sigs:
-                t_sin, r2_sin = fit_sin_operator(xj, r_oof, j, provenance="residual_invented_sin")
-                if r2_sin > 0.04:
-                    proposals.append((t_sin, r2_sin, f"oscillatory residual pattern on x{j}"))
+            # Run nonlinear oscillatory/saturating fits when variable is active, low-D, or has nontrivial binned variance
+            run_1d_nl = (D <= 8) or (r2_lin > 0.015) or any(j in t.vars for t in model.terms)
+            if not run_1d_nl:
+                # Quick 4-bin variance check for zero-mean symmetric nonlinearities like sin(w*x)
+                qs = np.quantile(xj, [0.25, 0.5, 0.75])
+                if qs[2] > qs[0] + 1e-6:
+                    b_means = [
+                        float(np.mean(r_oof[m])) ** 2 * float(np.mean(m))
+                        for m in (xj <= qs[0], (xj > qs[0]) & (xj <= qs[1]), (xj > qs[1]) & (xj <= qs[2]), xj > qs[2])
+                        if np.sum(m) >= 5
+                    ]
+                    run_1d_nl = (sum(b_means) / r_var) > 0.025
 
-            # 1d. Saturating tanh specialization (especially when linear(j) is already in model!)
-            t_tanh_sig = f"tanh({j})"
-            if t_tanh_sig not in existing_sigs:
-                # If linear(j) is already in model, fit tanh against (r_oof + current linear contribution of x_j)
-                lin_idx = next((idx for idx, t in enumerate(model.terms) if t.kind == "linear" and t.vars == (j,)), None)
-                if lin_idx is not None and model.beta_ is not None:
-                    partial_y = r_oof + model.beta_[lin_idx + 1] * xj
-                    t_tanh, r2_t = fit_tanh_operator(xj, partial_y, j, provenance="residual_specialized_tanh")
-                    lin_r2 = float(np.corrcoef(xj, partial_y)[0, 1]) ** 2
-                    if r2_t > lin_r2 + 0.015:
-                        proposals.append((t_tanh, r2_t - lin_r2, f"saturating tanh improves over linear x{j}"))
-                else:
-                    t_tanh, r2_t = fit_tanh_operator(xj, r_oof, j, provenance="residual_invented_tanh")
-                    if r2_t > 0.03:
-                        proposals.append((t_tanh, r2_t, f"saturating residual signal on x{j}"))
+            if run_1d_nl:
+                t_sin_sig = f"sin({j})"
+                if t_sin_sig not in existing_sigs:
+                    t_sin, r2_sin = fit_sin_operator(xj, r_oof, j, provenance="residual_invented_sin")
+                    if r2_sin > 0.04:
+                        proposals.append((t_sin, r2_sin, f"oscillatory residual pattern on x{j}"))
 
-        # 2. Pairwise bilinear interactions x_i * x_j
+                t_tanh_sig = f"tanh({j})"
+                if t_tanh_sig not in existing_sigs:
+                    lin_idx = next((idx for idx, t in enumerate(model.terms) if t.kind == "linear" and t.vars == (j,)), None)
+                    if lin_idx is not None and model.beta_ is not None:
+                        partial_y = r_oof + model.beta_[lin_idx + 1] * xj
+                        t_tanh, r2_t = fit_tanh_operator(xj, partial_y, j, provenance="residual_specialized_tanh")
+                        lin_r2 = float(np.corrcoef(xj, partial_y)[0, 1]) ** 2 if np.std(xj) > 1e-9 else 0.0
+                        if r2_t > lin_r2 + 0.015:
+                            proposals.append((t_tanh, r2_t - lin_r2, f"saturating tanh improves over linear x{j}"))
+                    else:
+                        t_tanh, r2_t = fit_tanh_operator(xj, r_oof, j, provenance="residual_invented_tanh")
+                        if r2_t > 0.03:
+                            proposals.append((t_tanh, r2_t, f"saturating residual signal on x{j}"))
+
+        # 2. Pairwise bilinear epistasis x_i * x_j (uses t-stat so RARE catastrophic epistatic pairs surface!)
+        pair_candidates_scored = []
         for i in range(D):
+            xi = X_train[:, i]
             for j in range(i + 1, D):
+                prod = xi * X_train[:, j]
+                r2_p, t_p = _corr_r2_and_t(prod)
+                pair_candidates_scored.append((t_p, r2_p, i, j))
                 t_prod = OperatorTerm("prod", (i, j), (), provenance="residual_interaction_prod")
-                if t_prod.signature() not in existing_sigs:
-                    prod = X_train[:, i] * X_train[:, j]
-                    c = float(np.corrcoef(prod, r_oof)[0, 1]) ** 2
-                    if c > 0.025:
-                        proposals.append((t_prod, c, f"bilinear interaction x{i}*x{j}"))
+                if t_prod.signature() not in existing_sigs and (r2_p > 0.008 or t_p > 3.5):
+                    # Catastrophic-tail boost when pair explains extreme errors!
+                    cat_boost = 0.0
+                    if n_cat >= 4:
+                        active_pair = np.abs(prod) > 0.25 * max(float(np.max(np.abs(prod))), 1e-6)
+                        if np.sum(active_pair) >= 4:
+                            cat_rate = float(np.mean(cat_mask[active_pair]))
+                            base_rate = max(float(np.mean(cat_mask)), 1e-3)
+                            if cat_rate > 2.5 * base_rate:
+                                cat_boost = 0.02 * min(cat_rate / base_rate, 6.0)
+                    proposals.append((t_prod, r2_p + 0.004 * max(0.0, t_p - 3.0) + cat_boost, f"epistatic interaction x{i}*x{j} (t={t_p:.1f})"))
 
-        # 3. Localized RARE corner interactions (specifically targets rare tail events even with small global MSE!)
-        # Focus pairs that show elevated tail residuals |r_oof| > 2*std
-        tail_mask = np.abs(r_oof) > 1.8 * math.sqrt(r_var)
+        # 3. Competitive mutual-exclusion repression x_i / (1 + k * ReLU(x_j))
+        #    Test pairs where x_i has active/marginal signal OR top pairwise residual coupling!
+        pair_candidates_scored.sort(reverse=True)
+        rep_pairs_to_test = set((i, j) for _, _, i, j in pair_candidates_scored[:12])
+        for t in model.terms:
+            if t.kind == "linear" and len(t.vars) == 1:
+                vi = t.vars[0]
+                for vj in range(D):
+                    if vj != vi:
+                        rep_pairs_to_test.add((min(vi, vj), max(vi, vj)))
+        for i, j in list(rep_pairs_to_test)[:28]:
+            for a, b in ((i, j), (j, i)):
+                t_rep = OperatorTerm("repression", (a, b), (4.0,), provenance="residual_repression")
+                if t_rep.signature() in existing_sigs:
+                    continue
+                val_rep = t_rep.evaluate(X_train)
+                r2_rep, t_rep_st = _corr_r2_and_t(val_rep)
+                # Ensure repression genuinely improves over plain linear x_a
+                r2_a, _ = _corr_r2_and_t(X_train[:, a])
+                if (r2_rep > max(r2_a + 0.015, 0.025)) and t_rep_st > 4.0:
+                    proposals.append((t_rep, r2_rep + 0.004 * max(0.0, t_rep_st - 3.5), f"competitive repression x{a}/(1+4*relu(x{b})) (t={t_rep_st:.1f})"))
+
+        # 4. 3-way combinatorial epistasis (triple_prod and and_not_triple) anchored on top residual pairs!
+        for _, _, i, j in pair_candidates_scored[:10]:
+            ai = np.maximum(X_train[:, i], 0.0)
+            aj = np.maximum(X_train[:, j], 0.0)
+            pij = X_train[:, i] * X_train[:, j]
+            r2_ij, _ = _corr_r2_and_t(pij)
+            for k in range(D):
+                if k == i or k == j:
+                    continue
+                # 4a. Pure 3-way product x_i * x_j * x_k
+                tp = OperatorTerm("triple_prod", (i, j, k), (), provenance="residual_3way_prod")
+                if tp.signature() not in existing_sigs:
+                    r2_3, t_3 = _corr_r2_and_t(pij * X_train[:, k])
+                    if r2_3 > max(r2_ij + 0.02, 0.025) and t_3 > 4.5:
+                        proposals.append((tp, r2_3 + 0.004 * max(0.0, t_3 - 4.0), f"3-way epistasis x{i}*x{j}*x{k} (t={t_3:.1f})"))
+                # 4b. 3-way activator-activator-repressor gate: relu(x_i)*relu(x_j)*(1-clip(x_k))
+                an = OperatorTerm("and_not_triple", (i, j, k), (), provenance="residual_3way_and_not")
+                if an.signature() not in existing_sigs:
+                    val_an = ai * aj * (1.0 - np.clip(X_train[:, k], 0.0, 1.0))
+                    r2_an, t_an = _corr_r2_and_t(val_an)
+                    if r2_an > max(r2_ij + 0.015, 0.02) and t_an > 4.5:
+                        proposals.append((an, r2_an + 0.004 * max(0.0, t_an - 4.0), f"3-way AND-NOT gate ({i},{j},~{k}) (t={t_an:.1f})"))
+
+        # 5. Localized RARE corner interactions (continuous thresholded pairs for non-binary domains)
+        tail_mask = np.abs(r_oof) > 1.8 * r_sd
         pair_tail_scores = []
         for i in range(D):
             for j in range(i + 1, D):
                 if np.sum(tail_mask) >= 4:
-                    # Check if tail points cluster in a corner of (x_i, x_j)
                     mi = abs(float(np.mean(X_train[tail_mask, i])))
                     mj = abs(float(np.mean(X_train[tail_mask, j])))
                     pair_tail_scores.append((mi * mj, i, j))
                 else:
                     pair_tail_scores.append((0.0, i, j))
         pair_tail_scores.sort(reverse=True)
-        for _, i, j in pair_tail_scores[:6]:
+        for _, i, j in pair_tail_scores[:5]:
             t_rare, r2_rare = fit_rare_threshold_pair_operator(X_train, r_oof, i, j, provenance="residual_rare_corner")
             if t_rare is not None and t_rare.signature() not in existing_sigs and r2_rare > 0.02:
                 proposals.append((t_rare, r2_rare, f"rare localized corner interaction on (x{i}, x{j})"))
 
-        proposals.sort(key=lambda tup: -tup[1])
-        return proposals[:12]
+        # Deduplicate proposals by signature keeping highest score
+        best_by_sig: Dict[str, Tuple[OperatorTerm, float, str]] = {}
+        for op, sc, rsn in proposals:
+            sg = op.signature()
+            if sg not in best_by_sig or sc > best_by_sig[sg][1]:
+                best_by_sig[sg] = (op, sc, rsn)
+        out_props = sorted(best_by_sig.values(), key=lambda tup: -tup[1])
+        return out_props[:14]
 
     def _propose_variance_candidates(
         self,
