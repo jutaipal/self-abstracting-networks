@@ -35,3 +35,11 @@
 > can you commit, and think if something here is relevant also to the main branch=
 
 - **Resulting commit:** `main`: `d3eadc8` (indexed `meta-self-abstractor`, 4-page PDF brief, 5/5 M1-M5 sweep, and honest cold M6/M7 boundaries in `README.md`)
+
+8. `2026-12-28T17:43:31Z`
+> OK, but does the meta help, if we run more rounds, is it more efficient than the standard current version (check repo for updates). what are the tradeoffs?
+
+9. `2026-12-28T17:56:54Z`
+> OK, please add as candidate solver
+
+- **Resulting commit:** `adversarial-self-abstractor`: `fcac3be` (added `MinLoopSAN` / `tier="minloop_san"` candidate solver with blind FQW geometry profiling and 3-way reversible MDL gate into `proposer_router.py`, verified 8/8 pytest passing)
