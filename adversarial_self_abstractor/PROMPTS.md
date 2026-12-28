@@ -143,6 +143,8 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 
 64. > OK, please go on
 
+65. > OK, run this, first leave clear marker on the repo so that the other thread does not overlap
+
 
 63. > can you review adversarial-self-abstractor? I want to add design as follows, if it is not already there
     > [Recursive, uncertainty-aware scientific discovery system specification (§1-§7) + architecture diagram `docs/recursive_discovery_architecture.png`]
