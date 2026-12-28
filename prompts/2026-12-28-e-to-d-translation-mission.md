@@ -37,3 +37,17 @@
 > OK, the predictive performance is bit shorthand, it means generalisable predictive performance (performance - overfitting) in most case (unless it is a search algorithm, for which memorising is key)
 
 - **Resulting commit:** `e-to-d-translation-mission`: `b2e2c06` (`e_to_d_mission/PARTICULAR_ALGORITHM_FORMALISM.md`)
+
+10. `2026-12-28T20:30:27Z`
+> or should it just be memorising is OK if you are building a causal model and memorising correlates? is that formally correct?
+
+11. `2026-12-28T20:30:50Z`
+> not is missing
+
+12. `2026-12-28T20:31:43Z`
+> but temporary memorising is critical, collapse of correlate memory later during abstraction is perhaps the way?
+
+13. `2026-12-28T20:32:56Z`
+> OK, add if you think it is formally correct. memorising counterexamples to kill false hypothesis is also valuable
+
+- **Resulting commit:** `e-to-d-translation-mission`: `45d7c2c` (`e_to_d_mission/PARTICULAR_ALGORITHM_FORMALISM.md` Section 1b)
