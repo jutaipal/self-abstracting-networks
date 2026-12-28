@@ -70,12 +70,13 @@ class ComposedAbstractionModel(nn.Module):
 
 
 def _mdl_score(y_true: torch.Tensor, y_pred: torch.Tensor, k_eff: int, n_train: int) -> dict:
+    """Held-out prequential NLL + calibrated active-parameter parsimony (no BIC double-counting)."""
     mse = float(torch.mean((y_true - y_pred) ** 2).item())
     var = max(float(torch.var(y_true).item()), 1e-8)
     r2 = 1.0 - mse / var
     sigma2 = max(mse, 1e-6)
     nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
-    param_bits = (0.5 * int(k_eff) * math.log2(max(n_train, 2))) / float(max(n_train, 1))
+    param_bits = (0.25 * int(k_eff)) / float(max(n_train, 1))
     return {
         "val_mse": round(mse, 5),
         "val_r2": round(r2, 4),

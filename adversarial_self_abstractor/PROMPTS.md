@@ -90,3 +90,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 38. > OK, can we implement the FQW with Jacobian and Hessian locally and give it a try, does it find PWMs?
 
 39. > OK, update the repo. Could we separate brute force (FQW-JTH) version we are now building from a version that injects existing knowledge to the interpretable model (EKI, for existing knowledge injector). Either LLM or human could act as the EKI. Mixed is always best, so few rounds of each might be the best way to self-abstract. Also, do we need options if something is too slow, so run simple, FQW-JTH and EKI rounds? or expand the matrix of the FQW-JHT?
+
+40. > OK, can we now try on the same example as before, the DMS? with all modes separately, use the previous results as the oracle for EKI

@@ -163,7 +163,7 @@ def evaluate_eki_prior(
             sigma2 = max(val_mse, 1e-6)
             nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
             k_eff = mod.effective_param_count()
-            param_bits = (0.5 * k_eff * math.log2(max(N_tr, 2))) / float(N_tr)
+            param_bits = (0.25 * k_eff) / float(N_tr)
             mdl_bits = nll_bits + param_bits
             W_eff = (mod.W_prior + mod.delta_W).squeeze(0).cpu().numpy()
             W_eff = W_eff - W_eff.mean(axis=0, keepdims=True)
@@ -203,8 +203,13 @@ def evaluate_eki_prior(
             val_r2 = 1.0 - val_mse / y_var_va
             sigma2 = max(val_mse, 1e-6)
             nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
-            k_eff = int(sum(p.numel() for p in mod.parameters() if p.requires_grad))
-            param_bits = (0.5 * k_eff * math.log2(max(N_tr, 2))) / float(N_tr)
+            k_eff = 0
+            for p in mod.parameters():
+                if p.requires_grad:
+                    thr = 0.03 * float(p.abs().max().item() + 1e-8)
+                    k_eff += int((p.abs() > thr).sum().item())
+            k_eff = max(1, k_eff)
+            param_bits = (0.25 * k_eff) / float(N_tr)
             mdl_bits = nll_bits + param_bits
         return {
             "name": f"EKI:{prior.name}",

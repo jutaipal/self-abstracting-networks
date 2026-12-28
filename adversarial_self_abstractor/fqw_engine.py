@@ -147,10 +147,13 @@ class FQWOperator(nn.Module):
             self.W_loc = nn.Parameter(torch.randn(n_filters, C, kw) * 0.15)
             self.b_loc = nn.Parameter(torch.zeros(n_filters))
 
-        # Scalar readout affine parameters (scale, shift) + learnable inverse temperature for boltzmann_lse
+        # Scalar readout affine parameters + learnable inverse temperature + affine range for sigmoid gate
         self.out_scale = nn.Parameter(torch.ones(1))
         self.out_bias = nn.Parameter(torch.zeros(1))
         self.log_beta = nn.Parameter(torch.tensor(math.log(2.5)))
+        if sk.gate == "sigmoid":
+            self.gate_scale = nn.Parameter(torch.ones(1))
+            self.gate_shift = nn.Parameter(torch.zeros(1))
 
     def param_count(self) -> int:
         # Count genuinely active effective parameters (excluding trivial gauge degrees of freedom)
@@ -169,7 +172,10 @@ class FQWOperator(nn.Module):
                 n_act_add = int((w_n > 0.02 * float(w_n.max().item() + 1e-8)).sum().item()) * (self.C - 1)
             return max(4, n_act_add + n_act_uv + 2)
         if sk.scope == "global" or (sk.symmetry == "none" and sk.scope in ("w1", "local_w")):
-            return (self.C - 1) * self.L + 2
+            with torch.no_grad():
+                thr = 0.03 * float(self.W_pos.abs().max().item() + 1e-8)
+                n_act = int((self.W_pos.abs() > thr).sum().item())
+            return max(4, n_act + 2)
         if sk.symmetry == "perm":
             return (self.C - 1) + 2
         if sk.scope == "local_multi":
@@ -260,7 +266,7 @@ class FQWOperator(nn.Module):
 
         z = self.out_scale * raw + self.out_bias
         if sk.gate == "sigmoid":
-            return torch.sigmoid(z)
+            return self.gate_scale * torch.sigmoid(z) + self.gate_shift
         return z
 
 
@@ -319,6 +325,9 @@ def build_quotiented_fqw_catalog(
             mod.out_scale.fill_(1.0)
             mod.out_bias.zero_()
             mod.log_beta.fill_(math.log(2.5))
+            if hasattr(mod, "gate_scale"):
+                mod.gate_scale.fill_(1.0)
+                mod.gate_shift.zero_()
 
         def _make_fn(m):
             def _fn(x_np):
@@ -456,11 +465,12 @@ def fit_fqw_skeleton(
         va_pred = best_mod(X_va, beta_override=beta_ev)
         val_mse = float(torch.mean((va_pred - y_va) ** 2).item())
         val_r2 = 1.0 - val_mse / y_var_va
-        # Gaussian held-out NLL in bits/sample + BIC/two-part MDL parameter bits/sample
+        # Prequential held-out NLL (already pays overfitting!) + mild active-parameter parsimony tie-breaker
+        # (avoids double-counting full 0.5*k*log2(N)/N BIC on top of held-out val_nll; see MetaLearningTheory.lean)
         sigma2 = max(val_mse, 1e-6)
         nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
         k_eff = best_mod.param_count()
-        param_bits_per_sample = (0.5 * k_eff * math.log2(max(N_tr, 2))) / float(N_tr)
+        param_bits_per_sample = (0.25 * k_eff) / float(N_tr)
         mdl_bits = nll_bits + param_bits_per_sample
 
     # If the fitted operator has a single translation-equivariant local kernel W_loc, also compute
