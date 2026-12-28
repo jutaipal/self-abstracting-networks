@@ -1,6 +1,6 @@
 # Autoseed Generative Art & Visual Forensics (`art` branch)
 
-This branch curates the 9 print-ready (`2400×2400 @ 300 DPI`) **zero-neural-network** generative artworks produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
+This branch curates **11 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
 
 > **Core Artistic & Scientific Principle ("Null-Subtracted Excess Art"):**
 > Given a population of images and its exact 2D FFT phase-scrambled random twin (identical power spectrum, zero structure), Autoseed extracts only the visual invariants that occur strictly **in excess of chance** — with **zero neural network weights**.
@@ -25,7 +25,17 @@ This branch curates the 9 print-ready (`2400×2400 @ 300 DPI`) **zero-neural-net
 
 7. **[Print 7 — The Platonic Excess Cat (Monochrome)](prints_300dpi/mws_autoseed_print_07_platonic_excess_cat_monochrome.png):** Pure 12-mode `MM-MWS-AS` excess-subspace inversion (`P(Cat) = 0.823` on an independent unseen 241k-param CNN, vs. `0.281` on phase-scrambled null and `0.725` on real held-out cat photos).
 8. **[Print 8 — The Platonic Excess Cat (RGB Opponent Scattering)](prints_300dpi/mws_autoseed_print_08_platonic_excess_cat_rgb.png):** Three-channel opponent-color (Luminance, Red–Green, Blue–Yellow) pure scattering-mode inversion (`P(Cat) = 0.899` on an unseen 241k-param CNN).
-9. **[Print 9 — De-Blocked Codec-Matched-Null Platonic Excess Cat](prints_300dpi/mws_autoseed_print_09_deblocked_codec_null_excess_cat.png):** Pure inversion after eliminating high-frequency JPEG/sharpness confounders via uniform `Q=75` JPEG equalization, random `0–7px` sub-block shifts, `σ = 0.9` de-blocking blur, and a strict **codec-matched de-blocked null**.
+9. **[Print 9 — De-Blocked Codec-Matched-Null Platonic Excess Cat (Monochrome)](prints_300dpi/mws_autoseed_print_09_deblocked_codec_null_excess_cat.png):** Pure inversion after eliminating high-frequency JPEG/sharpness confounders via uniform `Q=75` JPEG equalization, random `0–7px` sub-block shifts, `σ = 0.9` de-blocking blur, and a strict **codec-matched de-blocked null**.
+10. **[Print 10 — The Platonic Excess Cat in Color (De-Blocked 0th+1st+2nd-Order Opponent Scattering)](prints_300dpi/mws_autoseed_print_10_platonic_excess_cat_color.png):** Pure color inversion of the unaligned Oxford-IIIT cat population (`Y=12, RG=2, BY=5` excess modes; codec-matched de-blocked null). Condenses from random noise into a radiant warm-amber & violet morphogenetic vortex (`P(Cat) = 1.000` on `MM-MWS-AS`, `0.997` on an unseen 241k-param `RGB-CNN`).
+11. **[Print 11 — The Platonic Excess Human in Color (De-Blocked 0th+1st+2nd-Order Opponent Scattering)](prints_300dpi/mws_autoseed_print_11_platonic_excess_human_color.png):** Pure color inversion of 200 public LFW human portraits (`Y=12, RG=7, BY=3` excess modes — **3.5× more Red–Green excess modes** than cats!). Because human portraits are face-aligned, the null-subtracted scattering field condenses from pure random noise into a haunting luminous human face with indigo-violet eye sockets, amber-terracotta nose/cheeks, and sculpted wavelet-interference mouth (`P(Human) = 1.000` on `MM-MWS-AS`, `0.700` on an unseen `RGB-CNN` vs. `0.001` on noise null).
+
+---
+
+## Is *Platonic Excess Cat* the First Example of a New Art Style?
+
+An honest art-historical & technical verdict:
+- **Visually — no, it has clear technical and artistic ancestors:** Inverting wavelet/scattering statistics from noise was pioneered in signal processing by **Portilla & Simoncelli (2000)** and **Bruna & Mallat (2013) / Angles & Mallat (2018)**, and the curling ridge caustics echo **Turing reaction–diffusion generative art** (Karl Sims, Nervous System, Andy Lomas) as well as **Francis Bacon / Edvard Munch** expressionist distortion (especially in Print 11).
+- **Conceptually — yes, it defines a distinct new generative sub-genre ("Null-Subtracted Population Excess Art"):** Unlike Portilla–Simoncelli / Bruna–Mallat (which replicate *one* photograph's raw texture statistics) and unlike DeepDream / diffusion (which optimize opaque neural network weights), **Platonic Excess Inversion** has **zero neural weights**, **zero single source photograph**, and **explicitly subtracts a phase-scrambled statistical null** — rendering *only* the statistically falsified surplus that separates an entire biological species from structured random noise. Prints 7–11 are, to our knowledge, among the first intentional fine-art prints built strictly on that mathematical principle.
 
 ---
 
@@ -43,3 +53,4 @@ Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **J
 ### Reference Audit Figures
 - [Pure Scattering-Mode Inversion & Independent CNN Audit (`track_m_pure_mode_inversion.png`)](compression_audit/track_m_pure_mode_inversion.png)
 - [Compression Artifact Visual Forensics Audit (`track_n_compression_audit.png`)](compression_audit/track_n_compression_audit.png)
+- [Platonic Excess Cat vs. Platonic Excess Human Audit (`track_p_platonic_cat_and_human.png`)](compression_audit/track_p_platonic_cat_and_human.png)
