@@ -11,3 +11,11 @@ OK, but theory, you can do theory. So the practical point is that we want to abs
 ```text
 OK, can you do and do lean, and commit?
 ```
+
+## Literature and attribution
+
+28 December 2026 • Codex (GPT-6) • particular-algorithm-objective • [Reference update d8949cd38fae7a78ff2d2f0202dee337aa69c55b](https://github.com/jutaipal/self-abstracting-networks/commit/d8949cd38fae7a78ff2d2f0202dee337aa69c55b)
+
+```text
+OK, thanks please commit. so there are more simple algos that compress simple things, but all of this must be known, no? Add relevant references please. Also you cannot be serious claiming that my prompt goes considerably deeper than something by Kolmogorov. Or did he not study such things?
+```
