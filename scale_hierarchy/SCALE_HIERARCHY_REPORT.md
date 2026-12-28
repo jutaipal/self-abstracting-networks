@@ -25,6 +25,17 @@ We extended the **Autoseed** local-maximum motif-discovery paradigm (zero neural
      - **Unsupervised top-6 PWM ensemble (zero dog labels seen in training):** **AUC = 0.998** ($p = 2.5\times 10^{-21}$) vs. phase-scrambled cats, and **AUC = 0.636** ($p = 5.2\times 10^{-3}$) vs. floppy-eared dogs.
    - **Honest capability boundary:** Visually inspecting held-out overlays confirms `CatPWM#0` locks onto real cat facial geometry (eyes, ear contours, muzzle) across breeds, **while also firing on strong background geometric corners** (e.g., a flower-pot rim beside a Siamese cat). A single rigid $5\times 5$ oriented-contour patch cannot distinguish a curved eye/ear corner from a curved ceramic rim without **combining Track A + Track B** (hierarchical parts-of-parts constellations).
 
+3. **Track C — Hierarchical Scale-Invariant Visual Constellations (`constellation_autoseed.py`, Fusing Track B + Track A):**  
+   Converts Level-1 scale-invariant Visual Patch-PWM detections (`P0..P5`, calibrated strictly against 2D FFT phase-scrambled training images) into a **scale-, translation-, and horizontal-reflection-invariant directed spatial graph** per image (`u ↔ v` reciprocal dyads for horizontal level pairs; `u → v` directed edges for above-below ordering at scale-normalized distance $d/\bar{s} \in [0.85, 3.4]$), and runs **`autoseed_graph` (`fm.grow`)** calibrated against an **exact 2D Cross-Image Label-Stratified Spatial Null**.
+   - **Controlled Multi-Scale Assembled-Face vs. Part-Soup Benchmark (C1):** On 24 synthetic scenes containing an assembled geometric cat face (2 triangular ears above 2 circular eyes across $2.5\times$ scale variation + lone distractor ear/eye + clutter), Track C blindly discovered the exact multi-part face constellations (`C#0`: `P0↔P0` above `P2`, `24/24` faces; `C#1`: `P0` above `P2↔P2`, `24/24` faces; `C#2`: full 4-part `P0↔P0` above `P2↔P2`, `21/24` faces). Strictly out-of-sample on **30 held-out assembled faces vs. 30 part-matched scrambled "part-soup" scenes** (identical part counts and scales!):
+     - Level-1 parts alone: **AUC = 0.803** ($p = 2.8\times 10^{-5}$).
+     - **Level-2 Top Constellation (`C#1`):** **AUC = 0.988** ($p = 1.7\times 10^{-11}$, **100%** assembled hit rate vs. 30% soup); full 4-part `C#2`: **AUC = 0.950** (**90%** assembled vs. **0.0% soup!**); Top-4 Ensemble: **AUC = 0.982** ($p = 3.7\times 10^{-11}$).
+     - Visually locks onto the exact assembled face across small (`r=9.5px`), medium (`13.0px`), and large (`17.5px`, auto-scaling `1.0× → 1.4×`) held-out scenes while completely ignoring every lone distractor triangle and circle.
+   - **Real Oxford-IIIT Pet Cat Photos (C2, Train $n=60$ cats $\to$ Held-Out $n=60$ cats vs. $60$ floppy-eared dogs vs. $60$ scrambled cats):**
+     - **2D Spatial-Shuffle Negative Control:** **0 false constellations** (1,282 nodes, 2,838 edges).
+     - **Calibrated Level-1 Diverse Parts (`P0..P5`):** Improved held-out **Cat vs. Floppy-Eared Dog to AUC = 0.660** ($p = 1.24\times 10^{-3}$) and Cat vs. Scrambled to **AUC = 0.994** ($p = 5.3\times 10^{-21}$).
+     - **Level-2 Real Cat Constellations:** Discovered 26 statistically significant constellations (`8` cross-image 2D constellations present in `9–26/60` cats, $p=0.02\text{–}0.04$), reaching **AUC = 0.839** ($p = 6.6\times 10^{-14}$) on held-out cats vs. phase-scrambled cats, and **AUC = 0.561** ($p = 0.022$) on `CatC#1` (`18%` cats vs. `7%` dogs) — **honestly failing to outperform Level-1 (`0.660`) on unconstrained real cat-vs-dog classification**. Visual inspection pinpoints the exact three causes: noisy non-semantic Level-1 contour primitives (firing on fur, paws, and furniture alongside faces), unconstrained 3D pose/viewpoint variation breaking fixed vertical `u → v` edges, and low recall (`10%–35%`) of strict exact-topology subgraph matching.
+
 ---
 
 ## Track A: Hierarchical Renormalisation-Group Autoseed (CPU vs. Brain vs. RNN)
@@ -110,7 +121,44 @@ At each RG level $\ell \in \{0, 1, 2, 3\}$:
 - **H-B1 (Synthetic Multi-Scale Proof & 0 Null False Peaks): CONFIRMED.** Zero false peaks on smooth noise; exact triangular apex & horizontal base recovered across $3\times$ size variation.
 - **H-B2 (Real Cat Photos Out-of-Sample Generalisation): PARTIALLY CONFIRMED WITH CLEAR CAPABILITY WALL.**
   - *What works:* Completely blind, gradient-free, zero-NN Autoseed discovers real phase-coherent curved contour corners (`CatPWM#0`, `CatPWM#2`, `CatPWM#3`) that generalize strongly over phase-scrambled controls (**AUC = 0.998**) and statistically significantly separate held-out cats from floppy-eared dogs (**AUC = 0.636**, $p = 0.0052$), landing directly on eyes, ear bases, and muzzles in unseen cat photos.
-  - *Honest capability wall:* `CatPWM#0` is still a **single rigid $5\times 5$ contour corner** — as seen clearly on `Siamese_138`, it also responds strongly to a curved flower-pot rim in the background, and its cat-vs-dog AUC (`0.636`) is modest because dogs share eyes, noses, and curved contours too. True object-part specificity ("cat ear + two eyes + nose" rather than "any sharp curved corner") requires **combining Track B with Track A**: building a spatial graph of detected Level-1 Visual Patch-PWMs and running **Hierarchical Autoseed** on their relative geometric constellations!
+  - *Honest capability wall:* `CatPWM#0` is still a **single rigid $5\times 5$ contour corner** — as seen clearly on `Siamese_138`, it also responds strongly to a curved flower-pot rim in the background, and its cat-vs-dog AUC (`0.636`) is modest because dogs share eyes, noses, and curved contours too. True object-part specificity ("cat ear + two eyes + nose" rather than "any sharp curved corner") requires **combining Track B with Track A** — tested directly in Track C below.
+
+---
+
+## Track C: Hierarchical Scale-Invariant Visual Constellations (Fusing Track B + Track A)
+
+![Track C: Hierarchical Scale-Invariant Visual Constellations](track_c_results/track_c_visual_constellations.png)
+
+### Method (`constellation_autoseed.py`)
+
+1. **Calibrated Level-1 Part Vocabulary:** Deduplicate near-identical Track-B Visual Patch-PWMs (cosine similarity $< 0.80\text{–}0.82$ on active orientation channels, up to horizontal flip) to obtain $M=6$ diverse primitives (`P0..P5`). Calibrate each PWM's null mean, std, and detection threshold strictly from 2D FFT phase-scrambled versions of the training images (zero test leakage, zero discriminative labels).
+2. **Scale- & Reflection-Invariant Spatial Relation Graph:** Run cross-scale + cross-PWM physical NMS so each physical contour part becomes one typed node `(label="P{m}", cy, cx, sz, scale, z)`. Connect two scale-compatible parts ($\max/\min \text{sz} \le 1.85$) at scale-normalized distance $d/\bar{s} \in [0.85, 3.4]$:
+   - Horizontal level pair ($|\Delta y| \le 0.38\,d$): **reciprocal dyad `u ↔ v`** (e.g., left/right eyes or ears).
+   - Vertical ordering ($\Delta y > 0.38\,d$): **directed edge `u → v`** (e.g., ear above eye).
+   - Strictly invariant to 2D translation, isometric scaling ($1\times\text{–}4\times$), and horizontal reflection!
+3. **Exact 2D Cross-Image Label-Stratified Spatial Null:** Feed 99 spatial null graphs directly into `autoseed_graph.fastmotifs.grow` (`k=3..4`, `vertical_shard=True`, `neighbourhood="edit"`). Each null replicate keeps every image's exact part-type counts and scales while resampling each part's `(cy, cx)` center from *other* images' parts of the **same type** — preserving 100% of each part type's global 2D spatial heatmap, foreground center-bias, and 2D Euclidean triangle geometry while destroying within-image multi-part spatial assemblies.
+4. **Level-2 Geometric Constellation PWM:** Require genuine 2D structure ($\ge 1$ asymmetric vertical edge — excluding 1D collinear straight-line tilings of furniture edges) and broad cross-image support ($\ge 15\%$ of training images). Fit scale-normalized pairwise geometry distributions ($\Delta y/\bar{s}$, $|\Delta x|/\bar{s}$, $\log(\text{sz}_b/\text{sz}_a)$) and score held-out images by exact topological + geometric match.
+
+### Quantitative Results (Track C)
+
+| Benchmark | Negative Control | Level-1 Parts Baseline (OOS AUC) | **Level-2 Constellation Best / Ensemble (OOS AUC)** | Hit Rates & Statistical Significance |
+|---|---|---:|---:|---|
+| **C1: Synthetic Assembled Face vs. Part-Soup** (`30 vs 30`, `1×–2.5×` scale) | Part-Soup (`6` intra-shape 2D motifs; 0 face matches on `C#2`) | `0.803` ($p = 2.8\times 10^{-5}$) | **`0.988`** (`C#1`, $k=3$) / **`0.982`** (Top-4) | `C#1`: **100%** asm vs 30% soup ($p=1.7\times 10^{-11}$); **`C#2` (`k=4` full face): 90% asm vs 0.0% soup** (`AUC=0.950`) |
+| **C2: Real Oxford-IIIT Cats vs. Phase-Scrambled** (`60 vs 60`) | **Spatial-Shuffle Null: `0` false** | `0.994` ($p = 5.3\times 10^{-21}$) | **`0.839`** (Top-8 Ensemble) | $p = 6.6\times 10^{-14}$; `CatC#6` present in `26/60` train cats (`45 vs 5.87`), `CatC#7` in `23/60` |
+| **C2: Real Oxford-IIIT Cats vs. Floppy-Eared Dogs** (`60 vs 60`, **0 dog labels**) | **Spatial-Shuffle Null: `0` false** | **`0.660`** ($p = 1.24\times 10^{-3}$) | `0.561` (`CatC#1`, $p=0.022$) / `0.548` (Top-3) | `CatC#1`: `18%` cats vs `7%` dogs; **honest negative for L2 > L1 on unconstrained real cats** |
+
+### Unified Synthesis Across Tracks A, B, and C
+
+Putting all three tracks side-by-side reveals a single, coherent principle governing where **exact discrete Autoseed self-abstraction** succeeds vs. where it hits its fundamental boundary:
+
+1. **Where exact Autoseed self-abstraction excels (high part purity, discrete topology):**
+   - **Digital hardware netlists (Track A1):** Gate labels (`NOR`, `AND`, `XOR`) have 100% semantic purity and exact wiring $\implies$ climbs **4 true nested RG levels** (`5.08×` compression, 38 gates/module, 0 false levels on rewired nulls).
+   - **Biological connectomes (Track A2):** Cell-type/neurotransmitter labels (`sensory`, `PN`, `LHN`, `Ring:GABA`, `Cent:ACh`) carry strong functional identity $\implies$ discovers genuine **Level-2 10-neuron super-circuits** (olfactory→LH, GABA-gated E-I, compass ring clusters) that trained RNNs lack, stopping cleanly at Depth 2 (`1.02×–1.11×` compression).
+   - **Synthetic multi-scale visual objects (Tracks B1 + C1):** Clean oriented contour parts have high semantic purity $\implies$ Level-1 PWMs + Level-2 Spatial Constellations jump to **AUC = 0.988** (**90% vs. 0%** on the exact 4-part face graph!) across $2.5\times$ isometric scale variation, with zero neural networks.
+2. **Where exact discrete Autoseed hits its boundary on unconstrained natural photographs (Tracks B2 + C2):**
+   - Level-1 unsupervised visual patches (`AUC = 0.660` cat vs. floppy-eared dog; `AUC = 0.994–0.998` vs. phase-scrambled) capture real curved edge geometry, and Level-2 spatial constellations detect real cross-photo spatial regularity (`0` false on spatial shuffle; `AUC = 0.839` vs. scrambled).
+   - However, on **unaligned natural photos**, exact Level-2 constellations do **not** yet beat Level-1 (`0.561` vs. `0.660`) because: (i) low-level 5×5 contour patches fire on fur, paws, and background clutter rather than pure semantic organs; (ii) 3D pose/viewpoint variation breaks fixed vertical `u → v` edge conventions; and (iii) strict exact-topology subgraph matching has low recall (`10%–35%`) under partial occlusion.
+   - **Next theoretical bridge:** Replacing exact subgraph isomorphism in Stage 3 with **soft / fuzzy constellation PWM matching** (the visual analogue of `grow_pwm` in `autoseed_graph` v0.1.7) and **rotation-covariant relative angle edges** (invariant to head tilt) plus richer **multi-channel appearance primitives** (color/texture + contour) directly addresses all three diagnosed gaps.
 
 ---
 
@@ -118,10 +166,11 @@ At each RG level $\ell \in \{0, 1, 2, 3\}$:
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:
 
-- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`
-- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`
+- **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`
+- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`
 - **Track A outputs:** `scale_hierarchy/track_a_results/track_a_cpu_hierarchy.json`, `track_a_brain_hierarchy.json`, `track_a_cpu_vs_brain.{pdf,png}`
 - **Track B outputs:** `scale_hierarchy/track_b_results/track_b_scale_images.json`, `track_b_scale_images.{pdf,png}`
+- **Track C outputs:** `scale_hierarchy/track_c_results/track_c_visual_constellations.json`, `track_c_visual_constellations.{pdf,png}`
 
 ```bash
 # Track A (CPU netlists + biological connectomes + figure)
@@ -130,4 +179,7 @@ python3 scale_hierarchy/plot_track_a_cpu_vs_brain.py
 
 # Track B (Synthetic multi-scale + Oxford-IIIT Pet cats + figure)
 python3 scale_hierarchy/run_track_b_scale_images.py
+
+# Track C (Hierarchical scale-invariant visual constellations: synthetic + Oxford-IIIT cats)
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_c_visual_constellations.py
 ```

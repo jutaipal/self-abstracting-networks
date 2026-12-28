@@ -1,0 +1,1606 @@
+{
+  "track_c1": {
+    "n_level1_pwms": 6,
+    "soup_control_selected": 15,
+    "assembled_selected": 37,
+    "oos_level1_baseline": {
+      "auc": 0.803,
+      "p": 2.8e-05
+    },
+    "oos_level2_ensemble": {
+      "auc": 0.982,
+      "p": 3.68e-11
+    },
+    "oos_constellations": [
+      {
+        "idx": 0,
+        "k": 3,
+        "motif": "A=P0 B=P0 C=P2 | A->B A->C B->A B->C",
+        "mean_asm": 9.777,
+        "mean_soup": 0.908,
+        "hit_rate_asm": 0.967,
+        "hit_rate_soup": 0.1,
+        "auc": 0.969,
+        "p": 2.32e-11
+      },
+      {
+        "idx": 1,
+        "k": 3,
+        "motif": "A=P0 B=P2 C=P2 | A->B A->C B->C C->B",
+        "mean_asm": 10.217,
+        "mean_soup": 2.271,
+        "hit_rate_asm": 1.0,
+        "hit_rate_soup": 0.3,
+        "auc": 0.988,
+        "p": 1.72e-11
+      },
+      {
+        "idx": 2,
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->B A->C A->D B->A B->C B->D C->D D->C",
+        "mean_asm": 9.034,
+        "mean_soup": 0.0,
+        "hit_rate_asm": 0.9,
+        "hit_rate_soup": 0.0,
+        "auc": 0.95,
+        "p": 2.89e-11
+      },
+      {
+        "idx": 3,
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P0 D=P2 | A->B A->C A->D B->A B->D C->A C->D",
+        "mean_asm": 8.776,
+        "mean_soup": 0.903,
+        "hit_rate_asm": 0.9,
+        "hit_rate_soup": 0.1,
+        "auc": 0.929,
+        "p": 5.29e-10
+      },
+      {
+        "idx": 4,
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->C A->D B->C B->D C->D D->C",
+        "mean_asm": 8.153,
+        "mean_soup": 1.582,
+        "hit_rate_asm": 0.833,
+        "hit_rate_soup": 0.2,
+        "auc": 0.896,
+        "p": 1.2e-08
+      },
+      {
+        "idx": 5,
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->C A->D B->C B->D",
+        "mean_asm": 8.185,
+        "mean_soup": 4.039,
+        "hit_rate_asm": 0.833,
+        "hit_rate_soup": 0.467,
+        "auc": 0.822,
+        "p": 6.08e-06
+      },
+      {
+        "idx": 6,
+        "k": 4,
+        "motif": "A=P0 B=P2 C=P2 D=P2 | A->B A->C A->D B->D C->D D->B D->C",
+        "mean_asm": 7.674,
+        "mean_soup": 0.987,
+        "hit_rate_asm": 0.733,
+        "hit_rate_soup": 0.133,
+        "auc": 0.848,
+        "p": 1.63e-07
+      },
+      {
+        "idx": 7,
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->B A->C A->D B->A B->C B->D",
+        "mean_asm": 7.228,
+        "mean_soup": 0.304,
+        "hit_rate_asm": 0.7,
+        "hit_rate_soup": 0.033,
+        "auc": 0.844,
+        "p": 6.15e-08
+      }
+    ],
+    "constellations": [
+      {
+        "k": 3,
+        "motif": "A=P0 B=P0 C=P2 | A->B A->C B->A B->C",
+        "kind": "peak",
+        "observed": 91,
+        "expected": 19.101,
+        "excess": 71.899,
+        "p": 0.04,
+        "n_edges": 4,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 1,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 24,
+        "n_train_embeddings": 42,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.038,
+            "sd_dy": 0.27,
+            "mu_adx": 1.81,
+            "sd_adx": 0.433,
+            "mu_lrat": 0.049,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.191,
+            "sd_dy": 0.277,
+            "mu_adx": 0.982,
+            "sd_adx": 0.837,
+            "mu_lrat": -0.017,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": 1.195,
+            "sd_dy": 0.295,
+            "mu_adx": 0.92,
+            "sd_adx": 0.796,
+            "mu_lrat": -0.066,
+            "sd_lrat": 0.203
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P0 B=P2 C=P2 | A->B A->C B->C C->B",
+        "kind": "peak",
+        "observed": 90,
+        "expected": 19.414,
+        "excess": 70.586,
+        "p": 0.04,
+        "n_edges": 4,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 1,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 24,
+        "n_train_embeddings": 48,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P2",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 1.265,
+            "sd_dy": 0.366,
+            "mu_adx": 0.874,
+            "sd_adx": 0.865,
+            "mu_lrat": -0.072,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.324,
+            "sd_dy": 0.367,
+            "mu_adx": 1.063,
+            "sd_adx": 0.768,
+            "mu_lrat": -0.087,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": 0.053,
+            "sd_dy": 0.25,
+            "mu_adx": 1.688,
+            "sd_adx": 0.423,
+            "mu_lrat": -0.014,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->B A->C A->D B->A B->C B->D C->D D->C",
+        "kind": "peak",
+        "observed": 80,
+        "expected": 3.949,
+        "excess": 76.051,
+        "p": 0.03,
+        "n_edges": 8,
+        "n_vert_edges": 4,
+        "n_horiz_pairs": 2,
+        "min_undir_deg": 3,
+        "n_distinct_parts": 2,
+        "n_train_images": 21,
+        "n_train_embeddings": 29,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "D",
+            "C"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.011,
+            "sd_dy": 0.25,
+            "mu_adx": 1.812,
+            "sd_adx": 0.423,
+            "mu_lrat": 0.048,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.246,
+            "sd_dy": 0.325,
+            "mu_adx": 0.915,
+            "sd_adx": 0.903,
+            "mu_lrat": -0.024,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 1.263,
+            "sd_dy": 0.302,
+            "mu_adx": 1.046,
+            "sd_adx": 0.795,
+            "mu_lrat": -0.084,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": 1.231,
+            "sd_dy": 0.367,
+            "mu_adx": 0.967,
+            "sd_adx": 0.775,
+            "mu_lrat": -0.072,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 1.254,
+            "sd_dy": 0.353,
+            "mu_adx": 0.948,
+            "sd_adx": 0.889,
+            "mu_lrat": -0.131,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": -0.018,
+            "sd_dy": 0.25,
+            "mu_adx": 1.686,
+            "sd_adx": 0.483,
+            "mu_lrat": -0.06,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P0 D=P2 | A->B A->C A->D B->A B->D C->A C->D",
+        "kind": "peak",
+        "observed": 72,
+        "expected": 1.919,
+        "excess": 70.081,
+        "p": 0.03,
+        "n_edges": 7,
+        "n_vert_edges": 3,
+        "n_horiz_pairs": 2,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 20,
+        "n_train_embeddings": 21,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P0",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 0.048,
+            "sd_dy": 0.25,
+            "mu_adx": 1.861,
+            "sd_adx": 0.482,
+            "mu_lrat": 0.049,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -0.008,
+            "sd_dy": 0.376,
+            "mu_adx": 1.851,
+            "sd_adx": 0.426,
+            "mu_lrat": -0.033,
+            "sd_lrat": 0.211
+          },
+          "A__D": {
+            "mu_dy": 1.3,
+            "sd_dy": 0.312,
+            "mu_adx": 0.962,
+            "sd_adx": 0.848,
+            "mu_lrat": -0.066,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -0.053,
+            "sd_dy": 0.426,
+            "mu_adx": 0.18,
+            "sd_adx": 0.25,
+            "mu_lrat": -0.082,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 1.223,
+            "sd_dy": 0.286,
+            "mu_adx": 0.977,
+            "sd_adx": 0.765,
+            "mu_lrat": -0.115,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": 1.316,
+            "sd_dy": 0.458,
+            "mu_adx": 0.941,
+            "sd_adx": 0.771,
+            "mu_lrat": -0.033,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->C A->D B->C B->D C->D D->C",
+        "kind": "peak",
+        "observed": 72,
+        "expected": 2.172,
+        "excess": 69.828,
+        "p": 0.03,
+        "n_edges": 6,
+        "n_vert_edges": 4,
+        "n_horiz_pairs": 1,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 18,
+        "n_train_embeddings": 28,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "D",
+            "C"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.035,
+            "sd_dy": 0.438,
+            "mu_adx": 0.304,
+            "sd_adx": 0.485,
+            "mu_lrat": -0.0,
+            "sd_lrat": 0.227
+          },
+          "A__C": {
+            "mu_dy": 1.308,
+            "sd_dy": 0.332,
+            "mu_adx": 0.84,
+            "sd_adx": 0.851,
+            "mu_lrat": -0.025,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 1.301,
+            "sd_dy": 0.281,
+            "mu_adx": 1.126,
+            "sd_adx": 0.797,
+            "mu_lrat": -0.062,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": 1.345,
+            "sd_dy": 0.437,
+            "mu_adx": 0.783,
+            "sd_adx": 0.795,
+            "mu_lrat": -0.025,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 1.341,
+            "sd_dy": 0.422,
+            "mu_adx": 1.116,
+            "sd_adx": 0.799,
+            "mu_lrat": -0.062,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": -0.028,
+            "sd_dy": 0.25,
+            "mu_adx": 1.666,
+            "sd_adx": 0.365,
+            "mu_lrat": -0.037,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->C A->D B->C B->D",
+        "kind": "peak",
+        "observed": 75,
+        "expected": 1.909,
+        "excess": 73.091,
+        "p": 0.03,
+        "n_edges": 4,
+        "n_vert_edges": 4,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 17,
+        "n_train_embeddings": 28,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.161,
+            "sd_dy": 0.417,
+            "mu_adx": 0.164,
+            "sd_adx": 0.25,
+            "mu_lrat": 0.037,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.347,
+            "sd_dy": 0.347,
+            "mu_adx": 0.663,
+            "sd_adx": 0.778,
+            "mu_lrat": -0.037,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 1.339,
+            "sd_dy": 0.28,
+            "mu_adx": 0.717,
+            "sd_adx": 0.72,
+            "mu_lrat": -0.037,
+            "sd_lrat": 0.214
+          },
+          "B__C": {
+            "mu_dy": 1.495,
+            "sd_dy": 0.447,
+            "mu_adx": 0.692,
+            "sd_adx": 0.754,
+            "mu_lrat": -0.074,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 1.488,
+            "sd_dy": 0.413,
+            "mu_adx": 0.71,
+            "sd_adx": 0.709,
+            "mu_lrat": -0.074,
+            "sd_lrat": 0.233
+          },
+          "C__D": {
+            "mu_dy": -0.008,
+            "sd_dy": 0.25,
+            "mu_adx": 0.429,
+            "sd_adx": 0.25,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P2 C=P2 D=P2 | A->B A->C A->D B->D C->D D->B D->C",
+        "kind": "peak",
+        "observed": 70,
+        "expected": 2.545,
+        "excess": 67.455,
+        "p": 0.03,
+        "n_edges": 7,
+        "n_vert_edges": 3,
+        "n_horiz_pairs": 2,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 17,
+        "n_train_embeddings": 25,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P2",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "D",
+            "B"
+          ],
+          [
+            "D",
+            "C"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 1.347,
+            "sd_dy": 0.319,
+            "mu_adx": 1.013,
+            "sd_adx": 0.946,
+            "mu_lrat": -0.083,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.423,
+            "sd_dy": 0.3,
+            "mu_adx": 0.981,
+            "sd_adx": 0.749,
+            "mu_lrat": -0.125,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 1.415,
+            "sd_dy": 0.319,
+            "mu_adx": 1.068,
+            "sd_adx": 0.884,
+            "mu_lrat": -0.111,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": 0.05,
+            "sd_dy": 0.25,
+            "mu_adx": 0.554,
+            "sd_adx": 0.598,
+            "mu_lrat": -0.042,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 0.058,
+            "sd_dy": 0.25,
+            "mu_adx": 1.832,
+            "sd_adx": 0.402,
+            "mu_lrat": -0.028,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": 0.008,
+            "sd_dy": 0.271,
+            "mu_adx": 1.727,
+            "sd_adx": 0.436,
+            "mu_lrat": 0.014,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P0 B=P0 C=P2 D=P2 | A->B A->C A->D B->A B->C B->D",
+        "kind": "peak",
+        "observed": 65,
+        "expected": 2.394,
+        "excess": 62.606,
+        "p": 0.03,
+        "n_edges": 6,
+        "n_vert_edges": 4,
+        "n_horiz_pairs": 1,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 2,
+        "n_train_images": 16,
+        "n_train_embeddings": 21,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.042,
+            "sd_dy": 0.25,
+            "mu_adx": 1.945,
+            "sd_adx": 0.428,
+            "mu_lrat": 0.066,
+            "sd_lrat": 0.203
+          },
+          "A__C": {
+            "mu_dy": 1.354,
+            "sd_dy": 0.314,
+            "mu_adx": 0.868,
+            "sd_adx": 0.865,
+            "mu_lrat": -0.033,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 1.338,
+            "sd_dy": 0.25,
+            "mu_adx": 0.945,
+            "sd_adx": 0.812,
+            "mu_lrat": -0.066,
+            "sd_lrat": 0.203
+          },
+          "B__C": {
+            "mu_dy": 1.362,
+            "sd_dy": 0.368,
+            "mu_adx": 1.155,
+            "sd_adx": 0.932,
+            "mu_lrat": -0.099,
+            "sd_lrat": 0.218
+          },
+          "B__D": {
+            "mu_dy": 1.339,
+            "sd_dy": 0.306,
+            "mu_adx": 1.282,
+            "sd_adx": 0.888,
+            "mu_lrat": -0.132,
+            "sd_lrat": 0.226
+          },
+          "C__D": {
+            "mu_dy": -0.039,
+            "sd_dy": 0.25,
+            "mu_adx": 0.405,
+            "sd_adx": 0.25,
+            "mu_lrat": -0.033,
+            "sd_lrat": 0.2
+          }
+        }
+      }
+    ]
+  },
+  "track_c2": {
+    "n_level1_pwms": 6,
+    "spatial_shuffle_selected": 0,
+    "real_cats_selected": 26,
+    "oos_level1_baseline": {
+      "auc_cat_vs_dog": 0.66,
+      "p_cat_vs_dog": 0.00124,
+      "auc_cat_vs_scr": 0.994,
+      "p_cat_vs_scr": 5.32e-21
+    },
+    "oos_constellations": [
+      {
+        "idx": 0,
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P5 | C->A C->B C->D",
+        "auc_cat_vs_dog": 0.492,
+        "p_cat_vs_dog": 0.605,
+        "auc_cat_vs_scr": 0.55,
+        "p_cat_vs_scr": 0.0063,
+        "hit_cat": 0.1,
+        "hit_dog": 0.117,
+        "hit_scr": 0.0
+      },
+      {
+        "idx": 1,
+        "k": 3,
+        "motif": "A=P0 B=P0 C=P2 | C->A C->B",
+        "auc_cat_vs_dog": 0.561,
+        "p_cat_vs_dog": 0.022,
+        "auc_cat_vs_scr": 0.585,
+        "p_cat_vs_scr": 0.00109,
+        "hit_cat": 0.183,
+        "hit_dog": 0.067,
+        "hit_scr": 0.017
+      },
+      {
+        "idx": 2,
+        "k": 3,
+        "motif": "A=P1 B=P1 C=P2 | A->C B->C",
+        "auc_cat_vs_dog": 0.514,
+        "p_cat_vs_dog": 0.356,
+        "auc_cat_vs_scr": 0.608,
+        "p_cat_vs_scr": 7.56e-05,
+        "hit_cat": 0.217,
+        "hit_dog": 0.183,
+        "hit_scr": 0.0
+      },
+      {
+        "idx": 3,
+        "k": 3,
+        "motif": "A=P1 B=P1 C=P2 | C->A C->B",
+        "auc_cat_vs_dog": 0.462,
+        "p_cat_vs_dog": 0.839,
+        "auc_cat_vs_scr": 0.592,
+        "p_cat_vs_scr": 0.000275,
+        "hit_cat": 0.183,
+        "hit_dog": 0.25,
+        "hit_scr": 0.0
+      },
+      {
+        "idx": 4,
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P5 | B->A C->A D->A",
+        "auc_cat_vs_dog": 0.482,
+        "p_cat_vs_dog": 0.734,
+        "auc_cat_vs_scr": 0.55,
+        "p_cat_vs_scr": 0.0063,
+        "hit_cat": 0.1,
+        "hit_dog": 0.133,
+        "hit_scr": 0.0
+      },
+      {
+        "idx": 5,
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P2 | C->A C->B D->A D->B",
+        "auc_cat_vs_dog": 0.509,
+        "p_cat_vs_dog": 0.38,
+        "auc_cat_vs_scr": 0.558,
+        "p_cat_vs_scr": 0.00339,
+        "hit_cat": 0.117,
+        "hit_dog": 0.1,
+        "hit_scr": 0.0
+      },
+      {
+        "idx": 6,
+        "k": 3,
+        "motif": "A=P2 B=P2 C=P2 | C->A C->B",
+        "auc_cat_vs_dog": 0.519,
+        "p_cat_vs_dog": 0.332,
+        "auc_cat_vs_scr": 0.65,
+        "p_cat_vs_scr": 6.08e-06,
+        "hit_cat": 0.317,
+        "hit_dog": 0.267,
+        "hit_scr": 0.017
+      },
+      {
+        "idx": 7,
+        "k": 3,
+        "motif": "A=P2 B=P2 C=P2 | B->A C->A",
+        "auc_cat_vs_dog": 0.548,
+        "p_cat_vs_dog": 0.136,
+        "auc_cat_vs_scr": 0.67,
+        "p_cat_vs_scr": 1.04e-06,
+        "hit_cat": 0.35,
+        "hit_dog": 0.267,
+        "hit_scr": 0.017
+      }
+    ],
+    "oos_ensemble": {
+      "top_1_sum": {
+        "auc_cat_vs_dog": 0.492,
+        "p_cat_vs_dog": 0.605,
+        "auc_cat_vs_scr": 0.55,
+        "p_cat_vs_scr": 0.0063
+      },
+      "top_3_sum": {
+        "auc_cat_vs_dog": 0.548,
+        "p_cat_vs_dog": 0.147,
+        "auc_cat_vs_scr": 0.695,
+        "p_cat_vs_scr": 1.11e-07
+      },
+      "top_6_sum": {
+        "auc_cat_vs_dog": 0.492,
+        "p_cat_vs_dog": 0.56,
+        "auc_cat_vs_scr": 0.771,
+        "p_cat_vs_scr": 6.34e-11
+      },
+      "top_8_sum": {
+        "auc_cat_vs_dog": 0.532,
+        "p_cat_vs_dog": 0.27,
+        "auc_cat_vs_scr": 0.839,
+        "p_cat_vs_scr": 6.57e-14
+      }
+    },
+    "constellations": [
+      {
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P5 | C->A C->B C->D",
+        "kind": "peak",
+        "observed": 22,
+        "expected": 0.333,
+        "excess": 21.667,
+        "p": 0.02,
+        "n_edges": 3,
+        "n_vert_edges": 3,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 2,
+        "n_train_images": 15,
+        "n_train_embeddings": 15,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P2",
+          "B": "P2",
+          "C": "P2",
+          "D": "P5"
+        },
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 0.006,
+            "sd_dy": 0.454,
+            "mu_adx": 0.289,
+            "sd_adx": 0.25,
+            "mu_lrat": 0.046,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -1.51,
+            "sd_dy": 0.395,
+            "mu_adx": 1.099,
+            "sd_adx": 0.696,
+            "mu_lrat": 0.046,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": 0.129,
+            "sd_dy": 0.364,
+            "mu_adx": 0.906,
+            "sd_adx": 1.427,
+            "mu_lrat": 0.046,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -1.476,
+            "sd_dy": 0.503,
+            "mu_adx": 0.969,
+            "sd_adx": 0.62,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 0.118,
+            "sd_dy": 0.278,
+            "mu_adx": 0.893,
+            "sd_adx": 1.349,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.219
+          },
+          "C__D": {
+            "mu_dy": 1.606,
+            "sd_dy": 0.536,
+            "mu_adx": 1.218,
+            "sd_adx": 0.756,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.219
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P0 B=P0 C=P2 | C->A C->B",
+        "kind": "peak",
+        "observed": 26,
+        "expected": 3.566,
+        "excess": 22.434,
+        "p": 0.04,
+        "n_edges": 2,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 2,
+        "n_train_images": 13,
+        "n_train_embeddings": 15,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P0",
+          "B": "P0",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.186,
+            "sd_dy": 0.441,
+            "mu_adx": 0.922,
+            "sd_adx": 1.033,
+            "mu_lrat": -0.023,
+            "sd_lrat": 0.236
+          },
+          "A__C": {
+            "mu_dy": -1.831,
+            "sd_dy": 0.726,
+            "mu_adx": 0.941,
+            "sd_adx": 0.679,
+            "mu_lrat": -0.0,
+            "sd_lrat": 0.219
+          },
+          "B__C": {
+            "mu_dy": -1.649,
+            "sd_dy": 0.599,
+            "mu_adx": 0.987,
+            "sd_adx": 0.713,
+            "mu_lrat": 0.023,
+            "sd_lrat": 0.236
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P1 B=P1 C=P2 | A->C B->C",
+        "kind": "shoulder",
+        "observed": 15,
+        "expected": 3.081,
+        "excess": 11.919,
+        "p": 0.04,
+        "n_edges": 2,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 2,
+        "n_train_images": 11,
+        "n_train_embeddings": 11,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P1",
+          "B": "P1",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.004,
+            "sd_dy": 0.409,
+            "mu_adx": 0.564,
+            "sd_adx": 1.031,
+            "mu_lrat": -0.063,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": 1.322,
+            "sd_dy": 0.447,
+            "mu_adx": 0.892,
+            "sd_adx": 0.524,
+            "mu_lrat": -0.094,
+            "sd_lrat": 0.214
+          },
+          "B__C": {
+            "mu_dy": 1.37,
+            "sd_dy": 0.485,
+            "mu_adx": 1.049,
+            "sd_adx": 0.739,
+            "mu_lrat": -0.031,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P1 B=P1 C=P2 | C->A C->B",
+        "kind": "peak",
+        "observed": 22,
+        "expected": 3.404,
+        "excess": 18.596,
+        "p": 0.04,
+        "n_edges": 2,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 2,
+        "n_train_images": 10,
+        "n_train_embeddings": 11,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P1",
+          "B": "P1",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 0.145,
+            "sd_dy": 0.401,
+            "mu_adx": 0.691,
+            "sd_adx": 1.376,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -1.468,
+            "sd_dy": 0.659,
+            "mu_adx": 1.379,
+            "sd_adx": 0.608,
+            "mu_lrat": 0.157,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -1.602,
+            "sd_dy": 0.606,
+            "mu_adx": 1.07,
+            "sd_adx": 0.496,
+            "mu_lrat": 0.157,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P5 | B->A C->A D->A",
+        "kind": "peak",
+        "observed": 14,
+        "expected": 0.374,
+        "excess": 13.626,
+        "p": 0.02,
+        "n_edges": 3,
+        "n_vert_edges": 3,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 2,
+        "n_train_images": 9,
+        "n_train_embeddings": 10,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P2",
+          "B": "P2",
+          "C": "P2",
+          "D": "P5"
+        },
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "A"
+          ],
+          [
+            "D",
+            "A"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -1.54,
+            "sd_dy": 0.728,
+            "mu_adx": 1.123,
+            "sd_adx": 0.765,
+            "mu_lrat": 0.035,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -1.851,
+            "sd_dy": 0.522,
+            "mu_adx": 1.124,
+            "sd_adx": 0.621,
+            "mu_lrat": -0.035,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": -1.386,
+            "sd_dy": 0.657,
+            "mu_adx": 1.188,
+            "sd_adx": 0.553,
+            "mu_lrat": 0.069,
+            "sd_lrat": 0.208
+          },
+          "B__C": {
+            "mu_dy": -0.247,
+            "sd_dy": 0.293,
+            "mu_adx": 0.354,
+            "sd_adx": 0.25,
+            "mu_lrat": -0.069,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": 0.119,
+            "sd_dy": 0.25,
+            "mu_adx": 0.672,
+            "sd_adx": 1.006,
+            "mu_lrat": 0.035,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": 0.369,
+            "sd_dy": 0.27,
+            "mu_adx": 0.573,
+            "sd_adx": 0.831,
+            "mu_lrat": 0.104,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 4,
+        "motif": "A=P2 B=P2 C=P2 D=P2 | C->A C->B D->A D->B",
+        "kind": "peak",
+        "observed": 21,
+        "expected": 0.182,
+        "excess": 20.818,
+        "p": 0.02,
+        "n_edges": 4,
+        "n_vert_edges": 4,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 2,
+        "n_distinct_parts": 1,
+        "n_train_images": 9,
+        "n_train_embeddings": 9,
+        "slots": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "slot_labels": {
+          "A": "P2",
+          "B": "P2",
+          "C": "P2",
+          "D": "P2"
+        },
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ],
+          [
+            "D",
+            "A"
+          ],
+          [
+            "D",
+            "B"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -0.003,
+            "sd_dy": 0.419,
+            "mu_adx": 0.315,
+            "sd_adx": 0.25,
+            "mu_lrat": 0.038,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -1.668,
+            "sd_dy": 0.587,
+            "mu_adx": 0.913,
+            "sd_adx": 0.662,
+            "mu_lrat": 0.077,
+            "sd_lrat": 0.2
+          },
+          "A__D": {
+            "mu_dy": -1.815,
+            "sd_dy": 0.608,
+            "mu_adx": 0.786,
+            "sd_adx": 0.659,
+            "mu_lrat": 0.038,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -1.639,
+            "sd_dy": 0.393,
+            "mu_adx": 1.025,
+            "sd_adx": 0.698,
+            "mu_lrat": 0.038,
+            "sd_lrat": 0.2
+          },
+          "B__D": {
+            "mu_dy": -1.769,
+            "sd_dy": 0.523,
+            "mu_adx": 0.958,
+            "sd_adx": 0.581,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.2
+          },
+          "C__D": {
+            "mu_dy": -0.118,
+            "sd_dy": 0.397,
+            "mu_adx": 0.289,
+            "sd_adx": 0.25,
+            "mu_lrat": -0.038,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P2 B=P2 C=P2 | C->A C->B",
+        "kind": "peak",
+        "observed": 45,
+        "expected": 5.869,
+        "excess": 39.131,
+        "p": 0.04,
+        "n_edges": 2,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 1,
+        "n_train_images": 26,
+        "n_train_embeddings": 27,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P2",
+          "B": "P2",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": 0.078,
+            "sd_dy": 0.398,
+            "mu_adx": 0.339,
+            "sd_adx": 0.25,
+            "mu_lrat": 0.013,
+            "sd_lrat": 0.2
+          },
+          "A__C": {
+            "mu_dy": -1.578,
+            "sd_dy": 0.584,
+            "mu_adx": 1.023,
+            "sd_adx": 0.58,
+            "mu_lrat": 0.013,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -1.642,
+            "sd_dy": 0.667,
+            "mu_adx": 1.004,
+            "sd_adx": 0.655,
+            "mu_lrat": 0.0,
+            "sd_lrat": 0.2
+          }
+        }
+      },
+      {
+        "k": 3,
+        "motif": "A=P2 B=P2 C=P2 | B->A C->A",
+        "kind": "peak",
+        "observed": 40,
+        "expected": 5.899,
+        "excess": 34.101,
+        "p": 0.04,
+        "n_edges": 2,
+        "n_vert_edges": 2,
+        "n_horiz_pairs": 0,
+        "min_undir_deg": 1,
+        "n_distinct_parts": 1,
+        "n_train_images": 23,
+        "n_train_embeddings": 26,
+        "slots": [
+          "A",
+          "B",
+          "C"
+        ],
+        "slot_labels": {
+          "A": "P2",
+          "B": "P2",
+          "C": "P2"
+        },
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "geom_model": {
+          "A__B": {
+            "mu_dy": -1.437,
+            "sd_dy": 0.694,
+            "mu_adx": 0.946,
+            "sd_adx": 0.561,
+            "mu_lrat": 0.027,
+            "sd_lrat": 0.213
+          },
+          "A__C": {
+            "mu_dy": -1.512,
+            "sd_dy": 0.718,
+            "mu_adx": 0.958,
+            "sd_adx": 0.563,
+            "mu_lrat": -0.04,
+            "sd_lrat": 0.2
+          },
+          "B__C": {
+            "mu_dy": -0.037,
+            "sd_dy": 0.386,
+            "mu_adx": 0.598,
+            "sd_adx": 0.875,
+            "mu_lrat": -0.067,
+            "sd_lrat": 0.215
+          }
+        }
+      }
+    ]
+  }
+}
