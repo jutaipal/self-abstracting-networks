@@ -138,3 +138,69 @@ def test_residual_hunter_detects_full_vs_empty_black_box():
         binary=False, hidden=24, epochs=6, seed=0,
     )
     assert info_empty["blackbox_var_fraction_remaining"] < 0.02, f"Expected empty black box: {info_empty}"
+
+
+def test_continuous_boltzmann_pwm_extractor_recovers_degenerate_motif_with_noise():
+    """Verify zero-k-mer continuous Boltzmann PWM extraction recovers a degenerate/fuzzy motif
+    from continuous AI-advantage weights even under heavy experimental noise outliers."""
+    from adversarial_self_abstractor.constructor import (
+        compute_continuous_ai_advantage,
+        extract_missing_motif_continuous_e2e,
+    )
+    from adversarial_self_abstractor.genint_syntax_ext import motif_pfm_similarity
+
+    rng = np.random.default_rng(42)
+    bases = np.array(list("ACGT"))
+    # Degenerate 8-bp motif: [AG][CT]GATA[AG][CT] -> 16 exact 8-mer variants (dilutes discrete k-mers!)
+    true_pfm = np.array([
+        [0.48, 0.02, 0.02, 0.94, 0.02, 0.94, 0.48, 0.02],  # A
+        [0.02, 0.48, 0.02, 0.02, 0.02, 0.02, 0.02, 0.48],  # C
+        [0.48, 0.02, 0.94, 0.02, 0.02, 0.02, 0.48, 0.02],  # G
+        [0.02, 0.48, 0.02, 0.02, 0.94, 0.02, 0.02, 0.48],  # T
+    ], dtype=float)
+
+    def _sample_degenerate_site():
+        return "".join(rng.choice(bases, p=true_pfm[:, j]) for j in range(8))
+
+    N = 400
+    seqs, bg_seqs = [], []
+    y = np.zeros(N, dtype=float)
+    pred_bio = np.zeros(N, dtype=float)
+    pred_ai = np.zeros(N, dtype=float)
+
+    for i in range(N):
+        s = "".join(rng.choice(bases, size=50))
+        bg_seqs.append("".join(rng.choice(bases, size=50)))
+        if i < 180:
+            # True missing degenerate motif: AI predicts it well, bio misses it -> HIGH w_adv
+            pos = int(rng.integers(5, 37))
+            s = s[:pos] + _sample_degenerate_site() + s[pos + 8 :]
+            y[i] = 2.5 + rng.normal(0.0, 0.15)
+            pred_bio[i] = 0.0
+            pred_ai[i] = 2.4 + rng.normal(0.0, 0.15)
+        elif i < 220:
+            # Noisy outliers (no motif): BOTH bio and AI fail -> LOW w_adv!
+            y[i] = 4.0
+            pred_bio[i] = 0.0
+            pred_ai[i] = 0.0
+        else:
+            # Normal background: both predict ~0
+            y[i] = rng.normal(0.0, 0.15)
+            pred_bio[i] = 0.0
+            pred_ai[i] = rng.normal(0.0, 0.15)
+        seqs.append(s)
+
+    w_adv = compute_continuous_ai_advantage(y, pred_bio, pred_ai, task="regression")
+    # AI-advantage weights must strongly favor true motif sequences over noisy outliers
+    assert float(np.mean(w_adv[:180])) > 3.0 * float(np.mean(w_adv[180:220])), (
+        f"Expected w_adv to suppress noisy outliers: motif={np.mean(w_adv[:180]):.2f}, outlier={np.mean(w_adv[180:220]):.2f}"
+    )
+
+    extracted = extract_missing_motif_continuous_e2e(
+        seqs, bg_seqs, ai_adv_weights=w_adv, width=8, n_restarts=6, steps=140, seed=0
+    )
+    assert extracted is not None, "Continuous Boltzmann PWM extractor failed to discover degenerate motif"
+    p_ext = extracted["counts"] / extracted["counts"].sum(axis=0, keepdims=True)
+    sim = motif_pfm_similarity(p_ext, true_pfm)
+    assert sim > 0.80, f"Continuous extracted PFM similarity too low ({sim:.3f}); stats={extracted['discovery_stats']}"
+    assert extracted["discovery_stats"]["method"] == "continuous_boltzmann_pwm"

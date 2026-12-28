@@ -153,6 +153,262 @@ def compute_continuous_ai_advantage(y, pred_bio, pred_ai, task="regression", tau
     return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
 
 
+def _seqs_to_onehot_tensor(seqs, device):
+    """Vectorized DNA -> (N, 4, L) float32 one-hot tensor."""
+    import torch
+
+    lut = np.full(128, -1, dtype=np.int8)
+    for idx, ch in enumerate("ACGT"):
+        lut[ord(ch)] = idx
+        lut[ord(ch.lower())] = idx
+    N = len(seqs)
+    L = len(seqs[0])
+    arr = np.zeros((N, 4, L), dtype=np.float32)
+    for r, s in enumerate(seqs):
+        codes = lut[np.frombuffer(s.encode("ascii"), dtype=np.uint8)]
+        valid = codes >= 0
+        pos = np.flatnonzero(valid)
+        arr[r, codes[valid], pos] = 1.0
+    return torch.from_numpy(arr).to(device)
+
+
+def extract_missing_motif_continuous_e2e(
+    e2e_seqs,
+    bio_seqs,
+    feed_critic=None,
+    bio_model=None,
+    ai_adv_weights=None,
+    width: int = 8,
+    n_restarts: int = 6,
+    steps: int = 140,
+    lr: float = 0.12,
+    l2: float = 1e-3,
+    stranded: bool = False,
+    min_auroc: float = 0.57,
+    min_ic: float = 3.5,
+    sim_reject: float = 0.62,
+    seed: int = 0,
+    device=None,
+):
+    """Fully continuous, zero-k-mer-discretization missing motif extractor.
+
+    Learns a differentiable log-odds PWM M in R^{4 x W} directly by gradient ascent on
+    the continuous Boltzmann free-energy pooling score:
+        z(x) = (1 / beta) * logsumexp_{i, strand}(beta * conv1d(x, M)) + b
+    weighted continuously per sequence by AI-advantage w_adv(x_i) >= 0 (either supplied
+    via `ai_adv_weights = compute_continuous_ai_advantage(...)` or derived continuously from
+    `feed_critic` log-odds softplus weights). Extracts the final PFM continuously via smooth
+    Boltzmann site responsibilities times w_adv(x_i) * gate(z(x_i)), with zero k-mer tables,
+    zero Hamming cutoffs, and zero hard probability thresholds.
+    """
+    import torch
+    import torch.nn.functional as F
+
+    if len(e2e_seqs) < 12 or len(bio_seqs) < 12:
+        return None
+    L = len(e2e_seqs[0])
+    if L < width:
+        return None
+
+    dev = torch.device(device) if device is not None else torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+
+    # Mask positions already covered by existing motifs in bio_model (if provided)
+    existing_probs = []
+    if bio_model is not None and getattr(bio_model, "gen_model", None) is not None:
+        gm = bio_model.gen_model
+        existing_probs = [m["probs"] for m in gm["motifs"]]
+        e2e_codes = tm.generate._as_codes(e2e_seqs)
+        bio_codes = tm.generate._as_codes(bio_seqs)
+
+        def _valid_window_mask(codes):
+            N_s = len(codes)
+            L_w = L - width + 1
+            cov = np.zeros((N_s, L), dtype=bool)
+            for m_idx, mot in enumerate(gm["motifs"]):
+                Wm = mot["width"]
+                hs = _scan_motif_hits(codes, mot, gm["strong_thrs"][m_idx])
+                for r, seq_h in enumerate(hs):
+                    for st, _, _ in seq_h:
+                        cov[r, max(0, st - 1) : min(L, st + Wm + 1)] = True
+            valid = np.ones((N_s, L_w), dtype=bool)
+            for r in range(N_s):
+                c = codes[r]
+                bad = cov[r] | (c >= 4)
+                if bad.any():
+                    cs = np.concatenate(([0], np.cumsum(bad.astype(np.int32))))
+                    valid[r] = (cs[width:] - cs[:-width]) == 0
+            return valid
+
+        valid_pos_np = _valid_window_mask(e2e_codes)
+        valid_neg_np = _valid_window_mask(bio_codes)
+    else:
+        valid_pos_np = np.ones((len(e2e_seqs), L - width + 1), dtype=bool)
+        valid_neg_np = np.ones((len(bio_seqs), L - width + 1), dtype=bool)
+
+    # Continuous per-sequence AI-advantage weights (no hard cutoff!)
+    pos_imp = None
+    if ai_adv_weights is not None:
+        w_seq = np.asarray(ai_adv_weights, dtype=np.float64)
+        w_seq = np.maximum(w_seq, 0.0)
+        w_seq = w_seq / max(float(np.mean(w_seq)), 1e-9)
+    elif feed_critic is not None:
+        probs, _, pos_imp = critic_attributions(feed_critic, e2e_seqs, device=device)
+        p_clip = np.clip(probs.astype(np.float64), 1e-4, 1.0 - 1e-4)
+        logits = np.log(p_clip / (1.0 - p_clip))
+        w_seq = np.log1p(np.exp(-np.abs(logits))) + np.maximum(logits, 0.0)
+        w_seq = w_seq / max(float(np.mean(w_seq)), 1e-9)
+    else:
+        w_seq = np.ones(len(e2e_seqs), dtype=np.float64)
+
+    X_pos = _seqs_to_onehot_tensor(e2e_seqs, dev)  # (N+, 4, L)
+    X_neg = _seqs_to_onehot_tensor(bio_seqs, dev)  # (N-, 4, L)
+    valid_pos = torch.from_numpy(valid_pos_np).to(dev)  # (N+, L_w)
+    valid_neg = torch.from_numpy(valid_neg_np).to(dev)  # (N-, L_w)
+    w_pos_t = torch.from_numpy((w_seq / max(float(np.sum(w_seq)), 1e-9)).astype(np.float32)).to(dev)
+
+    rng = np.random.default_rng(seed)
+    torch.manual_seed(seed)
+
+    # Continuous multi-restart initialization: half Gaussian noise, half smooth advantage-weighted windows
+    K = max(2, int(n_restarts))
+    W_init = torch.randn((K, 4, width), device=dev) * 0.25
+    n_guided = K // 2
+    p_seq_sample = w_seq / max(float(np.sum(w_seq)), 1e-9)
+    L_w = L - width + 1
+    for k_i in range(n_guided):
+        r_idx = int(rng.choice(len(e2e_seqs), p=p_seq_sample))
+        v_idx = np.flatnonzero(valid_pos_np[r_idx])
+        if len(v_idx) == 0:
+            continue
+        if pos_imp is not None:
+            imp_r = np.maximum(pos_imp[r_idx], 0.0)
+            win_scores = np.array([float(imp_r[i : i + width].mean()) for i in v_idx], dtype=np.float64)
+            ws = win_scores / max(float(np.std(win_scores)), 1e-4)
+            ws = ws - np.max(ws)
+            pw = np.exp(2.0 * ws)
+            pw = pw / max(float(np.sum(pw)), 1e-9)
+            st = int(rng.choice(v_idx, p=pw))
+        else:
+            st = int(rng.choice(v_idx))
+        W_init[k_i] = 0.45 * (X_pos[r_idx, :, st : st + width] - 0.25) + 0.12 * torch.randn((4, width), device=dev)
+
+    W = torch.nn.Parameter(W_init)
+    b = torch.nn.Parameter(torch.zeros((K,), device=dev))
+    opt = torch.optim.Adam([W, b], lr=lr)
+
+    def _boltzmann_pool(X, valid_m, Wc, bias, beta_val):
+        s_fwd = F.conv1d(X, Wc).masked_fill(~valid_m[:, None, :], -1e4)  # (N, K, L_w)
+        if stranded:
+            s_all = s_fwd
+        else:
+            Wc_rc = torch.flip(Wc, dims=[1, 2])
+            s_rev = F.conv1d(X, Wc_rc).masked_fill(~valid_m[:, None, :], -1e4)
+            s_all = torch.cat([s_fwd, s_rev], dim=-1)  # (N, K, 2*L_w)
+        z = (1.0 / beta_val) * torch.logsumexp(beta_val * s_all, dim=-1) + bias[None, :]
+        return z, s_all
+
+    # Anneal inverse temperature beta smoothly: broad scan -> sharp Boltzmann binding energy
+    for step in range(steps):
+        beta_t = 1.5 + 1.5 * (step / max(steps - 1, 1))
+        opt.zero_grad(set_to_none=True)
+        Wc = W - W.mean(dim=1, keepdim=True)
+        z_pos, _ = _boltzmann_pool(X_pos, valid_pos, Wc, b, beta_t)
+        z_neg, _ = _boltzmann_pool(X_neg, valid_neg, Wc, b, beta_t)
+        loss_pos = (w_pos_t[:, None] * F.softplus(-z_pos)).sum(dim=0)
+        loss_neg = F.softplus(z_neg).mean(dim=0)
+        reg = l2 * (Wc ** 2).mean(dim=(1, 2))
+        loss = (loss_pos + loss_neg + reg).sum()
+        loss.backward()
+        opt.step()
+
+    # Evaluate all restarts and extract continuous Boltzmann-weighted PFMs
+    beta_eval = 3.0
+    with torch.no_grad():
+        Wc = W - W.mean(dim=1, keepdim=True)
+        z_pos, s_all_pos = _boltzmann_pool(X_pos, valid_pos, Wc, b, beta_eval)
+        z_neg, _ = _boltzmann_pool(X_neg, valid_neg, Wc, b, beta_eval)
+
+        z_pos_np = z_pos.cpu().numpy()
+        z_neg_np = z_neg.cpu().numpy()
+
+        # Rank restarts by continuous advantage-weighted discriminative separation
+        ranked = []
+        y_all = np.concatenate([np.ones(len(e2e_seqs)), np.zeros(len(bio_seqs))])
+        for k_i in range(K):
+            zp = z_pos_np[:, k_i]
+            zn = z_neg_np[:, k_i]
+            auc = auroc_score(y_all, np.concatenate([zp, zn]))
+            # Weighted separation in logit space
+            w_mean_pos = float(np.sum(w_seq * zp) / max(float(np.sum(w_seq)), 1e-9))
+            mean_neg = float(np.mean(zn))
+            std_neg = max(float(np.std(zn)), 1e-4)
+            z_sep = (w_mean_pos - mean_neg) / std_neg
+            ranked.append((z_sep * max(auc - 0.5, 0.0), k_i, auc, z_sep))
+        ranked.sort(key=lambda x: -x[0])
+
+        patches = X_pos.unfold(2, width, 1)  # (N+, 4, L_w, width)
+        w_seq_t = torch.from_numpy(w_seq.astype(np.float32)).to(dev)
+
+        for _, k_i, auc, z_sep in ranked:
+            if auc < min_auroc:
+                continue
+            s_k = s_all_pos[:, k_i, :]  # (N+, L_w or 2*L_w)
+            p_site = F.softmax(beta_eval * s_k, dim=-1)
+            # Continuous excess-binding gate relative to background distribution
+            bg_ref = float(np.percentile(z_neg_np[:, k_i], 75))
+            gate = torch.sigmoid(2.0 * (z_pos[:, k_i] - bg_ref))
+            w_eff = w_seq_t * gate  # (N+,)
+
+            if stranded:
+                counts_t = torch.einsum("nl,nblw->bw", w_eff[:, None] * p_site, patches)
+            else:
+                p_fwd = p_site[:, :L_w]
+                p_rev = p_site[:, L_w:]
+                c_fwd = torch.einsum("nl,nblw->bw", w_eff[:, None] * p_fwd, patches)
+                c_rev = torch.einsum("nl,nblw->bw", w_eff[:, None] * p_rev, patches).flip(dims=[0, 1])
+                counts_t = c_fwd + c_rev
+
+            counts = counts_t.cpu().numpy().astype(np.float64) + 0.5
+            p_new = _normalize_cols(counts)
+            ic_bits = float(np.sum(2.0 + np.sum(p_new * np.log2(np.clip(p_new, 1e-12, 1.0)), axis=0)))
+            if ic_bits < min_ic:
+                continue
+            if any(motif_pfm_similarity(p_new, ep) >= sim_reject for ep in existing_probs):
+                continue
+
+            bases = "ACGT"
+            cons = "".join(bases[int(np.argmax(p_new[:, j]))] for j in range(width))
+            tf_tag = ""
+            try:
+                bm = tm.best_motif(counts)
+                if bm and bm.get("score", 0.0) >= 0.45 and bm.get("tf"):
+                    tf_tag = f"_{bm['tf']}"
+            except Exception:
+                pass
+            eff_n = float(w_eff.sum().item())
+            bg_gate_mean = float(np.mean(1.0 / (1.0 + np.exp(-2.0 * (z_neg_np[:, k_i] - bg_ref)))))
+            pos_gate_mean = float(np.sum(w_seq * (1.0 / (1.0 + np.exp(-2.0 * (z_pos_np[:, k_i] - bg_ref))))) / max(float(np.sum(w_seq)), 1e-9))
+            fold_est = (pos_gate_mean + 1e-3) / (bg_gate_mean + 1e-3)
+            return {
+                "name": f"ContExtracted_{cons}{tf_tag}",
+                "counts": counts,
+                "discovery_stats": {
+                    "method": "continuous_boltzmann_pwm",
+                    "consensus": cons,
+                    "k": width,
+                    "auroc": round(float(auc), 4),
+                    "ic_bits": round(ic_bits, 2),
+                    "fold": round(float(fold_est), 2),
+                    "z": round(float(z_sep), 2),
+                    "eff_weighted_instances": round(eff_n, 1),
+                    "tf_match": tf_tag.lstrip("_") or None,
+                },
+            }
+    return None
+
+
 def extract_missing_motif_from_e2e_feed(
     e2e_seqs,
     bio_seqs,
@@ -450,10 +706,17 @@ def diagnose_and_upgrade_step(
             "bio_gc_std": round(gc_std_g, 4),
         }))
 
-    # Diagnostic A: Missing motif from E2E critic attributions (multi-scale k=6,7,8)
-    cand_motif = extract_missing_motif_from_e2e_feed(
-        e2e_feed, bio_gen_tr, feed_critic, bio_model, k_values=(8, 7, 6), stranded=stranded, device=device
+    # Diagnostic A: Missing motif from E2E critic attributions
+    # Prefer fully continuous zero-k-mer Boltzmann PWM extraction first (catches both sharp AND degenerate motifs);
+    # keep continuous-weighted k-mer extractor as fallback if continuous filter finds no novel motif.
+    cand_motif = extract_missing_motif_continuous_e2e(
+        e2e_feed, bio_gen_tr, feed_critic=feed_critic, bio_model=bio_model,
+        width=8, stranded=stranded, seed=seed, device=device,
     )
+    if cand_motif is None:
+        cand_motif = extract_missing_motif_from_e2e_feed(
+            e2e_feed, bio_gen_tr, feed_critic, bio_model, k_values=(8, 7, 6), stranded=stranded, device=device
+        )
     if cand_motif is not None:
         fold = cand_motif["discovery_stats"]["fold"]
         candidates.append((fold * 2.0, "add_motif", cand_motif))
