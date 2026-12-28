@@ -126,3 +126,8 @@
 
 - **Branch & Mission commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `c3b850f` (`scale_hierarchy/MISSION.md`)
 - **Results commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `6ad706e` (Track A hierarchical RG Autoseed on ISCAS-85 CPU netlists vs. larval/adult Drosophila & C. elegans connectomes vs. trained RNNs + Track B scale-invariant 2D isometric Autoseed on synthetic multi-scale scenes & real Oxford-IIIT Pet cat photos + `SCALE_HIERARCHY_REPORT.md` & visually verified figures)
+
+28. `2026-12-28T14:07:11Z`
+> OK go on please
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `83c3889` (Track C hierarchical scale-invariant visual constellations fusing Track B 2D Visual Patch-PWMs with Track A `autoseed_graph` via exact 2D cross-image spatial null: AUC 0.988 on multi-scale synthetic assembled-face vs. part-soup; 0 false constellations on real-cat spatial shuffle, AUC 0.839 vs. phase-scrambled, honest L2 vs L1 diagnosis on unconstrained Oxford-IIIT cat-vs-dog)
