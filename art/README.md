@@ -1,6 +1,6 @@
 # Autoseed Generative Art & Visual Forensics (`art` branch)
 
-This branch curates **14 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
+This branch curates **16 print-ready (`2400×2400 @ 300 DPI`) zero-neural-network generative artworks** produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
 
 > **Core Artistic & Scientific Principle ("Null-Subtracted Excess Art"):**
 > Given a population of images and its exact 2D FFT phase-scrambled random twin (identical power spectrum, zero structure), Autoseed extracts only the visual invariants that occur strictly **in excess of chance** — with **zero neural network weights**.
@@ -36,6 +36,12 @@ This branch curates **14 print-ready (`2400×2400 @ 300 DPI`) zero-neural-networ
 13. **[Print 13 — Individual Excess Portrait: Junichiro Koizumi](prints_300dpi/mws_autoseed_print_13_excess_portrait_junichiro_koizumi.png):** Olive-gold elongated facial excess emerging from 40 photos minus humanity (`P(Koizumi) = 0.97` on zero-NN `RI-MWS`).
 14. **[Print 14 — Individual Excess Portrait: Donald Rumsfeld](prints_300dpi/mws_autoseed_print_14_excess_portrait_donald_rumsfeld.png):** High forehead, recessed brow/glasses zone, and ruddy sculpted contours emerging from 40 photos minus humanity (`P(Rumsfeld) = 1.00` on zero-NN `RI-MWS`).
 
+### Series V — Single Iconic Painting minus 240 Modern Humans (Track S)
+*Computes the pure 0th+1st+2nd-order opponent-color scattering excess of ONE historical masterpiece strictly against 240 modern human photographs (LFW null), then inverts strictly from random noise (zero photo initialized, zero brushstroke filter, zero neural network).*
+
+15. **[Print 15 — Excess Mona Lisa](prints_300dpi/mws_autoseed_print_15_excess_mona_lisa.png):** Leonardo da Vinci's *Mona Lisa* minus 240 modern humans (`Y=1` at `3.2×` sfumato excess mode) — luminous golden-ochre Renaissance forehead & enigmatic smile suspended in cobalt-ultramarine chiaroscuro interference ripples.
+16. **[Print 16 — Excess Girl with a Pearl Earring](prints_300dpi/mws_autoseed_print_16_excess_pearl_earring.png):** Vermeer's *Girl with a Pearl Earring* minus 240 modern humans (`Y=1` at `6.8×`, **`BY=1` at `71.8×`** ultramarine-and-gold turban enrichment!) — iridescent stained-glass wavelet caustics framed in deep museum charcoal.
+
 ---
 
 ## Is *Platonic Excess Cat* the First Example of a New Art Style?
@@ -62,3 +68,4 @@ Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **J
 - [Compression Artifact Visual Forensics Audit (`track_n_compression_audit.png`)](compression_audit/track_n_compression_audit.png)
 - [Platonic Excess Cat vs. Platonic Excess Human Audit (`track_p_platonic_cat_and_human.png`)](compression_audit/track_p_platonic_cat_and_human.png)
 - [Individual Excess Portraits & 4-Class Identity Audit (`track_q_individual_excess_portraits.png`)](compression_audit/track_q_individual_excess_portraits.png)
+- [Single Iconic Painting minus 240 Humans (`track_s_iconic_excess_portraits.png`)](compression_audit/track_s_iconic_excess_portraits.png)
