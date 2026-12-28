@@ -41,7 +41,7 @@ struct Charts {
     int n,q,e;
     Table singles, inverse;
     std::vector<std::vector<Table>> op;
-    Charts(int n,int q,const Ask& ask):n(n),q(q),e(ask(Vec(n))),
+    Charts(int n,int q,const Ask& ask,bool guess_shared=false):n(n),q(q),e(ask(Vec(n))),
         singles(n,Vec(q,e)),inverse(n,Vec(q,-1)),op(n,std::vector<Table>(n)) {
         if (n<2 || n>28 || q<2) throw Reject("pilot dimensions");
         Vec x(n);
@@ -57,6 +57,9 @@ struct Charts {
             x[i]=0;
         }
         for (int i=0;i<n;++i) for (int j=i+1;j<n;++j) {
+            if (guess_shared && (i!=0 || j!=1)) {
+                op[i][j]=op[0][1]; op[j][i]=op[1][0]; continue;
+            }
             op[i][j]=op[j][i]=Table(q,Vec(q));
             for (int a=0;a<q;++a) for (int b=0;b<q;++b) {
                 x[i]=inverse[i][a]; x[j]=inverse[j][b];
