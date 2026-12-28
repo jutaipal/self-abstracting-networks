@@ -84,3 +84,35 @@ def test_biophys_portfolio_and_blackbox_smoke():
     m2, _ = train_protein_nn(ProteinAttentionNet(seq_len=len(wt), wt_seq=wt, d_model=16, n_heads=2, n_layers=1), tr_s, tr_y, va_s, va_y, epochs=2, batch_size=32)
     assert predict_protein_nn(m1, va_s).shape == (len(va_s),)
     assert predict_protein_nn(m2, va_s).shape == (len(va_s),)
+
+
+def test_mdl_compression_batch_eig_and_cli_dms_parser():
+    from adversarial_self_abstractor.cli import build_parser
+    from adversarial_self_abstractor.protein_dms.compression import (
+        compress_and_refactor_dms_model,
+        select_batch_eig_dms,
+    )
+
+    wt = "MQYKLILNGKTLKGETTTEAVD"
+    rng = np.random.default_rng(11)
+    seqs = [wt]
+    for i in range(len(wt)):
+        for k in range(1, 5):
+            seqs.append(apply_mutations(wt, [(i, AA_ALPHABET[(i + k) % 20])]))
+    for _ in range(120):
+        i, j = rng.choice(len(wt), size=2, replace=False)
+        seqs.append(apply_mutations(wt, [(int(i), AA_ALPHABET[(int(i) + 1) % 20]), (int(j), AA_ALPHABET[(int(j) + 2) % 20])]))
+    y = rng.normal(size=len(seqs))
+    tr_s, va_s, pool_s = seqs[:130], seqs[130:170], seqs[170:]
+    tr_y, va_y = y[:130], y[130:170]
+
+    mod = ComposedThermodynamicContactModel(wt, active_pairs=[(2, 15)], three_state=True).fit_dms(tr_s, tr_y, va_s, va_y, epochs=20, lr=0.05)
+    comp_m, rep, _ = compress_and_refactor_dms_model(mod, tr_s, tr_y, va_s, va_y, fine_tune_epochs=10)
+    assert rep["after_compression"]["k_eff"] <= rep["before_compression"]["k_eff"]
+    assert np.all(np.isfinite(comp_m.predict(va_s)))
+
+    eig = select_batch_eig_dms(comp_m, {}, None, None, wt, tr_s, pool_s, n_select=10)
+    assert len(eig["selected_sequences"]) == 10 and eig["batch_param_eig_bits"] >= 0.0
+
+    args = build_parser().parse_args(["dms", "--dataset", "x.csv", "--out", "out_dir", "--span", "1:22"])
+    assert args.cmd == "dms" and args.span == "1:22" and not args.no_compress

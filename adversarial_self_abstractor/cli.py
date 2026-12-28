@@ -34,6 +34,7 @@ import tss_motif as tm
 from adversarial_self_abstractor.constructor import (
     advise_optimal_experiments,
     audit_generative_gaps,
+    compress_dna_motifs_step,
     diagnose_and_upgrade_step,
 )
 from adversarial_self_abstractor.genint_syntax_ext import compare_syntax_sequences, deduplicate_motifs
@@ -419,7 +420,7 @@ def run_cli(args):
 
         bio_next, step_info = diagnose_and_upgrade_step(
             bio, feeds["e2e_feed"], feeds["e2e_val"], feed_critic,
-            act_tr, act_va, stranded=args.stranded, seed=args.seed + 50 + it, device=dev,
+            act_tr, act_va, stranded=args.stranded, round_idx=it + 1, seed=args.seed + 50 + it, device=dev,
         )
         snap["upgrade"] = step_info
         (out_dir / f"iter_{it:02d}.json").write_text(json.dumps(snap, indent=2) + "\n")
@@ -428,6 +429,14 @@ def run_cli(args):
         if not step_info["accepted"]:
             break
         bio = bio_next
+
+    # Optional downward MDL motif compression pass (§2.1)
+    comp_dna_info = None
+    if getattr(args, "compress", False) and len(bio.motifs) > 1:
+        bio, comp_dna_info = compress_dna_motifs_step(
+            bio, feeds["e2e_feed"], feeds["e2e_val"], act_tr, stranded=args.stranded, seed=args.seed + 99, device=dev
+        )
+        print(f"   -> Downward Compress: {comp_dna_info['action']} | accepted={comp_dna_info['accepted']}")
 
     # 6. Optimal Experimental Design Advisor
     bb1_wrap = _SigmoidWrapper(f_bb1).to(dev) if (f_bb1 is not None and args.task == "activity") else f_bb1
@@ -442,6 +451,7 @@ def run_cli(args):
         "e2e_gen_stats": e2e_stats,
         "dropped_siblings": dropped,
         "iterations": history,
+        "downward_compression": comp_dna_info,
         "experiment_recommendations": advice["recommendations"][:12],
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -449,10 +459,95 @@ def run_cli(args):
     return summary
 
 
+def run_dms_cli(args):
+    """Unified Protein Domain DMS CLI runner: Portfolio -> Expand (r_BB) -> Downward MDL Compress -> Batch EIG."""
+    from adversarial_self_abstractor.protein_dms.encoding import (
+        load_dms_table,
+        load_pdb_distance_matrix,
+        split_dms_mutational_order,
+    )
+    from adversarial_self_abstractor.protein_dms.loop import (
+        advise_protein_dms_experiments,
+        run_portfolio_and_whitening,
+    )
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dev = torch.device("cuda" if (torch.cuda.is_available() and not args.cpu) else "cpu")
+    ds_path = Path(args.dataset)
+    run_name = args.name or out_dir.name
+
+    seqs, y, wt_seq = load_dms_table(ds_path, wt_seq=args.wt_seq)
+    if args.span:
+        lo, hi = (int(v) for v in args.span.split(":"))
+        seqs = [s[lo - 1 : hi] for s in seqs]
+        wt_seq = wt_seq[lo - 1 : hi]
+    if args.max_variants and len(seqs) > args.max_variants:
+        rng = np.random.default_rng(args.seed)
+        idx = rng.choice(len(seqs), size=args.max_variants, replace=False)
+        seqs = [seqs[int(i)] for i in idx]
+        y = y[idx]
+
+    dist_mat = load_pdb_distance_matrix(Path(args.pdb), chain=args.chain) if args.pdb else None
+    splits = split_dms_mutational_order(seqs, y, wt_seq, seed=args.seed)
+    res = run_portfolio_and_whitening(
+        splits, wt_seq, dist_matrix=dist_mat, max_compose_rounds=args.max_iter,
+        pairs_per_round=args.pairs_per_round, enable_mdl_compression=not args.no_compress,
+        seed=args.seed, device=dev,
+    )
+    tr_s = splits["train"][0]
+    existing = set(tr_s) | set(splits["val"][0]) | set(splits["test"][0])
+    advice = advise_protein_dms_experiments(
+        res["final_model"], res["fitted_portfolio"], res["f_bb1"], res["f_bb2"],
+        wt_seq, existing, dist_matrix=dist_mat, tr_seqs=tr_s, n_select=200,
+        use_batch_eig=True, seed=args.seed, device=dev,
+    )
+    final_r = (
+        res["mdl_compression"]["compressed_test_metrics"]["test_r"]
+        if (res.get("mdl_compression") and res["mdl_compression"].get("accepted"))
+        else (res["compose_history"][-1]["test_metrics"]["test_r"] if res["compose_history"] and res["compose_history"][-1].get("accepted") else res["portfolio"]["H2_two_state_boltzmann"]["test_r"])
+    )
+    bb_best = max(res["black_box_baselines"]["f_BB1_dilated_cnn"]["test_r"], res["black_box_baselines"]["f_BB2_attention"]["test_r"])
+    _append_scoreboard({
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "run_name": run_name,
+        "dataset": ds_path.name,
+        "task": "dms_protein",
+        "iter": len(res["compose_history"]),
+        "n_motifs": len(res["active_pairs"]),
+        "real_vs_bio_cnn_auc": "NA",
+        "real_vs_bio_k6_auc": "NA",
+        "gap1_kf_auc": "NA",
+        "gap2_kf_vs_bio_auc": "NA",
+        "e2e_ceil_auc": "NA",
+        "e2e_vs_bio_auc": "NA",
+        "pred_bio_metric": f"r={final_r:.4f}",
+        "pred_bb_metric": f"r={bb_best:.4f}",
+        "residual_bb_left": res["test_probabilistic_nll"]["nll_bits_per_sample"],
+        "upgrade_action": "basa_dms_mdl_eig",
+        "notes": f"NLL={res['test_probabilistic_nll']['nll_bits_per_sample']}b/s,mdl_comp={bool(res.get('mdl_compression',{}).get('accepted'))}",
+    })
+    summary = {
+        "run_name": run_name,
+        "dataset": str(ds_path),
+        "wt_seq": wt_seq,
+        "black_box_baselines": res["black_box_baselines"],
+        "portfolio": res["portfolio"],
+        "compose_history": res["compose_history"],
+        "mdl_compression": res["mdl_compression"],
+        "test_probabilistic_nll": res["test_probabilistic_nll"],
+        "eig_bits_audit": advice["eig_bits_audit"],
+        "top_experiment_recommendations": advice["top_recommendations"][:12],
+    }
+    (out_dir / "dms_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"Saved {out_dir / 'dms_summary.json'} and updated {SCOREBOARD_PATH.name}")
+    return summary
+
+
 def build_parser():
-    p = argparse.ArgumentParser(prog="python -m adversarial_self_abstractor", description="Whiten the black box into a biophysical generative model.")
+    p = argparse.ArgumentParser(prog="python -m adversarial_self_abstractor", description="Bidirectional Adversarial Self-Abstractor (DNA & Protein DMS).")
     sub = p.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run", help="Run the adversarial self-abstractor on dataset X")
+    r = sub.add_parser("run", help="Run the adversarial self-abstractor on DNA dataset X")
     r.add_argument("--dataset", required=True, help="FASTA/.seq (binding or active) or seq+y TSV (expression)")
     r.add_argument("--background", default=None, help="Input/background FASTA/.seq (required for --task activity)")
     r.add_argument("--task", choices=("binding", "activity", "expression"), default="binding")
@@ -468,8 +563,24 @@ def build_parser():
     r.add_argument("--dedup-sim", type=float, default=0.68, help="Full-motif cosine dedup threshold")
     r.add_argument("--e2e-epochs", type=int, default=14, help="G_E2E training epochs")
     r.add_argument("--critic-epochs", type=int, default=10, help="Critic training epochs")
+    r.add_argument("--compress", action="store_true", help="Run downward motif-pruning compression pass after expansion")
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--cpu", action="store_true")
+
+    d = sub.add_parser("dms", help="Run Bidirectional ASA (Portfolio -> Expand -> MDL Compress -> Batch EIG) on Protein DMS CSV/TSV")
+    d.add_argument("--dataset", required=True, help="ProteinGym/DMS CSV or TSV")
+    d.add_argument("--pdb", default=None, help="Optional PDB structure for 3D C-beta contact map")
+    d.add_argument("--chain", default="A", help="PDB chain ID (default A)")
+    d.add_argument("--wt-seq", default=None, help="Optional WT amino-acid sequence")
+    d.add_argument("--span", default=None, help="Optional 1-indexed domain slice lo:hi (e.g. 159:214)")
+    d.add_argument("--max-variants", type=int, default=10000, help="Max uniform variant subsample")
+    d.add_argument("--max-iter", type=int, default=2, help="Max r_BB compose rounds")
+    d.add_argument("--pairs-per-round", type=int, default=8, help="Candidate epistatic pairs per round")
+    d.add_argument("--no-compress", action="store_true", help="Disable downward MDL compression pass")
+    d.add_argument("--out", required=True, help="Output directory")
+    d.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
+    d.add_argument("--seed", type=int, default=42)
+    d.add_argument("--cpu", action="store_true")
     return p
 
 
@@ -477,6 +588,8 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     if args.cmd == "run":
         run_cli(args)
+    elif args.cmd == "dms":
+        run_dms_cli(args)
 
 
 if __name__ == "__main__":

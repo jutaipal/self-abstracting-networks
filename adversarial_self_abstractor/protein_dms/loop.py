@@ -15,10 +15,18 @@ Implements our first-principles discovery protocol for Protein Domain DMS:
 """
 from __future__ import annotations
 
+import math
 import numpy as np
 import torch
 
 from ..models_e2e import pearson_r
+from .compression import (
+    compress_and_refactor_dms_model,
+    estimate_p_hat,
+    evaluate_probabilistic_nll,
+    select_batch_eig_dms,
+    total_mdl_score,
+)
 from .encoding import AA_ALPHABET, apply_mutations, encode_aa_delta_indices, seq_to_mutant_code
 from .models_biophys import (
     AdditiveEnergyModel,
@@ -58,10 +66,11 @@ def run_portfolio_and_whitening(
     contact_cutoff_A: float = 8.0,
     max_compose_rounds: int = 3,
     pairs_per_round: int = 6,
+    enable_mdl_compression: bool = True,
     seed: int = 42,
     device=None,
 ):
-    """Run full Portfolio -> Falsify -> Compose -> Whiten loop on a locked DMS split."""
+    """Run full Portfolio -> Expand (r_BB) -> Downward MDL Compress loop on a locked DMS split."""
     dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     tr_s, tr_y, tr_ord = splits["train"]
     va_s, va_y, va_ord = splits["val"]
@@ -171,7 +180,10 @@ def run_portfolio_and_whitening(
                 best_trial, best_t_vmse, best_ts = cand_m, vm, ts_opt
 
         trial, t_val_mse = best_trial, best_t_vmse
-        accepted = t_val_mse < cur_val_mse - 1e-4
+        # Adaptive finite-sample selection guard (Theorem 5.1: scales with sqrt(log(2 + rnd) / N_val))
+        va_var = max(float(np.var(va_y)), 1e-6)
+        sel_guard = max(1e-4, 0.04 * math.sqrt(math.log(2.0 + rnd) / max(len(va_y), 1)) * va_var)
+        accepted = t_val_mse < cur_val_mse - sel_guard
 
         step_rec = {
             "round": rnd,
@@ -180,6 +192,7 @@ def run_portfolio_and_whitening(
             "three_state": best_ts,
             "val_mse_before": round(cur_val_mse, 5),
             "val_mse_after": round(t_val_mse, 5),
+            "adaptive_guard": round(sel_guard, 5),
             "accepted": accepted,
         }
         if accepted:
@@ -212,10 +225,43 @@ def run_portfolio_and_whitening(
             compose_history.append(step_rec)
             break
 
+    # 5. Mandatory Downward MDL Compression / Refactoring Pass (GENERAL_LEARNING_PRINCIPLE §2.1 & §2.5)
+    mdl_report = None
+    prob_test = None
+    if enable_mdl_compression:
+        comp_m, comp_rep, comp_cal = compress_and_refactor_dms_model(
+            cur_model, tr_s, tr_y, va_s, va_y, fine_tune_epochs=120, lr=0.015, seed=seed + 300,
+        )
+        comp_va_mse = float(np.mean((va_y - comp_m.predict(va_s)) ** 2))
+        if comp_va_mse <= cur_val_mse + 5e-4 and comp_rep["bits_saved"] > 0:
+            cur_model = comp_m
+            cur_val_mse = comp_va_mse
+            p_te_c = cur_model.predict(te_s)
+            prob_test = evaluate_probabilistic_nll(
+                te_y, p_te_c, comp_cal.predict_var(estimate_p_hat(cur_model, p_te_c), cur_model.sequence_uncertainty(te_s))
+            )
+            mdl_report = {**comp_rep, "accepted": True, "compressed_test_metrics": _split_metrics(p_te_c), "compressed_test_prob": prob_test}
+            print(
+                f"[MDL Compress] ACCEPTED k_eff {comp_rep['before_compression']['k_eff']} -> {comp_rep['after_compression']['k_eff']} "
+                f"(saved +{comp_rep['bits_saved']:.1f} bits) | val_mse={comp_va_mse:.5f} | "
+                f"test_r={mdl_report['compressed_test_metrics']['test_r']:.4f} | test_NLL={prob_test['nll_bits_per_sample']:.4f} b/s"
+            )
+        else:
+            mdl_report = {**comp_rep, "accepted": False}
+
+    if prob_test is None:
+        mi = total_mdl_score(cur_model, tr_s, tr_y, va_s, va_y)
+        p_te_f = cur_model.predict(te_s)
+        prob_test = evaluate_probabilistic_nll(
+            te_y, p_te_f, mi["calibrator"].predict_var(estimate_p_hat(cur_model, p_te_f), cur_model.sequence_uncertainty(te_s))
+        )
+
     return {
         "black_box_baselines": bb_baselines,
         "portfolio": portfolio_results,
         "compose_history": compose_history,
+        "mdl_compression": mdl_report,
+        "test_probabilistic_nll": prob_test,
         "final_model": cur_model,
         "final_rbb": cur_rbb,
         "fitted_portfolio": fitted_portfolio,
@@ -236,17 +282,14 @@ def advise_protein_dms_experiments(
     dist_matrix: np.ndarray | None = None,
     n_pool: int = 2500,
     candidate_pool: list[str] | None = None,
+    tr_seqs: list[str] | None = None,
+    n_select: int = 600,
+    use_batch_eig: bool = True,
     seed: int = 0,
     device=None,
 ):
-    """Dual-Disagreement Strong-Inference DMS Mutant Advisor.
-
-    Scores a candidate pool (either generatively sampled or provided from real unqueried
-    experimental variants) of novel double & triple mutants by:
-      1. 2-Black-Box Epistemic Disagreement: |f_BB1(x) - f_BB2(x)|
-      2. Strong-Inference Biophysical Disagreement: |f_H2(x) - f_H4(x)| (global folding vs direct contacts!)
-      3. AI-vs-Biophysical Disagreement: |0.5*(f_BB1 + f_BB2) - f_bio(x)|
-      4. Biophysical observation-count uncertainty (under-sampled mutations / contact pairs)
+    """Optimal DMS Mutant Advisor: uses Exact Submodular Laplace Batch EIG when `tr_seqs` is supplied
+    (GENERAL_LEARNING_PRINCIPLE §2.7), with Fisher-weighted diverse fallback when `tr_seqs` is omitted.
     """
     rng = np.random.default_rng(seed)
     L = len(wt_seq)
@@ -278,86 +321,106 @@ def advise_protein_dms_experiments(
                 seen.add(s)
                 cands.append(s)
 
-    p_bb1 = predict_protein_nn(f_bb1, cands, device=device)
-    p_bb2 = predict_protein_nn(f_bb2, cands, device=device)
-    p_bio = final_bio.predict(cands)
-    epistemic_bb = np.abs(p_bb1 - p_bb2)
-    ai_vs_bio = np.abs(0.5 * (p_bb1 + p_bb2) - p_bio)
-
-    # Fisher transition-sensitivity weight w_dyn = 4 * p * (1 - p) in [0.15, 1.0]:
-    # prevents dead-floor unfolded mutants (where linear models extrapolate to -inf) from dominating!
-    if hasattr(final_bio, "y_min") and hasattr(final_bio, "log_amp"):
-        y_lo = float(final_bio.y_min.detach().cpu().item())
-        amp = float(np.exp(final_bio.log_amp.detach().cpu().item()))
-        p_hat = np.clip((p_bio - y_lo) / max(amp, 1e-6), 0.04, 0.96)
-    else:
-        lo, hi = float(np.percentile(p_bio, 5)), float(np.percentile(p_bio, 95))
-        p_hat = np.clip((p_bio - lo) / max(hi - lo, 1e-6), 0.04, 0.96)
-    w_dyn = 4.0 * p_hat * (1.0 - p_hat)  # peaks at 1.0 near folding/binding midpoint, drops on flat floor!
-
-    # Strong-inference disagreement between rival biophysical hypotheses (prefer H2 vs H3; fallback H2 vs H4 weighted by w_dyn)
-    if "H2_two_state_boltzmann" in fitted_portfolio and "H3_three_state_fold_bind" in fitted_portfolio:
-        p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
-        p_h3 = fitted_portfolio["H3_three_state_fold_bind"].predict(cands)
-        strong_inf = w_dyn * np.abs(p_h2 - p_h3)
-    elif "H2_two_state_boltzmann" in fitted_portfolio and "H4_additive_3d_contacts" in fitted_portfolio:
-        p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
-        p_h4 = fitted_portfolio["H4_additive_3d_contacts"].predict(cands)
-        strong_inf = w_dyn * np.abs(p_h2 - p_h4)
-    else:
+    # If training sequences are supplied and Batch EIG is enabled, use exact submodular Laplace Batch EIG (§2.7)!
+    eig_audit = None
+    if use_batch_eig and tr_seqs is not None and len(cands) > 0:
+        eig_res = select_batch_eig_dms(
+            final_bio, fitted_portfolio, f_bb1, f_bb2, wt_seq, tr_seqs, cands,
+            n_select=min(n_select, len(cands)), dist_matrix=dist_matrix, device=device,
+        )
+        eig_audit = {k: v for k, v in eig_res.items() if k not in ("selected_sequences", "selected_indices")}
+        sel_set = set(eig_res["selected_indices"])
+        order = np.array(
+            eig_res["selected_indices"] + [i for i in range(len(cands)) if i not in sel_set],
+            dtype=np.int64,
+        )
+        p_bb1 = predict_protein_nn(f_bb1, cands, device=device)
+        p_bb2 = predict_protein_nn(f_bb2, cands, device=device)
+        p_bio = final_bio.predict(cands)
+        epistemic_bb = np.abs(p_bb1 - p_bb2)
+        ai_vs_bio = np.abs(0.5 * (p_bb1 + p_bb2) - p_bio)
         strong_inf = np.zeros(len(cands), dtype=np.float64)
+        unc = final_bio.sequence_uncertainty(cands)
+        priority = np.linspace(1.0, 0.0, len(cands))
+        prio_by_idx = np.zeros(len(cands), dtype=np.float64)
+        prio_by_idx[order] = priority
+        priority = prio_by_idx
+    else:
+        p_bb1 = predict_protein_nn(f_bb1, cands, device=device)
+        p_bb2 = predict_protein_nn(f_bb2, cands, device=device)
+        p_bio = final_bio.predict(cands)
+        epistemic_bb = np.abs(p_bb1 - p_bb2)
+        ai_vs_bio = np.abs(0.5 * (p_bb1 + p_bb2) - p_bio)
 
-    unc = final_bio.sequence_uncertainty(cands)
+        # Fisher transition-sensitivity weight w_dyn = 4 * p * (1 - p) in [0.15, 1.0]:
+        if hasattr(final_bio, "y_min") and hasattr(final_bio, "log_amp"):
+            y_lo = float(final_bio.y_min.detach().cpu().item())
+            amp = float(np.exp(final_bio.log_amp.detach().cpu().item()))
+            p_hat = np.clip((p_bio - y_lo) / max(amp, 1e-6), 0.04, 0.96)
+        else:
+            lo, hi = float(np.percentile(p_bio, 5)), float(np.percentile(p_bio, 95))
+            p_hat = np.clip((p_bio - lo) / max(hi - lo, 1e-6), 0.04, 0.96)
+        w_dyn = 4.0 * p_hat * (1.0 - p_hat)
 
-    def _norm(v):
-        s = float(np.std(v))
-        return (v - float(np.mean(v))) / s if s > 1e-9 else np.zeros_like(v)
+        if "H2_two_state_boltzmann" in fitted_portfolio and "H3_three_state_fold_bind" in fitted_portfolio:
+            p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
+            p_h3 = fitted_portfolio["H3_three_state_fold_bind"].predict(cands)
+            strong_inf = w_dyn * np.abs(p_h2 - p_h3)
+        elif "H2_two_state_boltzmann" in fitted_portfolio and "H4_additive_3d_contacts" in fitted_portfolio:
+            p_h2 = fitted_portfolio["H2_two_state_boltzmann"].predict(cands)
+            p_h4 = fitted_portfolio["H4_additive_3d_contacts"].predict(cands)
+            strong_inf = w_dyn * np.abs(p_h2 - p_h4)
+        else:
+            strong_inf = np.zeros(len(cands), dtype=np.float64)
 
-    base_priority = (
-        1.4 * _norm(w_dyn * epistemic_bb)
-        + 1.0 * _norm(strong_inf)
-        + 1.1 * _norm(w_dyn * ai_vs_bio)
-        + 0.7 * _norm(unc)
-    )
+        unc = final_bio.sequence_uncertainty(cands)
 
-    # Greedy site-pair & residue diversity reranking so selected library tiles the whole domain!
-    _, is_mut_c = encode_aa_delta_indices(cands, wt_seq)
-    cand_pos = [tuple(np.flatnonzero(is_mut_c[r]).tolist()) for r in range(len(cands))]
-    pair_cnt = {}
-    site_cnt = np.zeros(L, dtype=np.float64)
-    raw_order = np.argsort(-base_priority)
-    # Rerank top 1500 candidates greedily for coverage diversity
-    selected = []
-    used = set()
-    n_rerank = min(len(cands), 1000)
-    top_pool = raw_order[: min(len(cands), 2500)].tolist()
-    for _ in range(n_rerank):
-        best_idx = -1
-        best_sc = -1e18
-        for idx_c in top_pool:
-            if idx_c in used:
-                continue
-            ps = cand_pos[idx_c]
-            p_pen = 0.8 * pair_cnt.get(ps, 0)
-            s_pen = 0.08 * sum(site_cnt[p] for p in ps)
-            sc = float(base_priority[idx_c]) - p_pen - s_pen
-            if sc > best_sc:
-                best_sc = sc
-                best_idx = idx_c
-        if best_idx < 0:
-            break
-        used.add(best_idx)
-        selected.append(best_idx)
-        ps = cand_pos[best_idx]
-        pair_cnt[ps] = pair_cnt.get(ps, 0) + 1
-        for p in ps:
-            site_cnt[p] += 1.0
-    # Append any remaining candidates in priority order
-    for idx_c in raw_order:
-        if int(idx_c) not in used:
-            selected.append(int(idx_c))
-    order = np.array(selected, dtype=np.int64)
-    priority = base_priority
+        def _norm(v):
+            s = float(np.std(v))
+            return (v - float(np.mean(v))) / s if s > 1e-9 else np.zeros_like(v)
+
+        base_priority = (
+            1.4 * _norm(w_dyn * epistemic_bb)
+            + 1.0 * _norm(strong_inf)
+            + 1.1 * _norm(w_dyn * ai_vs_bio)
+            + 0.7 * _norm(unc)
+        )
+
+        _, is_mut_c = encode_aa_delta_indices(cands, wt_seq)
+        cand_pos = [tuple(np.flatnonzero(is_mut_c[r]).tolist()) for r in range(len(cands))]
+        pair_cnt = {}
+        site_cnt = np.zeros(L, dtype=np.float64)
+        raw_order = np.argsort(-base_priority)
+        selected = []
+        used = set()
+        n_rerank = min(len(cands), 1000)
+        top_pool = raw_order[: min(len(cands), 2500)].tolist()
+        for _ in range(n_rerank):
+            best_idx = -1
+            best_sc = -1e18
+            for idx_c in top_pool:
+                if idx_c in used:
+                    continue
+                ps = cand_pos[idx_c]
+                p_pen = 0.8 * pair_cnt.get(ps, 0)
+                s_pen = 0.08 * sum(site_cnt[p] for p in ps)
+                sc = float(base_priority[idx_c]) - p_pen - s_pen
+                if sc > best_sc:
+                    best_sc = sc
+                    best_idx = idx_c
+            if best_idx < 0:
+                break
+            used.add(best_idx)
+            selected.append(best_idx)
+            ps = cand_pos[best_idx]
+            pair_cnt[ps] = pair_cnt.get(ps, 0) + 1
+            for p in ps:
+                site_cnt[p] += 1.0
+        for idx_c in raw_order:
+            if int(idx_c) not in used:
+                selected.append(int(idx_c))
+        order = np.array(selected, dtype=np.int64)
+        priority = base_priority
 
     top_recs = []
     for k in order[:20]:
@@ -378,4 +441,5 @@ def advise_protein_dms_experiments(
     return {
         "designed_sequences": [cands[int(k)] for k in order],
         "top_recommendations": top_recs,
+        "eig_bits_audit": eig_audit,
     }

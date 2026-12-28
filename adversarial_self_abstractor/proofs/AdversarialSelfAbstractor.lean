@@ -567,6 +567,46 @@ theorem collapse_to_observational_when_identifiable
     hHat = hStar :=
   hIdent hHat hStar hAgree
 
+
+/-! ## Part 5: Practical Extensions — Finite-Sample Selection Guard & Multi-Task Library Amortization -/
+
+/-- **Theorem 5.1 (Finite-Sample Adaptive Selection Bit Guard):**
+    If every accepted structural edit must improve empirical MDL by strictly more than an
+    explicit adaptive-selection bit surcharge `selBits` (`J(m') + selBits < J(m)`), then
+    the cumulative penalized objective `J(m_k) + k * selBits` strictly decreases at every
+    accepted step — preventing adaptive validation-selection drift across `k` rounds. -/
+theorem adaptive_selection_bit_guard
+    {M : Type} (empBits : M → Nat) (selBits : Nat)
+    (m m' : M) (hGate : empBits m' + selBits < empBits m) (k : Nat) :
+    empBits m' + (k + 1) * selBits < empBits m + k * selBits := by
+  have h1 : (k + 1) * selBits = k * selBits + selBits := by
+    rw [Nat.add_mul, Nat.one_mul]
+  omega
+
+/-- **Theorem 5.2 (Multi-Task Amortized Library Compression — Strict Gain):**
+    Suppose `T` related tasks each require `cIndep` bits independently, or `cSpec` bits
+    relative to a shared library of size `cLib`. Whenever `cSpec < cIndep` and
+    `cLib < T * (cIndep - cSpec)`, pooling the shared library strictly lowers total
+    description length across the `T` tasks (`cLib + T * cSpec < T * cIndep`). -/
+theorem library_amortization_strict_gain
+    (T cLib cSpec cIndep : Nat)
+    (hSave : cSpec ≤ cIndep)
+    (hAmort : cLib < T * (cIndep - cSpec)) :
+    cLib + T * cSpec < T * cIndep := by
+  have hDist : T * (cIndep - cSpec) + T * cSpec = T * cIndep := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel hSave]
+  omega
+
+/-- **Theorem 5.3 (Negative-Transfer Counterexample — Library Must Stay Soft & Revisable):**
+    Whenever a mismatched library imposes per-task specialization overhead `cIndep < cSpec`
+    (with `T ≥ 1`), forcing the library strictly *increases* total description length over
+    independent per-task discovery (`T * cIndep < cLib + T * cSpec`). -/
+theorem library_negative_transfer_counterexample
+    (T cLib cSpec cIndep : Nat) (hT : 1 ≤ T) (hOverhead : cIndep < cSpec) :
+    T * cIndep < cLib + T * cSpec := by
+  have hMul : T * cIndep < T * cSpec := Nat.mul_lt_mul_of_pos_left hOverhead (by omega)
+  omega
+
 end AdversarialSelfAbstractor
 
 -- Verify zero sorry and standard axioms only:
@@ -586,3 +626,6 @@ end AdversarialSelfAbstractor
 #print axioms AdversarialSelfAbstractor.collapse_to_static_basis_when_supported
 #print axioms AdversarialSelfAbstractor.collapse_to_oneway_when_unimodal
 #print axioms AdversarialSelfAbstractor.collapse_to_observational_when_identifiable
+#print axioms AdversarialSelfAbstractor.adaptive_selection_bit_guard
+#print axioms AdversarialSelfAbstractor.library_amortization_strict_gain
+#print axioms AdversarialSelfAbstractor.library_negative_transfer_counterexample

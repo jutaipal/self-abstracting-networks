@@ -360,6 +360,7 @@ def diagnose_and_upgrade_step(
     val_y=None,
     stranded=False,
     available_struct3d=None,
+    round_idx=1,
     seed=0,
     device=None,
 ):
@@ -519,13 +520,16 @@ def diagnose_and_upgrade_step(
 
         auc_gain = cur_val_auc - new_val_auc  # positive = critic got closer to 0.50!
         r_gain = (new_val_r - cur_val_r) if (new_val_r is not None and cur_val_r is not None) else 0.0
-        accepted = (auc_gain > 0.005) or (r_gain > 0.005)
+        # Adaptive finite-sample selection guard (Theorem 5.1: scales with sqrt(log(2 + round) / N_val))
+        sel_guard = max(0.005, 0.20 * float(np.sqrt(np.log(2.0 + round_idx) / max(len(e2e_val), 1))))
+        accepted = (auc_gain > sel_guard) or (r_gain > sel_guard)
 
         if accepted:
             return trial, {
                 "accepted": True,
                 "action": action,
                 "description": desc,
+                "adaptive_guard": round(sel_guard, 4),
                 "val_e2e_auc_before": round(cur_val_auc, 4),
                 "val_e2e_auc_after": round(new_val_auc, 4),
                 "val_expr_r_before": round(cur_val_r, 4) if cur_val_r is not None else None,
@@ -540,6 +544,60 @@ def diagnose_and_upgrade_step(
         "val_e2e_auc_after": round(cur_val_auc, 4),
         "val_expr_r_before": round(cur_val_r, 4) if cur_val_r is not None else None,
         "val_expr_r_after": round(cur_val_r, 4) if cur_val_r is not None else None,
+    }
+
+
+# --------------------------------------------------------------------------- 2b. Downward MDL Compression (DNA)
+
+def compress_dna_motifs_step(
+    bio_model,
+    e2e_feed,
+    e2e_val,
+    train_seqs,
+    stranded=False,
+    seed=0,
+    device=None,
+):
+    """Downward MDL compression pass for DNA biophysical models (GENERAL_LEARNING_PRINCIPLE §2.1):
+    Tests pruning the rarest/weakest motif and accepts if validation critic AUROC does not degrade (> +0.002).
+    """
+    if len(bio_model.motifs) <= 1:
+        return bio_model, {"accepted": False, "action": "compress_skip", "pruned_motif": None}
+
+    L = len(train_seqs[0])
+    cur_gen_tr = bio_model.generate(len(e2e_feed), seed=seed + 1, length=L)["sequences"]
+    cur_gen_va = bio_model.generate(len(e2e_val), seed=seed + 2, length=L)["sequences"]
+    _, cur_info = train_critic(e2e_feed, cur_gen_tr, e2e_val, cur_gen_va, stranded=stranded, epochs=8, seed=seed, device=device)
+    cur_auc = cur_info["val_auroc"]
+
+    gm = bio_model.gen_model
+    counts = np.asarray(gm.get("cooccurrence", {}).get("p_single", np.ones(len(bio_model.motifs))), dtype=float)
+    weak_idx = int(np.argmin(counts))
+    weak_name = bio_model.names[weak_idx]
+
+    trial = bio_model.clone()
+    trial.motifs.pop(weak_idx)
+    trial.names.pop(weak_idx)
+    trial.fit_generative(train_seqs)
+    t_gen_tr = trial.generate(len(e2e_feed), seed=seed + 11, length=L)["sequences"]
+    t_gen_va = trial.generate(len(e2e_val), seed=seed + 12, length=L)["sequences"]
+    _, t_info = train_critic(e2e_feed, t_gen_tr, e2e_val, t_gen_va, stranded=stranded, epochs=8, seed=seed, device=device)
+    new_auc = t_info["val_auroc"]
+
+    if new_auc <= cur_auc + 0.002:
+        return trial, {
+            "accepted": True,
+            "action": f"prune_motif:{weak_name}",
+            "pruned_motif": weak_name,
+            "val_e2e_auc_before": round(cur_auc, 4),
+            "val_e2e_auc_after": round(new_auc, 4),
+        }
+    return bio_model, {
+        "accepted": False,
+        "action": "compress_keep_all",
+        "pruned_motif": None,
+        "val_e2e_auc_before": round(cur_auc, 4),
+        "val_e2e_auc_after": round(new_auc, 4),
     }
 
 

@@ -1,6 +1,6 @@
 # Formal Theory & Lean 4 Proofs: Optimality and Irreducibility of the Adversarial Self-Abstractor
 
-All 16 theorems below are machine-checked in pure **Lean 4.37.1** with zero external dependencies, zero `sorry`, and standard axioms only: [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbstractor.lean).
+All 19 theorems below are machine-checked in pure **Lean 4.37.1** with zero external dependencies, zero `sorry`, and standard axioms only: [`proofs/AdversarialSelfAbstractor.lean`](proofs/AdversarialSelfAbstractor.lean).
 
 > **Scope and non-novelty notice:** Every underlying mathematical concept (two-part MDL, minimal sufficient quotients, parity/masking separations, pigeonhole lower bounds, observational equivalence vs. interventional identifiability, and version-space strong inference) is established prior art (Rissanen 1978; Barron, Rissanen & Yu 1998; Vereshchagin & Vitányi 2004; Pearl 2009; Platt 1964; Lindley 1956). The purpose of this formalization is to give an exact, machine-checked answer to two concrete design questions for `adversarial-self-abstractor`.
 
@@ -45,6 +45,20 @@ All 16 theorems below are machine-checked in pure **Lean 4.37.1** with zero exte
 | **Adaptive residual adversary** | `irreducible_adversary_static_basis`: by `Fin` pigeonhole, any static basis of size $k < m$ misses some target $t^* \in \text{Fin } m$, whereas an adaptive oracle recovers $t^*$ in 1 round with size $1$. | `collapse_to_static_basis_when_supported`: if $t^*$ lies in a known fixed basis, static lookup achieves exact `0` residual. | **General:** Sahu 80-bp / GRB2-SH3 `r_BB` extraction. **Special case:** Known motif/site dictionary. |
 | **Bidirectional Expand ↔ Contract** | `irreducible_bidirectional_expand_contract`: expand-only cannot leave bloated sufficient models; compress-only cannot escape under-parameterized starts; 1-step greedy fails on reachability traps. | `collapse_to_oneway_when_unimodal`: if every suboptimal state has a direct 1-step improving neighbor, 1-step greedy descent reaches global MDL optimum. | **General:** GRB2-SH3 Round 3 (`Expand → Prune` beat Transformer `0.9143`). |
 | **Outer active / interventional loop** | `irreducible_interventions_observational_equivalence` + `active_query_strictly_shrinks_version_space`: `modelFold` and `modelBind` agree on every observational input so no observational algorithm can separate them; any disagreeing interventional query strictly shrinks the version space. | `collapse_to_observational_when_identifiable`: if the observational domain separates all distinct mechanisms, observational fit uniquely identifies $h^*$. | **General:** GRB2-SH3 `2VWF` chain-B gauge degeneracy (bPCA alone cannot separate $\Delta G_{\text{fold}}$ from $\Delta G_{\text{bind}}$ without orthogonal aPCA!). |
+
+---
+
+## Part 5 — Scope Boundaries: What Is Still Outside This Theory (and Two Practical Extensions)
+
+BASA is the structural core of **stationary, single-task scientific model discovery**, **not** all of learning theory. Four major pillars remain outside the basic single-task theorems:
+
+1. **Finite-sample statistics & adaptive-holdout overfitting (PAC-Bayes / prequential regret):** Population residuals $R(M)$ are replaced by noisy finite samples $D_n$, and querying a fixed validation set across $T$ rounds leaks selection bits ($\sim \sqrt{\log T / n}$; Dwork et al. 2015).
+   - *Lean 4 guard (`adaptive_selection_bit_guard`):* Requiring each accepted edit to beat an explicit selection bit surcharge `selBits` guarantees strict monotone descent of `empBits m + k * selBits` across rounds.
+2. **Compute-bounded search & optimization (the Proposer bottleneck):** Theorem 2.2 assumes `hComplete` (the proposer finds an improving move when one exists); in practice global MDL is uncomputable and high-order sparse parity hits SQ/computational hardness barriers (time-bounded Kolmogorov complexity / Levin search).
+3. **Multi-task / cross-domain transfer (Hierarchical Library Learning):** Pooling a shared biophysical library $\mathcal{L}$ across $T$ related domains (e.g., 522 Domainome families or hundreds of TFs) requires amortized meta-compression:
+   - *Lean 4 gain (`library_amortization_strict_gain`):* Pooling $\mathcal{L}$ strictly beats independent discovery whenever $L(\mathcal{L}) < T \cdot (c_{\text{indep}} - c_{\text{spec}})$.
+   - *Lean 4 negative-transfer counterexample (`library_negative_transfer_counterexample`):* A mismatched library with $c_{\text{spec}} > c_{\text{indep}}$ strictly worsens total bits—proving $\mathcal{L}$ must remain soft and revisable.
+4. **Non-stationary, dynamic, and confounded worlds:** Reinforcement learning / closed-loop control (where actions alter state), multi-agent evolutionary games, and latent confounding where single-variable interventions do not identify the causal graph.
 
 ---
 

@@ -58,3 +58,7 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 22. > add also that style should be familiar to domain experts to the instruction
 
 23. > OK, can you do the math and lean4 now. Specifically, can you show that the adversarial self abstractor is optimal in the general case, and the loop cannot be compressed to simpler self-abstracting forms except in special cases. This could be right intuitively, if not find path forward from the theory
+
+24. > OK, do we need more theory, or is this the learning theory, I mean all of it?
+
+25. > OK, add, and should we need to adapt the findings to the practical runner?
