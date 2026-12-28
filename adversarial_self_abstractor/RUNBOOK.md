@@ -4,7 +4,7 @@ When prompted with **"run the adversarial-self-abstractor for `[X]`"**, follow t
 
 ---
 
-## Step 1 — Run the Locked Terrain Baseline + 1st Autonomous Iteration
+## Step 1 — Run the Locked Evaluation Baseline + 1st Autonomous Iteration
 
 Pick the task mode matching `[X]` and run from the `self-abstracting-networks` repo root (always write to a **new** `--out` directory so earlier runs/iterations are never overwritten):
 
@@ -57,7 +57,7 @@ Read `iter_XX.json` and `summary.json`:
 
 ---
 
-## Step 3 — Agentically Code a New Biophysical Mechanism (Auftragstaktik)
+## Step 3 — Agentically Code a New Biophysical Mechanism (Full Solver Autonomy)
 
 If the built-in constructor switches plateau before the black box is empty:
 1. Form a crisp mechanistic hypothesis from Step 2's diagnostics.

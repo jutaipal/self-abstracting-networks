@@ -1,6 +1,6 @@
 # Mission: Whiten the Black Box and Leave It Empty
 
-> **Objective (mission-oriented / *Auftragstaktik*):** Distill every genuine biological mechanism out of end-to-end black-box neural models into an explicit, interpretable, biophysically based generative and predictive model—until the black box has **nothing left to predict** and **cannot tell generated output from real input**.
+> **Objective (outcome-driven autonomy):** Distill every genuine biological mechanism out of end-to-end black-box neural models into an explicit, interpretable, biophysically based generative and predictive model—until the black box has **nothing left to predict** and **cannot tell generated output from real input**.
 >
 > **Nothing in the current biophysical model or constructor is sacred.** Stronger future models are explicitly authorized—and expected—to invent and code new biophysical mechanisms, replace any current heuristic, and discard anything that fails on the locked scoreboard.
 
@@ -29,16 +29,16 @@ A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black 
 
 ---
 
-## 2. Inviolable Terrain vs. Expendable Vehicle
+## 2. Fixed Evaluation Protocol vs. Replaceable Solver
 
-**Inviolable Terrain (never weaken or leak):**
+**Fixed Evaluation Protocol (never weaken or leak):**
 - Canonical reverse-complement homology-clean train / val / test splits (`cli.py:_canonical_split`).
 - Uniform reservoir sampling over full FASTA/TSV files (prevents alphabetical-sort prefix leakage).
 - Train-only motif discovery (`autoseed`), train-only `G_E2E` / `f_BB1` / `f_BB2`, and locked test evaluation.
 - Every iteration preserved as an immutable snapshot (`iter_00.json`, `iter_01.json`, ...) and logged in [`WHITENING_SCOREBOARD.tsv`](WHITENING_SCOREBOARD.tsv). Never overwrite or delete earlier iterations if a new mechanism regresses.
 - Reversible validation gating: accept a biophysical code/model change **only** if validation critic AUROC moves toward `0.50` or validation residual black-box error drops.
 
-**Expendable Vehicle (freely rewrite and extend):**
+**Replaceable Solver (freely rewrite and extend):**
 - The default 8 switches in [`constructor.py`](constructor.py) are only a starting scaffold.
 - Any agent/model running this mission is authorized to **write new biophysical code** (new motif/ADM/ADMC2 representations, 3D steric/helical/nucleosome exclusions from `TFin3D`, cooperative clusters, DNA shape, order-2 position-specific or GC-mixture backgrounds, grand-canonical partition-function expression readouts) directly into `adversarial_self_abstractor/` (keeping any proposed `motifscan` patches backed up in `motifscan_patches/`).
 - If you hit a genuine capability or mathematical wall, stop and log **Goal / Where I stopped / Clues / Likely unlock** in `README.md` or `OPEN_WALLS.md` (per repo `AGENTS.md`).

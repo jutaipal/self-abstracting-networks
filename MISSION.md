@@ -1,7 +1,7 @@
-# Commander's Intent (*Auftragstaktik*)
+# Research Mission & Scientific Constraints
 
 > **Nothing is sacred except predictive performance.**
-> Follow Helmuth von Moltke's principle of mission command (*Auftragstaktik*): this document specifies the **objective**, the **scoreboard**, and the **inviolable scientific constraints**. Every algorithm, representation, and prototype in this repository is expendable.
+> This document specifies the **objective**, the **scoreboard**, and the **fixed scientific constraints**. Every algorithm, representation, and prototype in this repository is a replaceable working hypothesis.
 
 ---
 
@@ -16,7 +16,7 @@ Within this repository, that mission reduces to a concrete machine-learning and 
 For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
 
 ### Theory and practice together
-**Principled solutions push through the fog of war.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with ruthless empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
+**Principled solutions resolve ambiguity and sparse-signal masking.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with rigorous empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
 
 ---
 
@@ -31,7 +31,7 @@ If you are a human researcher or a next-generation AI model:
 
 ---
 
-## 3. Victory Criteria (The Scoreboard)
+## 3. Target Criteria (The Scoreboard)
 
 A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERBOARD.tsv) across matched data, priors, and budgets:
 
@@ -42,7 +42,7 @@ A method advances the mission only when it improves on [LEADERBOARD.tsv](LEADERB
 
 ---
 
-## 4. Inviolable Constraints (Rules of War, Not Tactics)
+## 4. Fixed Scientific Constraints (Protocol, Not Method)
 
 Everything about *how* you solve the problem is free. Only these scientific integrity constraints are fixed:
 

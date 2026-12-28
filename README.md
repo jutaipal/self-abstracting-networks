@@ -6,7 +6,7 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
-**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
+**Research Mission (Objective-Driven Autonomy):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are replaceable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
 ## Objective
 
@@ -41,7 +41,7 @@ Given the observations and assumptions, which mechanisms are distinguishable at 
 
 ### B. Reachability — how does learning get there?
 
-**This is the central research hypothesis.** A generalisable representation may be statistically supported and expressible by the model but difficult to reach through conventional local updates. In systems with a long-tailed distribution of mechanism importance, strong effects can mask weaker ones. Along an inadequate learning path, a learner may fit sampling noise while genuine mechanisms remain unlearned (the *fog of war*).
+**This is the central research hypothesis.** A generalisable representation may be statistically supported and expressible by the model but difficult to reach through conventional local updates. In systems with a long-tailed distribution of mechanism importance, strong effects can mask weaker ones. Along an inadequate learning path, a learner may fit sampling noise while genuine mechanisms remain unlearned (statistical masking).
 
 We propose **self-abstraction**: interleave quantitative fitting, feature discovery and reversible reconstruction of the representation. Pool supported computations, remove unnecessary degrees of freedom, and restore distinctions when evidence warrants them. Coordinated changes, sometimes involving temporary expansion followed by contraction, can open alternative paths. The aim is not merely faster minimisation of training loss, but a path towards better generalisation.
 

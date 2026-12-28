@@ -7,7 +7,7 @@ Run the adversarial-self-abstractor for [X] on branch `adversarial-self-abstract
 
 Read `adversarial_self_abstractor/MISSION.md`, `adversarial_self_abstractor/RUNBOOK.md`, and `AGENTS.md` first.
 
-Objective (mission-oriented / Auftragstaktik):
+Objective (outcome-driven autonomy):
 Whiten the black box and leave it empty. Distill every genuine biological mechanism out of end-to-end neural models (`G_E2E` generating the counterfactual feed, `D_AI`/`D_kmer` critics, and `f_BB1`/`f_BB2` + Residual Black-Box Hunter `r_BB`) into an explicit, interpretable, biophysically based generative and predictive model (`G_bio`, `f_bio`) until:
   1. Neither `D_AI` nor `D_kmer` can distinguish real or `G_E2E` sequences from `G_bio` (AUROC -> 0.50; close both Gap 1 and Gap 2), AND
   2. For labeled data, the Residual Black-Box Hunter `r_BB(X) -> Y - f_bio(X)` has nothing left to predict (`residual_test_r2 -> 0` / `residual_delta_auroc -> 0`), with strong 1-bp VEP calibration and low neutral-flank clutter.
