@@ -104,3 +104,37 @@ def test_gc_mixture_and_deduplication_and_binary_readout():
     bio_k4.fit_expression(seqs, np.array(y), binary=True)
     probs = bio_k4.predict_expression(seqs[:20])
     assert probs.min() > 0.0 and probs.max() < 1.0 and auroc_score(y[:20], probs) > 0.85
+
+
+def test_residual_hunter_detects_full_vs_empty_black_box():
+    """Verify Residual Black-Box Hunter sees trapped signal when bio is incomplete, and ~0 when bio is complete."""
+    from adversarial_self_abstractor.models_e2e import train_residual_hunter
+    rng = np.random.default_rng(17)
+    bases = np.array(list("ACGT"))
+    seqs = ["".join(rng.choice(bases, size=50)) for _ in range(360)]
+    y = np.zeros(len(seqs), dtype=float)
+    for i in range(len(seqs)):
+        if i % 2 == 0:
+            seqs[i] = seqs[i][:15] + "GATAAGAT" + seqs[i][23:]
+            y[i] += 2.0
+        y[i] += rng.normal(0.0, 0.05)
+
+    # Case 1: Empty biophysical predictor (predicts constant mean) -> residual hunter captures strong R^2!
+    mean_pred = np.full(len(seqs), y[:240].mean())
+    _, info_full = train_residual_hunter(
+        seqs[:240], y[:240], mean_pred[:240],
+        seqs[240:300], y[240:300], mean_pred[240:300],
+        seqs[300:], y[300:], mean_pred[300:],
+        binary=False, hidden=24, epochs=10, seed=0,
+    )
+    assert info_full["residual_test_r2"] > 0.4, f"Expected residual hunter to detect missing motif: {info_full}"
+
+    # Case 2: Exact biophysical predictor (zero systematic residual) -> residual hunter sees ~0!
+    oracle_pred = np.array([2.0 if "GATAAGAT" in s else 0.0 for s in seqs])
+    _, info_empty = train_residual_hunter(
+        seqs[:240], y[:240], oracle_pred[:240],
+        seqs[240:300], y[240:300], oracle_pred[240:300],
+        seqs[300:], y[300:], oracle_pred[300:],
+        binary=False, hidden=24, epochs=6, seed=0,
+    )
+    assert info_empty["blackbox_var_fraction_remaining"] < 0.02, f"Expected empty black box: {info_empty}"

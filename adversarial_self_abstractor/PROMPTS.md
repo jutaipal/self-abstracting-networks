@@ -26,3 +26,7 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 6. > or should it be self-abstractor? to fit the repo?
 
 7. > OK, commit this, and continue along. if you need to commit to motifscan, give me the diff and commit message once we are bit farther along (before that keep the diff or helper scripts in the self-abstracting-network as backup)
+
+8. > is the adversarial process now set up so that it can be triggered by prompt of the style "run the adversarial-self-abstractor for [X]", and the model would run the generator, build AI to discriminate and attempt to build better biophysics based generator? The idea is to have auftragstaktik (please forgive my German spelling, few years from school) here too, next model will be better, and the overall frame is general way to distill from black box model to mechanistic model = whiten the black box and leave it empty (that is the mission here).
+
+9. > yes please, and run 1 iteration to test (keep older iterations of course if it goes off track). and give me prompt to give other models please

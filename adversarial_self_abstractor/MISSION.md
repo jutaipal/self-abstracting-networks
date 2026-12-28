@@ -1,0 +1,44 @@
+# Mission: Whiten the Black Box and Leave It Empty (*Auftragstaktik*)
+
+> **Commander's Intent:** Distill every genuine biological mechanism out of end-to-end black-box neural models into an explicit, interpretable, biophysically based generative and predictive model—until the black box has **nothing left to predict** and **cannot tell generated output from real input**.
+>
+> **Nothing in the current biophysical model or constructor is sacred.** Stronger future models are explicitly authorized—and expected—to invent and code new biophysical mechanisms, replace any current heuristic, and discard anything that fails on the locked scoreboard.
+
+---
+
+## 1. The Two Emptiness Criteria (Victory Conditions)
+
+A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black box** on dataset $X$ when BOTH adversaries collapse to chance on strictly held-out, homology-clean test splits:
+
+1. **Generative Emptiness ($P(X)$ — TF Binding & Sequence Grammar):**
+   - `Real vs G_bio` critic AUROC $\to 0.50$ (both dilated CNN critic $D_{\text{AI}}$ and 6-mer critic $D_{\text{kmer}}$), closing both:
+     - **Gap 1** (`Real vs keep_features(Real)`): missing motifs, dinucleotides (ADM), flanks, or background structure (GC heterogeneity, position-specific core-promoter profiles).
+     - **Gap 2** (`keep_features(Real) vs G_bio`): missing co-occurrence, pairwise spacing, 4-way orientation, anchor/TSS positioning, overlaps, or affinity spectra.
+   - `G_E2E vs G_bio` AUROC $\to 0.50$ (the neural DNA language model $G_{\text{E2E}}$ generates the counterfactual feed to the constructor without leaking the held-out real test split).
+
+2. **Predictive Emptiness ($P(Y \mid X)$ — Sequence to Expression / Activity):**
+   - **Residual Black-Box Hunter $r_{\text{BB}}(X) \to Y - f_{\text{bio}}(X)$:**
+     - Regression: $R^2_{\text{test}}(Y - f_{\text{bio}}(X),\; r_{\text{BB}}(X)) \to 0.00$ (`blackbox_var_fraction_remaining` $\to 0$).
+     - Binary activity: $\Delta\text{AUROC} = \text{AUROC}(\text{logit}(f_{\text{bio}}) + r_{\text{BB}}) - \text{AUROC}(f_{\text{bio}}) \to 0.00$.
+   - **1-bp Variant-Effect Prediction (VEP):** matches or beats end-to-end baselines with low neutral-flank false-positive clutter.
+
+3. **When You Hit a Data Wall (Not a Model Wall) — Optimal Experimental Design:**
+   - Use **two diverse black boxes** ($f_{\text{BB1}}, f_{\text{BB2}}$) plus $f_{\text{bio}}$ and `genint-syntax`'s Bayesian posterior variance (`post_var`) to triage:
+     - $f_{\text{BB1}} \approx f_{\text{BB2}} \neq f_{\text{bio}}$ $\implies$ **`EXTRACTION_TARGET`** (mechanism is already in the data—code it into $G_{\text{bio}}/f_{\text{bio}}$).
+     - $f_{\text{BB1}} \neq f_{\text{BB2}}$ or high `post_var` $\implies$ **`EXPERIMENT_TARGET`** (data is insufficient—use generative design to emit the exact MPRA / STARR-seq / CAP-SELEX / fiber-SELEX library that maximally reduces uncertainty for *both* models).
+
+---
+
+## 2. Inviolable Terrain vs. Expendable Vehicle
+
+**Inviolable Terrain (never weaken or leak):**
+- Canonical reverse-complement homology-clean train / val / test splits (`cli.py:_canonical_split`).
+- Uniform reservoir sampling over full FASTA/TSV files (prevents alphabetical-sort prefix leakage).
+- Train-only motif discovery (`autoseed`), train-only `G_E2E` / `f_BB1` / `f_BB2`, and locked test evaluation.
+- Every iteration preserved as an immutable snapshot (`iter_00.json`, `iter_01.json`, ...) and logged in [`WHITENING_SCOREBOARD.tsv`](WHITENING_SCOREBOARD.tsv). Never overwrite or delete earlier iterations if a new mechanism regresses.
+- Reversible validation gating: accept a biophysical code/model change **only** if validation critic AUROC moves toward `0.50` or validation residual black-box error drops.
+
+**Expendable Vehicle (freely rewrite and extend):**
+- The default 8 switches in [`constructor.py`](constructor.py) are only a starting scaffold.
+- Any agent/model running this mission is authorized to **write new biophysical code** (new motif/ADM/ADMC2 representations, 3D steric/helical/nucleosome exclusions from `TFin3D`, cooperative clusters, DNA shape, order-2 position-specific or GC-mixture backgrounds, grand-canonical partition-function expression readouts) directly into `adversarial_self_abstractor/` (keeping any proposed `motifscan` patches backed up in `motifscan_patches/`).
+- If you hit a genuine capability or mathematical wall, stop and log **Goal / Where I stopped / Clues / Likely unlock** in `README.md` or `OPEN_WALLS.md` (per repo `AGENTS.md`).

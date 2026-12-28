@@ -1,0 +1,183 @@
+{
+  "iteration": 0,
+  "run_name": "cli_test_sahu_iter1",
+  "task": "binding",
+  "n_motifs": 14,
+  "motifs": [
+    "CCGGAAGT",
+    "CATGnnnnnnCATG",
+    "GACATGTC",
+    "TGACGTCA",
+    "ATGACTCA",
+    "TGCCCGGA",
+    "CACGTGAC",
+    "ACGTnnnnnnACGT",
+    "ACGTnnnnnnnACGT",
+    "GCCATCTT",
+    "TCTCGCGA",
+    "GTCAnnnnnnnnnGAC",
+    "TGTnnTAAA",
+    "TCnnnnnnnGTC"
+  ],
+  "config": {
+    "stranded": true,
+    "anchor": 40.0,
+    "bg_components": 1,
+    "position_specific_bg": false,
+    "affinity_mode": "fermi_dirac",
+    "n_adm": 0
+  },
+  "audit": {
+    "gap1_real_vs_keepfeat": {
+      "cnn_val_auroc": 0.8246,
+      "cnn_test_auroc": 0.8099,
+      "kmer6_test_auroc": 0.5564,
+      "top_pos_6mers": [
+        [
+          "GTGAGA",
+          1.12124502658844
+        ],
+        [
+          "CTGCCC",
+          1.0944013595581055
+        ],
+        [
+          "TCTTGA",
+          1.043879508972168
+        ],
+        [
+          "CGCAGC",
+          1.0300743579864502
+        ],
+        [
+          "TGATAA",
+          1.007686734199524
+        ]
+      ]
+    },
+    "gap2_keepfeat_vs_bio": {
+      "cnn_val_auroc": 0.5792,
+      "cnn_test_auroc": 0.5903,
+      "kmer6_test_auroc": 0.5324,
+      "top_pos_6mers": [
+        [
+          "TATACT",
+          1.145376443862915
+        ],
+        [
+          "CAGTAC",
+          1.1280184984207153
+        ],
+        [
+          "GGTCTC",
+          1.0879069566726685
+        ],
+        [
+          "CCTATC",
+          1.0404077768325806
+        ],
+        [
+          "AAATAA",
+          1.030084490776062
+        ]
+      ]
+    },
+    "total_real_vs_bio": {
+      "cnn_val_auroc": 0.8626,
+      "cnn_test_auroc": 0.8684,
+      "kmer6_test_auroc": 0.5801,
+      "top_pos_6mers": [
+        [
+          "ATTGCA",
+          1.2673529386520386
+        ],
+        [
+          "CGGTTA",
+          1.2252053022384644
+        ],
+        [
+          "TACTCC",
+          1.11719810962677
+        ],
+        [
+          "ACCTGG",
+          0.9636054635047913
+        ],
+        [
+          "GATAGA",
+          0.9553343653678894
+        ]
+      ]
+    },
+    "ceiling_real_vs_e2e": {
+      "cnn_val_auroc": 0.5814,
+      "cnn_test_auroc": 0.5472,
+      "kmer6_test_auroc": 0.5441,
+      "top_pos_6mers": [
+        [
+          "GACTAA",
+          1.2974492311477661
+        ],
+        [
+          "CATTGA",
+          1.0836204290390015
+        ],
+        [
+          "CTTCCG",
+          0.9987866282463074
+        ],
+        [
+          "CCATTA",
+          0.9778176546096802
+        ],
+        [
+          "GAGTTC",
+          0.9749161005020142
+        ]
+      ]
+    },
+    "feed_e2e_vs_bio": {
+      "cnn_val_auroc": 0.7939,
+      "cnn_test_auroc": 0.8029,
+      "kmer6_test_auroc": 0.5709,
+      "top_pos_6mers": [
+        [
+          "CTTGTA",
+          1.145815134048462
+        ],
+        [
+          "AACTGA",
+          1.057140588760376
+        ],
+        [
+          "CAGTAC",
+          0.9877602458000183
+        ],
+        [
+          "AGAGTA",
+          0.9769346117973328
+        ],
+        [
+          "AGTCAC",
+          0.9362554550170898
+        ]
+      ]
+    }
+  },
+  "residual_hunter": null,
+  "syntax_test": {
+    "kmer6_r": 0.6408,
+    "gc_ks": 0.0368,
+    "pos_max_diff": 0.2069,
+    "cooc_mae": 0.0246
+  },
+  "upgrade": {
+    "accepted": true,
+    "action": "enable_position_specific_bg",
+    "description": "Upgrade stationary Markov -> position-specific order-1 ADM background (E2E pos base max_diff=0.1927 at pos 0)",
+    "val_e2e_auc_before": 0.8468,
+    "val_e2e_auc_after": 0.7596,
+    "val_expr_r_before": null,
+    "val_expr_r_after": null
+  }
+}

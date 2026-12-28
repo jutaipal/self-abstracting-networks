@@ -561,3 +561,140 @@ def predict_expression(model, seqs, batch_size=256, device=None):
     for a in range(0, len(X), batch_size):
         preds.append(model(torch.from_numpy(X[a : a + batch_size]).to(dev)).cpu().numpy())
     return np.concatenate(preds).astype(np.float64)
+
+
+# --------------------------------------------------------------------------- 5. Residual Black-Box Hunter (r_BB)
+
+def train_residual_hunter(
+    train_seqs,
+    train_y,
+    bio_train_pred,
+    val_seqs,
+    val_y,
+    bio_val_pred,
+    test_seqs,
+    test_y,
+    bio_test_pred,
+    binary=False,
+    stranded=False,
+    hidden=48,
+    epochs=14,
+    batch_size=128,
+    lr=2e-3,
+    seed=0,
+    device=None,
+):
+    """Black-Box Residual Hunter r_BB(X): directly measures whether the black box is EMPTY.
+
+    - Regression (binary=False): trains DilatedSequenceNet r_BB(X) to predict residual
+      `y - f_bio(X)` on train split (early-stopped on val residual MSE). Reports:
+        * residual_test_r2: R^2(y_test - f_bio(X_test), r_BB(X_test)) -> 0.0 when black box is empty!
+        * residual_test_r:  Pearson r of residual predictions
+        * bio_only_test_r vs bio_plus_residual_test_r
+    - Binary (binary=True): trains r_BB(X) as an additive logit residual on top of frozen
+      biophysical logits `logit(f_bio(X))` under BCEWithLogitsLoss. Reports:
+        * residual_delta_auroc: AUROC(bio_logit + r_BB) - AUROC(bio_logit) -> 0.0 when empty!
+        * bio_only_test_auroc vs bio_plus_residual_test_auroc
+
+    Returns (r_bb_model, metrics_dict).
+    """
+    dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    torch.manual_seed(int(seed))
+    np.random.seed(int(seed))
+
+    model = DilatedSequenceNet(hidden=hidden, stranded=stranded).to(dev)
+    x_tr = torch.from_numpy(encode_onehot(train_seqs))
+    x_va = torch.from_numpy(encode_onehot(val_seqs))
+    x_te = torch.from_numpy(encode_onehot(test_seqs))
+    y_tr = np.asarray(train_y, dtype=np.float64)
+    y_va = np.asarray(val_y, dtype=np.float64)
+    y_te = np.asarray(test_y, dtype=np.float64)
+    b_tr = np.asarray(bio_train_pred, dtype=np.float64)
+    b_va = np.asarray(bio_val_pred, dtype=np.float64)
+    b_te = np.asarray(bio_test_pred, dtype=np.float64)
+
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=5e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(epochs, 1))
+    rng = np.random.default_rng(seed)
+
+    def _safe_logit(p):
+        p = np.clip(p, 1e-5, 1.0 - 1e-5)
+        return np.log(p / (1.0 - p))
+
+    if not binary:
+        res_tr = torch.from_numpy((y_tr - b_tr).astype(np.float32))
+        res_va = y_va - b_va
+        res_te = y_te - b_te
+        best_val = float("inf")
+        best_state = None
+        for _ in range(epochs):
+            model.train()
+            perm = rng.permutation(len(x_tr))
+            for a in range(0, len(x_tr), batch_size):
+                idx = perm[a : a + batch_size]
+                loss = F.mse_loss(model(x_tr[idx].to(dev)), res_tr[idx].to(dev))
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                opt.step()
+            sched.step()
+            va_p = predict_expression(model, val_seqs, device=dev)
+            mse = float(np.mean((va_p - res_va) ** 2))
+            if mse < best_val:
+                best_val = mse
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        if best_state is not None:
+            model.load_state_dict({k: v.to(dev) for k, v in best_state.items()})
+        model.eval()
+        te_res_pred = predict_expression(model, test_seqs, device=dev)
+        var_res = float(np.var(res_te))
+        res_r2 = 1.0 - float(np.mean((res_te - te_res_pred) ** 2) / max(var_res, 1e-12)) if var_res > 1e-12 else 0.0
+        # Fraction of TOTAL target variance still captured by black-box residual
+        total_var = float(np.var(y_te))
+        bio_mse = float(np.mean((y_te - b_te) ** 2))
+        joint_mse = float(np.mean((y_te - (b_te + te_res_pred)) ** 2))
+        frac_var_left = max(0.0, (bio_mse - joint_mse) / max(total_var, 1e-12))
+        return model, {
+            "task": "regression",
+            "residual_test_r2": round(res_r2, 4),
+            "residual_test_r": round(pearson_r(res_te, te_res_pred), 4),
+            "blackbox_var_fraction_remaining": round(frac_var_left, 4),
+            "bio_only_test_r": round(pearson_r(y_te, b_te), 4),
+            "bio_plus_residual_test_r": round(pearson_r(y_te, b_te + te_res_pred), 4),
+        }
+    else:
+        log_tr = torch.from_numpy(_safe_logit(b_tr).astype(np.float32))
+        log_va = _safe_logit(b_va)
+        log_te = _safe_logit(b_te)
+        y_tr_t = torch.from_numpy(y_tr.astype(np.float32))
+        best_auc = -1.0
+        best_state = None
+        for _ in range(epochs):
+            model.train()
+            perm = rng.permutation(len(x_tr))
+            for a in range(0, len(x_tr), batch_size):
+                idx = perm[a : a + batch_size]
+                logits = log_tr[idx].to(dev) + model(x_tr[idx].to(dev))
+                loss = F.binary_cross_entropy_with_logits(logits, y_tr_t[idx].to(dev))
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                opt.step()
+            sched.step()
+            va_delta = predict_expression(model, val_seqs, device=dev)
+            auc = auroc_score(y_va, 1.0 / (1.0 + np.exp(-np.clip(log_va + va_delta, -30, 30))))
+            if auc > best_auc:
+                best_auc = auc
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        if best_state is not None:
+            model.load_state_dict({k: v.to(dev) for k, v in best_state.items()})
+        model.eval()
+        te_delta = predict_expression(model, test_seqs, device=dev)
+        bio_auc = auroc_score(y_te, b_te)
+        joint_auc = auroc_score(y_te, 1.0 / (1.0 + np.exp(-np.clip(log_te + te_delta, -30, 30))))
+        return model, {
+            "task": "binary",
+            "bio_only_test_auroc": round(bio_auc, 4),
+            "bio_plus_residual_test_auroc": round(joint_auc, 4),
+            "residual_delta_auroc": round(joint_auc - bio_auc, 4),
+        }

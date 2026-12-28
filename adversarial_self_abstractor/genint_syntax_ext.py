@@ -31,18 +31,24 @@ from tss_motif.generate import _as_codes, _bridge, decode, markov_fit, read_adm,
 
 
 def motif_pfm_similarity(p1, p2, min_overlap=5):
-    """Max aligned IC-weighted cosine similarity between two 4 x W probability matrices (both strands)."""
+    """Max aligned full-motif-normalized cosine similarity between two 4 x W PFMs (both strands).
+
+    Normalizing by full-motif norms sqrt(||v1|| * ||v2||) prevents short 4-5 bp partial matches
+    (e.g. CATG inside a 14-bp p53 dimer CATGnnnnnnCATG) from over-merging distinct TF families
+    like NRF1 or E-box, while true siblings (ATGACTCA vs TGACTCA, CCGGAAGT vs TTCCGGAA) still
+    score >= 0.72.
+    """
     p1 = np.asarray(p1, dtype=float)
     p2 = np.asarray(p2, dtype=float)
     p1 = p1 / np.maximum(p1.sum(axis=0, keepdims=True), 1e-12)
     p2 = p2 / np.maximum(p2.sum(axis=0, keepdims=True), 1e-12)
-    # Center around uniform 0.25 so informative columns drive cosine similarity
     v1 = p1 - 0.25
     v2 = p2 - 0.25
     n1 = float(np.linalg.norm(v1))
     n2 = float(np.linalg.norm(v2))
     if n1 < 1e-9 or n2 < 1e-9:
         return 0.0
+    full_denom = max(n1 * n2, 1e-12)
     W1, W2 = v1.shape[1], v2.shape[1]
     mo = min(min_overlap, W1, W2)
     best = 0.0
@@ -54,10 +60,7 @@ def motif_pfm_similarity(p1, p2, min_overlap=5):
             if ov < mo:
                 continue
             dot = float(np.sum(v1[:, a0 : a0 + ov] * cand[:, b0 : b0 + ov]))
-            denom = math.sqrt(float(np.sum(v1[:, a0 : a0 + ov] ** 2)) * float(np.sum(cand[:, b0 : b0 + ov] ** 2)))
-            # Scale slightly by coverage fraction of shorter motif so tiny partial matches don't dominate
-            cov = ov / float(min(W1, W2))
-            sc = (dot / max(denom, 1e-12)) * math.sqrt(cov)
+            sc = dot / full_denom
             if sc > best:
                 best = sc
     return float(best)

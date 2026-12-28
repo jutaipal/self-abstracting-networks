@@ -1,0 +1,178 @@
+{
+  "iteration": 1,
+  "run_name": "cli_test_sahu_iter1",
+  "task": "binding",
+  "n_motifs": 14,
+  "motifs": [
+    "CCGGAAGT",
+    "CATGnnnnnnCATG",
+    "GACATGTC",
+    "TGACGTCA",
+    "ATGACTCA",
+    "TGCCCGGA",
+    "CACGTGAC",
+    "ACGTnnnnnnACGT",
+    "ACGTnnnnnnnACGT",
+    "GCCATCTT",
+    "TCTCGCGA",
+    "GTCAnnnnnnnnnGAC",
+    "TGTnnTAAA",
+    "TCnnnnnnnGTC"
+  ],
+  "config": {
+    "stranded": true,
+    "anchor": 40.0,
+    "bg_components": 1,
+    "position_specific_bg": true,
+    "affinity_mode": "fermi_dirac",
+    "n_adm": 0
+  },
+  "audit": {
+    "gap1_real_vs_keepfeat": {
+      "cnn_val_auroc": 0.745,
+      "cnn_test_auroc": 0.7604,
+      "kmer6_test_auroc": 0.5586,
+      "top_pos_6mers": [
+        [
+          "AGGTCT",
+          1.2428110837936401
+        ],
+        [
+          "CGCAGC",
+          1.1504638195037842
+        ],
+        [
+          "CCACGC",
+          1.1503239870071411
+        ],
+        [
+          "GCTGAA",
+          1.1397355794906616
+        ],
+        [
+          "AAAAAA",
+          1.0950677394866943
+        ]
+      ]
+    },
+    "gap2_keepfeat_vs_bio": {
+      "cnn_val_auroc": 0.5299,
+      "cnn_test_auroc": 0.5264,
+      "kmer6_test_auroc": 0.526,
+      "top_pos_6mers": [
+        [
+          "TCTTAT",
+          1.188220500946045
+        ],
+        [
+          "CCAAAG",
+          1.166043996810913
+        ],
+        [
+          "GTGTTG",
+          1.0986074209213257
+        ],
+        [
+          "TAATAT",
+          1.096840739250183
+        ],
+        [
+          "ATCAGT",
+          1.0955768823623657
+        ]
+      ]
+    },
+    "total_real_vs_bio": {
+      "cnn_val_auroc": 0.753,
+      "cnn_test_auroc": 0.7499,
+      "kmer6_test_auroc": 0.5619,
+      "top_pos_6mers": [
+        [
+          "TTTACA",
+          1.1887861490249634
+        ],
+        [
+          "CGATAG",
+          1.1131255626678467
+        ],
+        [
+          "GTAGTG",
+          1.073561668395996
+        ],
+        [
+          "CCCTAT",
+          1.0294021368026733
+        ],
+        [
+          "ATCGCA",
+          1.0239903926849365
+        ]
+      ]
+    },
+    "ceiling_real_vs_e2e": {
+      "cnn_val_auroc": 0.5877,
+      "cnn_test_auroc": 0.5532,
+      "kmer6_test_auroc": 0.5632,
+      "top_pos_6mers": [
+        [
+          "CAAGCC",
+          1.1534656286239624
+        ],
+        [
+          "CATTGT",
+          1.0597996711730957
+        ],
+        [
+          "ACCCCA",
+          1.021443486213684
+        ],
+        [
+          "AGTACG",
+          1.0083508491516113
+        ],
+        [
+          "GCCCTT",
+          0.9890631437301636
+        ]
+      ]
+    },
+    "feed_e2e_vs_bio": {
+      "cnn_val_auroc": 0.7556,
+      "cnn_test_auroc": 0.734,
+      "kmer6_test_auroc": 0.5708,
+      "top_pos_6mers": [
+        [
+          "GGAGGA",
+          1.1923315525054932
+        ],
+        [
+          "CCTGGC",
+          1.0576953887939453
+        ],
+        [
+          "ATGACG",
+          1.014500617980957
+        ],
+        [
+          "TATCTA",
+          1.003256916999817
+        ],
+        [
+          "AATTCT",
+          0.9542598128318787
+        ]
+      ]
+    }
+  },
+  "residual_hunter": null,
+  "syntax_test": {
+    "kmer6_r": 0.5884,
+    "gc_ks": 0.0306,
+    "pos_max_diff": 0.0329,
+    "cooc_mae": 0.027
+  },
+  "upgrade": {
+    "accepted": false,
+    "action": "max_iter_reached"
+  }
+}

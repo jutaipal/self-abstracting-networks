@@ -1,0 +1,483 @@
+"""Generic CLI runner for `python -m adversarial_self_abstractor run --dataset <X> ...`.
+
+Supports three task modes out-of-the-box with zero data leakage:
+  - binding    : unlabeled FASTA / .seq (.gz ok) -> whiten P(X) until Real/E2E vs G_bio -> 0.50
+  - activity   : --dataset <active.fa> --background <input.fa> -> whiten P(X) & binary P(Y|X)
+  - expression : --dataset <seq_y.tsv> (col 0 = seq, col 1 = float y) -> whiten P(X) & P(Y|X)
+
+Every iteration is saved individually (`iter_00.json`, `iter_01.json`, ...) so older
+iterations are ALWAYS preserved if any step goes off track, and a standardized summary row
+is appended to `WHITENING_SCOREBOARD.tsv`.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+import numpy as np
+import torch
+
+_MOTIFSCAN_ROOT = Path("/home/agy/.gemini/antigravity-cli/scratch/motifscan")
+if _MOTIFSCAN_ROOT.is_dir() and str(_MOTIFSCAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(_MOTIFSCAN_ROOT))
+_SAN_ROOT = Path(__file__).resolve().parent.parent
+if str(_SAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(_SAN_ROOT))
+
+import tss_motif as tm
+
+from adversarial_self_abstractor.constructor import (
+    advise_optimal_experiments,
+    audit_generative_gaps,
+    diagnose_and_upgrade_step,
+)
+from adversarial_self_abstractor.genint_syntax_ext import compare_syntax_sequences, deduplicate_motifs
+from adversarial_self_abstractor.models_biophys import BiophysicalModel
+from adversarial_self_abstractor.models_e2e import (
+    DilatedSequenceNet,
+    MultiScaleExpressionNet,
+    auroc_score,
+    pearson_r,
+    predict_expression,
+    train_e2e_generator,
+    train_expression_model,
+    train_residual_hunter,
+)
+from adversarial_self_abstractor.run_sahu_activity_benchmark import (
+    _SigmoidWrapper,
+    predict_binary_nn,
+    train_binary_nn,
+)
+
+SCOREBOARD_PATH = Path(__file__).resolve().parent / "WHITENING_SCOREBOARD.tsv"
+SCOREBOARD_HEADER = (
+    "timestamp\trun_name\tdataset\ttask\titer\tn_motifs\t"
+    "real_vs_bio_cnn_auc\treal_vs_bio_k6_auc\tgap1_kf_auc\tgap2_kf_vs_bio_auc\t"
+    "e2e_ceil_auc\te2e_vs_bio_auc\tpred_bio_metric\tpred_bb_metric\t"
+    "residual_bb_left\tupgrade_action\tnotes\n"
+)
+
+
+def _rc(s: str) -> str:
+    return s.translate(str.maketrans("ACGTacgt", "TGCAtgca"))[::-1]
+
+
+def _canon(s: str) -> str:
+    return min(s, _rc(s))
+
+
+def _reservoir_read_seqs(path: Path, max_n: int, seed: int = 42):
+    """Uniform reservoir sample from FASTA or one-seq-per-line text (.gz ok).
+
+    Immune to alphabetically sorted FASTAs (like Sahu GP5d). Filters to uniform modal length
+    and ACGT-only sequences.
+    """
+    rng = np.random.default_rng(seed)
+    op = gzip.open if str(path).endswith(".gz") else open
+    valid = set("ACGT")
+    reservoir = []
+    seen = 0
+    target_len = None
+
+    def _consider(seq_str: str):
+        nonlocal seen, target_len
+        s = seq_str.strip().upper()
+        if not s or not (set(s) <= valid):
+            return
+        if target_len is None:
+            target_len = len(s)
+        if len(s) != target_len:
+            return
+        seen += 1
+        if len(reservoir) < max_n:
+            reservoir.append(s)
+        else:
+            j = int(rng.integers(0, seen))
+            if j < max_n:
+                reservoir[j] = s
+
+    with op(path, "rt") as fh:
+        cur, is_fasta = [], None
+        for ln in fh:
+            st = ln.strip()
+            if not st:
+                continue
+            if is_fasta is None:
+                is_fasta = st.startswith(">")
+            if is_fasta:
+                if st.startswith(">"):
+                    if cur:
+                        _consider("".join(cur))
+                    cur = []
+                else:
+                    cur.append(st)
+            else:
+                _consider(st.split()[0])
+        if cur:
+            _consider("".join(cur))
+    return reservoir
+
+
+def _reservoir_read_tsv(path: Path, max_n: int, seed: int = 42):
+    """Uniform reservoir sample of (seq, float_y) rows from TSV/CSV (.gz ok)."""
+    rng = np.random.default_rng(seed)
+    op = gzip.open if str(path).endswith(".gz") else open
+    valid = set("ACGT")
+    reservoir = []
+    seen = 0
+    target_len = None
+    with op(path, "rt") as fh:
+        for ln in fh:
+            parts = ln.strip().split()
+            if len(parts) < 2:
+                continue
+            s = parts[0].upper()
+            if not (set(s) <= valid):
+                continue
+            try:
+                y = float(parts[1])
+            except ValueError:
+                continue
+            if target_len is None:
+                target_len = len(s)
+            if len(s) != target_len:
+                continue
+            seen += 1
+            if len(reservoir) < max_n:
+                reservoir.append((s, y))
+            else:
+                j = int(rng.integers(0, seen))
+                if j < max_n:
+                    reservoir[j] = (s, y)
+    return reservoir
+
+
+def _canonical_split(items, seq_fn):
+    """Deterministic canonical-RC 60/20/20 split preventing exact/RC leakage across splits."""
+    seen = set()
+    tr, va, te = [], [], []
+    for item in items:
+        s = seq_fn(item)
+        c = _canon(s)
+        if c in seen:
+            continue
+        seen.add(c)
+        b = int(hashlib.sha256(c.encode()).hexdigest(), 16) % 10
+        if b < 6:
+            tr.append(item)
+        elif b < 8:
+            va.append(item)
+        else:
+            te.append(item)
+    return tr, va, te
+
+
+def _append_scoreboard(row: dict):
+    if not SCOREBOARD_PATH.exists():
+        SCOREBOARD_PATH.write_text(SCOREBOARD_HEADER)
+    cols = [
+        row.get("timestamp", ""),
+        row.get("run_name", ""),
+        row.get("dataset", ""),
+        row.get("task", ""),
+        str(row.get("iter", "")),
+        str(row.get("n_motifs", "")),
+        str(row.get("real_vs_bio_cnn_auc", "")),
+        str(row.get("real_vs_bio_k6_auc", "")),
+        str(row.get("gap1_kf_auc", "")),
+        str(row.get("gap2_kf_vs_bio_auc", "")),
+        str(row.get("e2e_ceil_auc", "")),
+        str(row.get("e2e_vs_bio_auc", "")),
+        str(row.get("pred_bio_metric", "")),
+        str(row.get("pred_bb_metric", "")),
+        str(row.get("residual_bb_left", "")),
+        row.get("upgrade_action", ""),
+        row.get("notes", ""),
+    ]
+    with open(SCOREBOARD_PATH, "a") as fh:
+        fh.write("\t".join(cols) + "\n")
+
+
+def run_cli(args):
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dev = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
+    ds_path = Path(args.dataset)
+    run_name = args.name or out_dir.name
+    print(f"[adversarial-self-abstractor] run={run_name} task={args.task} dataset={ds_path.name} device={dev}")
+
+    # 1. Load & lock homology-clean splits (zero test leakage!)
+    tr_y = va_y = te_y = None
+    act_tr = act_va = act_te = None
+    bg_tr = None
+
+    if args.task == "binding":
+        all_s = _reservoir_read_seqs(ds_path, args.max_seqs, seed=args.seed)
+        tr_s, va_s, te_s = _canonical_split(all_s, lambda x: x)
+        act_tr, act_va, act_te = tr_s, va_s, te_s
+    elif args.task == "activity":
+        if not args.background:
+            raise ValueError("--task activity requires --background <input_fasta_or_seq>")
+        pos_all = _reservoir_read_seqs(ds_path, args.max_seqs // 2, seed=args.seed)
+        neg_all = _reservoir_read_seqs(Path(args.background), args.max_seqs // 2, seed=args.seed + 1)
+        act_tr, act_va, act_te = _canonical_split(pos_all, lambda x: x)
+        bg_tr, bg_va, bg_te = _canonical_split(neg_all, lambda x: x)
+        tr_s = act_tr + bg_tr
+        tr_y = np.concatenate([np.ones(len(act_tr)), np.zeros(len(bg_tr))])
+        va_s = act_va + bg_va
+        va_y = np.concatenate([np.ones(len(act_va)), np.zeros(len(bg_va))])
+        te_s = act_te + bg_te
+        te_y = np.concatenate([np.ones(len(act_te)), np.zeros(len(bg_te))])
+    elif args.task == "expression":
+        rows = _reservoir_read_tsv(ds_path, args.max_seqs, seed=args.seed)
+        tr_r, va_r, te_r = _canonical_split(rows, lambda x: x[0])
+        tr_s = [x[0] for x in tr_r]; tr_y = np.array([x[1] for x in tr_r], dtype=float)
+        va_s = [x[0] for x in va_r]; va_y = np.array([x[1] for x in va_r], dtype=float)
+        te_s = [x[0] for x in te_r]; te_y = np.array([x[1] for x in te_r], dtype=float)
+        # Positive tail (top 40% expression) drives motif discovery & generative P(X | active)
+        thr_hi = float(np.quantile(tr_y, 0.60))
+        act_tr = [s for s, y in zip(tr_s, tr_y) if y >= thr_hi]
+        act_va = [s for s, y in zip(va_s, va_y) if y >= thr_hi]
+        act_te = [s for s, y in zip(te_s, te_y) if y >= thr_hi]
+    else:
+        raise ValueError(f"Unknown task: {args.task}")
+
+    L = len(act_tr[0])
+    print(f"Splits locked (L={L}): active train={len(act_tr)}, val={len(act_va)}, test={len(act_te)}")
+
+    # 2. Train-only motif discovery via motifscan.autoseed + full-norm deduplication
+    t0 = time.perf_counter()
+    f_sig = out_dir / "_tmp_sig.seq"
+    f_sig.write_text("\n".join(act_tr) + "\n")
+    if bg_tr is not None:
+        f_bg = out_dir / "_tmp_bg.seq"
+        f_bg.write_text("\n".join(bg_tr) + "\n")
+        auto = tm.autoseed(str(f_sig), str(f_bg), top_n=args.top_n, fast=True)
+        f_bg.unlink(missing_ok=True)
+    else:
+        auto = tm.autoseed(str(f_sig), "dinucleotide_shuffle", top_n=args.top_n, fast=True)
+    f_sig.unlink(missing_ok=True)
+
+    raw_m = []
+    for i, m in enumerate(auto["motifs"][:30]):
+        nm = m.get("best_match", {}).get("tf") or m.get("refined_seed") or f"M{i+1}"
+        raw_m.append({"name": nm, "counts": m["counts"]})
+    motifs, dropped = deduplicate_motifs(raw_m, sim_threshold=args.dedup_sim)
+    motifs = motifs[: args.max_motifs]
+    seen_n = {}
+    for m in motifs:
+        nm = m["name"]
+        if nm in seen_n:
+            seen_n[nm] += 1
+            m["name"] = f"{nm}_{seen_n[nm]}"
+        else:
+            seen_n[nm] = 1
+    print(f"Autoseed ({time.perf_counter()-t0:.1f}s): {len(raw_m)} raw -> {len(motifs)} deduped (dropped {len(dropped)}): {[m['name'] for m in motifs]}")
+
+    # 3. Train End-to-End side (G_E2E generator + 2 diverse black-box predictors if labeled)
+    t0 = time.perf_counter()
+    e2e_gen, e2e_stats = train_e2e_generator(act_tr, act_va, hidden=64, epochs=args.e2e_epochs, seed=args.seed, device=dev)
+    print(f"G_E2E trained ({time.perf_counter()-t0:.1f}s) | val_bits/bp={e2e_stats['val_bits_per_bp']:.4f}")
+
+    f_bb1 = f_bb2 = None
+    bb_metric_str = "NA"
+    if args.task == "activity":
+        f_bb1, _ = train_binary_nn(DilatedSequenceNet(hidden=48, stranded=args.stranded), tr_s, tr_y, va_s, va_y, epochs=12, seed=args.seed, device=dev)
+        f_bb2, _ = train_binary_nn(MultiScaleExpressionNet(hidden=36, stranded=args.stranded), tr_s, tr_y, va_s, va_y, epochs=12, seed=args.seed + 1, device=dev)
+        auc1 = auroc_score(te_y, predict_binary_nn(f_bb1, te_s, device=dev))
+        auc2 = auroc_score(te_y, predict_binary_nn(f_bb2, te_s, device=dev))
+        bb_metric_str = f"AUC={max(auc1, auc2):.4f}"
+        print(f"Black-box baselines: f_BB1 AUC={auc1:.4f} | f_BB2 AUC={auc2:.4f}")
+    elif args.task == "expression":
+        f_bb1, _ = train_expression_model(DilatedSequenceNet(hidden=48, stranded=args.stranded), tr_s, tr_y, va_s, va_y, epochs=16, seed=args.seed, device=dev)
+        f_bb2, _ = train_expression_model(MultiScaleExpressionNet(hidden=36, stranded=args.stranded), tr_s, tr_y, va_s, va_y, epochs=16, seed=args.seed + 1, device=dev)
+        r1 = pearson_r(te_y, predict_expression(f_bb1, te_s, device=dev))
+        r2 = pearson_r(te_y, predict_expression(f_bb2, te_s, device=dev))
+        bb_metric_str = f"r={max(r1, r2):.4f}"
+        print(f"Black-box baselines: f_BB1 r={r1:.4f} | f_BB2 r={r2:.4f}")
+
+    # 4. Initialize BiophysicalModel (v2 genint-syntax baseline)
+    anchor_val = None if args.anchor is None else (args.anchor if args.anchor in ("center", "start") else float(args.anchor))
+    bio = BiophysicalModel(
+        motifs,
+        stranded=args.stranded,
+        anchor=anchor_val,
+        markov_order=2,
+        bg_components=1,
+        position_specific_bg=False,
+        use_syntax=True,
+        use_weak_smoothing=True,
+        use_anchor=True,
+        affinity_mode="fermi_dirac",
+        cooccurrence="parametric",
+        use_struct3d=False,
+        strong_pvalue=3.5,
+        weak_pvalue=2.0,
+    ).fit_generative(act_tr)
+
+    # 5. Iterative Whitening Loop (preserves every iteration snapshot iter_XX.json!)
+    n_ev_tr = min(args.eval_n, len(act_tr))
+    n_ev_va = min(args.eval_n // 2, len(act_va))
+    n_ev_te = min(args.eval_n // 2, len(act_te))
+    history = []
+
+    for it in range(args.max_iter + 1):
+        audit, feed_critic, feeds = audit_generative_gaps(
+            act_tr[:n_ev_tr], act_va[:n_ev_va], act_te[:n_ev_te],
+            bio, e2e_gen, stranded=args.stranded, seed=args.seed + 10 * it,
+            critic_epochs=args.critic_epochs, device=dev,
+        )
+
+        # Residual Black-Box Hunter (measures whether the black box is EMPTY on P(Y|X)!)
+        residual_info = None
+        bio_metric_str = "NA"
+        res_left_str = "NA"
+        if args.task in ("activity", "expression"):
+            is_bin = args.task == "activity"
+            bio.fit_expression(tr_s, tr_y, l2=2.0, binary=is_bin)
+            p_tr = bio.predict_expression(tr_s)
+            p_va = bio.predict_expression(va_s)
+            p_te = bio.predict_expression(te_s)
+            _, residual_info = train_residual_hunter(
+                tr_s, tr_y, p_tr, va_s, va_y, p_va, te_s, te_y, p_te,
+                binary=is_bin, stranded=args.stranded, epochs=12, seed=args.seed + it, device=dev,
+            )
+            if is_bin:
+                bio_metric_str = f"AUC={residual_info['bio_only_test_auroc']:.4f}"
+                res_left_str = f"dAUC={residual_info['residual_delta_auroc']:+.4f}"
+            else:
+                bio_metric_str = f"r={residual_info['bio_only_test_r']:.4f}"
+                res_left_str = f"resR2={residual_info['residual_test_r2']:.4f}"
+
+        gen_te = bio.generate(len(act_te), seed=args.seed + 99 + it, length=L)
+        syn_cmp = compare_syntax_sequences(act_te, gen_te, bio.gen_model)
+
+        snap = {
+            "iteration": it,
+            "run_name": run_name,
+            "task": args.task,
+            "n_motifs": len(bio.motifs),
+            "motifs": [m["name"] for m in bio.motifs],
+            "config": {
+                "stranded": bio.stranded,
+                "anchor": bio.anchor,
+                "bg_components": bio.bg_components,
+                "position_specific_bg": bio.position_specific_bg,
+                "affinity_mode": bio.affinity_mode,
+                "n_adm": sum(1 for m in bio.motifs if "adm" in m),
+            },
+            "audit": audit,
+            "residual_hunter": residual_info,
+            "syntax_test": {
+                "kmer6_r": round(syn_cmp["kmers"][6]["r"], 4),
+                "gc_ks": round(syn_cmp["gc"]["gc_ks"], 4),
+                "pos_max_diff": round(syn_cmp["pos_composition"]["max_abs_diff"], 4),
+                "cooc_mae": round(syn_cmp["cooccurrence"]["corr_mae"], 4),
+            },
+        }
+
+        print(
+            f"[Iter {it}] Real_vs_Bio={audit['total_real_vs_bio']['cnn_test_auroc']:.4f}/{audit['total_real_vs_bio']['kmer6_test_auroc']:.4f} "
+            f"| Gap1={audit['gap1_real_vs_keepfeat']['cnn_test_auroc']:.4f} "
+            f"| Gap2={audit['gap2_keepfeat_vs_bio']['cnn_test_auroc']:.4f} "
+            f"| E2E_ceil={audit['ceiling_real_vs_e2e']['cnn_test_auroc']:.4f} "
+            f"| E2E_vs_Bio={audit['feed_e2e_vs_bio']['cnn_test_auroc']:.4f} "
+            f"| Pred={bio_metric_str} (BB={bb_metric_str}, Res={res_left_str})"
+        )
+
+        upgrade_action = "baseline" if it == 0 else history[-1]["upgrade"]["action"]
+        _append_scoreboard({
+            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+            "run_name": run_name,
+            "dataset": ds_path.name,
+            "task": args.task,
+            "iter": it,
+            "n_motifs": len(bio.motifs),
+            "real_vs_bio_cnn_auc": audit["total_real_vs_bio"]["cnn_test_auroc"],
+            "real_vs_bio_k6_auc": audit["total_real_vs_bio"]["kmer6_test_auroc"],
+            "gap1_kf_auc": audit["gap1_real_vs_keepfeat"]["cnn_test_auroc"],
+            "gap2_kf_vs_bio_auc": audit["gap2_keepfeat_vs_bio"]["cnn_test_auroc"],
+            "e2e_ceil_auc": audit["ceiling_real_vs_e2e"]["cnn_test_auroc"],
+            "e2e_vs_bio_auc": audit["feed_e2e_vs_bio"]["cnn_test_auroc"],
+            "pred_bio_metric": bio_metric_str,
+            "pred_bb_metric": bb_metric_str,
+            "residual_bb_left": res_left_str,
+            "upgrade_action": upgrade_action,
+            "notes": f"pos_bg={bio.position_specific_bg},bg_k={bio.bg_components},adm={snap['config']['n_adm']}",
+        })
+
+        if it >= args.max_iter:
+            snap["upgrade"] = {"accepted": False, "action": "max_iter_reached"}
+            (out_dir / f"iter_{it:02d}.json").write_text(json.dumps(snap, indent=2) + "\n")
+            history.append(snap)
+            break
+
+        bio_next, step_info = diagnose_and_upgrade_step(
+            bio, feeds["e2e_feed"], feeds["e2e_val"], feed_critic,
+            act_tr, act_va, stranded=args.stranded, seed=args.seed + 50 + it, device=dev,
+        )
+        snap["upgrade"] = step_info
+        (out_dir / f"iter_{it:02d}.json").write_text(json.dumps(snap, indent=2) + "\n")
+        history.append(snap)
+        print(f"   -> Constructor: {step_info['action']} | accepted={step_info['accepted']} | {step_info['description']}")
+        if not step_info["accepted"]:
+            break
+        bio = bio_next
+
+    # 6. Optimal Experimental Design Advisor
+    bb1_wrap = _SigmoidWrapper(f_bb1).to(dev) if (f_bb1 is not None and args.task == "activity") else f_bb1
+    bb2_wrap = _SigmoidWrapper(f_bb2).to(dev) if (f_bb2 is not None and args.task == "activity") else f_bb2
+    advice = advise_optimal_experiments(
+        bio, e2e_gen, f_bb1=bb1_wrap, f_bb2=bb2_wrap, seq_length=L, seed=args.seed + 77, device=dev
+    )
+    summary = {
+        "run_name": run_name,
+        "dataset": str(ds_path),
+        "task": args.task,
+        "e2e_gen_stats": e2e_stats,
+        "dropped_siblings": dropped,
+        "iterations": history,
+        "experiment_recommendations": advice["recommendations"][:12],
+    }
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"Saved {out_dir / 'summary.json'} and updated {SCOREBOARD_PATH.name}")
+    return summary
+
+
+def build_parser():
+    p = argparse.ArgumentParser(prog="python -m adversarial_self_abstractor", description="Whiten the black box into a biophysical generative model.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="Run the adversarial self-abstractor on dataset X")
+    r.add_argument("--dataset", required=True, help="FASTA/.seq (binding or active) or seq+y TSV (expression)")
+    r.add_argument("--background", default=None, help="Input/background FASTA/.seq (required for --task activity)")
+    r.add_argument("--task", choices=("binding", "activity", "expression"), default="binding")
+    r.add_argument("--out", required=True, help="Output directory (preserves iter_00.json, iter_01.json, ...)")
+    r.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
+    r.add_argument("--stranded", action="store_true", help="Treat sequences as strand-oriented (e.g. TSS promoters)")
+    r.add_argument("--anchor", default=None, help="Anchor spec: 'center', 'start', or numeric position (e.g. 40)")
+    r.add_argument("--max-seqs", type=int, default=15000, help="Reservoir sample cap (immune to sorted FASTAs)")
+    r.add_argument("--eval-n", type=int, default=3000, help="Sequences per critic audit split")
+    r.add_argument("--max-iter", type=int, default=3, help="Autonomous constructor iterations")
+    r.add_argument("--top-n", type=int, default=100, help="autoseed top_n seeds")
+    r.add_argument("--max-motifs", type=int, default=14, help="Max initial deduplicated motifs")
+    r.add_argument("--dedup-sim", type=float, default=0.68, help="Full-motif cosine dedup threshold")
+    r.add_argument("--e2e-epochs", type=int, default=14, help="G_E2E training epochs")
+    r.add_argument("--critic-epochs", type=int, default=10, help="Critic training epochs")
+    r.add_argument("--seed", type=int, default=42)
+    r.add_argument("--cpu", action="store_true")
+    return p
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    if args.cmd == "run":
+        run_cli(args)
+
+
+if __name__ == "__main__":
+    main()

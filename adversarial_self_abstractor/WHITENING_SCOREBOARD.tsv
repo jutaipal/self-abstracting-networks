@@ -1,0 +1,8 @@
+timestamp	run_name	dataset	task	iter	n_motifs	real_vs_bio_cnn_auc	real_vs_bio_k6_auc	gap1_kf_auc	gap2_kf_vs_bio_auc	e2e_ceil_auc	e2e_vs_bio_auc	pred_bio_metric	pred_bb_metric	residual_bb_left	upgrade_action	notes
+2026-12-28T00:53Z	synthetic_track1	SyntheticOracle	expression	0	6	0.9186	0.7438	0.7221	0.8464	0.5985	0.9099	r=0.7257	r=0.9273	NA	baseline	v0 impoverished (missing H_hidden, syntax, TSS anchor)
+2026-12-28T00:53Z	synthetic_track1	SyntheticOracle	expression	3	7	0.6616	0.6062	0.6352	0.6072	0.6272	0.6444	r=0.9836	r=0.9273	NA	enable_syntax	after anchor + Extracted_GTCACGTG + genint-syntax (VEP r=0.9364 vs CNN 0.5390)
+2026-12-28T11:19Z	sahu_track2_v3	a_signal.seq	binding	0	6	0.8530	0.5799	0.8330	0.5490	0.5909	0.8482	NA	NA	NA	baseline	stranded TSS=40 stationary bg, 6 deduped motifs
+2026-12-28T11:19Z	sahu_track2_v3	a_signal.seq	binding	1	6	0.7589	0.5652	0.7504	0.5074	0.5909	0.7478	NA	NA	NA	enable_position_specific_bg	Gap2 collapsed to 0.5074 (chance); k6 beat G_E2E (0.5652 vs 0.5711)
+2026-12-28T11:19Z	sahu_track2b_activity	GP5d_ranEnh_170bp	activity	0	1	NA	NA	NA	NA	NA	NA	AUC=0.5450	AUC=0.4902	NA	baseline	N=12k reservoir-sampled; biophys beats both CNNs by +0.055
+2026-12-28T11:53Z	cli_test_sahu_iter1	a_signal.seq	binding	0	14	0.8684	0.5801	0.8099	0.5903	0.5472	0.8029	NA	NA	NA	baseline	pos_bg=False,bg_k=1,adm=0
+2026-12-28T11:54Z	cli_test_sahu_iter1	a_signal.seq	binding	1	14	0.7499	0.5619	0.7604	0.5264	0.5532	0.734	NA	NA	NA	enable_position_specific_bg	pos_bg=True,bg_k=1,adm=0

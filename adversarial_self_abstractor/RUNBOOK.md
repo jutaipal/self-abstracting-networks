@@ -1,0 +1,80 @@
+# Runbook: Running the Adversarial Self-Abstractor on Dataset `[X]`
+
+When prompted with **"run the adversarial-self-abstractor for `[X]`"**, follow this exact protocol. Read [`MISSION.md`](MISSION.md) first.
+
+---
+
+## Step 1 — Run the Locked Terrain Baseline + 1st Autonomous Iteration
+
+Pick the task mode matching `[X]` and run from the `self-abstracting-networks` repo root (always write to a **new** `--out` directory so earlier runs/iterations are never overwritten):
+
+- **Unlabeled sequences / TF binding ($P(X)$):**
+  ```bash
+  python3 -m adversarial_self_abstractor run \
+      --dataset <PATH_TO_FASTA_OR_SEQ> \
+      --task binding \
+      --out adversarial_self_abstractor/runs/<run_name> \
+      --max-iter 2 [--stranded --anchor 40]
+  ```
+- **Binary enhancer/promoter activity ($P(X)$ + Active vs. Input $P(Y \mid X)$):**
+  ```bash
+  python3 -m adversarial_self_abstractor run \
+      --dataset <ACTIVE_FASTA_OR_SEQ> \
+      --background <INPUT_FASTA_OR_SEQ> \
+      --task activity \
+      --out adversarial_self_abstractor/runs/<run_name> \
+      --max-iter 2
+  ```
+- **Quantitative sequence-to-expression ($P(X)$ + continuous $P(Y \mid X)$):**
+  ```bash
+  python3 -m adversarial_self_abstractor run \
+      --dataset <SEQ_SCORE_TSV> \
+      --task expression \
+      --out adversarial_self_abstractor/runs/<run_name> \
+      --max-iter 2 [--stranded --anchor <TSS_POS>]
+  ```
+
+This automatically:
+1. Locks canonical-RC 60/20/20 splits using uniform reservoir sampling.
+2. Runs train-only `autoseed` + full-motif-norm deduplication.
+3. Trains `G_E2E` (generating the E2E feed) + `f_BB1`/`f_BB2` (if labeled).
+4. Audits all 5 generative gaps + the **Residual Black-Box Hunter** ($r_{\text{BB}} \to Y - f_{\text{bio}}$).
+5. Saves `iter_00.json`, `iter_01.json`, ..., `summary.json` and appends to [`WHITENING_SCOREBOARD.tsv`](WHITENING_SCOREBOARD.tsv).
+
+---
+
+## Step 2 — Inspect What Remains Inside the Black Box
+
+Read `iter_XX.json` and `summary.json`:
+1. **Is `Gap 1` (`Real vs keep_features`) $\gg 0.55$?**
+   - Check `syntax_test.pos_max_diff` (position-specific core-promoter / adapter base profile $\to$ order-1/order-2 position-specific background).
+   - Check `syntax_test.gc_ks` (per-sequence GC heterogeneity $\to$ GC-stratified Mixture-of-Markov).
+   - Check `audit.gap1_real_vs_keepfeat.top_pos_6mers` and `D_AI` `gradient * input` attributions on `G_E2E` feed $\to$ missing rare motifs, composite dimers, or ADM dinucleotide couplings.
+2. **Is `Gap 2` (`keep_features vs G_bio`) $\gg 0.55$?**
+   - Check pairwise spacing/orientation JS, co-occurrence MAE, affinity KS, negative-$d$ overlaps, or higher-order (3+ site) clustering / 3D steric clashes (`TFin3D` `.pfmc2`/`.admc2`).
+3. **Is `residual_hunter` still non-empty (`residual_test_r2 > 0.03` or `residual_delta_auroc > 0.015`)?**
+   - Inspect `r_BB` attributions (`critic_attributions`) on validation sequences to see which nonlinear/cooperative/positional/steric effects `f_bio` lacks.
+
+---
+
+## Step 3 — Agentically Code a New Biophysical Mechanism (Auftragstaktik)
+
+If the built-in constructor switches plateau before the black box is empty:
+1. Form a crisp mechanistic hypothesis from Step 2's diagnostics.
+2. Code the new biophysical mechanism cleanly in `adversarial_self_abstractor/` (keep `motifscan` clean; store any proposed `motifscan` patches in `motifscan_patches/`).
+3. Gate the edit **reversibly on validation splits** (`val` critic AUROC toward `0.50`, or `val` residual hunter toward `0`).
+4. Keep previous iteration snapshots untouched; commit only reproducible improvements (and log honest negative results if an idea fails).
+
+---
+
+## Step 4 — Stop & Emit Optimal Experiments
+
+Stop when either:
+- The black box is empty (`Real vs Bio` $\approx$ `E2E_ceil` $\approx 0.50$, `Gap 2` $\approx 0.50$, and `residual_hunter` $\approx 0$), **OR**
+- Remaining errors are dominated by **epistemic / data uncertainty** (`|f_BB1 - f_BB2|` high or `biophys_post_var` high).
+
+Report:
+1. Updated [`WHITENING_SCOREBOARD.tsv`](WHITENING_SCOREBOARD.tsv) progression.
+2. Extracted interpretable mechanisms & weights (motifs, ADMs, Ising $J_{AB}$, spacing/orientation potentials, TSS anchors, 3D sterics).
+3. Top ranked **Optimal Experiment Recommendations** (MPRA / STARR-seq / CAP-SELEX / fiber-SELEX designs + oligo libraries).
+4. Any remaining open walls logged with **Goal / Where I stopped / Clues / Likely unlock**.
