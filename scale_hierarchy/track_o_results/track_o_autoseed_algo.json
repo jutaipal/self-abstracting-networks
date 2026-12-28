@@ -1,0 +1,532 @@
+{
+  "elapsed_sec": 85.8,
+  "fqw_quotient": {
+    "total_syntactic": 205,
+    "n_canonical": 139
+  },
+  "stage3_discovery": {
+    "n_surviving_graphs": 122,
+    "n_unique_classes": 26,
+    "downward_fqw_bits_saved": 1072.22,
+    "rejected_incompressible": 19,
+    "rejected_overfit_null": 1,
+    "rejected_fqw_simplicity_bias": 1,
+    "n_certified": 5,
+    "n_rewiring_only": 7,
+    "rare_rec_stage3": {
+      "R1_clutter": true,
+      "R2_norm": true,
+      "R3_pair": true
+    },
+    "certified_library": [
+      {
+        "cid": 22,
+        "expr": "POOL_LSE(CONV_SHIFT(LOC_NORM(X)))",
+        "n_nodes": 3,
+        "n_aliases": 18,
+        "n_occ": 28,
+        "freq": 0.2295,
+        "p_fqw": 0.00976,
+        "enrichment_vs_fqw": 23.52,
+        "s_bits": 21.0,
+        "delta_L_bits": 379.39,
+        "s_net_per_occ": 13.55,
+        "p_emp_fqw": 0.02,
+        "p_emp_struct": 0.02,
+        "surv_vs_fail_ratio": 2.98,
+        "post_peel_lift": 0.0829
+      },
+      {
+        "cid": 25,
+        "expr": "POOL_SUM(DIFF_SCALE(LOC_NORM(X)))",
+        "n_nodes": 3,
+        "n_aliases": 14,
+        "n_occ": 22,
+        "freq": 0.1803,
+        "p_fqw": 0.00976,
+        "enrichment_vs_fqw": 18.48,
+        "s_bits": 18.5,
+        "delta_L_bits": 241.09,
+        "s_net_per_occ": 10.96,
+        "p_emp_fqw": 0.02,
+        "p_emp_struct": 0.02,
+        "surv_vs_fail_ratio": 1804.28,
+        "post_peel_lift": 0.0734
+      },
+      {
+        "cid": 54,
+        "expr": "POOL_LSE(CONV_RC(FG_MASK(X)))",
+        "n_nodes": 3,
+        "n_aliases": 7,
+        "n_occ": 8,
+        "freq": 0.0656,
+        "p_fqw": 0.00488,
+        "enrichment_vs_fqw": 13.44,
+        "s_bits": 22.5,
+        "delta_L_bits": 103.9,
+        "s_net_per_occ": 12.99,
+        "p_emp_fqw": 0.02,
+        "p_emp_struct": 0.02,
+        "surv_vs_fail_ratio": 656.74,
+        "post_peel_lift": 0.4236
+      },
+      {
+        "cid": 32,
+        "expr": "POOL_LSE(PAIR_BILINEAR(LOC_NORM(X)))",
+        "n_nodes": 3,
+        "n_aliases": 7,
+        "n_occ": 8,
+        "freq": 0.0656,
+        "p_fqw": 0.00976,
+        "enrichment_vs_fqw": 6.72,
+        "s_bits": 22.5,
+        "delta_L_bits": 103.9,
+        "s_net_per_occ": 12.99,
+        "p_emp_fqw": 0.02,
+        "p_emp_struct": 0.02,
+        "surv_vs_fail_ratio": 656.74,
+        "post_peel_lift": 0.4387
+      },
+      {
+        "cid": 103,
+        "expr": "POOL_LSE(QUAD_MOD(DIFF_SCALE(NORM_GATE(X))))",
+        "n_nodes": 4,
+        "n_aliases": 3,
+        "n_occ": 7,
+        "freq": 0.0574,
+        "p_fqw": 0.00488,
+        "enrichment_vs_fqw": 11.76,
+        "s_bits": 28.29,
+        "delta_L_bits": 122.82,
+        "s_net_per_occ": 17.55,
+        "p_emp_fqw": 0.02,
+        "p_emp_struct": 0.02,
+        "surv_vs_fail_ratio": 574.77,
+        "post_peel_lift": 0.4686
+      }
+    ]
+  },
+  "task_results": {
+    "T1_Clutter_RC": {
+      "phase_a_baseline": {
+        "auc": 0.8174,
+        "nll": 0.5345,
+        "tail95_nll": 1.5812,
+        "cat_err_85": 0.025,
+        "clutter_dlogit": 1.2785
+      },
+      "controls": {
+        "FQW_flat": {
+          "task": "T1_Clutter_RC",
+          "control": "FQW_flat",
+          "recovered": 0,
+          "rank_in_queue": 89,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.8174,
+          "nll": 0.5345,
+          "tail95_nll": 1.5812,
+          "cat_err_85": 0.025,
+          "clutter_dlogit": 1.2785
+        },
+        "Unfiltered_Lib": {
+          "task": "T1_Clutter_RC",
+          "control": "Unfiltered_Lib",
+          "recovered": 0,
+          "rank_in_queue": 9,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.8174,
+          "nll": 0.5345,
+          "tail95_nll": 1.5812,
+          "cat_err_85": 0.025,
+          "clutter_dlogit": 1.2785
+        },
+        "Freq_Prior": {
+          "task": "T1_Clutter_RC",
+          "control": "Freq_Prior",
+          "recovered": 0,
+          "rank_in_queue": 3,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.8174,
+          "nll": 0.5345,
+          "tail95_nll": 1.5812,
+          "cat_err_85": 0.025,
+          "clutter_dlogit": 1.2785
+        },
+        "No_Equiv_Rarity": {
+          "task": "T1_Clutter_RC",
+          "control": "No_Equiv_Rarity",
+          "recovered": 0,
+          "rank_in_queue": 18,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.8174,
+          "nll": 0.5345,
+          "tail95_nll": 1.5812,
+          "cat_err_85": 0.025,
+          "clutter_dlogit": 1.2785
+        },
+        "Rewiring_Only": {
+          "task": "T1_Clutter_RC",
+          "control": "Rewiring_Only",
+          "recovered": 1,
+          "rank_in_queue": 2,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(QUAD_MOD(DIFF_SCALE(NORM_GATE(X))))",
+          "auc": 0.9342,
+          "nll": 0.3133,
+          "tail95_nll": 2.4714,
+          "cat_err_85": 0.0625,
+          "clutter_dlogit": 1.281
+        },
+        "autoseed_algo": {
+          "task": "T1_Clutter_RC",
+          "control": "autoseed_algo",
+          "recovered": 1,
+          "rank_in_queue": 1,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(QUAD_MOD(DIFF_SCALE(NORM_GATE(X))))",
+          "auc": 0.9342,
+          "nll": 0.3133,
+          "tail95_nll": 2.4714,
+          "cat_err_85": 0.0625,
+          "clutter_dlogit": 1.281
+        }
+      }
+    },
+    "T2_LowNorm_Fog": {
+      "phase_a_baseline": {
+        "auc": 0.5362,
+        "nll": 0.6941,
+        "tail95_nll": 0.7462,
+        "cat_err_85": 0.0
+      },
+      "controls": {
+        "FQW_flat": {
+          "task": "T2_LowNorm_Fog",
+          "control": "FQW_flat",
+          "recovered": 0,
+          "rank_in_queue": 126,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.5362,
+          "nll": 0.6941,
+          "tail95_nll": 0.7462,
+          "cat_err_85": 0.0
+        },
+        "Unfiltered_Lib": {
+          "task": "T2_LowNorm_Fog",
+          "control": "Unfiltered_Lib",
+          "recovered": 0,
+          "rank_in_queue": 19,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.5362,
+          "nll": 0.6941,
+          "tail95_nll": 0.7462,
+          "cat_err_85": 0.0
+        },
+        "Freq_Prior": {
+          "task": "T2_LowNorm_Fog",
+          "control": "Freq_Prior",
+          "recovered": 0,
+          "rank_in_queue": 5,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(CONV_SHIFT(LOC_NORM(X)))",
+          "auc": 0.7804,
+          "nll": 0.5608,
+          "tail95_nll": 2.7614,
+          "cat_err_85": 0.125
+        },
+        "No_Equiv_Rarity": {
+          "task": "T2_LowNorm_Fog",
+          "control": "No_Equiv_Rarity",
+          "recovered": 0,
+          "rank_in_queue": 42,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.5362,
+          "nll": 0.6941,
+          "tail95_nll": 0.7462,
+          "cat_err_85": 0.0
+        },
+        "Rewiring_Only": {
+          "task": "T2_LowNorm_Fog",
+          "control": "Rewiring_Only",
+          "recovered": 1,
+          "rank_in_queue": 1,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(QUAD_MOD(DIFF_SCALE(NORM_GATE(X))))",
+          "auc": 0.8736,
+          "nll": 0.4605,
+          "tail95_nll": 1.6807,
+          "cat_err_85": 0.0417
+        },
+        "autoseed_algo": {
+          "task": "T2_LowNorm_Fog",
+          "control": "autoseed_algo",
+          "recovered": 1,
+          "rank_in_queue": 2,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(QUAD_MOD(DIFF_SCALE(NORM_GATE(X))))",
+          "auc": 0.8736,
+          "nll": 0.4605,
+          "tail95_nll": 1.6807,
+          "cat_err_85": 0.0417
+        }
+      }
+    },
+    "T3_Epistatic_Pair": {
+      "phase_a_baseline": {
+        "auc": 0.4354,
+        "nll": 0.6991,
+        "tail95_nll": 0.7774,
+        "cat_err_85": 0.0
+      },
+      "controls": {
+        "FQW_flat": {
+          "task": "T3_Epistatic_Pair",
+          "control": "FQW_flat",
+          "recovered": 0,
+          "rank_in_queue": 120,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.4354,
+          "nll": 0.6991,
+          "tail95_nll": 0.7774,
+          "cat_err_85": 0.0
+        },
+        "Unfiltered_Lib": {
+          "task": "T3_Epistatic_Pair",
+          "control": "Unfiltered_Lib",
+          "recovered": 0,
+          "rank_in_queue": 22,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.4354,
+          "nll": 0.6991,
+          "tail95_nll": 0.7774,
+          "cat_err_85": 0.0
+        },
+        "Freq_Prior": {
+          "task": "T3_Epistatic_Pair",
+          "control": "Freq_Prior",
+          "recovered": 0,
+          "rank_in_queue": 4,
+          "accepted": 1,
+          "neg_transfer": 0,
+          "chosen": "POOL_LSE(CONV_SHIFT(LOC_NORM(X)))",
+          "auc": 0.9101,
+          "nll": 0.3939,
+          "tail95_nll": 1.445,
+          "cat_err_85": 0.0208
+        },
+        "No_Equiv_Rarity": {
+          "task": "T3_Epistatic_Pair",
+          "control": "No_Equiv_Rarity",
+          "recovered": 0,
+          "rank_in_queue": 4,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.4354,
+          "nll": 0.6991,
+          "tail95_nll": 0.7774,
+          "cat_err_85": 0.0
+        },
+        "Rewiring_Only": {
+          "task": "T3_Epistatic_Pair",
+          "control": "Rewiring_Only",
+          "recovered": 0,
+          "rank_in_queue": 3,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.4354,
+          "nll": 0.6991,
+          "tail95_nll": 0.7774,
+          "cat_err_85": 0.0
+        },
+        "autoseed_algo": {
+          "task": "T3_Epistatic_Pair",
+          "control": "autoseed_algo",
+          "recovered": 0,
+          "rank_in_queue": 3,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.4354,
+          "nll": 0.6991,
+          "tail95_nll": 0.7774,
+          "cat_err_85": 0.0
+        }
+      }
+    },
+    "T4_OutOfLib_Control": {
+      "phase_a_baseline": {
+        "auc": 0.6259,
+        "nll": 0.6722,
+        "tail95_nll": 1.2286,
+        "cat_err_85": 0.0
+      },
+      "controls": {
+        "FQW_flat": {
+          "task": "T4_OutOfLib_Control",
+          "control": "FQW_flat",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        },
+        "Unfiltered_Lib": {
+          "task": "T4_OutOfLib_Control",
+          "control": "Unfiltered_Lib",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        },
+        "Freq_Prior": {
+          "task": "T4_OutOfLib_Control",
+          "control": "Freq_Prior",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        },
+        "No_Equiv_Rarity": {
+          "task": "T4_OutOfLib_Control",
+          "control": "No_Equiv_Rarity",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        },
+        "Rewiring_Only": {
+          "task": "T4_OutOfLib_Control",
+          "control": "Rewiring_Only",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        },
+        "autoseed_algo": {
+          "task": "T4_OutOfLib_Control",
+          "control": "autoseed_algo",
+          "recovered": 0,
+          "rank_in_queue": 0,
+          "accepted": 0,
+          "neg_transfer": 0,
+          "chosen": "REJECTED_KEEP_PHASE_A",
+          "auc": 0.6259,
+          "nll": 0.6722,
+          "tail95_nll": 1.2286,
+          "cat_err_85": 0.0
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "FQW_flat": {
+      "rare_recovery_rate": 0.0,
+      "mean_rank_to_rare": 111.67,
+      "mean_nll": 0.6426,
+      "mean_tail95_nll": 1.0349,
+      "mean_cat_err_85": 0.0083,
+      "t1_clutter_dlogit": 1.2785,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    },
+    "Unfiltered_Lib": {
+      "rare_recovery_rate": 0.0,
+      "mean_rank_to_rare": 16.67,
+      "mean_nll": 0.6426,
+      "mean_tail95_nll": 1.0349,
+      "mean_cat_err_85": 0.0083,
+      "t1_clutter_dlogit": 1.2785,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    },
+    "Freq_Prior": {
+      "rare_recovery_rate": 0.0,
+      "mean_rank_to_rare": 4.0,
+      "mean_nll": 0.4964,
+      "mean_tail95_nll": 1.9292,
+      "mean_cat_err_85": 0.0569,
+      "t1_clutter_dlogit": 1.2785,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    },
+    "No_Equiv_Rarity": {
+      "rare_recovery_rate": 0.0,
+      "mean_rank_to_rare": 21.33,
+      "mean_nll": 0.6426,
+      "mean_tail95_nll": 1.0349,
+      "mean_cat_err_85": 0.0083,
+      "t1_clutter_dlogit": 1.2785,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    },
+    "Rewiring_Only": {
+      "rare_recovery_rate": 0.667,
+      "mean_rank_to_rare": 2.0,
+      "mean_nll": 0.491,
+      "mean_tail95_nll": 1.6432,
+      "mean_cat_err_85": 0.0347,
+      "t1_clutter_dlogit": 1.281,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    },
+    "autoseed_algo": {
+      "rare_recovery_rate": 0.667,
+      "mean_rank_to_rare": 2.0,
+      "mean_nll": 0.491,
+      "mean_tail95_nll": 1.6432,
+      "mean_cat_err_85": 0.0347,
+      "t1_clutter_dlogit": 1.281,
+      "t4_neg_transfer": 0,
+      "t4_nll_delta": 0.0
+    }
+  }
+}
