@@ -15,3 +15,8 @@
 
 3. `2026-12-28T19:18:54Z`
 > also, naive feeding leads to catastrophic forgetting, so we need to feed the medicine with the food?
+
+4. `2026-12-28T19:21:46Z`
+> I was thinking injecting the features to the data as it is, not alternating. I know it comes at a cost, but injecting always does, no? test your fastest test and DNA test also.
+
+- **Resulting commit:** `e-to-d-translation-mission`: `7762c93` (`run_gb1_e_to_d_test.py`, `run_dna_e_to_d_test.py`, `RESULTS.md`, raw JSONs)
