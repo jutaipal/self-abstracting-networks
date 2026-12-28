@@ -1,0 +1,45 @@
+# Autoseed Generative Art & Visual Forensics (`art` branch)
+
+This branch curates the 9 print-ready (`2400×2400 @ 300 DPI`) **zero-neural-network** generative artworks produced by the **Autoseed** statistical excess-over-null discovery framework — alongside the **Visual Forensics & Compression Artifact Audit** triggered directly by human visual inspection of the prints.
+
+> **Core Artistic & Scientific Principle ("Null-Subtracted Excess Art"):**
+> Given a population of images and its exact 2D FFT phase-scrambled random twin (identical power spectrum, zero structure), Autoseed extracts only the visual invariants that occur strictly **in excess of chance** — with **zero neural network weights**.
+
+---
+
+## Gallery Catalog (`art/prints_300dpi/`, 2400×2400 @ 300 DPI)
+
+### Series I — Discrete Pure `G_autoseed` Color Prints (Track H)
+1. **[Print 1 — Tonal Amber](prints_300dpi/autoseed_cat_print_01_tonal_amber.png):** Pure `G_autoseed` part-constellation synthesis in warm amber-terracotta tonal washes.
+2. **[Print 2 — Tonal Slate](prints_300dpi/autoseed_cat_print_02_tonal_slate.png):** Pure `G_autoseed` part-constellation synthesis in cool charcoal-slate tones.
+3. **[Print 3 — Strokes Mosaic](prints_300dpi/autoseed_cat_print_03_strokes_mosaic.png):** Multi-scale discrete oriented-contour mosaic rendered from discovered `SIM(2)` PWMs.
+4. **[Print 4 — Constellation Portrait](prints_300dpi/autoseed_cat_print_04_constellation_portrait.png):** Geometric visual constellation diagram overlaying discovered facial/ear primitives.
+
+### Series II — Mallat Wavelet Scattering (`MM-MWS-AS`) Prints (Track K)
+5. **[Print 5 — Wavelet Cat Tapestry](prints_300dpi/mws_autoseed_print_05_wavelet_cat_tapestry.png):** Multi-scale Morlet wavelet orientation tapestry on warm archival linen ground.
+6. **[Print 6 — Scattering Constellation (Indigo & Gold)](prints_300dpi/mws_autoseed_print_06_scattering_constellation_indigo.png):**
+   > *"In Print 6, the glowing constellation graph hovering over the discrete scattering field is literally those discovered MM-MWS-AS invariants."*
+
+### Series III — Pure Mathematical Scattering-Mode Inversion (Tracks M & N)
+*Zero photographs, zero brushstroke filters, zero neural networks — synthesized strictly from random noise by differentiable gradient descent through exact 2nd-order Morlet Wavelet Scattering inside the null-subtracted Autoseed excess subspace, upsampled via exact bandlimited Fourier zero-padding.*
+
+7. **[Print 7 — The Platonic Excess Cat (Monochrome)](prints_300dpi/mws_autoseed_print_07_platonic_excess_cat_monochrome.png):** Pure 12-mode `MM-MWS-AS` excess-subspace inversion (`P(Cat) = 0.823` on an independent unseen 241k-param CNN, vs. `0.281` on phase-scrambled null and `0.725` on real held-out cat photos).
+8. **[Print 8 — The Platonic Excess Cat (RGB Opponent Scattering)](prints_300dpi/mws_autoseed_print_08_platonic_excess_cat_rgb.png):** Three-channel opponent-color (Luminance, Red–Green, Blue–Yellow) pure scattering-mode inversion (`P(Cat) = 0.899` on an unseen 241k-param CNN).
+9. **[Print 9 — De-Blocked Codec-Matched-Null Platonic Excess Cat](prints_300dpi/mws_autoseed_print_09_deblocked_codec_null_excess_cat.png):** Pure inversion after eliminating high-frequency JPEG/sharpness confounders via uniform `Q=75` JPEG equalization, random `0–7px` sub-block shifts, `σ = 0.9` de-blocking blur, and a strict **codec-matched de-blocked null**.
+
+---
+
+## Visual Forensics: How Inspecting the Art Caught a Real High-Frequency / Compression Vulnerability
+
+Looking at Prints 7 & 8 visually suggested that Autoseed might be picking up **JPEG compression artifacts**. A 4-part causal audit ([`compression_audit/track_n_compression_audit.png`](compression_audit/track_n_compression_audit.png), [`scale_hierarchy/run_track_n_compression_audit.py`](../scale_hierarchy/run_track_n_compression_audit.py)) separated compression shortcuts, high-frequency sensitivity, and wavelet-caustic physics:
+
+| Audit Test | Finding |
+|---|---|
+| **N1. Oxford-IIIT JPEG Metadata** | JPEG quantization-table step AUC = **`0.490`** (chance); `128×128` `8×8` DCT blockiness AUC = **`0.469`** (chance). Differential JPEG quality is **not** a label shortcut. |
+| **N2. Smoking-Gun Pure JPEG Noise** | Compressing pure structureless noise (`Q=85 → 55 → 30`) raises `8×8` blockiness (`0.999 → 1.410`) and induces weak spurious modes (`1.3× → 1.7×`, visibly boxy at `Q=30`), which drop back under a codec-matched null — an order of magnitude weaker than real cats (`7.3×–41.2×`), but nonzero at heavy compression. |
+| **N3. Causal Held-Out Interventions** | Uniform JPEG (`Q=95..30`) barely changes `MM-MWS-AS MDL` (`0.813 → 0.791`) and sub-block shifts hold (`0.802`). **However**, mild Gaussian de-blocking blur (`σ = 0.8 / 1.2`) collapses un-retrained `MM-MWS-AS MDL` (`0.813 → 0.640 → 0.472`) while `RI-MWS Raw` holds (`0.786`) — exposing genuine overfitting to finest-octave `j=0` pixel-scale sharpness! |
+| **N4. Clean De-Blocked + Codec-Null Retraining** | Retraining on JPEG-equalized, sub-block-shifted, `σ = 0.9` de-blocked images against a **codec-matched de-blocked null** still discovers **12 genuine excess modes (`15.1×`)** and recovers **`0.777` AUC** (vs `0.789` Raw). Visually, the sharp `j=0` fractal crunch of **Print 7** vanishes into the silky, broad morphogenetic folds of **Print 9** — while 100% lossless synthetic faces (`11` modes, `20.7×`, zero JPEG ever) confirm that broad undulating caustics themselves are intrinsic to 2nd-order `J=3` Morlet wavelet inversion. |
+
+### Reference Audit Figures
+- [Pure Scattering-Mode Inversion & Independent CNN Audit (`track_m_pure_mode_inversion.png`)](compression_audit/track_m_pure_mode_inversion.png)
+- [Compression Artifact Visual Forensics Audit (`track_n_compression_audit.png`)](compression_audit/track_n_compression_audit.png)
