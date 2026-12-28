@@ -53,3 +53,10 @@ M4_protein_grb2_sh3_wall2	R4_POST	A7_DegenPeel_1peel_pos	0.7853	0.8867	0.615	1.6
 M5_cold_domainome_pf00046	R4_COLD	B0_E2E_CNN	0.5118	0.7322	1.091	21.426	NA	NA	NA	NA	NA	NA	NA	46808	64	0	1	0	42.1	baseline_wins_R2_M5
 M5_cold_domainome_pf00046	R4_COLD	A7_MultiScale_1Prim_pos	0.4384	0.6682	1.163	1.947	NA	NA	NA	NA	NA	NA	NA	637	1	1	1	0	44.1	cold_negative_R2_best_MDL
 M5_cold_domainome_pf00046	R4_COLD	A7_DegenPeel_1peel_pos	0.4120	0.6623	1.178	2.308	NA	NA	NA	NA	NA	NA	NA	1437	3	2	1	0	38.0	cold_negative_R2_wall3
+M1_abstract_from_within	R5_FQW	A8_FQW_Routed_SAN	0.9081	0.9537	0.876	1.987	0.974	0.83	0.805	0.162	NA	NA	NA	361	8	3	1	1	18.0	champion_M1_blind_FQW
+M2_minimal_damage_inject	R5_FQW	A8_FQW_Routed_SAN	0.9514	0.9757	0.546	1.396	0.998	1.00	0.914	0.153	1.00	0.998	0.081	304	7	3	1	1	17.4	champion_M2_blind_FQW
+M3_real_dream_yeast_N8k	R5_FQW	A8_FQW_Routed_SAN	0.3285	0.5736	1.213	1.850	NA	NA	NA	NA	NA	NA	NA	100	2	3	1	1	29.0	blind_FQW_rc_only_100p
+M4_protein_grb2_sh3	R5_FQW	A8_FQW_Routed_SAN	0.8470	0.9205	0.445	2.494	NA	NA	NA	NA	NA	NA	NA	1221	0	3	1	1	17.2	champion_M4_beats_all_repo
+M5_domainome_pf00046	R5_FQW	A8_M5_hier_pos_only	0.4747	0.6933	1.113	2.159	NA	NA	NA	NA	NA	NA	NA	1306	0	3	1	1	28.9	ablation_step1_hier_pos
+M5_domainome_pf00046	R5_FQW	A8_M5_plus_ctx_bilinear	0.4965	0.7157	1.092	2.743	NA	NA	NA	NA	NA	NA	NA	2751	0	3	1	1	43.1	ablation_step2_ctx_bilinear
+M5_domainome_pf00046	R5_FQW	A8_FQW_Routed_SAN_full	0.5480	0.7430	1.050	2.820	NA	NA	NA	NA	NA	NA	NA	3077	0	3	1	1	70.1	champion_M5_wall3_cracked_FQW_hess_pairs

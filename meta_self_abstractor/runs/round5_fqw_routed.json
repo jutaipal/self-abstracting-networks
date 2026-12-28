@@ -1,0 +1,710 @@
+{
+  "M1_abstract_from_within": {
+    "A8_FQW_Routed_SAN": {
+      "mean": {
+        "test_r2": 0.9081,
+        "test_r2_std": 0.0058,
+        "test_r": 0.9537,
+        "test_r_std": 0.0025,
+        "test_nll": 0.8761,
+        "test_nll_std": 0.0423,
+        "mdl_bits_per_sample": 1.9866,
+        "mdl_bits_per_sample_std": 0.1487,
+        "eff_params": 361.3333,
+        "eff_params_std": 53.6304,
+        "eff_K": 8.3333,
+        "eff_K_std": 1.2472,
+        "total_params": 1811.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 17.99,
+        "wall_sec_std": 1.1413,
+        "rare_r": 0.974,
+        "rare_r_std": 0.0142,
+        "rare_rec": 0.8333,
+        "rare_rec_std": 0.1361,
+        "all_rec": 0.9167,
+        "all_rec_std": 0.078,
+        "snv_r": 0.8048,
+        "snv_r_std": 0.0451,
+        "clutter": 0.1622,
+        "clutter_std": 0.0194
+      },
+      "seeds": [
+        {
+          "test_r2": 0.9049,
+          "test_r": 0.9517,
+          "test_nll": 0.8891,
+          "mdl_bits_per_sample": 2.1487,
+          "eff_params": 433,
+          "eff_K": 10,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 19.52,
+          "rare_r": 0.9716,
+          "rare_rec": 0.8333,
+          "all_rec": 0.9375,
+          "snv_r": 0.7589,
+          "clutter": 0.1752
+        },
+        {
+          "test_r2": 0.9162,
+          "test_r": 0.9572,
+          "test_nll": 0.819,
+          "mdl_bits_per_sample": 1.7896,
+          "eff_params": 304,
+          "eff_K": 7,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 16.78,
+          "rare_r": 0.9925,
+          "rare_rec": 1.0,
+          "all_rec": 1.0,
+          "snv_r": 0.8661,
+          "clutter": 0.1348
+        },
+        {
+          "test_r2": 0.9031,
+          "test_r": 0.9521,
+          "test_nll": 0.9202,
+          "mdl_bits_per_sample": 2.0216,
+          "eff_params": 347,
+          "eff_K": 8,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 17.67,
+          "rare_r": 0.958,
+          "rare_rec": 0.6667,
+          "all_rec": 0.8125,
+          "snv_r": 0.7893,
+          "clutter": 0.1765
+        }
+      ],
+      "routes": [
+        {
+          "profile": {
+            "locality_score": 0.5146,
+            "shift_equivariance_score": 0.8024,
+            "flip_invariance_score": 0.9668,
+            "interaction_ratio": 0.1575,
+            "interaction_peak": 0.895,
+            "hessian_rank1_fit": 0.9697,
+            "hessian_sparsity": 0.9169,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        },
+        {
+          "profile": {
+            "locality_score": 0.4976,
+            "shift_equivariance_score": 0.7751,
+            "flip_invariance_score": 0.9671,
+            "interaction_ratio": 0.3681,
+            "interaction_peak": 2.1095,
+            "hessian_rank1_fit": 0.8176,
+            "hessian_sparsity": 0.809,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        },
+        {
+          "profile": {
+            "locality_score": 0.4735,
+            "shift_equivariance_score": 0.7658,
+            "flip_invariance_score": 0.9653,
+            "interaction_ratio": 0.3774,
+            "interaction_peak": 4.4297,
+            "hessian_rank1_fit": 0.9724,
+            "hessian_sparsity": 0.9802,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        }
+      ]
+    }
+  },
+  "M2_minimal_damage_inject": {
+    "A8_FQW_Routed_SAN": {
+      "mean": {
+        "test_r2": 0.9514,
+        "test_r2_std": 0.011,
+        "test_r": 0.9757,
+        "test_r_std": 0.0056,
+        "test_nll": 0.5463,
+        "test_nll_std": 0.1112,
+        "mdl_bits_per_sample": 1.3961,
+        "mdl_bits_per_sample_std": 0.1605,
+        "eff_params": 304.0,
+        "eff_params_std": 0.0,
+        "eff_K": 7.0,
+        "eff_K_std": 0.0,
+        "total_params": 1811.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 17.3767,
+        "wall_sec_std": 0.6352,
+        "rare_r": 0.9984,
+        "rare_r_std": 0.0015,
+        "rare_rec": 1.0,
+        "rare_rec_std": 0.0,
+        "all_rec": 1.0,
+        "all_rec_std": 0.0,
+        "snv_r": 0.9144,
+        "snv_r_std": 0.02,
+        "clutter": 0.1534,
+        "clutter_std": 0.0272,
+        "exc_rec": 1.0,
+        "exc_rec_std": 0.0,
+        "exc_mae": 0.0747,
+        "exc_mae_std": 0.0067,
+        "hidden_novel_r": 0.9983,
+        "hidden_novel_r_std": 0.0016,
+        "hidden_novel_rec": 1.0,
+        "hidden_novel_rec_std": 0.0,
+        "null_leak": 0.0812,
+        "null_leak_std": 0.0242
+      },
+      "seeds": [
+        {
+          "test_r2": 0.9394,
+          "test_r": 0.9695,
+          "test_nll": 0.6662,
+          "mdl_bits_per_sample": 1.5691,
+          "eff_params": 304,
+          "eff_K": 7,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 17.54,
+          "rare_r": 0.9964,
+          "rare_rec": 1.0,
+          "all_rec": 1.0,
+          "snv_r": 0.8892,
+          "clutter": 0.1653,
+          "exc_rec": 1.0,
+          "exc_mae": 0.0726,
+          "hidden_novel_r": 0.9961,
+          "hidden_novel_rec": 1.0,
+          "null_leak": 0.047
+        },
+        {
+          "test_r2": 0.9489,
+          "test_r": 0.9747,
+          "test_nll": 0.5745,
+          "mdl_bits_per_sample": 1.4369,
+          "eff_params": 304,
+          "eff_K": 7,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 16.53,
+          "rare_r": 0.9998,
+          "rare_rec": 1.0,
+          "all_rec": 1.0,
+          "snv_r": 0.916,
+          "clutter": 0.1157,
+          "exc_rec": 1.0,
+          "exc_mae": 0.0677,
+          "hidden_novel_r": 0.9997,
+          "hidden_novel_rec": 1.0,
+          "null_leak": 0.0971
+        },
+        {
+          "test_r2": 0.966,
+          "test_r": 0.983,
+          "test_nll": 0.3982,
+          "mdl_bits_per_sample": 1.1824,
+          "eff_params": 304,
+          "eff_K": 7,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 18.06,
+          "rare_r": 0.9991,
+          "rare_rec": 1.0,
+          "all_rec": 1.0,
+          "snv_r": 0.9381,
+          "clutter": 0.1791,
+          "exc_rec": 1.0,
+          "exc_mae": 0.0837,
+          "hidden_novel_r": 0.999,
+          "hidden_novel_rec": 1.0,
+          "null_leak": 0.0996
+        }
+      ],
+      "routes": [
+        {
+          "profile": {
+            "locality_score": 0.5146,
+            "shift_equivariance_score": 0.8024,
+            "flip_invariance_score": 0.9668,
+            "interaction_ratio": 0.1575,
+            "interaction_peak": 0.895,
+            "hessian_rank1_fit": 0.9697,
+            "hessian_sparsity": 0.9169,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        },
+        {
+          "profile": {
+            "locality_score": 0.4976,
+            "shift_equivariance_score": 0.7751,
+            "flip_invariance_score": 0.9671,
+            "interaction_ratio": 0.3681,
+            "interaction_peak": 2.1095,
+            "hessian_rank1_fit": 0.8176,
+            "hessian_sparsity": 0.809,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        },
+        {
+          "profile": {
+            "locality_score": 0.4735,
+            "shift_equivariance_score": 0.7658,
+            "flip_invariance_score": 0.9653,
+            "interaction_ratio": 0.3774,
+            "interaction_peak": 4.4297,
+            "hessian_rank1_fit": 0.9724,
+            "hessian_sparsity": 0.9802,
+            "bg_active_frac": 1.0
+          },
+          "route": {
+            "rc_equivariant": true,
+            "use_pos": false,
+            "use_ctx_bilinear": false,
+            "n_peels": 2,
+            "hessian_pairs": []
+          }
+        }
+      ]
+    }
+  },
+  "M3_real_dream_yeast_N8k": {
+    "A8_FQW_Routed_SAN": {
+      "mean": {
+        "test_r2": 0.3285,
+        "test_r2_std": 0.0043,
+        "test_r": 0.5736,
+        "test_r_std": 0.0035,
+        "test_nll": 1.2129,
+        "test_nll_std": 0.0033,
+        "mdl_bits_per_sample": 1.8498,
+        "mdl_bits_per_sample_std": 0.0157,
+        "eff_params": 100.0,
+        "eff_params_std": 11.0,
+        "eff_K": 2.5,
+        "eff_K_std": 0.5,
+        "total_params": 1811.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 28.985,
+        "wall_sec_std": 3.185
+      },
+      "seeds": [
+        {
+          "test_r2": 0.3241,
+          "test_r": 0.57,
+          "test_nll": 1.2162,
+          "mdl_bits_per_sample": 1.8656,
+          "eff_params": 111,
+          "eff_K": 3,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 32.17
+        },
+        {
+          "test_r2": 0.3328,
+          "test_r": 0.5771,
+          "test_nll": 1.2096,
+          "mdl_bits_per_sample": 1.8341,
+          "eff_params": 89,
+          "eff_K": 2,
+          "total_params": 1811,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 25.8
+        }
+      ],
+      "fqw": {
+        "elapsed_s": 10.58,
+        "profile": {
+          "locality_score": 0.25,
+          "shift_equivariance_score": 0.5165,
+          "flip_invariance_score": 0.7427,
+          "interaction_ratio": 0.2794,
+          "interaction_peak": 2.1007,
+          "hessian_rank1_fit": 0.771,
+          "hessian_sparsity": 0.9806,
+          "bg_active_frac": 1.0
+        },
+        "route": {
+          "rc_equivariant": true,
+          "use_pos": false,
+          "use_ctx_bilinear": false,
+          "n_peels": 2,
+          "hessian_pairs": []
+        }
+      }
+    }
+  },
+  "M4_protein_grb2_sh3": {
+    "A8_FQW_Routed_SAN": {
+      "mean": {
+        "test_r2": 0.847,
+        "test_r2_std": 0.0011,
+        "test_r": 0.9205,
+        "test_r_std": 0.0006,
+        "test_nll": 0.4453,
+        "test_nll_std": 0.0038,
+        "mdl_bits_per_sample": 2.4939,
+        "mdl_bits_per_sample_std": 0.0954,
+        "eff_params": 1221.5,
+        "eff_params_std": 66.5,
+        "eff_K": 0.0,
+        "eff_K_std": 0.0,
+        "total_params": 11649.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 17.19,
+        "wall_sec_std": 3.35
+      },
+      "seeds": [
+        {
+          "test_r2": 0.8482,
+          "test_r": 0.9211,
+          "test_nll": 0.4415,
+          "mdl_bits_per_sample": 2.5893,
+          "eff_params": 1288,
+          "eff_K": 0,
+          "total_params": 11649,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 20.54
+        },
+        {
+          "test_r2": 0.8459,
+          "test_r": 0.9199,
+          "test_nll": 0.4491,
+          "mdl_bits_per_sample": 2.3986,
+          "eff_params": 1155,
+          "eff_K": 0,
+          "total_params": 11649,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 13.84
+        }
+      ],
+      "fqw": {
+        "elapsed_s": 6.18,
+        "profile": {
+          "locality_score": 0.6944,
+          "shift_equivariance_score": 0.2895,
+          "flip_invariance_score": 0.2067,
+          "interaction_ratio": 2.5131,
+          "interaction_peak": 30.6471,
+          "hessian_rank1_fit": 0.763,
+          "hessian_sparsity": 0.8858,
+          "bg_active_frac": 0.8393
+        },
+        "route": {
+          "rc_equivariant": false,
+          "use_pos": true,
+          "use_ctx_bilinear": true,
+          "n_peels": 1,
+          "hessian_pairs": []
+        }
+      }
+    }
+  },
+  "M5_domainome_pf00046": {
+    "fqw": {
+      "elapsed_s": 5.98,
+      "profile": {
+        "locality_score": 0.2899,
+        "shift_equivariance_score": 0.0951,
+        "flip_invariance_score": 0.1903,
+        "interaction_ratio": 1.3287,
+        "interaction_peak": 5.3333,
+        "hessian_rank1_fit": 0.9792,
+        "hessian_sparsity": 0.624,
+        "bg_active_frac": 0.7321
+      },
+      "route": {
+        "rc_equivariant": false,
+        "use_pos": true,
+        "use_ctx_bilinear": true,
+        "n_peels": 1,
+        "hessian_pairs": [
+          [
+            5,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            5,
+            28
+          ],
+          [
+            6,
+            28
+          ],
+          [
+            8,
+            28
+          ],
+          [
+            4,
+            28
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            9,
+            28
+          ]
+        ]
+      }
+    },
+    "A8_M5_hier_pos_only": {
+      "mean": {
+        "test_r2": 0.4747,
+        "test_r2_std": 0.0038,
+        "test_r": 0.6933,
+        "test_r_std": 0.002,
+        "test_nll": 1.1127,
+        "test_nll_std": 0.0025,
+        "mdl_bits_per_sample": 2.1592,
+        "mdl_bits_per_sample_std": 0.0184,
+        "eff_params": 1306.0,
+        "eff_params_std": 52.0,
+        "eff_K": 0.0,
+        "eff_K_std": 0.0,
+        "total_params": 19925.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 28.885,
+        "wall_sec_std": 0.225
+      },
+      "seeds": [
+        {
+          "test_r2": 0.4785,
+          "test_r": 0.6953,
+          "test_nll": 1.1102,
+          "mdl_bits_per_sample": 2.1776,
+          "eff_params": 1358,
+          "eff_K": 0,
+          "total_params": 19925,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 28.66
+        },
+        {
+          "test_r2": 0.4708,
+          "test_r": 0.6913,
+          "test_nll": 1.1152,
+          "mdl_bits_per_sample": 2.1408,
+          "eff_params": 1254,
+          "eff_K": 0,
+          "total_params": 19925,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 29.11
+        }
+      ]
+    },
+    "A8_M5_plus_ctx_bilinear": {
+      "mean": {
+        "test_r2": 0.4965,
+        "test_r2_std": 0.0657,
+        "test_r": 0.7157,
+        "test_r_std": 0.0349,
+        "test_nll": 1.0922,
+        "test_nll_std": 0.0565,
+        "mdl_bits_per_sample": 2.7426,
+        "mdl_bits_per_sample_std": 0.0694,
+        "eff_params": 2751.5,
+        "eff_params_std": 28.5,
+        "eff_K": 0.0,
+        "eff_K_std": 0.0,
+        "total_params": 22074.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 43.115,
+        "wall_sec_std": 4.225
+      },
+      "seeds": [
+        {
+          "test_r2": 0.4308,
+          "test_r": 0.6808,
+          "test_nll": 1.1486,
+          "mdl_bits_per_sample": 2.812,
+          "eff_params": 2723,
+          "eff_K": 0,
+          "total_params": 22074,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 47.34
+        },
+        {
+          "test_r2": 0.5621,
+          "test_r": 0.7506,
+          "test_nll": 1.0357,
+          "mdl_bits_per_sample": 2.6732,
+          "eff_params": 2780,
+          "eff_K": 0,
+          "total_params": 22074,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 38.89
+        }
+      ]
+    },
+    "A8_FQW_Routed_SAN_full": {
+      "mean": {
+        "test_r2": 0.548,
+        "test_r2_std": 0.0099,
+        "test_r": 0.743,
+        "test_r_std": 0.006,
+        "test_nll": 1.05,
+        "test_nll_std": 0.0065,
+        "mdl_bits_per_sample": 2.8198,
+        "mdl_bits_per_sample_std": 0.0479,
+        "eff_params": 3077.0,
+        "eff_params_std": 91.0,
+        "eff_K": 0.0,
+        "eff_K_std": 0.0,
+        "total_params": 25075.0,
+        "total_params_std": 0.0,
+        "K_loop": 3.0,
+        "K_loop_std": 0.0,
+        "S_outer": 1.0,
+        "S_outer_std": 0.0,
+        "N_aux": 1.0,
+        "N_aux_std": 0.0,
+        "wall_sec": 70.115,
+        "wall_sec_std": 5.255
+      },
+      "seeds": [
+        {
+          "test_r2": 0.5381,
+          "test_r": 0.737,
+          "test_nll": 1.0565,
+          "mdl_bits_per_sample": 2.8678,
+          "eff_params": 3168,
+          "eff_K": 0,
+          "total_params": 25075,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 64.86
+        },
+        {
+          "test_r2": 0.5579,
+          "test_r": 0.7491,
+          "test_nll": 1.0435,
+          "mdl_bits_per_sample": 2.7719,
+          "eff_params": 2986,
+          "eff_K": 0,
+          "total_params": 25075,
+          "K_loop": 3,
+          "S_outer": 1,
+          "N_aux": 1,
+          "wall_sec": 75.37
+        }
+      ]
+    }
+  }
+}
