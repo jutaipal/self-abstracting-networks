@@ -23,8 +23,10 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from .algo_library_eki import build_algo_library_eki_priors
 from .eki import EKIPrior, evaluate_eki_prior
-from .fqw_engine import FQWSkeleton, discover_abstraction_fqw, fit_fqw_skeleton
+from .fqw_engine import FQWOperator, FQWSkeleton, discover_abstraction_fqw, fit_fqw_skeleton
+from .hierarchical_fqw import run_hierarchical_fqw_round
 
 
 def _compute_continuous_ai_advantage(y, pred_bio, pred_ai, tau: float | None = None) -> np.ndarray:
@@ -37,24 +39,160 @@ def _compute_continuous_ai_advantage(y, pred_bio, pred_ai, tau: float | None = N
     return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
 
 
+class LatentEnergyTermWrapper(nn.Module):
+    """Wraps a nonlinear envelope module (`sigmoid`) so subsequent FQW-JTH / EKI terms can
+    compose directly INSIDE the latent free energy:
+        y = y_shift + y_scale * sigmoid(base_latent(X) + sum_k delta_E_k(X))
+    instead of only additively outside the nonlinearity!
+    """
+
+    def __init__(self, base_module: nn.Module):
+        super().__init__()
+        self.base_module = base_module
+        self.latent_terms = nn.ModuleList()
+        # Extract initial affine link parameters from FQWOperator or EKITwoStateBoltzmannDelta
+        dev = next(base_module.parameters()).device
+        y_sc = float(getattr(base_module, "gate_scale", getattr(base_module, "y_span", torch.tensor(1.0))).detach().item())
+        y_sh = float(getattr(base_module, "gate_shift", getattr(base_module, "y_lo", torch.tensor(0.0))).detach().item())
+        self.y_scale = nn.Parameter(torch.tensor([y_sc], dtype=torch.float32, device=dev))
+        self.y_shift = nn.Parameter(torch.tensor([y_sh], dtype=torch.float32, device=dev))
+
+    def base_latent_energy(self, X: torch.Tensor) -> torch.Tensor:
+        """Compute pre-sigmoid latent free energy eta_0(X) from the base envelope module."""
+        m = self.base_module
+        if isinstance(m, FQWOperator) and m.sk.gate == "sigmoid":
+            # Temporarily read pre-sigmoid z = out_scale * raw + out_bias
+            if m.sk.scope == "global" or (m.sk.symmetry == "none" and m.sk.scope in ("w1", "local_w")):
+                s = (X * m.W_pos[None, :, :]).sum(dim=1, keepdim=True)
+                raw = m._pool(s).squeeze(-1)
+                return m.out_scale * raw + m.out_bias
+        if hasattr(m, "ddg") and hasattr(m, "dg0"):
+            return -(m.dg0 + (X * m.ddg[None]).sum(dim=(1, 2)))
+        # Generic safe inverse-sigmoid recovery
+        y0 = m(X).squeeze(-1)
+        p = torch.clamp((y0 - self.y_shift.detach()) / (self.y_scale.detach().sign() * self.y_scale.detach().abs().clamp(min=1e-4)), 1e-4, 1.0 - 1e-4)
+        return torch.log(p / (1.0 - p))
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        eta = self.base_latent_energy(X)
+        for lt in self.latent_terms:
+            e_add = lt(X)
+            if e_add.ndim > 1:
+                e_add = e_add.squeeze(-1)
+            eta = eta + e_add
+        eta = torch.clamp(eta, -12.0, 12.0)
+        return self.y_shift + self.y_scale * torch.sigmoid(eta)
+
+
+def fit_latent_energy_candidate(
+    envelope: LatentEnergyTermWrapper,
+    delta_module: nn.Module,
+    X_tr: torch.Tensor,
+    y_tr: torch.Tensor,
+    X_va: torch.Tensor,
+    y_va: torch.Tensor,
+    weights_tr: torch.Tensor | None = None,
+    steps: int = 220,
+    lr: float = 0.04,
+) -> tuple[nn.Module, float, dict]:
+    """Fit a new candidate `delta_module` INSIDE `envelope`'s latent free energy
+    `y = y_shift + y_scale * sigmoid(eta_base(X) + delta_module(X))` (base frozen)."""
+    dev = X_tr.device
+    N_tr = X_tr.shape[0]
+    w_t = (
+        torch.ones(N_tr, device=dev) / float(N_tr)
+        if weights_tr is None
+        else (weights_tr / torch.clamp(weights_tr.sum(), min=1e-9))
+    )
+    delta_module = delta_module.to(dev)
+    with torch.no_grad():
+        eta_tr = envelope.base_latent_energy(X_tr)
+        for lt in envelope.latent_terms:
+            eta_tr = eta_tr + lt(X_tr).squeeze(-1)
+        eta_va = envelope.base_latent_energy(X_va)
+        for lt in envelope.latent_terms:
+            eta_va = eta_va + lt(X_va).squeeze(-1)
+
+    y_sc = envelope.y_scale.detach().clone().requires_grad_(True)
+    y_sh = envelope.y_shift.detach().clone().requires_grad_(True)
+    opt = torch.optim.Adam(list(delta_module.parameters()) + [y_sc, y_sh], lr=lr)
+    for _ in range(steps):
+        opt.zero_grad(set_to_none=True)
+        de = delta_module(X_tr).squeeze(-1)
+        pred = y_sh + y_sc * torch.sigmoid(torch.clamp(eta_tr + de, -12.0, 12.0))
+        reg = 5e-4 * sum((p ** 2).mean() for p in delta_module.parameters())
+        loss = (w_t * ((pred - y_tr) ** 2)).sum() + reg
+        loss.backward()
+        opt.step()
+
+    delta_module.eval()
+    with torch.no_grad():
+        de_va = delta_module(X_va).squeeze(-1)
+        va_pred = y_sh + y_sc * torch.sigmoid(torch.clamp(eta_va + de_va, -12.0, 12.0))
+        k_eff = 0
+        for p in delta_module.parameters():
+            if p.requires_grad:
+                thr = 0.03 * float(p.abs().max().item() + 1e-8)
+                k_eff += int((p.abs() > thr).sum().item())
+        k_eff = max(2, k_eff)
+    return delta_module, float(y_sc.detach().item()), {
+        "y_shift": float(y_sh.detach().item()),
+        "va_pred": va_pred,
+        "k_eff": k_eff,
+    }
+
+
 class ComposedAbstractionModel(nn.Module):
-    """Additive composition of accepted interpretable terms from SIMPLE / FQW-JTH / EKI,
-    preserving full provenance (`source`, `name`, `k_eff`, `extracted_pfm`) for every term."""
+    """Composition of accepted interpretable terms from SIMPLE / FQW-JTH / EKI / HIERARCHICAL_FQW / ALGO_EKI,
+    supporting BOTH additive output composition AND latent-energy composition inside a nonlinear
+    Boltzmann sigmoid envelope, with full provenance for every term."""
 
     def __init__(self, base_mean: float = 0.0):
         super().__init__()
         self.base_mean = float(base_mean)
         self.terms = nn.ModuleList()
         self.term_meta: list[dict] = []
+        self.latent_envelope_idx: int | None = None
 
     def add_term(self, module: nn.Module, meta: dict):
-        self.terms.append(module)
-        self.term_meta.append(dict(meta))
+        # Auto-wrap the first nonlinear sigmoid envelope so later terms can compose INSIDE its latent energy!
+        is_sig_env = (
+            self.latent_envelope_idx is None
+            and (
+                (isinstance(module, FQWOperator) and module.sk.gate == "sigmoid")
+                or (hasattr(module, "ddg") and hasattr(module, "dg0"))
+            )
+        )
+        if is_sig_env:
+            wrapped = LatentEnergyTermWrapper(module)
+            self.latent_envelope_idx = len(self.terms)
+            self.terms.append(wrapped)
+            m2 = dict(meta)
+            m2["is_latent_envelope"] = True
+            self.term_meta.append(m2)
+        else:
+            self.terms.append(module)
+            self.term_meta.append(dict(meta))
+
+    def add_latent_energy_term(self, delta_module: nn.Module, y_scale: float, y_shift: float, meta: dict):
+        assert self.latent_envelope_idx is not None
+        env = self.terms[self.latent_envelope_idx]
+        env.latent_terms.append(delta_module)
+        with torch.no_grad():
+            env.y_scale.fill_(float(y_scale))
+            env.y_shift.fill_(float(y_shift))
+        m2 = dict(meta)
+        m2["composed_in_latent_energy"] = True
+        self.term_meta.append(m2)
 
     def remove_term(self, idx: int):
         new_terms = nn.ModuleList([m for i, m in enumerate(self.terms) if i != idx])
         self.terms = new_terms
         self.term_meta.pop(idx)
+        if self.latent_envelope_idx == idx:
+            self.latent_envelope_idx = None
+        elif self.latent_envelope_idx is not None and idx < self.latent_envelope_idx:
+            self.latent_envelope_idx -= 1
 
     def forward(self, X: torch.Tensor) -> torch.Tensor:
         out = torch.full((X.shape[0],), self.base_mean, device=X.device, dtype=X.dtype)
@@ -218,43 +356,50 @@ def run_mixed_self_abstraction(
     schedule: tuple[str, ...] = ("simple", "fqw_jth", "eki", "fqw_jth"),
     fqw_tier: str = "standard",
     escalate_fqw_to_expanded: bool = False,
+    compose_in_latent_energy: bool = True,
+    algo_library_priors: list[EKIPrior] | None = None,
+    algo_involution: tuple[int, ...] | None = None,
+    pool_stride_l2: int = 4,
     local_w: int = 8,
     min_mdl_gain_bits: float = 0.02,
     max_round_seconds: float | None = None,
     compress_at_end: bool = True,
     seed: int = 0,
 ) -> dict:
-    """Unified multi-round self-abstraction supporting pure `SIMPLE`, pure `FQW-JTH`, pure `EKI`,
-    or `MIXED` schedules with continuous AI-advantage weighting, reversible MDL gating,
-    per-term provenance, and downward MDL compression.
-
-    Examples:
-      - Pure zero-prior brute-force: `schedule=("simple", "fqw_jth", "fqw_jth")`
-      - Pure EKI (human/LLM):        `schedule=("simple", "eki", "eki")`
-      - Recommended Mixed:           `schedule=("simple", "fqw_jth", "eki", "fqw_jth")`
-      - Fast / slow-task mode:       `fqw_tier="fast", max_round_seconds=10.0`
+    """Unified multi-round 3-scale self-abstraction supporting:
+      - `simple`           : Tier 0 fast global composition peel
+      - `fqw_jth`          : Tier 1 zero-prior FQW-JTH (`fast` | `standard` | `expanded`)
+      - `hierarchical_fqw` : Scale 2 Hierarchical FQW on coarse-grained Level-1 averages `Z_L2`
+      - `eki`              : Tier 2 soft revisable Human/LLM `EKIPrior` injection
+      - `algo_eki`         : Scale 3 algorithm-mined `EKI:algo_library` (Grand-Canonical Order-1,
+                             Orthogonal Order-2 Lag, Spectral FFT, Hierarchical Low-Rank Contacts)
+    Plus optional **Latent-Energy Composition** (`compose_in_latent_energy=True`) allowing
+    subsequent terms to compose directly INSIDE a discovered Boltzmann sigmoid envelope!
     """
     t_start = time.perf_counter()
-    N_tr = X_tr.shape[0]
+    N_tr, C_in, L_in = X_tr.shape
     composed = ComposedAbstractionModel(base_mean=float(torch.mean(y_tr).item())).to(X_tr.device)
 
     with torch.no_grad():
         ai_tr_pred = blackbox_fn(X_tr).squeeze(-1).cpu().numpy()
         y_tr_np = y_tr.cpu().numpy()
         cur_stats = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr)
+
     history = [{"round": 0, "tier": "init_mean", "accepted": True, **cur_stats}]
     used_priors: set[str] = set()
     fqw_rounds_done = 0
+    last_hess_pairs: list[tuple[int, int]] = []
 
     for r_idx, tier in enumerate(schedule, start=1):
         t_r = time.perf_counter()
-        # Continuous per-example AI-advantage weight w_adv(x_i) on current residual!
         with torch.no_grad():
             bio_tr_np = composed(X_tr).cpu().numpy()
         w_adv_np = _compute_continuous_ai_advantage(y_tr_np, bio_tr_np, ai_tr_pred)
         w_adv_t = torch.from_numpy(w_adv_np.astype(np.float32)).to(X_tr.device)
 
         cand = None
+        latent_cand_pack = None
+
         if tier == "simple":
             cand = run_simple_round(composed, X_tr, y_tr, X_va, y_va, weights_tr=w_adv_t, seed=seed + r_idx)
         elif tier == "fqw_jth":
@@ -265,61 +410,160 @@ def run_mixed_self_abstraction(
                 max_seconds=max_round_seconds, seed=seed + 13 * r_idx,
             )
             fqw_rounds_done += 1
-        elif tier == "eki":
+            hp = cand.get("fqw_meta", {}).get("geometry_profile", {}).get("top_hessian_pairs", [])
+            if hp:
+                last_hess_pairs = [tuple(p) for p in hp]
+        elif tier == "hierarchical_fqw":
+            with torch.no_grad():
+                res_tr = y_tr - composed(X_tr)
+                res_va = y_va - composed(X_va)
+            cand = run_hierarchical_fqw_round(
+                list(composed.terms), X_tr, res_tr, X_va, res_va,
+                weights_tr=w_adv_t, pool_stride=pool_stride_l2, seed=seed + 23 * r_idx,
+            )
+        elif tier in ("eki", "algo_eki"):
+            priors_use = (
+                list(eki_priors or [])
+                if tier == "eki"
+                else (
+                    list(algo_library_priors)
+                    if algo_library_priors is not None
+                    else build_algo_library_eki_priors(
+                        C=C_in, L=L_in, contact_pairs=last_hess_pairs or None,
+                        involution=algo_involution, local_w=local_w,
+                    )
+                )
+            )
             cand = run_eki_round(
-                composed, eki_priors or [], X_tr, y_tr, X_va, y_va,
+                composed, priors_use, X_tr, y_tr, X_va, y_va,
                 weights_tr=w_adv_t, used_prior_names=used_priors, seed=seed + 17 * r_idx,
             )
-        else:
-            raise ValueError(f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', or 'eki'")
 
-        if cand is None:
+            # Latent-Energy Composition check: if a nonlinear sigmoid envelope is active, ALSO try
+            # composing each unused custom/contact EKI prior directly INSIDE the latent free energy!
+            if compose_in_latent_energy and composed.latent_envelope_idx is not None:
+                env = composed.terms[composed.latent_envelope_idx]
+                with torch.no_grad():
+                    other_tr = composed(X_tr) - env(X_tr)
+                    other_va = composed(X_va) - env(X_va)
+                y_env_tr = y_tr - other_tr
+                y_env_va = y_va - other_va
+                best_lat_mdl = float("inf")
+                for p_i, pr in enumerate(priors_use):
+                    if pr.name in used_priors or pr.kind not in ("custom_module", "contact_pairs"):
+                        continue
+                    torch.manual_seed(seed + 31 * r_idx + p_i)
+                    if pr.kind == "custom_module":
+                        d_mod = pr.payload(C_in, L_in) if callable(pr.payload) else pr.payload
+                    else:
+                        from .algo_library_eki import HierarchicalPairwiseContactModule
+                        d_mod = HierarchicalPairwiseContactModule(C_in, L_in, pairs=list(pr.payload), rank=2)
+                    d_fit, y_sc, info_lat = fit_latent_energy_candidate(
+                        env, d_mod, X_tr, y_env_tr, X_va, y_env_va, weights_tr=w_adv_t, steps=220, lr=0.04
+                    )
+                    st_lat = _mdl_score(
+                        y_va, other_va + info_lat["va_pred"],
+                        composed.total_k_eff() + int(info_lat["k_eff"]), N_tr,
+                    )
+                    if st_lat["mdl_bits"] < best_lat_mdl:
+                        best_lat_mdl = st_lat["mdl_bits"]
+                        latent_cand_pack = {
+                            "delta_mod": d_fit,
+                            "y_scale": y_sc,
+                            "y_shift": info_lat["y_shift"],
+                            "stats": st_lat,
+                            "k_eff": int(info_lat["k_eff"]),
+                            "name": f"LatentEKI:{pr.name}",
+                            "prior_name": pr.name,
+                            "source": f"{pr.source}[latent_energy]",
+                            "citation": pr.citation,
+                        }
+        else:
+            raise ValueError(
+                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'eki', or 'algo_eki'"
+            )
+
+        if cand is None and latent_cand_pack is None:
             history.append({
                 "round": r_idx, "tier": tier, "accepted": False, "reason": "no_candidate",
                 "elapsed_s": round(time.perf_counter() - t_r, 3), **cur_stats,
             })
             continue
 
-        # Reversible MDL gate on joint composed model (using adaptive selection surcharge!)
+        # Reversible MDL gate: pick strictly better between output-additive cand and latent-energy cand!
         sel_margin = max(min_mdl_gain_bits, 0.01 * math.log2(2.0 + r_idx))
-        trial_stats = _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
+        trial_stats_out = (
+            _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
+            if cand is not None else None
+        )
+        use_latent = (
+            latent_cand_pack is not None
+            and (trial_stats_out is None or latent_cand_pack["stats"]["mdl_bits"] < trial_stats_out["mdl_bits"])
+        )
+
+        if use_latent:
+            trial_stats = latent_cand_pack["stats"]
+            cand_name = latent_cand_pack["name"]
+            cand_source = latent_cand_pack["source"]
+        else:
+            trial_stats = trial_stats_out
+            cand_name = cand["name"]
+            cand_source = cand.get("source", tier)
+
         mdl_gain = cur_stats["mdl_bits"] - trial_stats["mdl_bits"]
         accepted = mdl_gain > sel_margin
 
         entry = {
             "round": r_idx,
             "tier": tier,
-            "source": cand.get("source", tier),
-            "candidate_name": cand["name"],
+            "source": cand_source,
+            "candidate_name": cand_name,
+            "composed_in_latent_energy": bool(use_latent),
             "accepted": bool(accepted),
             "mdl_gain_bits": round(float(mdl_gain), 4),
             "sel_margin_bits": round(float(sel_margin), 4),
             "elapsed_s": round(time.perf_counter() - t_r, 3),
         }
-        if "fqw_meta" in cand:
+        if cand is not None and "fqw_meta" in cand:
             entry["fqw_meta"] = cand["fqw_meta"]
-        if "eki_candidates_evaluated" in cand:
+        if cand is not None and "eki_candidates_evaluated" in cand:
             entry["eki_candidates_evaluated"] = cand["eki_candidates_evaluated"]
 
         if accepted:
-            composed.add_term(cand["model"], {
-                "round": r_idx,
-                "name": cand["name"],
-                "source": cand.get("source", tier),
-                "k_eff": int(cand["k_eff"]),
-                "extracted_pfm": cand.get("extracted_pfm"),
-                "prior_name": cand.get("prior_name"),
-                "citation": cand.get("citation"),
-            })
-            if cand.get("prior_name"):
-                used_priors.add(cand["prior_name"])
+            if use_latent:
+                composed.add_latent_energy_term(
+                    latent_cand_pack["delta_mod"],
+                    latent_cand_pack["y_scale"],
+                    latent_cand_pack["y_shift"],
+                    {
+                        "round": r_idx,
+                        "name": latent_cand_pack["name"],
+                        "source": latent_cand_pack["source"],
+                        "k_eff": int(latent_cand_pack["k_eff"]),
+                        "prior_name": latent_cand_pack["prior_name"],
+                        "citation": latent_cand_pack["citation"],
+                    },
+                )
+                used_priors.add(latent_cand_pack["prior_name"])
+            else:
+                composed.add_term(cand["model"], {
+                    "round": r_idx,
+                    "name": cand["name"],
+                    "source": cand.get("source", tier),
+                    "k_eff": int(cand["k_eff"]),
+                    "extracted_pfm": cand.get("extracted_pfm"),
+                    "prior_name": cand.get("prior_name"),
+                    "citation": cand.get("citation"),
+                })
+                if cand.get("prior_name"):
+                    used_priors.add(cand["prior_name"])
             cur_stats = trial_stats
         entry.update(cur_stats)
         history.append(entry)
 
-    # Optional downward MDL compression pass: prune any term whose removal improves/preserves MDL
+    # Optional downward MDL compression pass (only prune top-level additive terms when >1)
     pruned_terms = []
-    if compress_at_end and len(composed.terms) > 1:
+    if compress_at_end and len(composed.terms) > 1 and len(composed.terms) == len(composed.term_meta):
         improved = True
         while improved and len(composed.terms) > 1:
             improved = False
@@ -340,7 +584,7 @@ def run_mixed_self_abstraction(
         "fqw_tier": fqw_tier,
         "final_stats": cur_stats,
         "total_elapsed_s": round(time.perf_counter() - t_start, 3),
-        "n_accepted_terms": len(composed.terms),
+        "n_accepted_terms": len(composed.term_meta),
         "pruned_terms": pruned_terms,
         "term_provenance": [
             {k: v for k, v in m.items() if k != "extracted_pfm"}

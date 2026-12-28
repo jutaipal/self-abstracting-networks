@@ -94,3 +94,5 @@ Per `AGENTS.md`, verbatim user prompts that guided this branch:
 40. > OK, can we now try on the same example as before, the DMS? with all modes separately, use the previous results as the oracle for EKI
 
 41. > OK, please merge, is the idea of the other operators that they can run on larger matrices than the wolfram? and can we take something from graph autoseed? hierarchical wolfram on averages, or just mining commonly used algorithms to implant the versions that are too large for the FQW
+
+42. > OK, please add this
