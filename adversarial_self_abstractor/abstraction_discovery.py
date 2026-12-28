@@ -378,7 +378,7 @@ def rank_abstraction_skeletons(profile: dict, skeletons=CANONICAL_SKELETONS) -> 
             0.45 * (1.0 - has_inter) + 0.35 * (1.0 - shf) + 0.20 * (1.0 - loc)
         ),
         "global_nonlinear_rank1_envelope": (
-            0.45 * has_inter + 0.45 * r1 * (1.0 - sp) + 0.10 * (1.0 - shf)
+            0.35 * has_inter + 0.35 * r1 * (1.0 - sp) + 0.25 * (1.0 - loc) + 0.05 * (1.0 - shf)
         ),
         "sparse_pairwise_interaction": (
             0.45 * has_inter + 0.45 * sp * (1.0 - 0.5 * r1) + 0.10 * (1.0 - shf)
