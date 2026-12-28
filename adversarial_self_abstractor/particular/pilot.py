@@ -3,10 +3,10 @@ import csv
 import sys
 from time import perf_counter
 import numpy as np
-from solver import search, signatures, confirm, design, update
+from solver import exact_p, search, signatures, confirm, design, update
 
 P, N, V, POOL = 32, 32, 16, 64
-SEEDS = range(281201, 281457)
+SEEDS = range(282201, 282457)
 
 
 def bits(rng, n):
@@ -33,10 +33,10 @@ def trial(seed, condition):
     v, r = sample(valid, V)
     pair, slope = search(x, y)
     marginal, _ = search(x, y, keep=4)
-    z, pairs, slopes = confirm(pair, slope, x, v, r)
+    p, pairs, slopes = confirm(pair, slope, x, v, r)
     enc = lambda t: '-'.join(map(str, t))
     row = dict(seed=seed, case=condition, truth=enc(true) if condition in ('free','alias') else '',
-               top=enc(pair), marginal=enc(marginal), slope=slope, z=z,
+               top=enc(pair), marginal=enc(marginal), slope=slope, p=p,
                accepted=int(bool(pairs)), aliases='|'.join(map(enc, pairs)))
     if condition in ('null', 'perm'):
         return row
@@ -70,6 +70,9 @@ def trial(seed, condition):
 
 
 def checks():
+    assert exact_p(np.array([-1,-1,1,1]), np.arange(4)) == 1/6
+    assert exact_p(np.ones(4), np.arange(4)) == 1
+    assert exact_p(np.array([-1,-1,1,1]), np.ones(4)) == 1
     for seed in list(SEEDS)[:10]:
         rng = np.random.default_rng(seed)
         x, y = bits(rng, N), rng.normal(size=N)

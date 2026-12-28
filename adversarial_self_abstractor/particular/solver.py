@@ -1,5 +1,7 @@
 """One gated, signed pair in unit Gaussian residual noise. No truth inputs."""
-from statistics import NormalDist
+from functools import lru_cache
+from itertools import combinations
+from math import comb
 import numpy as np
 
 
@@ -23,18 +25,40 @@ def signatures(x, pairs):
     return x[:, idx[:, 0]] * x[:, idx[:, 1]]
 
 
+@lru_cache(maxsize=16)
+def _sets(n, k):
+    if comb(n, k) > 20000:
+        raise ValueError("Tiny exact test only. Use a calibrated sampler for larger panels.")
+    return np.asarray(list(combinations(range(n), k)), dtype=np.intp)
+
+
+def exact_p(signed_column, response):
+    """One-sided conditional randomisation of exchangeable responses.
+
+    Conditional on the number of positive signs, all index subsets are equiprobable.
+    Count ties conservatively. Works for this pilot with independent rare units.
+    """
+    chosen = signed_column > 0
+    k = int(chosen.sum())
+    if k == 0 or k == len(chosen):
+        return 1.
+    observed = response[chosen].sum()
+    sums = response[_sets(len(chosen), k)].sum(axis=1)
+    return float(np.mean(sums >= observed))
+
+
 def confirm(pair, slope, x, v, response):
     """One frozen direction, fresh v. Do not search confirmation responses."""
     t = signatures(v, [pair])[:, 0]
-    z = float(np.sign(slope) * (t @ response) / np.sqrt(len(t)))
-    if z <= NormalDist().inv_cdf(.95):
-        return z, [], np.empty(0)
+    p = exact_p(np.sign(slope) * t, response)
+    if p > .05:
+        return p, [], np.empty(0)
     # Equal up to sign on ALL observed rare inputs. Intercept is fixed at zero.
     u = np.vstack([x, v])
     target = signatures(u, [pair])[:, 0]
     cross = u.T @ (target[:, None] * u)
     i, j = np.where(np.triu(np.abs(cross) == len(u), 1))
-    return z, list(zip(i.tolist(), j.tolist())), slope * np.sign(cross[i, j])
+    return p, list(zip(i.tolist(), j.tolist())), slope * np.sign(cross[i, j])
 
 
 def design(pool, pairs, slopes):
