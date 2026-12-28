@@ -192,3 +192,11 @@
 > humans are visual, the art helps, it suggests that autoseed picks up compression artefacts. check this and please commit to repo under "art" branch
 
 - **Resulting commits:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `4d914d0` & `art`: `26aa086` (Track N Visual Forensics & JPEG Compression Artifact Audit + curated top-level `art/` gallery with Prints 1-9 @ 300 DPI. Findings: rules out differential JPEG quality leakage [Q-table AUC=0.490, 8x8 blockiness AUC=0.469, uniform Q=30 AUC=0.791], shows heavy Q=30 JPEG induces weak 1.7x boxy artifact modes on pure noise vs 7.3-41.2x on real cats, and catches a REAL hidden vulnerability where mild Gaussian de-blocking blur sigma=0.8/1.2 collapses un-retrained MM-MWS-AS MDL from 0.813 to 0.640/0.472 due to j=0 fine-scale sharpness overfitting; retraining on JPEG-equalized + sub-block-shifted + de-blocked images against a codec-matched null recovers 12 genuine modes [15.1x] & 0.777 AUC and yields silky broad-fold Print 9, separating high-frequency crunch from intrinsic J=3 Morlet wavelet-inversion caustics confirmed on 100% lossless synthetic faces.)
+
+41. `2026-12-28T17:01:55Z`
+> for algos, I want both equivalence and frequency of use. can you make plan please. but as for reasoning helper, the common algos have discovered what they can, so rare ones may actually be more valuable
+
+42. `2026-12-28T17:02:51Z`
+> and we should only use algos that compress graphs, as we already have all the algos and the incompressible ones do not compress by definition
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `8a7a24f` (Added formal research plan `scale_hierarchy/AUTOSEED_ALGO_PLAN.md` unifying canonical algorithmic equivalence quotienting [structural + algebraic + J/H behavioral], equivalence-quotiented frequency of use, hard graph-compression admissibility [Delta L_graph > 0 eliminating all incompressible algos by definition, validated against dual structural + overfit nulls], and a two-phase reasoning_helper proposal policy prioritizing rare deep compressors after common bulk peelers saturate, evaluated on a 5-control Zero-Homology Meta-Benchmark.)
