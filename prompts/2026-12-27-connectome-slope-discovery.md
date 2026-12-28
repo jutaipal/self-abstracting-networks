@@ -158,3 +158,9 @@
 > is Autoseed actually matching best feature ID tools? do we need to solve the feature injection issue, or use the analytical local solution thing to seed with autoseed features? it could be useful to place the features in particular places, or to distort them if we want cat with wide eyes. Check that. and for printing, can you give me few high res color images of pure G_autoseed?
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `eeadecc` (Track H: Wide-Eyes / Wide-Spaced-Eyes / Tall-Ears explicit part placement & RGB diffusion distortion test + 4 print-ready 2400x2400 300-DPI color pure G_autoseed artworks)
+
+34. `2026-12-28T15:52:59Z` / `15:56:45Z`
+> is this useful or just fun?
+> but are we bad just because we are still discrete, can we smooth and make autoseed somehow more probabilistic for images? so generalise even more?
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `e43db2d` (Track I Continuous Smooth Probabilistic Autoseed via Riemannian excess-density mean-shift on S^143: 0 false modes on phase-scrambled null; blindly re-discovers retinal ON/OFF DoG receptive fields; completely cures extreme-fog 0.474->0.596 and heavy-noise 0.502->0.600 cliffs beating CNN 0.546 with 0.951 noise alarm; honestly diagnoses raw-pixel curse of dimensionality as the true reason clean AUC stays at 0.617)
