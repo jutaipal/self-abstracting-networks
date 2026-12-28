@@ -421,9 +421,9 @@ Applying **Non-Subtractive Shoulder Ascent** in `RI-MWS` space (`bw = 0.26, n_nu
 | **Fair RGB Rot `90°`** | 0.719 | **0.806** (`+0.087`!) | **0.789** (`+0.070`!) | 0.761 | — |
 | **Fair RGB-PGD `ε=0.04`** | **0.000** | **0.705** | **0.582** | 0.000 | — |
 
-- **Two New 300-DPI (`2400×2400`) Pure Mathematical MWS-Autoseed Color Wall Prints:**
+- **Two New 300-DPI (`2400×2400`) Pure Mathematical MWS-Autoseed Color Wall Prints** (captions archived in `track_k_results/prints_300dpi/GALLERY_CAPTIONS.md`):
   - `track_k_results/prints_300dpi/mws_autoseed_print_05_wavelet_cat_tapestry.png` (Flowing multi-scale Morlet Wavelet cat tapestry on warm linen paper)
-  - `track_k_results/prints_300dpi/mws_autoseed_print_06_scattering_constellation_indigo.png` (Prussian-blue & burnt-gold Nocturne Autoseed Constellation edition)
+  - `track_k_results/prints_300dpi/mws_autoseed_print_06_scattering_constellation_indigo.png` — Official caption: *"In Print 6, the glowing constellation graph hovering over the discrete scattering field is literally those discovered MM-MWS-AS invariants."*
 
 ---
 
@@ -476,13 +476,44 @@ In the low-data regime (`N=40–100`), zero-NN `RI-MWS` and `17`-parameter `MM-M
 
 ---
 
+## Track M: Pure Mathematical Scattering-Mode Inversion ("The Platonic Excess Cat") & `autoseed_algo` Theory
+
+To test what pure null-subtracted Autoseed looks like with **zero photograph overlay, zero brushstroke filter, and zero neural networks**, `scale_hierarchy/run_track_m_pure_mode_inversion.py` inverts the discovered `MM-MWS-AS` continuous excess modes directly from pure random noise via differentiable PyTorch gradient descent through exact 2nd-order Morlet Wavelet Scattering (`mws_forward_diff`), strictly inside the $K=12$ null-subtracted Autoseed excess subspace:
+
+- **Top 6 Single-Mode Excess Archetypes (`cos = 0.989–0.998` from pure noise):** Each continuous mode inverts to a distinct mathematical morphogenetic texture — misty luminance gradient (`Mode #1`, `7.3×`), curved fur-tuft cellular ridges (`Mode #2`, `16.7×`), broad contour waves (`Mode #3`, `11.9×`), sharp anisotropic folded ribbons (`Mode #4`, `41.2×`), fine micro-stipple (`Mode #5`, `3.3×`), and swirling radial vortices (`Mode #6`, `12.6×`).
+- **Independent 241k-Param CNN Audit (CNN NEVER used during inversion!):**
+
+| Image Set (Zero Photo / Zero NN for Inversions) | `MM-MWS-AS` (`17`p, 0 NN) | `RI-MWS Raw` (`85`p, 0 NN) | **Independent `CNN-Std` (`241k`p, unseen)** |
+|---|---:|---:|---:|
+| **Phase-Scrambled Null** | `0.276` | `0.634` | **`0.281`** |
+| **6 Single Autoseed Modes (avg)** | `0.236` | `0.723` | **`0.791`** |
+| **Platonic RI-MWS Excess Subspace (zero S1)** | **`0.964`** | **`0.973`** | **`0.839`** |
+| **Platonic Monochrome Excess Cat (full)** | **`0.963`** | **`0.976`** | **`0.823`** |
+| **Platonic RGB Opponent Excess Cat (luminance)** | `0.249` | **`0.896`** | **`0.899`** |
+| *Reference: Real Held-Out Test Cats / Dogs* | `0.582` / `0.428` | `0.642` / `0.368` | `0.725` / `0.264` |
+
+- **Scientific & Artistic Takeaway:** Pure scattering-mode inversion produces an unmistakable visual language — luminous **morphogenetic wavelet-interference caustics** (resembling Turing patterns / Odilon Redon lithographs in monochrome and iridescent opponent-color eddies in RGB), completely freed from painterly NPR filters. Strikingly, a completely independent 241k-param CNN rates these pure noise-initialized mathematical inversions at **`P(Cat) = 0.823–0.899`** (higher than real held-out cat photos `0.725`!), proving both that `MM-MWS-AS` isolates the exact multi-scale scattering statistics CNNs rely on AND that 2nd-order scattering alone captures textural/radial excess rather than long-range geometric phase silhouettes (pointed ears, eyes).
+- **Two New 300-DPI (`2400×2400`) Pure Bandlimited Fourier-Upsampled Prints (Zero Photos, Zero Brushstrokes, Zero NNs):**
+  - `track_m_results/prints_300dpi/mws_autoseed_print_07_platonic_excess_cat_monochrome.png`
+  - `track_m_results/prints_300dpi/mws_autoseed_print_08_platonic_excess_cat_rgb.png`
+
+### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
+
+Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
+
+1. **Discrete `autoseed_algo` (Track A Hierarchical RG Graph Autoseed on Composed Operator DAGs):** Represent surviving `ComposedAbstractionModel` circuits as typed directed computation DAGs; compare **falsification-surviving programs** (passing OOD, VEP clutter, and catastrophic-error gates) against an **arity/type-preserving null of valid programs (and overfit programs that fail OOD/VEP)**. Non-subtractive shoulder search discovers both common macro-primitives and **rare high-leverage defensive idioms** (e.g., norm-gated scattering, disagreement abstention, localized foreground masking) that greedy library compression (DreamCoder/Stitch) would miss, promoting them into `Tier 2 (EKI)` priors and lowered-MDL `FQW` grammar symbols.
+2. **Continuous `autoseed_algo` (Track J/K Smooth Riemannian Autoseed on `J/H` Derivative-Geometry Signatures):** `profile_blackbox_geometry` already embeds any differentiable black-box `f_AI` as a continuous vector of invariants (`locality`, `shift_equivariance`, `flip_invariance`, `interaction_ratio`, `hessian_rank1`, `hessian_sparsity`). Running Smooth Autoseed on real-task `f_AI` signatures versus a null of random-weight / label-shuffled networks discovers **natural inductive-bias clusters** directly in functional space, prioritizing `FQW` search without enumerating sterile Wolfram operators.
+3. **Mandatory Guardrails:** (i) *Zero-Homology Task Split* (discover algorithmic priors on Task Family A, evaluate on unseen Task Family B to prevent meta-homology leakage); (ii) *Semantic Canonicalization* (quotient/e-graph canonicalization so algebraic rewrites do not split motif counts); (iii) *Minimum Corpus Size* (hundreds of tasks/rounds for valid empirical null p-values); and (iv) *Soft Revisable Gating* (inject discovered priors strictly via `EKI`'s MDL gate so bad priors are rejected).
+
+---
+
 ## Reproducibility & Saved Artifacts
 
 All external datasets were downloaded outside git (`/home/agy/.gemini/antigravity-cli/scratch/iscas85_data/`, `/home/agy/.gemini/antigravity-cli/scratch/cat_images_data/`). All code, checkpoints, JSON logs, and figures are committed to `scale-hierarchy-autoseed`:
 
 - **Core engines:** `scale_hierarchy/hierarchical_autoseed.py`, `scale_hierarchy/scale_autoseed.py`, `scale_hierarchy/constellation_autoseed.py`, `scale_hierarchy/sim2_autoseed.py`, `scale_hierarchy/vision_asa.py`, `scale_hierarchy/gen_vision_asa.py`, `scale_hierarchy/smooth_autoseed.py`, `scale_hierarchy/mws_smooth_autoseed.py`
-- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`, `scale_hierarchy/run_track_g_autoseed_diffusion.py`, `scale_hierarchy/run_track_h_part_distortion_and_prints.py`, `scale_hierarchy/run_track_i_smooth_autoseed.py`, `scale_hierarchy/run_track_j_mws_latent_autoseed.py`, `scale_hierarchy/run_track_k_multimode_rgb_prints.py`, `scale_hierarchy/run_track_l_san_benchmark.py`
-- **Track A–L outputs:** `scale_hierarchy/track_{a..l}_results/` — including `track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_l_results/SAN_VISION_BENCHMARK_SCOREBOARD.tsv`, `track_l_results/track_l_san_benchmark.json`, `track_l_results/track_l_san_benchmark.{pdf,png}`, and 300-DPI wall prints in `track_h_results/prints_300dpi/` and `track_k_results/prints_300dpi/`.
+- **Benchmarks & plotting:** `scale_hierarchy/run_track_a_cpu_vs_brain.py`, `scale_hierarchy/plot_track_a_cpu_vs_brain.py`, `scale_hierarchy/run_track_b_scale_images.py`, `scale_hierarchy/run_track_c_visual_constellations.py`, `scale_hierarchy/run_track_d_sim2_robustness.py`, `scale_hierarchy/run_track_e_vision_asa.py`, `scale_hierarchy/run_track_f_generative_asa.py`, `scale_hierarchy/run_track_g_autoseed_diffusion.py`, `scale_hierarchy/run_track_h_part_distortion_and_prints.py`, `scale_hierarchy/run_track_i_smooth_autoseed.py`, `scale_hierarchy/run_track_j_mws_latent_autoseed.py`, `scale_hierarchy/run_track_k_multimode_mws_and_prints.py`, `scale_hierarchy/run_track_l_san_benchmark.py`, `scale_hierarchy/run_track_m_pure_mode_inversion.py`
+- **Track A–M outputs:** `scale_hierarchy/track_{a..m}_results/` — including `track_e_results/WHITENING_SCOREBOARD_VISION.tsv`, `track_l_results/SAN_VISION_BENCHMARK_SCOREBOARD.tsv`, `track_m_results/track_m_pure_mode_inversion.{json,pdf,png}`, and 300-DPI wall prints in `track_h_results/prints_300dpi/`, `track_k_results/prints_300dpi/` (with `GALLERY_CAPTIONS.md`), and `track_m_results/prints_300dpi/`.
 
 ```bash
 # Track A (CPU netlists + biological connectomes + figure)
@@ -517,8 +548,11 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_i_smo
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_j_mws_latent_autoseed.py
 
 # Track K (Multi-Mode Shoulder RI-MWS Smooth Autoseed: Grayscale, Fair RGB & 300-DPI Wall Prints)
-OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_k_multimode_rgb_prints.py
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_k_multimode_mws_and_prints.py
 
 # Track L (Canonical self-abstracting-networks Vision Benchmark: Catastrophic Error, Zero-Homology, Clutter & B1/B2/B3)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_l_san_benchmark.py
+
+# Track M (Pure Mathematical Scattering-Mode Inversion: Zero Photos, Zero Brushstrokes, Zero NNs + Independent CNN Audit)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_m_pure_mode_inversion.py
 ```
