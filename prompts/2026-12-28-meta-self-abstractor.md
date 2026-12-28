@@ -30,3 +30,8 @@
 > OK, give me PDF in the style of the simpler Protein_DMS_Self_Abstraction_Report and go on
 
 - **Resulting commit:** `meta-self-abstractor`: `8ea5134` (Meta-Round 6: M3 blind FQW v2 champion 0.3534, cold M6 PF00096 zinc fingers & M7 K562 lentiMPRA stress tests, and 4-page Nature-style Meta_Self_Abstractor_Report.pdf)
+
+7. `2026-12-28T17:37:14Z`
+> can you commit, and think if something here is relevant also to the main branch=
+
+- **Resulting commit:** `main`: `d3eadc8` (indexed `meta-self-abstractor`, 4-page PDF brief, 5/5 M1-M5 sweep, and honest cold M6/M7 boundaries in `README.md`)
