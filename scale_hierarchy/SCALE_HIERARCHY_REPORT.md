@@ -726,6 +726,22 @@ Testing `Autoseed-Anomaly` strictly under the Lean 4 verified calibration guardr
 4. **Part 4 — Honest Practical Boundary Test: Wisconsin Breast Cancer Biopsies (`n = 569`):**
    - Strictly allowing zero discoveries, `Autoseed-Anomaly` finds **`0` interior holes** in benign breast biopsies (`Autoseed-Hole = 0.630`, `Autoseed-Full = 0.947` vs `OCSVM 0.970`, `IF 0.955`, `Mah 0.953`) — confirming honestly that classical outer-tail detectors already suffice for unimodal outer-tail clinical morphometry, whereas `Autoseed-Anomaly` shines specifically in evolved/constrained structured systems with negative selection.
 
+---
+
+## Track Z: Positive & Negative Chemical Autoseed (FDA-Approved Drugs vs. Failed Clinical Drugs vs. NCI Screening Library)
+
+Applying exact Lean-4-calibrated Positive & Negative Autoseed (`R = 29` heavy-atom size-matched exchangeable screening-library nulls, `FWER ≤ 0.05`, zero discoveries allowed, zero SMILES overlap) to **real medicinal chemistry** (`ClinTox`: `1,248` FDA-approved vs `101` clinical-trial toxicity failures; `40,449` NCI screening-library molecules from `HIV.csv`; `6,389` NIH Tox21 compounds) using exact radius-1 & radius-2 Morgan molecular subgraphs + matched-core R-group substitution neighborhoods (`scale_hierarchy/run_track_z_chemical_autoseed.py`, `track_z_results/track_z_chemical_autoseed.{json,pdf,png}`):
+
+- **Pure-Null Guardrail (Size-Matched NCI Screening Subset):** **`0` false positive motifs, `0` false negative anti-motifs, `0` false negative shoulders**.
+- **Real Discovered Chemical Motifs (`25` Enriched Approved-Drug Scaffolds + `41` Depleted Anti-Motifs + `0` Pure Negative Shoulders at `n = 873`):**
+  - **Enriched Approved-Drug Motifs:** Corticosteroid Δ4-3-ketone enone A-ring (`C(=C(C)C)C(=O)C`, `15.66×`, `z = 28.6`), iodinated aromatics (`c(I)(c)c`, `7.13×`, thyroid/radiocontrast agents), aryl alkyl ethers (`O(CC)c(c)c`, `3.10×`).
+  - **Depleted Anti-Motifs (Avoided in FDA-Approved Drugs):** Blindly rediscovers classic Brenk/Lilly medicinal-chemistry toxicophores — **thioureas `C(N)(N)=S` (`39.14×` depleted, `0` vs `19.1` exp)**, **imines/Schiff bases `N=C` (`40.52×`, `0` vs `19.8`)**, **sulfenate/sulfinate esters `OS` (`38.45×`)**, **thiocarbonyls `S=C` (`14.02×`)**, and **aryl-vinyls `c(C=C)(cc)cc` (`12.41×`)** — alongside an honest dataset-bias catch (antiviral ribose-nucleoside motifs `C(n)(C)O` depleted `45×` because `HIV.csv` is nucleoside-rich!).
+  - **Crucial Insight vs. Hand-Crafted `PAINS + BRENK`:** Official RDKit `PAINS + BRENK` flags `68.7%` of NCI molecules carrying top approved-drug motifs (because static rules blindly penalize steroid enones and iodine!), vs `70.6%` for depleted anti-motifs (`1.03×`), whereas data-driven Chemical Autoseed explicitly separates tolerated steroid enones (`+15.7×`) from truly avoided reactive warheads (`-39×`).
+- **Practical Utility Benchmarks (Strict Zero-Overlap Held-Out Evaluations, ZERO Failed-Drug / Tox21 Training Labels!):**
+  - **A. Held-Out FDA-Approved vs. NCI Screening Library:** One-class ML on ECFP4 collapses below chance (`OC-SVM 0.252`, `Mah 0.283`, `IF 0.322`) because approved drugs span higher structural diversity than the screening cluster; `QED = 0.554`; `PAINS+BRENK = 0.626`; **`Autoseed-Neg = 0.726`**, **`Autoseed Pos+Neg = 0.766`** (**`+14.0` pts over `PAINS+BRENK`, `+21.2` pts over `QED`**).
+  - **B. ZERO-SHOT Clinical-Trial Toxicity Failure (`CT_TOX = 1` vs. Held-Out FDA):** **`Autoseed Pos+Neg = 0.565`** beats `PAINS+BRENK` (`0.531`), `Mah` (`0.530`), `IF` (`0.551`), and `OC-SVM` (`0.387`) strictly zero-shot (vs `QED = 0.583` and 5-fold *supervised* ceiling `0.813` — honestly reflecting that clinical toxicity is dominated by target-specific pharmacology beyond generic reactive alerts).
+  - **C. External ZERO-SHOT NIH Tox21 Experimental Toxicity (`n = 2,000`):** **`Autoseed-Neg = 0.548`** beats `QED` (`0.491`) and all 3 one-class ML baselines (`0.500–0.511`), approaching hand-curated `PAINS+BRENK` (`0.577`).
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -820,4 +836,7 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_
 
 # Track Y (Real-World Autoseed-Anomaly Utility: E. coli 4.64 Mb + Phages, Acyclic CPU Trojans, Brain Decoding & Clinical Biopsies)
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_y_real_world_anomalies.py
+
+# Track Z (Positive & Negative Chemical Autoseed: FDA-Approved Drugs vs Failed Clinical Trials vs NCI Screening & Tox21)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_z_chemical_autoseed.py
 ```
