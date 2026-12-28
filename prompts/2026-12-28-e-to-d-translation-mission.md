@@ -51,3 +51,11 @@
 > OK, add if you think it is formally correct. memorising counterexamples to kill false hypothesis is also valuable
 
 - **Resulting commit:** `e-to-d-translation-mission`: `45d7c2c` (`e_to_d_mission/PARTICULAR_ALGORITHM_FORMALISM.md` Section 1b)
+
+14. `2026-12-28T20:35:17Z`
+> lets go on with the practical path, review progress on the repos and suggest productive directions
+
+15. `2026-12-28T20:52:15Z`
+> OK, try the DNA flagship, but the foundation should win over the specialists to make headway, otherwise it is just rube goldberg
+
+- **Resulting commit:** `e-to-d-translation-mission`: `e4447b4` (`run_dna_flagship_foundation_vs_specialists.py`, `DNA_FLAGSHIP_AUDIT.md`, v1+v2 3-seed JSONs)
