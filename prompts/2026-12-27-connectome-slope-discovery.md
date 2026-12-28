@@ -164,3 +164,8 @@
 > but are we bad just because we are still discrete, can we smooth and make autoseed somehow more probabilistic for images? so generalise even more?
 
 - **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `e43db2d` (Track I Continuous Smooth Probabilistic Autoseed via Riemannian excess-density mean-shift on S^143: 0 false modes on phase-scrambled null; blindly re-discovers retinal ON/OFF DoG receptive fields; completely cures extreme-fog 0.474->0.596 and heavy-noise 0.502->0.600 cliffs beating CNN 0.546 with 0.951 noise alarm; honestly diagnoses raw-pixel curse of dimensionality as the true reason clean AUC stays at 0.617)
+
+35. `2026-12-28T16:13:28Z`
+> OK, try to run it on the MWS transformed, or latent space of the other models
+
+- **Resulting commit:** `self-abstracting-networks` `scale-hierarchy-autoseed`: `5e9a58e` (Track J Smooth Autoseed in Rotation-Invariant 2D Mallat Wavelet Scattering RI-MWS & Unsupervised Denoising AE Latent Space: RI-MWS Raw 0.832 clean / 0.823 rot-90 beating 241k CNN 0.730 with 0 NN weights; 6-param RI-MWS Smooth-AS jumps +0.139 over raw-pixel Smooth-AS to 0.756 clean, rescues PGD eps=0.04 from MWS-Raw 0.392 to 0.721, hits 0.956 PGD & 1.000 Noise unsupervised alarm AUROC, and jumps Direct SimBA eps=0.04 to 0.494; AE-Latent Smooth-AS hits 0.752 clean, 0.751-0.757 across 180 deg rotation, and 0.692 in 88% fog beating CNN 0.622 by +0.070)
