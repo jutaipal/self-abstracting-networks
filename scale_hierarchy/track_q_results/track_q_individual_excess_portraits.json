@@ -1,0 +1,109 @@
+{
+  "elapsed_sec": 427.3,
+  "subjects": [
+    "Serena Williams",
+    "Junichiro Koizumi",
+    "Donald Rumsfeld"
+  ],
+  "mode_stats": {
+    "Serena Williams": {
+      "Y_modes": 1,
+      "Y_enr": 1.45,
+      "RG_modes": 0,
+      "RG_enr": 0.0,
+      "BY_modes": 0,
+      "BY_enr": 0.0
+    },
+    "Junichiro Koizumi": {
+      "Y_modes": 1,
+      "Y_enr": 1.23,
+      "RG_modes": 0,
+      "RG_enr": 0.0,
+      "BY_modes": 0,
+      "BY_enr": 0.0
+    },
+    "Donald Rumsfeld": {
+      "Y_modes": 0,
+      "Y_enr": 0.0,
+      "RG_modes": 0,
+      "RG_enr": 0.0,
+      "BY_modes": 0,
+      "BY_enr": 0.0
+    }
+  },
+  "real_heldout_4class_acc": {
+    "rgb_cnn": 0.6117,
+    "zero_nn_mws": 0.835
+  },
+  "identity_audit": {
+    "Excess Serena (P12)": {
+      "cnn_probs": {
+        "Serena": 0.8541,
+        "Koizumi": 0.0022,
+        "Rumsfeld": 0.003,
+        "Other": 0.1408
+      },
+      "cnn_pred": "Serena",
+      "mws_probs": {
+        "Serena": 0.5959,
+        "Koizumi": 0.124,
+        "Rumsfeld": 0.2765,
+        "Other": 0.0036
+      },
+      "mws_pred": "Serena"
+    },
+    "Excess Koizumi (P13)": {
+      "cnn_probs": {
+        "Serena": 0.4849,
+        "Koizumi": 0.1102,
+        "Rumsfeld": 0.0032,
+        "Other": 0.4017
+      },
+      "cnn_pred": "Serena",
+      "mws_probs": {
+        "Serena": 0.0042,
+        "Koizumi": 0.9684,
+        "Rumsfeld": 0.0,
+        "Other": 0.0274
+      },
+      "mws_pred": "Koizumi"
+    },
+    "Excess Rumsfeld (P14)": {
+      "cnn_probs": {
+        "Serena": 0.5277,
+        "Koizumi": 0.0015,
+        "Rumsfeld": 0.1576,
+        "Other": 0.3133
+      },
+      "cnn_pred": "Serena",
+      "mws_probs": {
+        "Serena": 0.0001,
+        "Koizumi": 0.0,
+        "Rumsfeld": 0.9999,
+        "Other": 0.0
+      },
+      "mws_pred": "Rumsfeld"
+    },
+    "Mean Other Human": {
+      "cnn_probs": {
+        "Serena": 0.0018,
+        "Koizumi": 0.7735,
+        "Rumsfeld": 0.0028,
+        "Other": 0.2219
+      },
+      "cnn_pred": "Koizumi",
+      "mws_probs": {
+        "Serena": 0.7197,
+        "Koizumi": 0.1073,
+        "Rumsfeld": 0.0,
+        "Other": 0.1731
+      },
+      "mws_pred": "Serena"
+    }
+  },
+  "prints": {
+    "Serena Williams": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_q_results/prints_300dpi/mws_autoseed_print_12_excess_portrait_serena_williams.png",
+    "Junichiro Koizumi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_q_results/prints_300dpi/mws_autoseed_print_13_excess_portrait_junichiro_koizumi.png",
+    "Donald Rumsfeld": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_q_results/prints_300dpi/mws_autoseed_print_14_excess_portrait_donald_rumsfeld.png"
+  }
+}

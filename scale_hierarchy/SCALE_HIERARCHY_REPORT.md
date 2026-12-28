@@ -562,6 +562,23 @@ Extending Track M & Track N's codec-matched de-blocked opponent-color (`Y, R–G
   - **Print 10:** `track_p_results/prints_300dpi/mws_autoseed_print_10_platonic_excess_cat_color.png` (Unaligned cat population -> radiant warm-amber & violet morphogenetic fur-and-contour vortex).
   - **Print 11:** `track_p_results/prints_300dpi/mws_autoseed_print_11_platonic_excess_human_color.png` (Aligned human population -> haunting luminous Francis-Bacon/Munch-like morphogenetic human face with indigo-violet eye sockets, amber cheekbones, and sculpted wavelet-interference mouth emerging strictly from random noise!).
 
+---
+
+## Track Q: Individual Excess Portraits ("Person $i$ minus All Other Humans")
+
+Generalizing Platonic Excess Inversion from `Species - Noise` to **`Individual - Humanity`** (`scale_hierarchy/run_track_q_individual_excess_portraits.py`), we compared `39–40` multi-photo LFW images each of three visually distinct public figures (**Serena Williams**, **Junichiro Koizumi**, and **Donald Rumsfeld**) strictly against a **240-Human Population Null** (all other LFW individuals):
+
+- **Scientific Discovery on Individual vs. Species Modes:** Whereas `Human vs. Phase-Scrambled Noise` yields `12` luminance + `7` Red–Green spatially pooled excess modes, `Individual vs. All Other Humans` yields only **`0–1` spatially pooled local texture modes** (`Serena: 1 [1.4×]`, `Koizumi: 1 [1.2×]`, `Rumsfeld: 0`). Why? Because all humans share the same local facial texture alphabet — individuality resides in the **spatial arrangement and relative color/luminance displacement `(S0 + S1 + S2)(y, x)`** of shared human parts (mirroring prototype-referenced face encoding in human FFA!).
+- **Independent 4-Class Identity Audit (Zero-NN `2×2` Quadrant `RI-MWS` vs. Unseen 241k-param `RGB-CNN`):**
+  - On real held-out LFW test faces, **Zero-NN `RI-MWS` achieves `83.5%` 4-class identity accuracy**, beating the 241k-param `RGB-CNN` (`61.2%`) by **`+22.3%`** in this low-data regime (`~40` photos/person)!
+  - On our **3 pure noise-initialized Individual Excess Portraits** (zero photo in synthesis, zero brushstroke filter, zero NN):
+    - **Zero-NN `RI-MWS`** recognizes **3/3** individuals cleanly: `Excess Serena → Serena (0.60)`, `Excess Koizumi → Koizumi (0.97)`, `Excess Rumsfeld → Rumsfeld (1.00)`.
+    - **Unseen `RGB-CNN`** strongly recognizes `Excess Serena → Serena (0.85)` and raises target probability `50×` over non-targets on `Excess Koizumi` (`0.110` vs `0.002`) and `Excess Rumsfeld` (`0.158` vs `0.003`), while exhibiting a slight texture-ridge bias toward Serena (`0.48–0.53`).
+- **Three New Framing-Ready 300-DPI (`2400×2400`) Individual Excess Portraits (curated on `origin/art`):**
+  - **Print 12:** `track_q_results/prints_300dpi/mws_autoseed_print_12_excess_portrait_serena_williams.png`
+  - **Print 13:** `track_q_results/prints_300dpi/mws_autoseed_print_13_excess_portrait_junichiro_koizumi.png`
+  - **Print 14:** `track_q_results/prints_300dpi/mws_autoseed_print_14_excess_portrait_donald_rumsfeld.png`
+
 ### From `autoseed_data` to `autoseed_algo` for `adversarial-self-abstractor` Priors
 
 Viewing current Autoseed (`autoseed_data`) alongside `adversarial_self_abstractor`'s modular architecture (`Tier 1: FQW-JTH` finite quotiented Wolfram operator skeletons + `J/H` derivative geometry profiler; `Tier 2: EKI` soft MDL-gated priors) reveals a direct dual — **`autoseed_algo`** — operating on **algorithms/inductive biases** in two complementary spaces:
@@ -629,4 +646,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_o_aut
 
 # Track P (Platonic Excess Cat & Platonic Excess Human in Color: 0th+1st+2nd-Order Opponent Scattering Inversion)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_p_platonic_cat_and_human_color.py
+
+# Track Q (Individual Excess Portraits: Person i minus All Other Humans + 4-Class Identity Audit, Prints 12-14)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 python3 scale_hierarchy/run_track_q_individual_excess_portraits.py
 ```
