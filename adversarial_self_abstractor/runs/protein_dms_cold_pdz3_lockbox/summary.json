@@ -1,0 +1,558 @@
+{
+  "dataset": "DLG4_HUMAN_Faure_2021 (PSD95-PDZ3, L=84, C=20, UNTOUCHED COLD LOCKBOX)",
+  "split_sizes": {
+    "train": 4221,
+    "val": 1046,
+    "test_unseen_doubles": 1709
+  },
+  "black_box_delta_cnn": {
+    "elapsed_s": 3.78,
+    "test_r": 0.8814,
+    "test_r2": 0.7765,
+    "test_mse": 0.03725,
+    "test_nll_bits": -0.3263,
+    "test_mdl_bits": 16.6224,
+    "k_eff": 286161
+  },
+  "modes": {
+    "1_FQW_1round_simplest": {
+      "elapsed_s": 28.398,
+      "val_stats": {
+        "val_mse": 0.07049,
+        "val_r2": 0.5957,
+        "nll_bits": 0.1339,
+        "param_bits": 0.0791,
+        "mdl_bits": 0.213,
+        "k_eff": 1336
+      },
+      "test_stats": {
+        "test_r": 0.8195,
+        "test_r2": 0.6208,
+        "test_mse": 0.0632,
+        "test_nll_bits": 0.0551,
+        "test_mdl_bits": 0.1343,
+        "k_eff": 1336
+      },
+      "term_provenance": [
+        {
+          "round": 1,
+          "name": "perm|w1|sum|identity",
+          "source": "SIMPLE",
+          "k_eff": 21,
+          "prior_name": null,
+          "citation": null
+        },
+        {
+          "round": 2,
+          "name": "none|w1|sum|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 1314,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 0.17447,
+          "val_r2": -0.0007,
+          "nll_bits": 0.7876,
+          "param_bits": 0.0001,
+          "mdl_bits": 0.7877,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.153,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.162,
+          "val_mse": 0.14089,
+          "val_r2": 0.1919,
+          "nll_bits": 0.6334,
+          "param_bits": 0.0013,
+          "mdl_bits": 0.6347,
+          "k_eff": 22
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|sum|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.4217,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 28.167,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 37,
+            "budget_hit": false,
+            "elapsed_s": 28.157,
+            "geometry_profile": {
+              "locality_score": 0.0559,
+              "shift_equivariance_score": 0.0555,
+              "flip_invariance_score": 0.0,
+              "pos_uniformity": 0.969,
+              "interaction_ratio": 0.3648,
+              "interaction_peak": 0.7459,
+              "hessian_rank1_fit": 0.9965,
+              "hessian_sparsity": 0.2737,
+              "top_hessian_pairs": [
+                [
+                  12,
+                  14
+                ],
+                [
+                  12,
+                  77
+                ],
+                [
+                  12,
+                  79
+                ],
+                [
+                  12,
+                  27
+                ],
+                [
+                  5,
+                  12
+                ],
+                [
+                  12,
+                  49
+                ],
+                [
+                  12,
+                  30
+                ],
+                [
+                  12,
+                  56
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.07049,
+          "val_r2": 0.5957,
+          "nll_bits": 0.1339,
+          "param_bits": 0.0791,
+          "mdl_bits": 0.213,
+          "k_eff": 1336
+        }
+      ]
+    },
+    "2_MIXED_output_additive_blind": {
+      "elapsed_s": 77.959,
+      "val_stats": {
+        "val_mse": 0.07049,
+        "val_r2": 0.5957,
+        "nll_bits": 0.1339,
+        "param_bits": 0.0791,
+        "mdl_bits": 0.213,
+        "k_eff": 1336
+      },
+      "test_stats": {
+        "test_r": 0.8195,
+        "test_r2": 0.6208,
+        "test_mse": 0.0632,
+        "test_nll_bits": 0.0551,
+        "test_mdl_bits": 0.1343,
+        "k_eff": 1336
+      },
+      "term_provenance": [
+        {
+          "round": 1,
+          "name": "perm|w1|sum|identity",
+          "source": "SIMPLE",
+          "k_eff": 21,
+          "prior_name": null,
+          "citation": null
+        },
+        {
+          "round": 2,
+          "name": "none|w1|sum|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 1314,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 0.17447,
+          "val_r2": -0.0007,
+          "nll_bits": 0.7876,
+          "param_bits": 0.0001,
+          "mdl_bits": 0.7877,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.153,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.199,
+          "val_mse": 0.14089,
+          "val_r2": 0.1919,
+          "nll_bits": 0.6334,
+          "param_bits": 0.0013,
+          "mdl_bits": 0.6347,
+          "k_eff": 22
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|sum|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.4217,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 35.317,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 37,
+            "budget_hit": false,
+            "elapsed_s": 35.3,
+            "geometry_profile": {
+              "locality_score": 0.0559,
+              "shift_equivariance_score": 0.0555,
+              "flip_invariance_score": 0.0,
+              "pos_uniformity": 0.969,
+              "interaction_ratio": 0.3648,
+              "interaction_peak": 0.7459,
+              "hessian_rank1_fit": 0.9965,
+              "hessian_sparsity": 0.2737,
+              "top_hessian_pairs": [
+                [
+                  12,
+                  14
+                ],
+                [
+                  12,
+                  77
+                ],
+                [
+                  12,
+                  79
+                ],
+                [
+                  12,
+                  27
+                ],
+                [
+                  5,
+                  12
+                ],
+                [
+                  12,
+                  49
+                ],
+                [
+                  12,
+                  30
+                ],
+                [
+                  12,
+                  56
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.07049,
+          "val_r2": 0.5957,
+          "nll_bits": 0.1339,
+          "param_bits": 0.0791,
+          "mdl_bits": 0.213,
+          "k_eff": 1336
+        },
+        {
+          "round": 3,
+          "tier": "algo_eki",
+          "source": "EKI:algo_library",
+          "candidate_name": "EKI:AlgoLib_SharedPairwisePotential",
+          "composed_in_latent_energy": false,
+          "accepted": false,
+          "mdl_gain_bits": -0.0613,
+          "sel_margin_bits": 0.0232,
+          "elapsed_s": 42.388,
+          "eki_candidates_evaluated": [
+            {
+              "prior_name": "AlgoLib_GrandCanonical_Order1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1009,
+              "mdl_bits": 0.2103,
+              "k_eff": 120
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1094,
+              "mdl_bits": 0.2449,
+              "k_eff": 610
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag2",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0937,
+              "mdl_bits": 0.2059,
+              "k_eff": 125
+            },
+            {
+              "prior_name": "AlgoLib_SpectralFFT_Periodic",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0838,
+              "mdl_bits": 0.198,
+              "k_eff": 104
+            },
+            {
+              "prior_name": "AlgoLib_SharedPairwisePotential",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0819,
+              "mdl_bits": 0.1951,
+              "k_eff": 77
+            },
+            {
+              "prior_name": "AlgoLib_HierarchicalLowRankContacts",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0817,
+              "mdl_bits": 0.2216,
+              "k_eff": 526
+            }
+          ],
+          "val_mse": 0.07049,
+          "val_r2": 0.5957,
+          "nll_bits": 0.1339,
+          "param_bits": 0.0791,
+          "mdl_bits": 0.213,
+          "k_eff": 1336
+        }
+      ]
+    },
+    "3_MIXED_latent_energy_blind": {
+      "elapsed_s": 96.831,
+      "val_stats": {
+        "val_mse": 0.06679,
+        "val_r2": 0.6169,
+        "nll_bits": 0.095,
+        "param_bits": 0.0864,
+        "mdl_bits": 0.1814,
+        "k_eff": 1458
+      },
+      "test_stats": {
+        "test_r": 0.8099,
+        "test_r2": 0.6439,
+        "test_mse": 0.05934,
+        "test_nll_bits": 0.0097,
+        "test_mdl_bits": 0.0961,
+        "k_eff": 1458
+      },
+      "term_provenance": [
+        {
+          "round": 1,
+          "name": "perm|w1|sum|identity",
+          "source": "SIMPLE",
+          "k_eff": 21,
+          "prior_name": null,
+          "citation": null
+        },
+        {
+          "round": 2,
+          "name": "none|w1|sum|sigmoid",
+          "source": "FQW-JTH:standard",
+          "k_eff": 1314,
+          "prior_name": null,
+          "citation": null,
+          "is_latent_envelope": true
+        },
+        {
+          "round": 3,
+          "name": "LatentEKI:AlgoLib_SharedPairwisePotential",
+          "source": "EKI:algo_library[latent_energy]",
+          "k_eff": 122,
+          "prior_name": "AlgoLib_SharedPairwisePotential",
+          "citation": "Miyazawa-Jernigan contact potentials; shared-weight pairwise graph convolution",
+          "composed_in_latent_energy": true
+        }
+      ],
+      "history": [
+        {
+          "round": 0,
+          "tier": "init_mean",
+          "accepted": true,
+          "val_mse": 0.17447,
+          "val_r2": -0.0007,
+          "nll_bits": 0.7876,
+          "param_bits": 0.0001,
+          "mdl_bits": 0.7877,
+          "k_eff": 1
+        },
+        {
+          "round": 1,
+          "tier": "simple",
+          "source": "SIMPLE",
+          "candidate_name": "perm|w1|sum|identity",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.153,
+          "sel_margin_bits": 0.0158,
+          "elapsed_s": 0.289,
+          "val_mse": 0.14089,
+          "val_r2": 0.1919,
+          "nll_bits": 0.6334,
+          "param_bits": 0.0013,
+          "mdl_bits": 0.6347,
+          "k_eff": 22
+        },
+        {
+          "round": 2,
+          "tier": "fqw_jth",
+          "source": "FQW-JTH:standard",
+          "candidate_name": "none|w1|sum|sigmoid",
+          "composed_in_latent_energy": false,
+          "accepted": true,
+          "mdl_gain_bits": 0.4217,
+          "sel_margin_bits": 0.02,
+          "elapsed_s": 30.545,
+          "fqw_meta": {
+            "fqw_tier": "standard",
+            "n_syntactic": 128,
+            "n_quotient": 37,
+            "budget_hit": false,
+            "elapsed_s": 30.535,
+            "geometry_profile": {
+              "locality_score": 0.0559,
+              "shift_equivariance_score": 0.0555,
+              "flip_invariance_score": 0.0,
+              "pos_uniformity": 0.969,
+              "interaction_ratio": 0.3648,
+              "interaction_peak": 0.7459,
+              "hessian_rank1_fit": 0.9965,
+              "hessian_sparsity": 0.2737,
+              "top_hessian_pairs": [
+                [
+                  12,
+                  14
+                ],
+                [
+                  12,
+                  77
+                ],
+                [
+                  12,
+                  79
+                ],
+                [
+                  12,
+                  27
+                ],
+                [
+                  5,
+                  12
+                ],
+                [
+                  12,
+                  49
+                ],
+                [
+                  12,
+                  30
+                ],
+                [
+                  12,
+                  56
+                ]
+              ]
+            }
+          },
+          "val_mse": 0.07049,
+          "val_r2": 0.5957,
+          "nll_bits": 0.1339,
+          "param_bits": 0.0791,
+          "mdl_bits": 0.213,
+          "k_eff": 1336
+        },
+        {
+          "round": 3,
+          "tier": "algo_eki",
+          "source": "EKI:algo_library[latent_energy]",
+          "candidate_name": "LatentEKI:AlgoLib_SharedPairwisePotential",
+          "composed_in_latent_energy": true,
+          "accepted": true,
+          "mdl_gain_bits": 0.0316,
+          "sel_margin_bits": 0.0232,
+          "elapsed_s": 65.933,
+          "eki_candidates_evaluated": [
+            {
+              "prior_name": "AlgoLib_GrandCanonical_Order1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1009,
+              "mdl_bits": 0.2103,
+              "k_eff": 120
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag1",
+              "source": "EKI:algo_library",
+              "val_r2": -0.1094,
+              "mdl_bits": 0.2449,
+              "k_eff": 610
+            },
+            {
+              "prior_name": "AlgoLib_Orthogonal_Order2_Lag2",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0937,
+              "mdl_bits": 0.2059,
+              "k_eff": 125
+            },
+            {
+              "prior_name": "AlgoLib_SpectralFFT_Periodic",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0838,
+              "mdl_bits": 0.198,
+              "k_eff": 104
+            },
+            {
+              "prior_name": "AlgoLib_SharedPairwisePotential",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0819,
+              "mdl_bits": 0.1951,
+              "k_eff": 77
+            },
+            {
+              "prior_name": "AlgoLib_HierarchicalLowRankContacts",
+              "source": "EKI:algo_library",
+              "val_r2": -0.0817,
+              "mdl_bits": 0.2216,
+              "k_eff": 526
+            }
+          ],
+          "val_mse": 0.06679,
+          "val_r2": 0.6169,
+          "nll_bits": 0.095,
+          "param_bits": 0.0864,
+          "mdl_bits": 0.1814,
+          "k_eff": 1458
+        }
+      ]
+    }
+  }
+}

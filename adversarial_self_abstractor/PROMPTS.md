@@ -112,3 +112,5 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 48. > OK, I guess practice what you preach, we are in the end doing science, so as long as the old simplest model fits, we do more experiments. Can you suggest one that would be discriminating. do the new add-ons to adversarial-self-abstractor slow it down, for example, or is currently not suitable to some domains?
 
 49. > OK, review what the other threads have added, and lets try
+
+50. > please fix and re-run. but careful not to overfit to test

@@ -110,24 +110,28 @@ def test_scale3_algo_library_spectral_fft_and_latent_energy_composition():
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(5)
 
-    # --- Part 1: Pure global periodicity (period 8 across L=48) caught by Spectral FFT ---
+    # --- Part 1: Constant-norm frequency discrimination (period 6 vs period 16 across L=48) caught by Spectral FFT ---
     N, C, L = 320, 4, 48
     t_grid = torch.arange(L, device=dev, dtype=torch.float32)
-    X_per = torch.randn(N, C, L, device=dev) * 0.4
-    amps = torch.rand(N, device=dev) * 2.0
+    X_per = torch.randn(N, C, L, device=dev) * 0.25
+    is_fast = (torch.arange(N, device=dev) % 2 == 0).float()
     phases = torch.rand(N, device=dev) * 2.0 * np.pi
-    wave = amps[:, None] * torch.sin(2.0 * np.pi * t_grid[None, :] / 8.0 + phases[:, None])
+    freqs = torch.where(is_fast > 0.5, torch.full((N,), 1.0 / 6.0, device=dev), torch.full((N,), 1.0 / 16.0, device=dev))
+    wave = torch.sin(2.0 * np.pi * freqs[:, None] * t_grid[None, :] + phases[:, None])
     X_per[:, 0, :] += wave
-    y_per = amps + 0.08 * torch.randn(N, device=dev)
+    y_per = 2.0 * is_fast - 1.0 + 0.08 * torch.randn(N, device=dev)
 
     out_fft = run_mixed_self_abstraction(
         lambda x: torch.zeros(x.shape[0], device=x.device),
         X_per[:220], y_per[:220], X_per[220:], y_per[220:],
         schedule=("algo_eki",),
-        algo_library_priors=build_algo_library_eki_priors(C=C, L=L, include_spectral=True, include_order2_lags=()),
+        algo_library_priors=[
+            p for p in build_algo_library_eki_priors(C=C, L=L, include_spectral=True, include_order2_lags=())
+            if "SpectralFFT" in p.name or "GrandCanonical" in p.name
+        ],
         seed=0,
     )
-    assert out_fft["final_stats"]["val_r2"] > 0.85, f"Spectral FFT failed to capture periodic amplitude: {out_fft['history']}"
+    assert out_fft["final_stats"]["val_r2"] > 0.85, f"Spectral FFT failed to separate frequencies: {out_fft['history']}"
     assert any("SpectralFFT" in m["name"] for m in out_fft["term_provenance"])
 
     # --- Part 2: Latent-Energy Composition (contacts INSIDE Boltzmann sigmoid!) ---

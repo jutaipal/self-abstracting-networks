@@ -28,7 +28,10 @@ _SAN_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(_SAN_ROOT) not in sys.path:
     sys.path.insert(0, str(_SAN_ROOT))
 
-from adversarial_self_abstractor.algo_library_eki import HierarchicalPairwiseContactModule
+from adversarial_self_abstractor.algo_library_eki import (
+    HierarchicalPairwiseContactModule,
+    SharedPairwisePotentialModule,
+)
 from adversarial_self_abstractor.eki import EKIPrior
 from adversarial_self_abstractor.proposer_router import run_mixed_self_abstraction
 from adversarial_self_abstractor.protein_dms.encoding import (
@@ -99,7 +102,7 @@ def select_train_top_pdb_pairs(tr_seqs, tr_y, wt_seq, dist_mat, cutoff_A: float 
 def main():
     csv_path = Path("/home/agy/.gemini/antigravity-cli/brain/52369521-981c-41cd-83f7-2a4eb6c1c113/scratch/dms_data/DMS_ProteinGym_substitutions/SPG1_STRSG_Olson_2014.csv")
     pdb_path = Path("/home/agy/.gemini/antigravity-cli/brain/52369521-981c-41cd-83f7-2a4eb6c1c113/scratch/dms_data/2QMT.pdb")
-    out_dir = _SAN_ROOT / "adversarial_self_abstractor/runs/protein_dms_cold_gb1_discriminating"
+    out_dir = _SAN_ROOT / "adversarial_self_abstractor/runs/protein_dms_cold_gb1_v2_fixed"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -136,14 +139,14 @@ def main():
     print(f"[0. Black-Box DeltaProteinCNN] test_r={bb_test['test_r']} | test_r2={bb_test['test_r2']} | nll={bb_test['test_nll_bits']} | k={bb_params} ({bb_time}s)")
 
     # Train-only PDB contact prior for Mode 5 (zero test leakage!)
-    pdb_pairs = select_train_top_pdb_pairs(tr_seqs, tr_y, wt_seq, dist_mat, cutoff_A=6.5, top_k=12)
+    pdb_pairs = select_train_top_pdb_pairs(tr_seqs, tr_y, wt_seq, dist_mat, cutoff_A=6.5, top_k=24)
     pdb_eki = [
         EKIPrior(
-            name="EKI_PDB_2QMT_Top12_Contacts",
+            name="EKI_PDB_2QMT_SharedContacts",
             kind="custom_module",
-            payload=lambda C, L: HierarchicalPairwiseContactModule(C, L, pairs=pdb_pairs, rank=2),
+            payload=lambda C, L: SharedPairwisePotentialModule(C, L, contact_pairs=pdb_pairs, max_local_lag=4, rank=3),
             source="EKI:pdb_2qmt",
-            rationale="Top 12 close 3D contacts (<=6.5 A in 2QMT.pdb, train-only variance screen)",
+            rationale="Shared low-rank symmetric potential pooled across local neighbors + top 24 2QMT 3D contacts (<=6.5 A)",
             citation="2QMT.pdb; Olson et al. 2014",
         )
     ]

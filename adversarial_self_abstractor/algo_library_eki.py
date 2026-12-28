@@ -152,28 +152,85 @@ class HierarchicalPairwiseContactModule(nn.Module):
 
 
 class SpectralFFTPeriodicModule(nn.Module):
-    """1D Real-FFT Spectral Power Operator (O(L log L)):
-    Detects long-range spatial periodicities / array phasing (e.g., 10.5-bp helical repeat or
-    180-bp nucleosome phasing) across all channels without local window limits.
+    """Normalized 1D Real-FFT Spectral Shape Operator (O(L log L)):
+    Detects long-range spatial periodicities / array phasing while excluding DC (freq 0)
+    and normalizing by signal RMS energy so it CANNOT cheat by counting active-mutation
+    norm/order (preventing the single-vs-double shortcut caught on cold GB1!).
     """
 
     def __init__(self, C: int, L: int, max_freqs: int | None = None):
         super().__init__()
         self.C = int(C)
         self.L = int(L)
-        n_f = L // 2 + 1
+        n_f = max(1, L // 2)  # exclude freq 0 (DC)
         self.n_keep = min(int(max_freqs), n_f) if max_freqs is not None else n_f
-        # Channel projection -> 1D signal -> real FFT magnitude spectrum -> sparse frequency weights
         self.ch_proj = nn.Parameter(torch.randn(2, C) * 0.4)
         self.freq_w = nn.Parameter(torch.zeros(2, self.n_keep))
         self.out_bias = nn.Parameter(torch.zeros(1))
 
     def forward(self, X: torch.Tensor) -> torch.Tensor:
-        # X: (B, C, L) -> projected 1D signals (B, 2, L)
+        # X: (B, C, L) -> projected 1D signals (B, 2, L), zero-mean & L2-normalized!
         sig = torch.einsum("kc,bcl->bkl", self.ch_proj, X)
         sig = sig - sig.mean(dim=-1, keepdim=True)
-        spec = torch.fft.rfft(sig, dim=-1).abs()[:, :, : self.n_keep] / math.sqrt(float(self.L))
+        rms = torch.sqrt((sig ** 2).mean(dim=-1, keepdim=True) + 1e-4)
+        sig_norm = sig / rms
+        # Exclude DC component [:, :, 0] -> pure normalized spectral shape!
+        spec = torch.fft.rfft(sig_norm, dim=-1).abs()[:, :, 1 : 1 + self.n_keep] / math.sqrt(float(self.L))
         return (spec * self.freq_w[None, :, :]).sum(dim=(1, 2)) + self.out_bias
+
+
+class SharedPairwisePotentialModule(nn.Module):
+    """Shared-Weight Low-Rank Pairwise Interaction Kernel (Miyazawa-Jernigan / Graph-Conv Style).
+
+    Pools statistical power across ALL local sequence-neighbor pairs (|i-j| in 1..max_lag)
+    and optional long-range active contact pairs using ONE shared symmetric low-rank channel
+    interaction matrix `M = U U^T - V V^T` (rank r, only `2*C*r` parameters total instead of
+    `C^2` per pair!) — solving the ~3-doubles-per-pair undersampling wall caught on cold GB1.
+    """
+
+    def __init__(
+        self,
+        C: int,
+        L: int,
+        contact_pairs: list[tuple[int, int]] | None = None,
+        max_local_lag: int = 4,
+        rank: int = 3,
+    ):
+        super().__init__()
+        self.C = int(C)
+        self.L = int(L)
+        self.max_local_lag = min(int(max_local_lag), max(1, L - 1))
+        self.rank = int(rank)
+        self.contact_pairs = [(int(i), int(j)) for i, j in (contact_pairs or [])]
+
+        # Shared symmetric indefinite channel interaction M = U U^T - V V^T in R^{C x C}
+        self.U = nn.Parameter(torch.randn(C, rank) * 0.15)
+        self.V = nn.Parameter(torch.randn(C, rank) * 0.15)
+        self.lag_weights = nn.Parameter(torch.ones(self.max_local_lag) * 0.2)
+        if self.contact_pairs:
+            self.contact_gate = nn.Parameter(torch.ones(len(self.contact_pairs)) * 0.3)
+        self.bias = nn.Parameter(torch.zeros(1))
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        # X: (B, C, L) -> project into shared rank-r factor spaces: (B, r, L)
+        Zu = torch.einsum("bcl,cr->brl", X, self.U)
+        Zv = torch.einsum("bcl,cr->brl", X, self.V)
+        out = torch.zeros(X.shape[0], device=X.device, dtype=X.dtype) + self.bias
+
+        # 1. Local sequence-neighbor interactions pooled across ALL positions i = 0..L-d-1
+        for d in range(1, self.max_local_lag + 1):
+            pair_u = (Zu[:, :, :-d] * Zu[:, :, d:]).sum(dim=(1, 2))
+            pair_v = (Zv[:, :, :-d] * Zv[:, :, d:]).sum(dim=(1, 2))
+            out = out + self.lag_weights[d - 1] * (pair_u - pair_v)
+
+        # 2. Optional long-range active contact pairs (blind Hessian or 3D PDB) sharing the same physics!
+        if self.contact_pairs:
+            for p_idx, (i_p, j_p) in enumerate(self.contact_pairs):
+                pu = (Zu[:, :, i_p] * Zu[:, :, j_p]).sum(dim=-1)
+                pv = (Zv[:, :, i_p] * Zv[:, :, j_p]).sum(dim=-1)
+                out = out + self.contact_gate[p_idx] * (pu - pv)
+
+        return out
 
 
 def build_algo_library_eki_priors(
@@ -217,10 +274,23 @@ def build_algo_library_eki_priors(
                 kind="custom_module",
                 payload=lambda c, l: SpectralFFTPeriodicModule(c, l),
                 source="EKI:algo_library",
-                rationale="O(L log L) 1D real-FFT spectral power filter for mesoscale/helical periodicity",
+                rationale="DC-free RMS-normalized O(L log L) 1D real-FFT spectral shape filter",
                 citation="Cooley-Tukey FFT; spectral nucleosome/helical phasing",
             )
         )
+    # Always include SharedPairwisePotentialModule (pools local |i-j|<=4 + optional long-range contacts!)
+    priors.append(
+        EKIPrior(
+            name="AlgoLib_SharedPairwisePotential",
+            kind="custom_module",
+            payload=lambda c, l, _cp=contact_pairs: SharedPairwisePotentialModule(
+                c, l, contact_pairs=_cp, max_local_lag=4, rank=3
+            ),
+            source="EKI:algo_library",
+            rationale="Shared low-rank symmetric pairwise kernel M=UU^T-VV^T pooled across local neighbors + active contacts",
+            citation="Miyazawa-Jernigan contact potentials; shared-weight pairwise graph convolution",
+        )
+    )
     if contact_pairs:
         priors.append(
             EKIPrior(
@@ -228,7 +298,7 @@ def build_algo_library_eki_priors(
                 kind="custom_module",
                 payload=lambda c, l: HierarchicalPairwiseContactModule(c, l, pairs=contact_pairs, rank=2),
                 source="EKI:algo_library",
-                rationale=f"Rank-2 factorized sparse pairwise contacts on {len(contact_pairs)} active pairs",
+                rationale=f"Per-pair rank-2 sparse pairwise contacts on {len(contact_pairs)} active pairs",
                 citation="Low-rank sparse epistasis; GRB2-SH3 H5-MDL",
             )
         )
