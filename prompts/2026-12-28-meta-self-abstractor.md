@@ -24,3 +24,9 @@
 > OK, try it!
 
 - **Resulting commit:** `meta-self-abstractor`: `bc92355` (Meta-Round 5: Blind FQW-routed A8 cracks Wall 3 on M5 Domainome R2=0.548, M4 GRB2 r=0.9205, M1 R2=0.908, M2 R2=0.951)
+
+6. `2026-12-28T17:20:45Z` / `17:23:01Z`
+> OK can you report, like the style for humans, no dense prose.
+> OK, give me PDF in the style of the simpler Protein_DMS_Self_Abstraction_Report and go on
+
+- **Resulting commit:** `meta-self-abstractor`: `8ea5134` (Meta-Round 6: M3 blind FQW v2 champion 0.3534, cold M6 PF00096 zinc fingers & M7 K562 lentiMPRA stress tests, and 4-page Nature-style Meta_Self_Abstractor_Report.pdf)
