@@ -541,3 +541,12 @@
 3. **Blinded Human Turing Tests (Hidden Answer Keys in `blind_*_answer_key_DO_NOT_PEEK.json`, Interactive Quiz `blind_test_quiz.html`):**
    - **Music (`M01.wav` – `M20.wav`):** 10 untouched real Confirmation Mozart/Haydn excerpts + 10 brand-new zero-copying (`Copy6 = 0.00%`!) compositions from the Level-3 Regime + Signed Recursive Autoseed + Varied Q→A model, all rendered through the identical Studio Concert Grand Piano & reverb.
    - **Pictures (`P01.png` – `P20.png` + 4×5 grid `blind_pictures_P01_to_P20.png`):** 10 untouched real test photos (4 Cats, 2 Dogs, 2 Humans, 2 Flowers) + 10 brand-new Dual-Sign Autoseed EvoFlow pictures from novel flipped/blended blueprints.
+
+### 87. 2026-12-29T13:41:09Z — User Blinded Evaluation Responses (Music M01–M20 & Pictures P01–P20)
+> here, the music is much slower, and also much harder to tell. the images are still relatively easy, the background is not right and some feature correlations are off
+> MUSIC: M01:A M02:R M03:A M04:R M05:R M06:R M07:R M08:A M10:R M11:R M12:A M13:A M14:R M15:R M16:R M17:R M18:R M19:R M20:A
+> PICTURES: P01:R P02:A P03:R P04:A P05:R P06:A P07:A P08:A P09:R P10:R P12:A P13:A P14:A P15:A P16:R P17:R P18:R P19:R P20:R
+
+**Outcome (Branch `signed-recursive-autoseed`, saved in `signed_recursive_autoseed/results/blind_human_eval_20261229.json`):**
+1. **Blinded Music Test (8-bar matched Concert Piano, 0.00% 6-gram copying):** **`9 / 19` (`47.4%`, 1-sided binomial `p = 0.676` — indistinguishable from chance!)**. `7 / 10` Autoseed compositions (`M02, M06, M07, M10, M15, M18, M19`) passed as Real Mozart/Haydn, while `3 / 9` Real works (`M01` Haydn Op. 50/1, `M08` Haydn Op. 20/5, `M12` Mozart K. 169) were flagged as Autoseed *(scope caveat: 8-bar solo piano scale; longer 32+ bar multi-section form & 4-voice polyphony remain harder tests)*.
+2. **Blinded Picture Test (128×128 Dual-Sign Autoseed EvoFlow):** **`18 / 19` (`94.7%`, 1-sided binomial `p = 0.00004`)**. `9 / 9` Real photos identified with `0` false positives; `9 / 10` Autoseed caught; only **`P05`** (radially symmetric pink cosmos flower, where rigid bilateral part correlations are looser) fooled the evaluator. The user's blind critique ("background not right, some feature correlations off") directly corroborates the mathematical Anti-Cat audit (`RF = 0.800` in stripped non-optima = uncaptured higher-order part correlations + missing foreground/background scene separation).
