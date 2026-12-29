@@ -510,3 +510,19 @@
    - **Track AP Audit (treated strictly as ONE related family, `n_independent = 1`):** All 3 WAVs reuse the same 6 templates (`0%` variation, `0` modulations, `0%` quiet dropout bars); matched Q-A exchange yields a clean negative/null finding (`p = 0.518` contour, `p = 0.189` gap).
    - **Independent Real PD Mozart & Haydn Confirmation (`125` Disc / `124` Conf movements, `1,514` Conf periods, 500 stratum-matched exchanges):** Overwhelming confirmation of boundary voice-leading (`+42.55σ`), varied thematic recall (`+38.07σ`, `21×` verbatim!), register coherence (`+23.88σ`), breath→pickup anticipation (`+10.69σ`), and Q–A head echo (`+7.16σ`, all `p = 0.002`), while **falsifying** naive fixed-bar-4/8 cadence pairing on Confirmation (`+0.65σ, p = 0.293`).
    - **Universal Engine 4-Way Ablation on Real Confirmation Quartets:** `signed` leads all ablations (`0.5481 b/bar`, `MDL = 3959.1 b`, `FreshAdvAUC = 0.834` vs. `Positive-Only 0.853`, `Negative-Only 0.966`, `Non-Recursive 0.987`), matching bigram/trigram entropy while documenting remaining movement-level non-stationarity and phase-clock walls in `OPEN_WALLS_AND_REPORT.md`.
+
+### 85. 2026-12-29T12:47:22Z — User Prompt (Would Real Musicians Find Autoseed/ASA Offensive or Incomplete? "Anti-Cat" Stripping in Music: Memoriser vs. Hidden Structure)
+> would real musicians find Autoseed & adversarial self abstractors offensive? or not really capturing their style? can we do anti-cat thing to see if the style remains in the non-optima or non-shoulders, and how to fill in the blanks (extract last traces, do we just need probabilistic memoriser or is there still something to find?)
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `40d7ca4`):** Built `signed_recursive_autoseed/anti_style_residual_audit.py` running the exact musical analog of the "Anti-Cat" residual test on verified public-domain Mozart vs. Haydn string quartets (`125` Discovery / `124` Untouched Confirmation movements):
+1. **Coarse 1-Voice Bar-State Stripping:** Coarse single-voice bar-function states barely separate Mozart vs. Haydn even unstripped (`AUROC = 0.543`, dropping to `0.499 / 0.446 / 0.438` after stripping) — showing that coarse harmonic syntax is shared Classical Period grammar rather than individual composer identity.
+2. **Fine Note-Level & 211-Feature Multiscale "Anti-Mozart" Stripping (THE CAT REMAINS!):**
+   - Even after stripping **every** feature with `|z| >= 2.0` (`162/175` note tokens, `194/211` multiscale) AND even `|z| >= 1.0` (`97/175` note tokens, `118/211` multiscale — pure zero-marginal non-optima!), **linear additive separation (`LR`) drops toward chance (`0.496–0.559`) while nonlinear tree interactions (`RF`) remain completely intact (`0.666–0.674` on note tokens, `0.674–0.702` on 211 multiscale features!)**.
+3. **Filling In the Blanks — Pure Probabilistic Memoriser vs. Structured Hidden Traces (ZERO Memorisation):**
+   - **Pure N-Gram Memoriser FAILS on unseen works:** `5-gram` exact overlap `20.7%` → `AUROC = 0.561`; `6-gram` overlap `12.0%` → `0.567`; `4-gram` → `0.624`.
+   - **Structured Hidden Traces Outside 1-Voice Peaks Strongly Outperform Memorisation:**
+     - Movement-Level Regime & Pacing (`8` feats): **`AUROC = 0.735` (`RF = 0.748`)**
+     - Fine Micro-Geometry & Syncopation (`12` feats): **`AUROC = 0.669` (`RF = 0.677`)**
+     - 4-Voice Polyphonic Counterpoint (`10` feats — Cello vs. Violin I contrary motion, dissonance, harmonic rhythm): **`AUROC = 0.657` (`LR = 0.672`)**
+     - Cadence-gap phrase asymmetry alone (`6` feats): `0.533` *(weak/null at bar resolution)*.
+4. **Deliverables:** `signed_recursive_autoseed/anti_style_residual_audit.py` + `results/anti_style_residual_audit.{png,pdf,json}`.
