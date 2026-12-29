@@ -214,3 +214,24 @@ Recognizing that Stage 9 remained derivative because it anchored hand-authored h
   6. `06_BlindSeed_Frontier_II` (*Universe E2 — Max-Min Farthest-Point Blind AST, repelled from E1*): **`Ur-kNN5 = 1.38`**, **`V_comp = 0.687`**, `Sharp = 0.517`, `1/f = 2.27`
   7. `07_CurlVoronoi_Fracture` (*Universe F — Curl-Warped Anisotropic Power-Voronoi Cleavage*): `Ur-kNN5 = 0.77`, `Sharp = 0.350`, `1/f = 2.51` (`seed 566511`)
   8. `08_Taboo_Fluid_Relic` (*Universe G — Hybrid Taboo SDF Skeleton × Incompressible Curl Turbulence*): `Ur-kNN5 = 0.81`, `Ur-Taboo = +0.48`, `1/f = 2.26`, `Frontier = 0.583` (`seed 7707`)
+
+
+---
+
+## Stage 11: Feature-Transparent Visionary Art ("Epistemic Transparency")
+
+Expanding the accidental `J19` feature-transparent apple discovery into a deliberate two-layer artistic method (`visionary_creativity/run_stage11_feature_transparent_art.py`), where physical photorealistic worlds and their own **live computed `Ur-Autoseed` `SIM(2)` relational graphs, Voronoi feature tessellations, bold Magritte symbolic contours, and committed mis-abstraction lattices (7-fold Vermeer)** co-exist transparently at 300 DPI (`2400×2400` framed + `2048×2048` full-bleed).
+
+---
+
+## Stage 12: Empirical Geometry of the "Sell-Out Vector" & the General "Visionary Vector" in Real Music (`89,741` Unique Spotify Tracks, `114` Genres)
+
+Tested the sell-out vs. visionary vector theory empirically on real music (`visionary_creativity/run_stage12_sellout_and_visionary_vector.py`):
+
+1. **Selling Out IS Centroid & Density-Ridge Gravity (`100%` of canonical sell-out cases, $p = 2.22 \times 10^{-58}$ population-wide):**
+   - Across all **7 canonical "accused of selling out" bands** (`Metallica`, `Linkin Park`, `Bring Me The Horizon`, `Paramore`, `Arctic Monkeys [Early→AM]`, `Green Day`, `Nine Inch Nails`), **7 / 7 (`100%`)** pointed directly toward the **Commercial Hit Centroid** (`cos = +0.633 to +0.879`, mean **`+0.778`**), with `5 / 7` climbing the 28-GMM commercial hit density ridge (`Δ log p_hit = +1.42 to +8.86` nats!).
+   - Across **`N = 436` multi-track Spotify artists** ($\ge 12$ tracks each), moving from an artist's obscure quartile to their commercial-hit quartile aligned positively with the Hit Centroid in **`81.9%` of artists (`mean cos = +0.346`, $p = 2.22 \times 10^{-58}$)** and climbed $+\nabla_z \log p_{\text{hit}}(z)$ in **`70.0%` ($p = 6.66 \times 10^{-13}$)**.
+2. **Plot Twist — Inverting `-v_sell` (`180°`) Produces Extreme Subgenre Caricature, Whereas True Visionary Leaps Are `92°` Orthogonal Escapes (`cos = -0.040`)!**
+   - Simply inverting `z_early - 1.35 * v_sell` lands on **extreme caricature along the same 1D axis** (`Inverted Metallica → Impetigo [grindcore] / Imperialist [black-metal]`; `Inverted Bring Me The Horizon → Angelmaker [black-metal] / The Acacia Strain [death-metal]`).
+   - By contrast, canonical **Visionary Leaps** (`The Beatles [Early→SgtPepper/AbbeyRoad]`, `Radiohead [Bends→OKC/InRainbows]`, `Arctic Monkeys [AM→TBHC/TheCar]`, `Pink Floyd [Early→DarkSide/WYWH]`) are **anti-sell-out on the commercial cliché axes** (`Dance -0.19` vs `+0.50`, `Valence -0.35` vs `+0.24`, `Instr +0.33` vs `-0.23`), **plunge out of commercial hit density** (`Δ log p_hit = -8.19, -6.53, -0.89, -0.66`), AND **open orthogonal new axes** (`Acoust +0.43, Instr +0.33, Tempo +0.39, Dur +0.31`) — yielding **`cos(v_sell_mean, v_vis_mean) = -0.040` (`92°` orthogonal!)**.
+3. **General Visionary Vector & Playable WAV Demonstration:** Synthesized 4 stereo WAV tracks from the same core motif (`01_Original_Motif.wav`, `02_SoldOut_Plus_Vsell.wav`, `03_AntiSellOut_Minus_Vsell.wav`, `04_General_Visionary_Vector.wav`).
