@@ -1,0 +1,224 @@
+{
+  "part1_L": {
+    "roc_auc": 0.3828,
+    "auc_cats": 0.4375,
+    "auc_flowers": 0.375,
+    "brier": 0.308,
+    "eff_acc": 0.4062,
+    "strict_right": 3,
+    "ties": 7,
+    "auto_caught_of_8": 1,
+    "auto_fooled_of_8": 2,
+    "real_right_of_8": 2,
+    "real_flagged_of_8": 4,
+    "mean_p_real": 0.481,
+    "mean_p_auto": 0.538,
+    "decisive_shannon_bits": 0.991,
+    "sem_conf_rho_all16": -0.0971,
+    "sem_conf_rho_gen8": 0.3273,
+    "tag_stats": {
+      "HYP": {
+        "REAL": 4,
+        "AUTOSEED": 1
+      },
+      "OOF": {
+        "REAL": 0,
+        "AUTOSEED": 1
+      },
+      "ANAT": {
+        "REAL": 0,
+        "AUTOSEED": 1
+      }
+    }
+  },
+  "part2_L17_L20": {
+    "mean_human_pct": 37.5,
+    "model_conf_rho": -0.8,
+    "items": {
+      "L17": {
+        "human_pct": 85,
+        "tags": [],
+        "pins": [],
+        "task": "Text_AUTOSEED_Wood_v7",
+        "n_free_steps": 1,
+        "lock_weight": 0.96,
+        "final_whisper": 0.3,
+        "pixel_std": 0.0798,
+        "model_conf": 0.565
+      },
+      "L18": {
+        "human_pct": 10,
+        "tags": [],
+        "pins": [
+          [
+            38,
+            49
+          ]
+        ],
+        "task": "Text_URV3_Steel_v7",
+        "n_free_steps": 1,
+        "lock_weight": 0.97,
+        "final_whisper": 0.38,
+        "pixel_std": 0.04,
+        "model_conf": 0.751
+      },
+      "L19": {
+        "human_pct": 20,
+        "tags": [
+          "ANAT"
+        ],
+        "pins": [
+          [
+            26,
+            77
+          ],
+          [
+            56,
+            78
+          ],
+          [
+            17,
+            55
+          ]
+        ],
+        "task": "ExactCount_5Apples_v7",
+        "n_free_steps": 2,
+        "lock_weight": 0.88,
+        "final_whisper": 0.0,
+        "pixel_std": 0.0492,
+        "model_conf": 0.704
+      },
+      "L20": {
+        "human_pct": 35,
+        "tags": [
+          "ANAT",
+          "HYP"
+        ],
+        "pins": [
+          [
+            21,
+            69
+          ],
+          [
+            23,
+            78
+          ]
+        ],
+        "task": "Window_Mullions_Cat_v7",
+        "n_free_steps": 3,
+        "lock_weight": 0.84,
+        "final_whisper": 0.0,
+        "pixel_std": 0.111,
+        "model_conf": 0.453
+      }
+    }
+  },
+  "tags": {
+    "L01": [],
+    "L02": [],
+    "L03": [],
+    "L04": [],
+    "L05": [],
+    "L06": [
+      "HYP"
+    ],
+    "L07": [
+      "HYP"
+    ],
+    "L08": [],
+    "L09": [
+      "OOF"
+    ],
+    "L10": [],
+    "L11": [
+      "ANAT"
+    ],
+    "L12": [
+      "HYP"
+    ],
+    "L13": [],
+    "L14": [],
+    "L15": [
+      "HYP"
+    ],
+    "L16": [
+      "HYP"
+    ],
+    "L17": [],
+    "L18": [],
+    "L19": [
+      "ANAT"
+    ],
+    "L20": [
+      "ANAT",
+      "HYP"
+    ]
+  },
+  "pins": {
+    "L01": [],
+    "L02": [],
+    "L03": [],
+    "L04": [],
+    "L05": [],
+    "L06": [],
+    "L07": [],
+    "L08": [],
+    "L09": [],
+    "L10": [],
+    "L11": [],
+    "L12": [
+      [
+        35,
+        28
+      ],
+      [
+        43,
+        28
+      ]
+    ],
+    "L13": [
+      [
+        42,
+        46
+      ],
+      [
+        64,
+        47
+      ]
+    ],
+    "L14": [],
+    "L15": [],
+    "L16": [],
+    "L17": [],
+    "L18": [
+      [
+        38,
+        49
+      ]
+    ],
+    "L19": [
+      [
+        26,
+        77
+      ],
+      [
+        56,
+        78
+      ],
+      [
+        17,
+        55
+      ]
+    ],
+    "L20": [
+      [
+        21,
+        69
+      ],
+      [
+        23,
+        78
+      ]
+    ]
+  }
+}
