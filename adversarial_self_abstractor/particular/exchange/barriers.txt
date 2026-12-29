@@ -1,0 +1,24 @@
+path start, best 0.5625 0.04
+penalty for individually locking each slot 0.5225 0.5225 0.5225 0.0
+gain when forcing H within 1 to 4 edits -1.6875 -0.6475 0.5225 0.5225
+gain when forcing J within 1 to 4 edits -1.44 -0.04 -0.04 -0.04
+temporary duplicates False minimum rise to any improvement 1.6875 A,B,C,D (0.5625) / H,B,C,D (2.25) / H,A,C,D (1.44) / H,A,B,D (0.04)
+temporary duplicates True minimum rise to any improvement 0.04 A,B,C,D (0.5625) / A,B,B,D (0.6025) / A,A,B,D (0.6025) / H,A,B,D (0.04)
+broken start, best 0.5625 0.5625
+penalty for individually locking each slot 0.0 0.0 0.0 0.0
+gain when forcing H within 1 to 4 edits -1.6875 -0.6475 -0.6475 -0.6475
+gain when forcing J within 1 to 4 edits -1.44 -0.04 -0.04 -0.04
+temporary duplicates False minimum rise to any improvement unreachable -
+temporary duplicates True minimum rise to any improvement unreachable -
+competing start, best 0.9225 0.6025
+penalty for individually locking each slot 0.0 0.32 0.32 0.0
+gain when forcing H within 1 to 4 edits -1.6875 -0.6475 -0.6475 -0.3275
+gain when forcing J within 1 to 4 edits -1.08 0.32 0.32 0.32
+temporary duplicates False minimum rise to any improvement 1.08 A,B,C,D (0.9225) / A,J,C,D (2.0025) / A,J,B,D (0.6025)
+temporary duplicates True minimum rise to any improvement 0.04 A,B,C,D (0.9225) / A,B,B,D (0.9625) / A,J,B,D (0.6025)
+residual_null start, best 0.0 0.0
+penalty for individually locking each slot 0.0 0.0 0.0 0.0
+gain when forcing H within 1 to 4 edits -2.25 -1.21 -0.04 -0.04
+gain when forcing J within 1 to 4 edits -1.44 -0.04 -0.04 -0.04
+temporary duplicates False minimum rise to any improvement unreachable -
+temporary duplicates True minimum rise to any improvement unreachable -

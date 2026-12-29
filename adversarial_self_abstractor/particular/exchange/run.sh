@@ -6,3 +6,4 @@ mkdir -p "${1:-replay}"
 cd "${1:-replay}"
 python3 "$here/pilot.py" > exact.txt
 python3 "$here/report.py" > summary.txt
+python3 "$here/barriers.py" > barriers.txt
