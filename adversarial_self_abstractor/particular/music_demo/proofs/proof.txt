@@ -20,3 +20,9 @@ WormholeTheory.lean: OK (0 errors, 0 warnings, 0 sorry)
 'MusicKolmogorov.Wormhole.compositional_annihilates_trap' depends on axioms: [propext, Quot.sound]
 'MusicKolmogorov.Wormhole.convex_residual_still_has_mdl_wall' depends on axioms: [propext, Quot.sound]
 'MusicKolmogorov.Wormhole.edge_only_stat_zero_excess' depends on axioms: [propext]
+'MusicKolmogorov.Wormhole.residual_unmasking_snr_boost' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.residual_projection_annihilates_bleedthrough' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.type2_xor_zero_marginal_nonzero_pair' depends on axioms: [propext]
+'MusicKolmogorov.Wormhole.rademacher_rare_positive_leverage_ratio' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.block_mdl_gate_dominates_per_feature_on_collective_tail' depends on axioms: [propext,
+ Quot.sound]

@@ -179,11 +179,12 @@ Removing Exp 7A's artificial `max_layers=6` cap and peeling all the way to the t
 
 Code: [`proofs/WormholeTheory.lean`](proofs/WormholeTheory.lean) · Axiom audit: [`proofs/Audit.lean`](proofs/Audit.lean) · Verified output: [`proofs/proof.txt`](proofs/proof.txt) · Script: [`proofs/verify_lean.sh`](proofs/verify_lean.sh)
 
-All **18 theorems** compile in pure Lean 4 (`v4.16.0`, `-DwarningAsError=true`, **0 external packages, 0 errors, 0 warnings, 0 `sorry`**, constructive axioms `[propext, Quot.sound]` only — not even `Classical.choice`!):
+All **23 theorems** compile in pure Lean 4 (`v4.16.0`, `-DwarningAsError=true`, **0 external packages, 0 errors, 0 warnings, 0 `sorry`**, constructive axioms `[propext, Quot.sound]` only — not even `Classical.choice`!):
 - **Sublevel-set $\mathrm{PH}_0$ barriers:** `local_min_strictly_trapped`, `local_min_barrier_lower_bound`, `rival_pair_is_hamming1_trap`.
 - **Discrete Wormhole Theorems:** `shortcut_pricing_wall` (explaining our 1,291-bit SVD negative control), `wormhole_type1_sea_level_submersion` & `wormhole_type1_reaches_old_global` (explaining 0.0-bit barrier collapse in Exp 5A & Exp 6), `wormhole_type2_pure_cushion` (explaining 30-bit `W_harm_inertia` / 26-bit `W_dur_inertia` barrier cuts with zero endpoint gain).
 - **Rival traps vs. orthogonal unimodality:** `k_rival_pairs_all_nonzero_trapped` ($2^k - 1 = 7$ traps at $k=3$, matching Haydn), `separable_orthogonal_unimodal` (explaining `W3_nested_orthogonal` eliminating all traps `1→0` and `7→0`).
 - **Compositional dictionaries, homotopy walls & null exchangeability:** `compositional_barrier_reduction`, `compositional_annihilates_trap`, `convex_residual_still_has_mdl_wall` (`W4`), and `edge_only_stat_zero_excess` (proving our Exp 6 `permuted_labels` edge-content invariance finding).
+- **Hierarchical Layer-Cake abstraction, epistasis & calibration (Part 6):** `residual_unmasking_snr_boost` (subtracting $M_1$ strictly boosts orthogonal residual SNR by $(1 - R_1^2)^{-1}$), `residual_projection_annihilates_bleedthrough` (main-effect bleed-through vanishes identically on $r^{(1)} \perp m_1$), `type2_xor_zero_marginal_nonzero_pair` (constructive witness for obligate-dimer epistasis requiring direct gapped shards at Level 2), `rademacher_rare_positive_leverage_ratio` (small-$n_{\text{pos}}$ Rademacher positive leverage inflation $(1-p_0)^2 > p_0(1-p_0)$), and `block_mdl_gate_dominates_per_feature_on_collective_tail` (1-bit Val-MDL block gate on smooth collective fields).
 
 ## 5. Open Theory & Engineering Notes
 

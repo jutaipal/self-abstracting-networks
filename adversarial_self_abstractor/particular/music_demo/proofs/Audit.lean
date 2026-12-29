@@ -20,3 +20,8 @@ open MusicKolmogorov.Wormhole
 #print axioms compositional_annihilates_trap
 #print axioms convex_residual_still_has_mdl_wall
 #print axioms edge_only_stat_zero_excess
+#print axioms residual_unmasking_snr_boost
+#print axioms residual_projection_annihilates_bleedthrough
+#print axioms type2_xor_zero_marginal_nonzero_pair
+#print axioms rademacher_rare_positive_leverage_ratio
+#print axioms block_mdl_gate_dominates_per_feature_on_collective_tail
