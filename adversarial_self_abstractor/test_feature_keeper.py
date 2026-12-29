@@ -11,6 +11,8 @@ from adversarial_self_abstractor.feature_keeper import (
     CausalFeatureKeeper,
     FeatureKeeperProposerBridge,
     MaxEntFeatureKeeper,
+    PerLayerAutoAbstractionGate,
+    measure_positional_coupling,
 )
 
 
@@ -150,3 +152,48 @@ def test_feature_keeper_proposer_bridge():
     br_b = FeatureKeeperProposerBridge(task="binary", n_null=39, alpha=0.05)
     rb = br_b.screen_candidates(yb, np.full(Nb, 6.0 / Nb), Pb, round_idx=1, seed=55)
     assert not rb["stopped"] and 11 in rb["accepted_ids"]
+
+
+def test_per_layer_auto_abstraction_gate_and_coupling_detector():
+    """Tests `measure_positional_coupling` + `PerLayerAutoAbstractionGate`:
+    1. Independent degenerate motif windows -> `is_coupled == False`, suggests `'pwm'`.
+    2. Coupled Watson-Crick long-range stem (pos 0 paired with pos 5) -> `is_coupled == True`,
+       pinpoints `peak_pair == (0, 5)`, suggests `'dyadic_pair'`!
+    3. Adjacent coupled motif (pos 2 == pos 3) -> `is_coupled == True`, suggests `'exact_coupled'`.
+    4. MDL gate picks `'pwm'` when softening saves Val bits > extra cost, and refuses `'pwm'`
+       in favor of `'exact'`/`'dyadic'` when PWM fails to pay its parameter tax!"""
+    rng = np.random.default_rng(77)
+    H, W, V = 300, 6, 4
+
+    # 1. Factorized degenerate motif (independent per-position probabilities -> PWM valid!)
+    probs = np.array([
+        [0.7, 0.1, 0.1, 0.1],
+        [0.1, 0.7, 0.1, 0.1],
+        [0.4, 0.4, 0.1, 0.1],
+        [0.1, 0.1, 0.7, 0.1],
+        [0.1, 0.1, 0.1, 0.7],
+        [0.25, 0.25, 0.25, 0.25],
+    ])
+    win_indep = np.stack([rng.choice(V, size=H, p=probs[j]) for j in range(W)], axis=1)
+    c_ind = measure_positional_coupling(win_indep, vocab_size=V, n_null=39, seed=77)
+    assert not c_ind["is_coupled"] and c_ind["suggested_family"] == "pwm", f"Unexpected coupling: {c_ind}"
+
+    # 2. Long-range coupled stem: pos 0 paired with pos 5 (a + b == 3 -> Watson-Crick!)
+    win_stem = rng.integers(0, V, size=(H, W))
+    win_stem[:, 5] = 3 - win_stem[:, 0]
+    c_stem = measure_positional_coupling(win_stem, vocab_size=V, n_null=39, seed=77)
+    assert c_stem["is_coupled"] and c_stem["peak_pair"] == (0, 5) and c_stem["suggested_family"] == "dyadic_pair"
+
+    # 3. Adjacent coupled pair: pos 2 == pos 3 (e.g., exact musical step coupling)
+    win_adj = rng.integers(0, V, size=(H, W))
+    win_adj[:, 3] = win_adj[:, 2]
+    c_adj = measure_positional_coupling(win_adj, vocab_size=V, n_null=39, seed=77)
+    assert c_adj["is_coupled"] and c_adj["peak_pair"] == (2, 3) and c_adj["suggested_family"] == "exact_coupled"
+
+    # 4. MDL gate picks PWM on DNA-like gain and refuses PWM on Music-like over-abstraction
+    gate = PerLayerAutoAbstractionGate(min_abstraction_gain_bits=1.0)
+    dna_dec = gate.select({"exact": (900.0, 15.0), "pwm": (760.0, 110.0)}, baseline_val_nll_bits=1000.0, coupling_info=c_ind)
+    assert dna_dec["chosen"] == "pwm" and dna_dec["delta_pwm_vs_exact_bits"] > 0.0
+    mus_dec = gate.select({"exact": (820.0, 18.0), "pwm": (845.0, 160.0), "dyadic": (790.0, 22.0)}, baseline_val_nll_bits=1000.0, coupling_info=c_stem)
+    assert mus_dec["chosen"] == "dyadic" and mus_dec["delta_pwm_vs_exact_bits"] < 0.0
+

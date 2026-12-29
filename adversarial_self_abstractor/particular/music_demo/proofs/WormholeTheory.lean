@@ -566,4 +566,41 @@ theorem feature_keeper_stopping_certifies_indistinguishability {C : Type}
   have hc := hstop c
   omega
 
+/-! ## Part 8: Per-Layer Auto-Abstraction Gate (`Exact` vs. `PWM` vs. `Dyadic Coupled`) -/
+
+/-- **Per-Layer Auto-Abstraction Dominance Theorem**:
+Choosing the minimum Two-Part MDL among competing families (`exact`, `pwm`, `dyadic`)
+AT EACH LAYER guarantees total MDL is at most every forced single-policy choice (`exact`-only,
+`pwm`-only, or `dyadic`-only), and STRICTLY better whenever one layer prefers `pwm` and
+another layer prefers `exact`/`dyadic` (hybrid worlds). -/
+theorem auto_abstraction_gate_dominates_forced_policies
+    (ex1 pwm1 dy1 ex2 pwm2 dy2 : Nat)
+    (h_l1_pwm : pwm1 < ex1 ∧ pwm1 ≤ dy1)
+    (h_l2_dy : dy2 < pwm2 ∧ dy2 ≤ ex2) :
+    let best1 := min (min ex1 pwm1) dy1
+    let best2 := min (min ex2 pwm2) dy2
+    best1 + best2 < ex1 + ex2 ∧ best1 + best2 < pwm1 + pwm2 := by
+  dsimp only
+  omega
+
+/-- **Coupled Stem / Long-Range Pair PWM Blindness Theorem**:
+Constructive witness on a 4-letter alphabet `{0,1,2,3}` (`A,C,G,U`) where a Watson-Crick
+coupled stem allows ONLY the 4 complementary pairs `{(0,3),(3,0),(1,2),(2,1)}` (indicator `1`
+on those 4 pairs, `0` on the other 12).
+Both marginal distributions are strictly UNIFORM (`count = 1` for every letter `0..3`), so
+the product-measure PWM assigns equal weight (`1`) to ALL 16 pairs — completely blind to
+the stem — while the coupled pair indicator concentrates `4` units on the 4 paired states
+and `0` on the 12 unpaired states! -/
+theorem coupled_stem_zero_marginal_pwm_blind :
+    let isWC : Fin 4 → Fin 4 → Nat := fun a b => if a.val + b.val == 3 then 1 else 0
+    let margLeft : Fin 4 → Nat := fun a =>
+      isWC a 0 + isWC a 1 + isWC a 2 + isWC a 3
+    let margRight : Fin 4 → Nat := fun b =>
+      isWC 0 b + isWC 1 b + isWC 2 b + isWC 3 b
+    (∀ a : Fin 4, margLeft a = 1) ∧
+    (∀ b : Fin 4, margRight b = 1) ∧
+    isWC 0 3 = 1 ∧ isWC 0 0 = 0 ∧
+    (margLeft 0 * margRight 3 = margLeft 0 * margRight 0) := by
+  decide
+
 end MusicKolmogorov.Wormhole

@@ -32,3 +32,7 @@ WormholeTheory.lean: OK (0 errors, 0 warnings, 0 sorry)
 'MusicKolmogorov.Wormhole.feature_keeper_entropy_generativity_tradeoff' depends on axioms: [propext, Quot.sound]
 'MusicKolmogorov.Wormhole.feature_keeper_stopping_certifies_indistinguishability' depends on axioms: [propext,
  Quot.sound]
+'MusicKolmogorov.Wormhole.auto_abstraction_gate_dominates_forced_policies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MusicKolmogorov.Wormhole.coupled_stem_zero_marginal_pwm_blind' depends on axioms: [propext]

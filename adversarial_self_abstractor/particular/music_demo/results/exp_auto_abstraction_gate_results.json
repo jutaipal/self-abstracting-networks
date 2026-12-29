@@ -1,0 +1,133 @@
+{
+  "domain_a_yeast_dna": {
+    "Force_Exact_Only": {
+      "n_layers": 3,
+      "n_pwm": 0,
+      "n_exact": 3,
+      "val_r2": 0.0913,
+      "test_r2": 0.0746,
+      "choices": [
+        "L1:exact(CCGCGC,dPWM=None)",
+        "L2:exact(CCCGCC,dPWM=None)",
+        "L3:exact(CGCGTC,dPWM=None)"
+      ]
+    },
+    "Force_PWM_Only": {
+      "n_layers": 1,
+      "n_pwm": 1,
+      "n_exact": 0,
+      "val_r2": 0.4126,
+      "test_r2": 0.4128,
+      "choices": [
+        "L1:pwm(CCGCGC,dPWM=None)"
+      ]
+    },
+    "Auto_Gate_PerLayer": {
+      "n_layers": 4,
+      "n_pwm": 2,
+      "n_exact": 2,
+      "val_r2": 0.4951,
+      "test_r2": 0.4811,
+      "choices": [
+        "L1:pwm(CCGCGC,dPWM=525.261)",
+        "L2:exact(GAAAAA,dPWM=-43.379)",
+        "L3:exact(GGGTAA,dPWM=-67.814)",
+        "L4:pwm(CCGAAG,dPWM=46.906)"
+      ]
+    }
+  },
+  "domain_b_mozart_music": {
+    "Force_PWM_Only": {
+      "n_layers": 2,
+      "n_pwm": 2,
+      "n_exact": 0,
+      "n_dyadic": 0,
+      "base_test_b_per_note": 3.2143,
+      "test_b_per_note": 3.1433,
+      "test_bits_saved": 571.1,
+      "choices": [
+        "L1:pwm(coup=True)",
+        "L2:pwm(coup=True)"
+      ]
+    },
+    "Force_Exact_Only": {
+      "n_layers": 10,
+      "n_pwm": 0,
+      "n_exact": 3,
+      "n_dyadic": 7,
+      "base_test_b_per_note": 3.2143,
+      "test_b_per_note": 2.9787,
+      "test_bits_saved": 1894.6,
+      "choices": [
+        "L1:dyadic(lag=1)",
+        "L2:dyadic(lag=1)",
+        "L3:exact(coup=True)",
+        "L4:dyadic(lag=1)",
+        "L5:dyadic(lag=1)",
+        "L6:dyadic(lag=1)",
+        "L7:dyadic(lag=4)",
+        "L8:dyadic(lag=1)",
+        "L9:exact(coup=True)",
+        "L10:exact(coup=True)"
+      ]
+    },
+    "Auto_Gate_PerLayer": {
+      "n_layers": 10,
+      "n_pwm": 0,
+      "n_exact": 3,
+      "n_dyadic": 7,
+      "base_test_b_per_note": 3.2143,
+      "test_b_per_note": 2.9787,
+      "test_bits_saved": 1894.6,
+      "choices": [
+        "L1:dyadic(lag=1)",
+        "L2:dyadic(lag=1)",
+        "L3:exact(coup=True)",
+        "L4:dyadic(lag=1)",
+        "L5:dyadic(lag=1)",
+        "L6:dyadic(lag=1)",
+        "L7:dyadic(lag=4)",
+        "L8:dyadic(lag=1)",
+        "L9:exact(coup=True)",
+        "L10:exact(coup=True)"
+      ]
+    }
+  },
+  "domain_c_hybrid_rna": {
+    "stem_coupling_diagnostic": {
+      "is_coupled": true,
+      "peak_mi_bits": 1.9992,
+      "mi_floor_bits": 0.0734,
+      "peak_pair": [
+        2,
+        5
+      ],
+      "suggested_family": "dyadic_pair",
+      "n_windows": 300
+    },
+    "Force_Exact_Only": {
+      "n_layers": 1,
+      "val_r2": 0.2201,
+      "test_r2": 0.1831,
+      "choices": [
+        "L1:dyadic(dyadic_wc3_d10)"
+      ]
+    },
+    "Force_PWM_Only": {
+      "n_layers": 0,
+      "val_r2": -0.0,
+      "test_r2": -0.0,
+      "choices": []
+    },
+    "Auto_Gate_PerLayer": {
+      "n_layers": 2,
+      "val_r2": 0.3336,
+      "test_r2": 0.3268,
+      "choices": [
+        "L1:dyadic(dyadic_wc3_d10)",
+        "L2:pwm(AGCTTA)"
+      ]
+    }
+  },
+  "runtime_sec": 20.5
+}

@@ -16,6 +16,7 @@ python3 exp7a_music_layer_cake.py
 python3 exp7b_vision_layer_cake_cmi.py
 python3 exp8_music_full_floor_layer_cake.py
 python3 exp_feature_keeper_cases.py
+python3 exp_auto_abstraction_gate.py
 python3 make_figures.py
 python3 make_wormhole_figure.py
 python3 make_exp6_figure.py

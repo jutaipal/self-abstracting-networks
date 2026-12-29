@@ -773,3 +773,147 @@ class FeatureKeeperProposerBridge:
             net_bits=net,
             stopped=(len(picked) == 0),
         )
+
+
+# =============================================================================
+# 4. Per-Layer Auto-Abstraction Gate (`Exact` vs `PWM` vs `Dyadic Coupled`)
+# =============================================================================
+
+def _pairwise_mi_bits(col_a: np.ndarray, col_b: np.ndarray, V: int) -> float:
+    """Exact empirical mutual information I(X_a; X_b) in bits for discrete tokens in 0..V-1."""
+    n = len(col_a)
+    if n <= 1:
+        return 0.0
+    joint = np.bincount(col_a * V + col_b, minlength=V * V).reshape(V, V).astype(np.float64) / float(n)
+    pa = joint.sum(axis=1, keepdims=True)
+    pb = joint.sum(axis=0, keepdims=True)
+    prod = pa * pb
+    mask = (joint > 0.0) & (prod > 0.0)
+    return float(np.sum(joint[mask] * np.log2(joint[mask] / prod[mask])))
+
+
+def measure_positional_coupling(
+    aligned_windows: np.ndarray,
+    vocab_size: int,
+    n_null: int = 39,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> Dict[str, object]:
+    """Column-permutation test of positional independence (validity of product-measure PWM).
+
+    Permuting each column `j = 0..W-1` independently destroys ALL inter-position coupling while
+    preserving the exact per-position PWM marginals `p_j(x)`.
+    - If `is_coupled == False`: positions factorize -> product-measure PWM is statistically valid.
+    - If `is_coupled == True` with `|k - j| == 1`: adjacent coupling -> keep exact/dinuc rule.
+    - If `is_coupled == True` with `|k - j| >= 2`: long-range coupling -> promote to dyadic pair!
+    """
+    W_arr = np.asarray(aligned_windows, dtype=np.int64)
+    if W_arr.ndim != 2 or W_arr.shape[0] < 4 or W_arr.shape[1] < 2:
+        return dict(
+            is_coupled=False, peak_mi_bits=0.0, mi_floor_bits=0.0,
+            peak_pair=(0, 0), suggested_family="pwm", n_windows=int(W_arr.shape[0]) if W_arr.ndim == 2 else 0,
+        )
+    H, W = W_arr.shape
+    V = int(vocab_size)
+
+    # Observed pairwise MI across all position pairs j < k
+    pairs = [(j, k) for j in range(W) for k in range(j + 1, W)]
+    obs_mis = [_pairwise_mi_bits(W_arr[:, j], W_arr[:, k], V) for j, k in pairs]
+    best_idx = int(np.argmax(obs_mis))
+    peak_mi = float(obs_mis[best_idx])
+    peak_pair = pairs[best_idx]
+
+    # Exact column-permutation null (exact PWM marginal preservation, zero inter-column coupling)
+    rng = np.random.default_rng(seed)
+    null_max = np.zeros(max(1, n_null), dtype=np.float64)
+    perm_buf = W_arr.copy()
+    for r in range(len(null_max)):
+        for j in range(W):
+            perm_buf[:, j] = W_arr[rng.permutation(H), j]
+        null_max[r] = max(_pairwise_mi_bits(perm_buf[:, j], perm_buf[:, k], V) for j, k in pairs)
+
+    mi_floor = _conformal_quantile(null_max, alpha)
+    is_coupled = bool(peak_mi > mi_floor + 1e-6)
+    if not is_coupled:
+        suggested = "pwm"
+    elif abs(peak_pair[1] - peak_pair[0]) == 1:
+        suggested = "exact_coupled"
+    else:
+        suggested = "dyadic_pair"
+
+    return dict(
+        is_coupled=is_coupled,
+        peak_mi_bits=round(peak_mi, 4),
+        mi_floor_bits=round(mi_floor, 4),
+        peak_pair=peak_pair,
+        suggested_family=suggested,
+        n_windows=H,
+    )
+
+
+class PerLayerAutoAbstractionGate:
+    """Per-layer MDL + Positional-Coupling abstraction selector (Exact vs. PWM vs. Dyadic).
+
+    Runs AT EVERY LAYER inside a Layer-Cake / Feature-Keeper loop with lossless raw-token
+    pass-through so over-abstraction to a product-measure PWM can NEVER kill exact or
+    long-range single-token correlations early.
+
+    Each candidate abstraction `name -> (val_nll_bits, extra_model_bits)` competes strictly on
+    Two-Part Val MDL (`val_nll_bits + extra_model_bits`), optionally annotated by
+    `measure_positional_coupling` so callers can audit *why* a PWM was accepted or rejected.
+    """
+
+    def __init__(self, min_abstraction_gain_bits: float = 1.0):
+        self.min_abstraction_gain_bits = float(min_abstraction_gain_bits)
+
+    def select(
+        self,
+        candidates: Dict[str, Tuple[float, float]],
+        baseline_val_nll_bits: float,
+        coupling_info: Optional[Dict[str, object]] = None,
+    ) -> Dict[str, object]:
+        """Select the strictly MDL-optimal abstraction family for the current layer.
+
+        Parameters
+        ----------
+        candidates : dict[str, (val_nll_bits, model_cost_bits)]
+            e.g. ``{"exact": (va_nll_ex, m_ex), "pwm": (va_nll_pwm, m_pwm), "dyadic": (va_nll_dy, m_dy)}``.
+        baseline_val_nll_bits : float
+            Validation NLL in bits *before* adding this layer.
+        """
+        if not candidates:
+            return dict(chosen=None, accepted=False, net_mdl_gain_bits=0.0, scores={})
+
+        scores = {}
+        best_name, best_mdl = None, math.inf
+        for name, (va_nll, m_bits) in candidates.items():
+            tot = float(va_nll) + float(m_bits)
+            gain = float(baseline_val_nll_bits) - tot
+            scores[name] = dict(
+                val_nll_bits=round(float(va_nll), 3),
+                model_bits=round(float(m_bits), 2),
+                total_mdl_bits=round(tot, 3),
+                net_gain_bits=round(gain, 3),
+            )
+            if tot < best_mdl:
+                best_mdl = tot
+                best_name = name
+
+        net_gain = float(baseline_val_nll_bits) - best_mdl
+        accepted = bool(net_gain >= self.min_abstraction_gain_bits)
+        # If both 'exact' and 'pwm' exist, record explicit Delta_MDL(PWM over Exact)
+        delta_pwm_vs_exact = None
+        if "exact" in scores and "pwm" in scores:
+            delta_pwm_vs_exact = round(
+                scores["exact"]["total_mdl_bits"] - scores["pwm"]["total_mdl_bits"], 3
+            )
+        return dict(
+            chosen=(best_name if accepted else None),
+            best_candidate=best_name,
+            accepted=accepted,
+            net_mdl_gain_bits=round(net_gain, 3),
+            delta_pwm_vs_exact_bits=delta_pwm_vs_exact,
+            coupling=coupling_info,
+            scores=scores,
+        )
+

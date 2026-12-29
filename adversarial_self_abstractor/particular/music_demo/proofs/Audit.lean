@@ -30,3 +30,5 @@ open MusicKolmogorov.Wormhole
 #print axioms feature_keeper_independent_pair_zero_excess
 #print axioms feature_keeper_entropy_generativity_tradeoff
 #print axioms feature_keeper_stopping_certifies_indistinguishability
+#print axioms auto_abstraction_gate_dominates_forced_policies
+#print axioms coupled_stem_zero_marginal_pwm_blind
