@@ -1,0 +1,36 @@
+{
+  "runtime_sec": 78.3,
+  "sb1": {
+    "filename": "01_digdug_guitar_heroes_3Tier_HypersphereADM_L3Theme_16nps.wav",
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 2.93,
+      "warm_vocal_mid_pct": 71.6,
+      "crest_factor_db": 11.3,
+      "dur_s": 90.0,
+      "yngwie_peak_1s_nps": 16,
+      "evh_peak_1s_nps": 14
+    },
+    "yngwie_gain": 1.02
+  },
+  "sb2": {
+    "filename": "02_g4_world_summit_v4_3Tier_HypersphereADM_L3Palette_16nps.wav",
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 2.44,
+      "warm_vocal_mid_pct": 69.9,
+      "crest_factor_db": 12.8,
+      "dur_s": 94.53,
+      "yngwie_peak_1s_nps": 16
+    },
+    "gains": {
+      "moore": 0.0,
+      "santana": 0.69,
+      "reggae": 0.0,
+      "yngwie": 0.95
+    }
+  },
+  "sb3": {
+    "filename": "03_mozart_vivaldi_digdug_3Tier_HypersphereADM_C64_SID.wav",
+    "dur_s": 59.01,
+    "sep_gain": 2.76
+  }
+}
