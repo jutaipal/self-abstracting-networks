@@ -58,14 +58,41 @@ def kraft_selection_bits(M_t: int, t: int, alpha: float = 0.05) -> float:
     return math.log2(2.0 * max(int(M_t), 1) / max(float(alpha) * kraft_weight(t), 1e-12))
 
 
+def _is_binary_target(y: torch.Tensor) -> bool:
+    """Detect strict binary {0, 1} targets cleanly."""
+    with torch.no_grad():
+        u = torch.unique(y.detach())
+        if u.numel() == 0 or u.numel() > 2:
+            return False
+        vals = [float(v.item()) for v in u]
+        return all((abs(v) < 1e-6 or abs(v - 1.0) < 1e-6) for v in vals)
+
+
+def _safe_logit(p: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
+    pc = torch.clamp(p, eps, 1.0 - eps)
+    return torch.log(pc / (1.0 - pc))
+
+
 def exact_total_nll_gain_bits(
     y_va: torch.Tensor,
     pred_before: torch.Tensor,
     pred_after: torch.Tensor,
     sigma_noise: float | None = None,
+    likelihood: str = "gaussian",  # "gaussian" | "binary"
 ) -> float:
-    """Exact total held-out Gaussian log-likelihood ratio gain in TOTAL bits over N_va samples."""
+    """Exact total held-out log-likelihood ratio gain in TOTAL bits over N_va samples.
+
+    Supports both Gaussian regression (`likelihood="gaussian"`) and native Bernoulli
+    cross-entropy (`likelihood="binary"`, exact total BCE gain in bits on {0, 1} targets).
+    """
     with torch.no_grad():
+        if likelihood == "binary":
+            y_d = y_va.double()
+            p0 = torch.clamp(pred_before.double(), 1e-5, 1.0 - 1e-5)
+            p1 = torch.clamp(pred_after.double(), 1e-5, 1.0 - 1e-5)
+            bce0 = -torch.sum(y_d * torch.log2(p0) + (1.0 - y_d) * torch.log2(1.0 - p0))
+            bce1 = -torch.sum(y_d * torch.log2(p1) + (1.0 - y_d) * torch.log2(1.0 - p1))
+            return float((bce0 - bce1).item())
         r0 = (y_va - pred_before).double()
         r1 = (y_va - pred_after).double()
         rss0 = float(torch.sum(r0 * r0).item())
@@ -147,6 +174,54 @@ class BlackBoxFluidBridge(nn.Module):
         return self.alpha * (bb - base) + self.bias
 
 
+class BinaryLogitFluidWrapper(nn.Module):
+    """Exact probability-space residual adapter for binary {0, 1} targets trained in log-odds space:
+        p_new(X) = sigmoid(logit(base_snap(X)) + delta_logit(X))
+    Returns `p_new(X) - base_snap(X)` so `composed(X) = base(X) + wrapper(X) = p_new(X) in (0, 1)`.
+    """
+
+    def __init__(self, base_crystal_fn, delta_logit_mod: nn.Module):
+        super().__init__()
+        self._base_fn = base_crystal_fn
+        self.delta_mod = delta_logit_mod
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        with torch.no_grad():
+            base = self._base_fn(X)
+            if base.ndim > 1:
+                base = base.squeeze(-1)
+            base_logit = _safe_logit(base)
+        d = self.delta_mod(X)
+        if d.ndim > 1:
+            d = d.squeeze(-1)
+        return torch.sigmoid(base_logit + d) - base
+
+
+class BinaryBlackBoxLogitBridge(nn.Module):
+    """2-parameter log-odds Fluid distillation bridge for binary {0, 1} targets:
+        delta_logit(X) = alpha * (logit(f_AI(X)) - logit(base(X))) + bias.
+    """
+
+    def __init__(self, blackbox_fn, base_crystal_fn, alpha: float = 0.5, bias: float = 0.0):
+        super().__init__()
+        self._bb_fn = blackbox_fn
+        self._base_fn = base_crystal_fn
+        self.alpha = nn.Parameter(torch.tensor(float(alpha), dtype=torch.float32), requires_grad=False)
+        self.bias = nn.Parameter(torch.tensor(float(bias), dtype=torch.float32), requires_grad=False)
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        with torch.no_grad():
+            bb = self._bb_fn(X)
+            if bb.ndim > 1:
+                bb = bb.squeeze(-1)
+            base = self._base_fn(X)
+            if base.ndim > 1:
+                base = base.squeeze(-1)
+            bb_l = _safe_logit(bb)
+            base_l = _safe_logit(base)
+        return torch.sigmoid(base_l + self.alpha * (bb_l - base_l) + self.bias) - base
+
+
 def fit_fluid_residual_candidates(
     composed: "ComposedAbstractionModel",
     blackbox_fn,
@@ -159,10 +234,14 @@ def fit_fluid_residual_candidates(
     rc_equivariant: bool = True,
     steps: int = 160,
     batch_size: int = 256,
+    likelihood: str = "gaussian",  # "gaussian" | "binary"
     seed: int = 0,
 ) -> tuple[dict | None, int]:
     """Fit compact continuous Fluid residual candidates STRICTLY on training residuals
-    `res_tr = y_tr - composed(X_tr)` and return `(best_candidate_dict, M_fluid_tested)`.
+    and return `(best_candidate_dict, M_fluid_tested)`.
+
+    When `likelihood == "binary"`, trains natively with `BCEWithLogitsLoss` in log-odds space
+    and selects strictly by held-out Bernoulli BCE (bits).
     """
     dev = X_tr.device
     N_tr, C_in, L_in = X_tr.shape
@@ -170,11 +249,32 @@ def fit_fluid_residual_candidates(
         base_tr = composed(X_tr)
         base_va = composed(X_va)
         res_tr = y_tr - base_tr
+        base_logit_tr = _safe_logit(base_tr) if likelihood == "binary" else None
+        base_logit_va = _safe_logit(base_va) if likelihood == "binary" else None
+
+    # Freeze a snapshot predictor of current crystal terms for binary logit wrappers / BB bridge
+    snap_terms = [m for m in composed.terms]
+    snap_scales = list(composed.term_scales)
+    snap_mean = float(composed.base_mean) + float(composed.recal_bias)
+
+    def _snap_crystal(Xq: torch.Tensor, _terms=snap_terms, _sc=snap_scales, _bm=snap_mean) -> torch.Tensor:
+        out = torch.full((Xq.shape[0],), _bm, device=Xq.device, dtype=Xq.dtype)
+        for i_t, tm in enumerate(_terms):
+            p = tm(Xq)
+            s_i = _sc[i_t] if i_t < len(_sc) else 1.0
+            out = out + s_i * (p.squeeze(-1) if p.ndim > 1 else p)
+        return out
+
+    def _val_loss_score(va_pred: torch.Tensor) -> float:
+        if likelihood == "binary":
+            p = torch.clamp(va_pred.double(), 1e-5, 1.0 - 1e-5)
+            yd = y_va.double()
+            return float((-torch.mean(yd * torch.log2(p) + (1.0 - yd) * torch.log2(1.0 - p))).item())
+        return float(torch.mean((y_va - va_pred) ** 2).item())
 
     cands: list[dict] = []
 
     if fluid_source in ("polygenic_conv", "auto") and L_in >= 6:
-        # Test 2 shrinkage strengths (moderate vs strong L2 -> M_conv = 2) with cosine LR
         k_sz = min(7, L_in)
         for ci, (n_filt, wd) in enumerate([(24, 5e-3), (32, 2e-2)]):
             torch.manual_seed(seed + 101 * (ci + 1))
@@ -188,27 +288,40 @@ def fit_fluid_residual_candidates(
             for _ in range(steps):
                 if N_tr > batch_size:
                     idx = torch.randint(0, N_tr, (batch_size,), generator=gen).to(dev)
-                    xb, rb = X_tr[idx], res_tr[idx]
+                    xb = X_tr[idx]
+                    yb_or_rb = y_tr[idx] if likelihood == "binary" else res_tr[idx]
+                    blb = base_logit_tr[idx] if likelihood == "binary" else None
                 else:
-                    xb, rb = X_tr, res_tr
+                    xb = X_tr
+                    yb_or_rb = y_tr if likelihood == "binary" else res_tr
+                    blb = base_logit_tr
                 opt.zero_grad(set_to_none=True)
                 pred = mod(xb)
-                loss = torch.mean((pred - rb) ** 2)
+                if likelihood == "binary":
+                    loss = torch.nn.functional.binary_cross_entropy_with_logits(blb + pred, yb_or_rb)
+                else:
+                    loss = torch.mean((pred - yb_or_rb) ** 2)
                 loss.backward()
                 opt.step()
                 sched.step()
             mod.eval()
-            with torch.no_grad():
-                va_add = mod(X_va)
-                va_mse = float(torch.mean((y_va - (base_va + va_add)) ** 2).item())
+            if likelihood == "binary":
+                wrapped = BinaryLogitFluidWrapper(_snap_crystal, mod).to(dev)
+                with torch.no_grad():
+                    va_pred = torch.sigmoid(base_logit_va + mod(X_va))
+                c_mod = wrapped
+            else:
+                with torch.no_grad():
+                    va_pred = base_va + mod(X_va)
+                c_mod = mod
             k_eff_fl = max(4, n_filt // 2)
             cands.append({
-                "model": mod,
-                "name": f"Fluid:PolygenicConv(F={n_filt},wd={wd})",
+                "model": c_mod,
+                "name": f"Fluid:PolygenicConv{'BCE' if likelihood == 'binary' else ''}(F={n_filt},wd={wd})",
                 "source": "FLUID:polygenic_conv",
                 "k_eff": k_eff_fl,
-                "val_mse": va_mse,
-                "va_pred": base_va + va_add,
+                "val_loss": _val_loss_score(va_pred),
+                "va_pred": va_pred,
             })
 
     if fluid_source in ("blackbox", "auto") and blackbox_fn is not None:
@@ -216,44 +329,59 @@ def fit_fluid_residual_candidates(
             bb_tr = blackbox_fn(X_tr)
             if bb_tr.ndim > 1:
                 bb_tr = bb_tr.squeeze(-1)
-            diff_tr = (bb_tr - base_tr).double()
-            r_tr_d = res_tr.double()
-            # Closed-form ridge-shrunk scalar alpha & bias strictly on TRAIN!
-            d_mean = float(diff_tr.mean().item())
-            r_mean = float(r_tr_d.mean().item())
-            dc = diff_tr - d_mean
-            rc = r_tr_d - r_mean
-            num = float(torch.sum(dc * rc).item())
-            den = float(torch.sum(dc * dc).item()) + 10.0
-            alpha_hat = max(0.0, min(1.0, num / max(den, 1e-8)))
-            bias_hat = r_mean - alpha_hat * d_mean
-
-            # Freeze a snapshot predictor of current crystal terms for the bridge
-            snap_terms = [m for m in composed.terms]
-            snap_mean = float(composed.base_mean)
-
-            def _snap_crystal(Xq: torch.Tensor, _terms=snap_terms, _bm=snap_mean) -> torch.Tensor:
-                out = torch.full((Xq.shape[0],), _bm, device=Xq.device, dtype=Xq.dtype)
-                for tm in _terms:
-                    p = tm(Xq)
-                    out = out + (p.squeeze(-1) if p.ndim > 1 else p)
-                return out
-
-            br = BlackBoxFluidBridge(blackbox_fn, _snap_crystal, alpha=alpha_hat, bias=bias_hat).to(dev)
-            va_add = br(X_va)
-            va_mse = float(torch.mean((y_va - (base_va + va_add)) ** 2).item())
+        if likelihood == "binary":
+            with torch.no_grad():
+                diff_l_tr = (_safe_logit(bb_tr) - base_logit_tr).detach()
+                diff_l_va = (_safe_logit(blackbox_fn(X_va).squeeze(-1)) - base_logit_va).detach()
+            alpha_p = nn.Parameter(torch.tensor(0.5, device=dev))
+            bias_p = nn.Parameter(torch.tensor(0.0, device=dev))
+            opt_b = torch.optim.Adam([alpha_p, bias_p], lr=0.05)
+            for _ in range(120):
+                opt_b.zero_grad(set_to_none=True)
+                a_c = torch.clamp(alpha_p, 0.0, 1.0)
+                logits_b = base_logit_tr + a_c * diff_l_tr + bias_p
+                loss_b = torch.nn.functional.binary_cross_entropy_with_logits(logits_b, y_tr) + 1e-3 * (a_c ** 2 + bias_p ** 2)
+                loss_b.backward()
+                opt_b.step()
+            a_hat = float(torch.clamp(alpha_p.detach(), 0.0, 1.0).item())
+            b_hat = float(bias_p.detach().item())
+            br = BinaryBlackBoxLogitBridge(blackbox_fn, _snap_crystal, alpha=a_hat, bias=b_hat).to(dev)
+            with torch.no_grad():
+                va_pred = torch.sigmoid(base_logit_va + a_hat * diff_l_va + b_hat)
+            cands.append({
+                "model": br,
+                "name": f"Fluid:BlackBoxLogitBridge(a={a_hat:.2f})",
+                "source": "FLUID:blackbox_bridge",
+                "k_eff": 2,
+                "val_loss": _val_loss_score(va_pred),
+                "va_pred": va_pred,
+            })
+        else:
+            with torch.no_grad():
+                diff_tr = (bb_tr - base_tr).double()
+                r_tr_d = res_tr.double()
+                d_mean = float(diff_tr.mean().item())
+                r_mean = float(r_tr_d.mean().item())
+                dc = diff_tr - d_mean
+                rc = r_tr_d - r_mean
+                num = float(torch.sum(dc * rc).item())
+                den = float(torch.sum(dc * dc).item()) + 10.0
+                alpha_hat = max(0.0, min(1.0, num / max(den, 1e-8)))
+                bias_hat = r_mean - alpha_hat * d_mean
+                br = BlackBoxFluidBridge(blackbox_fn, _snap_crystal, alpha=alpha_hat, bias=bias_hat).to(dev)
+                va_pred = base_va + br(X_va)
             cands.append({
                 "model": br,
                 "name": f"Fluid:BlackBoxBridge(a={alpha_hat:.2f})",
                 "source": "FLUID:blackbox_bridge",
                 "k_eff": 2,
-                "val_mse": va_mse,
-                "va_pred": base_va + va_add,
+                "val_loss": _val_loss_score(va_pred),
+                "va_pred": va_pred,
             })
 
     if not cands:
         return None, 0
-    best = min(cands, key=lambda c: c["val_mse"])
+    best = min(cands, key=lambda c: c["val_loss"])
     return best, len(cands)
 
 
@@ -534,13 +662,24 @@ class ComposedAbstractionModel(nn.Module):
         return 1 + sum(int(m.get("k_eff", 1)) for m in self.term_meta)
 
 
-def _mdl_score(y_true: torch.Tensor, y_pred: torch.Tensor, k_eff: int, n_train: int) -> dict:
-    """Held-out prequential NLL + calibrated active-parameter parsimony (no BIC double-counting)."""
+def _mdl_score(
+    y_true: torch.Tensor,
+    y_pred: torch.Tensor,
+    k_eff: int,
+    n_train: int,
+    likelihood: str = "gaussian",
+) -> dict:
+    """Held-out prequential NLL + calibrated active-parameter parsimony (Gaussian or Bernoulli BCE)."""
     mse = float(torch.mean((y_true - y_pred) ** 2).item())
     var = max(float(torch.var(y_true).item()), 1e-8)
     r2 = 1.0 - mse / var
-    sigma2 = max(mse, 1e-6)
-    nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
+    if likelihood == "binary":
+        p = torch.clamp(y_pred.double(), 1e-5, 1.0 - 1e-5)
+        yd = y_true.double()
+        nll_bits = float((-torch.mean(yd * torch.log2(p) + (1.0 - yd) * torch.log2(1.0 - p))).item())
+    else:
+        sigma2 = max(mse, 1e-6)
+        nll_bits = 0.5 * math.log2(2.0 * math.pi * math.e * sigma2)
     param_bits = (0.25 * int(k_eff)) / float(max(n_train, 1))
     return {
         "val_mse": round(mse, 5),
@@ -559,13 +698,14 @@ def _eval_with_candidate(
     X_va: torch.Tensor,
     y_va: torch.Tensor,
     n_train: int,
+    likelihood: str = "gaussian",
 ) -> dict:
     with torch.no_grad():
         base_pred = composed(X_va)
         c_pred = cand_mod(X_va)
         if c_pred.ndim > 1:
             c_pred = c_pred.squeeze(-1)
-        return _mdl_score(y_va, base_pred + c_pred, composed.total_k_eff() + cand_k_eff, n_train)
+        return _mdl_score(y_va, base_pred + c_pred, composed.total_k_eff() + cand_k_eff, n_train, likelihood=likelihood)
 
 
 def run_simple_round(
@@ -690,6 +830,7 @@ def run_mixed_self_abstraction(
     local_w: int = 8,
     min_mdl_gain_bits: float = 0.02,
     gate_mode: str = "kraft",  # "kraft" (exact anytime Telescoping Kraft Guard) | "legacy"
+    target_type: str = "auto",  # "auto" | "gaussian" | "binary" (native Bernoulli BCE on {0, 1})
     kraft_alpha: float = 0.05,
     sigma_noise: float | None = None,
     early_stop_on_saturation: bool = False,
@@ -713,12 +854,17 @@ def run_mixed_self_abstraction(
     """
     t_start = time.perf_counter()
     N_tr, C_in, L_in = X_tr.shape
+    likelihood = (
+        ("binary" if _is_binary_target(y_tr) else "gaussian")
+        if target_type == "auto"
+        else str(target_type)
+    )
     composed = ComposedAbstractionModel(base_mean=float(torch.mean(y_tr).item())).to(X_tr.device)
 
     with torch.no_grad():
         ai_tr_pred = blackbox_fn(X_tr).squeeze(-1).cpu().numpy()
         y_tr_np = y_tr.cpu().numpy()
-        cur_stats = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr)
+        cur_stats = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr, likelihood=likelihood)
 
     history = [{"round": 0, "tier": "init_mean", "accepted": True, **cur_stats}]
     used_priors: set[str] = set()
@@ -891,14 +1037,14 @@ def run_mixed_self_abstraction(
 
         # Reversible MDL gate: pick strictly best among output-additive, direct replacement (over linear SIMPLE), and latent-energy!
         trial_stats_out = (
-            _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
+            _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr, likelihood=likelihood)
             if cand is not None else None
         )
         trial_stats_rep = None
         if replace_cand is not None:
             fresh_ev = ComposedAbstractionModel(base_mean=float(composed.base_mean)).to(X_tr.device)
             trial_stats_rep = _eval_with_candidate(
-                fresh_ev, replace_cand["model"], int(replace_cand["k_eff"]), X_va, y_va, N_tr
+                fresh_ev, replace_cand["model"], int(replace_cand["k_eff"]), X_va, y_va, N_tr, likelihood=likelihood
             )
 
         best_mode = "out"
@@ -958,7 +1104,9 @@ def run_mixed_self_abstraction(
             else:
                 total_gain_bits = 0.5 * float(N_va) * math.log2(max(rss0, 1e-12) / max(rss1, 1e-12))
         else:
-            total_gain_bits = exact_total_nll_gain_bits(y_va, cur_pred_va, trial_pred_va, sigma_noise=sigma_noise)
+            total_gain_bits = exact_total_nll_gain_bits(
+                y_va, cur_pred_va, trial_pred_va, sigma_noise=sigma_noise, likelihood=likelihood
+            )
 
         mdl_gain = cur_stats["mdl_bits"] - trial_stats["mdl_bits"]
         if gate_mode == "legacy":
@@ -1045,8 +1193,8 @@ def run_mixed_self_abstraction(
         old_bias = float(composed.recal_bias)
         composed.recalibrate_readout_on_natural_train(X_tr, y_tr)
         with torch.no_grad():
-            st_recal = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr)
-        if st_recal["val_mse"] < cur_stats["val_mse"]:
+            st_recal = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr, likelihood=likelihood)
+        if st_recal["nll_bits"] < cur_stats["nll_bits"]:
             cur_stats = st_recal
         else:
             composed.term_scales = old_scales
@@ -1064,20 +1212,21 @@ def run_mixed_self_abstraction(
             fluid_source=fluid_source,
             rc_equivariant=fluid_rc_equivariant,
             steps=fluid_steps,
+            likelihood=likelihood,
             seed=seed + 777,
         )
         if best_fl is not None and m_fl > 0:
             with torch.no_grad():
                 cur_pred_va = composed(X_va)
             fluid_gain_bits = exact_total_nll_gain_bits(
-                y_va, cur_pred_va, best_fl["va_pred"], sigma_noise=sigma_noise
+                y_va, cur_pred_va, best_fl["va_pred"], sigma_noise=sigma_noise, likelihood=likelihood
             )
             r_fl = rounds_executed + 1
             b_sw = 2.0
             param_fl = 0.25 * float(best_fl["k_eff"]) * (float(N_va) / float(max(N_tr, 1)))
             req_fl_bits = b_sw + kraft_selection_bits(m_fl, r_fl, alpha=kraft_alpha) + param_fl
             fl_stats = _mdl_score(
-                y_va, best_fl["va_pred"], composed.total_k_eff() + int(best_fl["k_eff"]), N_tr
+                y_va, best_fl["va_pred"], composed.total_k_eff() + int(best_fl["k_eff"]), N_tr, likelihood=likelihood
             )
             fl_accepted = fluid_gain_bits > req_fl_bits
             fl_entry = {
@@ -1114,7 +1263,7 @@ def run_mixed_self_abstraction(
                     sc_i = composed.term_scales[idx] if idx < len(composed.term_scales) else 1.0
                     y_minus = composed(X_va) - sc_i * composed.terms[idx](X_va).squeeze(-1)
                 k_minus = composed.total_k_eff() - int(composed.term_meta[idx]["k_eff"])
-                st_minus = _mdl_score(y_va, y_minus, k_minus, N_tr)
+                st_minus = _mdl_score(y_va, y_minus, k_minus, N_tr, likelihood=likelihood)
                 if st_minus["mdl_bits"] <= cur_stats["mdl_bits"] - 1e-4:
                     pruned_terms.append(composed.term_meta[idx]["name"])
                     composed.remove_term(idx)
@@ -1145,6 +1294,7 @@ def run_mixed_self_abstraction(
         "schedule": list(schedule),
         "fqw_tier": fqw_tier,
         "gate_mode": gate_mode,
+        "likelihood": likelihood,
         "controller_action": controller_action,
         "rounds_executed": rounds_executed,
         "fluid_unlocked": bool(fluid_unlocked),

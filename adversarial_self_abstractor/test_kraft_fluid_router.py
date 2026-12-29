@@ -104,9 +104,73 @@ def test_itsa_deployment_wrapper_stationary_vs_shifted():
     assert float(np.mean(late_errs)) < 0.45
 
 
+def test_native_binary_bce_signal_and_null():
+    """Verify native Bernoulli-BCE mode auto-detects {0, 1} targets, keeps probabilities in (0, 1),
+    recovers real binary motif signal via BCE Fluid switch, and stays OFF on binary pure null."""
+    torch.manual_seed(11)
+    rng = np.random.default_rng(11)
+    N_tr, N_va, L = 400, 200, 32
+
+    def _make_bin(n: int, signal: bool):
+        idx = rng.integers(0, 4, (n, L))
+        y = np.zeros(n, dtype=np.float32)
+        if signal:
+            # Plant strong GC-rich motif "CGCGCG" in positives (y=1)
+            for i in range(n):
+                if rng.random() < 0.5:
+                    y[i] = 1.0
+                    pos = int(rng.integers(2, L - 8))
+                    idx[i, pos : pos + 6] = [1, 2, 1, 2, 1, 2]
+        else:
+            y = rng.integers(0, 2, n).astype(np.float32)
+        X = torch.zeros(n, 4, L)
+        X.scatter_(1, torch.from_numpy(idx).unsqueeze(1), 1.0)
+        return X, torch.from_numpy(y)
+
+    # 1. Real binary motif signal -> unlocks BCE Fluid and outputs valid probabilities in (0, 1)
+    X_tr, y_tr = _make_bin(N_tr, signal=True)
+    X_va, y_va = _make_bin(N_va, signal=True)
+    res_sig = run_mixed_self_abstraction(
+        lambda x: 0.5 + 0.0 * x.sum(dim=(1, 2)),
+        X_tr, y_tr, X_va, y_va,
+        schedule=("simple",),
+        gate_mode="kraft",
+        target_type="auto",
+        enable_fluid_switch=True,
+        fluid_source="polygenic_conv",
+        fluid_steps=120,
+        seed=0,
+    )
+    assert res_sig["likelihood"] == "binary"
+    assert res_sig["fluid_unlocked"] is True
+    with torch.no_grad():
+        p_va = res_sig["model"](X_va)
+    assert float(p_va.min().item()) > 0.0 and float(p_va.max().item()) < 1.0
+    assert res_sig["final_stats"]["nll_bits"] < 0.65
+
+    # 2. Pure binary noise -> 0 terms & fluid OFF!
+    X_tr_n, y_tr_n = _make_bin(N_tr, signal=False)
+    X_va_n, y_va_n = _make_bin(N_va, signal=False)
+    res_null = run_mixed_self_abstraction(
+        lambda x: 0.5 + 0.0 * x.sum(dim=(1, 2)),
+        X_tr_n, y_tr_n, X_va_n, y_va_n,
+        schedule=("simple",),
+        gate_mode="kraft",
+        target_type="auto",
+        enable_fluid_switch=True,
+        fluid_source="polygenic_conv",
+        fluid_steps=80,
+        seed=0,
+    )
+    assert res_null["likelihood"] == "binary"
+    assert res_null["n_accepted_terms"] == 0
+    assert res_null["fluid_unlocked"] is False
+
+
 if __name__ == "__main__":
     test_telescoping_kraft_weights_sum_below_one()
     test_polygenic_conv_fluid_rc_equivariance()
     test_kraft_gate_zero_false_discovery_on_pure_noise()
     test_itsa_deployment_wrapper_stationary_vs_shifted()
-    print("ALL 4 KRAFT + FLUID + ITSA ROUTER TESTS PASSED!")
+    test_native_binary_bce_signal_and_null()
+    print("ALL 5 KRAFT + FLUID + ITSA + BINARY-BCE ROUTER TESTS PASSED!")
