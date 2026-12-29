@@ -1,10 +1,10 @@
 {
-  "runtime_sec": 86.2,
+  "runtime_sec": 73.4,
   "suite1_pure_noise": {
     "n_trials": 20,
     "disc_any_l0_rate": 0.0,
     "disc_any_l1_rate": 0.0,
-    "disc_any_l2_rate": 0.15,
+    "disc_any_l2_rate": 0.2,
     "confirmed_zero_discovery_rate": 1.0
   },
   "suite2_signed_shoulders": {
@@ -178,16 +178,16 @@
     "premature_abstraction_no_lower": {
       "n_l0": 5,
       "n_l1": 54,
-      "n_l2": 71,
+      "n_l2": 74,
       "recovered_exclusion_S4_S5": false,
       "recovered_transform_S6_S7": true,
       "n_confirmed_xor_3way": 8,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.356,
-      "bits_saved_per_event": 0.644,
-      "mdl_savings_bits": 1526.5,
+      "final_conf_bpn": 2.039,
+      "bits_saved_per_event": 0.961,
+      "mdl_savings_bits": 2363.3,
       "n_mdl_rules": 20,
-      "adversary_auc": 0.9841
+      "adversary_auc": 0.9702
     },
     "nonrecursive_signed": {
       "n_l0": 5,
@@ -197,53 +197,53 @@
       "recovered_transform_S6_S7": false,
       "n_confirmed_xor_3way": 0,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.9876,
-      "bits_saved_per_event": 0.0124,
-      "mdl_savings_bits": 15.4,
+      "final_conf_bpn": 2.9874,
+      "bits_saved_per_event": 0.0126,
+      "mdl_savings_bits": 15.9,
       "n_mdl_rules": 2,
-      "adversary_auc": 0.9921
+      "adversary_auc": 0.9993
     },
     "positive_only": {
       "n_l0": 3,
       "n_l1": 40,
-      "n_l2": 37,
+      "n_l2": 39,
       "recovered_exclusion_S4_S5": false,
       "recovered_transform_S6_S7": true,
       "n_confirmed_xor_3way": 4,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.2296,
-      "bits_saved_per_event": 0.7704,
-      "mdl_savings_bits": 1860.1,
+      "final_conf_bpn": 1.9704,
+      "bits_saved_per_event": 1.0296,
+      "mdl_savings_bits": 2544.4,
       "n_mdl_rules": 20,
-      "adversary_auc": 0.964
+      "adversary_auc": 0.9549
     },
     "negative_only": {
       "n_l0": 2,
       "n_l1": 99,
-      "n_l2": 33,
+      "n_l2": 34,
       "recovered_exclusion_S4_S5": true,
       "recovered_transform_S6_S7": false,
       "n_confirmed_xor_3way": 4,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.6657,
-      "bits_saved_per_event": 0.3343,
-      "mdl_savings_bits": 709.0,
+      "final_conf_bpn": 2.6149,
+      "bits_saved_per_event": 0.3851,
+      "mdl_savings_bits": 842.9,
       "n_mdl_rules": 20,
       "adversary_auc": 1.0
     },
     "recursive_signed_full": {
       "n_l0": 5,
       "n_l1": 141,
-      "n_l2": 71,
+      "n_l2": 74,
       "recovered_exclusion_S4_S5": true,
       "recovered_transform_S6_S7": true,
       "n_confirmed_xor_3way": 8,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.2263,
-      "bits_saved_per_event": 0.7737,
-      "mdl_savings_bits": 1868.9,
+      "final_conf_bpn": 1.9726,
+      "bits_saved_per_event": 1.0274,
+      "mdl_savings_bits": 2538.7,
       "n_mdl_rules": 20,
-      "adversary_auc": 0.9567
+      "adversary_auc": 0.959
     }
   },
   "suite4_hierarchy": {
@@ -258,23 +258,23 @@
       "rec_l2_neg": false,
       "mechanisms_recovered": 2,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.6536,
-      "bits_saved_per_event": 0.3464,
-      "mdl_savings_bits": 882.7,
+      "final_conf_bpn": 2.6032,
+      "bits_saved_per_event": 0.3968,
+      "mdl_savings_bits": 1023.7,
       "n_mdl_rules": 10,
       "adversary_auc": 1.0,
       "top_residual": {
         "feature": "marg_7",
-        "importance": 0.3314,
+        "importance": 0.3532,
         "real_mean": 0.0,
-        "gen_mean": 0.0675,
-        "cohen_d": -3.387
+        "gen_mean": 0.0704,
+        "cohen_d": -2.98
       }
     },
     "negative_only": {
       "n_l0": 3,
       "n_l1": 21,
-      "n_l2": 3,
+      "n_l2": 4,
       "rec_absent_S7": true,
       "rec_l1_pos": false,
       "rec_l1_neg": true,
@@ -282,17 +282,17 @@
       "rec_l2_neg": true,
       "mechanisms_recovered": 3,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.6591,
-      "bits_saved_per_event": 0.3409,
-      "mdl_savings_bits": 849.9,
+      "final_conf_bpn": 2.6411,
+      "bits_saved_per_event": 0.3589,
+      "mdl_savings_bits": 900.3,
       "n_mdl_rules": 12,
-      "adversary_auc": 0.9312,
+      "adversary_auc": 0.9048,
       "top_residual": {
         "feature": "trigram_entropy",
-        "importance": 0.186,
+        "importance": 0.1928,
         "real_mean": 5.321,
-        "gen_mean": 5.5502,
-        "cohen_d": -1.545
+        "gen_mean": 5.5249,
+        "cohen_d": -1.42
       }
     },
     "nonrecursive_signed": {
@@ -306,23 +306,23 @@
       "rec_l2_neg": false,
       "mechanisms_recovered": 1,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.7208,
-      "bits_saved_per_event": 0.2792,
-      "mdl_savings_bits": 720.8,
-      "n_mdl_rules": 7,
-      "adversary_auc": 0.9048,
+      "final_conf_bpn": 2.7158,
+      "bits_saved_per_event": 0.2842,
+      "mdl_savings_bits": 752.0,
+      "n_mdl_rules": 5,
+      "adversary_auc": 0.8924,
       "top_residual": {
         "feature": "trigram_entropy",
-        "importance": 0.2621,
+        "importance": 0.3178,
         "real_mean": 5.321,
-        "gen_mean": 5.5699,
-        "cohen_d": -1.77
+        "gen_mean": 5.5671,
+        "cohen_d": -1.773
       }
     },
     "signed": {
       "n_l0": 7,
       "n_l1": 38,
-      "n_l2": 5,
+      "n_l2": 6,
       "rec_absent_S7": true,
       "rec_l1_pos": true,
       "rec_l1_neg": true,
@@ -330,17 +330,17 @@
       "rec_l2_neg": true,
       "mechanisms_recovered": 5,
       "base_conf_bpn": 3.0,
-      "final_conf_bpn": 2.512,
-      "bits_saved_per_event": 0.488,
-      "mdl_savings_bits": 1191.9,
-      "n_mdl_rules": 20,
-      "adversary_auc": 0.8724,
+      "final_conf_bpn": 2.4399,
+      "bits_saved_per_event": 0.5601,
+      "mdl_savings_bits": 1489.9,
+      "n_mdl_rules": 9,
+      "adversary_auc": 0.518,
       "top_residual": {
-        "feature": "marg_0",
-        "importance": 0.269,
-        "real_mean": 0.2125,
-        "gen_mean": 0.1461,
-        "cohen_d": 1.72
+        "feature": "trigram_entropy",
+        "importance": 0.1198,
+        "real_mean": 5.321,
+        "gen_mean": 5.309,
+        "cohen_d": 0.073
       }
     }
   }

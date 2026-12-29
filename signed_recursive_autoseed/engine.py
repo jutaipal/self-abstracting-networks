@@ -25,6 +25,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
+from scipy.optimize import minimize
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
@@ -875,6 +876,72 @@ class RecursiveSignedAutoseed:
                 meta=dict(u=c["u"], v=c["v"], w=c["w"]),
             ))
 
+        # 2. Universal Level-2 Conditional Motif-Return Operator:
+        #    if x[t-1] == x[t-1-P], test signed discrepancy of x[t] == x[t-P] vs Level-2 Markov-1 null Q_2!
+        #    100% domain-independent: captures multi-step thematic/motif continuation at period P!
+        mr_periods = (2, 4, 8)
+        mr_cands = []
+        for P in mr_periods:
+            def _count_mr(seq_list: List[np.ndarray]) -> Tuple[float, float]:
+                hits, trials = 0.0, 0.0
+                for s in seq_list:
+                    if len(s) <= P + 1:
+                        continue
+                    prev_match = (s[P:-1] == s[:-P - 1])
+                    if np.any(prev_match):
+                        trials += float(np.sum(prev_match))
+                        hits += float(np.sum((s[P + 1:] == s[1:-P]) & prev_match))
+                return hits, trials
+
+            obs_h, obs_tr = _count_mr(seqs_disc)
+            if obs_tr < self.min_expected:
+                continue
+            null_pairs = [_count_mr(rep) for rep in null_q2_reps]
+            null_rates = np.array([h / max(tr, 1.0) for h, tr in null_pairs], dtype=np.float64)
+            exp_h = obs_tr * max(float(null_rates.mean()), 1e-6)
+            if exp_h < self.min_expected and obs_h < self.min_expected:
+                continue
+            z_d = float(signed_poisson_deviance_z(np.array([obs_h]), np.array([exp_h]))[0])
+            sign = +1 if z_d > 0 else -1
+            if self.mode == "positive_only" and sign < 0:
+                continue
+            if self.mode == "negative_only" and sign > 0:
+                continue
+            null_h = np.array([h for h, _ in null_pairs], dtype=np.float64)
+            p_emp = float((1.0 + np.sum(np.abs(signed_poisson_deviance_z(null_h, np.full(R, max(float(null_h.mean()), 1e-6)))) >= abs(z_d))) / float(1 + R))
+            p_comb = max(float(two_sided_normal_p(np.array([z_d]))[0]), p_emp if p_emp > 0.03 else 0.0)
+            mr_cands.append(dict(P=P, obs=obs_h, exp=exp_h, tr=obs_tr, z_d=z_d, sign=sign, p=p_comb,
+                                 lo=math.log((obs_h + 0.5) / (exp_h + 0.5))))
+
+        if mr_cands:
+            mr_q = bh_fdr(np.array([c["p"] for c in mr_cands], dtype=np.float64), m_total=len(mr_periods))
+            for c, qv in zip(mr_cands, mr_q):
+                if qv > self.alpha or abs(c["z_d"]) < 2.6:
+                    continue
+                z_c, conf_ok = None, None
+                if seqs_conf:
+                    P = c["P"]
+                    ch_c, tr_c = 0.0, 0.0
+                    for s in seqs_conf:
+                        if len(s) > P + 1:
+                            pm = (s[P:-1] == s[:-P - 1])
+                            tr_c += float(np.sum(pm))
+                            ch_c += float(np.sum((s[P + 1:] == s[1:-P]) & pm))
+                    null_rate_d = c["exp"] / max(c["tr"], 1.0)
+                    ec = tr_c * max(null_rate_d, 1e-6)
+                    if tr_c >= 5:
+                        z_c = float(signed_poisson_deviance_z(np.array([ch_c]), np.array([ec]))[0])
+                        conf_ok = bool(z_c * c["sign"] >= 2.0)
+                accepted.append(RelationalRule(
+                    level=2, relation_type="conditional_motif_return", sign=c["sign"],
+                    lhs=(f"match(t-1,t-1-{c['P']})",), rhs=f"copy(t-{c['P']})", lag=c["P"],
+                    obs_count=round(float(c["obs"]), 1), exp_count=round(float(c["exp"]), 2),
+                    log_odds=round(float(c["lo"]), 4), z_disc=round(float(c["z_d"]), 3),
+                    p_perm=round(float(c["p"]), 5), q_bh=round(float(qv), 5),
+                    z_conf=round(z_c, 3) if z_c is not None else None, confirmed=conf_ok,
+                    uses_zero_marginal_lower=True, meta=dict(period=c["P"]),
+                ))
+
         accepted.sort(key=lambda r: abs(r.z_disc), reverse=True)
         self.l2_rules = accepted
         return accepted
@@ -944,9 +1011,128 @@ class MDLResidualModel:
             elif kind == "l2_3way" and t >= 2:
                 if int(seq[t - 2]) == r["u"] and int(seq[t - 1]) == r["v"]:
                     logits[r["w_state"]] += w
+            elif kind == "l2_motif_return" and t >= r["period"] + 1:
+                P = r["period"]
+                if int(seq[t - 1]) == int(seq[t - 1 - P]):
+                    logits[int(seq[t - P])] += w
         logits -= np.max(logits)
         p = np.exp(logits)
         return p / np.sum(p)
+
+    def _build_rule_feature_masks(self, seqs: List[np.ndarray], rule: dict) -> List[Tuple[np.ndarray, np.ndarray]]:
+        """Precomputes sparse (rows, cols) active indicator indices per sequence for fast exact
+        convex L-BFGS-B optimization of the log-linear model."""
+        kind = rule["kind"]
+        out = []
+        for s in seqs:
+            L = len(s)
+            if L == 0:
+                out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+                continue
+            if kind == "l0":
+                out.append((np.arange(L, dtype=np.int64), np.full(L, rule["state"], dtype=np.int64)))
+            elif kind == "l1_lag":
+                d = rule["lag"]
+                if L > d:
+                    rows = np.nonzero(s[:-d] == rule["u"])[0] + d
+                    out.append((rows, np.full(len(rows), rule["v"], dtype=np.int64)))
+                else:
+                    out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+            elif kind == "l1_excl":
+                win_w = rule["lag"] - 1
+                u, v = rule["u"], rule["v"]
+                is_u = (s == u); is_v = (s == v)
+                pu = np.zeros(L, dtype=bool); pv = np.zeros(L, dtype=bool)
+                for d in range(1, min(win_w + 1, L)):
+                    pu[d:] |= is_u[:-d]; pv[d:] |= is_v[:-d]
+                ru = np.nonzero(pu)[0]; rv = np.nonzero(pv)[0]
+                rows = np.concatenate([ru, rv])
+                cols = np.concatenate([np.full(len(ru), v, dtype=np.int64), np.full(len(rv), u, dtype=np.int64)])
+                out.append((rows, cols))
+            elif kind == "l1_transform":
+                d = rule["lag"]
+                if L > d:
+                    t_map = self.spec.transforms[rule["t_name"]]
+                    tgts = t_map[s[:-d]]
+                    ok = tgts >= 0
+                    rows = np.nonzero(ok)[0] + d
+                    out.append((rows, tgts[ok].astype(np.int64)))
+                else:
+                    out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+            elif kind == "l2_3way":
+                if L > 2:
+                    rows = np.nonzero((s[:-2] == rule["u"]) & (s[1:-1] == rule["v"]))[0] + 2
+                    out.append((rows, np.full(len(rows), rule["w_state"], dtype=np.int64)))
+                else:
+                    out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+            elif kind == "l2_motif_return":
+                P = rule["period"]
+                if L > P + 1:
+                    pm = (s[P:-1] == s[:-P - 1])
+                    rows = np.nonzero(pm)[0] + P + 1
+                    cols = s[rows - P].astype(np.int64)
+                    out.append((rows, cols))
+                else:
+                    out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+            else:
+                out.append((np.array([], dtype=np.int64), np.array([], dtype=np.int64)))
+        return out
+
+    def _fit_joint_weights_lbfgs(self, seqs_disc: List[np.ndarray], rules: List[dict], l2_reg: float = 1e-4) -> List[dict]:
+        """Exact convex L-BFGS-B joint weight refit STRICTLY on Discovery sequences, preventing
+        additive marginal blow-up across overlapping signed rules!"""
+        if not rules:
+            return []
+        M = self.spec.n_states
+        K = len(rules)
+        # Flatten all sequences into one offset-indexed table for ultra-fast exact gradient
+        lens = [len(s) for s in seqs_disc]
+        N_tot = sum(lens)
+        y_all = np.concatenate(seqs_disc) if N_tot > 0 else np.array([], dtype=np.int64)
+        offsets = np.cumsum([0] + lens[:-1])
+
+        feat_rows, feat_cols = [], []
+        for r in rules:
+            masks = self._build_rule_feature_masks(seqs_disc, r)
+            rs_l, cs_l = [], []
+            for off, (rr, cc) in zip(offsets, masks):
+                if len(rr) > 0:
+                    rs_l.append(rr + off)
+                    cs_l.append(cc)
+            if rs_l:
+                feat_rows.append(np.concatenate(rs_l))
+                feat_cols.append(np.concatenate(cs_l))
+            else:
+                feat_rows.append(np.array([], dtype=np.int64))
+                feat_cols.append(np.array([], dtype=np.int64))
+
+        # Target counts per feature k: sum_t 1[phi_k(t, y_t) == 1]
+        emp_counts = np.array([
+            float(np.sum(y_all[fr] == fc)) if len(fr) > 0 else 0.0
+            for fr, fc in zip(feat_rows, feat_cols)
+        ], dtype=np.float64)
+        row_arange = np.arange(N_tot, dtype=np.int64)
+
+        def nll_and_grad(w_vec: np.ndarray):
+            logits = np.broadcast_to(self.base_logp[None, :], (N_tot, M)).copy()
+            for k in range(K):
+                if len(feat_rows[k]) > 0:
+                    np.add.at(logits, (feat_rows[k], feat_cols[k]), w_vec[k])
+            lmax = logits.max(axis=1, keepdims=True)
+            ex = np.exp(logits - lmax)
+            z = ex.sum(axis=1, keepdims=True)
+            probs = ex / z
+            nll = float(np.sum(lmax[:, 0] + np.log(z[:, 0]) - logits[row_arange, y_all])) + 0.5 * l2_reg * float(np.dot(w_vec, w_vec))
+            grad = np.zeros(K, dtype=np.float64)
+            for k in range(K):
+                if len(feat_rows[k]) > 0:
+                    grad[k] = float(np.sum(probs[feat_rows[k], feat_cols[k]])) - emp_counts[k] + l2_reg * w_vec[k]
+            return nll, grad
+
+        w0 = np.array([r["weight"] for r in rules], dtype=np.float64)
+        res = minimize(nll_and_grad, w0, jac=True, method="L-BFGS-B", bounds=[(-6.0, 6.0)] * K, options={"maxiter": 40})
+        w_opt = res.x
+        return [dict(**{kk: vv for kk, vv in r.items() if kk != "weight"}, weight=float(w_opt[k])) for k, r in enumerate(rules)]
 
     def eval_bits(self, seqs: List[np.ndarray], rules: Optional[List[dict]] = None) -> Tuple[float, int]:
         """Vectorized exact log-likelihood evaluation in bits across all sequences."""
@@ -993,6 +1179,13 @@ class MDLResidualModel:
                     if L > 2:
                         mask = (s[:-2] == r["u"]) & (s[1:-1] == r["v"])
                         logits[2:][mask, r["w_state"]] += w
+                elif kind == "l2_motif_return":
+                    P = r["period"]
+                    if L > P + 1:
+                        pm = (s[P:-1] == s[:-P - 1])
+                        rows = np.nonzero(pm)[0] + P + 1
+                        cols = s[rows - P]
+                        logits[rows, cols] += w
             lmax = logits.max(axis=1, keepdims=True)
             lse = lmax[:, 0] + np.log(np.sum(np.exp(logits - lmax), axis=1))
             chosen = logits[np.arange(L), s]
@@ -1033,12 +1226,27 @@ class MDLResidualModel:
                                       init_w=float(np.clip(r.log_odds, -3.5, 3.5)),
                                       desc=f"L1:transform({r.meta['t_name']},lag={r.lag})"))
         for r in engine.l2_rules:
-            cand_pool.append(dict(kind="l2_3way", u=r.meta["u"], v=r.meta["v"], w_state=r.meta["w"], sign=r.sign,
-                                  init_w=float(np.clip(r.log_odds, -4.5, 4.5)),
-                                  desc=f"L2:3way(({r.lhs[0]},{r.lhs[1]})->{r.rhs})"))
+            if r.relation_type == "conditional_motif_return":
+                cand_pool.append(dict(kind="l2_motif_return", period=r.meta["period"], sign=r.sign,
+                                      init_w=float(np.clip(r.log_odds, -4.0, 4.0)),
+                                      desc=f"L2:motif_return(P={r.meta['period']})"))
+            else:
+                cand_pool.append(dict(kind="l2_3way", u=r.meta["u"], v=r.meta["v"], w_state=r.meta["w"], sign=r.sign,
+                                      init_w=float(np.clip(r.log_odds, -4.5, 4.5)),
+                                      desc=f"L2:3way(({r.lhs[0]},{r.lhs[1]})->{r.rhs})"))
 
         base_disc_bits, n_d = self.eval_bits(seqs_disc, [])
         base_conf_bits, n_c = self.eval_bits(seqs_conf, [])
+
+        # Rank ALL candidates strictly by individual Discovery NLL gain (best-first, NEVER starving L1/L2 behind L0!)
+        scored_cands = []
+        for cand in cand_pool:
+            d_bits_1, _ = self.eval_bits(seqs_disc, [dict(**cand, weight=cand["init_w"])])
+            gain_1 = base_disc_bits - d_bits_1
+            scored_cands.append((gain_1, cand))
+        scored_cands.sort(key=lambda t: t[0], reverse=True)
+        cand_pool = [c for _, c in scored_cands]
+
         cur_disc_bits = base_disc_bits
         cur_conf_bits = base_conf_bits
         accepted: List[dict] = []
@@ -1050,10 +1258,9 @@ class MDLResidualModel:
         for cand in cand_pool:
             if len(accepted) >= max_rules:
                 break
-            # Calibrate scalar weight strictly on Discovery via inexpensive 5-point grid search!
             best_w = None
             best_d_bits = cur_disc_bits
-            for mult in (0.35, 0.70, 1.0, 1.35, 1.75):
+            for mult in (0.40, 0.80, 1.15, 1.50):
                 w_try = cand["init_w"] * mult
                 trial = accepted + [dict(**cand, weight=w_try)]
                 d_bits, _ = self.eval_bits(seqs_disc, trial)
@@ -1062,12 +1269,10 @@ class MDLResidualModel:
                     best_w = w_try
             if best_w is None:
                 continue
-            # Must save MDL bits on Discovery first!
             if (cur_disc_bits - best_d_bits) <= param_cost_bits:
                 continue
             trial = accepted + [dict(**cand, weight=best_w)]
             c_bits, _ = self.eval_bits(seqs_conf, trial)
-            # Independent Confirmation predictive + MDL gate!
             if (cur_conf_bits - c_bits) > param_cost_bits * 0.5:
                 accepted = trial
                 cur_disc_bits = best_d_bits
@@ -1075,6 +1280,23 @@ class MDLResidualModel:
                 trace.append(dict(
                     step=len(accepted), desc=cand["desc"], n_rules=len(accepted),
                     weight=round(best_w, 3),
+                    disc_bpn=round(cur_disc_bits / max(n_d, 1), 4),
+                    conf_bpn=round(cur_conf_bits / max(n_c, 1), 4),
+                    conf_mdl_bits=round(cur_conf_bits + len(accepted) * param_cost_bits, 1),
+                ))
+
+        # Exact convex joint L-BFGS-B refit STRICTLY on Discovery (eliminates additive marginal drift!)
+        if accepted:
+            refit_rules = self._fit_joint_weights_lbfgs(seqs_disc, accepted)
+            refit_d_bits, _ = self.eval_bits(seqs_disc, refit_rules)
+            refit_c_bits, _ = self.eval_bits(seqs_conf, refit_rules)
+            if refit_c_bits < cur_conf_bits:
+                accepted = refit_rules
+                cur_disc_bits = refit_d_bits
+                cur_conf_bits = refit_c_bits
+                trace.append(dict(
+                    step=len(accepted), desc="Convex Joint L-BFGS-B Refit (Discovery-Only)",
+                    n_rules=len(accepted),
                     disc_bpn=round(cur_disc_bits / max(n_d, 1), 4),
                     conf_bpn=round(cur_conf_bits / max(n_c, 1), 4),
                     conf_mdl_bits=round(cur_conf_bits + len(accepted) * param_cost_bits, 1),

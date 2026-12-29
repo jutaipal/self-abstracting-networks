@@ -1,0 +1,786 @@
+{
+  "runtime_sec": 100.7,
+  "track_ap_family_audit": {
+    "family_status": "ONE_RELATED_FAMILY (n_independent = 1; all 3 WAVs reuse the same 6 phrase/chord templates)",
+    "shared_templates": [
+      "PHRASE_MOORE_Q1",
+      "PHRASE_YNGWIE_A1",
+      "TRADE_MOORE_2B_A",
+      "TRADE_YNGWIE_2B_A",
+      "FINALE_LEAD_MAIN",
+      "BASE_8BAR_CHORDS"
+    ],
+    "harmonic_modulation_count": 0,
+    "verbatim_repeat_variation_pct": 0.0,
+    "acoustic_summary": [
+      {
+        "track": "01_g3_duet",
+        "bpm": 98.0,
+        "n_bars": 24,
+        "bar_rms_cv": 0.142,
+        "quiet_dropout_bar_frac": 0.0,
+        "spectral_centroid_hz_mean": 3040.7,
+        "spectral_centroid_hz_cv": 0.164,
+        "stereo_lr_shift_sd": 0.035
+      },
+      {
+        "track": "02_g3_trio",
+        "bpm": 102.0,
+        "n_bars": 28,
+        "bar_rms_cv": 0.149,
+        "quiet_dropout_bar_frac": 0.0,
+        "spectral_centroid_hz_mean": 3086.7,
+        "spectral_centroid_hz_cv": 0.178,
+        "stereo_lr_shift_sd": 0.041
+      },
+      {
+        "track": "03_ballad_duet",
+        "bpm": 84.0,
+        "n_bars": 20,
+        "bar_rms_cv": 0.196,
+        "quiet_dropout_bar_frac": 0.0,
+        "spectral_centroid_hz_mean": 2646.3,
+        "spectral_centroid_hz_cv": 0.074,
+        "stereo_lr_shift_sd": 0.038
+      }
+    ],
+    "qa_exchange_test_track_ap": {
+      "n_pairs_in_family": 4,
+      "genuine_head_contour_cos": 0.014,
+      "exchanged_head_contour_cos": 0.0493,
+      "p_contour_greater": 0.5183,
+      "genuine_boundary_gap_st": 3.5,
+      "exchanged_boundary_gap_st": 6.11,
+      "p_gap_smaller": 0.1894,
+      "verdict": "NULL / NEGATIVE FINDING: Track AP answers are fixed independent templates; exchanging answers does NOT degrade structural coupling!"
+    },
+    "missing_beyond_synthesis": [
+      "True conditional Q->A dependence (Track AP pastes fixed A templates unconditioned on Q's pitch, motif, or tension).",
+      "Varied thematic development (repeated licks like TRADE_MOORE_1B are verbatim clones with 0% variation).",
+      "Full-band breathing silence & anticipation (0.0% quiet dropout bars in backing tracks; flat bar-to-bar RMS CV ~0.07-0.14).",
+      "Long-range harmonic departure & return (BASE_8BAR_CHORDS loops verbatim with 0 modulations)."
+    ]
+  },
+  "real_corpus_qa_exchange": {
+    "discovery": {
+      "n_periods": 1441,
+      "metrics": {
+        "head_contour_cos": {
+          "genuine": 0.1076,
+          "exchanged_mean": 0.0078,
+          "z_vs_exchanged": 8.07,
+          "p_perm": 0.002
+        },
+        "boundary_pitch_gap": {
+          "genuine": 3.0777,
+          "exchanged_mean": 8.5639,
+          "z_vs_exchanged": 42.38,
+          "p_perm": 0.002
+        },
+        "register_diff": {
+          "genuine": 3.9926,
+          "exchanged_mean": 6.454,
+          "z_vs_exchanged": 24.49,
+          "p_perm": 0.002
+        },
+        "openQ_to_closedA_rate": {
+          "genuine": 0.0333,
+          "exchanged_mean": 0.026,
+          "z_vs_exchanged": 2.45,
+          "p_perm": 0.00599
+        },
+        "varied_recall_rate": {
+          "genuine": 0.052,
+          "exchanged_mean": 0.0019,
+          "z_vs_exchanged": 45.25,
+          "p_perm": 0.002
+        },
+        "verbatim_copy_rate": {
+          "genuine": 0.0021,
+          "exchanged_mean": 0.0003,
+          "z_vs_exchanged": 4.26,
+          "p_perm": 0.00998
+        },
+        "breath_to_pickup_rate": {
+          "genuine": 0.0375,
+          "exchanged_mean": 0.0076,
+          "z_vs_exchanged": 14.83,
+          "p_perm": 0.002
+        }
+      }
+    },
+    "confirmation": {
+      "n_periods": 1514,
+      "metrics": {
+        "head_contour_cos": {
+          "genuine": 0.0926,
+          "exchanged_mean": 0.0045,
+          "z_vs_exchanged": 7.16,
+          "p_perm": 0.002
+        },
+        "boundary_pitch_gap": {
+          "genuine": 3.2741,
+          "exchanged_mean": 8.7651,
+          "z_vs_exchanged": 42.55,
+          "p_perm": 0.002
+        },
+        "register_diff": {
+          "genuine": 4.3061,
+          "exchanged_mean": 6.6051,
+          "z_vs_exchanged": 23.88,
+          "p_perm": 0.002
+        },
+        "openQ_to_closedA_rate": {
+          "genuine": 0.0363,
+          "exchanged_mean": 0.0342,
+          "z_vs_exchanged": 0.65,
+          "p_perm": 0.29341
+        },
+        "varied_recall_rate": {
+          "genuine": 0.0423,
+          "exchanged_mean": 0.0018,
+          "z_vs_exchanged": 38.07,
+          "p_perm": 0.002
+        },
+        "verbatim_copy_rate": {
+          "genuine": 0.002,
+          "exchanged_mean": 0.0004,
+          "z_vs_exchanged": 3.45,
+          "p_perm": 0.01597
+        },
+        "breath_to_pickup_rate": {
+          "genuine": 0.037,
+          "exchanged_mean": 0.0122,
+          "z_vs_exchanged": 10.69,
+          "p_perm": 0.002
+        }
+      }
+    }
+  },
+  "music_4way_ablation": {
+    "positive_only": {
+      "disc_counts": {
+        "l0": 5,
+        "l1": 40,
+        "l2": 23
+      },
+      "confirmed_counts": {
+        "l0": 5,
+        "l1": 36,
+        "l2": 19
+      },
+      "base_conf_bpn": 3.3219,
+      "final_conf_bpn": 2.7784,
+      "bits_saved_per_bar": 0.5435,
+      "mdl_savings_bits": 3923.6,
+      "n_mdl_rules": 24,
+      "adversary_auc": 0.8533,
+      "top_unexplained_residuals": [
+        {
+          "feature": "unique_ratio",
+          "importance": 0.1332,
+          "real_mean": 0.8131,
+          "gen_mean": 0.909,
+          "cohen_d": -0.815
+        },
+        {
+          "feature": "marg_3",
+          "importance": 0.1249,
+          "real_mean": 0.0333,
+          "gen_mean": 0.0503,
+          "cohen_d": -0.419
+        },
+        {
+          "feature": "marg_9",
+          "importance": 0.0974,
+          "real_mean": 0.1405,
+          "gen_mean": 0.1261,
+          "cohen_d": 0.088
+        }
+      ]
+    },
+    "negative_only": {
+      "disc_counts": {
+        "l0": 5,
+        "l1": 47,
+        "l2": 0
+      },
+      "confirmed_counts": {
+        "l0": 5,
+        "l1": 43,
+        "l2": 0
+      },
+      "base_conf_bpn": 3.3219,
+      "final_conf_bpn": 2.9954,
+      "bits_saved_per_bar": 0.3265,
+      "mdl_savings_bits": 2263.6,
+      "n_mdl_rules": 24,
+      "adversary_auc": 0.9655,
+      "top_unexplained_residuals": [
+        {
+          "feature": "trigram_entropy",
+          "importance": 0.2081,
+          "real_mean": 4.9441,
+          "gen_mean": 5.3777,
+          "cohen_d": -1.465
+        },
+        {
+          "feature": "bigram_entropy",
+          "importance": 0.1436,
+          "real_mean": 4.2601,
+          "gen_mean": 4.8061,
+          "cohen_d": -1.566
+        },
+        {
+          "feature": "rep_lag1",
+          "importance": 0.1407,
+          "real_mean": 0.3118,
+          "gen_mean": 0.1855,
+          "cohen_d": 1.391
+        }
+      ]
+    },
+    "nonrecursive_signed": {
+      "disc_counts": {
+        "l0": 10,
+        "l1": 0,
+        "l2": 0
+      },
+      "confirmed_counts": {
+        "l0": 10,
+        "l1": 0,
+        "l2": 0
+      },
+      "base_conf_bpn": 3.3219,
+      "final_conf_bpn": 3.0784,
+      "bits_saved_per_bar": 0.2435,
+      "mdl_savings_bits": 1775.0,
+      "n_mdl_rules": 9,
+      "adversary_auc": 0.9866,
+      "top_unexplained_residuals": [
+        {
+          "feature": "trigram_entropy",
+          "importance": 0.2433,
+          "real_mean": 4.9441,
+          "gen_mean": 5.409,
+          "cohen_d": -1.601
+        },
+        {
+          "feature": "rep_lag1",
+          "importance": 0.2286,
+          "real_mean": 0.3118,
+          "gen_mean": 0.1364,
+          "cohen_d": 1.983
+        },
+        {
+          "feature": "bigram_entropy",
+          "importance": 0.1327,
+          "real_mean": 4.2601,
+          "gen_mean": 4.833,
+          "cohen_d": -1.687
+        }
+      ]
+    },
+    "signed": {
+      "disc_counts": {
+        "l0": 10,
+        "l1": 95,
+        "l2": 31
+      },
+      "confirmed_counts": {
+        "l0": 10,
+        "l1": 85,
+        "l2": 22
+      },
+      "base_conf_bpn": 3.3219,
+      "final_conf_bpn": 2.7738,
+      "bits_saved_per_bar": 0.5481,
+      "mdl_savings_bits": 3959.1,
+      "n_mdl_rules": 24,
+      "adversary_auc": 0.8341,
+      "top_unexplained_residuals": [
+        {
+          "feature": "marg_9",
+          "importance": 0.1609,
+          "real_mean": 0.1405,
+          "gen_mean": 0.218,
+          "cohen_d": -0.434
+        },
+        {
+          "feature": "bigram_entropy",
+          "importance": 0.1148,
+          "real_mean": 4.2601,
+          "gen_mean": 4.2785,
+          "cohen_d": -0.028
+        },
+        {
+          "feature": "trigram_entropy",
+          "importance": 0.0891,
+          "real_mean": 4.9441,
+          "gen_mean": 4.8453,
+          "cohen_d": 0.147
+        }
+      ]
+    }
+  },
+  "signed_recursive_details": {
+    "silence_bar_rate_conf": 0.0475,
+    "top_confirmed_rules": [
+      {
+        "label": "L1 repetition (lag=1): VIRTUOSO_BURST->VIRTUOSO_BURST",
+        "z_conf": 27.411,
+        "sign": 1
+      },
+      {
+        "label": "L0 positive_peak: TONIC_CALM_LOW",
+        "z_conf": 27.377,
+        "sign": 1
+      },
+      {
+        "label": "L1 repetition (lag=2): VIRTUOSO_BURST->VIRTUOSO_BURST",
+        "z_conf": 22.531,
+        "sign": 1
+      },
+      {
+        "label": "L1 repetition (lag=1): SILENCE_REST->SILENCE_REST",
+        "z_conf": 19.737,
+        "sign": 1
+      },
+      {
+        "label": "L1 repetition (lag=4): VIRTUOSO_BURST->VIRTUOSO_BURST",
+        "z_conf": 18.259,
+        "sign": 1
+      },
+      {
+        "label": "L1 ordering (lag=1): CHROM_INFLECTION->TONIC_CALM_LOW",
+        "z_conf": -8.958,
+        "sign": -1
+      },
+      {
+        "label": "L1 ordering (lag=1): VIRTUOSO_BURST->SILENCE_REST",
+        "z_conf": -9.188,
+        "sign": -1
+      },
+      {
+        "label": "L0 negative_shoulder: DOM_TENSION_HIGH",
+        "z_conf": -9.248,
+        "sign": -1
+      },
+      {
+        "label": "L0 negative_shoulder: TONIC_CADENCE",
+        "z_conf": -21.856,
+        "sign": -1
+      },
+      {
+        "label": "L0 negative_peak: DOM_HALF_CADENCE",
+        "z_conf": -22.903,
+        "sign": -1
+      }
+    ],
+    "accepted_mdl_trace": [
+      {
+        "step": 0,
+        "desc": "Baseline Null Q",
+        "n_rules": 0,
+        "disc_bpn": 3.3219,
+        "conf_bpn": 3.3219,
+        "conf_mdl_bits": 25416.1
+      },
+      {
+        "step": 1,
+        "desc": "L1:repetition(VIRTUOSO_BURST->VIRTUOSO_BURST,lag=1)",
+        "n_rules": 1,
+        "weight": 1.68,
+        "disc_bpn": 3.1822,
+        "conf_bpn": 3.1984,
+        "conf_mdl_bits": 24481.0
+      },
+      {
+        "step": 2,
+        "desc": "L1:repetition(VIRTUOSO_BURST->VIRTUOSO_BURST,lag=2)",
+        "n_rules": 2,
+        "weight": 1.187,
+        "disc_bpn": 3.1404,
+        "conf_bpn": 3.1701,
+        "conf_mdl_bits": 24273.8
+      },
+      {
+        "step": 3,
+        "desc": "L0:positive_peak(TONIC_CALM_LOW)",
+        "n_rules": 3,
+        "weight": 1.149,
+        "disc_bpn": 3.0394,
+        "conf_bpn": 3.0746,
+        "conf_mdl_bits": 23553.3
+      },
+      {
+        "step": 4,
+        "desc": "L1:repetition(VIRTUOSO_BURST->VIRTUOSO_BURST,lag=4)",
+        "n_rules": 4,
+        "weight": 0.745,
+        "disc_bpn": 3.024,
+        "conf_bpn": 3.0653,
+        "conf_mdl_bits": 23491.4
+      },
+      {
+        "step": 5,
+        "desc": "L0:negative_peak(DOM_HALF_CADENCE)",
+        "n_rules": 5,
+        "weight": -1.18,
+        "disc_bpn": 2.9877,
+        "conf_bpn": 3.0391,
+        "conf_mdl_bits": 23300.7
+      },
+      {
+        "step": 6,
+        "desc": "L0:negative_shoulder(TONIC_CADENCE)",
+        "n_rules": 6,
+        "weight": -1.02,
+        "disc_bpn": 2.9555,
+        "conf_bpn": 3.0117,
+        "conf_mdl_bits": 23101.5
+      },
+      {
+        "step": 7,
+        "desc": "L2:motif_return(P=4)",
+        "n_rules": 7,
+        "weight": 0.775,
+        "disc_bpn": 2.9262,
+        "conf_bpn": 2.9921,
+        "conf_mdl_bits": 22961.2
+      },
+      {
+        "step": 8,
+        "desc": "L1:repetition(CHROM_INFLECTION->CHROM_INFLECTION,lag=1)",
+        "n_rules": 8,
+        "weight": 1.381,
+        "disc_bpn": 2.865,
+        "conf_bpn": 2.9418,
+        "conf_mdl_bits": 22585.6
+      },
+      {
+        "step": 9,
+        "desc": "L1:repetition(TONIC_CALM_LOW->TONIC_CALM_LOW,lag=1)",
+        "n_rules": 9,
+        "weight": 0.489,
+        "disc_bpn": 2.8608,
+        "conf_bpn": 2.9395,
+        "conf_mdl_bits": 22578.2
+      },
+      {
+        "step": 10,
+        "desc": "L2:motif_return(P=2)",
+        "n_rules": 10,
+        "weight": 0.481,
+        "disc_bpn": 2.8428,
+        "conf_bpn": 2.9275,
+        "conf_mdl_bits": 22495.7
+      },
+      {
+        "step": 11,
+        "desc": "L0:positive_shoulder(SILENCE_REST)",
+        "n_rules": 11,
+        "weight": -0.789,
+        "disc_bpn": 2.8273,
+        "conf_bpn": 2.9218,
+        "conf_mdl_bits": 22461.9
+      },
+      {
+        "step": 12,
+        "desc": "L1:repetition(CHROM_INFLECTION->CHROM_INFLECTION,lag=2)",
+        "n_rules": 12,
+        "weight": 0.975,
+        "disc_bpn": 2.8116,
+        "conf_bpn": 2.9103,
+        "conf_mdl_bits": 22384.3
+      },
+      {
+        "step": 13,
+        "desc": "L2:motif_return(P=8)",
+        "n_rules": 13,
+        "weight": 0.374,
+        "disc_bpn": 2.8086,
+        "conf_bpn": 2.9056,
+        "conf_mdl_bits": 22357.7
+      },
+      {
+        "step": 14,
+        "desc": "L1:repetition(CHROM_INFLECTION->CHROM_INFLECTION,lag=4)",
+        "n_rules": 14,
+        "weight": 0.264,
+        "disc_bpn": 2.8072,
+        "conf_bpn": 2.9043,
+        "conf_mdl_bits": 22358.0
+      },
+      {
+        "step": 15,
+        "desc": "L1:ordering(VIRTUOSO_BURST->SILENCE_REST,lag=1)",
+        "n_rules": 15,
+        "weight": -1.651,
+        "disc_bpn": 2.8058,
+        "conf_bpn": 2.9025,
+        "conf_mdl_bits": 22353.6
+      },
+      {
+        "step": 16,
+        "desc": "L1:repetition(SILENCE_REST->SILENCE_REST,lag=1)",
+        "n_rules": 16,
+        "weight": 2.75,
+        "disc_bpn": 2.7732,
+        "conf_bpn": 2.8612,
+        "conf_mdl_bits": 22047.4
+      },
+      {
+        "step": 17,
+        "desc": "L0:positive_shoulder(DOM_TENSION_LOW)",
+        "n_rules": 17,
+        "weight": 0.554,
+        "disc_bpn": 2.7344,
+        "conf_bpn": 2.8251,
+        "conf_mdl_bits": 21780.8
+      },
+      {
+        "step": 18,
+        "desc": "L1:repetition(DOM_TENSION_LOW->DOM_TENSION_LOW,lag=2)",
+        "n_rules": 18,
+        "weight": 0.575,
+        "disc_bpn": 2.7301,
+        "conf_bpn": 2.823,
+        "conf_mdl_bits": 21774.5
+      },
+      {
+        "step": 19,
+        "desc": "L1:exclusion(SILENCE_REST!=TONIC_CALM_LOW,W=4)",
+        "n_rules": 19,
+        "weight": -0.507,
+        "disc_bpn": 2.7264,
+        "conf_bpn": 2.8192,
+        "conf_mdl_bits": 21755.6
+      },
+      {
+        "step": 20,
+        "desc": "L1:ordering(TONIC_CALM_LOW->DOM_TENSION_HIGH,lag=1)",
+        "n_rules": 20,
+        "weight": -0.869,
+        "disc_bpn": 2.7224,
+        "conf_bpn": 2.8162,
+        "conf_mdl_bits": 21742.0
+      },
+      {
+        "step": 21,
+        "desc": "L1:ordering(CHROM_INFLECTION->TONIC_HIGH_APEX,lag=1)",
+        "n_rules": 21,
+        "weight": -0.717,
+        "disc_bpn": 2.7211,
+        "conf_bpn": 2.8146,
+        "conf_mdl_bits": 21739.5
+      },
+      {
+        "step": 22,
+        "desc": "L1:repetition(TONIC_HIGH_APEX->TONIC_HIGH_APEX,lag=1)",
+        "n_rules": 22,
+        "weight": 0.904,
+        "disc_bpn": 2.713,
+        "conf_bpn": 2.8069,
+        "conf_mdl_bits": 21691.0
+      },
+      {
+        "step": 23,
+        "desc": "L1:transform(tension_to_resolution,lag=1)",
+        "n_rules": 23,
+        "weight": 0.267,
+        "disc_bpn": 2.7094,
+        "conf_bpn": 2.8033,
+        "conf_mdl_bits": 21672.8
+      },
+      {
+        "step": 24,
+        "desc": "L1:transform(register_lift,lag=1)",
+        "n_rules": 24,
+        "weight": -0.338,
+        "disc_bpn": 2.7076,
+        "conf_bpn": 2.8018,
+        "conf_mdl_bits": 21671.1
+      },
+      {
+        "step": 24,
+        "desc": "Convex Joint L-BFGS-B Refit (Discovery-Only)",
+        "n_rules": 24,
+        "disc_bpn": 2.6815,
+        "conf_bpn": 2.7738,
+        "conf_mdl_bits": 21456.9
+      }
+    ],
+    "unexplained_adversary_residuals": [
+      {
+        "feature": "marg_9",
+        "importance": 0.1609,
+        "real_mean": 0.1405,
+        "gen_mean": 0.218,
+        "cohen_d": -0.434
+      },
+      {
+        "feature": "bigram_entropy",
+        "importance": 0.1148,
+        "real_mean": 4.2601,
+        "gen_mean": 4.2785,
+        "cohen_d": -0.028
+      },
+      {
+        "feature": "trigram_entropy",
+        "importance": 0.0891,
+        "real_mean": 4.9441,
+        "gen_mean": 4.8453,
+        "cohen_d": 0.147
+      },
+      {
+        "feature": "unique_ratio",
+        "importance": 0.0887,
+        "real_mean": 0.8131,
+        "gen_mean": 0.8705,
+        "cohen_d": -0.464
+      },
+      {
+        "feature": "max_run_len",
+        "importance": 0.0737,
+        "real_mean": 0.1067,
+        "gen_mean": 0.1558,
+        "cohen_d": -0.494
+      }
+    ],
+    "long_range_lag4_8_confirmed": [
+      {
+        "type": "repetition",
+        "lhs": [
+          "VIRTUOSO_BURST"
+        ],
+        "rhs": "VIRTUOSO_BURST",
+        "lag": 4,
+        "sign": 1,
+        "z_disc": 19.511,
+        "z_conf": 18.259
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "VIRTUOSO_BURST"
+        ],
+        "rhs": "VIRTUOSO_BURST",
+        "lag": 8,
+        "sign": 1,
+        "z_disc": 15.731,
+        "z_conf": 13.048
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "CHROM_INFLECTION"
+        ],
+        "rhs": "CHROM_INFLECTION",
+        "lag": 4,
+        "sign": 1,
+        "z_disc": 11.105,
+        "z_conf": 9.119
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "TONIC_CALM_LOW"
+        ],
+        "rhs": "TONIC_CALM_LOW",
+        "lag": 4,
+        "sign": 1,
+        "z_disc": 9.58,
+        "z_conf": 7.956
+      },
+      {
+        "type": "ordering",
+        "lhs": [
+          "TONIC_CALM_LOW"
+        ],
+        "rhs": "VIRTUOSO_BURST",
+        "lag": 4,
+        "sign": -1,
+        "z_disc": -8.25,
+        "z_conf": -8.017
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "SILENCE_REST"
+        ],
+        "rhs": "SILENCE_REST",
+        "lag": 4,
+        "sign": 1,
+        "z_disc": 7.222,
+        "z_conf": 4.748
+      },
+      {
+        "type": "ordering",
+        "lhs": [
+          "VIRTUOSO_BURST"
+        ],
+        "rhs": "TONIC_CALM_LOW",
+        "lag": 4,
+        "sign": -1,
+        "z_disc": -6.82,
+        "z_conf": -5.844
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "CHROM_INFLECTION"
+        ],
+        "rhs": "CHROM_INFLECTION",
+        "lag": 8,
+        "sign": 1,
+        "z_disc": 6.267,
+        "z_conf": 5.433
+      },
+      {
+        "type": "exclusion",
+        "lhs": [
+          "TONIC_CALM_LOW"
+        ],
+        "rhs": "CHROM_INFLECTION",
+        "lag": 4,
+        "sign": -1,
+        "z_disc": -6.246,
+        "z_conf": -5.562
+      },
+      {
+        "type": "repetition",
+        "lhs": [
+          "TONIC_CADENCE"
+        ],
+        "rhs": "TONIC_CADENCE",
+        "lag": 4,
+        "sign": 1,
+        "z_disc": 6.176,
+        "z_conf": 5.699
+      },
+      {
+        "type": "ordering",
+        "lhs": [
+          "TONIC_CALM_LOW"
+        ],
+        "rhs": "CHROM_INFLECTION",
+        "lag": 4,
+        "sign": -1,
+        "z_disc": -5.657,
+        "z_conf": -4.826
+      },
+      {
+        "type": "ordering",
+        "lhs": [
+          "VIRTUOSO_BURST"
+        ],
+        "rhs": "TONIC_CALM_LOW",
+        "lag": 8,
+        "sign": -1,
+        "z_disc": -5.344,
+        "z_conf": -5.751
+      }
+    ]
+  }
+}
