@@ -1,0 +1,110 @@
+{
+  "runtime_sec": 57.7,
+  "layer_cake_peeled_family_rules": {
+    "moore": [],
+    "santana": [
+      [
+        "ir:((-1, 'M'), (1, 'F'))",
+        0.386
+      ],
+      [
+        "chrom_frac",
+        0.347
+      ],
+      [
+        "blues_b5",
+        0.321
+      ]
+    ],
+    "reggae": [
+      [
+        "std_pitch",
+        -0.577
+      ],
+      [
+        "rest_frac",
+        0.392
+      ]
+    ],
+    "yngwie": [
+      [
+        "1h:(7, 0, 0)",
+        -0.507
+      ],
+      [
+        "ir:((1, 'L'), (-1, 'L'))",
+        0.403
+      ],
+      [
+        "g2:(0, 7)",
+        0.316
+      ],
+      [
+        "ir:((0, 'F'), (1, 'F'))",
+        0.285
+      ],
+      [
+        "1h:(7, -7, 0)",
+        0.274
+      ]
+    ]
+  },
+  "track1_faithful_redo": {
+    "harsh_fizz_gt4khz_pct": 1.99,
+    "warm_vocal_mid_pct": 69.6,
+    "crest_factor_db": 12.6,
+    "dur_s": 94.53,
+    "yngwie_peak_1s_nps": 16
+  },
+  "track2_layer_cake_steered": {
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 1.86,
+      "warm_vocal_mid_pct": 69.3,
+      "crest_factor_db": 12.8,
+      "dur_s": 94.53,
+      "yngwie_peak_1s_nps": 16
+    },
+    "section_layer_cake_steering": [
+      {
+        "role": "moore",
+        "n_candidates": 28,
+        "mean_cand_logit": -1.303,
+        "selected_layer_cake_logit": -1.303,
+        "layer_cake_gain": 0.0,
+        "handoff_in_pitch": 74,
+        "handoff_out_pitch": 69,
+        "n_notes": 25
+      },
+      {
+        "role": "santana",
+        "n_candidates": 28,
+        "mean_cand_logit": -2.949,
+        "selected_layer_cake_logit": -2.63,
+        "layer_cake_gain": 0.319,
+        "handoff_in_pitch": 69,
+        "handoff_out_pitch": 69,
+        "n_notes": 25
+      },
+      {
+        "role": "reggae",
+        "n_candidates": 28,
+        "mean_cand_logit": -1.19,
+        "selected_layer_cake_logit": -0.889,
+        "layer_cake_gain": 0.301,
+        "handoff_in_pitch": 69,
+        "handoff_out_pitch": 72,
+        "n_notes": 32
+      },
+      {
+        "role": "yngwie",
+        "n_candidates": 28,
+        "mean_cand_logit": 0.343,
+        "selected_layer_cake_logit": 1.914,
+        "layer_cake_gain": 1.571,
+        "handoff_in_pitch": 72,
+        "handoff_out_pitch": 86,
+        "n_notes": 78
+      }
+    ]
+  }
+}

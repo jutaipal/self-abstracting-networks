@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G4 World Summit v2 (In-Tune Bends, Feedback &amp; Layer-Cake CMI Edition)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; padding: 26px 18px 64px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    h1 { text-align: center; color: #f59e0b; margin: 0 0 8px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 22px; font-size: 0.94rem; line-height: 1.5; }
+    .tracks { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .tcard { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .thead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .ttitle { font-weight: 700; font-size: 1.06rem; color: #38bdf8; }
+    .tbadge { font-size: 0.82rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #0f172a; color: #34d399; }
+    .tdesc { color: #cbd5e1; font-size: 0.89rem; margin: 0 0 12px; line-height: 1.48; }
+    audio { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>G4 World Guitar Summit v2 — In-Tune Bends, Feedback &amp; Layer-Cake CMI Edition</h1>
+    <p class="sub">
+      <strong>Moore Blues (0:00) &rarr; Santana Latin Dorian (0:18) &rarr; Reggae One-Drop Skank &amp; Dub (0:36) &rarr; 15–16 nps Yngwie Shred (0:54) &rarr; All-Star G4 Finale (1:12)</strong><br/>
+      Both tracks use our fixed <strong>In-Tune Diatonic Bends</strong>, <strong>centered ±25¢ vibrato</strong>, and <strong>pre-amp 2f/3f harmonic feedback bloom</strong>! Track 2 is genuinely steered by promoted <code>autoseed_graph.layer_cake</code> CMI Crystal classifiers peeled from 206 real guitarist solos!
+    </p>
+    <div class="tracks">
+      <div class="tcard">
+        <div class="thead"><span class="ttitle">Track 1: G4 World Summit v2 — Direct Redo with New In-Tune Bends &amp; 2f/3f Feedback</span><span class="tbadge">106 BPM · 95s · Yngwie 16 nps</span></div>
+        <p class="tdesc">Faithful 40-bar redo of <code>01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav</code> upgraded with strictly diatonic in-tune Gary Moore bends &amp; weeping bend-releases, Mesa/Boogie singing 2f/3f feedback on Santana&#39;s Dorian major 6ths, crisp One-Drop Reggae skank/dub, and 15+ nps Yngwie harmonic-minor shred!</p>
+        <audio controls preload="none">
+          <source src="wavs/01_g4_world_summit_moore_santana_reggae_yngwie_16nps_v2_InTuneFeedback.wav" type="audio/wav" />
+          <source src="CDN_BASE/mp3s/01_g4_world_summit_moore_santana_reggae_yngwie_16nps_v2_InTuneFeedback.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="tcard">
+        <div class="thead"><span class="ttitle">Track 2: G4 World Summit — Layer-Cake CMI-Steered + Zero-AI Q–A Handoff Edition</span><span class="tbadge">106 BPM · 95s · Yngwie 16 nps</span></div>
+        <p class="tdesc">Every 8-bar solo is generated from 28 strictly diatonic stochastic candidates with exact Zero-AI pitch handoffs and ranked by each style family&#39;s peeled <code>autoseed_graph.layer_cake</code> CMI Crystal classifier at strict &alpha;=0.05: Santana (+0.32, k=3), Reggae (+0.30, k=2), Yngwie (+1.57, k=6); Moore Blues-Rock honestly abstained at L=0 (shared corpus centroid; rules peel at &alpha;=0.15).</p>
+        <audio controls preload="none">
+          <source src="wavs/02_g4_world_summit_LayerCake_CMI_Guided_QA_16nps.wav" type="audio/wav" />
+          <source src="CDN_BASE/mp3s/02_g4_world_summit_LayerCake_CMI_Guided_QA_16nps.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
