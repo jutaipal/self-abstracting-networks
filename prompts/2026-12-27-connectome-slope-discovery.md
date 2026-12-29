@@ -475,3 +475,11 @@
    - `01_g3_duet_moore_moody_vs_yngwie_qa_blues_shred.wav` (`98 BPM`, 24 bars, `Fizz = 1.10%`, `Crest = 12.2 dB`).
    - `02_g3_trio_moore_yngwie_satriani_qa_jam_full_band.wav` (`102 BPM`, 28 bars, 3-guitarist Q→A→C roundtable + 3-part harmonized triad finale, `Fizz = 1.02%`, `Crest = 12.4 dB`).
    - `03_g3_slow_blues_ballad_duet_moore_and_yngwie_piano.wav` (`84 BPM`, 20 bars, Grand Piano + AVL Sidestick/Ride ballad pocket, `Fizz = 1.07%`, `WarmMid = 80.9%`, `Crest = 12.9 dB`).
+
+### 82. 2026-12-29T12:26:19Z — User Prompt (Longer Q–A Passages Between Styles + Mac Stereo/Mono Check)
+> OK, but I think the .wavs lose something, I cannot hear the q-a, I want longer passages that are responded by the other style. is my mac the system somehow on mono and plays only one channel?
+
+**Outcome (Track AQ, `scale-hierarchy-autoseed`, commit `76a3af6`):** Built `scale_hierarchy/run_track_aq_long_qa_g3_contrast.py` diagnosing why Q–A felt blurred in Track AP (short 4-bar snippets, same pitch register, unchanging backing groove, moderate `±0.34` panning) and rebuilding with unmistakable long-form **8-bar (~20-second) storytelling passages + radical band-groove, register, and amp-tone shifts (works even in mono!) + hard `±0.75` stereo separation**:
+1. `01_long_qa_duet_moore_8bar_blues_vs_yngwie_8bar_shred.wav` (40 bars @ `96 BPM`, `104 s`): Moore/Moody smoky low-gain blues over half-time sidestick pocket (`0:00–0:20`, Hard Left) → Ludwig 3-tom fill → Yngwie bright high-gain Plexi shred over driving double-time rock (`0:20–0:40`, Hard Right) → Moore deep blues Question #2 (`0:40–1:00`) → Yngwie Paganini sweeps Answer #2 (`1:00–1:20`) → Twin-guitar harmonized G3 finale (`1:20–1:44`).
+2. `02_long_qa_g3_trio_moore_8b_yngwie_8b_satriani_8b_finale.wav` (32 bars @ `98 BPM`, `83 s`): 8-bar Moore Blues (Left) → 8-bar Yngwie Shred (Right) → 8-bar Satriani/Blackmore liquid chorus lead over Zildjian 24" ride (Center) → 8-bar 3-guitar harmonized finale.
+3. `03_mac_stereo_test_100pct_left_blues_then_100pct_right_shred.wav` (`8.2 s`): 100% pure Left blues lick (`0:00–0:03`) followed by 100% pure Right shred run (`0:03–0:06`) so the user can immediately verify Mac stereo vs. mono settings.
