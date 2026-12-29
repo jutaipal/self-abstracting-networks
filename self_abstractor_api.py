@@ -33,9 +33,17 @@ import numpy as np
 from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor
 from adversarial_self_extraction.core.interfaces import DomainAdapter, GenerativeModel, Rule
 from adversarial_self_extraction.core.priors import (
+    MAX_SAFE_WARP,
+    MAX_WARP,
     PRIOR_PRESETS,
     PriorController,
+    SearchSchedule,
     StructurePrior,
+    VALID_STAGES,
+    WARP_SCALE_TABLE,
+    apply_stage_warp_to_fqw,
+    normalize_stage,
+    normalize_warp,
     resolve_ase_config,
     resolve_fqw_kwargs,
 )
@@ -111,6 +119,8 @@ class InferenceAbstractionArtifact:
 class UnifiedAbstractionResult:
     """Standardized return object across all 4 modes of `run_self_abstractor`."""
     mode: str
+    stage: str
+    warp: Union[str, int]
     resolved_prior: Optional[Dict[str, Any]]
     ping_pong_setting: Union[str, int]
     ping_pong_executed: int
@@ -119,11 +129,15 @@ class UnifiedAbstractionResult:
     summary_metrics: Dict[str, Any]
     backend_result: Any
     prior_relaxation_events: List[Dict[str, Any]] = field(default_factory=list)
+    warp_events: List[Dict[str, Any]] = field(default_factory=list)
+    pre_warp_checkpoint: Optional[Any] = None
     wall_seconds: float = 0.0
 
     def to_summary_dict(self) -> Dict[str, Any]:
         return {
             "mode": self.mode,
+            "stage": self.stage,
+            "warp": self.warp,
             "resolved_prior": self.resolved_prior,
             "ping_pong_setting": self.ping_pong_setting,
             "ping_pong_executed": self.ping_pong_executed,
@@ -131,6 +145,8 @@ class UnifiedAbstractionResult:
             "n_rules": len(self.rules),
             "summary_metrics": self.summary_metrics,
             "prior_relaxation_events": self.prior_relaxation_events,
+            "warp_events": self.warp_events,
+            "has_pre_warp_checkpoint": self.pre_warp_checkpoint is not None,
             "wall_seconds": round(self.wall_seconds, 4),
         }
 
@@ -315,6 +331,8 @@ def _run_inference_mode(
 def run_self_abstractor(
     *,
     mode: AbstractionMode = "auto",
+    stage: str = "auto",
+    warp: Union[str, int] = "auto",
     prior: Optional[Union[StructurePrior, str, Path, Dict[str, Any]]] = None,
     ping_pong: Union[str, int] = "auto",
     polish_steps: int = 0,
@@ -346,6 +364,8 @@ def run_self_abstractor(
     See `API_GUIDE_HUMANS.md` and `API_GUIDE_AGENTS.md` for full contracts and examples.
     """
     t0 = time.perf_counter()
+    norm_stage = normalize_stage(stage)
+    norm_warp = normalize_warp(warp)
     resolved_prior = StructurePrior.from_spec(prior)
     resolved_mode = _infer_mode(mode, adapter, f_ai, y_train, draft_generator)
 
@@ -353,14 +373,18 @@ def run_self_abstractor(
         if adapter is None or train_samples is None or val_samples is None:
             raise ValueError("mode='generative' requires `adapter`, `train_samples`, and `val_samples`.")
         cfg = ase_config if ase_config is not None else ASEConfig(seed=seed, verbose=verbose)
-        # Attach prior / ping_pong onto a cloned config only if supplied here, keeping default untouched
-        if resolved_prior is not None or ping_pong != "auto":
+        # Attach prior / ping_pong / stage / warp onto a cloned config only if explicitly set, keeping default untouched
+        if resolved_prior is not None or ping_pong != "auto" or norm_stage != "auto" or norm_warp != "auto":
             import copy
             cfg = copy.deepcopy(cfg)
             if resolved_prior is not None:
                 cfg.prior = resolved_prior
             if ping_pong != "auto":
                 cfg.ping_pong = ping_pong
+            if norm_stage != "auto":
+                cfg.stage = norm_stage
+            if norm_warp != "auto":
+                cfg.warp = norm_warp
         res: ASEResult = AdversarialSelfExtractor(adapter, cfg).run(
             train_samples, val_samples, initial_model=initial_model
         )
@@ -374,8 +398,14 @@ def run_self_abstractor(
             "final_disc_val_auc": last.disc_val_auc if last else None,
             "lifecycle_counts": dict(res.lifecycle_counts),
         }
+        if res.pre_warp_checkpoint is not None:
+            pre_mdl = res.pre_warp_checkpoint.total_mdl_bits(val_samples)
+            metrics["pre_warp_val_mdl_bits"] = pre_mdl
+            metrics["warp11_improved_over_checkpoint"] = bool(metrics["val_mdl_bits"] < pre_mdl)
         return UnifiedAbstractionResult(
             mode="generative",
+            stage=norm_stage,
+            warp=norm_warp,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=len(res.history),
@@ -384,6 +414,8 @@ def run_self_abstractor(
             summary_metrics=metrics,
             backend_result=res,
             prior_relaxation_events=list(res.prior_relaxation_events),
+            warp_events=list(res.warp_events),
+            pre_warp_checkpoint=res.pre_warp_checkpoint,
             wall_seconds=time.perf_counter() - t0,
         )
 
@@ -394,6 +426,7 @@ def run_self_abstractor(
         from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor
 
         init_kw, fit_kw = resolve_fqw_kwargs(fqw_kwargs or {}, resolved_prior, ping_pong=ping_pong)
+        init_kw, fit_kw = apply_stage_warp_to_fqw(init_kw, fit_kw, stage=norm_stage, warp=norm_warp)
         init_kw.setdefault("seed", seed)
         fit_kw.setdefault("verbose", verbose)
         abs_engine = UnifiedFQWSelfAbstractor(**init_kw)
@@ -444,6 +477,8 @@ def run_self_abstractor(
         }
         return UnifiedAbstractionResult(
             mode="discriminative",
+            stage=norm_stage,
+            warp=norm_warp,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=len(abs_engine.history),
@@ -456,17 +491,19 @@ def run_self_abstractor(
 
     if resolved_mode == "hybrid":
         gen_out = run_self_abstractor(
-            mode="generative", prior=resolved_prior, ping_pong=ping_pong,
+            mode="generative", stage=norm_stage, warp=norm_warp, prior=resolved_prior, ping_pong=ping_pong,
             adapter=adapter, train_samples=train_samples, val_samples=val_samples,
             initial_model=initial_model, ase_config=ase_config, seed=seed, verbose=verbose,
         )
         disc_out = run_self_abstractor(
-            mode="discriminative", prior=resolved_prior, ping_pong=ping_pong,
+            mode="discriminative", stage=norm_stage, warp=norm_warp, prior=resolved_prior, ping_pong=ping_pong,
             f_ai=f_ai, X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val,
             X_test=X_test, y_test=y_test, fqw_kwargs=fqw_kwargs, seed=seed, verbose=verbose,
         )
         return UnifiedAbstractionResult(
             mode="hybrid",
+            stage=norm_stage,
+            warp=norm_warp,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=gen_out.ping_pong_executed + disc_out.ping_pong_executed,
@@ -475,27 +512,37 @@ def run_self_abstractor(
             summary_metrics={"generative": gen_out.summary_metrics, "discriminative": disc_out.summary_metrics},
             backend_result={"generative": gen_out.backend_result, "discriminative": disc_out.backend_result},
             prior_relaxation_events=gen_out.prior_relaxation_events,
+            warp_events=gen_out.warp_events,
+            pre_warp_checkpoint=gen_out.pre_warp_checkpoint,
             wall_seconds=time.perf_counter() - t0,
         )
 
     # mode == "inference"
     if target_samples is None or draft_generator is None or cal_prompts is None:
         raise ValueError("mode='inference' requires `target_samples`, `draft_generator`, and `cal_prompts`.")
+    eff_polish = polish_steps
+    if norm_stage == "polish" and eff_polish == 0:
+        eff_polish = 2
+    eff_pp = ping_pong
+    if eff_pp == "auto" and (norm_stage == "escape" or (isinstance(norm_warp, int) and norm_warp >= 9)):
+        eff_pp = 2
     artifact, rounds_exec, inf_metrics = _run_inference_mode(
         target_samples=target_samples,
         draft_generator=draft_generator,
         cal_prompts=cal_prompts,
         tokenize_fn=tokenize_fn,
         prior=resolved_prior,
-        ping_pong=ping_pong,
-        polish_steps=polish_steps,
+        ping_pong=eff_pp,
+        polish_steps=eff_polish,
     )
     return UnifiedAbstractionResult(
         mode="inference",
+        stage=norm_stage,
+        warp=norm_warp,
         resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
         ping_pong_setting=ping_pong,
         ping_pong_executed=rounds_exec,
-        polish_steps=polish_steps,
+        polish_steps=eff_polish,
         rules=artifact.to_rules(),
         summary_metrics=inf_metrics,
         backend_result=artifact,
@@ -504,16 +551,19 @@ def run_self_abstractor(
 
 
 def _cli_main(argv: Optional[Sequence[str]] = None) -> None:
-    """Lightweight inspection CLI: `python -m self_abstractor_api --list-presets | --show-prior <name>`."""
+    """Lightweight inspection CLI: `python -m self_abstractor_api --list-presets | --show-prior <name> | --show-warp-scale`."""
     p = argparse.ArgumentParser(prog="python -m self_abstractor_api", description="Unified Self-Abstractor API helper.")
     p.add_argument("--list-presets", action="store_true", help="List available StructurePrior presets")
     p.add_argument("--show-prior", default=None, help="Print JSON schema of a StructurePrior preset or file")
+    p.add_argument("--show-warp-scale", action="store_true", help="Print the 0..11 warp (wormhole barrier-escape) table")
     args = p.parse_args(argv)
     if args.list_presets:
         print(json.dumps(sorted(PRIOR_PRESETS.keys()), indent=2))
     elif args.show_prior:
         pr = StructurePrior.from_spec(args.show_prior)
         print(StructurePrior().to_json() if pr is None else pr.to_json())
+    elif args.show_warp_scale:
+        print(json.dumps(WARP_SCALE_TABLE, indent=2))
     else:
         p.print_help()
 
@@ -524,10 +574,15 @@ __all__ = [
     "ASEResult",
     "AdversarialSelfExtractor",
     "InferenceAbstractionArtifact",
+    "MAX_SAFE_WARP",
+    "MAX_WARP",
     "PRIOR_PRESETS",
     "PriorController",
+    "SearchSchedule",
     "StructurePrior",
     "UnifiedAbstractionResult",
+    "VALID_STAGES",
+    "WARP_SCALE_TABLE",
     "run_self_abstractor",
 ]
 

@@ -60,6 +60,22 @@ Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `liter
 
 ---
 
+## 3B. Search-Control Parameters (`stage` & `warp`)
+
+Separate **data expectations** (`StructurePrior`) from **search-phase control** (`stage`, `warp`):
+
+- `stage`: `"auto" | "bootstrap" | "mid_search" | "polish" | "escape"` (alias `"warp"` → `"escape"`).
+- `warp`: `"auto"` or integer `0..11` (validated strictly; `bool`, `<0`, `>11` raise `ValueError`).
+  - `stage="auto", warp="auto"` is a **strict bit-for-bit no-op**.
+  - `warp` in `0..10` is **strictly MDL-monotone** (every accepted edit improves held-out Two-Part MDL). `"auto"` NEVER triggers `warp=11`.
+  - **`warp=11` (explicit destructive basin tunneling):**
+    - Allowed ONLY when caller explicitly passes `warp=11`.
+    - Snapshots `pre_warp_checkpoint` into `ASEResult.pre_warp_checkpoint` and `version_space` BEFORE modifying the model.
+    - When `len(model.get_rules()) >= 2` and `disc.val_auc > disc_stop_auc_thresh + 0.03`, evicts up to `50%` of entrenched error-correlated rules (`op="warp11_shatter"`), allows 1-cycle uphill MDL tunneling (`tunnel_budget_bits=18.0`), and runs top-16 proactive cross-polarity compound jumps.
+    - Agents MUST inspect `res.warp_events` and `res.summary_metrics["warp11_improved_over_checkpoint"]`; if `False`, roll back to `res.pre_warp_checkpoint` and log the failed escape honestly.
+
+---
+
 ## 4. Hard Invariants Agents MUST Preserve
 
 1. **Bit-for-bit default invariance (`prior=None, ping_pong="auto"`):**
@@ -94,9 +110,10 @@ Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `liter
 ## 6. Verification Commands
 
 ```bash
-# 1. Inspect presets & schema
+# 1. Inspect presets, schema & warp scale
 python3 -m self_abstractor_api --list-presets
 python3 -m self_abstractor_api --show-prior literary_prose
+python3 -m self_abstractor_api --show-warp-scale
 
 # 2. Run unified API + bit-for-bit default invariance + fallback tests
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v test_unified_self_abstractor_api.py

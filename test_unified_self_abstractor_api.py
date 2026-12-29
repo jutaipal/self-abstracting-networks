@@ -272,7 +272,88 @@ def test_cli_backwards_compatible_flags(capsys):
     assert a_new.prior_mode == "strict"
     assert a_new.ping_pong == "2"
 
-    # Helper CLI --list-presets
+    # Helper CLI --list-presets & --show-warp-scale
     _cli_main(["--list-presets"])
     captured = json.loads(capsys.readouterr().out)
     assert "literary_prose" in captured and "blind_default" in captured
+
+    _cli_main(["--show-warp-scale"])
+    wtable = json.loads(capsys.readouterr().out)
+    assert any(row["warp"] == 11 and row["monotone_mdl"] is False for row in wtable)
+
+    # CLI --stage and --warp flags
+    a_warp = parser.parse_args(["run", "--dataset", "x.fa", "--out", "out_dir", "--stage", "escape", "--warp", "11"])
+    assert a_warp.stage == "escape" and a_warp.warp == "11"
+
+
+def test_stage_presets_and_warp_validation():
+    from adversarial_self_extraction.core.priors import resolve_stage_and_warp
+
+    base = ASEConfig(max_cycles=4, disc_epochs=10, top_k_emerge_test=6, prefer_gpu=False, verbose=False)
+    # Default auto/auto returns exact untouched config
+    c_def, s_def = resolve_stage_and_warp(base, stage="auto", warp="auto")
+    assert c_def is base and s_def.is_default
+
+    # Bootstrap speeds up cold start and disables pair_escape
+    c_boot, s_boot = resolve_stage_and_warp(base, stage="bootstrap", warp="auto")
+    assert c_boot.start_disc_level == 0 and c_boot.disc_epochs < base.disc_epochs
+    assert s_boot.warp == 0 and c_boot.enable_pair_escape is False
+
+    # Alias 'warp' maps to 'escape' with safe default warp <= 10 (never auto-triggers destructive 11!)
+    c_esc, s_esc = resolve_stage_and_warp(base, stage="warp", warp="auto")
+    assert s_esc.stage == "escape" and s_esc.warp == 9 and s_esc.destructive_shatter is False
+
+    # Explicit warp=11 unlocks destructive shatter + uphill tunnel budget
+    c_w11, s_w11 = resolve_stage_and_warp(base, stage="escape", warp=11)
+    assert s_w11.destructive_shatter is True and s_w11.tunnel_budget_bits > 0.0 and s_w11.pair_pool == 16
+
+    # Invalid warp values rejected cleanly
+    with pytest.raises(ValueError):
+        resolve_stage_and_warp(base, warp=12)
+    with pytest.raises(ValueError):
+        resolve_stage_and_warp(base, warp=-1)
+    with pytest.raises(ValueError):
+        resolve_stage_and_warp(base, warp=True)
+
+
+def test_warp_11_destructive_shatter_escapes_wrong_basin_trap():
+    """Construct a trapped initial model stuffed with weak/decoy rules and verify that
+    explicit `stage='escape', warp=11`:
+      1. Saves `pre_warp_checkpoint` before doing damage,
+      2. Destructively evicts entrenched rules (`warp11_shatter`), and
+      3. Rebuilds into a lower-MDL basin than the trapped checkpoint!
+    """
+    tr, va = _make_toy_rule_dataset(n_train=140, n_val=70, seq_len=16, seed=29)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+    rng = np.random.default_rng(29)
+
+    # Seed a trapped initial model with 3 irrelevant decoy n-gram rules (crutches with bad MDL overhead)
+    decoy_rules = [
+        Rule("decoy_1_3", "ngram", "Decoy 1->3", {"type": "ngram", "ctx": [1], "nxt": 3}, polarity=+1, code_bits=12.0, param_bits=6.0),
+        Rule("decoy_3_1", "ngram", "Decoy 3->1", {"type": "ngram", "ctx": [3], "nxt": 1}, polarity=+1, code_bits=12.0, param_bits=6.0),
+        Rule("decoy_3_3", "ngram", "Decoy 3->3", {"type": "ngram", "ctx": [3], "nxt": 3}, polarity=+1, code_bits=12.0, param_bits=6.0),
+    ]
+    trapped_model = adapter.fit_model(decoy_rules, tr, rng=rng)
+    trapped_mdl = trapped_model.total_mdl_bits(va)
+
+    cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=6, top_k_emerge_test=6, max_rules_added_per_cycle=2,
+        prefer_gpu=False, seed=77, verbose=False,
+    )
+    res = run_self_abstractor(
+        mode="generative", stage="escape", warp=11,
+        adapter=adapter, train_samples=tr, val_samples=va,
+        initial_model=trapped_model, ase_config=cfg, verbose=False,
+    )
+
+    assert res.stage == "escape" and res.warp == 11
+    assert res.pre_warp_checkpoint is not None
+    assert res.pre_warp_checkpoint.total_mdl_bits(va) == pytest.approx(trapped_mdl)
+    # Confirm destructive shatter actually fired and evicted entrenched decoy rules!
+    shatters = [e for e in res.warp_events if e.get("op") == "warp11_shatter"]
+    assert len(shatters) == 1
+    assert shatters[0]["n_evicted"] >= 2
+    # Confirm the shattered-and-rebuilt model escaped to a strictly better (lower) held-out MDL!
+    assert res.summary_metrics["warp11_improved_over_checkpoint"] is True
+    assert res.summary_metrics["val_mdl_bits"] < trapped_mdl - 10.0

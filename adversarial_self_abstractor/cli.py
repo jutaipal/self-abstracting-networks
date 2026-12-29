@@ -600,6 +600,10 @@ def build_parser():
                    help="Prior relaxation policy: soft auto-relaxes to default on stall (default: soft)")
     r.add_argument("--ping-pong", default="auto",
                    help="Closed-loop ping-pong rounds: 'auto' (MDL-gated default), 0 (one-shot), or integer >= 1")
+    r.add_argument("--stage", choices=("auto", "bootstrap", "mid_search", "polish", "escape", "warp"), default="auto",
+                   help="Search lifecycle stage (default: auto)")
+    r.add_argument("--warp", default="auto",
+                   help="Wormhole barrier-escape dial: 'auto', 0..10 (MDL-monotone), or 11 (destructive basin tunneling)")
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--cpu", action="store_true")
 
@@ -616,6 +620,9 @@ def build_parser():
     d.add_argument("--prior", default=None, help="Optional StructurePrior preset name or JSON path (default: None)")
     d.add_argument("--prior-mode", choices=("soft", "strict"), default="soft", help="Prior relaxation policy (default: soft)")
     d.add_argument("--ping-pong", default="auto", help="Ping-pong compose rounds: 'auto' or integer >= 0")
+    d.add_argument("--stage", choices=("auto", "bootstrap", "mid_search", "polish", "escape", "warp"), default="auto",
+                   help="Search lifecycle stage (default: auto)")
+    d.add_argument("--warp", default="auto", help="Wormhole escape dial: 'auto', 0..10, or 11 (destructive)")
     d.add_argument("--out", required=True, help="Output directory")
     d.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
     d.add_argument("--seed", type=int, default=42)

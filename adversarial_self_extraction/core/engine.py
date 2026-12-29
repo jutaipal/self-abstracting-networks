@@ -37,9 +37,11 @@ from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
 from .lifecycle import GateDecision, evaluate_proposal_mdl_gate, run_compression_pass
 from .priors import (
     PriorController,
+    SearchSchedule,
     StructurePrior,
     rank_proposals_with_prior,
     resolve_ase_config,
+    resolve_stage_and_warp,
 )
 from .residuals import (
     ResidualBundle,
@@ -70,9 +72,12 @@ class ASEConfig:
     prefer_gpu: bool = True
     seed: int = 42
     verbose: bool = True
-    # Optional soft structural prior & ping-pong dial (None / "auto" => bit-for-bit untouched default!)
+    # Optional soft structural prior, ping-pong dial & search-stage/warp controls
+    # (None / "auto" => bit-for-bit untouched default!)
     prior: Optional[Union[StructurePrior, str, Dict[str, Any]]] = None
     ping_pong: Union[str, int] = "auto"
+    stage: str = "auto"                      # "auto" | "bootstrap" | "mid_search" | "polish" | "escape" (alias: "warp")
+    warp: Union[str, int] = "auto"           # "auto" | 0..10 (monotone) | 11 (destructive basin tunneling!)
 
 
 @dataclass
@@ -108,6 +113,8 @@ class ASEResult:
     stop_reason: str
     lifecycle_counts: Dict[str, int]
     prior_relaxation_events: List[Dict[str, Any]] = field(default_factory=list)
+    warp_events: List[Dict[str, Any]] = field(default_factory=list)
+    pre_warp_checkpoint: Optional[GenerativeModel] = None
 
 
 class AdversarialSelfExtractor:
@@ -129,10 +136,14 @@ class AdversarialSelfExtractor:
         run_cfg = resolve_ase_config(
             self.cfg, resolved_prior, len(train_samples), len(val_samples), ping_pong=self.cfg.ping_pong
         )
+        run_cfg, sched = resolve_stage_and_warp(run_cfg, stage=self.cfg.stage, warp=self.cfg.warp)
         rng = np.random.default_rng(run_cfg.seed)
 
         model = initial_model if initial_model is not None else self.adapter.initial_model(train_samples, rng)
         init_model = model
+        pre_warp_checkpoint: Optional[GenerativeModel] = model if sched.destructive_shatter else None
+        warp_events: List[Dict[str, Any]] = []
+        shattered_once = False
         version_space: List[GenerativeModel] = [model]
 
         X_real_tr = self.adapter.to_tensor(train_samples)
@@ -148,10 +159,17 @@ class AdversarialSelfExtractor:
 
         if run_cfg.verbose:
             prior_tag = f" | prior={resolved_prior.prior_mode}(s={prior_ctrl.active_strength:.2f})" if prior_ctrl.active else ""
+            warp_tag = f" | stage={sched.stage} warp={sched.warp}" if not sched.is_default else ""
+            if sched.destructive_shatter:
+                print(
+                    f"[ASE:{self.adapter.name}] [WARP 11: DESTRUCTIVE BASIN TUNNELING ACTIVE] "
+                    f"pre_warp_checkpoint saved (rules={len(model.get_rules())}, val_MDL={model.total_mdl_bits(val_samples):.1f}b)",
+                    flush=True,
+                )
             print(
                 f"[ASE:{self.adapter.name}] Init | rules={len(model.get_rules())} "
                 f"L(M)={model.model_bits():.1f}b val_NLL={model.mean_nll_bits(val_samples):.3f}b "
-                f"val_MDL={model.total_mdl_bits(val_samples):.1f}b{prior_tag}",
+                f"val_MDL={model.total_mdl_bits(val_samples):.1f}b{prior_tag}{warp_tag}",
                 flush=True,
             )
 
@@ -271,13 +289,64 @@ class AdversarialSelfExtractor:
             added_this_cycle = 0
             tested_near_ties: List[Tuple[float, GenerativeModel]] = []
             curr_mdl_ref = model.total_mdl_bits(val_samples)
+            tunnel_margin = run_cfg.selection_margin_bits
+
+            # WARP 11 DESTRUCTIVE BASIN SHATTER: evict entrenched error-correlated rules when trapped
+            # (strictly opt-in at warp==11; pre_warp_checkpoint is preserved in version_space!)
+            if (
+                sched.destructive_shatter
+                and not shattered_once
+                and len(model.get_rules()) >= 2
+                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.03
+            ):
+                cur_rules = model.get_rules()
+                mdl_before_shatter = curr_mdl_ref
+                # Score each active rule by residual-error misalignment + weak weight (crutch score)
+                scored_evict = []
+                lr_c = bundle.logits_real - float(np.mean(bundle.logits_real))
+                lr_std = float(np.std(lr_c)) + 1e-8
+                for r_act in cur_rules:
+                    phi = np.asarray(self.adapter.evaluate_rule(r_act, train_samples), dtype=np.float64)
+                    p_std = float(np.std(phi)) + 1e-8
+                    err_corr = abs(float(np.mean((phi - float(np.mean(phi))) * lr_c)) / (p_std * lr_std))
+                    weakness = 1.0 / (1.0 + abs(float(r_act.weight)))
+                    scored_evict.append((err_corr + 0.5 * weakness, r_act))
+                scored_evict.sort(key=lambda t: t[0], reverse=True)
+                n_evict = max(1, int(math.ceil(sched.shatter_fraction * len(cur_rules))))
+                evicted_ids = {r.rule_id for _, r in scored_evict[:n_evict]}
+                surviving = [r.clone() for r in cur_rules if r.rule_id not in evicted_ids]
+                shattered_model = self.adapter.fit_model(surviving, train_samples, rng=rng)
+                mdl_after_shatter = shattered_model.total_mdl_bits(val_samples)
+                model = shattered_model
+                curr_mdl_ref = mdl_after_shatter
+                shattered_once = True
+                # Temporarily allow uphill MDL tunneling on this cycle so compound re-emerge can cross the ridge!
+                tunnel_margin = -float(sched.tunnel_budget_bits)
+                ev_rec = {
+                    "cycle": cycle,
+                    "op": "warp11_shatter",
+                    "evicted_rule_ids": sorted(evicted_ids),
+                    "n_evicted": len(evicted_ids),
+                    "n_surviving": len(surviving),
+                    "mdl_before_bits": float(mdl_before_shatter),
+                    "mdl_after_shatter_bits": float(mdl_after_shatter),
+                    "damage_delta_mdl_bits": float(mdl_after_shatter - mdl_before_shatter),
+                }
+                warp_events.append(ev_rec)
+                lifecycle_counts["warp11_shatter"] = lifecycle_counts.get("warp11_shatter", 0) + 1
+                accepted_ops.append({
+                    "op": "warp11_shatter",
+                    "rule_id": ",".join(sorted(evicted_ids)),
+                    "description": f"WARP 11 shattered {len(evicted_ids)} entrenched rule(s): {sorted(evicted_ids)}",
+                    "delta_mdl_bits": float(mdl_before_shatter - mdl_after_shatter),
+                })
 
             for prop in scored_props[: run_cfg.top_k_emerge_test]:
                 if added_this_cycle >= run_cfg.max_rules_added_per_cycle:
                     break
                 dec = evaluate_proposal_mdl_gate(
                     self.adapter, model, prop, train_samples, val_samples,
-                    rng=rng, selection_margin_bits=run_cfg.selection_margin_bits,
+                    rng=rng, selection_margin_bits=tunnel_margin,
                 )
                 if dec.accepted and dec.new_model is not None:
                     model = dec.new_model
@@ -299,39 +368,55 @@ class AdversarialSelfExtractor:
                     )
                     tested_near_ties.append((dec.new_mdl_bits, cand_m))
 
-            # 6b. Bounded 2-step pair-emerge escape if single-rule emerge stalled while critic still strong
-            if (
+            # 6b. Bounded 2-step pair-emerge wormhole escape (widened by `warp` 1..11!)
+            should_run_pairs = (
                 run_cfg.enable_pair_escape
-                and added_this_cycle == 0
+                and sched.pair_pool >= 2
+                and (added_this_cycle == 0 or sched.proactive_pair_search)
                 and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
                 and len(scored_props) >= 2
-            ):
-                pair_cands = scored_props[:4]
-                for i in range(len(pair_cands)):
-                    for j in range(i + 1, len(pair_cands)):
-                        r1 = pair_cands[i].add_rules[0]
-                        r2 = pair_cands[j].add_rules[0]
-                        pair_prop = CandidateProposal(
-                            op="pair_emerge",
-                            add_rules=[r1, r2],
-                            reason=f"2-step pair_emerge: {r1.rule_id} + {r2.rule_id}",
+            )
+            if should_run_pairs:
+                pair_cands = scored_props[: sched.pair_pool]
+                pair_idx_list = [(i, j) for i in range(len(pair_cands)) for j in range(i + 1, len(pair_cands))]
+                if sched.cross_polarity_pairs:
+                    # Prioritize cross-polarity (MAX + MIN) compound jumps first when warp >= 4
+                    pair_idx_list.sort(
+                        key=lambda ij: (
+                            0 if (pair_cands[ij[0]].add_rules[0].polarity * pair_cands[ij[1]].add_rules[0].polarity < 0) else 1,
+                            ij[0] + ij[1],
                         )
-                        dec = evaluate_proposal_mdl_gate(
-                            self.adapter, model, pair_prop, train_samples, val_samples,
-                            rng=rng, selection_margin_bits=run_cfg.selection_margin_bits,
-                        )
-                        if dec.accepted and dec.new_model is not None:
-                            model = dec.new_model
-                            added_this_cycle += 2
-                            lifecycle_counts["pair_emerge"] += 1
-                            accepted_ops.append({
-                                "op": "pair_emerge",
-                                "rule_id": f"{r1.rule_id}+{r2.rule_id}",
-                                "description": dec.description,
-                                "delta_mdl_bits": dec.delta_mdl_bits,
+                    )
+                for i, j in pair_idx_list[: (28 if sched.pair_pool >= 10 else 12)]:
+                    r1 = pair_cands[i].add_rules[0]
+                    r2 = pair_cands[j].add_rules[0]
+                    pair_prop = CandidateProposal(
+                        op="pair_emerge",
+                        add_rules=[r1, r2],
+                        reason=f"2-step pair_emerge(warp={sched.warp}): {r1.rule_id} + {r2.rule_id}",
+                    )
+                    dec = evaluate_proposal_mdl_gate(
+                        self.adapter, model, pair_prop, train_samples, val_samples,
+                        rng=rng, selection_margin_bits=tunnel_margin,
+                    )
+                    if dec.accepted and dec.new_model is not None:
+                        model = dec.new_model
+                        added_this_cycle += 2
+                        lifecycle_counts["pair_emerge"] += 1
+                        accepted_ops.append({
+                            "op": "pair_emerge",
+                            "rule_id": f"{r1.rule_id}+{r2.rule_id}",
+                            "description": dec.description,
+                            "delta_mdl_bits": dec.delta_mdl_bits,
+                        })
+                        if not sched.is_default:
+                            warp_events.append({
+                                "cycle": cycle,
+                                "op": "wormhole_pair_emerge",
+                                "warp": sched.warp,
+                                "rules": [r1.rule_id, r2.rule_id],
+                                "delta_mdl_bits": float(dec.delta_mdl_bits),
                             })
-                            break
-                    if added_this_cycle > 0:
                         break
 
             # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
@@ -443,6 +528,12 @@ class AdversarialSelfExtractor:
                     stop_reason = "no_mdl_improving_edits_remaining"
                     break
 
+        # Always preserve pre_warp_checkpoint inside version_space for Warp-11 rollback audit!
+        if pre_warp_checkpoint is not None:
+            cp_key = tuple(sorted(r.rule_id for r in pre_warp_checkpoint.get_rules()))
+            if all(tuple(sorted(r.rule_id for r in m.get_rules())) != cp_key for m in version_space):
+                version_space.append(pre_warp_checkpoint)
+
         return ASEResult(
             final_model=model,
             initial_model=init_model,
@@ -452,6 +543,8 @@ class AdversarialSelfExtractor:
             stop_reason=stop_reason,
             lifecycle_counts=lifecycle_counts,
             prior_relaxation_events=prior_ctrl.relaxation_events,
+            warp_events=warp_events,
+            pre_warp_checkpoint=pre_warp_checkpoint,
         )
 
 

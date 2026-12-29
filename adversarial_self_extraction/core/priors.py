@@ -396,3 +396,197 @@ def resolve_fqw_kwargs(
             init_kw.setdefault("candidate_involution", (3, 2, 1, 0))
 
     return init_kw, fit_kw
+
+
+# ==============================================================================
+# Search Stage & Warp (Wormhole Barrier-Escape) Controls
+# ==============================================================================
+VALID_STAGES: Tuple[str, ...] = ("auto", "bootstrap", "mid_search", "polish", "escape")
+_STAGE_ALIASES: Dict[str, str] = {"warp": "escape", "early": "bootstrap", "mid": "mid_search", "late": "polish"}
+MAX_SAFE_WARP: int = 10
+MAX_WARP: int = 11  # Explicit opt-in destructive basin-shattering & uphill MDL tunneling
+
+
+@dataclass
+class SearchSchedule:
+    """Resolved search-control parameters derived from `(stage, warp)`."""
+    stage: str = "auto"
+    warp: Union[str, int] = "auto"
+    is_default: bool = True
+    pair_pool: int = 4
+    cross_polarity_pairs: bool = False
+    proactive_pair_search: bool = False
+    destructive_shatter: bool = False
+    shatter_fraction: float = 0.0
+    tunnel_budget_bits: float = 0.0
+    force_critic_escalation: bool = False
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+def normalize_stage(stage: Optional[str]) -> str:
+    if stage is None:
+        return "auto"
+    s = str(stage).strip().lower()
+    s = _STAGE_ALIASES.get(s, s)
+    if s not in VALID_STAGES:
+        raise ValueError(f"Unknown stage={stage!r}; expected one of {VALID_STAGES} (or alias 'warp').")
+    return s
+
+
+def normalize_warp(warp: Union[str, int, None]) -> Union[str, int]:
+    if warp is None:
+        return "auto"
+    if isinstance(warp, str):
+        w_str = warp.strip().lower()
+        if w_str in ("auto", "default", "none"):
+            return "auto"
+        try:
+            w_int = int(w_str)
+        except ValueError as exc:
+            raise ValueError(f"warp must be 'auto' or an integer in 0..{MAX_WARP}, got {warp!r}") from exc
+    elif isinstance(warp, bool):
+        raise ValueError(f"warp must be 'auto' or an integer in 0..{MAX_WARP}, got bool {warp!r}")
+    elif isinstance(warp, int):
+        w_int = warp
+    else:
+        raise ValueError(f"warp must be 'auto' or an integer in 0..{MAX_WARP}, got {warp!r}")
+    if not (0 <= w_int <= MAX_WARP):
+        raise ValueError(f"warp must be between 0 and {MAX_WARP} (0..10 monotone, 11 destructive escape), got {w_int}")
+    return w_int
+
+
+def resolve_stage_and_warp(
+    base_cfg: Any,
+    stage: Optional[str] = "auto",
+    warp: Union[str, int, None] = "auto",
+) -> Tuple[Any, SearchSchedule]:
+    """Resolve `(stage, warp)` into a cloned `ASEConfig` and `SearchSchedule`.
+
+    STRICT DEFAULT INVARIANT: when `stage == 'auto'` and `warp == 'auto'`, returns
+    `(base_cfg, SearchSchedule(is_default=True))` completely untouched!
+    """
+    st = normalize_stage(stage)
+    wp = normalize_warp(warp)
+    if st == "auto" and wp == "auto":
+        return base_cfg, SearchSchedule(stage="auto", warp="auto", is_default=True)
+
+    cfg = copy.deepcopy(base_cfg)
+
+    # Resolve effective integer warp when stage is explicit and warp is 'auto'
+    # NOTE: 'auto' NEVER triggers destructive warp=11 (caps at <= 10)!
+    if wp == "auto":
+        eff_warp = {"bootstrap": 0, "mid_search": 4, "polish": 2, "escape": 9, "auto": 3}[st]
+    else:
+        eff_warp = int(wp)
+
+    # 1. Stage-level lifecycle adjustments
+    if st == "bootstrap":
+        cfg.start_disc_level = 0
+        cfg.disc_epochs = max(6, int(round(cfg.disc_epochs * 0.55)))
+        cfg.max_rules_added_per_cycle = max(cfg.max_rules_added_per_cycle, 4)
+        cfg.selection_margin_bits = max(cfg.selection_margin_bits, 1.5)
+        cfg.enable_fragment = False
+        cfg.enable_compression = False
+    elif st == "mid_search":
+        cfg.enable_two_sided = True
+        cfg.enable_fragment = True
+        cfg.enable_compression = True
+    elif st == "polish":
+        cfg.start_disc_level = max(cfg.start_disc_level, max(0, cfg.max_disc_level - 1))
+        cfg.max_rules_added_per_cycle = 1
+        cfg.selection_margin_bits = max(cfg.selection_margin_bits, 1.5)
+        cfg.enable_fragment = True
+        cfg.enable_compression = True
+    elif st == "escape":
+        cfg.enable_two_sided = True
+        cfg.enable_escalation = True
+        cfg.enable_pair_escape = True
+        cfg.keep_version_space = True
+
+    # 2. Warp-level wormhole / barrier-escape adjustments (0..10 monotone; 11 destructive!)
+    sched = SearchSchedule(stage=st, warp=eff_warp, is_default=False)
+    if eff_warp == 0:
+        cfg.enable_pair_escape = False
+        sched.pair_pool = 0
+    elif eff_warp <= 3:
+        cfg.enable_pair_escape = True
+        sched.pair_pool = 4
+    elif eff_warp <= 6:
+        cfg.enable_pair_escape = True
+        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 10)
+        sched.pair_pool = 6 if eff_warp <= 5 else 8
+        sched.cross_polarity_pairs = True
+    elif eff_warp <= 10:
+        cfg.enable_pair_escape = True
+        cfg.enable_escalation = True
+        cfg.keep_version_space = True
+        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 14)
+        cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 12.0)
+        sched.pair_pool = 10 if eff_warp <= 8 else 12
+        sched.cross_polarity_pairs = True
+        sched.force_critic_escalation = True
+    else:
+        # WARP 11: EXPLICIT OPT-IN DESTRUCTIVE BASIN SHATTERING + UPHILL MDL TUNNELING!
+        cfg.enable_pair_escape = True
+        cfg.enable_escalation = True
+        cfg.enable_two_sided = True
+        cfg.keep_version_space = True
+        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 16)
+        cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 24.0)
+        sched.pair_pool = 16
+        sched.cross_polarity_pairs = True
+        sched.proactive_pair_search = True
+        sched.destructive_shatter = True
+        sched.shatter_fraction = 0.50
+        sched.tunnel_budget_bits = 18.0
+        sched.force_critic_escalation = True
+
+    return cfg, sched
+
+
+def apply_stage_warp_to_fqw(
+    init_kw: Dict[str, Any],
+    fit_kw: Dict[str, Any],
+    stage: Optional[str] = "auto",
+    warp: Union[str, int, None] = "auto",
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Map `(stage, warp)` cleanly onto `UnifiedFQWSelfAbstractor` kwargs without altering default."""
+    st = normalize_stage(stage)
+    wp = normalize_warp(warp)
+    if st == "auto" and wp == "auto":
+        return init_kw, fit_kw
+
+    ik = dict(init_kw)
+    fk = dict(fit_kw)
+    eff_warp = (
+        {"bootstrap": 0, "mid_search": 4, "polish": 2, "escape": 9, "auto": 3}[st]
+        if wp == "auto"
+        else int(wp)
+    )
+    if st == "bootstrap":
+        ik.setdefault("polish_steps", 25)
+        fk.setdefault("n_rounds", 3)
+        fk.setdefault("sleep_every", 99)
+    elif st == "polish":
+        ik.setdefault("min_mdl_gain_bits", 4.0)
+        fk.setdefault("sleep_every", 1)
+    elif st == "escape" or eff_warp >= 7:
+        ik.setdefault("max_active_pairs", 6 if eff_warp >= 10 else 5)
+        ik.setdefault("max_lag", 5 if eff_warp >= 10 else 4)
+        ik.setdefault("epistasis_ratio_thresh", 0.05 if eff_warp == 11 else 0.07)
+        if eff_warp == 11:
+            ik.setdefault("min_mdl_gain_bits", 1.0)
+    return ik, fk
+
+
+WARP_SCALE_TABLE: List[Dict[str, Any]] = [
+    {"warp": "auto", "regime": "default", "monotone_mdl": True, "effect": "Untouched default (or stage default <= 10; never triggers warp 11 automatically)"},
+    {"warp": 0, "regime": "impulse", "monotone_mdl": True, "effect": "1-step greedy local edits only (pair_escape off; fastest cold start)"},
+    {"warp": "1-3", "regime": "light", "monotone_mdl": True, "effect": "Bounded 2-step pair_emerge over top-4 candidates on stall"},
+    {"warp": "4-6", "regime": "medium", "monotone_mdl": True, "effect": "Wider pair_emerge (top-6..8) + cross-polarity MAX+MIN pairs"},
+    {"warp": "7-10", "regime": "strong", "monotone_mdl": True, "effect": "Wide compound pool (top-10..12), broad version space, forced critic escalation"},
+    {"warp": 11, "regime": "DESTRUCTIVE_TUNNEL", "monotone_mdl": False, "effect": "Evicts up to 50% of entrenched error-correlated rules, tunnels uphill across MDL ridges (<=18b), top-16 proactive compound jumps; snapshots pre_warp_checkpoint"},
+]
+

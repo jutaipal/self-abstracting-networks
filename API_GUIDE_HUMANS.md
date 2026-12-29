@@ -92,14 +92,21 @@ bias = artifact.score_token_bias(candidate_token, left_context=recent_tokens)
 
 ### D. CLI Usage (All Existing Flags Preserved)
 ```bash
-# Inspect built-in presets & JSON schema
+# Inspect built-in presets, JSON schema, and the 0..11 warp scale
 python -m self_abstractor_api --list-presets
 python -m self_abstractor_api --show-prior genomic_regulatory
+python -m self_abstractor_api --show-warp-scale
+
+# Multi-phase Python pattern (Bootstrap -> Escape at Warp 11 if stuck -> Polish)
+# 1. Fast cold start:      run_self_abstractor(..., stage="bootstrap", warp=0)
+# 2. Desperate trap break: run_self_abstractor(..., initial_model=stuck_m, stage="escape", warp=11)
+#    (Inspect res.warp_events and res.pre_warp_checkpoint before committing!)
+# 3. Final tightening:     run_self_abstractor(..., initial_model=good_m, stage="polish", warp=2)
 
 # Existing DNA/Protein CLI (unchanged default) + optional guidance flags
 python -m adversarial_self_abstractor run \
     --dataset my_data.fa --task binding --out runs/my_run \
-    --mode generative --prior genomic_regulatory --prior-mode soft --ping-pong auto
+    --mode generative --stage mid_search --warp 4 --prior genomic_regulatory --prior-mode soft --ping-pong auto
 ```
 
 ---
@@ -109,6 +116,8 @@ python -m adversarial_self_abstractor run \
 | Parameter | Values | Default | Practical Guidance |
 |---|---|---|---|
 | `mode` | `"auto"`, `"generative"`, `"discriminative"`, `"hybrid"`, `"inference"` | `"auto"` | Use `"generative"` when you need a sampler or density; `"discriminative"` for fast supervised $P(Y \mid X)$; `"inference"` to steer frozen models. |
+| `stage` | `"auto"`, `"bootstrap"`, `"mid_search"`, `"polish"`, `"escape"` *(alias: `"warp"`)* | `"auto"` | Lifecycle phase: `"bootstrap"` for fast cold start from $M_0$, `"mid_search"` for masked/epistatic rules, `"polish"` for late compression/trimming, `"escape"` when stuck behind a barrier. |
+| `warp` | `"auto"`, `0..10` *(monotone)*, **`11`** *(destructive!)* | `"auto"` | Wormhole barrier-escape dial. `0` = pure 1-step greedy; `1..10` = wider compound `pair_emerge` + cross-polarity jumps (strictly MDL-monotone; `"auto"` never exceeds `10`). **`11` = desperate measures**: evicts up to 50% of entrenched error-correlated rules and tunnels uphill across MDL ridges (`pre_warp_checkpoint` is always saved for rollback). |
 | `prior` | `None`, `StructurePrior`, preset name, JSON path, `dict` | `None` | `None` = bit-for-bit untouched default. Use a preset or custom `StructurePrior` to speed up discovery when you know the rough domain geometry. |
 | `expected_complexity_ratio` ($\rho$) | `"low"` (`0.03`), `"medium"` (`0.12`), `"high"` (`0.30`), or float `(0, 1]` | `None` | Expected ratio $L(M^*) / L(D)$. Low $\rho$ enables aggressive compression & fast stops; high $\rho$ guards against noise/small-$N$ overfitting. |
 | `polarity_prior` | `"max"`, `"min"`, `"two_sided"` | `None` | `"two_sided"` is safest; `"min"` prioritizes forbidden transitions/vetoes (strong for diffusion & strict syntax). |
