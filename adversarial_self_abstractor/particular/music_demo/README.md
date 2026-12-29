@@ -162,6 +162,19 @@ Audited Ur-Autoseed v3 and removed all five architectural elements conflicting w
 - **On small-$N$ zero-homology Vision, the CMI sampling-error floor prevents joint-solve overfitting:** `2_NoMI_JointSolve` peeled past the noise floor to 10 layers / 148 params and overfit Val NLL (`0.550 → 0.576`, `cat85 0.080`), whereas `4_CMI_JointSolve` stopped cleanly at **Layer 2 / 31 params** (`ValAUC 0.7520`), beating both 510-param Monolithic (`0.7429`) and 148-param `NoMI_JointSolve` (`0.7351`) with **16× fewer parameters**.
 - **Anti-cat nonlinear critic check:** A fresh GBDT critic on the frozen feature pool achieved only `0.5859` Test AUC (below linear Layer-Cake's `0.6395`), confirming no residual nonlinear signal was left behind in the frozen pool—the gap to Vision v3 `M5` (`0.681`) comes from **continuous prediction-guided prototype shifting** (`mus, edge_mus`), not static linear combinations.
 
+### Exp 8 · Full-Floor Music Layer-Cake + 1-Bit Crystal/Fluid Gate (`exp8_music_full_floor_layer_cake.py`)
+Code: [`exp8_music_full_floor_layer_cake.py`](exp8_music_full_floor_layer_cake.py) · Results: [`results/exp8_music_full_floor_results.json`](results/exp8_music_full_floor_results.json)
+
+Removing Exp 7A's artificial `max_layers=6` cap and peeling all the way to the true conformal Rademacher / Val-MDL sampling-error floor via `autoseed_graph.layer_cake` (`cmi_screen_multiclass` + `crystal_fluid_mdl_gate`):
+
+| Untouched Test Split | Auto-Stop Layer $L^*$ (Rules, $m$) | Standalone Test Gain (vs Exp 7A L6) | Full-Lattice Global Gain (New Global MDL) | H1 Barrier Collapse | 1-Bit Crystal+Fluid Gate (Extra Net MDL) |
+|---|---:|---:|---:|---:|---:|
+| **Mozart Test** | **L=10** (`40` rules, `978 b`) | **+5,633.8 b** (`+1,034.8 b` over L6) | +1,315.6 b (`49,484.7 b`, **0 traps**) | **251.1 b → 0.0 b (1/1)** | **ON** (`harm: 0.6`, `iv: 0.8`; **+4,004.5 b net**) |
+| **Haydn Test** | **L=19** (`76` rules, `1,789 b`) | **+17,269.0 b** (`+4,444.6 b` over L6) | **+4,919.9 b** (**124,772.1 b**, 3.24× Exp 6!) | **260.9 b → 0.0 b (7/7)** | **ON** (`harm: 0.6`, `iv: 0.7`; **+12,521.0 b net**) |
+
+- **Monotonic deep-syntax peeling:** On Haydn, CMI stays far above the conformal floor for **19 layers (`76` rules)** (`topCMI` decaying smoothly from `7,158.0 b` at L1 to `42.5 b` vs `14.3 b` floor at L19), setting a new all-time full-lattice Test MDL record of **`124,772.1 b` (`+4,919.9 b` global gain)** — **3.24× Exp 6** and **`+928.6 b` better** than Exp 7A's 6-layer cap, with **100% barrier collapse (`7/7` to `0.0 b`)**. On Mozart, standalone gain jumps `+4,599.0 b → +5,633.8 b` (`+1,034.8 b`), while in the full 10-feature lattice the `+385 b` extra complexity tax of L7–L10 yields `+1,315.6 b` (0 trapped LMs) vs `NoMI_JointSolve` L6's `+1,476.7 b`.
+- **1-Bit Crystal+Fluid Gate (`autoseed_graph.layer_cake.crystal_fluid_mdl_gate`):** Even after peeling 10–19 Crystal layers to exhaustion, the dense continuous Fluid residual still yields **`+4,004.5 b` (Mozart)** and **`+12,521.0 b` (Haydn)** of additional net Test MDL after paying its explicit 1,667–1,753 b quantized parameter cost.
+
 ## 5. Machine-Checked Lean 4 Wormhole & Reparameterization Proofs (`proofs/`)
 
 Code: [`proofs/WormholeTheory.lean`](proofs/WormholeTheory.lean) · Axiom audit: [`proofs/Audit.lean`](proofs/Audit.lean) · Verified output: [`proofs/proof.txt`](proofs/proof.txt) · Script: [`proofs/verify_lean.sh`](proofs/verify_lean.sh)

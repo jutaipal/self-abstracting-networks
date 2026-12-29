@@ -14,6 +14,7 @@ python3 exp5c_gapped_kmer_wormhole.py
 python3 exp6_music_ur_autoseed_dyadic.py
 python3 exp7a_music_layer_cake.py
 python3 exp7b_vision_layer_cake_cmi.py
+python3 exp8_music_full_floor_layer_cake.py
 python3 make_figures.py
 python3 make_wormhole_figure.py
 python3 make_exp6_figure.py
