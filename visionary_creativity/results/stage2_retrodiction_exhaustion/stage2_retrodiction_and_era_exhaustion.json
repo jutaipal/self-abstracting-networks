@@ -1,0 +1,505 @@
+{
+  "runtime_sec": 33.49,
+  "retrodiction": [
+    {
+      "case": "R1: Pre-1800 -> Romantic (Harm)",
+      "n_past": 125,
+      "n_future": 149,
+      "base_future_nll_bits": 2.238,
+      "support_cells": 1429,
+      "methods": {
+        "Op1_TabooInversion": {
+          "cos_align": 0.3109,
+          "cos_z_vs_iso": 12.29,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.1258,
+          "nll_p_emp": 1.0
+        },
+        "Op2_PMINegBridge": {
+          "cos_align": 0.1284,
+          "cos_z_vs_iso": 5.09,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0155,
+          "nll_p_emp": 0.01
+        },
+        "Op3_ResidualLift": {
+          "cos_align": 0.1423,
+          "cos_z_vs_iso": 5.64,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0065,
+          "nll_p_emp": 0.005
+        },
+        "Op4_OrthoEigen": {
+          "cos_align": 0.0464,
+          "cos_z_vs_iso": 1.86,
+          "cos_p_emp": 0.0299,
+          "nll_gain_bits": -0.1097,
+          "nll_p_emp": 0.995
+        },
+        "Op_CombinedVision": {
+          "cos_align": 0.2949,
+          "cos_z_vs_iso": 11.66,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0625,
+          "nll_p_emp": 0.9154
+        },
+        "Ctrl_ClicheAmplify": {
+          "cos_align": -0.2074,
+          "cos_z_vs_iso": -8.16,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.2677,
+          "nll_p_emp": 1.0
+        },
+        "Ctrl_LinearEraVel": {
+          "cos_align": 0.1215,
+          "cos_z_vs_iso": 4.82,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.005,
+          "nll_p_emp": 0.005
+        },
+        "Ctrl_IsotropicNull": {
+          "cos_align": -0.0007,
+          "cos_sd": 0.0253,
+          "nll_gain_bits": -0.0427,
+          "nll_sd": 0.0149
+        }
+      }
+    },
+    {
+      "case": "R2: Pre-1860 -> Debussy/Sib (Harm)",
+      "n_past": 274,
+      "n_future": 24,
+      "base_future_nll_bits": 2.0241,
+      "support_cells": 1646,
+      "methods": {
+        "Op1_TabooInversion": {
+          "cos_align": 0.0536,
+          "cos_z_vs_iso": 2.17,
+          "cos_p_emp": 0.0199,
+          "nll_gain_bits": -0.2495,
+          "nll_p_emp": 1.0
+        },
+        "Op2_PMINegBridge": {
+          "cos_align": 0.1253,
+          "cos_z_vs_iso": 5.12,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0988,
+          "nll_p_emp": 0.9403
+        },
+        "Op3_ResidualLift": {
+          "cos_align": 0.2705,
+          "cos_z_vs_iso": 11.1,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0568,
+          "nll_p_emp": 0.7164
+        },
+        "Op4_OrthoEigen": {
+          "cos_align": -0.2663,
+          "cos_z_vs_iso": -10.99,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.1786,
+          "nll_p_emp": 0.995
+        },
+        "Op_CombinedVision": {
+          "cos_align": 0.228,
+          "cos_z_vs_iso": 9.35,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.1924,
+          "nll_p_emp": 1.0
+        },
+        "Ctrl_ClicheAmplify": {
+          "cos_align": -0.3211,
+          "cos_z_vs_iso": -13.25,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.1209,
+          "nll_p_emp": 0.995
+        },
+        "Ctrl_LinearEraVel": {
+          "cos_align": -0.1406,
+          "cos_z_vs_iso": -5.82,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.0093,
+          "nll_p_emp": 0.0746
+        },
+        "Ctrl_IsotropicNull": {
+          "cos_align": 0.0008,
+          "cos_sd": 0.0243,
+          "nll_gain_bits": -0.0427,
+          "nll_sd": 0.0297
+        }
+      }
+    },
+    {
+      "case": "R3: Pre-1860 -> Debussy/Sib (Mel)",
+      "n_past": 274,
+      "n_future": 24,
+      "base_future_nll_bits": 2.7323,
+      "support_cells": 1000,
+      "methods": {
+        "Op1_TabooInversion": {
+          "cos_align": 0.0682,
+          "cos_z_vs_iso": 2.09,
+          "cos_p_emp": 0.0348,
+          "nll_gain_bits": -0.0519,
+          "nll_p_emp": 0.4577
+        },
+        "Op2_PMINegBridge": {
+          "cos_align": -0.01,
+          "cos_z_vs_iso": -0.39,
+          "cos_p_emp": 0.6517,
+          "nll_gain_bits": -0.0393,
+          "nll_p_emp": 0.1393
+        },
+        "Op3_ResidualLift": {
+          "cos_align": 0.0808,
+          "cos_z_vs_iso": 2.49,
+          "cos_p_emp": 0.0199,
+          "nll_gain_bits": -0.0534,
+          "nll_p_emp": 0.5323
+        },
+        "Op4_OrthoEigen": {
+          "cos_align": 0.0309,
+          "cos_z_vs_iso": 0.91,
+          "cos_p_emp": 0.1741,
+          "nll_gain_bits": -0.0907,
+          "nll_p_emp": 1.0
+        },
+        "Op_CombinedVision": {
+          "cos_align": 0.0706,
+          "cos_z_vs_iso": 2.16,
+          "cos_p_emp": 0.0299,
+          "nll_gain_bits": -0.0511,
+          "nll_p_emp": 0.4378
+        },
+        "Ctrl_ClicheAmplify": {
+          "cos_align": -0.1023,
+          "cos_z_vs_iso": -3.32,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.1375,
+          "nll_p_emp": 1.0
+        },
+        "Ctrl_LinearEraVel": {
+          "cos_align": 0.1176,
+          "cos_z_vs_iso": 3.65,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0151,
+          "nll_p_emp": 0.005
+        },
+        "Ctrl_IsotropicNull": {
+          "cos_align": 0.0024,
+          "cos_sd": 0.0316,
+          "nll_gain_bits": -0.0524,
+          "nll_sd": 0.0125
+        }
+      }
+    },
+    {
+      "case": "R4: Pre-1860 -> Hemingway (Prose)",
+      "n_past": 320,
+      "n_future": 145,
+      "base_future_nll_bits": 3.2412,
+      "support_cells": 2678,
+      "methods": {
+        "Op1_TabooInversion": {
+          "cos_align": 0.1597,
+          "cos_z_vs_iso": 8.03,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.052,
+          "nll_p_emp": 0.2886
+        },
+        "Op2_PMINegBridge": {
+          "cos_align": -0.0302,
+          "cos_z_vs_iso": -1.54,
+          "cos_p_emp": 0.9353,
+          "nll_gain_bits": -0.0383,
+          "nll_p_emp": 0.0199
+        },
+        "Op3_ResidualLift": {
+          "cos_align": 0.0295,
+          "cos_z_vs_iso": 1.47,
+          "cos_p_emp": 0.0746,
+          "nll_gain_bits": -0.0743,
+          "nll_p_emp": 0.8706
+        },
+        "Op4_OrthoEigen": {
+          "cos_align": -0.0226,
+          "cos_z_vs_iso": -1.15,
+          "cos_p_emp": 0.8607,
+          "nll_gain_bits": -0.1658,
+          "nll_p_emp": 1.0
+        },
+        "Op_CombinedVision": {
+          "cos_align": 0.0873,
+          "cos_z_vs_iso": 4.38,
+          "cos_p_emp": 0.005,
+          "nll_gain_bits": -0.0479,
+          "nll_p_emp": 0.204
+        },
+        "Ctrl_ClicheAmplify": {
+          "cos_align": -0.1132,
+          "cos_z_vs_iso": -5.72,
+          "cos_p_emp": 1.0,
+          "nll_gain_bits": -0.2986,
+          "nll_p_emp": 1.0
+        },
+        "Ctrl_LinearEraVel": {
+          "cos_align": 0.0393,
+          "cos_z_vs_iso": 1.96,
+          "cos_p_emp": 0.0249,
+          "nll_gain_bits": 0.0019,
+          "nll_p_emp": 0.005
+        },
+        "Ctrl_IsotropicNull": {
+          "cos_align": 0.0003,
+          "cos_sd": 0.0199,
+          "nll_gain_bits": -0.0596,
+          "nll_sd": 0.0129
+        }
+      }
+    }
+  ],
+  "era_exhaustion": {
+    "music_harmony": {
+      "domain": "Music Harmony",
+      "V": 12,
+      "eras": [
+        {
+          "era": "Baroque",
+          "year": 1710,
+          "n_docs": 80,
+          "era_unique_k3": 932,
+          "new_k3_discovered": 932,
+          "new_k3_per_doc": 11.65,
+          "cum_k3_cov_pct": 53.9,
+          "era_pos_peaks": 13,
+          "new_peaks_born": 13,
+          "new_peaks_per_10docs": 1.62,
+          "era_cond_entropy_bits": 2.514,
+          "cum_expected_cells": 715,
+          "cum_remaining_holes": 240,
+          "cum_hole_frac_pct": 33.6
+        },
+        {
+          "era": "Classical",
+          "year": 1790,
+          "n_docs": 89,
+          "era_unique_k3": 1129,
+          "new_k3_discovered": 293,
+          "new_k3_per_doc": 3.29,
+          "cum_k3_cov_pct": 70.9,
+          "era_pos_peaks": 14,
+          "new_peaks_born": 8,
+          "new_peaks_per_10docs": 0.9,
+          "era_cond_entropy_bits": 2.349,
+          "cum_expected_cells": 1130,
+          "cum_remaining_holes": 450,
+          "cum_hole_frac_pct": 39.8
+        },
+        {
+          "era": "HighRom",
+          "year": 1845,
+          "n_docs": 49,
+          "era_unique_k3": 876,
+          "new_k3_discovered": 65,
+          "new_k3_per_doc": 1.33,
+          "cum_k3_cov_pct": 74.7,
+          "era_pos_peaks": 17,
+          "new_peaks_born": 8,
+          "new_peaks_per_10docs": 1.63,
+          "era_cond_entropy_bits": 2.329,
+          "cum_expected_cells": 1205,
+          "cum_remaining_holes": 452,
+          "cum_hole_frac_pct": 37.5
+        },
+        {
+          "era": "LateRom",
+          "year": 1875,
+          "n_docs": 56,
+          "era_unique_k3": 1066,
+          "new_k3_discovered": 62,
+          "new_k3_per_doc": 1.11,
+          "cum_k3_cov_pct": 78.2,
+          "era_pos_peaks": 13,
+          "new_peaks_born": 3,
+          "new_peaks_per_10docs": 0.54,
+          "era_cond_entropy_bits": 2.382,
+          "cum_expected_cells": 1317,
+          "cum_remaining_holes": 452,
+          "cum_hole_frac_pct": 34.3
+        },
+        {
+          "era": "Impr/Nordic",
+          "year": 1905,
+          "n_docs": 24,
+          "era_unique_k3": 475,
+          "new_k3_discovered": 14,
+          "new_k3_per_doc": 0.58,
+          "cum_k3_cov_pct": 79.1,
+          "era_pos_peaks": 16,
+          "new_peaks_born": 10,
+          "new_peaks_per_10docs": 4.17,
+          "era_cond_entropy_bits": 2.067,
+          "cum_expected_cells": 1325,
+          "cum_remaining_holes": 456,
+          "cum_hole_frac_pct": 34.4
+        }
+      ]
+    },
+    "music_melody": {
+      "domain": "Music Melody",
+      "V": 10,
+      "eras": [
+        {
+          "era": "Baroque",
+          "year": 1710,
+          "n_docs": 80,
+          "era_unique_k3": 892,
+          "new_k3_discovered": 892,
+          "new_k3_per_doc": 11.15,
+          "cum_k3_cov_pct": 89.2,
+          "era_pos_peaks": 14,
+          "new_peaks_born": 14,
+          "new_peaks_per_10docs": 1.75,
+          "era_cond_entropy_bits": 2.786,
+          "cum_expected_cells": 877,
+          "cum_remaining_holes": 196,
+          "cum_hole_frac_pct": 22.3
+        },
+        {
+          "era": "Classical",
+          "year": 1790,
+          "n_docs": 89,
+          "era_unique_k3": 977,
+          "new_k3_discovered": 88,
+          "new_k3_per_doc": 0.99,
+          "cum_k3_cov_pct": 98.0,
+          "era_pos_peaks": 13,
+          "new_peaks_born": 5,
+          "new_peaks_per_10docs": 0.56,
+          "era_cond_entropy_bits": 2.622,
+          "cum_expected_cells": 978,
+          "cum_remaining_holes": 356,
+          "cum_hole_frac_pct": 36.4
+        },
+        {
+          "era": "HighRom",
+          "year": 1845,
+          "n_docs": 49,
+          "era_unique_k3": 944,
+          "new_k3_discovered": 13,
+          "new_k3_per_doc": 0.27,
+          "cum_k3_cov_pct": 99.3,
+          "era_pos_peaks": 14,
+          "new_peaks_born": 10,
+          "new_peaks_per_10docs": 2.04,
+          "era_cond_entropy_bits": 2.795,
+          "cum_expected_cells": 996,
+          "cum_remaining_holes": 388,
+          "cum_hole_frac_pct": 39.0
+        },
+        {
+          "era": "LateRom",
+          "year": 1875,
+          "n_docs": 56,
+          "era_unique_k3": 950,
+          "new_k3_discovered": 3,
+          "new_k3_per_doc": 0.05,
+          "cum_k3_cov_pct": 99.6,
+          "era_pos_peaks": 11,
+          "new_peaks_born": 5,
+          "new_peaks_per_10docs": 0.89,
+          "era_cond_entropy_bits": 2.327,
+          "cum_expected_cells": 996,
+          "cum_remaining_holes": 409,
+          "cum_hole_frac_pct": 41.1
+        },
+        {
+          "era": "Impr/Nordic",
+          "year": 1905,
+          "n_docs": 24,
+          "era_unique_k3": 677,
+          "new_k3_discovered": 0,
+          "new_k3_per_doc": 0.0,
+          "cum_k3_cov_pct": 99.6,
+          "era_pos_peaks": 17,
+          "new_peaks_born": 13,
+          "new_peaks_per_10docs": 5.42,
+          "era_cond_entropy_bits": 2.692,
+          "cum_expected_cells": 996,
+          "cum_remaining_holes": 413,
+          "cum_hole_frac_pct": 41.5
+        }
+      ]
+    },
+    "literature_prose": {
+      "domain": "English Prose",
+      "V": 16,
+      "eras": [
+        {
+          "era": "Austen",
+          "year": 1813,
+          "n_docs": 160,
+          "era_unique_k3": 1904,
+          "new_k3_discovered": 1904,
+          "new_k3_per_doc": 11.9,
+          "cum_k3_cov_pct": 46.5,
+          "era_pos_peaks": 30,
+          "new_peaks_born": 30,
+          "new_peaks_per_10docs": 1.88,
+          "era_cond_entropy_bits": 3.284,
+          "cum_expected_cells": 1639,
+          "cum_remaining_holes": 199,
+          "cum_hole_frac_pct": 12.1
+        },
+        {
+          "era": "Brontes",
+          "year": 1850,
+          "n_docs": 160,
+          "era_unique_k3": 2014,
+          "new_k3_discovered": 300,
+          "new_k3_per_doc": 1.88,
+          "cum_k3_cov_pct": 53.8,
+          "era_pos_peaks": 25,
+          "new_peaks_born": 14,
+          "new_peaks_per_10docs": 0.88,
+          "era_cond_entropy_bits": 3.312,
+          "cum_expected_cells": 2124,
+          "cum_remaining_holes": 358,
+          "cum_hole_frac_pct": 16.9
+        },
+        {
+          "era": "Kipling",
+          "year": 1893,
+          "n_docs": 135,
+          "era_unique_k3": 1823,
+          "new_k3_discovered": 283,
+          "new_k3_per_doc": 2.1,
+          "cum_k3_cov_pct": 60.7,
+          "era_pos_peaks": 32,
+          "new_peaks_born": 27,
+          "new_peaks_per_10docs": 2.0,
+          "era_cond_entropy_bits": 3.244,
+          "cum_expected_cells": 2420,
+          "cum_remaining_holes": 445,
+          "cum_hole_frac_pct": 18.4
+        },
+        {
+          "era": "Hemingway",
+          "year": 1925,
+          "n_docs": 145,
+          "era_unique_k3": 1556,
+          "new_k3_discovered": 47,
+          "new_k3_per_doc": 0.32,
+          "cum_k3_cov_pct": 61.9,
+          "era_pos_peaks": 30,
+          "new_peaks_born": 22,
+          "new_peaks_per_10docs": 1.52,
+          "era_cond_entropy_bits": 3.096,
+          "cum_expected_cells": 2534,
+          "cum_remaining_holes": 505,
+          "cum_hole_frac_pct": 19.9
+        }
+      ]
+    }
+  }
+}

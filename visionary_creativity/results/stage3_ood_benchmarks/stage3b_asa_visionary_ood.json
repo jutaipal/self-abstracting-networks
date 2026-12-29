@@ -1,0 +1,68 @@
+{
+  "runtime_sec": 168.12,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "summary": {
+    "Blackbox_CNN": {
+      "iid_r2_mean": 0.6133,
+      "ood_r2_mean": 0.352,
+      "ood_r2_sd": 0.0448,
+      "ood_mse_mean": 2.967,
+      "mean_mdl_bits": 0.0,
+      "mean_n_terms": 0.0,
+      "example_terms_seed0": []
+    },
+    "Standard_ASA": {
+      "iid_r2_mean": 0.0828,
+      "ood_r2_mean": -0.0041,
+      "ood_r2_sd": 0.0681,
+      "ood_mse_mean": 4.6154,
+      "mean_mdl_bits": 1.9,
+      "mean_n_terms": 0.33,
+      "example_terms_seed0": []
+    },
+    "ASA_VisionaryOOD_Passive": {
+      "iid_r2_mean": 0.8703,
+      "ood_r2_mean": 0.5937,
+      "ood_r2_sd": 0.0592,
+      "ood_mse_mean": 1.8726,
+      "mean_mdl_bits": 0.7,
+      "mean_n_terms": 3.67,
+      "example_terms_seed0": [
+        "VisionaryPMI[GATAAG&CCGGAA|pmi=-1.45]",
+        "VisionaryPMI[CACGTG&TATAAA|pmi=+0.06]",
+        "VisionaryPMI[TGACTA&GATAAG|pmi=+0.22]"
+      ]
+    },
+    "ASA_Visionary_RandomProbes60": {
+      "iid_r2_mean": 0.8553,
+      "ood_r2_mean": 0.5984,
+      "ood_r2_sd": 0.0526,
+      "ood_mse_mean": 1.8481,
+      "mean_mdl_bits": 0.7,
+      "mean_n_terms": 3.67,
+      "example_terms_seed0": [
+        "VisionaryPMI[GATAAG&CCGGAA|pmi=-1.36]",
+        "VisionaryPMI[CACGTG&TATAAA|pmi=+0.13]",
+        "VisionaryPMI[TGACTA&GATAAG|pmi=+0.30]"
+      ]
+    },
+    "ASA_Visionary_ActiveProbes60": {
+      "iid_r2_mean": 0.9202,
+      "ood_r2_mean": 0.9689,
+      "ood_r2_sd": 0.0224,
+      "ood_mse_mean": 0.1365,
+      "mean_mdl_bits": 0.6,
+      "mean_n_terms": 4.0,
+      "example_terms_seed0": [
+        "VisionaryPMI[CACGTG&GATAAG|pmi=+0.22]",
+        "VisionaryPMI[GATAAG&CCGGAA|pmi=-1.36]",
+        "VisionaryPMI[TATAAA&GGGCGG|pmi=-0.75]",
+        "none|pairwise|max|identity"
+      ]
+    }
+  }
+}

@@ -499,9 +499,15 @@ def run_mixed_self_abstraction(
                 composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
                 weights_tr=w_adv_t, local_w=local_w, seed=seed + 29 * r_idx,
             )
+        elif tier == "visionary_ood":
+            from visionary_creativity.asa_visionary_proposer import run_visionary_ood_round
+            cand = run_visionary_ood_round(
+                composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
+                weights_tr=w_adv_t, local_w=local_w, seed=seed + 37 * r_idx,
+            )
         else:
             raise ValueError(
-                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'eki', or 'algo_eki'"
+                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'visionary_ood', 'eki', or 'algo_eki'"
             )
 
         if cand is None and latent_cand_pack is None:
