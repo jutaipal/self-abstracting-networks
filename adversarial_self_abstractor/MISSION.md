@@ -8,7 +8,25 @@
 
 ## 1. The Two Emptiness Criteria (Target Metrics)
 
-A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black box** on dataset $X$ when BOTH adversaries collapse to chance on strictly held-out, homology-clean test splits:
+### Before declaring a critic exhausted
+
+Treat **no detectable discrepancy** as a statement about a named critic, visible inputs, training budget, effects tested and held-out precision. A weak adversary can miss a real difference. Agreement between two models can reflect a shared blind spot. Disagreement can reflect optimisation or misspecification even when the data suffice.
+
+The [pinned arena](https://github.com/jutaipal/self-abstracting-networks/blob/80e9eff14cd094f3c84531201a34a902ba720426/adversarial_self_abstractor/discovery_engine/discriminator_arena.py#L599-L608) enumerates explicit residual triples in the first six columns. Other terms still see the remaining columns. Its [invention procedure](https://github.com/jutaipal/self-abstracting-networks/blob/80e9eff14cd094f3c84531201a34a902ba720426/adversarial_self_abstractor/discovery_engine/discriminator_arena.py#L665-L690) traverses a finite catalogue. In a [synthetic paired audit](https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/README.md), moving the same triple to columns 7–12 cut that critic's mean test AUROC from .671 to .500. The raw MLP also struggled on the positive control. Individual results do not evaluate the whole loop.
+
+| Observation during training | Next comparison |
+|---|---|
+| A known discrepancy goes undetected | Check calibration, pair/group splits, training time, width and seeds. Report sensitivity by effect and subgroup. |
+| A reordered, joint or dormant feature reveals a residual | Challenge the old mask or catalogue. Keep a full-input path. Allow probationary calculations before changing the generator. |
+| A larger critic alone finds a stable discrepancy | Test a smaller critic taught that direction. Measure whether extra capacity is still needed after discovery. |
+| Critics disagree | Compare on new groups and vary the representation. Check for a common failure before attributing it to limited data. |
+| Two explanations provably agree on every accessible observation | State what additional observation or assumption would separate them. If no such proof exists, leave the cause open. |
+
+Use development groups to choose a route. Measure incremental detection on the cases earlier critics missed, including rare strata. Orthogonalise against existing predictions when useful and retain joint interactions. Confirm a proposed generator edit on fresh groups, pay for multiple attempts, recheck older failures and keep the final test sealed. For a practical equivalence claim set an effect tolerance in advance and require the uncertainty bound to exclude larger effects in each relevant stratum.
+
+These are diagnostic recommendations. The live solver is unchanged. See [restricted discriminators](https://proceedings.mlr.press/v70/arora17a.html), [multiple projections](https://arxiv.org/abs/1705.07831) and [derivation and references](https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/THEORY.md).
+
+Report both generative and predictive criteria on strictly held-out, homology-clean test splits. Interpret them relative to the tested adversaries and their measured power.
 
 1. **Generative Emptiness ($P(X)$ — TF Binding & Sequence Grammar):**
    - `Real vs G_bio` critic AUROC $\to 0.50$ (both dilated CNN critic $D_{\text{AI}}$ and 6-mer critic $D_{\text{kmer}}$), closing both:
@@ -25,8 +43,8 @@ A biophysical model $(G_{\text{bio}}, f_{\text{bio}})$ has **whitened the black 
 
 3. **When You Hit a Data Wall (Not a Model Wall) — Optimal Experimental Design:**
    - Use **two diverse black boxes** ($f_{\text{BB1}}, f_{\text{BB2}}$) plus $f_{\text{bio}}$ and `genint-syntax`'s Bayesian posterior variance (`post_var`) to triage:
-     - $f_{\text{BB1}} \approx f_{\text{BB2}} \neq f_{\text{bio}}$ $\implies$ **`EXTRACTION_TARGET`** (mechanism is already in the data—code it into $G_{\text{bio}}/f_{\text{bio}}$).
-     - $f_{\text{BB1}} \neq f_{\text{BB2}}$ or high `post_var` $\implies$ **`EXPERIMENT_TARGET`** (data is insufficient—use generative design to emit the exact MPRA / STARR-seq / CAP-SELEX / fiber-SELEX library that maximally reduces uncertainty for *both* models).
+     - $f_{\text{BB1}} \approx f_{\text{BB2}} \neq f_{\text{bio}}$ $\leadsto$ **`EXTRACTION_TARGET`** as a hypothesis. Verify that the common prediction improves held-out residuals and survives an alternative feature view.
+     - $f_{\text{BB1}} \neq f_{\text{BB2}}$ or high `post_var` $\leadsto$ **`EXPERIMENT_TARGET`** as a hypothesis. Test training and representation limits first. Prioritise new observations when rival explanations make distinct predictions there.
 
 4. **Expanded Target for Optimal Compression & Recursive Uncertainty-Aware Discovery (see [`GENERAL_LEARNING_PRINCIPLE.md`](GENERAL_LEARNING_PRINCIPLE.md) & [`RECURSIVE_DISCOVERY_DESIGN.md`](RECURSIVE_DISCOVERY_DESIGN.md)):**
    - Emptying the black box alone is necessary but **not sufficient** to guarantee an optimally compressed predictive model (it lacks explicit $L(M)$ compression pressure, can stop prematurely when black boxes are blind in sample-starved or rare-feature regimes, and tests IID mean/AUROC rather than full probabilistic and interventional sufficiency).

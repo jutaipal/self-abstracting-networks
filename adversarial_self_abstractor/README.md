@@ -1,5 +1,7 @@
 # Adversarial Self-Abstractor (`adversarial-self-abstractor`)
 
+**Before interpreting chance performance**, check [critic visibility and power](MISSION.md#before-declaring-a-critic-exhausted). In a [paired synthetic audit](https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/README.md) a column swap removed the dynamic critic’s explicit access to the true triple. Keep a joint view alongside specialists and test what each can recover.
+
 A closed-loop framework pitting **end-to-end generative & predictive neural models** against **biophysically based generative & predictive models** (`motifscan` branch `genint-syntax` + `TFin3D` `.pfmc2`/`.admc2` structural priors) so that:
 
 1. **Error detection:** End-to-end models (`G_E2E` DNA language model generating the feed, `D_AI`/`D_kmer` critics, and diverse `f_BB1`/`f_BB2` expression predictors) detect features, syntax, affinities, and interactions missing from the biophysical model.
