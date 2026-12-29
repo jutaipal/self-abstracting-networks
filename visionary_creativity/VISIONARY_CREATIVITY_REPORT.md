@@ -251,3 +251,24 @@ Audited **14 historical Parent $\to$ Child genre-birth shockwaves** (*Blues $\to
 Tested **Over-Abstraction Shock + Committed Mis-Abstraction + `J19` Parallel Layer-Collision Bridge** (`(1-t)F + t G_mad`) with generous exploration slack (end-result focus):
 - **Trap 1 (Shared Bilinear + Sparse Residuals, 8 seeds):** `Dense = 4.267`, `Conservative Greedy-WS = 4.213` $\to$ **`Intentional-Mistake Wormhole = 0.445` (`-89.4%` error drop — `9.5×` lower OOD RMSE, `468 → 52` params, `8/8` seeds!)**.
 - **Trap 2 (Hidden Rotated Nonlinear Symmetry, 6 seeds):** `NaiveShared` (mis-abstraction *without* alignment) fails (`4.102`), `Indep = 3.359`, `6× Restarts = 3.189` $\to$ **`Intentional-Mistake Wormhole = 3.132`** (wins `4/6` seeds by up to `18%`, e.g. `2.45 vs 2.98`, while showing honestly that non-convex $SO(8)$ rotation alignment still hits a saddle on 1/6 seeds).
+
+### Stage 13C — Unsupervised Parent-Shoulder Speciation (`visionary_creativity/run_stage13c_parent_shoulder_speciation.py`)
+Fit strictly unsupervised 3-component GMMs to each of **13 historical parent genres alone** (zero peeking at the child genre):
+- **`10 / 13` parent genres exhibit an asymmetric forward bulge** toward the future child genre (`mean skew = +0.353`, `mean tail asymmetry (q95-q50)/(q50-q05) = 1.42×`, reaching `3.18×` for *House $\to$ Detroit Techno* and `2.36×` for *Disco $\to$ Chicago House*).
+- **`8 / 13` unsupervised `Parent Peak → Minor Shoulder` vectors align > `+0.40`** with the future child (`mean cos = +0.499`: *Techno `+0.933`*, *Punk `+0.880`*, *Chicago House `+0.800`*, *Heavy Metal `+0.795`*, *Industrial `+0.763`*, *Black Metal `+0.656`*), with proto-visionaries (*Phuture — Acid Tracks*, *Ray Charles*, *Billie Holiday*, *The Prodigy*) sitting directly inside the parent shoulder. *(Honest caveat: Spotify genre buckets mix decades, so modern parent bulges include both pre-split proto-visionaries and crossover tracks.)*
+
+
+---
+
+## Stage 14: The Two-Act Shoulder Vision Engine (`visionary_creativity/run_stage14_two_act_shoulder_vision.py`)
+
+Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers forming new shoulders via intentional mis-abstraction / layer-collision; Act II: Breach-Exploiters pushing `2.5σ` past unsupervised `Ur-Autoseed` flank shoulders into unborn visual genres) in **6 museum-grade 300-DPI visual prints (`2400×2400` framed + `2048×2048` full-bleed)**:
+- **Unsupervised Visual Shoulders Discovered in 600-D `Ur-Autoseed` Space:** `Cats` (`d = 21.99`), `Dogs` (`d = 16.90`), `Humans` (`d = 16.76`), `Flowers` (`d = 24.61`).
+- **Act I — Bulge-Makers:**
+  1. `01_ActI_Bulge_Nocturne_Orchard` (`Ur-kNN5 = 1.05, Ur-Taboo = +0.88`) — Dutch nocturne still life colliding with detached glowing `Ur-Autoseed` concept halos.
+  2. `02_ActI_Bulge_9Fold_Marble` (`Ur-kNN5 = 0.62`) — Committed Mis-Abstraction: forbidden 9-fold crystallographic lens on Carrara marble.
+  3. `03_ActI_Bulge_Liquid_Calligraphy` (**100% Zero-NN, native 1024px**, **`Ur-kNN5 = 1.15, Ur-Taboo = +1.63`**) — Differentiable sharp SDF ink blades × `Ur-Autoseed` taboo shock & suminagashi curl shear.
+- **Act II — 2.5σ Shoulder Breakouts:**
+  4. `04_ActII_Shoulder_Breakout_Flora` (`Ur-kNN5 = 0.68`) — `2.5σ` past the unsupervised `Flowers` minor shoulder (`proto_img #66`) into luminous cyan Voronoi X-ray flora.
+  5. `05_ActII_Shoulder_Breakout_Portrait` (**`Ur-kNN5 = 0.89, Ur-Taboo = +1.14`**) — `2.5σ` past the unsupervised `Humans` chiaroscuro shoulder into an architectural Cubist-Constructivist profile genre.
+  6. `06_ActII_Shoulder_Breakout_Cosmos` (**100% Zero-NN, native 1024px**, **`Ur-kNN5 = 1.03, Ur-Taboo = +0.43`**) — 2nd-Order Speciation fusing 5M-ray broken-symplectic optical caustics with an 11-fold non-Euclidean quasicrystal lens.

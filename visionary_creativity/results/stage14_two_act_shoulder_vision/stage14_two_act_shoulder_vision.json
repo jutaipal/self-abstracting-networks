@@ -1,0 +1,99 @@
+{
+  "runtime_sec": 36.0,
+  "unsupervised_visual_shoulders": {
+    "cats": {
+      "peak_weight": 0.4,
+      "shoulder_weight": 0.313,
+      "shoulder_dist": 21.99,
+      "proto_image_idx": 61
+    },
+    "dogs": {
+      "peak_weight": 0.427,
+      "shoulder_weight": 0.187,
+      "shoulder_dist": 16.897,
+      "proto_image_idx": 47
+    },
+    "humans": {
+      "peak_weight": 0.393,
+      "shoulder_weight": 0.333,
+      "shoulder_dist": 16.762,
+      "proto_image_idx": 86
+    },
+    "flowers": {
+      "peak_weight": 0.447,
+      "shoulder_weight": 0.273,
+      "shoulder_dist": 24.614,
+      "proto_image_idx": 66
+    }
+  },
+  "audit": [
+    {
+      "stem": "01_ActI_Bulge_Nocturne_Orchard",
+      "act": "Act I (Bulge-Maker)",
+      "title": "ACT I: NOCTURNE ORCHARD (ONTOLOGICAL BULGE)",
+      "ur_knn5": 1.0459,
+      "ur_taboo": 0.8828
+    },
+    {
+      "stem": "02_ActI_Bulge_9Fold_Marble",
+      "act": "Act I (Bulge-Maker)",
+      "title": "ACT I: 9-FOLD MARBLE (MIS-ABSTRACTION)",
+      "ur_knn5": 0.6175,
+      "ur_taboo": -0.9671
+    },
+    {
+      "stem": "03_ActI_Bulge_Liquid_Calligraphy",
+      "act": "Act I (Bulge-Maker)",
+      "title": "ACT I: SUMI-GOLD TABOO SHOCK (ZERO-NN)",
+      "ur_knn5": 1.1471,
+      "ur_taboo": 1.6277
+    },
+    {
+      "stem": "04_ActII_Shoulder_Breakout_Flora",
+      "act": "Act II (Shoulder Breakout)",
+      "title": "ACT II: BOTANICAL SHOULDER 2.5\u03c3 BREAKOUT",
+      "ur_knn5": 0.6841,
+      "ur_taboo": -0.6978
+    },
+    {
+      "stem": "05_ActII_Shoulder_Breakout_Portrait",
+      "act": "Act II (Shoulder Breakout)",
+      "title": "ACT II: CHIAROSCURO SHOULDER 2.5\u03c3 BREAKOUT",
+      "ur_knn5": 0.8936,
+      "ur_taboo": 1.1376
+    },
+    {
+      "stem": "06_ActII_Shoulder_Breakout_Cosmos",
+      "act": "Act II (Shoulder Breakout)",
+      "title": "ACT II: 11-FOLD SYMPLECTIC COSMOS (ZERO-NN)",
+      "ur_knn5": 1.0261,
+      "ur_taboo": 0.4339
+    }
+  ],
+  "print_paths": {
+    "01_ActI_Bulge_Nocturne_Orchard": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/01_ActI_Bulge_Nocturne_Orchard_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/01_ActI_Bulge_Nocturne_Orchard_fullbleed_2048px_300dpi.png"
+    },
+    "02_ActI_Bulge_9Fold_Marble": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/02_ActI_Bulge_9Fold_Marble_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/02_ActI_Bulge_9Fold_Marble_fullbleed_2048px_300dpi.png"
+    },
+    "03_ActI_Bulge_Liquid_Calligraphy": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/03_ActI_Bulge_Liquid_Calligraphy_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/03_ActI_Bulge_Liquid_Calligraphy_fullbleed_2048px_300dpi.png"
+    },
+    "04_ActII_Shoulder_Breakout_Flora": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/04_ActII_Shoulder_Breakout_Flora_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/04_ActII_Shoulder_Breakout_Flora_fullbleed_2048px_300dpi.png"
+    },
+    "05_ActII_Shoulder_Breakout_Portrait": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/05_ActII_Shoulder_Breakout_Portrait_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/05_ActII_Shoulder_Breakout_Portrait_fullbleed_2048px_300dpi.png"
+    },
+    "06_ActII_Shoulder_Breakout_Cosmos": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/framed_300dpi_2400px/06_ActII_Shoulder_Breakout_Cosmos_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage14_two_act_shoulder_vision/fullbleed_300dpi_2048px/06_ActII_Shoulder_Breakout_Cosmos_fullbleed_2048px_300dpi.png"
+    }
+  }
+}

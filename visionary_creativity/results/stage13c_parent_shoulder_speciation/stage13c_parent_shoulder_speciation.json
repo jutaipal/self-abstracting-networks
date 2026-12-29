@@ -1,0 +1,156 @@
+{
+  "note": "Honest caveat: Spotify genre buckets mix decades, so modern parent bulges include both pre-split proto-visionaries and crossover tracks.",
+  "summary": {
+    "mean_skew": 0.3528,
+    "n_positive_skew": 10,
+    "mean_tail_asymmetry": 1.4218,
+    "n_forward_bulge": 10,
+    "mean_peak_to_shoulder_cos": 0.4989,
+    "n_aligned_shoulders_gt_040": 8
+  },
+  "pairs": [
+    {
+      "shockwave": "Blues -> Rock & Roll",
+      "skew": 0.18,
+      "tail_asymmetry": 1.33,
+      "peak_to_shoulder_cos": -0.0622,
+      "bulge_tracks": [
+        "Allen Toussaint \u2014 Everything I Do Gonh Be Funky - Live",
+        "Ray Charles \u2014 Hit the Road Jack",
+        "Ray Charles \u2014 Hit the Road Jack"
+      ]
+    },
+    {
+      "shockwave": "Rock&Roll -> Hard Rock",
+      "skew": 0.473,
+      "tail_asymmetry": 1.297,
+      "peak_to_shoulder_cos": 0.4244,
+      "bulge_tracks": [
+        "The Good The Bad and The Zugly \u2014 Diet 1-2-3",
+        "The Dictators \u2014 Stay With Me",
+        "The Good The Bad and The Zugly \u2014 Welcome to the Great Indoors"
+      ]
+    },
+    {
+      "shockwave": "Hard Rock -> Heavy Metal",
+      "skew": -0.052,
+      "tail_asymmetry": 0.889,
+      "peak_to_shoulder_cos": 0.795,
+      "bulge_tracks": [
+        "Guns N' Roses \u2014 You Could Be Mine - Live In New York, Ritz Theatre - May 16, 1991",
+        "Charlie Brown Jr. \u2014 Cora\u00e7\u00e3o Sat\u00e2nico - Ao Vivo",
+        "Yngwie Malmsteen \u2014 Leviathan"
+      ]
+    },
+    {
+      "shockwave": "Heavy Metal -> Death Metal",
+      "skew": 0.51,
+      "tail_asymmetry": 1.425,
+      "peak_to_shoulder_cos": 0.5865,
+      "bulge_tracks": [
+        "Megadriver \u2014 Metal Squad (From \"Thunder Force IV\")",
+        "Megadriver \u2014 Shou Ken (Ken Theme)(Street Fighter 2)",
+        "Hermetica \u2014 No Class"
+      ]
+    },
+    {
+      "shockwave": "Heavy Metal -> Black Metal",
+      "skew": 0.937,
+      "tail_asymmetry": 1.801,
+      "peak_to_shoulder_cos": 0.6556,
+      "bulge_tracks": [
+        "Rata Blanca \u2014 Jerusal\u00e9n",
+        "1782 \u2014 Priestess of Death",
+        "Asspera \u2014 El \u00daltimo Color Que Cay\u00f3 del Cielo"
+      ]
+    },
+    {
+      "shockwave": "Garage -> Punk Rock",
+      "skew": -0.953,
+      "tail_asymmetry": 0.403,
+      "peak_to_shoulder_cos": 0.8797,
+      "bulge_tracks": [
+        "Architechs \u2014 Body Groove - Mix Mc Version",
+        "Polish Club \u2014 Whack",
+        "Kasabian \u2014 Goodbye Kiss"
+      ]
+    },
+    {
+      "shockwave": "Punk -> Hardcore",
+      "skew": 0.991,
+      "tail_asymmetry": 1.353,
+      "peak_to_shoulder_cos": -0.0099,
+      "bulge_tracks": [
+        "Spitfire \u2014 Apna Karenge",
+        "Planet Hemp \u2014 Raprockandrollpsicodeliahardcoragga",
+        "Green Day \u2014 Brain Stew"
+      ]
+    },
+    {
+      "shockwave": "Funk/Soul -> Hip-Hop/Rap",
+      "skew": -0.712,
+      "tail_asymmetry": 0.491,
+      "peak_to_shoulder_cos": 0.3946,
+      "bulge_tracks": [
+        "DJ Arthur ZL \u2014 AUTOMOTIVO DA FELICIDADE",
+        "DJ Arthur ZL \u2014 AUTOMOTIVO DA FELICIDADE",
+        "Dr. Dre \u2014 The Next Episode"
+      ]
+    },
+    {
+      "shockwave": "Disco -> Chicago House",
+      "skew": 1.517,
+      "tail_asymmetry": 2.361,
+      "peak_to_shoulder_cos": 0.8004,
+      "bulge_tracks": [
+        "Adana Twins \u2014 C3PO",
+        "Eats Everything \u2014 Space Raiders - Charlotte de Witte Remix",
+        "Tim Green \u2014 Duel"
+      ]
+    },
+    {
+      "shockwave": "House -> Detroit Techno",
+      "skew": 0.689,
+      "tail_asymmetry": 3.175,
+      "peak_to_shoulder_cos": 0.9328,
+      "bulge_tracks": [
+        "Mark Farina \u2014 House of Om - Mark Farina - Continuous Mix",
+        "Phuture \u2014 Acid Tracks",
+        "Mark Farina \u2014 Greenhouse Construction"
+      ]
+    },
+    {
+      "shockwave": "Breakbeat -> Drum & Bass",
+      "skew": 0.251,
+      "tail_asymmetry": 1.176,
+      "peak_to_shoulder_cos": 0.0988,
+      "bulge_tracks": [
+        "The Prodigy \u2014 Need Some1",
+        "The Chemical Brothers \u2014 The Diamond Sky",
+        "Noisia \u2014 The Entangled - Subtension Remix"
+      ]
+    },
+    {
+      "shockwave": "Synth-Pop -> Industrial",
+      "skew": 0.128,
+      "tail_asymmetry": 1.003,
+      "peak_to_shoulder_cos": 0.7627,
+      "bulge_tracks": [
+        "Kite \u2014 Dance Again - Live at the Royal Opera",
+        "Kite \u2014 Hexx - Live at the Royal Opera",
+        "ICEHOUSE \u2014 We Can Get Together - Live"
+      ]
+    },
+    {
+      "shockwave": "Blues -> Jazz",
+      "skew": 0.628,
+      "tail_asymmetry": 1.78,
+      "peak_to_shoulder_cos": 0.2276,
+      "bulge_tracks": [
+        "Billie Holiday \u2014 I'll Be Seeing You",
+        "Ella Fitzgerald \u2014 In A Sentimental Mood",
+        "Billie Holiday \u2014 I'll Be Seeing You"
+      ]
+    }
+  ]
+}
