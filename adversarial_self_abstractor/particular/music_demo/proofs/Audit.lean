@@ -32,3 +32,7 @@ open MusicKolmogorov.Wormhole
 #print axioms feature_keeper_stopping_certifies_indistinguishability
 #print axioms auto_abstraction_gate_dominates_forced_policies
 #print axioms coupled_stem_zero_marginal_pwm_blind
+#print axioms mean_subtraction_leaks_positive_noise
+#print axioms conformal_soft_threshold_zeroes_noise_sphere
+#print axioms conformal_soft_threshold_preserves_strong_signal
+#print axioms hypersphere_compression_reduces_mdl_without_loss

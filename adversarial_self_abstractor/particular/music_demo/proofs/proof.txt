@@ -36,3 +36,7 @@ WormholeTheory.lean: OK (0 errors, 0 warnings, 0 sorry)
  Classical.choice,
  Quot.sound]
 'MusicKolmogorov.Wormhole.coupled_stem_zero_marginal_pwm_blind' depends on axioms: [propext]
+'MusicKolmogorov.Wormhole.mean_subtraction_leaks_positive_noise' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.conformal_soft_threshold_zeroes_noise_sphere' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.conformal_soft_threshold_preserves_strong_signal' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.hypersphere_compression_reduces_mdl_without_loss' depends on axioms: [propext, Quot.sound]

@@ -12,6 +12,8 @@ from adversarial_self_abstractor.feature_keeper import (
     FeatureKeeperProposerBridge,
     MaxEntFeatureKeeper,
     PerLayerAutoAbstractionGate,
+    compress_feature_hypersphere,
+    hypersphere_denoise_1edit,
     measure_positional_coupling,
 )
 
@@ -196,4 +198,20 @@ def test_per_layer_auto_abstraction_gate_and_coupling_detector():
     assert dna_dec["chosen"] == "pwm" and dna_dec["delta_pwm_vs_exact_bits"] > 0.0
     mus_dec = gate.select({"exact": (820.0, 18.0), "pwm": (845.0, 160.0), "dyadic": (790.0, 22.0)}, baseline_val_nll_bits=1000.0, coupling_info=c_stem)
     assert mus_dec["chosen"] == "dyadic" and mus_dec["delta_pwm_vs_exact_bits"] < 0.0
+
+
+def test_hypersphere_noise_push_out_and_compression():
+    rng = np.random.default_rng(7)
+    nulls = rng.poisson(300, size=(79, 24)).astype(np.float64)
+    obs_noise = rng.poisson(300, size=24).astype(np.float64)
+    dn = hypersphere_denoise_1edit(obs_noise, nulls, alpha=0.05)
+    assert dn["raw_mean_leaked_mass"] > 50.0 and dn["denoised_mass"] == 0.0
+
+    # Compress a noisy weight vector via universal SE threshold (l1_soft & l2_ball)
+    w = np.array([2.5, -1.8, 0.04, -0.02, 0.01, 0.03, -0.05, 0.02])
+    c1 = compress_feature_hypersphere(w, se=np.full(8, 0.05), alpha=0.05, mode="l1_soft")
+    assert list(np.where(c1["nonzero_mask"])[0]) == [0, 1] and c1["n_zeroed"] == 6
+    c2 = compress_feature_hypersphere(np.full(8, 0.02), se=np.full(8, 0.05), alpha=0.05, mode="l2_ball")
+    assert c2["n_nonzero"] == 0
+
 

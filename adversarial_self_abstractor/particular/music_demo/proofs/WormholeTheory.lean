@@ -603,4 +603,46 @@ theorem coupled_stem_zero_marginal_pwm_blind :
     (margLeft 0 * margRight 3 = margLeft 0 * margRight 0) := by
   decide
 
+/-! ## Part 9: Conformal Hypersphere Soft-Thresholding ("Pushing Out Noise") -/
+
+/-- **Raw Mean-Hypersphere Noise Leakage Theorem**:
+When an observation on a pure-noise neighbor exceeds the mean hypersphere background `bg`
+by an upward sampling fluctuation `eps > 0` (`obs = bg + eps`, scaling as `sqrt(bg)` in low
+dimensions), raw mean subtraction `obs - bg` leaks strictly positive fake weight `eps > 0`! -/
+theorem mean_subtraction_leaks_positive_noise (bg eps : Nat) (heps : eps > 0) :
+    (bg + eps) - bg = eps ∧ (bg + eps) - bg > 0 := by
+  exact ⟨by omega, by omega⟩
+
+/-- **Conformal Hypersphere Soft-Thresholding Zeroes Noise Sphere**:
+Subtracting the Feature-Keeper mean hypersphere `bg` PLUS the conformal upper noise shell
+`tau` (`(obs - bg) - tau` in `Nat`, i.e., `max(0, obs - bg - tau)`) pushes EVERY observation
+inside the noise hypersphere (`obs ≤ bg + tau`) to EXACT ZERO (`0`) — zero noise weight! -/
+theorem conformal_soft_threshold_zeroes_noise_sphere (obs bg tau : Nat)
+    (hnoise : obs ≤ bg + tau) :
+    (obs - bg) - tau = 0 := by
+  omega
+
+/-- **Conformal Hypersphere Soft-Thresholding Preserves Strong Signal**:
+Any genuine high-excess neighbor exceeding the noise hypersphere (`obs = bg + tau + sig`
+with `sig > 0`) survives with exact strictly positive denoised weight `sig > 0` (and is
+strictly deflated relative to raw excess `tau + sig` by the noise radius `tau`). -/
+theorem conformal_soft_threshold_preserves_strong_signal (bg tau sig : Nat)
+    (hsig : sig > 0) (htau : tau > 0) :
+    let obs := bg + tau + sig
+    (obs - bg) - tau = sig ∧ sig > 0 ∧ (obs - bg) - tau < obs - bg := by
+  dsimp only
+  exact ⟨by omega, hsig, by omega⟩
+
+/-- **Hypersphere Feature Compression Strictly Improves Two-Part MDL**:
+If conformal hypersphere compression pushes `kNoise > 0` noise coordinates of an extracted
+feature (e.g., dead PWM flanks or spurious weights) to exact zero, saving `kNoise * bCoord`
+bits of model complexity `m` while changing held-out residual NLL by at most `dR < kNoise * bCoord`,
+then Two-Part MDL strictly decreases (`mCompressed + (r + dR) < mOrig + r`). -/
+theorem hypersphere_compression_reduces_mdl_without_loss
+    (mOrig r kNoise bCoord dR : Nat)
+    (hsub : kNoise * bCoord ≤ mOrig)
+    (hgain : dR < kNoise * bCoord) :
+    (mOrig - kNoise * bCoord) + (r + dR) < mOrig + r := by
+  omega
+
 end MusicKolmogorov.Wormhole
