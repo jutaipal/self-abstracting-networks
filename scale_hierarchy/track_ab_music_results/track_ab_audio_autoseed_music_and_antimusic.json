@@ -1,0 +1,190 @@
+{
+  "runtime_sec": 268.1,
+  "blueprint_ch": 26,
+  "auditor_heldout_acc": 1.0,
+  "evoflow_fidelity_r": 0.8776,
+  "evoflow_genre_recovery_acc": 1.0,
+  "obstacle_avoid_jazz_10bridges": {
+    "unconstrained_jazz_prob": 0.8462,
+    "repelled_jazz_prob": 0.0002,
+    "reduction_pct": 99.98
+  },
+  "real_genre_acoustics": {
+    "bluegrass": {
+      "spectral_flatness": 0.206,
+      "hnr_db": -0.29,
+      "consonance": 0.6618,
+      "sustain_ratio": 0.7189,
+      "rhythm_cv": 0.4169,
+      "vocal_band_frac": 0.6998,
+      "centroid_hz": 1206.4,
+      "choral_harmony_index": 0.6505
+    },
+    "jazz": {
+      "spectral_flatness": 0.3157,
+      "hnr_db": -0.3608,
+      "consonance": 0.6179,
+      "sustain_ratio": 0.7234,
+      "rhythm_cv": 0.3968,
+      "vocal_band_frac": 0.5671,
+      "centroid_hz": 1584.9083,
+      "choral_harmony_index": 0.603
+    },
+    "japanoise": {
+      "spectral_flatness": 0.7457,
+      "hnr_db": -8.9808,
+      "consonance": 0.6683,
+      "sustain_ratio": 0.8491,
+      "rhythm_cv": 0.1875,
+      "vocal_band_frac": 0.5938,
+      "centroid_hz": 3066.75,
+      "choral_harmony_index": 0.364
+    }
+  },
+  "composed_tracks": {
+    "EvoFlow Bluegrass": {
+      "spectral_flatness": 0.2223,
+      "hnr_db": -1.8,
+      "consonance": 0.6848,
+      "sustain_ratio": 0.7321,
+      "rhythm_cv": 0.3659,
+      "vocal_band_frac": 0.6592,
+      "centroid_hz": 1364.7,
+      "choral_harmony_index": 0.6308,
+      "cnn_probs": {
+        "bluegrass": 1.0,
+        "jazz": 0.0,
+        "merzbow": 0.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/01_evoflow_positive_bluegrass.wav"
+    },
+    "EvoFlow Jazz": {
+      "spectral_flatness": 0.4809,
+      "hnr_db": -2.3,
+      "consonance": 0.6128,
+      "sustain_ratio": 0.6614,
+      "rhythm_cv": 0.512,
+      "vocal_band_frac": 0.5654,
+      "centroid_hz": 2259.8,
+      "choral_harmony_index": 0.5085,
+      "cnn_probs": {
+        "bluegrass": 0.0002,
+        "jazz": 0.9998,
+        "merzbow": 0.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/02_evoflow_positive_jazz.wav"
+    },
+    "EvoFlow Merzbow": {
+      "spectral_flatness": 0.7907,
+      "hnr_db": -9.37,
+      "consonance": 0.7476,
+      "sustain_ratio": 0.9184,
+      "rhythm_cv": 0.0888,
+      "vocal_band_frac": 0.6378,
+      "centroid_hz": 3133.7,
+      "choral_harmony_index": 0.3692,
+      "cnn_probs": {
+        "bluegrass": 0.0,
+        "jazz": 0.0001,
+        "merzbow": 0.9999
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/03_evoflow_positive_merzbow.wav"
+    },
+    "EvoFlow Anti-Merzbow": {
+      "spectral_flatness": 0.0061,
+      "hnr_db": 0.7,
+      "consonance": 0.5674,
+      "sustain_ratio": 0.5744,
+      "rhythm_cv": 0.7409,
+      "vocal_band_frac": 0.8065,
+      "centroid_hz": 550.3,
+      "choral_harmony_index": 0.6934,
+      "cnn_probs": {
+        "bluegrass": 0.2921,
+        "jazz": 0.7076,
+        "merzbow": 0.0002
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/04_evoflow_anti_merzbow.wav"
+    },
+    "EvoFlow Anti-Bluegrass": {
+      "spectral_flatness": 0.8622,
+      "hnr_db": -10.98,
+      "consonance": 0.6886,
+      "sustain_ratio": 0.9181,
+      "rhythm_cv": 0.0893,
+      "vocal_band_frac": 0.3212,
+      "centroid_hz": 4268.1,
+      "choral_harmony_index": 0.3237,
+      "cnn_probs": {
+        "bluegrass": 0.0,
+        "jazz": 0.0,
+        "merzbow": 1.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/05_evoflow_anti_bluegrass.wav"
+    },
+    "EvoFlow Anti-Jazz": {
+      "spectral_flatness": 0.7926,
+      "hnr_db": -10.23,
+      "consonance": 0.7514,
+      "sustain_ratio": 0.898,
+      "rhythm_cv": 0.1135,
+      "vocal_band_frac": 0.6555,
+      "centroid_hz": 3203.1,
+      "choral_harmony_index": 0.3576,
+      "cnn_probs": {
+        "bluegrass": 0.0,
+        "jazz": 0.0,
+        "merzbow": 1.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/06_evoflow_anti_jazz.wav"
+    },
+    "Morph BG->NZ (No Jazz)": {
+      "spectral_flatness": 0.6621,
+      "hnr_db": -9.14,
+      "consonance": 0.6958,
+      "sustain_ratio": 0.8235,
+      "rhythm_cv": 0.2144,
+      "vocal_band_frac": 0.7159,
+      "centroid_hz": 2382.2,
+      "choral_harmony_index": 0.3926,
+      "cnn_probs": {
+        "bluegrass": 0.0096,
+        "jazz": 0.0005,
+        "merzbow": 0.9899
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/07_evoflow_bluegrass_to_merzbow_avoid_jazz.wav"
+    },
+    "Zero-NN Anti-Merzbow": {
+      "spectral_flatness": 0.9845,
+      "hnr_db": -11.84,
+      "consonance": 0.6128,
+      "sustain_ratio": 0.9638,
+      "rhythm_cv": 0.0375,
+      "vocal_band_frac": 0.3946,
+      "centroid_hz": 3985.8,
+      "choral_harmony_index": 0.2726,
+      "cnn_probs": {
+        "bluegrass": 0.0012,
+        "jazz": 0.9988,
+        "merzbow": 0.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/08_zeronn_anti_merzbow_forbidden_hole.wav"
+    },
+    "Zero-NN Anti-Bluegrass": {
+      "spectral_flatness": 0.9843,
+      "hnr_db": -11.89,
+      "consonance": 0.5563,
+      "sustain_ratio": 0.9653,
+      "rhythm_cv": 0.0359,
+      "vocal_band_frac": 0.395,
+      "centroid_hz": 3983.9,
+      "choral_harmony_index": 0.2616,
+      "cnn_probs": {
+        "bluegrass": 0.0012,
+        "jazz": 0.9988,
+        "merzbow": 0.0
+      },
+      "wav_path": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ab_music_results/audio_wavs/09_zeronn_anti_bluegrass_forbidden_hole.wav"
+    }
+  }
+}
