@@ -59,3 +59,17 @@
 > OK, try the DNA flagship, but the foundation should win over the specialists to make headway, otherwise it is just rube goldberg
 
 - **Resulting commit:** `e-to-d-translation-mission`: `e4447b4` (`run_dna_flagship_foundation_vs_specialists.py`, `DNA_FLAGSHIP_AUDIT.md`, v1+v2 3-seed JSONs)
+
+16. `2026-12-28T22:34:16Z`
+> so in short, what was the outcome, what to do next?
+
+17. `2026-12-28T22:35:54Z`
+> OK, do all of these
+
+18. `2026-12-29T01:27:43Z`
+> OK, are we making progress, or are we stalled?
+
+- **Resulting commits:**
+  - `TFin3D` (`pilot/housekeeping-tier4-expansion`): `19c3d9e` (`pfmc2/expand_housekeeping_tier4_boltz2.py`, `housekeeping_13tf_pfms.json`, `results.md`, `results.json`, validated `ZBTB33_MA0527_2_boltz2.pfmc2`)
+  - `self-abstracting-networks` (`pilot/foundation-c176-173tf-and-evoflow-moddrop`): `1031cdf` (`fiberseq_evoflow_moddrop_173tf_gpu_game.py`, `human_statmech_foundation_c176_173tf_gpu_game.py`, `OPTIONS_1_2_3_SUMMARY.md`, raw JSON results)
+
