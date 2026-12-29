@@ -707,3 +707,19 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - **Individual Physics Tells Crushed:** `global_grad` `0.974 → 0.639`, `border_grad` `0.944 → 0.661`, `luma_std` `0.907 → 0.549` (`Real 0.2172` vs. `Gen 0.2169`!), `dark_clip_frac` `0.776 → 0.568`. Next surfaced ASA residual: `patch_grad_cv` (`0.766`).
 2. **Fixed Organic Self-Confidence:** Replaced raw pixel dispersion with **Semantic ASA-Invariant `M=3` Confidence** (`mean(P_ASA)` & `UrPWM` minus `std(P_ASA)` at crisp `strength = 0.80`), pre-registered for all 20 items in `shannon_v2_answer_key_DO_NOT_PEEK.json`.
 3. **Shannon Discriminator Quiz v2 (`J01–J20`):** 8 fresh Real photos + 8 ASA-upgraded Deep-DOF `Ur-Autoseed → SD-Turbo` Cats/Flowers (`J01–J16`) + 4 upgraded spatially-gated hard structures (`J17` `"SHANNON"`, `J18` `"MOTIF 42"` at `lock=0.40`, `J19` exact count `5` red apples, `J20` cat behind architectural cross-mullions).
+
+### 102. 2026-12-29T17:14:45Z — Solo Evaluation of Shannon v2 Quiz (`J01–J20`), Pinpoint Flaw Audit & Hyperrealism Diagnosis
+> SHANNON_V2_PROBS_PINS: J01:40@(73,59) J02:50 J03:50 J04:30@(63,53) J05:50 J06:50 J07:50 J08:50 J09:50 J10:50 J11:40@(25,49) J12:50 J13:25@(68,58) J14:50 J15:35@(48,45) J16:50 J17:0@(32,46);(18,49);(62,46) J18:0@(62,53);(71,55);(69,33);(53,33) J19:0@(64,76);(89,58) J20:0@(36,72)
+> it seems this would generate very nice hyperreal art. some defects are hyperrealism (presumably balance between features and background is bit off), and others are hard to tell because of out of focus. I did this myself as she had some difficulty with passwords on unrelated computer thing
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `4451913`, saved in `results/shannon_v2_joint_quiz/shannon_v2_scored_eval_20261229.json` & `shannon_v2_pinpoint_audit.png`):**
+1. **Part 1 (`J01–J16` Organic Cats & Flowers — Solo Discrimination Fully Saturated):**
+   - **`ROC-AUC = 0.3438`** (below chance `0.50`, down from `U01–U20`'s `0.585`), **`Brier = 0.2778`**, **`EffAcc = 40.6%`** (`11` exact `50%` ties), **`Mean P(Real|TrueReal) = 43.1%`** vs. **`Mean P(Real|Auto) = 46.9%`**.
+   - **Only `1 / 8` ASA-v5 Autoseed caught (`J13` at `25% @(68,58)`)**, while **`4 / 8` Real photos were flagged `<50%`** (`J01` `40%`, `J04` `30%`, `J11` `40%`, `J15` `35%`).
+   - Crucially, the single true catch `J13` clicked the **out-of-focus patterned wallpaper right behind the hyper-detailed tabby cheek** — directly matching the user's "hyperrealism / feature-vs-background focus balance" diagnosis AND the ASA critic's #1 remaining tell (`patch_grad_cv = 0.766`).
+2. **Part 2 (`J17–J20` Hard Structures — `4 / 4` Surgical Catches at `0%`):**
+   - `J17` (`"SHANNON"` wood sign): nailed jagged pixel-composited letter edges sitting flat over plank seams (`(32,46);(18,49);(62,46)`).
+   - `J18` (`"MOTIF 42"` plaque): nailed both hallucinated gibberish header text (`(53,33);(69,33)`) and `F/4` glyph collision (`(62,53);(71,55)`).
+   - `J19` (`5` red apples): nailed thick black cartoon-like outline rings left by pixel-space alpha compositing (`(64,76);(89,58)`).
+   - `J20` (`Window_Mullions_Cat`): nailed abrupt hind-body dissolution behind the pasted white window bar (`(36,72)`).
+   - Confirmed clear mechanistic fix: pixel-space alpha blending (`alpha * im_str + (1 - alpha) * im_fill`) leaves visible cutout seams on rigid structures; eliminating them requires latent-space mask/ControlNet conditioning instead of pixel compositing.
