@@ -1,0 +1,16 @@
+{
+  "runtime_sec": 166.9,
+  "hf_closure": {
+    "real_grad": 0.0292,
+    "real_hf_pct": 8.18,
+    "stage1_grad": 0.0325,
+    "stage1_hf_pct": 9.17,
+    "stage2_grad": 0.0274,
+    "stage2_hf_pct": 6.66
+  },
+  "zero_memorisation": {
+    "nn_train_gen": 13.22,
+    "nn_train_real": 12.931,
+    "dist_to_unflipped_src": 16.522
+  }
+}

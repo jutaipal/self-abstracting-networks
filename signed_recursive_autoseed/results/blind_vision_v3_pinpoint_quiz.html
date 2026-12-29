@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blinded Vision Test v3 (W01 – W20): Continuous 64×64 + PatchGAN HF + Flaw Pointer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; padding: 26px 18px 64px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    h1 { text-align: center; margin: 0 0 8px; color: #38bdf8; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 18px; font-size: 0.94rem; line-height: 1.5; }
+    .toolbar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tbtn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b;
+      color: #e2e8f0; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tbtn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 11px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .code { font-weight: 700; color: #7dd3fc; font-size: 1rem; }
+    .pct { font-weight: 700; font-size: 0.84rem; padding: 2px 7px; border-radius: 999px; background: #0f172a; color: #cbd5e1; }
+    .imgbox {
+      position: relative; width: 100%; border-radius: 8px; overflow: hidden;
+      cursor: crosshair; user-select: none;
+    }
+    .imgbox img { width: 100%; display: block; pointer-events: none; }
+    .pin {
+      position: absolute; width: 20px; height: 20px; margin-left: -10px; margin-top: -10px;
+      border-radius: 50%; border: 2px solid #fff; background: rgba(239, 68, 68, 0.88);
+      color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 0 8px rgba(0, 0, 0, 0.85); cursor: pointer;
+    }
+    .pinrow {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: #94a3b8; min-height: 18px;
+    }
+    .clr { background: none; border: none; color: #f87171; font-size: 0.73rem; cursor: pointer; padding: 0; font-weight: 600; }
+    input[type=range] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    .scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: #94a3b8; }
+    .panel {
+      margin-top: 26px; background: #1e293b; border: 1px solid #38bdf8; border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    textarea {
+      width: 100%; height: 84px; background: #0f172a; color: #e2e8f0;
+      border: 1px solid #475569; border-radius: 8px; padding: 8px; font-family: monospace; font-size: 0.85rem;
+    }
+    .btn {
+      align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: none;
+      background: #0284c7; color: #fff; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Blinded Vision Test v3 (W01 – W20): Probability Dials + Spatial Flaw Pointer</h1>
+    <p class="sub">
+      10 Real Photos vs. 10 Vision-v4 Pictures (Continuous 64×64 Peak+Residual Blueprint, Seam-Free Optics &amp; PatchGAN HF Refiner; 5 Cats + 5 Flowers each).<br/>
+      Slide <strong>0% (Auto) &rarr; 50% (Unsure) &rarr; 100% (Real)</strong> AND <strong>click directly on any wrong spot</strong> to drop a red crosshair pin <code>@(x,y)</code>!
+    </p>
+    <div class="toolbar">
+      <button class="tbtn" onclick="clearAllPins()">Clear All Pins</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="panel">
+      <strong>Export Probabilities + Clicked Flaw Coordinates (Zero Spoilers — Paste into Chat for Exact ROC-AUC, Brier &amp; Spatial Residual Audit!):</strong>
+      <button class="btn" onclick="exportAll()">Generate &amp; Copy VISION_V3_PROBS_PINS</button>
+      <textarea id="outBox" readonly placeholder="Rate and click flaws above, then export..."></textarea>
+    </div>
+  </div>
+  <script>
+    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@signed-recursive-autoseed/signed_recursive_autoseed/results/blind_test_pictures_v3";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    const IMG_BASE = isLocal ? "blind_test_pictures_v3" : CDN;
+    const vals = {};
+    const pins = {};
+    const g = document.getElementById("grid");
+
+    function renderPins(code) {
+      const box = document.getElementById("box_" + code);
+      const info = document.getElementById("pinfo_" + code);
+      box.querySelectorAll(".pin").forEach(el => el.remove());
+      pins[code].forEach((pt, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "pin";
+        dot.style.left = pt[0] + "%"; dot.style.top = pt[1] + "%";
+        dot.textContent = String(idx + 1);
+        dot.onclick = (e) => { e.stopPropagation(); pins[code].splice(idx, 1); renderPins(code); };
+        box.appendChild(dot);
+      });
+      info.textContent = pins[code].length ? ("Pins: " + pins[code].map(p => `(${p[0]},${p[1]})`).join(" ")) : "Click image to mark flaw";
+    }
+
+    for (let i = 1; i <= 20; i++) {
+      const code = "W" + String(i).padStart(2, "0");
+      vals[code] = 50; pins[code] = [];
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `
+        <div class="top"><span class="code">${code}</span><span class="pct" id="lbl_${code}">50% Real</span></div>
+        <div class="imgbox" id="box_${code}">
+          <img src="${IMG_BASE}/${code}.png" onerror="this.onerror=null;this.src='${CDN}/${code}.png';" alt="${code}" />
+        </div>
+        <div class="pinrow">
+          <span id="pinfo_${code}">Click image to mark flaw</span>
+          <button class="clr" onclick="clearPins('${code}')">Clear</button>
+        </div>
+        <input type="range" min="0" max="100" step="5" value="50" id="sl_${code}" />
+        <div class="scale"><span>0% Auto</span><span>50%</span><span>100% Real</span></div>
+      `;
+      g.appendChild(c);
+      const box = c.querySelector(".imgbox");
+      box.onclick = (e) => {
+        if (pins[code].length >= 4) return;
+        const r = box.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, Math.round(((e.clientX - r.left) / r.width) * 100)));
+        const y = Math.max(0, Math.min(100, Math.round(((e.clientY - r.top) / r.height) * 100)));
+        pins[code].push([x, y]); renderPins(code);
+      };
+      const sl = c.querySelector("input");
+      const lb = c.querySelector(".pct");
+      sl.oninput = () => {
+        const v = Number(sl.value); vals[code] = v;
+        lb.textContent = v + "% Real";
+        lb.style.color = v > 55 ? "#34d399" : (v < 45 ? "#c084fc" : "#cbd5e1");
+      };
+    }
+    function clearPins(code) { pins[code] = []; renderPins(code); }
+    function clearAllPins() { for (const k in pins) { pins[k] = []; renderPins(k); } }
+    function exportAll() {
+      const arr = [];
+      for (let i = 1; i <= 20; i++) {
+        const code = "W" + String(i).padStart(2, "0");
+        const pstr = pins[code].length ? ("@" + pins[code].map(p => `(${p[0]},${p[1]})`).join(";")) : "";
+        arr.push(`${code}:${vals[code]}${pstr}`);
+      }
+      const txt = "VISION_V3_PROBS_PINS: " + arr.join(" ");
+      const box = document.getElementById("outBox");
+      box.value = txt; box.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    }
+  </script>
+</body>
+</html>
