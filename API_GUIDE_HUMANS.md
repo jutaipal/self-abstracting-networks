@@ -17,6 +17,10 @@ What do you have?
  ├─ Both unlabeled P(X) AND supervised P(Y|X)
  │    └──► mode="hybrid"          (runs both and merges rules + audit metrics)
  │
+ ├─ Need MULTIPLE distinct adversaries in parallel (Local CNN + Dilated ResNet + Linear/Global)
+ │    └──► mode="combined"        (multi-adversary EnsembleDiscriminator weighted by excess AUC;
+ │                                 also fuses with discriminative FQW if f_ai + y_train are given!)
+ │
  └─ A frozen LLM or Block-Diffusion generator you want to steer/fix WITHOUT training
       └──► mode="inference"       (Inference-Time Self-Abstractor: MIN/MAX token & motif steering)
 ```
@@ -116,11 +120,11 @@ python -m adversarial_self_abstractor run \
 
 | Parameter | Values | Default | Practical Guidance |
 |---|---|---|---|
-| `mode` | `"auto"`, `"generative"`, `"discriminative"`, `"hybrid"`, `"inference"` | `"auto"` | Use `"generative"` when you need a sampler or density; `"discriminative"` for fast supervised $P(Y \mid X)$; `"inference"` to steer frozen models. |
+| `mode` | `"auto"`, `"generative"`, `"discriminative"`, `"hybrid"`, `"combined"`, `"inference"` | `"auto"` | `"combined"` runs multiple adversary architectures in parallel (`adversary_levels=(0, 1, 2)`) so no single critic's blind spot hides a mechanism. |
 | `stage` | `"auto"`, `"bootstrap"`, `"mid_search"`, `"polish"`, `"escape"` *(alias: `"warp"`)* | `"auto"` | Lifecycle phase: `"bootstrap"` for fast cold start from $M_0$, `"mid_search"` for masked/epistatic rules, `"polish"` for late compression/trimming, `"escape"` when stuck behind a barrier. |
 | `warp` | `"auto"`, `0..10` *(monotone)*, **`11`** *(destructive!)* | `"auto"` | Wormhole escape intensity (`0` = pure 1-step greedy; `1..10` = strictly unwarped-MDL-monotone; **`11`** = destructive shatter / extreme homotopy; `pre_warp_checkpoint` always saved). |
 | `warp_type` | `"jump"` *(alias: `"tunnel"`)*, `"landscape"` *(alias: `"homotopy"`)*, `"both"` | `"jump"` | **Two warp mechanisms:** `"jump"` moves *through* the undisturbed landscape via wide compound `pair_emerge` (and at `warp=11`, destructive rule eviction + uphill tunneling). `"landscape"` **deforms the objective landscape itself** ($F_{\lambda,\beta}(M) = \lambda L(M) + \mathbb{E}_{q_\beta}[\text{NLL}]$ with critic-tilted data weights $q_\beta$) so rare/compositional barriers slide downhill, then **adiabatically unwarps** ($\beta \to 0, \lambda \to 1$) + Sleep-compresses and accepts **strictly on unwarped held-out predictive power**. |
-| `prior` | `None`, `StructurePrior`, preset name, JSON path, `dict` | `None` | `None` = bit-for-bit untouched default. Use a preset or custom `StructurePrior` to speed up discovery when you know the rough domain geometry. |
+| `prior` | `None`, `StructurePrior`, preset name, JSON path, `dict` | `None` | `None` = bit-for-bit untouched default. Includes theoretical fields: `intrinsic_dimensionality`, `noise_level`, `interaction_order`, `sparsity`, `feature_tail_exponent`, `regime_heterogeneity`, `confounder_structure`, `measurement_link`. Run `python -m self_abstractor_api --show-prior-status` to see exactly which fields are wired vs. declared-for-future in each mode. |
 | `expected_complexity_ratio` ($\rho$) | `"low"` (`0.03`), `"medium"` (`0.12`), `"high"` (`0.30`), or float `(0, 1]` | `None` | Expected ratio $L(M^*) / L(D)$. Low $\rho$ enables aggressive compression & fast stops; high $\rho$ guards against noise/small-$N$ overfitting. |
 | `polarity_prior` | `"max"`, `"min"`, `"two_sided"` | `None` | `"two_sided"` is safest; `"min"` prioritizes forbidden transitions/vetoes (strong for diffusion & strict syntax). |
 | `prior_mode` | `"soft"`, `"strict"` | `"soft"` | Keep `"soft"` in real work: if the critic still beats chance on a stalled cycle, `prior_strength` decays `× 0.5 → 0.0` (falling back to blind default). Use `"strict"` only for controlled ablations. |

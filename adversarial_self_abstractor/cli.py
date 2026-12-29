@@ -205,25 +205,82 @@ def _append_scoreboard(row: dict):
 
 
 def _apply_cli_prior_and_ping_pong(args):
-    """Apply optional --prior / --ping-pong flags without changing any default behavior."""
+    """Wire --mode, --stage, --warp, --warp-type, --prior, and --ping-pong end-to-end
+    without altering any default behavior when flags are left at their defaults.
+    Explicitly reports any prior fields not yet wired in the CLI DNA/DMS backend."""
+    from adversarial_self_extraction.core.priors import (
+        StructurePrior,
+        normalize_stage,
+        normalize_warp,
+        normalize_warp_type,
+    )
+
+    # 1. --ping-pong -> iteration count
     pp = getattr(args, "ping_pong", "auto")
     if pp != "auto":
         k = int(pp)
         if k < 0:
             raise ValueError(f"--ping-pong must be 'auto' or >= 0, got {k}")
         args.max_iter = k
+
+    # 2. --stage & --warp & --warp-type -> concrete CLI search controls
+    st = normalize_stage(getattr(args, "stage", "auto"))
+    wp = normalize_warp(getattr(args, "warp", "auto"))
+    wt = normalize_warp_type(getattr(args, "warp_type", "jump"))
+    if st == "bootstrap":
+        if hasattr(args, "e2e_epochs"):
+            args.e2e_epochs = min(args.e2e_epochs, 8)
+        if hasattr(args, "critic_epochs"):
+            args.critic_epochs = min(args.critic_epochs, 6)
+        if hasattr(args, "compress"):
+            args.compress = False
+    elif st == "polish":
+        if hasattr(args, "compress"):
+            args.compress = True
+        if hasattr(args, "no_compress"):
+            args.no_compress = False
+        if pp == "auto" and hasattr(args, "max_iter"):
+            args.max_iter = min(args.max_iter, 2)
+    elif st == "escape" or (isinstance(wp, int) and wp >= 7):
+        if hasattr(args, "max_motifs"):
+            args.max_motifs = max(args.max_motifs, 20 if wp == 11 else 18)
+        if hasattr(args, "top_n"):
+            args.top_n = max(args.top_n, 160 if wp == 11 else 130)
+        if hasattr(args, "pairs_per_round"):
+            args.pairs_per_round = max(args.pairs_per_round, 16 if wp == 11 else 12)
+        if hasattr(args, "critic_epochs"):
+            args.critic_epochs = max(args.critic_epochs, 14)
+        if wp == 11:
+            print("[cli-warning] WARP 11 enabled: widened search/pair budget active; check unwarped test metrics against baseline!")
+    if wt in ("landscape", "both") and (st != "auto" or wp != "auto"):
+        print(f"[cli-audit] warp_type={wt!r} requested on DNA/DMS CLI; homotopy landscape warping is fully active in Python `run_self_abstractor(mode='generative'|'combined')`.")
+
+    # 3. --mode validation/logging
+    mode = getattr(args, "mode", "auto")
+    if mode == "inference":
+        print("[cli-audit] --mode inference targets frozen LLM/diffusion steering via Python `run_self_abstractor(mode='inference')`.")
+    elif mode == "combined" and hasattr(args, "critic_epochs"):
+        args.critic_epochs = max(args.critic_epochs, 12)
+
+    # 4. --prior -> concrete CLI parameter adjustments + explicit unwired-field audit
     prior_spec = getattr(args, "prior", None)
     if prior_spec:
-        from adversarial_self_extraction.core.priors import StructurePrior
         pr = StructurePrior.from_spec(prior_spec)
         if pr is not None:
             pr.prior_mode = getattr(args, "prior_mode", "soft")
             rho = pr.complexity_value()
             if rho is not None and rho <= 0.05 and hasattr(args, "compress"):
                 args.compress = True
+            if pr.noise_level is not None and float(pr.noise_level) >= 0.30 and hasattr(args, "compress"):
+                args.compress = True
+            if pr.interaction_order is not None and int(pr.interaction_order) >= 2 and hasattr(args, "pairs_per_round"):
+                args.pairs_per_round = max(args.pairs_per_round, 12)
             if pr.invariances and "rc" not in {s.lower() for s in pr.invariances} and hasattr(args, "stranded"):
                 if pr.causality_mode == "causal":
                     args.stranded = True
+            audit = pr.audit_wiring("hybrid" if mode == "auto" else mode)
+            if audit["unwired"]:
+                print(f"[cli-audit] StructurePrior declared_for_future/unwired field(s) in this mode: {audit['unwired']}")
             return pr
     return None
 
@@ -592,8 +649,8 @@ def build_parser():
     r.add_argument("--e2e-epochs", type=int, default=14, help="G_E2E training epochs")
     r.add_argument("--critic-epochs", type=int, default=10, help="Critic training epochs")
     r.add_argument("--compress", action="store_true", help="Run downward motif-pruning compression pass after expansion")
-    r.add_argument("--mode", choices=("auto", "generative", "discriminative", "hybrid", "inference"), default="auto",
-                   help="Self-abstractor mode (default: auto, preserves existing task behavior)")
+    r.add_argument("--mode", choices=("auto", "generative", "discriminative", "hybrid", "combined", "inference"), default="auto",
+                   help="Self-abstractor mode (default: auto; 'combined' uses multi-adversary ensemble)")
     r.add_argument("--prior", default=None,
                    help="Optional StructurePrior preset name (e.g. genomic_regulatory, literary_prose) or JSON path (default: None)")
     r.add_argument("--prior-mode", choices=("soft", "strict"), default="soft",

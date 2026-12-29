@@ -30,7 +30,9 @@ import numpy as np
 from .discriminators import (
     DISCRIMINATOR_LADDER_1D,
     DISCRIMINATOR_LADDER_2D,
+    EnsembleDiscriminator,
     TrainedDiscriminator,
+    train_multi_adversary_ensemble,
     train_neural_discriminator,
 )
 from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
@@ -79,6 +81,7 @@ class ASEConfig:
     stage: str = "auto"                      # "auto" | "bootstrap" | "mid_search" | "polish" | "escape" (alias: "warp")
     warp: Union[str, int] = "auto"           # "auto" | 0..10 (monotone) | 11 (destructive basin tunneling!)
     warp_type: str = "jump"                  # "jump" (move through) | "landscape" (homotopy deform F) | "both"
+    adversary_levels: Optional[Tuple[int, ...]] = None  # None => single ladder critic; e.g. (0, 1, 2) => multi-adversary ensemble!
 
 
 @dataclass
@@ -102,6 +105,7 @@ class CycleRecord:
     rules_snapshot: List[Dict[str, Any]] = field(default_factory=list)
     prior_strength_after: Optional[float] = None
     prior_relaxed: bool = False
+    per_adversary_auc: Optional[Dict[str, float]] = None
 
 
 @dataclass
@@ -188,19 +192,30 @@ class AdversarialSelfExtractor:
             X_gen_tr = self.adapter.to_tensor(gen_tr)
             X_gen_val = self.adapter.to_tensor(gen_val)
 
-            # 1. Train current neural discriminator
-            disc = train_neural_discriminator(
-                X_real_tr, X_gen_tr, X_real_val, X_gen_val,
-                level=disc_level,
-                epochs=run_cfg.disc_epochs,
-                seed=run_cfg.seed + 100 * cycle + disc_level,
-                prefer_gpu=run_cfg.prefer_gpu,
-                check_neg_control=True,
-            )
+            # 1. Train current neural discriminator (or parallel Multi-Adversary Ensemble when adversary_levels is set!)
+            use_ensemble = run_cfg.adversary_levels is not None and len(run_cfg.adversary_levels) >= 2
+            if use_ensemble:
+                disc = train_multi_adversary_ensemble(
+                    X_real_tr, X_gen_tr, X_real_val, X_gen_val,
+                    levels=run_cfg.adversary_levels,
+                    epochs=run_cfg.disc_epochs,
+                    seed=run_cfg.seed + 100 * cycle,
+                    prefer_gpu=run_cfg.prefer_gpu,
+                    check_neg_control=True,
+                )
+            else:
+                disc = train_neural_discriminator(
+                    X_real_tr, X_gen_tr, X_real_val, X_gen_val,
+                    level=disc_level,
+                    epochs=run_cfg.disc_epochs,
+                    seed=run_cfg.seed + 100 * cycle + disc_level,
+                    prefer_gpu=run_cfg.prefer_gpu,
+                    check_neg_control=True,
+                )
 
             # 2. Check automatic discriminator escalation when current critic approaches chance
             escalated_to: Optional[str] = None
-            if run_cfg.enable_escalation and disc.val_auc < run_cfg.disc_escalate_auc_thresh and disc_level < max_lvl:
+            if (not use_ensemble) and run_cfg.enable_escalation and disc.val_auc < run_cfg.disc_escalate_auc_thresh and disc_level < max_lvl:
                 best_disc = disc
                 for next_lvl in range(disc_level + 1, max_lvl + 1):
                     cand_disc = train_neural_discriminator(
@@ -616,6 +631,7 @@ class AdversarialSelfExtractor:
                 rules_snapshot=[r.to_dict() for r in model.get_rules()],
                 prior_strength_after=(prior_ctrl.active_strength if resolved_prior is not None else None),
                 prior_relaxed=prior_relaxed,
+                per_adversary_auc=(dict(disc.per_adversary_auc) if isinstance(disc, EnsembleDiscriminator) else None),
             )
             history.append(rec)
 

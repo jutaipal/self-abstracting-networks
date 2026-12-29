@@ -441,3 +441,114 @@ def test_landscape_warp_homotopy_dissolves_rare_tail_masking():
     assert s_both.destructive_shatter is True and s_both.enable_landscape_warp is True and s_both.landscape_lambda_mdl == pytest.approx(0.10)
     a_cli = build_parser().parse_args(["run", "--dataset", "x.fa", "--out", "o", "--stage", "escape", "--warp", "8", "--warp-type", "homotopy"])
     assert a_cli.warp_type == "homotopy"
+
+
+def test_combined_mode_multi_adversary_ensemble():
+    """Verify mode='combined' runs multiple distinct adversary architectures in parallel
+    and logs per_adversary_auc while cutting unwarped held-out MDL."""
+    tr, va = _make_toy_rule_dataset(n_train=120, n_val=60, seq_len=16, seed=61)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+    cfg = ASEConfig(
+        max_cycles=1, disc_epochs=5, top_k_emerge_test=5,
+        prefer_gpu=False, seed=61, verbose=False,
+    )
+    res = run_self_abstractor(
+        mode="combined",
+        adversary_levels=(0, 1, 2),
+        adapter=adapter, train_samples=tr, val_samples=va,
+        ase_config=cfg, verbose=False,
+    )
+    assert res.mode == "combined"
+    assert "per_adversary_auc" in res.summary_metrics
+    per_auc = res.summary_metrics["per_adversary_auc"]
+    assert len(per_auc) == 3
+    assert set(per_auc.keys()) == {"D0_LinearBag", "D1_LocalCNN1D", "D2_DilatedResNet1D"}
+    assert res.summary_metrics["val_mdl_bits"] < res.backend_result.initial_model.total_mdl_bits(va)
+
+
+def test_theoretical_prior_fields_and_wiring_audit(capsys):
+    """Verify new theoretical StructurePrior fields (dimensionality, noise_level, interaction_order,
+    sparsity, tail exponent, regime, confounders, link) validate cleanly, wire into ASE/FQW configs,
+    and transparently report wired vs declared_for_future fields."""
+    from adversarial_self_extraction.core.priors import PRIOR_FIELD_STATUS, resolve_fqw_kwargs
+
+    p = StructurePrior(
+        intrinsic_dimensionality=6,
+        noise_level=0.45,
+        interaction_order=1,
+        sparsity=0.10,
+        feature_tail_exponent=1.5,
+        regime_heterogeneity="mixture",
+        confounder_structure="dinucleotide",
+        measurement_link="boltzmann",
+    )
+    p.validate()
+
+    # Check explicit wiring audit (confounder_structure is transparently reported as unwired!)
+    audit_gen = p.audit_wiring("generative")
+    assert "noise_level" in audit_gen["wired"]
+    assert "intrinsic_dimensionality" in audit_gen["wired"]
+    assert "interaction_order" in audit_gen["wired"]
+    assert "confounder_structure" in audit_gen["unwired"]
+
+    audit_disc = p.audit_wiring("discriminative")
+    assert "measurement_link" in audit_disc["wired"]
+    assert "noise_level" in audit_disc["wired"]
+
+    # Check ASE config wiring
+    base = ASEConfig(selection_margin_bits=1.0, enable_pair_escape=True, enable_fragment=False, top_k_emerge_test=6)
+    cfg_r = resolve_ase_config(base, p, n_train=200, n_val=100)
+    assert cfg_r.selection_margin_bits > 1.5         # noise_level=0.45 raises anti-overfit MDL floor
+    assert cfg_r.enable_pair_escape is False         # interaction_order=1 disables pairwise overhead
+    assert cfg_r.enable_fragment is True             # regime_heterogeneity='mixture' enables splitting
+    assert cfg_r.top_k_emerge_test >= 10             # heavy tail / d_eff widens search
+
+    # Check FQW config wiring
+    init_kw, fit_kw = resolve_fqw_kwargs({}, p)
+    assert init_kw["link"] == "logistic"             # measurement_link='boltzmann'
+    assert init_kw["max_active_pairs"] == 0          # interaction_order=1
+    assert fit_kw["sleep_every"] == 1                # sparsity=0.10
+
+    # Validation errors on out-of-range theoretical priors
+    with pytest.raises(ValueError):
+        StructurePrior(noise_level=1.5).validate()
+    with pytest.raises(ValueError):
+        StructurePrior(intrinsic_dimensionality=0).validate()
+    with pytest.raises(ValueError):
+        StructurePrior(confounder_structure="magic").validate()
+
+    # CLI --show-prior-status
+    _cli_main(["--show-prior-status"])
+    st = json.loads(capsys.readouterr().out)
+    assert st["noise_level"]["generative"] == "wired"
+    assert st["confounder_structure"]["generative"] == "declared_for_future"
+
+
+def test_cli_flags_actually_mutate_args_and_preserve_defaults(capsys):
+    """Verify _apply_cli_prior_and_ping_pong is a strict no-op on default args,
+    and actively mutates real CLI parameters when --stage/--warp/--prior/--ping-pong are passed."""
+    from adversarial_self_abstractor.cli import _apply_cli_prior_and_ping_pong
+
+    parser = build_parser()
+    # 1. Default legacy invocation -> strict no-op
+    a_def = parser.parse_args(["run", "--dataset", "x.fa", "--out", "o"])
+    snap = (a_def.max_iter, a_def.e2e_epochs, a_def.critic_epochs, a_def.compress, a_def.max_motifs, a_def.top_n)
+    assert _apply_cli_prior_and_ping_pong(a_def) is None
+    assert (a_def.max_iter, a_def.e2e_epochs, a_def.critic_epochs, a_def.compress, a_def.max_motifs, a_def.top_n) == snap
+
+    # 2. --stage bootstrap reduces epochs & disables compress
+    a_boot = parser.parse_args(["run", "--dataset", "x.fa", "--out", "o", "--stage", "bootstrap"])
+    _apply_cli_prior_and_ping_pong(a_boot)
+    assert a_boot.e2e_epochs <= 8 and a_boot.critic_epochs <= 6 and a_boot.compress is False
+
+    # 3. --stage polish enables compress & trims iterations
+    a_pol = parser.parse_args(["run", "--dataset", "x.fa", "--out", "o", "--stage", "polish"])
+    _apply_cli_prior_and_ping_pong(a_pol)
+    assert a_pol.compress is True and a_pol.max_iter <= 2
+
+    # 4. --stage escape --warp 11 expands motifs/top_n and emits warning
+    a_esc = parser.parse_args(["run", "--dataset", "x.fa", "--out", "o", "--mode", "combined", "--stage", "escape", "--warp", "11"])
+    _apply_cli_prior_and_ping_pong(a_esc)
+    assert a_esc.max_motifs >= 20 and a_esc.top_n >= 160 and a_esc.critic_epochs >= 14
+    out_txt = capsys.readouterr().out
+    assert "WARP 11" in out_txt

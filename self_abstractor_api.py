@@ -35,6 +35,7 @@ from adversarial_self_extraction.core.interfaces import DomainAdapter, Generativ
 from adversarial_self_extraction.core.priors import (
     MAX_SAFE_WARP,
     MAX_WARP,
+    PRIOR_FIELD_STATUS,
     PRIOR_PRESETS,
     PriorController,
     SearchSchedule,
@@ -50,7 +51,7 @@ from adversarial_self_extraction.core.priors import (
     resolve_fqw_kwargs,
 )
 
-AbstractionMode = Literal["auto", "generative", "discriminative", "hybrid", "inference"]
+AbstractionMode = Literal["auto", "generative", "discriminative", "hybrid", "combined", "inference"]
 
 
 @dataclass
@@ -163,8 +164,8 @@ def _infer_mode(
     draft_generator: Optional[Callable],
 ) -> str:
     if mode != "auto":
-        if mode not in ("generative", "discriminative", "hybrid", "inference"):
-            raise ValueError(f"Unknown mode={mode!r}; expected one of auto|generative|discriminative|hybrid|inference")
+        if mode not in ("generative", "discriminative", "hybrid", "combined", "inference"):
+            raise ValueError(f"Unknown mode={mode!r}; expected one of auto|generative|discriminative|hybrid|combined|inference")
         return mode
     has_gen = adapter is not None
     has_disc = (f_ai is not None) or (y_train is not None)
@@ -201,6 +202,8 @@ def _extract_inference_contrast(
     tok_min: Dict[Any, float] = {}
     allow_min = (prior is None or prior.polarity_prior != "max" or prior.prior_mode != "strict")
     allow_max = (prior is None or prior.polarity_prior != "min" or prior.prior_mode != "strict")
+    if prior is not None and prior.noise_level is not None and float(prior.noise_level) >= 0.25:
+        min_llr = max(min_llr, 1.25 + 1.2 * float(prior.noise_level))
 
     if allow_min:
         for tok, cg in t_gen.items():
@@ -219,6 +222,8 @@ def _extract_inference_contrast(
     max_k = 3
     if prior is not None and prior.locality_radius is not None:
         max_k = max(2, min(4, int(prior.locality_radius)))
+    if prior is not None and prior.interaction_order is not None:
+        max_k = 1 if int(prior.interaction_order) == 1 else max(max_k, min(4, int(prior.interaction_order) + 1))
 
     for k in range(2, max_k + 1):
         c_t, c_g = Counter(), Counter()
@@ -341,12 +346,13 @@ def run_self_abstractor(
     prior: Optional[Union[StructurePrior, str, Path, Dict[str, Any]]] = None,
     ping_pong: Union[str, int] = "auto",
     polish_steps: int = 0,
-    # Generative mode inputs (`AdversarialSelfExtractor`):
+    # Generative / Combined mode inputs (`AdversarialSelfExtractor`):
     adapter: Optional[DomainAdapter] = None,
     train_samples: Optional[Sequence[Any]] = None,
     val_samples: Optional[Sequence[Any]] = None,
     initial_model: Optional[GenerativeModel] = None,
     ase_config: Optional[ASEConfig] = None,
+    adversary_levels: Optional[Tuple[int, ...]] = None,  # Multi-adversary ensemble levels (default (0, 1, 2) in mode='combined')
     # Discriminative / No-Generator mode inputs (`UnifiedFQWSelfAbstractor`):
     f_ai: Optional[Callable] = None,
     X_train: Optional[Any] = None,
@@ -375,17 +381,19 @@ def run_self_abstractor(
     resolved_prior = StructurePrior.from_spec(prior)
     resolved_mode = _infer_mode(mode, adapter, f_ai, y_train, draft_generator)
 
-    if resolved_mode == "generative":
+    if resolved_mode in ("generative", "combined"):
         if adapter is None or train_samples is None or val_samples is None:
-            raise ValueError("mode='generative' requires `adapter`, `train_samples`, and `val_samples`.")
+            raise ValueError(f"mode={resolved_mode!r} requires `adapter`, `train_samples`, and `val_samples`.")
         cfg = ase_config if ase_config is not None else ASEConfig(seed=seed, verbose=verbose)
-        # Attach prior / ping_pong / stage / warp / warp_type onto a cloned config only if explicitly set
+        eff_adv = adversary_levels if adversary_levels is not None else ((0, 1, 2) if resolved_mode == "combined" else None)
+        # Attach prior / ping_pong / stage / warp / warp_type / adversary_levels onto a cloned config only if explicitly set
         if (
             resolved_prior is not None
             or ping_pong != "auto"
             or norm_stage != "auto"
             or norm_warp != "auto"
             or norm_warp_type != "jump"
+            or eff_adv is not None
         ):
             import copy
             cfg = copy.deepcopy(cfg)
@@ -399,6 +407,8 @@ def run_self_abstractor(
                 cfg.warp = norm_warp
             if norm_warp_type != "jump":
                 cfg.warp_type = norm_warp_type
+            if eff_adv is not None:
+                cfg.adversary_levels = tuple(eff_adv)
         res: ASEResult = AdversarialSelfExtractor(adapter, cfg).run(
             train_samples, val_samples, initial_model=initial_model
         )
@@ -412,12 +422,43 @@ def run_self_abstractor(
             "final_disc_val_auc": last.disc_val_auc if last else None,
             "lifecycle_counts": dict(res.lifecycle_counts),
         }
+        if last and last.per_adversary_auc:
+            metrics["per_adversary_auc"] = dict(last.per_adversary_auc)
+        if resolved_prior is not None:
+            metrics["prior_wiring_audit"] = resolved_prior.audit_wiring(resolved_mode)
         if res.pre_warp_checkpoint is not None:
             pre_mdl = res.pre_warp_checkpoint.total_mdl_bits(val_samples)
             metrics["pre_warp_val_mdl_bits"] = pre_mdl
             metrics["warp11_improved_over_checkpoint"] = bool(metrics["val_mdl_bits"] < pre_mdl)
+
+        # If mode='combined' ALSO received supervised f_ai + X_train/y_train, fuse with discriminative FQW too!
+        if resolved_mode == "combined" and f_ai is not None and X_train is not None and y_train is not None and X_val is not None and y_val is not None:
+            disc_out = run_self_abstractor(
+                mode="discriminative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type,
+                prior=resolved_prior, ping_pong=ping_pong,
+                f_ai=f_ai, X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val,
+                X_test=X_test, y_test=y_test, fqw_kwargs=fqw_kwargs, seed=seed, verbose=verbose,
+            )
+            return UnifiedAbstractionResult(
+                mode="combined",
+                stage=norm_stage,
+                warp=norm_warp,
+                warp_type=norm_warp_type,
+                resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
+                ping_pong_setting=ping_pong,
+                ping_pong_executed=len(res.history) + disc_out.ping_pong_executed,
+                polish_steps=0,
+                rules=res.final_model.get_rules() + disc_out.rules,
+                summary_metrics={"multi_adversary_generative": metrics, "discriminative": disc_out.summary_metrics},
+                backend_result={"generative": res, "discriminative": disc_out.backend_result},
+                prior_relaxation_events=list(res.prior_relaxation_events),
+                warp_events=list(res.warp_events),
+                pre_warp_checkpoint=res.pre_warp_checkpoint,
+                wall_seconds=time.perf_counter() - t0,
+            )
+
         return UnifiedAbstractionResult(
-            mode="generative",
+            mode=resolved_mode,
             stage=norm_stage,
             warp=norm_warp,
             warp_type=norm_warp_type,
@@ -490,6 +531,8 @@ def run_self_abstractor(
             "val_mdl_bits": fqw_res.get("val_mdl_bits", fqw_res.get("final_val", {}).get("mdl_total_bits")),
             "geometry_profile": abs_engine.geometry_profile,
         }
+        if resolved_prior is not None:
+            metrics["prior_wiring_audit"] = resolved_prior.audit_wiring("discriminative")
         return UnifiedAbstractionResult(
             mode="discriminative",
             stage=norm_stage,
@@ -552,6 +595,8 @@ def run_self_abstractor(
         ping_pong=eff_pp,
         polish_steps=eff_polish,
     )
+    if resolved_prior is not None:
+        inf_metrics["prior_wiring_audit"] = resolved_prior.audit_wiring("inference")
     return UnifiedAbstractionResult(
         mode="inference",
         stage=norm_stage,
@@ -574,6 +619,7 @@ def _cli_main(argv: Optional[Sequence[str]] = None) -> None:
     p.add_argument("--list-presets", action="store_true", help="List available StructurePrior presets")
     p.add_argument("--show-prior", default=None, help="Print JSON schema of a StructurePrior preset or file")
     p.add_argument("--show-warp-scale", action="store_true", help="Print the 0..11 warp (wormhole barrier-escape) table")
+    p.add_argument("--show-prior-status", action="store_true", help="Print wiring status (wired vs declared_for_future) of every StructurePrior field")
     args = p.parse_args(argv)
     if args.list_presets:
         print(json.dumps(sorted(PRIOR_PRESETS.keys()), indent=2))
@@ -582,6 +628,8 @@ def _cli_main(argv: Optional[Sequence[str]] = None) -> None:
         print(StructurePrior().to_json() if pr is None else pr.to_json())
     elif args.show_warp_scale:
         print(json.dumps(WARP_SCALE_TABLE, indent=2))
+    elif args.show_prior_status:
+        print(json.dumps(PRIOR_FIELD_STATUS, indent=2))
     else:
         p.print_help()
 
@@ -594,6 +642,7 @@ __all__ = [
     "InferenceAbstractionArtifact",
     "MAX_SAFE_WARP",
     "MAX_WARP",
+    "PRIOR_FIELD_STATUS",
     "PRIOR_PRESETS",
     "PriorController",
     "SearchSchedule",

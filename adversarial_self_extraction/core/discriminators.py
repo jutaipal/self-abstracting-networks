@@ -810,3 +810,108 @@ def run_permutation_negative_control(
         F_real[te_idx[:m_te]], F_real[te_idx[m_te:2 * m_te]],
         seed=seed + 777, epochs=16, prefer_gpu=prefer_gpu,
     )
+
+
+@dataclass
+class EnsembleDiscriminator:
+    """Multi-adversary ensemble combining distinct critic inductive biases in parallel
+    (used by `mode='combined'` / `ASEConfig.adversary_levels`).
+
+    Weights each member by excess held-out AUC above chance so the sharpest critic on
+    each cycle dominates log-odds residuals and per-site attributions.
+    """
+    name: str
+    level: int
+    members: List[TrainedDiscriminator]
+    weights: np.ndarray
+    val_auc: float
+    val_acc: float
+    val_logloss: float
+    val_brier: float
+    neg_ctrl_auc: float
+    per_adversary_auc: Dict[str, float]
+
+    def predict_logits(self, X: np.ndarray, batch_size: int = 256) -> np.ndarray:
+        acc = None
+        for w, m in zip(self.weights, self.members):
+            lg = m.predict_logits(X, batch_size=batch_size).astype(np.float64)
+            acc = (w * lg) if acc is None else (acc + w * lg)
+        return (acc if acc is not None else np.zeros(0, dtype=np.float64)).astype(np.float32)
+
+    def predict_proba(self, X: np.ndarray, batch_size: int = 256) -> np.ndarray:
+        lg = np.clip(self.predict_logits(X, batch_size=batch_size), -25.0, 25.0)
+        return (1.0 / (1.0 + np.exp(-lg))).astype(np.float32)
+
+    def compute_site_attributions(
+        self,
+        X: np.ndarray,
+        batch_size: int = 128,
+        use_integrated_steps: int = 1,
+    ) -> np.ndarray:
+        acc = None
+        for w, m in zip(self.weights, self.members):
+            a = m.compute_site_attributions(X, batch_size=batch_size, use_integrated_steps=use_integrated_steps).astype(np.float64)
+            # Normalize per-member attribution RMS so no single architecture's gradient scale drowns others
+            rms = max(float(np.sqrt(np.mean(a * a))), 1e-6)
+            an = a / rms
+            acc = (w * an) if acc is None else (acc + w * an)
+        return (acc if acc is not None else np.zeros(0, dtype=np.float64)).astype(np.float32)
+
+
+def train_multi_adversary_ensemble(
+    X_real_tr: np.ndarray,
+    X_gen_tr: np.ndarray,
+    X_real_val: np.ndarray,
+    X_gen_val: np.ndarray,
+    levels: Sequence[int] = (0, 1, 2),
+    epochs: int = 18,
+    seed: int = 0,
+    prefer_gpu: bool = True,
+    check_neg_control: bool = True,
+) -> EnsembleDiscriminator:
+    """Train multiple distinct discriminator architectures in parallel and fuse by excess val AUC."""
+    tensor_ndim = X_real_tr.ndim - 1
+    max_lvl = (len(DISCRIMINATOR_LADDER_1D) if tensor_ndim == 2 else len(DISCRIMINATOR_LADDER_2D)) - 1
+    uniq_levels = sorted({max(0, min(int(l), max_lvl)) for l in levels})
+    members: List[TrainedDiscriminator] = []
+    for idx, lvl in enumerate(uniq_levels):
+        d = train_neural_discriminator(
+            X_real_tr, X_gen_tr, X_real_val, X_gen_val,
+            level=lvl,
+            epochs=epochs,
+            seed=seed + 17 * idx + lvl,
+            prefer_gpu=prefer_gpu,
+            check_neg_control=(check_neg_control and idx == 0),
+        )
+        members.append(d)
+
+    # Excess-AUC^2 fusion weights (sharpest critic leads; weaker critics still contribute orthogonal coverage)
+    raw_w = np.array([max(0.015, float(m.val_auc) - 0.50) ** 2 for m in members], dtype=np.float64)
+    w = raw_w / max(float(np.sum(raw_w)), 1e-12)
+
+    X_va = np.concatenate([X_real_val, X_gen_val], axis=0)
+    y_va = np.concatenate([np.ones(len(X_real_val)), np.zeros(len(X_gen_val))])
+    fused_lg = np.zeros(len(X_va), dtype=np.float64)
+    for wi, m in zip(w, members):
+        fused_lg += wi * m.predict_logits(X_va)
+    fused_p = np.clip(1.0 / (1.0 + np.exp(-np.clip(fused_lg, -25.0, 25.0))), 1e-6, 1.0 - 1e-6)
+
+    per_auc = {m.name: round(float(m.val_auc), 4) for m in members}
+    ens_auc = float(roc_auc_score(y_va, fused_p))
+    ens_acc = float(accuracy_score(y_va, fused_p >= 0.5))
+    ens_ll = float(log_loss(y_va, fused_p))
+    ens_brier = float(brier_score_loss(y_va, fused_p))
+    nc_auc = float(max(m.neg_ctrl_auc for m in members))
+
+    return EnsembleDiscriminator(
+        name=f"Ensemble({'+'.join(m.name for m in members)})",
+        level=max(uniq_levels),
+        members=members,
+        weights=w,
+        val_auc=ens_auc,
+        val_acc=ens_acc,
+        val_logloss=ens_ll,
+        val_brier=ens_brier,
+        neg_ctrl_auc=nc_auc,
+        per_adversary_auc=per_auc,
+    )

@@ -20,6 +20,7 @@ This document is the exact machine-actionable specification for calling, extendi
 | `"generative"` | `adapter`, `train_samples`, `val_samples` | `AdversarialSelfExtractor` | `backend_result: ASEResult`, `rules: List[Rule]`, `summary_metrics` (`val_nll_bits`, `val_mdl_bits`, `model_bits`, `final_disc_val_auc`, `stop_reason`, `lifecycle_counts`) |
 | `"discriminative"` | `f_ai`, `X_train`, `y_train`, `X_val`, `y_val` | `UnifiedFQWSelfAbstractor` | `backend_result: {"engine", "fit_output"}`, `rules: List[Rule]`, `summary_metrics` (`n_operators`, `val_r2`, `val_mdl_bits`, `geometry_profile`) |
 | `"hybrid"` | Union of `"generative"` + `"discriminative"` | Both engines sequentially | Combined `rules`, nested `summary_metrics["generative" | "discriminative"]` |
+| `"combined"` | `adapter`, `train_samples`, `val_samples` (+ optional `adversary_levels=(0,1,2)`, optional `f_ai`+`X/y`) | `AdversarialSelfExtractor` w/ `EnsembleDiscriminator` (+ optional `UnifiedFQWSelfAbstractor`) | `summary_metrics["per_adversary_auc"]` (per-critic AUC breakdown), `rules`, `warp_events` |
 | `"inference"` | `target_samples`, `draft_generator`, `cal_prompts` | `_run_inference_mode` | `backend_result: InferenceAbstractionArtifact`, `rules: List[Rule]`, `summary_metrics` (`rounds_executed`, `n_token_min`, `n_motif_min`, `n_motif_max`, `final_zero_count_rate`) |
 | `"auto"` | Any valid subset above | Auto-dispatched deterministically | Same as resolved mode (`result.mode` records resolved string) |
 
@@ -51,10 +52,23 @@ All fields are optional (`null` = `"auto"`, strict no-op):
   "periodicity": "float > 0 | null",
   "memory_slots": "int >= 1 | null",
   "memory_decay": "persistent | decay_on_use | adaptive | null",
+  "intrinsic_dimensionality": "int >= 1 (effective dimension / latent rank d_eff) | null",
+  "noise_level": "float in [0.0, 1.0] (expected irreducible noise floor / 1 - R^2_ceil) | null",
+  "interaction_order": "int >= 1 (1=additive, 2=pairwise epistasis, 3+=higher-order) | null",
+  "sparsity": "float in (0.0, 1.0] (expected active-mechanism fraction) | null",
+  "feature_tail_exponent": "float > 0 (power-law tail exponent alpha; <=2.0 heavy rare tail) | null",
+  "regime_heterogeneity": "stationary | mixture | nonstationary | null",
+  "confounder_structure": "none | composition | dinucleotide | length | batch | null  [declared_for_future]",
+  "measurement_link": "linear | log | boltzmann | binary | null",
   "prior_mode": "soft | strict",
   "prior_strength": 1.0
 }
 ```
+
+**Wiring Transparency Contract (`PRIOR_FIELD_STATUS`):**
+- Every run with a non-empty `prior` automatically emits `res.summary_metrics["prior_wiring_audit"] = {"wired": [...], "unwired": [...]}` (and `python3 -m self_abstractor_api --show-prior-status` prints the full matrix).
+- Fields marked `declared_for_future` (such as `confounder_structure`, `topology`, `n_scales`) are strictly validated and serialized now so schemas remain stable, while transparently reporting that they do not yet mutate solver internals in that mode.
+- In `adversarial_self_abstractor/cli.py`, `_apply_cli_prior_and_ping_pong()` wires `--mode`, `--stage`, `--warp`, `--warp-type`, `--prior`, and `--ping-pong` into real CLI parameters and prints explicit `[cli-audit]` notices for any field unsupported by the DNA/DMS CLI backend.
 
 Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `literary_prose`, `metered_verse`, `genomic_regulatory`, `inference_online_cal`.
 
