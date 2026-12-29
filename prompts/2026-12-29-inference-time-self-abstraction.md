@@ -61,3 +61,13 @@
   - `asa-kraft-fluid-router` & fast-forwarded `adversarial-self-abstractor`: `71a8911` (added native Bernoulli-BCE gating + `BinaryLogitFluidWrapper` / `BinaryBlackBoxLogitBridge` for binary `{0,1}` targets; 10/10 pytest passing; `Sahu GP5d` IID `Kraft_FluidConv` rose to `AUROC=0.5617` / `BCE=0.9823b` vs `0.5505` / `0.9898b` CNN with `0` null terms, and verified the exact `7.4b < 12.6b` Kraft detectability floor on low-GC OOD `GP5d`)
   - `adversarial-self-extraction`: `e7bd2dc` (ported Problem-1 Anytime Telescoping Kraft Guard into `core/lifecycle.py` & `core/engine.py` with backward-compatible `gate_mode="kraft"|"fixed"` + `tests/test_kraft_mdl_gate.py`; 3/3 pytest passing)
   - `main`: `8a99973` (updated `README.md` index with merged branch status & native BCE results)
+
+12. `2026-12-29T17:56:39Z`
+> OK, what next? read the current state and comment, stay at least a bit orthogonal to others
+
+13. `2026-12-29T17:58:12Z`
+> OK do both please
+
+- **Resulting commits:**
+  - `inference-time-self-abstraction`: `d39bca7` (Closed Wall 3 via `benchmark_wall3_3state_pdb_itsa.py` across GRB2-SH3/2VWF, PDZ3/1BE9, GB1/2QMT+1FCC: blind Top-20 `<8A` contacts `15%->50%` GRB2 `p=0.027`, `25%->55%` PDZ3 `p=2.6e-4`, `65%` GB1 `p=1.7e-4`, blind ligand-interface AUROC `0.683/0.585/0.629`, `0/3` permuted-null FP; Closed Wall 4 via `benchmark_wall4_zero_label_routing.py` strictly zero-label across K562 Fold 10, Mozart/Haydn 18.5k tokens, and Epistatic PWM500; 300-DPI 4-panel figure, `WALL3_WALL4_REPORT.md`, updated `OPEN_WALLS.md`)
+  - `main`: `89d40bb` (indexed Wall 3 & Wall 4 results in `README.md`)
