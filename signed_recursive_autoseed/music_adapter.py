@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 
 # Reuse verified >=95-yr-old PD quartet loader without duplicating parsing code
 sys.path.insert(0, "/home/agy/.gemini/antigravity-cli/scratch/autoseed-graph-music-asa")
-sys.path.insert(0, "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/scale_hierarchy")
+sys.path.insert(0, "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy")
 
 from music_asa.corpus import load_curated_pd_corpus, MovementScore
 import run_track_ap_g3_duet_and_trio_authentic as track_ap
@@ -51,7 +51,7 @@ def audit_track_ap_family() -> dict:
     """Audits Track AP's 3 WAVs & symbolic architecture as ONE related family (n_family = 1).
     Diagnoses structural deficits beyond sound synthesis AND runs matched exchanged-answer
     testing on Track AP's Q-A phrase pairings."""
-    wav_dir = "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/scale_hierarchy/track_ap_g3_authentic_results/wavs"
+    wav_dir = "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ap_g3_authentic_results/wavs"
     tracks = [
         ("01_g3_duet", 98.0, 24, os.path.join(wav_dir, "01_g3_duet_moore_moody_vs_yngwie_qa_blues_shred.wav")),
         ("02_g3_trio", 102.0, 28, os.path.join(wav_dir, "02_g3_trio_moore_yngwie_satriani_qa_jam_full_band.wav")),
