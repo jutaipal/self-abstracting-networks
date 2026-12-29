@@ -1,0 +1,454 @@
+{
+  "runtime_sec": 22.92,
+  "exp6a_size": {
+    "n_total": 478,
+    "n_with_growth_rate": 176,
+    "n_train": 312,
+    "n_val": 77,
+    "n_ood_clades": 89,
+    "ood_orders": [
+      "Cetacea",
+      "Primates",
+      "Proboscidea"
+    ],
+    "paradox_r_mass_vs_growth_rate": -0.8288,
+    "paradox_r_mass_vs_maturity_tau": 0.7509,
+    "models": {
+      "DevClock_PowerLaw (Timing Only)": {
+        "va_r2": 0.7115,
+        "ood_r2": -0.1131,
+        "ood_rmse_dex": 1.5071,
+        "exponents_gest_wean_mat": [
+          1.349,
+          1.416,
+          0.656
+        ]
+      },
+      "DevClock_RF (Timing Only)": {
+        "va_r2": 0.7804,
+        "ood_r2": -0.0152,
+        "ood_rmse_dex": 1.4393
+      },
+      "DevClock_MLP (Timing Only)": {
+        "va_r2": 0.7143,
+        "ood_r2": -0.1228,
+        "ood_rmse_dex": 1.5137
+      },
+      "DynSA_AdditiveLinear (Timing Only)": {
+        "va_r2": 0.7105,
+        "ood_r2": -0.1201,
+        "ood_rmse_dex": 1.5118,
+        "winner": "AdditiveLinear"
+      },
+      "BirthMass+DevClock_PowerLaw": {
+        "va_r2": 0.8398,
+        "ood_r2": 0.5026,
+        "ood_rmse_dex": 1.0075,
+        "exponents_gest_wean_mat_birth": [
+          -1.108,
+          1.819,
+          0.406,
+          0.709
+        ]
+      },
+      "BirthMass+DevClock_RF": {
+        "va_r2": 0.8985,
+        "ood_r2": 0.6072,
+        "ood_rmse_dex": 0.8952
+      }
+    },
+    "iconic_predictions": [
+      {
+        "common": "Blue whale",
+        "order": "Cetacea",
+        "true_kg": 136000.0,
+        "pred_timing_only_kg": 271.3,
+        "pred_birth_timing_kg": 7482.3
+      },
+      {
+        "common": "African bush elephant",
+        "order": "Proboscidea",
+        "true_kg": 4800.0,
+        "pred_timing_only_kg": 13438.1,
+        "pred_birth_timing_kg": 15593.5
+      }
+    ]
+  },
+  "exp6b_aging": {
+    "n_all_mammals": 997,
+    "kleiber_slope": 0.1586,
+    "kleiber_r2": 0.4967,
+    "unexplained_by_mass_pct": 50.3,
+    "rate_of_living_n": 343,
+    "rate_of_living_partial_r": -0.1779,
+    "rate_of_living_partial_p": 0.000938,
+    "top_anti_allometry_outliers": [
+      {
+        "common": "Brandt's bat",
+        "species": "Myotis_brandtii",
+        "order": "Chiroptera",
+        "mass_g": 7.0,
+        "life_yr": 41.0,
+        "expected_by_mass_yr": 6.4,
+        "longevity_quotient": 6.38,
+        "anti_allometry_res_dex": 0.805
+      },
+      {
+        "common": "Little brown bat",
+        "species": "Myotis_lucifugus",
+        "order": "Chiroptera",
+        "mass_g": 10.0,
+        "life_yr": 34.0,
+        "expected_by_mass_yr": 6.8,
+        "longevity_quotient": 5.0,
+        "anti_allometry_res_dex": 0.699
+      },
+      {
+        "common": "Lesser horseshoe bat",
+        "species": "Rhinolophus_hipposideros",
+        "order": "Chiroptera",
+        "mass_g": 4.6,
+        "life_yr": 29.4,
+        "expected_by_mass_yr": 6.0,
+        "longevity_quotient": 4.89,
+        "anti_allometry_res_dex": 0.689
+      },
+      {
+        "common": "Mouse-eared bat",
+        "species": "Myotis_myotis",
+        "order": "Chiroptera",
+        "mass_g": 28.6,
+        "life_yr": 37.1,
+        "expected_by_mass_yr": 8.0,
+        "longevity_quotient": 4.62,
+        "anti_allometry_res_dex": 0.664
+      },
+      {
+        "common": "Brown big-eared bat",
+        "species": "Plecotus_auritus",
+        "order": "Chiroptera",
+        "mass_g": 7.8,
+        "life_yr": 30.0,
+        "expected_by_mass_yr": 6.5,
+        "longevity_quotient": 4.59,
+        "anti_allometry_res_dex": 0.661
+      },
+      {
+        "common": "Human",
+        "species": "Homo_sapiens",
+        "order": "Primates",
+        "mass_g": 62035.0,
+        "life_yr": 122.5,
+        "expected_by_mass_yr": 27.2,
+        "longevity_quotient": 4.51,
+        "anti_allometry_res_dex": 0.654
+      },
+      {
+        "common": "Lesser mouse-eared bat",
+        "species": "Myotis_blythii",
+        "order": "Chiroptera",
+        "mass_g": 23.0,
+        "life_yr": 33.0,
+        "expected_by_mass_yr": 7.8,
+        "longevity_quotient": 4.25,
+        "anti_allometry_res_dex": 0.628
+      },
+      {
+        "common": "Daubenton's bat",
+        "species": "Myotis_daubentonii",
+        "order": "Chiroptera",
+        "mass_g": 8.5,
+        "life_yr": 28.0,
+        "expected_by_mass_yr": 6.6,
+        "longevity_quotient": 4.22,
+        "anti_allometry_res_dex": 0.626
+      },
+      {
+        "common": "Greater horseshoe bat",
+        "species": "Rhinolophus_ferrumequinum",
+        "order": "Chiroptera",
+        "mass_g": 22.9,
+        "life_yr": 30.5,
+        "expected_by_mass_yr": 7.8,
+        "longevity_quotient": 3.93,
+        "anti_allometry_res_dex": 0.594
+      },
+      {
+        "common": "Whiskered bat",
+        "species": "Myotis_mystacinus",
+        "order": "Chiroptera",
+        "mass_g": 5.3,
+        "life_yr": 24.0,
+        "expected_by_mass_yr": 6.2,
+        "longevity_quotient": 3.9,
+        "anti_allometry_res_dex": 0.591
+      },
+      {
+        "common": "Naked mole-rat",
+        "species": "Heterocephalus_glaber",
+        "order": "Rodentia",
+        "mass_g": 35.0,
+        "life_yr": 31.0,
+        "expected_by_mass_yr": 8.3,
+        "longevity_quotient": 3.73,
+        "anti_allometry_res_dex": 0.572
+      },
+      {
+        "common": "Natterer's bat",
+        "species": "Myotis_nattereri",
+        "order": "Chiroptera",
+        "mass_g": 7.5,
+        "life_yr": 23.7,
+        "expected_by_mass_yr": 6.5,
+        "longevity_quotient": 3.65,
+        "anti_allometry_res_dex": 0.562
+      }
+    ],
+    "holes_2d_summary": {
+      "top_holes": [
+        {
+          "bin": [
+            1,
+            6
+          ],
+          "x_center": 1.82,
+          "y_center": 1.48,
+          "obs": 2,
+          "exp": 21.4,
+          "z": -5.41
+        },
+        {
+          "bin": [
+            1,
+            5
+          ],
+          "x_center": 1.82,
+          "y_center": 1.33,
+          "obs": 8,
+          "exp": 30.0,
+          "z": -4.78
+        },
+        {
+          "bin": [
+            4,
+            2
+          ],
+          "x_center": 3.92,
+          "y_center": 0.86,
+          "obs": 2,
+          "exp": 17.7,
+          "z": -4.77
+        },
+        {
+          "bin": [
+            4,
+            1
+          ],
+          "x_center": 3.92,
+          "y_center": 0.71,
+          "obs": 2,
+          "exp": 17.1,
+          "z": -4.66
+        },
+        {
+          "bin": [
+            5,
+            2
+          ],
+          "x_center": 4.62,
+          "y_center": 0.86,
+          "obs": 0,
+          "exp": 10.2,
+          "z": -4.51
+        },
+        {
+          "bin": [
+            5,
+            1
+          ],
+          "x_center": 4.62,
+          "y_center": 0.71,
+          "obs": 0,
+          "exp": 9.8,
+          "z": -4.43
+        }
+      ],
+      "top_peaks": [
+        {
+          "bin": [
+            1,
+            1
+          ],
+          "x_center": 1.82,
+          "y_center": 0.71,
+          "obs": 41,
+          "exp": 11.8,
+          "z": 6.62
+        },
+        {
+          "bin": [
+            6,
+            6
+          ],
+          "x_center": 5.32,
+          "y_center": 1.48,
+          "obs": 35,
+          "exp": 12.8,
+          "z": 5.1
+        },
+        {
+          "bin": [
+            5,
+            5
+          ],
+          "x_center": 4.62,
+          "y_center": 1.33,
+          "obs": 54,
+          "exp": 25.0,
+          "z": 5.01
+        },
+        {
+          "bin": [
+            1,
+            2
+          ],
+          "x_center": 1.82,
+          "y_center": 0.86,
+          "obs": 31,
+          "exp": 12.2,
+          "z": 4.5
+        },
+        {
+          "bin": [
+            0,
+            1
+          ],
+          "x_center": 1.13,
+          "y_center": 0.71,
+          "obs": 26,
+          "exp": 10.1,
+          "z": 4.17
+        },
+        {
+          "bin": [
+            0,
+            0
+          ],
+          "x_center": 1.13,
+          "y_center": 0.55,
+          "obs": 16,
+          "exp": 4.9,
+          "z": 3.94
+        }
+      ]
+    },
+    "outlier_clade_ood": {
+      "n_train": 325,
+      "n_val": 81,
+      "n_ood": 164,
+      "hypotheses": {
+        "H1: Textbook Body Mass Only (M^a)": {
+          "val_r2": 0.7376,
+          "ood_r2_powerlaw": -1.3514,
+          "ood_rmse_dex": 0.3871,
+          "ood_r2_rf": -1.3333,
+          "bat_unexplained_dex": 0.469,
+          "primate_unexplained_dex": 0.357,
+          "coef": [
+            0.195
+          ]
+        },
+        "H2: Developmental Tempo Only (Maturity+Gestation)": {
+          "val_r2": 0.738,
+          "ood_r2_powerlaw": 0.6295,
+          "ood_rmse_dex": 0.1536,
+          "ood_r2_rf": 0.6067,
+          "bat_unexplained_dex": 0.041,
+          "primate_unexplained_dex": 0.046,
+          "coef": [
+            0.364,
+            0.328
+          ]
+        },
+        "H3: Reproductive Output Only (Annual Offspring)": {
+          "val_r2": 0.6493,
+          "ood_r2_powerlaw": 0.4319,
+          "ood_rmse_dex": 0.1903,
+          "ood_r2_rf": 0.3368,
+          "bat_unexplained_dex": -0.14,
+          "primate_unexplained_dex": 0.04,
+          "coef": [
+            -0.533
+          ]
+        },
+        "H4: Non-Additive Pace-of-Life Invariant (Mass + Tempo + Repro)": {
+          "val_r2": 0.7928,
+          "ood_r2_powerlaw": 0.3837,
+          "ood_rmse_dex": 0.1982,
+          "ood_r2_rf": 0.3349,
+          "bat_unexplained_dex": 0.179,
+          "primate_unexplained_dex": 0.147,
+          "coef": [
+            0.087,
+            0.167,
+            0.086,
+            -0.153
+          ]
+        },
+        "H5: DynSA Blind Winner (AdditiveLinear)": {
+          "val_r2": 0.7927,
+          "ood_r2_powerlaw": 0.3982,
+          "ood_rmse_dex": 0.1958,
+          "winner": "AdditiveLinear"
+        }
+      }
+    }
+  },
+  "exp6c_peto_cancer": {
+    "n_species": 172,
+    "r_mass_vs_cmr": -0.1769,
+    "p_mass_vs_cmr": 0.020298,
+    "r_cell_load_vs_cmr": -0.1521,
+    "r_vert_carnivory_vs_cmr": 0.464,
+    "p_vert_carnivory_vs_cmr": 0.0,
+    "heldout_r2_ridge": 0.2408,
+    "heldout_r2_rf": 0.4298,
+    "order_cmr_stats": {
+      "Carnivora": {
+        "n": 41,
+        "mean_cmr": 0.1064,
+        "median_cmr": 0.098
+      },
+      "Artiodactyla": {
+        "n": 62,
+        "mean_cmr": 0.0243,
+        "median_cmr": 0.0145
+      },
+      "Primates": {
+        "n": 33,
+        "mean_cmr": 0.0552,
+        "median_cmr": 0.038
+      },
+      "Diprotodontia": {
+        "n": 6,
+        "mean_cmr": 0.0566,
+        "median_cmr": 0.0563
+      },
+      "Rodentia": {
+        "n": 12,
+        "mean_cmr": 0.0594,
+        "median_cmr": 0.0435
+      },
+      "Chiroptera": {
+        "n": 7,
+        "mean_cmr": 0.0594,
+        "median_cmr": 0.037
+      },
+      "Perissodactyla": {
+        "n": 6,
+        "mean_cmr": 0.0504,
+        "median_cmr": 0.0271
+      }
+    }
+  }
+}

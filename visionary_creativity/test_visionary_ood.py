@@ -49,3 +49,26 @@ def test_asa_proposer_router_accepts_visionary_ood_tier():
     )
     assert res["n_accepted_terms"] >= 1
     assert res["final_stats"]["val_r2"] > 0.25
+
+
+def test_dynamical_self_abstractor_recovers_growth_stopping_ode():
+    from visionary_creativity.dynamical_self_abstractor import (
+        DynamicalVisionarySelfAbstractor,
+        integrate_growth_stopping_ode,
+    )
+    rng = np.random.default_rng(7)
+    t_obs = np.array([1.0, 3.0, 6.0, 10.0, 16.0])
+    Xtr = rng.uniform(0.3, 1.2, size=(60, 2))
+    Xva = rng.uniform(0.3, 1.2, size=(25, 2))
+    Xood = np.column_stack([rng.uniform(0.4, 1.1, size=30), rng.uniform(2.5, 4.0, size=30)])
+    tr_tr = integrate_growth_stopping_ode(0.5 + 0.4 * Xtr[:, 0], 1.2 + 2.5 * Xtr[:, 1], 0.7, t_obs)
+    tr_va = integrate_growth_stopping_ode(0.5 + 0.4 * Xva[:, 0], 1.2 + 2.5 * Xva[:, 1], 0.7, t_obs)
+    y_ood = integrate_growth_stopping_ode(0.5 + 0.4 * Xood[:, 0], 1.2 + 2.5 * Xood[:, 1], 0.7, t_obs)[:, -1]
+    dsa = DynamicalVisionarySelfAbstractor(seed=7).fit(
+        Xtr, tr_tr[:, -1], Xva, tr_va[:, -1], t_obs=t_obs, traj_tr=tr_tr, traj_va=tr_va, mode="growth_traj"
+    )
+    assert dsa.winner.name == "ExponentialStoppingODE"
+    pred_ood = dsa.predict(Xood)
+    r2_ood = 1.0 - np.mean((y_ood - pred_ood) ** 2) / np.var(y_ood)
+    assert r2_ood > 0.85, f"Expected OOD R2 > 0.85, got {r2_ood:.3f}"
+

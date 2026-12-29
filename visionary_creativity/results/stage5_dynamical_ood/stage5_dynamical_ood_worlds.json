@@ -1,0 +1,118 @@
+{
+  "runtime_sec": 112.36,
+  "D1": {
+    "world": "D1: Elephant vs. Mouse (Growth Stopping ODE)",
+    "winners": [
+      "ExponentialStoppingODE",
+      "ExponentialStoppingODE",
+      "ExponentialStoppingODE"
+    ],
+    "summary": {
+      "Additive_Linear": {
+        "iid_r2": 0.9856,
+        "ood_r2": 0.6699,
+        "ood_rmse": 0.4561
+      },
+      "Pairwise_Quad": {
+        "iid_r2": 0.9977,
+        "ood_r2": 0.5505,
+        "ood_rmse": 0.4325
+      },
+      "Random_Forest": {
+        "iid_r2": 0.9739,
+        "ood_r2": -10.4142,
+        "ood_rmse": 2.6938
+      },
+      "Blackbox_MLP": {
+        "iid_r2": 0.6893,
+        "ood_r2": -3.9166,
+        "ood_rmse": 1.6082
+      },
+      "Dynamical_Visionary_SA": {
+        "iid_r2": 0.9995,
+        "ood_r2": 0.9383,
+        "ood_rmse": 0.1641
+      }
+    }
+  },
+  "D2": {
+    "world": "D2: Aging Repair-Saturation Tipping ODE",
+    "winners": [
+      "SaturatingTippingODE",
+      "SaturatingTippingODE",
+      "SaturatingTippingODE"
+    ],
+    "summary": {
+      "Additive_Linear": {
+        "iid_r2": 0.976,
+        "ood_r2": 0.6824,
+        "ood_rmse": 2.1471
+      },
+      "Pairwise_Quad": {
+        "iid_r2": 0.9926,
+        "ood_r2": -0.9062,
+        "ood_rmse": 4.8222
+      },
+      "Random_Forest": {
+        "iid_r2": 0.9667,
+        "ood_r2": -4.0963,
+        "ood_rmse": 8.6345
+      },
+      "Blackbox_MLP": {
+        "iid_r2": -0.1742,
+        "ood_r2": -45.1661,
+        "ood_rmse": 24.538
+      },
+      "Dynamical_Visionary_SA": {
+        "iid_r2": 0.9969,
+        "ood_r2": -0.5511,
+        "ood_rmse": 4.6386
+      }
+    }
+  },
+  "D3": {
+    "world": "D3: Bistable Enhancer Fate Switch ODE",
+    "winners": [
+      "PairwiseQuadratic",
+      "AdditiveLinear",
+      "HillBistableSwitchODE"
+    ],
+    "summary": {
+      "Additive_Linear": {
+        "iid_r2": 0.2979,
+        "ood_r2": -5.0999,
+        "ood_rmse": 1.442
+      },
+      "Pairwise_Quad": {
+        "iid_r2": 0.4498,
+        "ood_r2": -2.3475,
+        "ood_rmse": 1.0691
+      },
+      "Random_Forest": {
+        "iid_r2": 0.3476,
+        "ood_r2": -3.3274,
+        "ood_rmse": 1.1985
+      },
+      "Blackbox_MLP": {
+        "iid_r2": -0.1868,
+        "ood_r2": -8.1477,
+        "ood_rmse": 1.7278
+      },
+      "DynSA_Passive": {
+        "iid_r2": 0.3468,
+        "ood_r2": -2.8823,
+        "ood_rmse": 1.1489
+      },
+      "DynSA_plus16RndProbes": {
+        "iid_r2": 0.5728,
+        "ood_r2": 0.6635,
+        "ood_rmse": 0.2977
+      },
+      "DynSA_plus16ForbiddenHoleProbes": {
+        "iid_r2": 0.4337,
+        "ood_r2": 0.0561,
+        "ood_rmse": 0.5331
+      }
+    }
+  }
+}
