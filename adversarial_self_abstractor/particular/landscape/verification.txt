@@ -1,0 +1,41 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+x86_64 3.12.16 2.3.5
+'Landscape.skipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.skipped_with_overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.hits_iff' depends on axioms: [propext]
+'Landscape.blind_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.injection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.four_unit_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.stiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.better_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.deployed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.shortcut_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landscape.soft_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Population codes, local at 1, local at 3, global: 2493 6 6 6
+Global IDs: 0 23 174 277 300 451
+Checked 72 exact minimax paths (93 supports, unrestricted amplitude refit within each support).
+Independent fair signs, exact 22+ probability 0.025051229866221547
+Checked all codes analytically, including both price conventions and all constraint subsets.
+Checked 36864 arm observations (paired across methods, not independent samples).
+hard break-even mixture of aligned vs wrong, before costs: 63/82
+soft break-even mixture of aligned vs wrong, before costs: 5/19
+fallback break-even mixture of aligned vs wrong, before costs: 3/4
+22/32 sign check, independent, permuted correct feature, unshuffled correct feature: 1626 2279 64989 / 65536
+2691a67c5a4bc3696a223a2764bae2382b92481992e23788a68a36d4aaff7dff  barriers.csv
+da5afac7f8b6637b975936c8c4302977e36ed9b7a72d10d9a3d060c738ffc8db  budget.csv
+519afe498fd40bba73659c7bf6512bee0c645968c1ee30a9e0c42c62697f9714  follow_absent.csv
+a7cc460f15f1d0ece7c11df867e5aa3a3588865f6f4042f7c48bb04fa8c059e4  follow_aligned.csv
+e985dc592638bb48faa71fed014f6a9be8255a2a7a316a3b00c83d645c75c645  follow_wrong.csv
+bc7dfba457ad5f9c503d8b8b5afdc961730882edf2eeaf097fd8e22f46aaa6ce  followup.csv
+6f3a0e9d8055c9d0a794531f80e402e69d19d7ee03319f432a1ca3ae22e91b58  landscape.csv
+a3aa0cf1ba1f27732badd6c0b9740af23a4a125396aa154e204adbe5eef7d17b  null_audit.csv
+41e86fde9b56902fcc85ec80a96fcb003e6929933d708d7b2e753f2f9ccd175e  results.csv
+e6b39710ed7446390a557fdc80170a6be836c1f00324c2bcbb531c3d9ccc6c65  runs_absent.csv
+8202f5aa3b216ac943dd5e8b123458f806bd0d33f8c38a90e2467c4926d87748  runs_aligned.csv
+27dfcff88515c8c558b989dc9211f795abc2580dab11ce0f52f4878a00defdca  runs_wrong.csv
+4c56d6785d0d22253f24fc21e5ead77f65379a57cd0dcbc036b044c2ee081354  spring.csv
+90f70f19b10fecf67beca6a8726c5c495ebc299f630bfb03349537bba7ac2238  subsets.csv
+All generated tables match the reference files byte for byte.
