@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ur-Autoseed Principled 2-Layer Generator (100% Scratch Constellations → Frozen SD-Turbo)</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0b1120; color: #f8fafc; padding: 26px 20px 60px; }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+    h1 { text-align: center; color: #38bdf8; margin: 0 0 8px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 22px; font-size: 0.94rem; line-height: 1.5; }
+    img { width: 100%; border-radius: 12px; border: 1px solid #334155; display: block; margin-bottom: 22px; }
+    table { width: 100%; border-collapse: collapse; background: #131c31; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #1e293b; text-align: right; font-size: 0.9rem; }
+    th:first-child, td:first-child { text-align: left; font-weight: 700; color: #e2e8f0; }
+    th { background: #1e293b; color: #7dd3fc; font-size: 0.8rem; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ur-Autoseed Principled 2-Layer Generator (100% From-Scratch Constellations &rarr; Final-Yard SD-Turbo)</h1>
+    <p class="sub">
+      Real <code>autoseed_graph</code> spatial-null discovery + V=8 Part-Identity-Indexed Deformable Constellations (0 neural params, ZERO held-out photo copying!) &rarr; Balanced Low-Pass-Leashed Frozen <code>SD-Turbo</code>.
+    </p>
+    <img id="gImg" alt="Ur-Autoseed 3x8 Grid" />
+    <table>
+      <thead>
+        <tr>
+          <th>Stage (Mean across 8 Scratch Constellations)</th>
+          <th>Ur-Autoseed Soft Graph-PWM (↑)</th>
+          <th>Macro Layout Cos (↑)</th>
+          <th>HF FFT % (Real~8.2%)</th>
+          <th>Sobel Grad (Real~0.031)</th>
+          <th>Nearest Train L2</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <script>
+    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@signed-recursive-autoseed/signed_recursive_autoseed/results/ur_autoseed_principled_gen";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    document.getElementById("gImg").src = (isLocal ? "." : CDN) + "/ur_autoseed_principled_gen_grid.png";
+    const rows = [{"stage": "L1_UrConstellation_0NN", "ur_pwm_mean": 0.4708, "lp_cos_mean": 1.0, "hf_pct_mean": 2.28, "grad_mean": 0.0052, "nn_train_l2_mean": 9.54}, {"stage": "R2_SDTurbo_Unsteered", "ur_pwm_mean": 0.5033, "lp_cos_mean": 0.9701, "hf_pct_mean": 4.94, "grad_mean": 0.0132, "nn_train_l2_mean": 10.14}, {"stage": "R3_SDTurbo_LowPass_UrLeash", "ur_pwm_mean": 0.4572, "lp_cos_mean": 0.9896, "hf_pct_mean": 2.51, "grad_mean": 0.0075, "nn_train_l2_mean": 9.57}];
+    const tb = document.getElementById("tb");
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${r.stage}</td><td>${r.ur_pwm_mean.toFixed(3)}</td><td>${r.lp_cos_mean.toFixed(3)}</td><td>${r.hf_pct_mean.toFixed(2)}%</td><td>${r.grad_mean.toFixed(4)}</td><td>${r.nn_train_l2_mean.toFixed(2)}</td>`;
+      tb.appendChild(tr);
+    }
+  </script>
+</body>
+</html>

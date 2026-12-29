@@ -1,0 +1,312 @@
+{
+  "runtime_sec": 163.6,
+  "V_part_prototypes": 8,
+  "autoseed_graph_discovery": {
+    "cats": {
+      "k2": {
+        "n_obs_keys": 190,
+        "n_sig_peaks": 6,
+        "n_sig_shoulders": 1,
+        "n_all_pos_peaks": 7
+      },
+      "k3": {
+        "n_obs_keys": 1223,
+        "n_sig_peaks": 5,
+        "n_sig_shoulders": 6,
+        "n_all_pos_peaks": 9
+      }
+    },
+    "flowers": {
+      "k2": {
+        "n_obs_keys": 181,
+        "n_sig_peaks": 6,
+        "n_sig_shoulders": 0,
+        "n_all_pos_peaks": 8
+      },
+      "k3": {
+        "n_obs_keys": 1238,
+        "n_sig_peaks": 5,
+        "n_sig_shoulders": 3,
+        "n_all_pos_peaks": 9
+      }
+    }
+  },
+  "real_ref_ur_pwm": {
+    "cats": 0.5779,
+    "flowers": 0.5651
+  },
+  "summary_rows": [
+    {
+      "stage": "L1_UrConstellation_0NN",
+      "ur_pwm_mean": 0.4708,
+      "lp_cos_mean": 1.0,
+      "hf_pct_mean": 2.28,
+      "grad_mean": 0.0052,
+      "nn_train_l2_mean": 9.54
+    },
+    {
+      "stage": "R2_SDTurbo_Unsteered",
+      "ur_pwm_mean": 0.5033,
+      "lp_cos_mean": 0.9701,
+      "hf_pct_mean": 4.94,
+      "grad_mean": 0.0132,
+      "nn_train_l2_mean": 10.14
+    },
+    {
+      "stage": "R3_SDTurbo_LowPass_UrLeash",
+      "ur_pwm_mean": 0.4572,
+      "lp_cos_mean": 0.9896,
+      "hf_pct_mean": 2.51,
+      "grad_mean": 0.0075,
+      "nn_train_l2_mean": 9.57
+    }
+  ],
+  "per_image": {
+    "L1_UrConstellation_0NN": [
+      {
+        "ur_pwm": 0.5484,
+        "lp_cos": 1.0,
+        "hf_pct": 3.27,
+        "grad": 0.0053,
+        "nn_train_l2": 8.15,
+        "name": "UrCat_1",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.5111,
+        "lp_cos": 1.0,
+        "hf_pct": 2.31,
+        "grad": 0.0046,
+        "nn_train_l2": 8.42,
+        "name": "UrCat_2",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.6775,
+        "lp_cos": 1.0,
+        "hf_pct": 3.08,
+        "grad": 0.0051,
+        "nn_train_l2": 8.18,
+        "name": "UrCat_3",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.6612,
+        "lp_cos": 1.0,
+        "hf_pct": 3.13,
+        "grad": 0.0049,
+        "nn_train_l2": 9.56,
+        "name": "UrCat_4",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.3873,
+        "lp_cos": 1.0,
+        "hf_pct": 1.38,
+        "grad": 0.0044,
+        "nn_train_l2": 9.77,
+        "name": "UrFlower_1",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.3338,
+        "lp_cos": 1.0,
+        "hf_pct": 2.88,
+        "grad": 0.0049,
+        "nn_train_l2": 9.92,
+        "name": "UrFlower_2",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.2615,
+        "lp_cos": 1.0,
+        "hf_pct": 1.01,
+        "grad": 0.0069,
+        "nn_train_l2": 11.07,
+        "name": "UrVis_OOD_Cat",
+        "class": "cat",
+        "visionary": true
+      },
+      {
+        "ur_pwm": 0.3853,
+        "lp_cos": 1.0,
+        "hf_pct": 1.18,
+        "grad": 0.0054,
+        "nn_train_l2": 11.28,
+        "name": "UrVis_OOD_Flw",
+        "class": "flower",
+        "visionary": true
+      }
+    ],
+    "R2_SDTurbo_Unsteered": [
+      {
+        "ur_pwm": 0.5448,
+        "lp_cos": 0.9866,
+        "hf_pct": 1.87,
+        "grad": 0.0098,
+        "nn_train_l2": 9.3,
+        "name": "UrCat_1",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.5326,
+        "lp_cos": 0.9762,
+        "hf_pct": 0.9,
+        "grad": 0.0092,
+        "nn_train_l2": 8.31,
+        "name": "UrCat_2",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.5752,
+        "lp_cos": 0.9642,
+        "hf_pct": 4.47,
+        "grad": 0.0179,
+        "nn_train_l2": 9.72,
+        "name": "UrCat_3",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.6462,
+        "lp_cos": 0.9661,
+        "hf_pct": 4.74,
+        "grad": 0.0183,
+        "nn_train_l2": 9.31,
+        "name": "UrCat_4",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.4475,
+        "lp_cos": 0.983,
+        "hf_pct": 12.45,
+        "grad": 0.0095,
+        "nn_train_l2": 9.34,
+        "name": "UrFlower_1",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.6782,
+        "lp_cos": 0.9483,
+        "hf_pct": 6.63,
+        "grad": 0.016,
+        "nn_train_l2": 11.54,
+        "name": "UrFlower_2",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.191,
+        "lp_cos": 0.968,
+        "hf_pct": 1.55,
+        "grad": 0.0101,
+        "nn_train_l2": 11.0,
+        "name": "UrVis_OOD_Cat",
+        "class": "cat",
+        "visionary": true
+      },
+      {
+        "ur_pwm": 0.4111,
+        "lp_cos": 0.9681,
+        "hf_pct": 6.88,
+        "grad": 0.0149,
+        "nn_train_l2": 12.58,
+        "name": "UrVis_OOD_Flw",
+        "class": "flower",
+        "visionary": true
+      }
+    ],
+    "R3_SDTurbo_LowPass_UrLeash": [
+      {
+        "ur_pwm": 0.5379,
+        "lp_cos": 0.9961,
+        "hf_pct": 3.19,
+        "grad": 0.0052,
+        "nn_train_l2": 8.71,
+        "name": "UrCat_1",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.6948,
+        "lp_cos": 0.9921,
+        "hf_pct": 0.78,
+        "grad": 0.0062,
+        "nn_train_l2": 8.36,
+        "name": "UrCat_2",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.5668,
+        "lp_cos": 0.9848,
+        "hf_pct": 2.49,
+        "grad": 0.0113,
+        "nn_train_l2": 9.12,
+        "name": "UrCat_3",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.5296,
+        "lp_cos": 0.9878,
+        "hf_pct": 3.37,
+        "grad": 0.0097,
+        "nn_train_l2": 8.96,
+        "name": "UrCat_4",
+        "class": "cat",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.1485,
+        "lp_cos": 0.9946,
+        "hf_pct": 2.61,
+        "grad": 0.0057,
+        "nn_train_l2": 9.62,
+        "name": "UrFlower_1",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.4528,
+        "lp_cos": 0.9849,
+        "hf_pct": 2.93,
+        "grad": 0.0071,
+        "nn_train_l2": 9.92,
+        "name": "UrFlower_2",
+        "class": "flower",
+        "visionary": false
+      },
+      {
+        "ur_pwm": 0.2748,
+        "lp_cos": 0.9889,
+        "hf_pct": 1.25,
+        "grad": 0.0065,
+        "nn_train_l2": 10.03,
+        "name": "UrVis_OOD_Cat",
+        "class": "cat",
+        "visionary": true
+      },
+      {
+        "ur_pwm": 0.452,
+        "lp_cos": 0.9873,
+        "hf_pct": 3.5,
+        "grad": 0.0082,
+        "nn_train_l2": 11.82,
+        "name": "UrVis_OOD_Flw",
+        "class": "flower",
+        "visionary": true
+      }
+    ]
+  }
+}
