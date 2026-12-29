@@ -81,3 +81,11 @@
 - **Resulting commits:**
   - `inference-time-self-abstraction`: `7a88f17` (16 new Lean 4.37.1 theorems in `proofs/WormholeFluidAndRoleTheory.lean` [58 total, 0 sorry, 0 warnings]; `benchmark_wormhole_fluid_crystallizer.py` & `verify_law2_warp_accounting.py` closing Wall 1 to `2.00/2, 0.00 FP, 0% 100-null FWER`, beating 40.9k `Blackbox_CNN` on raw 128-bp Epistatic `PWM500` via `FluidWormhole_PureCrystal` `R2=0.333 / k_eff=476` & `CrystalPlusTail` `R2=0.346` with `0%` permuted-null acceptance, and verifying Law-2 Zero-Val-Peeking Warp Kraft `0% FWER / 75% recovery` vs `36% FWER` unguarded & `26%` val-peeking; 300-DPI 4-panel figure, `WORMHOLE_FLUID_LAWS_REPORT.md`, updated `OPEN_WALLS.md`)
   - `main`: `82b7556` (updated `README.md` with 58 Lean 4 theorems & Laws 1–3 empirical results)
+
+16. `2026-12-29T20:38:01Z`
+> OK go on please
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `5ca4a56` (added opt-in Law-2 zero-val-peeking `warp_gate="kraft"` / `kraft_warp_margin_bits` into `adversarial_self_extraction/core/engine.py` and reusable `ZeroLabelCollisionRouter` into `self_abstractor_api.py`, plus 2 new unit tests; `15/15` pytest passing including `test_bit_for_bit_default_invariance`)
+  - `inference-time-self-abstraction`: `c50bd21` (Stage 3 cross-domain non-biological symbolic reasoning benchmark + live Unified API Law-2 verification: `benchmark_stage3_symbolic_reasoning.py`, `plot_stage3_symbolic_and_api.py`, visually verified 300-DPI figure `figures/stage3_symbolic_and_unified_api.png`, `STAGE3_SYMBOLIC_AND_API_REPORT.md`; `3.00/3` exact symbolic recovery on hidden 3-XOR + rare 4-AND at `4` params = `4,960x` compression beating 19.8k MLP `R2=0.9755 vs 0.9696` with `0%` 20-null FWER; `ZeroLabelCollisionRouter` $p_{T0}$-gated cuts Dyck-2+AST `AURC=0.0783` vs `0.0883` entropy and `Err@30%=8.76% vs 13.04%` at `4.38%` clean-null abstention; live `warp_gate="kraft"` preserves `90%` rare-tail barrier recovery at `ΔMDL=+90.0b` with `0.0%` null FWER)
+  - `main`: `a76ed80` (synced `README.md` with Stage 3 results and updated Unified Self-Abstractor API entry (`15/15` tests))
