@@ -1,0 +1,3099 @@
+{
+  "Mozart": {
+    "composer": "Mozart",
+    "baseline_global_bits": 50800.23,
+    "baseline_global_factors": [
+      "F0_harm1",
+      "F2_dur1",
+      "F8_motif_copy",
+      "F9_transp_seq"
+    ],
+    "baseline_n_trapped_r1": 1,
+    "parametric_thetas": {
+      "harm": [
+        1.4375,
+        1.0
+      ],
+      "dur": [
+        1.625,
+        0.25
+      ],
+      "melody": [
+        0.0,
+        0.0,
+        0.1875,
+        0.3125,
+        0.4375
+      ]
+    },
+    "bridges_11th_feature": {
+      "W1_svd_joint_core_negctrl": {
+        "bridge_name": "W1_svd_joint_core_negctrl",
+        "touched_streams": [
+          "harm",
+          "dur",
+          "iv"
+        ],
+        "bridge_bits": 1291.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50801.23,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy"
+        ],
+        "val_selected_test_bits": 50842.87,
+        "val_selected_gain_bits": -42.65,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 889.41,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 251.08,
+        "mean_barrier_after_to_new_global": 251.08,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 251.08,
+            "h_after_to_new_global": 251.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_harm_inertia_law": {
+        "bridge_name": "W_harm_inertia_law",
+        "touched_streams": [
+          "harm"
+        ],
+        "bridge_bits": 30.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50801.23,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy"
+        ],
+        "val_selected_test_bits": 50842.87,
+        "val_selected_gain_bits": -42.65,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 889.41,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 37.0,
+        "mean_barrier_after_to_new_global": 37.0,
+        "mean_barrier_reduction_pct": 85.3,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 37.0,
+            "h_after_to_new_global": 37.0,
+            "reduction_pct": 85.3,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_harm_inertia_law"
+              ],
+              [
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_harm_inertia_law"
+              ],
+              [
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_harm_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_harm_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_dur_inertia_law": {
+        "bridge_name": "W_dur_inertia_law",
+        "touched_streams": [
+          "dur"
+        ],
+        "bridge_bits": 26.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50801.23,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy"
+        ],
+        "val_selected_test_bits": 50842.87,
+        "val_selected_gain_bits": -42.65,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 889.41,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 251.08,
+        "mean_barrier_after_to_new_global": 251.08,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 251.08,
+            "h_after_to_new_global": 251.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_melody_physics_law": {
+        "bridge_name": "W_melody_physics_law",
+        "touched_streams": [
+          "iv"
+        ],
+        "bridge_bits": 41.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50519.84,
+        "new_global_gain_bits": 280.39,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_melody_physics_law"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "W_melody_physics_law"
+        ],
+        "val_selected_test_bits": 50561.63,
+        "val_selected_gain_bits": 238.59,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 856.0,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 1,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_unified_music_physics": {
+        "bridge_name": "W_unified_music_physics",
+        "touched_streams": [
+          "harm",
+          "dur",
+          "iv"
+        ],
+        "bridge_bits": 97.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50589.84,
+        "new_global_gain_bits": 210.39,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_unified_music_physics"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "W_unified_music_physics"
+        ],
+        "val_selected_test_bits": 50631.63,
+        "val_selected_gain_bits": 168.59,
+        "n_trapped_r1_after": 0,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 1,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "w3_nested_orthogonal_basis": {
+      "orig_global_test_bits": 50800.23,
+      "new_global_test_bits": 50800.23,
+      "net_gain_over_exp1_global_bits": 0.0,
+      "new_global_factors": [
+        "F0_harm1",
+        "F2_dur1",
+        "F8_motif_copy",
+        "F9_transp_seq"
+      ],
+      "val_selected_factors": [
+        "F0_harm1",
+        "F2_dur1",
+        "F8_motif_copy"
+      ],
+      "val_selected_gain_bits": -41.65,
+      "n_trapped_r1": 0,
+      "max_barrier_r1": 0.0,
+      "skipped_frac": 0.6562
+    },
+    "w4_continuous_homotopy": {
+      "pair": "F1_harm_beat <-> F0_harm1",
+      "ts": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "resid_bits_path": [
+        17166.11,
+        17162.88,
+        17159.79,
+        17156.85,
+        17154.07,
+        17151.43,
+        17148.94,
+        17146.6,
+        17144.41,
+        17142.37,
+        17140.48,
+        17138.73,
+        17137.13,
+        17135.68,
+        17134.37,
+        17133.21,
+        17132.19,
+        17131.32,
+        17130.6,
+        17130.02,
+        17129.58
+      ],
+      "mdl_staged_path": [
+        18182.11,
+        18433.88,
+        18430.79,
+        18427.85,
+        18425.07,
+        18422.43,
+        18419.94,
+        18417.6,
+        18415.41,
+        18413.37,
+        18411.48,
+        18409.73,
+        18408.13,
+        18406.68,
+        18405.37,
+        18404.21,
+        18403.19,
+        18402.32,
+        18401.6,
+        18401.02,
+        17379.58
+      ],
+      "r_start": 17166.11,
+      "r_end": 17129.58,
+      "r_min_interior": 17130.02,
+      "interior_beats_both_in_residual": false,
+      "complexity_wall_bits": 251.77
+    },
+    "runtime_sec": 73.34
+  },
+  "Haydn": {
+    "composer": "Haydn",
+    "baseline_global_bits": 129692.04,
+    "baseline_global_factors": [
+      "F0_harm1",
+      "F2_dur1",
+      "F5_step_rev",
+      "F8_motif_copy",
+      "F9_transp_seq"
+    ],
+    "baseline_n_trapped_r1": 7,
+    "parametric_thetas": {
+      "harm": [
+        1.5625,
+        1.0
+      ],
+      "dur": [
+        1.875,
+        0.25
+      ],
+      "melody": [
+        0.0,
+        0.0,
+        0.0625,
+        0.1875,
+        0.3125
+      ]
+    },
+    "bridges_11th_feature": {
+      "W1_svd_joint_core_negctrl": {
+        "bridge_name": "W1_svd_joint_core_negctrl",
+        "touched_streams": [
+          "harm",
+          "dur",
+          "iv"
+        ],
+        "bridge_bits": 1297.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129693.04,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_test_bits": 129693.04,
+        "val_selected_gain_bits": -1.0,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 260.95,
+        "mean_barrier_after_to_new_global": 260.95,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 268.67,
+            "h_after_to_new_global": 268.67,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_harm_inertia_law": {
+        "bridge_name": "W_harm_inertia_law",
+        "touched_streams": [
+          "harm"
+        ],
+        "bridge_bits": 30.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129693.04,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_test_bits": 129693.04,
+        "val_selected_gain_bits": -1.0,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 260.95,
+        "mean_barrier_after_to_new_global": 260.95,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 268.67,
+            "h_after_to_new_global": 268.67,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_dur_inertia_law": {
+        "bridge_name": "W_dur_inertia_law",
+        "touched_streams": [
+          "dur"
+        ],
+        "bridge_bits": 26.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129693.04,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_test_bits": 129693.04,
+        "val_selected_gain_bits": -1.0,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 130.98,
+        "mean_barrier_after_to_new_global": 130.98,
+        "mean_barrier_reduction_pct": 49.8,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 268.67,
+            "h_after_to_new_global": 268.67,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 33.0,
+            "h_after_to_new_global": 33.0,
+            "reduction_pct": 87.4,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 33.0,
+            "h_after_to_new_global": 33.0,
+            "reduction_pct": 87.2,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 33.0,
+            "h_after_to_new_global": 33.0,
+            "reduction_pct": 87.4,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 33.0,
+            "h_after_to_new_global": 33.0,
+            "reduction_pct": 87.2,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_dur_inertia_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_melody_physics_law": {
+        "bridge_name": "W_melody_physics_law",
+        "touched_streams": [
+          "iv"
+        ],
+        "bridge_bits": 37.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129370.51,
+        "new_global_gain_bits": 321.53,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_melody_physics_law"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_melody_physics_law"
+        ],
+        "val_selected_test_bits": 129370.51,
+        "val_selected_gain_bits": 321.53,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 7,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_melody_physics_law"
+              ]
+            ]
+          }
+        ]
+      },
+      "W_unified_music_physics": {
+        "bridge_name": "W_unified_music_physics",
+        "touched_streams": [
+          "harm",
+          "dur",
+          "iv"
+        ],
+        "bridge_bits": 93.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129440.51,
+        "new_global_gain_bits": 251.53,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_unified_music_physics"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "W_unified_music_physics"
+        ],
+        "val_selected_test_bits": 129440.51,
+        "val_selected_gain_bits": 251.53,
+        "n_trapped_r1_after": 3,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 0.79,
+        "mean_barrier_after_to_new_global": 0.79,
+        "mean_barrier_reduction_pct": 99.7,
+        "n_lms_zero_barrier": 6,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F4_iv1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 5.54,
+            "h_after_to_new_global": 5.54,
+            "reduction_pct": 97.9,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "W_unified_music_physics"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "W_unified_music_physics"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "w3_nested_orthogonal_basis": {
+      "orig_global_test_bits": 129692.04,
+      "new_global_test_bits": 128913.25,
+      "net_gain_over_exp1_global_bits": 778.79,
+      "new_global_factors": [
+        "F0_harm1",
+        "F2_dur1",
+        "F4_iv1",
+        "F5_step_rev",
+        "F8_motif_copy",
+        "F9_transp_seq"
+      ],
+      "val_selected_factors": [
+        "F0_harm1",
+        "F2_dur1",
+        "F4_iv1",
+        "F5_step_rev",
+        "F8_motif_copy",
+        "F9_transp_seq"
+      ],
+      "val_selected_gain_bits": 778.79,
+      "n_trapped_r1": 0,
+      "max_barrier_r1": 0.0,
+      "skipped_frac": 0.6154
+    },
+    "w4_continuous_homotopy": {
+      "pair": "F4_iv1 <-> F5_step_rev",
+      "ts": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "resid_bits_path": [
+        70523.2,
+        70512.18,
+        70520.71,
+        70549.65,
+        70599.97,
+        70672.7,
+        70769.01,
+        70890.14,
+        71037.47,
+        71212.51,
+        71416.92,
+        71652.52,
+        71921.29,
+        72225.4,
+        72567.25,
+        72949.39,
+        73374.63,
+        73845.97,
+        74366.65,
+        74940.08,
+        75569.87
+      ],
+      "mdl_staged_path": [
+        75912.2,
+        77339.18,
+        77347.71,
+        77376.65,
+        77426.97,
+        77499.7,
+        77596.01,
+        77717.14,
+        77864.47,
+        78039.51,
+        78243.92,
+        78479.52,
+        78748.29,
+        79052.4,
+        79394.25,
+        79776.39,
+        80201.63,
+        80672.97,
+        81193.65,
+        81767.08,
+        77002.87
+      ],
+      "r_start": 70523.2,
+      "r_end": 75569.87,
+      "r_min_interior": 70512.18,
+      "interior_beats_both_in_residual": true,
+      "complexity_wall_bits": 4764.21
+    },
+    "runtime_sec": 238.14
+  }
+}
