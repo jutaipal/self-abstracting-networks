@@ -8,16 +8,17 @@ Extending `self-abstracting-networks` and `autoseed` from **offline training-tim
 
 ---
 
-## 1. Formal Theory (24 Machine-Checked Lean 4.37.1 Theorems)
+## 1. Formal Theory (42 Machine-Checked Lean 4.37.1 Theorems)
 
-Verified with **zero external dependencies, zero `sorry`, zero warnings, standard axioms only** in [`proofs/InferenceSelfAbstraction.lean`](proofs/InferenceSelfAbstraction.lean) (see [`THEORY.md`](THEORY.md) and [`proofs/VERIFICATION_LOG.txt`](proofs/VERIFICATION_LOG.txt)):
+Verified with **zero external dependencies, zero `sorry`, zero warnings, standard axioms only** across [`proofs/InferenceSelfAbstraction.lean`](proofs/InferenceSelfAbstraction.lean) (**24 theorems**, [`THEORY.md`](THEORY.md)) and [`proofs/PingPongAndFluidCrystal.lean`](proofs/PingPongAndFluidCrystal.lean) (**18 theorems**, [`MATH_PROBLEMS_SOLVED.md`](MATH_PROBLEMS_SOLVED.md)):
 
-1. **Information-Theoretic Necessity (Theorems 1–4):** Proves single-shot unlabeled inference cannot detect wrong abstractions if concrete $X$ is discarded (`blind_abstraction_impossibility`, `zero_signal_inference_impossibility`); identifies the four information sources that enable inference-time revision (retained concrete detail + invariant, signed `Autoseed-Anomaly` on $X$, dormant ick memory, and sequential prequential feedback).
-2. **Resource-Rational Compute–Risk Optimality (Theorems 5–7):** Exact closed-form conditions under which targeted collision-gated de-abstraction strictly beats both static compressed and always-expanded inference, plus exact false-alarm ceiling.
-3. **Anchor-Preserving Local De-Abstraction (Theorems 8–11):** Exact local split $\beta g + \delta c = \beta(g-c) + (\beta+\delta)c$ guarantees **zero catastrophic forgetting on uncollided anchors**; wormhole parallel midpoint has zero squared-loss barrier; soft 1-bit escape hatch dominates rigid priors and blank-slate inference.
-4. **The $n=1$ Noise Wall & Collective Prequential MDL (Theorems 12–17):** Under bounded noise $|\eta|\le \varepsilon$, any single-point shift $|A|\le 2\varepsilon$ is indistinguishable from pure noise (`single_noisy_collision_indistinguishable`), proving noisy $n=1$ collisions must stay **ephemeral** until collective episode support clears `editBits + selBits` (`collective_prequential_mdl_beats_static`, `adaptive_inference_guard_caps_promotions`). Proves collision rejection alone does not identify which repair is true (`collision_rejection_does_not_identify_repair`).
-5. **Signed `Autoseed-Anomaly` & Context Conditioning (Theorems 18–21):** Proves interior negative shoulders are invisible to global thresholds, multiplicative parallel-slope squares vanish identically on dominant-motif skirts while firing on interaction defects, and omitted context can mask or fabricate collisions.
-6. **Exact Special-Case Collapses (Theorems 22–24):** Collapses to static inference under stationary sufficiency, to 1-shot deterministic CEGAR under zero noise, and to fixed library indexing when priors are exact.
+- **ITSA Foundations (`InferenceSelfAbstraction.lean`, 24 theorems):** Information-theoretic necessity (Thms 1–4), resource-rational compute–risk optimality (Thms 5–7), anchor-preserving local splits & wormhole bridge (Thms 8–11), $n=1$ noise wall & collective prequential MDL (Thms 12–17), signed `Autoseed-Anomaly` & context conditioning (Thms 18–21), and exact collapses (Thms 22–24).
+- **Optimal Ping-Pong Stopping & Fluid-vs-Crystal Routing Law (`PingPongAndFluidCrystal.lean`, 18 theorems):**
+  1. **Anytime Ping-Pong Kraft Guard:** Exact telescoping sum $\sum_{t=1}^T \frac{1}{t(t+1)} = \frac{T}{T+1} < 1$ yields the zero-constant-gap Gaussian selection surcharge $s_t = \log_2(2 M_t / (\alpha w_t))$ (`0.6%` FWER at $\alpha = 5\%$ across 500 null 20-round trajectories vs `9.2%` per-round Bonferroni and `100%` fixed $z \ge 2.5$), exact 4-way controller (`CERTIFIED_DONE`, `CONTINUE_PINGPONG`, `EXIT_TO_INNOVATE`, `ARCHIVE_DORMANT`), and exact iff dominance/collapse laws.
+  2. **Closed-Form Fluid-vs-Crystal MDL Phase Transition:** For an $s$-sparse shift in dimension $d$ with episode SNR $S = m\mu^2/\sigma^2$, Crystal strictly beats Fluid iff $\frac{d}{2}\log_2(1 + S/d) - \frac{s}{2}\log_2(1 + S/s) > \log_2 d + \log_2\binom{d}{s}$, proving a unique critical SNR $S^*(s, d)$ (`29/30 = 96.7%` agreement with finite-sample prequential Bayes across a $6 \times 5$ Monte Carlo grid in [`verify_fluid_crystal_phase.py`](verify_fluid_crystal_phase.py); see [`figures/fluid_crystal_and_pingpong_theory.png`](figures/fluid_crystal_and_pingpong_theory.png)).
+  3. **Honest Open Generalizations (Walls 5 & 6 in [`OPEN_WALLS.md`](OPEN_WALLS.md)):** Tighter correlated trajectory bounds beyond union/Kraft, and non-isotropic / singular Watanabe RLCT crossover for nonlinear networks.
+
+![Fluid-vs-Crystal MDL Phase Diagram & Anytime Ping-Pong Guard](figures/fluid_crystal_and_pingpong_theory.png)
 
 ---
 
