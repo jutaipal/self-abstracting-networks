@@ -893,3 +893,11 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
   - **Round 2 (Naive Gaussian Closure Clamp):** Over-clamped path variance to `0.37x/0.38x`, raising `D_adv` (`0.765 / 0.691`).
   - **Round 3 (ADM-2 + Exact Histogram-Matched Displacement Closure):** Lifted 4-gram intactness to `97%` (guitarists) / `94%` (classical), matched path variance (`0.93x` classical), and collapsed `D_adv` to **`0.695`** (guitarists, `-0.094`) and **`0.595`** (Mozart/Haydn, `-0.118`, long-path `0.560`).
 - **A/B Audio Upgrade:** Rendered & ear-verified Track 4 `04_digdug_guitar_heroes_ADM2_MatchedClosure_SelfAbstracted_16nps.wav/.mp3` (75.5s, EVH 14 nps, Yngwie 16 nps, Layer-Cake ADM gain `+1.00`) added directly below Track 3 in `digdug_v2_jukebox.html`.
+
+### Prompt 116 (2026-12-29)
+> does this retain the longer correlations? or do the PWM / ADM like features kill them by overabstracting early
+
+- **Commit:** `signed-recursive-autoseed@09784cc` (`audit_long_range_overabstraction.py`)
+- **Direct Quantitative Findings (206 Guitarist Solos + 249 Mozart/Haydn Quartets, lags d=1..64):**
+  1. **Generative "Motif Wall" at d = W = 8:** Both `PWM-Indep` and `ADM-2 Tiled` (without Level-2 memory) fall off a cliff at `d = 8`, destroying `95-99.5%` of real long-range MI (Guitarists `d=8..64`: Real `0.181 -> 0.095b` vs ADM-2 Tiled `0.008 -> 0.0005b`; Classical `d=8..32`: Real `0.055 -> 0.006b` vs ADM-2 Tiled `0.009 -> 0.0008b`). Adding Level-2 motif-transitions + varied recall boosts `d=8..32` by `10-11x` (fully matching classical `d=8..32`, while still recovering only ~35% of guitarist `d=16..32` and ~4% at `d=64` because real solos carry a persistent song-level riff/theme palette!).
+  2. **Representational Early Over-Abstraction Test:** Replacing raw notes with ONLY hard ADM Motif-IDs kills `39-50%` of predictive MI on guitarists (`d=8: 0.60x`, `d=16: 0.56x`, `d=32: 0.50x`) — though at `d=4` in Mozart/Haydn, hard ADM-ID actually beats raw notes `1.82x` (`0.170b` vs `0.093b`). Keeping BOTH (**Residual-Preserving `Raw + ADM`**, never erasing lower levels) beats both individually at EVERY lag `d=1..32` by `+24% to +60%`!
