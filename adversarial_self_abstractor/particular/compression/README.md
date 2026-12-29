@@ -8,7 +8,7 @@ Fix the shared decoder, public knowledge, inputs, output precision and code in a
 
 ## What Kolmogorov asked
 
-In [*Three Approaches to the Quantitative Definition of Information* (1965), §§3–4](https://cqi.inf.usi.ch/qic/Kolmogorov_Complexity_1965.pdf), A. N. Kolmogorov defined the relative complexity of computing one object from another. He also pointed out that program length leaves out the difficulty of finding the program, and that even very short programs can take impractically long to run.
+In [*Three Approaches to the Quantitative Definition of Information* (1965), §§3–4](https://cqi.inf.usi.ch/qic/Kolmogorov_Complexity_1965.pdf), A. N. Kolmogorov defined the relative complexity of computing one object from another. Section 4 of the [Russian original](https://www.mathnet.ru/rus/ppi68) points out that executing a short program can require impractically long computations. We treat the cost of finding the program separately in the [feature injection study](../landscape/THEORY.md).
 
 His [16 April 1974 Moscow Mathematical Society abstract, p. 155](https://www.mathnet.ru/rus/rm7215) asks how small a set containing the observed object can be when the set description has a limited budget. See the [English translation in Vereshchagin and Shen, §3.5](https://arxiv.org/pdf/1607.08077#page=29). In modern notation, using prefix complexity $K$ and finite sets $S$, the **structure function** is
 
