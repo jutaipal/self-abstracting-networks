@@ -1,0 +1,219 @@
+{
+  "k562": {
+    "name": "Track1_Real_K562_lentiMPRA_200bp",
+    "n_train": 8000,
+    "n_val": 1500,
+    "n_test": 2500,
+    "results": {
+      "Blackbox_CNN": {
+        "test_r2": 0.3404,
+        "test_r": 0.5848,
+        "test_rmse": 0.8026,
+        "test_nll_bits": 1.7304,
+        "top10_enhancer_rmse": 1.3966,
+        "cat_rate_gt1p5sd": 0.066,
+        "k_eff": 22849,
+        "elapsed_s": 10.45
+      },
+      "Legacy_Router": {
+        "test_r2": 0.2721,
+        "test_r": 0.594,
+        "test_rmse": 0.8431,
+        "test_nll_bits": 1.8011,
+        "top10_enhancer_rmse": 1.1457,
+        "cat_rate_gt1p5sd": 0.0812,
+        "k_eff": 477,
+        "n_terms": 1,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "EXIT_TO_INNOVATE",
+        "elapsed_s": 38.556,
+        "terms": [
+          "MinLoopSAN:rc|shift|p2"
+        ]
+      },
+      "Kraft_CrystalOnly": {
+        "test_r2": 0.3483,
+        "test_r": 0.5936,
+        "test_rmse": 0.7978,
+        "test_nll_bits": 1.7212,
+        "top10_enhancer_rmse": 1.3273,
+        "cat_rate_gt1p5sd": 0.07,
+        "k_eff": 477,
+        "n_terms": 1,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "EXIT_TO_INNOVATE",
+        "elapsed_s": 32.119,
+        "terms": [
+          "MinLoopSAN:rc|shift|p2"
+        ]
+      },
+      "Kraft_FluidConv": {
+        "test_r2": 0.373,
+        "test_r": 0.6125,
+        "test_rmse": 0.7825,
+        "test_nll_bits": 1.6935,
+        "top10_enhancer_rmse": 1.3106,
+        "cat_rate_gt1p5sd": 0.0616,
+        "k_eff": 493,
+        "n_terms": 2,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 20.556,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_s": 33.3,
+        "terms": [
+          "MinLoopSAN:rc|shift|p2",
+          "Fluid:PolygenicConv(F=32,wd=0.02)"
+        ]
+      },
+      "Kraft_FluidAuto": {
+        "test_r2": 0.3766,
+        "test_r": 0.6152,
+        "test_rmse": 0.7802,
+        "test_nll_bits": 1.6893,
+        "top10_enhancer_rmse": 1.3099,
+        "cat_rate_gt1p5sd": 0.0604,
+        "k_eff": 493,
+        "n_terms": 2,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 23.872,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_s": 54.361,
+        "terms": [
+          "MinLoopSAN:rc|shift|p2",
+          "Fluid:PolygenicConv(F=32,wd=0.02)"
+        ]
+      }
+    },
+    "label_permuted_null": {
+      "n_accepted_terms": 0,
+      "fluid_unlocked": false,
+      "controller_action": "ARCHIVE_DORMANT"
+    }
+  },
+  "sahu_gp5d": {
+    "name": "Track2_Real_Sahu_GP5d_170bp",
+    "iid": {
+      "Blackbox_CNN": {
+        "auroc": 0.5507,
+        "bce_bits": 0.9889,
+        "brier": 0.2463,
+        "elapsed_s": 7.43
+      },
+      "Legacy_Router": {
+        "auroc": 0.5,
+        "bce_bits": 1.0,
+        "brier": 0.25,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 35.517,
+        "terms": []
+      },
+      "Kraft_CrystalOnly": {
+        "auroc": 0.5,
+        "bce_bits": 1.0,
+        "brier": 0.25,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 48.304,
+        "terms": []
+      },
+      "Kraft_FluidConv": {
+        "auroc": 0.5564,
+        "bce_bits": 0.9869,
+        "brier": 0.246,
+        "n_terms": 1,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 34.557,
+        "controller_action": "CONTINUE_PINGPONG",
+        "k_eff": 17,
+        "elapsed_s": 36.28,
+        "terms": [
+          "Fluid:PolygenicConv(F=32,wd=0.02)"
+        ]
+      },
+      "Kraft_FluidAuto": {
+        "auroc": 0.5507,
+        "bce_bits": 0.9824,
+        "brier": 0.2443,
+        "n_terms": 1,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 42.843,
+        "controller_action": "CONTINUE_PINGPONG",
+        "k_eff": 3,
+        "elapsed_s": 34.736,
+        "terms": [
+          "Fluid:BlackBoxBridge(a=1.00)"
+        ]
+      }
+    },
+    "high_gc_ood": {
+      "Blackbox_CNN": {
+        "auroc": 0.5722,
+        "bce_bits": 0.9943,
+        "brier": 0.248,
+        "elapsed_s": 4.53
+      },
+      "Legacy_Router": {
+        "auroc": 0.5,
+        "bce_bits": 1.0002,
+        "brier": 0.2501,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 18.562,
+        "terms": []
+      },
+      "Kraft_CrystalOnly": {
+        "auroc": 0.5,
+        "bce_bits": 1.0002,
+        "brier": 0.2501,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 31.093,
+        "terms": []
+      },
+      "Kraft_FluidConv": {
+        "auroc": 0.5,
+        "bce_bits": 1.0002,
+        "brier": 0.2501,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 1.837,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 37.31,
+        "terms": []
+      },
+      "Kraft_FluidAuto": {
+        "auroc": 0.5,
+        "bce_bits": 1.0002,
+        "brier": 0.2501,
+        "n_terms": 0,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 2.598,
+        "controller_action": "ARCHIVE_DORMANT",
+        "k_eff": 1,
+        "elapsed_s": 34.16,
+        "terms": []
+      }
+    },
+    "label_permuted_null": {
+      "n_accepted_terms": 0,
+      "fluid_unlocked": false,
+      "controller_action": "ARCHIVE_DORMANT"
+    }
+  }
+}

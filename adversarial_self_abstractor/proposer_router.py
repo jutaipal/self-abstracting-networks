@@ -40,6 +40,302 @@ def _compute_continuous_ai_advantage(y, pred_bio, pred_ai, tau: float | None = N
     return (w / max(float(np.mean(w)), 1e-9)).astype(np.float64)
 
 
+# ---------------------------------------------------------------------------
+# Problem 1 & Problem 2 Theoretical Primitives (Lean 4 verified in
+# `inference-time-self-abstraction`: PingPongAndFluidCrystal.lean)
+# ---------------------------------------------------------------------------
+def kraft_weight(t: int) -> float:
+    """Universal telescoping Kraft weight w_t = 1 / (t * (t + 1)), sum_{t>=1} w_t = 1."""
+    t_i = max(int(t), 1)
+    return 1.0 / float(t_i * (t_i + 1))
+
+
+def kraft_selection_bits(M_t: int, t: int, alpha: float = 0.05) -> float:
+    """Exact Gaussian-tail / Kraft anytime selection surcharge in TOTAL bits:
+        s_t = log2(2 * M_t / (alpha * w_t)),  w_t = 1 / (t * (t + 1)).
+    Guarantees anytime FWER <= alpha across unbounded adaptive ping-pong rounds!
+    """
+    return math.log2(2.0 * max(int(M_t), 1) / max(float(alpha) * kraft_weight(t), 1e-12))
+
+
+def exact_total_nll_gain_bits(
+    y_va: torch.Tensor,
+    pred_before: torch.Tensor,
+    pred_after: torch.Tensor,
+    sigma_noise: float | None = None,
+) -> float:
+    """Exact total held-out Gaussian log-likelihood ratio gain in TOTAL bits over N_va samples."""
+    with torch.no_grad():
+        r0 = (y_va - pred_before).double()
+        r1 = (y_va - pred_after).double()
+        rss0 = float(torch.sum(r0 * r0).item())
+        rss1 = float(torch.sum(r1 * r1).item())
+        n_va = max(int(y_va.numel()), 1)
+    if sigma_noise is not None and sigma_noise > 0.0:
+        s2 = max(float(sigma_noise) ** 2, rss1 / float(n_va), 1e-9)
+        return (rss0 - rss1) / (2.0 * s2 * math.log(2.0))
+    return 0.5 * float(n_va) * math.log2(max(rss0, 1e-12) / max(rss1, 1e-12))
+
+
+class PolygenicConvFluidAdapter(nn.Module):
+    """Compact L2-shrunk 2-layer continuous Fluid residual adapter for polygenic/dense
+    sequence signals (Problem 2 Fluid-vs-Crystal MDL switch).
+
+    Optionally RC-equivariant for 4-channel DNA (A,C,G,T -> T,G,C,A reversed), with
+    BatchNorm + small non-zero head initialization (avoiding the zero-head saddle point)
+    and dual mean + soft-max pooling.
+    """
+
+    def __init__(
+        self,
+        C_in: int,
+        n_filters: int = 32,
+        kernel_size: int = 7,
+        rc_equivariant: bool = True,
+    ):
+        super().__init__()
+        self.C_in = int(C_in)
+        self.n_filters = int(n_filters)
+        self.kernel_size = int(kernel_size)
+        self.rc_equivariant = bool(rc_equivariant and C_in == 4)
+        pad1 = kernel_size // 2
+        self.c1 = nn.Conv1d(C_in, n_filters, kernel_size=kernel_size, padding=pad1, bias=False)
+        self.b1 = nn.BatchNorm1d(n_filters)
+        self.c2 = nn.Conv1d(n_filters, n_filters, kernel_size=5, padding=4, dilation=2, bias=False)
+        self.b2 = nn.BatchNorm1d(n_filters)
+        self.head = nn.Linear(2 * n_filters, 1, bias=True)
+        nn.init.kaiming_normal_(self.c1.weight, nonlinearity="relu")
+        nn.init.kaiming_normal_(self.c2.weight, nonlinearity="relu")
+        nn.init.normal_(self.head.weight, std=0.02)
+        nn.init.zeros_(self.head.bias)
+
+    def _encode_strand(self, X: torch.Tensor) -> torch.Tensor:
+        h = torch.nn.functional.gelu(self.b1(self.c1(X)))
+        if h.shape[-1] >= 5:
+            h = torch.nn.functional.gelu(self.b2(self.c2(h)))
+        h_mean = h.mean(dim=-1)
+        h_max = h.amax(dim=-1)
+        return torch.cat([h_mean, h_max], dim=-1)
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        if self.rc_equivariant:
+            X_rc = torch.flip(X, dims=[1, 2])
+            feat = 0.5 * (self._encode_strand(X) + self._encode_strand(X_rc))
+        else:
+            feat = self._encode_strand(X)
+        return self.head(feat).squeeze(-1)
+
+
+class BlackBoxFluidBridge(nn.Module):
+    """1-parameter shrunk Fluid distillation bridge: alpha * (f_AI(X) - f_crystal(X)) + bias."""
+
+    def __init__(self, blackbox_fn, base_crystal_fn, alpha: float = 0.5, bias: float = 0.0):
+        super().__init__()
+        self._bb_fn = blackbox_fn
+        self._base_fn = base_crystal_fn
+        self.alpha = nn.Parameter(torch.tensor(float(alpha), dtype=torch.float32), requires_grad=False)
+        self.bias = nn.Parameter(torch.tensor(float(bias), dtype=torch.float32), requires_grad=False)
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        with torch.no_grad():
+            bb = self._bb_fn(X)
+            if bb.ndim > 1:
+                bb = bb.squeeze(-1)
+            base = self._base_fn(X)
+            if base.ndim > 1:
+                base = base.squeeze(-1)
+        return self.alpha * (bb - base) + self.bias
+
+
+def fit_fluid_residual_candidates(
+    composed: "ComposedAbstractionModel",
+    blackbox_fn,
+    X_tr: torch.Tensor,
+    y_tr: torch.Tensor,
+    X_va: torch.Tensor,
+    y_va: torch.Tensor,
+    *,
+    fluid_source: str = "polygenic_conv",  # "polygenic_conv" | "blackbox" | "auto"
+    rc_equivariant: bool = True,
+    steps: int = 160,
+    batch_size: int = 256,
+    seed: int = 0,
+) -> tuple[dict | None, int]:
+    """Fit compact continuous Fluid residual candidates STRICTLY on training residuals
+    `res_tr = y_tr - composed(X_tr)` and return `(best_candidate_dict, M_fluid_tested)`.
+    """
+    dev = X_tr.device
+    N_tr, C_in, L_in = X_tr.shape
+    with torch.no_grad():
+        base_tr = composed(X_tr)
+        base_va = composed(X_va)
+        res_tr = y_tr - base_tr
+
+    cands: list[dict] = []
+
+    if fluid_source in ("polygenic_conv", "auto") and L_in >= 6:
+        # Test 2 shrinkage strengths (moderate vs strong L2 -> M_conv = 2) with cosine LR
+        k_sz = min(7, L_in)
+        for ci, (n_filt, wd) in enumerate([(24, 5e-3), (32, 2e-2)]):
+            torch.manual_seed(seed + 101 * (ci + 1))
+            mod = PolygenicConvFluidAdapter(
+                C_in=C_in, n_filters=n_filt, kernel_size=k_sz, rc_equivariant=rc_equivariant
+            ).to(dev)
+            opt = torch.optim.AdamW(mod.parameters(), lr=3e-3, weight_decay=wd)
+            sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(steps, 1))
+            mod.train()
+            gen = torch.Generator(device="cpu").manual_seed(seed + ci)
+            for _ in range(steps):
+                if N_tr > batch_size:
+                    idx = torch.randint(0, N_tr, (batch_size,), generator=gen).to(dev)
+                    xb, rb = X_tr[idx], res_tr[idx]
+                else:
+                    xb, rb = X_tr, res_tr
+                opt.zero_grad(set_to_none=True)
+                pred = mod(xb)
+                loss = torch.mean((pred - rb) ** 2)
+                loss.backward()
+                opt.step()
+                sched.step()
+            mod.eval()
+            with torch.no_grad():
+                va_add = mod(X_va)
+                va_mse = float(torch.mean((y_va - (base_va + va_add)) ** 2).item())
+            k_eff_fl = max(4, n_filt // 2)
+            cands.append({
+                "model": mod,
+                "name": f"Fluid:PolygenicConv(F={n_filt},wd={wd})",
+                "source": "FLUID:polygenic_conv",
+                "k_eff": k_eff_fl,
+                "val_mse": va_mse,
+                "va_pred": base_va + va_add,
+            })
+
+    if fluid_source in ("blackbox", "auto") and blackbox_fn is not None:
+        with torch.no_grad():
+            bb_tr = blackbox_fn(X_tr)
+            if bb_tr.ndim > 1:
+                bb_tr = bb_tr.squeeze(-1)
+            diff_tr = (bb_tr - base_tr).double()
+            r_tr_d = res_tr.double()
+            # Closed-form ridge-shrunk scalar alpha & bias strictly on TRAIN!
+            d_mean = float(diff_tr.mean().item())
+            r_mean = float(r_tr_d.mean().item())
+            dc = diff_tr - d_mean
+            rc = r_tr_d - r_mean
+            num = float(torch.sum(dc * rc).item())
+            den = float(torch.sum(dc * dc).item()) + 10.0
+            alpha_hat = max(0.0, min(1.0, num / max(den, 1e-8)))
+            bias_hat = r_mean - alpha_hat * d_mean
+
+            # Freeze a snapshot predictor of current crystal terms for the bridge
+            snap_terms = [m for m in composed.terms]
+            snap_mean = float(composed.base_mean)
+
+            def _snap_crystal(Xq: torch.Tensor, _terms=snap_terms, _bm=snap_mean) -> torch.Tensor:
+                out = torch.full((Xq.shape[0],), _bm, device=Xq.device, dtype=Xq.dtype)
+                for tm in _terms:
+                    p = tm(Xq)
+                    out = out + (p.squeeze(-1) if p.ndim > 1 else p)
+                return out
+
+            br = BlackBoxFluidBridge(blackbox_fn, _snap_crystal, alpha=alpha_hat, bias=bias_hat).to(dev)
+            va_add = br(X_va)
+            va_mse = float(torch.mean((y_va - (base_va + va_add)) ** 2).item())
+            cands.append({
+                "model": br,
+                "name": f"Fluid:BlackBoxBridge(a={alpha_hat:.2f})",
+                "source": "FLUID:blackbox_bridge",
+                "k_eff": 2,
+                "val_mse": va_mse,
+                "va_pred": base_va + va_add,
+            })
+
+    if not cands:
+        return None, 0
+    best = min(cands, key=lambda c: c["val_mse"])
+    return best, len(cands)
+
+
+class ITSADeploymentWrapper:
+    """Lightweight Inference-Time Self-Abstraction (ITSA) wrapper around any trained
+    `ComposedAbstractionModel` for strictly causal online test-time streams.
+
+    Runs the fast frozen Crystal/Hybrid model by default (`0%` null drift!) and promotes
+    a Kraft-guarded episode recalibration `(scale * base + offset)` ONLY when collective
+    prequential LOO-MDL gain clears `b_sw + kraft_selection_bits`.
+    """
+
+    def __init__(
+        self,
+        model: "ComposedAbstractionModel",
+        base_sigma: float,
+        *,
+        alpha: float = 0.05,
+        check_interval: int = 12,
+        min_support: int = 12,
+    ):
+        self.model = model
+        self.base_sigma = float(max(base_sigma, 1e-4))
+        self.alpha = float(alpha)
+        self.check_interval = int(check_interval)
+        self.min_support = int(min_support)
+        self.scale: float = 1.0
+        self.offset: float = 0.0
+        self.active_recal: bool = False
+        self.n_promotions: int = 0
+        self._hist_base: list[float] = []
+        self._hist_y: list[float] = []
+
+    def predict_one(self, x_tensor: torch.Tensor) -> tuple[float, float]:
+        """Strictly causal prediction for a single input BEFORE observing y."""
+        self.model.eval()
+        with torch.no_grad():
+            xq = x_tensor.unsqueeze(0) if x_tensor.ndim == 2 else x_tensor
+            b = float(self.model(xq).squeeze().item())
+        mu = (self.scale * b + self.offset) if self.active_recal else b
+        return mu, self.base_sigma
+
+    def observe(self, x_tensor: torch.Tensor, y_obs: float) -> bool:
+        """Observe y_obs AFTER predicting and test Kraft-guarded episode recalibration."""
+        self.model.eval()
+        with torch.no_grad():
+            xq = x_tensor.unsqueeze(0) if x_tensor.ndim == 2 else x_tensor
+            b = float(self.model(xq).squeeze().item())
+        self._hist_base.append(b)
+        self._hist_y.append(float(y_obs))
+        n = len(self._hist_y)
+        if n < self.min_support or n % self.check_interval != 0:
+            return False
+
+        b_arr = np.asarray(self._hist_base, dtype=np.float64)
+        y_arr = np.asarray(self._hist_y, dtype=np.float64)
+        # Candidate 1: pure offset shift; Candidate 2: affine recalibration (scale, offset)
+        A = np.column_stack([b_arr, np.ones(n)])
+        # Ridge toward (1, 0) for finite-sample stability
+        reg = np.diag([1.0, 0.5])
+        rhs = A.T @ y_arr + np.array([1.0, 0.0])
+        theta = np.linalg.solve(A.T @ A + reg, rhs)
+        # Exact hat-matrix LOO residuals for honest prequential gain!
+        H = A @ np.linalg.solve(A.T @ A + reg, A.T)
+        h_diag = np.clip(np.diag(H), 0.0, 0.85)
+        r_loo = (y_arr - A @ theta) / (1.0 - h_diag)
+        rss0 = float(np.sum((y_arr - b_arr) ** 2))
+        rss_loo = float(np.sum(r_loo * r_loo))
+        s2 = max(self.base_sigma ** 2, rss_loo / float(n))
+        gain_bits = (rss0 - rss_loo) / (2.0 * s2 * math.log(2.0))
+        round_idx = max(1, n // self.check_interval)
+        req_bits = 2.0 + kraft_selection_bits(2, round_idx, alpha=self.alpha)
+        if gain_bits > req_bits:
+            self.scale = float(theta[0])
+            self.offset = float(theta[1])
+            if not self.active_recal:
+                self.n_promotions += 1
+            self.active_recal = True
+            return True
+        return False
+
+
 class LatentEnergyTermWrapper(nn.Module):
     """Wraps a nonlinear envelope module (`sigmoid`) so subsequent FQW-JTH / EKI terms can
     compose directly INSIDE the latent free energy:
@@ -146,7 +442,8 @@ def fit_latent_energy_candidate(
 class ComposedAbstractionModel(nn.Module):
     """Composition of accepted interpretable terms from SIMPLE / FQW-JTH / EKI / HIERARCHICAL_FQW / ALGO_EKI,
     supporting BOTH additive output composition AND latent-energy composition inside a nonlinear
-    Boltzmann sigmoid envelope, with full provenance for every term."""
+    Boltzmann sigmoid envelope, with full provenance for every term and optional natural-frequency
+    readout recalibration."""
 
     def __init__(self, base_mean: float = 0.0):
         super().__init__()
@@ -154,6 +451,8 @@ class ComposedAbstractionModel(nn.Module):
         self.terms = nn.ModuleList()
         self.term_meta: list[dict] = []
         self.latent_envelope_idx: int | None = None
+        self.term_scales: list[float] = []
+        self.recal_bias: float = 0.0
 
     def add_term(self, module: nn.Module, meta: dict):
         # Auto-wrap the first nonlinear sigmoid envelope so later terms can compose INSIDE its latent energy!
@@ -174,6 +473,7 @@ class ComposedAbstractionModel(nn.Module):
         else:
             self.terms.append(module)
             self.term_meta.append(dict(meta))
+        self.term_scales.append(1.0)
 
     def add_latent_energy_term(self, delta_module: nn.Module, y_scale: float, y_shift: float, meta: dict):
         assert self.latent_envelope_idx is not None
@@ -190,18 +490,44 @@ class ComposedAbstractionModel(nn.Module):
         new_terms = nn.ModuleList([m for i, m in enumerate(self.terms) if i != idx])
         self.terms = new_terms
         self.term_meta.pop(idx)
+        if idx < len(self.term_scales):
+            self.term_scales.pop(idx)
         if self.latent_envelope_idx == idx:
             self.latent_envelope_idx = None
         elif self.latent_envelope_idx is not None and idx < self.latent_envelope_idx:
             self.latent_envelope_idx -= 1
 
+    def recalibrate_readout_on_natural_train(self, X_tr: torch.Tensor, y_tr: torch.Tensor, ridge: float = 1e-2) -> None:
+        """Return-to-natural-frequencies calibration (`PARTICULAR_ALGORITHM.md` Step 4):
+        fits exact scalar weights on top of frozen term outputs on unweighted TRAIN ONLY
+        so AI-advantage weighting during discovery never leaves scale/intercept bias."""
+        if len(self.terms) == 0:
+            return
+        self.eval()
+        with torch.no_grad():
+            cols = []
+            for m in self.terms:
+                p = m(X_tr)
+                cols.append((p.squeeze(-1) if p.ndim > 1 else p).double())
+            P = torch.stack(cols, dim=1)  # (N, K)
+            K = P.shape[1]
+            A = torch.cat([torch.ones((P.shape[0], 1), device=P.device, dtype=torch.float64), P], dim=1)
+            y_d = y_tr.double() - float(self.base_mean)
+            # Ridge shrink toward (0, 1, 1, ..., 1)
+            reg = torch.diag(torch.tensor([1e-4] + [ridge] * K, device=P.device, dtype=torch.float64))
+            prior = torch.tensor([0.0] + [1.0] * K, device=P.device, dtype=torch.float64)
+            theta = torch.linalg.solve(A.T @ A + reg, A.T @ y_d + reg @ prior)
+            self.recal_bias = float(theta[0].item())
+            self.term_scales = [float(theta[k + 1].item()) for k in range(K)]
+
     def forward(self, X: torch.Tensor) -> torch.Tensor:
-        out = torch.full((X.shape[0],), self.base_mean, device=X.device, dtype=X.dtype)
-        for m in self.terms:
+        out = torch.full((X.shape[0],), self.base_mean + self.recal_bias, device=X.device, dtype=X.dtype)
+        for i, m in enumerate(self.terms):
             p = m(X)
             if p.ndim > 1:
                 p = p.squeeze(-1)
-            out = out + p
+            sc = self.term_scales[i] if i < len(self.term_scales) else 1.0
+            out = out + sc * p
         return out
 
     def total_k_eff(self) -> int:
@@ -363,6 +689,14 @@ def run_mixed_self_abstraction(
     pool_stride_l2: int = 4,
     local_w: int = 8,
     min_mdl_gain_bits: float = 0.02,
+    gate_mode: str = "kraft",  # "kraft" (exact anytime Telescoping Kraft Guard) | "legacy"
+    kraft_alpha: float = 0.05,
+    sigma_noise: float | None = None,
+    early_stop_on_saturation: bool = False,
+    enable_fluid_switch: bool = False,
+    fluid_source: str = "polygenic_conv",  # "polygenic_conv" | "blackbox" | "auto"
+    fluid_rc_equivariant: bool = True,
+    fluid_steps: int = 160,
     max_round_seconds: float | None = None,
     compress_at_end: bool = True,
     seed: int = 0,
@@ -390,8 +724,31 @@ def run_mixed_self_abstraction(
     used_priors: set[str] = set()
     fqw_rounds_done = 0
     last_hess_pairs: list[tuple[int, int]] = []
+    N_va = int(y_va.numel())
+    controller_action = "CONTINUE_PINGPONG"
+    consecutive_rejects = 0
+    rounds_executed = 0
 
     for r_idx, tier in enumerate(schedule, start=1):
+        # Problem 1 Exact Information-Theoretic Noise-Floor Early-Stop (`CERTIFIED_DONE`, Thm 9):
+        # Only certify done when TOTAL excess bits above N_va * sigma_noise^2 cannot clear
+        # half the round's Kraft selection surcharge (never use a fixed % MSE cutoff!).
+        if gate_mode == "kraft" and sigma_noise is not None and sigma_noise > 0.0:
+            with torch.no_grad():
+                rss_va_cur = float(torch.sum((y_va - composed(X_va)) ** 2).item())
+            excess_bits = (rss_va_cur - float(N_va) * (sigma_noise ** 2)) / (
+                2.0 * (sigma_noise ** 2) * math.log(2.0)
+            )
+            if excess_bits <= 0.5 * kraft_selection_bits(4, r_idx, alpha=kraft_alpha):
+                controller_action = "CERTIFIED_DONE"
+                history.append({
+                    "round": r_idx, "tier": tier, "accepted": False,
+                    "reason": "certified_noise_floor", "excess_bits": round(excess_bits, 3),
+                    **cur_stats,
+                })
+                break
+
+        rounds_executed = r_idx
         t_r = time.perf_counter()
         with torch.no_grad():
             bio_tr_np = composed(X_tr).cpu().numpy()
@@ -533,7 +890,6 @@ def run_mixed_self_abstraction(
             continue
 
         # Reversible MDL gate: pick strictly best among output-additive, direct replacement (over linear SIMPLE), and latent-energy!
-        sel_margin = max(min_mdl_gain_bits, 0.01 * math.log2(2.0 + r_idx))
         trial_stats_out = (
             _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
             if cand is not None else None
@@ -560,15 +916,62 @@ def run_mixed_self_abstraction(
         if use_latent:
             cand_name = latent_cand_pack["name"]
             cand_source = latent_cand_pack["source"]
+            cand_k_eff = int(latent_cand_pack["k_eff"])
+            with torch.no_grad():
+                env_cur = composed.terms[composed.latent_envelope_idx]
+                trial_pred_va = (composed(X_va) - env_cur(X_va)) + latent_cand_pack["stats"].get("_va_pred", torch.zeros_like(y_va))
         elif use_replace:
             cand_name = replace_cand["name"]
             cand_source = replace_cand.get("source", tier)
+            cand_k_eff = int(replace_cand["k_eff"])
+            with torch.no_grad():
+                p_r = replace_cand["model"](X_va)
+                trial_pred_va = float(composed.base_mean) + (p_r.squeeze(-1) if p_r.ndim > 1 else p_r)
         else:
             cand_name = cand["name"]
             cand_source = cand.get("source", tier)
+            cand_k_eff = int(cand["k_eff"])
+            with torch.no_grad():
+                p_c = cand["model"](X_va)
+                trial_pred_va = composed(X_va) + (p_c.squeeze(-1) if p_c.ndim > 1 else p_c)
+
+        # Compute exact total-bit validation gain & Telescoping Kraft threshold vs. legacy per-sample cutoff
+        chosen_cand = replace_cand if use_replace else cand
+        if tier == "simple":
+            M_t = 1
+        elif tier == "fqw_jth":
+            M_t = int((chosen_cand or {}).get("fqw_meta", {}).get("n_quotient", 16))
+        elif tier in ("eki", "algo_eki"):
+            M_t = max(1, len((chosen_cand or {}).get("eki_candidates_evaluated", [1])))
+        else:
+            M_t = 4
+
+        with torch.no_grad():
+            cur_pred_va = composed(X_va)
+        if use_latent:
+            # Compute total NLL gain directly from validated MSE ratio when latent wrapper is used
+            rss0 = float(torch.sum((y_va - cur_pred_va) ** 2).item())
+            rss1 = float(trial_stats["val_mse"]) * float(N_va)
+            if sigma_noise is not None and sigma_noise > 0.0:
+                s2 = max(float(sigma_noise) ** 2, rss1 / max(float(N_va), 1.0), 1e-9)
+                total_gain_bits = (rss0 - rss1) / (2.0 * s2 * math.log(2.0))
+            else:
+                total_gain_bits = 0.5 * float(N_va) * math.log2(max(rss0, 1e-12) / max(rss1, 1e-12))
+        else:
+            total_gain_bits = exact_total_nll_gain_bits(y_va, cur_pred_va, trial_pred_va, sigma_noise=sigma_noise)
 
         mdl_gain = cur_stats["mdl_bits"] - trial_stats["mdl_bits"]
-        accepted = mdl_gain > sel_margin
+        if gate_mode == "legacy":
+            sel_margin = max(min_mdl_gain_bits, 0.01 * math.log2(2.0 + r_idx))
+            accepted = mdl_gain > sel_margin
+            req_total_bits = sel_margin * float(N_va)
+        else:
+            # Problem 1 Exact Anytime Telescoping Kraft Guard (total bits on N_va)
+            s_kraft = kraft_selection_bits(M_t, r_idx, alpha=kraft_alpha)
+            param_total_bits = 0.25 * float(cand_k_eff) * (float(N_va) / float(max(N_tr, 1)))
+            req_total_bits = s_kraft + param_total_bits
+            sel_margin = req_total_bits / float(max(N_va, 1))
+            accepted = total_gain_bits > req_total_bits
 
         entry = {
             "round": r_idx,
@@ -580,15 +983,18 @@ def run_mixed_self_abstraction(
             "accepted": bool(accepted),
             "mdl_gain_bits": round(float(mdl_gain), 4),
             "sel_margin_bits": round(float(sel_margin), 4),
+            "total_gain_bits": round(float(total_gain_bits), 3),
+            "req_total_bits": round(float(req_total_bits), 3),
+            "M_t": int(M_t),
             "elapsed_s": round(time.perf_counter() - t_r, 3),
         }
-        chosen_cand = replace_cand if use_replace else cand
         if chosen_cand is not None and "fqw_meta" in chosen_cand:
             entry["fqw_meta"] = chosen_cand["fqw_meta"]
         if chosen_cand is not None and "eki_candidates_evaluated" in chosen_cand:
             entry["eki_candidates_evaluated"] = chosen_cand["eki_candidates_evaluated"]
 
         if accepted:
+            consecutive_rejects = 0
             if use_latent:
                 composed.add_latent_energy_term(
                     latent_cand_pack["delta_mod"],
@@ -624,8 +1030,78 @@ def run_mixed_self_abstraction(
                     if hp_r:
                         last_hess_pairs = [tuple(p) for p in hp_r]
             cur_stats = trial_stats
+        else:
+            consecutive_rejects += 1
         entry.update(cur_stats)
         history.append(entry)
+
+        if early_stop_on_saturation and consecutive_rejects >= 2:
+            controller_action = "EXIT_TO_INNOVATE"
+            break
+
+    # Natural-frequency readout recalibration (strictly on unweighted TRAIN, accepted iff val improves!)
+    if gate_mode == "kraft" and len(composed.terms) >= 1:
+        old_scales = list(composed.term_scales)
+        old_bias = float(composed.recal_bias)
+        composed.recalibrate_readout_on_natural_train(X_tr, y_tr)
+        with torch.no_grad():
+            st_recal = _mdl_score(y_va, composed(X_va), composed.total_k_eff(), N_tr)
+        if st_recal["val_mse"] < cur_stats["val_mse"]:
+            cur_stats = st_recal
+        else:
+            composed.term_scales = old_scales
+            composed.recal_bias = old_bias
+
+    # Problem 2 Fluid-vs-Crystal MDL Switch (optional post-Crystal continuous residual adapter):
+    # Unlocks ONLY when remaining dense/polygenic residual clears `b_sw + kraft_selection_bits`
+    # on held-out validation data (stays OFF on pure sparse worlds -> 0% false unlock!).
+    fluid_unlocked = False
+    fluid_gain_bits = 0.0
+    if enable_fluid_switch:
+        t_fl = time.perf_counter()
+        best_fl, m_fl = fit_fluid_residual_candidates(
+            composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
+            fluid_source=fluid_source,
+            rc_equivariant=fluid_rc_equivariant,
+            steps=fluid_steps,
+            seed=seed + 777,
+        )
+        if best_fl is not None and m_fl > 0:
+            with torch.no_grad():
+                cur_pred_va = composed(X_va)
+            fluid_gain_bits = exact_total_nll_gain_bits(
+                y_va, cur_pred_va, best_fl["va_pred"], sigma_noise=sigma_noise
+            )
+            r_fl = rounds_executed + 1
+            b_sw = 2.0
+            param_fl = 0.25 * float(best_fl["k_eff"]) * (float(N_va) / float(max(N_tr, 1)))
+            req_fl_bits = b_sw + kraft_selection_bits(m_fl, r_fl, alpha=kraft_alpha) + param_fl
+            fl_stats = _mdl_score(
+                y_va, best_fl["va_pred"], composed.total_k_eff() + int(best_fl["k_eff"]), N_tr
+            )
+            fl_accepted = fluid_gain_bits > req_fl_bits
+            fl_entry = {
+                "round": r_fl,
+                "tier": "fluid_switch",
+                "source": best_fl["source"],
+                "candidate_name": best_fl["name"],
+                "accepted": bool(fl_accepted),
+                "total_gain_bits": round(float(fluid_gain_bits), 3),
+                "req_total_bits": round(float(req_fl_bits), 3),
+                "M_t": int(m_fl),
+                "elapsed_s": round(time.perf_counter() - t_fl, 3),
+            }
+            if fl_accepted:
+                fluid_unlocked = True
+                composed.add_term(best_fl["model"], {
+                    "round": r_fl,
+                    "name": best_fl["name"],
+                    "source": best_fl["source"],
+                    "k_eff": int(best_fl["k_eff"]),
+                })
+                cur_stats = fl_stats
+            fl_entry.update(cur_stats)
+            history.append(fl_entry)
 
     # Optional downward MDL compression pass (only prune top-level additive terms when >1)
     pruned_terms = []
@@ -645,9 +1121,33 @@ def run_mixed_self_abstraction(
                     improved = True
                     break
 
+    # Final Problem 1 4-Way Controller Status Diagnosis
+    with torch.no_grad():
+        final_rss_va = float(torch.sum((y_va - composed(X_va)) ** 2).item())
+    if controller_action != "CERTIFIED_DONE":
+        if sigma_noise is not None and sigma_noise > 0.0:
+            ex_b = (final_rss_va - float(N_va) * (sigma_noise ** 2)) / (
+                2.0 * (sigma_noise ** 2) * math.log(2.0)
+            )
+            if ex_b <= 0.5 * kraft_selection_bits(4, max(rounds_executed, 1), alpha=kraft_alpha):
+                controller_action = "CERTIFIED_DONE"
+            else:
+                controller_action = "EXIT_TO_INNOVATE"
+        elif len(composed.term_meta) == 0:
+            controller_action = "ARCHIVE_DORMANT"
+        elif consecutive_rejects > 0 and not fluid_unlocked:
+            controller_action = "EXIT_TO_INNOVATE"
+        else:
+            controller_action = "CONTINUE_PINGPONG"
+
     return {
         "schedule": list(schedule),
         "fqw_tier": fqw_tier,
+        "gate_mode": gate_mode,
+        "controller_action": controller_action,
+        "rounds_executed": rounds_executed,
+        "fluid_unlocked": bool(fluid_unlocked),
+        "fluid_gain_bits": round(float(fluid_gain_bits), 3),
         "final_stats": cur_stats,
         "total_elapsed_s": round(time.perf_counter() - t_start, 3),
         "n_accepted_terms": len(composed.term_meta),
