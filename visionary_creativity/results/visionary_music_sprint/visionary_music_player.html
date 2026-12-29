@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visionary Music Composition Sprint — Concert Hall & Open-World Audit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; padding: 28px 20px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; text-align: center; color: #38bdf8; font-size: 1.75rem; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 26px; font-size: 0.95rem; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(490px, 1fr)); gap: 18px; }
+    .card {
+      background: #131c31; border: 1px solid #334155; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .card.vis { border-color: #0ea5e9; }
+    .card.ctrl { border-color: #475569; opacity: 0.92; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .title { font-size: 1.12rem; font-weight: 700; color: #e2e8f0; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .badge.vis { background: #0369a1; color: #e0f2fe; }
+    .badge.ctrl { background: #334155; color: #cbd5e1; }
+    .note { font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; }
+    audio { width: 100%; height: 38px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: #0b1120; padding: 10px; border-radius: 10px; border: 1px solid #1e293b;
+    }
+    .m { display: flex; flex-direction: column; }
+    .ml { font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; }
+    .mv { font-size: 0.92rem; font-weight: 700; color: #38bdf8; }
+    .mv.hi { color: #34d399; }
+    .links { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #94a3b8; }
+    a { color: #7dd3fc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .fig { margin-top: 28px; text-align: center; }
+    .fig img { max-width: 100%; border-radius: 12px; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Visionary Music Composition Sprint (Symbolic Multi-Voice &rarr; Studio Concert Audio)</h1>
+    <p class="sub">
+      4 Contrasting Visionary Mechanisms grounded in 250 years of Classical Music (1678&ndash;1957, 293 works) vs. Total-Average &amp; Random Controls.<br/>
+      Zero neural decoder gravity well &bull; Strict Level-2 Varied Thematic Recall (same head, altered tail) &bull; Open-World Anti-Fog Audit.
+    </p>
+    <div id="grid" class="grid"></div>
+    <div class="fig">
+      <h2 style="color:#7dd3fc;font-size:1.15rem;margin-bottom:12px;">Open-World Anti-Fog Frontier &amp; 16-Seed Exhaustion Dashboard</h2>
+      <img id="dashImg" alt="Visionary Music Audit Dashboard" />
+    </div>
+  </div>
+  <script>
+    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@visionary-creativity/visionary_creativity/results/visionary_music_sprint";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    const BASE = isLocal ? "." : CDN;
+    document.getElementById("dashImg").src = BASE + "/visionary_music_sprint_audit.png";
+    const items = [{"name": "A_SparseTabooHole_Canon", "title": "A SparseTabooHole Canon", "badge": "VISIONARY", "wav": "A_SparseTabooHole_Canon.wav", "mid": "A_SparseTabooHole_Canon.mid", "dur": 40.49, "vscore": 0.8168, "nov": 0.8246, "coh": 0.8091, "knn5": 1.9177, "copy6": 8.8, "vret": 1.0, "vl": 0.6795, "h_ent": 1.56, "breath": 3.652, "nearest": "Mozart", "note": "Inverts a SPARSE coherent set of 8 forbidden canonical harmonic holes + 8 fluent melodic holes (z <= -2.5, exp >= 5) into primary motifs, realized as a 2-voice Concert Piano canon + subtle String pillars with Level-2 varied recall."}, {"name": "B_CrossEra_BachDebussy_Bridge", "title": "B CrossEra BachDebussy Bridge", "badge": "VISIONARY", "wav": "B_CrossEra_BachDebussy_Bridge.wav", "mid": "B_CrossEra_BachDebussy_Bridge.mid", "dur": 35.01, "vscore": 0.7829, "nov": 0.8068, "coh": 0.7603, "knn5": 1.7304, "copy6": 6.6, "vret": 1.0, "vl": 0.5471, "h_ent": 1.524, "breath": 4.459, "nearest": "Vivaldi", "note": "Pairs historically anti-correlated grammars: Bach contrapuntal melodic flow x Debussy/Sibelius open-5th/augmented/suspended harmony boosted along PMI-negative cross-transitions. Piano + Harpsichord counterpoint + String pedal."}, {"name": "C_CrossLayer_PeakResidual_Split", "title": "C CrossLayer PeakResidual Split", "badge": "VISIONARY", "wav": "C_CrossLayer_PeakResidual_Split.wav", "mid": "C_CrossLayer_PeakResidual_Split.mid", "dur": 44.16, "vscore": 0.9442, "nov": 0.9743, "coh": 0.9159, "knn5": 8.6234, "copy6": 4.4, "vret": 1.0, "vl": 0.7371, "h_ent": 1.867, "breath": 4.188, "nearest": "Chopin", "note": "Debussy/Sibelius Cross-Layer Split: sharpens HARMONY onto 5 idiosyncratic taboo voicings (AUG/SUS/DYD/DY5/OCT) while purging canonical melodic cliches (z >= +2.8) into luminous non-optima residual flow with deep Nocturne breathing pauses."}, {"name": "D_Orthogonal_EigenWeighted", "title": "D Orthogonal EigenWeighted", "badge": "VISIONARY", "wav": "D_Orthogonal_EigenWeighted.wav", "mid": "D_Orthogonal_EigenWeighted.mid", "dur": 39.88, "vscore": 0.7614, "nov": 0.8124, "coh": 0.7164, "knn5": 1.6263, "copy6": 2.2, "vret": 1.0, "vl": 0.5881, "h_ent": 1.399, "breath": 3.52, "nearest": "Vivaldi", "note": "Tilts BOTH harmony and melody strictly along low-variance orthogonal PCA axes (PC 8..16) of the 293-work corpus, escaping all 10 historical composer centroids while preserving varied return & smooth voice-leading."}, {"name": "Ctrl_TotalAverage_Interp", "title": "Ctrl TotalAverage Interp", "badge": "CONTROL", "wav": "Ctrl_TotalAverage_Interp.wav", "mid": "Ctrl_TotalAverage_Interp.mid", "dur": 40.9, "vscore": 0.4668, "nov": 0.3253, "coh": 0.8265, "knn5": 1.1821, "copy6": 67.0, "vret": 1.0, "vl": 0.4366, "h_ent": 1.831, "breath": 3.52, "nearest": "Mozart", "note": "Control 1 (Elevator-Music / Centroid Fog): pure corpus-average Markov baseline with zero taboo inversion, zero PMI bridging, and zero orthogonal tilt."}, {"name": "Ctrl_RandomNotes", "title": "Ctrl RandomNotes", "badge": "CONTROL", "wav": "Ctrl_RandomNotes.wav", "mid": "Ctrl_RandomNotes.mid", "dur": 38.37, "vscore": 0.457, "nov": 0.8904, "coh": 0.3074, "knn5": 2.6607, "copy6": 9.9, "vret": 0.1302, "vl": 0.5421, "h_ent": 2.608, "breath": 1.164, "nearest": "Bach", "note": "Control 2 (Uniform Chaos): uniform random voicings and intervals with no thematic memory, voice-leading, or phrase breathing."}];
+    const g = document.getElementById("grid");
+    for (const it of items) {
+      const isVis = it.badge === "VISIONARY";
+      const c = document.createElement("div");
+      c.className = "card " + (isVis ? "vis" : "ctrl");
+      c.innerHTML = `
+        <div class="head">
+          <span class="title">${it.title} (${it.dur}s)</span>
+          <span class="badge ${isVis ? 'vis' : 'ctrl'}">${it.badge} &middot; V=${it.vscore.toFixed(3)}</span>
+        </div>
+        <div class="note">${it.note}</div>
+        <audio controls preload="metadata" src="${BASE}/audio/${it.wav}"></audio>
+        <div class="metrics">
+          <div class="m"><span class="ml">OOD kNN5 / Copy6</span><span class="mv">${it.knn5.toFixed(2)} / ${it.copy6}%</span></div>
+          <div class="m"><span class="ml">Varied Return</span><span class="mv hi">${it.vret.toFixed(2)}</span></div>
+          <div class="m"><span class="ml">Voice-Lead / Breath</span><span class="mv">${it.vl.toFixed(2)} / ${it.breath.toFixed(1)}&times;</span></div>
+          <div class="m"><span class="ml">Harm H(h|h-1)</span><span class="mv">${it.h_ent.toFixed(2)} b</span></div>
+        </div>
+        <div class="links">
+          <span>Nearest historical centroid: <strong>${it.nearest}</strong> &bull; Nov=${it.nov.toFixed(2)}, Coh=${it.coh.toFixed(2)}</span>
+          <span><a href="${BASE}/midi/${it.mid}" download>Download MIDI</a> &middot; <a href="${BASE}/audio/${it.wav}" download>WAV</a></span>
+        </div>
+      `;
+      g.appendChild(c);
+    }
+  </script>
+</body>
+</html>

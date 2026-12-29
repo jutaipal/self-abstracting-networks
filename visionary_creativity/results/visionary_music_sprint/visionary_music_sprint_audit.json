@@ -1,0 +1,287 @@
+{
+  "runtime_sec": 51.46,
+  "n_historical_works": 293,
+  "sparse_canon_harm_holes": [
+    [
+      [
+        "S1",
+        "AUG_SUS_THK",
+        "AUG_SUS_THK"
+      ],
+      -70.9
+    ],
+    [
+      [
+        "OCT",
+        "OCT",
+        "S1"
+      ],
+      -41.27
+    ],
+    [
+      [
+        "DY3",
+        "DY3",
+        "S1"
+      ],
+      -33.56
+    ],
+    [
+      [
+        "DY6",
+        "DY6",
+        "S1"
+      ],
+      -22.41
+    ],
+    [
+      [
+        "MIN3",
+        "MIN3",
+        "S1"
+      ],
+      -12.32
+    ],
+    [
+      [
+        "DOM7_DIM",
+        "DOM7_DIM",
+        "S1"
+      ],
+      -11.98
+    ]
+  ],
+  "sparse_canon_mel_holes": [
+    [
+      [
+        "SEMI-",
+        "STEP-",
+        "SEMI-"
+      ],
+      -23.92
+    ],
+    [
+      [
+        "STEP-",
+        "STEP-",
+        "STEP-"
+      ],
+      -20.77
+    ],
+    [
+      [
+        "STEP-",
+        "STEP+",
+        "STEP+"
+      ],
+      -16.67
+    ],
+    [
+      [
+        "SEMI-",
+        "SEMI+",
+        "SEMI+"
+      ],
+      -15.62
+    ],
+    [
+      [
+        "STEP+",
+        "SKIP-",
+        "SKIP-"
+      ],
+      -7.74
+    ]
+  ],
+  "pieces": [
+    {
+      "name": "A_SparseTabooHole_Canon",
+      "knn5_ood": 1.9177,
+      "nearest_composer": "Mozart",
+      "min_centroid_dist": 1.9103,
+      "copy6_rate": 0.0879,
+      "varied_return": 1.0,
+      "head_match": 1.0,
+      "tail_diff": 0.854,
+      "vl_smooth": 0.6795,
+      "breath_ratio": 3.652,
+      "harm_bigram_H": 1.56,
+      "ent_sweet_score": 0.8298,
+      "novelty": 0.8246,
+      "coherence": 0.8091,
+      "visionary_score": 0.8168,
+      "dur_sec": 40.49,
+      "bpm": 106.0,
+      "wav": "audio/A_SparseTabooHole_Canon.wav",
+      "midi": "midi/A_SparseTabooHole_Canon.mid"
+    },
+    {
+      "name": "B_CrossEra_BachDebussy_Bridge",
+      "knn5_ood": 1.7304,
+      "nearest_composer": "Vivaldi",
+      "min_centroid_dist": 1.735,
+      "copy6_rate": 0.0659,
+      "varied_return": 1.0,
+      "head_match": 1.0,
+      "tail_diff": 0.771,
+      "vl_smooth": 0.5471,
+      "breath_ratio": 4.459,
+      "harm_bigram_H": 1.524,
+      "ent_sweet_score": 0.8038,
+      "novelty": 0.8068,
+      "coherence": 0.7603,
+      "visionary_score": 0.7829,
+      "dur_sec": 35.01,
+      "bpm": 96.0,
+      "wav": "audio/B_CrossEra_BachDebussy_Bridge.wav",
+      "midi": "midi/B_CrossEra_BachDebussy_Bridge.mid"
+    },
+    {
+      "name": "C_CrossLayer_PeakResidual_Split",
+      "knn5_ood": 8.6234,
+      "nearest_composer": "Chopin",
+      "min_centroid_dist": 8.8537,
+      "copy6_rate": 0.044,
+      "varied_return": 1.0,
+      "head_match": 1.0,
+      "tail_diff": 0.938,
+      "vl_smooth": 0.7371,
+      "breath_ratio": 4.188,
+      "harm_bigram_H": 1.867,
+      "ent_sweet_score": 0.983,
+      "novelty": 0.9743,
+      "coherence": 0.9159,
+      "visionary_score": 0.9442,
+      "dur_sec": 44.16,
+      "bpm": 104.0,
+      "wav": "audio/C_CrossLayer_PeakResidual_Split.wav",
+      "midi": "midi/C_CrossLayer_PeakResidual_Split.mid"
+    },
+    {
+      "name": "D_Orthogonal_EigenWeighted",
+      "knn5_ood": 1.6263,
+      "nearest_composer": "Vivaldi",
+      "min_centroid_dist": 1.6572,
+      "copy6_rate": 0.022,
+      "varied_return": 1.0,
+      "head_match": 1.0,
+      "tail_diff": 0.708,
+      "vl_smooth": 0.5881,
+      "breath_ratio": 3.52,
+      "harm_bigram_H": 1.399,
+      "ent_sweet_score": 0.7056,
+      "novelty": 0.8124,
+      "coherence": 0.7164,
+      "visionary_score": 0.7614,
+      "dur_sec": 39.88,
+      "bpm": 106.0,
+      "wav": "audio/D_Orthogonal_EigenWeighted.wav",
+      "midi": "midi/D_Orthogonal_EigenWeighted.mid"
+    },
+    {
+      "name": "Ctrl_TotalAverage_Interp",
+      "knn5_ood": 1.1821,
+      "nearest_composer": "Mozart",
+      "min_centroid_dist": 1.1488,
+      "copy6_rate": 0.6703,
+      "varied_return": 1.0,
+      "head_match": 1.0,
+      "tail_diff": 0.875,
+      "vl_smooth": 0.4366,
+      "breath_ratio": 3.52,
+      "harm_bigram_H": 1.831,
+      "ent_sweet_score": 0.9728,
+      "novelty": 0.3253,
+      "coherence": 0.8265,
+      "visionary_score": 0.4668,
+      "dur_sec": 40.9,
+      "bpm": 104.0,
+      "wav": "audio/Ctrl_TotalAverage_Interp.wav",
+      "midi": "midi/Ctrl_TotalAverage_Interp.mid"
+    },
+    {
+      "name": "Ctrl_RandomNotes",
+      "knn5_ood": 2.6607,
+      "nearest_composer": "Bach",
+      "min_centroid_dist": 2.7747,
+      "copy6_rate": 0.0989,
+      "varied_return": 0.1302,
+      "head_match": 0.104,
+      "tail_diff": 0.917,
+      "vl_smooth": 0.5421,
+      "breath_ratio": 1.164,
+      "harm_bigram_H": 2.608,
+      "ent_sweet_score": 0.7002,
+      "novelty": 0.8904,
+      "coherence": 0.3074,
+      "visionary_score": 0.457,
+      "dur_sec": 38.37,
+      "bpm": 104.0,
+      "wav": "audio/Ctrl_RandomNotes.wav",
+      "midi": "midi/Ctrl_RandomNotes.mid"
+    }
+  ],
+  "exhaustion_16seed": {
+    "operator_name": "C_CrossLayer_PeakResidual_Split",
+    "n_seeds": 16,
+    "marg_novelty_curve": [
+      15.0511,
+      10.7773,
+      9.4202,
+      5.6167,
+      6.5296,
+      5.8199,
+      2.9214,
+      5.3054,
+      3.4508,
+      2.7576,
+      5.2107,
+      2.4685,
+      6.171,
+      6.6015,
+      2.5591
+    ],
+    "ood_knn5_curve": [
+      10.9907,
+      10.0103,
+      2.7919,
+      13.3896,
+      7.5871,
+      6.1925,
+      10.9167,
+      3.5141,
+      4.2074,
+      2.116,
+      2.2446,
+      9.3027,
+      2.464,
+      10.7293,
+      11.0779,
+      2.8063
+    ],
+    "coherence_curve": [
+      0.9124,
+      0.8214,
+      0.8351,
+      0.9218,
+      0.8218,
+      0.8493,
+      0.8814,
+      0.8749,
+      0.89,
+      0.876,
+      0.9097,
+      0.8619,
+      0.8647,
+      0.8806,
+      0.8953,
+      0.815
+    ],
+    "mean_marg_novelty": 6.0441,
+    "retention_end_vs_start": 0.4356,
+    "n_collisions": 0,
+    "mean_ood_knn5": 6.8963,
+    "mean_coherence": 0.8695,
+    "mean_copy6": 0.0343
+  }
+}
