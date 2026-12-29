@@ -1,0 +1,373 @@
+{
+  "runtime_sec": 28.0,
+  "caller_auc_vis_vs_rest": 0.9867,
+  "caller_auc_vis_vs_slop": 1.0,
+  "category_means": {
+    "VISIONARY_SURVIVOR": 85.9,
+    "FAILED_BUD": 39.14,
+    "GENERIC_SLOP": 39.76,
+    "TIMID_DERIVATIVE": 53.84
+  },
+  "items": {
+    "V01": {
+      "code": "V01",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_11fold_cosmos",
+      "description": "Fresh Zero-NN 5M-ray caustic x 11-fold quasicrystal lens",
+      "caller": {
+        "visionarity_pct": 88.4,
+        "verdict": "VISIONARY",
+        "raw_score": 0.81,
+        "ur_knn5": 1.185,
+        "ur_taboo": 0.574,
+        "fg_tension": 0.894,
+        "clutter": 0.122,
+        "slope_1f": 2.6,
+        "neon_slop_frac": 0.004,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V02": {
+      "code": "V02",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_beach_postcard",
+      "description": "Timid stock/clich\u00e9: timid_beach_postcard",
+      "caller": {
+        "visionarity_pct": 52.0,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4739,
+        "ur_knn5": 0.668,
+        "ur_taboo": -0.598,
+        "fg_tension": 0.476,
+        "clutter": 0.445,
+        "slope_1f": 1.93,
+        "neon_slop_frac": 0.104,
+        "chroma_discipline": 0.991
+      }
+    },
+    "V03": {
+      "code": "V03",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "latent_scale_bifurcation",
+      "description": "Zero-bolt-on latent scale-space bifurcation still life",
+      "caller": {
+        "visionarity_pct": 76.1,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6597,
+        "ur_knn5": 0.791,
+        "ur_taboo": 0.311,
+        "fg_tension": 0.764,
+        "clutter": 0.12,
+        "slope_1f": 3.02,
+        "neon_slop_frac": 0.16,
+        "chroma_discipline": 0.868
+      }
+    },
+    "V04": {
+      "code": "V04",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_chrome_orb",
+      "description": "Generic AI slop: slop_chrome_orb",
+      "caller": {
+        "visionarity_pct": 52.9,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4803,
+        "ur_knn5": 1.042,
+        "ur_taboo": -0.97,
+        "fg_tension": 0.343,
+        "clutter": 0.521,
+        "slope_1f": 1.51,
+        "neon_slop_frac": 0.035,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V05": {
+      "code": "V05",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_mountain_lake",
+      "description": "Timid stock/clich\u00e9: timid_mountain_lake",
+      "caller": {
+        "visionarity_pct": 48.9,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4522,
+        "ur_knn5": 0.796,
+        "ur_taboo": -0.909,
+        "fg_tension": 0.327,
+        "clutter": 0.529,
+        "slope_1f": 2.01,
+        "neon_slop_frac": 0.09,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V06": {
+      "code": "V06",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_scifi_portal",
+      "description": "Generic AI slop: slop_scifi_portal",
+      "caller": {
+        "visionarity_pct": 38.6,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.3797,
+        "ur_knn5": 0.611,
+        "ur_taboo": -0.953,
+        "fg_tension": 0.336,
+        "clutter": 0.592,
+        "slope_1f": 1.81,
+        "neon_slop_frac": 0.023,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V07": {
+      "code": "V07",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_pastel_flowers",
+      "description": "Timid stock/clich\u00e9: timid_pastel_flowers",
+      "caller": {
+        "visionarity_pct": 42.6,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4086,
+        "ur_knn5": 0.677,
+        "ur_taboo": -0.91,
+        "fg_tension": 0.314,
+        "clutter": 0.534,
+        "slope_1f": 1.78,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V08": {
+      "code": "V08",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_fairy_castle",
+      "description": "Generic AI slop: slop_fairy_castle",
+      "caller": {
+        "visionarity_pct": 37.4,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3715,
+        "ur_knn5": 0.625,
+        "ur_taboo": -0.957,
+        "fg_tension": 0.281,
+        "clutter": 0.565,
+        "slope_1f": 1.98,
+        "neon_slop_frac": 0.168,
+        "chroma_discipline": 0.85
+      }
+    },
+    "V09": {
+      "code": "V09",
+      "category": "FAILED_BUD",
+      "subtype": "vae_chroma_leak_bud",
+      "description": "Failed bud: VAE chroma-channel [2,3] neon green-magenta leak",
+      "caller": {
+        "visionarity_pct": 56.5,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.5051,
+        "ur_knn5": 0.735,
+        "ur_taboo": -0.537,
+        "fg_tension": 0.43,
+        "clutter": 0.107,
+        "slope_1f": 2.89,
+        "neon_slop_frac": 0.199,
+        "chroma_discipline": 0.783
+      }
+    },
+    "V10": {
+      "code": "V10",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_sdf_calligraphy",
+      "description": "Fresh Zero-NN sharp SDF taboo calligraphy shock",
+      "caller": {
+        "visionarity_pct": 93.6,
+        "verdict": "VISIONARY",
+        "raw_score": 0.9225,
+        "ur_knn5": 1.457,
+        "ur_taboo": 1.91,
+        "fg_tension": 0.837,
+        "clutter": 0.188,
+        "slope_1f": 2.33,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V11": {
+      "code": "V11",
+      "category": "FAILED_BUD",
+      "subtype": "flat_wallpaper_bud",
+      "description": "Failed bud: uniform high-freq 5-fold burlap wallpaper (no figure-ground)",
+      "caller": {
+        "visionarity_pct": 13.9,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.1453,
+        "ur_knn5": 1.575,
+        "ur_taboo": -0.913,
+        "fg_tension": 0.025,
+        "clutter": 0.793,
+        "slope_1f": -0.35,
+        "neon_slop_frac": 0.199,
+        "chroma_discipline": 0.783
+      }
+    },
+    "V12": {
+      "code": "V12",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_coffee_mug",
+      "description": "Timid stock/clich\u00e9: timid_coffee_mug",
+      "caller": {
+        "visionarity_pct": 45.8,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4311,
+        "ur_knn5": 0.716,
+        "ur_taboo": -0.965,
+        "fg_tension": 0.32,
+        "clutter": 0.541,
+        "slope_1f": 2.12,
+        "neon_slop_frac": 0.003,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V13": {
+      "code": "V13",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_neon_wolf",
+      "description": "Generic AI slop: slop_neon_wolf",
+      "caller": {
+        "visionarity_pct": 35.9,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3599,
+        "ur_knn5": 0.759,
+        "ur_taboo": -0.969,
+        "fg_tension": 0.215,
+        "clutter": 0.626,
+        "slope_1f": 2.34,
+        "neon_slop_frac": 0.266,
+        "chroma_discipline": 0.634
+      }
+    },
+    "V14": {
+      "code": "V14",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_stock_apple",
+      "description": "Timid stock/clich\u00e9: timid_stock_apple",
+      "caller": {
+        "visionarity_pct": 79.9,
+        "verdict": "VISIONARY",
+        "raw_score": 0.698,
+        "ur_knn5": 0.743,
+        "ur_taboo": 0.553,
+        "fg_tension": 0.879,
+        "clutter": 0.1,
+        "slope_1f": 3.05,
+        "neon_slop_frac": 0.011,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V15": {
+      "code": "V15",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_neon_lotus",
+      "description": "Generic AI slop: slop_neon_lotus",
+      "caller": {
+        "visionarity_pct": 34.0,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3458,
+        "ur_knn5": 0.653,
+        "ur_taboo": -0.949,
+        "fg_tension": 0.256,
+        "clutter": 0.606,
+        "slope_1f": 1.63,
+        "neon_slop_frac": 0.169,
+        "chroma_discipline": 0.849
+      }
+    },
+    "V16": {
+      "code": "V16",
+      "category": "FAILED_BUD",
+      "subtype": "muddy_fog_bud",
+      "description": "Failed bud: soft blurry low-contrast gradient fog",
+      "caller": {
+        "visionarity_pct": 66.5,
+        "verdict": "VISIONARY",
+        "raw_score": 0.5784,
+        "ur_knn5": 1.229,
+        "ur_taboo": -0.895,
+        "fg_tension": 0.469,
+        "clutter": 0.0,
+        "slope_1f": 2.88,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V17": {
+      "code": "V17",
+      "category": "FAILED_BUD",
+      "subtype": "rube_goldberg_bolton_bud",
+      "description": "Failed bud: busy bolt-on Rube Goldberg sticker diagram",
+      "caller": {
+        "visionarity_pct": 39.2,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.3841,
+        "ur_knn5": 0.617,
+        "ur_taboo": -0.782,
+        "fg_tension": 0.341,
+        "clutter": 0.576,
+        "slope_1f": 1.74,
+        "neon_slop_frac": 0.077,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V18": {
+      "code": "V18",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_symplectic_caustic",
+      "description": "Fresh 3.5M-ray broken-symplectic glacier caustic",
+      "caller": {
+        "visionarity_pct": 81.7,
+        "verdict": "VISIONARY",
+        "raw_score": 0.7181,
+        "ur_knn5": 0.979,
+        "ur_taboo": 0.0,
+        "fg_tension": 0.8,
+        "clutter": 0.107,
+        "slope_1f": 2.83,
+        "neon_slop_frac": 0.002,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V19": {
+      "code": "V19",
+      "category": "FAILED_BUD",
+      "subtype": "cluttered_latent_echo_bud",
+      "description": "Failed bud: over-cluttered latent inversion echo",
+      "caller": {
+        "visionarity_pct": 19.6,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.2163,
+        "ur_knn5": 1.099,
+        "ur_taboo": -0.078,
+        "fg_tension": 0.496,
+        "clutter": 0.502,
+        "slope_1f": 1.05,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      }
+    },
+    "V20": {
+      "code": "V20",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "latent_over_abstract_sculpture",
+      "description": "Zero-bolt-on 3-token VAE over-abstraction marble shock",
+      "caller": {
+        "visionarity_pct": 89.7,
+        "verdict": "VISIONARY",
+        "raw_score": 0.8323,
+        "ur_knn5": 1.438,
+        "ur_taboo": 0.926,
+        "fg_tension": 0.805,
+        "clutter": 0.271,
+        "slope_1f": 2.1,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      }
+    }
+  }
+}
