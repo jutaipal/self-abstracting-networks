@@ -16,10 +16,25 @@ Also implements bounded 2-step Expand -> Contract (or Pair-Emerge) moves to esca
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
+
+
+def kraft_weight(t: int) -> float:
+    """Universal telescoping Kraft weight w_t = 1 / (t * (t + 1)), sum_{t>=1} w_t = 1."""
+    t_i = max(int(t), 1)
+    return 1.0 / float(t_i * (t_i + 1))
+
+
+def kraft_selection_bits(n_candidates: int, round_step: int, alpha: float = 0.05) -> float:
+    """Exact anytime Telescoping Kraft selection surcharge in TOTAL bits:
+        s_t = log2(2 * M_t / (alpha * w_t)),  w_t = 1 / (t * (t + 1)).
+    Guarantees anytime FWER <= alpha across unbounded adaptive ASE cycles.
+    """
+    return math.log2(2.0 * max(int(n_candidates), 1) / max(float(alpha) * kraft_weight(round_step), 1e-12))
 
 
 @dataclass
@@ -35,6 +50,7 @@ class GateDecision:
     new_model_bits: float
     description: str
     new_model: Optional[GenerativeModel] = None
+    required_margin_bits: float = 0.0
 
 
 def apply_proposal_to_rules(
@@ -61,13 +77,17 @@ def evaluate_proposal_mdl_gate(
     rng: np.random.Generator,
     selection_margin_bits: float = 0.5,
     allow_equal_nll_compression: bool = True,
+    gate_mode: str = "fixed",  # "fixed" (legacy) | "kraft" (anytime Telescoping Kraft Guard)
+    n_candidates_screened: int = 1,
+    round_step: int = 1,
+    kraft_alpha: float = 0.05,
 ) -> GateDecision:
     """Fit the proposed rule set strictly at natural frequencies on train_samples,
     then evaluate held-out Two-Part MDL L(M) + L(D_val | M) on val_samples.
 
-    A proposal is accepted if:
-      new_mdl_bits < old_mdl_bits - selection_margin_bits
-    (or for pure compression ops 'disappear'/'merge', if new_mdl_bits < old_mdl_bits - 0.1).
+    For compression ops ('disappear', 'merge'), uses margin 0.1 bits (no false-discovery
+    inflation). For expansion ops, `gate_mode="kraft"` enforces the anytime Telescoping
+    Kraft surcharge `log2(2 * M_t / (alpha * w_t))` on held-out total MDL gain.
     """
     old_rules = current_model.get_rules()
     new_rules = apply_proposal_to_rules(old_rules, proposal)
@@ -82,7 +102,15 @@ def evaluate_proposal_mdl_gate(
     new_mdl = new_model_bits + new_val_nll
     delta = new_mdl - old_mdl
 
-    margin = 0.1 if (allow_equal_nll_compression and proposal.op in ("disappear", "merge")) else selection_margin_bits
+    if allow_equal_nll_compression and proposal.op in ("disappear", "merge"):
+        margin = 0.1
+    elif gate_mode == "kraft":
+        margin = max(
+            float(selection_margin_bits),
+            kraft_selection_bits(n_candidates_screened, round_step, alpha=kraft_alpha),
+        )
+    else:
+        margin = float(selection_margin_bits)
     accepted = bool(delta < -margin)
 
     desc = proposal.reason or f"{proposal.op}: +{len(proposal.add_rules)} -{len(proposal.remove_rule_ids)}"
@@ -98,6 +126,7 @@ def evaluate_proposal_mdl_gate(
         new_model_bits=float(new_model_bits),
         description=desc,
         new_model=new_model if accepted else None,
+        required_margin_bits=float(margin),
     )
 
 

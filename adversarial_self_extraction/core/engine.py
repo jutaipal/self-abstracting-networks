@@ -54,6 +54,8 @@ class ASEConfig:
     top_k_emerge_test: int = 8
     max_rules_added_per_cycle: int = 3
     selection_margin_bits: float = 1.0
+    gate_mode: str = "kraft"              # "kraft" (anytime Telescoping Kraft Guard) | "fixed" (legacy)
+    kraft_alpha: float = 0.05
     enable_two_sided: bool = True         # ablation switch: negative/underrepresented rules
     enable_compression: bool = True       # ablation switch: merge & disappear moves
     enable_fragment: bool = True          # ablation switch: fragment & specialise moves
@@ -128,6 +130,7 @@ class AdversarialSelfExtractor:
         history: List[CycleRecord] = []
         lifecycle_counts = {"emerge": 0, "emerge_neg": 0, "fragment": 0, "specialise": 0, "merge": 0, "disappear": 0, "pair_emerge": 0}
         stop_reason = "max_cycles"
+        gate_round_step = 0
 
         if self.cfg.verbose:
             print(
@@ -252,12 +255,19 @@ class AdversarialSelfExtractor:
             tested_near_ties: List[Tuple[float, GenerativeModel]] = []
             curr_mdl_ref = model.total_mdl_bits(val_samples)
 
+            m_screened = max(1, len(scored_props))
             for prop in scored_props[: self.cfg.top_k_emerge_test]:
                 if added_this_cycle >= self.cfg.max_rules_added_per_cycle:
                     break
+                gate_round_step += 1
                 dec = evaluate_proposal_mdl_gate(
                     self.adapter, model, prop, train_samples, val_samples,
-                    rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                    rng=rng,
+                    selection_margin_bits=self.cfg.selection_margin_bits,
+                    gate_mode=self.cfg.gate_mode,
+                    n_candidates_screened=m_screened,
+                    round_step=gate_round_step,
+                    kraft_alpha=self.cfg.kraft_alpha,
                 )
                 if dec.accepted and dec.new_model is not None:
                     model = dec.new_model
@@ -296,9 +306,15 @@ class AdversarialSelfExtractor:
                             add_rules=[r1, r2],
                             reason=f"2-step pair_emerge: {r1.rule_id} + {r2.rule_id}",
                         )
+                        gate_round_step += 1
                         dec = evaluate_proposal_mdl_gate(
                             self.adapter, model, pair_prop, train_samples, val_samples,
-                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                            rng=rng,
+                            selection_margin_bits=self.cfg.selection_margin_bits,
+                            gate_mode=self.cfg.gate_mode,
+                            n_candidates_screened=max(1, len(pair_cands) * (len(pair_cands) - 1) // 2),
+                            round_step=gate_round_step,
+                            kraft_alpha=self.cfg.kraft_alpha,
                         )
                         if dec.accepted and dec.new_model is not None:
                             model = dec.new_model
@@ -323,9 +339,15 @@ class AdversarialSelfExtractor:
                         cycle=cycle, rng=rng,
                     )
                     for fprop in frag_props[:3]:
+                        gate_round_step += 1
                         dec = evaluate_proposal_mdl_gate(
                             self.adapter, model, fprop, train_samples, val_samples,
-                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                            rng=rng,
+                            selection_margin_bits=self.cfg.selection_margin_bits,
+                            gate_mode=self.cfg.gate_mode,
+                            n_candidates_screened=max(1, len(frag_props)),
+                            round_step=gate_round_step,
+                            kraft_alpha=self.cfg.kraft_alpha,
                         )
                         if dec.accepted and dec.new_model is not None:
                             model = dec.new_model
