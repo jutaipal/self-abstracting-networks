@@ -1,0 +1,44 @@
+{
+  "runtime_sec": 3.5,
+  "bpm": 104,
+  "key": "D Minor Blues \u00d7 D Harmonic Minor",
+  "naturalness_audit": {
+    "OLD Track AM (Double-Distorted Metal Solo)": {
+      "harsh_fizz_gt4khz_pct": 4.88,
+      "warm_vocal_mid_pct": 74.6,
+      "dyn_breathing_cv": 0.071,
+      "solo_rest_pct": 0.0
+    },
+    "01_naked_guitar": {
+      "harsh_fizz_gt4khz_pct": 0.49,
+      "warm_vocal_mid_pct": 79.8,
+      "dyn_breathing_cv": 0.496,
+      "solo_rest_pct": 48.8
+    },
+    "02_guitar_plus_bass": {
+      "harsh_fizz_gt4khz_pct": 0.43,
+      "warm_vocal_mid_pct": 72.5,
+      "dyn_breathing_cv": 0.403,
+      "solo_rest_pct": 48.8
+    },
+    "03_full_blues_rock_band": {
+      "harsh_fizz_gt4khz_pct": 2.51,
+      "warm_vocal_mid_pct": 33.5,
+      "dyn_breathing_cv": 0.296,
+      "solo_rest_pct": 48.8
+    },
+    "04_piano_ballad_mix": {
+      "harsh_fizz_gt4khz_pct": 1.41,
+      "warm_vocal_mid_pct": 46.5,
+      "dyn_breathing_cv": 0.341,
+      "solo_rest_pct": 48.8
+    }
+  },
+  "tracks": {
+    "01_naked_guitar": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_an_bluesy_yngwie_solo_results/mixes/01_bluesy_yngwie_solo_naked_guitar.wav",
+    "02_guitar_plus_bass": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_an_bluesy_yngwie_solo_results/mixes/02_bluesy_yngwie_solo_plus_bass.wav",
+    "03_full_blues_rock_band": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_an_bluesy_yngwie_solo_results/mixes/03_bluesy_yngwie_solo_full_blues_rock_band.wav",
+    "04_piano_ballad_mix": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_an_bluesy_yngwie_solo_results/mixes/04_bluesy_yngwie_solo_piano_ballad_mix.wav",
+    "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_an_bluesy_yngwie_solo_results/mixes/03_bluesy_yngwie_solo_full_blues_rock_band.mid"
+  }
+}
