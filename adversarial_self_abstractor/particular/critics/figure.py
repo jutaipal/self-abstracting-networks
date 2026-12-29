@@ -1,5 +1,6 @@
 """Rebuild the optional SVG with Matplotlib. Intervals resample whole seeds."""
 import csv
+from pathlib import Path
 import numpy as np
 import matplotlib as mpl
 mpl.use('Agg')
@@ -33,3 +34,6 @@ for i, (ax, case, title) in enumerate(zip(axs, ['inside','outside','cross'],
     ax.set_xlabel('Test AUROC',fontsize=14)
 fig.savefig('routes.svg',metadata={'Date':None})
 fig.savefig('preview.png',dpi=85)
+# Matplotlib leaves blank characters at path line breaks.
+svg = Path('routes.svg')
+svg.write_text(''.join(line.rstrip()+'\n' for line in svg.read_text().splitlines()))
