@@ -512,9 +512,25 @@ class CausalFeatureKeeper:
         alpha: float = 0.05,
         min_count: int = 20,
         prune_tol: float = 0.02,
+        init_confounder: str = "composition",
         seed: int = 0,
     ) -> "CausalFeatureKeeper":
-        """Peel causal laws via exact conditional Feature-Keeper conformal CMI + Joint Back-Solve."""
+        """Peel causal laws via exact conditional Feature-Keeper conformal CMI + Joint Back-Solve.
+
+        Parameters
+        ----------
+        init_confounder : {'composition', 'dinucleotide', 'none'}, default 'composition'
+            Initial background structure kept in Q_0 before Layer-1 discovery:
+            - ``'composition'`` (default): empirical unigram token prior.
+            - ``'dinucleotide'``: pre-seeds all observed lag-1 transitions (``t-1=a -> b``)
+              into Q_0 (matching `motifscan`'s dinucleotide feature-keeper null) so Layer 1
+              screens strictly for excess beyond lag-1 / dinucleotide transitions.
+            - ``'none'``: uniform base prior (zero initial bias).
+        """
+        if init_confounder not in ("composition", "dinucleotide", "none"):
+            raise ValueError(
+                f"Unknown init_confounder={init_confounder!r}; expected 'composition', 'dinucleotide', or 'none'"
+            )
         ctx_tr, y_tr = self._flatten_contexts(seqs_tr)
         N = len(y_tr)
         ar = np.arange(N)
@@ -522,12 +538,32 @@ class CausalFeatureKeeper:
         n_cond = len(cond_list)
         cost_mat = np.broadcast_to(np.asarray(cond_costs, dtype=np.float64)[:, None], (n_cond, self.V))
 
-        # Initialize Q_0 (base prior)
+        # Initialize Q_0 according to `init_confounder`
         self.rules = []
-        self.weights, self.bias = self._joint_back_solve(ctx_tr, y_tr, [])
+        active_keys: Set[Tuple[int, int]] = set()
+        if init_confounder == "none":
+            self.weights = np.zeros(0, dtype=np.float64)
+            self.bias = np.zeros(self.V, dtype=np.float64)
+        elif init_confounder == "dinucleotide":
+            for ci, cond in enumerate(cond_list):
+                if len(cond) == 1 and cond[0][0] == 1:
+                    for tc in range(self.V):
+                        self.rules.append(
+                            CausalRule(
+                                conds=cond,
+                                target=tc,
+                                name=f"confounder:{cond_names[ci]}->{self.token_names[tc]}",
+                                cost_bits=0.0,
+                            )
+                        )
+                        active_keys.add((ci, tc))
+            self.weights, self.bias = self._joint_back_solve(ctx_tr, y_tr, self.rules)
+        else:
+            self.weights, self.bias = self._joint_back_solve(ctx_tr, y_tr, [])
+
+        n_confounder_rules = len(self.rules)
         self.history = []
         self.stop_reason = "max_layers_reached"
-        active_keys: Set[Tuple[int, int]] = set()
         best_va_nll = self.nll_bits_per_symbol(seqs_va) if seqs_va is not None else math.inf
 
         Y_oh = np.zeros((N, self.V), dtype=np.float64)
@@ -595,10 +631,13 @@ class CausalFeatureKeeper:
             cand_rules = self.rules + new_rules
             cand_w, cand_b = self._joint_back_solve(ctx_tr, y_tr, cand_rules)
 
-            # Explaining-away pruning
+            # Explaining-away pruning (never prune protected Q_0 confounder rules)
             n_pruned = 0
-            if prune_tol > 0.0 and len(cand_rules) > per_layer_k:
-                keep = [j for j in range(len(cand_rules)) if abs(cand_w[j]) >= prune_tol]
+            if prune_tol > 0.0 and len(cand_rules) > n_confounder_rules + per_layer_k:
+                keep = [
+                    j for j in range(len(cand_rules))
+                    if j < n_confounder_rules or abs(cand_w[j]) >= prune_tol
+                ]
                 n_pruned = len(cand_rules) - len(keep)
                 if n_pruned > 0 and keep:
                     cand_rules = [cand_rules[j] for j in keep]

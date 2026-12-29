@@ -116,6 +116,15 @@ def test_causal_feature_keeper_sequence_and_null():
     )
     assert len(fk_null.rules) == 0
 
+    # Dinucleotide confounder Q_0 keeps lag-1 (A->G) in Q_0 and isolates ONLY lag-3 (C...C) on Layer 1!
+    fk_di = CausalFeatureKeeper(
+        vocab_size=V, token_names=("A", "C", "G", "T"),
+        single_lags=(1, 2, 3, 4), pair_lags=((1, 2), (1, 3)),
+    ).fit(seqs_tr, seqs_va=seqs_va, max_layers=4, per_layer_k=2, n_null=39, init_confounder="dinucleotide", seed=123)
+    discovered_non_conf = [r.name for r in fk_di.rules if not r.name.startswith("confounder:")]
+    assert "t-3=C->C" in discovered_non_conf, f"Missed lag-3 rule beyond dinucleotide Q_0: {discovered_non_conf}"
+    assert "t-1=A->G" not in discovered_non_conf, "Lag-1 transition should already be kept in dinucleotide Q_0"
+
 
 def test_feature_keeper_proposer_bridge():
     """Tests supervised FeatureKeeperProposerBridge for regression + rare-class binary."""
