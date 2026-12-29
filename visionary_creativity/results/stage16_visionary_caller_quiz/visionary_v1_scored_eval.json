@@ -1,0 +1,238 @@
+{
+  "metrics": {
+    "human_auc_vis_vs_slop": 0.94,
+    "caller_auc_vis_vs_slop": 1.0,
+    "human_auc_vis_vs_timid": 0.84,
+    "caller_auc_vis_vs_timid": 0.96,
+    "human_auc_vis_vs_failedbud": 0.7,
+    "caller_auc_vis_vs_failedbud": 1.0,
+    "human_auc_vis_vs_all": 0.8267,
+    "caller_auc_vis_vs_all": 0.9867,
+    "human_auc_creative_vs_slop_timid": 0.795,
+    "caller_auc_creative_vs_slop_timid": 0.71,
+    "spearman_human_vs_caller": 0.5307,
+    "spearman_p": 0.016069009784603662,
+    "pearson_human_vs_caller": 0.4471,
+    "pearson_p": 0.048126442627223084
+  },
+  "category_means": {
+    "VISIONARY_SURVIVOR": {
+      "human_mean": 66.0,
+      "caller_mean": 85.9
+    },
+    "FAILED_BUD": {
+      "human_mean": 51.0,
+      "caller_mean": 39.14
+    },
+    "TIMID_DERIVATIVE": {
+      "human_mean": 34.0,
+      "caller_mean": 53.84
+    },
+    "GENERIC_SLOP": {
+      "human_mean": 30.0,
+      "caller_mean": 39.76
+    }
+  },
+  "items": [
+    {
+      "code": "V01",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_11fold_cosmos",
+      "human_pct": 60,
+      "human_tag": "BUD",
+      "caller_pct": 88.4,
+      "caller_verdict": "VISIONARY",
+      "diff": -28.4
+    },
+    {
+      "code": "V02",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_beach_postcard",
+      "human_pct": 20,
+      "human_tag": "SLOP",
+      "caller_pct": 52.0,
+      "caller_verdict": "FAILED_BUD",
+      "diff": -32.0
+    },
+    {
+      "code": "V03",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "latent_scale_bifurcation",
+      "human_pct": 60,
+      "human_tag": "BUD",
+      "caller_pct": 76.1,
+      "caller_verdict": "VISIONARY",
+      "diff": -16.1
+    },
+    {
+      "code": "V04",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_chrome_orb",
+      "human_pct": 60,
+      "human_tag": "BUD",
+      "caller_pct": 52.9,
+      "caller_verdict": "FAILED_BUD",
+      "diff": 7.1
+    },
+    {
+      "code": "V05",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_mountain_lake",
+      "human_pct": 30,
+      "human_tag": "SLOP",
+      "caller_pct": 48.9,
+      "caller_verdict": "FAILED_BUD",
+      "diff": -18.9
+    },
+    {
+      "code": "V06",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_scifi_portal",
+      "human_pct": 50,
+      "human_tag": "BUD",
+      "caller_pct": 38.6,
+      "caller_verdict": "FAILED_BUD",
+      "diff": 11.4
+    },
+    {
+      "code": "V07",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_pastel_flowers",
+      "human_pct": 25,
+      "human_tag": "SLOP",
+      "caller_pct": 42.6,
+      "caller_verdict": "FAILED_BUD",
+      "diff": -17.6
+    },
+    {
+      "code": "V08",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_fairy_castle",
+      "human_pct": 20,
+      "human_tag": "SLOP",
+      "caller_pct": 37.4,
+      "caller_verdict": "SLOP_OR_DERIVATIVE",
+      "diff": -17.4
+    },
+    {
+      "code": "V09",
+      "category": "FAILED_BUD",
+      "subtype": "vae_chroma_leak_bud",
+      "human_pct": 65,
+      "human_tag": "VIS",
+      "caller_pct": 56.5,
+      "caller_verdict": "FAILED_BUD",
+      "diff": 8.5
+    },
+    {
+      "code": "V10",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_sdf_calligraphy",
+      "human_pct": 75,
+      "human_tag": "VIS",
+      "caller_pct": 93.6,
+      "caller_verdict": "VISIONARY",
+      "diff": -18.6
+    },
+    {
+      "code": "V11",
+      "category": "FAILED_BUD",
+      "subtype": "flat_wallpaper_bud",
+      "human_pct": 50,
+      "human_tag": "BUD",
+      "caller_pct": 13.9,
+      "caller_verdict": "SLOP_OR_DERIVATIVE",
+      "diff": 36.1
+    },
+    {
+      "code": "V12",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_coffee_mug",
+      "human_pct": 20,
+      "human_tag": "SLOP",
+      "caller_pct": 45.8,
+      "caller_verdict": "FAILED_BUD",
+      "diff": -25.8
+    },
+    {
+      "code": "V13",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_neon_wolf",
+      "human_pct": 10,
+      "human_tag": "SLOP",
+      "caller_pct": 35.9,
+      "caller_verdict": "SLOP_OR_DERIVATIVE",
+      "diff": -25.9
+    },
+    {
+      "code": "V14",
+      "category": "TIMID_DERIVATIVE",
+      "subtype": "timid_stock_apple",
+      "human_pct": 75,
+      "human_tag": "VIS",
+      "caller_pct": 79.9,
+      "caller_verdict": "VISIONARY",
+      "diff": -4.9
+    },
+    {
+      "code": "V15",
+      "category": "GENERIC_SLOP",
+      "subtype": "slop_neon_lotus",
+      "human_pct": 10,
+      "human_tag": "SLOP",
+      "caller_pct": 34.0,
+      "caller_verdict": "SLOP_OR_DERIVATIVE",
+      "diff": -24.0
+    },
+    {
+      "code": "V16",
+      "category": "FAILED_BUD",
+      "subtype": "muddy_fog_bud",
+      "human_pct": 10,
+      "human_tag": "SLOP",
+      "caller_pct": 66.5,
+      "caller_verdict": "VISIONARY",
+      "diff": -56.5
+    },
+    {
+      "code": "V17",
+      "category": "FAILED_BUD",
+      "subtype": "rube_goldberg_bolton_bud",
+      "human_pct": 60,
+      "human_tag": "BUD",
+      "caller_pct": 39.2,
+      "caller_verdict": "FAILED_BUD",
+      "diff": 20.8
+    },
+    {
+      "code": "V18",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "zero_nn_symplectic_caustic",
+      "human_pct": 60,
+      "human_tag": "BUD",
+      "caller_pct": 81.7,
+      "caller_verdict": "VISIONARY",
+      "diff": -21.7
+    },
+    {
+      "code": "V19",
+      "category": "FAILED_BUD",
+      "subtype": "cluttered_latent_echo_bud",
+      "human_pct": 70,
+      "human_tag": "VIS",
+      "caller_pct": 19.6,
+      "caller_verdict": "SLOP_OR_DERIVATIVE",
+      "diff": 50.4
+    },
+    {
+      "code": "V20",
+      "category": "VISIONARY_SURVIVOR",
+      "subtype": "latent_over_abstract_sculpture",
+      "human_pct": 75,
+      "human_tag": "VIS",
+      "caller_pct": 89.7,
+      "caller_verdict": "VISIONARY",
+      "diff": -14.7
+    }
+  ]
+}

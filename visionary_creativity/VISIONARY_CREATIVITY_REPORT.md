@@ -290,3 +290,28 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
 ### Stage 15B — Latent-Intrinsic Transparency (Zero Bolt-On Diagrams) + 4-Gate Visual Destructor (`visionary_creativity/run_stage15b_latent_intrinsic_and_destructor.py`)
 - Eliminated all post-hoc PIL overlays; operated directly inside `SD-Turbo`'s 4-channel VAE latent space (`scale_space_bifurcation`, `over_abstract_shock` 3-token latent k-means, Channel-0 structural wave interference while preserving chroma channels `[2, 3]`).
 - Confirmed that **adjacent abstraction layers DO sit close inside VAE latent space** (producing organic sculptural porcelain-coral facets on *Latent-Intrinsic Marble* `Score=+0.910, Ur-kNN=1.52`, Gerhard-Richter square latent blocks melting out of oak on *Latent-Intrinsic Apples*, and optical monochrome diffraction shadows on *Latent-Intrinsic Vessel* — zero bolt-on stickers!), while the **4-Gate Visual Destructor** killed `16 / 20` weak proposals (`TIMID_COPY`, `RUBE_GOLDBERG_CLUTTER`, `FLAT_FOG`).
+
+---
+
+## Stage 16: Zero-NN `VisionaryCaller` & Blind Human Dilettante vs. Machine Showdown (`V01`–`V20`)
+
+- **Pipeline & Code:** [visionary_caller.py](visionary_caller.py), [run_stage16_visionary_caller_and_quiz.py](run_stage16_visionary_caller_and_quiz.py), [blind_visionary_vs_slop_quiz.html](results/stage16_visionary_caller_quiz/blind_visionary_vs_slop_quiz.html), [visionary_v1_scored_eval.json](results/stage16_visionary_caller_quiz/visionary_v1_scored_eval.json), [stage16_human_vs_caller_scorecard.png](results/stage16_visionary_caller_quiz/stage16_human_vs_caller_scorecard.png).
+- **Experimental Design:** Generated 20 shuffled blind artworks (`V01`–`V20`) spanning 4 balanced strata: `5 Surviving Visions`, `5 Failed Buds`, `5 Timid Derivatives / Stock Clichés`, and `5 Generic AI Slop`. Both a blind **Human Dilettante** (via the interactive standalone quiz website, rating `0–100%` + `[VIS]/[BUD]/[SLOP]`) and the automated Zero-NN **`VisionaryCaller`** (using `UrAutoseed` kNN novelty, taboo spectral overhang, figure-ground tension, clutter, `1/f` slope, and neon-slop chroma discipline) independently scored all 20 works.
+- **Key Quantitative Results:**
+  - **Mean Visionarity by Ground-Truth Stratum (Human vs. `VisionaryCaller`):**
+    - `VISIONARY_SURVIVOR`: **66.0%** vs. **85.9%**
+    - `FAILED_BUD`: **51.0%** vs. **39.1%**
+    - `TIMID_DERIVATIVE`: **34.0%** vs. **53.8%**
+    - `GENERIC_SLOP`: **30.0%** vs. **39.8%**
+  - **Discrimination Power (ROC-AUC):**
+    - Visionary vs. AI Slop: Human **0.940** | Caller **1.000**
+    - Visionary vs. Timid Cliché: Human **0.840** | Caller **0.960**
+    - Visionary vs. Failed Bud: Human **0.700** | Caller **1.000**
+    - Visionary vs. All Rest: Human **0.827** | Caller **0.987**
+    - **Creative (`Visionary + Failed Bud`) vs. Non-Creative (`AI Slop + Timid Cliché`):** **Human `0.795` > Caller `0.710`**!
+  - **Human ↔ Machine Agreement:** **Spearman $\rho = +0.531$ ($p = 0.0161$)**, **Pearson $r = +0.447$ ($p = 0.0481$)**.
+- **Three Concrete `VisionaryCaller v2` Calibration Findings:**
+  1. **Unanimous Winners & Kills:** Both ranked `V10` (Zero-NN SDF calligraphy: `75%` / `93.6%`) and `V20` (VAE 3-token over-abstraction marble: `75%` / `89.7%`) at the very top, and demolished neon/fantasy slop (`V13`, `V15`, `V08` at `10–20%` human / `34–37%` caller).
+  2. **Shared Blind Spot (`V14`):** A minimalist studio red apple on white marble fooled *both* Human (`75% [VIS]`) and Caller (`79.9% VISIONARY`) due to high figure-ground tension (`0.88`) and clean palette restraint — showing that detecting pristine clichés requires a semantic/prototype typicality term beyond low-level gallery geometry.
+  3. **Where Human Beat Machine (`V16` & `V19`):** Human instantly rejected blurry fog `V16` (`10% [SLOP]` vs. Caller's false-positive `66.5%`, exposing the need for a hard `sharp95` edge-sharpness floor) and appreciated crisp intaglio/woodcut linework in `V19` (`70% [VIS]` vs. Caller's false-negative `19.6%`, exposing the need to separate oriented engraving anisotropy from isotropic clutter).
+
