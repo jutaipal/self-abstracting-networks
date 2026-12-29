@@ -1,0 +1,32 @@
+{
+  "runtime_sec": 49.7,
+  "classical_mixtype": {
+    "moz_vs_viv_layer_cake_rules": [
+      [
+        "VivPWM(+2-2+2-2+2,W=5)_max",
+        -0.305
+      ]
+    ],
+    "mixtype_mean_sep": 0.364,
+    "mixtype_winner_sep": 0.895,
+    "mixtype_gain": 0.531,
+    "track1_dur_s": 59.01,
+    "track2_dur_s": 61.49
+  },
+  "guitar_heroes": {
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 3.12,
+      "warm_vocal_mid_pct": 70.5,
+      "crest_factor_db": 11.4,
+      "dur_s": 75.45,
+      "yngwie_peak_1s_nps": 16,
+      "evh_peak_1s_nps": 14
+    },
+    "evh_top_pwm": "+3+3<-4+3+3<-4+3+3 (W=8, Z=35.37)",
+    "yngwie_layer_cake_gain": 1.372,
+    "handoffs": {
+      "moore_to_evh": 72,
+      "evh_to_yngwie": 86
+    }
+  }
+}

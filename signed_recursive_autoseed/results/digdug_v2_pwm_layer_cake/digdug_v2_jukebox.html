@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dig Dug Revived v2 — Classical Mixtype &amp; Guitar Heroes (Autoseed PWM + Layer-Cake)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; padding: 26px 18px 64px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    h1 { text-align: center; color: #f59e0b; margin: 0 0 8px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 22px; font-size: 0.94rem; line-height: 1.5; }
+    .tracks { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .tcard { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .thead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .ttitle { font-weight: 700; font-size: 1.06rem; color: #38bdf8; }
+    .tbadge { font-size: 0.82rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #0f172a; color: #34d399; }
+    .tdesc { color: #cbd5e1; font-size: 0.89rem; margin: 0 0 12px; line-height: 1.48; }
+    audio { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Dig Dug Revived v2 — Classical Mixtypes &amp; Guitar Heroes</h1>
+    <p class="sub">
+      The classic <strong>2 Mozart : 4 Vivaldi : 4 Dig Dug</strong> mixtype (on authentic 1982 C64 MOS 6581 SID &amp; Concert Harpsichord/Piano) + <strong>Dig Dug &times; Mozart &times; Guitar Heroes</strong> (Moore, EVH <em>Eruption</em> Shard-PWM &amp; Yngwie 16 nps) — rebuilt with <strong>Autoseed Multinomial-1 Shard-Extended Musical PWMs</strong>, <code>autoseed_graph.layer_cake</code> CMI, and our fixed <strong>In-Tune Bends &amp; 2f/3f Feedback</strong> engine!
+    </p>
+    <div class="tracks">
+      <div class="tcard">
+        <div class="thead"><span class="ttitle">Track 1: 2 Mozart : 4 Vivaldi : 4 Dig Dug — 1982 C64 MOS 6581 SID Chip (PWM + Layer-Cake)</span><span class="tbadge">134 BPM · 59s · Sep Gain +0.53</span></div>
+        <p class="tdesc">Intact 1-bar joint (lead+rhythm+bass) blocks from real Mozart, real Vivaldi, and real 1982 <code>digdug.mid</code>, weighted &amp; selected out of 48 candidates by our peeled Mozart-vs-Vivaldi Shard-Extended PWM Layer-Cake model, played on a 3-voice C64 6581 SID (PWM lead, 50 Hz PAL chord arpeggiator, resonant 6581 LPF bass &amp; SID noise drums)!</p>
+        <audio controls preload="none">
+          <source src="wavs/01_digdug_2moz_4viv_4digdug_PWM_LayerCake_C64_SID.wav" type="audio/wav" />
+          <source src="CDN_BASE/mp3s/01_digdug_2moz_4viv_4digdug_PWM_LayerCake_C64_SID.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="tcard">
+        <div class="thead"><span class="ttitle">Track 2: 2 Mozart : 4 Vivaldi : 4 Dig Dug — Concert Harpsichord &amp; Studio Grand Piano</span><span class="tbadge">132 BPM · 61s · FluidR3_GM Concert</span></div>
+        <p class="tdesc">The exact same newly composed PWM + Layer-Cake <code>2 Mozart : 4 Vivaldi : 4 Dig Dug</code> score rendered on real studio Harpsichord + Grand Piano samples so you hear the classical/arcade counterpoint in concert acoustics!</p>
+        <audio controls preload="none">
+          <source src="wavs/02_digdug_2moz_4viv_4digdug_PWM_LayerCake_Harpsichord_Piano.wav" type="audio/wav" />
+          <source src="CDN_BASE/mp3s/02_digdug_2moz_4viv_4digdug_PWM_LayerCake_Harpsichord_Piano.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="tcard">
+        <div class="thead"><span class="ttitle">Track 3: Dig Dug &times; Mozart &times; Guitar Heroes (Moore Blues, EVH Eruption PWM &amp; Yngwie Shred)</span><span class="tbadge">132 BPM · 75s · EVH 14 nps / Yngwie 16 nps</span></div>
+        <p class="tdesc"><strong>C64 SID Dig Dug Intro (0:00) &rarr; Dig Dug &times; Mozart Twin-Guitar Riff (0:07) &rarr; Gary Moore In-Tune Blues &amp; 2f/3f Feedback (0:22) &rarr; Eddie Van Halen <em>Eruption</em> Shard-PWM Tapping (0:36, <code>+3+3<-4+3+3<-4+3+3 (W=8, Z=35.37)</code>) &rarr; Layer-Cake Yngwie Shred (0:51, gain +1.37) &rarr; 3-Guitar + C64 SID All-Star Finale (1:05)!</strong></p>
+        <audio controls preload="none">
+          <source src="wavs/03_digdug_guitar_heroes_moore_evh_yngwie_mozart_PWM_LayerCake_16nps.wav" type="audio/wav" />
+          <source src="CDN_BASE/mp3s/03_digdug_guitar_heroes_moore_evh_yngwie_mozart_PWM_LayerCake_16nps.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
