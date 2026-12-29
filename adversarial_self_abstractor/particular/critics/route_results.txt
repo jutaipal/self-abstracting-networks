@@ -1,0 +1,17 @@
+case method mean_train_auc mean_test_auc mean_test_win n_at_057
+inside wide 0.823988 0.605849 0.595322 27
+inside restarts 0.75635 0.571751 0.560562 17
+inside halves 0.747643 0.651724 0.6362 31
+inside halves_minus_restarts 0.079973 0.066927 0.092828
+outside wide 0.823528 0.604735 0.595062 29
+outside restarts 0.755393 0.583177 0.570511 19
+outside halves 0.745805 0.644776 0.63089 31
+outside halves_minus_restarts 0.061599 0.04648 0.075997
+cross wide 0.825113 0.59553 0.588181 25
+cross restarts 0.755045 0.577697 0.565811 18
+cross halves 0.676117 0.498587 0.499298 0
+cross halves_minus_restarts -0.07911 -0.091615 -0.067486
+null wide 0.792239 0.499021 0.498932 0
+null restarts 0.718797 0.499617 0.498596 0
+null halves 0.674463 0.500349 0.498734 0
+null halves_minus_restarts 0.000732 -0.001311 0.0027
