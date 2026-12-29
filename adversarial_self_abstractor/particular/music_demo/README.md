@@ -106,7 +106,29 @@ Testing lossless gapped k-mer templates (`101`, `1101`, `1011`, `1001`, `10101`,
   - **Haydn Real:** saves **+185.3 bits** (8/44 movements, max **+68.8 b**) vs **+10.9 bits** (1/45) on matched Markov-1 nulls (**30× higher** real-music gapped gain).
 - **Weaker as a barrier wormhole than compositional grammar:** adding 1 gapped bridge annihilates **2.7% (Mozart) / 9.2% (Haydn)** of flat contiguous LMs (`−7.7% / −14.0%` barrier) vs **56–70%** for Exp 5B's compositional grammar. Replacing half the `multiscale` contiguous pool with gapped masks under exclusive Viterbi tiling *increases* local minima (`7.82 → 9.24` Mozart, `6.09 → 9.30` Haydn), confirming that gapped templates work best as additive/soft Graph-PWM skeletons rather than exclusive tiling rivals.
 
-## 3. Open Theory & Engineering Notes
+## 3. Automated Wormhole Discovery: Music Ur-Autoseed v3 (`exp6_music_ur_autoseed_dyadic.py`)
+
+Code: [`exp6_music_ur_autoseed_dyadic.py`](exp6_music_ur_autoseed_dyadic.py) · Results: [`results/exp6_music_ur_autoseed_dyadic_results.json`](results/exp6_music_ur_autoseed_dyadic_results.json)
+
+![Music Ur-Autoseed v3 isometric dyadic beat-time gapped constellations](figures/astra_music_ur_autoseed_v3.png)
+
+Directly mirroring the sibling Vision branch (`autoseed-graph-ur-autoseed/ur_autoseed_v3_dyadic_gapped.py`, which builds 2D log-polar dyadic gapped shells on Oxford Pets), Experiment 6 tests **automated** `autoseed_graph` discovery on 1D causal music graphs where:
+- **Fixed edges** carry pure **isometric dyadic beat-time shells** $\log_2(\Delta\text{beat}/0.5) \in \{0, 1, 2, 3, 4\}$ (`0.5, 1, 2, 4, 8` beats — passing notes subdivide inside a beat shell without breaking beat-time isometry), and
+- **Permuted nodes** carry the 12-state musical role `(harm_cls, is_chord_tone)` so `permuted_labels` remains strictly exchangeable and destroys harmonic/chord-tone structure in the null.
+
+Selected top-excess `autoseed_graph` peaks + calibrated shoulders (strictly on Train, homophily-filtered, explicitly bit-charged at 11 bits/rule + Elias-gamma weights, additive soft log2-beat-time RBF readout) plugged directly into the Exp 1 $2^{10} \to 2^{11}$ causal lattice:
+
+| Arm (explicitly bit-charged, untouched Test) | Mozart Standalone (BarNull) | Mozart Lattice Gain (Val-sel) | Mozart H1 Barrier | Haydn Standalone (BarNull) | Haydn Lattice Gain (Val-sel) | Haydn H1 Barrier (Trapped) |
+|---|---:|---:|---:|---:|---:|---:|
+| `A`: Local-1hop Ur-Autoseed (16 rules) | +233.2 b (−71.0 b) | −1.0 b (−42.6 b) | 251.1 b (0%) | +3,581.9 b (+2,986 b) | −1.0 b (−96.2 b) | 260.9 b (0%, 7) |
+| `C`: Matched Random Dyadic Control (16) | +886.7 b (−139.0 b) | +20.3 b (−20.3 b) | 228.0 b (−9%, 0/1) | +1,785.2 b (−363.5 b) | +161.4 b (+161.4 b) | 105.5 b (−60%, 0/7) |
+| **`B1`: Auto Dyadic Ur-Autoseed v3 (Compact 8)** | +1,847.9 b (+1,158 b) | **+264.3 b (+224.8 b)** | **0.0 b (−100%, 1/1)** | +4,717.6 b (+2,160 b) | **+1,017.4 b (+1,017.4 b)** | **0.0 b (−100%, 7/7, 7)** |
+| **`B2`: Auto Dyadic Ur-Autoseed v3 (Full 16)** | **+2,125.7 b (+886 b)** | **+365.5 b (+325.5 b)** | **0.0 b (−100%, 1/1)** | **+6,419.3 b (+3,127 b)** | **+1,517.5 b (+1,517.5 b)** | **0.0 b (−100%, 7/7, 3)** |
+
+- **Beats both controls and hand-crafted laws:** Automated Dyadic Ur-Autoseed v3 (`B2`) beats Local-1hop by **+366.5 b (Mozart) / +1,518.5 b (Haydn)**, beats matched random dyadic motifs by **18× (Mozart) / 9.4× (Haydn)**, beats our hand-crafted Exp 5A physics laws (`+280.4 b / +321.5 b`) and nested basis (`+778.8 b`) on untouched Test quartets, collapses **100%** of original barriers (`1/1` Mozart, `7/7` Haydn) to **0.0 bits**, and drops total trapped LMs on Haydn from **7 → 3**.
+- **Transparency note:** Under strict max-statistic FWER at `n_null=25`, `FWER_sig=0`, so rule ranking came from `autoseed_graph`'s positive-excess peaks + calibrated shoulders (which still beat matched random observed dyadic motifs by 9.4–18× on untouched Test).
+
+## 4. Open Theory & Engineering Notes
 
 - **Formal proofs of wormhole algorithms (Lean 4, not symmetric HoTT):** Compression barriers are *intensional, directed, and quantitative* sublevel-set $\pi_0$ obstructions of $L(a)=m(a)+r(a)$—not extensional equivalences erased by Univalence. Future Lean 4 proofs should formalize (1) the **Discrete Wormhole Theorem** (necessary & sufficient entry + cushion inequalities for an added feature $W$ to merge sublevel-set $\mathrm{PH}_0$ components to barrier $0$), (2) the **Nested Orthogonal Reparameterization Theorem** (exact elimination of rival-table substitution traps), and (3) soundness of weighted directed rewrite / staging algorithms via Lawvere quasi-metrics and discrete Morse merge trees.
 - **Ur-Autoseed gapped-edge upgrade:** In `autoseed-graph-ur-autoseed`, the continuous Graph-PWM readout already spans multi-hop `reach` with absent-edge wildcards, while discrete discovery (`build_discrete_dense_graph`, `k_near=4`) is restricted to 1-hop local neighbors. Adding typed multi-hop/gapped skip edges (`Δ = 1, 2, 4` in music; 2–3-hop radial bins in vision) with invariant relational edge labels and additive soft readout—rather than exclusive gapped tiling—captures ornamented skeletons (`+113.9 b`, `42 b → 0 b`) without introducing new tiling traps.

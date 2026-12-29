@@ -1,0 +1,2643 @@
+{
+  "Mozart": {
+    "composer": "Mozart",
+    "baseline_global_bits": 50800.23,
+    "baseline_n_trapped_r1": 1,
+    "discovery_local_1hop": {
+      "mode": "local_1hop",
+      "n_nodes": 11350,
+      "n_edges": 11330,
+      "observed_k2_keys": 137,
+      "n_fwer_sig_raw": 0,
+      "n_fwer_sig_het_or_gapped": 0,
+      "n_homotypic_1hop_dropped": 0,
+      "n_selected_rules": 16,
+      "n_gapped_rules": 0,
+      "shell_histogram": {
+        "0": 16
+      }
+    },
+    "discovery_dyadic_v3": {
+      "mode": "dyadic",
+      "n_nodes": 11350,
+      "n_edges": 49881,
+      "observed_k2_keys": 681,
+      "n_fwer_sig_raw": 0,
+      "n_fwer_sig_het_or_gapped": 0,
+      "n_homotypic_1hop_dropped": 0,
+      "n_selected_rules": 16,
+      "n_gapped_rules": 16,
+      "shell_histogram": {
+        "1": 7,
+        "2": 4,
+        "3": 3,
+        "4": 2
+      }
+    },
+    "top_dyadic_rules_discovered": [
+      [
+        10,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        5,
+        5,
+        1
+      ],
+      [
+        11,
+        11,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        8,
+        8,
+        1
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        5,
+        5,
+        2
+      ],
+      [
+        5,
+        5,
+        3
+      ],
+      [
+        4,
+        4,
+        3
+      ]
+    ],
+    "arms": {
+      "A_UrAutoseed_Local1hop_16": {
+        "bridge_name": "A_UrAutoseed_Local1hop_16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 386.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50801.23,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy"
+        ],
+        "val_selected_test_bits": 50842.87,
+        "val_selected_gain_bits": -42.65,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 874.62,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 251.08,
+        "mean_barrier_after_to_new_global": 251.08,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 251.08,
+            "h_after_to_new_global": 251.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 233.23,
+        "standalone_mdl_gain_bar_shuffle_null": -71.01,
+        "n_active_rules_union": 16
+      },
+      "B1_UrAutoseed_Dyadic_Compact8": {
+        "bridge_name": "B1_UrAutoseed_Dyadic_Compact8",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 236.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50535.91,
+        "new_global_gain_bits": 264.31,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B1_UrAutoseed_Dyadic_Compact8"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "B1_UrAutoseed_Dyadic_Compact8"
+        ],
+        "val_selected_test_bits": 50575.37,
+        "val_selected_gain_bits": 224.85,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 835.61,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 1,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 1847.9,
+        "standalone_mdl_gain_bar_shuffle_null": 1158.11,
+        "n_active_rules_union": 8
+      },
+      "B2_UrAutoseed_Dyadic_Full16": {
+        "bridge_name": "B2_UrAutoseed_Dyadic_Full16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 432.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50434.7,
+        "new_global_gain_bits": 365.52,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B2_UrAutoseed_Dyadic_Full16"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "B2_UrAutoseed_Dyadic_Full16"
+        ],
+        "val_selected_test_bits": 50474.73,
+        "val_selected_gain_bits": 325.5,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 842.07,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 1,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 2125.7,
+        "standalone_mdl_gain_bar_shuffle_null": 886.08,
+        "n_active_rules_union": 16
+      },
+      "C_RandomDyadic_Control_16": {
+        "bridge_name": "C_RandomDyadic_Control_16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 372.0,
+        "old_global_bits": 50800.23,
+        "new_global_bits": 50779.96,
+        "new_global_gain_bits": 20.26,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "C_RandomDyadic_Control_16"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F8_motif_copy",
+          "C_RandomDyadic_Control_16"
+        ],
+        "val_selected_test_bits": 50820.5,
+        "val_selected_gain_bits": -20.27,
+        "n_trapped_r1_after": 1,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 865.67,
+        "mean_barrier_before": 251.08,
+        "mean_barrier_after_to_old_global": 227.98,
+        "mean_barrier_after_to_new_global": 227.98,
+        "mean_barrier_reduction_pct": 9.2,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 1,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 774,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 251.08,
+            "h_after_to_old_global": 227.98,
+            "h_after_to_new_global": 227.98,
+            "reduction_pct": 9.2,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 886.71,
+        "standalone_mdl_gain_bar_shuffle_null": -139.02,
+        "n_active_rules_union": 16
+      }
+    },
+    "runtime_sec": 150.1
+  },
+  "Haydn": {
+    "composer": "Haydn",
+    "baseline_global_bits": 129692.04,
+    "baseline_n_trapped_r1": 7,
+    "discovery_local_1hop": {
+      "mode": "local_1hop",
+      "n_nodes": 10092,
+      "n_edges": 10072,
+      "observed_k2_keys": 132,
+      "n_fwer_sig_raw": 0,
+      "n_fwer_sig_het_or_gapped": 0,
+      "n_homotypic_1hop_dropped": 0,
+      "n_selected_rules": 16,
+      "n_gapped_rules": 0,
+      "shell_histogram": {
+        "0": 16
+      }
+    },
+    "discovery_dyadic_v3": {
+      "mode": "dyadic",
+      "n_nodes": 10092,
+      "n_edges": 45301,
+      "observed_k2_keys": 678,
+      "n_fwer_sig_raw": 0,
+      "n_fwer_sig_het_or_gapped": 0,
+      "n_homotypic_1hop_dropped": 0,
+      "n_selected_rules": 16,
+      "n_gapped_rules": 16,
+      "shell_histogram": {
+        "1": 10,
+        "2": 3,
+        "3": 3
+      }
+    },
+    "top_dyadic_rules_discovered": [
+      [
+        11,
+        11,
+        1
+      ],
+      [
+        10,
+        10,
+        1
+      ],
+      [
+        5,
+        5,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        6,
+        6,
+        1
+      ],
+      [
+        8,
+        8,
+        1
+      ],
+      [
+        9,
+        9,
+        1
+      ],
+      [
+        7,
+        7,
+        1
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        4,
+        4,
+        3
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ]
+    ],
+    "arms": {
+      "A_UrAutoseed_Local1hop_16": {
+        "bridge_name": "A_UrAutoseed_Local1hop_16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 373.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129693.04,
+        "new_global_gain_bits": -1.0,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "A_UrAutoseed_Local1hop_16"
+        ],
+        "val_selected_test_bits": 129788.22,
+        "val_selected_gain_bits": -96.18,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 260.95,
+        "mean_barrier_after_to_new_global": 260.95,
+        "mean_barrier_reduction_pct": 0.0,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 268.67,
+            "h_after_to_new_global": 268.67,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 262.82,
+            "h_after_to_new_global": 262.82,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 258.08,
+            "h_after_to_new_global": 258.08,
+            "reduction_pct": 0.0,
+            "uses_wormhole_bit": false,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 3581.94,
+        "standalone_mdl_gain_bar_shuffle_null": 2986.19,
+        "n_active_rules_union": 15
+      },
+      "B1_UrAutoseed_Dyadic_Compact8": {
+        "bridge_name": "B1_UrAutoseed_Dyadic_Compact8",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 250.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 128674.63,
+        "new_global_gain_bits": 1017.42,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B1_UrAutoseed_Dyadic_Compact8"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B1_UrAutoseed_Dyadic_Compact8"
+        ],
+        "val_selected_test_bits": 128674.63,
+        "val_selected_gain_bits": 1017.42,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 7,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B1_UrAutoseed_Dyadic_Compact8"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 4717.6,
+        "standalone_mdl_gain_bar_shuffle_null": 2160.28,
+        "n_active_rules_union": 8
+      },
+      "B2_UrAutoseed_Dyadic_Full16": {
+        "bridge_name": "B2_UrAutoseed_Dyadic_Full16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 454.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 128174.53,
+        "new_global_gain_bits": 1517.51,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B2_UrAutoseed_Dyadic_Full16"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "B2_UrAutoseed_Dyadic_Full16"
+        ],
+        "val_selected_test_bits": 128174.53,
+        "val_selected_gain_bits": 1517.51,
+        "n_trapped_r1_after": 3,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 0.0,
+        "mean_barrier_after_to_new_global": 0.0,
+        "mean_barrier_reduction_pct": 100.0,
+        "n_lms_zero_barrier": 7,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 0.0,
+            "h_after_to_new_global": 0.0,
+            "reduction_pct": 100.0,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "B2_UrAutoseed_Dyadic_Full16"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 6419.33,
+        "standalone_mdl_gain_bar_shuffle_null": 3126.91,
+        "n_active_rules_union": 16
+      },
+      "C_RandomDyadic_Control_16": {
+        "bridge_name": "C_RandomDyadic_Control_16",
+        "touched_streams": [
+          "harm",
+          "iv"
+        ],
+        "bridge_bits": 372.0,
+        "old_global_bits": 129692.04,
+        "new_global_bits": 129530.62,
+        "new_global_gain_bits": 161.42,
+        "new_global_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "C_RandomDyadic_Control_16"
+        ],
+        "val_selected_factors": [
+          "F0_harm1",
+          "F2_dur1",
+          "F5_step_rev",
+          "F8_motif_copy",
+          "F9_transp_seq",
+          "C_RandomDyadic_Control_16"
+        ],
+        "val_selected_test_bits": 129530.62,
+        "val_selected_gain_bits": 161.42,
+        "n_trapped_r1_after": 7,
+        "greedy_r1_excess_after": 0.0,
+        "b15_greedy_excess_after": 0.0,
+        "mean_barrier_before": 260.95,
+        "mean_barrier_after_to_old_global": 105.46,
+        "mean_barrier_after_to_new_global": 105.46,
+        "mean_barrier_reduction_pct": 59.6,
+        "n_lms_zero_barrier": 0,
+        "n_lms_total": 7,
+        "barrier_comparisons": [
+          {
+            "lm_mask": 789,
+            "lm_factors": [
+              "F0_harm1",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 268.67,
+            "h_after_to_old_global": 103.83,
+            "h_after_to_new_global": 103.83,
+            "reduction_pct": 61.4,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 790,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 106.39,
+            "h_after_to_new_global": 106.39,
+            "reduction_pct": 58.8,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 793,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 103.83,
+            "h_after_to_new_global": 103.83,
+            "reduction_pct": 60.5,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 794,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F4_iv1",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 106.39,
+            "h_after_to_new_global": 106.39,
+            "reduction_pct": 58.8,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F4_iv1",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 806,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F2_dur1",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 114.43,
+            "h_after_to_new_global": 114.43,
+            "reduction_pct": 55.7,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 809,
+            "lm_factors": [
+              "F0_harm1",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 262.82,
+            "h_after_to_old_global": 100.4,
+            "h_after_to_new_global": 100.4,
+            "reduction_pct": 61.8,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          },
+          {
+            "lm_mask": 810,
+            "lm_factors": [
+              "F1_harm_beat",
+              "F3_meter_dur",
+              "F5_step_rev",
+              "F8_motif_copy",
+              "F9_transp_seq"
+            ],
+            "h_before": 258.08,
+            "h_after_to_old_global": 102.96,
+            "h_after_to_new_global": 102.96,
+            "reduction_pct": 60.1,
+            "uses_wormhole_bit": true,
+            "path_to_new_global_readable": [
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F3_meter_dur",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F1_harm_beat",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq"
+              ],
+              [
+                "F0_harm1",
+                "F2_dur1",
+                "F5_step_rev",
+                "F8_motif_copy",
+                "F9_transp_seq",
+                "C_RandomDyadic_Control_16"
+              ]
+            ]
+          }
+        ],
+        "standalone_mdl_gain_over_unigram_test": 1785.22,
+        "standalone_mdl_gain_bar_shuffle_null": -363.48,
+        "n_active_rules_union": 16
+      }
+    },
+    "runtime_sec": 342.66
+  }
+}
