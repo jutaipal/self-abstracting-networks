@@ -1,0 +1,850 @@
+{
+  "pca_explained_var": [
+    0.283,
+    0.16
+  ],
+  "natural_cloud_xy": [
+    [
+      -0.822,
+      -0.243
+    ],
+    [
+      -0.972,
+      -0.182
+    ],
+    [
+      -0.852,
+      -0.376
+    ],
+    [
+      -0.824,
+      -0.739
+    ],
+    [
+      -0.949,
+      -0.074
+    ],
+    [
+      -0.74,
+      0.215
+    ],
+    [
+      -0.936,
+      -0.068
+    ],
+    [
+      -0.369,
+      -0.816
+    ],
+    [
+      -0.885,
+      -0.859
+    ],
+    [
+      -0.785,
+      0.414
+    ],
+    [
+      -0.684,
+      -0.638
+    ],
+    [
+      -0.453,
+      -0.109
+    ],
+    [
+      -0.541,
+      -0.267
+    ],
+    [
+      -0.787,
+      -0.58
+    ],
+    [
+      -0.935,
+      -0.25
+    ],
+    [
+      -0.624,
+      -0.568
+    ],
+    [
+      -0.901,
+      0.213
+    ],
+    [
+      -0.755,
+      -0.422
+    ],
+    [
+      -0.593,
+      -0.515
+    ],
+    [
+      -0.873,
+      -0.088
+    ],
+    [
+      -0.927,
+      -0.345
+    ],
+    [
+      -0.838,
+      -0.017
+    ],
+    [
+      -0.813,
+      -0.754
+    ],
+    [
+      -0.729,
+      0.491
+    ],
+    [
+      -0.703,
+      -0.125
+    ],
+    [
+      -0.577,
+      -0.447
+    ],
+    [
+      -0.874,
+      -0.405
+    ],
+    [
+      -0.767,
+      -0.14
+    ],
+    [
+      -0.556,
+      -1.0
+    ],
+    [
+      -0.866,
+      0.119
+    ],
+    [
+      -0.724,
+      -0.641
+    ],
+    [
+      -0.892,
+      -0.632
+    ],
+    [
+      -0.716,
+      0.466
+    ],
+    [
+      -0.859,
+      -0.087
+    ],
+    [
+      -0.643,
+      -0.375
+    ],
+    [
+      -0.825,
+      0.128
+    ],
+    [
+      -0.602,
+      -0.667
+    ],
+    [
+      -0.494,
+      -0.647
+    ],
+    [
+      -0.966,
+      -0.294
+    ],
+    [
+      -0.803,
+      -0.805
+    ],
+    [
+      -0.802,
+      -0.053
+    ],
+    [
+      -0.689,
+      -0.317
+    ],
+    [
+      -0.964,
+      -0.44
+    ],
+    [
+      -0.584,
+      -0.536
+    ],
+    [
+      -0.632,
+      0.17
+    ],
+    [
+      -0.854,
+      -0.506
+    ],
+    [
+      -0.505,
+      -0.743
+    ],
+    [
+      -0.646,
+      -0.056
+    ],
+    [
+      -0.918,
+      -0.75
+    ],
+    [
+      -0.839,
+      -0.117
+    ],
+    [
+      -0.77,
+      -0.547
+    ],
+    [
+      -0.747,
+      -0.651
+    ],
+    [
+      -0.376,
+      -0.5
+    ],
+    [
+      -0.768,
+      -0.406
+    ],
+    [
+      -0.949,
+      -0.692
+    ],
+    [
+      -0.856,
+      -0.705
+    ],
+    [
+      -1.0,
+      -0.566
+    ],
+    [
+      -0.85,
+      -0.684
+    ],
+    [
+      -0.886,
+      -0.797
+    ],
+    [
+      -0.775,
+      -0.329
+    ]
+  ],
+  "items": [
+    {
+      "code": "R01",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=6, extrap=1.40, seed=433627",
+      "caller_v2": {
+        "visionarity_pct": 56.1,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.512,
+        "ur_knn5": 0.949,
+        "ur_taboo": -0.968,
+        "fg_tension": 0.224,
+        "sharp95": 0.247,
+        "orient_coh": 0.712,
+        "clutter": 0.505,
+        "iso_clutter": 0.272,
+        "slope_1f": 2.01,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.634,
+        1.0
+      ]
+    },
+    {
+      "code": "R02",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=4, extrap=1.45, seed=749947",
+      "caller_v2": {
+        "visionarity_pct": 50.7,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4748,
+        "ur_knn5": 0.91,
+        "ur_taboo": -0.877,
+        "fg_tension": 0.495,
+        "sharp95": 0.418,
+        "orient_coh": 0.501,
+        "clutter": 0.599,
+        "iso_clutter": 0.404,
+        "slope_1f": 1.19,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.59,
+        0.969
+      ]
+    },
+    {
+      "code": "R03",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=4, extrap=1.37, seed=131747",
+      "caller_v2": {
+        "visionarity_pct": 45.9,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.4417,
+        "ur_knn5": 1.302,
+        "ur_taboo": -0.97,
+        "fg_tension": 0.206,
+        "sharp95": 0.428,
+        "orient_coh": 0.377,
+        "clutter": 0.732,
+        "iso_clutter": 0.553,
+        "slope_1f": 1.87,
+        "neon_slop_frac": 0.007,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.692,
+        0.829
+      ]
+    },
+    {
+      "code": "R04",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=6, extrap=1.71, seed=147219",
+      "caller_v2": {
+        "visionarity_pct": 63.5,
+        "verdict": "VISIONARY",
+        "raw_score": 0.5653,
+        "ur_knn5": 1.263,
+        "ur_taboo": -0.97,
+        "fg_tension": 0.263,
+        "sharp95": 0.344,
+        "orient_coh": 0.828,
+        "clutter": 0.569,
+        "iso_clutter": 0.263,
+        "slope_1f": 1.82,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.571,
+        0.952
+      ]
+    },
+    {
+      "code": "R05",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=4, extrap=1.98, seed=567805",
+      "caller_v2": {
+        "visionarity_pct": 59.6,
+        "verdict": "FAILED_BUD",
+        "raw_score": 0.5372,
+        "ur_knn5": 0.704,
+        "ur_taboo": -0.467,
+        "fg_tension": 0.515,
+        "sharp95": 0.261,
+        "orient_coh": 0.435,
+        "clutter": 0.319,
+        "iso_clutter": 0.229,
+        "slope_1f": 2.12,
+        "neon_slop_frac": 0.004,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.815,
+        0.495
+      ]
+    },
+    {
+      "code": "R06",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=6, extrap=2.10, seed=93929",
+      "caller_v2": {
+        "visionarity_pct": 34.8,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.362,
+        "ur_knn5": 0.709,
+        "ur_taboo": -0.967,
+        "fg_tension": 0.1,
+        "sharp95": 0.318,
+        "orient_coh": 0.559,
+        "clutter": 0.566,
+        "iso_clutter": 0.36,
+        "slope_1f": 1.11,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.704,
+        0.914
+      ]
+    },
+    {
+      "code": "R07",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=6, extrap=1.55, seed=966805",
+      "caller_v2": {
+        "visionarity_pct": 31.5,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3363,
+        "ur_knn5": 0.637,
+        "ur_taboo": -0.956,
+        "fg_tension": 0.152,
+        "sharp95": 0.294,
+        "orient_coh": 0.526,
+        "clutter": 0.709,
+        "iso_clutter": 0.466,
+        "slope_1f": 1.64,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.674,
+        0.95
+      ]
+    },
+    {
+      "code": "R08",
+      "space": "CLIP_LATENT",
+      "label": "Random CLIP x Latent Feature Space",
+      "coords": "CLIP-768D x Latent-4x64x64 | k=4, extrap=1.58, seed=949105",
+      "caller_v2": {
+        "visionarity_pct": 34.1,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3566,
+        "ur_knn5": 0.686,
+        "ur_taboo": -0.772,
+        "fg_tension": 0.25,
+        "sharp95": 0.323,
+        "orient_coh": 0.44,
+        "clutter": 0.654,
+        "iso_clutter": 0.467,
+        "slope_1f": 1.42,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.758,
+        0.748
+      ]
+    },
+    {
+      "code": "R09",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17930, palette=obsidian_vermilion_gold",
+      "caller_v2": {
+        "visionarity_pct": 68.4,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6033,
+        "ur_knn5": 0.628,
+        "ur_taboo": -0.307,
+        "fg_tension": 0.728,
+        "sharp95": 0.213,
+        "orient_coh": 0.736,
+        "clutter": 0.203,
+        "iso_clutter": 0.106,
+        "slope_1f": 3.09,
+        "neon_slop_frac": 0.015,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.799,
+        0.226
+      ]
+    },
+    {
+      "code": "R10",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17937, palette=velvet_plum_brass_bone",
+      "caller_v2": {
+        "visionarity_pct": 82.3,
+        "verdict": "VISIONARY",
+        "raw_score": 0.7352,
+        "ur_knn5": 1.042,
+        "ur_taboo": 0.192,
+        "fg_tension": 0.733,
+        "sharp95": 0.239,
+        "orient_coh": 0.712,
+        "clutter": 0.235,
+        "iso_clutter": 0.126,
+        "slope_1f": 2.81,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.418,
+        0.312
+      ]
+    },
+    {
+      "code": "R11",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17944, palette=abyss_biolum_glacier",
+      "caller_v2": {
+        "visionarity_pct": 76.5,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6736,
+        "ur_knn5": 0.637,
+        "ur_taboo": 0.276,
+        "fg_tension": 0.848,
+        "sharp95": 0.174,
+        "orient_coh": 0.629,
+        "clutter": 0.183,
+        "iso_clutter": 0.108,
+        "slope_1f": 2.96,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.756,
+        -0.179
+      ]
+    },
+    {
+      "code": "R12",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17951, palette=mineral_malachite_copper",
+      "caller_v2": {
+        "visionarity_pct": 74.6,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6555,
+        "ur_knn5": 0.629,
+        "ur_taboo": 0.075,
+        "fg_tension": 0.844,
+        "sharp95": 0.174,
+        "orient_coh": 0.757,
+        "clutter": 0.141,
+        "iso_clutter": 0.072,
+        "slope_1f": 3.13,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.792,
+        -0.277
+      ]
+    },
+    {
+      "code": "R13",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17958, palette=indigo_silver_amber",
+      "caller_v2": {
+        "visionarity_pct": 78.0,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6882,
+        "ur_knn5": 0.882,
+        "ur_taboo": -0.057,
+        "fg_tension": 0.714,
+        "sharp95": 0.218,
+        "orient_coh": 0.733,
+        "clutter": 0.255,
+        "iso_clutter": 0.134,
+        "slope_1f": 2.8,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.383,
+        0.379
+      ]
+    },
+    {
+      "code": "R14",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17965, palette=chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 73.9,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6495,
+        "ur_knn5": 0.754,
+        "ur_taboo": -0.009,
+        "fg_tension": 0.689,
+        "sharp95": 0.161,
+        "orient_coh": 0.74,
+        "clutter": 0.184,
+        "iso_clutter": 0.095,
+        "slope_1f": 3.07,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.747,
+        -0.099
+      ]
+    },
+    {
+      "code": "R15",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17972, palette=chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 70.9,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6236,
+        "ur_knn5": 0.593,
+        "ur_taboo": 0.221,
+        "fg_tension": 0.74,
+        "sharp95": 0.131,
+        "orient_coh": 0.636,
+        "clutter": 0.157,
+        "iso_clutter": 0.092,
+        "slope_1f": 3.07,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.714,
+        -0.221
+      ]
+    },
+    {
+      "code": "R16",
+      "space": "UR_600D",
+      "label": "Random 600-D Ur-Autoseed Target",
+      "coords": "Ur600D-Hypersphere | seed=17979, palette=chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 74.6,
+        "verdict": "VISIONARY",
+        "raw_score": 0.6561,
+        "ur_knn5": 0.71,
+        "ur_taboo": 0.266,
+        "fg_tension": 0.658,
+        "sharp95": 0.171,
+        "orient_coh": 0.658,
+        "clutter": 0.217,
+        "iso_clutter": 0.124,
+        "slope_1f": 2.86,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.767,
+        -0.024
+      ]
+    },
+    {
+      "code": "R17",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=1, w=(1.42,1.38), sh=0.63, velvet_plum_brass_bone",
+      "caller_v2": {
+        "visionarity_pct": 67.1,
+        "verdict": "VISIONARY",
+        "raw_score": 0.593,
+        "ur_knn5": 1.198,
+        "ur_taboo": -0.86,
+        "fg_tension": 0.273,
+        "sharp95": 0.096,
+        "orient_coh": 0.788,
+        "clutter": 0.116,
+        "iso_clutter": 0.057,
+        "slope_1f": 2.53,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.518,
+        0.85
+      ]
+    },
+    {
+      "code": "R18",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=2, w=(2.06,1.81), sh=-0.56, chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 87.9,
+        "verdict": "VISIONARY",
+        "raw_score": 0.8116,
+        "ur_knn5": 1.142,
+        "ur_taboo": 0.507,
+        "fg_tension": 0.885,
+        "sharp95": 0.253,
+        "orient_coh": 0.708,
+        "clutter": 0.233,
+        "iso_clutter": 0.126,
+        "slope_1f": 2.47,
+        "neon_slop_frac": 0.005,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        -0.004,
+        0.091
+      ]
+    },
+    {
+      "code": "R19",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=1, w=(1.73,1.89), sh=0.51, indigo_silver_amber",
+      "caller_v2": {
+        "visionarity_pct": 93.3,
+        "verdict": "VISIONARY",
+        "raw_score": 0.9247,
+        "ur_knn5": 1.482,
+        "ur_taboo": 1.65,
+        "fg_tension": 1.385,
+        "sharp95": 0.137,
+        "orient_coh": 0.787,
+        "clutter": 0.089,
+        "iso_clutter": 0.043,
+        "slope_1f": 2.61,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        0.277,
+        -0.534
+      ]
+    },
+    {
+      "code": "R20",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=1, w=(2.37,1.45), sh=0.41, mineral_malachite_copper",
+      "caller_v2": {
+        "visionarity_pct": 91.6,
+        "verdict": "VISIONARY",
+        "raw_score": 0.8828,
+        "ur_knn5": 2.12,
+        "ur_taboo": 0.819,
+        "fg_tension": 1.377,
+        "sharp95": 0.124,
+        "orient_coh": 0.929,
+        "clutter": 0.08,
+        "iso_clutter": 0.032,
+        "slope_1f": 2.9,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        0.767,
+        -0.279
+      ]
+    },
+    {
+      "code": "R21",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=2, w=(2.39,1.81), sh=0.55, mineral_malachite_copper",
+      "caller_v2": {
+        "visionarity_pct": 90.3,
+        "verdict": "VISIONARY",
+        "raw_score": 0.8547,
+        "ur_knn5": 2.379,
+        "ur_taboo": 0.265,
+        "fg_tension": 1.278,
+        "sharp95": 0.274,
+        "orient_coh": 0.747,
+        "clutter": 0.177,
+        "iso_clutter": 0.091,
+        "slope_1f": 1.7,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        0.964,
+        -0.193
+      ]
+    },
+    {
+      "code": "R22",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=0, w=(0.94,1.43), sh=0.59, limestone_viridian_rust",
+      "caller_v2": {
+        "visionarity_pct": 31.7,
+        "verdict": "SLOP_OR_DERIVATIVE",
+        "raw_score": 0.3377,
+        "ur_knn5": 1.838,
+        "ur_taboo": 0.434,
+        "fg_tension": 1.939,
+        "sharp95": 0.084,
+        "orient_coh": 0.848,
+        "clutter": 0.054,
+        "iso_clutter": 0.024,
+        "slope_1f": 2.24,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        0.715,
+        -0.415
+      ]
+    },
+    {
+      "code": "R23",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=0, w=(1.45,1.39), sh=0.45, chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 90.6,
+        "verdict": "VISIONARY",
+        "raw_score": 0.86,
+        "ur_knn5": 1.679,
+        "ur_taboo": 0.464,
+        "fg_tension": 1.092,
+        "sharp95": 0.193,
+        "orient_coh": 0.814,
+        "clutter": 0.161,
+        "iso_clutter": 0.076,
+        "slope_1f": 2.43,
+        "neon_slop_frac": 0.002,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        0.49,
+        -0.124
+      ]
+    },
+    {
+      "code": "R24",
+      "space": "SYMPLECTIC_10D",
+      "label": "Random 10-D Symplectic Physics",
+      "coords": "Symplectic-10D | m=2, w=(1.39,1.01), sh=0.22, chalk_charcoal_crimson",
+      "caller_v2": {
+        "visionarity_pct": 90.8,
+        "verdict": "VISIONARY",
+        "raw_score": 0.8648,
+        "ur_knn5": 2.465,
+        "ur_taboo": 0.277,
+        "fg_tension": 1.41,
+        "sharp95": 0.134,
+        "orient_coh": 0.864,
+        "clutter": 0.072,
+        "iso_clutter": 0.031,
+        "slope_1f": 2.05,
+        "neon_slop_frac": 0.0,
+        "chroma_discipline": 1.0
+      },
+      "pca_xy": [
+        1.0,
+        -0.415
+      ]
+    }
+  ]
+}
