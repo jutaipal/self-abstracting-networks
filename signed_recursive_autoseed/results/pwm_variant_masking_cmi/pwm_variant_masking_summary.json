@@ -1,0 +1,507 @@
+{
+  "runtime_sec": 23.8,
+  "guitarists": {
+    "n_pwms": 16,
+    "coverage_pct": 7.4,
+    "downstream_notes": {
+      "after+0": {
+        "n_samples": 10213,
+        "pwm_retained_bits": 0.5618,
+        "pwm_masked_bits": 0.6252,
+        "total_kmer_bits": 1.187,
+        "pct_masked_by_early_pwm": 52.7,
+        "masking_z_score": 187.77
+      },
+      "after+1": {
+        "n_samples": 10196,
+        "pwm_retained_bits": 0.3467,
+        "pwm_masked_bits": 0.4172,
+        "total_kmer_bits": 0.7639,
+        "pct_masked_by_early_pwm": 54.6,
+        "masking_z_score": 102.33
+      },
+      "after+4": {
+        "n_samples": 10159,
+        "pwm_retained_bits": 0.3152,
+        "pwm_masked_bits": 0.3547,
+        "total_kmer_bits": 0.6699,
+        "pct_masked_by_early_pwm": 52.9,
+        "masking_z_score": 76.59
+      },
+      "after+8": {
+        "n_samples": 10097,
+        "pwm_retained_bits": 0.2692,
+        "pwm_masked_bits": 0.3186,
+        "total_kmer_bits": 0.5879,
+        "pct_masked_by_early_pwm": 54.2,
+        "masking_z_score": 65.81
+      },
+      "after+16": {
+        "n_samples": 9982,
+        "pwm_retained_bits": 0.1967,
+        "pwm_masked_bits": 0.2551,
+        "total_kmer_bits": 0.4518,
+        "pct_masked_by_early_pwm": 56.5,
+        "masking_z_score": 66.36
+      },
+      "after+32": {
+        "n_samples": 9753,
+        "pwm_retained_bits": 0.1795,
+        "pwm_masked_bits": 0.2059,
+        "total_kmer_bits": 0.3854,
+        "pct_masked_by_early_pwm": 53.4,
+        "masking_z_score": 43.59
+      }
+    },
+    "downstream_pwms": {
+      "next_pwm+4": {
+        "n_samples": 1643,
+        "pwm_retained_bits": 1.7373,
+        "pwm_masked_bits": 0.5683,
+        "total_kmer_bits": 2.3056,
+        "pct_masked_by_early_pwm": 24.6,
+        "masking_z_score": 43.48
+      },
+      "next_pwm+8": {
+        "n_samples": 1709,
+        "pwm_retained_bits": 1.8032,
+        "pwm_masked_bits": 0.3695,
+        "total_kmer_bits": 2.1728,
+        "pct_masked_by_early_pwm": 17.0,
+        "masking_z_score": 29.92
+      },
+      "next_pwm+16": {
+        "n_samples": 1815,
+        "pwm_retained_bits": 1.5111,
+        "pwm_masked_bits": 0.3179,
+        "total_kmer_bits": 1.8291,
+        "pct_masked_by_early_pwm": 17.4,
+        "masking_z_score": 28.32
+      },
+      "next_pwm+32": {
+        "n_samples": 1888,
+        "pwm_retained_bits": 1.4912,
+        "pwm_masked_bits": 0.4049,
+        "total_kmer_bits": 1.8961,
+        "pct_masked_by_early_pwm": 21.4,
+        "masking_z_score": 37.38
+      }
+    },
+    "style_class": {
+      "n_samples": 10220,
+      "pwm_retained_bits": 0.4638,
+      "pwm_masked_bits": 0.7408,
+      "total_kmer_bits": 1.2045,
+      "pct_masked_by_early_pwm": 61.5,
+      "masking_z_score": 113.68
+    },
+    "synonym_vs_masking_examples": [
+      {
+        "seed": "+1+3<-4+3",
+        "n_hits": 347,
+        "n_variants": 29,
+        "masked_bits_on_next_note": 1.1676,
+        "z_mask": 47.18,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "-3-3>+4-3",
+        "n_hits": 543,
+        "n_variants": 31,
+        "masked_bits_on_next_note": 0.9521,
+        "z_mask": 48.53,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "+1+2+2+2",
+        "n_hits": 347,
+        "n_variants": 27,
+        "masked_bits_on_next_note": 0.8392,
+        "z_mask": 27.28,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "-1-3-1-2",
+        "n_hits": 265,
+        "n_variants": 26,
+        "masked_bits_on_next_note": 0.3069,
+        "z_mask": 7.21,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "-1+3-2-1",
+        "n_hits": 219,
+        "n_variants": 20,
+        "masked_bits_on_next_note": 0.2445,
+        "z_mask": 6.95,
+        "verdict": "SPLIT (High Masking!)"
+      }
+    ],
+    "per_pwm_next_note": [
+      {
+        "pwm_idx": 6,
+        "n_hits": 347,
+        "n_variants": 29,
+        "masked_bits_corr": 1.1676,
+        "z_mask": 47.18
+      },
+      {
+        "pwm_idx": 10,
+        "n_hits": 543,
+        "n_variants": 31,
+        "masked_bits_corr": 0.9521,
+        "z_mask": 48.53
+      },
+      {
+        "pwm_idx": 5,
+        "n_hits": 347,
+        "n_variants": 27,
+        "masked_bits_corr": 0.8392,
+        "z_mask": 27.28
+      },
+      {
+        "pwm_idx": 11,
+        "n_hits": 668,
+        "n_variants": 27,
+        "masked_bits_corr": 0.8208,
+        "z_mask": 53.4
+      },
+      {
+        "pwm_idx": 3,
+        "n_hits": 493,
+        "n_variants": 30,
+        "masked_bits_corr": 0.7334,
+        "z_mask": 24.54
+      },
+      {
+        "pwm_idx": 7,
+        "n_hits": 579,
+        "n_variants": 28,
+        "masked_bits_corr": 0.7283,
+        "z_mask": 49.93
+      },
+      {
+        "pwm_idx": 1,
+        "n_hits": 533,
+        "n_variants": 27,
+        "masked_bits_corr": 0.6687,
+        "z_mask": 29.15
+      },
+      {
+        "pwm_idx": 9,
+        "n_hits": 639,
+        "n_variants": 27,
+        "masked_bits_corr": 0.6653,
+        "z_mask": 36.92
+      },
+      {
+        "pwm_idx": 12,
+        "n_hits": 1570,
+        "n_variants": 30,
+        "masked_bits_corr": 0.6286,
+        "z_mask": 75.46
+      },
+      {
+        "pwm_idx": 8,
+        "n_hits": 618,
+        "n_variants": 25,
+        "masked_bits_corr": 0.6111,
+        "z_mask": 36.04
+      },
+      {
+        "pwm_idx": 0,
+        "n_hits": 331,
+        "n_variants": 30,
+        "masked_bits_corr": 0.5154,
+        "z_mask": 14.91
+      },
+      {
+        "pwm_idx": 14,
+        "n_hits": 147,
+        "n_variants": 22,
+        "masked_bits_corr": 0.5108,
+        "z_mask": 10.9
+      },
+      {
+        "pwm_idx": 13,
+        "n_hits": 2102,
+        "n_variants": 25,
+        "masked_bits_corr": 0.4532,
+        "z_mask": 98.77
+      },
+      {
+        "pwm_idx": 2,
+        "n_hits": 812,
+        "n_variants": 28,
+        "masked_bits_corr": 0.4443,
+        "z_mask": 32.31
+      },
+      {
+        "pwm_idx": 15,
+        "n_hits": 265,
+        "n_variants": 26,
+        "masked_bits_corr": 0.3069,
+        "z_mask": 7.21
+      },
+      {
+        "pwm_idx": 4,
+        "n_hits": 219,
+        "n_variants": 20,
+        "masked_bits_corr": 0.2445,
+        "z_mask": 6.95
+      }
+    ]
+  },
+  "classical": {
+    "n_pwms": 16,
+    "coverage_pct": 11.7,
+    "downstream_notes": {
+      "after+0": {
+        "n_samples": 15505,
+        "pwm_retained_bits": 0.3947,
+        "pwm_masked_bits": 0.452,
+        "total_kmer_bits": 0.8466,
+        "pct_masked_by_early_pwm": 53.4,
+        "masking_z_score": 170.66
+      },
+      "after+1": {
+        "n_samples": 15477,
+        "pwm_retained_bits": 0.2792,
+        "pwm_masked_bits": 0.2467,
+        "total_kmer_bits": 0.5259,
+        "pct_masked_by_early_pwm": 46.9,
+        "masking_z_score": 62.85
+      },
+      "after+4": {
+        "n_samples": 15390,
+        "pwm_retained_bits": 0.1488,
+        "pwm_masked_bits": 0.1209,
+        "total_kmer_bits": 0.2697,
+        "pct_masked_by_early_pwm": 44.8,
+        "masking_z_score": 39.6
+      },
+      "after+8": {
+        "n_samples": 15307,
+        "pwm_retained_bits": 0.0956,
+        "pwm_masked_bits": 0.0859,
+        "total_kmer_bits": 0.1815,
+        "pct_masked_by_early_pwm": 47.3,
+        "masking_z_score": 26.36
+      },
+      "after+16": {
+        "n_samples": 15082,
+        "pwm_retained_bits": 0.0462,
+        "pwm_masked_bits": 0.0569,
+        "total_kmer_bits": 0.1031,
+        "pct_masked_by_early_pwm": 55.2,
+        "masking_z_score": 19.67
+      },
+      "after+32": {
+        "n_samples": 14641,
+        "pwm_retained_bits": 0.0161,
+        "pwm_masked_bits": 0.0325,
+        "total_kmer_bits": 0.0486,
+        "pct_masked_by_early_pwm": 66.8,
+        "masking_z_score": 8.15
+      }
+    },
+    "downstream_pwms": {
+      "next_pwm+4": {
+        "n_samples": 3272,
+        "pwm_retained_bits": 1.387,
+        "pwm_masked_bits": 0.4091,
+        "total_kmer_bits": 1.7961,
+        "pct_masked_by_early_pwm": 22.8,
+        "masking_z_score": 54.03
+      },
+      "next_pwm+8": {
+        "n_samples": 2800,
+        "pwm_retained_bits": 0.9137,
+        "pwm_masked_bits": 0.2345,
+        "total_kmer_bits": 1.1482,
+        "pct_masked_by_early_pwm": 20.4,
+        "masking_z_score": 21.62
+      },
+      "next_pwm+16": {
+        "n_samples": 2569,
+        "pwm_retained_bits": 0.6209,
+        "pwm_masked_bits": 0.2005,
+        "total_kmer_bits": 0.8214,
+        "pct_masked_by_early_pwm": 24.4,
+        "masking_z_score": 15.31
+      },
+      "next_pwm+32": {
+        "n_samples": 2165,
+        "pwm_retained_bits": 0.2628,
+        "pwm_masked_bits": 0.1269,
+        "total_kmer_bits": 0.3897,
+        "pct_masked_by_early_pwm": 32.6,
+        "masking_z_score": 9.31
+      }
+    },
+    "style_class": {
+      "n_samples": 15522,
+      "pwm_retained_bits": 0.0237,
+      "pwm_masked_bits": 0.0394,
+      "total_kmer_bits": 0.0631,
+      "pct_masked_by_early_pwm": 62.4,
+      "masking_z_score": 25.07
+    },
+    "synonym_vs_masking_examples": [
+      {
+        "seed": "-1+3-2-3",
+        "n_hits": 1183,
+        "n_variants": 31,
+        "masked_bits_on_next_note": 0.6472,
+        "z_mask": 56.19,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "+2-3+2-3",
+        "n_hits": 982,
+        "n_variants": 32,
+        "masked_bits_on_next_note": 0.5944,
+        "z_mask": 52.99,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "+3+3+1+3",
+        "n_hits": 477,
+        "n_variants": 28,
+        "masked_bits_on_next_note": 0.5738,
+        "z_mask": 24.91,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "-1-1-1-1",
+        "n_hits": 898,
+        "n_variants": 33,
+        "masked_bits_on_next_note": 0.3543,
+        "z_mask": 24.61,
+        "verdict": "SPLIT (High Masking!)"
+      },
+      {
+        "seed": "0-10>+4",
+        "n_hits": 891,
+        "n_variants": 29,
+        "masked_bits_on_next_note": 0.3159,
+        "z_mask": 23.68,
+        "verdict": "SPLIT (High Masking!)"
+      }
+    ],
+    "per_pwm_next_note": [
+      {
+        "pwm_idx": 11,
+        "n_hits": 1183,
+        "n_variants": 31,
+        "masked_bits_corr": 0.6472,
+        "z_mask": 56.19
+      },
+      {
+        "pwm_idx": 6,
+        "n_hits": 982,
+        "n_variants": 32,
+        "masked_bits_corr": 0.5944,
+        "z_mask": 52.99
+      },
+      {
+        "pwm_idx": 13,
+        "n_hits": 477,
+        "n_variants": 28,
+        "masked_bits_corr": 0.5738,
+        "z_mask": 24.91
+      },
+      {
+        "pwm_idx": 2,
+        "n_hits": 1275,
+        "n_variants": 32,
+        "masked_bits_corr": 0.4981,
+        "z_mask": 46.18
+      },
+      {
+        "pwm_idx": 14,
+        "n_hits": 723,
+        "n_variants": 26,
+        "masked_bits_corr": 0.4836,
+        "z_mask": 25.02
+      },
+      {
+        "pwm_idx": 4,
+        "n_hits": 2077,
+        "n_variants": 31,
+        "masked_bits_corr": 0.4796,
+        "z_mask": 73.69
+      },
+      {
+        "pwm_idx": 12,
+        "n_hits": 495,
+        "n_variants": 33,
+        "masked_bits_corr": 0.4765,
+        "z_mask": 24.26
+      },
+      {
+        "pwm_idx": 10,
+        "n_hits": 515,
+        "n_variants": 29,
+        "masked_bits_corr": 0.4486,
+        "z_mask": 14.26
+      },
+      {
+        "pwm_idx": 8,
+        "n_hits": 990,
+        "n_variants": 30,
+        "masked_bits_corr": 0.4132,
+        "z_mask": 28.57
+      },
+      {
+        "pwm_idx": 9,
+        "n_hits": 1328,
+        "n_variants": 29,
+        "masked_bits_corr": 0.4126,
+        "z_mask": 43.37
+      },
+      {
+        "pwm_idx": 7,
+        "n_hits": 522,
+        "n_variants": 25,
+        "masked_bits_corr": 0.401,
+        "z_mask": 15.96
+      },
+      {
+        "pwm_idx": 5,
+        "n_hits": 940,
+        "n_variants": 32,
+        "masked_bits_corr": 0.3767,
+        "z_mask": 20.87
+      },
+      {
+        "pwm_idx": 3,
+        "n_hits": 694,
+        "n_variants": 29,
+        "masked_bits_corr": 0.3753,
+        "z_mask": 19.73
+      },
+      {
+        "pwm_idx": 0,
+        "n_hits": 1515,
+        "n_variants": 33,
+        "masked_bits_corr": 0.3671,
+        "z_mask": 42.7
+      },
+      {
+        "pwm_idx": 1,
+        "n_hits": 898,
+        "n_variants": 33,
+        "masked_bits_corr": 0.3543,
+        "z_mask": 24.61
+      },
+      {
+        "pwm_idx": 15,
+        "n_hits": 891,
+        "n_variants": 29,
+        "masked_bits_corr": 0.3159,
+        "z_mask": 23.68
+      }
+    ]
+  }
+}
