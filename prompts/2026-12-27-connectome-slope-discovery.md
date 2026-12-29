@@ -873,3 +873,12 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
   - Redid `01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav` in the exact 40-bar @ 106 BPM format (94.5s) as TWO fresh random-seed takes, sampling phrases directly from homotypic-filtered Autoseed Multinomial-1 Shard-Extended Musical PWMs (`W=5..8`) and steering with promoted `autoseed_graph.layer_cake` at strict `alpha=0.05` + Zero-AI Q-A pitch handoffs + fixed in-tune diatonic bends, `+/-25c` vibrato, and pre-amp `2f/3f` harmonic feedback (100% ear-verified end-to-end):
     1. `01_g4_world_summit_v3_PWM_Shards_LayerCake_TakeA_16nps.wav/.mp3` (Seed 20261, Yngwie 16 nps, Layer-Cake PWM gains: Santana `+1.78`, Reggae `+0.81`, Yngwie `+1.07`; classic harmonized 3-guitar finale).
     2. `02_g4_world_summit_v3_PWM_Shards_LayerCake_TakeB_FreshFinale_16nps.wav/.mp3` (Seed 20269, Yngwie 15 nps, Layer-Cake PWM gains: Santana `+1.15`, Reggae `+0.94`, Yngwie `+0.85`; brand-new PWM-seeded 3-guitar harmonized finale!).
+
+### Prompt 114 (2026-12-29)
+> OK, can you redo the old DigDug stuff also, with the classical composers, and one maybe with some of the guitar heros. the way they were but with new models
+
+- **Commits:** `signed-recursive-autoseed@746c53f`, `5098bb1` (`digdug_v2_classical_and_guitar_heroes_pwm_layer_cake.py`)
+- **Deliverables (all 3 tracks 100% ear-verified end-to-end, HTTP/2 200 CDN + LAN jukebox):**
+  1. `01_digdug_2moz_4viv_4digdug_PWM_LayerCake_C64_SID.wav/.mp3` (59.0s @ 134 BPM): Classic 2 Mozart : 4 Vivaldi : 4 Dig Dug intact 1-bar joint-block mixtype on authentic 1982 C64 MOS 6581 SID, steered by Mozart-vs-Vivaldi Shard-Extended PWM Layer-Cake (`VivPWM(+2-2+2-2+2, W=5)`, sep gain `+0.53`).
+  2. `02_digdug_2moz_4viv_4digdug_PWM_LayerCake_Harpsichord_Piano.wav/.mp3` (61.5s @ 132 BPM): Same PWM + Layer-Cake score rendered on studio FluidR3_GM Concert Harpsichord + Acoustic Grand Piano.
+  3. `03_digdug_guitar_heroes_moore_evh_yngwie_mozart_PWM_LayerCake_16nps.wav/.mp3` (75.5s @ 132 BPM): Authentic 1982 C64 SID Dig Dug D-minor intro -> Dig Dug x Mozart twin-guitar neoclassical riff -> Gary Moore in-tune blues bends & 2f/3f feedback -> Eddie Van Halen *Eruption* Shard-PWM (`+3+3<-4+3+3<-4+3+3, W=8, Z=35.4`) at 14 nps -> Layer-Cake Yngwie 16-nps shred (`gain +1.37`) -> 3-guitar harmonized + C64 SID finale.
