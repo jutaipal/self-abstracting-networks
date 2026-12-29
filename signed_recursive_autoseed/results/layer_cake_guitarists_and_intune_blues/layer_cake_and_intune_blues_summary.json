@@ -1,0 +1,165 @@
+{
+  "layer_cake_19guitarist_benchmark": {
+    "runtime_sec": 53.5,
+    "n_guitarists": 19,
+    "n_songs": 206,
+    "n_features": 210,
+    "models": {
+      "Monolithic_UrAutoseed_v3": {
+        "params": 4009,
+        "macro_auc": 0.7561,
+        "top1": 0.3495,
+        "top3": 0.4951,
+        "nll_bits_per_song": 3.7881,
+        "cat70": 0.1019
+      },
+      "Pure_Crystal_LayerCake": {
+        "params": 21,
+        "macro_auc": 0.5007,
+        "top1": 0.1117,
+        "top3": 0.2476,
+        "nll_bits_per_song": 4.0852,
+        "cat70": 0.0
+      },
+      "OneBit_CrystalPlusFluid_Gate": {
+        "params": 21,
+        "macro_auc": 0.5942,
+        "top1": 0.1796,
+        "top3": 0.3107,
+        "nll_bits_per_song": 3.9253,
+        "cat70": 0.0049
+      },
+      "Fluid_OvR_Dense": {
+        "params": 4009,
+        "macro_auc": 0.7431,
+        "top1": 0.3495,
+        "top3": 0.4709,
+        "nll_bits_per_song": 4.096,
+        "cat70": 0.1117
+      }
+    },
+    "compression_ratio": 188.66,
+    "mean_layers": 0.11,
+    "fluid_gate_on_rate": 0.158,
+    "peeled_rules": {
+      "Alexi_Laiho_COB": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "Eddie_Van_Halen": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "Randy_Rhoads_Ozzy": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "Gary_Moore": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "Carlos_Santana": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "David_Gilmour": {
+        "n_layers": 0,
+        "stop_reason": "cmi_sampling_floor_at_layer_1",
+        "n_active": 0,
+        "top_rules": []
+      },
+      "Bob_Marley": {
+        "n_layers": 1,
+        "stop_reason": "cmi_sampling_floor_at_layer_2",
+        "n_active": 1,
+        "top_rules": [
+          [
+            "rest_frac",
+            0.531
+          ]
+        ]
+      },
+      "Pat_Metheny": {
+        "n_layers": 1,
+        "stop_reason": "cmi_sampling_floor_at_layer_2",
+        "n_active": 1,
+        "top_rules": [
+          [
+            "blues_b5",
+            0.571
+          ]
+        ]
+      }
+    }
+  },
+  "fixed_intune_blues_tracks": [
+    {
+      "file": "01_FIXED_InTune_GaryMoore_Blues_Bends_Vibrato_Feedback.wav",
+      "bpm": 92,
+      "dur_s": 23.8
+    },
+    {
+      "file": "02_FIXED_InTune_GaryMoore_vs_AlexiLaiho_Duel.wav",
+      "bpm": 114,
+      "dur_s": 52.89
+    }
+  ],
+  "balanced_shred_vs_nonshred_benchmark": {
+    "n_shred": 87,
+    "n_nonshred": 119,
+    "monolithic": {
+      "params": 211,
+      "auc": 0.8678,
+      "acc": 0.791,
+      "nll_bits": 0.679,
+      "cat85": 0.063
+    },
+    "pure_crystal_layer_cake": {
+      "params": 4,
+      "auc": 0.7487,
+      "acc": 0.704,
+      "nll_bits": 0.841,
+      "cat85": 0.005
+    },
+    "onebit_crystal_plus_fluid": {
+      "params": 4,
+      "auc": 0.8221,
+      "acc": 0.767,
+      "nll_bits": 0.741,
+      "cat85": 0.024,
+      "fluid_on_folds": "3/5"
+    },
+    "peeled_shred_rules": [
+      [
+        "iv3(7,0,0)",
+        -0.47
+      ],
+      [
+        "gap2(0,+7)",
+        0.375
+      ],
+      [
+        "iv3(0,0,+7)",
+        0.297
+      ],
+      [
+        "rhy(0F->+1F)",
+        0.27
+      ],
+      [
+        "iv3(7,-7,0)",
+        0.26
+      ]
+    ]
+  }
+}
