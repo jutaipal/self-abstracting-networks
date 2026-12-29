@@ -1,0 +1,46 @@
+{
+  "omniglot": {
+    "images_background.zip": {
+      "sha256": "ad41ab679c8b5d90b271ef46be6987cc81211774a695c29dcc5367b2b26ee640",
+      "bytes": 9464212
+    },
+    "images_evaluation.zip": {
+      "sha256": "1f61a8f3366785b057fc117d9228e78a16e3d976c8953b2a10fcc74cf0609cee",
+      "bytes": 6462886
+    },
+    "strokes_background.zip": {
+      "sha256": "c1e445d158fd74b6adf81f1387ebe051f5a23923bdb0c16f539d6e707ce056d4",
+      "bytes": 25653493
+    },
+    "strokes_evaluation.zip": {
+      "sha256": "17185a39049e62d6e6a26070fa5c58e5ce7dbaff826a9f78595bdd7881d2070b",
+      "bytes": 19185747
+    }
+  },
+  "music_quartets_pd": {
+    "humdrum-mozart-quartets": {
+      "git_commit": "a56fda43a1c03a634881bf66d5710d3268c7a17e",
+      "n_movements": 82,
+      "n_quartets": 27,
+      "source_editions_YOR": {
+        "Breitkopf & H\u00c3\u00a4rtel Edition": 82
+      }
+    },
+    "humdrum-haydn-quartets": {
+      "git_commit": "3047e9958ad0b326890411d21c8b74e54c6a6b6c",
+      "n_movements": 210,
+      "n_quartets": 59,
+      "source_editions_YOR": {
+        "Bremner Edition, 1772": 27,
+        "Trautwein Edition": 135,
+        "Offenbach Edition 2377, 1807": 2,
+        "Pleyel Edition, volume 3": 3,
+        "Richault Edition, volume 4": 4,
+        "Richault Edition, volume 7": 4,
+        "Richault Edition, volume 8": 4,
+        "Richault Edition, volume 6": 4,
+        "Dover Edition; reprint of Eulenburg Edition": 27
+      }
+    }
+  }
+}

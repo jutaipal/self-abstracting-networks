@@ -1,0 +1,158 @@
+"""Feature lifecycle management and Two-Part MDL selection gate.
+
+Supports all five structural operations requested in the mission:
+  1. EMERGE:     Add a newly discovered positive (overrepresented) or negative
+                 (underrepresented/forbidden) rule from discriminator residuals.
+  2. FRAGMENT:   Split an overly broad rule into context-conditioned sub-rules.
+  3. SPECIALISE: Retain a general rule while adding a rare-context exception rule.
+  4. MERGE:      Generalise two structurally similar, equal-weight rules into one
+                 shorter shared rule when total MDL drops.
+  5. DISAPPEAR:  Prune redundant, weak, or subsumed rules when removing them lowers
+                 held-out two-part MDL L(M) + L(D_val | M).
+
+Also implements bounded 2-step Expand -> Contract (or Pair-Emerge) moves to escape
+1-step greedy reachability traps (THEORY_OPTIMALITY_AND_IRREDUCIBILITY.md).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+import numpy as np
+
+from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
+
+
+@dataclass
+class GateDecision:
+    accepted: bool
+    op: str
+    old_mdl_bits: float
+    new_mdl_bits: float
+    delta_mdl_bits: float
+    old_nll_bits: float
+    new_nll_bits: float
+    old_model_bits: float
+    new_model_bits: float
+    description: str
+    new_model: Optional[GenerativeModel] = None
+
+
+def apply_proposal_to_rules(
+    current_rules: Sequence[Rule],
+    proposal: CandidateProposal,
+) -> List[Rule]:
+    """Return a clean updated rule list with removals and additions applied."""
+    remove_set = set(proposal.remove_rule_ids)
+    kept = [r.clone() for r in current_rules if r.rule_id not in remove_set]
+    existing_ids = {r.rule_id for r in kept}
+    for r in proposal.add_rules:
+        if r.rule_id not in existing_ids:
+            kept.append(r.clone())
+            existing_ids.add(r.rule_id)
+    return kept
+
+
+def evaluate_proposal_mdl_gate(
+    adapter: DomainAdapter,
+    current_model: GenerativeModel,
+    proposal: CandidateProposal,
+    train_samples: Sequence[Any],
+    val_samples: Sequence[Any],
+    rng: np.random.Generator,
+    selection_margin_bits: float = 0.5,
+    allow_equal_nll_compression: bool = True,
+) -> GateDecision:
+    """Fit the proposed rule set strictly at natural frequencies on train_samples,
+    then evaluate held-out Two-Part MDL L(M) + L(D_val | M) on val_samples.
+
+    A proposal is accepted if:
+      new_mdl_bits < old_mdl_bits - selection_margin_bits
+    (or for pure compression ops 'disappear'/'merge', if new_mdl_bits < old_mdl_bits - 0.1).
+    """
+    old_rules = current_model.get_rules()
+    new_rules = apply_proposal_to_rules(old_rules, proposal)
+
+    old_model_bits = current_model.model_bits()
+    old_val_nll = float(np.sum(current_model.log_prob_bits(val_samples)))
+    old_mdl = old_model_bits + old_val_nll
+
+    new_model = adapter.fit_model(new_rules, train_samples, rng=rng, base_model=current_model)
+    new_model_bits = new_model.model_bits()
+    new_val_nll = float(np.sum(new_model.log_prob_bits(val_samples)))
+    new_mdl = new_model_bits + new_val_nll
+    delta = new_mdl - old_mdl
+
+    margin = 0.1 if (allow_equal_nll_compression and proposal.op in ("disappear", "merge")) else selection_margin_bits
+    accepted = bool(delta < -margin)
+
+    desc = proposal.reason or f"{proposal.op}: +{len(proposal.add_rules)} -{len(proposal.remove_rule_ids)}"
+    return GateDecision(
+        accepted=accepted,
+        op=proposal.op,
+        old_mdl_bits=float(old_mdl),
+        new_mdl_bits=float(new_mdl),
+        delta_mdl_bits=float(delta),
+        old_nll_bits=float(old_val_nll / max(1, len(val_samples))),
+        new_nll_bits=float(new_val_nll / max(1, len(val_samples))),
+        old_model_bits=float(old_model_bits),
+        new_model_bits=float(new_model_bits),
+        description=desc,
+        new_model=new_model if accepted else None,
+    )
+
+
+def run_compression_pass(
+    adapter: DomainAdapter,
+    current_model: GenerativeModel,
+    train_samples: Sequence[Any],
+    val_samples: Sequence[Any],
+    cycle: int,
+    rng: np.random.Generator,
+    max_merges: int = 4,
+    max_prunes: int = 6,
+) -> Tuple[GenerativeModel, List[GateDecision]]:
+    """Sleep / Refactoring pass: attempt MERGE (generalise) and DISAPPEAR (prune)
+    moves strictly minimizing held-out Two-Part MDL."""
+    events: List[GateDecision] = []
+    model = current_model
+
+    # 1. MERGE structurally compatible rules with similar weights
+    merge_proposals = adapter.propose_merge_candidates(model.get_rules(), cycle=cycle)
+    for prop in merge_proposals[:max_merges]:
+        dec = evaluate_proposal_mdl_gate(
+            adapter, model, prop, train_samples, val_samples, rng=rng,
+            selection_margin_bits=0.1,
+        )
+        if dec.accepted and dec.new_model is not None:
+            model = dec.new_model
+            events.append(dec)
+
+    # 2. DISAPPEAR: test pruning weakest-weight rules first
+    pruned = 0
+    while pruned < max_prunes:
+        rules = model.get_rules()
+        if not rules:
+            break
+        # Order by smallest |weight| / largest code cost first
+        ranked = sorted(rules, key=lambda r: abs(r.weight) / max(1.0, r.total_bits()))
+        did_prune = False
+        for r in ranked[: min(5, len(ranked))]:
+            prop = CandidateProposal(
+                op="disappear",
+                remove_rule_ids=[r.rule_id],
+                reason=f"prune redundant/weak rule {r.rule_id} (w={r.weight:+.3f})",
+            )
+            dec = evaluate_proposal_mdl_gate(
+                adapter, model, prop, train_samples, val_samples, rng=rng,
+                selection_margin_bits=0.1,
+            )
+            if dec.accepted and dec.new_model is not None:
+                model = dec.new_model
+                events.append(dec)
+                pruned += 1
+                did_prune = True
+                break
+        if not did_prune:
+            break
+
+    return model, events

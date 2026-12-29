@@ -1,0 +1,480 @@
+"""Unified domain-agnostic Adversarial Self-Extraction (ASE) Engine.
+
+Executes the closed-loop discovery algorithm on ANY domain implementing DomainAdapter:
+  Cycle t = 1..T:
+    1. Generate synthetic observations from current interpretable model M_{t-1}.
+    2. Train unrestricted neural discriminator D_t on train (Real vs M_{t-1});
+       evaluate on val + Real-vs-Real negative control + historical critic regression bank.
+    3. If D_t approaches chance on val, escalate/invent a stronger discriminator
+       architecture from the ladder before concluding convergence.
+    4. Extract two-sided bounded residual weights (w_pos, w_neg) and localized
+       neural site attributions a_w(x; site).
+    5. Propose candidate interpretable rules (overrepresented & underrepresented),
+       rank by exponential-family Rao MDL gain + discriminator log-odds covariance.
+    6. Execute lifecycle moves gated strictly by held-out Two-Part MDL at natural
+       frequencies:
+         - EMERGE (single + bounded 2-step pair-emerge for reachability traps)
+         - FRAGMENT / SPECIALISE (split/refine rules with bimodal discriminator residuals)
+         - MERGE & DISAPPEAR (downward compression / refactoring pass)
+    7. Maintain a version space of near-tied competing hypotheses (within delta_equiv bits)
+       for observational-equivalence detection and EIG intervention proposals.
+"""
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+import numpy as np
+
+from .discriminators import (
+    DISCRIMINATOR_LADDER_1D,
+    DISCRIMINATOR_LADDER_2D,
+    TrainedDiscriminator,
+    train_neural_discriminator,
+)
+from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
+from .lifecycle import GateDecision, evaluate_proposal_mdl_gate, run_compression_pass
+from .residuals import (
+    ResidualBundle,
+    build_residual_bundle,
+    detect_bimodal_rules,
+    score_candidate_rule,
+)
+
+
+@dataclass
+class ASEConfig:
+    max_cycles: int = 8
+    start_disc_level: int = 1
+    max_disc_level: int = 4
+    disc_epochs: int = 22
+    disc_escalate_auc_thresh: float = 0.54
+    disc_stop_auc_thresh: float = 0.525
+    top_k_emerge_test: int = 8
+    max_rules_added_per_cycle: int = 3
+    selection_margin_bits: float = 1.0
+    enable_two_sided: bool = True         # ablation switch: negative/underrepresented rules
+    enable_compression: bool = True       # ablation switch: merge & disappear moves
+    enable_fragment: bool = True          # ablation switch: fragment & specialise moves
+    enable_escalation: bool = True        # ablation switch: invent stronger discriminators
+    enable_pair_escape: bool = True       # bounded 2-step expand move when greedy stalls
+    keep_version_space: bool = True
+    version_space_tol_bits: float = 6.0
+    prefer_gpu: bool = True
+    seed: int = 42
+    verbose: bool = True
+
+
+@dataclass
+class CycleRecord:
+    cycle: int
+    disc_name: str
+    disc_level: int
+    disc_val_auc: float
+    disc_val_acc: float
+    disc_val_brier: float
+    disc_neg_ctrl_auc: float
+    historical_max_auc: float
+    escalated_to: Optional[str]
+    n_candidates_proposed: int
+    accepted_ops: List[Dict[str, Any]]
+    n_rules_after: int
+    model_bits_after: float
+    val_nll_bits_after: float
+    val_mdl_bits_after: float
+    wall_seconds: float
+    rules_snapshot: List[Dict[str, Any]] = field(default_factory=list)
+
+
+@dataclass
+class ASEResult:
+    final_model: GenerativeModel
+    initial_model: GenerativeModel
+    history: List[CycleRecord]
+    version_space: List[GenerativeModel]
+    total_wall_seconds: float
+    stop_reason: str
+    lifecycle_counts: Dict[str, int]
+
+
+class AdversarialSelfExtractor:
+    """Domain-agnostic Adversarial Self-Extraction engine."""
+
+    def __init__(self, adapter: DomainAdapter, config: Optional[ASEConfig] = None):
+        self.adapter = adapter
+        self.cfg = config or ASEConfig()
+
+    def run(
+        self,
+        train_samples: Sequence[Any],
+        val_samples: Sequence[Any],
+        initial_model: Optional[GenerativeModel] = None,
+    ) -> ASEResult:
+        t0_all = time.perf_counter()
+        rng = np.random.default_rng(self.cfg.seed)
+
+        model = initial_model if initial_model is not None else self.adapter.initial_model(train_samples, rng)
+        init_model = model
+        version_space: List[GenerativeModel] = [model]
+
+        X_real_tr = self.adapter.to_tensor(train_samples)
+        X_real_val = self.adapter.to_tensor(val_samples)
+        max_ladder = (len(DISCRIMINATOR_LADDER_1D) if self.adapter.tensor_ndim == 2 else len(DISCRIMINATOR_LADDER_2D)) - 1
+        max_lvl = min(self.cfg.max_disc_level, max_ladder)
+
+        disc_level = min(self.cfg.start_disc_level, max_lvl)
+        historical_critics: List[TrainedDiscriminator] = []
+        history: List[CycleRecord] = []
+        lifecycle_counts = {"emerge": 0, "emerge_neg": 0, "fragment": 0, "specialise": 0, "merge": 0, "disappear": 0, "pair_emerge": 0}
+        stop_reason = "max_cycles"
+
+        if self.cfg.verbose:
+            print(
+                f"[ASE:{self.adapter.name}] Init | rules={len(model.get_rules())} "
+                f"L(M)={model.model_bits():.1f}b val_NLL={model.mean_nll_bits(val_samples):.3f}b "
+                f"val_MDL={model.total_mdl_bits(val_samples):.1f}b",
+                flush=True,
+            )
+
+        for cycle in range(1, self.cfg.max_cycles + 1):
+            tc0 = time.perf_counter()
+            n_tr = len(train_samples)
+            n_val = len(val_samples)
+
+            gen_tr = model.sample(n_tr, rng)
+            gen_val = model.sample(n_val, rng)
+            X_gen_tr = self.adapter.to_tensor(gen_tr)
+            X_gen_val = self.adapter.to_tensor(gen_val)
+
+            # 1. Train current neural discriminator
+            disc = train_neural_discriminator(
+                X_real_tr, X_gen_tr, X_real_val, X_gen_val,
+                level=disc_level,
+                epochs=self.cfg.disc_epochs,
+                seed=self.cfg.seed + 100 * cycle + disc_level,
+                prefer_gpu=self.cfg.prefer_gpu,
+                check_neg_control=True,
+            )
+
+            # 2. Check automatic discriminator escalation when current critic approaches chance
+            escalated_to: Optional[str] = None
+            if self.cfg.enable_escalation and disc.val_auc < self.cfg.disc_escalate_auc_thresh and disc_level < max_lvl:
+                best_disc = disc
+                for next_lvl in range(disc_level + 1, max_lvl + 1):
+                    cand_disc = train_neural_discriminator(
+                        X_real_tr, X_gen_tr, X_real_val, X_gen_val,
+                        level=next_lvl,
+                        epochs=self.cfg.disc_epochs + 4,
+                        seed=self.cfg.seed + 100 * cycle + 30 + next_lvl,
+                        prefer_gpu=self.cfg.prefer_gpu,
+                        check_neg_control=True,
+                    )
+                    if cand_disc.val_auc > best_disc.val_auc + 0.015:
+                        best_disc = cand_disc
+                        disc_level = next_lvl
+                        escalated_to = cand_disc.name
+                        if best_disc.val_auc >= self.cfg.disc_escalate_auc_thresh + 0.03:
+                            break
+                disc = best_disc
+
+            # 3. Historical critic regression bank evaluation
+            hist_max_auc = disc.val_auc
+            if historical_critics:
+                X_va_cat = np.concatenate([X_real_val, X_gen_val], axis=0)
+                y_va_cat = np.concatenate([np.ones(len(X_real_val)), np.zeros(len(X_gen_val))])
+                from sklearn.metrics import roc_auc_score
+                for hc in historical_critics:
+                    p_hc = hc.predict_proba(X_va_cat)
+                    auc_hc = float(roc_auc_score(y_va_cat, p_hc))
+                    hist_max_auc = max(hist_max_auc, auc_hc)
+            if disc.val_auc >= 0.56:
+                historical_critics.append(disc)
+                if len(historical_critics) > 6:
+                    historical_critics = historical_critics[-6:]
+
+            # 4. Extract two-sided bounded residuals & per-site neural attributions
+            logits_r = disc.predict_logits(X_real_tr)
+            logits_g = disc.predict_logits(X_gen_tr)
+            attr_r = disc.compute_site_attributions(X_real_tr, use_integrated_steps=1)
+            attr_g = disc.compute_site_attributions(X_gen_tr, use_integrated_steps=1)
+            bundle = build_residual_bundle(
+                logits_r, logits_g, attr_r, attr_g,
+                use_two_sided=self.cfg.enable_two_sided,
+            )
+
+            # 5. Propose candidate interpretable rules from discriminative evidence
+            raw_cands = self.adapter.propose_emerge_candidates(
+                real_samples=train_samples,
+                gen_samples=gen_tr,
+                w_pos=bundle.w_pos,
+                w_neg=bundle.w_neg,
+                site_attr_pos=bundle.site_attr_pos,
+                site_attr_neg=bundle.site_attr_neg,
+                current_rules=model.get_rules(),
+                cycle=cycle,
+                rng=rng,
+            )
+            if not self.cfg.enable_two_sided:
+                raw_cands = [r for r in raw_cands if r.polarity >= 0]
+
+            # Deduplicate against existing rules
+            existing_ids = {r.rule_id for r in model.get_rules()}
+            unique_cands: Dict[str, Rule] = {}
+            for r in raw_cands:
+                if r.rule_id not in existing_ids and r.rule_id not in unique_cands:
+                    unique_cands[r.rule_id] = r
+
+            # Score all candidates with domain-agnostic Rao MDL gain + discriminator covariance
+            scored_props: List[CandidateProposal] = []
+            for r in unique_cands.values():
+                sc = score_candidate_rule(self.adapter, r, train_samples, gen_tr, bundle)
+                pol = r.polarity if r.polarity != 0 else sc["suggested_polarity"]
+                if not self.cfg.enable_two_sided and pol < 0:
+                    continue
+                r_signed = r.clone(polarity=pol)
+                scored_props.append(
+                    CandidateProposal(
+                        op="emerge",
+                        add_rules=[r_signed],
+                        score=sc["combined_score"],
+                        rao_bits=sc["rao_net_bits"],
+                        disc_cov=sc["disc_corr"],
+                        reason=f"emerge({'+' if pol > 0 else '-'}) {r_signed.description} "
+                               f"[rao={sc['rao_net_bits']:+.1f}b, d_corr={sc['disc_corr']:+.3f}]",
+                    )
+                )
+            scored_props.sort(key=lambda p: p.score, reverse=True)
+
+            # 6. Execute lifecycle edits gated by Two-Part MDL at natural frequencies
+            accepted_ops: List[Dict[str, Any]] = []
+            added_this_cycle = 0
+            tested_near_ties: List[Tuple[float, GenerativeModel]] = []
+            curr_mdl_ref = model.total_mdl_bits(val_samples)
+
+            for prop in scored_props[: self.cfg.top_k_emerge_test]:
+                if added_this_cycle >= self.cfg.max_rules_added_per_cycle:
+                    break
+                dec = evaluate_proposal_mdl_gate(
+                    self.adapter, model, prop, train_samples, val_samples,
+                    rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                )
+                if dec.accepted and dec.new_model is not None:
+                    model = dec.new_model
+                    added_this_cycle += 1
+                    pol = prop.add_rules[0].polarity
+                    lifecycle_counts["emerge_neg" if pol < 0 else "emerge"] += 1
+                    accepted_ops.append({
+                        "op": "emerge_neg" if pol < 0 else "emerge",
+                        "rule_id": prop.add_rules[0].rule_id,
+                        "description": dec.description,
+                        "delta_mdl_bits": dec.delta_mdl_bits,
+                    })
+                    curr_mdl_ref = dec.new_mdl_bits
+                elif self.cfg.keep_version_space and abs(dec.new_mdl_bits - curr_mdl_ref) <= self.cfg.version_space_tol_bits:
+                    # Keep plausible competing model for observational equivalence detection
+                    cand_m = self.adapter.fit_model(
+                        [r.clone() for r in model.get_rules()] + [r.clone() for r in prop.add_rules],
+                        train_samples, rng=rng, base_model=model,
+                    )
+                    tested_near_ties.append((dec.new_mdl_bits, cand_m))
+
+            # 6b. Bounded 2-step pair-emerge escape if single-rule emerge stalled while critic still strong
+            if (
+                self.cfg.enable_pair_escape
+                and added_this_cycle == 0
+                and disc.val_auc > self.cfg.disc_stop_auc_thresh + 0.02
+                and len(scored_props) >= 2
+            ):
+                pair_cands = scored_props[:4]
+                for i in range(len(pair_cands)):
+                    for j in range(i + 1, len(pair_cands)):
+                        r1 = pair_cands[i].add_rules[0]
+                        r2 = pair_cands[j].add_rules[0]
+                        pair_prop = CandidateProposal(
+                            op="pair_emerge",
+                            add_rules=[r1, r2],
+                            reason=f"2-step pair_emerge: {r1.rule_id} + {r2.rule_id}",
+                        )
+                        dec = evaluate_proposal_mdl_gate(
+                            self.adapter, model, pair_prop, train_samples, val_samples,
+                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                        )
+                        if dec.accepted and dec.new_model is not None:
+                            model = dec.new_model
+                            added_this_cycle += 2
+                            lifecycle_counts["pair_emerge"] += 1
+                            accepted_ops.append({
+                                "op": "pair_emerge",
+                                "rule_id": f"{r1.rule_id}+{r2.rule_id}",
+                                "description": dec.description,
+                                "delta_mdl_bits": dec.delta_mdl_bits,
+                            })
+                            break
+                    if added_this_cycle > 0:
+                        break
+
+            # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
+            if self.cfg.enable_fragment and model.get_rules():
+                bimodal = detect_bimodal_rules(self.adapter, model.get_rules(), train_samples, bundle)
+                for rule_b, _bscore in bimodal[:3]:
+                    frag_props = self.adapter.propose_fragment_candidates(
+                        rule_b, train_samples, gen_tr, bundle.logits_real, bundle.logits_gen,
+                        cycle=cycle, rng=rng,
+                    )
+                    for fprop in frag_props[:3]:
+                        dec = evaluate_proposal_mdl_gate(
+                            self.adapter, model, fprop, train_samples, val_samples,
+                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                        )
+                        if dec.accepted and dec.new_model is not None:
+                            model = dec.new_model
+                            op_key = "specialise" if fprop.op == "specialise" else "fragment"
+                            lifecycle_counts[op_key] += 1
+                            accepted_ops.append({
+                                "op": op_key,
+                                "rule_id": ",".join(r.rule_id for r in fprop.add_rules),
+                                "description": dec.description,
+                                "delta_mdl_bits": dec.delta_mdl_bits,
+                            })
+                            break
+
+            # 6d. Downward Compression / Refactoring pass (MERGE & DISAPPEAR)
+            if self.cfg.enable_compression and len(model.get_rules()) >= 1:
+                model, comp_events = run_compression_pass(
+                    self.adapter, model, train_samples, val_samples, cycle=cycle, rng=rng,
+                )
+                for ce in comp_events:
+                    lifecycle_counts[ce.op] = lifecycle_counts.get(ce.op, 0) + 1
+                    accepted_ops.append({
+                        "op": ce.op,
+                        "rule_id": "",
+                        "description": ce.description,
+                        "delta_mdl_bits": ce.delta_mdl_bits,
+                    })
+
+            # Update version space
+            if self.cfg.keep_version_space:
+                best_mdl_now = model.total_mdl_bits(val_samples)
+                vs_cands = [(best_mdl_now, model)] + [
+                    (m.total_mdl_bits(val_samples), m) for m in version_space
+                ] + tested_near_ties
+                # Deduplicate by sorted rule IDs
+                seen_keys = set()
+                pruned_vs = []
+                for mdl_v, mv in sorted(vs_cands, key=lambda t: t[0]):
+                    key = tuple(sorted(r.rule_id for r in mv.get_rules()))
+                    if key not in seen_keys and mdl_v <= best_mdl_now + self.cfg.version_space_tol_bits:
+                        seen_keys.add(key)
+                        pruned_vs.append(mv)
+                version_space = pruned_vs[:6]
+
+            wall_c = time.perf_counter() - tc0
+            val_nll_after = model.mean_nll_bits(val_samples)
+            val_mdl_after = model.total_mdl_bits(val_samples)
+            rec = CycleRecord(
+                cycle=cycle,
+                disc_name=disc.name,
+                disc_level=disc.level,
+                disc_val_auc=disc.val_auc,
+                disc_val_acc=disc.val_acc,
+                disc_val_brier=disc.val_brier,
+                disc_neg_ctrl_auc=disc.neg_ctrl_auc,
+                historical_max_auc=hist_max_auc,
+                escalated_to=escalated_to,
+                n_candidates_proposed=len(scored_props),
+                accepted_ops=accepted_ops,
+                n_rules_after=len(model.get_rules()),
+                model_bits_after=model.model_bits(),
+                val_nll_bits_after=val_nll_after,
+                val_mdl_bits_after=val_mdl_after,
+                wall_seconds=wall_c,
+                rules_snapshot=[r.to_dict() for r in model.get_rules()],
+            )
+            history.append(rec)
+
+            if self.cfg.verbose:
+                ops_str = "; ".join(a["op"] for a in accepted_ops) if accepted_ops else "none"
+                esc_str = f" [ESCALATED->{escalated_to}]" if escalated_to else ""
+                print(
+                    f"[ASE:{self.adapter.name}] Cycle {cycle}/{self.cfg.max_cycles} | "
+                    f"{disc.name} val_AUC={disc.val_auc:.3f} (nc={disc.neg_ctrl_auc:.3f}){esc_str} | "
+                    f"ops=[{ops_str}] | rules={rec.n_rules_after} L(M)={rec.model_bits_after:.1f}b "
+                    f"val_NLL={val_nll_after:.3f}b MDL={val_mdl_after:.1f}b ({wall_c:.1f}s)",
+                    flush=True,
+                )
+
+            # Stopping criteria: only stop if BOTH no edits accepted AND (disc near chance at max level OR 2 consecutive empty cycles)
+            if not accepted_ops:
+                if disc.val_auc <= self.cfg.disc_stop_auc_thresh and (not self.cfg.enable_escalation or disc_level >= max_lvl):
+                    stop_reason = "adversary_emptied_at_max_level"
+                    break
+                if disc_level < max_lvl and self.cfg.enable_escalation:
+                    disc_level += 1  # force stronger discriminator next round!
+                elif len(history) >= 2 and not history[-2].accepted_ops:
+                    stop_reason = "no_mdl_improving_edits_remaining"
+                    break
+
+        return ASEResult(
+            final_model=model,
+            initial_model=init_model,
+            history=history,
+            version_space=version_space,
+            total_wall_seconds=time.perf_counter() - t0_all,
+            stop_reason=stop_reason,
+            lifecycle_counts=lifecycle_counts,
+        )
+
+
+# ==============================================================================
+# ACTIVE INTERVENTION / OBSERVATIONAL EQUIVALENCE EIG SELECTOR
+# ==============================================================================
+def select_most_informative_intervention(
+    competing_models: Sequence[GenerativeModel],
+    candidate_interventions: Sequence[Dict[str, Any]],
+    conditional_outcome_fn: Callable[[GenerativeModel, Dict[str, Any]], np.ndarray],
+    model_weights: Optional[np.ndarray] = None,
+) -> Dict[str, Any]:
+    """Identify structural uncertainty across observationally equivalent models and
+    select the intervention maximizing Expected Information Gain (JSD across models):
+
+        EIG(int) = H(sum_h w_h P_h(Y | do(int))) - sum_h w_h H(P_h(Y | do(int)))
+    """
+    H = len(competing_models)
+    if H <= 1 or not candidate_interventions:
+        return {
+            "n_competing_models": H,
+            "uncertain": False,
+            "best_intervention": None,
+            "best_eig_bits": 0.0,
+            "ranked_interventions": [],
+        }
+
+    w = np.ones(H, dtype=np.float64) / float(H) if model_weights is None else np.asarray(model_weights, dtype=np.float64)
+    w = w / max(float(np.sum(w)), 1e-12)
+
+    def _entropy_bits(p: np.ndarray) -> float:
+        pc = np.clip(p, 1e-12, 1.0)
+        pc = pc / np.sum(pc)
+        return float(-np.sum(pc * np.log2(pc)))
+
+    scored = []
+    for iv in candidate_interventions:
+        dists = [np.asarray(conditional_outcome_fn(m, iv), dtype=np.float64) for m in competing_models]
+        dists = [d / max(float(np.sum(d)), 1e-12) for d in dists]
+        mix = sum(w[h] * dists[h] for h in range(H))
+        eig = max(0.0, _entropy_bits(mix) - sum(w[h] * _entropy_bits(dists[h]) for h in range(H)))
+        scored.append({
+            "intervention": iv,
+            "eig_bits": float(eig),
+            "model_predictions": [d.tolist() for d in dists],
+        })
+    scored.sort(key=lambda x: x["eig_bits"], reverse=True)
+    best = scored[0]
+    return {
+        "n_competing_models": H,
+        "uncertain": bool(best["eig_bits"] > 1e-3),
+        "best_intervention": best["intervention"],
+        "best_eig_bits": float(best["eig_bits"]),
+        "ranked_interventions": scored[:10],
+    }
