@@ -15,3 +15,4 @@ OK, this sounds productive, please go on. edit the main also on self-abstracting
 - particular-algorithm-objective · [9c084fa6c7f1d0a5196913fd5146d97a84cebb47](https://github.com/jutaipal/self-abstracting-networks/commit/9c084fa6c7f1d0a5196913fd5146d97a84cebb47)
 - adversarial-self-abstractor · [9dabfa7bc90aacaf03596507f24441950c775607](https://github.com/jutaipal/self-abstracting-networks/commit/9dabfa7bc90aacaf03596507f24441950c775607)
 - main · [697006625ca722e1465a89085ce8312a17ce11bb](https://github.com/jutaipal/self-abstracting-networks/commit/697006625ca722e1465a89085ce8312a17ce11bb)
+- particular-algorithm-objective · [061a2f7da29e5b12096b12f9a909807566339bdf](https://github.com/jutaipal/self-abstracting-networks/commit/061a2f7da29e5b12096b12f9a909807566339bdf) · SVG formatting only
