@@ -33,3 +33,10 @@
 
 - **Resulting commit:**
   - `inference-time-self-abstraction`: `27d9aa4` (`theory_upgraded_router.py`, `benchmark_router_ablation.py`, `figures/router_upgrade_ablation.png`, head-to-head A/B ablations vs legacy `proposer_router.py` gate)
+
+7. `2026-12-29T15:05:39Z`
+> OK, load these
+
+- **Resulting commits:**
+  - `asa-kraft-fluid-router`: `98e1298` (ported Telescoping Kraft Guard, 4-Way Controller, natural-frequency readout recalibration, Problem-2 Fluid-vs-Crystal Switch, and `ITSADeploymentWrapper` into `adversarial_self_abstractor/proposer_router.py`; 9/9 pytest passing; K562 lentiMPRA fold-10 `R2=0.3766` vs `0.3404` CNN & Sahu GP5d IID `AUC=0.5564` vs `0.5507` CNN; `0` false terms on both label-permuted nulls)
+  - `main`: `a7ebaff` (indexed `asa-kraft-fluid-router` K562/GP5d results in `README.md`)
