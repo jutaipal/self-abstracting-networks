@@ -1,0 +1,125 @@
+nohup: ignoring input
+
+=== BENCHMARK 2: OMNIGLOT HANDWRITING (IMAGE-ONLY DISCOVERY -> HIDDEN STROKE EVAL) ===
+
+--- Omniglot Seed 501 ---
+  Loaded alphabet-grouped images ONLY (zero strokes!): train=448 (16 alphs), val=168 (6 alphs), test=224 (8 eval alphs) in 2.8s
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Disc power check: neg_ctrl_max_AUC=0.582, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Init | rules=0 L(M)=200.0b val_NLL=444.403b val_MDL=74859.7b
+[ASE:omniglot_handwriting] Cycle 1/7 | D1_LocalCNN2D val_AUC=0.989 (nc=0.546) | ops=[emerge; emerge; emerge_neg] | rules=3 L(M)=239.3b val_NLL=442.865b MDL=74640.7b (3.8s)
+[ASE:omniglot_handwriting] Cycle 2/7 | D1_LocalCNN2D val_AUC=0.976 (nc=0.517) | ops=[emerge_neg; emerge_neg; emerge] | rules=6 L(M)=274.8b val_NLL=442.384b MDL=74595.3b (3.9s)
+[ASE:omniglot_handwriting] Cycle 3/7 | D1_LocalCNN2D val_AUC=0.993 (nc=0.506) | ops=[none] | rules=6 L(M)=274.8b val_NLL=442.384b MDL=74595.3b (4.2s)
+[ASE:omniglot_handwriting] Cycle 4/7 | D2_DilatedResNet2D val_AUC=0.988 (nc=0.521) | ops=[none] | rules=6 L(M)=274.8b val_NLL=442.384b MDL=74595.3b (11.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Cycle 5/7 | D3_PatchTransformer2D val_AUC=0.987 (nc=0.526) | ops=[none] | rules=6 L(M)=274.8b val_NLL=442.384b MDL=74595.3b (4.5s)
+[ASE:omniglot_handwriting] Cycle 6/7 | D4_MultiScaleHybrid2D val_AUC=0.971 (nc=0.525) | ops=[none] | rules=6 L(M)=274.8b val_NLL=442.384b MDL=74595.3b (11.7s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [POST-HOC FIREWALL RELEASE] Evaluating frozen programs against HIDDEN human pen trajectories...
+    A       (A_BPL_SkeletonBaseline) | maxAUC=0.976 neuralAUC=0.976 | test_NLL=480.4b MDL=107817b (L=200b) | copy=0.009 nnDist=0.527
+    B       (B_PixelBernoulliMix   ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=350.5b MDL=152251b (L=73744b) | copy=0.004 nnDist=0.690
+    C       (C_Autoseed2D_NoRev    ) | maxAUC=0.975 neuralAUC=0.975 | test_NLL=481.3b MDL=108095b (L=281b) | copy=0.009 nnDist=0.521
+    D       (D_ASE_DrawingProgram  ) | maxAUC=0.953 neuralAUC=0.944 | test_NLL=480.7b MDL=107943b (L=275b) | copy=0.004 nnDist=0.555
+    D-noNeg (D_Ablation_NoNegRules ) | maxAUC=0.968 neuralAUC=0.966 | test_NLL=481.0b MDL=108009b (L=262b) | copy=0.004 nnDist=0.524
+    E       (E_ConvVAE             ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=280.5b MDL=3891445b (L=3828616b) | copy=0.000 nnDist=0.550
+    Hidden Human Strokes (D_ASE vs RandomOrder): count_MAE=1.08 (within1=71.0%), Chamfer=2.34px, stroke_IoU=0.554, order_concordance=0.613 (vs rand=0.519), dir_agree=0.857
+
+--- Omniglot Seed 502 ---
+  Loaded alphabet-grouped images ONLY (zero strokes!): train=448 (16 alphs), val=168 (6 alphs), test=224 (8 eval alphs) in 1.8s
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Disc power check: neg_ctrl_max_AUC=0.556, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Init | rules=0 L(M)=200.0b val_NLL=486.857b val_MDL=81991.9b
+[ASE:omniglot_handwriting] Cycle 1/7 | D1_LocalCNN2D val_AUC=0.994 (nc=0.485) | ops=[emerge_neg; emerge; emerge; disappear] | rules=2 L(M)=226.0b val_NLL=485.008b MDL=81707.3b (3.9s)
+[ASE:omniglot_handwriting] Cycle 2/7 | D1_LocalCNN2D val_AUC=0.992 (nc=0.471) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=5 L(M)=263.8b val_NLL=484.424b MDL=81647.1b (3.9s)
+[ASE:omniglot_handwriting] Cycle 3/7 | D1_LocalCNN2D val_AUC=0.995 (nc=0.483) | ops=[none] | rules=5 L(M)=263.8b val_NLL=484.424b MDL=81647.1b (4.8s)
+[ASE:omniglot_handwriting] Cycle 4/7 | D2_DilatedResNet2D val_AUC=0.989 (nc=0.517) | ops=[none] | rules=5 L(M)=263.8b val_NLL=484.424b MDL=81647.1b (12.6s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Cycle 5/7 | D3_PatchTransformer2D val_AUC=0.982 (nc=0.514) | ops=[none] | rules=5 L(M)=263.8b val_NLL=484.424b MDL=81647.1b (6.0s)
+[ASE:omniglot_handwriting] Cycle 6/7 | D4_MultiScaleHybrid2D val_AUC=0.964 (nc=0.457) | ops=[none] | rules=5 L(M)=263.8b val_NLL=484.424b MDL=81647.1b (13.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [POST-HOC FIREWALL RELEASE] Evaluating frozen programs against HIDDEN human pen trajectories...
+    A       (A_BPL_SkeletonBaseline) | maxAUC=0.964 neuralAUC=0.964 | test_NLL=480.3b MDL=107784b (L=200b) | copy=0.004 nnDist=0.529
+    B       (B_PixelBernoulliMix   ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=349.7b MDL=152076b (L=73744b) | copy=0.000 nnDist=0.690
+    C       (C_Autoseed2D_NoRev    ) | maxAUC=0.959 neuralAUC=0.959 | test_NLL=481.3b MDL=108083b (L=281b) | copy=0.013 nnDist=0.547
+    D       (D_ASE_DrawingProgram  ) | maxAUC=0.960 neuralAUC=0.960 | test_NLL=480.8b MDL=107954b (L=264b) | copy=0.000 nnDist=0.561
+    D-noNeg (D_Ablation_NoNegRules ) | maxAUC=0.948 neuralAUC=0.948 | test_NLL=480.9b MDL=107982b (L=253b) | copy=0.013 nnDist=0.555
+    E       (E_ConvVAE             ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=278.5b MDL=3890999b (L=3828616b) | copy=0.000 nnDist=0.527
+    Hidden Human Strokes (D_ASE vs RandomOrder): count_MAE=1.03 (within1=73.7%), Chamfer=2.17px, stroke_IoU=0.578, order_concordance=0.563 (vs rand=0.515), dir_agree=0.867
+
+--- Omniglot Seed 503 ---
+  Loaded alphabet-grouped images ONLY (zero strokes!): train=448 (16 alphs), val=168 (6 alphs), test=224 (8 eval alphs) in 1.8s
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Disc power check: neg_ctrl_max_AUC=0.557, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Init | rules=0 L(M)=200.0b val_NLL=463.134b val_MDL=78006.5b
+[ASE:omniglot_handwriting] Cycle 1/7 | D1_LocalCNN2D val_AUC=0.991 (nc=0.598) | ops=[emerge; emerge; emerge_neg] | rules=3 L(M)=239.3b val_NLL=461.733b MDL=77810.4b (3.1s)
+[ASE:omniglot_handwriting] Cycle 2/7 | D1_LocalCNN2D val_AUC=0.987 (nc=0.581) | ops=[emerge_neg; emerge_neg; emerge; disappear] | rules=5 L(M)=263.8b val_NLL=461.385b MDL=77776.5b (3.4s)
+[ASE:omniglot_handwriting] Cycle 3/7 | D1_LocalCNN2D val_AUC=0.987 (nc=0.572) | ops=[emerge; disappear] | rules=5 L(M)=264.8b val_NLL=461.311b MDL=77765.1b (3.1s)
+[ASE:omniglot_handwriting] Cycle 4/7 | D1_LocalCNN2D val_AUC=0.988 (nc=0.590) | ops=[none] | rules=5 L(M)=264.8b val_NLL=461.311b MDL=77765.1b (3.4s)
+[ASE:omniglot_handwriting] Cycle 5/7 | D2_DilatedResNet2D val_AUC=0.932 (nc=0.659) | ops=[emerge_neg] | rules=6 L(M)=276.8b val_NLL=461.232b MDL=77763.8b (11.0s)
+[ASE:omniglot_handwriting] Cycle 6/7 | D2_DilatedResNet2D val_AUC=0.972 (nc=0.684) | ops=[none] | rules=6 L(M)=276.8b val_NLL=461.232b MDL=77763.8b (11.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:omniglot_handwriting] Cycle 7/7 | D3_PatchTransformer2D val_AUC=0.950 (nc=0.590) | ops=[none] | rules=6 L(M)=276.8b val_NLL=461.232b MDL=77763.8b (4.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [POST-HOC FIREWALL RELEASE] Evaluating frozen programs against HIDDEN human pen trajectories...
+    A       (A_BPL_SkeletonBaseline) | maxAUC=0.928 neuralAUC=0.927 | test_NLL=469.7b MDL=105411b (L=200b) | copy=0.000 nnDist=0.577
+    B       (B_PixelBernoulliMix   ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=353.3b MDL=152886b (L=73744b) | copy=0.000 nnDist=0.699
+    C       (C_Autoseed2D_NoRev    ) | maxAUC=0.954 neuralAUC=0.954 | test_NLL=470.4b MDL=105662b (L=283b) | copy=0.009 nnDist=0.570
+    D       (D_ASE_DrawingProgram  ) | maxAUC=0.943 neuralAUC=0.943 | test_NLL=469.9b MDL=105539b (L=277b) | copy=0.004 nnDist=0.563
+    D-noNeg (D_Ablation_NoNegRules ) | maxAUC=0.956 neuralAUC=0.956 | test_NLL=470.1b MDL=105566b (L=254b) | copy=0.013 nnDist=0.572
+    E       (E_ConvVAE             ) | maxAUC=1.000 neuralAUC=1.000 | test_NLL=287.5b MDL=3893013b (L=3828616b) | copy=0.000 nnDist=0.519
+    Hidden Human Strokes (D_ASE vs RandomOrder): count_MAE=1.09 (within1=72.3%), Chamfer=2.23px, stroke_IoU=0.558, order_concordance=0.619 (vs rand=0.506), dir_agree=0.859
+
+=== OMNIGLOT HANDWRITING SUITE COMPLETE ===
