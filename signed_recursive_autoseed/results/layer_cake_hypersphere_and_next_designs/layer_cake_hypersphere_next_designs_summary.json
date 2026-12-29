@@ -1,0 +1,110 @@
+{
+  "runtime_sec": 111.0,
+  "test1_internal_vs_downstream": {
+    "guitarists": {
+      "n_motifs": 16,
+      "internal_families": {
+        "dyadic_pair": 9,
+        "exact_coupled": 7
+      },
+      "n_internal_coupled": 16,
+      "n_downstream_masked": 16,
+      "n_slipped_past_internal": 0
+    },
+    "classical": {
+      "n_motifs": 16,
+      "internal_families": {
+        "dyadic_pair": 9,
+        "exact_coupled": 7
+      },
+      "n_internal_coupled": 16,
+      "n_downstream_masked": 16,
+      "n_slipped_past_internal": 0
+    }
+  },
+  "test2_hypersphere_pwm_adm_cv": {
+    "pwm_hypersphere_zeroed_pct": 31.7,
+    "adm_hypersphere_zeroed_pct": 83.2,
+    "cv": {
+      "pwm_raw": {
+        "macro_auc": 0.7106,
+        "top1": 0.2816,
+        "top3": 0.4515
+      },
+      "pwm_hs": {
+        "macro_auc": 0.7054,
+        "top1": 0.2476,
+        "top3": 0.4272
+      },
+      "adm_raw": {
+        "macro_auc": 0.7233,
+        "top1": 0.2524,
+        "top3": 0.4806
+      },
+      "adm_hs": {
+        "macro_auc": 0.7336,
+        "top1": 0.301,
+        "top3": 0.4951
+      },
+      "adm_hs_plus_pwm_hs": {
+        "macro_auc": 0.7372,
+        "top1": 0.301,
+        "top3": 0.4951
+      }
+    }
+  },
+  "test3_level3_piece_palette": {
+    "real": {
+      "mi_bits": {
+        "1": 0.38565,
+        "2": 0.16547,
+        "4": 0.17956,
+        "8": 0.18087,
+        "12": 0.14519,
+        "16": 0.16157,
+        "24": 0.1387,
+        "32": 0.15742,
+        "48": 0.10884,
+        "64": 0.09451
+      },
+      "echo4_rate": {
+        "1": 0.15255,
+        "2": 0.18745,
+        "4": 0.21335,
+        "8": 0.24034,
+        "12": 0.21866,
+        "16": 0.23322,
+        "24": 0.22219,
+        "32": 0.23826,
+        "48": 0.20399,
+        "64": 0.19578
+      }
+    },
+    "adm2_l2_l3_palette": {
+      "mi_bits": {
+        "1": 0.56924,
+        "2": 0.5147,
+        "4": 0.22676,
+        "8": 0.24693,
+        "12": 0.13148,
+        "16": 0.39918,
+        "24": 0.20451,
+        "32": 0.31264,
+        "48": 0.23169,
+        "64": 0.25762
+      },
+      "echo4_rate": {
+        "1": 0.01654,
+        "2": 0.12305,
+        "4": 0.10545,
+        "8": 0.22499,
+        "12": 0.09272,
+        "16": 0.30887,
+        "24": 0.19692,
+        "32": 0.26186,
+        "48": 0.21566,
+        "64": 0.22905
+      }
+    }
+  }
+}
