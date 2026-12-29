@@ -27,3 +27,9 @@
 - **Resulting commits:**
   - `inference-time-self-abstraction`: `8ebc34a` (18 new Lean 4.37.1 theorems in `proofs/PingPongAndFluidCrystal.lean` [42 total], `MATH_PROBLEMS_SOLVED.md`, `verify_fluid_crystal_phase.py`, 300-DPI phase diagram, and Open Walls 5–6)
   - `main`: `97ae2a6` (updated main README index)
+
+6. `2026-12-29T15:00:48Z`
+> OK, can we improve the self-abstracting-networks approaches with these theoretical points?
+
+- **Resulting commit:**
+  - `inference-time-self-abstraction`: `27d9aa4` (`theory_upgraded_router.py`, `benchmark_router_ablation.py`, `figures/router_upgrade_ablation.png`, head-to-head A/B ablations vs legacy `proposer_router.py` gate)
