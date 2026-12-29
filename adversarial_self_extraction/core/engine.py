@@ -296,56 +296,7 @@ class AdversarialSelfExtractor:
             curr_mdl_ref = model.total_mdl_bits(val_samples)
             tunnel_margin = run_cfg.selection_margin_bits
 
-            # WARP 11 DESTRUCTIVE BASIN SHATTER: evict entrenched error-correlated rules when trapped
-            # (strictly opt-in at warp==11; pre_warp_checkpoint is preserved in version_space!)
-            if (
-                sched.destructive_shatter
-                and not shattered_once
-                and len(model.get_rules()) >= 2
-                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.03
-            ):
-                cur_rules = model.get_rules()
-                mdl_before_shatter = curr_mdl_ref
-                # Score each active rule by residual-error misalignment + weak weight (crutch score)
-                scored_evict = []
-                lr_c = bundle.logits_real - float(np.mean(bundle.logits_real))
-                lr_std = float(np.std(lr_c)) + 1e-8
-                for r_act in cur_rules:
-                    phi = np.asarray(self.adapter.evaluate_rule(r_act, train_samples), dtype=np.float64)
-                    p_std = float(np.std(phi)) + 1e-8
-                    err_corr = abs(float(np.mean((phi - float(np.mean(phi))) * lr_c)) / (p_std * lr_std))
-                    weakness = 1.0 / (1.0 + abs(float(r_act.weight)))
-                    scored_evict.append((err_corr + 0.5 * weakness, r_act))
-                scored_evict.sort(key=lambda t: t[0], reverse=True)
-                n_evict = max(1, int(math.ceil(sched.shatter_fraction * len(cur_rules))))
-                evicted_ids = {r.rule_id for _, r in scored_evict[:n_evict]}
-                surviving = [r.clone() for r in cur_rules if r.rule_id not in evicted_ids]
-                shattered_model = self.adapter.fit_model(surviving, train_samples, rng=rng)
-                mdl_after_shatter = shattered_model.total_mdl_bits(val_samples)
-                model = shattered_model
-                curr_mdl_ref = mdl_after_shatter
-                shattered_once = True
-                # Temporarily allow uphill MDL tunneling on this cycle so compound re-emerge can cross the ridge!
-                tunnel_margin = -float(sched.tunnel_budget_bits)
-                ev_rec = {
-                    "cycle": cycle,
-                    "op": "warp11_shatter",
-                    "evicted_rule_ids": sorted(evicted_ids),
-                    "n_evicted": len(evicted_ids),
-                    "n_surviving": len(surviving),
-                    "mdl_before_bits": float(mdl_before_shatter),
-                    "mdl_after_shatter_bits": float(mdl_after_shatter),
-                    "damage_delta_mdl_bits": float(mdl_after_shatter - mdl_before_shatter),
-                }
-                warp_events.append(ev_rec)
-                lifecycle_counts["warp11_shatter"] = lifecycle_counts.get("warp11_shatter", 0) + 1
-                accepted_ops.append({
-                    "op": "warp11_shatter",
-                    "rule_id": ",".join(sorted(evicted_ids)),
-                    "description": f"WARP 11 shattered {len(evicted_ids)} entrenched rule(s): {sorted(evicted_ids)}",
-                    "delta_mdl_bits": float(mdl_before_shatter - mdl_after_shatter),
-                })
-
+            # First try standard 1-step MDL-monotone moves so Warp 11 never damages an unstuck model!
             for prop in scored_props[: run_cfg.top_k_emerge_test]:
                 if added_this_cycle >= run_cfg.max_rules_added_per_cycle:
                     break
@@ -373,12 +324,72 @@ class AdversarialSelfExtractor:
                     )
                     tested_near_ties.append((dec.new_mdl_bits, cand_m))
 
+            # Signal check that works BOTH for global gaps AND ultra-rare tails (<5% where oracle AUC ~ 0.52!)
+            has_global_signal = disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
+            has_rare_tail_signal = (
+                (not sched.is_default)
+                and isinstance(sched.warp, int)
+                and sched.warp >= 7
+                and disc.val_auc > max(0.505, disc.neg_ctrl_auc + 0.02)
+            )
+            has_warp_signal = has_global_signal or has_rare_tail_signal
+
+            # WARP 11 DESTRUCTIVE BASIN SHATTER: evict entrenched error-correlated rules ONLY when genuinely trapped
+            # (requires strong global critic separation so Warp 11 never shatters an already-converged model!)
+            should_shatter = (
+                sched.destructive_shatter
+                and not shattered_once
+                and len(model.get_rules()) >= 2
+                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.04
+                and (added_this_cycle == 0 or (cycle == 1 and len(init_model.get_rules()) >= 3))
+            )
+            if should_shatter:
+                cur_rules = model.get_rules()
+                mdl_before_shatter = curr_mdl_ref
+                scored_evict = []
+                lr_c = bundle.logits_real - float(np.mean(bundle.logits_real))
+                lr_std = float(np.std(lr_c)) + 1e-8
+                for r_act in cur_rules:
+                    phi = np.asarray(self.adapter.evaluate_rule(r_act, train_samples), dtype=np.float64)
+                    p_std = float(np.std(phi)) + 1e-8
+                    err_corr = abs(float(np.mean((phi - float(np.mean(phi))) * lr_c)) / (p_std * lr_std))
+                    weakness = 1.0 / (1.0 + abs(float(r_act.weight)))
+                    scored_evict.append((err_corr + 0.5 * weakness, r_act))
+                scored_evict.sort(key=lambda t: t[0], reverse=True)
+                n_evict = max(1, int(math.ceil(sched.shatter_fraction * len(cur_rules))))
+                evicted_ids = {r.rule_id for _, r in scored_evict[:n_evict]}
+                surviving = [r.clone() for r in cur_rules if r.rule_id not in evicted_ids]
+                shattered_model = self.adapter.fit_model(surviving, train_samples, rng=rng)
+                mdl_after_shatter = shattered_model.total_mdl_bits(val_samples)
+                model = shattered_model
+                curr_mdl_ref = mdl_after_shatter
+                shattered_once = True
+                tunnel_margin = -float(sched.tunnel_budget_bits)
+                ev_rec = {
+                    "cycle": cycle,
+                    "op": "warp11_shatter",
+                    "evicted_rule_ids": sorted(evicted_ids),
+                    "n_evicted": len(evicted_ids),
+                    "n_surviving": len(surviving),
+                    "mdl_before_bits": float(mdl_before_shatter),
+                    "mdl_after_shatter_bits": float(mdl_after_shatter),
+                    "damage_delta_mdl_bits": float(mdl_after_shatter - mdl_before_shatter),
+                }
+                warp_events.append(ev_rec)
+                lifecycle_counts["warp11_shatter"] = lifecycle_counts.get("warp11_shatter", 0) + 1
+                accepted_ops.append({
+                    "op": "warp11_shatter",
+                    "rule_id": ",".join(sorted(evicted_ids)),
+                    "description": f"WARP 11 shattered {len(evicted_ids)} entrenched rule(s): {sorted(evicted_ids)}",
+                    "delta_mdl_bits": float(mdl_before_shatter - mdl_after_shatter),
+                })
+
             # 6b. Bounded 2-step pair-emerge wormhole escape (widened by `warp` 1..11!)
             should_run_pairs = (
                 run_cfg.enable_pair_escape
                 and sched.pair_pool >= 2
-                and (added_this_cycle == 0 or sched.proactive_pair_search)
-                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
+                and (added_this_cycle == 0 or (sched.proactive_pair_search and shattered_once))
+                and has_warp_signal
                 and len(scored_props) >= 2
             )
             if should_run_pairs:
@@ -432,7 +443,7 @@ class AdversarialSelfExtractor:
                 sched.enable_landscape_warp
                 and sched.landscape_recruit_k >= 1
                 and (added_this_cycle == 0 or sched.landscape_proactive)
-                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
+                and has_warp_signal
                 and len(scored_props) >= 1
             )
             if should_run_landscape:
