@@ -72,9 +72,27 @@ Verified with **zero external dependencies, zero `sorry`, zero warnings, standar
 | `ITSA_Full` (sparse 1-state) | 2.775 | 2.730 | 6.7% | 8.1% | **0.0%** | **2.696** |
 | **`ITSA_Hybrid` (1-bit G-gate)** | **2.756** | **2.696** | 6.4% | **49.2%** | **1.0% (2/200)** | **2.696 (+0.000b)** |
 
+- **200-Null Stationary Check (Music):** `ITSA_Hybrid` fires on only `1.0%` (2/200) of stationary nulls with `+0.000b` null NLL degradation (vs `+0.022b` for `Continuous_TTT` and `+0.109b` for `Greedy_N1_ITSA`).
+
 ---
 
-## 3. Reproduce Everything
+## 3. Direct Upgrade to `self-abstracting-networks` Router (`theory_upgraded_router.py` & `benchmark_router_ablation.py`)
+
+Directly upgrading `adversarial_self_abstractor/proposer_router.py`'s legacy fixed per-sample cutoff (`min_mdl_gain_bits = 0.02`) and static frozen crystal output with **(1) the exact total-bit Telescoping Kraft Guard**, **(2) the 4-way total-bit noise-floor early-stopping controller**, and **(3) the Problem-2 Fluid-vs-Crystal MDL Switch** yields clean, verified gains across four head-to-head A/B tests ([`results/router_upgrade_ablation.json`](results/router_upgrade_ablation.json)):
+
+![Head-to-Head SAN Router Upgrade Ablation](figures/router_upgrade_ablation.png)
+
+| A/B Benchmark | `Legacy_ProposerRouter` (fixed `0.02b/s`) | `Dense_Ridge_Fluid` | `Theory_KraftOnly` | **`Theory_Upgraded` (Kraft + Fluid Sw.)** |
+|---|---:|---:|---:|---:|
+| **Test A — Small-$N$ Pure Null** (`60` runs, $N_{\text{va}}=60$) | `5.0%` FWER | — | **`0.0%` FWER** | **`0.0%` FWER** (`0/60`) |
+| **Test B — Large-$N$ 1% Rare Pair** (`20` seeds, $N_{\text{va}}=3\text{k}$) | `5%` recall (`rareRMSE 1.56`, `6.0r`) | — | **`80%` recall** (`rareRMSE 0.45`) | **`80%` recall (`16×`, `rareRMSE 0.45`, `3.8r`)** |
+| **Test C — Mixed-Phase (Sparse + 25 Polygenic)** (`5` seeds) | $R^2=0.743$, `cat 14.7%` | $R^2=0.858$, `rareRMSE 2.08` | $R^2=0.743$, `cat 14.7%` | **$R^2=0.937$, `rareRMSE 0.49`, `cat 0.3%`** (`fl=100%`) |
+| **Test C Control — Sparse-Only (0 Polygenic)** (`5` seeds) | $R^2=0.924$ (`2.0c`, `fl=0%`) | $R^2=0.829$, `rareRMSE 2.18` | $R^2=0.924$ (`2.0c`) | **$R^2=0.924$ (`2.0c`, `fl=0%` zero false unlock!)** |
+| **Test D — Real `Domainome PF00096`** (`7` unseen human doms) | $R^2=0.209$, `1.868b`, `12r` | — | $R^2=0.224$, `1.855b`, `6r` | **$R^2=0.344$ (`+0.135`), `1.729b`, `6r` (`2×` faster)** |
+
+---
+
+## 4. Reproduce Everything
 
 ```bash
 # 1. Verify all 24 Lean 4.37.1 theorems (0 sorry, 0 warnings)

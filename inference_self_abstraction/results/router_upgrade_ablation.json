@@ -1,0 +1,173 @@
+{
+  "test_a": {
+    "name": "Test_A_SmallN_PureNull_FWER",
+    "n_runs": 60,
+    "n_tr": 80,
+    "n_va": 60,
+    "d": 12,
+    "legacy_proposer_router": {
+      "fwer": 0.05,
+      "mean_false_terms": 0.05,
+      "mean_test_mse": 1.0184323138261044
+    },
+    "theory_kraft_only": {
+      "fwer": 0.0,
+      "mean_false_terms": 0.0,
+      "mean_test_mse": 1.013029445309568
+    },
+    "theory_upgraded": {
+      "fwer": 0.0,
+      "mean_false_terms": 0.0,
+      "mean_test_mse": 1.013029445309568
+    }
+  },
+  "test_b": {
+    "name": "Test_B_LargeN_RareMechanism_Recovery",
+    "n_seeds": 20,
+    "n_tr": 3000,
+    "n_va": 3000,
+    "legacy_proposer_router": {
+      "rare_x2x3_recall": 0.05,
+      "rare_signal_rmse": 1.555320681235988,
+      "mean_rounds_run": 6.0
+    },
+    "theory_kraft_only": {
+      "rare_x2x3_recall": 0.8,
+      "rare_signal_rmse": 0.45132884034821236
+    },
+    "theory_upgraded": {
+      "rare_x2x3_recall": 0.8,
+      "rare_signal_rmse": 0.45132884034821236,
+      "mean_rounds_run": 3.8
+    }
+  },
+  "test_c": {
+    "name": "Test_C_MixedPhase_vs_SparseControl",
+    "mixed_phase_sparse_plus_polygenic": {
+      "Dense_Ridge_Fluid": {
+        "r2": 0.8584303792429357,
+        "rmse": 0.7631777046897703,
+        "nll_bits": 2.006585032015976,
+        "rare_rmse": 2.075112413053635,
+        "cat_rate": 0.05826666666666667,
+        "n_crystal": 0.0,
+        "fluid_unlocked": 1.0,
+        "rec_rare": 0.0
+      },
+      "Legacy_ProposerRouter": {
+        "r2": 0.7429404049113717,
+        "rmse": 1.028331284670797,
+        "nll_bits": 2.0881017048834574,
+        "rare_rmse": 0.9737413716544749,
+        "cat_rate": 0.14666666666666667,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 0.0,
+        "rec_rare": 1.0
+      },
+      "Theory_KraftOnly": {
+        "r2": 0.7429404049113717,
+        "rmse": 1.028331284670797,
+        "nll_bits": 2.0881017048834574,
+        "rare_rmse": 0.9737413716544749,
+        "cat_rate": 0.14666666666666667,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 0.0,
+        "rec_rare": 1.0
+      },
+      "Theory_Upgraded": {
+        "r2": 0.9367924018959147,
+        "rmse": 0.5096921823552911,
+        "nll_bits": 1.0786560265345941,
+        "rare_rmse": 0.4918924218608657,
+        "cat_rate": 0.0029333333333333334,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 1.0,
+        "rec_rare": 1.0
+      }
+    },
+    "sparse_only_control": {
+      "Dense_Ridge_Fluid": {
+        "r2": 0.8287959897498729,
+        "rmse": 0.7449120199218989,
+        "nll_bits": 1.9271785808500603,
+        "rare_rmse": 2.17576640507604,
+        "cat_rate": 0.05133333333333333,
+        "n_crystal": 0.0,
+        "fluid_unlocked": 1.0,
+        "rec_rare": 0.0
+      },
+      "Legacy_ProposerRouter": {
+        "r2": 0.923542626530093,
+        "rmse": 0.49773182260734866,
+        "nll_bits": 1.0415672647250656,
+        "rare_rmse": 0.5168681373797426,
+        "cat_rate": 0.002266666666666667,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 0.0,
+        "rec_rare": 1.0
+      },
+      "Theory_KraftOnly": {
+        "r2": 0.923542626530093,
+        "rmse": 0.49773182260734866,
+        "nll_bits": 1.0415672647250656,
+        "rare_rmse": 0.5168681373797426,
+        "cat_rate": 0.002266666666666667,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 0.0,
+        "rec_rare": 1.0
+      },
+      "Theory_Upgraded": {
+        "r2": 0.923542626530093,
+        "rmse": 0.49773182260734866,
+        "nll_bits": 1.0415672647250656,
+        "rare_rmse": 0.5168681373797426,
+        "cat_rate": 0.002266666666666667,
+        "n_crystal": 2.0,
+        "fluid_unlocked": 0.0,
+        "rec_rare": 1.0
+      }
+    }
+  },
+  "test_d": {
+    "name": "Test_D_Real_Domainome_PF00096_Cold",
+    "n_train": 4812,
+    "n_val": 1203,
+    "n_unseen_test": 2783,
+    "n_unseen_domains": 7,
+    "results": {
+      "Legacy_ProposerRouter": {
+        "r2": 0.20880973881794884,
+        "rmse": 0.880512813042527,
+        "nll_bits": 1.8682281402994358,
+        "cat_rate": 0.0905497664390945,
+        "n_crystal_terms": 4,
+        "fluid_unlocked": 0,
+        "rounds_executed": 12,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_ms": 26.48
+      },
+      "Theory_KraftOnly": {
+        "r2": 0.2242660365286402,
+        "rmse": 0.8718697640441613,
+        "nll_bits": 1.8545967466679614,
+        "cat_rate": 0.08947179302910528,
+        "n_crystal_terms": 5,
+        "fluid_unlocked": 0,
+        "rounds_executed": 6,
+        "controller_action": "EXIT_TO_INNOVATE",
+        "elapsed_ms": 12.52
+      },
+      "Theory_Upgraded": {
+        "r2": 0.34391302680788993,
+        "rmse": 0.8018182207865456,
+        "nll_bits": 1.7292005229718792,
+        "cat_rate": 0.07042759611929572,
+        "n_crystal_terms": 5,
+        "fluid_unlocked": 1,
+        "rounds_executed": 6,
+        "controller_action": "EXIT_TO_INNOVATE",
+        "elapsed_ms": 26.92
+      }
+    }
+  }
+}
