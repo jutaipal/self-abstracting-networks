@@ -81,7 +81,20 @@ class ASEConfig:
     stage: str = "auto"                      # "auto" | "bootstrap" | "mid_search" | "polish" | "escape" (alias: "warp")
     warp: Union[str, int] = "auto"           # "auto" | 0..10 (monotone) | 11 (destructive basin tunneling!)
     warp_type: str = "jump"                  # "jump" (move through) | "landscape" (homotopy deform F) | "both"
+    warp_gate: str = "fixed"                 # "fixed" (default bit-for-bit) | "kraft" (Law 2 zero-val-peeking anytime Kraft guard)
+    warp_kraft_alpha: float = 0.05           # Anytime FWER budget for warp_gate="kraft"
     adversary_levels: Optional[Tuple[int, ...]] = None  # None => single ladder critic; e.g. (0, 1, 2) => multi-adversary ensemble!
+
+
+def kraft_warp_margin_bits(k_out: int, warp_idx: int, alpha_warp: float = 0.05) -> float:
+    """Law 2 anytime telescoping Kraft threshold for unwarped validation gating:
+        tau(K_out, k; alpha) = log2(2 * K_out / (alpha * u_k)),  u_k = 1 / (k * (k + 1)).
+    Valid whenever validation samples are NOT peeked at during warp recruitment.
+    """
+    k = max(1, int(warp_idx))
+    k_eff = max(1, int(k_out))
+    alpha = max(1e-9, min(0.999999, float(alpha_warp)))
+    return float(math.log2(2.0 * k_eff * k * (k + 1) / alpha))
 
 
 @dataclass
@@ -153,6 +166,11 @@ class AdversarialSelfExtractor:
         )
         warp_events: List[Dict[str, Any]] = []
         shattered_once = False
+        warp_excursion_idx = 0
+        if run_cfg.warp_gate not in ("fixed", "kraft"):
+            raise ValueError(f"warp_gate must be 'fixed' or 'kraft', got {run_cfg.warp_gate!r}")
+        if not (0.0 < float(run_cfg.warp_kraft_alpha) < 1.0):
+            raise ValueError(f"warp_kraft_alpha must be in (0, 1), got {run_cfg.warp_kraft_alpha!r}")
         version_space: List[GenerativeModel] = [model]
 
         X_real_tr = self.adapter.to_tensor(train_samples)
@@ -418,7 +436,16 @@ class AdversarialSelfExtractor:
                             ij[0] + ij[1],
                         )
                     )
-                for i, j in pair_idx_list[: (28 if sched.pair_pool >= 10 else 12)]:
+                pair_eval_list = pair_idx_list[: (28 if sched.pair_pool >= 10 else 12)]
+                eff_pair_margin = tunnel_margin
+                if run_cfg.warp_gate == "kraft":
+                    warp_excursion_idx += 1
+                    if tunnel_margin >= 0.0:
+                        eff_pair_margin = max(
+                            tunnel_margin,
+                            kraft_warp_margin_bits(len(pair_eval_list), warp_excursion_idx, run_cfg.warp_kraft_alpha),
+                        )
+                for i, j in pair_eval_list:
                     r1 = pair_cands[i].add_rules[0]
                     r2 = pair_cands[j].add_rules[0]
                     pair_prop = CandidateProposal(
@@ -428,7 +455,7 @@ class AdversarialSelfExtractor:
                     )
                     dec = evaluate_proposal_mdl_gate(
                         self.adapter, model, pair_prop, train_samples, val_samples,
-                        rng=rng, selection_margin_bits=tunnel_margin,
+                        rng=rng, selection_margin_bits=eff_pair_margin,
                     )
                     if dec.accepted and dec.new_model is not None:
                         model = dec.new_model
@@ -441,14 +468,19 @@ class AdversarialSelfExtractor:
                             "delta_mdl_bits": dec.delta_mdl_bits,
                         })
                         if not sched.is_default:
-                            warp_events.append({
+                            ev_pair = {
                                 "cycle": cycle,
                                 "op": "wormhole_pair_emerge",
                                 "warp": sched.warp,
                                 "warp_type": sched.warp_type,
                                 "rules": [r1.rule_id, r2.rule_id],
                                 "delta_mdl_bits": float(dec.delta_mdl_bits),
-                            })
+                            }
+                            if run_cfg.warp_gate == "kraft":
+                                ev_pair["warp_gate"] = "kraft"
+                                ev_pair["kraft_threshold_bits"] = float(eff_pair_margin)
+                                ev_pair["warp_excursion_idx"] = warp_excursion_idx
+                            warp_events.append(ev_pair)
                         break
 
             # 6b-ii. TYPE 2 WARP — HOMOTOPY LANDSCAPE WARPING (deform F(M) = lambda*L(M) + E_{q_beta}[NLL],
@@ -465,88 +497,190 @@ class AdversarialSelfExtractor:
                 unwarped_mdl_0 = model.total_mdl_bits(val_samples)
                 unwarped_nll_0 = model.mean_nll_bits(val_samples)
 
-                # Tilt both training and validation empirical measures by critic residual magnitude
-                r_tr = np.abs(np.asarray(bundle.logits_real, dtype=np.float64))
-                r_va = np.abs(np.asarray(disc.predict_logits(X_real_val), dtype=np.float64))
-                r_scale = max(float(np.std(r_tr)), 1e-6)
-                z_tr = np.clip(r_tr / r_scale, 0.0, 3.0)
-                z_va = np.clip(r_va / r_scale, 0.0, 3.0)
-                q_tr = np.exp(sched.landscape_beta_tilt * z_tr)
-                q_tr /= float(np.sum(q_tr))
-                q_va = np.exp(sched.landscape_beta_tilt * z_va)
-                q_va /= float(np.sum(q_va))
+                if run_cfg.warp_gate == "kraft":
+                    # Law 2 Zero-Val-Peeking Landscape Warp:
+                    # Recruitment & internal Sleep compression use ONLY train_samples (internal 80/20 split),
+                    # NEVER touching val_samples until the single unwound crystallized endpoint (K_out=1)
+                    # is evaluated once under the anytime telescoping Kraft threshold!
+                    warp_excursion_idx += 1
+                    n_tr_all = len(train_samples)
+                    n_in_val = max(10, int(0.20 * n_tr_all)) if n_tr_all >= 25 else max(2, n_tr_all // 4)
+                    n_in_fit = max(2, n_tr_all - n_in_val)
+                    tr_in_fit = train_samples[:n_in_fit]
+                    tr_in_val = train_samples[n_in_fit:] if n_in_fit < n_tr_all else train_samples
 
-                # Resample tilted training set from q_tr so rare/epistatic tail dominates curvature
-                tilted_idx = rng.choice(len(train_samples), size=len(train_samples), replace=True, p=q_tr)
-                tilted_tr = [train_samples[int(ix)] for ix in tilted_idx]
+                    r_tr_all = np.abs(np.asarray(bundle.logits_real, dtype=np.float64))
+                    r_scale = max(float(np.std(r_tr_all)), 1e-6)
+                    z_fit = np.clip(r_tr_all[:n_in_fit] / r_scale, 0.0, 3.0)
+                    q_fit = np.exp(sched.landscape_beta_tilt * z_fit)
+                    q_fit /= float(np.sum(q_fit))
 
-                def _warped_obj(m_cand: GenerativeModel) -> float:
-                    nll_v = np.asarray(m_cand.log_prob_bits(val_samples), dtype=np.float64)
-                    return float(sched.landscape_lambda_mdl * m_cand.model_bits() + len(val_samples) * float(np.sum(q_va * nll_v)))
+                    r_iv = r_tr_all[n_in_fit:] if n_in_fit < n_tr_all else r_tr_all
+                    z_iv = np.clip(r_iv / r_scale, 0.0, 3.0)
+                    q_iv = np.exp(sched.landscape_beta_tilt * z_iv)
+                    q_iv /= float(np.sum(q_iv))
 
-                # Recruit candidate rules downhill in the warped (lambda, q_beta) landscape!
-                warped_rules = [r.clone() for r in model.get_rules()]
-                warped_ids = {r.rule_id for r in warped_rules}
-                warped_m = self.adapter.fit_model(warped_rules, tilted_tr, rng=rng, base_model=model)
-                cur_warped_obj = _warped_obj(warped_m)
-                recruited_ids: List[str] = []
+                    tilted_idx = rng.choice(len(tr_in_fit), size=len(tr_in_fit), replace=True, p=q_fit)
+                    tilted_tr = [tr_in_fit[int(ix)] for ix in tilted_idx]
 
-                for prop in scored_props[: run_cfg.top_k_emerge_test]:
-                    if len(recruited_ids) >= sched.landscape_recruit_k:
-                        break
-                    r_cand = prop.add_rules[0]
-                    if r_cand.rule_id in warped_ids:
-                        continue
-                    trial_rules = [r.clone() for r in warped_rules] + [r_cand.clone()]
-                    trial_m = self.adapter.fit_model(trial_rules, tilted_tr, rng=rng, base_model=warped_m)
-                    trial_obj = _warped_obj(trial_m)
-                    if trial_obj < cur_warped_obj - 0.5:
-                        warped_rules = trial_rules
-                        warped_ids.add(r_cand.rule_id)
-                        warped_m = trial_m
-                        cur_warped_obj = trial_obj
-                        recruited_ids.append(r_cand.rule_id)
+                    def _warped_obj_kraft(m_cand: GenerativeModel) -> float:
+                        nll_iv = np.asarray(m_cand.log_prob_bits(tr_in_val), dtype=np.float64)
+                        return float(sched.landscape_lambda_mdl * m_cand.model_bits() + len(tr_in_val) * float(np.sum(q_iv * nll_iv)))
 
-                if recruited_ids:
-                    # ADIABATIC UNWARP (beta -> 0, lambda -> 1.0): refit at exact natural frequencies on UNWARPED train_samples
-                    # and run downward Sleep compression at full lambda=1.0 on UNWARPED val_samples!
-                    unwound_m = self.adapter.fit_model(warped_rules, train_samples, rng=rng)
-                    unwound_m, _comp_ev = run_compression_pass(
-                        self.adapter, unwound_m, train_samples, val_samples, cycle=cycle, rng=rng
-                    )
-                    unwarped_mdl_after = unwound_m.total_mdl_bits(val_samples)
-                    unwarped_nll_after = unwound_m.mean_nll_bits(val_samples)
-                    delta_mdl = float(unwarped_mdl_0 - unwarped_mdl_after)
-                    delta_nll = float(unwarped_nll_0 - unwarped_nll_after)
-                    surviving_ids = [r.rule_id for r in unwound_m.get_rules()]
-                    # Sacred Predictive Gate: accept ONLY on true unwarped held-out predictive improvement!
-                    accepted_lw = bool(delta_mdl > run_cfg.selection_margin_bits)
-                    lw_event = {
-                        "cycle": cycle,
-                        "op": "warp_landscape_homotopy",
-                        "warp": sched.warp,
-                        "lambda_mdl": float(sched.landscape_lambda_mdl),
-                        "beta_tilt": float(sched.landscape_beta_tilt),
-                        "recruited_rule_ids": recruited_ids,
-                        "surviving_rule_ids": surviving_ids,
-                        "unwarped_delta_mdl_bits": delta_mdl,
-                        "unwarped_delta_nll_bits": delta_nll,
-                        "accepted": accepted_lw,
-                    }
-                    warp_events.append(lw_event)
-                    if accepted_lw:
-                        model = unwound_m
-                        added_this_cycle += max(1, len(recruited_ids))
-                        lifecycle_counts["warp_landscape"] = lifecycle_counts.get("warp_landscape", 0) + 1
-                        accepted_ops.append({
-                            "op": "warp_landscape",
-                            "rule_id": ",".join(recruited_ids),
-                            "description": (
-                                f"Landscape warp (λ={sched.landscape_lambda_mdl:.2f}, β={sched.landscape_beta_tilt:.2f}) "
-                                f"recruited {recruited_ids} -> unwound ΔMDL={delta_mdl:+.1f}b"
-                            ),
-                            "delta_mdl_bits": delta_mdl,
-                        })
+                    warped_rules = [r.clone() for r in model.get_rules()]
+                    warped_ids = {r.rule_id for r in warped_rules}
+                    warped_m = self.adapter.fit_model(warped_rules, tilted_tr, rng=rng, base_model=model)
+                    cur_warped_obj = _warped_obj_kraft(warped_m)
+                    recruited_ids: List[str] = []
+
+                    for prop in scored_props[: run_cfg.top_k_emerge_test]:
+                        if len(recruited_ids) >= sched.landscape_recruit_k:
+                            break
+                        r_cand = prop.add_rules[0]
+                        if r_cand.rule_id in warped_ids:
+                            continue
+                        trial_rules = [r.clone() for r in warped_rules] + [r_cand.clone()]
+                        trial_m = self.adapter.fit_model(trial_rules, tilted_tr, rng=rng, base_model=warped_m)
+                        trial_obj = _warped_obj_kraft(trial_m)
+                        if trial_obj < cur_warped_obj - 0.5:
+                            warped_rules = trial_rules
+                            warped_ids.add(r_cand.rule_id)
+                            warped_m = trial_m
+                            cur_warped_obj = trial_obj
+                            recruited_ids.append(r_cand.rule_id)
+
+                    if recruited_ids:
+                        # Adiabatic unwarp + Sleep compression strictly on internal train split (zero val peeking!)
+                        unwound_in = self.adapter.fit_model(warped_rules, tr_in_fit, rng=rng)
+                        unwound_in, _comp_ev = run_compression_pass(
+                            self.adapter, unwound_in, tr_in_fit, tr_in_val, cycle=cycle, rng=rng
+                        )
+                        surviving_rules = [r.clone() for r in unwound_in.get_rules()]
+                        unwound_m = self.adapter.fit_model(surviving_rules, train_samples, rng=rng)
+                        unwarped_mdl_after = unwound_m.total_mdl_bits(val_samples)
+                        unwarped_nll_after = unwound_m.mean_nll_bits(val_samples)
+                        delta_mdl = float(unwarped_mdl_0 - unwarped_mdl_after)
+                        delta_nll = float(unwarped_nll_0 - unwarped_nll_after)
+                        surviving_ids = [r.rule_id for r in unwound_m.get_rules()]
+                        kraft_thresh = max(
+                            run_cfg.selection_margin_bits,
+                            kraft_warp_margin_bits(1, warp_excursion_idx, run_cfg.warp_kraft_alpha),
+                        )
+                        accepted_lw = bool(delta_mdl > kraft_thresh)
+                        lw_event = {
+                            "cycle": cycle,
+                            "op": "warp_landscape_homotopy",
+                            "warp": sched.warp,
+                            "lambda_mdl": float(sched.landscape_lambda_mdl),
+                            "beta_tilt": float(sched.landscape_beta_tilt),
+                            "recruited_rule_ids": recruited_ids,
+                            "surviving_rule_ids": surviving_ids,
+                            "unwarped_delta_mdl_bits": delta_mdl,
+                            "unwarped_delta_nll_bits": delta_nll,
+                            "accepted": accepted_lw,
+                            "warp_gate": "kraft",
+                            "zero_val_peeking": True,
+                            "kraft_threshold_bits": float(kraft_thresh),
+                            "warp_excursion_idx": warp_excursion_idx,
+                        }
+                        warp_events.append(lw_event)
+                        if accepted_lw:
+                            model = unwound_m
+                            added_this_cycle += max(1, len(recruited_ids))
+                            lifecycle_counts["warp_landscape"] = lifecycle_counts.get("warp_landscape", 0) + 1
+                            accepted_ops.append({
+                                "op": "warp_landscape",
+                                "rule_id": ",".join(recruited_ids),
+                                "description": (
+                                    f"Landscape warp[kraft] (λ={sched.landscape_lambda_mdl:.2f}, β={sched.landscape_beta_tilt:.2f}) "
+                                    f"recruited {recruited_ids} -> unwound ΔMDL={delta_mdl:+.1f}b (thr={kraft_thresh:.1f}b)"
+                                ),
+                                "delta_mdl_bits": delta_mdl,
+                            })
+                else:
+                    # Default fixed-margin landscape warp (bit-for-bit preserved!)
+                    # Tilt both training and validation empirical measures by critic residual magnitude
+                    r_tr = np.abs(np.asarray(bundle.logits_real, dtype=np.float64))
+                    r_va = np.abs(np.asarray(disc.predict_logits(X_real_val), dtype=np.float64))
+                    r_scale = max(float(np.std(r_tr)), 1e-6)
+                    z_tr = np.clip(r_tr / r_scale, 0.0, 3.0)
+                    z_va = np.clip(r_va / r_scale, 0.0, 3.0)
+                    q_tr = np.exp(sched.landscape_beta_tilt * z_tr)
+                    q_tr /= float(np.sum(q_tr))
+                    q_va = np.exp(sched.landscape_beta_tilt * z_va)
+                    q_va /= float(np.sum(q_va))
+
+                    # Resample tilted training set from q_tr so rare/epistatic tail dominates curvature
+                    tilted_idx = rng.choice(len(train_samples), size=len(train_samples), replace=True, p=q_tr)
+                    tilted_tr = [train_samples[int(ix)] for ix in tilted_idx]
+
+                    def _warped_obj(m_cand: GenerativeModel) -> float:
+                        nll_v = np.asarray(m_cand.log_prob_bits(val_samples), dtype=np.float64)
+                        return float(sched.landscape_lambda_mdl * m_cand.model_bits() + len(val_samples) * float(np.sum(q_va * nll_v)))
+
+                    # Recruit candidate rules downhill in the warped (lambda, q_beta) landscape!
+                    warped_rules = [r.clone() for r in model.get_rules()]
+                    warped_ids = {r.rule_id for r in warped_rules}
+                    warped_m = self.adapter.fit_model(warped_rules, tilted_tr, rng=rng, base_model=model)
+                    cur_warped_obj = _warped_obj(warped_m)
+                    recruited_ids: List[str] = []
+
+                    for prop in scored_props[: run_cfg.top_k_emerge_test]:
+                        if len(recruited_ids) >= sched.landscape_recruit_k:
+                            break
+                        r_cand = prop.add_rules[0]
+                        if r_cand.rule_id in warped_ids:
+                            continue
+                        trial_rules = [r.clone() for r in warped_rules] + [r_cand.clone()]
+                        trial_m = self.adapter.fit_model(trial_rules, tilted_tr, rng=rng, base_model=warped_m)
+                        trial_obj = _warped_obj(trial_m)
+                        if trial_obj < cur_warped_obj - 0.5:
+                            warped_rules = trial_rules
+                            warped_ids.add(r_cand.rule_id)
+                            warped_m = trial_m
+                            cur_warped_obj = trial_obj
+                            recruited_ids.append(r_cand.rule_id)
+
+                    if recruited_ids:
+                        # ADIABATIC UNWARP (beta -> 0, lambda -> 1.0): refit at exact natural frequencies on UNWARPED train_samples
+                        # and run downward Sleep compression at full lambda=1.0 on UNWARPED val_samples!
+                        unwound_m = self.adapter.fit_model(warped_rules, train_samples, rng=rng)
+                        unwound_m, _comp_ev = run_compression_pass(
+                            self.adapter, unwound_m, train_samples, val_samples, cycle=cycle, rng=rng
+                        )
+                        unwarped_mdl_after = unwound_m.total_mdl_bits(val_samples)
+                        unwarped_nll_after = unwound_m.mean_nll_bits(val_samples)
+                        delta_mdl = float(unwarped_mdl_0 - unwarped_mdl_after)
+                        delta_nll = float(unwarped_nll_0 - unwarped_nll_after)
+                        surviving_ids = [r.rule_id for r in unwound_m.get_rules()]
+                        # Sacred Predictive Gate: accept ONLY on true unwarped held-out predictive improvement!
+                        accepted_lw = bool(delta_mdl > run_cfg.selection_margin_bits)
+                        lw_event = {
+                            "cycle": cycle,
+                            "op": "warp_landscape_homotopy",
+                            "warp": sched.warp,
+                            "lambda_mdl": float(sched.landscape_lambda_mdl),
+                            "beta_tilt": float(sched.landscape_beta_tilt),
+                            "recruited_rule_ids": recruited_ids,
+                            "surviving_rule_ids": surviving_ids,
+                            "unwarped_delta_mdl_bits": delta_mdl,
+                            "unwarped_delta_nll_bits": delta_nll,
+                            "accepted": accepted_lw,
+                        }
+                        warp_events.append(lw_event)
+                        if accepted_lw:
+                            model = unwound_m
+                            added_this_cycle += max(1, len(recruited_ids))
+                            lifecycle_counts["warp_landscape"] = lifecycle_counts.get("warp_landscape", 0) + 1
+                            accepted_ops.append({
+                                "op": "warp_landscape",
+                                "rule_id": ",".join(recruited_ids),
+                                "description": (
+                                    f"Landscape warp (λ={sched.landscape_lambda_mdl:.2f}, β={sched.landscape_beta_tilt:.2f}) "
+                                    f"recruited {recruited_ids} -> unwound ΔMDL={delta_mdl:+.1f}b"
+                                ),
+                                "delta_mdl_bits": delta_mdl,
+                            })
 
             # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
             if run_cfg.enable_fragment and model.get_rules():
@@ -657,6 +791,23 @@ class AdversarialSelfExtractor:
                 elif len(history) >= 2 and not history[-2].accepted_ops:
                     stop_reason = "no_mdl_improving_edits_remaining"
                     break
+
+        # Under warp_gate='kraft', enforce anytime Kraft improvement after destructive Warp-11 shatter
+        # (rollback to pre_warp_checkpoint if rebuilt basin fails to beat checkpoint by Kraft margin!)
+        if shattered_once and pre_warp_checkpoint is not None and run_cfg.warp_gate == "kraft":
+            cp_mdl = pre_warp_checkpoint.total_mdl_bits(val_samples)
+            cur_mdl = model.total_mdl_bits(val_samples)
+            shatter_gain = float(cp_mdl - cur_mdl)
+            warp_excursion_idx += 1
+            shatter_thr = kraft_warp_margin_bits(1, warp_excursion_idx, run_cfg.warp_kraft_alpha)
+            if shatter_gain <= shatter_thr:
+                model = pre_warp_checkpoint
+                warp_events.append({
+                    "op": "warp11_kraft_rollback",
+                    "shatter_delta_mdl_bits": shatter_gain,
+                    "kraft_threshold_bits": float(shatter_thr),
+                    "warp_excursion_idx": warp_excursion_idx,
+                })
 
         # Always preserve pre_warp_checkpoint inside version_space for Warp-11 rollback audit!
         if pre_warp_checkpoint is not None:

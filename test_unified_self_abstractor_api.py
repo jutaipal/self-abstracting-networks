@@ -552,3 +552,147 @@ def test_cli_flags_actually_mutate_args_and_preserve_defaults(capsys):
     assert a_esc.max_motifs >= 20 and a_esc.top_n >= 160 and a_esc.critic_epochs >= 14
     out_txt = capsys.readouterr().out
     assert "WARP 11" in out_txt
+
+
+def test_warp_gate_kraft_null_safety_and_barrier_recovery():
+    """Verify Law 2 opt-in warp_gate='kraft':
+      1. Telescoping kraft_warp_margin_bits(k_out, k, alpha) increases strictly with k and k_out,
+      2. Zero-val-peeking landscape warp under warp_gate='kraft' rejects phantom warps on pure uniform noise,
+      3. Still recovers true masked rare-tail rules when genuine unwarped predictive signal exceeds Kraft bits!
+    """
+    from self_abstractor_api import kraft_warp_margin_bits
+
+    # Exact Law 2 telescoping formula checks
+    t1 = kraft_warp_margin_bits(1, 1, 0.05)
+    t2 = kraft_warp_margin_bits(1, 2, 0.05)
+    t10 = kraft_warp_margin_bits(10, 1, 0.05)
+    assert t1 == pytest.approx(np.log2(80.0))
+    assert t2 > t1 and t10 > t1
+
+    # Invalid warp_gate rejected cleanly
+    tr_null = [np.random.default_rng(1000 + i).integers(0, 4, size=16) for i in range(120)]
+    va_null = [np.random.default_rng(2000 + i).integers(0, 4, size=16) for i in range(80)]
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+    cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=5, top_k_emerge_test=6, max_rules_added_per_cycle=2,
+        prefer_gpu=False, seed=42, verbose=False,
+    )
+    with pytest.raises(ValueError):
+        run_self_abstractor(
+            mode="generative", stage="escape", warp=8, warp_type="landscape",
+            warp_gate="invalid_mode",
+            adapter=adapter, train_samples=tr_null, val_samples=va_null,
+            ase_config=cfg, verbose=False,
+        )
+
+    # Pure stationary uniform null: warp_gate='kraft' must NOT accept phantom landscape warps!
+    res_null = run_self_abstractor(
+        mode="generative", stage="escape", warp=8, warp_type="landscape",
+        warp_gate="kraft", warp_kraft_alpha=0.05,
+        adapter=adapter, train_samples=tr_null, val_samples=va_null,
+        ase_config=cfg, verbose=False,
+    )
+    assert res_null.summary_metrics["warp_gate"] == "kraft"
+    accepted_lw_null = [
+        e for e in res_null.warp_events
+        if e.get("op") == "warp_landscape_homotopy" and e.get("accepted")
+    ]
+    assert len(accepted_lw_null) == 0
+
+    # Real masked rare-tail barrier: zero-val-peeking landscape warp with warp_gate='kraft' recovers signal!
+    rng = np.random.default_rng(91)
+    seq_len = 16
+
+    def _draw_masked(n):
+        seqs = []
+        for _ in range(n):
+            rare = bool(rng.random() < 0.22)
+            seq = np.zeros(seq_len, dtype=np.int64)
+            seq[0] = 3 if rare else int(rng.integers(0, 4))
+            for t in range(1, seq_len):
+                prev = int(seq[t - 1])
+                if rare:
+                    if prev == 3:
+                        p = np.array([0.04, 0.04, 0.88, 0.04])
+                    elif prev == 2:
+                        p = np.array([0.04, 0.04, 0.04, 0.88])
+                    else:
+                        p = np.array([0.10, 0.10, 0.40, 0.40])
+                else:
+                    p = np.array([0.08, 0.76, 0.08, 0.08]) if prev == 0 else np.array([0.25, 0.25, 0.25, 0.25])
+                seq[t] = int(rng.choice(4, p=p))
+            seqs.append(seq)
+        return seqs
+
+    tr_b = _draw_masked(180)
+    va_b = _draw_masked(100)
+    dom_rule = [Rule("dom_0_1", "ngram", "Majority 0->1", {"type": "ngram", "ctx": [0], "nxt": 1}, polarity=+1, code_bits=8.0, param_bits=6.0)]
+    init_m = adapter.fit_model(dom_rule, tr_b, rng=rng)
+    init_mdl = init_m.total_mdl_bits(va_b)
+
+    res_b = run_self_abstractor(
+        mode="generative", stage="escape", warp=8, warp_type="landscape",
+        warp_gate="kraft", warp_kraft_alpha=0.05,
+        adapter=adapter, train_samples=tr_b, val_samples=va_b,
+        initial_model=init_m, ase_config=cfg, verbose=False,
+    )
+    lw_b = [e for e in res_b.warp_events if e.get("op") == "warp_landscape_homotopy"]
+    assert len(lw_b) >= 1
+    assert all(e.get("zero_val_peeking") is True and e.get("warp_gate") == "kraft" for e in lw_b)
+    assert res_b.summary_metrics["val_mdl_bits"] < init_mdl - 15.0
+
+
+def test_zero_label_collision_router_clash_and_calibration():
+    """Verify Wall 4 + Law 3 ZeroLabelCollisionRouter:
+      1. Exact Law 3 identity: S_clash(c) == 2 * min(C_+, C_-),
+      2. Unsupervised SignedAutoseed n-gram crater catches forbidden sequences,
+      3. Zero-label conformal calibration controls clean null abstention <= alpha + finite-sample slack
+         while escalating colliding/OOD inputs at high recall.
+    """
+    from self_abstractor_api import ZeroLabelCollisionRouter
+
+    router = ZeroLabelCollisionRouter(ngram_n=3, smooth=0.5)
+
+    # 1. Exact Law 3 clash identity check
+    rng = np.random.default_rng(7)
+    C = rng.normal(0.0, 1.5, size=(50, 8))
+    clash = router.score_clash(C)
+    c_pos = np.sum(np.maximum(C, 0.0), axis=1)
+    c_neg = np.sum(np.maximum(-C, 0.0), axis=1)
+    assert np.allclose(clash, 2.0 * np.minimum(c_pos, c_neg), atol=1e-12)
+    # Same-sign additive inputs have ZERO clash!
+    assert np.allclose(router.score_clash(np.abs(C)), 0.0, atol=1e-12)
+
+    # 2. Unsupervised n-gram crater + conformal calibration
+    train_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(120)]
+    val_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(200)]
+    test_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(200)]
+    test_collide = [[0, 3, 3, 2, 3, 1, 0, 1] for _ in range(50)]
+
+    router.fit_ngrams(train_clean)
+    s_val = router.combine_signals({
+        "crater": router.score_autoseed_crater(val_clean),
+        "clash": router.score_clash(np.abs(rng.normal(0.5, 0.1, size=(len(val_clean), 4)))),
+    }, fit_stats=True)
+    router.fit_calibration(s_val, alpha=0.05)
+
+    s_te_clean = router.combine_signals({
+        "crater": router.score_autoseed_crater(test_clean),
+        "clash": router.score_clash(np.abs(rng.normal(0.5, 0.1, size=(len(test_clean), 4)))),
+    })
+    s_te_col = router.combine_signals({
+        "crater": router.score_autoseed_crater(test_collide),
+        "clash": router.score_clash(np.tile(np.array([2.0, -2.0, 1.5, -1.5]), (len(test_collide), 1))),
+    })
+
+    null_abstention = float(np.mean(router.route(s_te_clean)))
+    collide_recall = float(np.mean(router.route(s_te_col)))
+    assert null_abstention <= 0.05
+    assert collide_recall >= 0.98
+
+    # Budgeted routing selects exact fraction
+    mask_20 = router.route(np.concatenate([s_te_clean, s_te_col]), budget=0.20)
+    assert int(np.sum(mask_20)) == int(round(0.20 * (len(s_te_clean) + len(s_te_col))))
+    # All 50 colliding samples rank in the top 50 (20% of 250)
+    assert int(np.sum(mask_20[len(s_te_clean):])) == 50

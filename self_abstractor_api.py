@@ -30,7 +30,7 @@ from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Tuple
 
 import numpy as np
 
-from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor
+from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor, kraft_warp_margin_bits
 from adversarial_self_extraction.core.interfaces import DomainAdapter, GenerativeModel, Rule
 from adversarial_self_extraction.core.priors import (
     MAX_SAFE_WARP,
@@ -337,12 +337,185 @@ def _run_inference_mode(
     return artifact, len(round_history), metrics
 
 
+class ZeroLabelCollisionRouter:
+    """Domain-agnostic zero-label inference-time collision router (Wall 4 + Law 3).
+
+    Routes inputs between a fast Tier-0 Crystal and a heavy Tier-1 solver using ONLY
+    label-free geometric collision signals:
+      1. Law 3 symmetric feature clash:
+             S_clash(x) = sum_j |c_j(x)| - |sum_j c_j(x)| = 2 * min(C_+(x), C_-(x)),
+         which vanishes whenever all active feature contributions agree in sign and
+         spikes whenever strong positive and negative rules collide.
+      2. Unsupervised SignedAutoseed forbidden-context crater surprise:
+             S_crater(x) = max/mean -log2 P_train(tok | ctx) over rare/zero-count n-grams.
+      3. Tier-0 predictive entropy (bits) or uncertainty proxy.
+
+    Thresholds are calibrated strictly on clean validation inputs (zero labels!) via a
+    finite-sample conformal quantile so null abstention on clean inputs stays <= alpha.
+    """
+
+    def __init__(self, ngram_n: int = 3, smooth: float = 0.5) -> None:
+        self.ngram_n = max(1, int(ngram_n))
+        self.smooth = float(smooth)
+        self.ngram_counts_: Dict[Tuple[Any, ...], int] = {}
+        self.ctx_counts_: Dict[Tuple[Any, ...], int] = {}
+        self.vocab_size_: int = 1
+        self.signal_stats_: Dict[str, Tuple[float, float]] = {}
+        self.signal_weights_: Dict[str, float] = {}
+        self.threshold_: Optional[float] = None
+        self.alpha_: float = 0.05
+
+    @staticmethod
+    def score_clash(feature_contribs: Any) -> np.ndarray:
+        """Exact Law 3 symmetric clash score: sum(|c_j|) - |sum(c_j)| == 2*min(C_+, C_-)."""
+        c = np.asarray(feature_contribs, dtype=np.float64)
+        if c.ndim == 1:
+            c = c[None, :]
+        return np.sum(np.abs(c), axis=-1) - np.abs(np.sum(c, axis=-1))
+
+    @staticmethod
+    def score_predictive_entropy(probs: Any) -> np.ndarray:
+        """Shannon entropy in bits for binary (N,) or multiclass (N, C) probabilities."""
+        p = np.asarray(probs, dtype=np.float64)
+        if p.ndim == 1:
+            p1 = np.clip(p, 1e-12, 1.0 - 1e-12)
+            p0 = 1.0 - p1
+            return -(p1 * np.log2(p1) + p0 * np.log2(p0))
+        pc = np.clip(p, 1e-12, 1.0)
+        pc = pc / np.maximum(np.sum(pc, axis=-1, keepdims=True), 1e-12)
+        return -np.sum(pc * np.log2(pc), axis=-1)
+
+    def fit_ngrams(self, train_sequences: Sequence[Sequence[Any]]) -> "ZeroLabelCollisionRouter":
+        """Fit unsupervised n-gram context counts on clean training sequences (zero labels)."""
+        n = self.ngram_n
+        ng: Dict[Tuple[Any, ...], int] = {}
+        cc: Dict[Tuple[Any, ...], int] = {}
+        vocab = set()
+        for seq in train_sequences:
+            s = list(seq)
+            vocab.update(s)
+            if len(s) < n:
+                continue
+            for i in range(len(s) - n + 1):
+                gram = tuple(s[i : i + n])
+                ctx = gram[:-1]
+                ng[gram] = ng.get(gram, 0) + 1
+                cc[ctx] = cc.get(ctx, 0) + 1
+        self.ngram_counts_ = ng
+        self.ctx_counts_ = cc
+        self.vocab_size_ = max(len(vocab), 2)
+        return self
+
+    def score_autoseed_crater(
+        self,
+        sequences: Sequence[Sequence[Any]],
+        agg: str = "max",
+    ) -> np.ndarray:
+        """Unsupervised negative-shoulder / forbidden-context crater surprise in bits."""
+        if not self.ngram_counts_:
+            raise RuntimeError("Call fit_ngrams(train_sequences) before score_autoseed_crater().")
+        n = self.ngram_n
+        v = float(self.vocab_size_)
+        sm = self.smooth
+        scores = np.zeros(len(sequences), dtype=np.float64)
+        for idx, seq in enumerate(sequences):
+            s = list(seq)
+            if len(s) < n:
+                scores[idx] = 0.0
+                continue
+            surprises = []
+            for i in range(len(s) - n + 1):
+                gram = tuple(s[i : i + n])
+                ctx = gram[:-1]
+                c_g = float(self.ngram_counts_.get(gram, 0))
+                c_ctx = float(self.ctx_counts_.get(ctx, 0))
+                p_hat = (c_g + sm) / (c_ctx + sm * v)
+                surprises.append(-math.log2(max(p_hat, 1e-12)))
+            if agg == "mean":
+                scores[idx] = float(np.mean(surprises))
+            elif agg == "sum":
+                scores[idx] = float(np.sum(surprises))
+            else:
+                scores[idx] = float(np.max(surprises))
+        return scores
+
+    def combine_signals(
+        self,
+        signals: Dict[str, Any],
+        weights: Optional[Dict[str, float]] = None,
+        fit_stats: bool = False,
+    ) -> np.ndarray:
+        """Standardize and linearly combine zero-label collision signals using calibration stats."""
+        if not signals:
+            raise ValueError("signals dict must be non-empty")
+        keys = list(signals.keys())
+        if fit_stats:
+            self.signal_stats_ = {}
+            self.signal_weights_ = dict(weights) if weights is not None else {k: 1.0 for k in keys}
+            for k in keys:
+                arr = np.asarray(signals[k], dtype=np.float64).ravel()
+                med = float(np.median(arr))
+                mad = float(np.median(np.abs(arr - med)))
+                scale = 1.4826 * mad if mad > 1e-9 else float(np.std(arr))
+                if scale < 1e-9:
+                    scale = 1.0
+                self.signal_stats_[k] = (med, scale)
+        w_map = weights if weights is not None else self.signal_weights_
+        out = None
+        for k in keys:
+            arr = np.asarray(signals[k], dtype=np.float64).ravel()
+            med, scale = self.signal_stats_.get(k, (0.0, 1.0))
+            z = (arr - med) / scale
+            w = float(w_map.get(k, 1.0))
+            out = w * z if out is None else out + w * z
+        assert out is not None
+        return out
+
+    def fit_calibration(self, clean_scores: Any, alpha: float = 0.05) -> float:
+        """Set finite-sample conformal abstention threshold on clean calibration scores (zero labels)."""
+        s = np.asarray(clean_scores, dtype=np.float64).ravel()
+        if len(s) == 0:
+            raise ValueError("clean_scores must be non-empty")
+        a = float(alpha)
+        if not (0.0 < a < 1.0):
+            raise ValueError(f"alpha must be in (0, 1), got {a}")
+        self.alpha_ = a
+        n = len(s)
+        # Finite-sample conformal quantile: ceil((n + 1) * (1 - alpha)) / n
+        q = min(1.0, math.ceil((n + 1) * (1.0 - a)) / float(n))
+        self.threshold_ = float(np.quantile(s, q, method="higher" if q < 1.0 else "linear"))
+        return self.threshold_
+
+    def route(self, scores: Any, budget: Optional[float] = None) -> np.ndarray:
+        """Return boolean escalation mask (True => escalate to Tier-1 solver)."""
+        s = np.asarray(scores, dtype=np.float64).ravel()
+        n = len(s)
+        if n == 0:
+            return np.zeros(0, dtype=bool)
+        if budget is not None:
+            b = float(budget)
+            if b <= 0.0:
+                return np.zeros(n, dtype=bool)
+            if b >= 1.0:
+                return np.ones(n, dtype=bool)
+            k = max(1, min(n, int(round(b * n))))
+            idx = np.argsort(s, kind="mergesort")[::-1][:k].copy()
+            mask = np.zeros(n, dtype=bool)
+            mask[idx] = True
+            return mask
+        if self.threshold_ is None:
+            raise RuntimeError("Call fit_calibration(clean_scores, alpha) or specify budget.")
+        return s > self.threshold_
+
+
 def run_self_abstractor(
     *,
     mode: AbstractionMode = "auto",
     stage: str = "auto",
     warp: Union[str, int] = "auto",
     warp_type: str = "jump",
+    warp_gate: str = "fixed",
+    warp_kraft_alpha: float = 0.05,
     prior: Optional[Union[StructurePrior, str, Path, Dict[str, Any]]] = None,
     ping_pong: Union[str, int] = "auto",
     polish_steps: int = 0,
@@ -386,13 +559,15 @@ def run_self_abstractor(
             raise ValueError(f"mode={resolved_mode!r} requires `adapter`, `train_samples`, and `val_samples`.")
         cfg = ase_config if ase_config is not None else ASEConfig(seed=seed, verbose=verbose)
         eff_adv = adversary_levels if adversary_levels is not None else ((0, 1, 2) if resolved_mode == "combined" else None)
-        # Attach prior / ping_pong / stage / warp / warp_type / adversary_levels onto a cloned config only if explicitly set
+        # Attach prior / ping_pong / stage / warp / warp_type / warp_gate / adversary_levels onto a cloned config only if explicitly set
         if (
             resolved_prior is not None
             or ping_pong != "auto"
             or norm_stage != "auto"
             or norm_warp != "auto"
             or norm_warp_type != "jump"
+            or warp_gate != "fixed"
+            or warp_kraft_alpha != 0.05
             or eff_adv is not None
         ):
             import copy
@@ -407,6 +582,10 @@ def run_self_abstractor(
                 cfg.warp = norm_warp
             if norm_warp_type != "jump":
                 cfg.warp_type = norm_warp_type
+            if warp_gate != "fixed":
+                cfg.warp_gate = warp_gate
+            if warp_kraft_alpha != 0.05:
+                cfg.warp_kraft_alpha = warp_kraft_alpha
             if eff_adv is not None:
                 cfg.adversary_levels = tuple(eff_adv)
         res: ASEResult = AdversarialSelfExtractor(adapter, cfg).run(
@@ -430,6 +609,9 @@ def run_self_abstractor(
             pre_mdl = res.pre_warp_checkpoint.total_mdl_bits(val_samples)
             metrics["pre_warp_val_mdl_bits"] = pre_mdl
             metrics["warp11_improved_over_checkpoint"] = bool(metrics["val_mdl_bits"] < pre_mdl)
+        if cfg.warp_gate != "fixed":
+            metrics["warp_gate"] = cfg.warp_gate
+            metrics["warp_kraft_alpha"] = float(cfg.warp_kraft_alpha)
 
         # If mode='combined' ALSO received supervised f_ai + X_train/y_train, fuse with discriminative FQW too!
         if resolved_mode == "combined" and f_ai is not None and X_train is not None and y_train is not None and X_val is not None and y_val is not None:
@@ -550,7 +732,9 @@ def run_self_abstractor(
 
     if resolved_mode == "hybrid":
         gen_out = run_self_abstractor(
-            mode="generative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type, prior=resolved_prior, ping_pong=ping_pong,
+            mode="generative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type,
+            warp_gate=warp_gate, warp_kraft_alpha=warp_kraft_alpha,
+            prior=resolved_prior, ping_pong=ping_pong,
             adapter=adapter, train_samples=train_samples, val_samples=val_samples,
             initial_model=initial_model, ase_config=ase_config, seed=seed, verbose=verbose,
         )
@@ -651,6 +835,8 @@ __all__ = [
     "VALID_STAGES",
     "VALID_WARP_TYPES",
     "WARP_SCALE_TABLE",
+    "ZeroLabelCollisionRouter",
+    "kraft_warp_margin_bits",
     "run_self_abstractor",
 ]
 
