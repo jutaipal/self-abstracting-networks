@@ -12,7 +12,10 @@ python3 exp5a_lattice_wormholes.py
 python3 exp5b_compositional_dictionary_wormhole.py
 python3 exp5c_gapped_kmer_wormhole.py
 python3 exp6_music_ur_autoseed_dyadic.py
+python3 exp7a_music_layer_cake.py
+python3 exp7b_vision_layer_cake_cmi.py
 python3 make_figures.py
 python3 make_wormhole_figure.py
 python3 make_exp6_figure.py
+python3 make_exp7_figure.py
 echo "All music_demo experiments and figures reproduced successfully."
