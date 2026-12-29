@@ -1,0 +1,67 @@
+{
+  "runtime_sec": 18.8,
+  "author_classifier_cv_acc": 0.6948,
+  "methods_comparison": {
+    "M1_Patchwork_Collage": {
+      "label": "1. Old Patchwork (Alternating Bars)",
+      "mean_max_author_prob": 0.7834,
+      "max_p_se": 0.0076,
+      "mean_author_entropy": 0.3739,
+      "pure_author_bar_pct": 60.0,
+      "mean_kl_to_target": 3.2967,
+      "mean_author_probs": [
+        0.293,
+        0.313,
+        0.394
+      ]
+    },
+    "M2_Simple_PoE_CrossVoice": {
+      "label": "2. Simpler Way: Note-Level PoE + Cross-Voice",
+      "mean_max_author_prob": 0.6245,
+      "max_p_se": 0.0101,
+      "mean_author_entropy": 0.5925,
+      "pure_author_bar_pct": 18.0,
+      "mean_kl_to_target": 3.32,
+      "mean_author_probs": [
+        0.483,
+        0.491,
+        0.027
+      ]
+    },
+    "M3_AntiAuthor_Regularized": {
+      "label": "3. PoE + Explicit Anti-Author Regularizer",
+      "mean_max_author_prob": 0.5421,
+      "max_p_se": 0.0081,
+      "mean_author_entropy": 0.7894,
+      "pure_author_bar_pct": 4.5,
+      "mean_kl_to_target": 0.6094,
+      "mean_author_probs": [
+        0.364,
+        0.481,
+        0.155
+      ]
+    }
+  },
+  "two_minute_anthem": {
+    "band_name": "Autoseed & The Self-Abstractors",
+    "track_title": "Concerto No. 6581 in C Major ('The Dig Dug Point')",
+    "bars": 64,
+    "bpm": 132,
+    "duration_c64_sec": 118.5,
+    "duration_hybrid_sec": 120.1,
+    "separation_audit": {
+      "mean_max_author_prob": 0.5364,
+      "mean_author_entropy": 0.7855,
+      "pure_author_bar_pct": 6.2,
+      "mean_kl_to_target": 0.6676,
+      "mean_author_probs": [
+        0.372,
+        0.49,
+        0.138
+      ]
+    },
+    "c64_sid_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ak_anti_separation_2min_results/band_tracks/01_autoseed_and_the_self_abstractors_2min_c64_sid.wav",
+    "c64_sid_mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ak_anti_separation_2min_results/band_tracks/01_autoseed_and_the_self_abstractors_2min_c64_sid.mid",
+    "baroque_sid_hybrid_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ak_anti_separation_2min_results/band_tracks/02_autoseed_and_the_self_abstractors_2min_baroque_sid_hybrid.wav"
+  }
+}
