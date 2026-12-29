@@ -1,0 +1,5 @@
+'Relations.allThree' depends on axioms: [propext]
+'Relations.equalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relations.keepMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
