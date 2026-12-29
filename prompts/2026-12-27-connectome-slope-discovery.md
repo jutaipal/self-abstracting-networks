@@ -650,3 +650,19 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - **Matched Pre-Flight Audit:** `Real HF = 8.18%` vs. `Ur→SDTurbo HF = 7.89%`; `Gen mean UrPWM = 0.553` (matching real `0.565–0.578`); `Nearest Train L2 = 10.24`.
    - Interactive probability-dial + `@(x,y)` spatial flaw pinpointer page `results/blind_vision_v4_urautoseed_turing.html` + 4×5 grid `results/blind_pictures_v4_U01_to_U20.png` + hidden key `results/blind_pictures_v4_answer_key_DO_NOT_PEEK.json`.
 2. **`Ur-Autoseed` for Polyphonic Music:** Detailed the exact 2D `(time t, pitch p)` isomorphism (salient musical landmarks + relative `(Δt, Δp)` vertical/horizontal/diagonal contrapuntal edges + fixed-meter `permuted_labels` null + soft RBF Graph-PWM scoring for varied Q→A recall & rubato → transparent Studio Concert Piano / String Quartet final yard).
+
+### 97. 2026-12-29T16:30:00Z — Blinded Turing v4 (`U01–U20`) Human Saturation + Automated ASA Pitfall Audit & Hard Text/Geometry Stress Tests
+> no, honestly this is already too hard.
+> VISION_V4_UR_PROBS_PINS: U01:0@(20,30) U02:50 U03:50 U04:50 U05:45@(85,50) U06:30@(74,34) U07:50 U08:50 U09:50 U10:50 U11:50 U12:50 U13:50 U14:50 U15:50 U16:50 U17:50 U18:50 U19:25@(29,47);(29,79) U20:50
+> try to render text or do something that would more obviously show errors? or are there known pitfalls? other way is that if you would do the ASA approach with different structures etc., it could help identify minor problems
+
+**Outcome (Branch `signed-recursive-autoseed@18b7d6c`, saved in `results/blind_human_eval_vision_v4_20261229.json` & `results/asa_structural_stress_audit/`):**
+1. **Blinded Turing v4 (`U01–U20`) Scorecard — Human Saturation Reached on Soft Organic Textures:**
+   - **`ROC-AUC = 0.5850`**, **`Brier = 0.2678`** *(worse than chance `0.250`)*, **`EffAcc = 55.0%`** (`16/20` pure `50%` ties), Mean `P(Real) = 45.0%` on True Real vs. `45.0%` on True Autoseed.
+   - The only `0%` call (`U01` passionflower) was **Real**; the 3 genuine subtle catches were `U05` (`45%`), `U06` (`30%`), and `U19` (`25%`, catching a vertical cage-bar continuity break at `@(29,47);(29,79)`).
+2. **Part A — Automated ASA Residual Critic (`N = 80`: `40` Real vs. `40` `Ur-Autoseed → SD-Turbo`) Exposes What Human Eyes Miss:**
+   - 5-fold CV on 14 interpretable image-physics features: **`Depth-2 Tree AUC = 0.934`**, **`LR = 0.988`**, **`RF = 0.980`**.
+   - Top explicit tells: `global_grad` (`AUC = 0.974`, `0.0145` vs. `0.0391`), `border_grad` (`0.944`, `3.0×` softer shallow-DOF bokeh borders `0.0116` vs. `0.0346`), `luma_std` (`0.907`, `0.147` vs. `0.229`), `dark_clip_frac` (`0.776`, `12×` fewer true deep blacks `0.24%` vs. `2.99%`).
+3. **Part B — Hard Structural Stress Tests (Text, Parity, Clock `10:10`, Vertical Bars):**
+   - `Prompt-Only SD-Turbo` failed **5/5** (`"AUTOSEED"` → `"JAF6TCEED"`, `StrokeIoU = 0.000`; `"MOTIF 42"` → `"LHEEN PPITE"`, `0.041`; `8×8 Checkerboard` parity `0.469`; `Clock 10:10` 4 hallucinated hands `0.002`; `Bars` continuity `0.498`).
+   - Anchored Loose (`strength = 0.78`) rendered rich materials (wood, tabby fur, chess wood-grain `1.000`) while breaking fine glyphs (`"ADEOSEED"`, `"MESIEAR"`) & clock ticks; Anchored Tight (`0.56`) kept near-perfect structure (`"AUTOSEED"` `0.917`, `"MOTIF 42"` `0.854`, `Checkerboard` `1.000`, `Bars` `0.921`) at the cost of flatter vector surfaces — proving a single global scalar `strength` cannot optimize both discrete invariants and organic textures simultaneously (motivating a spatial-salience-gated final yard `strength(x, y)`).
