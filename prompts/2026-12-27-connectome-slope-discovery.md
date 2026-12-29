@@ -684,3 +684,14 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
 **Outcome (Branch `signed-recursive-autoseed@012f690`, saved in `results/blind_human_eval_vision_v4_rater2_20261229.json` & `vision_v4_wife_pinpoint_audit.png`):**
 - **Rater 2 decisively beat Rater 1 on `U01–U20`:** **`ROC-AUC = 0.8600`** vs. `0.5850` (**Cats `0.940`** vs. `0.600`, **Flowers `0.780`** vs. `0.560`), **`Brier = 0.1805`** vs. `0.2678`, **`EffAcc = 75.0%`** (`14/18` + `2` ties) vs. `55.0%`, catching **`10 / 10` (`100%`) of generated images** (`Mean P(Real|Auto) = 9.0%` vs. `P(Real|Real) = 56.0%`, with 4 real photos flagged strict `<50%`).
 - **Remarkable Inter-Rater & ASA Convergence:** Both raters independently scored Real `U01` at `0%`, clicked the exact same vertical cage-bar break on `U19` (`(29,47)` vs. `(30,49)`, both `25%`), and clicked the exact same waxy bokeh transition on `U05` (`(85,50)` vs. `(79,56)`). Rater 2's spatial pinpoints independently confirmed the exact ASA critic tells (`U05, U07, U11` waxy shallow-DOF blur; `U20` bilateral eye asymmetry; `U13` impossible petal/stamen fusion; `U02` painterly fur spikes).
+
+### 100. 2026-12-29T16:52:40Z — Shannon Confidence Quiz (`S01–S16` + `T01–T04`) Scored Evaluation & Blinded Rater Attribution
+> and I thought you were sycophantic, or is this some kind 4D chess. this is for the new one
+> SHANNON_CONF_PROBS_PINS: S01:100 S02:0@(42,36) S03:100 S04:25@(25,47) S05:85 S06:40 S07:40 S08:0@(39,62);(72,34);(8,57) S09:50 S10:35 S11:40@(79,40) S12:50 S13:100 S14:60 S15:35 S16:40 T01:50 T02:0@(47,52);(55,46);(20,54);(76,55) T03:45 T04:65
+> who did this?
+
+**Outcome (Branch `signed-recursive-autoseed`, saved in `results/shannon_confidence_quiz/shannon_quiz_scored_eval_20261229.json`):**
+1. **Shannon Target Achieved:** `H(response) = 0.954 bits/item` (max `1.000`), `ROC-AUC = 0.7734`, `Brier = 0.2019`, `EffAcc = 62.5%` (`6/8` Auto caught, `2` Auto fooled: `S05` at `85%`, `S14` at `60%`; `3/8` Real flagged `<50%`).
+2. **Model Metacognition Discovery (Rigid Structures vs. Organic Textures):**
+   - **Hard Structures (`T01–T04`):** **`Spearman ρ(pre_registered_model_conf, human_rating) = +0.800`** (matched #1 `T04` Bars-Cat `65%` and #2 `T01` `"AUTOSEED"` `50%`, catching `T02` `"MORIF42"` `0%`).
+   - **Generated Organic Cats/Flowers (`S01–S16`, `y=0`):** **`ρ = -0.398`** — revealing a crisp mathematical bug in raw `M=3` pixel dispersion on organic subjects: low `strength` (`0.54`, `S07`) has low pixel dispersion simply because all 3 seeds stay blurry, whereas high `strength` (`0.82`, `S05`) lets 3 seeds paint 3 *different* realistic cats (high aleatoric diversity → fooled rater at `85%` despite lower pixel-consistency score!).
