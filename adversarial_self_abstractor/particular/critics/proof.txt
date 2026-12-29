@@ -1,0 +1,7 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Visibility.common_view' depends on axioms: [propext, Quot.sound]
+'Visibility.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.optimal' does not depend on any axioms
+'Visibility.four_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.margin' depends on axioms: [propext, Classical.choice, Quot.sound]

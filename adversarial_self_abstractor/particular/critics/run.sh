@@ -17,3 +17,6 @@ python3 -u "$here/neural.py"
 python3 -u "$here/probes.py"
 python3 -u "$here/report.py"
 sha256sum -c "$here/raw.sha256"
+python3 -u "$here/routes.py" >route_results.txt
+python3 -u "$here/selector.py" >selection.txt
+sha256sum -c "$here/extra.sha256"

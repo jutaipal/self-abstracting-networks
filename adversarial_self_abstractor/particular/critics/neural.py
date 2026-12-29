@@ -30,12 +30,12 @@ def features(pair, d):
     return np.column_stack([np.vstack([x, x]), np.r_[pair.real, pair.fake], np.ones(len(x)*2)])
 
 
-def checkpoints(train, d, width, seed):
+def checkpoints(train, d, width, seed, *, single=False):
     """Full-batch binary cross-entropy, 4 independent fits in parallel for width 8."""
     x = features(train, d)
     target = np.repeat([1., 0.], len(train.X))[None, :, None]
     rng = np.random.default_rng([seed, 19, width])
-    copies = 4 if width == 8 else 1
+    copies = 4 if width == 8 and not single else 1
     a = rng.normal(0, np.sqrt(2/(d+1)), (copies, d+2, width))
     a[:, -1] = 0
     b = rng.normal(0, 1/np.sqrt(width), (copies, width, 1))

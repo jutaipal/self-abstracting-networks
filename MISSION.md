@@ -49,3 +49,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 1. **Zero data leakage:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes.
 2. **No proxy gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). State explicitly what prior information each method sees.
 3. **Full reproducibility and provenance:** Commit code, seeds, raw numerical outputs, negative results, and verbatim prompts per [AGENTS.md](AGENTS.md). Keep scientific scope strictly to computational modelling and understanding of biological data.
+
+## Active critic diagnostic
+
+[Critic capacity and visibility](adversarial_self_abstractor/particular/critics/README.md) links the [model-size investigation](adversarial_self_abstractor/particular/landscape/README.md) to the [adversarial branch](https://github.com/jutaipal/self-abstracting-networks/tree/adversarial-self-abstractor/adversarial_self_abstractor). Require a way to challenge every hard feature grouping with a joint view. Use fresh evidence before accepting a repair. Reserve the word unidentifiable for alternatives with an actual indistinguishability argument.
