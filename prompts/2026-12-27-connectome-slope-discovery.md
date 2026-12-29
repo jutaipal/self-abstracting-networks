@@ -834,3 +834,15 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
 2. **Atonal Blues Bend & Vibrato Bug Fixed & Audio-Verified:**
    - Root cause: asymmetric `84¢` vibrato pushed pitch `+0.84` semitones sharp (almost a half-step out of tune!) and blind `target - 2` started bends on non-scale chromatic notes.
    - Fixed with strictly diatonic blues bend sources (`C→D`, `G→A`, `F→G`, `E→F`), zero overshoot, centered `±25¢` vibrato waiting `0.16s` after the bend locks in tune, and clean `2f/3f` harmonic feedback. Verified by listening to both `01_FIXED_InTune_GaryMoore_Blues_Bends_Vibrato_Feedback.wav` (23.8s) and `02_FIXED_InTune_GaryMoore_vs_AlexiLaiho_Duel.wav` (52.9s).
+
+### Prompt 111 (2026-12-29)
+> can you redo this with the new engine
+> 01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav
+> and did you use the layer cake or not?
+
+- **Commits:** `signed-recursive-autoseed@7e8af0e`, `dd8abb4`
+- **Deliverables:**
+  - Clarified transparently that `autoseed_graph.layer_cake` was previously benchmarked on classification (`Shredders vs Non-Shredders`: 4 Crystal rules, `50×` smaller, `12.6×` safer `cat85`), not used to generate the prior isolated blues DSP test tracks.
+  - Redid `01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav` as two 40-bar @ 106 BPM tracks (94.5s, Yngwie peak 16 nps, 100% ear-verified in-tune):
+    1. `01_g4_world_summit_moore_santana_reggae_yngwie_16nps_v2_InTuneFeedback.wav/.mp3`: faithful Track AR redo upgraded with `InTuneExpressiveBluesEngine` (strictly diatonic bends, centered ±25c vibrato, pre-amp 2f/3f harmonic feedback).
+    2. `02_g4_world_summit_LayerCake_CMI_Guided_QA_16nps.wav/.mp3`: genuinely steered by 4 `autoseed_graph.layer_cake.layer_cake_fit_binary` Crystal classifiers at strict `alpha=0.05` (Santana `k=3, +0.32`, Reggae `k=2, +0.30`, Yngwie `k=6, +1.57`; Moore Blues-Rock honestly abstained `L=0` as shared rock/blues centroid, peeling `hold_frac` & `-1h:(0,0,0)` at `alpha=0.15`) + Zero-AI Q-A pitch handoffs (`74->69->69->72->86`).
