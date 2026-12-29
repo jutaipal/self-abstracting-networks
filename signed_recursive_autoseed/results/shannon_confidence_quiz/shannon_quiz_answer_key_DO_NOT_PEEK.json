@@ -1,0 +1,178 @@
+{
+  "S_items": {
+    "S01": {
+      "truth": "REAL",
+      "domain": "cat",
+      "model_conf": 0.665,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S02": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "model_conf": 0.576,
+      "strength": 0.66,
+      "self_consistency": 0.774,
+      "pwm": 0.482,
+      "p_asa": 0.151
+    },
+    "S03": {
+      "truth": "REAL",
+      "domain": "flower",
+      "model_conf": 0.964,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S04": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "model_conf": 0.628,
+      "strength": 0.76,
+      "self_consistency": 0.6778,
+      "pwm": 0.567,
+      "p_asa": 0.237
+    },
+    "S05": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "model_conf": 0.492,
+      "strength": 0.82,
+      "self_consistency": 0.6894,
+      "pwm": 0.313,
+      "p_asa": 0.274
+    },
+    "S06": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "model_conf": 0.542,
+      "strength": 0.72,
+      "self_consistency": 0.8709,
+      "pwm": 0.41,
+      "p_asa": 0.094
+    },
+    "S07": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "model_conf": 0.635,
+      "strength": 0.54,
+      "self_consistency": 0.904,
+      "pwm": 0.577,
+      "p_asa": 0.044
+    },
+    "S08": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "model_conf": 0.61,
+      "strength": 0.72,
+      "self_consistency": 0.8837,
+      "pwm": 0.485,
+      "p_asa": 0.149
+    },
+    "S09": {
+      "truth": "REAL",
+      "domain": "flower",
+      "model_conf": 0.991,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S10": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "model_conf": 0.376,
+      "strength": 0.6,
+      "self_consistency": 0.9182,
+      "pwm": 0.116,
+      "p_asa": 0.088
+    },
+    "S11": {
+      "truth": "REAL",
+      "domain": "cat",
+      "model_conf": 0.999,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S12": {
+      "truth": "REAL",
+      "domain": "flower",
+      "model_conf": 0.93,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S13": {
+      "truth": "REAL",
+      "domain": "cat",
+      "model_conf": 0.994,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S14": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "model_conf": 0.48,
+      "strength": 0.76,
+      "self_consistency": 0.7861,
+      "pwm": 0.372,
+      "p_asa": 0.055
+    },
+    "S15": {
+      "truth": "REAL",
+      "domain": "flower",
+      "model_conf": 0.879,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    },
+    "S16": {
+      "truth": "REAL",
+      "domain": "cat",
+      "model_conf": 0.975,
+      "strength": null,
+      "self_consistency": 1.0,
+      "pwm": null
+    }
+  },
+  "T_items": {
+    "T01": {
+      "code": "T01",
+      "task": "Text_AUTOSEED",
+      "struct_strength": 0.46,
+      "model_conf": 0.581,
+      "pixel_std_on_invariants": 0.0515,
+      "true_structural_score": 0.667,
+      "metric": "StrokeIoU"
+    },
+    "T02": {
+      "code": "T02",
+      "task": "Text_MOTIF42",
+      "struct_strength": 0.56,
+      "model_conf": 0.543,
+      "pixel_std_on_invariants": 0.0581,
+      "true_structural_score": 0.427,
+      "metric": "StrokeIoU"
+    },
+    "T03": {
+      "code": "T03",
+      "task": "Clock_10_10",
+      "struct_strength": 0.48,
+      "model_conf": 0.52,
+      "pixel_std_on_invariants": 0.062,
+      "true_structural_score": 0.033,
+      "metric": "StrokeIoU"
+    },
+    "T04": {
+      "code": "T04",
+      "task": "Bars_Occlusion",
+      "struct_strength": 0.58,
+      "model_conf": 0.634,
+      "pixel_std_on_invariants": 0.0433,
+      "true_structural_score": 0.821,
+      "metric": "BarCont"
+    }
+  }
+}

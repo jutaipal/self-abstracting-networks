@@ -1,0 +1,237 @@
+{
+  "runtime_sec": 209.2,
+  "error_propagation": {
+    "pooled_spearman_rho": 0.819,
+    "pooled_p": 1e-05,
+    "per_task_spearman_rho": {
+      "Text_AUTOSEED": 1.0,
+      "Text_MOTIF42": 0.9,
+      "Clock_10_10": 1.0,
+      "Bars_Occlusion": 0.8
+    },
+    "rows": [
+      {
+        "task": "Text_AUTOSEED",
+        "kind": "text",
+        "strength": 0.46,
+        "unsupervised_edge_std": 0.0094,
+        "unsupervised_self_cons": 0.7454,
+        "true_structural_score": 0.924,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_AUTOSEED",
+        "kind": "text",
+        "strength": 0.56,
+        "unsupervised_edge_std": 0.0129,
+        "unsupervised_self_cons": 0.6679,
+        "true_structural_score": 0.841,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_AUTOSEED",
+        "kind": "text",
+        "strength": 0.66,
+        "unsupervised_edge_std": 0.0371,
+        "unsupervised_self_cons": 0.3133,
+        "true_structural_score": 0.723,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_AUTOSEED",
+        "kind": "text",
+        "strength": 0.76,
+        "unsupervised_edge_std": 0.0707,
+        "unsupervised_self_cons": 0.1096,
+        "true_structural_score": 0.195,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_AUTOSEED",
+        "kind": "text",
+        "strength": 0.84,
+        "unsupervised_edge_std": 0.0657,
+        "unsupervised_self_cons": 0.1282,
+        "true_structural_score": 0.233,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_MOTIF42",
+        "kind": "text",
+        "strength": 0.46,
+        "unsupervised_edge_std": 0.0093,
+        "unsupervised_self_cons": 0.7467,
+        "true_structural_score": 0.88,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_MOTIF42",
+        "kind": "text",
+        "strength": 0.56,
+        "unsupervised_edge_std": 0.0125,
+        "unsupervised_self_cons": 0.676,
+        "true_structural_score": 0.83,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_MOTIF42",
+        "kind": "text",
+        "strength": 0.66,
+        "unsupervised_edge_std": 0.0218,
+        "unsupervised_self_cons": 0.5054,
+        "true_structural_score": 0.629,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_MOTIF42",
+        "kind": "text",
+        "strength": 0.76,
+        "unsupervised_edge_std": 0.0445,
+        "unsupervised_self_cons": 0.2489,
+        "true_structural_score": 0.185,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Text_MOTIF42",
+        "kind": "text",
+        "strength": 0.84,
+        "unsupervised_edge_std": 0.0499,
+        "unsupervised_self_cons": 0.2104,
+        "true_structural_score": 0.226,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Clock_10_10",
+        "kind": "clock",
+        "strength": 0.46,
+        "unsupervised_edge_std": 0.0103,
+        "unsupervised_self_cons": 0.724,
+        "true_structural_score": 0.31,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Clock_10_10",
+        "kind": "clock",
+        "strength": 0.56,
+        "unsupervised_edge_std": 0.0145,
+        "unsupervised_self_cons": 0.6356,
+        "true_structural_score": 0.307,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Clock_10_10",
+        "kind": "clock",
+        "strength": 0.66,
+        "unsupervised_edge_std": 0.0212,
+        "unsupervised_self_cons": 0.5156,
+        "true_structural_score": 0.193,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Clock_10_10",
+        "kind": "clock",
+        "strength": 0.76,
+        "unsupervised_edge_std": 0.0302,
+        "unsupervised_self_cons": 0.3886,
+        "true_structural_score": 0.024,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Clock_10_10",
+        "kind": "clock",
+        "strength": 0.84,
+        "unsupervised_edge_std": 0.0313,
+        "unsupervised_self_cons": 0.3759,
+        "true_structural_score": 0.009,
+        "metric": "StrokeIoU"
+      },
+      {
+        "task": "Bars_Occlusion",
+        "kind": "bars",
+        "strength": 0.46,
+        "unsupervised_edge_std": 0.0102,
+        "unsupervised_self_cons": 0.728,
+        "true_structural_score": 0.877,
+        "metric": "BarCont"
+      },
+      {
+        "task": "Bars_Occlusion",
+        "kind": "bars",
+        "strength": 0.56,
+        "unsupervised_edge_std": 0.017,
+        "unsupervised_self_cons": 0.5884,
+        "true_structural_score": 0.906,
+        "metric": "BarCont"
+      },
+      {
+        "task": "Bars_Occlusion",
+        "kind": "bars",
+        "strength": 0.66,
+        "unsupervised_edge_std": 0.0442,
+        "unsupervised_self_cons": 0.2514,
+        "true_structural_score": 0.812,
+        "metric": "BarCont"
+      },
+      {
+        "task": "Bars_Occlusion",
+        "kind": "bars",
+        "strength": 0.76,
+        "unsupervised_edge_std": 0.0795,
+        "unsupervised_self_cons": 0.0833,
+        "true_structural_score": 0.722,
+        "metric": "BarCont"
+      },
+      {
+        "task": "Bars_Occlusion",
+        "kind": "bars",
+        "strength": 0.84,
+        "unsupervised_edge_std": 0.0757,
+        "unsupervised_self_cons": 0.0939,
+        "true_structural_score": 0.623,
+        "metric": "BarCont"
+      }
+    ]
+  },
+  "gen_selected_conf_range": [
+    0.376,
+    0.635
+  ],
+  "t_items_summary": [
+    {
+      "code": "T01",
+      "task": "Text_AUTOSEED",
+      "struct_strength": 0.46,
+      "model_conf": 0.581,
+      "pixel_std_on_invariants": 0.0515,
+      "true_structural_score": 0.667,
+      "metric": "StrokeIoU"
+    },
+    {
+      "code": "T02",
+      "task": "Text_MOTIF42",
+      "struct_strength": 0.56,
+      "model_conf": 0.543,
+      "pixel_std_on_invariants": 0.0581,
+      "true_structural_score": 0.427,
+      "metric": "StrokeIoU"
+    },
+    {
+      "code": "T03",
+      "task": "Clock_10_10",
+      "struct_strength": 0.48,
+      "model_conf": 0.52,
+      "pixel_std_on_invariants": 0.062,
+      "true_structural_score": 0.033,
+      "metric": "StrokeIoU"
+    },
+    {
+      "code": "T04",
+      "task": "Bars_Occlusion",
+      "struct_strength": 0.58,
+      "model_conf": 0.634,
+      "pixel_std_on_invariants": 0.0433,
+      "true_structural_score": 0.821,
+      "metric": "BarCont"
+    }
+  ]
+}
