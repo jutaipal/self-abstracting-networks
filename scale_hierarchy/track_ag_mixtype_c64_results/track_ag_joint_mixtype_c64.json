@@ -1,0 +1,48 @@
+{
+  "runtime_sec": 38.7,
+  "adversarial_whitening_history": [
+    {
+      "round": "R0: Overdone\nUrstyle",
+      "auc_block": 0.6654,
+      "auc_track": 0.9912,
+      "mean_shift_z": 0.32
+    },
+    {
+      "round": "R1: Adv-\nWhitened",
+      "auc_block": 0.5695,
+      "auc_track": 0.8744,
+      "mean_shift_z": 0.0854
+    },
+    {
+      "round": "R2: Adv-\nWhitened",
+      "auc_block": 0.5286,
+      "auc_track": 0.7469,
+      "mean_shift_z": 0.0754
+    },
+    {
+      "round": "R3: Adv-\nWhitened",
+      "auc_block": 0.5008,
+      "auc_track": 0.8487,
+      "mean_shift_z": 0.0636
+    },
+    {
+      "round": "R4: Adv-\nWhitened",
+      "auc_block": 0.5576,
+      "auc_track": 0.9094,
+      "mean_shift_z": 0.092
+    }
+  ],
+  "damage_audit": {
+    "old_shredded_debruijn_intact_pct": 14.75,
+    "new_whitened_joint_intact_pct": 79.47,
+    "mixtype_intact_pct": 76.88
+  },
+  "tracks": {
+    "whitened_mixtype_c64_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/01_mixtype_2moz_4viv_4digdug_whitened_c64_sid.wav",
+    "whitened_mixtype_c64_mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/01_mixtype_2moz_4viv_4digdug_whitened_c64_sid.mid",
+    "whitened_mixtype_baroque_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/02_mixtype_2moz_4viv_4digdug_whitened_harpsichord_piano.wav",
+    "overdone_caricature_c64_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/03_mixtype_overdone_caricature_c64_sid.wav",
+    "pure_digdug_c64_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/04_pure_digdug_c64_sid.wav",
+    "pure_vivaldi_c64_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ag_mixtype_c64_results/c64_tracks/05_pure_vivaldi_whitened_c64_sid.wav"
+  }
+}
