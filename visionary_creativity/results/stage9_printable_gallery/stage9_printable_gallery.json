@@ -1,0 +1,193 @@
+{
+  "runtime_sec": 443.5,
+  "audit": {
+    "Ref_Cat": {
+      "knn5_ood_dist": 0.1609,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2656,
+      "spectral_slope": 2.957,
+      "natural_1f": 0.6971,
+      "spatial_coherence": 0.721,
+      "coherence": 0.7078,
+      "hole_align": 0.2925,
+      "visionary_score": 0.0,
+      "cat_hole_align": 0.2903,
+      "hum_hole_align": 0.2233
+    },
+    "Ref_MonaLisa": {
+      "knn5_ood_dist": 0.0904,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1909,
+      "spectral_slope": 3.417,
+      "natural_1f": 0.411,
+      "spatial_coherence": 0.7156,
+      "coherence": 0.5481,
+      "hole_align": 0.3546,
+      "visionary_score": 0.0,
+      "cat_hole_align": 0.3344,
+      "hum_hole_align": 0.2764
+    },
+    "Ref_Vermeer": {
+      "knn5_ood_dist": 0.1947,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1978,
+      "spectral_slope": 3.202,
+      "natural_1f": 0.5415,
+      "spatial_coherence": 0.566,
+      "coherence": 0.5525,
+      "hole_align": 0.2624,
+      "visionary_score": 0.0,
+      "cat_hole_align": 0.2743,
+      "hum_hole_align": 0.2831
+    },
+    "01_Anti_Cat": {
+      "knn5_ood_dist": 0.8711,
+      "novelty": 0.5846,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1887,
+      "spectral_slope": 2.508,
+      "natural_1f": 0.9314,
+      "spatial_coherence": 0.7522,
+      "coherence": 0.8508,
+      "hole_align": 0.7307,
+      "visionary_score": 0.693,
+      "cat_hole_align": 0.744,
+      "hum_hole_align": 0.7517
+    },
+    "02_Anti_Mona_Lisa": {
+      "knn5_ood_dist": 0.878,
+      "novelty": 0.5891,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1837,
+      "spectral_slope": 2.595,
+      "natural_1f": 0.8959,
+      "spatial_coherence": 0.7663,
+      "coherence": 0.8376,
+      "hole_align": 0.7012,
+      "visionary_score": 0.6917,
+      "cat_hole_align": 0.7148,
+      "hum_hole_align": 0.7354
+    },
+    "03_Anti_Vermeer_Pearl": {
+      "knn5_ood_dist": 0.8348,
+      "novelty": 0.5608,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.209,
+      "spectral_slope": 2.576,
+      "natural_1f": 0.9043,
+      "spatial_coherence": 0.6936,
+      "coherence": 0.8095,
+      "hole_align": 0.7375,
+      "visionary_score": 0.6625,
+      "cat_hole_align": 0.7325,
+      "hum_hole_align": 0.7666
+    },
+    "04_Cubist_Cathedral": {
+      "knn5_ood_dist": 1.0512,
+      "novelty": 0.6852,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2032,
+      "spectral_slope": 2.42,
+      "natural_1f": 0.9604,
+      "spatial_coherence": 0.8696,
+      "coherence": 0.9195,
+      "hole_align": 0.7902,
+      "visionary_score": 0.7852,
+      "cat_hole_align": 0.7782,
+      "hum_hole_align": 0.7973
+    },
+    "05_Nautilus_Unseen": {
+      "knn5_ood_dist": 0.9048,
+      "novelty": 0.6057,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1895,
+      "spectral_slope": 2.57,
+      "natural_1f": 0.9069,
+      "spatial_coherence": 0.8313,
+      "coherence": 0.8729,
+      "hole_align": 0.6594,
+      "visionary_score": 0.7151,
+      "cat_hole_align": 0.6584,
+      "hum_hole_align": 0.6433
+    },
+    "06_Debussy_Nocturne": {
+      "knn5_ood_dist": 1.0387,
+      "novelty": 0.679,
+      "anti_fog_contrast": 0.6709,
+      "rgb_macro_std": 0.1184,
+      "spectral_slope": 2.466,
+      "natural_1f": 0.9461,
+      "spatial_coherence": 0.7409,
+      "coherence": 0.6993,
+      "hole_align": 0.678,
+      "visionary_score": 0.689,
+      "cat_hole_align": 0.6913,
+      "hum_hole_align": 0.7545
+    },
+    "07_Anti_Flora_Trellis": {
+      "knn5_ood_dist": 1.0287,
+      "novelty": 0.6741,
+      "anti_fog_contrast": 0.608,
+      "rgb_macro_std": 0.1097,
+      "spectral_slope": 2.246,
+      "natural_1f": 0.9949,
+      "spatial_coherence": 0.8381,
+      "coherence": 0.7207,
+      "hole_align": 0.5876,
+      "visionary_score": 0.6966,
+      "cat_hole_align": 0.5994,
+      "hum_hole_align": 0.7318
+    },
+    "08_Monolith_18D": {
+      "knn5_ood_dist": 1.0577,
+      "novelty": 0.6883,
+      "anti_fog_contrast": 0.9322,
+      "rgb_macro_std": 0.1919,
+      "spectral_slope": 2.322,
+      "natural_1f": 0.9837,
+      "spatial_coherence": 0.8069,
+      "coherence": 0.8729,
+      "hole_align": 0.6938,
+      "visionary_score": 0.7697,
+      "cat_hole_align": 0.7002,
+      "hum_hole_align": 0.8018
+    }
+  },
+  "print_paths": {
+    "01_Anti_Cat": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/01_Anti_Cat_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/01_Anti_Cat_fullbleed_2048px_300dpi.png"
+    },
+    "02_Anti_Mona_Lisa": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/02_Anti_Mona_Lisa_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/02_Anti_Mona_Lisa_fullbleed_2048px_300dpi.png"
+    },
+    "03_Anti_Vermeer_Pearl": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/03_Anti_Vermeer_Pearl_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/03_Anti_Vermeer_Pearl_fullbleed_2048px_300dpi.png"
+    },
+    "04_Cubist_Cathedral": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/04_Cubist_Cathedral_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/04_Cubist_Cathedral_fullbleed_2048px_300dpi.png"
+    },
+    "05_Nautilus_Unseen": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/05_Nautilus_Unseen_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/05_Nautilus_Unseen_fullbleed_2048px_300dpi.png"
+    },
+    "06_Debussy_Nocturne": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/06_Debussy_Nocturne_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/06_Debussy_Nocturne_fullbleed_2048px_300dpi.png"
+    },
+    "07_Anti_Flora_Trellis": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/07_Anti_Flora_Trellis_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/07_Anti_Flora_Trellis_fullbleed_2048px_300dpi.png"
+    },
+    "08_Monolith_18D": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/framed_300dpi_2400px/08_Monolith_18D_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage9_printable_gallery/fullbleed_300dpi_2048px/08_Monolith_18D_fullbleed_2048px_300dpi.png"
+    }
+  }
+}

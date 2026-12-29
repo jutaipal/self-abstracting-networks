@@ -171,3 +171,24 @@ Integrated the core architecture of `autoseed-graph-ur-autoseed` (`ur-autoseed-p
   - `U4_Cubist_Vermeer`: **`V = 0.521`** (`Ur-kNN = 4.68, AntiFog = 0.866, Coh = 0.717, Taboo = +1.87` — Vermeer's chiaroscuro and part palette rewired into bold faceted taboo constellations)
   - `U6_Botanical_Trellis`: **`V = 0.450`** (`Ur-kNN = 4.80, AntiFog = 0.874, Coh = 0.704, Taboo = +1.97`)
 - **Honest Visual Note:** Strong `Ur-kNN5` repulsion slightly accentuates high-contrast border stripes on `U1/U3/U4/U6` because `rad_norm` (distance from center) sits inside the node descriptor; dropping `rad_norm` from the generative repulsion loss is an easy refinement for border-free compositional canvases.
+
+
+---
+
+## Stage 9: Printable 300-DPI Museum Visionary Art Collection — **The Anti-Cat**, **The Anti-Mona Lisa**, **The Anti-Vermeer** & 5 Original Wall-Ready Styles
+
+To resolve both Stage 8's border striping and the rainbow checkerboard failure mode of color-coupled `Ur-Autoseed` taboo maximization, we built a **Luminance-Only Smooth Border-Free `Ur-Autoseed` + 3-Scale Museum Color-Purity Zero-NN Synthesizer** (`visionary_creativity/run_stage9_printable_visionary_gallery.py`) that renders native `256×256` canvases and upsamples via exact bandlimited sinc interpolation to both **Framed Museum Prints (`2400×2400 @ 300 DPI`, 8"×8" archival mat + serif plate)** and **Full-Bleed Masters (`2048×2048 @ 300 DPI`)**:
+
+- **Two Visual-Audit Signal-Processing Fixes:**
+  1. **Luminance-Only Smooth `Ur-Autoseed` (`DifferentiableUrAutoseedLuminance`):** Drops opponent-color channels AND `rad_norm` from the `Ur-Autoseed` node descriptor, using pure 10-D multi-scale Curvelet luminance geometry pooled via overlapping Gaussian receptive fields ($\sigma = 10\text{ px}$) with `81 / 600` statistically depleted taboo relational dyads (`Z < -3` under `permuted_labels`). This 100% eliminated both `8×8` rainbow checkerboard blocks and outer-frame ribbing.
+  2. **3-Scale Chiaroscuro & Museum Palette Lock (`macro_16 + meso_48 + split luminance/chroma Fourier detail`):** Holds unmistakable iconic silhouettes and museum color harmonies (terracotta/Prussian, Tuscan sfumato amber/sage, Dutch lapis/ochre, Aegean teal/copper, midnight indigo/champagne) while 100% of surface contours, filigree, and relief are synthesized Zero-NN from domain-specific $S^{27}$ Forbidden Holes (`CatHole` / `HumHole`), *"What Remains"* (`top-8` stripped, `weak-12` amplified), and `Ur-Autoseed` taboo relief.
+- **Quantitative Open-World Audit (All 8 Prints vs. Original References):**
+  - `Ref_Cat`: `kNN5 = 0.161`, `CatHole = +0.290`, `V = 0.000` → **`01_Anti_Cat` ("THE ANTI-CAT")**: **`kNN5 = 0.871` (`5.4×` OOD)**, `AntiFog = 1.000`, `Coh = 0.851`, `1/f = 2.51`, **`CatHole = +0.744`**, **`V = 0.693`**.
+  - `Ref_MonaLisa`: `kNN5 = 0.090`, `HumHole = +0.276`, `V = 0.000` → **`02_Anti_Mona_Lisa` ("THE ANTI-MONA LISA")**: **`kNN5 = 0.878` (`9.8×` OOD)**, `AntiFog = 1.000`, `Coh = 0.838`, `1/f = 2.60`, **`HumHole = +0.735`**, **`V = 0.692`**.
+  - `Ref_Vermeer`: `kNN5 = 0.195`, `HumHole = +0.283`, `V = 0.000` → **`03_Anti_Vermeer_Pearl` ("THE ANTI-VERMEER")**: **`kNN5 = 0.835` (`4.3×` OOD)**, `AntiFog = 1.000`, `Coh = 0.809`, `1/f = 2.58`, **`HumHole = +0.767`**, **`V = 0.662`**.
+  - **Five Original Printable Styles (new gallery record `V = 0.785`!):**
+    - `04_Cubist_Cathedral` ("TABOO ARCHITECTURE I"): **`V = 0.785`** (`kNN5 = 1.051, AntiFog = 1.000, Coh = 0.919, 1/f = 2.42`)
+    - `08_Monolith_18D` ("MONOLITH IN 18 DIMENSIONS"): **`V = 0.770`** (`kNN5 = 1.058, AntiFog = 0.932, Coh = 0.873, 1/f = 2.32`)
+    - `05_Nautilus_Unseen` ("CHAMBERS OF THE UNSEEN"): **`V = 0.715`** (`kNN5 = 0.905, AntiFog = 1.000, Coh = 0.873, 1/f = 2.57`)
+    - `07_Anti_Flora_Trellis` ("THE ANTI-FLORA"): **`V = 0.697`** (`kNN5 = 1.029, Coh = 0.721, 1/f = 2.25`)
+    - `06_Debussy_Nocturne` ("DEBUSSY NOCTURNE"): **`V = 0.689`** (`kNN5 = 1.039, Coh = 0.699, 1/f = 2.47`)
