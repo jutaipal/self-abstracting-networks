@@ -347,8 +347,21 @@ class MultiScaleHybrid2D(nn.Module):
         return self.head(feat).squeeze(-1)
 
 
+class LinearBagCritic(nn.Module):
+    """Strictly linear global-mean bag-of-tokens critic (zero pairwise/spatial interactions).
+    Used as an explicit adversary-blindness control when testing discriminator escalation."""
+
+    def __init__(self, in_channels: int):
+        super().__init__()
+        self.fc = nn.Linear(in_channels, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        dims = tuple(range(2, x.ndim))
+        return self.fc(x.mean(dim=dims)).squeeze(-1)
+
+
 DISCRIMINATOR_LADDER_1D = [
-    ("D0_MLP", lambda c, sp: LinearMLP1D2D(c, sp)),
+    ("D0_LinearBag", lambda c, sp: LinearBagCritic(c)),
     ("D1_LocalCNN1D", lambda c, sp: LocalCNN1D(c)),
     ("D2_DilatedResNet1D", lambda c, sp: DilatedResNet1D(c)),
     ("D3_TransformerConv1D", lambda c, sp: TransformerConv1D(c)),
@@ -356,7 +369,7 @@ DISCRIMINATOR_LADDER_1D = [
 ]
 
 DISCRIMINATOR_LADDER_2D = [
-    ("D0_MLP", lambda c, sp: LinearMLP1D2D(c, sp)),
+    ("D0_LinearBag", lambda c, sp: LinearBagCritic(c)),
     ("D1_LocalCNN2D", lambda c, sp: LocalCNN2D(c)),
     ("D2_DilatedResNet2D", lambda c, sp: DilatedResNet2D(c)),
     ("D3_PatchTransformer2D", lambda c, sp: PatchTransformer2D(c)),

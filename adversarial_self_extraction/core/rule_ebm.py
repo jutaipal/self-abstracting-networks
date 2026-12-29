@@ -159,6 +159,25 @@ def _eval_rule_delta_on_seq(
             ts, ags = np.nonzero(m)
             out[(ts + 1) * M + ags, nxt] = 1.0
 
+    elif rtype == "motif_copy":
+        # Level-2 hierarchical phrase return: if previous token matched x[t-1-period], copy x[t-period]!
+        period = int(spec["period"])
+        if L > period + 1:
+            ts = np.arange(period + 1, L)
+            prev_match = (seq[ts - 1] == seq[ts - 1 - period])
+            idx = ts[prev_match]
+            out[idx, seq[idx - period]] = 1.0
+
+    elif rtype == "graph_triad":
+        # Causal 3-node multi-scale graph motif mined by `autoseed_graph.fastmotifs`:
+        la, lb = int(spec["lag_a"]), int(spec["lag_b"])
+        ta, tb, nxt = int(spec["tok_a"]), int(spec["tok_b"]), int(spec["nxt"])
+        start = max(la, lb)
+        if L > start:
+            ts = np.arange(start, L)
+            m = (seq[ts - la] == ta) & (seq[ts - lb] == tb)
+            out[ts[m], nxt] = 1.0
+
     elif rtype == "period_copy":
         period = int(spec["period"])
         shift = int(spec.get("shift", 0))
@@ -209,6 +228,15 @@ def _eval_rule_delta_on_seq(
                 stack.append(open_map[tok])
             elif stack and tok == stack[-1]:
                 stack.pop()
+
+    elif rtype == "xor_lag":
+        lag1 = int(spec["lag1"])
+        lag2 = int(spec["lag2"])
+        start = max(lag1, lag2)
+        if L > start:
+            ts = np.arange(start, L)
+            tgt = (seq[ts - lag1] ^ seq[ts - lag2]) % V
+            out[ts, tgt] = 1.0
 
     elif rtype == "context_exc":
         # General rule + rare/specific extra lag guard:
@@ -323,6 +351,16 @@ def _eval_rule_delta_step(
             if sval == int(spec["src_val"]) and (self_req < 0 or int(prefix[(row - 1) * M + ag]) == self_req):
                 out[int(spec["nxt"])] = 1.0
 
+    elif rtype == "motif_copy":
+        p = int(spec["period"])
+        if t >= p + 1 and int(prefix[t - 1]) == int(prefix[t - 1 - p]):
+            out[int(prefix[t - p])] = 1.0
+
+    elif rtype == "graph_triad":
+        la, lb = int(spec["lag_a"]), int(spec["lag_b"])
+        if t >= max(la, lb) and int(prefix[t - la]) == int(spec["tok_a"]) and int(prefix[t - lb]) == int(spec["tok_b"]):
+            out[int(spec["nxt"])] = 1.0
+
     elif rtype == "period_copy":
         p = int(spec["period"])
         if t >= p:
@@ -366,6 +404,13 @@ def _eval_rule_delta_step(
             if len(stack) + 1 >= rem:
                 for o in open_map:
                     out[o] = 1.0
+
+    elif rtype == "xor_lag":
+        lag1 = int(spec["lag1"])
+        lag2 = int(spec["lag2"])
+        if t >= max(lag1, lag2):
+            tgt = (int(prefix[t - lag1]) ^ int(prefix[t - lag2])) % V
+            out[tgt] = 1.0
 
     elif rtype == "context_exc":
         ctx = spec["ctx"]

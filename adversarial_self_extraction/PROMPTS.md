@@ -97,3 +97,11 @@ Produce a concise morning report identifying what worked, what failed, what rema
 
 Do not claim novelty or breakthroughs yourself. Submit promising findings for independent evaluation.
 ```
+
+## Prompt 2 (2026-12-29 10:31 UTC)
+- **Branch:** `adversarial-self-extraction`
+- **Model:** Gemini 3.1 Pro / Antigravity (`Gemini Neon (High)`)
+
+```text
+OK, please briefly summarise, did it work or not? and did you try autoseed graph? then go on
+```

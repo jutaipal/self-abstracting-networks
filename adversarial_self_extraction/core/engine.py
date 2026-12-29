@@ -317,7 +317,7 @@ class AdversarialSelfExtractor:
             # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
             if self.cfg.enable_fragment and model.get_rules():
                 bimodal = detect_bimodal_rules(self.adapter, model.get_rules(), train_samples, bundle)
-                for rule_b, _bscore in bimodal[:3]:
+                for rule_b, _bscore in bimodal[:6]:
                     frag_props = self.adapter.propose_fragment_candidates(
                         rule_b, train_samples, gen_tr, bundle.logits_real, bundle.logits_gen,
                         cycle=cycle, rng=rng,
