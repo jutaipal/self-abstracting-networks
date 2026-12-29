@@ -89,3 +89,13 @@
   - `unified-self-abstractor-api`: `5ca4a56` (added opt-in Law-2 zero-val-peeking `warp_gate="kraft"` / `kraft_warp_margin_bits` into `adversarial_self_extraction/core/engine.py` and reusable `ZeroLabelCollisionRouter` into `self_abstractor_api.py`, plus 2 new unit tests; `15/15` pytest passing including `test_bit_for_bit_default_invariance`)
   - `inference-time-self-abstraction`: `c50bd21` (Stage 3 cross-domain non-biological symbolic reasoning benchmark + live Unified API Law-2 verification: `benchmark_stage3_symbolic_reasoning.py`, `plot_stage3_symbolic_and_api.py`, visually verified 300-DPI figure `figures/stage3_symbolic_and_unified_api.png`, `STAGE3_SYMBOLIC_AND_API_REPORT.md`; `3.00/3` exact symbolic recovery on hidden 3-XOR + rare 4-AND at `4` params = `4,960x` compression beating 19.8k MLP `R2=0.9755 vs 0.9696` with `0%` 20-null FWER; `ZeroLabelCollisionRouter` $p_{T0}$-gated cuts Dyck-2+AST `AURC=0.0783` vs `0.0883` entropy and `Err@30%=8.76% vs 13.04%` at `4.38%` clean-null abstention; live `warp_gate="kraft"` preserves `90%` rare-tail barrier recovery at `ΔMDL=+90.0b` with `0.0%` null FWER)
   - `main`: `a76ed80` (synced `README.md` with Stage 3 results and updated Unified Self-Abstractor API entry (`15/15` tests))
+
+17. `2026-12-29T22:11:05Z`
+> OK, any other suggestions?
+
+18. `2026-12-29T22:18:14Z`
+> OK, do the theoretical walls
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `inference-time-self-abstraction`: `7a2b1a2` (Closed theoretical Walls 2, 5 & 6 with 16 new Lean 4.37.1 theorems in `proofs/RegimeAndSingularPhaseTheory.lean` [75 total across 4 files, zero sorry, zero warnings, standard axioms only], `benchmark_wall2_regime_then_sparse.py` [Universal Mixture Ville E-Process on real Mozart/Haydn 124 untouched movements + real Domainome PF00046/PF00096: 1.0% null FWER & 0.0000 null drift vs 9.0% old hybrid & TTT's -0.0095/+0.0200b penalties; beats TTT on rare_RMSE on both Domainome families; quantifies exact Shannon-Ville horizon on short movements], `benchmark_wall6_spectral_rlct.py` [Wall 6A spectral d_eff lifts high-corr/real-K562 phase agreement 79.2%->95.8% with real K562 d_eff=41.4/64; Wall 6B singular low-rank U*V^T WBIC recovers hat_RLCT=11.82 vs exact 11.0 & naive BIC 16.0, doubling phase accuracy 44.4%->88.9%; Wall 5 covering-net Kraft +8pp weak power at 0.5%-1.0% 200-null FWER], visually verified 300-DPI figure `figures/theoretical_walls_2_5_6.png`, `THEORETICAL_WALLS_2_5_6_REPORT.md`, and updated `OPEN_WALLS.md`)
+  - `main`: `e78edeb` (synced `README.md` with 75 Lean 4 theorems and Walls 2, 5 & 6 resolution)
