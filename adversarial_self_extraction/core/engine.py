@@ -78,6 +78,7 @@ class ASEConfig:
     ping_pong: Union[str, int] = "auto"
     stage: str = "auto"                      # "auto" | "bootstrap" | "mid_search" | "polish" | "escape" (alias: "warp")
     warp: Union[str, int] = "auto"           # "auto" | 0..10 (monotone) | 11 (destructive basin tunneling!)
+    warp_type: str = "jump"                  # "jump" (move through) | "landscape" (homotopy deform F) | "both"
 
 
 @dataclass
@@ -136,12 +137,16 @@ class AdversarialSelfExtractor:
         run_cfg = resolve_ase_config(
             self.cfg, resolved_prior, len(train_samples), len(val_samples), ping_pong=self.cfg.ping_pong
         )
-        run_cfg, sched = resolve_stage_and_warp(run_cfg, stage=self.cfg.stage, warp=self.cfg.warp)
+        run_cfg, sched = resolve_stage_and_warp(
+            run_cfg, stage=self.cfg.stage, warp=self.cfg.warp, warp_type=self.cfg.warp_type
+        )
         rng = np.random.default_rng(run_cfg.seed)
 
         model = initial_model if initial_model is not None else self.adapter.initial_model(train_samples, rng)
         init_model = model
-        pre_warp_checkpoint: Optional[GenerativeModel] = model if sched.destructive_shatter else None
+        pre_warp_checkpoint: Optional[GenerativeModel] = (
+            model if (sched.destructive_shatter or sched.enable_landscape_warp) else None
+        )
         warp_events: List[Dict[str, Any]] = []
         shattered_once = False
         version_space: List[GenerativeModel] = [model]
@@ -159,7 +164,7 @@ class AdversarialSelfExtractor:
 
         if run_cfg.verbose:
             prior_tag = f" | prior={resolved_prior.prior_mode}(s={prior_ctrl.active_strength:.2f})" if prior_ctrl.active else ""
-            warp_tag = f" | stage={sched.stage} warp={sched.warp}" if not sched.is_default else ""
+            warp_tag = f" | stage={sched.stage} warp={sched.warp}({sched.warp_type})" if not sched.is_default else ""
             if sched.destructive_shatter:
                 print(
                     f"[ASE:{self.adapter.name}] [WARP 11: DESTRUCTIVE BASIN TUNNELING ACTIVE] "
@@ -414,10 +419,108 @@ class AdversarialSelfExtractor:
                                 "cycle": cycle,
                                 "op": "wormhole_pair_emerge",
                                 "warp": sched.warp,
+                                "warp_type": sched.warp_type,
                                 "rules": [r1.rule_id, r2.rule_id],
                                 "delta_mdl_bits": float(dec.delta_mdl_bits),
                             })
                         break
+
+            # 6b-ii. TYPE 2 WARP — HOMOTOPY LANDSCAPE WARPING (deform F(M) = lambda*L(M) + E_{q_beta}[NLL],
+            #        recruit rules downhill in warped funnel, then unwarp to natural frequency + Sleep compress
+            #        and gate STRICTLY on unwarped held-out predictive MDL!)
+            should_run_landscape = (
+                sched.enable_landscape_warp
+                and sched.landscape_recruit_k >= 1
+                and (added_this_cycle == 0 or sched.landscape_proactive)
+                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
+                and len(scored_props) >= 1
+            )
+            if should_run_landscape:
+                unwarped_mdl_0 = model.total_mdl_bits(val_samples)
+                unwarped_nll_0 = model.mean_nll_bits(val_samples)
+
+                # Tilt both training and validation empirical measures by critic residual magnitude
+                r_tr = np.abs(np.asarray(bundle.logits_real, dtype=np.float64))
+                r_va = np.abs(np.asarray(disc.predict_logits(X_real_val), dtype=np.float64))
+                r_scale = max(float(np.std(r_tr)), 1e-6)
+                z_tr = np.clip(r_tr / r_scale, 0.0, 3.0)
+                z_va = np.clip(r_va / r_scale, 0.0, 3.0)
+                q_tr = np.exp(sched.landscape_beta_tilt * z_tr)
+                q_tr /= float(np.sum(q_tr))
+                q_va = np.exp(sched.landscape_beta_tilt * z_va)
+                q_va /= float(np.sum(q_va))
+
+                # Resample tilted training set from q_tr so rare/epistatic tail dominates curvature
+                tilted_idx = rng.choice(len(train_samples), size=len(train_samples), replace=True, p=q_tr)
+                tilted_tr = [train_samples[int(ix)] for ix in tilted_idx]
+
+                def _warped_obj(m_cand: GenerativeModel) -> float:
+                    nll_v = np.asarray(m_cand.log_prob_bits(val_samples), dtype=np.float64)
+                    return float(sched.landscape_lambda_mdl * m_cand.model_bits() + len(val_samples) * float(np.sum(q_va * nll_v)))
+
+                # Recruit candidate rules downhill in the warped (lambda, q_beta) landscape!
+                warped_rules = [r.clone() for r in model.get_rules()]
+                warped_ids = {r.rule_id for r in warped_rules}
+                warped_m = self.adapter.fit_model(warped_rules, tilted_tr, rng=rng, base_model=model)
+                cur_warped_obj = _warped_obj(warped_m)
+                recruited_ids: List[str] = []
+
+                for prop in scored_props[: run_cfg.top_k_emerge_test]:
+                    if len(recruited_ids) >= sched.landscape_recruit_k:
+                        break
+                    r_cand = prop.add_rules[0]
+                    if r_cand.rule_id in warped_ids:
+                        continue
+                    trial_rules = [r.clone() for r in warped_rules] + [r_cand.clone()]
+                    trial_m = self.adapter.fit_model(trial_rules, tilted_tr, rng=rng, base_model=warped_m)
+                    trial_obj = _warped_obj(trial_m)
+                    if trial_obj < cur_warped_obj - 0.5:
+                        warped_rules = trial_rules
+                        warped_ids.add(r_cand.rule_id)
+                        warped_m = trial_m
+                        cur_warped_obj = trial_obj
+                        recruited_ids.append(r_cand.rule_id)
+
+                if recruited_ids:
+                    # ADIABATIC UNWARP (beta -> 0, lambda -> 1.0): refit at exact natural frequencies on UNWARPED train_samples
+                    # and run downward Sleep compression at full lambda=1.0 on UNWARPED val_samples!
+                    unwound_m = self.adapter.fit_model(warped_rules, train_samples, rng=rng)
+                    unwound_m, _comp_ev = run_compression_pass(
+                        self.adapter, unwound_m, train_samples, val_samples, cycle=cycle, rng=rng
+                    )
+                    unwarped_mdl_after = unwound_m.total_mdl_bits(val_samples)
+                    unwarped_nll_after = unwound_m.mean_nll_bits(val_samples)
+                    delta_mdl = float(unwarped_mdl_0 - unwarped_mdl_after)
+                    delta_nll = float(unwarped_nll_0 - unwarped_nll_after)
+                    surviving_ids = [r.rule_id for r in unwound_m.get_rules()]
+                    # Sacred Predictive Gate: accept ONLY on true unwarped held-out predictive improvement!
+                    accepted_lw = bool(delta_mdl > run_cfg.selection_margin_bits)
+                    lw_event = {
+                        "cycle": cycle,
+                        "op": "warp_landscape_homotopy",
+                        "warp": sched.warp,
+                        "lambda_mdl": float(sched.landscape_lambda_mdl),
+                        "beta_tilt": float(sched.landscape_beta_tilt),
+                        "recruited_rule_ids": recruited_ids,
+                        "surviving_rule_ids": surviving_ids,
+                        "unwarped_delta_mdl_bits": delta_mdl,
+                        "unwarped_delta_nll_bits": delta_nll,
+                        "accepted": accepted_lw,
+                    }
+                    warp_events.append(lw_event)
+                    if accepted_lw:
+                        model = unwound_m
+                        added_this_cycle += max(1, len(recruited_ids))
+                        lifecycle_counts["warp_landscape"] = lifecycle_counts.get("warp_landscape", 0) + 1
+                        accepted_ops.append({
+                            "op": "warp_landscape",
+                            "rule_id": ",".join(recruited_ids),
+                            "description": (
+                                f"Landscape warp (λ={sched.landscape_lambda_mdl:.2f}, β={sched.landscape_beta_tilt:.2f}) "
+                                f"recruited {recruited_ids} -> unwound ΔMDL={delta_mdl:+.1f}b"
+                            ),
+                            "delta_mdl_bits": delta_mdl,
+                        })
 
             # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
             if run_cfg.enable_fragment and model.get_rules():

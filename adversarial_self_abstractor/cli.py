@@ -604,6 +604,8 @@ def build_parser():
                    help="Search lifecycle stage (default: auto)")
     r.add_argument("--warp", default="auto",
                    help="Wormhole barrier-escape dial: 'auto', 0..10 (MDL-monotone), or 11 (destructive basin tunneling)")
+    r.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
+                   help="Warp mechanism: 'jump' (compound jumps/shatter), 'landscape' (homotopy lambda+q_beta warp), or 'both'")
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--cpu", action="store_true")
 
@@ -623,6 +625,8 @@ def build_parser():
     d.add_argument("--stage", choices=("auto", "bootstrap", "mid_search", "polish", "escape", "warp"), default="auto",
                    help="Search lifecycle stage (default: auto)")
     d.add_argument("--warp", default="auto", help="Wormhole escape dial: 'auto', 0..10, or 11 (destructive)")
+    d.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
+                   help="Warp mechanism: 'jump', 'landscape' (homotopy), or 'both'")
     d.add_argument("--out", required=True, help="Output directory")
     d.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
     d.add_argument("--seed", type=int, default=42)

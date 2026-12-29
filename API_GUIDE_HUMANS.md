@@ -97,11 +97,12 @@ python -m self_abstractor_api --list-presets
 python -m self_abstractor_api --show-prior genomic_regulatory
 python -m self_abstractor_api --show-warp-scale
 
-# Multi-phase Python pattern (Bootstrap -> Escape at Warp 11 if stuck -> Polish)
-# 1. Fast cold start:      run_self_abstractor(..., stage="bootstrap", warp=0)
-# 2. Desperate trap break: run_self_abstractor(..., initial_model=stuck_m, stage="escape", warp=11)
-#    (Inspect res.warp_events and res.pre_warp_checkpoint before committing!)
-# 3. Final tightening:     run_self_abstractor(..., initial_model=good_m, stage="polish", warp=2)
+# Multi-phase Python pattern (Bootstrap -> Homotopy Landscape Warp -> Desperate Warp 11 -> Polish)
+# 1. Fast cold start:       run_self_abstractor(..., stage="bootstrap", warp=0)
+# 2. Deform the landscape:  run_self_abstractor(..., stage="escape", warp=8, warp_type="landscape")
+# 3. Desperate shatter:     run_self_abstractor(..., initial_model=stuck_m, stage="escape", warp=11, warp_type="both")
+#    (Always check unwarped held-out predictive power vs res.pre_warp_checkpoint!)
+# 4. Final tightening:      run_self_abstractor(..., initial_model=good_m, stage="polish", warp=2)
 
 # Existing DNA/Protein CLI (unchanged default) + optional guidance flags
 python -m adversarial_self_abstractor run \
@@ -117,7 +118,8 @@ python -m adversarial_self_abstractor run \
 |---|---|---|---|
 | `mode` | `"auto"`, `"generative"`, `"discriminative"`, `"hybrid"`, `"inference"` | `"auto"` | Use `"generative"` when you need a sampler or density; `"discriminative"` for fast supervised $P(Y \mid X)$; `"inference"` to steer frozen models. |
 | `stage` | `"auto"`, `"bootstrap"`, `"mid_search"`, `"polish"`, `"escape"` *(alias: `"warp"`)* | `"auto"` | Lifecycle phase: `"bootstrap"` for fast cold start from $M_0$, `"mid_search"` for masked/epistatic rules, `"polish"` for late compression/trimming, `"escape"` when stuck behind a barrier. |
-| `warp` | `"auto"`, `0..10` *(monotone)*, **`11`** *(destructive!)* | `"auto"` | Wormhole barrier-escape dial. `0` = pure 1-step greedy; `1..10` = wider compound `pair_emerge` + cross-polarity jumps (strictly MDL-monotone; `"auto"` never exceeds `10`). **`11` = desperate measures**: evicts up to 50% of entrenched error-correlated rules and tunnels uphill across MDL ridges (`pre_warp_checkpoint` is always saved for rollback). |
+| `warp` | `"auto"`, `0..10` *(monotone)*, **`11`** *(destructive!)* | `"auto"` | Wormhole escape intensity (`0` = pure 1-step greedy; `1..10` = strictly unwarped-MDL-monotone; **`11`** = destructive shatter / extreme homotopy; `pre_warp_checkpoint` always saved). |
+| `warp_type` | `"jump"` *(alias: `"tunnel"`)*, `"landscape"` *(alias: `"homotopy"`)*, `"both"` | `"jump"` | **Two warp mechanisms:** `"jump"` moves *through* the undisturbed landscape via wide compound `pair_emerge` (and at `warp=11`, destructive rule eviction + uphill tunneling). `"landscape"` **deforms the objective landscape itself** ($F_{\lambda,\beta}(M) = \lambda L(M) + \mathbb{E}_{q_\beta}[\text{NLL}]$ with critic-tilted data weights $q_\beta$) so rare/compositional barriers slide downhill, then **adiabatically unwarps** ($\beta \to 0, \lambda \to 1$) + Sleep-compresses and accepts **strictly on unwarped held-out predictive power**. |
 | `prior` | `None`, `StructurePrior`, preset name, JSON path, `dict` | `None` | `None` = bit-for-bit untouched default. Use a preset or custom `StructurePrior` to speed up discovery when you know the rough domain geometry. |
 | `expected_complexity_ratio` ($\rho$) | `"low"` (`0.03`), `"medium"` (`0.12`), `"high"` (`0.30`), or float `(0, 1]` | `None` | Expected ratio $L(M^*) / L(D)$. Low $\rho$ enables aggressive compression & fast stops; high $\rho$ guards against noise/small-$N$ overfitting. |
 | `polarity_prior` | `"max"`, `"min"`, `"two_sided"` | `None` | `"two_sided"` is safest; `"min"` prioritizes forbidden transitions/vetoes (strong for diffusion & strict syntax). |

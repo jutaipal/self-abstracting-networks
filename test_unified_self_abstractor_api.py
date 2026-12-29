@@ -357,3 +357,87 @@ def test_warp_11_destructive_shatter_escapes_wrong_basin_trap():
     # Confirm the shattered-and-rebuilt model escaped to a strictly better (lower) held-out MDL!
     assert res.summary_metrics["warp11_improved_over_checkpoint"] is True
     assert res.summary_metrics["val_mdl_bits"] < trapped_mdl - 10.0
+
+
+def test_landscape_warp_homotopy_dissolves_rare_tail_masking():
+    """Verify Type-2 Homotopy Landscape Warping (`warp_type='landscape'` & `'both'`):
+      - Deforms F(M) via lambda*L(M) + critic-residual tilted data measure q_beta,
+      - Recruits rare-tail / coupled rules downhill in the warped funnel,
+      - Adiabatically unwarps back to exact natural frequencies + Sleep compression,
+      - Accepts strictly on UNWARPED held-out predictive MDL and cuts rare-tail NLL!
+    """
+    from adversarial_self_extraction.core.priors import normalize_warp_type, resolve_stage_and_warp
+
+    assert normalize_warp_type("homotopy") == "landscape"
+    assert normalize_warp_type("tunnel") == "jump"
+    with pytest.raises(ValueError):
+        normalize_warp_type("hyperdrive")
+
+    # Build a masked rare-tail dataset:
+    #   82% majority sequences: dominant rule 0->1
+    #   18% rare-tail subpopulation: coupled alternating motif 3->2 and 2->3!
+    rng = np.random.default_rng(53)
+    seq_len = 16
+
+    def _draw_masked(n):
+        seqs, is_rare = [], []
+        for _ in range(n):
+            rare = bool(rng.random() < 0.18)
+            seq = np.zeros(seq_len, dtype=np.int64)
+            seq[0] = 3 if rare else int(rng.integers(0, 4))
+            for t in range(1, seq_len):
+                prev = int(seq[t - 1])
+                if rare:
+                    if prev == 3:
+                        p = np.array([0.05, 0.05, 0.85, 0.05])
+                    elif prev == 2:
+                        p = np.array([0.05, 0.05, 0.05, 0.85])
+                    else:
+                        p = np.array([0.10, 0.10, 0.40, 0.40])
+                else:
+                    if prev == 0:
+                        p = np.array([0.08, 0.76, 0.08, 0.08])
+                    else:
+                        p = np.array([0.25, 0.25, 0.25, 0.25])
+                seq[t] = int(rng.choice(4, p=p))
+            seqs.append(seq)
+            is_rare.append(rare)
+        return seqs, np.array(is_rare, dtype=bool)
+
+    tr, _ = _draw_masked(160)
+    va, va_rare = _draw_masked(90)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=seq_len)
+
+    # Start from a model that already learned ONLY the dominant majority rule 0->1 (masking the rare tail!)
+    dom_rule = [Rule("dom_0_1", "ngram", "Majority 0->1", {"type": "ngram", "ctx": [0], "nxt": 1}, polarity=+1, code_bits=8.0, param_bits=6.0)]
+    init_m = adapter.fit_model(dom_rule, tr, rng=rng)
+    init_mdl = init_m.total_mdl_bits(va)
+    init_rare_nll = float(np.mean(init_m.log_prob_bits([va[i] for i in np.where(va_rare)[0]])))
+
+    cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=6, top_k_emerge_test=8, max_rules_added_per_cycle=2,
+        prefer_gpu=False, seed=88, verbose=False,
+    )
+    res_lw = run_self_abstractor(
+        mode="generative", stage="escape", warp=8, warp_type="landscape",
+        adapter=adapter, train_samples=tr, val_samples=va,
+        initial_model=init_m, ase_config=cfg, verbose=False,
+    )
+    assert res_lw.warp_type == "landscape"
+    assert res_lw.pre_warp_checkpoint is not None
+    lw_events = [e for e in res_lw.warp_events if e.get("op") == "warp_landscape_homotopy"]
+    assert len(lw_events) >= 1
+    assert lw_events[0]["lambda_mdl"] < 0.5 and lw_events[0]["beta_tilt"] > 0.5
+
+    # Verify strict unwarped held-out predictive gain overall AND on the masked rare tail!
+    final_m = res_lw.backend_result.final_model
+    final_rare_nll = float(np.mean(final_m.log_prob_bits([va[i] for i in np.where(va_rare)[0]])))
+    assert res_lw.summary_metrics["val_mdl_bits"] < init_mdl - 15.0
+    assert final_rare_nll < init_rare_nll - 1.5
+
+    # Also verify CLI --warp-type flag & resolve_stage_and_warp(warp_type='both')
+    _, s_both = resolve_stage_and_warp(cfg, stage="escape", warp=11, warp_type="both")
+    assert s_both.destructive_shatter is True and s_both.enable_landscape_warp is True and s_both.landscape_lambda_mdl == pytest.approx(0.10)
+    a_cli = build_parser().parse_args(["run", "--dataset", "x.fa", "--out", "o", "--stage", "escape", "--warp", "8", "--warp-type", "homotopy"])
+    assert a_cli.warp_type == "homotopy"

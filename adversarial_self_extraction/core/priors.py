@@ -403,16 +403,20 @@ def resolve_fqw_kwargs(
 # ==============================================================================
 VALID_STAGES: Tuple[str, ...] = ("auto", "bootstrap", "mid_search", "polish", "escape")
 _STAGE_ALIASES: Dict[str, str] = {"warp": "escape", "early": "bootstrap", "mid": "mid_search", "late": "polish"}
+VALID_WARP_TYPES: Tuple[str, ...] = ("jump", "landscape", "both")
+_WARP_TYPE_ALIASES: Dict[str, str] = {"tunnel": "jump", "homotopy": "landscape", "all": "both"}
 MAX_SAFE_WARP: int = 10
-MAX_WARP: int = 11  # Explicit opt-in destructive basin-shattering & uphill MDL tunneling
+MAX_WARP: int = 11  # Explicit opt-in destructive basin-shattering / max-homotopy tunneling
 
 
 @dataclass
 class SearchSchedule:
-    """Resolved search-control parameters derived from `(stage, warp)`."""
+    """Resolved search-control parameters derived from `(stage, warp, warp_type)`."""
     stage: str = "auto"
     warp: Union[str, int] = "auto"
+    warp_type: str = "jump"           # "jump" | "landscape" | "both"
     is_default: bool = True
+    # Type 1: Jump / Tunnel warp (moves through undisturbed landscape)
     pair_pool: int = 4
     cross_polarity_pairs: bool = False
     proactive_pair_search: bool = False
@@ -420,6 +424,12 @@ class SearchSchedule:
     shatter_fraction: float = 0.0
     tunnel_budget_bits: float = 0.0
     force_critic_escalation: bool = False
+    # Type 2: Landscape / Homotopy warp (deforms F(M) via lambda*L(M) + q_beta data tilt, then unwarps to natural!)
+    enable_landscape_warp: bool = False
+    landscape_lambda_mdl: float = 1.0    # < 1.0 flattens compositional MDL barriers during warp phase
+    landscape_beta_tilt: float = 0.0     # > 0.0 tilts data measure toward high-residual / rare / epistatic tail
+    landscape_recruit_k: int = 0         # max candidate rules recruited in warped landscape before unwarping
+    landscape_proactive: bool = False    # run landscape homotopy even before single-step stalls
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -433,6 +443,19 @@ def normalize_stage(stage: Optional[str]) -> str:
     if s not in VALID_STAGES:
         raise ValueError(f"Unknown stage={stage!r}; expected one of {VALID_STAGES} (or alias 'warp').")
     return s
+
+
+def normalize_warp_type(warp_type: Optional[str]) -> str:
+    if warp_type is None:
+        return "jump"
+    wt = str(warp_type).strip().lower()
+    wt = _WARP_TYPE_ALIASES.get(wt, wt)
+    if wt not in VALID_WARP_TYPES:
+        raise ValueError(
+            f"Unknown warp_type={warp_type!r}; expected one of {VALID_WARP_TYPES} "
+            f"(aliases: 'tunnel'->'jump', 'homotopy'->'landscape')."
+        )
+    return wt
 
 
 def normalize_warp(warp: Union[str, int, None]) -> Union[str, int]:
@@ -461,23 +484,25 @@ def resolve_stage_and_warp(
     base_cfg: Any,
     stage: Optional[str] = "auto",
     warp: Union[str, int, None] = "auto",
+    warp_type: Optional[str] = "jump",
 ) -> Tuple[Any, SearchSchedule]:
-    """Resolve `(stage, warp)` into a cloned `ASEConfig` and `SearchSchedule`.
+    """Resolve `(stage, warp, warp_type)` into a cloned `ASEConfig` and `SearchSchedule`.
 
-    STRICT DEFAULT INVARIANT: when `stage == 'auto'` and `warp == 'auto'`, returns
-    `(base_cfg, SearchSchedule(is_default=True))` completely untouched!
+    STRICT DEFAULT INVARIANT: when `stage == 'auto'`, `warp == 'auto'`, and `warp_type == 'jump'`,
+    returns `(base_cfg, SearchSchedule(is_default=True))` completely untouched!
     """
     st = normalize_stage(stage)
     wp = normalize_warp(warp)
-    if st == "auto" and wp == "auto":
-        return base_cfg, SearchSchedule(stage="auto", warp="auto", is_default=True)
+    wt = normalize_warp_type(warp_type)
+    if st == "auto" and wp == "auto" and wt == "jump":
+        return base_cfg, SearchSchedule(stage="auto", warp="auto", warp_type="jump", is_default=True)
 
     cfg = copy.deepcopy(base_cfg)
 
-    # Resolve effective integer warp when stage is explicit and warp is 'auto'
+    # Resolve effective integer warp when stage or landscape warp_type is explicit and warp is 'auto'
     # NOTE: 'auto' NEVER triggers destructive warp=11 (caps at <= 10)!
     if wp == "auto":
-        eff_warp = {"bootstrap": 0, "mid_search": 4, "polish": 2, "escape": 9, "auto": 3}[st]
+        eff_warp = {"bootstrap": 0, "mid_search": 4, "polish": 2, "escape": 9, "auto": 5}[st]
     else:
         eff_warp = int(wp)
 
@@ -505,43 +530,93 @@ def resolve_stage_and_warp(
         cfg.enable_pair_escape = True
         cfg.keep_version_space = True
 
-    # 2. Warp-level wormhole / barrier-escape adjustments (0..10 monotone; 11 destructive!)
-    sched = SearchSchedule(stage=st, warp=eff_warp, is_default=False)
+    # 2. Warp-level configuration across Type 1 ("jump") and Type 2 ("landscape")!
+    sched = SearchSchedule(stage=st, warp=eff_warp, warp_type=wt, is_default=False)
+    use_jump = wt in ("jump", "both")
+    use_land = wt in ("landscape", "both")
+
     if eff_warp == 0:
         cfg.enable_pair_escape = False
         sched.pair_pool = 0
-    elif eff_warp <= 3:
-        cfg.enable_pair_escape = True
-        sched.pair_pool = 4
-    elif eff_warp <= 6:
-        cfg.enable_pair_escape = True
-        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 10)
-        sched.pair_pool = 6 if eff_warp <= 5 else 8
-        sched.cross_polarity_pairs = True
-    elif eff_warp <= 10:
-        cfg.enable_pair_escape = True
-        cfg.enable_escalation = True
-        cfg.keep_version_space = True
-        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 14)
-        cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 12.0)
-        sched.pair_pool = 10 if eff_warp <= 8 else 12
-        sched.cross_polarity_pairs = True
-        sched.force_critic_escalation = True
+        sched.enable_landscape_warp = False
+        return cfg, sched
+
+    if use_jump:
+        if eff_warp <= 3:
+            cfg.enable_pair_escape = True
+            sched.pair_pool = 4
+        elif eff_warp <= 6:
+            cfg.enable_pair_escape = True
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 10)
+            sched.pair_pool = 6 if eff_warp <= 5 else 8
+            sched.cross_polarity_pairs = True
+        elif eff_warp <= 10:
+            cfg.enable_pair_escape = True
+            cfg.enable_escalation = True
+            cfg.keep_version_space = True
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 14)
+            cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 12.0)
+            sched.pair_pool = 10 if eff_warp <= 8 else 12
+            sched.cross_polarity_pairs = True
+            sched.force_critic_escalation = True
+        else:
+            # WARP 11 (JUMP): EXPLICIT OPT-IN DESTRUCTIVE BASIN SHATTERING + UPHILL MDL TUNNELING!
+            cfg.enable_pair_escape = True
+            cfg.enable_escalation = True
+            cfg.enable_two_sided = True
+            cfg.keep_version_space = True
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 16)
+            cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 24.0)
+            sched.pair_pool = 16
+            sched.cross_polarity_pairs = True
+            sched.proactive_pair_search = True
+            sched.destructive_shatter = True
+            sched.shatter_fraction = 0.50
+            sched.tunnel_budget_bits = 18.0
+            sched.force_critic_escalation = True
     else:
-        # WARP 11: EXPLICIT OPT-IN DESTRUCTIVE BASIN SHATTERING + UPHILL MDL TUNNELING!
-        cfg.enable_pair_escape = True
-        cfg.enable_escalation = True
-        cfg.enable_two_sided = True
+        # Pure landscape mode keeps jump pool minimal unless needed
+        sched.pair_pool = 4
+
+    if use_land:
+        # TYPE 2: HOMOTOPY LANDSCAPE WARP (MDL-temperature lambda < 1 + critic-residual data tilt q_beta)
+        # Always unwarps back to natural frequency (beta=0, lambda=1) + downward compression + unwarped MDL verdict!
+        sched.enable_landscape_warp = True
+        cfg.enable_compression = True
         cfg.keep_version_space = True
-        cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 16)
-        cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 24.0)
-        sched.pair_pool = 16
-        sched.cross_polarity_pairs = True
-        sched.proactive_pair_search = True
-        sched.destructive_shatter = True
-        sched.shatter_fraction = 0.50
-        sched.tunnel_budget_bits = 18.0
-        sched.force_critic_escalation = True
+        if eff_warp <= 3:
+            sched.landscape_lambda_mdl = 0.65
+            sched.landscape_beta_tilt = 0.35
+            sched.landscape_recruit_k = 2
+            sched.landscape_proactive = False
+        elif eff_warp <= 6:
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 10)
+            sched.landscape_lambda_mdl = 0.40
+            sched.landscape_beta_tilt = 0.70
+            sched.landscape_recruit_k = 3
+            sched.landscape_proactive = False
+        elif eff_warp <= 10:
+            cfg.enable_escalation = True
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 14)
+            sched.landscape_lambda_mdl = 0.22
+            sched.landscape_beta_tilt = 1.10
+            sched.landscape_recruit_k = 4
+            sched.landscape_proactive = True
+            sched.force_critic_escalation = True
+        else:
+            # WARP 11 (LANDSCAPE): EXTREME HOMOTOPY (lambda=0.10, strong rare-tail tilt beta=1.60,
+            # up to 5 rules recruited in warped funnel, then hard unwarp + Sleep compression + optional shatter!)
+            cfg.enable_escalation = True
+            cfg.enable_two_sided = True
+            cfg.top_k_emerge_test = max(cfg.top_k_emerge_test, 16)
+            cfg.version_space_tol_bits = max(cfg.version_space_tol_bits, 24.0)
+            sched.landscape_lambda_mdl = 0.10
+            sched.landscape_beta_tilt = 1.60
+            sched.landscape_recruit_k = 5
+            sched.landscape_proactive = True
+            sched.destructive_shatter = True
+            sched.shatter_fraction = 0.50
+            sched.force_critic_escalation = True
 
     return cfg, sched
 

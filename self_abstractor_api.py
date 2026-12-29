@@ -40,10 +40,12 @@ from adversarial_self_extraction.core.priors import (
     SearchSchedule,
     StructurePrior,
     VALID_STAGES,
+    VALID_WARP_TYPES,
     WARP_SCALE_TABLE,
     apply_stage_warp_to_fqw,
     normalize_stage,
     normalize_warp,
+    normalize_warp_type,
     resolve_ase_config,
     resolve_fqw_kwargs,
 )
@@ -121,6 +123,7 @@ class UnifiedAbstractionResult:
     mode: str
     stage: str
     warp: Union[str, int]
+    warp_type: str
     resolved_prior: Optional[Dict[str, Any]]
     ping_pong_setting: Union[str, int]
     ping_pong_executed: int
@@ -138,6 +141,7 @@ class UnifiedAbstractionResult:
             "mode": self.mode,
             "stage": self.stage,
             "warp": self.warp,
+            "warp_type": self.warp_type,
             "resolved_prior": self.resolved_prior,
             "ping_pong_setting": self.ping_pong_setting,
             "ping_pong_executed": self.ping_pong_executed,
@@ -333,6 +337,7 @@ def run_self_abstractor(
     mode: AbstractionMode = "auto",
     stage: str = "auto",
     warp: Union[str, int] = "auto",
+    warp_type: str = "jump",
     prior: Optional[Union[StructurePrior, str, Path, Dict[str, Any]]] = None,
     ping_pong: Union[str, int] = "auto",
     polish_steps: int = 0,
@@ -366,6 +371,7 @@ def run_self_abstractor(
     t0 = time.perf_counter()
     norm_stage = normalize_stage(stage)
     norm_warp = normalize_warp(warp)
+    norm_warp_type = normalize_warp_type(warp_type)
     resolved_prior = StructurePrior.from_spec(prior)
     resolved_mode = _infer_mode(mode, adapter, f_ai, y_train, draft_generator)
 
@@ -373,8 +379,14 @@ def run_self_abstractor(
         if adapter is None or train_samples is None or val_samples is None:
             raise ValueError("mode='generative' requires `adapter`, `train_samples`, and `val_samples`.")
         cfg = ase_config if ase_config is not None else ASEConfig(seed=seed, verbose=verbose)
-        # Attach prior / ping_pong / stage / warp onto a cloned config only if explicitly set, keeping default untouched
-        if resolved_prior is not None or ping_pong != "auto" or norm_stage != "auto" or norm_warp != "auto":
+        # Attach prior / ping_pong / stage / warp / warp_type onto a cloned config only if explicitly set
+        if (
+            resolved_prior is not None
+            or ping_pong != "auto"
+            or norm_stage != "auto"
+            or norm_warp != "auto"
+            or norm_warp_type != "jump"
+        ):
             import copy
             cfg = copy.deepcopy(cfg)
             if resolved_prior is not None:
@@ -385,6 +397,8 @@ def run_self_abstractor(
                 cfg.stage = norm_stage
             if norm_warp != "auto":
                 cfg.warp = norm_warp
+            if norm_warp_type != "jump":
+                cfg.warp_type = norm_warp_type
         res: ASEResult = AdversarialSelfExtractor(adapter, cfg).run(
             train_samples, val_samples, initial_model=initial_model
         )
@@ -406,6 +420,7 @@ def run_self_abstractor(
             mode="generative",
             stage=norm_stage,
             warp=norm_warp,
+            warp_type=norm_warp_type,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=len(res.history),
@@ -479,6 +494,7 @@ def run_self_abstractor(
             mode="discriminative",
             stage=norm_stage,
             warp=norm_warp,
+            warp_type=norm_warp_type,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=len(abs_engine.history),
@@ -491,12 +507,12 @@ def run_self_abstractor(
 
     if resolved_mode == "hybrid":
         gen_out = run_self_abstractor(
-            mode="generative", stage=norm_stage, warp=norm_warp, prior=resolved_prior, ping_pong=ping_pong,
+            mode="generative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type, prior=resolved_prior, ping_pong=ping_pong,
             adapter=adapter, train_samples=train_samples, val_samples=val_samples,
             initial_model=initial_model, ase_config=ase_config, seed=seed, verbose=verbose,
         )
         disc_out = run_self_abstractor(
-            mode="discriminative", stage=norm_stage, warp=norm_warp, prior=resolved_prior, ping_pong=ping_pong,
+            mode="discriminative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type, prior=resolved_prior, ping_pong=ping_pong,
             f_ai=f_ai, X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val,
             X_test=X_test, y_test=y_test, fqw_kwargs=fqw_kwargs, seed=seed, verbose=verbose,
         )
@@ -504,6 +520,7 @@ def run_self_abstractor(
             mode="hybrid",
             stage=norm_stage,
             warp=norm_warp,
+            warp_type=norm_warp_type,
             resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
             ping_pong_setting=ping_pong,
             ping_pong_executed=gen_out.ping_pong_executed + disc_out.ping_pong_executed,
@@ -539,6 +556,7 @@ def run_self_abstractor(
         mode="inference",
         stage=norm_stage,
         warp=norm_warp,
+        warp_type=norm_warp_type,
         resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
         ping_pong_setting=ping_pong,
         ping_pong_executed=rounds_exec,
@@ -582,6 +600,7 @@ __all__ = [
     "StructurePrior",
     "UnifiedAbstractionResult",
     "VALID_STAGES",
+    "VALID_WARP_TYPES",
     "WARP_SCALE_TABLE",
     "run_self_abstractor",
 ]

@@ -60,19 +60,21 @@ Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `liter
 
 ---
 
-## 3B. Search-Control Parameters (`stage` & `warp`)
+## 3B. Search-Control Parameters (`stage`, `warp` & `warp_type`)
 
-Separate **data expectations** (`StructurePrior`) from **search-phase control** (`stage`, `warp`):
+Separate **data expectations** (`StructurePrior`) from **search-phase control** (`stage`, `warp`, `warp_type`):
 
 - `stage`: `"auto" | "bootstrap" | "mid_search" | "polish" | "escape"` (alias `"warp"` → `"escape"`).
 - `warp`: `"auto"` or integer `0..11` (validated strictly; `bool`, `<0`, `>11` raise `ValueError`).
-  - `stage="auto", warp="auto"` is a **strict bit-for-bit no-op**.
-  - `warp` in `0..10` is **strictly MDL-monotone** (every accepted edit improves held-out Two-Part MDL). `"auto"` NEVER triggers `warp=11`.
-  - **`warp=11` (explicit destructive basin tunneling):**
-    - Allowed ONLY when caller explicitly passes `warp=11`.
-    - Snapshots `pre_warp_checkpoint` into `ASEResult.pre_warp_checkpoint` and `version_space` BEFORE modifying the model.
-    - When `len(model.get_rules()) >= 2` and `disc.val_auc > disc_stop_auc_thresh + 0.03`, evicts up to `50%` of entrenched error-correlated rules (`op="warp11_shatter"`), allows 1-cycle uphill MDL tunneling (`tunnel_budget_bits=18.0`), and runs top-16 proactive cross-polarity compound jumps.
-    - Agents MUST inspect `res.warp_events` and `res.summary_metrics["warp11_improved_over_checkpoint"]`; if `False`, roll back to `res.pre_warp_checkpoint` and log the failed escape honestly.
+- `warp_type`: `"jump"` *(alias `"tunnel"`, default)* | `"landscape"` *(alias `"homotopy"`)* | `"both"`.
+  - **Type 1 — `warp_type="jump"` (move through the undisturbed landscape):**
+    - `0..10`: widens 2-step `pair_emerge` (`pair_pool` 4 → 12) + cross-polarity `MAX+MIN` jumps; strictly MDL-monotone.
+    - `11`: explicit opt-in destructive basin shattering (`warp11_shatter`, evicts up to 50% of entrenched error-correlated rules) + 1-cycle uphill MDL tunneling (`18.0b`) + top-16 proactive compound jumps; always snapshots `pre_warp_checkpoint`.
+  - **Type 2 — `warp_type="landscape"` (homotopy deformation of the objective landscape):**
+    - Deforms the search objective to $F_{\lambda,\beta}(M) = \lambda L(M) + N_{\text{val}} \sum_i q_\beta(i) [-\log_2 P_M(x_i)]$, where $\lambda \in [0.10, 0.65]$ flattens compositional MDL barriers and $q_\beta(i) \propto \exp(\beta \cdot \text{clip}(|r_i|/\sigma_r, 0, 3))$ tilts the empirical measure onto high-residual / rare / epistatic tails.
+    - Recruits up to `landscape_recruit_k` (`2..5`) rules downhill in $F_{\lambda,\beta}$, then **adiabatically unwarps** ($\beta \to 0$ natural-frequency refit on unwarped `train_samples`, $\lambda \to 1.0$ downward Sleep compression on unwarped `val_samples`), and accepts **STRICTLY on unwarped held-out predictive MDL** (`op="warp_landscape_homotopy"`).
+  - **Combined — `warp_type="both"`:** activates both mechanisms (still judged strictly on unwarped held-out predictive power).
+  - **Sacred Predictive Invariant:** `stage="auto", warp="auto", warp_type="jump"` is a strict bit-for-bit no-op. Warping is **strictly a search-time tool, NEVER an evaluation metric**—agents MUST judge every excursion on unwarped held-out predictive power (proper NLL, calibration, rare/tail & epistatic strata) and roll back to `res.pre_warp_checkpoint` whenever unwarped predictive power does not improve.
 
 ---
 
