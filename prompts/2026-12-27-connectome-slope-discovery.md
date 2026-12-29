@@ -459,3 +459,19 @@
    - `AO_03_PianoBallad_RealDrums`: `Fizz = 0.56%`, `WarmMid = 91.2%`, `Crest = 12.3 dB`.
    - `AO_04_NeoclassicalMetal_RealDI_Drums` (double-tracked real palm-muted Strat DI + real Salamander metal drums): `Fizz = 1.19%` (**4.1× cleaner** than AM `4.88%`), `Crest = 11.8 dB` (`+3.7 dB` more natural acoustic punch than AM `8.1 dB`).
 4. **Deliverables (44.1 kHz Stereo 16-bit WAVs):** `01_studio_sampled_bluesy_yngwie_solo_guitar_only.wav`, `02_studio_sampled_bluesy_yngwie_full_blues_rock_band.wav`, `03_studio_sampled_bluesy_yngwie_ballad_piano_and_real_drums.wav`, `04_studio_sampled_neoclassical_metal_real_di_and_drums.wav`, plus `track_ao_studio_sampled_audit.{png,pdf,json}`.
+
+### 81. 2026-12-29T12:13:56Z — User Prompt (Log Astra Audit TODO + Improve Sound Authenticity + G3 3-Guitarist & Duet Q&A Solos)
+> if it affects current approaches, if not, fix it later put it on a list
+> can we improve the authenticity of the sound? also, try 3G style question answer 3 or duetto solos with more bluesy guitar like Moore or Micky Moody and shredder like Yngvie or other players of that genre.
+
+**Outcome (Track AP, `scale-hierarchy-autoseed` `4156b00`, `autoseed_graph/adversarial-music-abstractor` `e5cd195`):**
+1. **Deferred Audit TODO Logged:** Confirmed Astra's exact catch (`whole_piece_qa.py` estimating `nat_qa_par_rate`/`nat_recap_rate` then hardcoding `0.85/0.90/0.78` + cadence overrides) affects only the classical quartet generator, not the rock/blues tracks; recorded cleanly in `autoseed_graph/music_asa/TODO_AUDIT.md` (`e5cd195`).
+2. **Authenticity Upgrades (`scale_hierarchy/run_track_ap_g3_duet_and_trio_authentic.py`):**
+   - **Monophonic left-hand note choke (`16–24 ms`)** before tube overdrive (eliminating overlapping-note intermodulation mud).
+   - **4-point Cubic Catmull-Rom interpolation** for continuous bends & vibrato (eliminating linear-interpolation metallic sheen).
+   - **Dynamic vintage tube amp sag** + 3 distinct amp/4×12 cabinet IR rigs (`Moore/Moody` Left: Neck PAF + pick rakes + vocal slide-ins + Marshall U87/MD441; `Yngwie` Right: Glassy Neck Strat + 6.4 Hz scalloped vibrato + SM57 V30 4×12; `Satriani/Blackmore` Center: Singing bridge lead + micro-chorus).
+   - **100% Real Close-Miked Studio Rock Drums (`AVL Red Zeppelin 5pc`:** 26" Ludwig Bonham Kick, Porkpie Snare/Edge/Sidestick, Sabian Rock Hats w/ choke, Zildjian 20"/K17" Crashes & 24" Ride, 3-tom Ludwig 14"→16"→18" cascading fills) + **100% Real 24-bit Electric Bass (`karoryfer.growlybass`, round-robin)**.
+3. **Deliverables (3 Browser-Playable 44.1 kHz Stereo WAVs + HTML5 Jukebox):**
+   - `01_g3_duet_moore_moody_vs_yngwie_qa_blues_shred.wav` (`98 BPM`, 24 bars, `Fizz = 1.10%`, `Crest = 12.2 dB`).
+   - `02_g3_trio_moore_yngwie_satriani_qa_jam_full_band.wav` (`102 BPM`, 28 bars, 3-guitarist Q→A→C roundtable + 3-part harmonized triad finale, `Fizz = 1.02%`, `Crest = 12.4 dB`).
+   - `03_g3_slow_blues_ballad_duet_moore_and_yngwie_piano.wav` (`84 BPM`, 20 bars, Grand Piano + AVL Sidestick/Ride ballad pocket, `Fizz = 1.07%`, `WarmMid = 80.9%`, `Crest = 12.9 dB`).
