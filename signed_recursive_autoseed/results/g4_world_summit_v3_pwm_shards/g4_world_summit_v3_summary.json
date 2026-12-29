@@ -1,0 +1,256 @@
+{
+  "runtime_sec": 59.1,
+  "layer_cake_pwm_rules": {
+    "moore": [],
+    "santana": [
+      [
+        "+PWM(>+4<-4>+4<-4>+400<-4,W=8)_occ",
+        0.424
+      ],
+      [
+        "+PWM(+3+2+2<-4+3+2+2+3,W=8)_occ",
+        0.415
+      ],
+      [
+        "+PWM(<-4>+40+1-1<-4>+40,W=8)_occ",
+        0.344
+      ],
+      [
+        "+PWM(00-3+3+1-1-3<-4,W=8)_occ",
+        0.318
+      ]
+    ],
+    "reggae": [
+      [
+        "-PWM(>+4>+4<-4>+4<-4<-4,W=6)_occ",
+        -0.44
+      ]
+    ],
+    "yngwie": [
+      [
+        "+PWM(>+4>+4<-4>+4>+4<-4,W=6)_occ",
+        0.531
+      ],
+      [
+        "+PWM(00+3<-4+2000,W=8)_max",
+        0.451
+      ],
+      [
+        "+PWM(<-4000>+4<-400,W=8)_occ",
+        0.347
+      ],
+      [
+        "+PWM(000>+4-1<-40>+4,W=8)_max",
+        0.313
+      ],
+      [
+        "-PWM(>+40<-4>+40<-4>+40,W=8)_occ",
+        -0.306
+      ],
+      [
+        "-PWM(+30<-4>+4>+40,W=6)_occ",
+        -0.28
+      ],
+      [
+        "-PWM(>+4>+4+300>+4,W=6)_occ",
+        -0.271
+      ]
+    ]
+  },
+  "discovered_gen_pwms": {
+    "moore": [
+      ">+40<-4>+40<-4>+4(W=7,Z=59.87)",
+      ">+4<-4-2>+4<-4-2>+4<-4(W=8,Z=48.97)",
+      "-3+3-3<-4>+4-3<-4(W=7,Z=36.81)",
+      ">+4>+4+3+3<-4<-4>+4+3(W=8,Z=31.03)",
+      "+3>+4+2-2<-4>+4+3-2(W=8,Z=22.08)",
+      "<-4>+4+3-1-2<-4>+4-2(W=8,Z=21.33)",
+      "-2<-4>+4-3-2-2>+4-3(W=8,Z=21.2)",
+      "+3>+4<-4-3-3+3<-4>+4(W=8,Z=21.06)"
+    ],
+    "santana": [
+      ">+4<-4>+4<-4>+400<-4(W=8,Z=28.69)",
+      "<-4>+40+1-1<-4>+40(W=8,Z=28.68)",
+      "-1-1-1-1-1-1-1-1(W=8,Z=19.6)",
+      ">+4<-4+2+3+2>+4+3<-4(W=8,Z=13.88)",
+      "-1-1-1-1-3+2-3-1(W=8,Z=13.24)",
+      "-3-1-3-1-2-1-2-2(W=8,Z=12.16)",
+      "<-4<-40>+4>+4(W=5,Z=12.0)",
+      "+2+2-2-2>+4>+4>+4<-4(W=8,Z=11.92)"
+    ],
+    "reggae": [
+      "0>+4>+4>+4+3000(W=8,Z=64.81)",
+      "0+2-200+2-2(W=7,Z=54.89)",
+      "00>+4+1+1<-4>+4<-4(W=8,Z=42.88)",
+      "0-3+30<-4>+4+3<-4(W=8,Z=40.82)",
+      "-3-2+2-3-1+1-3>+4(W=8,Z=33.48)",
+      "0+1+1-2>+4-3-3+1(W=8,Z=24.49)",
+      "-1+1-3>+4>+4-2-3+3(W=8,Z=21.19)",
+      "0+1+1+1+1+1+10(W=8,Z=20.75)"
+    ],
+    "yngwie": [
+      "000>+4-1<-40>+4(W=8,Z=88.59)",
+      "00+3<-4+2000(W=8,Z=53.07)",
+      "0>+4>+4<-40>+4+2(W=7,Z=52.26)",
+      "<-4000>+4<-400(W=8,Z=44.05)",
+      ">+4>+4<-4>+4>+4<-4(W=6,Z=35.11)",
+      ">+4>+4+2>+4<-4-2<-4<-4(W=8,Z=32.82)",
+      "0+30-30(W=5,Z=29.56)",
+      "<-4<-4>+4-1+1>+400(W=8,Z=25.31)"
+    ]
+  },
+  "take_a": {
+    "filename": "01_g4_world_summit_v3_PWM_Shards_LayerCake_TakeA_16nps.wav",
+    "seed": 20261,
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 2.06,
+      "warm_vocal_mid_pct": 68.9,
+      "crest_factor_db": 12.8,
+      "dur_s": 94.53,
+      "yngwie_peak_1s_nps": 16
+    },
+    "sections": [
+      {
+        "role": "moore",
+        "n_candidates": 36,
+        "mean_cand_logit": -1.303,
+        "winner_layer_cake_logit": -1.303,
+        "layer_cake_gain": 0.0,
+        "handoff_in_pitch": 74,
+        "handoff_out_pitch": 84,
+        "n_notes": 33,
+        "sampled_pwms": [
+          "-2<-4>+4-3-2-2>+4-3",
+          "-3+3-3<-4>+4-3<-4",
+          "-3+3-3<-4>+4-3<-4",
+          ">+4<-4-2>+4<-4-2>+4<-4"
+        ]
+      },
+      {
+        "role": "santana",
+        "n_candidates": 36,
+        "mean_cand_logit": -2.809,
+        "winner_layer_cake_logit": -1.031,
+        "layer_cake_gain": 1.778,
+        "handoff_in_pitch": 84,
+        "handoff_out_pitch": 84,
+        "n_notes": 33,
+        "sampled_pwms": [
+          ">+4<-4>+4<-4>+400<-4",
+          "<-4>+40+1-1<-4>+40",
+          "<-4>+40+1-1<-4>+40",
+          ">+4<-4+2+3+2>+4+3<-4"
+        ]
+      },
+      {
+        "role": "reggae",
+        "n_candidates": 36,
+        "mean_cand_logit": -1.293,
+        "winner_layer_cake_logit": -0.487,
+        "layer_cake_gain": 0.807,
+        "handoff_in_pitch": 84,
+        "handoff_out_pitch": 81,
+        "n_notes": 37,
+        "sampled_pwms": [
+          "0+1+1+1+1+1+10",
+          "0>+4>+4>+4+3000",
+          "0-3+30<-4>+4+3<-4",
+          "0+1+1+1+1+1+10"
+        ]
+      },
+      {
+        "role": "yngwie",
+        "n_candidates": 36,
+        "mean_cand_logit": -0.864,
+        "winner_layer_cake_logit": 0.21,
+        "layer_cake_gain": 1.074,
+        "handoff_in_pitch": 81,
+        "handoff_out_pitch": 86,
+        "n_notes": 146,
+        "sampled_pwms": [
+          "00+3<-4+2000",
+          "000>+4-1<-40>+4",
+          "000>+4-1<-40>+4",
+          ">+4>+4+2>+4<-4-2<-4<-4"
+        ]
+      }
+    ]
+  },
+  "take_b": {
+    "filename": "02_g4_world_summit_v3_PWM_Shards_LayerCake_TakeB_FreshFinale_16nps.wav",
+    "seed": 20269,
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 2.48,
+      "warm_vocal_mid_pct": 68.4,
+      "crest_factor_db": 12.9,
+      "dur_s": 94.53,
+      "yngwie_peak_1s_nps": 15
+    },
+    "sections": [
+      {
+        "role": "moore",
+        "n_candidates": 36,
+        "mean_cand_logit": -1.303,
+        "winner_layer_cake_logit": -1.303,
+        "layer_cake_gain": 0.0,
+        "handoff_in_pitch": 74,
+        "handoff_out_pitch": 77,
+        "n_notes": 33,
+        "sampled_pwms": [
+          ">+4>+4+3+3<-4<-4>+4+3",
+          "+3>+4+2-2<-4>+4+3-2",
+          "+3>+4<-4-3-3+3<-4>+4",
+          ">+4>+4+3+3<-4<-4>+4+3"
+        ]
+      },
+      {
+        "role": "santana",
+        "n_candidates": 36,
+        "mean_cand_logit": -2.983,
+        "winner_layer_cake_logit": -1.831,
+        "layer_cake_gain": 1.153,
+        "handoff_in_pitch": 77,
+        "handoff_out_pitch": 84,
+        "n_notes": 33,
+        "sampled_pwms": [
+          "-1-1-1-1-1-1-1-1",
+          "-1-1-1-1-3+2-3-1",
+          "-1-1-1-1-3+2-3-1",
+          "+2+2-2-2>+4>+4>+4<-4"
+        ]
+      },
+      {
+        "role": "reggae",
+        "n_candidates": 36,
+        "mean_cand_logit": -1.278,
+        "winner_layer_cake_logit": -0.341,
+        "layer_cake_gain": 0.937,
+        "handoff_in_pitch": 84,
+        "handoff_out_pitch": 81,
+        "n_notes": 38,
+        "sampled_pwms": [
+          "0>+4>+4>+4+3000",
+          "00>+4+1+1<-4>+4<-4",
+          "0+1+1+1+1+1+10",
+          "0>+4>+4>+4+3000"
+        ]
+      },
+      {
+        "role": "yngwie",
+        "n_candidates": 36,
+        "mean_cand_logit": -0.76,
+        "winner_layer_cake_logit": 0.093,
+        "layer_cake_gain": 0.853,
+        "handoff_in_pitch": 81,
+        "handoff_out_pitch": 86,
+        "n_notes": 152,
+        "sampled_pwms": [
+          "<-4000>+4<-400",
+          ">+4>+4<-4>+4>+4<-4",
+          "00+3<-4+2000",
+          "<-4000>+4<-400"
+        ]
+      }
+    ]
+  }
+}
