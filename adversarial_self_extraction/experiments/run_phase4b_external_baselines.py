@@ -1,4 +1,4 @@
-"""Phase 4B: External Published Baselines & Real-Domain Music Ablations (5 Seeds).
+r"""Phase 4B: External Published Baselines & Real-Domain Music Ablations (5 Seeds).
 
 Directly addresses the #1 publication requirement from the Research Brief:
 compare ASE head-to-head against standard published sparse/EBM/grammar baselines on BOTH:
@@ -169,7 +169,7 @@ def fit_l1_sparse_crf_baseline(
         sel_idx = [int(i) for i in order if abs(wf[i]) > 0.25][:max_selected]
         sel_rules = [bank[i].clone(polarity=(1 if wf[i] >= 0 else -1), lifecycle_op="l1_crf") for i in sel_idx]
         m = fit_causal_rule_model(vocab_size=V, seq_len=L, rules=sel_rules, train_samples=train_samples)
-        val_mdl = m.model_bits() + m.total_nll_bits(val_samples)
+        val_mdl = m.total_mdl_bits(val_samples)
         if val_mdl < best_val_mdl:
             best_val_mdl = val_mdl
             best_model = m
@@ -276,16 +276,17 @@ class BPESequiturGrammarModel(GenerativeModel):
         return cur
 
     def log_prob_bits(self, samples: Sequence[np.ndarray]) -> np.ndarray:
+        """Return per-sample negative log2-probability -log2 P_M(x) in bits (positive)."""
         out = np.zeros(len(samples), dtype=np.float64)
         for i, s in enumerate(samples):
             enc = self._encode_seq(s)
             if not enc:
                 out[i] = float(self.seq_len * math.log2(self.vocab_size))
                 continue
-            lp = math.log2(max(1e-9, float(self.init_p[enc[0]])))
+            nll = -math.log2(max(1e-9, float(self.init_p[enc[0]])))
             for t in range(1, len(enc)):
-                lp += math.log2(max(1e-9, float(self.trans_p[enc[t - 1], enc[t]])))
-            out[i] = lp
+                nll += -math.log2(max(1e-9, float(self.trans_p[enc[t - 1], enc[t]])))
+            out[i] = nll
         return out
 
     def sample(self, n: int, rng: np.random.Generator) -> List[np.ndarray]:
