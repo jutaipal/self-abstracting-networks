@@ -1,0 +1,14 @@
+'WormholeFluidRole.discrete_barrier_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WormholeFluidRole.transient_fluid_wormhole_tunnels_pure_crystal_world' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WormholeFluidRole.two_budget_kraft_strict_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WormholeFluidRole.zero_val_peeking_strictly_dominates_peeking' does not depend on any axioms
+'WormholeFluidRole.unguarded_fixed_warps_violate_fwer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WormholeFluidRole.role_split_beats_flooding_when_role_fraction_moderate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WormholeFluidRole.peeling_spurious_role_pairs_strictly_raises_precision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WormholeFluidRole.regulator_clash_pos_iff_both_roles_active' depends on axioms: [propext, Classical.choice, Quot.sound]

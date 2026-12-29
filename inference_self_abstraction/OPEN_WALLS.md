@@ -4,12 +4,10 @@ Following [`AGENTS.md`](../AGENTS.md), every remaining failure, proxy gap, negat
 
 ---
 
-## Wall 1: Coordinated 2-to-1 Inference-Time Rewrites (Residual Coarse Proxy Bloat in Track 1C)
+## Wall 1 (Resolved — 2026-12-29): Entrenched Wrong-Basis Crutches in Track 1C → Closed via Shatter-and-Recrystallize Wormhole
 
-- **Goal:** Achieve exact `2.0/2` mechanism recovery with `0.0` false edits and `0.000` anchor drift across 100% of seeds in Track 1C (`benchmark_synthetic_itsa.py`), even when coarse 1-variable proxies accumulate support earlier than the true 2-condition split.
-- **Where I stopped:** Adding bidirectional conditional backward contraction (`_prune_stale_edits`) cleanly beat `ITSA_ExpandOnly` (`R²: 0.857 → 0.875`, `false_edits: 3.2 → 2.0`, `late_anchor_drift: 0.169 → 0.027`, `200-null FWER = 0.0%`), but on 2/5 seeds an early pair of coarse 1-variable proxies (`split_0_if_4`, `split_0_if_5`) partially absorbed the residual of `split_0_if_4_5`, leaving `rec = 1.6/2` and `false_edits = 2.0`.
-- **Clues toward a solution:** Single-edit greedy promotion + single-edit pruning hits a classic 2-to-1 **reachability trap** (`basic_asa_greedy_reachability_trap`): neither adding `split_0_if_4_5` on top of both coarse proxies nor dropping one coarse proxy alone clears the full surcharge immediately.
-- **Likely unlock:** Add **bounded 2-to-1 coordinated swap proposals** (`{split_g_if_i, split_g_if_j} ↔ {split_g_if_i_j}`) evaluated jointly inside the wormhole parallel bridge (`wormhole_inference_midpoint_no_barrier`).
+- **Goal:** Achieve exact `2.0/2` mechanism recovery with `0.0` false edits and `0.000` late anchor drift across 100% of seeds in Track 1C (`benchmark_synthetic_itsa.py`), while preserving `0.0%` stationary-null FWER.
+- **Resolution (`benchmark_wormhole_fluid_crystallizer.py`, `WORMHOLE_FLUID_LAWS_REPORT.md`):** Auditing the two trapped seeds (304 & 305) showed an entrenched wrong-basis $PH_0$ trap (`{split_0_if_4, xor_4_of_0_5, ...}` absorbing `split_0_if_4_5`). Adding a Law 1 + Law 2 periodic **Shatter-and-Recrystallize Wormhole** (`FluidWormholeITSA`) on accumulated history escaped both traps cleanly: **`rec = 2.00/2` (`5/5` seeds)**, **`false_edits = 0.00`**, **`late_anchor_drift = 0.0000`**, causal $R^2$ rose `0.8754 → 0.8888`, and **`100-null FWER = 0.0%`**.
 
 ---
 
@@ -45,12 +43,11 @@ Following [`AGENTS.md`](../AGENTS.md), every remaining failure, proxy gap, negat
 
 ---
 
-## Wall 5 (Unsolved Generalization of Problem 1): Tight Correlated Adaptive-Trajectory FWER Bounds
+## Wall 5 (Partially Resolved via Law 2 — 2026-12-29): Zero-Val-Peeking Warp Accounting vs. Tight Correlated Bounds
 
-- **Goal:** Replace the conservative Kraft/union-bound selection-bit surcharge $s_t = \log_2(2 M_t / (\alpha w_t))$ in [`MATH_PROBLEMS_SOLVED.md`](MATH_PROBLEMS_SOLVED.md) with a **tight trajectory-dependent bound** that exploits strong correlation among overlapping structural proposals across ping-pong rounds while retaining exact finite-sample FWER $\le \alpha$.
-- **Where I stopped:** We proved exact anytime FWER conservation for arbitrary adaptive sequences using telescoping Kraft weights $w_t = \frac{1}{t(t+1)}$ (`telescoping_kraft_sum_strict_lt_one`, `pingpong_kraft_fwer_bound`, empirically `0.6%` FWER at $\alpha = 5\%$ across 500 null 20-round trajectories). However, on correlated candidate pools (e.g., hundreds of overlapping k-mers or nested splits), the union bound over $M_t$ is overly conservative (`0.6%` vs `5%`), sacrificing power on weak genuine signals.
-- **Clues toward a solution:** The tightness gap comes from treating correlated candidates as independent (`log2 M_t`) and ignoring low stability / low mutual information $I(G_T; D_{\text{val}})$ of sparse MDL-gated updates.
-- **Likely unlock:** Combine Gaussian-width / Dudley entropy covering numbers (replacing $\log_2 M_t$ with effective log covering number $\log_2 M_{\text{eff}}$) or **Reusable Holdout / Thresholdout / mutual-information bounds** (Dwork et al. 2015; Russo & Zou 2016) with empirical-null max-statistic calibration inside each ping-pong round.
+- **Goal:** Avoid the conservative $\log_2 M_t$ union-bound pricing wall while preserving exact finite-sample anytime FWER $\le \alpha$.
+- **Progress (`WormholeFluidAndRoleTheory.lean` Theorems 6–9 & `verify_law2_warp_accounting.py`):** Proved and verified **Law 2 (Zero-Val-Peeking Warp Kraft Accounting)**: running the entire $M_{\text{train}}$-candidate search strictly on `train` and submitting only $K_{\text{out}} = 1$ crystallized endpoint to unwarped `val` makes the Kraft surcharge $\log_2(2 K_{\text{out}} / (\alpha_{\text{warp}} u_k))$ independent of $M_{\text{train}}$. On `d = 200 × 8` warps, this preserved **`0.0%` 200-null FWER** (vs `36.0%` for unguarded fixed-gate warps) while lifting weak rare-barrier recovery **`2.88×`** (`26.0% → 75.0%`) over val-peeking Kraft!
+- **Remaining frontier:** Tight correlated covering-number / Reusable-Holdout bounds when multiple competing endpoints *must* be compared directly on `val` (e.g., very small $N_{\text{tr}}$ where internal train-CV splits are too noisy).
 
 ---
 
