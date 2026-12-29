@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G3 Studio Duet &amp; Trio — Authentic WAV Jukebox (Track AP)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(145deg, #090d16 0%, #141926 55%, #23152e 100%);
+      color: #f8fafc; min-height: 100vh; padding: 30px 18px 48px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 26px; }
+    header h1 {
+      font-size: 1.8rem; margin: 0 0 8px;
+      background: linear-gradient(90deg, #fb923c, #f43f5e, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    header p { color: #94a3b8; margin: 0; font-size: 0.94rem; }
+    .card {
+      background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card.featured { border-color: rgba(251, 146, 60, 0.6); box-shadow: 0 8px 28px rgba(251, 146, 60, 0.14); }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .title { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; }
+    .badge {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.warm { background: rgba(251, 146, 60, 0.18); color: #fdba74; border-color: rgba(251, 146, 60, 0.45); }
+    .desc { color: #cbd5e1; font-size: 0.88rem; margin: 6px 0 12px; line-height: 1.48; }
+    audio { width: 100%; height: 42px; border-radius: 8px; }
+    .meta { margin-top: 8px; font-size: 0.8rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>G3 Studio Q&amp;A Duet &amp; Trio — Authentic WAV Jukebox</h1>
+      <p>Monophonic Choke + Cubic Bends + Tube Sag · Real 4×12 Cabinet IRs · AVL Red Zeppelin 5pc Rock Kit · Real Growlybass</p>
+    </header>
+
+    <div class="card featured">
+      <div class="top">
+        <div class="title">1. Slow Blues Ballad Duet — Moore/Moody (L) &amp; Yngwie (R) + Grand Piano</div>
+        <span class="badge warm">84 BPM · ~62s · Warmest Mix</span>
+      </div>
+      <div class="desc">Gary Moore / Whitesnake slow blues ballad pocket (AVL Sidestick → Porkpie Snare + Zildjian 24" Ride + Grand Piano + Real Bass). Soulful pick-raked blues Questions answered by neoclassical sweeps, uniting in twin harmony at 0:34.</div>
+      <audio controls preload="metadata" src="wavs/03_g3_slow_blues_ballad_duet_moore_and_yngwie_piano.wav"></audio>
+      <div class="meta">44.1 kHz Stereo · 1.07% fizz · 80.9% warm vocal mids · 12.9 dB punch</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="title">2. G3 Duet — Moore/Moody (Left) vs. Yngwie (Right) Q&amp;A Rock Jam</div>
+        <span class="badge">98 BPM · ~63s · Full Rock Band</span>
+      </div>
+      <div class="desc">4-bar Q&amp;A → 2-bar &amp; 1-bar rapid blues-vs-shred trading → Thin Lizzy / Whitesnake harmonized twin-guitar climax over the 26" Ludwig Bonham rock kit, real bass, Strat rhythm &amp; Leslie Hammond B3.</div>
+      <audio controls preload="metadata" src="wavs/01_g3_duet_moore_moody_vs_yngwie_qa_blues_shred.wav"></audio>
+      <div class="meta">44.1 kHz Stereo · 1.10% fizz · 75.3% warm mids · 12.2 dB punch</div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="title">3. G3 Trio — Moore/Moody (L) × Yngwie (R) × Satriani/Blackmore (Center)</div>
+        <span class="badge">102 BPM · ~70s · 3-Guitarist Roundtable</span>
+      </div>
+      <div class="desc">Full 3-guitarist G3 Live jam: 3 distinct amp/cabinet rigs trading 4-bar solos, then rapid Left→Right→Center call-and-response, exploding into a 3-part harmonized triad finale at 0:47.</div>
+      <audio controls preload="metadata" src="wavs/02_g3_trio_moore_yngwie_satriani_qa_jam_full_band.wav"></audio>
+      <div class="meta">44.1 kHz Stereo · 1.02% fizz · 73.4% warm mids · 12.4 dB punch</div>
+    </div>
+  </div>
+  <script>
+    const players = Array.from(document.querySelectorAll("audio"));
+    players.forEach(p => p.addEventListener("play", () => {
+      players.forEach(other => { if (other !== p) other.pause(); });
+    }));
+  </script>
+</body>
+</html>
