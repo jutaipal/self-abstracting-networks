@@ -1,0 +1,79 @@
+{
+  "part1_S": {
+    "roc_auc": 0.7734,
+    "brier": 0.2019,
+    "eff_acc": 0.625,
+    "auto_caught_of_8": 6,
+    "real_flagged_fake_of_8": 3,
+    "shannon_H_bits": 0.9544,
+    "model_metacog_rho_all16": 0.3098,
+    "model_metacog_rho_gen8": -0.3976
+  },
+  "part2_T": {
+    "model_metacog_rho": 0.8,
+    "human_vs_true_rho": 0.8,
+    "items": [
+      {
+        "code": "T01",
+        "task": "Text_AUTOSEED",
+        "struct_strength": 0.46,
+        "model_conf": 0.581,
+        "pixel_std_on_invariants": 0.0515,
+        "true_structural_score": 0.667,
+        "metric": "StrokeIoU",
+        "human_rating": 0.5,
+        "pins": []
+      },
+      {
+        "code": "T02",
+        "task": "Text_MOTIF42",
+        "struct_strength": 0.56,
+        "model_conf": 0.543,
+        "pixel_std_on_invariants": 0.0581,
+        "true_structural_score": 0.427,
+        "metric": "StrokeIoU",
+        "human_rating": 0.0,
+        "pins": [
+          [
+            47,
+            52
+          ],
+          [
+            55,
+            46
+          ],
+          [
+            20,
+            54
+          ],
+          [
+            76,
+            55
+          ]
+        ]
+      },
+      {
+        "code": "T03",
+        "task": "Clock_10_10",
+        "struct_strength": 0.48,
+        "model_conf": 0.52,
+        "pixel_std_on_invariants": 0.062,
+        "true_structural_score": 0.033,
+        "metric": "StrokeIoU",
+        "human_rating": 0.45,
+        "pins": []
+      },
+      {
+        "code": "T04",
+        "task": "Bars_Occlusion",
+        "struct_strength": 0.58,
+        "model_conf": 0.634,
+        "pixel_std_on_invariants": 0.0433,
+        "true_structural_score": 0.821,
+        "metric": "BarCont",
+        "human_rating": 0.65,
+        "pins": []
+      }
+    ]
+  }
+}
