@@ -106,6 +106,11 @@ Testing lossless gapped k-mer templates (`101`, `1101`, `1011`, `1001`, `10101`,
   - **Haydn Real:** saves **+185.3 bits** (8/44 movements, max **+68.8 b**) vs **+10.9 bits** (1/45) on matched Markov-1 nulls (**30× higher** real-music gapped gain).
 - **Weaker as a barrier wormhole than compositional grammar:** adding 1 gapped bridge annihilates **2.7% (Mozart) / 9.2% (Haydn)** of flat contiguous LMs (`−7.7% / −14.0%` barrier) vs **56–70%** for Exp 5B's compositional grammar. Replacing half the `multiscale` contiguous pool with gapped masks under exclusive Viterbi tiling *increases* local minima (`7.82 → 9.24` Mozart, `6.09 → 9.30` Haydn), confirming that gapped templates work best as additive/soft Graph-PWM skeletons rather than exclusive tiling rivals.
 
+## 3. Open Theory & Engineering Notes
+
+- **Formal proofs of wormhole algorithms (Lean 4, not symmetric HoTT):** Compression barriers are *intensional, directed, and quantitative* sublevel-set $\pi_0$ obstructions of $L(a)=m(a)+r(a)$—not extensional equivalences erased by Univalence. Future Lean 4 proofs should formalize (1) the **Discrete Wormhole Theorem** (necessary & sufficient entry + cushion inequalities for an added feature $W$ to merge sublevel-set $\mathrm{PH}_0$ components to barrier $0$), (2) the **Nested Orthogonal Reparameterization Theorem** (exact elimination of rival-table substitution traps), and (3) soundness of weighted directed rewrite / staging algorithms via Lawvere quasi-metrics and discrete Morse merge trees.
+- **Ur-Autoseed gapped-edge upgrade:** In `autoseed-graph-ur-autoseed`, the continuous Graph-PWM readout already spans multi-hop `reach` with absent-edge wildcards, while discrete discovery (`build_discrete_dense_graph`, `k_near=4`) is restricted to 1-hop local neighbors. Adding typed multi-hop/gapped skip edges (`Δ = 1, 2, 4` in music; 2–3-hop radial bins in vision) with invariant relational edge labels and additive soft readout—rather than exclusive gapped tiling—captures ornamented skeletons (`+113.9 b`, `42 b → 0 b`) without introducing new tiling traps.
+
 ## Reproduce
 
 Requires Linux CPU, `gcc`, Python 3.10+, NumPy, SciPy, Matplotlib, and the public-domain Humdrum Mozart & Haydn quartet corpora (`music_quartets_pd`).
