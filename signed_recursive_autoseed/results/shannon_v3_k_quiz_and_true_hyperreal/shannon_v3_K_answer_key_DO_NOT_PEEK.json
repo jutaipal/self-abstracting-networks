@@ -1,0 +1,154 @@
+{
+  "K_part1": {
+    "K01": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "semantic_conf": 0.508,
+      "p_asa_best": 0.6,
+      "p_asa_mean": 0.431,
+      "p_asa_std": 0.152,
+      "ur_pwm_best": 0.725
+    },
+    "K02": {
+      "truth": "REAL",
+      "domain": "flower",
+      "semantic_conf": 0.64,
+      "p_asa_best": 0.64
+    },
+    "K03": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "semantic_conf": 0.668,
+      "p_asa_best": 0.734,
+      "p_asa_mean": 0.693,
+      "p_asa_std": 0.054,
+      "ur_pwm_best": 0.563
+    },
+    "K04": {
+      "truth": "REAL",
+      "domain": "cat",
+      "semantic_conf": 0.708,
+      "p_asa_best": 0.708
+    },
+    "K05": {
+      "truth": "REAL",
+      "domain": "flower",
+      "semantic_conf": 0.623,
+      "p_asa_best": 0.623
+    },
+    "K06": {
+      "truth": "REAL",
+      "domain": "flower",
+      "semantic_conf": 0.837,
+      "p_asa_best": 0.837
+    },
+    "K07": {
+      "truth": "REAL",
+      "domain": "flower",
+      "semantic_conf": 0.607,
+      "p_asa_best": 0.607
+    },
+    "K08": {
+      "truth": "REAL",
+      "domain": "cat",
+      "semantic_conf": 0.924,
+      "p_asa_best": 0.924
+    },
+    "K09": {
+      "truth": "REAL",
+      "domain": "cat",
+      "semantic_conf": 0.617,
+      "p_asa_best": 0.617
+    },
+    "K10": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "semantic_conf": 0.384,
+      "p_asa_best": 0.366,
+      "p_asa_mean": 0.257,
+      "p_asa_std": 0.101,
+      "ur_pwm_best": 0.612
+    },
+    "K11": {
+      "truth": "REAL",
+      "domain": "cat",
+      "semantic_conf": 0.73,
+      "p_asa_best": 0.73
+    },
+    "K12": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "semantic_conf": 0.408,
+      "p_asa_best": 0.201,
+      "p_asa_mean": 0.159,
+      "p_asa_std": 0.041,
+      "ur_pwm_best": 0.633
+    },
+    "K13": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "semantic_conf": 0.622,
+      "p_asa_best": 0.847,
+      "p_asa_mean": 0.632,
+      "p_asa_std": 0.152,
+      "ur_pwm_best": 0.709
+    },
+    "K14": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "semantic_conf": 0.551,
+      "p_asa_best": 0.59,
+      "p_asa_mean": 0.528,
+      "p_asa_std": 0.053,
+      "ur_pwm_best": 0.662
+    },
+    "K15": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "semantic_conf": 0.456,
+      "p_asa_best": 0.351,
+      "p_asa_mean": 0.407,
+      "p_asa_std": 0.054,
+      "ur_pwm_best": 0.68
+    },
+    "K16": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "semantic_conf": 0.447,
+      "p_asa_best": 0.191,
+      "p_asa_mean": 0.182,
+      "p_asa_std": 0.006,
+      "ur_pwm_best": 0.596
+    }
+  },
+  "K_part2_hard": {
+    "K17": {
+      "task": "Text_AUTOSEED_Wood",
+      "n_free_steps": 1,
+      "lock_weight": 0.96,
+      "pixel_std": 0.1386,
+      "model_conf": 0.372
+    },
+    "K18": {
+      "task": "Text_URV3_Steel",
+      "n_free_steps": 1,
+      "lock_weight": 0.97,
+      "pixel_std": 0.0539,
+      "model_conf": 0.68
+    },
+    "K19": {
+      "task": "ExactCount_5Apples",
+      "n_free_steps": 2,
+      "lock_weight": 0.88,
+      "pixel_std": 0.109,
+      "model_conf": 0.459
+    },
+    "K20": {
+      "task": "Window_Mullions_Cat",
+      "n_free_steps": 3,
+      "lock_weight": 0.84,
+      "pixel_std": 0.1129,
+      "model_conf": 0.447
+    }
+  }
+}
