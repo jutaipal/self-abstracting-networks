@@ -1,0 +1,5 @@
+# Fresh check of assigned views
+
+After the main pilot, one 32-unit network was stronger on hidden triples than four averaged 8-unit networks. Restricting 32 units to six relevant columns helped dramatically, even on four-way interactions. Those results do not tell us whether to split a fixed width across **different** views.
+
+Before running new seeds 28200–28231, compare a single 32-unit raw network with two 16-unit raw restarts and two 16-unit networks assigned complementary halves of the input. Average probabilities. Reuse the same training rule, 256 pairs, 80 updates. Compare the same triple inside either half and straddling both by swapping one required input with a distractor. Keep a null and evaluate only at the end. Primary comparison is assigned halves versus two full views, paired by seed. Predict higher AUROC within a half and worse across the cut. Total hidden units and updates match. The narrower inputs cost less and the ensemble has one extra scalar bias. This is a model of deliberate paths, not a general test of learned representations or orthogonal regularisation.
