@@ -1,0 +1,140 @@
+{
+  "runtime_sec": 62.2,
+  "guitarists_asa_audit": {
+    "n_motifs": 18,
+    "n_heldout_phrases": 5644,
+    "real_adj_mi_bits": 0.752,
+    "real_mean_disp_sd": 4.36,
+    "models": {
+      "pwm_indep": {
+        "adj_mi_bits": 0.666,
+        "mi_retention_pct": 88.6,
+        "disp_var_inflation": 2.52,
+        "closure_abs_err": 0.12,
+        "legal_bigram_rate": 0.96,
+        "legal_trigram_rate": 0.897,
+        "legal_4gram_rate": 0.809,
+        "adv_critic_gbdt_auc": 0.7889,
+        "adv_critic_lr_auc": 0.6394,
+        "adv_short_1step_auc": 0.7691,
+        "adv_long_path_auc": 0.7153
+      },
+      "adm": {
+        "adj_mi_bits": 0.776,
+        "mi_retention_pct": 103.2,
+        "disp_var_inflation": 1.04,
+        "closure_abs_err": 0.073,
+        "legal_bigram_rate": 0.997,
+        "legal_trigram_rate": 0.975,
+        "legal_4gram_rate": 0.929,
+        "adv_critic_gbdt_auc": 0.7479,
+        "adv_critic_lr_auc": 0.5899,
+        "adv_short_1step_auc": 0.7313,
+        "adv_long_path_auc": 0.6777
+      },
+      "adm_closure": {
+        "adj_mi_bits": 0.796,
+        "mi_retention_pct": 105.8,
+        "disp_var_inflation": 0.37,
+        "closure_abs_err": 0.08,
+        "legal_bigram_rate": 0.998,
+        "legal_trigram_rate": 0.978,
+        "legal_4gram_rate": 0.938,
+        "adv_critic_gbdt_auc": 0.7655,
+        "adv_critic_lr_auc": 0.6175,
+        "adv_short_1step_auc": 0.7419,
+        "adv_long_path_auc": 0.6951
+      },
+      "adm2_matched": {
+        "adj_mi_bits": 0.814,
+        "mi_retention_pct": 108.2,
+        "disp_var_inflation": 1.32,
+        "closure_abs_err": 0.055,
+        "legal_bigram_rate": 0.999,
+        "legal_trigram_rate": 0.993,
+        "legal_4gram_rate": 0.968,
+        "adv_critic_gbdt_auc": 0.6949,
+        "adv_critic_lr_auc": 0.5422,
+        "adv_short_1step_auc": 0.6813,
+        "adv_long_path_auc": 0.6303
+      }
+    }
+  },
+  "classical_asa_audit": {
+    "n_motifs": 18,
+    "n_heldout_phrases": 4377,
+    "real_adj_mi_bits": 0.374,
+    "real_mean_disp_sd": 5.34,
+    "models": {
+      "pwm_indep": {
+        "adj_mi_bits": 0.321,
+        "mi_retention_pct": 85.8,
+        "disp_var_inflation": 1.45,
+        "closure_abs_err": 0.089,
+        "legal_bigram_rate": 0.973,
+        "legal_trigram_rate": 0.899,
+        "legal_4gram_rate": 0.784,
+        "adv_critic_gbdt_auc": 0.7127,
+        "adv_critic_lr_auc": 0.5776,
+        "adv_short_1step_auc": 0.6908,
+        "adv_long_path_auc": 0.6545
+      },
+      "adm": {
+        "adj_mi_bits": 0.406,
+        "mi_retention_pct": 108.5,
+        "disp_var_inflation": 1.05,
+        "closure_abs_err": 0.064,
+        "legal_bigram_rate": 0.999,
+        "legal_trigram_rate": 0.968,
+        "legal_4gram_rate": 0.884,
+        "adv_critic_gbdt_auc": 0.6493,
+        "adv_critic_lr_auc": 0.5254,
+        "adv_short_1step_auc": 0.6428,
+        "adv_long_path_auc": 0.5934
+      },
+      "adm_closure": {
+        "adj_mi_bits": 0.45,
+        "mi_retention_pct": 120.4,
+        "disp_var_inflation": 0.38,
+        "closure_abs_err": 0.085,
+        "legal_bigram_rate": 0.999,
+        "legal_trigram_rate": 0.974,
+        "legal_4gram_rate": 0.908,
+        "adv_critic_gbdt_auc": 0.6905,
+        "adv_critic_lr_auc": 0.557,
+        "adv_short_1step_auc": 0.6783,
+        "adv_long_path_auc": 0.6134
+      },
+      "adm2_matched": {
+        "adj_mi_bits": 0.422,
+        "mi_retention_pct": 112.9,
+        "disp_var_inflation": 0.93,
+        "closure_abs_err": 0.045,
+        "legal_bigram_rate": 1.0,
+        "legal_trigram_rate": 0.995,
+        "legal_4gram_rate": 0.945,
+        "adv_critic_gbdt_auc": 0.5952,
+        "adv_critic_lr_auc": 0.4981,
+        "adv_short_1step_auc": 0.5864,
+        "adv_long_path_auc": 0.56
+      }
+    }
+  },
+  "guitarist_19cls_adm_vs_pwm_cv": {
+    "pwm_indep_score": {
+      "macro_auc": 0.7106,
+      "top1": 0.2816,
+      "top3": 0.4515
+    },
+    "adm_dinuc_score": {
+      "macro_auc": 0.7233,
+      "top1": 0.2524,
+      "top3": 0.4806
+    },
+    "adm_plus_pwm": {
+      "macro_auc": 0.7238,
+      "top1": 0.2913,
+      "top3": 0.4612
+    }
+  }
+}
