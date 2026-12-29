@@ -1111,7 +1111,8 @@ def run_mixed_self_abstraction(
             improved = False
             for idx in range(len(composed.terms)):
                 with torch.no_grad():
-                    y_minus = composed(X_va) - composed.terms[idx](X_va).squeeze(-1)
+                    sc_i = composed.term_scales[idx] if idx < len(composed.term_scales) else 1.0
+                    y_minus = composed(X_va) - sc_i * composed.terms[idx](X_va).squeeze(-1)
                 k_minus = composed.total_k_eff() - int(composed.term_meta[idx]["k_eff"])
                 st_minus = _mdl_score(y_va, y_minus, k_minus, N_tr)
                 if st_minus["mdl_bits"] <= cur_stats["mdl_bits"] - 1e-4:

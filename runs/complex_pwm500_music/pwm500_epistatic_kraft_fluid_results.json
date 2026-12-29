@@ -1,0 +1,533 @@
+{
+  "benchmark": "Epistatic_PWM500_Real_JASPAR2024",
+  "n_jaspar_pool": 831,
+  "n_pwms": 628,
+  "seq_len": 128,
+  "n_train": 10000,
+  "n_val": 2500,
+  "n_test": 3000,
+  "variance_decomposition": {
+    "clean_total_var": 267.7355,
+    "additive_frac": 0.4655,
+    "epistatic_frac": 0.7157,
+    "e1_rate": 0.2263,
+    "e2_repress_rate": 0.105,
+    "e3_rare_rate": 0.0367
+  },
+  "track_a1_raw_dna": {
+    "models": {
+      "Additive_Oracle_Ceiling": {
+        "r2": 0.5207,
+        "pearson_r": 0.7216,
+        "rmse": 0.6756,
+        "nll_bits": 1.4814,
+        "epistatic_rmse": 0.9729,
+        "e1_dimer_rmse": 1.031,
+        "e2_repress_rmse": 0.8251,
+        "rare_switch_rmse": 1.117,
+        "cat_err_rate": 0.3407,
+        "q99_abs_err": 1.7251,
+        "k_eff": 628
+      },
+      "Blackbox_CNN": {
+        "r2": 0.3168,
+        "pearson_r": 0.5638,
+        "rmse": 0.8067,
+        "nll_bits": 1.7372,
+        "epistatic_rmse": 1.1064,
+        "e1_dimer_rmse": 1.1475,
+        "e2_repress_rmse": 0.8749,
+        "rare_switch_rmse": 1.4992,
+        "cat_err_rate": 0.4173,
+        "q99_abs_err": 2.0801,
+        "vep_strong_rmse": 0.5534,
+        "vep_strong_r": 0.6605,
+        "vep_epistatic_dimer_rmse": 1.2931,
+        "vep_epistatic_dimer_r": 0.5843,
+        "vep_weak_tail_rmse": 0.4268,
+        "vep_weak_tail_r": 0.4553,
+        "vep_decoy_rmse": 0.1349,
+        "vep_decoy_false_exceed_0p05": 0.71,
+        "k_eff": 40930,
+        "elapsed_s": 20.95
+      },
+      "Legacy_Router": {
+        "r2": 0.2075,
+        "pearson_r": 0.4979,
+        "rmse": 0.8688,
+        "nll_bits": 1.8442,
+        "epistatic_rmse": 1.1615,
+        "e1_dimer_rmse": 1.2407,
+        "e2_repress_rmse": 0.9326,
+        "rare_switch_rmse": 1.3403,
+        "cat_err_rate": 0.4377,
+        "q99_abs_err": 2.1632,
+        "vep_strong_rmse": 0.5846,
+        "vep_strong_r": 0.6194,
+        "vep_epistatic_dimer_rmse": 1.379,
+        "vep_epistatic_dimer_r": 0.3173,
+        "vep_weak_tail_rmse": 0.4453,
+        "vep_weak_tail_r": 0.3956,
+        "vep_decoy_rmse": 0.2086,
+        "vep_decoy_false_exceed_0p05": 0.6967,
+        "k_eff": 488,
+        "n_accepted_terms": 2,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "EXIT_TO_INNOVATE",
+        "elapsed_s": 160.491,
+        "term_names": [
+          "MinLoopSAN:rc|shift|p2",
+          "MinLoopSAN:rc|shift|p2"
+        ]
+      },
+      "Kraft_CrystalOnly": {
+        "r2": 0.2751,
+        "pearson_r": 0.5258,
+        "rmse": 0.8309,
+        "nll_bits": 1.7799,
+        "epistatic_rmse": 1.1452,
+        "e1_dimer_rmse": 1.211,
+        "e2_repress_rmse": 0.906,
+        "rare_switch_rmse": 1.4297,
+        "cat_err_rate": 0.427,
+        "q99_abs_err": 2.0276,
+        "vep_strong_rmse": 0.5873,
+        "vep_strong_r": 0.5928,
+        "vep_epistatic_dimer_rmse": 1.3154,
+        "vep_epistatic_dimer_r": 0.5676,
+        "vep_weak_tail_rmse": 0.4363,
+        "vep_weak_tail_r": 0.4084,
+        "vep_decoy_rmse": 0.1536,
+        "vep_decoy_false_exceed_0p05": 0.5733,
+        "k_eff": 335,
+        "n_accepted_terms": 2,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_s": 210.223,
+        "term_names": [
+          "MinLoopSAN:rc|shift|p2",
+          "MinLoopSAN:rc|shift|p2"
+        ]
+      },
+      "Kraft_FluidConv": {
+        "r2": 0.2958,
+        "pearson_r": 0.5469,
+        "rmse": 0.819,
+        "nll_bits": 1.759,
+        "epistatic_rmse": 1.1114,
+        "e1_dimer_rmse": 1.1604,
+        "e2_repress_rmse": 0.8977,
+        "rare_switch_rmse": 1.4283,
+        "cat_err_rate": 0.4273,
+        "q99_abs_err": 2.0772,
+        "vep_strong_rmse": 0.5702,
+        "vep_strong_r": 0.627,
+        "vep_epistatic_dimer_rmse": 1.3124,
+        "vep_epistatic_dimer_r": 0.5572,
+        "vep_weak_tail_rmse": 0.4414,
+        "vep_weak_tail_r": 0.4009,
+        "vep_decoy_rmse": 0.1625,
+        "vep_decoy_false_exceed_0p05": 0.5767,
+        "k_eff": 351,
+        "n_accepted_terms": 3,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 42.695,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_s": 234.855,
+        "term_names": [
+          "MinLoopSAN:rc|shift|p2",
+          "MinLoopSAN:rc|shift|p2",
+          "Fluid:PolygenicConv(F=32,wd=0.02)"
+        ]
+      },
+      "Kraft_FluidAuto": {
+        "r2": 0.2959,
+        "pearson_r": 0.5471,
+        "rmse": 0.8189,
+        "nll_bits": 1.7589,
+        "epistatic_rmse": 1.1125,
+        "e1_dimer_rmse": 1.1611,
+        "e2_repress_rmse": 0.9011,
+        "rare_switch_rmse": 1.4304,
+        "cat_err_rate": 0.428,
+        "q99_abs_err": 2.0501,
+        "vep_strong_rmse": 0.5685,
+        "vep_strong_r": 0.6306,
+        "vep_epistatic_dimer_rmse": 1.3131,
+        "vep_epistatic_dimer_r": 0.5541,
+        "vep_weak_tail_rmse": 0.4397,
+        "vep_weak_tail_r": 0.4073,
+        "vep_decoy_rmse": 0.1611,
+        "vep_decoy_false_exceed_0p05": 0.58,
+        "k_eff": 355,
+        "n_accepted_terms": 4,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 41.737,
+        "controller_action": "CONTINUE_PINGPONG",
+        "elapsed_s": 246.607,
+        "term_names": [
+          "MinLoopSAN:rc|shift|p2",
+          "MinLoopSAN:rc|shift|p2",
+          "HierL2_FQW(shift_flip|w1|max|identity)",
+          "Fluid:PolygenicConv(F=32,wd=0.02)"
+        ]
+      }
+    },
+    "itsa_deployment": {
+      "Kraft_CrystalOnly": {
+        "ood_shift": {
+          "frozen_r2": 0.1357,
+          "frozen_rmse": 1.4263,
+          "itsa_r2": 0.2844,
+          "itsa_rmse": 1.2978,
+          "n_promotions": 1,
+          "active_recal": true,
+          "final_scale": 1.606,
+          "final_offset": 0.585
+        },
+        "stationary_null_iid": {
+          "frozen_r2": 0.2941,
+          "frozen_rmse": 0.8576,
+          "itsa_r2": 0.2941,
+          "itsa_rmse": 0.8576,
+          "n_promotions": 0,
+          "active_recal": false,
+          "final_scale": 1.0,
+          "final_offset": 0.0
+        }
+      },
+      "Kraft_FluidConv": {
+        "ood_shift": {
+          "frozen_r2": 0.1662,
+          "frozen_rmse": 1.4009,
+          "itsa_r2": 0.3176,
+          "itsa_rmse": 1.2673,
+          "n_promotions": 1,
+          "active_recal": true,
+          "final_scale": 1.546,
+          "final_offset": 0.589
+        },
+        "stationary_null_iid": {
+          "frozen_r2": 0.3146,
+          "frozen_rmse": 0.845,
+          "itsa_r2": 0.3146,
+          "itsa_rmse": 0.845,
+          "n_promotions": 0,
+          "active_recal": false,
+          "final_scale": 1.0,
+          "final_offset": 0.0
+        }
+      },
+      "Kraft_FluidAuto": {
+        "ood_shift": {
+          "frozen_r2": 0.1651,
+          "frozen_rmse": 1.4018,
+          "itsa_r2": 0.3187,
+          "itsa_rmse": 1.2664,
+          "n_promotions": 1,
+          "active_recal": true,
+          "final_scale": 1.551,
+          "final_offset": 0.592
+        },
+        "stationary_null_iid": {
+          "frozen_r2": 0.3143,
+          "frozen_rmse": 0.8452,
+          "itsa_r2": 0.3145,
+          "itsa_rmse": 0.8451,
+          "n_promotions": 0,
+          "active_recal": false,
+          "final_scale": 1.0,
+          "final_offset": 0.0
+        }
+      }
+    },
+    "label_permuted_null": {
+      "Legacy_Router_Null": {
+        "n_accepted_terms": 0,
+        "fluid_unlocked": false
+      },
+      "Kraft_CrystalOnly_Null": {
+        "n_accepted_terms": 0,
+        "fluid_unlocked": false
+      },
+      "Kraft_FluidConv_Null": {
+        "n_accepted_terms": 0,
+        "fluid_unlocked": false
+      }
+    }
+  },
+  "track_a2_628pwm_scan": {
+    "models": {
+      "Additive_628Scan_Ridge": {
+        "r2": 0.3361,
+        "pearson_r": 0.58,
+        "rmse": 0.7952,
+        "nll_bits": 1.7165,
+        "epistatic_rmse": 1.1094,
+        "e1_dimer_rmse": 1.1523,
+        "e2_repress_rmse": 0.8956,
+        "rare_switch_rmse": 1.4476,
+        "cat_err_rate": 0.4097,
+        "q99_abs_err": 2.0461,
+        "k_eff": 628
+      },
+      "Legacy_Fixed_Epistatic": {
+        "r2": 0.46,
+        "pearson_r": 0.6784,
+        "rmse": 0.7172,
+        "nll_bits": 1.5675,
+        "epistatic_rmse": 0.9919,
+        "e1_dimer_rmse": 0.9875,
+        "e2_repress_rmse": 0.8661,
+        "rare_switch_rmse": 1.3408,
+        "cat_err_rate": 0.341,
+        "q99_abs_err": 2.0037,
+        "k_eff": 13,
+        "n_crystal_terms": 12,
+        "n_epistatic_terms": 5,
+        "n_decoy_fp": 2,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "elapsed_s": 56.14,
+        "terms": [
+          {
+            "round": 1,
+            "key": "('ppair', 6, 374)",
+            "gain_bits": 392.71,
+            "is_decoy": false
+          },
+          {
+            "round": 2,
+            "key": "('gpair', 401, 586)",
+            "gain_bits": 201.48,
+            "is_decoy": true
+          },
+          {
+            "round": 3,
+            "key": "('main', 412)",
+            "gain_bits": 144.86,
+            "is_decoy": false
+          },
+          {
+            "round": 4,
+            "key": "('gpair', 12, 13)",
+            "gain_bits": 122.45,
+            "is_decoy": false
+          },
+          {
+            "round": 5,
+            "key": "('main', 2)",
+            "gain_bits": 84.21,
+            "is_decoy": false
+          },
+          {
+            "round": 6,
+            "key": "('main', 0)",
+            "gain_bits": 65.59,
+            "is_decoy": false
+          },
+          {
+            "round": 7,
+            "key": "('main', 563)",
+            "gain_bits": 57.03,
+            "is_decoy": true
+          },
+          {
+            "round": 8,
+            "key": "('main', 455)",
+            "gain_bits": 42.82,
+            "is_decoy": false
+          },
+          {
+            "round": 9,
+            "key": "('main', 5)",
+            "gain_bits": 42.39,
+            "is_decoy": false
+          },
+          {
+            "round": 10,
+            "key": "('gpair', 34, 408)",
+            "gain_bits": 26.44,
+            "is_decoy": false
+          },
+          {
+            "round": 11,
+            "key": "('gpair', 34, 159)",
+            "gain_bits": 15.21,
+            "is_decoy": false
+          },
+          {
+            "round": 12,
+            "key": "('main', 11)",
+            "gain_bits": 15.02,
+            "is_decoy": false
+          }
+        ]
+      },
+      "Kraft_Crystal_Epistatic": {
+        "r2": 0.4436,
+        "pearson_r": 0.6662,
+        "rmse": 0.7279,
+        "nll_bits": 1.589,
+        "epistatic_rmse": 1.0197,
+        "e1_dimer_rmse": 0.9851,
+        "e2_repress_rmse": 0.9157,
+        "rare_switch_rmse": 1.4884,
+        "cat_err_rate": 0.3487,
+        "q99_abs_err": 2.089,
+        "k_eff": 10,
+        "n_crystal_terms": 9,
+        "n_epistatic_terms": 3,
+        "n_decoy_fp": 2,
+        "fluid_unlocked": false,
+        "fluid_gain_bits": 0.0,
+        "elapsed_s": 39.44,
+        "terms": [
+          {
+            "round": 1,
+            "key": "('ppair', 6, 374)",
+            "gain_bits": 392.71,
+            "is_decoy": false
+          },
+          {
+            "round": 2,
+            "key": "('gpair', 401, 586)",
+            "gain_bits": 201.48,
+            "is_decoy": true
+          },
+          {
+            "round": 3,
+            "key": "('main', 412)",
+            "gain_bits": 144.86,
+            "is_decoy": false
+          },
+          {
+            "round": 4,
+            "key": "('gpair', 12, 13)",
+            "gain_bits": 122.45,
+            "is_decoy": false
+          },
+          {
+            "round": 5,
+            "key": "('main', 2)",
+            "gain_bits": 84.21,
+            "is_decoy": false
+          },
+          {
+            "round": 6,
+            "key": "('main', 0)",
+            "gain_bits": 65.59,
+            "is_decoy": false
+          },
+          {
+            "round": 7,
+            "key": "('main', 563)",
+            "gain_bits": 57.03,
+            "is_decoy": true
+          },
+          {
+            "round": 8,
+            "key": "('main', 455)",
+            "gain_bits": 42.82,
+            "is_decoy": false
+          },
+          {
+            "round": 9,
+            "key": "('main', 5)",
+            "gain_bits": 42.39,
+            "is_decoy": false
+          }
+        ]
+      },
+      "Kraft_Crystal_Plus_FluidRidge": {
+        "r2": 0.4667,
+        "pearson_r": 0.6837,
+        "rmse": 0.7127,
+        "nll_bits": 1.5585,
+        "epistatic_rmse": 0.9866,
+        "e1_dimer_rmse": 0.9816,
+        "e2_repress_rmse": 0.86,
+        "rare_switch_rmse": 1.3307,
+        "cat_err_rate": 0.341,
+        "q99_abs_err": 1.9638,
+        "k_eff": 248,
+        "n_crystal_terms": 9,
+        "n_epistatic_terms": 3,
+        "n_decoy_fp": 2,
+        "fluid_unlocked": true,
+        "fluid_gain_bits": 52.95,
+        "elapsed_s": 51.62,
+        "terms": [
+          {
+            "round": 1,
+            "key": "('ppair', 6, 374)",
+            "gain_bits": 392.71,
+            "is_decoy": false
+          },
+          {
+            "round": 2,
+            "key": "('gpair', 401, 586)",
+            "gain_bits": 201.48,
+            "is_decoy": true
+          },
+          {
+            "round": 3,
+            "key": "('main', 412)",
+            "gain_bits": 144.86,
+            "is_decoy": false
+          },
+          {
+            "round": 4,
+            "key": "('gpair', 12, 13)",
+            "gain_bits": 122.45,
+            "is_decoy": false
+          },
+          {
+            "round": 5,
+            "key": "('main', 2)",
+            "gain_bits": 84.21,
+            "is_decoy": false
+          },
+          {
+            "round": 6,
+            "key": "('main', 0)",
+            "gain_bits": 65.59,
+            "is_decoy": false
+          },
+          {
+            "round": 7,
+            "key": "('main', 563)",
+            "gain_bits": 57.03,
+            "is_decoy": true
+          },
+          {
+            "round": 8,
+            "key": "('main', 455)",
+            "gain_bits": 42.82,
+            "is_decoy": false
+          },
+          {
+            "round": 9,
+            "key": "('main', 5)",
+            "gain_bits": 42.39,
+            "is_decoy": false
+          }
+        ]
+      }
+    },
+    "label_permuted_null": {
+      "Legacy_Fixed_Null": {
+        "n_crystal_terms": 0,
+        "n_decoy_fp": 0,
+        "fluid_unlocked": false
+      },
+      "Kraft_Crystal_Plus_FluidRidge_Null": {
+        "n_crystal_terms": 0,
+        "n_decoy_fp": 0,
+        "fluid_unlocked": false
+      }
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "benchmark": "Music_AutoseedGraph_Mozart_Haydn_PD",
+  "autoseed_graph_info": {
+    "autoseed_graph_loaded": true,
+    "fastmotifs_c_core": true,
+    "kmer_nd_available": true,
+    "path": "/home/agy/.gemini/antigravity-cli/scratch/autoseed_graph/autoseed_graph"
+  },
+  "composers": {
+    "Mozart": {
+      "n_train_phrases": 680,
+      "n_val_phrases": 206,
+      "n_test_phrases": 219,
+      "n_test_quartets": 6,
+      "models": {
+        "Unigram_Order0": {
+          "bpe": 3.6451,
+          "bits_per_phrase": 116.643,
+          "gain_vs_bigram_bpe": -0.2437,
+          "rare_stratum_bpe": 4.3233,
+          "cat_surprise_gt5": 0.0616,
+          "q99_bits": 5.8844,
+          "k_eff": 15,
+          "n_rules": 0
+        },
+        "Bigram_Order1_Ceiling": {
+          "bpe": 3.4014,
+          "bits_per_phrase": 108.844,
+          "gain_vs_bigram_bpe": 0.0,
+          "rare_stratum_bpe": 4.784,
+          "cat_surprise_gt5": 0.0682,
+          "q99_bits": 6.6301,
+          "k_eff": 240,
+          "n_rules": 0
+        },
+        "Causal_Neural_GRU_LM": {
+          "bpe": 3.2791,
+          "bits_per_phrase": 104.932,
+          "gain_vs_bigram_bpe": 0.1222,
+          "rare_stratum_bpe": 4.7048,
+          "cat_surprise_gt5": 0.1276,
+          "q99_bits": 6.9546,
+          "k_eff": 43688,
+          "n_rules": 0,
+          "elapsed_s": 2.24
+        },
+        "Autoseed_OneShot_Graph": {
+          "bpe": 3.3328,
+          "bits_per_phrase": 106.65,
+          "gain_vs_bigram_bpe": 0.0686,
+          "rare_stratum_bpe": 4.8247,
+          "cat_surprise_gt5": 0.1016,
+          "q99_bits": 6.8115,
+          "n_rules": 4,
+          "n_neg_rules": 0,
+          "k_eff": 244,
+          "model_bits": 1012.8,
+          "elapsed_s": 2.74,
+          "top_rules": [
+            {
+              "id": "period_copy_4",
+              "kind": "period_copy",
+              "theta": 0.502,
+              "desc": "THEMATIC ECHO period=4"
+            },
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 0.701,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 1.084,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "motif_copy_12",
+              "kind": "motif_copy",
+              "theta": 1.143,
+              "desc": "LEVEL-2 MOTIF_COPY return period=12"
+            }
+          ]
+        },
+        "Legacy_FixedGate_ASE": {
+          "bpe": 3.3067,
+          "bits_per_phrase": 105.815,
+          "gain_vs_bigram_bpe": 0.0947,
+          "rare_stratum_bpe": 4.7912,
+          "cat_surprise_gt5": 0.1063,
+          "q99_bits": 7.0395,
+          "n_rules": 18,
+          "n_neg_rules": 2,
+          "k_eff": 258,
+          "model_bits": 1197.7,
+          "elapsed_s": 77.53,
+          "top_rules": [
+            {
+              "id": "period_copy_4",
+              "kind": "period_copy",
+              "theta": 0.559,
+              "desc": "THEMATIC ECHO period=4"
+            },
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 0.684,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 0.834,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "motif_copy_12",
+              "kind": "motif_copy",
+              "theta": 0.786,
+              "desc": "LEVEL-2 MOTIF_COPY return period=12"
+            },
+            {
+              "id": "ng3_6_15_5_p",
+              "kind": "ngram3",
+              "theta": 2.39,
+              "desc": "3GRAM [leapDn_cons->phrase_rest]=>leapUp_cons (+)"
+            },
+            {
+              "id": "motif_copy_16",
+              "kind": "motif_copy",
+              "theta": 0.924,
+              "desc": "LEVEL-2 MOTIF_COPY return period=16"
+            },
+            {
+              "id": "ng3_12_2_13_p",
+              "kind": "ngram3",
+              "theta": 1.531,
+              "desc": "3GRAM [chrom_orn->stepDn_cons]=>cad_resol (+)"
+            },
+            {
+              "id": "ng3_3_2_4_p",
+              "kind": "ngram3",
+              "theta": 1.623,
+              "desc": "3GRAM [3rdUp_cons->stepDn_cons]=>3rdDn_cons (+)"
+            },
+            {
+              "id": "ng3_2_12_2_p",
+              "kind": "ngram3",
+              "theta": 1.079,
+              "desc": "3GRAM [stepDn_cons->chrom_orn]=>stepDn_cons (+)"
+            },
+            {
+              "id": "period_copy_12",
+              "kind": "period_copy",
+              "theta": 0.32,
+              "desc": "THEMATIC ECHO period=12"
+            }
+          ]
+        },
+        "Kraft_Autoseed_Crystal": {
+          "bpe": 3.3261,
+          "bits_per_phrase": 106.435,
+          "gain_vs_bigram_bpe": 0.0753,
+          "rare_stratum_bpe": 4.8099,
+          "cat_surprise_gt5": 0.0928,
+          "q99_bits": 6.8805,
+          "n_rules": 5,
+          "n_neg_rules": 0,
+          "k_eff": 245,
+          "model_bits": 1026.0,
+          "elapsed_s": 29.65,
+          "top_rules": [
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 1.147,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 1.065,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "motif_copy_12",
+              "kind": "motif_copy",
+              "theta": 1.116,
+              "desc": "LEVEL-2 MOTIF_COPY return period=12"
+            },
+            {
+              "id": "motif_copy_16",
+              "kind": "motif_copy",
+              "theta": 0.981,
+              "desc": "LEVEL-2 MOTIF_COPY return period=16"
+            },
+            {
+              "id": "ag_chn_L3L2_14_14_14_p",
+              "kind": "autoseed_graph_k3",
+              "theta": 1.378,
+              "desc": "AG3_CHAIN (-3:wide_leap -> -2:wide_leap)->wide_leap (+)"
+            }
+          ]
+        },
+        "Kraft_Crystal_Plus_FluidLM": {
+          "bpe": 3.3261,
+          "bits_per_phrase": 106.435,
+          "gain_vs_bigram_bpe": 0.0753,
+          "rare_stratum_bpe": 4.8099,
+          "cat_surprise_gt5": 0.0928,
+          "q99_bits": 6.8805,
+          "fluid_unlocked": false,
+          "fluid_gain_bits": 210.06,
+          "req_fluid_bits": 350.13,
+          "k_eff": 245,
+          "n_rules": 5,
+          "elapsed_s": 1.16
+        }
+      },
+      "itsa_deployment": {
+        "real_test_movements": {
+          "n_movements": 16,
+          "n_tokens": 7232,
+          "frozen_bpe": 3.2724,
+          "itsa_bpe": 3.1688,
+          "delta_bpe": -0.1036,
+          "frozen_cat_gt5": 0.0962,
+          "itsa_cat_gt5": 0.1192,
+          "frozen_q99": 6.9292,
+          "itsa_q99": 8.0609,
+          "adapt_rate": 0.75,
+          "mode_counts": {
+            "frozen": 4,
+            "crystal_recal": 1,
+            "fluid_shift": 11
+          }
+        },
+        "stationary_null_movements": {
+          "n_movements": 50,
+          "n_tokens": 12800,
+          "frozen_bpe": 3.36,
+          "itsa_bpe": 3.36,
+          "delta_bpe": 0.0,
+          "frozen_cat_gt5": 0.1094,
+          "itsa_cat_gt5": 0.1094,
+          "frozen_q99": 6.8086,
+          "itsa_q99": 6.8086,
+          "adapt_rate": 0.0,
+          "mode_counts": {
+            "frozen": 50,
+            "crystal_recal": 0,
+            "fluid_shift": 0
+          }
+        }
+      }
+    },
+    "Haydn": {
+      "n_train_phrases": 900,
+      "n_val_phrases": 300,
+      "n_test_phrases": 360,
+      "n_test_quartets": 10,
+      "models": {
+        "Unigram_Order0": {
+          "bpe": 3.7914,
+          "bits_per_phrase": 121.326,
+          "gain_vs_bigram_bpe": -0.2825,
+          "rare_stratum_bpe": 4.409,
+          "cat_surprise_gt5": 0.1361,
+          "q99_bits": 5.6862,
+          "k_eff": 15,
+          "n_rules": 0
+        },
+        "Bigram_Order1_Ceiling": {
+          "bpe": 3.509,
+          "bits_per_phrase": 112.286,
+          "gain_vs_bigram_bpe": 0.0,
+          "rare_stratum_bpe": 4.8718,
+          "cat_surprise_gt5": 0.1082,
+          "q99_bits": 6.4594,
+          "k_eff": 240,
+          "n_rules": 0
+        },
+        "Causal_Neural_GRU_LM": {
+          "bpe": 3.345,
+          "bits_per_phrase": 107.041,
+          "gain_vs_bigram_bpe": 0.1639,
+          "rare_stratum_bpe": 4.6717,
+          "cat_surprise_gt5": 0.1294,
+          "q99_bits": 7.2147,
+          "k_eff": 43688,
+          "n_rules": 0,
+          "elapsed_s": 1.07
+        },
+        "Autoseed_OneShot_Graph": {
+          "bpe": 3.4316,
+          "bits_per_phrase": 109.811,
+          "gain_vs_bigram_bpe": 0.0774,
+          "rare_stratum_bpe": 4.8465,
+          "cat_surprise_gt5": 0.1166,
+          "q99_bits": 6.7936,
+          "n_rules": 4,
+          "n_neg_rules": 0,
+          "k_eff": 244,
+          "model_bits": 1013.6,
+          "elapsed_s": 3.2,
+          "top_rules": [
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 0.803,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "period_copy_4",
+              "kind": "period_copy",
+              "theta": 0.489,
+              "desc": "THEMATIC ECHO period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 0.936,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "period_copy_8",
+              "kind": "period_copy",
+              "theta": 0.309,
+              "desc": "THEMATIC ECHO period=8"
+            }
+          ]
+        },
+        "Legacy_FixedGate_ASE": {
+          "bpe": 3.3969,
+          "bits_per_phrase": 108.699,
+          "gain_vs_bigram_bpe": 0.1121,
+          "rare_stratum_bpe": 4.8487,
+          "cat_surprise_gt5": 0.1229,
+          "q99_bits": 6.8541,
+          "n_rules": 20,
+          "n_neg_rules": 1,
+          "k_eff": 260,
+          "model_bits": 1228.1,
+          "elapsed_s": 58.89,
+          "top_rules": [
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 0.722,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "period_copy_4",
+              "kind": "period_copy",
+              "theta": 0.431,
+              "desc": "THEMATIC ECHO period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 0.84,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "period_copy_8",
+              "kind": "period_copy",
+              "theta": 0.255,
+              "desc": "THEMATIC ECHO period=8"
+            },
+            {
+              "id": "motif_copy_12",
+              "kind": "motif_copy",
+              "theta": 0.938,
+              "desc": "LEVEL-2 MOTIF_COPY return period=12"
+            },
+            {
+              "id": "motif_copy_16",
+              "kind": "motif_copy",
+              "theta": 0.838,
+              "desc": "LEVEL-2 MOTIF_COPY return period=16"
+            },
+            {
+              "id": "period_copy_12",
+              "kind": "period_copy",
+              "theta": 0.158,
+              "desc": "THEMATIC ECHO period=12"
+            },
+            {
+              "id": "period_copy_16",
+              "kind": "period_copy",
+              "theta": 0.166,
+              "desc": "THEMATIC ECHO period=16"
+            },
+            {
+              "id": "ng3_2_12_2_p",
+              "kind": "ngram3",
+              "theta": 1.42,
+              "desc": "3GRAM [stepDn_cons->chrom_orn]=>stepDn_cons (+)"
+            },
+            {
+              "id": "ng3_5_3_3_p",
+              "kind": "ngram3",
+              "theta": 1.931,
+              "desc": "3GRAM [leapUp_cons->3rdUp_cons]=>3rdUp_cons (+)"
+            }
+          ]
+        },
+        "Kraft_Autoseed_Crystal": {
+          "bpe": 3.3901,
+          "bits_per_phrase": 108.483,
+          "gain_vs_bigram_bpe": 0.1189,
+          "rare_stratum_bpe": 4.8571,
+          "cat_surprise_gt5": 0.1229,
+          "q99_bits": 6.9033,
+          "n_rules": 15,
+          "n_neg_rules": 1,
+          "k_eff": 255,
+          "model_bits": 1161.1,
+          "elapsed_s": 84.41,
+          "top_rules": [
+            {
+              "id": "motif_copy_4",
+              "kind": "motif_copy",
+              "theta": 0.704,
+              "desc": "LEVEL-2 MOTIF_COPY return period=4"
+            },
+            {
+              "id": "period_copy_4",
+              "kind": "period_copy",
+              "theta": 0.431,
+              "desc": "THEMATIC ECHO period=4"
+            },
+            {
+              "id": "motif_copy_8",
+              "kind": "motif_copy",
+              "theta": 0.834,
+              "desc": "LEVEL-2 MOTIF_COPY return period=8"
+            },
+            {
+              "id": "period_copy_8",
+              "kind": "period_copy",
+              "theta": 0.254,
+              "desc": "THEMATIC ECHO period=8"
+            },
+            {
+              "id": "motif_copy_12",
+              "kind": "motif_copy",
+              "theta": 0.923,
+              "desc": "LEVEL-2 MOTIF_COPY return period=12"
+            },
+            {
+              "id": "motif_copy_16",
+              "kind": "motif_copy",
+              "theta": 0.992,
+              "desc": "LEVEL-2 MOTIF_COPY return period=16"
+            },
+            {
+              "id": "period_copy_12",
+              "kind": "period_copy",
+              "theta": 0.172,
+              "desc": "THEMATIC ECHO period=12"
+            },
+            {
+              "id": "ng3_2_12_2_p",
+              "kind": "ngram3",
+              "theta": 1.424,
+              "desc": "3GRAM [stepDn_cons->chrom_orn]=>stepDn_cons (+)"
+            },
+            {
+              "id": "ag_tri_L4L2_15_15_15_p",
+              "kind": "autoseed_graph_k3",
+              "theta": 1.419,
+              "desc": "AG3_TRIAD (-4:phrase_rest & -2:phrase_rest)->phrase_rest (+)"
+            },
+            {
+              "id": "ng3_3_2_3_p",
+              "kind": "ngram3",
+              "theta": 1.491,
+              "desc": "3GRAM [3rdUp_cons->stepDn_cons]=>3rdUp_cons (+)"
+            }
+          ]
+        },
+        "Kraft_Crystal_Plus_FluidLM": {
+          "bpe": 3.3134,
+          "bits_per_phrase": 106.029,
+          "gain_vs_bigram_bpe": 0.1956,
+          "rare_stratum_bpe": 4.6588,
+          "cat_surprise_gt5": 0.1194,
+          "q99_bits": 7.1786,
+          "fluid_unlocked": true,
+          "fluid_gain_bits": 737.43,
+          "req_fluid_bits": 382.13,
+          "k_eff": 4676,
+          "n_rules": 15,
+          "elapsed_s": 0.76
+        }
+      },
+      "itsa_deployment": {
+        "real_test_movements": {
+          "n_movements": 33,
+          "n_tokens": 18912,
+          "frozen_bpe": 3.3027,
+          "itsa_bpe": 3.2188,
+          "delta_bpe": -0.0839,
+          "frozen_cat_gt5": 0.13,
+          "itsa_cat_gt5": 0.1509,
+          "frozen_q99": 7.2189,
+          "itsa_q99": 8.3351,
+          "adapt_rate": 0.9091,
+          "mode_counts": {
+            "frozen": 3,
+            "crystal_recal": 1,
+            "fluid_shift": 29
+          }
+        },
+        "stationary_null_movements": {
+          "n_movements": 50,
+          "n_tokens": 12800,
+          "frozen_bpe": 3.3006,
+          "itsa_bpe": 3.3006,
+          "delta_bpe": 0.0,
+          "frozen_cat_gt5": 0.1146,
+          "itsa_cat_gt5": 0.1146,
+          "frozen_q99": 6.8508,
+          "itsa_q99": 6.8508,
+          "adapt_rate": 0.0,
+          "mode_counts": {
+            "frozen": 50,
+            "crystal_recal": 0,
+            "fluid_shift": 0
+          }
+        }
+      }
+    }
+  },
+  "composer_attribution_test": {
+    "bigram_only_auroc": 0.61,
+    "kraft_crystal_auroc": 0.6215,
+    "n_mozart_test": 219,
+    "n_haydn_test": 360
+  },
+  "training_stationary_null_fwer": {
+    "legacy_fixed_fp_runs": 8,
+    "kraft_fp_runs": 0,
+    "legacy_total_fp_rules": 35,
+    "kraft_total_fp_rules": 0,
+    "n_trials": 10,
+    "legacy_fwer": 0.8,
+    "kraft_fwer": 0.0
+  }
+}
