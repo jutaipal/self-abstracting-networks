@@ -62,3 +62,40 @@ Reviewed:
 - **Exp 1D (Sweeps & Ablations):** Currently running (Noise `0.02/0.08/0.18` all `F1=1.00, rare=1.00`; Sample size `N=200` already `D_excessNLL=0.096b` vs `E_excessNLL=5.411b`).
 
 ---
+
+## 04:05–05:50 UTC — Benchmarks 2 & 3, Step 6 Follow-Up Experiments & Audits
+
+### Benchmark 1 Finalization (`bcb62f3`)
+- **Exp 1C-v2 (Exact Observational Equivalence & EIG Intervention, 5 seeds):** Confirmed `obs_MDL_gap = 0.000000b`, `obs_maxAUC(M_A) = 0.515`, `obs_maxAUC(M_B) = 0.541`. ASE proposed the exact decoupling intervention `do(c_A=0, c_B=1)` on `5/5` seeds (`EIG = 0.405b` vs `0.000b` observational), achieving true causal mechanism identification of **86.0% @1 → 88.1% @2 → 96.8% @4 → 99.9% @8 queries** vs **50.5%** observational sampling.
+- **Exp 1D (Sweeps & Ablations, 3 seeds):**
+  - Noise sweep (`0.02, 0.08, 0.18`): `F1 = 1.00`, `rare = 1.00`, `maxAUC = 0.508–0.525` across all noise levels.
+  - Sample-size sweep (`N = 200, 600, 1800`): ASE beat Transformer `E` by **56×–267×** in excess NLL (`0.096/0.012/0.003b` vs `5.411/3.345/0.801b`) while achieving `F1 = 0.96/1.00/1.00` and `rare = 1.00`.
+  - Complexity sweep (`K = 2, 4, 6`): `F1 = 1.00` across all complexities (`L(M) = 86.9b -> 131.4b -> 147.3b`).
+  - Ablations on `hierarchical_rare_exception`: removing two-sided residuals dropped negative-rule recall `1.00 -> 0.00` (`excessNLL = 0.201b`); removing fragmentation/specialisation dropped rare-exception recall `1.00 -> 0.00` (`excessNLL = 0.590b`).
+
+### Benchmark 2: Omniglot Handwriting (`c27bba5`, 3 alphabet-grouped seeds, strict image/stroke firewall)
+- **Diagnostic Pivot (Logged Failure → Fix):** Initial Gaussian-blur renderer (`ink_sigma=0.85`) let 2D CNN critics separate synthetic renders at `AUC = 1.000` purely from blur texture, and finite-difference L-BFGS took `~30s/fit`. Upgraded (`f94ec4a`) to supersampled crisp-nib rasterizer (`64×64 -> 32×32` bilinear downsample, dropping `Real vs Render(parsed_real)` ceiling to `0.598`) + vectorized analytical L-BFGS (`0.004s/fit`, 7,500× faster).
+- **3-Seed Results (16 train / 6 val / 8 held-out evaluation alphabets; zero strokes seen during discovery/selection):**
+  - `D_ASE` achieved lowest fresh independent `maxAUC` (`0.952 ± 0.007`, `neuralAUC = 0.949`) vs `A_BPL` (`0.956 ± 0.020`), `B_PixelMix` (`1.000`), `C_Autoseed2D` (`0.963 ± 0.009`), `D_no_neg` (`0.957 ± 0.008`), and `E_ConvVAE` (`1.000`, `MDL = 3.89M bits` vs ASE `107k bits`).
+  - Automatically discovered interpretable rules: `+2.56 connected junction hub`, `+2.10 cross_mid`, `+1.51 t_junction`, `-1.77 dot_tick`, `-1.92 S==6`, `-1.13 S==5`.
+  - **Post-hoc Hidden Human Stroke Recovery:** `count_MAE = 1.07` (`72.3%` within ±1 stroke, `35.4%` exact), `Chamfer = 2.25 px`, `stroke_IoU = 0.563`, `direction_agree = 86.1%` (`cos = +0.670`), `pairwise_order_concordance = 0.598` vs `0.513` random-order control.
+
+### Benchmark 3: Mozart & Haydn Public-Domain String Quartets (`29ecc8e`, 3 quartet-grouped seeds)
+- **Strict >=95-Year Provenance:** Mozart 82 mvts (100% Breitkopf & Härtel, 1881–1882); Haydn 182 mvts (100% 1772–1843 editions: Bremner, Pleyel, Offenbach, Richault, Trautwein; 27 Dover/Eulenburg movements excluded).
+- **3-Seed Results (8-cycle ASE):**
+  - Mozart: `D_ASE` beat `A` (preserved Track AC De Bruijn), `B` (Markov1), `C` (AutoseedNoRev), and `D_no_neg` on BOTH fresh `maxAUC` (`0.855 ± 0.017` vs `0.869 / 0.884 / 0.961 / 0.864`) AND Two-Part MDL (`29,217b`, `L=394b`, `16.7` rules vs `31,298 / 30,302 / 31,438 / 598,743b` for Transformer `E`).
+  - Haydn: `D_ASE` beat `A, B, C, D_no_neg` on ALL metrics (`maxAUC = 0.874` vs `0.896 / 0.904 / 0.967 / 0.885`, `testNLL = 112.33b`, `MDL = 40,897b`, `L=460b`, `19.7` rules).
+  - Transformer `E` achieved lower raw `maxAUC` (`0.734 / 0.746`) and `testNLL` (`108.89 / 109.61b`) at ~1,300× larger model description length (`570,496b`).
+  - Discovered musicological rules: multi-scale thematic returns (`period = 2, 4, 6, 8, 12, 16`), chromatic-ornament stepwise resolution (`[chrom_orn -> stepDn_cons] => stepDn_cons`), forbidden unresolved chromatic ornaments (`chrom_orn => phrase_rest`, `chrom_orn => wide_leap`), and merged phrase-boundary articulation (`MERGED phrase_rest|cad_resol => phrase_rest`).
+  - Composer-specific distinctions persisted (`mean AUROC = 0.661` vs `0.569` real single-phrase ceiling).
+
+### Step 6 Targeted Follow-Ups & Falsified Hypotheses
+- **6A (Stress-Test Ablations, 3 seeds):**
+  - *Compression (`interacting_dynamics`):* `D_full` achieved `F1 = 1.00, Precision = 1.00, rules = 6, L(M) = 141b` (pruning 2.7 superseded rules/run), whereas `D_no_compression` bloated to `9.0` rules (`L = 197b`, `Precision = 0.682`, `F1 = 0.807`).
+  - *Wildcard Merge (`merge_sibling_world`):* `D_with_merge` merged `(0,2)->3` and `(1,2)->3` on `3/3` seeds (`rules = 2`, `L = 65b`, `-30b` total MDL vs `D_no_compression` `rules = 4`, `L = 93b`).
+  - *Escalation (`distal_escalation_test` — honest negative):* `D0_MLP` took full flattened 128D sequences (`init_AUC = 0.977`), so it was NOT blind to lag-7/period-8; demonstrating genuine adversary blindness requires a strictly local/linear `D0` on higher-order parity/XOR.
+- **6B (Omniglot v2 Coordinate-Space Norm — Falsified Hypothesis):** Removing `_normalize_rendered_canvas` bitmap resampling broke the anti-aliasing match to real 105→32 downsampled PNGs, worsening renderer ceiling `0.598 -> 1.000` and `D_ASE_v2` `maxAUC` `0.952 -> 0.986`. Preserved v1 as superior; isolated remaining Omniglot wall to stroke-curve expressiveness.
+- **6C (16-Cycle Extended Music ASE + 8-Phrase Passage Attribution, 2 seeds):** Extending to 16 cycles dropped fresh neural AUROC further to `0.644` (Haydn Seed 601, `28` rules, `L=609b`) and `0.686` (Mozart Seed 603, `18` rules, `L=421b`, exercising all 5 lifecycle ops), while 8-phrase passage composer persistence reached **`NN = 0.851–0.927`, `LR = 0.879–0.933`** (tracking real held-out Mozart-vs-Haydn passage ceiling `NN = 0.759–0.896`).
+
+### Computational Costs Summary
+- Total wall-clock GPU+CPU runtime across all suites: **~2.75 hours** on 1× RTX 3060 (12 GB VRAM) + 4 CPU threads (`Synthetic: 66 min`, `Exact Obs-Equiv: 1 min`, `Omniglot v1: 10 min`, `Music 8c: 33 min`, `Follow-ups 6A/6B/6C: 48 min`, unit tests & plotting: `< 2 min`). Zero cloud/purchased compute; `main` branch completely untouched.

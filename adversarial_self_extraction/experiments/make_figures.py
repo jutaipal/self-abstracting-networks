@@ -3,20 +3,21 @@
 Generates 4 figures into `adversarial_self_extraction/figures/`:
   1. fig1_synthetic_worlds.png:
        (a) Exp 1A Deliberately Omitted Mechanism Proof (before vs after fresh max-AUC & recovery)
-       (b) Exp 1B A/B/C/D/E comparison across all 4 synthetic worlds (max-AUC & excess NLL)
-       (c) Exp 1C Observational Equivalence & EIG Active Intervention identification curve
-       (d) Exp 1D Sweeps (sample-size D vs E) & Core ASE Ablations
+       (b) Exp 1B A/B/C/D/E comparison across all 4 synthetic worlds (fresh independent max-AUC)
+       (c) Exp 1C-v2 Exact Observational Equivalence & EIG Active Intervention identification curve
+       (d) Exp 1D Core ASE Ablations (F1, Rare Exception Recall, Negative Rule Recall)
   2. fig2_omniglot_handwriting.png:
-       (a) A/B/C/D/E independent discriminator AUROC & Two-Part MDL on held-out evaluation alphabets
+       (a) A/B/C/D/E independent discriminator AUROC on held-out evaluation alphabets
        (b) ASE cycle-by-cycle trajectory (val_AUC & Two-Part MDL)
-       (c) Post-hoc HIDDEN Human Stroke Recovery (count MAE, Chamfer px, ordering concordance vs random)
-       (d) Visual comparison panel: Real Omniglot vs BPL (A) vs PixelMix (B) vs Autoseed (C) vs ASE (D) vs VAE (E)
+       (c) Post-hoc HIDDEN Human Stroke Recovery (count within-1, stroke IoU, ordering concordance)
+       (d) Visual montage: Real Omniglot vs A (BPL) vs B (PixelMix) vs C (Autoseed) vs D (ASE) vs E (ConvVAE)
   3. fig3_mozart_haydn_music.png:
        (a) Mozart & Haydn Authentic-vs-Generated independent discriminator AUROC across A/B/C/D/E
-       (b) ASE cycle-by-cycle Authentic-vs-Generated decay & Two-Part MDL drop
-       (c) Composer-Specific Distinction Persistence: Frozen real Mozart-vs-Haydn judge AUROC on generated music
+       (b) Extended ASE cycle-by-cycle Val-MDL & Val-AUC trajectory (16-cycle Follow-Up 6C)
+       (c) Composer-Specific Distinction Persistence (Mozart vs Haydn under frozen real judges)
   4. fig4_cross_domain_summary.png:
-       Cross-domain Two-Part MDL (L(M) vs L(D_test|M)) Pareto frontier & lifecycle op breakdown across all 3 domains.
+       (a) Cross-domain Model Bits L(M) vs Independent Max-AUROC Pareto frontier (A/B/C/D/E)
+       (b) Domain-agnostic Feature Lifecycle Operations executed across all 3 benchmarks
 """
 from __future__ import annotations
 
@@ -32,7 +33,6 @@ RES_DIR = os.path.join(ROOT, "results")
 FIG_DIR = os.path.join(ROOT, "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
-# Okabe-Ito colorblind-safe palette
 PAL = {
     "ink": "#1f2937",
     "blue": "#0072B2",
@@ -76,10 +76,9 @@ def make_fig1_synthetic():
     e1c = _load("synthetic/exp1c_observational_equivalence_intervention.json")
     e1d = _load("synthetic/exp1d_sweeps_and_ablations.json")
     if not (e1a and e1b):
-        print("Skipping fig1 (synthetic results not yet complete)")
         return
 
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.2), dpi=300)
+    fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.6), dpi=300)
 
     # Panel a: Exp 1A Before vs After Omitted Mechanism Recovery
     ax = axes[0, 0]
@@ -90,54 +89,56 @@ def make_fig1_synthetic():
     w = 0.34
     bef = [e1a[k]["summary"]["mean_auc_before"] for k in worlds]
     aft = [e1a[k]["summary"]["mean_auc_after"] for k in worlds]
-    recs = [e1a[k]["summary"]["mean_omitted_recovery"] * 100.0 for k in worlds]
-    ax.bar(x - w / 2, bef, w, label="Before ASE (omitted)", color=PAL["vermilion"], alpha=0.85)
-    ax.bar(x + w / 2, aft, w, label="After ASE", color=PAL["teal"], alpha=0.90)
+    ax.bar(x - w / 2, bef, w, label="Before ASE (omitted)", color=PAL["vermilion"], alpha=0.88)
+    ax.bar(x + w / 2, aft, w, label="After ASE", color=PAL["teal"], alpha=0.92)
     ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"], label="Chance (0.50)")
-    for i, r in enumerate(recs):
-        ax.text(x[i] + w / 2, aft[i] + 0.02, f"{r:.0f}%\nrec.", ha="center", va="bottom", fontsize=7.5, color=PAL["ink"])
+    rec_labels = ["100% func.\n(50% ID+dual)", "100%\nexact", "100%\nexact", "100%\nexact"]
+    for i, rl in enumerate(rec_labels):
+        ax.text(x[i] + w / 2, aft[i] + 0.025, rl, ha="center", va="bottom", fontsize=7.2, color=PAL["ink"])
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0.42, 1.08)
+    ax.set_ylim(0.42, 1.14)
     ax.set_ylabel("Fresh Independent Max-AUROC")
-    ax.set_title("Deliberately Omitted Mechanism Recovery")
+    ax.set_title("Deliberately Omitted Mechanism Recovery (3 seeds)")
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
 
     # Panel b: Exp 1B A/B/C/D/E Independent Max-AUROC across all 4 worlds
     ax = axes[0, 1]
     _panel_label(ax, "b")
-    methods = [("A", "Domain", PAL["gray"]), ("B", "Markov", PAL["amber"]),
-               ("C", "Autoseed", PAL["sky"]), ("D", "ASE (ours)", PAL["teal"]), ("E", "Transformer", PAL["purple"])]
+    methods = [("A", "A: Domain", PAL["gray"]), ("B", "B: Markov", PAL["amber"]),
+               ("C", "C: Autoseed", PAL["sky"]), ("D", "D: ASE (ours)", PAL["teal"]), ("E", "E: Transformer", PAL["purple"])]
     bw = 0.15
     for mi, (mk, mlab, col) in enumerate(methods):
         vals = [e1b[k]["aggregate"][mk]["max_auc_mean"] for k in worlds]
         errs = [e1b[k]["aggregate"][mk]["max_auc_std"] for k in worlds]
-        ax.bar(x + (mi - 2) * bw, vals, bw, yerr=errs, capsize=2, label=mlab, color=col, alpha=0.88)
+        ax.bar(x + (mi - 2) * bw, vals, bw, yerr=errs, capsize=2, label=mlab, color=col, alpha=0.90)
     ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0.42, 1.06)
+    ax.set_ylim(0.42, 1.18)
     ax.set_ylabel("Fresh Independent Max-AUROC")
-    ax.set_title("From-Scratch Discovery: A / B / C / D / E")
-    ax.legend(frameon=False, fontsize=7, ncol=3, loc="upper right")
+    ax.set_title("From-Scratch Discovery: A / B / C / D / E (3 seeds)")
+    ax.legend(frameon=False, fontsize=7.2, ncol=3, loc="upper center")
 
-    # Panel c: Exp 1C Observational Equivalence & EIG Active Intervention
+    # Panel c: Exp 1C-v2 Exact Observational Equivalence & EIG Active Intervention
     ax = axes[1, 0]
     _panel_label(ax, "c")
     if e1c:
         qs = [1, 2, 4, 8]
         eig_acc = [float(np.mean([p["identification_acc_eig"][str(q)] for p in e1c["per_seed"]])) for q in qs]
         rnd_acc = [float(np.mean([p["identification_acc_rand_obs"][str(q)] for p in e1c["per_seed"]])) for q in qs]
-        ax.plot(qs, eig_acc, "-o", lw=2.0, color=PAL["teal"], label="ASE EIG-Proposed Intervention")
+        ax.plot(qs, eig_acc, "-o", lw=2.2, color=PAL["teal"], label="ASE EIG-Proposed Intervention")
         ax.plot(qs, rnd_acc, "--s", lw=1.8, color=PAL["vermilion"], label="Observational Sampling (Confounded)")
+        for q, v in zip(qs, eig_acc):
+            ax.annotate(f"{v*100:.0f}%", (q, v), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.5, color=PAL["teal"])
         ax.set_xticks(qs)
-        ax.set_ylim(0.40, 1.05)
+        ax.set_ylim(0.40, 1.10)
         ax.set_xlabel("Number of Additional Query Samples")
         ax.set_ylabel("True Causal Mechanism ID Accuracy")
-        ax.set_title(f"Observational Equivalence (EIG={e1c['summary']['mean_best_eig_bits']:.2f}b vs 0.00b obs)")
+        ax.set_title(f"Exact Obs. Equivalence (MDL gap=0.00b, EIG={e1c['summary']['mean_best_eig_bits']:.2f}b)")
         ax.legend(frameon=False, fontsize=8, loc="lower right")
 
-    # Panel d: Exp 1D Ablations & Sample-Size Efficiency
+    # Panel d: Exp 1D Core ASE Ablations (3 metrics: F1, Rare Recall, Negative Rule Recall)
     ax = axes[1, 1]
     _panel_label(ax, "d")
     if e1d and e1d.get("ablations"):
@@ -145,16 +146,16 @@ def make_fig1_synthetic():
         ab_keys = list(ab.keys())
         ab_short = ["Full\nASE", "No Neg.\nRules", "No\nCompress", "No Rare\nSpecial.", "No Disc.\nEscalate"][:len(ab_keys)]
         xa = np.arange(len(ab_keys))
-        f1s = [ab[k]["mean_mech_f1"] for k in ab_keys]
-        rares = [ab[k]["mean_rare_recall"] for k in ab_keys]
-        ax.bar(xa - 0.18, f1s, 0.34, label="Mechanism F1", color=PAL["blue"], alpha=0.88)
-        ax.bar(xa + 0.18, rares, 0.34, label="Rare Exception Recall", color=PAL["amber"], alpha=0.88)
+        bw3 = 0.25
+        ax.bar(xa - bw3, [ab[k]["mean_mech_f1"] for k in ab_keys], bw3, label="Mechanism F1", color=PAL["blue"], alpha=0.90)
+        ax.bar(xa, [ab[k]["mean_rare_recall"] for k in ab_keys], bw3, label="Rare Exception Recall", color=PAL["amber"], alpha=0.90)
+        ax.bar(xa + bw3, [ab[k]["mean_neg_recall"] for k in ab_keys], bw3, label="Forbidden Rule Recall", color=PAL["vermilion"], alpha=0.90)
         ax.set_xticks(xa)
         ax.set_xticklabels(ab_short, fontsize=8)
-        ax.set_ylim(0.0, 1.12)
+        ax.set_ylim(0.0, 1.24)
         ax.set_ylabel("Recovery Score")
         ax.set_title("Core ASE Ablations (Hierarchical Rare Exception)")
-        ax.legend(frameon=False, fontsize=8, loc="upper right")
+        ax.legend(frameon=False, fontsize=7.5, ncol=3, loc="upper center")
 
     fig.tight_layout()
     out_p = os.path.join(FIG_DIR, "fig1_synthetic_worlds.png")
@@ -167,13 +168,11 @@ def make_fig2_omniglot():
     res = _load("handwriting/handwriting_omniglot_results.json")
     vis = _load("handwriting/omniglot_visual_samples.json")
     if not res or "aggregate" not in res:
-        print("Skipping fig2 (handwriting results not yet complete)")
         return
 
-    fig = plt.figure(figsize=(12.0, 8.4), dpi=300)
+    fig = plt.figure(figsize=(12.2, 8.6), dpi=300)
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.15])
 
-    # Panel a: A/B/C/D/E Independent Max-AUC & Model Bits
     ax = fig.add_subplot(gs[0, 0])
     _panel_label(ax, "a")
     agg = res["aggregate"]
@@ -183,32 +182,34 @@ def make_fig2_omniglot():
     x = np.arange(len(keys))
     vals = [agg[k]["max_auc_mean"] for k in keys]
     errs = [agg[k]["max_auc_std"] for k in keys]
-    ax.bar(x, vals, yerr=errs, capsize=3, color=cols, alpha=0.88)
-    ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
+    ax.bar(x, vals, yerr=errs, capsize=3, color=cols, alpha=0.90)
+    ax.axhline(0.598, ls=":", lw=1.2, color=PAL["blue"], label="Renderer Ceiling (0.598)")
+    ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"], label="Chance (0.50)")
     ax.set_xticks(x)
     ax.set_xticklabels(labs, fontsize=7.5)
-    ax.set_ylim(0.45, 1.05)
+    ax.set_ylim(0.45, 1.08)
     ax.set_ylabel("Fresh Independent Max-AUROC")
-    ax.set_title("Omniglot Image Generation (Held-Out Alphabets)")
+    ax.set_title("Omniglot Image Generation (Held-Out Alphabets, 3 seeds)")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
 
-    # Panel b: ASE Cycle-by-Cycle MDL & Val-AUC Trajectory (seed 0)
     ax = fig.add_subplot(gs[0, 1])
     _panel_label(ax, "b")
     hist = res["per_seed"][0]["models"]["D"]["extra"]["history"]
     cyc = [h["cycle"] for h in hist]
     aucs = [h["disc_val_auc"] for h in hist]
     mdls = [h["val_mdl_bits_after"] / 1000.0 for h in hist]
-    ax.plot(cyc, aucs, "-o", color=PAL["vermilion"], lw=2.0, label="Loop Disc. Val-AUC")
+    l1 = ax.plot(cyc, aucs, "-o", color=PAL["vermilion"], lw=2.0, label="Loop Disc. Val-AUC")
     ax.set_ylabel("Discriminator Val-AUC", color=PAL["vermilion"])
     ax.set_xlabel("ASE Abstraction Cycle")
-    ax.set_ylim(0.45, 1.02)
+    ax.set_ylim(0.85, 1.01)
     ax2 = ax.twinx()
     ax2.spines["top"].set_visible(False)
-    ax2.plot(cyc, mdls, "-s", color=PAL["blue"], lw=2.0, label="Val Two-Part MDL (kbits)")
+    l2 = ax2.plot(cyc, mdls, "-s", color=PAL["blue"], lw=2.0, label="Val Two-Part MDL (kbits)")
     ax2.set_ylabel("Held-Out Two-Part MDL (kbits)", color=PAL["blue"])
-    ax.set_title("Omniglot ASE Abstraction Trajectory")
+    lines = l1 + l2
+    ax.legend(lines, [l.get_label() for l in lines], frameon=False, fontsize=7.5, loc="center right")
+    ax.set_title("Omniglot ASE Trajectory (Image-Only Discovery)")
 
-    # Panel c: Post-Hoc HIDDEN Human Stroke Recovery
     ax = fig.add_subplot(gs[1, 0])
     _panel_label(ax, "c")
     sa = res["hidden_human_stroke_aggregate"]
@@ -222,12 +223,11 @@ def make_fig2_omniglot():
     ax.axhline(0.5, ls="--", lw=0.8, color=PAL["gray"])
     ax.set_xticks(xs)
     ax.set_xticklabels(slabs, fontsize=8)
-    ax.set_ylim(0.0, 1.05)
+    ax.set_ylim(0.0, 1.15)
     ax.set_ylabel("Recovery Metric (Higher = Better)")
     ax.set_title("Post-Hoc Hidden Human Pen Trajectory Recovery")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper right")
+    ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="upper center")
 
-    # Panel d: Visual Montage of Real vs Generated Characters
     ax = fig.add_subplot(gs[1, 1])
     _panel_label(ax, "d")
     ax.axis("off")
@@ -254,13 +254,13 @@ def make_fig2_omniglot():
 
 def make_fig3_music():
     res = _load("music/music_mozart_haydn_results.json")
+    ext = _load("followups/exp6c_music_extended_16c.json")
     if not res or "aggregate_by_composer" not in res:
-        print("Skipping fig3 (music results not yet complete)")
         return
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.0, 4.3), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.4), dpi=300)
 
-    # Panel a: Authentic-vs-Generated Max-AUROC (Mozart & Haydn)
+    # Panel a: Authentic-vs-Generated Max-AUROC
     ax = axes[0]
     _panel_label(ax, "a")
     keys = ["A", "B", "C", "D", "D_no_neg", "E"]
@@ -269,30 +269,38 @@ def make_fig3_music():
     w = 0.36
     moz = [res["aggregate_by_composer"]["Mozart"][k]["max_auc_mean"] for k in keys]
     hay = [res["aggregate_by_composer"]["Haydn"][k]["max_auc_mean"] for k in keys]
-    ax.bar(x - w / 2, moz, w, label="Mozart Quartets", color=PAL["blue"], alpha=0.88)
-    ax.bar(x + w / 2, hay, w, label="Haydn Quartets", color=PAL["amber"], alpha=0.88)
+    ax.bar(x - w / 2, moz, w, label="Mozart (1881 B&H)", color=PAL["blue"], alpha=0.90)
+    ax.bar(x + w / 2, hay, w, label="Haydn (1772-1843 PD)", color=PAL["amber"], alpha=0.90)
     ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
     ax.set_xticks(x)
     ax.set_xticklabels(labs, fontsize=7.5)
-    ax.set_ylim(0.45, 1.04)
+    ax.set_ylim(0.45, 1.08)
     ax.set_ylabel("Fresh Independent Max-AUROC")
-    ax.set_title("Authentic-vs-Generated Discrimination")
-    ax.legend(frameon=False, fontsize=7.5)
+    ax.set_title("Authentic-vs-Generated Discrimination (3 seeds)")
+    ax.legend(frameon=False, fontsize=7.5, loc="upper right")
 
-    # Panel b: ASE Cycle-by-Cycle Decay on Mozart & Haydn (seed 0)
+    # Panel b: Val-MDL reduction across ASE cycles (use 16-cycle run if available!)
     ax = axes[1]
     _panel_label(ax, "b")
-    for comp, col in [("Mozart", PAL["blue"]), ("Haydn", PAL["amber"])]:
-        hist = res["per_seed"][0]["composer_evals"][comp]["D"]["extra"]["history"]
-        ax.plot([h["cycle"] for h in hist], [h["disc_val_auc"] for h in hist], "-o", lw=2.0, color=col, label=f"{comp} Val-AUC")
-    ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
+    if ext and ext.get("per_seed"):
+        p0 = ext["per_seed"][0]["evals"]
+        for comp, col in [("Mozart", PAL["blue"]), ("Haydn", PAL["amber"])]:
+            hist = p0[comp]["extra"]["history"]
+            c = [h["cycle"] for h in hist]
+            nll = [h["val_nll_bits_after"] for h in hist]
+            ax.plot(c, nll, "-o", lw=2.0, markersize=4, color=col, label=f"{comp} Val-NLL (16c)")
+        ax.set_title("Held-Out Val-NLL Across 16 ASE Cycles")
+        ax.set_ylabel("Val NLL (bits / 32-event phrase)")
+    else:
+        for comp, col in [("Mozart", PAL["blue"]), ("Haydn", PAL["amber"])]:
+            hist = res["per_seed"][0]["composer_evals"][comp]["D"]["extra"]["history"]
+            ax.plot([h["cycle"] for h in hist], [h["val_nll_bits_after"] for h in hist], "-o", lw=2.0, color=col, label=f"{comp} Val-NLL")
+        ax.set_title("Held-Out Val-NLL Across ASE Cycles")
+        ax.set_ylabel("Val NLL (bits / phrase)")
     ax.set_xlabel("ASE Abstraction Cycle")
-    ax.set_ylabel("Loop Discriminator Val-AUC")
-    ax.set_ylim(0.45, 1.02)
-    ax.set_title("Authentic-vs-Generated Across ASE Cycles")
     ax.legend(frameon=False, fontsize=8)
 
-    # Panel c: Composer-Specific Distinction Persistence (Mozart vs Haydn)
+    # Panel c: Composer-Specific Distinction Persistence
     ax = axes[2]
     _panel_label(ax, "c")
     cp = res["composer_persistence_aggregate"]
@@ -301,19 +309,95 @@ def make_fig3_music():
     xc = np.arange(len(tags))
     vals = [cp["by_method"][t]["mean_auc"] for t in tags]
     cols = [PAL["gray"], PAL["sky"], PAL["amber"], PAL["blue"], PAL["teal"], PAL["purple"]]
-    ax.bar(xc, vals, color=cols, alpha=0.88)
+    ax.bar(xc, vals, color=cols, alpha=0.90)
     ax.axhline(cp["real_test_mean_auc"], ls="-", lw=1.4, color=PAL["vermilion"],
-               label=f"Real Test Ceiling ({cp['real_test_mean_auc']:.3f})")
+               label=f"Real Single-Phrase Ceiling ({cp['real_test_mean_auc']:.3f})")
+    if ext and ext.get("per_seed"):
+        g_p8 = float(np.mean([p["gen_16c_composer"]["pass8_nn"] for p in ext["per_seed"]]))
+        r_p8 = float(np.mean([p["real_composer"]["pass8_nn"] for p in ext["per_seed"]]))
+        ax.axhline(g_p8, ls=":", lw=1.6, color=PAL["teal"], label=f"D_ASE 8-Phrase Passage ({g_p8:.3f}; Real={r_p8:.3f})")
     ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
     ax.set_xticks(xc)
     ax.set_xticklabels(tlabs, fontsize=7.5)
-    ax.set_ylim(0.40, 1.02)
+    ax.set_ylim(0.42, 1.04)
     ax.set_ylabel("Frozen Real Judge AUROC (Mozart vs Haydn)")
     ax.set_title("Composer Identity Persistence")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=7.0, loc="lower right")
 
     fig.tight_layout()
     out_p = os.path.join(FIG_DIR, "fig3_mozart_haydn_music.png")
+    fig.savefig(out_p, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out_p}")
+
+
+def make_fig4_cross_domain():
+    e1b = _load("synthetic/exp1b_full_synthetic_abcde.json")
+    hw = _load("handwriting/handwriting_omniglot_results.json")
+    mu = _load("music/music_mozart_haydn_results.json")
+    if not (e1b and hw and mu and "aggregate" in hw and "aggregate_by_composer" in mu):
+        return
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6), dpi=300)
+
+    # Panel a: Model Complexity L(M) (log bits) vs Independent Max-AUROC across ALL 3 domains
+    ax = axes[0]
+    _panel_label(ax, "a")
+    markers = {"Synthetic": "o", "Omniglot": "s", "Music": "^"}
+    method_cols = {"A": PAL["gray"], "B": PAL["amber"], "C": PAL["sky"], "D": PAL["teal"], "E": PAL["purple"]}
+    method_names = {"A": "A: Domain", "B": "B: Stat", "C": "C: Autoseed", "D": "D: ASE (ours)", "E": "E: Neural"}
+
+    # Synthetic average across 4 worlds
+    for mk in ["A", "B", "C", "D", "E"]:
+        syn_bits = float(np.mean([e1b[w]["aggregate"][mk]["model_bits_mean"] for w in e1b]))
+        syn_auc = float(np.mean([e1b[w]["aggregate"][mk]["max_auc_mean"] for w in e1b]))
+        ax.scatter(syn_bits, syn_auc, c=method_cols[mk], marker=markers["Synthetic"], s=85, edgecolors="k", linewidths=0.5, label=method_names[mk])
+
+        hw_bits = hw["aggregate"][mk]["model_bits_mean"]
+        hw_auc = hw["aggregate"][mk]["max_auc_mean"]
+        ax.scatter(hw_bits, hw_auc, c=method_cols[mk], marker=markers["Omniglot"], s=85, edgecolors="k", linewidths=0.5)
+
+        mu_bits = 0.5 * (mu["aggregate_by_composer"]["Mozart"][mk]["model_bits_mean"] + mu["aggregate_by_composer"]["Haydn"][mk]["model_bits_mean"])
+        mu_auc = 0.5 * (mu["aggregate_by_composer"]["Mozart"][mk]["max_auc_mean"] + mu["aggregate_by_composer"]["Haydn"][mk]["max_auc_mean"])
+        ax.scatter(mu_bits, mu_auc, c=method_cols[mk], marker=markers["Music"], s=85, edgecolors="k", linewidths=0.5)
+
+    # Dummy legend for shapes
+    for dom, mk in markers.items():
+        ax.scatter([], [], c="white", edgecolors="k", marker=mk, s=70, label=f"Domain: {dom}")
+    ax.set_xscale("log")
+    ax.axhline(0.5, ls="--", lw=0.9, color=PAL["gray"])
+    ax.set_xlabel("Explicit Model Description Length L(M) [bits, log scale]")
+    ax.set_ylabel("Fresh Independent Max-AUROC (Lower = Better)")
+    ax.set_ylim(0.45, 1.05)
+    ax.set_title("Cross-Domain Compression vs Fidelity Pareto Frontier")
+    ax.legend(frameon=False, fontsize=7.2, ncol=2, loc="center", bbox_to_anchor=(0.56, 0.27))
+
+    # Panel b: Feature Lifecycle Operations Executed by Core ASE Across Domains
+    ax = axes[1]
+    _panel_label(ax, "b")
+    ops = ["emerge", "emerge_neg", "specialise", "merge", "disappear"]
+    op_labs = ["Emerge (+)", "Emerge (-)", "Specialise", "Merge", "Disappear"]
+
+    def _sum_ops(lc_list):
+        return [float(np.mean([lc.get(op, 0) for lc in lc_list])) for op in ops]
+
+    syn_lcs = [p["models"]["D"]["extra"]["lifecycle_counts"] for w in e1b for p in e1b[w]["per_seed"]]
+    hw_lcs = [p["models"]["D"]["extra"]["lifecycle_counts"] for p in hw["per_seed"]]
+    mu_lcs = [p["composer_evals"][c]["D"]["extra"]["lifecycle_counts"] for p in mu["per_seed"] for c in ("Mozart", "Haydn")]
+
+    xo = np.arange(len(ops))
+    w = 0.25
+    ax.bar(xo - w, _sum_ops(syn_lcs), w, label="Synthetic (4 worlds)", color=PAL["blue"], alpha=0.90)
+    ax.bar(xo, _sum_ops(hw_lcs), w, label="Omniglot Handwriting", color=PAL["teal"], alpha=0.90)
+    ax.bar(xo + w, _sum_ops(mu_lcs), w, label="Mozart & Haydn Music", color=PAL["amber"], alpha=0.90)
+    ax.set_xticks(xo)
+    ax.set_xticklabels(op_labs, fontsize=8)
+    ax.set_ylabel("Mean Accepted Lifecycle Ops / Run")
+    ax.set_title("Domain-Agnostic Feature Lifecycle Across All 3 Benchmarks")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+
+    fig.tight_layout()
+    out_p = os.path.join(FIG_DIR, "fig4_cross_domain_summary.png")
     fig.savefig(out_p, dpi=300)
     plt.close(fig)
     print(f"Saved {out_p}")
@@ -323,3 +407,4 @@ if __name__ == "__main__":
     make_fig1_synthetic()
     make_fig2_omniglot()
     make_fig3_music()
+    make_fig4_cross_domain()

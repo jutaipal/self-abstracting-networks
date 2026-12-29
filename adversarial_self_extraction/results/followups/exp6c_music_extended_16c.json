@@ -1,0 +1,2808 @@
+{
+  "per_seed": [
+    {
+      "seed": 601,
+      "real_composer": {
+        "phrase_nn": 0.6845269097222223,
+        "pass8_nn": 0.8963888888888888,
+        "pass8_lr": 0.7884722222222222
+      },
+      "gen_16c_composer": {
+        "phrase_nn": 0.65947265625,
+        "pass8_nn": 0.8512499999999998,
+        "pass8_lr": 0.9327777777777778
+      },
+      "evals": {
+        "Mozart": {
+          "model_name": "D_ASE_16c_Mozart",
+          "n_rules": 15,
+          "model_bits": 361.0,
+          "test_mean_nll_bits": 108.16613346778888,
+          "test_total_nll_bits": 27690.530167753954,
+          "test_total_mdl_bits": 28051.530167753954,
+          "fit_wall_seconds": 305.8813322549686,
+          "eval_wall_seconds": 6.863864576909691,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet1D",
+              "auc": 0.7435302734375,
+              "auc_ci95": [
+                0.6945121765136719,
+                0.7873485565185547
+              ],
+              "acc": 0.685546875,
+              "brier": 0.20521921325802506,
+              "logloss": 0.5976295942634109
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_TransformerConv1D",
+              "auc": 0.726104736328125,
+              "auc_ci95": [
+                0.6852386474609375,
+                0.7593212127685547
+              ],
+              "acc": 0.6484375,
+              "brier": 0.214233675548334,
+              "logloss": 0.6175532601718525
+            },
+            "fresh_gbdt": {
+              "auc": 0.8679962158203125,
+              "auc_ci95": [
+                0.8347114562988281,
+                0.8979000091552735
+              ],
+              "acc": 0.798828125,
+              "brier": 0.1478006686232028,
+              "logloss": 0.46246701688616365
+            },
+            "fresh_rf": {
+              "auc": 0.8386993408203125,
+              "auc_ci95": [
+                0.8063312530517578,
+                0.8722053527832031
+              ],
+              "acc": 0.76953125,
+              "brier": 0.1699331530039429,
+              "logloss": 0.5164258341927642
+            },
+            "fresh_logreg": {
+              "auc": 0.83953857421875,
+              "auc_ci95": [
+                0.8089656829833984,
+                0.87486572265625
+              ],
+              "acc": 0.7578125,
+              "brier": 0.1636236874677269,
+              "logloss": 0.4988120486575034
+            },
+            "summary": {
+              "max_auc": 0.8679962158203125,
+              "mean_auc": 0.803173828125,
+              "max_neural_auc": 0.7435302734375,
+              "mean_neural_auc": 0.7348175048828125,
+              "min_brier": 0.1478006686232028
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.7348958333333333,
+            "p10_nn_dist_to_train": 0.6875,
+            "internal_diversity_mean_dist": 0.913125
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "period_copy_2",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=2 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 2,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.579811750160978,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_6",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=6 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 6,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.6391190080511442,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_4",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=4 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 4,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.4770909650758346,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.7058098448842027,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_0_to_0",
+              "kind": "ngram",
+              "description": "MOTIF [rep_cons] => rep_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  0
+                ],
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.7562728846177984,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_12",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=12 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 12,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.43783588546455854,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_15",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => phrase_rest (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 15
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.1880906605276862,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_2_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn->stepDn_cons] => stepDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12,
+                  2
+                ],
+                "nxt": 2
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.4098627291838104,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_15",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => phrase_rest (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 15
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.4294229842993642,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => wide_leap (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 14
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.040246791313332,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_12",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => chrom_orn (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 12
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.0481779802562043,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_7_to_7",
+              "kind": "ngram",
+              "description": "MOTIF [rep_tens] => rep_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  7
+                ],
+                "nxt": 7
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 2.016409813267566,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_to_4",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => 3rdDn_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 4
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -0.8867747860034554,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_14_14_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [wide_leap->wide_leap] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  14,
+                  14
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.7018723601509287,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_12",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => chrom_orn (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 12
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.47601944578273,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 9,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 12,
+              "emerge_neg": 4,
+              "fragment": 0,
+              "specialise": 0,
+              "merge": 0,
+              "disappear": 1,
+              "pair_emerge": 0
+            },
+            "stop_reason": "no_mdl_improving_edits_remaining",
+            "history": [
+              {
+                "cycle": 1,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9778089801898598,
+                "n_rules_after": 3,
+                "model_bits_after": 139.0,
+                "val_nll_bits_after": 114.85776747964711,
+                "val_mdl_bits_after": 20928.255913816127
+              },
+              {
+                "cycle": 2,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9742987088306218,
+                "n_rules_after": 6,
+                "model_bits_after": 191.0,
+                "val_nll_bits_after": 113.39451159518907,
+                "val_mdl_bits_after": 20715.406598729223
+              },
+              {
+                "cycle": 3,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9279936509874546,
+                "n_rules_after": 9,
+                "model_bits_after": 249.0,
+                "val_nll_bits_after": 112.32826029768363,
+                "val_mdl_bits_after": 20580.415113880736
+              },
+              {
+                "cycle": 4,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9127621256982387,
+                "n_rules_after": 12,
+                "model_bits_after": 307.0,
+                "val_nll_bits_after": 111.67027447633156,
+                "val_mdl_bits_after": 20519.319680216013
+              },
+              {
+                "cycle": 5,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9311681572601569,
+                "n_rules_after": 14,
+                "model_bits_after": 343.0,
+                "val_nll_bits_after": 111.18182752568072,
+                "val_mdl_bits_after": 20466.91078214821
+              },
+              {
+                "cycle": 6,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9387991819541528,
+                "n_rules_after": 14,
+                "model_bits_after": 343.0,
+                "val_nll_bits_after": 111.18182752568072,
+                "val_mdl_bits_after": 20466.91078214821
+              },
+              {
+                "cycle": 7,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.6763529806782455,
+                "n_rules_after": 14,
+                "model_bits_after": 343.0,
+                "val_nll_bits_after": 111.14145923709667,
+                "val_mdl_bits_after": 20459.604121914497
+              },
+              {
+                "cycle": 8,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.8673727908183511,
+                "n_rules_after": 14,
+                "model_bits_after": 343.0,
+                "val_nll_bits_after": 111.14145923709667,
+                "val_mdl_bits_after": 20459.604121914497
+              },
+              {
+                "cycle": 9,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.7647812948322701,
+                "n_rules_after": 15,
+                "model_bits_after": 361.0,
+                "val_nll_bits_after": 111.0026971293546,
+                "val_mdl_bits_after": 20452.488180413184
+              },
+              {
+                "cycle": 10,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.7973505082262446,
+                "n_rules_after": 15,
+                "model_bits_after": 361.0,
+                "val_nll_bits_after": 111.0026971293546,
+                "val_mdl_bits_after": 20452.488180413184
+              },
+              {
+                "cycle": 11,
+                "disc_name": "D4_PairwiseHybrid1D",
+                "disc_val_auc": 0.7870944110375142,
+                "n_rules_after": 15,
+                "model_bits_after": 361.0,
+                "val_nll_bits_after": 111.0026971293546,
+                "val_mdl_bits_after": 20452.488180413184
+              }
+            ]
+          }
+        },
+        "Haydn": {
+          "model_name": "D_ASE_16c_Haydn",
+          "n_rules": 28,
+          "model_bits": 609.0,
+          "test_mean_nll_bits": 111.65865983398332,
+          "test_total_nll_bits": 40197.117540233994,
+          "test_total_mdl_bits": 40806.117540233994,
+          "fit_wall_seconds": 796.4912484949455,
+          "eval_wall_seconds": 5.946974044083618,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet1D",
+              "auc": 0.6441898148148149,
+              "auc_ci95": [
+                0.6075399305555556,
+                0.679744212962963
+              ],
+              "acc": 0.5958333333333333,
+              "brier": 0.23400660083117916,
+              "logloss": 0.660077363441929
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_TransformerConv1D",
+              "auc": 0.6400038580246914,
+              "auc_ci95": [
+                0.6025966435185185,
+                0.6801035879629631
+              ],
+              "acc": 0.55,
+              "brier": 0.24382542325031692,
+              "logloss": 0.6805745000811729
+            },
+            "fresh_gbdt": {
+              "auc": 0.8665354938271606,
+              "auc_ci95": [
+                0.8398304398148148,
+                0.8904523533950618
+              ],
+              "acc": 0.7930555555555555,
+              "brier": 0.1474623971718923,
+              "logloss": 0.45094284008240815
+            },
+            "fresh_rf": {
+              "auc": 0.8502083333333332,
+              "auc_ci95": [
+                0.8264629629629628,
+                0.8737262731481481
+              ],
+              "acc": 0.7638888888888888,
+              "brier": 0.1718819906025107,
+              "logloss": 0.5243353797198032
+            },
+            "fresh_logreg": {
+              "auc": 0.8095138888888889,
+              "auc_ci95": [
+                0.7809702932098767,
+                0.8387154706790124
+              ],
+              "acc": 0.7361111111111112,
+              "brier": 0.17837818849716905,
+              "logloss": 0.5347498978106094
+            },
+            "summary": {
+              "max_auc": 0.8665354938271606,
+              "mean_auc": 0.7620902777777777,
+              "max_neural_auc": 0.6441898148148149,
+              "mean_neural_auc": 0.6420968364197531,
+              "min_brier": 0.1474623971718923
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.74375,
+            "p10_nn_dist_to_train": 0.6875,
+            "internal_diversity_mean_dist": 0.91390625
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "period_copy_2",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=2 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 2,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5616021417357486,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_4",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=4 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 4,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5369611132425377,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_6",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=6 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 6,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5415784013361021,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_3",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=3 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 3,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.3696980210145855,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.8865130079687145,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_16",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=16 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 16,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.3497853011700758,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_8",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=8 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 8,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.4558007783964556,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_12",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=12 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 12,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.3685270885949361,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_2_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn->stepDn_cons] => stepDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12,
+                  2
+                ],
+                "nxt": 2
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.3087406374902493,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_12",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => chrom_orn (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 12
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.1176793207265305,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_7_to_7",
+              "kind": "ngram",
+              "description": "MOTIF [rep_tens] => rep_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  7
+                ],
+                "nxt": 7
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 2.202901209021643,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_15_to_15__ngram_13_to_15",
+              "kind": "merged_ngram",
+              "description": "MERGED (15,)|(13,) -> 15",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    15
+                  ],
+                  [
+                    13
+                  ]
+                ],
+                "nxt_list": [
+                  15
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.5123496064656716,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_15_to_15",
+                "ngram_13_to_15"
+              ],
+              "birth_cycle": 5,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "merged_ngram_0_to_0__ngram_15_to_0",
+              "kind": "merged_ngram",
+              "description": "MERGED (0,)|(15,) -> 0",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    0
+                  ],
+                  [
+                    15
+                  ]
+                ],
+                "nxt_list": [
+                  0
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.6653107941413143,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_0_to_0",
+                "ngram_15_to_0"
+              ],
+              "birth_cycle": 5,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_5_3_to_3",
+              "kind": "ngram",
+              "description": "MOTIF [leapUp_cons->3rdUp_cons] => 3rdUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  5,
+                  3
+                ],
+                "nxt": 3
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 2.5555673271641397,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_1_to_5",
+              "kind": "ngram",
+              "description": "MOTIF [stepUp_cons] => leapUp_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  1
+                ],
+                "nxt": 5
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.2042081171118748,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_3_3_to_5",
+              "kind": "ngram",
+              "description": "MOTIF [3rdUp_cons->3rdUp_cons] => leapUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  3,
+                  3
+                ],
+                "nxt": 5
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 2.0760804053022137,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_5_to_6",
+              "kind": "ngram",
+              "description": "MOTIF [leapUp_cons] => leapDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  5
+                ],
+                "nxt": 6
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.8149450220705794,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_14_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [wide_leap] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  14
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.9698329539671459,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_4_to_4__ngram_3_to_4",
+              "kind": "merged_ngram",
+              "description": "MERGED (4,)|(3,) -> 4",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    4
+                  ],
+                  [
+                    3
+                  ]
+                ],
+                "nxt_list": [
+                  4
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.0021391396366226,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_4_to_4",
+                "ngram_3_to_4"
+              ],
+              "birth_cycle": 8,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_10_to_11",
+              "kind": "ngram",
+              "description": "MOTIF [jumpUp_tens] => jumpDn_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  10
+                ],
+                "nxt": 11
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.0584033181757395,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 9,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_to_11",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => jumpDn_tens (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 11
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.6065472512215286,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 9,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_0_to_7",
+              "kind": "ngram",
+              "description": "MOTIF [rep_cons] => rep_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  0
+                ],
+                "nxt": 7
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.9290789380370943,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 10,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_1_to_1",
+              "kind": "ngram",
+              "description": "MOTIF [stepUp_cons] => stepUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.6365857622198337,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 10,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_14_to_0",
+              "kind": "ngram",
+              "description": "MOTIF [wide_leap] => rep_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  14
+                ],
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.9059782657930054,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 11,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_13_to_13",
+              "kind": "ngram",
+              "description": "MOTIF [cad_resol] => cad_resol (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  13
+                ],
+                "nxt": 13
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -3.1924966580426677,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 12,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_5_to_3",
+              "kind": "ngram",
+              "description": "MOTIF [leapUp_cons] => 3rdUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  5
+                ],
+                "nxt": 3
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.0269086900972715,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 14,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_15_to_5__ngram_6_to_5",
+              "kind": "merged_ngram",
+              "description": "MERGED (15,)|(6,) -> 5",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    15
+                  ],
+                  [
+                    6
+                  ]
+                ],
+                "nxt_list": [
+                  5
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.1862050817202288,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_15_to_5",
+                "ngram_6_to_5"
+              ],
+              "birth_cycle": 14,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_2_to_4",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => 3rdDn_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 4
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -0.955734268457111,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 16,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 28,
+              "emerge_neg": 4,
+              "fragment": 0,
+              "specialise": 0,
+              "merge": 4,
+              "disappear": 0,
+              "pair_emerge": 0
+            },
+            "stop_reason": "max_cycles",
+            "history": [
+              {
+                "cycle": 1,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9920555555555556,
+                "n_rules_after": 3,
+                "model_bits_after": 139.0,
+                "val_nll_bits_after": 115.11863717735338,
+                "val_mdl_bits_after": 34674.59115320601
+              },
+              {
+                "cycle": 2,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9877222222222222,
+                "n_rules_after": 6,
+                "model_bits_after": 189.0,
+                "val_nll_bits_after": 113.66340317003046,
+                "val_mdl_bits_after": 34288.02095100914
+              },
+              {
+                "cycle": 3,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9860888888888889,
+                "n_rules_after": 9,
+                "model_bits_after": 243.0,
+                "val_nll_bits_after": 112.98664916606047,
+                "val_mdl_bits_after": 34138.99474981814
+              },
+              {
+                "cycle": 4,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9699,
+                "n_rules_after": 12,
+                "model_bits_after": 297.0,
+                "val_nll_bits_after": 111.51608759180543,
+                "val_mdl_bits_after": 33751.82627754163
+              },
+              {
+                "cycle": 5,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9709111111111111,
+                "n_rules_after": 13,
+                "model_bits_after": 323.0,
+                "val_nll_bits_after": 110.58426939021878,
+                "val_mdl_bits_after": 33498.280817065635
+              },
+              {
+                "cycle": 6,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9627111111111112,
+                "n_rules_after": 16,
+                "model_bits_after": 381.0,
+                "val_nll_bits_after": 109.86927494105463,
+                "val_mdl_bits_after": 33341.78248231639
+              },
+              {
+                "cycle": 7,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9437444444444444,
+                "n_rules_after": 19,
+                "model_bits_after": 439.0,
+                "val_nll_bits_after": 109.14246886365024,
+                "val_mdl_bits_after": 33181.74065909507
+              },
+              {
+                "cycle": 8,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9518555555555555,
+                "n_rules_after": 20,
+                "model_bits_after": 461.0,
+                "val_nll_bits_after": 108.81513636282625,
+                "val_mdl_bits_after": 33105.54090884788
+              },
+              {
+                "cycle": 9,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9459666666666666,
+                "n_rules_after": 22,
+                "model_bits_after": 497.0,
+                "val_nll_bits_after": 108.60030734079356,
+                "val_mdl_bits_after": 33077.09220223807
+              },
+              {
+                "cycle": 10,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.938088888888889,
+                "n_rules_after": 24,
+                "model_bits_after": 533.0,
+                "val_nll_bits_after": 108.34340360121656,
+                "val_mdl_bits_after": 33036.02108036497
+              },
+              {
+                "cycle": 11,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9316111111111111,
+                "n_rules_after": 25,
+                "model_bits_after": 551.0,
+                "val_nll_bits_after": 108.13189193774988,
+                "val_mdl_bits_after": 32990.56758132497
+              },
+              {
+                "cycle": 12,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9204777777777777,
+                "n_rules_after": 26,
+                "model_bits_after": 569.0,
+                "val_nll_bits_after": 108.05935992175112,
+                "val_mdl_bits_after": 32986.807976525335
+              },
+              {
+                "cycle": 13,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9151333333333334,
+                "n_rules_after": 26,
+                "model_bits_after": 569.0,
+                "val_nll_bits_after": 108.05935992175112,
+                "val_mdl_bits_after": 32986.807976525335
+              },
+              {
+                "cycle": 14,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.8192555555555556,
+                "n_rules_after": 27,
+                "model_bits_after": 591.0,
+                "val_nll_bits_after": 107.79929037480001,
+                "val_mdl_bits_after": 32930.787112440004
+              },
+              {
+                "cycle": 15,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.7407666666666667,
+                "n_rules_after": 27,
+                "model_bits_after": 591.0,
+                "val_nll_bits_after": 107.79929037480001,
+                "val_mdl_bits_after": 32930.787112440004
+              },
+              {
+                "cycle": 16,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.7585999999999999,
+                "n_rules_after": 28,
+                "model_bits_after": 609.0,
+                "val_nll_bits_after": 107.68900999826543,
+                "val_mdl_bits_after": 32915.70299947963
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 603,
+      "real_composer": {
+        "phrase_nn": 0.5748661311914325,
+        "pass8_nn": 0.7588194444444444,
+        "pass8_lr": 0.6791666666666667
+      },
+      "gen_16c_composer": {
+        "phrase_nn": 0.7017480468749999,
+        "pass8_nn": 0.9267361111111111,
+        "pass8_lr": 0.8791666666666667
+      },
+      "evals": {
+        "Mozart": {
+          "model_name": "D_ASE_16c_Mozart",
+          "n_rules": 18,
+          "model_bits": 421.0,
+          "test_mean_nll_bits": 112.56665771980887,
+          "test_total_nll_bits": 28029.09777223241,
+          "test_total_mdl_bits": 28450.09777223241,
+          "fit_wall_seconds": 216.90432728396263,
+          "eval_wall_seconds": 4.5097747220424935,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet1D",
+              "auc": 0.6864566700537089,
+              "auc_ci95": [
+                0.6424396380703536,
+                0.7308482927694715
+              ],
+              "acc": 0.6164658634538153,
+              "brier": 0.23832754587517946,
+              "logloss": 0.6696537566901065
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_TransformerConv1D",
+              "auc": 0.5363461879647102,
+              "auc_ci95": [
+                0.48234625247979873,
+                0.5836075224593152
+              ],
+              "acc": 0.5381526104417671,
+              "brier": 0.25296708877596424,
+              "logloss": 0.6998820752221679
+            },
+            "fresh_gbdt": {
+              "auc": 0.8534539765487653,
+              "auc_ci95": [
+                0.8142352542700925,
+                0.8837849389525976
+              ],
+              "acc": 0.7449799196787149,
+              "brier": 0.16046946206149687,
+              "logloss": 0.4764851648060601
+            },
+            "fresh_rf": {
+              "auc": 0.8743084788955018,
+              "auc_ci95": [
+                0.8369284366381188,
+                0.9003874937501009
+              ],
+              "acc": 0.7911646586345381,
+              "brier": 0.1650967180035241,
+              "logloss": 0.5082106056393232
+            },
+            "fresh_logreg": {
+              "auc": 0.853502362865115,
+              "auc_ci95": [
+                0.8229250334672021,
+                0.8821208528894696
+              ],
+              "acc": 0.7630522088353414,
+              "brier": 0.15677456316030247,
+              "logloss": 0.4711516923892522
+            },
+            "summary": {
+              "max_auc": 0.8743084788955018,
+              "mean_auc": 0.7608135352655603,
+              "max_neural_auc": 0.6864566700537089,
+              "mean_neural_auc": 0.6114014290092096,
+              "min_brier": 0.15677456316030247
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.73203125,
+            "p10_nn_dist_to_train": 0.6875,
+            "internal_diversity_mean_dist": 0.90984375
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "period_copy_2",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=2 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 2,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5015915055821282,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_6",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=6 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 6,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.527749594821118,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_4",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=4 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 4,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5190597860146694,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_3",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=3 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 3,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.3016436797247034,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.4906363597091772,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_12",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => chrom_orn (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 12
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.8785530098605212,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_0_to_0",
+              "kind": "ngram",
+              "description": "MOTIF [rep_cons] => rep_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  0
+                ],
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.669950379861839,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_12",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=12 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 12,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.38435573363904485,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_15_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [phrase_rest] => stepDn_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  15
+                ],
+                "nxt": 2
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.3080835325141806,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_15",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => phrase_rest (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 15
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -2.0598254690650615,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_1_to_1",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn->stepUp_cons] => stepUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12,
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 0.7822540935096967,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_7_to_7",
+              "kind": "ngram",
+              "description": "MOTIF [rep_tens] => rep_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  7
+                ],
+                "nxt": 7
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 2.0443279318286547,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_15_to_15__ngram_13_to_15",
+              "kind": "merged_ngram",
+              "description": "MERGED (15,)|(13,) -> 15",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    15
+                  ],
+                  [
+                    13
+                  ]
+                ],
+                "nxt_list": [
+                  15
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.1042173811366627,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_15_to_15",
+                "ngram_13_to_15"
+              ],
+              "birth_cycle": 5,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_12_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => wide_leap (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 14
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.558590577701837,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_to_4",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => 3rdDn_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 4
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.295025213802928,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_14_14_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [wide_leap->wide_leap] => wide_leap (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  14,
+                  14
+                ],
+                "nxt": 14
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.492363444931983,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_12_to_12__ngram_8_to_12",
+              "kind": "merged_ngram",
+              "description": "MERGED (12,)|(8,) -> 12",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    12
+                  ],
+                  [
+                    8
+                  ]
+                ],
+                "nxt_list": [
+                  12
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 0.948475105661365,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_12_to_12",
+                "ngram_8_to_12"
+              ],
+              "birth_cycle": 8,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_1_to_1",
+              "kind": "ngram",
+              "description": "MOTIF [stepUp_cons] => stepUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.6554673398256065,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 10,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 15,
+              "emerge_neg": 5,
+              "fragment": 0,
+              "specialise": 1,
+              "merge": 2,
+              "disappear": 1,
+              "pair_emerge": 0
+            },
+            "stop_reason": "no_mdl_improving_edits_remaining",
+            "history": [
+              {
+                "cycle": 1,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9700961196155214,
+                "n_rules_after": 3,
+                "model_bits_after": 139.0,
+                "val_nll_bits_after": 113.31520608251985,
+                "val_mdl_bits_after": 24161.82368949421
+              },
+              {
+                "cycle": 2,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9714088643645425,
+                "n_rules_after": 7,
+                "model_bits_after": 218.0,
+                "val_nll_bits_after": 112.10606971391782,
+                "val_mdl_bits_after": 23984.486779350576
+              },
+              {
+                "cycle": 3,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9338955144179424,
+                "n_rules_after": 9,
+                "model_bits_after": 243.0,
+                "val_nll_bits_after": 110.80594661095769,
+                "val_mdl_bits_after": 23733.86068152303
+              },
+              {
+                "cycle": 4,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.910510857956568,
+                "n_rules_after": 12,
+                "model_bits_after": 297.0,
+                "val_nll_bits_after": 110.25978898618489,
+                "val_mdl_bits_after": 23672.075265071195
+              },
+              {
+                "cycle": 5,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9187655749377003,
+                "n_rules_after": 14,
+                "model_bits_after": 341.0,
+                "val_nll_bits_after": 109.62776159186488,
+                "val_mdl_bits_after": 23582.085457475354
+              },
+              {
+                "cycle": 6,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.8964489142043433,
+                "n_rules_after": 17,
+                "model_bits_after": 399.0,
+                "val_nll_bits_after": 108.41517943641195,
+                "val_mdl_bits_after": 23383.01804051933
+              },
+              {
+                "cycle": 7,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.884189213243147,
+                "n_rules_after": 17,
+                "model_bits_after": 399.0,
+                "val_nll_bits_after": 108.41517943641195,
+                "val_mdl_bits_after": 23383.01804051933
+              },
+              {
+                "cycle": 8,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.7976815592737629,
+                "n_rules_after": 17,
+                "model_bits_after": 403.0,
+                "val_nll_bits_after": 108.3165811688401,
+                "val_mdl_bits_after": 23366.1152077941
+              },
+              {
+                "cycle": 9,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.7426352794588822,
+                "n_rules_after": 17,
+                "model_bits_after": 403.0,
+                "val_nll_bits_after": 108.3165811688401,
+                "val_mdl_bits_after": 23366.1152077941
+              },
+              {
+                "cycle": 10,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.7666874332502668,
+                "n_rules_after": 18,
+                "model_bits_after": 421.0,
+                "val_nll_bits_after": 108.04948276721137,
+                "val_mdl_bits_after": 23327.49034664881
+              },
+              {
+                "cycle": 11,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.6223077607689569,
+                "n_rules_after": 18,
+                "model_bits_after": 421.0,
+                "val_nll_bits_after": 108.04948276721137,
+                "val_mdl_bits_after": 23327.49034664881
+              },
+              {
+                "cycle": 12,
+                "disc_name": "D4_PairwiseHybrid1D",
+                "disc_val_auc": 0.7197401210395158,
+                "n_rules_after": 18,
+                "model_bits_after": 421.0,
+                "val_nll_bits_after": 108.04948276721137,
+                "val_mdl_bits_after": 23327.49034664881
+              }
+            ]
+          }
+        },
+        "Haydn": {
+          "model_name": "D_ASE_16c_Haydn",
+          "n_rules": 30,
+          "model_bits": 673.0,
+          "test_mean_nll_bits": 112.72211382028524,
+          "test_total_nll_bits": 40579.96097530269,
+          "test_total_mdl_bits": 41252.96097530269,
+          "fit_wall_seconds": 749.9434382809559,
+          "eval_wall_seconds": 9.954855286050588,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet1D",
+              "auc": 0.8343904320987655,
+              "auc_ci95": [
+                0.8030981867283951,
+                0.8627748842592593
+              ],
+              "acc": 0.75,
+              "brier": 0.1667473528793246,
+              "logloss": 0.5041797228818247
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_TransformerConv1D",
+              "auc": 0.5535648148148148,
+              "auc_ci95": [
+                0.5114346064814814,
+                0.6028686342592592
+              ],
+              "acc": 0.5013888888888889,
+              "brier": 0.24986921033588685,
+              "logloss": 0.6928855617808886
+            },
+            "fresh_gbdt": {
+              "auc": 0.8641203703703704,
+              "auc_ci95": [
+                0.8412739197530863,
+                0.8894093364197531
+              ],
+              "acc": 0.7819444444444444,
+              "brier": 0.15104037786562136,
+              "logloss": 0.4589282360908011
+            },
+            "fresh_rf": {
+              "auc": 0.8434953703703704,
+              "auc_ci95": [
+                0.8190216049382715,
+                0.8710619212962963
+              ],
+              "acc": 0.7638888888888888,
+              "brier": 0.17231218419208089,
+              "logloss": 0.5234791696854908
+            },
+            "fresh_logreg": {
+              "auc": 0.7804706790123458,
+              "auc_ci95": [
+                0.7468263888888889,
+                0.8122793209876543
+              ],
+              "acc": 0.7027777777777777,
+              "brier": 0.19280290746305567,
+              "logloss": 0.5684649028818998
+            },
+            "summary": {
+              "max_auc": 0.8641203703703704,
+              "mean_auc": 0.7752083333333333,
+              "max_neural_auc": 0.8343904320987655,
+              "mean_neural_auc": 0.6939776234567901,
+              "min_brier": 0.15104037786562136
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.7260416666666667,
+            "p10_nn_dist_to_train": 0.625,
+            "internal_diversity_mean_dist": 0.91140625
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "period_copy_2",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=2 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 2,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5532323466321023,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_4",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=4 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 4,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5051687588679351,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_3",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=3 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 3,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.35895885155118684,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_6",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=6 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 6,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.5401806859694135,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_12",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=12 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 12,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.419728220361096,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "period_copy_8",
+              "kind": "period_copy",
+              "description": "THEMATIC RETURN period=8 (+)",
+              "spec": {
+                "type": "period_copy",
+                "period": 8,
+                "shift": 0
+              },
+              "polarity": 1,
+              "code_bits": 10.0,
+              "weight": 0.38029053489302445,
+              "param_bits": 6.0,
+              "total_bits": 16.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_7_to_7",
+              "kind": "ngram",
+              "description": "MOTIF [rep_tens] => rep_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  7
+                ],
+                "nxt": 7
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 2.2749853729828127,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_to_12",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn] => chrom_orn (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12
+                ],
+                "nxt": 12
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.137524409417399,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_12_2_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [chrom_orn->stepDn_cons] => stepDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  12,
+                  2
+                ],
+                "nxt": 2
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 0.956117770657777,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_14_4_to_4",
+              "kind": "ngram",
+              "description": "MOTIF [wide_leap->3rdDn_cons] => 3rdDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  14,
+                  4
+                ],
+                "nxt": 4
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.2321054012141421,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_5_to_6",
+              "kind": "ngram",
+              "description": "MOTIF [leapUp_cons] => leapDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  5
+                ],
+                "nxt": 6
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.820064744050977,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_5_3_to_3",
+              "kind": "ngram",
+              "description": "MOTIF [leapUp_cons->3rdUp_cons] => 3rdUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  5,
+                  3
+                ],
+                "nxt": 3
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 2.475489788674718,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_to_11",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => jumpDn_tens (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 11
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.611189064013321,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 6,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_15_to_14__ngram_14_to_14",
+              "kind": "merged_ngram",
+              "description": "MERGED (15,)|(14,) -> 14",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    15
+                  ],
+                  [
+                    14
+                  ]
+                ],
+                "nxt_list": [
+                  14
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.3490713893774775,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_15_to_14",
+                "ngram_14_to_14"
+              ],
+              "birth_cycle": 6,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "lag2_6_to_4",
+              "kind": "lag_pair",
+              "description": "PHRASE LAG-2: leapDn_cons => 3rdDn_cons (+)",
+              "spec": {
+                "type": "lag_pair",
+                "lag": 2,
+                "src": 6,
+                "dst": 4
+              },
+              "polarity": 1,
+              "code_bits": 18.0,
+              "weight": 0.9967801323133428,
+              "param_bits": 6.0,
+              "total_bits": 24.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_1_to_1",
+              "kind": "ngram",
+              "description": "MOTIF [stepUp_cons] => stepUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.8314389523208714,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 7,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_13_to_15__ngram_15_to_15",
+              "kind": "merged_ngram",
+              "description": "MERGED (13,)|(15,) -> 15",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    13
+                  ],
+                  [
+                    15
+                  ]
+                ],
+                "nxt_list": [
+                  15
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.4496797384067692,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_13_to_15",
+                "ngram_15_to_15"
+              ],
+              "birth_cycle": 7,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_2_2_to_13",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons->stepDn_cons] => cad_resol (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2,
+                  2
+                ],
+                "nxt": 13
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 0.9425926835323668,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 8,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_9_to_0",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_tens] => rep_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  9
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.5443827752317318,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 8,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_4_to_4__ngram_3_to_4",
+              "kind": "merged_ngram",
+              "description": "MERGED (4,)|(3,) -> 4",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    4
+                  ],
+                  [
+                    3
+                  ]
+                ],
+                "nxt_list": [
+                  4
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.3132769698149434,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_4_to_4",
+                "ngram_3_to_4"
+              ],
+              "birth_cycle": 8,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_3_3_to_5",
+              "kind": "ngram",
+              "description": "MOTIF [3rdUp_cons->3rdUp_cons] => leapUp_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  3,
+                  3
+                ],
+                "nxt": 5
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.990788242134905,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 9,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_12_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons->chrom_orn] => stepDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2,
+                  12
+                ],
+                "nxt": 2
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.0690595902548148,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 9,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_9_to_3",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_tens] => 3rdUp_cons (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  9
+                ],
+                "nxt": 3
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.7366118165299522,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 10,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_1_to_8",
+              "kind": "ngram",
+              "description": "MOTIF [stepUp_cons] => stepUp_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  1
+                ],
+                "nxt": 8
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.9997011591479376,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 12,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_4_4_to_6",
+              "kind": "ngram",
+              "description": "MOTIF [3rdDn_cons->3rdDn_cons] => leapDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  4,
+                  4
+                ],
+                "nxt": 6
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.760472500393507,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [],
+              "birth_cycle": 12,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_1_to_4__ngram_14_to_4",
+              "kind": "merged_ngram",
+              "description": "MERGED (1,)|(14,) -> 4",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    1
+                  ],
+                  [
+                    14
+                  ]
+                ],
+                "nxt_list": [
+                  4
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 0.9912103076690427,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_1_to_4",
+                "ngram_14_to_4"
+              ],
+              "birth_cycle": 12,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_10_to_11",
+              "kind": "ngram",
+              "description": "MOTIF [jumpUp_tens] => jumpDn_tens (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  10
+                ],
+                "nxt": 11
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 1.2950699283956315,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 13,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "merged_ngram_0_to_0__ngram_14_to_0",
+              "kind": "merged_ngram",
+              "description": "MERGED (0,)|(14,) -> 0",
+              "spec": {
+                "type": "merged_ngram",
+                "ctx_list": [
+                  [
+                    0
+                  ],
+                  [
+                    14
+                  ]
+                ],
+                "nxt_list": [
+                  0
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 16.0,
+              "weight": 1.2426845530809207,
+              "param_bits": 6.0,
+              "total_bits": 22.0,
+              "parent_ids": [
+                "ngram_0_to_0",
+                "ngram_14_to_0"
+              ],
+              "birth_cycle": 13,
+              "lifecycle_op": "merge"
+            },
+            {
+              "rule_id": "ngram_9_to_14",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_tens] => wide_leap (-)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  9
+                ],
+                "nxt": 14
+              },
+              "polarity": -1,
+              "code_bits": 12.0,
+              "weight": -1.3291629269421155,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 15,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ngram_2_to_2",
+              "kind": "ngram",
+              "description": "MOTIF [stepDn_cons] => stepDn_cons (+)",
+              "spec": {
+                "type": "ngram",
+                "ctx": [
+                  2
+                ],
+                "nxt": 2
+              },
+              "polarity": 1,
+              "code_bits": 12.0,
+              "weight": 0.5009213435575273,
+              "param_bits": 6.0,
+              "total_bits": 18.0,
+              "parent_ids": [],
+              "birth_cycle": 16,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 31,
+              "emerge_neg": 4,
+              "fragment": 0,
+              "specialise": 1,
+              "merge": 5,
+              "disappear": 1,
+              "pair_emerge": 0
+            },
+            "stop_reason": "max_cycles",
+            "history": [
+              {
+                "cycle": 1,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9896222222222222,
+                "n_rules_after": 3,
+                "model_bits_after": 139.0,
+                "val_nll_bits_after": 115.80439681618147,
+                "val_mdl_bits_after": 34880.31904485444
+              },
+              {
+                "cycle": 2,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9732666666666666,
+                "n_rules_after": 6,
+                "model_bits_after": 187.0,
+                "val_nll_bits_after": 114.12275970294087,
+                "val_mdl_bits_after": 34423.82791088226
+              },
+              {
+                "cycle": 3,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9761555555555556,
+                "n_rules_after": 10,
+                "model_bits_after": 268.0,
+                "val_nll_bits_after": 112.99010457023452,
+                "val_mdl_bits_after": 34165.031371070356
+              },
+              {
+                "cycle": 4,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9666666666666666,
+                "n_rules_after": 13,
+                "model_bits_after": 326.0,
+                "val_nll_bits_after": 112.18119336084656,
+                "val_mdl_bits_after": 33980.35800825397
+              },
+              {
+                "cycle": 5,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9525444444444445,
+                "n_rules_after": 16,
+                "model_bits_after": 384.0,
+                "val_nll_bits_after": 111.60333951714718,
+                "val_mdl_bits_after": 33865.00185514415
+              },
+              {
+                "cycle": 6,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9342111111111112,
+                "n_rules_after": 18,
+                "model_bits_after": 428.0,
+                "val_nll_bits_after": 111.10521606706936,
+                "val_mdl_bits_after": 33759.56482012081
+              },
+              {
+                "cycle": 7,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9343666666666667,
+                "n_rules_after": 19,
+                "model_bits_after": 447.0,
+                "val_nll_bits_after": 110.6730763663759,
+                "val_mdl_bits_after": 33648.92290991277
+              },
+              {
+                "cycle": 8,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9339333333333334,
+                "n_rules_after": 21,
+                "model_bits_after": 491.0,
+                "val_nll_bits_after": 110.26710848917524,
+                "val_mdl_bits_after": 33571.132546752575
+              },
+              {
+                "cycle": 9,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9186555555555556,
+                "n_rules_after": 24,
+                "model_bits_after": 553.0,
+                "val_nll_bits_after": 109.98555791084465,
+                "val_mdl_bits_after": 33548.6673732534
+              },
+              {
+                "cycle": 10,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9100555555555555,
+                "n_rules_after": 25,
+                "model_bits_after": 571.0,
+                "val_nll_bits_after": 109.9204623019944,
+                "val_mdl_bits_after": 33547.13869059832
+              },
+              {
+                "cycle": 11,
+                "disc_name": "D1_LocalCNN1D",
+                "disc_val_auc": 0.9207000000000001,
+                "n_rules_after": 25,
+                "model_bits_after": 571.0,
+                "val_nll_bits_after": 109.9204623019944,
+                "val_mdl_bits_after": 33547.13869059832
+              },
+              {
+                "cycle": 12,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.8454999999999999,
+                "n_rules_after": 27,
+                "model_bits_after": 615.0,
+                "val_nll_bits_after": 109.50959106658348,
+                "val_mdl_bits_after": 33467.87731997504
+              },
+              {
+                "cycle": 13,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.8550333333333333,
+                "n_rules_after": 28,
+                "model_bits_after": 637.0,
+                "val_nll_bits_after": 109.33384014843315,
+                "val_mdl_bits_after": 33437.15204452995
+              },
+              {
+                "cycle": 14,
+                "disc_name": "D2_DilatedResNet1D",
+                "disc_val_auc": 0.7883888888888889,
+                "n_rules_after": 28,
+                "model_bits_after": 637.0,
+                "val_nll_bits_after": 109.33384014843315,
+                "val_mdl_bits_after": 33437.15204452995
+              },
+              {
+                "cycle": 15,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.7340777777777776,
+                "n_rules_after": 29,
+                "model_bits_after": 655.0,
+                "val_nll_bits_after": 109.23014570520316,
+                "val_mdl_bits_after": 33424.043711560946
+              },
+              {
+                "cycle": 16,
+                "disc_name": "D3_TransformerConv1D",
+                "disc_val_auc": 0.6898444444444445,
+                "n_rules_after": 30,
+                "model_bits_after": 673.0,
+                "val_nll_bits_after": 109.1579207928078,
+                "val_mdl_bits_after": 33420.37623784234
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

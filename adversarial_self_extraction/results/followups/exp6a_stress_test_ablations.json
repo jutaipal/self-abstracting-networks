@@ -1,0 +1,321 @@
+{
+  "compression_ablation": {
+    "per_seed": {
+      "D_full": [
+        {
+          "seed": 701,
+          "n_rules": 6,
+          "model_bits": 141.0,
+          "total_mdl": 14444.392579872025,
+          "excess_nll": -0.003931783642471487,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "max_auc": 0.5112156250000001,
+          "n_disappear": 2,
+          "n_merge": 0
+        },
+        {
+          "seed": 702,
+          "n_rules": 6,
+          "model_bits": 141.0,
+          "total_mdl": 14452.552859934163,
+          "excess_nll": 0.012897016058623478,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "max_auc": 0.509475,
+          "n_disappear": 4,
+          "n_merge": 0
+        },
+        {
+          "seed": 703,
+          "n_rules": 6,
+          "model_bits": 141.0,
+          "total_mdl": 14563.618996946094,
+          "excess_nll": 0.008088090321365371,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "max_auc": 0.50800625,
+          "n_disappear": 2,
+          "n_merge": 0
+        }
+      ],
+      "D_no_compression": [
+        {
+          "seed": 701,
+          "n_rules": 8,
+          "model_bits": 177.0,
+          "total_mdl": 14480.064910671981,
+          "excess_nll": -0.004750956642581627,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "max_auc": 0.513984375,
+          "n_disappear": 0,
+          "n_merge": 0
+        },
+        {
+          "seed": 702,
+          "n_rules": 11,
+          "model_bits": 237.0,
+          "total_mdl": 14549.262089810014,
+          "excess_nll": 0.014670090748246878,
+          "precision": 0.5454545454545454,
+          "recall": 1.0,
+          "f1": 0.7058823529411764,
+          "max_auc": 0.512525,
+          "n_disappear": 0,
+          "n_merge": 0
+        },
+        {
+          "seed": 703,
+          "n_rules": 8,
+          "model_bits": 177.0,
+          "total_mdl": 14601.824660400092,
+          "excess_nll": 0.013602248956360086,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "max_auc": 0.5175375,
+          "n_disappear": 0,
+          "n_merge": 0
+        }
+      ]
+    },
+    "summary": {
+      "D_full": {
+        "n_rules": 6.0,
+        "model_bits": 141.0,
+        "total_mdl": 14486.854812250758,
+        "excess_nll": 0.005684440912505788,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "max_auc": 0.509565625,
+        "n_disappear": 2.6666666666666665,
+        "n_merge": 0.0
+      },
+      "D_no_compression": {
+        "n_rules": 9.0,
+        "model_bits": 197.0,
+        "total_mdl": 14543.717220294027,
+        "excess_nll": 0.007840461020675113,
+        "precision": 0.6818181818181818,
+        "recall": 1.0,
+        "f1": 0.8067226890756302,
+        "max_auc": 0.5146822916666667,
+        "n_disappear": 0.0,
+        "n_merge": 0.0
+      }
+    }
+  },
+  "escalation_ablation": {
+    "per_seed": {
+      "D_full_escalate": [
+        {
+          "seed": 711,
+          "init_loop_disc_auc": 0.9828444444444444,
+          "max_disc_level_reached": 4,
+          "fresh_max_auc": 0.521525,
+          "excess_nll": 0.0109035262591064,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        },
+        {
+          "seed": 712,
+          "init_loop_disc_auc": 0.9789888888888889,
+          "max_disc_level_reached": 4,
+          "fresh_max_auc": 0.5360687500000001,
+          "excess_nll": 0.010993404980176535,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        },
+        {
+          "seed": 713,
+          "init_loop_disc_auc": 0.9689111111111112,
+          "max_disc_level_reached": 4,
+          "fresh_max_auc": 0.5031375,
+          "excess_nll": 0.01875141689756532,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        }
+      ],
+      "D_locked_D0_MLP": [
+        {
+          "seed": 711,
+          "init_loop_disc_auc": 0.9828444444444444,
+          "max_disc_level_reached": 0,
+          "fresh_max_auc": 0.521525,
+          "excess_nll": 0.0109035262591064,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        },
+        {
+          "seed": 712,
+          "init_loop_disc_auc": 0.9789888888888889,
+          "max_disc_level_reached": 0,
+          "fresh_max_auc": 0.5360687500000001,
+          "excess_nll": 0.010993404980176535,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        },
+        {
+          "seed": 713,
+          "init_loop_disc_auc": 0.9689111111111112,
+          "max_disc_level_reached": 0,
+          "fresh_max_auc": 0.5031375,
+          "excess_nll": 0.01875141689756532,
+          "f1": 1.0,
+          "recall": 1.0,
+          "n_rules": 3
+        }
+      ]
+    },
+    "summary": {
+      "D_full_escalate": {
+        "init_loop_disc_auc": 0.9769148148148149,
+        "max_disc_level_reached": 4.0,
+        "fresh_max_auc": 0.52024375,
+        "excess_nll": 0.013549449378949419,
+        "f1": 1.0,
+        "recall": 1.0,
+        "n_rules": 3.0
+      },
+      "D_locked_D0_MLP": {
+        "init_loop_disc_auc": 0.9769148148148149,
+        "max_disc_level_reached": 0.0,
+        "fresh_max_auc": 0.52024375,
+        "excess_nll": 0.013549449378949419,
+        "f1": 1.0,
+        "recall": 1.0,
+        "n_rules": 3.0
+      }
+    }
+  },
+  "merge_verification": {
+    "per_seed": {
+      "D_with_merge": [
+        {
+          "seed": 721,
+          "n_rules": 2,
+          "model_bits": 65.0,
+          "total_mdl": 20877.364370523355,
+          "excess_nll": 0.002814940639289887,
+          "max_auc": 0.5164125,
+          "did_merge": true,
+          "n_merge": 1,
+          "rules": [
+            "merged_ngram_0_2_to_3__ngram_1_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        },
+        {
+          "seed": 722,
+          "n_rules": 2,
+          "model_bits": 65.0,
+          "total_mdl": 20924.372035346096,
+          "excess_nll": 0.011948309690680503,
+          "max_auc": 0.5189187500000001,
+          "did_merge": true,
+          "n_merge": 1,
+          "rules": [
+            "merged_ngram_1_2_to_3__ngram_0_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        },
+        {
+          "seed": 723,
+          "n_rules": 2,
+          "model_bits": 65.0,
+          "total_mdl": 20859.08200219365,
+          "excess_nll": 0.00936146670798621,
+          "max_auc": 0.51236875,
+          "did_merge": true,
+          "n_merge": 1,
+          "rules": [
+            "merged_ngram_0_2_to_3__ngram_1_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        }
+      ],
+      "D_no_compression": [
+        {
+          "seed": 721,
+          "n_rules": 4,
+          "model_bits": 93.0,
+          "total_mdl": 20905.765604672604,
+          "excess_nll": 0.003818026012410769,
+          "max_auc": 0.50560625,
+          "did_merge": false,
+          "n_merge": 0,
+          "rules": [
+            "ngram_0_2_to_3",
+            "ngram_2_to_3",
+            "ngram_1_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        },
+        {
+          "seed": 722,
+          "n_rules": 4,
+          "model_bits": 93.0,
+          "total_mdl": 20955.062441730945,
+          "excess_nll": 0.018674325652803248,
+          "max_auc": 0.52164375,
+          "did_merge": false,
+          "n_merge": 0,
+          "rules": [
+            "ngram_2_to_3",
+            "ngram_1_2_to_3",
+            "ngram_0_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        },
+        {
+          "seed": 723,
+          "n_rules": 4,
+          "model_bits": 93.0,
+          "total_mdl": 20888.551019749873,
+          "excess_nll": 0.01303401059855247,
+          "max_auc": 0.5164562500000001,
+          "did_merge": false,
+          "n_merge": 0,
+          "rules": [
+            "ngram_2_to_3",
+            "ngram_0_2_to_3",
+            "ngram_1_2_to_3",
+            "ngram_3_3_to_3"
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "D_with_merge": {
+        "n_rules": 2.0,
+        "model_bits": 65.0,
+        "total_mdl": 20886.93946935437,
+        "excess_nll": 0.008041572345985534,
+        "max_auc": 0.5159,
+        "did_merge": 1.0,
+        "n_merge": 1.0
+      },
+      "D_no_compression": {
+        "n_rules": 4.0,
+        "model_bits": 93.0,
+        "total_mdl": 20916.45968871781,
+        "excess_nll": 0.011842120754588828,
+        "max_auc": 0.51456875,
+        "did_merge": 0.0,
+        "n_merge": 0.0
+      }
+    }
+  },
+  "wall_seconds": 607.3806148589356
+}
