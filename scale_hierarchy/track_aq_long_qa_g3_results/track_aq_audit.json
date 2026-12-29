@@ -1,0 +1,26 @@
+{
+  "01_long_qa_duet_40bar": {
+    "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aq_long_qa_g3_results/wavs/01_long_qa_duet_moore_8bar_blues_vs_yngwie_8bar_shred.wav",
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 1.58,
+      "warm_vocal_mid_pct": 68.3,
+      "crest_factor_db": 13.9
+    }
+  },
+  "02_long_qa_g3_trio_32bar": {
+    "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aq_long_qa_g3_results/wavs/02_long_qa_g3_trio_moore_8b_yngwie_8b_satriani_8b_finale.wav",
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 1.36,
+      "warm_vocal_mid_pct": 70.2,
+      "crest_factor_db": 13.6
+    }
+  },
+  "03_mac_stereo_test": {
+    "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_aq_long_qa_g3_results/wavs/03_mac_stereo_test_100pct_left_blues_then_100pct_right_shred.wav",
+    "audit": {
+      "harsh_fizz_gt4khz_pct": 1.05,
+      "warm_vocal_mid_pct": 97.5,
+      "crest_factor_db": 11.6
+    }
+  }
+}
