@@ -1,0 +1,198 @@
+{
+  "runtime_sec": 173.0,
+  "n_seeds_explored": 209,
+  "diversity_benchmark": {
+    "stage9": {
+      "mean_div": 0.5511,
+      "min_div": 0.2772,
+      "sharp95": 0.1459,
+      "fg_tension": 0.4383
+    },
+    "stage10": {
+      "mean_div": 0.9705,
+      "min_div": 0.4732,
+      "sharp95": 0.2859,
+      "fg_tension": 0.7509
+    }
+  },
+  "audit": {
+    "01_SDF_Taboo_Construct": {
+      "knn5_ood_dist": 0.2331,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2295,
+      "spectral_slope": 2.681,
+      "natural_1f": 0.8553,
+      "spatial_coherence": 0.6672,
+      "coherence": 0.7706,
+      "hole_align": 0.3751,
+      "visionary_score": 0.0,
+      "ur_knn5": 1.2675,
+      "v_comp": 0.6933,
+      "ur_taboo": 2.9565,
+      "fg_tension": 0.7872,
+      "edge_sharp95": 0.2118,
+      "frontier_score": 0.8595
+    },
+    "02_Morphogenesis_Coral": {
+      "knn5_ood_dist": 0.1533,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2661,
+      "spectral_slope": 2.162,
+      "natural_1f": 0.9999,
+      "spatial_coherence": 0.5486,
+      "coherence": 0.7968,
+      "hole_align": 0.1844,
+      "visionary_score": 0.0,
+      "ur_knn5": 0.7588,
+      "v_comp": 0.3521,
+      "ur_taboo": 0.7364,
+      "fg_tension": 1.1317,
+      "edge_sharp95": 0.479,
+      "frontier_score": 0.6301
+    },
+    "03_Caustic_Symplectic": {
+      "knn5_ood_dist": 0.2143,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.1546,
+      "spectral_slope": 2.283,
+      "natural_1f": 0.9903,
+      "spatial_coherence": 0.8222,
+      "coherence": 0.9146,
+      "hole_align": 0.2691,
+      "visionary_score": 0.0,
+      "ur_knn5": 2.0614,
+      "v_comp": 0.8934,
+      "ur_taboo": 1.4179,
+      "fg_tension": 1.1199,
+      "edge_sharp95": 0.2462,
+      "frontier_score": 0.8759
+    },
+    "04_Quasicrystal_Soliton": {
+      "knn5_ood_dist": 0.1864,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2434,
+      "spectral_slope": 3.373,
+      "natural_1f": 0.4365,
+      "spatial_coherence": 0.7126,
+      "coherence": 0.5607,
+      "hole_align": 0.2878,
+      "visionary_score": 0.0,
+      "ur_knn5": 0.8804,
+      "v_comp": 0.4552,
+      "ur_taboo": 1.2304,
+      "fg_tension": 0.8333,
+      "edge_sharp95": 0.136,
+      "frontier_score": 0.6501
+    },
+    "05_BlindSeed_Frontier_I": {
+      "knn5_ood_dist": 0.1299,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2422,
+      "spectral_slope": 3.383,
+      "natural_1f": 0.4308,
+      "spatial_coherence": 0.6047,
+      "coherence": 0.5091,
+      "hole_align": 0.3448,
+      "visionary_score": 0.0,
+      "ur_knn5": 1.3187,
+      "v_comp": 0.6633,
+      "ur_taboo": 0.7029,
+      "fg_tension": 0.7433,
+      "edge_sharp95": 0.1518,
+      "frontier_score": 0.6738
+    },
+    "06_BlindSeed_Frontier_II": {
+      "knn5_ood_dist": 0.2653,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.2363,
+      "spectral_slope": 2.274,
+      "natural_1f": 0.9916,
+      "spatial_coherence": 0.7449,
+      "coherence": 0.8806,
+      "hole_align": 0.1785,
+      "visionary_score": 0.0,
+      "ur_knn5": 1.3791,
+      "v_comp": 0.687,
+      "ur_taboo": -0.9872,
+      "fg_tension": 0.3547,
+      "edge_sharp95": 0.5171,
+      "frontier_score": 0.5567
+    },
+    "07_CurlVoronoi_Fracture": {
+      "knn5_ood_dist": 0.256,
+      "novelty": 0.0,
+      "anti_fog_contrast": 1.0,
+      "rgb_macro_std": 0.207,
+      "spectral_slope": 2.508,
+      "natural_1f": 0.9315,
+      "spatial_coherence": 0.6068,
+      "coherence": 0.7854,
+      "hole_align": 0.1799,
+      "visionary_score": 0.0,
+      "ur_knn5": 0.7666,
+      "v_comp": 0.3453,
+      "ur_taboo": -0.9551,
+      "fg_tension": 0.3959,
+      "edge_sharp95": 0.3502,
+      "frontier_score": 0.4398
+    },
+    "08_Taboo_Fluid_Relic": {
+      "knn5_ood_dist": 0.2803,
+      "novelty": 0.0,
+      "anti_fog_contrast": 0.9004,
+      "rgb_macro_std": 0.1138,
+      "spectral_slope": 2.259,
+      "natural_1f": 0.9935,
+      "spatial_coherence": 0.667,
+      "coherence": 0.8033,
+      "hole_align": 0.3166,
+      "visionary_score": 0.0,
+      "ur_knn5": 0.806,
+      "v_comp": 0.3975,
+      "ur_taboo": 0.4793,
+      "fg_tension": 0.6416,
+      "edge_sharp95": 0.1953,
+      "frontier_score": 0.5832
+    }
+  },
+  "print_paths": {
+    "01_SDF_Taboo_Construct": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/01_SDF_Taboo_Construct_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/01_SDF_Taboo_Construct_fullbleed_2048px_300dpi.png"
+    },
+    "02_Morphogenesis_Coral": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/02_Morphogenesis_Coral_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/02_Morphogenesis_Coral_fullbleed_2048px_300dpi.png"
+    },
+    "03_Caustic_Symplectic": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/03_Caustic_Symplectic_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/03_Caustic_Symplectic_fullbleed_2048px_300dpi.png"
+    },
+    "04_Quasicrystal_Soliton": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/04_Quasicrystal_Soliton_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/04_Quasicrystal_Soliton_fullbleed_2048px_300dpi.png"
+    },
+    "05_BlindSeed_Frontier_I": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/05_BlindSeed_Frontier_I_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/05_BlindSeed_Frontier_I_fullbleed_2048px_300dpi.png"
+    },
+    "06_BlindSeed_Frontier_II": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/06_BlindSeed_Frontier_II_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/06_BlindSeed_Frontier_II_fullbleed_2048px_300dpi.png"
+    },
+    "07_CurlVoronoi_Fracture": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/07_CurlVoronoi_Fracture_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/07_CurlVoronoi_Fracture_fullbleed_2048px_300dpi.png"
+    },
+    "08_Taboo_Fluid_Relic": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/framed_300dpi_2400px/08_Taboo_Fluid_Relic_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage10_visionary_universes/fullbleed_300dpi_2048px/08_Taboo_Fluid_Relic_fullbleed_2048px_300dpi.png"
+    }
+  }
+}
