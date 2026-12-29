@@ -695,3 +695,15 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
 2. **Model Metacognition Discovery (Rigid Structures vs. Organic Textures):**
    - **Hard Structures (`T01–T04`):** **`Spearman ρ(pre_registered_model_conf, human_rating) = +0.800`** (matched #1 `T04` Bars-Cat `65%` and #2 `T01` `"AUTOSEED"` `50%`, catching `T02` `"MORIF42"` `0%`).
    - **Generated Organic Cats/Flowers (`S01–S16`, `y=0`):** **`ρ = -0.398`** — revealing a crisp mathematical bug in raw `M=3` pixel dispersion on organic subjects: low `strength` (`0.54`, `S07`) has low pixel dispersion simply because all 3 seeds stay blurry, whereas high `strength` (`0.82`, `S05`) lets 3 seeds paint 3 *different* realistic cats (high aleatoric diversity → fooled rater at `85%` despite lower pixel-consistency score!).
+
+### 101. 2026-12-29T16:55:56Z — Closed-Loop ASA v5 Upgrade (`Tree AUC 0.934 → 0.635`) + Semantic `M=3` Confidence + Shannon Joint Quiz v2 (`J01–J20`)
+> we did it together. Improve the model and give me more Shannon discriminator stuff
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `754f18b` + CDN pin, script `signed_recursive_autoseed/asa_closed_loop_v5_shannon_quiz.py`):**
+1. **Closed-Loop ASA Verification (`N = 80`, 5-fold CV — Before v4 vs. After v5 Deep-DOF + Camera Tone Curve):**
+   - **Depth-2 ASA Tree:** `0.934 → 0.635` (`-0.299` AUC drop!)
+   - **Logistic Regression:** `0.988 → 0.793` (`-0.195` drop!)
+   - **Random Forest:** `0.980 → 0.829` (`-0.151` drop!)
+   - **Individual Physics Tells Crushed:** `global_grad` `0.974 → 0.639`, `border_grad` `0.944 → 0.661`, `luma_std` `0.907 → 0.549` (`Real 0.2172` vs. `Gen 0.2169`!), `dark_clip_frac` `0.776 → 0.568`. Next surfaced ASA residual: `patch_grad_cv` (`0.766`).
+2. **Fixed Organic Self-Confidence:** Replaced raw pixel dispersion with **Semantic ASA-Invariant `M=3` Confidence** (`mean(P_ASA)` & `UrPWM` minus `std(P_ASA)` at crisp `strength = 0.80`), pre-registered for all 20 items in `shannon_v2_answer_key_DO_NOT_PEEK.json`.
+3. **Shannon Discriminator Quiz v2 (`J01–J20`):** 8 fresh Real photos + 8 ASA-upgraded Deep-DOF `Ur-Autoseed → SD-Turbo` Cats/Flowers (`J01–J16`) + 4 upgraded spatially-gated hard structures (`J17` `"SHANNON"`, `J18` `"MOTIF 42"` at `lock=0.40`, `J19` exact count `5` red apples, `J20` cat behind architectural cross-mullions).
