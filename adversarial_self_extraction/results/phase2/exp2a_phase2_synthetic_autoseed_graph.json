@@ -1,0 +1,1947 @@
+{
+  "exp2a1_labelled_graph_world": {
+    "per_seed": [
+      {
+        "seed": 801,
+        "B": {
+          "model_name": "B_EdgeDensityPrior",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.63350968405511,
+          "test_total_nll_bits": 19158.377421013778,
+          "test_total_mdl_bits": 19184.377421013778,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 7.826678217970766,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.543296,
+              "auc_ci95": [
+                0.48867,
+                0.5872772
+              ],
+              "acc": 0.52,
+              "brier": 0.24907108155311727,
+              "logloss": 0.6912505937070075
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.5056320000000001,
+              "auc_ci95": [
+                0.45829,
+                0.5505116
+              ],
+              "acc": 0.49,
+              "brier": 0.25016242826762963,
+              "logloss": 0.693472111824678
+            },
+            "fresh_gbdt": {
+              "auc": 0.6291039999999999,
+              "auc_ci95": [
+                0.5880976,
+                0.6785224
+              ],
+              "acc": 0.6,
+              "brier": 0.2413758849117993,
+              "logloss": 0.6757825944595398
+            },
+            "fresh_rf": {
+              "auc": 0.644704,
+              "auc_ci95": [
+                0.6031488,
+                0.6971059999999999
+              ],
+              "acc": 0.6,
+              "brier": 0.23099333891242815,
+              "logloss": 0.6535476643682735
+            },
+            "fresh_logreg": {
+              "auc": 0.661632,
+              "auc_ci95": [
+                0.6194796,
+                0.7092052
+              ],
+              "acc": 0.612,
+              "brier": 0.22590119130010494,
+              "logloss": 0.6380859563600456
+            },
+            "summary": {
+              "max_auc": 0.661632,
+              "mean_auc": 0.5968736,
+              "max_neural_auc": 0.543296,
+              "mean_neural_auc": 0.524464,
+              "min_brier": 0.22590119130010494
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.2506172839506173,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.3702469135802469
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.11221522008785,
+            "excess_nll_over_oracle_bits": 0.5212944639672656
+          },
+          "rules": []
+        },
+        "C": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.63350968405511,
+          "test_total_nll_bits": 19158.377421013778,
+          "test_total_mdl_bits": 19184.377421013778,
+          "fit_wall_seconds": 0.3285003720084205,
+          "eval_wall_seconds": 5.978467548033223,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.543296,
+              "auc_ci95": [
+                0.48867,
+                0.5872772
+              ],
+              "acc": 0.52,
+              "brier": 0.24907108155311727,
+              "logloss": 0.6912505937070075
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.5056160000000001,
+              "auc_ci95": [
+                0.45825879999999997,
+                0.5505116
+              ],
+              "acc": 0.49,
+              "brier": 0.2501624417433938,
+              "logloss": 0.6934721414966569
+            },
+            "fresh_gbdt": {
+              "auc": 0.6291039999999999,
+              "auc_ci95": [
+                0.5880976,
+                0.6785224
+              ],
+              "acc": 0.6,
+              "brier": 0.2413758849117993,
+              "logloss": 0.6757825944595398
+            },
+            "fresh_rf": {
+              "auc": 0.644704,
+              "auc_ci95": [
+                0.6031488,
+                0.6971059999999999
+              ],
+              "acc": 0.6,
+              "brier": 0.23099333891242815,
+              "logloss": 0.6535476643682734
+            },
+            "fresh_logreg": {
+              "auc": 0.661632,
+              "auc_ci95": [
+                0.6194796,
+                0.7092052
+              ],
+              "acc": 0.612,
+              "brier": 0.22590119130010494,
+              "logloss": 0.6380859563600456
+            },
+            "summary": {
+              "max_auc": 0.661632,
+              "mean_auc": 0.5968704,
+              "max_neural_auc": 0.543296,
+              "mean_neural_auc": 0.524456,
+              "min_brier": 0.22590119130010494
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.2506172839506173,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.3702469135802469
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.11221522008785,
+            "excess_nll_over_oracle_bits": 0.5212944639672656
+          },
+          "rules": []
+        },
+        "D": {
+          "model_name": "D_ASE_AutoseedGraph",
+          "n_rules": 1,
+          "model_bits": 54.5,
+          "test_mean_nll_bits": 76.2200385785613,
+          "test_total_nll_bits": 19055.009644640326,
+          "test_total_mdl_bits": 19109.509644640326,
+          "fit_wall_seconds": 44.03401560592465,
+          "eval_wall_seconds": 6.498308990034275,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.509136,
+              "auc_ci95": [
+                0.45846560000000003,
+                0.5558832
+              ],
+              "acc": 0.504,
+              "brier": 0.24986301207175327,
+              "logloss": 0.6928582482366292
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.488216,
+              "auc_ci95": [
+                0.4341508,
+                0.5358170000000001
+              ],
+              "acc": 0.482,
+              "brier": 0.2500893905785187,
+              "logloss": 0.6933259662821694
+            },
+            "fresh_gbdt": {
+              "auc": 0.5714239999999999,
+              "auc_ci95": [
+                0.526972,
+                0.6257712000000001
+              ],
+              "acc": 0.544,
+              "brier": 0.2566456463488396,
+              "logloss": 0.7121796735764782
+            },
+            "fresh_rf": {
+              "auc": 0.5811040000000001,
+              "auc_ci95": [
+                0.5394108,
+                0.6353712000000001
+              ],
+              "acc": 0.55,
+              "brier": 0.24271888460564742,
+              "logloss": 0.6780599389827673
+            },
+            "fresh_logreg": {
+              "auc": 0.575696,
+              "auc_ci95": [
+                0.5311468,
+                0.6248796
+              ],
+              "acc": 0.544,
+              "brier": 0.24348154336887098,
+              "logloss": 0.6778211100015544
+            },
+            "summary": {
+              "max_auc": 0.5811040000000001,
+              "mean_auc": 0.5451152,
+              "max_neural_auc": 0.509136,
+              "mean_neural_auc": 0.498676,
+              "min_brier": 0.24271888460564742
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.24866255144032923,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.3673456790123457
+          },
+          "ground_truth": {
+            "matched_gt_ids": [
+              "gt_coherent_ffl"
+            ],
+            "missed_gt_ids": [
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.3333333333333333,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 0.5,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.11221522008785,
+            "excess_nll_over_oracle_bits": 0.10782335847345337
+          },
+          "rules": [
+            {
+              "rule_id": "ag_k3_A_B_T__0e1t1_2e1t0_2e1t1",
+              "kind": "autoseed_graph_motif",
+              "description": "GRAPH(+) A=A B=B C=T | A-[+]->B C-[+]->A C-[+]->B [z=12.4]",
+              "spec": {
+                "type": "graph_motif",
+                "node_labels": [
+                  "A",
+                  "B",
+                  "T"
+                ],
+                "edges": [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 22.5,
+              "weight": 2.3758730946839344,
+              "param_bits": 6.0,
+              "total_bits": 28.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 1,
+          "emerge_neg": 0,
+          "fragment": 0,
+          "specialise": 0,
+          "merge": 0,
+          "disappear": 0,
+          "pair_emerge": 0
+        }
+      },
+      {
+        "seed": 802,
+        "B": {
+          "model_name": "B_EdgeDensityPrior",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.57897382860251,
+          "test_total_nll_bits": 19144.743457150627,
+          "test_total_mdl_bits": 19170.743457150627,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 5.487497624009848,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.540128,
+              "auc_ci95": [
+                0.4863272,
+                0.5900568
+              ],
+              "acc": 0.5,
+              "brier": 0.24996510301214114,
+              "logloss": 0.6930773292041392
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.509688,
+              "auc_ci95": [
+                0.4662696,
+                0.5632763999999999
+              ],
+              "acc": 0.504,
+              "brier": 0.2500421567392833,
+              "logloss": 0.6932315913922118
+            },
+            "fresh_gbdt": {
+              "auc": 0.5531039999999999,
+              "auc_ci95": [
+                0.5056008,
+                0.6015768
+              ],
+              "acc": 0.532,
+              "brier": 0.26777812731655176,
+              "logloss": 0.7436444209655405
+            },
+            "fresh_rf": {
+              "auc": 0.5723199999999999,
+              "auc_ci95": [
+                0.5227168,
+                0.6216292
+              ],
+              "acc": 0.546,
+              "brier": 0.2413267136136177,
+              "logloss": 0.6746099481048411
+            },
+            "fresh_logreg": {
+              "auc": 0.617584,
+              "auc_ci95": [
+                0.574492,
+                0.6656408
+              ],
+              "acc": 0.578,
+              "brier": 0.2359722111944822,
+              "logloss": 0.662252253347565
+            },
+            "summary": {
+              "max_auc": 0.617584,
+              "mean_auc": 0.5585648,
+              "max_neural_auc": 0.540128,
+              "mean_neural_auc": 0.524908,
+              "min_brier": 0.2359722111944822
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.2527777777777778,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.3729629629629629
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.09670965456648,
+            "excess_nll_over_oracle_bits": 0.4822641740360325
+          },
+          "rules": []
+        },
+        "C": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.57897382860251,
+          "test_total_nll_bits": 19144.743457150627,
+          "test_total_mdl_bits": 19170.743457150627,
+          "fit_wall_seconds": 0.39563655795063823,
+          "eval_wall_seconds": 4.199843575945124,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.540128,
+              "auc_ci95": [
+                0.4863272,
+                0.5900568
+              ],
+              "acc": 0.5,
+              "brier": 0.24996510301214114,
+              "logloss": 0.6930773292041392
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.509696,
+              "auc_ci95": [
+                0.46627,
+                0.563292
+              ],
+              "acc": 0.504,
+              "brier": 0.2500421566895979,
+              "logloss": 0.6932315901080935
+            },
+            "fresh_gbdt": {
+              "auc": 0.5531039999999999,
+              "auc_ci95": [
+                0.5056008,
+                0.6015768
+              ],
+              "acc": 0.532,
+              "brier": 0.26777812731655176,
+              "logloss": 0.7436444209655405
+            },
+            "fresh_rf": {
+              "auc": 0.5723199999999999,
+              "auc_ci95": [
+                0.5227168,
+                0.6216292
+              ],
+              "acc": 0.546,
+              "brier": 0.2413267136136177,
+              "logloss": 0.6746099481048411
+            },
+            "fresh_logreg": {
+              "auc": 0.617584,
+              "auc_ci95": [
+                0.574492,
+                0.6656408
+              ],
+              "acc": 0.578,
+              "brier": 0.2359722111944822,
+              "logloss": 0.662252253347565
+            },
+            "summary": {
+              "max_auc": 0.617584,
+              "mean_auc": 0.5585663999999999,
+              "max_neural_auc": 0.540128,
+              "mean_neural_auc": 0.524912,
+              "min_brier": 0.2359722111944822
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.2527777777777778,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.3729629629629629
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.09670965456648,
+            "excess_nll_over_oracle_bits": 0.4822641740360325
+          },
+          "rules": []
+        },
+        "D": {
+          "model_name": "D_ASE_AutoseedGraph",
+          "n_rules": 1,
+          "model_bits": 54.5,
+          "test_mean_nll_bits": 76.27621380100389,
+          "test_total_nll_bits": 19069.053450250973,
+          "test_total_mdl_bits": 19123.553450250973,
+          "fit_wall_seconds": 44.67495215393137,
+          "eval_wall_seconds": 4.4425585040589795,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.518624,
+              "auc_ci95": [
+                0.4642368,
+                0.5655844
+              ],
+              "acc": 0.52,
+              "brier": 0.24995714631299007,
+              "logloss": 0.6930614763660113
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.507368,
+              "auc_ci95": [
+                0.4644464000000001,
+                0.562098
+              ],
+              "acc": 0.522,
+              "brier": 0.25004086883272014,
+              "logloss": 0.6932289711874171
+            },
+            "fresh_gbdt": {
+              "auc": 0.5068959999999999,
+              "auc_ci95": [
+                0.4647744,
+                0.5617012
+              ],
+              "acc": 0.494,
+              "brier": 0.2784268499383061,
+              "logloss": 0.7618607426608098
+            },
+            "fresh_rf": {
+              "auc": 0.523296,
+              "auc_ci95": [
+                0.47177160000000007,
+                0.5712143999999999
+              ],
+              "acc": 0.512,
+              "brier": 0.24857448201954374,
+              "logloss": 0.6894818039751953
+            },
+            "fresh_logreg": {
+              "auc": 0.5597120000000001,
+              "auc_ci95": [
+                0.516058,
+                0.6126391999999999
+              ],
+              "acc": 0.544,
+              "brier": 0.24448088195690396,
+              "logloss": 0.6792737624732356
+            },
+            "summary": {
+              "max_auc": 0.5597120000000001,
+              "mean_auc": 0.5231792000000001,
+              "max_neural_auc": 0.518624,
+              "mean_neural_auc": 0.512996,
+              "min_brier": 0.24448088195690396
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.2529835390946502,
+            "p10_nn_dist_to_train": 0.20987654320987653,
+            "internal_diversity_mean_dist": 0.37419753086419744
+          },
+          "ground_truth": {
+            "matched_gt_ids": [
+              "gt_coherent_ffl"
+            ],
+            "missed_gt_ids": [
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.3333333333333333,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 0.5,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 76.09670965456648,
+            "excess_nll_over_oracle_bits": 0.17950414643740942
+          },
+          "rules": [
+            {
+              "rule_id": "ag_k3_A_B_T__0e1t1_2e1t0_2e1t1",
+              "kind": "autoseed_graph_motif",
+              "description": "GRAPH(+) A=A B=B C=T | A-[+]->B C-[+]->A C-[+]->B [z=5.5]",
+              "spec": {
+                "type": "graph_motif",
+                "node_labels": [
+                  "A",
+                  "B",
+                  "T"
+                ],
+                "edges": [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 22.5,
+              "weight": 2.246393685501926,
+              "param_bits": 6.0,
+              "total_bits": 28.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 1,
+          "emerge_neg": 0,
+          "fragment": 0,
+          "specialise": 0,
+          "merge": 0,
+          "disappear": 0,
+          "pair_emerge": 0
+        }
+      },
+      {
+        "seed": 803,
+        "B": {
+          "model_name": "B_EdgeDensityPrior",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.34768506495217,
+          "test_total_nll_bits": 19086.921266238045,
+          "test_total_mdl_bits": 19112.921266238045,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 4.0492399130016565,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.5173760000000001,
+              "auc_ci95": [
+                0.4642416,
+                0.571908
+              ],
+              "acc": 0.504,
+              "brier": 0.2498501465596546,
+              "logloss": 0.6928474389528062
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.46577599999999997,
+              "auc_ci95": [
+                0.417258,
+                0.5260168000000001
+              ],
+              "acc": 0.484,
+              "brier": 0.2502666555525056,
+              "logloss": 0.6936805171727454
+            },
+            "fresh_gbdt": {
+              "auc": 0.59464,
+              "auc_ci95": [
+                0.5464956000000001,
+                0.6426348000000001
+              ],
+              "acc": 0.564,
+              "brier": 0.2507219827471223,
+              "logloss": 0.6959452076041048
+            },
+            "fresh_rf": {
+              "auc": 0.579664,
+              "auc_ci95": [
+                0.526064,
+                0.6300792000000001
+              ],
+              "acc": 0.564,
+              "brier": 0.23770640959845604,
+              "logloss": 0.6665077185521083
+            },
+            "fresh_logreg": {
+              "auc": 0.61376,
+              "auc_ci95": [
+                0.5658979999999999,
+                0.6621628000000002
+              ],
+              "acc": 0.582,
+              "brier": 0.2332735003972433,
+              "logloss": 0.6582180954031331
+            },
+            "summary": {
+              "max_auc": 0.61376,
+              "mean_auc": 0.5542431999999999,
+              "max_neural_auc": 0.5173760000000001,
+              "mean_neural_auc": 0.491576,
+              "min_brier": 0.2332735003972433
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.24300411522633744,
+            "p10_nn_dist_to_train": 0.19753086419753085,
+            "internal_diversity_mean_dist": 0.3658024691358024
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 75.86099605088722,
+            "excess_nll_over_oracle_bits": 0.48668901406495024
+          },
+          "rules": []
+        },
+        "C": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 26.0,
+          "test_mean_nll_bits": 76.34768506495217,
+          "test_total_nll_bits": 19086.921266238045,
+          "test_total_mdl_bits": 19112.921266238045,
+          "fit_wall_seconds": 0.3089264709269628,
+          "eval_wall_seconds": 3.9611804069718346,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.5173760000000001,
+              "auc_ci95": [
+                0.4642416,
+                0.571908
+              ],
+              "acc": 0.504,
+              "brier": 0.2498501465596546,
+              "logloss": 0.6928474389528062
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.46577599999999997,
+              "auc_ci95": [
+                0.417258,
+                0.5260168000000001
+              ],
+              "acc": 0.484,
+              "brier": 0.2502666555525056,
+              "logloss": 0.6936805171727454
+            },
+            "fresh_gbdt": {
+              "auc": 0.59464,
+              "auc_ci95": [
+                0.5464956000000001,
+                0.6426348000000001
+              ],
+              "acc": 0.564,
+              "brier": 0.2507219827471223,
+              "logloss": 0.6959452076041048
+            },
+            "fresh_rf": {
+              "auc": 0.579664,
+              "auc_ci95": [
+                0.526064,
+                0.6300792000000001
+              ],
+              "acc": 0.564,
+              "brier": 0.23770640959845604,
+              "logloss": 0.6665077185521083
+            },
+            "fresh_logreg": {
+              "auc": 0.61376,
+              "auc_ci95": [
+                0.5658979999999999,
+                0.6621628000000002
+              ],
+              "acc": 0.582,
+              "brier": 0.2332735003972433,
+              "logloss": 0.6582180954031331
+            },
+            "summary": {
+              "max_auc": 0.61376,
+              "mean_auc": 0.5542431999999999,
+              "max_neural_auc": 0.5173760000000001,
+              "mean_neural_auc": 0.491576,
+              "min_brier": 0.2332735003972433
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.24300411522633744,
+            "p10_nn_dist_to_train": 0.19753086419753085,
+            "internal_diversity_mean_dist": 0.3658024691358024
+          },
+          "ground_truth": {
+            "matched_gt_ids": [],
+            "missed_gt_ids": [
+              "gt_coherent_ffl",
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.0,
+            "mechanism_precision": 0.0,
+            "mechanism_f1": 0.0,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 75.86099605088722,
+            "excess_nll_over_oracle_bits": 0.48668901406495024
+          },
+          "rules": []
+        },
+        "D": {
+          "model_name": "D_ASE_AutoseedGraph",
+          "n_rules": 1,
+          "model_bits": 54.5,
+          "test_mean_nll_bits": 76.02842110969243,
+          "test_total_nll_bits": 19007.105277423107,
+          "test_total_mdl_bits": 19061.605277423107,
+          "fit_wall_seconds": 32.02872695401311,
+          "eval_wall_seconds": 4.25158493896015,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.49727200000000005,
+              "auc_ci95": [
+                0.44907579999999997,
+                0.5499714
+              ],
+              "acc": 0.5,
+              "brier": 0.2499994502402457,
+              "logloss": 0.6931460809366053
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.46464799999999995,
+              "auc_ci95": [
+                0.419892,
+                0.5316556000000001
+              ],
+              "acc": 0.476,
+              "brier": 0.25030396934247756,
+              "logloss": 0.6937551607532548
+            },
+            "fresh_gbdt": {
+              "auc": 0.540096,
+              "auc_ci95": [
+                0.48814719999999995,
+                0.588104
+              ],
+              "acc": 0.522,
+              "brier": 0.26474681392351807,
+              "logloss": 0.7310959790596481
+            },
+            "fresh_rf": {
+              "auc": 0.509376,
+              "auc_ci95": [
+                0.4587456,
+                0.5690784
+              ],
+              "acc": 0.504,
+              "brier": 0.251685851138281,
+              "logloss": 0.696536555219257
+            },
+            "fresh_logreg": {
+              "auc": 0.5408,
+              "auc_ci95": [
+                0.49441280000000004,
+                0.5927764
+              ],
+              "acc": 0.516,
+              "brier": 0.24584892705162997,
+              "logloss": 0.6818624142849612
+            },
+            "summary": {
+              "max_auc": 0.5408,
+              "mean_auc": 0.5104384,
+              "max_neural_auc": 0.49727200000000005,
+              "mean_neural_auc": 0.48096,
+              "min_brier": 0.24584892705162997
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.24300411522633747,
+            "p10_nn_dist_to_train": 0.19753086419753085,
+            "internal_diversity_mean_dist": 0.36685185185185176
+          },
+          "ground_truth": {
+            "matched_gt_ids": [
+              "gt_coherent_ffl"
+            ],
+            "missed_gt_ids": [
+              "gt_forbid_3cycle",
+              "gt_incoherent_ffl_shoulder"
+            ],
+            "mechanism_recall": 0.3333333333333333,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 0.5,
+            "rare_shoulder_recovered": false,
+            "forbidden_cycle_recovered": false,
+            "oracle_test_nll_bits": 75.86099605088722,
+            "excess_nll_over_oracle_bits": 0.16742505880520753
+          },
+          "rules": [
+            {
+              "rule_id": "ag_k3_A_B_T__0e1t1_2e1t0_2e1t1",
+              "kind": "autoseed_graph_motif",
+              "description": "GRAPH(+) A=A B=B C=T | A-[+]->B C-[+]->A C-[+]->B [z=8.6]",
+              "spec": {
+                "type": "graph_motif",
+                "node_labels": [
+                  "A",
+                  "B",
+                  "T"
+                ],
+                "edges": [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "polarity": 1,
+              "code_bits": 22.5,
+              "weight": 2.6989339616412544,
+              "param_bits": 6.0,
+              "total_bits": 28.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 1,
+          "emerge_neg": 0,
+          "fragment": 0,
+          "specialise": 0,
+          "merge": 0,
+          "disappear": 0,
+          "pair_emerge": 0
+        }
+      }
+    ],
+    "aggregate": {
+      "B": {
+        "max_auc_mean": 0.630992,
+        "excess_nll_mean": 0.4967492173560828,
+        "mdl_mean": 19156.01404813415,
+        "f1_mean": 0.0,
+        "shoulder_rate": 0.0,
+        "forbid_cycle_rate": 0.0
+      },
+      "C": {
+        "max_auc_mean": 0.630992,
+        "excess_nll_mean": 0.4967492173560828,
+        "mdl_mean": 19156.01404813415,
+        "f1_mean": 0.0,
+        "shoulder_rate": 0.0,
+        "forbid_cycle_rate": 0.0
+      },
+      "D": {
+        "max_auc_mean": 0.5605386666666666,
+        "excess_nll_mean": 0.15158418790535677,
+        "mdl_mean": 19098.22279077147,
+        "f1_mean": 0.5,
+        "shoulder_rate": 0.0,
+        "forbid_cycle_rate": 0.0
+      }
+    }
+  },
+  "exp2a2_ca_kmer_nd": {
+    "per_seed": [
+      {
+        "seed": 201,
+        "eval": {
+          "model_name": "D_ASE_kmer_nd",
+          "n_rules": 7,
+          "model_bits": 130.0,
+          "test_mean_nll_bits": 23.181557742517917,
+          "test_total_nll_bits": 9272.623097007167,
+          "test_total_mdl_bits": 9402.623097007167,
+          "fit_wall_seconds": 79.11561395600438,
+          "eval_wall_seconds": 5.033363574999385,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.5106593749999999,
+              "auc_ci95": [
+                0.475023125,
+                0.550345390625
+              ],
+              "acc": 0.5,
+              "brier": 0.25000422977450076,
+              "logloss": 0.6931556395734124
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.49050312500000004,
+              "auc_ci95": [
+                0.46046781249999996,
+                0.526692265625
+              ],
+              "acc": 0.48625,
+              "brier": 0.2507453642997919,
+              "logloss": 0.6946412301076337
+            },
+            "fresh_gbdt": {
+              "auc": 0.5162187500000001,
+              "auc_ci95": [
+                0.47369374999999997,
+                0.551245234375
+              ],
+              "acc": 0.51625,
+              "brier": 0.26984708629386495,
+              "logloss": 0.7408161398050521
+            },
+            "fresh_rf": {
+              "auc": 0.5134124999999999,
+              "auc_ci95": [
+                0.47964796875,
+                0.550081171875
+              ],
+              "acc": 0.51625,
+              "brier": 0.2555271441014833,
+              "logloss": 0.7057719672492142
+            },
+            "fresh_logreg": {
+              "auc": 0.51304375,
+              "auc_ci95": [
+                0.4775878125,
+                0.550380390625
+              ],
+              "acc": 0.50625,
+              "brier": 0.2503279519682081,
+              "logloss": 0.6938066080986972
+            },
+            "summary": {
+              "max_auc": 0.5162187500000001,
+              "mean_auc": 0.5087675,
+              "max_neural_auc": 0.5106593749999999,
+              "mean_neural_auc": 0.50058125,
+              "min_brier": 0.25000422977450076
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0125,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.18194444444444444,
+            "p10_nn_dist_to_train": 0.10416666666666667,
+            "internal_diversity_mean_dist": 0.5010416666666667
+          },
+          "ground_truth": {
+            "n_gt_rules": 7,
+            "n_found_rules": 7,
+            "matched_gt_ids": [
+              "ca_000_to_1",
+              "ca_001_to_1",
+              "ca_011_to_1",
+              "ca_101_to_1",
+              "ca_110_to_1",
+              "ca_111_to_1",
+              "caexc_ca_110_to_1_dt2_dc0_v1_to_0"
+            ],
+            "missed_gt_ids": [],
+            "mechanism_recall": 1.0,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 1.0,
+            "rare_mechanism_recall": 1.0,
+            "negative_mechanism_recall": 1.0,
+            "oracle_test_nll_bits": 23.185388595484472,
+            "excess_nll_over_oracle_bits": -0.003830852966554943
+          },
+          "rules": [
+            {
+              "rule_id": "ca_011_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,1,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  1,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.1000700621282804,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_001_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.1313765589852474,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_101_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.2093897102367177,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_000_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -2.9337594853739115,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_111_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,1) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.0282997289727254,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_110_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 9.0,
+              "weight": 3.124085726627826,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "caexc_ca_110_to_1_dt2_dc0_v1_to_0",
+              "kind": "grid_ca_exc",
+              "description": "CA EXCEPTION to ca_110_to_1: IF cell(t-2,c+0)==1 -> 0",
+              "spec": {
+                "type": "grid_ca_exc",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "guard_dt": 2,
+                "guard_dc": 0,
+                "guard_val": 1,
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 13.0,
+              "weight": 5.661020891066064,
+              "param_bits": 6.0,
+              "total_bits": 19.0,
+              "parent_ids": [
+                "ca_110_to_1"
+              ],
+              "birth_cycle": 3,
+              "lifecycle_op": "specialise"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 1,
+          "emerge_neg": 6,
+          "fragment": 0,
+          "specialise": 1,
+          "merge": 0,
+          "disappear": 1,
+          "pair_emerge": 0
+        }
+      },
+      {
+        "seed": 202,
+        "eval": {
+          "model_name": "D_ASE_kmer_nd",
+          "n_rules": 7,
+          "model_bits": 130.0,
+          "test_mean_nll_bits": 23.28492165704556,
+          "test_total_nll_bits": 9313.968662818224,
+          "test_total_mdl_bits": 9443.968662818224,
+          "fit_wall_seconds": 59.42695952998474,
+          "eval_wall_seconds": 5.270062170922756,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.47604062500000005,
+              "auc_ci95": [
+                0.43725039062500004,
+                0.51340375
+              ],
+              "acc": 0.5,
+              "brier": 0.25000532540514103,
+              "logloss": 0.6931578314010554
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.5015625,
+              "auc_ci95": [
+                0.462489296875,
+                0.5464892187499999
+              ],
+              "acc": 0.495,
+              "brier": 0.2503735586323643,
+              "logloss": 0.6938950072320995
+            },
+            "fresh_gbdt": {
+              "auc": 0.479815625,
+              "auc_ci95": [
+                0.443224921875,
+                0.5114878125
+              ],
+              "acc": 0.48625,
+              "brier": 0.27947988869738116,
+              "logloss": 0.7629376667175262
+            },
+            "fresh_rf": {
+              "auc": 0.498571875,
+              "auc_ci95": [
+                0.46096593750000003,
+                0.54260953125
+              ],
+              "acc": 0.51375,
+              "brier": 0.2555193288112721,
+              "logloss": 0.7054413264610417
+            },
+            "fresh_logreg": {
+              "auc": 0.517215625,
+              "auc_ci95": [
+                0.47822726562499995,
+                0.56218171875
+              ],
+              "acc": 0.53125,
+              "brier": 0.2510180144979838,
+              "logloss": 0.6952304039128737
+            },
+            "summary": {
+              "max_auc": 0.517215625,
+              "mean_auc": 0.49464125000000003,
+              "max_neural_auc": 0.5015625,
+              "mean_neural_auc": 0.48880156250000006,
+              "min_brier": 0.25000532540514103
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0125,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.18524305555555556,
+            "p10_nn_dist_to_train": 0.10416666666666667,
+            "internal_diversity_mean_dist": 0.4978125
+          },
+          "ground_truth": {
+            "n_gt_rules": 7,
+            "n_found_rules": 7,
+            "matched_gt_ids": [
+              "ca_000_to_1",
+              "ca_001_to_1",
+              "ca_011_to_1",
+              "ca_101_to_1",
+              "ca_110_to_1",
+              "ca_111_to_1",
+              "caexc_ca_110_to_1_dt2_dc0_v1_to_0"
+            ],
+            "missed_gt_ids": [],
+            "mechanism_recall": 1.0,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 1.0,
+            "rare_mechanism_recall": 1.0,
+            "negative_mechanism_recall": 1.0,
+            "oracle_test_nll_bits": 23.268652561431065,
+            "excess_nll_over_oracle_bits": 0.016269095614497076
+          },
+          "rules": [
+            {
+              "rule_id": "ca_011_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,1,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  1,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.1190396124777044,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_101_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.142844034490207,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_001_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.171114861182563,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_000_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -2.9123435331857803,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_111_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,1) -> 0 (+)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 9.0,
+              "weight": 2.8631680865267324,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_110_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 9.0,
+              "weight": 3.2267377135067714,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "caexc_ca_110_to_1_dt2_dc0_v1_to_0",
+              "kind": "grid_ca_exc",
+              "description": "CA EXCEPTION to ca_110_to_1: IF cell(t-2,c+0)==1 -> 0",
+              "spec": {
+                "type": "grid_ca_exc",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "guard_dt": 2,
+                "guard_dc": 0,
+                "guard_val": 1,
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 13.0,
+              "weight": 5.644400843650762,
+              "param_bits": 6.0,
+              "total_bits": 19.0,
+              "parent_ids": [
+                "ca_110_to_1"
+              ],
+              "birth_cycle": 3,
+              "lifecycle_op": "specialise"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 2,
+          "emerge_neg": 5,
+          "fragment": 0,
+          "specialise": 1,
+          "merge": 0,
+          "disappear": 1,
+          "pair_emerge": 0
+        }
+      },
+      {
+        "seed": 203,
+        "eval": {
+          "model_name": "D_ASE_kmer_nd",
+          "n_rules": 7,
+          "model_bits": 130.0,
+          "test_mean_nll_bits": 23.17453983341387,
+          "test_total_nll_bits": 9269.815933365548,
+          "test_total_mdl_bits": 9399.815933365548,
+          "fit_wall_seconds": 93.806863824022,
+          "eval_wall_seconds": 5.064244816894643,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.494653125,
+              "auc_ci95": [
+                0.4549859375,
+                0.5278768750000001
+              ],
+              "acc": 0.5,
+              "brier": 0.2500550204898856,
+              "logloss": 0.6932572336907387
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.51005,
+              "auc_ci95": [
+                0.4739359375,
+                0.54934375
+              ],
+              "acc": 0.51,
+              "brier": 0.25003225799671974,
+              "logloss": 0.6932109075091302
+            },
+            "fresh_gbdt": {
+              "auc": 0.52265625,
+              "auc_ci95": [
+                0.4862928125,
+                0.5629778125
+              ],
+              "acc": 0.51875,
+              "brier": 0.26875281578900395,
+              "logloss": 0.7390991701898082
+            },
+            "fresh_rf": {
+              "auc": 0.5257937500000001,
+              "auc_ci95": [
+                0.48792437499999997,
+                0.56538953125
+              ],
+              "acc": 0.525,
+              "brier": 0.2530660869538299,
+              "logloss": 0.7013833823751231
+            },
+            "fresh_logreg": {
+              "auc": 0.51005,
+              "auc_ci95": [
+                0.4737515625,
+                0.5495175000000001
+              ],
+              "acc": 0.505,
+              "brier": 0.25071823049253383,
+              "logloss": 0.6945878677613898
+            },
+            "summary": {
+              "max_auc": 0.5257937500000001,
+              "mean_auc": 0.5126406250000001,
+              "max_neural_auc": 0.51005,
+              "mean_neural_auc": 0.5023515625,
+              "min_brier": 0.25003225799671974
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.01,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.1612847222222222,
+            "p10_nn_dist_to_train": 0.08333333333333333,
+            "internal_diversity_mean_dist": 0.5036458333333333
+          },
+          "ground_truth": {
+            "n_gt_rules": 7,
+            "n_found_rules": 7,
+            "matched_gt_ids": [
+              "ca_000_to_1",
+              "ca_001_to_1",
+              "ca_011_to_1",
+              "ca_101_to_1",
+              "ca_110_to_1",
+              "ca_111_to_1",
+              "caexc_ca_110_to_1_dt2_dc0_v1_to_0"
+            ],
+            "missed_gt_ids": [],
+            "mechanism_recall": 1.0,
+            "mechanism_precision": 1.0,
+            "mechanism_f1": 1.0,
+            "rare_mechanism_recall": 1.0,
+            "negative_mechanism_recall": 1.0,
+            "oracle_test_nll_bits": 23.17265245095833,
+            "excess_nll_over_oracle_bits": 0.0018873824555392105
+          },
+          "rules": [
+            {
+              "rule_id": "ca_011_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,1,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  1,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.173191018309008,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_101_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.087606573401266,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_001_to_0",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,1) -> 0 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  1
+                ],
+                "nxt": 0
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.2112275043597975,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_111_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,1) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  1
+                ],
+                "nxt": 1
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -3.07092805744724,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_000_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (0,0,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  0,
+                  0,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": -1,
+              "code_bits": 9.0,
+              "weight": -2.90828339279765,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "ca_110_to_1",
+              "kind": "grid_ca",
+              "description": "kmer_nd CA (1,1,0) -> 1 (-)",
+              "spec": {
+                "type": "grid_ca",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "nxt": 1
+              },
+              "polarity": 1,
+              "code_bits": 9.0,
+              "weight": 3.130171719685472,
+              "param_bits": 6.0,
+              "total_bits": 15.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "caexc_ca_110_to_1_dt2_dc0_v1_to_0",
+              "kind": "grid_ca_exc",
+              "description": "CA EXCEPTION to ca_110_to_1: IF cell(t-2,c+0)==1 -> 0",
+              "spec": {
+                "type": "grid_ca_exc",
+                "stencil": [
+                  1,
+                  1,
+                  0
+                ],
+                "guard_dt": 2,
+                "guard_dc": 0,
+                "guard_val": 1,
+                "nxt": 0
+              },
+              "polarity": 1,
+              "code_bits": 13.0,
+              "weight": 5.694622028271327,
+              "param_bits": 6.0,
+              "total_bits": 19.0,
+              "parent_ids": [
+                "ca_110_to_1"
+              ],
+              "birth_cycle": 3,
+              "lifecycle_op": "specialise"
+            }
+          ]
+        },
+        "lifecycle": {
+          "emerge": 0,
+          "emerge_neg": 7,
+          "fragment": 0,
+          "specialise": 1,
+          "merge": 0,
+          "disappear": 1,
+          "pair_emerge": 0
+        }
+      }
+    ],
+    "aggregate": {
+      "max_auc_mean": 0.5197427083333334,
+      "excess_nll_mean": 0.004775208367827115,
+      "f1_mean": 1.0,
+      "rare_recall_mean": 1.0
+    }
+  },
+  "exp2a3_true_adversary_blindness": {
+    "per_seed": {
+      "D_locked_D0_LinearBag": [
+        {
+          "seed": 811,
+          "cycle1_disc": "D0_LinearBag",
+          "cycle1_val_auc": 0.5309,
+          "max_disc_level": 0,
+          "fresh_max_auc": 0.99956875,
+          "excess_nll": 14.97897453327916,
+          "f1": 0.0,
+          "n_rules": 0
+        },
+        {
+          "seed": 812,
+          "cycle1_disc": "D0_LinearBag",
+          "cycle1_val_auc": 0.48337777777777774,
+          "max_disc_level": 0,
+          "fresh_max_auc": 0.999575,
+          "excess_nll": 14.65071209474109,
+          "f1": 0.0,
+          "n_rules": 0
+        },
+        {
+          "seed": 813,
+          "cycle1_disc": "D0_LinearBag",
+          "cycle1_val_auc": 0.46472777777777785,
+          "max_disc_level": 0,
+          "fresh_max_auc": 0.9994625,
+          "excess_nll": 14.822771611601006,
+          "f1": 0.0,
+          "n_rules": 0
+        }
+      ],
+      "D_ASE_Escalate": [
+        {
+          "seed": 811,
+          "cycle1_disc": "D1_LocalCNN1D",
+          "cycle1_val_auc": 0.9998333333333334,
+          "max_disc_level": 4,
+          "fresh_max_auc": 0.513209375,
+          "excess_nll": -0.0010601742512807988,
+          "f1": 1.0,
+          "n_rules": 1
+        },
+        {
+          "seed": 812,
+          "cycle1_disc": "D1_LocalCNN1D",
+          "cycle1_val_auc": 0.9999444444444444,
+          "max_disc_level": 4,
+          "fresh_max_auc": 0.5361843749999999,
+          "excess_nll": -0.0016638199633849382,
+          "f1": 1.0,
+          "n_rules": 1
+        },
+        {
+          "seed": 813,
+          "cycle1_disc": "D1_LocalCNN1D",
+          "cycle1_val_auc": 0.9998888888888889,
+          "max_disc_level": 4,
+          "fresh_max_auc": 0.525421875,
+          "excess_nll": 0.008626773129458698,
+          "f1": 1.0,
+          "n_rules": 1
+        }
+      ]
+    },
+    "summary": {
+      "D_locked_D0_LinearBag": {
+        "cycle1_val_auc": 0.4930018518518519,
+        "max_disc_level": 0.0,
+        "fresh_max_auc": 0.9995354166666667,
+        "excess_nll": 14.817486079873753,
+        "f1": 0.0,
+        "n_rules": 0.0
+      },
+      "D_ASE_Escalate": {
+        "cycle1_val_auc": 0.9998888888888889,
+        "max_disc_level": 4.0,
+        "fresh_max_auc": 0.5249385416666666,
+        "excess_nll": 0.0019675929715976537,
+        "f1": 1.0,
+        "n_rules": 1.0
+      }
+    }
+  },
+  "wall_seconds": 498.3989584579831
+}

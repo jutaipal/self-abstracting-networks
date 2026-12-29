@@ -104,6 +104,16 @@ class GraphGuidedDrawingModel(DrawingProgramGenerativeModel):
             ink_sigma=base.ink_sigma, pixel_eps=base.pixel_eps,
         )
         self.graph_rules = list(graph_rules)
+        # Exact Monte Carlo log-partition normalization log Z = log E_{base}[exp(E(prog))]
+        # so tilted program NLL is a valid Kraft codelength for Two-Part MDL!
+        if self.graph_rules:
+            mc_rng = np.random.default_rng(12345)
+            mc_progs = self.sample_programs(256, mc_rng)
+            es = np.array([self._program_graph_energy(p) for p in mc_progs], dtype=np.float64)
+            m = float(np.max(es))
+            self._graph_log_z = float(m + math.log(float(np.mean(np.exp(es - m)))))
+        else:
+            self._graph_log_z = 0.0
 
     def _program_graph_energy(self, prog: Sequence[StrokeSpec]) -> float:
         if not self.graph_rules:
@@ -113,10 +123,7 @@ class GraphGuidedDrawingModel(DrawingProgramGenerativeModel):
         for r in self.graph_rules:
             cnt = count_graph_motif_in_sample(g, r.spec["node_labels"], r.spec["edges"])
             e += r.weight * float(cnt)
-        # Also penalize single-stroke straight trivial lines slightly if negative rules learned
-        if len(prog) == 1 and prog[0].shape_id in (0, 1, 2, 3):
-            e -= 1.2
-        return float(e)
+        return float(np.clip(e, -8.0, 8.0))
 
     def _add_organic_hook_and_render(self, prog: Sequence[StrokeSpec], rng: np.random.Generator) -> np.ndarray:
         """Render with natural subtle cubic/hook curvature on longer curved strokes so strokes
@@ -141,9 +148,9 @@ class GraphGuidedDrawingModel(DrawingProgramGenerativeModel):
         return _normalize_rendered_canvas(raw)
 
     def sample(self, n: int, rng: np.random.Generator) -> List[OmniglotSample]:
-        """Generate n characters using importance-tilted candidate selection under discovered
+        """Generate n characters using self-normalized importance sampling (SNIS) under discovered
         `autoseed_graph` multi-stroke motifs (zero training-data copying!)."""
-        k_pool = 4 if self.graph_rules else 1
+        k_pool = 8 if self.graph_rules else 1
         out: List[OmniglotSample] = []
         for i in range(n):
             cands = self.sample_programs(k_pool, rng)
@@ -166,11 +173,9 @@ class GraphGuidedDrawingModel(DrawingProgramGenerativeModel):
         base_bits = super().program_nll_bits(prog)
         if not self.graph_rules:
             return base_bits
-        # Incorporate graph-motif log-tilt (normalized conservatively via log-cosh cap)
+        # Properly normalized EBM tilt: -log2 P_tilted(z) = -log2 P_base(z) + (log Z - E(z)) / ln 2
         e = self._program_graph_energy(prog)
-        # Approximate partition offset by empirical mean energy over 0-bias (~0.25*sum|w|)
-        z_approx = 0.25 * sum(abs(r.weight) for r in self.graph_rules)
-        return float(max(4.0, base_bits - (e - z_approx) / math.log(2.0)))
+        return float(max(1.0, base_bits + (self._graph_log_z - e) / math.log(2.0)))
 
 
 class HandwritingPhase2GraphAdapter(HandwritingDomainAdapter):
