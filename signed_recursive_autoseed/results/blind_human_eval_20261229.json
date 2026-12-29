@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-29",
+  "evaluator": "human_user_blinded",
+  "user_blind_notes": "the music is much slower, and also much harder to tell. the images are still relatively easy, the background is not right and some feature correlations are off",
+  "music_8bar_piano": {
+    "n_answered": 19,
+    "n_correct": 9,
+    "accuracy": 0.4737,
+    "binom_p_greater": 0.6762,
+    "confusion": {
+      "real_as_real": 6,
+      "real_as_autoseed": 3,
+      "autoseed_as_autoseed": 3,
+      "autoseed_as_real_fooled": 7
+    },
+    "items": {
+      "M01": {
+        "truth": "R",
+        "guess": "A",
+        "correct": false,
+        "detail": "Haydn (op50n1/op50n1-03)"
+      },
+      "M02": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed739"
+      },
+      "M03": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedRecursiveV2_RegimeMix_seed713"
+      },
+      "M04": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Mozart (k546/k546-01)"
+      },
+      "M05": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Mozart (k465/k465-04)"
+      },
+      "M06": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed817"
+      },
+      "M07": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed791"
+      },
+      "M08": {
+        "truth": "R",
+        "guess": "A",
+        "correct": false,
+        "detail": "Haydn (op20n5/op20n5-01)"
+      },
+      "M09": {
+        "truth": "R",
+        "guess": null,
+        "correct": null,
+        "detail": "Mozart (k168/k168-01)"
+      },
+      "M10": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed778"
+      },
+      "M11": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Haydn (op01n3/op01n3-01)"
+      },
+      "M12": {
+        "truth": "R",
+        "guess": "A",
+        "correct": false,
+        "detail": "Mozart (k169/k169-04)"
+      },
+      "M13": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedRecursiveV2_RegimeMix_seed765"
+      },
+      "M14": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Haydn (op20n5/op20n5-02)"
+      },
+      "M15": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed700"
+      },
+      "M16": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Haydn (op64n6/op64n6-04)"
+      },
+      "M17": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Mozart (k465/k465-01)"
+      },
+      "M18": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed726"
+      },
+      "M19": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedRecursiveV2_RegimeMix_seed752"
+      },
+      "M20": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedRecursiveV2_RegimeMix_seed804"
+      }
+    }
+  },
+  "pictures_128_evoflow": {
+    "n_answered": 19,
+    "n_correct": 18,
+    "accuracy": 0.9474,
+    "binom_p_greater": 4e-05,
+    "confusion": {
+      "real_as_real": 9,
+      "real_as_autoseed": 0,
+      "autoseed_as_autoseed": 9,
+      "autoseed_as_real_fooled": 1
+    },
+    "items": {
+      "P01": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_cat_3"
+      },
+      "P02": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_human_seed1019"
+      },
+      "P03": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_dog_0"
+      },
+      "P04": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_cat_seed951"
+      },
+      "P05": {
+        "truth": "A",
+        "guess": "R",
+        "correct": false,
+        "detail": "SignedAutoseed_EvoFlow_flower_seed1053"
+      },
+      "P06": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_dog_seed985"
+      },
+      "P07": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_human_seed1036"
+      },
+      "P08": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_cat_seed934"
+      },
+      "P09": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_dog_1"
+      },
+      "P10": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_cat_1"
+      },
+      "P11": {
+        "truth": "R",
+        "guess": null,
+        "correct": null,
+        "detail": "Real_heldout_human_1"
+      },
+      "P12": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_flower_seed1070"
+      },
+      "P13": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_cat_seed917"
+      },
+      "P14": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_dog_seed1002"
+      },
+      "P15": {
+        "truth": "A",
+        "guess": "A",
+        "correct": true,
+        "detail": "SignedAutoseed_EvoFlow_cat_seed968"
+      },
+      "P16": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_flower_0"
+      },
+      "P17": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_flower_1"
+      },
+      "P18": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_cat_0"
+      },
+      "P19": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_human_0"
+      },
+      "P20": {
+        "truth": "R",
+        "guess": "R",
+        "correct": true,
+        "detail": "Real_heldout_cat_2"
+      }
+    }
+  }
+}
