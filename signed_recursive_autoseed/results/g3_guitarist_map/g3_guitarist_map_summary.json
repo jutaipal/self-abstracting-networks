@@ -1,0 +1,579 @@
+{
+  "runtime_sec": 41.4,
+  "n_guitarists": 13,
+  "total_real_songs": 138,
+  "songs_per_guitarist": {
+    "Bob_Marley": 15,
+    "Carlos_Santana": 12,
+    "David_Gilmour": 14,
+    "Eric_Clapton": 14,
+    "Gary_Moore": 5,
+    "Jimi_Hendrix": 7,
+    "Jimmy_Page": 14,
+    "Kirk_Hammett": 13,
+    "Mark_Knopfler": 9,
+    "Pat_Metheny": 4,
+    "Ritchie_Blackmore": 10,
+    "Slash": 9,
+    "Tony_Iommi": 12
+  },
+  "song_split_cv": {
+    "n_folds": 4,
+    "top1_acc": 0.2681,
+    "chance_top1": 0.0769,
+    "lift_over_chance": 3.49,
+    "top3_acc": 0.4855,
+    "macro_roc_auc": 0.6731
+  },
+  "closest_pairs": [
+    [
+      "Carlos_Santana",
+      "Slash",
+      0.344
+    ],
+    [
+      "Carlos_Santana",
+      "Gary_Moore",
+      0.258
+    ],
+    [
+      "Carlos_Santana",
+      "Pat_Metheny",
+      0.254
+    ],
+    [
+      "Gary_Moore",
+      "Pat_Metheny",
+      0.226
+    ],
+    [
+      "Jimi_Hendrix",
+      "Kirk_Hammett",
+      0.211
+    ]
+  ],
+  "furthest_pairs": [
+    [
+      "Mark_Knopfler",
+      "Ritchie_Blackmore",
+      -0.268
+    ],
+    [
+      "Kirk_Hammett",
+      "Mark_Knopfler",
+      -0.306
+    ],
+    [
+      "Bob_Marley",
+      "Eric_Clapton",
+      -0.307
+    ],
+    [
+      "Jimi_Hendrix",
+      "Tony_Iommi",
+      -0.308
+    ],
+    [
+      "Carlos_Santana",
+      "Tony_Iommi",
+      -0.4
+    ]
+  ],
+  "signed_peaks_by_guitarist": {
+    "Bob_Marley": [
+      [
+        "rhy(+0L->+0L)",
+        64.74
+      ],
+      [
+        "rhy(+0S->+0S)",
+        24.4
+      ],
+      [
+        "iv3(0, 0, 0)",
+        15.76
+      ],
+      [
+        "iv3(7, -7, 0)",
+        15.44
+      ]
+    ],
+    "Carlos_Santana": [
+      [
+        "rhy(-1F->+1F)",
+        31.26
+      ],
+      [
+        "rhy(-1F->-1F)",
+        26.31
+      ],
+      [
+        "rhy(+1F->-1F)",
+        19.6
+      ],
+      [
+        "gap2(iv=-5,s2=+0)",
+        19.37
+      ]
+    ],
+    "David_Gilmour": [
+      [
+        "rhy(-1M->-1M)",
+        33.37
+      ],
+      [
+        "rhy(-1M->+1M)",
+        28.14
+      ],
+      [
+        "rhy(+0F->-1M)",
+        26.59
+      ],
+      [
+        "rhy(+1M->+1M)",
+        25.58
+      ]
+    ],
+    "Eric_Clapton": [
+      [
+        "iv3(-7, 7, 0)",
+        28.43
+      ],
+      [
+        "iv3(0, -7, 7)",
+        27.91
+      ],
+      [
+        "iv3(7, 0, -7)",
+        23.17
+      ],
+      [
+        "rhy(-1M->+1S)",
+        22.8
+      ]
+    ],
+    "Gary_Moore": [
+      [
+        "rhy(+0F->+0F)",
+        76.67
+      ],
+      [
+        "iv3(0, 0, 0)",
+        33.65
+      ],
+      [
+        "gap4(s2=+0,s4=+0)",
+        25.6
+      ],
+      [
+        "gap2(iv=+0,s2=+0)",
+        24.82
+      ]
+    ],
+    "Jimi_Hendrix": [
+      [
+        "gap2(iv=+1,s2=+2)",
+        13.25
+      ],
+      [
+        "rhy(+1S->+1S)",
+        11.32
+      ],
+      [
+        "rhy(+1F->-1M)",
+        10.29
+      ],
+      [
+        "rhy(+0F->+0F)",
+        9.29
+      ]
+    ],
+    "Jimmy_Page": [
+      [
+        "rhy(+0M->+0F)",
+        20.08
+      ],
+      [
+        "iv3(7, 0, 0)",
+        16.26
+      ],
+      [
+        "rhy(+0F->-1F)",
+        16.09
+      ],
+      [
+        "iv3(0, 0, -7)",
+        15.57
+      ]
+    ],
+    "Kirk_Hammett": [
+      [
+        "gap2(iv=+0,s2=+7)",
+        32.03
+      ],
+      [
+        "iv3(0, 0, 7)",
+        25.0
+      ],
+      [
+        "gap4(s2=+7,s4=+0)",
+        24.96
+      ],
+      [
+        "gap4(s2=+0,s4=+7)",
+        24.26
+      ]
+    ],
+    "Mark_Knopfler": [
+      [
+        "rhy(+0M->+0M)",
+        41.27
+      ],
+      [
+        "rhy(+1F->+0M)",
+        36.25
+      ],
+      [
+        "iv3(0, 0, 2)",
+        21.66
+      ],
+      [
+        "rhy(+1F->+1F)",
+        21.44
+      ]
+    ],
+    "Ritchie_Blackmore": [
+      [
+        "rhy(+1S->-1S)",
+        41.37
+      ],
+      [
+        "rhy(-1S->+1S)",
+        39.9
+      ],
+      [
+        "iv3(7, -7, 7)",
+        23.77
+      ],
+      [
+        "rhy(+0M->+0S)",
+        23.49
+      ]
+    ],
+    "Slash": [
+      [
+        "gap2(iv=+1,s2=+0)",
+        11.73
+      ],
+      [
+        "gap2(iv=-1,s2=-3)",
+        11.26
+      ],
+      [
+        "rhy(-1L->+1M)",
+        10.68
+      ],
+      [
+        "rhy(+1M->-1L)",
+        10.5
+      ]
+    ],
+    "Tony_Iommi": [
+      [
+        "rhy(+0M->+0M)",
+        23.38
+      ],
+      [
+        "rhy(+1M->+0S)",
+        19.99
+      ],
+      [
+        "gap2(iv=+0,s2=+0)",
+        17.27
+      ],
+      [
+        "iv3(0, 0, 0)",
+        14.63
+      ]
+    ],
+    "Pat_Metheny": [
+      [
+        "rhy(-1M->-1M)",
+        28.96
+      ],
+      [
+        "rhy(+1S->+1S)",
+        24.21
+      ],
+      [
+        "rhy(-1S->-1S)",
+        15.9
+      ],
+      [
+        "rhy(-1S->-1M)",
+        15.41
+      ]
+    ]
+  },
+  "depleted_craters_by_guitarist": {
+    "Bob_Marley": [
+      [
+        "rhy(+0M->+0M)",
+        -15.74
+      ],
+      [
+        "rhy(+1F->+1F)",
+        -10.39
+      ],
+      [
+        "gap2(iv=+7,s2=+7)",
+        -10.32
+      ]
+    ],
+    "Carlos_Santana": [
+      [
+        "iv3(0, 0, 0)",
+        -22.08
+      ],
+      [
+        "gap2(iv=+0,s2=+0)",
+        -21.85
+      ],
+      [
+        "rhy(+0M->+0M)",
+        -13.27
+      ]
+    ],
+    "David_Gilmour": [
+      [
+        "gap2(iv=+0,s2=+0)",
+        -22.75
+      ],
+      [
+        "iv3(0, 0, 0)",
+        -20.98
+      ],
+      [
+        "gap4(s2=+0,s4=+0)",
+        -19.36
+      ]
+    ],
+    "Eric_Clapton": [
+      [
+        "rhy(+0F->+0F)",
+        -18.92
+      ],
+      [
+        "iv3(0, 0, 0)",
+        -13.18
+      ],
+      [
+        "gap2(iv=+0,s2=+0)",
+        -12.83
+      ]
+    ],
+    "Gary_Moore": [
+      [
+        "rhy(+0M->+0M)",
+        -12.15
+      ],
+      [
+        "rhy(+0M->+1M)",
+        -7.8
+      ],
+      [
+        "rhy(+1M->+1M)",
+        -6.86
+      ]
+    ],
+    "Jimi_Hendrix": [
+      [
+        "rhy(+0M->+0M)",
+        -12.49
+      ],
+      [
+        "gap4(s2=+0,s4=+0)",
+        -7.88
+      ],
+      [
+        "gap4(s2=-7,s4=+0)",
+        -6.79
+      ]
+    ],
+    "Jimmy_Page": [
+      [
+        "rhy(-1M->+1F)",
+        -10.27
+      ],
+      [
+        "rhy(+1F->-1M)",
+        -9.87
+      ],
+      [
+        "gap4(s2=+7,s4=+0)",
+        -9.4
+      ]
+    ],
+    "Kirk_Hammett": [
+      [
+        "iv3(-7, 7, 0)",
+        -14.33
+      ],
+      [
+        "iv3(0, -7, 7)",
+        -14.0
+      ],
+      [
+        "gap2(iv=-7,s2=+0)",
+        -12.7
+      ]
+    ],
+    "Mark_Knopfler": [
+      [
+        "rhy(+1F->-1F)",
+        -16.1
+      ],
+      [
+        "rhy(-1F->+1F)",
+        -15.62
+      ],
+      [
+        "rhy(-1F->-1F)",
+        -13.8
+      ]
+    ],
+    "Ritchie_Blackmore": [
+      [
+        "rhy(+0M->+0M)",
+        -13.43
+      ],
+      [
+        "rhy(+1M->-1M)",
+        -13.28
+      ],
+      [
+        "rhy(-1M->+1M)",
+        -11.27
+      ]
+    ],
+    "Slash": [
+      [
+        "gap2(iv=+0,s2=+0)",
+        -12.27
+      ],
+      [
+        "iv3(0, 0, 0)",
+        -12.24
+      ],
+      [
+        "rhy(+0F->+0F)",
+        -9.59
+      ]
+    ],
+    "Tony_Iommi": [
+      [
+        "iv3(-7, 7, -7)",
+        -11.86
+      ],
+      [
+        "rhy(-1M->+1F)",
+        -11.07
+      ],
+      [
+        "rhy(-1M->-1M)",
+        -10.56
+      ]
+    ],
+    "Pat_Metheny": [
+      [
+        "gap2(iv=+0,s2=+0)",
+        -19.09
+      ],
+      [
+        "gap4(s2=+0,s4=+0)",
+        -18.94
+      ],
+      [
+        "iv3(0, 0, 0)",
+        -16.81
+      ]
+    ]
+  },
+  "tracks": [
+    {
+      "file": "01_G3_Classic_Summit_Moore_Santana_Blackmore.wav",
+      "title": "Track 1: Classic G3 Summit \u2014 Gary Moore \u2194 Carlos Santana \u2194 Ritchie Blackmore (3-Way Q\u2013A + Harmonized Finale)",
+      "desc": "32 bars @ 120 BPM (D minor / Dorian). Gary Moore opens with smoky woody PAF blues bends (Left), Carlos Santana answers in creamy Mesa/Boogie Dorian sustain over Latin cowbell & timbales (Center-Left), Ritchie Blackmore erupts into blistering 15+ nps Harmonic Minor shred on Marshall Plexi (Right), uniting in a Twin-Guitar Harmonized Finale!",
+      "harsh_fizz_gt4khz_pct": 1.54,
+      "warm_vocal_mid_pct": 68.8,
+      "crest_factor_db": 12.7,
+      "dur_s": 66.5,
+      "lead_voices": {
+        "moore_blues": {
+          "n_notes": 64,
+          "peak_nps": 3.5
+        },
+        "santana_boogie": {
+          "n_notes": 32,
+          "peak_nps": 4.0
+        },
+        "yngwie_fast_shred": {
+          "n_notes": 126,
+          "peak_nps": 8.5
+        }
+      },
+      "bpm": 120.0,
+      "bars": 32
+    },
+    {
+      "file": "02_G3_Melodic_Masters_Gilmour_Hendrix_Knopfler.wav",
+      "title": "Track 2: Melodic & Space-Blues G3 \u2014 David Gilmour \u2194 Jimi Hendrix \u2194 Mark Knopfler",
+      "desc": "32 bars @ 106 BPM (E minor). David Gilmour's spacious weeping bends (Left) answered by Jimi Hendrix's fiery psychedelic overdrive pentatonic bursts (Right) and Mark Knopfler's sparkling clean Fender fingerpicked arpeggios (Center-Right), closing in a soaring harmonized blues-rock duel!",
+      "harsh_fizz_gt4khz_pct": 0.74,
+      "warm_vocal_mid_pct": 66.7,
+      "crest_factor_db": 14.0,
+      "dur_s": 75.28,
+      "lead_voices": {
+        "santana_boogie": {
+          "n_notes": 61,
+          "peak_nps": 2.5
+        },
+        "moore_blues": {
+          "n_notes": 95,
+          "peak_nps": 5.5
+        },
+        "reggae_clean_dub": {
+          "n_notes": 74,
+          "peak_nps": 5.5
+        }
+      },
+      "bpm": 106.0,
+      "bars": 32
+    },
+    {
+      "file": "03_G3_MaxDistance_Bridge_Hammett_Marley_Metheny_Santana.wav",
+      "title": "Track 3: Max-Distance Map Bridge \u2014 Kirk Hammett \u2194 Bob Marley (One-Drop Dub) \u2194 Pat Metheny (WJazzD) \u2194 Santana",
+      "desc": "32 bars @ 116 BPM (A minor). Deliberately bridges the FURTHEST-APART nodes on our Autoseed Guitarist Relatedness Map: Metallica thrash-shred (Kirk Hammett) drops straight into One-Drop Roots Reggae skank & dub tape echo (Bob Marley), hands off to Pat Metheny's real WJazzD chromatic jazz-fusion lines, and climaxes with Carlos Santana's Afro-Cuban percussion summit!",
+      "harsh_fizz_gt4khz_pct": 1.62,
+      "warm_vocal_mid_pct": 61.2,
+      "crest_factor_db": 14.3,
+      "dur_s": 68.79,
+      "lead_voices": {
+        "yngwie_fast_shred": {
+          "n_notes": 101,
+          "peak_nps": 9.0
+        },
+        "reggae_clean_dub": {
+          "n_notes": 100,
+          "peak_nps": 6.0
+        },
+        "santana_boogie": {
+          "n_notes": 32,
+          "peak_nps": 4.0
+        }
+      },
+      "bpm": 116.0,
+      "bars": 32
+    }
+  ]
+}
