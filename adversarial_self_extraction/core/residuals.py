@@ -180,7 +180,7 @@ def detect_bimodal_rules(
         s_act = bundle.logits_real[active]
         # High mean positive residual OR elevated spread among active instances
         score = float(np.mean(np.maximum(0.0, s_act)) + 0.5 * (np.std(s_act) / base_std))
-        if score > 0.65:
+        if score > 0.30:
             flagged.append((rule, score))
     flagged.sort(key=lambda x: x[1], reverse=True)
     return flagged

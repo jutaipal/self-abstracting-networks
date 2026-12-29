@@ -61,16 +61,13 @@ def build_synthetic_world(
 
     if world_type == "recursive_grammar":
         V, L = 6, 24  # 0='(', 1=')', 2='[', 3=']', 4='a', 5='b'
-        base = np.array([0.35, -0.2, 0.30, -0.2, 0.25, 0.15], dtype=np.float64)
+        # Non-redundant ground truth: base suppresses unmatched closes; bal_match_top opens matching close!
+        base = np.array([0.45, -2.6, 0.40, -2.6, 0.35, 0.25], dtype=np.float64)
         all_rules = [
-            Rule("bal_forbid_unmatched_close_0x1_2x3", "balance_match",
-                 "FORBID unmatched close ) or ]",
-                 {"type": "balance_match", "pairs": [[0, 1], [2, 3]], "mode": "forbid_unmatched_close"},
-                 polarity=-1, weight=-4.8 * scale),
             Rule("bal_match_top_0x1_2x3", "balance_match",
                  "MATCH top-of-stack close ) or ]",
                  {"type": "balance_match", "pairs": [[0, 1], [2, 3]], "mode": "match_top"},
-                 polarity=+1, weight=2.4 * scale),
+                 polarity=+1, weight=4.4 * scale),
             Rule("bal_force_close_near_end_0x1_2x3", "balance_match",
                  "FORCE close open brackets near end",
                  {"type": "balance_match", "pairs": [[0, 1], [2, 3]], "mode": "force_close_near_end"},
@@ -80,15 +77,13 @@ def build_synthetic_world(
                  {"type": "balance_match", "pairs": [[0, 1], [2, 3]], "mode": "forbid_open_near_end"},
                  polarity=-1, weight=-5.0 * scale),
             Rule("ngram_0_to_4", "ngram", "IF '(' THEN 'a' (+)",
-                 {"type": "ngram", "ctx": [0], "nxt": 4}, polarity=+1, weight=2.2 * scale),
-            Rule("ngram_2_to_5", "ngram", "IF '[' THEN 'b' (+)",
-                 {"type": "ngram", "ctx": [2], "nxt": 5}, polarity=+1, weight=2.1 * scale),
+                 {"type": "ngram", "ctx": [0], "nxt": 4}, polarity=+1, weight=2.4 * scale),
             Rule("ngram_4_4_to_4", "ngram", "FORBID 'aaa' (-)",
-                 {"type": "ngram", "ctx": [4, 4], "nxt": 4}, polarity=-1, weight=-3.2 * scale),
+                 {"type": "ngram", "ctx": [4, 4], "nxt": 4}, polarity=-1, weight=-3.6 * scale),
             Rule("lag4_4_to_5", "lag_pair", "IF x[t-4]='a' THEN 'b' (+)",
-                 {"type": "lag_pair", "lag": 4, "src": 4, "dst": 5}, polarity=+1, weight=1.8 * scale),
+                 {"type": "lag_pair", "lag": 4, "src": 4, "dst": 5}, polarity=+1, weight=2.1 * scale),
         ]
-        k_use = max(4, min(len(all_rules), complexity + 2))
+        k_use = max(3, min(len(all_rules), complexity + 2))
         rules = all_rules[:k_use]
         w = np.array([r.weight for r in rules], dtype=np.float64)
         gt = CausalRuleGenerativeModel(V, L, base, rules, w)
@@ -101,14 +96,13 @@ def build_synthetic_world(
         )
 
     if world_type == "cellular_automaton":
-        # 2D spacetime grid T=8, W=6 (L=48), V=2: Stochastic Rule 110 + rare 2-row-back exception!
-        # Rule 110: (111)->0, (110)->1, (101)->1, (100)->0, (011)->1, (010)->1, (001)->1, (000)->0
+        # 2D spacetime grid T=8, W=6 (L=48), V=2: Non-redundant stochastic CA (Rule 110 core) + rare 2-row exception!
         V = 2
         T, W = 8, 6
         L = T * W
-        base = np.array([0.4, -0.4], dtype=np.float64)
-        r110_ones = [(1, 1, 0), (1, 0, 1), (0, 1, 1), (0, 1, 0), (0, 0, 1)]
-        r110_zeros = [(1, 1, 1), (1, 0, 0), (0, 0, 0)]
+        base = np.array([0.0, 0.0], dtype=np.float64)
+        r110_ones = [(1, 1, 0), (1, 0, 1), (0, 1, 1), (0, 0, 1)]
+        r110_zeros = [(1, 1, 1), (0, 0, 0)]
         rules: List[Rule] = []
         for (l, c, r) in r110_ones:
             rules.append(Rule(
@@ -116,18 +110,18 @@ def build_synthetic_world(
                 {"type": "grid_ca", "stencil": [l, c, r], "nxt": 1},
                 polarity=+1, weight=3.6 * scale,
             ))
-        for (l, c, r) in r110_zeros[: max(1, min(3, complexity - 1))]:
+        for (l, c, r) in r110_zeros[: max(1, min(2, complexity - 1))]:
             rules.append(Rule(
                 f"ca_{l}{c}{r}_to_1", "grid_ca", f"Rule110 FORBID ({l},{c},{r}) -> 1 (-)",
                 {"type": "grid_ca", "stencil": [l, c, r], "nxt": 1},
-                polarity=-1, weight=-3.0 * scale,
+                polarity=-1, weight=-3.4 * scale,
             ))
-        # Rare spacetime exception (~5%): when (1,1,0) AND cell 2 rows back at same col == 1, flip to 0!
+        # Rare spacetime exception (~5%): when (1,1,0) AND cell 2 rows back at same col == 1, override to 0!
         rare_exc = Rule(
             "caexc_ca_110_to_1_dt2_dc0_v1_to_0", "grid_ca_exc",
             "RARE CA EXCEPTION: (1,1,0) & cell(t-2,c)==1 -> 0",
             {"type": "grid_ca_exc", "stencil": [1, 1, 0], "guard_dt": 2, "guard_dc": 0, "guard_val": 1, "nxt": 0},
-            polarity=+1, weight=6.2 * scale,
+            polarity=+1, weight=6.5 * scale,
         )
         if complexity >= 3:
             rules.append(rare_exc)

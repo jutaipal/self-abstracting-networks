@@ -1,0 +1,5 @@
+nohup: ignoring input
+
+=== EXP 1A: DELIBERATELY OMITTED MECHANISM DISCOVERY PROOF ===
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(

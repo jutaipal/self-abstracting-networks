@@ -85,7 +85,7 @@ def _serialize_history(history) -> List[Dict[str, Any]]:
 def run_omitted_mechanism_proof(seeds: Sequence[int] = (101, 102, 103)) -> Dict[str, Any]:
     print("\n=== EXP 1A: DELIBERATELY OMITTED MECHANISM DISCOVERY PROOF ===", flush=True)
     omissions = {
-        "recursive_grammar": ["bal_forbid_unmatched_close_0x1_2x3", "ngram_4_4_to_4"],
+        "recursive_grammar": ["bal_match_top_0x1_2x3", "ngram_4_4_to_4"],
         "cellular_automaton": ["ca_110_to_1", "caexc_ca_110_to_1_dt2_dc0_v1_to_0"],
         "interacting_dynamics": ["agent_off3_s3_self-1_to_0", "agent_off1_s3_self3_to_1"],
         "hierarchical_rare_exception": ["lag4_4_to_0", "exc_ngram_0_1_to_2_lag4_3_to_4"],
