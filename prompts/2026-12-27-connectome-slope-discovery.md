@@ -640,3 +640,13 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - `L1_UrConstellation_0NN`: crisp deformable part-prototype constellations (`UrCat_1..4` hit `UrPWM = 0.511–0.677`, matching real held-out cats at `0.578`!).
    - `R2_SDTurbo_Unsteered` (`strength = 0.76`, ~0.4s/img, ZERO Rube Goldberg training): turned ALL 8 scratch-invented constellations (`4` Cats, `2` Flowers, `2` Visionary OOD artworks) into sharp, recognizable images while maintaining **`LayoutCos = 0.970`** and lifting **`UrPWM = 0.503`** (highest overall!).
    - `R3_SDTurbo_LowPass_UrLeash`: tightened macro layout fidelity (`LayoutCos = 0.990`) and protected `UrPWM` on both Visionary OOD pieces (`0.191 → 0.275` Cat OOD; `0.411 → 0.452` Flower OOD) while slightly softening micro-contrast (`Grad 0.0132 → 0.0075`), establishing the cleanest operational rule: single-pass frozen `SD-Turbo` final yard for in-domain constellations, gentle low-pass leash specifically for rare/OOD Gravity-Well protection.
+
+### 96. 2026-12-29T16:15:42Z — Blinded Vision Turing Test v4 (`U01–U20`: 100% From-Scratch `Ur-Autoseed` → Frozen `SD-Turbo`) + `Ur-Autoseed` for Music Analysis
+> OK, lets do turing for this and then urautoseed to frozen sdturbo. do you think urautoseed has promise also for music?
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `aed5d11` + CDN pin, script `signed_recursive_autoseed/ur_autoseed_blind_turing_v4.py`):**
+1. **100% From-Scratch Blinded Vision Turing Test v4 (`U01–U20`, 5 Cats + 5 Flowers per side, native `256×256`):**
+   - **Zero held-out photo copying & zero Rube Goldberg training:** 10 untouched native-256px held-out photos (fresh indices `[10..14]`) vs. 10 brand-new images invented purely from Layer-1 `Ur-Autoseed` (`V = 8` deformable part constellations, `0` neural params) → frozen `SD-Turbo` final yard (`strength = 0.80`, automated `Ur-Autoseed` Soft Graph-PWM + sharpness selection gate).
+   - **Matched Pre-Flight Audit:** `Real HF = 8.18%` vs. `Ur→SDTurbo HF = 7.89%`; `Gen mean UrPWM = 0.553` (matching real `0.565–0.578`); `Nearest Train L2 = 10.24`.
+   - Interactive probability-dial + `@(x,y)` spatial flaw pinpointer page `results/blind_vision_v4_urautoseed_turing.html` + 4×5 grid `results/blind_pictures_v4_U01_to_U20.png` + hidden key `results/blind_pictures_v4_answer_key_DO_NOT_PEEK.json`.
+2. **`Ur-Autoseed` for Polyphonic Music:** Detailed the exact 2D `(time t, pitch p)` isomorphism (salient musical landmarks + relative `(Δt, Δp)` vertical/horizontal/diagonal contrapuntal edges + fixed-meter `permuted_labels` null + soft RBF Graph-PWM scoring for varied Q→A recall & rubato → transparent Studio Concert Piano / String Quartet final yard).
