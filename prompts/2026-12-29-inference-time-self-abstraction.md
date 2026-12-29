@@ -13,3 +13,17 @@
 
 2. `2026-12-29T14:28:29Z`
 > OK, do some theory, then go forward in this direction. make new branch and mention in Main if needed
+
+3. `2026-12-29T14:48:18Z`
+> OK, does it seem to help? can we frame some kind of loop for self-abstraction?
+> self-abstract forward, stationary and reverse? (possibly bad words, I think, would it be during learning, after by ASA, and during inference?). then innovate (see visionary creativity bits), and consolidate. What order is best, or am I just doing feature first again and some kind of mix is better? interleaving of course could be better, often we ask the same D back (ping-pong learning of sorts), think theoretically first
+
+4. `2026-12-29T14:48:48Z`
+> so will always ping pong beat the others?
+
+5. `2026-12-29T14:53:45Z`
+> OK solve the 2 math problems, leave to later with some guidance if you fail
+
+- **Resulting commits:**
+  - `inference-time-self-abstraction`: `8ebc34a` (18 new Lean 4.37.1 theorems in `proofs/PingPongAndFluidCrystal.lean` [42 total], `MATH_PROBLEMS_SOLVED.md`, `verify_fluid_crystal_phase.py`, 300-DPI phase diagram, and Open Walls 5–6)
+  - `main`: `97ae2a6` (updated main README index)
