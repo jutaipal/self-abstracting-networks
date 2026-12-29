@@ -1,0 +1,361 @@
+{
+  "runtime_sec": 27.8,
+  "spotify_multidimensional_audit": {
+    "global_r2": 0.1689,
+    "global_spearman": 0.4076,
+    "per_genre": {
+      "pop": {
+        "n_tracks": 309,
+        "specialist_r2": -0.3333,
+        "specialist_spearman": -0.0762,
+        "pooled_spearman_on_genre": 0.3059,
+        "specialist_top25_vs_bot25_auc": 0.336,
+        "top_pos_feat": "loudness",
+        "top_neg_feat": "valence"
+      },
+      "rock": {
+        "n_tracks": 156,
+        "specialist_r2": -0.5501,
+        "specialist_spearman": -0.2007,
+        "pooled_spearman_on_genre": 0.3333,
+        "specialist_top25_vs_bot25_auc": 0.4399,
+        "top_pos_feat": "danceability",
+        "top_neg_feat": "instrumentalness"
+      },
+      "hip-hop": {
+        "n_tracks": 649,
+        "specialist_r2": -0.4983,
+        "specialist_spearman": -0.0471,
+        "pooled_spearman_on_genre": 0.1527,
+        "specialist_top25_vs_bot25_auc": 0.532,
+        "top_pos_feat": "acousticness",
+        "top_neg_feat": "energy"
+      },
+      "edm": {
+        "n_tracks": 492,
+        "specialist_r2": -0.1285,
+        "specialist_spearman": 0.2075,
+        "pooled_spearman_on_genre": 0.1324,
+        "specialist_top25_vs_bot25_auc": 0.6914,
+        "top_pos_feat": "loudness",
+        "top_neg_feat": "instrumentalness"
+      },
+      "synth-pop": {
+        "n_tracks": 767,
+        "specialist_r2": -0.0535,
+        "specialist_spearman": 0.1569,
+        "pooled_spearman_on_genre": 0.216,
+        "specialist_top25_vs_bot25_auc": 0.5999,
+        "top_pos_feat": "danceability",
+        "top_neg_feat": "loudness"
+      },
+      "electro": {
+        "n_tracks": 359,
+        "specialist_r2": -0.1999,
+        "specialist_spearman": 0.1361,
+        "pooled_spearman_on_genre": 0.202,
+        "specialist_top25_vs_bot25_auc": 0.7217,
+        "top_pos_feat": "acousticness",
+        "top_neg_feat": "energy"
+      },
+      "classical": {
+        "n_tracks": 529,
+        "specialist_r2": -0.0115,
+        "specialist_spearman": 0.2861,
+        "pooled_spearman_on_genre": 0.3703,
+        "specialist_top25_vs_bot25_auc": 0.8978,
+        "top_pos_feat": "energy",
+        "top_neg_feat": "instrumentalness"
+      },
+      "jazz": {
+        "n_tracks": 115,
+        "specialist_r2": -0.4703,
+        "specialist_spearman": -0.0957,
+        "pooled_spearman_on_genre": 0.0565,
+        "specialist_top25_vs_bot25_auc": 0.5,
+        "top_pos_feat": "instrumentalness",
+        "top_neg_feat": "valence"
+      },
+      "metal": {
+        "n_tracks": 226,
+        "specialist_r2": -0.0178,
+        "specialist_spearman": 0.3139,
+        "pooled_spearman_on_genre": -0.1297,
+        "specialist_top25_vs_bot25_auc": 0.8059,
+        "top_pos_feat": "loudness",
+        "top_neg_feat": "valence"
+      },
+      "folk": {
+        "n_tracks": 714,
+        "specialist_r2": 0.0387,
+        "specialist_spearman": 0.3224,
+        "pooled_spearman_on_genre": 0.1957,
+        "specialist_top25_vs_bot25_auc": 0.7304,
+        "top_pos_feat": "instrumentalness",
+        "top_neg_feat": "energy"
+      },
+      "acoustic": {
+        "n_tracks": 944,
+        "specialist_r2": -0.0682,
+        "specialist_spearman": 0.0785,
+        "pooled_spearman_on_genre": 0.1605,
+        "specialist_top25_vs_bot25_auc": 0.6269,
+        "top_pos_feat": "acousticness",
+        "top_neg_feat": "energy"
+      },
+      "bluegrass": {
+        "n_tracks": 988,
+        "specialist_r2": -0.013,
+        "specialist_spearman": 0.1771,
+        "pooled_spearman_on_genre": 0.2033,
+        "specialist_top25_vs_bot25_auc": 0.6503,
+        "top_pos_feat": "loudness",
+        "top_neg_feat": "valence"
+      }
+    },
+    "sign_flips": {
+      "danceability": {
+        "min_rho": -0.16,
+        "min_genre": "metal",
+        "max_rho": 0.189,
+        "max_genre": "rock"
+      },
+      "energy": {
+        "min_rho": -0.239,
+        "min_genre": "acoustic",
+        "max_rho": 0.452,
+        "max_genre": "classical"
+      },
+      "loudness": {
+        "min_rho": -0.194,
+        "min_genre": "acoustic",
+        "max_rho": 0.426,
+        "max_genre": "classical"
+      },
+      "valence": {
+        "min_rho": -0.254,
+        "min_genre": "jazz",
+        "max_rho": 0.067,
+        "max_genre": "rock"
+      },
+      "tempo": {
+        "min_rho": -0.109,
+        "min_genre": "metal",
+        "max_rho": 0.037,
+        "max_genre": "jazz"
+      },
+      "acousticness": {
+        "min_rho": -0.351,
+        "min_genre": "classical",
+        "max_rho": 0.158,
+        "max_genre": "acoustic"
+      },
+      "instrumentalness": {
+        "min_rho": -0.351,
+        "min_genre": "classical",
+        "max_rho": 0.273,
+        "max_genre": "jazz"
+      }
+    },
+    "corr_matrix": [
+      [
+        0.06719215214252472,
+        0.036022186279296875,
+        0.13891254365444183,
+        -0.08552314341068268,
+        0.01592531055212021,
+        -0.04384349286556244,
+        -0.03131294995546341
+      ],
+      [
+        0.18936491012573242,
+        0.04868891462683678,
+        0.0532720610499382,
+        0.06717468053102493,
+        -0.10628091543912888,
+        0.07526750862598419,
+        -0.15856973826885223
+      ],
+      [
+        -0.026608729735016823,
+        -0.18924139440059662,
+        -0.1397567242383957,
+        -0.14273712038993835,
+        0.012848389334976673,
+        0.03510495647788048,
+        -0.02009981870651245
+      ],
+      [
+        -0.03562880679965019,
+        0.04021552950143814,
+        0.18956968188285828,
+        0.012300007045269012,
+        0.023282544687390327,
+        -0.00555689400061965,
+        -0.1235419511795044
+      ],
+      [
+        0.07678195089101791,
+        -0.036847036331892014,
+        -0.05429654195904732,
+        0.04579838737845421,
+        -0.04094107076525688,
+        0.026149824261665344,
+        -0.037818603217601776
+      ],
+      [
+        0.04446529597043991,
+        -0.1412806510925293,
+        -0.0655101090669632,
+        -0.0179903507232666,
+        0.0340101420879364,
+        0.09286276251077652,
+        0.04219220206141472
+      ],
+      [
+        0.16936908662319183,
+        0.4516405761241913,
+        0.4262272119522095,
+        0.017337318509817123,
+        0.037136875092983246,
+        -0.3509131669998169,
+        -0.3510385751724243
+      ],
+      [
+        -0.02263513021171093,
+        -0.19575530290603638,
+        -0.19077108800411224,
+        -0.2540610134601593,
+        0.03743946552276611,
+        0.0342874750494957,
+        0.27253952622413635
+      ],
+      [
+        -0.16015774011611938,
+        0.08924068510532379,
+        0.14618360996246338,
+        -0.19193369150161743,
+        -0.10919749736785889,
+        -0.15402135252952576,
+        0.034280989319086075
+      ],
+      [
+        -0.05448667332530022,
+        -0.20688879489898682,
+        -0.12571947276592255,
+        -0.17634692788124084,
+        -0.05730241537094116,
+        0.09512768685817719,
+        0.10178932547569275
+      ],
+      [
+        0.07295221835374832,
+        -0.23854967951774597,
+        -0.19429312646389008,
+        -0.2099965214729309,
+        0.0032779464963823557,
+        0.1584431380033493,
+        -0.03379723057150841
+      ],
+      [
+        0.008084364235401154,
+        -0.053195513784885406,
+        0.04829776659607887,
+        -0.14751043915748596,
+        0.021313617005944252,
+        -0.02008536271750927,
+        -0.11662314832210541
+      ]
+    ],
+    "eval3_stats": {
+      "counts": {
+        "hit": 2887,
+        "elevator": 4562,
+        "low_listen": 1247
+      },
+      "full_11feat_macro_auc": 0.8346,
+      "full_11feat_elevator_ovr_auc": 0.9492,
+      "full_11feat_hit_ovr_auc": 0.7841,
+      "bridge_6feat_macro_auc": 0.8072,
+      "bridge_6feat_elevator_ovr_auc": 0.9187,
+      "bridge_6feat_hit_ovr_auc": 0.7582
+    }
+  },
+  "separation_vs_mush_continuum": [
+    {
+      "p_hit": 0.0733,
+      "p_elevator": 0.9202,
+      "p_low_listen": 0.0065,
+      "hit_over_elevator_ratio": 0.0812,
+      "synthpop_pop": 32.1825,
+      "electro_pop": 47.2512,
+      "classical_pop": 22.6438,
+      "anti_elevator_contrast": 0.5675,
+      "max_author_prob": 0.8154,
+      "author_entropy": 0.3259,
+      "label": "L0: Full Separate\n(4-Bar Verse/Chorus)",
+      "fusion_alpha": 0.0
+    },
+    {
+      "p_hit": 0.0515,
+      "p_elevator": 0.9446,
+      "p_low_listen": 0.0039,
+      "hit_over_elevator_ratio": 0.0562,
+      "synthpop_pop": 31.9988,
+      "electro_pop": 51.365,
+      "classical_pop": 23.6425,
+      "anti_elevator_contrast": 0.4187,
+      "max_author_prob": 0.7902,
+      "author_entropy": 0.3628,
+      "label": "L1: 2-Bar Patchwork\n(Track AG Style)",
+      "fusion_alpha": 0.25
+    },
+    {
+      "p_hit": 0.0338,
+      "p_elevator": 0.9641,
+      "p_low_listen": 0.0021,
+      "hit_over_elevator_ratio": 0.035,
+      "synthpop_pop": 32.5513,
+      "electro_pop": 46.5212,
+      "classical_pop": 22.7338,
+      "anti_elevator_contrast": 0.4041,
+      "max_author_prob": 0.6341,
+      "author_entropy": 0.6783,
+      "label": "L2: Cross-Voice\n(DD Bass + Clas Lead)",
+      "fusion_alpha": 0.5
+    },
+    {
+      "p_hit": 0.0601,
+      "p_elevator": 0.9366,
+      "p_low_listen": 0.0033,
+      "hit_over_elevator_ratio": 0.065,
+      "synthpop_pop": 32.9325,
+      "electro_pop": 52.8725,
+      "classical_pop": 22.67,
+      "anti_elevator_contrast": 0.2043,
+      "max_author_prob": 0.6233,
+      "author_entropy": 0.6071,
+      "label": "L3: Light PoE\n(Note-Level Blend)",
+      "fusion_alpha": 0.75
+    },
+    {
+      "p_hit": 0.1237,
+      "p_elevator": 0.8682,
+      "p_low_listen": 0.0081,
+      "hit_over_elevator_ratio": 0.15,
+      "synthpop_pop": 33.8163,
+      "electro_pop": 57.9275,
+      "classical_pop": 22.9013,
+      "anti_elevator_contrast": 0.1974,
+      "max_author_prob": 0.5278,
+      "author_entropy": 0.8215,
+      "label": "L4: Full Mush\n(Anti-Author Reg.)",
+      "fusion_alpha": 1.0
+    }
+  ],
+  "tracks": {
+    "L0_verse_chorus_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_al_genre_hits_elevator_results/contrast_tracks/01_L0_full_separate_4bar_verse_chorus_c64_sid.wav",
+    "L2_cross_voice_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_al_genre_hits_elevator_results/contrast_tracks/02_L2_cross_voice_digdug_bass_classical_lead_c64_sid.wav",
+    "L4_full_mush_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_al_genre_hits_elevator_results/contrast_tracks/03_L4_full_mush_anti_author_c64_sid.wav"
+  }
+}
