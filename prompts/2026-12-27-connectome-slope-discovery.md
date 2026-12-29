@@ -910,3 +910,12 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
   - **19 Guitarists (206 solos, 16 non-homotypic k=4 PWMs):** Early PWM matching masks **`52.7% - 56.5%`** of downstream note MI (`+0..+32` notes ahead, `Z = +43.6 to +187.8`), **`17.0% - 24.6%`** of later-PWM prediction (`M_{t+4..32}`, `Z = +28.3 to +43.5`), and **`61.5%`** of guitarist identity (`Z = +113.7`).
   - **Mozart & Haydn (249 quartets, 16 non-homotypic k=4 PWMs):** Masks **`44.8% - 66.8%`** of downstream note MI (rising monotonically with horizon to `66.8%` at `+32`, `Z = +8.2 to +170.7`), **`20.4% - 32.6%`** of later-PWM prediction (`Z = +9.3 to +54.0`), and **`62.4%`** of composer identity (`Z = +25.1`).
   - **32/32 PWMs tested** showed significant masked sub-variant signal (`Z = +7.0 to +56.2`) — confirming early PWM pooling is NOT downstream-exchangeable and must be used as a late-binding/side-channel smoother (keeping sparse exact k-mers transparent to higher layers, or splitting PWMs whenever `I(S_t ; Y_later | M_t) > 0`).
+
+### Prompt 118 (2026-12-29)
+> OK look at the layer cake threads new solution and then use that or if you think we can improve do that and give next designs
+
+- **Commit:** `signed-recursive-autoseed@1a975bf` (`benchmark_layer_cake_hypersphere_and_next_designs.py`)
+- **Review of Layer-Cake Thread's New Solution (`autoseed-graph-ur-autoseed@3cd4932`, `san-music-kolmogorov@88cd304, e890128`):**
+  1. `measure_positional_coupling` caught **32/32 (100%)** of masked music motifs across guitarists (9 dyadic_pair + 7 exact_coupled) and Mozart/Haydn (9 + 7) — 0/32 slipped past!
+  2. **Our Proven Improvement — Count-Space Hypersphere Noise-Push-Out on Musical ADMs (`adm_hs`):** Extending `3cd4932`'s pre-log count-space hypersphere subtraction from 1D PWMs to 2D `9x9` Musical ADM transitions zeroed **83.2%** of noisy transition cells (`6x` sparser) while surging 19-guitarist 5-fold CV **Top-1 `25.2% -> 30.1% (+4.9%)`**, **Macro AUC `0.7233 -> 0.7336`** (`adm_hs + pwm_hs = 0.7372`, beating `pwm_raw = 0.7106` and `pwm_hs = 0.7054`).
+  3. **Level-3 Piece-Specific Motif Palette:** Closed the `d=64` correlation cliff (`4-gram echo` at `d=8/16/32/64`: Real `[24.0%, 23.3%, 23.8%, 19.6%]` vs `ADM-2 + L2 + L3 Palette` `[22.5%, 30.9%, 26.2%, 22.9%]`).
