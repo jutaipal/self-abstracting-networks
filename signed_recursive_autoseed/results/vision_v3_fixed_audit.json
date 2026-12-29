@@ -1,0 +1,11 @@
+{
+  "runtime_sec": 42.5,
+  "nn_l2_dist_gen_mean": 10.675,
+  "nn_l2_dist_real_mean": 11.509,
+  "upgrades": [
+    "32x32 28-ch blueprint (4x res)",
+    "explicit FG_MASK + smooth bokeh BG replacement",
+    "zero misaligned blending (flipped coherent FG + PCA color shift)",
+    "EvoFlow128V3 base=40 + EMA=0.990 + Sobel sharpness (45 epochs)"
+  ]
+}
