@@ -40,3 +40,10 @@
 - **Resulting commits:**
   - `asa-kraft-fluid-router`: `98e1298` (ported Telescoping Kraft Guard, 4-Way Controller, natural-frequency readout recalibration, Problem-2 Fluid-vs-Crystal Switch, and `ITSADeploymentWrapper` into `adversarial_self_abstractor/proposer_router.py`; 9/9 pytest passing; K562 lentiMPRA fold-10 `R2=0.3766` vs `0.3404` CNN & Sahu GP5d IID `AUC=0.5564` vs `0.5507` CNN; `0` false terms on both label-permuted nulls)
   - `main`: `a7ebaff` (indexed `asa-kraft-fluid-router` K562/GP5d results in `README.md`)
+
+8. `2026-12-29T15:56:12Z`
+> OK, but Sahu is again mostly additive, has rare features. Can you do benchmark with something more complex, PWM500, or music like the autoseed graph?
+
+- **Resulting commits:**
+  - `asa-kraft-fluid-router`: `25ceac6` (Real-JASPAR2024 Epistatic `PWM500` Track A1 raw 128-bp DNA + Track A2 628-PWM scan + OOD ITSA + pure null; compiled C-core `autoseed_graph` Mozart & Haydn public-domain string quartets Track B + 10-corpus training null FWER + 100-movement ITSA null + composer attribution; 300-DPI 4-panel figure & F45 report; 9/9 pytest passing)
+  - `main`: `eeffadc` (indexed complex Epistatic PWM500 & `autoseed_graph` music results in `README.md`)
