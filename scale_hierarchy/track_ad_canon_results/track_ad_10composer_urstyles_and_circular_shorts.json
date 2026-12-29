@@ -1,0 +1,252 @@
+{
+  "runtime_sec": 83.4,
+  "n_pieces": 299,
+  "composers": [
+    "Vivaldi",
+    "Bach",
+    "Mozart",
+    "Beethoven",
+    "Chopin",
+    "Wagner",
+    "Brahms",
+    "Tchaikovsky",
+    "Debussy",
+    "Sibelius"
+  ],
+  "cv_10class": {
+    "Autoseed_Full": {
+      "macro_auc": 0.8548,
+      "acc": 0.5585,
+      "balanced_acc": 0.4645
+    },
+    "Autoseed_Melody_Only": {
+      "macro_auc": 0.7586,
+      "acc": 0.4247,
+      "balanced_acc": 0.3458
+    },
+    "Exhaustive_TFIDF_LR": {
+      "macro_auc": 0.875,
+      "acc": 0.5753,
+      "balanced_acc": 0.4732
+    },
+    "Global_Stats_14": {
+      "macro_auc": 0.7625,
+      "acc": 0.3612,
+      "balanced_acc": 0.3223
+    }
+  },
+  "per_composer_ovr_auc": {
+    "Vivaldi": 0.9465,
+    "Bach": 0.9443,
+    "Mozart": 0.8479,
+    "Beethoven": 0.7731,
+    "Chopin": 0.8797,
+    "Wagner": 0.7593,
+    "Brahms": 0.8509,
+    "Tchaikovsky": 0.9618,
+    "Debussy": 0.8765,
+    "Sibelius": 0.7079
+  },
+  "phylogeny_spearman_pc1_vs_year": {
+    "rho": 0.1273,
+    "p": 0.72606
+  },
+  "urstyle_fingerprints": {
+    "Vivaldi": {
+      "top_melody": "C5-Bb4-C5-Ab4 (5.4x)",
+      "top_harmony": "DY3->DY3->DY3 (4.4x)"
+    },
+    "Bach": {
+      "top_melody": "C5-B4-A4-Ab4 (4.6x)",
+      "top_harmony": "S1->DY3 (2.5x)"
+    },
+    "Mozart": {
+      "top_melody": "C5-C5-C5-C5 (1.9x)",
+      "top_harmony": "DY3->DY3 (1.8x)"
+    },
+    "Beethoven": {
+      "top_melody": "C5-Eb5-Eb6-Eb5-F#5 (13.8x)",
+      "top_harmony": "S1->S1 (1.2x)"
+    },
+    "Chopin": {
+      "top_melody": "C5-C#5-E5-D5 (11.3x)",
+      "top_harmony": "OCT->OCT->OCT (3.1x)"
+    },
+    "Wagner": {
+      "top_melody": "C5-C#5-D5-Eb5-E5 (6.1x)",
+      "top_harmony": "MAJ3->MAJ3->MAJ3 (10.3x)"
+    },
+    "Brahms": {
+      "top_melody": "C5-C6-C5-C6 (1.5x)",
+      "top_harmony": "OCT->THK5+ (2.1x)"
+    },
+    "Tchaikovsky": {
+      "top_melody": "C5-C4-C5-C4-C5 (3.7x)",
+      "top_harmony": "MIN3->MIN3 (17.4x)"
+    },
+    "Debussy": {
+      "top_melody": "C5-F5-F5-C5 (16.7x)",
+      "top_harmony": "S1->S1->S1 (2.4x)"
+    },
+    "Sibelius": {
+      "top_melody": "C5-C5-Ab5-C5 (95.0x)",
+      "top_harmony": "OTH3->DY5->S1 (34.1x)"
+    }
+  },
+  "circular_shorts": {
+    "Total Average Classical": {
+      "norm_entropy": 0.5746,
+      "top3": [
+        [
+          "Chopin",
+          0.561
+        ],
+        [
+          "Bach",
+          0.177
+        ],
+        [
+          "Mozart",
+          0.151
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/00_total_average_classical.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/00_total_average_classical.wav"
+    },
+    "Ur-Bach": {
+      "norm_entropy": 0.4201,
+      "top3": [
+        [
+          "Bach",
+          0.736
+        ],
+        [
+          "Beethoven",
+          0.1
+        ],
+        [
+          "Chopin",
+          0.077
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/01_ur_bach_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/01_ur_bach_circular.wav"
+    },
+    "Ur-Mozart": {
+      "norm_entropy": 0.5367,
+      "top3": [
+        [
+          "Chopin",
+          0.516
+        ],
+        [
+          "Bach",
+          0.333
+        ],
+        [
+          "Debussy",
+          0.056
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/02_ur_mozart_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/02_ur_mozart_circular.wav"
+    },
+    "Ur-Beethoven": {
+      "norm_entropy": 0.2635,
+      "top3": [
+        [
+          "Tchaikovsky",
+          0.85
+        ],
+        [
+          "Brahms",
+          0.084
+        ],
+        [
+          "Chopin",
+          0.03
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/03_ur_beethoven_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/03_ur_beethoven_circular.wav"
+    },
+    "Ur-Chopin": {
+      "norm_entropy": 0.2534,
+      "top3": [
+        [
+          "Chopin",
+          0.862
+        ],
+        [
+          "Bach",
+          0.084
+        ],
+        [
+          "Mozart",
+          0.019
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/04_ur_chopin_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/04_ur_chopin_circular.wav"
+    },
+    "Ur-Wagner": {
+      "norm_entropy": 0.272,
+      "top3": [
+        [
+          "Chopin",
+          0.845
+        ],
+        [
+          "Vivaldi",
+          0.081
+        ],
+        [
+          "Brahms",
+          0.049
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/05_ur_wagner_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/05_ur_wagner_circular.wav"
+    },
+    "Ur-Tchaikovsky": {
+      "norm_entropy": 0.5988,
+      "top3": [
+        [
+          "Chopin",
+          0.424
+        ],
+        [
+          "Brahms",
+          0.29
+        ],
+        [
+          "Bach",
+          0.211
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/06_ur_tchaikovsky_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/06_ur_tchaikovsky_circular.wav"
+    },
+    "Ur-Sibelius": {
+      "norm_entropy": 0.3838,
+      "top3": [
+        [
+          "Chopin",
+          0.683
+        ],
+        [
+          "Brahms",
+          0.242
+        ],
+        [
+          "Debussy",
+          0.05
+        ]
+      ],
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/07_ur_sibelius_circular.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/07_ur_sibelius_circular.wav"
+    }
+  },
+  "tour_wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/08_circular_tour_250_years.wav",
+  "tour_mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ad_canon_results/circular_shorts/08_circular_tour_250_years.mid"
+}
