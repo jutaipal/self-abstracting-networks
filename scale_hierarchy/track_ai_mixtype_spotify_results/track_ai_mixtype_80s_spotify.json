@@ -1,0 +1,340 @@
+{
+  "runtime_sec": 25.2,
+  "spotify_evaluator_audit": {
+    "n_unique_tracks": 89741,
+    "n_genres": 113,
+    "n_train_artists": 14112,
+    "n_test_artists": 3528,
+    "audio_only_all": {
+      "r2": 0.1014,
+      "spearman": 0.3265,
+      "hit_vs_nonhit_auc": 0.787
+    },
+    "audio_only_active_nz": {
+      "r2": 0.1642,
+      "spearman": 0.4102
+    },
+    "audio_plus_genre": {
+      "r2": 0.3586,
+      "spearman": 0.6177,
+      "hit_vs_nonhit_auc": 0.9107
+    },
+    "instrumental_6feat_bridge": {
+      "n_inst_tracks": 16633,
+      "r2": 0.1046,
+      "spearman": 0.3372,
+      "global_6feat_hit_auc": 0.747
+    },
+    "feature_hit_profile": {
+      "danceability": {
+        "hit_mean": 0.622,
+        "nonhit_mean": 0.562,
+        "spearman_with_pop": 0.0647
+      },
+      "energy": {
+        "hit_mean": 0.664,
+        "nonhit_mean": 0.652,
+        "spearman_with_pop": -0.0672
+      },
+      "loudness": {
+        "hit_mean": -6.731,
+        "nonhit_mean": -8.996,
+        "spearman_with_pop": 0.0786
+      },
+      "valence": {
+        "hit_mean": 0.511,
+        "nonhit_mean": 0.449,
+        "spearman_with_pop": -0.0015
+      },
+      "tempo": {
+        "hit_mean": 120.687,
+        "nonhit_mean": 123.697,
+        "spearman_with_pop": -0.0191
+      },
+      "acousticness": {
+        "hit_mean": 0.23,
+        "nonhit_mean": 0.288,
+        "spearman_with_pop": 0.059
+      },
+      "instrumentalness": {
+        "hit_mean": 0.034,
+        "nonhit_mean": 0.329,
+        "spearman_with_pop": -0.1974
+      },
+      "speechiness": {
+        "hit_mean": 0.08,
+        "nonhit_mean": 0.095,
+        "spearman_with_pop": -0.0991
+      },
+      "liveness": {
+        "hit_mean": 0.174,
+        "nonhit_mean": 0.203,
+        "spearman_with_pop": -0.0378
+      },
+      "mode": {
+        "hit_mean": 0.61,
+        "nonhit_mean": 0.609,
+        "spearman_with_pop": -0.0075
+      },
+      "duration_ms": {
+        "hit_mean": 217437.562,
+        "nonhit_mean": 243960.75,
+        "spearman_with_pop": -0.0337
+      }
+    },
+    "spotify_quantiles": {
+      "danceability": [
+        0.318,
+        0.576,
+        0.782
+      ],
+      "energy": [
+        0.251,
+        0.676,
+        0.942
+      ],
+      "loudness": [
+        -14.695,
+        -7.185,
+        -3.723
+      ],
+      "valence": [
+        0.118,
+        0.457,
+        0.843
+      ],
+      "tempo": [
+        83.219,
+        122.013,
+        165.968
+      ],
+      "acousticness": [
+        0.001,
+        0.188,
+        0.88
+      ]
+    }
+  },
+  "mixtype_ratio_sweep": [
+    {
+      "spotify_inst_pop": 17.586,
+      "spotify_hit_prob": 0.052,
+      "hook_catchiness": 0.4453,
+      "seam_smoothness": 0.4549,
+      "motif_novelty_norm": 0.9164,
+      "wundt_sweetspot": 0.2502,
+      "composite_score": 0.3127,
+      "composite_se": 0.0105,
+      "label": "10:0:0 (Pure Mozart)",
+      "bars": [
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "spotify_inst_pop": 17.914,
+      "spotify_hit_prob": 0.0391,
+      "hook_catchiness": 0.4295,
+      "seam_smoothness": 0.5102,
+      "motif_novelty_norm": 0.9247,
+      "wundt_sweetspot": 0.2388,
+      "composite_score": 0.3119,
+      "composite_se": 0.0166,
+      "label": "0:10:0 (Pure Vivaldi)",
+      "bars": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "spotify_inst_pop": 19.31,
+      "spotify_hit_prob": 0.0651,
+      "hook_catchiness": 0.2867,
+      "seam_smoothness": 0.8291,
+      "motif_novelty_norm": 0.4655,
+      "wundt_sweetspot": 0.4948,
+      "composite_score": 0.4115,
+      "composite_se": 0.0,
+      "label": "0:0:10 (Pure Dig Dug)",
+      "bars": [
+        0,
+        0,
+        20
+      ]
+    },
+    {
+      "spotify_inst_pop": 17.74,
+      "spotify_hit_prob": 0.0452,
+      "hook_catchiness": 0.3719,
+      "seam_smoothness": 0.4967,
+      "motif_novelty_norm": 0.9597,
+      "wundt_sweetspot": 0.1504,
+      "composite_score": 0.2687,
+      "composite_se": 0.0111,
+      "label": "5:3:2 (Classical-Heavy)",
+      "bars": [
+        10,
+        6,
+        4
+      ]
+    },
+    {
+      "spotify_inst_pop": 17.366,
+      "spotify_hit_prob": 0.0451,
+      "hook_catchiness": 0.3719,
+      "seam_smoothness": 0.521,
+      "motif_novelty_norm": 0.9239,
+      "wundt_sweetspot": 0.2239,
+      "composite_score": 0.294,
+      "composite_se": 0.0095,
+      "label": "4:4:2 (Baroque+Spice)",
+      "bars": [
+        8,
+        8,
+        4
+      ]
+    },
+    {
+      "spotify_inst_pop": 16.596,
+      "spotify_hit_prob": 0.0438,
+      "hook_catchiness": 0.3464,
+      "seam_smoothness": 0.5474,
+      "motif_novelty_norm": 0.9354,
+      "wundt_sweetspot": 0.2203,
+      "composite_score": 0.2902,
+      "composite_se": 0.0172,
+      "label": "3:4:3 (Balanced 3-Way)",
+      "bars": [
+        6,
+        8,
+        6
+      ]
+    },
+    {
+      "spotify_inst_pop": 18.351,
+      "spotify_hit_prob": 0.0446,
+      "hook_catchiness": 0.2826,
+      "seam_smoothness": 0.5535,
+      "motif_novelty_norm": 0.8725,
+      "wundt_sweetspot": 0.3817,
+      "composite_score": 0.3173,
+      "composite_se": 0.0192,
+      "label": "2:4:4 (Orig 2:4:4)",
+      "bars": [
+        4,
+        8,
+        8
+      ]
+    },
+    {
+      "spotify_inst_pop": 17.657,
+      "spotify_hit_prob": 0.0513,
+      "hook_catchiness": 0.3207,
+      "seam_smoothness": 0.6258,
+      "motif_novelty_norm": 0.8448,
+      "wundt_sweetspot": 0.468,
+      "composite_score": 0.3696,
+      "composite_se": 0.0221,
+      "label": "1:3:6 (Arcade-Heavy)",
+      "bars": [
+        2,
+        6,
+        12
+      ]
+    }
+  ],
+  "empirical_optimal_ratio": {
+    "spotify_inst_pop": 19.31,
+    "spotify_hit_prob": 0.0651,
+    "hook_catchiness": 0.2867,
+    "seam_smoothness": 0.8291,
+    "motif_novelty_norm": 0.4655,
+    "wundt_sweetspot": 0.4948,
+    "composite_score": 0.4115,
+    "composite_se": 0.0,
+    "label": "0:0:10 (Pure Dig Dug)",
+    "bars": [
+      0,
+      0,
+      20
+    ]
+  },
+  "single_vs_early80s_vgm": {
+    "n_early80s_tracks": 28,
+    "results": {
+      "Single-Game: Dig Dug (1982)": {
+        "spotify_inst_pop": 17.549,
+        "spotify_hit_prob": 0.0459,
+        "hook_catchiness": 0.2987,
+        "seam_smoothness": 0.59,
+        "motif_novelty_norm": 0.8898,
+        "wundt_sweetspot": 0.3165,
+        "composite_score": 0.3116,
+        "composite_se": 0.01
+      },
+      "Single-Game: Super Mario (1985)": {
+        "spotify_inst_pop": 18.365,
+        "spotify_hit_prob": 0.0419,
+        "hook_catchiness": 0.3635,
+        "seam_smoothness": 0.476,
+        "motif_novelty_norm": 0.9229,
+        "wundt_sweetspot": 0.2279,
+        "composite_score": 0.2827,
+        "composite_se": 0.011
+      },
+      "Broad Early-80s Mix (28 Games)": {
+        "spotify_inst_pop": 18.068,
+        "spotify_hit_prob": 0.0429,
+        "hook_catchiness": 0.403,
+        "seam_smoothness": 0.4867,
+        "motif_novelty_norm": 0.9396,
+        "wundt_sweetspot": 0.1997,
+        "composite_score": 0.2893,
+        "composite_se": 0.0104
+      }
+    },
+    "paired_ttests": {
+      "digdug_vs_early80s_composite_p": 0.015093,
+      "digdug_vs_early80s_hook_p": 0.000766,
+      "mario85_vs_early80s_composite_p": 0.345144
+    }
+  },
+  "concert_piano_spotify_cross_check": {
+    "spotify_inst_pop": 23.15,
+    "spotify_hit_prob": 0.087
+  },
+  "tracks": {
+    "01_optimal_mixtype_c64_sid": {
+      "source": "0:0:10 (Pure Dig Dug)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/01_optimal_mixtype_c64_sid.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/01_optimal_mixtype_c64_sid.mid"
+    },
+    "02_ratio_5moz_3viv_2digdug_c64_sid": {
+      "source": "5:3:2 (Classical-Heavy)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/02_ratio_5moz_3viv_2digdug_c64_sid.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/02_ratio_5moz_3viv_2digdug_c64_sid.mid"
+    },
+    "03_ratio_2moz_4viv_4digdug_c64_sid": {
+      "source": "2:4:4 (Orig 2:4:4)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/03_ratio_2moz_4viv_4digdug_c64_sid.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/03_ratio_2moz_4viv_4digdug_c64_sid.mid"
+    },
+    "04_ratio_1moz_3viv_6digdug_c64_sid": {
+      "source": "1:3:6 (Arcade-Heavy)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/04_ratio_1moz_3viv_6digdug_c64_sid.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/04_ratio_1moz_3viv_6digdug_c64_sid.mid"
+    },
+    "05_single_mario85_2m_4v_4mario_c64": {
+      "source": "Single-Game: Super Mario (1985)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/05_single_mario85_2m_4v_4mario_c64.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/05_single_mario85_2m_4v_4mario_c64.mid"
+    },
+    "06_early80s_vgm_mix_2m_4v_4vgm80_c64": {
+      "source": "Broad Early-80s Mix (28 Games)",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/06_early80s_vgm_mix_2m_4v_4vgm80_c64.wav",
+      "mid": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ai_mixtype_spotify_results/c64_mixtype_tracks/06_early80s_vgm_mix_2m_4v_4vgm80_c64.mid"
+    }
+  }
+}
