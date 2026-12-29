@@ -71,3 +71,13 @@
 - **Resulting commits:**
   - `inference-time-self-abstraction`: `d39bca7` (Closed Wall 3 via `benchmark_wall3_3state_pdb_itsa.py` across GRB2-SH3/2VWF, PDZ3/1BE9, GB1/2QMT+1FCC: blind Top-20 `<8A` contacts `15%->50%` GRB2 `p=0.027`, `25%->55%` PDZ3 `p=2.6e-4`, `65%` GB1 `p=1.7e-4`, blind ligand-interface AUROC `0.683/0.585/0.629`, `0/3` permuted-null FP; Closed Wall 4 via `benchmark_wall4_zero_label_routing.py` strictly zero-label across K562 Fold 10, Mozart/Haydn 18.5k tokens, and Epistatic PWM500; 300-DPI 4-panel figure, `WALL3_WALL4_REPORT.md`, updated `OPEN_WALLS.md`)
   - `main`: `89d40bb` (indexed Wall 3 & Wall 4 results in `README.md`)
+
+14. `2026-12-29T19:47:35Z`
+> OK, read what others have done, then do some theory and give a path forward
+
+15. `2026-12-29T19:52:17Z`
+> OK, go on please
+
+- **Resulting commits:**
+  - `inference-time-self-abstraction`: `7a88f17` (16 new Lean 4.37.1 theorems in `proofs/WormholeFluidAndRoleTheory.lean` [58 total, 0 sorry, 0 warnings]; `benchmark_wormhole_fluid_crystallizer.py` & `verify_law2_warp_accounting.py` closing Wall 1 to `2.00/2, 0.00 FP, 0% 100-null FWER`, beating 40.9k `Blackbox_CNN` on raw 128-bp Epistatic `PWM500` via `FluidWormhole_PureCrystal` `R2=0.333 / k_eff=476` & `CrystalPlusTail` `R2=0.346` with `0%` permuted-null acceptance, and verifying Law-2 Zero-Val-Peeking Warp Kraft `0% FWER / 75% recovery` vs `36% FWER` unguarded & `26%` val-peeking; 300-DPI 4-panel figure, `WORMHOLE_FLUID_LAWS_REPORT.md`, updated `OPEN_WALLS.md`)
+  - `main`: `82b7556` (updated `README.md` with 58 Lean 4 theorems & Laws 1–3 empirical results)
