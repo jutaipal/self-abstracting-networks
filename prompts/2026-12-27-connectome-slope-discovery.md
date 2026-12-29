@@ -526,3 +526,18 @@
      - 4-Voice Polyphonic Counterpoint (`10` feats — Cello vs. Violin I contrary motion, dissonance, harmonic rhythm): **`AUROC = 0.657` (`LR = 0.672`)**
      - Cadence-gap phrase asymmetry alone (`6` feats): `0.533` *(weak/null at bar resolution)*.
 4. **Deliverables:** `signed_recursive_autoseed/anti_style_residual_audit.py` + `results/anti_style_residual_audit.{png,pdf,json}`.
+
+### 86. 2026-12-29T13:14:26Z — User Prompt (Execute 4-Stage Residual Peeling v2 + Blinded 10v10 Real vs. Autoseed Music & Picture Human Tests)
+> OK, go forward with this, it looks really good. then compose again something, and make pictures, I can also classify then, make them blinded (real vs autoseed), say 10 examples of each
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `91f9c63`):**
+1. **Music 4-Stage Residual Peeling v2 (`peeling_v2_music.py`, 125 Discovery / 124 Confirmation PD Mozart & Haydn movements):**
+   - **Wall 1 (`Level-3 Movement-Regime Mixture K=3`):** Improved unseen Confirmation loss (`2.7738 → 2.7398 b/bar`, `Saved: 0.5481 → 0.5821 b/bar`) and dropped **Fresh Independent Adversary AUROC by `-0.075` (`0.834 → 0.759`)** *(while noting honest MDL trade-off `3831.5 b` vs `3959.1 b` from full 3×30 refit → sparser regime offsets recommended next)*.
+   - **Wall 2 (Dynamic Asymmetric Phrases, honest negative finding):** Mean phrase length `5.21` bars (`63.7%` non-4-bar), strong boundary continuity (`+17.34σ, p = 0.002`), yet strict `openQ → closedA` cadence pairing remained null (`z = -1.26, p = 0.928`).
+   - **Stage 2 (Depth-2 Tree-Guided Zero-Marginal Peeling on `|z| < 1.0`, honest sample-size negative finding):** `7` proposed, `0` confirmed on untouched movements at `N = 125` (hard depth-2 rectangles overfit in 118D at small N, whereas Vision at higher signal confirmed `16/28`).
+2. **Vision Anti-Cat Residual Peeling (`peeling_v2_vision_blind_pictures.py`, 200 held-out 128×128 RGB Cats vs. Dogs/Humans/Flowers):**
+   - Full 54-ch Oriented Autoseed: `LR = 0.856`, `RF = 0.807`; Global Silhouette only (`21` feats): `RF = 0.721`.
+   - Stripping `|z| >= 1.5` (`16` non-optima left): `LR` drops `0.856 → 0.617` while **`RF` holds at `0.800`**, and **Depth-2 Tree-Proposed Zero-Marginal Peeling confirmed `16 / 28` explicit 2-way rules on untouched Confirmation images**.
+3. **Blinded Human Turing Tests (Hidden Answer Keys in `blind_*_answer_key_DO_NOT_PEEK.json`, Interactive Quiz `blind_test_quiz.html`):**
+   - **Music (`M01.wav` – `M20.wav`):** 10 untouched real Confirmation Mozart/Haydn excerpts + 10 brand-new zero-copying (`Copy6 = 0.00%`!) compositions from the Level-3 Regime + Signed Recursive Autoseed + Varied Q→A model, all rendered through the identical Studio Concert Grand Piano & reverb.
+   - **Pictures (`P01.png` – `P20.png` + 4×5 grid `blind_pictures_P01_to_P20.png`):** 10 untouched real test photos (4 Cats, 2 Dogs, 2 Humans, 2 Flowers) + 10 brand-new Dual-Sign Autoseed EvoFlow pictures from novel flipped/blended blueprints.
