@@ -507,9 +507,15 @@ def run_mixed_self_abstraction(
                 weights_tr=w_adv_t, local_w=local_w, seed=seed + 37 * r_idx,
                 rc_invariant=is_bio, soft_pwm=is_bio,
             )
+        elif tier == "visionary_vector":
+            from .visionary_vector_seeker import run_visionary_vector_round
+            cand = run_visionary_vector_round(
+                composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
+                weights_tr=w_adv_t, local_w=local_w, seed=seed + 41 * r_idx,
+            )
         else:
             raise ValueError(
-                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'visionary_ood', 'eki', or 'algo_eki'"
+                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'visionary_ood', 'visionary_vector', 'eki', or 'algo_eki'"
             )
 
         if cand is None and latent_cand_pack is None:

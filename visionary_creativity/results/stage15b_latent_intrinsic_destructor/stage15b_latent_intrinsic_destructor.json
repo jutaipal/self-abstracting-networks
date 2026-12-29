@@ -1,0 +1,294 @@
+{
+  "runtime_sec": 45.2,
+  "n_proposed": 20,
+  "n_survived": 4,
+  "all_proposals": [
+    {
+      "world": "01_Latent_Apples",
+      "mode": "vq_core_collision",
+      "survival_score": 0.2788,
+      "ur_knn5": 0.893,
+      "ur_taboo": -0.773,
+      "delta_l1": 0.071,
+      "fg_tension": 0.398,
+      "clutter": 0.19,
+      "slope_1f": 2.32,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "01_Latent_Apples",
+      "mode": "channel_split_crystal",
+      "survival_score": 0.6349,
+      "ur_knn5": 0.524,
+      "ur_taboo": -0.847,
+      "delta_l1": 0.152,
+      "fg_tension": 0.38,
+      "clutter": 0.206,
+      "slope_1f": 2.81,
+      "kill_reasons": []
+    },
+    {
+      "world": "01_Latent_Apples",
+      "mode": "scale_space_bifurcation",
+      "survival_score": 0.6809,
+      "ur_knn5": 0.787,
+      "ur_taboo": -0.375,
+      "delta_l1": 0.094,
+      "fg_tension": 0.523,
+      "clutter": 0.138,
+      "slope_1f": 2.41,
+      "kill_reasons": []
+    },
+    {
+      "world": "01_Latent_Apples",
+      "mode": "latent_inversion_echo",
+      "survival_score": -0.111,
+      "ur_knn5": 1.304,
+      "ur_taboo": -0.97,
+      "delta_l1": 0.144,
+      "fg_tension": 0.286,
+      "clutter": 0.525,
+      "slope_1f": 1.49,
+      "kill_reasons": [
+        "RUBE_GOLDBERG_CLUTTER",
+        "FLAT_FOG"
+      ]
+    },
+    {
+      "world": "01_Latent_Apples",
+      "mode": "over_abstract_shock",
+      "survival_score": 0.2867,
+      "ur_knn5": 0.802,
+      "ur_taboo": -0.588,
+      "delta_l1": 0.142,
+      "fg_tension": 0.337,
+      "clutter": 0.337,
+      "slope_1f": 1.94,
+      "kill_reasons": [
+        "FLAT_FOG"
+      ]
+    },
+    {
+      "world": "02_Latent_Marble",
+      "mode": "vq_core_collision",
+      "survival_score": 0.4058,
+      "ur_knn5": 1.007,
+      "ur_taboo": 1.286,
+      "delta_l1": 0.052,
+      "fg_tension": 0.9,
+      "clutter": 0.163,
+      "slope_1f": 2.56,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "02_Latent_Marble",
+      "mode": "channel_split_crystal",
+      "survival_score": 0.7104,
+      "ur_knn5": 0.604,
+      "ur_taboo": -0.671,
+      "delta_l1": 0.146,
+      "fg_tension": 0.601,
+      "clutter": 0.166,
+      "slope_1f": 2.8,
+      "kill_reasons": []
+    },
+    {
+      "world": "02_Latent_Marble",
+      "mode": "scale_space_bifurcation",
+      "survival_score": 0.3554,
+      "ur_knn5": 0.747,
+      "ur_taboo": 0.785,
+      "delta_l1": 0.077,
+      "fg_tension": 0.899,
+      "clutter": 0.087,
+      "slope_1f": 2.94,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "02_Latent_Marble",
+      "mode": "latent_inversion_echo",
+      "survival_score": 0.6594,
+      "ur_knn5": 0.909,
+      "ur_taboo": 0.264,
+      "delta_l1": 0.097,
+      "fg_tension": 0.698,
+      "clutter": 0.34,
+      "slope_1f": 1.65,
+      "kill_reasons": []
+    },
+    {
+      "world": "02_Latent_Marble",
+      "mode": "over_abstract_shock",
+      "survival_score": 0.91,
+      "ur_knn5": 1.521,
+      "ur_taboo": 2.385,
+      "delta_l1": 0.103,
+      "fg_tension": 0.82,
+      "clutter": 0.212,
+      "slope_1f": 2.24,
+      "kill_reasons": []
+    },
+    {
+      "world": "03_Latent_MonaLisa",
+      "mode": "vq_core_collision",
+      "survival_score": 0.1566,
+      "ur_knn5": 0.626,
+      "ur_taboo": 0.309,
+      "delta_l1": 0.046,
+      "fg_tension": 0.56,
+      "clutter": 0.125,
+      "slope_1f": 3.13,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "03_Latent_MonaLisa",
+      "mode": "channel_split_crystal",
+      "survival_score": 0.2263,
+      "ur_knn5": 0.926,
+      "ur_taboo": -0.609,
+      "delta_l1": 0.132,
+      "fg_tension": 0.281,
+      "clutter": 0.063,
+      "slope_1f": 3.56,
+      "kill_reasons": [
+        "FLAT_FOG"
+      ]
+    },
+    {
+      "world": "03_Latent_MonaLisa",
+      "mode": "scale_space_bifurcation",
+      "survival_score": 0.17,
+      "ur_knn5": 0.566,
+      "ur_taboo": 0.111,
+      "delta_l1": 0.069,
+      "fg_tension": 0.581,
+      "clutter": 0.065,
+      "slope_1f": 3.25,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "03_Latent_MonaLisa",
+      "mode": "latent_inversion_echo",
+      "survival_score": 0.1855,
+      "ur_knn5": 0.506,
+      "ur_taboo": -0.163,
+      "delta_l1": 0.089,
+      "fg_tension": 0.284,
+      "clutter": 0.174,
+      "slope_1f": 2.62,
+      "kill_reasons": [
+        "FLAT_FOG"
+      ]
+    },
+    {
+      "world": "03_Latent_MonaLisa",
+      "mode": "over_abstract_shock",
+      "survival_score": 0.2506,
+      "ur_knn5": 0.69,
+      "ur_taboo": 0.789,
+      "delta_l1": 0.079,
+      "fg_tension": 0.664,
+      "clutter": 0.119,
+      "slope_1f": 3.16,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "04_Latent_StillLife",
+      "mode": "vq_core_collision",
+      "survival_score": 0.4313,
+      "ur_knn5": 1.318,
+      "ur_taboo": -0.688,
+      "delta_l1": 0.045,
+      "fg_tension": 1.192,
+      "clutter": 0.024,
+      "slope_1f": 2.88,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "04_Latent_StillLife",
+      "mode": "channel_split_crystal",
+      "survival_score": 0.6712,
+      "ur_knn5": 0.971,
+      "ur_taboo": -0.432,
+      "delta_l1": 0.117,
+      "fg_tension": 0.46,
+      "clutter": 0.045,
+      "slope_1f": 3.14,
+      "kill_reasons": []
+    },
+    {
+      "world": "04_Latent_StillLife",
+      "mode": "scale_space_bifurcation",
+      "survival_score": 0.3999,
+      "ur_knn5": 1.179,
+      "ur_taboo": -0.656,
+      "delta_l1": 0.049,
+      "fg_tension": 1.155,
+      "clutter": 0.019,
+      "slope_1f": 2.95,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "04_Latent_StillLife",
+      "mode": "latent_inversion_echo",
+      "survival_score": 0.4535,
+      "ur_knn5": 1.481,
+      "ur_taboo": 1.192,
+      "delta_l1": 0.073,
+      "fg_tension": 0.802,
+      "clutter": 0.215,
+      "slope_1f": 1.7,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    },
+    {
+      "world": "04_Latent_StillLife",
+      "mode": "over_abstract_shock",
+      "survival_score": 0.4897,
+      "ur_knn5": 1.879,
+      "ur_taboo": -0.969,
+      "delta_l1": 0.083,
+      "fg_tension": 0.69,
+      "clutter": 0.0,
+      "slope_1f": 2.39,
+      "kill_reasons": [
+        "TIMID_COPY"
+      ]
+    }
+  ],
+  "print_paths": {
+    "01_Latent_Apples": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/framed_300dpi_2400px/01_Latent_Apples_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/fullbleed_300dpi_2048px/01_Latent_Apples_fullbleed_2048px_300dpi.png"
+    },
+    "02_Latent_Marble": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/framed_300dpi_2400px/02_Latent_Marble_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/fullbleed_300dpi_2048px/02_Latent_Marble_fullbleed_2048px_300dpi.png"
+    },
+    "03_Latent_MonaLisa": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/framed_300dpi_2400px/03_Latent_MonaLisa_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/fullbleed_300dpi_2048px/03_Latent_MonaLisa_fullbleed_2048px_300dpi.png"
+    },
+    "04_Latent_StillLife": {
+      "framed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/framed_300dpi_2400px/04_Latent_StillLife_framed_2400px_300dpi.png",
+      "fullbleed": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage15b_latent_intrinsic_destructor/fullbleed_300dpi_2048px/04_Latent_StillLife_fullbleed_2048px_300dpi.png"
+    }
+  }
+}

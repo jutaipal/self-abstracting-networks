@@ -127,3 +127,39 @@ def test_mixed_fqw_jth_and_eki_beats_either_alone_and_rejects_bad_eki_prior():
         f"MIXED must strongly beat EKI-only: mixed={res_mixed['final_stats']}, eki={res_eki['final_stats']}"
     )
     assert res_mixed["final_stats"]["mdl_bits"] < res_eki["final_stats"]["mdl_bits"] - 0.15
+
+
+def test_visionary_vector_tier_discovers_shoulder_and_destructor_kills_noise():
+    """Verify `tier='visionary_vector'` pilot in proposer_router:
+      1. Discovers a hidden continuous flank-shoulder nonlinear interaction (improving val R2 & MDL).
+      2. Destructor cleanly rejects weak visions on pure Gaussian noise (0% false discovery!).
+    """
+    rng = np.random.default_rng(42)
+    N, C, L = 420, 6, 16
+    X = rng.normal(0.0, 1.0, size=(N, C, L)).astype(np.float32)
+    # Main peak linear signal on ch 0 + hidden flank-shoulder nonlinear interaction on ch 2 * ch 4!
+    peak_sig = 0.8 * X[:, 0, :].mean(axis=-1)
+    ch2_pk = np.maximum(0.0, X[:, 2, :]).max(axis=-1)
+    ch4_pk = np.maximum(0.0, X[:, 4, :]).max(axis=-1)
+    shoulder_sig = 1.6 * (ch2_pk * ch4_pk)
+    y = (peak_sig + shoulder_sig + rng.normal(0.0, 0.25, size=N)).astype(np.float32)
+
+    X_tr, X_va = torch.from_numpy(X[:300]), torch.from_numpy(X[300:])
+    y_tr, y_va = torch.from_numpy(y[:300]), torch.from_numpy(y[300:])
+    zero_bb = lambda x: torch.zeros(x.shape[0], device=x.device, dtype=x.dtype)
+
+    # 1. Real hidden flank-shoulder interaction -> visionary_vector should discover and strongly beat simple-only!
+    res_s = run_mixed_self_abstraction(zero_bb, X_tr, y_tr, X_va, y_va, schedule=("simple",), seed=0)
+    res_v = run_mixed_self_abstraction(zero_bb, X_tr, y_tr, X_va, y_va, schedule=("simple", "visionary_vector"), seed=0)
+    assert res_v["final_stats"]["val_r2"] > res_s["final_stats"]["val_r2"] + 0.15, (
+        f"visionary_vector should strongly beat simple: v={res_v['final_stats']} vs s={res_s['final_stats']}"
+    )
+    assert any(m["source"] == "visionary_vector" for m in res_v["term_provenance"])
+
+    # 2. Pure noise -> Destructor MDL gate MUST reject the weak visionary proposal!
+    y_noise = torch.from_numpy(rng.normal(0.0, 1.0, size=N).astype(np.float32))
+    res_n = run_mixed_self_abstraction(
+        zero_bb, X_tr, y_noise[:300], X_va, y_noise[300:],
+        schedule=("visionary_vector",), seed=1,
+    )
+    assert res_n["n_accepted_terms"] == 0, f"Destructor must kill pure-noise weak vision, got {res_n['history']}"

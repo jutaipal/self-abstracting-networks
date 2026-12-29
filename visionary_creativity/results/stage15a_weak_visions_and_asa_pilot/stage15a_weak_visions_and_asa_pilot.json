@@ -1,0 +1,644 @@
+{
+  "runtime_sec": 142.7,
+  "shoulder_survival": {
+    "n_total": 52,
+    "n_fertile": 33,
+    "n_dead": 19,
+    "lopo_cv_auc": 0.5279,
+    "predictors": {
+      "weight": {
+        "label": "Shoulder Mass (weight)",
+        "fertile_mean": 0.1593,
+        "dead_mean": 0.1439,
+        "auc": 0.555,
+        "p_value": 0.5181628414679804
+      },
+      "dist": {
+        "label": "Breakout Dist ||v_sh||",
+        "fertile_mean": 1.6878,
+        "dead_mean": 1.4444,
+        "auc": 0.6292,
+        "p_value": 0.12607547697539714
+      },
+      "top2_share": {
+        "label": "Top-2 Knob Sparsity",
+        "fertile_mean": 0.6665,
+        "dead_mean": 0.6727,
+        "auc": 0.5016,
+        "p_value": 0.992418908845335
+      },
+      "ridge_coherence": {
+        "label": "Directional Coherence",
+        "fertile_mean": 1.1296,
+        "dead_mean": 1.3992,
+        "auc": 0.4043,
+        "p_value": 0.258163511823986
+      },
+      "anti_hit_cos": {
+        "label": "Anti-Hit Runway (-cos)",
+        "fertile_mean": -0.5396,
+        "dead_mean": -0.3469,
+        "auc": 0.3317,
+        "p_value": 0.04601016273901058
+      },
+      "runway_escape": {
+        "label": "Frontier Escape (-\u0394logP)",
+        "fertile_mean": 10.181,
+        "dead_mean": 10.6122,
+        "auc": 0.5167,
+        "p_value": 0.8492867367671668
+      }
+    },
+    "shoulders": [
+      {
+        "parent": "blues",
+        "fertile": false,
+        "max_child_cos": -0.02,
+        "weight": 0.107,
+        "dist": 1.082,
+        "anti_hit_cos": -0.559,
+        "runway_escape": 4.347,
+        "top2_share": 0.593,
+        "ridge_coherence": 1.177
+      },
+      {
+        "parent": "blues",
+        "fertile": true,
+        "max_child_cos": 0.801,
+        "weight": 0.286,
+        "dist": 2.239,
+        "anti_hit_cos": -0.881,
+        "runway_escape": 2.068,
+        "top2_share": 0.546,
+        "ridge_coherence": 1.029
+      },
+      {
+        "parent": "blues",
+        "fertile": true,
+        "max_child_cos": 0.529,
+        "weight": 0.084,
+        "dist": 2.578,
+        "anti_hit_cos": -0.901,
+        "runway_escape": 20.128,
+        "top2_share": 0.66,
+        "ridge_coherence": 0.819
+      },
+      {
+        "parent": "blues",
+        "fertile": false,
+        "max_child_cos": 0.411,
+        "weight": 0.22,
+        "dist": 2.208,
+        "anti_hit_cos": -0.924,
+        "runway_escape": 8.348,
+        "top2_share": 0.762,
+        "ridge_coherence": 0.738
+      },
+      {
+        "parent": "rock-n-roll",
+        "fertile": true,
+        "max_child_cos": 0.658,
+        "weight": 0.159,
+        "dist": 1.463,
+        "anti_hit_cos": -0.511,
+        "runway_escape": 1.571,
+        "top2_share": 0.677,
+        "ridge_coherence": 1.876
+      },
+      {
+        "parent": "rock-n-roll",
+        "fertile": false,
+        "max_child_cos": 0.098,
+        "weight": 0.058,
+        "dist": 0.669,
+        "anti_hit_cos": 0.224,
+        "runway_escape": 8.232,
+        "top2_share": 0.632,
+        "ridge_coherence": 1.47
+      },
+      {
+        "parent": "rock-n-roll",
+        "fertile": true,
+        "max_child_cos": 0.647,
+        "weight": 0.057,
+        "dist": 1.339,
+        "anti_hit_cos": -0.392,
+        "runway_escape": 12.914,
+        "top2_share": 0.486,
+        "ridge_coherence": 1.091
+      },
+      {
+        "parent": "rock-n-roll",
+        "fertile": true,
+        "max_child_cos": 0.734,
+        "weight": 0.22,
+        "dist": 2.053,
+        "anti_hit_cos": -0.334,
+        "runway_escape": 8.483,
+        "top2_share": 0.685,
+        "ridge_coherence": 0.734
+      },
+      {
+        "parent": "hard-rock",
+        "fertile": false,
+        "max_child_cos": -0.01,
+        "weight": 0.102,
+        "dist": 1.405,
+        "anti_hit_cos": -0.268,
+        "runway_escape": 8.446,
+        "top2_share": 0.491,
+        "ridge_coherence": 1.129
+      },
+      {
+        "parent": "hard-rock",
+        "fertile": true,
+        "max_child_cos": 0.714,
+        "weight": 0.13,
+        "dist": 1.184,
+        "anti_hit_cos": 0.233,
+        "runway_escape": 14.192,
+        "top2_share": 0.626,
+        "ridge_coherence": 1.129
+      },
+      {
+        "parent": "hard-rock",
+        "fertile": false,
+        "max_child_cos": 0.264,
+        "weight": 0.163,
+        "dist": 1.463,
+        "anti_hit_cos": -0.247,
+        "runway_escape": 10.056,
+        "top2_share": 0.817,
+        "ridge_coherence": 3.12
+      },
+      {
+        "parent": "hard-rock",
+        "fertile": true,
+        "max_child_cos": 0.792,
+        "weight": 0.202,
+        "dist": 1.27,
+        "anti_hit_cos": 0.291,
+        "runway_escape": 15.622,
+        "top2_share": 0.485,
+        "ridge_coherence": 0.786
+      },
+      {
+        "parent": "heavy-metal",
+        "fertile": false,
+        "max_child_cos": 0.283,
+        "weight": 0.123,
+        "dist": 1.765,
+        "anti_hit_cos": -0.707,
+        "runway_escape": 19.279,
+        "top2_share": 0.665,
+        "ridge_coherence": 1.001
+      },
+      {
+        "parent": "heavy-metal",
+        "fertile": true,
+        "max_child_cos": 0.642,
+        "weight": 0.247,
+        "dist": 0.913,
+        "anti_hit_cos": -0.137,
+        "runway_escape": 7.924,
+        "top2_share": 0.755,
+        "ridge_coherence": 1.693
+      },
+      {
+        "parent": "heavy-metal",
+        "fertile": false,
+        "max_child_cos": 0.223,
+        "weight": 0.058,
+        "dist": 1.94,
+        "anti_hit_cos": 0.148,
+        "runway_escape": 27.334,
+        "top2_share": 0.881,
+        "ridge_coherence": 2.905
+      },
+      {
+        "parent": "heavy-metal",
+        "fertile": false,
+        "max_child_cos": -0.126,
+        "weight": 0.259,
+        "dist": 0.809,
+        "anti_hit_cos": -0.426,
+        "runway_escape": 5.359,
+        "top2_share": 0.654,
+        "ridge_coherence": 2.281
+      },
+      {
+        "parent": "garage",
+        "fertile": true,
+        "max_child_cos": 0.889,
+        "weight": 0.19,
+        "dist": 1.696,
+        "anti_hit_cos": -0.885,
+        "runway_escape": 8.73,
+        "top2_share": 0.708,
+        "ridge_coherence": 1.191
+      },
+      {
+        "parent": "garage",
+        "fertile": false,
+        "max_child_cos": -0.269,
+        "weight": 0.198,
+        "dist": 1.521,
+        "anti_hit_cos": -0.141,
+        "runway_escape": 11.056,
+        "top2_share": 0.972,
+        "ridge_coherence": 1.808
+      },
+      {
+        "parent": "garage",
+        "fertile": false,
+        "max_child_cos": 0.009,
+        "weight": 0.122,
+        "dist": 0.603,
+        "anti_hit_cos": 0.426,
+        "runway_escape": 8.575,
+        "top2_share": 0.69,
+        "ridge_coherence": 1.328
+      },
+      {
+        "parent": "garage",
+        "fertile": true,
+        "max_child_cos": 0.458,
+        "weight": 0.199,
+        "dist": 2.238,
+        "anti_hit_cos": -0.735,
+        "runway_escape": 14.829,
+        "top2_share": 0.686,
+        "ridge_coherence": 1.043
+      },
+      {
+        "parent": "punk-rock",
+        "fertile": false,
+        "max_child_cos": 0.245,
+        "weight": 0.12,
+        "dist": 1.124,
+        "anti_hit_cos": -0.679,
+        "runway_escape": 6.664,
+        "top2_share": 0.424,
+        "ridge_coherence": 0.98
+      },
+      {
+        "parent": "punk-rock",
+        "fertile": true,
+        "max_child_cos": 0.433,
+        "weight": 0.1,
+        "dist": 1.822,
+        "anti_hit_cos": -0.762,
+        "runway_escape": 16.254,
+        "top2_share": 0.366,
+        "ridge_coherence": 1.183
+      },
+      {
+        "parent": "punk-rock",
+        "fertile": true,
+        "max_child_cos": 0.585,
+        "weight": 0.115,
+        "dist": 2.366,
+        "anti_hit_cos": -0.951,
+        "runway_escape": 11.76,
+        "top2_share": 0.524,
+        "ridge_coherence": 1.186
+      },
+      {
+        "parent": "punk-rock",
+        "fertile": true,
+        "max_child_cos": 0.587,
+        "weight": 0.325,
+        "dist": 0.988,
+        "anti_hit_cos": -0.862,
+        "runway_escape": 2.2,
+        "top2_share": 0.575,
+        "ridge_coherence": 1.003
+      },
+      {
+        "parent": "funk",
+        "fertile": true,
+        "max_child_cos": 0.782,
+        "weight": 0.162,
+        "dist": 1.842,
+        "anti_hit_cos": -0.827,
+        "runway_escape": 7.015,
+        "top2_share": 0.874,
+        "ridge_coherence": 0.249
+      },
+      {
+        "parent": "funk",
+        "fertile": true,
+        "max_child_cos": 0.462,
+        "weight": 0.179,
+        "dist": 2.319,
+        "anti_hit_cos": -0.882,
+        "runway_escape": 8.086,
+        "top2_share": 0.797,
+        "ridge_coherence": 0.781
+      },
+      {
+        "parent": "funk",
+        "fertile": true,
+        "max_child_cos": 0.905,
+        "weight": 0.055,
+        "dist": 1.963,
+        "anti_hit_cos": -0.78,
+        "runway_escape": 16.692,
+        "top2_share": 0.71,
+        "ridge_coherence": 0.476
+      },
+      {
+        "parent": "funk",
+        "fertile": true,
+        "max_child_cos": 0.561,
+        "weight": 0.049,
+        "dist": 1.731,
+        "anti_hit_cos": -0.437,
+        "runway_escape": 15.04,
+        "top2_share": 0.873,
+        "ridge_coherence": 2.669
+      },
+      {
+        "parent": "soul",
+        "fertile": true,
+        "max_child_cos": 0.843,
+        "weight": 0.29,
+        "dist": 2.17,
+        "anti_hit_cos": -0.895,
+        "runway_escape": 2.058,
+        "top2_share": 0.516,
+        "ridge_coherence": 1.304
+      },
+      {
+        "parent": "soul",
+        "fertile": false,
+        "max_child_cos": 0.419,
+        "weight": 0.055,
+        "dist": 1.05,
+        "anti_hit_cos": -0.294,
+        "runway_escape": 10.668,
+        "top2_share": 0.778,
+        "ridge_coherence": 1.251
+      },
+      {
+        "parent": "soul",
+        "fertile": true,
+        "max_child_cos": 0.944,
+        "weight": 0.07,
+        "dist": 2.115,
+        "anti_hit_cos": -0.936,
+        "runway_escape": 12.934,
+        "top2_share": 0.535,
+        "ridge_coherence": 1.168
+      },
+      {
+        "parent": "soul",
+        "fertile": true,
+        "max_child_cos": 0.884,
+        "weight": 0.235,
+        "dist": 1.942,
+        "anti_hit_cos": -0.909,
+        "runway_escape": 2.49,
+        "top2_share": 0.418,
+        "ridge_coherence": 1.143
+      },
+      {
+        "parent": "disco",
+        "fertile": true,
+        "max_child_cos": 0.702,
+        "weight": 0.18,
+        "dist": 1.974,
+        "anti_hit_cos": -0.594,
+        "runway_escape": 10.397,
+        "top2_share": 0.667,
+        "ridge_coherence": 1.24
+      },
+      {
+        "parent": "disco",
+        "fertile": false,
+        "max_child_cos": -0.051,
+        "weight": 0.214,
+        "dist": 1.995,
+        "anti_hit_cos": -0.642,
+        "runway_escape": 5.545,
+        "top2_share": 0.586,
+        "ridge_coherence": 1.003
+      },
+      {
+        "parent": "disco",
+        "fertile": false,
+        "max_child_cos": 0.235,
+        "weight": 0.147,
+        "dist": 1.814,
+        "anti_hit_cos": -0.516,
+        "runway_escape": 10.436,
+        "top2_share": 0.515,
+        "ridge_coherence": 1.115
+      },
+      {
+        "parent": "disco",
+        "fertile": false,
+        "max_child_cos": 0.183,
+        "weight": 0.217,
+        "dist": 2.504,
+        "anti_hit_cos": -0.856,
+        "runway_escape": 16.174,
+        "top2_share": 0.553,
+        "ridge_coherence": 0.772
+      },
+      {
+        "parent": "chicago-house",
+        "fertile": true,
+        "max_child_cos": 0.443,
+        "weight": 0.156,
+        "dist": 1.15,
+        "anti_hit_cos": -0.757,
+        "runway_escape": 8.534,
+        "top2_share": 0.532,
+        "ridge_coherence": 1.214
+      },
+      {
+        "parent": "chicago-house",
+        "fertile": true,
+        "max_child_cos": 0.93,
+        "weight": 0.145,
+        "dist": 1.409,
+        "anti_hit_cos": 0.319,
+        "runway_escape": 9.915,
+        "top2_share": 0.833,
+        "ridge_coherence": 0.51
+      },
+      {
+        "parent": "chicago-house",
+        "fertile": true,
+        "max_child_cos": 0.711,
+        "weight": 0.13,
+        "dist": 1.242,
+        "anti_hit_cos": 0.247,
+        "runway_escape": 4.175,
+        "top2_share": 0.877,
+        "ridge_coherence": 1.008
+      },
+      {
+        "parent": "chicago-house",
+        "fertile": true,
+        "max_child_cos": 0.62,
+        "weight": 0.222,
+        "dist": 1.421,
+        "anti_hit_cos": -0.76,
+        "runway_escape": 11.12,
+        "top2_share": 0.87,
+        "ridge_coherence": 1.09
+      },
+      {
+        "parent": "breakbeat",
+        "fertile": true,
+        "max_child_cos": 0.436,
+        "weight": 0.162,
+        "dist": 2.331,
+        "anti_hit_cos": -0.825,
+        "runway_escape": 18.902,
+        "top2_share": 0.799,
+        "ridge_coherence": 0.414
+      },
+      {
+        "parent": "breakbeat",
+        "fertile": false,
+        "max_child_cos": 0.367,
+        "weight": 0.232,
+        "dist": 1.007,
+        "anti_hit_cos": -0.438,
+        "runway_escape": 15.571,
+        "top2_share": 0.592,
+        "ridge_coherence": 1.442
+      },
+      {
+        "parent": "breakbeat",
+        "fertile": true,
+        "max_child_cos": 0.578,
+        "weight": 0.129,
+        "dist": 1.992,
+        "anti_hit_cos": -0.716,
+        "runway_escape": 8.425,
+        "top2_share": 0.898,
+        "ridge_coherence": 0.204
+      },
+      {
+        "parent": "breakbeat",
+        "fertile": true,
+        "max_child_cos": 0.578,
+        "weight": 0.11,
+        "dist": 1.233,
+        "anti_hit_cos": -0.493,
+        "runway_escape": 10.082,
+        "top2_share": 0.473,
+        "ridge_coherence": 0.965
+      },
+      {
+        "parent": "synth-pop",
+        "fertile": true,
+        "max_child_cos": 0.741,
+        "weight": 0.154,
+        "dist": 0.759,
+        "anti_hit_cos": 0.179,
+        "runway_escape": 10.098,
+        "top2_share": 0.67,
+        "ridge_coherence": 0.626
+      },
+      {
+        "parent": "synth-pop",
+        "fertile": false,
+        "max_child_cos": 0.238,
+        "weight": 0.052,
+        "dist": 1.275,
+        "anti_hit_cos": -0.401,
+        "runway_escape": 14.143,
+        "top2_share": 0.572,
+        "ridge_coherence": 1.002
+      },
+      {
+        "parent": "synth-pop",
+        "fertile": true,
+        "max_child_cos": 0.651,
+        "weight": 0.159,
+        "dist": 1.009,
+        "anti_hit_cos": -0.238,
+        "runway_escape": 8.183,
+        "top2_share": 0.745,
+        "ridge_coherence": 2.23
+      },
+      {
+        "parent": "synth-pop",
+        "fertile": true,
+        "max_child_cos": 0.561,
+        "weight": 0.196,
+        "dist": 1.16,
+        "anti_hit_cos": -0.315,
+        "runway_escape": 11.969,
+        "top2_share": 0.785,
+        "ridge_coherence": 1.495
+      },
+      {
+        "parent": "reggae",
+        "fertile": true,
+        "max_child_cos": 0.603,
+        "weight": 0.064,
+        "dist": 2.18,
+        "anti_hit_cos": -0.582,
+        "runway_escape": 16.165,
+        "top2_share": 0.811,
+        "ridge_coherence": 2.276
+      },
+      {
+        "parent": "reggae",
+        "fertile": false,
+        "max_child_cos": 0.214,
+        "weight": 0.05,
+        "dist": 0.827,
+        "anti_hit_cos": 0.249,
+        "runway_escape": 7.423,
+        "top2_share": 0.626,
+        "ridge_coherence": 1.168
+      },
+      {
+        "parent": "reggae",
+        "fertile": false,
+        "max_child_cos": 0.258,
+        "weight": 0.237,
+        "dist": 2.382,
+        "anti_hit_cos": -0.54,
+        "runway_escape": 3.975,
+        "top2_share": 0.979,
+        "ridge_coherence": 0.894
+      },
+      {
+        "parent": "reggae",
+        "fertile": true,
+        "max_child_cos": 0.541,
+        "weight": 0.096,
+        "dist": 1.607,
+        "anti_hit_cos": -0.778,
+        "runway_escape": 7.017,
+        "top2_share": 0.533,
+        "ridge_coherence": 1.452
+      }
+    ]
+  },
+  "asa_pilot": {
+    "task1_flank_shoulder": {
+      "simple": 0.301,
+      "minloop": 0.5986,
+      "visionary_vector": 0.3539
+    },
+    "task2_continuous_extremum": {
+      "simple": 0.0066,
+      "minloop": 0.0066,
+      "visionary_vector": 0.7422
+    },
+    "task3_destructor_safety": {
+      "trials": 8,
+      "false_accepts": 0,
+      "kill_rate": 1.0
+    }
+  }
+}

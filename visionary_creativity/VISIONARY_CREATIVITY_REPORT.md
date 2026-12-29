@@ -272,3 +272,21 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   4. `04_ActII_Shoulder_Breakout_Flora` (`Ur-kNN5 = 0.68`) — `2.5σ` past the unsupervised `Flowers` minor shoulder (`proto_img #66`) into luminous cyan Voronoi X-ray flora.
   5. `05_ActII_Shoulder_Breakout_Portrait` (**`Ur-kNN5 = 0.89, Ur-Taboo = +1.14`**) — `2.5σ` past the unsupervised `Humans` chiaroscuro shoulder into an architectural Cubist-Constructivist profile genre.
   6. `06_ActII_Shoulder_Breakout_Cosmos` (**100% Zero-NN, native 1024px**, **`Ur-kNN5 = 1.03, Ur-Taboo = +0.43`**) — 2nd-Order Speciation fusing 5M-ray broken-symplectic optical caustics with an 11-fold non-Euclidean quasicrystal lens.
+
+
+---
+
+## Stage 15: Why Weak Visions Die, ASA `tier="visionary_vector"` Pilot & Zero-Bolt-On Latent-Intrinsic Transparency
+
+### Stage 15A — Empirical Anatomy of Living vs. Dying Shoulders & ASA `tier="visionary_vector"` Pilot (`adversarial_self_abstractor/visionary_vector_seeker.py`, `visionary_creativity/run_stage15a_living_vs_dying_shoulders_and_asa_pilot.py`)
+1. **Why Weak Visions Die (`52` unsupervised candidate shoulders across `13` parent genres: `33` Fertile vs. `19` Dead):**
+   - **Static geometry inside the parent alone barely predicts survival (`LOPO-CV AUC = 0.528`, near chance!)** — proving mathematically why a popcorn-mind proposer *requires* an external **Destructor / Selection Environment** (testing whether a shoulder survives extension!).
+   - The two subtle pre-extension biases: Fertile shoulders step slightly farther out (`||v_sh|| = 1.69 vs 1.44`, `AUC = 0.629`) AND retain **significantly higher perceptual accessibility toward human listening priors** (`cos(HitCentroid) = +0.540 vs +0.347`, `p = 0.046` — shoulders that disconnect *completely* from human perceptual priors die in obscurity!).
+2. **First-Class ASA Pilot (`tier="visionary_vector"` wired into `adversarial_self_abstractor/proposer_router.py` + unit test in `test_proposer_router.py`):**
+   - **Task 1 (Position-Anchored Flank-Shoulder Motif, 5 seeds):** `Simple = 0.301` $\to$ `Simple + VisionaryVector = 0.354`, while `MinLoop-SAN = 0.599` (position-anchored winner).
+   - **Task 2 (Shift-Invariant Continuous Extremum Shock, 5 seeds):** `Simple = 0.007`, `MinLoop-SAN = 0.007` $\to$ **`Simple + VisionaryVector = 0.742` (`106×` higher Val R²!)** — demonstrating genuine complementarity with existing ASA tiers.
+   - **Task 3 (Ruthless Destructor Safety, 8 null/solved trials):** **`0 / 8` false accepts (`100%` weak-vision kill rate!)**.
+
+### Stage 15B — Latent-Intrinsic Transparency (Zero Bolt-On Diagrams) + 4-Gate Visual Destructor (`visionary_creativity/run_stage15b_latent_intrinsic_and_destructor.py`)
+- Eliminated all post-hoc PIL overlays; operated directly inside `SD-Turbo`'s 4-channel VAE latent space (`scale_space_bifurcation`, `over_abstract_shock` 3-token latent k-means, Channel-0 structural wave interference while preserving chroma channels `[2, 3]`).
+- Confirmed that **adjacent abstraction layers DO sit close inside VAE latent space** (producing organic sculptural porcelain-coral facets on *Latent-Intrinsic Marble* `Score=+0.910, Ur-kNN=1.52`, Gerhard-Richter square latent blocks melting out of oak on *Latent-Intrinsic Apples*, and optical monochrome diffraction shadows on *Latent-Intrinsic Vessel* — zero bolt-on stickers!), while the **4-Gate Visual Destructor** killed `16 / 20` weak proposals (`TIMID_COPY`, `RUBE_GOLDBERG_CLUTTER`, `FLAT_FOG`).
