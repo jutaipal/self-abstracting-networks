@@ -56,12 +56,14 @@
     <div id="picGrid" class="grid-p"></div>
 
     <div class="panel">
-      <strong>Export Your Blind Guesses (No Spoilers Here — Paste into Chat for Exact Scoring!):</strong>
+      <strong>Export Your Blind Guesses (Zero Spoilers Here — Paste into Chat for Exact Scoring!):</strong>
       <button class="action-btn" onclick="exportGuesses()">Generate My Guess Summary</button>
       <textarea id="outBox" readonly placeholder="Click button above after selecting Real / Autoseed..."></textarea>
     </div>
   </div>
   <script>
+    const CDN_BRANCH = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@signed-recursive-autoseed/signed_recursive_autoseed/results";
+    const CDN_M06 = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@91f9c63/signed_recursive_autoseed/results/blind_test_music/M06.wav";
     const picks = {};
     function makeButtons(code) {
       const div = document.createElement("div");
@@ -77,20 +79,21 @@
     const mg = document.getElementById("musicGrid");
     for (let i = 1; i <= 20; i++) {
       const code = "M" + String(i).padStart(2, "0");
+      const url = (code === "M06") ? CDN_M06 : `${CDN_BRANCH}/blind_test_music/${code}.wav`;
       const c = document.createElement("div"); c.className = "card";
-      c.innerHTML = `<div class="code">${code}</div><audio controls preload="none" src="blind_test_music/${code}.wav"></audio>`;
+      c.innerHTML = `<div class="code">${code}</div><audio controls preload="none" src="${url}"></audio>`;
       c.appendChild(makeButtons(code));
       mg.appendChild(c);
     }
     const pg = document.getElementById("picGrid");
     for (let i = 1; i <= 20; i++) {
       const code = "P" + String(i).padStart(2, "0");
+      const url = `${CDN_BRANCH}/blind_test_pictures/${code}.png`;
       const c = document.createElement("div"); c.className = "card";
-      c.innerHTML = `<div class="code">${code}</div><img src="blind_test_pictures/${code}.png" alt="${code}" />`;
+      c.innerHTML = `<div class="code">${code}</div><img src="${url}" alt="${code}" />`;
       c.appendChild(makeButtons(code));
       pg.appendChild(c);
     }
-    // Auto-pause other audio players
     document.addEventListener("play", e => {
       if (e.target.tagName === "AUDIO") {
         document.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); });
