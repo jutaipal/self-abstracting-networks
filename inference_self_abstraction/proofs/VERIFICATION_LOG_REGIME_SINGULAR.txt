@@ -1,0 +1,20 @@
+'RegimeAndSingularPhase.regime_library_strictly_dominates_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RegimeAndSingularPhase.detect_horizon_strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeAndSingularPhase.two_stage_regime_then_sparse_dominance' depends on axioms: [propext]
+'RegimeAndSingularPhase.regime_eprocess_plus_sparse_kraft_fwer_lt_alpha' depends on axioms: [propext, Classical.choice]
+'RegimeAndSingularPhase.spectral_anisotropy_strictly_reduces_det_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RegimeAndSingularPhase.spectral_anisotropy_strictly_reduces_det_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RegimeAndSingularPhase.rank_one_spectrum_det_exact' depends on axioms: [propext]
+'RegimeAndSingularPhase.singular_rlct_strictly_below_regular_bic' depends on axioms: [propext]
+'RegimeAndSingularPhase.low_rank_factorization_strict_gauge_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RegimeAndSingularPhase.wall6_opposing_forces_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegimeAndSingularPhase.covering_number_strictly_beats_union_bound' depends on axioms: [propext]
+'RegimeAndSingularPhase.covering_net_anytime_fwer_bound' depends on axioms: [propext, Classical.choice]

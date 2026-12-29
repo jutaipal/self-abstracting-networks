@@ -1,0 +1,263 @@
+{
+  "total_wall_seconds": 36.83640037907753,
+  "wall2_music_quartets": {
+    "n_discovery": 125,
+    "n_confirmation": 124,
+    "K_regimes": 6,
+    "ville_alpha": 0.02,
+    "real_confirmation": {
+      "Static_Stationary": {
+        "nll_bits": 2.7765850405125927,
+        "early_nll_bits": 2.8123248737179116,
+        "late_nll_bits": 2.741389686108246,
+        "q99_nll_bits": 6.241715684510322,
+        "switch_rate": 0.0,
+        "median_switch_bar": NaN,
+        "time_ms": 419.54038105905056
+      },
+      "Continuous_TTT": {
+        "nll_bits": 2.727481406934025,
+        "early_nll_bits": 2.779716671584392,
+        "late_nll_bits": 2.6760419208789816,
+        "q99_nll_bits": 5.865676877235873,
+        "switch_rate": 0.0,
+        "median_switch_bar": NaN,
+        "time_ms": 418.0239869747311
+      },
+      "ITSA_Hybrid_GTest": {
+        "nll_bits": 2.755490856919831,
+        "early_nll_bits": 2.8084459734561054,
+        "late_nll_bits": 2.703342485568721,
+        "q99_nll_bits": 6.100319533956446,
+        "switch_rate": 0.49193548387096775,
+        "median_switch_bar": 55.0,
+        "time_ms": 450.3966170595959
+      },
+      "RegimeThenSparse_HardVille": {
+        "nll_bits": 2.7549106189887675,
+        "early_nll_bits": 2.8086189656666525,
+        "late_nll_bits": 2.702020492587215,
+        "q99_nll_bits": 6.101601235450557,
+        "switch_rate": 0.47580645161290325,
+        "median_switch_bar": 54.0,
+        "time_ms": 499.88732405472547
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "nll_bits": 2.750640799371439,
+        "early_nll_bits": 2.803533920426029,
+        "late_nll_bits": 2.698553479031306,
+        "q99_nll_bits": 6.105850080620298,
+        "switch_rate": 0.47580645161290325,
+        "median_switch_bar": 54.0,
+        "time_ms": 528.3999359235168
+      }
+    },
+    "stationary_null_200": {
+      "Static_Stationary": {
+        "nll_bits": 2.699894355825925,
+        "early_nll_bits": 2.7060047155404323,
+        "late_nll_bits": 2.6938759201584,
+        "q99_nll_bits": 5.689831618575111,
+        "switch_rate": 0.0,
+        "median_switch_bar": NaN,
+        "time_ms": 676.3200459536165
+      },
+      "Continuous_TTT": {
+        "nll_bits": 2.7199426547192,
+        "early_nll_bits": 2.7307626366111935,
+        "late_nll_bits": 2.709285448272557,
+        "q99_nll_bits": 5.755622810703758,
+        "switch_rate": 0.0,
+        "median_switch_bar": NaN,
+        "time_ms": 676.1997420107946
+      },
+      "ITSA_Hybrid_GTest": {
+        "nll_bits": 2.7001080892733107,
+        "early_nll_bits": 2.706089943476147,
+        "late_nll_bits": 2.6942162258848406,
+        "q99_nll_bits": 5.689831618575111,
+        "switch_rate": 0.01,
+        "median_switch_bar": 55.0,
+        "time_ms": 742.5847559934482
+      },
+      "RegimeThenSparse_HardVille": {
+        "nll_bits": 2.700280186510964,
+        "early_nll_bits": 2.706131786929895,
+        "late_nll_bits": 2.6945166173728348,
+        "q99_nll_bits": 5.689831618575111,
+        "switch_rate": 0.01,
+        "median_switch_bar": 58.0,
+        "time_ms": 965.1068720268086
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "nll_bits": 2.6999968923690414,
+        "early_nll_bits": 2.706021608393683,
+        "late_nll_bits": 2.694062811970578,
+        "q99_nll_bits": 5.68338636397522,
+        "switch_rate": 0.01,
+        "median_switch_bar": 58.0,
+        "time_ms": 991.6050640167668
+      }
+    }
+  },
+  "wall2_domainome_pf00046": {
+    "pfam": "PF00046",
+    "L": 56,
+    "n_train_domains": 20,
+    "n_test_domains": 9,
+    "real": {
+      "Static_SharedLibrary": {
+        "r2": 0.448711944248241,
+        "rmse": 0.7292678188725679,
+        "rare_rmse": 1.433464600211314,
+        "cat_rate": 0.05072118688874381,
+        "anchor_drift_rmse": 0.0,
+        "switched": 0.0,
+        "median_switch_t": NaN
+      },
+      "Continuous_TTT": {
+        "r2": 0.5157782391799951,
+        "rmse": 0.6843004690908641,
+        "rare_rmse": 1.3084938685332639,
+        "cat_rate": 0.03760015440008049,
+        "anchor_drift_rmse": 0.20943272695443077,
+        "switched": 0.0,
+        "median_switch_t": NaN
+      },
+      "ITSA_Hybrid_Old": {
+        "r2": 0.51076128328522,
+        "rmse": 0.6879187710388242,
+        "rare_rmse": 1.31973231469887,
+        "cat_rate": 0.03826762476271548,
+        "anchor_drift_rmse": 0.19566301536860464,
+        "switched": 1.0,
+        "median_switch_t": 169.0
+      },
+      "RegimeThenSparse_HardVille": {
+        "r2": 0.5107728209346329,
+        "rmse": 0.6878786771726624,
+        "rare_rmse": 1.3071277107368073,
+        "cat_rate": 0.03757146294245259,
+        "anchor_drift_rmse": 0.21412653920118657,
+        "switched": 1.0,
+        "median_switch_t": 153.0
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "r2": 0.5110049042941994,
+        "rmse": 0.6877010515040937,
+        "rare_rmse": 1.3095530569966196,
+        "cat_rate": 0.03792966000020786,
+        "anchor_drift_rmse": 0.2089501542628072,
+        "switched": 1.0,
+        "median_switch_t": 153.0
+      }
+    },
+    "stationary_null_100": {
+      "Static_SharedLibrary": {
+        "r2": 0.5597391344772451,
+        "rmse": 0.6523664545634118,
+        "switched": 0.0
+      },
+      "Continuous_TTT": {
+        "r2": 0.5502870726589438,
+        "rmse": 0.659331124528107,
+        "switched": 0.0
+      },
+      "ITSA_Hybrid_Old": {
+        "r2": 0.5592174015889184,
+        "rmse": 0.6527481838040565,
+        "switched": 0.09
+      },
+      "RegimeThenSparse_HardVille": {
+        "r2": 0.559616249866315,
+        "rmse": 0.6524586707214526,
+        "switched": 0.01
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "r2": 0.559724410724465,
+        "rmse": 0.6523774193401414,
+        "switched": 0.01
+      }
+    }
+  },
+  "wall2_domainome_pf00096": {
+    "pfam": "PF00096",
+    "L": 22,
+    "n_train_domains": 15,
+    "n_test_domains": 7,
+    "real": {
+      "Static_SharedLibrary": {
+        "r2": 0.3193909827297163,
+        "rmse": 0.805113753347754,
+        "rare_rmse": 1.6175946601197455,
+        "cat_rate": 0.06895179441887075,
+        "anchor_drift_rmse": 0.0,
+        "switched": 0.0,
+        "median_switch_t": NaN
+      },
+      "Continuous_TTT": {
+        "r2": 0.44568081165192475,
+        "rmse": 0.7311895350084953,
+        "rare_rmse": 1.4444048782902126,
+        "cat_rate": 0.04858600756420056,
+        "anchor_drift_rmse": 0.20126560071294156,
+        "switched": 0.0,
+        "median_switch_t": NaN
+      },
+      "ITSA_Hybrid_Old": {
+        "r2": 0.4390808271689686,
+        "rmse": 0.7355706316617957,
+        "rare_rmse": 1.454252757946282,
+        "cat_rate": 0.050034995279520926,
+        "anchor_drift_rmse": 0.19591277287524278,
+        "switched": 1.0,
+        "median_switch_t": 79.0
+      },
+      "RegimeThenSparse_HardVille": {
+        "r2": 0.4385200371453826,
+        "rmse": 0.7359571500522152,
+        "rare_rmse": 1.4347498110135655,
+        "cat_rate": 0.048458211926144044,
+        "anchor_drift_rmse": 0.21578649075584963,
+        "switched": 1.0,
+        "median_switch_t": 91.0
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "r2": 0.43872816649157725,
+        "rmse": 0.7358627462499187,
+        "rare_rmse": 1.436611289923711,
+        "cat_rate": 0.04854951791665662,
+        "anchor_drift_rmse": 0.20335624492344045,
+        "switched": 1.0,
+        "median_switch_t": 91.0
+      }
+    },
+    "stationary_null_100": {
+      "Static_SharedLibrary": {
+        "r2": 0.49664057733196615,
+        "rmse": 0.6980104851389026,
+        "switched": 0.0
+      },
+      "Continuous_TTT": {
+        "r2": 0.4876395165060123,
+        "rmse": 0.7041924732813512,
+        "switched": 0.0
+      },
+      "ITSA_Hybrid_Old": {
+        "r2": 0.4966116012510699,
+        "rmse": 0.6980296039295649,
+        "switched": 0.02
+      },
+      "RegimeThenSparse_HardVille": {
+        "r2": 0.49658030872943265,
+        "rmse": 0.6980560872346632,
+        "switched": 0.01
+      },
+      "RegimeThenSparse_BayesSwitch": {
+        "r2": 0.4966227192096327,
+        "rmse": 0.6980218011081886,
+        "switched": 0.01
+      }
+    }
+  }
+}
