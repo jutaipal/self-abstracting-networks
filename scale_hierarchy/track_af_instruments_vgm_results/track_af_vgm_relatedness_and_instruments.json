@@ -1,0 +1,128 @@
+{
+  "runtime_sec": 56.9,
+  "n_vgm_tracks": 65,
+  "macro_auc_11class": 0.8529,
+  "balanced_acc_11class": 0.4558,
+  "vgm_ovr_auc": 0.8951,
+  "vgm_closest_classical": [
+    [
+      "Debussy",
+      0.23
+    ],
+    [
+      "Bach",
+      0.211
+    ],
+    [
+      "Chopin",
+      0.209
+    ],
+    [
+      "Sibelius",
+      0.169
+    ],
+    [
+      "Wagner",
+      -0.258
+    ],
+    [
+      "Brahms",
+      -0.297
+    ],
+    [
+      "Vivaldi",
+      -0.303
+    ],
+    [
+      "Tchaikovsky",
+      -0.357
+    ],
+    [
+      "Beethoven",
+      -0.504
+    ],
+    [
+      "Mozart",
+      -0.633
+    ]
+  ],
+  "top_vgm_melody": [
+    {
+      "intervals": [
+        -1,
+        -1,
+        -1
+      ],
+      "notes": "C5-B4-Bb4-A4",
+      "fold": 6.41,
+      "z": 32.43
+    },
+    {
+      "intervals": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "notes": "C5-B4-Bb4-A4-Ab4",
+      "fold": 7.73,
+      "z": 30.32
+    },
+    {
+      "intervals": [
+        -12,
+        5,
+        2
+      ],
+      "notes": "C5-C4-F4-G4",
+      "fold": 16.8,
+      "z": 26.88
+    },
+    {
+      "intervals": [
+        -12,
+        0,
+        12
+      ],
+      "notes": "C5-C4-C4-C5",
+      "fold": 3.2,
+      "z": 24.32
+    },
+    {
+      "intervals": [
+        2,
+        5,
+        -12
+      ],
+      "notes": "C5-D5-G5-G4",
+      "fold": 13.27,
+      "z": 21.53
+    }
+  ],
+  "concert_classical_wavs": {
+    "01_mozart_concert_grand.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/01_mozart_concert_grand.wav",
+    "02_beethoven_concert_grand.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/02_beethoven_concert_grand.wav",
+    "03_total_average_concert_grand.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/03_total_average_concert_grand.wav",
+    "04_thematic_ur_bach_harpsichord.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/04_thematic_ur_bach_harpsichord.wav",
+    "05_thematic_ur_wagner_strings.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/05_thematic_ur_wagner_strings.wav",
+    "06_thematic_ur_sibelius_strings.wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/concert_classical/06_thematic_ur_sibelius_strings.wav"
+  },
+  "nes_8bit_tracks": {
+    "01_autoseed_8bit_adventure_theme": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/01_autoseed_8bit_adventure_theme.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/01_autoseed_8bit_adventure_theme.wav"
+    },
+    "02_autoseed_8bit_boss_battle": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/02_autoseed_8bit_boss_battle.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/02_autoseed_8bit_boss_battle.wav"
+    },
+    "03_autoseed_8bit_anti_vgm_ghost": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/03_autoseed_8bit_anti_vgm_ghost.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/03_autoseed_8bit_anti_vgm_ghost.wav"
+    },
+    "04_thematic_ur_bach_on_nes_8bit": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/04_thematic_ur_bach_on_nes_8bit.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_af_instruments_vgm_results/nes_8bit_vgm/04_thematic_ur_bach_on_nes_8bit.wav"
+    }
+  }
+}
