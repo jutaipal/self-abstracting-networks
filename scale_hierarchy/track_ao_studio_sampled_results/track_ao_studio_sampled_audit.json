@@ -1,0 +1,63 @@
+{
+  "runtime_sec": 7.2,
+  "sample_sources": {
+    "guitar_di": "geoffs-guitar-di (24-bit S-style Stratocaster DI, CC BY 4.0, per-string + _ho/_po/_mute)",
+    "fret_noises": "karoryfer.emilyguitar (real fingering/muted noises)",
+    "cabinet_irs": [
+      "Kalthallen 001a-SM57-V30-4x12.wav",
+      "Marshall_4x12_U87.wav"
+    ],
+    "drums": "Salamander Drumkit (24-bit stereo studio acoustic multi-velocity + 4x round-robin)",
+    "dsp_engine": "Spotify Pedalboard 0.9.26 + 4x oversampled 12AX7 tube amp"
+  },
+  "audit": {
+    "OLD_AM_Metal_DoubleDist": {
+      "harsh_fizz_gt4khz_pct": 4.88,
+      "warm_vocal_mid_pct": 74.8,
+      "dyn_breathing_cv": 0.154,
+      "crest_factor_db": 8.1,
+      "solo_rest_pct": null
+    },
+    "OLD_AN_FullBand_SynthDrums": {
+      "harsh_fizz_gt4khz_pct": 2.51,
+      "warm_vocal_mid_pct": 35.6,
+      "dyn_breathing_cv": 0.539,
+      "crest_factor_db": 15.6,
+      "solo_rest_pct": null
+    },
+    "AO_01_StratDI_Guitar_Only": {
+      "harsh_fizz_gt4khz_pct": 0.28,
+      "warm_vocal_mid_pct": 97.0,
+      "dyn_breathing_cv": 0.41,
+      "crest_factor_db": 12.3,
+      "solo_rest_pct": 33.6
+    },
+    "AO_02_Full_BluesRock_RealDrums": {
+      "harsh_fizz_gt4khz_pct": 0.74,
+      "warm_vocal_mid_pct": 89.3,
+      "dyn_breathing_cv": 0.331,
+      "crest_factor_db": 12.2,
+      "solo_rest_pct": 33.6
+    },
+    "AO_03_PianoBallad_RealDrums": {
+      "harsh_fizz_gt4khz_pct": 0.56,
+      "warm_vocal_mid_pct": 91.2,
+      "dyn_breathing_cv": 0.352,
+      "crest_factor_db": 12.3,
+      "solo_rest_pct": 33.6
+    },
+    "AO_04_NeoclassicalMetal_RealDI_Drums": {
+      "harsh_fizz_gt4khz_pct": 1.19,
+      "warm_vocal_mid_pct": 75.4,
+      "dyn_breathing_cv": 0.226,
+      "crest_factor_db": 11.8,
+      "solo_rest_pct": 48.1
+    }
+  },
+  "wavs": {
+    "AO_01_StratDI_Guitar_Only": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ao_studio_sampled_results/wavs/01_studio_sampled_bluesy_yngwie_solo_guitar_only.wav",
+    "AO_02_Full_BluesRock_RealDrums": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ao_studio_sampled_results/wavs/02_studio_sampled_bluesy_yngwie_full_blues_rock_band.wav",
+    "AO_03_PianoBallad_RealDrums": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ao_studio_sampled_results/wavs/03_studio_sampled_bluesy_yngwie_ballad_piano_and_real_drums.wav",
+    "AO_04_NeoclassicalMetal_RealDI_Drums": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ao_studio_sampled_results/wavs/04_studio_sampled_neoclassical_metal_real_di_and_drums.wav"
+  }
+}
