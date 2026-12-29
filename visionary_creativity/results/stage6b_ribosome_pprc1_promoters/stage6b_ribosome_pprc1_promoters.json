@@ -1,0 +1,868 @@
+{
+  "runtime_sec": 1.71,
+  "class_summary": {
+    "RP": {
+      "n_promoters": 118,
+      "means": {
+        "gc_prox": 0.547,
+        "cpg_oe": 0.736,
+        "tct_tss": 0.169,
+        "tata_core": 0.034,
+        "yy1_downstream": 0.356,
+        "MYC_Ebox": 0.28,
+        "NRF1": 0.034,
+        "NRF1_half": 0.449,
+        "GABPA_ETS": 1.39,
+        "YY1": 1.475,
+        "SP_KLF": 1.898,
+        "CREB_ATF": 0.271,
+        "ZNF143_SBS": 1.271,
+        "E2F": 0.203,
+        "NFY_CCAAT": 0.754
+      }
+    },
+    "RiBi": {
+      "n_promoters": 116,
+      "means": {
+        "gc_prox": 0.605,
+        "cpg_oe": 0.792,
+        "tct_tss": 0.069,
+        "tata_core": 0.017,
+        "yy1_downstream": 0.259,
+        "MYC_Ebox": 0.466,
+        "NRF1": 0.095,
+        "NRF1_half": 1.017,
+        "GABPA_ETS": 1.224,
+        "YY1": 1.207,
+        "SP_KLF": 3.603,
+        "CREB_ATF": 0.457,
+        "ZNF143_SBS": 1.086,
+        "E2F": 0.164,
+        "NFY_CCAAT": 0.957
+      }
+    },
+    "PPRC1": {
+      "n_promoters": 21,
+      "means": {
+        "gc_prox": 0.577,
+        "cpg_oe": 0.585,
+        "tct_tss": 0.0,
+        "tata_core": 0.0,
+        "yy1_downstream": 0.571,
+        "MYC_Ebox": 0.238,
+        "NRF1": 0.0,
+        "NRF1_half": 0.19,
+        "GABPA_ETS": 0.19,
+        "YY1": 1.429,
+        "SP_KLF": 1.619,
+        "CREB_ATF": 1.048,
+        "ZNF143_SBS": 1.905,
+        "E2F": 0.19,
+        "NFY_CCAAT": 0.619
+      }
+    },
+    "Control": {
+      "n_promoters": 80,
+      "means": {
+        "gc_prox": 0.589,
+        "cpg_oe": 0.711,
+        "tct_tss": 0.037,
+        "tata_core": 0.087,
+        "yy1_downstream": 0.125,
+        "MYC_Ebox": 0.125,
+        "NRF1": 0.013,
+        "NRF1_half": 0.675,
+        "GABPA_ETS": 0.662,
+        "YY1": 1.225,
+        "SP_KLF": 3.737,
+        "CREB_ATF": 0.15,
+        "ZNF143_SBS": 0.938,
+        "E2F": 0.125,
+        "NFY_CCAAT": 0.838
+      }
+    }
+  },
+  "pvals_rp_vs_ribi": {
+    "gc_prox": 0.0,
+    "cpg_oe": 0.20205,
+    "tct_tss": 0.018172,
+    "tata_core": 0.423283,
+    "yy1_downstream": 0.107854,
+    "MYC_Ebox": 0.007311,
+    "NRF1": 0.072771,
+    "NRF1_half": 0.000148,
+    "GABPA_ETS": 0.373704,
+    "YY1": 0.50803,
+    "SP_KLF": 0.000616,
+    "CREB_ATF": 0.191743,
+    "ZNF143_SBS": 0.237236,
+    "E2F": 0.723943,
+    "NFY_CCAAT": 0.124724
+  },
+  "autoseed_rp_vs_ctrl": {
+    "peaks": [
+      [
+        "TCGCGA",
+        5.68
+      ],
+      [
+        "CGGAAG",
+        5.19
+      ],
+      [
+        "TCTCGC",
+        5.0
+      ],
+      [
+        "GATGGC",
+        4.53
+      ],
+      [
+        "ATTACA",
+        4.39
+      ],
+      [
+        "AATCCC",
+        3.67
+      ],
+      [
+        "TACAGG",
+        3.31
+      ],
+      [
+        "CACGTG",
+        3.29
+      ]
+    ],
+    "holes": [
+      [
+        "CCCCCC",
+        8.2
+      ],
+      [
+        "GCCAGT",
+        3.97
+      ],
+      [
+        "CCTGCG",
+        3.71
+      ],
+      [
+        "CACGTC",
+        3.57
+      ],
+      [
+        "GCATTC",
+        3.22
+      ],
+      [
+        "TGCGCA",
+        3.15
+      ],
+      [
+        "CTGCAG",
+        3.12
+      ],
+      [
+        "CGGCTC",
+        3.11
+      ]
+    ]
+  },
+  "autoseed_ribi_vs_ctrl": {
+    "peaks": [
+      [
+        "CACGTG",
+        5.92
+      ],
+      [
+        "CTTCCG",
+        5.39
+      ],
+      [
+        "AGGCCG",
+        3.8
+      ],
+      [
+        "CGTCAG",
+        3.56
+      ],
+      [
+        "ACGAGG",
+        3.53
+      ],
+      [
+        "GTGTCG",
+        3.47
+      ],
+      [
+        "ACGTTG",
+        3.14
+      ],
+      [
+        "GCAAGA",
+        3.06
+      ]
+    ],
+    "holes": [
+      [
+        "TGATCA",
+        5.07
+      ],
+      [
+        "TCATTT",
+        4.97
+      ],
+      [
+        "TTTTTT",
+        4.87
+      ],
+      [
+        "GCCAGT",
+        4.57
+      ],
+      [
+        "TAAGTA",
+        4.45
+      ],
+      [
+        "TCCCCC",
+        4.19
+      ],
+      [
+        "CTATAA",
+        3.84
+      ],
+      [
+        "CTTAAG",
+        3.83
+      ]
+    ]
+  },
+  "autoseed_rp_vs_ribi": {
+    "peaks": [
+      [
+        "TCGCGA",
+        5.58
+      ],
+      [
+        "TTTTTT",
+        4.27
+      ],
+      [
+        "GCGAGA",
+        3.97
+      ],
+      [
+        "TGAAAT",
+        3.88
+      ],
+      [
+        "AATATT",
+        3.78
+      ],
+      [
+        "AGTGTA",
+        3.72
+      ],
+      [
+        "ATGACA",
+        3.72
+      ],
+      [
+        "GTCTCA",
+        3.62
+      ]
+    ],
+    "holes": [
+      [
+        "CGCCCC",
+        7.4
+      ],
+      [
+        "CCCGCC",
+        6.29
+      ],
+      [
+        "CGCGCG",
+        5.25
+      ],
+      [
+        "GGTTGC",
+        4.44
+      ],
+      [
+        "GCGCAC",
+        4.33
+      ],
+      [
+        "GCAGCA",
+        4.29
+      ],
+      [
+        "CGTCAC",
+        4.15
+      ],
+      [
+        "ACGTGG",
+        3.96
+      ]
+    ]
+  },
+  "species_trends": {
+    "RP": {
+      "Human": {
+        "n": 18,
+        "gc_prox": 0.589,
+        "cpg_oe": 0.891,
+        "tct_tss": 0.556,
+        "yy1_downstream": 0.5,
+        "MYC_Ebox": 0.111,
+        "NRF1_half": 0.444,
+        "GABPA_ETS": 1.722,
+        "SP_KLF": 2.556,
+        "CREB_ATF": 0.611,
+        "ZNF143_SBS": 1.556
+      },
+      "Mouse": {
+        "n": 18,
+        "gc_prox": 0.534,
+        "cpg_oe": 0.852,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.111,
+        "MYC_Ebox": 0.167,
+        "NRF1_half": 0.722,
+        "GABPA_ETS": 1.889,
+        "SP_KLF": 2.444,
+        "CREB_ATF": 0.444,
+        "ZNF143_SBS": 1.333
+      },
+      "Bat": {
+        "n": 15,
+        "gc_prox": 0.596,
+        "cpg_oe": 0.839,
+        "tct_tss": 0.2,
+        "yy1_downstream": 0.533,
+        "MYC_Ebox": 0.4,
+        "NRF1_half": 0.667,
+        "GABPA_ETS": 2.067,
+        "SP_KLF": 2.667,
+        "CREB_ATF": 0.0,
+        "ZNF143_SBS": 1.8
+      },
+      "NakedMoleRat": {
+        "n": 18,
+        "gc_prox": 0.509,
+        "cpg_oe": 0.497,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.278,
+        "MYC_Ebox": 0.167,
+        "NRF1_half": 0.222,
+        "GABPA_ETS": 0.778,
+        "SP_KLF": 0.5,
+        "CREB_ATF": 0.111,
+        "ZNF143_SBS": 1.333
+      },
+      "Cow": {
+        "n": 18,
+        "gc_prox": 0.543,
+        "cpg_oe": 0.719,
+        "tct_tss": 0.222,
+        "yy1_downstream": 0.167,
+        "MYC_Ebox": 0.389,
+        "NRF1_half": 0.389,
+        "GABPA_ETS": 1.222,
+        "SP_KLF": 1.611,
+        "CREB_ATF": 0.056,
+        "ZNF143_SBS": 0.889
+      },
+      "Elephant": {
+        "n": 14,
+        "gc_prox": 0.528,
+        "cpg_oe": 0.637,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.571,
+        "MYC_Ebox": 0.357,
+        "NRF1_half": 0.286,
+        "GABPA_ETS": 0.929,
+        "SP_KLF": 1.429,
+        "CREB_ATF": 0.5,
+        "ZNF143_SBS": 0.929
+      },
+      "BlueWhale": {
+        "n": 17,
+        "gc_prox": 0.53,
+        "cpg_oe": 0.714,
+        "tct_tss": 0.176,
+        "yy1_downstream": 0.412,
+        "MYC_Ebox": 0.412,
+        "NRF1_half": 0.412,
+        "GABPA_ETS": 1.118,
+        "SP_KLF": 2.118,
+        "CREB_ATF": 0.176,
+        "ZNF143_SBS": 1.059
+      }
+    },
+    "RiBi": {
+      "Human": {
+        "n": 18,
+        "gc_prox": 0.632,
+        "cpg_oe": 0.877,
+        "tct_tss": 0.167,
+        "yy1_downstream": 0.222,
+        "MYC_Ebox": 0.444,
+        "NRF1_half": 1.389,
+        "GABPA_ETS": 1.389,
+        "SP_KLF": 4.611,
+        "CREB_ATF": 0.333,
+        "ZNF143_SBS": 1.444
+      },
+      "Mouse": {
+        "n": 18,
+        "gc_prox": 0.573,
+        "cpg_oe": 0.786,
+        "tct_tss": 0.056,
+        "yy1_downstream": 0.222,
+        "MYC_Ebox": 0.278,
+        "NRF1_half": 0.833,
+        "GABPA_ETS": 1.333,
+        "SP_KLF": 3.556,
+        "CREB_ATF": 0.222,
+        "ZNF143_SBS": 1.167
+      },
+      "Bat": {
+        "n": 13,
+        "gc_prox": 0.635,
+        "cpg_oe": 0.793,
+        "tct_tss": 0.077,
+        "yy1_downstream": 0.462,
+        "MYC_Ebox": 0.538,
+        "NRF1_half": 1.231,
+        "GABPA_ETS": 1.615,
+        "SP_KLF": 3.462,
+        "CREB_ATF": 0.769,
+        "ZNF143_SBS": 1.231
+      },
+      "NakedMoleRat": {
+        "n": 16,
+        "gc_prox": 0.571,
+        "cpg_oe": 0.691,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.188,
+        "MYC_Ebox": 0.188,
+        "NRF1_half": 1.062,
+        "GABPA_ETS": 0.562,
+        "SP_KLF": 2.75,
+        "CREB_ATF": 0.438,
+        "ZNF143_SBS": 1.25
+      },
+      "Cow": {
+        "n": 18,
+        "gc_prox": 0.612,
+        "cpg_oe": 0.799,
+        "tct_tss": 0.056,
+        "yy1_downstream": 0.222,
+        "MYC_Ebox": 0.5,
+        "NRF1_half": 0.944,
+        "GABPA_ETS": 1.111,
+        "SP_KLF": 3.889,
+        "CREB_ATF": 0.333,
+        "ZNF143_SBS": 0.833
+      },
+      "Elephant": {
+        "n": 15,
+        "gc_prox": 0.596,
+        "cpg_oe": 0.736,
+        "tct_tss": 0.067,
+        "yy1_downstream": 0.333,
+        "MYC_Ebox": 0.733,
+        "NRF1_half": 0.4,
+        "GABPA_ETS": 1.667,
+        "SP_KLF": 2.333,
+        "CREB_ATF": 0.6,
+        "ZNF143_SBS": 0.867
+      },
+      "BlueWhale": {
+        "n": 18,
+        "gc_prox": 0.617,
+        "cpg_oe": 0.842,
+        "tct_tss": 0.056,
+        "yy1_downstream": 0.222,
+        "MYC_Ebox": 0.611,
+        "NRF1_half": 1.222,
+        "GABPA_ETS": 1.0,
+        "SP_KLF": 4.278,
+        "CREB_ATF": 0.611,
+        "ZNF143_SBS": 0.833
+      }
+    },
+    "Control": {
+      "Human": {
+        "n": 12,
+        "gc_prox": 0.66,
+        "cpg_oe": 0.919,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.083,
+        "MYC_Ebox": 0.167,
+        "NRF1_half": 0.917,
+        "GABPA_ETS": 0.583,
+        "SP_KLF": 4.5,
+        "CREB_ATF": 0.25,
+        "ZNF143_SBS": 0.75
+      },
+      "Mouse": {
+        "n": 12,
+        "gc_prox": 0.577,
+        "cpg_oe": 0.732,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.0,
+        "MYC_Ebox": 0.167,
+        "NRF1_half": 0.417,
+        "GABPA_ETS": 0.5,
+        "SP_KLF": 4.0,
+        "CREB_ATF": 0.083,
+        "ZNF143_SBS": 1.417
+      },
+      "Bat": {
+        "n": 11,
+        "gc_prox": 0.559,
+        "cpg_oe": 0.658,
+        "tct_tss": 0.091,
+        "yy1_downstream": 0.182,
+        "MYC_Ebox": 0.182,
+        "NRF1_half": 0.727,
+        "GABPA_ETS": 0.273,
+        "SP_KLF": 3.909,
+        "CREB_ATF": 0.0,
+        "ZNF143_SBS": 1.0
+      },
+      "NakedMoleRat": {
+        "n": 10,
+        "gc_prox": 0.616,
+        "cpg_oe": 0.747,
+        "tct_tss": 0.1,
+        "yy1_downstream": 0.1,
+        "MYC_Ebox": 0.1,
+        "NRF1_half": 0.7,
+        "GABPA_ETS": 0.7,
+        "SP_KLF": 4.5,
+        "CREB_ATF": 0.2,
+        "ZNF143_SBS": 1.2
+      },
+      "Cow": {
+        "n": 12,
+        "gc_prox": 0.584,
+        "cpg_oe": 0.652,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.0,
+        "MYC_Ebox": 0.0,
+        "NRF1_half": 0.333,
+        "GABPA_ETS": 0.667,
+        "SP_KLF": 3.75,
+        "CREB_ATF": 0.167,
+        "ZNF143_SBS": 0.75
+      },
+      "Elephant": {
+        "n": 11,
+        "gc_prox": 0.532,
+        "cpg_oe": 0.534,
+        "tct_tss": 0.091,
+        "yy1_downstream": 0.273,
+        "MYC_Ebox": 0.091,
+        "NRF1_half": 0.909,
+        "GABPA_ETS": 0.818,
+        "SP_KLF": 2.273,
+        "CREB_ATF": 0.091,
+        "ZNF143_SBS": 0.727
+      },
+      "BlueWhale": {
+        "n": 12,
+        "gc_prox": 0.592,
+        "cpg_oe": 0.723,
+        "tct_tss": 0.0,
+        "yy1_downstream": 0.25,
+        "MYC_Ebox": 0.167,
+        "NRF1_half": 0.75,
+        "GABPA_ETS": 1.083,
+        "SP_KLF": 3.25,
+        "CREB_ATF": 0.25,
+        "ZNF143_SBS": 0.75
+      }
+    }
+  },
+  "species_ctrl_adjusted_corrs": {
+    "RP": {
+      "gc_prox": {
+        "rho_mass_ctrl_adj": -0.143,
+        "p_mass": 0.7599,
+        "rho_life_ctrl_adj": -0.393,
+        "p_life": 0.3833
+      },
+      "cpg_oe": {
+        "rho_mass_ctrl_adj": -0.393,
+        "p_mass": 0.3833,
+        "rho_life_ctrl_adj": -0.571,
+        "p_life": 0.1802
+      },
+      "tct_tss": {
+        "rho_mass_ctrl_adj": 0.214,
+        "p_mass": 0.6445,
+        "rho_life_ctrl_adj": 0.286,
+        "p_life": 0.5345
+      },
+      "yy1_downstream": {
+        "rho_mass_ctrl_adj": -0.179,
+        "p_mass": 0.7017,
+        "rho_life_ctrl_adj": 0.536,
+        "p_life": 0.2152
+      },
+      "MYC_Ebox": {
+        "rho_mass_ctrl_adj": 0.536,
+        "p_mass": 0.2152,
+        "rho_life_ctrl_adj": -0.179,
+        "p_life": 0.7017
+      },
+      "NRF1_half": {
+        "rho_mass_ctrl_adj": -0.393,
+        "p_mass": 0.3833,
+        "rho_life_ctrl_adj": -0.714,
+        "p_life": 0.0713
+      },
+      "GABPA_ETS": {
+        "rho_mass_ctrl_adj": -0.786,
+        "p_mass": 0.0362,
+        "rho_life_ctrl_adj": -0.464,
+        "p_life": 0.2939
+      },
+      "SP_KLF": {
+        "rho_mass_ctrl_adj": 0.357,
+        "p_mass": 0.4316,
+        "rho_life_ctrl_adj": 0.25,
+        "p_life": 0.5887
+      },
+      "CREB_ATF": {
+        "rho_mass_ctrl_adj": -0.036,
+        "p_mass": 0.9389,
+        "rho_life_ctrl_adj": 0.252,
+        "p_life": 0.5852
+      },
+      "ZNF143_SBS": {
+        "rho_mass_ctrl_adj": 0.143,
+        "p_mass": 0.7599,
+        "rho_life_ctrl_adj": 0.714,
+        "p_life": 0.0713
+      }
+    },
+    "RiBi": {
+      "gc_prox": {
+        "rho_mass_ctrl_adj": 0.036,
+        "p_mass": 0.9394,
+        "rho_life_ctrl_adj": -0.214,
+        "p_life": 0.6445
+      },
+      "cpg_oe": {
+        "rho_mass_ctrl_adj": 0.357,
+        "p_mass": 0.4316,
+        "rho_life_ctrl_adj": -0.179,
+        "p_life": 0.7017
+      },
+      "tct_tss": {
+        "rho_mass_ctrl_adj": 0.148,
+        "p_mass": 0.7511,
+        "rho_life_ctrl_adj": 0.185,
+        "p_life": 0.6908
+      },
+      "yy1_downstream": {
+        "rho_mass_ctrl_adj": -0.811,
+        "p_mass": 0.0269,
+        "rho_life_ctrl_adj": -0.667,
+        "p_life": 0.1019
+      },
+      "MYC_Ebox": {
+        "rho_mass_ctrl_adj": 0.643,
+        "p_mass": 0.1194,
+        "rho_life_ctrl_adj": 0.143,
+        "p_life": 0.7599
+      },
+      "NRF1_half": {
+        "rho_mass_ctrl_adj": -0.126,
+        "p_mass": 0.7876,
+        "rho_life_ctrl_adj": -0.198,
+        "p_life": 0.6701
+      },
+      "GABPA_ETS": {
+        "rho_mass_ctrl_adj": -0.393,
+        "p_mass": 0.3833,
+        "rho_life_ctrl_adj": -0.214,
+        "p_life": 0.6445
+      },
+      "SP_KLF": {
+        "rho_mass_ctrl_adj": 0.786,
+        "p_mass": 0.0362,
+        "rho_life_ctrl_adj": 0.357,
+        "p_life": 0.4316
+      },
+      "CREB_ATF": {
+        "rho_mass_ctrl_adj": 0.036,
+        "p_mass": 0.9394,
+        "rho_life_ctrl_adj": 0.0,
+        "p_life": 1.0
+      },
+      "ZNF143_SBS": {
+        "rho_mass_ctrl_adj": 0.072,
+        "p_mass": 0.878,
+        "rho_life_ctrl_adj": 0.613,
+        "p_life": 0.1436
+      }
+    }
+  },
+  "pprc1_by_species": {
+    "BlueWhale": {
+      "gc_prox": 0.6075,
+      "cpg_oe": 0.9254741523915682,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 1,
+      "MYC_Ebox": 1,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 0,
+      "YY1": 1,
+      "NRF1": 0,
+      "NRF1_half": 1,
+      "SP_KLF": 0,
+      "CREB_ATF": 1,
+      "ZNF143_SBS": 3,
+      "E2F": 0,
+      "NFY_CCAAT": 1,
+      "gene": "PPRC1",
+      "species": "balaenoptera_musculus",
+      "class": "PPRC1"
+    },
+    "Cow": {
+      "gc_prox": 0.5825,
+      "cpg_oe": 1.0641375663838943,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 1,
+      "MYC_Ebox": 1,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 0,
+      "YY1": 1,
+      "NRF1": 0,
+      "NRF1_half": 2,
+      "SP_KLF": 0,
+      "CREB_ATF": 1,
+      "ZNF143_SBS": 3,
+      "E2F": 1,
+      "NFY_CCAAT": 0,
+      "gene": "PPRC1",
+      "species": "bos_taurus",
+      "class": "PPRC1"
+    },
+    "Elephant": {
+      "gc_prox": 0.6275,
+      "cpg_oe": 0.9445564509695424,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 1,
+      "MYC_Ebox": 1,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 0,
+      "YY1": 2,
+      "NRF1": 0,
+      "NRF1_half": 0,
+      "SP_KLF": 1,
+      "CREB_ATF": 0,
+      "ZNF143_SBS": 2,
+      "E2F": 0,
+      "NFY_CCAAT": 0,
+      "gene": "PPRC1",
+      "species": "loxodonta_africana",
+      "class": "PPRC1"
+    },
+    "Bat": {
+      "gc_prox": 0.64,
+      "cpg_oe": 0.7941135095303704,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 1,
+      "MYC_Ebox": 0,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 0,
+      "YY1": 1,
+      "NRF1": 0,
+      "NRF1_half": 1,
+      "SP_KLF": 2,
+      "CREB_ATF": 0,
+      "ZNF143_SBS": 4,
+      "E2F": 1,
+      "NFY_CCAAT": 1,
+      "gene": "PPRC1",
+      "species": "myotis_lucifugus",
+      "class": "PPRC1"
+    },
+    "Human": {
+      "gc_prox": 0.6025,
+      "cpg_oe": 0.8837520799243287,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 1,
+      "MYC_Ebox": 0,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 1,
+      "YY1": 2,
+      "NRF1": 0,
+      "NRF1_half": 0,
+      "SP_KLF": 2,
+      "CREB_ATF": 1,
+      "ZNF143_SBS": 4,
+      "E2F": 1,
+      "NFY_CCAAT": 0,
+      "gene": "PPRC1",
+      "species": "homo_sapiens",
+      "class": "PPRC1"
+    },
+    "Mouse": {
+      "gc_prox": 0.4925,
+      "cpg_oe": 0.667503131528363,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 0,
+      "MYC_Ebox": 0,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 0,
+      "YY1": 2,
+      "NRF1": 0,
+      "NRF1_half": 0,
+      "SP_KLF": 0,
+      "CREB_ATF": 0,
+      "ZNF143_SBS": 5,
+      "E2F": 0,
+      "NFY_CCAAT": 0,
+      "gene": "PPRC1",
+      "species": "mus_musculus",
+      "class": "PPRC1"
+    },
+    "NakedMoleRat": {
+      "gc_prox": 0.505,
+      "cpg_oe": 0.7881338566542141,
+      "tct_tss": 0,
+      "tata_core": 0,
+      "yy1_downstream": 0,
+      "MYC_Ebox": 0,
+      "MYC_noncan": 0,
+      "GABPA_ETS": 1,
+      "YY1": 0,
+      "NRF1": 0,
+      "NRF1_half": 0,
+      "SP_KLF": 2,
+      "CREB_ATF": 1,
+      "ZNF143_SBS": 4,
+      "E2F": 1,
+      "NFY_CCAAT": 2,
+      "gene": "PPRC1",
+      "species": "heterocephalus_glaber_female",
+      "class": "PPRC1"
+    }
+  }
+}

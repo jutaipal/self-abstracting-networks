@@ -112,3 +112,41 @@ Escapes static additive/pairwise operator exhaustion by competing 6 domain-indep
   - Pure `Developmental Clock` predicts African Bush Elephant mass in the right ballpark (`13.4 t` vs `4.8 t`), yet fails on **Blue Whale** (`0.27 t` clock-only / `7.5 t` birth+clock vs `136 t` true — **18× unexplained aquatic-buoyancy growth rupture!**).
 - **Exp 6C (*Peto's Paradox* — `Vincze et al. 2022 Nature`, `N = 172` mammals):**
   - Confirms Peto's Paradox (`corr(log10 Mass, CMR) = -0.177, p = 0.020`; naive cell-load `Mass × LifeExp` `r = -0.152`). The strongest macroscopic signal is **Vertebrate-Prey Carnivory (`r = +0.464, p = 1.45e-10`)**, while **`57.0%`** of cancer mortality variance remains unexplained in hidden molecular cancer-suppression mechanisms.
+
+
+---
+
+## Stage 6B & 6C: Comparative Mammalian Promoter Architecture of Ribosomal Proteins (`RP`), Ribosome Biogenesis (`RiBi`), and `PPRC1` (`motifscan` + Signed Autoseed)
+
+Fetched **335 real canonical TSS-anchored promoters** (`-1000..+200 bp`, strand-oriented 5'→3') via Ensembl REST API across **7 mammals** spanning 6 orders of magnitude in mass and 30× in lifespan (`Human 51/51`, `Mouse 51/51`, `Cow 51/51`, `BlueWhale 50/51`, `NakedMoleRat 47/51`, `Elephant 43/51`, `Bat 42/51`; 18 `RP`, 18 `RiBi`, `PPRC1` + `PPARGC1A/B`, 12 matched housekeeping `Control` genes). Audited with both de novo `autoseed_graph.kmer_nd` AND full **`motifscan` (`tss_motif` v1.11.0)**: all **1,987** HT-SELEX / CAP-SELEX / JASPAR PWMs (`known_motifs`), de novo `autoseed` (`markov_ladder` + microsatellite masking), and exact base-pair `scan_tss` positional profiling (`-250..+150 bp`).
+
+### Key Gene-Class Differences (gene-averaged across 7 mammals; 18 `RP`, 18 `RiBi`, 12 `Control`)
+| Gene Class | Signature Enriched Motifs (`motifscan` 1,987 PWMs + de novo `autoseed`) | Exact TSS Position (`scan_tss`) | Signature Depletions & Core Promoter |
+|---|---|---|---|
+| **Ribosomal Proteins (`RP`, n=118)** | **`BANP` (`TCTCGCGAGA`)**: #1 in 1,987 PWMs vs. Control (`z=+23.5, 8.14×`; MWU `p=0.0343`) & **blindly recovered as exact 10-bp `TCTCGCGAGA` (`3.5×`) by de novo `tm.autoseed`**; **`ETV4/GABPA` (`z=+20.0`)**; **`THAP11` (`z=+17.0`)**; **`YY1`** (`p=0.0499` vs. Ctrl); **`TP53`** (`p=0.0396` vs. RiBi); **`TCT` polypyrimidine initiator** (`17%` vs `4%` Ctrl) | `BANP` peak **`-41 bp`**; `GABPA/ETS` **`+5 bp`**; downstream `YY1` **`+53 bp`** | Lower GC (`0.547` vs `0.605` RiBi); **strongly depleted of `SP1/SP2/KLF` GC-boxes** (`SP1`: `1.73` vs `3.66` RiBi `p=0.0008`, `3.91` Ctrl `p=0.0030`; `SP2 z=-12.9, 0.46×`) |
+| **Ribosome Biogenesis (`RiBi`, n=116)** | **#1–#5 in all 1,987 PWMs = `MYC / MAX / USF` E-box axis**: `USF3 (z=+22.2, 4.53×)`, `MYCL2 (+20.8)`, `MYCN (+18.1)`, **`MYC (+18.0, 3.41×; MWU p=0.0001 vs Ctrl, p=0.0012 vs RP)`**, **`USF1 (+17.2, 5.23×; p=0.0048)`**; de novo `RiBi vs RP` blindly recovered exact 10-bp **`GCGCATGCGC` (`NRF1`, `2.9×`)** + **`GGGGCGG` (`SP1/KLF`, `2.3×`)** | **`MYC` peaks at `+27 bp`** and **`USF1` at `+38 bp`** (proximal 5'-UTR E-box!); `GABPA` `-9 bp`; `SP1` `-51 bp`; `NRF1` `-74 bp` | High GC (`0.605`) & highest CpG O/E (`0.79`); depleted of AT-rich/homeodomain motifs (`ZNF536, HOXA1, NOTO`) and `TCT` (`7%`) |
+| **`PPRC1` (7/7 mammals)** | **Massive `ZNF143` + `THAP11` (Ronin) + `BANP` + `YY1` hyper-enrichment**: vs. `RiBi`: `ZNF143 (z=+14.7, 42.6×)`, `THAP11 (+14.5, 31.5×)`, `BANP (+6.3, 5.8×)`; vs. `RP`: `ZNF143 (+13.5, 27.6×)`, `THAP11 (+12.7, 18.8×)`; **`YY1` = `1.00/prom` (4.8× Ctrl)** | **Base-pair-locked triple `ZNF143/THAP11` array** (`0, +66, +93 bp` spacing across 100 Myr!), `YY1` near TSS (`-10..+18 bp`) | **Depleted of `GABPA/ETS`** (`0.14/prom`, `0.08×` RP, `ETV2 z=-4.5`) and canonical `NRF1` (`0.00` at `frac=0.85`). Completely divergent from `PPARGC1A/B` (`ATF4 38.1×, ATF3 22.9×, JDP2, NFYA`; `0.00` ZNF143/BANP/YY1) |
+
+### Cross-Species Mammalian Finding in `PPRC1` & `RP` (Control-Adjusted)
+- **Conserved 5-Element `PPRC1` Cassette in Large Mammals vs. Rodent Loss:** Across **Blue Whale (`136 t`), African Elephant (`4.8 t`), and Cow (`750 kg`)** (spanning Laurasiatheria & Afrotheria, >100 Myr divergence), `PPRC1` preserves an exact base-pair-locked cassette anchored at `ZNF143 #1`:
+  `MYC/USF1 E-box (-30 bp) — ZNF143/THAP11 #1 (0 bp) — BANP CGCG (+18 bp) — ZNF143/THAP11 #2 (+66 bp) — ZNF143/THAP11 #3 (+93 bp)` (`CpG O/E = 0.92–1.02`).
+  **Human** retains `ZNF143 #1–#3`, `BANP (+20 bp)`, a shifted `MYC (+50 bp)`, and `YY1 (+18 bp)` (`CpG = 0.90`).
+  **Mouse (`20 g, 4 y`)** retains only the triple `ZNF143/THAP11` array and lost `BANP`, `MYC/USF1`, `CREB1`, and `YY1` (`GC = 0.489, CpG = 0.61`); **Naked Mole-Rat** also lacks `BANP` and `MYC/USF1`. Control-adjusted correlations across `N=7` species show `PPRC1 BANP_jasp rho_mass = +0.991 (p < 0.001)`, `CREB1 rho_mass = +0.857 (p = 0.014)`, `MYC rho_mass = +0.750 (p = 0.052)`, and `RP GABPA_ETS rho_mass = -0.786 (p = 0.036)`. *Scientific caveat:* Because `Mouse` and `NakedMoleRat` are both rodents (Glires), expanding to 30+ phylogenetically independent mammals (e.g., capybara/beaver vs. shrew/tenrec) is required to separate lineage-specific rodent loss from body-mass selection.
+
+---
+
+## Stage 7: Escaping the `EvoFlow128` Decoder Gravity Well — 2-Scale Decoder-Free Zero-NN Multi-Scale Autoseed Art
+
+To cure the Stage 1 `EvoFlow128` Decoder Gravity Well, we built a **Zero-NN Differentiable Multi-Scale Oriented Autoseed Synthesizer** (`visionary_creativity/run_stage7_vision_escape_gravity_well.py`) optimizing directly through the exact 27-channel Oriented Autoseed operator (`20` RI-MWS modes + `4` oriented `S1` flow channels + `3` opponent-color channels) plus selective $S^{27}$ forbidden-hole interference and a `1/f^2.18` radial spectral physics prior.
+
+- **Key Signal-Processing Discovery:** Standard `irfft2(..., norm="ortho")` scales single low-frequency modes by $1/\sqrt{H W} = 1/256$, causing Adam to move micro-texture ~100× faster than macro chiaroscuro (`AntiFog = 0.35–0.44`). Introducing an explicit **2-scale Zero-NN parameterization** (`16×16` bicubic macro chiaroscuro/color canvas + high-passed `1/f` Fourier detail canvas) restored gallery-grade contrast (`AntiFog = 0.93–1.00`, `1/f = 1.83–2.44`, `Coh = 0.74–0.85`) with zero neural weights.
+- **Apples-to-Apples 20-Artwork Orthogonal Sweep (`PCs 4..18`, 128×128):**
+  - `EvoFlow128` (learned decoder): **`Ortho-r = -0.033`**, **`Rank90 = 1`** (complete ribbed zebra-swirl mode collapse!), `kNN5 = 0.275`, `Coh = 0.873`, mean **`V = 0.068`**.
+  - `Decoder-Free Zero-NN` (2-scale): **`Ortho-r = +0.715`** (`+0.811` single-scale), **`Rank90 = 5–6`** (5–6× higher dimensional freedom), `kNN5 = 1.068` (3.9× farther OOD), `Coh = 0.693`, mean **`V = 0.693` (10.2× higher than `EvoFlow128`!)**.
+- **6 Native 256×256 Gallery Artworks (bandlimited upsampled to 2400×2400 @ 300 DPI):**
+  - `V3_PMI_Negative_Graft`: **`V = 0.735`** (`kNN5 = 0.976, AntiFog = 1.000, 1/f = 1.83, Coh = 0.850, Hole = +0.719`)
+  - `V6_AntiCat_Botanical`: **`V = 0.685`** (`kNN5 = 0.871, AntiFog = 1.000, 1/f = 2.22, Coh = 0.828, Hole = +0.715`)
+  - `V5_ForbiddenHole_Nautilus`: **`V = 0.565`** (`kNN5 = 0.698, AntiFog = 1.000, 1/f = 2.43, Coh = 0.738, Hole = +0.743`)
+  - `V4_WhatRemains_Vermeer`: **`V = 0.367`** (`AntiFog = 0.929, 1/f = 2.44, Coh = 0.745` — Vermeer silhouette sculpted solely from 12 weak residual modes after stripping top-8 natural modes)
+  - vs. `EvoFlow_OrthoBest` (`V = 0.341`), `Control_WhiteNoise` (`V = 0.221`), `Control_MuddyFog` (`V = 0.147`).
+- **Honest Remaining Wall & Theory Link:** In the 20-artwork sweep, global-average `Z`-space repulsion (`w_repel = 3.2`) pushed candidates onto a shared outer shell of the non-negative `RI-MWS` cone (pairwise global retention `0.21×` despite visually distinct spatial geometry and `Ortho-r = +0.715`). This matches the Lean 4 `recursive_avg_pooling_erases_detectable_feature` and `Cutoff.lean` non-convex frontier results in `autoseed_graph`: future Decoder-Free synthesis should apply repulsion and fidelity over **Spatial-Pyramid (`1×1 + 2×2 + 4×4`) oriented Fisher-Vector local residuals** rather than global spatial means alone.
