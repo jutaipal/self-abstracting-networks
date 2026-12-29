@@ -1,0 +1,57 @@
+{
+  "runtime_sec": 25.1,
+  "qa_proof": {
+    "n_qa_pairs": 12,
+    "matched_score": 0.8154,
+    "matched_pitch_handoff": 0.9028,
+    "matched_contour_echo": 0.7281,
+    "exchanged_null_mean": 0.3198,
+    "z_score": 5.48,
+    "perm_p_value": 0.0,
+    "tonic_resolution_rate": 1.0
+  },
+  "tracks": [
+    {
+      "file": "00_AB_Blues_PlainNotes_vs_Bends_Vibrato_Feedback.wav",
+      "title": "Track 0 (A/B Demo): Plain Straight Notes (0:00\u20130:20) \u2192 Crying Bends, Wide Vibrato & 3f Harmonic Feedback (0:20\u20130:41)",
+      "desc": "Exact same blues phrase on identical slow D-minor backing: first 8 bars play raw unbent MIDI notes; at 0:20 the Expressive Blues DSP kicks in with whole-step crying bends, bend-releases, microtonal +42\u00a2 blues curls, 2-string unison bends, 76\u201384\u00a2 asymmetric upward finger vibrato, and pre-amp 3f (octave+5th) cabinet harmonic feedback bloom!",
+      "harsh_fizz_gt4khz_pct": 0.15,
+      "warm_vocal_mid_pct": 91.1,
+      "crest_factor_db": 12.6,
+      "dur_s": 42.5,
+      "bpm": 96.0
+    },
+    {
+      "file": "01_Expressive_QA_GaryMoore_BendsFeedback_vs_AlexiLaiho_Shred.wav",
+      "title": "Duel 1: Expressive Gary Moore (Left \u2014 Bends, Unison Bends & 3f Feedback) \u2194 Alexi Laiho COB (Right \u2014 Pinch & Shred)",
+      "desc": "36 bars @ 118 BPM (Trading 4s \u2192 2s \u2192 1s \u2192 Twin-Guitar Finale). Moore's blues voice now bends up into every target pitch with wide asymmetric vibrato and singing 3f cabinet feedback bloom; Laiho catches Moore's exact hanging pitch and fires it back at 4\u00d7 shred velocity with pinch-harmonic climaxes!",
+      "harsh_fizz_gt4khz_pct": 1.72,
+      "warm_vocal_mid_pct": 73.5,
+      "crest_factor_db": 12.5,
+      "dur_s": 75.76,
+      "bpm": 118.0,
+      "blues_expressiveness": {
+        "total_notes": 192,
+        "bent_or_curled": 34,
+        "wide_vibrato": 38,
+        "feedback_blooms": 18
+      }
+    },
+    {
+      "file": "02_Expressive_QA_Santana_SustainFeedback_vs_Yngwie_Shred.wav",
+      "title": "Duel 2: Expressive Carlos Santana (Left \u2014 Latin Dorian Bends & 2f/3f Sustain Feedback) \u2194 Yngwie Malmsteen (Right \u2014 Shred)",
+      "desc": "36 bars @ 116 BPM (D Dorian / Harmonic Minor). Santana sings over Afro-Cuban cowbell & timbales with liquid Mesa/Boogie vocal bends and blooming octave/5th harmonic feedback; Yngwie answers on Right with blazing Marshall Plexi harmonic-minor cascades & wide scalloped-fretboard vibrato!",
+      "harsh_fizz_gt4khz_pct": 1.89,
+      "warm_vocal_mid_pct": 69.6,
+      "crest_factor_db": 12.3,
+      "dur_s": 77.07,
+      "bpm": 116.0,
+      "blues_expressiveness": {
+        "total_notes": 192,
+        "bent_or_curled": 32,
+        "wide_vibrato": 36,
+        "feedback_blooms": 18
+      }
+    }
+  ]
+}
