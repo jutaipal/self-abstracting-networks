@@ -1,0 +1,247 @@
+nohup: ignoring input
+
+=== BENCHMARK 3: MOZART & HAYDN PUBLIC-DOMAIN STRING QUARTETS (>=95 YR EDITIONS) ===
+
+--- Music Seed 601 ---
+  Mozart: mvts=82 (excluded=0) | quartets tr/va/te=16/5/6 | phrases tr/va/te=668/181/256 | editions={'Breitkopf & HÃ¤rtel Edition': 82}
+  Haydn: mvts=182 (excluded=28) | quartets tr/va/te=30/10/10 | phrases tr/va/te=900/300/360 | editions={'Bremner Edition, 1772': 27, 'Trautwein Edition': 135, 'Offenbach Edition 2377, 1807': 1, 'Pleyel Edition, volume 3': 3, 'Richault Edition, volume 4': 4, 'Richault Edition, volume 7': 4, 'Richault Edition, volume 8': 4, 'Richault Edition, volume 6': 4}
+  REAL Held-Out Mozart-vs-Haydn Judge AUROC: Neural=0.676, LogReg=0.645, GBDT=0.627
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Mozart] Disc power check: neg_ctrl_max_AUC=0.546, defective_max_AUC=0.970, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_mozart] Init | rules=0 L(M)=91.0b val_NLL=117.662b val_MDL=21387.8b
+[ASE:music_mozart] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.978 (nc=0.449) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=114.858b MDL=20928.3b (3.5s)
+[ASE:music_mozart] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.974 (nc=0.498) | ops=[emerge; emerge; emerge] | rules=6 L(M)=191.0b val_NLL=113.395b MDL=20715.4b (9.5s)
+[ASE:music_mozart] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.928 (nc=0.507) | ops=[emerge; emerge; emerge_neg] | rules=9 L(M)=249.0b val_NLL=112.328b MDL=20580.4b (15.3s)
+[ASE:music_mozart] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.913 (nc=0.534) | ops=[emerge_neg; emerge; emerge] | rules=12 L(M)=307.0b val_NLL=111.670b MDL=20519.3b (22.7s)
+[ASE:music_mozart] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.931 (nc=0.551) | ops=[emerge; emerge_neg] | rules=14 L(M)=343.0b val_NLL=111.182b MDL=20466.9b (20.1s)
+[ASE:music_mozart] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.939 (nc=0.511) | ops=[none] | rules=14 L(M)=343.0b val_NLL=111.182b MDL=20466.9b (26.3s)
+[ASE:music_mozart] Cycle 7/8 | D2_DilatedResNet1D val_AUC=0.774 (nc=0.538) | ops=[none] | rules=14 L(M)=343.0b val_NLL=111.182b MDL=20466.9b (23.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_mozart] Cycle 8/8 | D3_TransformerConv1D val_AUC=0.548 (nc=0.555) | ops=[emerge; emerge; disappear] | rules=15 L(M)=361.0b val_NLL=111.026b MDL=20456.7b (21.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Mozart] A        (A_TrackAC_DeBruijn ) | maxAUC=0.858 neuralAUC=0.699 | testNLL=108.86b MDL=30013b (L=2144b) | rules=0 copy=0.000
+    [Mozart] B        (B_Markov1          ) | maxAUC=0.897 neuralAUC=0.733 | testNLL=107.46b MDL=29055b (L=1546b) | rules=0 copy=0.000
+    [Mozart] C        (C_AutoseedNoRev    ) | maxAUC=0.969 neuralAUC=0.969 | testNLL=116.61b MDL=30296b (L=443b) | rules=16 copy=0.000
+    [Mozart] D        (D_ASE_Hierarchical ) | maxAUC=0.878 neuralAUC=0.781 | testNLL=108.25b MDL=28073b (L=361b) | rules=15 copy=0.000
+    [Mozart] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.870 neuralAUC=0.779 | testNLL=108.45b MDL=28115b (L=352b) | rules=14 copy=0.000
+    [Mozart] E        (E_NeuralTransformer) | maxAUC=0.754 neuralAUC=0.534 | testNLL=105.38b MDL=597474b (L=570496b) | rules=0 copy=0.000
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Haydn] Disc power check: neg_ctrl_max_AUC=0.580, defective_max_AUC=0.973, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_haydn] Init | rules=0 L(M)=91.0b val_NLL=120.478b val_MDL=36234.3b
+[ASE:music_haydn] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.991 (nc=0.495) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=115.119b MDL=34674.6b (4.2s)
+[ASE:music_haydn] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.987 (nc=0.568) | ops=[emerge; emerge; emerge] | rules=6 L(M)=189.0b val_NLL=113.663b MDL=34288.0b (8.4s)
+[ASE:music_haydn] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.987 (nc=0.574) | ops=[emerge; emerge; emerge] | rules=9 L(M)=243.0b val_NLL=112.987b MDL=34139.0b (14.9s)
+[ASE:music_haydn] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.971 (nc=0.597) | ops=[emerge; emerge; emerge] | rules=12 L(M)=297.0b val_NLL=111.516b MDL=33751.8b (25.9s)
+[ASE:music_haydn] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.971 (nc=0.611) | ops=[emerge; emerge; emerge; merge; merge] | rules=13 L(M)=323.0b val_NLL=110.584b MDL=33498.3b (26.2s)
+[ASE:music_haydn] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.965 (nc=0.591) | ops=[emerge; emerge; emerge_neg] | rules=16 L(M)=381.0b val_NLL=109.869b MDL=33341.8b (18.4s)
+[ASE:music_haydn] Cycle 7/8 | D1_LocalCNN1D val_AUC=0.946 (nc=0.610) | ops=[emerge; emerge; emerge] | rules=19 L(M)=439.0b val_NLL=109.142b MDL=33181.7b (30.5s)
+[ASE:music_haydn] Cycle 8/8 | D1_LocalCNN1D val_AUC=0.953 (nc=0.557) | ops=[emerge; emerge; merge] | rules=20 L(M)=461.0b val_NLL=108.815b MDL=33105.5b (44.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Haydn ] A        (A_TrackAC_DeBruijn ) | maxAUC=0.883 neuralAUC=0.741 | testNLL=112.02b MDL=42471b (L=2144b) | rules=0 copy=0.000
+    [Haydn ] B        (B_Markov1          ) | maxAUC=0.908 neuralAUC=0.839 | testNLL=113.01b MDL=42229b (L=1546b) | rules=0 copy=0.000
+    [Haydn ] C        (C_AutoseedNoRev    ) | maxAUC=0.967 neuralAUC=0.928 | testNLL=120.85b MDL=43949b (L=443b) | rules=16 copy=0.000
+    [Haydn ] D        (D_ASE_Hierarchical ) | maxAUC=0.869 neuralAUC=0.730 | testNLL=111.96b MDL=40768b (L=461b) | rules=20 copy=0.000
+    [Haydn ] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.876 neuralAUC=0.695 | testNLL=112.24b MDL=40789b (L=381b) | rules=16 copy=0.000
+    [Haydn ] E        (E_NeuralTransformer) | maxAUC=0.728 neuralAUC=0.560 | testNLL=109.36b MDL=609866b (L=570496b) | rules=0 copy=0.000
+  Composer Persistence [M0_init ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.688, LogReg=0.671, GBDT=0.565 (mean=0.642)
+  Composer Persistence [A       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.685, LogReg=0.635, GBDT=0.621 (mean=0.647)
+  Composer Persistence [B       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.711, LogReg=0.665, GBDT=0.602 (mean=0.659)
+  Composer Persistence [C       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.689, LogReg=0.651, GBDT=0.570 (mean=0.637)
+  Composer Persistence [D       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.645, LogReg=0.663, GBDT=0.579 (mean=0.629)
+  Composer Persistence [D_no_neg]: Generated Mozart-vs-Haydn AUROC -> Neural=0.669, LogReg=0.699, GBDT=0.662 (mean=0.677)
+  Composer Persistence [E       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.662, LogReg=0.677, GBDT=0.664 (mean=0.668)
+
+--- Music Seed 602 ---
+  Mozart: mvts=82 (excluded=0) | quartets tr/va/te=16/5/6 | phrases tr/va/te=610/222/273 | editions={'Breitkopf & HÃ¤rtel Edition': 82}
+  Haydn: mvts=182 (excluded=28) | quartets tr/va/te=30/10/10 | phrases tr/va/te=900/300/360 | editions={'Bremner Edition, 1772': 27, 'Trautwein Edition': 135, 'Offenbach Edition 2377, 1807': 1, 'Pleyel Edition, volume 3': 3, 'Richault Edition, volume 4': 4, 'Richault Edition, volume 7': 4, 'Richault Edition, volume 8': 4, 'Richault Edition, volume 6': 4}
+  REAL Held-Out Mozart-vs-Haydn Judge AUROC: Neural=0.499, LogReg=0.474, GBDT=0.464
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Mozart] Disc power check: neg_ctrl_max_AUC=0.514, defective_max_AUC=0.968, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_mozart] Init | rules=0 L(M)=91.0b val_NLL=119.128b val_MDL=26537.5b
+[ASE:music_mozart] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.963 (nc=0.370) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=116.213b MDL=25938.4b (3.3s)
+[ASE:music_mozart] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.975 (nc=0.434) | ops=[emerge; emerge; emerge] | rules=6 L(M)=189.0b val_NLL=114.502b MDL=25608.4b (6.3s)
+[ASE:music_mozart] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.961 (nc=0.468) | ops=[emerge; emerge; emerge] | rules=9 L(M)=247.0b val_NLL=113.627b MDL=25472.1b (14.0s)
+[ASE:music_mozart] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.929 (nc=0.468) | ops=[emerge; emerge_neg; emerge; merge] | rules=11 L(M)=287.0b val_NLL=112.807b MDL=25330.0b (19.0s)
+[ASE:music_mozart] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.943 (nc=0.530) | ops=[emerge; emerge; emerge_neg] | rules=14 L(M)=345.0b val_NLL=112.452b MDL=25309.3b (24.9s)
+[ASE:music_mozart] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.905 (nc=0.492) | ops=[emerge; emerge; emerge] | rules=17 L(M)=403.0b val_NLL=111.604b MDL=25179.0b (25.5s)
+[ASE:music_mozart] Cycle 7/8 | D1_LocalCNN1D val_AUC=0.917 (nc=0.435) | ops=[emerge] | rules=18 L(M)=421.0b val_NLL=111.389b MDL=25149.4b (41.8s)
+[ASE:music_mozart] Cycle 8/8 | D1_LocalCNN1D val_AUC=0.918 (nc=0.517) | ops=[emerge_neg] | rules=19 L(M)=439.0b val_NLL=111.261b MDL=25139.0b (36.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Mozart] A        (A_TrackAC_DeBruijn ) | maxAUC=0.882 neuralAUC=0.843 | testNLL=114.78b MDL=33478b (L=2144b) | rules=0 copy=0.000
+    [Mozart] B        (B_Markov1          ) | maxAUC=0.881 neuralAUC=0.686 | testNLL=112.84b MDL=32352b (L=1546b) | rules=0 copy=0.000
+    [Mozart] C        (C_AutoseedNoRev    ) | maxAUC=0.961 neuralAUC=0.922 | testNLL=120.31b MDL=33288b (L=443b) | rules=16 copy=0.000
+    [Mozart] D        (D_ASE_Hierarchical ) | maxAUC=0.840 neuralAUC=0.738 | testNLL=112.40b MDL=31125b (L=439b) | rules=19 copy=0.000
+    [Mozart] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.842 neuralAUC=0.785 | testNLL=112.84b MDL=31173b (L=367b) | rules=15 copy=0.000
+    [Mozart] E        (E_NeuralTransformer) | maxAUC=0.763 neuralAUC=0.468 | testNLL=111.05b MDL=600813b (L=570496b) | rules=0 copy=0.000
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Haydn] Disc power check: neg_ctrl_max_AUC=0.499, defective_max_AUC=0.976, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_haydn] Init | rules=0 L(M)=91.0b val_NLL=121.972b val_MDL=36682.5b
+[ASE:music_haydn] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.983 (nc=0.404) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=117.689b MDL=35445.7b (2.8s)
+[ASE:music_haydn] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.980 (nc=0.392) | ops=[emerge; emerge; emerge] | rules=6 L(M)=193.0b val_NLL=117.010b MDL=35295.9b (5.6s)
+[ASE:music_haydn] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.972 (nc=0.365) | ops=[emerge; emerge; emerge] | rules=9 L(M)=245.0b val_NLL=115.742b MDL=34967.6b (12.1s)
+[ASE:music_haydn] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.965 (nc=0.388) | ops=[emerge; emerge; emerge; disappear] | rules=11 L(M)=285.0b val_NLL=115.139b MDL=34826.8b (19.7s)
+[ASE:music_haydn] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.968 (nc=0.364) | ops=[emerge; emerge; emerge] | rules=14 L(M)=343.0b val_NLL=114.406b MDL=34664.8b (27.5s)
+[ASE:music_haydn] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.954 (nc=0.380) | ops=[emerge; emerge; emerge; merge] | rules=16 L(M)=391.0b val_NLL=113.532b MDL=34450.5b (35.7s)
+[ASE:music_haydn] Cycle 7/8 | D1_LocalCNN1D val_AUC=0.939 (nc=0.403) | ops=[emerge; emerge; emerge] | rules=19 L(M)=443.0b val_NLL=113.232b MDL=34412.7b (31.9s)
+[ASE:music_haydn] Cycle 8/8 | D1_LocalCNN1D val_AUC=0.950 (nc=0.384) | ops=[emerge; emerge; emerge; merge; merge] | rules=20 L(M)=469.0b val_NLL=112.956b MDL=34355.9b (40.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Haydn ] A        (A_TrackAC_DeBruijn ) | maxAUC=0.902 neuralAUC=0.848 | testNLL=111.82b MDL=42399b (L=2144b) | rules=0 copy=0.000
+    [Haydn ] B        (B_Markov1          ) | maxAUC=0.908 neuralAUC=0.813 | testNLL=111.74b MDL=41773b (L=1546b) | rules=0 copy=0.000
+    [Haydn ] C        (C_AutoseedNoRev    ) | maxAUC=0.968 neuralAUC=0.952 | testNLL=120.26b MDL=43738b (L=443b) | rules=16 copy=0.000
+    [Haydn ] D        (D_ASE_Hierarchical ) | maxAUC=0.888 neuralAUC=0.775 | testNLL=111.49b MDL=40606b (L=469b) | rules=20 copy=0.000
+    [Haydn ] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.903 neuralAUC=0.838 | testNLL=112.09b MDL=40744b (L=391b) | rules=16 copy=0.000
+    [Haydn ] E        (E_NeuralTransformer) | maxAUC=0.741 neuralAUC=0.555 | testNLL=108.68b MDL=609620b (L=570496b) | rules=0 copy=0.000
+  Composer Persistence [M0_init ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.734, LogReg=0.752, GBDT=0.700 (mean=0.729)
+  Composer Persistence [A       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.748, LogReg=0.721, GBDT=0.740 (mean=0.737)
+  Composer Persistence [B       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.720, LogReg=0.716, GBDT=0.691 (mean=0.709)
+  Composer Persistence [C       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.704, LogReg=0.716, GBDT=0.648 (mean=0.689)
+  Composer Persistence [D       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.701, LogReg=0.729, GBDT=0.713 (mean=0.714)
+  Composer Persistence [D_no_neg]: Generated Mozart-vs-Haydn AUROC -> Neural=0.700, LogReg=0.746, GBDT=0.711 (mean=0.719)
+  Composer Persistence [E       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.629, LogReg=0.656, GBDT=0.699 (mean=0.661)
+
+--- Music Seed 603 ---
+  Mozart: mvts=82 (excluded=0) | quartets tr/va/te=16/5/6 | phrases tr/va/te=644/212/249 | editions={'Breitkopf & HÃ¤rtel Edition': 82}
+  Haydn: mvts=182 (excluded=28) | quartets tr/va/te=30/10/10 | phrases tr/va/te=900/300/360 | editions={'Bremner Edition, 1772': 27, 'Trautwein Edition': 135, 'Offenbach Edition 2377, 1807': 1, 'Pleyel Edition, volume 3': 3, 'Richault Edition, volume 4': 4, 'Richault Edition, volume 7': 4, 'Richault Edition, volume 8': 4, 'Richault Edition, volume 6': 4}
+  REAL Held-Out Mozart-vs-Haydn Judge AUROC: Neural=0.572, LogReg=0.568, GBDT=0.592
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Mozart] Disc power check: neg_ctrl_max_AUC=0.568, defective_max_AUC=0.964, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_mozart] Init | rules=0 L(M)=91.0b val_NLL=117.584b val_MDL=25018.8b
+[ASE:music_mozart] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.970 (nc=0.479) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=113.315b MDL=24161.8b (2.2s)
+[ASE:music_mozart] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.971 (nc=0.446) | ops=[emerge; emerge; emerge_neg; specialise] | rules=7 L(M)=218.0b val_NLL=112.106b MDL=23984.5b (4.3s)
+[ASE:music_mozart] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.935 (nc=0.426) | ops=[emerge; emerge; emerge_neg; disappear] | rules=9 L(M)=243.0b val_NLL=110.806b MDL=23733.9b (11.4s)
+[ASE:music_mozart] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.910 (nc=0.445) | ops=[emerge_neg; emerge; emerge] | rules=12 L(M)=297.0b val_NLL=110.260b MDL=23672.1b (13.9s)
+[ASE:music_mozart] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.920 (nc=0.439) | ops=[emerge; emerge; emerge; merge] | rules=14 L(M)=341.0b val_NLL=109.628b MDL=23582.1b (24.2s)
+[ASE:music_mozart] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.898 (nc=0.460) | ops=[emerge_neg; emerge_neg] | rules=16 L(M)=377.0b val_NLL=109.294b MDL=23547.3b (29.3s)
+[ASE:music_mozart] Cycle 7/8 | D1_LocalCNN1D val_AUC=0.892 (nc=0.488) | ops=[emerge; emerge; merge; disappear] | rules=16 L(M)=381.0b val_NLL=108.258b MDL=23331.8b (37.7s)
+[ASE:music_mozart] Cycle 8/8 | D1_LocalCNN1D val_AUC=0.852 (nc=0.505) | ops=[none] | rules=16 L(M)=381.0b val_NLL=108.258b MDL=23331.8b (43.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Mozart] A        (A_TrackAC_DeBruijn ) | maxAUC=0.866 neuralAUC=0.839 | testNLL=113.49b MDL=30404b (L=2144b) | rules=0 copy=0.000
+    [Mozart] B        (B_Markov1          ) | maxAUC=0.874 neuralAUC=0.723 | testNLL=112.27b MDL=29501b (L=1546b) | rules=0 copy=0.000
+    [Mozart] C        (C_AutoseedNoRev    ) | maxAUC=0.953 neuralAUC=0.890 | testNLL=121.63b MDL=30729b (L=443b) | rules=16 copy=0.000
+    [Mozart] D        (D_ASE_Hierarchical ) | maxAUC=0.846 neuralAUC=0.774 | testNLL=112.74b MDL=28453b (L=381b) | rules=16 copy=0.000
+    [Mozart] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.881 neuralAUC=0.685 | testNLL=112.73b MDL=28392b (L=323b) | rules=13 copy=0.000
+    [Mozart] E        (E_NeuralTransformer) | maxAUC=0.685 neuralAUC=0.548 | testNLL=110.23b MDL=597943b (L=570496b) | rules=0 copy=0.000
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [Haydn] Disc power check: neg_ctrl_max_AUC=0.521, defective_max_AUC=0.975, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:music_haydn] Init | rules=0 L(M)=91.0b val_NLL=120.855b val_MDL=36347.4b
+[ASE:music_haydn] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.990 (nc=0.533) | ops=[emerge; emerge; emerge] | rules=3 L(M)=139.0b val_NLL=115.804b MDL=34880.3b (5.1s)
+[ASE:music_haydn] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.973 (nc=0.530) | ops=[emerge; emerge; emerge] | rules=6 L(M)=187.0b val_NLL=114.123b MDL=34423.8b (7.2s)
+[ASE:music_haydn] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.976 (nc=0.530) | ops=[emerge; emerge; emerge; specialise] | rules=10 L(M)=268.0b val_NLL=112.990b MDL=34165.0b (17.9s)
+[ASE:music_haydn] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.966 (nc=0.572) | ops=[emerge; emerge; emerge] | rules=13 L(M)=326.0b val_NLL=112.181b MDL=33980.4b (19.8s)
+[ASE:music_haydn] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.953 (nc=0.540) | ops=[emerge; emerge; emerge] | rules=16 L(M)=384.0b val_NLL=111.603b MDL=33865.0b (24.9s)
+[ASE:music_haydn] Cycle 6/8 | D1_LocalCNN1D val_AUC=0.937 (nc=0.536) | ops=[emerge; emerge; emerge_neg; merge] | rules=18 L(M)=428.0b val_NLL=111.105b MDL=33759.6b (41.4s)
+[ASE:music_haydn] Cycle 7/8 | D1_LocalCNN1D val_AUC=0.932 (nc=0.577) | ops=[emerge; emerge; merge; disappear] | rules=18 L(M)=423.0b val_NLL=110.762b MDL=33651.5b (65.4s)
+[ASE:music_haydn] Cycle 8/8 | D1_LocalCNN1D val_AUC=0.938 (nc=0.531) | ops=[emerge; emerge; merge] | rules=19 L(M)=449.0b val_NLL=110.445b MDL=33582.5b (67.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    [Haydn ] A        (A_TrackAC_DeBruijn ) | maxAUC=0.905 neuralAUC=0.851 | testNLL=113.44b MDL=42984b (L=2144b) | rules=0 copy=0.000
+    [Haydn ] B        (B_Markov1          ) | maxAUC=0.894 neuralAUC=0.830 | testNLL=113.65b MDL=42460b (L=1546b) | rules=0 copy=0.000
+    [Haydn ] C        (C_AutoseedNoRev    ) | maxAUC=0.966 neuralAUC=0.927 | testNLL=121.73b MDL=44266b (L=443b) | rules=16 copy=0.000
+    [Haydn ] D        (D_ASE_Hierarchical ) | maxAUC=0.867 neuralAUC=0.829 | testNLL=113.52b MDL=41318b (L=449b) | rules=19 copy=0.000
+    [Haydn ] D_no_neg (D_Ablation_NoNeg   ) | maxAUC=0.877 neuralAUC=0.860 | testNLL=113.76b MDL=41353b (L=401b) | rules=17 copy=0.000
+    [Haydn ] E        (E_NeuralTransformer) | maxAUC=0.769 neuralAUC=0.516 | testNLL=110.79b MDL=610379b (L=570496b) | rules=0 copy=0.000
+  Composer Persistence [M0_init ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.679, LogReg=0.691, GBDT=0.678 (mean=0.683)
+  Composer Persistence [A       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.700, LogReg=0.751, GBDT=0.716 (mean=0.722)
+  Composer Persistence [B       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.664, LogReg=0.716, GBDT=0.677 (mean=0.685)
+  Composer Persistence [C       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.662, LogReg=0.658, GBDT=0.612 (mean=0.644)
+  Composer Persistence [D       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.617, LogReg=0.663, GBDT=0.640 (mean=0.640)
+  Composer Persistence [D_no_neg]: Generated Mozart-vs-Haydn AUROC -> Neural=0.659, LogReg=0.693, GBDT=0.663 (mean=0.672)
+  Composer Persistence [E       ]: Generated Mozart-vs-Haydn AUROC -> Neural=0.638, LogReg=0.689, GBDT=0.705 (mean=0.678)
+
+=== MOZART & HAYDN MUSIC SUITE COMPLETE ===
