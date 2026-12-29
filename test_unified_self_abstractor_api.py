@@ -556,21 +556,28 @@ def test_cli_flags_actually_mutate_args_and_preserve_defaults(capsys):
     out_txt = capsys.readouterr().out
     assert "WARP 11" in out_txt
 
-    # 5. Feature-Keeper & Crystal/Fluid CLI flags parse cleanly and preserve legacy defaults
+    # 5. Feature-Keeper, Kraft & Hypersphere CLI flags parse cleanly and preserve legacy defaults
     assert a_def.null_strategy == "auto"
     assert a_def.feature_keeper_alpha == pytest.approx(0.05)
     assert a_def.crystal_fluid_gate is False
     assert a_def.rebuild_samples == 0
+    assert a_def.warp_gate == "fixed"
+    assert a_def.gate_mode == "fixed"
+    assert a_def.hypersphere_denoise is False
     a_fk = parser.parse_args([
         "run", "--dataset", "x.fa", "--out", "o",
         "--null-strategy", "feature_keeper", "--feature-keeper-alpha", "0.02",
         "--crystal-fluid-gate", "--rebuild-samples", "50",
+        "--warp-gate", "kraft", "--gate-mode", "kraft_meff", "--hypersphere-denoise",
     ])
     _apply_cli_prior_and_ping_pong(a_fk)
     assert a_fk.null_strategy == "feature_keeper"
     assert a_fk.rebuild_samples == 50
+    assert a_fk.warp_gate == "kraft"
+    assert a_fk.gate_mode == "kraft_meff"
+    assert a_fk.hypersphere_denoise is True
     fk_txt = capsys.readouterr().out
-    assert "feature_keeper" in fk_txt and "crystal-fluid-gate" in fk_txt
+    assert "feature_keeper" in fk_txt and "crystal-fluid-gate" in fk_txt and "kraft_meff" in fk_txt and "hypersphere-denoise" in fk_txt
 
 
 def test_feature_keeper_generative_maxent_and_rebuild():
@@ -709,3 +716,231 @@ def test_proposer_router_feature_keeper_tier():
     )
     assert out_null["n_accepted_terms"] == 0
     assert out_null["feature_keeper_audit"]["residual_stopped"] is True
+
+
+def test_warp_gate_kraft_null_safety_and_barrier_recovery():
+    """Verify Law 2 opt-in warp_gate='kraft':
+      1. Telescoping kraft_warp_margin_bits(k_out, k, alpha) increases strictly with k and k_out,
+      2. Zero-val-peeking landscape warp under warp_gate='kraft' rejects phantom warps on pure uniform noise,
+      3. Still recovers true masked rare-tail rules when genuine unwarped predictive signal exceeds Kraft bits!
+    """
+    from self_abstractor_api import kraft_warp_margin_bits
+
+    # Exact Law 2 telescoping formula checks
+    t1 = kraft_warp_margin_bits(1, 1, 0.05)
+    t2 = kraft_warp_margin_bits(1, 2, 0.05)
+    t10 = kraft_warp_margin_bits(10, 1, 0.05)
+    assert t1 == pytest.approx(np.log2(80.0))
+    assert t2 > t1 and t10 > t1
+
+    # Invalid warp_gate rejected cleanly
+    tr_null = [np.random.default_rng(1000 + i).integers(0, 4, size=16) for i in range(120)]
+    va_null = [np.random.default_rng(2000 + i).integers(0, 4, size=16) for i in range(80)]
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+    cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=5, top_k_emerge_test=6, max_rules_added_per_cycle=2,
+        prefer_gpu=False, seed=42, verbose=False,
+    )
+    with pytest.raises(ValueError):
+        run_self_abstractor(
+            mode="generative", stage="escape", warp=8, warp_type="landscape",
+            warp_gate="invalid_mode",
+            adapter=adapter, train_samples=tr_null, val_samples=va_null,
+            ase_config=cfg, verbose=False,
+        )
+
+    # Pure stationary uniform null: warp_gate='kraft' must NOT accept phantom landscape warps!
+    res_null = run_self_abstractor(
+        mode="generative", stage="escape", warp=8, warp_type="landscape",
+        warp_gate="kraft", warp_kraft_alpha=0.05,
+        adapter=adapter, train_samples=tr_null, val_samples=va_null,
+        ase_config=cfg, verbose=False,
+    )
+    assert res_null.summary_metrics["warp_gate"] == "kraft"
+    accepted_lw_null = [
+        e for e in res_null.warp_events
+        if e.get("op") == "warp_landscape_homotopy" and e.get("accepted")
+    ]
+    assert len(accepted_lw_null) == 0
+
+    # Real masked rare-tail barrier: zero-val-peeking landscape warp with warp_gate='kraft' recovers signal!
+    rng = np.random.default_rng(91)
+    seq_len = 16
+
+    def _draw_masked(n):
+        seqs = []
+        for _ in range(n):
+            rare = bool(rng.random() < 0.22)
+            seq = np.zeros(seq_len, dtype=np.int64)
+            seq[0] = 3 if rare else int(rng.integers(0, 4))
+            for t in range(1, seq_len):
+                prev = int(seq[t - 1])
+                if rare:
+                    if prev == 3:
+                        p = np.array([0.04, 0.04, 0.88, 0.04])
+                    elif prev == 2:
+                        p = np.array([0.04, 0.04, 0.04, 0.88])
+                    else:
+                        p = np.array([0.10, 0.10, 0.40, 0.40])
+                else:
+                    p = np.array([0.08, 0.76, 0.08, 0.08]) if prev == 0 else np.array([0.25, 0.25, 0.25, 0.25])
+                seq[t] = int(rng.choice(4, p=p))
+            seqs.append(seq)
+        return seqs
+
+    tr_b = _draw_masked(180)
+    va_b = _draw_masked(100)
+    dom_rule = [Rule("dom_0_1", "ngram", "Majority 0->1", {"type": "ngram", "ctx": [0], "nxt": 1}, polarity=+1, code_bits=8.0, param_bits=6.0)]
+    init_m = adapter.fit_model(dom_rule, tr_b, rng=rng)
+    init_mdl = init_m.total_mdl_bits(va_b)
+
+    res_b = run_self_abstractor(
+        mode="generative", stage="escape", warp=8, warp_type="landscape",
+        warp_gate="kraft", warp_kraft_alpha=0.05,
+        adapter=adapter, train_samples=tr_b, val_samples=va_b,
+        initial_model=init_m, ase_config=cfg, verbose=False,
+    )
+    lw_b = [e for e in res_b.warp_events if e.get("op") == "warp_landscape_homotopy"]
+    assert len(lw_b) >= 1
+    assert all(e.get("zero_val_peeking") is True and e.get("warp_gate") == "kraft" for e in lw_b)
+    assert res_b.summary_metrics["val_mdl_bits"] < init_mdl - 15.0
+
+
+def test_zero_label_collision_router_clash_and_calibration():
+    """Verify Wall 4 + Law 3 ZeroLabelCollisionRouter:
+      1. Exact Law 3 identity: S_clash(c) == 2 * min(C_+, C_-),
+      2. Unsupervised SignedAutoseed n-gram crater catches forbidden sequences,
+      3. Zero-label conformal calibration controls clean null abstention <= alpha + finite-sample slack
+         while escalating colliding/OOD inputs at high recall.
+    """
+    from self_abstractor_api import ZeroLabelCollisionRouter
+
+    router = ZeroLabelCollisionRouter(ngram_n=3, smooth=0.5)
+
+    # 1. Exact Law 3 clash identity check
+    rng = np.random.default_rng(7)
+    C = rng.normal(0.0, 1.5, size=(50, 8))
+    clash = router.score_clash(C)
+    c_pos = np.sum(np.maximum(C, 0.0), axis=1)
+    c_neg = np.sum(np.maximum(-C, 0.0), axis=1)
+    assert np.allclose(clash, 2.0 * np.minimum(c_pos, c_neg), atol=1e-12)
+    # Same-sign additive inputs have ZERO clash!
+    assert np.allclose(router.score_clash(np.abs(C)), 0.0, atol=1e-12)
+
+    # 2. Unsupervised n-gram crater + conformal calibration
+    train_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(120)]
+    val_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(200)]
+    test_clean = [[0, 1, 2, 0, 1, 2, 0, 1] for _ in range(200)]
+    test_collide = [[0, 3, 3, 2, 3, 1, 0, 1] for _ in range(50)]
+
+    router.fit_ngrams(train_clean)
+    s_val = router.combine_signals({
+        "crater": router.score_autoseed_crater(val_clean),
+        "clash": router.score_clash(np.abs(rng.normal(0.5, 0.1, size=(len(val_clean), 4)))),
+    }, fit_stats=True)
+    router.fit_calibration(s_val, alpha=0.05)
+
+    s_te_clean = router.combine_signals({
+        "crater": router.score_autoseed_crater(test_clean),
+        "clash": router.score_clash(np.abs(rng.normal(0.5, 0.1, size=(len(test_clean), 4)))),
+    })
+    s_te_col = router.combine_signals({
+        "crater": router.score_autoseed_crater(test_collide),
+        "clash": router.score_clash(np.tile(np.array([2.0, -2.0, 1.5, -1.5]), (len(test_collide), 1))),
+    })
+
+    null_abstention = float(np.mean(router.route(s_te_clean)))
+    collide_recall = float(np.mean(router.route(s_te_col)))
+    assert null_abstention <= 0.05
+    assert collide_recall >= 0.98
+
+    # Budgeted routing selects exact fraction
+    mask_20 = router.route(np.concatenate([s_te_clean, s_te_col]), budget=0.20)
+    assert int(np.sum(mask_20)) == int(round(0.20 * (len(s_te_clean) + len(s_te_col))))
+    # All 50 colliding samples rank in the top 50 (20% of 250)
+    assert int(np.sum(mask_20[len(s_te_clean):])) == 50
+
+
+def test_cross_thread_kraft_meff_ville_spectral_deff_and_hypersphere():
+    """Verify cross-thread API additions:
+      1. Phase 6 / Wall 5: effective_candidate_rank & gate_mode='kraft_meff' on run_self_abstractor,
+      2. Wall 6: estimate_spectral_deff (rank-1 collapse vs isotropic),
+      3. Wall 2: UniversalVilleShiftGate (0/50 null FP + fast true-shift trigger),
+      4. Part 9 / Auto-Gate: hypersphere_denoise=True + PerLayerAutoAbstractionGate export.
+    """
+    from self_abstractor_api import (
+        PerLayerAutoAbstractionGate,
+        UniversalVilleShiftGate,
+        compress_feature_hypersphere,
+        effective_candidate_rank,
+        estimate_spectral_deff,
+        hypersphere_denoise_1edit,
+        measure_positional_coupling,
+    )
+
+    rng = np.random.default_rng(505)
+    # 1. Participation-ratio M_eff collapses redundant columns to ~1.0 while keeping orthogonal M
+    base = rng.standard_normal((200, 1))
+    M_corr = np.hstack([base + 1e-4 * rng.standard_normal((200, 1)) for _ in range(10)])
+    M_orth = rng.standard_normal((2000, 6))
+    assert effective_candidate_rank(M_corr) < 1.05
+    assert effective_candidate_rank(M_orth) > 5.5
+
+    # gate_mode='kraft_meff' runs cleanly on generative ASE
+    tr, va = _make_toy_rule_dataset(n_train=120, n_val=60, seq_len=16, seed=505)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+    cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=5, top_k_emerge_test=4, prefer_gpu=False, seed=505, verbose=False,
+    )
+    res_km = run_self_abstractor(
+        mode="generative", gate_mode="kraft_meff", kraft_alpha=0.05,
+        adapter=adapter, train_samples=tr, val_samples=va, ase_config=cfg, verbose=False,
+    )
+    assert res_km.mode == "generative"
+    assert res_km.summary_metrics["val_mdl_bits"] <= res_km.backend_result.initial_model.total_mdl_bits(va)
+
+    # 2. Wall 6 spectral d_eff: rank-1 covariates collapse to d_eff ~ 1 << d with positive anisotropy savings
+    z_latent = rng.standard_normal((400, 1))
+    X_rank1 = z_latent @ np.ones((1, 16)) + 1e-3 * rng.standard_normal((400, 16))
+    X_iso = rng.standard_normal((2000, 16))
+    s_r1 = estimate_spectral_deff(X_rank1, tau2_over_sigma2=1.0)
+    s_iso = estimate_spectral_deff(X_iso, tau2_over_sigma2=1.0)
+    assert s_r1["spectral_d_eff"] < 1.15
+    assert s_r1["anisotropy_savings_bits"] > 2.0
+    assert s_iso["spectral_d_eff"] > 7.0
+
+    # 3. Wall 2 UniversalVilleShiftGate: stationary null stays below threshold, true shift triggers quickly
+    vg = UniversalVilleShiftGate(alpha=0.02, mix_weight=0.5)
+    # Null: exact log-likelihood ratios under H0 have E[2^lr] = 1 -> e.g. symmetric Gaussian mean-shift LR
+    fp = 0
+    for s in range(50):
+        r_s = np.random.default_rng(7000 + s)
+        vg.reset()
+        x = r_s.standard_normal(80)
+        # H0: N(0,1), H1: N(0.5, 1) -> log2 LR = (0.5*x - 0.125) / ln(2)
+        lrs = (0.5 * x - 0.125) / np.log(2.0)
+        for lr in lrs:
+            vg.update(float(lr), float(lr))
+        if vg.triggered:
+            fp += 1
+    assert fp <= 3, f"Ville E-process null FWER too high: {fp}/50"
+
+    vg.reset()
+    for _ in range(40):
+        out = vg.update(0.35, 0.25)
+    assert out["triggered"] is True and out["trigger_step"] is not None and out["trigger_step"] <= 25
+
+    # 4. Part 9 hypersphere_denoise=True on Feature-Keeper + PerLayerAutoAbstractionGate export
+    Z = rng.integers(0, 2, size=(500, 5)).astype(np.float64)
+    Z[:, 0] = (rng.random(500) < 0.80).astype(np.float64)
+    res_hs = run_self_abstractor(
+        mode="generative", null_strategy="feature_keeper", hypersphere_denoise=True,
+        train_samples=Z[:350], val_samples=Z[350:], seed=505, verbose=False,
+    )
+    assert "hypersphere_denoise" in res_hs.summary_metrics
+    gate = PerLayerAutoAbstractionGate(min_abstraction_gain_bits=1.0)
+    sel = gate.select({"exact": (120.0, 8.0), "pwm": (118.0, 4.0)}, baseline_val_nll_bits=135.0)
+    assert sel["accepted"] is True and sel["chosen"] == "pwm"
+    assert callable(measure_positional_coupling) and callable(hypersphere_denoise_1edit) and callable(compress_feature_hypersphere)

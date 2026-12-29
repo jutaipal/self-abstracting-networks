@@ -263,7 +263,8 @@ def _apply_cli_prior_and_ping_pong(args):
     elif mode == "combined" and hasattr(args, "critic_epochs"):
         args.critic_epochs = max(args.critic_epochs, 12)
 
-    # 3b. --null-strategy, --feature-keeper-alpha, --crystal-fluid-gate, --rebuild-samples validation/audit
+    # 3b. --null-strategy, --feature-keeper-alpha, --crystal-fluid-gate, --rebuild-samples,
+    # --warp-gate, --gate-mode, --hypersphere-denoise validation/audit
     ns = normalize_null_strategy(getattr(args, "null_strategy", "auto"))
     fk_alpha = float(getattr(args, "feature_keeper_alpha", 0.05))
     if not (0.0 < fk_alpha < 1.0):
@@ -271,11 +272,21 @@ def _apply_cli_prior_and_ping_pong(args):
     reb_n = int(getattr(args, "rebuild_samples", 0))
     if reb_n < 0:
         raise ValueError(f"--rebuild-samples must be >= 0, got {reb_n}")
+    wg = str(getattr(args, "warp_gate", "fixed"))
+    if wg not in ("fixed", "kraft"):
+        raise ValueError(f"--warp-gate must be 'fixed' or 'kraft', got {wg!r}")
+    gm = str(getattr(args, "gate_mode", "fixed"))
+    if gm not in ("fixed", "kraft", "kraft_meff"):
+        raise ValueError(f"--gate-mode must be 'fixed', 'kraft', or 'kraft_meff', got {gm!r}")
     if ns == "feature_keeper":
         print(
             f"[cli-audit] null_strategy='feature_keeper' (alpha={fk_alpha}, rebuild_samples={reb_n}); "
             "exact O(N) MaxEnt/Causal Feature-Keeper & Tier-0.5 bridge are active via Python `run_self_abstractor(..., null_strategy='feature_keeper')`."
         )
+    if wg == "kraft" or gm != "fixed":
+        print(f"[cli-audit] anytime Kraft guards active: warp_gate={wg!r}, gate_mode={gm!r}.")
+    if getattr(args, "hypersphere_denoise", False):
+        print("[cli-audit] --hypersphere-denoise enabled (conformal hypersphere noise-push-out compression).")
     if getattr(args, "crystal_fluid_gate", False):
         print("[cli-audit] --crystal-fluid-gate enabled (1-bit Val-MDL Crystal+Fluid switch with 5-bit header).")
 
@@ -680,12 +691,18 @@ def build_parser():
                    help="Wormhole barrier-escape dial: 'auto', 0..10 (MDL-monotone), or 11 (destructive basin tunneling)")
     r.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
                    help="Warp mechanism: 'jump' (compound jumps/shatter), 'landscape' (homotopy lambda+q_beta warp), or 'both'")
+    r.add_argument("--warp-gate", choices=("fixed", "kraft"), default="fixed",
+                   help="Warp validation gate: 'fixed' (default) or 'kraft' (Law-2 zero-val-peeking anytime Kraft)")
+    r.add_argument("--gate-mode", choices=("fixed", "kraft", "kraft_meff"), default="fixed",
+                   help="Per-cycle MDL gate: 'fixed' (default), 'kraft' (union telescoping), or 'kraft_meff' (effective-rank Kraft)")
     r.add_argument("--null-strategy", choices=("auto", "static", "feature_keeper"), default="auto",
                    help="Null calibration strategy: 'auto' (legacy default), 'static', or 'feature_keeper' (evolving MaxEnt Q_{l-1})")
     r.add_argument("--feature-keeper-alpha", type=float, default=0.05,
                    help="Conformal FWER alpha for Feature-Keeper null screening (default: 0.05, n_null=39)")
     r.add_argument("--crystal-fluid-gate", action="store_true",
                    help="Enable opt-in 1-bit Val-MDL Crystal+Fluid switch (5-bit header)")
+    r.add_argument("--hypersphere-denoise", action="store_true",
+                   help="Enable Val-MDL-gated conformal hypersphere noise-push-out compression on extracted rules")
     r.add_argument("--rebuild-samples", type=int, default=0,
                    help="When > 0 under feature_keeper mode, draw N rebuilt samples x' ~ Q_{L*} and log fidelity/copy/surprisal")
     r.add_argument("--seed", type=int, default=42)
@@ -709,12 +726,18 @@ def build_parser():
     d.add_argument("--warp", default="auto", help="Wormhole escape dial: 'auto', 0..10, or 11 (destructive)")
     d.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
                    help="Warp mechanism: 'jump', 'landscape' (homotopy), or 'both'")
+    d.add_argument("--warp-gate", choices=("fixed", "kraft"), default="fixed",
+                   help="Warp validation gate: 'fixed' (default) or 'kraft' (Law-2 zero-val-peeking anytime Kraft)")
+    d.add_argument("--gate-mode", choices=("fixed", "kraft", "kraft_meff"), default="fixed",
+                   help="Per-cycle MDL gate: 'fixed' (default), 'kraft', or 'kraft_meff' (effective-rank Kraft)")
     d.add_argument("--null-strategy", choices=("auto", "static", "feature_keeper"), default="auto",
                    help="Null calibration strategy: 'auto' (legacy default), 'static', or 'feature_keeper'")
     d.add_argument("--feature-keeper-alpha", type=float, default=0.05,
                    help="Conformal FWER alpha for Feature-Keeper null screening (default: 0.05)")
     d.add_argument("--crystal-fluid-gate", action="store_true",
                    help="Enable opt-in 1-bit Val-MDL Crystal+Fluid switch (5-bit header)")
+    d.add_argument("--hypersphere-denoise", action="store_true",
+                   help="Enable Val-MDL-gated conformal hypersphere noise-push-out compression")
     d.add_argument("--rebuild-samples", type=int, default=0,
                    help="Draw N rebuilt samples from Q_{L*} when > 0 in feature_keeper mode")
     d.add_argument("--out", required=True, help="Output directory")

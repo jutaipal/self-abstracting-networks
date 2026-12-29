@@ -773,3 +773,245 @@ class FeatureKeeperProposerBridge:
             net_bits=net,
             stopped=(len(picked) == 0),
         )
+
+
+# =============================================================================
+# 4. Per-Layer Auto-Abstraction Gate (`Exact` vs `PWM` vs `Dyadic Coupled`)
+# =============================================================================
+
+def _pairwise_mi_bits(col_a: np.ndarray, col_b: np.ndarray, V: int) -> float:
+    """Exact empirical mutual information I(X_a; X_b) in bits for discrete tokens in 0..V-1."""
+    n = len(col_a)
+    if n <= 1:
+        return 0.0
+    joint = np.bincount(col_a * V + col_b, minlength=V * V).reshape(V, V).astype(np.float64) / float(n)
+    pa = joint.sum(axis=1, keepdims=True)
+    pb = joint.sum(axis=0, keepdims=True)
+    prod = pa * pb
+    mask = (joint > 0.0) & (prod > 0.0)
+    return float(np.sum(joint[mask] * np.log2(joint[mask] / prod[mask])))
+
+
+def measure_positional_coupling(
+    aligned_windows: np.ndarray,
+    vocab_size: int,
+    n_null: int = 39,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> Dict[str, object]:
+    """Column-permutation test of positional independence (validity of product-measure PWM).
+
+    Permuting each column `j = 0..W-1` independently destroys ALL inter-position coupling while
+    preserving the exact per-position PWM marginals `p_j(x)`.
+    - If `is_coupled == False`: positions factorize -> product-measure PWM is statistically valid.
+    - If `is_coupled == True` with `|k - j| == 1`: adjacent coupling -> keep exact/dinuc rule.
+    - If `is_coupled == True` with `|k - j| >= 2`: long-range coupling -> promote to dyadic pair!
+    """
+    W_arr = np.asarray(aligned_windows, dtype=np.int64)
+    if W_arr.ndim != 2 or W_arr.shape[0] < 4 or W_arr.shape[1] < 2:
+        return dict(
+            is_coupled=False, peak_mi_bits=0.0, mi_floor_bits=0.0,
+            peak_pair=(0, 0), suggested_family="pwm", n_windows=int(W_arr.shape[0]) if W_arr.ndim == 2 else 0,
+        )
+    H, W = W_arr.shape
+    V = int(vocab_size)
+
+    # Observed pairwise MI across all position pairs j < k
+    pairs = [(j, k) for j in range(W) for k in range(j + 1, W)]
+    obs_mis = [_pairwise_mi_bits(W_arr[:, j], W_arr[:, k], V) for j, k in pairs]
+    best_idx = int(np.argmax(obs_mis))
+    peak_mi = float(obs_mis[best_idx])
+    peak_pair = pairs[best_idx]
+
+    # Exact column-permutation null (exact PWM marginal preservation, zero inter-column coupling)
+    rng = np.random.default_rng(seed)
+    null_max = np.zeros(max(1, n_null), dtype=np.float64)
+    perm_buf = W_arr.copy()
+    for r in range(len(null_max)):
+        for j in range(W):
+            perm_buf[:, j] = W_arr[rng.permutation(H), j]
+        null_max[r] = max(_pairwise_mi_bits(perm_buf[:, j], perm_buf[:, k], V) for j, k in pairs)
+
+    mi_floor = _conformal_quantile(null_max, alpha)
+    is_coupled = bool(peak_mi > mi_floor + 1e-6)
+    if not is_coupled:
+        suggested = "pwm"
+    elif abs(peak_pair[1] - peak_pair[0]) == 1:
+        suggested = "exact_coupled"
+    else:
+        suggested = "dyadic_pair"
+
+    return dict(
+        is_coupled=is_coupled,
+        peak_mi_bits=round(peak_mi, 4),
+        mi_floor_bits=round(mi_floor, 4),
+        peak_pair=peak_pair,
+        suggested_family=suggested,
+        n_windows=H,
+    )
+
+
+class PerLayerAutoAbstractionGate:
+    """Per-layer MDL + Positional-Coupling abstraction selector (Exact vs. PWM vs. Dyadic).
+
+    Runs AT EVERY LAYER inside a Layer-Cake / Feature-Keeper loop with lossless raw-token
+    pass-through so over-abstraction to a product-measure PWM can NEVER kill exact or
+    long-range single-token correlations early.
+
+    Each candidate abstraction `name -> (val_nll_bits, extra_model_bits)` competes strictly on
+    Two-Part Val MDL (`val_nll_bits + extra_model_bits`), optionally annotated by
+    `measure_positional_coupling` so callers can audit *why* a PWM was accepted or rejected.
+    """
+
+    def __init__(self, min_abstraction_gain_bits: float = 1.0):
+        self.min_abstraction_gain_bits = float(min_abstraction_gain_bits)
+
+    def select(
+        self,
+        candidates: Dict[str, Tuple[float, float]],
+        baseline_val_nll_bits: float,
+        coupling_info: Optional[Dict[str, object]] = None,
+    ) -> Dict[str, object]:
+        """Select the strictly MDL-optimal abstraction family for the current layer.
+
+        Parameters
+        ----------
+        candidates : dict[str, (val_nll_bits, model_cost_bits)]
+            e.g. ``{"exact": (va_nll_ex, m_ex), "pwm": (va_nll_pwm, m_pwm), "dyadic": (va_nll_dy, m_dy)}``.
+        baseline_val_nll_bits : float
+            Validation NLL in bits *before* adding this layer.
+        """
+        if not candidates:
+            return dict(chosen=None, accepted=False, net_mdl_gain_bits=0.0, scores={})
+
+        scores = {}
+        best_name, best_mdl = None, math.inf
+        for name, (va_nll, m_bits) in candidates.items():
+            tot = float(va_nll) + float(m_bits)
+            gain = float(baseline_val_nll_bits) - tot
+            scores[name] = dict(
+                val_nll_bits=round(float(va_nll), 3),
+                model_bits=round(float(m_bits), 2),
+                total_mdl_bits=round(tot, 3),
+                net_gain_bits=round(gain, 3),
+            )
+            if tot < best_mdl:
+                best_mdl = tot
+                best_name = name
+
+        net_gain = float(baseline_val_nll_bits) - best_mdl
+        accepted = bool(net_gain >= self.min_abstraction_gain_bits)
+        # If both 'exact' and 'pwm' exist, record explicit Delta_MDL(PWM over Exact)
+        delta_pwm_vs_exact = None
+        if "exact" in scores and "pwm" in scores:
+            delta_pwm_vs_exact = round(
+                scores["exact"]["total_mdl_bits"] - scores["pwm"]["total_mdl_bits"], 3
+            )
+        return dict(
+            chosen=(best_name if accepted else None),
+            best_candidate=best_name,
+            accepted=accepted,
+            net_mdl_gain_bits=round(net_gain, 3),
+            delta_pwm_vs_exact_bits=delta_pwm_vs_exact,
+            coupling=coupling_info,
+            scores=scores,
+        )
+
+
+def hypersphere_denoise_1edit(
+    obs_counts: np.ndarray,
+    null_counts: np.ndarray,
+    is_separate_peak: Optional[np.ndarray] = None,
+    alpha: float = 0.05,
+) -> Dict[str, object]:
+    """Conformal soft-thresholded 1-edit hypersphere subtraction ("pushing out noise"):
+    ``denoised_m = max(0, (obs_m - bg_m) - tau_m)``, eliminating rectified ``+sqrt(B_1)``
+    noise leakage in low dimensions and excluding colliding separate local maxima."""
+    obs = np.asarray(obs_counts, dtype=np.float64).ravel()
+    nulls = np.asarray(null_counts, dtype=np.float64)
+    if nulls.ndim != 2 or nulls.shape[1] != len(obs):
+        raise ValueError(f"null_counts must have shape (R, {len(obs)}), got {nulls.shape}")
+    R, M = nulls.shape
+    if M == 0:
+        z = np.zeros(0, dtype=np.float64)
+        return dict(denoised_counts=z, surviving_ids=[], tau_shell=z, z_tau=0.0,
+                    n_zeroed=0, raw_mean_leaked_mass=0.0, denoised_mass=0.0)
+    bg_mean = np.mean(nulls, axis=0)
+    bg_sd = np.maximum(np.std(nulls, axis=0), 1e-6)
+    excess = obs - bg_mean
+    null_max_z = np.max((nulls - bg_mean[None, :]) / bg_sd[None, :], axis=1)
+    z_tau = max(0.0, _conformal_quantile(null_max_z, alpha))
+    tau_shell = z_tau * bg_sd
+    denoised = np.maximum(0.0, excess - tau_shell)
+    if is_separate_peak is not None:
+        denoised = np.where(np.asarray(is_separate_peak, dtype=bool).ravel(), 0.0, denoised)
+    surv = [int(i) for i in np.where(denoised > 0.0)[0]]
+    return dict(
+        denoised_counts=denoised,
+        surviving_ids=surv,
+        tau_shell=tau_shell,
+        z_tau=round(z_tau, 4),
+        n_zeroed=int(M - len(surv)),
+        raw_mean_leaked_mass=round(float(np.sum(np.maximum(0.0, excess))), 4),
+        denoised_mass=round(float(np.sum(denoised)), 4),
+    )
+
+
+def compress_feature_hypersphere(
+    values: np.ndarray,
+    null_values: Optional[np.ndarray] = None,
+    se: Optional[np.ndarray] = None,
+    alpha: float = 0.05,
+    mode: str = "l1_soft",
+) -> Dict[str, object]:
+    """Universal conformal hypersphere noise-push-out compressor for extracted PWMs,
+    Layer-Cake weights, or prototype deviations (`mode='l1_soft' | 'l2_ball'`)."""
+    arr = np.asarray(values, dtype=np.float64)
+    orig_shape = arr.shape
+    flat = arr.ravel()
+    D = len(flat)
+    if D == 0:
+        return dict(compressed=arr.copy(), nonzero_mask=np.zeros(orig_shape, dtype=bool),
+                    n_zeroed=0, n_nonzero=0, compression_ratio=1.0, tau=0.0)
+    if null_values is not None:
+        nv = np.asarray(null_values, dtype=np.float64).reshape(-1, D)
+        if mode == "l2_ball":
+            tau = _conformal_quantile(np.linalg.norm(nv, axis=1), alpha)
+            v_norm = float(np.linalg.norm(flat))
+            comp = flat * (max(0.0, 1.0 - tau / max(v_norm, 1e-12)) if v_norm > 0 else 0.0)
+        elif mode == "l1_soft":
+            sd = np.maximum(np.std(nv, axis=0), 1e-8)
+            z_tau = _conformal_quantile(np.max(np.abs(nv) / sd[None, :], axis=1), alpha)
+            tau_vec = z_tau * sd
+            comp = np.sign(flat) * np.maximum(0.0, np.abs(flat) - tau_vec)
+            tau = float(np.mean(tau_vec))
+        else:
+            raise ValueError(f"Unknown mode={mode!r}")
+    elif se is not None:
+        se_flat = np.asarray(se, dtype=np.float64).ravel()
+        if len(se_flat) == 1:
+            se_flat = np.full(D, float(se_flat[0]), dtype=np.float64)
+        z_univ = math.sqrt(2.0 * math.log(max(2.0, float(D)) / max(alpha, 1e-6)))
+        if mode == "l2_ball":
+            tau = z_univ * float(np.linalg.norm(se_flat)) / math.sqrt(float(D))
+            v_norm = float(np.linalg.norm(flat))
+            comp = flat * (max(0.0, 1.0 - tau / max(v_norm, 1e-12)) if v_norm > 0 else 0.0)
+        elif mode == "l1_soft":
+            tau_vec = z_univ * se_flat
+            comp = np.sign(flat) * np.maximum(0.0, np.abs(flat) - tau_vec)
+            tau = float(np.mean(tau_vec))
+        else:
+            raise ValueError(f"Unknown mode={mode!r}")
+    else:
+        raise ValueError("Provide `null_values` or `se`.")
+    comp_arr = comp.reshape(orig_shape)
+    nz = np.abs(comp_arr) > 0.0
+    return dict(
+        compressed=comp_arr,
+        nonzero_mask=nz,
+        n_zeroed=int(D - np.sum(nz)),
+        n_nonzero=int(np.sum(nz)),
+        compression_ratio=round(float(np.sum(nz)) / float(D), 4),
+        tau=round(float(tau), 4),
+    )
+

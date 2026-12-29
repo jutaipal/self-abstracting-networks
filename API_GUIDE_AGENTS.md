@@ -7,6 +7,13 @@ This document is the exact machine-actionable specification for calling, extendi
 ## 1. Entry Points & Imports
 
 - **Unified facade (preferred):** `from self_abstractor_api import run_self_abstractor, StructurePrior, PRIOR_PRESETS, UnifiedAbstractionResult`
+- **Cross-thread guards, routers & diagnostics (exported from `self_abstractor_api`):**
+  - Law 2 / Phase 6 / Wall 5 Kraft: `kraft_warp_margin_bits`, `kraft_selection_bits`, `kraft_residual_selection_bits`, `effective_candidate_rank`
+  - Law 3 / Wall 4 Collision Router: `ZeroLabelCollisionRouter`
+  - Wall 2 Anytime Shift Gate: `UniversalVilleShiftGate`
+  - Wall 6 Spectral Complexity: `estimate_spectral_deff`
+  - Feature-Keeper Auto-Gate & Conformal Hypersphere: `PerLayerAutoAbstractionGate`, `measure_positional_coupling`, `hypersphere_denoise_1edit`, `compress_feature_hypersphere`
+- **Companion `autoseed_graph@main` hooks:** `layer_cake` (`null_mode="model_score"`, `layer_cake_fit_binary|multiclass|gaussian`, `hypersphere_compress=True`, `crystal_fluid_mdl_gate`) and `hierarchical_pwm.fit_hierarchical_pwm(..., mode="pwm"|"kmer", subtract=True|False)` (count-space background hypersphere subtraction).
 - **Direct generative engine:** `from adversarial_self_extraction import AdversarialSelfExtractor, ASEConfig, StructurePrior`
 - **Direct discriminative engine:** `from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor`
 - **Prior helpers:** `from adversarial_self_extraction.core.priors import StructurePrior, PriorController, resolve_ase_config, rank_proposals_with_prior, resolve_fqw_kwargs`
@@ -70,12 +77,15 @@ All fields are optional (`null` = `"auto"`, strict no-op):
 - Fields marked `declared_for_future` (such as `topology`, `n_scales`, `segmentation`) are strictly validated and serialized now so schemas remain stable, while transparently reporting that they do not yet mutate solver internals in that mode.
 - `confounder_structure` (`"composition"` / `"dinucleotide"` / `"none"`) is directly wired into `CausalFeatureKeeper.fit(..., init_confounder=...)` under `null_strategy="feature_keeper"` (pre-seeding protected lag-1 transitions into $Q_0$ for `"dinucleotide"`).
 - Optional Feature-Keeper & Layer-Cake kwargs on `run_self_abstractor(...)` (strictly no-op under defaults):
+  - `warp_gate: "fixed" | "kraft"` (default `"fixed"`, `warp_kraft_alpha=0.05`): Law-2 zero-val-peeking warp guard running internal warp recruitment on train-only CV and gating $K_{\text{out}} \in \{1, 2\}$ endpoints via `kraft_warp_margin_bits`.
+  - `gate_mode: "fixed" | "kraft" | "kraft_meff"` (default `"fixed"`, `kraft_alpha=0.05`): per-cycle anytime Telescoping Kraft (`"kraft"`) or non-double-counting participation-ratio effective-rank Kraft (`"kraft_meff"`, Phase 6 / Wall 5).
   - `null_strategy: "auto" | "static" | "feature_keeper"` (default `"auto"`).
   - `feature_keeper_alpha: float = 0.05` (internal `n_null=39`, telescoping Kraft round tax $\log_2(\ell(\ell+1))$).
   - `crystal_fluid_gate: bool = False` (1-bit Val-MDL switch + 4-bit quantized $\alpha$, 5-bit header).
   - `rebuild_samples: int = 0` (draws $x' \sim Q_{L^*}$ and logs `entropy_bits`, `rebuilt_fidelity`, `verbatim_copy_rate`, `individuality_surprisal`).
+  - `hypersphere_denoise: bool = False` (Val-MDL-gated conformal hypersphere noise-push-out compression on extracted Feature-Keeper weights).
 - In `adversarial_self_abstractor/proposer_router.py`, `run_mixed_self_abstraction(...)` accepts optional `"feature_keeper"` schedule tier (`run_feature_keeper_round`), `null_strategy="feature_keeper"`, and `feature_keeper_alpha=0.05`.
-- In `adversarial_self_abstractor/cli.py`, `_apply_cli_prior_and_ping_pong()` wires `--mode`, `--stage`, `--warp`, `--warp-type`, `--prior`, `--ping-pong`, `--null-strategy`, `--feature-keeper-alpha`, `--crystal-fluid-gate`, and `--rebuild-samples`, printing explicit `[cli-audit]` notices for any field unsupported by the DNA/DMS CLI backend.
+- In `adversarial_self_abstractor/cli.py`, `_apply_cli_prior_and_ping_pong()` wires `--mode`, `--stage`, `--warp`, `--warp-type`, `--warp-gate`, `--gate-mode`, `--prior`, `--ping-pong`, `--null-strategy`, `--feature-keeper-alpha`, `--crystal-fluid-gate`, `--hypersphere-denoise`, and `--rebuild-samples`, printing explicit `[cli-audit]` notices for any field unsupported by the DNA/DMS CLI backend.
 
 Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `literary_prose`, `metered_verse`, `genomic_regulatory`, `inference_online_cal`.
 
