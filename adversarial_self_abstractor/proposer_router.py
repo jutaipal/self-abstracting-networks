@@ -25,6 +25,7 @@ import torch.nn as nn
 
 from .algo_library_eki import build_algo_library_eki_priors
 from .eki import EKIPrior, evaluate_eki_prior
+from .feature_keeper import FeatureKeeperProposerBridge
 from .fqw_engine import FQWOperator, FQWSkeleton, discover_abstraction_fqw, fit_fqw_skeleton
 from .hierarchical_fqw import run_hierarchical_fqw_round
 from .minloop_san_solver import run_minloop_san_round
@@ -347,6 +348,82 @@ def run_eki_round(
     return best
 
 
+class _FeatureKeeperLinearResidual(nn.Module):
+    """Sparse linear residual module over features selected by `FeatureKeeperProposerBridge`."""
+
+    def __init__(self, feature_indices: list[int], weights: np.ndarray, bias: float, c_in: int, l_in: int):
+        super().__init__()
+        self.feature_indices = list(feature_indices)
+        self.c_in = int(c_in)
+        self.l_in = int(l_in)
+        self.register_buffer("w", torch.as_tensor(weights, dtype=torch.float32))
+        self.register_buffer("b", torch.tensor(float(bias), dtype=torch.float32))
+
+    def _extract_bank(self, X: torch.Tensor) -> torch.Tensor:
+        comp = X.mean(dim=2)  # (N, C)
+        flat = X.reshape(X.shape[0], -1)  # (N, C*L)
+        return torch.cat([comp, flat], dim=1)
+
+    def forward(self, X: torch.Tensor) -> torch.Tensor:
+        bank = self._extract_bank(X)
+        sel = bank[:, self.feature_indices]
+        return sel @ self.w + self.b
+
+
+def run_feature_keeper_round(
+    composed: ComposedAbstractionModel,
+    X_tr: torch.Tensor,
+    y_tr: torch.Tensor,
+    X_va: torch.Tensor,
+    y_va: torch.Tensor,
+    round_idx: int = 1,
+    alpha: float = 0.05,
+    top_k: int = 8,
+    seed: int = 0,
+) -> dict | None:
+    """Tier 0.5 (`feature_keeper`): exact O(N) conditional Feature-Keeper conformal screen
+    (`Y* = y_hat + perm(r)`) over composition + positional features. Returns None cleanly
+    when no candidate clears the conformal FWER + telescoping Kraft floor!"""
+    with torch.no_grad():
+        y_pred_tr = composed(X_tr).detach().cpu().numpy()
+        y_tr_np = y_tr.detach().cpu().numpy()
+        x_np = X_tr.detach().cpu().numpy()
+    N, C_in, L_in = x_np.shape
+    phi_comp = x_np.mean(axis=2)
+    phi_flat = x_np.reshape(N, -1)
+    Phi_tr = np.concatenate([phi_comp, phi_flat], axis=1).astype(np.float64)
+    names = [f"comp_c{c}" for c in range(C_in)] + [
+        f"c{c}_p{p}" for c in range(C_in) for p in range(L_in)
+    ]
+    bridge = FeatureKeeperProposerBridge(task="regression", n_null=39, alpha=float(alpha))
+    scr = bridge.screen_candidates(
+        y_tr_np, y_pred_tr, Phi_tr, feature_names=names,
+        round_idx=round_idx, top_k=top_k, seed=seed,
+    )
+    if scr["stopped"] or not scr["accepted_ids"]:
+        return None
+
+    ids = list(scr["accepted_ids"])
+    res_tr = y_tr_np - y_pred_tr
+    A = Phi_tr[:, ids]
+    A_aug = np.concatenate([A, np.ones((N, 1), dtype=np.float64)], axis=1)
+    reg = 1e-3 * np.eye(len(ids) + 1, dtype=np.float64)
+    reg[-1, -1] = 0.0
+    coef = np.linalg.solve(A_aug.T @ A_aug + reg, A_aug.T @ res_tr)
+    mod = _FeatureKeeperLinearResidual(ids, coef[:-1], float(coef[-1]), C_in, L_in).to(X_tr.device)
+    return {
+        "model": mod,
+        "k_eff": max(1, len(ids)),
+        "name": f"FeatureKeeper({len(ids)}f:{','.join(scr['accepted_names'][:3])})",
+        "source": "FEATURE_KEEPER",
+        "feature_keeper_meta": {
+            "accepted_names": list(scr["accepted_names"]),
+            "floor_bits": scr["floor_bits"],
+            "top_cmi_bits": scr["top_cmi_bits"],
+        },
+    }
+
+
 def run_mixed_self_abstraction(
     blackbox_fn,
     X_tr: torch.Tensor,
@@ -365,6 +442,8 @@ def run_mixed_self_abstraction(
     min_mdl_gain_bits: float = 0.02,
     max_round_seconds: float | None = None,
     compress_at_end: bool = True,
+    null_strategy: str = "auto",
+    feature_keeper_alpha: float = 0.05,
     seed: int = 0,
 ) -> dict:
     """Unified multi-round 3-scale self-abstraction supporting:
@@ -409,6 +488,11 @@ def run_mixed_self_abstraction(
 
         if tier == "simple":
             cand = run_simple_round(composed, X_tr, y_tr, X_va, y_va, weights_tr=w_adv_t, seed=seed + r_idx)
+        elif tier == "feature_keeper":
+            cand = run_feature_keeper_round(
+                composed, X_tr, y_tr, X_va, y_va,
+                round_idx=r_idx, alpha=float(feature_keeper_alpha), seed=seed + 19 * r_idx,
+            )
         elif tier == "fqw_jth":
             use_tier = "expanded" if (escalate_fqw_to_expanded and fqw_rounds_done >= 1) else fqw_tier
             cand = run_fqw_jth_round(
@@ -522,7 +606,7 @@ def run_mixed_self_abstraction(
                 )
         else:
             raise ValueError(
-                f"Unknown schedule tier={tier!r}; expected 'simple', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'eki', or 'algo_eki'"
+                f"Unknown schedule tier={tier!r}; expected 'simple', 'feature_keeper', 'fqw_jth', 'hierarchical_fqw', 'minloop_san', 'eki', or 'algo_eki'"
             )
 
         if cand is None and replace_cand is None and latent_cand_pack is None:
@@ -645,7 +729,25 @@ def run_mixed_self_abstraction(
                     improved = True
                     break
 
-    return {
+    fk_audit = None
+    if null_strategy == "feature_keeper":
+        with torch.no_grad():
+            y_pred_final = composed(X_tr).detach().cpu().numpy()
+            x_np_final = X_tr.detach().cpu().numpy()
+        phi_f = np.concatenate(
+            [x_np_final.mean(axis=2), x_np_final.reshape(len(x_np_final), -1)], axis=1
+        ).astype(np.float64)
+        fk_scr = FeatureKeeperProposerBridge(
+            task="regression", n_null=39, alpha=float(feature_keeper_alpha)
+        ).screen_candidates(y_tr_np, y_pred_final, phi_f, round_idx=len(schedule) + 1, seed=seed + 999)
+        fk_audit = {
+            "residual_stopped": bool(fk_scr["stopped"]),
+            "floor_bits": fk_scr["floor_bits"],
+            "top_residual_cmi_bits": fk_scr["top_cmi_bits"],
+            "n_remaining_candidates": len(fk_scr["accepted_ids"]),
+        }
+
+    out_dict = {
         "schedule": list(schedule),
         "fqw_tier": fqw_tier,
         "final_stats": cur_stats,
@@ -659,3 +761,6 @@ def run_mixed_self_abstraction(
         "history": history,
         "model": composed,
     }
+    if fk_audit is not None:
+        out_dict["feature_keeper_audit"] = fk_audit
+    return out_dict

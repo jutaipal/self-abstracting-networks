@@ -207,7 +207,7 @@ PRIOR_FIELD_STATUS: Dict[str, Dict[str, str]] = {
     "sparsity":                  {"generative": "wired", "combined": "wired", "discriminative": "wired", "hybrid": "wired", "inference": "declared_for_future"},
     "feature_tail_exponent":     {"generative": "wired", "combined": "wired", "discriminative": "declared_for_future", "hybrid": "wired", "inference": "declared_for_future"},
     "regime_heterogeneity":      {"generative": "wired", "combined": "wired", "discriminative": "declared_for_future", "hybrid": "wired", "inference": "declared_for_future"},
-    "confounder_structure":      {"generative": "declared_for_future", "combined": "declared_for_future", "discriminative": "declared_for_future", "hybrid": "declared_for_future", "inference": "declared_for_future"},
+    "confounder_structure":      {"generative": "wired", "combined": "wired", "discriminative": "wired", "hybrid": "wired", "inference": "declared_for_future"},
     "measurement_link":          {"generative": "declared_for_future", "combined": "declared_for_future", "discriminative": "wired", "hybrid": "wired", "inference": "declared_for_future"},
 }
 
@@ -804,4 +804,18 @@ WARP_SCALE_TABLE: List[Dict[str, Any]] = [
     {"warp": "7-10", "regime": "strong", "monotone_mdl": True, "effect": "Wide compound pool (top-10..12), broad version space, forced critic escalation"},
     {"warp": 11, "regime": "DESTRUCTIVE_TUNNEL", "monotone_mdl": False, "effect": "Evicts up to 50% of entrenched error-correlated rules, tunnels uphill across MDL ridges (<=18b), top-16 proactive compound jumps; snapshots pre_warp_checkpoint"},
 ]
+
+VALID_NULL_STRATEGIES: Tuple[str, ...] = ("auto", "static", "feature_keeper")
+
+
+def normalize_null_strategy(null_strategy: Optional[str]) -> str:
+    """Validate and normalize `null_strategy` ('auto' | 'static' | 'feature_keeper')."""
+    if null_strategy is None:
+        return "auto"
+    s = str(null_strategy).strip().lower()
+    if s not in VALID_NULL_STRATEGIES:
+        raise ValueError(
+            f"Unknown null_strategy={null_strategy!r}; expected one of {VALID_NULL_STRATEGIES}"
+        )
+    return s
 

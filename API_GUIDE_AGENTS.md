@@ -17,7 +17,7 @@ This document is the exact machine-actionable specification for calling, extendi
 
 | `mode` | Required Arguments | Underlying Engine | Outputs in `UnifiedAbstractionResult` |
 |---|---|---|---|
-| `"generative"` | `adapter`, `train_samples`, `val_samples` | `AdversarialSelfExtractor` | `backend_result: ASEResult`, `rules: List[Rule]`, `summary_metrics` (`val_nll_bits`, `val_mdl_bits`, `model_bits`, `final_disc_val_auc`, `stop_reason`, `lifecycle_counts`) |
+| `"generative"` | `adapter`, `train_samples`, `val_samples` *(or `train_samples` alone when `null_strategy="feature_keeper"`)* | `AdversarialSelfExtractor` *(or `CausalFeatureKeeper` / `MaxEntFeatureKeeper`)* | `backend_result: ASEResult` (or Feature-Keeper dict + optional `rebuilt_samples`), `rules: List[Rule]`, `summary_metrics` (`val_nll_bits`, `val_mdl_bits`, `stop_reason`, plus `entropy_bits`/`rebuilt_fidelity`/`verbatim_copy_rate`/`individuality_surprisal` when `rebuild_samples > 0`) |
 | `"discriminative"` | `f_ai`, `X_train`, `y_train`, `X_val`, `y_val` | `UnifiedFQWSelfAbstractor` | `backend_result: {"engine", "fit_output"}`, `rules: List[Rule]`, `summary_metrics` (`n_operators`, `val_r2`, `val_mdl_bits`, `geometry_profile`) |
 | `"hybrid"` | Union of `"generative"` + `"discriminative"` | Both engines sequentially | Combined `rules`, nested `summary_metrics["generative" | "discriminative"]` |
 | `"combined"` | `adapter`, `train_samples`, `val_samples` (+ optional `adversary_levels=(0,1,2)`, optional `f_ai`+`X/y`) | `AdversarialSelfExtractor` w/ `EnsembleDiscriminator` (+ optional `UnifiedFQWSelfAbstractor`) | `summary_metrics["per_adversary_auc"]` (per-critic AUC breakdown), `rules`, `warp_events` |
@@ -58,7 +58,7 @@ All fields are optional (`null` = `"auto"`, strict no-op):
   "sparsity": "float in (0.0, 1.0] (expected active-mechanism fraction) | null",
   "feature_tail_exponent": "float > 0 (power-law tail exponent alpha; <=2.0 heavy rare tail) | null",
   "regime_heterogeneity": "stationary | mixture | nonstationary | null",
-  "confounder_structure": "none | composition | dinucleotide | length | batch | null  [declared_for_future]",
+  "confounder_structure": "none | composition | dinucleotide | length | batch | null  [wired in Feature-Keeper Q_0]",
   "measurement_link": "linear | log | boltzmann | binary | null",
   "prior_mode": "soft | strict",
   "prior_strength": 1.0
@@ -67,8 +67,15 @@ All fields are optional (`null` = `"auto"`, strict no-op):
 
 **Wiring Transparency Contract (`PRIOR_FIELD_STATUS`):**
 - Every run with a non-empty `prior` automatically emits `res.summary_metrics["prior_wiring_audit"] = {"wired": [...], "unwired": [...]}` (and `python3 -m self_abstractor_api --show-prior-status` prints the full matrix).
-- Fields marked `declared_for_future` (such as `confounder_structure`, `topology`, `n_scales`) are strictly validated and serialized now so schemas remain stable, while transparently reporting that they do not yet mutate solver internals in that mode.
-- In `adversarial_self_abstractor/cli.py`, `_apply_cli_prior_and_ping_pong()` wires `--mode`, `--stage`, `--warp`, `--warp-type`, `--prior`, and `--ping-pong` into real CLI parameters and prints explicit `[cli-audit]` notices for any field unsupported by the DNA/DMS CLI backend.
+- Fields marked `declared_for_future` (such as `topology`, `n_scales`, `segmentation`) are strictly validated and serialized now so schemas remain stable, while transparently reporting that they do not yet mutate solver internals in that mode.
+- `confounder_structure` (`"composition"` / `"dinucleotide"` / `"none"`) is directly wired into `CausalFeatureKeeper.fit(..., init_confounder=...)` under `null_strategy="feature_keeper"` (pre-seeding protected lag-1 transitions into $Q_0$ for `"dinucleotide"`).
+- Optional Feature-Keeper & Layer-Cake kwargs on `run_self_abstractor(...)` (strictly no-op under defaults):
+  - `null_strategy: "auto" | "static" | "feature_keeper"` (default `"auto"`).
+  - `feature_keeper_alpha: float = 0.05` (internal `n_null=39`, telescoping Kraft round tax $\log_2(\ell(\ell+1))$).
+  - `crystal_fluid_gate: bool = False` (1-bit Val-MDL switch + 4-bit quantized $\alpha$, 5-bit header).
+  - `rebuild_samples: int = 0` (draws $x' \sim Q_{L^*}$ and logs `entropy_bits`, `rebuilt_fidelity`, `verbatim_copy_rate`, `individuality_surprisal`).
+- In `adversarial_self_abstractor/proposer_router.py`, `run_mixed_self_abstraction(...)` accepts optional `"feature_keeper"` schedule tier (`run_feature_keeper_round`), `null_strategy="feature_keeper"`, and `feature_keeper_alpha=0.05`.
+- In `adversarial_self_abstractor/cli.py`, `_apply_cli_prior_and_ping_pong()` wires `--mode`, `--stage`, `--warp`, `--warp-type`, `--prior`, `--ping-pong`, `--null-strategy`, `--feature-keeper-alpha`, `--crystal-fluid-gate`, and `--rebuild-samples`, printing explicit `[cli-audit]` notices for any field unsupported by the DNA/DMS CLI backend.
 
 Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `literary_prose`, `metered_verse`, `genomic_regulatory`, `inference_online_cal`.
 

@@ -40,10 +40,12 @@ from adversarial_self_extraction.core.priors import (
     PriorController,
     SearchSchedule,
     StructurePrior,
+    VALID_NULL_STRATEGIES,
     VALID_STAGES,
     VALID_WARP_TYPES,
     WARP_SCALE_TABLE,
     apply_stage_warp_to_fqw,
+    normalize_null_strategy,
     normalize_stage,
     normalize_warp,
     normalize_warp_type,
@@ -135,6 +137,7 @@ class UnifiedAbstractionResult:
     prior_relaxation_events: List[Dict[str, Any]] = field(default_factory=list)
     warp_events: List[Dict[str, Any]] = field(default_factory=list)
     pre_warp_checkpoint: Optional[Any] = None
+    null_strategy: str = "auto"
     wall_seconds: float = 0.0
 
     def to_summary_dict(self) -> Dict[str, Any]:
@@ -143,6 +146,7 @@ class UnifiedAbstractionResult:
             "stage": self.stage,
             "warp": self.warp,
             "warp_type": self.warp_type,
+            "null_strategy": self.null_strategy,
             "resolved_prior": self.resolved_prior,
             "ping_pong_setting": self.ping_pong_setting,
             "ping_pong_executed": self.ping_pong_executed,
@@ -162,12 +166,14 @@ def _infer_mode(
     f_ai: Optional[Callable],
     y_train: Optional[Any],
     draft_generator: Optional[Callable],
+    train_samples: Optional[Sequence[Any]] = None,
+    null_strategy: str = "auto",
 ) -> str:
     if mode != "auto":
         if mode not in ("generative", "discriminative", "hybrid", "combined", "inference"):
             raise ValueError(f"Unknown mode={mode!r}; expected one of auto|generative|discriminative|hybrid|combined|inference")
         return mode
-    has_gen = adapter is not None
+    has_gen = (adapter is not None) or (null_strategy == "feature_keeper" and train_samples is not None)
     has_disc = (f_ai is not None) or (y_train is not None)
     has_inf = draft_generator is not None
     if has_gen and has_disc:
@@ -179,8 +185,8 @@ def _infer_mode(
     if has_gen:
         return "generative"
     raise ValueError(
-        "Cannot infer mode='auto': provide `adapter` (generative), `f_ai`+`X_train` (discriminative), "
-        "both (hybrid), or `draft_generator`+`target_samples` (inference)."
+        "Cannot infer mode='auto': provide `adapter` (generative), `train_samples` with `null_strategy='feature_keeper'`, "
+        "`f_ai`+`X_train` (discriminative), both (hybrid), or `draft_generator`+`target_samples` (inference)."
     )
 
 
@@ -337,6 +343,274 @@ def _run_inference_mode(
     return artifact, len(round_history), metrics
 
 
+def _is_binary_matrix(samples: Any) -> bool:
+    """Return True iff `samples` is a 2D binary {0, 1}^{N x d} matrix suitable for MaxEntFeatureKeeper (d <= 14)."""
+    if isinstance(samples, np.ndarray) and samples.ndim == 2 and 1 <= samples.shape[1] <= 14:
+        if np.issubdtype(samples.dtype, np.number):
+            uniq = np.unique(samples)
+            return len(uniq) <= 2 and all(float(u) in (0.0, 1.0) for u in uniq)
+    return False
+
+
+def _encode_sequence_corpus(
+    train_samples: Sequence[Any],
+    val_samples: Optional[Sequence[Any]] = None,
+) -> Tuple[List[np.ndarray], Optional[List[np.ndarray]], int, List[str]]:
+    """Convert integer arrays or string/token sequences into integer numpy arrays + token vocabulary."""
+    first = train_samples[0]
+    if isinstance(first, np.ndarray) and np.issubdtype(first.dtype, np.integer):
+        tr = [np.asarray(s, dtype=np.int64) for s in train_samples]
+        va = None if val_samples is None else [np.asarray(s, dtype=np.int64) for s in val_samples]
+        mx = max(int(np.max(s)) for s in tr if len(s) > 0)
+        if va:
+            mx = max(mx, max(int(np.max(s)) for s in va if len(s) > 0))
+        V = mx + 1
+        return tr, va, V, [str(i) for i in range(V)]
+    if isinstance(first, (list, tuple)) and len(first) > 0 and isinstance(first[0], (int, np.integer)):
+        tr = [np.asarray(s, dtype=np.int64) for s in train_samples]
+        va = None if val_samples is None else [np.asarray(s, dtype=np.int64) for s in val_samples]
+        mx = max(int(np.max(s)) for s in tr if len(s) > 0)
+        if va:
+            mx = max(mx, max(int(np.max(s)) for s in va if len(s) > 0))
+        V = mx + 1
+        return tr, va, V, [str(i) for i in range(V)]
+
+    # String or arbitrary hashable token sequences
+    def _as_toks(s: Any) -> List[Any]:
+        return list(s) if isinstance(s, str) else list(s)
+
+    vocab_set = set()
+    tr_raw = [_as_toks(s) for s in train_samples]
+    va_raw = None if val_samples is None else [_as_toks(s) for s in val_samples]
+    for s in tr_raw:
+        vocab_set.update(s)
+    if va_raw:
+        for s in va_raw:
+            vocab_set.update(s)
+    tok_names = sorted(vocab_set, key=lambda x: str(x))
+    t2i = {t: i for i, t in enumerate(tok_names)}
+    tr = [np.array([t2i[t] for t in s], dtype=np.int64) for s in tr_raw]
+    va = None if va_raw is None else [np.array([t2i[t] for t in s], dtype=np.int64) for s in va_raw]
+    return tr, va, len(tok_names), [str(t) for t in tok_names]
+
+
+def _eval_crystal_fluid_gate(
+    crystal_val: np.ndarray,
+    fluid_val: np.ndarray,
+    y_val: np.ndarray,
+    switch_overhead_bits: float = 1.0,
+    alpha_grid: Sequence[float] = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0),
+) -> Dict[str, Any]:
+    """1-bit Val-MDL Crystal vs. Crystal+Fluid switch (plus 4-bit quantized alpha = 5-bit header).
+
+    Uses `autoseed_graph.crystal_fluid_mdl_gate` directly for binary labels when available, and
+    the exact Gaussian Val-MDL analog (N/2 * log2(MSE_crystal / MSE_blend) - 5.0 bits) for regression.
+    """
+    c = np.asarray(crystal_val, dtype=np.float64).ravel()
+    f = np.asarray(fluid_val, dtype=np.float64).ravel()
+    y = np.asarray(y_val, dtype=np.float64).ravel()
+    uniq = np.unique(y)
+    is_binary = len(uniq) <= 2 and all(float(u) in (0.0, 1.0) for u in uniq)
+
+    if is_binary:
+        try:
+            from autoseed_graph import crystal_fluid_mdl_gate
+            return dict(crystal_fluid_mdl_gate(c, f, y, switch_overhead_bits=switch_overhead_bits, alpha_grid=alpha_grid))
+        except Exception:
+            pass
+        def _bin_nll_bits(lg: np.ndarray) -> float:
+            return float(np.sum(np.logaddexp(0.0, lg) - y * lg)) / math.log(2.0)
+        crys_bits = _bin_nll_bits(c)
+        best_bits, best_alpha = crys_bits, 0.0
+        for a in alpha_grid:
+            b = _bin_nll_bits((1.0 - float(a)) * c + float(a) * f)
+            if b < best_bits:
+                best_bits, best_alpha = b, float(a)
+        alpha_bits = math.ceil(math.log2(max(2, len(alpha_grid))))
+        net_gain = (crys_bits - best_bits) - (switch_overhead_bits + alpha_bits)
+        use_fluid = bool(net_gain > 0.0 and best_alpha > 0.0)
+        return dict(
+            task="binary",
+            use_fluid=use_fluid,
+            alpha=best_alpha if use_fluid else 0.0,
+            crystal_val_bits=round(crys_bits, 2),
+            blend_val_bits=round(best_bits, 2),
+            net_val_mdl_gain_bits=round(net_gain, 2),
+        )
+
+    # Exact Gaussian Val-MDL gate with identical 1-bit switch + 4-bit quantized alpha header
+    N = max(1, len(y))
+    mse_crys = max(float(np.mean((y - c) ** 2)), 1e-12)
+    best_mse, best_alpha = mse_crys, 0.0
+    for a in alpha_grid:
+        blend = (1.0 - float(a)) * c + float(a) * f
+        mse_b = max(float(np.mean((y - blend) ** 2)), 1e-12)
+        if mse_b < best_mse:
+            best_mse, best_alpha = mse_b, float(a)
+    alpha_bits = math.ceil(math.log2(max(2, len(alpha_grid))))
+    raw_gain_bits = 0.5 * float(N) * math.log2(mse_crys / best_mse)
+    net_gain = raw_gain_bits - (switch_overhead_bits + alpha_bits)
+    use_fluid = bool(net_gain > 0.0 and best_alpha > 0.0)
+    return dict(
+        task="regression",
+        use_fluid=use_fluid,
+        alpha=best_alpha if use_fluid else 0.0,
+        crystal_val_mse=round(mse_crys, 6),
+        blend_val_mse=round(best_mse, 6),
+        net_val_mdl_gain_bits=round(net_gain, 2),
+    )
+
+
+def _run_generative_feature_keeper(
+    *,
+    train_samples: Sequence[Any],
+    val_samples: Optional[Sequence[Any]],
+    prior: Optional[StructurePrior],
+    ping_pong: Union[str, int],
+    feature_keeper_alpha: float,
+    rebuild_samples: int,
+    seed: int,
+) -> Tuple[List[Rule], Dict[str, Any], Dict[str, Any], int]:
+    """Run adapter-free generative Feature-Keeper (`MaxEntFeatureKeeper` or `CausalFeatureKeeper`)."""
+    from adversarial_self_abstractor.feature_keeper import CausalFeatureKeeper, MaxEntFeatureKeeper
+
+    if _is_binary_matrix(train_samples):
+        Z_tr = np.asarray(train_samples, dtype=np.float64)
+        Z_va = None if val_samples is None else np.asarray(val_samples, dtype=np.float64)
+        max_order = 2
+        if prior is not None and prior.interaction_order is not None:
+            max_order = max(1, min(3, int(prior.interaction_order)))
+        max_layers = 6 if ping_pong == "auto" else max(1, int(ping_pong)) if int(ping_pong) > 0 else 1
+        fk = MaxEntFeatureKeeper(d=Z_tr.shape[1], max_order=max_order)
+        fk.fit(
+            Z_tr, Z_va=Z_va, max_layers=max_layers, n_null=39,
+            alpha=float(feature_keeper_alpha), seed=seed,
+        )
+        rules = [
+            Rule(
+                rule_id=f"fk_maxent:{fk.feat_names[fid]}",
+                kind="feature_keeper_maxent",
+                description=f"MaxEnt Feature-Keeper {fk.feat_names[fid]} (theta={float(th):+.3f})",
+                spec={"feature_id": int(fid), "tuple": list(fk.feat_tuples[fid])},
+                polarity=+1 if float(th) >= 0.0 else -1,
+                code_bits=2.0,
+                weight=float(th),
+                param_bits=4.0,
+                lifecycle_op="feature_keeper_peel",
+            )
+            for fid, th in zip(fk.active_ids, fk.theta)
+        ]
+        metrics: Dict[str, Any] = {
+            "engine": "MaxEntFeatureKeeper",
+            "stop_reason": fk.stop_reason,
+            "n_layers": len(fk.history),
+            "n_rules": len(rules),
+            "entropy_bits": round(fk.entropy_bits(), 4),
+            "train_nll_bits": round(fk.nll_bits_per_sample(Z_tr), 4),
+            "val_nll_bits": round(fk.nll_bits_per_sample(Z_va), 4) if Z_va is not None else None,
+        }
+        backend: Dict[str, Any] = {"engine": fk, "history": fk.history}
+        if rebuild_samples > 0:
+            Z_reb = fk.rebuild(n_samples=int(rebuild_samples), seed=seed + 101)
+            mu_tr = fk.eval_features(Z_tr).mean(axis=0)
+            mu_reb = fk.eval_features(Z_reb).mean(axis=0)
+            if np.std(mu_tr) > 1e-9 and np.std(mu_reb) > 1e-9:
+                fid_r = float(np.corrcoef(mu_tr, mu_reb)[0, 1])
+            else:
+                fid_r = 1.0
+            tr_set = {tuple(row.astype(int)) for row in Z_tr}
+            copy_rate = float(np.mean([tuple(row.astype(int)) in tr_set for row in Z_reb]))
+            probe = Z_va if Z_va is not None else Z_tr[: min(32, len(Z_tr))]
+            ind_scores = [fk.score_individuality(probe[i])["individuality_excess_bits"] for i in range(min(32, len(probe)))]
+            metrics["rebuilt_fidelity"] = round(fid_r, 4)
+            metrics["verbatim_copy_rate"] = round(copy_rate, 4)
+            metrics["individuality_surprisal"] = round(float(np.mean(ind_scores)), 4)
+            backend["rebuilt_samples"] = Z_reb
+        return rules, metrics, backend, len(fk.history)
+
+    # 1D sequence corpus -> CausalFeatureKeeper (exact O(N), Z=1)
+    seqs_tr, seqs_va, V, tok_names = _encode_sequence_corpus(train_samples, val_samples)
+    single_lags: Tuple[int, ...] = (1, 2, 3, 4, 6, 8)
+    pair_lags: Tuple[Tuple[int, int], ...] = ((1, 2), (1, 3), (2, 3), (1, 4), (3, 6))
+    if prior is not None and prior.locality_radius is not None:
+        rad = max(1, int(prior.locality_radius))
+        single_lags = tuple(d for d in single_lags if d <= rad) or (1,)
+        pair_lags = tuple((a, b) for a, b in pair_lags if max(a, b) <= rad)
+    if prior is not None and prior.interaction_order is not None and int(prior.interaction_order) == 1:
+        pair_lags = ()
+
+    init_confounder = "composition"
+    if prior is not None and prior.confounder_structure in ("composition", "dinucleotide", "none"):
+        init_confounder = str(prior.confounder_structure)
+
+    max_layers = 12 if ping_pong == "auto" else max(1, int(ping_pong)) if int(ping_pong) > 0 else 1
+    cfk = CausalFeatureKeeper(
+        vocab_size=V, token_names=tok_names,
+        single_lags=single_lags, pair_lags=pair_lags,
+    )
+    cfk.fit(
+        seqs_tr, seqs_va=seqs_va, max_layers=max_layers, n_null=39,
+        alpha=float(feature_keeper_alpha), init_confounder=init_confounder, seed=seed,
+    )
+    rules = [
+        Rule(
+            rule_id=f"fk_causal:{r.name}",
+            kind="feature_keeper_confounder" if r.name.startswith("confounder:") else "feature_keeper_causal",
+            description=f"Causal Feature-Keeper {r.name} (w={float(w_j):+.3f})",
+            spec={"conds": [list(c) for c in r.conds], "target": int(r.target)},
+            polarity=+1 if float(w_j) >= 0.0 else -1,
+            code_bits=float(r.cost_bits),
+            weight=float(w_j),
+            param_bits=4.0,
+            lifecycle_op="feature_keeper_confounder" if r.name.startswith("confounder:") else "feature_keeper_peel",
+        )
+        for r, w_j in zip(cfk.rules, cfk.weights)
+    ]
+    metrics = {
+        "engine": "CausalFeatureKeeper",
+        "init_confounder": init_confounder,
+        "stop_reason": cfk.stop_reason,
+        "n_layers": len(cfk.history),
+        "n_rules": len(rules),
+        "n_discovered_rules": sum(1 for r in cfk.rules if not r.name.startswith("confounder:")),
+        "entropy_bits": round(cfk.conditional_entropy_bits(seqs_tr), 4),
+        "train_nll_bits": round(cfk.nll_bits_per_symbol(seqs_tr), 4),
+        "val_nll_bits": round(cfk.nll_bits_per_symbol(seqs_va), 4) if seqs_va is not None else None,
+    }
+    backend = {"engine": cfk, "history": cfk.history}
+    if rebuild_samples > 0:
+        reb_len = int(round(float(np.median([len(s) for s in seqs_tr]))))
+        reb_seqs = cfk.rebuild(n_samples=int(rebuild_samples), length=max(cfk.max_lag + 2, reb_len), seed=seed + 101)
+        # 2-gram moment fidelity
+        def _bigram_vec(corpus: Sequence[np.ndarray]) -> np.ndarray:
+            v = np.zeros(V * V, dtype=np.float64)
+            for s in corpus:
+                if len(s) >= 2:
+                    codes = s[:-1] * V + s[1:]
+                    v += np.bincount(codes, minlength=V * V)
+            return v / max(float(v.sum()), 1.0)
+        b_tr = _bigram_vec(seqs_tr)
+        b_reb = _bigram_vec(reb_seqs)
+        fid_r = float(np.corrcoef(b_tr, b_reb)[0, 1]) if (np.std(b_tr) > 1e-9 and np.std(b_reb) > 1e-9) else 1.0
+        # Verbatim window copy rate (min(12, seq_len))
+        win = min(12, reb_len)
+        tr_wins = {tuple(s[i : i + win]) for s in seqs_tr for i in range(max(0, len(s) - win + 1))}
+        n_w, n_copy = 0, 0
+        for s in reb_seqs:
+            for i in range(max(0, len(s) - win + 1)):
+                n_w += 1
+                if tuple(s[i : i + win]) in tr_wins:
+                    n_copy += 1
+        copy_rate = float(n_copy) / float(max(n_w, 1))
+        probe_seqs = seqs_va if seqs_va is not None else seqs_tr[: min(16, len(seqs_tr))]
+        ind_vals = [cfk.score_individuality(s)["individuality_surprisal_bits"] for s in probe_seqs[:16]]
+        metrics["rebuilt_fidelity"] = round(fid_r, 4)
+        metrics["verbatim_copy_rate"] = round(copy_rate, 4)
+        metrics["individuality_surprisal"] = round(float(np.mean(ind_vals)), 4)
+        backend["rebuilt_samples"] = reb_seqs
+    return rules, metrics, backend, len(cfk.history)
+
+
 def run_self_abstractor(
     *,
     mode: AbstractionMode = "auto",
@@ -346,7 +620,11 @@ def run_self_abstractor(
     prior: Optional[Union[StructurePrior, str, Path, Dict[str, Any]]] = None,
     ping_pong: Union[str, int] = "auto",
     polish_steps: int = 0,
-    # Generative / Combined mode inputs (`AdversarialSelfExtractor`):
+    null_strategy: str = "auto",
+    feature_keeper_alpha: float = 0.05,
+    crystal_fluid_gate: bool = False,
+    rebuild_samples: int = 0,
+    # Generative / Combined mode inputs (`AdversarialSelfExtractor` or `FeatureKeeper`):
     adapter: Optional[DomainAdapter] = None,
     train_samples: Optional[Sequence[Any]] = None,
     val_samples: Optional[Sequence[Any]] = None,
@@ -378,8 +656,46 @@ def run_self_abstractor(
     norm_stage = normalize_stage(stage)
     norm_warp = normalize_warp(warp)
     norm_warp_type = normalize_warp_type(warp_type)
+    norm_null = normalize_null_strategy(null_strategy)
+    if not (0.0 < float(feature_keeper_alpha) < 1.0):
+        raise ValueError(f"feature_keeper_alpha must be in (0, 1), got {feature_keeper_alpha}")
+    if int(rebuild_samples) < 0:
+        raise ValueError(f"rebuild_samples must be >= 0, got {rebuild_samples}")
     resolved_prior = StructurePrior.from_spec(prior)
-    resolved_mode = _infer_mode(mode, adapter, f_ai, y_train, draft_generator)
+    resolved_mode = _infer_mode(
+        mode, adapter, f_ai, y_train, draft_generator,
+        train_samples=train_samples, null_strategy=norm_null,
+    )
+
+    if resolved_mode == "generative" and norm_null == "feature_keeper" and adapter is None:
+        if train_samples is None:
+            raise ValueError("mode='generative' with null_strategy='feature_keeper' requires `train_samples`.")
+        rules, metrics, backend, n_layers = _run_generative_feature_keeper(
+            train_samples=train_samples,
+            val_samples=val_samples,
+            prior=resolved_prior,
+            ping_pong=ping_pong,
+            feature_keeper_alpha=float(feature_keeper_alpha),
+            rebuild_samples=int(rebuild_samples),
+            seed=seed,
+        )
+        if resolved_prior is not None:
+            metrics["prior_wiring_audit"] = resolved_prior.audit_wiring("generative")
+        return UnifiedAbstractionResult(
+            mode="generative",
+            stage=norm_stage,
+            warp=norm_warp,
+            warp_type=norm_warp_type,
+            resolved_prior=resolved_prior.to_dict() if resolved_prior else None,
+            ping_pong_setting=ping_pong,
+            ping_pong_executed=n_layers,
+            polish_steps=0,
+            rules=rules,
+            summary_metrics=metrics,
+            backend_result=backend,
+            null_strategy=norm_null,
+            wall_seconds=time.perf_counter() - t0,
+        )
 
     if resolved_mode in ("generative", "combined"):
         if adapter is None or train_samples is None or val_samples is None:
@@ -436,6 +752,8 @@ def run_self_abstractor(
             disc_out = run_self_abstractor(
                 mode="discriminative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type,
                 prior=resolved_prior, ping_pong=ping_pong,
+                null_strategy=norm_null, feature_keeper_alpha=feature_keeper_alpha,
+                crystal_fluid_gate=crystal_fluid_gate,
                 f_ai=f_ai, X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val,
                 X_test=X_test, y_test=y_test, fqw_kwargs=fqw_kwargs, seed=seed, verbose=verbose,
             )
@@ -454,6 +772,7 @@ def run_self_abstractor(
                 prior_relaxation_events=list(res.prior_relaxation_events),
                 warp_events=list(res.warp_events),
                 pre_warp_checkpoint=res.pre_warp_checkpoint,
+                null_strategy=norm_null,
                 wall_seconds=time.perf_counter() - t0,
             )
 
@@ -472,6 +791,7 @@ def run_self_abstractor(
             prior_relaxation_events=list(res.prior_relaxation_events),
             warp_events=list(res.warp_events),
             pre_warp_checkpoint=res.pre_warp_checkpoint,
+            null_strategy=norm_null,
             wall_seconds=time.perf_counter() - t0,
         )
 
@@ -531,6 +851,48 @@ def run_self_abstractor(
             "val_mdl_bits": fqw_res.get("val_mdl_bits", fqw_res.get("final_val", {}).get("mdl_total_bits")),
             "geometry_profile": abs_engine.geometry_profile,
         }
+        if norm_null == "feature_keeper" or crystal_fluid_gate:
+            ev_fk = abs_engine._score_library(
+                abs_engine.library, x_tr_t, y_tr_np, x_va_t, y_va_np, y_tr_np.shape[1], {}, {}
+            )
+            crys_tr = np.asarray(ev_fk["p_tr"], dtype=np.float64)
+            crys_va = np.asarray(ev_fk["p_va"], dtype=np.float64)
+
+        if norm_null == "feature_keeper":
+            from adversarial_self_abstractor.feature_keeper import FeatureKeeperProposerBridge
+
+            y_tr_1d = y_tr_np.mean(axis=1) if y_tr_np.ndim > 1 else y_tr_np
+            uniq_y = np.unique(y_tr_1d)
+            fk_task = "binary" if (len(uniq_y) <= 2 and all(float(u) in (0.0, 1.0) for u in uniq_y)) else "regression"
+            crys_tr_1d = crys_tr.mean(axis=1) if crys_tr.ndim > 1 else crys_tr
+            x_tr_np = x_tr_t.detach().cpu().numpy()
+            if x_tr_np.ndim == 3:
+                # Compact candidate bank: global channel composition + per-position channel activations
+                phi_comp = x_tr_np.mean(axis=2)  # (N, C)
+                phi_flat = x_tr_np.reshape(len(x_tr_np), -1)  # (N, C*L)
+                Phi_tr = np.concatenate([phi_comp, phi_flat], axis=1)
+                f_names = [f"comp_c{c}" for c in range(x_tr_np.shape[1])] + [
+                    f"c{c}_p{p}" for c in range(x_tr_np.shape[1]) for p in range(x_tr_np.shape[2])
+                ]
+            else:
+                Phi_tr = x_tr_np.reshape(len(x_tr_np), -1)
+                f_names = [f"f{i}" for i in range(Phi_tr.shape[1])]
+            bridge = FeatureKeeperProposerBridge(task=fk_task, n_null=39, alpha=float(feature_keeper_alpha))
+            fk_gate = bridge.screen_candidates(
+                y_tr_1d, crys_tr_1d, Phi_tr, feature_names=f_names, round_idx=1, seed=seed,
+            )
+            metrics["feature_keeper_gate"] = {
+                "task": fk_task,
+                "alpha": float(feature_keeper_alpha),
+                "residual_stopped": bool(fk_gate["stopped"]),
+                "floor_bits": fk_gate["floor_bits"],
+                "top_residual_cmi_bits": fk_gate["top_cmi_bits"],
+                "remaining_candidates": list(fk_gate["accepted_names"][:8]),
+            }
+        if crystal_fluid_gate:
+            with torch.no_grad():
+                fluid_va = f_ai_eff(x_va_t).detach().cpu().numpy()
+            metrics["crystal_fluid_gate"] = _eval_crystal_fluid_gate(crys_va, fluid_va, y_va_np)
         if resolved_prior is not None:
             metrics["prior_wiring_audit"] = resolved_prior.audit_wiring("discriminative")
         return UnifiedAbstractionResult(
@@ -545,17 +907,24 @@ def run_self_abstractor(
             rules=rules,
             summary_metrics=metrics,
             backend_result={"engine": abs_engine, "fit_output": fqw_res},
+            null_strategy=norm_null,
             wall_seconds=time.perf_counter() - t0,
         )
 
     if resolved_mode == "hybrid":
         gen_out = run_self_abstractor(
-            mode="generative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type, prior=resolved_prior, ping_pong=ping_pong,
+            mode="generative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type,
+            prior=resolved_prior, ping_pong=ping_pong,
+            null_strategy=norm_null, feature_keeper_alpha=feature_keeper_alpha,
+            rebuild_samples=rebuild_samples,
             adapter=adapter, train_samples=train_samples, val_samples=val_samples,
             initial_model=initial_model, ase_config=ase_config, seed=seed, verbose=verbose,
         )
         disc_out = run_self_abstractor(
-            mode="discriminative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type, prior=resolved_prior, ping_pong=ping_pong,
+            mode="discriminative", stage=norm_stage, warp=norm_warp, warp_type=norm_warp_type,
+            prior=resolved_prior, ping_pong=ping_pong,
+            null_strategy=norm_null, feature_keeper_alpha=feature_keeper_alpha,
+            crystal_fluid_gate=crystal_fluid_gate,
             f_ai=f_ai, X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val,
             X_test=X_test, y_test=y_test, fqw_kwargs=fqw_kwargs, seed=seed, verbose=verbose,
         )
@@ -574,6 +943,7 @@ def run_self_abstractor(
             prior_relaxation_events=gen_out.prior_relaxation_events,
             warp_events=gen_out.warp_events,
             pre_warp_checkpoint=gen_out.pre_warp_checkpoint,
+            null_strategy=norm_null,
             wall_seconds=time.perf_counter() - t0,
         )
 
@@ -609,6 +979,7 @@ def run_self_abstractor(
         rules=artifact.to_rules(),
         summary_metrics=inf_metrics,
         backend_result=artifact,
+        null_strategy=norm_null,
         wall_seconds=time.perf_counter() - t0,
     )
 
@@ -648,6 +1019,7 @@ __all__ = [
     "SearchSchedule",
     "StructurePrior",
     "UnifiedAbstractionResult",
+    "VALID_NULL_STRATEGIES",
     "VALID_STAGES",
     "VALID_WARP_TYPES",
     "WARP_SCALE_TABLE",

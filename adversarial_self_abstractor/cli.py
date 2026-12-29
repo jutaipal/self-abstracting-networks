@@ -210,6 +210,7 @@ def _apply_cli_prior_and_ping_pong(args):
     Explicitly reports any prior fields not yet wired in the CLI DNA/DMS backend."""
     from adversarial_self_extraction.core.priors import (
         StructurePrior,
+        normalize_null_strategy,
         normalize_stage,
         normalize_warp,
         normalize_warp_type,
@@ -261,6 +262,22 @@ def _apply_cli_prior_and_ping_pong(args):
         print("[cli-audit] --mode inference targets frozen LLM/diffusion steering via Python `run_self_abstractor(mode='inference')`.")
     elif mode == "combined" and hasattr(args, "critic_epochs"):
         args.critic_epochs = max(args.critic_epochs, 12)
+
+    # 3b. --null-strategy, --feature-keeper-alpha, --crystal-fluid-gate, --rebuild-samples validation/audit
+    ns = normalize_null_strategy(getattr(args, "null_strategy", "auto"))
+    fk_alpha = float(getattr(args, "feature_keeper_alpha", 0.05))
+    if not (0.0 < fk_alpha < 1.0):
+        raise ValueError(f"--feature-keeper-alpha must be in (0, 1), got {fk_alpha}")
+    reb_n = int(getattr(args, "rebuild_samples", 0))
+    if reb_n < 0:
+        raise ValueError(f"--rebuild-samples must be >= 0, got {reb_n}")
+    if ns == "feature_keeper":
+        print(
+            f"[cli-audit] null_strategy='feature_keeper' (alpha={fk_alpha}, rebuild_samples={reb_n}); "
+            "exact O(N) MaxEnt/Causal Feature-Keeper & Tier-0.5 bridge are active via Python `run_self_abstractor(..., null_strategy='feature_keeper')`."
+        )
+    if getattr(args, "crystal_fluid_gate", False):
+        print("[cli-audit] --crystal-fluid-gate enabled (1-bit Val-MDL Crystal+Fluid switch with 5-bit header).")
 
     # 4. --prior -> concrete CLI parameter adjustments + explicit unwired-field audit
     prior_spec = getattr(args, "prior", None)
@@ -663,6 +680,14 @@ def build_parser():
                    help="Wormhole barrier-escape dial: 'auto', 0..10 (MDL-monotone), or 11 (destructive basin tunneling)")
     r.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
                    help="Warp mechanism: 'jump' (compound jumps/shatter), 'landscape' (homotopy lambda+q_beta warp), or 'both'")
+    r.add_argument("--null-strategy", choices=("auto", "static", "feature_keeper"), default="auto",
+                   help="Null calibration strategy: 'auto' (legacy default), 'static', or 'feature_keeper' (evolving MaxEnt Q_{l-1})")
+    r.add_argument("--feature-keeper-alpha", type=float, default=0.05,
+                   help="Conformal FWER alpha for Feature-Keeper null screening (default: 0.05, n_null=39)")
+    r.add_argument("--crystal-fluid-gate", action="store_true",
+                   help="Enable opt-in 1-bit Val-MDL Crystal+Fluid switch (5-bit header)")
+    r.add_argument("--rebuild-samples", type=int, default=0,
+                   help="When > 0 under feature_keeper mode, draw N rebuilt samples x' ~ Q_{L*} and log fidelity/copy/surprisal")
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--cpu", action="store_true")
 
@@ -684,6 +709,14 @@ def build_parser():
     d.add_argument("--warp", default="auto", help="Wormhole escape dial: 'auto', 0..10, or 11 (destructive)")
     d.add_argument("--warp-type", choices=("jump", "landscape", "both", "tunnel", "homotopy"), default="jump",
                    help="Warp mechanism: 'jump', 'landscape' (homotopy), or 'both'")
+    d.add_argument("--null-strategy", choices=("auto", "static", "feature_keeper"), default="auto",
+                   help="Null calibration strategy: 'auto' (legacy default), 'static', or 'feature_keeper'")
+    d.add_argument("--feature-keeper-alpha", type=float, default=0.05,
+                   help="Conformal FWER alpha for Feature-Keeper null screening (default: 0.05)")
+    d.add_argument("--crystal-fluid-gate", action="store_true",
+                   help="Enable opt-in 1-bit Val-MDL Crystal+Fluid switch (5-bit header)")
+    d.add_argument("--rebuild-samples", type=int, default=0,
+                   help="Draw N rebuilt samples from Q_{L*} when > 0 in feature_keeper mode")
     d.add_argument("--out", required=True, help="Output directory")
     d.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
     d.add_argument("--seed", type=int, default=42)

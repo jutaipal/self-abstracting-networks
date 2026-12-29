@@ -473,6 +473,7 @@ def test_theoretical_prior_fields_and_wiring_audit(capsys):
     from adversarial_self_extraction.core.priors import PRIOR_FIELD_STATUS, resolve_fqw_kwargs
 
     p = StructurePrior(
+        topology="1d_seq",
         intrinsic_dimensionality=6,
         noise_level=0.45,
         interaction_order=1,
@@ -484,12 +485,13 @@ def test_theoretical_prior_fields_and_wiring_audit(capsys):
     )
     p.validate()
 
-    # Check explicit wiring audit (confounder_structure is transparently reported as unwired!)
+    # Check explicit wiring audit (confounder_structure is wired via Feature-Keeper Q_0; topology remains declared_for_future)
     audit_gen = p.audit_wiring("generative")
     assert "noise_level" in audit_gen["wired"]
     assert "intrinsic_dimensionality" in audit_gen["wired"]
     assert "interaction_order" in audit_gen["wired"]
-    assert "confounder_structure" in audit_gen["unwired"]
+    assert "confounder_structure" in audit_gen["wired"]
+    assert "topology" in audit_gen["unwired"]
 
     audit_disc = p.audit_wiring("discriminative")
     assert "measurement_link" in audit_disc["wired"]
@@ -521,7 +523,8 @@ def test_theoretical_prior_fields_and_wiring_audit(capsys):
     _cli_main(["--show-prior-status"])
     st = json.loads(capsys.readouterr().out)
     assert st["noise_level"]["generative"] == "wired"
-    assert st["confounder_structure"]["generative"] == "declared_for_future"
+    assert st["confounder_structure"]["generative"] == "wired"
+    assert st["topology"]["generative"] == "declared_for_future"
 
 
 def test_cli_flags_actually_mutate_args_and_preserve_defaults(capsys):
@@ -552,3 +555,157 @@ def test_cli_flags_actually_mutate_args_and_preserve_defaults(capsys):
     assert a_esc.max_motifs >= 20 and a_esc.top_n >= 160 and a_esc.critic_epochs >= 14
     out_txt = capsys.readouterr().out
     assert "WARP 11" in out_txt
+
+    # 5. Feature-Keeper & Crystal/Fluid CLI flags parse cleanly and preserve legacy defaults
+    assert a_def.null_strategy == "auto"
+    assert a_def.feature_keeper_alpha == pytest.approx(0.05)
+    assert a_def.crystal_fluid_gate is False
+    assert a_def.rebuild_samples == 0
+    a_fk = parser.parse_args([
+        "run", "--dataset", "x.fa", "--out", "o",
+        "--null-strategy", "feature_keeper", "--feature-keeper-alpha", "0.02",
+        "--crystal-fluid-gate", "--rebuild-samples", "50",
+    ])
+    _apply_cli_prior_and_ping_pong(a_fk)
+    assert a_fk.null_strategy == "feature_keeper"
+    assert a_fk.rebuild_samples == 50
+    fk_txt = capsys.readouterr().out
+    assert "feature_keeper" in fk_txt and "crystal-fluid-gate" in fk_txt
+
+
+def test_feature_keeper_generative_maxent_and_rebuild():
+    """Verify adapter-free mode='generative' with null_strategy='feature_keeper' dispatches
+    to MaxEntFeatureKeeper on binary epistatic matrices and logs rebuild/individuality metrics."""
+    rng = np.random.default_rng(101)
+    N, d = 900, 6
+    Z = rng.integers(0, 2, size=(N, d)).astype(np.float64)
+    # Plant strong Type-II XOR epistasis on (x4, x5) and main effect on x0
+    Z[:, 0] = (rng.random(N) < 0.80).astype(np.float64)
+    Z[:, 5] = np.where(rng.random(N) < 0.88, 1.0 - Z[:, 4], Z[:, 4])
+
+    res = run_self_abstractor(
+        mode="auto",
+        null_strategy="feature_keeper",
+        feature_keeper_alpha=0.05,
+        rebuild_samples=120,
+        train_samples=Z[:700],
+        val_samples=Z[700:],
+        seed=101,
+        verbose=False,
+    )
+    assert res.mode == "generative"
+    assert res.null_strategy == "feature_keeper"
+    assert res.summary_metrics["engine"] == "MaxEntFeatureKeeper"
+    rule_ids = {r.rule_id for r in res.rules}
+    assert "fk_maxent:x0" in rule_ids
+    assert "fk_maxent:x4*x5" in rule_ids
+    for k in ("entropy_bits", "rebuilt_fidelity", "verbatim_copy_rate", "individuality_surprisal"):
+        assert k in res.summary_metrics
+    assert res.summary_metrics["rebuilt_fidelity"] > 0.90
+    assert res.backend_result["rebuilt_samples"].shape == (120, d)
+
+
+def test_feature_keeper_causal_dinucleotide_confounder_wiring():
+    """Verify StructurePrior(confounder_structure='dinucleotide') wires directly into
+    CausalFeatureKeeper Q_0 so Layer-1 isolates lag-3 signal beyond lag-1 transitions."""
+    rng = np.random.default_rng(202)
+    # Alphabet {0=A, 1=C, 2=G, 3=T}; strong dinucleotide A->G (0->2) PLUS lag-3 C->C (1 at t-3 -> 1 at t)
+    def _gen_seq(L: int):
+        s = np.zeros(L, dtype=np.int64)
+        for t in range(L):
+            lg = np.zeros(4, dtype=np.float64)
+            if t >= 1 and s[t - 1] == 0:
+                lg[2] += 2.2
+            if t >= 3 and s[t - 3] == 1:
+                lg[1] += 2.2
+            ex = np.exp(lg - lg.max())
+            s[t] = int(rng.choice(4, p=ex / ex.sum()))
+        return s
+
+    seqs = [_gen_seq(80) for _ in range(45)]
+    res = run_self_abstractor(
+        mode="generative",
+        null_strategy="feature_keeper",
+        prior=StructurePrior(confounder_structure="dinucleotide", locality_radius=4),
+        rebuild_samples=20,
+        train_samples=seqs[:35],
+        val_samples=seqs[35:],
+        seed=202,
+        verbose=False,
+    )
+    assert res.summary_metrics["engine"] == "CausalFeatureKeeper"
+    assert res.summary_metrics["init_confounder"] == "dinucleotide"
+    assert "confounder_structure" in res.summary_metrics["prior_wiring_audit"]["wired"]
+    # Lag-1 confounder rules were seeded into Q_0, and discovered rules isolate lag-3 signal!
+    conf_rules = [r for r in res.rules if r.kind == "feature_keeper_confounder"]
+    disc_rules = [r for r in res.rules if r.kind == "feature_keeper_causal"]
+    assert len(conf_rules) > 0
+    assert any("t-3=1->1" in r.rule_id for r in disc_rules), f"Missed lag-3 rule beyond dinucleotide Q_0: {[r.rule_id for r in disc_rules]}"
+    assert "rebuilt_fidelity" in res.summary_metrics and "individuality_surprisal" in res.summary_metrics
+
+
+def test_discriminative_feature_keeper_bridge_and_crystal_fluid_gate():
+    """Verify mode='discriminative' supports null_strategy='feature_keeper' (Tier-0.5 bridge)
+    and crystal_fluid_gate=True (5-bit Val-MDL switch) without breaking defaults."""
+    rng = np.random.default_rng(303)
+    N, A, L = 80, 4, 20
+    idx = rng.integers(0, A, size=(N, L))
+    X = np.eye(A, dtype=np.float32)[idx].transpose(0, 2, 1)
+    y = (1.5 * X[:, 0, 4:9].sum(axis=1) + 0.05 * rng.standard_normal(N)).astype(np.float32)
+
+    def toy_f_ai(x_t: torch.Tensor) -> torch.Tensor:
+        return 1.5 * x_t[:, 0, 4:9].sum(dim=1)
+
+    res = run_self_abstractor(
+        mode="discriminative",
+        null_strategy="feature_keeper",
+        feature_keeper_alpha=0.05,
+        crystal_fluid_gate=True,
+        ping_pong=1,
+        f_ai=toy_f_ai,
+        X_train=X[:55], y_train=y[:55],
+        X_val=X[55:], y_val=y[55:],
+        fqw_kwargs={"init_kwargs": {"polish_steps": 12, "enable_periodic": False, "enable_run_length": False}},
+        verbose=False,
+    )
+    assert res.null_strategy == "feature_keeper"
+    assert "feature_keeper_gate" in res.summary_metrics
+    assert "floor_bits" in res.summary_metrics["feature_keeper_gate"]
+    assert "crystal_fluid_gate" in res.summary_metrics
+    assert "use_fluid" in res.summary_metrics["crystal_fluid_gate"]
+    assert "net_val_mdl_gain_bits" in res.summary_metrics["crystal_fluid_gate"]
+
+
+def test_proposer_router_feature_keeper_tier():
+    """Verify optional 'feature_keeper' schedule tier in proposer_router accepts true signal
+    and stops cleanly (0 false positives) on pure noise."""
+    from adversarial_self_abstractor.proposer_router import run_mixed_self_abstraction
+
+    rng = np.random.default_rng(404)
+    N_tr, N_va, C, L = 240, 80, 4, 12
+    idx_tr = rng.integers(0, C, size=(N_tr, L))
+    idx_va = rng.integers(0, C, size=(N_va, L))
+    X_tr = torch.from_numpy(np.eye(C, dtype=np.float32)[idx_tr].transpose(0, 2, 1))
+    X_va = torch.from_numpy(np.eye(C, dtype=np.float32)[idx_va].transpose(0, 2, 1))
+
+    # 1. Strong planted positional signal -> feature_keeper tier accepts it and improves val_r2
+    y_sig_tr = (2.5 * X_tr[:, 0, 5] - 1.8 * X_tr[:, 2, 7] + 0.15 * torch.from_numpy(rng.standard_normal(N_tr).astype(np.float32)))
+    y_sig_va = (2.5 * X_va[:, 0, 5] - 1.8 * X_va[:, 2, 7] + 0.15 * torch.from_numpy(rng.standard_normal(N_va).astype(np.float32)))
+    bb = lambda xt: 2.5 * xt[:, 0, 5] - 1.8 * xt[:, 2, 7]
+    out_sig = run_mixed_self_abstraction(
+        bb, X_tr, y_sig_tr, X_va, y_sig_va,
+        schedule=("feature_keeper",), null_strategy="feature_keeper", seed=404,
+    )
+    assert out_sig["n_accepted_terms"] == 1
+    assert out_sig["final_stats"]["val_r2"] > 0.85
+    assert "feature_keeper_audit" in out_sig
+
+    # 2. Pure noise -> feature_keeper tier stops cleanly with 0 accepted terms
+    y_null_tr = torch.from_numpy(rng.standard_normal(N_tr).astype(np.float32))
+    y_null_va = torch.from_numpy(rng.standard_normal(N_va).astype(np.float32))
+    out_null = run_mixed_self_abstraction(
+        lambda xt: torch.zeros(len(xt)), X_tr, y_null_tr, X_va, y_null_va,
+        schedule=("feature_keeper",), null_strategy="feature_keeper", seed=404,
+    )
+    assert out_null["n_accepted_terms"] == 0
+    assert out_null["feature_keeper_audit"]["residual_stopped"] is True
