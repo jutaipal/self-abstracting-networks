@@ -779,3 +779,18 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - `L18` (`10% @(38,49)`): pinpointed the exact top-aligned hyphen `-` bug in `_draw_tracked_text` (`y_base - bb[1]`).
    - `L19` (`20% [ANAT]`): pinpointed flat/haloed apple contact shadows from the tighter `0.82` empty-tabletop lock (vs `K19`'s `80%` with looser tabletop freedom).
    - `L20` (`35% [ANAT,HYP]`): pinpointed lower-left window-bar / cat-tail transition.
+
+### 107. 2026-12-29T19:54:09Z — 13-Guitarist Solo Relatedness Map (Signed Ur-Autoseed v3 on 138 Real Solos) & 3 Studio G3 Stereo Duels
+> OK, can we do music again, the G3 guitar thing. map guitarists based on solos like the composers, and then do few sequences like before. while waiting for other threads to complete
+
+**Outcome (Branch `signed-recursive-autoseed`, commits `${SHA1}` + `${SHA2}`, script `signed_recursive_autoseed/g3_guitarist_autoseed_map_and_duels.py`):**
+1. **Real 13-Guitarist Lead-Solo Corpus (138 Unique Real Tracks, ~90k Notes):**
+   - Strictly extracted GM Guitar tracks (`programs 24..31`, deduplicated by song title) from 134 BitMidi songs across 12 rock/metal/blues/reggae legends (Bob Marley, Carlos Santana, David Gilmour, Eric Clapton, Gary Moore, Jimi Hendrix, Jimmy Page, Kirk Hammett, Mark Knopfler, Ritchie Blackmore, Slash, Tony Iommi) PLUS Pat Metheny's 4 real curated jazz-fusion solos from the Weimar Jazz Database (`wjazzd.db`).
+2. **Signed Ur-Autoseed v3 Mapping & Song-Split Classification:**
+   - **Strict Song-Split 13-Class CV:** **`Top-1 = 26.8%`** (`3.5×` chance `7.7%`), **`Top-3 = 48.6%`**, **`Macro ROC-AUC = 0.6731`**.
+   - **Unsupervised Phylogenetic Clusters:** Gilmour↔Clapton (`+0.19`), Santana↔Slash (`+0.34`) ↔ Moore (`+0.26`) ↔ Metheny (`+0.25`) ↔ Blackmore, Hammett↔Hendrix (`+0.21`), Page↔Knopfler (`+0.20`). Furthest pairs: Santana↔Iommi (`-0.40`), Hendrix↔Iommi (`-0.31`), Marley↔Clapton (`-0.31`), Hammett↔Knopfler (`-0.31`).
+   - **Signed Peaks & Depleted Craters:** Kirk Hammett's #1 peak is `gap2(iv=0, s2=+7) (+32.0σ)` (Metallica palm-muted pedal-5th gallop); Bob Marley's #1 peak is `rhy(+0L->+0L) (+64.7σ)` with fast shred depleted (`-10.4σ`); Santana/Gilmour/Metheny all share `iv3(0,0,0)` / `gap2(0,0)` as their deepest depleted craters (`-19σ` to `-23σ`).
+3. **3 Studio-Sampled Stereo G3 Summit Duels (44.1 kHz WAV on LAN + MP3 on CDN, Audio-Verified):**
+   - `01_G3_Classic_Summit_Moore_Santana_Blackmore.wav` (66.5s @ 120 BPM, Moore PAF blues ↔ Santana Mesa/Boogie Latin Dorian ↔ Blackmore Marshall Plexi Harmonic-Minor shred ↔ Twin-Guitar Harmonized Finale).
+   - `02_G3_Melodic_Masters_Gilmour_Hendrix_Knopfler.wav` (75.3s @ 106 BPM, Gilmour ↔ Hendrix ↔ Knopfler clean fingerpicking ↔ Harmonized Blues-Rock Finale).
+   - `03_G3_MaxDistance_Bridge_Hammett_Marley_Metheny_Santana.wav` (68.8s @ 116 BPM, bridging furthest map nodes: Hammett thrash ↔ Marley One-Drop Reggae skank & dub ↔ Pat Metheny WJazzD chromatic jazz ↔ Santana Afro-Cuban climax).
