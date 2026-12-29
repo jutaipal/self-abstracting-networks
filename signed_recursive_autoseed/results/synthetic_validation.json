@@ -1,0 +1,347 @@
+{
+  "runtime_sec": 86.2,
+  "suite1_pure_noise": {
+    "n_trials": 20,
+    "disc_any_l0_rate": 0.0,
+    "disc_any_l1_rate": 0.0,
+    "disc_any_l2_rate": 0.15,
+    "confirmed_zero_discovery_rate": 1.0
+  },
+  "suite2_signed_shoulders": {
+    "positive_only": {
+      "found": {
+        "S7": [
+          "positive_shoulder",
+          true,
+          -4.646,
+          2.7805
+        ],
+        "S10": [
+          "positive_peak",
+          true,
+          18.247,
+          1.3329
+        ],
+        "S9": [
+          "positive_shoulder",
+          true,
+          -5.454,
+          2.0858
+        ],
+        "S4": [
+          "positive_peak",
+          true,
+          10.849,
+          0.8359
+        ],
+        "S2": [
+          "positive_peak",
+          true,
+          9.285,
+          0.8018
+        ]
+      },
+      "recovered_pos_peak": true,
+      "recovered_absent_anti": false,
+      "recovered_neg_shoulder_in_enriched": false
+    },
+    "negative_only": {
+      "found": {
+        "S8": [
+          "absent_anti_motif",
+          true,
+          -20.0,
+          -5.5865
+        ],
+        "S11": [
+          "negative_shoulder",
+          true,
+          -4.487,
+          -0.6718
+        ],
+        "S3": [
+          "negative_shoulder",
+          true,
+          -3.084,
+          -0.8169
+        ],
+        "S1": [
+          "negative_shoulder",
+          true,
+          -3.623,
+          -0.4022
+        ],
+        "S5": [
+          "negative_shoulder",
+          true,
+          -2.628,
+          -0.3541
+        ],
+        "S0": [
+          "global_depleted",
+          true,
+          -3.857,
+          0.0177
+        ],
+        "S6": [
+          "global_depleted",
+          true,
+          -3.935,
+          -0.0231
+        ]
+      },
+      "recovered_pos_peak": false,
+      "recovered_absent_anti": true,
+      "recovered_neg_shoulder_in_enriched": true
+    },
+    "signed": {
+      "found": {
+        "S8": [
+          "absent_anti_motif",
+          true,
+          -20.0,
+          -5.5865
+        ],
+        "S7": [
+          "positive_shoulder",
+          true,
+          -4.646,
+          2.7805
+        ],
+        "S10": [
+          "positive_peak",
+          true,
+          18.247,
+          1.3329
+        ],
+        "S9": [
+          "positive_shoulder",
+          true,
+          -5.454,
+          2.0858
+        ],
+        "S4": [
+          "positive_peak",
+          true,
+          10.849,
+          0.8359
+        ],
+        "S2": [
+          "positive_peak",
+          true,
+          9.285,
+          0.8018
+        ],
+        "S11": [
+          "negative_shoulder",
+          true,
+          -4.487,
+          -0.6718
+        ],
+        "S3": [
+          "negative_shoulder",
+          true,
+          -3.084,
+          -0.8169
+        ],
+        "S1": [
+          "negative_shoulder",
+          true,
+          -3.623,
+          -0.4022
+        ],
+        "S5": [
+          "negative_shoulder",
+          true,
+          -2.628,
+          -0.3541
+        ],
+        "S0": [
+          "global_depleted",
+          true,
+          -3.857,
+          0.0177
+        ],
+        "S6": [
+          "global_depleted",
+          true,
+          -3.935,
+          -0.0231
+        ]
+      },
+      "recovered_pos_peak": true,
+      "recovered_absent_anti": true,
+      "recovered_neg_shoulder_in_enriched": true
+    }
+  },
+  "suite3_zero_marginal": {
+    "premature_abstraction_no_lower": {
+      "n_l0": 5,
+      "n_l1": 54,
+      "n_l2": 71,
+      "recovered_exclusion_S4_S5": false,
+      "recovered_transform_S6_S7": true,
+      "n_confirmed_xor_3way": 8,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.356,
+      "bits_saved_per_event": 0.644,
+      "mdl_savings_bits": 1526.5,
+      "n_mdl_rules": 20,
+      "adversary_auc": 0.9841
+    },
+    "nonrecursive_signed": {
+      "n_l0": 5,
+      "n_l1": 0,
+      "n_l2": 0,
+      "recovered_exclusion_S4_S5": false,
+      "recovered_transform_S6_S7": false,
+      "n_confirmed_xor_3way": 0,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.9876,
+      "bits_saved_per_event": 0.0124,
+      "mdl_savings_bits": 15.4,
+      "n_mdl_rules": 2,
+      "adversary_auc": 0.9921
+    },
+    "positive_only": {
+      "n_l0": 3,
+      "n_l1": 40,
+      "n_l2": 37,
+      "recovered_exclusion_S4_S5": false,
+      "recovered_transform_S6_S7": true,
+      "n_confirmed_xor_3way": 4,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.2296,
+      "bits_saved_per_event": 0.7704,
+      "mdl_savings_bits": 1860.1,
+      "n_mdl_rules": 20,
+      "adversary_auc": 0.964
+    },
+    "negative_only": {
+      "n_l0": 2,
+      "n_l1": 99,
+      "n_l2": 33,
+      "recovered_exclusion_S4_S5": true,
+      "recovered_transform_S6_S7": false,
+      "n_confirmed_xor_3way": 4,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.6657,
+      "bits_saved_per_event": 0.3343,
+      "mdl_savings_bits": 709.0,
+      "n_mdl_rules": 20,
+      "adversary_auc": 1.0
+    },
+    "recursive_signed_full": {
+      "n_l0": 5,
+      "n_l1": 141,
+      "n_l2": 71,
+      "recovered_exclusion_S4_S5": true,
+      "recovered_transform_S6_S7": true,
+      "n_confirmed_xor_3way": 8,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.2263,
+      "bits_saved_per_event": 0.7737,
+      "mdl_savings_bits": 1868.9,
+      "n_mdl_rules": 20,
+      "adversary_auc": 0.9567
+    }
+  },
+  "suite4_hierarchy": {
+    "positive_only": {
+      "n_l0": 4,
+      "n_l1": 9,
+      "n_l2": 1,
+      "rec_absent_S7": false,
+      "rec_l1_pos": true,
+      "rec_l1_neg": false,
+      "rec_l2_pos": true,
+      "rec_l2_neg": false,
+      "mechanisms_recovered": 2,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.6536,
+      "bits_saved_per_event": 0.3464,
+      "mdl_savings_bits": 882.7,
+      "n_mdl_rules": 10,
+      "adversary_auc": 1.0,
+      "top_residual": {
+        "feature": "marg_7",
+        "importance": 0.3314,
+        "real_mean": 0.0,
+        "gen_mean": 0.0675,
+        "cohen_d": -3.387
+      }
+    },
+    "negative_only": {
+      "n_l0": 3,
+      "n_l1": 21,
+      "n_l2": 3,
+      "rec_absent_S7": true,
+      "rec_l1_pos": false,
+      "rec_l1_neg": true,
+      "rec_l2_pos": false,
+      "rec_l2_neg": true,
+      "mechanisms_recovered": 3,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.6591,
+      "bits_saved_per_event": 0.3409,
+      "mdl_savings_bits": 849.9,
+      "n_mdl_rules": 12,
+      "adversary_auc": 0.9312,
+      "top_residual": {
+        "feature": "trigram_entropy",
+        "importance": 0.186,
+        "real_mean": 5.321,
+        "gen_mean": 5.5502,
+        "cohen_d": -1.545
+      }
+    },
+    "nonrecursive_signed": {
+      "n_l0": 7,
+      "n_l1": 0,
+      "n_l2": 0,
+      "rec_absent_S7": true,
+      "rec_l1_pos": false,
+      "rec_l1_neg": false,
+      "rec_l2_pos": false,
+      "rec_l2_neg": false,
+      "mechanisms_recovered": 1,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.7208,
+      "bits_saved_per_event": 0.2792,
+      "mdl_savings_bits": 720.8,
+      "n_mdl_rules": 7,
+      "adversary_auc": 0.9048,
+      "top_residual": {
+        "feature": "trigram_entropy",
+        "importance": 0.2621,
+        "real_mean": 5.321,
+        "gen_mean": 5.5699,
+        "cohen_d": -1.77
+      }
+    },
+    "signed": {
+      "n_l0": 7,
+      "n_l1": 38,
+      "n_l2": 5,
+      "rec_absent_S7": true,
+      "rec_l1_pos": true,
+      "rec_l1_neg": true,
+      "rec_l2_pos": true,
+      "rec_l2_neg": true,
+      "mechanisms_recovered": 5,
+      "base_conf_bpn": 3.0,
+      "final_conf_bpn": 2.512,
+      "bits_saved_per_event": 0.488,
+      "mdl_savings_bits": 1191.9,
+      "n_mdl_rules": 20,
+      "adversary_auc": 0.8724,
+      "top_residual": {
+        "feature": "marg_0",
+        "importance": 0.269,
+        "real_mean": 0.2125,
+        "gen_mean": 0.1461,
+        "cohen_d": 1.72
+      }
+    }
+  }
+}
