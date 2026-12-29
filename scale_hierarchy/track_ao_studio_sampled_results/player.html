@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autoseed &amp; The Self-Abstractors — Studio WAV Player (Track AO)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(145deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 32px 18px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: 1.75rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: #94a3b8; margin: 0; font-size: 0.95rem; }
+    .card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-1px); }
+    .card.featured { border-color: rgba(251, 146, 60, 0.55); box-shadow: 0 8px 28px rgba(251, 146, 60, 0.12); }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .title { font-size: 1.08rem; font-weight: 700; color: #f1f5f9; }
+    .badge {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.warm { background: rgba(251, 146, 60, 0.16); color: #fdba74; border-color: rgba(251, 146, 60, 0.4); }
+    .desc { color: #cbd5e1; font-size: 0.88rem; margin: 6px 0 12px; line-height: 1.45; }
+    audio { width: 100%; height: 42px; border-radius: 8px; outline: none; }
+    .actions { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #94a3b8; }
+    a.dl {
+      color: #7dd3fc; text-decoration: none; font-weight: 600;
+      padding: 4px 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.12);
+    }
+    a.dl:hover { background: rgba(56, 189, 248, 0.24); }
+    footer { text-align: center; margin-top: 24px; color: #64748b; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Studio-Sampled Guitar &amp; Real Drums — WAV Jukebox</h1>
+      <p>Real 24-bit Stratocaster DI · Shure SM57 / Marshall U87 4×12 Cabinet IRs · 24-bit Salamander Acoustic Drums</p>
+    </header>
+
+    <div class="card featured">
+      <div class="top">
+        <div class="title">3. Concert Piano Ballad (Recommended First Listen!)</div>
+        <span class="badge warm">Gary Moore Style · 104 BPM</span>
+      </div>
+      <div class="desc">Singing Bluesy-Yngwie Stratocaster lead + Studio Concert Grand Piano + Warm Fingered Bass + Real Acoustic Cross-Stick &amp; Ride Ballad Drums.</div>
+      <audio controls preload="metadata">
+        <source src="wavs/03_studio_sampled_bluesy_yngwie_ballad_piano_and_real_drums.wav" type="audio/wav" />
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@88cf260/scale_hierarchy/track_ao_studio_sampled_results/wavs/03_studio_sampled_bluesy_yngwie_ballad_piano_and_real_drums.wav" type="audio/wav" />
+      </audio>
+      <div class="actions">
+        <span>44.1 kHz Stereo · 0.56% fizz · 91.2% warm vocal mids</span>
+        <a class="dl" href="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/scale-hierarchy-autoseed/scale_hierarchy/track_ao_studio_sampled_results/wavs/03_studio_sampled_bluesy_yngwie_ballad_piano_and_real_drums.wav" download>Download .wav</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="title">2. Full Live Blues-Rock Band</div>
+        <span class="badge">Deep Purple / Rainbow Feel · 104 BPM</span>
+      </div>
+      <div class="desc">Real Strat Lead + Real Strat Rhythm Chords &amp; Palm-Mutes + Fingered Bass + Real 24-bit Salamander Acoustic Drums (ghost notes, hi-hat chokes, tom fills) + Leslie Hammond B3.</div>
+      <audio controls preload="metadata">
+        <source src="wavs/02_studio_sampled_bluesy_yngwie_full_blues_rock_band.wav" type="audio/wav" />
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@88cf260/scale_hierarchy/track_ao_studio_sampled_results/wavs/02_studio_sampled_bluesy_yngwie_full_blues_rock_band.wav" type="audio/wav" />
+      </audio>
+      <div class="actions">
+        <span>44.1 kHz Stereo · 0.74% fizz · 89.3% warm mids</span>
+        <a class="dl" href="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/scale-hierarchy-autoseed/scale_hierarchy/track_ao_studio_sampled_results/wavs/02_studio_sampled_bluesy_yngwie_full_blues_rock_band.wav" download>Download .wav</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="title">1. Solo Guitar Only (Raw Studio Tone Test)</div>
+        <span class="badge">Pure Strat DI + 4×12 IR · 104 BPM</span>
+      </div>
+      <div class="desc">Isolated Real Stratocaster DI with hammer-ons, pull-offs, subtle fretboard slide noise, 4× oversampled Plexi tube amp, and real SM57/U87 4×12 cabinet convolution.</div>
+      <audio controls preload="metadata">
+        <source src="wavs/01_studio_sampled_bluesy_yngwie_solo_guitar_only.wav" type="audio/wav" />
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@88cf260/scale_hierarchy/track_ao_studio_sampled_results/wavs/01_studio_sampled_bluesy_yngwie_solo_guitar_only.wav" type="audio/wav" />
+      </audio>
+      <div class="actions">
+        <span>44.1 kHz Stereo · 0.28% fizz · 97.0% warm vocal mids</span>
+        <a class="dl" href="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/scale-hierarchy-autoseed/scale_hierarchy/track_ao_studio_sampled_results/wavs/01_studio_sampled_bluesy_yngwie_solo_guitar_only.wav" download>Download .wav</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="title">4. Neoclassical Metal Reimagined (Bonus)</div>
+        <span class="badge">Double-Tracked Real DI + Real Metal Drums · 138 BPM</span>
+      </div>
+      <div class="desc">Dig Dug × Mozart Neoclassical Metal rebuilt with double-tracked real palm-muted Stratocaster power chords, real SM57 V30 4×12 cabinet IR, and real acoustic double-kick drums.</div>
+      <audio controls preload="metadata">
+        <source src="wavs/04_studio_sampled_neoclassical_metal_real_di_and_drums.wav" type="audio/wav" />
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@88cf260/scale_hierarchy/track_ao_studio_sampled_results/wavs/04_studio_sampled_neoclassical_metal_real_di_and_drums.wav" type="audio/wav" />
+      </audio>
+      <div class="actions">
+        <span>44.1 kHz Stereo · 1.19% fizz · 11.8 dB punch</span>
+        <a class="dl" href="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/scale-hierarchy-autoseed/scale_hierarchy/track_ao_studio_sampled_results/wavs/04_studio_sampled_neoclassical_metal_real_di_and_drums.wav" download>Download .wav</a>
+      </div>
+    </div>
+
+    <footer>Autoseed &amp; The Self-Abstractors · Track AO Studio Sampled Edition</footer>
+  </div>
+
+  <script>
+    // Pause other tracks automatically when a new one starts playing
+    const players = Array.from(document.querySelectorAll("audio"));
+    players.forEach(p => p.addEventListener("play", () => {
+      players.forEach(other => { if (other !== p) other.pause(); });
+    }));
+  </script>
+</body>
+</html>
