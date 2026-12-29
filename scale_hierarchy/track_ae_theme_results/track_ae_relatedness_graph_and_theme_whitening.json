@@ -1,0 +1,207 @@
+{
+  "runtime_sec": 33.2,
+  "mst_edges": [
+    [
+      "Vivaldi",
+      "Bach",
+      0.072,
+      0.928
+    ],
+    [
+      "Vivaldi",
+      "Mozart",
+      0.119,
+      0.881
+    ],
+    [
+      "Bach",
+      "Chopin",
+      0.239,
+      0.761
+    ],
+    [
+      "Mozart",
+      "Beethoven",
+      0.393,
+      0.607
+    ],
+    [
+      "Beethoven",
+      "Tchaikovsky",
+      0.234,
+      0.766
+    ],
+    [
+      "Chopin",
+      "Debussy",
+      0.158,
+      0.842
+    ],
+    [
+      "Wagner",
+      "Tchaikovsky",
+      0.173,
+      0.827
+    ],
+    [
+      "Brahms",
+      "Tchaikovsky",
+      0.466,
+      0.534
+    ],
+    [
+      "Debussy",
+      "Sibelius",
+      0.221,
+      0.779
+    ]
+  ],
+  "nearest_neighbors": {
+    "Vivaldi": [
+      [
+        "Mozart",
+        0.119
+      ],
+      [
+        "Bach",
+        0.072
+      ]
+    ],
+    "Bach": [
+      [
+        "Chopin",
+        0.239
+      ],
+      [
+        "Debussy",
+        0.109
+      ]
+    ],
+    "Mozart": [
+      [
+        "Beethoven",
+        0.393
+      ],
+      [
+        "Wagner",
+        0.157
+      ]
+    ],
+    "Beethoven": [
+      [
+        "Mozart",
+        0.393
+      ],
+      [
+        "Tchaikovsky",
+        0.234
+      ]
+    ],
+    "Chopin": [
+      [
+        "Bach",
+        0.239
+      ],
+      [
+        "Debussy",
+        0.158
+      ]
+    ],
+    "Wagner": [
+      [
+        "Tchaikovsky",
+        0.173
+      ],
+      [
+        "Mozart",
+        0.157
+      ]
+    ],
+    "Brahms": [
+      [
+        "Tchaikovsky",
+        0.466
+      ],
+      [
+        "Beethoven",
+        0.077
+      ]
+    ],
+    "Tchaikovsky": [
+      [
+        "Brahms",
+        0.466
+      ],
+      [
+        "Beethoven",
+        0.234
+      ]
+    ],
+    "Debussy": [
+      [
+        "Sibelius",
+        0.221
+      ],
+      [
+        "Chopin",
+        0.158
+      ]
+    ],
+    "Sibelius": [
+      [
+        "Debussy",
+        0.221
+      ],
+      [
+        "Chopin",
+        0.14
+      ]
+    ]
+  },
+  "adversarial_whitening_l1_vs_l2": {
+    "level1": {
+      "D_short": 0.8381,
+      "D_meso_period": 0.8325,
+      "D_long_theme": 0.895,
+      "theme_recur4_real": 0.2331,
+      "theme_recur4_gen": 0.2234,
+      "longest_theme_real": 15.85,
+      "longest_theme_gen": 9.6
+    },
+    "level2": {
+      "D_short": 0.7413,
+      "D_meso_period": 0.9128,
+      "D_long_theme": 0.8077,
+      "theme_recur4_real": 0.2331,
+      "theme_recur4_gen": 0.2102,
+      "longest_theme_real": 15.85,
+      "longest_theme_gen": 15.54
+    }
+  },
+  "thematic_compositions": {
+    "Thematic Ur-Bach (Fugal A-A'-B-A)": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/01_thematic_ur_bach_fugue.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/01_thematic_ur_bach_fugue.wav",
+      "recur4": 0.061,
+      "longest_stripe": 20.0
+    },
+    "Thematic Ur-Beethoven (Sonata A-A'-B-A)": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/02_thematic_ur_beethoven_sonata.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/02_thematic_ur_beethoven_sonata.wav",
+      "recur4": 0.027,
+      "longest_stripe": 5.0
+    },
+    "Thematic Ur-Wagner (Leitmotif A-A'-B-A)": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/03_thematic_ur_wagner_leitmotif.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/03_thematic_ur_wagner_leitmotif.wav",
+      "recur4": 0.51,
+      "longest_stripe": 14.0
+    },
+    "Thematic Ur-Sibelius (Nordic A-A'-B-A)": {
+      "midi": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/04_thematic_ur_sibelius_nordic.mid",
+      "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-scale-hierarchy/scale_hierarchy/track_ae_theme_results/thematic_piano/04_thematic_ur_sibelius_nordic.wav",
+      "recur4": 0.217,
+      "longest_stripe": 13.0
+    }
+  }
+}
