@@ -1,0 +1,85 @@
+{
+  "runtime_sec": 169.6,
+  "asa_before_v4": {
+    "tree2": 0.934,
+    "lr": 0.988,
+    "rf": 0.98
+  },
+  "asa_after_v5": {
+    "tree2": 0.6353,
+    "lr": 0.7931,
+    "rf": 0.8287
+  },
+  "after_tells": {
+    "global_grad": {
+      "real": 0.0451,
+      "gen": 0.0361,
+      "auc": 0.639
+    },
+    "center_grad": {
+      "real": 0.0521,
+      "gen": 0.0485,
+      "auc": 0.547
+    },
+    "border_grad": {
+      "real": 0.0418,
+      "gen": 0.0308,
+      "auc": 0.661
+    },
+    "dof_border_to_center": {
+      "real": 0.842,
+      "gen": 0.7324,
+      "auc": 0.599
+    },
+    "hf_fft_pct": {
+      "real": 8.7819,
+      "gen": 8.6084,
+      "auc": 0.531
+    },
+    "mid_fft_pct": {
+      "real": 22.0488,
+      "gen": 23.8803,
+      "auc": 0.578
+    },
+    "luma_std": {
+      "real": 0.2172,
+      "gen": 0.2169,
+      "auc": 0.549
+    },
+    "sat_mean": {
+      "real": 0.42,
+      "gen": 0.3687,
+      "auc": 0.571
+    },
+    "sat_p95": {
+      "real": 0.7587,
+      "gen": 0.6732,
+      "auc": 0.656
+    },
+    "dark_clip_frac": {
+      "real": 0.0204,
+      "gen": 0.0081,
+      "auc": 0.568
+    },
+    "bright_clip_frac": {
+      "real": 0.0151,
+      "gen": 0.0037,
+      "auc": 0.609
+    },
+    "line_coh_hv": {
+      "real": 0.4572,
+      "gen": 0.4695,
+      "auc": 0.664
+    },
+    "patch_grad_cv": {
+      "real": 0.4089,
+      "gen": 0.5862,
+      "auc": 0.766
+    },
+    "color_corr_rg": {
+      "real": 0.7836,
+      "gen": 0.9376,
+      "auc": 0.579
+    }
+  }
+}
