@@ -1,0 +1,172 @@
+{
+  "runtime_sec": 55.5,
+  "n_guitarists": 19,
+  "total_real_songs": 206,
+  "songs_per_guitarist": {
+    "Alexi_Laiho_COB": 14,
+    "BB_King": 4,
+    "Bob_Marley": 15,
+    "Carlos_Santana": 12,
+    "David_Gilmour": 14,
+    "Eddie_Van_Halen": 13,
+    "Emppu_Nightwish": 14,
+    "Eric_Clapton": 14,
+    "Gary_Moore": 5,
+    "Helloween_Shred": 6,
+    "Jimi_Hendrix": 7,
+    "Jimmy_Page": 14,
+    "Kirk_Hammett": 13,
+    "Mark_Knopfler": 9,
+    "Pat_Metheny": 4,
+    "Randy_Rhoads_Ozzy": 17,
+    "Ritchie_Blackmore": 10,
+    "Slash": 9,
+    "Tony_Iommi": 12
+  },
+  "song_split_cv": {
+    "n_folds": 4,
+    "top1_acc": 0.3495,
+    "chance": 0.0526,
+    "lift": 6.64,
+    "top3_acc": 0.4951,
+    "macro_roc_auc": 0.7561
+  },
+  "closest_pairs": [
+    [
+      "Alexi_Laiho_COB",
+      "Helloween_Shred",
+      0.615
+    ],
+    [
+      "Alexi_Laiho_COB",
+      "Emppu_Nightwish",
+      0.485
+    ],
+    [
+      "Emppu_Nightwish",
+      "Helloween_Shred",
+      0.418
+    ],
+    [
+      "Carlos_Santana",
+      "Slash",
+      0.345
+    ],
+    [
+      "BB_King",
+      "Carlos_Santana",
+      0.317
+    ],
+    [
+      "Emppu_Nightwish",
+      "Kirk_Hammett",
+      0.293
+    ]
+  ],
+  "furthest_pairs": [
+    [
+      "Carlos_Santana",
+      "Tony_Iommi",
+      -0.372
+    ],
+    [
+      "BB_King",
+      "Emppu_Nightwish",
+      -0.375
+    ],
+    [
+      "Emppu_Nightwish",
+      "Eric_Clapton",
+      -0.503
+    ],
+    [
+      "Eric_Clapton",
+      "Helloween_Shred",
+      -0.531
+    ],
+    [
+      "Alexi_Laiho_COB",
+      "Eric_Clapton",
+      -0.574
+    ]
+  ],
+  "zero_ai_qa_dependence_proof": {
+    "n_qa_pairs": 18,
+    "matched_score": 0.9484,
+    "matched_pitch_handoff": 0.9352,
+    "matched_contour_echo": 0.9615,
+    "exchanged_null_mean": 0.2761,
+    "z_score": 7.32,
+    "perm_p_value": 0.0,
+    "tonic_resolution_rate": 1.0
+  },
+  "tracks": [
+    {
+      "file": "01_QA_Duel_GaryMoore_vs_AlexiLaiho_COB_4s_2s_1s.wav",
+      "title": "Duel 1: Gary Moore (Left, Half-Time Blues) \u2194 Alexi Laiho / COB (Right, 16-nps Melodic-Death Shred)",
+      "desc": "36 bars @ 132 BPM (D minor). True Zero-AI Call-and-Response (4s \u2192 2s \u2192 1s \u2192 Twin-Guitar Finale): Moore plays smoky unresolved PAF blues questions on Left; Alexi Laiho catches Moore's exact hanging pitch on Right and fires the contour back at 4\u00d7 rhythmic diminution over double-time drums \u2014 then Moore catches Laiho's shrieking climax and stretches it back into slow half-time weeping bends!",
+      "harsh_fizz_gt4khz_pct": 1.57,
+      "warm_vocal_mid_pct": 68.7,
+      "crest_factor_db": 12.8,
+      "dur_s": 67.73,
+      "lead_voices": {
+        "Gary_Moore": {
+          "n_notes": 279,
+          "peak_1s_nps": 18
+        },
+        "Alexi_Laiho_COB": {
+          "n_notes": 541,
+          "peak_1s_nps": 18
+        }
+      },
+      "bpm": 132.0,
+      "bars": 36
+    },
+    {
+      "file": "02_QA_Duel_Santana_vs_Yngwie_Neoclassical_4s_2s_1s.wav",
+      "title": "Duel 2: Carlos Santana (Left, Latin Dorian) \u2194 Yngwie Malmsteen (Right, Neoclassical Shred)",
+      "desc": "36 bars @ 126 BPM (D Dorian / Harmonic Minor). Santana asks singing Mesa/Boogie questions over Afro-Cuban cowbell & timbales (Left); Yngwie catches the exact note on Right and explodes into 15-nps Marshall Plexi harmonic-minor cascades \u2014 escalating through Trading 4s, 2s, rapid-fire 1s, and a harmonized neoclassical 3rds climax!",
+      "harsh_fizz_gt4khz_pct": 2.19,
+      "warm_vocal_mid_pct": 63.7,
+      "crest_factor_db": 12.7,
+      "dur_s": 70.95,
+      "lead_voices": {
+        "Carlos_Santana": {
+          "n_notes": 300,
+          "peak_1s_nps": 17
+        },
+        "Yngwie_Malmsteen": {
+          "n_notes": 541,
+          "peak_1s_nps": 17
+        }
+      },
+      "bpm": 126.0,
+      "bars": 36
+    },
+    {
+      "file": "03_QA_Duel_VanHalen_vs_BobMarley_vs_RandyRhoads.wav",
+      "title": "Duel 3: Eddie Van Halen (Left) \u2194 Bob Marley One-Drop Dub (Center) \u2194 Randy Rhoads (Right)",
+      "desc": "36 bars @ 128 BPM (A minor). 3-Way Tempo-Gear-Shifting Q\u2013A Summit: Eddie Van Halen's Eruption-seeded high-velocity leaps & bends (Left) trade exact pitch-handoff echoes with Bob Marley's One-Drop Reggae off-beat skank & dub echo (Center) and Randy Rhoads' classical-metal runs (Right)!",
+      "harsh_fizz_gt4khz_pct": 2.87,
+      "warm_vocal_mid_pct": 63.3,
+      "crest_factor_db": 12.3,
+      "dur_s": 69.84,
+      "lead_voices": {
+        "Eddie_Van_Halen": {
+          "n_notes": 341,
+          "peak_1s_nps": 13
+        },
+        "Randy_Rhoads_Ozzy": {
+          "n_notes": 388,
+          "peak_1s_nps": 13
+        },
+        "Bob_Marley": {
+          "n_notes": 37,
+          "peak_1s_nps": 5
+        }
+      },
+      "bpm": 128.0,
+      "bars": 36
+    }
+  ]
+}
