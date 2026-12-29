@@ -1,0 +1,35 @@
+path assignments 1375 local options 19 155
+independent AABA 1.8125
+one ABCD 0.5625
+two ABCD 0.5625
+top1 HABD 0.04
+top4 HABD 0.04
+matching HABD 0.04
+broken assignments 1225 local options 19 150
+independent ABBA 1.8125
+one ABCD 0.5625
+two ABCD 0.5625
+top1 ABCD 0.5625
+top4 ABCD 0.5625
+matching ABCD 0.5625
+competing assignments 1225 local options 19 150
+independent ABBA 2.1725
+one ABCD 0.9225
+two AJBD 0.6025
+top1 ABCD 0.9225
+top4 AJBD 0.6025
+matching AJBD 0.6025
+residual_null assignments 1375 local options 19 155
+independent AABA 1.25
+one ABCD 0.0
+two ABCD 0.0
+top1 ABCD 0.0
+top4 ABCD 0.0
+matching ABCD 0.0
+noise assignments 1375 local options 19 155
+independent AABA 0.0
+one ABCD 0.0
+two ABCD 0.0
+top1 ABCD 0.0
+top4 ABCD 0.0
+matching ABCD 0.0
