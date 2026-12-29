@@ -360,6 +360,97 @@ class LinearBagCritic(nn.Module):
         return self.fc(x.mean(dim=dims)).squeeze(-1)
 
 
+class GraphMPNN2WL(nn.Module):
+    """Level 5 (2D/Graph): Permutation-equivariant directed multi-relational 2-WL Graph Neural Network.
+
+    Accepts graph adjacency tensors `x` of shape `(B, C, N, N)` where:
+      - First `n_edge` channels (default 2: `+` and `-`) are typed directed adjacencies A_e[u, v].
+      - Any remaining `C - 2` channels encode node-label one-hot features along the diagonal/rows.
+    Combines:
+      1. Multi-hop typed directed message passing (A_e @ H and A_e^T @ H),
+      2. Explicit 2-WL directed triad/triangle contractions (both Feed-Forward Loops
+         A_a[u,v]*A_b[v,w]*A_c[u,w] and Directed 3-Cycles A_a[u,v]*A_b[v,w]*A_c[w,u])
+         projected onto node-type embeddings!
+    100% invariant to arbitrary node index permutations!
+    """
+
+    def __init__(self, in_channels: int, hidden: int = 48):
+        super().__init__()
+        self.in_channels = in_channels
+        self.n_edge = min(2, in_channels)
+        self.n_node_feat = max(0, in_channels - self.n_edge)
+        # Node initial feature dim: (out_deg, in_deg) per edge type + node-type channels
+        init_dim = 2 * self.n_edge + max(1, self.n_node_feat)
+        self.node_in = nn.Linear(init_dim, hidden)
+        # 2 layers of typed directed message passing (self + out_e + in_e)
+        self.mp1 = nn.Linear(hidden * (1 + 2 * self.n_edge), hidden)
+        self.mp2 = nn.Linear(hidden * (1 + 2 * self.n_edge), hidden)
+        self.ln1 = nn.LayerNorm(hidden)
+        self.ln2 = nn.LayerNorm(hidden)
+
+        # Compact projection for 2-WL directed triad tensors (FFL + 3-cycle over all 8 edge-type triples)
+        triad_dim = 16
+        self.node_triad_proj = nn.Linear(hidden, triad_dim)
+        # Total pooled features: node (mean, max, std) + 2*(n_edge^3)*triad_dim + typed degree stats
+        n_triples = self.n_edge ** 3
+        total_dim = hidden * 3 + 2 * n_triples * triad_dim + self.n_edge * 2
+        self.head = nn.Sequential(
+            nn.Linear(total_dim, hidden * 2),
+            nn.GELU(),
+            nn.Dropout(0.15),
+            nn.Linear(hidden * 2, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, 1),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, C, N, _ = x.shape
+        A = x[:, :self.n_edge, :, :]  # (B, E, N, N)
+        # Extract typed out-degree and in-degree per node
+        out_deg = A.sum(dim=-1).transpose(1, 2) / max(1.0, float(N))  # (B, N, E)
+        in_deg = A.sum(dim=-2).transpose(1, 2) / max(1.0, float(N))   # (B, N, E)
+        if self.n_node_feat > 0:
+            # Node features stored on diagonal (B, C_node, N, N) -> diagonal (B, N, C_node)
+            nf = torch.diagonal(x[:, self.n_edge:, :, :], dim1=-2, dim2=-1).transpose(1, 2)
+        else:
+            nf = torch.ones((B, N, 1), device=x.device, dtype=x.dtype)
+
+        h = F.gelu(self.node_in(torch.cat([out_deg, in_deg, nf], dim=-1)))  # (B, N, H)
+
+        for mp, ln in [(self.mp1, self.ln1), (self.mp2, self.ln2)]:
+            msgs = [h]
+            for e in range(self.n_edge):
+                Ae = A[:, e]  # (B, N, N)
+                msgs.append(torch.bmm(Ae, h) / max(1.0, float(N)))
+                msgs.append(torch.bmm(Ae.transpose(1, 2), h) / max(1.0, float(N)))
+            h = ln(h + F.gelu(mp(torch.cat(msgs, dim=-1))))
+
+        # Explicit 2-WL directed triad contractions weighted by node-type representations!
+        z = F.gelu(self.node_triad_proj(h))  # (B, N, T)
+        triad_feats = []
+        norm_tri = max(1.0, float(N * (N - 1) * max(1, N - 2)))
+        for ea in range(self.n_edge):
+            Aa = A[:, ea]
+            for eb in range(self.n_edge):
+                Ab = A[:, eb]
+                # 2-path matrix weighted by middle node z_v: P[b, u, w, t] = sum_v Aa[u,v] * Ab[v,w] * z[v,t]
+                # Weighted adjacency Aa_z: (B, N, N, T) -> compute efficiently via einsum!
+                for ec in range(self.n_edge):
+                    Ac = A[:, ec]
+                    # Coherent / Incoherent Feed-Forward Loop: u-[ea]->v, v-[eb]->w, u-[ec]->w
+                    ffl = torch.einsum("buv,bvw,buw,but,bvt,bwt->bt", Aa, Ab, Ac, z, z, z) / norm_tri
+                    # Directed 3-Cycle: u-[ea]->v, v-[eb]->w, w-[ec]->u
+                    cyc = torch.einsum("buv,bvw,bwu,but,bvt,bwt->bt", Aa, Ab, Ac, z, z, z) / norm_tri
+                    triad_feats.append(ffl)
+                    triad_feats.append(cyc)
+
+        edge_means = A.mean(dim=(2, 3))  # (B, E)
+        edge_stds = A.std(dim=(2, 3)).nan_to_num(0.0)
+        p_node = torch.cat([h.mean(dim=1), h.amax(dim=1), h.std(dim=1).nan_to_num(0.0)], dim=1)
+        feat = torch.cat([p_node, edge_means, edge_stds] + triad_feats, dim=1)
+        return self.head(feat).squeeze(-1)
+
+
 DISCRIMINATOR_LADDER_1D = [
     ("D0_LinearBag", lambda c, sp: LinearBagCritic(c)),
     ("D1_LocalCNN1D", lambda c, sp: LocalCNN1D(c)),
@@ -374,6 +465,7 @@ DISCRIMINATOR_LADDER_2D = [
     ("D2_DilatedResNet2D", lambda c, sp: DilatedResNet2D(c)),
     ("D3_PatchTransformer2D", lambda c, sp: PatchTransformer2D(c)),
     ("D4_MultiScaleHybrid2D", lambda c, sp: MultiScaleHybrid2D(c)),
+    ("D5_GraphMPNN2WL", lambda c, sp: GraphMPNN2WL(c)),
 ]
 
 

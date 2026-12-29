@@ -255,6 +255,52 @@ def _eval_rule_delta_on_seq(
             idx = np.nonzero(mask)[0] + start
             out[idx, nxt] = 1.0
 
+    elif rtype == "run_cap":
+        # Self-abstracted persistence/run-length regulation:
+        # If tok == -1 (universal): fires on v = seq[t-1] whenever last `min_run` tokens are equal!
+        # If tok >= 0: fires on v = tok whenever last `min_run` tokens all equal `tok`.
+        tok = int(spec.get("tok", -1))
+        min_run = max(1, int(spec["min_run"]))
+        if L > min_run:
+            if tok >= 0:
+                mask = np.ones(L - min_run, dtype=bool)
+                for j in range(min_run):
+                    mask &= (seq[j: L - min_run + j] == tok)
+                out[np.nonzero(mask)[0] + min_run, tok] = 1.0
+            else:
+                ref = seq[min_run - 1: L - 1]
+                mask = np.ones(L - min_run, dtype=bool)
+                for j in range(min_run - 1):
+                    mask &= (seq[j: L - min_run + j] == ref)
+                idx = np.nonzero(mask)[0] + min_run
+                out[idx, seq[idx - 1]] = 1.0
+
+    elif rtype == "macro_chain":
+        # Level-2 self-abstracted macro-motif transition:
+        # If discovered Level-1 motif `macro_ctx` (len m) ended at `t - gap` (gap >= 0), boost/inhibit `nxt` at `t`!
+        mctx = spec["macro_ctx"]
+        gap = max(0, int(spec["gap"]))
+        nxt = int(spec["nxt"])
+        m = len(mctx)
+        start = m + gap
+        if L > start:
+            mask = np.ones(L - start, dtype=bool)
+            for j, tk in enumerate(mctx):
+                if tk >= 0:
+                    mask &= (seq[j: L - start + j] == tk)
+            out[np.nonzero(mask)[0] + start, nxt] = 1.0
+
+    elif rtype == "token_set_prev":
+        # Self-abstracted functional equivalence class transition: seq[t-lag] in prev_set => nxt in nxt_set
+        lag = max(1, int(spec.get("lag", 1)))
+        prev_set = set(int(x) for x in spec["prev_set"])
+        nxt_list = [int(x) for x in spec["nxt_list"]]
+        if L > lag:
+            mask = np.isin(seq[: L - lag], list(prev_set))
+            idx = np.nonzero(mask)[0] + lag
+            for nxt in nxt_list:
+                out[idx, nxt] = 1.0
+
     return out
 
 
@@ -425,6 +471,38 @@ def _eval_rule_delta_step(
                     break
             if ok:
                 out[int(spec["nxt"])] = 1.0
+
+    elif rtype == "run_cap":
+        tok = int(spec.get("tok", -1))
+        min_run = max(1, int(spec["min_run"]))
+        if t >= min_run:
+            if tok >= 0:
+                if all(int(prefix[t - 1 - j]) == tok for j in range(min_run)):
+                    out[tok] = 1.0
+            else:
+                ref = int(prefix[t - 1])
+                if all(int(prefix[t - 1 - j]) == ref for j in range(1, min_run)):
+                    out[ref] = 1.0
+
+    elif rtype == "macro_chain":
+        mctx = spec["macro_ctx"]
+        gap = max(0, int(spec["gap"]))
+        m = len(mctx)
+        if t >= m + gap:
+            ok = True
+            base_i = t - m - gap
+            for j, tk in enumerate(mctx):
+                if tk >= 0 and int(prefix[base_i + j]) != tk:
+                    ok = False
+                    break
+            if ok:
+                out[int(spec["nxt"])] = 1.0
+
+    elif rtype == "token_set_prev":
+        lag = max(1, int(spec.get("lag", 1)))
+        if t >= lag and int(prefix[t - lag]) in spec["prev_set"]:
+            for nxt in spec["nxt_list"]:
+                out[int(nxt)] = 1.0
 
     return out
 
