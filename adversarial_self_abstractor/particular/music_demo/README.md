@@ -97,6 +97,15 @@ Allowing motifs in a lossless dictionary $D$ to reference already-defined shorte
 - **Mozart:** annihilates **56.1% (`top_gain`: 119/212)** and **53.2% (`multiscale`: 42/79)** of all flat trapped local minima to **0-bit barrier**, cutting mean barrier by **−58.3% / −47.9%**, while strictly improving global lossless compression on **7/17 (+52.6 b)** and **11/17 (+70.8 b)** movements.
 - **Haydn:** annihilates **63.8% (`top_gain`: 275/431)** and **69.6% (`multiscale`: 151/217)** of all flat trapped local minima to **0-bit barrier**, cutting mean barrier by **−54.9% / −45.9%**, while strictly improving global lossless compression on **21/45 (+141.2 b)** and **23/45 (+95.3 b)** movements (up to **+37.7 b** on a single movement).
 
+### Exp 5C · Gapped k-mer (`kmer_nd` / Ur-Autoseed Style) Bridge Test (62 Untouched Test Movements)
+Code: [`exp5c_gapped_kmer_wormhole.py`](exp5c_gapped_kmer_wormhole.py) · C engine: [`viterbi_gapped_kt.c`](viterbi_gapped_kt.c) · Results: [`exp5c_gapped_kmer_wormhole_results.json`](results/exp5c_gapped_kmer_wormhole_results.json)
+
+Testing lossless gapped k-mer templates (`101`, `1101`, `1011`, `1001`, `10101`, `11011`, `10111`, `11101`, `110011`, paying honestly for every emitted gap literal in KT stream bits, round-trip decoded in Python):
+- **Strong real-music-only gapped skeleton signal (`top_gain` +1 gapped bridge, $2^{13} = 8,192$ dicts/mvt):**
+  - **Mozart Real:** saves **+143.0 bits** (2/17 movements, max **+113.9 b** on one movement) vs **0.0 bits** (0/16) on matched Markov-1 nulls.
+  - **Haydn Real:** saves **+185.3 bits** (8/44 movements, max **+68.8 b**) vs **+10.9 bits** (1/45) on matched Markov-1 nulls (**30× higher** real-music gapped gain).
+- **Weaker as a barrier wormhole than compositional grammar:** adding 1 gapped bridge annihilates **2.7% (Mozart) / 9.2% (Haydn)** of flat contiguous LMs (`−7.7% / −14.0%` barrier) vs **56–70%** for Exp 5B's compositional grammar. Replacing half the `multiscale` contiguous pool with gapped masks under exclusive Viterbi tiling *increases* local minima (`7.82 → 9.24` Mozart, `6.09 → 9.30` Haydn), confirming that gapped templates work best as additive/soft Graph-PWM skeletons rather than exclusive tiling rivals.
+
 ## Reproduce
 
 Requires Linux CPU, `gcc`, Python 3.10+, NumPy, SciPy, Matplotlib, and the public-domain Humdrum Mozart & Haydn quartet corpora (`music_quartets_pd`).

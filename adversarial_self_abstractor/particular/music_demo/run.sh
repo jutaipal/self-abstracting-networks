@@ -9,6 +9,7 @@ python3 exp3_relations_ambiguity.py
 python3 exp4_spring_collapse.py
 python3 exp5a_lattice_wormholes.py
 python3 exp5b_compositional_dictionary_wormhole.py
+python3 exp5c_gapped_kmer_wormhole.py
 python3 make_figures.py
 python3 make_wormhole_figure.py
 echo "All music_demo experiments and figures reproduced successfully."
