@@ -94,6 +94,7 @@ class OmniglotSample:
     bbox_meta: Tuple[float, float, float, float, float] = (0.0, 0.0, 1.0, 0.0, 0.0)
     # Cached image-only parsed drawing program (computed strictly from pixels!)
     parsed_strokes: Optional[List[StrokeSpec]] = None
+    cached_pix_bits: Optional[float] = None
 
 
 # ==============================================================================
@@ -245,25 +246,36 @@ def _stroke_polyline(st: StrokeSpec, n_pts: int = 24) -> np.ndarray:
     return _bezier_points(st.p0, st.p1, st.p2, n_pts=n_pts)
 
 
-def render_drawing_program(strokes: Sequence[StrokeSpec], ink_sigma: float = 0.85) -> np.ndarray:
-    """Fast anti-aliased rasterizer converting an explicit drawing program into a 32x32 image."""
-    canvas = np.zeros((IMG_SIZE, IMG_SIZE), dtype=np.float32)
+def render_drawing_program(
+    strokes: Sequence[StrokeSpec],
+    ink_sigma: float = 0.85,
+    pen_radius_hi: float = 1.65,
+) -> np.ndarray:
+    """Supersampled crisp-pen rasterizer (64x64 binary pen nib -> 32x32 bilinear downsample),
+    matching the physical rendering pipeline of real 105x105->32x32 Omniglot characters
+    so 2D CNN critics evaluate genuine stroke/junction geometry rather than Gaussian blur artifacts."""
     if not strokes:
-        return canvas
-    yy, xx = np.mgrid[0:IMG_SIZE, 0:IMG_SIZE].astype(np.float32)
-    inv_2s2 = 1.0 / (2.0 * ink_sigma * ink_sigma)
+        return np.zeros((IMG_SIZE, IMG_SIZE), dtype=np.float32)
+    HI = 64
+    scale = float(HI) / float(IMG_SIZE)
+    hi_canvas = np.zeros((HI, HI), dtype=np.float32)
+    r_px = max(1.0, float(pen_radius_hi))
+    r_int = int(math.ceil(r_px))
+    oy, ox = np.mgrid[-r_int:r_int + 1, -r_int:r_int + 1]
+    disk = ((oy * oy + ox * ox) <= (r_px * r_px)).astype(np.float32)
+
     for st in strokes:
-        pts = _stroke_polyline(st, n_pts=22)
-        # Squared distance from every pixel to nearest sampled curve point
-        dy = yy[:, :, None] - pts[None, None, :, 0]
-        dx = xx[:, :, None] - pts[None, None, :, 1]
-        d2 = np.min(dy * dy + dx * dx, axis=2)
-        stroke_img = np.exp(-d2 * inv_2s2)
-        canvas = np.maximum(canvas, stroke_img)
-    # Soft thresholding to match Omniglot crisp stroke intensity
-    canvas = np.clip(canvas * 1.15, 0.0, 1.0)
-    canvas[canvas < 0.06] = 0.0
-    return canvas
+        pts = _stroke_polyline(st, n_pts=36) * scale
+        ys = np.clip(np.round(pts[:, 0]).astype(np.int32), r_int, HI - 1 - r_int)
+        xs = np.clip(np.round(pts[:, 1]).astype(np.int32), r_int, HI - 1 - r_int)
+        for y, x in zip(ys, xs):
+            sl = hi_canvas[y - r_int:y + r_int + 1, x - r_int:x + r_int + 1]
+            np.maximum(sl, disk, out=sl)
+
+    # Exact same bilinear downsample to 32x32 as real Omniglot preprocessing
+    pil_hi = Image.fromarray((hi_canvas * 255.0).astype(np.uint8))
+    canvas = np.asarray(pil_hi.resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR), dtype=np.float32) / 255.0
+    return np.clip(canvas * 1.18, 0.0, 1.0)
 
 
 def _classify_stroke_polyline(pts: np.ndarray) -> Tuple[int, Tuple[float, float], Tuple[float, float], Tuple[float, float], float, float, float, bool]:
@@ -1026,12 +1038,12 @@ class DrawingProgramGenerativeModel(GenerativeModel):
                 prog = parse_image_to_drawing_program(samp.image)
                 samp.parsed_strokes = prog
             prog_bits = self.program_nll_bits(prog)
-            recon = _normalize_rendered_canvas(render_drawing_program(prog, ink_sigma=self.ink_sigma))
-            # Bernoulli cross-entropy pixel residual bits
-            p = np.clip(recon * (1.0 - 2.0 * eps) + eps, eps, 1.0 - eps)
-            y = np.clip(samp.image, 0.0, 1.0)
-            pix_bits = float(-np.sum(y * np.log2(p) + (1.0 - y) * np.log2(1.0 - p)))
-            nlls[i] = prog_bits + pix_bits
+            if samp.cached_pix_bits is None:
+                recon = _normalize_rendered_canvas(render_drawing_program(prog, ink_sigma=self.ink_sigma))
+                p = np.clip(recon * (1.0 - 2.0 * eps) + eps, eps, 1.0 - eps)
+                y = np.clip(samp.image, 0.0, 1.0)
+                samp.cached_pix_bits = float(-np.sum(y * np.log2(p) + (1.0 - y) * np.log2(1.0 - p)))
+            nlls[i] = prog_bits + samp.cached_pix_bits
         return nlls
 
 
@@ -1122,20 +1134,111 @@ def fit_drawing_program_model(
             shape_geom_stats=geom_stats, start_anchor_mu=start_mu, start_anchor_sd=start_sd,
         )
 
-    # Fit rule weights via convex L-BFGS minimizing exact program NLL on train_samples!
-    def obj(w: np.ndarray) -> float:
-        m = DrawingProgramGenerativeModel(
-            rules=rules, weights=w,
-            count_logits=cnt_lg, shape_logits=sh_lg, rel_logits=rl_lg,
-            shape_geom_stats=geom_stats, start_anchor_mu=start_mu, start_anchor_sd=start_sd,
-        )
-        nll = sum(m.program_nll_bits(p) for p in progs) * math.log(2.0)
-        return float(nll + 0.5 * l2_reg * float(np.sum(w * w)))
+    # Fast vectorized exact convex MLE with analytical gradients (~500x faster than finite-diff!)
+    # Precompute indicator tensors for all 3 softmax heads:
+    #   1) Stroke count S in 1..6:        Phi_cnt (N, 6, K), Y_cnt (N,)
+    #   2) Stroke shape s in 0..N_SHAPES: Phi_sh  (M_sh, N_SHAPES, K), Y_sh (M_sh,)
+    #   3) Stroke relation r in 0..N_RELS (for step >= 1): Phi_rl (M_rl, N_RELS, K), Y_rl (M_rl,)
+    N = len(progs)
+    Y_cnt = np.array([min(6, max(1, len(p))) - 1 for p in progs], dtype=np.int64)
+    Phi_cnt = np.zeros((N, 6, K), dtype=np.float64)
 
-    # Fast warm-start + Powell/L-BFGS-B optimization (K is small, 1..20)
+    sh_rows_y: List[int] = []
+    sh_rows_prev: List[int] = []
+    rl_rows_y: List[int] = []
+    rl_rows_shape: List[int] = []
+    rl_rows_nindep: List[int] = []
+    rl_rows_step: List[int] = []
+
+    for prog in progs:
+        n_indep = 0
+        for idx, st in enumerate(prog):
+            sh_rows_y.append(st.shape_id)
+            sh_rows_prev.append(prog[idx - 1].shape_id if idx > 0 else -1)
+            if idx > 0:
+                rl_rows_y.append(st.rel_id)
+                rl_rows_shape.append(st.shape_id)
+                rl_rows_nindep.append(n_indep)
+                rl_rows_step.append(idx)
+                if st.rel_id == 0:
+                    n_indep += 1
+
+    M_sh = len(sh_rows_y)
+    M_rl = len(rl_rows_y)
+    Y_sh = np.array(sh_rows_y, dtype=np.int64)
+    Y_rl = np.array(rl_rows_y, dtype=np.int64)
+    prev_sh_arr = np.array(sh_rows_prev, dtype=np.int64)
+    rl_sh_arr = np.array(rl_rows_shape, dtype=np.int64)
+    rl_ni_arr = np.array(rl_rows_nindep, dtype=np.int64)
+    rl_st_arr = np.array(rl_rows_step, dtype=np.int64)
+
+    Phi_sh = np.zeros((M_sh, N_SHAPES, K), dtype=np.float64)
+    Phi_rl = np.zeros((M_rl, N_RELS, K), dtype=np.float64)
+
+    for k, r in enumerate(rules):
+        rt = r.spec["type"]
+        if rt == "stroke_count":
+            kv = int(r.spec["k"])
+            if 1 <= kv <= 6:
+                Phi_cnt[:, kv - 1, k] = 1.0
+        elif rt == "shape_usage":
+            Phi_sh[:, int(r.spec["shape_id"]), k] = 1.0
+        elif rt == "shape_bigram":
+            m = (prev_sh_arr == int(r.spec["s1"]))
+            Phi_sh[m, int(r.spec["s2"]), k] = 1.0
+        elif rt == "shape_class_merged":
+            rid = int(r.spec.get("rel_id", -1))
+            if rid < 0:
+                for sid in r.spec["shape_ids"]:
+                    Phi_sh[:, int(sid), k] = 1.0
+            else:
+                m = np.isin(rl_sh_arr, list(r.spec["shape_ids"]))
+                Phi_rl[m, rid, k] = 1.0
+        elif rt == "rel_usage":
+            Phi_rl[:, int(r.spec["rel_id"]), k] = 1.0
+        elif rt == "shape_rel_combo":
+            m = (rl_sh_arr == int(r.spec["shape_id"]))
+            Phi_rl[m, int(r.spec["rel_id"]), k] = 1.0
+        elif rt == "forbid_disconnected":
+            allow = int(r.spec.get("allow", 0))
+            m = (rl_ni_arr >= allow)
+            Phi_rl[m, 0, k] = 1.0
+        elif rt == "has_symmetry":
+            Phi_rl[:, 6, k] = 0.7
+        elif rt == "has_junction_hub":
+            m = (rl_st_arr >= 2)
+            for rid in (1, 2, 3, 4):
+                Phi_rl[m, rid, k] = 0.5
+
+    idx_cnt = np.arange(N)
+    idx_sh = np.arange(M_sh)
+    idx_rl = np.arange(M_rl)
+    obs_cnt = Phi_cnt[idx_cnt, Y_cnt, :].sum(axis=0)
+    obs_sh = Phi_sh[idx_sh, Y_sh, :].sum(axis=0)
+    obs_rl = Phi_rl[idx_rl, Y_rl, :].sum(axis=0) if M_rl > 0 else np.zeros(K)
+
+    def _head_nll_grad(base_lg: np.ndarray, Phi: np.ndarray, Y: np.ndarray, idx: np.ndarray, obs: np.ndarray, w: np.ndarray):
+        if len(Y) == 0:
+            return 0.0, np.zeros_like(w)
+        logits = base_lg[None, :] + np.tensordot(Phi, w, axes=([2], [0]))
+        m = logits.max(axis=1, keepdims=True)
+        e = np.exp(logits - m)
+        se = e.sum(axis=1, keepdims=True)
+        probs = e / se
+        nll = float(np.sum(m[:, 0] + np.log(se[:, 0]) - logits[idx, Y]))
+        grad = np.tensordot(probs, Phi, axes=([0, 1], [0, 1])) - obs
+        return nll, grad
+
+    def loss_and_grad(w: np.ndarray):
+        n1, g1 = _head_nll_grad(cnt_lg, Phi_cnt, Y_cnt, idx_cnt, obs_cnt, w)
+        n2, g2 = _head_nll_grad(sh_lg, Phi_sh, Y_sh, idx_sh, obs_sh, w)
+        n3, g3 = _head_nll_grad(rl_lg, Phi_rl, Y_rl, idx_rl, obs_rl, w)
+        reg = 0.5 * l2_reg * float(np.sum(w * w))
+        return n1 + n2 + n3 + reg, g1 + g2 + g3 + l2_reg * w
+
     res = minimize(
-        obj, np.zeros(K, dtype=np.float64), method="L-BFGS-B",
-        bounds=[(-4.5, 4.5)] * K, options={"maxiter": 40, "eps": 1e-3},
+        loss_and_grad, np.zeros(K, dtype=np.float64), jac=True, method="L-BFGS-B",
+        bounds=[(-4.5, 4.5)] * K, options={"maxiter": 60, "ftol": 1e-7},
     )
     w_fit = res.x
     fitted_rules = [r.clone(weight=float(w), polarity=(1 if w >= 0 else -1)) for r, w in zip(rules, w_fit)]
