@@ -1,0 +1,189 @@
+{
+  "overall": {
+    "n": 20,
+    "roc_auc": 0.935,
+    "brier": 0.1029,
+    "log_loss": 0.3066,
+    "strict_correct": 16,
+    "ties": 1,
+    "eff_acc": 0.825,
+    "mean_p_real": 0.79,
+    "mean_p_auto": 0.205
+  },
+  "per_domain": {
+    "cat": {
+      "auc": 0.92,
+      "brier": 0.091,
+      "mean_p_real": 0.8,
+      "mean_p_auto": 0.14
+    },
+    "flower": {
+      "auc": 0.96,
+      "brier": 0.1148,
+      "mean_p_real": 0.78,
+      "mean_p_auto": 0.27
+    }
+  },
+  "items": [
+    {
+      "code": "V01",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.85,
+      "sq_err": 0.0225,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V02",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 0.9,
+      "sq_err": 0.01,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V03",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 1.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V04",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.1,
+      "sq_err": 0.01,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V05",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.35,
+      "sq_err": 0.4225,
+      "status": "SUSPECTED_REAL_AS_AUTO"
+    },
+    {
+      "code": "V06",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V07",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.7,
+      "sq_err": 0.49,
+      "status": "FOOLED_AUTO_AS_REAL"
+    },
+    {
+      "code": "V08",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 1.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V09",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 1.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V10",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.3,
+      "sq_err": 0.09,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V11",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.7,
+      "sq_err": 0.09,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V12",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 0.6,
+      "sq_err": 0.16,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V13",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.3,
+      "sq_err": 0.09,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V14",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 0.5,
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    },
+    {
+      "code": "V15",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V16",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 1.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V17",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.65,
+      "sq_err": 0.4225,
+      "status": "FOOLED_AUTO_AS_REAL"
+    },
+    {
+      "code": "V18",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V19",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "V20",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.0,
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    }
+  ]
+}

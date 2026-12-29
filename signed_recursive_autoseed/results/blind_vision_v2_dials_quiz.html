@@ -3,25 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blinded Vision Test v2 (Fixed FG/BG + Probability Dials)</title>
+  <title>Blinded Vision Test v2 (Probability Dials + Spatial Artifact Pinpointer)</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b1120; color: #f8fafc; padding: 26px 18px 60px;
+      background: #0b1120; color: #f8fafc; padding: 26px 18px 64px;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
     h1 { text-align: center; margin: 0 0 8px; color: #38bdf8; }
-    .sub { text-align: center; color: #94a3b8; margin: 0 0 24px; font-size: 0.94rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 18px; font-size: 0.94rem; line-height: 1.5; }
+    .toolbar {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .tbtn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b;
+      color: #e2e8f0; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tbtn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px; }
     .card {
       background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 11px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .top { display: flex; justify-content: space-between; align-items: center; }
     .code { font-weight: 700; color: #7dd3fc; font-size: 1rem; }
-    .pct { font-weight: 700; font-size: 0.85rem; padding: 2px 7px; border-radius: 999px; background: #0f172a; color: #cbd5e1; }
-    img { width: 100%; border-radius: 8px; display: block; }
+    .pct { font-weight: 700; font-size: 0.84rem; padding: 2px 7px; border-radius: 999px; background: #0f172a; color: #cbd5e1; }
+    .imgbox {
+      position: relative; width: 100%; border-radius: 8px; overflow: hidden;
+      cursor: crosshair; user-select: none;
+    }
+    .imgbox img { width: 100%; display: block; pointer-events: none; }
+    .pin {
+      position: absolute; width: 20px; height: 20px; margin-left: -10px; margin-top: -10px;
+      border-radius: 50%; border: 2px solid #fff; background: rgba(239, 68, 68, 0.88);
+      color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 0 8px rgba(0, 0, 0, 0.85); cursor: pointer;
+    }
+    .pin::after {
+      content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: #fef08a; pointer-events: none;
+    }
+    .pinrow {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: #94a3b8; min-height: 18px;
+    }
+    .clr {
+      background: none; border: none; color: #f87171; font-size: 0.73rem;
+      cursor: pointer; padding: 0; font-weight: 600;
+    }
+    .clr:hover { text-decoration: underline; }
     input[type=range] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
     .scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: #94a3b8; }
     .panel {
@@ -29,44 +60,104 @@
       padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
     textarea {
-      width: 100%; height: 70px; background: #0f172a; color: #e2e8f0;
-      border: 1px solid #475569; border-radius: 8px; padding: 8px; font-family: monospace;
+      width: 100%; height: 84px; background: #0f172a; color: #e2e8f0;
+      border: 1px solid #475569; border-radius: 8px; padding: 8px; font-family: monospace; font-size: 0.85rem;
     }
+    .btnrow { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: none;
+      padding: 9px 16px; border-radius: 8px; border: none;
       background: #0284c7; color: #fff; font-weight: 700; cursor: pointer;
     }
+    .btn.sec { background: #334155; }
+    .btn:hover { filter: brightness(1.12); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Blinded Vision Test v2 (V01 – V20): Probability Dials</h1>
-    <p class="sub">10 Real Photos vs. 10 Upgraded FG/BG-Separated Signed-Autoseed Pictures (5 Cats + 5 Flowers each).<br/>
-    Slide each dial from <strong>0% (Definitely Autoseed)</strong> → <strong>50% (Unsure)</strong> → <strong>100% (Definitely Real)</strong> — lets us compute exact human ROC-AUC &amp; Brier score!</p>
+    <h1>Blinded Vision Test v2 (V01 – V20): Probability Dials + Spatial Artifact Pointer</h1>
+    <p class="sub">
+      <strong>Click directly on any image</strong> to drop a red crosshair pin <code>(x%, y%)</code> on the exact spot that looks wrong/fake (click a pin again to remove it; up to 4 pins per picture).<br/>
+      Slide each dial from <strong>0% (Auto)</strong> &rarr; <strong>50% (Unsure)</strong> &rarr; <strong>100% (Real)</strong>. Clicking flaws feeds exact spatial residual coordinates back into Autoseed!
+    </p>
+    <div class="toolbar">
+      <button class="tbtn" onclick="loadPrevV2()">Pre-fill My V2 Probabilities (so I can just click flaws)</button>
+      <button class="tbtn" onclick="clearAllPins()">Clear All Pins</button>
+    </div>
     <div id="grid" class="grid"></div>
     <div class="panel">
-      <strong>Export Your Probability Ratings (Zero Spoilers — Paste into Chat for Exact ROC-AUC &amp; Calibration Scoring!):</strong>
-      <button class="btn" onclick="exportProbs()">Generate Probability Summary</button>
-      <textarea id="outBox" readonly placeholder="Adjust dials above, then click to export..."></textarea>
+      <strong>Export Probabilities + Exact Clicked Flaw Coordinates <code>@(x,y)</code>:</strong>
+      <div class="btnrow">
+        <button class="btn" onclick="exportAll()">Generate &amp; Copy Probs + Pins</button>
+        <button class="btn sec" onclick="exportPinsOnly()">Copy Clicked Pins Only</button>
+      </div>
+      <textarea id="outBox" readonly placeholder="Click wrong spots on images above, then export..."></textarea>
     </div>
   </div>
   <script>
-    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@signed-recursive-autoseed/signed_recursive_autoseed/results/blind_test_pictures_v2";
-    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4f25770/signed_recursive_autoseed/results/blind_test_pictures_v2";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
     const IMG_BASE = isLocal ? "blind_test_pictures_v2" : CDN;
+    const prevV2 = {
+      V01:85, V02:90, V03:100, V04:10, V05:35, V06:0, V07:70, V08:100, V09:100, V10:30,
+      V11:70, V12:60, V13:30, V14:50, V15:0, V16:100, V17:65, V18:0, V19:0, V20:0
+    };
     const vals = {};
+    const pins = {};
     const g = document.getElementById("grid");
+
+    function renderPins(code) {
+      const box = document.getElementById("box_" + code);
+      const info = document.getElementById("pinfo_" + code);
+      box.querySelectorAll(".pin").forEach(el => el.remove());
+      const arr = pins[code];
+      arr.forEach((pt, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "pin";
+        dot.style.left = pt[0] + "%";
+        dot.style.top = pt[1] + "%";
+        dot.title = `Flaw #${idx + 1} at (${pt[0]}%, ${pt[1]}%) — click to remove`;
+        dot.textContent = String(idx + 1);
+        dot.onclick = (e) => {
+          e.stopPropagation();
+          pins[code].splice(idx, 1);
+          renderPins(code);
+        };
+        box.appendChild(dot);
+      });
+      info.textContent = arr.length ? ("Pins: " + arr.map(p => `(${p[0]},${p[1]})`).join(" ")) : "Click image to mark flaw";
+    }
+
     for (let i = 1; i <= 20; i++) {
       const code = "V" + String(i).padStart(2, "0");
       vals[code] = 50;
-      const c = document.createElement("div"); c.className = "card";
+      pins[code] = [];
+      const c = document.createElement("div");
+      c.className = "card";
       c.innerHTML = `
         <div class="top"><span class="code">${code}</span><span class="pct" id="lbl_${code}">50% Real</span></div>
-        <img src="${IMG_BASE}/${code}.png" onerror="this.onerror=null;this.src='${CDN}/${code}.png';" alt="${code}" />
+        <div class="imgbox" id="box_${code}">
+          <img src="${IMG_BASE}/${code}.png" onerror="this.onerror=null;this.src='${CDN}/${code}.png';" alt="${code}" />
+        </div>
+        <div class="pinrow">
+          <span id="pinfo_${code}">Click image to mark flaw</span>
+          <button class="clr" onclick="clearPins('${code}')">Clear</button>
+        </div>
         <input type="range" min="0" max="100" step="5" value="50" id="sl_${code}" />
         <div class="scale"><span>0% Auto</span><span>50%</span><span>100% Real</span></div>
       `;
       g.appendChild(c);
+
+      const box = c.querySelector(".imgbox");
+      box.onclick = (e) => {
+        if (pins[code].length >= 4) return;
+        const r = box.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, Math.round(((e.clientX - r.left) / r.width) * 100)));
+        const y = Math.max(0, Math.min(100, Math.round(((e.clientY - r.top) / r.height) * 100)));
+        pins[code].push([x, y]);
+        renderPins(code);
+      };
+
       const sl = c.querySelector("input");
       const lb = c.querySelector(".pct");
       sl.oninput = () => {
@@ -76,17 +167,48 @@
         lb.style.color = v > 55 ? "#34d399" : (v < 45 ? "#c084fc" : "#cbd5e1");
       };
     }
-    function exportProbs() {
-      const arr = [];
-      for (let i = 1; i <= 20; i++) {
-        const code = "V" + String(i).padStart(2, "0");
-        arr.push(`${code}:${vals[code]}`);
+
+    function clearPins(code) { pins[code] = []; renderPins(code); }
+    function clearAllPins() { for (const k in pins) { pins[k] = []; renderPins(k); } }
+
+    function loadPrevV2() {
+      for (const code in prevV2) {
+        const v = prevV2[code];
+        vals[code] = v;
+        const sl = document.getElementById("sl_" + code);
+        const lb = document.getElementById("lbl_" + code);
+        sl.value = v;
+        lb.textContent = v + "% Real";
+        lb.style.color = v > 55 ? "#34d399" : (v < 45 ? "#c084fc" : "#cbd5e1");
       }
-      const txt = "VISION_V2_PROBS: " + arr.join(" ");
+    }
+
+    function _copy(txt) {
       const box = document.getElementById("outBox");
       box.value = txt;
       box.select();
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    }
+
+    function exportAll() {
+      const arr = [];
+      for (let i = 1; i <= 20; i++) {
+        const code = "V" + String(i).padStart(2, "0");
+        const pstr = pins[code].length ? ("@" + pins[code].map(p => `(${p[0]},${p[1]})`).join(";")) : "";
+        arr.push(`${code}:${vals[code]}${pstr}`);
+      }
+      _copy("VISION_V2_PROBS_PINS: " + arr.join(" "));
+    }
+
+    function exportPinsOnly() {
+      const arr = [];
+      for (let i = 1; i <= 20; i++) {
+        const code = "V" + String(i).padStart(2, "0");
+        if (pins[code].length) {
+          arr.push(`${code}@${pins[code].map(p => `(${p[0]},${p[1]})`).join(";")}`);
+        }
+      }
+      _copy("VISION_V2_PINS: " + (arr.length ? arr.join(" ") : "(no pins clicked yet)"));
     }
   </script>
 </body>
