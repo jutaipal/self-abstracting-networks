@@ -846,3 +846,18 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
   - Redid `01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav` as two 40-bar @ 106 BPM tracks (94.5s, Yngwie peak 16 nps, 100% ear-verified in-tune):
     1. `01_g4_world_summit_moore_santana_reggae_yngwie_16nps_v2_InTuneFeedback.wav/.mp3`: faithful Track AR redo upgraded with `InTuneExpressiveBluesEngine` (strictly diatonic bends, centered ±25c vibrato, pre-amp 2f/3f harmonic feedback).
     2. `02_g4_world_summit_LayerCake_CMI_Guided_QA_16nps.wav/.mp3`: genuinely steered by 4 `autoseed_graph.layer_cake.layer_cake_fit_binary` Crystal classifiers at strict `alpha=0.05` (Santana `k=3, +0.32`, Reggae `k=2, +0.30`, Yngwie `k=6, +1.57`; Moore Blues-Rock honestly abstained `L=0` as shared rock/blues centroid, peeling `hold_frac` & `-1h:(0,0,0)` at `alpha=0.15`) + Zero-AI Q-A pitch handoffs (`74->69->69->72->86`).
+
+### Prompt 112 (2026-12-29)
+> and does the current autoseed version find kmers or PWM like structures in music, has the shard approach and PWM been eliminated at some point
+> can you go back to the pwm approach, does it help now? one assumes that the kmers are not lonely
+
+- **Commit:** `signed-recursive-autoseed@e150b24` (`signed_recursive_autoseed/music_autoseed_pwm_and_shards.py`)
+- **Key Empirical Findings (Strict Zero-Leakage Song/Quartet CV):**
+  1. **Musical k-mers are MASSIVELY non-lonely at k >= 4 (phase transition from k=3):**
+     - 19-Guitarist Corpus (138k tokens): k=3 `13.3%` non-lonely (`0.96x`) -> k=4 `57.5%` (`1.23x, Z=+4.17`) -> k=5 `72.5%` (`2.08x, Z=+7.96`) -> k=6 `82.5%` (`2.75x, Z=+9.05`; Markov-1 null `2.5%, 0.98x`).
+     - Mozart vs. Haydn Quartets (133k tokens): k=5 `95.0%` non-lonely (`2.51x, Z=+11.00`), k=6 `92.5%` (`4.47x, Z=+13.64`; Markov-1 null `7.5%, 0.99x`).
+  2. **Autoseed Multinomial-1 PWMs + Parent-Anchored Shard Extension beat exact k-mers cleanly:**
+     - Same exact k=4 seeds on 19 guitarists: `exact_k4_only` `0.6737` (Top-1 `20.9%`, Top-3 `41.3%`) -> `pwm_core_k4` `0.7327` (Top-1 `28.6%`, Top-3 `49.0%`) -> `pwm_shard_ext` Top-3 `52.9%`; Combined `Ur-v3 + Shard-PWM` hit new record **`Macro AUC = 0.7679 / Top-3 = 54.4%`**.
+     - Mozart vs. Haydn whole-quartet CV: `exact_k4_only` `0.6493` -> `pwm_core_k4` `0.6789` -> `pwm_shard_ext` `0.6797`.
+  3. **Rescued Layer-Cake at strict alpha=0.05 on ALL 4/4 G4 guitarist families:** Moore `0.500 (k=0.2) -> 0.572 (k=2.0)`, Santana `0.560 -> 0.636`, Reggae `0.498 (k=0.2) -> 0.577 (k=1.4)`, Yngwie `0.736 -> 0.775`.
+  4. **Recovered real 6-8 interval signature licks blind:** B.B. King Box `>+4,+3,0,0,-3,+3` (W=6, Z=10.8), EVH Eruption tapping triad `+3,+3,<-4,+3,+3,<-4,+3,+3` (W=8, Z=35.4, with fuzzy `+3/>+4` inversion slots), Alexi Laiho half-step shred trill (W=8, Z=26.0).
