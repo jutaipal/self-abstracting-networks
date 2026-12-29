@@ -150,3 +150,24 @@ To cure the Stage 1 `EvoFlow128` Decoder Gravity Well, we built a **Zero-NN Diff
   - `V4_WhatRemains_Vermeer`: **`V = 0.367`** (`AntiFog = 0.929, 1/f = 2.44, Coh = 0.745` — Vermeer silhouette sculpted solely from 12 weak residual modes after stripping top-8 natural modes)
   - vs. `EvoFlow_OrthoBest` (`V = 0.341`), `Control_WhiteNoise` (`V = 0.221`), `Control_MuddyFog` (`V = 0.147`).
 - **Honest Remaining Wall & Theory Link:** In the 20-artwork sweep, global-average `Z`-space repulsion (`w_repel = 3.2`) pushed candidates onto a shared outer shell of the non-negative `RI-MWS` cone (pairwise global retention `0.21×` despite visually distinct spatial geometry and `Ortho-r = +0.715`). This matches the Lean 4 `recursive_avg_pooling_erases_detectable_feature` and `Cutoff.lean` non-convex frontier results in `autoseed_graph`: future Decoder-Free synthesis should apply repulsion and fidelity over **Spatial-Pyramid (`1×1 + 2×2 + 4×4`) oriented Fisher-Vector local residuals** rather than global spatial means alone.
+
+
+---
+
+## Stage 8: Visionary `Ur-Autoseed` — Compositional Zero-NN Art & Breaking Stage 7's Shell Compression
+
+Integrated the core architecture of `autoseed-graph-ur-autoseed` (`ur-autoseed-prediction-guided` @ `65b8ae3`) directly into our 2-scale Decoder-Free Zero-NN visual synthesizer (`visionary_creativity/run_stage8_visionary_ur_autoseed.py`):
+
+- **End-to-End Differentiable Dense `8×8` $\mathrm{SIM}(2)$ Curvelet-Graph Soft-PWM (`K = 64` nodes, `V = 12` GMM part prototypes, `6` smooth `(distance, cos 2Δθ, cos 2Δφ)` relational edge channels, plus `1×1 + 2×2` Spatial-Pyramid L1 Fisher pooling & 2-hop triangle closure L3).**
+- **Exact Spatial-Null (`permuted_labels`) Relational Discovery on 600 Real Images (`Cats, Dogs, Humans, Flowers`):** Holding 2D planar edge wiring fixed and permuting only node labels within each image cleanly discovered **`115 / 864` natural compositional peaks (`Z > +3`, max `+8.51`)** and **`121 / 864` statistically forbidden taboo relational holes (`Z < -3`, deepest `-9.35`)** — natural legible parts wired into taboo `(distance, angle, bearing)` spatial constellations.
+- **Breaking Stage 7's Shell Compression (Sequential 20-Artwork Joint-Repulsion Sweep, 128×128):**
+  - **Pairwise Marginal Novelty in `S^27` MWS Space:** jumped from `0.141` (Stage 7 `RI-MWS` only) → **`0.720` (`5.10×` higher, zero exhaustion decay across all 20 artworks!)**, vs. `0.22` (and collapsing to `0.10` by #15) for `EvoFlow128`.
+  - **Compositional `Ur-Graph` Space:** `Ur-kNN5 = 3.040` (`2.34×` the median real-image pairwise distance `1.298`), sequential `Ur-Marg = 2.814` (`92.6%` marginal retention between successive creations!), **`Ur-Rank90 = 9 / 20`** (`9×` higher dimensional freedom than `EvoFlow128`'s `Rank90 = 1`), mean Taboo Edge Excess `= +0.52`, and `V = 0.486` (`Coh = 0.675, AntiFog = 0.736`).
+- **Six Native `256×256` Gallery-Grade Visionary `Ur-Autoseed` Compositional Prints (`2400×2400 @ 300 DPI`):**
+  - `U5_CrossScale_Taboo`: **`V = 0.705`** (`MWS-kNN = 1.026, Ur-kNN = 2.05, Coh = 0.740, 1/f = 2.44`)
+  - `U2_Cubist_Shear_Matrix`: **`V = 0.690`** (`MWS-kNN = 1.047, Ur-kNN = 1.67, Coh = 0.698, 1/f = 2.17, Taboo = +0.83`)
+  - `U1_Taboo_Constellation`: **`V = 0.634`** (`MWS-kNN = 0.875, Ur-kNN = 4.39, AntiFog = 0.901, Taboo = +1.02`)
+  - `U3_JointRepul_Shoulder`: **`V = 0.523`** (`Ur-kNN = 3.96, Coh = 0.729, Taboo = +1.81`)
+  - `U4_Cubist_Vermeer`: **`V = 0.521`** (`Ur-kNN = 4.68, AntiFog = 0.866, Coh = 0.717, Taboo = +1.87` — Vermeer's chiaroscuro and part palette rewired into bold faceted taboo constellations)
+  - `U6_Botanical_Trellis`: **`V = 0.450`** (`Ur-kNN = 4.80, AntiFog = 0.874, Coh = 0.704, Taboo = +1.97`)
+- **Honest Visual Note:** Strong `Ur-kNN5` repulsion slightly accentuates high-contrast border stripes on `U1/U3/U4/U6` because `rad_norm` (distance from center) sits inside the node descriptor; dropping `rad_norm` from the generative repulsion loss is an easy refinement for border-free compositional canvases.

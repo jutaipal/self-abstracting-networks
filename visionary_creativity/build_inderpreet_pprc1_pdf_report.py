@@ -202,7 +202,7 @@ def build_pdf():
     s_bul   = ParagraphStyle("BulCustom", parent=s_body, leftIndent=11, firstLineIndent=-7, spaceAfter=3.0)
     s_cap   = ParagraphStyle("CapCustom", parent=styles["Normal"], fontName="DVI",
                              fontSize=7.4, leading=9.8, textColor=SLATE, spaceBefore=2, spaceAfter=6)
-    s_box   = ParagraphStyle("BoxCustom", parent=s_body, fontSize=7.9, leading=10.8, spaceAfter=0)
+    s_box   = ParagraphStyle("BoxCustom", parent=s_body, fontSize=7.2, leading=9.8, spaceAfter=0)
 
     def make_callout(title_txt, body_txt, bg=BG_LT, border_col=NAVY):
         t = Table([[Paragraph(f"<b>{title_txt}</b><br/>{body_txt}", s_box)]], colWidths=[178*mm])
@@ -252,7 +252,8 @@ def build_pdf():
     # =========================================================================
     story.append(Paragraph("Comparative Genomics & Cis-Regulatory Audit of the MYC–PPRC1 Axis", s_title))
     story.append(Paragraph(
-        "Prepared for Inderpreet Sur — Companion Analysis to Sur, Yu, Zielke, Dong, Zhao, Pilström, Palin, Yan, Varjosalo & Taipale "
+        "Prepared for Inderpreet Sur by Antigravity AI Research Agent (with Jussi Taipale) — Companion Analysis to "
+        "Sur, Yu, Zielke, Dong, Zhao, Pilström, Palin, Yan, Varjosalo &amp; Taipale "
         "(bioRxiv 2026.12.01.770473: <i>MYC–PPRC1 axis drives ribosome biogenesis and cancer</i>) | December 29, 2026", s_sub))
     story.append(HRFlowable(width="100%", thickness=1.2, color=NAVY, spaceAfter=6))
 
@@ -414,19 +415,29 @@ def build_pdf():
         story.append(Paragraph(f"• {b}", s_bul))
 
     story.append(Spacer(1, 4))
-    story.append(fit_img(fig4_path, width_mm=162))
+    story.append(fit_img(fig4_path, width_mm=122))
     story.append(Paragraph(
         "<b>Figure 4.</b> Stage 6C <i>motifscan</i> (1,987 experimental PWMs + exact <i>scan_tss</i>) comparative promoter atlas across 7 mammals (335 promoters). "
         "(A) Direct 1,987-PWM contrast of RP (+) vs. RiBi (−). (B) Base-pair TSS positional profiles (-240..+160 bp) showing the +27 bp RiBi MYC peak, -41 bp RP BANP peak, and -91/-64 bp <i>PPRC1</i> ZNF143 array. "
         "(C) Mean motif density across classes. (D) Exact <i>PPRC1</i> promoter motif coordinates across 7 mammals ordered by body mass.", s_cap))
 
-    story.append(Spacer(1, 3))
+    story.append(Spacer(1, 2))
     story.append(make_callout(
-        "Methods & Reproducibility:",
-        "Canonical TSS coordinates and strand-oriented sequences fetched from Ensembl REST API (release 113+); life-history traits from AnAge HAGR; cancer mortality risk from Vincze et al. 2022 (<i>Nature</i>); "
-        "cross-species adult RNA-seq from NCBI GEO GSE190756 (Lu et al. 2022, <i>Cell Metabolism</i>; 522 samples, log2 CPM &amp; housekeeping-normalized); PWM scanning, positional TSS profiling, and de novo "
-        "<i>autoseed</i> performed with <i>motifscan</i> (<i>tss_motif</i> v1.11.0; 1,987 HT-SELEX/CAP-SELEX/JASPAR motifs, frac=0.85). All scripts and JSON outputs are archived on branch "
-        "<i>visionary-creativity</i> of <i>self-abstracting-networks</i> (Stage 6B–6F).",
+        "Provenance — Prompts, Repositories &amp; Data Sources Used (Signed: Antigravity AI Research Agent, with Jussi Taipale, 2026-12-29):",
+        "<b>User Prompts Guiding This Audit:</b> "
+        "(1) <i>\"find differences in promoters for ribosome biogenesis factors, ribosomal proteins or PPRC1\"</i> (+ <i>\"you can run motifscan if needed\"</i>); "
+        "(2) <i>\"can you see any correlation to animal size or lifespan, number of stem cell divisions etc?\"</i>; "
+        "(3) <i>\"write short report on the PPRC1 scaling\"</i> + <i>\"look also at the intronic enhancer, or are you talking about that? give clear prediction, does increased or decreased PPRC1 expression scale, and is that visible from GEX?\"</i>; "
+        "(4) <i>\"is this statistically significant, it could be relevant to our paper in BioRxiv... Alex Stark also has biorxiv that explains the mechanism, be careful not to take things from there without attribution\"</i>; "
+        "(5) <i>\"compare across phyla, including invertebrates? there are conserved MYC GEX targets that do not have E-boxes, are they TCT promoter driven? or is there another mechanism?\"</i>; "
+        "(6) <i>\"write PDF report for Inderpreet; before writing, look also the mitochondrial targets, do they have different promoter set in mammals? so Srl to PGCa and PGCb instead of PPRC1.\"</i><br/>"
+        "<b>Repositories &amp; Software:</b> "
+        "<b>github.com/jutaipal/self-abstracting-networks</b> (branch <i>visionary-creativity</i>, commits 9fb1d32–190d024; scripts <i>run_stage6b</i> through <i>run_stage6f</i> &amp; <i>build_inderpreet_pprc1_pdf_report.py</i>); "
+        "<b>github.com/jutaipal/motifscan</b> (<i>tss_motif</i> v1.11.0; 1,987 HT-SELEX/CAP-SELEX/JASPAR PWMs, <i>scan_tss</i>, <i>known_motifs</i>, de novo <i>autoseed</i>); "
+        "<b>github.com/jutaipal/autoseed_graph</b> (<i>kmer_nd</i> signed contrastive discovery).<br/>"
+        "<b>External Public Datasets:</b> Ensembl REST API (canonical TSS promoters &amp; Intron 1 sequences across 68 mammals &amp; 9 metazoan classes); "
+        "AnAge HAGR (mammalian body mass &amp; longevity); Vincze et al. 2022 (<i>Nature</i>, mammalian cancer mortality risk); "
+        "NCBI GEO GSE190756 (Lu et al. 2022, <i>Cell Metabolism</i>; 522 mammalian RNA-seq samples across 20 species × 6 tissues).",
         bg=BG_LT, border_col=TEAL
     ))
 
@@ -434,7 +445,7 @@ def build_pdf():
         canvas.saveState()
         canvas.setFont("DV", 7.2)
         canvas.setFillColor(SLATE)
-        canvas.drawString(16*mm, 9.5*mm, "MYC–PPRC1 Comparative Genomics Audit (for Inderpreet Sur)  |  Sur et al., bioRxiv 2026")
+        canvas.drawString(16*mm, 9.5*mm, "MYC–PPRC1 Comparative Genomics Audit  |  Prepared for Inderpreet Sur (Antigravity AI Agent w/ Jussi Taipale, 2026-12-29)")
         canvas.drawRightString(A4[0] - 16*mm, 9.5*mm, f"Page {doc_.page}")
         canvas.restoreState()
 
