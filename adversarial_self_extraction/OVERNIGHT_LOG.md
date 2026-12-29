@@ -135,3 +135,30 @@ Reviewed:
 ### 11:56–12:00 UTC — Figure 5, Visual Audit & Report Finalization
 - Generated and visually audited `figures/fig5_phase2_autoseed_graph.png` (caught and fixed an apples-to-oranges Music neural-vs-max AUC comparison and label overlaps before finalizing).
 - Total cumulative local compute (Phase 1 + Phase 2): **~4.1 hours** on 1× RTX 3060 + 4 CPU threads. Zero purchased compute; `main` untouched.
+
+
+---
+
+## Phase 3 Log — Cross-Thread 4th-Domain Transfer & Recursive Self-Abstraction of Best Models (12:36–14:05 UTC)
+
+### 12:36–12:50 UTC — Cross-Thread Handoff & 4th-Domain Validation (`autoseed-text-detect`, conv `c5532feb`)
+- Audited sibling threads and sent ASE handoff note (`/home/agy/.gemini/antigravity-cli/scratch/autoseed-text-detect/ASE_CONTRIBUTION_NOTE.md`) to the AI text detection thread (`c5532feb`) plus Level-2 `motif_copy` note to the guitar/music thread (`5543c501`).
+- The AI-text-detect thread independently tested our unmodified 16-symbol ASE engine on their `Qwen/Qwen2.5-0.5B` probability-dynamics trajectories (`dyn_seqs`, `V=16, L=64`) in 2m55s (`autoseed-text-detect/results/ase_dynamics_log.txt`):
+  - **Zero-AI One-Class Pre-GPT Human ASE Grammar (4 rules, 166 bits, zero AI examples):** `Rule Chi2` hit **`0.8542`** HC3 medicine, **`0.7720`** finance, **`0.7371`** HC3 In-Domain (+3.3 to +9.7 pts over continuous `Autoseed-Anomaly`), and two-sided typicality eliminated every `<0.50` inversion across all 11 benchmarks (lifting unseen non-RLHF `mpt` from `0.291` to **`0.6293`**).
+  - **Paired ASE LLR (6–7 rules, ~310 bits) vs one-shot `kmer_nd`:** **+12.1 to +15.1 pts** across HC3 In-Domain (`0.8258 -> 0.9622`), RAID Held-Out (`0.7552 -> 0.9064`), zero-shot HC3->RAID (`0.9201`), unseen `mpt-chat` (`0.6964 -> 0.8164`), `gpt2` (`0.6600 -> 0.7558`), and GPT-4 paraphrases (`0.5409 -> 0.6569`), while fixing their live creative paragraph genre-shift flip.
+
+### 12:50–12:55 UTC — Phase 3B Dense Labelled Graph + `D5_GraphMPNN2WL` (`results/phase3/exp3b_dense_graph_gnn2wl.json`, `3.3 min`)
+- Added permutation-equivariant directed multi-relational 2-WL GNN critic (`GraphMPNN2WL` in `core/discriminators.py`, verified exact permutation invariance to `1e-5` in `tests/test_phase3_self_abstraction.py`) + `k=2 -> k=3` rule-lifting self-abstraction.
+- On the exact same 3 moderate-density graph seeds (821–823): jumped from Phase 2 2D CNN (`F1=0.13`, `0/3` FFL, `excessNLL=+0.884b`, `maxAUC=0.661`) to **`F1 = 0.57`**, **`3/3` (100%) Coherent FFL**, **`excessNLL = +0.540b`**, **`MDL = 33,625b` (−97b)**, **`maxAUC = 0.636`** — with Seed 823 recovering **BOTH Coherent FFL (+) AND Forbidden 3-Cycle (-) simultaneously (`F1 = 0.80`, `maxAUC = 0.549`, `excessNLL = +0.247b`)**.
+
+### 12:55–13:46 UTC — Phase 3A Recursive Self-Abstraction of Best Music Models (`results/phase3/exp3a_music_v3_self_abstracted.json`, `50.7 min`)
+- Warm-started Stage-2 ASE directly from converged Phase 2B `D_v2` rules on all 3 quartet-grouped Mozart & Haydn seeds, adding universal/token `run_cap`, `macro_chain`, `phase_token`, and functional meta-class merging (`core/self_abstraction.py`).
+- **Haydn (3-seed mean, improved every metric):** `testNLL: 110.83b -> 110.56b` (now within **0.95 bits/phrase** of the 570k-bit Causal Transformer `109.61b` at **638 bits = 895× smaller**), `MDL: 40,479b -> 40,439b` (−40b), `neuralAUC: 0.769 -> 0.744`, `maxAUC: 0.871 -> 0.870`. Automatically discovered universal `run_cap` (`any tok x4 => inhibit`, `w = -1.01 / -1.08`, 2/3 seeds) and functional meta-class merges (3/3 seeds).
+- **Mozart (3-seed mean):** `testNLL: 110.74b -> 110.64b`, `MDL: 29,139b -> 29,133b` (lowest overall Two-Part MDL); `neuralAUC` traded `0.737 -> 0.763` (improved `0.735 -> 0.699` on Seed 601).
+- **8-Phrase Mozart-vs-Haydn Composer Persistence:** increased to **`NN = 0.886 / LR = 0.936`** (up from `0.869 / 0.922`, vs Real `0.718 / 0.631`).
+
+### 13:46–14:02 UTC — Phase 3C Omniglot v4 Spatial-Layout Self-Abstraction (`results/phase3/exp3c_omniglot_v4_spatial_layout.json`, `15.5 min`)
+- Warm-started from `D_v3` and self-abstracted continuous character-frame spatial-layout rules (`layout_centered`, `layout_bbox_fill`, etc., strictly image-only, exact MC `log Z` normalization + 48b frame prior accounting).
+- **3/3 seeds automatically discovered the same 2 spatial-layout meta-rules** (`centered +1.67`, `bbox_fill +1.34`), cutting held-out Two-Part MDL by **−402 bits** (`107,145b -> 106,744b`, best overall Omniglot MDL) with hidden human stroke recovery at `MAE = 0.961`, `exact = 38.2%`, `within-1 = 76.3%`, `order = 0.606`.
+- **Honest Wall 1 falsification:** Post-hoc affine box rescaling slightly worsened 2D CNN realism (`maxAUC: 0.952 -> 0.962`) by stretching single quadratic Bézier arcs — narrowing Wall 1 cleanly to **per-stroke multi-segment cubic/S-curve motor geometry** rather than global bounding-box scaling.
+- Cumulative local compute across Phases 1–3: **~5.25 hours** on 1× RTX 3060 + 4 CPU threads; **8/8** pytest tests passing; `main` untouched.

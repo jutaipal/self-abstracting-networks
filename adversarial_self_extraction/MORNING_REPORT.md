@@ -119,3 +119,20 @@ Following the Phase 1 summary, we directly integrated the compiled C core of `ju
 1. **Graph domains:** Add a permutation-equivariant **2-WL / Message-Passing GNN critic** to `core/discriminators.py` to test simultaneous `3/3` recovery of dominant FFLs, rare 1-edit shoulders, and forbidden cycles via `autoseed_graph.fastmotifs`.
 2. **Music:** Extend the 16-symbol stream to **explicit 2-voice (Vln1 + Cello) + tonal-key state** with Level-2 phrase-chunk grammar induction to close the remaining tabular `maxAUC` gap (`0.87 -> < 0.78`).
 3. **Handwriting:** Add **continuous relational spatial-layout rules + compound cubic motor splines** with wake–sleep self-generated `(program, render)` recognition (strictly image-only).
+
+
+---
+
+## Phase 3 Addendum — Recursive Self-Abstraction of Best Models & 4th-Domain Transfer (12:36–14:05 UTC)
+
+To test whether **recursively self-abstracting our best converged ASE models** improves them further (and whether our domain-agnostic core transfers untouched to a 4th real-world domain), we built [`core/self_abstraction.py`](core/self_abstraction.py) (`run_cap`, `macro_chain`, `token_set_prev`, functional meta-class merging) and a permutation-equivariant directed 2-WL GNN critic (`D5_GraphMPNN2WL` in [`core/discriminators.py`](core/discriminators.py)), verified by **8/8** passing pytest tests ([`tests/test_phase3_self_abstraction.py`](tests/test_phase3_self_abstraction.py)) and summarized in [`figures/fig6_phase3_self_abstraction.png`](figures/fig6_phase3_self_abstraction.png).
+
+### Summary of Phase 3 Results (`Before -> After` Recursive Self-Abstraction)
+
+| Best Model Self-Abstracted | Key Metric Before | Key Metric After | Verdict |
+|---|---|---|---|
+| **Dense Labelled Graph** (`D_2DCNN -> D_GNN2WL`, 3 seeds) | `F1=0.13` (`0/3` FFL), `excessNLL=+0.884b`, `maxAUC=0.661`, `MDL=33,722b` | **`F1=0.57` (`3/3` FFL; Seed 823 FFL+Forbid3Cyc `F1=0.80`)**, **`+0.540b`**, **`0.636`**, **`33,625b` (−97b)** | **Clear win** across all metrics (Wall 5 substantially closed) |
+| **Music — Haydn** (`D_v2 -> D_v3_SelfAbs`, 3 seeds) | `testNLL=110.83b`, `MDL=40,479b`, `neuralAUC=0.769`, `maxAUC=0.871` | **`110.56b` (0.95b from 570k Transf.!)**, **`40,439b` (−40b)**, **`0.744`**, **`0.870`** | **Clear win** on every metric (`run_cap` 2/3, meta-merge 3/3) |
+| **Music — Mozart** (`D_v2 -> D_v3_SelfAbs`, 3 seeds) | `testNLL=110.74b`, `MDL=29,139b`, `neuralAUC=0.737`, 8-phr LR `0.922` | **`110.64b`**, **`29,133b` (−6b)**, `neuralAUC=0.763` (`0.699` s601), **8-phr LR `0.936` / NN `0.886`** | **Mixed/slight MDL+persistence win** (`neuralAUC` noise on s602/603) |
+| **Omniglot** (`D_v3 -> D_v4_SpatialFrame`, 3 seeds) | `MDL=107,145b`, `maxAUC=0.952`, Stroke `MAE=0.963` | **`MDL=106,744b` (−402b, 3/3 seeds!)**, Stroke **`MAE=0.961`**, `maxAUC=0.962` | **MDL win, realism falsified** (affine stretch distorts Bezier arcs -> narrows Wall 1 to multi-segment cubic splines) |
+| **4th Domain: AI-vs-Human Text** (`c5532feb`, `Qwen2.5-0.5B` `dyn_seqs`) | 0-AI Anomaly `0.704` (`0.291` `mpt`); 1-shot `kmer_nd` `0.826` HC3 / `0.755` RAID / `0.541` GPT-4 para | **0-AI ASE (166b): `0.737` HC3 / `0.854` med / `0.629` `mpt`** (0 inversions); **Paired ASE (310b): `0.962` HC3 / `0.906` RAID / `0.657` GPT-4 para** | **Strong zero-tweak cross-domain transfer (+12 to +15 pts over 1-shot)** |

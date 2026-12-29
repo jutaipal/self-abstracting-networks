@@ -113,3 +113,24 @@ OK, please briefly summarise, did it work or not? and did you try autoseed graph
 ```text
 OK, please briefly summarise, did it work or not? and did you try autoseed graph? then go on
 ```
+
+## Prompt 3 (2026-12-29 12:36 UTC)
+- **Branch:** `adversarial-self-extraction`
+
+```text
+OK, can you check what the other thread is doing, and see if we have something to contribute to that?
+```
+
+## Prompt 4 (2026-12-29 12:37 UTC)
+- **Branch:** `adversarial-self-extraction`
+
+```text
+OK, write your findings also to the other thread
+```
+
+## Prompt 5 (2026-12-29 12:48 UTC)
+- **Branch:** `adversarial-self-extraction`
+
+```text
+yes, and try to self abstract the best current models to see if they improve
+```
