@@ -1,0 +1,959 @@
+{
+  "paralog_subfunctionalization": {
+    "drosophila_melanogaster__srl": {
+      "ex1_len": 361,
+      "in1_len": 1974,
+      "gc": 0.398,
+      "cpg": 1.3,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        34,
+        589,
+        1127
+      ],
+      "dn_5000_cacgtg": [
+        34,
+        589,
+        1127,
+        4926
+      ],
+      "prox_tf_hits": {
+        "MYC": 2,
+        "ZNF143": 0,
+        "BANP": 0,
+        "YY1": 1,
+        "CREB1": 2,
+        "ATF4": 0,
+        "MEF2A": 3,
+        "ESRRA": 0
+      }
+    },
+    "homo_sapiens__PPRC1": {
+      "ex1_len": 182,
+      "in1_len": 4628,
+      "gc": 0.589,
+      "cpg": 0.9,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        240,
+        529,
+        604,
+        649,
+        674
+      ],
+      "dn_5000_cacgtg": [
+        240,
+        529,
+        604,
+        649,
+        674
+      ],
+      "prox_tf_hits": {
+        "MYC": 1,
+        "ZNF143": 3,
+        "BANP": 2,
+        "YY1": 1,
+        "CREB1": 2,
+        "ATF4": 0,
+        "MEF2A": 0,
+        "ESRRA": 0
+      }
+    },
+    "homo_sapiens__PPARGC1A": {
+      "ex1_len": 144,
+      "in1_len": 4972,
+      "gc": 0.451,
+      "cpg": 0.28,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        1233
+      ],
+      "dn_5000_cacgtg": [
+        1233
+      ],
+      "prox_tf_hits": {
+        "MYC": 1,
+        "ZNF143": 0,
+        "BANP": 0,
+        "YY1": 0,
+        "CREB1": 4,
+        "ATF4": 4,
+        "MEF2A": 0,
+        "ESRRA": 0
+      }
+    },
+    "homo_sapiens__PPARGC1B": {
+      "ex1_len": 111,
+      "in1_len": 90012,
+      "gc": 0.738,
+      "cpg": 0.88,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        503,
+        674
+      ],
+      "dn_5000_cacgtg": [
+        503,
+        674
+      ],
+      "prox_tf_hits": {
+        "MYC": 1,
+        "ZNF143": 0,
+        "BANP": 0,
+        "YY1": 0,
+        "CREB1": 1,
+        "ATF4": 0,
+        "MEF2A": 0,
+        "ESRRA": 0
+      }
+    },
+    "mus_musculus__Pprc1": {
+      "ex1_len": 250,
+      "in1_len": 4659,
+      "gc": 0.489,
+      "cpg": 0.61,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        308,
+        585,
+        660,
+        711,
+        736
+      ],
+      "dn_5000_cacgtg": [
+        308,
+        585,
+        660,
+        711,
+        736
+      ],
+      "prox_tf_hits": {
+        "MYC": 0,
+        "ZNF143": 3,
+        "BANP": 0,
+        "YY1": 1,
+        "CREB1": 0,
+        "ATF4": 0,
+        "MEF2A": 2,
+        "ESRRA": 0
+      }
+    },
+    "mus_musculus__Ppargc1a": {
+      "ex1_len": 188,
+      "in1_len": 5043,
+      "gc": 0.462,
+      "cpg": 0.13,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        1270
+      ],
+      "dn_5000_cacgtg": [
+        1270
+      ],
+      "prox_tf_hits": {
+        "MYC": 0,
+        "ZNF143": 0,
+        "BANP": 0,
+        "YY1": 1,
+        "CREB1": 3,
+        "ATF4": 4,
+        "MEF2A": 1,
+        "ESRRA": 0
+      }
+    },
+    "mus_musculus__Ppargc1b": {
+      "ex1_len": 375,
+      "in1_len": 76981,
+      "gc": 0.578,
+      "cpg": 0.53,
+      "up_cacgtg": [],
+      "dn_1500_cacgtg": [
+        511,
+        749,
+        899
+      ],
+      "dn_5000_cacgtg": [
+        511,
+        749,
+        899,
+        2551
+      ],
+      "prox_tf_hits": {
+        "MYC": 1,
+        "ZNF143": 0,
+        "BANP": 0,
+        "YY1": 0,
+        "CREB1": 1,
+        "ATF4": 0,
+        "MEF2A": 0,
+        "ESRRA": 0
+      }
+    }
+  },
+  "known_motifs_1987": {
+    "Mito_ALL_vs_Control": [
+      {
+        "tf": "Banp",
+        "motif": "MA2503.1_Banp",
+        "z": 20.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "YY2",
+        "motif": "YY2_monomeric_HT-SELEX_ID-3886",
+        "z": 14.63,
+        "fold": 11.87
+      },
+      {
+        "tf": "YY1",
+        "motif": "YY1_monomeric_HT-SELEX_ID-3884",
+        "z": 13.57,
+        "fold": 11.08
+      },
+      {
+        "tf": "ZNF597",
+        "motif": "ZNF597_monomeric_HT-SELEX_ID-3908",
+        "z": 12.5,
+        "fold": 10.29
+      },
+      {
+        "tf": "RARA",
+        "motif": "RARA_dimeric_Methyl-HT-SELEX_ID-3535",
+        "z": 10.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ZNF43",
+        "motif": "MA2692.1_ZNF43",
+        "z": 10.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ELF2",
+        "motif": "ELF2_IRF7_composite_CAP-SELEX_ID-1654",
+        "z": 9.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ESR2",
+        "motif": "MA0258.2_ESR2",
+        "z": 8.24,
+        "fold": 7.12
+      }
+    ],
+    "Mito_OXPHOS_vs_Control": [
+      {
+        "tf": "YY2",
+        "motif": "YY2_monomeric_HT-SELEX_ID-3886",
+        "z": 10.25,
+        "fold": 16.76
+      },
+      {
+        "tf": "YY1",
+        "motif": "YY1_monomeric_HT-SELEX_ID-3884",
+        "z": 9.52,
+        "fold": 15.65
+      },
+      {
+        "tf": "ZNF597",
+        "motif": "ZNF597_monomeric_HT-SELEX_ID-3908",
+        "z": 7.34,
+        "fold": 12.29
+      },
+      {
+        "tf": "POU4F3",
+        "motif": "POU4F3_monomeric_HT-SELEX_ID-3647",
+        "z": 6.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "FOXD3",
+        "motif": "FOXD3_monomeric_HT-SELEX_ID-3376",
+        "z": 5.9,
+        "fold": 3.35
+      },
+      {
+        "tf": "ESR2",
+        "motif": "MA0258.2_ESR2",
+        "z": 5.16,
+        "fold": 8.94
+      },
+      {
+        "tf": "NRF1",
+        "motif": "NRF1_dimeric_HT-SELEX_ID-0194",
+        "z": 5.16,
+        "fold": 2.46
+      },
+      {
+        "tf": "FOXB1",
+        "motif": "FOXB1_monomeric_HT-SELEX_ID-0401",
+        "z": 5.0,
+        "fold": Infinity
+      }
+    ],
+    "Mito_Ribo_vs_Control": [
+      {
+        "tf": "ETV7",
+        "motif": "ETV7_TBX21_spacing_CAP-SELEX_ID-1329",
+        "z": 6.74,
+        "fold": 5.03
+      },
+      {
+        "tf": "E2F3",
+        "motif": "E2F3_TBX21_composite_CAP-SELEX_ID-1157",
+        "z": 6.61,
+        "fold": 11.18
+      },
+      {
+        "tf": "POU2F1",
+        "motif": "POU2F1_monomeric_HT-SELEX_ID-0207",
+        "z": 6.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ELF2",
+        "motif": "ELF2_IRF7_composite_CAP-SELEX_ID-1654",
+        "z": 6.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "YY2",
+        "motif": "YY2_monomeric_HT-SELEX_ID-3886",
+        "z": 5.89,
+        "fold": 10.06
+      },
+      {
+        "tf": "THRB",
+        "motif": "THRB_dimeric_HT-SELEX_ID-3554",
+        "z": 5.51,
+        "fold": 6.15
+      },
+      {
+        "tf": "FOXA2",
+        "motif": "FOXA2_GABPA_composite_CAP-SELEX_ID-1801",
+        "z": 5.47,
+        "fold": 3.35
+      },
+      {
+        "tf": "ELK1",
+        "motif": "ELK1_monomeric_HT-SELEX_ID-0088",
+        "z": 5.28,
+        "fold": 2.08
+      }
+    ],
+    "Mito_FAO_vs_Control": [
+      {
+        "tf": "Banp",
+        "motif": "MA2503.1_Banp",
+        "z": 14.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ZNF43",
+        "motif": "MA2692.1_ZNF43",
+        "z": 8.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "RARA",
+        "motif": "RARA_dimeric_Methyl-HT-SELEX_ID-3535",
+        "z": 6.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "YY1",
+        "motif": "YY1_monomeric_HT-SELEX_ID-3884",
+        "z": 5.51,
+        "fold": 10.86
+      },
+      {
+        "tf": "EBF1",
+        "motif": "EBF1_dimeric_HT-SELEX_ID-0079",
+        "z": 5.51,
+        "fold": 10.86
+      },
+      {
+        "tf": "SP2",
+        "motif": "SP2_monomeric_HT-SELEX_ID-3791",
+        "z": 5.23,
+        "fold": 4.07
+      },
+      {
+        "tf": "SMAD3",
+        "motif": "SMAD3_dimeric_HT-SELEX_ID-0161",
+        "z": 5.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ZNF597",
+        "motif": "ZNF597_monomeric_HT-SELEX_ID-3908",
+        "z": 4.75,
+        "fold": 9.5
+      }
+    ],
+    "Mito_ALL_vs_RP": [
+      {
+        "tf": "RXRG",
+        "motif": "RXRG_dimeric_Methyl-HT-SELEX_ID-3524",
+        "z": 15.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ZNF704",
+        "motif": "ZNF704_monomeric_HT-SELEX_ID-3749",
+        "z": 11.0,
+        "fold": 5.12
+      },
+      {
+        "tf": "KLF1",
+        "motif": "MA0493.3_KLF1",
+        "z": 10.86,
+        "fold": 1.93
+      },
+      {
+        "tf": "ZNF740",
+        "motif": "ZNF740_monomeric_Methyl-HT-SELEX_ID-3855",
+        "z": 10.55,
+        "fold": 4.5
+      },
+      {
+        "tf": "SP4",
+        "motif": "MA0685.2_SP4",
+        "z": 10.06,
+        "fold": 2.07
+      },
+      {
+        "tf": "KLF12",
+        "motif": "MA0742.2_KLF12",
+        "z": 10.05,
+        "fold": 2.03
+      },
+      {
+        "tf": "NR2E1",
+        "motif": "NR2E1_dimeric_HT-SELEX_ID-0678",
+        "z": 10.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ARNTL",
+        "motif": "ARNTL_dimeric_HT-SELEX_ID-0307",
+        "z": 10.0,
+        "fold": Infinity
+      }
+    ],
+    "Mito_ALL_vs_RiBi": [
+      {
+        "tf": "NHLH1",
+        "motif": "NHLH1_TEAD4_spacing_CAP-SELEX_ID-2719",
+        "z": 14.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ZNF454",
+        "motif": "ZNF454_monomeric_HT-SELEX_ID-3889",
+        "z": 14.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "ELF1",
+        "motif": "ELF1_TGIF2LX_composite_CAP-SELEX_ID-1647",
+        "z": 12.26,
+        "fold": 10.42
+      },
+      {
+        "tf": "POU6F2",
+        "motif": "POU6F2_monomeric_HT-SELEX_ID-0228",
+        "z": 11.17,
+        "fold": 9.58
+      },
+      {
+        "tf": "ZNF43",
+        "motif": "MA2692.1_ZNF43",
+        "z": 10.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "PBX4",
+        "motif": "PBX4_HOXA1_composite_CAP-SELEX_ID-1021",
+        "z": 9.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "NR2F1",
+        "motif": "MA1537.2_NR2F1",
+        "z": 9.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "Nr1H4",
+        "motif": "MA1110.3_Nr1H4",
+        "z": 8.27,
+        "fold": 1.86
+      }
+    ],
+    "Mito_OXPHOS_vs_RP": [
+      {
+        "tf": "TCF4",
+        "motif": "MA0830.3_TCF4",
+        "z": 7.31,
+        "fold": 3.26
+      },
+      {
+        "tf": "SP4",
+        "motif": "MA0685.2_SP4",
+        "z": 7.17,
+        "fold": 2.29
+      },
+      {
+        "tf": "KLF1",
+        "motif": "MA0493.3_KLF1",
+        "z": 6.81,
+        "fold": 1.98
+      },
+      {
+        "tf": "ZNF131",
+        "motif": "MA2546.1_ZNF131",
+        "z": 6.71,
+        "fold": 4.06
+      },
+      {
+        "tf": "Tcf12",
+        "motif": "MA0521.3_Tcf12",
+        "z": 6.36,
+        "fold": 2.59
+      },
+      {
+        "tf": "KLF12",
+        "motif": "MA0742.2_KLF12",
+        "z": 6.09,
+        "fold": 2.06
+      },
+      {
+        "tf": "TCF12",
+        "motif": "TCF12_NEUROG2_composite_CAP-SELEX_ID-2452",
+        "z": 6.08,
+        "fold": 2.82
+      },
+      {
+        "tf": "EGR4",
+        "motif": "EGR4_monomeric_Methyl-HT-SELEX_ID-3783",
+        "z": 5.86,
+        "fold": 2.61
+      }
+    ],
+    "Mito_FAO_vs_OXPHOS": [
+      {
+        "tf": "ZNF43",
+        "motif": "MA2692.1_ZNF43",
+        "z": 8.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "TFAP2B",
+        "motif": "TFAP2B_dimeric_HT-SELEX_ID-3331",
+        "z": 7.34,
+        "fold": 1.44
+      },
+      {
+        "tf": "ZNF93",
+        "motif": "MA1721.2_ZNF93",
+        "z": 7.1,
+        "fold": 3.78
+      },
+      {
+        "tf": "E2F2",
+        "motif": "E2F2_dimeric_HT-SELEX_ID-3363",
+        "z": 7.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "VEZF1",
+        "motif": "MA1578.2_VEZF1",
+        "z": 6.24,
+        "fold": 1.67
+      },
+      {
+        "tf": "ZNF530",
+        "motif": "MA1981.2_ZNF530",
+        "z": 6.19,
+        "fold": 5.67
+      },
+      {
+        "tf": "PITX1",
+        "motif": "PITX1_HES7_composite_CAP-SELEX_ID-1358",
+        "z": 6.0,
+        "fold": Infinity
+      },
+      {
+        "tf": "PLAGL2",
+        "motif": "MA1548.2_PLAGL2",
+        "z": 6.0,
+        "fold": 1.71
+      }
+    ]
+  },
+  "human_class_stats": {
+    "RP": {
+      "n": 24,
+      "cacgtg_pct": 54.2,
+      "tct_pct": 75.0,
+      "cpg_oe": 0.87,
+      "tfs": {
+        "MYC": 0.54,
+        "NRF1": 0.83,
+        "ESRRA": 0.0,
+        "GABPA": 2.58,
+        "YY1": 0.5,
+        "BANP": 0.92,
+        "CREB1": 1.96,
+        "SP1": 2.12,
+        "NFYA": 0.67,
+        "ZNF143": 0.17,
+        "PPARA": 0.04,
+        "ESRRB": 0.0
+      }
+    },
+    "RiBi": {
+      "n": 20,
+      "cacgtg_pct": 85.0,
+      "tct_pct": 25.0,
+      "cpg_oe": 0.85,
+      "tfs": {
+        "MYC": 1.9,
+        "NRF1": 1.45,
+        "ESRRA": 0.0,
+        "GABPA": 2.25,
+        "YY1": 0.5,
+        "BANP": 0.5,
+        "CREB1": 1.8,
+        "SP1": 4.2,
+        "NFYA": 0.85,
+        "ZNF143": 0.35,
+        "PPARA": 0.05,
+        "ESRRB": 0.0
+      }
+    },
+    "Mito_OXPHOS": {
+      "n": 17,
+      "cacgtg_pct": 11.8,
+      "tct_pct": 11.8,
+      "cpg_oe": 0.86,
+      "tfs": {
+        "MYC": 0.53,
+        "NRF1": 1.94,
+        "ESRRA": 0.0,
+        "GABPA": 1.76,
+        "YY1": 0.82,
+        "BANP": 0.24,
+        "CREB1": 2.06,
+        "SP1": 3.65,
+        "NFYA": 0.76,
+        "ZNF143": 0.06,
+        "PPARA": 0.0,
+        "ESRRB": 0.06
+      }
+    },
+    "Mito_Ribo_Biog": {
+      "n": 17,
+      "cacgtg_pct": 47.1,
+      "tct_pct": 0.0,
+      "cpg_oe": 0.87,
+      "tfs": {
+        "MYC": 0.76,
+        "NRF1": 1.24,
+        "ESRRA": 0.0,
+        "GABPA": 2.59,
+        "YY1": 0.35,
+        "BANP": 0.12,
+        "CREB1": 1.94,
+        "SP1": 3.76,
+        "NFYA": 1.12,
+        "ZNF143": 0.06,
+        "PPARA": 0.0,
+        "ESRRB": 0.0
+      }
+    },
+    "Mito_FAO_TCA": {
+      "n": 14,
+      "cacgtg_pct": 14.3,
+      "tct_pct": 7.1,
+      "cpg_oe": 0.76,
+      "tfs": {
+        "MYC": 0.57,
+        "NRF1": 0.5,
+        "ESRRA": 0.0,
+        "GABPA": 1.71,
+        "YY1": 0.57,
+        "BANP": 1.0,
+        "CREB1": 0.64,
+        "SP1": 4.71,
+        "NFYA": 1.07,
+        "ZNF143": 0.07,
+        "PPARA": 0.07,
+        "ESRRB": 0.07
+      }
+    },
+    "Control": {
+      "n": 19,
+      "cacgtg_pct": 31.6,
+      "tct_pct": 5.3,
+      "cpg_oe": 0.83,
+      "tfs": {
+        "MYC": 1.05,
+        "NRF1": 0.79,
+        "ESRRA": 0.0,
+        "GABPA": 1.37,
+        "YY1": 0.05,
+        "BANP": 0.0,
+        "CREB1": 2.0,
+        "SP1": 4.42,
+        "NFYA": 0.63,
+        "ZNF143": 0.0,
+        "PPARA": 0.16,
+        "ESRRB": 0.0
+      }
+    }
+  },
+  "fly_mito_orthologs": [
+    {
+      "hu": "ACO2",
+      "fly": "mAcon1",
+      "cac": 1,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "ATP5F1A",
+      "fly": "blw",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "ATP5F1B",
+      "fly": "ATPsynbeta",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "COX4I1",
+      "fly": "COX4",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 1,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "CPT1A",
+      "fly": "whd",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "CS",
+      "fly": "kdn",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "CYCS",
+      "fly": "Cyt-c-p",
+      "cac": 1,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 1,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "IDH3A",
+      "fly": "Idh3a",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MDH2",
+      "fly": "Mdh2",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPL11",
+      "fly": "mRpL11",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPL12",
+      "fly": "mRpL12",
+      "cac": 1,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPL3",
+      "fly": "mRpL3",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPS2",
+      "fly": "mRpS2",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPS5",
+      "fly": "mRpS5",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "MRPS7",
+      "fly": "mRpS7",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "NDUFS1",
+      "fly": "ND-75",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "NDUFS2",
+      "fly": "ND-49",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "NDUFV1",
+      "fly": "ND-51",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "POLG",
+      "fly": "PolG1",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 1,
+      "nrf1": 1,
+      "err": 0
+    },
+    {
+      "hu": "SDHA",
+      "fly": "SdhA",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "SDHB",
+      "fly": "SdhB",
+      "cac": 0,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 1,
+      "nrf1": 1,
+      "err": 0
+    },
+    {
+      "hu": "TFAM",
+      "fly": "TFAM",
+      "cac": 1,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "TFB2M",
+      "fly": "mtTFB2",
+      "cac": 1,
+      "tct": 0,
+      "dre": 1,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    },
+    {
+      "hu": "UQCRC2",
+      "fly": "UQCR-C2",
+      "cac": 0,
+      "tct": 0,
+      "dre": 0,
+      "m1bp": 0,
+      "nrf1": 0,
+      "err": 0
+    }
+  ]
+}
