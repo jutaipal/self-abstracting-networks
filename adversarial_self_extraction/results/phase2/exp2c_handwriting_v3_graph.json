@@ -1,0 +1,1262 @@
+{
+  "per_seed": [
+    {
+      "seed": 501,
+      "models": {
+        "A": {
+          "model_name": "A_BPL_Baseline",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 480.43300820782366,
+          "test_total_nll_bits": 107616.9938385525,
+          "test_total_mdl_bits": 107816.9938385525,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 11.337094133952633,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9760243941326531,
+              "auc_ci95": [
+                0.9627002949617346,
+                0.9877720424107144
+              ],
+              "acc": 0.9196428571428571,
+              "brier": 0.05990378959379851,
+              "logloss": 0.2037047978962502
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9654416454081632,
+              "auc_ci95": [
+                0.9521858059630102,
+                0.9775480309311224
+              ],
+              "acc": 0.8839285714285714,
+              "brier": 0.08490282197758194,
+              "logloss": 0.2730996645644575
+            },
+            "fresh_gbdt": {
+              "auc": 0.9543008609693878,
+              "auc_ci95": [
+                0.9360187141262754,
+                0.9703986965880101
+              ],
+              "acc": 0.8705357142857143,
+              "brier": 0.08610169315191452,
+              "logloss": 0.27821739299182596
+            },
+            "fresh_rf": {
+              "auc": 0.9517099808673469,
+              "auc_ci95": [
+                0.9330292370854592,
+                0.9693354392538265
+              ],
+              "acc": 0.8705357142857143,
+              "brier": 0.10536383223721667,
+              "logloss": 0.3556631070725104
+            },
+            "fresh_logreg": {
+              "auc": 0.9642458545918368,
+              "auc_ci95": [
+                0.9457733777104591,
+                0.9789002710459184
+              ],
+              "acc": 0.9040178571428571,
+              "brier": 0.07245389371813067,
+              "logloss": 0.25053204968450044
+            },
+            "summary": {
+              "max_auc": 0.9760243941326531,
+              "mean_auc": 0.9623445471938776,
+              "max_neural_auc": 0.9760243941326531,
+              "mean_neural_auc": 0.9707330197704082,
+              "min_brier": 0.05990378959379851
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.008928571428571428,
+            "unique_sample_rate": 0.9732142857142857,
+            "mean_nn_dist_to_train": 0.5266786641745597,
+            "p10_nn_dist_to_train": 0.36449053066525366,
+            "internal_diversity_mean_dist": 0.7905067793224361
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "C_AG": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 482.3194660855358,
+          "test_total_nll_bits": 108039.56040316002,
+          "test_total_mdl_bits": 108239.56040316002,
+          "fit_wall_seconds": 0.052918025059625506,
+          "eval_wall_seconds": 7.787770027993247,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.890884088010204,
+              "auc_ci95": [
+                0.8612224968112245,
+                0.9185332629145408
+              ],
+              "acc": 0.7991071428571429,
+              "brier": 0.13790269193769547,
+              "logloss": 0.43096086205889833
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9583067602040816,
+              "auc_ci95": [
+                0.9449597417091837,
+                0.9748116629464286
+              ],
+              "acc": 0.8727678571428571,
+              "brier": 0.09006710422507817,
+              "logloss": 0.2922172115552208
+            },
+            "fresh_gbdt": {
+              "auc": 0.9518295599489797,
+              "auc_ci95": [
+                0.9291573660714285,
+                0.968841179049745
+              ],
+              "acc": 0.8638392857142857,
+              "brier": 0.0886460754673813,
+              "logloss": 0.287417148225813
+            },
+            "fresh_rf": {
+              "auc": 0.9357661033163265,
+              "auc_ci95": [
+                0.9089395328443877,
+                0.9548299984056124
+              ],
+              "acc": 0.859375,
+              "brier": 0.10674008426744067,
+              "logloss": 0.3537682156297309
+            },
+            "fresh_logreg": {
+              "auc": 0.9640664859693877,
+              "auc_ci95": [
+                0.9460827885841837,
+                0.976994479432398
+              ],
+              "acc": 0.8883928571428571,
+              "brier": 0.07416422119670489,
+              "logloss": 0.2459599912016155
+            },
+            "summary": {
+              "max_auc": 0.9640664859693877,
+              "mean_auc": 0.940170599489796,
+              "max_neural_auc": 0.9583067602040816,
+              "mean_neural_auc": 0.9245954241071428,
+              "min_brier": 0.07416422119670489
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.004464285714285714,
+            "unique_sample_rate": 0.9776785714285714,
+            "mean_nn_dist_to_train": 0.5773967726187857,
+            "p10_nn_dist_to_train": 0.4645039539352951,
+            "internal_diversity_mean_dist": 0.8330460571945811
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "D_v3": {
+          "model_name": "D_ASE_v3_StrokeGraph",
+          "n_rules": 5,
+          "model_bits": 262.32192809488737,
+          "test_mean_nll_bits": 480.7327666514207,
+          "test_total_nll_bits": 107684.13972991824,
+          "test_total_mdl_bits": 107946.46165801313,
+          "fit_wall_seconds": 33.425602160044946,
+          "eval_wall_seconds": 7.572889982024208,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9531050701530613,
+              "auc_ci95": [
+                0.9363909040178572,
+                0.9706029775191327
+              ],
+              "acc": 0.8727678571428571,
+              "brier": 0.08867416173941403,
+              "logloss": 0.28492877899506597
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9679528061224489,
+              "auc_ci95": [
+                0.954557955994898,
+                0.9813685825892857
+              ],
+              "acc": 0.9040178571428571,
+              "brier": 0.06977770417875057,
+              "logloss": 0.24257319021378718
+            },
+            "fresh_gbdt": {
+              "auc": 0.9531648596938775,
+              "auc_ci95": [
+                0.933553392059949,
+                0.9656040736607143
+              ],
+              "acc": 0.8772321428571429,
+              "brier": 0.08771774031155928,
+              "logloss": 0.2805971925560277
+            },
+            "fresh_rf": {
+              "auc": 0.9390744579081632,
+              "auc_ci95": [
+                0.9150191326530612,
+                0.9588523397640306
+              ],
+              "acc": 0.859375,
+              "brier": 0.1184876456134466,
+              "logloss": 0.39133118737089084
+            },
+            "fresh_logreg": {
+              "auc": 0.9674147002551021,
+              "auc_ci95": [
+                0.9529122488839287,
+                0.9816515864158164
+              ],
+              "acc": 0.9151785714285714,
+              "brier": 0.06920611389275741,
+              "logloss": 0.24149738203152515
+            },
+            "summary": {
+              "max_auc": 0.9679528061224489,
+              "mean_auc": 0.9561423788265305,
+              "max_neural_auc": 0.9679528061224489,
+              "mean_neural_auc": 0.9605289381377551,
+              "min_brier": 0.06920611389275741
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.017857142857142856,
+            "unique_sample_rate": 0.9732142857142857,
+            "mean_nn_dist_to_train": 0.5315063842896627,
+            "p10_nn_dist_to_train": 0.3717109612603017,
+            "internal_diversity_mean_dist": 0.8056051208488546
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "rel_cross_mid",
+              "kind": "rel_usage",
+              "description": "COMPOSITION cross_mid (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 4
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 2.5169156162384203,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "shape_dot_tick",
+              "kind": "shape_usage",
+              "description": "STROKE PRIMITIVE dot_tick (-)",
+              "spec": {
+                "type": "shape_usage",
+                "shape_id": 9
+              },
+              "polarity": -1,
+              "code_bits": 7.321928094887362,
+              "weight": -1.7674954253984372,
+              "param_bits": 6.0,
+              "total_bits": 13.321928094887362,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "stroke_count_6",
+              "kind": "stroke_count",
+              "description": "STROKE COUNT S==6 (-)",
+              "spec": {
+                "type": "stroke_count",
+                "k": 6
+              },
+              "polarity": -1,
+              "code_bits": 5.0,
+              "weight": -1.9130197315461175,
+              "param_bits": 6.0,
+              "total_bits": 11.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_t_junction",
+              "kind": "rel_usage",
+              "description": "COMPOSITION t_junction (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 3
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 1.917799508613654,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "stroke_count_5",
+              "kind": "stroke_count",
+              "description": "STROKE COUNT S==5 (-)",
+              "spec": {
+                "type": "stroke_count",
+                "k": 5
+              },
+              "polarity": -1,
+              "code_bits": 5.0,
+              "weight": -1.1262526929122172,
+              "param_bits": 6.0,
+              "total_bits": 11.0,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 4,
+              "emerge_neg": 3,
+              "fragment": 0,
+              "specialise": 0,
+              "merge": 0,
+              "disappear": 2,
+              "pair_emerge": 0
+            },
+            "n_stroke_graph_rules": 0
+          }
+        }
+      },
+      "hidden_strokes": {
+        "A": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 1.0535714285714286,
+          "stroke_count_exact_acc": 0.33035714285714285,
+          "stroke_count_within1_acc": 0.7410714285714286,
+          "matched_stroke_chamfer_px": 2.362754664938187,
+          "matched_stroke_iou_2p5px": 0.5494781607555218,
+          "pairwise_order_concordance": 0.6197604790419161,
+          "stroke_direction_cosine": 0.6529747416542669,
+          "direction_agree_rate": 0.8497267759562842
+        },
+        "C_AG": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 1.0535714285714286,
+          "stroke_count_exact_acc": 0.33035714285714285,
+          "stroke_count_within1_acc": 0.7410714285714286,
+          "matched_stroke_chamfer_px": 2.360663200290652,
+          "matched_stroke_iou_2p5px": 0.5496241536359655,
+          "pairwise_order_concordance": 0.6167664670658682,
+          "stroke_direction_cosine": 0.6673402189686792,
+          "direction_agree_rate": 0.8579234972677595
+        },
+        "D_v3": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 1.0535714285714286,
+          "stroke_count_exact_acc": 0.33035714285714285,
+          "stroke_count_within1_acc": 0.7410714285714286,
+          "matched_stroke_chamfer_px": 2.3626890725766616,
+          "matched_stroke_iou_2p5px": 0.5496029739383708,
+          "pairwise_order_concordance": 0.6187624750499002,
+          "stroke_direction_cosine": 0.6584155915668896,
+          "direction_agree_rate": 0.8524590163934426
+        },
+        "Rand": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 1.0535714285714286,
+          "stroke_count_exact_acc": 0.33035714285714285,
+          "stroke_count_within1_acc": 0.7410714285714286,
+          "matched_stroke_chamfer_px": 2.3633025818105255,
+          "matched_stroke_iou_2p5px": 0.5495273080788066,
+          "pairwise_order_concordance": 0.5299401197604791,
+          "stroke_direction_cosine": 0.6582881182399095,
+          "direction_agree_rate": 0.8524590163934426
+        }
+      }
+    },
+    {
+      "seed": 502,
+      "models": {
+        "A": {
+          "model_name": "A_BPL_Baseline",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 480.285019867075,
+          "test_total_nll_bits": 107583.8444502248,
+          "test_total_mdl_bits": 107783.8444502248,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 7.824156501912512,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9589046556122449,
+              "auc_ci95": [
+                0.944188456632653,
+                0.9723289022640306
+              ],
+              "acc": 0.8928571428571429,
+              "brier": 0.08138121267869347,
+              "logloss": 0.2676050600639871
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9639668367346939,
+              "auc_ci95": [
+                0.9495839644451531,
+                0.9754768215880102
+              ],
+              "acc": 0.8928571428571429,
+              "brier": 0.07622472933815805,
+              "logloss": 0.2490744102240287
+            },
+            "fresh_gbdt": {
+              "auc": 0.9529257015306123,
+              "auc_ci95": [
+                0.935880201690051,
+                0.9685367506377551
+              ],
+              "acc": 0.8928571428571429,
+              "brier": 0.0849074223755955,
+              "logloss": 0.29043238529569954
+            },
+            "fresh_rf": {
+              "auc": 0.9347696109693877,
+              "auc_ci95": [
+                0.9115578164859693,
+                0.9550427495216837
+              ],
+              "acc": 0.8638392857142857,
+              "brier": 0.11220690094575447,
+              "logloss": 0.3698032137178674
+            },
+            "fresh_logreg": {
+              "auc": 0.9463687818877551,
+              "auc_ci95": [
+                0.9217070910395408,
+                0.9668257732780611
+              ],
+              "acc": 0.8861607142857143,
+              "brier": 0.08706680754055564,
+              "logloss": 0.2975092924522897
+            },
+            "summary": {
+              "max_auc": 0.9639668367346939,
+              "mean_auc": 0.9513871173469386,
+              "max_neural_auc": 0.9639668367346939,
+              "mean_neural_auc": 0.9614357461734694,
+              "min_brier": 0.07622472933815805
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.004464285714285714,
+            "unique_sample_rate": 0.96875,
+            "mean_nn_dist_to_train": 0.5287147019070592,
+            "p10_nn_dist_to_train": 0.3776604573733802,
+            "internal_diversity_mean_dist": 0.7746748124239893
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "C_AG": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 482.3992545166263,
+          "test_total_nll_bits": 108057.4330117243,
+          "test_total_mdl_bits": 108257.4330117243,
+          "fit_wall_seconds": 0.04509971407242119,
+          "eval_wall_seconds": 7.6023008830379695,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9521285076530612,
+              "auc_ci95": [
+                0.9349704041772959,
+                0.9672243702168368
+              ],
+              "acc": 0.8794642857142857,
+              "brier": 0.08768100690156874,
+              "logloss": 0.281735372277868
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9195830676020409,
+              "auc_ci95": [
+                0.8935218032525509,
+                0.9494280133928571
+              ],
+              "acc": 0.8325892857142857,
+              "brier": 0.11327733257656257,
+              "logloss": 0.360434284031829
+            },
+            "fresh_gbdt": {
+              "auc": 0.9530452806122448,
+              "auc_ci95": [
+                0.9333949497767857,
+                0.9682427853954082
+              ],
+              "acc": 0.8839285714285714,
+              "brier": 0.08809547870824629,
+              "logloss": 0.30318635316312886
+            },
+            "fresh_rf": {
+              "auc": 0.9416055484693878,
+              "auc_ci95": [
+                0.9196204360650508,
+                0.9607680963010204
+              ],
+              "acc": 0.8727678571428571,
+              "brier": 0.10477235536315058,
+              "logloss": 0.3457885870682488
+            },
+            "fresh_logreg": {
+              "auc": 0.9488201530612245,
+              "auc_ci95": [
+                0.928290417729592,
+                0.9679268973214287
+              ],
+              "acc": 0.890625,
+              "brier": 0.0848545747989996,
+              "logloss": 0.29073813831812007
+            },
+            "summary": {
+              "max_auc": 0.9530452806122448,
+              "mean_auc": 0.9430365114795919,
+              "max_neural_auc": 0.9521285076530612,
+              "mean_neural_auc": 0.9358557876275511,
+              "min_brier": 0.0848545747989996
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.004464285714285714,
+            "unique_sample_rate": 1.0,
+            "mean_nn_dist_to_train": 0.565392694052544,
+            "p10_nn_dist_to_train": 0.4238303060848286,
+            "internal_diversity_mean_dist": 0.8294631818442392
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "D_v3": {
+          "model_name": "D_ASE_v3_StrokeGraph",
+          "n_rules": 6,
+          "model_bits": 277.32192809488737,
+          "test_mean_nll_bits": 480.55032593852405,
+          "test_total_nll_bits": 107643.27301022939,
+          "test_total_mdl_bits": 107920.59493832427,
+          "fit_wall_seconds": 42.50823556596879,
+          "eval_wall_seconds": 7.598096733097918,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9373804209183674,
+              "auc_ci95": [
+                0.9140061981823979,
+                0.9595912388392857
+              ],
+              "acc": 0.8549107142857143,
+              "brier": 0.0996224294924762,
+              "logloss": 0.3232545070594027
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9450334821428572,
+              "auc_ci95": [
+                0.9269067881058672,
+                0.9624720982142857
+              ],
+              "acc": 0.875,
+              "brier": 0.09619925019182952,
+              "logloss": 0.3096226777137871
+            },
+            "fresh_gbdt": {
+              "auc": 0.9361248405612246,
+              "auc_ci95": [
+                0.912562779017857,
+                0.9533128388073979
+              ],
+              "acc": 0.859375,
+              "brier": 0.10217048638813749,
+              "logloss": 0.3380454442546959
+            },
+            "fresh_rf": {
+              "auc": 0.917171556122449,
+              "auc_ci95": [
+                0.8924879424426021,
+                0.9373315927933673
+              ],
+              "acc": 0.8214285714285714,
+              "brier": 0.12613527943030522,
+              "logloss": 0.4022632144054289
+            },
+            "fresh_logreg": {
+              "auc": 0.9355070153061223,
+              "auc_ci95": [
+                0.90927734375,
+                0.9574936224489796
+              ],
+              "acc": 0.875,
+              "brier": 0.09864810164472872,
+              "logloss": 0.32893753314033797
+            },
+            "summary": {
+              "max_auc": 0.9450334821428572,
+              "mean_auc": 0.9342434630102041,
+              "max_neural_auc": 0.9450334821428572,
+              "mean_neural_auc": 0.9412069515306123,
+              "min_brier": 0.09619925019182952
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 0.9910714285714286,
+            "mean_nn_dist_to_train": 0.539229419582848,
+            "p10_nn_dist_to_train": 0.4003120544314849,
+            "internal_diversity_mean_dist": 0.7755671946922165
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "has_junction_hub",
+              "kind": "has_junction_hub",
+              "description": "GLOBAL connected junction hub (+)",
+              "spec": {
+                "type": "has_junction_hub"
+              },
+              "polarity": 1,
+              "code_bits": 6.5,
+              "weight": 2.4404920163842525,
+              "param_bits": 6.0,
+              "total_bits": 12.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_cross_mid",
+              "kind": "rel_usage",
+              "description": "COMPOSITION cross_mid (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 4
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 1.9850558130634788,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "shape_dot_tick",
+              "kind": "shape_usage",
+              "description": "STROKE PRIMITIVE dot_tick (-)",
+              "spec": {
+                "type": "shape_usage",
+                "shape_id": 9
+              },
+              "polarity": -1,
+              "code_bits": 7.321928094887362,
+              "weight": -1.431511760231298,
+              "param_bits": 6.0,
+              "total_bits": 13.321928094887362,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_attach_start",
+              "kind": "rel_usage",
+              "description": "COMPOSITION attach_start (-)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 2
+              },
+              "polarity": -1,
+              "code_bits": 7.5,
+              "weight": -1.0070168927687841,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "stroke_count_6",
+              "kind": "stroke_count",
+              "description": "STROKE COUNT S==6 (-)",
+              "spec": {
+                "type": "stroke_count",
+                "k": 6
+              },
+              "polarity": -1,
+              "code_bits": 5.0,
+              "weight": -1.9195602862459504,
+              "param_bits": 6.0,
+              "total_bits": 11.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_t_junction",
+              "kind": "rel_usage",
+              "description": "COMPOSITION t_junction (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 3
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 1.4612644679053075,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 4,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 3,
+              "emerge_neg": 3,
+              "fragment": 0,
+              "specialise": 0,
+              "merge": 0,
+              "disappear": 0,
+              "pair_emerge": 0
+            },
+            "n_stroke_graph_rules": 0
+          }
+        }
+      },
+      "hidden_strokes": {
+        "A": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.90625,
+          "stroke_count_exact_acc": 0.41964285714285715,
+          "stroke_count_within1_acc": 0.78125,
+          "matched_stroke_chamfer_px": 2.220656092777582,
+          "matched_stroke_iou_2p5px": 0.564260996089699,
+          "pairwise_order_concordance": 0.5838926174496645,
+          "stroke_direction_cosine": 0.7056372465278187,
+          "direction_agree_rate": 0.8786764705882353
+        },
+        "C_AG": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.90625,
+          "stroke_count_exact_acc": 0.41964285714285715,
+          "stroke_count_within1_acc": 0.78125,
+          "matched_stroke_chamfer_px": 2.2215334115039913,
+          "matched_stroke_iou_2p5px": 0.564109374803051,
+          "pairwise_order_concordance": 0.5906040268456376,
+          "stroke_direction_cosine": 0.7058123117244309,
+          "direction_agree_rate": 0.8786764705882353
+        },
+        "D_v3": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.90625,
+          "stroke_count_exact_acc": 0.41964285714285715,
+          "stroke_count_within1_acc": 0.78125,
+          "matched_stroke_chamfer_px": 2.2208411053510475,
+          "matched_stroke_iou_2p5px": 0.5642963052084776,
+          "pairwise_order_concordance": 0.5838926174496645,
+          "stroke_direction_cosine": 0.7058150818064699,
+          "direction_agree_rate": 0.8786764705882353
+        },
+        "Rand": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.90625,
+          "stroke_count_exact_acc": 0.41964285714285715,
+          "stroke_count_within1_acc": 0.78125,
+          "matched_stroke_chamfer_px": 2.2207782971894456,
+          "matched_stroke_iou_2p5px": 0.5644199378183012,
+          "pairwise_order_concordance": 0.529082774049217,
+          "stroke_direction_cosine": 0.705634471405681,
+          "direction_agree_rate": 0.8786764705882353
+        }
+      }
+    },
+    {
+      "seed": 503,
+      "models": {
+        "A": {
+          "model_name": "A_BPL_Baseline",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 469.69234736237365,
+          "test_total_nll_bits": 105211.0858091717,
+          "test_total_mdl_bits": 105411.0858091717,
+          "fit_wall_seconds": 0.0,
+          "eval_wall_seconds": 8.109425150905736,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9236686862244898,
+              "auc_ci95": [
+                0.9006118463010203,
+                0.9446662747130102
+              ],
+              "acc": 0.8214285714285714,
+              "brier": 0.13389393380904877,
+              "logloss": 0.4470806512519395
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9246253188775511,
+              "auc_ci95": [
+                0.8996392697704082,
+                0.9446084781568878
+              ],
+              "acc": 0.8325892857142857,
+              "brier": 0.1258136106113361,
+              "logloss": 0.42915154114642146
+            },
+            "fresh_gbdt": {
+              "auc": 0.905014349489796,
+              "auc_ci95": [
+                0.8811593191964285,
+                0.9301877391581633
+              ],
+              "acc": 0.8058035714285714,
+              "brier": 0.14209276956842132,
+              "logloss": 0.46993298522458943
+            },
+            "fresh_rf": {
+              "auc": 0.8817163584183674,
+              "auc_ci95": [
+                0.8516761001275511,
+                0.9135308713329081
+              ],
+              "acc": 0.7901785714285714,
+              "brier": 0.14307020918628635,
+              "logloss": 0.43944413451999903
+            },
+            "fresh_logreg": {
+              "auc": 0.9275948660714286,
+              "auc_ci95": [
+                0.8992695711096939,
+                0.9506830955038267
+              ],
+              "acc": 0.8415178571428571,
+              "brier": 0.1086678713147088,
+              "logloss": 0.36524525870931435
+            },
+            "summary": {
+              "max_auc": 0.9275948660714286,
+              "mean_auc": 0.9125239158163266,
+              "max_neural_auc": 0.9246253188775511,
+              "mean_neural_auc": 0.9241470025510204,
+              "min_brier": 0.1086678713147088
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.0,
+            "unique_sample_rate": 0.9776785714285714,
+            "mean_nn_dist_to_train": 0.5768882751685968,
+            "p10_nn_dist_to_train": 0.46294774097337277,
+            "internal_diversity_mean_dist": 0.7854276544205515
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "C_AG": {
+          "model_name": "C_AutoseedGraph_OneShot",
+          "n_rules": 0,
+          "model_bits": 200.0,
+          "test_mean_nll_bits": 471.7466294075927,
+          "test_total_nll_bits": 105671.24498730077,
+          "test_total_mdl_bits": 105871.24498730077,
+          "fit_wall_seconds": 0.05246661801356822,
+          "eval_wall_seconds": 7.913948496920057,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9500159438775511,
+              "auc_ci95": [
+                0.9324602399553572,
+                0.9681182238520408
+              ],
+              "acc": 0.8459821428571429,
+              "brier": 0.10514949401458064,
+              "logloss": 0.31788589672286205
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9428013392857142,
+              "auc_ci95": [
+                0.9238953882334183,
+                0.9612095424107142
+              ],
+              "acc": 0.8705357142857143,
+              "brier": 0.10291705896796957,
+              "logloss": 0.3427143374107699
+            },
+            "fresh_gbdt": {
+              "auc": 0.9454719387755103,
+              "auc_ci95": [
+                0.9261419802295919,
+                0.9623510243941327
+              ],
+              "acc": 0.8660714285714286,
+              "brier": 0.1064529310704768,
+              "logloss": 0.3539700547565098
+            },
+            "fresh_rf": {
+              "auc": 0.9347297512755102,
+              "auc_ci95": [
+                0.9138492506377551,
+                0.9528290417729591
+              ],
+              "acc": 0.8549107142857143,
+              "brier": 0.11211147981105189,
+              "logloss": 0.36298857135851736
+            },
+            "fresh_logreg": {
+              "auc": 0.9503547512755102,
+              "auc_ci95": [
+                0.9306944555165816,
+                0.9675417530293366
+              ],
+              "acc": 0.8772321428571429,
+              "brier": 0.08882544029036876,
+              "logloss": 0.29433546878198086
+            },
+            "summary": {
+              "max_auc": 0.9503547512755102,
+              "mean_auc": 0.9446747448979591,
+              "max_neural_auc": 0.9500159438775511,
+              "mean_neural_auc": 0.9464086415816326,
+              "min_brier": 0.08882544029036876
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.013392857142857142,
+            "unique_sample_rate": 0.9821428571428571,
+            "mean_nn_dist_to_train": 0.5730401662413136,
+            "p10_nn_dist_to_train": 0.43920056374978383,
+            "internal_diversity_mean_dist": 0.8094979948870272
+          },
+          "ground_truth": {},
+          "rules": []
+        },
+        "D_v3": {
+          "model_name": "D_ASE_v3_StrokeGraph",
+          "n_rules": 6,
+          "model_bits": 276.82192809488737,
+          "test_mean_nll_bits": 469.9199943301849,
+          "test_total_nll_bits": 105262.07872996142,
+          "test_total_mdl_bits": 105538.9006580563,
+          "fit_wall_seconds": 33.234190359013155,
+          "eval_wall_seconds": 7.618840201990679,
+          "independent_discriminators": {
+            "fresh_neural_dilated": {
+              "arch": "D2_DilatedResNet2D",
+              "auc": 0.9202208227040817,
+              "auc_ci95": [
+                0.8962442203443877,
+                0.9445581552933673
+              ],
+              "acc": 0.8169642857142857,
+              "brier": 0.1386357798116749,
+              "logloss": 0.4477562884799955
+            },
+            "fresh_neural_attention": {
+              "arch": "D3_PatchTransformer2D",
+              "auc": 0.9385762117346939,
+              "auc_ci95": [
+                0.9188660913584182,
+                0.9573556082589286
+              ],
+              "acc": 0.8415178571428571,
+              "brier": 0.110136627698322,
+              "logloss": 0.34595217643295545
+            },
+            "fresh_gbdt": {
+              "auc": 0.9347496811224489,
+              "auc_ci95": [
+                0.9130176777742346,
+                0.9552271006058675
+              ],
+              "acc": 0.8348214285714286,
+              "brier": 0.1172853554378366,
+              "logloss": 0.3791178467837305
+            },
+            "fresh_rf": {
+              "auc": 0.9010782047193878,
+              "auc_ci95": [
+                0.878546516262755,
+                0.9270592514349489
+              ],
+              "acc": 0.7924107142857143,
+              "brier": 0.13662162048478874,
+              "logloss": 0.4254400525943935
+            },
+            "fresh_logreg": {
+              "auc": 0.9397720025510204,
+              "auc_ci95": [
+                0.9167455556441327,
+                0.9578962053571428
+              ],
+              "acc": 0.8571428571428571,
+              "brier": 0.10207665013638796,
+              "logloss": 0.3407082596546732
+            },
+            "summary": {
+              "max_auc": 0.9397720025510204,
+              "mean_auc": 0.9268793845663266,
+              "max_neural_auc": 0.9385762117346939,
+              "mean_neural_auc": 0.9293985172193877,
+              "min_brier": 0.10207665013638796
+            }
+          },
+          "diversity_memorisation": {
+            "exact_copy_rate": 0.004464285714285714,
+            "unique_sample_rate": 0.9910714285714286,
+            "mean_nn_dist_to_train": 0.5770418018738609,
+            "p10_nn_dist_to_train": 0.43710607895970427,
+            "internal_diversity_mean_dist": 0.8024957490704862
+          },
+          "ground_truth": {},
+          "rules": [
+            {
+              "rule_id": "rel_cross_mid",
+              "kind": "rel_usage",
+              "description": "COMPOSITION cross_mid (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 4
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 3.4812180676045026,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "shape_dot_tick",
+              "kind": "shape_usage",
+              "description": "STROKE PRIMITIVE dot_tick (-)",
+              "spec": {
+                "type": "shape_usage",
+                "shape_id": 9
+              },
+              "polarity": -1,
+              "code_bits": 7.321928094887362,
+              "weight": -1.6472925500347972,
+              "param_bits": 6.0,
+              "total_bits": 13.321928094887362,
+              "parent_ids": [],
+              "birth_cycle": 1,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_t_junction",
+              "kind": "rel_usage",
+              "description": "COMPOSITION t_junction (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 3
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 2.8600862471447255,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "stroke_count_6",
+              "kind": "stroke_count",
+              "description": "STROKE COUNT S==6 (-)",
+              "spec": {
+                "type": "stroke_count",
+                "k": 6
+              },
+              "polarity": -1,
+              "code_bits": 5.0,
+              "weight": -1.5853502115879945,
+              "param_bits": 6.0,
+              "total_bits": 11.0,
+              "parent_ids": [],
+              "birth_cycle": 2,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "rel_chain_end",
+              "kind": "rel_usage",
+              "description": "COMPOSITION chain_end (+)",
+              "spec": {
+                "type": "rel_usage",
+                "rel_id": 1
+              },
+              "polarity": 1,
+              "code_bits": 7.5,
+              "weight": 2.1695798281388536,
+              "param_bits": 6.0,
+              "total_bits": 13.5,
+              "parent_ids": [],
+              "birth_cycle": 3,
+              "lifecycle_op": "emerge"
+            },
+            {
+              "rule_id": "forbid_disconnected_0",
+              "kind": "forbid_disconnected",
+              "description": "FORBID disconnected floating strokes (-)",
+              "spec": {
+                "type": "forbid_disconnected",
+                "allow": 0
+              },
+              "polarity": 1,
+              "code_bits": 6.0,
+              "weight": 1.0294770701260687,
+              "param_bits": 6.0,
+              "total_bits": 12.0,
+              "parent_ids": [],
+              "birth_cycle": 5,
+              "lifecycle_op": "emerge"
+            }
+          ],
+          "extra": {
+            "lifecycle_counts": {
+              "emerge": 4,
+              "emerge_neg": 3,
+              "fragment": 0,
+              "specialise": 0,
+              "merge": 0,
+              "disappear": 1,
+              "pair_emerge": 0
+            },
+            "n_stroke_graph_rules": 0
+          }
+        }
+      },
+      "hidden_strokes": {
+        "A": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.9285714285714286,
+          "stroke_count_exact_acc": 0.39285714285714285,
+          "stroke_count_within1_acc": 0.7678571428571429,
+          "matched_stroke_chamfer_px": 2.270411536962326,
+          "matched_stroke_iou_2p5px": 0.5508266058918673,
+          "pairwise_order_concordance": 0.6091954022988506,
+          "stroke_direction_cosine": 0.6763731339500975,
+          "direction_agree_rate": 0.8579710144927536
+        },
+        "C_AG": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.9285714285714286,
+          "stroke_count_exact_acc": 0.39285714285714285,
+          "stroke_count_within1_acc": 0.7678571428571429,
+          "matched_stroke_chamfer_px": 2.267671567881258,
+          "matched_stroke_iou_2p5px": 0.5509183676212598,
+          "pairwise_order_concordance": 0.6137931034482759,
+          "stroke_direction_cosine": 0.6858431285503658,
+          "direction_agree_rate": 0.863768115942029
+        },
+        "D_v3": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.9285714285714286,
+          "stroke_count_exact_acc": 0.39285714285714285,
+          "stroke_count_within1_acc": 0.7678571428571429,
+          "matched_stroke_chamfer_px": 2.2698581231802346,
+          "matched_stroke_iou_2p5px": 0.5509813026925331,
+          "pairwise_order_concordance": 0.6091954022988506,
+          "stroke_direction_cosine": 0.676383054236193,
+          "direction_agree_rate": 0.8579710144927536
+        },
+        "Rand": {
+          "n_evaluated_characters": 224,
+          "stroke_count_mae": 0.9285714285714286,
+          "stroke_count_exact_acc": 0.39285714285714285,
+          "stroke_count_within1_acc": 0.7678571428571429,
+          "matched_stroke_chamfer_px": 2.2698581231802346,
+          "matched_stroke_iou_2p5px": 0.5509813026925331,
+          "pairwise_order_concordance": 0.5793103448275863,
+          "stroke_direction_cosine": 0.676383054236193,
+          "direction_agree_rate": 0.8579710144927536
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "max_auc_mean": 0.9558620323129251,
+      "neural_auc_mean": 0.9548721832482995,
+      "mdl_mean": 107003.97469931633,
+      "model_bits_mean": 200.0
+    },
+    "C_AG": {
+      "max_auc_mean": 0.9558221726190476,
+      "neural_auc_mean": 0.953483737244898,
+      "mdl_mean": 107456.07946739503,
+      "model_bits_mean": 200.0
+    },
+    "D_v3": {
+      "max_auc_mean": 0.9509194302721089,
+      "neural_auc_mean": 0.9505208333333334,
+      "mdl_mean": 107135.31908479791,
+      "model_bits_mean": 272.1552614282207
+    }
+  },
+  "stroke_aggregate": {
+    "A": {
+      "stroke_count_mae": 0.9627976190476191,
+      "stroke_count_exact_acc": 0.38095238095238093,
+      "stroke_count_within1_acc": 0.7633928571428572,
+      "matched_stroke_chamfer_px": 2.284607431559365,
+      "matched_stroke_iou_2p5px": 0.554855254245696,
+      "pairwise_order_concordance": 0.6042828329301437,
+      "direction_agree_rate": 0.8621247536790911
+    },
+    "C_AG": {
+      "stroke_count_mae": 0.9627976190476191,
+      "stroke_count_exact_acc": 0.38095238095238093,
+      "stroke_count_within1_acc": 0.7633928571428572,
+      "matched_stroke_chamfer_px": 2.2832893932253007,
+      "matched_stroke_iou_2p5px": 0.5548839653534254,
+      "pairwise_order_concordance": 0.6070545324532607,
+      "direction_agree_rate": 0.866789361266008
+    },
+    "D_v3": {
+      "stroke_count_mae": 0.9627976190476191,
+      "stroke_count_exact_acc": 0.38095238095238093,
+      "stroke_count_within1_acc": 0.7633928571428572,
+      "matched_stroke_chamfer_px": 2.2844627670359814,
+      "matched_stroke_iou_2p5px": 0.5549601939464605,
+      "pairwise_order_concordance": 0.6039501649328051,
+      "direction_agree_rate": 0.8630355004914771
+    },
+    "Rand": {
+      "stroke_count_mae": 0.9627976190476191,
+      "stroke_count_exact_acc": 0.38095238095238093,
+      "stroke_count_within1_acc": 0.7633928571428572,
+      "matched_stroke_chamfer_px": 2.284646334060069,
+      "matched_stroke_iou_2p5px": 0.5549761828632137,
+      "pairwise_order_concordance": 0.5461110795457608,
+      "direction_agree_rate": 0.8630355004914771
+    }
+  }
+}
