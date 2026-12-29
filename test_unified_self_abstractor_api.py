@@ -1,0 +1,278 @@
+"""Unit & behavioral tests for the Unified Self-Abstractor API (`self_abstractor_api.py`)
+and Soft Structural Priors (`adversarial_self_extraction/core/priors.py`).
+
+Verifies:
+  1. Bit-for-bit default invariance when `prior=None` (or empty) and `ping_pong="auto"`.
+  2. Guided `StructurePrior` presets, serialization, and soft proposal re-ranking.
+  3. Automatic soft fallback (`PriorController.relax_on_stall`) when a prior stalls.
+  4. All 4 modes (`generative`, `discriminative`, `hybrid`, `inference`) + `mode="auto"` routing.
+  5. Bounded `ping_pong` behavior (`0` one-shot, `1` inference bounce, `"auto"` small-N guard).
+  6. CLI backwards compatibility (`cli.build_parser()` + `self_abstractor_api` helper CLI).
+"""
+from __future__ import annotations
+
+import json
+import numpy as np
+import pytest
+import torch
+
+from adversarial_self_abstractor.cli import build_parser
+from adversarial_self_extraction.core.engine import ASEConfig, AdversarialSelfExtractor
+from adversarial_self_extraction.core.interfaces import CandidateProposal, Rule
+from adversarial_self_extraction.core.priors import (
+    PRIOR_PRESETS,
+    PriorController,
+    StructurePrior,
+    rank_proposals_with_prior,
+    resolve_ase_config,
+)
+from adversarial_self_extraction.tests.test_core_engine import _ToyAdapter
+from self_abstractor_api import (
+    InferenceAbstractionArtifact,
+    UnifiedAbstractionResult,
+    _cli_main,
+    run_self_abstractor,
+)
+
+
+def _make_toy_rule_dataset(n_train: int = 140, n_val: int = 70, seq_len: int = 20, seed: int = 7):
+    """Generate 1D sequences with a strong ground-truth 2-gram (0->1) and forbidden pair (2->2)."""
+    rng = np.random.default_rng(seed)
+
+    def _draw(n):
+        out = []
+        for _ in range(n):
+            seq = np.zeros(seq_len, dtype=np.int64)
+            seq[0] = int(rng.integers(0, 4))
+            for t in range(1, seq_len):
+                prev = int(seq[t - 1])
+                if prev == 0:
+                    p = np.array([0.10, 0.70, 0.10, 0.10])
+                elif prev == 2:
+                    p = np.array([0.35, 0.35, 0.01, 0.29])  # strong MIN veto on 2->2
+                else:
+                    p = np.array([0.25, 0.25, 0.25, 0.25])
+                seq[t] = int(rng.choice(4, p=p))
+            out.append(seq)
+        return out
+
+    return _draw(n_train), _draw(n_val)
+
+
+def test_structure_prior_roundtrip_and_presets(tmp_path):
+    assert StructurePrior().is_empty()
+    assert StructurePrior.from_spec(None) is None
+    assert StructurePrior.from_spec("blind_default") is None
+    assert StructurePrior.from_spec(StructurePrior()) is None
+
+    p = StructurePrior.from_spec("literary_prose")
+    assert p is not None and not p.is_empty()
+    assert p.complexity_value() == pytest.approx(0.12)
+    assert "entity_renaming" in p.invariances
+
+    # JSON file round-trip
+    jf = tmp_path / "prior.json"
+    jf.write_text(p.to_json(), encoding="utf-8")
+    p2 = StructurePrior.from_spec(jf)
+    assert p2.to_dict() == p.to_dict()
+
+    with pytest.raises(ValueError):
+        StructurePrior.from_spec("nonexistent_preset_xyz")
+    with pytest.raises(ValueError):
+        StructurePrior(expected_complexity_ratio=1.5).complexity_value()
+
+
+def test_bit_for_bit_default_invariance():
+    """CRITICAL INVARIANT: `prior=None, ping_pong='auto'` and empty `StructurePrior()`
+    must produce bit-for-bit identical ASE output to untouched baseline `ASEConfig`."""
+    tr, va = _make_toy_rule_dataset(n_train=120, n_val=60, seq_len=16, seed=11)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+
+    base_cfg = ASEConfig(
+        max_cycles=2, start_disc_level=0, max_disc_level=1,
+        disc_epochs=6, top_k_emerge_test=4, max_rules_added_per_cycle=2,
+        prefer_gpu=False, seed=123, verbose=False,
+    )
+    res_direct = AdversarialSelfExtractor(adapter, base_cfg).run(tr, va)
+
+    # Via unified facade with mode='auto', prior=None, ping_pong='auto'
+    res_api_none = run_self_abstractor(
+        mode="auto", prior=None, ping_pong="auto",
+        adapter=adapter, train_samples=tr, val_samples=va,
+        ase_config=base_cfg, verbose=False,
+    )
+    # Via unified facade with empty StructurePrior()
+    res_api_empty = run_self_abstractor(
+        mode="generative", prior=StructurePrior(), ping_pong="auto",
+        adapter=adapter, train_samples=tr, val_samples=va,
+        ase_config=base_cfg, verbose=False,
+    )
+
+    assert res_api_none.mode == "generative"
+    assert res_api_none.resolved_prior is None
+    assert res_api_empty.resolved_prior is None
+
+    for wrapped in (res_api_none, res_api_empty):
+        ase_r = wrapped.backend_result
+        assert [r.rule_id for r in ase_r.final_model.get_rules()] == [r.rule_id for r in res_direct.final_model.get_rules()]
+        assert ase_r.final_model.model_bits() == res_direct.final_model.model_bits()
+        assert ase_r.final_model.total_mdl_bits(va) == res_direct.final_model.total_mdl_bits(va)
+        assert ase_r.stop_reason == res_direct.stop_reason
+        assert len(ase_r.history) == len(res_direct.history)
+        assert ase_r.prior_relaxation_events == []
+
+
+def test_guided_prior_and_ping_pong_modes():
+    tr, va = _make_toy_rule_dataset(n_train=120, n_val=60, seq_len=16, seed=19)
+    adapter = _ToyAdapter(vocab_size=4, seq_len=16)
+
+    # 1. One-shot ping_pong=0 executes strictly 1 pass with escalation disabled
+    cfg0 = ASEConfig(
+        max_cycles=5, start_disc_level=0, max_disc_level=1,
+        disc_epochs=5, top_k_emerge_test=4, prefer_gpu=False, seed=42, verbose=False,
+    )
+    out0 = run_self_abstractor(
+        mode="generative", prior="rule_governed_1d", ping_pong=0,
+        adapter=adapter, train_samples=tr, val_samples=va, ase_config=cfg0, verbose=False,
+    )
+    assert out0.ping_pong_executed == 1
+    assert out0.resolved_prior is not None
+    assert out0.resolved_prior["expected_complexity_ratio"] == "low"
+    assert out0.summary_metrics["val_mdl_bits"] <= out0.backend_result.initial_model.total_mdl_bits(va)
+
+
+def test_soft_prior_ranking_and_automatic_fallback():
+    # Unit test soft ranking & stall relaxation
+    p_soft = StructurePrior(polarity_prior="min", preferred_rule_kinds=("exception",), prior_mode="soft", prior_strength=1.0)
+    ctrl = PriorController(p_soft)
+    assert ctrl.active
+
+    r_pos = Rule("r_pos", "ngram", "pos ngram", {"k": 2}, polarity=+1)
+    r_neg = Rule("r_neg", "exception", "neg veto", {"k": 2}, polarity=-1)
+    props = [
+        CandidateProposal(op="emerge", add_rules=[r_pos], score=10.0),
+        CandidateProposal(op="emerge", add_rules=[r_neg], score=9.8),
+    ]
+    ranked = rank_proposals_with_prior(props, p_soft, ctrl.active_strength)
+    assert ranked[0].add_rules[0].rule_id == "r_neg"
+
+    # Relax twice on stall -> decays 1.0 -> 0.5 -> 0.25 -> 0.0 (fallback_to_default)
+    assert ctrl.relax_on_stall(cycle=1, disc_val_auc=0.72) is True
+    assert ctrl.active_strength == pytest.approx(0.5)
+    assert ctrl.relax_on_stall(cycle=2, disc_val_auc=0.71) is True
+    assert ctrl.active_strength == pytest.approx(0.25)
+    assert ctrl.relax_on_stall(cycle=3, disc_val_auc=0.70) is True
+    assert ctrl.active_strength == 0.0
+    assert not ctrl.active
+    assert ctrl.relaxation_events[-1]["action"] == "fallback_to_default"
+
+    # Once relaxed to 0.0, ranker returns original order unchanged
+    ranked_after = rank_proposals_with_prior(props, p_soft, ctrl.active_strength)
+    assert ranked_after[0].add_rules[0].rule_id == "r_pos"
+
+    # Strict mode never relaxes
+    ctrl_strict = PriorController(StructurePrior(polarity_prior="min", prior_mode="strict"))
+    assert ctrl_strict.relax_on_stall(cycle=1, disc_val_auc=0.80) is False
+    assert ctrl_strict.active_strength == 1.0
+
+
+def test_discriminative_mode_fqw():
+    """Verify mode='discriminative' (no P(X) generator) dispatches cleanly to UnifiedFQWSelfAbstractor."""
+    rng = np.random.default_rng(31)
+    N, A, L = 60, 4, 24
+    idx = rng.integers(0, A, size=(N, L))
+    # Plant a simple linear signal on channel 0 in positions 6..10
+    X = np.eye(A, dtype=np.float32)[idx].transpose(0, 2, 1)  # (N, A, L)
+    y = (X[:, 0, 6:11].sum(axis=1) + 0.05 * rng.standard_normal(N)).astype(np.float32)
+
+    def toy_f_ai(x_t: torch.Tensor) -> torch.Tensor:
+        return x_t[:, 0, 6:11].sum(dim=1)
+
+    res = run_self_abstractor(
+        mode="auto",
+        prior=StructurePrior(expected_complexity_ratio="low", locality_radius=5),
+        ping_pong=1,
+        f_ai=toy_f_ai,
+        X_train=X[:40], y_train=y[:40],
+        X_val=X[40:], y_val=y[40:],
+        fqw_kwargs={"init_kwargs": {"polish_steps": 12, "enable_periodic": False, "enable_run_length": False}},
+        verbose=False,
+    )
+    assert res.mode == "discriminative"
+    assert isinstance(res, UnifiedAbstractionResult)
+    assert res.ping_pong_executed >= 1
+    assert "n_operators" in res.summary_metrics
+
+
+def test_inference_mode_ping_pong_slop_removal():
+    """Verify mode='inference' automatically extracts zero-count slop MIN vetoes in 1 bounce."""
+    target_human = [
+        "the rain fell hard upon the narrow street",
+        "he walked down to the bridge in the cold dark",
+        "she stood by the tall door and watched the river",
+        "they sat at the wooden table and drank red wine",
+    ] * 4
+    cal_prompts = [f"prompt_{i}" for i in range(8)]
+
+    def defective_llm(prompts, artifact: InferenceAbstractionArtifact | None):
+        outs = []
+        for _ in prompts:
+            # Emits AI-slop '***' and 'soothing' unless vetoed by artifact!
+            toks = ["the", "rain", "fell"]
+            if artifact is None or artifact.score_token_bias("***", toks) > -1.0:
+                toks.extend(["***", "soothing", "symphony"])
+            else:
+                toks.extend(["hard", "upon", "the", "bridge"])
+            outs.append(" ".join(toks))
+        return outs
+
+    # 1. ping_pong=0 => one-shot static (0 bounces)
+    r0 = run_self_abstractor(
+        mode="inference", ping_pong=0,
+        target_samples=target_human, draft_generator=defective_llm, cal_prompts=cal_prompts,
+    )
+    assert r0.ping_pong_executed == 0
+    assert r0.summary_metrics["n_token_min"] == 0
+
+    # 2. ping_pong="auto" on small calibration set (N=8 < 30) => caps at 1 bounce and catches '***' & 'soothing'
+    r1 = run_self_abstractor(
+        mode="auto", prior="inference_online_cal", ping_pong="auto", polish_steps=2,
+        target_samples=target_human, draft_generator=defective_llm, cal_prompts=cal_prompts,
+    )
+    assert r1.mode == "inference"
+    assert r1.ping_pong_executed == 1
+    assert r1.polish_steps == 2
+    art: InferenceAbstractionArtifact = r1.backend_result
+    assert "***" in art.token_min_penalties
+    assert "soothing" in art.token_min_penalties
+    assert art.score_token_bias("***") < -1.5
+
+    # Re-generating with the extracted artifact eliminates the slop tokens cleanly!
+    steered_drafts = defective_llm(cal_prompts, art)
+    assert all("***" not in d and "soothing" not in d for d in steered_drafts)
+
+
+def test_cli_backwards_compatible_flags(capsys):
+    parser = build_parser()
+    # Existing legacy CLI invocation unchanged
+    a_legacy = parser.parse_args(["run", "--dataset", "x.fa", "--out", "out_dir"])
+    assert a_legacy.mode == "auto"
+    assert a_legacy.prior is None
+    assert a_legacy.prior_mode == "soft"
+    assert a_legacy.ping_pong == "auto"
+
+    # New optional flags parsed cleanly
+    a_new = parser.parse_args([
+        "run", "--dataset", "x.fa", "--out", "out_dir",
+        "--mode", "generative", "--prior", "genomic_regulatory",
+        "--prior-mode", "strict", "--ping-pong", "2",
+    ])
+    assert a_new.mode == "generative"
+    assert a_new.prior == "genomic_regulatory"
+    assert a_new.prior_mode == "strict"
+    assert a_new.ping_pong == "2"
+
+    # Helper CLI --list-presets
+    _cli_main(["--list-presets"])
+    captured = json.loads(capsys.readouterr().out)
+    assert "literary_prose" in captured and "blind_default" in captured

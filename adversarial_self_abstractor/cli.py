@@ -204,13 +204,40 @@ def _append_scoreboard(row: dict):
         fh.write("\t".join(cols) + "\n")
 
 
+def _apply_cli_prior_and_ping_pong(args):
+    """Apply optional --prior / --ping-pong flags without changing any default behavior."""
+    pp = getattr(args, "ping_pong", "auto")
+    if pp != "auto":
+        k = int(pp)
+        if k < 0:
+            raise ValueError(f"--ping-pong must be 'auto' or >= 0, got {k}")
+        args.max_iter = k
+    prior_spec = getattr(args, "prior", None)
+    if prior_spec:
+        from adversarial_self_extraction.core.priors import StructurePrior
+        pr = StructurePrior.from_spec(prior_spec)
+        if pr is not None:
+            pr.prior_mode = getattr(args, "prior_mode", "soft")
+            rho = pr.complexity_value()
+            if rho is not None and rho <= 0.05 and hasattr(args, "compress"):
+                args.compress = True
+            if pr.invariances and "rc" not in {s.lower() for s in pr.invariances} and hasattr(args, "stranded"):
+                if pr.causality_mode == "causal":
+                    args.stranded = True
+            return pr
+    return None
+
+
 def run_cli(args):
+    resolved_prior = _apply_cli_prior_and_ping_pong(args)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
     ds_path = Path(args.dataset)
     run_name = args.name or out_dir.name
-    print(f"[adversarial-self-abstractor] run={run_name} task={args.task} dataset={ds_path.name} device={dev}")
+    mode_tag = getattr(args, "mode", "auto")
+    prior_tag = f" prior={getattr(args, 'prior', None)}({getattr(args, 'prior_mode', 'soft')})" if resolved_prior else ""
+    print(f"[adversarial-self-abstractor] run={run_name} mode={mode_tag} task={args.task} dataset={ds_path.name} device={dev}{prior_tag}")
 
     # 1. Load & lock homology-clean splits (zero test leakage!)
     tr_y = va_y = te_y = None
@@ -471,6 +498,7 @@ def run_dms_cli(args):
         run_portfolio_and_whitening,
     )
 
+    _apply_cli_prior_and_ping_pong(args)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda" if (torch.cuda.is_available() and not args.cpu) else "cpu")
@@ -564,6 +592,14 @@ def build_parser():
     r.add_argument("--e2e-epochs", type=int, default=14, help="G_E2E training epochs")
     r.add_argument("--critic-epochs", type=int, default=10, help="Critic training epochs")
     r.add_argument("--compress", action="store_true", help="Run downward motif-pruning compression pass after expansion")
+    r.add_argument("--mode", choices=("auto", "generative", "discriminative", "hybrid", "inference"), default="auto",
+                   help="Self-abstractor mode (default: auto, preserves existing task behavior)")
+    r.add_argument("--prior", default=None,
+                   help="Optional StructurePrior preset name (e.g. genomic_regulatory, literary_prose) or JSON path (default: None)")
+    r.add_argument("--prior-mode", choices=("soft", "strict"), default="soft",
+                   help="Prior relaxation policy: soft auto-relaxes to default on stall (default: soft)")
+    r.add_argument("--ping-pong", default="auto",
+                   help="Closed-loop ping-pong rounds: 'auto' (MDL-gated default), 0 (one-shot), or integer >= 1")
     r.add_argument("--seed", type=int, default=42)
     r.add_argument("--cpu", action="store_true")
 
@@ -577,6 +613,9 @@ def build_parser():
     d.add_argument("--max-iter", type=int, default=2, help="Max r_BB compose rounds")
     d.add_argument("--pairs-per-round", type=int, default=8, help="Candidate epistatic pairs per round")
     d.add_argument("--no-compress", action="store_true", help="Disable downward MDL compression pass")
+    d.add_argument("--prior", default=None, help="Optional StructurePrior preset name or JSON path (default: None)")
+    d.add_argument("--prior-mode", choices=("soft", "strict"), default="soft", help="Prior relaxation policy (default: soft)")
+    d.add_argument("--ping-pong", default="auto", help="Ping-pong compose rounds: 'auto' or integer >= 0")
     d.add_argument("--out", required=True, help="Output directory")
     d.add_argument("--name", default=None, help="Short run name for WHITENING_SCOREBOARD.tsv")
     d.add_argument("--seed", type=int, default=42)

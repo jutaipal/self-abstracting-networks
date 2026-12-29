@@ -1,0 +1,106 @@
+# Self-Abstractor API Contract — For AI Agents
+
+This document is the exact machine-actionable specification for calling, extending, and testing the unified self-abstractor API in this repository. Follow `AGENTS.md` (multi-metric evaluation, zero leakage, preserve negative findings) alongside these contracts.
+
+---
+
+## 1. Entry Points & Imports
+
+- **Unified facade (preferred):** `from self_abstractor_api import run_self_abstractor, StructurePrior, PRIOR_PRESETS, UnifiedAbstractionResult`
+- **Direct generative engine:** `from adversarial_self_extraction import AdversarialSelfExtractor, ASEConfig, StructurePrior`
+- **Direct discriminative engine:** `from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor`
+- **Prior helpers:** `from adversarial_self_extraction.core.priors import StructurePrior, PriorController, resolve_ase_config, rank_proposals_with_prior, resolve_fqw_kwargs`
+
+---
+
+## 2. Exact Mode Dispatch Matrix
+
+| `mode` | Required Arguments | Underlying Engine | Outputs in `UnifiedAbstractionResult` |
+|---|---|---|---|
+| `"generative"` | `adapter`, `train_samples`, `val_samples` | `AdversarialSelfExtractor` | `backend_result: ASEResult`, `rules: List[Rule]`, `summary_metrics` (`val_nll_bits`, `val_mdl_bits`, `model_bits`, `final_disc_val_auc`, `stop_reason`, `lifecycle_counts`) |
+| `"discriminative"` | `f_ai`, `X_train`, `y_train`, `X_val`, `y_val` | `UnifiedFQWSelfAbstractor` | `backend_result: {"engine", "fit_output"}`, `rules: List[Rule]`, `summary_metrics` (`n_operators`, `val_r2`, `val_mdl_bits`, `geometry_profile`) |
+| `"hybrid"` | Union of `"generative"` + `"discriminative"` | Both engines sequentially | Combined `rules`, nested `summary_metrics["generative" | "discriminative"]` |
+| `"inference"` | `target_samples`, `draft_generator`, `cal_prompts` | `_run_inference_mode` | `backend_result: InferenceAbstractionArtifact`, `rules: List[Rule]`, `summary_metrics` (`rounds_executed`, `n_token_min`, `n_motif_min`, `n_motif_max`, `final_zero_count_rate`) |
+| `"auto"` | Any valid subset above | Auto-dispatched deterministically | Same as resolved mode (`result.mode` records resolved string) |
+
+### Callback Contract for `mode="inference"`
+- `draft_generator(cal_prompts: Sequence[Any], artifact: Optional[InferenceAbstractionArtifact]) -> Sequence[Any]`
+  - Round 1 receives `artifact=None` (unsteered or base-steered probe).
+  - Round $r \ge 2$ receives the updated `InferenceAbstractionArtifact` from round $r-1$.
+  - **MUST strip prompt prefixes** before returning generated spans (or pass a `tokenize_fn` that strips them) so calibration prompt words are never mistaken for generator slop.
+  - **MUST keep `cal_prompts` strictly disjoint** from evaluation/test prompts.
+
+---
+
+## 3. `StructurePrior` JSON Schema & Semantics
+
+All fields are optional (`null` = `"auto"`, strict no-op):
+
+```json
+{
+  "expected_complexity_ratio": "low | medium | high | float in (0, 1] | null",
+  "topology": "1d_seq | 2d_grid | 3d_spatiotemporal | graph | null",
+  "causality_mode": "causal | bidirectional | anchored | null",
+  "locality_radius": "int >= 1 | null",
+  "n_scales": "int >= 1 | null",
+  "scale_factors": "[int, ...] | null",
+  "segmentation": "fixed | delimiter | surprisal_peaks | null",
+  "invariances": "['translation', 'rc', 'entity_renaming', 'transposition', 'rotation'] | null",
+  "polarity_prior": "max | min | two_sided | null",
+  "preferred_rule_kinds": "['ngram', 'exception', ...] | null",
+  "periodicity": "float > 0 | null",
+  "memory_slots": "int >= 1 | null",
+  "memory_decay": "persistent | decay_on_use | adaptive | null",
+  "prior_mode": "soft | strict",
+  "prior_strength": 1.0
+}
+```
+
+Available presets (`PRIOR_PRESETS`): `blind_default`, `rule_governed_1d`, `literary_prose`, `metered_verse`, `genomic_regulatory`, `inference_online_cal`.
+
+---
+
+## 4. Hard Invariants Agents MUST Preserve
+
+1. **Bit-for-bit default invariance (`prior=None, ping_pong="auto"`):**
+   - Never alter RNG consumption, candidate ordering, or MDL thresholds when `prior is None` (or `StructurePrior().is_empty()`) and `ping_pong == "auto"`.
+   - Verify with `pytest test_unified_self_abstractor_api.py -k default_invariance`.
+2. **MDL Gate Supremacy:**
+   - `StructurePrior` may ONLY adjust search budgets and soft proposal ordering (`rank_proposals_with_prior`). It MUST NEVER bypass `evaluate_proposal_mdl_gate` or force acceptance of a rule that fails held-out Two-Part MDL.
+3. **Soft Fallback on Stall (`prior_mode="soft"`):**
+   - Whenever a cycle accepts `0` edits while `disc.val_auc > disc_stop_auc_thresh`, `PriorController.relax_on_stall` halves `active_strength` (`-> 0.0`) and logs the event to `prior_relaxation_events`. Do not silence or skip this event.
+4. **Small-$N$ Ping-Pong Guard (`mode="inference"`):**
+   - When `len(cal_prompts) < 30`, default `ping_pong="auto"` executes at most `1` calibration bounce. Do NOT increase this default without proving held-out non-overfitting on `N >= 30` disjoint calibration prompts.
+5. **Multi-Metric Reporting (per `AGENTS.md`):**
+   - Never report a single scalar metric (e.g., `TgtProb` or `R^2` alone). Always report the full vector: held-out NLL/MDL or fluency surprisal, `MIN-Viol%` / tail error, diversity (`Dist-2`) or calibration (`disc_neg_ctrl_auc`), `prior_relaxation_events`, and wall-clock time.
+
+---
+
+## 5. Decision Protocol for Autonomous Agents
+
+1. **Check available data & goal first:**
+   - Unlabeled $X$ + need interpretable density/sampler → `mode="generative"`.
+   - Supervised $(X, Y)$ or frozen $f_{\text{AI}}$ + need mechanistic features/operators → `mode="discriminative"`.
+   - Frozen generative foundation model (LLM / diffusion) → `mode="inference"`, `ping_pong=1` (`polish_steps=2` if bidirectional diffusion).
+2. **Choose `prior` conservatively:**
+   - Unknown domain → `prior=None` (blind default).
+   - Known structural class (e.g., DNA with RC symmetry, metered verse with fixed rhyme period) → pass matching `StructurePrior(..., prior_mode="soft")`.
+   - Always run a `prior=None` control alongside any guided run when benchmarking speedup or mechanism recovery!
+3. **Handle `prior_relaxation_events` automatically:**
+   - If `res.prior_relaxation_events` is non-empty, record the mismatch explicitly in your experiment log (do NOT hide it); inspect which assumption conflicted with the critic's residual.
+
+---
+
+## 6. Verification Commands
+
+```bash
+# 1. Inspect presets & schema
+python3 -m self_abstractor_api --list-presets
+python3 -m self_abstractor_api --show-prior literary_prose
+
+# 2. Run unified API + bit-for-bit default invariance + fallback tests
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v test_unified_self_abstractor_api.py
+
+# 3. Verify existing ASE tests remain 100% green
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v adversarial_self_extraction/
+```

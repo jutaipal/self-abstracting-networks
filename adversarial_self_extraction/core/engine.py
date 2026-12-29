@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 import time
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 
 from .discriminators import (
@@ -35,6 +35,12 @@ from .discriminators import (
 )
 from .interfaces import CandidateProposal, DomainAdapter, GenerativeModel, Rule
 from .lifecycle import GateDecision, evaluate_proposal_mdl_gate, run_compression_pass
+from .priors import (
+    PriorController,
+    StructurePrior,
+    rank_proposals_with_prior,
+    resolve_ase_config,
+)
 from .residuals import (
     ResidualBundle,
     build_residual_bundle,
@@ -64,6 +70,9 @@ class ASEConfig:
     prefer_gpu: bool = True
     seed: int = 42
     verbose: bool = True
+    # Optional soft structural prior & ping-pong dial (None / "auto" => bit-for-bit untouched default!)
+    prior: Optional[Union[StructurePrior, str, Dict[str, Any]]] = None
+    ping_pong: Union[str, int] = "auto"
 
 
 @dataclass
@@ -85,6 +94,8 @@ class CycleRecord:
     val_mdl_bits_after: float
     wall_seconds: float
     rules_snapshot: List[Dict[str, Any]] = field(default_factory=list)
+    prior_strength_after: Optional[float] = None
+    prior_relaxed: bool = False
 
 
 @dataclass
@@ -96,6 +107,7 @@ class ASEResult:
     total_wall_seconds: float
     stop_reason: str
     lifecycle_counts: Dict[str, int]
+    prior_relaxation_events: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class AdversarialSelfExtractor:
@@ -112,7 +124,12 @@ class AdversarialSelfExtractor:
         initial_model: Optional[GenerativeModel] = None,
     ) -> ASEResult:
         t0_all = time.perf_counter()
-        rng = np.random.default_rng(self.cfg.seed)
+        resolved_prior = StructurePrior.from_spec(self.cfg.prior)
+        prior_ctrl = PriorController(resolved_prior)
+        run_cfg = resolve_ase_config(
+            self.cfg, resolved_prior, len(train_samples), len(val_samples), ping_pong=self.cfg.ping_pong
+        )
+        rng = np.random.default_rng(run_cfg.seed)
 
         model = initial_model if initial_model is not None else self.adapter.initial_model(train_samples, rng)
         init_model = model
@@ -121,23 +138,24 @@ class AdversarialSelfExtractor:
         X_real_tr = self.adapter.to_tensor(train_samples)
         X_real_val = self.adapter.to_tensor(val_samples)
         max_ladder = (len(DISCRIMINATOR_LADDER_1D) if self.adapter.tensor_ndim == 2 else len(DISCRIMINATOR_LADDER_2D)) - 1
-        max_lvl = min(self.cfg.max_disc_level, max_ladder)
+        max_lvl = min(run_cfg.max_disc_level, max_ladder)
 
-        disc_level = min(self.cfg.start_disc_level, max_lvl)
+        disc_level = min(run_cfg.start_disc_level, max_lvl)
         historical_critics: List[TrainedDiscriminator] = []
         history: List[CycleRecord] = []
         lifecycle_counts = {"emerge": 0, "emerge_neg": 0, "fragment": 0, "specialise": 0, "merge": 0, "disappear": 0, "pair_emerge": 0}
         stop_reason = "max_cycles"
 
-        if self.cfg.verbose:
+        if run_cfg.verbose:
+            prior_tag = f" | prior={resolved_prior.prior_mode}(s={prior_ctrl.active_strength:.2f})" if prior_ctrl.active else ""
             print(
                 f"[ASE:{self.adapter.name}] Init | rules={len(model.get_rules())} "
                 f"L(M)={model.model_bits():.1f}b val_NLL={model.mean_nll_bits(val_samples):.3f}b "
-                f"val_MDL={model.total_mdl_bits(val_samples):.1f}b",
+                f"val_MDL={model.total_mdl_bits(val_samples):.1f}b{prior_tag}",
                 flush=True,
             )
 
-        for cycle in range(1, self.cfg.max_cycles + 1):
+        for cycle in range(1, run_cfg.max_cycles + 1):
             tc0 = time.perf_counter()
             n_tr = len(train_samples)
             n_val = len(val_samples)
@@ -151,30 +169,30 @@ class AdversarialSelfExtractor:
             disc = train_neural_discriminator(
                 X_real_tr, X_gen_tr, X_real_val, X_gen_val,
                 level=disc_level,
-                epochs=self.cfg.disc_epochs,
-                seed=self.cfg.seed + 100 * cycle + disc_level,
-                prefer_gpu=self.cfg.prefer_gpu,
+                epochs=run_cfg.disc_epochs,
+                seed=run_cfg.seed + 100 * cycle + disc_level,
+                prefer_gpu=run_cfg.prefer_gpu,
                 check_neg_control=True,
             )
 
             # 2. Check automatic discriminator escalation when current critic approaches chance
             escalated_to: Optional[str] = None
-            if self.cfg.enable_escalation and disc.val_auc < self.cfg.disc_escalate_auc_thresh and disc_level < max_lvl:
+            if run_cfg.enable_escalation and disc.val_auc < run_cfg.disc_escalate_auc_thresh and disc_level < max_lvl:
                 best_disc = disc
                 for next_lvl in range(disc_level + 1, max_lvl + 1):
                     cand_disc = train_neural_discriminator(
                         X_real_tr, X_gen_tr, X_real_val, X_gen_val,
                         level=next_lvl,
-                        epochs=self.cfg.disc_epochs + 4,
-                        seed=self.cfg.seed + 100 * cycle + 30 + next_lvl,
-                        prefer_gpu=self.cfg.prefer_gpu,
+                        epochs=run_cfg.disc_epochs + 4,
+                        seed=run_cfg.seed + 100 * cycle + 30 + next_lvl,
+                        prefer_gpu=run_cfg.prefer_gpu,
                         check_neg_control=True,
                     )
                     if cand_disc.val_auc > best_disc.val_auc + 0.015:
                         best_disc = cand_disc
                         disc_level = next_lvl
                         escalated_to = cand_disc.name
-                        if best_disc.val_auc >= self.cfg.disc_escalate_auc_thresh + 0.03:
+                        if best_disc.val_auc >= run_cfg.disc_escalate_auc_thresh + 0.03:
                             break
                 disc = best_disc
 
@@ -200,7 +218,7 @@ class AdversarialSelfExtractor:
             attr_g = disc.compute_site_attributions(X_gen_tr, use_integrated_steps=1)
             bundle = build_residual_bundle(
                 logits_r, logits_g, attr_r, attr_g,
-                use_two_sided=self.cfg.enable_two_sided,
+                use_two_sided=run_cfg.enable_two_sided,
             )
 
             # 5. Propose candidate interpretable rules from discriminative evidence
@@ -215,7 +233,7 @@ class AdversarialSelfExtractor:
                 cycle=cycle,
                 rng=rng,
             )
-            if not self.cfg.enable_two_sided:
+            if not run_cfg.enable_two_sided:
                 raw_cands = [r for r in raw_cands if r.polarity >= 0]
 
             # Deduplicate against existing rules
@@ -230,7 +248,7 @@ class AdversarialSelfExtractor:
             for r in unique_cands.values():
                 sc = score_candidate_rule(self.adapter, r, train_samples, gen_tr, bundle)
                 pol = r.polarity if r.polarity != 0 else sc["suggested_polarity"]
-                if not self.cfg.enable_two_sided and pol < 0:
+                if not run_cfg.enable_two_sided and pol < 0:
                     continue
                 r_signed = r.clone(polarity=pol)
                 scored_props.append(
@@ -245,6 +263,8 @@ class AdversarialSelfExtractor:
                     )
                 )
             scored_props.sort(key=lambda p: p.score, reverse=True)
+            if prior_ctrl.active:
+                scored_props = rank_proposals_with_prior(scored_props, prior_ctrl.prior, prior_ctrl.active_strength)
 
             # 6. Execute lifecycle edits gated by Two-Part MDL at natural frequencies
             accepted_ops: List[Dict[str, Any]] = []
@@ -252,12 +272,12 @@ class AdversarialSelfExtractor:
             tested_near_ties: List[Tuple[float, GenerativeModel]] = []
             curr_mdl_ref = model.total_mdl_bits(val_samples)
 
-            for prop in scored_props[: self.cfg.top_k_emerge_test]:
-                if added_this_cycle >= self.cfg.max_rules_added_per_cycle:
+            for prop in scored_props[: run_cfg.top_k_emerge_test]:
+                if added_this_cycle >= run_cfg.max_rules_added_per_cycle:
                     break
                 dec = evaluate_proposal_mdl_gate(
                     self.adapter, model, prop, train_samples, val_samples,
-                    rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                    rng=rng, selection_margin_bits=run_cfg.selection_margin_bits,
                 )
                 if dec.accepted and dec.new_model is not None:
                     model = dec.new_model
@@ -271,7 +291,7 @@ class AdversarialSelfExtractor:
                         "delta_mdl_bits": dec.delta_mdl_bits,
                     })
                     curr_mdl_ref = dec.new_mdl_bits
-                elif self.cfg.keep_version_space and abs(dec.new_mdl_bits - curr_mdl_ref) <= self.cfg.version_space_tol_bits:
+                elif run_cfg.keep_version_space and abs(dec.new_mdl_bits - curr_mdl_ref) <= run_cfg.version_space_tol_bits:
                     # Keep plausible competing model for observational equivalence detection
                     cand_m = self.adapter.fit_model(
                         [r.clone() for r in model.get_rules()] + [r.clone() for r in prop.add_rules],
@@ -281,9 +301,9 @@ class AdversarialSelfExtractor:
 
             # 6b. Bounded 2-step pair-emerge escape if single-rule emerge stalled while critic still strong
             if (
-                self.cfg.enable_pair_escape
+                run_cfg.enable_pair_escape
                 and added_this_cycle == 0
-                and disc.val_auc > self.cfg.disc_stop_auc_thresh + 0.02
+                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
                 and len(scored_props) >= 2
             ):
                 pair_cands = scored_props[:4]
@@ -298,7 +318,7 @@ class AdversarialSelfExtractor:
                         )
                         dec = evaluate_proposal_mdl_gate(
                             self.adapter, model, pair_prop, train_samples, val_samples,
-                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                            rng=rng, selection_margin_bits=run_cfg.selection_margin_bits,
                         )
                         if dec.accepted and dec.new_model is not None:
                             model = dec.new_model
@@ -315,7 +335,7 @@ class AdversarialSelfExtractor:
                         break
 
             # 6c. FRAGMENT / SPECIALISE rules with bimodal discriminator residuals
-            if self.cfg.enable_fragment and model.get_rules():
+            if run_cfg.enable_fragment and model.get_rules():
                 bimodal = detect_bimodal_rules(self.adapter, model.get_rules(), train_samples, bundle)
                 for rule_b, _bscore in bimodal[:6]:
                     frag_props = self.adapter.propose_fragment_candidates(
@@ -325,7 +345,7 @@ class AdversarialSelfExtractor:
                     for fprop in frag_props[:3]:
                         dec = evaluate_proposal_mdl_gate(
                             self.adapter, model, fprop, train_samples, val_samples,
-                            rng=rng, selection_margin_bits=self.cfg.selection_margin_bits,
+                            rng=rng, selection_margin_bits=run_cfg.selection_margin_bits,
                         )
                         if dec.accepted and dec.new_model is not None:
                             model = dec.new_model
@@ -340,7 +360,7 @@ class AdversarialSelfExtractor:
                             break
 
             # 6d. Downward Compression / Refactoring pass (MERGE & DISAPPEAR)
-            if self.cfg.enable_compression and len(model.get_rules()) >= 1:
+            if run_cfg.enable_compression and len(model.get_rules()) >= 1:
                 model, comp_events = run_compression_pass(
                     self.adapter, model, train_samples, val_samples, cycle=cycle, rng=rng,
                 )
@@ -354,7 +374,7 @@ class AdversarialSelfExtractor:
                     })
 
             # Update version space
-            if self.cfg.keep_version_space:
+            if run_cfg.keep_version_space:
                 best_mdl_now = model.total_mdl_bits(val_samples)
                 vs_cands = [(best_mdl_now, model)] + [
                     (m.total_mdl_bits(val_samples), m) for m in version_space
@@ -364,10 +384,15 @@ class AdversarialSelfExtractor:
                 pruned_vs = []
                 for mdl_v, mv in sorted(vs_cands, key=lambda t: t[0]):
                     key = tuple(sorted(r.rule_id for r in mv.get_rules()))
-                    if key not in seen_keys and mdl_v <= best_mdl_now + self.cfg.version_space_tol_bits:
+                    if key not in seen_keys and mdl_v <= best_mdl_now + run_cfg.version_space_tol_bits:
                         seen_keys.add(key)
                         pruned_vs.append(mv)
                 version_space = pruned_vs[:6]
+
+            # Hook C: Soft-prior automatic relaxation on stall (self-healing back to blind default!)
+            prior_relaxed = False
+            if not accepted_ops and disc.val_auc > run_cfg.disc_stop_auc_thresh and prior_ctrl.active:
+                prior_relaxed = prior_ctrl.relax_on_stall(cycle=cycle, disc_val_auc=disc.val_auc)
 
             wall_c = time.perf_counter() - tc0
             val_nll_after = model.mean_nll_bits(val_samples)
@@ -390,26 +415,29 @@ class AdversarialSelfExtractor:
                 val_mdl_bits_after=val_mdl_after,
                 wall_seconds=wall_c,
                 rules_snapshot=[r.to_dict() for r in model.get_rules()],
+                prior_strength_after=(prior_ctrl.active_strength if resolved_prior is not None else None),
+                prior_relaxed=prior_relaxed,
             )
             history.append(rec)
 
-            if self.cfg.verbose:
+            if run_cfg.verbose:
                 ops_str = "; ".join(a["op"] for a in accepted_ops) if accepted_ops else "none"
                 esc_str = f" [ESCALATED->{escalated_to}]" if escalated_to else ""
+                rel_str = f" [PRIOR_RELAXED->{prior_ctrl.active_strength:.2f}]" if prior_relaxed else ""
                 print(
-                    f"[ASE:{self.adapter.name}] Cycle {cycle}/{self.cfg.max_cycles} | "
-                    f"{disc.name} val_AUC={disc.val_auc:.3f} (nc={disc.neg_ctrl_auc:.3f}){esc_str} | "
+                    f"[ASE:{self.adapter.name}] Cycle {cycle}/{run_cfg.max_cycles} | "
+                    f"{disc.name} val_AUC={disc.val_auc:.3f} (nc={disc.neg_ctrl_auc:.3f}){esc_str}{rel_str} | "
                     f"ops=[{ops_str}] | rules={rec.n_rules_after} L(M)={rec.model_bits_after:.1f}b "
                     f"val_NLL={val_nll_after:.3f}b MDL={val_mdl_after:.1f}b ({wall_c:.1f}s)",
                     flush=True,
                 )
 
-            # Stopping criteria: only stop if BOTH no edits accepted AND (disc near chance at max level OR 2 consecutive empty cycles)
-            if not accepted_ops:
-                if disc.val_auc <= self.cfg.disc_stop_auc_thresh and (not self.cfg.enable_escalation or disc_level >= max_lvl):
+            # Stopping criteria: only stop if BOTH no edits accepted AND (disc near chance at max level OR 2 consecutive empty cycles without prior relaxation)
+            if not accepted_ops and not prior_relaxed:
+                if disc.val_auc <= run_cfg.disc_stop_auc_thresh and (not run_cfg.enable_escalation or disc_level >= max_lvl):
                     stop_reason = "adversary_emptied_at_max_level"
                     break
-                if disc_level < max_lvl and self.cfg.enable_escalation:
+                if disc_level < max_lvl and run_cfg.enable_escalation:
                     disc_level += 1  # force stronger discriminator next round!
                 elif len(history) >= 2 and not history[-2].accepted_ops:
                     stop_reason = "no_mdl_improving_edits_remaining"
@@ -423,6 +451,7 @@ class AdversarialSelfExtractor:
             total_wall_seconds=time.perf_counter() - t0_all,
             stop_reason=stop_reason,
             lifecycle_counts=lifecycle_counts,
+            prior_relaxation_events=prior_ctrl.relaxation_events,
         )
 
 

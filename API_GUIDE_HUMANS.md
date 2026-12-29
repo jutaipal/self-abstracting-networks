@@ -1,0 +1,125 @@
+# Self-Abstractor API Guide — For Humans
+
+One unified, backwards-compatible interface ([self_abstractor_api.py](self_abstractor_api.py)) covering all four ways to run self-abstraction—without changing any existing default behavior.
+
+---
+
+## 1. Which Mode Should I Use?
+
+```text
+What do you have?
+ ├─ Unlabeled data X (want an interpretable sampler / density model / steering rules)
+ │    └──► mode="generative"      (AdversarialSelfExtractor: Real vs. G_t + Two-Part MDL)
+ │
+ ├─ Supervised (X, Y) or a black-box neural predictor f_AI(X) (no P(X) sampler needed)
+ │    └──► mode="discriminative"  (UnifiedFQWSelfAbstractor: Wake-Sleep functional gradients)
+ │
+ ├─ Both unlabeled P(X) AND supervised P(Y|X)
+ │    └──► mode="hybrid"          (runs both and merges rules + audit metrics)
+ │
+ └─ A frozen LLM or Block-Diffusion generator you want to steer/fix WITHOUT training
+      └──► mode="inference"       (Inference-Time Self-Abstractor: MIN/MAX token & motif steering)
+```
+
+Leave `mode="auto"` (the default) and the API infers the right mode from your arguments.
+
+---
+
+## 2. Quickstart Examples
+
+### A. Default Run (Zero Priors — Exact Blind Behavior)
+```python
+from self_abstractor_api import run_self_abstractor
+
+# 1. Generative (explicit interpretable sampler G_t)
+res = run_self_abstractor(
+    adapter=my_domain_adapter,
+    train_samples=train_x,
+    val_samples=val_x,
+)
+print(res.to_summary_dict())
+
+# 2. Discriminative (no P(X) generator — distills black-box f_AI)
+res = run_self_abstractor(
+    f_ai=my_blackbox_model,
+    X_train=X_tr, y_train=y_tr,
+    X_val=X_va, y_val=y_va,
+)
+```
+
+### B. Guided Run with a Soft `StructurePrior` (Faster When Right, Self-Healing When Wrong)
+```python
+from self_abstractor_api import StructurePrior, run_self_abstractor
+
+prior = StructurePrior(
+    expected_complexity_ratio="low",   # or float in (0, 1], e.g. 0.05
+    topology="1d_seq",
+    causality_mode="bidirectional",
+    locality_radius=16,
+    invariances=("translation", "rc"),
+    polarity_prior="two_sided",        # mine both MAX attractors & MIN forbidden vetoes
+    periodicity=10.5,                  # e.g. 10.5 bp DNA, 12.0 syllables ballad
+    prior_mode="soft",                 # auto-relaxes back to default if critic stalls!
+)
+
+res = run_self_abstractor(
+    mode="generative",
+    prior=prior,                       # or preset string: "genomic_regulatory", "literary_prose", "metered_verse"
+    ping_pong="auto",                  # MDL-gated closed-loop cycles
+    adapter=my_adapter,
+    train_samples=train_x,
+    val_samples=val_x,
+)
+print("Prior relaxation events:", res.prior_relaxation_events)
+```
+
+### C. Inference-Time Steering for Frozen LLMs / Diffusion Models (Zero Training)
+```python
+from self_abstractor_api import run_self_abstractor
+
+res = run_self_abstractor(
+    mode="inference",
+    prior="literary_prose",            # or "metered_verse" / "inference_online_cal"
+    ping_pong=1,                       # recommended: 1 calibration bounce (avoids small-N overfit)
+    polish_steps=2,                    # optional in-place remask/polish for diffusion models
+    target_samples=human_author_passages,
+    draft_generator=my_llm_or_diffusion_sampler,   # fn(prompts, artifact) -> drafts
+    cal_prompts=disjoint_calibration_prompts,      # MUST be disjoint from test prompts!
+)
+artifact = res.backend_result
+bias = artifact.score_token_bias(candidate_token, left_context=recent_tokens)
+```
+
+### D. CLI Usage (All Existing Flags Preserved)
+```bash
+# Inspect built-in presets & JSON schema
+python -m self_abstractor_api --list-presets
+python -m self_abstractor_api --show-prior genomic_regulatory
+
+# Existing DNA/Protein CLI (unchanged default) + optional guidance flags
+python -m adversarial_self_abstractor run \
+    --dataset my_data.fa --task binding --out runs/my_run \
+    --mode generative --prior genomic_regulatory --prior-mode soft --ping-pong auto
+```
+
+---
+
+## 3. Parameter Cheat Sheet
+
+| Parameter | Values | Default | Practical Guidance |
+|---|---|---|---|
+| `mode` | `"auto"`, `"generative"`, `"discriminative"`, `"hybrid"`, `"inference"` | `"auto"` | Use `"generative"` when you need a sampler or density; `"discriminative"` for fast supervised $P(Y \mid X)$; `"inference"` to steer frozen models. |
+| `prior` | `None`, `StructurePrior`, preset name, JSON path, `dict` | `None` | `None` = bit-for-bit untouched default. Use a preset or custom `StructurePrior` to speed up discovery when you know the rough domain geometry. |
+| `expected_complexity_ratio` ($\rho$) | `"low"` (`0.03`), `"medium"` (`0.12`), `"high"` (`0.30`), or float `(0, 1]` | `None` | Expected ratio $L(M^*) / L(D)$. Low $\rho$ enables aggressive compression & fast stops; high $\rho$ guards against noise/small-$N$ overfitting. |
+| `polarity_prior` | `"max"`, `"min"`, `"two_sided"` | `None` | `"two_sided"` is safest; `"min"` prioritizes forbidden transitions/vetoes (strong for diffusion & strict syntax). |
+| `prior_mode` | `"soft"`, `"strict"` | `"soft"` | Keep `"soft"` in real work: if the critic still beats chance on a stalled cycle, `prior_strength` decays `× 0.5 → 0.0` (falling back to blind default). Use `"strict"` only for controlled ablations. |
+| `ping_pong` | `"auto"`, `0` (one-shot), integer $k \ge 1$ | `"auto"` | Offline discovery: keep `"auto"` (multi-cycle MDL-gated). Inference-time with small calibration ($N < 30$): **`1` bounce is the sweet spot** (2+ bounces often overfit small prompt sets). `0` = fast one-shot baseline. |
+| `polish_steps` | integer $\ge 0$ | `0` | Within-sample remask-and-polish steps for bidirectional diffusion seams (e.g., `2` for infilling or pre-rhyme seams; `0` for causal AR). |
+
+---
+
+## 4. Empirical Rules of Thumb (From Our Benchmarks)
+
+1. **Always check `prior_relaxation_events`:** if your prior triggered relaxation, your domain has structure outside your assumptions (e.g., unexpected periodicity, non-additive epistasis, or broken symmetry).
+2. **Never calibrate on test prompts in `mode="inference"`:** keep `cal_prompts` strictly disjoint from evaluation prompts, and tokenize at raw BPE/symbol level so non-alphabetic artifacts (`*`, `**`, `1.`, `Conclusion:`) are caught automatically.
+3. **AR vs. Block Diffusion at inference time:** use autoregressive LLMs for standard left-to-right prose; use block diffusion + `causality_mode="anchored"` + `polish_steps=2` when you need **bidirectional infilling, pinned end-rhymes/meter, or in-place editing**.
