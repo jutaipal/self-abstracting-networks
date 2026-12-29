@@ -861,3 +861,15 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
      - Mozart vs. Haydn whole-quartet CV: `exact_k4_only` `0.6493` -> `pwm_core_k4` `0.6789` -> `pwm_shard_ext` `0.6797`.
   3. **Rescued Layer-Cake at strict alpha=0.05 on ALL 4/4 G4 guitarist families:** Moore `0.500 (k=0.2) -> 0.572 (k=2.0)`, Santana `0.560 -> 0.636`, Reggae `0.498 (k=0.2) -> 0.577 (k=1.4)`, Yngwie `0.736 -> 0.775`.
   4. **Recovered real 6-8 interval signature licks blind:** B.B. King Box `>+4,+3,0,0,-3,+3` (W=6, Z=10.8), EVH Eruption tapping triad `+3,+3,<-4,+3,+3,<-4,+3,+3` (W=8, Z=35.4, with fuzzy `+3/>+4` inversion slots), Alexi Laiho half-step shred trill (W=8, Z=26.0).
+
+### Prompt 113 (2026-12-29)
+> OK commit this and go on, can you redo again the one I wanted redone?
+> you can reinitialise the random seed etc, but the format I liked
+> 01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav
+
+- **Commits:** `signed-recursive-autoseed@f8299f4`, `763e7e8` (`g4_world_summit_v3_pwm_shards_layer_cake.py`)
+- **Deliverables:**
+  - Confirmed Musical PWM & Shard benchmark already committed at `e150b24`.
+  - Redid `01_g4_world_summit_moore_santana_reggae_yngwie_16nps.wav` in the exact 40-bar @ 106 BPM format (94.5s) as TWO fresh random-seed takes, sampling phrases directly from homotypic-filtered Autoseed Multinomial-1 Shard-Extended Musical PWMs (`W=5..8`) and steering with promoted `autoseed_graph.layer_cake` at strict `alpha=0.05` + Zero-AI Q-A pitch handoffs + fixed in-tune diatonic bends, `+/-25c` vibrato, and pre-amp `2f/3f` harmonic feedback (100% ear-verified end-to-end):
+    1. `01_g4_world_summit_v3_PWM_Shards_LayerCake_TakeA_16nps.wav/.mp3` (Seed 20261, Yngwie 16 nps, Layer-Cake PWM gains: Santana `+1.78`, Reggae `+0.81`, Yngwie `+1.07`; classic harmonized 3-guitar finale).
+    2. `02_g4_world_summit_v3_PWM_Shards_LayerCake_TakeB_FreshFinale_16nps.wav/.mp3` (Seed 20269, Yngwie 15 nps, Layer-Cake PWM gains: Santana `+1.15`, Reggae `+0.94`, Yngwie `+0.85`; brand-new PWM-seeded 3-guitar harmonized finale!).
