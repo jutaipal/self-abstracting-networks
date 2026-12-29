@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principled 2-Layer Vision Ablation: Path A (Local Flow) vs. Path B (Frozen SD-Turbo Final Yard)</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0b1120; color: #f8fafc; padding: 26px 20px 60px; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    h1 { text-align: center; color: #38bdf8; margin: 0 0 8px; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 22px; font-size: 0.94rem; line-height: 1.5; }
+    img.grid { width: 100%; border-radius: 12px; border: 1px solid #334155; display: block; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; background: #131c31; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #1e293b; text-align: right; font-size: 0.9rem; }
+    th:first-child, td:first-child { text-align: left; font-weight: 700; color: #e2e8f0; }
+    th { background: #1e293b; color: #7dd3fc; font-size: 0.8rem; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Principled 2-Layer Vision: Pure From-Scratch Autoseed Prior &rarr; Final-Yard Renderer Ablation</h1>
+    <p class="sub">
+      <strong>ZERO Rube Goldberg refiners &bull; ZERO held-out photo copying</strong> (all 6 blueprints invented 100% from scratch via K=6 &times; rank-12 correlated Gaussian prior in 27-ch Autoseed space!).<br/>
+      Head-to-head comparison of <strong>R0 Zero-NN</strong>, <strong>Path A (Local Flow + Autoseed Steering)</strong>, <strong>Local Conditioned Flow</strong>, and <strong>Path B (Frozen SD-Turbo Unsteered vs. Autoseed-Leashed)</strong>.
+    </p>
+    <img id="gridImg" class="grid" alt="Principled 2-Layer Ablation Grid" />
+    <table>
+      <thead>
+        <tr>
+          <th>Final-Yard Renderer (Same 6 Scratch Blueprints)</th>
+          <th>Blueprint Cos (↑)</th>
+          <th>Mode Cos (↑)</th>
+          <th>OOD Retention (→1.0×)</th>
+          <th>HF FFT % (Real=8.21%)</th>
+          <th>Sobel Grad (Real=0.031)</th>
+          <th>Nearest Train L2</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <script>
+    const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@signed-recursive-autoseed/signed_recursive_autoseed/results/principled_2layer_ablation";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1"].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    const BASE = isLocal ? "." : CDN;
+    document.getElementById("gridImg").src = BASE + "/principled_2layer_ablation_grid.png";
+    const rows = [{"renderer": "R0_ZeroNN_PhysicsInversion", "cos_all": 0.9726, "cos_modes": 0.9758, "l2_phi": 0.0572, "ood_retention_all": 3.122, "ood_retention_vis": 2.54, "hf_pct": 14.49, "grad": 0.0179, "nn_train_l2": 7.15}, {"renderer": "R1a_PathA_LocalFlow_Steered", "cos_all": 0.6863, "cos_modes": 0.6553, "l2_phi": 0.2312, "ood_retention_all": 2.627, "ood_retention_vis": 2.189, "hf_pct": 10.59, "grad": 0.0158, "nn_train_l2": 7.19}, {"renderer": "R1b_LocalCond_EvoFlow", "cos_all": 0.842, "cos_modes": 0.8194, "l2_phi": 0.1439, "ood_retention_all": 3.749, "ood_retention_vis": 4.095, "hf_pct": 21.8, "grad": 0.0219, "nn_train_l2": 8.48}, {"renderer": "R2_PathB_SDTurbo_Unsteered", "cos_all": 0.7132, "cos_modes": 0.6879, "l2_phi": 0.2243, "ood_retention_all": 3.178, "ood_retention_vis": 1.981, "hf_pct": 6.93, "grad": 0.0117, "nn_train_l2": 7.45}, {"renderer": "R3_PathB_SDTurbo_AutoseedLeash", "cos_all": 0.8976, "cos_modes": 0.8877, "l2_phi": 0.1234, "ood_retention_all": 2.308, "ood_retention_vis": 1.872, "hf_pct": 31.1, "grad": 0.0429, "nn_train_l2": 8.69}];
+    const tb = document.getElementById("tbody");
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.renderer}</td>
+        <td>${r.cos_all.toFixed(3)}</td>
+        <td>${r.cos_modes.toFixed(3)}</td>
+        <td>${r.ood_retention_vis.toFixed(2)}&times;</td>
+        <td>${r.hf_pct.toFixed(2)}%</td>
+        <td>${r.grad.toFixed(4)}</td>
+        <td>${r.nn_train_l2.toFixed(2)}</td>
+      `;
+      tb.appendChild(tr);
+    }
+  </script>
+</body>
+</html>
