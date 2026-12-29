@@ -1,0 +1,158 @@
+{
+  "runtime_sec": 139.1,
+  "part_a_asa_critic": {
+    "n_real": 40,
+    "n_gen": 40,
+    "cv5_auc_tree2": 0.9337,
+    "cv5_auc_lr": 0.9875,
+    "cv5_auc_rf": 0.9803,
+    "top_physics_tells": [
+      {
+        "feature": "global_grad",
+        "real_mean": 0.0391,
+        "gen_mean": 0.0145,
+        "uni_auc": 0.974,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "border_grad",
+        "real_mean": 0.0346,
+        "gen_mean": 0.0116,
+        "uni_auc": 0.944,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "center_grad",
+        "real_mean": 0.0484,
+        "gen_mean": 0.0219,
+        "uni_auc": 0.909,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "luma_std",
+        "real_mean": 0.2286,
+        "gen_mean": 0.1473,
+        "uni_auc": 0.907,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "dark_clip_frac",
+        "real_mean": 0.0299,
+        "gen_mean": 0.0024,
+        "uni_auc": 0.776,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "patch_grad_cv",
+        "real_mean": 0.4292,
+        "gen_mean": 0.6283,
+        "uni_auc": 0.763,
+        "direction": "Gen > Real"
+      },
+      {
+        "feature": "bright_clip_frac",
+        "real_mean": 0.0208,
+        "gen_mean": 0.0001,
+        "uni_auc": 0.759,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "hf_fft_pct",
+        "real_mean": 7.1807,
+        "gen_mean": 4.9325,
+        "uni_auc": 0.728,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "dof_border_to_center",
+        "real_mean": 0.7695,
+        "gen_mean": 0.5851,
+        "uni_auc": 0.702,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "color_corr_rg",
+        "real_mean": 0.8368,
+        "gen_mean": 0.8334,
+        "uni_auc": 0.577,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "sat_p95",
+        "real_mean": 0.7539,
+        "gen_mean": 0.7089,
+        "uni_auc": 0.569,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "sat_mean",
+        "real_mean": 0.4037,
+        "gen_mean": 0.3768,
+        "uni_auc": 0.533,
+        "direction": "Real > Gen"
+      },
+      {
+        "feature": "line_coh_hv",
+        "real_mean": 0.4571,
+        "gen_mean": 0.4588,
+        "uni_auc": 0.531,
+        "direction": "Gen > Real"
+      },
+      {
+        "feature": "mid_fft_pct",
+        "real_mean": 20.1074,
+        "gen_mean": 19.5251,
+        "uni_auc": 0.526,
+        "direction": "Real > Gen"
+      }
+    ],
+    "depth2_tree_rules": "|--- global_grad <= 0.02\n|   |--- luma_std <= 0.17\n|   |   |--- class: 0\n|   |--- luma_std >  0.17\n|   |   |--- class: 0\n|--- global_grad >  0.02\n|   |--- luma_std <= 0.18\n|   |   |--- class: 1\n|   |--- luma_std >  0.18\n|   |   |--- class: 1\n"
+  },
+  "part_b_structural_stress": [
+    {
+      "task": "Text_AUTOSEED",
+      "kind": "text",
+      "metric": "StrokeIoU",
+      "layer1_canvas": 0.929,
+      "prompt_only": 0.0,
+      "anchored_loose_072": 0.12,
+      "anchored_tight_044": 0.917
+    },
+    {
+      "task": "Text_MOTIF42",
+      "kind": "text",
+      "metric": "StrokeIoU",
+      "layer1_canvas": 0.929,
+      "prompt_only": 0.041,
+      "anchored_loose_072": 0.388,
+      "anchored_tight_044": 0.854
+    },
+    {
+      "task": "Checkerboard_8x8",
+      "kind": "checkerboard",
+      "metric": "ParityAcc",
+      "layer1_canvas": 1.0,
+      "prompt_only": 0.469,
+      "anchored_loose_072": 1.0,
+      "anchored_tight_044": 1.0
+    },
+    {
+      "task": "Clock_10_10",
+      "kind": "clock",
+      "metric": "StrokeIoU",
+      "layer1_canvas": 0.439,
+      "prompt_only": 0.002,
+      "anchored_loose_072": 0.016,
+      "anchored_tight_044": 0.282
+    },
+    {
+      "task": "Bars_Occlusion",
+      "kind": "bars",
+      "metric": "BarCont",
+      "layer1_canvas": 0.865,
+      "prompt_only": 0.498,
+      "anchored_loose_072": 0.596,
+      "anchored_tight_044": 0.921
+    }
+  ]
+}

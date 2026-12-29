@@ -1,0 +1,168 @@
+{
+  "overall": {
+    "n": 20,
+    "roc_auc": 0.585,
+    "brier": 0.2678,
+    "strict_correct": 3,
+    "ties": 16,
+    "eff_acc": 0.55,
+    "mean_p_real": 0.45,
+    "mean_p_auto": 0.45
+  },
+  "non50_calls": [
+    {
+      "code": "U01",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.0,
+      "pins": [
+        [
+          20,
+          30
+        ]
+      ]
+    },
+    {
+      "code": "U05",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.45,
+      "pins": [
+        [
+          85,
+          50
+        ]
+      ]
+    },
+    {
+      "code": "U06",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.3,
+      "pins": [
+        [
+          74,
+          34
+        ]
+      ]
+    },
+    {
+      "code": "U19",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.25,
+      "pins": [
+        [
+          29,
+          47
+        ],
+        [
+          29,
+          79
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "U01": {
+      "truth": "REAL",
+      "domain": "flower",
+      "detail": "Real_native256_flower_13"
+    },
+    "U02": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "detail": "Scratch_UrAutoseed_SDTurbo_cat_2"
+    },
+    "U03": {
+      "truth": "REAL",
+      "domain": "flower",
+      "detail": "Real_native256_flower_11"
+    },
+    "U04": {
+      "truth": "REAL",
+      "domain": "cat",
+      "detail": "Real_native256_cat_13"
+    },
+    "U05": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "detail": "Scratch_UrAutoseed_SDTurbo_flower_0"
+    },
+    "U06": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "detail": "Scratch_UrAutoseed_SDTurbo_flower_3"
+    },
+    "U07": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "detail": "Scratch_UrAutoseed_SDTurbo_flower_2"
+    },
+    "U08": {
+      "truth": "REAL",
+      "domain": "cat",
+      "detail": "Real_native256_cat_10"
+    },
+    "U09": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "detail": "Scratch_UrAutoseed_SDTurbo_flower_1"
+    },
+    "U10": {
+      "truth": "REAL",
+      "domain": "cat",
+      "detail": "Real_native256_cat_12"
+    },
+    "U11": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "detail": "Scratch_UrAutoseed_SDTurbo_cat_4"
+    },
+    "U12": {
+      "truth": "REAL",
+      "domain": "cat",
+      "detail": "Real_native256_cat_11"
+    },
+    "U13": {
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "detail": "Scratch_UrAutoseed_SDTurbo_flower_4"
+    },
+    "U14": {
+      "truth": "REAL",
+      "domain": "flower",
+      "detail": "Real_native256_flower_12"
+    },
+    "U15": {
+      "truth": "REAL",
+      "domain": "flower",
+      "detail": "Real_native256_flower_10"
+    },
+    "U16": {
+      "truth": "REAL",
+      "domain": "cat",
+      "detail": "Real_native256_cat_14"
+    },
+    "U17": {
+      "truth": "REAL",
+      "domain": "flower",
+      "detail": "Real_native256_flower_14"
+    },
+    "U18": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "detail": "Scratch_UrAutoseed_SDTurbo_cat_3"
+    },
+    "U19": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "detail": "Scratch_UrAutoseed_SDTurbo_cat_0"
+    },
+    "U20": {
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "detail": "Scratch_UrAutoseed_SDTurbo_cat_1"
+    }
+  }
+}
