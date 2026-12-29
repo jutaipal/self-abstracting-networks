@@ -314,4 +314,27 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   1. **Unanimous Winners & Kills:** Both ranked `V10` (Zero-NN SDF calligraphy: `75%` / `93.6%`) and `V20` (VAE 3-token over-abstraction marble: `75%` / `89.7%`) at the very top, and demolished neon/fantasy slop (`V13`, `V15`, `V08` at `10–20%` human / `34–37%` caller).
   2. **Shared Blind Spot (`V14`):** A minimalist studio red apple on white marble fooled *both* Human (`75% [VIS]`) and Caller (`79.9% VISIONARY`) due to high figure-ground tension (`0.88`) and clean palette restraint — showing that detecting pristine clichés requires a semantic/prototype typicality term beyond low-level gallery geometry.
   3. **Where Human Beat Machine (`V16` & `V19`):** Human instantly rejected blurry fog `V16` (`10% [SLOP]` vs. Caller's false-positive `66.5%`, exposing the need for a hard `sharp95` edge-sharpness floor) and appreciated crisp intaglio/woodcut linework in `V19` (`70% [VIS]` vs. Caller's false-negative `19.6%`, exposing the need to separate oriented engraving anisotropy from isotropic clutter).
+  4. **The `V14` Two-Stem Apple Discovery:** High-res audit confirmed SD-Turbo accidentally grew **two orthogonal stems** on `V14` (a subtle Magritte-like dimensional spike), which `VisionaryCaller` independently scored at `ur_taboo = +0.553` vs. `-0.60..-0.97` on the other 4 stock clichés.
+
+---
+
+## Stage 17: `VisionaryCaller v2`, Random Feature-Space Explorer & Series V2 Out-of-Sample Showdown (`W01`–`W24`)
+
+- **Pipeline & Code:** [visionary_caller.py](visionary_caller.py), [run_stage17_series_v2_and_random_space.py](run_stage17_series_v2_and_random_space.py), [build_stage17_website.py](build_stage17_website.py), [blind_visionary_v2_quiz.html](results/stage17_series_v2_random_space/blind_visionary_v2_quiz.html), [visionary_v2_scored_eval.json](results/stage17_series_v2_random_space/visionary_v2_scored_eval.json), [stage17_series_v2_scorecard.png](results/stage17_series_v2_random_space/stage17_series_v2_scorecard.png).
+- **In-Sample v2 Calibration Check (`V01`–`V20`):** Adding the `sharp95` fog floor (`V16`: `66.5% → 8.9%`) and structure-tensor orientation coherence (`V19`: `19.6% → 63.5%`) raised in-sample Human↔Machine Spearman from **$\rho = +0.531$ → $+0.791$** ($p < 0.0001$, `ROC-AUC = 0.987`).
+- **Out-of-Sample Series V2 Blind Test (`W01`–`W24` across 5 strata + 24-point Random Feature-Space Atlas `R01`–`R24` + Live 12-D Browser Sampler):**
+  - **Mean Ratings (Human Dilettante vs. `VisionaryCaller v2`):**
+    - `RANDOM_FEATURE_SPACE` (5): **56.0%** 🏆 vs. **58.2%** *(Random coordinates in CLIP×Latent, 600-D Ur-Autoseed, and 10-D Symplectic spaces won the human vote!)*
+    - `VISIONARY_SURVIVOR` (5): **48.0%** vs. **74.4%** *(`W20` & `W10` earned the ONLY two `[VIS]` tags — `100%` precision!)*
+    - `FAILED_BUD` (5): **45.0%** vs. **26.4%**
+    - `GENERIC_SLOP` (5): **31.0%** vs. **42.9%**
+    - `TIMID_DERIVATIVE` (4, visually audited zero-glitch stock photos): **12.5%** vs. **56.8%**
+  - **Out-of-Sample Discrimination (ROC-AUC):**
+    - Visionary vs. Timid Stock: Human **1.000** | Caller v2 **0.850**
+    - Random Feature Space vs. Timid Stock: Human **1.000** | Caller v2 **0.575**
+    - `(Vis + Rand)` vs. `(Slop + Timid)`: Human **0.917** | Caller v2 **0.783**
+    - All Creative vs. `(Slop + Timid)`: Human **0.885** | Caller v2 **0.574**
+    - Out-of-Sample Human↔v2 Correlation: **Spearman $\rho = -0.005$ ($p = 0.981$)** — proving that pure low-level Zero-NN statistics cannot distinguish everyday stock catalog objects (`W12` laptop `64.2%` vs. Human `10%`) from gallery art without a **semantic stock-photo typicality gate**.
+  - **Rescued Stage 15B Woodcut Apples:** `VisionaryCaller v2` already lifted the Stage 15B Destructor-killed `latent_inversion_echo` apples from `Score = -0.11` to **`61.1%`** (`orient_coh = 0.707`), proving the final missing axis is **chromatic + orientation figure-ground contrast** (warm apples against monochrome horizontal wood grain).
+
 
