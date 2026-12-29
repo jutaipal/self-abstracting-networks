@@ -1,0 +1,221 @@
+{
+  "runtime_sec": 379.0,
+  "device": "cuda",
+  "autoseed_bank": {
+    "feat_dim": 46,
+    "n_motifs": 38,
+    "n_tri_rules": 1149,
+    "compact_params": 3111
+  },
+  "features_first_sweep": [
+    {
+      "global_bpn": 5.5218,
+      "rare_dd_bpn": 1.8278,
+      "ood_bpn": 4.8815,
+      "ood_dd_auc": 1.0,
+      "mdl_bits": 57162.7604,
+      "n_params": 3866,
+      "readout_params": 755,
+      "rare_dd_se": 0.0057,
+      "total_mdl_bits": 79740.0
+    },
+    {
+      "global_bpn": 5.5621,
+      "rare_dd_bpn": 1.7921,
+      "ood_bpn": 4.9102,
+      "ood_dd_auc": 1.0,
+      "mdl_bits": 63694.4746,
+      "n_params": 4714,
+      "readout_params": 1603,
+      "rare_dd_se": 0.0228,
+      "total_mdl_bits": 86271.3
+    },
+    {
+      "global_bpn": 5.614,
+      "rare_dd_bpn": 1.7435,
+      "ood_bpn": 4.9487,
+      "ood_dd_auc": 1.0,
+      "mdl_bits": 79275.3854,
+      "n_params": 6794,
+      "readout_params": 3683,
+      "rare_dd_se": 0.0168,
+      "total_mdl_bits": 101851.8
+    },
+    {
+      "global_bpn": 5.6468,
+      "rare_dd_bpn": 1.6821,
+      "ood_bpn": 4.9667,
+      "ood_dd_auc": 1.0,
+      "mdl_bits": 120918.1408,
+      "n_params": 12490,
+      "readout_params": 9379,
+      "rare_dd_se": 0.0079,
+      "total_mdl_bits": 143495.4
+    }
+  ],
+  "end_to_end_sweep": [
+    {
+      "global_bpn": 5.3965,
+      "rare_dd_bpn": 3.6364,
+      "ood_bpn": 5.1767,
+      "ood_dd_auc": 0.9984,
+      "mdl_bits": 59524.5009,
+      "n_params": 1242,
+      "rare_dd_se": 0.1379,
+      "total_mdl_bits": 59524.5
+    },
+    {
+      "global_bpn": 5.1969,
+      "rare_dd_bpn": 3.5954,
+      "ood_bpn": 5.1043,
+      "ood_dd_auc": 0.996,
+      "mdl_bits": 66248.5523,
+      "n_params": 2426,
+      "rare_dd_se": 0.1309,
+      "total_mdl_bits": 66248.6
+    },
+    {
+      "global_bpn": 5.0332,
+      "rare_dd_bpn": 4.024,
+      "ood_bpn": 5.1601,
+      "ood_dd_auc": 0.9997,
+      "mdl_bits": 101582.8785,
+      "n_params": 7506,
+      "rare_dd_se": 0.1362,
+      "total_mdl_bits": 101582.9
+    },
+    {
+      "global_bpn": 5.1467,
+      "rare_dd_bpn": 4.308,
+      "ood_bpn": 5.3696,
+      "ood_dd_auc": 0.961,
+      "mdl_bits": 416035.7819,
+      "n_params": 50690,
+      "rare_dd_se": 0.0941,
+      "total_mdl_bits": 416035.8
+    },
+    {
+      "global_bpn": 5.3749,
+      "rare_dd_bpn": 4.451,
+      "ood_bpn": 5.6616,
+      "ood_dd_auc": 0.9788,
+      "mdl_bits": 1381799.7328,
+      "n_params": 183474,
+      "rare_dd_se": 0.183,
+      "total_mdl_bits": 1381799.7
+    },
+    {
+      "global_bpn": 7.196,
+      "rare_dd_bpn": 5.4591,
+      "ood_bpn": 7.3427,
+      "ood_dd_auc": 0.9606,
+      "mdl_bits": 4852533.2964,
+      "n_params": 659378,
+      "rare_dd_se": 0.0402,
+      "total_mdl_bits": 4852533.3
+    },
+    {
+      "global_bpn": 8.3702,
+      "rare_dd_bpn": 6.2436,
+      "ood_bpn": 8.5668,
+      "ood_dd_auc": 0.9923,
+      "mdl_bits": 10457420.9984,
+      "n_params": 1430194,
+      "rare_dd_se": 0.6064,
+      "total_mdl_bits": 10457421.0
+    }
+  ],
+  "feature_injectors": [
+    {
+      "global_bpn": 5.1467,
+      "rare_dd_bpn": 4.308,
+      "ood_bpn": 5.3696,
+      "ood_dd_auc": 0.961,
+      "feat_survival_delta_bpn": 0.0,
+      "label": "Inj-0: Pure E2E (None)",
+      "mode": "e2e",
+      "is_decoy": false,
+      "n_params": 50690,
+      "rare_dd_se": 0.0941,
+      "prior_trust_gate": null
+    },
+    {
+      "global_bpn": 5.2545,
+      "rare_dd_bpn": 2.6614,
+      "ood_bpn": 5.0782,
+      "ood_dd_auc": 0.9959,
+      "feat_survival_delta_bpn": 2.6952,
+      "label": "Inj-1: Early Concat",
+      "mode": "inj1_concat",
+      "is_decoy": false,
+      "n_params": 59522,
+      "rare_dd_se": 0.1243,
+      "prior_trust_gate": null
+    },
+    {
+      "global_bpn": 5.1562,
+      "rare_dd_bpn": 2.098,
+      "ood_bpn": 4.9098,
+      "ood_dd_auc": 1.0,
+      "feat_survival_delta_bpn": 3.539,
+      "label": "Inj-2: Soft-Anchored Filter",
+      "mode": "inj2_soft_anchor",
+      "is_decoy": false,
+      "n_params": 58338,
+      "rare_dd_se": 0.1162,
+      "prior_trust_gate": null
+    },
+    {
+      "global_bpn": 5.1843,
+      "rare_dd_bpn": 3.1362,
+      "ood_bpn": 5.1488,
+      "ood_dd_auc": 0.9688,
+      "feat_survival_delta_bpn": 1.4864,
+      "label": "Inj-3: FiLM Modulated Gate",
+      "mode": "inj3_film",
+      "is_decoy": false,
+      "n_params": 56706,
+      "rare_dd_se": 0.0631,
+      "prior_trust_gate": null
+    },
+    {
+      "global_bpn": 5.4961,
+      "rare_dd_bpn": 2.4447,
+      "ood_bpn": 5.1011,
+      "ood_dd_auc": 0.9814,
+      "feat_survival_delta_bpn": 5.3808,
+      "label": "Inj-4: Residual Logit-Skip",
+      "mode": "inj4_logit_skip",
+      "is_decoy": false,
+      "n_params": 50833,
+      "rare_dd_se": 0.0666,
+      "prior_trust_gate": 0.95
+    },
+    {
+      "global_bpn": 5.6374,
+      "rare_dd_bpn": 2.8557,
+      "ood_bpn": 5.3528,
+      "ood_dd_auc": 0.9046,
+      "feat_survival_delta_bpn": 5.8605,
+      "label": "Inj-5: Dual-Sign Highway+FiLM",
+      "mode": "inj5_dual_highway",
+      "is_decoy": false,
+      "n_params": 56849,
+      "rare_dd_se": 0.1458,
+      "prior_trust_gate": 0.952
+    },
+    {
+      "global_bpn": 5.5393,
+      "rare_dd_bpn": 4.5919,
+      "ood_bpn": 5.7742,
+      "ood_dd_auc": 0.9684,
+      "feat_survival_delta_bpn": 0.8202,
+      "label": "Safety: Decoy Prior -> Inj-5",
+      "mode": "inj5_dual_highway",
+      "is_decoy": true,
+      "n_params": 56849,
+      "rare_dd_se": 0.0621,
+      "prior_trust_gate": 0.587
+    }
+  ]
+}
