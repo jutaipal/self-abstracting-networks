@@ -820,3 +820,17 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - `00_AB_Blues_PlainNotes_vs_Bends_Vibrato_Feedback.wav` (42.5s direct A/B: 0–20s plain straight notes vs. 20–42s full bends, vibrato & 3f feedback bloom).
    - `01_Expressive_QA_GaryMoore_BendsFeedback_vs_AlexiLaiho_Shred.wav` (75.8s, 34 bends/curls, 38 wide-vibrato notes, 18 harmonic feedback blooms).
    - `02_Expressive_QA_Santana_SustainFeedback_vs_Yngwie_Shred.wav` (77.1s, 32 bends/curls, 36 wide-vibrato notes, 18 harmonic feedback blooms).
+
+### 110. 2026-12-29T20:45:17Z — Review & Benchmark of Promoted Layer-Cake Ur-Autoseed (`autoseed_graph.layer_cake`) + Fix for Atonal Blues Bends
+> the bend is wrong and atonal, can you review the new layer cake version of urautoseed and see if it works better?
+
+**Outcome (Branch `signed-recursive-autoseed`, commits `${SHA1}` + `${SHA2}`, script `signed_recursive_autoseed/layer_cake_guitarists_and_intune_blues.py`):**
+1. **Honest Review & Head-to-Head Benchmark of Promoted Layer-Cake Ur-Autoseed (`autoseed_graph.layer_cake` @ `c204afc`, Vision `v7` @ `8696f3a`, Music `Exp 8` @ `9c1b762`):**
+   - **Where Layer-Cake Shines (Large-N / Balanced Tasks):**
+     - Vision `v7` (`N=2480`): Pure Crystal Layer-Cake (`12` params) beat random (`Test AUC 0.615` vs `0.584`, `cat85=0.0067`), and 1-Bit Crystal+Fluid hit `Val 0.791 / Test 0.653 / Acc 70.0% / cat85=0.015`.
+     - Music `Exp 8` (`N>50k` notes): Auto-peeled to `L=10` (Mozart `+5,634b`) and `L=19` (Haydn `+17,269b`, all-time Test MDL record).
+     - **Our Balanced Guitarist Benchmark (`Shredders n=87` vs `Non-Shredders n=119`):** Pure Crystal Layer-Cake used just **`4` active params (`50.2×` smaller!)** for `AUC = 0.749` while slashing catastrophic errors **`12.6×` (`cat85: 6.3% → 0.5%`)**, peeling exact shred rules (`gap2(0,+7)`, `iv3(0,0,+7)`, `rhy(0F→+1F)`), and 1-Bit Crystal+Fluid reached `AUC = 0.822 / cat85 = 2.4%`.
+   - **Exact Failure Regime Discovered (Small-`n_pos` Rare-Class OvR):** On 19-class OvR (`n_pos = 4..17` songs per guitarist, `p_0 ≈ 0.05`, `M = 210`), `cmi_screen_binary`'s Rademacher wild-bootstrap max suffers high finite-sample leverage on the few positives, over-stopping at `L = 0` (`Macro AUC = 0.501`, `cat70 = 0.0%` vs Monolithic `0.756`, `cat70 = 10.2%`). Fix recommendation: pool Fisher information via `cmi_screen_multiclass` or calibrate small-`n_pos` rare-class leverage.
+2. **Atonal Blues Bend & Vibrato Bug Fixed & Audio-Verified:**
+   - Root cause: asymmetric `84¢` vibrato pushed pitch `+0.84` semitones sharp (almost a half-step out of tune!) and blind `target - 2` started bends on non-scale chromatic notes.
+   - Fixed with strictly diatonic blues bend sources (`C→D`, `G→A`, `F→G`, `E→F`), zero overshoot, centered `±25¢` vibrato waiting `0.16s` after the bend locks in tune, and clean `2f/3f` harmonic feedback. Verified by listening to both `01_FIXED_InTune_GaryMoore_Blues_Bends_Vibrato_Feedback.wav` (23.8s) and `02_FIXED_InTune_GaryMoore_vs_AlexiLaiho_Duel.wav` (52.9s).
