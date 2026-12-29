@@ -1,0 +1,35 @@
+track	method	r2	rmse	nll_bits	rare_rmse	cat_rate	anchor_drift	promotions	null_fwer	notes
+Track1A_CEGAR	Static_Compressed	0.6179	0.9167	9.0454	3.5050	0.0637	0.0000	0.0	-	compute=1.00x; rare_cat=100%
+Track1A_CEGAR	CEGAR_ITSA_ZeroLabel	0.9715	0.2501	0.0478	0.2381	0.0000	0.0000	-	-	compute=1.69x (4.1x faster than always_expanded); rare_cat=0%
+Track1A_CEGAR	Always_Expanded	0.9715	0.2501	0.0478	0.2381	0.0000	0.0000	-	-	compute=7.00x
+Track1B_AutoseedAnomaly	Global_Marginal_Rarity	-	-	-	-	-	-	-	-	AUROC=0.6729 on interior negative-shoulder crater
+Track1B_AutoseedAnomaly	Signed_Autoseed_Anomaly	-	-	-	-	-	-	-	-	AUROC=1.0000; TPR=100%; FPR=0.0% at 1.5b depletion
+Track1C_PrequentialShift	Additive_Ridge	0.1803	1.8566	8.5352	3.7024	0.2311	0.0000	0.0	-	explicit additive ceiling (5 seeds)
+Track1C_PrequentialShift	Static_Compressed	0.2103	1.8227	19.4621	3.7083	0.2294	0.0000	0.0	0.000	frozen base SAN
+Track1C_PrequentialShift	Static_E2E_MLP	0.1996	1.8344	20.3909	3.7263	0.2294	0.1306	0.0	-	frozen 2-layer MLP
+Track1C_PrequentialShift	Continuous_TTT	0.5194	1.4223	11.7860	2.6513	0.2237	0.6009	0.0	1.000	online poly2 LMS; null drift=0.123
+Track1C_PrequentialShift	Greedy_N1_ITSA	-0.0392	2.0483	14.6309	3.3431	0.2989	1.2973	5.8	1.000	200/200 null FP; rec=0.2/2 fp=5.8
+Track1C_PrequentialShift	ITSA_ExpandOnly	0.8567	0.7693	3.0898	1.3284	0.0517	0.3420	4.8	-	one-way ablation; late_drift=0.169; rec=1.6/2 fp=3.2
+Track1C_PrequentialShift	ITSA_Full	0.8754	0.7211	2.7056	1.2638	0.0411	0.2594	4.0	0.000	0/200 null FP; late_drift=0.027; rec=1.6/2 fp=2.0
+Track1C_PrequentialShift	ITSA_With_SoftLib	0.8923	0.6718	1.0890	1.1613	0.0309	0.2397	3.0	-	Timescale-3 soft lib + distractor; late_drift=0.016; rec=1.8/2 fp=1.0
+Track1C_PrequentialShift	Oracle	0.9711	0.3483	0.5258	0.3507	0.0000	0.0251	2.0	-	true shifted mechanism
+Track2A1_GRB2_SH3	Static_Additive	-0.0082	1.0348	11.7010	1.7140	0.5940	0.0000	0.0	-	1034 train singles -> 62189 unseen doubles (3 orderings)
+Track2A1_GRB2_SH3	Continuous_TTT	0.7140	0.5520	2.8400	0.8280	0.1370	0.6540	0.0	-	online SGD on single-site weights
+Track2A1_GRB2_SH3	Greedy_N1_ITSA	0.6730	0.5900	3.1360	0.9100	0.1560	0.7380	1295.7	-	severe additive pair bloat
+Track2A1_GRB2_SH3	ITSA_PairsOnly	0.5940	0.6580	4.2540	1.0840	0.2020	0.6540	929.7	-	no global Boltzmann curvature
+Track2A1_GRB2_SH3	ITSA_Full	0.8550	0.3930	1.1110	0.6440	0.0490	0.5770	42.0	0.000	1 global Boltz + 41 pairs; 0/50 null FP; 2VWF 3D contact enrich=0.86x (hubs 27,49)
+Track2A2_Domainome_PF00046	Static_SharedLibrary	0.4490	0.7290	1.6510	1.4330	0.0510	0.0000	0.0	-	20 train -> 9 unseen human homeodomains (L=56)
+Track2A2_Domainome_PF00046	Continuous_TTT	0.5170	0.6830	1.5310	1.3040	0.0380	0.2080	0.0	-	dense shift favors continuous updates
+Track2A2_Domainome_PF00046	Greedy_N1_ITSA	0.4840	0.7090	1.5690	1.2300	0.0440	0.3970	36.2	-	high drift
+Track2A2_Domainome_PF00046	ITSA_Full	0.4770	0.7110	1.6010	1.3660	0.0440	0.1540	2.3	0.000	lowest drift; 0% within-dom null FWER; conservative on dense shifts
+Track2A2_Domainome_PF00046	ITSA_Hybrid	0.5140	0.6860	1.5360	1.3080	0.0380	0.2000	1.3	0.000	MDL-gated regime switch + sparse splits
+Track2A2_Domainome_PF00096	Static_SharedLibrary	0.3190	0.8050	1.7750	1.6180	0.0690	0.0000	0.0	-	15 train -> 7 unseen human zinc fingers (L=22)
+Track2A2_Domainome_PF00096	Continuous_TTT	0.4450	0.7310	1.6080	1.4350	0.0500	0.2020	0.0	-	dense shift
+Track2A2_Domainome_PF00096	Greedy_N1_ITSA	0.4690	0.7160	1.5700	1.2350	0.0520	0.4330	15.4	-	high drift
+Track2A2_Domainome_PF00096	ITSA_Full	0.3760	0.7740	1.7020	1.5010	0.0580	0.1640	2.9	0.000	lowest drift; 0% within-dom null FWER
+Track2A2_Domainome_PF00096	ITSA_Hybrid	0.4490	0.7290	1.6040	1.4070	0.0500	0.2270	2.0	0.000	beats Static and Continuous_TTT
+Track2B_Quartets	Static_Stationary	-	-	2.7760	-	0.0670	-	0.0	0.000	125 disc -> 124 indep conf movs; Null200 NLL=2.696b
+Track2B_Quartets	Continuous_TTT	-	-	2.7260	-	0.0530	-	0.0	1.000	late=2.664b; degrades Null200 to 2.717b (+0.021b)
+Track2B_Quartets	Greedy_N1_ITSA	-	-	2.8250	-	0.0590	-	-	1.000	worse than static; Null200=2.804b (+0.108b)
+Track2B_Quartets	ITSA_Full	-	-	2.7750	-	0.0670	-	0.08	0.000	0/200 null rev; too conservative on ~50-bar movs
+Track2B_Quartets	ITSA_Hybrid	-	-	2.7560	-	0.0640	-	0.49	0.010	late=2.696b; 2/200 (1.0%) null rev; Null200 NLL=2.696b (+0.000b)

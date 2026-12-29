@@ -1,0 +1,30 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'InferenceSelfAbstraction.blind_abstraction_impossibility' does not depend on any axioms
+'InferenceSelfAbstraction.concrete_invariant_breaks_abstraction_blindness' depends on axioms: [propext]
+'InferenceSelfAbstraction.targeted_deabstraction_strictly_beats_both_extremes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.false_alarm_budget_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InferenceSelfAbstraction.anchor_preserving_local_split_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.wormhole_inference_midpoint_no_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.single_noisy_collision_indistinguishable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.collective_prequential_mdl_beats_static' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.adaptive_inference_guard_caps_promotions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.collision_rejection_does_not_identify_repair' does not depend on any axioms
+'InferenceSelfAbstraction.multiplicative_skirt_zero_false_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InferenceSelfAbstraction.collapse_to_deterministic_cegar_when_noiseless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0
