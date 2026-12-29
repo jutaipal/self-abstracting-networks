@@ -5,9 +5,9 @@
     "dev": 2965,
     "confirm": 3069
   },
-  "n_raw_autoseed_motifs": 25,
+  "n_raw_autoseed_motifs": 31,
   "n_overmerged_motifs_v0": 12,
-  "n_full_norm_motifs": 13,
+  "n_full_norm_motifs": 14,
   "regression_bank_discriminators": [
     "DNA_D0_DinucComposition",
     "DNA_D1_PositionalProfileGBDT",
@@ -102,7 +102,7 @@
     {
       "stage": "Stage2_full_norm_motifs_plus_pos_bg",
       "trigger_reason": "Triggered by DNA_D_Kmer6 & Open Wall #1 Clue 1: full-motif-norm deduplication recovering distinct TF families",
-      "n_motifs": 13,
+      "n_motifs": 14,
       "motif_consensuses": [
         "CCGGAAGT",
         "CATGnnnnnnCATG",
@@ -116,36 +116,37 @@
         "ACGTnnnnnnnACGT",
         "GCCATCTT",
         "TCTCGCGA",
-        "GTCAnnnnnnnnnGAC"
+        "GTCAnnnnnnnnnGAC",
+        "TCnnnnnnnGTC"
       ],
       "dev_arena": {
-        "DNA_D0_DinucComposition": 0.5243,
-        "DNA_D1_PositionalProfileGBDT": 0.6198,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5571,
-        "DNA_D3_PositionalDinucGBDT": 0.6299,
-        "DNA_D_Kmer6": 0.5769
+        "DNA_D0_DinucComposition": 0.5337,
+        "DNA_D1_PositionalProfileGBDT": 0.6728,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.5634,
+        "DNA_D3_PositionalDinucGBDT": 0.6287,
+        "DNA_D_Kmer6": 0.5654
       },
       "confirm_arena": {
-        "DNA_D0_DinucComposition": 0.5447,
-        "DNA_D1_PositionalProfileGBDT": 0.6196,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5556,
-        "DNA_D3_PositionalDinucGBDT": 0.6306,
-        "DNA_D_Kmer6": 0.5705
+        "DNA_D0_DinucComposition": 0.551,
+        "DNA_D1_PositionalProfileGBDT": 0.6804,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.5582,
+        "DNA_D3_PositionalDinucGBDT": 0.6151,
+        "DNA_D_Kmer6": 0.5703
       },
       "confirm_arena_neg_controls": {
-        "DNA_D0_DinucComposition": 0.496,
-        "DNA_D1_PositionalProfileGBDT": 0.4987,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5099,
-        "DNA_D3_PositionalDinucGBDT": 0.517
+        "DNA_D0_DinucComposition": 0.4934,
+        "DNA_D1_PositionalProfileGBDT": 0.5003,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.505,
+        "DNA_D3_PositionalDinucGBDT": 0.5178
       },
-      "confirm_cnn_real_vs_bio_auroc": 0.7666,
-      "confirm_cnn_gap1_real_vs_kf_auroc": 0.7698,
-      "confirm_cnn_gap2_kf_vs_bio_auroc": 0.504
+      "confirm_cnn_real_vs_bio_auroc": 0.7668,
+      "confirm_cnn_gap1_real_vs_kf_auroc": 0.7709,
+      "confirm_cnn_gap2_kf_vs_bio_auroc": 0.5165
     },
     {
-      "stage": "Stage3_gc_mixture_plus_order2_pos_bg",
-      "trigger_reason": "Triggered by DNA_D2_HeterogeneityAndRunsForest & DNA_D3_PositionalDinucGBDT: GC-stratified bg_components=3 + order-2 background",
-      "n_motifs": 13,
+      "stage": "Stage3_gc5_plus_order2_pos_bg_expanded",
+      "trigger_reason": "Triggered by DNA_D2_HeterogeneityAndRunsForest & DNA_D3_PositionalDinucGBDT: GC-stratified (K=5) position-specific order-2 trinucleotide Markov bridge + expanded full-norm TF families",
+      "n_motifs": 14,
       "motif_consensuses": [
         "CCGGAAGT",
         "CATGnnnnnnCATG",
@@ -159,35 +160,36 @@
         "ACGTnnnnnnnACGT",
         "GCCATCTT",
         "TCTCGCGA",
-        "GTCAnnnnnnnnnGAC"
+        "GTCAnnnnnnnnnGAC",
+        "TCnnnnnnnGTC"
       ],
       "dev_arena": {
-        "DNA_D0_DinucComposition": 0.5287,
-        "DNA_D1_PositionalProfileGBDT": 0.6305,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5464,
-        "DNA_D3_PositionalDinucGBDT": 0.6196,
-        "DNA_D_Kmer6": 0.5584
+        "DNA_D0_DinucComposition": 0.5348,
+        "DNA_D1_PositionalProfileGBDT": 0.6134,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.5984,
+        "DNA_D3_PositionalDinucGBDT": 0.6013,
+        "DNA_D_Kmer6": 0.5655
       },
       "confirm_arena": {
-        "DNA_D0_DinucComposition": 0.5285,
-        "DNA_D1_PositionalProfileGBDT": 0.621,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5465,
-        "DNA_D3_PositionalDinucGBDT": 0.5985,
-        "DNA_D_Kmer6": 0.5696
+        "DNA_D0_DinucComposition": 0.5238,
+        "DNA_D1_PositionalProfileGBDT": 0.6097,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.598,
+        "DNA_D3_PositionalDinucGBDT": 0.5882,
+        "DNA_D_Kmer6": 0.5662
       },
       "confirm_arena_neg_controls": {
-        "DNA_D0_DinucComposition": 0.4883,
-        "DNA_D1_PositionalProfileGBDT": 0.4889,
-        "DNA_D2_HeterogeneityAndRunsForest": 0.5081,
-        "DNA_D3_PositionalDinucGBDT": 0.4989
+        "DNA_D0_DinucComposition": 0.4979,
+        "DNA_D1_PositionalProfileGBDT": 0.4967,
+        "DNA_D2_HeterogeneityAndRunsForest": 0.4824,
+        "DNA_D3_PositionalDinucGBDT": 0.4981
       },
-      "confirm_cnn_real_vs_bio_auroc": 0.7739,
-      "confirm_cnn_gap1_real_vs_kf_auroc": 0.7647,
-      "confirm_cnn_gap2_kf_vs_bio_auroc": 0.5487
+      "confirm_cnn_real_vs_bio_auroc": 0.7636,
+      "confirm_cnn_gap1_real_vs_kf_auroc": 0.7645,
+      "confirm_cnn_gap2_kf_vs_bio_auroc": 0.6258
     }
   ],
-  "best_stage": "Stage2_full_norm_motifs_plus_pos_bg",
-  "best_confirm_cnn_real_vs_bio": 0.7666,
+  "best_stage": "Stage3_gc5_plus_order2_pos_bg_expanded",
+  "best_confirm_cnn_real_vs_bio": 0.7636,
   "experiment_dossiers": [
     {
       "experiment_id": "SAHU_EXP_CORE_PROMOTER_GRAMMAR_MPRA",
@@ -218,5 +220,5 @@
       "falsification_criteria": "Stationary-GC hypothesis is falsified if shifting core-promoter motifs by 10 bp at fixed sequence GC reduces STARR-seq activity by > 2-fold (p < 1e-4)."
     }
   ],
-  "wall_clock_s": 491.11
+  "wall_clock_s": 227.92
 }

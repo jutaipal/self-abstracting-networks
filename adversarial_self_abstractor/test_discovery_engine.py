@@ -209,7 +209,9 @@ def test_epistatic_operators_and_catastrophic_metrics():
 
 def test_wu2016_gb1_four_site_model_and_f45_metrics():
     from adversarial_self_abstractor.discovery_engine.wu2016_gb1_benchmark import (
+        EpistaticExtrapolationCalibrator,
         FourSiteEpistaticModel,
+        compute_3way_novelty,
         compute_f45_gb1_metrics,
         encode_4site_compact_phys,
         encode_4site_features,
@@ -219,14 +221,21 @@ def test_wu2016_gb1_four_site_model_and_f45_metrics():
     X_idx = rng.integers(0, 20, size=(120, 4), dtype=np.int64)
     assert encode_4site_features(X_idx).shape == (120, 100)
     assert encode_4site_compact_phys(X_idx).shape == (120, 20)
+    nov_va = compute_3way_novelty(X_idx[:80], X_idx[80:100])
+    nov_te = compute_3way_novelty(X_idx[:80], X_idx[100:])
+    assert np.all((nov_te >= 0.0) & (nov_te <= 1.0))
 
     # Synthetic positive heavy-tailed fitness with a strong pairwise epistatic peak
     y = np.maximum(0.0, 0.3 * (X_idx[:, 0] == 1) + 0.3 * (X_idx[:, 1] == 2) + 3.8 * ((X_idx[:, 0] < 5) & (X_idx[:, 1] < 5)))
     m0 = FourSiteEpistaticModel(order=0).fit_data(X_idx[:80], y[:80], X_idx[80:100], y[80:100], epochs=40, seed=0, device="cpu")
     m3 = FourSiteEpistaticModel(order=3).fit_data(X_idx[:80], y[:80], X_idx[80:100], y[80:100], epochs=40, seed=0, device="cpu")
     p0 = m0.predict(X_idx[100:])
+    p3_va = m3.predict(X_idx[80:100])
     p3 = m3.predict(X_idx[100:])
-    met = compute_f45_gb1_metrics(y[100:], p3, p0, y_va=y[80:100], pred_va=m3.predict(X_idx[80:100]))
+    cal = EpistaticExtrapolationCalibrator().fit(y[80:100], p3_va, np.full_like(p3_va, 0.05), nov_va)
+    v_te = cal.predict_var(p3, np.full_like(p3, 0.05), nov_te)
+    assert np.all(v_te > 0.0)
+    met = compute_f45_gb1_metrics(y[100:], p3, p0, pred_var_te=v_te)
     for key in (
         "overall_r",
         "overall_r2",
@@ -256,3 +265,44 @@ def test_epistatic_dna_pwm_oracle_and_syntax_features():
     assert masks["three_tf_and_not"].sum() > 0
     assert masks["rare_catastrophic_dimer"].sum() > 0
     assert np.isfinite(y_obs).all() and np.isfinite(y_clean).all()
+
+
+def test_denovo_residual_kmer_mining_and_pos_order2_bridge():
+    from adversarial_self_abstractor.discovery_engine.denovo_epistatic_dna_benchmark import (
+        extract_denovo_dna_features,
+        mine_denovo_motifs_from_residuals,
+    )
+    from adversarial_self_abstractor.discovery_engine.epistatic_dna_pwm_benchmark import (
+        HiddenPowerLawDNAOracle,
+    )
+    from adversarial_self_abstractor.genint_syntax_ext import (
+        _bridge_pos_specific_order2,
+        _fit_bg_mixture,
+        _fit_pos_specific_bg,
+    )
+
+    # 1. Verify de novo residual miner discovers hidden motifs without any motif list
+    oracle = HiddenPowerLawDNAOracle(seq_len=120, sigma=0.2, seed=55)
+    seqs, y_obs, _, _ = oracle.sample_sequences(600, seed=56, interventional=False)
+    found = mine_denovo_motifs_from_residuals(seqs, y_obs - float(np.mean(y_obs)), [])
+    assert len(found) >= 4
+    X_dn, names_dn, pp = extract_denovo_dna_features(seqs[:50], [d["consensus"] for d in found], prox_top_k=4)
+    X_dn2, _, _ = extract_denovo_dna_features(seqs[50:80], [d["consensus"] for d in found], prox_pairs=pp)
+    assert X_dn.shape[1] == X_dn2.shape[1] == len(names_dn)
+
+    # 2. Verify GC-stratified position-specific order-2 exact forward-backward bridge preserves fixed sites
+    rng = np.random.default_rng(13)
+    codes = [rng.integers(0, 4, size=30, dtype=np.uint8) for _ in range(120)]
+    bg_mix = _fit_bg_mixture(codes, markov_order=2, bg_components=3, both_strands=False)
+    pos_bg = _fit_pos_specific_bg(codes, pseudocount=1.0, markov_order=2, bg_mix=bg_mix)
+    assert pos_bg["order"] == 2 and pos_bg["trans2"] is not None
+    assert pos_bg["clusters"] is not None and len(pos_bg["clusters"]) == 3
+
+    fixed = np.full((16, 30), 4, dtype=np.uint8)
+    fixed[:, 5:10] = np.array([0, 1, 2, 3, 1], dtype=np.uint8)
+    fixed[:, 20:24] = np.array([3, 3, 0, 2], dtype=np.uint8)
+    sampled = _bridge_pos_specific_order2(rng, fixed, pos_bg["mono"], pos_bg["trans"], pos_bg["trans2"])
+    assert sampled.shape == (16, 30)
+    assert np.all((sampled >= 0) & (sampled <= 3))
+    assert np.all(sampled[:, 5:10] == fixed[:, 5:10])
+    assert np.all(sampled[:, 20:24] == fixed[:, 20:24])

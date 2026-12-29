@@ -167,3 +167,9 @@ is meaningfully true? it can be much larger space that is needed, that is the Ri
 70. > OK, update both repos
 
 71. > OK, please go forward
+
+72. > can you summarise outcome?
+
+73. > OK, what to do next?
+
+74. > OK

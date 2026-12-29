@@ -109,29 +109,150 @@ def _seq_gc_fractions(codes):
     return out
 
 
-def _fit_pos_specific_bg(codes, pseudocount=1.0):
-    """Fit position-specific order-1 Markov (ADM) background across equal-length sequences.
+def _fit_pos_specific_bg(codes, pseudocount=1.0, markov_order=1, bg_mix=None, cluster_shrink=25.0, order2_shrink=8.0):
+    """Fit position-specific order-1 or order-2 Markov background, optionally stratified by GC mixture clusters.
 
-    Returns dict: L, mono (4, L), trans (4, 4, L-1) where trans[a, b, j] = P(x_{j+1}=b | x_j=a).
+    When `bg_mix` has K > 1, each GC cluster gets its own position-specific chain shrunk toward the
+    global position-specific chain (`cluster_shrink`), capturing both TSS/core-promoter positional
+    profiles AND per-sequence GC/CpG heterogeneity simultaneously!
+    When `markov_order >= 2`, fits exact position-specific trinucleotide transitions `trans2 (16, 4, L-2)`
+    shrunk toward the position-specific order-1 transition (`order2_shrink`) to prevent finite-sample variance.
     """
     L = len(codes[0])
-    mc = np.full((4, L), float(pseudocount), dtype=float)
-    tc = np.full((4, 4, max(L - 1, 1)), float(pseudocount), dtype=float)
-    arr = np.stack([c for c in codes if len(c) == L], axis=0)
-    for j in range(L):
-        col = arr[:, j]
-        ok = col < 4
-        if ok.any():
-            mc[:, j] += np.bincount(col[ok], minlength=4)
-    for j in range(L - 1):
-        a, b = arr[:, j], arr[:, j + 1]
-        ok = (a < 4) & (b < 4)
-        if ok.any():
-            idx = a[ok].astype(int) * 4 + b[ok].astype(int)
-            tc[:, :, j] += np.bincount(idx, minlength=16).reshape(4, 4)
-    mono = mc / mc.sum(axis=0, keepdims=True)
-    trans = tc / tc.sum(axis=1, keepdims=True)
-    return {"L": L, "mono": mono, "trans": trans}
+    arr_all = np.stack([c for c in codes if len(c) == L], axis=0)
+    order = 2 if int(markov_order) >= 2 and L >= 3 else 1
+
+    def _fit_single(arr, prior_mono=None, prior_trans1=None, prior_mass=0.0):
+        mc = np.full((4, L), float(pseudocount), dtype=float)
+        tc = np.full((4, 4, max(L - 1, 1)), float(pseudocount), dtype=float)
+        if prior_mono is not None and prior_mass > 0.0:
+            mc += prior_mass * prior_mono
+        if prior_trans1 is not None and prior_mass > 0.0:
+            tc += (prior_mass * 0.25) * prior_trans1
+
+        for j in range(L):
+            col = arr[:, j]
+            ok = col < 4
+            if ok.any():
+                mc[:, j] += np.bincount(col[ok], minlength=4)
+        for j in range(L - 1):
+            a, b = arr[:, j], arr[:, j + 1]
+            ok = (a < 4) & (b < 4)
+            if ok.any():
+                idx = a[ok].astype(int) * 4 + b[ok].astype(int)
+                tc[:, :, j] += np.bincount(idx, minlength=16).reshape(4, 4)
+        mono = mc / mc.sum(axis=0, keepdims=True)
+        trans1 = tc / tc.sum(axis=1, keepdims=True)
+
+        trans2 = None
+        if order >= 2:
+            t2c = np.zeros((16, 4, max(L - 2, 1)), dtype=float)
+            # Empirical-Bayes prior: shrink P(c | a, b, j) toward position-specific order-1 P(c | b, j+1)
+            for a in range(4):
+                for b in range(4):
+                    t2c[a * 4 + b, :, :] = float(order2_shrink) * trans1[b, :, 1:]
+            for j in range(L - 2):
+                a, b, c_b = arr[:, j], arr[:, j + 1], arr[:, j + 2]
+                ok = (a < 4) & (b < 4) & (c_b < 4)
+                if ok.any():
+                    idx = (a[ok].astype(int) * 16 + b[ok].astype(int) * 4 + c_b[ok].astype(int))
+                    t2c[:, :, j] += np.bincount(idx, minlength=64).reshape(16, 4)
+            trans2 = t2c / np.maximum(t2c.sum(axis=1, keepdims=True), 1e-12)
+        return {"mono": mono, "trans": trans1, "trans2": trans2}
+
+    glob = _fit_single(arr_all)
+    clusters = None
+    if bg_mix is not None and int(bg_mix.get("K", 1)) > 1 and len(arr_all) == len(bg_mix["cluster_ids"]):
+        K = int(bg_mix["K"])
+        cids = bg_mix["cluster_ids"]
+        clusters = []
+        for c in range(K):
+            sub_arr = arr_all[cids == c]
+            if len(sub_arr) < 20:
+                clusters.append(glob)
+            else:
+                clusters.append(
+                    _fit_single(
+                        sub_arr,
+                        prior_mono=glob["mono"],
+                        prior_trans1=glob["trans"],
+                        prior_mass=float(cluster_shrink),
+                    )
+                )
+    return {
+        "L": L,
+        "order": order,
+        "mono": glob["mono"],
+        "trans": glob["trans"],
+        "trans2": glob["trans2"],
+        "clusters": clusters,
+    }
+
+
+def _bridge_pos_specific_order2(rng, fixed, mono, trans1, trans2):
+    """Exact forward-backward bridge sampling under position-specific order-2 Markov background.
+
+    fixed: (n, L) uint8 with 0..3 fixed, 4 free.
+    mono: (4, L), trans1: (4, 4, L-1), trans2: (16, 4, L-2) where state s = 4*a + b.
+    """
+    n, L = fixed.shape
+    if L <= 2 or trans2 is None:
+        return _bridge_pos_specific(rng, fixed, mono, trans1)
+    out = np.empty((n, L), dtype=np.uint8)
+    t2 = np.maximum(trans2, 1e-12)
+    t2 = t2 / t2.sum(axis=1, keepdims=True)
+    t1 = np.maximum(trans1, 1e-12)
+    t1 = t1 / t1.sum(axis=1, keepdims=True)
+
+    # Backward messages beta[t]: (n, 16) = P(fixed_{t+1..L-1} | x_{t-1}=a, x_t=b), for t = 1..L-1
+    beta = np.ones((L, n, 16), dtype=float)
+    for t in range(L - 2, 0, -1):
+        f_nxt = fixed[:, t + 1]
+        mask = np.ones((n, 4), dtype=float)
+        fx = f_nxt < 4
+        mask[fx] = 0.0
+        mask[fx, f_nxt[fx]] = 1.0
+        # beta[t+1] indexed by (b, c) -> shape (n, 4, 4)
+        b_next = beta[t + 1].reshape(n, 4, 4) * mask[:, None, :]
+        T_cur = t2[:, :, t - 1].reshape(4, 4, 4)  # (a, b, c)
+        b_cur = np.einsum("nbc,abc->nab", b_next, T_cur).reshape(n, 16)
+        b_cur /= np.maximum(b_cur.max(axis=1, keepdims=True), 1e-300)
+        beta[t] = b_cur
+
+    # Sample initial pair (x_0, x_1)
+    joint01 = (mono[:, 0][:, None] * t1[:, :, 0]).reshape(16)  # (16,)
+    m0 = np.ones((n, 4), dtype=float)
+    fx0 = fixed[:, 0] < 4
+    m0[fx0] = 0.0
+    m0[fx0, fixed[fx0, 0]] = 1.0
+    m1 = np.ones((n, 4), dtype=float)
+    fx1 = fixed[:, 1] < 4
+    m1[fx1] = 0.0
+    m1[fx1, fixed[fx1, 1]] = 1.0
+    m01 = (m0[:, :, None] * m1[:, None, :]).reshape(n, 16)
+
+    w01 = joint01[None, :] * m01 * beta[1]
+    w01 /= np.maximum(w01.sum(axis=1, keepdims=True), 1e-300)
+    pair = (w01.cumsum(axis=1) > rng.random((n, 1))).argmax(axis=1).astype(np.int32)
+    out[:, 0] = (pair >> 2).astype(np.uint8)
+    out[:, 1] = (pair & 3).astype(np.uint8)
+
+    # Forward sampling t = 2..L-1
+    rows = np.arange(n)
+    c_arange = np.arange(4)
+    for t in range(2, L):
+        prev_pair = out[:, t - 2].astype(np.int32) * 4 + out[:, t - 1].astype(np.int32)
+        prev_b = out[:, t - 1].astype(np.int32)
+        nxt_states = prev_b[:, None] * 4 + c_arange[None, :]  # (n, 4)
+        w = t2[prev_pair, :, t - 2] * beta[t][rows[:, None], nxt_states]
+        ft = fixed[:, t]
+        fxt = ft < 4
+        w[fxt] = 0.0
+        w[fxt, ft[fxt]] = 1.0
+        w /= np.maximum(w.sum(axis=1, keepdims=True), 1e-300)
+        cur = (w.cumsum(axis=1) > rng.random((n, 1))).argmax(axis=1).astype(np.uint8)
+        out[:, t] = cur
+    return out
 
 
 def _bridge_pos_specific(rng, fixed, mono, trans):
@@ -1595,7 +1716,12 @@ def fit_syntax_model(
     lengths = np.array([len(c) for c in codes], dtype=np.int32)
     pos_bg = None
     if position_specific_bg and len(set(lengths.tolist())) == 1:
-        pos_bg = _fit_pos_specific_bg(codes, pseudocount=1.0)
+        pos_bg = _fit_pos_specific_bg(
+            codes,
+            pseudocount=1.0,
+            markov_order=markov_order,
+            bg_mix=bg_mix if bg_components > 1 else None,
+        )
     base_freq, bg_trans = _motif_bg_dinuc(bgc)
     anchors = _resolve_anchors(lengths, anchor)
 
@@ -2188,12 +2314,33 @@ def generate_syntax_sequences(
     pos_bg = model.get("pos_bg", None)
     if pos_bg is not None and (lengths == pos_bg["L"]).all():
         L = int(pos_bg["L"])
-        for a in range(0, n, chunk):
-            part = np.arange(a, min(n, a + chunk))
-            fx = np.stack([fixed_rows[i] for i in part]) if L > 0 else np.zeros((len(part), 0), dtype=np.uint8)
-            g = _bridge_pos_specific(rng, fx, pos_bg["mono"], pos_bg["trans"])
-            for r_i, orig_i in enumerate(part):
-                codes[orig_i] = g[r_i]
+        use_o2 = int(pos_bg.get("order", 1)) >= 2 and pos_bg.get("trans2") is not None
+        clusters = pos_bg.get("clusters", None)
+        if clusters is not None and len(clusters) == K_bg:
+            for c in range(K_bg):
+                idx = np.flatnonzero(bg_cids == c)
+                if len(idx) == 0:
+                    continue
+                cm = clusters[c]
+                for a in range(0, len(idx), chunk):
+                    part = idx[a : a + chunk]
+                    fx = np.stack([fixed_rows[i] for i in part]) if L > 0 else np.zeros((len(part), 0), dtype=np.uint8)
+                    if use_o2 and cm.get("trans2") is not None:
+                        g = _bridge_pos_specific_order2(rng, fx, cm["mono"], cm["trans"], cm["trans2"])
+                    else:
+                        g = _bridge_pos_specific(rng, fx, cm["mono"], cm["trans"])
+                    for r_i, orig_i in enumerate(part):
+                        codes[orig_i] = g[r_i]
+        else:
+            for a in range(0, n, chunk):
+                part = np.arange(a, min(n, a + chunk))
+                fx = np.stack([fixed_rows[i] for i in part]) if L > 0 else np.zeros((len(part), 0), dtype=np.uint8)
+                if use_o2:
+                    g = _bridge_pos_specific_order2(rng, fx, pos_bg["mono"], pos_bg["trans"], pos_bg["trans2"])
+                else:
+                    g = _bridge_pos_specific(rng, fx, pos_bg["mono"], pos_bg["trans"])
+                for r_i, orig_i in enumerate(part):
+                    codes[orig_i] = g[r_i]
     else:
         pi_list = bg_mix["pi_list"] if bg_mix is not None else [model["pi"]]
         T_list = bg_mix["T_list"] if bg_mix is not None else [model["T"]]

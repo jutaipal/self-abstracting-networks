@@ -245,8 +245,11 @@ class ResidualAnalyzer:
 
         het_var_scores = []
         for j in range(D):
-            rho_abs, p_abs = spearmanr(np.abs(X_train[:, j]), np.abs(z_oof))
-            rho_lin, p_lin = spearmanr(X_train[:, j], np.abs(z_oof))
+            if float(np.std(X_train[:, j])) < 1e-12 or float(np.std(np.abs(z_oof))) < 1e-12:
+                rho_abs, p_abs, rho_lin = 0.0, 1.0, 0.0
+            else:
+                rho_abs, p_abs = spearmanr(np.abs(X_train[:, j]), np.abs(z_oof))
+                rho_lin, p_lin = spearmanr(X_train[:, j], np.abs(z_oof))
             rho_abs = 0.0 if np.isnan(rho_abs) else float(rho_abs)
             rho_lin = 0.0 if np.isnan(rho_lin) else float(rho_lin)
             het_var_scores.append({

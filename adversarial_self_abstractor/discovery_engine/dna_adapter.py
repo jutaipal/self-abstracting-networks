@@ -299,16 +299,16 @@ def run_real_sahu_discovery_benchmark(
     # Train-only motif discovery via motifscan.autoseed (zero val/test leakage!)
     tmp_sig = out_dir / "_train_sig.seq"
     tmp_sig.write_text("\n".join(tr_s) + "\n")
-    auto = tm.autoseed(str(tmp_sig), "dinucleotide_shuffle", top_n=100, fast=True)
+    auto = tm.autoseed(str(tmp_sig), "dinucleotide_shuffle", top_n=120, fast=True)
     tmp_sig.unlink(missing_ok=True)
     raw_motifs = []
-    for i, m in enumerate(auto["motifs"][:25]):
+    for i, m in enumerate(auto["motifs"][:35]):
         nm = m.get("best_match", {}).get("tf") or m.get("refined_seed") or f"M{i+1}"
         raw_motifs.append({"name": nm, "counts": m["counts"]})
 
     motifs_old_overmerged, _ = deduplicate_motifs(raw_motifs, sim_threshold=0.65)
     motifs_old_overmerged = motifs_old_overmerged[:12]
-    motifs_full_norm = deduplicate_motifs_full_norm(raw_motifs, sim_threshold=0.72)[:18]
+    motifs_full_norm = deduplicate_motifs_full_norm(raw_motifs, sim_threshold=0.72)[:22]
 
     def _uniq_names(ms: List[dict]) -> List[dict]:
         out_m = []
@@ -376,19 +376,19 @@ def run_real_sahu_discovery_benchmark(
             "Triggered by DNA_D_Kmer6 & Open Wall #1 Clue 1: full-motif-norm deduplication recovering distinct TF families",
         ),
         (
-            "Stage3_gc_mixture_plus_order2_pos_bg",
+            "Stage3_gc5_plus_order2_pos_bg_expanded",
             BiophysicalModel(
                 motifs_full_norm,
                 stranded=True,
                 anchor=40,
                 markov_order=2,
-                bg_components=3,
+                bg_components=5,
                 position_specific_bg=True,
                 use_syntax=True,
                 use_anchor=True,
                 affinity_mode="fermi_dirac",
             ),
-            "Triggered by DNA_D2_HeterogeneityAndRunsForest & DNA_D3_PositionalDinucGBDT: GC-stratified bg_components=3 + order-2 background",
+            "Triggered by DNA_D2_HeterogeneityAndRunsForest & DNA_D3_PositionalDinucGBDT: GC-stratified (K=5) position-specific order-2 trinucleotide Markov bridge + expanded full-norm TF families",
         ),
     ]
 
