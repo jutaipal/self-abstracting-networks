@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blinded Human Turing Test — Real vs. Recursive Signed Autoseed</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; padding: 28px 18px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { text-align: center; margin: 0 0 8px; color: #38bdf8; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 28px; }
+    h2 { margin: 30px 0 14px; border-bottom: 1px solid #334155; padding-bottom: 6px; color: #e2e8f0; }
+    .grid-m { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .grid-p { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .code { font-weight: 700; color: #7dd3fc; font-size: 1rem; }
+    audio { width: 100%; height: 36px; }
+    img { width: 100%; border-radius: 8px; display: block; }
+    .btns { display: flex; gap: 8px; }
+    button.pick {
+      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #cbd5e1; cursor: pointer; font-weight: 600;
+    }
+    button.pick.sel-real { background: #059669; border-color: #34d399; color: #fff; }
+    button.pick.sel-auto { background: #7c3aed; border-color: #a78bfa; color: #fff; }
+    .panel {
+      margin-top: 26px; background: #1e293b; border: 1px solid #38bdf8; border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    textarea {
+      width: 100%; height: 76px; background: #0f172a; color: #e2e8f0;
+      border: 1px solid #475569; border-radius: 8px; padding: 8px; font-family: monospace;
+    }
+    .action-btn {
+      align-self: flex-start; padding: 9px 16px; border-radius: 8px; border: none;
+      background: #0284c7; color: #fff; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Blinded Human Test: Real vs. Autoseed</h1>
+    <p class="sub">10 Real + 10 Autoseed in Music (M01–M20, matched Concert Piano, 0% 6-gram copying) &amp; 10 Real + 10 Autoseed in Pictures (P01–P20).</p>
+
+    <h2>Part 1 — Blinded Music Clips (M01 – M20)</h2>
+    <div id="musicGrid" class="grid-m"></div>
+
+    <h2>Part 2 — Blinded Pictures (P01 – P20)</h2>
+    <div id="picGrid" class="grid-p"></div>
+
+    <div class="panel">
+      <strong>Export Your Blind Guesses (No Spoilers Here — Paste into Chat for Exact Scoring!):</strong>
+      <button class="action-btn" onclick="exportGuesses()">Generate My Guess Summary</button>
+      <textarea id="outBox" readonly placeholder="Click button above after selecting Real / Autoseed..."></textarea>
+    </div>
+  </div>
+  <script>
+    const picks = {};
+    function makeButtons(code) {
+      const div = document.createElement("div");
+      div.className = "btns";
+      const bR = document.createElement("button"); bR.className = "pick"; bR.textContent = "Real";
+      const bA = document.createElement("button"); bA.className = "pick"; bA.textContent = "Autoseed";
+      bR.onclick = () => { picks[code] = "REAL"; bR.className = "pick sel-real"; bA.className = "pick"; };
+      bA.onclick = () => { picks[code] = "AUTOSEED"; bA.className = "pick sel-auto"; bR.className = "pick"; };
+      div.appendChild(bR); div.appendChild(bA);
+      return div;
+    }
+
+    const mg = document.getElementById("musicGrid");
+    for (let i = 1; i <= 20; i++) {
+      const code = "M" + String(i).padStart(2, "0");
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<div class="code">${code}</div><audio controls preload="none" src="blind_test_music/${code}.wav"></audio>`;
+      c.appendChild(makeButtons(code));
+      mg.appendChild(c);
+    }
+    const pg = document.getElementById("picGrid");
+    for (let i = 1; i <= 20; i++) {
+      const code = "P" + String(i).padStart(2, "0");
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<div class="code">${code}</div><img src="blind_test_pictures/${code}.png" alt="${code}" />`;
+      c.appendChild(makeButtons(code));
+      pg.appendChild(c);
+    }
+    // Auto-pause other audio players
+    document.addEventListener("play", e => {
+      if (e.target.tagName === "AUDIO") {
+        document.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); });
+      }
+    }, true);
+
+    function exportGuesses() {
+      const m = [], p = [];
+      for (let i = 1; i <= 20; i++) {
+        const mc = "M" + String(i).padStart(2, "0");
+        const pc = "P" + String(i).padStart(2, "0");
+        if (picks[mc]) m.push(`${mc}:${picks[mc][0]}`);
+        if (picks[pc]) p.push(`${pc}:${picks[pc][0]}`);
+      }
+      document.getElementById("outBox").value = "MUSIC: " + m.join(" ") + "\nPICTURES: " + p.join(" ");
+    }
+  </script>
+</body>
+</html>

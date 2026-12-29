@@ -1,0 +1,164 @@
+{
+  "runtime_sec": 47.2,
+  "wall2_dynamic_phrase_segmentation": {
+    "discovery": {
+      "n_dynamic_periods": 368,
+      "mean_phrase_bars": 5.35,
+      "asym_non4_frac": 0.617,
+      "openQ_to_closedA": {
+        "genuine": 0.0272,
+        "exchanged": 0.0256,
+        "z": 0.24,
+        "p": 0.49701
+      },
+      "boundary_gap_st": {
+        "genuine": 4.418,
+        "exchanged": 8.339,
+        "z": 15.1,
+        "p": 0.002
+      },
+      "phrase_length_match": {
+        "genuine": 0.4946,
+        "exchanged": 0.46,
+        "z": 1.5,
+        "p": 0.05788
+      }
+    },
+    "confirmation": {
+      "n_dynamic_periods": 438,
+      "mean_phrase_bars": 5.21,
+      "asym_non4_frac": 0.637,
+      "openQ_to_closedA": {
+        "genuine": 0.0205,
+        "exchanged": 0.0279,
+        "z": -1.26,
+        "p": 0.92814
+      },
+      "boundary_gap_st": {
+        "genuine": 4.696,
+        "exchanged": 9.006,
+        "z": 17.34,
+        "p": 0.002
+      },
+      "phrase_length_match": {
+        "genuine": 0.4498,
+        "exchanged": 0.4601,
+        "z": -0.55,
+        "p": 0.71856
+      }
+    }
+  },
+  "wall1_level3_regime_mixture": {
+    "pooled_K1": {
+      "conf_bpn": 2.7738,
+      "bits_saved_per_bar": 0.5481,
+      "mdl_savings_bits": 3959.1,
+      "adversary_auc": 0.8341,
+      "top_residuals": [
+        {
+          "feature": "marg_9",
+          "importance": 0.1609,
+          "real_mean": 0.1405,
+          "gen_mean": 0.218,
+          "cohen_d": -0.434
+        },
+        {
+          "feature": "bigram_entropy",
+          "importance": 0.1148,
+          "real_mean": 4.2601,
+          "gen_mean": 4.2785,
+          "cohen_d": -0.028
+        },
+        {
+          "feature": "trigram_entropy",
+          "importance": 0.0891,
+          "real_mean": 4.9441,
+          "gen_mean": 4.8453,
+          "cohen_d": 0.147
+        }
+      ]
+    },
+    "regime_mixture_K3": {
+      "conf_bpn": 2.7398,
+      "bits_saved_per_bar": 0.5821,
+      "mdl_savings_bits": 3831.5,
+      "adversary_auc": 0.7592,
+      "top_residuals": [
+        {
+          "feature": "marg_3",
+          "importance": 0.1168,
+          "real_mean": 0.0333,
+          "gen_mean": 0.028,
+          "cohen_d": 0.144
+        },
+        {
+          "feature": "trigram_entropy",
+          "importance": 0.0982,
+          "real_mean": 4.9441,
+          "gen_mean": 4.9203,
+          "cohen_d": 0.047
+        },
+        {
+          "feature": "max_run_len",
+          "importance": 0.0941,
+          "real_mean": 0.1067,
+          "gen_mean": 0.1406,
+          "cohen_d": -0.444
+        }
+      ],
+      "regimes": [
+        {
+          "regime": 0,
+          "n_disc_mvts": 46,
+          "prior_pi": 0.368,
+          "virtuoso_bar_rate": 0.267,
+          "silence_bar_rate": 0.036
+        },
+        {
+          "regime": 1,
+          "n_disc_mvts": 65,
+          "prior_pi": 0.52,
+          "virtuoso_bar_rate": 0.033,
+          "silence_bar_rate": 0.041
+        },
+        {
+          "regime": 2,
+          "n_disc_mvts": 14,
+          "prior_pi": 0.112,
+          "virtuoso_bar_rate": 0.58,
+          "silence_bar_rate": 0.012
+        }
+      ]
+    }
+  },
+  "stage2_tree_zero_marginal_peeling": {
+    "n_non_optima_input": 118,
+    "before_peeling_non_optima": {
+      "lr_auc": 0.6139,
+      "rf_auc": 0.7137,
+      "ens_auc": 0.6507,
+      "ci95": [
+        0.5482,
+        0.753
+      ]
+    },
+    "n_proposed_depth2_rules": 7,
+    "n_confirmed_depth2_rules": 0,
+    "explicit_depth2_rules_only_auc": null,
+    "after_peeling_residual": {
+      "lr_auc": 0.6139,
+      "rf_auc": 0.7137,
+      "ens_auc": 0.6507,
+      "ci95": [
+        0.5482,
+        0.753
+      ]
+    },
+    "top_confirmed_rules": []
+  },
+  "blind_music_test_meta": {
+    "n_real": 10,
+    "n_autoseed": 10,
+    "mean_autoseed_copy6": 0.0
+  }
+}

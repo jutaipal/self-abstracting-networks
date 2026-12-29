@@ -1,0 +1,45 @@
+{
+  "runtime_sec": 34.3,
+  "anticat_peeling": {
+    "full_54_autoseed": {
+      "lr_auc": 0.856,
+      "rf_auc": 0.8069,
+      "ens_auc": 0.8555
+    },
+    "global_silhouette_21_only": {
+      "lr_auc": 0.6475,
+      "rf_auc": 0.7205,
+      "ens_auc": 0.6875
+    },
+    "autoseed_plus_silhouette": {
+      "lr_auc": 0.8213,
+      "rf_auc": 0.8064,
+      "ens_auc": 0.8197
+    },
+    "stripping": {
+      "strip_z2.0": {
+        "lr_auc": 0.7328,
+        "rf_auc": 0.7765,
+        "ens_auc": 0.768,
+        "kept": 26
+      },
+      "strip_z1.5": {
+        "lr_auc": 0.6165,
+        "rf_auc": 0.7995,
+        "ens_auc": 0.7904,
+        "kept": 16
+      },
+      "strip_z1.0": {
+        "lr_auc": 0.4603,
+        "rf_auc": 0.5984,
+        "ens_auc": 0.5771,
+        "kept": 5
+      }
+    },
+    "tree_zero_marginal_anticat": {
+      "n_non_optima": 16,
+      "n_proposed": 28,
+      "n_confirmed": 16
+    }
+  }
+}
