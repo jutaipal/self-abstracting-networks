@@ -499,11 +499,13 @@ def run_mixed_self_abstraction(
                 composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
                 weights_tr=w_adv_t, local_w=local_w, seed=seed + 29 * r_idx,
             )
-        elif tier == "visionary_ood":
+        elif tier in ("visionary_ood", "visionary_ood_bio"):
             from visionary_creativity.asa_visionary_proposer import run_visionary_ood_round
+            is_bio = (tier == "visionary_ood_bio")
             cand = run_visionary_ood_round(
                 composed, blackbox_fn, X_tr, y_tr, X_va, y_va,
                 weights_tr=w_adv_t, local_w=local_w, seed=seed + 37 * r_idx,
+                rc_invariant=is_bio, soft_pwm=is_bio,
             )
         else:
             raise ValueError(
@@ -518,7 +520,7 @@ def run_mixed_self_abstraction(
             continue
 
         # Reversible MDL gate: pick strictly better between output-additive cand and latent-energy cand!
-        sel_margin = max(min_mdl_gain_bits, 0.01 * math.log2(2.0 + r_idx))
+        sel_margin = max(min_mdl_gain_bits, 0.5 * min_mdl_gain_bits * math.log2(2.0 + r_idx))
         trial_stats_out = (
             _eval_with_candidate(composed, cand["model"], int(cand["k_eff"]), X_va, y_va, N_tr)
             if cand is not None else None

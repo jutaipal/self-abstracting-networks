@@ -1,0 +1,160 @@
+{
+  "runtime_sec": 845.39,
+  "track4a_sahu_human_enhancers": {
+    "top_activator_peaks": [
+      [
+        "CATGCC",
+        9.19
+      ],
+      [
+        "GGCATG",
+        9.19
+      ],
+      [
+        "ACATGT",
+        8.62
+      ],
+      [
+        "CCGGGC",
+        6.79
+      ],
+      [
+        "GCCCGG",
+        6.79
+      ]
+    ],
+    "top_forbidden_holes": [
+      [
+        "ATATCT",
+        4.02
+      ],
+      [
+        "AGATAT",
+        4.02
+      ],
+      [
+        "ATAAAT",
+        3.78
+      ],
+      [
+        "ATTTAT",
+        3.78
+      ],
+      [
+        "AAAAAA",
+        3.74
+      ],
+      [
+        "TTTTTT",
+        3.74
+      ]
+    ],
+    "official_iid": {
+      "n_tr": 6000,
+      "n_te": 2400,
+      "cnn_auc": 0.5414,
+      "std_asa_auc": 0.5,
+      "std_asa_mdl": 1.0471,
+      "vis_asa_auc": 0.5,
+      "vis_asa_mdl": 1.0471,
+      "vis_terms": []
+    },
+    "real_ood_high_gc": {
+      "n_tr": 4509,
+      "n_te": 564,
+      "cnn_auc": 0.4012,
+      "std_asa_auc": 0.5,
+      "std_asa_mdl": 1.0459,
+      "vis_asa_auc": 0.5,
+      "vis_asa_mdl": 1.0459,
+      "vis_terms": []
+    }
+  },
+  "track4b_tfin3d_degenerate_pwms": {
+    "tfs": [
+      {
+        "tf": "FOXG1",
+        "family": "Forkhead",
+        "consensus": "AAAAAC"
+      },
+      {
+        "tf": "ESR1",
+        "family": "Nuclear receptor",
+        "consensus": "AGAGAA"
+      },
+      {
+        "tf": "E2F8",
+        "family": "E2F",
+        "consensus": "CGCCCA"
+      },
+      {
+        "tf": "SOX18",
+        "family": "HMG",
+        "consensus": "AACAAT"
+      },
+      {
+        "tf": "TBX3",
+        "family": "TBX",
+        "consensus": "AAGCGA"
+      },
+      {
+        "tf": "BARHL2",
+        "family": "Homeodomain",
+        "consensus": "TAAACA"
+      }
+    ],
+    "summary": {
+      "Blackbox_CNN": {
+        "iid_r2_mean": 0.1967,
+        "ood_r2_mean": 0.1881,
+        "ood_r2_sd": 0.0331,
+        "ood_mse_mean": 1.4973,
+        "example_terms": []
+      },
+      "Standard_ASA": {
+        "iid_r2_mean": 0.0357,
+        "ood_r2_mean": 0.0017,
+        "ood_r2_sd": 0.0198,
+        "ood_mse_mean": 1.8448,
+        "example_terms": [
+          "shift_flip|local_w|max|identity"
+        ]
+      },
+      "ASA_VisBio_Passive": {
+        "iid_r2_mean": 0.6447,
+        "ood_r2_mean": 0.3481,
+        "ood_r2_sd": 0.2551,
+        "ood_mse_mean": 1.2031,
+        "example_terms": [
+          "VisionaryOrtho[CGCTTA]",
+          "VisionaryOrtho[GTTTTC]",
+          "shift_flip|local_w|max|identity"
+        ]
+      },
+      "ASA_VisBio_RndProbes60": {
+        "iid_r2_mean": 0.5447,
+        "ood_r2_mean": 0.3908,
+        "ood_r2_sd": 0.2083,
+        "ood_mse_mean": 1.1489,
+        "example_terms": [
+          "VisionaryOrtho[GCGGCA]",
+          "VisionaryOrtho[CGCTTA]",
+          "VisionaryOrtho[GAAAAC]"
+        ]
+      },
+      "ASA_VisBio_ActiveProbes60": {
+        "iid_r2_mean": 0.6447,
+        "ood_r2_mean": 0.3361,
+        "ood_r2_sd": 0.1856,
+        "ood_mse_mean": 1.241,
+        "example_terms": [
+          "VisionaryPMI[GTTTTC&ATTGCG|pmi=-0.35]",
+          "VisionaryOrtho[GTTTTC]",
+          "VisionaryPMI[CCCGGC&TAAACC|pmi=+0.37]",
+          "VisionaryOrtho[TGATGA]"
+        ]
+      }
+    }
+  },
+  "track4a_runtime_sec": 397.37
+}

@@ -1,0 +1,559 @@
+{
+  "runtime_sec": 52.22,
+  "sequence_cases": [
+    {
+      "case": "M1: Baroque -> Classical (Harm)",
+      "n_old": 80,
+      "n_new": 45,
+      "axis1_feature_birth": {
+        "n_old_peaks": 13,
+        "n_new_peaks": 13,
+        "n_born_peaks": 3,
+        "n_retained_peaks": 10,
+        "birth_frac": 0.2308,
+        "n_taboo_inversions": 4,
+        "n_peak_extinctions": 5,
+        "top_born": [
+          "DOM7_DIM->AUG_SUS_THK->DOM7_DIM (z:+2.0->+7.6)",
+          "DYD->DY6->DY3 (z:+0.9->+6.7)",
+          "MAJ3->DOM7_DIM->MAJ4 (z:+0.6->+4.1)"
+        ],
+        "top_taboo_inversions": [
+          "DYD->S1->MAJ3 (z:-2.5->+6.3)",
+          "DY6->AUG_SUS_THK->DY3 (z:-2.8->+2.9)",
+          "OCT->DY3->DY3 (z:-3.5->+2.1)",
+          "DOM7_DIM->S1->DYD (z:-2.2->+2.8)"
+        ],
+        "top_extinctions": [
+          "DY6->AUG_SUS_THK->MAJ3 (z:+6.0->-2.6)",
+          "OCT->AUG_SUS_THK->DY3 (z:+2.4->-5.5)",
+          "AUG_SUS_THK->DY3->MIN3 (z:+4.0->-2.3)",
+          "DY6->S1->OCT (z:+2.1->-2.4)"
+        ]
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.0531,
+        "reweight_spearman_rho": 0.8402,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.6728,
+          "rf_auc": 0.8011,
+          "ens_auc": 0.7565
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.7071,
+          "rf_auc": 0.5957,
+          "ens_auc": 0.594
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.7924,
+          "rf_auc": 0.8359,
+          "ens_auc": 0.8261
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 3,
+        "combo_rewired_frac": 0.3819,
+        "top_unexpected_combos": [
+          "(DYD .. MIN4) PMI:-1.34->+0.46",
+          "(DY5 .. MAJ4) PMI:-0.42->+0.46",
+          "(OCT .. AUG_SUS_THK) PMI:-0.50->+0.26"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.0888,
+          "born_peak_mass": 0.0001,
+          "old_hole_mass": 0.2746,
+          "residual_mass": 0.6365
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.0798,
+          "born_peak_mass": 0.0012,
+          "old_hole_mass": 0.2552,
+          "residual_mass": 0.6638
+        },
+        "own_peak_concentration_old": 0.0888,
+        "own_peak_concentration_new": 0.1646,
+        "delta_own_peak_concentration": 0.0758,
+        "old_hole_intrusion_ratio": 0.929,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.662,
+          "rf_auc": 0.8011,
+          "ens_auc": 0.7446
+        }
+      }
+    },
+    {
+      "case": "M2: Classical -> Romantic (Harm)",
+      "n_old": 45,
+      "n_new": 93,
+      "axis1_feature_birth": {
+        "n_old_peaks": 14,
+        "n_new_peaks": 16,
+        "n_born_peaks": 3,
+        "n_retained_peaks": 13,
+        "birth_frac": 0.1875,
+        "n_taboo_inversions": 3,
+        "n_peak_extinctions": 7,
+        "top_born": [
+          "DOM7_DIM->S1->DOM7_DIM (z:+1.5->+11.8)",
+          "MIN3->DY6->MIN4 (z:-0.3->+5.7)",
+          "DY5->MAJ3->DOM7_DIM (z:+0.9->+4.3)"
+        ],
+        "top_taboo_inversions": [
+          "DOM7_DIM->DY3->DY3 (z:-3.5->+3.6)",
+          "DY3->S1->MAJ3 (z:-2.8->+3.5)",
+          "DY5->DYD->AUG_SUS_THK (z:-3.4->+2.6)"
+        ],
+        "top_extinctions": [
+          "DOM7_DIM->DY3->AUG_SUS_THK (z:+4.2->-3.9)",
+          "DY6->DY3->DY3 (z:+3.6->-2.4)",
+          "MIN4->S1->OCT (z:+2.3->-3.5)",
+          "DYD->DY6->DY3 (z:+2.5->-2.8)"
+        ]
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.0132,
+        "reweight_spearman_rho": 0.958,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.5985,
+          "rf_auc": 0.6623,
+          "ens_auc": 0.6327
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.4126,
+          "rf_auc": 0.4191,
+          "ens_auc": 0.42
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.4866,
+          "rf_auc": 0.6531,
+          "ens_auc": 0.5791
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 3,
+        "combo_rewired_frac": 0.3056,
+        "top_unexpected_combos": [
+          "(MAJ4 .. MAJ3) PMI:-0.29->+1.48",
+          "(MIN3 .. DY6) PMI:-1.14->+0.25",
+          "(DY6 .. MIN3) PMI:-0.83->+0.49"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.19,
+          "born_peak_mass": 0.0011,
+          "old_hole_mass": 0.2693,
+          "residual_mass": 0.5395
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.1332,
+          "born_peak_mass": 0.0003,
+          "old_hole_mass": 0.3121,
+          "residual_mass": 0.5545
+        },
+        "own_peak_concentration_old": 0.19,
+        "own_peak_concentration_new": 0.1328,
+        "delta_own_peak_concentration": -0.0572,
+        "old_hole_intrusion_ratio": 1.159,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.666,
+          "rf_auc": 0.6466,
+          "ens_auc": 0.6735
+        }
+      }
+    },
+    {
+      "case": "M3: Canon -> Debussy/Sibelius (Harm)",
+      "n_old": 85,
+      "n_new": 24,
+      "axis1_feature_birth": {
+        "n_old_peaks": 14,
+        "n_new_peaks": 11,
+        "n_born_peaks": 3,
+        "n_retained_peaks": 8,
+        "birth_frac": 0.2727,
+        "n_taboo_inversions": 5,
+        "n_peak_extinctions": 0,
+        "top_born": [
+          "DY3->DY3->MIN4 (z:+0.4->+4.6)",
+          "OCT->S1->DY5 (z:+1.0->+4.5)",
+          "MIN4->MAJ4->AUG_SUS_THK (z:+1.6->+2.6)"
+        ],
+        "top_taboo_inversions": [
+          "AUG_SUS_THK->AUG_SUS_THK->OCT (z:-9.2->+2.1)",
+          "AUG_SUS_THK->S1->DYD (z:-4.2->+2.9)",
+          "MAJ4->DY3->DY3 (z:-3.2->+3.5)",
+          "OCT->S1->DY3 (z:-3.4->+2.0)",
+          "MAJ3->AUG_SUS_THK->AUG_SUS_THK (z:-2.2->+2.1)"
+        ],
+        "top_extinctions": []
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.1653,
+        "reweight_spearman_rho": 0.7342,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.6841,
+          "rf_auc": 0.7074,
+          "ens_auc": 0.7035
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.626,
+          "rf_auc": 0.3886,
+          "ens_auc": 0.5078
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.75,
+          "rf_auc": 0.7839,
+          "ens_auc": 0.7888
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 5,
+        "combo_rewired_frac": 0.4306,
+        "top_unexpected_combos": [
+          "(OCT .. DYD) PMI:-0.79->+0.58",
+          "(DYD .. OCT) PMI:-0.85->+0.42",
+          "(DOM7_DIM .. DY3) PMI:-0.35->+0.90",
+          "(OCT .. DY3) PMI:-0.78->+0.41",
+          "(MAJ4 .. DY3) PMI:-0.37->+0.60"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.1841,
+          "born_peak_mass": 0.0005,
+          "old_hole_mass": 0.3097,
+          "residual_mass": 0.5057
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.0946,
+          "born_peak_mass": 0.0008,
+          "old_hole_mass": 0.2918,
+          "residual_mass": 0.6129
+        },
+        "own_peak_concentration_old": 0.1841,
+        "own_peak_concentration_new": 0.3022,
+        "delta_own_peak_concentration": 0.1181,
+        "old_hole_intrusion_ratio": 0.942,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.5581,
+          "rf_auc": 0.5136,
+          "ens_auc": 0.5698
+        }
+      }
+    },
+    {
+      "case": "M3b: Canon -> Debussy/Sibelius (Mel)",
+      "n_old": 85,
+      "n_new": 24,
+      "axis1_feature_birth": {
+        "n_old_peaks": 13,
+        "n_new_peaks": 19,
+        "n_born_peaks": 7,
+        "n_retained_peaks": 12,
+        "birth_frac": 0.3684,
+        "n_taboo_inversions": 19,
+        "n_peak_extinctions": 4,
+        "top_born": [
+          "LEAP+->LEAP-->REP (z:+1.7->+5.6)",
+          "STEP+->STEP-->SKIP- (z:-1.9->+5.4)",
+          "SEMI+->SKIP-->SEMI+ (z:+0.1->+5.0)",
+          "SKIP-->REP->STEP+ (z:+0.0->+4.0)",
+          "STEP-->REP->SKIP- (z:+0.4->+4.0)"
+        ],
+        "top_taboo_inversions": [
+          "P5+->REP->REP (z:-6.2->+2.9)",
+          "SKIP-->SEMI+->SEMI+ (z:-4.5->+3.9)",
+          "SKIP-->SKIP-->STEP+ (z:-5.0->+3.3)",
+          "STEP+->STEP-->LEAP- (z:-3.4->+4.6)",
+          "P5+->STEP+->LEAP+ (z:-3.1->+4.1)"
+        ],
+        "top_extinctions": [
+          "STEP+->STEP-->STEP+ (z:+16.7->-4.9)",
+          "SKIP-->STEP-->LEAP- (z:+3.3->-4.2)",
+          "STEP-->SKIP-->STEP+ (z:+2.3->-2.2)",
+          "SKIP+->LEAP-->P5+ (z:+2.4->-2.0)"
+        ]
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.0773,
+        "reweight_spearman_rho": 0.7527,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.7636,
+          "rf_auc": 0.8857,
+          "ens_auc": 0.8547
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.6318,
+          "rf_auc": 0.6657,
+          "ens_auc": 0.6492
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.8023,
+          "rf_auc": 0.9244,
+          "ens_auc": 0.8895
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 2,
+        "combo_rewired_frac": 0.24,
+        "top_unexpected_combos": [
+          "(STEP- .. SKIP-) PMI:-0.44->+0.63",
+          "(SKIP- .. STEP-) PMI:-0.38->+0.49"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.0996,
+          "born_peak_mass": 0.0105,
+          "old_hole_mass": 0.2082,
+          "residual_mass": 0.6817
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.0837,
+          "born_peak_mass": 0.0049,
+          "old_hole_mass": 0.2162,
+          "residual_mass": 0.6952
+        },
+        "own_peak_concentration_old": 0.0996,
+        "own_peak_concentration_new": 0.0314,
+        "delta_own_peak_concentration": -0.0682,
+        "old_hole_intrusion_ratio": 1.038,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.5756,
+          "rf_auc": 0.7093,
+          "ens_auc": 0.6996
+        }
+      }
+    },
+    {
+      "case": "L1: Austen -> Brontes (Prose)",
+      "n_old": 160,
+      "n_new": 160,
+      "axis1_feature_birth": {
+        "n_old_peaks": 29,
+        "n_new_peaks": 31,
+        "n_born_peaks": 13,
+        "n_retained_peaks": 18,
+        "birth_frac": 0.4194,
+        "n_taboo_inversions": 0,
+        "n_peak_extinctions": 1,
+        "top_born": [
+          "STOP->SHORT_W->AUX_MOD (z:+0.4->+5.2)",
+          "AUX_MOD->PRON3->QEXCL (z:-0.9->+5.0)",
+          "DET->MORPH_V->SEMI_DASH (z:+1.8->+4.5)",
+          "PRON12->SHORT_W->NEG_ADV (z:+1.1->+3.9)",
+          "PREP->SEMI_DASH->MED_W (z:-1.1->+3.8)"
+        ],
+        "top_taboo_inversions": [],
+        "top_extinctions": [
+          "SEMI_DASH->CONJ->DET (z:+2.9->-2.3)"
+        ]
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.0468,
+        "reweight_spearman_rho": 0.648,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.8516,
+          "rf_auc": 0.8484,
+          "ens_auc": 0.8567
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.6712,
+          "rf_auc": 0.6496,
+          "ens_auc": 0.6768
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.8422,
+          "rf_auc": 0.8506,
+          "ens_auc": 0.8531
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 3,
+        "combo_rewired_frac": 0.1022,
+        "top_unexpected_combos": [
+          "(PRON12 .. MORPH_V) PMI:-0.63->+0.26",
+          "(QEXCL .. STOP) PMI:-0.46->+0.31",
+          "(QEXCL .. MORPH_V) PMI:-0.28->+0.36"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.0395,
+          "born_peak_mass": 0.0059,
+          "old_hole_mass": 0.0462,
+          "residual_mass": 0.9085
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.0302,
+          "born_peak_mass": 0.0056,
+          "old_hole_mass": 0.039,
+          "residual_mass": 0.9252
+        },
+        "own_peak_concentration_old": 0.0395,
+        "own_peak_concentration_new": 0.0261,
+        "delta_own_peak_concentration": -0.0134,
+        "old_hole_intrusion_ratio": 0.844,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.9627,
+          "rf_auc": 0.9847,
+          "ens_auc": 0.9753
+        }
+      }
+    },
+    {
+      "case": "L2: 19th-C -> Hemingway (Prose)",
+      "n_old": 320,
+      "n_new": 145,
+      "axis1_feature_birth": {
+        "n_old_peaks": 27,
+        "n_new_peaks": 26,
+        "n_born_peaks": 11,
+        "n_retained_peaks": 15,
+        "birth_frac": 0.4231,
+        "n_taboo_inversions": 1,
+        "n_peak_extinctions": 1,
+        "top_born": [
+          "COMMA->MED_W->SHORT_W (z:+0.1->+7.2)",
+          "COMMA->SHORT_W->QEXCL (z:+1.2->+6.3)",
+          "PRON3->SHORT_W->NEG_ADV (z:+1.4->+6.0)",
+          "QEXCL->NEG_ADV->STOP (z:-1.2->+4.7)",
+          "CONJ->SHORT_W->DET (z:-0.2->+3.8)"
+        ],
+        "top_taboo_inversions": [
+          "PRON3->PREP->PRON12 (z:-2.8->+3.3)"
+        ],
+        "top_extinctions": [
+          "STOP->SHORT_W->STOP (z:+3.8->-4.9)"
+        ]
+      },
+      "axis2_reweighting": {
+        "reweight_js_bits": 0.1348,
+        "reweight_spearman_rho": 0.6373,
+        "auc_old_peaks_reweight_only": {
+          "lr_auc": 0.9141,
+          "rf_auc": 0.9189,
+          "ens_auc": 0.9279
+        },
+        "auc_born_peaks_only": {
+          "lr_auc": 0.8463,
+          "rf_auc": 0.8354,
+          "ens_auc": 0.8425
+        },
+        "auc_all_peaks": {
+          "lr_auc": 0.9362,
+          "rf_auc": 0.924,
+          "ens_auc": 0.9389
+        }
+      },
+      "axis3_combinatorial": {
+        "n_broken_taboo_combos": 2,
+        "combo_rewired_frac": 0.1778,
+        "top_unexpected_combos": [
+          "(SEMI_DASH .. STOP) PMI:-2.00->+0.25",
+          "(SEMI_DASH .. COMMA) PMI:-0.96->+0.29"
+        ]
+      },
+      "axis4_feature_vs_residual": {
+        "old_eval_mass": {
+          "old_peak_mass": 0.0329,
+          "born_peak_mass": 0.0051,
+          "old_hole_mass": 0.0506,
+          "residual_mass": 0.9114
+        },
+        "new_eval_mass": {
+          "old_peak_mass": 0.034,
+          "born_peak_mass": 0.0125,
+          "old_hole_mass": 0.0537,
+          "residual_mass": 0.8998
+        },
+        "own_peak_concentration_old": 0.0329,
+        "own_peak_concentration_new": 0.0383,
+        "delta_own_peak_concentration": 0.0054,
+        "old_hole_intrusion_ratio": 1.061,
+        "anti_style_residual_auc": {
+          "lr_auc": 0.9964,
+          "rf_auc": 0.9944,
+          "ens_auc": 0.9967
+        }
+      }
+    }
+  ],
+  "visual_cases": {
+    "V2_cats_to_domains": {
+      "cats_heldout": {
+        "ref_peak_align": 0.7499,
+        "ref_hole_align": 0.3136,
+        "ref_peak_frac": 0.7788,
+        "ref_hole_frac": 0.1021,
+        "residual_frac": 0.1191,
+        "peak_to_residual_ratio": 6.537,
+        "new_peaks_sim_to_old_peaks": 1.0,
+        "new_peaks_sim_to_old_holes": 0.1614,
+        "n_genuinely_new_peaks_cos_lt_06": 0,
+        "n_hole_inverted_peaks_cos_gt_04": 1
+      },
+      "humans_heldout": {
+        "ref_peak_align": 0.8135,
+        "ref_hole_align": 0.2595,
+        "ref_peak_frac": 0.8734,
+        "ref_hole_frac": 0.0419,
+        "residual_frac": 0.0847,
+        "peak_to_residual_ratio": 10.316,
+        "new_peaks_sim_to_old_peaks": 0.8829,
+        "new_peaks_sim_to_old_holes": 0.2436,
+        "n_genuinely_new_peaks_cos_lt_06": 0,
+        "n_hole_inverted_peaks_cos_gt_04": 2
+      },
+      "flowers_heldout": {
+        "ref_peak_align": 0.7507,
+        "ref_hole_align": 0.2864,
+        "ref_peak_frac": 0.7889,
+        "ref_hole_frac": 0.0784,
+        "residual_frac": 0.1327,
+        "peak_to_residual_ratio": 5.944,
+        "new_peaks_sim_to_old_peaks": 0.915,
+        "new_peaks_sim_to_old_holes": 0.2348,
+        "n_genuinely_new_peaks_cos_lt_06": 0,
+        "n_hole_inverted_peaks_cos_gt_04": 2
+      },
+      "zeronn_anti_cat_anchor": {
+        "ref_peak_align": 0.4507,
+        "ref_hole_align": 0.8492,
+        "ref_peak_frac": 0.0195,
+        "ref_hole_frac": 0.9727,
+        "residual_frac": 0.0078,
+        "peak_to_residual_ratio": 2.5
+      }
+    },
+    "V1_portrait_styles_vs_human_manifold": {
+      "modern_lfw_humans": {
+        "ref_peak_align": 0.7525,
+        "ref_hole_align": 0.2504,
+        "ref_peak_frac": 0.7794,
+        "ref_hole_frac": 0.0919,
+        "residual_frac": 0.1287,
+        "peak_to_residual_ratio": 6.055
+      },
+      "renaissance_mona_lisa_1503": {
+        "ref_peak_align": 0.7604,
+        "ref_hole_align": 0.2449,
+        "ref_peak_frac": 0.8164,
+        "ref_hole_frac": 0.0586,
+        "residual_frac": 0.125,
+        "peak_to_residual_ratio": 6.531
+      },
+      "baroque_pearl_earring_1665": {
+        "ref_peak_align": 0.8143,
+        "ref_hole_align": 0.2275,
+        "ref_peak_frac": 0.8711,
+        "ref_hole_frac": 0.0273,
+        "residual_frac": 0.1016,
+        "peak_to_residual_ratio": 8.577
+      }
+    }
+  }
+}
