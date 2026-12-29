@@ -575,3 +575,16 @@
    - **Controls soundly rejected:** `Ctrl_TotalAverage_Interp` (`40.9s`, `Copy6 = 67.0%`, `Nov = 0.325`, `V = 0.467`); `Ctrl_RandomNotes` (`38.4s`, `VarRet = 0.13`, `Breath = 1.2×`, `Coh = 0.307`, `V = 0.457`).
 2. **16-Seed Exhaustion Audit (`C_CrossLayer_PeakResidual_Split`):** **`0 / 15` collisions**, `MeanMargDist = 6.044`, `MeanOOD = 6.90`, `MeanCoh = 0.870`, `MeanCopy6 = 3.4%` — unexhausted creative frontier!
 3. **Browser Concert Player:** `results/visionary_music_sprint/visionary_music_player.html` (LAN `http://ubuntu:8768/` + `htmlpreview` + `cdn.jsdelivr.net` WAV/MIDI).
+
+### 90. 2026-12-29T14:33:01Z — Vision v2 Probability-Dial Evaluation (`VISION_V2_PROBS`) + Spatial Flaw Pinpointer
+> OK, I need more time to evaluate this. lets go back to the one before, the pictures were much better but the task was still relatively easy in most cases I think, here are my calls
+> VISION_V2_PROBS: V01:85 V02:90 V03:100 V04:10 V05:35 V06:0 V07:70 V08:100 V09:100 V10:30 V11:70 V12:60 V13:30 V14:50 V15:0 V16:100 V17:65 V18:0 V19:0 V20:0
+> can you add pointer to click on the wrong place? that may help to increase information return
+
+**Outcome (Branch `signed-recursive-autoseed`, saved in `results/blind_human_eval_vision_v2_20261229.json`):**
+1. **Scored Probability Dials (`N = 20`, 5 Cats + 5 Flowers per side):**
+   - **Overall:** `ROC-AUC = 0.9350`, `Brier = 0.1029` (chance `0.250`), `LogLoss = 0.3066`, **Effective Accuracy = `82.5%`** (`16/19` decisive + `1` exact `50%` tie — clear drop from v1's `94.7%`!). Symmetric calibration: mean `P(Real)` on True Real = `79.0%` vs. True Autoseed = `20.5%`.
+   - **Per-Domain:** Cats `AUC = 0.920` (`Brier = 0.091`, mean `P(Real|Auto) = 14.0%`); Flowers `AUC = 0.960` (`Brier = 0.115`, mean `P(Real|Auto) = 27.0%`).
+   - **Two Autoseed pictures crossed `>50%` (including our first Autoseed cat!):** `V07` (Autoseed fluffy white cat, rated **`70% Real`**) and `V17` (Autoseed white morning glories, rated **`65% Real`**). Conversely, two Real photos fell to `≤50%`: `V05` (Real foxglove, **`35%`**) and `V14` (Real grey cat, **`50%`**).
+   - **Five clear `0%` giveaways remain (`V06, V15, V18, V19, V20`)**, making spatial pinpointing high-value.
+2. **Added Interactive Click-to-Pinpoint Spatial Flaw Pointer (`blind_vision_v2_dials_quiz.html`):** Clicking directly on any image drops numbered crosshair pins `(x%, y%)` (up to 4 per image, click to remove, optional button to pre-fill V2 ratings) and exports `VISION_V2_PINS: V06@(x,y)...` so human spatial residual feedback maps directly onto `32×32` Autoseed channels.
