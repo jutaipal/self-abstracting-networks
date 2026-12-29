@@ -749,3 +749,16 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
 2. **Vision v6 Blinded Shannon Discriminator Quiz v3 (`K01–K20`):**
    - **Part 1 (`K01–K16`):** 8 brand-new untouched held-out Real photos (`[574..577]`, zero overlap with `U/S/J`) vs. 8 Vision v6 Candid-Optics (`border_grad AUC = 0.509`, `LR = 0.747`, `RF = 0.786`) Cats & Flowers with pre-registered Semantic `M=3` Self-Confidence.
    - **Part 2 (`K17–K20`):** 4 Vision v6 Single-Trajectory Latent-Conditioned Hard Structures (`"AUTOSEED"` weathered timber sign, `"UR-V3 26"` beveled steel plaque, `5` red apples without cartoon outlines, coherent sitting tabby cat behind wooden window mullions) with `M=3` pre-registered structural confidence and click-to-pinpoint `@(x,y)` flaw export (`SHANNON_V3_PROBS_PINS`).
+
+### 105. 2026-12-29T17:55:31Z — Shannon v3 (`K01–K20`) Scorecard + Vision v7 Fixes & Shannon Quiz v4 (`L01–L20` with `OOF`/`HYP`/`ANAT` Buttons)
+> SHANNON_V3_PROBS_PINS: K01:50 K02:25@(81,30) K03:35@(37,85) K04:35@(32,59) K05:50 K06:80 K07:80 K08:75 K09:50 K10:50 K11:40@(15,45) K12:50 K13:50 K14:15@(31,32);(20,48);(54,85) K15:25@(65,40);(52,70);(45,43) K16:80 K17:15@(2,52) K18:20@(72,51) K19:80 K20:75
+> OK, give me also out of focus and hyperreal buttons on each to clarify what is the issue. Check if you can improve and do one more round
+
+**Outcome (Branch `signed-recursive-autoseed`, commits `${SHA1}` + `${SHA2}`):**
+1. **Shannon v3 (`K01–K20`) Scorecard:**
+   - **Part 1 (`K01–K16`):** **`H = 0.971 bits/query`**, `ROC-AUC = 0.6094` (**Flowers reached pure chance `AUC = 0.5312`** with `0/4` caught & `K16` fooled at `80%`; **Cats `AUC = 0.8125`**), `Brier = 0.2397`, `EffAcc = 56.2%` (`3/8` Auto caught `K03, K14, K15` vs `3/8` Real flagged `<50%`).
+   - **Part 2 (`K17–K20`):** Single-Trajectory Latent Conditioning jumped mean realism from **`0.0%` (`J17–J20`) → `47.5%`**, with **`K19` (5 Apples) = `80%`** and **`K20` (Window Cat) = `75%`**. User's exact pins on `K17 @(2,52)` (stray `"A"` at left margin) and `K18 @(72,51)` (`"2"` glyph hook) isolated the exact two residual text flaws.
+2. **Vision v7 Improvements & Shannon Quiz v4 (`L01–L20`):**
+   - **Cats:** Removed foreground-occluder prompts (`K03`), restricted Layer-1 cat poses to balanced medium shots (`pose_idx in 0..3`, fixing `K14`), pushed backdrop start radius to `r > 0.44` + `M=4` joint `(P_ASA + UrPWM)` top-4 gating (eliminating `K15`-style circular hallucinations).
+   - **Hard Structures (`L17–L20`):** Added centered margin lock on `"AUTOSEED"` (`L17` spotless, `ModelConf = 0.565`), wide letter tracking + `final_whisper = 0.38` on `"UR-V3 26"` (`L18` open `3` & `2` crisp, `ModelConf = 0.751`), and edge margin lock on `5` Apples (`L19` exact `5`, `ModelConf = 0.704`).
+   - **Interactive Diagnostic Tag Buttons:** Every card in `blind_shannon_v4_L_quiz.html` now includes one-click **`Out of focus` (`OOF`)**, **`Hyperreal` (`HYP`)**, and **`Anatomy/Seam` (`ANAT`)** toggle buttons exported cleanly into `SHANNON_V4_PROBS_PINS`.
