@@ -86,3 +86,36 @@ Specifically, on **Music** (where the signal-to-noise and 16-cycle scaling traje
 - Raw JSON results & seeds: `results/synthetic/`, `results/handwriting/`, `results/music/`, `results/followups/`
 - Figures (300 DPI): [`figures/fig1_synthetic_worlds.png`](figures/fig1_synthetic_worlds.png), [`figures/fig2_omniglot_handwriting.png`](figures/fig2_omniglot_handwriting.png), [`figures/fig3_mozart_haydn_music.png`](figures/fig3_mozart_haydn_music.png), [`figures/fig4_cross_domain_summary.png`](figures/fig4_cross_domain_summary.png)
 - Tests: `tests/test_core_engine.py`, `tests/test_domains_and_firewall.py`
+
+
+---
+
+## Phase 2 Addendum — Real `autoseed_graph` C-Core Integration & Open-Wall Resolution (10:31–12:00 UTC)
+
+Following the Phase 1 summary, we directly integrated the compiled C core of `jutaipal/autoseed_graph` (`fastmotifs` + `kmer_nd`) into ASE via [`core/autoseed_graph_bridge.py`](core/autoseed_graph_bridge.py) (verified by [`tests/test_autoseed_graph_bridge.py`](tests/test_autoseed_graph_bridge.py); **5/5** total tests passing) and ran multi-seed Phase 2 experiments across all three benchmarks (summary in [`figures/fig5_phase2_autoseed_graph.png`](figures/fig5_phase2_autoseed_graph.png)).
+
+### 1. What Worked in Phase 2
+
+1. **2D Cellular Automaton + `autoseed_graph.kmer_nd` + `bimodal[:6]` (Exp 2A-2 — Wall 3 Resolved):** Achieved **`F1 = 1.00`, `rare_recall = 1.00`, `maxAUC = 0.520`, `excessNLL = +0.0048b` across 3/3 seeds** (upgrading Phase 1's `2/3` / `0.90 F1`).
+2. **True Adversary-Blindness Escalation Proof (Exp 2A-3 — Wall 4a Resolved):** Added strictly linear `D0_LinearBag` and tested pure `xor_lag5_6` parity across 3 seeds. `D_locked_D0_LinearBag` stayed fooled (`val_AUC = 0.465–0.531`, `F1 = 0.00`, `fresh_maxAUC = 1.000`, `excessNLL = +14.82b`), while `D_ASE_Escalate` escalated automatically and recovered the exact parity rule on **3/3 seeds** (`F1 = 1.00`, `fresh_maxAUC = 0.525`, `excessNLL = +0.002b`).
+3. **Labelled Directed Graph World with Real `autoseed_graph.fastmotifs` (Exp 2A-1 & 2A-1b):**
+   - **Sparse regime (3 seeds):** `D_ASE_AutoseedGraph` recovered the dominant Coherent FFL on **3/3 seeds** (`maxAUC: 0.631 -> 0.561`, `excessNLL: +0.497b -> +0.152b`, `MDL: 19,156b -> 19,098b`), outperforming one-shot `C_AutoseedGraph_OneShot` (`fm.grow` vs Maslov-Sneppen null: **0/3**).
+   - **Moderate-density regime (3 seeds):** `D_ASE_AutoseedGraph` beat one-shot `C_AG` on all 3 seeds (`maxAUC: 0.716 -> 0.661`, `excessNLL: +1.175b -> +0.884b`) and recovered the **negative forbidden 3-cycle (`A+B, B+C, C-A`, `w = -3.33`)** on Seed 823 (`maxAUC: 0.689 -> 0.592`) — a negative constraint impossible for positive-only one-shot `autoseed_graph`.
+4. **Music v2 — Level-2 Hierarchical Phrase Returns on Mozart & Haydn (Exp 2B, 3 seeds):**
+   - **Mozart (`D_v2`, `L = 419b`, 18 rules):** `testNLL` improved to **`110.74b`** (within **`1.85b`** of the 570k-bit Transformer `108.89b`), fresh `neuralAUC` dropped **`0.764 -> 0.733`** (vs `C_AG 0.938`), lowest overall Two-Part MDL (**`29,139b`**).
+   - **Haydn (`D_v2`, `L = 580b`, 25.7 rules):** `testNLL` dropped by **−1.50 bits/phrase** (`112.33b -> 110.83b`, within **`1.22b`** of the 570k-bit Transformer `109.61b`), fresh `neuralAUC` dropped **`0.778 -> 0.772`** (vs `C_AG 0.956`), lowest overall Two-Part MDL (**`40,479b`**).
+   - **6/6 runs** automatically discovered 3–4 **Level-2 `motif_copy` thematic phrase-return rules** (`p = 3, 4, 6, 8, 12`, `w = +0.63 to +1.41`), `merged_ngram` classes, and negative rules, while **8-phrase composer persistence** reached **`NN = 0.869 / LR = 0.922`** (Real `0.719 / 0.631`).
+5. **Omniglot v3 — Calibrated MAP Top-Down Hidden Stroke Recovery (Exp 2C, 3 seeds):** Calibrating pixel correlation (`beta_pix = 0.08`) improved post-hoc hidden human stroke recovery across all 3 alphabet-grouped seeds: **`MAE: 1.07 -> 0.963`**, **`exact: 35.6% -> 38.1%`**, **`within-1: 72.5% -> 76.3%`**, **`direction: 86.3%`**, **`order: 0.604 vs 0.546 random`**, while keeping image realism best-in-class among interpretable models (`maxAUC = 0.951` vs `A_BPL 0.956`, `C_AG 0.956`).
+
+### 2. Candid Negative Findings & Where `autoseed_graph` Helped vs Did Not Help
+
+1. **Where `autoseed_graph` clearly helped:** Native relational graphs (`fastmotifs` recovered planted FFLs & forbidden cycles where one-shot `fm.grow` recovered `0/3`) and 2D spatial grids (`kmer_nd` drove CA recovery to `3/3 F1=1.00`).
+2. **Where lexicalized `autoseed_graph` subgraphs lost under MDL:** On both **16-symbol Music** (`0/6` `graph_triad` rules retained) and **30-script Omniglot** (`0/3` `stroke_graph_motif` rules retained under exact MC `log Z` normalization), concrete lexicalized 2–3-node subgraph rules had too narrow support to pay their ~21–28-bit MDL code cost; held-out Two-Part MDL preferred **parameterized relational abstractions** (`motif_copy`, `merged_ngram`, `cross_mid`, `t_junction`, `has_junction_hub`).
+3. **Graph discriminator mismatch on dense graphs (New Wall 5):** On moderate-density graphs, 2D adjacency CNNs (`D1–D4`) dropped to `val_AUC = 0.517–0.549` after Cycle 1 even while tabular motif critics saw `0.68–0.71`, showing non-grid relational graphs require a **permutation-equivariant GNN discriminator**.
+4. **Omniglot Wall 1 remains genuinely open:** `maxAUC = 0.951` vs `0.598` ceiling confirms that continuous global multi-stroke layout and multi-inflection motor splines—not discrete attachment rules—are the dominant missing generative mechanism.
+
+### 3. Updated Recommended Next Experiments
+
+1. **Graph domains:** Add a permutation-equivariant **2-WL / Message-Passing GNN critic** to `core/discriminators.py` to test simultaneous `3/3` recovery of dominant FFLs, rare 1-edit shoulders, and forbidden cycles via `autoseed_graph.fastmotifs`.
+2. **Music:** Extend the 16-symbol stream to **explicit 2-voice (Vln1 + Cello) + tonal-key state** with Level-2 phrase-chunk grammar induction to close the remaining tabular `maxAUC` gap (`0.87 -> < 0.78`).
+3. **Handwriting:** Add **continuous relational spatial-layout rules + compound cubic motor splines** with wake–sleep self-generated `(program, render)` recognition (strictly image-only).

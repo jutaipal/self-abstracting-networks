@@ -1,0 +1,1068 @@
+{
+  "per_seed": [
+    {
+      "seed": 821,
+      "B": {
+        "model_name": "B_EdgeDensityPrior",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.58920186818435,
+        "test_total_nll_bits": 33776.7605604553,
+        "test_total_mdl_bits": 33802.7605604553,
+        "fit_wall_seconds": 0.0,
+        "eval_wall_seconds": 8.398848006967455,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5555222222222221,
+            "auc_ci95": [
+              0.5150833333333332,
+              0.5996022222222223
+            ],
+            "acc": 0.5216666666666666,
+            "brier": 0.24893726322501958,
+            "logloss": 0.6910112596501214
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5315888888888889,
+            "auc_ci95": [
+              0.4794936111111111,
+              0.5819663888888889
+            ],
+            "acc": 0.5233333333333333,
+            "brier": 0.24929374580866143,
+            "logloss": 0.6917340189033704
+          },
+          "fresh_gbdt": {
+            "auc": 0.672188888888889,
+            "auc_ci95": [
+              0.6292547222222222,
+              0.7099983333333333
+            ],
+            "acc": 0.6033333333333334,
+            "brier": 0.23883533476177188,
+            "logloss": 0.6846507106427443
+          },
+          "fresh_rf": {
+            "auc": 0.7016666666666665,
+            "auc_ci95": [
+              0.6593327777777777,
+              0.7428202777777778
+            ],
+            "acc": 0.635,
+            "brier": 0.21564126448220444,
+            "logloss": 0.6174915630957687
+          },
+          "fresh_logreg": {
+            "auc": 0.7025777777777777,
+            "auc_ci95": [
+              0.6623147222222222,
+              0.7384125
+            ],
+            "acc": 0.6533333333333333,
+            "brier": 0.21718128689490168,
+            "logloss": 0.6212033449491632
+          },
+          "summary": {
+            "max_auc": 0.7025777777777777,
+            "mean_auc": 0.632708888888889,
+            "max_neural_auc": 0.5555222222222221,
+            "mean_neural_auc": 0.5435555555555556,
+            "min_brier": 0.21564126448220444
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.44187242798353915,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5874691358024691
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.46590941376121,
+          "excess_nll_over_oracle_bits": 1.1232924544231366
+        },
+        "rules": []
+      },
+      "C": {
+        "model_name": "C_AutoseedGraph_OneShot",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.58920186818435,
+        "test_total_nll_bits": 33776.7605604553,
+        "test_total_mdl_bits": 33802.7605604553,
+        "fit_wall_seconds": 0.68221844593063,
+        "eval_wall_seconds": 6.794179135002196,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5562444444444445,
+            "auc_ci95": [
+              0.51843,
+              0.5993041666666667
+            ],
+            "acc": 0.5183333333333333,
+            "brier": 0.24896592383961832,
+            "logloss": 0.6910681031670244
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5315222222222222,
+            "auc_ci95": [
+              0.4794825,
+              0.5819536111111111
+            ],
+            "acc": 0.5233333333333333,
+            "brier": 0.24929415497870566,
+            "logloss": 0.6917348310753513
+          },
+          "fresh_gbdt": {
+            "auc": 0.672188888888889,
+            "auc_ci95": [
+              0.6292547222222222,
+              0.7099983333333333
+            ],
+            "acc": 0.6033333333333334,
+            "brier": 0.23883533476177188,
+            "logloss": 0.6846507106427443
+          },
+          "fresh_rf": {
+            "auc": 0.7016666666666665,
+            "auc_ci95": [
+              0.6593327777777777,
+              0.7428202777777778
+            ],
+            "acc": 0.635,
+            "brier": 0.21564126448220444,
+            "logloss": 0.6174915630957687
+          },
+          "fresh_logreg": {
+            "auc": 0.7025777777777777,
+            "auc_ci95": [
+              0.6623147222222222,
+              0.7384125
+            ],
+            "acc": 0.6533333333333333,
+            "brier": 0.21718128689490168,
+            "logloss": 0.6212033449491632
+          },
+          "summary": {
+            "max_auc": 0.7025777777777777,
+            "mean_auc": 0.6328400000000001,
+            "max_neural_auc": 0.5562444444444445,
+            "mean_neural_auc": 0.5438833333333334,
+            "min_brier": 0.21564126448220444
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.44187242798353915,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5874691358024691
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.46590941376121,
+          "excess_nll_over_oracle_bits": 1.1232924544231366
+        },
+        "rules": []
+      },
+      "D": {
+        "model_name": "D_ASE_AutoseedGraph",
+        "n_rules": 1,
+        "model_bits": 46.5,
+        "test_mean_nll_bits": 112.49226279730883,
+        "test_total_nll_bits": 33747.678839192646,
+        "test_total_mdl_bits": 33794.178839192646,
+        "fit_wall_seconds": 53.66769279795699,
+        "eval_wall_seconds": 4.655231184093282,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5419777777777778,
+            "auc_ci95": [
+              0.5024516666666666,
+              0.5862222222222222
+            ],
+            "acc": 0.5033333333333333,
+            "brier": 0.24967016448421522,
+            "logloss": 0.6924853555719983
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5077666666666667,
+            "auc_ci95": [
+              0.46262916666666665,
+              0.5524752777777778
+            ],
+            "acc": 0.5016666666666667,
+            "brier": 0.24997873530617146,
+            "logloss": 0.6931046470556356
+          },
+          "fresh_gbdt": {
+            "auc": 0.6543444444444444,
+            "auc_ci95": [
+              0.6086172222222221,
+              0.6996352777777778
+            ],
+            "acc": 0.5883333333333334,
+            "brier": 0.23943306292217567,
+            "logloss": 0.6792264231672862
+          },
+          "fresh_rf": {
+            "auc": 0.6779333333333334,
+            "auc_ci95": [
+              0.6381569444444444,
+              0.7193141666666667
+            ],
+            "acc": 0.6016666666666667,
+            "brier": 0.2191145264144352,
+            "logloss": 0.6238736688978218
+          },
+          "fresh_logreg": {
+            "auc": 0.6814555555555555,
+            "auc_ci95": [
+              0.6383202777777778,
+              0.7224261111111112
+            ],
+            "acc": 0.6183333333333333,
+            "brier": 0.22058156756097977,
+            "logloss": 0.6258303509510121
+          },
+          "summary": {
+            "max_auc": 0.6814555555555555,
+            "mean_auc": 0.6126955555555555,
+            "max_neural_auc": 0.5419777777777778,
+            "mean_neural_auc": 0.5248722222222222,
+            "min_brier": 0.2191145264144352
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.440843621399177,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5869135802469135
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.46590941376121,
+          "excess_nll_over_oracle_bits": 1.0263533835476153
+        },
+        "rules": [
+          {
+            "rule_id": "ag_k2_A_B__0e1t1",
+            "kind": "autoseed_graph_motif",
+            "description": "GRAPH(+) A=A B=B | A-[+]->B [z=16.9]",
+            "spec": {
+              "type": "graph_motif",
+              "node_labels": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "polarity": 1,
+            "code_bits": 14.5,
+            "weight": 0.4583806234336065,
+            "param_bits": 6.0,
+            "total_bits": 20.5,
+            "parent_ids": [],
+            "birth_cycle": 1,
+            "lifecycle_op": "emerge"
+          }
+        ]
+      },
+      "lifecycle": {
+        "emerge": 1,
+        "emerge_neg": 0,
+        "fragment": 0,
+        "specialise": 0,
+        "merge": 0,
+        "disappear": 0,
+        "pair_emerge": 0
+      }
+    },
+    {
+      "seed": 822,
+      "B": {
+        "model_name": "B_EdgeDensityPrior",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.45297558930018,
+        "test_total_nll_bits": 33735.892676790056,
+        "test_total_mdl_bits": 33761.892676790056,
+        "fit_wall_seconds": 0.0,
+        "eval_wall_seconds": 5.014394556055777,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5898666666666668,
+            "auc_ci95": [
+              0.5367091666666667,
+              0.6324227777777779
+            ],
+            "acc": 0.5433333333333333,
+            "brier": 0.24546044056368507,
+            "logloss": 0.6840096037494509
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5384611111111111,
+            "auc_ci95": [
+              0.49474152777777775,
+              0.5831408333333334
+            ],
+            "acc": 0.5266666666666666,
+            "brier": 0.24962063053146816,
+            "logloss": 0.6923883833778123
+          },
+          "fresh_gbdt": {
+            "auc": 0.7069777777777778,
+            "auc_ci95": [
+              0.6627330555555555,
+              0.7425852777777777
+            ],
+            "acc": 0.6266666666666667,
+            "brier": 0.22205021731508917,
+            "logloss": 0.6292879439097383
+          },
+          "fresh_rf": {
+            "auc": 0.7303444444444445,
+            "auc_ci95": [
+              0.6894316666666666,
+              0.7673466666666666
+            ],
+            "acc": 0.6466666666666666,
+            "brier": 0.20640421427937575,
+            "logloss": 0.5961083608525309
+          },
+          "fresh_logreg": {
+            "auc": 0.7562,
+            "auc_ci95": [
+              0.7144702777777777,
+              0.7976922222222222
+            ],
+            "acc": 0.6883333333333334,
+            "brier": 0.19594273429874812,
+            "logloss": 0.5652228154684685
+          },
+          "summary": {
+            "max_auc": 0.7562,
+            "mean_auc": 0.6643700000000001,
+            "max_neural_auc": 0.5898666666666668,
+            "mean_neural_auc": 0.5641638888888889,
+            "min_brier": 0.19594273429874812
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.4362139917695474,
+          "p10_nn_dist_to_train": 0.3950617283950617,
+          "internal_diversity_mean_dist": 0.5797530864197531
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.23280988487097,
+          "excess_nll_over_oracle_bits": 1.2201657044292062
+        },
+        "rules": []
+      },
+      "C": {
+        "model_name": "C_AutoseedGraph_OneShot",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.45297558930018,
+        "test_total_nll_bits": 33735.892676790056,
+        "test_total_mdl_bits": 33761.892676790056,
+        "fit_wall_seconds": 0.6443310009781271,
+        "eval_wall_seconds": 5.646580246044323,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5890555555555556,
+            "auc_ci95": [
+              0.5365094444444444,
+              0.6317116666666668
+            ],
+            "acc": 0.5416666666666666,
+            "brier": 0.245467394296496,
+            "logloss": 0.6840255443090352
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5384277777777777,
+            "auc_ci95": [
+              0.49475194444444437,
+              0.5830975
+            ],
+            "acc": 0.5266666666666666,
+            "brier": 0.24962065346987403,
+            "logloss": 0.6923884299429578
+          },
+          "fresh_gbdt": {
+            "auc": 0.7069777777777778,
+            "auc_ci95": [
+              0.6627330555555555,
+              0.7425852777777777
+            ],
+            "acc": 0.6266666666666667,
+            "brier": 0.22205021731508917,
+            "logloss": 0.6292879439097383
+          },
+          "fresh_rf": {
+            "auc": 0.7303444444444445,
+            "auc_ci95": [
+              0.6894316666666666,
+              0.7673466666666666
+            ],
+            "acc": 0.6466666666666666,
+            "brier": 0.20640421427937572,
+            "logloss": 0.5961083608525309
+          },
+          "fresh_logreg": {
+            "auc": 0.7562,
+            "auc_ci95": [
+              0.7144702777777777,
+              0.7976922222222222
+            ],
+            "acc": 0.6883333333333334,
+            "brier": 0.19594273429874812,
+            "logloss": 0.5652228154684685
+          },
+          "summary": {
+            "max_auc": 0.7562,
+            "mean_auc": 0.6642011111111111,
+            "max_neural_auc": 0.5890555555555556,
+            "mean_neural_auc": 0.5637416666666666,
+            "min_brier": 0.19594273429874812
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.4362139917695474,
+          "p10_nn_dist_to_train": 0.3950617283950617,
+          "internal_diversity_mean_dist": 0.5797530864197531
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.23280988487097,
+          "excess_nll_over_oracle_bits": 1.2201657044292062
+        },
+        "rules": []
+      },
+      "D": {
+        "model_name": "D_ASE_AutoseedGraph",
+        "n_rules": 2,
+        "model_bits": 72.5,
+        "test_mean_nll_bits": 112.18357702776761,
+        "test_total_nll_bits": 33655.07310833028,
+        "test_total_mdl_bits": 33727.57310833028,
+        "fit_wall_seconds": 87.10401827294845,
+        "eval_wall_seconds": 6.841836259001866,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5012888888888889,
+            "auc_ci95": [
+              0.4583204166666667,
+              0.5467569444444444
+            ],
+            "acc": 0.49833333333333335,
+            "brier": 0.2499907592422303,
+            "logloss": 0.6931286991987426
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5362222222222223,
+            "auc_ci95": [
+              0.4785663888888889,
+              0.5791325
+            ],
+            "acc": 0.5016666666666667,
+            "brier": 0.24990314972296768,
+            "logloss": 0.692953436705075
+          },
+          "fresh_gbdt": {
+            "auc": 0.6694777777777776,
+            "auc_ci95": [
+              0.6295255555555554,
+              0.7139347222222221
+            ],
+            "acc": 0.595,
+            "brier": 0.23395586411900737,
+            "logloss": 0.6619681722421831
+          },
+          "fresh_rf": {
+            "auc": 0.6903,
+            "auc_ci95": [
+              0.65237,
+              0.7302094444444444
+            ],
+            "acc": 0.6266666666666667,
+            "brier": 0.218152582958972,
+            "logloss": 0.622610459478344
+          },
+          "fresh_logreg": {
+            "auc": 0.7095666666666667,
+            "auc_ci95": [
+              0.6643769444444444,
+              0.7500349999999999
+            ],
+            "acc": 0.6483333333333333,
+            "brier": 0.20998173123573524,
+            "logloss": 0.5982059154366794
+          },
+          "summary": {
+            "max_auc": 0.7095666666666667,
+            "mean_auc": 0.6213711111111111,
+            "max_neural_auc": 0.5362222222222223,
+            "mean_neural_auc": 0.5187555555555556,
+            "min_brier": 0.20998173123573524
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.4353909465020577,
+          "p10_nn_dist_to_train": 0.4074074074074074,
+          "internal_diversity_mean_dist": 0.5790123456790124
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.23280988487097,
+          "excess_nll_over_oracle_bits": 0.9507671428966376
+        },
+        "rules": [
+          {
+            "rule_id": "ag_k2_A_B__0e1t1",
+            "kind": "autoseed_graph_motif",
+            "description": "GRAPH(+) A=A B=B | A-[+]->B [z=18.0]",
+            "spec": {
+              "type": "graph_motif",
+              "node_labels": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "polarity": 1,
+            "code_bits": 14.5,
+            "weight": 0.45723548677970743,
+            "param_bits": 6.0,
+            "total_bits": 20.5,
+            "parent_ids": [],
+            "birth_cycle": 1,
+            "lifecycle_op": "emerge"
+          },
+          {
+            "rule_id": "ag_k3_A_B_C__1e1t2_2e2t0",
+            "kind": "autoseed_graph_motif",
+            "description": "GRAPH(-) A=A B=B C=C | B-[+]->C C-[-]->A [z=3.3]",
+            "spec": {
+              "type": "graph_motif",
+              "node_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "polarity": -1,
+            "code_bits": 20.0,
+            "weight": -0.5005291908079393,
+            "param_bits": 6.0,
+            "total_bits": 26.0,
+            "parent_ids": [],
+            "birth_cycle": 1,
+            "lifecycle_op": "emerge"
+          }
+        ]
+      },
+      "lifecycle": {
+        "emerge": 1,
+        "emerge_neg": 1,
+        "fragment": 0,
+        "specialise": 0,
+        "merge": 0,
+        "disappear": 0,
+        "pair_emerge": 0
+      }
+    },
+    {
+      "seed": 823,
+      "B": {
+        "model_name": "B_EdgeDensityPrior",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.4006984684935,
+        "test_total_nll_bits": 33720.20954054805,
+        "test_total_mdl_bits": 33746.20954054805,
+        "fit_wall_seconds": 0.0,
+        "eval_wall_seconds": 4.352653437992558,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5239333333333334,
+            "auc_ci95": [
+              0.47711277777777783,
+              0.5699730555555556
+            ],
+            "acc": 0.505,
+            "brier": 0.25010260468564305,
+            "logloss": 0.6933518524247854
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5389444444444444,
+            "auc_ci95": [
+              0.4988283333333333,
+              0.5872277777777779
+            ],
+            "acc": 0.49833333333333335,
+            "brier": 0.2498277810635736,
+            "logloss": 0.6928025052831005
+          },
+          "fresh_gbdt": {
+            "auc": 0.6653555555555555,
+            "auc_ci95": [
+              0.6234463888888889,
+              0.708575
+            ],
+            "acc": 0.615,
+            "brier": 0.23605073413984537,
+            "logloss": 0.6699157655398862
+          },
+          "fresh_rf": {
+            "auc": 0.685988888888889,
+            "auc_ci95": [
+              0.6456611111111111,
+              0.7259652777777778
+            ],
+            "acc": 0.625,
+            "brier": 0.21930088014954757,
+            "logloss": 0.625242426857071
+          },
+          "fresh_logreg": {
+            "auc": 0.6887333333333333,
+            "auc_ci95": [
+              0.6522280555555555,
+              0.7316050000000001
+            ],
+            "acc": 0.625,
+            "brier": 0.21955532456199967,
+            "logloss": 0.6234704050925787
+          },
+          "summary": {
+            "max_auc": 0.6887333333333333,
+            "mean_auc": 0.6205911111111112,
+            "max_neural_auc": 0.5389444444444444,
+            "mean_neural_auc": 0.5314388888888889,
+            "min_brier": 0.21930088014954757
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.44372427983539103,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5800617283950616
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.21868327237475,
+          "excess_nll_over_oracle_bits": 1.1820151961187548
+        },
+        "rules": []
+      },
+      "C": {
+        "model_name": "C_AutoseedGraph_OneShot",
+        "n_rules": 0,
+        "model_bits": 26.0,
+        "test_mean_nll_bits": 112.4006984684935,
+        "test_total_nll_bits": 33720.20954054805,
+        "test_total_mdl_bits": 33746.20954054805,
+        "fit_wall_seconds": 0.6590128960087895,
+        "eval_wall_seconds": 4.250430542975664,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.5265833333333333,
+            "auc_ci95": [
+              0.48214944444444446,
+              0.5730237499999999
+            ],
+            "acc": 0.5033333333333333,
+            "brier": 0.24993770518460726,
+            "logloss": 0.6930217691177073
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.5389722222222222,
+            "auc_ci95": [
+              0.4988916666666667,
+              0.5872456944444445
+            ],
+            "acc": 0.49833333333333335,
+            "brier": 0.24982746223671184,
+            "logloss": 0.6928018678598417
+          },
+          "fresh_gbdt": {
+            "auc": 0.6653555555555555,
+            "auc_ci95": [
+              0.6234463888888889,
+              0.708575
+            ],
+            "acc": 0.615,
+            "brier": 0.23605073413984537,
+            "logloss": 0.6699157655398862
+          },
+          "fresh_rf": {
+            "auc": 0.685988888888889,
+            "auc_ci95": [
+              0.6456611111111111,
+              0.7259652777777778
+            ],
+            "acc": 0.625,
+            "brier": 0.21930088014954757,
+            "logloss": 0.625242426857071
+          },
+          "fresh_logreg": {
+            "auc": 0.6887333333333333,
+            "auc_ci95": [
+              0.6522280555555555,
+              0.7316050000000001
+            ],
+            "acc": 0.625,
+            "brier": 0.21955532456199967,
+            "logloss": 0.6234704050925787
+          },
+          "summary": {
+            "max_auc": 0.6887333333333333,
+            "mean_auc": 0.6211266666666667,
+            "max_neural_auc": 0.5389722222222222,
+            "mean_neural_auc": 0.5327777777777778,
+            "min_brier": 0.21930088014954757
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.44372427983539103,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5800617283950616
+        },
+        "ground_truth": {
+          "matched_gt_ids": [],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_forbid_3cycle",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.0,
+          "mechanism_precision": 0.0,
+          "mechanism_f1": 0.0,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": false,
+          "oracle_test_nll_bits": 111.21868327237475,
+          "excess_nll_over_oracle_bits": 1.1820151961187548
+        },
+        "rules": []
+      },
+      "D": {
+        "model_name": "D_ASE_AutoseedGraph",
+        "n_rules": 2,
+        "model_bits": 75.0,
+        "test_mean_nll_bits": 111.89327025283625,
+        "test_total_nll_bits": 33567.981075850876,
+        "test_total_mdl_bits": 33642.981075850876,
+        "fit_wall_seconds": 59.09577620704658,
+        "eval_wall_seconds": 5.038323219981976,
+        "independent_discriminators": {
+          "fresh_neural_dilated": {
+            "arch": "D2_DilatedResNet2D",
+            "auc": 0.4952888888888889,
+            "auc_ci95": [
+              0.4520680555555555,
+              0.5393241666666667
+            ],
+            "acc": 0.49166666666666664,
+            "brier": 0.25211598167524196,
+            "logloss": 0.6974106437612038
+          },
+          "fresh_neural_attention": {
+            "arch": "D3_PatchTransformer2D",
+            "auc": 0.48522777777777776,
+            "auc_ci95": [
+              0.4418127777777778,
+              0.5259327777777777
+            ],
+            "acc": 0.49166666666666664,
+            "brier": 0.25024731331563205,
+            "logloss": 0.6936419433850817
+          },
+          "fresh_gbdt": {
+            "auc": 0.5684444444444444,
+            "auc_ci95": [
+              0.5218566666666666,
+              0.6134716666666666
+            ],
+            "acc": 0.54,
+            "brier": 0.26461212191304345,
+            "logloss": 0.7352707941985744
+          },
+          "fresh_rf": {
+            "auc": 0.5918111111111111,
+            "auc_ci95": [
+              0.5429763888888889,
+              0.6354705555555555
+            ],
+            "acc": 0.5683333333333334,
+            "brier": 0.24385719094365588,
+            "logloss": 0.680821099665105
+          },
+          "fresh_logreg": {
+            "auc": 0.5869444444444445,
+            "auc_ci95": [
+              0.5447016666666668,
+              0.635585
+            ],
+            "acc": 0.5766666666666667,
+            "brier": 0.24697875955955828,
+            "logloss": 0.6888684090574172
+          },
+          "summary": {
+            "max_auc": 0.5918111111111111,
+            "mean_auc": 0.5455433333333334,
+            "max_neural_auc": 0.4952888888888889,
+            "mean_neural_auc": 0.49025833333333335,
+            "min_brier": 0.24385719094365588
+          }
+        },
+        "diversity_memorisation": {
+          "exact_copy_rate": 0.0,
+          "unique_sample_rate": 1.0,
+          "mean_nn_dist_to_train": 0.4430041152263375,
+          "p10_nn_dist_to_train": 0.41975308641975306,
+          "internal_diversity_mean_dist": 0.5806172839506172
+        },
+        "ground_truth": {
+          "matched_gt_ids": [
+            "gt_forbid_3cycle"
+          ],
+          "missed_gt_ids": [
+            "gt_coherent_ffl",
+            "gt_incoherent_ffl_shoulder"
+          ],
+          "mechanism_recall": 0.3333333333333333,
+          "mechanism_precision": 0.5,
+          "mechanism_f1": 0.4,
+          "rare_shoulder_recovered": false,
+          "forbidden_cycle_recovered": true,
+          "oracle_test_nll_bits": 111.21868327237475,
+          "excess_nll_over_oracle_bits": 0.6745869804614983
+        },
+        "rules": [
+          {
+            "rule_id": "ag_k2_A_B__0e1t1",
+            "kind": "autoseed_graph_motif",
+            "description": "GRAPH(+) A=A B=B | A-[+]->B [z=13.1]",
+            "spec": {
+              "type": "graph_motif",
+              "node_labels": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "polarity": 1,
+            "code_bits": 14.5,
+            "weight": 0.4113887408132143,
+            "param_bits": 6.0,
+            "total_bits": 20.5,
+            "parent_ids": [],
+            "birth_cycle": 1,
+            "lifecycle_op": "emerge"
+          },
+          {
+            "rule_id": "ag_k3_A_B_C__0e1t1_1e1t2_2e2t0",
+            "kind": "autoseed_graph_motif",
+            "description": "GRAPH(-) A=A B=B C=C | A-[+]->B B-[+]->C C-[-]->A [z=3.3]",
+            "spec": {
+              "type": "graph_motif",
+              "node_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "polarity": -1,
+            "code_bits": 22.5,
+            "weight": -3.334726501562961,
+            "param_bits": 6.0,
+            "total_bits": 28.5,
+            "parent_ids": [],
+            "birth_cycle": 4,
+            "lifecycle_op": "emerge"
+          }
+        ]
+      },
+      "lifecycle": {
+        "emerge": 1,
+        "emerge_neg": 1,
+        "fragment": 0,
+        "specialise": 0,
+        "merge": 0,
+        "disappear": 0,
+        "pair_emerge": 0
+      }
+    }
+  ],
+  "aggregate": {
+    "B": {
+      "max_auc_mean": 0.715837037037037,
+      "excess_nll_mean": 1.1751577849903658,
+      "mdl_mean": 33770.28759259781,
+      "f1_mean": 0.0,
+      "shoulder_rate": 0.0,
+      "forbid_cycle_rate": 0.0
+    },
+    "C": {
+      "max_auc_mean": 0.715837037037037,
+      "excess_nll_mean": 1.1751577849903658,
+      "mdl_mean": 33770.28759259781,
+      "f1_mean": 0.0,
+      "shoulder_rate": 0.0,
+      "forbid_cycle_rate": 0.0
+    },
+    "D": {
+      "max_auc_mean": 0.6609444444444444,
+      "excess_nll_mean": 0.883902502301917,
+      "mdl_mean": 33721.57767445793,
+      "f1_mean": 0.13333333333333333,
+      "shoulder_rate": 0.0,
+      "forbid_cycle_rate": 0.3333333333333333
+    }
+  }
+}

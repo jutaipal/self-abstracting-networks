@@ -99,3 +99,39 @@ Reviewed:
 
 ### Computational Costs Summary
 - Total wall-clock GPU+CPU runtime across all suites: **~2.75 hours** on 1× RTX 3060 (12 GB VRAM) + 4 CPU threads (`Synthetic: 66 min`, `Exact Obs-Equiv: 1 min`, `Omniglot v1: 10 min`, `Music 8c: 33 min`, `Follow-ups 6A/6B/6C: 48 min`, unit tests & plotting: `< 2 min`). Zero cloud/purchased compute; `main` branch completely untouched.
+
+
+---
+
+## Phase 2 Log — Real `autoseed_graph` C-Core Integration & Open-Wall Resolution (10:31–12:00 UTC)
+
+### 10:31–10:36 UTC — Direct `autoseed_graph` C-Core Bridge (`core/autoseed_graph_bridge.py`)
+- Built and smoke-tested `core/autoseed_graph_bridge.py` directly wrapping the compiled C core of `jutaipal/autoseed_graph` (`fastmotifs.count_fragments`, `fastmotifs.local_maxima`, `fastmotifs.grow(..., shoulders=True)`, `fastmotifs.randomized`) and `kmer_nd` (`count_patches`, `local_maxima`).
+- Added strictly linear bag-of-tokens critic `D0_LinearBag` (`core/discriminators.py`), causal `xor_lag`, Level-2 `motif_copy`, and `graph_triad` rules (`core/rule_ebm.py`), and raised bimodal fragmentation budget to `bimodal[:6]` (`core/engine.py`).
+- Added unit tests in `tests/test_autoseed_graph_bridge.py` (all **5/5** pytest tests passing across `tests/`).
+
+### 10:36–10:44 UTC — Phase 2A Synthetic Suite (`results/phase2/exp2a_phase2_synthetic_autoseed_graph.json`, `8.3 min`)
+- **Exp 2A-1 (Sparse Labelled Directed Graph World, 3 seeds):** `D_ASE_AutoseedGraph` recovered the dominant Coherent FFL (`T->A, T->B, A->B`) on **3/3 seeds** (`maxAUC: 0.631 -> 0.561`, `excessNLL: +0.497b -> +0.152b`, `MDL: 19,156b -> 19,098b`), whereas one-shot `C_AutoseedGraph_OneShot` (`fm.grow` vs Maslov-Sneppen null) recovered **0/3**. Rare 1-edit shoulder & forbidden 3-cycle sat below the 28.5b MDL threshold at 16% sparse edge density.
+- **Exp 2A-2 (2D CA + `autoseed_graph.kmer_nd` + `bimodal[:6]`, 3 seeds):** Resolved Wall 3 completely — **`F1 = 1.00`, `rare_recall = 1.00` on 3/3 seeds** (`maxAUC = 0.520`, `excessNLL = +0.0048b`).
+- **Exp 2A-3 (True Adversary-Blindness Escalation on `xor_lag5_6`, 3 seeds):** Resolved Wall 4(a) completely — `D_locked_D0_LinearBag` remained mathematically blind (`cycle1 val_AUC = 0.465–0.531`, `F1 = 0.00`, `fresh_maxAUC = 1.000`, `excessNLL = +14.82b`), while `D_ASE_Escalate` escalated automatically and recovered the exact parity rule on **3/3 seeds** (`F1 = 1.00`, `fresh_maxAUC = 0.525`, `excessNLL = +0.002b`).
+
+### 10:44–11:47 UTC — Phase 2B Music v2 (`results/phase2/exp2b_music_v2_graph_hier.json`, `62.5 min`)
+- Exact same 3 quartet-grouped Mozart & Haydn splits (seeds 601–603), comparing one-shot `C_AutoseedGraph_OneShot` vs `D_ASE_v2_GraphHier` (`autoseed_graph` multi-scale score triads + Level-2 `motif_copy` phrase returns + 4-grams).
+- **Mozart (3-seed mean):** `D_v2` (`L = 419b`, `18.0` rules) improved `testNLL` to **`110.74b`** (within `1.85b` of 570k-bit Transformer `108.89b`), dropped fresh `neuralAUC` to **`0.733`** (vs `D_v1 0.764`, `C_AG 0.938`), and achieved lowest overall Two-Part MDL (**`29,139b`**); tabular `maxAUC` remained `0.876`.
+- **Haydn (3-seed mean):** `D_v2` (`L = 580b`, `25.7` rules) dropped `testNLL` by **−1.50 bits/phrase** (`112.33b -> 110.83b`, within `1.22b` of 570k-bit Transformer `109.61b`), dropped fresh `neuralAUC` to **`0.772`** (vs `D_v1 0.778`, `C_AG 0.956`), and achieved lowest overall Two-Part MDL (**`40,479b`**); `maxAUC = 0.871`.
+- **8-Phrase Composer Persistence:** Real `NN = 0.719, LR = 0.631` vs `D_v2` **`NN = 0.869, LR = 0.922`**.
+- **Critical scientific audit:** **6/6 runs** discovered and retained 3–4 Level-2 `motif_copy` phrase-return rules (`p=3,4,6,8,12`, `w = +0.63 to +1.41`) + `merged_ngram` classes + negative rules, whereas **0/6 runs** retained concrete lexicalized `graph_triad` rules under held-out MDL — showing parameterized relational hierarchy dominates concrete 3-symbol subgraphs on a 16-symbol stream.
+
+### 11:47–11:51 UTC — Phase 2C Omniglot v3 (`results/phase2/exp2c_handwriting_v3_graph.json`, `3.9 min`)
+- Enforced exact deterministic Monte Carlo `log Z` normalization (`256` base draws) on `GraphGuidedDrawingModel` so EBM stroke-graph tilting obeys valid Kraft/MDL codelengths; added `beta_pix = 0.08` calibrated MAP top-down stroke re-parsing for post-hoc hidden human stroke evaluation.
+- **Calibrated MAP hidden stroke recovery improved across all 3 alphabet-grouped seeds:** stroke count MAE **`1.07 -> 0.963`**, exact count accuracy **`35.6% -> 38.1%`**, within-1 accuracy **`72.5% -> 76.3%`**, direction agreement **`86.3%`**, pairwise ordering concordance **`0.604` vs `0.546` random**.
+- **Image realism & honest MDL audit:** `D_v3` achieved `maxAUC = 0.951` (beating `A_BPL 0.956` and `C_AG 0.956`), recovering `cross_mid (+)`, `t_junction (+)`, `has_junction_hub (+)`, `forbid_disconnected (-)`, `dot_tick (-)`; however, **0 lexicalized `stroke_graph_motif` rules survived exact MC-normalized MDL** across 30 diverse scripts, confirming Wall 1 is continuous global multi-stroke geometry rather than discrete attachment syntax.
+
+### 11:51–11:56 UTC — Exp 2A-1b Moderate-Density Labelled Graph Follow-Up (`results/phase2/exp2a1b_dense_labelled_graph.json`, `4.4 min`)
+- Tested moderate edge density (`p(none)=42%, p(+)=31%, p(-)=27%`, `N_val=300`) so all 3 planted motifs sit above 28.5b MDL.
+- On Seed 823, `D_ASE_AutoseedGraph` recovered the **negative forbidden 3-cycle (`A+B, B+C, C-A`, `w = -3.33`)** (`maxAUC: 0.689 -> 0.592`, `excessNLL: +1.182b -> +0.675b`, `MDL: 33,746b -> 33,643b`), while positive-only one-shot `C_AG` remained `0/3`.
+- Crucially, after Cycle 1 added the 1st-order `A-[+]->B` boost, the 2D adjacency image CNNs (`D1–D4`) dropped to `val_AUC = 0.517–0.549` even while tabular motif critics still detected `maxAUC = 0.68–0.71` — pinpointing the need for a **permutation-equivariant GNN discriminator** on dense graphs (recorded as Wall 5).
+
+### 11:56–12:00 UTC — Figure 5, Visual Audit & Report Finalization
+- Generated and visually audited `figures/fig5_phase2_autoseed_graph.png` (caught and fixed an apples-to-oranges Music neural-vs-max AUC comparison and label overlaps before finalizing).
+- Total cumulative local compute (Phase 1 + Phase 2): **~4.1 hours** on 1× RTX 3060 + 4 CPU threads. Zero purchased compute; `main` untouched.
