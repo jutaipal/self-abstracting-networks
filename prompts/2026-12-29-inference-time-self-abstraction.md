@@ -47,3 +47,17 @@
 - **Resulting commits:**
   - `asa-kraft-fluid-router`: `25ceac6` (Real-JASPAR2024 Epistatic `PWM500` Track A1 raw 128-bp DNA + Track A2 628-PWM scan + OOD ITSA + pure null; compiled C-core `autoseed_graph` Mozart & Haydn public-domain string quartets Track B + 10-corpus training null FWER + 100-movement ITSA null + composer attribution; 300-DPI 4-panel figure & F45 report; 9/9 pytest passing)
   - `main`: `eeffadc` (indexed complex Epistatic PWM500 & `autoseed_graph` music results in `README.md`)
+
+9. `2026-12-29T17:03:14Z`
+> In summary, does it work?
+
+10. `2026-12-29T17:06:41Z`
+> OK, should we update the repo?
+
+11. `2026-12-29T17:15:29Z`
+> OK, do it all
+
+- **Resulting commits:**
+  - `asa-kraft-fluid-router` & fast-forwarded `adversarial-self-abstractor`: `71a8911` (added native Bernoulli-BCE gating + `BinaryLogitFluidWrapper` / `BinaryBlackBoxLogitBridge` for binary `{0,1}` targets; 10/10 pytest passing; `Sahu GP5d` IID `Kraft_FluidConv` rose to `AUROC=0.5617` / `BCE=0.9823b` vs `0.5505` / `0.9898b` CNN with `0` null terms, and verified the exact `7.4b < 12.6b` Kraft detectability floor on low-GC OOD `GP5d`)
+  - `adversarial-self-extraction`: `e7bd2dc` (ported Problem-1 Anytime Telescoping Kraft Guard into `core/lifecycle.py` & `core/engine.py` with backward-compatible `gate_mode="kraft"|"fixed"` + `tests/test_kraft_mdl_gate.py`; 3/3 pytest passing)
+  - `main`: `8a99973` (updated `README.md` index with merged branch status & native BCE results)
