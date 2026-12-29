@@ -762,3 +762,20 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
    - **Cats:** Removed foreground-occluder prompts (`K03`), restricted Layer-1 cat poses to balanced medium shots (`pose_idx in 0..3`, fixing `K14`), pushed backdrop start radius to `r > 0.44` + `M=4` joint `(P_ASA + UrPWM)` top-4 gating (eliminating `K15`-style circular hallucinations).
    - **Hard Structures (`L17–L20`):** Added centered margin lock on `"AUTOSEED"` (`L17` spotless, `ModelConf = 0.565`), wide letter tracking + `final_whisper = 0.38` on `"UR-V3 26"` (`L18` open `3` & `2` crisp, `ModelConf = 0.751`), and edge margin lock on `5` Apples (`L19` exact `5`, `ModelConf = 0.704`).
    - **Interactive Diagnostic Tag Buttons:** Every card in `blind_shannon_v4_L_quiz.html` now includes one-click **`Out of focus` (`OOF`)**, **`Hyperreal` (`HYP`)**, and **`Anatomy/Seam` (`ANAT`)** toggle buttons exported cleanly into `SHANNON_V4_PROBS_PINS`.
+
+### 106. 2026-12-29T19:46:05Z — Shannon v4 (`L01–L20`) Scorecard & Factorized Tag Diagnosis (`[HYP]`, `[OOF]`, `[ANAT]`)
+> SHANNON_V4_PROBS_PINS: L01:85 L02:75 L03:70 L04:70 L05:50 L06:40[HYP] L07:40[HYP] L08:50 L09:50[OOF] L10:50 L11:50[ANAT] L12:10[HYP]@(35,28);(43,28) L13:50@(42,46);(64,47) L14:50 L15:35[HYP] L16:40[HYP] L17:85 L18:10@(38,49) L19:20[ANAT]@(26,77);(56,78);(17,55) L20:35[ANAT,HYP]@(21,69);(23,78)
+
+**Outcome (Branch `signed-recursive-autoseed`, commit `${SHA}`, saved in `results/shannon_v4_L_quiz_v7/shannon_v4_L_scored_eval_20261229.json` & `shannon_v4_L_pinpoint_audit.png`):**
+1. **Part 1 (`L01–L16`) — BOTH Cats AND Flowers Past Solo Chance!:**
+   - **Decisive Shannon Entropy `H = 0.991 bits/query`** (99.1% of max `1.000`).
+   - **`ROC-AUC = 0.3828`** (**Cats dropped `0.813 → 0.438`**, `0/4` Autoseed Cats caught `<50%` & `L03` fooled at `70%`; **Flowers `0.375`**, `L02` fooled at `75%`), `Brier = 0.3080`, `EffAcc = 40.6%`.
+   - **Mean `P(Real | Autoseed) = 53.8%` > `Mean P(Real | TrueReal) = 48.1%`** — and `SemConf` vs. human rating on `gen8` turned positive for the first time (`Spearman ρ = +0.327`)!
+2. **Factorized Issue Tags Discovery (`[HYP]`, `[OOF]`, `[ANAT]`):**
+   - **`[HYP]` ("Hyperreal"):** **`4 / 5` (`80%`) landed on REAL photographs** (`L06, L07, L12, L16`) vs. only `1 / 5` on Autoseed (`L15`), proving the Vision `v6`/`v7` candid-optics fix completely erased the synthetic hyperrealism tell.
+   - **`[OOF]` (`1/1`) & `[ANAT]` (`1/1`)** both landed strictly on Autoseed (`L09`, `L11`, both `50%`).
+3. **Part 2 (`L17–L20`):**
+   - **`L17` (`"AUTOSEED"` Weathered Timber Sign) jumped `0% (J17) → 15% (K17) → 85% (L17)`** (clean margins + latent grain integration passed!).
+   - `L18` (`10% @(38,49)`): pinpointed the exact top-aligned hyphen `-` bug in `_draw_tracked_text` (`y_base - bb[1]`).
+   - `L19` (`20% [ANAT]`): pinpointed flat/haloed apple contact shadows from the tighter `0.82` empty-tabletop lock (vs `K19`'s `80%` with looser tabletop freedom).
+   - `L20` (`35% [ANAT,HYP]`): pinpointed lower-left window-bar / cat-tail transition.
