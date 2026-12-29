@@ -1,0 +1,150 @@
+{
+  "part1_K": {
+    "roc_auc": 0.6094,
+    "auc_cats": 0.8125,
+    "auc_flowers": 0.5312,
+    "brier": 0.2397,
+    "eff_acc": 0.5625,
+    "strict_right": 6,
+    "ties": 6,
+    "auto_caught_of_8": 3,
+    "auto_fooled_of_8": 1,
+    "real_right_of_8": 3,
+    "real_flagged_of_8": 3,
+    "mean_p_real": 0.544,
+    "mean_p_auto": 0.444,
+    "decisive_shannon_bits": 0.971,
+    "sem_conf_rho_all16": -0.0015,
+    "sem_conf_rho_gen8": -0.4439
+  },
+  "part2_K17_K20": {
+    "mean_human_pct": 47.5,
+    "model_conf_rho": 0.4,
+    "items": {
+      "K17": {
+        "human_pct": 15,
+        "pins": [
+          [
+            2,
+            52
+          ]
+        ],
+        "task": "Text_AUTOSEED_Wood",
+        "n_free_steps": 1,
+        "lock_weight": 0.96,
+        "pixel_std": 0.1386,
+        "model_conf": 0.372
+      },
+      "K18": {
+        "human_pct": 20,
+        "pins": [
+          [
+            72,
+            51
+          ]
+        ],
+        "task": "Text_URV3_Steel",
+        "n_free_steps": 1,
+        "lock_weight": 0.97,
+        "pixel_std": 0.0539,
+        "model_conf": 0.68
+      },
+      "K19": {
+        "human_pct": 80,
+        "pins": [],
+        "task": "ExactCount_5Apples",
+        "n_free_steps": 2,
+        "lock_weight": 0.88,
+        "pixel_std": 0.109,
+        "model_conf": 0.459
+      },
+      "K20": {
+        "human_pct": 75,
+        "pins": [],
+        "task": "Window_Mullions_Cat",
+        "n_free_steps": 3,
+        "lock_weight": 0.84,
+        "pixel_std": 0.1129,
+        "model_conf": 0.447
+      }
+    }
+  },
+  "pins": {
+    "K01": [],
+    "K02": [
+      [
+        81,
+        30
+      ]
+    ],
+    "K03": [
+      [
+        37,
+        85
+      ]
+    ],
+    "K04": [
+      [
+        32,
+        59
+      ]
+    ],
+    "K05": [],
+    "K06": [],
+    "K07": [],
+    "K08": [],
+    "K09": [],
+    "K10": [],
+    "K11": [
+      [
+        15,
+        45
+      ]
+    ],
+    "K12": [],
+    "K13": [],
+    "K14": [
+      [
+        31,
+        32
+      ],
+      [
+        20,
+        48
+      ],
+      [
+        54,
+        85
+      ]
+    ],
+    "K15": [
+      [
+        65,
+        40
+      ],
+      [
+        52,
+        70
+      ],
+      [
+        45,
+        43
+      ]
+    ],
+    "K16": [],
+    "K17": [
+      [
+        2,
+        52
+      ]
+    ],
+    "K18": [
+      [
+        72,
+        51
+      ]
+    ],
+    "K19": [],
+    "K20": []
+  }
+}
