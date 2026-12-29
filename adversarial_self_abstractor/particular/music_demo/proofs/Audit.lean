@@ -25,3 +25,8 @@ open MusicKolmogorov.Wormhole
 #print axioms type2_xor_zero_marginal_nonzero_pair
 #print axioms rademacher_rare_positive_leverage_ratio
 #print axioms block_mdl_gate_dominates_per_feature_on_collective_tail
+#print axioms feature_keeper_pythagorean_decomposition
+#print axioms feature_keeper_shadow_cancellation
+#print axioms feature_keeper_independent_pair_zero_excess
+#print axioms feature_keeper_entropy_generativity_tradeoff
+#print axioms feature_keeper_stopping_certifies_indistinguishability

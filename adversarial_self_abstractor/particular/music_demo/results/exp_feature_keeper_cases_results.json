@@ -1,0 +1,128 @@
+{
+  "case1_epistasis": {
+    "selected": [
+      "x0",
+      "x3",
+      "x1",
+      "x2",
+      "x4*x5",
+      "x2*x3",
+      "x4",
+      "x5",
+      "x0*x4"
+    ],
+    "independent_pair_x0x1_cancelled": true,
+    "type1_x2x3_found": true,
+    "type2_xor_x4x5_found": true,
+    "noise_fps": 0,
+    "test_nll_bits": 6.7105,
+    "uniform_bits": 8.0,
+    "entropy_bits": 6.7271,
+    "rebuilt_moment_r": 0.9978,
+    "null_selected": 0,
+    "stop_reason": "feature_keeper_floor_at_layer_5"
+  },
+  "case2_real_dna_genomes": {
+    "phage_lambda": {
+      "length_bp": 48502,
+      "n_layers": 2,
+      "n_rules": 7,
+      "stop_reason": "val_mdl_floor_at_layer_3",
+      "base_test_bits_per_bp": 2.0029,
+      "fk_test_bits_per_bp": 1.9879,
+      "test_total_bits_saved": 109.4,
+      "entropy_bits_per_bp": 1.9638,
+      "rebuilt_dinuc_r": 0.5593,
+      "rebuilt_trinuc_r": 0.5584,
+      "rebuilt_24bp_verbatim_copy_rate": 0.0,
+      "shuffled_null_rules": 0,
+      "top_rules": [
+        "t-2=C->G",
+        "(t-1=T,t-2=C)->G",
+        "(t-1=A,t-2=T)->G",
+        "t-1=T->A",
+        "t-1=G->C",
+        "(t-1=T,t-2=T)->T",
+        "(t-1=T,t-3=G)->G"
+      ]
+    },
+    "phage_t7": {
+      "length_bp": 39937,
+      "n_layers": 4,
+      "n_rules": 14,
+      "stop_reason": "feature_keeper_floor_at_layer_5",
+      "base_test_bits_per_bp": 1.9978,
+      "fk_test_bits_per_bp": 1.9711,
+      "test_total_bits_saved": 159.8,
+      "entropy_bits_per_bp": 1.9646,
+      "rebuilt_dinuc_r": 0.8477,
+      "rebuilt_trinuc_r": 0.7466,
+      "rebuilt_24bp_verbatim_copy_rate": 0.0,
+      "shuffled_null_rules": 0,
+      "top_rules": [
+        "t-6=C->G",
+        "(t-1=C,t-2=G)->T",
+        "t-1=C->T",
+        "(t-1=C,t-3=C)->T",
+        "(t-1=G,t-2=G)->T",
+        "(t-1=A,t-2=T)->G",
+        "(t-1=A,t-2=A)->G",
+        "(t-1=T,t-3=G)->G"
+      ]
+    }
+  },
+  "case3_real_mozart_quartets": {
+    "n_layers": 12,
+    "n_rules": 48,
+    "stop_reason": "max_layers_reached",
+    "base_test_bits_per_note": 3.2137,
+    "fk_test_bits_per_note": 2.8054,
+    "test_total_bits_saved": 3338.7,
+    "entropy_bits_per_note": 2.8201,
+    "rebuilt_1gram_r": 0.9883,
+    "rebuilt_2gram_r": 0.944,
+    "rebuilt_12note_verbatim_copy_rate": 0.00115,
+    "shuffled_null_rules": 0,
+    "top_rules": [
+      "t-1=0->0",
+      "(t-1=0,t-2=0)->0",
+      "(t-1=0,t-4=0)->0",
+      "t-2=0->0",
+      "(t-1=-2,t-2=-2)->-1",
+      "(t-1=-2,t-2=-1)->-2",
+      "t-1=-5-->+5+",
+      "(t-1=+2,t-2=+2)->+1",
+      "t-1=-1->+1",
+      "(t-1=-1,t-4=+1)->+1"
+    ],
+    "most_individual_test_mvt": {
+      "mvt": "k157-02",
+      "excess_surprisal_b": 0.6302,
+      "nll_b": 3.6261
+    },
+    "most_typical_test_mvt": {
+      "mvt": "k589-03",
+      "excess_surprisal_b": -0.4497,
+      "nll_b": 2.419
+    }
+  },
+  "case4_supervised_yeast_bridge": {
+    "n_train": 4849,
+    "gc_base_r2": 0.3654,
+    "real_top_cmi_bits": 146.363,
+    "real_floor_bits": 14.895,
+    "real_accepted_motifs": [
+      "AAAAAA",
+      "GAAAAA",
+      "AAAAAT",
+      "CAAAAA",
+      "AAAAAC",
+      "CGAAAA",
+      "AAAATT",
+      "GCGCGA"
+    ],
+    "null_stopped": true,
+    "null_accepted_count": 0
+  },
+  "runtime_sec": 16.7
+}

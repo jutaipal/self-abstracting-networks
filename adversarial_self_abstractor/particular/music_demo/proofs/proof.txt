@@ -26,3 +26,9 @@ WormholeTheory.lean: OK (0 errors, 0 warnings, 0 sorry)
 'MusicKolmogorov.Wormhole.rademacher_rare_positive_leverage_ratio' depends on axioms: [propext, Quot.sound]
 'MusicKolmogorov.Wormhole.block_mdl_gate_dominates_per_feature_on_collective_tail' depends on axioms: [propext,
  Quot.sound]
+'MusicKolmogorov.Wormhole.feature_keeper_pythagorean_decomposition' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.feature_keeper_shadow_cancellation' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.feature_keeper_independent_pair_zero_excess' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.feature_keeper_entropy_generativity_tradeoff' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.feature_keeper_stopping_certifies_indistinguishability' depends on axioms: [propext,
+ Quot.sound]
