@@ -1,0 +1,190 @@
+{
+  "runtime_sec": 63.5,
+  "autoseed_graph_version": "0.1.7",
+  "n_blind_ratings": 68,
+  "loso_summary": {
+    "J1_ZeroShot_LowD": {
+      "spearman_all": 0.4031,
+      "p_spearman": 0.000654,
+      "auc_not_slop_all": 0.6586,
+      "auc_vis_all": 0.7989,
+      "per_series": {
+        "V1": {
+          "spearman": 0.791,
+          "auc_not_slop": 0.833,
+          "auc_vis": 0.88
+        },
+        "V2": {
+          "spearman": -0.005,
+          "auc_not_slop": 0.5,
+          "auc_vis": 0.75
+        },
+        "V3": {
+          "spearman": 0.352,
+          "auc_not_slop": 0.438,
+          "auc_vis": 0.664
+        }
+      }
+    },
+    "J12_ZeroShot_LowHigh": {
+      "spearman_all": 0.4636,
+      "p_spearman": 6.8e-05,
+      "auc_not_slop_all": 0.7072,
+      "auc_vis_all": 0.8254,
+      "per_series": {
+        "V1": {
+          "spearman": 0.741,
+          "auc_not_slop": 0.823,
+          "auc_vis": 0.827
+        },
+        "V2": {
+          "spearman": 0.167,
+          "auc_not_slop": 0.644,
+          "auc_vis": 0.818
+        },
+        "V3": {
+          "spearman": 0.47,
+          "auc_not_slop": 0.538,
+          "auc_vis": 0.765
+        }
+      }
+    },
+    "Monolithic_18D_L2": {
+      "spearman_all": 0.4146,
+      "p_spearman": 0.00044,
+      "auc_not_slop_all": 0.7072,
+      "auc_vis_all": 0.7315,
+      "per_series": {
+        "V1": {
+          "spearman": 0.371,
+          "auc_not_slop": 0.698,
+          "auc_vis": 0.787
+        },
+        "V2": {
+          "spearman": 0.562,
+          "auc_not_slop": 0.793,
+          "auc_vis": 0.909
+        },
+        "V3": {
+          "spearman": 0.434,
+          "auc_not_slop": 0.537,
+          "auc_vis": 0.681
+        }
+      }
+    },
+    "LayerCake_18D_NoHyp": {
+      "spearman_all": 0.0032,
+      "p_spearman": 0.979327,
+      "auc_not_slop_all": 0.5111,
+      "auc_vis_all": 0.4669,
+      "per_series": {
+        "V1": {
+          "spearman": 0.0,
+          "auc_not_slop": 0.5,
+          "auc_vis": 0.5
+        },
+        "V2": {
+          "spearman": 0.0,
+          "auc_not_slop": 0.5,
+          "auc_vis": 0.5
+        },
+        "V3": {
+          "spearman": 0.305,
+          "auc_not_slop": 0.462,
+          "auc_vis": 0.592
+        }
+      }
+    },
+    "LayerCake_18D_Hypersphere": {
+      "spearman_all": 0.0032,
+      "p_spearman": 0.979327,
+      "auc_not_slop_all": 0.5111,
+      "auc_vis_all": 0.4669,
+      "per_series": {
+        "V1": {
+          "spearman": 0.0,
+          "auc_not_slop": 0.5,
+          "auc_vis": 0.5
+        },
+        "V2": {
+          "spearman": 0.0,
+          "auc_not_slop": 0.5,
+          "auc_vis": 0.5
+        },
+        "V3": {
+          "spearman": 0.305,
+          "auc_not_slop": 0.462,
+          "auc_vis": 0.592
+        }
+      }
+    }
+  },
+  "fold_details": [
+    {
+      "held_out": "V1",
+      "reg_feats": [],
+      "reg_zeroed": 0,
+      "ns_feats": [],
+      "ns_zeroed": 0,
+      "vis_feats": [],
+      "vis_zeroed": 0
+    },
+    {
+      "held_out": "V2",
+      "reg_feats": [],
+      "reg_zeroed": 0,
+      "ns_feats": [],
+      "ns_zeroed": 0,
+      "vis_feats": [],
+      "vis_zeroed": 0
+    },
+    {
+      "held_out": "V3",
+      "reg_feats": [
+        [
+          "ur_taboo",
+          0.112
+        ]
+      ],
+      "reg_zeroed": 0,
+      "ns_feats": [
+        [
+          "ur_taboo",
+          0.7
+        ]
+      ],
+      "ns_zeroed": 0,
+      "vis_feats": [
+        [
+          "ur_taboo",
+          0.738
+        ]
+      ],
+      "vis_zeroed": 0
+    }
+  ],
+  "full_18d_reg": [
+    {
+      "feature": "ur_taboo",
+      "weight": 0.0653
+    },
+    {
+      "feature": "neon_slop_frac",
+      "weight": -0.0468
+    }
+  ],
+  "full_18d_not_slop": [],
+  "full_18d_vis": [],
+  "woodcut_apples": {
+    "layer_cake_rating_pct": 41.4,
+    "layer_cake_p_not_slop_pct": 69.1,
+    "layer_cake_p_vis_pct": 20.6
+  },
+  "regime_c_high_n_600d": {
+    "n_samples": 471,
+    "n_peeled_dyads": 4,
+    "hyp_zeroed": 0,
+    "stop_reason": "cmi_sampling_floor_at_layer_2",
+    "auc_vis_68": 0.295
+  }
+}
