@@ -1,0 +1,267 @@
+{
+  "overall": {
+    "n": 20,
+    "roc_auc": 0.77,
+    "brier": 0.2106,
+    "log_loss": 0.6723,
+    "strict_correct": 12,
+    "ties": 5,
+    "eff_acc": 0.725,
+    "mean_p_real": 0.73,
+    "mean_p_auto": 0.455
+  },
+  "per_domain": {
+    "cat": {
+      "auc": 0.8,
+      "brier": 0.1665,
+      "mean_p_real": 0.76,
+      "mean_p_auto": 0.34
+    },
+    "flower": {
+      "auc": 0.7,
+      "brier": 0.2547,
+      "mean_p_real": 0.7,
+      "mean_p_auto": 0.57
+    }
+  },
+  "items": [
+    {
+      "code": "W01",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.5,
+      "pins": [],
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    },
+    {
+      "code": "W02",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 0.0,
+      "pins": [
+        [
+          40,
+          42
+        ]
+      ],
+      "sq_err": 1.0,
+      "status": "SUSPECTED_REAL_AS_AUTO"
+    },
+    {
+      "code": "W03",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 1.0,
+      "pins": [],
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W04",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.35,
+      "pins": [
+        [
+          69,
+          76
+        ]
+      ],
+      "sq_err": 0.1225,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W05",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 1.0,
+      "pins": [],
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W06",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 1.0,
+      "pins": [],
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W07",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 1.0,
+      "pins": [],
+      "sq_err": 0.0,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W08",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.5,
+      "pins": [
+        [
+          14,
+          44
+        ]
+      ],
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    },
+    {
+      "code": "W09",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.3,
+      "pins": [
+        [
+          63,
+          22
+        ]
+      ],
+      "sq_err": 0.09,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W10",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.85,
+      "pins": [],
+      "sq_err": 0.7225,
+      "status": "FOOLED_AUTO_AS_REAL"
+    },
+    {
+      "code": "W11",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.35,
+      "pins": [
+        [
+          78,
+          21
+        ]
+      ],
+      "sq_err": 0.1225,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W12",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.5,
+      "pins": [
+        [
+          61,
+          31
+        ],
+        [
+          38,
+          90
+        ]
+      ],
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    },
+    {
+      "code": "W13",
+      "truth": "AUTOSEED",
+      "domain": "cat",
+      "p_real": 0.2,
+      "pins": [
+        [
+          65,
+          92
+        ],
+        [
+          20,
+          89
+        ]
+      ],
+      "sq_err": 0.04,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W14",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.8,
+      "pins": [],
+      "sq_err": 0.04,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W15",
+      "truth": "REAL",
+      "domain": "cat",
+      "p_real": 0.8,
+      "pins": [],
+      "sq_err": 0.04,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W16",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.85,
+      "pins": [],
+      "sq_err": 0.0225,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W17",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.5,
+      "pins": [
+        [
+          65,
+          8
+        ]
+      ],
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    },
+    {
+      "code": "W18",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.2,
+      "pins": [
+        [
+          18,
+          23
+        ]
+      ],
+      "sq_err": 0.64,
+      "status": "SUSPECTED_REAL_AS_AUTO"
+    },
+    {
+      "code": "W19",
+      "truth": "REAL",
+      "domain": "flower",
+      "p_real": 0.65,
+      "pins": [],
+      "sq_err": 0.1225,
+      "status": "CORRECT"
+    },
+    {
+      "code": "W20",
+      "truth": "AUTOSEED",
+      "domain": "flower",
+      "p_real": 0.5,
+      "pins": [
+        [
+          39,
+          52
+        ]
+      ],
+      "sq_err": 0.25,
+      "status": "UNSURE_50"
+    }
+  ]
+}
