@@ -451,6 +451,24 @@ class GraphMPNN2WL(nn.Module):
         return self.head(feat).squeeze(-1)
 
 
+class EnsembleGraphMPNN2WL(nn.Module):
+    """Level 6 (2D/Graph): 3-member permutation-equivariant 2-WL GNN ensemble (widths 40/48/56)
+    averaging logits across independent message-passing + triad-contraction heads to eliminate
+    single-run SGD variance on weaker second-wave graph motifs (shoulders & forbidden cycles)."""
+
+    def __init__(self, in_channels: int):
+        super().__init__()
+        self.members = nn.ModuleList([
+            GraphMPNN2WL(in_channels, hidden=40),
+            GraphMPNN2WL(in_channels, hidden=48),
+            GraphMPNN2WL(in_channels, hidden=56),
+        ])
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        outs = [m(x) for m in self.members]
+        return sum(outs) / float(len(outs))
+
+
 DISCRIMINATOR_LADDER_1D = [
     ("D0_LinearBag", lambda c, sp: LinearBagCritic(c)),
     ("D1_LocalCNN1D", lambda c, sp: LocalCNN1D(c)),
@@ -466,6 +484,7 @@ DISCRIMINATOR_LADDER_2D = [
     ("D3_PatchTransformer2D", lambda c, sp: PatchTransformer2D(c)),
     ("D4_MultiScaleHybrid2D", lambda c, sp: MultiScaleHybrid2D(c)),
     ("D5_GraphMPNN2WL", lambda c, sp: GraphMPNN2WL(c)),
+    ("D6_EnsembleGraphMPNN2WL", lambda c, sp: EnsembleGraphMPNN2WL(c)),
 ]
 
 
