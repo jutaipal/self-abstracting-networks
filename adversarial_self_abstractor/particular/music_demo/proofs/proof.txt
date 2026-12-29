@@ -1,0 +1,22 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+--- Compiling WormholeTheory.lean (-DwarningAsError=true) ---
+WormholeTheory.lean: OK (0 errors, 0 warnings, 0 sorry)
+--- Axiom Audit (Audit.lean) ---
+'MusicKolmogorov.Wormhole.ReachBelow.start_le' does not depend on any axioms
+'MusicKolmogorov.Wormhole.ReachBelow.end_le' does not depend on any axioms
+'MusicKolmogorov.Wormhole.ReachBelow.mono' does not depend on any axioms
+'MusicKolmogorov.Wormhole.ReachBelow.trans' does not depend on any axioms
+'MusicKolmogorov.Wormhole.local_min_strictly_trapped' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.local_min_barrier_lower_bound' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.shortcut_pricing_wall' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.wormhole_type1_sea_level_submersion' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.wormhole_type1_reaches_old_global' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.wormhole_type2_pure_cushion' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.rival_pair_is_hamming1_trap' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.cubeAdj_flipAt' depends on axioms: [propext]
+'MusicKolmogorov.Wormhole.separable_orthogonal_unimodal' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.k_rival_pairs_all_nonzero_trapped' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.compositional_barrier_reduction' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.compositional_annihilates_trap' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.convex_residual_still_has_mdl_wall' depends on axioms: [propext, Quot.sound]
+'MusicKolmogorov.Wormhole.edge_only_stat_zero_excess' depends on axioms: [propext]

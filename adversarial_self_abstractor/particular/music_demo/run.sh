@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+bash proofs/verify_lean.sh
 python3 common.py
 python3 exp1_feature_lattice.py
 python3 exp2_motif_dictionary.py

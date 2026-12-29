@@ -128,7 +128,17 @@ Selected top-excess `autoseed_graph` peaks + calibrated shoulders (strictly on T
 - **Beats both controls and hand-crafted laws:** Automated Dyadic Ur-Autoseed v3 (`B2`) beats Local-1hop by **+366.5 b (Mozart) / +1,518.5 b (Haydn)**, beats matched random dyadic motifs by **18× (Mozart) / 9.4× (Haydn)**, beats our hand-crafted Exp 5A physics laws (`+280.4 b / +321.5 b`) and nested basis (`+778.8 b`) on untouched Test quartets, collapses **100%** of original barriers (`1/1` Mozart, `7/7` Haydn) to **0.0 bits**, and drops total trapped LMs on Haydn from **7 → 3**.
 - **Transparency note:** Under strict max-statistic FWER at `n_null=25`, `FWER_sig=0`, so rule ranking came from `autoseed_graph`'s positive-excess peaks + calibrated shoulders (which still beat matched random observed dyadic motifs by 9.4–18× on untouched Test).
 
-## 4. Open Theory & Engineering Notes
+## 4. Machine-Checked Lean 4 Wormhole & Reparameterization Proofs (`proofs/`)
+
+Code: [`proofs/WormholeTheory.lean`](proofs/WormholeTheory.lean) · Axiom audit: [`proofs/Audit.lean`](proofs/Audit.lean) · Verified output: [`proofs/proof.txt`](proofs/proof.txt) · Script: [`proofs/verify_lean.sh`](proofs/verify_lean.sh)
+
+All **18 theorems** compile in pure Lean 4 (`v4.16.0`, `-DwarningAsError=true`, **0 external packages, 0 errors, 0 warnings, 0 `sorry`**, constructive axioms `[propext, Quot.sound]` only — not even `Classical.choice`!):
+- **Sublevel-set $\mathrm{PH}_0$ barriers:** `local_min_strictly_trapped`, `local_min_barrier_lower_bound`, `rival_pair_is_hamming1_trap`.
+- **Discrete Wormhole Theorems:** `shortcut_pricing_wall` (explaining our 1,291-bit SVD negative control), `wormhole_type1_sea_level_submersion` & `wormhole_type1_reaches_old_global` (explaining 0.0-bit barrier collapse in Exp 5A & Exp 6), `wormhole_type2_pure_cushion` (explaining 30-bit `W_harm_inertia` / 26-bit `W_dur_inertia` barrier cuts with zero endpoint gain).
+- **Rival traps vs. orthogonal unimodality:** `k_rival_pairs_all_nonzero_trapped` ($2^k - 1 = 7$ traps at $k=3$, matching Haydn), `separable_orthogonal_unimodal` (explaining `W3_nested_orthogonal` eliminating all traps `1→0` and `7→0`).
+- **Compositional dictionaries, homotopy walls & null exchangeability:** `compositional_barrier_reduction`, `compositional_annihilates_trap`, `convex_residual_still_has_mdl_wall` (`W4`), and `edge_only_stat_zero_excess` (proving our Exp 6 `permuted_labels` edge-content invariance finding).
+
+## 5. Open Theory & Engineering Notes
 
 - **Formal proofs of wormhole algorithms (Lean 4, not symmetric HoTT):** Compression barriers are *intensional, directed, and quantitative* sublevel-set $\pi_0$ obstructions of $L(a)=m(a)+r(a)$—not extensional equivalences erased by Univalence. Future Lean 4 proofs should formalize (1) the **Discrete Wormhole Theorem** (necessary & sufficient entry + cushion inequalities for an added feature $W$ to merge sublevel-set $\mathrm{PH}_0$ components to barrier $0$), (2) the **Nested Orthogonal Reparameterization Theorem** (exact elimination of rival-table substitution traps), and (3) soundness of weighted directed rewrite / staging algorithms via Lawvere quasi-metrics and discrete Morse merge trees.
 - **Ur-Autoseed gapped-edge upgrade:** In `autoseed-graph-ur-autoseed`, the continuous Graph-PWM readout already spans multi-hop `reach` with absent-edge wildcards, while discrete discovery (`build_discrete_dense_graph`, `k_near=4`) is restricted to 1-hop local neighbors. Adding typed multi-hop/gapped skip edges (`Δ = 1, 2, 4` in music; 2–3-hop radial bins in vision) with invariant relational edge labels and additive soft readout—rather than exclusive gapped tiling—captures ornamented skeletons (`+113.9 b`, `42 b → 0 b`) without introducing new tiling traps.
