@@ -235,3 +235,19 @@ Tested the sell-out vs. visionary vector theory empirically on real music (`visi
    - Simply inverting `z_early - 1.35 * v_sell` lands on **extreme caricature along the same 1D axis** (`Inverted Metallica → Impetigo [grindcore] / Imperialist [black-metal]`; `Inverted Bring Me The Horizon → Angelmaker [black-metal] / The Acacia Strain [death-metal]`).
    - By contrast, canonical **Visionary Leaps** (`The Beatles [Early→SgtPepper/AbbeyRoad]`, `Radiohead [Bends→OKC/InRainbows]`, `Arctic Monkeys [AM→TBHC/TheCar]`, `Pink Floyd [Early→DarkSide/WYWH]`) are **anti-sell-out on the commercial cliché axes** (`Dance -0.19` vs `+0.50`, `Valence -0.35` vs `+0.24`, `Instr +0.33` vs `-0.23`), **plunge out of commercial hit density** (`Δ log p_hit = -8.19, -6.53, -0.89, -0.66`), AND **open orthogonal new axes** (`Acoust +0.43, Instr +0.33, Tempo +0.39, Dur +0.31`) — yielding **`cos(v_sell_mean, v_vis_mean) = -0.040` (`92°` orthogonal!)**.
 3. **General Visionary Vector & Playable WAV Demonstration:** Synthesized 4 stereo WAV tracks from the same core motif (`01_Original_Motif.wav`, `02_SoldOut_Plus_Vsell.wav`, `03_AntiSellOut_Minus_Vsell.wav`, `04_General_Visionary_Vector.wav`).
+
+
+---
+
+## Stage 13: First-Generation Genre-Birth Shockwaves (114 Spotify Genres) & SAN Intentional-Mistake Wormholes
+
+### Stage 13B — First-Generation Genre-Birth Shockwaves (`visionary_creativity/run_stage13b_genre_birth_shockwaves.py`)
+Audited **14 historical Parent $\to$ Child genre-birth shockwaves** (*Blues $\to$ Rock & Roll*, *Rock & Roll $\to$ Hard Rock $\to$ Heavy Metal $\to$ Death/Black Metal*, *Garage $\to$ Punk $\to$ Hardcore*, *Funk/Soul $\to$ Hip-Hop/Rap*, *Disco $\to$ Chicago House $\to$ Detroit Techno*, *Breakbeat $\to$ Drum & Bass*, *Synth-Pop $\to$ Industrial*, *Blues $\to$ Jazz*):
+- **Direction Already Present in Parent:** Mean alignment with parent's own extreme boundary outliers (`top-10%` rays) = **`+0.654`** (`14/14` positive; up to **`+0.91`** for *House $\to$ Detroit Techno* and **`+0.88`** for *Disco $\to$ Chicago House*); mean parent `PC1–2` capture = **`0.554`** (vs. `0.447` isotropic chance; reaching `0.82–0.97` on *Heavy Metal, Punk, Rap, Techno, Industrial, Jazz*!).
+- **Sparse Radical Overshoot Past the Edge:** Mean overshoot = **`1.43σ`** past parent mean (`2.45σ` Hard Rock, `2.22σ` Black Metal, `2.17σ` Chicago House, `1.78σ` Hardcore), with **`66.2%` of total jump energy concentrated in just the top 2 knobs** (`79%` Hardcore, `78%` Detroit Techno, `77%` Chicago House, `72%` Rock & Roll), breaking outward into lower global density (`mean Δ log p = -0.74 nats`, `mean cos(HitCentroid) = -0.145` vs. Sell-Out `+0.778`!).
+- **Constructive Unborn 2030s Breakouts:** Identified 3 empty high-energy frontier corners (`d = 2.80` from nearest existing genre, `d_Hit = 4.26–4.43`) and synthesized 2 high-impact non-mellowing stereo WAV prototypes (`01_Unborn_HyperAcoustic_Thrash_11_8.wav`, `02_Unborn_SpeechSymphonic_Industrial.wav`).
+
+### Stage 13A — SAN Intentional-Mistake Wormholes (`visionary_creativity/run_stage13a_san_intentional_mistake_wormholes.py`)
+Tested **Over-Abstraction Shock + Committed Mis-Abstraction + `J19` Parallel Layer-Collision Bridge** (`(1-t)F + t G_mad`) with generous exploration slack (end-result focus):
+- **Trap 1 (Shared Bilinear + Sparse Residuals, 8 seeds):** `Dense = 4.267`, `Conservative Greedy-WS = 4.213` $\to$ **`Intentional-Mistake Wormhole = 0.445` (`-89.4%` error drop — `9.5×` lower OOD RMSE, `468 → 52` params, `8/8` seeds!)**.
+- **Trap 2 (Hidden Rotated Nonlinear Symmetry, 6 seeds):** `NaiveShared` (mis-abstraction *without* alignment) fails (`4.102`), `Indep = 3.359`, `6× Restarts = 3.189` $\to$ **`Intentional-Mistake Wormhole = 3.132`** (wins `4/6` seeds by up to `18%`, e.g. `2.45 vs 2.98`, while showing honestly that non-convex $SO(8)$ rotation alignment still hits a saddle on 1/6 seeds).
