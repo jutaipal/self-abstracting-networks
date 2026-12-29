@@ -3,3 +3,896 @@ nohup: ignoring input
 === EXP 1A: DELIBERATELY OMITTED MECHANISM DISCOVERY PROOF ===
 /opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=4 L(M)=97.0b val_NLL=52.402b val_MDL=15817.7b
+[ASE:synth_recursive_grammar] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.978 (nc=0.493) | ops=[emerge_neg] | rules=5 L(M)=120.3b val_NLL=45.371b MDL=13731.8b (5.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.533 (nc=0.515) | ops=[emerge_neg] | rules=6 L(M)=138.1b val_NLL=45.241b MDL=13710.3b (8.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 3/6 | D4_PairwiseHybrid1D val_AUC=0.541 (nc=0.454) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=6 L(M)=138.1b val_NLL=45.241b MDL=13710.3b (6.8s)
+[ASE:synth_recursive_grammar] Cycle 4/6 | D4_PairwiseHybrid1D val_AUC=0.492 (nc=0.473) | ops=[none] | rules=6 L(M)=138.1b val_NLL=45.241b MDL=13710.3b (5.6s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=101] omitted=['bal_match_top_0x1_2x3', 'ngram_4_4_to_4'] -> recovered=['ngram_4_4_to_4'] (50%) | fresh_max_AUC: 0.981 -> 0.541 | test_NLL: 52.451 -> 44.830
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=4 L(M)=97.0b val_NLL=52.524b val_MDL=15854.1b
+[ASE:synth_recursive_grammar] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.968 (nc=0.468) | ops=[emerge_neg] | rules=5 L(M)=120.3b val_NLL=44.679b MDL=13523.9b (6.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.521 (nc=0.474) | ops=[emerge_neg] | rules=6 L(M)=138.1b val_NLL=44.549b MDL=13502.8b (15.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 3/6 | D2_DilatedResNet1D val_AUC=0.522 (nc=0.513) [ESCALATED->D2_DilatedResNet1D] | ops=[none] | rules=6 L(M)=138.1b val_NLL=44.549b MDL=13502.8b (9.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 4/6 | D3_TransformerConv1D val_AUC=0.511 (nc=0.533) | ops=[none] | rules=6 L(M)=138.1b val_NLL=44.549b MDL=13502.8b (6.1s)
+[ASE:synth_recursive_grammar] Cycle 5/6 | D4_PairwiseHybrid1D val_AUC=0.495 (nc=0.541) | ops=[none] | rules=6 L(M)=138.1b val_NLL=44.549b MDL=13502.8b (5.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=102] omitted=['bal_match_top_0x1_2x3', 'ngram_4_4_to_4'] -> recovered=['ngram_4_4_to_4'] (50%) | fresh_max_AUC: 0.985 -> 0.532 | test_NLL: 52.825 -> 44.887
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=4 L(M)=97.0b val_NLL=52.628b val_MDL=15885.3b
+[ASE:synth_recursive_grammar] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.973 (nc=0.432) | ops=[emerge_neg] | rules=5 L(M)=120.3b val_NLL=45.171b MDL=13671.6b (6.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 2/6 | D4_PairwiseHybrid1D val_AUC=0.556 (nc=0.486) [ESCALATED->D4_PairwiseHybrid1D] | ops=[emerge_neg] | rules=6 L(M)=138.1b val_NLL=45.008b MDL=13640.4b (10.8s)
+[ASE:synth_recursive_grammar] Cycle 3/6 | D4_PairwiseHybrid1D val_AUC=0.503 (nc=0.552) | ops=[none] | rules=6 L(M)=138.1b val_NLL=45.008b MDL=13640.4b (7.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=103] omitted=['bal_match_top_0x1_2x3', 'ngram_4_4_to_4'] -> recovered=['ngram_4_4_to_4'] (50%) | fresh_max_AUC: 0.978 -> 0.503 | test_NLL: 52.376 -> 44.621
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=5 L(M)=91.0b val_NLL=26.653b val_MDL=8086.8b
+[ASE:synth_cellular_automaton] Cycle 1/6 | D1_LocalCNN2D val_AUC=0.897 (nc=0.517) | ops=[emerge_neg; specialise] | rules=7 L(M)=125.0b val_NLL=22.732b MDL=6944.5b (15.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 2/6 | D1_LocalCNN2D val_AUC=0.524 (nc=0.503) | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.732b MDL=6944.5b (22.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 3/6 | D4_MultiScaleHybrid2D val_AUC=0.525 (nc=0.482) [ESCALATED->D4_MultiScaleHybrid2D] | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.732b MDL=6944.5b (25.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=101] omitted=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] -> recovered=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] (100%) | fresh_max_AUC: 0.883 -> 0.539 | test_NLL: 26.600 -> 22.609
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=5 L(M)=91.0b val_NLL=26.594b val_MDL=8069.2b
+[ASE:synth_cellular_automaton] Cycle 1/6 | D1_LocalCNN2D val_AUC=0.867 (nc=0.494) | ops=[emerge_neg; specialise] | rules=7 L(M)=125.0b val_NLL=22.851b MDL=6980.3b (12.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 2/6 | D3_PatchTransformer2D val_AUC=0.530 (nc=0.509) [ESCALATED->D3_PatchTransformer2D] | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.851b MDL=6980.3b (11.2s)
+[ASE:synth_cellular_automaton] Cycle 3/6 | D4_MultiScaleHybrid2D val_AUC=0.494 (nc=0.488) | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.851b MDL=6980.3b (12.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=102] omitted=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] -> recovered=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] (100%) | fresh_max_AUC: 0.869 -> 0.539 | test_NLL: 26.868 -> 22.820
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=5 L(M)=91.0b val_NLL=26.632b val_MDL=8080.7b
+[ASE:synth_cellular_automaton] Cycle 1/6 | D1_LocalCNN2D val_AUC=0.891 (nc=0.513) | ops=[emerge_neg; specialise] | rules=7 L(M)=125.0b val_NLL=22.824b MDL=6972.1b (11.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 2/6 | D1_LocalCNN2D val_AUC=0.509 (nc=0.513) | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.824b MDL=6972.1b (16.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 3/6 | D3_PatchTransformer2D val_AUC=0.515 (nc=0.512) [ESCALATED->D3_PatchTransformer2D] | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.824b MDL=6972.1b (12.8s)
+[ASE:synth_cellular_automaton] Cycle 4/6 | D4_MultiScaleHybrid2D val_AUC=0.467 (nc=0.548) | ops=[none] | rules=7 L(M)=125.0b val_NLL=22.824b MDL=6972.1b (12.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=103] omitted=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] -> recovered=['ca_110_to_1', 'caexc_ca_110_to_1_dt2_dc0_v1_to_0'] (100%) | fresh_max_AUC: 0.892 -> 0.507 | test_NLL: 27.050 -> 23.301
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=4 L(M)=87.0b val_NLL=38.068b val_MDL=11507.5b
+[ASE:synth_interacting_dynamics] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.833 (nc=0.515) | ops=[emerge; emerge_neg] | rules=6 L(M)=125.0b val_NLL=34.668b MDL=10525.5b (6.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.524 (nc=0.544) | ops=[none] | rules=6 L(M)=125.0b val_NLL=34.668b MDL=10525.5b (9.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 3/6 | D2_DilatedResNet1D val_AUC=0.536 (nc=0.482) | ops=[none] | rules=6 L(M)=125.0b val_NLL=34.668b MDL=10525.5b (12.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 4/6 | D3_TransformerConv1D val_AUC=0.525 (nc=0.514) | ops=[none] | rules=6 L(M)=125.0b val_NLL=34.668b MDL=10525.5b (9.8s)
+[ASE:synth_interacting_dynamics] Cycle 5/6 | D4_PairwiseHybrid1D val_AUC=0.479 (nc=0.495) | ops=[none] | rules=6 L(M)=125.0b val_NLL=34.668b MDL=10525.5b (8.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=101] omitted=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] -> recovered=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] (100%) | fresh_max_AUC: 0.817 -> 0.514 | test_NLL: 38.659 -> 35.215
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=4 L(M)=87.0b val_NLL=38.198b val_MDL=11546.5b
+[ASE:synth_interacting_dynamics] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.868 (nc=0.441) | ops=[emerge; emerge_neg] | rules=6 L(M)=125.0b val_NLL=35.026b MDL=10632.9b (8.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.510 (nc=0.525) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.026b MDL=10632.9b (18.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 3/6 | D2_DilatedResNet1D val_AUC=0.507 (nc=0.479) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.026b MDL=10632.9b (19.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 4/6 | D3_TransformerConv1D val_AUC=0.520 (nc=0.568) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.026b MDL=10632.9b (17.8s)
+[ASE:synth_interacting_dynamics] Cycle 5/6 | D4_PairwiseHybrid1D val_AUC=0.510 (nc=0.539) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.026b MDL=10632.9b (12.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=102] omitted=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] -> recovered=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] (100%) | fresh_max_AUC: 0.816 -> 0.526 | test_NLL: 38.664 -> 35.440
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=4 L(M)=87.0b val_NLL=38.726b val_MDL=11704.9b
+[ASE:synth_interacting_dynamics] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.878 (nc=0.471) | ops=[emerge; emerge_neg] | rules=6 L(M)=125.0b val_NLL=35.377b MDL=10738.0b (7.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 2/6 | D2_DilatedResNet1D val_AUC=0.560 (nc=0.506) [ESCALATED->D2_DilatedResNet1D] | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.377b MDL=10738.0b (12.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 3/6 | D3_TransformerConv1D val_AUC=0.528 (nc=0.484) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.377b MDL=10738.0b (12.3s)
+[ASE:synth_interacting_dynamics] Cycle 4/6 | D4_PairwiseHybrid1D val_AUC=0.494 (nc=0.555) | ops=[none] | rules=6 L(M)=125.0b val_NLL=35.377b MDL=10738.0b (15.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=103] omitted=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] -> recovered=['agent_off3_s3_self-1_to_0', 'agent_off1_s3_self3_to_1'] (100%) | fresh_max_AUC: 0.767 -> 0.538 | test_NLL: 38.007 -> 34.605
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=3 L(M)=78.0b val_NLL=61.405b val_MDL=18499.4b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.926 (nc=0.507) | ops=[emerge; emerge] | rules=5 L(M)=115.4b val_NLL=58.279b MDL=17599.3b (7.4s)
+[ASE:synth_hierarchical_rare_exception] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.597 (nc=0.437) | ops=[none] | rules=5 L(M)=115.4b val_NLL=58.279b MDL=17599.3b (12.0s)
+[ASE:synth_hierarchical_rare_exception] Cycle 3/6 | D2_DilatedResNet1D val_AUC=0.634 (nc=0.528) | ops=[specialise; disappear] | rules=5 L(M)=119.6b val_NLL=57.737b MDL=17440.8b (13.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 4/6 | D2_DilatedResNet1D val_AUC=0.500 (nc=0.528) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.737b MDL=17440.8b (11.7s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 5/6 | D3_TransformerConv1D val_AUC=0.521 (nc=0.544) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.737b MDL=17440.8b (14.3s)
+[ASE:synth_hierarchical_rare_exception] Cycle 6/6 | D4_PairwiseHybrid1D val_AUC=0.481 (nc=0.455) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.737b MDL=17440.8b (10.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=101] omitted=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] -> recovered=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] (100%) | fresh_max_AUC: 0.885 -> 0.504 | test_NLL: 61.758 -> 58.146
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=3 L(M)=78.0b val_NLL=61.752b val_MDL=18603.7b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.899 (nc=0.438) | ops=[emerge; emerge] | rules=5 L(M)=115.4b val_NLL=58.526b MDL=17673.4b (7.4s)
+[ASE:synth_hierarchical_rare_exception] Cycle 2/6 | D1_LocalCNN1D val_AUC=0.645 (nc=0.466) | ops=[specialise; disappear] | rules=5 L(M)=119.6b val_NLL=57.913b MDL=17493.5b (12.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 3/6 | D2_DilatedResNet1D val_AUC=0.525 (nc=0.451) [ESCALATED->D2_DilatedResNet1D] | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.913b MDL=17493.5b (9.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 4/6 | D3_TransformerConv1D val_AUC=0.498 (nc=0.463) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.913b MDL=17493.5b (6.9s)
+[ASE:synth_hierarchical_rare_exception] Cycle 5/6 | D4_PairwiseHybrid1D val_AUC=0.500 (nc=0.500) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.913b MDL=17493.5b (9.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=102] omitted=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] -> recovered=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] (100%) | fresh_max_AUC: 0.890 -> 0.512 | test_NLL: 61.760 -> 57.792
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=3 L(M)=78.0b val_NLL=61.252b val_MDL=18453.5b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/6 | D1_LocalCNN1D val_AUC=0.920 (nc=0.485) | ops=[emerge; emerge; specialise; disappear] | rules=5 L(M)=119.6b val_NLL=57.324b MDL=17316.9b (9.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 2/6 | D3_TransformerConv1D val_AUC=0.544 (nc=0.487) [ESCALATED->D3_TransformerConv1D] | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.324b MDL=17316.9b (11.6s)
+[ASE:synth_hierarchical_rare_exception] Cycle 3/6 | D4_PairwiseHybrid1D val_AUC=0.510 (nc=0.495) | ops=[none] | rules=5 L(M)=119.6b val_NLL=57.324b MDL=17316.9b (8.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=103] omitted=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] -> recovered=['lag4_4_to_0', 'exc_ngram_0_1_to_2_lag4_3_to_4'] (100%) | fresh_max_AUC: 0.883 -> 0.534 | test_NLL: 61.592 -> 57.985
+
+=== EXP 1B: FULL FROM-SCRATCH A/B/C/D/E SYNTHETIC BENCHMARK ===
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=201] Disc power check: neg_ctrl_max_AUC=0.527, defective_max_AUC=0.998, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=0 L(M)=41.0b val_NLL=61.465b val_MDL=18480.5b
+[ASE:synth_recursive_grammar] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.989 (nc=0.498) | ops=[emerge; emerge; emerge_neg] | rules=3 L(M)=102.8b val_NLL=48.610b MDL=14685.9b (3.5s)
+[ASE:synth_recursive_grammar] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.886 (nc=0.481) | ops=[emerge; emerge] | rules=5 L(M)=146.9b val_NLL=45.022b MDL=13653.5b (7.3s)
+[ASE:synth_recursive_grammar] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.544 (nc=0.579) | ops=[emerge_neg] | rules=6 L(M)=164.7b val_NLL=44.875b MDL=13627.2b (7.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 4/8 | D4_PairwiseHybrid1D val_AUC=0.493 (nc=0.544) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=6 L(M)=164.7b val_NLL=44.875b MDL=13627.2b (11.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.990 neuralAUC=0.983 | NLL=58.227 (gap=+13.198) | MDL=23423b (L=132b) | F1=0.17 (rec=0.17, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.988 neuralAUC=0.970 | NLL=57.482 (gap=+12.453) | MDL=23219b (L=226b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.996 neuralAUC=0.992 | NLL=60.344 (gap=+15.315) | MDL=24489b (L=351b) | F1=0.09 (rec=0.17, rare=0.50)
+    D (D_ASE              ) | maxAUC=0.507 neuralAUC=0.489 | NLL=45.040 (gap=+0.011) | MDL=18181b (L=165b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.867 neuralAUC=0.679 | NLL=50.644 (gap=+5.615) | MDL=576338b (L=556080b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=202] Disc power check: neg_ctrl_max_AUC=0.519, defective_max_AUC=0.997, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=0 L(M)=41.0b val_NLL=61.569b val_MDL=18511.6b
+[ASE:synth_recursive_grammar] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.996 (nc=0.477) | ops=[emerge; emerge; emerge] | rules=3 L(M)=102.8b val_NLL=47.678b MDL=14406.3b (2.8s)
+[ASE:synth_recursive_grammar] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.839 (nc=0.445) | ops=[emerge; emerge_neg; emerge_neg] | rules=6 L(M)=164.7b val_NLL=45.283b MDL=13749.7b (5.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 3/8 | D3_TransformerConv1D val_AUC=0.534 (nc=0.511) [ESCALATED->D3_TransformerConv1D] | ops=[none] | rules=6 L(M)=164.7b val_NLL=45.283b MDL=13749.7b (8.9s)
+[ASE:synth_recursive_grammar] Cycle 4/8 | D4_PairwiseHybrid1D val_AUC=0.516 (nc=0.458) | ops=[none] | rules=6 L(M)=164.7b val_NLL=45.283b MDL=13749.7b (8.6s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.994 neuralAUC=0.981 | NLL=57.970 (gap=+13.128) | MDL=23320b (L=132b) | F1=0.17 (rec=0.17, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.996 neuralAUC=0.981 | NLL=57.247 (gap=+12.404) | MDL=23125b (L=226b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.997 neuralAUC=0.986 | NLL=60.181 (gap=+15.338) | MDL=24423b (L=351b) | F1=0.09 (rec=0.17, rare=0.50)
+    D (D_ASE              ) | maxAUC=0.509 neuralAUC=0.509 | NLL=44.850 (gap=+0.007) | MDL=18105b (L=165b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.842 neuralAUC=0.724 | NLL=50.653 (gap=+5.811) | MDL=576341b (L=556080b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [recursive_grammar seed=203] Disc power check: neg_ctrl_max_AUC=0.540, defective_max_AUC=0.999, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Init | rules=0 L(M)=41.0b val_NLL=61.531b val_MDL=18500.4b
+[ASE:synth_recursive_grammar] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.994 (nc=0.565) | ops=[emerge; emerge; emerge] | rules=3 L(M)=102.8b val_NLL=47.251b MDL=14278.0b (4.5s)
+[ASE:synth_recursive_grammar] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.854 (nc=0.454) | ops=[emerge; emerge_neg; emerge_neg] | rules=6 L(M)=164.7b val_NLL=44.880b MDL=13628.7b (7.3s)
+[ASE:synth_recursive_grammar] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.542 (nc=0.536) | ops=[none] | rules=6 L(M)=164.7b val_NLL=44.880b MDL=13628.7b (8.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 4/8 | D2_DilatedResNet1D val_AUC=0.514 (nc=0.464) | ops=[none] | rules=6 L(M)=164.7b val_NLL=44.880b MDL=13628.7b (11.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_recursive_grammar] Cycle 5/8 | D4_PairwiseHybrid1D val_AUC=0.528 (nc=0.511) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=6 L(M)=164.7b val_NLL=44.880b MDL=13628.7b (9.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.995 neuralAUC=0.980 | NLL=58.115 (gap=+12.941) | MDL=23378b (L=132b) | F1=0.17 (rec=0.17, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.989 neuralAUC=0.974 | NLL=57.354 (gap=+12.180) | MDL=23167b (L=226b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.998 neuralAUC=0.987 | NLL=60.123 (gap=+14.949) | MDL=24403b (L=354b) | F1=0.09 (rec=0.17, rare=0.50)
+    D (D_ASE              ) | maxAUC=0.532 neuralAUC=0.532 | NLL=45.184 (gap=+0.010) | MDL=18238b (L=165b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.835 neuralAUC=0.702 | NLL=50.479 (gap=+5.305) | MDL=576272b (L=556080b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=201] Disc power check: neg_ctrl_max_AUC=0.533, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=0 L(M)=21.0b val_NLL=47.995b val_MDL=14419.5b
+[ASE:synth_cellular_automaton] Cycle 1/8 | D1_LocalCNN2D val_AUC=0.999 (nc=0.509) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=3 L(M)=73.2b val_NLL=40.940b MDL=12355.3b (6.1s)
+[ASE:synth_cellular_automaton] Cycle 2/8 | D1_LocalCNN2D val_AUC=0.996 (nc=0.520) | ops=[emerge; emerge_neg; emerge_neg] | rules=6 L(M)=118.2b val_NLL=29.816b MDL=9062.9b (9.1s)
+[ASE:synth_cellular_automaton] Cycle 3/8 | D1_LocalCNN2D val_AUC=0.928 (nc=0.504) | ops=[emerge_neg; emerge; disappear; disappear] | rules=6 L(M)=111.0b val_NLL=27.042b MDL=8223.6b (18.6s)
+[ASE:synth_cellular_automaton] Cycle 4/8 | D1_LocalCNN2D val_AUC=0.852 (nc=0.498) | ops=[emerge; specialise; disappear] | rules=7 L(M)=130.0b val_NLL=25.153b MDL=7675.9b (18.6s)
+[ASE:synth_cellular_automaton] Cycle 5/8 | D1_LocalCNN2D val_AUC=0.801 (nc=0.505) | ops=[none] | rules=7 L(M)=130.0b val_NLL=25.153b MDL=7675.9b (21.5s)
+[ASE:synth_cellular_automaton] Cycle 6/8 | D2_DilatedResNet2D val_AUC=0.849 (nc=0.523) | ops=[none] | rules=7 L(M)=130.0b val_NLL=25.153b MDL=7675.9b (24.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 7/8 | D3_PatchTransformer2D val_AUC=0.799 (nc=0.477) | ops=[none] | rules=7 L(M)=130.0b val_NLL=25.153b MDL=7675.9b (23.7s)
+[ASE:synth_cellular_automaton] Cycle 8/8 | D4_MultiScaleHybrid2D val_AUC=0.847 (nc=0.480) | ops=[none] | rules=7 L(M)=130.0b val_NLL=25.153b MDL=7675.9b (20.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.858 neuralAUC=0.858 | NLL=26.677 (gap=+3.492) | MDL=10782b (L=111b) | F1=0.92 (rec=0.86, rare=0.00)
+    B (B_Markov1          ) | maxAUC=1.000 neuralAUC=0.999 | NLL=47.853 (gap=+24.668) | MDL=19175b (L=34b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=1.000 neuralAUC=1.000 | NLL=47.543 (gap=+24.357) | MDL=19228b (L=211b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.820 neuralAUC=0.820 | NLL=25.201 (gap=+2.015) | MDL=10210b (L=130b) | F1=0.71 (rec=0.71, rare=0.00)
+    E (E_NeuralTransformer) | maxAUC=0.991 neuralAUC=0.973 | NLL=34.897 (gap=+11.711) | MDL=578199b (L=564240b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=202] Disc power check: neg_ctrl_max_AUC=0.536, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=0 L(M)=21.0b val_NLL=47.982b val_MDL=14415.5b
+[ASE:synth_cellular_automaton] Cycle 1/8 | D1_LocalCNN2D val_AUC=0.999 (nc=0.536) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=3 L(M)=73.2b val_NLL=40.784b MDL=12308.4b (6.9s)
+[ASE:synth_cellular_automaton] Cycle 2/8 | D1_LocalCNN2D val_AUC=0.997 (nc=0.575) | ops=[emerge; emerge_neg; emerge_neg] | rules=6 L(M)=118.2b val_NLL=29.775b MDL=9050.7b (9.3s)
+[ASE:synth_cellular_automaton] Cycle 3/8 | D1_LocalCNN2D val_AUC=0.926 (nc=0.491) | ops=[emerge_neg; emerge; emerge; disappear] | rules=8 L(M)=144.6b val_NLL=26.860b MDL=8202.7b (16.5s)
+[ASE:synth_cellular_automaton] Cycle 4/8 | D1_LocalCNN2D val_AUC=0.854 (nc=0.495) | ops=[emerge_neg; specialise; disappear; disappear; disappear] | rules=7 L(M)=130.0b val_NLL=23.411b MDL=7153.2b (25.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 5/8 | D1_LocalCNN2D val_AUC=0.511 (nc=0.447) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.411b MDL=7153.2b (18.7s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 6/8 | D2_DilatedResNet2D val_AUC=0.517 (nc=0.514) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.411b MDL=7153.2b (16.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 7/8 | D3_PatchTransformer2D val_AUC=0.493 (nc=0.504) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.411b MDL=7153.2b (18.0s)
+[ASE:synth_cellular_automaton] Cycle 8/8 | D4_MultiScaleHybrid2D val_AUC=0.472 (nc=0.521) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.411b MDL=7153.2b (19.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.888 neuralAUC=0.888 | NLL=26.755 (gap=+3.486) | MDL=10813b (L=111b) | F1=0.92 (rec=0.86, rare=0.00)
+    B (B_Markov1          ) | maxAUC=1.000 neuralAUC=1.000 | NLL=47.879 (gap=+24.610) | MDL=19186b (L=34b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=1.000 neuralAUC=1.000 | NLL=47.609 (gap=+24.340) | MDL=19172b (L=129b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.517 neuralAUC=0.502 | NLL=23.285 (gap=+0.016) | MDL=9444b (L=130b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.999 neuralAUC=0.992 | NLL=38.399 (gap=+15.131) | MDL=579600b (L=564240b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [cellular_automaton seed=203] Disc power check: neg_ctrl_max_AUC=0.483, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Init | rules=0 L(M)=21.0b val_NLL=48.003b val_MDL=14421.9b
+[ASE:synth_cellular_automaton] Cycle 1/8 | D1_LocalCNN2D val_AUC=0.999 (nc=0.524) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=3 L(M)=73.2b val_NLL=40.388b MDL=12189.7b (5.6s)
+[ASE:synth_cellular_automaton] Cycle 2/8 | D1_LocalCNN2D val_AUC=0.998 (nc=0.543) | ops=[emerge; emerge_neg; emerge_neg] | rules=6 L(M)=118.2b val_NLL=30.051b MDL=9133.5b (10.1s)
+[ASE:synth_cellular_automaton] Cycle 3/8 | D1_LocalCNN2D val_AUC=0.913 (nc=0.527) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=9 L(M)=163.2b val_NLL=27.073b MDL=8285.1b (13.8s)
+[ASE:synth_cellular_automaton] Cycle 4/8 | D1_LocalCNN2D val_AUC=0.877 (nc=0.571) | ops=[emerge_neg; specialise; disappear; disappear; disappear; disappear] | rules=7 L(M)=130.0b val_NLL=23.528b MDL=7188.4b (22.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 5/8 | D1_LocalCNN2D val_AUC=0.516 (nc=0.456) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.528b MDL=7188.4b (22.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 6/8 | D2_DilatedResNet2D val_AUC=0.502 (nc=0.520) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.528b MDL=7188.4b (21.9s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_cellular_automaton] Cycle 7/8 | D3_PatchTransformer2D val_AUC=0.510 (nc=0.552) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.528b MDL=7188.4b (23.3s)
+[ASE:synth_cellular_automaton] Cycle 8/8 | D4_MultiScaleHybrid2D val_AUC=0.500 (nc=0.521) | ops=[none] | rules=7 L(M)=130.0b val_NLL=23.528b MDL=7188.4b (20.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.878 neuralAUC=0.878 | NLL=26.626 (gap=+3.454) | MDL=10762b (L=111b) | F1=0.92 (rec=0.86, rare=0.00)
+    B (B_Markov1          ) | maxAUC=1.000 neuralAUC=0.999 | NLL=47.849 (gap=+24.677) | MDL=19174b (L=34b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=1.000 neuralAUC=0.999 | NLL=47.609 (gap=+24.436) | MDL=19254b (L=210b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.526 neuralAUC=0.510 | NLL=23.175 (gap=+0.002) | MDL=9400b (L=130b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.997 neuralAUC=0.984 | NLL=36.650 (gap=+13.478) | MDL=578900b (L=564240b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=201] Disc power check: neg_ctrl_max_AUC=0.534, defective_max_AUC=0.999, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=0 L(M)=31.0b val_NLL=57.438b val_MDL=17262.5b
+[ASE:synth_interacting_dynamics] Cycle 1/8 | D1_LocalCNN1D val_AUC=1.000 (nc=0.536) | ops=[emerge; emerge; emerge] | rules=3 L(M)=87.0b val_NLL=45.536b MDL=13747.8b (6.7s)
+[ASE:synth_interacting_dynamics] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.974 (nc=0.504) | ops=[emerge; emerge_neg; emerge] | rules=6 L(M)=141.0b val_NLL=38.635b MDL=11731.5b (8.3s)
+[ASE:synth_interacting_dynamics] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.832 (nc=0.553) | ops=[emerge] | rules=7 L(M)=159.0b val_NLL=37.528b MDL=11417.4b (11.6s)
+[ASE:synth_interacting_dynamics] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.761 (nc=0.440) | ops=[emerge_neg; emerge; disappear; disappear; disappear] | rules=6 L(M)=141.0b val_NLL=35.683b MDL=10846.0b (14.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.532 (nc=0.436) | ops=[none] | rules=6 L(M)=141.0b val_NLL=35.683b MDL=10846.0b (13.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 6/8 | D2_DilatedResNet1D val_AUC=0.514 (nc=0.471) | ops=[none] | rules=6 L(M)=141.0b val_NLL=35.683b MDL=10846.0b (10.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 7/8 | D4_PairwiseHybrid1D val_AUC=0.528 (nc=0.437) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=6 L(M)=141.0b val_NLL=35.683b MDL=10846.0b (11.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.998 neuralAUC=0.998 | NLL=56.502 (gap=+21.161) | MDL=22716b (L=115b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.998 neuralAUC=0.998 | NLL=56.289 (gap=+20.949) | MDL=22622b (L=106b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.999 neuralAUC=0.999 | NLL=56.909 (gap=+21.569) | MDL=22973b (L=209b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.533 neuralAUC=0.533 | NLL=35.346 (gap=+0.006) | MDL=14279b (L=141b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.549 neuralAUC=0.549 | NLL=37.335 (gap=+1.994) | MDL=573046b (L=558112b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=202] Disc power check: neg_ctrl_max_AUC=0.555, defective_max_AUC=1.000, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=0 L(M)=31.0b val_NLL=57.676b val_MDL=17333.9b
+[ASE:synth_interacting_dynamics] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.999 (nc=0.490) | ops=[emerge; emerge; emerge] | rules=3 L(M)=87.0b val_NLL=46.273b MDL=13968.8b (4.3s)
+[ASE:synth_interacting_dynamics] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.975 (nc=0.492) | ops=[emerge; emerge_neg; emerge] | rules=6 L(M)=141.0b val_NLL=39.752b MDL=12066.5b (6.6s)
+[ASE:synth_interacting_dynamics] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.855 (nc=0.451) | ops=[emerge; emerge_neg; disappear] | rules=7 L(M)=159.0b val_NLL=37.712b MDL=11472.6b (8.1s)
+[ASE:synth_interacting_dynamics] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.731 (nc=0.447) | ops=[emerge; disappear; disappear] | rules=6 L(M)=141.0b val_NLL=36.352b MDL=11046.7b (9.4s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.490 (nc=0.479) | ops=[none] | rules=6 L(M)=141.0b val_NLL=36.352b MDL=11046.7b (11.1s)
+[ASE:synth_interacting_dynamics] Cycle 6/8 | D2_DilatedResNet1D val_AUC=0.551 (nc=0.471) | ops=[none] | rules=6 L(M)=141.0b val_NLL=36.352b MDL=11046.7b (14.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 7/8 | D3_TransformerConv1D val_AUC=0.517 (nc=0.538) | ops=[none] | rules=6 L(M)=141.0b val_NLL=36.352b MDL=11046.7b (13.1s)
+[ASE:synth_interacting_dynamics] Cycle 8/8 | D4_PairwiseHybrid1D val_AUC=0.527 (nc=0.517) | ops=[none] | rules=6 L(M)=141.0b val_NLL=36.352b MDL=11046.7b (13.5s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.999 neuralAUC=0.999 | NLL=56.668 (gap=+20.656) | MDL=22782b (L=115b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.999 neuralAUC=0.999 | NLL=56.481 (gap=+20.469) | MDL=22698b (L=106b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.998 neuralAUC=0.998 | NLL=56.690 (gap=+20.678) | MDL=22833b (L=157b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.511 neuralAUC=0.511 | NLL=36.024 (gap=+0.011) | MDL=14550b (L=141b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.608 neuralAUC=0.608 | NLL=38.238 (gap=+2.226) | MDL=573407b (L=558112b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [interacting_dynamics seed=203] Disc power check: neg_ctrl_max_AUC=0.557, defective_max_AUC=0.999, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Init | rules=0 L(M)=31.0b val_NLL=57.666b val_MDL=17330.8b
+[ASE:synth_interacting_dynamics] Cycle 1/8 | D1_LocalCNN1D val_AUC=1.000 (nc=0.447) | ops=[emerge; emerge; emerge_neg] | rules=3 L(M)=85.0b val_NLL=48.881b MDL=14749.3b (3.9s)
+[ASE:synth_interacting_dynamics] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.992 (nc=0.474) | ops=[emerge; emerge_neg; emerge; disappear; disappear] | rules=4 L(M)=105.0b val_NLL=40.215b MDL=12169.6b (5.5s)
+[ASE:synth_interacting_dynamics] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.900 (nc=0.480) | ops=[emerge; emerge_neg; emerge_neg] | rules=7 L(M)=161.0b val_NLL=37.746b MDL=11484.7b (10.3s)
+[ASE:synth_interacting_dynamics] Cycle 4/8 | D1_LocalCNN1D val_AUC=0.750 (nc=0.459) | ops=[emerge_neg] | rules=8 L(M)=181.0b val_NLL=36.492b MDL=11128.5b (12.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 5/8 | D1_LocalCNN1D val_AUC=0.529 (nc=0.459) | ops=[none] | rules=8 L(M)=181.0b val_NLL=36.492b MDL=11128.5b (15.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 6/8 | D2_DilatedResNet1D val_AUC=0.490 (nc=0.495) | ops=[none] | rules=8 L(M)=181.0b val_NLL=36.492b MDL=11128.5b (15.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_interacting_dynamics] Cycle 7/8 | D4_PairwiseHybrid1D val_AUC=0.536 (nc=0.523) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=8 L(M)=181.0b val_NLL=36.492b MDL=11128.5b (14.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.998 neuralAUC=0.998 | NLL=56.397 (gap=+20.819) | MDL=22674b (L=115b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.999 neuralAUC=0.999 | NLL=56.243 (gap=+20.665) | MDL=22603b (L=106b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.999 neuralAUC=0.999 | NLL=56.670 (gap=+21.092) | MDL=22861b (L=193b) | F1=0.00 (rec=0.00, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.525 neuralAUC=0.525 | NLL=35.578 (gap=-0.000) | MDL=14412b (L=181b) | F1=0.71 (rec=0.83, rare=0.00)
+    E (E_NeuralTransformer) | maxAUC=0.678 neuralAUC=0.678 | NLL=38.611 (gap=+3.033) | MDL=573557b (L=558112b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=201] Disc power check: neg_ctrl_max_AUC=0.522, defective_max_AUC=0.937, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=0 L(M)=36.0b val_NLL=64.106b val_MDL=19267.8b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.970 (nc=0.521) | ops=[emerge; emerge; emerge; specialise] | rules=4 L(M)=114.5b val_NLL=57.883b MDL=17479.3b (4.7s)
+[ASE:synth_hierarchical_rare_exception] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.545 (nc=0.523) | ops=[emerge_neg] | rules=5 L(M)=131.4b val_NLL=57.739b MDL=17453.0b (6.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 3/8 | D4_PairwiseHybrid1D val_AUC=0.535 (nc=0.513) [ESCALATED->D4_PairwiseHybrid1D] | ops=[none] | rules=5 L(M)=131.4b val_NLL=57.739b MDL=17453.0b (6.8s)
+[ASE:synth_hierarchical_rare_exception] Cycle 4/8 | D4_PairwiseHybrid1D val_AUC=0.494 (nc=0.508) | ops=[none] | rules=5 L(M)=131.4b val_NLL=57.739b MDL=17453.0b (4.8s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.926 neuralAUC=0.926 | NLL=63.893 (gap=+5.822) | MDL=25681b (L=124b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.940 neuralAUC=0.940 | NLL=63.687 (gap=+5.616) | MDL=25635b (L=160b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.914 neuralAUC=0.914 | NLL=62.306 (gap=+4.235) | MDL=25248b (L=326b) | F1=0.19 (rec=0.40, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.498 neuralAUC=0.498 | NLL=58.076 (gap=+0.005) | MDL=23362b (L=131b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.708 neuralAUC=0.708 | NLL=60.534 (gap=+2.463) | MDL=581310b (L=557096b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=202] Disc power check: neg_ctrl_max_AUC=0.504, defective_max_AUC=0.927, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=0 L(M)=36.0b val_NLL=64.324b val_MDL=19333.2b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.955 (nc=0.503) | ops=[emerge; emerge; emerge; specialise] | rules=4 L(M)=114.5b val_NLL=58.178b MDL=17567.8b (4.0s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 2/8 | D3_TransformerConv1D val_AUC=0.556 (nc=0.500) [ESCALATED->D3_TransformerConv1D] | ops=[emerge_neg] | rules=5 L(M)=131.4b val_NLL=58.011b MDL=17534.9b (9.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 3/8 | D3_TransformerConv1D val_AUC=0.558 (nc=0.492) | ops=[none] | rules=5 L(M)=131.4b val_NLL=58.011b MDL=17534.9b (11.2s)
+[ASE:synth_hierarchical_rare_exception] Cycle 4/8 | D4_PairwiseHybrid1D val_AUC=0.519 (nc=0.522) | ops=[none] | rules=5 L(M)=131.4b val_NLL=58.011b MDL=17534.9b (8.6s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.911 neuralAUC=0.911 | NLL=63.551 (gap=+5.539) | MDL=25544b (L=124b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.912 neuralAUC=0.912 | NLL=63.311 (gap=+5.299) | MDL=25484b (L=160b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.889 neuralAUC=0.889 | NLL=61.836 (gap=+3.823) | MDL=25063b (L=328b) | F1=0.19 (rec=0.40, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.525 neuralAUC=0.523 | NLL=58.009 (gap=-0.003) | MDL=23335b (L=131b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.746 neuralAUC=0.746 | NLL=60.674 (gap=+2.662) | MDL=581366b (L=557096b) | F1=0.00 (rec=0.00, rare=0.00)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  [hierarchical_rare_exception seed=203] Disc power check: neg_ctrl_max_AUC=0.567, defective_max_AUC=0.951, verified=True
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Init | rules=0 L(M)=36.0b val_NLL=64.244b val_MDL=19309.1b
+[ASE:synth_hierarchical_rare_exception] Cycle 1/8 | D1_LocalCNN1D val_AUC=0.951 (nc=0.458) | ops=[emerge; emerge; emerge; specialise] | rules=4 L(M)=114.5b val_NLL=58.521b MDL=17670.9b (3.1s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 2/8 | D1_LocalCNN1D val_AUC=0.516 (nc=0.495) | ops=[emerge_neg] | rules=5 L(M)=131.4b val_NLL=58.363b MDL=17640.3b (7.3s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 3/8 | D1_LocalCNN1D val_AUC=0.533 (nc=0.444) | ops=[none] | rules=5 L(M)=131.4b val_NLL=58.363b MDL=17640.3b (9.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ASE:synth_hierarchical_rare_exception] Cycle 4/8 | D3_TransformerConv1D val_AUC=0.561 (nc=0.496) [ESCALATED->D3_TransformerConv1D] | ops=[none] | rules=5 L(M)=131.4b val_NLL=58.363b MDL=17640.3b (12.4s)
+[ASE:synth_hierarchical_rare_exception] Cycle 5/8 | D4_PairwiseHybrid1D val_AUC=0.492 (nc=0.479) | ops=[none] | rules=5 L(M)=131.4b val_NLL=58.363b MDL=17640.3b (9.2s)
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+    A (A_DomainBaseline   ) | maxAUC=0.896 neuralAUC=0.896 | NLL=63.703 (gap=+5.562) | MDL=25605b (L=124b) | F1=0.00 (rec=0.00, rare=0.00)
+    B (B_Markov1          ) | maxAUC=0.894 neuralAUC=0.894 | NLL=63.547 (gap=+5.405) | MDL=25579b (L=160b) | F1=0.00 (rec=0.00, rare=0.00)
+    C (C_AutoseedNoRev    ) | maxAUC=0.882 neuralAUC=0.882 | NLL=62.023 (gap=+3.882) | MDL=25138b (L=328b) | F1=0.19 (rec=0.40, rare=0.00)
+    D (D_ASE              ) | maxAUC=0.522 neuralAUC=0.522 | NLL=58.159 (gap=+0.017) | MDL=23395b (L=131b) | F1=1.00 (rec=1.00, rare=1.00)
+    E (E_NeuralTransformer) | maxAUC=0.700 neuralAUC=0.700 | NLL=60.600 (gap=+2.459) | MDL=581336b (L=557096b) | F1=0.00 (rec=0.00, rare=0.00)
+
+=== EXP 1C: OBSERVATIONAL EQUIVALENCE & ACTIVE EIG INTERVENTION ===
+[ASE:synth_observational_equivalence] Init | rules=0 L(M)=31.0b val_NLL=39.070b val_MDL=9798.5b
+[ASE:synth_observational_equivalence] Cycle 1/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.507) | ops=[emerge; emerge; emerge; merge] | rules=2 L(M)=70.3b val_NLL=26.897b MDL=6794.6b (2.7s)
+[ASE:synth_observational_equivalence] Cycle 2/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.467) | ops=[emerge_neg; emerge; disappear] | rules=3 L(M)=86.3b val_NLL=22.543b MDL=5722.0b (4.7s)
+[ASE:synth_observational_equivalence] Cycle 3/5 | D1_LocalCNN1D val_AUC=0.981 (nc=0.570) | ops=[emerge_neg; emerge; disappear] | rules=4 L(M)=101.6b val_NLL=19.339b MDL=4936.4b (6.6s)
+[ASE:synth_observational_equivalence] Cycle 4/5 | D1_LocalCNN1D val_AUC=0.823 (nc=0.548) | ops=[emerge_neg] | rules=5 L(M)=117.6b val_NLL=19.177b MDL=4911.9b (6.3s)
+[ASE:synth_observational_equivalence] Cycle 5/5 | D1_LocalCNN1D val_AUC=0.781 (nc=0.540) | ops=[none] | rules=5 L(M)=117.6b val_NLL=19.177b MDL=4911.9b (7.8s)
+  [obs_equiv seed=301] true_lag=3 | obs_MDL_gap=50.34b | proposed={'x_tm3': 0, 'x_tm2': 1, 'x_tm1': 1} (decoupling=True, EIG=0.307b vs obs=0.0002b) | ID_acc@2: EIG=1.00 vs RandObs=0.69 | ID_acc@8: EIG=1.00 vs RandObs=0.46
+[ASE:synth_observational_equivalence] Init | rules=0 L(M)=31.0b val_NLL=39.091b val_MDL=9803.8b
+[ASE:synth_observational_equivalence] Cycle 1/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.511) | ops=[emerge; emerge; emerge; merge] | rules=2 L(M)=70.3b val_NLL=26.648b MDL=6732.2b (3.2s)
+[ASE:synth_observational_equivalence] Cycle 2/5 | D1_LocalCNN1D val_AUC=0.999 (nc=0.506) | ops=[emerge_neg; emerge_neg; emerge; disappear] | rules=4 L(M)=105.6b val_NLL=22.259b MDL=5670.5b (3.5s)
+[ASE:synth_observational_equivalence] Cycle 3/5 | D1_LocalCNN1D val_AUC=0.961 (nc=0.517) | ops=[emerge_neg; emerge_neg; emerge_neg] | rules=7 L(M)=153.0b val_NLL=20.930b MDL=5385.5b (4.2s)
+[ASE:synth_observational_equivalence] Cycle 4/5 | D1_LocalCNN1D val_AUC=0.945 (nc=0.497) | ops=[emerge_neg; emerge_neg; emerge_neg; merge; disappear] | rules=8 L(M)=171.0b val_NLL=20.036b MDL=5180.1b (5.0s)
+[ASE:synth_observational_equivalence] Cycle 5/5 | D1_LocalCNN1D val_AUC=0.881 (nc=0.508) | ops=[emerge_neg; merge; disappear] | rules=7 L(M)=159.0b val_NLL=19.433b MDL=5017.2b (6.7s)
+  [obs_equiv seed=302] true_lag=2 | obs_MDL_gap=51.13b | proposed={'x_tm3': 0, 'x_tm2': 1, 'x_tm1': 1} (decoupling=True, EIG=0.307b vs obs=0.0001b) | ID_acc@2: EIG=0.61 vs RandObs=0.39 | ID_acc@8: EIG=0.07 vs RandObs=0.47
+[ASE:synth_observational_equivalence] Init | rules=0 L(M)=31.0b val_NLL=39.035b val_MDL=9789.7b
+[ASE:synth_observational_equivalence] Cycle 1/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.480) | ops=[emerge; emerge; emerge; merge] | rules=2 L(M)=70.3b val_NLL=26.812b MDL=6773.4b (3.1s)
+[ASE:synth_observational_equivalence] Cycle 2/5 | D1_LocalCNN1D val_AUC=0.999 (nc=0.482) | ops=[emerge_neg; emerge; disappear] | rules=3 L(M)=86.3b val_NLL=22.386b MDL=5682.8b (4.9s)
+[ASE:synth_observational_equivalence] Cycle 3/5 | D1_LocalCNN1D val_AUC=0.974 (nc=0.454) | ops=[emerge; emerge_neg; disappear] | rules=4 L(M)=101.6b val_NLL=19.164b MDL=4892.8b (6.2s)
+[ASE:synth_observational_equivalence] Cycle 4/5 | D1_LocalCNN1D val_AUC=0.816 (nc=0.447) | ops=[emerge_neg] | rules=5 L(M)=119.0b val_NLL=19.025b MDL=4875.1b (6.1s)
+[ASE:synth_observational_equivalence] Cycle 5/5 | D1_LocalCNN1D val_AUC=0.759 (nc=0.455) | ops=[emerge_neg] | rules=6 L(M)=135.0b val_NLL=18.859b MDL=4849.8b (4.4s)
+  [obs_equiv seed=303] true_lag=3 | obs_MDL_gap=42.27b | proposed={'x_tm3': 0, 'x_tm2': 1, 'x_tm1': 1} (decoupling=True, EIG=0.310b vs obs=0.0002b) | ID_acc@2: EIG=1.00 vs RandObs=0.63 | ID_acc@8: EIG=1.00 vs RandObs=0.53
+[ASE:synth_observational_equivalence] Init | rules=0 L(M)=31.0b val_NLL=39.061b val_MDL=9796.4b
+[ASE:synth_observational_equivalence] Cycle 1/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.502) | ops=[emerge; emerge; emerge; merge] | rules=2 L(M)=70.3b val_NLL=26.728b MDL=6752.2b (1.9s)
+[ASE:synth_observational_equivalence] Cycle 2/5 | D1_LocalCNN1D val_AUC=0.998 (nc=0.505) | ops=[emerge_neg; emerge_neg; emerge; disappear; disappear] | rules=3 L(M)=86.3b val_NLL=22.321b MDL=5666.7b (4.3s)
+[ASE:synth_observational_equivalence] Cycle 3/5 | D1_LocalCNN1D val_AUC=0.978 (nc=0.516) | ops=[emerge_neg; emerge; disappear] | rules=4 L(M)=101.6b val_NLL=19.130b MDL=4884.2b (6.3s)
+[ASE:synth_observational_equivalence] Cycle 4/5 | D1_LocalCNN1D val_AUC=0.819 (nc=0.477) | ops=[emerge_neg; emerge_neg] | rules=6 L(M)=135.0b val_NLL=18.889b MDL=4857.1b (6.7s)
+[ASE:synth_observational_equivalence] Cycle 5/5 | D1_LocalCNN1D val_AUC=0.746 (nc=0.485) | ops=[none] | rules=6 L(M)=135.0b val_NLL=18.889b MDL=4857.1b (6.9s)
+  [obs_equiv seed=304] true_lag=2 | obs_MDL_gap=45.74b | proposed={'x_tm3': 0, 'x_tm2': 1, 'x_tm1': 1} (decoupling=True, EIG=0.309b vs obs=0.0001b) | ID_acc@2: EIG=0.48 vs RandObs=0.33 | ID_acc@8: EIG=0.13 vs RandObs=0.37
+[ASE:synth_observational_equivalence] Init | rules=0 L(M)=31.0b val_NLL=39.089b val_MDL=9803.2b
+[ASE:synth_observational_equivalence] Cycle 1/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.512) | ops=[emerge; emerge; emerge; merge] | rules=2 L(M)=70.3b val_NLL=26.869b MDL=6787.7b (2.1s)
+[ASE:synth_observational_equivalence] Cycle 2/5 | D1_LocalCNN1D val_AUC=1.000 (nc=0.565) | ops=[emerge; emerge_neg; emerge_neg; disappear; disappear] | rules=3 L(M)=86.3b val_NLL=22.615b MDL=5740.1b (4.2s)
+[ASE:synth_observational_equivalence] Cycle 3/5 | D1_LocalCNN1D val_AUC=0.964 (nc=0.494) | ops=[emerge; emerge_neg; disappear] | rules=4 L(M)=101.6b val_NLL=19.374b MDL=4945.2b (6.5s)
+[ASE:synth_observational_equivalence] Cycle 4/5 | D1_LocalCNN1D val_AUC=0.801 (nc=0.508) | ops=[emerge_neg] | rules=5 L(M)=119.0b val_NLL=19.288b MDL=4940.9b (6.3s)
+[ASE:synth_observational_equivalence] Cycle 5/5 | D1_LocalCNN1D val_AUC=0.769 (nc=0.530) | ops=[emerge_neg] | rules=6 L(M)=135.0b val_NLL=19.130b MDL=4917.4b (4.7s)
+  [obs_equiv seed=305] true_lag=3 | obs_MDL_gap=49.69b | proposed={'x_tm3': 0, 'x_tm2': 1, 'x_tm1': 1} (decoupling=True, EIG=0.308b vs obs=0.0001b) | ID_acc@2: EIG=0.99 vs RandObs=0.62 | ID_acc@8: EIG=1.00 vs RandObs=0.54
+
+=== EXP 1D: SWEEPS (NOISE / SAMPLE SIZE / COMPLEXITY) & ABLATIONS ===
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Noise=0.02: maxAUC=0.525 excessNLL=0.008 F1=1.00 rareRec=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Noise=0.08: maxAUC=0.508 excessNLL=0.007 F1=1.00 rareRec=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Noise=0.18: maxAUC=0.518 excessNLL=0.011 F1=1.00 rareRec=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  N=200: D_excessNLL=0.096 vs E_excessNLL=5.411 | D_F1=0.96 rare=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  N=600: D_excessNLL=0.012 vs E_excessNLL=3.345 | D_F1=1.00 rare=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  N=1800: D_excessNLL=0.003 vs E_excessNLL=0.801 | D_F1=1.00 rare=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Complexity=2: maxAUC=0.516 excessNLL=-0.002 F1=1.00 L(M)=86.9b
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Complexity=4: maxAUC=0.512 excessNLL=0.012 F1=1.00 L(M)=131.4b
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Complexity=6: maxAUC=0.520 excessNLL=0.014 F1=1.00 L(M)=147.3b
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Ablation D_full                   : maxAUC=0.514 excessNLL=0.012 MDL=20265b F1=1.00 rare=1.00 neg=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Ablation D_no_two_sided           : maxAUC=0.541 excessNLL=0.201 MDL=20314b F1=0.89 rare=1.00 neg=0.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Ablation D_no_compression         : maxAUC=0.514 excessNLL=0.012 MDL=20265b F1=1.00 rare=1.00 neg=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Ablation D_no_fragment_specialise : maxAUC=0.545 excessNLL=0.590 MDL=20460b F1=0.80 rare=0.00 neg=1.00
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+  Ablation D_no_escalation_D0_only  : maxAUC=0.514 excessNLL=0.012 MDL=20265b F1=1.00 rare=1.00 neg=1.00
+
+=== SYNTHETIC SUITE COMPLETE in 65.7 min ===

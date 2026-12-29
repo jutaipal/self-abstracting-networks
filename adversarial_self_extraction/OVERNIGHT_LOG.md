@@ -38,3 +38,27 @@ Reviewed:
   - **Discriminator Escalation & Power Calibration:** When $D^{(t)}$ approaches chance on `val`, escalate to a structurally stronger discriminator family; verify every fresh independent discriminator's power against deliberately defective generators and Real-vs-Real negative controls.
 
 ---
+
+## 02:45–03:45 UTC — Core ASE Engine, Synthetic Worlds Suite & Scientific Diagnostics
+
+### Engineering & Scientific Catches Logged
+1. **OpenMP Thread-Contention Bottleneck (870× Fix):** `HistGradientBoostingClassifier` defaulted to 32 OpenMP threads and livelocked (~150s/fit) against a separate 6-core job running on the machine. Setting `OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4` dropped GBDT fit time to `0.172s` (~870× speedup).
+2. **Softmax Gauge-Equivalence Discovery (`recursive_grammar`):** When `bal_forbid_unmatched_close` and `bal_match_top` were both present in ground truth, omitting one was nearly invisible (`val_AUC = 0.51`) because shifting `base_logits[close]` by `-c` while adding `+c` to `bal_match_top` is algebraically identical to penalizing unmatched closes. After removing the duplicate from ground truth and omitting `bal_match_top`, ASE independently discovered the **exact negative gauge dual** (`bal_forbid_unmatched_close`), collapsing fresh independent max-AUROC from `0.981` to `0.525` (`-7.77 bits/seq` test NLL!).
+3. **Exp 1C-v1 Observational Leakage Audit:** In our initial unphased `observational_equivalence` sampler (`exp1c_v1_unphased_archive.json`), `lag2_0_to_2` fired inside the spacer slot while `lag3_0_to_2` did not, breaking exact observational symmetry (`obs_MDL_gap = 47.8b`). Built `run_exact_obs_equiv.py` (Exp 1C-v2) with a strictly phased 4-slot block `[c_A, c_B, sep, outcome]` where `c_A == c_B` identically on observational data (`obs_MDL_gap = 0.000b`) while decoupling interventions `do(c_A != c_B)` uniquely identify the causal mechanism.
+4. **Omniglot Pure-Image Skeleton Fragmentation Fix:** Initial Zhang–Suen skeletonization over-segmented smooth curves into 2–3px junction spurs (`stroke_count_mae = 2.88` on 16-char smoke check). Adding pure-image morphological spur pruning (1–2px) + smooth tangent-continuous path merging + top-down model-guided MAP parse selection (`infer_map_drawing_program`, strictly image-only) dropped smoke `stroke_count_mae` from `2.88` to `1.31` (`within-1 = 68.8%`, `order_concordance = 0.857`, `direction_cosine = 0.927`) with zero access to human strokes.
+
+### Benchmark 1 (Synthetic Worlds) — Intermediate Results Checkpointed
+- **Exp 1A (Deliberately Omitted Mechanism Proof, 4 worlds × 3 seeds, commit `8c1d1b6`):**
+  - `recursive_grammar`: 100% functional recovery (50% exact ID + 100% gauge dual `forbid_unmatched_close`), fresh max-AUC `0.981 -> 0.525`, test NLL `52.55 -> 44.78b`.
+  - `cellular_automaton`: 100% exact recovery (omitted Rule 110 stencil + rare 2-row exception), fresh max-AUC `0.881 -> 0.528`, test NLL `26.84 -> 22.91b`.
+  - `interacting_dynamics`: 100% exact recovery (negative repulsion + rare burst), fresh max-AUC `0.800 -> 0.526`, test NLL `38.44 -> 35.09b`.
+  - `hierarchical_rare_exception`: 100% exact recovery (distal lag-4 + ~0.8% rare exception), fresh max-AUC `0.886 -> 0.517`, test NLL `61.70 -> 57.97b`.
+- **Exp 1B (From-Scratch A/B/C/D/E Comparison, 4 worlds × 3 seeds, commit `f02ce9d`):**
+  - All discriminator power checks verified (`neg_ctrl_max_AUC ~ 0.52–0.55`, `defective_max_AUC = 0.997–1.000`).
+  - `recursive_grammar`: D (`maxAUC=0.516, excessNLL=+0.009b, F1=1.00, rare=1.00, MDL=18,175b`) vs A (`0.993`), B (`0.991`), C (`0.997`), E Transformer (`0.848, +5.58b, MDL=576,317b`).
+  - `cellular_automaton`: D (`maxAUC=0.621, excessNLL=+0.678b, F1=0.90, rare=0.67` — 2/3 seeds exact `1.00`, 1/3 seed missed rare 2-row exception) vs A (`0.875, rare=0.00`), B/C (`1.000`), E Transformer (`0.996, +13.44b`).
+  - `interacting_dynamics`: D (`maxAUC=0.523, excessNLL=+0.005b, F1=0.90, rare=0.67, MDL=14,414b`; demonstrated live `emerge -> emerge_neg -> disappear` pruning of 3 superseded rules) vs A/B/C (`0.998–0.999`), E Transformer (`0.612, +2.42b`).
+  - `hierarchical_rare_exception`: D (`maxAUC=0.515, excessNLL=+0.006b, F1=1.00, rare=1.00, MDL=23,364b`) vs A (`0.911`), B (`0.915`), C (`0.895`), E Transformer (`0.718, +2.53b`).
+- **Exp 1D (Sweeps & Ablations):** Currently running (Noise `0.02/0.08/0.18` all `F1=1.00, rare=1.00`; Sample size `N=200` already `D_excessNLL=0.096b` vs `E_excessNLL=5.411b`).
+
+---

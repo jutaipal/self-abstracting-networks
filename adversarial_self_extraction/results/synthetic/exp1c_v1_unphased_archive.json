@@ -1,0 +1,271 @@
+{
+  "per_seed": [
+    {
+      "seed": 301,
+      "true_lag": 3,
+      "ase_version_space_rule_sets": [
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "lag3_0_to_2",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "ngram_0_to_2",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "lag2_0_to_2",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "pos19_tok0"
+        ]
+      ],
+      "obs_mdl_lag2": 8297.172588744394,
+      "obs_mdl_lag3": 8246.830077239432,
+      "obs_mdl_gap_bits": 50.342511504961294,
+      "eig_uncertain": true,
+      "proposed_intervention": {
+        "x_tm3": 0,
+        "x_tm2": 1,
+        "x_tm1": 1
+      },
+      "is_true_decoupling_intervention": true,
+      "best_eig_bits": 0.3071581765657223,
+      "confounded_obs_eig_bits": 0.00015518603683206678,
+      "identification_acc_eig": {
+        "1": 0.9,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "identification_acc_rand_obs": {
+        "1": 0.75,
+        "2": 0.69,
+        "4": 0.48,
+        "8": 0.46
+      }
+    },
+    {
+      "seed": 302,
+      "true_lag": 2,
+      "ase_version_space_rule_sets": [
+        [
+          "lag2_0_to_0",
+          "lag3_0_to_2",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "merged_ngram_1_0_to_3__ngram_3_0_to_3",
+          "merged_ngram_3_0_to_1__ngram_1_0_to_1",
+          "ngram_2_0_to_0",
+          "pos19_tok0"
+        ]
+      ],
+      "obs_mdl_lag2": 8280.573276975285,
+      "obs_mdl_lag3": 8229.439198105183,
+      "obs_mdl_gap_bits": 51.1340788701018,
+      "eig_uncertain": true,
+      "proposed_intervention": {
+        "x_tm3": 0,
+        "x_tm2": 1,
+        "x_tm1": 1
+      },
+      "is_true_decoupling_intervention": true,
+      "best_eig_bits": 0.30724822442560207,
+      "confounded_obs_eig_bits": 0.00012359025348773756,
+      "identification_acc_eig": {
+        "1": 0.81,
+        "2": 0.61,
+        "4": 0.28,
+        "8": 0.07
+      },
+      "identification_acc_rand_obs": {
+        "1": 0.33,
+        "2": 0.39,
+        "4": 0.43,
+        "8": 0.47
+      }
+    },
+    {
+      "seed": 303,
+      "true_lag": 3,
+      "ase_version_space_rule_sets": [
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "ngram_0_to_2",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ]
+      ],
+      "obs_mdl_lag2": 8287.796795434766,
+      "obs_mdl_lag3": 8245.525093701468,
+      "obs_mdl_gap_bits": 42.27170173329796,
+      "eig_uncertain": true,
+      "proposed_intervention": {
+        "x_tm3": 0,
+        "x_tm2": 1,
+        "x_tm1": 1
+      },
+      "is_true_decoupling_intervention": true,
+      "best_eig_bits": 0.3096383590225398,
+      "confounded_obs_eig_bits": 0.0001588167087376302,
+      "identification_acc_eig": {
+        "1": 0.93,
+        "2": 1.0,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "identification_acc_rand_obs": {
+        "1": 0.72,
+        "2": 0.63,
+        "4": 0.6,
+        "8": 0.53
+      }
+    },
+    {
+      "seed": 304,
+      "true_lag": 2,
+      "ase_version_space_rule_sets": [
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "period_copy_16",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "ngram_0_to_2",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ],
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_1_to_2__ngram_0_0_3_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_0_to_2",
+          "ngram_0_to_0",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ]
+      ],
+      "obs_mdl_lag2": 8284.339876758737,
+      "obs_mdl_lag3": 8238.604837505765,
+      "obs_mdl_gap_bits": 45.735039252971546,
+      "eig_uncertain": true,
+      "proposed_intervention": {
+        "x_tm3": 0,
+        "x_tm2": 1,
+        "x_tm1": 1
+      },
+      "is_true_decoupling_intervention": true,
+      "best_eig_bits": 0.3086617218482073,
+      "confounded_obs_eig_bits": 0.00012171122207393914,
+      "identification_acc_eig": {
+        "1": 0.75,
+        "2": 0.48,
+        "4": 0.37,
+        "8": 0.13
+      },
+      "identification_acc_rand_obs": {
+        "1": 0.4,
+        "2": 0.33,
+        "4": 0.45,
+        "8": 0.37
+      }
+    },
+    {
+      "seed": 305,
+      "true_lag": 3,
+      "ase_version_space_rule_sets": [
+        [
+          "lag2_0_to_0",
+          "merged_ngram_0_0_3_to_2__ngram_0_0_1_to_2",
+          "ngram_0_0_to_0",
+          "ngram_0_to_0",
+          "phase_p8_at2_tok0",
+          "pos19_tok0"
+        ]
+      ],
+      "obs_mdl_lag2": 8295.04573450815,
+      "obs_mdl_lag3": 8245.358238144545,
+      "obs_mdl_gap_bits": 49.68749636360553,
+      "eig_uncertain": true,
+      "proposed_intervention": {
+        "x_tm3": 0,
+        "x_tm2": 1,
+        "x_tm1": 1
+      },
+      "is_true_decoupling_intervention": true,
+      "best_eig_bits": 0.3084101748872152,
+      "confounded_obs_eig_bits": 0.00013972961290842356,
+      "identification_acc_eig": {
+        "1": 0.93,
+        "2": 0.99,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "identification_acc_rand_obs": {
+        "1": 0.51,
+        "2": 0.62,
+        "4": 0.57,
+        "8": 0.54
+      }
+    }
+  ],
+  "summary": {
+    "mean_obs_mdl_gap_bits": 47.83416554498763,
+    "decoupling_proposal_rate": 1.0,
+    "mean_best_eig_bits": 0.30822333134985735,
+    "mean_id_acc_eig_at_4": 0.7300000000000001,
+    "mean_id_acc_rand_obs_at_4": 0.506,
+    "mean_id_acc_eig_at_8": 0.64,
+    "mean_id_acc_rand_obs_at_8": 0.47400000000000003
+  }
+}
