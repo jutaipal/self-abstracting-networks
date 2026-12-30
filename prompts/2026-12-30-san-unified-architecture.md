@@ -330,3 +330,11 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `c4ca191` (Upgraded `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `tests/test_experimental_direction_head.py` to treat existing public dataset loading as Wave 0 in the exact same Bayesian information-acquisition space as wet-lab experiments, replacing the heuristic group discount with exact Matrix Determinant Lemma D-optimal gain `log2(1 + dn * p_m * v_m^T Sigma v_m)` and Sherman-Morrison rank-1 posterior covariance updates `Sigma' = Sigma - (dn * p_m * (Sigma v_m)(Sigma v_m)^T) / (1 + dn * p_m * v_m^T Sigma v_m)` so cheap oblique/non-orthogonal proxies win whenever they project onto unresolved needed dimensions; re-ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` with 5 public Wave-0 datasets + 8 wet-lab modalities; 46/46 tests green)
+
+24. `2026-12-30T14:14:00Z`
+> did you include the oblique thing on the marginal utility or experiment stuff?
+> should you give vector or advice if the current data is oblique?
+> so improve exp design?
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `dce7844` (Upgraded `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `san/hasa/__init__.py` + `tests/test_experimental_direction_head.py` with: (1) baseline oblique conditioning `current_data_sources` updating initial `Σ_cur` via Sherman-Morrison before Wave 0, (2) `SpectralTargetDirection` eigendecomposition emitting BOTH lossless signed target vectors `{(q_j, λ_j)}` for agents/H-ASA and plain-English deconfounding advice for humans, (3) `angle_break_efficiency` in [0, 1] + automatic `avoid_collinear_warnings` flagging assays whose diagonal score is illusory, and (4) `estimate_empirical_projection` to estimate signed oblique loadings directly from residual matrices; re-ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` conditioned on MegaScale proteolysis + Domainome aPCA oblique baseline datasets; 48/48 tests green)
