@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solving the Mixer Solution Space (Multi-Scale E2E + Exact DeepLIFT + Self-Abstraction)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background:#090d18; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:980px; margin:2rem auto; padding:0 1rem 4rem; }
+    .band { color:#c084fc; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:700; margin-bottom:0.25rem; }
+    h1 { color:#7dd3fc; font-size:1.58rem; margin:0 0 0.45rem 0; }
+    h2 { color:#f59e0b; font-size:1.04rem; margin:1.8rem 0 0.65rem; letter-spacing:0.04em; text-transform:uppercase; }
+    .sub { color:#94a3b8; font-size:0.92rem; margin-bottom:1.3rem; line-height:1.52; }
+    .figbox { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:0.75rem; margin:1.0rem 0 1.4rem; text-align:center; }
+    .figbox img { max-width:100%; height:auto; border-radius:8px; }
+    .card { background:#131c31; border:1px solid #334155; border-radius:12px; padding:1.1rem 1.3rem; margin:0.95rem 0; }
+    .card.trojan { border-color:#b91c1c; background:linear-gradient(135deg, #21121c 0%, #111827 100%); }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0.35rem; }
+    .title { font-weight:700; color:#38bdf8; font-size:1.05rem; }
+    .card.trojan .title { color:#fca5a5; }
+    .badge { font-size:0.8rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#0b1120; color:#34d399; border:1px solid #1e293b; }
+    .desc { color:#cbd5e1; font-size:0.9rem; line-height:1.48; margin-bottom:0.75rem; }
+    audio { width:100%; }
+  </style>
+</head>
+<body>
+  <div class="band">Autoseed &amp; Hierarchical Self-Abstractors &mdash; Knowledge Injection &amp; Genomics Analogy Pilot</div>
+  <h1>Solving the Mixer Solution Space: Multi-Scale E2E + Exact DeepLIFT + Layer-Cake Self-Abstraction</h1>
+  <div class="sub">
+    Mixes <strong>Mozart</strong> &amp; <strong>Vivaldi</strong> (similar pair) with <strong>Dig Dug / 8-Bit Arcade</strong> (distinct class, strict song-level split) across multi-scale E2E 1D-CNNs (<code>L = 4, 8, 16, 32, 64</code> &mdash; analogous to local cis-variants vs. total gene expression). Exact DeepLIFT + Layer-Cake self-abstraction reveals a <strong>2-rule Super-Enhancer Hijack Law</strong> (<code>Held-Out R&sup2; = 0.512</code>): E2E under-counts background mix ratio (<code>-0.193 &middot; &pi;</code>) and fires on the single strongest 8-mer super-enhancer (<code>+0.104 &middot; max_8mer_DeepLIFT</code>)!
+  </div>
+
+  <h2>4-Panel Solution Space &amp; Self-Abstraction Map</h2>
+  <div class="figbox">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mixer_solution_space_pilot.png" alt="Mixer Solution Space Pilot" />
+  </div>
+
+  <h2>4 Clean-DSP Audio Demos of the Solved Extremes</h2>
+
+  <div class="card">
+    <div class="head"><span class="title">1. Exact Proportional Mix (Target 2:4:4 &mdash; Naive KL 4.37 &rarr; Solved 0.41 bits)</span><span class="badge">B=2 &bull; 16.1s &bull; Clean Studio DSP</span></div>
+    <div class="desc">Solved mix minimizing KL divergence between true physical proportions and E2E global prediction (<code>10.8&times;</code> lower KL than naive block splicing).</div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/01_solved_exact_2moz_4viv_4digdug.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="title">2. Global-Cancel / Local-Intact Mosaic (Global maxP = 0.475 | Local L=8 maxP = 0.655)</span><span class="badge">Variant-Intact / Expression-Neutral &bull; 18.4s</span></div>
+    <div class="desc">Locally recognizable motifs at <code>L=8, 16</code> engineered so global piece assignment (<code>L=64</code>) cancels out toward uniform uncertainty!</div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/02_solved_global_cancel_local_intact.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="title">3. All-Scale DeepLIFT Min-Assignment (L=4..64 mean maxP: 0.665 &rarr; 0.562)</span><span class="badge">DeepLIFT Neutralized &bull; 14.7s</span></div>
+    <div class="desc">Iterative DeepLIFT neutralization suppressed the highest-attribution motif at every step, reducing classifier certainty simultaneously across ALL 5 length scales (<code>L=4, 8, 16, 32, 64</code>).</div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/03_solved_allscale_deeplift_min_assign.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div class="card trojan">
+    <div class="head"><span class="title">4. Trojan Super-Enhancer Fool (87.5% Mozart + 12.5% Arcade &rarr; E2E P_Arcade = 0.624!)</span><span class="badge">57&times; Stronger Than Random Edit &bull; 26.1s</span></div>
+    <div class="desc">Pure held-out Mozart (<code>P_Arcade=0.009</code>; random 12.5% edit gives only <code>0.011</code>) with ONLY 8 notes (12.5%) of the top DeepLIFT Super-Enhancer spliced at Mozart's peak attribution locus &mdash; flipping E2E to <strong>62.4% Arcade</strong> (and <strong>99.1%</strong> at 25%)!</div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/04_solved_trojan_fool_87moz_12digdug.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+</body>
+</html>
