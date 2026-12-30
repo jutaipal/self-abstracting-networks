@@ -1,0 +1,208 @@
+{
+  "stage": "stage29_true_latent_iad_and_long_vector",
+  "stage28_pasted_collage_audit": {
+    "items": [
+      {
+        "id": "P01",
+        "c_anat": 0.0,
+        "c_light": 0.1681,
+        "c_seam": 0.75,
+        "total_novozhilov_cfb": 0.3213,
+        "coherence_score_pct": 60.8,
+        "pasted_collage_rejected": true
+      },
+      {
+        "id": "P02",
+        "c_anat": 0.0,
+        "c_light": 0.2723,
+        "c_seam": 1.4062,
+        "total_novozhilov_cfb": 0.5875,
+        "coherence_score_pct": 40.2,
+        "pasted_collage_rejected": true
+      },
+      {
+        "id": "P03",
+        "c_anat": 0.0,
+        "c_light": 0.5932,
+        "c_seam": 0.9978,
+        "total_novozhilov_cfb": 0.5569,
+        "coherence_score_pct": 42.2,
+        "pasted_collage_rejected": true
+      },
+      {
+        "id": "P04",
+        "c_anat": 0.0,
+        "c_light": 0.099,
+        "c_seam": 1.3684,
+        "total_novozhilov_cfb": 0.5136,
+        "coherence_score_pct": 45.1,
+        "pasted_collage_rejected": true
+      },
+      {
+        "id": "P05",
+        "c_anat": 0.0,
+        "c_light": 0.3856,
+        "c_seam": 1.0551,
+        "total_novozhilov_cfb": 0.5042,
+        "coherence_score_pct": 45.8,
+        "pasted_collage_rejected": true
+      },
+      {
+        "id": "P06",
+        "c_anat": 0.0037,
+        "c_light": 0.3033,
+        "c_seam": 1.1329,
+        "total_novozhilov_cfb": 0.5042,
+        "coherence_score_pct": 45.8,
+        "pasted_collage_rejected": true
+      }
+    ],
+    "rejected_pct": 100.0,
+    "mean_coherence_pct": 46.6
+  },
+  "long_vector_sweep": [
+    {
+      "id": "S1",
+      "name": "Swan -> Sculptural Bauhaus Ink-Curve",
+      "images": {
+        "R=0.0": "images/sweep_S1_R00.png",
+        "R=1.0": "images/sweep_S1_R10.png",
+        "R=2.2": "images/sweep_S1_R22.png",
+        "R=3.4": "images/sweep_S1_R34.png"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Corridor -> De Chirico / Turrell Light Void",
+      "images": {
+        "R=0.0": "images/sweep_S2_R00.png",
+        "R=1.0": "images/sweep_S2_R10.png",
+        "R=2.2": "images/sweep_S2_R22.png",
+        "R=3.4": "images/sweep_S2_R34.png"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "Lighthouse -> Constructivist Suprematist Beacon",
+      "images": {
+        "R=0.0": "images/sweep_S3_R00.png",
+        "R=1.0": "images/sweep_S3_R10.png",
+        "R=2.2": "images/sweep_S3_R22.png",
+        "R=3.4": "images/sweep_S3_R34.png"
+      }
+    },
+    {
+      "id": "S4",
+      "name": "Glass Carafe -> Cubist Prismatic X-Ray Vessel",
+      "images": {
+        "R=0.0": "images/sweep_S4_R00.png",
+        "R=1.0": "images/sweep_S4_R10.png",
+        "R=2.2": "images/sweep_S4_R22.png",
+        "R=3.4": "images/sweep_S4_R34.png"
+      }
+    }
+  ],
+  "unified_latent_iad": {
+    "items": [
+      {
+        "id": "U01",
+        "title": "Swan on Quasicrystal Fjord (Unified Woodblock Medium)",
+        "R": 2.8,
+        "img_host": "images/U01_host.png",
+        "img_unified": "images/U01_unified_iad.png",
+        "coherence": {
+          "c_anat": 0.1834,
+          "c_light": 0.0,
+          "c_seam": 0.2251,
+          "total_novozhilov_cfb": 0.1522,
+          "coherence_score_pct": 79.0,
+          "pasted_collage_rejected": false
+        },
+        "band_continuity": {
+          "seam_midband_db": 0.38,
+          "seam_highband_db": 1.08,
+          "inner_mid_drop_db": 0.3,
+          "halo_mismatch_db": 0.69,
+          "fg_bg_dof_db": 2.27,
+          "global_sharpness": 0.27273,
+          "cutout_flagged": false
+        }
+      },
+      {
+        "id": "U02",
+        "title": "Lighthouse Under Bauhaus Geometric Sky (Unified Lithograph)",
+        "R": 2.9,
+        "img_host": "images/U02_host.png",
+        "img_unified": "images/U02_unified_iad.png",
+        "coherence": {
+          "c_anat": 0.3213,
+          "c_light": 0.7072,
+          "c_seam": 0.2062,
+          "total_novozhilov_cfb": 0.4482,
+          "coherence_score_pct": 49.9,
+          "pasted_collage_rejected": true
+        },
+        "band_continuity": {
+          "seam_midband_db": 1.21,
+          "seam_highband_db": 2.1,
+          "inner_mid_drop_db": 1.19,
+          "halo_mismatch_db": 0.9,
+          "fg_bg_dof_db": 4.06,
+          "global_sharpness": 0.13576,
+          "cutout_flagged": false
+        }
+      },
+      {
+        "id": "U03",
+        "title": "Scandi Archway with Golden Optical Caustic Wall (Unified Light)",
+        "R": 2.7,
+        "img_host": "images/U03_host.png",
+        "img_unified": "images/U03_unified_iad.png",
+        "coherence": {
+          "c_anat": 0.4421,
+          "c_light": 0.0,
+          "c_seam": 0.0887,
+          "total_novozhilov_cfb": 0.2079,
+          "coherence_score_pct": 72.5,
+          "pasted_collage_rejected": false
+        },
+        "band_continuity": {
+          "seam_midband_db": 0.68,
+          "seam_highband_db": -2.08,
+          "inner_mid_drop_db": -4.46,
+          "halo_mismatch_db": 2.76,
+          "fg_bg_dof_db": 15.69,
+          "global_sharpness": 0.04241,
+          "cutout_flagged": false
+        }
+      },
+      {
+        "id": "U04",
+        "title": "Bronze Sculpture in Cubist Shadow Atelier (Unified Chiaroscuro)",
+        "R": 2.8,
+        "img_host": "images/U04_host.png",
+        "img_unified": "images/U04_unified_iad.png",
+        "coherence": {
+          "c_anat": 0.3179,
+          "c_light": 0.371,
+          "c_seam": 0.1144,
+          "total_novozhilov_cfb": 0.2971,
+          "coherence_score_pct": 63.1,
+          "pasted_collage_rejected": true
+        },
+        "band_continuity": {
+          "seam_midband_db": 0.83,
+          "seam_highband_db": 1.04,
+          "inner_mid_drop_db": -0.21,
+          "halo_mismatch_db": 0.2,
+          "fg_bg_dof_db": 6.62,
+          "global_sharpness": 0.08921,
+          "cutout_flagged": false
+        }
+      }
+    ],
+    "mean_coherence_pct": 66.1,
+    "rejected_pct": 50.0
+  },
+  "elapsed_sec": 22.73
+}

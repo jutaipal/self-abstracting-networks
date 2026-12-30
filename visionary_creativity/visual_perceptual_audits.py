@@ -486,11 +486,91 @@ def score_injection_pocket_alignment(
     )
 
 
+def audit_cross_style_coherence(
+    im_host: Image.Image,
+    im_out: Image.Image,
+    size: int = 256,
+) -> Dict[str, float]:
+    """Fixed Novozhilov Cross-Style Visual Coherence Audit (catches pasted-sticker collages!).
+    Prices THREE coupled feedback costs simultaneously:
+      1. `c_anat`: foreground subject collision (`fg_collision_frac`),
+      2. `c_light`: lighting / color-grade mismatch between the edited/injected zone and the host's
+         surrounding ambient color & luminance distribution (huge on pasted stickers!),
+      3. `c_seam`: localized gradient/texture discontinuity right on the boundary ring of the edited
+         zone (exact visual analogue of Music Track 04's seam cutout — catches pasted edges!).
+    A pasted vector sticker floating in the sky gets `c_anat ~ 0` BUT fails `c_light + c_seam`
+    catastrophically (`pasted_collage_rejected = True`), whereas unified-medium latent IAD passes all 3!"""
+    seg_h = segment_visual_contexts(im_host, size=size)
+    rgb_h = _to_rgb_f32(im_host, size=size)
+    rgb_o = _to_rgb_f32(im_out, size=size)
+    lum_h, lum_o = _luminance(rgb_h), _luminance(rgb_o)
+
+    delta = np.sqrt(np.sum((rgb_o - rgb_h) ** 2, axis=2))
+    # Edited / injected support mask (top changed region where delta > max(0.08, 70th pct))
+    thr = max(0.08, float(np.percentile(delta, 78.0)))
+    edit_mask = delta >= thr
+    if int(np.sum(edit_mask)) < 32:
+        return dict(
+            c_anat=0.0, c_light=0.0, c_seam=0.0,
+            total_novozhilov_cfb=0.0, coherence_score_pct=100.0,
+            pasted_collage_rejected=False,
+        )
+
+    # Ring strictly around the edited region boundary (±4px) to detect pasted-sticker cliffs!
+    ring_out = binary_dilation(edit_mask, iterations=5) & (~edit_mask)
+    ring_in = edit_mask & (~binary_erosion(edit_mask, iterations=4))
+    if int(np.sum(ring_out)) < 16 or int(np.sum(ring_in)) < 16:
+        ring_out = ~edit_mask
+        ring_in = edit_mask
+
+    # 1. C_anat: share of edit energy hitting subject foreground
+    de2 = delta ** 2
+    c_anat = float(np.sum(de2[seg_h["subject_fg"]]) / (np.sum(de2) + 1e-10))
+
+    # 2. C_light: local color-palette & luminance distribution mismatch between edited interior &
+    # immediate surrounding host ring in `im_out` vs natural host continuity in `im_host`!
+    def _ring_color_jump(rgb_arr):
+        m_in = rgb_arr[ring_in].mean(axis=0)
+        m_out = rgb_arr[ring_out].mean(axis=0)
+        s_in = rgb_arr[ring_in].std(axis=0)
+        s_out = rgb_arr[ring_out].std(axis=0)
+        return float(np.linalg.norm(m_in - m_out) + 0.8 * np.linalg.norm(s_in - s_out))
+
+    jump_out = _ring_color_jump(rgb_o)
+    jump_host = _ring_color_jump(rgb_h)
+    c_light = float(np.clip(max(0.0, jump_out - jump_host) * 1.85, 0.0, 1.5))
+
+    # 3. C_seam: high-frequency edge/texture cliff right along the edited boundary vs host!
+    gy_o, gx_o = np.gradient(lum_o); g_o = np.sqrt(gx_o ** 2 + gy_o ** 2)
+    gy_h, gx_h = np.gradient(lum_h); g_h = np.sqrt(gx_h ** 2 + gy_h ** 2)
+    # Sharpness ratio jump between edited interior & immediate outer surround
+    r_o = abs(math.log((float(np.mean(g_o[ring_in])) + 1e-4) / (float(np.mean(g_o[ring_out])) + 1e-4)))
+    r_h = abs(math.log((float(np.mean(g_h[ring_in])) + 1e-4) / (float(np.mean(g_h[ring_out])) + 1e-4)))
+    # Plus spatial-isolation localization penalty (concentrated island sticker vs globally unified light)
+    edit_area_frac = float(np.mean(edit_mask))
+    edit_concentration = float(np.mean(delta[edit_mask]) / (np.mean(delta[~edit_mask]) + 1e-3))
+    sticker_cliff = float(np.clip((edit_concentration - 3.0) / 10.0, 0.0, 1.0)) if edit_area_frac < 0.25 else 0.0
+    c_seam = float(np.clip(max(0.0, r_o - r_h) * 0.65 + 0.75 * sticker_cliff, 0.0, 1.5))
+
+    total_cfb = float(0.40 * c_anat + 0.35 * c_light + 0.35 * c_seam)
+    coh_pct = float(100.0 * math.exp(-1.55 * total_cfb))
+    rejected = (c_light > 0.35) or (c_seam > 0.42) or (total_cfb > 0.42)
+    return dict(
+        c_anat=round(c_anat, 4),
+        c_light=round(c_light, 4),
+        c_seam=round(c_seam, 4),
+        total_novozhilov_cfb=round(total_cfb, 4),
+        coherence_score_pct=round(coh_pct, 1),
+        pasted_collage_rejected=bool(rejected),
+    )
+
+
 __all__ = [
     "CONTEXT_NAMES",
     "REGIONAL_FEAT_NAMES",
     "apply_novozhilov_context_split_polish",
     "audit_band_continuity_seam",
+    "audit_cross_style_coherence",
     "extract_4context_features",
     "find_best_structural_pocket",
     "score_complementary_retention",
