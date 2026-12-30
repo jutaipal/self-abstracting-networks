@@ -326,6 +326,12 @@ class Tier0Gatekeeper:
                 rejection_reasons.append(f"overfit_flag_cap({len(flags)} > {self.mission.max_overfit_flags}: {','.join(flags)})")
 
         accepted = len(rejection_reasons) == 0
+        y_var_conf = float(np.var(self.y_confirm))
+        confirm_r2 = (
+            float(f45["r2"])
+            if "r2" in f45
+            else (1.0 - new_mse / y_var_conf if y_var_conf > 1e-12 else 0.0)
+        )
         ev = CandidateEvaluation(
             proposal_name=proposal.name,
             role=proposal.role,
@@ -333,7 +339,7 @@ class Tier0Gatekeeper:
             accepted=accepted,
             confirm_mae=float(f45["mae"]),
             confirm_mse=new_mse,
-            confirm_r2=float(f45["r2"]),
+            confirm_r2=confirm_r2,
             confirm_cat_resistance=float(f45.get("cat_resistance", 1.0)),
             confirm_det_auroc=float(f45.get("cat_detection_auroc", 0.5)),
             raw_gain_bits=float(raw_gain_bits),

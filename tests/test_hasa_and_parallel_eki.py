@@ -385,3 +385,33 @@ def test_hasa_megascale_cached_pillars_smoke() -> None:
     )
     assert ev_blend.accepted is True
     assert ev_blend.confirm_mae < float(np.mean(np.abs(y_cf - ts_all[cf_mask])))
+
+
+def test_tier0_gatekeeper_binary_01_targets() -> None:
+    """Regression: binary {0, 1} targets must not crash Tier0Gatekeeper with KeyError('r2')."""
+    rng = np.random.default_rng(123)
+    n = 120
+    x = rng.standard_normal(n)
+    p_true = 1.0 / (1.0 + np.exp(-2.5 * x))
+    y_bin = (rng.random(n) < p_true).astype(np.float64)
+    mission = MissionSpec(
+        mission_name="Binary01_Gate_Test",
+        objective="Verify binary {0, 1} confirm targets compute fallback confirm_r2 cleanly.",
+        max_overfit_flags=None,
+        hard_block_flags=("train_val_overfitting",),
+    )
+    gk = Tier0Gatekeeper(mission, y_bin, y_screen=y_bin)
+    prop = PillarProposal(
+        name="Binary_Prob_Pillar",
+        role="2B_parallel_eki_scout",
+        pred_screen=p_true,
+        pred_confirm=p_true,
+        n_params=2,
+        struct_bits=6.0,
+    )
+    ev = gk.evaluate_and_gate(prop, cycle_idx=1)
+    assert ev.accepted is True
+    expected_r2 = 1.0 - float(np.mean((y_bin - p_true) ** 2)) / float(np.var(y_bin))
+    assert abs(ev.confirm_r2 - expected_r2) < 1e-9
+    assert ev.f45_metrics.get("task") == "binary"
+
