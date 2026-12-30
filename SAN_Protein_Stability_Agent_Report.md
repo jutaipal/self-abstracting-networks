@@ -1,4 +1,4 @@
-# SAN Mission 1 & Mission 2 — Agent & Technical Verification Report
+# Zero-Shot Protein Folding Stability (Mission 2) — Agent & Technical Verification Report
 
 > **Audience:** Autonomous AI agents, automated verifiers, and engineering/scientific reviewers.  
 > **Paired Human Research Brief (4-page *Nature*/*Science* style for protein biophysicists + general scientific readers):** [`SAN_Protein_Stability_Report.pdf`](SAN_Protein_Stability_Report.pdf)  
@@ -6,16 +6,13 @@
 
 ---
 
-## 1. Machine-Scannable Provenance & Contract Header
+## 1. Machine-Scannable Provenance & Executive Summary
 
 ```yaml
+study: "Mission 2 — Zero-Shot Protein Folding Stability with Adversarial Self-Abstraction"
 repository: jutaipal/self-abstracting-networks
 branch: unified-self-abstractor-api
 main_branch_modified: false
-commits:
-  mission1_repair: "92777f1"
-  mission2_benchmark: "e97a011"
-  prompts_branch_log: "48e032a"
 hardware:
   gpu: "NVIDIA GeForce RTX 3060 (12 GB VRAM)"
   python: "/opt/venv/bin/python3 (PyTorch 2.8.0+cu128)"
@@ -35,36 +32,42 @@ data_sha256_prefix16:
   mgnify_dmsv4_splits: "f0e146fab1e2fd32"
   domainome_table2: "d51e28772201eb05"
 raw_results_json:
-  mission1: "results/mission1_permutation_and_integrity_audit.json"
-  mission2: "results/mission2_protein_stability_results.json"
+  primary_benchmark: "results/mission2_protein_stability_results.json"
+  orthogonality_audit: "results/mission2_orthogonality_audit.json"
 novelty_or_breakthrough_claims: false
 ```
 
+### Direct Answers to Core Scientific Questions
+1. **Better or worse than existing published predictors standalone?**
+   - **Better than `ProteinDPO` in MAE & catastrophic errors** (`0.600` vs. `0.693 kcal/mol`; `2.1%` vs. `8.1%` `|e| > 2 kcal/mol`; SAN wins `17/28` unseen proteins in MAE), though `ProteinDPO` achieves higher within-protein rank correlation (`0.754` vs. `0.625`).
+   - **Worse standalone than atomic-graph and foundation-PLM predictors:** `SAN_PureBiophys_ASA` (`40` params, `0.600 kcal/mol`, `ρ = 0.625`) trails `ThermoMPNN` (`0.529`, `ρ = 0.765`), `SaProtdG` (`0.503`, `ρ = 0.795`), and `ESM3dG` (`0.489`, `ρ = 0.775`) by `0.07–0.11 kcal/mol` (winning `7/28`–`9/28` proteins).
+2. **Does SAN have measurable *orthogonal predictive value* on top of published predictors?**
+   - **Yes — in BOTH tail-error point blending AND out-of-distribution uncertainty calibration (strict 17-cluster Leave-One-Cluster-Out):**
+     - **Partial residual correlation:** `partial r(y, SAN | pub) = +0.204` (`ThermoMPNN`), `+0.275` (`ESM3dG`), `+0.296` (`SaProtdG`), `+0.305` (`ProteinDPO`).
+     - **Catastrophic error reduction (strict LOCO blend `pub + 40p SAN`):** trims `|e| > 2 kcal/mol` by **17–24% relative across all four published models** (`ESM3dG: 1.69% → 1.28%`, `ThermoMPNN: 1.60% → 1.33%`, `SaProtdG: 2.51% → 1.96%`, `ProteinDPO: 2.68% → 2.09%`), while lifting pooled `r` (`ESM3dG: 0.742 → 0.763`, `ThermoMPNN: 0.745 → 0.755`, `SaProtdG: 0.709 → 0.733`, `ProteinDPO: 0.650 → 0.691`) and improving `ThermoMPNN` on all four metrics simultaneously. *(Caveat: linear LOCO slightly reduces per-protein `ρ` on `SaProtdG` `0.795 → 0.783` and `ProteinDPO` `0.754 → 0.743`.)*
+     - **Orthogonal OOD uncertainty value (strongest orthogonal gain):** Transferring SAN's 4-parameter physical variance law (`[CN_8A, |dV|, pLDDT]`, fit strictly on MegaScale train/val) onto unmodified published point predictions via a single LOCO scalar scale cuts NLL by **`0.080–0.187 bits/mutation`** across all four published models (`ESM3dG: 1.559 → 1.459 [−0.101b, uncRho=+0.256]`, `SaProtdG: 1.624 → 1.517 [−0.107b, +0.261]`, `ThermoMPNN: 1.568 → 1.488 [−0.080b, +0.269]`, `ProteinDPO: 2.137 → 1.951 [−0.187b, +0.347]`) with `88.5%–90.2%` coverage at `90%` nominal.
+
 ---
 
-## 2. Code & API Contract Deltas (Mission 1 + Mission 2)
+## 2. General-Purpose Integration & Protein Stability Module
 
-| File | Delta | Backward Compatibility |
+| File | Role | Backward Compatibility |
 |---|---|---|
-| `san/session/engine.py` | Replaced all column-index prefixes (`[:14]`, `[:8]`, `[:7]`) with `_select_equivariant_coord_subset()` + `_screen_interactions_equivariant()` (vectorized all-pairs BLAS for `d <= 96`, exact conditioned 2nd-moment parity matrices $\Delta H^{(k)}_{ij} = N^{-1}\sum_n r_n s_{ni} s_{nj} s_{nk}$ across all $\binom{d}{3}$ triples for `d <= 80`, deterministic 20k stride screening for `N > 20k`); isolated `val_confirm` completely from `inspect()` & advisers (top-1 screened candidate confirmed via Law-2 Telescoping Kraft); fixed `CompositeAdviser` spend & `AWAITING_HUMAN` billing; enforced strictly monotonic `cumulative_candidates_tested`, `budget.*`, `adviser_budget.*`, and `_kraft_eval_step` across `rollback()`; added optional `val_groups`, `feature_names`, `initial_features`, `pair_corr_floor`, `enable_hinge_pairs`, and declarative `pos_part_prod` / `neg_part_prod`. | **100% preserved** (all new kwargs default to `None`/`False`; existing default API & JSON schema unchanged). |
-| `san/advisers/protocol.py` | Added `"pos_part_prod"` and `"neg_part_prod"` to `VALID_FEATURE_KINDS` and arity-2 check in `validate_advice_safety()`. | **100% preserved.** |
-| `san/advisers/builtin.py` | Canonicalized symmetric indices (`sorted`) and score-merged `top_residual_pairs` + `top_residual_triples` in `AlgorithmicAdviser` (prevents pair starvation of `xor3` at `d = 64`); tracked exact `calls_consumed` inside `CompositeAdviser`. | **100% preserved.** |
-| `adversarial_self_abstractor/protein_dms/zero_shot_stability_asa.py` | New zero-shot stability module: `extract_pdb_structure_features()` (28 AlphaFold 3D+biophysical descriptors, zero DSSP dependency), `featurize_megascale_rows()`, `HeteroscedasticStabilityNet` (`f_BB` & `r_BB`), `MGnifyAbsoluteStabilityCNN`, `BiophysicalStabilityAdviser` (`r_BB`-prioritized `san.advisers.Adviser`), and `evaluate_per_protein_stability()`. | Additive module. |
-| `tests/test_san_session_and_advisers.py` | Added regression tests for exact column-permutation equivariance (`max_drift < 1e-10`), `val_confirm` isolation, monotonic rollback accounting, `CompositeAdviser` budget cap, `val_groups` group-disjoint splitting, and `pos_part_prod`/`neg_part_prod` discovery + JSON round-trip. | `52/52` green. |
+| `san/session/engine.py` | Added optional `val_groups` (strictly cluster-disjoint `val_screen`/`val_confirm`), `feature_names`, `initial_features`, `pair_corr_floor`, `enable_hinge_pairs`, declarative `pos_part_prod` / `neg_part_prod`, and fast 20k-stride screening for `N > 20k` (exact ridge fit & Kraft confirmation still use 100% of rows). | **100% preserved** (all new kwargs default to `None`/`False`). |
+| `san/advisers/protocol.py` | Registered `"pos_part_prod"` and `"neg_part_prod"` in `VALID_FEATURE_KINDS` and arity-2 validation. | **100% preserved.** |
+| `adversarial_self_abstractor/protein_dms/zero_shot_stability_asa.py` | Zero-shot stability module: `extract_pdb_structure_features()` (28 AlphaFold 3D+biophysical descriptors, zero DSSP dep), `featurize_megascale_rows()`, `HeteroscedasticStabilityNet` (`f_BB` & `r_BB`), `MGnifyAbsoluteStabilityCNN`, `BiophysicalStabilityAdviser` (`r_BB`-prioritized `san.advisers.Adviser`), and `evaluate_per_protein_stability()`. | Additive module. |
+| `experiments/run_mission2_protein_stability.py` | End-to-end MegaScale + 3-fold cluster CV + MGnify Stability + Domainome 1.0 GPU benchmark. | Reproducible (`seed=2026`). |
+| `experiments/run_mission2_orthogonality_audit.py` | Strict 17-cluster LOCO orthogonality & physical-uncertainty transfer audit against published `fig3` predictors. | Reproducible. |
 
 ---
 
-## 3. Scientific Integrity, Leakage & Null-Control Assertions
+## 3. Leakage & Dataset Integrity Assertions
 
-| Check | Result | Target / Gate | Status |
+| Check | Result | Gate | Status |
 |---|---|---|---|
-| Mission 1 column permutation drift (5 seeds × 5 perms × 5 active arms) | **`0.000000`** (`R² = 0.9888`) | `< 1e-10` | **PASS** |
-| Mission 1 high-$d$ tail zero-marginal recovery (`d = 24 / 48 / 64`, signal in last 5 cols) | **`R² = 0.9884 / 0.9871 / 0.9876`** (`xor3=True`, `271 ms` at `d=64`) | `> 0.95` | **PASS** |
-| Mission 1 pure-null FWER (`20` seeds, `d = 16`, `AlgorithmicAdviser`) | **`0 / 20 (0.0%)`** | `<= 5%` | **PASS** |
-| Mission 1 code-injection safety filter (`exec`/`eval`/`lambda`/`__import__`) | **`100%` blocked** | `100%` | **PASS** |
-| MegaScale PDB residue alignment across all 298 WT proteins | **`298 / 298 (100.0%)`** exact | `100%` | **PASS** |
+| MegaScale AlphaFold PDB 1-to-1 residue alignment (`298` proteins) | **`298 / 298 (100.0%)`** exact | `100%` | **PASS** |
 | MegaScale `fig3` ground-truth identity (`experiment == ddG_ML`) | `max abs diff = 2.38e-7` (`r = 1.000000`, `28,172/28,172`) | `< 1e-5` | **PASS** |
-| MegaScale cluster & homology exclusion (test = 28 proteins, 17 clusters) | Excluded `17` test clusters (`75` prots) + `3` seq-id clusters (`15, 47, 135`); **verified max global seq-id = `26.61%`** (`Bio.Align.PairwiseAligner`) | `<= 30.0%` & disjoint clusters | **PASS** |
+| MegaScale cluster & homology exclusion (test = `28` proteins, `17` clusters) | Excluded `17` test clusters (`75` prots) + `3` seq-id clusters (`15, 47, 135`); **verified max global seq-id = `26.61%`** (`Bio.Align.PairwiseAligner`) | `<= 30.0%` & disjoint clusters | **PASS** |
 | `SANSession` internal `val_groups` split (`34` val proteins, `24` clusters) | `16` screen clusters ∩ `8` confirm clusters `= ∅` | Strictly disjoint | **PASS** |
 | Domainome 1.0 homology exclusion vs. MegaScale train+val | Excluded `12` domains `> 30%`; kept `138` domains (`48` Pfam families, `174,752` variants); **verified max global seq-id = `29.7%`** | `<= 30.0%` & 0 Domainome labels | **PASS** |
 
@@ -74,7 +77,7 @@ novelty_or_breakthrough_claims: false
 
 ### 4.1 Experiment A — MegaScale Zero-Shot $\Delta\Delta G$ (`28` Unseen Proteins, `28,172` Single Substitutions)
 
-- Split: Train = `166` proteins (`73` clusters, `149,138` mutants), Val = `34` proteins (`24` clusters, `30,844` mutants), Test = `28` proteins (`17` clusters, `28,172` mutants). Feature scaling: zero-preserving positive RMS scaling fit strictly on train (`0.0` preserved for signed deltas & burial counts).
+- Split: Train = `166` proteins (`73` clusters, `149,138` mutants), Val = `34` proteins (`24` clusters, `30,844` mutants), Test = `28` proteins (`17` clusters, `28,172` mutants). Zero-preserving positive RMS scaling fit strictly on train (`0.0` preserved for signed deltas & burial).
 
 | Model | Prot MAE (mean / med) | Prot $\rho$ | All MAE | All $r$ | Cat `>2` | `q99` | Cov90 | NLL (b) | Unc $\rho$ | Core MAE | Surf MAE | Params | Train (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -94,7 +97,18 @@ novelty_or_breakthrough_claims: false
 | `Published_Single_ESM3dG` | 0.499 / — | 0.770 | 0.507 | 0.743 | 2.1% | — | 89.4% | 1.59 | — | — | — | — | — |
 | `Published_ESM3dG` | 0.489 / 0.417 | 0.775 | 0.497 | 0.755 | 2.0% | 2.32 | 89.4% | 1.56 | — | 0.679 | 0.318 | — | — |
 
-#### 3-Fold Cluster-Disjoint Internal Cross-Validation (`200` Non-Test MegaScale Proteins)
+### 4.2 Quantitative Orthogonality Audit vs. Published Predictors (Strict 17-Cluster LOCO)
+
+| Published Predictor | SAN Wins (MAE) | Err Corr | `partial r` (SAN\|pub) | LOCO Pub MAE / $\rho$ / `cat>2` | LOCO +40p SAN MAE / $\rho$ / `cat>2` | LOCO +SAN Blend $w_{\text{pub}}, w_{\text{SAN}}$ | SAN Physical $\sigma$ on Raw Pub: NLL ($\Delta$NLL) / `uncRho` / `cov90` |
+|---|---:|---:|---:|---|---|---|---:|
+| `ProteinDPO` | `17/28` | 0.824 | `+0.305` | `0.579 / 0.754 / 2.68%` | **`0.558`** `/ 0.743 /` **`2.09%`** | `2.18, 0.55` | `2.137 → 1.951` (**`-0.187b`**) / `+0.347` / `88.5%` |
+| `ThermoMPNN` | `9/28` | 0.705 | `+0.204` | `0.509 / 0.765 / 1.60%` | **`0.505 / 0.767 / 1.33%`** | `0.70, 0.33` | `1.568 → 1.488` (**`-0.080b`**) / `+0.269` / `90.2%` |
+| `SaProtdG` | `9/28` | 0.692 | `+0.296` | `0.532 / 0.795 / 2.51%` | **`0.517`** `/ 0.783 /` **`1.96%`** | `0.64, 0.46` | `1.624 → 1.517` (**`-0.107b`**) / `+0.261` / `89.2%` |
+| `ESM3dG` | `7/28` | 0.675 | `+0.275` | `0.508 / 0.775 / 1.69%` | **`0.495 / 0.778 / 1.28%`** | `0.72, 0.40` | `1.559 → 1.459` (**`-0.101b`**) / `+0.256` / `89.2%` |
+
+*(Note: `+SAN_ASA_Guided_NN` LOCO blends achieve slightly stronger point scores on `ESM3dG` [`MAE 0.492, ρ 0.784, r 0.766, cat>2 1.20%`] and `ThermoMPNN` [`MAE 0.505, ρ 0.769, r 0.755, cat>2 1.35%`]; full dict in `results/mission2_orthogonality_audit.json`.)*
+
+### 4.3 3-Fold Cluster-Disjoint Internal CV (`200` Non-Test MegaScale Proteins) & Discovered Laws
 
 | Fold (`n_prots`) | `H1_Linear_3D` MAE / $\rho$ | `SAN_PureBiophys_ASA` MAE / $\rho$ | `f_BB_NoASA` MAE / $\rho$ | `SAN_ASA_Guided_NN` MAE / $\rho$ |
 |---|---:|---:|---:|---:|
@@ -103,58 +117,24 @@ novelty_or_breakthrough_claims: false
 | Fold 2 (`74`) | 0.577 / 0.574 | **0.552 / 0.598** | 0.543 / 0.638 | 0.540 / 0.643 |
 | **Mean (3 folds)** | **0.588 / 0.561** | **0.568 / 0.582** | **0.546 / 0.629** | **0.548 / 0.634** |
 
-#### Adversarial Residual Critic (`r_BB`) Whitening & Exact Discovered Nonlinear Laws
+- **`r_BB` Adversarial Whitening:** Before ASA (`H1_Linear_3D`), `r_BB` extracts `7.18%` of test residual variance (`0.04799 kcal²/mol²`). After `SAN_PureBiophys_ASA` discovers 6 nonlinear laws (`d_polarity * cn_8A` `-0.3894`, `hse_up * plddt` `-0.2609`, `d_polarity * hse_up` `-0.1222`, `xor2(d_aromatic, plddt)` `-0.0611`, `d_charge * neigh_charge` `-0.0479`, `d_sheet_prop * neigh_hydropathy` `+0.0445`), `r_BB` drops to `3.05%` (`0.01917`) — **`60.05%` whitened**.
 
-- **`r_BB` BEFORE ASA (`H1_Linear_3D` residuals):** test residual var = `0.66789`, `r_BB` extractable $R^2$ = **`7.18%`** (`0.04799 kcal²/mol²`).
-- **`r_BB` AFTER ASA (`SAN_PureBiophys_ASA` residuals):** test residual var = `0.62774`, `r_BB` extractable $R^2$ = **`3.05%`** (`0.01917 kcal²/mol²`) → **`60.05%` of `r_BB`-extractable nonlinear variance absorbed into 6 explicit terms**:
+### 4.4 MGnify Stability Absolute $\Delta G$ (`3,282` Test Domains) & Domainome 1.0 `aPCA` (`138` Unseen Human Domains)
 
-| Rank | `kind` | Expression (RMS-scaled physical zero preserved) | Weight (kcal/mol) | Origin | Struct Bits |
-|---:|---|---|---:|---|---:|
-| 1 | `pair_prod` | `d_polarity * cn_8A` | `-0.3894` | `adviser:composite_adviser` | 8.0 |
-| 2 | `pair_prod` | `hse_up * plddt` | `-0.2609` | `autonomous` | 8.0 |
-| 3 | `pair_prod` | `d_polarity * hse_up` | `-0.1222` | `adviser:composite_adviser` | 8.0 |
-| 4 | `xor2` | `xor2(d_aromatic, plddt)` | `-0.0611` | `autonomous` | 8.0 |
-| 5 | `pair_prod` | `d_charge * neigh_charge` | `-0.0479` | `autonomous` | 8.0 |
-| 6 | `pair_prod` | `d_sheet_prop * neigh_hydropathy` | `+0.0445` | `autonomous` | 8.0 |
-
----
-
-### 4.2 Experiment B — MGnify Stability Absolute $\Delta G$ (`451,221` Train / `817` Val / `3,282` Test)
-
-| Model | Test MAE (kcal/mol) | Pearson $r$ | Spearman $\rho$ | Cat `>2 kcal/mol` | Params |
-|---|---:|---:|---:|---:|---:|
-| `SeqComp_Linear_AbsDG` | 1.143 | 0.479 | 0.518 | 16.0% | 26 |
-| `SAN_AbsDG_ASA` (`0` nonlinear rules accepted) | 1.143 | 0.479 | 0.518 | 16.0% | 26 |
-| `MGnify_AbsDG_CNN` (1D dilated CNN, 48s GPU) | **1.063** | 0.567 | 0.586 | 13.9% | 123,289 |
-| `Published_IFUM` | 1.135 | 0.598 | 0.620 | 18.3% | — |
-| `Published_BioEMU` | 0.971 | 0.646 | 0.653 | 10.0% | — |
-| `Published_Single_ESM3dG` | 0.605 | 0.858 | 0.873 | 3.0% | — |
-| `Published_ESM3dG` | 0.595 | 0.860 | 0.874 | 2.6% | — |
-| `Published_SaProtdG` | 0.615 | 0.865 | 0.878 | 2.4% | — |
-
-### 4.3 Experiment C — Domainome 1.0 Auxiliary Cellular Abundance (`aPCA`, `138` Unseen Domains, `48` Pfam Families, `174,752` Variants, Zero Domainome Training Labels)
-
-| Model (Sequence-Only Zero-Shot Transfer) | Per-Domain $\rho$ (mean) | Per-Domain $\rho$ (median) | Per-Pfam $\rho$ (mean) | Pooled $\rho$ |
-|---|---:|---:|---:|---:|
-| `MGnify_AbsDG_FiniteDiff` | 0.106 | 0.103 | 0.117 | 0.094 |
-| `SAN_Seq_ASA_Guided_NN` (MegaScale) | 0.243 | 0.243 | 0.239 | 0.216 |
-| `f_BB_SeqOnly_NoASA` (MegaScale) | 0.250 | 0.260 | 0.242 | 0.241 |
-| `H0_SeqOnly_Linear` (MegaScale) | 0.278 | 0.283 | 0.274 | 0.270 |
-| **`SAN_Seq_ASA` (MegaScale)** | **0.285** | **0.292** | **0.280** | **0.258** |
-| `BLOSUM62_Only` (0-param evolutionary ceiling) | 0.299 | 0.298 | 0.296 | 0.288 |
+- **MGnify (`451,221` train / `817` val / `3,282` test):** `SeqComp_Linear` (`1.143`, `r=0.479`), `SAN_AbsDG_ASA` (`1.143`, `0` nonlinear rules accepted), `MGnify_AbsDG_CNN` (**`1.063`**, `r=0.567, ρ=0.586`), `Published_IFUM` (`1.135`, `r=0.598`), `Published_BioEMU` (`0.971`, `r=0.646`), `Published_SaProtdG` (`0.615`, `r=0.865`), `Published_ESM3dG` (`0.595`, `r=0.860`).
+- **Domainome 1.0 (`138` domains, `48` Pfams, `174,752` variants, seq-only, zero Domainome labels):** `MGnify_AbsDG_FiniteDiff` (`ρ=0.106`), `SAN_Seq_ASA_Guided_NN` (`0.243`), `f_BB_SeqOnly_NoASA` (`0.250`), `H0_SeqOnly_Linear` (`0.278`), **`SAN_Seq_ASA` (`0.285`, median `0.292`, Pfam `0.280`)**, `BLOSUM62_Only` (`0.299`, Pfam `0.296`).
 
 ---
 
 ## 5. Structured Negative-Result & Open-Wall Registry (Per `AGENTS.md`)
 
-| ID | Finding / Wall | Status | Stage of Loss | Evidence | Replacement Trigger / Likely Unlock |
-|---|---|---|---|---|---|
-| `W1` | Adding SAN backbone to 228k MLP (`SAN_ASA_Guided_NN`) does not beat `f_BB_NoASA` on mean per-protein MAE (`0.592` vs `0.587`; CV `0.548` vs `0.546`) | **DISPROVEN** (for smooth 28-feature tabular MLP) | Surface variance (`0.430 -> 0.446`) offsets buried-core gain (`0.764 -> 0.749`) | Both held-out `fig3` test & 3-fold CV | Only reconsider residual MLP fusion when SAN discovers non-smooth/higher-order primitives unavailable to MLP, or when regularizing residual head strictly by burial stratum. |
-| `W2` | `0.06–0.11 kcal/mol` MAE and `0.10–0.14` $\rho$ gap vs. `ThermoMPNN` (`0.529`), `SaProtdG` (`0.503`), `ESM3dG` (`0.489`) | **DEFERRED (REPRESENTATION CEILING)** | Missing atomic/evolutionary inputs (only `3.05%` residual left in `r_BB` on 28 coarse PDB features) | `r_BB` whitening (`7.18% -> 3.05%`) + core MAE (`0.75` vs `0.68`) | **Unlock:** Supply atomic rotamer clash/H-bond/SASA energies (e.g., FoldX/Rosetta-lite or GNN geometric messages) and/or frozen PLM log-odds (`ESM2`/`ProteinMPNN`) as declarative SAN inputs, then re-run `SANSession` + `r_BB` whitening. |
-| `W3` | Neural Gaussian-NLL variance heads invert OOD uncertainty ranking (`uncRho = -0.012` to `-0.194`) | **DISPROVEN** (unregularized neural log-var OOD) | Neural `head_logvar` overfits training-protein heteroscedasticity | Reliability deciles (`Fig 2b`) & NLL (`1.77–1.78b` vs `1.65b` physical law) | **Unlock:** Replace neural `head_logvar` with an explicit SAN-discovered physical variance law (or cluster-grouped post-hoc calibration). |
-| `W4` | MGnify absolute-$\Delta G$ 1D-CNN finite differences fail on single-mutant $\Delta\Delta G$ (`MAE = 0.851`, `cat>2 = 11.5%`); SAN finds `0` global AA-composition pairs for absolute $\Delta G$ | **DISPROVEN** (naive finite-diff $\Delta G$ & bag-of-AA absolute $\Delta G$) | Single-site sequence noise amplification without 3D packing; sequence-order motifs invisible to AA fractions | Exp B (`1.063` abs $\Delta G$) vs Exp A (`0.851` finite-diff $\Delta\Delta G$) | **Unlock:** Train joint multi-task ($\Delta G + \Delta\Delta G$) or structure-conditioned models rather than finite-differencing sequence-only $\Delta G$ CNNs. |
-| `W5` | Sequence-only MegaScale models trail 0-param `BLOSUM62` (`0.285` vs `0.299`) on Domainome `aPCA` | **DEFERRED (MISSING 3D STRUCTURES)** | No AlphaFold PDB coordinates extracted for Domainome 138 domains in this pilot | Exp C (`138` domains, `48` Pfams) | **Unlock:** Fetch AlphaFoldDB PDBs for Domainome UniProt IDs (`uniprot_ID` already in Table 2) and evaluate `SAN_PureBiophys_ASA` (3D) zero-shot on Domainome `aPCA`. |
-| `W6` | Mission 1 exact 2-way/3-way screening cuts over to equivariant coordinate pool above `d > 96` / `d > 80` | **DEFERRED (COMPUTE BOUND)** | $O(d^3)$ exact parity cost at very large $d$ | `san/session/engine.py` `_select_equivariant_coord_subset()` | **Unlock:** Randomized Walsh–Hadamard / sketching parity screens if future benchmarks require `d > 100` zero-marginal 3-way interactions. |
+| ID | Finding / Wall | Status | Stage of Loss | Replacement Trigger / Likely Unlock |
+|---|---|---|---|---|
+| `W1` | `SAN_ASA_Guided_NN` ties `f_BB_NoASA` on mean MAE (`0.592` vs `0.587`; CV `0.548` vs `0.546`) | **DISPROVEN** (for 28-feature tabular MLP) | Surface variance (`0.430 -> 0.446`) offsets core gain (`0.764 -> 0.749`) | Reconsider only with non-smooth/atomic primitives unavailable to tabular MLP or burial-gated residual heads. |
+| `W2` | `0.07–0.11 kcal/mol` standalone MAE gap vs. `ThermoMPNN` / `SaProtdG` / `ESM3dG` | **DEFERRED (REPRESENTATION CEILING)** | Coarse 28 PDB descriptors omit atomic rotamers, H-bonds & MSA/PLM co-variation (`r_BB` left = `3.05%`) | Supply atomic packing/H-bond energies or frozen PLM log-odds as declarative SAN primitives and re-run `SANSession`. |
+| `W3` | Neural Gaussian-NLL variance heads invert OOD uncertainty ranking (`uncRho = -0.012` to `-0.194`) | **DISPROVEN** (unregularized neural log-var OOD) | Neural `head_logvar` overfits training-protein noise | Replace neural `head_logvar` with explicit SAN-discovered physical variance laws (already verified `−0.08` to `−0.19` bits/mut across all 4 published predictors!). |
+| `W4` | MGnify absolute-$\Delta G$ CNN finite-diff fails on MegaScale $\Delta\Delta G$ (`MAE 0.851, cat>2 11.5%`); SAN finds `0` AA-composition pairs for absolute $\Delta G$ | **DISPROVEN** (finite-diff sequence $\Delta G$ & bag-of-AA $\Delta G$) | Sequence noise amplification without 3D packing; folding motifs invisible to AA fractions | Use joint multi-task ($\Delta G + \Delta\Delta G$) or structure-conditioned models. |
+| `W5` | Sequence-only MegaScale transfer trails `BLOSUM62` (`0.285` vs `0.299`) on Domainome `aPCA` | **DEFERRED (MISSING 3D STRUCTURES)** | No AlphaFoldDB PDBs extracted for the 138 Domainome domains yet | Fetch AlphaFoldDB PDBs via `uniprot_ID` and evaluate 3D `SAN_PureBiophys_ASA` zero-shot on Domainome `aPCA`. |
 
 ---
 
@@ -162,13 +142,9 @@ novelty_or_breakthrough_claims: false
 
 ```bash
 cd /home/agy/.gemini/antigravity-cli/scratch/san-unified-api
-# 1. Full unit & regression test suite (52 tests)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -q tests/ inference_self_abstraction/test_itsa.py test_unified_self_abstractor_api.py
-# 2. Mission 1 permutation-equivariance, tail-distractor, null-FWER & rollback audit
-OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission1_audit.py
-# 3. Mission 2 full GPU benchmark (MegaScale + 3-fold CV + MGnify + Domainome)
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_protein_stability.py
-# 4. Regenerate airy 2-panel Nature-style figures + 4-page Human PDF Research Brief
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_orthogonality_audit.py
 python3 experiments/generate_mission2_figures.py
 python3 experiments/build_mission2_pdf_report.py
 ```

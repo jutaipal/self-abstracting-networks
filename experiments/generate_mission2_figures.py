@@ -50,10 +50,10 @@ def _panel_label(ax, letter: str, x: float = -0.14, y: float = 1.07) -> None:
     ax.text(x, y, letter, transform=ax.transAxes, fontsize=12.0, fontweight="bold", color=C_INK, va="bottom", ha="left")
 
 
-def make_fig1(m1: dict, m2: dict) -> None:
+def make_fig1(orth: dict, m2: dict) -> None:
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(10.2, 3.55),
-        gridspec_kw={"width_ratios": [1.22, 0.92], "wspace": 0.42},
+        gridspec_kw={"width_ratios": [1.12, 1.05], "wspace": 0.44},
     )
 
     # --- Panel a: Zero-shot MegaScale ΔΔG progression + r_BB whitening ---
@@ -108,30 +108,34 @@ def make_fig1(m1: dict, m2: dict) -> None:
         frameon=True, facecolor="white", edgecolor=C_GRID, fontsize=7.1, handlelength=1.8, columnspacing=0.9,
     )
 
-    # --- Panel b: Mission 1 permutation-equivariant repair ---
-    perm_r2 = m1["permutation_equivariance"]["Autonomous_Order3"]["by_perm"]["rotate_plus5"]["mean_r2"]
-    d64 = m1["distractor_stress"]["d_64"]["test_r2"]
-    b_lbls = ["Pre-fix\n(canon.)", "Pre-fix\n(rotate +5)", "Fixed\n(5 perms)", "Fixed\n(d=64 tail)"]
-    b_vals = [0.989, 0.387, perm_r2, d64]
-    b_cols = [C_SLATE, C_VERM, C_GREEN, C_BLUE]
-    xb = np.arange(len(b_lbls))
+    # --- Panel b: Orthogonal value of 40-param SAN on top of published predictors (strict LOCO) ---
+    comps = orth["comparisons"]
+    pub_order = ["ProteinDPO", "SaProtdG", "ThermoMPNN", "ESM3dG"]
+    cat_only = [100.0 * comps[k]["loco_pub_only"]["cat2"] for k in pub_order]
+    cat_plus = [100.0 * comps[k]["loco_pub_plus_san_bio"]["cat2"] for k in pub_order]
+    dnll = [comps[k]["san_physical_uncertainty_on_pub"]["delta_nll_bits"] for k in pub_order]
+    xb = np.arange(len(pub_order))
+    w = 0.35
     ax2.yaxis.grid(True, color=C_GRID, lw=0.7, zorder=0)
     ax2.set_axisbelow(True)
-    bars2 = ax2.bar(xb, b_vals, width=0.52, color=b_cols, edgecolor="none", zorder=3)
-    ax2.set_ylim(0.0, 1.16)
+    b_o = ax2.bar(xb - w / 2, cat_only, width=w, color=C_SLATE, edgecolor="none", label="Published alone (LOCO)", zorder=3)
+    b_p = ax2.bar(xb + w / 2, cat_plus, width=w, color=C_GREEN, edgecolor="none", label="+ 40p SAN physics", zorder=3)
+    ax2.set_ylim(0.0, 3.55)
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(b_lbls)
-    ax2.set_ylabel("Held-out test $R^2$")
-    ax2.set_title("Algorithmic fix: column-order invariance", pad=10, color="#334155")
-    _panel_label(ax2, "b", x=-0.18, y=1.06)
-    for b, v in zip(bars2, b_vals):
-        ax2.text(b.get_x() + b.get_width() / 2, v + 0.025, f"{v:.3f}", ha="center", va="bottom",
-                 fontsize=8.3, fontweight="bold" if v > 0.9 or v < 0.5 else "normal", color=C_INK)
-    ax2.text(
-        1.0, 0.72, "max drift = 0.000000\nnull FWER = 0/20",
-        ha="center", va="center", fontsize=7.8, color=C_GREEN, fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.35", fc="#F0FDFA", ec=C_GREEN, lw=0.8),
-    )
+    ax2.set_xticklabels(pub_order, fontsize=8.1)
+    ax2.set_ylabel("Catastrophic errors |e| > 2 kcal/mol (%)")
+    ax2.set_title("Orthogonal value added to published predictors", pad=10, color="#334155")
+    _panel_label(ax2, "b", x=-0.16, y=1.06)
+    for bo, bp, vo, vp, dn in zip(b_o, b_p, cat_only, cat_plus, dnll):
+        ax2.text(bo.get_x() + bo.get_width() / 2, vo + 0.06, f"{vo:.2f}%", ha="center", va="bottom", fontsize=7.2, color=C_SLATE)
+        ax2.text(bp.get_x() + bp.get_width() / 2, vp + 0.06, f"{vp:.2f}%", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=C_GREEN)
+        ax2.text(
+            (bo.get_x() + bp.get_x() + bp.get_width()) / 2,
+            max(vo, vp) + 0.32,
+            f"ΔNLL {dn:+.2f}b",
+            ha="center", va="bottom", fontsize=7.0, color=C_BLUE, fontweight="bold",
+        )
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=C_GRID, fontsize=7.4)
 
     fig.savefig(FIG_DIR / "fig1_m1_and_megascale_ladder.png", bbox_inches="tight", pad_inches=0.10)
     plt.close(fig)
@@ -289,16 +293,16 @@ def make_fig3(m2: dict) -> None:
 
 
 def main() -> None:
-    m1 = json.loads((RESULTS_DIR / "mission1_permutation_and_integrity_audit.json").read_text())
+    orth = json.loads((RESULTS_DIR / "mission2_orthogonality_audit.json").read_text())
     m2 = json.loads((RESULTS_DIR / "mission2_protein_stability_results.json").read_text())
     pq_path = RESULTS_DIR / "mission2_test_predictions.parquet"
     if not pq_path.exists():
         pq_path = DATA_DIR / "mission2_test_predictions.parquet"
     pred_df = pd.read_parquet(pq_path)
-    make_fig1(m1, m2)
+    make_fig1(orth, m2)
     make_fig2(m2, pred_df)
     make_fig3(m2)
-    print("Generated airy 2-panel Nature-style figures in", FIG_DIR)
+    print("Generated Mission 2 airy 2-panel Nature-style figures in", FIG_DIR)
 
 
 if __name__ == "__main__":

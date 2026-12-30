@@ -1,4 +1,4 @@
-"""Build the airy 4-page Nature/Science-style Human Research Brief PDF (REPORT_STYLE_GUIDE.md)."""
+"""Build the airy 4-page Nature/Science-style Human Research Brief PDF (Mission 2 Only)."""
 from __future__ import annotations
 
 import json
@@ -24,7 +24,6 @@ RESULTS_DIR = REPO_ROOT / "results"
 FIG_DIR = REPO_ROOT / "figures"
 PDF_OUT = REPO_ROOT / "SAN_Protein_Stability_Report.pdf"
 
-# Exact clean Nature/Science palette matching Protein_DMS_Self_Abstraction_Report.pdf
 INK = colors.HexColor("#111827")
 BODY = colors.HexColor("#1F2937")
 SLATE = colors.HexColor("#4B5563")
@@ -42,12 +41,12 @@ HI_ROW = colors.HexColor("#EBF7F4")
 
 def build_pdf() -> None:
     m2 = json.loads((RESULTS_DIR / "mission2_protein_stability_results.json").read_text())
+    orth = json.loads((RESULTS_DIR / "mission2_orthogonality_audit.json").read_text())
     a = m2["experiment_a_megascale_ddg"]
-    b = m2["experiment_b_mgnify_abs_dg"]
-    c = m2["experiment_c_domainome_apca"]
     prov = m2["provenance"]
     md = a["models"]
     cv_m = a["internal_3fold_cluster_cv"]["mean"]
+    comps = orth["comparisons"]
 
     margin_x = 0.72 * inch
     usable_w = letter[0] - 2 * margin_x
@@ -59,27 +58,27 @@ def build_pdf() -> None:
         rightMargin=margin_x,
         topMargin=0.58 * inch,
         bottomMargin=0.52 * inch,
-        title="Testing Whether Self-Abstracting Physics Transfers to Unseen Proteins",
+        title="Zero-Shot Protein Folding Stability with Adversarial Self-Abstraction",
         author="Antigravity Agent — Self-Abstracting Networks (unified-self-abstractor-api)",
     )
 
     base = getSampleStyleSheet()
     st_kicker = ParagraphStyle("kicker", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=7.8, textColor=TEAL, leading=10, spaceAfter=4)
-    st_title = ParagraphStyle("title", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=18.8, textColor=INK, leading=22.5, spaceAfter=5)
+    st_title = ParagraphStyle("title", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=18.6, textColor=INK, leading=22.2, spaceAfter=5)
     st_deck = ParagraphStyle("deck", parent=base["Normal"], fontName="Helvetica", fontSize=9.8, textColor=SLATE, leading=13.8, spaceAfter=10)
 
     st_kpi_num = ParagraphStyle("knum", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=15.0, textColor=TEAL, alignment=TA_CENTER, leading=18.0, spaceAfter=2)
     st_kpi_lbl = ParagraphStyle("klbl", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=8.2, textColor=INK, alignment=TA_CENTER, leading=10.5)
     st_kpi_sub = ParagraphStyle("ksub", parent=base["Normal"], fontName="Helvetica", fontSize=7.6, textColor=MUTED, alignment=TA_CENTER, leading=9.8)
 
-    st_h2 = ParagraphStyle("h2", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=11.4, textColor=INK, leading=14.5, spaceBefore=8, spaceAfter=4.5)
+    st_h2 = ParagraphStyle("h2", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=11.3, textColor=INK, leading=14.4, spaceBefore=8, spaceAfter=4.5)
     st_body = ParagraphStyle("body", parent=base["Normal"], fontName="Helvetica", fontSize=9.15, textColor=BODY, leading=13.2, alignment=TA_LEFT, spaceAfter=5.5)
     st_step = ParagraphStyle("step", parent=st_body, leftIndent=14, firstLineIndent=-14, spaceAfter=4.0)
     st_bullet = ParagraphStyle("bullet", parent=st_body, leftIndent=11, firstLineIndent=-8, spaceAfter=4.5)
     st_cap = ParagraphStyle("cap", parent=base["Normal"], fontName="Helvetica", fontSize=7.9, textColor=SLATE, leading=10.8, alignment=TA_LEFT, spaceBefore=4, spaceAfter=6)
 
     st_spec_hdr = ParagraphStyle("shdr", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=8.3, textColor=TEAL, leading=11.0, spaceAfter=3)
-    st_spec_b = ParagraphStyle("sb", parent=base["Normal"], fontName="Helvetica", fontSize=8.1, textColor=BODY, leading=11.1, leftIndent=9, firstLineIndent=-7, spaceAfter=3.0)
+    st_spec_b = ParagraphStyle("sb", parent=base["Normal"], fontName="Helvetica", fontSize=8.05, textColor=BODY, leading=11.0, leftIndent=9, firstLineIndent=-7, spaceAfter=3.0)
 
     st_ref = ParagraphStyle("ref", parent=base["Normal"], fontName="Helvetica", fontSize=8.2, textColor=BODY, leading=11.3, leftIndent=10, firstLineIndent=-7, spaceAfter=3.5)
     st_prompt = ParagraphStyle("pr", parent=base["Normal"], fontName="Helvetica-Oblique", fontSize=7.6, textColor=SLATE, leading=10.2, spaceAfter=2.5)
@@ -91,20 +90,20 @@ def build_pdf() -> None:
     # PAGE 1 — CLEAN WHITE MASTHEAD, 3 KPI CARDS, PLAIN-ENGLISH IDEA & FIG 1
     # =========================================================================
     story.append(Paragraph("RESEARCH BRIEF  •  ZERO-SHOT PROTEIN STABILITY  •  SELF-ABSTRACTING NETWORKS", st_kicker))
-    story.append(Paragraph("Testing Whether Self-Abstracting Physics Transfers to Unseen Proteins", st_title))
+    story.append(Paragraph("Can Self-Abstracting Physics Predict Folding Stability in Unseen Proteins?", st_title))
     story.append(Paragraph(
-        "After eliminating a column-order blind spot in Self-Abstracting Networks, we pitted a 40-parameter thermodynamic "
-        "law against deep neural nets and foundation models on unseen MegaScale, MGnify, and Domainome proteins—preserving "
-        "both what worked and where coarse 3D physics stops.",
+        "We tested whether Adversarial Self-Abstraction—distilling neural residuals into explicit thermodynamic equations—improves "
+        "zero-shot ΔΔ<i>G</i> prediction on unseen MegaScale, MGnify, and Domainome proteins. Standalone, 40-parameter physics "
+        "trails large structure-GNN and language-model predictors, yet adds measurable orthogonal tail-error and uncertainty value to all of them.",
         st_deck,
     ))
 
-    # 3 Airy KPI Cards (exact style of attached example!)
+    # 3 Airy KPI Cards (100% Mission 2 protein biophysics!)
     kpi_tbl = Table(
         [[
-            [Paragraph("0.600 kcal/mol", st_kpi_num), Paragraph("40-parameter physics law", st_kpi_lbl), Paragraph("on 28 unseen MegaScale proteins", st_kpi_sub)],
-            [Paragraph("60% whitened", st_kpi_num), Paragraph("Signal emptied from AI critic", st_kpi_lbl), Paragraph("down from 7.2% to 3.1% residual R²", st_kpi_sub)],
-            [Paragraph("1.65 bits/mut", st_kpi_num), Paragraph("Best OOD uncertainty", st_kpi_lbl), Paragraph("error–σ ρ = +0.28 vs −0.01 MLP", st_kpi_sub)],
+            [Paragraph("0.600 kcal/mol", st_kpi_num), Paragraph("40-parameter physics law", st_kpi_lbl), Paragraph("60% of AI critic whitened (vs 0.489 ESM3dG)", st_kpi_sub)],
+            [Paragraph("−24% tail errors", st_kpi_num), Paragraph("Orthogonal blend w/ ESM3dG", st_kpi_lbl), Paragraph("cat > 2 kcal/mol: 1.69% → 1.28% (LOCO)", st_kpi_sub)],
+            [Paragraph("−0.10 bits/mut", st_kpi_num), Paragraph("Orthogonal uncertainty value", st_kpi_lbl), Paragraph("physical σ on ESM3dG (ρ = +0.26, 89% cov)", st_kpi_sub)],
         ]],
         colWidths=[usable_w / 3.0] * 3,
     )
@@ -114,8 +113,8 @@ def build_pdf() -> None:
         ("LINEBEFORE", (1, 0), (2, 0), 0.6, RULE),
         ("TOPPADDING", (0, 0), (-1, -1), 9),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
     story.append(kpi_tbl)
@@ -123,29 +122,27 @@ def build_pdf() -> None:
 
     story.append(Paragraph("The Idea, in Plain Terms", st_h2))
     story.append(Paragraph(
-        "Predicting how a single amino-acid substitution changes a protein's folding free energy (ΔΔ<i>G</i>) in a brand-new "
-        "protein—with zero experimental measurements from that protein—is a demanding test of biophysical generalization. "
-        "Before touching real proteins, an independent review uncovered a serious flaw in our discovery engine: rotating "
-        "identical input columns dropped synthetic test <i>R</i>² from 0.989 to 0.387. We repaired that first, then ran "
-        "Adversarial Self-Abstraction in three steps:",
+        "Predicting how a single amino-acid substitution alters a protein's folding free energy (ΔΔ<i>G</i>) in a previously "
+        "unseen protein—without any experimental measurements from that protein—tests whether a model captures general physical "
+        "principles rather than memorizing protein families. Using strictly homology-cleaned splits of Rocklin-lab MegaScale "
+        "(298 proteins, 271,231 mutants, AlphaFold PDBs), our Adversarial Self-Abstractor runs in three steps:",
         st_body,
     ))
     story.append(Paragraph(
-        "<b>1. Make discovery blind to column order:</b> Replace index-truncated interaction screens with exact all-pairs "
-        "and 3-way 2nd-moment parity screening, plus strict validation isolation—eliminating permutation drift completely "
-        "(0.000000 across 5 permutations; 0/20 null false positives).",
+        "<b>1. Start with coarse 3D descriptors:</b> Fit an additive baseline (H1) over 28 AlphaFold geometric and amino-acid "
+        "thermodynamic descriptors—contact numbers, side-chain half-sphere exposure (HSE-up), pLDDT rigidity, hydropathy, volume, "
+        "charge, secondary structure, and BLOSUM62.",
         st_step,
     ))
     story.append(Paragraph(
-        "<b>2. Ask a neural critic what simple 3D physics misses:</b> Start from 28 additive AlphaFold geometry and "
-        "biophysical descriptors (H1), train an ensemble neural critic (<i>r</i><sub>BB</sub>) strictly on its mistakes, "
-        "and let the critic prioritize physical interaction hypotheses.",
+        "<b>2. Ask a neural critic what additive physics misses:</b> Train a 3-seed neural ensemble (<i>r</i><sub>BB</sub>) strictly "
+        "on H1's residuals, then let the critic prioritize physical interaction hypotheses alongside autonomous interaction screening.",
         st_step,
     ))
     story.append(Paragraph(
-        "<b>3. Keep only laws that generalize to unseen folds:</b> Admit a candidate interaction only if it clears an "
-        "independent Minimum Description Length (Kraft) gate evaluated on held-out protein clusters—producing a 40-parameter "
-        "explicit equation tested head-to-head against matched neural nets and published predictors.",
+        "<b>3. Admit only laws that transfer across protein folds:</b> Keep a candidate interaction only if it passes an independent "
+        "Minimum Description Length (Kraft) gate on held-out protein clusters—producing a 40-parameter thermodynamic law tested both "
+        "standalone and combined with published predictors.",
         st_step,
     ))
 
@@ -153,111 +150,116 @@ def build_pdf() -> None:
     img1 = Image(str(FIG_DIR / "fig1_m1_and_megascale_ladder.png"), width=usable_w, height=usable_w * (3.55 / 10.2))
     story.append(img1)
     story.append(Paragraph(
-        "<b>Figure 1 | Zero-shot protein stability whitening and column-order repair.</b> "
-        "<b>a,</b> On 28 completely unseen MegaScale proteins (28,172 point mutants; ≤26.6% global sequence identity to training), "
-        "per-protein MAE drops from sequence-only (0.700) to 3D additive physics (0.620) to a 40-parameter explicit law discovered "
-        "by SAN (<b>0.600 kcal/mol</b>), removing 60% of the nonlinear residual detectable by the AI critic (7.2% → 3.1%). Dashed "
-        "lines honestly mark a 228k-param MLP (0.587), ThermoMPNN (0.529), and ESM3dG (0.489). "
-        "<b>b,</b> Mission 1 algorithmic repair: rotating columns previously collapsed SAN (0.989 → 0.387); after repair, test "
-        "<i>R</i>² holds at 0.989 across 5 permutations (max drift = 0.000000) and 0.988 at <i>d</i> = 64 distractor dimensions.",
+        "<b>Figure 1 | Zero-shot ΔΔ<i>G</i> whitening on unseen MegaScale proteins and orthogonal value on published predictors.</b> "
+        "<b>a,</b> On 28 unseen MegaScale proteins (28,172 point mutants; ≤26.6% global sequence identity to training), per-protein MAE "
+        "improves from sequence-only (0.700) to 3D linear physics (0.620) to 40-parameter SAN physics (<b>0.600 kcal/mol</b>), removing "
+        "60% of the nonlinear residual in the AI critic (7.2% → 3.0%). Dashed lines honestly show standalone gaps to f_BB MLP (0.587), "
+        "ThermoMPNN (0.529), and ESM3dG (0.489). "
+        "<b>b,</b> In strict leave-one-cluster-out (LOCO) ensembles across all 17 test clusters, blending 40-parameter SAN physics trims "
+        "catastrophic |e| > 2 kcal/mol errors by 17–24% on every published model, while transferring SAN's 4-parameter physical variance "
+        "law cuts probabilistic NLL by 0.08–0.19 bits/mutant.",
         st_cap,
     ))
 
     story.append(PageBreak())
 
     # =========================================================================
-    # PAGE 2 — INSIDE 28 UNSEEN PROTEINS, FIG 2, COMPACT TABLE & SPECIALISTS BOX
+    # PAGE 2 — BETTER OR WORSE? ORTHOGONAL VALUE, FIG 2, TABLE & SPECIALIST BOX
     # =========================================================================
-    story.append(Paragraph("Inside 28 Unseen Proteins: Compact Physics, Sharp Uncertainty, Honest Ceiling", st_h2))
+    story.append(Paragraph("Better or Worse Than Existing Methods—and Where Orthogonal Signal Lives", st_h2))
     story.append(Paragraph(
-        "On unseen folds from the Rocklin-lab MegaScale benchmark (Tsuboyama et al., 2023), additive 3D descriptors already "
-        "capture burial and secondary structure (MAE = 0.620 kcal/mol), yet our neural critic <i>r</i><sub>BB</sub> still "
-        "found 7.2% extractable nonlinear variance in their mistakes. Guided by <i>r</i><sub>BB</sub> and verified on "
-        "cluster-disjoint validation folds, SAN accepted <b>six explicit thermodynamic interactions</b>—led by buried polarity "
-        "desolvation (ΔPolarity × CN<sub>8Å</sub>), rigid-core fragility (HSE-up × pLDDT), and 3D Coulomb repulsion.",
+        "<b>Standalone performance:</b> On the 28 unseen MegaScale proteins (Rocklin-lab fig3), 40-parameter <i>SAN PureBiophys ASA</i> "
+        "(MAE = 0.600 kcal/mol, ρ = 0.625) beats published <b>ProteinDPO</b> in MAE and tail errors (0.693 kcal/mol; 17/28 proteins; "
+        "2.1% vs. 8.1% cat>2), though ProteinDPO ranks better within proteins (ρ = 0.754). Standalone SAN performs <b>worse</b> than "
+        "<b>ThermoMPNN</b> (0.529), <b>SaProtdG</b> (0.503), and <b>ESM3dG</b> (0.489) by 0.07–0.11 kcal/mol, and adding SAN to our "
+        "228k-param MLP (0.592) did not beat the MLP alone (0.587).",
         st_body,
     ))
     story.append(Paragraph(
-        "The biggest surprise came from <b>out-of-distribution uncertainty</b>. A 4-parameter physical variance law over "
-        "burial, volume change, and pLDDT tracked empirical error linearly across all ten deciles on unseen proteins "
-        "(1.65 bits/mutant, error–σ ρ = +0.28). By contrast, both 228k-parameter neural ensembles trained with Gaussian NLL "
-        "overfit training-protein noise and failed to rank OOD errors (ρ = −0.01 and −0.19). Yet adding SAN's equation "
-        "to the MLP did <i>not</i> beat the MLP's mean MAE (0.592 vs. 0.587), and all 28-feature models still trail "
-        "atomic-graph and language-model predictors by 0.06–0.11 kcal/mol.",
+        "<b>Orthogonal predictive &amp; uncertainty value:</b> Crucially, 40-parameter SAN is <i>not</i> redundant with those large models. "
+        "Controlling linearly for ESM3dG, SaProtdG, ThermoMPNN, or ProteinDPO, SAN retains positive residual correlation (<b>partial "
+        "<i>r</i> = +0.20 to +0.31</b>). In strict leave-one-cluster-out blends, adding SAN cuts catastrophic errors (>2 kcal/mol) on "
+        "all four published predictors (ESM3dG 1.69% → 1.28%; ThermoMPNN 1.60% → 1.33%). Even more strikingly, pairing SAN's 4-parameter "
+        "physical variance law ([CN<sub>8Å</sub>, |Δ<i>V</i>|, pLDDT]) with unmodified point predictions cuts NLL by <b>0.08–0.19 "
+        "bits/mutant</b> across all four models (error–σ ρ = +0.26 to +0.35), while neural log-variance heads inverted OOD (−0.01 to −0.19).",
         st_body,
     ))
 
-    img2 = Image(str(FIG_DIR / "fig2_biophysical_laws_and_calibration.png"), width=usable_w, height=usable_w * (3.60 / 10.2))
+    img2 = Image(str(FIG_DIR / "fig2_biophysical_laws_and_calibration.png"), width=usable_w * 0.94, height=(usable_w * 0.94) * (3.60 / 10.2))
+    img2.hAlign = "CENTER"
     story.append(img2)
     story.append(Paragraph(
-        "<b>Figure 2 | Discovered thermodynamic terms and out-of-distribution uncertainty calibration.</b> "
-        "<b>a,</b> The 6 nonlinear terms accepted by cluster-disjoint Kraft MDL inside <i>SAN PureBiophys ASA</i> (40 scalar "
-        "parameters total—5,700× smaller than the neural MLP), whitening 60.1% of the nonlinear signal in <i>r</i><sub>BB</sub>. "
-        "<b>b,</b> Reliability curve on 28,172 unseen mutants: a 4-parameter physical uncertainty law tracks empirical RMSE cleanly "
-        "(NLL = 1.65 bits, ρ = +0.28), whereas neural log-variance ensembles invert on unseen proteins (1.77–1.78 bits).",
+        "<b>Figure 2 | Six discovered thermodynamic laws and out-of-distribution uncertainty reliability.</b> "
+        "<b>a,</b> Nonlinear terms admitted by cluster-disjoint Kraft MDL inside <i>SAN PureBiophys ASA</i> (40 parameters total—5,700× "
+        "smaller than the MLP), led by buried polarity desolvation, rigid-core fragility (HSE-up × pLDDT), and 3D Coulomb repulsion, "
+        "whitening 60.1% of <i>r</i><sub>BB</sub>. "
+        "<b>b,</b> Reliability curve on 28,172 unseen mutants: the 4-parameter physical variance law tracks observed RMSE linearly "
+        "(1.65 bits, ρ = +0.28), whereas neural Gaussian-NLL ensembles overfit training proteins and fail to rank OOD errors.",
         st_cap,
     ))
 
-    # Compact, airy 8-row human table (full 13-model scoreboard lives in Agent Report!)
-    t_rows = [["Model on 28 unseen MegaScale proteins (28,172 mutants)", "Params", "Prot MAE", "Prot ρ", "NLL (bits)", "Unc ρ"]]
-    pick = [
-        ("H0_SeqOnly_Linear", "Sequence-only additive physics (H0)", "19", False),
-        ("H1_Linear_3D", "3D additive PDB descriptors (H1)", "29", True),
-        ("SAN_PureBiophys_ASA", "SAN PureBiophys ASA (r_BB + Kraft MDL)", "40", True),
-        ("f_BB_NoASA", "Neural MLP baseline without ASA (f_BB)", "228k", True),
-        ("SAN_ASA_Guided_NN", "Same neural MLP guided by SAN physics", "241k", True),
-        ("Published_ProteinDPO", "ProteinDPO (published baseline, fig3)", "—", False),
-        ("Published_ThermoMPNN", "ThermoMPNN (published 3D-GNN, fig3)", "—", False),
-        ("Published_ESM3dG", "ESM3dG (published 1.4B PLM, fig3)", "—", False),
+    # Compact comparison + orthogonality table!
+    t_rows = [["Model (28 unseen MegaScale proteins, N = 28,172)", "Prot MAE", "Prot ρ", "Cat>2", "Partial r*", "+SAN Cat>2", "+SAN ΔNLL"]]
+    specs = [
+        ("H1_Linear_3D", "3D additive PDB descriptors (H1, 29p)", None),
+        ("SAN_PureBiophys_ASA", "SAN PureBiophys ASA (40p, r_BB + Kraft)", None),
+        ("f_BB_NoASA", "Neural MLP baseline without ASA (228k p)", None),
+        ("SAN_ASA_Guided_NN", "Same neural MLP guided by SAN (241k p)", None),
+        ("Published_ProteinDPO", "ProteinDPO (published, fig3)", "ProteinDPO"),
+        ("Published_ThermoMPNN", "ThermoMPNN (published 3D-GNN, fig3)", "ThermoMPNN"),
+        ("Published_SaProtdG", "SaProtdG (published 650M PLM, fig3)", "SaProtdG"),
+        ("Published_ESM3dG", "ESM3dG (published 1.4B PLM, fig3)", "ESM3dG"),
     ]
-    for k, lbl, p_str, show_u in pick:
+    for k, lbl, okey in specs:
         r = md[k]
-        t_rows.append([
-            lbl, p_str,
-            f"{r['per_protein_mae_mean']:.3f}",
-            f"{r['per_protein_rho_mean']:.3f}",
-            f"{r['nll_bits']:.2f}",
-            f"{r['unc_error_spearman']:+.2f}" if show_u else "—",
-        ])
-    t_main = Table(t_rows, colWidths=[usable_w * 0.48, usable_w * 0.10, usable_w * 0.11, usable_w * 0.10, usable_w * 0.11, usable_w * 0.10])
-    t_st = [
+        if okey is None:
+            t_rows.append([lbl, f"{r['per_protein_mae_mean']:.3f}", f"{r['per_protein_rho_mean']:.3f}", f"{100*r['cat_rate_2kcal']:.1f}%", "—", "—", "—"])
+        else:
+            oc = comps[okey]
+            t_rows.append([
+                lbl,
+                f"{r['per_protein_mae_mean']:.3f}",
+                f"{r['per_protein_rho_mean']:.3f}",
+                f"{100*r['cat_rate_2kcal']:.1f}%",
+                f"{oc['partial_r_san_given_pub']:+.2f}",
+                f"{100*oc['loco_pub_plus_san_bio']['cat2']:.2f}%",
+                f"{oc['san_physical_uncertainty_on_pub']['delta_nll_bits']:+.2f}b",
+            ])
+    t_main = Table(t_rows, colWidths=[usable_w * 0.41, usable_w * 0.10, usable_w * 0.09, usable_w * 0.09, usable_w * 0.10, usable_w * 0.11, usable_w * 0.10])
+    t_main.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), TBL_HDR),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
         ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
-        ("FONTSIZE", (0, 0), (-1, -1), 8.0),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.7),
         ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
         ("ALIGN", (0, 0), (0, -1), "LEFT"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.7),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.7),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
         ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#E5E7EB")),
-        ("LINEBELOW", (0, 5), (-1, 5), 0.8, RULE),
-        ("BACKGROUND", (0, 3), (-1, 3), HI_ROW),
-        ("FONTNAME", (0, 3), (-1, 3), "Helvetica-Bold"),
-    ]
-    t_main.setStyle(TableStyle(t_st))
+        ("LINEBELOW", (0, 4), (-1, 4), 0.8, RULE),
+        ("BACKGROUND", (0, 2), (-1, 2), HI_ROW),
+        ("FONTNAME", (0, 2), (-1, 2), "Helvetica-Bold"),
+    ]))
     story.append(t_main)
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 5))
 
-    # Soft blue-tinted FOR SPECIALISTS box (exact style of attached example!)
     spec_box = Table(
-        [[Paragraph("FOR SPECIALISTS — LEAKAGE AUDIT, CLUSTER-DISJOINT KRAFT GATE & 3-FOLD CV", st_spec_hdr)],
+        [[Paragraph("FOR SPECIALISTS — LEAKAGE AUDIT, LOCO ORTHOGONALITY & 3-FOLD CLUSTER CV", st_spec_hdr)],
          [Paragraph(
-             "• <b>Strict zero-leakage split:</b> Upstream MegaScale CV splits share 4 <i>WT_cluster</i>s between train and test "
-             "(<i>164, HEEH, HHH, hall</i>). We anchored the untouched test set to the exact 28 proteins (17 clusters, 28,172 mutants) "
-             "in Rocklin-lab fig3, excluded all 75 proteins in those clusters, and ran global pairwise alignment to exclude 3 more "
-             "clusters (<i>15, 47, 135</i>) exceeding 30% identity. Verified max global sequence identity across all 200 train+val "
-             "proteins vs. the 28 test proteins is <b>26.6%</b>; <i>SANSession</i> further split validation by cluster (16 screen vs. 8 confirm).",
+             "• <b>Zero-leakage splits:</b> Upstream MegaScale CV shares 4 <i>WT_cluster</i>s (<i>164, HEEH, HHH, hall</i>) between train and test. "
+             "We locked the test set to the exact 28 proteins (17 clusters, 28,172 mutants) in Rocklin-lab fig3, excluded all 75 proteins in "
+             "those clusters, and removed 3 more clusters (<i>15, 47, 135</i>) >30% global pairwise identity—giving verified max train/val-to-test "
+             "identity of <b>26.6%</b> and cluster-disjoint validation (16 screen vs. 8 confirm clusters inside <i>SANSession</i>).",
              st_spec_b,
          )],
          [Paragraph(
-             f"• <b>Replication across 3-fold cluster-disjoint CV (200 non-test proteins):</b> Exact same hierarchy holds on 3/3 folds—"
-             f"H1 linear ({cv_m['H1_Linear_3D_protMAE']:.3f} MAE, ρ={cv_m['H1_Linear_3D_protRho']:.3f}) → SAN PureBiophys "
-             f"({cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}, ρ={cv_m['SAN_PureBiophys_ASA_protRho']:.3f}), while f_BB MLP "
-             f"({cv_m['f_BB_NoASA_protMAE']:.3f}) and SAN-guided MLP ({cv_m['SAN_ASA_Guided_NN_protMAE']:.3f}) remain tied on MAE "
-             f"(full 13-model scoreboard, strata, and timings in <i>SAN_Protein_Stability_Agent_Report.md</i>).",
+             f"• <b>Orthogonality &amp; 3-fold CV caveats:</b> *<i>Partial r</i> = corr(<i>y</i>, SAN | pub). In strict 17-cluster LOCO blending, "
+             f"SAN improves ThermoMPNN across every metric (MAE 0.509→0.505, ρ 0.765→0.767, cat>2 1.60%→1.33%) and cuts ESM3dG cat>2 "
+             f"(1.69%→1.28%, pooled <i>r</i> 0.742→0.763), though linear LOCO slightly trims SaProtdG per-protein ρ (0.795→0.783). On 3-fold "
+             f"cluster CV (200 non-test proteins), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f} MAE).",
              st_spec_b,
          )]],
         colWidths=[usable_w],
@@ -267,8 +269,8 @@ def build_pdf() -> None:
         ("LINEBEFORE", (0, 0), (0, -1), 3.2, TEAL),
         ("LEFTPADDING", (0, 0), (-1, -1), 9),
         ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (0, 0), 6),
-        ("BOTTOMPADDING", (0, -1), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (0, 0), 5.5),
+        ("BOTTOMPADDING", (0, -1), (-1, -1), 5.5),
         ("TOPPADDING", (0, 1), (-1, -1), 1),
         ("BOTTOMPADDING", (0, 0), (-1, -2), 1),
     ]))
@@ -277,25 +279,24 @@ def build_pdf() -> None:
     story.append(PageBreak())
 
     # =========================================================================
-    # PAGE 3 — ABSOLUTE ΔG VS ΔΔG, DOMAINOME, FIG 3 & VERDICT TABLE
+    # PAGE 3 — ABSOLUTE ΔG VS ΔΔG, DOMAINOME, FIG 3 & VERDICT TABLE (MISSION 2)
     # =========================================================================
     story.append(Paragraph("Global Folding Stability vs. Single Mutations—and Unseen Human Domains", st_h2))
     story.append(Paragraph(
-        "A common intuition is that predicting a protein's absolute folding stability (Δ<i>G</i>) across hundreds of thousands "
-        "of sequences should automatically yield accurate mutation effects (ΔΔ<i>G</i>) by subtraction. Testing that directly "
-        "on Rocklin-lab <b>MGnify Stability</b> (451,221 training domains; 3,282 unseen test domains) proves otherwise: a compact "
-        "1D dilated CNN predicts absolute Δ<i>G</i> reasonably well (MAE = 1.06 kcal/mol, <i>r</i> = 0.57—edging published IFUM "
-        "at 1.14 kcal/mol, though trailing ESM3dG at 0.60), yet taking finite differences Δ<i>G</i><sub>pred</sub>(mut) − "
-        "Δ<i>G</i><sub>pred</sub>(WT) on MegaScale single mutants collapses to ρ = 0.31 with 11.5% catastrophic errors (>2 kcal/mol)—"
-        "worse than predicting the constant training mean.",
+        "Predicting a protein's absolute folding stability (Δ<i>G</i>) across diverse sequences is often assumed to yield mutation "
+        "effects (ΔΔ<i>G</i>) by subtraction. Testing that directly on Rocklin-lab <b>MGnify Stability</b> (451,221 training domains; "
+        "3,282 unseen test domains) shows they behave as distinct regimes: a compact 1D dilated CNN predicts absolute Δ<i>G</i> "
+        "well (MAE = 1.06 kcal/mol, <i>r</i> = 0.57—edging published IFUM at 1.14 kcal/mol, while trailing BioEMU 0.97 and ESM3dG "
+        "0.60), yet taking finite differences Δ<i>G</i><sub>pred</sub>(mut) − Δ<i>G</i><sub>pred</sub>(WT) on MegaScale single "
+        "mutants degrades to ρ = 0.31 with 11.5% catastrophic errors (>2 kcal/mol)—worse than predicting the constant training mean.",
         st_body,
     ))
     story.append(Paragraph(
-        "To test cross-assay transfer without using any target-dataset labels, we also evaluated MegaScale sequence-only models "
+        "To probe cross-assay transfer with zero target-dataset training labels, we also evaluated MegaScale sequence-only models "
         "zero-shot on Lehner-lab <b>Domainome 1.0</b> human cellular abundance (aPCA across 138 unseen domains in 48 Pfam families; "
         "174,752 missense variants; ≤29.7% identity to MegaScale). Without 3D structures, explicit <b>SAN sequence physics</b> "
-        "(ρ = 0.285) resisted overfitting better than neural networks trained on the same split (0.243–0.250)—yet zero-parameter "
-        "<b>BLOSUM62</b> (ρ = 0.299) still stayed slightly ahead.",
+        "(ρ = 0.285) resisted cross-assay overfitting better than neural networks trained on the same split (0.243–0.250)—yet "
+        "zero-parameter <b>BLOSUM62</b> (ρ = 0.299) still stayed slightly ahead.",
         st_body,
     ))
 
@@ -311,9 +312,9 @@ def build_pdf() -> None:
         st_cap,
     ))
 
-    story.append(Paragraph("Testing Each Component: What Worked—and What Didn't", st_h2))
+    story.append(Paragraph("Component Attribution: What Contributed—and What Didn't", st_h2))
     story.append(Paragraph(
-        "Separating genuine algorithmic gains from honest null results across both missions clarifies where SAN helps today:",
+        "Evaluating each protein-stability component separately separates genuine biophysical gains from honest null results:",
         st_body,
     ))
 
@@ -322,12 +323,12 @@ def build_pdf() -> None:
     st_tbl_hdr = ParagraphStyle("thdr", parent=st_tbl_cell, fontName="Helvetica-Bold", textColor=colors.white)
 
     v_raw = [
-        ("Permutation-equivariant SAN<br/>(Mission 1 algorithm fix)", "Major fix", GREEN,
-         "Eliminated column-order collapse (0.387 → 0.989; max drift 0.000000 across 5 perms, d=64 tail recovery, 0/20 null FWER)."),
         ("SAN PureBiophys ASA<br/>(40-param explicit 3D law)", "Clean win", GREEN,
          "Improved H1 across 28 unseen proteins (0.620 → 0.600 kcal/mol) &amp; 3/3 CV folds (0.588 → 0.568); whitened 60.1% of r_BB."),
-        ("Physical variance calibration<br/>([CN_8Å, |ΔV|, pLDDT])", "Strong win", GREEN,
-         "Best OOD NLL (1.65 bits) and error–σ ranking (ρ = +0.28), while neural log-variance heads inverted on unseen proteins (−0.01 to −0.19)."),
+        ("Orthogonal uncertainty law<br/>([CN_8Å, |ΔV|, pLDDT])", "Strong win", GREEN,
+         "Cut NLL by 0.08–0.19 bits/mut on unmodified ESM3dG, SaProtdG, ThermoMPNN &amp; ProteinDPO (error–σ ρ = +0.26 to +0.35)."),
+        ("Orthogonal LOCO point blend<br/>(Published + 40p SAN)", "Modest win", GREEN,
+         "Cut catastrophic |e| > 2 errors by 17–24% across all 4 published predictors (ESM3dG 1.69% → 1.28%; ThermoMPNN 1.60% → 1.33%)."),
         ("SAN physics + 228k MLP<br/>(SAN_ASA_Guided_NN)", "Mixed / parity", colors.HexColor("#B45309"),
          "Trimmed buried-core MAE (0.764 → 0.749) and catastrophic tail (2.1% → 1.9%), but did not beat f_BB MLP on mean MAE (0.592 vs 0.587)."),
         ("Absolute ΔG → ΔΔG transfer<br/>(MGnify 1D-CNN finite-diff)", "Negative result", colors.HexColor("#B91C1C"),
@@ -361,30 +362,32 @@ def build_pdf() -> None:
     # =========================================================================
     story.append(Paragraph("Open Boundaries & What Comes Next", st_h2))
     story.append(Paragraph(
-        "Honest scientific tools should clearly mark where they stop working. Our experiments across synthetic stress tests, "
-        "unseen MegaScale folds, MGnify Stability, and Domainome 1.0 highlight three concrete boundaries:",
+        "Honest scientific tools should clearly mark where they stop working. Our zero-shot experiments across MegaScale, "
+        "MGnify Stability, and Domainome 1.0 highlight three clear biophysical and modeling boundaries:",
         st_body,
     ))
     story.append(Paragraph(
         "• <b>Representation ceiling vs. discovery ceiling:</b> After SAN discovers 6 nonlinear interactions, our GPU critic "
-        "<i>r</i><sub>BB</sub> extracts only 3.05% remaining signal from the 28 coarse PDB descriptors—yet a 0.06–0.11 kcal/mol "
-        "gap remains to ThermoMPNN (0.529), SaProtdG (0.503), and ESM3dG (0.489). That gap lives in atomic rotamer packing, "
-        "explicit hydrogen-bond geometry, and evolutionary co-variation absent from coarse Cβ contact counts. Feeding atomic "
-        "energy terms or frozen language-model log-odds as declarative SAN primitives is the clearest next test.",
+        "<i>r</i><sub>BB</sub> extracts only 3.05% remaining signal from the 28 coarse PDB descriptors—yet a 0.07–0.11 kcal/mol "
+        "standalone gap remains to ThermoMPNN (0.529), SaProtdG (0.503), and ESM3dG (0.489). That gap lives in atomic rotamer "
+        "packing, explicit hydrogen-bond geometry, and evolutionary co-variation absent from coarse Cβ contact counts. Exposing "
+        "atomic packing energies or frozen language-model log-odds as declarative SAN primitives is the clearest next test.",
         st_bullet,
     ))
     story.append(Paragraph(
-        "• <b>Simple physical uncertainty laws beat neural variance heads OOD:</b> Across 28 unseen proteins, neural Gaussian-NLL "
-        "ensembles overfit training noise and ranked errors backwards (ρ = −0.01 to −0.19), whereas a 4-parameter physical "
-        "variance law tracked real error cleanly (ρ = +0.28, 91.6% coverage at 90% nominal). Whether explicit SAN uncertainty "
-        "abstraction improves OOD calibration across other scientific domains deserves independent study.",
+        "• <b>Why explicit physical uncertainty generalized where neural variance failed:</b> On 28 unseen proteins, neural "
+        "Gaussian-NLL ensembles overfit training noise and ranked errors backwards (ρ = −0.01 to −0.19), whereas a 4-parameter "
+        "physical variance law over [CN<sub>8Å</sub>, |Δ<i>V</i>|, pLDDT] generalized cleanly both to SAN and to all four "
+        "published predictors (ρ = +0.26 to +0.35, cutting NLL by 0.08–0.19 bits/mut). Extending self-abstraction explicitly "
+        "to heteroscedastic uncertainty laws is a promising, lightweight complement to black-box foundation models.",
         st_bullet,
     ))
     story.append(Paragraph(
-        "• <b>Bounded compute in very high dimensions:</b> Mission 1's exact vectorized all-pairs screen covers <i>d</i> ≤ 96 "
-        "and exact 3-way parity covers <i>d</i> ≤ 80 (~271 ms at <i>d</i> = 64). Above <i>d</i> > 96, SAN falls back to an "
-        "equivariant coordinate pool where zero-marginal 3-way interactions with flat conditional variance can still evade "
-        "bounded search. We make no novelty or breakthrough claims and submit all artifacts for independent audit.",
+        "• <b>Bringing 3D structure to Domainome abundance transfer:</b> Without AlphaFold coordinates on Domainome 1.0, sequence-only "
+        "transfer from MegaScale stayed just below BLOSUM62 (0.285 vs. 0.299). Evaluating 3D <i>SAN PureBiophys ASA</i> on "
+        "AlphaFoldDB structures for the 138 Domainome domains will test whether the discovered burial-desolvation and rigidity "
+        "laws transfer directly from in-vitro proteolysis (MegaScale) to cellular protein abundance (aPCA). We make no novelty "
+        "or breakthrough claims and submit all results for independent evaluation.",
         st_bullet,
     ))
 
@@ -411,23 +414,21 @@ def build_pdf() -> None:
     story.append(Paragraph("Relevant User Prompts", st_h2))
     prompt_box = Table(
         [[Paragraph(
-            "1. <i>\"MISSION 1 — Correct the general algorithm: The independent review reproduced all 35 synthetic benchmark scores "
-            "but exposed a serious dependence on arbitrary feature ordering. Rotating identical input columns reduced mean test R² "
-            "from 0.989 to 0.387... The objective is permutation-equivariant discovery under bounded computational resources. Also "
-            "address validation isolation, expenditure accounting and rollback defects.\"</i>",
+            "1. <i>\"MISSION 2 — Apply adversarial self-abstraction to protein stability: Determine whether adversarial self-abstraction "
+            "improves zero-shot prediction of individual amino-acid substitution effects (ΔΔG) on protein folding stability using "
+            "MegaScale, MGnify Stability, and Domainome as an auxiliary endpoint... Establish leakage-resistant protein and family "
+            "splits, compare against strong published predictors, preserve negative results, and make no novelty or breakthrough claims.\"</i>",
             st_prompt,
         )],
          [Paragraph(
-             "2. <i>\"MISSION 2 — Apply adversarial self-abstraction to protein stability: Determine whether adversarial self-abstraction "
-             "improves zero-shot prediction of individual amino-acid substitution effects (ΔΔG) on protein folding stability using "
-             "MegaScale, MGnify Stability, and Domainome as an auxiliary endpoint... Establish leakage-resistant protein and family "
-             "splits, compare against strong published predictors, preserve negative results, and make no novelty or breakthrough claims.\"</i>",
+             "2. <i>\"can you rewrite in this style please, add style guidance to SAN, consider target audience. 2 reports, for agents "
+             "and another for humans, in the style of the attached (it is directed to protein biophysicists, others should be directed "
+             "towards other fields, but retain access to general scientific reader, like Nature or Science style)\"</i>",
              st_prompt,
          )],
          [Paragraph(
-             "3. <i>\"can you rewrite in this style please, add style guidance to SAN, consider target audience. 2 reports, for agents "
-             "and another for humans, in the style of the attached (it is directed to protein biophysicists, others should be directed "
-             "towards other fields, but retain access to general scientific reader, like Nature or Science style)\"</i>",
+             "3. <i>\"can you remove the description of the bug fix from the report, and report only mission 2. also add brief comparison "
+             "to existing methods, does the method work better or worse, and does it have orthogonal predictive value\"</i>",
              st_prompt,
          )]],
         colWidths=[usable_w],
@@ -445,7 +446,6 @@ def build_pdf() -> None:
     story.append(Spacer(1, 10))
     story.append(HRFlowable(width="100%", thickness=0.6, color=RULE, spaceAfter=6))
 
-    # Clean 2-column Signature & Data Provenance Footer (exact style of attached example!)
     sig_left = Paragraph(
         "<b>Signed:</b> Antigravity Agent (Google DeepMind) — Self-Abstracting Networks<br/>"
         "<b>Repo / Branch:</b> jutaipal/self-abstracting-networks · unified-self-abstractor-api<br/>"
@@ -457,7 +457,7 @@ def build_pdf() -> None:
         "<b>Data Provenance (SHA-256 prefixes):</b><br/>"
         f"MegaScale: {prov['megascale_train0_sha256']} / {prov['megascale_test0_sha256']}<br/>"
         f"MGnify &amp; fig3: {prov['mgnify_splits_sha256']} / {prov['fig3_published_sha256']}<br/>"
-        f"Domainome 1.0: {prov['domainome_t2_sha256']}  •  <b>Commits:</b> 92777f1, e97a011",
+        f"Domainome 1.0: {prov['domainome_t2_sha256']}  •  <b>Commit:</b> e97a011+",
         st_sig,
     )
     sig_tbl = Table([[sig_left, sig_right]], colWidths=[usable_w * 0.58, usable_w * 0.42])
@@ -471,7 +471,7 @@ def build_pdf() -> None:
     story.append(sig_tbl)
 
     doc.build(story)
-    print(f"Built airy 4-page Nature-style Human Report -> {PDF_OUT} ({PDF_OUT.stat().st_size / 1024:.1f} KB)")
+    print(f"Built Mission-2-only 4-page Human Report -> {PDF_OUT} ({PDF_OUT.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

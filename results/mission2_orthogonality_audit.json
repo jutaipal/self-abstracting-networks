@@ -1,0 +1,211 @@
+{
+  "n_mutants": 28172,
+  "n_proteins": 28,
+  "n_clusters": 17,
+  "comparisons": {
+    "ProteinDPO": {
+      "raw_prot_mae": 0.6933,
+      "raw_prot_rho": 0.7536,
+      "raw_all_r": 0.6747,
+      "raw_cat2": 0.0813,
+      "raw_nll_const_bits": 2.1374,
+      "san_beats_raw_mae_proteins": "17/28",
+      "error_corr_with_san": 0.8244,
+      "partial_r_san_given_pub": 0.3051,
+      "loco_pub_only": {
+        "prot_mae": 0.5787,
+        "prot_rho": 0.7536,
+        "all_r": 0.6502,
+        "cat2": 0.0268
+      },
+      "loco_pub_plus_san_bio": {
+        "prot_mae": 0.5578,
+        "prot_rho": 0.7427,
+        "all_r": 0.6906,
+        "cat2": 0.0209,
+        "mean_weights_pub_san_bias": [
+          2.182,
+          0.553,
+          0.1095
+        ]
+      },
+      "loco_pub_plus_san_nn": {
+        "prot_mae": 0.552,
+        "prot_rho": 0.7478,
+        "all_r": 0.6983,
+        "cat2": 0.0203,
+        "mean_weights_pub_snn_bias": [
+          1.9881,
+          0.5983,
+          0.1352
+        ]
+      },
+      "loco_pub_plus_fbb": {
+        "prot_mae": 0.5517,
+        "prot_rho": 0.7506,
+        "all_r": 0.6944,
+        "cat2": 0.0207
+      },
+      "san_physical_uncertainty_on_pub": {
+        "const_nll_bits": 2.1374,
+        "san_unc_nll_bits": 1.9508,
+        "delta_nll_bits": -0.1866,
+        "san_unc_error_spearman": 0.3473,
+        "san_unc_cov90": 0.885
+      }
+    },
+    "ThermoMPNN": {
+      "raw_prot_mae": 0.5291,
+      "raw_prot_rho": 0.7647,
+      "raw_all_r": 0.754,
+      "raw_cat2": 0.0147,
+      "raw_nll_const_bits": 1.5681,
+      "san_beats_raw_mae_proteins": "9/28",
+      "error_corr_with_san": 0.7049,
+      "partial_r_san_given_pub": 0.2037,
+      "loco_pub_only": {
+        "prot_mae": 0.5094,
+        "prot_rho": 0.7647,
+        "all_r": 0.7448,
+        "cat2": 0.016
+      },
+      "loco_pub_plus_san_bio": {
+        "prot_mae": 0.5049,
+        "prot_rho": 0.7668,
+        "all_r": 0.7551,
+        "cat2": 0.0133,
+        "mean_weights_pub_san_bias": [
+          0.7045,
+          0.3282,
+          0.1565
+        ]
+      },
+      "loco_pub_plus_san_nn": {
+        "prot_mae": 0.5051,
+        "prot_rho": 0.7693,
+        "all_r": 0.7554,
+        "cat2": 0.0135,
+        "mean_weights_pub_snn_bias": [
+          0.6813,
+          0.344,
+          0.1633
+        ]
+      },
+      "loco_pub_plus_fbb": {
+        "prot_mae": 0.5049,
+        "prot_rho": 0.7705,
+        "all_r": 0.7542,
+        "cat2": 0.0138
+      },
+      "san_physical_uncertainty_on_pub": {
+        "const_nll_bits": 1.5681,
+        "san_unc_nll_bits": 1.4878,
+        "delta_nll_bits": -0.0803,
+        "san_unc_error_spearman": 0.2691,
+        "san_unc_cov90": 0.9016
+      }
+    },
+    "SaProtdG": {
+      "raw_prot_mae": 0.5029,
+      "raw_prot_rho": 0.7951,
+      "raw_all_r": 0.7265,
+      "raw_cat2": 0.027,
+      "raw_nll_const_bits": 1.624,
+      "san_beats_raw_mae_proteins": "9/28",
+      "error_corr_with_san": 0.6918,
+      "partial_r_san_given_pub": 0.2961,
+      "loco_pub_only": {
+        "prot_mae": 0.5316,
+        "prot_rho": 0.7951,
+        "all_r": 0.7086,
+        "cat2": 0.0251
+      },
+      "loco_pub_plus_san_bio": {
+        "prot_mae": 0.5166,
+        "prot_rho": 0.7829,
+        "all_r": 0.7334,
+        "cat2": 0.0196,
+        "mean_weights_pub_san_bias": [
+          0.6438,
+          0.4599,
+          0.0027
+        ]
+      },
+      "loco_pub_plus_san_nn": {
+        "prot_mae": 0.5147,
+        "prot_rho": 0.7853,
+        "all_r": 0.7365,
+        "cat2": 0.0189,
+        "mean_weights_pub_snn_bias": [
+          0.6123,
+          0.486,
+          0.0261
+        ]
+      },
+      "loco_pub_plus_fbb": {
+        "prot_mae": 0.5142,
+        "prot_rho": 0.7878,
+        "all_r": 0.7363,
+        "cat2": 0.0181
+      },
+      "san_physical_uncertainty_on_pub": {
+        "const_nll_bits": 1.624,
+        "san_unc_nll_bits": 1.5171,
+        "delta_nll_bits": -0.1069,
+        "san_unc_error_spearman": 0.2606,
+        "san_unc_cov90": 0.8923
+      }
+    },
+    "ESM3dG": {
+      "raw_prot_mae": 0.4888,
+      "raw_prot_rho": 0.7746,
+      "raw_all_r": 0.7553,
+      "raw_cat2": 0.0199,
+      "raw_nll_const_bits": 1.5592,
+      "san_beats_raw_mae_proteins": "7/28",
+      "error_corr_with_san": 0.6752,
+      "partial_r_san_given_pub": 0.275,
+      "loco_pub_only": {
+        "prot_mae": 0.5082,
+        "prot_rho": 0.7746,
+        "all_r": 0.7424,
+        "cat2": 0.0169
+      },
+      "loco_pub_plus_san_bio": {
+        "prot_mae": 0.4945,
+        "prot_rho": 0.7775,
+        "all_r": 0.763,
+        "cat2": 0.0128,
+        "mean_weights_pub_san_bias": [
+          0.715,
+          0.4036,
+          -0.0113
+        ]
+      },
+      "loco_pub_plus_san_nn": {
+        "prot_mae": 0.4918,
+        "prot_rho": 0.7836,
+        "all_r": 0.7657,
+        "cat2": 0.012,
+        "mean_weights_pub_snn_bias": [
+          0.6876,
+          0.4267,
+          0.01
+        ]
+      },
+      "loco_pub_plus_fbb": {
+        "prot_mae": 0.4912,
+        "prot_rho": 0.7855,
+        "all_r": 0.7663,
+        "cat2": 0.0117
+      },
+      "san_physical_uncertainty_on_pub": {
+        "const_nll_bits": 1.5592,
+        "san_unc_nll_bits": 1.4586,
+        "delta_nll_bits": -0.1006,
+        "san_unc_error_spearman": 0.2558,
+        "san_unc_cov90": 0.8921
+      }
+    }
+  }
+}
