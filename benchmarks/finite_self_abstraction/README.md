@@ -2,6 +2,11 @@
 
 I reviewed jutaipal/self-abstracting-networks, branch h-asa-recursive-director, pinned at [3b16b4f](https://github.com/jutaipal/self-abstracting-networks/tree/3b16b4f3c7b09c93dc23501dc93983f0d991ddaf). This package contains independent probes, a standalone Lean file, numerical outputs, and logs. The original code stays in its repository. No source checkout needs modification. No external LLM or paid service is needed.
 
+## Further independent checks
+
+- [Direction selection](direction_selection/SAN_direction_selection.md) compares geometric corrections, equal-budget exploration with and without the visionary cue, and weak-source recovery. [Replay and raw results](direction_selection/README.md).
+- [Mixer and feature injection](mixer_review/README.md) distinguishes editing an input from editing an attribution array. Includes a [Lean counterexample](mixer_review/MixerCheck.lean) and a [positional shortcut](mixer_review/measurements.txt) in the planted interaction test.
+
 ## Findings and limits
 
 [Four-page review](Finite_self_abstraction.pdf) · [Finite theorems](FiniteAbstraction.lean) · [Paired cases](recorded/matched.json) · [Permutation controls](recorded/bridges.json)
