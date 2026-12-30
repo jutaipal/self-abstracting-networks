@@ -324,3 +324,9 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `7bdd9a2` (Implemented optional `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `tests/test_experimental_direction_head.py` using strictly concave per-modality EIG + orthogonality-group F31 discount + F42 noise-floor stop to rank data-type marginal utility and generate both unconstrained wide-parallel multi-wave plans and budget-constrained concave water-filling plans with explicit Popper-wedge counterfactuals; ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` conditioned on real MegaScale/Domainome/ThermoStack/SAN diagnostics; 45/45 tests green)
+
+23. `2026-12-30T14:09:00Z`
+> OK, consider also that loading datasets has the same effect as doing experiments, so load existing data first, then suggest. and think, often bit non-orthogonal data will work, if it projects to the dimension needed
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `c4ca191` (Upgraded `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `tests/test_experimental_direction_head.py` to treat existing public dataset loading as Wave 0 in the exact same Bayesian information-acquisition space as wet-lab experiments, replacing the heuristic group discount with exact Matrix Determinant Lemma D-optimal gain `log2(1 + dn * p_m * v_m^T Sigma v_m)` and Sherman-Morrison rank-1 posterior covariance updates `Sigma' = Sigma - (dn * p_m * (Sigma v_m)(Sigma v_m)^T) / (1 + dn * p_m * v_m^T Sigma v_m)` so cheap oblique/non-orthogonal proxies win whenever they project onto unresolved needed dimensions; re-ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` with 5 public Wave-0 datasets + 8 wet-lab modalities; 46/46 tests green)
