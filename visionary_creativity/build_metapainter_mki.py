@@ -798,6 +798,8 @@ def build_metapainter_html() -> str:
     handmade: PRESETS[0].handmade,
     seed: PRESETS[0].seed,
     activePreset: 0,
+    prevNonStock: null,
+    totalStockOn: false,
     evolving: false,
     phase: 0,
     brushEnabled: true,
@@ -1224,6 +1226,50 @@ def build_metapainter_html() -> str:
     document.querySelectorAll("#scaleGrp .pill-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.scale, 10) === state.scale));
   }}
 
+  const btnEject = document.getElementById("btnEjectStock");
+
+  function snapshotCurrentState() {{
+    return {{
+      hostW: [...state.hostW], nestW: [...state.nestW],
+      nestAmt: state.nestAmt, mode: state.mode, scale: state.scale,
+      visR: state.visR, stock: state.stock, subPeak: state.subPeak,
+      handmade: state.handmade, seed: state.seed, activePreset: state.activePreset,
+    }};
+  }}
+
+  function applySnapshot(snap) {{
+    state.hostW = [...snap.hostW]; state.nestW = [...snap.nestW];
+    state.nestAmt = snap.nestAmt; state.mode = snap.mode; state.scale = snap.scale;
+    state.visR = snap.visR; state.stock = snap.stock; state.subPeak = snap.subPeak;
+    state.handmade = snap.handmade; state.seed = snap.seed; state.activePreset = snap.activePreset;
+  }}
+
+  function updateStockToggleUI() {{
+    const on = state.totalStockOn || state.stock > 0.85;
+    state.totalStockOn = on;
+    btnEject.innerHTML = on ? "&#9167; EXIT TOTAL STOCK" : "&#9167; TOTAL STOCK";
+    btnEject.style.boxShadow = on ? "0 0 14px rgba(239,68,68,0.85)" : "";
+    btnEject.style.outline = on ? "2px solid #fca5a5" : "none";
+    document.querySelectorAll(".preset-btn").forEach((el, j) => el.classList.toggle("active", j === state.activePreset));
+  }}
+
+  function toggleTotalStock() {{
+    if (state.totalStockOn || state.stock > 0.85) {{
+      // Unclick Total Stock -> restore previous artistic state (or Preset 0 if none saved)
+      const restore = state.prevNonStock || {{ ...PRESETS[0], activePreset: 0 }};
+      state.totalStockOn = false;
+      applySnapshot(restore);
+    }} else {{
+      state.prevNonStock = snapshotCurrentState();
+      const p = PRESETS[PRESETS.length - 1];
+      applySnapshot({{ ...p, activePreset: PRESETS.length - 1 }});
+      state.totalStockOn = true;
+    }}
+    syncSlidersFromState();
+    updateStockToggleUI();
+    renderCanvas();
+  }}
+
   // Build 1-click signature patch buttons
   const presetsGrid = document.getElementById("presetsGrid");
   PRESETS.forEach((p, idx) => {{
@@ -1231,12 +1277,15 @@ def build_metapainter_html() -> str:
     btn.className = "preset-btn" + (idx === 0 ? " active" : "");
     btn.innerHTML = `<span class="pn">${{p.name}}</span><span class="ps">${{p.sub}}</span>`;
     btn.addEventListener("click", () => {{
-      state.hostW = [...p.hostW]; state.nestW = [...p.nestW];
-      state.nestAmt = p.nestAmt; state.mode = p.mode; state.scale = p.scale;
-      state.visR = p.visR; state.stock = p.stock; state.subPeak = p.subPeak;
-      state.handmade = p.handmade; state.seed = p.seed; state.activePreset = idx;
-      document.querySelectorAll(".preset-btn").forEach((el, j) => el.classList.toggle("active", j === idx));
+      if (idx === PRESETS.length - 1) {{
+        toggleTotalStock();
+        return;
+      }}
+      state.totalStockOn = false;
+      applySnapshot({{ ...p, activePreset: idx }});
+      state.prevNonStock = snapshotCurrentState();
       syncSlidersFromState();
+      updateStockToggleUI();
       renderCanvas();
     }});
     presetsGrid.appendChild(btn);
@@ -1244,8 +1293,17 @@ def build_metapainter_html() -> str:
 
   // Wire steering faders & buttons
   document.getElementById("sldNestAmt").addEventListener("input", e => {{ state.nestAmt = e.target.value / 100; document.getElementById("valNestAmt").textContent = `${{e.target.value}}%`; renderCanvas(); }});
-  document.getElementById("sldVisR").addEventListener("input", e => {{ state.visR = e.target.value / 100; document.getElementById("valVisR").textContent = `${{e.target.value}}%`; renderCanvas(); }});
-  document.getElementById("sldStock").addEventListener("input", e => {{ state.stock = e.target.value / 100; document.getElementById("valStock").textContent = `${{e.target.value}}%`; renderCanvas(); }});
+  document.getElementById("sldVisR").addEventListener("input", e => {{
+    state.visR = e.target.value / 100; document.getElementById("valVisR").textContent = `${{e.target.value}}%`;
+    if (state.totalStockOn && state.visR > 0.15) {{ state.stock = 0.08; state.totalStockOn = false; syncSlidersFromState(); updateStockToggleUI(); }}
+    renderCanvas();
+  }});
+  document.getElementById("sldStock").addEventListener("input", e => {{
+    state.stock = e.target.value / 100; document.getElementById("valStock").textContent = `${{e.target.value}}%`;
+    state.totalStockOn = state.stock > 0.85;
+    updateStockToggleUI();
+    renderCanvas();
+  }});
   document.getElementById("sldSubPeak").addEventListener("input", e => {{ state.subPeak = e.target.value / 100; document.getElementById("valSubPeak").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`; renderCanvas(); }});
   document.getElementById("sldHandmade").addEventListener("input", e => {{ state.handmade = e.target.value / 100; document.getElementById("valHandmade").textContent = `${{e.target.value}}%`; renderCanvas(); }});
 
@@ -1292,9 +1350,7 @@ def build_metapainter_html() -> str:
     a.href = canvas.toDataURL("image/png");
     a.click();
   }});
-  document.getElementById("btnEjectStock").addEventListener("click", () => {{
-    presetsGrid.children[PRESETS.length - 1].click();
-  }});
+  btnEject.addEventListener("click", toggleTotalStock);
 
   // Interactive Live Brush Host Drawing (Mouse + Touch!)
   let drawing = false;
