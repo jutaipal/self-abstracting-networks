@@ -1,0 +1,50 @@
+mixer-check/MixerKnowledgeInjectionTheory.lean:94:17: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+mixer-check/MixerKnowledgeInjectionTheory.lean:101:17: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+mixer-check/MixerKnowledgeInjectionTheory.lean:118:17: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+mixer-check/MixerKnowledgeInjectionTheory.lean:125:17: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+mixer-check/MixerKnowledgeInjectionTheory.lean:176:32: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+mixer-check/MixerKnowledgeInjectionTheory.lean:264:32: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MixerKnowledgeInjectionTheory.deeplift_exact_splice_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixerKnowledgeInjectionTheory.trojan_super_enhancer_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixerKnowledgeInjectionTheory.stealth_camouflage_blind_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixerKnowledgeInjectionTheory.multiscale_decoupling_mosaic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixerKnowledgeInjectionTheory.bounded_eki_caps_trojan_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixerKnowledgeInjectionTheory.distributed_eki_eliminates_stealth_blind_spot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,8 @@
+contexts, single additions, nonlocal changes, strict bound-claim failures, max errors: 64 192 6 6 5
+x and new x: (0, (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))) (6, (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)))
+indicator of any central motif: 480 1.0 earliest offset: 0.9132291666666666 permuted: 0.5
+indicator of any central motif: 200 1.0 earliest offset: 0.937 permuted: 0.52
+central balanced AUC 0.5
+specific ordered gap balanced AUC 1.0
+true and false directions, response coefficients and delta MSE (np.float64(1.0), np.float64(2.0)) (np.float64(0.0), np.float64(0.0))
+mixed feature, response coefficient and delta MSE (np.float64(0.7352941176470588), np.float64(1.4705882352941175))
