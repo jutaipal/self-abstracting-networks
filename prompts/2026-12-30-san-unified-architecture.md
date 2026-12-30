@@ -318,3 +318,9 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `2457e0f` (Added opt-in dimensionless gain scaling `normalize_by_target_std` in `san/hasa/recursive_runner.py` and sample-scaled ridge in `san/hasa/specialists.py`; ran strict zero-shot outer-cluster-disjoint MegaScale biophysics comparison `experiments/run_hasa_biophysics_vs_eki.py` -> `results/hasa_biophysics_vs_eki.json` across Test 1 [pure 28-descriptor biophysics vs 40p SAN], Test 2A [matched sub-pillars without `ThermoStack_Grand` or `ESM3dG`/`SaProtdG`], and Test 2B [full open catalogue + `ESM3dG`/`SaProtdG` + distractors] with a 34-bit frozen synthetic-only Director [zero protein training, zero human hints, opaque tool names]; 43/43 tests green)
+
+22. `2026-12-30T14:04:00Z`
+> OK, can you also suggest an "experimental direction" head to ASA. I want it to determine what data type has the highest marginal utility. and make an experimental plan (without budget constraint, and with one), respecting the finding in solving biology that wide active learning beat Popper inspired nonsense like wedges
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `7bdd9a2` (Implemented optional `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `tests/test_experimental_direction_head.py` using strictly concave per-modality EIG + orthogonality-group F31 discount + F42 noise-floor stop to rank data-type marginal utility and generate both unconstrained wide-parallel multi-wave plans and budget-constrained concave water-filling plans with explicit Popper-wedge counterfactuals; ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` conditioned on real MegaScale/Domainome/ThermoStack/SAN diagnostics; 45/45 tests green)
