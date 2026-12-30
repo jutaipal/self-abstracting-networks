@@ -11,11 +11,16 @@ from typing import Any
 _EXPORTS = {
     "ASEConfig": (".generative", "ASEConfig"),
     "ASEResult": (".generative", "ASEResult"),
+    "DeepLIFTProposalReport": (".deeplift_proposer", "DeepLIFTProposalReport"),
+    "DeepLIFTResidualProposer": (".deeplift_proposer", "DeepLIFTResidualProposer"),
     "FeatureKeeperASA": (".generative", "FeatureKeeperASA"),
     "GenerativeASA": (".generative", "GenerativeASA"),
     "JointASA": (".joint", "JointASA"),
     "JointASAConfig": (".joint", "JointASAConfig"),
     "PredictiveASA": (".predictive", "PredictiveASA"),
+    "ProposedSymbolicFeature": (".deeplift_proposer", "ProposedSymbolicFeature"),
+    "ResidualCritiqueConv1D": (".deeplift_proposer", "ResidualCritiqueConv1D"),
+    "select_deeplift_proposals_kraft_mdl": (".deeplift_proposer", "select_deeplift_proposals_kraft_mdl"),
     "uncertainty_from_discovery_engine": (".predictive", "uncertainty_from_discovery_engine"),
     "PriorController": (".schedules", "PriorController"),
     "SearchSchedule": (".schedules", "SearchSchedule"),
@@ -31,7 +36,7 @@ def __getattr__(name: str) -> Any:
         mod_name, attr = _EXPORTS[name]
         mod = importlib.import_module(mod_name, __name__)
         return getattr(mod, attr)
-    if name in ("generative", "predictive", "joint", "schedules"):
+    if name in ("deeplift_proposer", "generative", "predictive", "joint", "schedules"):
         return importlib.import_module(f".{name}", __name__)
     raise AttributeError(f"module 'san.asa' has no attribute {name!r}")
 

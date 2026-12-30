@@ -8,6 +8,12 @@ from __future__ import annotations
 
 from typing import Dict
 
+from .confounder import (
+    ConfounderAuditResult,
+    audit_channel_attributions,
+    bounded_motif_density_bound,
+    mask_confounder_channels,
+)
 from .hypersphere import (
     PerLayerAutoAbstractionGate,
     compress_feature_hypersphere,
@@ -126,9 +132,30 @@ THEORY_PROVENANCE: Dict[str, Dict[str, str]] = {
         "lean_ref": "Exact column-permutation null preserving per-position PWM marginals",
         "assumptions": "Exchangeable aligned motif windows; detects pairwise inter-position MI above conformal null floor.",
     },
+    "ConfounderAuditResult": {
+        "status": "tested_python_diagnostic",
+        "lean_ref": "signed-recursive-autoseed: proofs/MixerKnowledgeInjectionTheory.lean (Theorems 1-2 motivation)",
+        "assumptions": "Frozen audit container returned by audit_channel_attributions.",
+    },
+    "audit_channel_attributions": {
+        "status": "tested_python_diagnostic",
+        "lean_ref": "signed-recursive-autoseed: proofs/MixerKnowledgeInjectionTheory.lean (Theorems 1-2 Trojan concentration motivation)",
+        "assumptions": "Requires additive/conserving attributions phi (e.g. Exact DeepLIFT Rescale) over declared confounder_channels.",
+    },
+    "mask_confounder_channels": {
+        "status": "tested_python_guard",
+        "lean_ref": "signed-recursive-autoseed: confounder channel ablation & causal motif harvesting guard",
+        "assumptions": "Assumes caller identifies nuisance/context channels to strip prior to causal feature proposal.",
+    },
+    "bounded_motif_density_bound": {
+        "status": "lean4_verified_theory_and_tested_python",
+        "lean_ref": "signed-recursive-autoseed: proofs/MixerKnowledgeInjectionTheory.lean (Theorems 5-6, zero sorry)",
+        "assumptions": "Exact sensitivity bound |Delta logit| <= |w_max|*(k/L) for [0,1]-bounded per-position motif densities under k-position splices.",
+    },
 }
 
 __all__ = [
+    "ConfounderAuditResult",
     "CoveringNetKraftGate",
     "PerLayerAutoAbstractionGate",
     "ReversePageCUSUM",
@@ -137,6 +164,8 @@ __all__ = [
     "UniversalVilleShiftGate",
     "UniversalVilleSwitch",
     "ZeroLabelCollisionRouter",
+    "audit_channel_attributions",
+    "bounded_motif_density_bound",
     "compress_feature_hypersphere",
     "conformal_hypersphere_denoise",
     "crystal_fluid_mdl_gate",
@@ -147,5 +176,6 @@ __all__ = [
     "kraft_selection_bits",
     "kraft_warp_margin_bits",
     "kraft_weight",
+    "mask_confounder_channels",
     "measure_positional_coupling",
 ]

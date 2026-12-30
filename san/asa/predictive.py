@@ -69,6 +69,9 @@ class PredictiveASA:
         warp: Any = "auto",
         router_kwargs: Optional[Dict[str, Any]] = None,
         fqw_kwargs: Optional[Dict[str, Any]] = None,
+        use_deeplift_proposer: bool = False,
+        confounder_channels: Optional[Sequence[int]] = None,
+        deeplift_proposer_kwargs: Optional[Dict[str, Any]] = None,
         seed: int = 42,
         verbose: bool = False,
     ) -> None:
@@ -86,6 +89,9 @@ class PredictiveASA:
         self.warp = warp
         self.router_kwargs = dict(router_kwargs or {})
         self.fqw_kwargs = dict(fqw_kwargs or {})
+        self.use_deeplift_proposer = bool(use_deeplift_proposer)
+        self.confounder_channels = None if confounder_channels is None else tuple(int(c) for c in confounder_channels)
+        self.deeplift_proposer_kwargs = dict(deeplift_proposer_kwargs or {})
         self.seed = int(seed)
         self.verbose = bool(verbose)
 
@@ -94,6 +100,86 @@ class PredictiveASA:
         self.revision_history_: RevisionHistory = RevisionHistory()
         self._fit_result: Any = None
         self._fqw_readout_: Optional[Tuple[np.ndarray, np.ndarray, bool]] = None
+        self.deeplift_report_: Optional[Any] = None
+        self.deeplift_proposals_: List[Any] = []
+
+    def _run_optional_deeplift_audit(
+        self,
+        X_train: Any,
+        y_train: Any,
+        X_val: Any,
+        y_val: Any,
+        *,
+        X_seq_train: Optional[Any] = None,
+        discrete_seqs_train: Optional[Sequence[np.ndarray]] = None,
+        discrete_seqs_val: Optional[Sequence[np.ndarray]] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Opt-in residual DeepLIFT proposer & confounder audit (`use_deeplift_proposer=True`)."""
+        if not self.use_deeplift_proposer:
+            return None
+        from san.asa.deeplift_proposer import (
+            DeepLIFTResidualProposer,
+            select_deeplift_proposals_kraft_mdl,
+        )
+
+        x_seq = X_seq_train if X_seq_train is not None else X_train
+        x_seq_np = x_seq.detach().cpu().numpy() if hasattr(x_seq, "detach") else np.asarray(x_seq)
+        if x_seq_np.ndim != 3:
+            return None
+
+        if discrete_seqs_train is None:
+            # Infer discrete argmax symbols strictly from non-confounder channels
+            conf_set = set(self.confounder_channels or ())
+            sig_ch = [c for c in range(x_seq_np.shape[1]) if c not in conf_set] or list(range(x_seq_np.shape[1]))
+            d_tr = [np.argmax(x_seq_np[i, sig_ch, :], axis=0).astype(np.int64) for i in range(len(x_seq_np))]
+        else:
+            d_tr = list(discrete_seqs_train)
+
+        pred_tr = self.predict(X_train).mean.ravel()
+        y_tr_np = np.asarray(y_train, dtype=np.float64).ravel()
+        resid_tr = y_tr_np - pred_tr
+
+        kw = dict(self.deeplift_proposer_kwargs)
+        kw.setdefault("seed", self.seed)
+        proposer = DeepLIFTResidualProposer(**kw)
+        proposals, rep = proposer.propose(
+            x_seq_np, d_tr, resid_tr, confounder_channels=self.confounder_channels
+        )
+
+        if proposals and X_val is not None and y_val is not None:
+            x_va_np = X_val.detach().cpu().numpy() if hasattr(X_val, "detach") else np.asarray(X_val)
+            if discrete_seqs_val is not None:
+                d_va = list(discrete_seqs_val)
+            elif x_va_np.ndim == 3:
+                conf_set = set(self.confounder_channels or ())
+                sig_ch = [c for c in range(x_va_np.shape[1]) if c not in conf_set] or list(range(x_va_np.shape[1]))
+                d_va = [np.argmax(x_va_np[i, sig_ch, :], axis=0).astype(np.int64) for i in range(len(x_va_np))]
+            else:
+                d_va = None
+            if d_va is not None:
+                pred_va = self.predict(X_val).mean.ravel()
+                resid_va = np.asarray(y_val, dtype=np.float64).ravel() - pred_va
+                acc, gains = select_deeplift_proposals_kraft_mdl(
+                    proposals, d_tr, resid_tr, d_va, resid_va, alpha=self.kraft_alpha
+                )
+                rep.n_accepted = len(acc)
+                rep.accepted_names = [p.name for p in acc]
+                self.deeplift_proposals_ = list(acc)
+                for p, g in zip(acc, gains):
+                    self.rules_.append(
+                        Rule(
+                            rule_id=f"deeplift:{p.name}",
+                            kind=f"deeplift_{p.kind}",
+                            description=p.name,
+                            spec={"motif_a": p.motif_a, "motif_b": p.motif_b, "min_gap": p.min_gap, "max_gap": p.max_gap, "val_mdl_gain_bits": g},
+                            provenance=Provenance(origin="san.asa.DeepLIFTResidualProposer", op="kraft_accept"),
+                        )
+                    )
+        else:
+            self.deeplift_proposals_ = list(proposals)
+
+        self.deeplift_report_ = rep
+        return rep.to_dict()
 
     def fit(
         self,
@@ -106,6 +192,9 @@ class PredictiveASA:
         X_test: Optional[Any] = None,
         y_test: Optional[Any] = None,
         eki_priors: Optional[List[Any]] = None,
+        X_seq_train: Optional[Any] = None,
+        discrete_seqs_train: Optional[Sequence[np.ndarray]] = None,
+        discrete_seqs_val: Optional[Sequence[np.ndarray]] = None,
     ) -> AbstractionReport:
         import torch
 
@@ -178,6 +267,14 @@ class PredictiveASA:
             }
             if "feature_keeper_audit" in res:
                 metrics["feature_keeper_audit"] = res["feature_keeper_audit"]
+            dl_rep = self._run_optional_deeplift_audit(
+                X_train, y_train, X_val, y_val,
+                X_seq_train=X_seq_train,
+                discrete_seqs_train=discrete_seqs_train,
+                discrete_seqs_val=discrete_seqs_val,
+            )
+            if dl_rep is not None:
+                metrics["deeplift_proposal_report"] = dl_rep
             return AbstractionReport(
                 method="PredictiveASA",
                 mode="predictive",
@@ -256,11 +353,20 @@ class PredictiveASA:
         ]
         val_r2 = fqw_res.get("val_r2", fqw_res.get("final_val", {}).get("r2"))
         val_mdl = fqw_res.get("val_mdl_bits", fqw_res.get("final_val", {}).get("mdl_total_bits"))
+        fqw_metrics: Dict[str, Any] = {"n_operators": len(engine.library), "val_r2": val_r2, "val_mdl_bits": val_mdl}
+        dl_rep = self._run_optional_deeplift_audit(
+            X_train, y_train, X_val, y_val,
+            X_seq_train=X_seq_train,
+            discrete_seqs_train=discrete_seqs_train,
+            discrete_seqs_val=discrete_seqs_val,
+        )
+        if dl_rep is not None:
+            fqw_metrics["deeplift_proposal_report"] = dl_rep
         return AbstractionReport(
             method="PredictiveASA",
             mode="predictive",
             model=self,
-            metrics={"n_operators": len(engine.library), "val_r2": val_r2, "val_mdl_bits": val_mdl},
+            metrics=fqw_metrics,
             cost=CostReport(wall_seconds=time.perf_counter() - t0, n_params=len(self.rules_)),
             description_length=DescriptionLength(data_nll_bits=float(val_mdl) if val_mdl is not None else None),
             rules=list(self.rules_),
