@@ -1,13 +1,13 @@
-"""Generate Concrete Biophysics Experimental Plans (Unconstrained & Budget-Constrained)
-Directly Conditioned on Our Real MegaScale / Domainome / ThermoStack-SAN / SAN 40p Diagnostics.
+"""Load-First + Oblique-Projection Wide Active-Learning Biophysics Plans (`run_biophysics_experimental_plan.py`).
 
-Demonstrates `san.hasa.ExperimentalDirectionHead` operationalizing:
-  - Marginal utility ranking across 8 realistic protein-biophysics data types
-  - Wide parallel active learning (`wide → think → wide`, F41/F47) vs. Popper-style narrow wedges
-    (`MetaLearningTheory.lean` Theorem 3)
-  - Separate plans for BOTH:
-      (A) Frontier Multi-Pillar Stack (`ThermoStack_Grand + H-ASA`, already 0.499 Disj18 MAE, 0 flags)
-      (B) Compact Autonomous Crystal Stack (`SAN 40p`, 0.616 Disj18 MAE, 3 symmetry/prior flags)
+Operationalizes two key scientific principles via `san.hasa.ExperimentalDirectionHead`:
+  1. **Wave 0 — Load Existing Public Datasets FIRST:** Loading existing datasets sits in the exact
+     same D-optimal information-acquisition space as wet-lab experiments at ~100–1000x lower cost
+     and sub-day latency, shrinking posterior covariance `Σ` BEFORE planning a single wet-lab dollar!
+  2. **Exact Non-Orthogonal (Oblique) Matrix Projection:** Uses the Matrix Determinant Lemma
+     `ΔI_m(Δn | Σ) = log2(1 + Δn * p_m * v_m^T Σ v_m)` with Sherman–Morrison updates so cheap
+     oblique proxies (e.g., sensitized multi-mutant DMS, ProteinGym VAMP-seq) win whenever they
+     project onto unresolved dimensions, while redundant overlap is automatically discounted!
 """
 from __future__ import annotations
 
@@ -27,155 +27,234 @@ from san.hasa import (
 RESULTS_OUT = REPO_ROOT / "results" / "biophysics_experimental_direction_plans.json"
 
 
-def build_biophysics_data_catalogue() -> list[DataTypeSpec]:
-    """8 concrete biophysical data types with realistic assay costs, cycle times, and current coverage."""
-    return [
+def build_biophysics_full_catalogue() -> list[DataTypeSpec]:
+    """5 existing public datasets (Wave 0) + 8 wet-lab experiment types (Wave 1, oblique + targeted)."""
+    existing_datasets = [
         DataTypeSpec(
-            name="1_Reverse_And_DoubleMutant_Cycles",
+            name="LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+            modality="load_alphafold_domainome_3d",
+            acquisition_kind="load_existing_dataset",
+            description="Fetch existing AlphaFoldDB 3D structures for all 138 unseen Domainome 1.0 human domains.",
+            unit_label="domain_pdbs",
+            unit_cost_usd=1.0,
+            setup_cost_usd=100.0,
+            cycle_days=0.2,
+            current_coverage=0.0,
+            half_saturation=30.0,
+            snr_per_unit=0.95,
+            available_existing_units=138,
+            diagnostic_affinities={
+                "missing_3d_context": 0.70,
+                "cross_assay_transfer_gap": 0.50,
+                "representation_ceiling": 0.30,
+            },
+        ),
+        DataTypeSpec(
+            name="LOAD_02_MegaScale_DoubleMutant_Epistasis",
+            modality="load_megascale_double_mutants",
+            acquisition_kind="load_existing_dataset",
+            description="Load published Rocklin MegaScale double-mutant subset (oblique projection onto epistasis, antisymmetry & stabilizing tails).",
+            unit_label="domain_sets",
+            unit_cost_usd=5.0,
+            setup_cost_usd=150.0,
+            cycle_days=0.3,
+            current_coverage=0.0,
+            half_saturation=15.0,
+            snr_per_unit=1.10,
+            available_existing_units=25,
+            diagnostic_affinities={
+                "within_table_epistasis": 0.85,
+                "antisymmetry_gap": 0.65,
+                "stabilizing_blindness": 0.65,
+            },
+        ),
+        DataTypeSpec(
+            name="LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+            modality="load_rcsb_mutant_xtal_pairs",
+            acquisition_kind="load_existing_dataset",
+            description="Mine existing high-res (<1.8 Å) WT/mutant PDB crystal pairs + conserved water shells (oblique structural relaxation).",
+            unit_label="crystal_pair_clusters",
+            unit_cost_usd=6.0,
+            setup_cost_usd=300.0,
+            cycle_days=0.5,
+            current_coverage=0.0,
+            half_saturation=25.0,
+            snr_per_unit=0.90,
+            available_existing_units=40,
+            diagnostic_affinities={
+                "missing_3d_context": 0.80,
+                "buried_core_tail_risk": 0.60,
+                "representation_ceiling": 0.65,
+            },
+        ),
+        DataTypeSpec(
+            name="LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+            modality="load_calorimetry_reverse_curated",
+            acquisition_kind="load_existing_dataset",
+            description="Load homology-deduplicated FireProtDB / ProThermDB / Ssym thermal calorimetry & reverse-mutation benchmarks.",
+            unit_label="curated_protein_sets",
+            unit_cost_usd=8.0,
+            setup_cost_usd=200.0,
+            cycle_days=0.5,
+            current_coverage=2.0,
+            half_saturation=15.0,
+            snr_per_unit=1.00,
+            available_existing_units=20,
+            diagnostic_affinities={
+                "buried_core_tail_risk": 0.70,
+                "antisymmetry_gap": 0.55,
+                "scaffold_generalization_gap": 0.45,
+            },
+        ),
+        DataTypeSpec(
+            name="LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+            modality="load_proteingym_vamp_oblique",
+            acquisition_kind="load_existing_dataset",
+            description="Load public ProteinGym VAMP-seq / stability-correlated human DMS (non-orthogonal oblique projection onto cellular gauge & natural folds).",
+            unit_label="human_dms_assays",
+            unit_cost_usd=8.0,
+            setup_cost_usd=200.0,
+            cycle_days=0.5,
+            current_coverage=0.0,
+            half_saturation=18.0,
+            snr_per_unit=0.85,
+            available_existing_units=25,
+            diagnostic_affinities={
+                "cross_assay_transfer_gap": 0.75,
+                "scaffold_generalization_gap": 0.70,
+                "stabilizing_blindness": 0.40,
+            },
+        ),
+    ]
+
+    wet_lab = [
+        DataTypeSpec(
+            name="WET_1_Reverse_And_DoubleMutant_Cycles",
             modality="double_mutant_antisym_cycles",
-            description=(
-                "High-throughput cDNA proteolysis / display on paired forward+reverse mutations and "
-                "all-pairs double-mutant thermodynamic cycles (breaks WT-optimality bias & exposes epistasis)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="New paired forward+reverse mutations & double-mutant thermodynamic cycles across unseen natural folds.",
             unit_label="domain_cycle_libraries",
             unit_cost_usd=3_500.0,
             setup_cost_usd=8_000.0,
             cycle_days=21.0,
-            current_coverage=3.0,     # Very sparse in MegaScale (mostly single WT->mut)!
+            current_coverage=3.0,
             half_saturation=10.0,
             snr_per_unit=1.35,
             max_units_per_wave=24,
             diagnostic_affinities={
-                "antisymmetry_gap": 1.0,
-                "stabilizing_blindness": 0.95,
+                "antisymmetry_gap": 0.95,
+                "stabilizing_blindness": 0.90,
                 "within_table_epistasis": 0.85,
                 "representation_ceiling": 0.45,
             },
-            orthogonality_group="thermodynamic_symmetry_epistasis",
         ),
         DataTypeSpec(
-            name="2_HighDisagreement_Unseen_Natural_Folds",
-            modality="unseen_natural_folds_dms",
-            description=(
-                "Wide cDNA proteolysis DMS across structurally diverse, homology-unseen (<25% seq-id) "
-                "natural Pfam domains selected by maximum cross-pillar disagreement (3D vs PLM) & physical sigma."
-            ),
-            unit_label="unseen_natural_domains",
-            unit_cost_usd=2_500.0,
-            setup_cost_usd=6_000.0,
+            name="WET_2_Oblique_Sensitized_MultiMutant_DMS",
+            modality="oblique_sensitized_dms",
+            acquisition_kind="wet_lab_experiment",
+            description="Cheap oblique high-throughput DMS on partially destabilized natural folds (ΔG ≈ −1.5): projects across stabilizing tails, antisymmetry, epistasis & natural folds simultaneously!",
+            unit_label="sensitized_domain_screens",
+            unit_cost_usd=2_400.0,
+            setup_cost_usd=5_000.0,
             cycle_days=21.0,
-            current_coverage=25.0,    # Moderate coverage in MegaScale (~200 domains, heavily de-novo skewed)
-            half_saturation=18.0,
-            snr_per_unit=1.15,
-            max_units_per_wave=40,
+            current_coverage=2.0,
+            half_saturation=10.0,
+            snr_per_unit=1.25,
+            max_units_per_wave=30,
             diagnostic_affinities={
-                "scaffold_generalization_gap": 1.0,
-                "representation_ceiling": 0.75,
-                "buried_core_tail_risk": 0.55,
+                "stabilizing_blindness": 0.95,
+                "antisymmetry_gap": 0.70,
+                "within_table_epistasis": 0.65,
+                "scaffold_generalization_gap": 0.60,
+                "representation_ceiling": 0.45,
             },
-            orthogonality_group="fold_diversity",
         ),
         DataTypeSpec(
-            name="3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+            name="WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
             modality="paired_cross_assay_cellular",
-            description=(
-                "Matched-domain pairing of cellular abundance (aPCA/VAMP-seq) + in-vitro proteolysis ΔΔG "
-                "on the SAME human domains (disentangles folding stability from cellular degrons/chaperones)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="Exact same human domains measured in BOTH cellular aPCA/VAMP-seq AND in-vitro proteolysis (cleanly breaks folding vs. degron gauge).",
             unit_label="paired_human_domains",
             unit_cost_usd=4_500.0,
             setup_cost_usd=10_000.0,
             cycle_days=28.0,
-            current_coverage=4.0,     # Almost zero exact paired Domainome+MegaScale domains!
+            current_coverage=4.0,
             half_saturation=10.0,
-            snr_per_unit=1.20,
+            snr_per_unit=1.25,
             max_units_per_wave=20,
             diagnostic_affinities={
-                "cross_assay_transfer_gap": 1.0,
-                "missing_3d_context": 0.65,
+                "cross_assay_transfer_gap": 1.00,
+                "scaffold_generalization_gap": 0.50,
                 "representation_ceiling": 0.40,
             },
-            orthogonality_group="cellular_vs_invitro_gauge",
         ),
         DataTypeSpec(
-            name="4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+            name="WET_4_Orthogonal_Calorimetry_DSC_Outliers",
             modality="orthogonal_calorimetry_tails",
-            description=(
-                "Low-to-medium-throughput biophysical calorimetry (DSC / nanoDSF / CD melt curves) "
-                "strictly on high-epistemic-sigma buried-core catastrophic outliers (|e| > 2 kcal/mol; breaks "
-                "proteolysis dynamic-range ceiling & kinetic-trapping artifacts)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="DSC / nanoDSF / CD melt curves strictly on highest-σ buried-core catastrophic outliers (|e| > 2 kcal/mol).",
             unit_label="variant_panels_24mut",
             unit_cost_usd=4_000.0,
             setup_cost_usd=6_000.0,
             cycle_days=18.0,
-            current_coverage=2.0,     # S669/FireProt-HF are tiny & literature-biased!
+            current_coverage=2.0,
             half_saturation=8.0,
             snr_per_unit=1.45,
             max_units_per_wave=16,
             diagnostic_affinities={
-                "buried_core_tail_risk": 1.0,
+                "buried_core_tail_risk": 1.00,
                 "representation_ceiling": 0.70,
-                "stabilizing_blindness": 0.50,
+                "stabilizing_blindness": 0.45,
             },
-            orthogonality_group="calorimetry_absolute_truth",
         ),
         DataTypeSpec(
-            name="5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+            name="WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
             modality="mutant_3d_structures_solvent",
-            description=(
-                "High-resolution (<1.8 Å) mutant crystal / Cryo-EM / room-temp multi-conformer structures "
-                "on cavity-creating & buried-charge substitutions (directly resolves backbone relaxation & buried waters)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="New high-res (<1.8 Å) mutant multi-conformer structures on cavity & buried-charge substitutions (directly resolves backbone relaxation & buried waters).",
             unit_label="mutant_structures",
             unit_cost_usd=6_000.0,
             setup_cost_usd=12_000.0,
             cycle_days=35.0,
-            current_coverage=1.5,     # Fixed-backbone assumption is a top residual source!
+            current_coverage=1.5,
             half_saturation=8.0,
             snr_per_unit=1.25,
             max_units_per_wave=12,
             diagnostic_affinities={
+                "missing_3d_context": 0.95,
                 "representation_ceiling": 0.90,
                 "buried_core_tail_risk": 0.85,
-                "missing_3d_context": 0.95,
             },
-            orthogonality_group="structural_relaxation_water",
         ),
         DataTypeSpec(
-            name="6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-            modality="stabilizing_enriched_screens",
-            description=(
-                "Wide DMS screens on partially destabilized mutant backgrounds (ΔG ≈ −1.5 kcal/mol), "
-                "shifting the measurement channel to ~50/50 stabilizing vs. destabilizing (max Shannon entropy, F47!)."
-            ),
-            unit_label="sensitized_domain_screens",
-            unit_cost_usd=2_800.0,
+            name="WET_6_HighDisagreement_Unseen_Natural_Folds",
+            modality="unseen_natural_folds_dms",
+            acquisition_kind="wet_lab_experiment",
+            description="Wide cDNA proteolysis DMS across homology-unseen (<25% seq-id) natural Pfams selected by max 3D-vs-PLM disagreement.",
+            unit_label="unseen_natural_domains",
+            unit_cost_usd=2_500.0,
             setup_cost_usd=6_000.0,
             cycle_days=21.0,
-            current_coverage=2.0,
-            half_saturation=10.0,
-            snr_per_unit=1.30,
-            max_units_per_wave=24,
+            current_coverage=25.0,
+            half_saturation=18.0,
+            snr_per_unit=1.15,
+            max_units_per_wave=40,
             diagnostic_affinities={
-                "stabilizing_blindness": 1.0,
-                "antisymmetry_gap": 0.70,
-                "within_table_epistasis": 0.60,
+                "scaffold_generalization_gap": 1.00,
+                "representation_ceiling": 0.70,
+                "buried_core_tail_risk": 0.55,
             },
-            orthogonality_group="thermodynamic_symmetry_epistasis",  # Shares symmetry group -> gets F31 discount if #1 active!
         ),
         DataTypeSpec(
-            name="7_More_DeNovo_MiniProtein_Proteolysis",
+            name="WET_7_More_DeNovo_MiniProtein_Proteolysis",
             modality="denovo_miniprotein_dms",
-            description=(
-                "Additional de novo designed mini-protein cDNA proteolysis libraries (HEEH/HHH/Hall scaffolds — "
-                "already heavily saturated in MegaScale & MGnify!)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="More de novo designed mini-protein proteolysis (already heavily saturated in MegaScale).",
             unit_label="denovo_domains",
             unit_cost_usd=1_800.0,
             setup_cost_usd=3_000.0,
             cycle_days=14.0,
-            current_coverage=180.0,   # Already heavily saturated -> low concave marginal return!
+            current_coverage=180.0,
             half_saturation=25.0,
             snr_per_unit=0.90,
             max_units_per_wave=50,
@@ -183,109 +262,104 @@ def build_biophysics_data_catalogue() -> list[DataTypeSpec]:
                 "representation_ceiling": 0.25,
                 "within_table_epistasis": 0.25,
             },
-            orthogonality_group="fold_diversity",
         ),
         DataTypeSpec(
-            name="8_SequenceOnly_Global_AbsDG_No3D",
+            name="WET_8_SequenceOnly_Global_AbsDG_No3D",
             modality="mgnify_seq_only_absdg",
-            description=(
-                "More single-point sequence-only global ΔG proteolysis scores without paired mutations or 3D structures "
-                "(already proved weak finite-diff ΔΔG transfer: MAE 0.851, cat 11.5%)."
-            ),
+            acquisition_kind="wet_lab_experiment",
+            description="More sequence-only global ΔG proteolysis without paired mutations or 3D structures.",
             unit_label="k_domain_batches",
             unit_cost_usd=2_000.0,
             setup_cost_usd=4_000.0,
             cycle_days=14.0,
-            current_coverage=450.0,   # Massive 455k existing coverage in MGnify!
+            current_coverage=450.0,
             half_saturation=40.0,
             snr_per_unit=0.35,
             max_units_per_wave=50,
             diagnostic_affinities={
                 "scaffold_generalization_gap": 0.15,
             },
-            orthogonality_group="global_abs_dg",
         ),
     ]
+    return existing_datasets + wet_lab
 
 
 def main() -> None:
-    head = ExperimentalDirectionHead(build_biophysics_data_catalogue(), same_group_redundancy_decay=0.65)
+    head = ExperimentalDirectionHead(build_biophysics_full_catalogue())
 
-    # Real measured diagnostic profile A: Frontier Stack (ThermoStack_Grand + H-ASA + ESM3dG / Domainome audit)
-    #   - Disj18 MAE = 0.499 (r^2 ~ 0.61 -> ~0.32 unexplained epistemic variance above ~0.07 assay noise)
-    #   - r_BB low (~0.025 -> representation/modality ceiling!)
-    #   - Buried-core cat rate ~3.5%, overall cat rate ~1.45%
-    #   - Stabilizing sign inversion still 44% on ThermoStack_Grand (0.44 - 0.15 excess ~ 0.30)
-    #   - Scaffold gap strong in PLMs (+0.11 kcal/mol), cross-assay Domainome gap substantial (~0.55)
-    #   - Missing mutant 3D relaxation/water structures (~0.75)
+    # Real measured diagnostic profile for Frontier Stack (ThermoStack_Grand + H-ASA + ESM3dG / Domainome audit)
     diag_frontier = ModelDiagnosticsForExperiment(
         unexplained_epistemic_var=0.34,
         adversary_rbb_r2=0.025,
         catastrophic_error_rate=0.0145,
         buried_core_cat_rate=0.035,
-        antisymmetry_violation=0.25,       # ThermoStack has 0 fixed-backbone antisym, but real backbone relaxation breaks it on Ssym!
-        positive_effect_blindness=0.35,    # 44% stabilizing sign inversion still unresolved!
-        scaffold_familiarity_gap=0.11,     # Natural - De Novo gap on PLM pillars
-        cross_assay_gap=0.55,              # MegaScale -> Domainome cellular abundance transfer gap
-        missing_3d_structure_frac=0.75,    # Missing mutant 3D relaxed structures + Domainome 3D PDB integration
+        antisymmetry_violation=0.25,
+        positive_effect_blindness=0.35,
+        scaffold_familiarity_gap=0.11,
+        cross_assay_gap=0.55,
+        missing_3d_structure_frac=0.75,
     )
 
-    # Real measured diagnostic profile B: Compact 40p SAN Crystal Stack (0.616 MAE, 3 Overfit Detector flags)
-    diag_san40 = ModelDiagnosticsForExperiment(
-        unexplained_epistemic_var=0.52,
-        adversary_rbb_r2=0.0305,
-        catastrophic_error_rate=0.0273,
-        buried_core_cat_rate=0.042,
-        antisymmetry_violation=0.90,       # Flagged: -1.466 kcal/mol antisymmetry bias!
-        positive_effect_blindness=0.80,    # Flagged: 89.9% stabilizing sign inversion!
-        scaffold_familiarity_gap=0.01,
-        cross_assay_gap=0.65,
-        missing_3d_structure_frac=0.80,
-    )
+    # 1. Rank existing datasets FIRST, then run Wave 0 to get post-loading Σ, then rank wet-lab on residual Σ!
+    rank_existing = head.rank_data_types(diag_frontier, acquisition_kind_filter="load_existing_dataset")
+    rank_wet_before = head.rank_data_types(diag_frontier, acquisition_kind_filter="wet_lab_experiment")
 
-    out = {}
-    for label, diag in (("frontier_thermostack_hasa", diag_frontier), ("compact_san40p_crystal", diag_san40)):
-        ranked = head.rank_data_types(diag)
-        p_uncon = head.plan_unconstrained(diag)
-        p_50k = head.plan_with_budget(diag, 50_000.0)
-        p_150k = head.plan_with_budget(diag, 150_000.0)
-        p_500k = head.plan_with_budget(diag, 500_000.0)
-        out[label] = {
-            "signals": diag.signal_vector(),
-            "marginal_utility_ranking": [r.to_dict() for r in ranked],
-            "unconstrained_wide_plan": p_uncon.to_dict(),
-            "budget_50k_plan": p_50k.to_dict(),
-            "budget_150k_plan": p_150k.to_dict(),
-            "budget_500k_plan": p_500k.to_dict(),
-        }
+    Sigma0, w = head._init_covariance(diag_frontier)
+    Sigma_after0, w0_allocs, w0_cost, w0_eig, w0_days = head._run_wave0_load_existing(Sigma0, w)
+    rank_wet_after = head.rank_data_types(diag_frontier, Sigma_override=Sigma_after0, acquisition_kind_filter="wet_lab_experiment")
 
+    p_uncon = head.plan_unconstrained(diag_frontier, load_existing_first=True)
+    p_50k = head.plan_with_budget(diag_frontier, 50_000.0, load_existing_first=True)
+    p_150k = head.plan_with_budget(diag_frontier, 150_000.0, load_existing_first=True)
+    p_500k = head.plan_with_budget(diag_frontier, 500_000.0, load_existing_first=True)
+
+    payload = {
+        "signals_before": diag_frontier.signal_vector(),
+        "wave0_existing_datasets_ranking": [r.to_dict() for r in rank_existing],
+        "wet_lab_ranking_BEFORE_loading_existing": [r.to_dict() for r in rank_wet_before],
+        "wet_lab_ranking_AFTER_loading_existing": [r.to_dict() for r in rank_wet_after],
+        "unconstrained_load_first_plan": p_uncon.to_dict(),
+        "budget_50k_load_first_plan": p_50k.to_dict(),
+        "budget_150k_load_first_plan": p_150k.to_dict(),
+        "budget_500k_load_first_plan": p_500k.to_dict(),
+    }
     RESULTS_OUT.parent.mkdir(parents=True, exist_ok=True)
-    RESULTS_OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    RESULTS_OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
-    # Print crisp human-readable summary for the Frontier Stack
-    f = out["frontier_thermostack_hasa"]
-    print("=== FRONTIER STACK (ThermoStack + H-ASA) MARGINAL UTILITY BY DATA TYPE ===", flush=True)
-    for rank_i, r in enumerate(f["marginal_utility_ranking"], 1):
+    print("=== WAVE 0: LOAD EXISTING PUBLIC DATASETS FIRST (BEFORE ANY WET-LAB!) ===", flush=True)
+    for a in w0_allocs:
+        print(f"  Wave 0 | {a.name:44s} | {a.units:3d} {a.unit_label:22s} | ${a.total_cost_usd:6,.0f} | +{a.expected_eig_bits:.3f}b", flush=True)
+    print(f"  --> Total Wave 0: ${w0_cost:,.0f} ({w0_days:.1f}d) harvested +{w0_eig:.2f} EIG bits!", flush=True)
+
+    print("\n=== HOW LOADING EXISTING DATA SHIFTS WET-LAB MARGINAL UTILITY (OBLIQUE PROJECTION) ===", flush=True)
+    before_map = {r.name: r for r in rank_wet_before}
+    for i, r in enumerate(rank_wet_after, 1):
+        rb = before_map[r.name]
         print(
-            f"  #{rank_i} {r['name']:44s} | MU/$10k={r['marginal_utility_per_10k_usd']:.4f}b "
-            f"| 1st-unit EIG={r['marginal_eig_first_unit']:.4f}b | rel={r['diagnostic_relevance']:.2f} "
-            f"| drivers={r['dominant_drivers']}",
+            f"  #{i} {r.name:44s} | MU/$10k: {rb.marginal_utility_per_10k_usd:.4f} -> {r.marginal_utility_per_10k_usd:.4f}b "
+            f"| v^T Σ v: {rb.oblique_projection_energy:.3f} -> {r.oblique_projection_energy:.3f} | drivers={r.dominant_drivers}",
             flush=True,
         )
-    for pname in ("unconstrained_wide_plan", "budget_50k_plan", "budget_150k_plan", "budget_500k_plan"):
-        p = f[pname]
+
+    for nm, p in (
+        ("UNCONSTRAINED", p_uncon),
+        ("BUDGET_$50K", p_50k),
+        ("BUDGET_$150K", p_150k),
+        ("BUDGET_$500K", p_500k),
+    ):
+        wet_cost = p.total_cost_usd - p.wave0_loaded_cost_usd
+        wet_eig = p.total_expected_eig_bits - p.wave0_loaded_eig_bits
         print(
-            f"\n--- {pname.upper()} (${p['total_cost_usd']:,.0f}, {p['n_distinct_modalities']} modalities, "
-            f"{p['estimated_wall_days']:.0f}d, EIG={p['total_expected_eig_bits']:.2f}b vs Wedge={p['popper_wedge_baseline_eig_bits']:.2f}b "
-            f"[{p['wide_over_wedge_ratio']:.2f}x]) ---",
+            f"\n--- {nm}: Total=${p.total_cost_usd:,.0f} (Wave0=${p.wave0_loaded_cost_usd:,.0f} [+{p.wave0_loaded_eig_bits:.2f}b] + "
+            f"Wet=${wet_cost:,.0f} [+{wet_eig:.2f}b], Wet wide/wedge={p.wide_over_wedge_ratio:.2f}x, {p.estimated_wall_days:.1f}d) ---",
             flush=True,
         )
-        for a in p["allocations"]:
-            print(
-                f"    Wave {a['wave']} | {a['name']:44s} | {a['units']:2d} {a['unit_label']:24s} "
-                f"| ${a['total_cost_usd']:9,.0f} | EIG={a['expected_eig_bits']:.3f}b",
-                flush=True,
-            )
+        for a in p.allocations:
+            if a.wave >= 1:
+                print(
+                    f"    Wave {a.wave} | {a.name:44s} | {a.units:2d} {a.unit_label:24s} | ${a.total_cost_usd:8,.0f} | +{a.expected_eig_bits:.3f}b",
+                    flush=True,
+                )
     print(f"\nSaved -> {RESULTS_OUT}", flush=True)
 
 

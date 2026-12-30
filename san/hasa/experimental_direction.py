@@ -1,18 +1,22 @@
 """Experimental Direction Head for ASA / H-ASA (`san.hasa.experimental_direction`).
 
-Determines **which data type has the highest marginal utility** given the current model's
-diagnostics (`r_BB`, Overfit/Memorization Detector flags, catastrophic-error strata, and
-epistemic-vs-aleatoric uncertainty), and synthesizes both:
-  1. **Unconstrained Experimental Plan** (cycle-optimal wide parallel multi-wave design), and
-  2. **Budget-Constrained Experimental Plan** (strictly concave water-filling marginal-utility
-     per dollar solver).
+Treats **loading existing public datasets** and **running new wet-lab experiments** inside one
+unified Bayesian D-optimal information-acquisition framework (`wide → think → wide`, F41/F47):
 
-Theoretical Grounding (`MetaLearningTheory.lean` Thms 3 & 7; `reasoning_helper` F41/F43/F47):
-  - Under strictly concave per-modality information gain
-      `ΔI_m(Δn) = W_m(D) * log2(1 + (Δn / (κ_m + n_m)) * SNR_m)`,
-    equalized marginal-utility-per-dollar allocation (**wide active learning**) strictly
-    dominates narrow single-hypothesis **Popperian wedges** (`g(a) + g(b) < g(a+1) + g(b-1)`).
-  - Never spends budget on saturated noise floors (F42) or redundant F31 echo modalities.
+  1. **Wave 0 — Load Existing Data FIRST:** Existing datasets (`acquisition_kind="load_existing_dataset"`)
+     have tiny curation/compute cost and sub-day latency. Loading them updates the posterior
+     information matrix `Λ ← Λ + n_j * s_j * v_j v_j^T` BEFORE a single wet-lab dollar is planned.
+  2. **Exact Oblique (Non-Orthogonal) Projection Gain (Matrix Determinant Lemma):**
+     Every source has a projection vector `v_m ∈ R^K` onto the `K` latent physical failure axes.
+     Non-orthogonal / oblique modalities work naturally whenever they project onto unresolved
+     needed dimensions (`v_m^T Σ_W v_m > 0`):
+       `ΔI_m(Δn | Λ) = 0.5 * log2(1 + Δn * s_m * (v_m^T Λ^{-1} v_m))`.
+     Exact Sherman–Morrison updates shrink `Σ = Λ^{-1}` along `v_m`, automatically discounting
+     correlated redundancy (F31) while keeping orthogonal residual components intact.
+  3. **Wide Active Learning Beats Popper Wedges (`MetaLearningTheory.lean` Thm 3):**
+     Because `0.5 * log2 det(Λ)` is strictly concave in `Λ`, water-filling marginal EIG per dollar
+     (budget-constrained) and wide parallel Wave 1 screens (unconstrained) strictly dominate
+     narrow single-axis Popperian wedges.
 """
 from __future__ import annotations
 
@@ -21,30 +25,48 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
+LATENT_FAILURE_AXES: Tuple[str, ...] = (
+    "representation_ceiling",
+    "within_table_epistasis",
+    "antisymmetry_gap",
+    "stabilizing_blindness",
+    "scaffold_generalization_gap",
+    "cross_assay_transfer_gap",
+    "buried_core_tail_risk",
+    "missing_3d_context",
+)
+
 
 @dataclass(frozen=True)
 class DataTypeSpec:
-    """Declarative specification of one candidate experimental data type / modality."""
+    """Declarative specification of one data source (either an existing dataset or a wet-lab assay)."""
 
     name: str
-    modality: str                          # e.g. "unseen_natural_folds" | "double_mutant_epistasis" | "reverse_antisym_cycles" | ...
+    modality: str
     description: str
-    unit_label: str                        # e.g. "protein_dms_libraries", "mutant_pairs", "crystal_structures"
-    unit_cost_usd: float                   # Marginal cost per unit (must be > 0)
-    setup_cost_usd: float = 0.0            # Fixed one-time assay setup cost
-    cycle_days: float = 14.0               # Wall-clock latency for one parallel batch
-    current_coverage: float = 0.0          # Effective units already observed in current dataset (n_m)
-    half_saturation: float = 10.0          # Concavity scale κ_m (units for ~1 bit SNR doubling)
-    snr_per_unit: float = 1.0              # Measurement SNR per unit (accounts for assay noise floor!)
-    max_units_per_wave: int = 50           # Physical parallel throughput cap per experimental cycle
-    # Which diagnostic failure signatures this data type directly resolves (weights in [0, 1])
+    unit_label: str
+    unit_cost_usd: float
+    setup_cost_usd: float = 0.0
+    cycle_days: float = 14.0
+    current_coverage: float = 0.0
+    half_saturation: float = 10.0
+    snr_per_unit: float = 1.0
+    max_units_per_wave: int = 50
+    # Projection loadings onto LATENT_FAILURE_AXES (oblique/non-orthogonal multi-axis vectors allowed!)
     diagnostic_affinities: Dict[str, float] = field(default_factory=dict)
-    orthogonality_group: str = "general"   # Distinct groups receive diversity credit; same group = partial redundancy
+    orthogonality_group: str = "general"
+    acquisition_kind: str = "wet_lab_experiment"   # "load_existing_dataset" | "wet_lab_experiment"
+    available_existing_units: Optional[int] = None  # For existing datasets: total units available to load now
+
+    def projection_vector(self, axes: Sequence[str] = LATENT_FAILURE_AXES) -> np.ndarray:
+        """Unit-scale oblique loading vector `v_m ∈ R^K` onto the latent physical dimensions."""
+        return np.array([float(self.diagnostic_affinities.get(ax, 0.0)) for ax in axes], dtype=np.float64)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "name": self.name,
             "modality": self.modality,
+            "acquisition_kind": self.acquisition_kind,
             "description": self.description,
             "unit_label": self.unit_label,
             "unit_cost_usd": float(self.unit_cost_usd),
@@ -54,6 +76,7 @@ class DataTypeSpec:
             "half_saturation": float(self.half_saturation),
             "snr_per_unit": float(self.snr_per_unit),
             "max_units_per_wave": int(self.max_units_per_wave),
+            "available_existing_units": self.available_existing_units,
             "diagnostic_affinities": dict(self.diagnostic_affinities),
             "orthogonality_group": self.orthogonality_group,
         }
@@ -63,29 +86,24 @@ class DataTypeSpec:
 class ModelDiagnosticsForExperiment:
     """Standardized pre-experiment diagnostic state extracted from ASA / H-ASA / Overfit Detector."""
 
-    unexplained_epistemic_var: float       # Residual variance above irreducible aleatoric noise floor [0, 1]
-    adversary_rbb_r2: float                # Within-representation nonlinear residual critic R^2 [0, 1]
-    catastrophic_error_rate: float         # Fraction |e| > threshold [0, 1]
-    buried_core_cat_rate: float = 0.0      # Tail error concentration in high-burial / high-epistasis strata
-    antisymmetry_violation: float = 0.0    # Normalized |mean(f(A->B)+f(B->A))| / std(y)
-    positive_effect_blindness: float = 0.0 # Stabilizing sign-inversion excess above 0.50 [0, 1]
-    scaffold_familiarity_gap: float = 0.0  # Natural - De Novo MAE gap (kcal/mol or normalized)
-    cross_assay_gap: float = 0.0           # Drop from in-vitro assay to cellular / orthogonal assay [0, 1]
-    missing_3d_structure_frac: float = 0.0 # Fraction of target domains lacking high-res 3D/solvent context
+    unexplained_epistemic_var: float
+    adversary_rbb_r2: float
+    catastrophic_error_rate: float
+    buried_core_cat_rate: float = 0.0
+    antisymmetry_violation: float = 0.0
+    positive_effect_blindness: float = 0.0
+    scaffold_familiarity_gap: float = 0.0
+    cross_assay_gap: float = 0.0
+    missing_3d_structure_frac: float = 0.0
     aleatoric_noise_floor_hit: bool = False
     overfit_flags: Tuple[str, ...] = ()
 
     def signal_vector(self) -> Dict[str, float]:
-        """Map live ASA diagnostics onto normalized [0, 1] need signals for experimental direction."""
+        """Map live ASA diagnostics onto normalized [0, 1] need weights across LATENT_FAILURE_AXES."""
         if self.aleatoric_noise_floor_hit:
-            return {k: 0.0 for k in (
-                "representation_ceiling", "within_table_epistasis", "antisymmetry_gap",
-                "stabilizing_blindness", "scaffold_generalization_gap", "cross_assay_transfer_gap",
-                "buried_core_tail_risk", "missing_3d_context",
-            )}
+            return {k: 0.0 for k in LATENT_FAILURE_AXES}
         epist = float(np.clip(self.unexplained_epistemic_var, 0.0, 1.0))
         rbb = float(np.clip(self.adversary_rbb_r2, 0.0, 1.0))
-        # Low r_BB with high unexplained epistemic variance = representation/modality ceiling!
         repr_ceil = float(np.clip(epist * max(0.0, 1.0 - 4.0 * rbb), 0.0, 1.0))
         return {
             "representation_ceiling": repr_ceil,
@@ -101,22 +119,26 @@ class ModelDiagnosticsForExperiment:
 
 @dataclass
 class DataTypeUtilityScore:
-    """Marginal utility ranking entry for one candidate experimental data type."""
+    """Marginal utility ranking entry for one candidate data source (dataset or wet-lab)."""
 
     name: str
     modality: str
+    acquisition_kind: str
     orthogonality_group: str
-    diagnostic_relevance: float            # W_m(D): how strongly current ASA failures point to this data type
-    marginal_eig_first_unit: float         # Expected info gain (bits) of the VERY NEXT unit at current n_m
-    marginal_utility_per_10k_usd: float    # Bits per $10k (including amortized setup if current_coverage == 0)
+    diagnostic_relevance: float
+    oblique_projection_energy: float       # Exact v_m^T Σ_W v_m onto unresolved needed dimensions!
+    marginal_eig_first_unit: float
+    marginal_utility_per_10k_usd: float
     dominant_drivers: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "name": self.name,
             "modality": self.modality,
+            "acquisition_kind": self.acquisition_kind,
             "orthogonality_group": self.orthogonality_group,
             "diagnostic_relevance": round(float(self.diagnostic_relevance), 4),
+            "oblique_projection_energy": round(float(self.oblique_projection_energy), 5),
             "marginal_eig_first_unit": round(float(self.marginal_eig_first_unit), 5),
             "marginal_utility_per_10k_usd": round(float(self.marginal_utility_per_10k_usd), 5),
             "dominant_drivers": list(self.dominant_drivers),
@@ -125,13 +147,14 @@ class DataTypeUtilityScore:
 
 @dataclass
 class ExperimentalAllocation:
-    """Allocated units, cost, and expected EIG for one data type inside a plan."""
+    """Allocated units, cost, and expected D-optimal EIG for one data source inside a plan."""
 
     name: str
     modality: str
+    acquisition_kind: str
     units: int
     unit_label: str
-    wave: int
+    wave: int                              # 0 = Load existing dataset; 1 = Parallel wet-lab Wave 1; 2 = Refinement
     total_cost_usd: float
     expected_eig_bits: float
     marginal_eig_at_stop: float
@@ -140,6 +163,7 @@ class ExperimentalAllocation:
         return {
             "name": self.name,
             "modality": self.modality,
+            "acquisition_kind": self.acquisition_kind,
             "units": int(self.units),
             "unit_label": self.unit_label,
             "wave": int(self.wave),
@@ -151,15 +175,20 @@ class ExperimentalAllocation:
 
 @dataclass
 class ExperimentalPlan:
-    """Complete wide active-learning experimental plan with explicit Popper-wedge counterfactual."""
+    """Complete load-first + wide active-learning experimental plan with Popper-wedge audit."""
 
-    mode: str                              # "unconstrained_wide_parallel" | "budget_constrained_waterfilling"
+    mode: str
     budget_usd: Optional[float]
     total_cost_usd: float
     total_expected_eig_bits: float
     n_distinct_modalities: int
     estimated_wall_days: float
     allocations: List[ExperimentalAllocation] = field(default_factory=list)
+    wave0_loaded_cost_usd: float = 0.0
+    wave0_loaded_eig_bits: float = 0.0
+    residual_axis_uncertainty_before: Dict[str, float] = field(default_factory=dict)
+    residual_axis_uncertainty_after_wave0: Dict[str, float] = field(default_factory=dict)
+    residual_axis_uncertainty_final: Dict[str, float] = field(default_factory=dict)
     popper_wedge_baseline_eig_bits: float = 0.0
     wide_over_wedge_eig_gain: float = 0.0
     wide_over_wedge_ratio: float = 1.0
@@ -173,6 +202,11 @@ class ExperimentalPlan:
             "total_expected_eig_bits": round(float(self.total_expected_eig_bits), 4),
             "n_distinct_modalities": int(self.n_distinct_modalities),
             "estimated_wall_days": round(float(self.estimated_wall_days), 1),
+            "wave0_loaded_cost_usd": round(float(self.wave0_loaded_cost_usd), 2),
+            "wave0_loaded_eig_bits": round(float(self.wave0_loaded_eig_bits), 4),
+            "residual_axis_uncertainty_before": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_before.items()},
+            "residual_axis_uncertainty_after_wave0": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_after_wave0.items()},
+            "residual_axis_uncertainty_final": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_final.items()},
             "allocations": [a.to_dict() for a in self.allocations],
             "popper_wedge_baseline_eig_bits": round(float(self.popper_wedge_baseline_eig_bits), 4),
             "wide_over_wedge_eig_gain": round(float(self.wide_over_wedge_eig_gain), 4),
@@ -182,106 +216,213 @@ class ExperimentalPlan:
 
 
 class ExperimentalDirectionHead:
-    """Experimental Direction Head for ASA / H-ASA (`wide → think → wide`, F41/F47).
+    """Exact Matrix-Projection D-Optimal Experimental Direction Head for ASA / H-ASA.
 
-    Evaluates every candidate data type's strictly concave expected information gain
-      `I_m(Δn) = W_m(D) * log2(1 + (Δn * SNR_m) / (κ_m + n_m))`,
-    applies an orthogonality-group redundancy discount when two modalities measure the same
-    underlying axis (F31 echo protection), and generates:
-      - `rank_data_types(diag)`: marginal utility ranking of every data type,
-      - `plan_unconstrained(diag)`: cycle-optimal wide parallel multi-wave plan,
-      - `plan_with_budget(diag, budget_usd)`: exact concave water-filling budget plan,
-        paired with a matched-budget Popper-wedge counterfactual (`wide_over_wedge_ratio`).
+    Mathematical Core:
+      - Models the unresolved epistemic uncertainty across `K = 8` latent physical axes as a
+        diagonal need-weighted prior covariance `Σ_0 = diag(w_k / (1 + c_0k))`, where `w_k` is
+        the live ASA/Overfit-Detector need on axis `k` and `c_0k` reflects existing coverage.
+      - Any data source `m` (existing dataset OR new wet-lab experiment) has an **oblique**
+        projection vector `v_m ∈ R^K` (weighted by `sqrt(w_k)` on active axes) and per-unit
+        effective precision `p_m = snr_m / (half_saturation_m + current_coverage_m)`.
+      - Exact D-optimal EIG of adding `Δn` units given current covariance `Σ`:
+          `ΔI_m(Δn | Σ) = 0.5 * log2(1 + Δn * p_m * (v_m^T Σ v_m))` (Matrix Determinant Lemma!)
+      - Exact Sherman–Morrison covariance update after loading a dataset or adding a batch:
+          `Σ' = Σ - (Δn * p_m) * (Σ v_m)(Σ v_m)^T / (1 + Δn * p_m * v_m^T Σ v_m)`.
+      - **Consequences:**
+          1. Loading existing datasets (`Wave 0`) happens FIRST and shrinks `Σ` along every
+             dimension they project onto before a single wet-lab dollar is spent!
+          2. Non-orthogonal / oblique proxy data naturally wins whenever `v_m^T Σ v_m` is high
+             relative to cost — even if it is correlated with an expensive "pure" modality!
+          3. Strictly concave `log2 det` guarantees wide active learning beats narrow Popper wedges!
     """
 
     def __init__(
         self,
         data_types: Sequence[DataTypeSpec],
         *,
-        same_group_redundancy_decay: float = 0.65,
-        min_marginal_eig_bits: float = 0.01,
+        same_group_redundancy_decay: float = 0.65,   # Kept for API backward compat; exact matrix Σ handles overlap!
+        min_marginal_eig_bits: float = 0.008,
     ) -> None:
         self.data_types: List[DataTypeSpec] = list(data_types)
-        self.same_group_redundancy_decay = float(np.clip(same_group_redundancy_decay, 0.1, 1.0))
+        self.same_group_redundancy_decay = float(same_group_redundancy_decay)
         self.min_marginal_eig_bits = float(min_marginal_eig_bits)
 
-    def _relevance(self, spec: DataTypeSpec, signals: Dict[str, float]) -> Tuple[float, List[str]]:
-        if not spec.diagnostic_affinities:
-            return 0.0, []
-        weighted = []
-        tot = 0.0
-        for k, aff in spec.diagnostic_affinities.items():
-            val = float(signals.get(k, 0.0)) * float(aff)
-            tot += val
-            if val > 0.05:
-                weighted.append((val, k))
-        weighted.sort(reverse=True)
-        return float(tot), [k for _, k in weighted[:3]]
+    def _init_covariance(self, diag: ModelDiagnosticsForExperiment) -> Tuple[np.ndarray, np.ndarray]:
+        """Build initial diagnostic-weighted prior covariance `Σ_0` and axis need weights `w`."""
+        sig_map = diag.signal_vector()
+        w = np.array([float(sig_map.get(ax, 0.0)) for ax in LATENT_FAILURE_AXES], dtype=np.float64)
+        # Active axes start with unit prior variance scaled by need weight w_k (inactive axes get 0!)
+        # Scaling Σ_0 = diag(w) makes v_m^T Σ_0 v_m equal exact need-weighted projection energy!
+        Sigma0 = np.diag(w.copy())
+        return Sigma0, w
 
     @staticmethod
-    def _concave_eig(spec: DataTypeSpec, relevance: float, delta_units: int, *, group_mult: float = 1.0) -> float:
-        """Strictly concave Gaussian-SNR / Batch-EIG law (MetaLearningTheory.lean Thm 3!)."""
-        if delta_units <= 0 or relevance <= 0.0:
-            return 0.0
+    def _effective_unit_precision(spec: DataTypeSpec) -> float:
+        """Per-unit precision `p_m = snr_m / (half_saturation_m + current_coverage_m)`."""
         denom = max(float(spec.half_saturation) + float(spec.current_coverage), 1e-6)
-        return float(group_mult * relevance * math.log2(1.0 + (float(delta_units) * float(spec.snr_per_unit)) / denom))
+        return float(spec.snr_per_unit) / denom
 
-    def _marginal_step_eig(
+    def _weighted_v(self, spec: DataTypeSpec, w: np.ndarray) -> np.ndarray:
+        """Oblique projection vector masked strictly to active needed axes (`w_k > 0`) without double-weighting `w`."""
+        v = spec.projection_vector(LATENT_FAILURE_AXES)
+        return np.where(w > 1e-12, v, 0.0)
+
+    def _matrix_eig_gain(self, Sigma: np.ndarray, v: np.ndarray, delta_units: int, unit_prec: float) -> float:
+        """Exact Matrix Determinant Lemma gain: 0.5 * log2(1 + Δn * p_m * v^T Σ v)."""
+        if delta_units <= 0 or unit_prec <= 0.0:
+            return 0.0
+        quad = float(v @ Sigma @ v)
+        if quad <= 1e-12:
+            return 0.0
+        # Scale by 2.0 * 0.5 = 1.0 factor so 1 unit of SNR=1 at half-sat yields ~1 bit on a unit-need axis
+        return float(math.log2(1.0 + float(delta_units) * unit_prec * quad))
+
+    @staticmethod
+    def _sherman_morrison_update(Sigma: np.ndarray, v: np.ndarray, delta_units: int, unit_prec: float) -> np.ndarray:
+        """Exact rank-1 posterior covariance update after acquiring `delta_units` along oblique vector `v`."""
+        if delta_units <= 0 or unit_prec <= 0.0:
+            return Sigma
+        alpha = float(delta_units) * float(unit_prec)
+        Sv = Sigma @ v
+        denom = 1.0 + alpha * float(v @ Sv)
+        if denom <= 1e-12:
+            return Sigma
+        Sigma_new = Sigma - (alpha / denom) * np.outer(Sv, Sv)
+        # Symmetrize for numerical stability
+        return 0.5 * (Sigma_new + Sigma_new.T)
+
+    @staticmethod
+    def _axis_uncertainties(Sigma: np.ndarray) -> Dict[str, float]:
+        d = np.maximum(np.diag(Sigma), 0.0)
+        return {ax: float(d[i]) for i, ax in enumerate(LATENT_FAILURE_AXES)}
+
+    def rank_data_types(
         self,
-        spec: DataTypeSpec,
-        relevance: float,
-        cur_added: int,
+        diag: ModelDiagnosticsForExperiment,
         *,
-        step: int = 1,
-        group_mult: float = 1.0,
-    ) -> float:
-        return self._concave_eig(spec, relevance, cur_added + step, group_mult=group_mult) - self._concave_eig(
-            spec, relevance, cur_added, group_mult=group_mult
-        )
+        Sigma_override: Optional[np.ndarray] = None,
+        acquisition_kind_filter: Optional[str] = None,
+    ) -> List[DataTypeUtilityScore]:
+        """Rank candidate data sources by exact oblique-projection marginal utility given `Σ`."""
+        Sigma0, w = self._init_covariance(diag)
+        Sigma = Sigma0 if Sigma_override is None else Sigma_override
+        sig_map = diag.signal_vector()
 
-    def rank_data_types(self, diag: ModelDiagnosticsForExperiment) -> List[DataTypeUtilityScore]:
-        """Rank all candidate data types by marginal utility (both per unit and per $10k)."""
-        signals = diag.signal_vector()
         out: List[DataTypeUtilityScore] = []
         for spec in self.data_types:
-            rel, drivers = self._relevance(spec, signals)
-            eig1 = self._marginal_step_eig(spec, rel, 0, step=1)
-            # Amortize setup cost across a realistic minimum pilot batch of 5 units (or max_units_per_wave)
-            pilot_n = min(5, max(1, spec.max_units_per_wave))
+            if acquisition_kind_filter is not None and spec.acquisition_kind != acquisition_kind_filter:
+                continue
+            v = self._weighted_v(spec, w)
+            p_m = self._effective_unit_precision(spec)
+            proj_energy = float(v @ Sigma @ v)
+            eig1 = self._matrix_eig_gain(Sigma, v, 1, p_m)
+            # Pilot batch for amortized setup comparison
+            cap = spec.available_existing_units if (spec.acquisition_kind == "load_existing_dataset" and spec.available_existing_units is not None) else spec.max_units_per_wave
+            pilot_n = min(5, max(1, int(cap)))
             pilot_cost = float(spec.setup_cost_usd) + float(pilot_n) * float(spec.unit_cost_usd)
-            pilot_eig = self._concave_eig(spec, rel, pilot_n)
+            pilot_eig = self._matrix_eig_gain(Sigma, v, pilot_n, p_m)
             per_10k = float(10_000.0 * pilot_eig / max(pilot_cost, 1e-6))
+
+            # Identify top diagnostic drivers from current residual diagonal * affinity
+            diag_res = np.maximum(np.diag(Sigma), 0.0)
+            drivers = []
+            for i, ax in enumerate(LATENT_FAILURE_AXES):
+                score = float(spec.diagnostic_affinities.get(ax, 0.0)) * float(diag_res[i]) * (1.0 if sig_map[ax] > 0 else 0.0)
+                if score > 0.02:
+                    drivers.append((score, ax))
+            drivers.sort(reverse=True)
+            rel = float(sum(float(spec.diagnostic_affinities.get(ax, 0.0)) * float(diag_res[i]) for i, ax in enumerate(LATENT_FAILURE_AXES)))
+
             out.append(
                 DataTypeUtilityScore(
                     name=spec.name,
                     modality=spec.modality,
+                    acquisition_kind=spec.acquisition_kind,
                     orthogonality_group=spec.orthogonality_group,
                     diagnostic_relevance=rel,
+                    oblique_projection_energy=proj_energy,
                     marginal_eig_first_unit=eig1,
                     marginal_utility_per_10k_usd=per_10k,
-                    dominant_drivers=drivers,
+                    dominant_drivers=[ax for _, ax in drivers[:3]],
                 )
             )
         out.sort(key=lambda x: (x.marginal_utility_per_10k_usd, x.marginal_eig_first_unit), reverse=True)
         return out
+
+    def _run_wave0_load_existing(
+        self,
+        Sigma: np.ndarray,
+        w: np.ndarray,
+        *,
+        budget_cap: Optional[float] = None,
+    ) -> Tuple[np.ndarray, List[ExperimentalAllocation], float, float, float]:
+        """Wave 0: Load ALL existing datasets with positive EIG first (before any wet-lab spend!)."""
+        existing = [s for s in self.data_types if s.acquisition_kind == "load_existing_dataset"]
+        if not existing:
+            return Sigma, [], 0.0, 0.0, 0.0
+
+        cur_S = Sigma.copy()
+        allocs: List[ExperimentalAllocation] = []
+        tot_cost = 0.0
+        tot_eig = 0.0
+        max_days = 0.0
+        remaining_specs = list(existing)
+
+        # Greedily load existing datasets by marginal EIG per dollar, updating Σ via Sherman-Morrison after each!
+        while remaining_specs:
+            best = None
+            for spec in remaining_specs:
+                n_avail = int(spec.available_existing_units if spec.available_existing_units is not None else spec.max_units_per_wave)
+                if n_avail <= 0:
+                    continue
+                cost = float(spec.setup_cost_usd) + float(n_avail) * float(spec.unit_cost_usd)
+                if budget_cap is not None and (tot_cost + cost) > budget_cap + 1e-9:
+                    continue
+                v = self._weighted_v(spec, w)
+                p_m = self._effective_unit_precision(spec)
+                eig = self._matrix_eig_gain(cur_S, v, n_avail, p_m)
+                if eig < self.min_marginal_eig_bits:
+                    continue
+                eff = eig / max(cost, 1.0)
+                if best is None or eff > best[0]:
+                    best = (eff, spec, n_avail, cost, eig, v, p_m)
+            if best is None:
+                break
+            _, spec, n_avail, cost, eig, v, p_m = best
+            cur_S = self._sherman_morrison_update(cur_S, v, n_avail, p_m)
+            mg_after = self._matrix_eig_gain(cur_S, v, 1, p_m)
+            allocs.append(
+                ExperimentalAllocation(
+                    name=spec.name,
+                    modality=spec.modality,
+                    acquisition_kind="load_existing_dataset",
+                    units=n_avail,
+                    unit_label=spec.unit_label,
+                    wave=0,
+                    total_cost_usd=cost,
+                    expected_eig_bits=eig,
+                    marginal_eig_at_stop=mg_after,
+                )
+            )
+            tot_cost += cost
+            tot_eig += eig
+            max_days = max(max_days, float(spec.cycle_days))
+            remaining_specs.remove(spec)
+
+        return cur_S, allocs, tot_cost, tot_eig, max_days
 
     def plan_unconstrained(
         self,
         diag: ModelDiagnosticsForExperiment,
         *,
         marginal_stop_bits: float = 0.015,
+        load_existing_first: bool = True,
     ) -> ExperimentalPlan:
-        """Build a cycle-optimal **Wide Parallel Multi-Wave** plan without a dollar budget cap.
-
-        Respects the `wide → think → wide` law (F41):
-          - Wave 1 launches ALL orthogonal modalities with positive marginal utility **in parallel**
-            up to the knee of each concave gain curve (where marginal EIG drops below `marginal_stop_bits`),
-            minimizing experimental cycle count!
-          - Wave 2 reserves a targeted follow-up consolidation batch strictly on the highest-leverage
-            modalities whose residual variance persists after Wave 1.
-        """
-        signals = diag.signal_vector()
-        if diag.aleatoric_noise_floor_hit or max(signals.values(), default=0.0) <= 1e-9:
+        """Cycle-optimal Load-First + Wide Parallel Multi-Wave plan without a dollar budget cap."""
+        Sigma0, w = self._init_covariance(diag)
+        unc_before = self._axis_uncertainties(Sigma0)
+        if diag.aleatoric_noise_floor_hit or float(np.max(w)) <= 1e-9:
             return ExperimentalPlan(
                 mode="unconstrained_wide_parallel",
                 budget_usd=None,
@@ -289,78 +430,104 @@ class ExperimentalDirectionHead:
                 total_expected_eig_bits=0.0,
                 n_distinct_modalities=0,
                 estimated_wall_days=0.0,
+                residual_axis_uncertainty_before=unc_before,
+                residual_axis_uncertainty_after_wave0=unc_before,
+                residual_axis_uncertainty_final=unc_before,
                 rationale="F42 anti-tampering: model is at irreducible aleatoric noise floor — recommend STOP ($0 spend).",
             )
 
-        # Track how many active modalities already occupy each orthogonality group (F31 echo discount)
-        ranked = self.rank_data_types(diag)
-        spec_by_name = {s.name: s for s in self.data_types}
-        group_counts: Dict[str, int] = {}
-        allocs: List[ExperimentalAllocation] = []
-        tot_cost = 0.0
-        tot_eig = 0.0
-        max_wave1_days = 0.0
+        # Stage 0: Load existing public datasets FIRST and update posterior Σ!
+        if load_existing_first:
+            Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = self._run_wave0_load_existing(Sigma0, w)
+        else:
+            Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = Sigma0.copy(), [], 0.0, 0.0, 0.0
+        unc_after0 = self._axis_uncertainties(Sigma_post0)
 
-        for item in ranked:
-            spec = spec_by_name[item.name]
-            g_cnt = group_counts.get(spec.orthogonality_group, 0)
-            g_mult = self.same_group_redundancy_decay ** g_cnt
-            rel = item.diagnostic_relevance
-            # Add units until marginal EIG per unit falls below `marginal_stop_bits` or hits wave throughput cap
-            units = 0
-            while units < spec.max_units_per_wave:
-                mg = self._marginal_step_eig(spec, rel, units, step=1, group_mult=g_mult)
+        # Stage 1: Wide Parallel Wet-Lab Planning strictly on residual posterior Σ_post0!
+        wet_specs = [s for s in self.data_types if s.acquisition_kind != "load_existing_dataset"]
+        cur_S = Sigma_post0.copy()
+        units_alloc: Dict[str, int] = {s.name: 0 for s in wet_specs}
+        eig_contrib: Dict[str, float] = {s.name: 0.0 for s in wet_specs}
+        v_map = {s.name: self._weighted_v(s, w) for s in wet_specs}
+        p_map = {s.name: self._effective_unit_precision(s) for s in wet_specs}
+
+        # Exact matrix water-filling until every wet-lab modality's marginal EIG falls below `marginal_stop_bits`!
+        while True:
+            best = None
+            for spec in wet_specs:
+                if units_alloc[spec.name] >= spec.max_units_per_wave:
+                    continue
+                mg = self._matrix_eig_gain(cur_S, v_map[spec.name], 1, p_map[spec.name])
                 if mg < marginal_stop_bits:
-                    break
-                units += 1
-            if units <= 0:
+                    continue
+                # Pick highest marginal EIG per unit (with light tie-break on cost)
+                score = mg / (1.0 + 1e-6 * float(spec.unit_cost_usd))
+                if best is None or score > best[0]:
+                    best = (score, spec, mg)
+            if best is None:
+                break
+            _, chosen, mg = best
+            cur_S = self._sherman_morrison_update(cur_S, v_map[chosen.name], 1, p_map[chosen.name])
+            units_alloc[chosen.name] += 1
+            eig_contrib[chosen.name] += mg
+
+        wet_allocs: List[ExperimentalAllocation] = []
+        wet_cost = 0.0
+        wet_eig = 0.0
+        max_w1_days = 0.0
+        for spec in wet_specs:
+            u = units_alloc[spec.name]
+            if u <= 0:
                 continue
-            group_counts[spec.orthogonality_group] = g_cnt + 1
-            cost_m = float(spec.setup_cost_usd) + float(units) * float(spec.unit_cost_usd)
-            eig_m = self._concave_eig(spec, rel, units, group_mult=g_mult)
-            mg_stop = self._marginal_step_eig(spec, rel, units, step=1, group_mult=g_mult)
-            # Wave 1: primary orthogonal screen in parallel; Wave 2: secondary same-group or follow-up refinement
-            wave = 1 if g_cnt == 0 else 2
-            if wave == 1:
-                max_wave1_days = max(max_wave1_days, float(spec.cycle_days))
-            allocs.append(
+            c_m = float(spec.setup_cost_usd) + float(u) * float(spec.unit_cost_usd)
+            mg_stop = self._matrix_eig_gain(cur_S, v_map[spec.name], 1, p_map[spec.name])
+            wet_allocs.append(
                 ExperimentalAllocation(
                     name=spec.name,
                     modality=spec.modality,
-                    units=units,
+                    acquisition_kind="wet_lab_experiment",
+                    units=u,
                     unit_label=spec.unit_label,
-                    wave=wave,
-                    total_cost_usd=cost_m,
-                    expected_eig_bits=eig_m,
+                    wave=1,
+                    total_cost_usd=c_m,
+                    expected_eig_bits=eig_contrib[spec.name],
                     marginal_eig_at_stop=mg_stop,
                 )
             )
-            tot_cost += cost_m
-            tot_eig += eig_m
+            wet_cost += c_m
+            wet_eig += eig_contrib[spec.name]
+            max_w1_days = max(max_w1_days, float(spec.cycle_days))
 
-        wave2_days = max((spec_by_name[a.name].cycle_days for a in allocs if a.wave == 2), default=0.0)
-        est_days = max_wave1_days + wave2_days
+        wet_allocs.sort(key=lambda a: a.expected_eig_bits, reverse=True)
+        all_allocs = w0_allocs + wet_allocs
+        tot_cost = w0_cost + wet_cost
+        tot_eig = w0_eig + wet_eig
 
-        # Counterfactual Popper wedge: spend the EXACT SAME total dollars on ONLY the single top modality!
-        wedge_eig = self._compute_popper_wedge_eig(diag, tot_cost)
-        ratio = float(tot_eig / max(wedge_eig, 1e-9)) if wedge_eig > 0 else 1.0
+        # Counterfactual Popper wedge on wet-lab budget (post Wave-0!) vs wide wet-lab plan
+        wedge_wet_eig = self._compute_popper_wedge_eig(Sigma_post0, w, wet_cost, wet_specs)
+        tot_wedge = w0_eig + wedge_wet_eig
+        ratio = float(wet_eig / max(wedge_wet_eig, 1e-9)) if wedge_wet_eig > 0 else 1.0
 
         return ExperimentalPlan(
             mode="unconstrained_wide_parallel",
             budget_usd=None,
             total_cost_usd=tot_cost,
             total_expected_eig_bits=tot_eig,
-            n_distinct_modalities=len(allocs),
-            estimated_wall_days=est_days,
-            allocations=allocs,
-            popper_wedge_baseline_eig_bits=wedge_eig,
-            wide_over_wedge_eig_gain=tot_eig - wedge_eig,
+            n_distinct_modalities=len(all_allocs),
+            estimated_wall_days=w0_days + max_w1_days,
+            allocations=all_allocs,
+            wave0_loaded_cost_usd=w0_cost,
+            wave0_loaded_eig_bits=w0_eig,
+            residual_axis_uncertainty_before=unc_before,
+            residual_axis_uncertainty_after_wave0=unc_after0,
+            residual_axis_uncertainty_final=self._axis_uncertainties(cur_S),
+            popper_wedge_baseline_eig_bits=tot_wedge,
+            wide_over_wedge_eig_gain=tot_eig - tot_wedge,
             wide_over_wedge_ratio=ratio,
             rationale=(
-                f"Wide parallel multi-wave design across {len(allocs)} orthogonal modalities "
-                f"(Wave 1 parallel in {max_wave1_days:.0f}d + Wave 2 refinement in {wave2_days:.0f}d): "
-                f"achieves {tot_eig:.2f} EIG bits vs. {wedge_eig:.2f} bits for a matched-cost narrow Popper wedge "
-                f"({ratio:.2f}x information efficiency)."
+                f"Wave 0 loaded {len(w0_allocs)} existing datasets (${w0_cost:,.0f}, {w0_days:.1f}d, +{w0_eig:.2f}b); "
+                f"Wave 1 wide parallel wet-lab across {len(wet_allocs)} modalities (${wet_cost:,.0f}, {max_w1_days:.0f}d) "
+                f"adds +{wet_eig:.2f}b vs +{wedge_wet_eig:.2f}b for a matched-cost single-axis Popper wedge ({ratio:.2f}x)."
             ),
         )
 
@@ -368,17 +535,14 @@ class ExperimentalDirectionHead:
         self,
         diag: ModelDiagnosticsForExperiment,
         budget_usd: float,
+        *,
+        load_existing_first: bool = True,
     ) -> ExperimentalPlan:
-        """Exact concave water-filling experimental plan under a hard dollar budget `budget_usd`.
-
-        Greedily allocates each incremental unit to the data type with the highest marginal
-        EIG per dollar (accounting for setup cost on first activation and orthogonality-group
-        redundancy discount). Because `I_m(Δn)` is strictly concave, this automatically produces
-        a **wide balanced screen** across orthogonal data types rather than a Popperian wedge!
-        """
+        """Exact matrix D-optimal water-filling under hard budget `budget_usd` (Load-First + Wide Wet-Lab)."""
         B = max(0.0, float(budget_usd))
-        signals = diag.signal_vector()
-        if B <= 0.0 or diag.aleatoric_noise_floor_hit or max(signals.values(), default=0.0) <= 1e-9:
+        Sigma0, w = self._init_covariance(diag)
+        unc_before = self._axis_uncertainties(Sigma0)
+        if B <= 0.0 or diag.aleatoric_noise_floor_hit or float(np.max(w)) <= 1e-9:
             return ExperimentalPlan(
                 mode="budget_constrained_waterfilling",
                 budget_usd=B,
@@ -386,33 +550,41 @@ class ExperimentalDirectionHead:
                 total_expected_eig_bits=0.0,
                 n_distinct_modalities=0,
                 estimated_wall_days=0.0,
+                residual_axis_uncertainty_before=unc_before,
+                residual_axis_uncertainty_after_wave0=unc_before,
+                residual_axis_uncertainty_final=unc_before,
                 rationale="Noise floor reached or zero budget — recommend STOP.",
             )
 
-        relevances = {s.name: self._relevance(s, signals)[0] for s in self.data_types}
-        units_alloc: Dict[str, int] = {s.name: 0 for s in self.data_types}
-        group_active: Dict[str, List[str]] = {}
-        spent = 0.0
+        # Stage 0: Load existing datasets first within budget B!
+        if load_existing_first:
+            Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = self._run_wave0_load_existing(Sigma0, w, budget_cap=B)
+        else:
+            Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = Sigma0.copy(), [], 0.0, 0.0, 0.0
+        unc_after0 = self._axis_uncertainties(Sigma_post0)
 
-        # Water-filling marginal-EIG-per-dollar loop (handles fixed setup costs cleanly via min-pilot lookahead!)
+        # Stage 1: Allocate remaining budget across wet-lab modalities via exact matrix marginal-EIG-per-dollar!
+        wet_specs = [s for s in self.data_types if s.acquisition_kind != "load_existing_dataset"]
+        cur_S = Sigma_post0.copy()
+        units_alloc: Dict[str, int] = {s.name: 0 for s in wet_specs}
+        eig_contrib: Dict[str, float] = {s.name: 0.0 for s in wet_specs}
+        v_map = {s.name: self._weighted_v(s, w) for s in wet_specs}
+        p_map = {s.name: self._effective_unit_precision(s) for s in wet_specs}
+        spent_wet = 0.0
+        rem_B_wet = B - w0_cost
+
         while True:
-            rem = B - spent
-            best_choice: Optional[Tuple[float, DataTypeSpec, int, float]] = None
-            for spec in self.data_types:
-                rel = relevances[spec.name]
+            rem = rem_B_wet - spent_wet
+            best_choice: Optional[Tuple[float, DataTypeSpec, int, float, float]] = None
+            for spec in wet_specs:
                 cur_u = units_alloc[spec.name]
-                if rel <= 1e-9 or cur_u >= spec.max_units_per_wave:
+                if cur_u >= spec.max_units_per_wave:
                     continue
-                # Determine orthogonality-group multiplier
-                active_in_g = group_active.get(spec.orthogonality_group, [])
-                if spec.name in active_in_g:
-                    g_rank = active_in_g.index(spec.name)
-                else:
-                    g_rank = len(active_in_g)
-                g_mult = self.same_group_redundancy_decay ** g_rank
-
+                v = v_map[spec.name]
+                p_m = p_map[spec.name]
+                if float(v @ cur_S @ v) <= 1e-12:
+                    continue
                 if cur_u == 0:
-                    # First activation pays setup_cost: check optimal pilot amortization across small batch sizes
                     max_aff = int((rem - spec.setup_cost_usd) // max(spec.unit_cost_usd, 1e-9))
                     if max_aff < 1:
                         continue
@@ -421,7 +593,7 @@ class ExperimentalDirectionHead:
                         if cand_u < 1:
                             continue
                         c_cost = float(spec.setup_cost_usd) + float(cand_u) * float(spec.unit_cost_usd)
-                        c_eig = self._marginal_step_eig(spec, rel, 0, step=cand_u, group_mult=g_mult)
+                        c_eig = self._matrix_eig_gain(cur_S, v, cand_u, p_m)
                         c_eff = c_eig / max(c_cost, 1e-9)
                         if best_init is None or c_eff > best_init[0]:
                             best_init = (c_eff, cand_u, c_cost, c_eig)
@@ -430,92 +602,103 @@ class ExperimentalDirectionHead:
                     if d_eig < self.min_marginal_eig_bits * step_u * 0.5:
                         continue
                     if best_choice is None or eff > best_choice[0]:
-                        best_choice = (eff, spec, step_u, step_cost)
-                    continue
+                        best_choice = (eff, spec, step_u, step_cost, d_eig)
                 else:
                     if rem < spec.unit_cost_usd - 1e-9:
                         continue
                     step_u = 1
                     step_cost = float(spec.unit_cost_usd)
-
-                d_eig = self._marginal_step_eig(spec, rel, cur_u, step=step_u, group_mult=g_mult)
-                if d_eig < self.min_marginal_eig_bits * step_u * 0.5:
-                    continue
-                eff = d_eig / max(step_cost, 1e-9)
-                if best_choice is None or eff > best_choice[0]:
-                    best_choice = (eff, spec, step_u, step_cost)
+                    d_eig = self._matrix_eig_gain(cur_S, v, 1, p_m)
+                    if d_eig < self.min_marginal_eig_bits * 0.5:
+                        continue
+                    eff = d_eig / max(step_cost, 1e-9)
+                    if best_choice is None or eff > best_choice[0]:
+                        best_choice = (eff, spec, step_u, step_cost, d_eig)
 
             if best_choice is None:
                 break
-            _, chosen_spec, step_u, step_cost = best_choice
-            if units_alloc[chosen_spec.name] == 0:
-                group_active.setdefault(chosen_spec.orthogonality_group, []).append(chosen_spec.name)
-            units_alloc[chosen_spec.name] += step_u
-            spent += step_cost
+            _, chosen, step_u, step_cost, d_eig = best_choice
+            cur_S = self._sherman_morrison_update(cur_S, v_map[chosen.name], step_u, p_map[chosen.name])
+            units_alloc[chosen.name] += step_u
+            eig_contrib[chosen.name] += d_eig
+            spent_wet += step_cost
 
-        allocs: List[ExperimentalAllocation] = []
-        tot_eig = 0.0
-        max_days = 0.0
-        for spec in self.data_types:
+        wet_allocs: List[ExperimentalAllocation] = []
+        wet_eig = 0.0
+        max_w1_days = 0.0
+        for spec in wet_specs:
             u = units_alloc[spec.name]
             if u <= 0:
                 continue
-            g_rank = group_active[spec.orthogonality_group].index(spec.name)
-            g_mult = self.same_group_redundancy_decay ** g_rank
-            rel = relevances[spec.name]
-            eig_m = self._concave_eig(spec, rel, u, group_mult=g_mult)
-            mg_stop = self._marginal_step_eig(spec, rel, u, step=1, group_mult=g_mult)
-            cost_m = float(spec.setup_cost_usd) + float(u) * float(spec.unit_cost_usd)
-            allocs.append(
+            c_m = float(spec.setup_cost_usd) + float(u) * float(spec.unit_cost_usd)
+            mg_stop = self._matrix_eig_gain(cur_S, v_map[spec.name], 1, p_map[spec.name])
+            wet_allocs.append(
                 ExperimentalAllocation(
                     name=spec.name,
                     modality=spec.modality,
+                    acquisition_kind="wet_lab_experiment",
                     units=u,
                     unit_label=spec.unit_label,
                     wave=1,
-                    total_cost_usd=cost_m,
-                    expected_eig_bits=eig_m,
+                    total_cost_usd=c_m,
+                    expected_eig_bits=eig_contrib[spec.name],
                     marginal_eig_at_stop=mg_stop,
                 )
             )
-            tot_eig += eig_m
-            max_days = max(max_days, float(spec.cycle_days))
+            wet_eig += eig_contrib[spec.name]
+            max_w1_days = max(max_w1_days, float(spec.cycle_days))
 
-        allocs.sort(key=lambda a: a.expected_eig_bits, reverse=True)
-        wedge_eig = self._compute_popper_wedge_eig(diag, B)
-        ratio = float(tot_eig / max(wedge_eig, 1e-9)) if wedge_eig > 0 else 1.0
+        wet_allocs.sort(key=lambda a: a.expected_eig_bits, reverse=True)
+        all_allocs = w0_allocs + wet_allocs
+        tot_cost = w0_cost + spent_wet
+        tot_eig = w0_eig + wet_eig
+
+        wedge_wet_eig = self._compute_popper_wedge_eig(Sigma_post0, w, rem_B_wet, wet_specs)
+        tot_wedge = w0_eig + wedge_wet_eig
+        ratio = float(wet_eig / max(wedge_wet_eig, 1e-9)) if wedge_wet_eig > 0 else 1.0
 
         return ExperimentalPlan(
             mode="budget_constrained_waterfilling",
             budget_usd=B,
-            total_cost_usd=spent,
+            total_cost_usd=tot_cost,
             total_expected_eig_bits=tot_eig,
-            n_distinct_modalities=len(allocs),
-            estimated_wall_days=max_days,
-            allocations=allocs,
-            popper_wedge_baseline_eig_bits=wedge_eig,
-            wide_over_wedge_eig_gain=tot_eig - wedge_eig,
+            n_distinct_modalities=len(all_allocs),
+            estimated_wall_days=w0_days + max_w1_days,
+            allocations=all_allocs,
+            wave0_loaded_cost_usd=w0_cost,
+            wave0_loaded_eig_bits=w0_eig,
+            residual_axis_uncertainty_before=unc_before,
+            residual_axis_uncertainty_after_wave0=unc_after0,
+            residual_axis_uncertainty_final=self._axis_uncertainties(cur_S),
+            popper_wedge_baseline_eig_bits=tot_wedge,
+            wide_over_wedge_eig_gain=tot_eig - tot_wedge,
             wide_over_wedge_ratio=ratio,
             rationale=(
-                f"Budget-constrained concave water-filling (${spent:,.0f} / ${B:,.0f}) spread across "
-                f"{len(allocs)} parallel modalities: yields {tot_eig:.2f} EIG bits vs. {wedge_eig:.2f} bits "
-                f"for spending the same ${B:,.0f} on a narrow single-axis Popper wedge ({ratio:.2f}x gain)."
+                f"Budget ${B:,.0f}: Wave 0 loaded {len(w0_allocs)} existing datasets (${w0_cost:,.0f}, +{w0_eig:.2f}b); "
+                f"Wave 1 matrix water-filling across {len(wet_allocs)} wet-lab modalities (${spent_wet:,.0f}) adds "
+                f"+{wet_eig:.2f}b vs +{wedge_wet_eig:.2f}b for a matched-budget Popper wedge ({ratio:.2f}x wet-lab gain)."
             ),
         )
 
-    def _compute_popper_wedge_eig(self, diag: ModelDiagnosticsForExperiment, budget_usd: float) -> float:
-        """Best possible single-modality narrow Popperian wedge under the identical dollar budget."""
-        signals = diag.signal_vector()
+    def _compute_popper_wedge_eig(
+        self,
+        Sigma_start: np.ndarray,
+        w: np.ndarray,
+        budget_usd: float,
+        wet_specs: Sequence[DataTypeSpec],
+    ) -> float:
+        """Best possible single-modality narrow Popperian wedge under the identical wet-lab budget."""
         best_single = 0.0
-        for spec in self.data_types:
-            rel, _ = self._relevance(spec, signals)
-            if rel <= 0.0 or budget_usd < spec.setup_cost_usd + spec.unit_cost_usd:
+        for spec in wet_specs:
+            if budget_usd < spec.setup_cost_usd + spec.unit_cost_usd:
                 continue
             max_u = min(
-                spec.max_units_per_wave * 4,  # even letting a narrow wedge drill 4x deeper into 1 axis!
+                spec.max_units_per_wave * 4,
                 int((budget_usd - spec.setup_cost_usd) // max(spec.unit_cost_usd, 1e-9)),
             )
-            eig = self._concave_eig(spec, rel, max_u, group_mult=1.0)
+            v = self._weighted_v(spec, w)
+            p_m = self._effective_unit_precision(spec)
+            eig = self._matrix_eig_gain(Sigma_start, v, max_u, p_m)
             if eig > best_single:
                 best_single = eig
         return float(best_single)

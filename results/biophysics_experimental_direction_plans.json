@@ -1,659 +1,885 @@
 {
-  "frontier_thermostack_hasa": {
-    "signals": {
-      "representation_ceiling": 0.30600000000000005,
+  "signals_before": {
+    "representation_ceiling": 0.30600000000000005,
+    "within_table_epistasis": 0.125,
+    "antisymmetry_gap": 0.25,
+    "stabilizing_blindness": 0.35,
+    "scaffold_generalization_gap": 0.44,
+    "cross_assay_transfer_gap": 0.55,
+    "buried_core_tail_risk": 0.21000000000000002,
+    "missing_3d_context": 0.75
+  },
+  "wave0_existing_datasets_ranking": [
+    {
+      "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+      "modality": "load_alphafold_domainome_3d",
+      "acquisition_kind": "load_existing_dataset",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.8918,
+      "oblique_projection_energy": 0.53254,
+      "marginal_eig_first_unit": 0.02413,
+      "marginal_utility_per_10k_usd": 11.12276,
+      "dominant_drivers": [
+        "missing_3d_context",
+        "cross_assay_transfer_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
+      "modality": "load_megascale_double_mutants",
+      "acquisition_kind": "load_existing_dataset",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.4962,
+      "oblique_projection_energy": 0.34381,
+      "marginal_eig_first_unit": 0.03592,
+      "marginal_utility_per_10k_usd": 9.78798,
+      "dominant_drivers": [
+        "stabilizing_blindness",
+        "antisymmetry_gap",
+        "within_table_epistasis"
+      ]
+    },
+    {
+      "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+      "modality": "load_proteingym_vamp_oblique",
+      "acquisition_kind": "load_existing_dataset",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.8605,
+      "oblique_projection_energy": 0.58098,
+      "marginal_eig_first_unit": 0.03905,
+      "marginal_utility_per_10k_usd": 7.72724,
+      "dominant_drivers": [
+        "cross_assay_transfer_gap",
+        "scaffold_generalization_gap",
+        "stabilizing_blindness"
+      ]
+    },
+    {
+      "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+      "modality": "load_rcsb_mutant_xtal_pairs",
+      "acquisition_kind": "load_existing_dataset",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.9249,
+      "oblique_projection_energy": 0.68489,
+      "marginal_eig_first_unit": 0.03514,
+      "marginal_utility_per_10k_usd": 5.08232,
+      "dominant_drivers": [
+        "missing_3d_context",
+        "representation_ceiling",
+        "buried_core_tail_risk"
+      ]
+    },
+    {
+      "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+      "modality": "load_calorimetry_reverse_curated",
+      "acquisition_kind": "load_existing_dataset",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.4825,
+      "oblique_projection_energy": 0.26763,
+      "marginal_eig_first_unit": 0.02253,
+      "marginal_utility_per_10k_usd": 4.55464,
+      "dominant_drivers": [
+        "scaffold_generalization_gap",
+        "buried_core_tail_risk",
+        "antisymmetry_gap"
+      ]
+    }
+  ],
+  "wet_lab_ranking_BEFORE_loading_existing": [
+    {
+      "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+      "modality": "oblique_sensitized_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.9904,
+      "oblique_projection_energy": 0.71155,
+      "marginal_eig_first_unit": 0.10316,
+      "marginal_utility_per_10k_usd": 0.26753,
+      "dominant_drivers": [
+        "stabilizing_blindness",
+        "scaffold_generalization_gap",
+        "antisymmetry_gap"
+      ]
+    },
+    {
+      "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+      "modality": "mutant_3d_structures_solvent",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 1.1664,
+      "oblique_projection_energy": 1.07646,
+      "marginal_eig_first_unit": 0.19111,
+      "marginal_utility_per_10k_usd": 0.18392,
+      "dominant_drivers": [
+        "missing_3d_context",
+        "representation_ceiling",
+        "buried_core_tail_risk"
+      ]
+    },
+    {
+      "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
+      "modality": "double_mutant_antisym_cycles",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.7964,
+      "oblique_projection_energy": 0.6614,
+      "marginal_eig_first_unit": 0.09584,
+      "marginal_utility_per_10k_usd": 0.16702,
+      "dominant_drivers": [
+        "stabilizing_blindness",
+        "antisymmetry_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+      "modality": "orthogonal_calorimetry_tails",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.5817,
+      "oblique_projection_energy": 0.43082,
+      "marginal_eig_first_unit": 0.08742,
+      "marginal_utility_per_10k_usd": 0.15082,
+      "dominant_drivers": [
+        "representation_ceiling",
+        "buried_core_tail_risk",
+        "stabilizing_blindness"
+      ]
+    },
+    {
+      "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+      "modality": "paired_cross_assay_cellular",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.8924,
+      "oblique_projection_energy": 0.70896,
+      "marginal_eig_first_unit": 0.08855,
+      "marginal_utility_per_10k_usd": 0.12206,
+      "dominant_drivers": [
+        "cross_assay_transfer_gap",
+        "scaffold_generalization_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "WET_6_HighDisagreement_Unseen_Natural_Folds",
+      "modality": "unseen_natural_folds_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.7697,
+      "oblique_projection_energy": 0.65346,
+      "marginal_eig_first_unit": 0.025,
+      "marginal_utility_per_10k_usd": 0.06533,
+      "dominant_drivers": [
+        "scaffold_generalization_gap",
+        "representation_ceiling",
+        "buried_core_tail_risk"
+      ]
+    },
+    {
+      "name": "WET_7_More_DeNovo_MiniProtein_Proteolysis",
+      "modality": "denovo_miniprotein_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.1078,
+      "oblique_projection_energy": 0.02694,
+      "marginal_eig_first_unit": 0.00017,
+      "marginal_utility_per_10k_usd": 0.00071,
+      "dominant_drivers": [
+        "representation_ceiling",
+        "within_table_epistasis"
+      ]
+    },
+    {
+      "name": "WET_8_SequenceOnly_Global_AbsDG_No3D",
+      "modality": "mgnify_seq_only_absdg",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.066,
+      "oblique_projection_energy": 0.0099,
+      "marginal_eig_first_unit": 1e-05,
+      "marginal_utility_per_10k_usd": 4e-05,
+      "dominant_drivers": [
+        "scaffold_generalization_gap"
+      ]
+    }
+  ],
+  "wet_lab_ranking_AFTER_loading_existing": [
+    {
+      "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+      "modality": "oblique_sensitized_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.8146,
+      "oblique_projection_energy": 0.45272,
+      "marginal_eig_first_unit": 0.06648,
+      "marginal_utility_per_10k_usd": 0.17967,
+      "dominant_drivers": [
+        "stabilizing_blindness",
+        "scaffold_generalization_gap",
+        "antisymmetry_gap"
+      ]
+    },
+    {
+      "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+      "modality": "orthogonal_calorimetry_tails",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.498,
+      "oblique_projection_energy": 0.35233,
+      "marginal_eig_first_unit": 0.07188,
+      "marginal_utility_per_10k_usd": 0.12623,
+      "dominant_drivers": [
+        "representation_ceiling",
+        "buried_core_tail_risk",
+        "stabilizing_blindness"
+      ]
+    },
+    {
+      "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
+      "modality": "double_mutant_antisym_cycles",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.668,
+      "oblique_projection_energy": 0.41912,
+      "marginal_eig_first_unit": 0.06146,
+      "marginal_utility_per_10k_usd": 0.1114,
+      "dominant_drivers": [
+        "stabilizing_blindness",
+        "antisymmetry_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+      "modality": "mutant_3d_structures_solvent",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.6963,
+      "oblique_projection_energy": 0.39427,
+      "marginal_eig_first_unit": 0.07297,
+      "marginal_utility_per_10k_usd": 0.07922,
+      "dominant_drivers": [
+        "missing_3d_context",
+        "representation_ceiling",
+        "buried_core_tail_risk"
+      ]
+    },
+    {
+      "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+      "modality": "paired_cross_assay_cellular",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.6305,
+      "oblique_projection_energy": 0.40281,
+      "marginal_eig_first_unit": 0.05098,
+      "marginal_utility_per_10k_usd": 0.07341,
+      "dominant_drivers": [
+        "cross_assay_transfer_gap",
+        "scaffold_generalization_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "WET_6_HighDisagreement_Unseen_Natural_Folds",
+      "modality": "unseen_natural_folds_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.6357,
+      "oblique_projection_energy": 0.50024,
+      "marginal_eig_first_unit": 0.01917,
+      "marginal_utility_per_10k_usd": 0.05049,
+      "dominant_drivers": [
+        "scaffold_generalization_gap",
+        "representation_ceiling",
+        "buried_core_tail_risk"
+      ]
+    },
+    {
+      "name": "WET_7_More_DeNovo_MiniProtein_Proteolysis",
+      "modality": "denovo_miniprotein_dms",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.0971,
+      "oblique_projection_energy": 0.02426,
+      "marginal_eig_first_unit": 0.00015,
+      "marginal_utility_per_10k_usd": 0.00064,
+      "dominant_drivers": [
+        "representation_ceiling",
+        "within_table_epistasis"
+      ]
+    },
+    {
+      "name": "WET_8_SequenceOnly_Global_AbsDG_No3D",
+      "modality": "mgnify_seq_only_absdg",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.0516,
+      "oblique_projection_energy": 0.00775,
+      "marginal_eig_first_unit": 1e-05,
+      "marginal_utility_per_10k_usd": 3e-05,
+      "dominant_drivers": [
+        "scaffold_generalization_gap"
+      ]
+    }
+  ],
+  "unconstrained_load_first_plan": {
+    "mode": "unconstrained_wide_parallel",
+    "budget_usd": null,
+    "total_cost_usd": 424813.0,
+    "total_expected_eig_bits": 8.2145,
+    "n_distinct_modalities": 10,
+    "estimated_wall_days": 35.5,
+    "wave0_loaded_cost_usd": 1813.0,
+    "wave0_loaded_eig_bits": 4.0968,
+    "residual_axis_uncertainty_before": {
+      "representation_ceiling": 0.306,
       "within_table_epistasis": 0.125,
       "antisymmetry_gap": 0.25,
       "stabilizing_blindness": 0.35,
       "scaffold_generalization_gap": 0.44,
       "cross_assay_transfer_gap": 0.55,
-      "buried_core_tail_risk": 0.21000000000000002,
+      "buried_core_tail_risk": 0.21,
       "missing_3d_context": 0.75
     },
-    "marginal_utility_ranking": [
+    "residual_axis_uncertainty_after_wave0": {
+      "representation_ceiling": 0.2763,
+      "within_table_epistasis": 0.1121,
+      "antisymmetry_gap": 0.2062,
+      "stabilizing_blindness": 0.2806,
+      "scaffold_generalization_gap": 0.3442,
+      "cross_assay_transfer_gap": 0.3478,
+      "buried_core_tail_risk": 0.1783,
+      "missing_3d_context": 0.3116
+    },
+    "residual_axis_uncertainty_final": {
+      "representation_ceiling": 0.2039,
+      "within_table_epistasis": 0.1076,
+      "antisymmetry_gap": 0.1732,
+      "stabilizing_blindness": 0.1959,
+      "scaffold_generalization_gap": 0.2708,
+      "cross_assay_transfer_gap": 0.2301,
+      "buried_core_tail_risk": 0.1311,
+      "missing_3d_context": 0.2379
+    },
+    "allocations": [
       {
-        "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-        "modality": "mutant_3d_structures_solvent",
-        "orthogonality_group": "structural_relaxation_water",
-        "diagnostic_relevance": 1.1664,
-        "marginal_eig_first_unit": 0.20801,
-        "marginal_utility_per_10k_usd": 0.20255,
-        "dominant_drivers": [
-          "missing_3d_context",
-          "representation_ceiling",
-          "buried_core_tail_risk"
-        ]
+        "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+        "modality": "load_alphafold_domainome_3d",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 138,
+        "unit_label": "domain_pdbs",
+        "wave": 0,
+        "total_cost_usd": 238.0,
+        "expected_eig_bits": 1.7343,
+        "marginal_eig_at_stop": 0.00729
       },
       {
-        "name": "1_Reverse_And_DoubleMutant_Cycles",
-        "modality": "double_mutant_antisym_cycles",
-        "orthogonality_group": "thermodynamic_symmetry_epistasis",
-        "diagnostic_relevance": 0.8265,
-        "marginal_eig_first_unit": 0.1178,
-        "marginal_utility_per_10k_usd": 0.19554,
-        "dominant_drivers": [
-          "stabilizing_blindness",
-          "antisymmetry_gap",
-          "representation_ceiling"
-        ]
+        "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
+        "modality": "load_megascale_double_mutants",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "domain_sets",
+        "wave": 0,
+        "total_cost_usd": 275.0,
+        "expected_eig_bits": 0.7052,
+        "marginal_eig_at_stop": 0.02214
       },
       {
-        "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-        "modality": "stabilizing_enriched_screens",
-        "orthogonality_group": "thermodynamic_symmetry_epistasis",
-        "diagnostic_relevance": 0.6,
-        "marginal_eig_first_unit": 0.08904,
-        "marginal_utility_per_10k_usd": 0.18735,
-        "dominant_drivers": [
-          "stabilizing_blindness",
-          "antisymmetry_gap",
-          "within_table_epistasis"
-        ]
+        "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+        "modality": "load_proteingym_vamp_oblique",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "human_dms_assays",
+        "wave": 0,
+        "total_cost_usd": 400.0,
+        "expected_eig_bits": 0.6861,
+        "marginal_eig_at_stop": 0.02168
       },
       {
-        "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-        "modality": "paired_cross_assay_cellular",
-        "orthogonality_group": "cellular_vs_invitro_gauge",
-        "diagnostic_relevance": 1.1599,
-        "marginal_eig_first_unit": 0.13762,
-        "marginal_utility_per_10k_usd": 0.18365,
-        "dominant_drivers": [
-          "cross_assay_transfer_gap",
-          "missing_3d_context",
-          "representation_ceiling"
-        ]
+        "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+        "modality": "load_rcsb_mutant_xtal_pairs",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 40,
+        "unit_label": "crystal_pair_clusters",
+        "wave": 0,
+        "total_cost_usd": 540.0,
+        "expected_eig_bits": 0.6166,
+        "marginal_eig_at_stop": 0.01249
       },
       {
-        "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+        "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+        "modality": "load_calorimetry_reverse_curated",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 20,
+        "unit_label": "curated_protein_sets",
+        "wave": 0,
+        "total_cost_usd": 360.0,
+        "expected_eig_bits": 0.3546,
+        "marginal_eig_at_stop": 0.01563
+      },
+      {
+        "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+        "modality": "oblique_sensitized_dms",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 30,
+        "unit_label": "sensitized_domain_screens",
+        "wave": 1,
+        "total_cost_usd": 77000.0,
+        "expected_eig_bits": 1.1279,
+        "marginal_eig_at_stop": 0.02214
+      },
+      {
+        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
         "modality": "orthogonal_calorimetry_tails",
-        "orthogonality_group": "calorimetry_absolute_truth",
-        "diagnostic_relevance": 0.5992,
-        "marginal_eig_first_unit": 0.11705,
-        "marginal_utility_per_10k_usd": 0.18128,
-        "dominant_drivers": [
-          "representation_ceiling",
-          "buried_core_tail_risk",
-          "stabilizing_blindness"
-        ]
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 16,
+        "unit_label": "variant_panels_24mut",
+        "wave": 1,
+        "total_cost_usd": 70000.0,
+        "expected_eig_bits": 0.7847,
+        "marginal_eig_at_stop": 0.03422
       },
       {
-        "name": "2_HighDisagreement_Unseen_Natural_Folds",
-        "modality": "unseen_natural_folds_dms",
-        "orthogonality_group": "fold_diversity",
-        "diagnostic_relevance": 0.785,
-        "marginal_eig_first_unit": 0.02989,
-        "marginal_utility_per_10k_usd": 0.07683,
-        "dominant_drivers": [
-          "scaffold_generalization_gap",
-          "representation_ceiling",
-          "buried_core_tail_risk"
-        ]
+        "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
+        "modality": "double_mutant_antisym_cycles",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 24,
+        "unit_label": "domain_cycle_libraries",
+        "wave": 1,
+        "total_cost_usd": 92000.0,
+        "expected_eig_bits": 0.7721,
+        "marginal_eig_at_stop": 0.02217
       },
       {
-        "name": "7_More_DeNovo_MiniProtein_Proteolysis",
-        "modality": "denovo_miniprotein_dms",
-        "orthogonality_group": "fold_diversity",
-        "diagnostic_relevance": 0.1078,
-        "marginal_eig_first_unit": 0.00068,
-        "marginal_utility_per_10k_usd": 0.00281,
-        "dominant_drivers": [
-          "representation_ceiling"
-        ]
+        "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+        "modality": "paired_cross_assay_cellular",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 20,
+        "unit_label": "paired_human_domains",
+        "wave": 1,
+        "total_cost_usd": 100000.0,
+        "expected_eig_bits": 0.7666,
+        "marginal_eig_at_stop": 0.02924
       },
       {
-        "name": "8_SequenceOnly_Global_AbsDG_No3D",
-        "modality": "mgnify_seq_only_absdg",
-        "orthogonality_group": "global_abs_dg",
-        "diagnostic_relevance": 0.066,
-        "marginal_eig_first_unit": 7e-05,
-        "marginal_utility_per_10k_usd": 0.00024,
-        "dominant_drivers": [
-          "scaffold_generalization_gap"
-        ]
+        "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+        "modality": "mutant_3d_structures_solvent",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 12,
+        "unit_label": "mutant_structures",
+        "wave": 1,
+        "total_cost_usd": 84000.0,
+        "expected_eig_bits": 0.6664,
+        "marginal_eig_at_stop": 0.04061
       }
     ],
-    "unconstrained_wide_plan": {
-      "mode": "unconstrained_wide_parallel",
-      "budget_usd": null,
-      "total_cost_usd": 520200.0,
-      "total_expected_eig_bits": 7.3084,
-      "n_distinct_modalities": 6,
-      "estimated_wall_days": 56.0,
-      "allocations": [
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 12,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 84000.0,
-          "expected_eig_bits": 1.5942,
-          "marginal_eig_at_stop": 0.08374
-        },
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 24,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 92000.0,
-          "expected_eig_bits": 1.4911,
-          "marginal_eig_at_stop": 0.03494
-        },
-        {
-          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-          "modality": "stabilizing_enriched_screens",
-          "units": 24,
-          "unit_label": "sensitized_domain_screens",
-          "wave": 2,
-          "total_cost_usd": 73200.0,
-          "expected_eig_bits": 0.7207,
-          "marginal_eig_at_stop": 0.01668
-        },
-        {
-          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-          "modality": "paired_cross_assay_cellular",
-          "units": 20,
-          "unit_label": "paired_human_domains",
-          "wave": 1,
-          "total_cost_usd": 100000.0,
-          "expected_eig_bits": 1.6709,
-          "marginal_eig_at_stop": 0.05203
-        },
-        {
-          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-          "modality": "orthogonal_calorimetry_tails",
-          "units": 16,
-          "unit_label": "variant_panels_24mut",
-          "wave": 1,
-          "total_cost_usd": 70000.0,
-          "expected_eig_bits": 1.0373,
-          "marginal_eig_at_stop": 0.03695
-        },
-        {
-          "name": "2_HighDisagreement_Unseen_Natural_Folds",
-          "modality": "unseen_natural_folds_dms",
-          "units": 38,
-          "unit_label": "unseen_natural_domains",
-          "wave": 1,
-          "total_cost_usd": 101000.0,
-          "expected_eig_bits": 0.7942,
-          "marginal_eig_at_stop": 0.01492
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 3.4495,
-      "wide_over_wedge_eig_gain": 3.8589,
-      "wide_over_wedge_ratio": 2.1187,
-      "rationale": "Wide parallel multi-wave design across 6 orthogonal modalities (Wave 1 parallel in 35d + Wave 2 refinement in 21d): achieves 7.31 EIG bits vs. 3.45 bits for a matched-cost narrow Popper wedge (2.12x information efficiency)."
-    },
-    "budget_50k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 50000.0,
-      "total_cost_usd": 48000.0,
-      "total_expected_eig_bits": 0.9792,
-      "n_distinct_modalities": 1,
-      "estimated_wall_days": 35.0,
-      "allocations": [
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 6,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 48000.0,
-          "expected_eig_bits": 0.9792,
-          "marginal_eig_at_stop": 0.11939
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 0.9792,
-      "wide_over_wedge_eig_gain": 0.0,
-      "wide_over_wedge_ratio": 1.0,
-      "rationale": "Budget-constrained concave water-filling ($48,000 / $50,000) spread across 1 parallel modalities: yields 0.98 EIG bits vs. 0.98 bits for spending the same $50,000 on a narrow single-axis Popper wedge (1.00x gain)."
-    },
-    "budget_150k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 150000.0,
-      "total_cost_usd": 150000.0,
-      "total_expected_eig_bits": 2.9537,
-      "n_distinct_modalities": 3,
-      "estimated_wall_days": 35.0,
-      "allocations": [
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 8,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 60000.0,
-          "expected_eig_bits": 1.2101,
-          "marginal_eig_at_stop": 0.10455
-        },
-        {
-          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-          "modality": "paired_cross_assay_cellular",
-          "units": 9,
-          "unit_label": "paired_human_domains",
-          "wave": 1,
-          "total_cost_usd": 50500.0,
-          "expected_eig_bits": 0.9568,
-          "marginal_eig_at_stop": 0.07907
-        },
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 9,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 39500.0,
-          "expected_eig_bits": 0.7868,
-          "marginal_eig_at_stop": 0.06234
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 2.3438,
-      "wide_over_wedge_eig_gain": 0.6099,
-      "wide_over_wedge_ratio": 1.2602,
-      "rationale": "Budget-constrained concave water-filling ($150,000 / $150,000) spread across 3 parallel modalities: yields 2.95 EIG bits vs. 2.34 bits for spending the same $150,000 on a narrow single-axis Popper wedge (1.26x gain)."
-    },
-    "budget_500k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 500000.0,
-      "total_cost_usd": 499600.0,
-      "total_expected_eig_bits": 7.1796,
-      "n_distinct_modalities": 6,
-      "estimated_wall_days": 35.0,
-      "allocations": [
-        {
-          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-          "modality": "paired_cross_assay_cellular",
-          "units": 20,
-          "unit_label": "paired_human_domains",
-          "wave": 1,
-          "total_cost_usd": 100000.0,
-          "expected_eig_bits": 1.6709,
-          "marginal_eig_at_stop": 0.05203
-        },
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 12,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 84000.0,
-          "expected_eig_bits": 1.5942,
-          "marginal_eig_at_stop": 0.08374
-        },
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 24,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 92000.0,
-          "expected_eig_bits": 1.4911,
-          "marginal_eig_at_stop": 0.03494
-        },
-        {
-          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-          "modality": "orthogonal_calorimetry_tails",
-          "units": 16,
-          "unit_label": "variant_panels_24mut",
-          "wave": 1,
-          "total_cost_usd": 70000.0,
-          "expected_eig_bits": 1.0373,
-          "marginal_eig_at_stop": 0.03695
-        },
-        {
-          "name": "2_HighDisagreement_Unseen_Natural_Folds",
-          "modality": "unseen_natural_folds_dms",
-          "units": 32,
-          "unit_label": "unseen_natural_domains",
-          "wave": 1,
-          "total_cost_usd": 86000.0,
-          "expected_eig_bits": 0.7003,
-          "marginal_eig_at_stop": 0.0162
-        },
-        {
-          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-          "modality": "stabilizing_enriched_screens",
-          "units": 22,
-          "unit_label": "sensitized_domain_screens",
-          "wave": 1,
-          "total_cost_usd": 67600.0,
-          "expected_eig_bits": 0.6858,
-          "marginal_eig_at_stop": 0.01773
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 3.4495,
-      "wide_over_wedge_eig_gain": 3.73,
-      "wide_over_wedge_ratio": 2.0813,
-      "rationale": "Budget-constrained concave water-filling ($499,600 / $500,000) spread across 6 parallel modalities: yields 7.18 EIG bits vs. 3.45 bits for spending the same $500,000 on a narrow single-axis Popper wedge (2.08x gain)."
-    }
+    "popper_wedge_baseline_eig_bits": 6.8321,
+    "wide_over_wedge_eig_gain": 1.3824,
+    "wide_over_wedge_ratio": 1.5054,
+    "rationale": "Wave 0 loaded 5 existing datasets ($1,813, 0.5d, +4.10b); Wave 1 wide parallel wet-lab across 5 modalities ($423,000, 35d) adds +4.12b vs +2.74b for a matched-cost single-axis Popper wedge (1.51x)."
   },
-  "compact_san40p_crystal": {
-    "signals": {
-      "representation_ceiling": 0.45656,
-      "within_table_epistasis": 0.1525,
-      "antisymmetry_gap": 0.9,
-      "stabilizing_blindness": 0.8,
-      "scaffold_generalization_gap": 0.04,
-      "cross_assay_transfer_gap": 0.65,
-      "buried_core_tail_risk": 0.3276,
-      "missing_3d_context": 0.8
+  "budget_50k_load_first_plan": {
+    "mode": "budget_constrained_waterfilling",
+    "budget_usd": 50000.0,
+    "total_cost_usd": 47613.0,
+    "total_expected_eig_bits": 4.9461,
+    "n_distinct_modalities": 6,
+    "estimated_wall_days": 21.5,
+    "wave0_loaded_cost_usd": 1813.0,
+    "wave0_loaded_eig_bits": 4.0968,
+    "residual_axis_uncertainty_before": {
+      "representation_ceiling": 0.306,
+      "within_table_epistasis": 0.125,
+      "antisymmetry_gap": 0.25,
+      "stabilizing_blindness": 0.35,
+      "scaffold_generalization_gap": 0.44,
+      "cross_assay_transfer_gap": 0.55,
+      "buried_core_tail_risk": 0.21,
+      "missing_3d_context": 0.75
     },
-    "marginal_utility_ranking": [
+    "residual_axis_uncertainty_after_wave0": {
+      "representation_ceiling": 0.2763,
+      "within_table_epistasis": 0.1121,
+      "antisymmetry_gap": 0.2062,
+      "stabilizing_blindness": 0.2806,
+      "scaffold_generalization_gap": 0.3442,
+      "cross_assay_transfer_gap": 0.3478,
+      "buried_core_tail_risk": 0.1783,
+      "missing_3d_context": 0.3116
+    },
+    "residual_axis_uncertainty_final": {
+      "representation_ceiling": 0.2604,
+      "within_table_epistasis": 0.1108,
+      "antisymmetry_gap": 0.1983,
+      "stabilizing_blindness": 0.2367,
+      "scaffold_generalization_gap": 0.3124,
+      "cross_assay_transfer_gap": 0.3435,
+      "buried_core_tail_risk": 0.1775,
+      "missing_3d_context": 0.3112
+    },
+    "allocations": [
       {
-        "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-        "modality": "stabilizing_enriched_screens",
-        "orthogonality_group": "thermodynamic_symmetry_epistasis",
-        "diagnostic_relevance": 1.5215,
-        "marginal_eig_first_unit": 0.22578,
-        "marginal_utility_per_10k_usd": 0.47508,
-        "dominant_drivers": [
-          "stabilizing_blindness",
-          "antisymmetry_gap",
-          "within_table_epistasis"
-        ]
+        "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+        "modality": "load_alphafold_domainome_3d",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 138,
+        "unit_label": "domain_pdbs",
+        "wave": 0,
+        "total_cost_usd": 238.0,
+        "expected_eig_bits": 1.7343,
+        "marginal_eig_at_stop": 0.00729
       },
       {
-        "name": "1_Reverse_And_DoubleMutant_Cycles",
-        "modality": "double_mutant_antisym_cycles",
-        "orthogonality_group": "thermodynamic_symmetry_epistasis",
-        "diagnostic_relevance": 1.9951,
-        "marginal_eig_first_unit": 0.28438,
-        "marginal_utility_per_10k_usd": 0.47204,
-        "dominant_drivers": [
-          "antisymmetry_gap",
-          "stabilizing_blindness",
-          "representation_ceiling"
-        ]
+        "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
+        "modality": "load_megascale_double_mutants",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "domain_sets",
+        "wave": 0,
+        "total_cost_usd": 275.0,
+        "expected_eig_bits": 0.7052,
+        "marginal_eig_at_stop": 0.02214
       },
       {
-        "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-        "modality": "orthogonal_calorimetry_tails",
-        "orthogonality_group": "calorimetry_absolute_truth",
-        "diagnostic_relevance": 1.0472,
-        "marginal_eig_first_unit": 0.20457,
-        "marginal_utility_per_10k_usd": 0.31681,
-        "dominant_drivers": [
-          "stabilizing_blindness",
-          "buried_core_tail_risk",
-          "representation_ceiling"
-        ]
+        "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+        "modality": "load_proteingym_vamp_oblique",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "human_dms_assays",
+        "wave": 0,
+        "total_cost_usd": 400.0,
+        "expected_eig_bits": 0.6861,
+        "marginal_eig_at_stop": 0.02168
       },
       {
-        "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-        "modality": "mutant_3d_structures_solvent",
-        "orthogonality_group": "structural_relaxation_water",
-        "diagnostic_relevance": 1.4494,
-        "marginal_eig_first_unit": 0.25848,
-        "marginal_utility_per_10k_usd": 0.25169,
-        "dominant_drivers": [
-          "missing_3d_context",
-          "representation_ceiling",
-          "buried_core_tail_risk"
-        ]
+        "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+        "modality": "load_rcsb_mutant_xtal_pairs",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 40,
+        "unit_label": "crystal_pair_clusters",
+        "wave": 0,
+        "total_cost_usd": 540.0,
+        "expected_eig_bits": 0.6166,
+        "marginal_eig_at_stop": 0.01249
       },
       {
-        "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-        "modality": "paired_cross_assay_cellular",
-        "orthogonality_group": "cellular_vs_invitro_gauge",
-        "diagnostic_relevance": 1.3526,
-        "marginal_eig_first_unit": 0.16048,
-        "marginal_utility_per_10k_usd": 0.21416,
-        "dominant_drivers": [
-          "cross_assay_transfer_gap",
-          "missing_3d_context",
-          "representation_ceiling"
-        ]
+        "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+        "modality": "load_calorimetry_reverse_curated",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 20,
+        "unit_label": "curated_protein_sets",
+        "wave": 0,
+        "total_cost_usd": 360.0,
+        "expected_eig_bits": 0.3546,
+        "marginal_eig_at_stop": 0.01563
       },
       {
-        "name": "2_HighDisagreement_Unseen_Natural_Folds",
-        "modality": "unseen_natural_folds_dms",
-        "orthogonality_group": "fold_diversity",
-        "diagnostic_relevance": 0.5626,
-        "marginal_eig_first_unit": 0.02142,
-        "marginal_utility_per_10k_usd": 0.05506,
-        "dominant_drivers": [
-          "representation_ceiling",
-          "buried_core_tail_risk"
-        ]
-      },
-      {
-        "name": "7_More_DeNovo_MiniProtein_Proteolysis",
-        "modality": "denovo_miniprotein_dms",
-        "orthogonality_group": "fold_diversity",
-        "diagnostic_relevance": 0.1523,
-        "marginal_eig_first_unit": 0.00096,
-        "marginal_utility_per_10k_usd": 0.00397,
-        "dominant_drivers": [
-          "representation_ceiling"
-        ]
-      },
-      {
-        "name": "8_SequenceOnly_Global_AbsDG_No3D",
-        "modality": "mgnify_seq_only_absdg",
-        "orthogonality_group": "global_abs_dg",
-        "diagnostic_relevance": 0.006,
-        "marginal_eig_first_unit": 1e-05,
-        "marginal_utility_per_10k_usd": 2e-05,
-        "dominant_drivers": []
+        "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+        "modality": "oblique_sensitized_dms",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 17,
+        "unit_label": "sensitized_domain_screens",
+        "wave": 1,
+        "total_cost_usd": 45800.0,
+        "expected_eig_bits": 0.8494,
+        "marginal_eig_at_stop": 0.03728
       }
     ],
-    "unconstrained_wide_plan": {
-      "mode": "unconstrained_wide_parallel",
-      "budget_usd": null,
-      "total_cost_usd": 467700.0,
-      "total_expected_eig_bits": 11.198,
-      "n_distinct_modalities": 6,
-      "estimated_wall_days": 56.0,
-      "allocations": [
-        {
-          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-          "modality": "stabilizing_enriched_screens",
-          "units": 24,
-          "unit_label": "sensitized_domain_screens",
-          "wave": 1,
-          "total_cost_usd": 73200.0,
-          "expected_eig_bits": 2.8117,
-          "marginal_eig_at_stop": 0.06508
-        },
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 24,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 2,
-          "total_cost_usd": 92000.0,
-          "expected_eig_bits": 2.3397,
-          "marginal_eig_at_stop": 0.05482
-        },
-        {
-          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-          "modality": "orthogonal_calorimetry_tails",
-          "units": 16,
-          "unit_label": "variant_panels_24mut",
-          "wave": 1,
-          "total_cost_usd": 70000.0,
-          "expected_eig_bits": 1.8129,
-          "marginal_eig_at_stop": 0.06458
-        },
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 12,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 84000.0,
-          "expected_eig_bits": 1.981,
-          "marginal_eig_at_stop": 0.10405
-        },
-        {
-          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-          "modality": "paired_cross_assay_cellular",
-          "units": 20,
-          "unit_label": "paired_human_domains",
-          "wave": 1,
-          "total_cost_usd": 100000.0,
-          "expected_eig_bits": 1.9486,
-          "marginal_eig_at_stop": 0.06067
-        },
-        {
-          "name": "2_HighDisagreement_Unseen_Natural_Folds",
-          "modality": "unseen_natural_folds_dms",
-          "units": 17,
-          "unit_label": "unseen_natural_domains",
-          "wave": 1,
-          "total_cost_usd": 48500.0,
-          "expected_eig_bits": 0.3042,
-          "marginal_eig_at_stop": 0.01479
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 6.8938,
-      "wide_over_wedge_eig_gain": 4.3042,
-      "wide_over_wedge_ratio": 1.6244,
-      "rationale": "Wide parallel multi-wave design across 6 orthogonal modalities (Wave 1 parallel in 35d + Wave 2 refinement in 21d): achieves 11.20 EIG bits vs. 6.89 bits for a matched-cost narrow Popper wedge (1.62x information efficiency)."
+    "popper_wedge_baseline_eig_bits": 4.9461,
+    "wide_over_wedge_eig_gain": 0.0,
+    "wide_over_wedge_ratio": 1.0,
+    "rationale": "Budget $50,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 1 wet-lab modalities ($45,800) adds +0.85b vs +0.85b for a matched-budget Popper wedge (1.00x wet-lab gain)."
+  },
+  "budget_150k_load_first_plan": {
+    "mode": "budget_constrained_waterfilling",
+    "budget_usd": 150000.0,
+    "total_cost_usd": 148813.0,
+    "total_expected_eig_bits": 6.1712,
+    "n_distinct_modalities": 7,
+    "estimated_wall_days": 21.5,
+    "wave0_loaded_cost_usd": 1813.0,
+    "wave0_loaded_eig_bits": 4.0968,
+    "residual_axis_uncertainty_before": {
+      "representation_ceiling": 0.306,
+      "within_table_epistasis": 0.125,
+      "antisymmetry_gap": 0.25,
+      "stabilizing_blindness": 0.35,
+      "scaffold_generalization_gap": 0.44,
+      "cross_assay_transfer_gap": 0.55,
+      "buried_core_tail_risk": 0.21,
+      "missing_3d_context": 0.75
     },
-    "budget_50k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 50000.0,
-      "total_cost_usd": 50000.0,
-      "total_expected_eig_bits": 2.3292,
-      "n_distinct_modalities": 1,
-      "estimated_wall_days": 21.0,
-      "allocations": [
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 12,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 50000.0,
-          "expected_eig_bits": 2.3292,
-          "marginal_eig_at_stop": 0.13009
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 2.3292,
-      "wide_over_wedge_eig_gain": 0.0,
-      "wide_over_wedge_ratio": 1.0,
-      "rationale": "Budget-constrained concave water-filling ($50,000 / $50,000) spread across 1 parallel modalities: yields 2.33 EIG bits vs. 2.33 bits for spending the same $50,000 on a narrow single-axis Popper wedge (1.00x gain)."
+    "residual_axis_uncertainty_after_wave0": {
+      "representation_ceiling": 0.2763,
+      "within_table_epistasis": 0.1121,
+      "antisymmetry_gap": 0.2062,
+      "stabilizing_blindness": 0.2806,
+      "scaffold_generalization_gap": 0.3442,
+      "cross_assay_transfer_gap": 0.3478,
+      "buried_core_tail_risk": 0.1783,
+      "missing_3d_context": 0.3116
     },
-    "budget_150k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 150000.0,
-      "total_cost_usd": 149500.0,
-      "total_expected_eig_bits": 5.4362,
-      "n_distinct_modalities": 3,
-      "estimated_wall_days": 21.0,
-      "allocations": [
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 21,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 81500.0,
-          "expected_eig_bits": 3.3305,
-          "marginal_eig_at_stop": 0.09247
-        },
-        {
-          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-          "modality": "orthogonal_calorimetry_tails",
-          "units": 7,
-          "unit_label": "variant_panels_24mut",
-          "wave": 1,
-          "total_cost_usd": 34000.0,
-          "expected_eig_bits": 1.0585,
-          "marginal_eig_at_stop": 0.10498
-        },
-        {
-          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-          "modality": "stabilizing_enriched_screens",
-          "units": 10,
-          "unit_label": "sensitized_domain_screens",
-          "wave": 1,
-          "total_cost_usd": 34000.0,
-          "expected_eig_bits": 1.0472,
-          "marginal_eig_at_stop": 0.07233
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 4.7197,
-      "wide_over_wedge_eig_gain": 0.7166,
-      "wide_over_wedge_ratio": 1.1518,
-      "rationale": "Budget-constrained concave water-filling ($149,500 / $150,000) spread across 3 parallel modalities: yields 5.44 EIG bits vs. 4.72 bits for spending the same $150,000 on a narrow single-axis Popper wedge (1.15x gain)."
+    "residual_axis_uncertainty_final": {
+      "representation_ceiling": 0.2243,
+      "within_table_epistasis": 0.1099,
+      "antisymmetry_gap": 0.1927,
+      "stabilizing_blindness": 0.2128,
+      "scaffold_generalization_gap": 0.2963,
+      "cross_assay_transfer_gap": 0.3418,
+      "buried_core_tail_risk": 0.1366,
+      "missing_3d_context": 0.3003
     },
-    "budget_500k_plan": {
-      "mode": "budget_constrained_waterfilling",
-      "budget_usd": 500000.0,
-      "total_cost_usd": 497700.0,
-      "total_expected_eig_bits": 11.6355,
-      "n_distinct_modalities": 6,
-      "estimated_wall_days": 35.0,
-      "allocations": [
-        {
-          "name": "1_Reverse_And_DoubleMutant_Cycles",
-          "modality": "double_mutant_antisym_cycles",
-          "units": 24,
-          "unit_label": "domain_cycle_libraries",
-          "wave": 1,
-          "total_cost_usd": 92000.0,
-          "expected_eig_bits": 3.5995,
-          "marginal_eig_at_stop": 0.08434
-        },
-        {
-          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
-          "modality": "mutant_3d_structures_solvent",
-          "units": 12,
-          "unit_label": "mutant_structures",
-          "wave": 1,
-          "total_cost_usd": 84000.0,
-          "expected_eig_bits": 1.981,
-          "marginal_eig_at_stop": 0.10405
-        },
-        {
-          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-          "modality": "paired_cross_assay_cellular",
-          "units": 20,
-          "unit_label": "paired_human_domains",
-          "wave": 1,
-          "total_cost_usd": 100000.0,
-          "expected_eig_bits": 1.9486,
-          "marginal_eig_at_stop": 0.06067
-        },
-        {
-          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
-          "modality": "stabilizing_enriched_screens",
-          "units": 24,
-          "unit_label": "sensitized_domain_screens",
-          "wave": 1,
-          "total_cost_usd": 73200.0,
-          "expected_eig_bits": 1.8276,
-          "marginal_eig_at_stop": 0.0423
-        },
-        {
-          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
-          "modality": "orthogonal_calorimetry_tails",
-          "units": 16,
-          "unit_label": "variant_panels_24mut",
-          "wave": 1,
-          "total_cost_usd": 70000.0,
-          "expected_eig_bits": 1.8129,
-          "marginal_eig_at_stop": 0.06458
-        },
-        {
-          "name": "2_HighDisagreement_Unseen_Natural_Folds",
-          "modality": "unseen_natural_folds_dms",
-          "units": 29,
-          "unit_label": "unseen_natural_domains",
-          "wave": 1,
-          "total_cost_usd": 78500.0,
-          "expected_eig_bits": 0.466,
-          "marginal_eig_at_stop": 0.01213
-        }
-      ],
-      "popper_wedge_baseline_eig_bits": 6.8938,
-      "wide_over_wedge_eig_gain": 4.7417,
-      "wide_over_wedge_ratio": 1.6878,
-      "rationale": "Budget-constrained concave water-filling ($497,700 / $500,000) spread across 6 parallel modalities: yields 11.64 EIG bits vs. 6.89 bits for spending the same $500,000 on a narrow single-axis Popper wedge (1.69x gain)."
-    }
+    "allocations": [
+      {
+        "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+        "modality": "load_alphafold_domainome_3d",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 138,
+        "unit_label": "domain_pdbs",
+        "wave": 0,
+        "total_cost_usd": 238.0,
+        "expected_eig_bits": 1.7343,
+        "marginal_eig_at_stop": 0.00729
+      },
+      {
+        "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
+        "modality": "load_megascale_double_mutants",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "domain_sets",
+        "wave": 0,
+        "total_cost_usd": 275.0,
+        "expected_eig_bits": 0.7052,
+        "marginal_eig_at_stop": 0.02214
+      },
+      {
+        "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+        "modality": "load_proteingym_vamp_oblique",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "human_dms_assays",
+        "wave": 0,
+        "total_cost_usd": 400.0,
+        "expected_eig_bits": 0.6861,
+        "marginal_eig_at_stop": 0.02168
+      },
+      {
+        "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+        "modality": "load_rcsb_mutant_xtal_pairs",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 40,
+        "unit_label": "crystal_pair_clusters",
+        "wave": 0,
+        "total_cost_usd": 540.0,
+        "expected_eig_bits": 0.6166,
+        "marginal_eig_at_stop": 0.01249
+      },
+      {
+        "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+        "modality": "load_calorimetry_reverse_curated",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 20,
+        "unit_label": "curated_protein_sets",
+        "wave": 0,
+        "total_cost_usd": 360.0,
+        "expected_eig_bits": 0.3546,
+        "marginal_eig_at_stop": 0.01563
+      },
+      {
+        "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+        "modality": "oblique_sensitized_dms",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 30,
+        "unit_label": "sensitized_domain_screens",
+        "wave": 1,
+        "total_cost_usd": 77000.0,
+        "expected_eig_bits": 1.2712,
+        "marginal_eig_at_stop": 0.02708
+      },
+      {
+        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 16,
+        "unit_label": "variant_panels_24mut",
+        "wave": 1,
+        "total_cost_usd": 70000.0,
+        "expected_eig_bits": 0.8032,
+        "marginal_eig_at_stop": 0.03797
+      }
+    ],
+    "popper_wedge_baseline_eig_bits": 6.016,
+    "wide_over_wedge_eig_gain": 0.1551,
+    "wide_over_wedge_ratio": 1.0808,
+    "rationale": "Budget $150,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 2 wet-lab modalities ($147,000) adds +2.07b vs +1.92b for a matched-budget Popper wedge (1.08x wet-lab gain)."
+  },
+  "budget_500k_load_first_plan": {
+    "mode": "budget_constrained_waterfilling",
+    "budget_usd": 500000.0,
+    "total_cost_usd": 498313.0,
+    "total_expected_eig_bits": 8.5359,
+    "n_distinct_modalities": 11,
+    "estimated_wall_days": 35.5,
+    "wave0_loaded_cost_usd": 1813.0,
+    "wave0_loaded_eig_bits": 4.0968,
+    "residual_axis_uncertainty_before": {
+      "representation_ceiling": 0.306,
+      "within_table_epistasis": 0.125,
+      "antisymmetry_gap": 0.25,
+      "stabilizing_blindness": 0.35,
+      "scaffold_generalization_gap": 0.44,
+      "cross_assay_transfer_gap": 0.55,
+      "buried_core_tail_risk": 0.21,
+      "missing_3d_context": 0.75
+    },
+    "residual_axis_uncertainty_after_wave0": {
+      "representation_ceiling": 0.2763,
+      "within_table_epistasis": 0.1121,
+      "antisymmetry_gap": 0.2062,
+      "stabilizing_blindness": 0.2806,
+      "scaffold_generalization_gap": 0.3442,
+      "cross_assay_transfer_gap": 0.3478,
+      "buried_core_tail_risk": 0.1783,
+      "missing_3d_context": 0.3116
+    },
+    "residual_axis_uncertainty_final": {
+      "representation_ceiling": 0.1979,
+      "within_table_epistasis": 0.1076,
+      "antisymmetry_gap": 0.1727,
+      "stabilizing_blindness": 0.1923,
+      "scaffold_generalization_gap": 0.2324,
+      "cross_assay_transfer_gap": 0.2262,
+      "buried_core_tail_risk": 0.1306,
+      "missing_3d_context": 0.2369
+    },
+    "allocations": [
+      {
+        "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
+        "modality": "load_alphafold_domainome_3d",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 138,
+        "unit_label": "domain_pdbs",
+        "wave": 0,
+        "total_cost_usd": 238.0,
+        "expected_eig_bits": 1.7343,
+        "marginal_eig_at_stop": 0.00729
+      },
+      {
+        "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
+        "modality": "load_megascale_double_mutants",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "domain_sets",
+        "wave": 0,
+        "total_cost_usd": 275.0,
+        "expected_eig_bits": 0.7052,
+        "marginal_eig_at_stop": 0.02214
+      },
+      {
+        "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
+        "modality": "load_proteingym_vamp_oblique",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 25,
+        "unit_label": "human_dms_assays",
+        "wave": 0,
+        "total_cost_usd": 400.0,
+        "expected_eig_bits": 0.6861,
+        "marginal_eig_at_stop": 0.02168
+      },
+      {
+        "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
+        "modality": "load_rcsb_mutant_xtal_pairs",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 40,
+        "unit_label": "crystal_pair_clusters",
+        "wave": 0,
+        "total_cost_usd": 540.0,
+        "expected_eig_bits": 0.6166,
+        "marginal_eig_at_stop": 0.01249
+      },
+      {
+        "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
+        "modality": "load_calorimetry_reverse_curated",
+        "acquisition_kind": "load_existing_dataset",
+        "units": 20,
+        "unit_label": "curated_protein_sets",
+        "wave": 0,
+        "total_cost_usd": 360.0,
+        "expected_eig_bits": 0.3546,
+        "marginal_eig_at_stop": 0.01563
+      },
+      {
+        "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
+        "modality": "oblique_sensitized_dms",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 30,
+        "unit_label": "sensitized_domain_screens",
+        "wave": 1,
+        "total_cost_usd": 77000.0,
+        "expected_eig_bits": 1.2712,
+        "marginal_eig_at_stop": 0.02118
+      },
+      {
+        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 16,
+        "unit_label": "variant_panels_24mut",
+        "wave": 1,
+        "total_cost_usd": 70000.0,
+        "expected_eig_bits": 0.8032,
+        "marginal_eig_at_stop": 0.0337
+      },
+      {
+        "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+        "modality": "paired_cross_assay_cellular",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 20,
+        "unit_label": "paired_human_domains",
+        "wave": 1,
+        "total_cost_usd": 100000.0,
+        "expected_eig_bits": 0.7667,
+        "marginal_eig_at_stop": 0.02868
+      },
+      {
+        "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
+        "modality": "double_mutant_antisym_cycles",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 24,
+        "unit_label": "domain_cycle_libraries",
+        "wave": 1,
+        "total_cost_usd": 92000.0,
+        "expected_eig_bits": 0.6706,
+        "marginal_eig_at_stop": 0.02195
+      },
+      {
+        "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+        "modality": "mutant_3d_structures_solvent",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 12,
+        "unit_label": "mutant_structures",
+        "wave": 1,
+        "total_cost_usd": 84000.0,
+        "expected_eig_bits": 0.6059,
+        "marginal_eig_at_stop": 0.03996
+      },
+      {
+        "name": "WET_6_HighDisagreement_Unseen_Natural_Folds",
+        "modality": "unseen_natural_folds_dms",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 27,
+        "unit_label": "unseen_natural_domains",
+        "wave": 1,
+        "total_cost_usd": 73500.0,
+        "expected_eig_bits": 0.3214,
+        "marginal_eig_at_stop": 0.01063
+      }
+    ],
+    "popper_wedge_baseline_eig_bits": 6.8321,
+    "wide_over_wedge_eig_gain": 1.7038,
+    "wide_over_wedge_ratio": 1.6229,
+    "rationale": "Budget $500,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 6 wet-lab modalities ($496,500) adds +4.44b vs +2.74b for a matched-budget Popper wedge (1.62x wet-lab gain)."
   }
 }
