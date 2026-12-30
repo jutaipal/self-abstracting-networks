@@ -174,3 +174,54 @@
 
 12. `2026-12-30T11:28:25Z`
 > OK, implement that
+
+13. `2026-12-30T11:42:00Z`
+> can you fix one bug and do a real world test?
+>
+> MISSION — Repair SAN and demonstrate its utility on protein stability prediction.
+>
+> Repository: jutaipal/self-abstracting-networks
+> Starting branch: unified-self-abstractor-api
+> Independent review attached. Read it first.
+>
+> MISSION 1 — Correct the general algorithm
+>
+> The independent review reproduced all 35 synthetic benchmark scores but exposed a serious dependence on arbitrary feature ordering. Rotating identical input columns reduced mean test R² from 0.989 to 0.387.
+>
+> Investigate and correct the underlying cause throughout SAN. Examine pairwise and higher-order discovery, autonomous search and adviser diagnostics.
+>
+> The objective is permutation-equivariant discovery under bounded computational resources. Preserve the ability to discover interactions whose constituent features have negligible marginal predictive power. Simply increasing the column cutoff is insufficient.
+>
+> Also address the reported validation isolation, expenditure accounting and rollback defects. Preserve existing functionality and default API compatibility.
+>
+> Demonstrate the corrections using the independent reproduction scripts, fresh permutations, distractor features, null controls and matched computational budgets. Report remaining limitations.
+>
+> MISSION 2 — Apply adversarial self-abstraction to protein stability
+>
+> Proceed automatically after establishing correctness.
+>
+> Determine whether adversarial self-abstraction improves zero-shot prediction of individual amino-acid substitution effects on protein folding stability.
+>
+> Use the published MegaScale and MGnify Stability datasets from the Rocklin laboratory. Consider Domainome abundance measurements from the Lehner laboratory as a separate auxiliary endpoint.
+>
+> The scientific objective is accurate prediction of individual ΔΔG values in previously unseen proteins, without experimental measurements from the target protein.
+>
+> Ensure the actual protein adversarial self-abstractor participates in the discovery and evaluation loop. Implement missing general-purpose integration where necessary. Demonstrate which components actually contribute.
+>
+> Establish leakage-resistant protein and family splits across datasets. Compare against strong published predictors, simple baselines and the same model without self-abstraction. Distinguish absolute stability prediction from mutation-effect prediction.
+>
+> Evaluate per-protein MAE in kcal/mol, rank correlation, uncertainty, catastrophic errors, residual structure and computational cost. Preserve negative results.
+>
+> Use your judgment regarding implementation. Seek the simplest general solution supported by evidence.
+>
+> Start with inexpensive reproducible pilots. Continue autonomously within available resources. No paid escalation.
+>
+> Commit intermediate work to research branches, preserving prompts, seeds, configurations and results.
+>
+> Deliver a four-page Nature-style scientific report following the attached example, accessible to general readers and technically precise for specialists. Cite primary literature carefully and append the prompts.
+>
+> Make no novelty or breakthrough claims. Submit the strongest results and remaining uncertainties for independent evaluation.
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `92777f1` (Mission 1: replaced hardcoded column prefixes with vectorized all-pairs BLAS & exact conditioned 2nd-moment parity screening across all C(d,3) triples; strict `val_confirm` isolation from `inspect()`/advisers; fixed `CompositeAdviser` sub-call accounting, `AWAITING_HUMAN` billing, and monotonic expenditure/Kraft step across `rollback()`; verified `max_perm_r2_drift = 0.000000` across 5 seeds × 5 permutations, `d=64` tail recovery `R² = 0.9876`, and `0/20` pure-null FWER)
+  - `unified-self-abstractor-api`: `e97a011` (Mission 2: added group-disjoint `val_groups`, `initial_features`, and `pos_part_prod`/`neg_part_prod` to `SANSession`; implemented `adversarial_self_abstractor/protein_dms/zero_shot_stability_asa.py` integrating `r_BB` residual critic + `BiophysicalStabilityAdviser` into `SANSession`; executed strictly leakage-audited MegaScale zero-shot ΔΔG benchmark [`28` unseen proteins, `28,172` mutants, `<=26.6%` verified global seq-id] + 3-fold cluster CV, MGnify Stability absolute ΔG [`455,589` domains], and Domainome 1.0 aPCA auxiliary endpoint [`138` unseen domains across `48` Pfams, `<=29.7%` seq-id]; generated 300-DPI figures, Markdown summary `MISSION2_PROTEIN_STABILITY_REPORT.md`, and 4-page Nature-style PDF report `SAN_Protein_Stability_Report.pdf`; `52/52` pytest green; `main` unchanged pending independent review)
