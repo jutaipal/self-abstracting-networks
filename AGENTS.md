@@ -40,6 +40,8 @@ Report overall and rare-case error, signed sensitivity, specificity, feature acq
 
 Use independent discovery, confirmation and test data, check leakage including shared origins, and include dependence-preserving permutations. Repeated checkpoints on the same examples do not supply independent confirmation. Re-evaluate historical features after representation changes and keep a path to reverse edits. Verify prior summaries against artifacts before relying on them.
 
+**Use human perception when a brief judgement can guide a large search.** When there is a lot of structured information to inspect and a simple response can guide the next experiment, consider presenting it in a form people can quickly see or hear. Music and visual art are useful test cases. A listener can mark where a phrase goes wrong, or a viewer can point to a distorted region, without having to explain the error. Use such feedback to identify what current metrics miss, then test the proposed explanation on fresh examples alongside quantitative checks.
+
 ## Benchmark interoperability (GAME)
 
 Use the [Genomic API for Model Evaluation (GAME)](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) as the external evaluation standard to enable comparisons with independent models and datasets. Separate predictors from evaluators, and share dataset definitions, split manifests, prediction semantics and metric implementations across execution modes.
