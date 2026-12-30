@@ -294,6 +294,14 @@ class Tier0Gatekeeper:
         self._champion_struct_bits: float = 0.0
         self._champion_eval: Optional[CandidateEvaluation] = None
         self._champion_proposal: Optional[PillarProposal] = None
+        # Prior-independent (zero-EKI, first-principles-only) shadow control & active-doubt audit log
+        self._shadow_mse: float = self._baseline_mse
+        self._shadow_errors: np.ndarray = base_errs.copy()
+        self._shadow_q99: float = self._baseline_q99
+        self._shadow_struct_bits: float = 0.0
+        self._shadow_eval: Optional[CandidateEvaluation] = None
+        self._shadow_proposal: Optional[PillarProposal] = None
+        self.active_doubt_events: List[Dict[str, Any]] = []
         self.history: List[CandidateEvaluation] = []
 
     @property
@@ -303,6 +311,122 @@ class Tier0Gatekeeper:
     @property
     def champion_proposal(self) -> Optional[PillarProposal]:
         return self._champion_proposal
+
+    @property
+    def prior_independent_shadow_proposal(self) -> Optional[PillarProposal]:
+        return self._shadow_proposal
+
+    @staticmethod
+    def _is_eki_proposal(proposal: PillarProposal) -> bool:
+        if bool(proposal.provenance.get("uses_eki", False)):
+            return True
+        return proposal.role in ("2B_parallel_eki_scout", "3_consolidate")
+
+    def _eki_resistance_tax(self, proposal: PillarProposal) -> float:
+        base_res = max(0.0, float(self.mission.eki_resistance_bits))
+        if base_res <= 0.0 or not self._is_eki_proposal(proposal):
+            return 0.0
+        ev_lvl = str(proposal.provenance.get("evidence_level", "assumed")).strip().lower()
+        if ev_lvl == "experimentally_demonstrated":
+            return 0.0
+        if ev_lvl == "estimated_cross_fitted":
+            return 0.5 * base_res
+        return base_res
+
+    def _worst_subgroup_regret(self, cand_errors: np.ndarray, ref_errors: np.ndarray) -> Tuple[float, str]:
+        """Compute worst subgroup relative MAE degradation of `cand_errors` vs `ref_errors`."""
+        abs_c = np.abs(cand_errors)
+        abs_r = np.abs(ref_errors)
+        if self.groups_confirm is not None and len(np.unique(self.groups_confirm)) >= 2:
+            groups = self.groups_confirm
+            uniq = np.unique(groups)
+            worst_reg, worst_label = -1.0, "none"
+            for g in uniq:
+                m = groups == g
+                if int(np.sum(m)) < 3:
+                    continue
+                mc = float(np.mean(abs_c[m]))
+                mr = float(np.mean(abs_r[m]))
+                reg = (mc - mr) / max(mr, 1e-6)
+                if reg > worst_reg:
+                    worst_reg = reg
+                    worst_label = f"group={g}"
+            return (0.0, "none") if worst_reg < -0.5 else (worst_reg, worst_label)
+        # Fallback when no group labels supplied: split by target quartiles
+        n = len(abs_c)
+        if n < 12:
+            return 0.0, "none"
+        qs = np.quantile(self.y_confirm, [0.25, 0.50, 0.75])
+        bins = np.digitize(self.y_confirm, qs)
+        worst_reg, worst_label = -1.0, "none"
+        for b in range(4):
+            m = bins == b
+            if int(np.sum(m)) < 3:
+                continue
+            mc = float(np.mean(abs_c[m]))
+            mr = float(np.mean(abs_r[m]))
+            reg = (mc - mr) / max(mr, 1e-6)
+            if reg > worst_reg:
+                worst_reg = reg
+                worst_label = f"y_quartile={b}"
+        return (0.0, "none") if worst_reg < -0.5 else (worst_reg, worst_label)
+
+    def run_active_doubt_eviction(self, *, cycle_idx: int) -> Optional[Dict[str, Any]]:
+        """Leave-one-out / prior-independent active-doubt audit against an anchored EKI champion.
+
+        If the current champion relies on external EKI and the prior-independent first-principles
+        shadow either (a) now matches/beats it once EKI resistance + structural complexity are priced,
+        or (b) exposes a subgroup MAE regression exceeding `max_worst_group_regret_vs_shadow`,
+        evict the anchored EKI champion and revert cleanly to the prior-independent shadow!
+        """
+        if not self.mission.enable_active_doubt:
+            return None
+        if self._champion_proposal is None or self._shadow_proposal is None:
+            return None
+        if not self._is_eki_proposal(self._champion_proposal):
+            return None
+
+        n_conf = len(self.y_confirm)
+        if self.mission.student_t_nu is not None and float(self.mission.student_t_nu) > 0.0:
+            nu_t = float(self.mission.student_t_nu)
+            eki_adv_bits = _student_t_residual_bits(self._shadow_errors, nu=nu_t) - _student_t_residual_bits(self._champion_errors, nu=nu_t)
+        else:
+            eki_adv_bits = _gaussian_residual_bits(self._shadow_mse, n_conf) - _gaussian_residual_bits(self._champion_mse, n_conf)
+
+        res_tax = self._eki_resistance_tax(self._champion_proposal)
+        struct_extra = max(0.0, float(self._champion_struct_bits) - float(self._shadow_struct_bits))
+        net_eki_adv = eki_adv_bits - struct_extra - res_tax
+        worst_reg, worst_lbl = self._worst_subgroup_regret(self._champion_errors, self._shadow_errors)
+
+        reason = None
+        if net_eki_adv <= float(self.mission.min_confirm_gain_bits):
+            reason = f"loo_shadow_parity(net_eki_adv={net_eki_adv:.2f}b <= {self.mission.min_confirm_gain_bits:.2f}b)"
+        elif worst_reg > float(self.mission.max_worst_group_regret_vs_shadow):
+            reason = f"active_doubt_subgroup_regret({worst_lbl}: {100.0 * worst_reg:+.1f}% > {100.0 * self.mission.max_worst_group_regret_vs_shadow:.1f}%)"
+
+        if reason is None:
+            return None
+
+        evicted_name = self._champion_proposal.name
+        promoted_name = self._shadow_proposal.name
+        self._champion_mse = self._shadow_mse
+        self._champion_errors = self._shadow_errors.copy()
+        self._champion_q99 = self._shadow_q99
+        self._champion_struct_bits = self._shadow_struct_bits
+        self._champion_eval = self._shadow_eval
+        self._champion_proposal = self._shadow_proposal
+        event = {
+            "cycle_idx": int(cycle_idx),
+            "action": "evicted_eki_reverted_to_prior_independent_shadow",
+            "evicted_proposal": evicted_name,
+            "promoted_shadow": promoted_name,
+            "reason": reason,
+            "net_eki_adv_bits": round(float(net_eki_adv), 4),
+            "worst_subgroup_regret": round(float(worst_reg), 4),
+            "worst_subgroup": worst_lbl,
+        }
+        self.active_doubt_events.append(event)
+        return event
 
     def evaluate_and_gate(
         self,
@@ -392,16 +516,44 @@ class Tier0Gatekeeper:
         struct_delta = float(proposal.struct_bits) - float(ref_struct)
         # Positive structural complexity increase must be paid for; compression gets credit (bounded at 0 extra tax)
         effective_struct_tax = max(0.0, struct_delta)
-        net_mdl_gain_bits = raw_gain_bits - sel_bits - effective_struct_tax
+        resistance_tax = self._eki_resistance_tax(proposal)
+        net_mdl_gain_bits = raw_gain_bits - sel_bits - effective_struct_tax - resistance_tax
 
         rejection_reasons: List[str] = []
 
-        # Gate 1: Immutable Kraft MDL confirmation gate (Lean Theorem 6!)
+        # Gate 1: Immutable Kraft MDL confirmation gate (Lean Theorem 6!) + optional EKI resistance surcharge
         if net_mdl_gain_bits <= float(self.mission.min_confirm_gain_bits):
             rejection_reasons.append(
                 f"kraft_mdl_rejected(net={net_mdl_gain_bits:.2f}b <= {self.mission.min_confirm_gain_bits:.2f}b; "
-                f"raw={raw_gain_bits:.2f}b, sel={sel_bits:.2f}b, struct={effective_struct_tax:.2f}b)"
+                f"raw={raw_gain_bits:.2f}b, sel={sel_bits:.2f}b, struct={effective_struct_tax:.2f}b, resist={resistance_tax:.2f}b)"
             )
+
+        # Gate 1c: Prior-independent shadow dominance & Active Doubt worst-subgroup regression veto for EKI
+        worst_reg_vs_shadow: Optional[float] = None
+        worst_lbl_vs_shadow: Optional[str] = None
+        if (
+            (self.mission.maintain_prior_independent_shadow or self.mission.enable_active_doubt)
+            and self._is_eki_proposal(proposal)
+            and self._shadow_proposal is not None
+        ):
+            if new_mse >= self._shadow_mse - 1e-12:
+                rejection_reasons.append(
+                    f"prior_independent_shadow_veto(eki_mse={new_mse:.6f} >= shadow_mse={self._shadow_mse:.6f})"
+                )
+            worst_reg_vs_shadow, worst_lbl_vs_shadow = self._worst_subgroup_regret(new_errors, self._shadow_errors)
+            if worst_reg_vs_shadow > float(self.mission.max_worst_group_regret_vs_shadow):
+                rejection_reasons.append(
+                    f"active_doubt_subgroup_veto({worst_lbl_vs_shadow}: regret={100.0 * worst_reg_vs_shadow:+.1f}% "
+                    f"> {100.0 * self.mission.max_worst_group_regret_vs_shadow:.1f}% vs shadow {self._shadow_proposal.name!r})"
+                )
+                self.active_doubt_events.append({
+                    "cycle_idx": int(cycle_idx),
+                    "action": "blocked_eki_subgroup_regression",
+                    "proposal": proposal.name,
+                    "shadow": self._shadow_proposal.name,
+                    "worst_subgroup": worst_lbl_vs_shadow,
+                    "worst_subgroup_regret": round(float(worst_reg_vs_shadow), 4),
+                })
 
         # Gate 1b: Optional tail-inflation veto (prevents mean-MSE gains that explode q99 tails!)
         if (
@@ -435,6 +587,13 @@ class Tier0Gatekeeper:
             if "r2" in f45
             else (1.0 - new_mse / y_var_conf if y_var_conf > 1e-12 else 0.0)
         )
+        prov_out = dict(proposal.provenance)
+        if resistance_tax > 0.0:
+            prov_out["eki_resistance_tax_bits"] = round(float(resistance_tax), 4)
+        if worst_reg_vs_shadow is not None:
+            prov_out["worst_subgroup_regret_vs_shadow"] = round(float(worst_reg_vs_shadow), 4)
+            prov_out["worst_subgroup_label"] = worst_lbl_vs_shadow
+
         ev = CandidateEvaluation(
             proposal_name=proposal.name,
             role=proposal.role,
@@ -454,9 +613,24 @@ class Tier0Gatekeeper:
             rejection_reasons=rejection_reasons,
             f45_metrics=dict(f45),
             overfit_report=dict(overfit),
-            provenance=dict(proposal.provenance),
+            provenance=prov_out,
         )
         self.history.append(ev)
+
+        # Update prior-independent (zero-EKI) shadow whenever a clean first-principles proposal beats the shadow
+        if (
+            (self.mission.maintain_prior_independent_shadow or self.mission.enable_active_doubt)
+            and not self._is_eki_proposal(proposal)
+            and not hard_hits
+            and (self.mission.max_overfit_flags is None or len(flags) <= int(self.mission.max_overfit_flags))
+            and new_mse < self._shadow_mse - 1e-12
+        ):
+            self._shadow_mse = new_mse
+            self._shadow_errors = new_errors.copy()
+            self._shadow_q99 = cand_q99
+            self._shadow_struct_bits = float(proposal.struct_bits)
+            self._shadow_eval = ev
+            self._shadow_proposal = proposal
 
         if accepted:
             self._champion_mse = new_mse

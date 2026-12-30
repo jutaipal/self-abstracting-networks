@@ -86,6 +86,7 @@ class AdaptiveAcquisitionTrace:
     final_val_loss: float
     baseline_val_cat_rate: float
     final_val_cat_rate: float
+    evicted_by_active_doubt: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -96,6 +97,7 @@ class AdaptiveAcquisitionTrace:
             "accepted_sources": list(self.accepted_sources),
             "rejected_pool": list(self.rejected_pool),
             "recovered_after_rejection": list(self.recovered_after_rejection),
+            "evicted_by_active_doubt": list(self.evicted_by_active_doubt),
             "baseline_val_loss": round(float(self.baseline_val_loss), 6),
             "final_val_loss": round(float(self.final_val_loss), 6),
             "val_loss_improvement": round(float(self.baseline_val_loss - self.final_val_loss), 6),
@@ -162,6 +164,9 @@ class AdaptiveExplorationController:
         max_cat_rate_increase: float = 0.015,
         reconsider_audit_budget_frac: float = 0.15,
         enable_pair_probe_reconsideration: bool = True,
+        prior_resistance: float = 0.0,
+        enable_active_doubt: bool = False,
+        max_worst_group_regret: float = 0.20,
         seed: int = 0,
     ) -> None:
         self.probe_p_threshold = float(probe_p_threshold)
@@ -170,7 +175,43 @@ class AdaptiveExplorationController:
         self.max_cat_rate_increase = float(max_cat_rate_increase)
         self.reconsider_audit_budget_frac = float(reconsider_audit_budget_frac)
         self.enable_pair_probe_reconsideration = bool(enable_pair_probe_reconsideration)
+        self.prior_resistance = max(0.0, float(prior_resistance))
+        self.enable_active_doubt = bool(enable_active_doubt)
+        self.max_worst_group_regret = float(max_worst_group_regret)
         self.seed = int(seed)
+
+    @staticmethod
+    def _worst_group_mae_regret(
+        y_true: np.ndarray,
+        pred_new: np.ndarray,
+        pred_ref: np.ndarray,
+        groups: Optional[np.ndarray],
+    ) -> float:
+        err_n = np.abs(y_true - pred_new)
+        err_r = np.abs(y_true - pred_ref)
+        if groups is not None and len(np.unique(groups)) >= 2:
+            worst = -1.0
+            for g in np.unique(groups):
+                m = groups == g
+                if int(np.sum(m)) < 3:
+                    continue
+                mn = float(np.mean(err_n[m]))
+                mr = float(np.mean(err_r[m]))
+                worst = max(worst, (mn - mr) / max(mr, 1e-6))
+            return 0.0 if worst < -0.5 else worst
+        if len(y_true) < 12:
+            return 0.0
+        qs = np.quantile(y_true, [0.25, 0.50, 0.75])
+        bins = np.digitize(y_true, qs)
+        worst = -1.0
+        for b in range(4):
+            m = bins == b
+            if int(np.sum(m)) < 3:
+                continue
+            mn = float(np.mean(err_n[m]))
+            mr = float(np.mean(err_r[m]))
+            worst = max(worst, (mn - mr) / max(mr, 1e-6))
+        return 0.0 if worst < -0.5 else worst
 
     @staticmethod
     def _loss_and_cat(y_true: np.ndarray, y_pred: np.ndarray, cat_thresh: float) -> Tuple[float, float]:
@@ -219,6 +260,7 @@ class AdaptiveExplorationController:
         probe_reveal_fn: Callable[[str], np.ndarray],
         full_reveal_fn: Callable[[str], Tuple[np.ndarray, np.ndarray]],
         allow_interactions: bool = False,
+        groups_confirm: Optional[np.ndarray] = None,
     ) -> AdaptiveAcquisitionTrace:
         """Execute blinded adaptive acquisition on fitting + independent confirmation splits.
 
@@ -232,9 +274,11 @@ class AdaptiveExplorationController:
         # Baseline model strictly fitted on fit split, scored on independent confirm split
         pred_fit = _fit_ridge_predictor(X_base_fit, y_fit, X_base_fit)
         pred_conf = _fit_ridge_predictor(X_base_fit, y_fit, X_base_confirm)
+        base_conf_pred = pred_conf.copy()
         cur_conf_loss, cur_conf_cat = self._loss_and_cat(y_confirm, pred_conf, cat_thresh)
         base_conf_loss, base_conf_cat = cur_conf_loss, cur_conf_cat
         cur_resid_fit = y_fit - pred_fit
+        evicted_by_doubt: List[str] = []
 
         records: Dict[str, SourceAcquisitionRecord] = {}
         for sp in source_specs:
@@ -419,7 +463,7 @@ class AdaptiveExplorationController:
                 new_fit_blocks.append(xf)
                 new_conf_blocks.append(xc)
 
-            # Independent Confirmation Gate on strictly separate confirm split!
+            # Independent Confirmation Gate (+ optional prior resistance & Active Doubt subgroup veto!)
             X_try_fit = self._augment_features(X_base_fit, accepted_fit_blocks, new_fit_blocks, add_interactions_with_last=allow_interactions)
             X_try_conf = self._augment_features(X_base_confirm, accepted_conf_blocks, new_conf_blocks, add_interactions_with_last=allow_interactions)
             pred_try_conf = _fit_ridge_predictor(X_try_fit, y_fit, X_try_conf)
@@ -427,8 +471,14 @@ class AdaptiveExplorationController:
             val_gain = cur_conf_loss - new_conf_loss
             rel_gain = val_gain / max(cur_conf_loss, 1e-12)
             cat_delta = new_conf_cat - cur_conf_cat
+            req_rel_gain = self.min_confirm_rel_improvement + self.prior_resistance
+            subgroup_ok = True
+            if self.enable_active_doubt:
+                w_reg = self._worst_group_mae_regret(y_confirm, pred_try_conf, base_conf_pred, groups_confirm)
+                if w_reg > self.max_worst_group_regret:
+                    subgroup_ok = False
 
-            accepted_gate = (rel_gain >= self.min_confirm_rel_improvement) and (cat_delta <= self.max_cat_rate_increase)
+            accepted_gate = (rel_gain >= req_rel_gain) and (cat_delta <= self.max_cat_rate_increase) and subgroup_ok
             for nm in bundle:
                 rec = records[nm]
                 rec.evidence_level = "experimentally_demonstrated"
@@ -455,6 +505,28 @@ class AdaptiveExplorationController:
                 accepted_conf_blocks.extend(new_conf_blocks)
                 cur_conf_loss = new_conf_loss
                 cur_conf_cat = new_conf_cat
+
+                # Optional Active Doubt leave-one-out eviction across previously accepted sources
+                if self.enable_active_doubt and len(accepted_names) >= 2:
+                    idx_loo = 0
+                    while idx_loo < len(accepted_names) and len(accepted_names) >= 2:
+                        loo_fit = [b for k, b in enumerate(accepted_fit_blocks) if k != idx_loo]
+                        loo_conf = [b for k, b in enumerate(accepted_conf_blocks) if k != idx_loo]
+                        X_lf = self._augment_features(X_base_fit, loo_fit, [], add_interactions_with_last=allow_interactions)
+                        X_lc = self._augment_features(X_base_confirm, loo_conf, [], add_interactions_with_last=allow_interactions)
+                        p_lc = _fit_ridge_predictor(X_lf, y_fit, X_lc)
+                        loo_loss, loo_cat = self._loss_and_cat(y_confirm, p_lc, cat_thresh)
+                        # If dropping source idx_loo keeps loss within (min_confirm_rel_improvement + prior_resistance), evict it!
+                        if loo_loss <= cur_conf_loss * (1.0 + self.min_confirm_rel_improvement * 0.5) and loo_cat <= cur_conf_cat + 1e-9:
+                            ev_nm = accepted_names.pop(idx_loo)
+                            accepted_fit_blocks.pop(idx_loo)
+                            accepted_conf_blocks.pop(idx_loo)
+                            cur_conf_loss, cur_conf_cat = loo_loss, loo_cat
+                            records[ev_nm].status = "rejected_reconsider"
+                            records[ev_nm].notes.append("EVICTED by Active Doubt leave-one-out check (superseded).")
+                            evicted_by_doubt.append(ev_nm)
+                        else:
+                            idx_loo += 1
                 # Residual changed! Re-open failed bundles for reconsideration (except overtly harmful shift decoys)
                 failed_bundles_this_residual.clear()
                 failed_singles_this_residual = {
@@ -501,4 +573,5 @@ class AdaptiveExplorationController:
             final_val_loss=cur_conf_loss,
             baseline_val_cat_rate=base_conf_cat,
             final_val_cat_rate=cur_conf_cat,
+            evicted_by_active_doubt=evicted_by_doubt,
         )

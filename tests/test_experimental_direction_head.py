@@ -525,7 +525,7 @@ def test_prior_vs_uncertainty_tradeoff_geometry_and_weitzman_horizon_phase_trans
     assert abs(diff - 0.05) < 0.006
 
     # Verify H-ASA semantic version metadata is exposed and stamped into plan dicts
-    assert HASA_VERSION == "0.3.1"
+    assert HASA_VERSION == "0.3.2"
     assert HASA_VERSION in HASA_CHANGELOG
     banner = hasa_version_banner()
     assert banner["hasa_version"] == HASA_VERSION
@@ -566,4 +566,150 @@ def test_hasa_orchestrator_runs_with_future_direction_head_enabled() -> None:
     assert len(rep.future_directions["ranked_data_types"]) == len(_sample_catalogue())
     assert rep.future_directions["unconstrained_plan"]["total_expected_eig_bits"] > 0.0
     assert rep.future_directions["budgeted_plan"]["total_cost_usd"] <= 100_000.0 + 1e-6
+
+
+def test_gigo_epistemic_resistance_and_active_doubt_block_iid_correlated_false_theorem() -> None:
+    """GIGO stress test: a plausible IID-correlated false theorem improves global confirm MSE by
+    fitting majority groups while poisoning a minority subgroup (+80% MAE). Active Doubt +
+    Prior-Independent Shadow must reject it; Epistemic Resistance must penalize `assumed` EKI."""
+    from san.hasa import PillarProposal, Tier0Gatekeeper
+
+    rng = np.random.default_rng(314)
+    n = 100
+    groups = np.array([0] * 40 + [1] * 40 + [2] * 20)
+    y = rng.normal(scale=2.0, size=n)
+
+    # First-principles shadow: uniform moderate error across ALL 3 groups (~0.60 MAE)
+    pred_fp = y + rng.normal(scale=0.70, size=n)
+    # Plausible IID-correlated false theorem: tiny error on groups 0 & 1 (80% of data!),
+    # so global MSE is MUCH lower than pred_fp — yet it poisons minority group 2 (+100% worse MAE)!
+    pred_false_thm = y.copy()
+    pred_false_thm[groups != 2] += rng.normal(scale=0.15, size=80)
+    pred_false_thm[groups == 2] += 1.45  # Severe systematic bias on minority subgroup 2!
+
+    fp_prop = PillarProposal(
+        name="FirstPrinciples_Crystal", role="2A_symbolic_asa",
+        pred_screen=pred_fp, pred_confirm=pred_fp, struct_bits=6.0,
+    )
+    false_eki_prop = PillarProposal(
+        name="FalseTheorem_IID_Shortcut", role="2B_parallel_eki_scout",
+        pred_screen=pred_false_thm, pred_confirm=pred_false_thm, struct_bits=8.0,
+        provenance={"evidence_level": "assumed"},
+    )
+
+    # With GIGO guards ON: Active Doubt catches minority group 2 poisoning and blocks the false theorem!
+    mission_guarded = MissionSpec(
+        mission_name="gigo_subgroup_test",
+        objective="block IID shortcut poisoning minority subgroup",
+        max_overfit_flags=None,
+        eki_resistance_bits=12.0,
+        maintain_prior_independent_shadow=True,
+        enable_active_doubt=True,
+        max_worst_group_regret_vs_shadow=0.15,
+    )
+    gk = Tier0Gatekeeper(mission_guarded, y, groups_confirm=groups)
+    ev_fp = gk.evaluate_and_gate(fp_prop, cycle_idx=0)
+    assert ev_fp.accepted is True
+    assert gk.prior_independent_shadow_proposal is fp_prop
+
+    ev_bad = gk.evaluate_and_gate(false_eki_prop, cycle_idx=1)
+    assert ev_bad.accepted is False
+    assert any("active_doubt_subgroup_veto" in r for r in ev_bad.rejection_reasons)
+    assert gk.champion_proposal is fp_prop
+    assert len(gk.active_doubt_events) == 1
+
+    # Epistemic resistance surcharge test: weak gain rejected when `assumed`, accepted when `experimentally_demonstrated`!
+    pred_modest = y + 0.85 * (pred_fp - y)
+    weak_assumed = PillarProposal(
+        name="Modest_Assumed_EKI", role="2B_parallel_eki_scout",
+        pred_screen=pred_modest, pred_confirm=pred_modest, struct_bits=6.0,
+        provenance={"evidence_level": "assumed"},
+    )
+    weak_demo = PillarProposal(
+        name="Modest_Demonstrated_EKI", role="2B_parallel_eki_scout",
+        pred_screen=pred_modest, pred_confirm=pred_modest, struct_bits=6.0,
+        provenance={"evidence_level": "experimentally_demonstrated"},
+    )
+    mission_res = MissionSpec(
+        mission_name="gigo_resistance_test", objective="test resistance surcharge",
+        max_overfit_flags=None, eki_resistance_bits=30.0,
+    )
+    gk_r1 = Tier0Gatekeeper(mission_res, y, groups_confirm=groups)
+    gk_r1.evaluate_and_gate(fp_prop, cycle_idx=0)
+    ev_ass = gk_r1.evaluate_and_gate(weak_assumed, cycle_idx=1)
+    assert ev_ass.accepted is False
+    assert ev_ass.provenance.get("eki_resistance_tax_bits", 0.0) == 30.0
+
+    gk_r2 = Tier0Gatekeeper(mission_res, y, groups_confirm=groups)
+    gk_r2.evaluate_and_gate(fp_prop, cycle_idx=0)
+    ev_dem = gk_r2.evaluate_and_gate(weak_demo, cycle_idx=1)
+    assert ev_dem.accepted is True
+    assert ev_dem.provenance.get("eki_resistance_tax_bits", 0.0) == 0.0
+
+
+def test_gigo_active_doubt_evicts_anchored_eki_when_first_principles_catches_up() -> None:
+    """GIGO anchoring test: an early EKI pillar accepted before first-principles converges must be
+    evicted by Active Doubt once a clean prior-independent shadow matches/closes the gap."""
+    from san.hasa import PillarProposal, Tier0Gatekeeper
+
+    rng = np.random.default_rng(99)
+    n = 100
+    y = rng.normal(scale=2.0, size=n)
+    # Early EKI accepted first (moderate error 0.50, high struct_bits=18, assumed resistance=10)
+    pred_eki = y + rng.normal(scale=0.50, size=n)
+    # Later first-principles Crystal catches up (error 0.51, compact struct_bits=4)
+    pred_fp = y + rng.normal(scale=0.51, size=n)
+
+    mission = MissionSpec(
+        mission_name="gigo_eviction_test", objective="evict anchored EKI",
+        max_overfit_flags=None, eki_resistance_bits=10.0,
+        maintain_prior_independent_shadow=True, enable_active_doubt=True,
+    )
+    gk = Tier0Gatekeeper(mission, y)
+    ev1 = gk.evaluate_and_gate(
+        PillarProposal("Early_Anchored_EKI", "2B_parallel_eki_scout", pred_eki, pred_eki, struct_bits=18.0, provenance={"evidence_level": "assumed"}),
+        cycle_idx=0,
+    )
+    assert ev1.accepted is True
+    assert gk.champion_proposal is not None and gk.champion_proposal.name == "Early_Anchored_EKI"
+
+    # First-principles shadow arrives (even if rejected by raw MSE vs EKI, it updates the shadow!)
+    gk.evaluate_and_gate(
+        PillarProposal("FirstPrinciples_CaughtUp", "2A_symbolic_asa", pred_fp, pred_fp, struct_bits=4.0),
+        cycle_idx=1,
+    )
+    evict = gk.run_active_doubt_eviction(cycle_idx=1)
+    assert evict is not None
+    assert evict["evicted_proposal"] == "Early_Anchored_EKI"
+    assert gk.champion_proposal is not None and gk.champion_proposal.name == "FirstPrinciples_CaughtUp"
+
+
+def test_gigo_direction_head_assumed_prior_resistance_and_trust_decay() -> None:
+    """Verify ExperimentalDirectionHead discounts `assumed` sources under `assumed_prior_resistance`
+    and decays trust automatically when realized empirical gain contradicts an assumed forecast."""
+    s_assumed = DataTypeSpec(
+        name="Assumed_Unverified_Theorem", modality="assumed", description="Unverified prior",
+        unit_label="u", unit_cost_usd=100.0, half_saturation=10.0, snr_per_unit=1.2,
+        diagnostic_affinities={"antisymmetry_gap": 1.0}, evidence_level="assumed",
+    )
+    s_demo = DataTypeSpec(
+        name="Demonstrated_Empirical_Data", modality="demo", description="Verified data",
+        unit_label="u", unit_cost_usd=100.0, half_saturation=10.0, snr_per_unit=1.0,
+        diagnostic_affinities={"antisymmetry_gap": 1.0}, evidence_level="experimentally_demonstrated",
+    )
+    diag = ModelDiagnosticsForExperiment(0.2, 0.0, 0.0, antisymmetry_violation=0.9)
+
+    # Without resistance: higher-SNR assumed source ranks #1
+    h0 = ExperimentalDirectionHead([s_assumed, s_demo], assumed_prior_resistance=0.0)
+    assert h0.rank_data_types(diag)[0].name == "Assumed_Unverified_Theorem"
+
+    # With assumed_prior_resistance=0.6: experimentally demonstrated source ranks #1!
+    h_res = ExperimentalDirectionHead([s_assumed, s_demo], assumed_prior_resistance=0.6)
+    assert h_res.rank_data_types(diag)[0].name == "Demonstrated_Empirical_Data"
+
+    # Empirical trust decay on a falsified forecast (predicted 1.0, realized 0.0)
+    t1 = h0.update_source_trust("Assumed_Unverified_Theorem", predicted_gain=1.0, realized_gain=0.0)
+    t2 = h0.update_source_trust("Assumed_Unverified_Theorem", predicted_gain=1.0, realized_gain=0.0)
+    assert t2 < t1 < 0.6
+    assert h0.rank_data_types(diag)[0].name == "Demonstrated_Empirical_Data"
 

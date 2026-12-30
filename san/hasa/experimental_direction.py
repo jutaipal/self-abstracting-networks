@@ -825,6 +825,7 @@ class ExperimentalDirectionHead:
         same_group_redundancy_decay: float = 0.65,   # Retained for API backward compat
         min_marginal_eig_bits: float = 0.004,
         exact_search_node_limit: int = 20_000,
+        assumed_prior_resistance: float = 0.0,       # Opt-in GIGO resistance in [0, 0.99] discounting unverified `assumed` sources
     ) -> None:
         self.data_types: List[DataTypeSpec] = list(data_types)
         self.current_data_sources: List[DataTypeSpec] = list(current_data_sources)
@@ -838,6 +839,18 @@ class ExperimentalDirectionHead:
         self.same_group_redundancy_decay = float(same_group_redundancy_decay)
         self.min_marginal_eig_bits = float(min_marginal_eig_bits)
         self.exact_search_node_limit = int(exact_search_node_limit)
+        self.assumed_prior_resistance = float(np.clip(assumed_prior_resistance, 0.0, 0.99))
+        self._source_trust_multipliers: Dict[str, float] = {}
+
+    def update_source_trust(self, source_name: str, predicted_gain: float, realized_gain: float) -> float:
+        """Empirical GIGO trust calibration: shrink trust when realized gain falls short of predicted forecast."""
+        cur = float(self._source_trust_multipliers.get(source_name, 1.0))
+        if predicted_gain <= 1e-12:
+            return cur
+        ratio = float(np.clip(realized_gain / predicted_gain, 0.05, 1.25))
+        new_trust = float(np.clip(0.5 * cur + 0.5 * ratio, 0.05, 1.0))
+        self._source_trust_multipliers[source_name] = new_trust
+        return new_trust
 
     @staticmethod
     def _normalize_target_operator(T: Optional[np.ndarray]) -> Optional[np.ndarray]:
@@ -889,11 +902,16 @@ class ExperimentalDirectionHead:
             Sigma = self._sherman_morrison_update(Sigma, v, n_obs, p_base)
         return Sigma, w
 
-    @staticmethod
-    def _effective_unit_precision(spec: DataTypeSpec) -> float:
-        """Per-unit precision `p_m = snr_m / (half_saturation_m + current_coverage_m)`."""
+    def _effective_unit_precision(self, spec: DataTypeSpec) -> float:
+        """Per-unit precision `p_m`, discounted by `assumed_prior_resistance` and empirical trust multiplier."""
         denom = max(float(spec.half_saturation) + float(spec.current_coverage), 1e-6)
-        return float(spec.snr_per_unit) / denom
+        base = float(spec.snr_per_unit) / denom
+        trust = float(self._source_trust_multipliers.get(spec.name, 1.0))
+        if spec.evidence_level == "assumed" and self.assumed_prior_resistance > 0.0:
+            trust *= (1.0 - self.assumed_prior_resistance)
+        elif spec.evidence_level == "estimated_cross_fitted" and self.assumed_prior_resistance > 0.0:
+            trust *= (1.0 - 0.5 * self.assumed_prior_resistance)
+        return base * trust
 
     def _weighted_v(self, spec: DataTypeSpec, w: np.ndarray) -> np.ndarray:
         """Oblique projection vector masked strictly to active needed axes (`w_k > 0`)."""

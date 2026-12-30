@@ -47,6 +47,11 @@ class MissionSpec:
     echo_corr_threshold: float = 0.995              # F31 echo-chamber rejection threshold (Lean Thm 4)
     max_q99_degradation: Optional[float] = None     # Optional tail-inflation veto (e.g. 0.10 = max +10% q99)
     student_t_nu: Optional[float] = None            # Optional heavy-tail Student-t residual code length (e.g. 5.0)
+    # Opt-in GIGO / false-theorem guards (all off / 0.0 by default for exact backward compatibility)
+    eki_resistance_bits: float = 0.0                # Extra bit surcharge on unverified external EKI (1x assumed, 0.5x estimated, 0x demonstrated)
+    maintain_prior_independent_shadow: bool = False # Track zero-EKI first-principles-only shadow control in parallel
+    enable_active_doubt: bool = False               # Worst-subgroup regression veto vs. shadow + leave-one-out EKI eviction
+    max_worst_group_regret_vs_shadow: float = 0.15  # Max relative subgroup MAE degradation vs. prior-independent shadow
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -69,6 +74,10 @@ class MissionSpec:
             "echo_corr_threshold": float(self.echo_corr_threshold),
             "max_q99_degradation": self.max_q99_degradation,
             "student_t_nu": self.student_t_nu,
+            "eki_resistance_bits": float(self.eki_resistance_bits),
+            "maintain_prior_independent_shadow": bool(self.maintain_prior_independent_shadow),
+            "enable_active_doubt": bool(self.enable_active_doubt),
+            "max_worst_group_regret_vs_shadow": float(self.max_worst_group_regret_vs_shadow),
             "metadata": dict(self.metadata),
         }
 
@@ -263,6 +272,8 @@ class HASARunReport:
     stop_reason: str = ""
     hasa_version: str = ""
     future_directions: Optional[Dict[str, Any]] = None
+    prior_independent_shadow_name: Optional[str] = None
+    active_doubt_events: List[Dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -276,6 +287,8 @@ class HASARunReport:
             "cumulative_candidates_tested": int(self.cumulative_candidates_tested),
             "crystal_name": self.crystal_name,
             "fluid_name": self.fluid_name,
+            "prior_independent_shadow_name": self.prior_independent_shadow_name,
+            "active_doubt_events": list(self.active_doubt_events),
             "stop_reason": self.stop_reason,
             "directives": [d.to_dict() for d in self.directives],
             "evaluations": [e.to_dict() for e in self.evaluations],

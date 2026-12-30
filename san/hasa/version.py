@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-HASA_VERSION: str = "0.3.1"
-HASA_VERSION_INFO: Tuple[int, int, int] = (0, 3, 1)
+HASA_VERSION: str = "0.3.2"
+HASA_VERSION_INFO: Tuple[int, int, int] = (0, 3, 2)
 
 HASA_CHANGELOG: Dict[str, str] = {
     "0.1.0": (
@@ -27,6 +27,12 @@ HASA_CHANGELOG: Dict[str, str] = {
     "0.3.1": (
         "Direct opt-in `future_direction_head` hook on `HASAOrchestrator` populating `HASARunReport.future_directions` "
         "from live post-run champion diagnostics, plus mandatory Future Directions guidance in `REPORT_STYLE_GUIDE.md`."
+    ),
+    "0.3.2": (
+        "Opt-in GIGO & false-theorem skepticism guards across H-ASA: `eki_resistance_bits`, "
+        "`maintain_prior_independent_shadow`, `enable_active_doubt` (worst-subgroup veto + leave-one-out EKI eviction) "
+        "on `MissionSpec`/`Tier0Gatekeeper`, `prior_resistance`/`enable_active_doubt` on `AdaptiveExplorationController`, "
+        "and `assumed_prior_resistance`/`update_source_trust` on `ExperimentalDirectionHead`."
     ),
 }
 

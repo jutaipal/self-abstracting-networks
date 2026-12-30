@@ -797,6 +797,13 @@ class HASAOrchestrator:
             else:
                 stall_streak += 1
 
+            # Optional Active Doubt / Leave-One-Out EKI eviction against prior-independent shadow
+            if self.mission.enable_active_doubt:
+                evict_ev = self.gatekeeper.run_active_doubt_eviction(cycle_idx=cyc)
+                if evict_ev is not None and self.gatekeeper.champion_eval is not None:
+                    latest_overfit_verdict = self.gatekeeper.champion_eval.overfit_verdict
+                    latest_overfit_flags = list(self.gatekeeper.champion_eval.overfit_flags)
+
         champ_ev = self.gatekeeper.champion_eval
         future_dir_payload: Optional[Dict[str, Any]] = None
         if self.future_direction_head is not None:
@@ -845,6 +852,12 @@ class HASAOrchestrator:
             stop_reason=stop_reason,
             hasa_version=HASA_VERSION,
             future_directions=future_dir_payload,
+            prior_independent_shadow_name=(
+                None
+                if self.gatekeeper.prior_independent_shadow_proposal is None
+                else self.gatekeeper.prior_independent_shadow_proposal.name
+            ),
+            active_doubt_events=list(self.gatekeeper.active_doubt_events),
         )
 
     def evaluate_locked_vault(
