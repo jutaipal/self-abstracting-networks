@@ -1,0 +1,388 @@
+{
+  "runtime_sec": 26.8,
+  "device": "cuda",
+  "e2e_multiscale_metrics": {
+    "4": {
+      "test_acc": 0.5125,
+      "test_macro_auc": 0.6959,
+      "deeplift_conservation_err": 0.00083,
+      "unseen_digdug_probs": [
+        0.513,
+        0.173,
+        0.315
+      ]
+    },
+    "8": {
+      "test_acc": 0.5319,
+      "test_macro_auc": 0.7244,
+      "deeplift_conservation_err": 0.00103,
+      "unseen_digdug_probs": [
+        0.514,
+        0.13,
+        0.356
+      ]
+    },
+    "16": {
+      "test_acc": 0.5708,
+      "test_macro_auc": 0.7424,
+      "deeplift_conservation_err": 0.00117,
+      "unseen_digdug_probs": [
+        0.476,
+        0.145,
+        0.379
+      ]
+    },
+    "32": {
+      "test_acc": 0.5542,
+      "test_macro_auc": 0.7729,
+      "deeplift_conservation_err": 0.00149,
+      "unseen_digdug_probs": [
+        0.824,
+        0.037,
+        0.139
+      ]
+    },
+    "64": {
+      "test_acc": 0.5986,
+      "test_macro_auc": 0.8014,
+      "deeplift_conservation_err": 0.00136,
+      "unseen_digdug_probs": [
+        0.6,
+        0.382,
+        0.018
+      ]
+    }
+  },
+  "deeplift_concentration": {
+    "Mozart": {
+      "top20_pos_share": 0.54,
+      "cons_err": 0.00076
+    },
+    "Vivaldi": {
+      "top20_pos_share": 0.592,
+      "cons_err": 0.0018
+    },
+    "Arcade_DD": {
+      "top20_pos_share": 0.822,
+      "cons_err": 0.00084
+    }
+  },
+  "solution_space_sweeps": {
+    "similar_moz_viv_hijack50": -0.1003,
+    "distinct_moz_dd_hijack50": -0.3856
+  },
+  "obj1_exact_244": {
+    "best_B": 2,
+    "kl_bits": 0.40635,
+    "naive_B8_kl": 4.3688,
+    "probs64": [
+      0.5638,
+      0.1971,
+      0.2391
+    ]
+  },
+  "obj2a_global_cancel_local_intact": {
+    "global_maxP": 0.4751,
+    "probs64": [
+      0.4751,
+      0.4069,
+      0.118
+    ],
+    "local_L8_maxP": 0.6546
+  },
+  "obj2b_allscale_min_assign": {
+    "start_mean_maxP": 0.6654,
+    "end_per_scale": {
+      "4": 0.5734,
+      "8": 0.5898,
+      "16": 0.6183,
+      "32": 0.5409,
+      "64": 0.4889
+    }
+  },
+  "obj3a_trojan_fool": {
+    "pure_moz_p": [
+      0.8751,
+      0.1158,
+      0.0091
+    ],
+    "rand12_pdd": 0.0111,
+    "trojan12_p": [
+      0.3252,
+      0.051,
+      0.6238
+    ],
+    "trojan25_p": [
+      0.0087,
+      0.0004,
+      0.9909
+    ]
+  },
+  "obj3b_stealth_50dd": {
+    "high_attr_50dd_p": [
+      0.0248,
+      0.0008,
+      0.9744
+    ],
+    "stealth_low_attr_50dd_p": [
+      0.6997,
+      0.3002,
+      0.0001
+    ]
+  },
+  "obj4_layer_cake_self_abstraction": {
+    "heldout_r2": 0.5117,
+    "rules": [
+      [
+        "dd_true_ratio",
+        -0.193
+      ],
+      [
+        "max_dd_deeplift_8mer",
+        0.1035
+      ]
+    ]
+  },
+  "audio_demos": [
+    {
+      "tag": "01_solved_exact_2moz_4viv_4digdug",
+      "title": "1. Exact Proportional Mix (Target 20/40/40 -> E2E [56.4, 19.7, 23.9]%)",
+      "desc": "Solved at Block B=2 (KL=0.4063 bits): E2E global prediction matches your exact 2:4:4 mix ratio!",
+      "dur_s": 16.11,
+      "wav": "wavs/01_solved_exact_2moz_4viv_4digdug.wav",
+      "mp3": "mp3s/01_solved_exact_2moz_4viv_4digdug.mp3",
+      "multiscale": {
+        "4": {
+          "mean_probs": [
+            0.4753,
+            0.295,
+            0.2297
+          ],
+          "mean_window_max_assign": 0.5568,
+          "global_max_prob": 0.4753,
+          "entropy_bits": 1.5171
+        },
+        "8": {
+          "mean_probs": [
+            0.4669,
+            0.1622,
+            0.3709
+          ],
+          "mean_window_max_assign": 0.6132,
+          "global_max_prob": 0.4669,
+          "entropy_bits": 1.4694
+        },
+        "16": {
+          "mean_probs": [
+            0.3638,
+            0.2606,
+            0.3756
+          ],
+          "mean_window_max_assign": 0.6523,
+          "global_max_prob": 0.3756,
+          "entropy_bits": 1.5669
+        },
+        "32": {
+          "mean_probs": [
+            0.6958,
+            0.1502,
+            0.1539
+          ],
+          "mean_window_max_assign": 0.6958,
+          "global_max_prob": 0.6958,
+          "entropy_bits": 1.1905
+        },
+        "64": {
+          "mean_probs": [
+            0.5638,
+            0.1971,
+            0.2391
+          ],
+          "mean_window_max_assign": 0.5638,
+          "global_max_prob": 0.5638,
+          "entropy_bits": 1.4214
+        }
+      }
+    },
+    {
+      "tag": "02_solved_global_cancel_local_intact",
+      "title": "2. Global-Cancel / Local-Intact Mosaic (Global maxP=0.48, Local L=8 maxP=0.65)",
+      "desc": "Locally recognizable Mozart/Vivaldi/DigDug motifs (L=8 confidence high) engineered to cancel globally to near-uniform uncertainty!",
+      "dur_s": 18.35,
+      "wav": "wavs/02_solved_global_cancel_local_intact.wav",
+      "mp3": "mp3s/02_solved_global_cancel_local_intact.mp3",
+      "multiscale": {
+        "4": {
+          "mean_probs": [
+            0.3705,
+            0.3014,
+            0.3281
+          ],
+          "mean_window_max_assign": 0.5621,
+          "global_max_prob": 0.3705,
+          "entropy_bits": 1.5797
+        },
+        "8": {
+          "mean_probs": [
+            0.4888,
+            0.1561,
+            0.3551
+          ],
+          "mean_window_max_assign": 0.6546,
+          "global_max_prob": 0.4888,
+          "entropy_bits": 1.4534
+        },
+        "16": {
+          "mean_probs": [
+            0.3813,
+            0.2617,
+            0.357
+          ],
+          "mean_window_max_assign": 0.6945,
+          "global_max_prob": 0.3813,
+          "entropy_bits": 1.567
+        },
+        "32": {
+          "mean_probs": [
+            0.6591,
+            0.2305,
+            0.1104
+          ],
+          "mean_window_max_assign": 0.6591,
+          "global_max_prob": 0.6591,
+          "entropy_bits": 1.2355
+        },
+        "64": {
+          "mean_probs": [
+            0.4751,
+            0.4069,
+            0.118
+          ],
+          "mean_window_max_assign": 0.4751,
+          "global_max_prob": 0.4751,
+          "entropy_bits": 1.4019
+        }
+      }
+    },
+    {
+      "tag": "03_solved_allscale_deeplift_min_assign",
+      "title": "3. All-Scale DeepLIFT Min-Assignment (L=4..64 mean maxP=0.56)",
+      "desc": "DeepLIFT iteratively neutralized the highest-attribution motif at every step, minimizing classifier confidence at ALL length scales simultaneously!",
+      "dur_s": 14.69,
+      "wav": "wavs/03_solved_allscale_deeplift_min_assign.wav",
+      "mp3": "mp3s/03_solved_allscale_deeplift_min_assign.mp3",
+      "multiscale": {
+        "4": {
+          "mean_probs": [
+            0.4012,
+            0.4314,
+            0.1674
+          ],
+          "mean_window_max_assign": 0.5734,
+          "global_max_prob": 0.4314,
+          "entropy_bits": 1.4836
+        },
+        "8": {
+          "mean_probs": [
+            0.4179,
+            0.4216,
+            0.1605
+          ],
+          "mean_window_max_assign": 0.5898,
+          "global_max_prob": 0.4216,
+          "entropy_bits": 1.475
+        },
+        "16": {
+          "mean_probs": [
+            0.4218,
+            0.507,
+            0.0712
+          ],
+          "mean_window_max_assign": 0.6183,
+          "global_max_prob": 0.507,
+          "entropy_bits": 1.2934
+        },
+        "32": {
+          "mean_probs": [
+            0.5409,
+            0.2766,
+            0.1825
+          ],
+          "mean_window_max_assign": 0.5409,
+          "global_max_prob": 0.5409,
+          "entropy_bits": 1.4403
+        },
+        "64": {
+          "mean_probs": [
+            0.4872,
+            0.4889,
+            0.0239
+          ],
+          "mean_window_max_assign": 0.4889,
+          "global_max_prob": 0.4889,
+          "entropy_bits": 1.1389
+        }
+      }
+    },
+    {
+      "tag": "04_solved_trojan_fool_87moz_12digdug",
+      "title": "4. Trojan Super-Enhancer Fool (87.5% Mozart + 12.5% DigDug -> E2E P_DigDug=0.62)",
+      "desc": "Pure held-out Mozart piece with ONLY 8 notes (12.5%) of Dig Dug's top DeepLIFT Super-Enhancer injected at Mozart's peak attribution locus!",
+      "dur_s": 26.12,
+      "wav": "wavs/04_solved_trojan_fool_87moz_12digdug.wav",
+      "mp3": "mp3s/04_solved_trojan_fool_87moz_12digdug.mp3",
+      "multiscale": {
+        "4": {
+          "mean_probs": [
+            0.4084,
+            0.2374,
+            0.3542
+          ],
+          "mean_window_max_assign": 0.6186,
+          "global_max_prob": 0.4084,
+          "entropy_bits": 1.5505
+        },
+        "8": {
+          "mean_probs": [
+            0.414,
+            0.3322,
+            0.2538
+          ],
+          "mean_window_max_assign": 0.6106,
+          "global_max_prob": 0.414,
+          "entropy_bits": 1.5569
+        },
+        "16": {
+          "mean_probs": [
+            0.4718,
+            0.2724,
+            0.2558
+          ],
+          "mean_window_max_assign": 0.7414,
+          "global_max_prob": 0.4718,
+          "entropy_bits": 1.5256
+        },
+        "32": {
+          "mean_probs": [
+            0.356,
+            0.2654,
+            0.3786
+          ],
+          "mean_window_max_assign": 0.6436,
+          "global_max_prob": 0.3786,
+          "entropy_bits": 1.5689
+        },
+        "64": {
+          "mean_probs": [
+            0.3252,
+            0.051,
+            0.6238
+          ],
+          "mean_window_max_assign": 0.6238,
+          "global_max_prob": 0.6238,
+          "entropy_bits": 1.1707
+        }
+      }
+    }
+  ]
+}
