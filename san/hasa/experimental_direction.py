@@ -35,6 +35,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
+from .version import HASA_VERSION
+
 LATENT_FAILURE_AXES: Tuple[str, ...] = (
     "representation_ceiling",
     "within_table_epistasis",
@@ -778,6 +780,7 @@ class ExperimentalPlan:
 
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "hasa_version": HASA_VERSION,
             "mode": self.mode,
             "objective_mode": self.objective_mode,
             "selected_strategy": self.selected_strategy,

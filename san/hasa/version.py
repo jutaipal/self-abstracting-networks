@@ -1,0 +1,46 @@
+"""Semantic versioning and provenance metadata for H-ASA (`san.hasa.version`)."""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, Tuple
+
+HASA_VERSION: str = "0.3.0"
+HASA_VERSION_INFO: Tuple[int, int, int] = (0, 3, 0)
+
+HASA_CHANGELOG: Dict[str, str] = {
+    "0.1.0": (
+        "Initial external H-ASA architecture (Tier 0/1/2/3 outside inner SANSession) + "
+        "ParallelEKITheory.lean (10 Lean 4 theorems)."
+    ),
+    "0.2.0": (
+        "Recursive SelfAbstractingDirector + DirectorCritic + MatchedDecoyRepresentationSpecialist + "
+        "FormulationSpecialist + ParetoParentConsolidator + HASADirectingTheory.lean (8 Lean 4 theorems)."
+    ),
+    "0.3.0": (
+        "Goal-oriented oblique ExperimentalDirectionHead (exact 0.5-bit real-Gaussian scale, "
+        "Attia et al. Thm 3.3 target operators, exact finite-menu solver 0/400 audit regret, "
+        "cross-fitted null-calibrated empirical projection, Weitzman Pandora's Box horizon ranking, "
+        "Pareto prior-vs-uncertainty diagnosis), AdaptiveExplorationController (probe-confirm-reconsider), "
+        "HorizonExplorationTheory.lean (10 Lean 4 theorems), and FirstPrinciplesLayer1Theory.lean (7 Lean 4 theorems)."
+    ),
+}
+
+
+def hasa_version_banner() -> Dict[str, Any]:
+    """Return machine-readable H-ASA version and git provenance for experiment JSON logs."""
+    git_sha = None
+    try:
+        repo_root = Path(__file__).resolve().parents[2]
+        git_sha = subprocess.check_output(
+            ["git", "-C", str(repo_root), "rev-parse", "--short", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except Exception:
+        git_sha = None
+    return {
+        "hasa_version": HASA_VERSION,
+        "hasa_version_info": list(HASA_VERSION_INFO),
+        "git_commit": git_sha,
+    }

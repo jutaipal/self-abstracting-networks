@@ -44,6 +44,12 @@ from .experimental_direction import (
     estimate_empirical_projection_detailed,
     rank_horizon_opportunities,
 )
+from .version import (
+    HASA_CHANGELOG,
+    HASA_VERSION,
+    HASA_VERSION_INFO,
+    hasa_version_banner,
+)
 from .gates import (
     Tier0Gatekeeper,
     check_parallel_eki_orthogonality,
@@ -110,6 +116,9 @@ __all__ = [
     "FormulationSpecialist",
     "HASAOrchestrator",
     "HASARunReport",
+    "HASA_CHANGELOG",
+    "HASA_VERSION",
+    "HASA_VERSION_INFO",
     "HorizonOpportunityScore",
     "LATENT_FAILURE_AXES",
     "MatchedDecoyRepresentationSpecialist",
@@ -141,6 +150,7 @@ __all__ = [
     "estimate_nonlinear_residual_rbb",
     "extract_director_features",
     "fit_convex_or_contrast_fusion",
+    "hasa_version_banner",
     "rank_horizon_opportunities",
     "run_policy_arm",
 ]

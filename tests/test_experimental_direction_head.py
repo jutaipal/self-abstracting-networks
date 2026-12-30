@@ -7,11 +7,14 @@ from san.hasa import (
     AdaptiveExplorationController,
     DataTypeSpec,
     ExperimentalDirectionHead,
+    HASA_CHANGELOG,
+    HASA_VERSION,
     LATENT_FAILURE_AXES,
     ModelDiagnosticsForExperiment,
     diagnose_prior_uncertainty_tradeoff,
     estimate_empirical_projection,
     estimate_empirical_projection_detailed,
+    hasa_version_banner,
     rank_horizon_opportunities,
 )
 
@@ -517,4 +520,10 @@ def test_prior_vs_uncertainty_tradeoff_geometry_and_weitzman_horizon_phase_trans
     pay_sr = np.where(hit_rare, 100.0 - 2.0, np.where(hit_safe, 10.0 - 2.0, -2.0))
     diff = float(np.mean(pay_rs - pay_sr))
     assert abs(diff - 0.05) < 0.006
+
+    # Verify H-ASA semantic version metadata is exposed and stamped into plan dicts
+    assert HASA_VERSION == "0.3.0"
+    assert HASA_VERSION in HASA_CHANGELOG
+    banner = hasa_version_banner()
+    assert banner["hasa_version"] == HASA_VERSION
 

@@ -28,6 +28,7 @@ from .experimental_direction import (
     EmpiricalProjectionReport,
     estimate_empirical_projection_detailed,
 )
+from .version import HASA_VERSION
 
 
 @dataclass
@@ -88,6 +89,7 @@ class AdaptiveAcquisitionTrace:
 
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "hasa_version": HASA_VERSION,
             "strategy": self.strategy,
             "budget": round(float(self.budget), 4),
             "total_spent": round(float(self.total_spent), 4),
