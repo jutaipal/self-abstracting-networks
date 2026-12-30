@@ -10,7 +10,7 @@
     - `45abc54` (Add `san.asa`, `san.itsa`, `san.autoseed`, `san.eval` specialists, invert `priors` dep, and add interoperability + unfamiliar new-algorithm plugin tests)
     - `ba2e946` (Document `ARCHITECTURE.md`, cross-branch contracts, theory provenance, and Joint ASA research track)
     - `e3c532b` (Address independent architectural review findings: `LayerCakeAbstractor` column order, `AutoseedMotifProposer` keys, `UniversalVilleSwitch` anytime latching, `san.core` minimalism, lazy imports, and rollback parity; 58/58 tests green)
-  - `main`: untouched (pending independent review)
+  - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
 
 ## Verbatim Prompts
 
@@ -78,3 +78,6 @@
 
 3. `2026-12-30T01:12:06Z`
 > OK, go ahead
+
+4. `2026-12-30T01:31:08Z`
+> edit main where relavant, but minimally
