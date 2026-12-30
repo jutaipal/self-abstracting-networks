@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas of the Mixer Solution Space &mdash; Multi-Scale E2E, DeepLIFT &amp; Knowledge Injection</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background:#090d18; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:1040px; margin:2rem auto; padding:0 1rem 4rem; }
+    .band { color:#c084fc; font-size:0.84rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:700; margin-bottom:0.25rem; }
+    h1 { color:#7dd3fc; font-size:1.65rem; margin:0 0 0.45rem 0; }
+    h2 { color:#f59e0b; font-size:1.05rem; margin:2.0rem 0 0.7rem; letter-spacing:0.05em; text-transform:uppercase; border-bottom:1px solid #1e293b; padding-bottom:0.3rem; }
+    .sub { color:#94a3b8; font-size:0.92rem; margin-bottom:1.3rem; line-height:1.54; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:780px) { .grid2 { grid-template-columns:1fr; } }
+    .card { background:#131c31; border:1px solid #334155; border-radius:12px; padding:1.05rem 1.2rem; margin:0.6rem 0; }
+    .card.trojan { border-color:#b91c1c; background:linear-gradient(135deg, #21121c 0%, #111827 100%); }
+    .card.stealth { border-color:#059669; background:linear-gradient(135deg, #0d2224 0%, #111827 100%); }
+    .card.mosaic { border-color:#7c3aed; background:linear-gradient(135deg, #19132b 0%, #111827 100%); }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.35rem; flex-wrap:wrap; }
+    .title { font-weight:700; color:#38bdf8; font-size:1.0rem; }
+    .card.trojan .title { color:#fca5a5; }
+    .card.stealth .title { color:#34d399; }
+    .card.mosaic .title { color:#d8b4fe; }
+    .badge { font-size:0.76rem; font-weight:700; padding:2px 8px; border-radius:999px; background:#0b1120; color:#34d399; border:1px solid #1e293b; white-space:nowrap; }
+    .desc { color:#cbd5e1; font-size:0.87rem; line-height:1.45; margin-bottom:0.7rem; }
+    audio { width:100%; height:38px; margin-bottom:0.55rem; }
+    .bars { background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:0.55rem 0.7rem; font-size:0.78rem; }
+    .brow { display:flex; align-items:center; gap:8px; margin:4px 0; }
+    .blbl { width:92px; color:#94a3b8; font-weight:600; flex-shrink:0; }
+    .btrack { flex:1; height:14px; background:#1e293b; border-radius:4px; overflow:hidden; display:flex; }
+    .bm { background:#38bdf8; } .bv { background:#f59e0b; } .ba { background:#ef4444; }
+    .bval { width:126px; text-align:right; color:#e2e8f0; font-family:ui-monospace,monospace; font-size:0.73rem; flex-shrink:0; }
+    .legend { display:flex; gap:14px; font-size:0.8rem; color:#cbd5e1; margin-bottom:0.8rem; flex-wrap:wrap; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+    .figbox { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:0.75rem; margin:0.9rem 0; text-align:center; }
+    .figbox img { max-width:100%; height:auto; border-radius:8px; }
+    .cap { color:#94a3b8; font-size:0.83rem; margin-top:0.5rem; line-height:1.45; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; margin-top:0.6rem; }
+    th, td { border:1px solid #334155; padding:0.5rem 0.65rem; text-align:left; }
+    th { background:#131c31; color:#7dd3fc; }
+    code { color:#a5f3fc; background:#0f172a; padding:1px 4px; border-radius:4px; font-size:0.82em; }
+  </style>
+</head>
+<body>
+  <div class="band">Autoseed &amp; Hierarchical Self-Abstractors &bull; Lean 4.16.0 Verified Theory + Clean Studio DSP</div>
+  <h1>Atlas of the Mixer Solution Space (8 Audible Landmarks)</h1>
+  <div class="sub">
+    Explore every region of the <strong>Mozart / Vivaldi / Dig Dug (8-Bit Arcade)</strong> mixer solution space by ear &mdash;
+    connecting <strong>local $k$-mer variants</strong> (<code>L = 4, 8, 16</code>) to <strong>full-piece global expression</strong> (<code>L = 64</code>)
+    via Exact DeepLIFT, Layer-Cake Self-Abstraction (<code>R&sup2; = 0.512</code>, 2 rules), and <strong>Bounded Distributed Autoseed Existing Knowledge Injection (EKI)</strong>.
+    All 8 excerpts use our ASA-fixed Clean 44.1 kHz Studio DSP (zero <code>tanh</code>, zero comb filter).
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:#38bdf8"></span>Mozart (Classical)</span>
+    <span><span class="dot" style="background:#f59e0b"></span>Vivaldi (Baroque &mdash; Similar)</span>
+    <span><span class="dot" style="background:#ef4444"></span>Dig Dug / 8-Bit Arcade (Distinct)</span>
+  </div>
+
+  <h2>1. Adversarial Fooling Extremes: Trojan Hijack &amp; 50% Stealth Camouflage</h2>
+  <div class="grid2">
+    <div class="card trojan">
+      <div class="head"><span class="title">Trojan 12.5% Super-Enhancer Fool</span><span class="badge">87.5% Moz + 12.5% Arc &bull; 26.1s</span></div>
+      <div class="desc">Pure held-out Mozart with ONLY 8 notes (12.5%) of Arcade's peak DeepLIFT Super-Enhancer spliced at Mozart's peak locus (57&times; stronger than a random 12.5% edit!). <strong>E2E is hijacked to 62% Arcade; Bounded Autoseed EKI stays at 20%!</strong></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/04_solved_trojan_fool_87moz_12digdug.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Baseline E2E</span><div class="btrack"><div class="bm" style="width:33%"></div><div class="bv" style="width:5%"></div><div class="ba" style="width:62%"></div></div><span class="bval">M:33 V:05 A:62%</span></div>
+        <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:45%"></div><div class="bv" style="width:35%"></div><div class="ba" style="width:20%"></div></div><span class="bval">M:45 V:35 A:20%</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="title">Distinct 50/50 (High-DeepLIFT Arcade)</span><span class="badge">50% Moz + 50% Arc &bull; 21.1s</span></div>
+      <div class="desc">Control half of the Stealth experiment: 50% held-out Mozart + 50% real Arcade blocks drawn from the <em>top</em> DeepLIFT super-enhancer quartile. Both E2E and KI-1 strongly detect Arcade.</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@330425aca5911b83a459663568eafcffd3f684cc/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/07_distinct_50_50_high_attr_arcade.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Baseline E2E</span><div class="btrack"><div class="bm" style="width:1%"></div><div class="bv" style="width:0%"></div><div class="ba" style="width:99%"></div></div><span class="bval">M:01 V:00 A:99%</span></div>
+        <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:2%"></div><div class="bv" style="width:3%"></div><div class="ba" style="width:95%"></div></div><span class="bval">M:02 V:03 A:95%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card stealth">
+    <div class="head"><span class="title">Distinct 50/50 STEALTH CAMOUFLAGE (Low-DeepLIFT Arcade + Mozart)</span><span class="badge">STILL 50% Real Arcade! &bull; 23.8s</span></div>
+    <div class="desc"><strong>Theorem 3 &amp; Theorem 6 in Audio:</strong> Exact same 50/50 physical note count as above, using real Arcade blocks from the <em>low-DeepLIFT</em> tail. <strong>Pure E2E drops from 99.3% &rarr; 0.0% Arcade (100% blind!), while Bounded Distributed Autoseed EKI rescues it to 32.7% Arcade!</strong></div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@330425aca5911b83a459663568eafcffd3f684cc/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/08_distinct_50_50_stealth_arcade.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="bars">
+      <div class="brow"><span class="blbl">Baseline E2E</span><div class="btrack"><div class="bm" style="width:70%"></div><div class="bv" style="width:30%"></div><div class="ba" style="width:0%"></div></div><span class="bval">M:70 V:30 A:00%</span></div>
+      <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:36%"></div><div class="bv" style="width:31%"></div><div class="ba" style="width:33%"></div></div><span class="bval">M:36 V:31 A:33%</span></div>
+    </div>
+  </div>
+
+  <h2>2. Multi-Scale Min-Assignment Frontier (Local Variants vs. Global Expression)</h2>
+  <div class="grid2">
+    <div class="card mosaic">
+      <div class="head"><span class="title">Global-Cancel / Local-Intact Mosaic</span><span class="badge">Thm 4 &bull; L=8: 0.66 | L=64: 0.48 &bull; 18.4s</span></div>
+      <div class="desc">Locally recognizable motifs stay high-confidence at window scale <code>L = 8, 16</code> (<code>0.66&ndash;0.70</code>), yet cancel globally at full-piece scale <code>L = 64</code> down to near-uniform indifference (<code>maxP = 0.475</code>)!</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/02_solved_global_cancel_local_intact.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">E2E Global L=64</span><div class="btrack"><div class="bm" style="width:48%"></div><div class="bv" style="width:41%"></div><div class="ba" style="width:12%"></div></div><span class="bval">M:48 V:41 A:12%</span></div>
+      </div>
+    </div>
+
+    <div class="card mosaic">
+      <div class="head"><span class="title">All-Scale DeepLIFT Neutralized</span><span class="badge">L=4..64 Mean maxP: 0.67 &rarr; 0.56 &bull; 14.7s</span></div>
+      <div class="desc">Iterative DeepLIFT neutralization suppressed the single peak-attribution locus at each step, pushing assignment confidence down simultaneously across ALL 5 length scales (<code>L = 4, 8, 16, 32, 64</code>).</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/03_solved_allscale_deeplift_min_assign.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Per-Scale maxP</span><div class="btrack"><div class="bm" style="width:57%"></div><div class="bv" style="width:20%"></div><div class="ba" style="width:23%"></div></div><span class="bval">L4:.57 L16:.62 L64:.49</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Exact Proportional Mix, Pure Anchor &amp; Similar-Pair Reference</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="head"><span class="title">Solved Exact Proportional 2:4:4 Mix</span><span class="badge">KL: 4.37 &rarr; 0.41 bits &bull; 16.1s</span></div>
+      <div class="desc">Block-length <code>B = 2</code> solved mix minimizing KL divergence against target <code>(20% Moz, 40% Viv, 40% DigDug)</code> &mdash; 10.8&times; lower distortion than naive <code>B = 8</code> splicing.</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/01_solved_exact_2moz_4viv_4digdug.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="title">Similar 50/50: Mozart &harr; Vivaldi (B=8)</span><span class="badge">Smooth Manifold &bull; 21.6s</span></div>
+      <div class="desc">Similar classical styles share distributed attributions (54&ndash;59% top-20%), tracking proportional blending smoothly without Dig Dug's sharp super-enhancer jump.</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@330425aca5911b83a459663568eafcffd3f684cc/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/06_similar_50_50_mozart_vivaldi.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="title">Pure Anchor: Untouched Held-Out Mozart (100% Classical Reference)</span><span class="badge">E2E P_Moz = 0.878 &bull; 26.1s</span></div>
+    <div class="desc">Baseline untouched held-out Mozart piece (Concert Grand Piano) from which the Trojan 12.5% and Stealth 50/50 edits above were constructed.</div>
+    <audio controls preload="metadata">
+      <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@330425aca5911b83a459663568eafcffd3f684cc/signed_recursive_autoseed/results/mixer_solution_space_pilot/mp3s/05_anchor_pure_mozart_heldout.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <h2>4. Solution Space Maps &amp; Lean 4.16.0 Verified Knowledge-Injection Theory</h2>
+  <div class="figbox">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@9eeb2c46949ecbc1d7d9f0ff9eb2cd33a6c68116/signed_recursive_autoseed/results/mixer_solution_space_pilot/mixer_solution_space_pilot.png" alt="4-Panel Mixer Solution Space Pilot" />
+    <div class="cap"><strong>Figure 1:</strong> Similar vs. Distinct mix curves, Multi-Scale Min-Assignment Pareto frontier (<code>L = 4..64</code>), Trojan &amp; Stealth fooling, and Layer-Cake's 2-rule E2E hijack law (<code>R&sup2; = 0.512</code>).</div>
+  </div>
+  <div class="figbox">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@7e17d5d/signed_recursive_autoseed/results/mixer_solution_space_pilot/theorem5_6_knowledge_injection_cure.png" alt="Theorems 5 and 6 Knowledge Injection Cure Verification" />
+    <div class="cap"><strong>Figure 2:</strong> Empirical verification of Lean 4 Theorems 5 &amp; 6: Pure Bounded Distributed Autoseed EKI (<code>KI-1</code>) beats Pure E2E on held-out AUC (<code>0.820</code> vs. <code>0.802</code>), cuts 2:4:4 KL 2.5&times;, caps 12.5% Trojan hijack (<code>0.616 &rarr; 0.201</code>), and rescues 50% Stealth (<code>0.000 &rarr; 0.327</code>), whereas unconstrained joint E2E+EKI SGD (<code>KI-2</code>) still cheats via CNN shortcuts.</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Lean 4.16.0 Theorem (Zero <code>sorry</code>)</th><th>Core Law</th><th>Verified Audio / Numeric Signature</th></tr></thead>
+    <tbody>
+      <tr><td><code>deeplift_exact_splice_delta</code></td><td>Exact DeepLIFT conservation under locus splice <code>S</code></td><td>Conservation error <code>~1e-3</code> across all 5 CNN scales</td></tr>
+      <tr><td><code>trojan_super_enhancer_flip</code></td><td>Tiny high-attribution motif flips global prediction</td><td><code>12.5%</code> Trojan flips Mozart <code>0.009 &rarr; 0.624</code> (<code>25% &rarr; 0.991</code>)</td></tr>
+      <tr><td><code>stealth_camouflage_blind_spot</code></td><td>High-Gini E2E blind to 50% non-super-enhancer mix</td><td><code>50%</code> Arcade drops <code>0.993 &rarr; 0.000</code> (Stealth track above)</td></tr>
+      <tr><td><code>multiscale_decoupling_mosaic</code></td><td>Local margins &gt; 0 decouple from global cancellation</td><td><code>L=8</code> stays <code>0.655</code> while <code>L=64</code> cancels to <code>0.475</code></td></tr>
+      <tr><td><code>bounded_eki_caps_trojan_shift</code></td><td>Per-position bound <code>|&phi;| &le; M</code> caps Trojan by <code>4mM</code></td><td><code>KI-1</code> caps 12.5% Trojan at <code>0.201</code> (near true <code>0.125</code>)</td></tr>
+      <tr><td><code>distributed_eki_eliminates_stealth_blind_spot</code></td><td>Floor credit across all class motifs recovers Stealth</td><td><code>KI-1</code> lifts 50% Stealth from <code>0.000 &rarr; 0.327</code> (+AUC <code>0.820</code>)</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
