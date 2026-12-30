@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>METAPAINTER MK.II — Organic Painterly &amp; Neural Fusion Instrument</title>
+<style>
+  :root {
+    --wood1: #54321a; --wood2: #2b1609;
+    --steel1: #272b24; --steel2: #1b1e19; --panel: #20241e;
+    --ink: #e8e0cc; --silk: #c9bfa6; --dim: #8f8772;
+    --brass1: #d4b46a; --brass2: #8a6c2e;
+    --amber: #f59e0b; --cyan: #38bdf8; --green: #4ade80; --red: #ef4444;
+    --parch1: #f5ebd1; --parch2: #d8c69b;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #24211c 0%, #0d0c0a 72%);
+    color: var(--ink);
+    font-family: "Courier New", Courier, "Lucida Console", monospace;
+    padding: 8px 8px 24px;
+  }
+  .cabinet {
+    max-width: 1260px; width: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px;
+    border-radius: 12px; box-shadow: 0 28px 70px rgba(0,0,0,0.85);
+  }
+  .wood-cheek {
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 7px),
+      linear-gradient(180deg, var(--wood1) 0%, #3d210f 45%, var(--wood2) 100%);
+    border-top: 2px solid #754827; border-bottom: 2px solid #1c0d04; position: relative;
+  }
+  .wood-cheek:first-child { border-radius: 12px 0 0 12px; }
+  .wood-cheek:last-child { border-radius: 0 12px 12px 0; }
+  .wood-cheek::before, .wood-cheek::after {
+    content: ""; position: absolute; left: 3px; width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brass1), var(--brass2) 70%, #3a2a0f);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .wood-cheek::before { top: 16px; }
+  .wood-cheek::after { bottom: 16px; }
+
+  .chassis {
+    min-width: 0;
+    background:
+      radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0),
+      linear-gradient(180deg, var(--steel1) 0%, var(--steel2) 100%);
+    background-size: 6px 6px, 100% 100%;
+    border-top: 3px solid #3c4237; border-bottom: 3px solid #0e100d;
+    padding: 10px 12px 12px;
+  }
+  .top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; border-bottom: 2px solid #343a30; padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .brass-plate {
+    background: linear-gradient(135deg, #c8a85e 0%, #8f7133 48%, #b9974d 100%);
+    color: #1a150b; padding: 6px 12px; border-radius: 4px; border: 1px solid #ecd69c;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), 0 3px 8px rgba(0,0,0,0.65);
+  }
+  .brass-plate h1 {
+    margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.11em;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .brass-plate .sub { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1px; }
+
+  .vu-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vu {
+    width: 132px; height: 64px; border-radius: 5px; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--parch1) 0%, var(--parch2) 100%);
+    border: 2px solid #121411; box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.6);
+    color: #1d1a14; padding: 3px 6px;
+  }
+  .vu-title { font-size: 8.5px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }
+  .vu-val { position: absolute; right: 6px; top: 3px; font-size: 10.5px; font-weight: 900; color: #164e63; }
+  .vu-arc {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; height: 36px;
+    border-top: 2px solid #4a402c; border-radius: 90px 90px 0 0; opacity: 0.55;
+  }
+  .vu-needle {
+    position: absolute; left: 50%; bottom: 3px; width: 2px; height: 40px;
+    background: #b91c1c; transform-origin: bottom center;
+    transform: rotate(-45deg); transition: transform 0.22s cubic-bezier(.22,1,.36,1);
+  }
+  .vu-pivot {
+    position: absolute; left: calc(50% - 4px); bottom: -2px; width: 8px; height: 8px;
+    border-radius: 50%; background: #1d1a14;
+  }
+  .vu-sub { position: absolute; left: 6px; bottom: 2px; font-size: 7.5px; color: #5b5039; font-weight: 700; }
+
+  .main-grid { display: grid; grid-template-columns: minmax(290px, 430px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 960px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .canvas-bay {
+    min-width: 0;
+    background: #141713; border: 2px solid #353b31; border-radius: 8px; padding: 9px;
+    box-shadow: inset 0 4px 14px rgba(0,0,0,0.75);
+  }
+  .med-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+  .canvas-wrap {
+    position: relative; width: 100%; aspect-ratio: 1/1; background: #1c1f1a;
+    border: 2px solid #0b0c0a; cursor: crosshair; overflow: hidden;
+  }
+  #paintCanvas { width: 100%; height: 100%; display: block; }
+  .canvas-hint {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 6px; font-size: 9.8px; color: var(--silk); gap: 6px; flex-wrap: wrap;
+  }
+  .transport { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .btn {
+    background: linear-gradient(180deg, #3b4137 0%, #242922 100%);
+    color: var(--ink); border: 1px solid #596154; border-radius: 4px;
+    padding: 6px 9px; font-family: inherit; font-size: 10.2px; font-weight: 700;
+    letter-spacing: 0.04em; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  }
+  .btn:hover { filter: brightness(1.14); }
+  .btn.active { background: linear-gradient(180deg, #166534, #14532d); border-color: var(--green); color: #fff; }
+  .btn.amber { background: linear-gradient(180deg, #b45309, #78350f); border-color: var(--amber); color: #fff; }
+  .btn.red { background: linear-gradient(180deg, #991b1b, #651212); border-color: var(--red); color: #fff; }
+
+  .rack { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+  .module {
+    min-width: 0;
+    background: var(--panel); border: 1px solid #383f34; border-radius: 7px; padding: 9px 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 3px 10px rgba(0,0,0,0.45);
+  }
+  .mod-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;
+    border-bottom: 1px solid #32382f; padding-bottom: 5px; margin-bottom: 8px;
+  }
+  .mod-title { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass1); }
+  .mod-badge { font-size: 9px; color: var(--dim); }
+
+  .pots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 680px) { .pots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pot-card {
+    min-width: 0; background: #171a15; border: 1px solid #2e342b; border-radius: 5px; padding: 6px 7px;
+  }
+  .pot-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px; }
+  .pot-id { font-size: 10.5px; font-weight: 900; color: var(--brass1); }
+  .pot-meta { font-size: 8.5px; color: var(--dim); }
+  .pot-name { font-size: 10px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pot-sub { font-size: 8.3px; color: var(--dim); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .fader-row { display: flex; align-items: center; gap: 4px; margin-top: 3px; min-width: 0; }
+  .fader-lbl { font-size: 8.5px; font-weight: 900; width: 34px; flex-shrink: 0; }
+  .fader-lbl.host { color: var(--amber); }
+  .fader-lbl.nest { color: var(--cyan); }
+  .fader-val { font-size: 8.8px; width: 28px; flex-shrink: 0; text-align: right; color: var(--silk); }
+
+  input[type="range"].arp {
+    -webkit-appearance: none; appearance: none; flex: 1 1 0; min-width: 0; width: 100%; height: 6px;
+    background: #0c0e0b; border: 1px solid #3c4237; border-radius: 3px; outline: none; cursor: pointer;
+  }
+  input[type="range"].arp::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 12px; height: 16px; border-radius: 2px;
+    background: linear-gradient(90deg, #52584d, #2c3029 45%, #e5e0d2 48%, #e5e0d2 52%, #2c3029 55%, #52584d);
+    border: 1px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  input[type="range"].arp.host::-webkit-slider-thumb { border-top: 2px solid var(--amber); }
+  input[type="range"].arp.nest::-webkit-slider-thumb { border-top: 2px solid var(--cyan); }
+  input[type="range"].arp.live::-webkit-slider-thumb { border-top: 2px solid var(--green); }
+
+  .steer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .steer-item { min-width: 0; }
+  .steer-item label {
+    display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.04em; margin-bottom: 3px; color: var(--silk); gap: 4px;
+  }
+  .ctrl-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; padding-top: 7px; border-top: 1px solid #2e342b; }
+  .pill-grp { display: inline-flex; border: 1px solid #485043; border-radius: 4px; overflow: hidden; }
+  .pill-btn {
+    background: #171a15; color: var(--silk); border: none; padding: 4px 8px;
+    font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .pill-btn.active { background: var(--brass2); color: #fff; }
+
+  .presets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .preset-btn {
+    min-width: 0; background: #171a15; border: 1px solid #3c4237; border-radius: 4px; padding: 6px 7px;
+    color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--brass1); }
+  .preset-btn.active { border-color: var(--amber); background: #26231a; }
+  .preset-btn .pn { font-size: 10px; font-weight: 900; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preset-btn .ps { font-size: 8.3px; color: var(--dim); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .telemetry {
+    margin-top: 7px; padding: 6px 8px; background: #131612; border: 1px solid #2b3128;
+    border-radius: 4px; font-size: 9.5px; color: var(--silk); line-height: 1.45;
+  }
+  select.evo-sel {
+    background: #131612; color: var(--ink); border: 1px solid #485043; border-radius: 4px;
+    padding: 3px 6px; font-family: inherit; font-size: 9.5px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="cabinet">
+  <div class="wood-cheek"></div>
+  <div class="chassis">
+    <div class="top-bar">
+      <div class="brass-plate">
+        <h1>METAPAINTER MK.II</h1>
+        <div class="sub">Organic Painterly Physics &amp; Neural World Fusion &middot; Dual Autoseed Codec &middot; Host &sup; Guest</div>
+      </div>
+      <div class="vu-bank">
+        <div class="vu">
+          <div class="vu-title">D_eff</div>
+          <div class="vu-val" id="vuDeffVal">3.1D</div>
+          <div class="vu-arc"></div>
+          <div class="vu-needle" id="vuDeffNeedle"></div>
+          <div class="vu-pivot"></div>
+          <div class="vu-sub">1D RANK-1 &mdash; 6D</div>
+        </div>
+        <div class="vu">
+          <div class="vu-title">P(VISION)</div>
+          <div class="vu-val" id="vuVisVal">84%</div>
+          <div class="vu-arc"></div>
+          <div class="vu-needle" id="vuVisNeedle"></div>
+          <div class="vu-pivot"></div>
+          <div class="vu-sub">STOCK &mdash; ESCAPE</div>
+        </div>
+        <div class="vu">
+          <div class="vu-title">BITS/PATCH</div>
+          <div class="vu-val" id="vuBptVal">2.84</div>
+          <div class="vu-arc"></div>
+          <div class="vu-needle" id="vuBptNeedle"></div>
+          <div class="vu-pivot"></div>
+          <div class="vu-sub">BAND 2.2&ndash;3.7</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT: LIVE 512x512 ORGANIC PAINTERLY + NEURAL FUSION CANVAS -->
+      <div class="canvas-bay">
+        <div class="med-bar">
+          <span style="font-size:9.5px;font-weight:900;color:var(--brass1);">MEDIUM:</span>
+          <div class="pill-grp" id="medGrp">
+            <button class="pill-btn active" data-med="fusion">NEURAL &times; BRUSH</button>
+            <button class="pill-btn" data-med="painterly">PAINTERLY PURE</button>
+            <button class="pill-btn" data-med="neural">NEURAL PURE</button>
+          </div>
+          <span id="loadStat" style="font-size:9px;color:var(--green);">Loading 6 worlds...</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="paintCanvas" width="512" height="512"></canvas>
+        </div>
+        <div class="canvas-hint">
+          <span><strong>IMPASTO BRUSH:</strong> Drag on canvas to paint real multi-bristle oil/ink strokes!</span>
+          <span id="seedReadout">SEED #3201</span>
+        </div>
+        <div class="transport">
+          <button class="btn" id="btnEvolve">&#9654; EVOLVE LIVE</button>
+          <button class="btn amber" id="btnSeed">&#127922; NEW SEED</button>
+          <button class="btn active" id="btnBrushMode">&#9998; BRUSH: ON</button>
+          <button class="btn" id="btnClearBrush">CLEAR STROKES</button>
+          <button class="btn" id="btnSavePng">&#11015; SAVE PNG</button>
+          <button class="btn red" id="btnEjectStock">&#9167; TOTAL STOCK</button>
+        </div>
+        <div class="telemetry" id="telemetryBox">Initializing METAPAINTER MK.II...</div>
+      </div>
+
+      <!-- RIGHT: SYNTHESIS RACK -->
+      <div class="rack">
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">I. 6 Organic Worlds &amp; Graph Communities (A &middot; HOST &sup; B &middot; NEST)</span>
+            <span class="mod-badge">N=156 images &middot; Q=0.466 &middot; Zero Geometric Bars</span>
+          </div>
+          <div class="pots-grid" id="potsGrid"></div>
+          <div class="ctrl-strip">
+            <span style="font-size:9.5px;font-weight:900;color:var(--cyan);">B &middot; BRUSH NEST</span>
+            <input type="range" class="arp nest" id="sldNestAmt" min="0" max="100" value="72" style="max-width:155px;" />
+            <span id="valNestAmt" style="font-size:9.5px;width:32px;">72%</span>
+            <div class="pill-grp" id="modeGrp">
+              <button class="pill-btn" data-mode="flat">GLAZE</button>
+              <button class="pill-btn active" data-mode="pocket">POCKET</button>
+              <button class="pill-btn" data-mode="unified">FULL IMPASTO</button>
+            </div>
+            <div class="pill-grp" id="scaleGrp">
+              <button class="pill-btn" data-scale="2">FINE</button>
+              <button class="pill-btn active" data-scale="3">MED</button>
+              <button class="pill-btn" data-scale="4">RICH</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">II. Empirical Manifold &amp; Atelier Steering Bank</span>
+            <span class="mod-badge">HAND-MADE! = 74.5&deg; &middot; Dual Codec = 2.96 b/patch</span>
+          </div>
+          <div class="steer-grid">
+            <div class="steer-item">
+              <label><span>VISIONARY R (ESCAPE / CHROMA)</span><span id="valVisR">80%</span></label>
+              <input type="range" class="arp host" id="sldVisR" min="0" max="100" value="80" />
+            </div>
+            <div class="steer-item">
+              <label><span>SELL-OUT / STOCK PULL</span><span id="valStock">5%</span></label>
+              <input type="range" class="arp" id="sldStock" min="0" max="100" value="5" />
+            </div>
+            <div class="steer-item">
+              <label><span>MIST SUBTRACT &harr; CHIAROSCURO PEAK</span><span id="valSubPeak">-20%</span></label>
+              <input type="range" class="arp nest" id="sldSubPeak" min="-100" max="100" value="-20" />
+            </div>
+            <div class="steer-item">
+              <label><span style="color:var(--green);">HAND-MADE! (BRISTLE &amp; TOOTH)</span><span id="valHandmade">75%</span></label>
+              <input type="range" class="arp live" id="sldHandmade" min="0" max="100" value="75" />
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">III. Evolve Director (Steer Which Way &#9654; EVOLVE LIVE Moves!)</span>
+            <span class="mod-badge">Center = Hold &middot; Left/Right = Continuous Vector Drift</span>
+          </div>
+          <div class="steer-grid">
+            <div class="steer-item">
+              <label><span>DRIFT: STOCK &larr;&rarr; VISIONARY</span><span id="valEvoVis">+30%</span></label>
+              <input type="range" class="arp host" id="sldEvoVis" min="-100" max="100" value="30" />
+            </div>
+            <div class="steer-item">
+              <label><span>DRIFT: MIST &larr;&rarr; IMPASTO PEAK</span><span id="valEvoSub">+20%</span></label>
+              <input type="range" class="arp nest" id="sldEvoSub" min="-100" max="100" value="20" />
+            </div>
+            <div class="steer-item">
+              <label><span style="color:var(--green);">DRIFT: SMOOTH &larr;&rarr; HAND-MADE</span><span id="valEvoHm">+25%</span></label>
+              <input type="range" class="arp live" id="sldEvoHm" min="-100" max="100" value="25" />
+            </div>
+            <div class="steer-item">
+              <label><span>EVOLVE SPEED</span><span id="valEvoSpd">1.0&times;</span></label>
+              <input type="range" class="arp" id="sldEvoSpd" min="2" max="30" value="10" />
+            </div>
+          </div>
+          <div class="ctrl-strip">
+            <span style="font-size:9.5px;font-weight:900;color:var(--amber);">WORLD TARGET:</span>
+            <select class="evo-sel" id="selEvoTarget">
+              <option value="orbit" selected>Auto-Orbit W1&rarr;W6 Worlds</option>
+              <option value="hold">Hold Current Worlds</option>
+              <option value="0">Morph &rarr; W1 Bioluminescent Flora</option>
+              <option value="1">Morph &rarr; W2 Morandi Chiaroscuro</option>
+              <option value="2">Morph &rarr; W3 Turner Tempest Sea</option>
+              <option value="3">Morph &rarr; W4 Sumi-e Ink Crane</option>
+              <option value="4">Morph &rarr; W5 Nordic Silver Fjord</option>
+              <option value="5">Morph &rarr; W6 Amber Cloud Coast</option>
+            </select>
+            <div class="pill-grp" id="mutGrp">
+              <button class="pill-btn active" data-mut="smooth">SMOOTH</button>
+              <button class="pill-btn" data-mut="gentle">MUTATE</button>
+              <button class="pill-btn" data-mut="warp11">WARP-11</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">IV. Organic Signature Patch Bank</span>
+            <span class="mod-badge">Unified Neural Worlds + Multi-Bristle Oil/Ink (Zero Clipart)</span>
+          </div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wood-cheek"></div>
+</div>
+
+<script>
+function bootMetapainterMK2() {
+try {
+  const ASSET_BASE = (location.hostname.includes('htmlpreview') || location.protocol === 'https:')
+    ? "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ff9549478ac86f1fb5016037e97d419ed05a72b8/visionary_creativity/results/stage32_metapainter_mkii/"
+    : '';
+  const GRAPH = {"n_images":156,"K":6,"graph_modularity_Q":0.4663,"feature_names":["fg_sharpness","fg_mid_texture","bg_calm_negspace","bg_clutter_hf","orient_coherence","edge_anisotropy_ratio","fg_bg_dof_db","seam_mid_continuity","tonal_dynamic_range","shadow_mass_frac","highlight_mass_frac","chroma_saturation_mean","chroma_purity","warm_cool_balance","micro_grain_jitter","asym_composition_offset"],"pots":[{"pot_id":"G1","name":"Chromatic Flux","subtitle":"Dense Chroma \u00b7 Kinetic","n_images":22,"vision_share_pct":18.2,"top_positive_dims":["chroma_saturation_mean","bg_clutter_hf","fg_sharpness"],"top_negative_dims":["chroma_purity","warm_cool_balance"],"centroid_z":[0.723,0.577,-0.328,0.962,-0.51,-0.328,-0.787,0.11,0.626,0.681,-0.291,1.536,-1.538,-0.868,0.713,-0.743],"exemplars":["B_V04","B_V05","B_V06","B_V08"],"world_name":"Bioluminescent Flora","world_sub":"Luminous Tendrils \u00b7 Deep Ink"},{"pot_id":"G2","name":"Asymmetric Restraint","subtitle":"Off-Center \u00b7 Pure Tone","n_images":32,"vision_share_pct":68.8,"top_positive_dims":["asym_composition_offset","chroma_purity","orient_coherence"],"top_negative_dims":["chroma_saturation_mean","shadow_mass_frac"],"centroid_z":[-0.402,-0.064,-0.152,-0.451,0.494,0.298,0.209,-0.418,-0.334,-0.662,-0.257,-0.892,0.636,-0.112,-0.415,1.162],"exemplars":["B_V03","B_V14","B_W02","B_W23"],"world_name":"Morandi Chiaroscuro","world_sub":"Wild Poppies \u00b7 Quiet Umber"},{"pot_id":"G3","name":"Nocturne Shadow","subtitle":"Deep Mass \u00b7 Crisp DoF","n_images":26,"vision_share_pct":30.8,"top_positive_dims":["shadow_mass_frac","fg_bg_dof_db","tonal_dynamic_range"],"top_negative_dims":["micro_grain_jitter","bg_clutter_hf"],"centroid_z":[-0.352,0.672,-0.223,-0.624,-0.11,-0.548,0.783,0.214,0.754,0.903,-0.045,0.053,0.095,-0.097,-0.626,-0.011],"exemplars":["B_V01","B_V18","B_V20","B_W09"],"world_name":"Turner Tempest Sea","world_sub":"Impasto Swells \u00b7 Molten Sky"},{"pot_id":"G4","name":"Etched Grain","subtitle":"Micro-Tooth \u00b7 Sharp Ink","n_images":34,"vision_share_pct":32.4,"top_positive_dims":["micro_grain_jitter","fg_sharpness","bg_clutter_hf"],"top_negative_dims":["fg_bg_dof_db","chroma_saturation_mean"],"centroid_z":[1.166,0.188,-0.067,1.106,0.654,0.347,-0.617,0.359,0.474,0.037,-0.128,-0.232,0.008,0.009,1.189,-0.165],"exemplars":["B_V02","B_V07","B_V12","B_V17"],"world_name":"Sumi-e Ink Crane","world_sub":"Wet Mulberry \u00b7 Gold Rain"},{"pot_id":"G5","name":"Luminous Void","subtitle":"93% Vis \u00b7 Calm Negative","n_images":15,"vision_share_pct":93.3,"top_positive_dims":["highlight_mass_frac","fg_bg_dof_db","bg_calm_negspace"],"top_negative_dims":["shadow_mass_frac","chroma_saturation_mean"],"centroid_z":[-0.39,0.089,0.939,-0.779,-0.689,0.709,1.067,-0.037,-0.381,-0.908,2.41,-0.877,0.227,-0.126,-0.804,-0.514],"exemplars":["B_V10","B_W20","B_X16","B_X22"],"world_name":"Nordic Silver Fjord","world_sub":"Luminous Mist \u00b7 Mirror Pine"},{"pot_id":"G6","name":"Warm Prism","subtitle":"Warm-Cool \u00b7 Facet Glow","n_images":27,"vision_share_pct":11.1,"top_positive_dims":["warm_cool_balance","chroma_saturation_mean","chroma_purity"],"top_negative_dims":["fg_mid_texture","tonal_dynamic_range"],"centroid_z":[-1.026,-1.328,0.225,-0.609,-0.506,-0.389,-0.176,-0.233,-1.225,-0.182,-0.593,0.534,0.273,0.991,-0.537,-0.268],"exemplars":["B_V11","B_V16","B_W01","B_W05"],"world_name":"Amber Cloud Coast","world_sub":"Warm Cumulus \u00b7 Twilight Sea"}]};
+  const WORLDS = [{"id":"W1","pot":"G1","name":"Bioluminescent Flora","subtitle":"Luminous Tendrils \u00b7 Deep Ink","chosen_seed":3213,"img_rel":"worlds/W1.png","mean_rgb":[63,105,108],"hi_rgb":[162,186,166],"lo_rgb":[4,37,54],"pocket_cost_16":[[0.21,0.31,0.37,0.35,0.35,0.42,0.53,0.47,0.41,0.53,0.56,0.47,0.38,0.33,0.28,0.23],[0.19,0.19,0.2,0.16,0.18,0.29,0.51,0.55,0.4,0.35,0.37,0.33,0.23,0.17,0.13,0.13],[0.13,0.11,0.11,0.09,0.13,0.2,0.46,0.61,0.53,0.33,0.19,0.13,0.07,0.07,0.06,0.04],[0.07,0.05,0.07,0.07,0.1,0.21,0.48,0.6,0.53,0.33,0.18,0.1,0.04,0.04,0.05,0.04],[0.01,0.02,0.06,0.08,0.11,0.22,0.42,0.48,0.31,0.23,0.18,0.11,0.05,0.05,0.07,0.08],[0.02,0.03,0.05,0.08,0.14,0.19,0.25,0.26,0.18,0.18,0.19,0.14,0.1,0.11,0.09,0.11],[0.05,0.03,0.04,0.07,0.11,0.13,0.13,0.15,0.16,0.17,0.16,0.13,0.11,0.15,0.11,0.1],[0.04,0.02,0.04,0.06,0.05,0.05,0.06,0.09,0.16,0.18,0.1,0.06,0.07,0.14,0.11,0.07],[0.04,0.03,0.04,0.07,0.04,0.04,0.07,0.12,0.19,0.18,0.05,0.03,0.07,0.16,0.13,0.08],[0.07,0.08,0.08,0.1,0.06,0.08,0.15,0.18,0.18,0.13,0.04,0.06,0.11,0.15,0.12,0.08],[0.19,0.18,0.18,0.14,0.09,0.13,0.2,0.15,0.16,0.17,0.08,0.09,0.11,0.12,0.12,0.1],[0.46,0.46,0.47,0.33,0.2,0.21,0.19,0.12,0.25,0.36,0.2,0.15,0.11,0.12,0.15,0.16],[0.58,0.65,0.67,0.56,0.48,0.45,0.32,0.25,0.47,0.56,0.38,0.32,0.34,0.36,0.31,0.26],[0.62,0.73,0.76,0.72,0.73,0.67,0.57,0.56,0.74,0.72,0.63,0.65,0.71,0.71,0.62,0.52],[0.7,0.8,0.82,0.85,0.88,0.84,0.81,0.84,0.93,0.91,0.85,0.89,0.91,0.86,0.77,0.68],[0.65,0.71,0.71,0.77,0.76,0.76,0.82,0.87,0.91,0.87,0.81,0.83,0.87,0.84,0.72,0.65]]},{"id":"W2","pot":"G2","name":"Morandi Chiaroscuro","subtitle":"Wild Poppies \u00b7 Quiet Umber","chosen_seed":3221,"img_rel":"worlds/W2.png","mean_rgb":[120,105,91],"hi_rgb":[143,131,116],"lo_rgb":[84,59,44],"pocket_cost_16":[[0.12,0.08,0.07,0.09,0.1,0.09,0.22,0.53,0.45,0.13,0.04,0.04,0.02,0.0,0.0,0.0],[0.05,0.05,0.15,0.31,0.34,0.19,0.24,0.54,0.43,0.16,0.17,0.22,0.11,0.02,0.0,0.0],[0.02,0.06,0.31,0.66,0.67,0.33,0.17,0.27,0.29,0.24,0.44,0.55,0.24,0.04,0.0,0.0],[0.02,0.06,0.35,0.73,0.75,0.44,0.2,0.32,0.43,0.36,0.49,0.49,0.22,0.05,0.0,0.0],[0.03,0.04,0.19,0.45,0.6,0.46,0.26,0.47,0.66,0.48,0.4,0.3,0.21,0.11,0.02,0.0],[0.04,0.04,0.13,0.27,0.35,0.37,0.31,0.42,0.56,0.47,0.51,0.35,0.24,0.15,0.05,0.01],[0.05,0.05,0.16,0.28,0.29,0.44,0.58,0.63,0.62,0.5,0.55,0.42,0.25,0.22,0.17,0.1],[0.06,0.09,0.14,0.22,0.4,0.73,0.88,0.9,0.81,0.56,0.39,0.33,0.33,0.49,0.54,0.33],[0.11,0.25,0.3,0.29,0.6,0.91,0.97,0.96,0.85,0.5,0.25,0.27,0.29,0.49,0.61,0.4],[0.17,0.47,0.55,0.38,0.59,0.87,0.97,0.92,0.69,0.32,0.16,0.18,0.15,0.18,0.24,0.17],[0.13,0.34,0.4,0.24,0.33,0.67,0.91,0.87,0.59,0.2,0.07,0.05,0.04,0.04,0.05,0.05],[0.07,0.11,0.15,0.12,0.18,0.45,0.79,0.79,0.58,0.22,0.06,0.03,0.02,0.01,0.03,0.04],[0.17,0.18,0.18,0.18,0.27,0.51,0.77,0.69,0.57,0.29,0.11,0.07,0.04,0.02,0.03,0.04],[0.41,0.45,0.48,0.53,0.64,0.76,0.82,0.64,0.49,0.33,0.22,0.17,0.11,0.06,0.04,0.05],[0.52,0.56,0.63,0.75,0.83,0.85,0.85,0.68,0.52,0.45,0.4,0.32,0.24,0.15,0.06,0.05],[0.4,0.41,0.55,0.71,0.8,0.8,0.79,0.73,0.64,0.6,0.58,0.53,0.41,0.26,0.11,0.05]]},{"id":"W3","pot":"G3","name":"Turner Tempest Sea","subtitle":"Impasto Swells \u00b7 Molten Sky","chosen_seed":3231,"img_rel":"worlds/W3.png","mean_rgb":[92,95,74],"hi_rgb":[184,166,132],"lo_rgb":[24,38,33],"pocket_cost_16":[[0.19,0.17,0.14,0.11,0.11,0.17,0.15,0.14,0.14,0.16,0.1,0.02,0.0,0.07,0.25,0.34],[0.09,0.13,0.21,0.27,0.32,0.4,0.34,0.29,0.36,0.41,0.27,0.08,0.02,0.14,0.48,0.63],[0.08,0.12,0.29,0.51,0.54,0.5,0.42,0.43,0.64,0.59,0.27,0.07,0.04,0.28,0.7,0.78],[0.29,0.28,0.36,0.49,0.4,0.29,0.32,0.46,0.69,0.54,0.21,0.08,0.14,0.49,0.85,0.83],[0.36,0.39,0.37,0.29,0.18,0.15,0.2,0.39,0.7,0.7,0.47,0.35,0.43,0.7,0.85,0.77],[0.3,0.34,0.29,0.18,0.13,0.13,0.11,0.15,0.4,0.59,0.53,0.49,0.55,0.65,0.66,0.6],[0.27,0.29,0.24,0.23,0.29,0.25,0.11,0.06,0.13,0.18,0.16,0.16,0.19,0.26,0.31,0.31],[0.13,0.23,0.22,0.25,0.5,0.63,0.43,0.31,0.21,0.08,0.02,0.02,0.03,0.07,0.11,0.11],[0.05,0.12,0.16,0.24,0.49,0.79,0.76,0.72,0.58,0.29,0.15,0.13,0.16,0.21,0.18,0.12],[0.21,0.27,0.34,0.45,0.69,0.87,0.85,0.82,0.76,0.56,0.42,0.43,0.49,0.6,0.56,0.4],[0.44,0.62,0.78,0.82,0.84,0.87,0.85,0.81,0.75,0.71,0.7,0.69,0.69,0.75,0.68,0.49],[0.31,0.46,0.67,0.7,0.64,0.71,0.79,0.82,0.84,0.81,0.76,0.66,0.6,0.55,0.39,0.26],[0.3,0.29,0.35,0.41,0.45,0.69,0.8,0.82,0.84,0.77,0.7,0.61,0.65,0.64,0.46,0.31],[0.42,0.35,0.34,0.4,0.55,0.76,0.79,0.74,0.75,0.75,0.77,0.77,0.84,0.85,0.67,0.5],[0.4,0.38,0.39,0.52,0.69,0.75,0.75,0.69,0.66,0.67,0.76,0.82,0.83,0.73,0.45,0.33],[0.36,0.31,0.33,0.5,0.67,0.62,0.48,0.38,0.35,0.36,0.48,0.65,0.72,0.64,0.37,0.26]]},{"id":"W4","pot":"G4","name":"Sumi-e Ink Crane","subtitle":"Wet Mulberry \u00b7 Gold Rain","chosen_seed":3243,"img_rel":"worlds/W4.png","mean_rgb":[146,143,132],"hi_rgb":[214,207,188],"lo_rgb":[66,66,64],"pocket_cost_16":[[0.37,0.71,0.85,0.84,0.82,0.75,0.51,0.16,0.02,0.04,0.13,0.07,0.01,0.0,0.03,0.05],[0.38,0.69,0.88,0.91,0.89,0.75,0.42,0.15,0.09,0.13,0.16,0.13,0.07,0.07,0.11,0.12],[0.33,0.57,0.83,0.88,0.82,0.6,0.33,0.24,0.24,0.25,0.25,0.23,0.2,0.19,0.19,0.18],[0.27,0.52,0.78,0.79,0.73,0.51,0.31,0.33,0.33,0.31,0.33,0.35,0.31,0.26,0.24,0.27],[0.32,0.56,0.75,0.71,0.68,0.51,0.33,0.44,0.51,0.51,0.55,0.56,0.53,0.5,0.47,0.47],[0.31,0.55,0.78,0.7,0.62,0.46,0.31,0.37,0.46,0.48,0.47,0.47,0.49,0.55,0.55,0.49],[0.19,0.45,0.79,0.69,0.54,0.32,0.17,0.15,0.16,0.17,0.18,0.16,0.18,0.21,0.23,0.22],[0.14,0.37,0.76,0.69,0.52,0.25,0.1,0.06,0.06,0.1,0.09,0.04,0.02,0.02,0.02,0.03],[0.15,0.35,0.75,0.74,0.58,0.27,0.16,0.18,0.19,0.19,0.16,0.08,0.03,0.02,0.03,0.04],[0.14,0.35,0.77,0.8,0.64,0.35,0.25,0.34,0.36,0.25,0.19,0.14,0.09,0.07,0.1,0.12],[0.13,0.35,0.78,0.83,0.69,0.41,0.27,0.37,0.45,0.3,0.19,0.16,0.13,0.11,0.15,0.17],[0.18,0.42,0.82,0.84,0.71,0.43,0.24,0.27,0.39,0.36,0.23,0.21,0.22,0.21,0.24,0.24],[0.27,0.52,0.84,0.78,0.66,0.47,0.32,0.33,0.46,0.44,0.29,0.26,0.27,0.29,0.32,0.3],[0.28,0.55,0.84,0.74,0.64,0.47,0.33,0.33,0.41,0.38,0.29,0.3,0.3,0.3,0.34,0.31],[0.2,0.45,0.79,0.72,0.63,0.45,0.29,0.27,0.33,0.3,0.24,0.28,0.27,0.24,0.27,0.28],[0.16,0.39,0.71,0.65,0.55,0.39,0.28,0.25,0.33,0.31,0.26,0.29,0.29,0.24,0.22,0.21]]},{"id":"W5","pot":"G5","name":"Nordic Silver Fjord","subtitle":"Luminous Mist \u00b7 Mirror Pine","chosen_seed":3251,"img_rel":"worlds/W5.png","mean_rgb":[117,127,122],"hi_rgb":[184,178,162],"lo_rgb":[52,73,74],"pocket_cost_16":[[0.77,0.69,0.38,0.1,0.02,0.03,0.03,0.04,0.05,0.06,0.06,0.05,0.05,0.04,0.04,0.04],[0.89,0.91,0.68,0.28,0.09,0.05,0.05,0.05,0.06,0.06,0.06,0.05,0.05,0.04,0.03,0.02],[0.9,0.95,0.89,0.59,0.29,0.22,0.21,0.22,0.2,0.15,0.12,0.11,0.09,0.06,0.05,0.04],[0.78,0.88,0.93,0.78,0.54,0.47,0.53,0.57,0.53,0.44,0.35,0.32,0.24,0.14,0.09,0.08],[0.62,0.75,0.82,0.68,0.44,0.35,0.49,0.58,0.6,0.6,0.51,0.47,0.4,0.24,0.16,0.13],[0.55,0.65,0.69,0.62,0.44,0.25,0.21,0.25,0.36,0.5,0.32,0.23,0.23,0.19,0.15,0.13],[0.54,0.62,0.69,0.71,0.64,0.41,0.16,0.14,0.34,0.55,0.3,0.1,0.07,0.06,0.06,0.05],[0.55,0.63,0.75,0.82,0.78,0.58,0.24,0.2,0.47,0.68,0.41,0.13,0.05,0.05,0.05,0.03],[0.55,0.63,0.73,0.78,0.72,0.51,0.24,0.21,0.42,0.6,0.4,0.17,0.1,0.09,0.09,0.08],[0.51,0.54,0.53,0.49,0.42,0.27,0.13,0.11,0.19,0.27,0.19,0.11,0.09,0.1,0.11,0.11],[0.4,0.39,0.31,0.26,0.24,0.17,0.1,0.09,0.11,0.14,0.12,0.12,0.14,0.15,0.14,0.13],[0.51,0.53,0.41,0.3,0.26,0.22,0.18,0.18,0.19,0.22,0.23,0.23,0.23,0.19,0.14,0.12],[0.62,0.71,0.62,0.49,0.37,0.32,0.3,0.3,0.3,0.31,0.3,0.27,0.22,0.14,0.1,0.08],[0.68,0.79,0.7,0.54,0.38,0.3,0.27,0.26,0.26,0.25,0.21,0.16,0.11,0.07,0.04,0.03],[0.73,0.78,0.69,0.45,0.25,0.18,0.15,0.13,0.13,0.11,0.07,0.05,0.03,0.02,0.01,0.0],[0.71,0.69,0.61,0.39,0.2,0.14,0.12,0.11,0.1,0.08,0.06,0.04,0.04,0.04,0.04,0.03]]},{"id":"W6","pot":"G6","name":"Amber Cloud Coast","subtitle":"Warm Cumulus \u00b7 Twilight Sea","chosen_seed":3262,"img_rel":"worlds/W6.png","mean_rgb":[116,111,93],"hi_rgb":[199,163,143],"lo_rgb":[54,68,49],"pocket_cost_16":[[0.11,0.11,0.1,0.2,0.47,0.65,0.59,0.61,0.65,0.51,0.23,0.06,0.05,0.05,0.01,0.01],[0.05,0.08,0.13,0.24,0.46,0.52,0.48,0.59,0.57,0.3,0.09,0.06,0.14,0.11,0.02,0.02],[0.04,0.04,0.09,0.18,0.23,0.17,0.13,0.22,0.28,0.22,0.13,0.14,0.18,0.1,0.02,0.02],[0.06,0.05,0.05,0.1,0.14,0.09,0.06,0.15,0.29,0.46,0.42,0.31,0.21,0.11,0.04,0.01],[0.07,0.07,0.07,0.08,0.13,0.14,0.17,0.32,0.48,0.67,0.69,0.54,0.33,0.21,0.12,0.07],[0.12,0.15,0.15,0.16,0.19,0.23,0.33,0.5,0.47,0.44,0.48,0.4,0.27,0.22,0.2,0.19],[0.28,0.28,0.25,0.27,0.35,0.45,0.53,0.52,0.32,0.22,0.22,0.21,0.23,0.26,0.29,0.34],[0.52,0.4,0.26,0.27,0.41,0.58,0.58,0.44,0.36,0.4,0.43,0.46,0.54,0.53,0.49,0.52],[0.51,0.51,0.4,0.29,0.31,0.43,0.44,0.38,0.5,0.65,0.71,0.76,0.85,0.84,0.78,0.68],[0.32,0.44,0.58,0.42,0.24,0.2,0.22,0.24,0.39,0.58,0.68,0.82,0.89,0.82,0.65,0.45],[0.26,0.32,0.52,0.48,0.23,0.1,0.08,0.11,0.2,0.46,0.68,0.83,0.68,0.44,0.28,0.17],[0.2,0.22,0.29,0.27,0.14,0.05,0.02,0.04,0.15,0.44,0.67,0.67,0.37,0.13,0.06,0.03],[0.19,0.16,0.15,0.15,0.14,0.11,0.08,0.09,0.22,0.56,0.73,0.67,0.37,0.13,0.04,0.01],[0.23,0.18,0.17,0.23,0.26,0.24,0.21,0.25,0.45,0.78,0.87,0.8,0.57,0.27,0.11,0.04],[0.26,0.26,0.33,0.45,0.49,0.43,0.37,0.45,0.65,0.87,0.95,0.89,0.64,0.29,0.13,0.07],[0.28,0.33,0.45,0.58,0.66,0.63,0.56,0.59,0.67,0.81,0.89,0.84,0.56,0.23,0.13,0.12]]}];
+  const CODEC = {"A":24,"K":6,"beta":0.55,"alpha_floor":0.35,"tau":14.0,"human_band":[2.2,3.694],"global_uni":[0.0204,0.0575,0.0673,0.0615,0.0639,0.0109,0.011,0.05,0.1021,0.1299,0.0266,0.0089,0.0068,0.0327,0.0516,0.069,0.0172,0.0056,0.007,0.0353,0.0538,0.0885,0.0144,0.008],"global_bi":[[0.5573,0.0939,0.0793,0.011,0.0012,0.0012,0.0402,0.0159,0.0159,0.0061,0.0012,0.0012,0.0354,0.0061,0.0402,0.011,0.0012,0.0012,0.0256,0.0159,0.0354,0.0012,0.0012,0.0012],[0.0358,0.6064,0.0022,0.087,0.0004,0.0004,0.004,0.0411,0.0004,0.0199,0.0004,0.0022,0.0057,0.0534,0.011,0.0393,0.004,0.0022,0.0022,0.0375,0.011,0.0322,0.0004,0.0004],[0.0228,0.0093,0.5795,0.0392,0.0496,0.0034,0.0049,0.0004,0.0481,0.0093,0.0108,0.0004,0.0078,0.0049,0.0884,0.0198,0.0228,0.0004,0.0019,0.0049,0.0541,0.0108,0.0063,0.0004],[0.0004,0.0542,0.0428,0.6399,0.0167,0.0249,0.002,0.0102,0.0004,0.0526,0.002,0.002,0.002,0.0118,0.0086,0.0542,0.0004,0.002,0.0004,0.0053,0.0053,0.0526,0.0004,0.0086],[0.0004,0.0004,0.0512,0.0115,0.6464,0.0115,0.0004,0.0004,0.0147,0.0163,0.0401,0.0036,0.0004,0.0052,0.0369,0.0226,0.0496,0.0083,0.0004,0.002,0.0131,0.0083,0.0448,0.0115],[0.0022,0.0022,0.0199,0.1527,0.0553,0.4978,0.0022,0.0022,0.0199,0.0553,0.0111,0.0376,0.0022,0.0022,0.0111,0.0376,0.0199,0.0199,0.0022,0.0022,0.0022,0.0376,0.0022,0.0022],[0.0113,0.0023,0.0023,0.0113,0.0023,0.0023,0.3716,0.0563,0.1914,0.0293,0.0023,0.0023,0.0653,0.0203,0.0293,0.0113,0.0113,0.0023,0.0563,0.0113,0.0833,0.0203,0.0023,0.0023],[0.0046,0.0496,0.0046,0.0026,0.0005,0.0005,0.0087,0.3707,0.0189,0.1887,0.0026,0.0005,0.0046,0.0864,0.0066,0.0496,0.0005,0.0005,0.0026,0.0782,0.0128,0.1048,0.0005,0.0005],[0.0022,0.0002,0.033,0.0012,0.0082,0.0002,0.0122,0.0181,0.5673,0.0827,0.0429,0.0052,0.0052,0.0032,0.0598,0.0142,0.0112,0.0002,0.0082,0.0042,0.0906,0.0231,0.0062,0.0002],[0.001,0.0072,0.0033,0.022,0.0018,0.0049,0.0041,0.0703,0.0641,0.5142,0.0095,0.0134,0.0018,0.0204,0.0072,0.0563,0.0049,0.0041,0.0056,0.0243,0.0173,0.1318,0.0025,0.008],[0.001,0.0048,0.0239,0.001,0.0773,0.001,0.001,0.001,0.1842,0.0353,0.3635,0.0239,0.0048,0.0048,0.0391,0.0239,0.0506,0.001,0.001,0.0124,0.0429,0.0162,0.0773,0.0086],[0.0026,0.0026,0.0026,0.0132,0.0447,0.0447,0.0026,0.0237,0.0342,0.2132,0.0553,0.2658,0.0026,0.0237,0.0026,0.0553,0.0026,0.0237,0.0026,0.0026,0.0132,0.0658,0.0132,0.0868],[0.1285,0.0174,0.0312,0.0312,0.0035,0.0035,0.059,0.0035,0.059,0.0451,0.0174,0.0035,0.1007,0.0035,0.1424,0.0729,0.0174,0.0035,0.1007,0.0174,0.059,0.0312,0.0312,0.0174],[0.0159,0.0886,0.0129,0.0068,0.0038,0.0038,0.0008,0.1492,0.0098,0.0432,0.0038,0.0008,0.0038,0.2341,0.022,0.1674,0.0129,0.0068,0.0008,0.125,0.0189,0.0614,0.0068,0.0008],[0.0217,0.0178,0.1219,0.0101,0.039,0.0024,0.014,0.0063,0.1199,0.0178,0.0217,0.0043,0.014,0.0082,0.2953,0.039,0.0409,0.0005,0.012,0.0043,0.1546,0.0197,0.012,0.0024],[0.0062,0.0455,0.0178,0.044,0.0266,0.0062,0.0076,0.0266,0.0178,0.1095,0.0076,0.012,0.0062,0.063,0.0338,0.2828,0.0106,0.0193,0.0004,0.0426,0.0178,0.1779,0.0091,0.0091],[0.0014,0.0071,0.0753,0.0071,0.1832,0.0128,0.0014,0.0014,0.0639,0.0185,0.0866,0.0071,0.0014,0.0241,0.0866,0.0526,0.1207,0.0128,0.0014,0.0014,0.0753,0.0753,0.0753,0.0071],[0.0041,0.0533,0.0041,0.0041,0.1352,0.0369,0.0041,0.0205,0.0041,0.0205,0.0041,0.0041,0.0205,0.0697,0.0205,0.2008,0.0205,0.1352,0.0041,0.0205,0.0041,0.0861,0.0533,0.0697],[0.0574,0.0304,0.0169,0.0034,0.0034,0.0034,0.1115,0.0034,0.1385,0.0439,0.0034,0.0034,0.125,0.0034,0.0709,0.0034,0.0169,0.0034,0.2061,0.0439,0.098,0.0034,0.0034,0.0034],[0.0036,0.0661,0.0064,0.0064,0.0036,0.0007,0.0036,0.1115,0.0092,0.103,0.0007,0.0007,0.0007,0.1229,0.0064,0.0916,0.0036,0.0036,0.0036,0.2308,0.0121,0.1854,0.0092,0.0149],[0.0116,0.006,0.0767,0.006,0.0265,0.0023,0.0116,0.0042,0.1696,0.0209,0.0265,0.0042,0.0098,0.006,0.1547,0.0414,0.0153,0.0005,0.0116,0.0153,0.2979,0.0562,0.0228,0.0023],[0.0025,0.0195,0.0059,0.0421,0.0116,0.0025,0.0014,0.0523,0.0308,0.2039,0.0071,0.0082,0.0003,0.0308,0.0093,0.1236,0.0082,0.0093,0.0059,0.0738,0.0342,0.2955,0.0105,0.0105],[0.0017,0.0017,0.0285,0.0017,0.1896,0.0151,0.0084,0.0151,0.0554,0.0352,0.1225,0.0017,0.0017,0.0017,0.0956,0.0419,0.0822,0.0084,0.0017,0.0151,0.0688,0.0419,0.1628,0.0017],[0.0029,0.0147,0.0029,0.0265,0.0382,0.0382,0.0029,0.0147,0.0029,0.1088,0.0029,0.0853,0.0029,0.0029,0.0029,0.0971,0.0265,0.0618,0.0029,0.0382,0.0147,0.1794,0.0147,0.2147]],"communities":[{"uni":[0.0002,0.0214,0.0051,0.0058,0.0002,0.0009,0.0016,0.1508,0.0051,0.2371,0.0016,0.0094,0.0002,0.0808,0.0016,0.131,0.003,0.0037,0.0009,0.1063,0.0037,0.2244,0.0009,0.0044],"bi":[[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.0069,0.2292,0.0069,0.0625,0.0069,0.0069,0.0069,0.1181,0.0069,0.1181,0.0069,0.0069,0.0069,0.0625,0.0069,0.0625,0.0069,0.0069,0.0069,0.1181,0.0069,0.1181,0.0069,0.0069],[0.0192,0.0192,0.4038,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192],[0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.25,0.0192,0.0192],[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.1562,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312],[0.0012,0.0342,0.0012,0.0059,0.0012,0.0012,0.0012,0.4163,0.0012,0.2182,0.0012,0.0012,0.0012,0.0719,0.0012,0.0531,0.0012,0.0012,0.0059,0.0625,0.0059,0.1097,0.0012,0.0012],[0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.1875,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.1875,0.0208,0.0208],[0.0007,0.0037,0.0007,0.0127,0.0007,0.0007,0.0007,0.1381,0.0037,0.4216,0.0037,0.0187,0.0007,0.0366,0.0007,0.1052,0.0037,0.0037,0.0007,0.0276,0.0037,0.2067,0.0007,0.0037],[0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312],[0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0658,0.0132,0.3816,0.0658,0.1711,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0658,0.0132,0.0132],[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.0021,0.0104,0.0021,0.0021,0.0021,0.0021,0.0021,0.1854,0.0021,0.0604,0.0021,0.0021,0.0021,0.3021,0.0104,0.2021,0.0021,0.0021,0.0021,0.1271,0.0021,0.0688,0.0021,0.0021],[0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.1562,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312],[0.0013,0.017,0.0013,0.0013,0.0013,0.0065,0.0013,0.0484,0.0013,0.1479,0.0013,0.0118,0.0013,0.1217,0.0013,0.2997,0.0065,0.0013,0.0013,0.0798,0.0013,0.2421,0.0013,0.0013],[0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.325,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.025],[0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.1136,0.0227,0.0227,0.0227,0.1136,0.0227,0.1136,0.0227,0.1136,0.0227,0.1136,0.0227,0.0227,0.0227,0.0227],[0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.0016,0.0214,0.0016,0.0016,0.0016,0.0016,0.0016,0.1201,0.0016,0.074,0.0016,0.0016,0.0016,0.0872,0.0016,0.074,0.0016,0.0016,0.0016,0.3372,0.0016,0.2451,0.0016,0.0148],[0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.225,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.225,0.025,0.025,0.025],[0.0008,0.0132,0.0039,0.0039,0.0008,0.0008,0.0008,0.0631,0.0039,0.25,0.0008,0.007,0.0008,0.035,0.0008,0.1129,0.0039,0.007,0.0008,0.1192,0.0008,0.359,0.0039,0.007],[0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.0208,0.2708,0.0208,0.1042]]},{"uni":[0.0215,0.0181,0.1798,0.0347,0.0712,0.0006,0.0225,0.0123,0.1968,0.0449,0.0517,0.0011,0.0079,0.0128,0.1053,0.0386,0.0274,0.0006,0.0021,0.0079,0.0975,0.0274,0.0152,0.0021],"bi":[[0.445,0.045,0.225,0.045,0.005,0.005,0.025,0.005,0.005,0.025,0.005,0.005,0.025,0.005,0.025,0.025,0.005,0.005,0.005,0.005,0.045,0.005,0.005,0.005],[0.0536,0.2202,0.006,0.0536,0.006,0.006,0.0298,0.0298,0.006,0.0298,0.006,0.006,0.0774,0.1012,0.1012,0.0536,0.0298,0.006,0.006,0.0298,0.1012,0.0298,0.006,0.006],[0.0247,0.0087,0.637,0.0274,0.0515,0.0007,0.0087,0.0007,0.0434,0.0007,0.014,0.0007,0.006,0.0007,0.0702,0.0167,0.0221,0.0007,0.0033,0.0033,0.0434,0.0087,0.006,0.0007],[0.0033,0.0033,0.1086,0.4638,0.0428,0.0033,0.0164,0.0033,0.0033,0.0691,0.0033,0.0164,0.0033,0.0296,0.0164,0.1217,0.0033,0.0033,0.0033,0.0033,0.0164,0.0559,0.0033,0.0033],[0.0017,0.0017,0.135,0.0083,0.555,0.0017,0.0017,0.0017,0.0417,0.0083,0.055,0.0017,0.0017,0.0083,0.0417,0.0017,0.055,0.0017,0.0017,0.0017,0.0217,0.0083,0.035,0.0083],[0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.005,0.005,0.005,0.025,0.005,0.005,0.425,0.065,0.265,0.005,0.005,0.005,0.025,0.005,0.045,0.005,0.025,0.005,0.005,0.005,0.025,0.025,0.005,0.005],[0.0086,0.0776,0.0431,0.0086,0.0086,0.0086,0.0776,0.25,0.0431,0.1466,0.0431,0.0086,0.0086,0.0431,0.0431,0.0086,0.0086,0.0086,0.0086,0.0431,0.0086,0.0776,0.0086,0.0086],[0.0031,0.0006,0.0429,0.0006,0.018,0.0006,0.018,0.0155,0.6051,0.0379,0.0379,0.0006,0.0056,0.0081,0.0653,0.0106,0.0106,0.0006,0.0006,0.0031,0.0877,0.018,0.0081,0.0006],[0.0026,0.0026,0.0026,0.0232,0.0232,0.0026,0.0335,0.0232,0.1778,0.4253,0.0129,0.0026,0.0026,0.0232,0.0232,0.0644,0.0232,0.0026,0.0026,0.0232,0.0129,0.0541,0.0026,0.0335],[0.0023,0.0023,0.0304,0.0023,0.0397,0.0023,0.0023,0.0023,0.1986,0.0304,0.4977,0.0117,0.0023,0.0023,0.0397,0.0304,0.0023,0.0023,0.0023,0.0023,0.0397,0.0023,0.0491,0.0023],[0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.1562,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312],[0.0119,0.0595,0.0595,0.0119,0.0119,0.0119,0.0595,0.0119,0.0595,0.0119,0.0119,0.0119,0.1548,0.0119,0.1548,0.1071,0.0119,0.0119,0.0595,0.0119,0.1071,0.0119,0.0119,0.0119],[0.0391,0.1953,0.0391,0.0078,0.0078,0.0078,0.0078,0.0703,0.0391,0.0391,0.0391,0.0078,0.0078,0.0703,0.1016,0.0703,0.0391,0.0078,0.0078,0.1016,0.0391,0.0391,0.0078,0.0078],[0.0101,0.0282,0.1273,0.0056,0.0282,0.0011,0.0236,0.0056,0.1363,0.0056,0.0101,0.0011,0.0056,0.0101,0.366,0.0282,0.0372,0.0011,0.0056,0.0011,0.1498,0.0011,0.0101,0.0011],[0.0151,0.0151,0.0994,0.1114,0.0271,0.0151,0.0151,0.003,0.0392,0.0271,0.0392,0.003,0.003,0.0512,0.0633,0.2319,0.003,0.0151,0.003,0.0151,0.0633,0.1235,0.0151,0.003],[0.0042,0.0042,0.1042,0.0042,0.1208,0.0042,0.0042,0.0042,0.0875,0.0375,0.0875,0.0042,0.0042,0.0208,0.1375,0.0542,0.1875,0.0042,0.0042,0.0042,0.0542,0.0208,0.0375,0.0042],[0.0357,0.0357,0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278,0.0278],[0.0114,0.0568,0.0568,0.0568,0.0114,0.0114,0.0114,0.0568,0.0114,0.0114,0.0114,0.0114,0.0114,0.1477,0.0114,0.1023,0.0114,0.0114,0.0568,0.0568,0.0568,0.1932,0.0114,0.0114],[0.011,0.0159,0.0793,0.0061,0.0207,0.0012,0.0012,0.0012,0.1768,0.011,0.0354,0.0012,0.011,0.0012,0.1573,0.0256,0.0207,0.0012,0.0012,0.0061,0.3622,0.0207,0.0305,0.0012],[0.0202,0.0202,0.0363,0.1008,0.004,0.004,0.004,0.0202,0.1169,0.1169,0.0202,0.004,0.004,0.0202,0.0363,0.1331,0.0363,0.004,0.004,0.0363,0.0847,0.1492,0.0202,0.004],[0.0069,0.0069,0.0347,0.0069,0.1181,0.0069,0.0069,0.0069,0.0625,0.0903,0.0625,0.0069,0.0069,0.0069,0.1736,0.0069,0.0625,0.0069,0.0069,0.0625,0.1181,0.0069,0.1181,0.0069],[0.0278,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.0278,0.1389,0.0278,0.0278]]},{"uni":[0.0774,0.1792,0.0744,0.0175,0.0343,0.0055,0.0067,0.0361,0.051,0.066,0.0157,0.0175,0.0109,0.0415,0.0493,0.0798,0.0133,0.0115,0.0109,0.0379,0.0564,0.0738,0.0169,0.0163],"bi":[[0.6034,0.1071,0.0169,0.0019,0.0019,0.0019,0.032,0.0244,0.0169,0.0019,0.0019,0.0019,0.0395,0.0094,0.0395,0.0019,0.0019,0.0019,0.032,0.0244,0.032,0.0019,0.0019,0.0019],[0.048,0.681,0.0042,0.021,0.0008,0.0008,0.0042,0.0311,0.0008,0.0143,0.0008,0.0042,0.0008,0.0682,0.0042,0.048,0.0042,0.0008,0.0008,0.0311,0.0008,0.0278,0.0008,0.0008],[0.0258,0.0179,0.502,0.0179,0.0337,0.002,0.002,0.002,0.0496,0.0258,0.0099,0.002,0.0179,0.0099,0.0813,0.0258,0.0179,0.002,0.002,0.0179,0.1052,0.0258,0.002,0.002],[0.0071,0.0643,0.0643,0.2071,0.0071,0.0071,0.0071,0.0357,0.0071,0.1214,0.0071,0.0071,0.0357,0.0357,0.0071,0.0643,0.0071,0.0071,0.0071,0.0357,0.0071,0.15,0.0071,0.0929],[0.0042,0.0042,0.0542,0.0042,0.4042,0.0042,0.0042,0.0042,0.0042,0.0375,0.0208,0.0208,0.0042,0.0042,0.1208,0.0375,0.0542,0.0208,0.0042,0.0042,0.0042,0.0542,0.1042,0.0208],[0.0167,0.0167,0.0167,0.0167,0.15,0.0833,0.0167,0.0167,0.0833,0.15,0.0833,0.0167,0.0167,0.0167,0.0833,0.0833,0.0167,0.0167,0.0167,0.0167,0.0167,0.0167,0.0167,0.0167],[0.0781,0.0156,0.0156,0.0156,0.0156,0.0156,0.1406,0.0781,0.0781,0.0781,0.0156,0.0156,0.0156,0.1406,0.0781,0.0156,0.0156,0.0156,0.0156,0.0156,0.0781,0.0156,0.0156,0.0156],[0.0341,0.1098,0.0038,0.0038,0.0038,0.0038,0.0189,0.2765,0.0341,0.0947,0.0038,0.0038,0.0189,0.0947,0.0038,0.0795,0.0038,0.0038,0.0038,0.0795,0.0189,0.0947,0.0038,0.0038],[0.0028,0.0028,0.1039,0.0028,0.0028,0.0028,0.0028,0.059,0.3287,0.0702,0.0478,0.014,0.014,0.0028,0.0702,0.0028,0.014,0.0028,0.0253,0.014,0.1713,0.0365,0.0028,0.0028],[0.011,0.0373,0.0197,0.011,0.0022,0.011,0.0022,0.0548,0.0811,0.318,0.011,0.0197,0.0022,0.0197,0.0285,0.0636,0.0022,0.0022,0.0197,0.0724,0.0373,0.1425,0.0022,0.0285],[0.0078,0.0391,0.0703,0.0078,0.0391,0.0078,0.0078,0.0078,0.1016,0.0391,0.1328,0.1016,0.0391,0.0391,0.0078,0.0391,0.0391,0.0078,0.0078,0.0078,0.0391,0.1016,0.0391,0.0703],[0.0071,0.0071,0.0071,0.0071,0.0643,0.1214,0.0071,0.0357,0.0071,0.0643,0.0643,0.2643,0.0071,0.0643,0.0071,0.0643,0.0071,0.0643,0.0071,0.0071,0.0357,0.0643,0.0071,0.0071],[0.3021,0.0104,0.0104,0.0521,0.0104,0.0104,0.0104,0.0104,0.0521,0.0104,0.0521,0.0104,0.0104,0.0104,0.0938,0.0521,0.0521,0.0104,0.0104,0.0104,0.0521,0.0521,0.0521,0.0521],[0.03,0.23,0.03,0.0167,0.0033,0.0167,0.0033,0.0167,0.03,0.0167,0.0033,0.0033,0.0167,0.1367,0.0433,0.2033,0.03,0.0167,0.0033,0.0967,0.0167,0.0167,0.0167,0.0033],[0.0824,0.0142,0.1619,0.0028,0.071,0.0028,0.0028,0.0142,0.0597,0.0369,0.0256,0.0256,0.0256,0.0028,0.1278,0.0256,0.0483,0.0028,0.0256,0.0028,0.1619,0.0483,0.0142,0.0142],[0.0091,0.1612,0.0018,0.0236,0.0091,0.0018,0.0163,0.0236,0.0091,0.0598,0.0018,0.0308,0.0163,0.038,0.038,0.2699,0.0018,0.038,0.0018,0.038,0.0163,0.1322,0.0236,0.038],[0.0089,0.0089,0.0089,0.0089,0.0804,0.0089,0.0089,0.0089,0.0089,0.0089,0.0089,0.0089,0.0089,0.0446,0.1161,0.0446,0.0804,0.0446,0.0089,0.0089,0.1518,0.1518,0.1161,0.0446],[0.0104,0.0938,0.0104,0.0104,0.0521,0.0521,0.0104,0.0521,0.0104,0.0104,0.0104,0.0104,0.0521,0.0938,0.0521,0.1354,0.0521,0.0521,0.0104,0.0104,0.0104,0.0938,0.0938,0.0104],[0.1354,0.0521,0.0521,0.0104,0.0104,0.0104,0.0104,0.0104,0.0938,0.0521,0.0104,0.0104,0.0521,0.0104,0.0938,0.0104,0.0104,0.0104,0.1771,0.0521,0.0938,0.0104,0.0104,0.0104],[0.0184,0.1801,0.0037,0.0037,0.0184,0.0037,0.0037,0.0625,0.0037,0.1213,0.0037,0.0037,0.0037,0.1066,0.0037,0.1654,0.0037,0.0184,0.0037,0.1066,0.0184,0.0772,0.0184,0.0478],[0.0325,0.0025,0.1525,0.0125,0.0425,0.0125,0.0125,0.0125,0.1025,0.0425,0.0225,0.0225,0.0025,0.0025,0.1325,0.0325,0.0125,0.0025,0.0225,0.0225,0.2225,0.0525,0.0125,0.0125],[0.0098,0.041,0.0176,0.0488,0.0254,0.002,0.002,0.0254,0.0723,0.0957,0.0176,0.0254,0.002,0.0645,0.0098,0.1348,0.002,0.041,0.0098,0.0645,0.0332,0.1895,0.0332,0.0332],[0.0074,0.0074,0.0368,0.0074,0.1544,0.0074,0.0074,0.0074,0.0368,0.0074,0.1544,0.0074,0.0074,0.0074,0.125,0.0956,0.0368,0.0368,0.0074,0.0074,0.0956,0.0368,0.0956,0.0074],[0.0076,0.0379,0.0076,0.0076,0.0379,0.0076,0.0076,0.0379,0.0076,0.1288,0.0076,0.0076,0.0076,0.0076,0.0076,0.0985,0.0682,0.0379,0.0076,0.0985,0.0076,0.25,0.0379,0.0682]]},{"uni":[0.0006,0.0042,0.0134,0.0033,0.0074,0.0052,0.0175,0.0542,0.1976,0.2682,0.0345,0.012,0.0088,0.0217,0.0519,0.045,0.0139,0.0019,0.0143,0.0368,0.0771,0.0991,0.0084,0.0029],"bi":[[0.0357,0.0357,0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.0167,0.15,0.0167,0.0833,0.0167,0.0167,0.0167,0.2167,0.0167,0.0833,0.0167,0.0167,0.0167,0.0167,0.0167,0.0833,0.0167,0.0167,0.0167,0.0833,0.0167,0.0167,0.0167,0.0167],[0.0357,0.0071,0.2929,0.0071,0.0357,0.0071,0.0071,0.0071,0.15,0.0357,0.0071,0.0071,0.0071,0.0643,0.15,0.0357,0.0357,0.0071,0.0071,0.0071,0.0643,0.0071,0.0071,0.0071],[0.0192,0.0192,0.0962,0.25,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0192,0.0962,0.0192,0.0962],[0.0114,0.0114,0.1023,0.0114,0.1477,0.0114,0.0114,0.0114,0.1023,0.0114,0.0568,0.0114,0.0114,0.0114,0.1477,0.0568,0.0568,0.0114,0.0114,0.0114,0.1477,0.0114,0.0114,0.0114],[0.0147,0.0147,0.0147,0.0147,0.0147,0.4265,0.0147,0.0147,0.0147,0.0147,0.0147,0.0735,0.0147,0.0147,0.0147,0.0147,0.0147,0.0147,0.0147,0.0147,0.0147,0.1912,0.0147,0.0147],[0.006,0.006,0.006,0.006,0.006,0.006,0.2917,0.0298,0.1488,0.0536,0.006,0.006,0.0774,0.006,0.006,0.0298,0.006,0.006,0.0536,0.0298,0.1726,0.0298,0.006,0.006],[0.0021,0.0187,0.0021,0.0021,0.0021,0.0021,0.0104,0.2938,0.0437,0.2521,0.0021,0.0021,0.0104,0.0354,0.0104,0.0437,0.0021,0.0021,0.0021,0.0938,0.0271,0.1354,0.0021,0.0021],[0.0006,0.0006,0.0099,0.0006,0.0029,0.0006,0.0122,0.0168,0.6015,0.1189,0.0377,0.0099,0.0052,0.0006,0.0447,0.0168,0.0052,0.0006,0.0145,0.0052,0.0748,0.0191,0.0006,0.0006],[0.0004,0.0022,0.0039,0.0022,0.0004,0.0022,0.0039,0.0521,0.0779,0.6545,0.0125,0.0108,0.0022,0.0142,0.0039,0.0176,0.0039,0.0022,0.009,0.0176,0.0176,0.0848,0.0039,0.0004],[0.0032,0.0032,0.0032,0.0032,0.0032,0.0032,0.0032,0.0032,0.237,0.0162,0.3929,0.0292,0.0032,0.0032,0.0812,0.0162,0.0422,0.0032,0.0032,0.0292,0.0682,0.0032,0.0422,0.0032],[0.0078,0.0078,0.0078,0.0078,0.0078,0.0078,0.0078,0.0078,0.1016,0.2578,0.0078,0.3516,0.0078,0.0078,0.0078,0.0703,0.0078,0.0078,0.0078,0.0078,0.0078,0.0391,0.0078,0.0391],[0.0104,0.0104,0.0104,0.0104,0.0104,0.0104,0.0938,0.0104,0.0938,0.1354,0.0104,0.0104,0.1354,0.0104,0.0938,0.0938,0.0104,0.0104,0.0521,0.0104,0.0521,0.0521,0.0521,0.0104],[0.0048,0.0048,0.024,0.0048,0.0048,0.0048,0.0048,0.1971,0.0048,0.0817,0.0048,0.0048,0.0048,0.1779,0.0048,0.101,0.024,0.024,0.0048,0.1394,0.0817,0.0625,0.024,0.0048],[0.0021,0.0021,0.036,0.0021,0.0106,0.0021,0.0191,0.0021,0.1716,0.036,0.036,0.0021,0.0191,0.0021,0.2733,0.053,0.0614,0.0021,0.0191,0.0191,0.1547,0.053,0.0191,0.0021],[0.0024,0.0024,0.0024,0.0024,0.0121,0.0024,0.0218,0.0218,0.0704,0.1675,0.0218,0.0121,0.0121,0.051,0.0607,0.1966,0.0218,0.0121,0.0024,0.0704,0.0413,0.1772,0.0121,0.0024],[0.0069,0.0069,0.0069,0.0069,0.0625,0.0069,0.0069,0.0069,0.0347,0.0069,0.1736,0.0069,0.0069,0.0625,0.1181,0.0625,0.1181,0.0347,0.0069,0.0069,0.0625,0.0903,0.0903,0.0069],[0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.125,0.025,0.025,0.025,0.025,0.025,0.225,0.025,0.025],[0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0903,0.0069,0.2014,0.0625,0.0069,0.0069,0.0903,0.0069,0.0903,0.0069,0.0069,0.0069,0.2014,0.0347,0.1181,0.0069,0.0069,0.0069],[0.0029,0.0147,0.0029,0.0029,0.0029,0.0029,0.0147,0.1206,0.0382,0.1676,0.0029,0.0029,0.0029,0.1206,0.0265,0.0618,0.0147,0.0029,0.0029,0.1912,0.0265,0.1559,0.0147,0.0029],[0.0014,0.0014,0.0246,0.0014,0.0072,0.0014,0.0303,0.0072,0.198,0.0188,0.013,0.0014,0.0188,0.013,0.146,0.0592,0.0072,0.0014,0.0246,0.013,0.2847,0.1113,0.013,0.0014],[0.0011,0.0102,0.0011,0.0102,0.0102,0.0057,0.0057,0.0781,0.0328,0.2455,0.0102,0.0057,0.0011,0.0147,0.0147,0.0735,0.0147,0.0011,0.0192,0.069,0.0735,0.2952,0.0057,0.0011],[0.0104,0.0104,0.0104,0.0104,0.1354,0.0521,0.0521,0.0104,0.0521,0.0521,0.1354,0.0104,0.0104,0.0104,0.0104,0.0521,0.0521,0.0104,0.0104,0.0104,0.1354,0.0938,0.0521,0.0104],[0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1875,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.2708]]},{"uni":[0.0023,0.0044,0.08,0.0158,0.404,0.0334,0.0003,0.0065,0.0634,0.0437,0.0562,0.0065,0.0003,0.0054,0.0458,0.0417,0.0562,0.0106,0.0003,0.0044,0.0272,0.0241,0.0634,0.0044],"bi":[[0.1786,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357],[0.025,0.025,0.025,0.225,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.025,0.125,0.025,0.025,0.025],[0.0152,0.003,0.503,0.003,0.0884,0.003,0.003,0.003,0.0518,0.003,0.0152,0.003,0.003,0.003,0.1616,0.0152,0.0396,0.003,0.003,0.003,0.0396,0.003,0.0274,0.003],[0.0119,0.0595,0.0119,0.1548,0.1071,0.0595,0.0119,0.0119,0.0119,0.0119,0.0119,0.0119,0.0119,0.0119,0.1071,0.25,0.0119,0.0119,0.0119,0.0119,0.0119,0.0595,0.0119,0.0119],[0.0006,0.0006,0.0161,0.0006,0.7403,0.0135,0.0006,0.0006,0.0032,0.0161,0.0393,0.0032,0.0006,0.0032,0.0161,0.0238,0.047,0.011,0.0006,0.0006,0.0058,0.0032,0.0445,0.0084],[0.0069,0.0069,0.0069,0.0069,0.0625,0.6181,0.0069,0.0069,0.0069,0.0069,0.0069,0.0625,0.0069,0.0069,0.0069,0.0625,0.0625,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069],[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.1042,0.1042,0.0208,0.0208,0.0208,0.0208,0.1042,0.1042,0.1042,0.0208,0.0208],[0.0038,0.0038,0.0492,0.0189,0.0038,0.0038,0.0038,0.0038,0.4432,0.0795,0.125,0.0038,0.0038,0.0038,0.0341,0.0189,0.0644,0.0038,0.0038,0.0038,0.0644,0.0189,0.0341,0.0038],[0.0052,0.0052,0.0052,0.0052,0.0052,0.0469,0.0052,0.0469,0.1927,0.2552,0.0469,0.026,0.0052,0.0052,0.026,0.0469,0.026,0.0469,0.0052,0.0052,0.0677,0.0677,0.026,0.026],[0.0042,0.0042,0.0208,0.0042,0.2542,0.0042,0.0042,0.0042,0.1042,0.0542,0.1375,0.0042,0.0042,0.0042,0.0042,0.0208,0.1375,0.0042,0.0042,0.0208,0.0208,0.0042,0.1708,0.0042],[0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.1042,0.1042,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.1042,0.0208],[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.1136,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.1136,0.0227,0.0227,0.0227,0.2045,0.0227,0.1136,0.0227,0.0227],[0.005,0.025,0.185,0.045,0.125,0.005,0.005,0.005,0.065,0.025,0.065,0.005,0.005,0.005,0.245,0.025,0.025,0.005,0.005,0.005,0.085,0.005,0.025,0.005],[0.0054,0.0054,0.0489,0.1141,0.2446,0.0054,0.0054,0.0272,0.0054,0.0707,0.0054,0.0054,0.0054,0.0489,0.0272,0.1359,0.0489,0.0707,0.0054,0.0054,0.0054,0.0707,0.0272,0.0054],[0.0042,0.0208,0.1208,0.0042,0.3542,0.0375,0.0042,0.0042,0.0708,0.0042,0.0708,0.0208,0.0042,0.0042,0.0042,0.0042,0.0542,0.0042,0.0042,0.0042,0.0542,0.0542,0.0875,0.0042],[0.0156,0.0781,0.0156,0.0156,0.3906,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.2031,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156,0.0156],[0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417,0.0417],[0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.025,0.025,0.025,0.025,0.225,0.025,0.025,0.025,0.025,0.025,0.025,0.125,0.025],[0.0083,0.0083,0.175,0.0083,0.175,0.0083,0.0083,0.0083,0.0083,0.075,0.075,0.0083,0.0083,0.0417,0.075,0.0417,0.075,0.0083,0.0083,0.0083,0.075,0.0417,0.0417,0.0083],[0.0086,0.0086,0.0086,0.0086,0.1466,0.0086,0.0086,0.0086,0.0431,0.1466,0.0431,0.0431,0.0086,0.0086,0.0086,0.0776,0.0431,0.0086,0.0086,0.0086,0.0776,0.181,0.0776,0.0086],[0.0037,0.0037,0.0336,0.0037,0.2127,0.0037,0.0037,0.0336,0.0485,0.0187,0.1231,0.0037,0.0037,0.0037,0.0634,0.0187,0.1231,0.0037,0.0037,0.0037,0.0037,0.0336,0.2425,0.0037],[0.025,0.025,0.025,0.225,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.025,0.025,0.025,0.025,0.125,0.025,0.025,0.025,0.025,0.025,0.025,0.025,0.025]]},{"uni":[0.0163,0.1126,0.0382,0.2793,0.0169,0.0319,0.0076,0.0446,0.0186,0.0768,0.0013,0.0076,0.0088,0.0376,0.0336,0.089,0.0036,0.0099,0.0094,0.0226,0.0255,0.0861,0.003,0.0192],"bi":[[0.3516,0.1016,0.0703,0.0078,0.0078,0.0078,0.1016,0.0078,0.0391,0.0078,0.0078,0.0078,0.0391,0.0078,0.0703,0.0391,0.0078,0.0078,0.0391,0.0078,0.0391,0.0078,0.0078,0.0078],[0.0217,0.6237,0.0013,0.1849,0.0013,0.0013,0.0013,0.0319,0.0013,0.0064,0.0013,0.0013,0.0013,0.0217,0.0064,0.0166,0.0013,0.0013,0.0064,0.0319,0.0064,0.0268,0.0013,0.0013],[0.0179,0.0179,0.4464,0.2036,0.0321,0.0321,0.0036,0.0036,0.0036,0.0321,0.0036,0.0036,0.0179,0.0036,0.075,0.0179,0.0179,0.0036,0.0036,0.0036,0.0321,0.0179,0.0036,0.0036],[0.0005,0.0603,0.0314,0.7098,0.0108,0.0294,0.0005,0.0088,0.0005,0.0438,0.0026,0.0005,0.0005,0.0088,0.0046,0.0335,0.0005,0.0026,0.0005,0.0046,0.0046,0.0376,0.0005,0.0026],[0.0074,0.0074,0.0368,0.1838,0.3015,0.0662,0.0074,0.0074,0.0074,0.0368,0.0074,0.0074,0.0074,0.0368,0.0368,0.0662,0.0368,0.0074,0.0074,0.0368,0.0074,0.0074,0.0074,0.0662],[0.0041,0.0041,0.0369,0.2828,0.0369,0.4303,0.0041,0.0041,0.0205,0.0533,0.0041,0.0205,0.0041,0.0041,0.0041,0.0205,0.0041,0.0205,0.0041,0.0041,0.0041,0.0205,0.0041,0.0041],[0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.2763,0.0132,0.0658,0.0132,0.0132,0.0132,0.1711,0.0132,0.0132,0.0132,0.0132,0.0132,0.2237,0.0132,0.0132,0.0132,0.0132,0.0132],[0.0031,0.0781,0.0156,0.0031,0.0031,0.0031,0.0031,0.4156,0.0031,0.0781,0.0031,0.0031,0.0031,0.1906,0.0031,0.0406,0.0031,0.0031,0.0031,0.0906,0.0031,0.0406,0.0031,0.0031],[0.0338,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.277,0.1149,0.0068,0.0068,0.0068,0.0068,0.1959,0.0608,0.0068,0.0068,0.0068,0.0068,0.1149,0.0608,0.0338,0.0068],[0.0018,0.0234,0.0018,0.1457,0.0018,0.0162,0.0018,0.0306,0.009,0.3615,0.0018,0.0162,0.009,0.0162,0.009,0.0881,0.0018,0.009,0.0018,0.0162,0.0234,0.196,0.0018,0.0162],[0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.0312,0.1562,0.1562,0.0312],[0.0132,0.0132,0.0132,0.0658,0.0658,0.0132,0.0132,0.0132,0.0132,0.0658,0.0132,0.1184,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0132,0.0658,0.0132,0.3816],[0.1071,0.0119,0.0595,0.0595,0.0119,0.0119,0.0595,0.0119,0.0119,0.0119,0.0119,0.0119,0.0595,0.0119,0.1548,0.0119,0.0119,0.0119,0.25,0.0595,0.0119,0.0119,0.0119,0.0119],[0.0321,0.075,0.0036,0.0179,0.0179,0.0036,0.0036,0.1893,0.0036,0.0179,0.0036,0.0036,0.0036,0.2893,0.0036,0.1179,0.0036,0.0036,0.0036,0.1036,0.0036,0.0893,0.0036,0.0036],[0.0357,0.0198,0.131,0.0357,0.0198,0.0198,0.004,0.0198,0.0675,0.004,0.004,0.004,0.0357,0.0198,0.2579,0.0833,0.0198,0.004,0.0198,0.004,0.1786,0.004,0.004,0.004],[0.0144,0.0337,0.0144,0.0849,0.0208,0.0144,0.0016,0.0208,0.008,0.1106,0.0016,0.008,0.008,0.0272,0.0401,0.3542,0.0144,0.0208,0.0016,0.008,0.008,0.1747,0.0016,0.008],[0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.0208,0.1042,0.1042,0.0208,0.0208,0.0208,0.0208,0.0208,0.0208,0.1042,0.0208,0.0208,0.0208,0.1042,0.1042,0.0208,0.0208],[0.0109,0.0109,0.0109,0.0109,0.0109,0.0543,0.0109,0.0109,0.0109,0.0109,0.0109,0.0109,0.0109,0.0109,0.0109,0.1848,0.0109,0.2717,0.0109,0.0109,0.0109,0.0543,0.0543,0.1848],[0.0568,0.0568,0.0114,0.0114,0.0114,0.0114,0.1932,0.0114,0.0114,0.0114,0.0114,0.0114,0.2386,0.0114,0.0114,0.0114,0.0114,0.0114,0.1932,0.0568,0.0114,0.0114,0.0114,0.0114],[0.0056,0.1389,0.0278,0.0278,0.0056,0.0056,0.0056,0.1389,0.0056,0.05,0.0056,0.0056,0.0056,0.2278,0.0056,0.0278,0.0056,0.0056,0.0056,0.1389,0.0056,0.1389,0.0056,0.0056],[0.025,0.005,0.025,0.025,0.005,0.005,0.005,0.005,0.185,0.005,0.025,0.005,0.005,0.005,0.225,0.065,0.005,0.005,0.005,0.065,0.225,0.025,0.045,0.005],[0.0016,0.0343,0.0016,0.1454,0.0082,0.0082,0.0016,0.0343,0.0147,0.152,0.0016,0.0016,0.0016,0.0278,0.0147,0.1977,0.0016,0.0082,0.0016,0.0147,0.0212,0.2827,0.0016,0.0212],[0.0227,0.0227,0.0227,0.0227,0.2045,0.1136,0.0227,0.0227,0.1136,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.0227,0.1136,0.0227,0.0227],[0.0064,0.0064,0.0064,0.0064,0.0321,0.0833,0.0064,0.0064,0.0064,0.0064,0.0064,0.1859,0.0064,0.0064,0.0064,0.0833,0.0064,0.109,0.0064,0.0064,0.0321,0.0577,0.0064,0.3141]]}]};
+  const BENCH = {"n_images":156,"n_tokens_per_image":64,"alphabet_size":24,"raw_uniform_bpt":4.585,"zlib9_mean_bpt":6.0385,"local_only_mean_bpt":3.2023,"global_kn_mean_bpt":2.957,"hierarchical_6pot_kn_mean_bpt":2.9569,"compression_ratio_vs_raw":1.551,"win_rate_vs_zlib9_pct":100.0,"human_art_p10_bpt":2.2,"human_art_p50_bpt":2.954,"human_art_p90_bpt":3.694};
+  const PRESETS = [{"id":"M1","name":"Fjord \u2283 Sumi-e Rain","sub":"W5 Mist Host \u00b7 W4 Wet Ink Nested","medium":"fusion","hostW":[0.04,0.12,0.1,0.08,0.96,0.08],"nestW":[0.08,0.1,0.08,0.95,0.1,0.25],"nestAmt":0.72,"mode":"pocket","scale":3,"visR":0.8,"stock":0.05,"subPeak":-0.2,"handmade":0.75,"seed":3201},{"id":"M2","name":"Tempest \u2283 Amber Glow","sub":"W3 Turner Sea \u00b7 W6 Warm Impasto","medium":"fusion","hostW":[0.05,0.08,0.95,0.06,0.1,0.35],"nestW":[0.18,0.1,0.08,0.22,0.08,0.96],"nestAmt":0.78,"mode":"unified","scale":3,"visR":0.85,"stock":0.04,"subPeak":0.35,"handmade":0.82,"seed":3202},{"id":"M3","name":"Poppies \u2283 Bioluminescence","sub":"W2 Morandi Still Life \u00b7 W1 Flora","medium":"fusion","hostW":[0.15,0.95,0.1,0.12,0.15,0.08],"nestW":[0.95,0.1,0.1,0.4,0.05,0.3],"nestAmt":0.74,"mode":"pocket","scale":3,"visR":0.82,"stock":0.05,"subPeak":0.25,"handmade":0.78,"seed":3203},{"id":"M4","name":"Organic Oil Pure (No Neural)","sub":"100% Procedural Multi-Bristle Landscape","medium":"painterly","hostW":[0.1,0.45,0.72,0.35,0.85,0.55],"nestW":[0.2,0.3,0.25,0.8,0.2,0.85],"nestAmt":0.8,"mode":"unified","scale":3,"visR":0.78,"stock":0.04,"subPeak":0.2,"handmade":0.88,"seed":3204},{"id":"M5","name":"Crane \u2283 Twilight Archipelago","sub":"W4 Sumi-e Host \u00b7 W6 Sunset Glaze","medium":"fusion","hostW":[0.05,0.15,0.12,0.92,0.22,0.42],"nestW":[0.1,0.15,0.2,0.3,0.15,0.92],"nestAmt":0.68,"mode":"pocket","scale":2,"visR":0.76,"stock":0.06,"subPeak":-0.1,"handmade":0.85,"seed":3205},{"id":"M6","name":"\u23cf Total Stock Collapse","sub":"Rank-1 Generic Beige Homogeneity","medium":"fusion","hostW":[0.3,0.3,0.3,0.3,0.3,0.3],"nestW":[0.05,0.05,0.05,0.05,0.05,0.05],"nestAmt":0.05,"mode":"flat","scale":2,"visR":0.02,"stock":0.98,"subPeak":0.0,"handmade":0.02,"seed":3206}];
+
+  const state = {
+    medium: PRESETS[0].medium,
+    hostW: [...PRESETS[0].hostW],
+    nestW: [...PRESETS[0].nestW],
+    nestAmt: PRESETS[0].nestAmt,
+    mode: PRESETS[0].mode,
+    scale: PRESETS[0].scale,
+    visR: PRESETS[0].visR,
+    stock: PRESETS[0].stock,
+    subPeak: PRESETS[0].subPeak,
+    handmade: PRESETS[0].handmade,
+    seed: PRESETS[0].seed,
+    activePreset: 0,
+    prevNonStock: null,
+    totalStockOn: false,
+    evolving: false,
+    phase: 0,
+    evoTick: 0,
+    evoVis: 0.30,
+    evoSub: 0.20,
+    evoHm: 0.25,
+    evoSpeed: 1.0,
+    evoTarget: "orbit",
+    evoMut: "smooth",
+    brushEnabled: true,
+    userStrokes: [],
+  };
+
+  // Preload 6 neural worlds cleanly with CORS for SAVE PNG!
+  const worldImgs = new Array(6).fill(null);
+  let loadedCount = 0;
+  WORLDS.forEach((w, k) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      worldImgs[k] = img;
+      loadedCount++;
+      document.getElementById("loadStat").textContent = loadedCount === 6 ? "6/6 Neural Worlds Ready" : `Loaded ${loadedCount}/6 worlds...`;
+      renderCanvas();
+    };
+    img.onerror = () => {
+      document.getElementById("loadStat").textContent = "Offline — Painterly Engine Active";
+    };
+    img.src = ASSET_BASE + w.img_rel;
+  });
+
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function decodeDualCodec(weights, visR, stock, seed) {
+    const A = CODEC.A, beta = CODEC.beta, aFloor = CODEC.alpha_floor, tau = CODEC.tau;
+    const rng = mulberry32(seed | 0);
+    let wsum = weights.reduce((a, b) => a + Math.max(0, b), 0);
+    const w = wsum > 1e-8 ? weights.map(v => Math.max(0, v) / wsum) : weights.map(() => 1 / weights.length);
+
+    const pkU = new Float64Array(A);
+    const pkB = Array.from({length: A}, () => new Float64Array(A));
+    for (let k = 0; k < w.length; k++) {
+      if (w[k] <= 1e-6) continue;
+      const cu = CODEC.communities[k].uni, cb = CODEC.communities[k].bi;
+      for (let i = 0; i < A; i++) {
+        pkU[i] += w[k] * cu[i];
+        for (let j = 0; j < A; j++) pkB[i][j] += w[k] * cb[i][j];
+      }
+    }
+
+    const temp = Math.max(0.16, 0.36 + 0.34 * visR - 0.30 * stock);
+    const locU = new Float64Array(A).fill(0.35);
+    const locB = Array.from({length: A}, () => new Float64Array(A).fill(0.35));
+    const seq = [];
+    let ll = Math.log2(w.length);
+    const feats = [];
+
+    for (let t = 0; t < 64; t++) {
+      const wa = aFloor + (1 - aFloor) * Math.exp(-t / tau);
+      const pTrue = new Float64Array(A);
+      let sLocU = 0; for (let i = 0; i < A; i++) sLocU += locU[i];
+      let sLocB = 0; const prev = t > 0 ? seq[t - 1] : 0;
+      if (t > 0) for (let i = 0; i < A; i++) sLocB += locB[prev][i];
+
+      let pSum = 0;
+      for (let i = 0; i < A; i++) {
+        let pg, pk, pl;
+        if (t === 0) { pg = CODEC.global_uni[i]; pk = pkU[i]; pl = locU[i] / sLocU; }
+        else {
+          pg = 0.72 * CODEC.global_bi[prev][i] + 0.28 * CODEC.global_uni[i];
+          pk = 0.72 * pkB[prev][i] + 0.28 * pkU[i];
+          pl = 0.65 * (locB[prev][i] / sLocB) + 0.35 * (locU[i] / sLocU);
+        }
+        const v = Math.max(1e-9, wa * (beta * pk + (1 - beta) * pg) + (1 - wa) * pl);
+        pTrue[i] = v; pSum += v;
+      }
+      for (let i = 0; i < A; i++) pTrue[i] /= pSum;
+
+      let maxL = -1e9; const lgs = new Float64Array(A);
+      for (let i = 0; i < A; i++) { lgs[i] = Math.log(pTrue[i]) / temp; if (lgs[i] > maxL) maxL = lgs[i]; }
+      let eSum = 0; const ps = new Float64Array(A);
+      for (let i = 0; i < A; i++) { ps[i] = Math.exp(lgs[i] - maxL); eSum += ps[i]; }
+      let tok = 0;
+      if (stock > 0.88) {
+        let best = -1; for (let i = 0; i < A; i++) if (ps[i] > best) { best = ps[i]; tok = i; }
+      } else {
+        let u = rng() * eSum, acc = 0;
+        for (let i = 0; i < A; i++) { acc += ps[i]; if (acc >= u) { tok = i; break; } }
+      }
+      seq.push(tok);
+      ll += -Math.log2(Math.max(1e-9, pTrue[tok]));
+      locU[tok] += 1; if (t > 0) locB[prev][tok] += 1;
+      const ob = Math.floor(tok / 6), tb = Math.floor((tok % 6) / 2), cb2 = tok % 2;
+      feats.push([ob === 0 ? 1 : 0, ob === 1 ? 1 : 0, ob === 2 ? 1 : 0, ob === 3 ? 1 : 0, tb / 2, cb2]);
+    }
+
+    const D = 6, mean = new Float64Array(D);
+    for (const f of feats) for (let d = 0; d < D; d++) mean[d] += f[d] / 64;
+    const cov = Array.from({length: D}, () => new Float64Array(D));
+    for (const f of feats) for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a][b] += (f[a] - mean[a]) * (f[b] - mean[b]) / 63;
+    let tr = 0, fr = 0;
+    for (let a = 0; a < D; a++) { tr += cov[a][a]; for (let b = 0; b < D; b++) fr += cov[a][b] * cov[a][b]; }
+    const dEff = fr < 1e-10 ? 1.0 : Math.min(6.0, Math.max(1.0, (tr * tr) / fr));
+    return { seq, bpt: ll / 64, dEff };
+  }
+
+  const canvas = document.getElementById("paintCanvas");
+  const ctx = canvas.getContext("2d");
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const normW = arr => {
+    const s = arr.reduce((a, b) => a + Math.max(0, b), 0);
+    return s > 1e-8 ? arr.map(v => Math.max(0, v) / s) : arr.map(() => 1 / arr.length);
+  };
+  const blendRGB = (weights, key) => {
+    const out = [0, 0, 0];
+    for (let k = 0; k < 6; k++) for (let c = 0; c < 3; c++) out[c] += weights[k] * WORLDS[k][key][c];
+    return out.map(v => Math.round(clamp(v, 0, 255)));
+  };
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${clamp(a, 0, 1).toFixed(3)})`;
+
+  // True tapered multi-bristle impasto oil / wet ink curved brushstroke (zero blunt square ends!)
+  function paintBristleStroke(x0, y0, len, ang, curv, width, col, alpha, bristles, dryTooth, rng) {
+    ctx.lineCap = "round";
+    for (let b = 0; b < bristles; b++) {
+      const f = (b / Math.max(1, bristles - 1)) - 0.5;
+      const taper = 1.0 - 1.65 * Math.abs(f); // feathered outer bristles!
+      const lenB = len * (0.72 + 0.36 * (1.0 - Math.abs(f)) + (rng() - 0.5) * 0.22);
+      const startOff = (rng() - 0.5) * len * 0.14;
+      const sx = x0 + Math.cos(ang) * startOff, sy = y0 + Math.sin(ang) * startOff;
+      const mx = sx + Math.cos(ang) * lenB * 0.5 - Math.sin(ang) * curv;
+      const my = sy + Math.sin(ang) * lenB * 0.5 + Math.cos(ang) * curv;
+      const ex = sx + Math.cos(ang) * lenB;
+      const ey = sy + Math.sin(ang) * lenB;
+      const off = f * width;
+      const nx = -Math.sin(ang) * off, ny = Math.cos(ang) * off;
+      const shade = 1.0 + f * 0.24;
+      const bc = col.map(v => Math.round(clamp(v * shade, 0, 255)));
+      const aB = alpha * Math.max(0.15, taper) * (1.0 - dryTooth * 0.40 * rng());
+      ctx.strokeStyle = rgba(bc, aB);
+      ctx.lineWidth = Math.max(0.7, (width / bristles) * (1.15 - 0.35 * dryTooth));
+      ctx.beginPath();
+      ctx.moveTo(sx + nx, sy + ny);
+      ctx.quadraticCurveTo(mx + nx * 1.15, my + ny * 1.15, ex + nx * (1.0 + 0.28 * dryTooth), ey + ny * (1.0 + 0.28 * dryTooth));
+      ctx.stroke();
+    }
+  }
+
+  // Pure organic non-geometric painterly landscape & botanical engine (ZERO rectangles/circles!)
+  function renderOrganicPainterlyBase(hw, rng, decH) {
+    const W = canvas.width, H = canvas.height;
+    const hiC = blendRGB(hw, "hi_rgb");
+    const midC = blendRGB(hw, "mean_rgb");
+    const loC = blendRGB(hw, "lo_rgb");
+
+    // 1. Atmospheric twilight/mist sky & reflection wash
+    const g = ctx.createLinearGradient(0, 0, W * 0.25, H);
+    g.addColorStop(0.0, rgba(loC, 1));
+    g.addColorStop(0.46, rgba(hiC, 1));
+    g.addColorStop(0.62, rgba(midC, 1));
+    g.addColorStop(1.0, rgba(loC.map(v => Math.round(v * 0.78)), 1));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Wet-on-wet watercolor / atmospheric cloud blooms (soft radial translucent washes)
+    const nBlooms = Math.round(28 + 36 * state.visR);
+    for (let i = 0; i < nBlooms; i++) {
+      const bx = rng() * W + Math.sin(state.phase * 0.4 + i) * 16;
+      const by = rng() * H * 0.75;
+      const br = 45 + rng() * 125;
+      const col = i % 2 === 0 ? hiC : midC;
+      const rg = ctx.createRadialGradient(bx, by, 4, bx, by, br);
+      rg.addColorStop(0, rgba(col, 0.22 + 0.14 * state.visR));
+      rg.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3. Organic layered mountain/coastal silhouettes & mirror reflection (zero straight boxes!)
+    const hor = H * (0.56 + 0.06 * Math.sin(state.phase * 0.25));
+    for (let layer = 0; layer < 3; layer++) {
+      const baseY = hor - (2 - layer) * 28;
+      const amp = 26 + (2 - layer) * 22 * (0.7 + 0.5 * state.visR);
+      const col = layer === 2 ? loC : midC.map((v, c) => Math.round(0.55 * loC[c] + 0.45 * v));
+      ctx.fillStyle = rgba(col, 0.42 + layer * 0.22);
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 6) {
+        const xn = x / W;
+        const tok = decH.seq[Math.floor(xn * 15) % 64];
+        const y = baseY - amp * (
+          0.50 * Math.sin(xn * (4.2 + layer * 1.3) + state.seed * 0.01 + layer)
+          + 0.32 * Math.cos(xn * (9.5 + layer * 2.1) + (tok % 6) * 0.2)
+          + 0.18 * Math.sin(xn * 21.0 + state.phase * 0.18)
+        );
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+
+    // 4. Organic wind-bent botanical / reed branches rising from foreground edge
+    const nStems = Math.round(5 + 10 * (hw[1] + hw[3] + 0.3 * state.visR));
+    for (let s = 0; s < nStems; s++) {
+      let sx = W * (0.06 + 0.88 * rng());
+      let sy = H + 8;
+      let ang = -Math.PI / 2 + (rng() - 0.5) * 0.42 + 0.15 * Math.sin(state.phase * 0.6 + s);
+      let segLen = 28 + rng() * 30;
+      let lw = 3.5 + rng() * 3.5;
+      for (let step = 0; step < 7; step++) {
+        const nx = sx + Math.cos(ang) * segLen;
+        const ny = sy + Math.sin(ang) * segLen;
+        ctx.strokeStyle = rgba(loC, 0.68 - step * 0.06);
+        ctx.lineWidth = Math.max(0.8, lw);
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(nx, ny); ctx.stroke();
+        // Delicate blossom/leaf dab on upper twigs
+        if (step >= 3 && rng() < 0.65) {
+          paintBristleStroke(nx, ny, 14 + rng() * 14, ang + (rng() - 0.5) * 1.1, (rng() - 0.5) * 8, 7, hiC, 0.45, 5, state.handmade, rng);
+        }
+        sx = nx; sy = ny;
+        ang += (rng() - 0.46) * (0.28 + 0.18 * state.handmade);
+        segLen *= 0.84; lw *= 0.78;
+      }
+    }
+
+    // 5. Shimmering water reflection strokes below horizon
+    for (let i = 0; i < 85; i++) {
+      const rx = rng() * W, ry = hor + rng() * (H - hor);
+      paintBristleStroke(rx, ry, 28 + rng() * 68, (rng() - 0.5) * 0.08, (rng() - 0.5) * 4, 4 + rng() * 5, i % 3 === 0 ? hiC : midC, 0.24, 5, state.handmade, rng);
+    }
+  }
+
+  function setNeedle(id, frac) {
+    const deg = -48 + clamp(frac, 0, 1) * 96;
+    document.getElementById(id).style.transform = `rotate(${deg.toFixed(1)}deg)`;
+  }
+
+  function renderCanvas() {
+    const W = canvas.width, H = canvas.height;
+    const decH = decodeDualCodec(state.hostW, state.visR, state.stock, state.seed);
+    const decN = decodeDualCodec(state.nestW, state.visR, state.stock, state.seed + 77);
+    const rng = mulberry32(state.seed + 19);
+    const hw = normW(state.hostW);
+    const nw = normW(state.nestW);
+
+    // Rank-1 Total Stock Collapse!
+    if (state.stock > 0.85) {
+      ctx.fillStyle = "#dad6ce"; ctx.fillRect(0, 0, W, H);
+      const step = W / 6;
+      ctx.strokeStyle = "rgba(160,156,148,0.65)"; ctx.lineWidth = 2;
+      for (let i = 1; i < 6; i++) {
+        ctx.beginPath(); ctx.moveTo(step, i * step); ctx.lineTo(W - step, i * step); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(i * step, step); ctx.lineTo(i * step, W - step); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(202,198,190,0.85)";
+      for (let r = 1; r < 5; r++) for (let c = 1; c < 5; c++) ctx.fillRect(c * step + 10, r * step + 10, step - 20, step - 20);
+      updateMeters(decH, true);
+      return;
+    }
+
+    // 1. RENDER A · HOST BASE MEDIUM (Neural Worlds Fusion OR Pure Organic Painterly!)
+    const useNeural = (state.medium !== "painterly") && (loadedCount > 0);
+    if (useNeural) {
+      ctx.save();
+      // Live atmospheric contrast / saturation / warm-cool filter from steering dials!
+      const satPct = Math.round(clamp(70 + 75 * state.visR - 55 * state.stock, 25, 175));
+      const conPct = Math.round(clamp(100 + 34 * state.subPeak, 72, 145));
+      const briPct = Math.round(clamp(100 - 10 * state.subPeak + 8 * hw[4], 80, 118));
+      ctx.filter = `saturate(${satPct}%) contrast(${conPct}%) brightness(${briPct}%)`;
+      ctx.fillStyle = "#181a17"; ctx.fillRect(0, 0, W, H);
+
+      // Composite all active neural worlds seamlessly (subtle slow breath pan when Evolving!)
+      const panX = Math.sin(state.phase * 0.45) * 10 * state.visR;
+      const panY = Math.cos(state.phase * 0.35) * 8 * state.visR;
+      const zoom = 1.04 + 0.03 * Math.sin(state.phase * 0.3);
+      let drawnAny = false;
+      // Sort worlds by weight descending so dominant Host sets ground, secondary glazes cleanly over it!
+      const order = [0, 1, 2, 3, 4, 5].sort((a, b) => hw[b] - hw[a]);
+      for (const k of order) {
+        if (!worldImgs[k] || hw[k] < 0.025) continue;
+        ctx.globalAlpha = drawnAny ? clamp(hw[k] * 1.15, 0.04, 0.85) : 1.0;
+        ctx.globalCompositeOperation = drawnAny ? (k === 0 || k === 5 ? "screen" : "source-over") : "source-over";
+        if (ctx.globalCompositeOperation === "screen") ctx.globalAlpha *= 0.52;
+        const dw = W * zoom, dh = H * zoom;
+        const dx = (W - dw) / 2 + panX * (k % 2 === 0 ? 1 : -1);
+        const dy = (H - dh) / 2 + panY * (k % 3 === 0 ? 1 : -1);
+        ctx.drawImage(worldImgs[k], dx, dy, dw, dh);
+        drawnAny = true;
+      }
+      ctx.restore();
+
+      // Subtractive atmospheric mist veil when SUBTRACT dial is pushed negative!
+      if (state.subPeak < -0.15) {
+        const mistA = (-state.subPeak - 0.15) * 0.42;
+        const mg = ctx.createRadialGradient(W * 0.5, H * 0.45, W * 0.12, W * 0.5, H * 0.5, W * 0.72);
+        mg.addColorStop(0, `rgba(240,236,226,${(mistA * 0.35).toFixed(3)})`);
+        mg.addColorStop(1, `rgba(235,230,220,${mistA.toFixed(3)})`);
+        ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+      }
+    } else {
+      renderOrganicPainterlyBase(hw, rng, decH);
+    }
+
+    // 2. RENDER B · NEST ORGANIC MULTI-BRISTLE IMPASTO / WET INK INSIDE NOVOZHILOV STRUCTURAL POCKETS!
+    if (state.medium !== "neural" && state.nestAmt > 0.04) {
+      // Compute blended 16x16 Novozhilov pocket feedback-cost map of active Host worlds!
+      const pock16 = Array.from({length: 16}, () => new Float32Array(16));
+      for (let k = 0; k < 6; k++) {
+        const pk = WORLDS[k].pocket_cost_16;
+        for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) pock16[r][c] += hw[k] * pk[r][c];
+      }
+      const nestHi = blendRGB(nw, "hi_rgb");
+      const nestMid = blendRGB(nw, "mean_rgb");
+      const nestLo = blendRGB(nw, "lo_rgb");
+
+      const nStrokes = Math.round((state.mode === "flat" ? 75 : 165) * state.nestAmt * (0.65 + 0.35 * (state.scale / 3)));
+      const bristles = Math.round(5 + 9 * state.handmade);
+      for (let i = 0; i < nStrokes; i++) {
+        const tok = decN.seq[i % 64];
+        const gx = Math.floor(rng() * 16), gy = Math.floor(rng() * 16);
+        const cfb = pock16[gy][gx];
+        // Respect Novozhilov structural pockets in POCKET mode (skip high-salience subject core!)
+        if (state.mode === "pocket" && cfb > 0.54) continue;
+        const bx = (gx + rng()) * (W / 16);
+        const by = (gy + rng()) * (H / 16);
+        // Smooth curl flow field modulated by Dual Codec orientation + phase!
+        const ob = Math.floor(tok / 6);
+        const baseAng = ob === 2 ? Math.PI * 0.48 : (ob === 1 ? 0.05 : 0.42 * Math.sin(bx * 0.012 + by * 0.011 + state.phase * 0.4));
+        const ang = baseAng + (rng() - 0.5) * (0.35 + 0.45 * state.handmade);
+        const len = (24 + rng() * 54) * (0.7 + 0.5 * state.visR) * (state.scale === 2 ? 0.72 : (state.scale === 4 ? 1.25 : 1.0));
+        const curv = (rng() - 0.5) * (14 + 26 * state.handmade);
+        const width = (5 + rng() * 10) * (0.65 + 0.55 * state.handmade);
+        const col = (i % 5 === 0) ? nestLo : ((i % 2 === 0) ? nestHi : nestMid);
+        const aBase = state.mode === "flat" ? 0.14 : (state.mode === "pocket" ? 0.26 : 0.32);
+        ctx.save();
+        if (useNeural && i % 2 === 0) ctx.globalCompositeOperation = "soft-light";
+        paintBristleStroke(bx, by, len, ang, curv, width, col, aBase * state.nestAmt, bristles, state.handmade, rng);
+        ctx.restore();
+      }
+    }
+
+    // 3. USER LIVE MULTI-BRISTLE IMPASTO BRUSH STROKES (plus reactive pocket blossoms!)
+    if (state.userStrokes.length > 0) {
+      const brushCol = blendRGB(nw, "hi_rgb");
+      const accentCol = blendRGB(hw, "lo_rgb");
+      for (const st of state.userStrokes) {
+        for (let k = 1; k < st.pts.length; k++) {
+          const p0 = st.pts[k - 1], p1 = st.pts[k];
+          const dx = p1.x - p0.x, dy = p1.y - p0.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 1.5) continue;
+          const ang = Math.atan2(dy, dx);
+          paintBristleStroke(p0.x, p0.y, Math.max(10, dist * 1.3), ang, (rng() - 0.5) * 6, 11 + 8 * state.handmade, brushCol, 0.72, 9, state.handmade, rng);
+          if (k % 3 === 0 && state.nestAmt > 0.15) {
+            paintBristleStroke(p1.x + (rng() - 0.5) * 24, p1.y + (rng() - 0.5) * 24, 18 + rng() * 22, ang + 0.5, 8, 6, accentCol, 0.36 * state.nestAmt, 5, state.handmade, rng);
+          }
+        }
+      }
+    }
+
+    // Subtle archival canvas tooth overlay from HAND-MADE!
+    if (state.handmade > 0.10) {
+      ctx.save();
+      const nT = Math.round(180 + 700 * state.handmade);
+      for (let i = 0; i < nT; i++) {
+        ctx.fillStyle = i % 2 === 0 ? `rgba(255,250,240,${(0.03 * state.handmade).toFixed(3)})` : `rgba(15,12,8,${(0.03 * state.handmade).toFixed(3)})`;
+        ctx.fillRect(rng() * W, rng() * H, 2 + rng() * 8, 1);
+      }
+      ctx.restore();
+    }
+
+    updateMeters(decH, false);
+  }
+
+  function updateMeters(decH, isStockCollapse) {
+    const dEff = isStockCollapse ? 1.00 : decH.dEff;
+    const bpt = isStockCollapse ? 0.90 : decH.bpt;
+    const pVis = isStockCollapse ? 4 : Math.round(
+      clamp(100 * (0.46 * state.visR + 0.22 * (1 - state.stock) + 0.18 * state.nestAmt + 0.14 * Math.min(1, dEff / 4.0)), 5, 99)
+    );
+    document.getElementById("vuDeffVal").textContent = `${dEff.toFixed(2)}D`;
+    document.getElementById("vuVisVal").textContent = `${pVis}%`;
+    document.getElementById("vuBptVal").textContent = `${bpt.toFixed(2)}`;
+    setNeedle("vuDeffNeedle", (dEff - 1.0) / 4.5);
+    setNeedle("vuVisNeedle", pVis / 100);
+    setNeedle("vuBptNeedle", (bpt - 0.5) / 4.2);
+
+    const inBand = bpt >= BENCH.human_art_p10_bpt && bpt <= BENCH.human_art_p90_bpt;
+    const regime = bpt < 1.5 ? "RANK-1 COLLAPSE (STOCK)" : (inBand ? "SWEET SPOT (EMPIRICAL ART BAND)" : (bpt > 4.1 ? "INCOMPRESSIBLE SLOP" : "HIGH-RESTRAINT"));
+    document.getElementById("seedReadout").textContent = `SEED #${state.seed}`;
+    document.getElementById("telemetryBox").innerHTML =
+      `<strong>MDL:</strong> ${regime} &middot; <strong>Codec:</strong> ${bpt.toFixed(2)} b/patch &middot; ` +
+      `<strong>Medium:</strong> ${state.medium.toUpperCase()} &middot; <strong>Nest:</strong> ${state.mode.toUpperCase()}`;
+  }
+
+  // Populate 6 paired A/B Organic World + Graph Community faders
+  const potsGrid = document.getElementById("potsGrid");
+  GRAPH.pots.forEach((p, idx) => {
+    const card = document.createElement("div");
+    card.className = "pot-card";
+    card.innerHTML = `
+      <div class="pot-hdr"><span class="pot-id">${WORLDS[idx].id} &middot; ${p.pot_id}</span><span class="pot-meta">${p.vision_share_pct}% vis</span></div>
+      <div class="pot-name">${WORLDS[idx].name}</div>
+      <div class="pot-sub">${WORLDS[idx].subtitle}</div>
+      <div class="fader-row">
+        <span class="fader-lbl host">A&middot;HOST</span>
+        <input type="range" class="arp host" id="hPot${idx}" min="0" max="100" value="${Math.round(state.hostW[idx]*100)}" />
+        <span class="fader-val" id="hVal${idx}">${Math.round(state.hostW[idx]*100)}%</span>
+      </div>
+      <div class="fader-row">
+        <span class="fader-lbl nest">B&middot;NEST</span>
+        <input type="range" class="arp nest" id="nPot${idx}" min="0" max="100" value="${Math.round(state.nestW[idx]*100)}" />
+        <span class="fader-val" id="nVal${idx}">${Math.round(state.nestW[idx]*100)}%</span>
+      </div>`;
+    potsGrid.appendChild(card);
+    document.getElementById(`hPot${idx}`).addEventListener("input", e => {
+      state.hostW[idx] = e.target.value / 100;
+      document.getElementById(`hVal${idx}`).textContent = `${e.target.value}%`;
+      renderCanvas();
+    });
+    document.getElementById(`nPot${idx}`).addEventListener("input", e => {
+      state.nestW[idx] = e.target.value / 100;
+      document.getElementById(`nVal${idx}`).textContent = `${e.target.value}%`;
+      renderCanvas();
+    });
+  });
+
+  function syncSlidersFromState() {
+    GRAPH.pots.forEach((_, idx) => {
+      const hv = Math.round(state.hostW[idx] * 100), nv = Math.round(state.nestW[idx] * 100);
+      document.getElementById(`hPot${idx}`).value = hv; document.getElementById(`hVal${idx}`).textContent = `${hv}%`;
+      document.getElementById(`nPot${idx}`).value = nv; document.getElementById(`nVal${idx}`).textContent = `${nv}%`;
+    });
+    const na = Math.round(state.nestAmt * 100);
+    document.getElementById("sldNestAmt").value = na; document.getElementById("valNestAmt").textContent = `${na}%`;
+    const vr = Math.round(state.visR * 100);
+    document.getElementById("sldVisR").value = vr; document.getElementById("valVisR").textContent = `${vr}%`;
+    const sk = Math.round(state.stock * 100);
+    document.getElementById("sldStock").value = sk; document.getElementById("valStock").textContent = `${sk}%`;
+    const sp = Math.round(state.subPeak * 100);
+    document.getElementById("sldSubPeak").value = sp; document.getElementById("valSubPeak").textContent = `${sp > 0 ? '+' : ''}${sp}%`;
+    const hm = Math.round(state.handmade * 100);
+    document.getElementById("sldHandmade").value = hm; document.getElementById("valHandmade").textContent = `${hm}%`;
+    document.querySelectorAll("#medGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.med === state.medium));
+    document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+    document.querySelectorAll("#scaleGrp .pill-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.scale, 10) === state.scale));
+  }
+
+  const btnEject = document.getElementById("btnEjectStock");
+  function snapshotState() {
+    return {
+      medium: state.medium, hostW: [...state.hostW], nestW: [...state.nestW],
+      nestAmt: state.nestAmt, mode: state.mode, scale: state.scale,
+      visR: state.visR, stock: state.stock, subPeak: state.subPeak,
+      handmade: state.handmade, seed: state.seed, activePreset: state.activePreset,
+    };
+  }
+  function applySnap(s) {
+    state.medium = s.medium; state.hostW = [...s.hostW]; state.nestW = [...s.nestW];
+    state.nestAmt = s.nestAmt; state.mode = s.mode; state.scale = s.scale;
+    state.visR = s.visR; state.stock = s.stock; state.subPeak = s.subPeak;
+    state.handmade = s.handmade; state.seed = s.seed; state.activePreset = s.activePreset;
+  }
+  function updateStockUI() {
+    const on = state.totalStockOn || state.stock > 0.85;
+    state.totalStockOn = on;
+    btnEject.innerHTML = on ? "&#9167; EXIT TOTAL STOCK" : "&#9167; TOTAL STOCK";
+    btnEject.style.boxShadow = on ? "0 0 14px rgba(239,68,68,0.85)" : "";
+    btnEject.style.outline = on ? "2px solid #fca5a5" : "none";
+    document.querySelectorAll(".preset-btn").forEach((el, j) => el.classList.toggle("active", j === state.activePreset));
+  }
+  function toggleTotalStock() {
+    if (state.totalStockOn || state.stock > 0.85) {
+      const restore = state.prevNonStock || { ...PRESETS[0], activePreset: 0 };
+      state.totalStockOn = false;
+      applySnap(restore);
+    } else {
+      state.prevNonStock = snapshotState();
+      applySnap({ ...PRESETS[PRESETS.length - 1], activePreset: PRESETS.length - 1 });
+      state.totalStockOn = true;
+    }
+    syncSlidersFromState(); updateStockUI(); renderCanvas();
+  }
+
+  const presetsGrid = document.getElementById("presetsGrid");
+  PRESETS.forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "preset-btn" + (idx === 0 ? " active" : "");
+    btn.innerHTML = `<span class="pn">${p.name}</span><span class="ps">${p.sub}</span>`;
+    btn.addEventListener("click", () => {
+      if (idx === PRESETS.length - 1) { toggleTotalStock(); return; }
+      state.totalStockOn = false;
+      applySnap({ ...p, activePreset: idx });
+      state.prevNonStock = snapshotState();
+      syncSlidersFromState(); updateStockUI(); renderCanvas();
+    });
+    presetsGrid.appendChild(btn);
+  });
+
+  document.querySelectorAll("#medGrp .pill-btn").forEach(b => b.addEventListener("click", () => { state.medium = b.dataset.med; syncSlidersFromState(); renderCanvas(); }));
+  document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.mode; syncSlidersFromState(); renderCanvas(); }));
+  document.querySelectorAll("#scaleGrp .pill-btn").forEach(b => b.addEventListener("click", () => { state.scale = parseInt(b.dataset.scale, 10); syncSlidersFromState(); renderCanvas(); }));
+
+  document.getElementById("sldNestAmt").addEventListener("input", e => { state.nestAmt = e.target.value / 100; document.getElementById("valNestAmt").textContent = `${e.target.value}%`; renderCanvas(); });
+  document.getElementById("sldVisR").addEventListener("input", e => {
+    state.visR = e.target.value / 100; document.getElementById("valVisR").textContent = `${e.target.value}%`;
+    if (state.totalStockOn && state.visR > 0.15) { state.stock = 0.08; state.totalStockOn = false; syncSlidersFromState(); updateStockUI(); }
+    renderCanvas();
+  });
+  document.getElementById("sldStock").addEventListener("input", e => {
+    state.stock = e.target.value / 100; document.getElementById("valStock").textContent = `${e.target.value}%`;
+    state.totalStockOn = state.stock > 0.85; updateStockUI(); renderCanvas();
+  });
+  document.getElementById("sldSubPeak").addEventListener("input", e => { state.subPeak = e.target.value / 100; document.getElementById("valSubPeak").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; renderCanvas(); });
+  document.getElementById("sldHandmade").addEventListener("input", e => { state.handmade = e.target.value / 100; document.getElementById("valHandmade").textContent = `${e.target.value}%`; renderCanvas(); });
+
+  document.getElementById("sldEvoVis").addEventListener("input", e => { state.evoVis = e.target.value / 100; document.getElementById("valEvoVis").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoSub").addEventListener("input", e => { state.evoSub = e.target.value / 100; document.getElementById("valEvoSub").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoHm").addEventListener("input", e => { state.evoHm = e.target.value / 100; document.getElementById("valEvoHm").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoSpd").addEventListener("input", e => { state.evoSpeed = e.target.value / 10; document.getElementById("valEvoSpd").textContent = `${state.evoSpeed.toFixed(1)}×`; });
+  document.getElementById("selEvoTarget").addEventListener("change", e => { state.evoTarget = e.target.value; });
+  document.querySelectorAll("#mutGrp .pill-btn").forEach(b => b.addEventListener("click", () => {
+    state.evoMut = b.dataset.mut;
+    document.querySelectorAll("#mutGrp .pill-btn").forEach(x => x.classList.toggle("active", x.dataset.mut === state.evoMut));
+  }));
+
+  let animId = null;
+  function animLoop() {
+    if (!state.evolving) return;
+    const dt = 0.008 * state.evoSpeed;
+    state.phase += 0.028 * state.evoSpeed;
+    state.evoTick += 1;
+    if (!state.totalStockOn) {
+      state.visR = clamp(state.visR + state.evoVis * dt * 0.42, 0.04, 1.0);
+      state.stock = clamp(state.stock - state.evoVis * dt * 0.28, 0.0, 0.82);
+      state.subPeak = clamp(state.subPeak + state.evoSub * dt * 0.50, -1.0, 1.0);
+      state.nestAmt = clamp(state.nestAmt + state.evoSub * dt * 0.28, 0.05, 1.0);
+      state.handmade = clamp(state.handmade + state.evoHm * dt * 0.42, 0.0, 1.0);
+
+      if (state.evoTarget === "orbit") {
+        const ang = state.phase * 0.32;
+        for (let k = 0; k < 6; k++) {
+          const th = 0.06 + 0.90 * Math.pow(0.5 + 0.5 * Math.cos(ang - k * Math.PI / 3), 2.2);
+          const tn = 0.06 + 0.90 * Math.pow(0.5 + 0.5 * Math.cos(ang + Math.PI - k * Math.PI / 3), 2.2);
+          state.hostW[k] += (th - state.hostW[k]) * dt * 1.4;
+          state.nestW[k] += (tn - state.nestW[k]) * dt * 1.4;
+        }
+      } else if (state.evoTarget !== "hold") {
+        const tgt = parseInt(state.evoTarget, 10), opp = (tgt + 3) % 6;
+        for (let k = 0; k < 6; k++) {
+          state.hostW[k] += (((k === tgt) ? 0.96 : 0.04) - state.hostW[k]) * dt * 1.1;
+          state.nestW[k] += (((k === opp) ? 0.92 : 0.06) - state.nestW[k]) * dt * 1.1;
+        }
+      }
+
+      const mutEvery = Math.max(24, Math.round(120 / state.evoSpeed));
+      if (state.evoMut === "gentle" && state.evoTick % mutEvery === 0) {
+        state.seed = ((state.seed + 1) % 9000) + 1000;
+      } else if (state.evoMut === "warp11" && state.evoTick % mutEvery === 0) {
+        state.seed = Math.floor(1000 + Math.random() * 8999);
+        const rA = Math.floor(Math.random() * 6), rB = (rA + 2 + Math.floor(Math.random() * 3)) % 6;
+        state.hostW = state.hostW.map((_, k) => k === rA ? 0.95 : 0.04);
+        state.nestW = state.nestW.map((_, k) => k === rB ? 0.95 : 0.06);
+      }
+      if (state.evoTick % 4 === 0) syncSlidersFromState();
+    }
+    renderCanvas();
+    animId = requestAnimationFrame(animLoop);
+  }
+
+  const btnEvolve = document.getElementById("btnEvolve");
+  btnEvolve.addEventListener("click", () => {
+    state.evolving = !state.evolving;
+    btnEvolve.classList.toggle("active", state.evolving);
+    btnEvolve.innerHTML = state.evolving ? "&#9208; FREEZE" : "&#9654; EVOLVE LIVE";
+    if (state.evolving) animLoop(); else if (animId) cancelAnimationFrame(animId);
+  });
+  document.getElementById("btnSeed").addEventListener("click", () => { state.seed = Math.floor(1000 + Math.random() * 8999); renderCanvas(); });
+  const btnBrush = document.getElementById("btnBrushMode");
+  btnBrush.addEventListener("click", () => {
+    state.brushEnabled = !state.brushEnabled;
+    btnBrush.classList.toggle("active", state.brushEnabled);
+    btnBrush.innerHTML = state.brushEnabled ? "&#9998; BRUSH: ON" : "&#9998; BRUSH: OFF";
+  });
+  document.getElementById("btnClearBrush").addEventListener("click", () => { state.userStrokes = []; renderCanvas(); });
+  document.getElementById("btnSavePng").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.download = `metapainter_mkii_seed_${state.seed}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  });
+  btnEject.addEventListener("click", toggleTotalStock);
+
+  let drawing = false;
+  function getPos(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+    return { x: (cx / rect.width) * canvas.width, y: (cy / rect.height) * canvas.height };
+  }
+  function startDraw(ev) { if (!state.brushEnabled) return; drawing = true; state.userStrokes.push({ pts: [getPos(ev)] }); renderCanvas(); }
+  function moveDraw(ev) { if (!drawing || !state.brushEnabled) return; ev.preventDefault(); state.userStrokes[state.userStrokes.length - 1].pts.push(getPos(ev)); renderCanvas(); }
+  function endDraw() { drawing = false; }
+  canvas.addEventListener("mousedown", startDraw);
+  window.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  canvas.addEventListener("touchstart", startDraw, {passive: false});
+  canvas.addEventListener("touchmove", moveDraw, {passive: false});
+  window.addEventListener("touchend", endDraw);
+
+  syncSlidersFromState();
+  updateStockUI();
+  renderCanvas();
+} catch (err) {
+  const tb = document.getElementById("telemetryBox");
+  if (tb) tb.textContent = "INIT ERROR: " + (err && err.message ? err.message : String(err));
+}
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootMetapainterMK2);
+} else {
+  bootMetapainterMK2();
+}
+</script>
+</body>
+</html>
