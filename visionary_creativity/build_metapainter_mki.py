@@ -482,16 +482,16 @@ def build_metapainter_html() -> str:
   }}
   * {{ box-sizing: border-box; user-select: none; }}
   body {{
-    margin: 0; min-height: 100vh;
+    margin: 0; min-height: 100vh; overflow-x: hidden;
     background: radial-gradient(circle at 50% 0%, #24211c 0%, #0d0c0a 72%);
     color: var(--ink);
     font-family: "Courier New", Courier, "Lucida Console", monospace;
-    padding: 14px 10px 44px;
+    padding: 8px 8px 24px;
   }}
   .cabinet {{
-    max-width: 1320px; margin: 0 auto;
-    display: grid; grid-template-columns: 22px 1fr 22px;
-    border-radius: 14px; box-shadow: 0 32px 80px rgba(0,0,0,0.85); overflow: hidden;
+    max-width: 1260px; width: 100%; margin: 0 auto;
+    display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px;
+    border-radius: 12px; box-shadow: 0 28px 70px rgba(0,0,0,0.85);
   }}
   .wood-cheek {{
     background:
@@ -499,67 +499,71 @@ def build_metapainter_html() -> str:
       linear-gradient(180deg, var(--wood1) 0%, #3d210f 45%, var(--wood2) 100%);
     border-top: 2px solid #754827; border-bottom: 2px solid #1c0d04; position: relative;
   }}
+  .wood-cheek:first-child {{ border-radius: 12px 0 0 12px; }}
+  .wood-cheek:last-child {{ border-radius: 0 12px 12px 0; }}
   .wood-cheek::before, .wood-cheek::after {{
-    content: ""; position: absolute; left: 5px; width: 11px; height: 11px; border-radius: 50%;
+    content: ""; position: absolute; left: 3px; width: 9px; height: 9px; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, var(--brass1), var(--brass2) 70%, #3a2a0f);
     box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 3px rgba(0,0,0,0.8);
   }}
-  .wood-cheek::before {{ top: 18px; }}
-  .wood-cheek::after {{ bottom: 18px; }}
+  .wood-cheek::before {{ top: 16px; }}
+  .wood-cheek::after {{ bottom: 16px; }}
 
   .chassis {{
+    min-width: 0;
     background:
       radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0),
       linear-gradient(180deg, var(--steel1) 0%, var(--steel2) 100%);
     background-size: 6px 6px, 100% 100%;
     border-top: 3px solid #3c4237; border-bottom: 3px solid #0e100d;
-    padding: 14px 16px 16px;
+    padding: 10px 12px 12px;
   }}
   .top-bar {{
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 10px; border-bottom: 2px solid #343a30; padding-bottom: 11px; margin-bottom: 14px;
+    gap: 8px; border-bottom: 2px solid #343a30; padding-bottom: 8px; margin-bottom: 10px;
   }}
   .brass-plate {{
     background: linear-gradient(135deg, #c8a85e 0%, #8f7133 48%, #b9974d 100%);
-    color: #1a150b; padding: 7px 14px; border-radius: 4px; border: 1px solid #ecd69c;
+    color: #1a150b; padding: 6px 12px; border-radius: 4px; border: 1px solid #ecd69c;
     box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), 0 3px 8px rgba(0,0,0,0.65);
   }}
   .brass-plate h1 {{
-    margin: 0; font-size: 19px; font-weight: 900; letter-spacing: 0.12em;
+    margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.11em;
     font-family: Georgia, "Times New Roman", serif;
   }}
-  .brass-plate .sub {{ font-size: 9.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 1px; }}
+  .brass-plate .sub {{ font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1px; }}
 
-  .vu-bank {{ display: flex; flex-wrap: wrap; gap: 10px; }}
+  .vu-bank {{ display: flex; flex-wrap: wrap; gap: 8px; }}
   .vu {{
-    width: 146px; height: 74px; border-radius: 5px; position: relative; overflow: hidden;
+    width: 132px; height: 64px; border-radius: 5px; position: relative; overflow: hidden;
     background: linear-gradient(180deg, var(--parch1) 0%, var(--parch2) 100%);
-    border: 3px solid #121411; box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.6);
-    color: #1d1a14; padding: 4px 7px;
+    border: 2px solid #121411; box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.6);
+    color: #1d1a14; padding: 3px 6px;
   }}
-  .vu-title {{ font-size: 9px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }}
-  .vu-val {{ position: absolute; right: 7px; top: 4px; font-size: 11px; font-weight: 900; color: #164e63; }}
+  .vu-title {{ font-size: 8.5px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }}
+  .vu-val {{ position: absolute; right: 6px; top: 3px; font-size: 10.5px; font-weight: 900; color: #164e63; }}
   .vu-arc {{
-    position: absolute; left: 12px; right: 12px; bottom: 12px; height: 42px;
+    position: absolute; left: 10px; right: 10px; bottom: 10px; height: 36px;
     border-top: 2px solid #4a402c; border-radius: 90px 90px 0 0; opacity: 0.55;
   }}
   .vu-needle {{
-    position: absolute; left: 50%; bottom: 4px; width: 2px; height: 46px;
+    position: absolute; left: 50%; bottom: 3px; width: 2px; height: 40px;
     background: #b91c1c; transform-origin: bottom center;
     transform: rotate(-45deg); transition: transform 0.22s cubic-bezier(.22,1,.36,1);
     box-shadow: 0 0 2px rgba(0,0,0,0.4);
   }}
   .vu-pivot {{
-    position: absolute; left: calc(50% - 5px); bottom: -2px; width: 10px; height: 10px;
+    position: absolute; left: calc(50% - 4px); bottom: -2px; width: 8px; height: 8px;
     border-radius: 50%; background: #1d1a14;
   }}
-  .vu-sub {{ position: absolute; left: 7px; bottom: 3px; font-size: 8px; color: #5b5039; font-weight: 700; }}
+  .vu-sub {{ position: absolute; left: 6px; bottom: 2px; font-size: 7.5px; color: #5b5039; font-weight: 700; }}
 
-  .main-grid {{ display: grid; grid-template-columns: 540px 1fr; gap: 16px; align-items: start; }}
-  @media (max-width: 1060px) {{ .main-grid {{ grid-template-columns: 1fr; }} }}
+  .main-grid {{ display: grid; grid-template-columns: minmax(290px, 430px) minmax(0, 1fr); gap: 12px; align-items: start; }}
+  @media (max-width: 960px) {{ .main-grid {{ grid-template-columns: minmax(0, 1fr); }} }}
 
   .canvas-bay {{
-    background: #141713; border: 2px solid #353b31; border-radius: 8px; padding: 11px;
+    min-width: 0;
+    background: #141713; border: 2px solid #353b31; border-radius: 8px; padding: 9px;
     box-shadow: inset 0 4px 14px rgba(0,0,0,0.75);
   }}
   .canvas-wrap {{
@@ -569,56 +573,58 @@ def build_metapainter_html() -> str:
   #paintCanvas {{ width: 100%; height: 100%; display: block; }}
   .canvas-hint {{
     display: flex; justify-content: space-between; align-items: center;
-    margin-top: 8px; font-size: 10.5px; color: var(--silk); gap: 8px; flex-wrap: wrap;
+    margin-top: 6px; font-size: 9.8px; color: var(--silk); gap: 6px; flex-wrap: wrap;
   }}
-  .transport {{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }}
+  .transport {{ display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }}
   .btn {{
     background: linear-gradient(180deg, #3b4137 0%, #242922 100%);
     color: var(--ink); border: 1px solid #596154; border-radius: 4px;
-    padding: 7px 11px; font-family: inherit; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.05em; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    padding: 6px 9px; font-family: inherit; font-size: 10.2px; font-weight: 700;
+    letter-spacing: 0.04em; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
   }}
   .btn:hover {{ filter: brightness(1.14); }}
   .btn.active {{ background: linear-gradient(180deg, #166534, #14532d); border-color: var(--green); color: #fff; }}
   .btn.amber {{ background: linear-gradient(180deg, #b45309, #78350f); border-color: var(--amber); color: #fff; }}
   .btn.red {{ background: linear-gradient(180deg, #991b1b, #651212); border-color: var(--red); color: #fff; }}
 
-  .rack {{ display: flex; flex-direction: column; gap: 12px; }}
+  .rack {{ min-width: 0; display: flex; flex-direction: column; gap: 9px; }}
   .module {{
-    background: var(--panel); border: 1px solid #383f34; border-radius: 7px; padding: 11px 12px;
+    min-width: 0;
+    background: var(--panel); border: 1px solid #383f34; border-radius: 7px; padding: 9px 10px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 3px 10px rgba(0,0,0,0.45);
   }}
   .mod-head {{
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-    border-bottom: 1px solid #32382f; padding-bottom: 6px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;
+    border-bottom: 1px solid #32382f; padding-bottom: 5px; margin-bottom: 8px;
   }}
-  .mod-title {{ font-size: 11px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass1); }}
-  .mod-badge {{ font-size: 9.5px; color: var(--dim); }}
+  .mod-title {{ font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass1); }}
+  .mod-badge {{ font-size: 9px; color: var(--dim); }}
 
-  .pots-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }}
-  @media (max-width: 680px) {{ .pots-grid {{ grid-template-columns: repeat(2, 1fr); }} }}
+  .pots-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }}
+  @media (max-width: 680px) {{ .pots-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
   .pot-card {{
-    background: #171a15; border: 1px solid #2e342b; border-radius: 5px; padding: 8px 9px;
+    min-width: 0;
+    background: #171a15; border: 1px solid #2e342b; border-radius: 5px; padding: 6px 7px;
   }}
-  .pot-hdr {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }}
-  .pot-id {{ font-size: 11px; font-weight: 900; color: var(--brass1); }}
-  .pot-meta {{ font-size: 9px; color: var(--dim); }}
-  .pot-name {{ font-size: 10.5px; font-weight: 700; color: var(--ink); margin-bottom: 1px; }}
-  .pot-sub {{ font-size: 8.8px; color: var(--dim); margin-bottom: 6px; }}
+  .pot-hdr {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px; }}
+  .pot-id {{ font-size: 10.5px; font-weight: 900; color: var(--brass1); }}
+  .pot-meta {{ font-size: 8.5px; color: var(--dim); }}
+  .pot-name {{ font-size: 10px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .pot-sub {{ font-size: 8.3px; color: var(--dim); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 
-  .fader-row {{ display: flex; align-items: center; gap: 6px; margin-top: 4px; }}
-  .fader-lbl {{ font-size: 9px; font-weight: 900; width: 42px; letter-spacing: 0.04em; }}
+  .fader-row {{ display: flex; align-items: center; gap: 4px; margin-top: 3px; min-width: 0; }}
+  .fader-lbl {{ font-size: 8.5px; font-weight: 900; width: 34px; flex-shrink: 0; letter-spacing: 0.02em; }}
   .fader-lbl.host {{ color: var(--amber); }}
   .fader-lbl.nest {{ color: var(--cyan); }}
-  .fader-val {{ font-size: 9.5px; width: 32px; text-align: right; color: var(--silk); }}
+  .fader-val {{ font-size: 8.8px; width: 28px; flex-shrink: 0; text-align: right; color: var(--silk); }}
 
-  /* ARP-2600-style grooved vintage fader slider */
+  /* ARP-2600-style grooved vintage fader slider (Chrome-safe min-width: 0!) */
   input[type="range"].arp {{
-    -webkit-appearance: none; appearance: none; flex: 1; height: 6px;
+    -webkit-appearance: none; appearance: none; flex: 1 1 0; min-width: 0; width: 100%; height: 6px;
     background: #0c0e0b; border: 1px solid #3c4237; border-radius: 3px; outline: none; cursor: pointer;
   }}
   input[type="range"].arp::-webkit-slider-thumb {{
-    -webkit-appearance: none; appearance: none; width: 14px; height: 18px; border-radius: 2px;
+    -webkit-appearance: none; appearance: none; width: 12px; height: 16px; border-radius: 2px;
     background: linear-gradient(90deg, #52584d, #2c3029 45%, #e5e0d2 48%, #e5e0d2 52%, #2c3029 55%, #52584d);
     border: 1px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.8);
   }}
@@ -626,31 +632,37 @@ def build_metapainter_html() -> str:
   input[type="range"].arp.nest::-webkit-slider-thumb {{ border-top: 2px solid var(--cyan); }}
   input[type="range"].arp.live::-webkit-slider-thumb {{ border-top: 2px solid var(--green); }}
 
-  .steer-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }}
+  .steer-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }}
+  .steer-item {{ min-width: 0; }}
   .steer-item label {{
-    display: flex; justify-content: space-between; font-size: 10px; font-weight: 700;
-    letter-spacing: 0.05em; margin-bottom: 4px; color: var(--silk);
+    display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.04em; margin-bottom: 3px; color: var(--silk); gap: 4px;
   }}
-  .ctrl-strip {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 9px; padding-top: 9px; border-top: 1px solid #2e342b; }}
+  .ctrl-strip {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; padding-top: 7px; border-top: 1px solid #2e342b; }}
   .pill-grp {{ display: inline-flex; border: 1px solid #485043; border-radius: 4px; overflow: hidden; }}
   .pill-btn {{
-    background: #171a15; color: var(--silk); border: none; padding: 5px 9px;
-    font-family: inherit; font-size: 10px; font-weight: 700; cursor: pointer;
+    background: #171a15; color: var(--silk); border: none; padding: 4px 8px;
+    font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer;
   }}
   .pill-btn.active {{ background: var(--brass2); color: #fff; }}
 
-  .presets-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }}
+  .presets-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }}
   .preset-btn {{
-    background: #171a15; border: 1px solid #3c4237; border-radius: 4px; padding: 7px 8px;
+    min-width: 0;
+    background: #171a15; border: 1px solid #3c4237; border-radius: 4px; padding: 6px 7px;
     color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
   }}
   .preset-btn:hover {{ border-color: var(--brass1); }}
   .preset-btn.active {{ border-color: var(--amber); background: #26231a; }}
-  .preset-btn .pn {{ font-size: 10.5px; font-weight: 900; display: block; }}
-  .preset-btn .ps {{ font-size: 8.8px; color: var(--dim); display: block; margin-top: 2px; }}
+  .preset-btn .pn {{ font-size: 10px; font-weight: 900; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .preset-btn .ps {{ font-size: 8.3px; color: var(--dim); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
   .telemetry {{
-    margin-top: 9px; padding: 8px 10px; background: #131612; border: 1px solid #2b3128;
-    border-radius: 4px; font-size: 10px; color: var(--silk); line-height: 1.5;
+    margin-top: 7px; padding: 6px 8px; background: #131612; border: 1px solid #2b3128;
+    border-radius: 4px; font-size: 9.5px; color: var(--silk); line-height: 1.45;
+  }}
+  select.evo-sel {{
+    background: #131612; color: var(--ink); border: 1px solid #485043; border-radius: 4px;
+    padding: 3px 6px; font-family: inherit; font-size: 9.5px; font-weight: 700;
   }}
 </style>
 </head>
@@ -764,10 +776,54 @@ def build_metapainter_html() -> str:
           </div>
         </div>
 
-        <!-- MODULE 3: 1-CLICK SIGNATURE PATCHES -->
+        <!-- MODULE 3: EVOLVE DIRECTION DIALS (STEER LIVE EVOLUTION VECTOR!) -->
         <div class="module">
           <div class="mod-head">
-            <span class="mod-title">III. Signature Patch Bank (Unified Medium &mdash; Zero Pasted Stickers)</span>
+            <span class="mod-title">III. Evolve Director (Steer Which Way &#9654; EVOLVE LIVE Moves!)</span>
+            <span class="mod-badge">Center = Hold &middot; Left/Right = Continuous Vector Drift</span>
+          </div>
+          <div class="steer-grid">
+            <div class="steer-item">
+              <label><span>DRIFT: STOCK &larr;&rarr; VISIONARY</span><span id="valEvoVis">+35%</span></label>
+              <input type="range" class="arp host" id="sldEvoVis" min="-100" max="100" value="35" />
+            </div>
+            <div class="steer-item">
+              <label><span>DRIFT: SUBTRACT &larr;&rarr; PEAK/NEST</span><span id="valEvoSub">+15%</span></label>
+              <input type="range" class="arp nest" id="sldEvoSub" min="-100" max="100" value="15" />
+            </div>
+            <div class="steer-item">
+              <label><span style="color:var(--green);">DRIFT: DIGITAL &larr;&rarr; HAND-MADE</span><span id="valEvoHm">+20%</span></label>
+              <input type="range" class="arp live" id="sldEvoHm" min="-100" max="100" value="20" />
+            </div>
+            <div class="steer-item">
+              <label><span>EVOLVE SPEED</span><span id="valEvoSpd">1.0&times;</span></label>
+              <input type="range" class="arp" id="sldEvoSpd" min="2" max="30" value="10" />
+            </div>
+          </div>
+          <div class="ctrl-strip">
+            <span style="font-size:9.5px;font-weight:900;color:var(--amber);">GRAPH TARGET:</span>
+            <select class="evo-sel" id="selEvoTarget">
+              <option value="orbit">Auto-Orbit G1&rarr;G6</option>
+              <option value="hold">Hold Current Pots</option>
+              <option value="0">Pull &rarr; G1 Chromatic Flux</option>
+              <option value="1">Pull &rarr; G2 Asymmetric</option>
+              <option value="2">Pull &rarr; G3 Nocturne</option>
+              <option value="3">Pull &rarr; G4 Etched Grain</option>
+              <option value="4" selected>Pull &rarr; G5 Luminous Void</option>
+              <option value="5">Pull &rarr; G6 Warm Prism</option>
+            </select>
+            <div class="pill-grp" id="mutGrp" title="Seed mutation cadence during Evolve">
+              <button class="pill-btn active" data-mut="smooth">SMOOTH</button>
+              <button class="pill-btn" data-mut="gentle">MUTATE</button>
+              <button class="pill-btn" data-mut="warp11">WARP-11</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4: 1-CLICK SIGNATURE PATCHES -->
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">IV. Signature Patch Bank (Unified Medium &mdash; Zero Pasted Stickers)</span>
             <span class="mod-badge">All strokes decoded causally from 3-Level KN Visual Codec</span>
           </div>
           <div class="presets-grid" id="presetsGrid"></div>
@@ -779,7 +835,8 @@ def build_metapainter_html() -> str:
 </div>
 
 <script>
-(() => {{
+function bootMetapainter() {{
+try {{
   const GRAPH = {graph_js};
   const CODEC = {codec_js};
   const BENCH = {bench_js};
@@ -802,6 +859,13 @@ def build_metapainter_html() -> str:
     totalStockOn: false,
     evolving: false,
     phase: 0,
+    evoTick: 0,
+    evoVis: 0.35,
+    evoSub: 0.15,
+    evoHm: 0.20,
+    evoSpeed: 1.0,
+    evoTarget: "4",
+    evoMut: "smooth",
     brushEnabled: true,
     userStrokes: [],
   }};
@@ -1314,10 +1378,80 @@ def build_metapainter_html() -> str:
     state.scale = parseInt(b.dataset.scale, 10); syncSlidersFromState(); renderCanvas();
   }}));
 
+  // Wire Evolve Director dials!
+  document.getElementById("sldEvoVis").addEventListener("input", e => {{
+    state.evoVis = e.target.value / 100;
+    document.getElementById("valEvoVis").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`;
+  }});
+  document.getElementById("sldEvoSub").addEventListener("input", e => {{
+    state.evoSub = e.target.value / 100;
+    document.getElementById("valEvoSub").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`;
+  }});
+  document.getElementById("sldEvoHm").addEventListener("input", e => {{
+    state.evoHm = e.target.value / 100;
+    document.getElementById("valEvoHm").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`;
+  }});
+  document.getElementById("sldEvoSpd").addEventListener("input", e => {{
+    state.evoSpeed = e.target.value / 10;
+    document.getElementById("valEvoSpd").textContent = `${{state.evoSpeed.toFixed(1)}}×`;
+  }});
+  document.getElementById("selEvoTarget").addEventListener("change", e => {{
+    state.evoTarget = e.target.value;
+  }});
+  document.querySelectorAll("#mutGrp .pill-btn").forEach(b => b.addEventListener("click", () => {{
+    state.evoMut = b.dataset.mut;
+    document.querySelectorAll("#mutGrp .pill-btn").forEach(x => x.classList.toggle("active", x.dataset.mut === state.evoMut));
+  }}));
+
   let animId = null;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   function animLoop() {{
     if (!state.evolving) return;
-    state.phase += 0.035;
+    const dt = 0.008 * state.evoSpeed;
+    state.phase += 0.032 * state.evoSpeed;
+    state.evoTick += 1;
+
+    // 1. Directional steering drift along the 3 bipolar Evolve Director dials!
+    if (!state.totalStockOn) {{
+      state.visR = clamp(state.visR + state.evoVis * dt * 0.45, 0.02, 1.0);
+      state.stock = clamp(state.stock - state.evoVis * dt * 0.30, 0.0, 0.82);
+      state.subPeak = clamp(state.subPeak + state.evoSub * dt * 0.55, -1.0, 1.0);
+      state.nestAmt = clamp(state.nestAmt + state.evoSub * dt * 0.30, 0.05, 1.0);
+      state.handmade = clamp(state.handmade + state.evoHm * dt * 0.45, 0.0, 1.0);
+
+      // 2. Graph Community Morph (Auto-Orbit G1->G6 or pull smoothly toward chosen target community!)
+      if (state.evoTarget === "orbit") {{
+        const ang = state.phase * 0.35;
+        for (let k = 0; k < 6; k++) {{
+          const targetH = 0.12 + 0.85 * Math.pow(0.5 + 0.5 * Math.cos(ang - k * Math.PI / 3), 2);
+          const targetN = 0.12 + 0.85 * Math.pow(0.5 + 0.5 * Math.cos(ang + Math.PI - k * Math.PI / 3), 2);
+          state.hostW[k] += (targetH - state.hostW[k]) * dt * 1.4;
+          state.nestW[k] += (targetN - state.nestW[k]) * dt * 1.4;
+        }}
+      }} else if (state.evoTarget !== "hold") {{
+        const tgt = parseInt(state.evoTarget, 10);
+        const opp = (tgt + 3) % 6;
+        for (let k = 0; k < 6; k++) {{
+          const th = (k === tgt) ? 0.96 : 0.06;
+          const tn = (k === opp) ? 0.92 : 0.08;
+          state.hostW[k] += (th - state.hostW[k]) * dt * 1.1;
+          state.nestW[k] += (tn - state.nestW[k]) * dt * 1.1;
+        }}
+      }}
+
+      // 3. Optional seed mutation cadence (GENTLE or beyond-horizon WARP-11 leap!)
+      const mutEvery = Math.max(25, Math.round(130 / state.evoSpeed));
+      if (state.evoMut === "gentle" && state.evoTick % mutEvery === 0) {{
+        state.seed = ((state.seed + 1) % 9000) + 1000;
+      }} else if (state.evoMut === "warp11" && state.evoTick % mutEvery === 0) {{
+        state.seed = Math.floor(1000 + Math.random() * 8999);
+        const rA = Math.floor(Math.random() * 6), rB = (rA + 2 + Math.floor(Math.random() * 3)) % 6;
+        state.hostW = state.hostW.map((_, k) => k === rA ? 0.95 : 0.06);
+        state.nestW = state.nestW.map((_, k) => k === rB ? 0.95 : 0.08);
+      }}
+      if (state.evoTick % 4 === 0) syncSlidersFromState();
+    }}
+
     renderCanvas();
     animId = requestAnimationFrame(animLoop);
   }}
@@ -1381,8 +1515,18 @@ def build_metapainter_html() -> str:
   window.addEventListener("touchend", endDraw);
 
   syncSlidersFromState();
+  updateStockToggleUI();
   renderCanvas();
-}})();
+}} catch (err) {{
+  const tb = document.getElementById("telemetryBox");
+  if (tb) tb.textContent = "INIT ERROR: " + (err && err.message ? err.message : String(err));
+}}
+}}
+if (document.readyState === "loading") {{
+  document.addEventListener("DOMContentLoaded", bootMetapainter);
+}} else {{
+  bootMetapainter();
+}}
 </script>
 </body>
 </html>
