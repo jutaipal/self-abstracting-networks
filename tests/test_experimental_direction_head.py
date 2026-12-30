@@ -9,8 +9,10 @@ from san.hasa import (
     ExperimentalDirectionHead,
     LATENT_FAILURE_AXES,
     ModelDiagnosticsForExperiment,
+    diagnose_prior_uncertainty_tradeoff,
     estimate_empirical_projection,
     estimate_empirical_projection_detailed,
+    rank_horizon_opportunities,
 )
 
 
@@ -441,4 +443,78 @@ def test_adaptive_controller_recovers_complementary_pair_and_rejects_shift_decoy
     assert "misleading_shift" not in trace.accepted_sources
     assert "null_p60" not in trace.accepted_sources
     assert trace.final_val_loss < 0.25 * trace.baseline_val_loss
+
+
+def test_prior_vs_uncertainty_tradeoff_geometry_and_weitzman_horizon_phase_transition() -> None:
+    """Verify HorizonExplorationTheory.lean Thms 4-9 numerically:
+      1. Off-Pareto gradients admit a strict simultaneous-improvement direction (γ > 0).
+      2. On-Pareto antiparallel gradients certify a genuine irreducible tradeoff (γ = 0).
+      3. Sequential reversible Weitzman ordering probes rare high-impact FIRST even with LOWER
+         standalone EV, while single-shot budgets and strong-prior reversals flip cleanly!"""
+    # 1. Off-Pareto: prior gradient [2, 1], uncertainty gradient [0, 3] -> γ > 0, simultaneous win!
+    rep_off = diagnose_prior_uncertainty_tradeoff([2.0, 1.0], [0.0, 3.0])
+    assert rep_off.has_simultaneous_improvement is True
+    assert rep_off.is_genuine_pareto_tradeoff is False
+    assert rep_off.common_improvement_margin_gamma > 1.0
+    assert rep_off.prior_directional_derivative >= rep_off.common_improvement_margin_gamma - 1e-9
+    assert rep_off.uncertainty_directional_derivative >= rep_off.common_improvement_margin_gamma - 1e-9
+
+    # 2. On-Pareto: antiparallel gradients [3, -6] and [-1, 2] -> γ = 0, genuine tradeoff slope = 3.0!
+    rep_on = diagnose_prior_uncertainty_tradeoff([3.0, -6.0], [-1.0, 2.0])
+    assert rep_on.has_simultaneous_improvement is False
+    assert rep_on.is_genuine_pareto_tradeoff is True
+    assert rep_on.common_improvement_margin_gamma == 0.0
+    assert rep_on.pareto_tradeoff_slope is not None and abs(rep_on.pareto_tradeoff_slope - 3.0) < 1e-9
+
+    # 3. Weitzman Theorem 8 witness: Rare High-Impact has LOWER standalone EV (4 < 7) yet HIGHER index (90 > 8.75)!
+    safe = DataTypeSpec(
+        name="Safe_Prior_Incremental", modality="safe", description="High-prob incremental",
+        unit_label="probe", unit_cost_usd=1.0, probe_cost_usd=1.0,
+        hit_probability=0.80, upside_importance=10.0, horizon_barrier_bits=0.0,
+    )
+    rare = DataTypeSpec(
+        name="Rare_OverHorizon_Jump", modality="horizon", description="Low-prob transformative jump",
+        unit_label="probe", unit_cost_usd=1.0, probe_cost_usd=1.0,
+        hit_probability=0.05, upside_importance=100.0, horizon_barrier_bits=18.0,
+    )
+
+    # Sequential reversible budget (can afford both -> Pandora's Box): Rare goes FIRST!
+    seq_rank = rank_horizon_opportunities([safe, rare], budget_usd=5.0, sequential_reversible=True)
+    assert seq_rank[0].name == "Rare_OverHorizon_Jump"
+    assert seq_rank[0].selection_regime == "sequential_weitzman_index"
+    assert seq_rank[0].standalone_expected_net_value < seq_rank[1].standalone_expected_net_value
+    assert seq_rank[0].weitzman_reservation_index > seq_rank[1].weitzman_reservation_index
+    assert seq_rank[0].warp_lambda_to_flatten is not None and 0.0 < seq_rank[0].warp_lambda_to_flatten < 1.0
+    assert seq_rank[0].requires_unwarped_independent_gate is True
+
+    # Single-shot tight budget (fits only 1 probe -> no backup): flips cleanly to Safe_Prior_Incremental!
+    one_rank = rank_horizon_opportunities([safe, rare], budget_usd=1.5, sequential_reversible=True)
+    assert one_rank[0].name == "Safe_Prior_Incremental"
+    assert one_rank[0].selection_regime == "single_shot_expected_value"
+
+    # Strong-prior reversal (Theorem 9 phase boundary): safe z1 = 20 - 1/0.8 = 18.75 > rare z2 = 60 - 0.5/0.01 = 10.0
+    strong_safe = DataTypeSpec(
+        name="Strong_Prior", modality="safe", description="Strong prior",
+        unit_label="probe", unit_cost_usd=1.0, probe_cost_usd=1.0,
+        hit_probability=0.80, upside_importance=20.0,
+    )
+    weak_longshot = DataTypeSpec(
+        name="Weak_Longshot", modality="horizon", description="Too unlikely for cost",
+        unit_label="probe", unit_cost_usd=0.5, probe_cost_usd=0.5,
+        hit_probability=0.01, upside_importance=60.0,
+    )
+    rev_rank = rank_horizon_opportunities([strong_safe, weak_longshot], budget_usd=5.0, sequential_reversible=True)
+    assert rev_rank[0].name == "Strong_Prior"
+
+    # Monte Carlo empirical check of Theorem 8 (20,000 paired draws): EV(Rare->Safe) - EV(Safe->Rare) == p2 * c1 = +0.05!
+    rng = np.random.default_rng(42)
+    n_mc = 20_000
+    hit_safe = rng.random(n_mc) < 0.80
+    hit_rare = rng.random(n_mc) < 0.05
+    # Order Rare -> Safe: pay 1.0 for rare; if miss, pay 1.0 for safe; keep max payoff
+    pay_rs = np.where(hit_rare, 100.0 - 1.0, np.where(hit_safe, 10.0 - 2.0, -2.0))
+    # Order Safe -> Rare: pay 1.0 for safe; since z_rare=90 > V_safe=10, always still probe rare (pay +1.0); keep max
+    pay_sr = np.where(hit_rare, 100.0 - 2.0, np.where(hit_safe, 10.0 - 2.0, -2.0))
+    diff = float(np.mean(pay_rs - pay_sr))
+    assert abs(diff - 0.05) < 0.006
 

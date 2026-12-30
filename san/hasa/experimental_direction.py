@@ -74,6 +74,9 @@ class DataTypeSpec:
     available_existing_units: Optional[int] = None
     evidence_level: str = "assumed"                # "assumed" | "estimated_cross_fitted" | "experimentally_demonstrated"
     probe_cost_usd: Optional[float] = None         # Optional cheap exploratory probe cost
+    hit_probability: Optional[float] = None        # Optional prior P(discovery succeeds) in (0, 1] for Weitzman horizon ranking
+    upside_importance: Optional[float] = None      # Optional payoff/importance V > baseline if discovery succeeds
+    horizon_barrier_bits: float = 0.0              # Optional MDL local-minimum barrier height H >= 0 requiring jump/warp
 
     def projection_vector(self, axes: Sequence[str] = LATENT_FAILURE_AXES) -> np.ndarray:
         """Oblique loading vector `v_m ∈ R^K` onto the latent physical dimensions."""
@@ -101,6 +104,9 @@ class DataTypeSpec:
             "unit_cost_usd": float(self.unit_cost_usd),
             "setup_cost_usd": float(self.setup_cost_usd),
             "probe_cost_usd": None if self.probe_cost_usd is None else float(self.probe_cost_usd),
+            "hit_probability": None if self.hit_probability is None else float(self.hit_probability),
+            "upside_importance": None if self.upside_importance is None else float(self.upside_importance),
+            "horizon_barrier_bits": float(self.horizon_barrier_bits),
             "cycle_days": float(self.cycle_days),
             "current_coverage": float(self.current_coverage),
             "half_saturation": float(self.half_saturation),
@@ -469,6 +475,206 @@ def estimate_empirical_projection(
         seed=seed,
     )
     return dict(rep.shrunk_loadings)
+
+
+@dataclass
+class PriorUncertaintyTradeoffReport:
+    """Exact geometric tradeoff diagnosis (`reasoning_helper/TRADEOFFS.md` + HorizonExplorationTheory Thms 4–5)."""
+
+    common_improvement_margin_gamma: float
+    has_simultaneous_improvement: bool
+    is_genuine_pareto_tradeoff: bool
+    simultaneous_direction: Optional[List[float]]
+    prior_directional_derivative: float
+    uncertainty_directional_derivative: float
+    pareto_tradeoff_slope: Optional[float]
+    advice: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "common_improvement_margin_gamma": round(float(self.common_improvement_margin_gamma), 6),
+            "has_simultaneous_improvement": bool(self.has_simultaneous_improvement),
+            "is_genuine_pareto_tradeoff": bool(self.is_genuine_pareto_tradeoff),
+            "simultaneous_direction": None if self.simultaneous_direction is None else [round(float(x), 6) for x in self.simultaneous_direction],
+            "prior_directional_derivative": round(float(self.prior_directional_derivative), 6),
+            "uncertainty_directional_derivative": round(float(self.uncertainty_directional_derivative), 6),
+            "pareto_tradeoff_slope": None if self.pareto_tradeoff_slope is None else round(float(self.pareto_tradeoff_slope), 6),
+            "advice": self.advice,
+        }
+
+
+@dataclass
+class HorizonOpportunityScore:
+    """Weitzman Pandora's Box + Warp-Homotopy score for an uncertain / over-the-horizon opportunity."""
+
+    name: str
+    hit_probability: float
+    upside_importance: float
+    probe_cost: float
+    standalone_expected_net_value: float
+    weitzman_reservation_index: float
+    horizon_barrier_bits: float
+    warp_lambda_to_flatten: Optional[float]
+    selection_regime: str                   # "sequential_weitzman_index" | "single_shot_expected_value"
+    requires_unwarped_independent_gate: bool = True
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "hit_probability": round(float(self.hit_probability), 5),
+            "upside_importance": round(float(self.upside_importance), 5),
+            "probe_cost": round(float(self.probe_cost), 5),
+            "standalone_expected_net_value": round(float(self.standalone_expected_net_value), 5),
+            "weitzman_reservation_index": round(float(self.weitzman_reservation_index), 5),
+            "horizon_barrier_bits": round(float(self.horizon_barrier_bits), 5),
+            "warp_lambda_to_flatten": None if self.warp_lambda_to_flatten is None else round(float(self.warp_lambda_to_flatten), 5),
+            "selection_regime": self.selection_regime,
+            "requires_unwarped_independent_gate": bool(self.requires_unwarped_independent_gate),
+        }
+
+
+def diagnose_prior_uncertainty_tradeoff(
+    grad_prior: Sequence[float],
+    grad_uncertainty: Sequence[float],
+    *,
+    tol: float = 1e-9,
+) -> PriorUncertaintyTradeoffReport:
+    """Test whether prior exploitation vs. uncertainty exploration is a genuine Pareto tradeoff or has a joint win.
+
+    Computes the exact common-improvement margin `γ = min_{p ∈ [0, 1]} ||p g_1 + (1 - p) g_2||_2`
+    (from `reasoning_helper/TRADEOFFS.md` Lemma 1 and `HorizonExplorationTheory.lean` Thms 4–5):
+      - `γ > 0`: NOT on the Pareto frontier -> returns exact steepest unit vector `v* = q / ||q||`
+        improving BOTH prior-aligned value AND uncertainty exploration by at least `γ`.
+      - `γ == 0` (nonzero antiparallel gradients): genuine irreducible Pareto tradeoff where every
+        move gaining uncertainty strictly sacrifices prior value at slope `||g_1|| / ||g_2||`.
+    """
+    g1 = np.asarray(grad_prior, dtype=np.float64)
+    g2 = np.asarray(grad_uncertainty, dtype=np.float64)
+    if g1.shape != g2.shape or g1.ndim != 1 or g1.size == 0:
+        raise ValueError("grad_prior and grad_uncertainty must be non-empty 1D vectors of equal length")
+
+    n1 = float(np.linalg.norm(g1))
+    n2 = float(np.linalg.norm(g2))
+    if n1 <= tol or n2 <= tol:
+        return PriorUncertaintyTradeoffReport(
+            common_improvement_margin_gamma=0.0,
+            has_simultaneous_improvement=False,
+            is_genuine_pareto_tradeoff=False,
+            simultaneous_direction=None,
+            prior_directional_derivative=0.0,
+            uncertainty_directional_derivative=0.0,
+            pareto_tradeoff_slope=None,
+            advice="At least one gradient is zero; first-order tradeoff test is degenerate.",
+        )
+
+    # Exact minimum-norm point q on segment [g1, g2]: q(p) = g2 + p * (g1 - g2), p ∈ [0, 1]
+    diff = g1 - g2
+    denom = float(np.dot(diff, diff))
+    if denom <= tol * tol:
+        p_star = 0.5
+    else:
+        p_star = float(np.clip(-float(np.dot(g2, diff)) / denom, 0.0, 1.0))
+    q = g2 + p_star * diff
+    gamma = float(np.linalg.norm(q))
+
+    if gamma > tol:
+        v_star = q / gamma
+        d1 = float(np.dot(g1, v_star))
+        d2 = float(np.dot(g2, v_star))
+        return PriorUncertaintyTradeoffReport(
+            common_improvement_margin_gamma=gamma,
+            has_simultaneous_improvement=True,
+            is_genuine_pareto_tradeoff=False,
+            simultaneous_direction=[float(x) for x in v_star],
+            prior_directional_derivative=d1,
+            uncertainty_directional_derivative=d2,
+            pareto_tradeoff_slope=None,
+            advice=(
+                f"Off-Pareto (γ={gamma:.4f} > 0): NO genuine tradeoff yet. Move along `simultaneous_direction` "
+                f"to increase BOTH prior-aligned value (+{d1:.4f}) AND uncertainty exploration (+{d2:.4f})."
+            ),
+        )
+
+    slope = n1 / max(n2, tol)
+    return PriorUncertaintyTradeoffReport(
+        common_improvement_margin_gamma=0.0,
+        has_simultaneous_improvement=False,
+        is_genuine_pareto_tradeoff=True,
+        simultaneous_direction=None,
+        prior_directional_derivative=0.0,
+        uncertainty_directional_derivative=0.0,
+        pareto_tradeoff_slope=slope,
+        advice=(
+            f"On Pareto frontier (γ=0, antiparallel gradients, slope={slope:.3f}): genuine irreducible tradeoff "
+            f"between prior knowledge and uncertainty exploration. Use Weitzman reservation-price ordering for "
+            f"sequential reversible probes or standalone EV for single-shot budgets."
+        ),
+    )
+
+
+def rank_horizon_opportunities(
+    specs: Sequence[DataTypeSpec],
+    *,
+    budget_usd: float,
+    baseline_value: float = 0.0,
+    sequential_reversible: bool = True,
+) -> List[HorizonOpportunityScore]:
+    """Rank uncertain / over-the-horizon discoveries via exact Weitzman Pandora's Box vs. single-shot EV.
+
+    Formal grounding (`HorizonExplorationTheory.lean` Thms 6–9):
+      - **Sequential reversible probes** (budget allows backup after a miss): rank positive-EV
+        opportunities by exact Weitzman reservation index `z_i = (V_i - B) - c_i / p_i`.
+        Cheap, less-likely, higher-importance probes naturally go FIRST even when their standalone
+        EV is lower than a safe incremental option (saving `p_2 * c_1` in expected cost on hit!).
+      - **Single-shot budget** (`sequential_reversible=False` or budget too small for >1 probe):
+        rank by standalone expected net value `p_i * (V_i - B) - c_i`.
+      - Every over-the-horizon jump with `horizon_barrier_bits > 0` reports the exact warp
+        complexity discount `λ*` needed to flatten the barrier during exploration, while requiring
+        an unwarped independent validation gate before acceptance (Theorem 3).
+    """
+    eligible: List[Tuple[DataTypeSpec, float, float, float]] = []
+    for sp in specs:
+        if sp.hit_probability is None or sp.upside_importance is None:
+            continue
+        p = float(np.clip(sp.hit_probability, 1e-12, 1.0))
+        v_net = max(0.0, float(sp.upside_importance) - float(baseline_value))
+        c = float(sp.probe_cost_usd) if sp.probe_cost_usd is not None else sp.cost_for_units(1)
+        if c <= float(budget_usd) + 1e-9:
+            eligible.append((sp, p, v_net, c))
+
+    # Determine whether budget physically permits sequential backup (at least 2 cheapest probes fit)
+    costs_sorted = sorted(c for _, _, _, c in eligible)
+    can_back_up = sequential_reversible and (len(costs_sorted) >= 2) and (costs_sorted[0] + costs_sorted[1] <= float(budget_usd) + 1e-9)
+    regime = "sequential_weitzman_index" if can_back_up else "single_shot_expected_value"
+
+    out: List[HorizonOpportunityScore] = []
+    for sp, p, v_net, c in eligible:
+        ev = p * v_net - c
+        z_idx = v_net - (c / p)
+        h_bits = max(0.0, float(sp.horizon_barrier_bits))
+        # Warp discount λ* ∈ (0, 1] flattening barrier H when expected residual credit is v_net
+        warp_lam = None if h_bits <= 1e-12 else float(np.clip(v_net / (v_net + h_bits), 0.05, 1.0))
+        out.append(
+            HorizonOpportunityScore(
+                name=sp.name,
+                hit_probability=p,
+                upside_importance=float(sp.upside_importance),
+                probe_cost=c,
+                standalone_expected_net_value=ev,
+                weitzman_reservation_index=z_idx,
+                horizon_barrier_bits=h_bits,
+                warp_lambda_to_flatten=warp_lam,
+                selection_regime=regime,
+                requires_unwarped_independent_gate=True,
+            )
+        )
+
+    if regime == "sequential_weitzman_index":
+        # Positive-EV opportunities ranked by Weitzman reservation index z_i = V_net - c / p
+        out.sort(key=lambda x: (x.standalone_expected_net_value > 0.0, x.weitzman_reservation_index, x.standalone_expected_net_value), reverse=True)
+    else:
+        out.sort(key=lambda x: (x.standalone_expected_net_value, x.weitzman_reservation_index), reverse=True)
+    return out
 
 
 @dataclass
