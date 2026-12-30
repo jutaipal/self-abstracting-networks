@@ -13,6 +13,7 @@
     - `380fc07` (Sync `inference-time-self-abstraction@e1d3d0d`, 101 Lean 4 theorems, 8 ITSA tests; expose `HierarchicalTriPermissionITSA`, `discover_correlated_pair_groups`, `select_next_query_eig` under `san.itsa`)
     - `d224ce1` (Add `autoseed_graph` v0.1.8 parity to `san.autoseed.LayerCakeAbstractor`; 62/62 tests green)
     - `929499e` (Add `san.visionary` stall-triggered sparse beyond-horizon escape solver: `PriorEffortField`, `VisionaryEscapeSolver`, `VisionaryDestructor`, `VisionaryDirectionProposer`, vMF/Langevin math + Warp-11 + Kraft Destructor; 22/22 tests green)
+    - `044a22e` (Add light `lazy_on_stall` 4-stage Advice-Deviation Ladder, `VisionaryAdviser`, and `AdviceDeviationAdviser` in `san.visionary`; 25/25 tests green)
   - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
   - `jutaipal/autoseed_graph@main`: `60fd90d` (Release `v0.1.8`: Layer-Cake API parity across binary, Gaussian, and multiclass; 47/47 pytest + `check_dyadic.py` green)
 
@@ -225,3 +226,9 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `92777f1` (Mission 1: replaced hardcoded column prefixes with vectorized all-pairs BLAS & exact conditioned 2nd-moment parity screening across all C(d,3) triples; strict `val_confirm` isolation from `inspect()`/advisers; fixed `CompositeAdviser` sub-call accounting, `AWAITING_HUMAN` billing, and monotonic expenditure/Kraft step across `rollback()`; verified `max_perm_r2_drift = 0.000000` across 5 seeds × 5 permutations, `d=64` tail recovery `R² = 0.9876`, and `0/20` pure-null FWER)
   - `unified-self-abstractor-api`: `e97a011` (Mission 2: added group-disjoint `val_groups`, `initial_features`, and `pos_part_prod`/`neg_part_prod` to `SANSession`; implemented `adversarial_self_abstractor/protein_dms/zero_shot_stability_asa.py` integrating `r_BB` residual critic + `BiophysicalStabilityAdviser` into `SANSession`; executed strictly leakage-audited MegaScale zero-shot ΔΔG benchmark [`28` unseen proteins, `28,172` mutants, `<=26.6%` verified global seq-id] + 3-fold cluster CV, MGnify Stability absolute ΔG [`455,589` domains], and Domainome 1.0 aPCA auxiliary endpoint [`138` unseen domains across `48` Pfams, `<=29.7%` seq-id]; generated 300-DPI figures, Markdown summary `MISSION2_PROTEIN_STABILITY_REPORT.md`, and 4-page Nature-style PDF report `SAN_Protein_Stability_Report.pdf`; `52/52` pytest green; `main` unchanged pending independent review)
+
+13. `2026-12-30T11:31:05Z`
+> allow visionary creativity later to come up with more direction, or could one ask it where to go? so more random, the other helpers, LLMs and humans are going towards centroid. Would and addition to the API that simply says try reverse also or some other deviation from the advice to any advice help? as an option or default. so first try advice, then advice with error, then go out of advice to see if advice is just slop
+
+14. `2026-12-30T11:40:57Z`
+> OK, but keep the default light, as you correctly said earlier
