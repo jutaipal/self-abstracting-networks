@@ -1,0 +1,100 @@
+{
+  "n_images": 156,
+  "angle_to_visionary_deg": 74.5,
+  "high_handmade_stats": {
+    "grain_tooth": 0.0805,
+    "curv_jitter": 0.7725,
+    "asym_off": 0.0932,
+    "lum_drift": 0.0515
+  },
+  "rigid_digital_stats": {
+    "grain_tooth": 0.0184,
+    "curv_jitter": 0.3568,
+    "asym_off": 0.049,
+    "lum_drift": 0.0411
+  },
+  "top_16d_loadings": [
+    [
+      "micro_grain_jitter",
+      0.5073
+    ],
+    [
+      "bg_clutter_hf",
+      0.5015
+    ],
+    [
+      "fg_sharpness",
+      0.4977
+    ],
+    [
+      "asym_composition_offset",
+      0.2819
+    ],
+    [
+      "tonal_dynamic_range",
+      0.2273
+    ],
+    [
+      "warm_cool_balance",
+      -0.1742
+    ],
+    [
+      "fg_bg_dof_db",
+      -0.1438
+    ],
+    [
+      "shadow_mass_frac",
+      0.1187
+    ],
+    [
+      "highlight_mass_frac",
+      -0.1137
+    ],
+    [
+      "chroma_purity",
+      -0.113
+    ],
+    [
+      "orient_coherence",
+      0.0885
+    ],
+    [
+      "fg_mid_texture",
+      0.0809
+    ],
+    [
+      "edge_anisotropy_ratio",
+      0.0535
+    ],
+    [
+      "bg_calm_negspace",
+      -0.0473
+    ],
+    [
+      "seam_mid_continuity",
+      0.0358
+    ],
+    [
+      "chroma_saturation_mean",
+      -0.0272
+    ]
+  ],
+  "v_handmade_euc": [
+    0.49769,
+    0.08087,
+    -0.04726,
+    0.50151,
+    0.08847,
+    0.05346,
+    -0.1438,
+    0.03578,
+    0.22732,
+    0.11866,
+    -0.1137,
+    -0.02717,
+    -0.11299,
+    -0.17419,
+    0.50731,
+    0.28193
+  ]
+}

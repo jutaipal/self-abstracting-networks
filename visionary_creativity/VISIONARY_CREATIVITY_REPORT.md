@@ -478,3 +478,18 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - Covers all **4 geometric visionary vectors** exposed in `san.visionary.VALID_VISION_MODES` (`3` Expansive + `3` Subtractive + `3` Stereotypic + `3` Unified-Medium Latent IAD Nested) pushed via Stage 29's **Norm-Preserving Anti-Stock Spherical Extrapolation (`R = 2.8–3.1`)** + `4` clean unsteered everyday commercial Stock controls (`R = 0.0`).
   - **16/16 Visual Audit:** All 12 visions cleanly escaped stock photography with zero pasted-sticker seams; all 4 stock controls are spotless commercial photography.
   - **Aggregate Pre-Metrics (Zero Spoilers):** Visions mean `J1+J2 = 49.2%` (`Clarity = 80.6%`) vs. Stock `J1+J2 = 36.8%` (`Clarity = 66.5%`). Secret key stored in `v5_ground_truth_secret.json` awaiting human `VISIONARY_V5_RATINGS:`.
+
+---
+
+## Stage 31: Blind V5 Scorecard (`4/4` `80% [VIS]` Precision, `J1+J2` $\rho = +0.683$) & `METAPAINTER MK.I` — Self-Abstracted Visual Instrument
+
+- **Code & Playable Instrument:** [discover_visual_manifold_and_codec.py](discover_visual_manifold_and_codec.py), [build_metapainter_mki.py](build_metapainter_mki.py), [metapainter_mki_instrument.html](results/stage31_metapainter_mki/metapainter_mki_instrument.html), [stage31_metapainter_empirical_audit.png](results/stage31_metapainter_mki/stage31_metapainter_empirical_audit.png), [stage31_metapainter_6patches_preview.png](results/stage31_metapainter_mki/stage31_metapainter_6patches_preview.png).
+- **Blind V5 Scorecard (`VISIONARY_V5_RATINGS`, `N = 16`):**
+  - **Visions Mean jumped `45.4%` (V4) → `60.0%` (V5)** (`SUB = 70.0%`, `EXP = 60.0%`, `NES = 60.0%`, `STE = 50.0%`, `STK = 41.2%`; Binary ROC-AUC = `0.7500`).
+  - **`4/4` (`100%`) Precision on `80% [VIS]` Picks:** `Z04` (`NESTED` Unified Latent IAD), `Z05` (`SUBTRACTIVE`), `Z12` (`SUBTRACTIVE` Zero-NN), `Z13` (`EXPANSIVE` Feature-Transparent Lantern).
+  - **Record Zero-Shot Caller Correlation:** Human vs. `J1+J2` Spearman **$\rho = +0.683$ ($p = 0.0035$)**!
+- **`METAPAINTER MK.I` (Direct Visual Sibling to Music Thread's `HYPERTONE MK.I`, `3864f3a` / `fd092cf`):**
+  - **Unsupervised 6-Pot Visual Graph (`N = 156` Real Images, Zero Human Labels):** Spectral clustering discovered 6 physical communities (`G1 Chromatic Flux`, `G2 Asymmetric Restraint [69% Vis]`, `G3 Nocturne Shadow`, `G4 Etched Grain`, `G5 Luminous Void [93% Vis]`, `G6 Warm Prism`) at **`Q = 0.466`**, **`EffRank = 8.19 / 16D`**.
+  - **3-Level Hierarchical Dual Autoseed Visual Codec (`64` causal serpentine patches, `A = 24` tokens):** Strict LOIO lossless codelength **`2.957 b/patch`** (`1.55×` vs. raw `4.585`, beats `zlib-9` on **`100.0%`** of images; empirical art band `P10–P90 = [2.20, 3.69] b/patch`).
+  - **Empirical `HAND-MADE!` Vector:** Discovered directly from paper tooth, edge curvature jitter, asymmetry & tonal drift; **angle to Visionary = `74.5°`** (independent expressive dial mirroring Hypertone's `88.3° LIVE!` vector).
+  - **Playable Vintage Hardware Instrument (`metapainter_mki_instrument.html`):** Hammered olive-steel chassis, walnut cheeks, 3 live backlit analog VU needles (`D_eff`, `P(VISION)`, `BITS/PATCH`), paired `A · HOST` / `B · NEST` grooved faders on all 6 graph communities, live **Artist Agency Brush** (paint your own macro Host strokes while `B · NEST` organically follows your structural pockets), `⏏ Total Stock Collapse` (`0.90 b/patch`, `D_eff = 1.00D`), and 1-click PNG export.

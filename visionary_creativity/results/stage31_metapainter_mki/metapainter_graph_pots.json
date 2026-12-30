@@ -1,0 +1,265 @@
+{
+  "n_images": 156,
+  "K": 6,
+  "graph_modularity_Q": 0.4663,
+  "feature_names": [
+    "fg_sharpness",
+    "fg_mid_texture",
+    "bg_calm_negspace",
+    "bg_clutter_hf",
+    "orient_coherence",
+    "edge_anisotropy_ratio",
+    "fg_bg_dof_db",
+    "seam_mid_continuity",
+    "tonal_dynamic_range",
+    "shadow_mass_frac",
+    "highlight_mass_frac",
+    "chroma_saturation_mean",
+    "chroma_purity",
+    "warm_cool_balance",
+    "micro_grain_jitter",
+    "asym_composition_offset"
+  ],
+  "pots": [
+    {
+      "pot_id": "G1",
+      "name": "Chromatic Flux",
+      "subtitle": "Dense Chroma \u00b7 Kinetic",
+      "n_images": 22,
+      "vision_share_pct": 18.2,
+      "top_positive_dims": [
+        "chroma_saturation_mean",
+        "bg_clutter_hf",
+        "fg_sharpness"
+      ],
+      "top_negative_dims": [
+        "chroma_purity",
+        "warm_cool_balance"
+      ],
+      "centroid_z": [
+        0.723,
+        0.577,
+        -0.328,
+        0.962,
+        -0.51,
+        -0.328,
+        -0.787,
+        0.11,
+        0.626,
+        0.681,
+        -0.291,
+        1.536,
+        -1.538,
+        -0.868,
+        0.713,
+        -0.743
+      ],
+      "exemplars": [
+        "B_V04",
+        "B_V05",
+        "B_V06",
+        "B_V08"
+      ]
+    },
+    {
+      "pot_id": "G2",
+      "name": "Asymmetric Restraint",
+      "subtitle": "Off-Center \u00b7 Pure Tone",
+      "n_images": 32,
+      "vision_share_pct": 68.8,
+      "top_positive_dims": [
+        "asym_composition_offset",
+        "chroma_purity",
+        "orient_coherence"
+      ],
+      "top_negative_dims": [
+        "chroma_saturation_mean",
+        "shadow_mass_frac"
+      ],
+      "centroid_z": [
+        -0.402,
+        -0.064,
+        -0.152,
+        -0.451,
+        0.494,
+        0.298,
+        0.209,
+        -0.418,
+        -0.334,
+        -0.662,
+        -0.257,
+        -0.892,
+        0.636,
+        -0.112,
+        -0.415,
+        1.162
+      ],
+      "exemplars": [
+        "B_V03",
+        "B_V14",
+        "B_W02",
+        "B_W23"
+      ]
+    },
+    {
+      "pot_id": "G3",
+      "name": "Nocturne Shadow",
+      "subtitle": "Deep Mass \u00b7 Crisp DoF",
+      "n_images": 26,
+      "vision_share_pct": 30.8,
+      "top_positive_dims": [
+        "shadow_mass_frac",
+        "fg_bg_dof_db",
+        "tonal_dynamic_range"
+      ],
+      "top_negative_dims": [
+        "micro_grain_jitter",
+        "bg_clutter_hf"
+      ],
+      "centroid_z": [
+        -0.352,
+        0.672,
+        -0.223,
+        -0.624,
+        -0.11,
+        -0.548,
+        0.783,
+        0.214,
+        0.754,
+        0.903,
+        -0.045,
+        0.053,
+        0.095,
+        -0.097,
+        -0.626,
+        -0.011
+      ],
+      "exemplars": [
+        "B_V01",
+        "B_V18",
+        "B_V20",
+        "B_W09"
+      ]
+    },
+    {
+      "pot_id": "G4",
+      "name": "Etched Grain",
+      "subtitle": "Micro-Tooth \u00b7 Sharp Ink",
+      "n_images": 34,
+      "vision_share_pct": 32.4,
+      "top_positive_dims": [
+        "micro_grain_jitter",
+        "fg_sharpness",
+        "bg_clutter_hf"
+      ],
+      "top_negative_dims": [
+        "fg_bg_dof_db",
+        "chroma_saturation_mean"
+      ],
+      "centroid_z": [
+        1.166,
+        0.188,
+        -0.067,
+        1.106,
+        0.654,
+        0.347,
+        -0.617,
+        0.359,
+        0.474,
+        0.037,
+        -0.128,
+        -0.232,
+        0.008,
+        0.009,
+        1.189,
+        -0.165
+      ],
+      "exemplars": [
+        "B_V02",
+        "B_V07",
+        "B_V12",
+        "B_V17"
+      ]
+    },
+    {
+      "pot_id": "G5",
+      "name": "Luminous Void",
+      "subtitle": "93% Vis \u00b7 Calm Negative",
+      "n_images": 15,
+      "vision_share_pct": 93.3,
+      "top_positive_dims": [
+        "highlight_mass_frac",
+        "fg_bg_dof_db",
+        "bg_calm_negspace"
+      ],
+      "top_negative_dims": [
+        "shadow_mass_frac",
+        "chroma_saturation_mean"
+      ],
+      "centroid_z": [
+        -0.39,
+        0.089,
+        0.939,
+        -0.779,
+        -0.689,
+        0.709,
+        1.067,
+        -0.037,
+        -0.381,
+        -0.908,
+        2.41,
+        -0.877,
+        0.227,
+        -0.126,
+        -0.804,
+        -0.514
+      ],
+      "exemplars": [
+        "B_V10",
+        "B_W20",
+        "B_X16",
+        "B_X22"
+      ]
+    },
+    {
+      "pot_id": "G6",
+      "name": "Warm Prism",
+      "subtitle": "Warm-Cool \u00b7 Facet Glow",
+      "n_images": 27,
+      "vision_share_pct": 11.1,
+      "top_positive_dims": [
+        "warm_cool_balance",
+        "chroma_saturation_mean",
+        "chroma_purity"
+      ],
+      "top_negative_dims": [
+        "fg_mid_texture",
+        "tonal_dynamic_range"
+      ],
+      "centroid_z": [
+        -1.026,
+        -1.328,
+        0.225,
+        -0.609,
+        -0.506,
+        -0.389,
+        -0.176,
+        -0.233,
+        -1.225,
+        -0.182,
+        -0.593,
+        0.534,
+        0.273,
+        0.991,
+        -0.537,
+        -0.268
+      ],
+      "exemplars": [
+        "B_V11",
+        "B_V16",
+        "B_W01",
+        "B_W05"
+      ]
+    }
+  ]
+}
