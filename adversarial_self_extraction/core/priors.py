@@ -1,6 +1,6 @@
-"""Backward-compatibility shim re-exporting canonical `StructurePrior`, `PriorController`,
-and `SearchSchedule` from `san.core.priors`.
+"""Backward-compatibility shim re-exporting ASA/ASE priors, schedules, and warp tables
+from `san.asa.schedules`.
 """
 from __future__ import annotations
 
-from san.core.priors import *  # noqa: F401,F403
+from san.asa.schedules import *  # noqa: F401,F403

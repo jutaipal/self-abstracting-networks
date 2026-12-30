@@ -135,16 +135,21 @@ class DynamicReversibleITSA:
         means = np.zeros(len(X2), dtype=np.float64)
         stds = np.zeros(len(X2), dtype=np.float64)
         vs_vars = np.zeros(len(X2), dtype=np.float64)
+        param_vars = np.zeros(len(X2), dtype=np.float64)
+        aleat_var = float(self._engine.base_sigma ** 2)
         for i in range(len(X2)):
             mu, sigma, info = self._engine.predict_one(X2[i])
             means[i] = mu
             stds[i] = sigma
-            vs_vars[i] = float(info.get("vs_disagreement_var", 0.0))
+            vs_v = float(info.get("vs_disagreement_var", 0.0))
+            vs_vars[i] = vs_v
+            param_vars[i] = max(0.0, float(sigma ** 2) - aleat_var - vs_v)
         return Prediction(
             mean=means,
             uncertainty=UncertaintyEstimate(
                 total_std=stds,
-                aleatoric_var=np.full(len(X2), float(self._engine.base_sigma ** 2), dtype=np.float64),
+                aleatoric_var=np.full(len(X2), aleat_var, dtype=np.float64),
+                parameter_var=param_vars,
                 structural_var=vs_vars,
             ),
         )
@@ -226,36 +231,53 @@ class DynamicReversibleITSA:
         return out
 
     def checkpoint(self) -> Any:
-        """Snapshot mutable ITSA state (active/dormant/version-space/CUSUM buffers) for rollback."""
+        """Snapshot ALL mutable ITSA state (active/dormant/VS/CUSUM buffers/counters/revision history)."""
+        e = self._engine
+        counters = {
+            "n_promotions": int(e.n_promotions),
+            "n_dormant_revivals": int(e.n_dormant_revivals),
+            "n_reversions_to_dormant": int(e.n_reversions_to_dormant),
+            "n_sign_flips": int(e.n_sign_flips),
+            "n_ephemeral_burst_flags": int(e.n_ephemeral_burst_flags),
+            "n_vs_created": int(e.n_vs_created),
+            "n_vs_resolved": int(e.n_vs_resolved),
+            "n_inventions": int(e.n_inventions),
+        }
         return (
-            copy.deepcopy(self._engine.active_mechs),
-            copy.deepcopy(self._engine.dormant_library),
-            copy.deepcopy(self._engine.version_spaces),
-            list(self._engine.win_X),
-            list(self._engine.win_y),
-            list(self._engine.win_base),
-            int(self._engine.t_ep),
-            float(self._engine.blindness_cusum),
-            int(self._engine.last_invention_t),
-            list(self._engine.events),
+            copy.deepcopy(e.active_mechs),
+            copy.deepcopy(e.dormant_library),
+            copy.deepcopy(e.version_spaces),
+            list(e.win_X),
+            list(e.win_y),
+            list(e.win_base),
+            int(e.t_ep),
+            float(e.blindness_cusum),
+            int(e.last_invention_t),
+            list(e.events),
             int(self._seen_events),
+            counters,
+            list(self.revision_history.records),
         )
 
     def rollback(self, snapshot: Any) -> None:
         (
-            act, dorm, vs, wx, wy, wb, t_ep, b_cusum, last_inv, evs, seen
+            act, dorm, vs, wx, wy, wb, t_ep, b_cusum, last_inv, evs, seen, counters, rev_recs
         ) = snapshot
-        self._engine.active_mechs = copy.deepcopy(act)
-        self._engine.dormant_library = copy.deepcopy(dorm)
-        self._engine.version_spaces = copy.deepcopy(vs)
-        self._engine.win_X = list(wx)
-        self._engine.win_y = list(wy)
-        self._engine.win_base = list(wb)
-        self._engine.t_ep = int(t_ep)
-        self._engine.blindness_cusum = float(b_cusum)
-        self._engine.last_invention_t = int(last_inv)
-        self._engine.events = list(evs)
+        e = self._engine
+        e.active_mechs = copy.deepcopy(act)
+        e.dormant_library = copy.deepcopy(dorm)
+        e.version_spaces = copy.deepcopy(vs)
+        e.win_X = list(wx)
+        e.win_y = list(wy)
+        e.win_base = list(wb)
+        e.t_ep = int(t_ep)
+        e.blindness_cusum = float(b_cusum)
+        e.last_invention_t = int(last_inv)
+        e.events = list(evs)
+        for k, v in counters.items():
+            setattr(e, k, int(v))
         self._seen_events = int(seen)
+        self.revision_history = RevisionHistory(records=list(rev_recs))
         self._pending_obs.clear()
 
 

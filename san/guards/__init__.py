@@ -91,10 +91,40 @@ THEORY_PROVENANCE: Dict[str, Dict[str, str]] = {
         "lean_ref": "autoseed_graph/layer_cake.py 1-bit switch + 4-bit quantized alpha header",
         "assumptions": "Post-hoc validation blend gating (binary Bernoulli or Gaussian profile likelihood); distinct from causal Ridge Rissanen complexity.",
     },
+    "kraft_weight": {
+        "status": "lean4_verified_theory_and_tested_python",
+        "lean_ref": "inference-time-self-abstraction: proofs/PingPongAndFluidCrystal.lean",
+        "assumptions": "Universal telescoping prior weight w_t = 1/(t(t+1)), summing to 1 over t >= 1.",
+    },
+    "kraft_residual_selection_bits": {
+        "status": "tested_python_empirical_heuristic",
+        "lean_ref": "adversarial-self-extraction Phase 6 (non-double-counting residual Kraft surcharge)",
+        "assumptions": "Subtracts delta_struct_bits already paid inside Two-Part MDL from effective-rank Kraft surcharge.",
+    },
     "conformal_hypersphere_denoise": {
         "status": "lean4_verified_theory_and_tested_python",
         "lean_ref": "music-kolmogorov-wormhole: Lean 4 Part 9 (34 theorems)",
         "assumptions": "Intended for count/excess null shells or independent SEs; DO NOT blindly apply to correlated continuous Ridge weights without Val-MDL gating.",
+    },
+    "compress_feature_hypersphere": {
+        "status": "verified_alias_of_conformal_hypersphere_denoise",
+        "lean_ref": "music-kolmogorov-wormhole: Lean 4 Part 9 (34 theorems)",
+        "assumptions": "Exact alias of conformal_hypersphere_denoise; same applicability boundary applies.",
+    },
+    "hypersphere_denoise_1edit": {
+        "status": "lean4_verified_theory_and_tested_python",
+        "lean_ref": "music-kolmogorov-wormhole: Lean 4 Part 9 (count-space 1-edit excess shell)",
+        "assumptions": "Non-negative count-space excess subtraction with optional separate-peak collision masking.",
+    },
+    "PerLayerAutoAbstractionGate": {
+        "status": "tested_python_mdl_gate",
+        "lean_ref": "adversarial_self_abstractor/feature_keeper.py Two-Part Val-MDL representation selector",
+        "assumptions": "Selects exact vs. PWM vs. dyadic representation strictly on held-out Two-Part Val-MDL.",
+    },
+    "measure_positional_coupling": {
+        "status": "tested_python_permutation_test",
+        "lean_ref": "Exact column-permutation null preserving per-position PWM marginals",
+        "assumptions": "Exchangeable aligned motif windows; detects pairwise inter-position MI above conformal null floor.",
     },
 }
 

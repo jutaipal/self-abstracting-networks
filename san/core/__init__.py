@@ -1,19 +1,11 @@
-"""`san.core` — Minimal, paradigm-neutral contracts and value types for SAN."""
+"""`san.core` — Minimal, paradigm-neutral contracts and value types for SAN.
+
+Strictly stdlib + NumPy only. Explicit rules, uncertainty decompositions, MDL accounting,
+priors, and guards are all optional capabilities.
+"""
 from __future__ import annotations
 
-from .priors import (
-    MAX_SAFE_WARP,
-    MAX_WARP,
-    PRIOR_FIELD_STATUS,
-    PRIOR_PRESETS,
-    PriorController,
-    SearchSchedule,
-    StructurePrior,
-    VALID_NULL_STRATEGIES,
-    VALID_STAGES,
-    VALID_WARP_TYPES,
-    WARP_SCALE_TABLE,
-)
+from .priors import PRIOR_PRESETS, StructurePrior
 from .protocols import (
     FeatureProposer,
     Generator,
@@ -56,15 +48,11 @@ __all__ = [
     "HasUncertainty",
     "JointModel",
     "Learner",
-    "MAX_SAFE_WARP",
-    "MAX_WARP",
     "OnlineLearner",
     "OptionalDependencyError",
-    "PRIOR_FIELD_STATUS",
     "PRIOR_PRESETS",
     "Prediction",
     "Predictor",
-    "PriorController",
     "Provenance",
     "ResidualPacket",
     "Reversible",
@@ -72,13 +60,8 @@ __all__ = [
     "RevisionRecord",
     "Rule",
     "SAN_CONTRACT_VERSION",
-    "SearchSchedule",
     "StructurePrior",
     "UncertaintyEstimate",
-    "VALID_NULL_STRATEGIES",
-    "VALID_STAGES",
-    "VALID_WARP_TYPES",
-    "WARP_SCALE_TABLE",
     "capabilities_of",
     "coerce_prediction",
 ]

@@ -109,12 +109,22 @@ class CoveringNetKraftGate:
         self.n_ambient_: int = 0
 
     def fit_from_features(self, X: Any) -> "CoveringNetKraftGate":
-        """Build greedy correlation covering net strictly from feature matrix `X` (zero labels)."""
+        """Build greedy correlation covering net strictly from feature matrix `X` (zero labels).
+
+        Zero-variance (constant) columns are treated as degenerate and collapsed together
+        rather than inflating `N_cov`.
+        """
         Xm = np.asarray(X, dtype=np.float64)
         Xc = Xm - np.mean(Xm, axis=0, keepdims=True)
-        sd = np.maximum(np.std(Xc, axis=0, keepdims=True), 1e-12)
-        Xn = Xc / sd
+        raw_sd = np.std(Xc, axis=0)
+        const_mask = raw_sd <= 1e-12
+        sd = np.where(const_mask, 1.0, raw_sd)
+        Xn = Xc / sd[None, :]
         corr = (Xn.T @ Xn) / max(len(Xm), 1)
+        if np.any(const_mask):
+            idx = np.where(const_mask)[0]
+            corr[np.ix_(idx, idx)] = 1.0
+        np.fill_diagonal(corr, 1.0)
         return self.fit_from_corr(corr)
 
     def fit_from_corr(self, corr_matrix: Any) -> "CoveringNetKraftGate":

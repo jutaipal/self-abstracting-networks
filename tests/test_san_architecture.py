@@ -13,11 +13,14 @@ import pytest
 
 
 def test_core_and_guards_have_zero_heavy_dependencies():
-    """Verify `san.core` and `san.guards` import cleanly with pure NumPy/stdlib (no torch/autoseed)."""
+    """Verify `san.core`, `san.guards`, `san.eval`, and lazy `san.asa`/`san.itsa` stay zero-torch."""
     code = (
-        "import sys, san, san.core, san.guards, san.eval; "
-        "assert 'torch' not in sys.modules, 'torch leaked into san.core/guards/eval!'; "
+        "import sys, san, san.core, san.guards, san.eval, san.asa, san.itsa, san.autoseed; "
+        "from san.itsa import LogitContrastSteerer; "
+        "assert 'torch' not in sys.modules, 'torch leaked!'; "
+        "assert 'scipy' not in sys.modules, 'scipy leaked into core/guards!'; "
         "assert 'autoseed_graph' not in sys.modules, 'autoseed_graph leaked!'; "
+        "assert not hasattr(san.core, 'WARP_SCALE_TABLE'), 'ASE warp tables leaked into san.core!'; "
         "print('OK', san.SAN_CONTRACT_VERSION)"
     )
     out = subprocess.check_output([sys.executable, "-c", code], text=True)
@@ -86,11 +89,31 @@ def test_guards_equivalence_distinction_and_provenance():
     res_cf = crystal_fluid_mdl_gate(np.zeros_like(y_reg), y_reg * 0.9, y_reg)
     assert res_cf["task"] == "regression" and res_cf["use_fluid"] is True
 
-    # 5. Conformal hypersphere & provenance registry populated
+    # 5. Conformal hypersphere & FULL provenance registry coverage across all exported guards
+    import san.guards as sg
     hs = conformal_hypersphere_denoise(np.array([0.05, 5.0]), se=np.array([0.2, 0.2]), alpha=0.05)
     assert hs["compressed"][0] == 0.0 and hs["compressed"][1] > 0.0
-    for key in ("kraft_selection_bits", "UniversalVilleSwitch", "SpectralRLCTPhaseSwitch", "estimate_spectral_deff"):
-        assert key in THEORY_PROVENANCE and "assumptions" in THEORY_PROVENANCE[key]
+    for name in sg.__all__:
+        if name == "THEORY_PROVENANCE":
+            continue
+        assert name in THEORY_PROVENANCE, f"Missing THEORY_PROVENANCE entry for {name}"
+        assert "assumptions" in THEORY_PROVENANCE[name]
+
+    # 6. Regression tests for UniversalVilleSwitch anytime bugs (alpha isolation + historical crossing)
+    sw_iso = UniversalVilleSwitch(n_alts=2)
+    sw_iso.update_log2_lr([1.5, 1.5])
+    assert sw_iso.hard_ville_triggered(alpha=0.5) is True
+    assert sw_iso.hard_ville_triggered(alpha=1e-6) is False  # querying alpha=0.5 must NOT latch 1e-6!
+
+    sw_hist = UniversalVilleSwitch(n_alts=2)
+    sw_hist.update_log2_lr([6.5, 6.5])   # crosses 1/0.02 (~5.64 bits)
+    sw_hist.update_log2_lr([-12.0, -12.0])  # subsequently drops below threshold
+    assert sw_hist.hard_ville_triggered(alpha=0.02) is True  # historical crossing preserved!
+
+    # 7. CoveringNetKraftGate collapses zero-variance constant columns
+    X_const = np.column_stack([np.ones(40), np.ones(40) * 3.0, rng.standard_normal(40)])
+    cn_gate = sg.CoveringNetKraftGate(corr_thresh=0.85).fit_from_features(X_const)
+    assert len(cn_gate.rep_indices_) == 2
 
 
 def test_unfamiliar_new_algorithm_plugin_composition_and_eval():
@@ -182,6 +205,8 @@ def test_unfamiliar_new_algorithm_plugin_composition_and_eval():
 
     itsa.rollback(snap)
     assert len(itsa.get_rules()) == 0
+    assert len(itsa.revision_history.records) == 0
+    assert itsa.engine.n_promotions == 0
 
 
 def test_consolidated_asa_generative_predictive_and_joint_contract():
@@ -390,6 +415,14 @@ def test_autoseed_graph_optional_bridge_and_itsa_composition():
         res_c = evaluate_online_causal(itsa_over_lc, [(X_ep, y_ep)], rare_masks=[rare_ep], base_predictor=lc)
         assert res_c["episodes"][0]["rmse"] < res_c["episodes"][0]["base_rmse"] - 0.30
 
+        # Regression test (Review High #1): full-active non-sorted active_ids (e.g. [1, 0]) MUST NOT scramble columns!
+        X_2d = rng.binomial(1, 0.5, size=(200, 2)).astype(np.float64)
+        y_2d = 1.0 * X_2d[:, 0] + 5.0 * X_2d[:, 1] + 0.1 * rng.standard_normal(200)
+        lc2 = LayerCakeAbstractor(task="gaussian", max_layers=3, seed=77)
+        lc2.fit(X_2d[:140], y_2d[:140], X_val=X_2d[140:], y_val=y_2d[140:])
+        f45_2d = evaluate_predictor_f45(lc2, X_2d[140:], y_2d[140:])
+        assert f45_2d["r2"] > 0.95
+
     # 3. Verify LogitContrastSteerer works independently as a distinct runtime steerer
     targets = ["the quick brown fox jumps over the lazy dog"] * 8
     def _draft(prompts, art):
@@ -424,6 +457,11 @@ def test_autoseed_motif_proposer_and_legacy_mode_aliases():
         pkt = ResidualPacket(kind="generative", sample_weights=np.ones(30), neg_weights=np.ones(30))
         cands = prop.propose({"real_samples": real_g, "gen_samples": gen_g}, residuals=pkt)
         assert len(cands) >= 1 and len(cands[0].add_rules) == 1
+        # Regression test (Review High #2): distinct non-None rule_ids & positive z-scores!
+        rids = [c.add_rules[0].rule_id for c in cands]
+        assert all("None" not in rid for rid in rids)
+        assert len(set(rids)) == len(rids)
+        assert all(c.score > 0.0 for c in cands)
 
     # Verify canonical `mode="predictive"` alias in legacy facade
     rng = np.random.default_rng(92)

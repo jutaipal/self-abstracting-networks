@@ -159,17 +159,73 @@ def hypersphere_denoise_1edit(
     }
 
 
+def _pairwise_mi_bits(col_a: np.ndarray, col_b: np.ndarray, V: int) -> float:
+    """Exact empirical mutual information I(X_a; X_b) in bits for discrete tokens in 0..V-1."""
+    n = len(col_a)
+    if n <= 1:
+        return 0.0
+    joint = np.bincount(col_a * V + col_b, minlength=V * V).reshape(V, V).astype(np.float64) / float(n)
+    pa = joint.sum(axis=1, keepdims=True)
+    pb = joint.sum(axis=0, keepdims=True)
+    prod = pa * pb
+    mask = (joint > 0.0) & (prod > 0.0)
+    return float(np.sum(joint[mask] * np.log2(joint[mask] / prod[mask])))
+
+
 def measure_positional_coupling(
-    windows: Sequence[Sequence[int]],
+    aligned_windows: Any,
     vocab_size: int,
-    n_perm: int = 39,
+    n_null: int = 39,
     alpha: float = 0.05,
     seed: int = 0,
 ) -> Dict[str, Any]:
-    """Column-permutation mutual-information test diagnosing whether a motif window family
-    factorizes across positions (PWM-safe) or has significant positional coupling."""
-    from adversarial_self_abstractor.feature_keeper import measure_positional_coupling as _mpc
-    return _mpc(windows, vocab_size, n_perm=n_perm, alpha=alpha, seed=seed)
+    """Pure-NumPy column-permutation test of positional independence (validity of product-measure PWM).
+
+    Permuting each column `j = 0..W-1` independently destroys inter-position coupling while
+    preserving exact per-position PWM marginals `p_j(x)`.
+    """
+    W_arr = np.asarray(aligned_windows, dtype=np.int64)
+    if W_arr.ndim != 2 or W_arr.shape[0] < 4 or W_arr.shape[1] < 2:
+        return {
+            "is_coupled": False,
+            "peak_mi_bits": 0.0,
+            "mi_floor_bits": 0.0,
+            "peak_pair": (0, 0),
+            "suggested_family": "pwm",
+            "n_windows": int(W_arr.shape[0]) if W_arr.ndim == 2 else 0,
+        }
+    H, W = W_arr.shape
+    V = int(vocab_size)
+    pairs = [(j, k) for j in range(W) for k in range(j + 1, W)]
+    obs_mis = [_pairwise_mi_bits(W_arr[:, j], W_arr[:, k], V) for j, k in pairs]
+    best_idx = int(np.argmax(obs_mis))
+    peak_mi = float(obs_mis[best_idx])
+    peak_pair = pairs[best_idx]
+
+    rng = np.random.default_rng(seed)
+    null_max = np.zeros(max(1, int(n_null)), dtype=np.float64)
+    perm_buf = W_arr.copy()
+    for r in range(len(null_max)):
+        for j in range(W):
+            perm_buf[:, j] = W_arr[rng.permutation(H), j]
+        null_max[r] = max(_pairwise_mi_bits(perm_buf[:, j], perm_buf[:, k], V) for j, k in pairs)
+
+    mi_floor = _conformal_quantile(null_max, alpha)
+    is_coupled = bool(peak_mi > mi_floor + 1e-6)
+    if not is_coupled:
+        suggested = "pwm"
+    elif abs(peak_pair[1] - peak_pair[0]) == 1:
+        suggested = "exact_coupled"
+    else:
+        suggested = "dyadic_pair"
+    return {
+        "is_coupled": is_coupled,
+        "peak_mi_bits": round(peak_mi, 4),
+        "mi_floor_bits": round(mi_floor, 4),
+        "peak_pair": peak_pair,
+        "suggested_family": suggested,
+        "n_windows": H,
+    }
 
 
 class PerLayerAutoAbstractionGate:

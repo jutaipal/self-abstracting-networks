@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import copy
 import time
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
-from san.core.priors import StructurePrior, apply_stage_warp_to_fqw, resolve_fqw_kwargs
+from san.asa.schedules import StructurePrior, apply_stage_warp_to_fqw, resolve_fqw_kwargs
 from san.core.types import (
     AbstractionReport,
     CostReport,
@@ -65,6 +65,8 @@ class PredictiveASA:
         enable_fluid_switch: bool = False,
         null_strategy: str = "auto",
         prior: Optional[Any] = None,
+        stage: str = "auto",
+        warp: Any = "auto",
         router_kwargs: Optional[Dict[str, Any]] = None,
         fqw_kwargs: Optional[Dict[str, Any]] = None,
         seed: int = 42,
@@ -80,6 +82,8 @@ class PredictiveASA:
         self.enable_fluid_switch = bool(enable_fluid_switch)
         self.null_strategy = str(null_strategy)
         self.prior = StructurePrior.from_spec(prior)
+        self.stage = str(stage)
+        self.warp = warp
         self.router_kwargs = dict(router_kwargs or {})
         self.fqw_kwargs = dict(fqw_kwargs or {})
         self.seed = int(seed)
@@ -89,7 +93,7 @@ class PredictiveASA:
         self.rules_: List[Rule] = []
         self.revision_history_: RevisionHistory = RevisionHistory()
         self._fit_result: Any = None
-        self._fqw_predict_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None
+        self._fqw_readout_: Optional[Tuple[np.ndarray, np.ndarray, bool]] = None
 
     def fit(
         self,
@@ -129,8 +133,10 @@ class PredictiveASA:
 
             res = run_mixed_self_abstraction(bb_fn, x_tr_t, y_tr_t, x_va_t, y_va_t, **kw)
             self.model_ = res["model"]
+            if hasattr(self.model_, "eval"):
+                self.model_.eval()
             self._fit_result = res
-            self._fqw_predict_fn = None
+            self._fqw_readout_ = None
 
             rev_hist = RevisionHistory()
             for entry in res.get("history", []):
@@ -194,7 +200,7 @@ class PredictiveASA:
         from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor
 
         init_kw, fit_kw = resolve_fqw_kwargs(self.fqw_kwargs, self.prior, ping_pong="auto")
-        init_kw, fit_kw = apply_stage_warp_to_fqw(init_kw, fit_kw, stage="auto", warp="auto")
+        init_kw, fit_kw = apply_stage_warp_to_fqw(init_kw, fit_kw, stage=self.stage, warp=self.warp)
         init_kw.setdefault("seed", self.seed)
         fit_kw.setdefault("verbose", self.verbose)
         engine = UnifiedFQWSelfAbstractor(**init_kw)
@@ -234,13 +240,7 @@ class PredictiveASA:
             coef = np.linalg.solve(A.T @ A + reg, A.T @ y_tr_np.astype(np.float64))
             w_read, b_read = coef[:-1], coef[-1]
 
-        def _predict_fqw(X_in: Any) -> np.ndarray:
-            xt = X_in if isinstance(X_in, torch.Tensor) else torch.as_tensor(X_in, dtype=torch.float32)
-            Phi = engine._eval_library(engine.library, xt, {})
-            pred = (Phi.astype(np.float64) @ w_read + b_read) if Phi.shape[1] > 0 else np.broadcast_to(b_read, (len(xt), len(b_read))).copy()
-            return pred[:, 0] if squeeze_1d else pred
-
-        self._fqw_predict_fn = _predict_fqw
+        self._fqw_readout_ = (w_read, b_read, squeeze_1d)
         self.rules_ = [
             Rule(
                 rule_id=getattr(op, "op_id", f"fqw_op_{i}"),
@@ -269,15 +269,25 @@ class PredictiveASA:
         )
 
     def predict(self, X: Any) -> Prediction:
-        """Strictly pure prediction (no state mutation, no label access)."""
+        """Strictly pure prediction (no state mutation, no label access; enforces `.eval()`)."""
         if self.model_ is None:
             raise RuntimeError("PredictiveASA has not been fitted yet; call fit() first.")
-        if self.backend == "fqw":
-            assert self._fqw_predict_fn is not None
-            return Prediction(mean=np.asarray(self._fqw_predict_fn(X), dtype=np.float64))
         import torch
 
         xt = X if isinstance(X, torch.Tensor) else torch.as_tensor(X, dtype=torch.float32)
+        if self.backend == "fqw":
+            assert self._fqw_readout_ is not None
+            w_read, b_read, squeeze_1d = self._fqw_readout_
+            Phi = self.model_._eval_library(self.model_.library, xt, {})
+            pred = (
+                (Phi.astype(np.float64) @ w_read + b_read)
+                if Phi.shape[1] > 0
+                else np.broadcast_to(b_read, (len(xt), len(b_read))).copy()
+            )
+            return Prediction(mean=np.asarray(pred[:, 0] if squeeze_1d else pred, dtype=np.float64))
+
+        if hasattr(self.model_, "eval"):
+            self.model_.eval()
         with torch.no_grad():
             out = self.model_(xt).detach().cpu().numpy().astype(np.float64)
         return Prediction(mean=out)
@@ -286,12 +296,19 @@ class PredictiveASA:
         return list(self.rules_)
 
     def checkpoint(self) -> Any:
-        return (copy.deepcopy(self.model_), list(self.rules_))
+        return (
+            copy.deepcopy(self.model_),
+            list(self.rules_),
+            copy.deepcopy(self._fqw_readout_),
+            list(self.revision_history_.records),
+        )
 
     def rollback(self, snapshot: Any) -> None:
-        m, r = snapshot
+        m, r, ro, hist = snapshot
         self.model_ = copy.deepcopy(m)
         self.rules_ = list(r)
+        self._fqw_readout_ = copy.deepcopy(ro)
+        self.revision_history_ = RevisionHistory(records=list(hist))
 
 
 __all__ = ["PredictiveASA", "uncertainty_from_discovery_engine"]

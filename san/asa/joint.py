@@ -49,11 +49,19 @@ class JointASAConfig:
 
 
 def _predictive_nll_bits(y: np.ndarray, pred: np.ndarray) -> float:
-    """Exact Gaussian profile NLL (or binary Bernoulli NLL) in total bits."""
+    """Exact Gaussian profile NLL or binary Bernoulli NLL in total bits.
+
+    For binary `{0, 1}` targets, `pred` MUST lie in `[0, 1]` (probabilities); values outside
+    `[0, 1]` raise `ValueError` to prevent silent logit-vs-probability confusion.
+    """
     y_a = np.asarray(y, dtype=np.float64).ravel()
     p_a = np.asarray(pred, dtype=np.float64).ravel()
     uniq = np.unique(y_a)
     if len(uniq) <= 2 and all(float(u) in (0.0, 1.0) for u in uniq):
+        if float(np.min(p_a)) < -1e-6 or float(np.max(p_a)) > 1.0 + 1e-6:
+            raise ValueError(
+                "Binary JointASA predictions must be probabilities in [0, 1] (got values outside [0, 1])."
+            )
         p_clip = np.clip(p_a, 1e-6, 1.0 - 1e-6)
         return float(-np.sum(y_a * np.log2(p_clip) + (1.0 - y_a) * np.log2(1.0 - p_clip)))
     mse = max(float(np.mean((y_a - p_a) ** 2)), 1e-12)
@@ -246,11 +254,25 @@ class JointASA:
             raise RuntimeError("JointASA has not been fitted yet.")
         return self.model_.log_prob_bits(samples)
 
+    def get_rules(self) -> List[Rule]:
+        if self.model_ is None:
+            return []
+        return list(self.model_.get_rules()) if hasattr(self.model_, "get_rules") else []
+
+    def description_length(self, data: Any = None) -> DescriptionLength:
+        if self.model_ is None:
+            return DescriptionLength()
+        if hasattr(self.model_, "description_length"):
+            return self.model_.description_length(data)
+        return DescriptionLength()
+
     def checkpoint(self) -> Any:
-        return copy.deepcopy(self.model_)
+        return (copy.deepcopy(self.model_), list(self.revision_history_.records))
 
     def rollback(self, snapshot: Any) -> None:
-        self.model_ = copy.deepcopy(snapshot)
+        m, hist = snapshot
+        self.model_ = copy.deepcopy(m)
+        self.revision_history_ = RevisionHistory(records=list(hist))
 
 
 __all__ = ["JointASA", "JointASAConfig"]

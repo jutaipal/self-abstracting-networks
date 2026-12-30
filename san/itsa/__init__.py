@@ -1,50 +1,41 @@
 """`san.itsa` — Inference-Time Self-Abstraction (usable across ANY `san.core.Predictor`).
 
-Exports:
-  - `DynamicReversibleITSA`       : Architecture-agnostic online causal ITSA wrapping any `Predictor`.
-  - `LogitContrastSteerer`        : Runtime MIN/MAX logit-bias steerer for frozen LLMs / diffusion.
-  - `InferenceTimeSelfAbstractor` (alias `ITSAEngine`), `SignedAutoseedAnomalyDetector`,
-    `LearnedComputeAllocator` (from `inference_self_abstraction`).
-  - `UniversalVilleSwitch`, `ZeroLabelCollisionRouter`, `ReversePageCUSUM` (from `san.guards`).
+Uses lazy attribute loading so pure-Python/NumPy tools (`LogitContrastSteerer`,
+`UniversalVilleSwitch`, `ZeroLabelCollisionRouter`, `ReversePageCUSUM`) do NOT eagerly
+import PyTorch.
 """
 from __future__ import annotations
 
-from inference_self_abstraction.dynamic_reversible_itsa import (
-    CompetingHypothesisGroup,
-    DynamicMechanism,
-    LearnedComputeAllocator,
-)
-from inference_self_abstraction.itsa_engine import (
-    IckLedgerEntry,
-    InferenceTimeSelfAbstractor,
-    SignedAutoseedAnomalyDetector,
-    StructuralEdit,
-)
-from san.guards.shift import (
-    ReversePageCUSUM,
-    UniversalVilleShiftGate,
-    UniversalVilleSwitch,
-    ZeroLabelCollisionRouter,
-)
+import importlib
+from typing import Any
 
-from .dynamic import DynamicReversibleITSA
-from .steerer import LogitContrastSteerer
+_EXPORTS = {
+    "DynamicReversibleITSA": (".dynamic", "DynamicReversibleITSA"),
+    "InferenceAbstractionArtifact": (".steerer", "InferenceAbstractionArtifact"),
+    "LogitContrastSteerer": (".steerer", "LogitContrastSteerer"),
+    "CompetingHypothesisGroup": ("inference_self_abstraction.dynamic_reversible_itsa", "CompetingHypothesisGroup"),
+    "DynamicMechanism": ("inference_self_abstraction.dynamic_reversible_itsa", "DynamicMechanism"),
+    "LearnedComputeAllocator": ("inference_self_abstraction.dynamic_reversible_itsa", "LearnedComputeAllocator"),
+    "IckLedgerEntry": ("inference_self_abstraction.itsa_engine", "IckLedgerEntry"),
+    "InferenceTimeSelfAbstractor": ("inference_self_abstraction.itsa_engine", "InferenceTimeSelfAbstractor"),
+    "ITSAEngine": ("inference_self_abstraction.itsa_engine", "InferenceTimeSelfAbstractor"),
+    "SignedAutoseedAnomalyDetector": ("inference_self_abstraction.itsa_engine", "SignedAutoseedAnomalyDetector"),
+    "StructuralEdit": ("inference_self_abstraction.itsa_engine", "StructuralEdit"),
+    "ReversePageCUSUM": ("san.guards.shift", "ReversePageCUSUM"),
+    "UniversalVilleShiftGate": ("san.guards.shift", "UniversalVilleShiftGate"),
+    "UniversalVilleSwitch": ("san.guards.shift", "UniversalVilleSwitch"),
+    "ZeroLabelCollisionRouter": ("san.guards.shift", "ZeroLabelCollisionRouter"),
+}
 
-ITSAEngine = InferenceTimeSelfAbstractor
 
-__all__ = [
-    "CompetingHypothesisGroup",
-    "DynamicMechanism",
-    "DynamicReversibleITSA",
-    "ITSAEngine",
-    "IckLedgerEntry",
-    "InferenceTimeSelfAbstractor",
-    "LearnedComputeAllocator",
-    "LogitContrastSteerer",
-    "ReversePageCUSUM",
-    "SignedAutoseedAnomalyDetector",
-    "StructuralEdit",
-    "UniversalVilleShiftGate",
-    "UniversalVilleSwitch",
-    "ZeroLabelCollisionRouter",
-]
+def __getattr__(name: str) -> Any:
+    if name in _EXPORTS:
+        mod_name, attr = _EXPORTS[name]
+        mod = importlib.import_module(mod_name, __name__ if mod_name.startswith(".") else None)
+        return getattr(mod, attr)
+    if name in ("dynamic", "steerer"):
+        return importlib.import_module(f".{name}", __name__)
+    raise AttributeError(f"module 'san.itsa' has no attribute {name!r}")
+
+
+__all__ = sorted(_EXPORTS.keys())

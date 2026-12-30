@@ -222,11 +222,17 @@ class LayerCakeAbstractor:
             else:
                 logits = np.full(len(F), float(self.bias_), dtype=np.float64)
         else:
-            # Handle both full-length weights (len == M) and active-subset weights (len == len(active))
-            if self.weights_.shape[0] == F.shape[1]:
+            # IMPORTANT: `autoseed_graph.layer_cake_fit_*` returns `weights` ordered by
+            # `active_ids` (discovery order, NOT column order!). Always check active-subset
+            # alignment FIRST so full-active non-sorted `active_ids` (e.g. [1, 0]) never scramble columns!
+            if self.weights_.shape[0] == len(self.active_indices_):
+                logits = F[:, self.active_indices_] @ self.weights_ + self.bias_
+            elif self.weights_.shape[0] == F.shape[1]:
                 logits = F @ self.weights_ + self.bias_
             else:
-                logits = F[:, self.active_indices_] @ self.weights_ + self.bias_
+                raise ValueError(
+                    f"Weight shape {self.weights_.shape} incompatible with n_active={len(self.active_indices_)} and n_features={F.shape[1]}"
+                )
 
         if self.task == "binary":
             probs = 1.0 / (1.0 + np.exp(-np.clip(logits, -30.0, 30.0)))
@@ -315,9 +321,11 @@ class AutoseedMotifProposer:
                 patch_shape=self.patch_shape,
                 top_pos=self.top_pos, top_neg=self.top_neg,
             )
-            for m in pos_list + neg_list:
+            for idx_m, m in enumerate(pos_list + neg_list):
                 pol = int(m.get("polarity", 1))
-                rid = f"autoseed_patch:{m.get('patch_key', m.get('pattern'))}"
+                patch_val = m.get("patch", m.get("patch_key", m.get("pattern", idx_m)))
+                rid = f"autoseed_patch:{patch_val}"
+                sc = float(abs(m.get("z", m.get("score", 0.0))))
                 proposals.append(
                     CandidateProposal(
                         op="emerge" if pol >= 0 else "emerge_neg",
@@ -325,13 +333,13 @@ class AutoseedMotifProposer:
                             Rule(
                                 rule_id=rid,
                                 kind="autoseed_kmer_nd",
-                                description=str(m.get("description", rid)),
+                                description=str(m.get("description", f"{rid} (z={sc:.2f})")),
                                 spec=dict(m),
                                 polarity=pol,
                                 provenance=Provenance(origin="autoseed_graph.kmer_nd", op="local_maxima"),
                             )
                         ],
-                        score=float(abs(m.get("score", 0.0))),
+                        score=sc,
                         reason="autoseed_graph kmer_nd local maximum",
                     )
                 )
@@ -342,9 +350,11 @@ class AutoseedMotifProposer:
             w_pos=w_pos, w_neg=w_neg,
             ks=self.ks, edge_label=self.edge_label,
         )
-        for m in pos_g + neg_g:
+        for idx_g, m in enumerate(pos_g + neg_g):
             pol = int(m.get("polarity", 1))
-            rid = f"autoseed_graph:{m.get('key_repr', m.get('description'))}"
+            key_id = m.get("key_repr", m.get("description", idx_g))
+            rid = f"autoseed_graph:{key_id}"
+            sc = float(abs(m.get("z", m.get("score", 0.0))))
             proposals.append(
                 CandidateProposal(
                     op="emerge" if pol >= 0 else "emerge_neg",
@@ -358,7 +368,7 @@ class AutoseedMotifProposer:
                             provenance=Provenance(origin="autoseed_graph.fastmotifs", op="local_maxima"),
                         )
                     ],
-                    score=float(abs(m.get("score", 0.0))),
+                    score=sc,
                     reason="autoseed_graph fastmotifs local maximum",
                 )
             )

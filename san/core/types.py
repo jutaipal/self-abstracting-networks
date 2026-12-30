@@ -117,20 +117,31 @@ class Prediction:
     metadata: Dict[str, Any] = field(default_factory=dict)
 
 
+def _to_float64_array(val: Any) -> np.ndarray:
+    """Safely convert NumPy arrays, Python scalars/lists, or PyTorch CPU/GPU tensors to float64."""
+    if hasattr(val, "detach"):
+        val = val.detach()
+    if hasattr(val, "cpu"):
+        val = val.cpu()
+    if hasattr(val, "numpy"):
+        val = val.numpy()
+    return np.asarray(val, dtype=np.float64)
+
+
 def coerce_prediction(raw: Any) -> Prediction:
-    """Normalize either a `Prediction` object, a `(mean, std)` tuple, or a plain array/scalar."""
+    """Normalize either a `Prediction` object, a `(mean, std)` tuple, or a plain array/tensor/scalar."""
     if isinstance(raw, Prediction):
         return raw
     if isinstance(raw, tuple) and len(raw) >= 2 and not isinstance(raw[0], str):
-        mean_arr = np.asarray(raw[0], dtype=np.float64)
-        std_arr = np.asarray(raw[1], dtype=np.float64)
+        mean_arr = _to_float64_array(raw[0])
+        std_arr = _to_float64_array(raw[1])
         meta = dict(raw[2]) if len(raw) >= 3 and isinstance(raw[2], dict) else {}
         return Prediction(
             mean=mean_arr,
             uncertainty=UncertaintyEstimate(total_std=std_arr),
             metadata=meta,
         )
-    return Prediction(mean=np.asarray(raw, dtype=np.float64))
+    return Prediction(mean=_to_float64_array(raw))
 
 
 @dataclass

@@ -50,12 +50,23 @@ class UniversalVilleSwitch:
         self.log_prior = np.log(w)
         self.cum_log_lr = np.zeros(self.n_alts, dtype=np.float64)
         self.n_steps = 0
+        self.max_log_martingale_nats_: float = 0.0
+        self.max_log_martingale_step_: int = 0
         self.ever_triggered_at_: Optional[int] = None
 
     def reset(self) -> None:
         self.cum_log_lr[:] = 0.0
         self.n_steps = 0
+        self.max_log_martingale_nats_ = 0.0
+        self.max_log_martingale_step_ = 0
         self.ever_triggered_at_ = None
+
+    def _record_running_max(self) -> float:
+        cur = self.log_martingale_nats()
+        if cur > self.max_log_martingale_nats_:
+            self.max_log_martingale_nats_ = cur
+            self.max_log_martingale_step_ = self.n_steps
+        return cur
 
     def update_log2_lr(self, log2_lrs: Sequence[float]) -> float:
         """Advance one strictly causal step with per-alternative `log2(P_k / P_0)` increments (bits).
@@ -67,7 +78,7 @@ class UniversalVilleSwitch:
             raise ValueError(f"Expected {self.n_alts} log2 LRs, got {len(arr)}")
         self.cum_log_lr += arr * math.log(2.0)
         self.n_steps += 1
-        return self.log2_martingale_bits()
+        return self._record_running_max() / math.log(2.0)
 
     def update_discrete(self, p0_obs: float, alt_p_obs: Sequence[float]) -> float:
         """Update with observed-event probabilities under H_0 and each causal alternative.
@@ -80,7 +91,7 @@ class UniversalVilleSwitch:
             raise ValueError(f"Expected {self.n_alts} alt probs, got {len(pa)}")
         self.cum_log_lr += np.log(pa) - math.log(p0)
         self.n_steps += 1
-        return self.log_martingale_nats()
+        return self._record_running_max()
 
     def update_gaussian(self, y_obs: float, mu0: float, alt_mus: Sequence[float], sigma0: float) -> float:
         """Update with observed scalar `y_obs` under Gaussian H_0(mu0, sigma0^2) and causal alts.
@@ -95,7 +106,7 @@ class UniversalVilleSwitch:
         lla = -((float(y_obs) - ma) ** 2) / (2.0 * s2)
         self.cum_log_lr += lla - ll0
         self.n_steps += 1
-        return self.log_martingale_nats()
+        return self._record_running_max()
 
     def log_martingale_nats(self) -> float:
         """Current `ln M_t` (nats)."""
@@ -107,13 +118,16 @@ class UniversalVilleSwitch:
         return self.log_martingale_nats() / math.log(2.0)
 
     def hard_ville_triggered(self, alpha: float = 0.02) -> bool:
-        """True iff the anytime Ville threshold `M_t >= 1 / alpha` has been crossed."""
+        """True iff `max_{1 <= tau <= t} M_tau >= 1 / alpha` (exact anytime Ville event).
+
+        Evaluated against the running maximum `max_log_martingale_nats_` so querying one
+        `alpha` never contaminates another `alpha`, and historical crossings are never missed.
+        """
         thresh = math.log(1.0 / max(float(alpha), 1e-12))
-        if self.log_martingale_nats() >= thresh:
-            if self.ever_triggered_at_ is None:
-                self.ever_triggered_at_ = self.n_steps
-            return True
-        return self.ever_triggered_at_ is not None
+        crossed = self.max_log_martingale_nats_ >= thresh
+        if crossed and self.ever_triggered_at_ is None:
+            self.ever_triggered_at_ = self.max_log_martingale_step_
+        return bool(crossed)
 
     def bayes_shift_weight(self, prior_shift: float = 0.02) -> float:
         """Exact causal Bayesian posterior probability of shift `P(H_1 | F_t)`."""
