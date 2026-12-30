@@ -384,3 +384,9 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `7e1db9a` (tag `hasa-v0.3.0`: added `san/hasa/version.py` with `HASA_VERSION = "0.3.0"`, `HASA_VERSION_INFO`, `HASA_CHANGELOG`, and `hasa_version_banner()`; stamped `hasa_version` into `ExperimentalPlan` and `AdaptiveAcquisitionTrace` serialized outputs; 51/51 tests green; drafted leakage-guarded Mission 2 prompt for a fresh zero-history chat)
+
+29. `2026-12-30T15:20:00Z`
+> report should have future directions also, update the guidance
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `8151e66` (Updated `REPORT_STYLE_GUIDE.md` to require an explicit **Future Directions** section in both the 3–4 page Human Research Brief and the Agent Technical Verification Report — covering existing datasets to ingest first, highest-marginal-utility new experiments/deconfounding probes, high-upside over-the-horizon exploratory directions with epistemic `assumed`/`estimated_cross_fitted`/`experimentally_demonstrated` provenance, and unresolved modeling/theoretical walls with kill/pivot criteria)
