@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edgy &amp; Visionary Escape Hits — Pareto Frontier vs. Cross-Layer Upper-Right Breakout</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --panel: #10192d;
+    --border: #253659;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #fb7185;
+    --purple: #a855f7;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top, #131c3d 0%, var(--bg) 56%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    background: linear-gradient(135deg, rgba(16,25,45,0.97), rgba(22,32,62,0.93));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 26px; color: #f8fafc; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 960px; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stat { background: rgba(7,12,24,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .val { font-size: 20px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+  .stat .sub { font-size: 12px; color: var(--green); }
+
+  h2 { margin: 32px 0 10px; font-size: 20px; color: #7dd3fc; }
+  .section-note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  .hero-breakout {
+    background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(56,189,248,0.09));
+    border: 1.5px solid rgba(16,185,129,0.55);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 36px rgba(16,185,129,0.14);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  .dial-deck {
+    background: linear-gradient(135deg, #101b33, #0e1629);
+    border: 1px solid #2e4570;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .dial-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 15px; }
+  .dial-btn {
+    background: #0b1325;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .dial-btn:hover { border-color: var(--accent); color: #f8fafc; }
+  .dial-btn.active { background: linear-gradient(135deg, #0284c7, #10b981); color: #04101d; border-color: transparent; }
+  .dial-btn.danger.active { background: linear-gradient(135deg, #dc2626, #f97316); color: #fff; }
+  .dial-active-box {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: center;
+    background: rgba(7,12,24,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  @media (max-width: 780px) { .dial-active-box { grid-template-columns: 1fr; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .card.warn { border-color: rgba(239,68,68,0.45); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15.5px; font-weight: 700; color: #f8fafc; margin: 0; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .b-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .b-rose { background: rgba(251,113,133,0.16); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
+  .b-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+  .b-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+  .desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .metrics { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
+  .chip { background: rgba(15,23,42,0.85); border: 1px solid #263654; padding: 3px 7px; border-radius: 6px; }
+  .chip.ok { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  .chip.vis { border-color: rgba(168,85,247,0.45); color: #d8b4fe; }
+  .chip.bad { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  audio { width: 100%; height: 38px; border-radius: 8px; margin-top: auto; }
+
+  .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 10px; }
+  .chart-card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #1e2c49; display: block; }
+  .chart-cap { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 12.6px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid #1f2e4d; }
+  th { background: #15223d; color: #7dd3fc; font-weight: 700; font-size: 11.2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Cross-Thread Synthesis · Kantorovich–Novozhilov Pareto + Visionary Stage 12 / 20 / 29</div>
+    <h1>Edgy &amp; Visionary Escape Hits: Mapping the Tradeoff &amp; Breaking Into the Upper-Right Quadrant</h1>
+    <p class="subtitle">
+      Empirically on 247 real songs, hits <strong>do gently compress the manifold</strong> (Classical <code>D_eff = 2.61D</code> → Pop/Rock Hits <code>2.14D</code>, −18%).
+      Putting chromatic/tritone tension directly into melodic 1-semitone crawls slides along the Pareto curve (<code>01 → 02 → 03</code>), while
+      inverting <code>−v_hit</code> (<code>180°</code>, Track 07) wrecks both hook and manifold.
+      Applying Debussy/Radiohead's <strong>Cross-Layer Orthogonality Law</strong> (Track 04: alien taboo harmony + <code>(0,6,11)</code> SID arps + 3+3+2 rhythm + consonant-leap melody)
+      <strong>shatters the Pareto wall straight into the upper-right quadrant</strong>: <code>P(Hit) = 0.912</code>, <code>Vis_Z = +2.17σ</code>, <code>D_eff = 2.44D</code>, <code>Vol3 = 0.37</code> (4.1× expanded)!
+    </p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="label">Empirical Real-Hit Compression</div>
+        <div class="val">2.61D → 2.14D</div>
+        <div class="sub">−18% Pop/Rock · −25% Reggae/Blues</div>
+      </div>
+      <div class="stat">
+        <div class="label">Cross-Layer Breakout (Track 04)</div>
+        <div class="val">P(Hit) 0.912 · +2.17σ</div>
+        <div class="sub">D_eff 2.44D · Vol3 0.09 → 0.37 (4.1×)</div>
+      </div>
+      <div class="stat">
+        <div class="label">Dark Side Blues-Shred (Track 05)</div>
+        <div class="val">Vol3 = 1.60 · +1.93σ</div>
+        <div class="sub">D_eff 2.66D · IOI_CV 1.35 · Tritone 16%</div>
+      </div>
+      <div class="stat">
+        <div class="label">180° Anti-Sell Control (Track 07)</div>
+        <div class="val">P(Hit) 0.006 · 1.69D</div>
+        <div class="sub">Proves Stage 12: 180° ≠ 90° Visionary!</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BREAKOUT CARD: TRACK 04 -->
+  <div class="hero-breakout">
+    <div class="hero-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span class="badge b-green">★ UPPER-RIGHT QUADRANT BREAKOUT</span>
+          <span class="badge b-blue">120 BPM · Cross-Layer Split</span>
+        </div>
+        <h2 style="margin:0 0 8px;color:#f8fafc;">04. Cross-Layer Split Visionary Hit (Alien Harmony + Singable Leaping Hook)</h2>
+        <p class="desc" style="color:#cbd5e1;margin-bottom:12px;">
+          <strong>Harmony / Arps / Rhythm (`v_vis ⊥ v_hit`):</strong> Full taboo <code>Em9 → Fmaj7#11 → Bbmaj7#11</code> (tritone-root jump!) <code>→ C#m7b5 → B7alt</code> + Debussy crystal piano halo + <code>(0,6,11)</code> forbidden-hole C64 SID arps + 3+3+2 asymmetric kick + Dig Dug pump-inflate Pre-Chorus.<br/>
+          <strong>Melody (`v_hit`):</strong> Enters every Phrygian <code>F</code> (`b2=14%`) and Tritone <code>Bb</code> (`Tri=17%`) strictly via singable 3rd/4th/5th/octave leaps — <strong>BOTH raising `P(Hit)` (`0.817 → 0.912`) AND rocketing `Vis_Z` (`-0.34 → +2.17σ`)!</strong>
+        </p>
+        <div class="metrics">
+          <span class="chip ok">Real-MIDI P(Hit) 0.912</span>
+          <span class="chip vis">Stage-20/21 Vis_Z +2.17σ</span>
+          <span class="chip ok">D_eff 2.44D</span>
+          <span class="chip ok">Vol3 0.37 (4.1× vs Safe)</span>
+          <span class="chip vis">Tri 17% · b2 14%</span>
+        </div>
+      </div>
+      <div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/04_CROSS_LAYER_UPPER_RIGHT_visionary_hit.mp3" type="audio/mpeg" />
+          <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/04_CROSS_LAYER_UPPER_RIGHT_visionary_hit.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ESCAPE COMPARATOR ON SAME HOST -->
+  <h2>Part A — Interactive Escape Comparator (Same Dig Dug × Sisters Host: Safe → Edgy → Full Vis → Cross-Layer vs. 180° Control)</h2>
+  <p class="section-note">Switch live between all 5 geometric regimes on the exact same host to hear the Pareto Tradeoff (`01 → 02 → 03`), the Cross-Layer Upper-Right Breakout (`04`), and the `180°` Anti-Sell-Out Failure (`07`).</p>
+
+  <div class="dial-deck">
+    <div class="dial-controls">
+      <button class="dial-btn active" onclick="selectMode(0)" id="mbtn-0">01 · Safe Compressed (ρ=0.0)</button>
+      <button class="dial-btn" onclick="selectMode(1)" id="mbtn-1">02 · Edgy Melodic (ρ=1.5)</button>
+      <button class="dial-btn" onclick="selectMode(2)" id="mbtn-2">03 · Full Visionary (ρ=2.8)</button>
+      <button class="dial-btn" onclick="selectMode(3)" id="mbtn-3">04 · ★ Cross-Layer Breakout</button>
+      <button class="dial-btn danger" onclick="selectMode(4)" id="mbtn-4">07 · 180° Anti-Sell Control</button>
+    </div>
+    <div class="dial-active-box">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <strong id="m-title" style="font-size:16px;color:#f8fafc;"></strong>
+          <span class="badge b-blue" id="m-bpm"></span>
+        </div>
+        <p class="desc" id="m-desc" style="margin-bottom:10px;"></p>
+        <div class="metrics" id="m-chips"></div>
+      </div>
+      <div>
+        <audio id="m-audio" controls preload="metadata">
+          <source id="m-src-cdn" src="" type="audio/mpeg" />
+          <source id="m-src-raw" src="" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART B: ALL TRACK CARDS SIDE BY SIDE -->
+  <h2>Part B — Full Listening Deck (Edgy/Visionary Escape Across 3 Genres + Negative Control)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">01. Safe Compressed Radio Hit (ρ = 0.0)</h3><span class="badge b-blue">P(Hit) 0.817 · Vis −0.34σ</span></div>
+      <p class="desc">Clean, slightly compressed E-minor <code>Em–G–C–D</code> darkwave radio hit. Catchy, low visionary OOD, compressed 3D volume (<code>Vol3 = 0.09</code>).</p>
+      <div class="metrics"><span class="chip">D_eff 2.00D</span><span class="chip">Vol3 0.09</span><span class="chip">Tri 0% · b2 0%</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/01_ESCAPE_SWEEP_00_safe_compressed_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/01_ESCAPE_SWEEP_00_safe_compressed_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">02. Edgy Crossover Hit (ρ = 1.5)</h3><span class="badge b-amber">Vis +1.86σ · D_eff 3.09D</span></div>
+      <p class="desc">Phrygian <code>b2</code> (<code>Fmaj7</code> over <code>Em</code>) + tritone/diminished dominant <code>B7b9</code> + asymmetric breathing. Re-expands <code>Vol3</code> 7× (<code>0.09 → 0.64</code>).</p>
+      <div class="metrics"><span class="chip vis">Vis_Z +1.86σ</span><span class="chip ok">D_eff 3.09D</span><span class="chip ok">Vol3 0.64</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/02_ESCAPE_SWEEP_15_edgy_crossover_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/02_ESCAPE_SWEEP_15_edgy_crossover_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">03. Full Visionary Escape (ρ = 2.8)</h3><span class="badge b-green">Vis +3.09σ · Vol3 0.82</span></div>
+      <p class="desc">Deep Debussy/Sibelius tritone-root escape (<code>Em9 → Fmaj7#11 → Bbmaj7#11 → C#m7b5 → B7alt</code>), <code>(0,6,11)</code> SID arps, 2.5-octave cathedral drama &amp; 3+3+2 pulse.</p>
+      <div class="metrics"><span class="chip vis">Vis_Z +3.09σ</span><span class="chip ok">D_eff 2.60D</span><span class="chip ok">Vol3 0.82</span><span class="chip vis">Tri 20%</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/03_ESCAPE_SWEEP_28_visionary_escape_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/03_ESCAPE_SWEEP_28_visionary_escape_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">05. Nested Yngwie × Moore — "Dark Side of the Blues-Shred"</h3><span class="badge b-rose">Vis +1.93σ · Vol3 1.60</span></div>
+      <p class="desc">Silky 4×-oversampled Marshall Plexi blues-shred spiked with weeping <strong>tritone <code>Ab→A</code> bends</strong>, deep Phrygian <code>Eb</code> void descents, dramatic Pink-Floyd breathing (<code>IOI_CV = 1.35</code>), and sparse augmented/tritone sweeps.</p>
+      <div class="metrics"><span class="chip vis">Vis_Z +1.93σ</span><span class="chip ok">D_eff 2.66D</span><span class="chip ok">Vol3 1.60</span><span class="chip vis">IOI_CV 1.35</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/05_EDGY_VISIONARY_yngwie_moore_dark_side_blues_shred.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/05_EDGY_VISIONARY_yngwie_moore_dark_side_blues_shred.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">06. Reggae × Vivaldi — "Lydian Dub Horizon"</h3><span class="badge b-amber">Vis +1.66σ · D_eff 4.00D</span></div>
+      <p class="desc">Kingston One-Drop + Vivaldi Harpsichord escaping minor-key predictability via Debussy <code>Dm9 → Ebmaj7#11 → Abmaj7#11 → A7alt</code> luminous dub-chamber voicings.</p>
+      <div class="metrics"><span class="chip vis">Vis_Z +1.66σ</span><span class="chip ok">D_eff 4.00D</span><span class="chip ok">Vol3 0.55</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/06_EDGY_VISIONARY_reggae_vivaldi_lydian_dub_horizon.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/06_EDGY_VISIONARY_reggae_vivaldi_lydian_dub_horizon.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card warn">
+      <div class="card-head"><h3 class="card-title">07. Control: 180° Anti-Sell-Out (−v<sub>hit</sub> Caricature)</h3><span class="badge b-red">P(Hit) 0.006 · Control</span></div>
+      <p class="desc"><strong>Honest Stage 12 Negative Control:</strong> Simply inverting <code>−v_hit</code> (180° opposite) destroys the hook, collapses groove &amp; manifold richness (<code>D_eff = 1.69D, Vol3 = 0.21</code>), and sounds like jittery anti-pop chaos — proving why <strong>90° orthogonal escape</strong> is essential.</p>
+      <div class="metrics"><span class="chip bad">P(Hit) 0.006</span><span class="chip bad">D_eff 1.69D</span><span class="chip bad">IOI_CV 0.18</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/07_CONTROL_180deg_anti_sellout_caricature.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/07_CONTROL_180deg_anti_sellout_caricature.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <!-- PART C: EMPIRICAL AUDIT CHART -->
+  <h2>Part C — Empirical Pareto Frontier vs. Cross-Layer Upper-Right Breakout Chart</h2>
+  <div class="chart-card">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/edgy_visionary_escape_audit.png"
+         onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/edgy_visionary_escape_audit.png'"
+         alt="Pareto Tradeoff vs Cross-Layer Breakout" />
+    <p class="chart-cap">
+      <strong>Left:</strong> Putting edgy half-steps directly into melodic transitions slides up the blue dashed Pareto curve (<code>01 → 02 → 03</code>: <code>Vis_Z: −0.34 → +3.09σ</code>), while
+      <strong>Cross-Layer Orthogonality (Track 04, green arrow)</strong> fires straight into the upper-right quadrant (<code>P(Hit) = 0.912, Vis_Z = +2.17σ</code>).
+      Inverting <code>−v_hit</code> (Track 07, red X) falls into the bottom-left failure corner.
+      <strong>Right:</strong> Visionary escape re-expands 3D manifold volume <code>Vol3</code> by 4× to 18× (<code>0.09 → 0.37–1.60</code>) while lifting <code>D_eff</code> above the real Pop/Rock median (<code>2.14D</code>).
+    </p>
+  </div>
+
+  <!-- PART D: AUDIT TABLE -->
+  <h2>Part D — Full Reproducible Quantitative Audit Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Real-MIDI P(Hit)</th>
+        <th>Stage-20 Vis_Z</th>
+        <th>D<sub>eff</sub></th>
+        <th>Vol<sub>3</sub></th>
+        <th>Tritone %</th>
+        <th>Phryg b2 %</th>
+        <th>IOI_CV</th>
+        <th>kNN5 OOD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01. Safe Compressed Hit (ρ=0.0)</td><td class="num">0.817</td><td class="num">−0.34σ</td><td class="num">2.00D</td><td class="num">0.09</td><td class="num">0%</td><td class="num">0%</td><td class="num">0.31</td><td class="num">4.22</td></tr>
+      <tr><td>02. Edgy Crossover Hit (ρ=1.5)</td><td class="num">0.137</td><td class="num" style="color:#d8b4fe;">+1.86σ</td><td class="num">3.09D</td><td class="num">0.64</td><td class="num">12%</td><td class="num">11%</td><td class="num">0.43</td><td class="num">3.68</td></tr>
+      <tr><td>03. Full Visionary Escape (ρ=2.8)</td><td class="num">0.061</td><td class="num" style="color:#d8b4fe;">+3.09σ</td><td class="num">2.60D</td><td class="num">0.82</td><td class="num">20%</td><td class="num">12%</td><td class="num">0.46</td><td class="num">4.71</td></tr>
+      <tr style="background:rgba(16,185,129,0.08);"><td><strong>04. ★ Cross-Layer Upper-Right Breakout</strong></td><td class="num" style="color:#6ee7b7;">0.912</td><td class="num" style="color:#6ee7b7;">+2.17σ</td><td class="num" style="color:#6ee7b7;">2.44D</td><td class="num" style="color:#6ee7b7;">0.37</td><td class="num">17%</td><td class="num">14%</td><td class="num">0.40</td><td class="num">3.81</td></tr>
+      <tr><td>05. Nested Yngwie × Moore ("Dark Side")</td><td class="num">0.363</td><td class="num" style="color:#fda4af;">+1.93σ</td><td class="num">2.66D</td><td class="num" style="color:#fda4af;">1.60</td><td class="num">16%</td><td class="num">7%</td><td class="num">1.35</td><td class="num">2.69</td></tr>
+      <tr><td>06. Reggae × Vivaldi ("Lydian Dub")</td><td class="num">0.472</td><td class="num" style="color:#fcd34d;">+1.66σ</td><td class="num" style="color:#fcd34d;">4.00D</td><td class="num">0.55</td><td class="num">11%</td><td class="num">12%</td><td class="num">0.33</td><td class="num">3.91</td></tr>
+      <tr><td>07. Control: 180° Anti-Sell (−v_hit)</td><td class="num" style="color:#fca5a5;">0.006</td><td class="num">+0.97σ</td><td class="num" style="color:#fca5a5;">1.69D</td><td class="num">0.21</td><td class="num">1%</td><td class="num">6%</td><td class="num">0.18</td><td class="num">6.46</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>Repository: <a href="https://github.com/jutaipal/self-abstracting-networks/tree/signed-recursive-autoseed/signed_recursive_autoseed/results/edgy_visionary_escape_hits" target="_blank">jutaipal/self-abstracting-networks @ signed-recursive-autoseed</a></span>
+    <span>Assets Commit: <code>af7fffa</code> · Kantorovich–Novozhilov Pareto + Visionary Orthogonal Escape</span>
+  </footer>
+</div>
+
+<script>
+const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/";
+const RAW = "https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/af7fffa7793b7c06cf802f0928f27134988327af/signed_recursive_autoseed/results/edgy_visionary_escape_hits/mp3s/";
+
+const MODES = [
+  { title: "01. Safe Compressed Radio Hit (ρ_vis = 0.0)", bpm: "124 BPM",
+    desc: "Clean, gently compressed E-minor Em-G-C-D darkwave hit. High catchiness (0.817), zero visionary OOD (-0.34σ), compressed 3D manifold volume (Vol3 = 0.09).",
+    chips: ["P(Hit) 0.817", "Vis_Z −0.34σ", "D_eff 2.00D", "Vol3 0.09"], file: "01_ESCAPE_SWEEP_00_safe_compressed_hit.mp3" },
+  { title: "02. Edgy Crossover Hit (ρ_vis = 1.5)", bpm: "122 BPM",
+    desc: "Phrygian b2 (Fmaj7 over Em) + B7b9 tritone tension + asymmetric breathing. Re-expands Vol3 7× (0.09 → 0.64) along the Pareto frontier.",
+    chips: ["P(Hit) 0.137", "Vis_Z +1.86σ", "D_eff 3.09D", "Vol3 0.64"], file: "02_ESCAPE_SWEEP_15_edgy_crossover_hit.mp3" },
+  { title: "03. Full Visionary Escape (ρ_vis = 2.8)", bpm: "118 BPM",
+    desc: "Deep Debussy/Sibelius tritone-root jump (Em9 → Fmaj7#11 → Bbmaj7#11 → B7alt) + (0,6,11) forbidden-hole SID arps + 3+3+2 pulse + 2.5-octave drama.",
+    chips: ["P(Hit) 0.061", "Vis_Z +3.09σ", "D_eff 2.60D", "Vol3 0.82"], file: "03_ESCAPE_SWEEP_28_visionary_escape_hit.mp3" },
+  { title: "04. ★ Cross-Layer Upper-Right Breakout (Alien Harmony + Singable Leaps!)", bpm: "120 BPM",
+    desc: "Exact same alien Em9 → Fmaj7#11 → Bbmaj7#11 → B7alt harmony, (0,6,11) arps & 3+3+2 rhythm — with consonant-leap melody entering every exotic tone. Breaks BOTH P(Hit)=0.912 AND Vis_Z=+2.17σ!",
+    chips: ["★ P(Hit) 0.912", "★ Vis_Z +2.17σ", "D_eff 2.44D", "Vol3 0.37"], file: "04_CROSS_LAYER_UPPER_RIGHT_visionary_hit.mp3" },
+  { title: "07. Negative Control: 180° Anti-Sell-Out (−v_hit Caricature)", bpm: "126 BPM",
+    desc: "Stage 12 Plot Twist in audio: inverting −v_hit (180° opposite) breaks the hook, collapses groove, and shrinks D_eff to 1.69D — proving why 90° orthogonal escape is required.",
+    chips: ["P(Hit) 0.006", "Vis_Z +0.97σ", "D_eff 1.69D", "IOI_CV 0.18"], file: "07_CONTROL_180deg_anti_sellout_caricature.mp3" },
+];
+
+function selectMode(idx) {
+  const m = MODES[idx];
+  for (let i = 0; i < 5; i++) document.getElementById("mbtn-" + i).classList.toggle("active", i === idx);
+  document.getElementById("m-title").textContent = m.title;
+  document.getElementById("m-bpm").textContent = m.bpm;
+  document.getElementById("m-desc").textContent = m.desc;
+  document.getElementById("m-chips").innerHTML = m.chips.map(c => `<span class="chip ${idx===3?'ok':(idx===4?'bad':'vis')}">${c}</span>`).join("");
+  const audio = document.getElementById("m-audio");
+  const wasPlaying = !audio.paused;
+  const curTime = audio.currentTime || 0;
+  document.getElementById("m-src-cdn").src = CDN + m.file;
+  document.getElementById("m-src-raw").src = RAW + m.file;
+  audio.load();
+  if (wasPlaying) {
+    audio.addEventListener("loadedmetadata", function onMeta() {
+      audio.removeEventListener("loadedmetadata", onMeta);
+      try { audio.currentTime = Math.min(curTime, Math.max(0, audio.duration - 1)); } catch (e) {}
+      audio.play().catch(() => {});
+    });
+  }
+}
+selectMode(3);
+</script>
+</body>
+</html>
