@@ -10,9 +10,20 @@ Pure stdlib + NumPy optional specialist module unifying:
     forbidden-hole jumps, minimax Warp-11 sparse teleportation (`kappa = 0`), adaptive
     basin-escape escalation (`R <- 2R`), and a Kraft-accounted `VisionaryDestructor`.
   - `VisionaryDirectionProposer`: thin `san.core.FeatureProposer` adapter for ASA.
+  - `run_advice_deviation_ladder`: light 4-stage anti-slop ladder (`follow` -> `perturbed`
+    -> `orthogonal` + `reverse` -> `out_of_advice` Warp 11) defaulting to `lazy_on_stall`.
+  - `VisionaryAdviser` & `AdviceDeviationAdviser`: `san.advisers.Adviser`-compatible
+    anti-centroid counterweight and lightweight deviation wrapper for any LLM/human adviser.
 """
 from __future__ import annotations
 
+from .deviation import (
+    AdviceDeviationAdviser,
+    DeviationReport,
+    VALID_DEVIATION_MODES,
+    VisionaryAdviser,
+    run_advice_deviation_ladder,
+)
 from .field import PriorEffortField
 from .solver import (
     EscapeReport,
@@ -27,14 +38,19 @@ from .solver import (
 )
 
 __all__ = [
+    "AdviceDeviationAdviser",
+    "DeviationReport",
     "EscapeReport",
     "PriorEffortField",
+    "VALID_DEVIATION_MODES",
+    "VisionaryAdviser",
     "VisionaryDestructor",
     "VisionaryDirectionProposer",
     "VisionaryEscapeSolver",
     "VisionaryJump",
     "bessel_ratio_vmf",
     "optimal_vmf_kappa",
+    "run_advice_deviation_ladder",
     "sample_beyond_horizon_radius",
     "sample_vmf_sphere",
 ]

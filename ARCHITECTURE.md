@@ -52,7 +52,9 @@ Layer 2: Independently Usable Specialists (lazy-loaded; zero forced cross-import
          │                    │   road-less-travelled weights, negative-PMI holes, F46 sparse bulge, H_prior)
          │                    ├── VisionaryEscapeSolver (R >= R_min > H_curr, sparse s in {1,2,3}, vMF vague
          │                    │   cone + minimax Warp-11 jumper, R <- 2R basin-escape escalation, Kraft Destructor)
-         │                    └── VisionaryDirectionProposer (san.core.FeatureProposer adapter)
+         │                    ├── run_advice_deviation_ladder (light lazy_on_stall 4-stage anti-slop ladder:
+         │                    │   follow -> perturbed -> orthogonal+reverse -> out_of_advice Warp 11)
+         │                    └── VisionaryAdviser, AdviceDeviationAdviser, VisionaryDirectionProposer
          └── san.eval       : Paradigm-neutral evaluation
                               ├── evaluate_predictor_f45 & evaluate_generator
                               ├── evaluate_online_causal (enforces predict_one before observe/revise)

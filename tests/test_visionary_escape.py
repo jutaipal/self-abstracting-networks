@@ -21,14 +21,18 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from san.advisers.protocol import Advice, AdviceAction, Adviser, AdviserBudget, AdviserCapabilities, validate_advice_safety
 from san.core import ResidualPacket, capabilities_of
 from san.visionary import (
+    AdviceDeviationAdviser,
     PriorEffortField,
+    VisionaryAdviser,
     VisionaryDestructor,
     VisionaryDirectionProposer,
     VisionaryEscapeSolver,
     bessel_ratio_vmf,
     optimal_vmf_kappa,
+    run_advice_deviation_ladder,
     sample_beyond_horizon_radius,
     sample_vmf_sphere,
 )
@@ -403,3 +407,217 @@ def test_zero_torch_isolation_and_san_core_interop():
     cands = prop.propose({"Z_prior": Z, "solver_horizon": 1.0}, residuals=pkt)
     assert len(cands) == 6
     assert all(c.add_rules[0].spec["radius_std"] >= c.add_rules[0].spec["horizon_min"] - 1e-9 for c in cands)
+
+
+def test_advice_deviation_ladder_light_default_and_all_four_regimes():
+    """Verify the light `lazy_on_stall` default stops at Stage 0 on good advice (zero extra compute)
+    and progressively catches noisy (`perturbed`), inverted (`reverse`), orthogonal (`orthogonal`),
+    and centroid-slop (`out_of_advice`) advice — plus `audit` mode exposing local-minimum slop."""
+    D = 10
+    z_star, u_true, score_fn, refine_fn = _make_blocked_distant_basin_env(
+        D=D, true_dims=(4, 5), target_dist=4.2, basin_radius=1.8, block_radius=2.2,
+    )
+    z0 = np.zeros(D, dtype=np.float64)
+    rng_p = np.random.default_rng(1101)
+    Z_prior = rng_p.standard_normal((180, D)) * 0.85
+    pf = PriorEffortField().fit(Z_prior)
+
+    # 1. Good advice -> light default stops IMMEDIATELY after Stage 0 (`follow`)!
+    rep_good = run_advice_deviation_ladder(
+        z0, u_true, score_fn, pf, local_refine_fn=refine_fn,
+        deviation_mode="lazy_on_stall", n_follow=4, solver_horizon=1.1, seed=1102,
+    )
+    assert rep_good.accepted and rep_good.winning_stage == "follow"
+    assert rep_good.slop_verdict == "advice_confirmed"
+    assert rep_good.stages_executed == ["follow"]
+    assert rep_good.n_evaluated <= 6
+
+    # 2. Noisy advice (35 deg off) -> Stage 0 misses, Stage 1 (`perturbed`) repairs & stops early!
+    ang = math.radians(-35.0)
+    u_noisy = np.zeros(D, dtype=np.float64)
+    u_noisy[4] = math.cos(ang) * 0.6 - math.sin(ang) * 0.8
+    u_noisy[5] = math.sin(ang) * 0.6 + math.cos(ang) * 0.8
+    rep_noisy = run_advice_deviation_ladder(
+        z0, u_noisy, score_fn, pf, local_refine_fn=refine_fn,
+        deviation_mode="lazy_on_stall", n_follow=2, n_perturbed=12, solver_horizon=1.1, seed=1103,
+    )
+    assert rep_noisy.accepted and rep_noisy.winning_stage == "perturbed"
+    assert rep_noisy.slop_verdict == "advice_repaired"
+    assert rep_noisy.stages_executed == ["follow", "perturbed"]
+
+    # 3. Inverted advice (-u_true) -> Stage 2 (`reverse`) catches it & stops before Stage 3!
+    rep_inv = run_advice_deviation_ladder(
+        z0, -u_true, score_fn, pf, local_refine_fn=refine_fn,
+        deviation_mode="lazy_on_stall", n_follow=2, n_perturbed=4, n_orth_rev=8,
+        solver_horizon=1.1, seed=1104,
+    )
+    assert rep_inv.accepted and rep_inv.winning_stage == "reverse"
+    assert rep_inv.slop_verdict == "advice_inverted_or_orth"
+    assert rep_inv.stages_executed == ["follow", "perturbed", "orth_rev"]
+
+    # 4. Orthogonal advice (90 deg in (4,5) plane) -> Stage 2 (`orthogonal`) catches it!
+    u_orth = np.zeros(D, dtype=np.float64)
+    u_orth[4] = -0.8
+    u_orth[5] = 0.6
+    assert abs(float(np.dot(u_orth, u_true))) < 1e-12
+    rep_orth = run_advice_deviation_ladder(
+        z0, u_orth, score_fn, pf, local_refine_fn=refine_fn,
+        deviation_mode="lazy_on_stall", n_follow=2, n_perturbed=2, n_orth_rev=10,
+        perturb_kappa=8.0, solver_horizon=1.1, seed=1105,
+    )
+    assert rep_orth.accepted and rep_orth.winning_stage == "orthogonal"
+    assert rep_orth.slop_verdict == "advice_inverted_or_orth"
+
+    # 5. Centroid slop advice on completely wrong dims (0, 1) -> Stage 3 (`out_of_advice`) exposes slop!
+    u_slop = np.zeros(D, dtype=np.float64)
+    u_slop[0] = 0.7
+    u_slop[1] = 0.7
+    # Restrict prior to spiked highway on 0..3 so road_weights favor unmasked dims 4..9
+    Z_slop = rng_p.standard_normal((180, D)) * 0.8
+    hwy = rng_p.standard_normal(180) * 3.0
+    for j in range(4):
+        Z_slop[:, j] = hwy + 0.1 * rng_p.standard_normal(180)
+    pf_slop = PriorEffortField().fit(Z_slop)
+
+    slop_caught = False
+    for sd in range(6):
+        rep_slop = run_advice_deviation_ladder(
+            z0, u_slop, score_fn, pf_slop, local_refine_fn=refine_fn,
+            deviation_mode="lazy_on_stall", n_follow=2, n_perturbed=2, n_orth_rev=2,
+            n_out_of_advice=40, k_dims=(2,), solver_horizon=1.1, r_max=7.5, seed=1200 + sd,
+        )
+        if rep_slop.accepted and rep_slop.winning_stage == "out_of_advice":
+            assert rep_slop.slop_verdict == "advice_was_slop"
+            assert rep_slop.best_jump is not None
+            assert set(rep_slop.best_jump.active_dims).isdisjoint({0, 1})
+            slop_caught = True
+            break
+    assert slop_caught, "Stage 3 out_of_advice Warp-11 failed to catch wrong-dimension slop advice"
+
+    # 6. `audit` mode exposes modest local-minimum slop (+12b) when a +35b disjoint breakthrough exists
+    z_decoy = np.zeros(D); z_decoy[0] = 4.0
+    z_break = np.zeros(D); z_break[6] = 4.2
+
+    def decoy_score(z: np.ndarray) -> float:
+        if float(np.linalg.norm(z - z_break)) < 1.8:
+            return 35.0
+        if float(np.linalg.norm(z - z_decoy)) < 1.8:
+            return 14.0
+        return 0.0
+
+    def decoy_refine(z: np.ndarray) -> np.ndarray:
+        if float(np.linalg.norm(z - z_break)) < 1.8:
+            return z_break.copy()
+        if float(np.linalg.norm(z - z_decoy)) < 1.8:
+            return z_decoy.copy()
+        return z.copy()
+
+    u_decoy = np.zeros(D); u_decoy[0] = 1.0
+    rep_audit = run_advice_deviation_ladder(
+        z0, u_decoy, decoy_score, pf_slop, local_refine_fn=decoy_refine,
+        deviation_mode="audit", n_follow=4, n_perturbed=2, n_orth_rev=2,
+        n_out_of_advice=30, k_dims=(1,), solver_horizon=1.0, r_max=7.0, seed=1300,
+    )
+    assert rep_audit.accepted and rep_audit.stages_executed == ["follow", "perturbed", "orth_rev", "out_of_advice"]
+    assert rep_audit.stage_best_delta_bits["follow"] >= 13.0
+    assert rep_audit.winning_stage == "out_of_advice" and rep_audit.slop_verdict == "advice_was_slop"
+
+
+def test_advice_deviation_ladder_pure_null_fwer():
+    """Verify exact stage-split Kraft weights [0.50, 0.25, 0.15, 0.10] conserve pure-null
+    FWER <= alpha across all 4 escalation stages."""
+    D = 10
+    rng_p = np.random.default_rng(1401)
+    pf = PriorEffortField().fit(rng_p.standard_normal((140, D)))
+    z0 = np.zeros(D)
+    u_adv = np.zeros(D); u_adv[0] = 0.7; u_adv[1] = 0.7
+
+    fp = 0
+    n_trials = 60
+    for t in range(n_trials):
+        rng_n = np.random.default_rng(15000 + t)
+        def null_sc(z: np.ndarray) -> float:
+            return 0.0 if float(np.linalg.norm(z)) < 1e-12 else float(rng_n.exponential(1.0 / math.log(2.0)))
+
+        rep = run_advice_deviation_ladder(
+            z0, u_adv, null_sc, pf,
+            deviation_mode="lazy_on_stall", n_follow=2, n_perturbed=4, n_orth_rev=4,
+            n_out_of_advice=6, max_escalations=0,
+            destructor=VisionaryDestructor(alpha=0.05, kraft_mode="anytime"),
+            seed=1600 + t,
+        )
+        if rep.accepted:
+            fp += 1
+    assert fp <= 3, f"4-stage advice ladder pure-null FWER drifted: {fp}/{n_trials}"
+
+
+def test_visionary_adviser_and_advice_deviation_wrapper_protocol():
+    """Verify `VisionaryAdviser` and `AdviceDeviationAdviser` satisfy `san.advisers.Adviser`,
+    keep default `lazy_on_stall` light (zero overhead when unstalled), produce safe declarative
+    counter-proposals on stall/audit, and track per-adviser `slop_rate`."""
+    # 1. VisionaryAdviser: Adviser protocol + direct ask_where_to_go + custom direction_fn hook
+    vis = VisionaryAdviser(only_on_stall=True, n_proposals=3, seed=7)
+    assert isinstance(vis, Adviser)
+    budget = AdviserBudget(max_calls=10)
+    # Unstalled -> returns None (light!)
+    assert vis.advise({"n_features": 10, "stalled": False}, [], budget) is None
+    assert budget.calls_used == 0
+    # Stalled -> returns safe declarative Advice on unexplored features
+    adv_v = vis.advise({"n_features": 10, "stalled": True, "active_feature_indices": [0, 1, 2]}, [], budget)
+    assert adv_v is not None and budget.calls_used == 1
+    ok_v, msg_v = validate_advice_safety(adv_v, n_features=10)
+    assert ok_v, msg_v
+    assert all(set(a.params["indices"]).isdisjoint({0, 1, 2}) for a in adv_v.actions)
+
+    # Direct ask_where_to_go with custom future direction_fn hook
+    rng = np.random.default_rng(77)
+    Z = rng.standard_normal((120, 8))
+    custom_called = {"n": 0}
+    def _custom_dir(z0, pf, _rng):
+        custom_called["n"] += 1
+        d = np.zeros(pf.dim_); d[5] = 1.0
+        return d
+    vis_custom = VisionaryAdviser(direction_fn=_custom_dir, seed=8)
+    dirs = vis_custom.ask_where_to_go(np.zeros(8), Z, n_directions=4, solver_horizon=1.0)
+    assert custom_called["n"] == 1 and len(dirs) == 4
+    assert all(p["radius_std"] >= p["horizon_min"] - 1e-9 for p in dirs)
+
+    # 2. AdviceDeviationAdviser wrapping a stub LLM/Human adviser
+    class StubCentroidAdviser:
+        name = "stub_llm"
+        kind = "llm"
+        capabilities = AdviserCapabilities(categories=("invent_representation",))
+        def advise(self, context, questions, budget):
+            return Advice(
+                adviser_name=self.name,
+                adviser_kind=self.kind,
+                category="invent_representation",
+                actions=[AdviceAction(action_type="propose_feature", params={"kind": "corr_sum", "indices": [0, 1]})],
+                rationale="familiar centroid pair",
+                confidence=0.8,
+            )
+
+    wrapped = AdviceDeviationAdviser(StubCentroidAdviser(), deviation_mode="lazy_on_stall", seed=9)
+    assert isinstance(wrapped, Adviser)
+    b2 = AdviserBudget(max_calls=10)
+
+    # Unstalled: light default returns verbatim 1 action (0 extra actions, 0 overhead!)
+    adv_light = wrapped.advise({"n_features": 10, "stalled": False}, [], b2)
+    assert adv_light is not None and len(adv_light.actions) == 1
+
+    # Stalled: appends perturbed + reverse (`corr_diff`) + orthogonal + out_of_advice (disjoint!)
+    adv_dev = wrapped.advise({"n_features": 10, "stalled": True}, [], b2)
+    assert adv_dev is not None
+    ok_d, msg_d = validate_advice_safety(adv_dev, n_features=10)
+    assert ok_d, msg_d
+    tags = adv_dev.metadata["action_deviation_tags"]
+    assert tags == ["follow", "perturbed", "reverse", "orthogonal", "out_of_advice"]
+    assert adv_dev.actions[2].params == {"kind": "corr_diff", "indices": [0, 1]}  # exact reverse!
+    assert set(adv_dev.actions[4].params["indices"]).isdisjoint({0, 1})          # strictly disjoint Warp 11!
+
+    # Rolling slop_rate tracking
+    wrapped.record_outcome("follow")
+    wrapped.record_outcome("out_of_advice")
+    wrapped.record_outcome("reverse")
+    assert abs(wrapped.slop_rate - (2.0 / 3.0)) < 1e-9
+
