@@ -31,6 +31,15 @@ from .protocol import (
     validate_advice_safety,
 )
 
+from .reasoning_helper import (
+    FAILURE_MODE_CATALOG,
+    MaturityPolicy,
+    ReasoningAudit,
+    ReasoningHelperAdviser,
+    assess_maturity_policy,
+    load_reasoning_helper_docs,
+)
+
 __all__ = [
     "Advice",
     "AdviceAction",
@@ -40,17 +49,23 @@ __all__ = [
     "AlgorithmicAdviser",
     "CPSATCombinatorialAdviser",
     "CompositeAdviser",
+    "FAILURE_MODE_CATALOG",
     "HumanAdviser",
     "LLMAdviser",
     "LLMProvider",
     "LLMResponse",
+    "MaturityPolicy",
     "MockLLMProvider",
     "OpenAICompatibleHTTPProvider",
     "OptunaStrategyAdviser",
     "Question",
+    "ReasoningAudit",
+    "ReasoningHelperAdviser",
     "VALID_ACTION_TYPES",
     "VALID_ADVICE_CATEGORIES",
     "VALID_ADVISER_KINDS",
     "VALID_FEATURE_KINDS",
+    "assess_maturity_policy",
+    "load_reasoning_helper_docs",
     "validate_advice_safety",
 ]

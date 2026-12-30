@@ -42,6 +42,7 @@ Layer 2: Independently Usable Specialists (lazy-loaded; zero forced cross-import
          │                    └── AutoseedMotifProposer (FeatureProposer for kmer_nd & fastmotifs)
          ├── san.advisers   : Optional common Adviser protocol (stdlib + NumPy; optional optuna/ortools)
          │                    ├── AlgorithmicAdviser, OptunaStrategyAdviser (ask/tell), CPSATCombinatorialAdviser
+         │                    ├── ReasoningHelperAdviser (jutaipal/reasoning_helper F03-F47 audits + MaturityPolicy)
          │                    ├── LLMAdviser (MockLLMProvider + pure-stdlib OpenAICompatibleHTTPProvider)
          │                    └── HumanAdviser (async suspend/resume JSON exchange), CompositeAdviser
          ├── san.session    : Optional persistent, steerable multi-round SANSession (pure JSON; zero pickle)
