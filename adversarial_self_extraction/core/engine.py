@@ -76,6 +76,7 @@ class ASEConfig:
     enable_fragment: bool = True          # ablation switch: fragment & specialise moves
     enable_escalation: bool = True        # ablation switch: invent stronger discriminators
     enable_pair_escape: bool = True       # bounded 2-step expand move when greedy stalls
+    enable_replace_swap: bool = True      # bounded 1-out/1-in Hamming-2 wormhole swap when greedy stalls
     keep_version_space: bool = True
     version_space_tol_bits: float = 6.0
     prefer_gpu: bool = True
@@ -193,7 +194,10 @@ class AdversarialSelfExtractor:
         disc_level = min(run_cfg.start_disc_level, max_lvl)
         historical_critics: List[TrainedDiscriminator] = []
         history: List[CycleRecord] = []
-        lifecycle_counts = {"emerge": 0, "emerge_neg": 0, "fragment": 0, "specialise": 0, "merge": 0, "disappear": 0, "pair_emerge": 0}
+        lifecycle_counts = {
+            "emerge": 0, "emerge_neg": 0, "fragment": 0, "specialise": 0,
+            "merge": 0, "disappear": 0, "pair_emerge": 0, "replace_swap": 0,
+        }
         stop_reason = "max_cycles"
 
         if run_cfg.verbose:
@@ -383,6 +387,63 @@ class AdversarialSelfExtractor:
                         train_samples, rng=rng, base_model=model,
                     )
                     tested_near_ties.append((dec.new_mdl_bits, cand_m))
+
+            # 6a-swap. Bounded 1-out/1-in Hamming-2 Wormhole Swap when single-rule emerge stalls
+            # (Escapes coarse-vs-fine MDL barriers where keeping both rules pays 2x code cost.)
+            if (
+                run_cfg.enable_replace_swap
+                and added_this_cycle == 0
+                and disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02
+                and len(scored_props) >= 1
+                and len(model.get_rules()) >= 1
+            ):
+                cur_rules_swap = model.get_rules()
+                swap_cands = scored_props[:4]
+                for prop_in in swap_cands:
+                    r_in = prop_in.add_rules[0]
+                    in_tgt = r_in.spec.get("nxt", r_in.spec.get("dst"))
+                    scored_out = []
+                    for r_old in cur_rules_swap:
+                        old_tgt = r_old.spec.get("nxt", r_old.spec.get("dst"))
+                        ov = 0.0
+                        if in_tgt is not None and old_tgt == in_tgt:
+                            ov += 3.0
+                        if r_old.kind == r_in.kind:
+                            ov += 2.0
+                        ov += 1.0 / (1.0 + abs(float(r_old.weight)))
+                        scored_out.append((ov, r_old))
+                    scored_out.sort(key=lambda t: t[0], reverse=True)
+                    for _ov, r_out in scored_out[:2]:
+                        swap_prop = CandidateProposal(
+                            op="replace_swap",
+                            add_rules=[r_in],
+                            remove_rule_ids=[r_out.rule_id],
+                            reason=f"wormhole replace_swap: -{r_out.rule_id} +{r_in.rule_id}",
+                        )
+                        dec = evaluate_proposal_mdl_gate(
+                            self.adapter, model, swap_prop, train_samples, val_samples,
+                            rng=rng,
+                            selection_margin_bits=tunnel_margin,
+                            gate_mode=run_cfg.gate_mode,
+                            n_candidates_screened=min(m_screened, float(len(swap_cands) * 2)),
+                            round_step=gate_round_step,
+                            kraft_alpha=run_cfg.kraft_alpha,
+                        )
+                        if dec.accepted and dec.new_model is not None:
+                            model = dec.new_model
+                            added_this_cycle += 1
+                            lifecycle_counts["replace_swap"] += 1
+                            accepted_ops.append({
+                                "op": "replace_swap",
+                                "rule_id": r_in.rule_id,
+                                "removed_rule_id": r_out.rule_id,
+                                "description": dec.description,
+                                "delta_mdl_bits": dec.delta_mdl_bits,
+                            })
+                            curr_mdl_ref = dec.new_mdl_bits
+                            break
+                    if added_this_cycle >= run_cfg.max_rules_added_per_cycle:
+                        break
 
             # Signal check that works BOTH for global gaps AND ultra-rare tails (<5% where oracle AUC ~ 0.52!)
             has_global_signal = disc.val_auc > run_cfg.disc_stop_auc_thresh + 0.02

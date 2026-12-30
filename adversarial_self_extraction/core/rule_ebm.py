@@ -160,13 +160,46 @@ def _eval_rule_delta_on_seq(
             out[(ts + 1) * M + ags, nxt] = 1.0
 
     elif rtype == "motif_copy":
-        # Level-2 hierarchical phrase return: if previous token matched x[t-1-period], copy x[t-period]!
+        # Level-2 hierarchical phrase return (exact when shift=0; transformation-preserving when shift!=0).
+        # Optional block_size > 0 wraps shifts strictly within each voice/block (e.g., 8 tokens per voice).
         period = int(spec["period"])
+        shift = int(spec.get("shift", 0))
+        block_size = int(spec.get("block_size", 0))
         if L > period + 1:
             ts = np.arange(period + 1, L)
-            prev_match = (seq[ts - 1] == seq[ts - 1 - period])
-            idx = ts[prev_match]
-            out[idx, seq[idx - period]] = 1.0
+            if shift == 0:
+                prev_match = (seq[ts - 1] == seq[ts - 1 - period])
+                idx = ts[prev_match]
+                out[idx, seq[idx - period]] = 1.0
+            elif block_size > 0:
+                prev_src = seq[ts - 1 - period]
+                prev_exp = (prev_src // block_size) * block_size + ((prev_src % block_size + shift) % block_size)
+                prev_match = (seq[ts - 1] == prev_exp)
+                idx = ts[prev_match]
+                cur_src = seq[idx - period]
+                tgt = (cur_src // block_size) * block_size + ((cur_src % block_size + shift) % block_size)
+                valid = (tgt >= 0) & (tgt < V)
+                out[idx[valid], tgt[valid]] = 1.0
+            else:
+                prev_exp = (seq[ts - 1 - period] + shift) % V
+                prev_match = (seq[ts - 1] == prev_exp)
+                idx = ts[prev_match]
+                tgt = (seq[idx - period] + shift) % V
+                out[idx, tgt] = 1.0
+
+    elif rtype == "ema_regime":
+        # Strictly causal crystallized tonal/phrase regime indicator:
+        # fires on `nxt` whenever causal EMA(decay) of `src` over prefix[:t] >= thresh.
+        src = int(spec["src"])
+        nxt = int(spec["nxt"])
+        thresh = float(spec.get("thresh", 0.18))
+        decay = float(spec.get("decay", 0.75))
+        ema = 0.0
+        one_m = 1.0 - decay
+        for t in range(L):
+            if ema >= thresh:
+                out[t, nxt] = 1.0
+            ema = decay * ema + (one_m if int(seq[t]) == src else 0.0)
 
     elif rtype == "graph_triad":
         # Causal 3-node multi-scale graph motif mined by `autoseed_graph.fastmotifs`:
@@ -399,8 +432,35 @@ def _eval_rule_delta_step(
 
     elif rtype == "motif_copy":
         p = int(spec["period"])
-        if t >= p + 1 and int(prefix[t - 1]) == int(prefix[t - 1 - p]):
-            out[int(prefix[t - p])] = 1.0
+        shift = int(spec.get("shift", 0))
+        block_size = int(spec.get("block_size", 0))
+        if t >= p + 1:
+            if shift == 0:
+                if int(prefix[t - 1]) == int(prefix[t - 1 - p]):
+                    out[int(prefix[t - p])] = 1.0
+            elif block_size > 0:
+                ps = int(prefix[t - 1 - p])
+                pexp = (ps // block_size) * block_size + ((ps % block_size + shift) % block_size)
+                if int(prefix[t - 1]) == pexp:
+                    cs = int(prefix[t - p])
+                    tgt = (cs // block_size) * block_size + ((cs % block_size + shift) % block_size)
+                    if 0 <= tgt < V:
+                        out[tgt] = 1.0
+            else:
+                if int(prefix[t - 1]) == (int(prefix[t - 1 - p]) + shift) % V:
+                    out[(int(prefix[t - p]) + shift) % V] = 1.0
+
+    elif rtype == "ema_regime":
+        src = int(spec["src"])
+        nxt = int(spec["nxt"])
+        thresh = float(spec.get("thresh", 0.18))
+        decay = float(spec.get("decay", 0.75))
+        ema = 0.0
+        one_m = 1.0 - decay
+        for i in range(t):
+            ema = decay * ema + (one_m if int(prefix[i]) == src else 0.0)
+        if ema >= thresh:
+            out[nxt] = 1.0
 
     elif rtype == "graph_triad":
         la, lb = int(spec["lag_a"]), int(spec["lag_b"])

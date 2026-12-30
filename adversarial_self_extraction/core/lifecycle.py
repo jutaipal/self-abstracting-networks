@@ -88,6 +88,7 @@ class GateDecision:
     new_model_bits: float
     description: str
     new_model: Optional[GenerativeModel] = None
+    required_margin_bits: float = 0.0
 
 
 def apply_proposal_to_rules(
@@ -173,6 +174,7 @@ def evaluate_proposal_mdl_gate(
         new_model_bits=float(new_model_bits),
         description=desc,
         new_model=new_model if accepted else None,
+        required_margin_bits=float(margin),
     )
 
 
