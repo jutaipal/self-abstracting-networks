@@ -360,6 +360,19 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - **Exact Causal Music Laws Peeled by `Layer-Cake` (`13/56` features):** Innovators combine **`+chromatic_mass`, `+ioi_cv`, `+pc_6_Tritone`, `+pc_10_m7`, `+burstiness`, `+reg_low_frac`** with **DISCIPLINED melodic focus (`-contour_rev`, `-iv_entropy`)** — proving musical visionaries are NOT random note-spammers!
 - **Playable Blind Visionary Music Quiz (`M01`–`M16`) + Live WebAudio Random Music Explorer:** Built [blind_visionary_music_v1_quiz.html](results/stage20_music_layer_cake_quiz/blind_visionary_music_v1_quiz.html) with 16 stereo MP3 tracks (`106–224 KB` each) spanning Subtle Musical Dimensional Spikes, Layer-Cake Peeled Visions, Textured-Ground Fusion, Unguided Random Music Feature-Space Starts, and only 2 stealth slop anchors (`12.5%`), plus an interactive in-browser 10-D WebAudio Random Music Feature-Space Synthesizer.
 
+---
+
+## Stages 21 & 22: Verification of Latest `Layer-Cake` (`a079035`) + Text Visionary Vector Engine (`Qwen2.5-1.5B`) + Unified Tri-Modal Blind Quiz (`I01`–`I16`, `M01`–`M16`, `T01`–`T16`)
+
+- **Code & Results:** [run_stage21a_latest_layer_cake_trimodal_eval.py](run_stage21a_latest_layer_cake_trimodal_eval.py), [run_stage21b_visionary_text_engine.py](run_stage21b_visionary_text_engine.py), [run_stage22a_trimodal_images_and_music.py](run_stage22a_trimodal_images_and_music.py), [build_stage22_trimodal_website.py](build_stage22_trimodal_website.py), [blind_trimodal_visionary_quiz.html](results/stage21_trimodal_visionary/blind_trimodal_visionary_quiz.html).
+- **Latest `Layer-Cake` (`aded80c` + `a079035`) Across All 3 Modalities:**
+  - **Vision (`N = 68` LOSO-CV):** Fixed omnibus-gated `soft_floor` reached Spearman **`+0.367` ($p = 0.0021$)** while eliminating rare-positive LOO null-FWER leakage; Zero-Shot `J1 + J2` remains `#1` (`+0.464`, `AUC_VIS = 0.825`).
+  - **Music (`N = 620 / 965`, 5-Fold CV):** Unpenalized `confounder_cols` (`[is_Classical, is_Jazz]`) + `soft_floor` lifted within-domain mean AUC (`0.771 → 0.785`, overall `0.834`) and peeled **6 pure domain-invariant musical innovation laws** (`+chromatic_mass`, `+pc_6_Tritone`, `+ioi_cv`, `+pitch_range`, `+pc_10_m7`, `-iv_M6`).
+  - **Text (`N = 600` Literary vs. RAID AI Slop, 5-Fold CV):** `Layer-Cake` (`Hard+Back+Hyp`) hit **`ROC-AUC = 0.9918`** with **only `5.6 / 308` sparse features** (`55×` compression; `SoftFloor = 0.9992`).
+- **Text Visionary Vector Engine (`Qwen2.5-1.5B`, Zero Fine-Tuning):** Combined the sibling thread's Hypersphere-CAA + `CausalFeatureKeeper(init_confounder='dinucleotide')` + `ZeroLabelCollisionRouter` with our Visionary Vector (`0.68 * v_anti_slop_hs + 0.73 * v_orth_literary_shoulder`), Subtle Dimensional-Spike late-layer steering (`[16,18,20]`), and pure Random 1536-D residual-stream coordinates (`RT01`–`RT12`).
+- **Unified Tri-Modal Visionary Frontier Quiz (`48` Fresh Works + Tri-Modal Random Explorer):** 16 audited Images (`I01`–`I16`), 16 stereo MP3s (`M01`–`M16`, including 2 disguised real Debussy/Chopin human MIDIs on the same synth), and 16 audited Literary Micro-Passages (`T01`–`T16`, including 2 anonymized classic human excerpts), with only `12.5%` stealth anchors per modality.
+
+
 
 
 

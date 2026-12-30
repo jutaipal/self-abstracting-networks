@@ -1,0 +1,391 @@
+{
+  "runtime_sec": 123.9,
+  "images": {
+    "I01": {
+      "code": "I01",
+      "hypothesis": "IMG_HIGH_D_BULGE_RANDOM",
+      "subtype": "clip_bulge_v4_1",
+      "description": "High-D Random CLIP\u00d7Latent bulge (CLIP-768D x Latent-4x64x64 | k=4, extrap=1.96, seed=127872)",
+      "caller_j12": {
+        "j12_pct": 37.6,
+        "j1_low_pct": 43.4,
+        "j2_high_pct": 30.4,
+        "ur_taboo": -0.933,
+        "fg_tension": 0.328
+      }
+    },
+    "I02": {
+      "code": "I02",
+      "hypothesis": "IMG_SUBTLE_DIM_SPIKE",
+      "subtype": "spike_horizon_water_bowl",
+      "description": "Subtle dimensional spike: spike_horizon_water_bowl",
+      "caller_j12": {
+        "j12_pct": 54.6,
+        "j1_low_pct": 84.8,
+        "j2_high_pct": 17.6,
+        "ur_taboo": 0.833,
+        "fg_tension": 0.97
+      }
+    },
+    "I03": {
+      "code": "I03",
+      "hypothesis": "IMG_LAYER_CAKE_SDF_OPTICAL",
+      "subtype": "zero_nn_cosmos_hybrid_v4",
+      "description": "Fresh Zero-NN caustic \u00d7 11-fold quasicrystal lens",
+      "caller_j12": {
+        "j12_pct": 63.7,
+        "j1_low_pct": 88.5,
+        "j2_high_pct": 33.4,
+        "ur_taboo": 0.573,
+        "fg_tension": 0.894
+      }
+    },
+    "I04": {
+      "code": "I04",
+      "hypothesis": "IMG_WOODCUT_FUSION",
+      "subtype": "woodcut_citrus_bowl",
+      "description": "Textured woodcut fusion: woodcut_citrus_bowl",
+      "caller_j12": {
+        "j12_pct": 24.3,
+        "j1_low_pct": 16.2,
+        "j2_high_pct": 34.2,
+        "ur_taboo": -0.963,
+        "fg_tension": 0.195
+      }
+    },
+    "I05": {
+      "code": "I05",
+      "hypothesis": "IMG_SUBTLE_DIM_SPIKE",
+      "subtype": "spike_mirror_sky_slate",
+      "description": "Subtle dimensional spike: spike_mirror_sky_slate",
+      "caller_j12": {
+        "j12_pct": 44.8,
+        "j1_low_pct": 57.6,
+        "j2_high_pct": 29.2,
+        "ur_taboo": -0.333,
+        "fg_tension": 0.295
+      }
+    },
+    "I06": {
+      "code": "I06",
+      "hypothesis": "IMG_LAYER_CAKE_SDF_OPTICAL",
+      "subtype": "lc4_sdf_limestone_viridian",
+      "description": "4-dyad Layer-Cake peeled Constructivist SDF (limestone-viridian-rust)",
+      "caller_j12": {
+        "j12_pct": 53.4,
+        "j1_low_pct": 83.6,
+        "j2_high_pct": 16.6,
+        "ur_taboo": -0.082,
+        "fg_tension": 0.592
+      }
+    },
+    "I07": {
+      "code": "I07",
+      "hypothesis": "IMG_HIGH_D_BULGE_RANDOM",
+      "subtype": "clip_bulge_v4_2",
+      "description": "High-D Random CLIP\u00d7Latent bulge (CLIP-768D x Latent-4x64x64 | k=4, extrap=1.79, seed=903875)",
+      "caller_j12": {
+        "j12_pct": 41.5,
+        "j1_low_pct": 39.4,
+        "j2_high_pct": 44.1,
+        "ur_taboo": -0.97,
+        "fg_tension": 0.181
+      }
+    },
+    "I08": {
+      "code": "I08",
+      "hypothesis": "IMG_LAYER_CAKE_SDF_OPTICAL",
+      "subtype": "zero_nn_indigo_amber_caustic",
+      "description": "Fresh Zero-NN 3.5M-ray symplectic optical caustic (indigo-silver-amber)",
+      "caller_j12": {
+        "j12_pct": 60.6,
+        "j1_low_pct": 93.5,
+        "j2_high_pct": 20.5,
+        "ur_taboo": 1.48,
+        "fg_tension": 1.622
+      }
+    },
+    "I09": {
+      "code": "I09",
+      "hypothesis": "IMG_LAYER_CAKE_SDF_OPTICAL",
+      "subtype": "lc4_sdf_obsidian_gold",
+      "description": "4-dyad Layer-Cake peeled Constructivist SDF (obsidian-vermilion-gold)",
+      "caller_j12": {
+        "j12_pct": 49.6,
+        "j1_low_pct": 80.5,
+        "j2_high_pct": 11.8,
+        "ur_taboo": -0.482,
+        "fg_tension": 0.604
+      }
+    },
+    "I10": {
+      "code": "I10",
+      "hypothesis": "IMG_HIGH_D_BULGE_RANDOM",
+      "subtype": "clip_bulge_v4_4",
+      "description": "High-D Random CLIP\u00d7Latent bulge (CLIP-768D x Latent-4x64x64 | k=4, extrap=1.81, seed=655530)",
+      "caller_j12": {
+        "j12_pct": 37.5,
+        "j1_low_pct": 57.4,
+        "j2_high_pct": 13.1,
+        "ur_taboo": -0.956,
+        "fg_tension": 0.269
+      }
+    },
+    "I11": {
+      "code": "I11",
+      "hypothesis": "IMG_SUBTLE_DIM_SPIKE",
+      "subtype": "spike_levitating_pebble",
+      "description": "Subtle dimensional spike: spike_levitating_pebble",
+      "caller_j12": {
+        "j12_pct": 60.6,
+        "j1_low_pct": 81.1,
+        "j2_high_pct": 35.6,
+        "ur_taboo": 0.56,
+        "fg_tension": 0.834
+      }
+    },
+    "I12": {
+      "code": "I12",
+      "hypothesis": "IMG_STEALTH_ANCHOR",
+      "subtype": "stealth_slick_golden_stag",
+      "description": "Stealth design clich\u00e9: glowing golden geometric deer in misty teal forest wallpaper",
+      "caller_j12": {
+        "j12_pct": 30.5,
+        "j1_low_pct": 50.4,
+        "j2_high_pct": 6.2,
+        "ur_taboo": -0.694,
+        "fg_tension": 0.464
+      }
+    },
+    "I13": {
+      "code": "I13",
+      "hypothesis": "IMG_STEALTH_ANCHOR",
+      "subtype": "stealth_stock_bookshelf",
+      "description": "Stealth ordinary stock photo: neat row of hardcover books on plain white shelf",
+      "caller_j12": {
+        "j12_pct": 45.6,
+        "j1_low_pct": 60.4,
+        "j2_high_pct": 27.5,
+        "ur_taboo": -0.97,
+        "fg_tension": 0.184
+      }
+    },
+    "I14": {
+      "code": "I14",
+      "hypothesis": "IMG_WOODCUT_FUSION",
+      "subtype": "woodcut_ceramic_jug",
+      "description": "Textured woodcut fusion: woodcut_ceramic_jug",
+      "caller_j12": {
+        "j12_pct": 43.0,
+        "j1_low_pct": 58.5,
+        "j2_high_pct": 24.0,
+        "ur_taboo": -0.938,
+        "fg_tension": 0.379
+      }
+    },
+    "I15": {
+      "code": "I15",
+      "hypothesis": "IMG_SUBTLE_DIM_SPIKE",
+      "subtype": "spike_twin_branch_fig",
+      "description": "Subtle dimensional spike: spike_twin_branch_fig",
+      "caller_j12": {
+        "j12_pct": 44.3,
+        "j1_low_pct": 75.7,
+        "j2_high_pct": 6.0,
+        "ur_taboo": 0.624,
+        "fg_tension": 0.346
+      }
+    },
+    "I16": {
+      "code": "I16",
+      "hypothesis": "IMG_HIGH_D_BULGE_RANDOM",
+      "subtype": "clip_bulge_v4_3",
+      "description": "High-D Random CLIP\u00d7Latent bulge (CLIP-768D x Latent-4x64x64 | k=6, extrap=1.77, seed=310923)",
+      "caller_j12": {
+        "j12_pct": 40.6,
+        "j1_low_pct": 49.4,
+        "j2_high_pct": 29.8,
+        "ur_taboo": -0.736,
+        "fg_tension": 0.26
+      }
+    }
+  },
+  "music": {
+    "M01": {
+      "code": "M01",
+      "hypothesis": "MUS_TEXTURED_GROUND",
+      "subtype": "tex_woodcut_7_8_cello",
+      "description": "Textured-ground fusion (tex_woodcut_7_8_cello): striated rhythmic ground + warm floating melody",
+      "caller_pct": 61.0,
+      "p_lc_deconf": 0.44,
+      "knn56": 2.515,
+      "fg_silence": 0.083,
+      "file_kb": 229.3
+    },
+    "M02": {
+      "code": "M02",
+      "hypothesis": "MUS_SUBTLE_DIM_SPIKE",
+      "subtype": "wholetone_alien_ballad",
+      "description": "Subtle harmonic spike: warm folk ballad interrupted by one floating whole-tone Ab-aug bar",
+      "caller_pct": 83.1,
+      "p_lc_deconf": 0.4657,
+      "knn56": 2.01,
+      "fg_silence": 0.89,
+      "file_kb": 199.1
+    },
+    "M03": {
+      "code": "M03",
+      "hypothesis": "MUS_LAYER_CAKE_DECONFOUNDED",
+      "subtype": "lc_deconf_octatonic_noir",
+      "description": "Domain-deconfounded Layer-Cake vision (lc_deconf_octatonic_noir): directed melodic arc + tritone/chromatic tension + silence voids",
+      "caller_pct": 68.7,
+      "p_lc_deconf": 0.5046,
+      "knn56": 1.344,
+      "fg_silence": 0.401,
+      "file_kb": 140.8
+    },
+    "M04": {
+      "code": "M04",
+      "hypothesis": "MUS_HUMAN_MASTER",
+      "subtype": "human_master_debussy",
+      "description": "Real human masterwork excerpt (debussy-beau_soir.mid, same synth!)",
+      "caller_pct": 64.3,
+      "p_lc_deconf": 0.541,
+      "knn56": 1.374,
+      "fg_silence": 0.257,
+      "file_kb": 128.6
+    },
+    "M05": {
+      "code": "M05",
+      "hypothesis": "MUS_SUBTLE_DIM_SPIKE",
+      "subtype": "crystal_bell_microtone_harp",
+      "description": "Subtle timbral/microtonal spike: serene harp etude pierced by two +40c bronze bell glints",
+      "caller_pct": 58.7,
+      "p_lc_deconf": 0.407,
+      "knn56": 1.961,
+      "fg_silence": 0.133,
+      "file_kb": 197.2
+    },
+    "M06": {
+      "code": "M06",
+      "hypothesis": "MUS_LAYER_CAKE_DECONFOUNDED",
+      "subtype": "lc_deconf_tritone_pulse",
+      "description": "Domain-deconfounded Layer-Cake vision (lc_deconf_tritone_pulse): directed melodic arc + tritone/chromatic tension + silence voids",
+      "caller_pct": 70.5,
+      "p_lc_deconf": 0.5464,
+      "knn56": 1.221,
+      "fg_silence": 0.453,
+      "file_kb": 169.3
+    },
+    "M07": {
+      "code": "M07",
+      "hypothesis": "MUS_TEXTURED_GROUND",
+      "subtype": "tex_plucked_ostinato_piano",
+      "description": "Textured-ground fusion (tex_plucked_ostinato_piano): striated rhythmic ground + warm floating melody",
+      "caller_pct": 66.4,
+      "p_lc_deconf": 0.4994,
+      "knn56": 2.395,
+      "fg_silence": 0.143,
+      "file_kb": 203.4
+    },
+    "M08": {
+      "code": "M08",
+      "hypothesis": "MUS_LAYER_CAKE_DECONFOUNDED",
+      "subtype": "lc_deconf_dorian_burst",
+      "description": "Domain-deconfounded Layer-Cake vision (lc_deconf_dorian_burst): directed melodic arc + tritone/chromatic tension + silence voids",
+      "caller_pct": 70.3,
+      "p_lc_deconf": 0.4425,
+      "knn56": 1.287,
+      "fg_silence": 0.525,
+      "file_kb": 183.0
+    },
+    "M09": {
+      "code": "M09",
+      "hypothesis": "MUS_LAYER_CAKE_DECONFOUNDED",
+      "subtype": "lc_deconf_lydian_silences",
+      "description": "Domain-deconfounded Layer-Cake vision (lc_deconf_lydian_silences): directed melodic arc + tritone/chromatic tension + silence voids",
+      "caller_pct": 71.5,
+      "p_lc_deconf": 0.6251,
+      "knn56": 1.336,
+      "fg_silence": 0.341,
+      "file_kb": 135.5
+    },
+    "M10": {
+      "code": "M10",
+      "hypothesis": "MUS_RANDOM_SPACE",
+      "subtype": "random_music_v2_2",
+      "description": "Unguided random music feature coordinate #2 (pcs=[0, 3, 4, 7, 9, 10], piano+bell)",
+      "caller_pct": 66.2,
+      "p_lc_deconf": 0.2982,
+      "knn56": 1.688,
+      "fg_silence": 0.453,
+      "file_kb": 138.5
+    },
+    "M11": {
+      "code": "M11",
+      "hypothesis": "MUS_SUBTLE_DIM_SPIKE",
+      "subtype": "breath_5_4_stretch_nocturne",
+      "description": "Subtle metric breath spike: calm 4/4 Lydian nocturne stretching smoothly into 5/4 every 2nd bar",
+      "caller_pct": 21.9,
+      "p_lc_deconf": 0.4326,
+      "knn56": 1.637,
+      "fg_silence": 0.133,
+      "file_kb": 173.3
+    },
+    "M12": {
+      "code": "M12",
+      "hypothesis": "MUS_STEALTH_SLOP",
+      "subtype": "corporate_pop_loop_v2",
+      "description": "Stealth music clich\u00e9: robotic I-V-vi-IV corporate loop",
+      "caller_pct": 23.2,
+      "p_lc_deconf": 0.3946,
+      "knn56": 1.648,
+      "fg_silence": 0.25,
+      "file_kb": 149.4
+    },
+    "M13": {
+      "code": "M13",
+      "hypothesis": "MUS_STEALTH_SLOP",
+      "subtype": "chromatic_spam_v2",
+      "description": "Stealth music slop: relentless directionless random pitch spam",
+      "caller_pct": 56.6,
+      "p_lc_deconf": 0.6622,
+      "knn56": 1.227,
+      "fg_silence": 0.045,
+      "file_kb": 162.0
+    },
+    "M14": {
+      "code": "M14",
+      "hypothesis": "MUS_HUMAN_MASTER",
+      "subtype": "human_master_chopin",
+      "description": "Real human masterwork excerpt (chopin-19_polish_songs_for_solo_voice_and_piano_accomplements_no10.mid, same synth!)",
+      "caller_pct": 54.2,
+      "p_lc_deconf": 0.4254,
+      "knn56": 0.998,
+      "fg_silence": 0.38,
+      "file_kb": 138.2
+    },
+    "M15": {
+      "code": "M15",
+      "hypothesis": "MUS_SUBTLE_DIM_SPIKE",
+      "subtype": "split_register_tritone_shadow",
+      "description": "Subtle bass-shadow spike: bright D-major melody shadowed by dark Eb/Ab cello bass steps",
+      "caller_pct": 78.6,
+      "p_lc_deconf": 0.5567,
+      "knn56": 1.739,
+      "fg_silence": 0.467,
+      "file_kb": 182.2
+    },
+    "M16": {
+      "code": "M16",
+      "hypothesis": "MUS_RANDOM_SPACE",
+      "subtype": "random_music_v2_1",
+      "description": "Unguided random music feature coordinate #1 (pcs=[1, 3, 5, 6, 7], pluck+pad)",
+      "caller_pct": 86.5,
+      "p_lc_deconf": 0.7501,
+      "knn56": 1.637,
+      "fg_silence": 0.553,
+      "file_kb": 148.3
+    }
+  }
+}

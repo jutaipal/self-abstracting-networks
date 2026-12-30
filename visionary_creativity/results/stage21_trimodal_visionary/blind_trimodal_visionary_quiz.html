@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tri-Modal Visionary Frontier Quiz — Image (I01–I16) · Music (M01–M16) · Text (T01–T16)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120; color: #f8fafc; padding: 22px 16px 76px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { text-align: center; margin: 0 0 8px; color: #f59e0b; letter-spacing: -0.01em; font-size: 1.75rem; }
+    .sub {
+      text-align: center; color: #94a3b8; margin: 0 auto 18px;
+      font-size: 0.92rem; line-height: 1.55; max-width: 940px;
+    }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.77rem; font-weight: 700;
+      background: #1e293b; border: 1px solid #38bdf8; color: #7dd3fc; margin: 2px 3px;
+    }
+    .nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .navbtn {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #e2e8f0; font-size: 0.90rem; font-weight: 700;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .navbtn:hover { background: #334155; }
+    .navbtn.active { background: #d97706; border-color: #fbbf24; color: #fff; box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
+    .navbtn.randbtn {
+      background: linear-gradient(135deg, #0284c7, #6366f1); border-color: #38bdf8; color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.30);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .toolbar { display: flex; justify-content: center; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tbtn {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #e2e8f0; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .tbtn:hover { background: #334155; }
+
+    /* Grids & Cards */
+    .grid-i { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+    .grid-m { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 15px; }
+    .grid-t { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card.playing { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.32); }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .code { font-weight: 800; color: #fbbf24; font-size: 1.03rem; }
+    .pct { font-weight: 800; font-size: 0.86rem; padding: 2px 8px; border-radius: 999px; background: #0f172a; color: #cbd5e1; }
+
+    .imgbox {
+      position: relative; width: 100%; border-radius: 8px; overflow: hidden;
+      cursor: crosshair; user-select: none; background: #020617; aspect-ratio: 1 / 1;
+    }
+    .imgbox img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .pin {
+      position: absolute; width: 20px; height: 20px; margin-left: -10px; margin-top: -10px;
+      border-radius: 50%; border: 2px solid #fff; background: rgba(245, 158, 11, 0.94);
+      color: #0f172a; font-size: 10px; font-weight: 900; display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 0 8px rgba(0, 0, 0, 0.9); cursor: pointer;
+    }
+    .pinrow { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #94a3b8; min-height: 17px; }
+    .clr { background: none; border: none; color: #f87171; font-size: 0.72rem; cursor: pointer; padding: 0; font-weight: 600; }
+
+    .thumb { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #334155; background: #020617; }
+    .thumb img { width: 100%; display: block; }
+    audio { width: 100%; height: 36px; border-radius: 8px; }
+
+    .prose {
+      font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; line-height: 1.62;
+      color: #f1f5f9; background: #0f172a; border: 1px solid #334155; border-radius: 9px;
+      padding: 13px 14px; min-height: 135px; flex: 1;
+    }
+
+    .tagrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .tagbtn {
+      padding: 4px 2px; border-radius: 6px; border: 1px solid #475569;
+      background: #0f172a; color: #94a3b8; font-size: 0.66rem; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.12s;
+    }
+    .tagbtn.on-slop  { background: #7f1d1d; border-color: #f87171; color: #fef2f2; }
+    .tagbtn.on-bud   { background: #78350f; border-color: #fbbf24; color: #fffbeb; }
+    .tagbtn.on-craft { background: #1e3a8a; border-color: #60a5fa; color: #eff6ff; }
+    .tagbtn.on-spike { background: #581c87; border-color: #c084fc; color: #faf5ff; }
+    .tagbtn.on-vis   { background: #064e3b; border-color: #34d399; color: #ecfdf5; }
+    input[type=range] { width: 100%; accent-color: #f59e0b; cursor: pointer; }
+    .scale { display: flex; justify-content: space-between; font-size: 0.71rem; color: #94a3b8; }
+
+    .panel {
+      margin-top: 28px; background: #1e293b; border: 1px solid #f59e0b; border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    textarea {
+      width: 100%; height: 120px; background: #0f172a; color: #e2e8f0;
+      border: 1px solid #475569; border-radius: 8px; padding: 9px; font-family: monospace; font-size: 0.82rem;
+    }
+    .btn {
+      padding: 10px 16px; border-radius: 8px; border: none;
+      background: #d97706; color: #fff; font-weight: 800; cursor: pointer; font-size: 0.88rem;
+    }
+    .btn:hover { background: #b45309; }
+    .btnrow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hint { font-size: 0.81rem; color: #94a3b8; }
+
+    /* Tri-Modal Random Explorer */
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(370px, 1fr)); gap: 18px; align-items: start; }
+    .exp-card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .exp-title { font-size: 1.03rem; font-weight: 800; color: #38bdf8; margin: 0; }
+    .exp-controls { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .big-rand {
+      padding: 8px 14px; border-radius: 8px; border: none;
+      background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .push-btn {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid #10b981;
+      background: #064e3b; color: #ecfdf5; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .stop-btn {
+      padding: 8px 11px; border-radius: 8px; border: 1px solid #f87171;
+      background: #7f1d1d; color: #fef2f2; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .coord-pill {
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px;
+      font-family: monospace; font-size: 0.75rem; color: #cbd5e1; line-height: 1.45;
+    }
+    canvas#liveImgCanvas { width: 100%; max-width: 360px; margin: 0 auto; border-radius: 9px; border: 1px solid #334155; display: block; aspect-ratio: 1/1; }
+    canvas#rollCanvas { width: 100%; height: 155px; border-radius: 9px; border: 1px solid #334155; background: #020617; display: block; }
+    .map-wrap { background: #0f172a; border: 1px solid #334155; border-radius: 9px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Tri-Modal Visionary Frontier Quiz — Image · Music · Text</h1>
+    <p class="sub">
+      48 completely fresh, blind works across <strong>3 modalities</strong> (16 Images <code>I01–I16</code>, 16 Stereo MP3s <code>M01–M16</code>,
+      16 Literary Micro-Passages <code>T01–T16</code>).<br/>
+      <span class="pill">87.5% Real Frontier</span>
+      <span class="pill">Subtle Dimensional Spikes</span>
+      <span class="pill">Layer-Cake Peeled Visions</span>
+      <span class="pill">Text Visionary Vector (Hypersphere-CAA + FK + CollisionRouter)</span>
+      <span class="pill">Only 12.5% Stealth Anchors</span>
+    </p>
+
+    <div class="nav">
+      <button class="navbtn active" id="tab_img" onclick="switchTab('img')">🖼️ Images (I01–I16)</button>
+      <button class="navbtn" id="tab_mus" onclick="switchTab('mus')">🎧 Music (M01–M16)</button>
+      <button class="navbtn" id="tab_txt" onclick="switchTab('txt')">📜 Text (T01–T16)</button>
+      <button class="navbtn randbtn" id="tab_rnd" onclick="switchTab('rnd'); initExplorers();">🎲 Random Feature-Space Explorer</button>
+    </div>
+
+    <!-- TAB 1: IMAGES -->
+    <div id="sec_img" class="section active">
+      <div class="toolbar">
+        <button class="tbtn" onclick="resetGroup('I',16)">Reset Image Sliders</button>
+        <button class="tbtn" onclick="clearAllPins()">Clear Image Pins</button>
+      </div>
+      <div id="gridI" class="grid-i"></div>
+    </div>
+
+    <!-- TAB 2: MUSIC -->
+    <div id="sec_mus" class="section">
+      <div class="toolbar">
+        <button class="tbtn" onclick="stopAllAudio()">⏹ Stop All Audio</button>
+        <button class="tbtn" onclick="resetGroup('M',16)">Reset Music Sliders</button>
+      </div>
+      <div id="gridM" class="grid-m"></div>
+    </div>
+
+    <!-- TAB 3: TEXT -->
+    <div id="sec_txt" class="section">
+      <div class="toolbar">
+        <button class="tbtn" onclick="resetGroup('T',16)">Reset Text Sliders</button>
+      </div>
+      <div id="gridT" class="grid-t"></div>
+    </div>
+
+    <!-- TAB 4: TRI-MODAL RANDOM FEATURE-SPACE EXPLORER -->
+    <div id="sec_rnd" class="section">
+      <div class="exp-grid">
+        <!-- Random Image Feature Space -->
+        <div class="exp-card">
+          <h2 class="exp-title">🖼️ Live 12-D Random Image Feature Space</h2>
+          <div class="exp-controls">
+            <button class="big-rand" onclick="randomizeLiveImg()">🎲 Random 12-D Coord</button>
+            <button class="push-btn" onclick="pushLiveImg()">↗ Push Visionary Vector</button>
+          </div>
+          <canvas id="liveImgCanvas" width="384" height="384"></canvas>
+          <div class="coord-pill" id="liveImgCoords">z ∈ ℝ¹²</div>
+        </div>
+
+        <!-- Random Music Feature Space -->
+        <div class="exp-card">
+          <h2 class="exp-title">🎧 Live 10-D Random Music Feature Space (WebAudio)</h2>
+          <div class="exp-controls">
+            <button class="big-rand" onclick="randomizeMusicSpace(true)">🎲 Random &amp; Play</button>
+            <button class="push-btn" onclick="pushMusicVector()">↗ Push Layer-Cake</button>
+            <button class="stop-btn" onclick="stopLiveSynth()">⏹</button>
+          </div>
+          <canvas id="rollCanvas" width="520" height="155"></canvas>
+          <div class="coord-pill" id="mCoords">z ∈ ℝ¹⁰</div>
+          <div class="map-wrap">
+            <svg id="musicPcaSvg" viewBox="-122 -122 244 244" style="width:100%;height:185px;display:block;"></svg>
+          </div>
+        </div>
+
+        <!-- Random Text 1536-D Feature Space -->
+        <div class="exp-card">
+          <h2 class="exp-title">📜 1536-D Random Text Feature Space (Qwen2.5-1.5B)</h2>
+          <div class="exp-controls">
+            <button class="big-rand" onclick="jumpRandomText()">🎲 Random 1536-D Text Coord</button>
+            <button class="tbtn" id="rtRevBtn" onclick="toggleRevealRT()">👁 Reveal Score</button>
+          </div>
+          <div class="prose" id="rtProse" style="min-height:155px;">Click "🎲 Random 1536-D Text Coord" to jump to a random residual-stream vector...</div>
+          <div class="coord-pill" id="rtCoords">RT01</div>
+          <div class="coord-pill" id="rtScoreBox" style="display:none;border-color:#34d399;color:#a7f3d0;"></div>
+          <div class="map-wrap">
+            <svg id="txtPcaSvg" viewBox="-122 -122 244 244" style="width:100%;height:185px;display:block;"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIFIED ZERO-SPOILER EXPORT PANEL -->
+    <div class="panel">
+      <strong>Export Your Tri-Modal Blind Ratings (Zero Spoilers — Paste Back into Chat!):</strong>
+      <div class="btnrow">
+        <button class="btn" onclick="exportBlock('ALL')">Generate &amp; Copy ALL (I + M + T)</button>
+        <button class="tbtn" onclick="exportBlock('I')">Images Only (I01–I16)</button>
+        <button class="tbtn" onclick="exportBlock('M')">Music Only (M01–M16)</button>
+        <button class="tbtn" onclick="exportBlock('T')">Text Only (T01–T16)</button>
+      </div>
+      <textarea id="outBox" readonly placeholder="Rate any or all tabs above, then click Generate &amp; Copy and paste into chat for full tri-modal scoring!"></textarea>
+      <span class="hint" id="copyMsg">All answer keys and automated callers (J1+J2 Image, 56-D Deconfounded Layer-Cake Music, 1536-D Layer-Cake Text) remain hidden on disk until you submit.</span>
+    </div>
+  </div>
+
+  <script>
+    const CDN_BASE = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@visionary-creativity/visionary_creativity/results/stage21_trimodal_visionary";
+    const isLocal = ["ubuntu", "localhost", "127.0.0.1", ""].includes(location.hostname)
+      || location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.");
+    const IMG_BASE   = isLocal ? "images_i" : (CDN_BASE + "/images_i");
+    const AUDIO_BASE = isLocal ? "audio_m"  : (CDN_BASE + "/audio_m");
+    const THUMB_BASE = isLocal ? "thumbs_m" : (CDN_BASE + "/thumbs_m");
+    const TEXTS_T    = {"T01": "On the warm oak counter beside the stove, a small square of winter snow stayed sharp-edged until Thursday. A half-grown spruce is a square, and if I had not been too eager to make a snowman, I would have left it there. But now I am making a figure to put it on at once. I shall give my figure the name of \"the snowman.\" To make the snowman, I take the short pole from which my axe-stick hangs, and lay it across the end of one of the sticks I am using for the body.", "T02": "As the golden sun dipped slowly below the horizon, Maya took a deep breath and realized that the true journey had only just begun. After an exhausting week of studying and taking difficult physics midterm, she couldn't wait for the weekend to arrive. She gathered her backpack, notebook, and map of the region where she was going for her weekend hike, and stepped out of her apartment building. As she walked down the road, she couldn't help but marvel at the beauty of the natural world.", "T03": "Although the wind bent the poplars outside the window, the trees reflected in the brass mirror remained completely motionless. The whole apartment was bathed in blue light. A chair like an old armchair stood by the table; a newspaper lay on it, turned to one corner. You\u2019d have thought that one of the new fashions for decorating an apartment had been tried out on there, but it\u2019s not the kind of thing that can be bought in a chemist\u2019s.", "T04": "Down in the limestone quarry, sound arrived two seconds before the hammer struck the seam. How he longed to hurry; but all was so still! Nothing to break the stillness but the creaking of his own footsteps, and how, but a minute before, he had seen an arm and a leg shoot out of the mouth which he had just left. The moment it was gone, too, the rest of the room seemed to sink out of sight: and soon, the door opening on the stair, he was in a more spacious apartment.", "T05": "In today's rapidly evolving landscape, unlocking creative potential requires a multifaceted approach that balances ideation, technical prowess, and strategic vision. The ability to embrace ambiguity and think boldly, while maintaining a focus on practical implementation, is the hallmark of successful innovation. Harnessing the power of AI in artistic endeavors transcends traditional limitations, offering a new dimension to creativity, innovation, and success. AI has a distinct advantage in shaping artistic expression, enabling users to experiment with digital art forms, generate original content or even compose music.", "T06": "In pompous nothings on his side, and civil assents on that of his cousins, their time passed till they entered Meryton. The attention of the younger ones was then no longer to be gained by _him_. Their eyes were immediately wandering up the street in quest of the officers, and nothing less than a very smart bonnet, indeed, or a really new muslin in a shop window, could recall them.", "T07": "Halfway across the iron footbridge, the lantern glass began to hum. It had not yet been polished, but even so it gleamed. When the two lovers turned its reflection inwards, they saw it shine with an uncouth lumosity. Yet, for all that, it had the look of a diamond, and a diamond was the prize of all the women in Rome. The men were content to beg it, but women always got what they wanted in the end.", "T08": "When the first frost settled over the orchard, the glassblower carried his iron pipe between the leafless rows. The sun went down, a gray line cut his road where he walked; the sky grew white, and the dead rose to stir in the grass. The apple- flowers made the river purple, and the pear-lights trembled. The wind stirred the leaves. It was a cool silence, and the cold earth smacked in the dust.", "T09": "Along the grey shingle beach, the surveyor arranged flat stones into seven concentric arcs. It was, he declared, a very beautiful, and so sublime a thing as I had never felt before. But, my Lord and Master, I wish you had seen what I was doing; and I shall do it again, if you please, as I said I should. It is a grand and sublime thing to make what was at first an insignificant arc, and then multiply it to a circle of seven concentric arcs.", "T10": "Before dawn the harbor master crossed out the tide table and wrote a single longitude in red chalk. That was all. \u201cFive twenty-one. You\u2019re just going to have to tell her that.\u201d The big man looked at me. \u201cDon\u2019t be the one,\u201d I said. \u201cShe\u2019s a good friend of my father.\u201d \u201cWasn\u2019t,\u201d I said. \u201cNo, you said .\u201d \u201cWas,\u201d I said. That\u2019s all right. There was one other thing . It was only nine thirty.\u201d But you didn\u2019t know it.", "T11": "Every afternoon at four o'clock, the ceramic pitcher on the kitchen sill cast two shadows pointing in opposite directions. One was on the wall, the other on the floor. Two men on duty at the kitchen window pointed out these shadows to passers-by. The shadow pointing uphill was the signal for a meal: the other was their order to leave. The signal and its meaning were known to all the inhabitants of Bregal, which was situated in the heart of the Praz dels Vents, the plain of Tarragona.", "T12": "Counting downward in the dark, the tenant always found thirteen steps on the staircase that the carpenter had built with twelve. The tenants of all the other houses below were quite happy. They had gone up to the sixth floor in a car, and had been on their way down again. Their good cheer was at once shared by those above the sixth. The house was a very large one, and the carpenter had not only furnished all the rooms.", "T13": "At the edge of the salt marsh, the clockmaker kept three pendulums that never agreed on noon. I was never so much for creeping away; but there was nothing to be done. The sun was out, and the morning was like herself! O how little did I think, before I was going to be hanged, that I should see the like of that bird again! He had no feathers yet, but he could not be a sparrow.", "T14": "Inside the abandoned greenhouse, someone had numbered every cracked pane in pencil. And the more I hear, the more I am persuaded that it is quite impossible to be so very exact. If you should ask anyone what the 100th degree of a triangle must be, you will receive various different answers: but when he has learnt the rule, he can multiply 2350 by two and give you the same number; if he makes an addition or subtraction, you would be much more inclined to believe that he really has learned his lesson.", "T15": "The night train paused between two fields where no platform had ever stood. 57 It was a small train. Some people said that I am not going to travel by train. The last time we were in London, I was late. What is wrong with this last time? What is wrong with the train? I think the last time it was very nice and I\u2019m going to be late. Well, we will get on the train in a few minutes.", "T16": "The afternoon came on wet and somewhat misty: as it waned into dusk, I began to feel that we were getting very far indeed from Gateshead: we ceased to pass through towns; the country changed; great grey hills heaved up round the horizon: as twilight deepened, we descended a valley, dark with wood, and long after night had overclouded the prospect, I heard a wild wind rushing amongst trees."};
+    const RT_ATLAS   = {"lit_cloud_xy": [[0.849, -0.784], [-0.172, -0.545], [0.432, -0.73], [0.614, -0.994], [0.874, -0.953], [0.751, -0.875], [-0.839, -0.395], [0.808, -0.656], [-0.548, -0.252], [-0.401, -0.188], [-0.035, -0.615], [0.18, -0.685], [0.187, -0.722], [-0.459, -0.327], [0.508, -0.632], [0.784, -1.039], [-0.124, -0.576], [0.173, -0.497], [0.379, -0.678], [0.87, -0.996], [-0.084, -0.374], [-0.5, -0.137], [-0.417, -0.47], [-1.141, 0.132], [-1.15, 0.024], [-0.305, -0.422], [0.961, -0.623], [0.801, -0.856], [0.445, -0.629], [0.75, -0.928], [0.491, -0.634], [-0.264, -0.345], [-0.022, -0.583], [-0.522, -0.595], [-0.014, -0.548], [0.073, -0.608], [0.026, -0.521], [0.918, -0.925], [-0.127, -0.579], [-1.01, -0.013], [0.406, -0.753], [0.144, -0.907], [0.779, -0.784], [-0.644, -0.333], [-0.021, -0.598]], "ai_slop_cloud_xy": [[0.93, -0.265], [0.846, -0.48], [0.749, -0.092], [0.29, 0.046], [0.905, -0.139], [0.889, 0.859], [0.69, 0.186], [-0.164, 0.525], [1.024, 0.684], [1.016, 0.631], [0.631, -0.255], [0.913, -0.655], [0.561, 0.866], [0.965, -0.171], [0.952, -0.016], [0.502, -0.082], [0.979, -0.192], [0.936, -0.376], [0.904, -0.042], [0.99, 0.798], [0.791, 0.173], [0.882, -0.057], [0.937, -0.321], [0.869, -0.147], [0.919, -0.449], [0.866, -0.064], [0.867, -0.214], [0.775, -0.715], [0.812, 0.448], [0.973, 0.544], [0.708, 0.12], [-0.337, 1.15], [0.88, -0.182], [0.61, 0.134], [0.898, -0.132], [0.539, 0.025], [0.788, -0.125], [0.322, 0.084], [0.829, -0.293], [0.883, -0.125], [0.311, 0.125], [0.792, 0.849], [0.879, 0.005], [0.925, -0.2], [0.592, 0.056]], "items": [{"code": "RT01", "coords": "w16=[-0.22,+0.10,-0.05,+0.20,+0.32,...]", "text": "Before the tide returned, the watchman folded the chart along an unmarked line. Then he closed his eyes, and let the dream pass. She was cold and limp in his arms, as he clung to her. The thought of all the things that had happened, and of what she would be to him when he opened his eyes, was too much. She was a mere form--as dead as a dead man. He forgot the pain, in the feeling of helplessness he had never known.", "caller": {"caller_pct": 59.4, "p_layer_cake": 0.776, "bulge_1536d": 0.0188, "ppl": 15.7, "dist2": 0.976, "n_words": 85, "pca_xy": [0.418, -0.692], "steer_rate": 0.752}}, {"code": "RT02", "coords": "w16=[-0.26,-0.02,-0.33,+0.26,-0.18,...]", "text": "In the quiet basement beneath the archive, a bronze pendulum still swung without a clock. It had been shaken off its course by the storm that shook the forest. It hung still, and its motion was suspended by a delicate chain, gilded with silver. The great clock hung upon the wall, and it was scarcely visible; while in a bright and glittering apartment of alabaster, the light from a large chamber beneath it, as if descending from heaven, was poured in upon the floor.", "caller": {"caller_pct": 52.5, "p_layer_cake": 0.6627, "bulge_1536d": 0.0168, "ppl": 25.5, "dist2": 0.988, "n_words": 84, "pca_xy": [0.433, -0.423], "steer_rate": 0.829}}, {"code": "RT03", "coords": "w16=[-0.28,-0.13,+0.00,-0.29,-0.32,...]", "text": "No one in the mountain village remembered why the north windows were painted cobalt. But if that be so, you may take it for granted that there were some who had heard of his father; a great man.\u201d M. Noctes Sestimari, Volume 1 (London: G. G. J. and J. Watson, 1900), p. 154. When he speaks of having heard him, and not a word more, he means that he was the first at which he gives a name.", "caller": {"caller_pct": 58.8, "p_layer_cake": 0.7664, "bulge_1536d": 0.0134, "ppl": 18.4, "dist2": 1.0, "n_words": 75, "pca_xy": [0.555, -0.49], "steer_rate": 0.848}}, {"code": "RT04", "coords": "w16=[-0.42,+0.20,+0.15,+0.11,+0.28,...]", "text": "At midnight the greenhouse glass rang once, as if tapped by a silver coin. The light was now ready, and Dumas started for the railway station. His dinner would be ready for him at three, and he had much to do before then. The next morning he started at eight and arrived back about five o'clock. He had a pleasant evening at the theatre and came home in time for dinner. The next day he was in the street at two, after which Mrs.", "caller": {"caller_pct": 52.8, "p_layer_cake": 0.6682, "bulge_1536d": 0.0192, "ppl": 18.7, "dist2": 0.976, "n_words": 85, "pca_xy": [0.255, -0.596], "steer_rate": 0.714}}, {"code": "RT05", "coords": "w16=[-0.21,-0.08,-0.21,-0.14,+0.16,...]", "text": "The cartographer left a blank white octagon where the harbor should have been. The world was a blank, and the map could be erased. It had been a blank for several moments now, and it was as if he had been struck with a lightning blow, at the moment when, as if suddenly struck with deathlessness even in the physical body, he had ceased to be a man.", "caller": {"caller_pct": 56.1, "p_layer_cake": 0.8129, "bulge_1536d": 0.016, "ppl": 23.1, "dist2": 0.91, "n_words": 68, "pca_xy": [0.027, -0.28], "steer_rate": 0.743}}, {"code": "RT06", "coords": "w16=[-0.30,+0.39,+0.27,+0.29,+0.11,...]", "text": "Every Tuesday the ferryman carried one locked cedar box across the gray inlet. From its lid the white cocker spanned the water and then settled on a dark rocky outcrop, its eyes watching an unseen predator. The sand that was coated in water turned gray when I stepped out on a rock face. The ferryman was leaning against the water, and I tried to get my head under his hood. I didn't want to open my mouth, scared that he would see my face.", "caller": {"caller_pct": 42.7, "p_layer_cake": 0.5171, "bulge_1536d": 0.0173, "ppl": 31.2, "dist2": 0.952, "n_words": 85, "pca_xy": [0.338, -0.488], "steer_rate": 0.819}}, {"code": "RT07", "coords": "w16=[-0.07,-0.24,-0.25,+0.06,+0.08,...]", "text": "Under the pale limestone arch, the rainwater pooled into a motionless black mirror. At the time, I was at my death bed; for no one is ever really free, when he is the victim of a sudden delusion; and, as I have been unable to express myself perfectly, and from the manner in which I do so \u2014 that is to say, by expressing myself in a series of separate sentences \u2014 I am unable to be perfectly understood, and to communicate with my fellow-creature.", "caller": {"caller_pct": 58.4, "p_layer_cake": 0.7594, "bulge_1536d": 0.0138, "ppl": 22.4, "dist2": 0.988, "n_words": 84, "pca_xy": [0.484, -0.497], "steer_rate": 0.781}}, {"code": "RT08", "coords": "w16=[-0.19,+0.37,+0.13,+0.26,+0.03,...]", "text": "Three miles past the last orchard, the telegraph poles continued without any wire. They reached the little town of Coloma, and crossed it on the west side, and then again to the east bank. The sky was clear; the road was open; and the train stopped near a small caf\u00e9, where a waiter waited for the travelers. He carried two glasses of white wine, and poured them out on the table. The waiter gave them to the Englishman, who said that he had wine for himself.", "caller": {"caller_pct": 57.1, "p_layer_cake": 0.7372, "bulge_1536d": 0.0174, "ppl": 18.6, "dist2": 0.976, "n_words": 86, "pca_xy": [0.433, -0.585], "steer_rate": 0.714}}, {"code": "RT09", "coords": "w16=[+0.19,-0.20,-0.18,-0.14,-0.11,...]", "text": "In the winter light, the marble bust appeared to turn half a degree toward the stove. It was then, in those days alone, and not because of his rank as a captain that he had been made a Colonel, that a man who had never yet known an actual battle of death could have known the love of a woman he had so loved and yet who, after all she had done for him, had taken in her arms his son, as if she were yet a woman.", "caller": {"caller_pct": 57.7, "p_layer_cake": 0.748, "bulge_1536d": 0.0159, "ppl": 26.3, "dist2": 0.977, "n_words": 88, "pca_xy": [0.358, -0.621], "steer_rate": 0.867}}, {"code": "RT10", "coords": "w16=[+0.31,+0.10,+0.31,+0.20,+0.17,...]", "text": "The bookbinder stitched a single sheet of smoked mica between chapters four and five. He kept the first copy of the novel in a bag and delivered the second to Mrs. Brown. The final day of May 1923 arrived, and the postman brought no letters. By late afternoon the house was in a state of complete confusion. Miss Wetherell called with bread and a few fresh vegetables. We were told that the post office had been closed, and there was no mail for the day.", "caller": {"caller_pct": 54.0, "p_layer_cake": 0.6872, "bulge_1536d": 0.0124, "ppl": 18.6, "dist2": 0.988, "n_words": 84, "pca_xy": [0.613, -0.437], "steer_rate": 0.819}}, {"code": "RT11", "coords": "w16=[+0.29,+0.05,-0.46,-0.34,+0.23,...]", "text": "High on the basalt ridge, the anemometer spun backward whenever the fog lifted. The mists gather about a city, or in their midst; and the rude threshold of human life is overthrown by the storm or pestilence which threatens, while the abode is unprotected. For such a source of danger is the neighbourhood of the camp, and the unfortified village, where women and children may wander at random, or where an infant dies of fever on its cradle.", "caller": {"caller_pct": 60.8, "p_layer_cake": 0.7998, "bulge_1536d": 0.0167, "ppl": 33.7, "dist2": 0.987, "n_words": 78, "pca_xy": [0.383, -0.463], "steer_rate": 0.829}}, {"code": "RT12", "coords": "w16=[+0.49,-0.00,-0.19,+0.12,+0.33,...]", "text": "On the empty pier, two chairs faced each other across a chalk circle. It was the first hour of two consecutive days in which a blank slate had been placed before me. The same pattern had returned at an even hourly interval since the first moments of reflection a few weeks ago. The more time had passed the stranger that aspect of the world and its circumstances, which, if not an actual reality, had been the nearness of self-discovery.", "caller": {"caller_pct": 49.5, "p_layer_cake": 0.6148, "bulge_1536d": 0.0142, "ppl": 33.3, "dist2": 0.975, "n_words": 80, "pca_xy": [0.165, -0.213], "steer_rate": 0.876}}]};
+    const M_PCA      = {"n_real_corpus": 965, "top_lc_features": [["chromatic_mass", 0.1681], ["ioi_cv", 0.1608], ["pc_6_Tritone", 0.1537], ["pc_10_m7", 0.1339], ["burstiness", 0.1339], ["contour_rev", -0.1292], ["iv_entropy", -0.1273], ["iv_M6", -0.118]], "points": [{"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [1.003, -0.345]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.341, 0.129]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.054, -0.568]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.14, 0.445]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.328, -0.101]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.328, 0.727]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.596, 0.679]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.653, -0.413]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [-0.054, 0.218]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.218, 0.758]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.191, 0.604]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.159, 0.133]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.284, 0.35]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.199, 0.176]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.031, 0.984]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.247, -0.132]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.697, 0.853]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.185, 0.598]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.457, 1.15]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.37, 0.165]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.339, 0.744]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.42, 0.22]}, {"domain": "Classical", "artist": "Brahms", "style": "Brahms", "xy": [0.503, -0.221]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.188, 0.362]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.386, 0.01]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [-0.057, -0.421]}, {"domain": "Classical", "artist": "Wagner", "style": "Wagner", "xy": [0.205, 0.485]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.425, 0.156]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.907, -0.153]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.485, 1.15]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.546, 0.546]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.165, 0.674]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.258, 0.315]}, {"domain": "Classical", "artist": "Brahms", "style": "Brahms", "xy": [0.448, 1.108]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.384, 0.431]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.007, 0.431]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.335, 0.358]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.136, 0.289]}, {"domain": "Classical", "artist": "Debussy", "style": "Debussy", "xy": [0.196, 0.274]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.328, 0.727]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.349, 0.487]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.486, -0.157]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [0.243, 1.049]}, {"domain": "Classical", "artist": "Brahms", "style": "Brahms", "xy": [0.49, 0.699]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.26, -0.648]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.426, 0.141]}, {"domain": "Classical", "artist": "Vivaldi", "style": "Vivaldi", "xy": [0.159, -0.005]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [1.12, -1.15]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.205, 0.504]}, {"domain": "Classical", "artist": "Tchaikovsky", "style": "Tchaikovsky", "xy": [0.418, 0.499]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.384, 0.259]}, {"domain": "Classical", "artist": "Mozart", "style": "Mozart", "xy": [0.025, 0.585]}, {"domain": "Classical", "artist": "Brahms", "style": "Brahms", "xy": [0.293, -0.48]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.17, -0.162]}, {"domain": "Classical", "artist": "Bach", "style": "Bach", "xy": [0.598, 1.017]}, {"domain": "Classical", "artist": "Beethoven", "style": "Beethoven", "xy": [-0.088, 0.446]}, {"domain": "Classical", "artist": "Debussy", "style": "Debussy", "xy": [-0.003, 0.745]}, {"domain": "Classical", "artist": "Brahms", "style": "Brahms", "xy": [0.376, 1.15]}, {"domain": "Classical", "artist": "Chopin", "style": "Chopin", "xy": [0.236, -0.489]}, {"domain": "Classical", "artist": "Wagner", "style": "Wagner", "xy": [0.029, -0.733]}, {"domain": "Jazz", "artist": "Charlie Parker", "style": "BEBOP", "xy": [-0.59, 0.482]}, {"domain": "Jazz", "artist": "Sidney Bechet", "style": "TRADITIONAL", "xy": [-0.712, -0.545]}, {"domain": "Jazz", "artist": "Lester Young", "style": "SWING", "xy": [-0.788, -0.06]}, {"domain": "Jazz", "artist": "Louis Armstrong", "style": "TRADITIONAL", "xy": [-0.359, -0.138]}, {"domain": "Jazz", "artist": "Benny Goodman", "style": "SWING", "xy": [-0.606, 0.4]}, {"domain": "Jazz", "artist": "Steve Turre", "style": "POSTBOP", "xy": [-0.681, -0.167]}, {"domain": "Jazz", "artist": "Sonny Rollins", "style": "FUSION", "xy": [-0.55, -0.089]}, {"domain": "Jazz", "artist": "Pat Metheny", "style": "POSTBOP", "xy": [-0.727, -0.531]}, {"domain": "Jazz", "artist": "Lee Konitz", "style": "COOL", "xy": [-0.581, 0.435]}, {"domain": "Jazz", "artist": "Miles Davis", "style": "POSTBOP", "xy": [-0.85, -0.36]}, {"domain": "Jazz", "artist": "Dexter Gordon", "style": "HARDBOP", "xy": [-0.836, 0.239]}, {"domain": "Jazz", "artist": "Kenny Dorham", "style": "POSTBOP", "xy": [-0.976, -0.617]}, {"domain": "Jazz", "artist": "Joe Lovano", "style": "POSTBOP", "xy": [-0.836, 0.018]}, {"domain": "Jazz", "artist": "Phil Woods", "style": "BEBOP", "xy": [-0.943, 0.25]}, {"domain": "Jazz", "artist": "Chet Baker", "style": "COOL", "xy": [-0.727, 0.591]}, {"domain": "Jazz", "artist": "Roy Eldridge", "style": "SWING", "xy": [-1.026, 0.025]}, {"domain": "Jazz", "artist": "Miles Davis", "style": "HARDBOP", "xy": [-1.018, -0.526]}, {"domain": "Jazz", "artist": "Michael Brecker", "style": "POSTBOP", "xy": [-0.795, 0.244]}, {"domain": "Jazz", "artist": "J.C. Higginbotham", "style": "TRADITIONAL", "xy": [-0.464, -0.05]}, {"domain": "Jazz", "artist": "Sonny Stitt", "style": "BEBOP", "xy": [-0.852, -0.103]}, {"domain": "Jazz", "artist": "Louis Armstrong", "style": "TRADITIONAL", "xy": [-0.664, -0.416]}, {"domain": "Jazz", "artist": "Gerry Mulligan", "style": "COOL", "xy": [-0.656, 0.467]}, {"domain": "Jazz", "artist": "Don Ellis", "style": "POSTBOP", "xy": [-1.003, -0.24]}, {"domain": "Jazz", "artist": "Roy Eldridge", "style": "SWING", "xy": [-0.887, -0.017]}, {"domain": "Jazz", "artist": "Dizzy Gillespie", "style": "BEBOP", "xy": [-0.81, 0.34]}, {"domain": "Jazz", "artist": "Wayne Shorter", "style": "POSTBOP", "xy": [-0.812, 0.473]}, {"domain": "Jazz", "artist": "Steve Coleman", "style": "POSTBOP", "xy": [-0.828, 0.227]}, {"domain": "Jazz", "artist": "Curtis Fuller", "style": "HARDBOP", "xy": [-0.758, -0.505]}, {"domain": "Jazz", "artist": "Kenny Garrett", "style": "FUSION", "xy": [-0.713, -0.405]}, {"domain": "Jazz", "artist": "Don Byas", "style": "SWING", "xy": [-0.897, -0.054]}, {"domain": "Jazz", "artist": "Lee Konitz", "style": "COOL", "xy": [-0.904, 0.177]}, {"domain": "Jazz", "artist": "John Coltrane", "style": "HARDBOP", "xy": [-0.957, -0.012]}, {"domain": "Jazz", "artist": "Dickie Wells", "style": "SWING", "xy": [-0.622, 0.347]}, {"domain": "Jazz", "artist": "J.J. Johnson", "style": "BEBOP", "xy": [-0.79, 0.31]}, {"domain": "Jazz", "artist": "Pat Metheny", "style": "POSTBOP", "xy": [-0.74, -0.113]}, {"domain": "Jazz", "artist": "Joshua Redman", "style": "POSTBOP", "xy": [-0.609, 0.247]}, {"domain": "Jazz", "artist": "Bix Beiderbecke", "style": "TRADITIONAL", "xy": [-0.689, 0.627]}, {"domain": "Jazz", "artist": "Eric Dolphy", "style": "POSTBOP", "xy": [-0.892, -0.037]}, {"domain": "Jazz", "artist": "J.J. Johnson", "style": "BEBOP", "xy": [-0.684, 0.479]}, {"domain": "Jazz", "artist": "Clifford Brown", "style": "HARDBOP", "xy": [-0.823, -0.304]}, {"domain": "Jazz", "artist": "Charlie Parker", "style": "BEBOP", "xy": [-0.902, 0.279]}, {"domain": "Jazz", "artist": "David Murray", "style": "POSTBOP", "xy": [-0.765, -0.12]}, {"domain": "Jazz", "artist": "Buck Clayton", "style": "SWING", "xy": [-0.747, -0.215]}, {"domain": "Jazz", "artist": "Lester Young", "style": "SWING", "xy": [-0.731, 0.634]}, {"domain": "Jazz", "artist": "Fats Navarro", "style": "BEBOP", "xy": [-0.982, -0.417]}, {"domain": "Jazz", "artist": "Clifford Brown", "style": "HARDBOP", "xy": [-0.932, -0.177]}, {"domain": "Jazz", "artist": "Lionel Hampton", "style": "SWING", "xy": [-0.451, -0.5]}, {"domain": "Jazz", "artist": "Bob Berg", "style": "POSTBOP", "xy": [-0.741, -0.573]}, {"domain": "Jazz", "artist": "Zoot Sims", "style": "COOL", "xy": [-0.695, 0.224]}, {"domain": "Jazz", "artist": "Bob Berg", "style": "POSTBOP", "xy": [-0.822, -0.454]}, {"domain": "Jazz", "artist": "Chet Baker", "style": "COOL", "xy": [-0.855, -0.857]}, {"domain": "Jazz", "artist": "Stan Getz", "style": "COOL", "xy": [-0.937, -0.104]}, {"domain": "Jazz", "artist": "Herbie Hancock", "style": "POSTBOP", "xy": [-0.949, -0.154]}, {"domain": "Jazz", "artist": "Louis Armstrong", "style": "TRADITIONAL", "xy": [-0.68, -0.54]}, {"domain": "Jazz", "artist": "Miles Davis", "style": "POSTBOP", "xy": [-0.87, -0.489]}, {"domain": "Jazz", "artist": "Wayne Shorter", "style": "POSTBOP", "xy": [-0.749, 0.241]}, {"domain": "Jazz", "artist": "Chu Berry", "style": "SWING", "xy": [-0.896, -0.262]}, {"domain": "Jazz", "artist": "Herbie Hancock", "style": "POSTBOP", "xy": [-0.922, -0.098]}, {"domain": "Jazz", "artist": "Charlie Parker", "style": "BEBOP", "xy": [-0.864, -0.112]}, {"domain": "Jazz", "artist": "John Coltrane", "style": "POSTBOP", "xy": [-0.797, -0.01]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.755, -0.728]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [0.784, -0.085]}, {"domain": "RockMetal", "artist": "Bob_Marley", "style": "Bob_Marley", "xy": [0.763, 0.654]}, {"domain": "RockMetal", "artist": "Bob_Marley", "style": "Bob_Marley", "xy": [0.896, 0.635]}, {"domain": "RockMetal", "artist": "David_Gilmour", "style": "David_Gilmour", "xy": [1.021, -0.887]}, {"domain": "RockMetal", "artist": "Alexi_Laiho_COB", "style": "Alexi_Laiho_COB", "xy": [0.583, -0.419]}, {"domain": "RockMetal", "artist": "Gary_Moore", "style": "Gary_Moore", "xy": [0.586, -0.219]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [0.718, 0.275]}, {"domain": "RockMetal", "artist": "Mark_Knopfler", "style": "Mark_Knopfler", "xy": [0.832, 0.013]}, {"domain": "RockMetal", "artist": "Emppu_Nightwish", "style": "Emppu_Nightwish", "xy": [1.043, -0.34]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [0.192, 0.828]}, {"domain": "RockMetal", "artist": "Emppu_Nightwish", "style": "Emppu_Nightwish", "xy": [0.892, -1.15]}, {"domain": "RockMetal", "artist": "Eric_Clapton", "style": "Eric_Clapton", "xy": [0.757, -0.301]}, {"domain": "RockMetal", "artist": "Helloween_Shred", "style": "Helloween_Shred", "xy": [0.633, 0.35]}, {"domain": "RockMetal", "artist": "Bob_Marley", "style": "Bob_Marley", "xy": [1.087, -0.823]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [0.638, -0.139]}, {"domain": "RockMetal", "artist": "Tony_Iommi", "style": "Tony_Iommi", "xy": [0.58, 0.504]}, {"domain": "RockMetal", "artist": "Jimmy_Page", "style": "Jimmy_Page", "xy": [0.606, 0.252]}, {"domain": "RockMetal", "artist": "Ritchie_Blackmore", "style": "Ritchie_Blackmore", "xy": [0.999, -0.924]}, {"domain": "RockMetal", "artist": "Alexi_Laiho_COB", "style": "Alexi_Laiho_COB", "xy": [0.331, -0.079]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.419, -0.897]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [0.499, 0.538]}, {"domain": "RockMetal", "artist": "Ritchie_Blackmore", "style": "Ritchie_Blackmore", "xy": [0.577, -0.427]}, {"domain": "RockMetal", "artist": "Dimebag_Pantera", "style": "Dimebag_Pantera", "xy": [0.284, -1.039]}, {"domain": "RockMetal", "artist": "Jimmy_Page", "style": "Jimmy_Page", "xy": [0.793, 0.405]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [0.696, -0.523]}, {"domain": "RockMetal", "artist": "Eric_Clapton", "style": "Eric_Clapton", "xy": [0.495, 0.077]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [1.0, -0.511]}, {"domain": "RockMetal", "artist": "Tony_Iommi", "style": "Tony_Iommi", "xy": [0.784, -0.394]}, {"domain": "RockMetal", "artist": "Jimmy_Page", "style": "Jimmy_Page", "xy": [0.616, 0.49]}, {"domain": "RockMetal", "artist": "Tony_Iommi", "style": "Tony_Iommi", "xy": [0.459, -1.15]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [0.943, -0.139]}, {"domain": "RockMetal", "artist": "Helloween_Shred", "style": "Helloween_Shred", "xy": [1.091, -0.969]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.372, 0.043]}, {"domain": "RockMetal", "artist": "Mark_Knopfler", "style": "Mark_Knopfler", "xy": [0.489, 0.719]}, {"domain": "RockMetal", "artist": "Eric_Clapton", "style": "Eric_Clapton", "xy": [0.939, 0.203]}, {"domain": "RockMetal", "artist": "Eddie_Van_Halen", "style": "Eddie_Van_Halen", "xy": [1.074, -0.167]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [0.92, -0.368]}, {"domain": "RockMetal", "artist": "Jimmy_Page", "style": "Jimmy_Page", "xy": [1.055, -0.881]}, {"domain": "RockMetal", "artist": "Bob_Marley", "style": "Bob_Marley", "xy": [0.65, -0.417]}, {"domain": "RockMetal", "artist": "Ritchie_Blackmore", "style": "Ritchie_Blackmore", "xy": [0.369, 0.776]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.692, -1.15]}, {"domain": "RockMetal", "artist": "Helloween_Shred", "style": "Helloween_Shred", "xy": [0.945, -1.15]}, {"domain": "RockMetal", "artist": "Jimmy_Page", "style": "Jimmy_Page", "xy": [0.452, -0.013]}, {"domain": "RockMetal", "artist": "Mark_Knopfler", "style": "Mark_Knopfler", "xy": [0.124, -0.549]}, {"domain": "RockMetal", "artist": "Mark_Knopfler", "style": "Mark_Knopfler", "xy": [0.672, 0.311]}, {"domain": "RockMetal", "artist": "David_Gilmour", "style": "David_Gilmour", "xy": [0.499, -1.15]}, {"domain": "RockMetal", "artist": "Carlos_Santana", "style": "Carlos_Santana", "xy": [0.586, 0.002]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.651, -0.748]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [1.091, -1.098]}, {"domain": "RockMetal", "artist": "Emppu_Nightwish", "style": "Emppu_Nightwish", "xy": [0.332, 0.115]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [0.74, 0.067]}, {"domain": "RockMetal", "artist": "David_Gilmour", "style": "David_Gilmour", "xy": [0.561, -0.996]}, {"domain": "RockMetal", "artist": "Mark_Knopfler", "style": "Mark_Knopfler", "xy": [0.719, 0.956]}, {"domain": "RockMetal", "artist": "Randy_Rhoads_Ozzy", "style": "Randy_Rhoads_Ozzy", "xy": [0.969, -0.545]}, {"domain": "RockMetal", "artist": "David_Gilmour", "style": "David_Gilmour", "xy": [0.817, -0.732]}, {"domain": "RockMetal", "artist": "Ritchie_Blackmore", "style": "Ritchie_Blackmore", "xy": [0.581, -0.689]}, {"domain": "RockMetal", "artist": "Kirk_Hammett", "style": "Kirk_Hammett", "xy": [0.808, -0.159]}, {"domain": "RockMetal", "artist": "David_Gilmour", "style": "David_Gilmour", "xy": [0.34, 0.325]}, {"domain": "RockMetal", "artist": "Emppu_Nightwish", "style": "Emppu_Nightwish", "xy": [0.946, -0.122]}]};
+
+    function switchTab(t) {
+      ["img","mus","txt","rnd"].forEach(k => {
+        document.getElementById("sec_" + k).classList.toggle("active", k === t);
+        document.getElementById("tab_" + k).classList.toggle("active", k === t);
+      });
+      if (t !== "mus") stopAllAudio();
+      if (t !== "rnd") stopLiveSynth();
+    }
+
+    const vals = {}, tags = {}, pins = {}, audios = [];
+    const TAG_SPEC = [
+      ["SLOP", "Slop", "on-slop"],
+      ["BUD", "Bud", "on-bud"],
+      ["CRAFT", "Craft", "on-craft"],
+      ["SPIKE", "Spike", "on-spike"],
+      ["VIS", "Vision", "on-vis"],
+    ];
+
+    function stopAllAudio(exceptEl = null) {
+      audios.forEach(a => { if (a !== exceptEl) { a.pause(); a.closest(".card").classList.remove("playing"); } });
+    }
+
+    function toggleTag(code, key, cls) {
+      const s = tags[code], b = document.getElementById(`tg_${code}_${key}`);
+      if (s.has(key)) { s.delete(key); b.classList.remove(cls); }
+      else { s.add(key); b.classList.add(cls); }
+    }
+
+    function renderPins(code) {
+      const box = document.getElementById("box_" + code), info = document.getElementById("pinfo_" + code);
+      box.querySelectorAll(".pin").forEach(e => e.remove());
+      pins[code].forEach((pt, idx) => {
+        const d = document.createElement("div"); d.className = "pin";
+        d.style.left = pt[0] + "%"; d.style.top = pt[1] + "%"; d.textContent = String(idx + 1);
+        d.onclick = (e) => { e.stopPropagation(); pins[code].splice(idx, 1); renderPins(code); };
+        box.appendChild(d);
+      });
+      info.textContent = pins[code].length ? ("Pins: " + pins[code].map(p => `(${p[0]},${p[1]})`).join(" ")) : "Click image to pin detail";
+    }
+    function clearPins(code) { pins[code] = []; renderPins(code); }
+    function clearAllPins() { for (const k in pins) { pins[k] = []; renderPins(k); } }
+
+    function makeTagAndSliderHTML(code) {
+      const tbtns = TAG_SPEC.map(([k, lbl, cls]) =>
+        `<button class="tagbtn" id="tg_${code}_${k}" onclick="toggleTag('${code}','${k}','${cls}')">${lbl}</button>`
+      ).join("");
+      return `
+        <div class="tagrow">${tbtns}</div>
+        <input type="range" min="0" max="100" step="5" value="50" id="sl_${code}" />
+        <div class="scale"><span>0% Slop/Clich&eacute;</span><span>50%</span><span>100% Visionary</span></div>
+      `;
+    }
+
+    function wireSlider(card, code) {
+      const sl = card.querySelector("input"), lb = card.querySelector(".pct");
+      sl.oninput = () => {
+        const v = Number(sl.value); vals[code] = v; lb.textContent = v + "%";
+        lb.style.color = v >= 65 ? "#34d399" : (v <= 35 ? "#f87171" : "#fbbf24");
+      };
+    }
+
+    // Build I01..I16
+    const gI = document.getElementById("gridI");
+    for (let i = 1; i <= 16; i++) {
+      const code = "I" + String(i).padStart(2, "0");
+      vals[code] = 50; tags[code] = new Set(); pins[code] = [];
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `
+        <div class="top"><span class="code">${code}</span><span class="pct" id="lbl_${code}">50%</span></div>
+        <div class="imgbox" id="box_${code}">
+          <img src="${IMG_BASE}/${code}.png" onerror="this.onerror=null;this.src='${CDN_BASE}/images_i/${code}.png';" alt="${code}" />
+        </div>
+        <div class="pinrow"><span id="pinfo_${code}">Click image to pin detail</span><button class="clr" onclick="clearPins('${code}')">Clear</button></div>
+        ${makeTagAndSliderHTML(code)}
+      `;
+      gI.appendChild(c);
+      const box = c.querySelector(".imgbox");
+      box.onclick = (e) => {
+        if (pins[code].length >= 4) return;
+        const r = box.getBoundingClientRect();
+        pins[code].push([Math.max(0, Math.min(100, Math.round((e.clientX - r.left) / r.width * 100))),
+                         Math.max(0, Math.min(100, Math.round((e.clientY - r.top) / r.height * 100)))]);
+        renderPins(code);
+      };
+      wireSlider(c, code);
+    }
+
+    // Build M01..M16
+    const gM = document.getElementById("gridM");
+    for (let i = 1; i <= 16; i++) {
+      const code = "M" + String(i).padStart(2, "0");
+      vals[code] = 50; tags[code] = new Set();
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `
+        <div class="top"><span class="code">${code}</span><span class="pct" id="lbl_${code}">50%</span></div>
+        <div class="thumb"><img src="${THUMB_BASE}/${code}.png" onerror="this.onerror=null;this.src='${CDN_BASE}/thumbs_m/${code}.png';" alt="${code}" /></div>
+        <audio controls preload="none">
+          <source src="${AUDIO_BASE}/${code}.mp3" type="audio/mpeg" />
+          <source src="${CDN_BASE}/audio_m/${code}.mp3" type="audio/mpeg" />
+        </audio>
+        ${makeTagAndSliderHTML(code)}
+      `;
+      gM.appendChild(c);
+      const au = c.querySelector("audio"); audios.push(au);
+      au.addEventListener("play", () => { stopAllAudio(au); c.classList.add("playing"); });
+      au.addEventListener("pause", () => c.classList.remove("playing"));
+      au.addEventListener("ended", () => c.classList.remove("playing"));
+      wireSlider(c, code);
+    }
+
+    // Build T01..T16
+    const gT = document.getElementById("gridT");
+    for (let i = 1; i <= 16; i++) {
+      const code = "T" + String(i).padStart(2, "0");
+      vals[code] = 50; tags[code] = new Set();
+      const c = document.createElement("div"); c.className = "card";
+      const safeTxt = (TEXTS_T[code] || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      c.innerHTML = `
+        <div class="top"><span class="code">${code}</span><span class="pct" id="lbl_${code}">50%</span></div>
+        <div class="prose">${safeTxt}</div>
+        ${makeTagAndSliderHTML(code)}
+      `;
+      gT.appendChild(c);
+      wireSlider(c, code);
+    }
+
+    function resetGroup(prefix, n) {
+      for (let i = 1; i <= n; i++) {
+        const code = prefix + String(i).padStart(2, "0");
+        vals[code] = 50;
+        const sl = document.getElementById("sl_" + code), lb = document.getElementById("lbl_" + code);
+        if (sl) sl.value = 50;
+        if (lb) { lb.textContent = "50%"; lb.style.color = "#cbd5e1"; }
+        tags[code].clear();
+        TAG_SPEC.forEach(([k, _, cls]) => { const b = document.getElementById(`tg_${code}_${k}`); if (b) b.classList.remove(cls); });
+      }
+    }
+
+    function exportBlock(which) {
+      const groups = which === "ALL" ? [["I",16],["M",16],["T",16]] : [[which,16]];
+      const parts = [];
+      for (const [pref, n] of groups) {
+        const arr = [];
+        for (let i = 1; i <= n; i++) {
+          const code = pref + String(i).padStart(2, "0");
+          const tg = Array.from(tags[code]).sort().join("+");
+          const pn = (pins[code] || []).map(p => `@(${p[0]},${p[1]})`).join("");
+          arr.push(`${code}:${vals[code]}%${tg ? "[" + tg + "]" : ""}${pn}`);
+        }
+        parts.push(arr.join(" "));
+      }
+      const txt = "TRIMODAL_V1_RATINGS: " + parts.join(" | ");
+      const box = document.getElementById("outBox");
+      box.value = txt; box.select();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => {
+          document.getElementById("copyMsg").textContent = "Copied TRIMODAL_V1_RATINGS to clipboard! Paste into chat for full tri-modal scoring.";
+        });
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: TRI-MODAL RANDOM FEATURE-SPACE EXPLORER (IMAGE + MUSIC + TEXT!)
+    // =========================================================================
+    let explorersInited = false;
+    function initExplorers() {
+      if (explorersInited) return;
+      explorersInited = true;
+      randomizeLiveImg();
+      randomizeMusicSpace(false);
+      jumpRandomText();
+    }
+
+    // 4A: Live 12-D Image Explorer
+    const PALETTES = [
+      [[0,[8,9,14]],[0.32,[28,38,60]],[0.62,[194,58,36]],[0.84,[238,172,78]],[1,[250,244,225]]],
+      [[0,[246,244,236]],[0.30,[216,210,198]],[0.58,[188,42,38]],[0.82,[52,50,55]],[1,[14,14,18]]],
+      [[0,[6,12,20]],[0.32,[16,52,70]],[0.62,[38,142,145]],[0.84,[198,218,174]],[1,[248,246,236]]],
+      [[0,[244,240,232]],[0.30,[204,196,176]],[0.56,[176,74,42]],[0.80,[36,88,78]],[1,[16,24,28]]]
+    ];
+    let liveZ = null, imgPush = 0;
+    function sampleRamp(t, stops) {
+      t = Math.max(0, Math.min(1, t));
+      for (let i = 0; i < stops.length - 1; i++) {
+        const [p0, c0] = stops[i], [p1, c1] = stops[i+1];
+        if (t >= p0 && t <= p1) { const u = (t-p0)/Math.max(1e-6,p1-p0); return [c0[0]+u*(c1[0]-c0[0]),c0[1]+u*(c1[1]-c0[1]),c0[2]+u*(c1[2]-c0[2])]; }
+      }
+      return stops[stops.length-1][1];
+    }
+    function randomizeLiveImg() {
+      imgPush = 0;
+      liveZ = { fold:[3,5,7,9,11][Math.floor(Math.random()*5)], f1:1.6+Math.random()*5.0, f2:1.4+Math.random()*5.4,
+        warp:0.5+Math.random()*2.5, spikeAmp:0.2+Math.random()*1.3, sx:(Math.random()-0.5)*1.1, sy:(Math.random()-0.5)*1.1,
+        bars:3+Math.floor(Math.random()*6), voidB:0.3+Math.random()*0.9, sharp:1.4+Math.random()*5.0,
+        pal:Math.floor(Math.random()*PALETTES.length), ang:Math.random()*6.28, seed:Math.floor(Math.random()*99999) };
+      drawLiveImg();
+    }
+    function pushLiveImg() {
+      if (!liveZ) randomizeLiveImg();
+      imgPush += 1;
+      liveZ.voidB = Math.min(2.1, liveZ.voidB + 0.25); liveZ.sharp = Math.min(10.5, liveZ.sharp + 1.3);
+      liveZ.spikeAmp = Math.min(2.1, liveZ.spikeAmp + 0.22); liveZ.ang += 0.16;
+      drawLiveImg();
+    }
+    function drawLiveImg() {
+      const cv = document.getElementById("liveImgCanvas"), ctx = cv.getContext("2d");
+      const W = 384, H = 384, im = ctx.createImageData(W, H), d = im.data, z = liveZ, stops = PALETTES[z.pal];
+      const ca = Math.cos(z.ang), sa = Math.sin(z.ang);
+      let st = z.seed + 19; const rnd = () => { st = (st*1664525+1013904223)>>>0; return st/4294967296; };
+      const bs = []; for (let b=0; b<z.bars; b++) bs.push({cx:(rnd()-0.5)*1.3,cy:(rnd()-0.5)*1.3,th:rnd()*3.14,len:0.25+rnd()*0.6,thk:0.014+rnd()*0.04,pol:rnd()>0.45?1:-1});
+      for (let py=0; py<H; py++) {
+        const ny=(py/H)*2-1;
+        for (let px=0; px<W; px++) {
+          const nx=(px/W)*2-1, rx=nx*ca-ny*sa, ry=nx*sa+ny*ca;
+          const wx=rx+0.26*z.warp*Math.sin(z.f1*ry+0.6*rx), wy=ry+0.26*z.warp*Math.cos(z.f2*rx-0.6*ry);
+          let q=0; for (let m=0; m<z.fold; m++) { const th=Math.PI*m/z.fold; q+=Math.cos((2.4+0.4*z.f1)*(wx*Math.cos(th)+wy*Math.sin(th))); }
+          q/=z.fold;
+          const dx=nx-z.sx, dy=ny-z.sy, r2=dx*dx+dy*dy, env=Math.exp(-z.voidB*(nx*nx+ny*ny)*0.85);
+          const sp=z.spikeAmp*Math.exp(-8*r2)*Math.cos(8.5*Math.sqrt(r2+0.002)-Math.atan2(dy,dx)*2);
+          let f=0.5+0.48*Math.tanh(z.sharp*(0.55*q*env+0.45*sp));
+          for (let b=0; b<bs.length; b++) {
+            const B=bs[b], bx=nx-B.cx, by=ny-B.cy, lx=bx*Math.cos(B.th)+by*Math.sin(B.th), ly=-bx*Math.sin(B.th)+by*Math.cos(B.th);
+            const qx=Math.abs(lx)-B.len, qy=Math.abs(ly)-B.thk, sdf=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0);
+            if (sdf<0.007) { const cvg=Math.max(0,Math.min(1,(0.007-sdf)/0.014)); f=f*(1-0.85*cvg)+(B.pol>0?0.94:0.06)*(0.85*cvg); }
+          }
+          const rgb=sampleRamp(f,stops), idx=(py*W+px)*4;
+          d[idx]=rgb[0]; d[idx+1]=rgb[1]; d[idx+2]=rgb[2]; d[idx+3]=255;
+        }
+      }
+      ctx.putImageData(im, 0, 0);
+      document.getElementById("liveImgCoords").textContent = `steps=${imgPush} | fold=${z.fold}, f=(${z.f1.toFixed(1)},${z.f2.toFixed(1)}), warp=${z.warp.toFixed(2)}, spike=${z.spikeAmp.toFixed(2)}, void=${z.voidB.toFixed(2)}, sharp=${z.sharp.toFixed(1)}`;
+    }
+
+    // 4B: Live 10-D WebAudio Music Explorer
+    let actx = null, liveNodes = [], musicZ = null, mPush = 0;
+    function stopLiveSynth() { liveNodes.forEach(n => { try{n.stop();}catch(e){} }); liveNodes = []; }
+    function midiToHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function buildNotesFromZ(z) {
+      let st = z.seed + 31; const rnd = () => { st=(st*1664525+1013904223)>>>0; return st/4294967296; };
+      const sc = [0,2,4,5,7,9,11], al = [1,3,6,8,10];
+      for (let i=0; i<Math.round(z.chrom*3); i++) sc.push(al[(z.seed+i*2)%al.length]);
+      sc.sort((a,b)=>a-b);
+      const ns = [], step = 30.0 / z.bpm; let t=0, deg=Math.floor(rnd()*sc.length), bar=0;
+      while (t < 8.0) {
+        const bs = (z.odd > 0.5 && bar % 3 === 2) ? 7 : 8, rt = 43 + sc[(bar*2)%sc.length];
+        ns.push({t, d:bs*step*0.9, p:rt, voice:"bass", v:0.26});
+        for (let k=0; k<bs; k++) {
+          const tk = t + k*step; if (tk > 8.1) break;
+          if (z.ost > 0.45 && k%2===0) ns.push({t:tk, d:step*0.6, p:rt+12+(k%4===2?7:0), voice:"ost", v:0.13});
+          if (rnd() < z.sil) continue;
+          deg = (deg + (rnd()<z.leap ? (rnd()>0.5?4:-3) : (rnd()>0.5?1:-1)) + sc.length*4) % sc.length;
+          let p = 60 + sc[deg] + (rnd()<0.2 ? 12 : 0), isSp = false;
+          if (rnd() < z.spike && k === bs-1) { p += 6.30; isSp = true; }
+          ns.push({t:tk+(rnd()<z.sync?step*0.5:0), d:step*(1.1+rnd()*1.3), p, voice:isSp?"spike":"lead", v:0.34});
+        }
+        t += bs*step; bar++;
+      }
+      return ns;
+    }
+    function renderMusicPca(lxy) {
+      const svg = document.getElementById("musicPcaSvg"), dc = {"Classical":"#3b82c4","Jazz":"#10b981","RockMetal":"#f59e0b"};
+      let o = `<rect x="-122" y="-122" width="244" height="244" fill="#020617" rx="8"/>`;
+      for (const p of M_PCA.points) o += `<circle cx="${(p.xy[0]*96).toFixed(1)}" cy="${(-p.xy[1]*96).toFixed(1)}" r="2.5" fill="${dc[p.domain]||'#94a3b8'}" opacity="0.5"/>`;
+      if (lxy) o += `<circle cx="${(lxy[0]*96).toFixed(1)}" cy="${(-lxy[1]*96).toFixed(1)}" r="6" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>`;
+      svg.innerHTML = o;
+    }
+    function playMusicZ() {
+      stopLiveSynth();
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const ns = buildNotesFromZ(musicZ), cv = document.getElementById("rollCanvas"), ctx = cv.getContext("2d");
+      ctx.fillStyle = "#020617"; ctx.fillRect(0,0,cv.width,cv.height);
+      const t0 = actx.currentTime + 0.05, mast = actx.createGain(); mast.gain.value = 0.5; mast.connect(actx.destination);
+      for (const n of ns) {
+        const x=(n.t/8.6)*cv.width, w=Math.max(5,(n.d/8.6)*cv.width), y=cv.height-((n.p-36)/56)*(cv.height-16)-8;
+        ctx.fillStyle = n.voice==="spike"?"#c084fc":(n.voice==="lead"?"#fbbf24":(n.voice==="ost"?"#38bdf8":"#475569"));
+        ctx.fillRect(x,y-2.5,w,5);
+        const osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = n.voice==="bass"?"triangle":"sine"; osc.frequency.setValueAtTime(midiToHz(n.p), t0+n.t);
+        g.gain.setValueAtTime(0.0001, t0+n.t); g.gain.exponentialRampToValueAtTime(n.v, t0+n.t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0+n.t+n.d+0.3);
+        osc.connect(g); g.connect(mast); osc.start(t0+n.t); osc.stop(t0+n.t+n.d+0.35); liveNodes.push(osc);
+      }
+    }
+    function randomizeMusicSpace(play) {
+      mPush = 0;
+      musicZ = { seed:Math.floor(Math.random()*99999), bpm:80+Math.random()*64, chrom:Math.random(), spike:Math.random()*0.35,
+        odd:Math.random(), sync:Math.random()*0.6, sil:0.16+Math.random()*0.46, leap:0.1+Math.random()*0.55, ost:Math.random() };
+      document.getElementById("mCoords").textContent = `steps=0 | bpm=${Math.round(musicZ.bpm)}, chrom=${musicZ.chrom.toFixed(2)}, spike=${musicZ.spike.toFixed(2)}, sync=${musicZ.sync.toFixed(2)}, silFG=${musicZ.sil.toFixed(2)}`;
+      renderMusicPca([Math.max(-1,Math.min(1,(musicZ.chrom-0.4)*1.4)), Math.max(-1,Math.min(1,(musicZ.ost-0.5)*1.3))]);
+      if (play) playMusicZ();
+    }
+    function pushMusicVector() {
+      if (!musicZ) randomizeMusicSpace(false);
+      mPush++; musicZ.chrom=Math.min(0.95,musicZ.chrom+0.16); musicZ.sync=Math.min(0.7,musicZ.sync+0.12); musicZ.spike=Math.min(0.45,musicZ.spike+0.08);
+      document.getElementById("mCoords").textContent = `steps=${mPush} | bpm=${Math.round(musicZ.bpm)}, chrom=${musicZ.chrom.toFixed(2)}, spike=${musicZ.spike.toFixed(2)}, sync=${musicZ.sync.toFixed(2)}, silFG=${musicZ.sil.toFixed(2)}`;
+      renderMusicPca([Math.max(-1,Math.min(1,(musicZ.chrom-0.4)*1.4)), Math.max(-1,Math.min(1,(musicZ.ost-0.5)*1.3))]);
+      playMusicZ();
+    }
+
+    // 4C: 1536-D Random Text Explorer (RT01..RT12)
+    let curRT = 0, rtRev = false;
+    function renderTxtPca() {
+      const svg = document.getElementById("txtPcaSvg");
+      let o = `<rect x="-122" y="-122" width="244" height="244" fill="#020617" rx="8"/>`;
+      for (const p of RT_ATLAS.ai_slop_cloud_xy) o += `<circle cx="${(p[0]*96).toFixed(1)}" cy="${(-p[1]*96).toFixed(1)}" r="2.7" fill="#ef4444" opacity="0.45"/>`;
+      for (const p of RT_ATLAS.lit_cloud_xy) o += `<circle cx="${(p[0]*96).toFixed(1)}" cy="${(-p[1]*96).toFixed(1)}" r="2.7" fill="#10b981" opacity="0.45"/>`;
+      RT_ATLAS.items.forEach((it, idx) => {
+        const x=(it.caller.pca_xy[0]*96).toFixed(1), y=(-it.caller.pca_xy[1]*96).toFixed(1), sel=idx===curRT;
+        o += `<circle cx="${x}" cy="${y}" r="${sel?6.2:3.8}" fill="${sel?'#fbbf24':'#38bdf8'}" stroke="#020617" stroke-width="1.2" style="cursor:pointer" onclick="selectRT(${idx})"/>`;
+      });
+      o += `<circle cx="-106" cy="111" r="3" fill="#10b981"/><text x="-99" y="114" fill="#cbd5e1" font-size="8">Literary</text>`;
+      o += `<circle cx="-46" cy="111" r="3" fill="#ef4444"/><text x="-39" y="114" fill="#cbd5e1" font-size="8">AI Slop</text>`;
+      o += `<circle cx="14" cy="111" r="3" fill="#fbbf24"/><text x="21" y="114" fill="#cbd5e1" font-size="8">Random 1536-D</text>`;
+      svg.innerHTML = o;
+    }
+    function selectRT(idx) {
+      curRT = idx; const it = RT_ATLAS.items[idx], c = it.caller;
+      document.getElementById("rtProse").textContent = it.text;
+      document.getElementById("rtCoords").textContent = `${it.code} | 1536-D Random Coord: ${it.coords}`;
+      document.getElementById("rtScoreBox").textContent = `Text Caller: ${c.caller_pct}% | Layer-Cake LitProb: ${(c.p_layer_cake*100).toFixed(0)}% | 1536-D Bulge: ${c.bulge_1536d} | PPL: ${c.ppl} | Dist-2: ${c.dist2}`;
+      renderTxtPca();
+    }
+    function jumpRandomText() {
+      let nxt = Math.floor(Math.random() * RT_ATLAS.items.length);
+      if (RT_ATLAS.items.length > 1 && nxt === curRT) nxt = (nxt + 1) % RT_ATLAS.items.length;
+      selectRT(nxt);
+    }
+    function toggleRevealRT() {
+      rtRev = !rtRev;
+      document.getElementById("rtScoreBox").style.display = rtRev ? "block" : "none";
+      document.getElementById("rtRevBtn").textContent = rtRev ? "🙈 Hide Score" : "👁 Reveal Score";
+    }
+  </script>
+</body>
+</html>

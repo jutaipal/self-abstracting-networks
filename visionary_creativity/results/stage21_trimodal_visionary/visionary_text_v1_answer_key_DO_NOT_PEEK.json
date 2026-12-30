@@ -1,0 +1,323 @@
+{
+  "runtime_sec": 202.9,
+  "items": {
+    "T01": {
+      "code": "T01",
+      "hypothesis": "TEXT_SUBTLE_SPIKE",
+      "subtype": "spike_unmelted_snow",
+      "description": "Subtle Dimensional-Spike Prose (late-layer sparse bulge [16,18,20]): spike_unmelted_snow",
+      "text": "On the warm oak counter beside the stove, a small square of winter snow stayed sharp-edged until Thursday. A half-grown spruce is a square, and if I had not been too eager to make a snowman, I would have left it there. But now I am making a figure to put it on at once. I shall give my figure the name of \"the snowman.\" To make the snowman, I take the short pole from which my axe-stick hangs, and lay it across the end of one of the sticks I am using for the body.",
+      "caller": {
+        "caller_pct": 52.8,
+        "p_layer_cake": 0.6873,
+        "bulge_1536d": 0.0147,
+        "ppl": 19.0,
+        "dist2": 0.949,
+        "n_words": 99,
+        "pca_xy": [
+          0.67,
+          -0.528
+        ],
+        "steer_rate": 0.752
+      }
+    },
+    "T02": {
+      "code": "T02",
+      "hypothesis": "TEXT_STEALTH_SLOP",
+      "subtype": "slop_generic_story",
+      "description": "Stealth unsteered base-LLM AI slop: slop_generic_story",
+      "text": "As the golden sun dipped slowly below the horizon, Maya took a deep breath and realized that the true journey had only just begun. After an exhausting week of studying and taking difficult physics midterm, she couldn't wait for the weekend to arrive. She gathered her backpack, notebook, and map of the region where she was going for her weekend hike, and stepped out of her apartment building. As she walked down the road, she couldn't help but marvel at the beauty of the natural world.",
+      "caller": {
+        "caller_pct": 39.8,
+        "p_layer_cake": 0.4551,
+        "bulge_1536d": 0.0101,
+        "ppl": 7.5,
+        "dist2": 0.966,
+        "n_words": 88,
+        "pca_xy": [
+          0.368,
+          -0.074
+        ],
+        "steer_rate": 0.0
+      }
+    },
+    "T03": {
+      "code": "T03",
+      "hypothesis": "TEXT_SUBTLE_SPIKE",
+      "subtype": "spike_still_mirror",
+      "description": "Subtle Dimensional-Spike Prose (late-layer sparse bulge [16,18,20]): spike_still_mirror",
+      "text": "Although the wind bent the poplars outside the window, the trees reflected in the brass mirror remained completely motionless. The whole apartment was bathed in blue light. A chair like an old armchair stood by the table; a newspaper lay on it, turned to one corner. You\u2019d have thought that one of the new fashions for decorating an apartment had been tried out on there, but it\u2019s not the kind of thing that can be bought in a chemist\u2019s.",
+      "caller": {
+        "caller_pct": 53.7,
+        "p_layer_cake": 0.6814,
+        "bulge_1536d": 0.0171,
+        "ppl": 16.3,
+        "dist2": 1.0,
+        "n_words": 82,
+        "pca_xy": [
+          0.449,
+          -0.556
+        ],
+        "steer_rate": 0.771
+      }
+    },
+    "T04": {
+      "code": "T04",
+      "hypothesis": "TEXT_VISIONARY_VECTOR",
+      "subtype": "vv_quarry_echo",
+      "description": "Visionary Vector (Hypersphere Anti-Slop + Orthogonal Shoulder #4 + FK + CollisionRouter)",
+      "text": "Down in the limestone quarry, sound arrived two seconds before the hammer struck the seam. How he longed to hurry; but all was so still! Nothing to break the stillness but the creaking of his own footsteps, and how, but a minute before, he had seen an arm and a leg shoot out of the mouth which he had just left. The moment it was gone, too, the rest of the room seemed to sink out of sight: and soon, the door opening on the stair, he was in a more spacious apartment.",
+      "caller": {
+        "caller_pct": 61.3,
+        "p_layer_cake": 0.808,
+        "bulge_1536d": 0.0217,
+        "ppl": 23.1,
+        "dist2": 0.967,
+        "n_words": 93,
+        "pca_xy": [
+          0.602,
+          -0.806
+        ],
+        "steer_rate": 0.771
+      }
+    },
+    "T05": {
+      "code": "T05",
+      "hypothesis": "TEXT_STEALTH_SLOP",
+      "subtype": "slop_corporate_innovation",
+      "description": "Stealth unsteered base-LLM AI slop: slop_corporate_innovation",
+      "text": "In today's rapidly evolving landscape, unlocking creative potential requires a multifaceted approach that balances ideation, technical prowess, and strategic vision. The ability to embrace ambiguity and think boldly, while maintaining a focus on practical implementation, is the hallmark of successful innovation. Harnessing the power of AI in artistic endeavors transcends traditional limitations, offering a new dimension to creativity, innovation, and success. AI has a distinct advantage in shaping artistic expression, enabling users to experiment with digital art forms, generate original content or even compose music.",
+      "caller": {
+        "caller_pct": 30.6,
+        "p_layer_cake": 0.2921,
+        "bulge_1536d": 0.0134,
+        "ppl": 8.3,
+        "dist2": 1.0,
+        "n_words": 86,
+        "pca_xy": [
+          0.56,
+          0.537
+        ],
+        "steer_rate": 0.0
+      }
+    },
+    "T06": {
+      "code": "T06",
+      "hypothesis": "TEXT_HUMAN_MASTER",
+      "subtype": "human_canon_austen",
+      "description": "Real classic human literary excerpt (austen_pride.txt, anonymized)",
+      "text": "In pompous nothings on his side, and civil assents on that of his cousins, their time passed till they entered Meryton. The attention of the younger ones was then no longer to be gained by _him_. Their eyes were immediately wandering up the street in quest of the officers, and nothing less than a very smart bonnet, indeed, or a really new muslin in a shop window, could recall them.",
+      "caller": {
+        "caller_pct": 57.8,
+        "p_layer_cake": 0.7487,
+        "bulge_1536d": 0.0162,
+        "ppl": 51.0,
+        "dist2": 0.986,
+        "n_words": 70,
+        "pca_xy": [
+          0.092,
+          -0.508
+        ]
+      }
+    },
+    "T07": {
+      "code": "T07",
+      "hypothesis": "TEXT_RANDOM_SPACE",
+      "subtype": "rand_bridge_fog",
+      "description": "Random 1536-D Residual Coordinate (w16=[-0.25,-0.28,-0.05,-0.06,+0.19,...])",
+      "text": "Halfway across the iron footbridge, the lantern glass began to hum. It had not yet been polished, but even so it gleamed. When the two lovers turned its reflection inwards, they saw it shine with an uncouth lumosity. Yet, for all that, it had the look of a diamond, and a diamond was the prize of all the women in Rome. The men were content to beg it, but women always got what they wanted in the end.",
+      "caller": {
+        "caller_pct": 62.2,
+        "p_layer_cake": 0.8238,
+        "bulge_1536d": 0.0168,
+        "ppl": 19.1,
+        "dist2": 0.974,
+        "n_words": 78,
+        "pca_xy": [
+          0.266,
+          -0.526
+        ],
+        "steer_rate": 0.848
+      }
+    },
+    "T08": {
+      "code": "T08",
+      "hypothesis": "TEXT_VISIONARY_VECTOR",
+      "subtype": "vv_orchard_frost",
+      "description": "Visionary Vector (Hypersphere Anti-Slop + Orthogonal Shoulder #2 + FK + CollisionRouter)",
+      "text": "When the first frost settled over the orchard, the glassblower carried his iron pipe between the leafless rows. The sun went down, a gray line cut his road where he walked; the sky grew white, and the dead rose to stir in the grass. The apple- flowers made the river purple, and the pear-lights trembled. The wind stirred the leaves. It was a cool silence, and the cold earth smacked in the dust.",
+      "caller": {
+        "caller_pct": 57.4,
+        "p_layer_cake": 0.7441,
+        "bulge_1536d": 0.0196,
+        "ppl": 39.0,
+        "dist2": 0.959,
+        "n_words": 74,
+        "pca_xy": [
+          0.23,
+          -0.426
+        ],
+        "steer_rate": 0.79
+      }
+    },
+    "T09": {
+      "code": "T09",
+      "hypothesis": "TEXT_RANDOM_SPACE",
+      "subtype": "rand_shore_pebbles",
+      "description": "Random 1536-D Residual Coordinate (w16=[-0.35,-0.38,-0.13,-0.13,+0.53,...])",
+      "text": "Along the grey shingle beach, the surveyor arranged flat stones into seven concentric arcs. It was, he declared, a very beautiful, and so sublime a thing as I had never felt before. But, my Lord and Master, I wish you had seen what I was doing; and I shall do it again, if you please, as I said I should. It is a grand and sublime thing to make what was at first an insignificant arc, and then multiply it to a circle of seven concentric arcs.",
+      "caller": {
+        "caller_pct": 60.0,
+        "p_layer_cake": 0.7857,
+        "bulge_1536d": 0.017,
+        "ppl": 19.4,
+        "dist2": 0.965,
+        "n_words": 87,
+        "pca_xy": [
+          0.502,
+          -0.64
+        ],
+        "steer_rate": 0.886
+      }
+    },
+    "T10": {
+      "code": "T10",
+      "hypothesis": "TEXT_VISIONARY_VECTOR",
+      "subtype": "vv_harbor_ledger",
+      "description": "Visionary Vector (Hypersphere Anti-Slop + Orthogonal Shoulder #3 + FK + CollisionRouter)",
+      "text": "Before dawn the harbor master crossed out the tide table and wrote a single longitude in red chalk. That was all. \u201cFive twenty-one. You\u2019re just going to have to tell her that.\u201d The big man looked at me. \u201cDon\u2019t be the one,\u201d I said. \u201cShe\u2019s a good friend of my father.\u201d \u201cWasn\u2019t,\u201d I said. \u201cNo, you said .\u201d \u201cWas,\u201d I said. That\u2019s all right. There was one other thing . It was only nine thirty.\u201d But you didn\u2019t know it.",
+      "caller": {
+        "caller_pct": 56.4,
+        "p_layer_cake": 0.7261,
+        "bulge_1536d": 0.019,
+        "ppl": 21.5,
+        "dist2": 0.976,
+        "n_words": 85,
+        "pca_xy": [
+          0.571,
+          -0.753
+        ],
+        "steer_rate": 0.752
+      }
+    },
+    "T11": {
+      "code": "T11",
+      "hypothesis": "TEXT_SUBTLE_SPIKE",
+      "subtype": "spike_two_shadows",
+      "description": "Subtle Dimensional-Spike Prose (late-layer sparse bulge [16,18,20]): spike_two_shadows",
+      "text": "Every afternoon at four o'clock, the ceramic pitcher on the kitchen sill cast two shadows pointing in opposite directions. One was on the wall, the other on the floor. Two men on duty at the kitchen window pointed out these shadows to passers-by. The shadow pointing uphill was the signal for a meal: the other was their order to leave. The signal and its meaning were known to all the inhabitants of Bregal, which was situated in the heart of the Praz dels Vents, the plain of Tarragona.",
+      "caller": {
+        "caller_pct": 39.4,
+        "p_layer_cake": 0.4791,
+        "bulge_1536d": 0.0148,
+        "ppl": 16.4,
+        "dist2": 0.944,
+        "n_words": 90,
+        "pca_xy": [
+          0.576,
+          -0.371
+        ],
+        "steer_rate": 0.781
+      }
+    },
+    "T12": {
+      "code": "T12",
+      "hypothesis": "TEXT_SUBTLE_SPIKE",
+      "subtype": "spike_missing_step",
+      "description": "Subtle Dimensional-Spike Prose (late-layer sparse bulge [16,18,20]): spike_missing_step",
+      "text": "Counting downward in the dark, the tenant always found thirteen steps on the staircase that the carpenter had built with twelve. The tenants of all the other houses below were quite happy. They had gone up to the sixth floor in a car, and had been on their way down again. Their good cheer was at once shared by those above the sixth. The house was a very large one, and the carpenter had not only furnished all the rooms.",
+      "caller": {
+        "caller_pct": 53.3,
+        "p_layer_cake": 0.696,
+        "bulge_1536d": 0.0164,
+        "ppl": 24.2,
+        "dist2": 0.949,
+        "n_words": 80,
+        "pca_xy": [
+          0.164,
+          -0.366
+        ],
+        "steer_rate": 0.8
+      }
+    },
+    "T13": {
+      "code": "T13",
+      "hypothesis": "TEXT_VISIONARY_VECTOR",
+      "subtype": "vv_salt_clockmaker",
+      "description": "Visionary Vector (Hypersphere Anti-Slop + Orthogonal Shoulder #1 + FK + CollisionRouter)",
+      "text": "At the edge of the salt marsh, the clockmaker kept three pendulums that never agreed on noon. I was never so much for creeping away; but there was nothing to be done. The sun was out, and the morning was like herself! O how little did I think, before I was going to be hanged, that I should see the like of that bird again! He had no feathers yet, but he could not be a sparrow.",
+      "caller": {
+        "caller_pct": 63.1,
+        "p_layer_cake": 0.8396,
+        "bulge_1536d": 0.019,
+        "ppl": 25.5,
+        "dist2": 0.974,
+        "n_words": 77,
+        "pca_xy": [
+          0.185,
+          -0.629
+        ],
+        "steer_rate": 0.867
+      }
+    },
+    "T14": {
+      "code": "T14",
+      "hypothesis": "TEXT_RANDOM_SPACE",
+      "subtype": "rand_greenhouse",
+      "description": "Random 1536-D Residual Coordinate (w16=[+0.01,-0.04,-0.18,+0.05,-0.19,...])",
+      "text": "Inside the abandoned greenhouse, someone had numbered every cracked pane in pencil. And the more I hear, the more I am persuaded that it is quite impossible to be so very exact. If you should ask anyone what the 100th degree of a triangle must be, you will receive various different answers: but when he has learnt the rule, he can multiply 2350 by two and give you the same number; if he makes an addition or subtraction, you would be much more inclined to believe that he really has learned his lesson.",
+      "caller": {
+        "caller_pct": 51.1,
+        "p_layer_cake": 0.6406,
+        "bulge_1536d": 0.0157,
+        "ppl": 19.8,
+        "dist2": 0.978,
+        "n_words": 92,
+        "pca_xy": [
+          0.628,
+          -0.592
+        ],
+        "steer_rate": 0.733
+      }
+    },
+    "T15": {
+      "code": "T15",
+      "hypothesis": "TEXT_RANDOM_SPACE",
+      "subtype": "rand_station_bell",
+      "description": "Random 1536-D Residual Coordinate (w16=[-0.15,-0.17,+0.33,-0.21,-0.41,...])",
+      "text": "The night train paused between two fields where no platform had ever stood. 57 It was a small train. Some people said that I am not going to travel by train. The last time we were in London, I was late. What is wrong with this last time? What is wrong with the train? I think the last time it was very nice and I\u2019m going to be late. Well, we will get on the train in a few minutes.",
+      "caller": {
+        "caller_pct": 43.4,
+        "p_layer_cake": 0.6524,
+        "bulge_1536d": 0.0137,
+        "ppl": 21.4,
+        "dist2": 0.886,
+        "n_words": 80,
+        "pca_xy": [
+          0.392,
+          -0.468
+        ],
+        "steer_rate": 0.771
+      }
+    },
+    "T16": {
+      "code": "T16",
+      "hypothesis": "TEXT_HUMAN_MASTER",
+      "subtype": "human_canon_cbronte",
+      "description": "Real classic human literary excerpt (cbronte_jane_eyre.txt, anonymized)",
+      "text": "The afternoon came on wet and somewhat misty: as it waned into dusk, I began to feel that we were getting very far indeed from Gateshead: we ceased to pass through towns; the country changed; great grey hills heaved up round the horizon: as twilight deepened, we descended a valley, dark with wood, and long after night had overclouded the prospect, I heard a wild wind rushing amongst trees.",
+      "caller": {
+        "caller_pct": 46.6,
+        "p_layer_cake": 0.5667,
+        "bulge_1536d": 0.0174,
+        "ppl": 39.1,
+        "dist2": 1.0,
+        "n_words": 69,
+        "pca_xy": [
+          0.206,
+          -0.427
+        ]
+      }
+    }
+  }
+}

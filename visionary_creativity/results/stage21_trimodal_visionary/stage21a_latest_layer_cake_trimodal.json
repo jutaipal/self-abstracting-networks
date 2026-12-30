@@ -1,0 +1,166 @@
+{
+  "runtime_sec": 131.6,
+  "autoseed_graph_commit": "a079035",
+  "vision_68_loso": {
+    "Ref_ZeroShot_J1+J2": {
+      "spearman": 0.4636,
+      "p": 7e-05,
+      "auc_ns": 0.7072,
+      "auc_vis": 0.8254
+    },
+    "a079035_Default_Hard": {
+      "spearman": 0.222,
+      "p": 0.06882,
+      "auc_ns": 0.5274,
+      "auc_vis": 0.4524
+    },
+    "a079035_SoftFloor_Omnibus": {
+      "spearman": 0.367,
+      "p": 0.00208,
+      "auc_ns": 0.6226,
+      "auc_vis": 0.4874
+    },
+    "a079035_Backtrack_Inter": {
+      "spearman": 0.222,
+      "p": 0.06882,
+      "auc_ns": 0.5274,
+      "auc_vis": 0.4524
+    },
+    "a079035_Soft_Back_Inter": {
+      "spearman": 0.367,
+      "p": 0.00208,
+      "auc_ns": 0.6226,
+      "auc_vis": 0.4874
+    }
+  },
+  "music_620_5fold_deconfounded": {
+    "Monolithic_56D_L2": {
+      "auc_overall": 0.893,
+      "auc_within_domain_mean": 0.8575,
+      "within_domains": {
+        "Classical": 0.8733,
+        "Jazz": 0.8891,
+        "RockMetal": 0.8102
+      },
+      "mean_feats": 56.0
+    },
+    "LC_NoConfounder_Hard": {
+      "auc_overall": 0.8278,
+      "auc_within_domain_mean": 0.7708,
+      "within_domains": {
+        "Classical": 0.7939,
+        "Jazz": 0.8314,
+        "RockMetal": 0.6872
+      },
+      "mean_feats": 9.0
+    },
+    "LC_ConfounderCols_Hard": {
+      "auc_overall": 0.8123,
+      "auc_within_domain_mean": 0.6992,
+      "within_domains": {
+        "Classical": 0.754,
+        "Jazz": 0.8434,
+        "RockMetal": 0.5001
+      },
+      "mean_feats": 7.6
+    },
+    "LC_ConfounderCols_Inter": {
+      "auc_overall": 0.8123,
+      "auc_within_domain_mean": 0.6992,
+      "within_domains": {
+        "Classical": 0.754,
+        "Jazz": 0.8434,
+        "RockMetal": 0.5001
+      },
+      "mean_feats": 7.6
+    },
+    "LC_ConfounderCols_SoftFl": {
+      "auc_overall": 0.8341,
+      "auc_within_domain_mean": 0.7846,
+      "within_domains": {
+        "Classical": 0.8172,
+        "Jazz": 0.8461,
+        "RockMetal": 0.6905
+      },
+      "mean_feats": 58.0
+    }
+  },
+  "music_deconfounded_layers": [
+    [
+      "CONF_is_Classical",
+      -0.7395
+    ],
+    [
+      "chromatic_mass",
+      0.1595
+    ],
+    [
+      "pc_6_Tritone",
+      0.1453
+    ],
+    [
+      "ioi_cv",
+      0.1274
+    ],
+    [
+      "pitch_range",
+      0.1177
+    ],
+    [
+      "pc_10_m7",
+      0.1157
+    ],
+    [
+      "iv_M6",
+      -0.1056
+    ],
+    [
+      "CONF_is_Jazz",
+      0.064
+    ]
+  ],
+  "text_600_5fold_lit_vs_slop": {
+    "Monolithic_Text_L2": {
+      "roc_auc": 0.9999,
+      "mean_feats": 308.0
+    },
+    "LC_Text_Hard_Back": {
+      "roc_auc": 0.9918,
+      "mean_feats": 5.6
+    },
+    "LC_Text_SoftFloor": {
+      "roc_auc": 0.9992,
+      "mean_feats": 256.0
+    }
+  },
+  "text_peeled_layers": [
+    [
+      "avg_para_len",
+      -0.4312
+    ],
+    [
+      "newline_rate",
+      0.4095
+    ],
+    [
+      "syn:PAUSE->CONJ",
+      0.3251
+    ],
+    [
+      "contraction_rate",
+      -0.2966
+    ],
+    [
+      "short_word_rate",
+      0.2873
+    ],
+    [
+      "log_n_words",
+      -0.275
+    ],
+    [
+      "long_word_rate",
+      -0.2532
+    ]
+  ]
+}
