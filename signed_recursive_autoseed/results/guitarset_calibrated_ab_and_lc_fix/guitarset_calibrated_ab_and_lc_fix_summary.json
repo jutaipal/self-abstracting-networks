@@ -1,0 +1,139 @@
+{
+  "runtime_sec": 10.7,
+  "guitarset_lc_bugfix_and_softfloor": {
+    "task_a_players": {
+      "1_midi_only": {
+        "lr_auc": 0.9487,
+        "lr_top1": 0.7778,
+        "lc_buggy_auc": 0.5928,
+        "lc_buggy_top1": 0.2,
+        "lc_buggy_k": 1.2,
+        "lc_buggy_hsz": 40.8,
+        "lc_fixed_auc": 0.9324,
+        "lc_fixed_top1": 0.7111,
+        "lc_fixed_k": 7.0,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.9529,
+        "lc_softfloor_top1": 0.7833
+      },
+      "2_plus_chords": {
+        "lr_auc": 0.97,
+        "lr_top1": 0.8,
+        "lc_buggy_auc": 0.5692,
+        "lc_buggy_top1": 0.1833,
+        "lc_buggy_k": 1.2,
+        "lc_buggy_hsz": 40.8,
+        "lc_fixed_auc": 0.9358,
+        "lc_fixed_top1": 0.7333,
+        "lc_fixed_k": 7.0,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.9699,
+        "lc_softfloor_top1": 0.8056
+      },
+      "3_plus_f0": {
+        "lr_auc": 0.985,
+        "lr_top1": 0.9,
+        "lc_buggy_auc": 0.5882,
+        "lc_buggy_top1": 0.2056,
+        "lc_buggy_k": 2.2,
+        "lc_buggy_hsz": 48.2,
+        "lc_fixed_auc": 0.952,
+        "lc_fixed_top1": 0.7833,
+        "lc_fixed_k": 8.4,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.9858,
+        "lc_softfloor_top1": 0.9
+      },
+      "4_full": {
+        "lr_auc": 0.9919,
+        "lr_top1": 0.9111,
+        "lc_buggy_auc": 0.5882,
+        "lc_buggy_top1": 0.2056,
+        "lc_buggy_k": 2.2,
+        "lc_buggy_hsz": 48.2,
+        "lc_fixed_auc": 0.952,
+        "lc_fixed_top1": 0.7833,
+        "lc_fixed_k": 8.4,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.9921,
+        "lc_softfloor_top1": 0.9056
+      }
+    },
+    "task_b_styles": {
+      "1_midi_only": {
+        "lr_auc": 0.6155,
+        "lr_top1": 0.2778,
+        "lc_buggy_auc": 0.6759,
+        "lc_buggy_top1": 0.3444,
+        "lc_buggy_k": 3.2,
+        "lc_buggy_hsz": 0.0,
+        "lc_fixed_auc": 0.6759,
+        "lc_fixed_top1": 0.3444,
+        "lc_fixed_k": 3.2,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.6781,
+        "lc_softfloor_top1": 0.3222
+      },
+      "2_plus_chords": {
+        "lr_auc": 0.7399,
+        "lr_top1": 0.4056,
+        "lc_buggy_auc": 0.6133,
+        "lc_buggy_top1": 0.2,
+        "lc_buggy_k": 1.0,
+        "lc_buggy_hsz": 18.4,
+        "lc_fixed_auc": 0.8396,
+        "lc_fixed_top1": 0.6111,
+        "lc_fixed_k": 4.0,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.8215,
+        "lc_softfloor_top1": 0.5389
+      },
+      "3_plus_f0": {
+        "lr_auc": 0.6109,
+        "lr_top1": 0.2889,
+        "lc_buggy_auc": 0.6436,
+        "lc_buggy_top1": 0.2889,
+        "lc_buggy_k": 3.6,
+        "lc_buggy_hsz": 0.0,
+        "lc_fixed_auc": 0.6436,
+        "lc_fixed_top1": 0.2889,
+        "lc_fixed_k": 3.6,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.6612,
+        "lc_softfloor_top1": 0.35
+      },
+      "4_full": {
+        "lr_auc": 0.7056,
+        "lr_top1": 0.3667,
+        "lc_buggy_auc": 0.6133,
+        "lc_buggy_top1": 0.2,
+        "lc_buggy_k": 1.0,
+        "lc_buggy_hsz": 18.4,
+        "lc_fixed_auc": 0.8396,
+        "lc_fixed_top1": 0.6111,
+        "lc_fixed_k": 4.0,
+        "lc_fixed_hsz": 0.0,
+        "lc_softfloor_auc": 0.8157,
+        "lc_softfloor_top1": 0.5278
+      }
+    }
+  },
+  "ab_tracks": [
+    {
+      "tag": "01_BEFORE_OldDSP_5.3Hz_220ms_25c",
+      "wav": "01_BEFORE_OldDSP_5.3Hz_220ms_25c.wav",
+      "mp3": "01_BEFORE_OldDSP_5.3Hz_220ms_25c.mp3",
+      "dur_s": 24.89,
+      "rms": 0.25,
+      "desc": "Before: Old DSP (5.3 Hz vibrato, 220 ms onset, +/-25c, mechanical ramp)"
+    },
+    {
+      "tag": "02_AFTER_GuitarSetHuman_4.45Hz_273ms_31c",
+      "wav": "02_AFTER_GuitarSetHuman_4.45Hz_273ms_31c.wav",
+      "mp3": "02_AFTER_GuitarSetHuman_4.45Hz_273ms_31c.mp3",
+      "dur_s": 24.89,
+      "rms": 0.2517,
+      "desc": "After: GuitarSet-Calibrated Human Physics (4.45 Hz warm vibrato, 273 ms clean ring, +/-31c bloom, 143 ms bend)"
+    }
+  ]
+}
