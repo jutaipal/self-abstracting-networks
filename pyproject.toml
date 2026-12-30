@@ -16,12 +16,15 @@ dependencies = [
 scipy = ["scipy>=1.10", "scikit-learn>=1.2"]
 torch = ["torch>=2.0"]
 autoseed = ["autoseed_graph>=0.1.7", "networkx>=2.8"]
+advisers = ["optuna>=3.5", "ortools>=9.8"]
 full = [
     "scipy>=1.10",
     "scikit-learn>=1.2",
     "torch>=2.0",
     "pandas>=1.5",
     "networkx>=2.8",
+    "optuna>=3.5",
+    "ortools>=9.8",
 ]
 dev = ["pytest>=7.0"]
 

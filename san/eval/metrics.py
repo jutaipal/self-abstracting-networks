@@ -80,6 +80,12 @@ def evaluate_predictor_f45(
 
     if eff_task == "binary":
         p = np.asarray(pred.probs if pred.probs is not None else mu, dtype=np.float64).ravel()
+        if float(np.min(p)) < -1e-6 or float(np.max(p)) > 1.0 + 1e-6:
+            raise ValueError(
+                "Binary predictions passed to evaluate_predictor_f45 must be probabilities in [0, 1] "
+                f"(got range [{float(np.min(p)):.4g}, {float(np.max(p)):.4g}]). "
+                "Populate `Prediction.probs` or convert logits via sigmoid before evaluation."
+            )
         p_clip = np.clip(p, 1e-7, 1.0 - 1e-7)
         bce_bits = float(-np.mean(y_arr * np.log2(p_clip) + (1.0 - y_arr) * np.log2(1.0 - p_clip)))
         brier = float(np.mean((y_arr - p_clip) ** 2))

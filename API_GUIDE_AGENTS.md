@@ -20,6 +20,8 @@ This document is the exact machine-actionable specification for calling, extendi
   - Inference-Time SA: `from san.itsa import DynamicReversibleITSA, HierarchicalTriPermissionITSA, discover_correlated_pair_groups, select_next_query_eig, OrthogonalPairGroup, HierarchicalDormantTree, InferenceTimeSelfAbstractor, SignedAutoseedAnomalyDetector, LearnedComputeAllocator, LogitContrastSteerer`
   - Optional Autoseed Graph Bridge: `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer, is_autoseed_graph_available, load_autoseed_graph`
   - Evaluation & GAME: `from san.eval import evaluate_predictor_f45, evaluate_generator, evaluate_online_causal, GamePredictorAdapter`
+  - Common Adviser Protocol & Optional Adapters (zero heavy deps by default; `optuna`/`ortools` optional): `from san.advisers import Adviser, Advice, AdviceAction, Question, AdviserBudget, AdviserCapabilities, AlgorithmicAdviser, OptunaStrategyAdviser, CPSATCombinatorialAdviser, LLMAdviser, MockLLMProvider, OpenAICompatibleHTTPProvider, HumanAdviser, CompositeAdviser, validate_advice_safety`
+  - Persistent Steerable Multi-Round Session (pure JSON persistence, zero pickle): `from san.session import SANSession, SessionBudget, FeatureSpec, InterventionRecord, RoundReport, make_feature_spec`
 - **Adding a New Learning Algorithm (Zero Inheritance Required):**
   - Implement `predict(X) -> np.ndarray | Prediction` (`Predictor`) for offline models, or `predict_one(x)` / `observe(x, y)` / `revise()` / `start_episode()` (`OnlineLearner`) for online models, or `propose(data, residuals, current_rules)` (`FeatureProposer`) to plug into ASA.
   - Rules, uncertainty decompositions, MDL accounting, and checkpointing are strictly optional; never fabricate dummy rules for continuous architectures.
@@ -159,8 +161,11 @@ python3 -m self_abstractor_api --list-presets
 python3 -m self_abstractor_api --show-prior literary_prose
 python3 -m self_abstractor_api --show-warp-scale
 
-# 2. Run SAN architecture, interoperability, and new-algorithm plugin tests
-OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v tests/test_san_architecture.py
+# 2. Run SAN architecture, session/adviser, interoperability, and new-algorithm plugin tests
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v tests/test_san_architecture.py tests/test_san_session_and_advisers.py
+
+# 2b. Run matched-budget multi-round adviser validation benchmark (5 seeds + null/security audit)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/validate_san_session_advisers.py
 
 # 3. Run unified API + bit-for-bit default invariance + fallback tests
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v test_unified_self_abstractor_api.py

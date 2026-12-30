@@ -52,20 +52,21 @@ class UniversalVilleSwitch:
         self.n_steps = 0
         self.max_log_martingale_nats_: float = 0.0
         self.max_log_martingale_step_: int = 0
-        self.ever_triggered_at_: Optional[int] = None
+        self._max_ladder: list = []
 
     def reset(self) -> None:
         self.cum_log_lr[:] = 0.0
         self.n_steps = 0
         self.max_log_martingale_nats_ = 0.0
         self.max_log_martingale_step_ = 0
-        self.ever_triggered_at_ = None
+        self._max_ladder = []
 
     def _record_running_max(self) -> float:
         cur = self.log_martingale_nats()
         if cur > self.max_log_martingale_nats_:
             self.max_log_martingale_nats_ = cur
             self.max_log_martingale_step_ = self.n_steps
+            self._max_ladder.append((self.n_steps, cur))
         return cur
 
     def update_log2_lr(self, log2_lrs: Sequence[float]) -> float:
@@ -117,17 +118,24 @@ class UniversalVilleSwitch:
         """Current `log2 M_t` (bits)."""
         return self.log_martingale_nats() / math.log(2.0)
 
+    def first_crossing_step(self, alpha: float = 0.02) -> Optional[int]:
+        """Exact first step `tau` at which `M_tau >= 1 / alpha`, or `None` if never crossed.
+
+        Strictly pure (zero state mutation; querying one `alpha` never affects another `alpha`).
+        """
+        thresh = math.log(1.0 / max(float(alpha), 1e-12))
+        for step, val in self._max_ladder:
+            if val >= thresh:
+                return int(step)
+        return None
+
     def hard_ville_triggered(self, alpha: float = 0.02) -> bool:
         """True iff `max_{1 <= tau <= t} M_tau >= 1 / alpha` (exact anytime Ville event).
 
-        Evaluated against the running maximum `max_log_martingale_nats_` so querying one
-        `alpha` never contaminates another `alpha`, and historical crossings are never missed.
+        Strictly pure: querying one `alpha` never mutates internal state or contaminates another `alpha`.
         """
         thresh = math.log(1.0 / max(float(alpha), 1e-12))
-        crossed = self.max_log_martingale_nats_ >= thresh
-        if crossed and self.ever_triggered_at_ is None:
-            self.ever_triggered_at_ = self.max_log_martingale_step_
-        return bool(crossed)
+        return bool(self.max_log_martingale_nats_ >= thresh)
 
     def bayes_shift_weight(self, prior_shift: float = 0.02) -> float:
         """Exact causal Bayesian posterior probability of shift `P(H_1 | F_t)`."""

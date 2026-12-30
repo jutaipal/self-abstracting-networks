@@ -1,0 +1,317 @@
+"""Comprehensive tests for `san.advisers`, `san.session`, and correctness review fixes."""
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+import numpy as np
+import pytest
+
+
+def _make_hard_benchmark_data(seed: int = 42):
+    """Generates a discriminating problem where autonomous 1st-order search stalls:
+      y = 1.6 * (x0 + x1)/2 + 12.0 * (x0 - x1)/2 + 2.2 * xor3(2, 3, 4) + noise
+    where (x0, x1) are correlated at r = 0.96 and xor3(2, 3, 4) has zero 1-way/2-way signal!
+    """
+    rng = np.random.default_rng(seed)
+    n_tr, n_va, n_te, d = 320, 160, 160, 10
+    n = n_tr + n_va + n_te
+    r_target = 0.96
+    var_eps = (1.0 - r_target) / (1.0 + r_target)
+    z = rng.normal(0.0, 1.0, size=n)
+    e = rng.normal(0.0, math.sqrt(var_eps), size=n)
+    X = rng.normal(0.0, 1.0, size=(n, d))
+    X[:, 0] = (z + e) / math.sqrt(1.0 + var_eps)
+    X[:, 1] = (z - e) / math.sqrt(1.0 + var_eps)
+    # Binary-sign coordinates for hidden 3-XOR on (2, 3, 4)
+    for col in (2, 3, 4, 5, 6):
+        X[:, col] = rng.choice([-1.0, 1.0], size=n)
+    y = (
+        1.6 * 0.5 * (X[:, 0] + X[:, 1])
+        + 12.0 * 0.5 * (X[:, 0] - X[:, 1])
+        + 2.2 * (X[:, 2] * X[:, 3] * X[:, 4])
+        + rng.normal(0.0, 0.35, size=n)
+    )
+    return (
+        X[:n_tr], y[:n_tr],
+        X[n_tr : n_tr + n_va], y[n_tr : n_tr + n_va],
+        X[n_tr + n_va :], y[n_tr + n_va :],
+    )
+
+
+def test_session_and_advisers_zero_heavy_dependencies():
+    """Verify `san.advisers` and `san.session` stay pure stdlib + NumPy with zero heavy imports."""
+    code = (
+        "import sys, san, san.advisers, san.session; "
+        "leaked = [m for m in ('torch', 'scipy', 'optuna', 'ortools', 'autoseed_graph') if m in sys.modules]; "
+        "assert not leaked, f'leaked: {leaked}'; "
+        "print('OK')"
+    )
+    out = subprocess.check_output([sys.executable, "-c", code], text=True)
+    assert "OK" in out
+
+
+def test_review_correctness_fixes_ville_itsa_and_binary_f45():
+    """Verify fixes for the 5 correctness issues found during architecture review."""
+    from san.eval import evaluate_predictor_f45
+    from san.guards import UniversalVilleSwitch
+    from san.itsa import DynamicReversibleITSA, HierarchicalTriPermissionITSA
+
+    # 1. UniversalVilleSwitch first_crossing_step exactness + zero cross-alpha mutation
+    sw = UniversalVilleSwitch(n_alts=2)
+    sw.update_log2_lr([2.0, 2.0])   # step 1: 2.0 bits (crosses alpha=0.5 -> 1 bit)
+    sw.update_log2_lr([4.5, 4.5])   # step 2: 6.5 bits (crosses alpha=0.02 -> 5.64 bits)
+    sw.update_log2_lr([1.0, 1.0])   # step 3: 7.5 bits (peak is step 3, NOT first crossing!)
+    assert sw.hard_ville_triggered(alpha=0.5) is True
+    assert sw.first_crossing_step(alpha=0.5) == 1
+    assert sw.first_crossing_step(alpha=0.02) == 2
+    assert sw.first_crossing_step(alpha=1e-6) is None
+
+    # 2. HierarchicalTriPermissionITSA verified default thresholds + pending_obs rollback parity
+    class ZeroBase:
+        def predict(self, X):
+            return np.zeros(len(np.atleast_2d(X)), dtype=np.float64)
+
+    hitsa = HierarchicalTriPermissionITSA(
+        base_predictor=ZeroBase(), base_sigma=0.4, n_features=4, auto_revise_on_observe=False
+    )
+    assert hitsa.engine.tau_pred_bits == 12.0
+    assert hitsa.engine.min_confirm_hits == 12
+    assert hitsa.engine.tau_confirm_bits == 10.0
+
+    hitsa.observe(np.ones(4), 1.0)
+    snap_h = hitsa.checkpoint()
+    hitsa.observe(np.ones(4), 2.0)
+    assert len(hitsa._pending_obs) == 2
+    hitsa.rollback(snap_h)
+    assert len(hitsa._pending_obs) == 1
+
+    ditsa = DynamicReversibleITSA(
+        base_predictor=ZeroBase(), base_sigma=0.4, n_features=4, auto_revise_on_observe=False
+    )
+    ditsa.observe(np.ones(4), 1.0)
+    snap_d = ditsa.checkpoint()
+    ditsa.observe(np.ones(4), 2.0)
+    ditsa.rollback(snap_d)
+    assert len(ditsa._pending_obs) == 1
+
+    # 3. evaluate_predictor_f45 rejects out-of-[0, 1] raw logits on binary tasks
+    with pytest.raises(ValueError, match="probabilities in \\[0, 1\\]"):
+        evaluate_predictor_f45(lambda X: np.array([-2.5, 3.2, -0.5, 1.8]), np.zeros((4, 2)), np.array([0, 1, 0, 1]))
+
+
+def test_deterministic_save_load_pause_resume_continuation(tmp_path: Path):
+    """Verify exact bit-for-bit continuation across pause -> JSON save -> load -> resume."""
+    from san.advisers import AlgorithmicAdviser
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=17)
+
+    # Continuous 4-round session
+    s_full = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=AlgorithmicAdviser(),
+        budget=SessionBudget(max_rounds=6),
+        seed=17,
+    )
+    for _ in range(4):
+        s_full.step()
+
+    # Split 2 rounds -> pause -> save -> load -> resume -> 2 rounds
+    s_split = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=AlgorithmicAdviser(),
+        budget=SessionBudget(max_rounds=6),
+        seed=17,
+    )
+    s_split.step()
+    s_split.step()
+    s_split.pause("mid_run_check")
+    assert s_split.status == "PAUSED"
+    with pytest.raises(RuntimeError):
+        s_split.step()
+
+    save_path = tmp_path / "session_ckpt.json"
+    s_split.save(save_path)
+    # Verify pure JSON (human-inspectable, zero pickle)
+    raw = json.loads(save_path.read_text(encoding="utf-8"))
+    assert raw["state"]["status"] == "PAUSED"
+
+    s_reloaded = SANSession.load(
+        save_path, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va,
+        adviser=AlgorithmicAdviser(),
+    )
+    s_reloaded.resume()
+    s_reloaded.step()
+    s_reloaded.step()
+
+    assert [f.feature_id for f in s_full.active_features] == [f.feature_id for f in s_reloaded.active_features]
+    assert np.allclose(s_full.predict(X_te).mean, s_reloaded.predict(X_te).mean, atol=1e-12)
+    assert s_full.cumulative_candidates_tested == s_reloaded.cumulative_candidates_tested
+
+
+def test_checkpoint_rollback_and_safety_code_injection_blocking():
+    """Verify arbitrary code injection is blocked and rollback preserves failed intervention records."""
+    from san.advisers import Advice, AdviceAction, LLMAdviser, MockLLMProvider, validate_advice_safety
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=23)
+
+    # 1. Safety validator blocks raw callables & code strings
+    bad_adv = Advice(
+        adviser_name="evil",
+        adviser_kind="llm",
+        category="invent_representation",
+        actions=[AdviceAction(action_type="propose_feature", params={"kind": "linear", "indices": [0], "fn": lambda x: x})],
+    )
+    ok, msg = validate_advice_safety(bad_adv, n_features=10)
+    assert ok is False and "callable" in msg
+
+    # 2. MockLLMProvider(mode='code_inject') is hard-blocked inside SANSession and logged!
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=LLMAdviser(MockLLMProvider(mode="code_inject")),
+        budget=SessionBudget(max_rounds=4),
+        seed=23,
+    )
+    ck0 = sess.checkpoint("before_r1")
+    rep1 = sess.step()
+    blocked = [iv for iv in sess.intervention_log if iv.decision == "safety_blocked"]
+    assert len(blocked) == 1 and blocked[0].safety_passed is False
+
+    # 3. Checkpoint & rollback restores exact model state while preserving audit log!
+    sess.rollback(ck0)
+    assert sess.round_idx == 0
+    assert len(sess.active_features) == 0
+    assert any(iv.decision == "rolled_back" for iv in sess.intervention_log)
+    assert any(iv.decision == "safety_blocked" for iv in sess.intervention_log)
+
+
+def test_misleading_advice_rejected_by_independent_gate():
+    """Verify SAN's independent val_confirm Kraft gate rejects misleading LLM proposals."""
+    from san.advisers import LLMAdviser, MockLLMProvider
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=31)
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=LLMAdviser(MockLLMProvider(mode="misleading")),
+        budget=SessionBudget(max_rounds=4),
+        seed=31,
+    )
+    sess.run(max_rounds=3)
+    active_ids = {f.feature_id for f in sess.active_features}
+    # Spurious high-index noise features (8, 9) MUST NOT be accepted!
+    assert "pair_prod_8_9" not in active_ids
+    assert "square_9" not in active_ids
+    assert any(iv.decision == "rejected" for iv in sess.intervention_log)
+
+
+def test_asynchronous_human_consultation_suspend_save_resume(tmp_path: Path):
+    """Verify asynchronous HumanAdviser suspends session cleanly to JSON and resumes with human advice."""
+    from san.advisers import Advice, AdviceAction, HumanAdviser
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=55)
+    ex_dir = tmp_path / "human_exchange"
+    human = HumanAdviser(exchange_dir=ex_dir)
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=human,
+        budget=SessionBudget(max_rounds=4),
+        seed=55,
+    )
+    rep_wait = sess.step()
+    assert rep_wait.status == "AWAITING_HUMAN"
+    assert sess.status == "AWAITING_HUMAN"
+    assert sess.pending_human_question is not None
+    q_id = sess.pending_human_question.question_id
+    assert (ex_dir / f"question_{q_id}.json").is_file()
+
+    # Persist suspended session to disk
+    sess_file = tmp_path / "suspended_human_session.json"
+    sess.save(sess_file)
+
+    # Human asynchronously writes structured JSON response proposing corr_diff(0, 1)!
+    resp_advice = Advice(
+        adviser_name="human_expert",
+        adviser_kind="human",
+        category="propose_knowledge",
+        question_id=q_id,
+        rationale="Domain expert knows x0-x1 difference drives the response.",
+        confidence=0.95,
+        actions=[AdviceAction(action_type="propose_feature", params={"kind": "corr_diff", "indices": [0, 1]})],
+    )
+    (ex_dir / f"response_{q_id}.json").write_text(json.dumps(resp_advice.to_dict()), encoding="utf-8")
+
+    # Reload suspended session, resume, and run step -> human proposal independently accepted!
+    reloaded = SANSession.load(
+        sess_file, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va,
+        adviser=HumanAdviser(exchange_dir=ex_dir),
+    )
+    reloaded.resume()
+    rep_resumed = reloaded.step()
+    assert "corr_diff_0_1" in rep_resumed.accepted_feature_ids
+    assert any(iv.adviser_kind == "human" and iv.decision == "accepted" for iv in reloaded.intervention_log)
+
+
+def test_optuna_cpsat_composite_budget_caps_and_interop():
+    """Verify Optuna ask/tell, CP-SAT combinatorial subsetting, financial caps, ask/tell, and SAN interop."""
+    from san.advisers import (
+        AdviserBudget,
+        CPSATCombinatorialAdviser,
+        CompositeAdviser,
+        LLMAdviser,
+        MockLLMProvider,
+        OptunaStrategyAdviser,
+    )
+    from san.core import capabilities_of
+    from san.eval import GamePredictorAdapter
+    from san.itsa import DynamicReversibleITSA
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=73)
+
+    # 1. CP-SAT combinatorial adviser enforces disjoint indices & bit cap
+    cp = CPSATCombinatorialAdviser(max_select=2, max_total_bits=18.0, disjoint_indices=True)
+    chosen = cp.solve_subset([
+        {"indices": [0, 1], "score": 5.0, "bits": 8.0},
+        {"indices": [1, 2], "score": 4.5, "bits": 8.0},  # overlaps with [0, 1]
+        {"indices": [3, 4], "score": 4.0, "bits": 8.0},  # disjoint!
+    ])
+    assert chosen == [0, 2]
+
+    # 2. Financial budget cap blocks simulated paid LLM calls when max_cost_usd = $0.00!
+    paid_mock = MockLLMProvider(mode="helpful", simulated_cost_per_call_usd=0.05)
+    llm_paid = LLMAdviser(paid_mock, estimated_cost_per_call_usd=0.05)
+    zero_budget = AdviserBudget(max_calls=5, max_cost_usd=0.0)
+    assert llm_paid.advise({"round_idx": 1}, [], zero_budget) is None
+    assert len(paid_mock.call_history) == 0
+
+    # 3. CompositeAdviser (Optuna ask/tell + CP-SAT + MockLLM) improves test R2 & interoperates with SAN
+    opt_adv = OptunaStrategyAdviser(seed=73)
+    comp = CompositeAdviser([opt_adv, cp, LLMAdviser(MockLLMProvider(mode="helpful"))])
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=comp,
+        budget=SessionBudget(max_rounds=5, adviser_budget=AdviserBudget(max_calls=20, max_cost_usd=0.0)),
+        seed=73,
+    )
+    # Test Optuna-style ask() with informative observation pool EIG
+    ask_pkt = sess.ask(X_pool=X_te[:30])
+    assert any(q["kind"] == "informative_observation" for q in ask_pkt["questions"])
+
+    sess.run(max_rounds=4)
+    te_metrics = sess.evaluate_test(X_te, y_te)
+    assert te_metrics["r2"] > 0.80
+    assert opt_adv._total_tells >= 1 or opt_adv.backend_used_ == "optuna"
+
+    # Interoperability with san.core, GAME, and DynamicReversibleITSA
+    caps = capabilities_of(sess)
+    assert caps["predictor"] is True and caps["has_rules"] is True and caps["reversible"] is True
+    assert GamePredictorAdapter(sess, name="san_session").verify_native_game_equivalence(X_te[:15])["equivalent"] is True
+    itsa_wrapped = DynamicReversibleITSA(base_predictor=sess, base_sigma=0.4, n_features=X_te.shape[1])
+    assert capabilities_of(itsa_wrapped)["online_learner"] is True

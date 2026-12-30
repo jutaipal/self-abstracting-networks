@@ -301,14 +301,16 @@ class PredictiveASA:
             list(self.rules_),
             copy.deepcopy(self._fqw_readout_),
             list(self.revision_history_.records),
+            copy.deepcopy(self._fit_result),
         )
 
     def rollback(self, snapshot: Any) -> None:
-        m, r, ro, hist = snapshot
+        m, r, ro, hist, fr = snapshot
         self.model_ = copy.deepcopy(m)
         self.rules_ = list(r)
         self._fqw_readout_ = copy.deepcopy(ro)
         self.revision_history_ = RevisionHistory(records=list(hist))
+        self._fit_result = copy.deepcopy(fr)
 
 
 __all__ = ["PredictiveASA", "uncertainty_from_discovery_engine"]

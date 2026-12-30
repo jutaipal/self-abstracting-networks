@@ -4,9 +4,14 @@ Layers:
   - `san.core`    : Tiny, paradigm-neutral execution & capability protocols + value types (NumPy only).
   - `san.guards`  : Optional, canonical statistical & MDL guards with explicit theory provenance.
   - `san.asa`     : Consolidated Adversarial Self-Abstractor (Generative, Predictive, Joint contract).
-  - `san.itsa`    : Inference-Time Self-Abstraction (DynamicReversibleITSA, ITSAEngine, LogitContrastSteerer).
+  - `san.itsa`    : Inference-Time Self-Abstraction (DynamicReversibleITSA, HierarchicalTriPermissionITSA,
+                    ITSAEngine, LogitContrastSteerer).
   - `san.autoseed`: Thin optional bridge to independently installable `autoseed_graph`.
   - `san.eval`    : Multi-metric F45 evaluation, strict causal online evaluation, thin GAME adapter.
+  - `san.advisers`: Optional common Adviser protocol (Algorithmic, Optuna ask/tell, OR-Tools CP-SAT,
+                    budget-guarded LLM APIs + MockLLMProvider, asynchronous HumanAdviser, Composite).
+  - `san.session` : Optional persistent, externally steerable multi-round SANSession (step/run,
+                    ask/tell, pause/resume, JSON save/load, checkpoint/rollback, independent Kraft gate).
 
 Specialists are imported lazily so `import san` stays lightweight and zero-torch.
 """
@@ -19,7 +24,7 @@ from . import core, guards
 from .core import SAN_CONTRACT_VERSION
 
 __version__ = "0.1.0"
-_LAZY_SUBMODULES = {"asa", "itsa", "autoseed", "eval"}
+_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "itsa", "session"}
 
 
 def __getattr__(name: str) -> Any:
@@ -31,10 +36,12 @@ def __getattr__(name: str) -> Any:
 __all__ = [
     "SAN_CONTRACT_VERSION",
     "__version__",
+    "advisers",
     "asa",
     "autoseed",
     "core",
     "eval",
     "guards",
     "itsa",
+    "session",
 ]

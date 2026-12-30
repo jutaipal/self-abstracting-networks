@@ -14,6 +14,7 @@
 | **Inference-Time Self-Abstraction** — wrap ANY predictor online | `from san.itsa import DynamicReversibleITSA, HierarchicalTriPermissionITSA, LogitContrastSteerer` | Strict causal `predict_one(x)` before `observe(x, y)` / `revise()`; works on ASA, Layer-Cake, CNNs, or custom learners (`DynamicReversibleITSA` = flat peer; `HierarchicalTriPermissionITSA` = tri-permission + orthogonal pairs + EIG). |
 | **Autoseed Graph / Layer-Cake** (optional standalone package) | `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer` | Lazy optional import of `jutaipal/autoseed_graph` (zero hard dependency); supports `v0.1.8` `confounder_cols`, `propose_representations=True`, and `predict(..., include_confounders=True|False)`. |
 | **Evaluation & GAME** — F45, causal online, GAME transport | `from san.eval import evaluate_predictor_f45, evaluate_online_causal, GamePredictorAdapter` | Works on ANY `Predictor`, `Generator`, or `OnlineLearner` with zero boilerplate. |
+| **Interactive Multi-Round Session & Advisers** — persistent steerable discovery | `from san.session import SANSession, SessionBudget` · `from san.advisers import AlgorithmicAdviser, OptunaStrategyAdviser, CPSATCombinatorialAdviser, LLMAdviser, MockLLMProvider, HumanAdviser, CompositeAdviser` | Optional persistent sessions (`step`/`run`/`ask`/`tell`/`pause`/`save`/`load`/`rollback`) with independent `val_confirm` Kraft gating, zero arbitrary code execution, `$0.00` default cost guard, and async human JSON suspension. |
 
 ### Minimal Composition Example (Any Algorithm + ITSA + Causal Eval)
 ```python
@@ -27,6 +28,35 @@ f45 = evaluate_predictor_f45(base, X_va, y_va)
 # Wrap ANY predictor (Layer-Cake, PredictiveASA, PyTorch CNN, or your own class) with ITSA:
 itsa = DynamicReversibleITSA(base_predictor=base, base_sigma=0.35, n_features=X_tr.shape[1])
 causal_report = evaluate_online_causal(itsa, episodes=[(X_ep, y_ep)], base_predictor=base)
+```
+
+### Minimal Interactive / Persistent Multi-Round Session Example (`san.session` + `san.advisers`)
+```python
+from san.advisers import AdviserBudget, CompositeAdviser, CPSATCombinatorialAdviser, HumanAdviser, LLMAdviser, MockLLMProvider, OptunaStrategyAdviser
+from san.session import SANSession, SessionBudget
+
+# 1. Autonomous + Solver + Mock-LLM advised session under strict budget ($0.00 default cap!)
+adviser = CompositeAdviser([
+    OptunaStrategyAdviser(seed=42),
+    CPSATCombinatorialAdviser(max_select=2, max_total_bits=24.0),
+    LLMAdviser(MockLLMProvider(mode="helpful")),
+])
+sess = SANSession(
+    X_train, y_train, X_val, y_val,
+    adviser=adviser,
+    budget=SessionBudget(max_rounds=6, max_total_candidates=140, adviser_budget=AdviserBudget(max_calls=12, max_cost_usd=0.0)),
+    seed=42,
+)
+reports = sess.run()
+test_f45 = sess.evaluate_test(X_test, y_test)  # untouched test set; never seen by advisers!
+
+# 2. Pause, save pure JSON, reload later (or suspend asynchronously via HumanAdviser(exchange_dir=...))
+ckpt_id = sess.checkpoint("before_experiment")
+sess.pause("review")
+sess.save("runs/my_session.json")
+restored = SANSession.load("runs/my_session.json", X_train=X_train, y_train=y_train, X_val=X_val, y_val=y_val, adviser=adviser)
+restored.resume()
+restored.step()  # exact deterministic continuation!
 ```
 
 ---

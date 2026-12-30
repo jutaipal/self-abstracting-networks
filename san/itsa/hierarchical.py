@@ -47,15 +47,15 @@ class HierarchicalTriPermissionITSA:
         base_sigma: float = 0.5,
         n_features: int,
         corr_groups: Optional[Sequence[Any]] = None,
-        tau_inv_bits: float = 3.5,
+        tau_inv_bits: float = 3.0,
         tau_ret_bits: float = 7.0,
-        tau_pred_bits: float = 11.5,
+        tau_pred_bits: float = 12.0,
         tau_rev_bits: float = 8.0,
         staged_confirmation: bool = True,
-        min_confirm_hits: int = 8,
-        tau_confirm_bits: float = 5.5,
+        min_confirm_hits: int = 12,
+        tau_confirm_bits: float = 10.0,
         hierarchical_routing: bool = True,
-        kalman_q: float = 0.008,
+        kalman_q: float = 0.015,
         enable_kalman_drift: bool = True,
         enable_invention: bool = True,
         window_size: int = 160,
@@ -256,11 +256,12 @@ class HierarchicalTriPermissionITSA:
             int(self._seen_events),
             counters,
             list(self.revision_history.records),
+            [(np.array(x, dtype=np.float64, copy=True), float(y)) for x, y in self._pending_obs],
         )
 
     def rollback(self, snapshot: Any) -> None:
         (
-            dt, rcq, pm, inv_ids, wx, wy, wb, t_ep, bc, erv, lit, evs, seen, counters, rev_recs
+            dt, rcq, pm, inv_ids, wx, wy, wb, t_ep, bc, erv, lit, evs, seen, counters, rev_recs, pend
         ) = snapshot
         e = self._engine
         e.dormant_tree = copy.deepcopy(dt)
@@ -279,7 +280,7 @@ class HierarchicalTriPermissionITSA:
             setattr(e, k, int(v))
         self._seen_events = int(seen)
         self.revision_history = RevisionHistory(records=list(rev_recs))
-        self._pending_obs.clear()
+        self._pending_obs = [(np.array(x, dtype=np.float64, copy=True), float(y)) for x, y in pend]
 
 
 __all__ = ["HierarchicalTriPermissionITSA"]

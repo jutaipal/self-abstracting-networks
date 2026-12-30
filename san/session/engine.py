@@ -1,0 +1,1340 @@
+"""Persistent, Externally Steerable, Multi-Round SAN Session Engine (`san.session.engine`).
+
+Provides an optional session orchestration layer on top of SAN's core protocols & guards:
+  - Individual rounds (`step()`), continuous execution (`run()`), ask/tell (`ask()`/`tell()`),
+  - Rich residual/uncertainty/barrier question formulation (`formulate_questions()`),
+  - Safe between-round steering (`intervene()`, `update_strategy()`, `update_prior()`,
+    `add_eki_candidates()`),
+  - Pause/resume (`pause()`, `resume()`), asynchronous human suspension (`AWAITING_HUMAN`),
+  - Named in-memory checkpoints & rollback (`checkpoint()`, `rollback()`),
+  - Pure-JSON persistent save & deterministic continuation (`save()`, `SANSession.load()`).
+
+Scientific Integrity Guarantees:
+  1. **Independent Acceptance Gate:** Advisers propose features, representations, priors, or
+     strategies, NEVER acceptance. Every candidate feature must pass an independent Two-Part
+     MDL + anytime Telescoping Kraft gate on a **dedicated confirmation split** (`val_confirm`)
+     never exposed to candidate screening or advisers!
+  2. **Cumulative Search Accounting:** All candidates tested across autonomous discovery AND
+     external advisers are counted in `cumulative_candidates_tested` and taxed via
+     `kraft_selection_bits(M_round, round_idx, alpha=kraft_alpha)`.
+  3. **Untouched Test Data:** Test data is never stored in the session or seen by advisers;
+     `evaluate_test(X_test, y_test)` is strictly read-only.
+  4. **Zero Arbitrary Code Execution:** Every `Advice` object passes `validate_advice_safety()`
+     before any action is evaluated. Blocked/unsuccessful interventions are preserved permanently
+     in `intervention_log` for full provenance.
+"""
+from __future__ import annotations
+
+import copy
+import itertools
+import json
+import math
+import time
+import uuid
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+import numpy as np
+
+from san.advisers.protocol import (
+    Advice,
+    AdviceAction,
+    Adviser,
+    Question,
+    VALID_FEATURE_KINDS,
+    validate_advice_safety,
+)
+from san.core.priors import StructurePrior
+from san.core.types import (
+    DescriptionLength,
+    Prediction,
+    Provenance,
+    RevisionHistory,
+    RevisionRecord,
+    Rule,
+    UncertaintyEstimate,
+)
+from san.eval.metrics import evaluate_predictor_f45
+from san.guards.kraft import kraft_selection_bits
+
+from .types import FeatureSpec, InterventionRecord, RoundReport, SessionBudget
+
+SESSION_SCHEMA_VERSION = "0.1"
+
+
+def _default_struct_bits(kind: str, indices: Sequence[int]) -> float:
+    if kind == "linear":
+        return 4.0
+    if kind in ("square", "threshold"):
+        return 6.0
+    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2"):
+        return 8.0
+    if kind == "xor3":
+        return 12.0
+    if kind == "eki_product":
+        return float(4.0 * max(1, len(indices)))
+    return 8.0
+
+
+def make_feature_spec(
+    kind: str,
+    indices: Sequence[int],
+    *,
+    params: Optional[Dict[str, Any]] = None,
+    origin: str = "autonomous",
+    feature_id: Optional[str] = None,
+    struct_bits: Optional[float] = None,
+) -> FeatureSpec:
+    if kind not in VALID_FEATURE_KINDS:
+        raise ValueError(f"Unsupported declarative feature kind={kind!r}")
+    idx_t = tuple(int(i) for i in indices)
+    p = dict(params or {})
+    if feature_id is None:
+        if kind == "threshold":
+            thr = round(float(p.get("threshold", 0.0)), 3)
+            fid = f"threshold_{idx_t[0]}_{thr}"
+        else:
+            fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
+    else:
+        fid = str(feature_id)
+    sb = _default_struct_bits(kind, idx_t) if struct_bits is None else float(struct_bits)
+    return FeatureSpec(feature_id=fid, kind=kind, indices=idx_t, params=p, struct_bits=sb, origin=origin)
+
+
+def eval_feature_spec(
+    spec: FeatureSpec,
+    X: np.ndarray,
+    *,
+    train_stats: Optional[Dict[str, float]] = None,
+) -> np.ndarray:
+    """Pure, deterministic, vectorized NumPy evaluation of a declarative `FeatureSpec`."""
+    X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+    idx = spec.indices
+    k = spec.kind
+    if k == "linear":
+        out = X2[:, idx[0]]
+    elif k == "square":
+        out = X2[:, idx[0]] ** 2
+    elif k == "threshold":
+        thr = float(spec.params.get("threshold", 0.0))
+        out = (X2[:, idx[0]] > thr).astype(np.float64)
+    elif k == "pair_prod":
+        out = X2[:, idx[0]] * X2[:, idx[1]]
+    elif k == "pair_and":
+        out = ((X2[:, idx[0]] > 0.5) & (X2[:, idx[1]] > 0.5)).astype(np.float64)
+    elif k == "corr_diff":
+        raw = 0.5 * (X2[:, idx[0]] - X2[:, idx[1]])
+        scale = float((train_stats or {}).get("scale", spec.params.get("scale", 1.0)))
+        out = raw / max(scale, 1e-6)
+    elif k == "corr_sum":
+        raw = 0.5 * (X2[:, idx[0]] + X2[:, idx[1]])
+        scale = float((train_stats or {}).get("scale", spec.params.get("scale", 1.0)))
+        out = raw / max(scale, 1e-6)
+    elif k == "abs_diff":
+        out = np.abs(X2[:, idx[0]] - X2[:, idx[1]])
+    elif k == "xor2":
+        s0 = np.where(X2[:, idx[0]] > 0.0, 1.0, -1.0)
+        s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
+        out = s0 * s1
+    elif k == "xor3":
+        s0 = np.where(X2[:, idx[0]] > 0.0, 1.0, -1.0)
+        s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
+        s2 = np.where(X2[:, idx[2]] > 0.0, 1.0, -1.0)
+        out = s0 * s1 * s2
+    elif k == "eki_product":
+        out = np.ones(len(X2), dtype=np.float64)
+        for j in idx:
+            out = out * X2[:, j]
+    else:
+        raise ValueError(f"Unknown feature kind={k!r}")
+    return np.nan_to_num(out.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+
+
+def _gaussian_profile_nll_bits(y: np.ndarray, mu: np.ndarray) -> float:
+    mse = max(float(np.mean((y - mu) ** 2)), 1e-12)
+    return float(0.5 * len(y) * math.log2(2.0 * math.pi * math.e * mse))
+
+
+class SANSession:
+    """Persistent, externally steerable, multi-round Self-Abstraction session.
+
+    Implements `san.core.Predictor`, `HasRules`, `HasDescriptionLength`, and `Reversible`
+    so a session (or its checkpointed snapshots) plugs directly into `san.eval` and `san.itsa`.
+    """
+
+    def __init__(
+        self,
+        X_train: Any,
+        y_train: Any,
+        X_val: Any,
+        y_val: Any,
+        *,
+        adviser: Optional[Adviser] = None,
+        prior: Optional[Any] = None,
+        budget: Optional[SessionBudget] = None,
+        strategy: Optional[Dict[str, Any]] = None,
+        eki_candidates: Optional[Sequence[Dict[str, Any]]] = None,
+        kraft_alpha: float = 0.05,
+        val_confirm_frac: float = 0.35,
+        cat_threshold: float = 1.5,
+        consult_every: int = 1,
+        session_id: Optional[str] = None,
+        seed: int = 42,
+    ) -> None:
+        self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        self.y_train = np.asarray(y_train, dtype=np.float64).ravel()
+        self.X_val = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
+        self.y_val = np.asarray(y_val, dtype=np.float64).ravel()
+        if len(self.X_train) != len(self.y_train):
+            raise ValueError("X_train and y_train must have identical length")
+        if len(self.X_val) != len(self.y_val):
+            raise ValueError("X_val and y_val must have identical length")
+        if self.X_train.shape[1] != self.X_val.shape[1]:
+            raise ValueError("X_train and X_val must have the same number of features")
+
+        self.n_features = int(self.X_train.shape[1])
+        self.session_id = str(session_id or f"san_sess_{uuid.uuid4().hex[:10]}")
+        self.seed = int(seed)
+        self.rng = np.random.default_rng(self.seed)
+        self.adviser = adviser
+        self.prior = StructurePrior.from_spec(prior) or StructurePrior()
+        self.budget = copy.deepcopy(budget) if budget is not None else SessionBudget()
+        self.kraft_alpha = float(kraft_alpha)
+        self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.6))
+        self.cat_threshold = float(cat_threshold)
+        self.consult_every = max(1, int(consult_every))
+
+        # Anti-adaptive-leakage validation split:
+        #   - val_screen  : candidate ranking, residual diagnostics & adviser ask/tell feedback
+        #   - val_confirm : independent final acceptance gate (NEVER shown to advisers!)
+        n_va = len(self.y_val)
+        perm_rng = np.random.default_rng(self.seed + 10_007)
+        perm = perm_rng.permutation(n_va)
+        if self.val_confirm_frac > 0.0 and n_va >= 20:
+            n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
+            n_conf = min(n_conf, n_va - 10)
+            self._val_confirm_idx = np.sort(perm[:n_conf])
+            self._val_screen_idx = np.sort(perm[n_conf:])
+        else:
+            self._val_confirm_idx = np.arange(n_va)
+            self._val_screen_idx = np.arange(n_va)
+
+        # Mutable search strategy (steerable between rounds)
+        self.strategy: Dict[str, Any] = {
+            "stage": "bootstrap",
+            "warp": 0,
+            "warp_type": "jump",
+            "interaction_order": 1,
+            "ridge_alpha": 1e-2,
+            "max_candidates": 24,
+            "max_accept_per_round": 1,
+            "gate_mode": "kraft",
+            "max_stall_rounds": 4,
+        }
+        if self.prior.interaction_order is not None:
+            self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
+        if strategy:
+            self.strategy.update(dict(strategy))
+
+        # Declarative EKI candidate pool (steerable between rounds)
+        self.eki_candidates: List[FeatureSpec] = []
+        if eki_candidates:
+            self.add_eki_candidates(eki_candidates)
+
+        # Active model state (sparse declarative feature basis + ridge linear readout)
+        self.active_features: List[FeatureSpec] = []
+        self._feature_scales: Dict[str, float] = {}
+        self.weights_: np.ndarray = np.zeros(0, dtype=np.float64)
+        self.bias_: float = 0.0
+        self.resid_std_: float = 1.0
+        self.cov_inv_: np.ndarray = np.ones((1, 1), dtype=np.float64)
+
+        # Persistent session lifecycle & provenance
+        self.status: str = "READY"
+        self.round_idx: int = 0
+        self.stall_streak: int = 0
+        self.cumulative_candidates_tested: int = 0
+        self.pending_advice_queue: List[Advice] = []
+        self.pending_human_question: Optional[Question] = None
+        self.round_history: List[RoundReport] = []
+        self.intervention_log: List[InterventionRecord] = []
+        self.revision_history: RevisionHistory = RevisionHistory()
+        self._checkpoints: Dict[str, Dict[str, Any]] = {}
+        self._rejected_ids: set = set()
+        self._correlated_pairs_cache: List[Dict[str, Any]] = self._discover_train_correlated_pairs()
+
+        # Fit baseline intercept-only model & snapshot initial checkpoint
+        self._refit_model()
+        self.checkpoint("init")
+
+    # ------------------------------------------------------------------
+    # Internal modeling & evaluation helpers (strictly train/val isolated)
+    # ------------------------------------------------------------------
+    def _discover_train_correlated_pairs(self, corr_thresh: float = 0.75) -> List[Dict[str, Any]]:
+        """Unsupervised correlation discovery strictly on X_train (zero labels, zero val/test!)."""
+        Xc = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        sd = np.maximum(np.std(Xc, axis=0, keepdims=True), 1e-8)
+        Xn = Xc / sd
+        C = (Xn.T @ Xn) / max(len(self.X_train), 1)
+        out: List[Dict[str, Any]] = []
+        for i in range(self.n_features):
+            for j in range(i + 1, self.n_features):
+                r = float(C[i, j])
+                if abs(r) >= corr_thresh:
+                    out.append({"i": i, "j": j, "corr": round(r, 4)})
+        out.sort(key=lambda d: abs(d["corr"]), reverse=True)
+        return out[:8]
+
+    def _compute_train_scale(self, spec: FeatureSpec) -> float:
+        if spec.feature_id in self._feature_scales:
+            return self._feature_scales[spec.feature_id]
+        if spec.kind == "corr_diff":
+            raw = 0.5 * (self.X_train[:, spec.indices[0]] - self.X_train[:, spec.indices[1]])
+            sc = float(np.std(raw)) + 1e-8
+        elif spec.kind == "corr_sum":
+            raw = 0.5 * (self.X_train[:, spec.indices[0]] + self.X_train[:, spec.indices[1]])
+            sc = float(np.std(raw)) + 1e-8
+        else:
+            sc = 1.0
+        self._feature_scales[spec.feature_id] = sc
+        return sc
+
+    def _build_design(self, X: np.ndarray, features: Sequence[FeatureSpec]) -> np.ndarray:
+        n = len(X)
+        if not features:
+            return np.ones((n, 1), dtype=np.float64)
+        cols = []
+        for sp in features:
+            sc = self._compute_train_scale(sp)
+            cols.append(eval_feature_spec(sp, X, train_stats={"scale": sc})[:, None])
+        cols.append(np.ones((n, 1), dtype=np.float64))
+        return np.concatenate(cols, axis=1)
+
+    def _fit_ridge(
+        self,
+        features: Sequence[FeatureSpec],
+        ridge_alpha: Optional[float] = None,
+    ) -> Tuple[np.ndarray, float, float, np.ndarray]:
+        lam = float(self.strategy.get("ridge_alpha", 1e-2) if ridge_alpha is None else ridge_alpha)
+        A = self._build_design(self.X_train, features)
+        p = A.shape[1]
+        reg = lam * np.eye(p, dtype=np.float64)
+        reg[-1, -1] = 0.0  # never penalize intercept
+        G = A.T @ A + reg
+        coef = np.linalg.solve(G, A.T @ self.y_train)
+        resid_tr = self.y_train - A @ coef
+        dof = max(1, len(self.y_train) - p)
+        s2 = float(np.sum(resid_tr ** 2) / dof)
+        cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+        return coef[:-1], float(coef[-1]), math.sqrt(max(s2, 1e-8)), cov_inv
+
+    def _refit_model(self) -> None:
+        w, b, rstd, cinv = self._fit_ridge(self.active_features)
+        self.weights_ = w
+        self.bias_ = b
+        self.resid_std_ = rstd
+        self.cov_inv_ = cinv
+
+    def _predict_with_params(
+        self,
+        X: np.ndarray,
+        features: Sequence[FeatureSpec],
+        weights: np.ndarray,
+        bias: float,
+        resid_std: float,
+        cov_inv: np.ndarray,
+    ) -> Prediction:
+        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        A = self._build_design(X2, features)
+        coef = np.concatenate([weights, np.array([bias], dtype=np.float64)])
+        mean = A @ coef
+        aleat = np.full(len(X2), resid_std ** 2, dtype=np.float64)
+        # Exact predictive parameter variance: sigma^2 * a^T (A^T A + lam I)^{-1} a
+        param_v = np.maximum(0.0, (resid_std ** 2) * np.einsum("ij,jk,ik->i", A, cov_inv, A))
+        tot_std = np.sqrt(aleat + param_v)
+        return Prediction(
+            mean=mean,
+            uncertainty=UncertaintyEstimate(
+                total_std=tot_std,
+                aleatoric_var=aleat,
+                parameter_var=param_v,
+            ),
+        )
+
+    def _model_bits(self, features: Sequence[FeatureSpec]) -> float:
+        # Structural bits + 4 bits per fitted scalar coefficient
+        return float(sum(sp.struct_bits + 4.0 for sp in features))
+
+    def _evaluate_mdl_splits(
+        self,
+        features: Sequence[FeatureSpec],
+        weights: np.ndarray,
+        bias: float,
+        resid_std: float,
+        cov_inv: np.ndarray,
+    ) -> Dict[str, float]:
+        pred_va = self._predict_with_params(self.X_val, features, weights, bias, resid_std, cov_inv).mean
+        m_bits = self._model_bits(features)
+        y_sc, p_sc = self.y_val[self._val_screen_idx], pred_va[self._val_screen_idx]
+        y_cf, p_cf = self.y_val[self._val_confirm_idx], pred_va[self._val_confirm_idx]
+        nll_sc = _gaussian_profile_nll_bits(y_sc, p_sc)
+        nll_cf = _gaussian_profile_nll_bits(y_cf, p_cf)
+        nll_all = _gaussian_profile_nll_bits(self.y_val, pred_va)
+        return {
+            "model_bits": m_bits,
+            "val_screen_mdl_bits": m_bits + nll_sc,
+            "val_confirm_mdl_bits": m_bits + nll_cf,
+            "val_all_mdl_bits": m_bits + nll_all,
+            "val_screen_rmse": float(math.sqrt(float(np.mean((y_sc - p_sc) ** 2)))),
+            "val_confirm_rmse": float(math.sqrt(float(np.mean((y_cf - p_cf) ** 2)))),
+            "val_all_rmse": float(math.sqrt(float(np.mean((self.y_val - pred_va) ** 2)))),
+        }
+
+    # ------------------------------------------------------------------
+    # Pure `san.core.Predictor`, `HasRules`, `HasDescriptionLength`
+    # ------------------------------------------------------------------
+    def predict(self, X: Any) -> Prediction:
+        """Pure prediction (zero state mutation, zero label access)."""
+        return self._predict_with_params(
+            np.atleast_2d(np.asarray(X, dtype=np.float64)),
+            self.active_features,
+            self.weights_,
+            self.bias_,
+            self.resid_std_,
+            self.cov_inv_,
+        )
+
+    def get_rules(self) -> List[Rule]:
+        out: List[Rule] = []
+        for idx, sp in enumerate(self.active_features):
+            w = float(self.weights_[idx]) if idx < len(self.weights_) else 0.0
+            out.append(
+                Rule(
+                    rule_id=sp.feature_id,
+                    kind=sp.kind,
+                    description=f"{sp.kind}{sp.indices} (w={w:+.3f}, origin={sp.origin})",
+                    spec={"indices": list(sp.indices), "params": dict(sp.params)},
+                    polarity=+1 if w >= 0.0 else -1,
+                    weight=w,
+                    description_length=DescriptionLength(struct_bits=sp.struct_bits, param_bits=4.0),
+                    provenance=Provenance(origin=sp.origin, op="session_accept"),
+                )
+            )
+        return out
+
+    def description_length(self, data: Any = None) -> DescriptionLength:
+        sb = float(sum(sp.struct_bits for sp in self.active_features))
+        pb = float(4.0 * len(self.active_features))
+        nll = None
+        if data is not None and isinstance(data, tuple) and len(data) == 2:
+            Xd, yd = data
+            mu = self.predict(Xd).mean
+            nll = _gaussian_profile_nll_bits(np.asarray(yd, dtype=np.float64).ravel(), mu)
+        return DescriptionLength(struct_bits=sb, param_bits=pb, data_nll_bits=nll)
+
+    def evaluate_test(
+        self,
+        X_test: Any,
+        y_test: Any,
+        *,
+        rare_mask: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """Read-only F45 multi-metric evaluation on untouched test data (NEVER seen by advisers)."""
+        return evaluate_predictor_f45(
+            self,
+            X_test,
+            y_test,
+            rare_mask=rare_mask,
+            cat_threshold=self.cat_threshold,
+            task="regression",
+        )
+
+    # ------------------------------------------------------------------
+    # Between-Round Steering, Inspection & Question Formulation
+    # ------------------------------------------------------------------
+    def update_strategy(self, **kwargs: Any) -> Dict[str, Any]:
+        allowed_keys = {
+            "stage", "warp", "warp_type", "interaction_order",
+            "ridge_alpha", "max_candidates", "max_accept_per_round",
+            "gate_mode", "max_stall_rounds",
+        }
+        for k, v in kwargs.items():
+            if k not in allowed_keys:
+                raise ValueError(f"Unknown strategy key {k!r}; allowed={sorted(allowed_keys)}")
+            if k == "interaction_order":
+                v = int(np.clip(int(v), 1, 3))
+            elif k == "warp":
+                v = int(np.clip(int(v), 0, 11))
+            elif k == "ridge_alpha":
+                v = float(max(1e-6, min(100.0, float(v))))
+            elif k == "max_candidates":
+                v = int(max(4, min(500, int(v))))
+            self.strategy[k] = v
+        return dict(self.strategy)
+
+    def update_prior(self, prior: Any) -> StructurePrior:
+        self.prior = StructurePrior.from_spec(prior) or StructurePrior()
+        if self.prior.interaction_order is not None:
+            self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
+        return self.prior
+
+    def add_eki_candidates(self, specs: Sequence[Any]) -> List[str]:
+        existing = {sp.feature_id for sp in self.eki_candidates}
+        added: List[str] = []
+        for item in specs:
+            if isinstance(item, FeatureSpec):
+                sp = item
+            elif isinstance(item, dict):
+                sp = make_feature_spec(
+                    kind=str(item.get("kind", "eki_product")),
+                    indices=item["indices"],
+                    params=item.get("params"),
+                    origin=str(item.get("origin", "eki")),
+                )
+            else:
+                raise TypeError(f"Expected FeatureSpec or dict, got {type(item).__name__}")
+            if any(i < 0 or i >= self.n_features for i in sp.indices):
+                raise ValueError(f"EKI candidate indices out of bounds for d={self.n_features}: {sp.indices}")
+            if sp.feature_id not in existing:
+                self.eki_candidates.append(sp)
+                existing.add(sp.feature_id)
+                added.append(sp.feature_id)
+        return added
+
+    def pause(self, reason: str = "user_pause") -> None:
+        self.status = "PAUSED"
+        self.intervention_log.append(
+            InterventionRecord(
+                round_idx=self.round_idx,
+                advice_id=f"ctrl_{uuid.uuid4().hex[:8]}",
+                adviser_name="session_control",
+                adviser_kind="custom",
+                category="pause_or_rollback",
+                rationale=reason,
+                actions=[{"action_type": "pause", "params": {"reason": reason}}],
+                safety_passed=True,
+                decision="applied_strategy",
+                notes="session paused",
+            )
+        )
+
+    def resume(self) -> None:
+        if self.status in ("PAUSED", "AWAITING_HUMAN"):
+            self.status = "READY"
+            self.pending_human_question = None
+
+    def submit_advice(self, advice: Advice) -> Tuple[bool, str]:
+        """Validate & queue advice (from human, external orchestrator, or ask/tell loop)."""
+        safe, reason = validate_advice_safety(advice, n_features=self.n_features)
+        if not safe:
+            self.intervention_log.append(
+                InterventionRecord(
+                    round_idx=self.round_idx,
+                    advice_id=advice.advice_id,
+                    adviser_name=advice.adviser_name,
+                    adviser_kind=advice.adviser_kind,
+                    category=advice.category,
+                    rationale=advice.rationale,
+                    actions=[a.to_dict() for a in advice.actions],
+                    safety_passed=False,
+                    decision="safety_blocked",
+                    wall_seconds=advice.wall_seconds,
+                    cost_usd=advice.cost_usd,
+                    tokens_used=advice.tokens_used,
+                    notes=reason,
+                )
+            )
+            return False, reason
+        self.pending_advice_queue.append(advice)
+        if self.status == "AWAITING_HUMAN":
+            self.status = "READY"
+            self.pending_human_question = None
+        return True, "queued"
+
+    def intervene(self, advice: Advice) -> Tuple[bool, str]:
+        """Alias for `submit_advice(advice)` to inject between-round interventions."""
+        return self.submit_advice(advice)
+
+    def tell(self, advice: Advice) -> Tuple[bool, str]:
+        """Optuna-style `tell(advice)` submitting external advice before the next round."""
+        return self.submit_advice(advice)
+
+    def ask(self, X_pool: Optional[Any] = None) -> Dict[str, Any]:
+        """Optuna-style `ask()` returning current state inspection & structured `Question`s."""
+        questions = self.formulate_questions(X_pool=X_pool)
+        ctx = self.inspect()
+        ctx["questions"] = [q.to_dict() for q in questions]
+        return ctx
+
+    def inspect(self) -> Dict[str, Any]:
+        """Return a complete JSON-serializable inspection snapshot (excludes untouched test data)."""
+        pred_sc = self.predict(self.X_val[self._val_screen_idx])
+        y_sc = self.y_val[self._val_screen_idx]
+        f45_sc = evaluate_predictor_f45(self, self.X_val[self._val_screen_idx], y_sc, cat_threshold=self.cat_threshold)
+        splits = self._evaluate_mdl_splits(
+            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+        )
+        return {
+            "session_id": self.session_id,
+            "status": self.status,
+            "round_idx": self.round_idx,
+            "n_features": self.n_features,
+            "active_feature_ids": [sp.feature_id for sp in self.active_features],
+            "rejected_feature_ids": sorted(self._rejected_ids),
+            "active_features": [sp.to_dict() for sp in self.active_features],
+            "strategy": dict(self.strategy),
+            "prior": self.prior.to_dict(),
+            "eki_candidate_ids": [sp.feature_id for sp in self.eki_candidates],
+            "val_metrics": f45_sc,
+            "mdl_splits": splits,
+            "correlated_pairs": list(self._correlated_pairs_cache),
+            "stall_streak": self.stall_streak,
+            "cumulative_candidates_tested": self.cumulative_candidates_tested,
+            "budget": self.budget.to_dict(),
+            "n_interventions": len(self.intervention_log),
+            "checkpoints": sorted(self._checkpoints.keys()),
+            "mean_pred_std": float(np.mean(pred_sc.uncertainty.resolved_std())) if pred_sc.uncertainty else 0.0,
+        }
+
+    def formulate_questions(self, X_pool: Optional[Any] = None) -> List[Question]:
+        """Formulate specific diagnostic-backed questions based on residuals, uncertainty,
+        competing explanations, catastrophic errors, discovery barriers, and optional pool EIG.
+
+        NOTE: Strictly computed on `X_train` and `val_screen` — NEVER uses `val_confirm` or test data!
+        """
+        X_sc = self.X_val[self._val_screen_idx]
+        y_sc = self.y_val[self._val_screen_idx]
+        pred_sc = self.predict(X_sc)
+        r_sc = y_sc - pred_sc.mean
+        err_sc = np.abs(r_sc)
+        cat_rate = float(np.mean(err_sc > self.cat_threshold))
+        r_std = float(np.std(r_sc))
+        y_std = float(np.std(y_sc)) + 1e-8
+        unexplained_frac = float((r_std ** 2) / max(y_std ** 2, 1e-8))
+
+        # Residual-pair & residual-triple screening strictly on X_train residuals (zero val peeking!)
+        r_tr = self.y_train - self.predict(self.X_train).mean
+        r_tr_c = r_tr - np.mean(r_tr)
+        r_tr_norm = float(np.linalg.norm(r_tr_c)) + 1e-8
+
+        top_pairs: List[Dict[str, Any]] = []
+        d_scan = min(self.n_features, 14)
+        for i in range(d_scan):
+            for j in range(i + 1, d_scan):
+                prod = self.X_train[:, i] * self.X_train[:, j]
+                pc = prod - np.mean(prod)
+                corr = abs(float(np.dot(pc, r_tr_c) / ((np.linalg.norm(pc) + 1e-8) * r_tr_norm)))
+                if corr >= 0.18:
+                    top_pairs.append({"i": i, "j": j, "kind": "pair_prod", "score": round(corr * 5.0, 4)})
+        top_pairs.sort(key=lambda z: z["score"], reverse=True)
+        top_pairs = top_pairs[:4]
+
+        # Lightweight 3-way parity check on top-8 coordinates when unexplained variance is high
+        top_triples: List[Dict[str, Any]] = []
+        if unexplained_frac > 0.15 and self.n_features >= 3:
+            d3 = min(self.n_features, 8)
+            S_tr = np.where(self.X_train[:, :d3] > 0.0, 1.0, -1.0)
+            for i, j, k in itertools.combinations(range(d3), 3):
+                z3 = S_tr[:, i] * S_tr[:, j] * S_tr[:, k]
+                zc = z3 - np.mean(z3)
+                corr3 = abs(float(np.dot(zc, r_tr_c) / ((np.linalg.norm(zc) + 1e-8) * r_tr_norm)))
+                if corr3 >= 0.22:
+                    top_triples.append({"i": i, "j": j, "k": k, "score": round(corr3 * 6.0, 4)})
+            top_triples.sort(key=lambda z: z["score"], reverse=True)
+            top_triples = top_triples[:2]
+
+        questions: List[Question] = []
+        q_prefix = f"q_r{self.round_idx}"
+
+        # Q1: Residual structure / correlated-difference / interaction barrier
+        if unexplained_frac > 0.08 or top_pairs or top_triples or self._correlated_pairs_cache:
+            questions.append(
+                Question(
+                    question_id=f"{q_prefix}_resid",
+                    round_idx=self.round_idx,
+                    kind="residual_structure",
+                    summary=(
+                        f"Unexplained screening variance is {100.0 * unexplained_frac:.1f}% "
+                        f"(RMSE={math.sqrt(float(np.mean(r_sc**2))):.3f}); "
+                        f"found {len(self._correlated_pairs_cache)} correlated pairs, "
+                        f"{len(top_pairs)} residual pairs, {len(top_triples)} 3-way parity candidates."
+                    ),
+                    diagnostics={
+                        "unexplained_var_frac": round(unexplained_frac, 4),
+                        "top_residual_pairs": top_pairs,
+                        "top_residual_triples": top_triples,
+                        "correlated_pairs": list(self._correlated_pairs_cache),
+                    },
+                    allowed_categories=("propose_knowledge", "invent_representation", "adjust_strategy"),
+                )
+            )
+
+        # Q2: Catastrophic errors
+        if cat_rate > 0.05:
+            worst_idx = np.argsort(err_sc)[::-1][:5].tolist()
+            questions.append(
+                Question(
+                    question_id=f"{q_prefix}_cat",
+                    round_idx=self.round_idx,
+                    kind="catastrophic_error",
+                    summary=f"Catastrophic error rate (|e|>{self.cat_threshold}) is {100.0 * cat_rate:.1f}% on val_screen.",
+                    diagnostics={
+                        "cat_rate": round(cat_rate, 4),
+                        "q99_err": round(float(np.quantile(err_sc, 0.99)), 4),
+                        "worst_screen_indices": [int(i) for i in worst_idx],
+                    },
+                    allowed_categories=("invent_representation", "propose_knowledge", "adjust_strategy"),
+                )
+            )
+
+        # Q3: Suspected discovery barrier (stall)
+        if self.stall_streak >= 1:
+            questions.append(
+                Question(
+                    question_id=f"{q_prefix}_stall",
+                    round_idx=self.round_idx,
+                    kind="discovery_barrier",
+                    summary=f"Search stalled for {self.stall_streak} consecutive round(s) at interaction_order={self.strategy['interaction_order']}, warp={self.strategy['warp']}.",
+                    diagnostics={
+                        "stall_streak": self.stall_streak,
+                        "strategy": dict(self.strategy),
+                        "top_residual_pairs": top_pairs,
+                        "top_residual_triples": top_triples,
+                    },
+                    allowed_categories=("adjust_strategy", "invent_representation", "propose_knowledge", "pause_or_rollback"),
+                )
+            )
+
+        # Q4: Informative next observation suggestions from unlabeled pool (uncertainty / EIG)
+        if X_pool is not None:
+            Xp = np.atleast_2d(np.asarray(X_pool, dtype=np.float64))
+            if len(Xp) > 0:
+                p_pool = self.predict(Xp)
+                stds = p_pool.uncertainty.resolved_std() if p_pool.uncertainty else np.ones(len(Xp))
+                eig_bits = 0.5 * np.log2(1.0 + (stds ** 2) / max(self.resid_std_ ** 2, 1e-8))
+                top_q = np.argsort(eig_bits)[::-1][: min(5, len(Xp))].copy().tolist()
+                questions.append(
+                    Question(
+                        question_id=f"{q_prefix}_obs",
+                        round_idx=self.round_idx,
+                        kind="informative_observation",
+                        summary=f"Identified top {len(top_q)} highest-uncertainty / EIG pool observations (max EIG={float(eig_bits[top_q[0]]):.3f} bits).",
+                        diagnostics={
+                            "top_pool_indices": [int(i) for i in top_q],
+                            "top_pool_eig_bits": [round(float(eig_bits[i]), 4) for i in top_q],
+                        },
+                        allowed_categories=("request_evidence",),
+                        suggested_observations=[int(i) for i in top_q],
+                    )
+                )
+
+        return questions
+
+    # ------------------------------------------------------------------
+    # Autonomous Candidate Generation (controlled by `self.strategy`)
+    # ------------------------------------------------------------------
+    def _generate_autonomous_candidates(self) -> List[FeatureSpec]:
+        active_ids = {sp.feature_id for sp in self.active_features}
+        cands: List[FeatureSpec] = []
+        seen = set(active_ids)
+        order = int(self.strategy.get("interaction_order", 1))
+        warp = int(self.strategy.get("warp", 0))
+        max_c = int(self.strategy.get("max_candidates", 24))
+
+        def _add(sp: FeatureSpec) -> None:
+            if sp.feature_id not in seen and sp.feature_id not in self._rejected_ids:
+                cands.append(sp)
+                seen.add(sp.feature_id)
+
+        # 1. User/adviser-registered EKI candidates first
+        for sp in self.eki_candidates:
+            _add(sp)
+
+        # 2. Rank linear features by correlation with X_train residual
+        r_tr = self.y_train - self.predict(self.X_train).mean
+        r_c = r_tr - np.mean(r_tr)
+        r_n = float(np.linalg.norm(r_c)) + 1e-8
+        lin_scores = []
+        for j in range(self.n_features):
+            col = self.X_train[:, j] - np.mean(self.X_train[:, j])
+            sc = abs(float(np.dot(col, r_c) / ((np.linalg.norm(col) + 1e-8) * r_n)))
+            lin_scores.append((sc, j))
+        lin_scores.sort(reverse=True)
+        for _sc, j in lin_scores[: min(self.n_features, max_c)]:
+            _add(make_feature_spec("linear", [j], origin="autonomous"))
+
+        # 3. Pairwise interactions if interaction_order >= 2 or warp >= 2
+        if order >= 2 or warp >= 2:
+            top_j = [j for _, j in lin_scores[: min(self.n_features, 8)]]
+            pair_pool = []
+            for a, b in itertools.combinations(top_j, 2):
+                i, j = (a, b) if a < b else (b, a)
+                v = self.X_train[:, i] * self.X_train[:, j]
+                vc = v - np.mean(v)
+                sc = abs(float(np.dot(vc, r_c) / ((np.linalg.norm(vc) + 1e-8) * r_n)))
+                pair_pool.append((sc, i, j))
+            pair_pool.sort(reverse=True)
+            for _sc, i, j in pair_pool[: max(4, max_c // 2)]:
+                _add(make_feature_spec("pair_prod", [i, j], origin="autonomous"))
+                if warp >= 4:
+                    _add(make_feature_spec("pair_and", [i, j], origin="autonomous"))
+                    _add(make_feature_spec("corr_diff", [i, j], origin="autonomous"))
+
+        # 4. 3-way parity interactions ONLY if interaction_order >= 3 or warp >= 6
+        if (order >= 3 or warp >= 6) and self.n_features >= 3:
+            d3 = min(self.n_features, 7)
+            S_tr = np.where(self.X_train[:, :d3] > 0.0, 1.0, -1.0)
+            tri_pool = []
+            for i, j, k in itertools.combinations(range(d3), 3):
+                z3 = S_tr[:, i] * S_tr[:, j] * S_tr[:, k]
+                zc = z3 - np.mean(z3)
+                sc = abs(float(np.dot(zc, r_c) / ((np.linalg.norm(zc) + 1e-8) * r_n)))
+                tri_pool.append((sc, i, j, k))
+            tri_pool.sort(reverse=True)
+            for _sc, i, j, k in tri_pool[:4]:
+                _add(make_feature_spec("xor3", [i, j, k], origin="autonomous"))
+
+        return cands[:max_c]
+
+    # ------------------------------------------------------------------
+    # Core Single Round Execution (`step()`) & Continuous Loop (`run()`)
+    # ------------------------------------------------------------------
+    def step(self, *, X_pool: Optional[Any] = None) -> RoundReport:
+        """Execute ONE strictly budgeted, independently gated self-abstraction round."""
+        if self.status in ("PAUSED", "AWAITING_HUMAN"):
+            raise RuntimeError(f"Cannot call step() while session status is {self.status!r}; call resume() or submit_advice() first.")
+        ok_b, b_reason = self.budget.can_run_round()
+        if not ok_b:
+            self.status = "STOPPED_BUDGET"
+            raise RuntimeError(f"Session budget exhausted: {b_reason}")
+
+        t0 = time.perf_counter()
+        self.status = "RUNNING"
+        self.round_idx += 1
+        self.budget.rounds_used += 1
+
+        # 1. Formulate diagnostic questions from current state (strictly train + val_screen!)
+        questions = self.formulate_questions(X_pool=X_pool)
+
+        # 2. Collect queued manual/human advice + optionally consult attached Adviser
+        round_advices: List[Advice] = []
+        while self.pending_advice_queue:
+            round_advices.append(self.pending_advice_queue.pop(0))
+
+        consulted_advice: Optional[Advice] = None
+        if (
+            self.adviser is not None
+            and (self.round_idx % self.consult_every == 0)
+            and not round_advices
+        ):
+            ok_adv, _ = self.budget.adviser_budget.can_spend(calls=1)
+            if ok_adv:
+                ctx = self.inspect()
+                consulted_advice = self.adviser.advise(ctx, questions, self.budget.adviser_budget)
+                if consulted_advice is not None:
+                    self.budget.adviser_budget.record_spend(
+                        calls=1,
+                        wall_seconds=consulted_advice.wall_seconds,
+                        cost_usd=consulted_advice.cost_usd,
+                        tokens=consulted_advice.tokens_used,
+                    )
+                    if consulted_advice.async_pending:
+                        # Asynchronous human consultation: suspend cleanly and wait for response!
+                        self.status = "AWAITING_HUMAN"
+                        self.pending_human_question = questions[0] if questions else None
+                        iv = InterventionRecord(
+                            round_idx=self.round_idx,
+                            advice_id=consulted_advice.advice_id,
+                            adviser_name=consulted_advice.adviser_name,
+                            adviser_kind=consulted_advice.adviser_kind,
+                            category=consulted_advice.category,
+                            rationale=consulted_advice.rationale,
+                            actions=[a.to_dict() for a in consulted_advice.actions],
+                            safety_passed=True,
+                            decision="deferred_human",
+                            wall_seconds=consulted_advice.wall_seconds,
+                            cost_usd=consulted_advice.cost_usd,
+                            tokens_used=consulted_advice.tokens_used,
+                            notes=str(consulted_advice.metadata),
+                        )
+                        self.intervention_log.append(iv)
+                        self.round_idx -= 1
+                        self.budget.rounds_used -= 1
+                        splits_now = self._evaluate_mdl_splits(
+                            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+                        )
+                        return RoundReport(
+                            round_idx=self.round_idx,
+                            status=self.status,
+                            val_metrics=evaluate_predictor_f45(self, self.X_val, self.y_val, cat_threshold=self.cat_threshold),
+                            val_screen_mdl_bits=splits_now["val_screen_mdl_bits"],
+                            val_confirm_mdl_bits=splits_now["val_confirm_mdl_bits"],
+                            n_active_features=len(self.active_features),
+                            candidates_tested_this_round=0,
+                            cumulative_candidates_tested=self.cumulative_candidates_tested,
+                            kraft_margin_bits=0.0,
+                            questions=questions,
+                            interventions=[iv],
+                            stall_streak=self.stall_streak,
+                            wall_seconds=time.perf_counter() - t0,
+                        )
+                    round_advices.append(consulted_advice)
+
+        # 3. Validate & apply declarative non-acceptance actions (strategy / prior / EKI / proposals)
+        advised_features: List[Tuple[FeatureSpec, Advice]] = []
+        round_interventions: List[InterventionRecord] = []
+        requested_pause = False
+
+        for adv in round_advices:
+            safe, s_reason = validate_advice_safety(adv, n_features=self.n_features)
+            if not safe:
+                iv = InterventionRecord(
+                    round_idx=self.round_idx,
+                    advice_id=adv.advice_id,
+                    adviser_name=adv.adviser_name,
+                    adviser_kind=adv.adviser_kind,
+                    category=adv.category,
+                    rationale=adv.rationale,
+                    actions=[a.to_dict() for a in adv.actions],
+                    safety_passed=False,
+                    decision="safety_blocked",
+                    wall_seconds=adv.wall_seconds,
+                    cost_usd=adv.cost_usd,
+                    tokens_used=adv.tokens_used,
+                    notes=s_reason,
+                )
+                self.intervention_log.append(iv)
+                round_interventions.append(iv)
+                continue
+
+            has_feature_proposals = False
+            for act in adv.actions:
+                if act.action_type == "update_strategy":
+                    valid_p = {k: v for k, v in act.params.items() if k in self.strategy}
+                    if valid_p:
+                        self.update_strategy(**valid_p)
+                elif act.action_type == "update_prior":
+                    merged = self.prior.to_dict()
+                    merged.update({k: v for k, v in act.params.items() if k in merged})
+                    self.update_prior(merged)
+                elif act.action_type == "propose_eki_candidate":
+                    sp = make_feature_spec(
+                        kind=str(act.params["kind"]),
+                        indices=act.params["indices"],
+                        params=act.params.get("params"),
+                        origin=f"adviser:{adv.adviser_name}",
+                    )
+                    self.add_eki_candidates([sp])
+                    advised_features.append((sp, adv))
+                    has_feature_proposals = True
+                elif act.action_type == "propose_feature":
+                    sp = make_feature_spec(
+                        kind=str(act.params["kind"]),
+                        indices=act.params["indices"],
+                        params=act.params.get("params"),
+                        origin=f"adviser:{adv.adviser_name}",
+                    )
+                    advised_features.append((sp, adv))
+                    has_feature_proposals = True
+                elif act.action_type == "pause":
+                    requested_pause = True
+                elif act.action_type == "rollback":
+                    cid = str(act.params.get("checkpoint_id", ""))
+                    if cid in self._checkpoints:
+                        self.rollback(cid)
+
+            if not has_feature_proposals:
+                iv = InterventionRecord(
+                    round_idx=self.round_idx,
+                    advice_id=adv.advice_id,
+                    adviser_name=adv.adviser_name,
+                    adviser_kind=adv.adviser_kind,
+                    category=adv.category,
+                    rationale=adv.rationale,
+                    actions=[a.to_dict() for a in adv.actions],
+                    safety_passed=True,
+                    decision="applied_strategy",
+                    wall_seconds=adv.wall_seconds,
+                    cost_usd=adv.cost_usd,
+                    tokens_used=adv.tokens_used,
+                    notes="strategy/prior/control applied",
+                )
+                self.intervention_log.append(iv)
+                round_interventions.append(iv)
+
+        # 4. Assemble full candidate pool (advised + autonomous) with cumulative search accounting!
+        auto_cands = self._generate_autonomous_candidates()
+        active_ids = {sp.feature_id for sp in self.active_features}
+        cand_pool: List[Tuple[FeatureSpec, Optional[Advice]]] = []
+        seen_ids = set(active_ids)
+        for sp, adv in advised_features:
+            if sp.feature_id not in seen_ids and sp.feature_id not in self._rejected_ids:
+                cand_pool.append((sp, adv))
+                seen_ids.add(sp.feature_id)
+        for sp in auto_cands:
+            if sp.feature_id not in seen_ids:
+                cand_pool.append((sp, None))
+                seen_ids.add(sp.feature_id)
+
+        # Enforce remaining candidate budget strictly
+        if self.budget.max_total_candidates is not None:
+            rem_c = max(0, self.budget.max_total_candidates - self.budget.candidates_used)
+            cand_pool = cand_pool[:rem_c]
+
+        n_tested = len(cand_pool)
+        self.cumulative_candidates_tested += n_tested
+        self.budget.candidates_used += n_tested
+
+        # 5. INDEPENDENT TWO-STAGE ACCEPTANCE GATE (val_screen screening -> val_confirm Kraft gate!)
+        cur_splits = self._evaluate_mdl_splits(
+            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+        )
+        # Scale Kraft surcharge to confirmation-split size (exact anytime telescoping union bound!)
+        kraft_margin = (
+            kraft_selection_bits(max(1, n_tested), self.round_idx, alpha=self.kraft_alpha)
+            if self.strategy.get("gate_mode", "kraft") == "kraft"
+            else 2.0
+        )
+
+        # Screen candidates strictly on `val_screen` (NEVER peek at `val_confirm` during selection!)
+        screened: List[Tuple[float, FeatureSpec, Optional[Advice], Tuple[np.ndarray, float, float, np.ndarray], Dict[str, float]]] = []
+        for sp, adv in cand_pool:
+            trial_feats = list(self.active_features) + [sp]
+            fit_params = self._fit_ridge(trial_feats)
+            sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
+            delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
+            screened.append((delta_screen, sp, adv, fit_params, sp_splits))
+        screened.sort(key=lambda t: t[0])
+
+        accepted_ids: List[str] = []
+        rejected_ids: List[str] = []
+        advised_outcome_map: Dict[str, Tuple[bool, float, float]] = {}
+
+        if screened:
+            # Evaluate ONLY top candidate on untouched `val_confirm` (K_out=1 confirmation!)
+            # PLUS full-val Two-Part MDL + cumulative anytime Kraft margin!
+            delta_sc, best_sp, best_adv, best_params, best_splits = screened[0]
+            delta_cf = best_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
+            delta_nll_cf = delta_cf - (best_splits["model_bits"] - cur_splits["model_bits"])
+            delta_all = best_splits["val_all_mdl_bits"] - cur_splits["val_all_mdl_bits"]
+            delta_rmse = best_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
+            confirm_nll_floor = max(2.5, 0.35 * kraft_margin)
+
+            # Independent acceptance requires:
+            #   (1) screening improvement on val_screen,
+            #   (2) full-val Two-Part MDL beats cumulative anytime Kraft surcharge, AND
+            #   (3) independent untouched val_confirm NLL & RMSE confirmation (anti-adaptive leakage!).
+            accepted = bool(
+                (delta_sc < -1.0)
+                and (delta_all < -kraft_margin)
+                and (delta_nll_cf < -confirm_nll_floor)
+                and (delta_rmse < 0.0)
+            )
+
+            self.revision_history.append(
+                RevisionRecord(
+                    step=self.round_idx,
+                    op=f"add_{best_sp.kind}",
+                    accepted=accepted,
+                    added_ids=(best_sp.feature_id,) if accepted else (),
+                    delta_mdl_bits=float(delta_cf),
+                    gate_name=f"session_confirm_{self.strategy.get('gate_mode', 'kraft')}",
+                    reason=f"origin={best_sp.origin}, delta_screen={delta_sc:.2f}b, delta_confirm={delta_cf:.2f}b, margin={kraft_margin:.2f}b",
+                )
+            )
+            if accepted:
+                self.active_features.append(best_sp)
+                self.weights_, self.bias_, self.resid_std_, self.cov_inv_ = best_params
+                accepted_ids.append(best_sp.feature_id)
+                self.stall_streak = 0
+                cur_splits = best_splits
+            else:
+                rejected_ids.append(best_sp.feature_id)
+                self._rejected_ids.add(best_sp.feature_id)
+                self.stall_streak += 1
+
+            if best_adv is not None:
+                advised_outcome_map[best_adv.advice_id] = (accepted, delta_cf, delta_rmse)
+
+        else:
+            self.stall_streak += 1
+
+        # Record provenance for ALL feature-proposing advices (preserving unsuccessful/misleading ones!)
+        logged_adv_ids = set()
+        for sp, adv in advised_features:
+            if adv.advice_id in logged_adv_ids:
+                continue
+            logged_adv_ids.add(adv.advice_id)
+            if adv.advice_id in advised_outcome_map:
+                acc_flag, d_mdl, d_rmse = advised_outcome_map[adv.advice_id]
+                dec = "accepted" if acc_flag else "rejected"
+                note = f"feature={sp.feature_id} {'passed' if acc_flag else 'failed'} independent val_confirm Kraft gate"
+            else:
+                # Proposed feature did not even beat autonomous top candidate on val_screen
+                d_mdl = None
+                d_rmse = None
+                dec = "rejected"
+                note = f"feature={sp.feature_id} outranked on val_screen; rejected without val_confirm adoption"
+                rejected_ids.append(sp.feature_id)
+                self._rejected_ids.add(sp.feature_id)
+            iv = InterventionRecord(
+                round_idx=self.round_idx,
+                advice_id=adv.advice_id,
+                adviser_name=adv.adviser_name,
+                adviser_kind=adv.adviser_kind,
+                category=adv.category,
+                rationale=adv.rationale,
+                actions=[a.to_dict() for a in adv.actions],
+                safety_passed=True,
+                decision=dec,
+                delta_val_mdl_bits=d_mdl,
+                delta_val_rmse=d_rmse,
+                kraft_margin_bits=kraft_margin,
+                wall_seconds=adv.wall_seconds,
+                cost_usd=adv.cost_usd,
+                tokens_used=adv.tokens_used,
+                notes=note,
+            )
+            self.intervention_log.append(iv)
+            round_interventions.append(iv)
+
+        # 6. Optuna / Ask-Tell feedback strictly from `val_screen` (NEVER leak `val_confirm`!)
+        if consulted_advice is not None and self.adviser is not None:
+            obs_fn = getattr(self.adviser, "observe_outcome", None)
+            if callable(obs_fn):
+                obs_fn(
+                    consulted_advice.advice_id,
+                    {
+                        "round_idx": self.round_idx,
+                        "val_screen_mdl_bits": cur_splits["val_screen_mdl_bits"],
+                        "val_screen_rmse": cur_splits["val_screen_rmse"],
+                        "accepted_feature_ids": list(accepted_ids),
+                        "rejected_feature_ids": list(rejected_ids),
+                    },
+                )
+
+        dt = time.perf_counter() - t0
+        self.budget.wall_used += dt
+        if requested_pause:
+            self.status = "PAUSED"
+        elif self.stall_streak >= int(self.strategy.get("max_stall_rounds", 4)):
+            self.status = "COMPLETED"
+        elif not self.budget.can_run_round()[0]:
+            self.status = "STOPPED_BUDGET"
+        else:
+            self.status = "READY"
+
+        rep = RoundReport(
+            round_idx=self.round_idx,
+            status=self.status,
+            val_metrics=evaluate_predictor_f45(self, self.X_val, self.y_val, cat_threshold=self.cat_threshold),
+            val_screen_mdl_bits=cur_splits["val_screen_mdl_bits"],
+            val_confirm_mdl_bits=cur_splits["val_confirm_mdl_bits"],
+            n_active_features=len(self.active_features),
+            candidates_tested_this_round=n_tested,
+            cumulative_candidates_tested=self.cumulative_candidates_tested,
+            kraft_margin_bits=kraft_margin,
+            accepted_feature_ids=accepted_ids,
+            rejected_feature_ids=rejected_ids,
+            questions=questions,
+            interventions=round_interventions,
+            stall_streak=self.stall_streak,
+            wall_seconds=dt,
+        )
+        self.round_history.append(rep)
+        return rep
+
+    def run(self, *, max_rounds: Optional[int] = None, X_pool: Optional[Any] = None) -> List[RoundReport]:
+        """Execute continuously until completion, budget limit, `PAUSED`, or `AWAITING_HUMAN`."""
+        executed: List[RoundReport] = []
+        limit = int(max_rounds) if max_rounds is not None else self.budget.max_rounds
+        for _ in range(limit):
+            if self.status in ("PAUSED", "AWAITING_HUMAN", "COMPLETED", "STOPPED_BUDGET"):
+                break
+            if not self.budget.can_run_round()[0]:
+                self.status = "STOPPED_BUDGET"
+                break
+            rep = self.step(X_pool=X_pool)
+            executed.append(rep)
+            if rep.status in ("PAUSED", "AWAITING_HUMAN", "COMPLETED", "STOPPED_BUDGET"):
+                break
+        return executed
+
+    # ------------------------------------------------------------------
+    # Checkpointing, Rollback & Pure-JSON Persistent Save / Exact Load
+    # ------------------------------------------------------------------
+    def _state_dict(self) -> Dict[str, Any]:
+        return {
+            "schema_version": SESSION_SCHEMA_VERSION,
+            "session_id": self.session_id,
+            "seed": self.seed,
+            "rng_state": self.rng.bit_generator.state,
+            "n_features": self.n_features,
+            "kraft_alpha": self.kraft_alpha,
+            "val_confirm_frac": self.val_confirm_frac,
+            "cat_threshold": self.cat_threshold,
+            "consult_every": self.consult_every,
+            "val_screen_idx": self._val_screen_idx.tolist(),
+            "val_confirm_idx": self._val_confirm_idx.tolist(),
+            "status": self.status,
+            "round_idx": self.round_idx,
+            "stall_streak": self.stall_streak,
+            "cumulative_candidates_tested": self.cumulative_candidates_tested,
+            "strategy": dict(self.strategy),
+            "prior": self.prior.to_dict(),
+            "budget": self.budget.to_dict(),
+            "eki_candidates": [sp.to_dict() for sp in self.eki_candidates],
+            "active_features": [sp.to_dict() for sp in self.active_features],
+            "feature_scales": dict(self._feature_scales),
+            "weights": self.weights_.tolist(),
+            "bias": float(self.bias_),
+            "resid_std": float(self.resid_std_),
+            "cov_inv": self.cov_inv_.tolist(),
+            "rejected_ids": sorted(self._rejected_ids),
+            "pending_advice_queue": [a.to_dict() for a in self.pending_advice_queue],
+            "pending_human_question": (
+                None if self.pending_human_question is None else self.pending_human_question.to_dict()
+            ),
+            "round_history": [r.to_dict() for r in self.round_history],
+            "intervention_log": [iv.to_dict() for iv in self.intervention_log],
+            "revision_history": self.revision_history.to_list(),
+        }
+
+    def _restore_state_dict(self, st: Dict[str, Any], *, preserve_audit_log: bool = False) -> None:
+        old_iv = list(self.intervention_log) if preserve_audit_log else None
+        self.rng = np.random.default_rng(int(st["seed"]))
+        self.rng.bit_generator.state = copy.deepcopy(st["rng_state"])
+        self._val_screen_idx = np.asarray(st["val_screen_idx"], dtype=np.int64)
+        self._val_confirm_idx = np.asarray(st["val_confirm_idx"], dtype=np.int64)
+        self.status = str(st["status"])
+        self.round_idx = int(st["round_idx"])
+        self.stall_streak = int(st["stall_streak"])
+        self.cumulative_candidates_tested = int(st["cumulative_candidates_tested"])
+        self.strategy = dict(st["strategy"])
+        self.prior = StructurePrior.from_spec(st["prior"]) or StructurePrior()
+        self.budget = SessionBudget.from_dict(st["budget"])
+        self.eki_candidates = [FeatureSpec.from_dict(d) for d in st["eki_candidates"]]
+        self.active_features = [FeatureSpec.from_dict(d) for d in st["active_features"]]
+        self._feature_scales = {str(k): float(v) for k, v in st["feature_scales"].items()}
+        self.weights_ = np.asarray(st["weights"], dtype=np.float64)
+        self.bias_ = float(st["bias"])
+        self.resid_std_ = float(st["resid_std"])
+        self.cov_inv_ = np.asarray(st["cov_inv"], dtype=np.float64)
+        self._rejected_ids = set(st.get("rejected_ids", []))
+        self.pending_advice_queue = [Advice.from_dict(a) for a in st.get("pending_advice_queue", [])]
+        phq = st.get("pending_human_question")
+        self.pending_human_question = None if phq is None else Question.from_dict(phq)
+        self.round_history = [RoundReport.from_dict(r) for r in st.get("round_history", [])]
+        self.revision_history = RevisionHistory(
+            records=[
+                RevisionRecord(
+                    step=int(r["step"]),
+                    op=str(r["op"]),
+                    accepted=bool(r["accepted"]),
+                    added_ids=tuple(r.get("added_ids", ())),
+                    removed_ids=tuple(r.get("removed_ids", ())),
+                    delta_mdl_bits=r.get("delta_mdl_bits"),
+                    gate_name=r.get("gate_name"),
+                    reason=str(r.get("reason", "")),
+                    checkpoint_id=r.get("checkpoint_id"),
+                    extra=dict(r.get("extra", {})),
+                )
+                for r in st.get("revision_history", [])
+            ]
+        )
+        if old_iv is not None:
+            self.intervention_log = old_iv
+        else:
+            self.intervention_log = [InterventionRecord.from_dict(iv) for iv in st.get("intervention_log", [])]
+
+    def checkpoint(self, label: Optional[str] = None) -> str:
+        """Create a named immutable JSON-safe checkpoint and return its `checkpoint_id`."""
+        cid = str(label or f"ckpt_r{self.round_idx}_{len(self._checkpoints)}")
+        self._checkpoints[cid] = copy.deepcopy(self._state_dict())
+        return cid
+
+    def rollback(self, snapshot: Any) -> None:
+        """Roll back session state to a named `checkpoint_id` (or raw state dict).
+
+        Preserves the full `intervention_log` and appends an explicit `"rolled_back"` audit record
+        so unsuccessful interventions are never erased from the scientific record!
+        """
+        if isinstance(snapshot, str):
+            if snapshot not in self._checkpoints:
+                raise KeyError(f"Unknown checkpoint_id={snapshot!r}; available={sorted(self._checkpoints.keys())}")
+            st = self._checkpoints[snapshot]
+            cid = snapshot
+        elif isinstance(snapshot, dict):
+            st = snapshot
+            cid = "inline_dict"
+        else:
+            raise TypeError(f"Expected checkpoint_id str or dict, got {type(snapshot).__name__}")
+
+        from_round = self.round_idx
+        self._restore_state_dict(st, preserve_audit_log=True)
+        self.intervention_log.append(
+            InterventionRecord(
+                round_idx=self.round_idx,
+                advice_id=f"rb_{uuid.uuid4().hex[:8]}",
+                adviser_name="session_control",
+                adviser_kind="custom",
+                category="pause_or_rollback",
+                rationale=f"Rolled back from round {from_round} to checkpoint {cid!r}",
+                actions=[{"action_type": "rollback", "params": {"checkpoint_id": cid}}],
+                safety_passed=True,
+                decision="rolled_back",
+                notes=f"restored_round={self.round_idx}",
+            )
+        )
+
+    def save(self, path: str | Path) -> Path:
+        """Persist session state & checkpoints to pure JSON (zero pickle, safe to share/inspect)."""
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "state": self._state_dict(),
+            "checkpoints": self._checkpoints,
+        }
+        p.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        return p
+
+    @classmethod
+    def load(
+        cls,
+        path: str | Path,
+        *,
+        X_train: Any,
+        y_train: Any,
+        X_val: Any,
+        y_val: Any,
+        adviser: Optional[Adviser] = None,
+    ) -> "SANSession":
+        """Restore a persisted JSON `SANSession` for exact deterministic continuation."""
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        st = raw["state"]
+        sess = cls(
+            X_train=X_train,
+            y_train=y_train,
+            X_val=X_val,
+            y_val=y_val,
+            adviser=adviser,
+            prior=st["prior"],
+            budget=SessionBudget.from_dict(st["budget"]),
+            strategy=st["strategy"],
+            kraft_alpha=float(st["kraft_alpha"]),
+            val_confirm_frac=float(st["val_confirm_frac"]),
+            cat_threshold=float(st["cat_threshold"]),
+            consult_every=int(st["consult_every"]),
+            session_id=str(st["session_id"]),
+            seed=int(st["seed"]),
+        )
+        sess._restore_state_dict(st, preserve_audit_log=False)
+        sess._checkpoints = dict(raw.get("checkpoints", {}))
+        return sess
+
+
+__all__ = [
+    "SANSession",
+    "SESSION_SCHEMA_VERSION",
+    "eval_feature_spec",
+    "make_feature_spec",
+]

@@ -40,6 +40,13 @@ Layer 2: Independently Usable Specialists (lazy-loaded; zero forced cross-import
          ├── san.autoseed   : Thin optional bridge to independently installable `autoseed_graph`
          │                    ├── LayerCakeAbstractor (Predictor + Learner + HasRules)
          │                    └── AutoseedMotifProposer (FeatureProposer for kmer_nd & fastmotifs)
+         ├── san.advisers   : Optional common Adviser protocol (stdlib + NumPy; optional optuna/ortools)
+         │                    ├── AlgorithmicAdviser, OptunaStrategyAdviser (ask/tell), CPSATCombinatorialAdviser
+         │                    ├── LLMAdviser (MockLLMProvider + pure-stdlib OpenAICompatibleHTTPProvider)
+         │                    └── HumanAdviser (async suspend/resume JSON exchange), CompositeAdviser
+         ├── san.session    : Optional persistent, steerable multi-round SANSession (pure JSON; zero pickle)
+         │                    └── step/run, ask/tell, formulate_questions, pause/resume, checkpoint/rollback,
+         │                        anti-adaptive val_screen/val_confirm cumulative Kraft gating
          └── san.eval       : Paradigm-neutral evaluation
                               ├── evaluate_predictor_f45 & evaluate_generator
                               ├── evaluate_online_causal (enforces predict_one before observe/revise)
@@ -108,4 +115,7 @@ This branch (`unified-self-abstractor-api`) does **not** take ownership of ongoi
 3. **Syncing Future Upstream Changes:**
    - Because `inference_self_abstraction/{itsa_engine,dynamic_reversible_itsa}.py` and `adversarial_self_abstractor/proposer_router.py` were reconciled from sibling branches, future upstream updates should either sync through `san.core` contracts or be merged explicitly before `main` consolidation.
 4. **Independent Review Required Before `main` Merge:**
-   - All changes live strictly on `unified-self-abstractor-api`; `main` has not been modified. Submit `ARCHITECTURE.md`, `san/`, and `tests/test_san_architecture.py` for independent review prior to any consolidation into `main`.
+   - All changes live strictly on `unified-self-abstractor-api`; `main` has not been modified. Submit `ARCHITECTURE.md`, `san/`, `SAN_SESSION_VALIDATION_REPORT.md`, and `tests/` for independent review prior to any consolidation into `main`.
+5. **Interactive Multi-Round Session & Adviser Infrastructure (`san.session` + `san.advisers`):**
+   - `SANSession` owns persistent multi-round orchestration, cumulative search accounting, anti-adaptive `val_screen`/`val_confirm` splitting, safe declarative advice validation (`validate_advice_safety`), checkpoint/rollback, and JSON-only persistence (`save`/`load`).
+   - Specialist adviser algorithms (domain-specific LLM prompt policies, specialized CP-SAT formulations, or advanced Bayesian optimizers) belong in separate research threads implementing the common `san.advisers.Adviser` protocol. See [`SAN_SESSION_VALIDATION_REPORT.md`](SAN_SESSION_VALIDATION_REPORT.md).

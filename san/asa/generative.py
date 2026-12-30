@@ -277,10 +277,19 @@ class GenerativeASA:
         return DescriptionLength(struct_bits=float(m.model_bits()), data_nll_bits=nll)
 
     def checkpoint(self) -> Any:
-        return copy.deepcopy(self.model_)
+        return (
+            copy.deepcopy(self.model_),
+            copy.deepcopy(self.ase_result_),
+            copy.deepcopy(self.hybrid_info_),
+            list(self.revision_history_.records),
+        )
 
     def rollback(self, snapshot: Any) -> None:
-        self.model_ = copy.deepcopy(snapshot)
+        m, res, hyb, hist = snapshot
+        self.model_ = copy.deepcopy(m)
+        self.ase_result_ = copy.deepcopy(res)
+        self.hybrid_info_ = copy.deepcopy(hyb)
+        self.revision_history_ = RevisionHistory(records=list(hist))
 
 
 class FeatureKeeperASA:

@@ -257,11 +257,12 @@ class DynamicReversibleITSA:
             int(self._seen_events),
             counters,
             list(self.revision_history.records),
+            [(np.array(x, dtype=np.float64, copy=True), float(y)) for x, y in self._pending_obs],
         )
 
     def rollback(self, snapshot: Any) -> None:
         (
-            act, dorm, vs, wx, wy, wb, t_ep, b_cusum, last_inv, evs, seen, counters, rev_recs
+            act, dorm, vs, wx, wy, wb, t_ep, b_cusum, last_inv, evs, seen, counters, rev_recs, pend
         ) = snapshot
         e = self._engine
         e.active_mechs = copy.deepcopy(act)
@@ -278,7 +279,7 @@ class DynamicReversibleITSA:
             setattr(e, k, int(v))
         self._seen_events = int(seen)
         self.revision_history = RevisionHistory(records=list(rev_recs))
-        self._pending_obs.clear()
+        self._pending_obs = [(np.array(x, dtype=np.float64, copy=True), float(y)) for x, y in pend]
 
 
 __all__ = ["DynamicReversibleITSA"]
