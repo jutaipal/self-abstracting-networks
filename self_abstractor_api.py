@@ -37,6 +37,12 @@ from adversarial_self_abstractor.feature_keeper import (
     measure_positional_coupling,
 )
 from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor, kraft_warp_margin_bits
+from self_abstractor_theory_primitives import (
+    CoveringNetKraftGate,
+    SpectralRLCTPhaseSwitch,
+    UniversalVilleSwitch,
+    conformal_hypersphere_denoise,
+)
 from adversarial_self_extraction.core.interfaces import DomainAdapter, GenerativeModel, Rule
 from adversarial_self_extraction.core.lifecycle import (
     effective_candidate_rank,
@@ -1384,9 +1390,13 @@ __all__ = [
     "VALID_NULL_STRATEGIES",
     "VALID_STAGES",
     "VALID_WARP_TYPES",
+    "CoveringNetKraftGate",
+    "SpectralRLCTPhaseSwitch",
+    "UniversalVilleSwitch",
     "WARP_SCALE_TABLE",
     "ZeroLabelCollisionRouter",
     "compress_feature_hypersphere",
+    "conformal_hypersphere_denoise",
     "effective_candidate_rank",
     "estimate_spectral_deff",
     "hypersphere_denoise_1edit",
