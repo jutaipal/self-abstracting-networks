@@ -1,0 +1,550 @@
+{
+  "runtime_sec": 23.2,
+  "multiclass_19guitarists_cv": {
+    "dense_lr": {
+      "macro_auc": 0.7599,
+      "top1": 0.3447,
+      "top3": 0.5194,
+      "cat70": 0.0534,
+      "mean_k": 210.0
+    },
+    "lc_v018_pooled_mc": {
+      "macro_auc": 0.5909,
+      "top1": 0.1214,
+      "top3": 0.2816,
+      "cat70": 0.0,
+      "mean_k": 2.8
+    },
+    "lc_v018_pooled_mc_loo": {
+      "macro_auc": 0.5909,
+      "top1": 0.1214,
+      "top3": 0.2816,
+      "cat70": 0.0,
+      "mean_k": 2.8
+    }
+  },
+  "per_artist_lc_v018_auc": {
+    "Alexi_Laiho_COB": {
+      "n": 14,
+      "auc": 0.655
+    },
+    "BB_King": {
+      "n": 4,
+      "auc": 0.531
+    },
+    "Bob_Marley": {
+      "n": 15,
+      "auc": 0.647
+    },
+    "Carlos_Santana": {
+      "n": 12,
+      "auc": 0.59
+    },
+    "David_Gilmour": {
+      "n": 14,
+      "auc": 0.524
+    },
+    "Eddie_Van_Halen": {
+      "n": 13,
+      "auc": 0.501
+    },
+    "Emppu_Nightwish": {
+      "n": 14,
+      "auc": 0.613
+    },
+    "Eric_Clapton": {
+      "n": 14,
+      "auc": 0.546
+    },
+    "Gary_Moore": {
+      "n": 5,
+      "auc": 0.362
+    },
+    "Helloween_Shred": {
+      "n": 6,
+      "auc": 0.57
+    },
+    "Jimi_Hendrix": {
+      "n": 7,
+      "auc": 0.517
+    },
+    "Jimmy_Page": {
+      "n": 14,
+      "auc": 0.764
+    },
+    "Kirk_Hammett": {
+      "n": 13,
+      "auc": 0.689
+    },
+    "Mark_Knopfler": {
+      "n": 9,
+      "auc": 0.633
+    },
+    "Pat_Metheny": {
+      "n": 4,
+      "auc": 0.894
+    },
+    "Randy_Rhoads_Ozzy": {
+      "n": 17,
+      "auc": 0.554
+    },
+    "Ritchie_Blackmore": {
+      "n": 10,
+      "auc": 0.61
+    },
+    "Slash": {
+      "n": 9,
+      "auc": 0.535
+    },
+    "Tony_Iommi": {
+      "n": 12,
+      "auc": 0.492
+    }
+  },
+  "binary_g4_v018_vs_old": {
+    "moore": {
+      "old_rademacher": {
+        "auc": 0.4536,
+        "cat85": 0.0243,
+        "mean_k": 0.8
+      },
+      "v018_model_score": {
+        "auc": 0.5025,
+        "cat85": 0.0097,
+        "mean_k": 0.4
+      },
+      "v018_soft_floor": {
+        "auc": 0.6503,
+        "cat85": 0.0388,
+        "mean_k": 126.0
+      },
+      "v018_backtrack": {
+        "auc": 0.5025,
+        "cat85": 0.0097,
+        "mean_k": 0.4
+      }
+    },
+    "santana": {
+      "old_rademacher": {
+        "auc": 0.5718,
+        "cat85": 0.0825,
+        "mean_k": 3.4
+      },
+      "v018_model_score": {
+        "auc": 0.4927,
+        "cat85": 0.1117,
+        "mean_k": 0.8
+      },
+      "v018_soft_floor": {
+        "auc": 0.7116,
+        "cat85": 0.0631,
+        "mean_k": 210.0
+      },
+      "v018_backtrack": {
+        "auc": 0.4927,
+        "cat85": 0.1117,
+        "mean_k": 0.8
+      }
+    },
+    "reggae": {
+      "old_rademacher": {
+        "auc": 0.4984,
+        "cat85": 0.1117,
+        "mean_k": 0.2
+      },
+      "v018_model_score": {
+        "auc": 0.7285,
+        "cat85": 0.068,
+        "mean_k": 2.0
+      },
+      "v018_soft_floor": {
+        "auc": 0.7436,
+        "cat85": 0.068,
+        "mean_k": 168.0
+      },
+      "v018_backtrack": {
+        "auc": 0.7285,
+        "cat85": 0.068,
+        "mean_k": 2.0
+      }
+    },
+    "shredders": {
+      "old_rademacher": {
+        "auc": 0.7314,
+        "cat85": 0.0146,
+        "mean_k": 4.2
+      },
+      "v018_model_score": {
+        "auc": 0.7314,
+        "cat85": 0.0146,
+        "mean_k": 4.2
+      },
+      "v018_soft_floor": {
+        "auc": 0.8409,
+        "cat85": 0.068,
+        "mean_k": 210.0
+      },
+      "v018_backtrack": {
+        "auc": 0.7266,
+        "cat85": 0.0146,
+        "mean_k": 3.4
+      }
+    }
+  },
+  "empirical_corpus_gaps": {
+    "small_n_mean_auc": 0.575,
+    "large_n_mean_auc": 0.61,
+    "rare_artist_auc_gap": 0.036,
+    "zero_bend_midi_pct": 56.3
+  },
+  "hasa_plan": {
+    "mode": "budget_constrained_fair_competition",
+    "objective_mode": "global_d_opt",
+    "selected_strategy": "exact_finite_optimum",
+    "used_exact_solver": true,
+    "budget_usd": 120.0,
+    "total_cost_usd": 117.0,
+    "total_expected_eig_bits": 0.8793,
+    "target_variance_before": null,
+    "target_variance_after": null,
+    "n_distinct_modalities": 3,
+    "estimated_wall_days": 1.0,
+    "wave0_planned_existing_cost_usd": 117.0,
+    "wave0_planned_existing_eig_bits": 0.8793,
+    "evidence_breakdown": {
+      "assumed": 0,
+      "estimated_cross_fitted": 2,
+      "experimentally_demonstrated": 1
+    },
+    "strategy_scores": {
+      "narrow_single_source": 0.4997,
+      "exact_finite_optimum": 0.8793
+    },
+    "rejected_for_reconsideration": [
+      "guitarset_audio_f0_bends_vibrato",
+      "l3_whole_song_form_labels"
+    ],
+    "residual_axis_uncertainty_before": {
+      "representation_ceiling": 0.0,
+      "within_table_epistasis": 1.0,
+      "antisymmetry_gap": 0.05,
+      "stabilizing_blindness": 0.18,
+      "scaffold_generalization_gap": 0.6,
+      "cross_assay_transfer_gap": 0.45,
+      "buried_core_tail_risk": 1.0,
+      "missing_3d_context": 0.5631
+    },
+    "residual_axis_uncertainty_after_wave0": {
+      "representation_ceiling": 0.0,
+      "within_table_epistasis": 0.6925,
+      "antisymmetry_gap": 0.05,
+      "stabilizing_blindness": 0.1744,
+      "scaffold_generalization_gap": 0.4598,
+      "cross_assay_transfer_gap": 0.45,
+      "buried_core_tail_risk": 0.7646,
+      "missing_3d_context": 0.5061
+    },
+    "residual_axis_uncertainty_final": {
+      "representation_ceiling": 0.0,
+      "within_table_epistasis": 0.6925,
+      "antisymmetry_gap": 0.05,
+      "stabilizing_blindness": 0.1744,
+      "scaffold_generalization_gap": 0.4598,
+      "cross_assay_transfer_gap": 0.45,
+      "buried_core_tail_risk": 0.7646,
+      "missing_3d_context": 0.5061
+    },
+    "target_directions_before_plan": [
+      {
+        "rank": 1,
+        "eigenvalue": 1.0,
+        "variance_share": 0.26020614389652386,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "representation_ceiling": 0.0,
+          "within_table_epistasis": 1.0,
+          "antisymmetry_gap": 0.0,
+          "stabilizing_blindness": 0.0,
+          "scaffold_generalization_gap": 0.0,
+          "cross_assay_transfer_gap": 0.0,
+          "buried_core_tail_risk": 0.0,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Dominant single-axis residual on `within_table_epistasis` (\u03bb=1.000, 26.0% of remaining uncertainty). Any assay or dataset with substantial loading onto `within_table_epistasis` resolves it directly."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 1.0,
+        "variance_share": 0.26020614389652386,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "representation_ceiling": 0.0,
+          "within_table_epistasis": 0.0,
+          "antisymmetry_gap": 0.0,
+          "stabilizing_blindness": 0.0,
+          "scaffold_generalization_gap": 0.0,
+          "cross_assay_transfer_gap": 0.0,
+          "buried_core_tail_risk": 1.0,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Dominant single-axis residual on `buried_core_tail_risk` (\u03bb=1.000, 26.0% of remaining uncertainty). Any assay or dataset with substantial loading onto `buried_core_tail_risk` resolves it directly."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.6,
+        "variance_share": 0.1561236863379143,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "representation_ceiling": 0.0,
+          "within_table_epistasis": 0.0,
+          "antisymmetry_gap": 0.0,
+          "stabilizing_blindness": 0.0,
+          "scaffold_generalization_gap": 1.0,
+          "cross_assay_transfer_gap": 0.0,
+          "buried_core_tail_risk": 0.0,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Dominant single-axis residual on `scaffold_generalization_gap` (\u03bb=0.600, 15.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `scaffold_generalization_gap` resolves it directly."
+      }
+    ],
+    "target_directions_after_wave0": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.8499575001069717,
+        "variance_share": 0.2744131400790352,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.0,
+          "within_table_epistasis": -0.0,
+          "antisymmetry_gap": -0.0,
+          "stabilizing_blindness": -0.03131169375910897,
+          "scaffold_generalization_gap": -0.4200451174785826,
+          "cross_assay_transfer_gap": -4.440892098500626e-16,
+          "buried_core_tail_risk": 0.90696288629488,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.850, 27.4% of remaining uncertainty): current data pins down (buried_core_tail_risk) + (scaffold_generalization_gap) together, leaving the difference (buried_core_tail_risk) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.761203482475665,
+        "variance_share": 0.24575845008598066,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.0,
+          "within_table_epistasis": 0.8875500677026986,
+          "antisymmetry_gap": 5.551115123125783e-17,
+          "stabilizing_blindness": -0.0,
+          "scaffold_generalization_gap": -0.0,
+          "cross_assay_transfer_gap": -0.0,
+          "buried_core_tail_risk": -0.0,
+          "missing_3d_context": -0.4607112732731157
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.761, 24.6% of remaining uncertainty): current data pins down (within_table_epistasis) + (missing_3d_context) together, leaving the difference (within_table_epistasis) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.45,
+        "variance_share": 0.14528480896988907,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "representation_ceiling": 0.0,
+          "within_table_epistasis": 0.0,
+          "antisymmetry_gap": 0.0,
+          "stabilizing_blindness": 2.220446049250313e-16,
+          "scaffold_generalization_gap": -1.1993835421629964e-15,
+          "cross_assay_transfer_gap": 1.0000000000000002,
+          "buried_core_tail_risk": -4.440892098500626e-16,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Dominant single-axis residual on `cross_assay_transfer_gap` (\u03bb=0.450, 14.5% of remaining uncertainty). Any assay or dataset with substantial loading onto `cross_assay_transfer_gap` resolves it directly."
+      }
+    ],
+    "target_directions_final": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.8499575001069717,
+        "variance_share": 0.2744131400790352,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.0,
+          "within_table_epistasis": -0.0,
+          "antisymmetry_gap": -0.0,
+          "stabilizing_blindness": -0.03131169375910897,
+          "scaffold_generalization_gap": -0.4200451174785826,
+          "cross_assay_transfer_gap": -4.440892098500626e-16,
+          "buried_core_tail_risk": 0.90696288629488,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.850, 27.4% of remaining uncertainty): current data pins down (buried_core_tail_risk) + (scaffold_generalization_gap) together, leaving the difference (buried_core_tail_risk) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.761203482475665,
+        "variance_share": 0.24575845008598066,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.0,
+          "within_table_epistasis": 0.8875500677026986,
+          "antisymmetry_gap": 5.551115123125783e-17,
+          "stabilizing_blindness": -0.0,
+          "scaffold_generalization_gap": -0.0,
+          "cross_assay_transfer_gap": -0.0,
+          "buried_core_tail_risk": -0.0,
+          "missing_3d_context": -0.4607112732731157
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.761, 24.6% of remaining uncertainty): current data pins down (within_table_epistasis) + (missing_3d_context) together, leaving the difference (within_table_epistasis) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.45,
+        "variance_share": 0.14528480896988907,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "representation_ceiling": 0.0,
+          "within_table_epistasis": 0.0,
+          "antisymmetry_gap": 0.0,
+          "stabilizing_blindness": 2.220446049250313e-16,
+          "scaffold_generalization_gap": -1.1993835421629964e-15,
+          "cross_assay_transfer_gap": 1.0000000000000002,
+          "buried_core_tail_risk": -4.440892098500626e-16,
+          "missing_3d_context": 0.0
+        },
+        "advice": "Dominant single-axis residual on `cross_assay_transfer_gap` (\u03bb=0.450, 14.5% of remaining uncertainty). Any assay or dataset with substantial loading onto `cross_assay_transfer_gap` resolves it directly."
+      }
+    ],
+    "avoid_collinear_warnings": [],
+    "allocations": [
+      {
+        "name": "rare_guitarist_midi_expansion",
+        "modality": "symbolic_midi_expansion",
+        "acquisition_kind": "load_existing_dataset",
+        "evidence_level": "estimated_cross_fitted",
+        "units": 6,
+        "unit_label": "artist_pack",
+        "wave": 0,
+        "total_cost_usd": 65.0,
+        "expected_eig_bits": 0.4997,
+        "marginal_eig_at_stop": 0.05772
+      },
+      {
+        "name": "chord_aligned_backing_harmony",
+        "modality": "polyphonic_harmony_context",
+        "acquisition_kind": "load_existing_dataset",
+        "evidence_level": "estimated_cross_fitted",
+        "units": 4,
+        "unit_label": "chord_corpus_pack",
+        "wave": 0,
+        "total_cost_usd": 42.0,
+        "expected_eig_bits": 0.37915,
+        "marginal_eig_at_stop": 0.07019
+      },
+      {
+        "name": "more_same_shredder_midis",
+        "modality": "redundant_midi",
+        "acquisition_kind": "load_existing_dataset",
+        "evidence_level": "experimentally_demonstrated",
+        "units": 1,
+        "unit_label": "shred_pack",
+        "wave": 0,
+        "total_cost_usd": 10.0,
+        "expected_eig_bits": 0.00045,
+        "marginal_eig_at_stop": 0.00045
+      }
+    ],
+    "narrow_single_source_baseline_score": 0.4997,
+    "selected_over_narrow_gain": 0.3796,
+    "selected_over_narrow_ratio": 1.75966,
+    "rationale": "Budget $120 (global_d_opt, winner=exact_finite_optimum): selected 3 sources ($117, +0.8793) vs fair single-source baseline (+0.4997, ratio=1.760x)."
+  },
+  "hasa_horizon_ranking": [
+    {
+      "name": "guitarset_audio_f0_bends_vibrato",
+      "hit_probability": 0.65,
+      "upside_importance": 85.0,
+      "probe_cost": 12.0,
+      "standalone_expected_net_value": 43.25,
+      "weitzman_reservation_index": 66.53846,
+      "horizon_barrier_bits": 18.0,
+      "warp_lambda_to_flatten": 0.82524,
+      "selection_regime": "sequential_weitzman_index",
+      "requires_unwarped_independent_gate": true
+    },
+    {
+      "name": "chord_aligned_backing_harmony",
+      "hit_probability": 0.8,
+      "upside_importance": 58.0,
+      "probe_cost": 6.0,
+      "standalone_expected_net_value": 40.4,
+      "weitzman_reservation_index": 50.5,
+      "horizon_barrier_bits": 4.0,
+      "warp_lambda_to_flatten": 0.93548,
+      "selection_regime": "sequential_weitzman_index",
+      "requires_unwarped_independent_gate": true
+    },
+    {
+      "name": "l3_whole_song_form_labels",
+      "hit_probability": 0.55,
+      "upside_importance": 65.0,
+      "probe_cost": 10.0,
+      "standalone_expected_net_value": 25.75,
+      "weitzman_reservation_index": 46.81818,
+      "horizon_barrier_bits": 12.0,
+      "warp_lambda_to_flatten": 0.84416,
+      "selection_regime": "sequential_weitzman_index",
+      "requires_unwarped_independent_gate": true
+    },
+    {
+      "name": "rare_guitarist_midi_expansion",
+      "hit_probability": 0.85,
+      "upside_importance": 42.0,
+      "probe_cost": 5.0,
+      "standalone_expected_net_value": 30.7,
+      "weitzman_reservation_index": 36.11765,
+      "horizon_barrier_bits": 0.0,
+      "warp_lambda_to_flatten": null,
+      "selection_regime": "sequential_weitzman_index",
+      "requires_unwarped_independent_gate": true
+    },
+    {
+      "name": "more_same_shredder_midis",
+      "hit_probability": 0.9,
+      "upside_importance": 12.0,
+      "probe_cost": 5.0,
+      "standalone_expected_net_value": 5.8,
+      "weitzman_reservation_index": 6.44444,
+      "horizon_barrier_bits": 0.0,
+      "warp_lambda_to_flatten": null,
+      "selection_regime": "sequential_weitzman_index",
+      "requires_unwarped_independent_gate": true
+    }
+  ],
+  "hasa_prior_uncertainty_tradeoff": {
+    "common_improvement_margin_gamma": 1.263119,
+    "has_simultaneous_improvement": true,
+    "is_genuine_pareto_tradeoff": false,
+    "simultaneous_direction": [
+      0.560067,
+      0.59651,
+      0.12855,
+      0.274628,
+      0.260241,
+      0.182243,
+      0.253107,
+      0.271208
+    ],
+    "prior_directional_derivative": 1.263119,
+    "uncertainty_directional_derivative": 1.263119,
+    "pareto_tradeoff_slope": null,
+    "advice": "Off-Pareto (\u03b3=1.2631 > 0): NO genuine tradeoff yet. Move along `simultaneous_direction` to increase BOTH prior-aligned value (+1.2631) AND uncertainty exploration (+1.2631)."
+  }
+}
