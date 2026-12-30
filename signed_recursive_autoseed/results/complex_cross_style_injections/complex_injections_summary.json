@@ -1,0 +1,105 @@
+{
+  "runtime_sec": 9.6,
+  "tracks": [
+    {
+      "track": "01_NON_NESTED_reggae_groove_on_vivaldi_baroque.wav",
+      "topology": "NON-NESTED (Rhythm Axis)",
+      "host_style": "Vivaldi Baroque (D minor Harmony & Counterpoint)",
+      "guest_style": "Reggae One-Drop & Offbeat Skank Groove",
+      "bpm": 104.0,
+      "audio": {
+        "duration_sec": 38.12,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.55,
+        "crest_db": 16.55,
+        "clipped_samples": 0
+      },
+      "disentanglement_audit": {
+        "offbeat_rhythm_ratio": 0.818,
+        "melodic_leap_bounce_rate": 0.937,
+        "polyphonic_overlap_ratio": 0.0,
+        "bar_burst_contrast_cv": 0.143
+      }
+    },
+    {
+      "track": "02_NON_NESTED_digdug_c64_melody_on_sisters_goth.wav",
+      "topology": "NON-NESTED (Melodic/Interval Axis)",
+      "host_style": "Sisters of Mercy Cold-Wave Goth (E minor Drums, Bass & Chorus Guitar)",
+      "guest_style": "Dig Dug Bounce Intervals + C64 SID 6581 PWM & 50 Hz Arps",
+      "bpm": 122.0,
+      "audio": {
+        "duration_sec": 32.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.69,
+        "crest_db": 16.69,
+        "clipped_samples": 0
+      },
+      "disentanglement_audit": {
+        "offbeat_rhythm_ratio": 0.656,
+        "melodic_leap_bounce_rate": 0.598,
+        "polyphonic_overlap_ratio": 0.0,
+        "bar_burst_contrast_cv": 0.0
+      }
+    },
+    {
+      "track": "03_NESTED_c64_digdug_inside_debussy_piano.wav",
+      "topology": "NESTED (Hierarchical Sub-Phrase Bursts)",
+      "host_style": "Debussy / Nordic Impressionist Grand Piano (Open-9th / Lydian Macro Frame)",
+      "guest_style": "C64 SID 50 Hz PWM & Dig Dug Bursts (Chord-Locked in 5 High-Contrast Windows)",
+      "bpm": 84.0,
+      "audio": {
+        "duration_sec": 35.49,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -16.37,
+        "crest_db": 15.37,
+        "clipped_samples": 0
+      },
+      "disentanglement_audit": {
+        "offbeat_rhythm_ratio": 0.688,
+        "melodic_leap_bounce_rate": 0.641,
+        "polyphonic_overlap_ratio": 0.75,
+        "bar_burst_contrast_cv": 1.183
+      }
+    },
+    {
+      "track": "04_OVERLAPPING_bach_counterpoint_x_santana_reggae.wav",
+      "topology": "OVERLAPPING (Interlocking Polyphonic Counterpoint)",
+      "host_style": "Santana A-Dorian Singing Guitar + Reggae Dub Foundation",
+      "guest_style": "Bach/Vivaldi Contrapuntal Harpsichord Overlapping Across Barlines",
+      "bpm": 102.0,
+      "audio": {
+        "duration_sec": 38.85,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.71,
+        "crest_db": 14.71,
+        "clipped_samples": 0
+      },
+      "disentanglement_audit": {
+        "offbeat_rhythm_ratio": 0.717,
+        "melodic_leap_bounce_rate": 0.161,
+        "polyphonic_overlap_ratio": 1.0,
+        "bar_burst_contrast_cv": 0.0
+      }
+    },
+    {
+      "track": "05_OVERLAPPING_PLUS_NON_NESTED_c64_digdug_x_moore_baroque.wav",
+      "topology": "OVERLAPPING + NON-NESTED (3-Way Synthesis)",
+      "host_style": "Gary Moore D-Minor Slow Blues + Baroque Cello/Harpsichord Continuo",
+      "guest_style": "C64 SID 6581 PWM & Dig Dug 50 Hz Arps Overlapping Held Blues Bends",
+      "bpm": 78.0,
+      "audio": {
+        "duration_sec": 38.12,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.44,
+        "crest_db": 14.44,
+        "clipped_samples": 0
+      },
+      "disentanglement_audit": {
+        "offbeat_rhythm_ratio": 0.879,
+        "melodic_leap_bounce_rate": 0.979,
+        "polyphonic_overlap_ratio": 0.938,
+        "bar_burst_contrast_cv": 0.0
+      }
+    }
+  ]
+}
