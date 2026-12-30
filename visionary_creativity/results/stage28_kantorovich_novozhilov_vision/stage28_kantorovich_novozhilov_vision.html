@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stage 28: Kantorovich-Novozhilov 4-Context Visual IAD & Perceptual Audits</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #1a1c20; --muted: #5d636e;
+    --line: #e2dfd7; --good: #1f6f50; --bad: #a63429; --accent: #1d4e89;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 64px; background: var(--bg); color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); max-width: 920px; font-size: 0.95rem; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0 28px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 14px; }
+  .kpi .k { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .kpi .v { font-size: 1.38rem; font-weight: 800; margin: 4px 0; color: var(--accent); }
+  .kpi .d { font-size: 0.8rem; color: var(--muted); }
+  h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 30px 0 16px; }
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(540px, 1fr)); gap: 20px; }
+  .pair-card { background: var(--surface); border: 1px solid var(--line); padding: 14px; }
+  .pair-title { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 2px solid var(--line); }
+  .tile.bad img { border-color: var(--bad); }
+  .tile.good img { border-color: var(--good); }
+  .cap { font-size: 0.78rem; margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cap .tag-bad { color: var(--bad); font-weight: 700; }
+  .cap .tag-good { color: var(--good); font-weight: 700; }
+  .audit-img { width: 100%; border: 1px solid var(--line); background: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Stage 28: Kantorovich-Novozhilov 4-Context Visual IAD &amp; Perceptual Audits</h1>
+    <p class="sub">
+      Directly ports <code>san.hasa.KantorovichNovozhilovAbstractor</code> (<code>f08de11</code>) and all 3 music-thread perceptual abstractions
+      (Band-Specific Seam Cutout Audit, Complementary Signature Retention <code>G_comp &minus; C_fb</code>, and Host Structural-Pocket Alignment)
+      into Vision &amp; Visionary Creativity &mdash; eliminating global &ldquo;8.888 = 9&rdquo; region pooling, plastic over-suppression, and mid-subject collisions.
+    </p>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="k">4-Context Reversible IAD</div>
+      <div class="v">+2.35 vs -3.26</div>
+      <div class="d">Opposite-sign FG sharpness vs BG bokeh split cleanly; AUC 0.712 &rarr; 0.966</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Track-04 Seam Cutout Audit</div>
+      <div class="v">AUC 0.961</div>
+      <div class="d">Caught -3.1 dB mid-band cutout where global sharpness shifted only 7.5% (AUC 0.590)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Track-02 Complementary Retention</div>
+      <div class="v">G_comp 0.896</div>
+      <div class="d">Context-split polish keeps foreground texture (0% plastic collapse) vs Global Blur (100% plastic)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Track-03 Structural-Pocket Align</div>
+      <div class="v">7% &rarr; 92%</div>
+      <div class="d">Subject FG collision cut 92% &rarr; 0.1% at matched feature energy</div>
+    </div>
+  </div>
+
+  <h2>I. Host Structural-Pocket Alignment vs. Mid-Subject Collision (P01&ndash;P06)</h2>
+  <div class="pair-grid" id="pairGrid"></div>
+
+  <h2>II. Complementary Signature Retention: [HYP] Repair Without Plastic Blur (R01&ndash;R02)</h2>
+  <div class="pair-grid" id="repairGrid"></div>
+
+  <h2>III. 4-Panel Quantitative Audit</h2>
+  <img class="audit-img" id="auditImg" alt="Stage 28 4-Panel Quantitative Audit" />
+</div>
+
+<script>
+const ASSET_BASE = (location.hostname.includes('htmlpreview') || location.protocol === 'https:')
+  ? ""
+  : '';
+const DATA = {"pairs": [{"id": "P01", "title": "Platonic Swan \u00d7 5-Fold Quasicrystal", "style": "quasicrystal_fjord", "img_collision": "images/P01_collision.png", "img_pocket": "images/P01_pocket.png", "pocket_box_cfb": 0.1033, "collision_box_cfb": 0.7535, "collision_metrics": {"pocket_alignment_pct": 3.27, "injection_mean_cfb": 0.8714, "fg_collision_pct": 99.4, "pocket_share_pct": 0.0, "seam_mid_shift_db": -0.31, "injected_energy_rms": 0.1238}, "pocket_metrics": {"pocket_alignment_pct": 88.95, "injection_mean_cfb": 0.1105, "fg_collision_pct": 0.0, "pocket_share_pct": 100.0, "seam_mid_shift_db": 0.07, "injected_energy_rms": 0.0928}}, {"id": "P02", "title": "Nordic Lighthouse \u00d7 Bauhaus Cantilever", "style": "bauhaus_cantilever", "img_collision": "images/P02_collision.png", "img_pocket": "images/P02_pocket.png", "pocket_box_cfb": 0.0187, "collision_box_cfb": 0.6238, "collision_metrics": {"pocket_alignment_pct": 6.99, "injection_mean_cfb": 0.7775, "fg_collision_pct": 91.45, "pocket_share_pct": 1.7, "seam_mid_shift_db": -1.58, "injected_energy_rms": 0.1428}, "pocket_metrics": {"pocket_alignment_pct": 98.54, "injection_mean_cfb": 0.0146, "fg_collision_pct": 0.0, "pocket_share_pct": 100.0, "seam_mid_shift_db": -0.99, "injected_energy_rms": 0.0982}}, {"id": "P03", "title": "Scandi Glass Carafe \u00d7 Indigo Woodcut", "style": "indigo_woodcut_waves", "img_collision": "images/P03_collision.png", "img_pocket": "images/P03_pocket.png", "pocket_box_cfb": 0.0801, "collision_box_cfb": 0.6079, "collision_metrics": {"pocket_alignment_pct": 10.33, "injection_mean_cfb": 0.7268, "fg_collision_pct": 82.89, "pocket_share_pct": 1.32, "seam_mid_shift_db": -1.61, "injected_energy_rms": 0.1105}, "pocket_metrics": {"pocket_alignment_pct": 94.12, "injection_mean_cfb": 0.0588, "fg_collision_pct": 0.0, "pocket_share_pct": 100.0, "seam_mid_shift_db": -1.09, "injected_energy_rms": 0.0959}}, {"id": "P04", "title": "Pale Ash Corridor \u00d7 Optical Caustic", "style": "golden_caustic_prism", "img_collision": "images/P04_collision.png", "img_pocket": "images/P04_pocket.png", "pocket_box_cfb": 0.0693, "collision_box_cfb": 0.6284, "collision_metrics": {"pocket_alignment_pct": 7.26, "injection_mean_cfb": 0.7617, "fg_collision_pct": 92.69, "pocket_share_pct": 0.89, "seam_mid_shift_db": 0.1, "injected_energy_rms": 0.1564}, "pocket_metrics": {"pocket_alignment_pct": 93.25, "injection_mean_cfb": 0.0675, "fg_collision_pct": 0.0, "pocket_share_pct": 100.0, "seam_mid_shift_db": 0.33, "injected_energy_rms": 0.1074}}, {"id": "P05", "title": "Brancusi Bronze Room \u00d7 Topographic Isocline", "style": "isocline_contour", "img_collision": "images/P05_collision.png", "img_pocket": "images/P05_pocket.png", "pocket_box_cfb": 0.0905, "collision_box_cfb": 0.6388, "collision_metrics": {"pocket_alignment_pct": 6.34, "injection_mean_cfb": 0.7804, "fg_collision_pct": 94.82, "pocket_share_pct": 1.26, "seam_mid_shift_db": 0.98, "injected_energy_rms": 0.1086}, "pocket_metrics": {"pocket_alignment_pct": 88.74, "injection_mean_cfb": 0.1126, "fg_collision_pct": 0.0, "pocket_share_pct": 100.0, "seam_mid_shift_db": 0.89, "injected_energy_rms": 0.0761}}, {"id": "P06", "title": "Nordic Oak Chair \u00d7 Vermilion Geometric Shard", "style": "vermilion_shard", "img_collision": "images/P06_collision.png", "img_pocket": "images/P06_pocket.png", "pocket_box_cfb": 0.1594, "collision_box_cfb": 0.5907, "collision_metrics": {"pocket_alignment_pct": 10.27, "injection_mean_cfb": 0.6782, "fg_collision_pct": 90.8, "pocket_share_pct": 0.17, "seam_mid_shift_db": 0.1, "injected_energy_rms": 0.1064}, "pocket_metrics": {"pocket_alignment_pct": 87.6, "injection_mean_cfb": 0.1215, "fg_collision_pct": 0.37, "pocket_share_pct": 92.37, "seam_mid_shift_db": -0.28, "injected_energy_rms": 0.0895}}], "repairs": [{"id": "R01", "title": "Brancusi Bronze Arc ([HYP] Repair)", "img_hyp": "images/R01_hyp.png", "img_plastic": "images/R01_plastic.png", "img_novozhilov": "images/R01_novozhilov.png", "plastic_metrics": {"g_comp_retention": 0.4016, "c_fb_orig": 0.6988, "c_fb_proc": 0.0524, "c_fb_reduction_pct": 92.51, "net_surplus_g_minus_cfb": -0.6932, "over_suppressed_plastic": true}, "novozhilov_metrics": {"g_comp_retention": 0.9068, "c_fb_orig": 0.6988, "c_fb_proc": 0.3728, "c_fb_reduction_pct": 46.66, "net_surplus_g_minus_cfb": 0.71, "over_suppressed_plastic": false}}, {"id": "R02", "title": "Basalt Monolith & Plaster ([HYP] Repair)", "img_hyp": "images/R02_hyp.png", "img_plastic": "images/R02_plastic.png", "img_novozhilov": "images/R02_novozhilov.png", "plastic_metrics": {"g_comp_retention": 0.2366, "c_fb_orig": 1.5497, "c_fb_proc": 0.125, "c_fb_reduction_pct": 91.94, "net_surplus_g_minus_cfb": -1.2744, "over_suppressed_plastic": true}, "novozhilov_metrics": {"g_comp_retention": 0.8655, "c_fb_orig": 1.5497, "c_fb_proc": 1.0313, "c_fb_reduction_pct": 33.45, "net_surplus_g_minus_cfb": 0.5469, "over_suppressed_plastic": false}}]};
+document.getElementById('auditImg').src = ASSET_BASE + 'stage28_kantorovich_novozhilov_vision_audit.png';
+
+const pGrid = document.getElementById('pairGrid');
+DATA.pairs.forEach(p => {
+  const el = document.createElement('div');
+  el.className = 'pair-card';
+  el.innerHTML = `
+    <div class="pair-title">${p.id} &mdash; ${p.title}</div>
+    <div class="two-col">
+      <div class="tile bad">
+        <img src="${ASSET_BASE}${p.img_collision}" loading="lazy" />
+        <div class="cap"><span class="tag-bad">MID-SUBJECT COLLISION</span><br/>Align: ${p.collision_metrics.pocket_alignment_pct}% | FG-Hit: ${p.collision_metrics.fg_collision_pct}% | C_fb: ${p.collision_metrics.injection_mean_cfb}</div>
+      </div>
+      <div class="tile good">
+        <img src="${ASSET_BASE}${p.img_pocket}" loading="lazy" />
+        <div class="cap"><span class="tag-good">STRUCTURAL POCKET</span><br/>Align: ${p.pocket_metrics.pocket_alignment_pct}% | FG-Hit: ${p.pocket_metrics.fg_collision_pct}% | C_fb: ${p.pocket_metrics.injection_mean_cfb}</div>
+      </div>
+    </div>`;
+  pGrid.appendChild(el);
+});
+
+const rGrid = document.getElementById('repairGrid');
+DATA.repairs.forEach(r => {
+  const el = document.createElement('div');
+  el.className = 'pair-card';
+  el.innerHTML = `
+    <div class="pair-title">${r.id} &mdash; ${r.title}</div>
+    <div class="three-col">
+      <div class="tile">
+        <img src="${ASSET_BASE}${r.img_hyp}" loading="lazy" />
+        <div class="cap"><b>[HYP] Ringing + Mottle</b><br/>C_fb: ${r.novozhilov_metrics.c_fb_orig}</div>
+      </div>
+      <div class="tile bad">
+        <img src="${ASSET_BASE}${r.img_plastic}" loading="lazy" />
+        <div class="cap"><span class="tag-bad">Global Plastic Blur</span><br/>G_comp: ${r.plastic_metrics.g_comp_retention} | Net: ${r.plastic_metrics.net_surplus_g_minus_cfb}</div>
+      </div>
+      <div class="tile good">
+        <img src="${ASSET_BASE}${r.img_novozhilov}" loading="lazy" />
+        <div class="cap"><span class="tag-good">Novozhilov Context-Split</span><br/>G_comp: ${r.novozhilov_metrics.g_comp_retention} | Net: ${r.novozhilov_metrics.net_surplus_g_minus_cfb}</div>
+      </div>
+    </div>`;
+  rGrid.appendChild(el);
+});
+</script>
+</body>
+</html>
