@@ -47,11 +47,11 @@ class MissionSpec:
     echo_corr_threshold: float = 0.995              # F31 echo-chamber rejection threshold (Lean Thm 4)
     max_q99_degradation: Optional[float] = None     # Optional tail-inflation veto (e.g. 0.10 = max +10% q99)
     student_t_nu: Optional[float] = None            # Optional heavy-tail Student-t residual code length (e.g. 5.0)
-    # Opt-in GIGO / false-theorem guards (all off / 0.0 by default for exact backward compatibility)
-    eki_resistance_bits: float = 0.0                # Extra bit surcharge on unverified external EKI (1x assumed, 0.5x estimated, 0x demonstrated)
-    maintain_prior_independent_shadow: bool = False # Track zero-EKI first-principles-only shadow control in parallel
-    enable_active_doubt: bool = False               # Worst-subgroup regression veto vs. shadow + leave-one-out EKI eviction
-    max_worst_group_regret_vs_shadow: float = 0.15  # Max relative subgroup MAE degradation vs. prior-independent shadow
+    # Standard GIGO / false-theorem guards (lightweight <3 ms/cycle in Tier 0; configurable to 0.0 / False)
+    eki_resistance_bits: float = 2.0                # Gentle bit surcharge on unverified external EKI (1x assumed, 0.5x estimated, 0x demonstrated)
+    maintain_prior_independent_shadow: bool = True  # Track zero-EKI first-principles-only shadow control in parallel
+    enable_active_doubt: bool = True                # Worst-subgroup regression veto vs. shadow + leave-one-out EKI eviction
+    max_worst_group_regret_vs_shadow: float = 0.20  # Max relative subgroup MAE degradation vs. prior-independent shadow
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:

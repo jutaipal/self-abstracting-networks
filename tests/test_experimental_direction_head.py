@@ -525,10 +525,15 @@ def test_prior_vs_uncertainty_tradeoff_geometry_and_weitzman_horizon_phase_trans
     assert abs(diff - 0.05) < 0.006
 
     # Verify H-ASA semantic version metadata is exposed and stamped into plan dicts
-    assert HASA_VERSION == "0.3.2"
+    assert HASA_VERSION == "0.3.3"
     assert HASA_VERSION in HASA_CHANGELOG
     banner = hasa_version_banner()
     assert banner["hasa_version"] == HASA_VERSION
+    # Verify Tier-0 GIGO guards are standard defaults on MissionSpec
+    m_def = MissionSpec(mission_name="default_gigo_check", objective="check defaults")
+    assert m_def.eki_resistance_bits == 2.0
+    assert m_def.maintain_prior_independent_shadow is True
+    assert m_def.enable_active_doubt is True
 
 
 def test_hasa_orchestrator_runs_with_future_direction_head_enabled() -> None:
