@@ -264,3 +264,10 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `77951dc` (Standardized `cat_resistance`, `cat_detection_auroc`, worst-protein resistance, and stratum resistance/severity in `san/eval/metrics.py`, `zero_shot_stability_asa.py`, and `AGENTS.md`; wired `stalled`/`active_feature_indices` in `SANSession.inspect()` for `san.visionary`; tested `VisionaryAdviser`+`AdviceDeviationAdviser` [MAE 0.6000->0.5975, rho 0.6253->0.6288, CatRes 97.86%->97.91%, minProt 89.5%->90.2%, NLL 1.65->1.64b, +3 Kraft-confirmed laws] and continuous `VisionaryEscapeSolver` [safely rejected on `val_confirm` -14.3b < 17.3b]; updated both Human PDF and Agent Report; 29/29 tests green)
+
+17. `2026-12-30T12:35:00Z`
+> and can we add to evals estimate of overfitting / memorisation, for example variant effect suppression, sign inversion? think and suggest
+> OK can you implement and provide short summary to slack to append to the report
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `047ca30` (Implemented model-agnostic overfitting/memorization & effect-fidelity diagnostics—variant-effect suppression `effect_std_ratio`/`response_slope`/`tail_suppression_ratio`, asymmetric sign-inversion rates, `group_bias_rmse`, and `familiarity_mae_gap`—in `san/eval/metrics.py`, `zero_shot_stability_asa.py`, `AGENTS.md`, and `REPORT_STYLE_GUIDE.md`; ran `experiments/run_mission2_memorization_audit.py` -> `results/mission2_memorization_fidelity_audit.json`; updated both `SAN_Protein_Stability_Report.pdf` and `SAN_Protein_Stability_Agent_Report.md`; 29/29 tests green)
