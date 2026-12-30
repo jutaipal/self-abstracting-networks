@@ -390,3 +390,9 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `8151e66` (Updated `REPORT_STYLE_GUIDE.md` to require an explicit **Future Directions** section in both the 3–4 page Human Research Brief and the Agent Technical Verification Report — covering existing datasets to ingest first, highest-marginal-utility new experiments/deconfounding probes, high-upside over-the-horizon exploratory directions with epistemic `assumed`/`estimated_cross_fitted`/`experimentally_demonstrated` provenance, and unresolved modeling/theoretical walls with kill/pivot criteria)
+
+30. `2026-12-30T15:23:00Z`
+> run HASA with the future head on
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `8d0b762` (tag `hasa-v0.3.1`: added opt-in `future_direction_head` / `future_budget_usd` / `future_extra_diagnostics` directly on `HASAOrchestrator` in `san/hasa/orchestrator.py` + `HASARunReport.future_directions` & `hasa_version` in `san/hasa/types.py`; bumped `HASA_VERSION` to `0.3.1` in `san/hasa/version.py`; 52/52 tests green; updated leakage-guarded Mission 2 prompt to pin `hasa-v0.3.1` with the Future/Experimental Direction Head enabled)
