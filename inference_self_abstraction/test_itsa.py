@@ -162,10 +162,109 @@ def test_dynamic_reversible_itsa_zero_backlog_reversion_and_dormancy():
     assert 0 <= revived_at <= 35, f"Expected fast dormant revival, got {revived_at}"
 
 
+def test_hierarchical_correlated_difference_recovery():
+    """Verify Theorems 1-3: lossless general+particular pair basis recovers r=0.96 contrast with 0 pre-shift drift."""
+    from inference_self_abstraction.hierarchical_tri_permission_itsa import (
+        HierarchicalTriPermissionITSA,
+        discover_correlated_pair_groups,
+    )
+
+    rng = np.random.default_rng(101)
+    n_pre, n_post, d = 150, 180, 6
+    n = n_pre + n_post
+    var_eps = (1.0 - 0.96) / (1.0 + 0.96)
+    z = rng.normal(0.0, 1.0, size=n)
+    e = rng.normal(0.0, np.sqrt(var_eps), size=n)
+    X = rng.normal(0.0, 1.0, size=(n, d))
+    X[:, 0] = (z + e) / np.sqrt(1.0 + var_eps)
+    X[:, 1] = (z - e) / np.sqrt(1.0 + var_eps)
+
+    base_fn = lambda Xq: 1.5 * 0.5 * (np.atleast_2d(Xq)[:, 0] + np.atleast_2d(Xq)[:, 1])
+    diff_true = 0.5 * (X[:, 0] - X[:, 1])
+    y = base_fn(X) + np.where(np.arange(n) >= n_pre, 14.0 * diff_true, 0.0) + rng.normal(0.0, 0.4, size=n)
+
+    groups = discover_correlated_pair_groups(X[:120], corr_thresh=0.75)
+    assert len(groups) == 1 and (groups[0].i, groups[0].j) == (0, 1)
+
+    eng = HierarchicalTriPermissionITSA(
+        base_fn, base_sigma=0.4, n_features=d, corr_groups=groups,
+        enable_invention=False, seed=101,
+    )
+    mu = np.zeros(n)
+    for t in range(n):
+        mu[t], _, _ = eng.predict_one(X[t])
+        eng.observe_and_revise(X[t], float(y[t]))
+
+    pre_drift = float(np.sqrt(np.mean((mu[:n_pre] - base_fn(X[:n_pre])) ** 2)))
+    post_late_rmse = float(np.sqrt(np.mean((y[n_pre + 60 :] - mu[n_pre + 60 :]) ** 2)))
+    assert pre_drift == 0.0, f"Expected 0 pre-shift null drift, got {pre_drift}"
+    assert "corr_fam_0_1_diff" in eng.predict_mechs, f"Missed orthogonal diff: {list(eng.predict_mechs)}"
+    assert post_late_rmse < 0.65, f"Expected low post-shift RMSE, got {post_late_rmse}"
+
+
+def test_tri_permission_blocks_misleading_early_prefix():
+    """Verify Theorem 8: staged RETAIN -> PREDICT confirmation blocks spurious early bias (t < 28)."""
+    from inference_self_abstraction.hierarchical_tri_permission_itsa import HierarchicalTriPermissionITSA
+
+    rng = np.random.default_rng(3305)
+    n, d = 200, 8
+    X = rng.integers(0, 2, size=(n, d)).astype(np.float64)
+    base_fn = lambda Xq: 1.1 * np.atleast_2d(Xq)[:, 0] - 0.9 * np.atleast_2d(Xq)[:, 1]
+    y = base_fn(X) + rng.normal(0.0, 0.45, size=n)
+    y[:28] += 2.0 * X[:28, 3]
+
+    eng = HierarchicalTriPermissionITSA(
+        base_fn, base_sigma=0.45, n_features=d,
+        staged_confirmation=True, min_confirm_hits=12, tau_confirm_bits=10.0,
+        enable_invention=False, check_interval=10, seed=3305,
+    )
+    mu = np.zeros(n)
+    for t in range(n):
+        mu[t], _, _ = eng.predict_one(X[t])
+        eng.observe_and_revise(X[t], float(y[t]))
+
+    assert eng.n_retain_only_events >= 1, "Expected misleading prefix to trigger RETAIN"
+    assert eng.n_predict_promotions == 0, f"Expected 0 false PREDICT promotions, got {eng.n_predict_promotions}"
+    contam = float(np.sqrt(np.mean((mu[28:120] - base_fn(X[28:120])) ** 2)))
+    assert contam == 0.0, f"Expected 0.0 post-prefix contamination, got {contam}"
+
+
+def test_hierarchical_dormant_tree_compression_and_eig_selector():
+    """Verify Theorems 4-6 & 13: hierarchical memory compression + active EIG picks discriminating query."""
+    from inference_self_abstraction.hierarchical_tri_permission_itsa import (
+        HierarchicalDormantTree,
+        HierarchicalMechanism,
+        select_next_query_eig,
+    )
+
+    tree = HierarchicalDormantTree()
+    for g in range(3):
+        tree.retain(HierarchicalMechanism(f"feat_{g}", f"fam_{g}", True, "linear_feat", (g,), 2.0, 2.0))
+        for c in range(3):
+            tree.retain(HierarchicalMechanism(f"and_{g}_{c+4}", f"fam_{g}", False, "pair_and", (g, c + 4), 2.0, 2.0))
+    assert tree.memory_bits_hierarchical() < tree.memory_bits_flat_equivalent()
+
+    # Pool with 2 confounded points and 1 discriminating point (index 2)
+    X_pool = np.array([
+        [1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0],
+        [1.0, 1.0, 0.0],
+    ])
+    hyp_fns = [
+        lambda Xq: 2.0 * (Xq[:, 0] * Xq[:, 1]),
+        lambda Xq: 2.0 * (Xq[:, 0] * Xq[:, 2]),
+    ]
+    best_i, eigs = select_next_query_eig(X_pool, hyp_fns, np.array([0.5, 0.5]), sigma_noise=0.5)
+    assert best_i == 2 and eigs[2] > 0.5 and eigs[0] == 0.0 and eigs[1] == 0.0
+
+
 if __name__ == "__main__":
     test_anchor_preserving_local_split_zero_forgetting()
     test_signed_autoseed_multiplicative_skirt_immunity()
     test_guarded_itsa_zero_promotions_on_pure_noise()
     test_guarded_itsa_recovers_rare_xor_during_inference()
     test_dynamic_reversible_itsa_zero_backlog_reversion_and_dormancy()
-    print("ALL 5 ITSA UNIT TESTS PASSED!")
+    test_hierarchical_correlated_difference_recovery()
+    test_tri_permission_blocks_misleading_early_prefix()
+    test_hierarchical_dormant_tree_compression_and_eig_selector()
+    print("ALL 8 ITSA UNIT TESTS PASSED!")

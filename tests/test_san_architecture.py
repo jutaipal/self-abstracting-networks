@@ -480,3 +480,57 @@ def test_autoseed_motif_proposer_and_legacy_mode_aliases():
     assert res.mode == "discriminative"
     assert "n_operators" in res.summary_metrics and res.ping_pong_executed >= 1
 
+
+def test_hierarchical_tri_permission_itsa_wrapper_and_eig():
+    """Verify `HierarchicalTriPermissionITSA` (synced from `inference-time-self-abstraction@e1d3d0d`)
+    wraps arbitrary `san.core.Predictor`s, passes causal eval, supports rollback, and exposes
+    `discover_correlated_pair_groups` and `select_next_query_eig`."""
+    from san.core import capabilities_of
+    from san.eval import evaluate_online_causal
+    from san.itsa import (
+        HierarchicalTriPermissionITSA,
+        discover_correlated_pair_groups,
+        select_next_query_eig,
+    )
+
+    rng = np.random.default_rng(101)
+    d = 5
+    X_corr = rng.standard_normal((160, d))
+    X_corr[:, 1] = 0.96 * X_corr[:, 0] + math.sqrt(1.0 - 0.96 ** 2) * rng.standard_normal(160)
+    groups = discover_correlated_pair_groups(X_corr, corr_thresh=0.85)
+    assert len(groups) >= 1 and (groups[0].i, groups[0].j) == (0, 1)
+
+    # Active Version-Space EIG helper selects informative query
+    X_pool = rng.standard_normal((20, 2))
+    hyp_fns = [lambda X: X[:, 0], lambda X: -X[:, 0], lambda X: 0.5 * X[:, 0]]
+    q_idx, eig_bits = select_next_query_eig(X_pool, hyp_fns, np.array([0.4, 0.4, 0.2]), sigma_noise=0.5)
+    assert 0 <= int(q_idx) < len(X_pool) and len(eig_bits) == len(X_pool)
+
+    # Wrap a simple stateless Predictor with HierarchicalTriPermissionITSA under causal evaluation
+    class ZeroBase:
+        def predict(self, X):
+            return np.zeros(len(np.atleast_2d(X)), dtype=np.float64)
+
+    X_ep = rng.binomial(1, 0.5, size=(160, d)).astype(np.float64)
+    y_ep = 2.5 * X_ep[:, 0] + 0.25 * rng.standard_normal(160)
+    hitsa = HierarchicalTriPermissionITSA(
+        base_predictor=ZeroBase(),
+        base_sigma=0.35,
+        n_features=d,
+        corr_groups=[],
+        enable_invention=False,
+        seed=101,
+    )
+    caps = capabilities_of(hitsa)
+    assert caps["online_learner"] is True and caps["predictor"] is True and caps["reversible"] is True
+
+    snap = hitsa.checkpoint()
+    causal = evaluate_online_causal(hitsa, [(X_ep, y_ep)], base_predictor=ZeroBase())
+    assert causal["episodes"][0]["rmse"] < causal["episodes"][0]["base_rmse"] - 0.35
+    assert len(hitsa.get_rules()) >= 1
+
+    hitsa.rollback(snap)
+    assert len(hitsa.get_rules()) == 0
+    assert len(hitsa.revision_history.records) == 0
+    assert hitsa.engine.n_predict_promotions == 0
+

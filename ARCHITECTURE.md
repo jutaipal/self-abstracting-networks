@@ -33,7 +33,8 @@ Layer 2: Independently Usable Specialists (lazy-loaded; zero forced cross-import
          │                    ├── PredictiveASA (mode="predictive", alias "discriminative")
          │                    └── JointASA (shared JointModel contract + legacy "hybrid" fallback)
          ├── san.itsa       : Inference-Time Self-Abstraction (wraps ANY san.core.Predictor)
-         │                    ├── DynamicReversibleITSA (strict causal predict_one -> observe -> revise)
+         │                    ├── DynamicReversibleITSA (flat O(1) reverse CUSUM + Version Space)
+         │                    ├── HierarchicalTriPermissionITSA (tri-permission + orthogonal pairs + EIG)
          │                    ├── InferenceTimeSelfAbstractor (ITSAEngine), SignedAutoseedAnomalyDetector
          │                    └── LogitContrastSteerer (frozen LLM/diffusion token logit steering)
          ├── san.autoseed   : Thin optional bridge to independently installable `autoseed_graph`
@@ -89,7 +90,7 @@ This branch (`unified-self-abstractor-api`) does **not** take ownership of ongoi
 
 | Specialist Branch | Owned Artifacts | Interface Contract with `san` |
 | :--- | :--- | :--- |
-| `inference-time-self-abstraction` (`c78a22a1`) | Lean 4 proofs (87 theorems), ITSA benchmarks & new dynamic algorithms | `inference_self_abstraction/{itsa_engine,dynamic_reversible_itsa}.py` runtime snapshot synced cleanly; `san.itsa.DynamicReversibleITSA` wraps any `san.core.Predictor`. |
+| `inference-time-self-abstraction` (`e1d3d0d`) | Lean 4 proofs (101 theorems), ITSA benchmarks & new dynamic/hierarchical algorithms | `inference_self_abstraction/{itsa_engine,dynamic_reversible_itsa,hierarchical_tri_permission_itsa}.py` runtime snapshot synced cleanly; `san.itsa.{DynamicReversibleITSA,HierarchicalTriPermissionITSA}` wrap any `san.core.Predictor`. |
 | `adversarial-self-abstractor` (`71a8911`, `2eeebb6`) | DNA/Protein 3D MD/voxel distillation (`protein_dms/`), Kraft+BCE+Fluid router | Reconciled `proposer_router.py` (Kraft + native Bernoulli-BCE + Fluid + Feature-Keeper); 3D protein physics pipelines remain independent consumers of `san.core` / `san.eval`. |
 | `adversarial-self-extraction` (`d5384c0`) | Synthetic/Omniglot/Music generative benchmarks & Phase-6 hybrid | Reconciled Phase-6 `fluid_hybrid.py`, `replace_swap`, `kraft_meff`, shifted returns into `san.asa.GenerativeASA` while preserving `adversarial_self_extraction` shim. |
 | `jutaipal/autoseed_graph` (`main@6fb7906`) | Standalone C/OpenMP `fastmotifs`, `kmer_nd`, `layer_cake`, `hierarchical_pwm` | Zero SAN dependency; consumed via lazy optional `san.autoseed` bridge. |

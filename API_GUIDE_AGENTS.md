@@ -17,7 +17,7 @@ This document is the exact machine-actionable specification for calling, extendi
   - **NOTE:** `SpectralRLCTPhaseSwitch` (uncentered `X^T X` Gram log-det) and `estimate_spectral_deff` (centered `X_c^T X_c / N` Ridge trace DoF) are mathematically distinct — check `THEORY_PROVENANCE` before choosing.
 - **Independently Usable Specialists:**
   - Consolidated ASA: `from san.asa import GenerativeASA, FeatureKeeperASA, PredictiveASA, JointASA, JointASAConfig`
-  - Inference-Time SA: `from san.itsa import DynamicReversibleITSA, InferenceTimeSelfAbstractor, SignedAutoseedAnomalyDetector, LearnedComputeAllocator, LogitContrastSteerer`
+  - Inference-Time SA: `from san.itsa import DynamicReversibleITSA, HierarchicalTriPermissionITSA, discover_correlated_pair_groups, select_next_query_eig, OrthogonalPairGroup, HierarchicalDormantTree, InferenceTimeSelfAbstractor, SignedAutoseedAnomalyDetector, LearnedComputeAllocator, LogitContrastSteerer`
   - Optional Autoseed Graph Bridge: `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer, is_autoseed_graph_available, load_autoseed_graph`
   - Evaluation & GAME: `from san.eval import evaluate_predictor_f45, evaluate_generator, evaluate_online_causal, GamePredictorAdapter`
 - **Adding a New Learning Algorithm (Zero Inheritance Required):**
