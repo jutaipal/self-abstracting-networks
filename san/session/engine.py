@@ -1157,6 +1157,9 @@ class SANSession:
         # 2b. Univariate nonlinear screen: `square`, `abs`, and continuous `hinge_pos` (BUG-002 & BUG-003 fixes!)
         #     Ranked strictly by residual correlation on X_train independent of linear correlation
         #     so even-symmetric targets (e.g., Ising, Galileo t^2) and regime knees (a_0) are never missed!
+        active_linear_cols = {
+            sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
+        }
         uni_nl_scores: List[Tuple[float, str, int, Optional[float]]] = []
         uni_floor = float(self.strategy.get("univariate_nl_corr_floor", 0.08))
         for j in range(self.n_features):
@@ -1173,14 +1176,18 @@ class SANSession:
                     sc_u = abs(float(np.dot(vc, r_c) / (vn * r_n)))
                     if sc_u >= uni_floor:
                         uni_nl_scores.append((round(sc_u, 6), kind_u, j, thr_u))
-            for knot in self._train_hinge_knots[j]:
-                hv = np.maximum(0.0, xj - knot)
-                hc = hv - float(np.mean(hv))
-                hn = float(np.linalg.norm(hc))
-                if hn > 1e-8:
-                    sc_h = abs(float(np.dot(hc, r_c) / (hn * r_n)))
-                    if sc_h >= uni_floor:
-                        uni_nl_scores.append((round(sc_h, 6), "hinge_pos", j, knot))
+            # Marginality principle: only propose 1D slope-break `hinge_pos(j, knot)` AFTER
+            # `linear(j)` is already active, so a hinge refines slope rather than replacing
+            # the global linear trend and flat-lining on left-tail OOD extrapolation!
+            if j in active_linear_cols:
+                for knot in self._train_hinge_knots[j]:
+                    hv = np.maximum(0.0, xj - knot)
+                    hc = hv - float(np.mean(hv))
+                    hn = float(np.linalg.norm(hc))
+                    if hn > 1e-8:
+                        sc_h = abs(float(np.dot(hc, r_c) / (hn * r_n)))
+                        if sc_h >= uni_floor:
+                            uni_nl_scores.append((round(sc_h, 6), "hinge_pos", j, knot))
         uni_nl_scores.sort(key=lambda t: t[0], reverse=True)
         n_uni_budget = max(4, max_c // 4)
         for _sc, kind_u, j, thr_u in uni_nl_scores[:n_uni_budget]:

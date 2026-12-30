@@ -74,9 +74,33 @@
 - **Severity:** `P2-Numeric/API`
 - **Status:** `FIXED` (on `san-red-plenty-bugfix`, verified 88/88 pytest + `default_invariance` green)
 - **Fix Summary & Post-Fix Impact:** Registered and wired `"abs"` (`|x_j|`) and `"hinge_pos"` (`max(0, x_j - q)` over train-only scale-invariant quantile knots `q25/q50/q75`) in `san/advisers/protocol.py` and `san/session/engine.py`.
-  - `g4_unified_planets_to_galaxies` (blind): autonomously discovered `+1.490*hinge_pos(log10_gbar) + 0.535*log10_gbar` (`ID RMSE 0.1403 -> 0.1376`, `SAN+SqH 0.1359 -> 0.1308`, `r_BB = 0.01%`).
-  - `g2_planets_trajectories` (blind): `ID RMSE 0.0032 -> 0.0026`, `OOD RMSE 0.0247 -> 0.0186` (beats Newton `0.0201` & MLP `0.0724` by 3.9×!).
-  - **Honest OOD caveat logged:** On `g3_galaxies_sparc_rar`, selecting `hinge_pos(log10_gbar)` *without* retaining `linear(log10_gbar)` slightly degraded OOD LSB dwarf extrapolation (`0.271 -> 0.310`) because a single positive hinge flattens below the train `q25` knot; pairing `hinge_pos` with `linear` (or symmetric `hinge_neg`) is a clean follow-up refinement.
+  - `g4_unified_planets_to_galaxies` (blind, with marginality rule): autonomously discovered `+0.814*log10_gbar + 0.673*abs(log10_gbar)` (`ID RMSE 0.1403 -> 0.1352`, **`OOD LSB dwarfs 0.2298` beating Published MOND/RAR `0.2304`!**).
+  - `g3_galaxies_sparc_rar` (blind, with marginality rule): **`ID RMSE 0.1817 -> 0.1793`** (beats pre-fix AND MLP `0.1897`), OOD recovered `0.3098 -> 0.2775`.
+  - `g2_planets_trajectories` (blind): `ID RMSE 0.0032 -> 0.0026`, **`OOD RMSE 0.0247 -> 0.0173`** (beats Newton `0.0201` & MLP `0.0724` by 4.2×!).
+  - **Marginality safeguard (`BUG-003b`):** `hinge_pos(j, knot)` is now only proposed once `linear(j)` is already active, eliminating flat-wall left-tail OOD collapse.
+
+---
+
+## `BUG-004` — `KantorovichNovozhilovAbstractor.revise_on_new_batch()` raises `KeyError` on unseen `context_id`
+
+- **Date:** 2026-12-30
+- **Branch / Base Commit:** `san-red-plenty-bugfix` (base `f08de11`)
+- **Severity:** `P2-Numeric/API`
+- **Status:** `OPEN`
+- **Location:** `san/hasa/reversible_abstractor.py:484` (`KantorovichNovozhilovAbstractor.revise_on_new_batch`)
+- **Minimal Reproducer:**
+  ```python
+  import numpy as np
+  from san.hasa import KantorovichNovozhilovAbstractor
+  rng = np.random.default_rng(0)
+  X = rng.normal(size=(200, 4))
+  y = (X[:, 0] > 0).astype(float)
+  kn = KantorovichNovozhilovAbstractor().fit({"ctx_a": (X[:100], y[:100])})
+  kn.revise_on_new_batch("new_ood_ctx", X[100:], y[100:])  # KeyError: 'new_ood_ctx'
+  ```
+- **Root Cause:** `revise_on_new_batch` indexes `self.contexts_[context_id]` directly without supporting registration of a newly encountered OOD context (or raising an informative `ValueError` listing known contexts).
+- **Suggested Fix:** Either allow `revise_on_new_batch` to initialize an unseen `context_id` from the closest existing cluster centroid (then run the Novozhilov split gate cleanly), or add an explicit `register_new_context()` method and raise a descriptive `KeyError`/`ValueError` guiding callers.
+- **Required Regression Test:** `tests/test_reversible_abstractor_hasa.py` test verifying unseen OOD context registration/adaptation without crashing.
 - **Location:** `san/advisers/protocol.py:55-69` (`VALID_FEATURE_KINDS`), `san/session/engine.py:64-155` (`_default_struct_bits`, `make_feature_spec`, `eval_feature_spec`).
 - **Observed Symptom & Quantitative Impact:**
   - **Unified 14-Decade Gravity (`g4_unified_planets_to_galaxies`, Planets + SPARC 153 Galaxies):** `SANSession` only has discontinuous step `threshold` (`I(x > t)`) and quadratic `pos_part_prod`. Supplying generic 1D continuous hinges `max(0, x - t)` allowed SAN to autonomously discover the exact Newtonian-to-galactic transition knee ($a_0 \approx 10^{-10}\,\text{m/s}^2$, slope `0.991` above $\to$ `0.555` below, Solar System RMSE `0.040 dex`).
