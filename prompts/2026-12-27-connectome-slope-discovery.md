@@ -954,3 +954,13 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
      - G4 4-Family Layer-Cake v0.1.8 (4/4 up!): Reggae Hard `0.729 -> 0.894 (+0.165)` (3 rules: `std_pitch`, `back_density`, `q_maj`), Shredders Hard `0.731 -> 0.825` / Soft `0.841 -> 0.869` (`q_pow5` + 5th skips), Moore Soft `0.650 -> 0.666`, Santana Soft `0.712 -> 0.725`.
   2. **HASA Weitzman #1 (`Audio F0 Bends/Vibrato/Dynamics`) on `wjazzd.db` (110 real audio-aligned solos, 8 jazz legends):**
      - Chords added `0.000` to Layer-Cake v0.1.8 (shared jazz standards), whereas **Audio F0 Bends/Vibrato/Dynamics** jumped Layer-Cake v0.1.8 **`0.8003 -> 0.8475 (+0.0472 AUC)`** (`Top-1 45.5% -> 49.1%`) while **shrinking** the crystal model (`k = 4.8 -> 4.0`)! Dense LR Top-1 hit `72.7%` (up from `70.0%`).
+
+### Prompt 122 (2026-12-30)
+> is Zenodo down also?
+> OK, then go on, do you think HASA helps?
+
+- **Commit:** `signed-recursive-autoseed@4690fde` (`guitarset_hasa_weitzman1_f0_audit.py`)
+- **GuitarSet Verification (39 MB `annotation.zip` from Zenodo doi:10.5281/zenodo.3371780, 360 real human JAMS performances, 180 solos, 16,861 notes with 5.8-ms string-by-string F0):**
+  1. **Task A (6 Real Human Guitarists, Progression-Split CV):** MIDI-only `0.9487 / 77.8%` -> `+Chords (Wave-0 #2)` `0.9700 / 80.0%` -> **`+Continuous F0 (HASA Weitzman #1)` `0.9850 / 90.0% (+12.2%)`** -> **Full Stack `0.9919 / 91.1%`**.
+  2. **Task B (5 Musical Styles, Unseen-Player CV):** MIDI-only LR `0.6155 / 27.8%` (LC-v0.1.8 `0.6759 / 34.4%, k=3.2`) -> **`+Chords (Wave-0 #2)` LR `0.7399 / 40.6% (+12.8%)`**; F0 alone `0.6109` (confirming HASA's goal-oriented `target_operator` separation: F0 identifies players, chords identify styles!).
+  3. **Real Human Guitar Physics vs Our DSP:** Bend rise time `143 ms` (our DSP: `140 ms`), vibrato half-amp `+/-31.0c` (ours: `+/-25c`), held-note intonation accuracy `6.4c`, real vibrato rate `4.36 Hz` (ours: `5.8 Hz` -> slower is warmer!), real vibrato onset delay `273 ms` (ours: `160 ms` -> longer clean-ring delay!).
