@@ -1,0 +1,90 @@
+{
+  "runtime_sec": 33.1,
+  "task_a_6players": {
+    "1_midi_notes_only": {
+      "lr_auc": 0.9487,
+      "lr_top1": 0.7778,
+      "lc_v018_auc": 0.5928,
+      "lc_v018_top1": 0.2,
+      "lc_mean_k": 1.2
+    },
+    "2_plus_chords_wave0": {
+      "lr_auc": 0.97,
+      "lr_top1": 0.8,
+      "lc_v018_auc": 0.5692,
+      "lc_v018_top1": 0.1833,
+      "lc_mean_k": 1.2
+    },
+    "3_plus_f0_bends_weitzman1": {
+      "lr_auc": 0.985,
+      "lr_top1": 0.9,
+      "lc_v018_auc": 0.5882,
+      "lc_v018_top1": 0.2056,
+      "lc_mean_k": 2.2
+    },
+    "4_full_midi_chords_f0": {
+      "lr_auc": 0.9919,
+      "lr_top1": 0.9111,
+      "lc_v018_auc": 0.5882,
+      "lc_v018_top1": 0.2056,
+      "lc_mean_k": 2.2
+    }
+  },
+  "task_b_5styles": {
+    "1_midi_notes_only": {
+      "lr_auc": 0.6155,
+      "lr_top1": 0.2778,
+      "lc_v018_auc": 0.6759,
+      "lc_v018_top1": 0.3444,
+      "lc_mean_k": 3.2
+    },
+    "2_plus_chords_wave0": {
+      "lr_auc": 0.7399,
+      "lr_top1": 0.4056,
+      "lc_v018_auc": 0.6133,
+      "lc_v018_top1": 0.2,
+      "lc_mean_k": 1.0
+    },
+    "3_plus_f0_bends_weitzman1": {
+      "lr_auc": 0.6109,
+      "lr_top1": 0.2889,
+      "lc_v018_auc": 0.6436,
+      "lc_v018_top1": 0.2889,
+      "lc_mean_k": 3.6
+    },
+    "4_full_midi_chords_f0": {
+      "lr_auc": 0.7056,
+      "lr_top1": 0.3667,
+      "lc_v018_auc": 0.6133,
+      "lc_v018_top1": 0.2,
+      "lc_mean_k": 1.0
+    }
+  },
+  "human_physics": {
+    "n_solos": 180,
+    "total_notes": 16861,
+    "total_bends_detected": 2701,
+    "bend_rate_pct": 16.02,
+    "bend_depth_median_cents": 103.4,
+    "bend_depth_iqr_cents": [
+      77.4,
+      155.3
+    ],
+    "bend_rise_median_ms": 143.4,
+    "vibrato_rate_on_held_pct": 75.1,
+    "vibrato_half_amp_median_cents": 31.0,
+    "vibrato_half_amp_iqr_cents": [
+      16.2,
+      62.5
+    ],
+    "vibrato_freq_median_hz": 4.36,
+    "vibrato_delay_median_ms": 272.8,
+    "held_note_intonation_median_err_cents": 6.4,
+    "our_dsp_params": {
+      "vib_half_amp_cents": 25.0,
+      "vib_freq_hz": 5.8,
+      "vib_delay_ms": 160.0,
+      "bend_rise_ms": 140.0
+    }
+  }
+}
