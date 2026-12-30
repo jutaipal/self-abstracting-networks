@@ -1,0 +1,375 @@
+{
+  "runtime_sec": 68.0,
+  "n_real_corpus": 965,
+  "domain_counts": {
+    "Classical": 300,
+    "RockMetal": 209,
+    "Jazz": 456
+  },
+  "cv_innovator_vs_canon": {
+    "Coarse_6D_SpotifyProxy": {
+      "roc_auc": 0.7796,
+      "mean_features": 6.0
+    },
+    "Monolithic_56D_L2": {
+      "roc_auc": 0.893,
+      "mean_features": 56.0
+    },
+    "LayerCake_56D_NoHyp": {
+      "roc_auc": 0.828,
+      "mean_features": 8.8
+    },
+    "LayerCake_56D_Hyp": {
+      "roc_auc": 0.7851,
+      "mean_features": 6.0
+    },
+    "LayerCake_56D_SoftFloor": {
+      "roc_auc": 0.8264,
+      "mean_features": 56.0
+    }
+  },
+  "layer_cake_peeled_features": [
+    [
+      "chromatic_mass",
+      0.1681
+    ],
+    [
+      "ioi_cv",
+      0.1608
+    ],
+    [
+      "pc_6_Tritone",
+      0.1537
+    ],
+    [
+      "pc_10_m7",
+      0.1339
+    ],
+    [
+      "burstiness",
+      0.1339
+    ],
+    [
+      "contour_rev",
+      -0.1292
+    ],
+    [
+      "iv_entropy",
+      -0.1273
+    ],
+    [
+      "iv_M6",
+      -0.118
+    ],
+    [
+      "reg_low_frac",
+      0.1163
+    ],
+    [
+      "pc_7_P5",
+      -0.1114
+    ],
+    [
+      "tempo_proxy",
+      0.1096
+    ],
+    [
+      "pitch_std",
+      0.0827
+    ],
+    [
+      "pitch_range",
+      0.082
+    ]
+  ],
+  "items": {
+    "M01": {
+      "code": "M01",
+      "hypothesis": "TEXTURED_GROUND_FUSION",
+      "subtype": "woodblock_5_8_lyrical_cello",
+      "description": "Textured-ground fusion (woodblock_5_8_lyrical_cello): striated rhythmic ostinato ground + warm floating melody",
+      "caller_pct": 48.6,
+      "p_layer_cake": 0.2881,
+      "knn5_canon_56d": 2.029,
+      "fg_silence": 0.053,
+      "ioi_entropy": 0.225,
+      "iv_entropy": 0.53,
+      "chromatic_mass": 0.0,
+      "pca_xy": [
+        0.454,
+        0.854
+      ],
+      "file_kb": 223.6
+    },
+    "M02": {
+      "code": "M02",
+      "hypothesis": "STEALTH_MUSIC_SLOP",
+      "subtype": "chaotic_chromatic_spam",
+      "description": "Stealth music slop: relentless uniform random pitch spam (no figure-ground or form)",
+      "caller_pct": 53.0,
+      "p_layer_cake": 0.5734,
+      "knn5_canon_56d": 1.273,
+      "fg_silence": 0.045,
+      "ioi_entropy": 0.506,
+      "iv_entropy": 0.541,
+      "chromatic_mass": 0.309,
+      "pca_xy": [
+        0.69,
+        -0.419
+      ],
+      "file_kb": 161.7
+    },
+    "M03": {
+      "code": "M03",
+      "hypothesis": "LAYER_CAKE_PEELED_VISION",
+      "subtype": "lc_peeled_coltrane_syncop",
+      "description": "Layer-Cake peeled innovator vision (lc_peeled_coltrane_syncop): chromatic/tritone color + syncopation + silence voids",
+      "caller_pct": 70.8,
+      "p_layer_cake": 0.4768,
+      "knn5_canon_56d": 1.506,
+      "fg_silence": 0.418,
+      "ioi_entropy": 0.511,
+      "iv_entropy": 0.85,
+      "chromatic_mass": 0.193,
+      "pca_xy": [
+        -0.113,
+        -0.19
+      ],
+      "file_kb": 167.0
+    },
+    "M04": {
+      "code": "M04",
+      "hypothesis": "SUBTLE_DIM_SPIKE_MUSIC",
+      "subtype": "phrygian_b2_shadow_duet",
+      "description": "Subtle modal shadow spike: luminous A-major melody shadowed by dark Bb (b2) cello counterpoint",
+      "caller_pct": 72.6,
+      "p_layer_cake": 0.4083,
+      "knn5_canon_56d": 1.746,
+      "fg_silence": 0.467,
+      "ioi_entropy": 0.226,
+      "iv_entropy": 0.583,
+      "chromatic_mass": 0.17,
+      "pca_xy": [
+        -0.173,
+        0.239
+      ],
+      "file_kb": 159.5
+    },
+    "M05": {
+      "code": "M05",
+      "hypothesis": "STEALTH_MUSIC_SLOP",
+      "subtype": "corporate_four_chord_loop",
+      "description": "Stealth music clich\u00e9: mechanical I-V-vi-IV corporate elevator loop",
+      "caller_pct": 20.0,
+      "p_layer_cake": 0.1989,
+      "knn5_canon_56d": 1.648,
+      "fg_silence": 0.25,
+      "ioi_entropy": 0.0,
+      "iv_entropy": 0.571,
+      "chromatic_mass": 0.0,
+      "pca_xy": [
+        0.534,
+        0.964
+      ],
+      "file_kb": 140.9
+    },
+    "M06": {
+      "code": "M06",
+      "hypothesis": "RANDOM_FEATURE_SPACE_MUSIC",
+      "subtype": "random_music_coord_3",
+      "description": "Unguided random music feature coordinate #3 (pcs=[0, 1, 5, 6, 7, 10], step=0.31s, pluck+pad)",
+      "caller_pct": 69.7,
+      "p_layer_cake": 0.5285,
+      "knn5_canon_56d": 1.323,
+      "fg_silence": 0.407,
+      "ioi_entropy": 0.645,
+      "iv_entropy": 0.749,
+      "chromatic_mass": 0.111,
+      "pca_xy": [
+        0.087,
+        -0.305
+      ],
+      "file_kb": 161.3
+    },
+    "M07": {
+      "code": "M07",
+      "hypothesis": "TEXTURED_GROUND_FUSION",
+      "subtype": "striated_harp_drone_rhodes",
+      "description": "Textured-ground fusion (striated_harp_drone_rhodes): striated rhythmic ostinato ground + warm floating melody",
+      "caller_pct": 48.5,
+      "p_layer_cake": 0.2345,
+      "knn5_canon_56d": 2.165,
+      "fg_silence": 0.089,
+      "ioi_entropy": 0.157,
+      "iv_entropy": 0.375,
+      "chromatic_mass": 0.0,
+      "pca_xy": [
+        0.871,
+        0.292
+      ],
+      "file_kb": 196.0
+    },
+    "M08": {
+      "code": "M08",
+      "hypothesis": "SUBTLE_DIM_SPIKE_MUSIC",
+      "subtype": "metric_7_8_fold_arpeggio",
+      "description": "Subtle metric dimensional spike: calm 4/4 acoustic arpeggio folding into 7/8 every 3rd bar",
+      "caller_pct": 48.7,
+      "p_layer_cake": 0.3118,
+      "knn5_canon_56d": 1.48,
+      "fg_silence": 0.155,
+      "ioi_entropy": 0.626,
+      "iv_entropy": 0.634,
+      "chromatic_mass": 0.055,
+      "pca_xy": [
+        0.31,
+        0.811
+      ],
+      "file_kb": 208.8
+    },
+    "M09": {
+      "code": "M09",
+      "hypothesis": "RANDOM_FEATURE_SPACE_MUSIC",
+      "subtype": "random_music_coord_2",
+      "description": "Unguided random music feature coordinate #2 (pcs=[0, 6, 7, 8, 9, 11], step=0.31s, piano+pad)",
+      "caller_pct": 65.7,
+      "p_layer_cake": 0.3084,
+      "knn5_canon_56d": 1.787,
+      "fg_silence": 0.408,
+      "ioi_entropy": 0.727,
+      "iv_entropy": 0.594,
+      "chromatic_mass": 0.238,
+      "pca_xy": [
+        0.231,
+        -0.455
+      ],
+      "file_kb": 124.0
+    },
+    "M10": {
+      "code": "M10",
+      "hypothesis": "SUBTLE_DIM_SPIKE_MUSIC",
+      "subtype": "microtonal_bell_nocturne",
+      "description": "Subtle timbral/microtonal spike: nocturnal Rhodes study pierced by one +35c bronze chime",
+      "caller_pct": 88.4,
+      "p_layer_cake": 0.6531,
+      "knn5_canon_56d": 2.112,
+      "fg_silence": 0.848,
+      "ioi_entropy": 0.494,
+      "iv_entropy": 0.726,
+      "chromatic_mass": 0.0,
+      "pca_xy": [
+        -0.128,
+        -0.324
+      ],
+      "file_kb": 146.3
+    },
+    "M11": {
+      "code": "M11",
+      "hypothesis": "LAYER_CAKE_PEELED_VISION",
+      "subtype": "lc_peeled_tritone_silence",
+      "description": "Layer-Cake peeled innovator vision (lc_peeled_tritone_silence): chromatic/tritone color + syncopation + silence voids",
+      "caller_pct": 81.0,
+      "p_layer_cake": 0.5734,
+      "knn5_canon_56d": 1.702,
+      "fg_silence": 0.529,
+      "ioi_entropy": 0.515,
+      "iv_entropy": 0.8,
+      "chromatic_mass": 0.181,
+      "pca_xy": [
+        -0.415,
+        0.15
+      ],
+      "file_kb": 172.6
+    },
+    "M12": {
+      "code": "M12",
+      "hypothesis": "LAYER_CAKE_PEELED_VISION",
+      "subtype": "lc_peeled_debussy_wholetone",
+      "description": "Layer-Cake peeled innovator vision (lc_peeled_debussy_wholetone): chromatic/tritone color + syncopation + silence voids",
+      "caller_pct": 72.8,
+      "p_layer_cake": 0.4874,
+      "knn5_canon_56d": 1.51,
+      "fg_silence": 0.453,
+      "ioi_entropy": 0.521,
+      "iv_entropy": 0.776,
+      "chromatic_mass": 0.299,
+      "pca_xy": [
+        -0.08,
+        0.214
+      ],
+      "file_kb": 155.5
+    },
+    "M13": {
+      "code": "M13",
+      "hypothesis": "SUBTLE_DIM_SPIKE_MUSIC",
+      "subtype": "harmonic_alien_bar_waltz",
+      "description": "Subtle harmonic dimensional spike: calm chamber waltz with one alien dim7/tritone pivot bar",
+      "caller_pct": 66.4,
+      "p_layer_cake": 0.4441,
+      "knn5_canon_56d": 1.269,
+      "fg_silence": 0.447,
+      "ioi_entropy": 0.591,
+      "iv_entropy": 0.505,
+      "chromatic_mass": 0.121,
+      "pca_xy": [
+        -0.394,
+        0.517
+      ],
+      "file_kb": 192.4
+    },
+    "M14": {
+      "code": "M14",
+      "hypothesis": "TEXTURED_GROUND_FUSION",
+      "subtype": "polyrhythm_grain_piano_song",
+      "description": "Textured-ground fusion (polyrhythm_grain_piano_song): striated rhythmic ostinato ground + warm floating melody",
+      "caller_pct": 62.2,
+      "p_layer_cake": 0.3833,
+      "knn5_canon_56d": 2.38,
+      "fg_silence": 0.176,
+      "ioi_entropy": 0.302,
+      "iv_entropy": 0.445,
+      "chromatic_mass": 0.063,
+      "pca_xy": [
+        0.698,
+        0.112
+      ],
+      "file_kb": 173.7
+    },
+    "M15": {
+      "code": "M15",
+      "hypothesis": "RANDOM_FEATURE_SPACE_MUSIC",
+      "subtype": "random_music_coord_1",
+      "description": "Unguided random music feature coordinate #1 (pcs=[0, 1, 3, 4, 6], step=0.30s, pluck+bell)",
+      "caller_pct": 78.4,
+      "p_layer_cake": 0.3564,
+      "knn5_canon_56d": 2.444,
+      "fg_silence": 0.574,
+      "ioi_entropy": 0.815,
+      "iv_entropy": 0.715,
+      "chromatic_mass": 0.254,
+      "pca_xy": [
+        0.09,
+        -0.156
+      ],
+      "file_kb": 105.9
+    },
+    "M16": {
+      "code": "M16",
+      "hypothesis": "RANDOM_FEATURE_SPACE_MUSIC",
+      "subtype": "random_music_coord_4",
+      "description": "Unguided random music feature coordinate #4 (pcs=[2, 3, 4, 6, 7, 10], step=0.17s, rhodes+pluck)",
+      "caller_pct": 68.8,
+      "p_layer_cake": 0.5568,
+      "knn5_canon_56d": 1.403,
+      "fg_silence": 0.326,
+      "ioi_entropy": 0.747,
+      "iv_entropy": 0.76,
+      "chromatic_mass": 0.292,
+      "pca_xy": [
+        -0.054,
+        -0.27
+      ],
+      "file_kb": 157.1
+    }
+  }
+}

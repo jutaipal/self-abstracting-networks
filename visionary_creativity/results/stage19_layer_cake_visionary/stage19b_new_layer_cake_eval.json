@@ -1,0 +1,57 @@
+{
+  "New Default (auto LOO, max, hard)": {
+    "spearman": 0.2407,
+    "p": 0.04799,
+    "auc_ns": 0.5274,
+    "auc_vis": 0.5026,
+    "per_series_vis": [
+      0.5,
+      0.75,
+      0.592
+    ]
+  },
+  "New + soft_floor=True (T=2.0)": {
+    "spearman": 0.347,
+    "p": 0.00374,
+    "auc_ns": 0.69,
+    "auc_vis": 0.6892,
+    "per_series_vis": [
+      0.773,
+      0.841,
+      0.63
+    ]
+  },
+  "New + soft_floor=True (T=3.5, l2=3.0)": {
+    "spearman": 0.3626,
+    "p": 0.00238,
+    "auc_ns": 0.6991,
+    "auc_vis": 0.7143,
+    "per_series_vis": [
+      0.773,
+      0.886,
+      0.655
+    ]
+  },
+  "New + backtrack=True (hard)": {
+    "spearman": 0.2407,
+    "p": 0.04799,
+    "auc_ns": 0.5274,
+    "auc_vis": 0.5026,
+    "per_series_vis": [
+      0.5,
+      0.75,
+      0.592
+    ]
+  },
+  "New + soft_floor + backtrack (T=3.0)": {
+    "spearman": 0.3586,
+    "p": 0.00268,
+    "auc_ns": 0.6981,
+    "auc_vis": 0.705,
+    "per_series_vis": [
+      0.773,
+      0.886,
+      0.639
+    ]
+  }
+}

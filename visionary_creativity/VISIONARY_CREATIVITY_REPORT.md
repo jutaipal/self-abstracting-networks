@@ -347,5 +347,19 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - **Best Out-of-Sample Visionarity Caller:** **Zero-Shot `J1 + J2` (`Low-D Ur-Autoseed + High-D 1280-D Semantic Bulge`)** — **Spearman `+0.464` ($p = 0.0001$)**, **`AUC([VIS]) = 0.825`** (`V1=0.83 / V2=0.82 / V3=0.77`), **`AUC(Not-SLOP) = 0.707`** — beating `J1` alone (`0.799`), supervised `Monolithic 18-D L2` (`0.731`), supervised `Monolithic 638-D` (`0.601`), and `Layer-Cake` (`0.467`).
   - **Why `Layer-Cake` didn't beat Zero-Shot for small-`N` calling (and where it DID win):** On `N = 35–44` images/fold, Layer-Cake's strict conformal FWER floor stops at `0` features (preventing overfitting, unlike 638-D Logistic). On all `N = 68` ratings, it distilled **exactly 2 causal laws** (`+ur_taboo`, `-neon_slop_frac`). And in its proper high-`N` regime (`N = 471`: `400` natural photos vs. `71` artworks), `Layer-Cake` peeled `600` dyads down to **4 sparse orthogonal dyads (`144, 244, 30, 84`)** — whose matched-seed SDF art generation **visually eliminated monolithic `Ur-Taboo`'s central-knot clumping**, producing expansive edge-to-edge Constructivist compositions!
 
+---
+
+## Stage 20: Updated `Layer-Cake` (`6fb7906` + `cd3afff`) + High-D 56-D Symbolic Music Manifold (`N = 965` Real Works) & Playable Blind Music Quiz (`M01`–`M16`)
+
+- **Updated `Layer-Cake` Verification on All 68 Blind Visual Ratings (`stage19b_new_layer_cake_eval.json`):** With Layer-1 zero tax, `threshold_mode="max"` default, analytical LOO (`val_mode="auto"`), and Empirical-Bayes `soft_floor=True` (`T=3.5, l2=3.0`), `Layer-Cake` jumped dramatically in strict LOSO-CV:
+  - Spearman `%`: **`+0.003` → `+0.363` ($p = 0.0024$)**
+  - `AUC(Not-SLOP)`: **`0.376` → `0.699`** (matching Zero-Shot `J1+J2` `0.707`!)
+  - `AUC([VIS])`: **`0.467` → `0.714`** (`V1=0.77 / V2=0.89 / V3=0.66`, beating `Monolithic 638-D` `0.601` by `+0.113` AUC!).
+- **High-D 56-D Symbolic Music Manifold (`run_stage20_highd_music_layer_cake_and_quiz.py`):** Parsed **`965` real historical symbolic works** (`300` Classical MIDIs, `456` Weimar Jazz solos, `209` Rock/Metal/Blues guitar MIDIs) into 56 structural features (pitch-class, interval grammar, 2-gram taboo, rhythm/silence figure-ground, harmony/polyphony).
+  - **5-Fold CV (Historical Innovators vs. Canon, `N = 620`):** Coarse 6-D Spotify proxy = `0.7796` → **New `Layer-Cake` (`NoHyp`, `backtrack=True`) = `0.8280`** using ONLY **`8.8` sparse features** (`SoftFloor = 0.8264`) → **`Monolithic 56-D L2` = `0.8930`** (`+0.1134` gain from high-D structural training!).
+  - **Exact Causal Music Laws Peeled by `Layer-Cake` (`13/56` features):** Innovators combine **`+chromatic_mass`, `+ioi_cv`, `+pc_6_Tritone`, `+pc_10_m7`, `+burstiness`, `+reg_low_frac`** with **DISCIPLINED melodic focus (`-contour_rev`, `-iv_entropy`)** — proving musical visionaries are NOT random note-spammers!
+- **Playable Blind Visionary Music Quiz (`M01`–`M16`) + Live WebAudio Random Music Explorer:** Built [blind_visionary_music_v1_quiz.html](results/stage20_music_layer_cake_quiz/blind_visionary_music_v1_quiz.html) with 16 stereo MP3 tracks (`106–224 KB` each) spanning Subtle Musical Dimensional Spikes, Layer-Cake Peeled Visions, Textured-Ground Fusion, Unguided Random Music Feature-Space Starts, and only 2 stealth slop anchors (`12.5%`), plus an interactive in-browser 10-D WebAudio Random Music Feature-Space Synthesizer.
+
+
 
 

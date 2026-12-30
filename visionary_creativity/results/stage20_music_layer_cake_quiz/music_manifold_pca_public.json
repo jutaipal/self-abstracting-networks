@@ -1,0 +1,1659 @@
+{
+  "n_real_corpus": 965,
+  "top_lc_features": [
+    [
+      "chromatic_mass",
+      0.1681
+    ],
+    [
+      "ioi_cv",
+      0.1608
+    ],
+    [
+      "pc_6_Tritone",
+      0.1537
+    ],
+    [
+      "pc_10_m7",
+      0.1339
+    ],
+    [
+      "burstiness",
+      0.1339
+    ],
+    [
+      "contour_rev",
+      -0.1292
+    ],
+    [
+      "iv_entropy",
+      -0.1273
+    ],
+    [
+      "iv_M6",
+      -0.118
+    ]
+  ],
+  "points": [
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        1.003,
+        -0.345
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.341,
+        0.129
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.054,
+        -0.568
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.14,
+        0.445
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.328,
+        -0.101
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.328,
+        0.727
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.596,
+        0.679
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.653,
+        -0.413
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        -0.054,
+        0.218
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.218,
+        0.758
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.191,
+        0.604
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.159,
+        0.133
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.284,
+        0.35
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.199,
+        0.176
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.031,
+        0.984
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.247,
+        -0.132
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.697,
+        0.853
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.185,
+        0.598
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.457,
+        1.15
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.37,
+        0.165
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.339,
+        0.744
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.42,
+        0.22
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Brahms",
+      "style": "Brahms",
+      "xy": [
+        0.503,
+        -0.221
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.188,
+        0.362
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.386,
+        0.01
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        -0.057,
+        -0.421
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Wagner",
+      "style": "Wagner",
+      "xy": [
+        0.205,
+        0.485
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.425,
+        0.156
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.907,
+        -0.153
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.485,
+        1.15
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.546,
+        0.546
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.165,
+        0.674
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.258,
+        0.315
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Brahms",
+      "style": "Brahms",
+      "xy": [
+        0.448,
+        1.108
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.384,
+        0.431
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.007,
+        0.431
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.335,
+        0.358
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.136,
+        0.289
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Debussy",
+      "style": "Debussy",
+      "xy": [
+        0.196,
+        0.274
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.328,
+        0.727
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.349,
+        0.487
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.486,
+        -0.157
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        0.243,
+        1.049
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Brahms",
+      "style": "Brahms",
+      "xy": [
+        0.49,
+        0.699
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.26,
+        -0.648
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.426,
+        0.141
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Vivaldi",
+      "style": "Vivaldi",
+      "xy": [
+        0.159,
+        -0.005
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        1.12,
+        -1.15
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.205,
+        0.504
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Tchaikovsky",
+      "style": "Tchaikovsky",
+      "xy": [
+        0.418,
+        0.499
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.384,
+        0.259
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Mozart",
+      "style": "Mozart",
+      "xy": [
+        0.025,
+        0.585
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Brahms",
+      "style": "Brahms",
+      "xy": [
+        0.293,
+        -0.48
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.17,
+        -0.162
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Bach",
+      "style": "Bach",
+      "xy": [
+        0.598,
+        1.017
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Beethoven",
+      "style": "Beethoven",
+      "xy": [
+        -0.088,
+        0.446
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Debussy",
+      "style": "Debussy",
+      "xy": [
+        -0.003,
+        0.745
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Brahms",
+      "style": "Brahms",
+      "xy": [
+        0.376,
+        1.15
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Chopin",
+      "style": "Chopin",
+      "xy": [
+        0.236,
+        -0.489
+      ]
+    },
+    {
+      "domain": "Classical",
+      "artist": "Wagner",
+      "style": "Wagner",
+      "xy": [
+        0.029,
+        -0.733
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Charlie Parker",
+      "style": "BEBOP",
+      "xy": [
+        -0.59,
+        0.482
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Sidney Bechet",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.712,
+        -0.545
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Lester Young",
+      "style": "SWING",
+      "xy": [
+        -0.788,
+        -0.06
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Louis Armstrong",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.359,
+        -0.138
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Benny Goodman",
+      "style": "SWING",
+      "xy": [
+        -0.606,
+        0.4
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Steve Turre",
+      "style": "POSTBOP",
+      "xy": [
+        -0.681,
+        -0.167
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Sonny Rollins",
+      "style": "FUSION",
+      "xy": [
+        -0.55,
+        -0.089
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Pat Metheny",
+      "style": "POSTBOP",
+      "xy": [
+        -0.727,
+        -0.531
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Lee Konitz",
+      "style": "COOL",
+      "xy": [
+        -0.581,
+        0.435
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Miles Davis",
+      "style": "POSTBOP",
+      "xy": [
+        -0.85,
+        -0.36
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Dexter Gordon",
+      "style": "HARDBOP",
+      "xy": [
+        -0.836,
+        0.239
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Kenny Dorham",
+      "style": "POSTBOP",
+      "xy": [
+        -0.976,
+        -0.617
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Joe Lovano",
+      "style": "POSTBOP",
+      "xy": [
+        -0.836,
+        0.018
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Phil Woods",
+      "style": "BEBOP",
+      "xy": [
+        -0.943,
+        0.25
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Chet Baker",
+      "style": "COOL",
+      "xy": [
+        -0.727,
+        0.591
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Roy Eldridge",
+      "style": "SWING",
+      "xy": [
+        -1.026,
+        0.025
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Miles Davis",
+      "style": "HARDBOP",
+      "xy": [
+        -1.018,
+        -0.526
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Michael Brecker",
+      "style": "POSTBOP",
+      "xy": [
+        -0.795,
+        0.244
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "J.C. Higginbotham",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.464,
+        -0.05
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Sonny Stitt",
+      "style": "BEBOP",
+      "xy": [
+        -0.852,
+        -0.103
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Louis Armstrong",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.664,
+        -0.416
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Gerry Mulligan",
+      "style": "COOL",
+      "xy": [
+        -0.656,
+        0.467
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Don Ellis",
+      "style": "POSTBOP",
+      "xy": [
+        -1.003,
+        -0.24
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Roy Eldridge",
+      "style": "SWING",
+      "xy": [
+        -0.887,
+        -0.017
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Dizzy Gillespie",
+      "style": "BEBOP",
+      "xy": [
+        -0.81,
+        0.34
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Wayne Shorter",
+      "style": "POSTBOP",
+      "xy": [
+        -0.812,
+        0.473
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Steve Coleman",
+      "style": "POSTBOP",
+      "xy": [
+        -0.828,
+        0.227
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Curtis Fuller",
+      "style": "HARDBOP",
+      "xy": [
+        -0.758,
+        -0.505
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Kenny Garrett",
+      "style": "FUSION",
+      "xy": [
+        -0.713,
+        -0.405
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Don Byas",
+      "style": "SWING",
+      "xy": [
+        -0.897,
+        -0.054
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Lee Konitz",
+      "style": "COOL",
+      "xy": [
+        -0.904,
+        0.177
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "John Coltrane",
+      "style": "HARDBOP",
+      "xy": [
+        -0.957,
+        -0.012
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Dickie Wells",
+      "style": "SWING",
+      "xy": [
+        -0.622,
+        0.347
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "J.J. Johnson",
+      "style": "BEBOP",
+      "xy": [
+        -0.79,
+        0.31
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Pat Metheny",
+      "style": "POSTBOP",
+      "xy": [
+        -0.74,
+        -0.113
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Joshua Redman",
+      "style": "POSTBOP",
+      "xy": [
+        -0.609,
+        0.247
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Bix Beiderbecke",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.689,
+        0.627
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Eric Dolphy",
+      "style": "POSTBOP",
+      "xy": [
+        -0.892,
+        -0.037
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "J.J. Johnson",
+      "style": "BEBOP",
+      "xy": [
+        -0.684,
+        0.479
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Clifford Brown",
+      "style": "HARDBOP",
+      "xy": [
+        -0.823,
+        -0.304
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Charlie Parker",
+      "style": "BEBOP",
+      "xy": [
+        -0.902,
+        0.279
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "David Murray",
+      "style": "POSTBOP",
+      "xy": [
+        -0.765,
+        -0.12
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Buck Clayton",
+      "style": "SWING",
+      "xy": [
+        -0.747,
+        -0.215
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Lester Young",
+      "style": "SWING",
+      "xy": [
+        -0.731,
+        0.634
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Fats Navarro",
+      "style": "BEBOP",
+      "xy": [
+        -0.982,
+        -0.417
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Clifford Brown",
+      "style": "HARDBOP",
+      "xy": [
+        -0.932,
+        -0.177
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Lionel Hampton",
+      "style": "SWING",
+      "xy": [
+        -0.451,
+        -0.5
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Bob Berg",
+      "style": "POSTBOP",
+      "xy": [
+        -0.741,
+        -0.573
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Zoot Sims",
+      "style": "COOL",
+      "xy": [
+        -0.695,
+        0.224
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Bob Berg",
+      "style": "POSTBOP",
+      "xy": [
+        -0.822,
+        -0.454
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Chet Baker",
+      "style": "COOL",
+      "xy": [
+        -0.855,
+        -0.857
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Stan Getz",
+      "style": "COOL",
+      "xy": [
+        -0.937,
+        -0.104
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Herbie Hancock",
+      "style": "POSTBOP",
+      "xy": [
+        -0.949,
+        -0.154
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Louis Armstrong",
+      "style": "TRADITIONAL",
+      "xy": [
+        -0.68,
+        -0.54
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Miles Davis",
+      "style": "POSTBOP",
+      "xy": [
+        -0.87,
+        -0.489
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Wayne Shorter",
+      "style": "POSTBOP",
+      "xy": [
+        -0.749,
+        0.241
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Chu Berry",
+      "style": "SWING",
+      "xy": [
+        -0.896,
+        -0.262
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Herbie Hancock",
+      "style": "POSTBOP",
+      "xy": [
+        -0.922,
+        -0.098
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "Charlie Parker",
+      "style": "BEBOP",
+      "xy": [
+        -0.864,
+        -0.112
+      ]
+    },
+    {
+      "domain": "Jazz",
+      "artist": "John Coltrane",
+      "style": "POSTBOP",
+      "xy": [
+        -0.797,
+        -0.01
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.755,
+        -0.728
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        0.784,
+        -0.085
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Bob_Marley",
+      "style": "Bob_Marley",
+      "xy": [
+        0.763,
+        0.654
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Bob_Marley",
+      "style": "Bob_Marley",
+      "xy": [
+        0.896,
+        0.635
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "David_Gilmour",
+      "style": "David_Gilmour",
+      "xy": [
+        1.021,
+        -0.887
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Alexi_Laiho_COB",
+      "style": "Alexi_Laiho_COB",
+      "xy": [
+        0.583,
+        -0.419
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Gary_Moore",
+      "style": "Gary_Moore",
+      "xy": [
+        0.586,
+        -0.219
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        0.718,
+        0.275
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Mark_Knopfler",
+      "style": "Mark_Knopfler",
+      "xy": [
+        0.832,
+        0.013
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Emppu_Nightwish",
+      "style": "Emppu_Nightwish",
+      "xy": [
+        1.043,
+        -0.34
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        0.192,
+        0.828
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Emppu_Nightwish",
+      "style": "Emppu_Nightwish",
+      "xy": [
+        0.892,
+        -1.15
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eric_Clapton",
+      "style": "Eric_Clapton",
+      "xy": [
+        0.757,
+        -0.301
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Helloween_Shred",
+      "style": "Helloween_Shred",
+      "xy": [
+        0.633,
+        0.35
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Bob_Marley",
+      "style": "Bob_Marley",
+      "xy": [
+        1.087,
+        -0.823
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        0.638,
+        -0.139
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Tony_Iommi",
+      "style": "Tony_Iommi",
+      "xy": [
+        0.58,
+        0.504
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Jimmy_Page",
+      "style": "Jimmy_Page",
+      "xy": [
+        0.606,
+        0.252
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Ritchie_Blackmore",
+      "style": "Ritchie_Blackmore",
+      "xy": [
+        0.999,
+        -0.924
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Alexi_Laiho_COB",
+      "style": "Alexi_Laiho_COB",
+      "xy": [
+        0.331,
+        -0.079
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.419,
+        -0.897
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        0.499,
+        0.538
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Ritchie_Blackmore",
+      "style": "Ritchie_Blackmore",
+      "xy": [
+        0.577,
+        -0.427
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Dimebag_Pantera",
+      "style": "Dimebag_Pantera",
+      "xy": [
+        0.284,
+        -1.039
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Jimmy_Page",
+      "style": "Jimmy_Page",
+      "xy": [
+        0.793,
+        0.405
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        0.696,
+        -0.523
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eric_Clapton",
+      "style": "Eric_Clapton",
+      "xy": [
+        0.495,
+        0.077
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        1.0,
+        -0.511
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Tony_Iommi",
+      "style": "Tony_Iommi",
+      "xy": [
+        0.784,
+        -0.394
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Jimmy_Page",
+      "style": "Jimmy_Page",
+      "xy": [
+        0.616,
+        0.49
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Tony_Iommi",
+      "style": "Tony_Iommi",
+      "xy": [
+        0.459,
+        -1.15
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        0.943,
+        -0.139
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Helloween_Shred",
+      "style": "Helloween_Shred",
+      "xy": [
+        1.091,
+        -0.969
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.372,
+        0.043
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Mark_Knopfler",
+      "style": "Mark_Knopfler",
+      "xy": [
+        0.489,
+        0.719
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eric_Clapton",
+      "style": "Eric_Clapton",
+      "xy": [
+        0.939,
+        0.203
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Eddie_Van_Halen",
+      "style": "Eddie_Van_Halen",
+      "xy": [
+        1.074,
+        -0.167
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        0.92,
+        -0.368
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Jimmy_Page",
+      "style": "Jimmy_Page",
+      "xy": [
+        1.055,
+        -0.881
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Bob_Marley",
+      "style": "Bob_Marley",
+      "xy": [
+        0.65,
+        -0.417
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Ritchie_Blackmore",
+      "style": "Ritchie_Blackmore",
+      "xy": [
+        0.369,
+        0.776
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.692,
+        -1.15
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Helloween_Shred",
+      "style": "Helloween_Shred",
+      "xy": [
+        0.945,
+        -1.15
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Jimmy_Page",
+      "style": "Jimmy_Page",
+      "xy": [
+        0.452,
+        -0.013
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Mark_Knopfler",
+      "style": "Mark_Knopfler",
+      "xy": [
+        0.124,
+        -0.549
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Mark_Knopfler",
+      "style": "Mark_Knopfler",
+      "xy": [
+        0.672,
+        0.311
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "David_Gilmour",
+      "style": "David_Gilmour",
+      "xy": [
+        0.499,
+        -1.15
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Carlos_Santana",
+      "style": "Carlos_Santana",
+      "xy": [
+        0.586,
+        0.002
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.651,
+        -0.748
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        1.091,
+        -1.098
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Emppu_Nightwish",
+      "style": "Emppu_Nightwish",
+      "xy": [
+        0.332,
+        0.115
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        0.74,
+        0.067
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "David_Gilmour",
+      "style": "David_Gilmour",
+      "xy": [
+        0.561,
+        -0.996
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Mark_Knopfler",
+      "style": "Mark_Knopfler",
+      "xy": [
+        0.719,
+        0.956
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Randy_Rhoads_Ozzy",
+      "style": "Randy_Rhoads_Ozzy",
+      "xy": [
+        0.969,
+        -0.545
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "David_Gilmour",
+      "style": "David_Gilmour",
+      "xy": [
+        0.817,
+        -0.732
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Ritchie_Blackmore",
+      "style": "Ritchie_Blackmore",
+      "xy": [
+        0.581,
+        -0.689
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Kirk_Hammett",
+      "style": "Kirk_Hammett",
+      "xy": [
+        0.808,
+        -0.159
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "David_Gilmour",
+      "style": "David_Gilmour",
+      "xy": [
+        0.34,
+        0.325
+      ]
+    },
+    {
+      "domain": "RockMetal",
+      "artist": "Emppu_Nightwish",
+      "style": "Emppu_Nightwish",
+      "xy": [
+        0.946,
+        -0.122
+      ]
+    }
+  ]
+}
