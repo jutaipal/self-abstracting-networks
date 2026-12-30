@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manifold-Preserving Domain-Specific Hits — Zero Rank-1 / Information Collapse</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --panel: #10192d;
+    --border: #253659;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #fb7185;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top, #0f1c38 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    background: linear-gradient(135deg, rgba(16,25,45,0.96), rgba(21,33,58,0.92));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 26px; color: #f8fafc; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 960px; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stat {
+    background: rgba(7,12,24,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .val { font-size: 20px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+  .stat .sub { font-size: 12px; color: var(--green); }
+
+  h2 { margin: 32px 0 10px; font-size: 20px; color: #7dd3fc; }
+  .section-note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  .dial-deck {
+    background: linear-gradient(135deg, #101b33, #0e1629);
+    border: 1px solid #2e4570;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .dial-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .dial-btn {
+    background: #0b1325;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .dial-btn:hover { border-color: var(--accent); color: #f8fafc; }
+  .dial-btn.active {
+    background: linear-gradient(135deg, #0284c7, #10b981);
+    color: #04101d;
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(16,185,129,0.35);
+  }
+  .dial-slider-wrap { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .dial-slider-wrap input[type=range] { width: 170px; accent-color: var(--green); cursor: pointer; }
+  .dial-active-box {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: center;
+    background: rgba(7,12,24,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  @media (max-width: 780px) { .dial-active-box { grid-template-columns: 1fr; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .card.featured { border-color: rgba(56,189,248,0.55); box-shadow: 0 10px 30px rgba(56,189,248,0.12); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15.5px; font-weight: 700; color: #f8fafc; margin: 0; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .b-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .b-green { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+  .b-rose { background: rgba(251,113,133,0.16); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
+  .b-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+  .desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .meter-label { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+  .meter-bg { height: 9px; background: #091020; border-radius: 999px; overflow: hidden; border: 1px solid #1e2d4d; }
+  .meter-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
+  .chip { background: rgba(15,23,42,0.85); border: 1px solid #263654; padding: 3px 7px; border-radius: 6px; }
+  .chip.ok { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  audio { width: 100%; height: 38px; border-radius: 8px; margin-top: auto; }
+
+  .charts { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 10px; }
+  .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .chart-card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #1e2c49; display: block; }
+  .chart-cap { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 12.8px; }
+  th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #1f2e4d; }
+  th { background: #15223d; color: #7dd3fc; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Kantorovich–Novozhilov Manifold-Preserving Operator · Anti-Collapse Edition</div>
+    <h1>Manifold-Preserving, Domain-Specific Hits: Preserving Tune Dimensionality &amp; Shape</h1>
+    <p class="subtitle">
+      Self-abstracting our previous linear Hit-Dial revealed that pushing a 1D linear hit classifier to 100% caused
+      <strong>Rank-1 Manifold Collapse</strong> (<code>D_eff: 2.95D → 1.00D</code>, 3D volume <code>Vol3: 0.28 → 0.00</code>) — and even
+      1D Shannon entropy (<code>H_3mer</code>) missed Rank-1 ping-pong (<code>Dial 70%: H3 = 4.78b</code> yet <code>D_eff = 1.13D</code>,
+      <code>Curv = 2.00</code>). Upgrading <code>KantorovichNovozhilovAbstractor</code> with an
+      <strong>orthogonal-complement &amp; variance-preserving interior projection</strong> + <strong>domain-specific hit vectors</strong>
+      achieves high real-MIDI <code>P(Hit)</code> across all 7 tracks with <strong>ZERO manifold collapse</strong> (<code>D_eff = 1.71D–4.05D</code>, <code>BarEvo = 1.00</code>).
+    </p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="label">Real Pop/Rock Manifold Floor</div>
+        <div class="val">D<sub>eff</sub> ≥ 1.50D</div>
+        <div class="sub">Median 2.14D · Vol3 ≥ 0.22 · H3 ≥ 4.24b</div>
+      </div>
+      <div class="stat">
+        <div class="label">OLD Max Dial vs. NEW Max Dial</div>
+        <div class="val">1.00D → 3.01D</div>
+        <div class="sub">Vol3: 0.00 → 0.28 · H3: 4.10b → 6.27b</div>
+      </div>
+      <div class="stat">
+        <div class="label">Nested Yngwie × Moore Hit</div>
+        <div class="val">P(Hit) 0.855</div>
+        <div class="sub">D_eff 2.18D · Vol3 0.99 · H3 6.16b</div>
+      </div>
+      <div class="stat">
+        <div class="label">02 v2 Dig Dug × Sisters Hit</div>
+        <div class="val">P(Hit) 0.962</div>
+        <div class="sub">D_eff 3.52D · Vol3 0.33 (up from 0.19)</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PART A: FEATURED CROSSOVER HITS REQUESTED BY USER -->
+  <h2>Part A — Manifold-Preserving Domain-Specific Crossover Hits (Featured!)</h2>
+  <p class="section-note">
+    Turning your two beloved rich reference pieces — the <strong>Nested Yngwie-on-Moore Blues Shredder</strong> and
+    <strong>02 v2 Diatonic E-Minor Dig Dug + Warm 6581 SID on Sisters of Mercy</strong> — plus fixing the previously collapsed
+    <strong>Reggae × Vivaldi Baroque</strong> track using our Manifold-Preserving Interior Projection (zero Rank-1 collapse!).
+  </p>
+
+  <div class="grid">
+    <div class="card featured">
+      <div class="card-head">
+        <h3 class="card-title">05. Nested Blues Shredder HIT (Yngwie × Gary Moore)</h3>
+        <span class="badge b-rose">P(Hit) 0.855</span>
+      </div>
+      <p class="desc">
+        <strong>Preserved Domain Manifold:</strong> 100% silky 4×-oversampled Marshall Plexi singing blues + asymmetric Yngwie baroque whip-cracks, C#dim7 Pre-Chorus sweep, pedal firecracker &amp; cathedral climax (78 BPM, zero tempo drift).<br/>
+        <strong>Arena Hit Injection:</strong> Punchier repeated-note <code>D–D–F–A → G→A</code> vocal hook + Bar-8 octave-feedback Chorus lift (<code>P(Hit): 0.767 → 0.855</code>, <code>Vol3 = 0.99</code>!).
+      </p>
+      <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>85.5% (Rich Arena Blues-Shred!)</span></div>
+      <div class="meter-bg"><div class="meter-fill" style="width:85.5%;background:#fb7185;"></div></div>
+      <div class="metrics">
+        <span class="chip ok">D_eff 2.18D</span>
+        <span class="chip ok">Vol3 0.99</span>
+        <span class="chip ok">H3 6.16b</span>
+        <span class="chip ok">Curv 1.41 · Coll=False</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/05_MP_HIT_nested_yngwie_on_moore_arena_blues_shred.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/05_MP_HIT_nested_yngwie_on_moore_arena_blues_shred.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <h3 class="card-title">06. 02 v2 Dig Dug + Warm 6581 SID × Sisters of Mercy HIT</h3>
+        <span class="badge b-blue">P(Hit) 0.962</span>
+      </div>
+      <p class="desc">
+        <strong>Preserved Domain Manifold:</strong> Keeps 100% of <code>02 v2</code>'s beloved E-minor diatonic Dig Dug contour, warm 6581 SID PWM tone, Sisters of Mercy chorus bass &amp; dark guitars (124 BPM).<br/>
+        <strong>Manifold Volume Expansion:</strong> Adds authentic Bar-7 <em>Dig Dug pump-inflate &amp; monster-pop</em> Pre-Chorus launching a soaring upper-octave Darkwave Anthem Chorus (<code>Vol3: 0.19 → 0.33</code>, <code>D_eff = 3.52D</code>!).
+      </p>
+      <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>96.2% (Zero Collapse!)</span></div>
+      <div class="meter-bg"><div class="meter-fill" style="width:96.2%;background:#38bdf8;"></div></div>
+      <div class="metrics">
+        <span class="chip ok">D_eff 3.52D</span>
+        <span class="chip ok">Vol3 0.33</span>
+        <span class="chip ok">H3 6.26b</span>
+        <span class="chip ok">BarEvo 1.00 · Coll=False</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/06_MP_HIT_02v2_digdug_warm_sid_sisters_darkwave_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/06_MP_HIT_02v2_digdug_warm_sid_sisters_darkwave_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card featured">
+      <div class="card-head">
+        <h3 class="card-title">07. Reggae × Vivaldi Baroque HIT (Anti-Collapse Fix!)</h3>
+        <span class="badge b-amber">P(Hit) 0.963</span>
+      </div>
+      <p class="desc">
+        <strong>Direct Fix of Previous Collapse:</strong> Our earlier linear Reggae-Baroque hit collapsed to <code>D_eff = 1.00D</code>, <code>Vol3 = 0.00</code>, <code>BarEvo = 0.07</code>.<br/>
+        <strong>Manifold-Preserving Edition:</strong> 16 unique Vivaldi harmonic bars dancing over Kingston One-Drop skank &amp; dub bass — <code>D_eff: 1.00D → 4.05D</code>, <code>H3: 3.72b → 6.03b</code>, <code>0 Cutouts</code>!
+      </p>
+      <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>96.3% (4.05D Manifold!)</span></div>
+      <div class="meter-bg"><div class="meter-fill" style="width:96.3%;background:#f59e0b;"></div></div>
+      <div class="metrics">
+        <span class="chip ok">D_eff 4.05D</span>
+        <span class="chip ok">Vol3 0.23</span>
+        <span class="chip ok">H3 6.03b</span>
+        <span class="chip ok">Cutouts 0 · Coll=False</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/07_MP_HIT_reggae_vivaldi_baroque_manifold_anthem.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/07_MP_HIT_reggae_vivaldi_baroque_manifold_anthem.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <!-- PART B: MANIFOLD-PRESERVING BAROQUE HIT-INJECTION DIAL -->
+  <h2>Part B — Manifold-Preserving Hit-Injection Dial (0% → 40% → 75% → 100%)</h2>
+  <p class="section-note">
+    Same D-minor Baroque Harpsichord &amp; Strings host, now swept from <strong>0% to 100% WITHOUT collapsing the tune into a 1-bar loop</strong>!
+    Every single setting keeps <code>BarEvo = 1.00</code>, <code>D_eff ≥ 1.71D</code>, <code>H3 ≥ 5.95 bits</code>, authentic Baroque chromatic sparkle, and <code>0 Cutouts</code>.
+  </p>
+
+  <div class="dial-deck">
+    <div class="dial-controls">
+      <button class="dial-btn active" onclick="selectDial(0)" id="dbtn-0">0% · Pure Classical</button>
+      <button class="dial-btn" onclick="selectDial(1)" id="dbtn-1">40% · Moderate Pull</button>
+      <button class="dial-btn" onclick="selectDial(2)" id="dbtn-2">75% · Interior Sweet Spot</button>
+      <button class="dial-btn" onclick="selectDial(3)" id="dbtn-3">100% · Manifold-Preserving Max</button>
+      <div class="dial-slider-wrap">
+        <span>Dial:</span>
+        <input type="range" min="0" max="3" step="1" value="0" id="dial-slider" oninput="selectDial(parseInt(this.value,10))" />
+        <strong id="dial-readout" style="color:#6ee7b7;min-width:44px;">0%</strong>
+      </div>
+    </div>
+    <div class="dial-active-box">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <strong id="active-title" style="font-size:16px;color:#f8fafc;">01. λ_hit = 0% — Pure Classical Manifold</strong>
+          <span class="badge b-blue" id="active-bpm">96.0 BPM</span>
+        </div>
+        <p class="desc" id="active-desc" style="margin-bottom:10px;"></p>
+        <div class="metrics" id="active-chips"></div>
+      </div>
+      <div>
+        <div class="meter-label">
+          <span>Frozen Real-MIDI P(Hit)</span>
+          <span id="active-prob-txt" style="color:#6ee7b7;">0.054</span>
+        </div>
+        <div class="meter-bg" style="margin-bottom:10px;"><div class="meter-fill" id="active-prob-bar" style="width:5.4%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div>
+        <audio id="active-audio" controls preload="metadata">
+          <source id="active-src-cdn" src="" type="audio/mpeg" />
+          <source id="active-src-raw" src="" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">01. Dial 0% · Pure Classical</h3><span class="badge b-blue">P(Hit) 0.054</span></div>
+      <p class="desc">Through-composed Baroque harpsichord &amp; strings baseline (96 BPM).</p>
+      <div class="metrics"><span class="chip ok">D_eff 2.79D</span><span class="chip ok">Vol3 0.30</span><span class="chip ok">H3 6.40b</span><span class="chip ok">Cut 0</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/01_MP_DIAL_00pct_pure_classical_manifold.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/01_MP_DIAL_00pct_pure_classical_manifold.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">02. Dial 40% · Moderate Pull</h3><span class="badge b-blue">P(Hit) 0.436</span></div>
+      <p class="desc">Phrase anchors pull into the recurring Baroque theme while inner bars keep authentic counterpoint (103.2 BPM).</p>
+      <div class="metrics"><span class="chip ok">D_eff 1.71D</span><span class="chip ok">Vol3 0.74</span><span class="chip ok">H3 5.95b</span><span class="chip ok">Cut 0</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/02_MP_DIAL_40pct_moderate_hit_manifold.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/02_MP_DIAL_40pct_moderate_hit_manifold.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">03. Dial 75% · Interior Sweet Spot</h3><span class="badge b-green">P(Hit) 0.958</span></div>
+      <p class="desc">All 16 unique chord-following Baroque-Hit bars + authentic chromatic passing ornaments + Bar-7 breath &amp; Chorus lift (109.5 BPM).</p>
+      <div class="metrics"><span class="chip ok">D_eff 3.10D</span><span class="chip ok">Vol3 0.35</span><span class="chip ok">H3 6.38b</span><span class="chip ok">Cut 0</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/03_MP_DIAL_75pct_interior_crossover_manifold.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/03_MP_DIAL_75pct_interior_crossover_manifold.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 class="card-title">04. Dial 100% · Manifold Max</h3><span class="badge b-green">P(Hit) 0.975</span></div>
+      <p class="desc">Maximum interior Baroque Anthem — driving Chorus octave bass &amp; soaring strings with ZERO Rank-1 collapse (114 BPM).</p>
+      <div class="metrics"><span class="chip ok">D_eff 3.01D</span><span class="chip ok">Vol3 0.28</span><span class="chip ok">H3 6.27b</span><span class="chip ok">Cut 0</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/04_MP_DIAL_100pct_anthem_manifold_preserving.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/04_MP_DIAL_100pct_anthem_manifold_preserving.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <!-- PART C: FORENSIC & BEFORE/AFTER MANIFOLD CHARTS -->
+  <h2>Part C — Forensic Self-Abstraction &amp; Before/After Manifold Charts</h2>
+  <div class="charts">
+    <div class="chart-card">
+      <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/hit_information_bound_audit/hit_collapse_self_abstraction_audit.png"
+           onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/hit_information_bound_audit/hit_collapse_self_abstraction_audit.png'"
+           alt="Forensic Discovery of Rank-1 Collapse" />
+      <p class="chart-cap">
+        <strong>Figure 1 — Forensic Diagnosis on 247 Real Songs:</strong>
+        Left: Naive linear hit push plunged below the 10th-percentile real Pop/Rock Shannon floor (<code>4.24b</code>), while <code>Yngwie-on-Moore v4</code> (<code>6.22b</code>) and <code>02 v2 DigDug-Sisters</code> (<code>5.39b</code>) sat squarely inside real hits.
+        Right: Multi-D manifold dimensionality (<code>D_eff</code>) exposed what 1D IC missed — <code>Dial 70%</code> collapsed to Rank-1 ping-pong (<code>1.13D</code>) and <code>Dial 100%</code> / <code>05 Reggae</code> hit exact Rank-1 (<code>1.00D</code>).
+      </p>
+    </div>
+    <div class="chart-card">
+      <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/manifold_preserving_hits_audit.png"
+           onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/manifold_preserving_hits_audit.png'"
+           alt="Manifold-Preserving Hits Before vs After" />
+      <p class="chart-cap">
+        <strong>Figure 2 — Before (Red) vs. After (Green) Manifold-Preserving Hit Operator:</strong>
+        Left: Our new dial stays cleanly inside the Real Pop/Rock Hit Manifold Band (<code>1.71D–3.10D</code>) while sweeping <code>P(Hit): 0.054 → 0.975</code>.
+        Right: 3D manifold spectral volume <code>Vol3</code> jumps from <code>0.00</code> (old collapsed hits) to <code>0.23–0.99</code> across every single new hit track.
+      </p>
+    </div>
+  </div>
+
+  <!-- PART D: COMPLETE AUDIT TABLE -->
+  <h2>Part D — Full Independent Multi-D Manifold &amp; Real-MIDI Audit Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Real-MIDI P(Hit)</th>
+        <th>H<sub>3mer</sub> (bits)</th>
+        <th>Manifold D<sub>eff</sub></th>
+        <th>3D Vol<sub>3</sub></th>
+        <th>Shape Curv</th>
+        <th>Bar Evo</th>
+        <th>Collapsed?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01. MP Dial 0% · Pure Classical</td><td class="num">0.054</td><td class="num">6.40b</td><td class="num">2.79D</td><td class="num">0.30</td><td class="num">1.34</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td>02. MP Dial 40% · Moderate Pull</td><td class="num">0.436</td><td class="num">5.95b</td><td class="num">1.71D</td><td class="num">0.74</td><td class="num">1.36</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td>03. MP Dial 75% · Interior Sweet Spot</td><td class="num">0.958</td><td class="num">6.38b</td><td class="num">3.10D</td><td class="num">0.35</td><td class="num">1.53</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td>04. MP Dial 100% · Manifold Max</td><td class="num">0.975</td><td class="num">6.27b</td><td class="num">3.01D</td><td class="num">0.28</td><td class="num">1.53</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td><strong>05. Nested Yngwie × Moore Arena Hit</strong></td><td class="num" style="color:#fda4af;">0.855</td><td class="num">6.16b</td><td class="num">2.18D</td><td class="num">0.99</td><td class="num">1.41</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td><strong>06. 02 v2 Dig Dug + SID × Sisters Hit</strong></td><td class="num" style="color:#7dd3fc;">0.962</td><td class="num">6.26b</td><td class="num">3.52D</td><td class="num">0.33</td><td class="num">1.58</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+      <tr><td><strong>07. Reggae × Vivaldi Manifold Hit</strong></td><td class="num" style="color:#fcd34d;">0.963</td><td class="num">6.03b</td><td class="num">4.05D</td><td class="num">0.23</td><td class="num">1.45</td><td class="num">1.00</td><td class="num" style="color:#6ee7b7;">NO</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>Repository: <a href="https://github.com/jutaipal/self-abstracting-networks/tree/signed-recursive-autoseed/signed_recursive_autoseed/results/manifold_preserving_hits" target="_blank">jutaipal/self-abstracting-networks @ signed-recursive-autoseed</a></span>
+    <span>Assets Commit: <code>4a0afac</code> · Kantorovich–Novozhilov Manifold-Preserving Operator</span>
+  </footer>
+</div>
+
+<script>
+const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/";
+const RAW = "https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/4a0afac8703fe5c66a4ad0a5f37734db75f7a8f8/signed_recursive_autoseed/results/manifold_preserving_hits/mp3s/";
+
+const DIAL_DATA = [
+  { pct: "0%", title: "01. λ_hit = 0% — Pure Classical Manifold", bpm: "96.0 BPM",
+    desc: "Through-composed chromatic Baroque harpsichord & strings baseline. Rich multi-dimensional manifold (D_eff = 2.79D, H3 = 6.40b).",
+    prob: 0.054, chips: ["D_eff 2.79D", "Vol3 0.30", "H3 6.40b", "Curv 1.34", "BarEvo 1.00", "Cutouts 0"],
+    file: "01_MP_DIAL_00pct_pure_classical_manifold.mp3" },
+  { pct: "40%", title: "02. λ_hit = 40% — Moderate Manifold-Preserving Pull", bpm: "103.2 BPM",
+    desc: "Phrase anchors pull toward the recurring Baroque theme while inner bars preserve classical chord-following counterpoint.",
+    prob: 0.436, chips: ["D_eff 1.71D", "Vol3 0.74", "H3 5.95b", "Curv 1.36", "BarEvo 1.00", "Cutouts 0"],
+    file: "02_MP_DIAL_40pct_moderate_hit_manifold.mp3" },
+  { pct: "75%", title: "03. λ_hit = 75% — Interior Baroque Crossover Sweet Spot", bpm: "109.5 BPM",
+    desc: "All 16 unique chord-following Baroque-Hit bars + authentic chromatic passing ornaments + Bar-7 breath & Bar-8 Chorus lift.",
+    prob: 0.958, chips: ["D_eff 3.10D", "Vol3 0.35", "H3 6.38b", "Curv 1.53", "BarEvo 1.00", "Cutouts 0"],
+    file: "03_MP_DIAL_75pct_interior_crossover_manifold.mp3" },
+  { pct: "100%", title: "04. λ_hit = 100% — Manifold-Preserving Stadium Baroque Anthem", bpm: "114.0 BPM",
+    desc: "Maximum interior Baroque Anthem — driving Chorus octave bass & soaring strings with ZERO Rank-1 collapse (D_eff = 3.01D vs old 1.00D!).",
+    prob: 0.975, chips: ["D_eff 3.01D", "Vol3 0.28", "H3 6.27b", "Curv 1.53", "BarEvo 1.00", "Cutouts 0"],
+    file: "04_MP_DIAL_100pct_anthem_manifold_preserving.mp3" },
+];
+
+function selectDial(idx) {
+  const d = DIAL_DATA[idx];
+  for (let i = 0; i < 4; i++) document.getElementById("dbtn-" + i).classList.toggle("active", i === idx);
+  document.getElementById("dial-slider").value = idx;
+  document.getElementById("dial-readout").textContent = d.pct;
+  document.getElementById("active-title").textContent = d.title;
+  document.getElementById("active-bpm").textContent = d.bpm;
+  document.getElementById("active-desc").textContent = d.desc;
+  document.getElementById("active-prob-txt").textContent = d.prob.toFixed(3);
+  document.getElementById("active-prob-bar").style.width = `${(d.prob * 100).toFixed(1)}%`;
+  document.getElementById("active-chips").innerHTML = d.chips.map(c => `<span class="chip ok">${c}</span>`).join("");
+
+  const audio = document.getElementById("active-audio");
+  const wasPlaying = !audio.paused;
+  const curTime = audio.currentTime || 0;
+  document.getElementById("active-src-cdn").src = CDN + d.file;
+  document.getElementById("active-src-raw").src = RAW + d.file;
+  audio.load();
+  if (wasPlaying) {
+    audio.addEventListener("loadedmetadata", function onMeta() {
+      audio.removeEventListener("loadedmetadata", onMeta);
+      try { audio.currentTime = Math.min(curTime, Math.max(0, audio.duration - 1)); } catch (e) {}
+      audio.play().catch(() => {});
+    });
+  }
+}
+selectDial(0);
+</script>
+</body>
+</html>
