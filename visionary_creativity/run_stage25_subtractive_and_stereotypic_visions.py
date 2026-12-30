@@ -954,6 +954,9 @@ def build_showcase_html(vis_recs: list[dict], mus_res: dict, txt_recs: list[dict
 
 <script>
 const DATA = {data_payload};
+const ASSET_BASE = (location.hostname.includes('htmlpreview') || location.protocol === 'https:')
+  ? 'https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@d579808/visionary_creativity/results/stage25_subtractive_stereotypic/'
+  : '';
 
 function renderVis(filter='ALL') {{
   const g = document.getElementById('visGrid');
@@ -963,7 +966,7 @@ function renderVis(filter='ALL') {{
     const el = document.createElement('div');
     el.className = 'card';
     el.innerHTML = `
-      <img class="art" src="${{v.img_rel}}" alt="${{v.title}}" loading="lazy">
+      <img class="art" src="${{ASSET_BASE}}${{v.img_rel}}" alt="${{v.title}}" loading="lazy">
       <div class="card-body">
         <span class="tag ${{v.family}}">${{v.family.replace('_',' ')}}</span>
         <div class="title">${{v.id}} — ${{v.title}}</div>
@@ -985,12 +988,12 @@ function renderMus() {{
     const el = document.createElement('div');
     el.className = 'card';
     el.innerHTML = `
-      <img class="roll" src="${{tr.thumb_rel}}" alt="${{tr.title}}">
+      <img class="roll" src="${{ASSET_BASE}}${{tr.thumb_rel}}" alt="${{tr.title}}">
       <div class="card-body">
         <span class="tag ${{tr.family}}">${{tr.family.replace('_',' ')}}</span>
         <div class="title">${{tr.id}} — ${{tr.title}}</div>
         <div style="font-size:12.5px;color:var(--muted);">${{tr.desc}}</div>
-        <audio controls preload="none" src="${{tr.audio_rel}}"></audio>
+        <audio controls preload="none" src="${{ASSET_BASE}}${{tr.audio_rel}}"></audio>
         <div class="meta">Notes: ${{tr.n_notes}} &nbsp;|&nbsp; Density: ${{tr.note_density}} &nbsp;|&nbsp; Silence FG: ${{tr.fg_silence_tension}}</div>
       </div>`;
     g.appendChild(el);
