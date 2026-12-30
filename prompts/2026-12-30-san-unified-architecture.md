@@ -245,3 +245,9 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `a205fbb` (Added `REPORT_STYLE_GUIDE.md` + cross-links in `AGENTS.md`, `API_GUIDE_HUMANS.md`, `API_GUIDE_AGENTS.md`; redesigned 3 airy 2-panel Nature-style figures; rewrote `SAN_Protein_Stability_Report.pdf` as an airy 4-page Nature/Science Research Brief for protein biophysicists + general scientific readers; added machine-scannable `SAN_Protein_Stability_Agent_Report.md` for AI agents and verifiers)
+
+15. `2026-12-30T12:02:00Z`
+> can you remove the description of the bug fix from the report, and report only mission 2. also add brief comparison to existing methods, does the method work better or worse, and does it have orthogonal predictive value
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `c0b268c` (Removed Mission 1 bug-fix narrative from protein stability reports; added strict 17-cluster LOCO orthogonality audit `experiments/run_mission2_orthogonality_audit.py` & `results/mission2_orthogonality_audit.json`; updated Figure 1b, 4-page Human PDF `SAN_Protein_Stability_Report.pdf`, and Agent Report `SAN_Protein_Stability_Agent_Report.md` with standalone comparison + orthogonal tail-error and physical-uncertainty value on ProteinDPO, ThermoMPNN, SaProtdG, and ESM3dG)
