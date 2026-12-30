@@ -493,3 +493,13 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - **3-Level Hierarchical Dual Autoseed Visual Codec (`64` causal serpentine patches, `A = 24` tokens):** Strict LOIO lossless codelength **`2.957 b/patch`** (`1.55×` vs. raw `4.585`, beats `zlib-9` on **`100.0%`** of images; empirical art band `P10–P90 = [2.20, 3.69] b/patch`).
   - **Empirical `HAND-MADE!` Vector:** Discovered directly from paper tooth, edge curvature jitter, asymmetry & tonal drift; **angle to Visionary = `74.5°`** (independent expressive dial mirroring Hypertone's `88.3° LIVE!` vector).
   - **Playable Vintage Hardware Instrument (`metapainter_mki_instrument.html`):** Hammered olive-steel chassis, walnut cheeks, 3 live backlit analog VU needles (`D_eff`, `P(VISION)`, `BITS/PATCH`), paired `A · HOST` / `B · NEST` grooved faders on all 6 graph communities, live **Artist Agency Brush** (paint your own macro Host strokes while `B · NEST` organically follows your structural pockets), `⏏ Total Stock Collapse` (`0.90 b/patch`, `D_eff = 1.00D`), and 1-click PNG export.
+
+---
+
+## Stage 32: `METAPAINTER MK.II` — Organic Painterly Physics & 6-World SD-Turbo Neural Fusion Instrument
+
+- **Code & Live Instrument:** [generate_metapainter_mkii_worlds.py](generate_metapainter_mkii_worlds.py), [build_metapainter_mkii.py](build_metapainter_mkii.py), [metapainter_mkii_instrument.html](results/stage32_metapainter_mkii/metapainter_mkii_instrument.html), [stage32_metapainter_mkii_6patches.png](results/stage32_metapainter_mkii/stage32_metapainter_mkii_6patches.png).
+- **Eliminates Geometric Primitives Completely:**
+  - Generated and visually audited 6 non-geometric, organic painterly 512×512 SD-Turbo Neural Worlds (`W1 Bioluminescent Flora`, `W2 Morandi Chiaroscuro`, `W3 Turner Tempest Sea`, `W4 Sumi-e Ink Crane`, `W5 Nordic Silver Fjord`, `W6 Amber Cloud Coast`) mapped 1-to-1 onto our 6 unsupervised graph communities (`G1`–`G6`), each paired with a precomputed `16×16` Novozhilov `pocket_cost_map` and dominant oil-pigment palette.
+  - **3-Way Live Medium Switch:** `NEURAL × BRUSH` (default: real-time multi-world cross-synthesis + tapered multi-bristle impasto/ink `B · NEST` strokes placed inside low-$C_{\text{fb}}$ structural pockets), `PAINTERLY PURE` (100% procedural non-geometric atmospheric washes, mountain/coastal ridges, botanical stems & water reflections), and `NEURAL PURE`.
+  - Includes Chrome-safe responsive layout (`min-width: 0`), toggleable `⏏ TOTAL STOCK` ↔ `⏏ EXIT TOTAL STOCK`, Module III `EVOLVE DIRECTOR` continuous drift dials + `Auto-Orbit W1→W6`, and live multi-bristle artist brush agency with CORS-clean PNG export.
