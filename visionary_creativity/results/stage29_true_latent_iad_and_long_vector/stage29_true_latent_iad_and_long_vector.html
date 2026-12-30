@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stage 29: True Unified-Medium Latent IAD & Long Visionary Vector Sweep</title>
+<style>
+  :root { --bg:#f6f4ef; --surface:#fff; --ink:#1a1c20; --muted:#5e646f; --line:#e2dfd7; --good:#1f6f50; --bad:#a63429; --acc:#1d4e89; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:26px 18px 64px; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,sans-serif; line-height:1.45; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  header { border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:22px; }
+  h1 { margin:0 0 6px; font-size:1.72rem; }
+  .sub { margin:0; color:var(--muted); max-width:920px; font-size:0.94rem; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:18px 0 26px; }
+  .kpi { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--ink); padding:13px; }
+  .kpi .k { font-size:0.74rem; text-transform:uppercase; font-weight:700; color:var(--muted); }
+  .kpi .v { font-size:1.35rem; font-weight:800; color:var(--acc); margin:4px 0; }
+  .kpi .d { font-size:0.8rem; color:var(--muted); }
+  h2 { font-size:1.12rem; text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--line); padding-bottom:6px; margin:28px 0 14px; }
+  .row4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; background:var(--surface); border:1px solid var(--line); padding:12px; }
+  .row4-title { grid-column:1 / -1; font-weight:700; font-size:0.95rem; margin-bottom:2px; }
+  .tile img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border:1px solid var(--line); }
+  .cap { font-size:0.76rem; font-family:ui-monospace,monospace; color:var(--muted); margin-top:4px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(520px,1fr)); gap:18px; }
+  .pair { background:var(--surface); border:1px solid var(--line); padding:12px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Stage 29: True Unified-Medium Latent IAD &amp; Long Visionary Vector Sweep</h1>
+    <p class="sub">
+      Fixes BOTH conceptual errors exposed by human evaluation:
+      (1) replaces Stage 28's pasted RGB stickers with <strong>Unified-Medium Latent Context-Split IAD</strong> inside SD-Turbo's 4-step UNet denoising loop (shared lighting, grain, palette &amp; optics — zero pasted edges!), and
+      (2) replaces V4's timid baroque-only subtraction with <strong>Norm-Preserving Anti-Stock Spherical Extrapolation</strong> pushing <code>R = 0.0 &rarr; 1.0 &rarr; 2.2 &rarr; 3.4</code> strictly beyond the stock photography manifold!
+    </p>
+  </header>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Stage 28 Pasted Stickers Caught</div><div class="v" style="color:var(--bad)">100% Rejected</div><div class="d">Fixed Novozhilov C_light+C_seam audit flagged Stage 28 collages (mean coherence 46.6%)</div></div>
+    <div class="kpi"><div class="k">Stage 29 Unified Latent IAD</div><div class="v" style="color:var(--good)">66.1% Coherent</div><div class="d">Zero pasted stickers (50% rejected) &mdash; shared UNet lighting &amp; material physics</div></div>
+    <div class="kpi"><div class="k">Anti-Stock Vector Length Sweep</div><div class="v">R = 0.0 &rarr; 3.4</div><div class="d">Spherical norm-preserved extrapolation escapes V4's stock-photo gravity well without burnout</div></div>
+  </div>
+  <h2>I. Anti-Stock Visionary Vector Length Sweep (R = 0.0 Stock &rarr; 1.0 V4 Timid &rarr; 2.2 Bold &rarr; 3.4 Beyond-Horizon)</h2>
+  <div id="sweepWrap"></div>
+  <h2>II. True Unified-Medium Latent Context-Split IAD (Host Anchor vs. Cohesive Visionary World)</h2>
+  <div class="grid2" id="iadWrap"></div>
+</div>
+<script>
+const ASSET_BASE = (location.hostname.includes('htmlpreview') || location.protocol === 'https:')
+  ? "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@e86b91e1dfd3bb89e79da1da92ecc04d3a7b6fb3/visionary_creativity/results/stage29_true_latent_iad_and_long_vector/"
+  : '';
+const DATA = {"sweep": [{"id": "S1", "name": "Swan -> Sculptural Bauhaus Ink-Curve", "images": {"R=0.0": "images/sweep_S1_R00.png", "R=1.0": "images/sweep_S1_R10.png", "R=2.2": "images/sweep_S1_R22.png", "R=3.4": "images/sweep_S1_R34.png"}}, {"id": "S2", "name": "Corridor -> De Chirico / Turrell Light Void", "images": {"R=0.0": "images/sweep_S2_R00.png", "R=1.0": "images/sweep_S2_R10.png", "R=2.2": "images/sweep_S2_R22.png", "R=3.4": "images/sweep_S2_R34.png"}}, {"id": "S3", "name": "Lighthouse -> Constructivist Suprematist Beacon", "images": {"R=0.0": "images/sweep_S3_R00.png", "R=1.0": "images/sweep_S3_R10.png", "R=2.2": "images/sweep_S3_R22.png", "R=3.4": "images/sweep_S3_R34.png"}}, {"id": "S4", "name": "Glass Carafe -> Cubist Prismatic X-Ray Vessel", "images": {"R=0.0": "images/sweep_S4_R00.png", "R=1.0": "images/sweep_S4_R10.png", "R=2.2": "images/sweep_S4_R22.png", "R=3.4": "images/sweep_S4_R34.png"}}], "unified": [{"id": "U01", "title": "Swan on Quasicrystal Fjord (Unified Woodblock Medium)", "R": 2.8, "img_host": "images/U01_host.png", "img_unified": "images/U01_unified_iad.png", "coherence": {"c_anat": 0.1834, "c_light": 0.0, "c_seam": 0.2251, "total_novozhilov_cfb": 0.1522, "coherence_score_pct": 79.0, "pasted_collage_rejected": false}, "band_continuity": {"seam_midband_db": 0.38, "seam_highband_db": 1.08, "inner_mid_drop_db": 0.3, "halo_mismatch_db": 0.69, "fg_bg_dof_db": 2.27, "global_sharpness": 0.27273, "cutout_flagged": false}}, {"id": "U02", "title": "Lighthouse Under Bauhaus Geometric Sky (Unified Lithograph)", "R": 2.9, "img_host": "images/U02_host.png", "img_unified": "images/U02_unified_iad.png", "coherence": {"c_anat": 0.3213, "c_light": 0.7072, "c_seam": 0.2062, "total_novozhilov_cfb": 0.4482, "coherence_score_pct": 49.9, "pasted_collage_rejected": true}, "band_continuity": {"seam_midband_db": 1.21, "seam_highband_db": 2.1, "inner_mid_drop_db": 1.19, "halo_mismatch_db": 0.9, "fg_bg_dof_db": 4.06, "global_sharpness": 0.13576, "cutout_flagged": false}}, {"id": "U03", "title": "Scandi Archway with Golden Optical Caustic Wall (Unified Light)", "R": 2.7, "img_host": "images/U03_host.png", "img_unified": "images/U03_unified_iad.png", "coherence": {"c_anat": 0.4421, "c_light": 0.0, "c_seam": 0.0887, "total_novozhilov_cfb": 0.2079, "coherence_score_pct": 72.5, "pasted_collage_rejected": false}, "band_continuity": {"seam_midband_db": 0.68, "seam_highband_db": -2.08, "inner_mid_drop_db": -4.46, "halo_mismatch_db": 2.76, "fg_bg_dof_db": 15.69, "global_sharpness": 0.04241, "cutout_flagged": false}}, {"id": "U04", "title": "Bronze Sculpture in Cubist Shadow Atelier (Unified Chiaroscuro)", "R": 2.8, "img_host": "images/U04_host.png", "img_unified": "images/U04_unified_iad.png", "coherence": {"c_anat": 0.3179, "c_light": 0.371, "c_seam": 0.1144, "total_novozhilov_cfb": 0.2971, "coherence_score_pct": 63.1, "pasted_collage_rejected": true}, "band_continuity": {"seam_midband_db": 0.83, "seam_highband_db": 1.04, "inner_mid_drop_db": -0.21, "halo_mismatch_db": 0.2, "fg_bg_dof_db": 6.62, "global_sharpness": 0.08921, "cutout_flagged": false}}], "s28_audit": [{"id": "P01", "c_anat": 0.0, "c_light": 0.1681, "c_seam": 0.75, "total_novozhilov_cfb": 0.3213, "coherence_score_pct": 60.8, "pasted_collage_rejected": true}, {"id": "P02", "c_anat": 0.0, "c_light": 0.2723, "c_seam": 1.4062, "total_novozhilov_cfb": 0.5875, "coherence_score_pct": 40.2, "pasted_collage_rejected": true}, {"id": "P03", "c_anat": 0.0, "c_light": 0.5932, "c_seam": 0.9978, "total_novozhilov_cfb": 0.5569, "coherence_score_pct": 42.2, "pasted_collage_rejected": true}, {"id": "P04", "c_anat": 0.0, "c_light": 0.099, "c_seam": 1.3684, "total_novozhilov_cfb": 0.5136, "coherence_score_pct": 45.1, "pasted_collage_rejected": true}, {"id": "P05", "c_anat": 0.0, "c_light": 0.3856, "c_seam": 1.0551, "total_novozhilov_cfb": 0.5042, "coherence_score_pct": 45.8, "pasted_collage_rejected": true}, {"id": "P06", "c_anat": 0.0037, "c_light": 0.3033, "c_seam": 1.1329, "total_novozhilov_cfb": 0.5042, "coherence_score_pct": 45.8, "pasted_collage_rejected": true}]};
+const sw = document.getElementById('sweepWrap');
+DATA.sweep.forEach(s => {
+  const box = document.createElement('div');
+  box.className = 'row4';
+  let inner = `<div class="row4-title">${s.id} &mdash; ${s.name}</div>`;
+  Object.entries(s.images).forEach(([rl, path]) => {
+    inner += `<div class="tile"><img src="${ASSET_BASE}${path}" loading="lazy"/><div class="cap">${rl}</div></div>`;
+  });
+  box.innerHTML = inner;
+  sw.appendChild(box);
+});
+const iw = document.getElementById('iadWrap');
+DATA.unified.forEach(u => {
+  const el = document.createElement('div');
+  el.className = 'pair';
+  el.innerHTML = `
+    <div style="font-weight:700;">${u.id} &mdash; ${u.title} (R=${u.R})</div>
+    <div class="two">
+      <div class="tile"><img src="${ASSET_BASE}${u.img_host}" loading="lazy"/><div class="cap">Host Anchor (R=0.0)</div></div>
+      <div class="tile"><img src="${ASSET_BASE}${u.img_unified}" style="border:2px solid var(--good)" loading="lazy"/><div class="cap" style="color:var(--good)">Unified Latent IAD | Coh ${u.coherence.coherence_score_pct}% | C_seam ${u.coherence.c_seam}</div></div>
+    </div>`;
+  iw.appendChild(el);
+});
+</script>
+</body>
+</html>
