@@ -1,0 +1,201 @@
+{
+  "runtime_sec": 32.2,
+  "tracks": [
+    {
+      "track": "01_DIAL_00pct_pure_classical_chamber.wav",
+      "group": "HIT_DIAL",
+      "hit_dial_pct": 0,
+      "bpm": 96.0,
+      "audio": {
+        "duration_sec": 41.2,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -18.91,
+        "crest_db": 17.91,
+        "clipped_samples": 0
+      },
+      "mp3": "01_DIAL_00pct_pure_classical_chamber.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.0182,
+        "real_midi_hit_logit": -3.99,
+        "hook_motif_conc": 0.116,
+        "chromatic_rate": 0.48,
+        "wide_leap_rate": 0.047,
+        "repeated_note_rate": 0.047,
+        "offbeat_rate": 0.349,
+        "hook_4bar_recall": 0.273
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -7.4,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "02_DIAL_35pct_light_hit_injection.wav",
+      "group": "HIT_DIAL",
+      "hit_dial_pct": 35,
+      "bpm": 103.7,
+      "audio": {
+        "duration_sec": 38.23,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -19.11,
+        "crest_db": 18.11,
+        "clipped_samples": 0
+      },
+      "mp3": "02_DIAL_35pct_light_hit_injection.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.0645,
+        "real_midi_hit_logit": -2.674,
+        "hook_motif_conc": 0.185,
+        "chromatic_rate": 0.455,
+        "wide_leap_rate": 0.116,
+        "repeated_note_rate": 0.0,
+        "offbeat_rate": 0.525,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -8.3,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "03_DIAL_70pct_strong_crossover_hit.wav",
+      "group": "HIT_DIAL",
+      "hit_dial_pct": 70,
+      "bpm": 111.4,
+      "audio": {
+        "duration_sec": 35.67,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -19.96,
+        "crest_db": 18.95,
+        "clipped_samples": 0
+      },
+      "mp3": "03_DIAL_70pct_strong_crossover_hit.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.804,
+        "real_midi_hit_logit": 1.411,
+        "hook_motif_conc": 0.205,
+        "chromatic_rate": 0.235,
+        "wide_leap_rate": 0.21,
+        "repeated_note_rate": 0.151,
+        "offbeat_rate": 0.533,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -8.1,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "04_DIAL_100pct_stadium_baroque_anthem.wav",
+      "group": "HIT_DIAL",
+      "hit_dial_pct": 100,
+      "bpm": 118.0,
+      "audio": {
+        "duration_sec": 33.74,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -16.42,
+        "crest_db": 15.42,
+        "clipped_samples": 0
+      },
+      "mp3": "04_DIAL_100pct_stadium_baroque_anthem.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.9975,
+        "real_midi_hit_logit": 5.978,
+        "hook_motif_conc": 0.22,
+        "chromatic_rate": 0.0,
+        "wide_leap_rate": 0.423,
+        "repeated_note_rate": 0.216,
+        "offbeat_rate": 0.571,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -8.3,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "05_CROSSOVER_HIT_reggae_baroque_dub_anthem.wav",
+      "group": "CROSSOVER_HIT",
+      "domain": "Reggae x Vivaldi Baroque",
+      "bpm": 106.0,
+      "audio": {
+        "duration_sec": 37.43,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.89,
+        "crest_db": 14.88,
+        "clipped_samples": 0
+      },
+      "mp3": "05_CROSSOVER_HIT_reggae_baroque_dub_anthem.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.988,
+        "real_midi_hit_logit": 4.409,
+        "hook_motif_conc": 0.258,
+        "chromatic_rate": 0.0,
+        "wide_leap_rate": 0.337,
+        "repeated_note_rate": 0.242,
+        "offbeat_rate": 0.333,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -11.3,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "06_CROSSOVER_HIT_c64_digdug_sisters_synthpop_hit.wav",
+      "group": "CROSSOVER_HIT",
+      "domain": "C64 SID Dig Dug x Sisters of Mercy",
+      "bpm": 122.0,
+      "audio": {
+        "duration_sec": 32.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.14,
+        "crest_db": 16.14,
+        "clipped_samples": 0
+      },
+      "mp3": "06_CROSSOVER_HIT_c64_digdug_sisters_synthpop_hit.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.9883,
+        "real_midi_hit_logit": 4.44,
+        "hook_motif_conc": 0.233,
+        "chromatic_rate": 0.0,
+        "wide_leap_rate": 0.152,
+        "repeated_note_rate": 0.286,
+        "offbeat_rate": 0.566,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -13.9,
+        "mid_band_cutout_frames": 0
+      }
+    },
+    {
+      "track": "07_CROSSOVER_HIT_moore_blues_debussy_power_ballad.wav",
+      "group": "CROSSOVER_HIT",
+      "domain": "Gary Moore Blues x Debussy Piano",
+      "bpm": 84.0,
+      "audio": {
+        "duration_sec": 46.91,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.78,
+        "crest_db": 14.78,
+        "clipped_samples": 0
+      },
+      "mp3": "07_CROSSOVER_HIT_moore_blues_debussy_power_ballad.mp3",
+      "real_midi_eval": {
+        "real_midi_hit_prob": 0.9721,
+        "real_midi_hit_logit": 3.551,
+        "hook_motif_conc": 0.18,
+        "chromatic_rate": 0.0,
+        "wide_leap_rate": 0.253,
+        "repeated_note_rate": 0.176,
+        "offbeat_rate": 0.348,
+        "hook_4bar_recall": 1.0
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -14.4,
+        "mid_band_cutout_frames": 0
+      }
+    }
+  ]
+}
