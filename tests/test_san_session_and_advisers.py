@@ -446,3 +446,10 @@ def test_val_groups_isolation_and_asymmetric_hinge_features(tmp_path):
     assert loaded.feature_names == ["d_vol", "burial", "f2", "f3", "f4", "f5"]
     assert abs(loaded.evaluate_test(X_te, y_te)["r2"] - r2_before) < 1e-12
 
+    # Standardized catastrophic error resistance & visionary inspect() wiring
+    f45 = loaded.evaluate_test(X_te, y_te)
+    assert "cat_resistance" in f45 and abs(f45["cat_resistance"] - (1.0 - f45["cat_rate"])) < 1e-12
+    ctx = loaded.inspect()
+    assert "stalled" in ctx and "active_feature_indices" in ctx and "last_advice_rejected" in ctx
+
+

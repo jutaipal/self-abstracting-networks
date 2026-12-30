@@ -198,50 +198,64 @@ def build_pdf() -> None:
         st_cap,
     ))
 
-    # Compact comparison + orthogonality table!
-    t_rows = [["Model (28 unseen MegaScale proteins, N = 28,172)", "Prot MAE", "Prot ρ", "Cat>2", "Partial r*", "+SAN Cat>2", "+SAN ΔNLL"]]
+    # Compact comparison + catastrophic resistance + orthogonality table!
+    cat_s = json.loads((RESULTS_DIR / "mission2_catastrophic_and_visionary.json").read_text())
+    cb = cat_s["catastrophic_resistance_audit"]["standalone"]
+    vis = cat_s["visionary_creativity_experiment"]["Arm1_SAN_Visionary_Declarative"]
+
+    t_rows = [["Model (28 unseen MegaScale proteins, N = 28,172)", "MAE", "Prot ρ", "CatRes", "DetAUC", "+SAN CatRes", "+SAN ΔNLL"]]
     specs = [
         ("H1_Linear_3D", "3D additive PDB descriptors (H1, 29p)", None),
         ("SAN_PureBiophys_ASA", "SAN PureBiophys ASA (40p, r_BB + Kraft)", None),
+        ("VIS_ARM1", "SAN + Visionary Creativity (43p, +3 laws)", None),
         ("f_BB_NoASA", "Neural MLP baseline without ASA (228k p)", None),
-        ("SAN_ASA_Guided_NN", "Same neural MLP guided by SAN (241k p)", None),
         ("Published_ProteinDPO", "ProteinDPO (published, fig3)", "ProteinDPO"),
         ("Published_ThermoMPNN", "ThermoMPNN (published 3D-GNN, fig3)", "ThermoMPNN"),
         ("Published_SaProtdG", "SaProtdG (published 650M PLM, fig3)", "SaProtdG"),
         ("Published_ESM3dG", "ESM3dG (published 1.4B PLM, fig3)", "ESM3dG"),
     ]
+    loco_cb = cat_s["catastrophic_resistance_audit"]["loco_blends_with_san40"]
     for k, lbl, okey in specs:
-        r = md[k]
-        if okey is None:
-            t_rows.append([lbl, f"{r['per_protein_mae_mean']:.3f}", f"{r['per_protein_rho_mean']:.3f}", f"{100*r['cat_rate_2kcal']:.1f}%", "—", "—", "—"])
-        else:
-            oc = comps[okey]
+        if k == "VIS_ARM1":
             t_rows.append([
-                lbl,
-                f"{r['per_protein_mae_mean']:.3f}",
-                f"{r['per_protein_rho_mean']:.3f}",
-                f"{100*r['cat_rate_2kcal']:.1f}%",
-                f"{oc['partial_r_san_given_pub']:+.2f}",
-                f"{100*oc['loco_pub_plus_san_bio']['cat2']:.2f}%",
+                lbl, f"{vis['per_protein_mae']:.3f}", f"{vis['per_protein_rho']:.3f}",
+                f"{100*vis['cat_resistance_2kcal']:.2f}%", f"{vis['cat_detection_auroc']:.2f}", "—", "—",
+            ])
+        elif okey is None:
+            r = md[k]
+            c_r = cb[k]
+            t_rows.append([
+                lbl, f"{r['per_protein_mae_mean']:.3f}", f"{r['per_protein_rho_mean']:.3f}",
+                f"{100*c_r['cat_resistance_2kcal']:.2f}%", f"{c_r['cat_detection_auroc']:.2f}", "—", "—",
+            ])
+        else:
+            r = md[k]
+            c_r = cb[k]
+            oc = comps[okey]
+            lc = loco_cb[f"{okey}+SAN40"]
+            t_rows.append([
+                lbl, f"{r['per_protein_mae_mean']:.3f}", f"{r['per_protein_rho_mean']:.3f}",
+                f"{100*c_r['cat_resistance_2kcal']:.2f}%", f"{c_r['cat_detection_auroc']:.2f}",
+                f"{100*lc['cat_resistance_2kcal']:.2f}%",
                 f"{oc['san_physical_uncertainty_on_pub']['delta_nll_bits']:+.2f}b",
             ])
-    t_main = Table(t_rows, colWidths=[usable_w * 0.41, usable_w * 0.10, usable_w * 0.09, usable_w * 0.09, usable_w * 0.10, usable_w * 0.11, usable_w * 0.10])
+    t_main = Table(t_rows, colWidths=[usable_w * 0.40, usable_w * 0.08, usable_w * 0.09, usable_w * 0.10, usable_w * 0.10, usable_w * 0.13, usable_w * 0.10])
     t_main.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), TBL_HDR),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
         ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
-        ("FONTSIZE", (0, 0), (-1, -1), 7.7),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.6),
         ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
         ("ALIGN", (0, 0), (0, -1), "LEFT"),
         ("TOPPADDING", (0, 0), (-1, -1), 2.7),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.7),
-        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.0),
         ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#E5E7EB")),
         ("LINEBELOW", (0, 4), (-1, 4), 0.8, RULE),
-        ("BACKGROUND", (0, 2), (-1, 2), HI_ROW),
-        ("FONTNAME", (0, 2), (-1, 2), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 2), (-1, 3), HI_ROW),
+        ("FONTNAME", (0, 3), (-1, 3), "Helvetica-Bold"),
     ]))
     story.append(t_main)
     story.append(Spacer(1, 5))
@@ -256,10 +270,10 @@ def build_pdf() -> None:
              st_spec_b,
          )],
          [Paragraph(
-             f"• <b>Orthogonality &amp; 3-fold CV caveats:</b> *<i>Partial r</i> = corr(<i>y</i>, SAN | pub). In strict 17-cluster LOCO blending, "
-             f"SAN improves ThermoMPNN across every metric (MAE 0.509→0.505, ρ 0.765→0.767, cat>2 1.60%→1.33%) and cuts ESM3dG cat>2 "
-             f"(1.69%→1.28%, pooled <i>r</i> 0.742→0.763), though linear LOCO slightly trims SaProtdG per-protein ρ (0.795→0.783). On 3-fold "
-             f"cluster CV (200 non-test proteins), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f} MAE).",
+             f"• <b>Catastrophic resistance &amp; 3-fold CV:</b> <i>CatRes</i> = 1 − Pr(|<i>e</i>| &gt; 2 kcal/mol); <i>DetAUC</i> = AUROC of σ "
+             f"flagging catastrophic errors before seeing labels (SAN 0.74–0.78 on ESM3dG/ThermoMPNN vs. 0.46 MLP / 0.50 chance). "
+             f"40p SAN surpasses 650M SaProtdG in CatRes (97.86% vs. 97.30%; worst protein 89.5% vs. 84.2%), and ESM3dG+SAN40 reaches "
+             f"<b>98.72%</b> CatRes (buried core 97.1%). On 3-fold CV (200 proteins), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}).",
              st_spec_b,
          )]],
         colWidths=[usable_w],
@@ -324,15 +338,15 @@ def build_pdf() -> None:
 
     v_raw = [
         ("SAN PureBiophys ASA<br/>(40-param explicit 3D law)", "Clean win", GREEN,
-         "Improved H1 across 28 unseen proteins (0.620 → 0.600 kcal/mol) &amp; 3/3 CV folds (0.588 → 0.568); whitened 60.1% of r_BB."),
-        ("Orthogonal uncertainty law<br/>([CN_8Å, |ΔV|, pLDDT])", "Strong win", GREEN,
-         "Cut NLL by 0.08–0.19 bits/mut on unmodified ESM3dG, SaProtdG, ThermoMPNN &amp; ProteinDPO (error–σ ρ = +0.26 to +0.35)."),
-        ("Orthogonal LOCO point blend<br/>(Published + 40p SAN)", "Modest win", GREEN,
-         "Cut catastrophic |e| > 2 errors by 17–24% across all 4 published predictors (ESM3dG 1.69% → 1.28%; ThermoMPNN 1.60% → 1.33%)."),
+         "Improved H1 across 28 unseen proteins (0.620 → 0.600 kcal/mol) &amp; 3/3 CV folds (0.588 → 0.568); CatRes 97.86%; whitened 60.1% of r_BB."),
+        ("Visionary creativity<br/>(san.visionary on stall)", "Modest win / safe", GREEN,
+         "Declarative VisionaryAdviser + AdviceDeviation broke stall (+3 laws: MAE 0.600→0.598, ρ 0.625→0.629, CatRes 97.91%); continuous oblique jump safely rejected by Kraft Destructor (−14.3b)."),
+        ("Orthogonal uncertainty &amp; CatRes<br/>(4p physical σ on published)", "Strong win", GREEN,
+         "Cut NLL by 0.08–0.19 bits/mut &amp; raised catastrophic-detection AUROC to 0.75–0.78 on ESM3dG, SaProtdG, ThermoMPNN &amp; ProteinDPO; LOCO blend lifted ESM3dG CatRes to 98.72%."),
         ("SAN physics + 228k MLP<br/>(SAN_ASA_Guided_NN)", "Mixed / parity", colors.HexColor("#B45309"),
-         "Trimmed buried-core MAE (0.764 → 0.749) and catastrophic tail (2.1% → 1.9%), but did not beat f_BB MLP on mean MAE (0.592 vs 0.587)."),
+         "Highest standalone CatRes (98.10%, core 96.2%), but did not beat f_BB MLP on mean MAE (0.592 vs 0.587) and inverted DetAUC (0.35)."),
         ("Absolute ΔG → ΔΔG transfer<br/>(MGnify 1D-CNN finite-diff)", "Negative result", colors.HexColor("#B91C1C"),
-         "Good absolute ΔG (1.06 kcal/mol) failed on single-mutant ΔΔG (0.851 MAE, 11.5% cat>2); SAN found 0 global composition pairs."),
+         "Good absolute ΔG (1.06 kcal/mol) failed on single-mutant ΔΔG (0.851 MAE, CatRes 88.5%); SAN found 0 global composition pairs."),
         ("Seq-only Domainome transfer<br/>(138 unseen human domains)", "Honest boundary", colors.HexColor("#B91C1C"),
          "Explicit SAN (ρ = 0.285) beat MegaScale neural nets (0.243–0.250), but trailed zero-parameter BLOSUM62 (0.299) without 3D PDBs."),
     ]
@@ -429,6 +443,11 @@ def build_pdf() -> None:
          [Paragraph(
              "3. <i>\"can you remove the description of the bug fix from the report, and report only mission 2. also add brief comparison "
              "to existing methods, does the method work better or worse, and does it have orthogonal predictive value\"</i>",
+             st_prompt,
+         )],
+         [Paragraph(
+             "4. <i>\"can you add resistance to catastrophic error in the evals, I thought this was standard. is it not on agents.md "
+             "then, can you try the visionary creativity option, does it improve your model?\"</i>",
              st_prompt,
          )]],
         colWidths=[usable_w],

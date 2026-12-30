@@ -655,32 +655,46 @@ def evaluate_per_protein_stability(
     overall_rmse = float(math.sqrt(float(np.mean((y_t - y_p) ** 2))))
     overall_r = float(pearsonr(y_t, y_p)[0]) if np.std(y_p) > 1e-10 else 0.0
     overall_rho = float(spearmanr(y_t, y_p)[0]) if np.std(y_p) > 1e-10 else 0.0
-    cat_rate = float(np.mean(err > cat_thresh_kcal))
+    cat_mask = err > cat_thresh_kcal
+    cat_rate = float(np.mean(cat_mask))
+    cat_resistance = float(1.0 - cat_rate)
+    cat_mean_severity = float(np.mean(err[cat_mask])) if np.any(cat_mask) else 0.0
     q99_err = float(np.quantile(err, 0.99))
 
     # Per-protein metrics (strictly across unseen test proteins!)
-    per_prot_mae, per_prot_r, per_prot_rho = [], [], []
+    per_prot_mae, per_prot_r, per_prot_rho, per_prot_cat_res = [], [], [], []
     per_prot_details: Dict[str, Dict[str, float]] = {}
     for p in np.unique(wtn):
         m = wtn == p
         if int(np.sum(m)) < 15:
             continue
         yt_p, yp_p = y_t[m], y_p[m]
-        mae_p = float(np.mean(np.abs(yt_p - yp_p)))
+        err_p = np.abs(yt_p - yp_p)
+        mae_p = float(np.mean(err_p))
         r_p = float(pearsonr(yt_p, yp_p)[0]) if (np.std(yt_p) > 1e-8 and np.std(yp_p) > 1e-8) else 0.0
         rho_p = float(spearmanr(yt_p, yp_p)[0]) if (np.std(yt_p) > 1e-8 and np.std(yp_p) > 1e-8) else 0.0
+        cat_res_p = float(1.0 - np.mean(err_p > cat_thresh_kcal))
         per_prot_mae.append(mae_p)
         per_prot_r.append(r_p)
         per_prot_rho.append(rho_p)
-        per_prot_details[str(p)] = {"n": int(np.sum(m)), "mae": round(mae_p, 4), "r": round(r_p, 4), "rho": round(rho_p, 4)}
+        per_prot_cat_res.append(cat_res_p)
+        per_prot_details[str(p)] = {
+            "n": int(np.sum(m)), "mae": round(mae_p, 4), "r": round(r_p, 4),
+            "rho": round(rho_p, 4), "cat_resistance_2kcal": round(cat_res_p, 4),
+        }
 
-    # Uncertainty calibration
+    # Uncertainty calibration & catastrophic-error detection AUROC
+    from san.eval.metrics import _auroc_binary
+
+    cat_det_auroc = 0.5
     if y_std is not None:
         s_eff = np.maximum(np.asarray(y_std, dtype=np.float64).ravel(), 1e-3)
         z = (y_t - y_p) / s_eff
         cov90 = float(np.mean(np.abs(z) <= 1.6448536269514722))
         nll_bits = float(np.mean(0.5 * np.log(2.0 * math.pi * (s_eff ** 2)) + 0.5 * (z ** 2)) / math.log(2.0))
         unc_spearman = float(spearmanr(s_eff, err)[0]) if np.std(s_eff) > 1e-8 else 0.0
+        if np.any(cat_mask) and not np.all(cat_mask) and np.std(s_eff) > 1e-8:
+            cat_det_auroc = float(_auroc_binary(cat_mask.astype(np.float64), s_eff))
     else:
         s_const = max(overall_rmse, 1e-3)
         z = (y_t - y_p) / s_const
@@ -688,22 +702,32 @@ def evaluate_per_protein_stability(
         nll_bits = float(np.mean(0.5 * np.log(2.0 * math.pi * (s_const ** 2)) + 0.5 * (z ** 2)) / math.log(2.0))
         unc_spearman = 0.0
 
-    # Stratified residual analysis (buried core vs surface; strongly destabilizing vs stabilizing)
+    # Stratified residual & catastrophic-resistance analysis (buried core vs surface; strong destab vs stab)
     strata: Dict[str, float] = {}
     destab = y_t <= -1.5
     stab = y_t >= 0.5
     if np.any(destab):
+        cm_d = err[destab] > cat_thresh_kcal
         strata["mae_strong_destab"] = float(np.mean(err[destab]))
+        strata["cat_rate_strong_destab"] = float(np.mean(cm_d))
+        strata["cat_resistance_strong_destab"] = float(1.0 - np.mean(cm_d))
+        strata["cat_severity_strong_destab"] = float(np.mean(err[destab][cm_d])) if np.any(cm_d) else 0.0
     if np.any(stab):
         strata["mae_stabilizing"] = float(np.mean(err[stab]))
+        strata["cat_resistance_stabilizing"] = float(1.0 - np.mean(err[stab] > cat_thresh_kcal))
     if cn_8A is not None:
         cn = np.asarray(cn_8A, dtype=np.float64).ravel()
         core = cn >= 10.0
         surf = cn <= 5.0
         if np.any(core):
+            cm_c = err[core] > cat_thresh_kcal
             strata["mae_buried_core"] = float(np.mean(err[core]))
+            strata["cat_rate_buried_core"] = float(np.mean(cm_c))
+            strata["cat_resistance_buried_core"] = float(1.0 - np.mean(cm_c))
+            strata["cat_severity_buried_core"] = float(np.mean(err[core][cm_c])) if np.any(cm_c) else 0.0
         if np.any(surf):
             strata["mae_surface"] = float(np.mean(err[surf]))
+            strata["cat_resistance_surface"] = float(1.0 - np.mean(err[surf] > cat_thresh_kcal))
 
     return {
         "n_mutants": int(len(y_t)),
@@ -713,11 +737,16 @@ def evaluate_per_protein_stability(
         "per_protein_rho_mean": float(np.mean(per_prot_rho)) if per_prot_rho else overall_rho,
         "per_protein_rho_median": float(np.median(per_prot_rho)) if per_prot_rho else overall_rho,
         "per_protein_r_mean": float(np.mean(per_prot_r)) if per_prot_r else overall_r,
+        "per_protein_cat_resistance_mean": float(np.mean(per_prot_cat_res)) if per_prot_cat_res else cat_resistance,
+        "per_protein_cat_resistance_min": float(np.min(per_prot_cat_res)) if per_prot_cat_res else cat_resistance,
         "overall_mae": overall_mae,
         "overall_rmse": overall_rmse,
         "overall_r": overall_r,
         "overall_rho": overall_rho,
         "cat_rate_2kcal": cat_rate,
+        "cat_resistance_2kcal": cat_resistance,
+        "cat_mean_severity_kcal": cat_mean_severity,
+        "cat_detection_auroc": cat_det_auroc,
         "q99_err_kcal": q99_err,
         "cov90": cov90,
         "nll_bits": nll_bits,

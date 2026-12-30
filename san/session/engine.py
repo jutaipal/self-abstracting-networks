@@ -847,12 +847,18 @@ class SANSession:
             "val_screen_mdl_bits": splits["val_screen_mdl_bits"],
             "val_screen_rmse": splits["val_screen_rmse"],
         }
+        nonlin_indices = sorted({int(i) for sp in self.active_features if sp.kind != "linear" for i in sp.indices})
+        all_active_indices = sorted({int(i) for sp in self.active_features for i in sp.indices})
+        last_adv_rej = bool(
+            self.intervention_log and self.intervention_log[-1].decision in ("rejected_gate", "rejected")
+        )
         return {
             "session_id": self.session_id,
             "status": self.status,
             "round_idx": self.round_idx,
             "n_features": self.n_features,
             "active_feature_ids": [sp.feature_id for sp in self.active_features],
+            "active_feature_indices": nonlin_indices if nonlin_indices else all_active_indices,
             "rejected_feature_ids": sorted(self._rejected_ids),
             "active_features": [sp.to_dict() for sp in self.active_features],
             "strategy": dict(self.strategy),
@@ -862,6 +868,8 @@ class SANSession:
             "mdl_splits": screen_only_splits,
             "correlated_pairs": list(self._correlated_pairs_cache),
             "stall_streak": self.stall_streak,
+            "stalled": bool(self.stall_streak >= 1),
+            "last_advice_rejected": last_adv_rej,
             "cumulative_candidates_tested": self.cumulative_candidates_tested,
             "budget": self.budget.to_dict(),
             "n_interventions": len(self.intervention_log),

@@ -126,23 +126,31 @@ def evaluate_predictor_f45(
         / math.log(2.0)
     )
     cat_mask = err > float(cat_threshold)
+    cat_rate = float(np.mean(cat_mask))
     out.update({
         "rmse": rmse,
         "r2": r2,
         "nll_bits": nll_bits,
         "has_native_uncertainty": has_native_unc,
-        "cat_rate": float(np.mean(cat_mask)),
+        "cat_rate": cat_rate,
+        "cat_resistance": float(1.0 - cat_rate),
         "cat_severity": float(np.mean(err[cat_mask])) if np.any(cat_mask) else 0.0,
         "q99_err": float(np.quantile(err, 0.99)),
     })
     if has_native_unc:
         z = (y_arr - mu) / sigma_eff
         out["cov90"] = float(np.mean(np.abs(z) <= 1.6448536269514722))
+        if np.any(cat_mask) and not np.all(cat_mask):
+            out["cat_detection_auroc"] = _auroc_binary(cat_mask.astype(np.float64), sigma_eff)
 
     if rare_mask is not None and np.any(rare_mask):
         rm = np.asarray(rare_mask, dtype=bool).ravel()
+        rare_cat_mask = err[rm] > float(cat_threshold)
+        rare_cat_rate = float(np.mean(rare_cat_mask))
         out["rare_rmse"] = float(math.sqrt(np.mean((y_arr[rm] - mu[rm]) ** 2)))
-        out["rare_cat_rate"] = float(np.mean(err[rm] > float(cat_threshold)))
+        out["rare_cat_rate"] = rare_cat_rate
+        out["rare_cat_resistance"] = float(1.0 - rare_cat_rate)
+        out["rare_cat_severity"] = float(np.mean(err[rm][rare_cat_mask])) if np.any(rare_cat_mask) else 0.0
         out["rare_q99_err"] = float(np.quantile(err[rm], 0.99))
 
     if baseline_mean is not None and uncollided_mask is not None and np.any(uncollided_mask):
