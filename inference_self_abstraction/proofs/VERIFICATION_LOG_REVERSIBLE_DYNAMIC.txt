@@ -1,0 +1,24 @@
+'ReversibleDynamicAbstraction.cumulative_demotion_linear_hysteresis_lb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReversibleDynamicAbstraction.longer_tenure_worsens_cumulative_harm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReversibleDynamicAbstraction.zero_backlog_cusum_fires_in_constant_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReversibleDynamicAbstraction.zero_backlog_strictly_beats_cumulative_for_large_T' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReversibleDynamicAbstraction.dormant_library_zero_obsolete_harm' does not depend on any axioms
+'ReversibleDynamicAbstraction.dormant_revival_strictly_faster_than_denovo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReversibleDynamicAbstraction.transient_burst_ephemeral_zero_post_corruption' does not depend on any axioms
+'ReversibleDynamicAbstraction.three_way_disambiguation_partition' depends on axioms: [propext]
+'ReversibleDynamicAbstraction.version_space_beats_premature_collapse' does not depend on any axioms
+'ReversibleDynamicAbstraction.label_only_shift_unknowable_pre_label' depends on axioms: [propext]
+'ReversibleDynamicAbstraction.representation_invention_beats_blind_pool_and_returns_economical' does not depend on any axioms
+'ReversibleDynamicAbstraction.learned_selective_compute_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
