@@ -1,0 +1,53 @@
+{
+  "runtime_sec": 17.9,
+  "results": {
+    "Baseline_E2E": {
+      "test_macro_auc": 0.8015,
+      "test_acc": 0.6042,
+      "mix_244_mean_kl_bits": 3.363,
+      "mix_244_mean_pred": [
+        0.672,
+        0.243,
+        0.085
+      ],
+      "trojan_12pct_p_arc": 0.6159,
+      "trojan_overshoot": 0.4909,
+      "stealth_50pct_p_arc": 0.0001,
+      "high_50pct_p_arc": 0.9925,
+      "stealth_blindspot_gap": 0.9924,
+      "top20_attr_concentration": 0.741
+    },
+    "KI1_Autoseed_EKI": {
+      "test_macro_auc": 0.8198,
+      "test_acc": 0.6028,
+      "mix_244_mean_kl_bits": 1.358,
+      "mix_244_mean_pred": [
+        0.428,
+        0.371,
+        0.201
+      ],
+      "trojan_12pct_p_arc": 0.2013,
+      "trojan_overshoot": 0.0763,
+      "stealth_50pct_p_arc": 0.327,
+      "high_50pct_p_arc": 0.9535,
+      "stealth_blindspot_gap": 0.6265,
+      "top20_attr_concentration": 0.2
+    },
+    "KI2_Hybrid_Bounded_EKI": {
+      "test_macro_auc": 0.7943,
+      "test_acc": 0.5694,
+      "mix_244_mean_kl_bits": 1.161,
+      "mix_244_mean_pred": [
+        0.545,
+        0.31,
+        0.145
+      ],
+      "trojan_12pct_p_arc": 0.5015,
+      "trojan_overshoot": 0.3765,
+      "stealth_50pct_p_arc": 0.0049,
+      "high_50pct_p_arc": 0.9839,
+      "stealth_blindspot_gap": 0.9791,
+      "top20_attr_concentration": 0.841
+    }
+  }
+}
