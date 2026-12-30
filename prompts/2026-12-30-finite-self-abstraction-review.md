@@ -58,3 +58,5 @@ OK, please commit. then look at the experimental bit that gemini wrote, does it 
 ~~~~
 
 The independent direction-head audit, synthetic checks and observations are on `finite-self-abstraction` at `2c1d22df210f297999f731497dc9f3127924e430`.
+
+Follow-up checks of the matrix projection estimator in `dce78443a7249a0acee541837149cb6d5dc1976b` are on `finite-self-abstraction` at `8e3c09d7ccb2f6149aaf2f1006c1221fbab8cd30`, with 160 null comparisons and the rechecked finite allocation results.
