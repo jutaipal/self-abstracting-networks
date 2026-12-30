@@ -6,6 +6,7 @@ I reviewed jutaipal/self-abstracting-networks, branch h-asa-recursive-director, 
 
 - [Direction selection](direction_selection/SAN_direction_selection.md) compares geometric corrections, equal-budget exploration with and without the visionary cue, and weak-source recovery. [Replay and raw results](direction_selection/README.md).
 - [Mixer and feature injection](mixer_review/README.md) distinguishes editing an input from editing an attribution array. Includes a [Lean counterexample](mixer_review/MixerCheck.lean) and a [positional shortcut](mixer_review/measurements.txt) in the planted interaction test.
+- [GenerativeASA conditional sampling](conditional_sampling/README.md) checks natural sequence likelihoods and compares exact conditioning with forcing a rare feature, including an interacting counterexample.
 
 ## Findings and limits
 
