@@ -2,7 +2,24 @@
 
 Independent check of [c4ca191](https://github.com/jutaipal/self-abstracting-networks/commit/c4ca191ef3b86add1bfc7e8c6cab31ffcfa13a55), subsequent to the parent review at 3b16b4f. The planner itself lives on h-asa-recursive-director. The original synthetic replay in the parent directory still targets 3b16b4f. No SAN implementation changes in this audit.
 
-## Verdict
+## Follow-up on [dce7844](https://github.com/jutaipal/self-abstracting-networks/commit/dce78443a7249a0acee541837149cb6d5dc1976b)
+
+The next revision conditions on specified current sources and reports eigenvectors of residual uncertainty. That is useful when a measured sum leaves its contrast unresolved. Eigenvectors still describe uncertainty under the specified prior. They do not supply the mission's loss. Thresholding, truncating and rounding also lose information. The same 400 checks and summary were byte-identical, and all five direction-head test functions passed. The earlier facts below about the allocator still apply. The updated docstring now writes the full log determinant explicitly. Its scale remains twice real Gaussian information in bits.
+
+**Independent null test** — The new [matrix projection helper](https://github.com/jutaipal/self-abstracting-networks/blob/dce7844/san/hasa/experimental_direction.py#L151-L204) chooses the most residual-aligned direction and reports correlations on those same rows. With one residual axis this recovers the centred least-squares projection up to sign. With 64 rows the centred space has dimension 63. A full-rank set of 80 random columns spans it and can match any centred nonconstant response. For independent Gaussian columns the expected squared training correlation is min(p, 63)/63 by rotational symmetry. There is no true signal.
+
+| Columns | Mean squared correlation on 64 fitting rows | On 1,024 fresh rows |
+| ---: | ---: | ---: |
+| 1 | 0.0140 | 0.00130 |
+| 8 | 0.1353 | 0.00105 |
+| 32 | 0.4941 | 0.00091 |
+| 80 | 1.0000 | 0.00092 |
+
+Forty deterministic seeds per width. The helper returns loadings only. For the independent check I used minimum-norm coefficients and verified identical squared fitting correlations on every run. The test statistic is squared correlation, not predictive R². This diagnoses in-sample selection bias if interpreted as evidence for acquisition. The [current example driver](https://github.com/jutaipal/self-abstracting-networks/blob/dce7844/experiments/run_biophysics_experimental_plan.py#L328-L362) supplies hand-entered loadings and never calls this helper. The null result does not show that its saved plans were fitted on random noise.
+
+**Replacement test** — Estimate directions inside training groups. Freeze the complete transform before estimating gains on independent groups. Adjust for screening many widths and sources using matched nulls. Reserve inexpensive exploratory trials for uncertain or complementary sources. Evaluate real gain against the specified downstream loss on untouched data. A large in-sample alignment can justify a cheap test, not confidence in its outcome.
+
+## Verdict at c4ca191
 
 Keep the covariance update as a proposal mechanism. Distinguish three questions.
 
@@ -31,7 +48,7 @@ From this directory in a clone containing the pinned experimental commit run
 
     nohup bash replay.sh > replay.log 2>&1 &
 
-I ran audit.py against the pinned head, with Python 3.12.16 and NumPy 2.3.5, one BLAS thread. The helper script is syntax checked and uses a temporary directory. It compares results byte for byte. Floating-point last digits may differ across environments. For other versions compare computed scores numerically.
+I ran audit.py against both pinned heads, with Python 3.12.16 and NumPy 2.3.5, one BLAS thread. Pass dce7844 as the argument to replay.sh to reproduce the additional null check. The helper script is syntax checked and uses a temporary directory. It compares results byte for byte. Floating-point last digits may differ across environments. For other versions compare computed scores numerically.
 
 **Goal** — Predict the actual value of obtaining information for a stated decision.
 
