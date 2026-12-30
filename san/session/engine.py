@@ -54,7 +54,7 @@ from san.core.types import (
     UncertaintyEstimate,
 )
 from san.eval.metrics import evaluate_predictor_f45
-from san.guards.kraft import kraft_selection_bits
+from san.guards.kraft import kraft_selection_bits, kraft_warp_margin_bits
 
 from .types import FeatureSpec, InterventionRecord, RoundReport, SessionBudget
 
@@ -86,7 +86,11 @@ def make_feature_spec(
 ) -> FeatureSpec:
     if kind not in VALID_FEATURE_KINDS:
         raise ValueError(f"Unsupported declarative feature kind={kind!r}")
-    idx_t = tuple(int(i) for i in indices)
+    # Canonicalize indices for permutation equivariance (symmetric ops & linear-sign-absorbable corr_diff)
+    idx_list = [int(i) for i in indices]
+    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "xor3", "eki_product"):
+        idx_list = sorted(idx_list)
+    idx_t = tuple(idx_list)
     p = dict(params or {})
     if feature_id is None:
         if kind == "threshold":
@@ -251,6 +255,7 @@ class SANSession:
         # Persistent session lifecycle & provenance
         self.status: str = "READY"
         self.round_idx: int = 0
+        self._kraft_eval_step: int = 0  # Strictly monotonic across rollbacks for anytime Kraft validity!
         self.stall_streak: int = 0
         self.cumulative_candidates_tested: int = 0
         self.pending_advice_queue: List[Advice] = []
@@ -269,6 +274,175 @@ class SANSession:
     # ------------------------------------------------------------------
     # Internal modeling & evaluation helpers (strictly train/val isolated)
     # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # Permutation-Equivariant Residual Interaction Screens (ZERO column cutoffs!)
+    # ------------------------------------------------------------------
+    def _select_equivariant_coord_subset(self, r_c: np.ndarray, max_coords: int) -> np.ndarray:
+        """Select up to `max_coords` coordinates in a strictly permutation-equivariant way
+        when `d > max_coords`, combining marginal, 2nd-moment Hessian norm, and conditional
+        residual-variance signals so zero-marginal interactions are still surfaced!"""
+        d = self.n_features
+        if d <= max_coords:
+            return np.arange(d, dtype=np.int64)
+        Xc = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        sd = np.maximum(np.std(Xc, axis=0, keepdims=True), 1e-8)
+        Z = Xc / sd
+        n = max(len(r_c), 1)
+        r_sd = float(np.std(r_c)) + 1e-8
+        r_n = r_c / r_sd
+        # 1. Marginal correlation score
+        marg = np.abs((Z.T @ r_n) / n)
+        # 2. 2nd-moment Stein/Hessian Frobenius row norm: captures zero-marginal 2-way interactions!
+        H = (Z.T @ (r_n[:, None] * Z)) / n
+        np.fill_diagonal(H, 0.0)
+        hess_row = np.max(np.abs(H), axis=1)
+        # 3. Conditional residual variance asymmetry + sign-conditioned 2nd-moment probe
+        S = np.where(self.X_train > 0.0, 1.0, -1.0)
+        # Vectorized sign-split variance of r_n
+        pos_m = S > 0.0
+        n_pos = np.maximum(np.sum(pos_m, axis=0), 1.0)
+        n_neg = np.maximum(n - n_pos, 1.0)
+        r2 = r_n ** 2
+        v_pos = (pos_m.T @ r2) / n_pos
+        v_neg = ((~pos_m).T @ r2) / n_neg
+        cond_var_asym = np.abs(v_pos - v_neg)
+        # Combine scores symmetrically across all d coordinates (0 column-index bias!)
+        score = marg + 2.0 * hess_row + 0.5 * cond_var_asym
+        # Strictly deterministic tie-free top-K (returns sorted indices; downstream screens are order-invariant)
+        top_idx = np.argsort(score, kind="mergesort")[::-1][:max_coords]
+        return np.sort(top_idx.astype(np.int64))
+
+    def _screen_interactions_equivariant(
+        self,
+        r_tr: np.ndarray,
+        *,
+        include_pairs: bool = True,
+        include_triples: bool = True,
+        max_pairs: int = 8,
+        max_triples: int = 4,
+        pair_corr_floor: float = 0.14,
+        triple_corr_floor: float = 0.20,
+    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        """Strictly permutation-equivariant pairwise & 3-way (zero-marginal!) residual screen.
+
+        Computes exact vectorized correlations across ALL C(d,2) pairs (for pair_prod,
+        pair_and, xor2) and ALL C(d,3) 3-way parities via conditioned 2nd-moment matrices
+            Delta_H^(k)_{ij} = (1/N) sum_n r_n * s_{ni} * s_{nj} * s_{nk}
+        for d <= 48 (and over a permutation-equivariant coordinate pool for d > 48).
+        Zero hardcoded column-index prefixes (never slices X[:, :8] or X[:, :14])!
+        """
+        n, d = self.X_train.shape
+        r_c = r_tr - float(np.mean(r_tr))
+        r_norm = float(np.linalg.norm(r_c)) + 1e-8
+        r_unit = r_c / r_norm
+
+        pairs_out: List[Dict[str, Any]] = []
+        triples_out: List[Dict[str, Any]] = []
+
+        if include_pairs and d >= 2:
+            # For d <= 96, scan ALL d columns exactly in vectorized BLAS (< 2 ms)!
+            cols_p = self._select_equivariant_coord_subset(r_c, max_coords=96)
+            Xp = self.X_train[:, cols_p]
+            m = len(cols_p)
+            iu, ju = np.triu_indices(m, k=1)
+
+            def _scan_pair_kind(M_mat: np.ndarray, kind_name: str) -> None:
+                # Vectorized exact centered correlation for all m*(m-1)/2 pairs!
+                P = M_mat[:, iu] * M_mat[:, ju]  # (n, n_pairs)
+                Pc = P - np.mean(P, axis=0, keepdims=True)
+                p_norm = np.linalg.norm(Pc, axis=0)
+                valid = p_norm > 1e-8
+                corrs = np.zeros(len(iu), dtype=np.float64)
+                corrs[valid] = np.abs((r_unit @ Pc[:, valid]) / p_norm[valid])
+                hits = np.flatnonzero(corrs >= pair_corr_floor)
+                if len(hits) == 0:
+                    return
+                # Keep top candidates by exact correlation magnitude
+                order_h = hits[np.argsort(corrs[hits])[::-1][:max_pairs]]
+                for h_idx in order_h:
+                    ci, cj = int(cols_p[iu[h_idx]]), int(cols_p[ju[h_idx]])
+                    i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
+                    pairs_out.append({
+                        "i": i_c,
+                        "j": j_c,
+                        "kind": kind_name,
+                        "score": round(float(corrs[h_idx]) * 5.0, 6),
+                        "corr": round(float(corrs[h_idx]), 6),
+                    })
+
+            _scan_pair_kind(Xp, "pair_prod")
+            B_bin = (Xp > 0.5).astype(np.float64)
+            _scan_pair_kind(B_bin, "pair_and")
+            S_sgn = np.where(Xp > 0.0, 1.0, -1.0)
+            _scan_pair_kind(S_sgn, "xor2")
+
+            # Also score correlated-pair orthogonal differences directly!
+            for p_info in self._correlated_pairs_cache:
+                ci, cj = int(p_info["i"]), int(p_info["j"])
+                diff = 0.5 * (self.X_train[:, ci] - self.X_train[:, cj])
+                dc = diff - float(np.mean(diff))
+                dn = float(np.linalg.norm(dc))
+                if dn > 1e-8:
+                    corr_d = abs(float(np.dot(dc, r_unit) / dn))
+                    if corr_d >= pair_corr_floor:
+                        i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
+                        pairs_out.append({
+                            "i": i_c,
+                            "j": j_c,
+                            "kind": "corr_diff",
+                            "score": round(corr_d * 5.0, 6),
+                            "corr": round(corr_d, 6),
+                        })
+
+            # Deduplicate & sort strictly by score (rounded to 1e-6 for permutation stability)
+            best_by_key: Dict[Tuple[str, int, int], Dict[str, Any]] = {}
+            for item in pairs_out:
+                key = (item["kind"], item["i"], item["j"])
+                if key not in best_by_key or item["score"] > best_by_key[key]["score"]:
+                    best_by_key[key] = item
+            pairs_out = sorted(best_by_key.values(), key=lambda z: z["score"], reverse=True)[:max_pairs]
+
+        if include_triples and d >= 3:
+            # Conditioned 2nd-moment matrix Delta_H^(k) = S^T diag(r_unit * s_k) S across ALL d <= 80!
+            # Exact for ALL C(d, 3) 3-way zero-marginal parity interactions in < 15 ms!
+            cols_t = self._select_equivariant_coord_subset(r_c, max_coords=80)
+            mt = len(cols_t)
+            S_all = np.where(self.X_train[:, cols_t] > 0.0, 1.0, -1.0)
+            inv_sqrt_n = 1.0 / math.sqrt(max(n, 1))
+            tri_cands: List[Tuple[float, int, int, int]] = []
+            # Each slice k tests pairs (a, b) with a < b < k -> covers EVERY triple (a, b, k) ONCE!
+            for k_loc in range(2, mt):
+                w_k = r_unit * S_all[:, k_loc]  # (n,)
+                S_sub = S_all[:, :k_loc]        # (n, k_loc)
+                # Vectorized exact centered dot product (approx unit-norm S_a*S_b*S_k, exact refined below!)
+                H_k = (S_sub.T @ (w_k[:, None] * S_sub)) * inv_sqrt_n  # (k_loc, k_loc)
+                iu_k, ju_k = np.triu_indices(k_loc, k=1)
+                approx_c = np.abs(H_k[iu_k, ju_k])
+                cand_idx = np.flatnonzero(approx_c >= triple_corr_floor * 0.80)
+                for c_i in cand_idx:
+                    a_loc, b_loc = int(iu_k[c_i]), int(ju_k[c_i])
+                    # Exact centered Pearson correlation for this triple
+                    z3 = S_all[:, a_loc] * S_all[:, b_loc] * S_all[:, k_loc]
+                    zc = z3 - float(np.mean(z3))
+                    zn = float(np.linalg.norm(zc))
+                    if zn > 1e-8:
+                        c3 = abs(float(np.dot(zc, r_unit) / zn))
+                        if c3 >= triple_corr_floor:
+                            tri_sorted = sorted([int(cols_t[a_loc]), int(cols_t[b_loc]), int(cols_t[k_loc])])
+                            tri_cands.append((round(c3, 6), tri_sorted[0], tri_sorted[1], tri_sorted[2]))
+            tri_cands.sort(key=lambda t: t[0], reverse=True)
+            for c3, i_c, j_c, k_c in tri_cands[:max_triples]:
+                triples_out.append({
+                    "i": i_c,
+                    "j": j_c,
+                    "k": k_c,
+                    "kind": "xor3",
+                    "score": round(c3 * 6.0, 6),
+                    "corr": round(c3, 6),
+                })
+
+        return pairs_out, triples_out
+
     def _discover_train_correlated_pairs(self, corr_thresh: float = 0.75) -> List[Dict[str, Any]]:
         """Unsupervised correlation discovery strictly on X_train (zero labels, zero val/test!)."""
         Xc = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
@@ -545,6 +719,14 @@ class SANSession:
             )
             return False, reason
         self.pending_advice_queue.append(advice)
+        # Charge manually submitted advice cost/tokens/wall consistently into expenditure accounting
+        if advice.cost_usd > 0.0 or advice.tokens_used > 0 or advice.wall_seconds > 0.0:
+            self.budget.adviser_budget.record_spend(
+                calls=0,
+                wall_seconds=advice.wall_seconds,
+                cost_usd=advice.cost_usd,
+                tokens=advice.tokens_used,
+            )
         if self.status == "AWAITING_HUMAN":
             self.status = "READY"
             self.pending_human_question = None
@@ -566,13 +748,22 @@ class SANSession:
         return ctx
 
     def inspect(self) -> Dict[str, Any]:
-        """Return a complete JSON-serializable inspection snapshot (excludes untouched test data)."""
+        """Return a JSON-serializable inspection snapshot STRICTLY ISOLATED from `val_confirm` and test data!
+
+        Only `val_screen` metrics are ever exposed to advisers or external inspection loops,
+        preventing adaptive leakage into the independent `val_confirm` acceptance split.
+        """
         pred_sc = self.predict(self.X_val[self._val_screen_idx])
         y_sc = self.y_val[self._val_screen_idx]
         f45_sc = evaluate_predictor_f45(self, self.X_val[self._val_screen_idx], y_sc, cat_threshold=self.cat_threshold)
         splits = self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
+        screen_only_splits = {
+            "model_bits": splits["model_bits"],
+            "val_screen_mdl_bits": splits["val_screen_mdl_bits"],
+            "val_screen_rmse": splits["val_screen_rmse"],
+        }
         return {
             "session_id": self.session_id,
             "status": self.status,
@@ -585,7 +776,7 @@ class SANSession:
             "prior": self.prior.to_dict(),
             "eki_candidate_ids": [sp.feature_id for sp in self.eki_candidates],
             "val_metrics": f45_sc,
-            "mdl_splits": splits,
+            "mdl_splits": screen_only_splits,
             "correlated_pairs": list(self._correlated_pairs_cache),
             "stall_streak": self.stall_streak,
             "cumulative_candidates_tested": self.cumulative_candidates_tested,
@@ -595,11 +786,19 @@ class SANSession:
             "mean_pred_std": float(np.mean(pred_sc.uncertainty.resolved_std())) if pred_sc.uncertainty else 0.0,
         }
 
+    def audit_validation_splits(self) -> Dict[str, float]:
+        """Read-only post-hoc diagnostic returning both `val_screen` and `val_confirm` splits
+        for auditing (NEVER passed to advisers)."""
+        return self._evaluate_mdl_splits(
+            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+        )
+
     def formulate_questions(self, X_pool: Optional[Any] = None) -> List[Question]:
         """Formulate specific diagnostic-backed questions based on residuals, uncertainty,
         competing explanations, catastrophic errors, discovery barriers, and optional pool EIG.
 
-        NOTE: Strictly computed on `X_train` and `val_screen` — NEVER uses `val_confirm` or test data!
+        Strictly permutation-equivariant across all `d` features (no hardcoded index cutoffs)
+        and strictly isolated from `val_confirm` and test data!
         """
         X_sc = self.X_val[self._val_screen_idx]
         y_sc = self.y_val[self._val_screen_idx]
@@ -611,36 +810,17 @@ class SANSession:
         y_std = float(np.std(y_sc)) + 1e-8
         unexplained_frac = float((r_std ** 2) / max(y_std ** 2, 1e-8))
 
-        # Residual-pair & residual-triple screening strictly on X_train residuals (zero val peeking!)
+        # Strictly permutation-equivariant residual pair & 3-way parity screens on X_train!
         r_tr = self.y_train - self.predict(self.X_train).mean
-        r_tr_c = r_tr - np.mean(r_tr)
-        r_tr_norm = float(np.linalg.norm(r_tr_c)) + 1e-8
-
-        top_pairs: List[Dict[str, Any]] = []
-        d_scan = min(self.n_features, 14)
-        for i in range(d_scan):
-            for j in range(i + 1, d_scan):
-                prod = self.X_train[:, i] * self.X_train[:, j]
-                pc = prod - np.mean(prod)
-                corr = abs(float(np.dot(pc, r_tr_c) / ((np.linalg.norm(pc) + 1e-8) * r_tr_norm)))
-                if corr >= 0.18:
-                    top_pairs.append({"i": i, "j": j, "kind": "pair_prod", "score": round(corr * 5.0, 4)})
-        top_pairs.sort(key=lambda z: z["score"], reverse=True)
-        top_pairs = top_pairs[:4]
-
-        # Lightweight 3-way parity check on top-8 coordinates when unexplained variance is high
-        top_triples: List[Dict[str, Any]] = []
-        if unexplained_frac > 0.15 and self.n_features >= 3:
-            d3 = min(self.n_features, 8)
-            S_tr = np.where(self.X_train[:, :d3] > 0.0, 1.0, -1.0)
-            for i, j, k in itertools.combinations(range(d3), 3):
-                z3 = S_tr[:, i] * S_tr[:, j] * S_tr[:, k]
-                zc = z3 - np.mean(z3)
-                corr3 = abs(float(np.dot(zc, r_tr_c) / ((np.linalg.norm(zc) + 1e-8) * r_tr_norm)))
-                if corr3 >= 0.22:
-                    top_triples.append({"i": i, "j": j, "k": k, "score": round(corr3 * 6.0, 4)})
-            top_triples.sort(key=lambda z: z["score"], reverse=True)
-            top_triples = top_triples[:2]
+        top_pairs, top_triples = self._screen_interactions_equivariant(
+            r_tr,
+            include_pairs=True,
+            include_triples=(unexplained_frac > 0.12 and self.n_features >= 3),
+            max_pairs=6,
+            max_triples=3,
+            pair_corr_floor=0.16,
+            triple_corr_floor=0.22,
+        )
 
         questions: List[Question] = []
         q_prefix = f"q_r{self.round_idx}"
@@ -730,7 +910,7 @@ class SANSession:
         return questions
 
     # ------------------------------------------------------------------
-    # Autonomous Candidate Generation (controlled by `self.strategy`)
+    # Autonomous Candidate Generation (Strictly Permutation-Equivariant!)
     # ------------------------------------------------------------------
     def _generate_autonomous_candidates(self) -> List[FeatureSpec]:
         active_ids = {sp.feature_id for sp in self.active_features}
@@ -749,7 +929,7 @@ class SANSession:
         for sp in self.eki_candidates:
             _add(sp)
 
-        # 2. Rank linear features by correlation with X_train residual
+        # 2. Rank ALL linear features by exact correlation with X_train residual
         r_tr = self.y_train - self.predict(self.X_train).mean
         r_c = r_tr - np.mean(r_tr)
         r_n = float(np.linalg.norm(r_c)) + 1e-8
@@ -757,41 +937,32 @@ class SANSession:
         for j in range(self.n_features):
             col = self.X_train[:, j] - np.mean(self.X_train[:, j])
             sc = abs(float(np.dot(col, r_c) / ((np.linalg.norm(col) + 1e-8) * r_n)))
-            lin_scores.append((sc, j))
-        lin_scores.sort(reverse=True)
-        for _sc, j in lin_scores[: min(self.n_features, max_c)]:
+            lin_scores.append((round(sc, 6), j))
+        lin_scores.sort(key=lambda t: t[0], reverse=True)
+        n_lin_budget = min(self.n_features, max_c if (order == 1 and warp < 2) else max(4, max_c // 2))
+        for _sc, j in lin_scores[:n_lin_budget]:
             _add(make_feature_spec("linear", [j], origin="autonomous"))
 
-        # 3. Pairwise interactions if interaction_order >= 2 or warp >= 2
-        if order >= 2 or warp >= 2:
-            top_j = [j for _, j in lin_scores[: min(self.n_features, 8)]]
-            pair_pool = []
-            for a, b in itertools.combinations(top_j, 2):
-                i, j = (a, b) if a < b else (b, a)
-                v = self.X_train[:, i] * self.X_train[:, j]
-                vc = v - np.mean(v)
-                sc = abs(float(np.dot(vc, r_c) / ((np.linalg.norm(vc) + 1e-8) * r_n)))
-                pair_pool.append((sc, i, j))
-            pair_pool.sort(reverse=True)
-            for _sc, i, j in pair_pool[: max(4, max_c // 2)]:
-                _add(make_feature_spec("pair_prod", [i, j], origin="autonomous"))
-                if warp >= 4:
-                    _add(make_feature_spec("pair_and", [i, j], origin="autonomous"))
-                    _add(make_feature_spec("corr_diff", [i, j], origin="autonomous"))
-
-        # 4. 3-way parity interactions ONLY if interaction_order >= 3 or warp >= 6
-        if (order >= 3 or warp >= 6) and self.n_features >= 3:
-            d3 = min(self.n_features, 7)
-            S_tr = np.where(self.X_train[:, :d3] > 0.0, 1.0, -1.0)
-            tri_pool = []
-            for i, j, k in itertools.combinations(range(d3), 3):
-                z3 = S_tr[:, i] * S_tr[:, j] * S_tr[:, k]
-                zc = z3 - np.mean(z3)
-                sc = abs(float(np.dot(zc, r_c) / ((np.linalg.norm(zc) + 1e-8) * r_n)))
-                tri_pool.append((sc, i, j, k))
-            tri_pool.sort(reverse=True)
-            for _sc, i, j, k in tri_pool[:4]:
-                _add(make_feature_spec("xor3", [i, j, k], origin="autonomous"))
+        # 3 & 4. Permutation-equivariant pairwise & 3-way (zero-marginal!) screens across ALL d columns!
+        want_pairs = (order >= 2 or warp >= 2)
+        want_triples = (order >= 3 or warp >= 6)
+        if want_pairs or want_triples:
+            eq_pairs, eq_triples = self._screen_interactions_equivariant(
+                r_tr,
+                include_pairs=want_pairs,
+                include_triples=want_triples,
+                max_pairs=max(6, max_c // 2),
+                max_triples=4,
+                pair_corr_floor=0.10,
+                triple_corr_floor=0.16,
+            )
+            for item in eq_pairs:
+                k_name = str(item["kind"])
+                if k_name in ("pair_and", "corr_diff", "xor2") and (order < 2 and warp < 2):
+                    continue
+                _add(make_feature_spec(k_name, [item["i"], item["j"]], origin="autonomous"))
+            for item in eq_triples:
+                _add(make_feature_spec("xor3", [item["i"], item["j"], item["k"]], origin="autonomous"))
 
         return cands[:max_c]
 
@@ -831,14 +1002,16 @@ class SANSession:
                 ctx = self.inspect()
                 consulted_advice = self.adviser.advise(ctx, questions, self.budget.adviser_budget)
                 if consulted_advice is not None:
-                    self.budget.adviser_budget.record_spend(
-                        calls=1,
-                        wall_seconds=consulted_advice.wall_seconds,
-                        cost_usd=consulted_advice.cost_usd,
-                        tokens=consulted_advice.tokens_used,
-                    )
                     if consulted_advice.async_pending:
-                        # Asynchronous human consultation: suspend cleanly and wait for response!
+                        # Asynchronous human consultation: suspend cleanly WITHOUT double-charging a call!
+                        dt_wait = time.perf_counter() - t0
+                        self.budget.wall_used += dt_wait
+                        self.budget.adviser_budget.record_spend(
+                            calls=0,
+                            wall_seconds=consulted_advice.wall_seconds,
+                            cost_usd=consulted_advice.cost_usd,
+                            tokens=consulted_advice.tokens_used,
+                        )
                         self.status = "AWAITING_HUMAN"
                         self.pending_human_question = questions[0] if questions else None
                         iv = InterventionRecord(
@@ -865,7 +1038,10 @@ class SANSession:
                         return RoundReport(
                             round_idx=self.round_idx,
                             status=self.status,
-                            val_metrics=evaluate_predictor_f45(self, self.X_val, self.y_val, cat_threshold=self.cat_threshold),
+                            val_metrics=evaluate_predictor_f45(
+                                self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
+                                cat_threshold=self.cat_threshold,
+                            ),
                             val_screen_mdl_bits=splits_now["val_screen_mdl_bits"],
                             val_confirm_mdl_bits=splits_now["val_confirm_mdl_bits"],
                             n_active_features=len(self.active_features),
@@ -875,8 +1051,15 @@ class SANSession:
                             questions=questions,
                             interventions=[iv],
                             stall_streak=self.stall_streak,
-                            wall_seconds=time.perf_counter() - t0,
+                            wall_seconds=dt_wait,
                         )
+                    n_calls_spent = max(1, int(consulted_advice.metadata.get("calls_consumed", 1)))
+                    self.budget.adviser_budget.record_spend(
+                        calls=n_calls_spent,
+                        wall_seconds=consulted_advice.wall_seconds,
+                        cost_usd=consulted_advice.cost_usd,
+                        tokens=consulted_advice.tokens_used,
+                    )
                     round_advices.append(consulted_advice)
 
         # 3. Validate & apply declarative non-acceptance actions (strategy / prior / EKI / proposals)
@@ -940,7 +1123,30 @@ class SANSession:
                 elif act.action_type == "rollback":
                     cid = str(act.params.get("checkpoint_id", ""))
                     if cid in self._checkpoints:
+                        dt_rb = time.perf_counter() - t0
+                        self.budget.wall_used += dt_rb
                         self.rollback(cid)
+                        splits_rb = self._evaluate_mdl_splits(
+                            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+                        )
+                        return RoundReport(
+                            round_idx=self.round_idx,
+                            status=self.status,
+                            val_metrics=evaluate_predictor_f45(
+                                self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
+                                cat_threshold=self.cat_threshold,
+                            ),
+                            val_screen_mdl_bits=splits_rb["val_screen_mdl_bits"],
+                            val_confirm_mdl_bits=splits_rb["val_confirm_mdl_bits"],
+                            n_active_features=len(self.active_features),
+                            candidates_tested_this_round=0,
+                            cumulative_candidates_tested=self.cumulative_candidates_tested,
+                            kraft_margin_bits=0.0,
+                            questions=questions,
+                            interventions=list(round_interventions),
+                            stall_streak=self.stall_streak,
+                            wall_seconds=dt_rb,
+                        )
 
             if not has_feature_proposals:
                 iv = InterventionRecord(
@@ -984,13 +1190,15 @@ class SANSession:
         self.cumulative_candidates_tested += n_tested
         self.budget.candidates_used += n_tested
 
-        # 5. INDEPENDENT TWO-STAGE ACCEPTANCE GATE (val_screen screening -> val_confirm Kraft gate!)
+        # 5. INDEPENDENT TWO-STAGE ACCEPTANCE GATE (STRICT `val_screen` -> STRICT `val_confirm` ISOLATION!)
+        # `val_confirm` is NEVER shown to advisers or used to rank candidates; ONLY the single top
+        # screened candidate (K_out = 1) touches `val_confirm` under monotonic Law-2 anytime Kraft!
+        self._kraft_eval_step += 1
         cur_splits = self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
-        # Scale Kraft surcharge to confirmation-split size (exact anytime telescoping union bound!)
         kraft_margin = (
-            kraft_selection_bits(max(1, n_tested), self.round_idx, alpha=self.kraft_alpha)
+            kraft_warp_margin_bits(k_out=1, warp_idx=self._kraft_eval_step, alpha_warp=self.kraft_alpha)
             if self.strategy.get("gate_mode", "kraft") == "kraft"
             else 2.0
         )
@@ -1002,7 +1210,7 @@ class SANSession:
             fit_params = self._fit_ridge(trial_feats)
             sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
             delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
-            screened.append((delta_screen, sp, adv, fit_params, sp_splits))
+            screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
         screened.sort(key=lambda t: t[0])
 
         accepted_ids: List[str] = []
@@ -1010,23 +1218,23 @@ class SANSession:
         advised_outcome_map: Dict[str, Tuple[bool, float, float]] = {}
 
         if screened:
-            # Evaluate ONLY top candidate on untouched `val_confirm` (K_out=1 confirmation!)
-            # PLUS full-val Two-Part MDL + cumulative anytime Kraft margin!
+            # Independent confirmation strictly on untouched `val_confirm` (ZERO `val_screen` mixing!):
+            # Since `best_params` is fitted strictly on `X_train` and selected strictly on `val_screen`,
+            # `delta_nll_cf` is a genuine out-of-sample log-likelihood ratio on `val_confirm` (K_out = 1).
             delta_sc, best_sp, best_adv, best_params, best_splits = screened[0]
-            delta_cf = best_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
-            delta_nll_cf = delta_cf - (best_splits["model_bits"] - cur_splits["model_bits"])
-            delta_all = best_splits["val_all_mdl_bits"] - cur_splits["val_all_mdl_bits"]
+            delta_cf_mdl = best_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
+            delta_model_bits = best_splits["model_bits"] - cur_splits["model_bits"]
+            delta_nll_cf = delta_cf_mdl - delta_model_bits
             delta_rmse = best_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
-            confirm_nll_floor = max(2.5, 0.35 * kraft_margin)
 
-            # Independent acceptance requires:
-            #   (1) screening improvement on val_screen,
-            #   (2) full-val Two-Part MDL beats cumulative anytime Kraft surcharge, AND
-            #   (3) independent untouched val_confirm NLL & RMSE confirmation (anti-adaptive leakage!).
+            # Strictly isolated acceptance (Law-2 Zero-Val-Peeking Kraft on untouched `val_confirm`):
+            #   (1) Two-Part MDL screening improvement on `val_screen` (`delta_sc < -1.0`), AND
+            #   (2) strictly independent `val_confirm` out-of-sample NLL gain clears exact Law-2
+            #       telescoping Kraft threshold `log2(2 * 1 * k * (k+1) / alpha)` with lower RMSE!
+            confirm_req_bits = kraft_margin
             accepted = bool(
                 (delta_sc < -1.0)
-                and (delta_all < -kraft_margin)
-                and (delta_nll_cf < -confirm_nll_floor)
+                and (delta_nll_cf < -confirm_req_bits)
                 and (delta_rmse < 0.0)
             )
 
@@ -1036,9 +1244,9 @@ class SANSession:
                     op=f"add_{best_sp.kind}",
                     accepted=accepted,
                     added_ids=(best_sp.feature_id,) if accepted else (),
-                    delta_mdl_bits=float(delta_cf),
-                    gate_name=f"session_confirm_{self.strategy.get('gate_mode', 'kraft')}",
-                    reason=f"origin={best_sp.origin}, delta_screen={delta_sc:.2f}b, delta_confirm={delta_cf:.2f}b, margin={kraft_margin:.2f}b",
+                    delta_mdl_bits=float(delta_nll_cf),
+                    gate_name=f"session_val_confirm_law2_{self.strategy.get('gate_mode', 'kraft')}",
+                    reason=f"origin={best_sp.origin}, delta_screen={delta_sc:.2f}b, delta_nll_confirm={delta_nll_cf:.2f}b, req={confirm_req_bits:.2f}b",
                 )
             )
             if accepted:
@@ -1053,7 +1261,7 @@ class SANSession:
                 self.stall_streak += 1
 
             if best_adv is not None:
-                advised_outcome_map[best_adv.advice_id] = (accepted, delta_cf, delta_rmse)
+                advised_outcome_map[best_adv.advice_id] = (accepted, delta_nll_cf, delta_rmse)
 
         else:
             self.stall_streak += 1
@@ -1069,13 +1277,13 @@ class SANSession:
                 dec = "accepted" if acc_flag else "rejected"
                 note = f"feature={sp.feature_id} {'passed' if acc_flag else 'failed'} independent val_confirm Kraft gate"
             else:
-                # Proposed feature did not even beat autonomous top candidate on val_screen
+                # Proposed feature did not win #1 on val_screen this round; log as deferred/unselected
+                # WITHOUT permanently blacklisting it in `_rejected_ids` (only val_confirm failures are blacklisted!)
                 d_mdl = None
                 d_rmse = None
                 dec = "rejected"
-                note = f"feature={sp.feature_id} outranked on val_screen; rejected without val_confirm adoption"
+                note = f"feature={sp.feature_id} outranked on val_screen this round; not adopted"
                 rejected_ids.append(sp.feature_id)
-                self._rejected_ids.add(sp.feature_id)
             iv = InterventionRecord(
                 round_idx=self.round_idx,
                 advice_id=adv.advice_id,
@@ -1126,7 +1334,10 @@ class SANSession:
         rep = RoundReport(
             round_idx=self.round_idx,
             status=self.status,
-            val_metrics=evaluate_predictor_f45(self, self.X_val, self.y_val, cat_threshold=self.cat_threshold),
+            val_metrics=evaluate_predictor_f45(
+                self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
+                cat_threshold=self.cat_threshold,
+            ),
             val_screen_mdl_bits=cur_splits["val_screen_mdl_bits"],
             val_confirm_mdl_bits=cur_splits["val_confirm_mdl_bits"],
             n_active_features=len(self.active_features),
@@ -1177,6 +1388,7 @@ class SANSession:
             "val_confirm_idx": self._val_confirm_idx.tolist(),
             "status": self.status,
             "round_idx": self.round_idx,
+            "kraft_eval_step": self._kraft_eval_step,
             "stall_streak": self.stall_streak,
             "cumulative_candidates_tested": self.cumulative_candidates_tested,
             "strategy": dict(self.strategy),
@@ -1199,19 +1411,41 @@ class SANSession:
             "revision_history": self.revision_history.to_list(),
         }
 
-    def _restore_state_dict(self, st: Dict[str, Any], *, preserve_audit_log: bool = False) -> None:
+    def _restore_state_dict(
+        self,
+        st: Dict[str, Any],
+        *,
+        preserve_audit_log: bool = False,
+        preserve_expenditure: bool = False,
+    ) -> None:
         old_iv = list(self.intervention_log) if preserve_audit_log else None
+        old_budget = copy.deepcopy(self.budget) if preserve_expenditure else None
+        old_cum_cands = int(self.cumulative_candidates_tested) if preserve_expenditure else 0
+        old_kraft_step = int(self._kraft_eval_step) if preserve_expenditure else 0
         self.rng = np.random.default_rng(int(st["seed"]))
         self.rng.bit_generator.state = copy.deepcopy(st["rng_state"])
         self._val_screen_idx = np.asarray(st["val_screen_idx"], dtype=np.int64)
         self._val_confirm_idx = np.asarray(st["val_confirm_idx"], dtype=np.int64)
         self.status = str(st["status"])
         self.round_idx = int(st["round_idx"])
+        self._kraft_eval_step = max(old_kraft_step, int(st.get("kraft_eval_step", self.round_idx)))
         self.stall_streak = int(st["stall_streak"])
-        self.cumulative_candidates_tested = int(st["cumulative_candidates_tested"])
+        self.cumulative_candidates_tested = max(old_cum_cands, int(st["cumulative_candidates_tested"]))
         self.strategy = dict(st["strategy"])
         self.prior = StructurePrior.from_spec(st["prior"]) or StructurePrior()
-        self.budget = SessionBudget.from_dict(st["budget"])
+        restored_budget = SessionBudget.from_dict(st["budget"])
+        if old_budget is not None:
+            # Expenditure & cumulative search accounting are STRICTLY MONOTONIC across rollbacks!
+            restored_budget.rounds_used = max(restored_budget.rounds_used, old_budget.rounds_used)
+            restored_budget.wall_used = max(restored_budget.wall_used, old_budget.wall_used)
+            restored_budget.candidates_used = max(restored_budget.candidates_used, old_budget.candidates_used)
+            ab_old = old_budget.adviser_budget
+            ab_new = restored_budget.adviser_budget
+            ab_new.calls_used = max(ab_new.calls_used, ab_old.calls_used)
+            ab_new.wall_used = max(ab_new.wall_used, ab_old.wall_used)
+            ab_new.cost_usd_used = max(ab_new.cost_usd_used, ab_old.cost_usd_used)
+            ab_new.tokens_used = max(ab_new.tokens_used, ab_old.tokens_used)
+        self.budget = restored_budget
         self.eki_candidates = [FeatureSpec.from_dict(d) for d in st["eki_candidates"]]
         self.active_features = [FeatureSpec.from_dict(d) for d in st["active_features"]]
         self._feature_scales = {str(k): float(v) for k, v in st["feature_scales"].items()}
@@ -1270,7 +1504,7 @@ class SANSession:
             raise TypeError(f"Expected checkpoint_id str or dict, got {type(snapshot).__name__}")
 
         from_round = self.round_idx
-        self._restore_state_dict(st, preserve_audit_log=True)
+        self._restore_state_dict(st, preserve_audit_log=True, preserve_expenditure=True)
         self.intervention_log.append(
             InterventionRecord(
                 round_idx=self.round_idx,

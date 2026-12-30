@@ -101,36 +101,24 @@ class AlgorithmicAdviser:
                 tried.add(fid)
                 rationale_parts.append(f"High correlation r={pair_info.get('corr', 0):.2f} on ({i},{j}); probe orthogonal contrast.")
 
-        # 2. Inspect top residual-interacting pairs/triples reported in question diagnostics
+        # 2. Merge & rank residual pairs + 3-way parity triples strictly by score (zero pair-vs-triple starvation at high d!)
+        ranked_interactions: List[Tuple[float, str, List[int], str]] = []
         for q in questions:
             diag = q.diagnostics
             for cand in diag.get("top_residual_pairs", []):
                 i, j = int(cand["i"]), int(cand["j"])
                 kind = str(cand.get("kind", "pair_prod"))
-                fid = f"{kind}_{i}_{j}"
-                if fid not in active_ids and fid not in tried and len(actions) < self.max_proposals:
-                    actions.append(
-                        AdviceAction(
-                            action_type="propose_feature",
-                            params={"kind": kind, "indices": [i, j]},
-                            description=f"High residual-correlated {kind}({i}, {j})",
-                        )
-                    )
-                    tried.add(fid)
-                    rationale_parts.append(f"Residual interaction signal on {kind}({i},{j}).")
+                ranked_interactions.append((float(cand.get("score", 0.0)), kind, [i, j], f"High residual-correlated {kind}({i}, {j})"))
             for tri in diag.get("top_residual_triples", []):
                 i, j, k = int(tri["i"]), int(tri["j"]), int(tri["k"])
-                fid = f"xor3_{i}_{j}_{k}"
-                if fid not in active_ids and fid not in tried and len(actions) < self.max_proposals:
-                    actions.append(
-                        AdviceAction(
-                            action_type="propose_feature",
-                            params={"kind": "xor3", "indices": [i, j, k]},
-                            description=f"Suspected 3-way parity interaction xor3({i}, {j}, {k})",
-                        )
-                    )
-                    tried.add(fid)
-                    rationale_parts.append(f"3-way residual parity signal on ({i},{j},{k}).")
+                ranked_interactions.append((float(tri.get("score", 0.0)), "xor3", [i, j, k], f"Suspected 3-way parity interaction xor3({i}, {j}, {k})"))
+        ranked_interactions.sort(key=lambda t: t[0], reverse=True)
+        for _sc, kind, idxs, desc in ranked_interactions:
+            fid = f"{kind}_{'_'.join(str(x) for x in sorted(idxs))}"
+            if fid not in active_ids and fid not in tried and len(actions) < self.max_proposals:
+                actions.append(AdviceAction(action_type="propose_feature", params={"kind": kind, "indices": sorted(idxs)}, description=desc))
+                tried.add(fid)
+                rationale_parts.append(desc + ".")
 
         # 3. If stalled and no novel representation found, widen search strategy!
         if not actions and stall >= 1:
@@ -553,12 +541,24 @@ class MockLLMProvider:
                 ],
             }
         elif self.mode == "misleading":
+            # Choose two columns with NO detected correlated/residual signal (column-order-agnostic!)
             d = int(payload.get("n_features", 4))
-            bad_i = max(0, d - 1)
-            bad_j = max(0, d - 2)
+            flagged = set()
+            for p in payload.get("correlated_pairs", []):
+                flagged.update([int(p["i"]), int(p["j"])])
+            for q in payload.get("questions", []):
+                for pr in q.get("diagnostics", {}).get("top_residual_pairs", []):
+                    flagged.update([int(pr["i"]), int(pr["j"])])
+                for tr in q.get("diagnostics", {}).get("top_residual_triples", []):
+                    flagged.update([int(tr["i"]), int(tr["j"]), int(tr["k"])])
+            unflagged = [j for j in range(d) if j not in flagged]
+            if len(unflagged) >= 2:
+                bad_j, bad_i = unflagged[0], unflagged[1]
+            else:
+                bad_j, bad_i = max(0, d - 2), max(0, d - 1)
             out_obj = {
                 "category": "invent_representation",
-                "rationale": "Misleading mock adviser: blindly proposes pure-noise high-index features.",
+                "rationale": "Misleading mock adviser: proposes spurious unflagged distractor features.",
                 "confidence": 0.95,
                 "actions": [
                     {"action_type": "propose_feature", "params": {"kind": "pair_prod", "indices": [bad_j, bad_i]}, "description": "spurious noise pair"},
@@ -916,18 +916,29 @@ class CompositeAdviser:
         tot_cost = 0.0
         tot_tokens = 0
         tot_wall = 0.0
+        calls_consumed = 0
         first_cat = "adjust_strategy"
         q_id = questions[0].question_id if questions else None
+        # Track incremental spend across sub-advisers so composite calls NEVER exceed shared budget!
+        shadow_budget = AdviserBudget.from_dict(budget.to_dict())
 
         for adv_obj in self.advisers:
-            ok, _ = budget.can_spend(calls=1)
+            ok, _ = shadow_budget.can_spend(calls=1)
             if not ok:
                 break
-            res = adv_obj.advise(context, questions, budget)
+            res = adv_obj.advise(context, questions, shadow_budget)
             if res is None:
                 continue
             if res.async_pending:
                 return res
+            sub_n = max(1, int(res.metadata.get("calls_consumed", 1)))
+            shadow_budget.record_spend(
+                calls=sub_n,
+                wall_seconds=res.wall_seconds,
+                cost_usd=res.cost_usd,
+                tokens=res.tokens_used,
+            )
+            calls_consumed += sub_n
             safe, _reason = validate_advice_safety(res, n_features=context.get("n_features"))
             if not safe:
                 continue
@@ -953,7 +964,10 @@ class CompositeAdviser:
             cost_usd=tot_cost,
             tokens_used=tot_tokens,
             wall_seconds=tot_wall,
-            metadata={"contributors": [a.name for a, _ in sub_calls]},
+            metadata={
+                "contributors": [a.name for a, _ in sub_calls],
+                "calls_consumed": max(1, calls_consumed),
+            },
         )
         self._dispatch_map[merged.advice_id] = sub_calls
         return merged

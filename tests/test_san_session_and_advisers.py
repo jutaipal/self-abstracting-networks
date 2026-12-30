@@ -315,3 +315,84 @@ def test_optuna_cpsat_composite_budget_caps_and_interop():
     assert GamePredictorAdapter(sess, name="san_session").verify_native_game_equivalence(X_te[:15])["equivalent"] is True
     itsa_wrapped = DynamicReversibleITSA(base_predictor=sess, base_sigma=0.4, n_features=X_te.shape[1])
     assert capabilities_of(itsa_wrapped)["online_learner"] is True
+
+
+def test_mission1_permutation_equivariance_isolation_expenditure_and_rollback():
+    """Mission 1 Regression Suite:
+      1. Exact column-rotation / random-permutation equivariance (max R2 drift < 1e-10),
+      2. Strict val_confirm isolation from inspect() / adviser context,
+      3. Monotonic expenditure & Kraft evaluation step across rollback(),
+      4. CompositeAdviser exact sub-call counting and budget cap enforcement.
+    """
+    from san.advisers import (
+        Advice,
+        AdviceAction,
+        AdviserBudget,
+        AlgorithmicAdviser,
+        CPSATCombinatorialAdviser,
+        CompositeAdviser,
+        LLMAdviser,
+        MockLLMProvider,
+        OptunaStrategyAdviser,
+    )
+    from san.session import SANSession, SessionBudget
+
+    X_tr, y_tr, X_va, y_va, X_te, y_te = _make_hard_benchmark_data(seed=101)
+    d = X_tr.shape[1]
+
+    # 1. Exact permutation equivariance under rotation + reversal + random permutation
+    r2_by_perm = []
+    for perm in [np.arange(d), np.roll(np.arange(d), 5), np.arange(d)[::-1].copy()]:
+        b = SessionBudget(max_rounds=6, max_total_candidates=140, adviser_budget=AdviserBudget(max_calls=12, max_cost_usd=0.0))
+        s = SANSession(
+            X_tr[:, perm], y_tr, X_va[:, perm], y_va,
+            adviser=LLMAdviser(MockLLMProvider(mode="helpful")),
+            budget=b, seed=101,
+        )
+        # Verify strict val_confirm isolation in inspect() BEFORE and AFTER stepping
+        ctx0 = s.inspect()
+        assert "val_confirm_mdl_bits" not in ctx0["mdl_splits"]
+        assert "val_confirm_rmse" not in ctx0["mdl_splits"]
+        assert "val_all_mdl_bits" not in ctx0["mdl_splits"]
+        s.run()
+        r2_by_perm.append(s.evaluate_test(X_te[:, perm], y_te)["r2"])
+    assert max(r2_by_perm) - min(r2_by_perm) < 1e-10
+    assert min(r2_by_perm) > 0.95
+
+    # 2. Monotone expenditure & Kraft eval counter across rollback() + clean advice-triggered rollback
+    b_rb = SessionBudget(max_rounds=6, max_total_candidates=140, adviser_budget=AdviserBudget(max_calls=10, max_cost_usd=1.0))
+    s_rb = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=LLMAdviser(MockLLMProvider(mode="helpful", simulated_cost_per_call_usd=0.02), estimated_cost_per_call_usd=0.02),
+        budget=b_rb, seed=101,
+    )
+    ck0 = s_rb.checkpoint("start")
+    s_rb.step()
+    cands_after_1 = s_rb.cumulative_candidates_tested
+    cost_after_1 = s_rb.budget.adviser_budget.cost_usd_used
+    wall_after_1 = s_rb.budget.wall_used
+    kstep_after_1 = s_rb._kraft_eval_step
+    assert cands_after_1 > 0 and cost_after_1 >= 0.02 and kstep_after_1 == 1
+
+    # Rollback via advice action inside step() -> must return cleanly and NEVER decrease expenditure!
+    s_rb.submit_advice(Advice(
+        adviser_name="ctrl", adviser_kind="human", category="pause_or_rollback",
+        actions=[AdviceAction(action_type="rollback", params={"checkpoint_id": ck0})],
+    ))
+    rep_rb = s_rb.step()
+    assert rep_rb.round_idx == 0 and len(s_rb.active_features) == 0
+    assert s_rb.cumulative_candidates_tested >= cands_after_1
+    assert s_rb.budget.adviser_budget.cost_usd_used >= cost_after_1
+    assert s_rb.budget.wall_used >= wall_after_1
+    assert s_rb._kraft_eval_step >= kstep_after_1
+
+    # 3. CompositeAdviser exact sub-call counting and strict max_calls cap!
+    comp = CompositeAdviser([
+        OptunaStrategyAdviser(seed=101),
+        CPSATCombinatorialAdviser(max_select=2),
+        AlgorithmicAdviser(),
+    ])
+    b_cap = SessionBudget(max_rounds=2, adviser_budget=AdviserBudget(max_calls=2, max_cost_usd=0.0))
+    s_cap = SANSession(X_tr, y_tr, X_va, y_va, adviser=comp, budget=b_cap, seed=101)
+    s_cap.step()
+    assert s_cap.budget.adviser_budget.calls_used == 2  # stopped cleanly at cap=2, NOT 3 or 1!
