@@ -1,4 +1,4 @@
-"""Tests for `san.hasa.soviet_planning` (Dudkin–Ershov IAD, Novozhilov Feedback-Cost Partition,
+"""Tests for `san.hasa.kantorovich_novozhilov` (Dudkin–Ershov IAD, Novozhilov Feedback-Cost Partition,
 Gol'shtein–Tret'yakov Proximal Stabilization, and Kantorovich Rental Valuation Gate)."""
 from __future__ import annotations
 
@@ -12,18 +12,18 @@ from san.hasa import (
     kantorovich_rental_slot_gate,
     novozhilov_feedback_cost_partition,
 )
-from san.hasa.soviet_planning import SOVIET_PLANNING_PROVENANCE
+from san.hasa.kantorovich_novozhilov import KANTOROVICH_NOVOZHILOV_PROVENANCE
 
 
-def test_soviet_planning_is_strictly_zero_torch_and_zero_scipy() -> None:
+def test_kantorovich_novozhilov_is_strictly_zero_torch_and_zero_scipy() -> None:
     code = (
-        "import sys, san, san.hasa, san.hasa.soviet_planning; "
+        "import sys, san, san.hasa, san.hasa.kantorovich_novozhilov; "
         "assert 'torch' not in sys.modules; assert 'scipy' not in sys.modules; "
-        "print('ZERO_HEAVY_DEPS_SOVIET_OK')"
+        "print('ZERO_HEAVY_DEPS_KN_OK')"
     )
     out = subprocess.check_output([sys.executable, "-c", code], text=True)
-    assert "ZERO_HEAVY_DEPS_SOVIET_OK" in out
-    assert "SovietOptimalPlanningSANTheory.lean" in SOVIET_PLANNING_PROVENANCE["lean_file"]
+    assert "ZERO_HEAVY_DEPS_KN_OK" in out
+    assert "KantorovichNovozhilovSANTheory.lean" in KANTOROVICH_NOVOZHILOV_PROVENANCE["lean_file"]
 
 
 def test_dudkin_ershov_iad_converges_and_matches_exact_leontief_solution() -> None:

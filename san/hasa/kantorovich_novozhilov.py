@@ -1,8 +1,8 @@
-"""Soviet Optimal-Planning Algorithms for Self-Abstracting Networks (`san.hasa.soviet_planning`).
+"""Kantorovich-Novozhilov Optimal-Planning Algorithms for Self-Abstracting Networks (`san.hasa.kantorovich_novozhilov`).
 
 Pure stdlib + NumPy implementation (strictly zero PyTorch / SciPy / scikit-learn!).
 
-Formal Theory Provenance (`signed-recursive-autoseed/signed_recursive_autoseed/proofs/SovietOptimalPlanningSANTheory.lean`,
+Formal Theory Provenance (`signed-recursive-autoseed/signed_recursive_autoseed/proofs/KantorovichNovozhilovSANTheory.lean`,
 Lean 4.16.0, 5 zero-axiom constructive kernel proofs, zero `sorry`):
   1. Dudkin–Ershov–Vakhutinsky (1965/1979) **Iterative Aggregation–Disaggregation (IAD)**:
      `dudkin_ershov_iad_solve` & `IterativeAggregationAbstractor` — reversible `(P, Q^{(s)})`
@@ -26,8 +26,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
-SOVIET_PLANNING_PROVENANCE: Dict[str, str] = {
-    "lean_file": "signed_recursive_autoseed/proofs/SovietOptimalPlanningSANTheory.lean",
+KANTOROVICH_NOVOZHILOV_PROVENANCE: Dict[str, str] = {
+    "lean_file": "signed_recursive_autoseed/proofs/KantorovichNovozhilovSANTheory.lean",
     "lean_version": "4.16.0",
     "axioms": "none (pure constructive kernel proofs)",
     "theorems": (
@@ -37,7 +37,7 @@ SOVIET_PLANNING_PROVENANCE: Dict[str, str] = {
         "golshtein_tretyakov_proximal_stability, "
         "kantorovich_rental_slot_replacement"
     ),
-    "literature_doc": "signed_recursive_autoseed/SOVIET_OPTIMAL_PLANNING_SCHOOL_AND_SAN.md",
+    "literature_doc": "signed_recursive_autoseed/KANTOROVICH_NOVOZHILOV_SCHOOL_AND_SAN.md",
 }
 
 
@@ -55,7 +55,7 @@ class IADResult:
     converged: bool
     final_groups: List[List[int]]
     n_splits_performed: int
-    theory_provenance: Dict[str, str] = field(default_factory=lambda: dict(SOVIET_PLANNING_PROVENANCE))
+    theory_provenance: Dict[str, str] = field(default_factory=lambda: dict(KANTOROVICH_NOVOZHILOV_PROVENANCE))
 
 
 def dudkin_ershov_iad_solve(
@@ -160,7 +160,7 @@ class NovozhilovPartitionResult:
     total_feedback_cost_avoided: float
     accepted_merges: int
     rejected_merges: int
-    theory_provenance: Dict[str, str] = field(default_factory=lambda: dict(SOVIET_PLANNING_PROVENANCE))
+    theory_provenance: Dict[str, str] = field(default_factory=lambda: dict(KANTOROVICH_NOVOZHILOV_PROVENANCE))
 
 
 def novozhilov_feedback_cost_partition(
@@ -299,7 +299,7 @@ __all__ = [
     "IADResult",
     "NovozhilovPartitionResult",
     "RentalSlotDecision",
-    "SOVIET_PLANNING_PROVENANCE",
+    "KANTOROVICH_NOVOZHILOV_PROVENANCE",
     "dudkin_ershov_iad_solve",
     "golshtein_tretyakov_proximal_step",
     "kantorovich_rental_slot_gate",

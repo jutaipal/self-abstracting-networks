@@ -1,11 +1,11 @@
-"""Tests for `san.hasa.reversible_abstractor` (`ReversibleSovietSelfAbstractor`)."""
+"""Tests for `san.hasa.reversible_abstractor` (`KantorovichNovozhilovAbstractor`)."""
 from __future__ import annotations
 
 import subprocess
 import sys
 import numpy as np
 
-from san.hasa import ReversibleSovietSelfAbstractor
+from san.hasa import KantorovichNovozhilovAbstractor
 
 
 def _make_ctx(n: int, d: int, weights: dict, seed: int) -> tuple[np.ndarray, np.ndarray]:
@@ -21,7 +21,7 @@ def _make_ctx(n: int, d: int, weights: dict, seed: int) -> tuple[np.ndarray, np.
 
 def test_reversible_abstractor_is_strictly_zero_torch_and_zero_scipy() -> None:
     code = (
-        "import sys, san, san.hasa; from san.hasa import ReversibleSovietSelfAbstractor; "
+        "import sys, san, san.hasa; from san.hasa import KantorovichNovozhilovAbstractor; "
         "assert 'torch' not in sys.modules; assert 'scipy' not in sys.modules; "
         "print('ZERO_HEAVY_DEPS_REVERSIBLE_OK')"
     )
@@ -36,7 +36,7 @@ def test_reversible_abstractor_splits_trap_and_revises_under_drift() -> None:
         "C2": _make_ctx(45, d, {0: +2.1, 1: +1.6}, 102),
         "C3_Trap": _make_ctx(55, d, {0: -2.2, 3: +1.9}, 103),
     }
-    rsa = ReversibleSovietSelfAbstractor(max_capacity=3, alpha_fwer=0.05, novozhilov_split_bits=2.0, seed=42)
+    rsa = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, novozhilov_split_bits=2.0, seed=42)
     rep = rsa.fit(tr)
     # Trap context must be split into its own singleton cluster!
     assert any(cl == ["C3_Trap"] for cl in rep.clusters.values())
@@ -53,13 +53,13 @@ def test_reversible_abstractor_splits_trap_and_revises_under_drift() -> None:
 def test_reversible_abstractor_recovers_uncertain_direction_and_zero_null_fps() -> None:
     d = 10
     X_tr, y_tr = _make_ctx(90, d, {0: +2.2, 2: -2.3}, 303)
-    rsa = ReversibleSovietSelfAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
+    rsa = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
     rep = rsa.fit({"BothSigns": (X_tr, y_tr)})
     assert 0 in rep.per_context_active_features["BothSigns"]
     assert 2 in rep.per_context_active_features["BothSigns"]
 
     # Pure null control -> 0 spurious features!
     null_data = {f"N{i}": _make_ctx(60, d, {}, 500 + i) for i in range(3)}
-    rsa_n = ReversibleSovietSelfAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
+    rsa_n = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
     rep_n = rsa_n.fit(null_data)
     assert sum(len(v) for v in rep_n.per_context_active_features.values()) == 0

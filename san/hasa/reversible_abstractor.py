@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-General Reversible Soviet Self-Abstractor (`ReversibleSovietSelfAbstractor`)
+General Kantorovich-Novozhilov Reversible Self-Abstractor (`KantorovichNovozhilovAbstractor`)
 ==========================================================================
 Domain-independent, zero-torch, reversible self-abstractor integrating all four pillars
-of the Soviet optimal-planning school directly into the self-abstraction loop:
+of the Kantorovich-Novozhilov optimal-planning school directly into the self-abstraction loop:
 
   1. Dudkin–Ershov (1965/1979) Iterative Aggregation–Disaggregation (IAD):
      Iteratively aggregates compatible contexts into shared cluster abstractions (`P`),
@@ -121,7 +121,7 @@ def _oof_logistic_logits(X: np.ndarray, y: np.ndarray, *, l2: float = 1.5, n_fol
 
 @dataclass
 class ContextAbstractionState:
-    """Learned state for one context inside `ReversibleSovietSelfAbstractor`."""
+    """Learned state for one context inside `KantorovichNovozhilovAbstractor`."""
 
     context_id: str
     cluster_id: int
@@ -138,7 +138,7 @@ class ContextAbstractionState:
 
 @dataclass
 class ReversibleAbstractorReport:
-    """Full auditable trace of the Reversible Soviet Self-Abstractor."""
+    """Full auditable trace of the Kantorovich-Novozhilov Reversible Self-Abstractor."""
 
     clusters: Dict[int, List[str]]
     n_iad_iterations: int
@@ -153,7 +153,7 @@ class ReversibleAbstractorReport:
         return asdict(self)
 
 
-class ReversibleSovietSelfAbstractor:
+class KantorovichNovozhilovAbstractor:
     """General, reversible, zero-torch self-abstractor uniting:
       - Dudkin–Ershov Iterative Aggregation–Disaggregation (IAD) with automatic невязка splitting
       - Novozhilov Feedback-Cost (`C_fb`) vs. Complementary Opportunity-Cost (`G_comp`) accounting

@@ -53,10 +53,10 @@ from .red_plenty import (
 from .reversible_abstractor import (
     ContextAbstractionState,
     ReversibleAbstractorReport,
-    ReversibleSovietSelfAbstractor,
+    KantorovichNovozhilovAbstractor,
 )
 from .router import StrategicMetaAuditor
-from .soviet_planning import (
+from .kantorovich_novozhilov import (
     IADResult,
     NovozhilovPartitionResult,
     RentalSlotDecision,
@@ -96,7 +96,7 @@ __all__ = [
     "RedPlentyPriorMixerWorker",
     "RentalSlotDecision",
     "ReversibleAbstractorReport",
-    "ReversibleSovietSelfAbstractor",
+    "KantorovichNovozhilovAbstractor",
     "ScopedAbstractionCeilingResult",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
