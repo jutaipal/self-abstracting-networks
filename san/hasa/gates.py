@@ -138,7 +138,7 @@ def fit_convex_or_contrast_fusion(
     Pc = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_confirm])
     K = Ps.shape[1]
 
-    if K == 1:
+    if K == 1 and mode == "convex":
         w = np.array([1.0], dtype=np.float64)
         return Ps[:, 0].copy(), Pc[:, 0].copy(), w, 0.0
 

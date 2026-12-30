@@ -11,6 +11,16 @@ self-abstraction loop (`SANSession`)**:
 """
 from __future__ import annotations
 
+from .director import (
+    DIRECTOR_ACTION_SPACE,
+    DIRECTOR_FEATURE_NAMES,
+    DirectorActionRule,
+    DirectorCritic,
+    DirectorCriticReport,
+    MissionExperience,
+    SelfAbstractingDirector,
+    extract_director_features,
+)
 from .gates import (
     Tier0Gatekeeper,
     check_parallel_eki_orthogonality,
@@ -26,7 +36,22 @@ from .orchestrator import (
     VisionaryRedTeamWorker,
     estimate_nonlinear_residual_rbb,
 )
+from .recursive_runner import (
+    DEFAULT_ACTION_COSTS,
+    EpisodeOutcome,
+    TaskBundle,
+    collect_director_training_experience,
+    run_policy_arm,
+)
 from .router import StrategicMetaAuditor
+from .specialists import (
+    DecoyProbeResult,
+    FormulationSpecialist,
+    MatchedDecoyRepresentationSpecialist,
+    ParetoParentConsolidator,
+    ParetoPortfolio,
+    SpecialistFeedback,
+)
 from .types import (
     CandidateEvaluation,
     DiagnosticState,
@@ -40,21 +65,40 @@ from .types import (
 __all__ = [
     "CandidateEvaluation",
     "CrystalFluidConsolidator",
+    "DEFAULT_ACTION_COSTS",
+    "DIRECTOR_ACTION_SPACE",
+    "DIRECTOR_FEATURE_NAMES",
+    "DecoyProbeResult",
     "DiagnosticState",
+    "DirectorActionRule",
+    "DirectorCritic",
+    "DirectorCriticReport",
+    "EpisodeOutcome",
     "ExternalEKIPillar",
+    "FormulationSpecialist",
     "HASAOrchestrator",
     "HASARunReport",
+    "MatchedDecoyRepresentationSpecialist",
+    "MissionExperience",
     "MissionSpec",
     "ParallelEKIOrthogonalityReport",
     "ParallelEKIScoutWorker",
+    "ParetoParentConsolidator",
+    "ParetoPortfolio",
     "PillarProposal",
+    "SelfAbstractingDirector",
+    "SpecialistFeedback",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
     "SymmetryReformulatorWorker",
+    "TaskBundle",
     "Tier0Gatekeeper",
     "Tier1Directive",
     "VisionaryRedTeamWorker",
     "check_parallel_eki_orthogonality",
+    "collect_director_training_experience",
     "estimate_nonlinear_residual_rbb",
+    "extract_director_features",
     "fit_convex_or_contrast_fusion",
+    "run_policy_arm",
 ]
