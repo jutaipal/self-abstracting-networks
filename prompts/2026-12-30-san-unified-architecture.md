@@ -299,3 +299,16 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `6a13504` (Proved 10 zero-sorry theorems in Lean 4.16.0 in `adversarial_self_abstractor/proofs/ParallelEKITheory.lean` + `PARALLEL_EKI_THEORY.md`: exact Krogh–Vedelsby ambiguity identity, sub-min dominance `<e1,e2> < min(||e1||^2, ||e2||^2)`, F31 echo-chamber MDL loss, unnormalized common-mode `(K-1)^2 ||y||^2` overshoot, Kraft multiplicity phase boundary, correlated-contrast `4*p1 - 4*p2` beating exact 2-round frozen sequential peeling, wall-clock speedup, depth-2 masked-chain converse favoring inner ASA, and external `H-ASA` strict dominance over both)
   - `unified-self-abstractor-api`: `8bc3e71` (Implemented external `H-ASA` layer in `san/hasa/{types,gates,router,orchestrator,__init__}.py` strictly outside inner `SANSession`/`san.asa`, registered lazily in `san/__init__.py`, documented in `API_GUIDE_AGENTS.md` and `API_GUIDE_HUMANS.md`, and verified with `tests/test_hasa_and_parallel_eki.py`; 69/69 tests green + 10/10 Lean 4 theorems verified)
+
+20. `2026-12-30T13:52:00Z`
+> OK, look at the advice from Astra, and the design docs. Comment if needed, otherwise proceed autonomously and report back. call it
+>
+> MISSION — Hierarchical Adversarial Self-Abstraction (H-ASA)
+>
+> Repository: jutaipal/self-abstracting-networks
+> Read the attached independent design review, your existing HASA proposal, ParallelEKITheory.lean and the two protein stability reports. ...
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `2b2a960` (Proved 8 finite-resource directing theorems in Lean 4.16.0 in `adversarial_self_abstractor/proofs/HASADirectingTheory.lean`, zero sorry: Value of Directing `V >= 0`, single-action collapse `V = 0` where any overhead hurts, exact finite-resource threshold `c_dir + eps < V`, stop protection on noise, Astra's hidden-sign `Z` vs. pure-noise `(X,Y)`-only critic impossibility + matched-decoy separation, Pareto frontier preservation & LOO MDL pruning)
+  - `h-asa-recursive-director`: `77664c8` (Implemented recursive `SelfAbstractingDirector` + `DirectorCritic`, `MatchedDecoyRepresentationSpecialist`, `FormulationSpecialist`, `ParetoParentConsolidator` with 2-fold CV LOO ablation, and budget-matched 10-arm `recursive_runner.py` in `san/hasa/`, strictly outside inner ASA)
+  - `h-asa-recursive-director`: `3b16b4f` (Added target-stratified 3-fold CV in `director.py`; executed 120-task fresh renamed-tool 2x2 synthetic falsification benchmark + 7-untouched-cluster retrospective MegaScale transfer benchmark via `nohup` -> `results/hasa_2x2_synthetic_falsification.json`, `results/hasa_megascale_retrospective_benchmark.json`; built visually verified 4-page `HASA_Recursive_Director_Report.pdf` + `HASA_Recursive_Director_Agent_Report.md`; 72/72 tests green + 18/18 Lean 4 theorems verified)
