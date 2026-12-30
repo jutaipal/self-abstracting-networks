@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kantorovich–Novozhilov Hit vs. Domain Self-Abstraction: Graded Hit-Dial &amp; Crossover Hits</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --panel: #10192d;
+    --panel2: #15213a;
+    --border: #253659;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top, #0f1c38 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    background: linear-gradient(135deg, rgba(16,25,45,0.96), rgba(21,33,58,0.92));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 27px; color: #f8fafc; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 900px; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stat {
+    background: rgba(7,12,24,0.62);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .val { font-size: 21px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+  .stat .sub { font-size: 12px; color: var(--green); }
+
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 20px;
+    color: #7dd3fc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+  /* Interactive Dial Deck */
+  .dial-deck {
+    background: linear-gradient(135deg, #101b33, #0e1629);
+    border: 1px solid #2e4570;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .dial-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .dial-btn {
+    background: #0b1325;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .dial-btn:hover { border-color: var(--accent); color: #f8fafc; }
+  .dial-btn.active {
+    background: linear-gradient(135deg, #0284c7, #10b981);
+    color: #04101d;
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(16,185,129,0.35);
+  }
+  .dial-slider-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .dial-slider-wrap input[type=range] { width: 170px; accent-color: var(--green); cursor: pointer; }
+  .dial-active-box {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: center;
+    background: rgba(7,12,24,0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  @media (max-width: 780px) { .dial-active-box { grid-template-columns: 1fr; } }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-size: 15.5px; font-weight: 700; color: #f8fafc; margin: 0; }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .b-green { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+  .b-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+  .b-purple { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .meter-wrap { margin-top: 2px; }
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .meter-bg {
+    height: 9px;
+    background: #091020;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #1e2d4d;
+  }
+  .meter-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+  .chip {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid #263654;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  audio {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    margin-top: auto;
+  }
+
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .chart-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #1e2c49;
+    display: block;
+  }
+  .chart-cap { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #1f2e4d; }
+  th { background: #15223d; color: #7dd3fc; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer {
+    margin-top: 38px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Kantorovich–Novozhilov Reversible Self-Abstraction · Real-MIDI Audit (247 Songs)</div>
+    <h1>Universal Hit Features vs. Domain-Particular Features: Graded Hit-Dial &amp; Crossover Hits</h1>
+    <p class="subtitle">
+      Learned directly from <strong>247 real MIDI &amp; DCML classical scores</strong> (no synthetic training data, zero hardcoded scores).
+      <code>KantorovichNovozhilovAbstractor</code> automatically merged <em>Pop/Rock Hits</em> and <em>Reggae/Latin/Blues Hits</em> into one
+      <strong>Universal Hit Subspace</strong> while splitting out <em>Arcade/VGM</em> as a distinct domain — separating what makes a song a hit
+      from what gives a genre its identity. Every track below is scored independently by the frozen real-MIDI classifier (5-Fold OOF AUC = 0.9411).
+    </p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="label">Real Corpus Size</div>
+        <div class="val">247 Songs</div>
+        <div class="sub">5 real MIDI/DCML domains</div>
+      </div>
+      <div class="stat">
+        <div class="label">Real-MIDI 5-Fold AUC</div>
+        <div class="val">0.9411</div>
+        <div class="sub">Hits vs. Classical Non-Pop</div>
+      </div>
+      <div class="stat">
+        <div class="label">Hit-Dial Sweep (Same Host)</div>
+        <div class="val">0.018 → 0.998</div>
+        <div class="sub">Logit −3.99 → +5.98 (strictly monotonic)</div>
+      </div>
+      <div class="stat">
+        <div class="label">Audio Integrity Audit</div>
+        <div class="val">0 Cutouts · 0 Clips</div>
+        <div class="sub">All 7 tracks · −1.0 dBFS headroom</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PART A: INTERACTIVE HIT-INJECTION DIAL -->
+  <h2>Part A — Graded Hit-Injection Dial (λ<sub>hit</sub> = 0% → 35% → 70% → 100%)</h2>
+  <p class="section-note">
+    One fixed <strong>D-minor Classical Baroque Harpsichord &amp; Strings</strong> chamber host (<code>Dm → Bb → Gm → A7</code> Verse,
+    <code>Dm → F → C → Bb → Gm → Dm → A7 → Dm</code> Chorus) while smoothly turning up the real-MIDI-learned Universal Hit Vector
+    (↑ hook 3-mer concentration, ↓ chromatic tension, ↑ wide-leap + repeated-note hooks, ↑ offbeat push &amp; Bar-9 Chorus lift).
+  </p>
+
+  <div class="dial-deck">
+    <div class="dial-controls">
+      <button class="dial-btn active" onclick="selectDial(0)" id="dbtn-0">0% · Pure Classical</button>
+      <button class="dial-btn" onclick="selectDial(1)" id="dbtn-1">35% · Light Injection</button>
+      <button class="dial-btn" onclick="selectDial(2)" id="dbtn-2">70% · Crossover Hit</button>
+      <button class="dial-btn" onclick="selectDial(3)" id="dbtn-3">100% · Stadium Anthem</button>
+      <div class="dial-slider-wrap">
+        <span>Dial:</span>
+        <input type="range" min="0" max="3" step="1" value="0" id="dial-slider" oninput="selectDial(parseInt(this.value,10))" />
+        <strong id="dial-readout" style="color:#6ee7b7;min-width:40px;">0%</strong>
+      </div>
+    </div>
+    <div class="dial-active-box">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <strong id="active-title" style="font-size:16px;color:#f8fafc;">01. λ_hit = 0% — Pure Classical Baroque Chamber</strong>
+          <span class="badge b-blue" id="active-bpm">96.0 BPM</span>
+        </div>
+        <p class="desc" id="active-desc" style="margin-bottom:10px;">
+          Through-composed wandering chromatic &amp; stepwise Baroque harpsichord + continuo strings. Zero groove injection, high register, zero hook lock-in.
+        </p>
+        <div class="metrics" id="active-chips"></div>
+      </div>
+      <div>
+        <div class="meter-wrap" style="margin-bottom:10px;">
+          <div class="meter-label">
+            <span>Frozen Real-MIDI Classifier P(Hit)</span>
+            <span id="active-prob-txt" style="color:#6ee7b7;">0.018 (logit −3.99)</span>
+          </div>
+          <div class="meter-bg"><div class="meter-fill" id="active-prob-bar" style="width:1.8%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div>
+        </div>
+        <audio id="active-audio" controls preload="metadata">
+          <source id="active-src-cdn" src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/01_DIAL_00pct_pure_classical_chamber.mp3" type="audio/mpeg" />
+          <source id="active-src-raw" src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/01_DIAL_00pct_pure_classical_chamber.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL 4 DIAL CARDS SIDE-BY-SIDE FOR INSTANT A/B COMPARISON -->
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">01. λ<sub>hit</sub> = 0% · Pure Classical</h3>
+        <span class="badge b-blue">P(Hit) 0.018</span>
+      </div>
+      <p class="desc">Pure chromatic/stepwise Baroque harpsichord &amp; strings chamber piece (96 BPM). No recurring hook, no drums.</p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>1.8%</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:1.8%;background:#38bdf8;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">Logit −3.99</span>
+        <span class="chip">HookConc 0.116</span>
+        <span class="chip">Chrom 0.480</span>
+        <span class="chip">Cutouts 0</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/01_DIAL_00pct_pure_classical_chamber.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/01_DIAL_00pct_pure_classical_chamber.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">02. λ<sub>hit</sub> = 35% · Light Injection</h3>
+        <span class="badge b-blue">P(Hit) 0.065</span>
+      </div>
+      <p class="desc">1/3 of bars carry an emerging diatonic Baroque hook while 2/3 keep chromatic classical runs (103.7 BPM, pure chamber).</p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>6.5%</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:6.5%;background:#0ea5e9;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">Logit −2.67</span>
+        <span class="chip">HookConc 0.185</span>
+        <span class="chip">Chrom 0.455</span>
+        <span class="chip">Cutouts 0</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/02_DIAL_35pct_light_hit_injection.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/02_DIAL_35pct_light_hit_injection.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">03. λ<sub>hit</sub> = 70% · Crossover Hit</h3>
+        <span class="badge b-green">P(Hit) 0.804</span>
+      </div>
+      <p class="desc">Phase transition! 2-bar Call–Answer leaping hook + tasteful Baroque ornament + crisp rim/kick pocket &amp; Bar-9 Chorus lift (111.4 BPM).</p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>80.4%</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:80.4%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">Logit +1.41</span>
+        <span class="chip">HookConc 0.205</span>
+        <span class="chip">Chrom 0.235</span>
+        <span class="chip">Cutouts 0</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/03_DIAL_70pct_strong_crossover_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/03_DIAL_70pct_strong_crossover_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">04. λ<sub>hit</sub> = 100% · Stadium Anthem</h3>
+        <span class="badge b-green">P(Hit) 0.998</span>
+      </div>
+      <p class="desc">Full Universal Hit Vector on the same Baroque harpsichord/strings host: 0% chromatic clutter, driving octave bass, soaring Chorus strings (118 BPM).</p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>99.8%</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:99.8%;background:#10b981;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">Logit +5.98</span>
+        <span class="chip">HookConc 0.220</span>
+        <span class="chip">Chrom 0.000</span>
+        <span class="chip">Cutouts 0</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/04_DIAL_100pct_stadium_baroque_anthem.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/04_DIAL_100pct_stadium_baroque_anthem.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <!-- PART B: 3 CROSS-GENRE CROSSOVER HITS -->
+  <h2>Part B — 3 Cross-Genre Crossover Hits (Universal Hit Vector × Particular Domain Grammars)</h2>
+  <p class="section-note">
+    Each piece keeps the <strong>Domain-Particular</strong> instrumentation, groove, and voicings intact (Reggae One-Drop + Harpsichord;
+    C64 SID + Dig Dug pump-inflate + Sisters of Mercy chorus bass; Gary Moore bending guitar + Debussy open-9th piano) while injecting
+    the shared <strong>Universal Hit Subspace</strong> (0% chromatic tension, focused 3-mer hooks, bold 4th/5th leaps, Bar-9 Chorus lift).
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">05. Reggae × Vivaldi Baroque Dub Anthem</h3>
+        <span class="badge b-amber">P(Hit) 0.988</span>
+      </div>
+      <p class="desc">
+        <strong>Particular Domain:</strong> Kingston One-Drop kick/rim + offbeat skank + Baroque harpsichord &amp; strings in D minor (106 BPM).<br/>
+        <strong>Universal Hit Injection:</strong> Bouncy 5th-leaping syncopated hook lifting +5 semitones on the Bar-9 Chorus with four-on-the-floor kick reinforcement.
+      </p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>98.8% (logit +4.41)</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:98.8%;background:#f59e0b;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">HookConc 0.258</span>
+        <span class="chip">WideLeap 0.337</span>
+        <span class="chip">Chrom 0.000</span>
+        <span class="chip">MidMin −11.3 dB · 0 Cutouts</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/05_CROSSOVER_HIT_reggae_baroque_dub_anthem.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/05_CROSSOVER_HIT_reggae_baroque_dub_anthem.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">06. C64 SID Dig Dug × Sisters of Mercy Synth-Pop Hit</h3>
+        <span class="badge b-blue">P(Hit) 0.988</span>
+      </div>
+      <p class="desc">
+        <strong>Particular Domain:</strong> E-minor driving gothic 8th-note chorus bass + Doktor Avalanche snare + C64 6581 SID 50 Hz PWM arps + authentic <em>Dig Dug pump-inflate &amp; monster-pop</em> pre-chorus build at Bar 7 &amp; Bar 15 (122 BPM).<br/>
+        <strong>Universal Hit Injection:</strong> Laser-locked E–E–B–G synth-pop anthem hook with 56.6% offbeat push.
+      </p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>98.8% (logit +4.44)</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:98.8%;background:#38bdf8;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">HookConc 0.233</span>
+        <span class="chip">RepeatHook 0.286</span>
+        <span class="chip">Chrom 0.000</span>
+        <span class="chip">MidMin −13.9 dB · 0 Cutouts</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/06_CROSSOVER_HIT_c64_digdug_sisters_synthpop_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/06_CROSSOVER_HIT_c64_digdug_sisters_synthpop_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">07. Gary Moore Blues × Debussy Open-9th Power-Ballad Hit</h3>
+        <span class="badge b-purple">P(Hit) 0.972</span>
+      </div>
+      <p class="desc">
+        <strong>Particular Domain:</strong> Singing blues guitar with expressive whole-step bends &amp; vibrato over shimmering Debussy <code>Dm9 → BbMaj9 → Gm9 → C6/9</code> piano voicings + warm cello/organ sustain pad (84 BPM).<br/>
+        <strong>Universal Hit Injection:</strong> 2-bar Call–Answer vocal-range crying hook soaring +5 semitones as stadium ballad drums enter at Bar 9 (~23s).
+      </p>
+      <div class="meter-wrap">
+        <div class="meter-label"><span>Real-MIDI P(Hit)</span><span>97.2% (logit +3.55)</span></div>
+        <div class="meter-bg"><div class="meter-fill" style="width:97.2%;background:#a855f7;"></div></div>
+      </div>
+      <div class="metrics">
+        <span class="chip">HookConc 0.180</span>
+        <span class="chip">WideLeap 0.253</span>
+        <span class="chip">Chrom 0.000</span>
+        <span class="chip">MidMin −14.4 dB · 0 Cutouts</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/07_CROSSOVER_HIT_moore_blues_debussy_power_ballad.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/07_CROSSOVER_HIT_moore_blues_debussy_power_ballad.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <!-- PART C: EMPIRICAL REAL-MIDI AUDIT CHARTS -->
+  <h2>Part C — Independent Real-MIDI Self-Abstraction &amp; Audit Charts</h2>
+  <div class="charts">
+    <div class="chart-card">
+      <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/hit_vs_domain_real_midi_audit.png"
+           onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/hit_vs_domain_real_midi_audit.png'"
+           alt="Real-MIDI Hit vs Domain Self-Abstraction Chart" />
+      <p class="chart-cap">
+        <strong>Figure 1 — Real-MIDI Self-Abstraction across 247 Real Songs:</strong>
+        Left: Standardized effect sizes (Cohen's <em>d</em> vs. Classical Non-Pop) across Pop/Rock Hits (52), Reggae/Latin/Blues Hits (36), and Arcade/VGM (55).
+        Right: <code>KantorovichNovozhilovAbstractor</code> automatically merged Pop/Rock + Reggae/Latin into one Universal Hit Cluster (<code>α = 1.0, 0.4</code>)
+        and split out Arcade/VGM (<code>α = 0.0</code>), identifying suppressed chromatic tension (<code>−1.60</code>), concentrated 3-mer hooks (<code>+1.48</code>),
+        memorable wide leaps (<code>+0.64</code>), offbeat syncopation (<code>+0.44</code>), and singable mid-register (<code>−0.47</code>) as the universal hit invariants.
+      </p>
+    </div>
+
+    <div class="chart-card">
+      <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/crossover_hits_and_dial_audit.png"
+           onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/crossover_hits_and_dial_audit.png'"
+           alt="Graded Hit-Injection Dial and Crossover Hits Audit Chart" />
+      <p class="chart-cap">
+        <strong>Figure 2 — Independent Evaluation of All 7 Generated Tracks on the Frozen Real-MIDI Model:</strong>
+        Left: Turning the Hit-Injection Dial on the fixed Baroque host drives a clean, strictly monotonic logistic phase transition from
+        <code>P(Hit) = 0.018</code> (0%) → <code>0.065</code> (35%) → <code>0.804</code> (70%) → <code>0.998</code> (100%) as Hook Concentration rises
+        and Chromatic Tension drops to zero. Right: All three Cross-Genre Crossover Hits score <code>0.972–0.988</code> on the frozen real-MIDI model with zero cutouts.
+      </p>
+    </div>
+  </div>
+
+  <!-- PART D: COMPLETE AUDIT TABLE -->
+  <h2>Part D — Full Reproducible Quantitative Audit Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Group / Dial</th>
+        <th>BPM</th>
+        <th>Real-MIDI P(Hit)</th>
+        <th>Logit</th>
+        <th>Hook 3-mer Conc</th>
+        <th>Chromatic Rate</th>
+        <th>Mid-Band Cutouts</th>
+        <th>Peak / Clips</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01. Pure Classical Baroque Chamber</td>
+        <td>Dial 0%</td>
+        <td class="num">96.0</td>
+        <td class="num" style="color:#7dd3fc;">0.0182</td>
+        <td class="num">−3.990</td>
+        <td class="num">0.116</td>
+        <td class="num">0.480</td>
+        <td class="num" style="color:#6ee7b7;">0 (−7.4 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>02. Light Hit Injection (Baroque Chamber)</td>
+        <td>Dial 35%</td>
+        <td class="num">103.7</td>
+        <td class="num" style="color:#7dd3fc;">0.0645</td>
+        <td class="num">−2.674</td>
+        <td class="num">0.185</td>
+        <td class="num">0.455</td>
+        <td class="num" style="color:#6ee7b7;">0 (−8.3 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>03. Strong Baroque Crossover Hit</td>
+        <td>Dial 70%</td>
+        <td class="num">111.4</td>
+        <td class="num" style="color:#6ee7b7;">0.8040</td>
+        <td class="num">+1.411</td>
+        <td class="num">0.205</td>
+        <td class="num">0.235</td>
+        <td class="num" style="color:#6ee7b7;">0 (−8.1 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>04. Stadium Baroque Anthem</td>
+        <td>Dial 100%</td>
+        <td class="num">118.0</td>
+        <td class="num" style="color:#10b981;">0.9975</td>
+        <td class="num">+5.978</td>
+        <td class="num">0.220</td>
+        <td class="num">0.000</td>
+        <td class="num" style="color:#6ee7b7;">0 (−8.3 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>05. Reggae × Vivaldi Baroque Dub Anthem</td>
+        <td>Crossover Hit</td>
+        <td class="num">106.0</td>
+        <td class="num" style="color:#fcd34d;">0.9880</td>
+        <td class="num">+4.409</td>
+        <td class="num">0.258</td>
+        <td class="num">0.000</td>
+        <td class="num" style="color:#6ee7b7;">0 (−11.3 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>06. C64 SID Dig Dug × Sisters of Mercy Hit</td>
+        <td>Crossover Hit</td>
+        <td class="num">122.0</td>
+        <td class="num" style="color:#7dd3fc;">0.9883</td>
+        <td class="num">+4.440</td>
+        <td class="num">0.233</td>
+        <td class="num">0.000</td>
+        <td class="num" style="color:#6ee7b7;">0 (−13.9 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+      <tr>
+        <td>07. Gary Moore Blues × Debussy Power-Ballad</td>
+        <td>Crossover Hit</td>
+        <td class="num">84.0</td>
+        <td class="num" style="color:#d8b4fe;">0.9721</td>
+        <td class="num">+3.551</td>
+        <td class="num">0.180</td>
+        <td class="num">0.000</td>
+        <td class="num" style="color:#6ee7b7;">0 (−14.4 dB)</td>
+        <td class="num">−1.0 dBFS / 0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>Repository: <a href="https://github.com/jutaipal/self-abstracting-networks/tree/signed-recursive-autoseed/signed_recursive_autoseed/results/hit_vs_domain_crossover" target="_blank">jutaipal/self-abstracting-networks @ signed-recursive-autoseed</a></span>
+    <span>Audio Assets Commit: <code>fa6b3bc</code> · Kantorovich–Novozhilov Reversible Self-Abstractor</span>
+  </footer>
+</div>
+
+<script>
+const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/";
+const RAW = "https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/fa6b3bc676dd902d98ab48aee24417c5d4493a2d/signed_recursive_autoseed/results/hit_vs_domain_crossover/mp3s/";
+
+const DIAL_DATA = [
+  {
+    pct: "0%",
+    title: "01. λ_hit = 0% — Pure Classical Baroque Chamber",
+    bpm: "96.0 BPM",
+    desc: "Through-composed wandering chromatic & stepwise Baroque harpsichord + continuo strings. High register, zero groove injection, zero hook lock-in.",
+    prob: 0.0182,
+    logit: "−3.99",
+    chips: ["HookConc 0.116", "Chrom 0.480", "WideLeap 0.047", "Offbeat 0.349", "Cutouts 0"],
+    file: "01_DIAL_00pct_pure_classical_chamber.mp3"
+  },
+  {
+    pct: "35%",
+    title: "02. λ_hit = 35% — Light Hit Injection (Pure Chamber)",
+    bpm: "103.7 BPM",
+    desc: "1/3 of bars introduce an emerging diatonic Baroque hook motif while 2/3 preserve authentic chromatic classical stepwise lines — still pure chamber instrumentation.",
+    prob: 0.0645,
+    logit: "−2.67",
+    chips: ["HookConc 0.185", "Chrom 0.455", "WideLeap 0.116", "Offbeat 0.525", "Cutouts 0"],
+    file: "02_DIAL_35pct_light_hit_injection.mp3"
+  },
+  {
+    pct: "70%",
+    title: "03. λ_hit = 70% — Strong Baroque Crossover Hit",
+    bpm: "111.4 BPM",
+    desc: "Logistic phase transition! Tight 2-bar Call–Answer leaping hook + subtle Baroque ornament on odd bars + crisp kick/rim groove & Bar-9 Chorus lift.",
+    prob: 0.8040,
+    logit: "+1.41",
+    chips: ["HookConc 0.205", "Chrom 0.235", "WideLeap 0.210", "Offbeat 0.533", "Cutouts 0"],
+    file: "03_DIAL_70pct_strong_crossover_hit.mp3"
+  },
+  {
+    pct: "100%",
+    title: "04. λ_hit = 100% — Stadium Baroque Anthem",
+    bpm: "118.0 BPM",
+    desc: "Maximum empirically learned Universal Hit Vector on the fixed Baroque harpsichord/strings host: 0% chromatic clutter, driving octave bass, soaring Chorus octave strings.",
+    prob: 0.9975,
+    logit: "+5.98",
+    chips: ["HookConc 0.220", "Chrom 0.000", "WideLeap 0.423", "Offbeat 0.571", "Cutouts 0"],
+    file: "04_DIAL_100pct_stadium_baroque_anthem.mp3"
+  }
+];
+
+function selectDial(idx) {
+  const d = DIAL_DATA[idx];
+  for (let i = 0; i < 4; i++) {
+    document.getElementById("dbtn-" + i).classList.toggle("active", i === idx);
+  }
+  document.getElementById("dial-slider").value = idx;
+  document.getElementById("dial-readout").textContent = d.pct;
+  document.getElementById("active-title").textContent = d.title;
+  document.getElementById("active-bpm").textContent = d.bpm;
+  document.getElementById("active-desc").textContent = d.desc;
+  document.getElementById("active-prob-txt").textContent = `${d.prob.toFixed(3)} (logit ${d.logit})`;
+  document.getElementById("active-prob-bar").style.width = `${(d.prob * 100).toFixed(1)}%`;
+  document.getElementById("active-chips").innerHTML = d.chips.map(c => `<span class="chip">${c}</span>`).join("");
+
+  const audio = document.getElementById("active-audio");
+  const wasPlaying = !audio.paused;
+  const curTime = audio.currentTime || 0;
+  document.getElementById("active-src-cdn").src = CDN + d.file;
+  document.getElementById("active-src-raw").src = RAW + d.file;
+  audio.load();
+  if (wasPlaying) {
+    audio.addEventListener("loadedmetadata", function onMeta() {
+      audio.removeEventListener("loadedmetadata", onMeta);
+      try { audio.currentTime = Math.min(curTime, Math.max(0, audio.duration - 1)); } catch (e) {}
+      audio.play().catch(() => {});
+    });
+  }
+}
+selectDial(0);
+</script>
+</body>
+</html>
