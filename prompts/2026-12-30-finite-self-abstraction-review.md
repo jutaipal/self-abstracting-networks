@@ -56,3 +56,5 @@ No novelty or breakthrough claims are made; all scripts, seeds, JSON logs, Lean 
 ~~~~text
 OK, please commit. then look at the experimental bit that gemini wrote, does it make sense? give prompt to improve if needed
 ~~~~
+
+The independent direction-head audit, synthetic checks and observations are on `finite-self-abstraction` at `2c1d22df210f297999f731497dc9f3127924e430`.
