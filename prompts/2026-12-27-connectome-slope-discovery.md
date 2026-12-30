@@ -942,3 +942,15 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
      - Exact-finite optimal Wave-0 plan (`1.76x` over narrow baseline, `+0.879b` EIG): `rare_guitarist_midi_expansion (+0.500b)` + `chord_aligned_backing_harmony (+0.379b)`, rejecting redundant `more_same_shredder_midis (+0.000b)`.
      - Weitzman Pandora horizon ranking puts `guitarset_audio_f0_bends_vibrato (z=+66.54)` #1 reversible probe, followed by `chord_aligned_backing_harmony (z=+50.50)` and `l3_whole_song_form_labels (z=+46.82)`.
      - `diagnose_prior_uncertainty_tradeoff` confirmed `gamma = 1.263 > 0` (off-Pareto: simultaneous improvement in both prior value and uncertainty reduction is available).
+
+### Prompt 121 (2026-12-30)
+> OK
+
+- **Commit:** `signed-recursive-autoseed@b447e45` (`hasa_wave0_backing_chords_and_f0_audit.py`)
+- **Empirical Verification of HASA-Directed Data Acquisitions (Zero External Downloads!):**
+  1. **HASA Wave-0 #2 (`chord_aligned_backing_harmony`, 197/206 = 95.6% multi-track MIDI coverage):**
+     - 19-Guitarist Pooled Multiclass Layer-Cake v0.1.8: **`Macro AUC 0.5909 -> 0.6990 (+0.1081)`**, **`Top-1 12.1% -> 19.9%`**, **`Top-3 28.2% -> 46.1% (+17.9%)`** using only `k = 4.0` crystal rules (62x smaller than LR)!
+     - 19-Guitarist Dense LR: **New record `Macro AUC 0.7599 -> 0.7958 (+0.0359)`**, `Top-1 34.5% -> 38.3%`, `Top-3 51.9% -> 56.3%`.
+     - G4 4-Family Layer-Cake v0.1.8 (4/4 up!): Reggae Hard `0.729 -> 0.894 (+0.165)` (3 rules: `std_pitch`, `back_density`, `q_maj`), Shredders Hard `0.731 -> 0.825` / Soft `0.841 -> 0.869` (`q_pow5` + 5th skips), Moore Soft `0.650 -> 0.666`, Santana Soft `0.712 -> 0.725`.
+  2. **HASA Weitzman #1 (`Audio F0 Bends/Vibrato/Dynamics`) on `wjazzd.db` (110 real audio-aligned solos, 8 jazz legends):**
+     - Chords added `0.000` to Layer-Cake v0.1.8 (shared jazz standards), whereas **Audio F0 Bends/Vibrato/Dynamics** jumped Layer-Cake v0.1.8 **`0.8003 -> 0.8475 (+0.0472 AUC)`** (`Top-1 45.5% -> 49.1%`) while **shrinking** the crystal model (`k = 4.8 -> 4.0`)! Dense LR Top-1 hit `72.7%` (up from `70.0%`).
