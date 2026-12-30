@@ -251,3 +251,16 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `c0b268c` (Removed Mission 1 bug-fix narrative from protein stability reports; added strict 17-cluster LOCO orthogonality audit `experiments/run_mission2_orthogonality_audit.py` & `results/mission2_orthogonality_audit.json`; updated Figure 1b, 4-page Human PDF `SAN_Protein_Stability_Report.pdf`, and Agent Report `SAN_Protein_Stability_Agent_Report.md` with standalone comparison + orthogonal tail-error and physical-uncertainty value on ProteinDPO, ThermoMPNN, SaProtdG, and ESM3dG)
+
+16. `2026-12-30T12:15:00Z`
+> can you add resistance to catastrophic error in the evals, I thought this was standard. is it not on agents.md
+> then, can you try the visionary creativity option, does it improve your model?
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `77951dc` (Standardized `cat_resistance`, `cat_detection_auroc`, worst-protein resistance, and stratum resistance/severity in `san/eval/metrics.py`, `zero_shot_stability_asa.py`, and `AGENTS.md`; wired `stalled`/`active_feature_indices` in `SANSession.inspect()` for `san.visionary`; tested `VisionaryAdviser`+`AdviceDeviationAdviser` [MAE 0.6000->0.5975, rho 0.6253->0.6288, CatRes 97.86
+16. `2026-12-30T12:15:00Z`
+> can you add resistance to catastrophic error in the evals, I thought this was standard. is it not on agents.md
+> then, can you try the visionary creativity option, does it improve your model?
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `77951dc` (Standardized `cat_resistance`, `cat_detection_auroc`, worst-protein resistance, and stratum resistance/severity in `san/eval/metrics.py`, `zero_shot_stability_asa.py`, and `AGENTS.md`; wired `stalled`/`active_feature_indices` in `SANSession.inspect()` for `san.visionary`; tested `VisionaryAdviser`+`AdviceDeviationAdviser` [MAE 0.6000->0.5975, rho 0.6253->0.6288, CatRes 97.86%->97.91%, minProt 89.5%->90.2%, NLL 1.65->1.64b, +3 Kraft-confirmed laws] and continuous `VisionaryEscapeSolver` [safely rejected on `val_confirm` -14.3b < 17.3b]; updated both Human PDF and Agent Report; 29/29 tests green)
