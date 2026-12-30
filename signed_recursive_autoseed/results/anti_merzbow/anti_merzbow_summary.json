@@ -1,0 +1,91 @@
+{
+  "runtime_sec": 22.6,
+  "tracks": [
+    {
+      "track": "01_CONTROL_merzbow_harsh_noise_wall_safe_level.wav",
+      "label": "01. Control: Merzbow Harsh-Noise Wall (Safe -9 dBFS)",
+      "bpm": 120.0,
+      "mp3": "01_CONTROL_merzbow_harsh_noise_wall_safe_level.mp3",
+      "acoustics": {
+        "spectral_flatness": 0.56281,
+        "hnr_peak_floor_db": 8.92,
+        "crest_factor_db": 4.89,
+        "silence_breath_frac": 0.0
+      },
+      "manifold_hit": {
+        "P_hit": 0.0,
+        "D_eff": 0.0,
+        "Vol3": 0.0,
+        "H_3mer": 0.0
+      }
+    },
+    {
+      "track": "02_CONTROL_naive_180deg_pure_sine_drone.wav",
+      "label": "02. Control: Naive 180\u00b0 Anti-Merzbow (0D Pure Sine Drone)",
+      "bpm": 60.0,
+      "mp3": "02_CONTROL_naive_180deg_pure_sine_drone.mp3",
+      "acoustics": {
+        "spectral_flatness": 0.0,
+        "hnr_peak_floor_db": 155.93,
+        "crest_factor_db": 3.04,
+        "silence_breath_frac": 0.0
+      },
+      "manifold_hit": {
+        "P_hit": 0.0,
+        "D_eff": 0.0,
+        "Vol3": 0.0,
+        "H_3mer": 0.0
+      }
+    },
+    {
+      "track": "03_TRUE_ANTI_MERZBOW_I_crystalline_tintinnabuli.wav",
+      "label": "03. TRUE ANTI-MERZBOW I \u2014 Crystalline Tintinnabuli",
+      "bpm": 72.0,
+      "audio": {
+        "duration_sec": 56.53,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -15.12,
+        "crest_db": 13.62,
+        "clipped_samples": 0
+      },
+      "mp3": "03_TRUE_ANTI_MERZBOW_I_crystalline_tintinnabuli.mp3",
+      "acoustics": {
+        "spectral_flatness": 0.0,
+        "hnr_peak_floor_db": 155.15,
+        "crest_factor_db": 13.17,
+        "silence_breath_frac": 0.007
+      },
+      "manifold_hit": {
+        "P_hit": 0.9087,
+        "D_eff": 1.79,
+        "Vol3": 0.74,
+        "H_3mer": 5.09
+      }
+    },
+    {
+      "track": "04_TRUE_ANTI_MERZBOW_II_velvet_precision_hit.wav",
+      "label": "04. TRUE ANTI-MERZBOW II \u2014 Velvet Precision (Anti-Merzbow Hit!)",
+      "bpm": 108.0,
+      "audio": {
+        "duration_sec": 38.76,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -16.47,
+        "crest_db": 14.97,
+        "clipped_samples": 0
+      },
+      "mp3": "04_TRUE_ANTI_MERZBOW_II_velvet_precision_hit.mp3",
+      "acoustics": {
+        "spectral_flatness": 0.0,
+        "hnr_peak_floor_db": 119.36,
+        "crest_factor_db": 14.16,
+        "silence_breath_frac": 0.093
+      },
+      "manifold_hit": {
+        "P_hit": 0.9893,
+        "D_eff": 3.0,
+        "Vol3": 0.39,
+        "H_3mer": 5.86
+      }
+    }
+  ]
+}
