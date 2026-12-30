@@ -15,3 +15,11 @@ OK, can you now write a mission statement for the ASA or SAN in predictive model
 ```text
 OK, commit. if we give this mission compute, and it can direct data generation, will it solve science? if not, what is missing?
 ```
+
+## Scope across domains
+
+[Permission and scope in SAN](https://github.com/jutaipal/self-abstracting-networks/commit/efd21ca4cd2cb30e9f3da3b7f825779b07f64b17) on `san-predictive-modelling-mission`.
+
+```text
+can you also add to solving biology, explicitly allow study of other domains to improve the abstractor.
+```
