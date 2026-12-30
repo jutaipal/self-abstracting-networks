@@ -468,3 +468,13 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - Fixed Novozhilov coherence audit (`audit_cross_style_coherence`) immediately **rejected `100%` (`6/6`) of Stage 28's pasted stickers** (`C_seam = 0.75–1.41`, mean coherence `46.6%`).
   - Replaced pixel pasting with **True Unified-Medium Latent Context-Split IAD** inside SD-Turbo's 4-step UNet denoising loop (splitting subject vs. structural-pocket noise conditioning at Steps 0–2, then unifying both through ONE shared UNet lighting/material pass at Step 3 + VAE decode) — cutting boundary seam clash **`7×`** (`C_seam: 1.12 → 0.16`, zero pasted stickers!).
 - **Long Anti-Stock Visionary Vector Sweep (`R = 0.0 → 1.0 → 2.2 → 3.4`):** Norm-preserving spherical extrapolation away from `e_stock` confirms `R = 1.0` stays nearly indistinguishable from stock photography, whereas `R = 2.2–3.4` cleanly escapes into sculptural woodcut, De Chirico/Turrell architectural light voids, Constructivist lithographs, and Cubist prismatic vessels without burnout.
+
+---
+
+## Stage 30: Blind Visionary Test V5 — All 4 Bold Beyond-Horizon Vectors (`R = 2.8–3.1`) & Unified Latent IAD (`Z01–Z16`, Zero Spoilers)
+
+- **Code & Quiz:** [run_stage30_blind_v5_4vectors_long_R.py](run_stage30_blind_v5_4vectors_long_R.py), [blind_visionary_v5_quiz.html](results/stage30_blind_v5_4vectors_long_R/blind_visionary_v5_quiz.html), [stage30_v5_Z01_to_Z16_blind_grid.png](results/stage30_blind_v5_4vectors_long_R/stage30_v5_Z01_to_Z16_blind_grid.png).
+- **Design (`16` completely fresh, unseen 512×512 artworks shuffled blindly as `Z01–Z16`, exact 3 Visions : 1 Stock ratio):**
+  - Covers all **4 geometric visionary vectors** exposed in `san.visionary.VALID_VISION_MODES` (`3` Expansive + `3` Subtractive + `3` Stereotypic + `3` Unified-Medium Latent IAD Nested) pushed via Stage 29's **Norm-Preserving Anti-Stock Spherical Extrapolation (`R = 2.8–3.1`)** + `4` clean unsteered everyday commercial Stock controls (`R = 0.0`).
+  - **16/16 Visual Audit:** All 12 visions cleanly escaped stock photography with zero pasted-sticker seams; all 4 stock controls are spotless commercial photography.
+  - **Aggregate Pre-Metrics (Zero Spoilers):** Visions mean `J1+J2 = 49.2%` (`Clarity = 80.6%`) vs. Stock `J1+J2 = 36.8%` (`Clarity = 66.5%`). Secret key stored in `v5_ground_truth_secret.json` awaiting human `VISIONARY_V5_RATINGS:`.
