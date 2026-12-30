@@ -152,11 +152,48 @@ class MatchedDecoyRepresentationSpecialist:
         residual_screen: np.ndarray,
         *,
         cycle_idx: int = 1,
+        groups_screen: Optional[np.ndarray] = None,
+        robust_rank: bool = False,
     ) -> SpecialistFeedback:
-        """Cheaply probe all external sources against matched permuted decoys on `val_screen`."""
+        """Cheaply probe all external sources against matched permuted decoys on `val_screen`.
+
+        When `groups_screen` is provided, permutations are strictly within-group (fixing
+        cluster-exchangeability inflation). Set `robust_rank=True` on heavy-tail outlier domains
+        to score winsorized ranks instead of raw Pearson r^2.
+        """
         r = np.asarray(residual_screen, dtype=np.float64).ravel()
         rng = np.random.default_rng(self.seed + 97 * int(cycle_idx))
         results: List[DecoyProbeResult] = []
+
+        # Precompute within-group index blocks when groups_screen is supplied
+        group_blocks: Optional[List[np.ndarray]] = None
+        if groups_screen is not None:
+            g_arr = np.asarray(groups_screen).ravel()
+            if len(g_arr) == len(r):
+                blocks = [np.where(g_arr == g)[0] for g in np.unique(g_arr)]
+                if any(len(b) >= 2 for b in blocks):
+                    group_blocks = blocks
+
+        def _permute_vec(vec: np.ndarray) -> np.ndarray:
+            if group_blocks is None:
+                return vec[rng.permutation(len(vec))]
+            out = vec.copy()
+            for blk in group_blocks:
+                if len(blk) >= 2:
+                    out[blk] = vec[blk[rng.permutation(len(blk))]]
+            return out
+
+        def _score_pair(a: np.ndarray, b: np.ndarray) -> float:
+            if not robust_rank:
+                return _corr_sq(a, b)
+            # Winsorize at [q01, q99] then rank-transform (immune to 1% heavy-tail spikes)
+            a_c = np.clip(a, float(np.quantile(a, 0.01)), float(np.quantile(a, 0.99)))
+            b_c = np.clip(b, float(np.quantile(b, 0.01)), float(np.quantile(b, 0.99)))
+            ra = np.empty_like(a_c, dtype=np.float64)
+            rb = np.empty_like(b_c, dtype=np.float64)
+            ra[np.argsort(a_c)] = np.arange(len(a_c), dtype=np.float64)
+            rb[np.argsort(b_c)] = np.arange(len(b_c), dtype=np.float64)
+            return _corr_sq(ra, rb)
 
         # Also screen pairwise differences (suppressors!) only via linear projections of sources
         src_vecs: List[Tuple[str, np.ndarray]] = []
@@ -166,11 +203,11 @@ class MatchedDecoyRepresentationSpecialist:
             s = self._cached_screen[pil.name]
             src_vecs.append((pil.name, s))
 
-            raw_r2 = _corr_sq(r, s)
+            raw_r2 = _score_pair(r, s)
             decoy_r2s = np.empty(self.n_decoys, dtype=np.float64)
             for k in range(self.n_decoys):
-                s_perm = s[rng.permutation(len(s))]
-                decoy_r2s[k] = _corr_sq(r, s_perm)
+                s_perm = _permute_vec(s)
+                decoy_r2s[k] = _score_pair(r, s_perm)
             d_mean = float(np.mean(decoy_r2s))
             d_std = float(np.std(decoy_r2s)) + 1e-6
             d_max = float(np.max(decoy_r2s))
@@ -201,8 +238,8 @@ class MatchedDecoyRepresentationSpecialist:
                     si_n = (si - float(np.mean(si))) / (float(np.std(si)) + 1e-8)
                     sj_n = (sj - float(np.mean(sj))) / (float(np.std(sj)) + 1e-8)
                     diff = si_n - sj_n
-                    raw_d = _corr_sq(r, diff)
-                    dec_d = np.array([_corr_sq(r, diff[rng.permutation(len(diff))]) for _ in range(self.n_decoys)])
+                    raw_d = _score_pair(r, diff)
+                    dec_d = np.array([_score_pair(r, _permute_vec(diff)) for _ in range(self.n_decoys)])
                     gap_d = float(raw_d - float(np.max(dec_d)))
                     z_d = float((raw_d - float(np.mean(dec_d))) / (float(np.std(dec_d)) + 1e-6))
                     if gap_d >= self.decoy_gap_floor and z_d >= self.decoy_z_threshold and gap_d > best_pair_gap:
@@ -508,18 +545,37 @@ class FormulationSpecialist:
             prop_sym.role = "2C_symmetry_loss"
             proposals.append(prop_sym)
 
-        # 2. Compact nonlinear monotone link / dynamic-range recalibration: g(p) = b0 + b1*p + b2*p*|p| + b3*p^3
+        # 2. Bounded asymptotically-linear monotone link recalibration:
+        #    g(p) = w0 + w1*pn + w2*tanh(0.5*pn) + w3*asinh(pn), shrunk toward identity via Huber-IRLS
+        #    with strict monotonicity guard on [-5, 5] (replaces unbounded pn^3 OOD blowup bug!).
         mu_p = float(np.mean(p_sc))
         sd_p = float(np.std(p_sc)) + 1e-8
 
         def _basis(pv: np.ndarray) -> np.ndarray:
             pn = (pv - mu_p) / sd_p
-            return np.column_stack([np.ones(len(pn)), pn, pn * np.abs(pn), pn ** 3])
+            return np.column_stack([
+                np.ones(len(pn), dtype=np.float64),
+                pn,
+                np.tanh(0.5 * pn),
+                np.arcsinh(pn),
+            ])
 
         Phi_sc = _basis(p_sc)
-        reg = np.eye(4, dtype=np.float64) * 1e-2
-        reg[0, 0] = 0.0
-        w_nl = np.linalg.solve(Phi_sc.T @ Phi_sc + reg, Phi_sc.T @ y_sc)
+        w_id = np.array([mu_p, sd_p, 0.0, 0.0], dtype=np.float64)
+        Pen = np.diag([1.0, 1.0, 10.0, 10.0])
+        huber_delta = max(1.5 * 1.4826 * float(np.median(np.abs(y_sc - p_sc - float(np.median(y_sc - p_sc))))), 0.5)
+        sw = np.ones(len(y_sc), dtype=np.float64)
+        w_nl = w_id.copy()
+        for _ in range(6):
+            Phi_w = Phi_sc * sw[:, None]
+            w_nl = np.linalg.solve(Phi_w.T @ Phi_sc + Pen, Phi_w.T @ y_sc + Pen @ w_id)
+            r_nl = y_sc - Phi_sc @ w_nl
+            sw = 1.0 / np.maximum(1.0, np.abs(r_nl) / huber_delta)
+        # Strict monotonicity check on [-5, 5]; fall back cleanly to identity if non-monotone
+        grid = np.linspace(-5.0, 5.0, 101)
+        dg = w_nl[1] + 0.5 * w_nl[2] * (1.0 / np.cosh(0.5 * grid) ** 2) + w_nl[3] / np.sqrt(1.0 + grid ** 2)
+        if float(np.min(dg)) < 0.0:
+            w_nl = w_id.copy()
         nl_sc = Phi_sc @ w_nl
         nl_cf = _basis(p_cf) @ w_nl
 
@@ -528,7 +584,7 @@ class FormulationSpecialist:
             def _fn_nl(X_in: np.ndarray, base=champion.predictor_fn, ww=w_nl, mp=mu_p, sp=sd_p) -> np.ndarray:
                 pv = np.asarray(base(X_in), dtype=np.float64).ravel()
                 pn = (pv - mp) / sp
-                return ww[0] + ww[1] * pn + ww[2] * (pn * np.abs(pn)) + ww[3] * (pn ** 3)
+                return ww[0] + ww[1] * pn + ww[2] * np.tanh(0.5 * pn) + ww[3] * np.arcsinh(pn)
             pred_fn_nl = _fn_nl
 
         proposals.append(
@@ -545,7 +601,7 @@ class FormulationSpecialist:
                 predictor_fn=pred_fn_nl,
                 sigma_fn=champion.sigma_fn,
                 adversary_rbb_r2=champion.adversary_rbb_r2,
-                provenance={"source": "formulation_nonlinear_link", "base": champion.name, "weights": [round(float(x), 4) for x in w_nl]},
+                provenance={"source": "formulation_bounded_odd_link", "base": champion.name, "weights": [round(float(x), 4) for x in w_nl]},
             )
         )
 
@@ -659,8 +715,13 @@ class ParetoParentConsolidator:
         gatekeeper: Tier0Gatekeeper,
         *,
         cycle_idx: int,
+        groups_screen: Optional[np.ndarray] = None,
     ) -> Tuple[List[Tuple[PillarProposal, CandidateEvaluation]], ParetoPortfolio]:
-        """Consolidate proposals, run LOO ablation to prune deadweight, and return Pareto portfolio."""
+        """Consolidate proposals, run LOO ablation to prune deadweight, and return Pareto portfolio.
+
+        When `groups_screen` is provided (>= 2 unique groups), internal 2-fold CV splits strictly
+        across disjoint groups/clusters (preventing F17 row-parity cluster leakage).
+        """
         y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
         evaluated: List[Tuple[PillarProposal, CandidateEvaluation]] = []
         pruned_names: List[str] = []
@@ -684,10 +745,21 @@ class ParetoParentConsolidator:
             cur_members = list(active)
 
             # 2. Iterative Leave-One-Out (LOO) Ablation via 2-fold internal CV strictly on val_screen
-            # (zero val_confirm peeking!) + parsimony penalty so deadweight noise distractors are always pruned!
+            # (zero val_confirm peeking!). Uses group-disjoint folds whenever groups_screen is provided!
             n_sc = len(y_sc)
-            m_even = (np.arange(n_sc) % 2) == 0
-            m_odd = ~m_even
+            if groups_screen is not None:
+                g_arr = np.asarray(groups_screen).ravel()
+                uniq_g = np.unique(g_arr) if len(g_arr) == n_sc else np.array([])
+                if len(uniq_g) >= 2:
+                    g_even = set(uniq_g[0::2].tolist())
+                    m_even = np.array([g in g_even for g in g_arr], dtype=bool)
+                    m_odd = ~m_even
+                else:
+                    m_even = (np.arange(n_sc) % 2) == 0
+                    m_odd = ~m_even
+            else:
+                m_even = (np.arange(n_sc) % 2) == 0
+                m_odd = ~m_even
 
             def _cv_screen_mse(members: Sequence[PillarProposal]) -> float:
                 if len(members) == 1:

@@ -399,7 +399,9 @@ def run_policy_arm(
         if act == "probe_decoy":
             probe_done = True
             resid_sc = task.y_screen - np.asarray(champ_prop.pred_screen, dtype=np.float64).ravel()
-            fb = rep_spec.probe_catalogue(task.X_screen, resid_sc, cycle_idx=step_idx)
+            fb = rep_spec.probe_catalogue(
+                task.X_screen, resid_sc, cycle_idx=step_idx, groups_screen=task.groups_screen,
+            )
             n_tot = max(1, len(fb.probe_results))
             n_pass = sum(1 for r in fb.probe_results if r.passed_decoy)
             best_decoy_gap = max(0.0, float(fb.probe_results[0].decoy_gap)) if fb.probe_results else 0.0
@@ -460,7 +462,8 @@ def run_policy_arm(
         if act == "consolidate":
             cons_tried = True
             evals, portfolio = consolidator.consolidate_and_ablate(
-                accepted_specialists, task.y_screen, gatekeeper, cycle_idx=step_idx
+                accepted_specialists, task.y_screen, gatekeeper,
+                cycle_idx=step_idx, groups_screen=task.groups_screen,
             )
             portfolio_out = portfolio
             any_acc = False
@@ -726,7 +729,9 @@ def collect_director_training_experience(
         rep_spec = MatchedDecoyRepresentationSpecialist(
             task.catalogue, probe_cost=costs["probe_decoy"], fit_cost=costs["representation"], seed=seed + t_idx
         )
-        fb_probe = rep_spec.probe_catalogue(task.X_screen, task.y_screen - p_sc, cycle_idx=1)
+        fb_probe = rep_spec.probe_catalogue(
+            task.X_screen, task.y_screen - p_sc, cycle_idx=1, groups_screen=task.groups_screen,
+        )
         n_tot = max(1, len(fb_probe.probe_results))
         n_pass = sum(1 for r in fb_probe.probe_results if r.passed_decoy)
         best_gap = max(0.0, float(fb_probe.probe_results[0].decoy_gap)) if fb_probe.probe_results else 0.0
@@ -802,7 +807,13 @@ def collect_director_training_experience(
             ev_base_c = gk_cons.evaluate_and_gate(best_rep_prop, cycle_idx=1)
             mae_before_c = ev_base_c.confirm_mae if ev_base_c.accepted else min(loc_mae, best_r_mae)
             cons = ParetoParentConsolidator(action_cost=costs["consolidate"])
-            evals_c, _ = cons.consolidate_and_ablate([init_prop, prop_loc, best_rep_prop], task.y_screen, gk_cons, cycle_idx=2)
+            evals_c, _ = cons.consolidate_and_ablate(
+                [init_prop, prop_loc, best_rep_prop],
+                task.y_screen,
+                gk_cons,
+                cycle_idx=2,
+                groups_screen=task.groups_screen,
+            )
             mae_after_c = mae_before_c
             for _, ec in evals_c:
                 if ec.accepted and ec.confirm_mae < mae_after_c:

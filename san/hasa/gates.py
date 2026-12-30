@@ -38,6 +38,34 @@ def _gaussian_residual_bits(mse: float, n_samples: int) -> float:
     return 0.5 * float(n) * math.log2(max(float(mse), 1e-12))
 
 
+def _student_t_residual_bits(errors: np.ndarray, nu: float = 5.0) -> float:
+    """Heavy-tail Student-t residual code length in bits (robust to 1% extreme outliers)."""
+    e = np.asarray(errors, dtype=np.float64).ravel()
+    if e.size == 0:
+        return 0.0
+    nu_f = max(float(nu), 1.0)
+    mad = max(1.4826 * float(np.median(np.abs(e - float(np.median(e))))), 1e-6)
+    s2 = mad * mad
+    return float(
+        0.5 * (nu_f + 1.0) * np.sum(np.log2(1.0 + (e * e) / (nu_f * s2)))
+        + float(len(e)) * math.log2(mad)
+    )
+
+
+def _soft_damp_pillars(
+    Ps: np.ndarray,
+    Pc: np.ndarray,
+    c_mad: float = 4.0,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Smoothly damp extreme OOD pillar excursions beyond `c_mad * MAD` via `asinh`."""
+    med = np.median(Ps, axis=0)
+    mad = np.maximum(1.4826 * np.median(np.abs(Ps - med[None, :]), axis=0), 1e-3)
+    s = float(c_mad) * mad
+    Ps_d = med[None, :] + s[None, :] * np.arcsinh((Ps - med[None, :]) / s[None, :])
+    Pc_d = med[None, :] + s[None, :] * np.arcsinh((Pc - med[None, :]) / s[None, :])
+    return Ps_d, Pc_d, med, s
+
+
 def check_parallel_eki_orthogonality(
     y_true: np.ndarray,
     pred_a: np.ndarray,
@@ -120,6 +148,10 @@ def fit_convex_or_contrast_fusion(
     *,
     mode: str = "convex",
     ridge_alpha: float = 1e-3,
+    tail_damp_mad: Optional[float] = None,
+    groups_screen: Optional[np.ndarray] = None,
+    robust_delta: Optional[float] = None,
+    anchor_mean: Optional[float] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
     """Combine parallel EKI pillars strictly on `val_screen` — never on `val_confirm`.
 
@@ -131,12 +163,25 @@ def fit_convex_or_contrast_fusion(
         which solves correlated contrast / suppressor mechanisms (`p1 - p2`, e.g., `esm2 - mpnn`)
         in a single parallel cycle where greedy sequential peeling freezes a biased weight.
 
+    Optional heavy-tail / clustered-split hardening kwargs (opt-in so clean L2 Lean theorems
+    remain bit-for-bit exact by default):
+      - `tail_damp_mad`: smoothly damps extreme OOD pillar excursions beyond `c * MAD` via `asinh`.
+      - `groups_screen`: within-cluster centering before fitting weights so small-cluster mean
+        shifts cannot bias fusion slopes.
+      - `robust_delta`: Huber-IRLS threshold for heavy-tailed residuals.
+      - `anchor_mean`: explicit `val_screen`-scale reference mean for the intercept; when `None`
+        and `groups_screen` is provided, defaults to Pillar 0's `val_screen` mean (avoiding
+        intercept drift from a skewed small-cluster `y_screen` mean).
+
     Returns `(pred_screen_fused, pred_confirm_fused, weights, intercept)`.
     """
     y = np.asarray(y_screen, dtype=np.float64).ravel()
     Ps = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_screen])
     Pc = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_confirm])
     K = Ps.shape[1]
+
+    if tail_damp_mad is not None and float(tail_damp_mad) > 0.0:
+        Ps, Pc, _, _ = _soft_damp_pillars(Ps, Pc, c_mad=float(tail_damp_mad))
 
     if K == 1 and mode == "convex":
         w = np.array([1.0], dtype=np.float64)
@@ -167,6 +212,38 @@ def fit_convex_or_contrast_fusion(
         return Ps @ w, Pc @ w, w, 0.0
 
     if mode == "contrast_ridge":
+        if groups_screen is not None or robust_delta is not None or anchor_mean is not None:
+            P_fit, y_fit = Ps.copy(), y.copy()
+            if groups_screen is not None:
+                g_arr = np.asarray(groups_screen).ravel()
+                for g in np.unique(g_arr):
+                    mg = (g_arr == g)
+                    if int(mg.sum()) >= 2:
+                        P_fit[mg] -= Ps[mg].mean(axis=0, keepdims=True)
+                        y_fit[mg] -= y[mg].mean()
+            else:
+                P_fit = P_fit - np.mean(P_fit, axis=0, keepdims=True)
+                y_fit = y_fit - float(np.mean(y_fit))
+
+            sw = np.ones(len(y_fit), dtype=np.float64)
+            n_iters = 8 if (robust_delta is not None and float(robust_delta) > 0.0) else 1
+            reg_mat = float(ridge_alpha) * np.eye(K, dtype=np.float64)
+            w = np.zeros(K, dtype=np.float64)
+            for _ in range(n_iters):
+                Pw = P_fit * sw[:, None]
+                w = np.linalg.solve(Pw.T @ P_fit + reg_mat, Pw.T @ y_fit)
+                if robust_delta is not None and float(robust_delta) > 0.0:
+                    r = y_fit - P_fit @ w
+                    sw = 1.0 / np.maximum(1.0, np.abs(r) / float(robust_delta))
+            if anchor_mean is not None:
+                ref_mean = float(anchor_mean)
+            elif groups_screen is not None:
+                ref_mean = float(np.mean(Ps[:, 0]))
+            else:
+                ref_mean = float(np.mean(y))
+            intercept = float(ref_mean - np.dot(np.mean(Ps, axis=0), w))
+            return (intercept + Ps @ w), (intercept + Pc @ w), w.astype(np.float64), intercept
+
         # Standardize ridge penalty strictly on the weight block (intercept unpenalized)
         X_aug = np.column_stack([np.ones(len(y), dtype=np.float64), Ps])
         reg = np.eye(K + 1, dtype=np.float64) * float(ridge_alpha)
@@ -207,8 +284,13 @@ class Tier0Gatekeeper:
         self.round_counter: int = 0
         # Initialize baseline as the mean predictor on confirm (zero-parameter null benchmark)
         mean_val = float(np.mean(self.y_screen)) if self.y_screen is not None else float(np.mean(self.y_confirm))
-        self._baseline_mse = float(np.mean((self.y_confirm - mean_val) ** 2))
+        base_errs = self.y_confirm - mean_val
+        self._baseline_mse = float(np.mean(base_errs ** 2))
+        self._baseline_errors: np.ndarray = base_errs.copy()
+        self._baseline_q99: float = float(np.quantile(np.abs(base_errs), 0.99)) if len(base_errs) > 0 else 0.0
         self._champion_mse: float = self._baseline_mse
+        self._champion_errors: np.ndarray = base_errs.copy()
+        self._champion_q99: float = self._baseline_q99
         self._champion_struct_bits: float = 0.0
         self._champion_eval: Optional[CandidateEvaluation] = None
         self._champion_proposal: Optional[PillarProposal] = None
@@ -292,9 +374,20 @@ class Tier0Gatekeeper:
 
         # Anytime Kraft selection tax + Two-Part MDL comparison against current champion
         n_conf = len(self.y_confirm)
+        new_errors = self.y_confirm - pc
+        cand_q99 = float(np.quantile(np.abs(new_errors), 0.99)) if len(new_errors) > 0 else 0.0
+        f45["q99_abs_err"] = cand_q99
+
         ref_mse = self._champion_mse if require_beat_champion else self._baseline_mse
+        ref_errors = self._champion_errors if require_beat_champion else self._baseline_errors
+        ref_q99 = self._champion_q99 if require_beat_champion else self._baseline_q99
         ref_struct = self._champion_struct_bits if require_beat_champion else 0.0
-        raw_gain_bits = _gaussian_residual_bits(ref_mse, n_conf) - _gaussian_residual_bits(new_mse, n_conf)
+
+        if self.mission.student_t_nu is not None and float(self.mission.student_t_nu) > 0.0:
+            nu_t = float(self.mission.student_t_nu)
+            raw_gain_bits = _student_t_residual_bits(ref_errors, nu=nu_t) - _student_t_residual_bits(new_errors, nu=nu_t)
+        else:
+            raw_gain_bits = _gaussian_residual_bits(ref_mse, n_conf) - _gaussian_residual_bits(new_mse, n_conf)
         sel_bits = float(kraft_selection_bits(n_tested, self.round_counter, alpha=self.mission.kraft_alpha))
         struct_delta = float(proposal.struct_bits) - float(ref_struct)
         # Positive structural complexity increase must be paid for; compression gets credit (bounded at 0 extra tax)
@@ -308,6 +401,16 @@ class Tier0Gatekeeper:
             rejection_reasons.append(
                 f"kraft_mdl_rejected(net={net_mdl_gain_bits:.2f}b <= {self.mission.min_confirm_gain_bits:.2f}b; "
                 f"raw={raw_gain_bits:.2f}b, sel={sel_bits:.2f}b, struct={effective_struct_tax:.2f}b)"
+            )
+
+        # Gate 1b: Optional tail-inflation veto (prevents mean-MSE gains that explode q99 tails!)
+        if (
+            self.mission.max_q99_degradation is not None
+            and ref_q99 > 1e-9
+            and cand_q99 > ref_q99 * (1.0 + float(self.mission.max_q99_degradation))
+        ):
+            rejection_reasons.append(
+                f"tail_q99_veto(cand_q99={cand_q99:.4f} > {ref_q99 * (1.0 + float(self.mission.max_q99_degradation)):.4f})"
             )
 
         # Gate 2: Hard-blocked Overfit / Memorization / Symmetry flags
@@ -357,6 +460,8 @@ class Tier0Gatekeeper:
 
         if accepted:
             self._champion_mse = new_mse
+            self._champion_errors = new_errors.copy()
+            self._champion_q99 = cand_q99
             self._champion_struct_bits = float(proposal.struct_bits)
             self._champion_eval = ev
             self._champion_proposal = proposal

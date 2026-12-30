@@ -45,6 +45,8 @@ class MissionSpec:
     max_cycles: int = 8
     max_wall_seconds: float = 300.0
     echo_corr_threshold: float = 0.995              # F31 echo-chamber rejection threshold (Lean Thm 4)
+    max_q99_degradation: Optional[float] = None     # Optional tail-inflation veto (e.g. 0.10 = max +10% q99)
+    student_t_nu: Optional[float] = None            # Optional heavy-tail Student-t residual code length (e.g. 5.0)
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -65,6 +67,8 @@ class MissionSpec:
             "max_cycles": int(self.max_cycles),
             "max_wall_seconds": float(self.max_wall_seconds),
             "echo_corr_threshold": float(self.echo_corr_threshold),
+            "max_q99_degradation": self.max_q99_degradation,
+            "student_t_nu": self.student_t_nu,
             "metadata": dict(self.metadata),
         }
 

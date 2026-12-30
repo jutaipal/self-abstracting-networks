@@ -98,6 +98,11 @@ FAILURE_MODE_CATALOG: Dict[str, Dict[str, str]] = {
         "title": "Misclassified wall (Information vs. Structural vs. Reasoning wall)",
         "rule_of_thumb": "Prepare the terrain for stronger models; never wait on future models for missing data, and don't build fragile crutches.",
     },
+    "F44": {
+        "layer": "higher",
+        "title": "Finite-regime / heavy-tail mismatch (Gaussian L2 assumptions broken by heavy tails)",
+        "rule_of_thumb": "Match theory and loss to the actual finite heavy-tail regime — damp extreme excursions and use Student-t/Huber gates when tails exceed Gaussian bounds.",
+    },
     "F45": {
         "layer": "higher",
         "title": "1D scalar metric blindness (single R^2 / AUC hiding tail & rare failures)",
@@ -240,6 +245,60 @@ def assess_maturity_policy(
     )
 
 
+def detect_heavy_tails(
+    values: Any,
+    *,
+    max_z_threshold: float = 5.5,
+    kurtosis_threshold: float = 6.0,
+    q99_mad_threshold: float = 6.0,
+) -> Dict[str, Any]:
+    """Detect heavy-tailed covariates, pillar predictions, or residuals (pure NumPy).
+
+    Flags `heavy_tail=True` if ANY non-degenerate column/array exhibits:
+      - `max(|z_rob|) > max_z_threshold` (e.g. AlphaFold pLDDT `Z = -10.74`), OR
+      - `excess_kurtosis > kurtosis_threshold`, OR
+      - `q99(|x - med|) / (1.4826 * MAD) > q99_mad_threshold`.
+    """
+    arr = np.asarray(values, dtype=np.float64)
+    if arr.size < 12:
+        return {"heavy_tail": False, "max_abs_z_rob": 0.0, "max_excess_kurtosis": 0.0, "max_q99_mad": 0.0}
+    mat = arr.reshape(-1, 1) if arr.ndim == 1 else arr.reshape(arr.shape[0], -1)
+    max_z = 0.0
+    max_kurt = 0.0
+    max_q99_mad = 0.0
+    for j in range(mat.shape[1]):
+        col = mat[:, j]
+        col = col[np.isfinite(col)]
+        if len(col) < 12:
+            continue
+        med = float(np.median(col))
+        abs_dev = np.abs(col - med)
+        mad_sd = 1.4826 * float(np.median(abs_dev))
+        sd = float(np.std(col))
+        scale = mad_sd if mad_sd > 1e-8 else sd
+        if scale <= 1e-8:
+            continue
+        z_rob = abs_dev / scale
+        mz = float(np.max(z_rob))
+        q99_m = float(np.quantile(z_rob, 0.99))
+        zc = (col - float(np.mean(col))) / max(sd, 1e-8)
+        kurt = float(np.mean(zc ** 4)) - 3.0
+        if mz > max_z:
+            max_z = mz
+        if kurt > max_kurt:
+            max_kurt = kurt
+        if q99_m > max_q99_mad:
+            max_q99_mad = q99_m
+
+    heavy = bool((max_z > float(max_z_threshold)) or (max_kurt > float(kurtosis_threshold)) or (max_q99_mad > float(q99_mad_threshold)))
+    return {
+        "heavy_tail": heavy,
+        "max_abs_z_rob": round(max_z, 3),
+        "max_excess_kurtosis": round(max_kurt, 3),
+        "max_q99_mad": round(max_q99_mad, 3),
+    }
+
+
 @dataclass
 class ReasoningAudit:
     """Structured diagnostic audit produced by `ReasoningHelperAdviser.audit_context(...)`."""
@@ -250,6 +309,7 @@ class ReasoningAudit:
     triggered_failure_modes: List[str] = field(default_factory=list)
     notes: List[str] = field(default_factory=list)
     graveyard_summary: Dict[str, int] = field(default_factory=dict)
+    heavy_tail_diagnostics: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -259,6 +319,7 @@ class ReasoningAudit:
             "triggered_failure_modes": list(self.triggered_failure_modes),
             "notes": list(self.notes),
             "graveyard_summary": dict(self.graveyard_summary),
+            "heavy_tail_diagnostics": dict(self.heavy_tail_diagnostics),
         }
 
 
@@ -382,6 +443,34 @@ class ReasoningHelperAdviser:
         if pool_probs is not None or pool_unc is not None:
             _flag("F47", "Active query pool available; select maximum-entropy (~50/50) observations rather than saturated tests.")
 
+        # 7b. F44 Heavy-tail / outlier regime detection -> auto-recommend heavy-tail hardening!
+        ht_diag: Dict[str, Any] = {"heavy_tail": False}
+        for key in ("X_train", "prior_cloud", "residuals", "pillar_preds"):
+            if context.get(key) is not None:
+                d_ht = detect_heavy_tails(context[key])
+                if d_ht["heavy_tail"]:
+                    ht_diag = {**d_ht, "source": key}
+                    break
+        if not ht_diag["heavy_tail"]:
+            mz_ctx = float(context.get("max_abs_z", 0.0) or 0.0)
+            kt_ctx = float(context.get("excess_kurtosis", 0.0) or 0.0)
+            qm_ctx = float(context.get("q99_to_mad_ratio", 0.0) or 0.0)
+            if mz_ctx > 5.5 or kt_ctx > 6.0 or qm_ctx > 6.0:
+                ht_diag = {
+                    "heavy_tail": True,
+                    "source": "context_stats",
+                    "max_abs_z_rob": mz_ctx,
+                    "max_excess_kurtosis": kt_ctx,
+                    "max_q99_mad": qm_ctx,
+                }
+        if ht_diag.get("heavy_tail"):
+            _flag(
+                "F44",
+                f"Heavy-tail regime detected in {ht_diag.get('source', 'data')} "
+                f"(max|z|={ht_diag.get('max_abs_z_rob', 0):.1f}, kurt={ht_diag.get('max_excess_kurtosis', 0):.1f}); "
+                "adopt heavy-tail hardening (tail_damp_mad=4.0, robust_delta=1.5, robust_rank=True, student_t_nu=5.0, max_q99_degradation=0.10).",
+            )
+
         # 8. F12: Graveyard visibility summary
         graveyard = {
             "n_active": len(active_ids),
@@ -410,7 +499,7 @@ class ReasoningHelperAdviser:
 
         layer_priority = (
             "higher_avoid_fp"
-            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F45", "F31")))
+            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F44", "F45", "F31")))
             else "lower_avoid_fn"
         )
 
@@ -421,6 +510,7 @@ class ReasoningHelperAdviser:
             triggered_failure_modes=triggered,
             notes=notes,
             graveyard_summary=graveyard,
+            heavy_tail_diagnostics=ht_diag,
         )
 
     def _select_f47_max_entropy_indices(self, context: Dict[str, Any]) -> List[int]:
@@ -505,6 +595,25 @@ class ReasoningHelperAdviser:
                 )
             )
             category = "request_evidence"
+
+        # Priority 2b — F44 Heavy-tail auto-hardening strategy recommendation
+        if "F44" in audit.triggered_failure_modes:
+            ht_params: Dict[str, Any] = {
+                "tail_damp_mad": 4.0,
+                "robust_delta": 1.5,
+                "robust_rank": True,
+                "student_t_nu": 5.0,
+                "max_q99_degradation": 0.10,
+            }
+            actions.append(
+                AdviceAction(
+                    action_type="update_strategy",
+                    params=ht_params,
+                    description="F44: heavy-tail regime detected -> enable asinh tail damping, Huber-IRLS, winsorized-rank decoys, Student-t MDL, and q99 veto.",
+                )
+            )
+            if category == "request_evidence" and len(actions) == 1:
+                category = "adjust_strategy"
 
         # Priority 3 — F47 Information Wall / maximum-entropy ~50/50 active queries
         if "F47" in audit.triggered_failure_modes and (not actions or audit.f43_wall_class == "information_wall"):
@@ -596,5 +705,6 @@ __all__ = [
     "ReasoningAudit",
     "ReasoningHelperAdviser",
     "assess_maturity_policy",
+    "detect_heavy_tails",
     "load_reasoning_helper_docs",
 ]
