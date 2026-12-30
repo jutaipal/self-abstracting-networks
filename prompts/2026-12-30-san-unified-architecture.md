@@ -405,3 +405,23 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `c463d67` (tag `hasa-v0.3.2`: added opt-in GIGO & false-theorem skepticism parameters across H-ASA with 100% backward-compatible defaults: `eki_resistance_bits`, `maintain_prior_independent_shadow`, `enable_active_doubt`, and `max_worst_group_regret_vs_shadow` on `MissionSpec`/`Tier0Gatekeeper`/`HASAOrchestrator`; `prior_resistance`, `enable_active_doubt`, `max_worst_group_regret`, and `groups_confirm` on `AdaptiveExplorationController`; `assumed_prior_resistance` and `update_source_trust` on `ExperimentalDirectionHead`; bumped `HASA_VERSION` to `0.3.2`; added 3 GIGO falsification tests covering IID-correlated subgroup-poisoning false theorems, anchored EKI leave-one-out eviction, and miscalibrated assumed-prior trust decay; 57/57 tests green)
+
+32. `2026-12-30T15:31:27Z`
+> should we default these patches?
+>
+> Summary of the 6 Opt-In Patches (Full Code in HASA_AND_LAYERCAKE_HEAVY_TAIL_FIXES.md)
+> san/hasa/specialists.py (FormulationSpecialist.reformulate): Add link_mode="bounded_odd" using [1, pn, tanh(0.5*pn), asinh(pn)] shrunk toward the identity link via Huber-IRLS with monotonicity check (replaces unbounded pn³).
+> san/hasa/gates.py (fit_convex_or_contrast_fusion): Add tail_damp_mad, groups_screen, robust_delta, and anchor_mean — soft-damping pillar excursions via asinh, centering within each cluster before Huber-IRLS, and anchoring the intercept to pillar 0's mean instead of a skewed small-cluster val_screen mean.
+> san/hasa/specialists.py (ParetoParentConsolidator.consolidate_and_ablate): Add groups_screen so 2-fold LOO CV splits across groups/clusters instead of row parity (arange % 2).
+> san/hasa/specialists.py (MatchedDecoyRepresentationSpecialist.probe_catalogue): Add robust_rank=True + groups_screen for winsorized-rank + within-group block permutation decoys.
+> san/hasa/gates.py (Tier0Gatekeeper / MissionSpec): Add optional max_q99_degradation tail-inflation veto and student_t_nu Student-t residual code length.
+> autoseed_graph/layer_cake.py (_eval_rep_spec): Add optional nl_cap=3.5 smooth tanh saturation strictly inside polynomial/radial branches (quad_diag, bilinear_pair, radial_norm, quad_subspace), keeping linear/PC features exact.
+
+33. `2026-12-30T15:34:55Z`
+> OK default safe ones, give advice for heavy tailed, so that it will be automatically adopted. implement in autoseed graph also if it is a clear bug.
+>
+> is the option to default good way to fix? but we should remove options that are just bug-fixes then
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `self-abstracting-networks` (`h-asa-recursive-director`): `be6893c` (Defaulted pure bug-fixes directly with no broken-legacy toggles: bounded monotone odd link in `FormulationSpecialist.reformulate`, group-disjoint 2-fold CV in `ParetoParentConsolidator.consolidate_and_ablate`, within-group block permutation in `MatchedDecoyRepresentationSpecialist.probe_catalogue`, and wired `task.groups_screen` across `san/hasa/recursive_runner.py`. Kept genuine statistical policy knobs opt-in (`tail_damp_mad`, `groups_screen`, `robust_delta`, `anchor_mean` on `fit_convex_or_contrast_fusion`; `robust_rank` on `probe_catalogue`; `max_q99_degradation` & `student_t_nu` on `MissionSpec`/`Tier0Gatekeeper`) while adding `detect_heavy_tails()` and `F44` automatic heavy-tail advice in `ReasoningHelperAdviser` (`san/advisers/reasoning_helper.py`) so heavy-tail hardening is automatically recommended when covariates/residuals are heavy-tailed; 45/45 tests green.)
+  - `jutaipal/autoseed_graph` (`main`): `7db2bc2` (Fixed OOD heavy-tail quadratic/bilinear blowup directly in `autoseed_graph/layer_cake.py` with no broken-polynomial toggle: added $C^1$-smooth piecewise identity-then-tanh saturation `_soft_saturate_poly` with training-only tail calibration `_infer_poly_saturation_params` strictly inside polynomial/radial/interaction branches and Hessian candidate scoring while leaving linear/PC/step/gate features exact; added `test_layer_cake_heavy_tail_no_quadratic_blowup`; 42/42 pytest tests + `check_dyadic.py` ALL OK.)
