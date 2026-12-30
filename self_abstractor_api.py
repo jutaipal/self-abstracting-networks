@@ -30,24 +30,25 @@ from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Tuple
 
 import numpy as np
 
-from adversarial_self_abstractor.feature_keeper import (
-    PerLayerAutoAbstractionGate,
-    compress_feature_hypersphere,
-    hypersphere_denoise_1edit,
-    measure_positional_coupling,
-)
-from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor, kraft_warp_margin_bits
-from self_abstractor_theory_primitives import (
-    CoveringNetKraftGate,
-    SpectralRLCTPhaseSwitch,
-    UniversalVilleSwitch,
-    conformal_hypersphere_denoise,
-)
+from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor
 from adversarial_self_extraction.core.interfaces import DomainAdapter, GenerativeModel, Rule
-from adversarial_self_extraction.core.lifecycle import (
+from san.guards import (
+    CoveringNetKraftGate,
+    PerLayerAutoAbstractionGate,
+    SpectralRLCTPhaseSwitch,
+    UniversalVilleShiftGate,
+    UniversalVilleSwitch,
+    ZeroLabelCollisionRouter,
+    compress_feature_hypersphere,
+    conformal_hypersphere_denoise,
+    crystal_fluid_mdl_gate as _eval_crystal_fluid_gate,
     effective_candidate_rank,
+    estimate_spectral_deff,
+    hypersphere_denoise_1edit,
     kraft_residual_selection_bits,
     kraft_selection_bits,
+    kraft_warp_margin_bits,
+    measure_positional_coupling,
 )
 from adversarial_self_extraction.core.priors import (
     MAX_SAFE_WARP,
@@ -411,73 +412,6 @@ def _encode_sequence_corpus(
     return tr, va, len(tok_names), [str(t) for t in tok_names]
 
 
-def _eval_crystal_fluid_gate(
-    crystal_val: np.ndarray,
-    fluid_val: np.ndarray,
-    y_val: np.ndarray,
-    switch_overhead_bits: float = 1.0,
-    alpha_grid: Sequence[float] = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0),
-) -> Dict[str, Any]:
-    """1-bit Val-MDL Crystal vs. Crystal+Fluid switch (plus 4-bit quantized alpha = 5-bit header).
-
-    Uses `autoseed_graph.crystal_fluid_mdl_gate` directly for binary labels when available, and
-    the exact Gaussian Val-MDL analog (N/2 * log2(MSE_crystal / MSE_blend) - 5.0 bits) for regression.
-    """
-    c = np.asarray(crystal_val, dtype=np.float64).ravel()
-    f = np.asarray(fluid_val, dtype=np.float64).ravel()
-    y = np.asarray(y_val, dtype=np.float64).ravel()
-    uniq = np.unique(y)
-    is_binary = len(uniq) <= 2 and all(float(u) in (0.0, 1.0) for u in uniq)
-
-    if is_binary:
-        try:
-            from autoseed_graph import crystal_fluid_mdl_gate
-            return dict(crystal_fluid_mdl_gate(c, f, y, switch_overhead_bits=switch_overhead_bits, alpha_grid=alpha_grid))
-        except Exception:
-            pass
-        def _bin_nll_bits(lg: np.ndarray) -> float:
-            return float(np.sum(np.logaddexp(0.0, lg) - y * lg)) / math.log(2.0)
-        crys_bits = _bin_nll_bits(c)
-        best_bits, best_alpha = crys_bits, 0.0
-        for a in alpha_grid:
-            b = _bin_nll_bits((1.0 - float(a)) * c + float(a) * f)
-            if b < best_bits:
-                best_bits, best_alpha = b, float(a)
-        alpha_bits = math.ceil(math.log2(max(2, len(alpha_grid))))
-        net_gain = (crys_bits - best_bits) - (switch_overhead_bits + alpha_bits)
-        use_fluid = bool(net_gain > 0.0 and best_alpha > 0.0)
-        return dict(
-            task="binary",
-            use_fluid=use_fluid,
-            alpha=best_alpha if use_fluid else 0.0,
-            crystal_val_bits=round(crys_bits, 2),
-            blend_val_bits=round(best_bits, 2),
-            net_val_mdl_gain_bits=round(net_gain, 2),
-        )
-
-    # Exact Gaussian Val-MDL gate with identical 1-bit switch + 4-bit quantized alpha header
-    N = max(1, len(y))
-    mse_crys = max(float(np.mean((y - c) ** 2)), 1e-12)
-    best_mse, best_alpha = mse_crys, 0.0
-    for a in alpha_grid:
-        blend = (1.0 - float(a)) * c + float(a) * f
-        mse_b = max(float(np.mean((y - blend) ** 2)), 1e-12)
-        if mse_b < best_mse:
-            best_mse, best_alpha = mse_b, float(a)
-    alpha_bits = math.ceil(math.log2(max(2, len(alpha_grid))))
-    raw_gain_bits = 0.5 * float(N) * math.log2(mse_crys / best_mse)
-    net_gain = raw_gain_bits - (switch_overhead_bits + alpha_bits)
-    use_fluid = bool(net_gain > 0.0 and best_alpha > 0.0)
-    return dict(
-        task="regression",
-        use_fluid=use_fluid,
-        alpha=best_alpha if use_fluid else 0.0,
-        crystal_val_mse=round(mse_crys, 6),
-        blend_val_mse=round(best_mse, 6),
-        net_val_mdl_gain_bits=round(net_gain, 2),
-    )
-
-
 def _run_generative_feature_keeper(
     *,
     train_samples: Sequence[Any],
@@ -690,268 +624,6 @@ def _run_generative_feature_keeper(
         metrics["individuality_surprisal"] = round(float(np.mean(ind_vals)), 4)
         backend["rebuilt_samples"] = reb_seqs
     return rules, metrics, backend, len(cfk.history)
-
-
-class ZeroLabelCollisionRouter:
-    """Domain-agnostic zero-label inference-time collision router (Wall 4 + Law 3).
-
-    Routes inputs between a fast Tier-0 Crystal and a heavy Tier-1 solver using ONLY
-    label-free geometric collision signals:
-      1. Law 3 symmetric feature clash:
-             S_clash(x) = sum_j |c_j(x)| - |sum_j c_j(x)| = 2 * min(C_+(x), C_-(x)),
-         which vanishes whenever all active feature contributions agree in sign and
-         spikes whenever strong positive and negative rules collide.
-      2. Unsupervised SignedAutoseed forbidden-context crater surprise:
-             S_crater(x) = max/mean -log2 P_train(tok | ctx) over rare/zero-count n-grams.
-      3. Tier-0 predictive entropy (bits) or uncertainty proxy.
-
-    Thresholds are calibrated strictly on clean validation inputs (zero labels!) via a
-    finite-sample conformal quantile so null abstention on clean inputs stays <= alpha.
-    """
-
-    def __init__(self, ngram_n: int = 3, smooth: float = 0.5) -> None:
-        self.ngram_n = max(1, int(ngram_n))
-        self.smooth = float(smooth)
-        self.ngram_counts_: Dict[Tuple[Any, ...], int] = {}
-        self.ctx_counts_: Dict[Tuple[Any, ...], int] = {}
-        self.vocab_size_: int = 1
-        self.signal_stats_: Dict[str, Tuple[float, float]] = {}
-        self.signal_weights_: Dict[str, float] = {}
-        self.threshold_: Optional[float] = None
-        self.alpha_: float = 0.05
-
-    @staticmethod
-    def score_clash(feature_contribs: Any) -> np.ndarray:
-        """Exact Law 3 symmetric clash score: sum(|c_j|) - |sum(c_j)| == 2*min(C_+, C_-)."""
-        c = np.asarray(feature_contribs, dtype=np.float64)
-        if c.ndim == 1:
-            c = c[None, :]
-        return np.sum(np.abs(c), axis=-1) - np.abs(np.sum(c, axis=-1))
-
-    @staticmethod
-    def score_predictive_entropy(probs: Any) -> np.ndarray:
-        """Shannon entropy in bits for binary (N,) or multiclass (N, C) probabilities."""
-        p = np.asarray(probs, dtype=np.float64)
-        if p.ndim == 1:
-            p1 = np.clip(p, 1e-12, 1.0 - 1e-12)
-            p0 = 1.0 - p1
-            return -(p1 * np.log2(p1) + p0 * np.log2(p0))
-        pc = np.clip(p, 1e-12, 1.0)
-        pc = pc / np.maximum(np.sum(pc, axis=-1, keepdims=True), 1e-12)
-        return -np.sum(pc * np.log2(pc), axis=-1)
-
-    def fit_ngrams(self, train_sequences: Sequence[Sequence[Any]]) -> "ZeroLabelCollisionRouter":
-        """Fit unsupervised n-gram context counts on clean training sequences (zero labels)."""
-        n = self.ngram_n
-        ng: Dict[Tuple[Any, ...], int] = {}
-        cc: Dict[Tuple[Any, ...], int] = {}
-        vocab = set()
-        for seq in train_sequences:
-            s = list(seq)
-            vocab.update(s)
-            if len(s) < n:
-                continue
-            for i in range(len(s) - n + 1):
-                gram = tuple(s[i : i + n])
-                ctx = gram[:-1]
-                ng[gram] = ng.get(gram, 0) + 1
-                cc[ctx] = cc.get(ctx, 0) + 1
-        self.ngram_counts_ = ng
-        self.ctx_counts_ = cc
-        self.vocab_size_ = max(len(vocab), 2)
-        return self
-
-    def score_autoseed_crater(
-        self,
-        sequences: Sequence[Sequence[Any]],
-        agg: str = "max",
-    ) -> np.ndarray:
-        """Unsupervised negative-shoulder / forbidden-context crater surprise in bits."""
-        if not self.ngram_counts_:
-            raise RuntimeError("Call fit_ngrams(train_sequences) before score_autoseed_crater().")
-        n = self.ngram_n
-        v = float(self.vocab_size_)
-        sm = self.smooth
-        scores = np.zeros(len(sequences), dtype=np.float64)
-        for idx, seq in enumerate(sequences):
-            s = list(seq)
-            if len(s) < n:
-                scores[idx] = 0.0
-                continue
-            surprises = []
-            for i in range(len(s) - n + 1):
-                gram = tuple(s[i : i + n])
-                ctx = gram[:-1]
-                c_g = float(self.ngram_counts_.get(gram, 0))
-                c_ctx = float(self.ctx_counts_.get(ctx, 0))
-                p_hat = (c_g + sm) / (c_ctx + sm * v)
-                surprises.append(-math.log2(max(p_hat, 1e-12)))
-            if agg == "mean":
-                scores[idx] = float(np.mean(surprises))
-            elif agg == "sum":
-                scores[idx] = float(np.sum(surprises))
-            else:
-                scores[idx] = float(np.max(surprises))
-        return scores
-
-    def combine_signals(
-        self,
-        signals: Dict[str, Any],
-        weights: Optional[Dict[str, float]] = None,
-        fit_stats: bool = False,
-    ) -> np.ndarray:
-        """Standardize and linearly combine zero-label collision signals using calibration stats."""
-        if not signals:
-            raise ValueError("signals dict must be non-empty")
-        keys = list(signals.keys())
-        if fit_stats:
-            self.signal_stats_ = {}
-            self.signal_weights_ = dict(weights) if weights is not None else {k: 1.0 for k in keys}
-            for k in keys:
-                arr = np.asarray(signals[k], dtype=np.float64).ravel()
-                med = float(np.median(arr))
-                mad = float(np.median(np.abs(arr - med)))
-                scale = 1.4826 * mad if mad > 1e-9 else float(np.std(arr))
-                if scale < 1e-9:
-                    scale = 1.0
-                self.signal_stats_[k] = (med, scale)
-        w_map = weights if weights is not None else self.signal_weights_
-        out = None
-        for k in keys:
-            arr = np.asarray(signals[k], dtype=np.float64).ravel()
-            med, scale = self.signal_stats_.get(k, (0.0, 1.0))
-            z = (arr - med) / scale
-            w = float(w_map.get(k, 1.0))
-            out = w * z if out is None else out + w * z
-        assert out is not None
-        return out
-
-    def fit_calibration(self, clean_scores: Any, alpha: float = 0.05) -> float:
-        """Set finite-sample conformal abstention threshold on clean calibration scores (zero labels)."""
-        s = np.asarray(clean_scores, dtype=np.float64).ravel()
-        if len(s) == 0:
-            raise ValueError("clean_scores must be non-empty")
-        a = float(alpha)
-        if not (0.0 < a < 1.0):
-            raise ValueError(f"alpha must be in (0, 1), got {a}")
-        self.alpha_ = a
-        n = len(s)
-        # Finite-sample conformal quantile: ceil((n + 1) * (1 - alpha)) / n
-        q = min(1.0, math.ceil((n + 1) * (1.0 - a)) / float(n))
-        self.threshold_ = float(np.quantile(s, q, method="higher" if q < 1.0 else "linear"))
-        return self.threshold_
-
-    def route(self, scores: Any, budget: Optional[float] = None) -> np.ndarray:
-        """Return boolean escalation mask (True => escalate to Tier-1 solver)."""
-        s = np.asarray(scores, dtype=np.float64).ravel()
-        n = len(s)
-        if n == 0:
-            return np.zeros(0, dtype=bool)
-        if budget is not None:
-            b = float(budget)
-            if b <= 0.0:
-                return np.zeros(n, dtype=bool)
-            if b >= 1.0:
-                return np.ones(n, dtype=bool)
-            k = max(1, min(n, int(round(b * n))))
-            idx = np.argsort(s, kind="mergesort")[::-1][:k].copy()
-            mask = np.zeros(n, dtype=bool)
-            mask[idx] = True
-            return mask
-        if self.threshold_ is None:
-            raise RuntimeError("Call fit_calibration(clean_scores, alpha) or specify budget.")
-        return s > self.threshold_
-
-
-def estimate_spectral_deff(
-    X: Any,
-    tau2_over_sigma2: float = 1.0,
-) -> Dict[str, Any]:
-    """Exact anisotropic spectral effective dimension & Fluid log-det complexity (Wall 6).
-
-    For covariate matrix X (shape N x d) with sample covariance eigenvalues lambda_1..lambda_d
-    and prior SNR `r = tau^2 / sigma^2`:
-      - `spectral_d_eff`          = sum_j (r * lambda_j) / (1 + r * lambda_j) in [0, d]
-      - `spectral_logdet_bits`    = 0.5 * sum_j log2(1 + r * lambda_j)
-      - `isotropic_logdet_bits`   = 0.5 * d * log2(1 + r * mean(lambda))
-      - `anisotropy_savings_bits` = isotropic - spectral >= 0  (Schur-concavity!)
-    """
-    arr = np.asarray(X, dtype=np.float64)
-    if arr.ndim != 2 or arr.shape[0] < 2 or arr.shape[1] < 1:
-        raise ValueError(f"X must be 2D with N >= 2 and d >= 1, got shape {arr.shape}")
-    N, d = arr.shape
-    Xc = arr - np.mean(arr, axis=0, keepdims=True)
-    cov = (Xc.T @ Xc) / float(N)
-    eigs = np.maximum(np.linalg.eigvalsh(cov), 0.0)
-    r = max(1e-12, float(tau2_over_sigma2))
-    d_eff = float(np.sum((r * eigs) / (1.0 + r * eigs)))
-    spec_bits = float(0.5 * np.sum(np.log2(1.0 + r * eigs)))
-    mean_eig = float(np.mean(eigs))
-    iso_bits = float(0.5 * d * math.log2(1.0 + r * mean_eig))
-    return {
-        "nominal_d": int(d),
-        "spectral_d_eff": round(d_eff, 4),
-        "spectral_logdet_bits": round(spec_bits, 4),
-        "isotropic_logdet_bits": round(iso_bits, 4),
-        "anisotropy_savings_bits": round(max(0.0, iso_bits - spec_bits), 4),
-        "compression_ratio": round(d_eff / float(d), 4),
-    }
-
-
-class UniversalVilleShiftGate:
-    """Exact anytime-valid Universal Mixture Ville E-Process for online shift detection (Wall 2).
-
-    Combines a K-regime library martingale and a strictly causal shadow-TTT martingale:
-        M_t^univ = (1 - w) * M_t^{K-regime} + w * M_t^{causal-TTT},   E_{H_0}[M_t^univ] == 1.
-    By Ville's inequality, P_{H_0}(exists t >= 1: log2 M_t^univ >= log2(1 / alpha)) <= alpha
-    across an unbounded horizon with zero time union-bound penalty.
-    """
-
-    def __init__(self, alpha: float = 0.02, mix_weight: float = 0.5) -> None:
-        if not (0.0 < float(alpha) < 1.0):
-            raise ValueError(f"alpha must be in (0, 1), got {alpha}")
-        if not (0.0 <= float(mix_weight) <= 1.0):
-            raise ValueError(f"mix_weight must be in [0, 1], got {mix_weight}")
-        self.alpha = float(alpha)
-        self.mix_weight = float(mix_weight)
-        self.threshold_bits = float(math.log2(1.0 / self.alpha))
-        self.reset()
-
-    def reset(self) -> None:
-        self.t: int = 0
-        self.log2_m_regime: float = 0.0
-        self.log2_m_ttt: float = 0.0
-        self.triggered: bool = False
-        self.trigger_step: Optional[int] = None
-
-    @property
-    def log2_e_value(self) -> float:
-        w = self.mix_weight
-        if w <= 0.0:
-            return self.log2_m_regime
-        if w >= 1.0:
-            return self.log2_m_ttt
-        a = math.log(1.0 - w) + self.log2_m_regime * math.log(2.0)
-        b = math.log(w) + self.log2_m_ttt * math.log(2.0)
-        mx = max(a, b)
-        return float((mx + math.log(math.exp(a - mx) + math.exp(b - mx))) / math.log(2.0))
-
-    def update(self, log2_lr_regime: float, log2_lr_ttt: float = 0.0) -> Dict[str, Any]:
-        """Advance one strictly causal step with per-step log2 likelihood-ratio increments."""
-        self.t += 1
-        self.log2_m_regime += float(log2_lr_regime)
-        self.log2_m_ttt += float(log2_lr_ttt)
-        ev_bits = self.log2_e_value
-        if not self.triggered and ev_bits >= self.threshold_bits:
-            self.triggered = True
-            self.trigger_step = self.t
-        return {
-            "t": self.t,
-            "log2_e_value": round(ev_bits, 4),
-            "threshold_bits": round(self.threshold_bits, 4),
-            "triggered": self.triggered,
-            "trigger_step": self.trigger_step,
-        }
 
 
 def run_self_abstractor(
