@@ -1,0 +1,501 @@
+{
+  "part1_hardened_san_visionary": {
+    "outlier_hijack_pre_patch_cos": 0.1934,
+    "outlier_hijack_clean_cos": 0.0177,
+    "outlier_hijack_post_patch_cos": 0.0089,
+    "outlier_bulge_stability_cos": 0.9999,
+    "n_blues_modes": 3,
+    "opposing_shoulders_recovered": true,
+    "slab_horizon_unweighted": 2.1286,
+    "tube_horizon_hardened": 0.4854,
+    "slab_inflation_eliminated_ratio": 4.386,
+    "adviser_direction_fn_called": true,
+    "adviser_n_actions": 4,
+    "adviser_metadata": {
+      "source": "san.visionary.VisionaryAdviser",
+      "n_unexplored": 8,
+      "proposal_sources": [
+        "direction_fn",
+        "outward_bulge",
+        "outward_bulge",
+        "outward_bulge"
+      ]
+    }
+  },
+  "part2_hasa_horizon_director": {
+    "spotify_tradeoffs": [
+      {
+        "parent": "blues",
+        "gamma": 0.6973,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.027,
+        "sim_dir_best_child_cos": 0.326,
+        "unc_dir_best_child_cos": 0.284,
+        "antiprior_best_child_cos": 0.629
+      },
+      {
+        "parent": "rock-n-roll",
+        "gamma": 0.5327,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.432,
+        "sim_dir_best_child_cos": 0.41,
+        "unc_dir_best_child_cos": -0.432,
+        "antiprior_best_child_cos": -0.502
+      },
+      {
+        "parent": "hard-rock",
+        "gamma": 0.6634,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.12,
+        "sim_dir_best_child_cos": 0.36,
+        "unc_dir_best_child_cos": 0.334,
+        "antiprior_best_child_cos": 0.643
+      },
+      {
+        "parent": "heavy-metal",
+        "gamma": 0.8377,
+        "has_joint_win": true,
+        "cos_prior_unc": 0.403,
+        "sim_dir_best_child_cos": -0.097,
+        "unc_dir_best_child_cos": 0.019,
+        "antiprior_best_child_cos": 0.422
+      },
+      {
+        "parent": "garage",
+        "gamma": 0.7799,
+        "has_joint_win": true,
+        "cos_prior_unc": 0.217,
+        "sim_dir_best_child_cos": 0.802,
+        "unc_dir_best_child_cos": 0.366,
+        "antiprior_best_child_cos": -0.129
+      },
+      {
+        "parent": "punk-rock",
+        "gamma": 0.658,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.134,
+        "sim_dir_best_child_cos": 0.813,
+        "unc_dir_best_child_cos": 0.792,
+        "antiprior_best_child_cos": -0.015
+      },
+      {
+        "parent": "funk",
+        "gamma": 0.7486,
+        "has_joint_win": true,
+        "cos_prior_unc": 0.121,
+        "sim_dir_best_child_cos": 0.807,
+        "unc_dir_best_child_cos": 0.603,
+        "antiprior_best_child_cos": -0.189
+      },
+      {
+        "parent": "soul",
+        "gamma": 0.6171,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.238,
+        "sim_dir_best_child_cos": 0.635,
+        "unc_dir_best_child_cos": 0.034,
+        "antiprior_best_child_cos": -0.344
+      },
+      {
+        "parent": "disco",
+        "gamma": 0.689,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.051,
+        "sim_dir_best_child_cos": 0.901,
+        "unc_dir_best_child_cos": 0.716,
+        "antiprior_best_child_cos": 0.263
+      },
+      {
+        "parent": "chicago-house",
+        "gamma": 0.604,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.27,
+        "sim_dir_best_child_cos": 0.488,
+        "unc_dir_best_child_cos": -0.105,
+        "antiprior_best_child_cos": 0.278
+      },
+      {
+        "parent": "breakbeat",
+        "gamma": 0.6261,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.216,
+        "sim_dir_best_child_cos": 0.531,
+        "unc_dir_best_child_cos": 0.095,
+        "antiprior_best_child_cos": 0.072
+      },
+      {
+        "parent": "synth-pop",
+        "gamma": 0.6572,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.136,
+        "sim_dir_best_child_cos": 0.562,
+        "unc_dir_best_child_cos": 0.582,
+        "antiprior_best_child_cos": -0.112
+      },
+      {
+        "parent": "reggae",
+        "gamma": 0.6299,
+        "has_joint_win": true,
+        "cos_prior_unc": -0.206,
+        "sim_dir_best_child_cos": 0.531,
+        "unc_dir_best_child_cos": 0.114,
+        "antiprior_best_child_cos": 0.563
+      }
+    ],
+    "symbolic_56d_tradeoffs": [
+      {
+        "domain": "Classical",
+        "gamma": 0.2456,
+        "has_joint_win": true,
+        "cos_sell_vs_road": -0.879,
+        "cos_road_vs_true_innov": 0.649,
+        "cos_sell_vs_true_innov": -0.782,
+        "advice": "Off-Pareto (\u03b3=0.2456 > 0): NO genuine tradeoff yet. Move along `simultaneous_direction` to increase BOTH prior-aligned value (+0.2456) AND uncertainty exploration (+0.2456)."
+      },
+      {
+        "domain": "Jazz",
+        "gamma": 0.3564,
+        "has_joint_win": true,
+        "cos_sell_vs_road": -0.746,
+        "cos_road_vs_true_innov": 0.635,
+        "cos_sell_vs_true_innov": -0.873,
+        "advice": "Off-Pareto (\u03b3=0.3564 > 0): NO genuine tradeoff yet. Move along `simultaneous_direction` to increase BOTH prior-aligned value (+0.3564) AND uncertainty exploration (+0.3564)."
+      },
+      {
+        "domain": "RockMetal",
+        "gamma": 0.2887,
+        "has_joint_win": true,
+        "cos_sell_vs_road": -0.833,
+        "cos_road_vs_true_innov": 0.39,
+        "cos_sell_vs_true_innov": -0.539,
+        "advice": "Off-Pareto (\u03b3=0.2887 > 0): NO genuine tradeoff yet. Move along `simultaneous_direction` to increase BOTH prior-aligned value (+0.2887) AND uncertainty exploration (+0.2887)."
+      }
+    ],
+    "weitzman_52_summary": {
+      "top1_living_weitzman": "11/13",
+      "top1_living_ev": "9/13",
+      "top1_living_random_pct": 65.38,
+      "mean_cost_weitzman": 1.006,
+      "mean_cost_ev": 1.098,
+      "mean_cost_random": 1.271,
+      "cost_savings_vs_random_pct": 20.88,
+      "auc_weitzman": 0.5212,
+      "p_weitzman": 0.809997638577495,
+      "auc_single_shot_ev": 0.5033,
+      "auc_cheap_probe": 0.5425
+    },
+    "per_parent_rankings": [
+      {
+        "parent": "blues",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.5,
+        "cost_to_first_living_weitzman": 0.9,
+        "cost_to_first_living_ev": 0.9,
+        "cost_to_first_living_random": 1.478,
+        "top_weitzman_name": "blues__sh3",
+        "top_weitzman_z": 9.618,
+        "top_weitzman_warp_lam": 0.359081681604665
+      },
+      {
+        "parent": "rock-n-roll",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.75,
+        "cost_to_first_living_weitzman": 1.055,
+        "cost_to_first_living_ev": 0.728,
+        "cost_to_first_living_random": 1.104,
+        "top_weitzman_name": "rock-n-roll__sh3",
+        "top_weitzman_z": 5.13,
+        "top_weitzman_warp_lam": 0.3299315031931782
+      },
+      {
+        "parent": "hard-rock",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.5,
+        "cost_to_first_living_weitzman": 1.076,
+        "cost_to_first_living_ev": 1.076,
+        "cost_to_first_living_random": 1.541,
+        "top_weitzman_name": "hard-rock__sh4",
+        "top_weitzman_z": 7.865,
+        "top_weitzman_warp_lam": 0.3669593034256256
+      },
+      {
+        "parent": "heavy-metal",
+        "weitzman_top1_living": false,
+        "ev_top1_living": false,
+        "random_top1_living_prob": 0.25,
+        "cost_to_first_living_weitzman": 2.082,
+        "cost_to_first_living_ev": 2.082,
+        "cost_to_first_living_random": 1.946,
+        "top_weitzman_name": "heavy-metal__sh3",
+        "top_weitzman_z": 14.8,
+        "top_weitzman_warp_lam": 0.29926182861619777
+      },
+      {
+        "parent": "garage",
+        "weitzman_top1_living": true,
+        "ev_top1_living": false,
+        "random_top1_living_prob": 0.5,
+        "cost_to_first_living_weitzman": 0.779,
+        "cost_to_first_living_ev": 1.32,
+        "cost_to_first_living_random": 1.232,
+        "top_weitzman_name": "garage__sh3",
+        "top_weitzman_z": 8.175,
+        "top_weitzman_warp_lam": 0.3142886179025048
+      },
+      {
+        "parent": "punk-rock",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.75,
+        "cost_to_first_living_weitzman": 1.235,
+        "cost_to_first_living_ev": 1.235,
+        "cost_to_first_living_random": 1.4,
+        "top_weitzman_name": "punk-rock__sh2",
+        "top_weitzman_z": 6.56,
+        "top_weitzman_warp_lam": 0.3098903522350181
+      },
+      {
+        "parent": "funk",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 1.0,
+        "cost_to_first_living_weitzman": 0.535,
+        "cost_to_first_living_ev": 0.535,
+        "cost_to_first_living_random": 0.613,
+        "top_weitzman_name": "funk__sh4",
+        "top_weitzman_z": 8.628,
+        "top_weitzman_warp_lam": 0.31962424552556323
+      },
+      {
+        "parent": "soul",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 1.0,
+        "cost_to_first_living_weitzman": 0.929,
+        "cost_to_first_living_ev": 0.929,
+        "cost_to_first_living_random": 0.953,
+        "top_weitzman_name": "soul__sh2",
+        "top_weitzman_z": 5.897,
+        "top_weitzman_warp_lam": 0.4063266654050525
+      },
+      {
+        "parent": "disco",
+        "weitzman_top1_living": false,
+        "ev_top1_living": false,
+        "random_top1_living_prob": 0.25,
+        "cost_to_first_living_weitzman": 1.733,
+        "cost_to_first_living_ev": 1.733,
+        "cost_to_first_living_random": 2.078,
+        "top_weitzman_name": "disco__sh4",
+        "top_weitzman_z": 8.275,
+        "top_weitzman_warp_lam": 0.4112544669361486
+      },
+      {
+        "parent": "chicago-house",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 1.0,
+        "cost_to_first_living_weitzman": 0.624,
+        "cost_to_first_living_ev": 0.624,
+        "cost_to_first_living_random": 0.743,
+        "top_weitzman_name": "chicago-house__sh4",
+        "top_weitzman_z": 6.613,
+        "top_weitzman_warp_lam": 0.36674435344791495
+      },
+      {
+        "parent": "breakbeat",
+        "weitzman_top1_living": true,
+        "ev_top1_living": false,
+        "random_top1_living_prob": 0.75,
+        "cost_to_first_living_weitzman": 0.712,
+        "cost_to_first_living_ev": 1.695,
+        "cost_to_first_living_random": 1.038,
+        "top_weitzman_name": "breakbeat__sh0",
+        "top_weitzman_z": 9.788,
+        "top_weitzman_warp_lam": 0.31676416933077917
+      },
+      {
+        "parent": "synth-pop",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.75,
+        "cost_to_first_living_weitzman": 0.752,
+        "cost_to_first_living_ev": 0.752,
+        "cost_to_first_living_random": 1.08,
+        "top_weitzman_name": "synth-pop__sh4",
+        "top_weitzman_z": 6.908,
+        "top_weitzman_warp_lam": 0.3413404444131116
+      },
+      {
+        "parent": "reggae",
+        "weitzman_top1_living": true,
+        "ev_top1_living": true,
+        "random_top1_living_prob": 0.5,
+        "cost_to_first_living_weitzman": 0.662,
+        "cost_to_first_living_ev": 0.662,
+        "cost_to_first_living_random": 1.318,
+        "top_weitzman_name": "reggae__sh0",
+        "top_weitzman_z": 8.74,
+        "top_weitzman_warp_lam": 0.3219142265380867
+      }
+    ]
+  },
+  "part3_live_hasa_orchestrator_56d_music": {
+    "split_sizes": {
+      "train": 341,
+      "val_screen": 124,
+      "val_confirm": 155
+    },
+    "champion_name": "ParallelEKI_ContrastRidge_c2",
+    "champion_role": "2B_parallel_eki_scout",
+    "champion_confirm_auc": 0.8881,
+    "champion_confirm_r2": 0.4421,
+    "best_crystal_asa_auc": 0.5,
+    "best_fluid_eki_auc": 0.8881,
+    "monolithic_56d_ridge_auc": 0.9072,
+    "monolithic_56d_ridge_r2": 0.4626,
+    "pillar_confirm_aucs": {
+      "HarmonyChromatic_EKI": 0.8365,
+      "RhythmSilence_EKI": 0.8173,
+      "MelodyGrammar_EKI": 0.8475
+    },
+    "directives": [
+      {
+        "cycle": 1,
+        "worker": "2A_symbolic_asa",
+        "rationale": "Within-pillar critic r_BB=1.0000 >= 0.0500 (or initial Crystal bootstrap): dispatch 2A Inner Symbolic ASA loop (Lean Thm 9).",
+        "phase": "bootstrap"
+      },
+      {
+        "cycle": 2,
+        "worker": "2B_parallel_eki_scout",
+        "rationale": "Representation ceiling detected (r_BB=0.0541 < 0.0350, confirm R^2=0.0000) with 3 unused external EKI pillars: dispatch 2B Parallel EKI Scout (Lean Thms 3, 4, 6, 7).",
+        "phase": "bootstrap"
+      },
+      {
+        "cycle": 3,
+        "worker": "2A_symbolic_asa",
+        "rationale": "Within-pillar critic r_BB=0.0541 >= 0.0500 (or initial Crystal bootstrap): dispatch 2A Inner Symbolic ASA loop (Lean Thm 9).",
+        "phase": "bootstrap"
+      },
+      {
+        "cycle": 4,
+        "worker": "2D_visionary_audit",
+        "rationale": "Stalled with residual headroom (stall_streak=1, confirm R^2=0.4421): dispatch 2D Visionary Escape & Red-Team.",
+        "phase": "bootstrap"
+      },
+      {
+        "cycle": 5,
+        "worker": "stop_converged",
+        "rationale": "H-ASA converged cleanly: all EKI pillars audited, stalled (2 cycles)",
+        "phase": "bootstrap"
+      }
+    ],
+    "n_evaluations": 8,
+    "n_accepted": 1,
+    "n_orth_audits": 3,
+    "n_f31_echoes_blocked": 0,
+    "stop_reason": "H-ASA converged cleanly: all EKI pillars audited, stalled (2 cycles)",
+    "evaluations": [
+      {
+        "name": "Crystal_SAN_ASA_c1",
+        "role": "2A_symbolic_asa",
+        "accepted": false,
+        "confirm_mse": 0.98869,
+        "confirm_r2": -0.0038,
+        "net_mdl_gain_bits": -13.225,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-13.22b <= 0.00b; raw=-0.41b, sel=12.81b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "ParallelEKI_ContrastRidge_c2",
+        "role": "2B_parallel_eki_scout",
+        "accepted": true,
+        "confirm_mse": 0.54955,
+        "confirm_r2": 0.4421,
+        "net_mdl_gain_bits": 23.023,
+        "overfit_verdict": "caution",
+        "rejection_reasons": []
+      },
+      {
+        "name": "ParallelEKI_Convex_c2",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mse": 0.55679,
+        "confirm_r2": 0.4347,
+        "net_mdl_gain_bits": -12.691,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-12.69b <= 0.00b; raw=-1.46b, sel=11.23b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "EKI_HarmonyChromatic_EKI",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mse": 0.81564,
+        "confirm_r2": 0.1719,
+        "net_mdl_gain_bits": -55.378,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-55.38b <= 0.00b; raw=-44.15b, sel=11.23b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "EKI_RhythmSilence_EKI",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mse": 0.75407,
+        "confirm_r2": 0.2344,
+        "net_mdl_gain_bits": -47.188,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-47.19b <= 0.00b; raw=-35.37b, sel=11.81b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "EKI_MelodyGrammar_EKI",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mse": 0.78797,
+        "confirm_r2": 0.2,
+        "net_mdl_gain_bits": -52.59,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-52.59b <= 0.00b; raw=-40.29b, sel=12.30b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "Crystal_SAN_ASA_c3",
+        "role": "2A_symbolic_asa",
+        "accepted": false,
+        "confirm_mse": 0.98869,
+        "confirm_r2": -0.0038,
+        "net_mdl_gain_bits": -76.792,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-76.79b <= 0.00b; raw=-65.66b, sel=11.13b, struct=0.00b)"
+        ]
+      },
+      {
+        "name": "VisionaryEscape_c4",
+        "role": "2D_visionary_audit",
+        "accepted": false,
+        "confirm_mse": 0.98869,
+        "confirm_r2": -0.0038,
+        "net_mdl_gain_bits": -77.155,
+        "overfit_verdict": "caution",
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-77.16b <= 0.00b; raw=-65.66b, sel=11.49b, struct=0.00b)"
+        ]
+      }
+    ]
+  },
+  "elapsed_sec": 60.05,
+  "figure_path": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage24a_hasa_horizon_director/stage24a_hasa_horizon_director.png"
+}

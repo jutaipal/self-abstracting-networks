@@ -1,0 +1,311 @@
+{
+  "part1_vision_68_v018": {
+    "loso_cv": {
+      "ZeroShot_J1_plus_J2": {
+        "spearman": 0.4636,
+        "p_value": 6.841330466098285e-05,
+        "auc_vis": 0.8254,
+        "auc_not_slop": 0.7072,
+        "mean_feats": 18.0
+      },
+      "Monolithic_18D_Ridge": {
+        "spearman": 0.4146,
+        "p_value": 0.0004402511143276695,
+        "auc_vis": 0.7513,
+        "auc_not_slop": 0.7386,
+        "mean_feats": 18.0
+      },
+      "LC_v018_Gauss_ProposeRep": {
+        "spearman": 0.0274,
+        "p_value": 0.8242906542061578,
+        "auc_vis": 0.4603,
+        "auc_not_slop": 0.4959,
+        "mean_feats": 0.33
+      },
+      "LC_v018_Gauss_SoftFloor": {
+        "spearman": 0.4068,
+        "p_value": 0.0005769200536326358,
+        "auc_vis": 0.7328,
+        "auc_not_slop": 0.7234,
+        "mean_feats": 17.67
+      },
+      "LC_v018_Bin_ProposeRep": {
+        "spearman": -0.1319,
+        "p_value": 0.2837681755013776,
+        "auc_vis": 0.3545,
+        "auc_not_slop": 0.3886,
+        "mean_feats": 0.0
+      },
+      "LC_v018_Bin_SoftFloor": {
+        "spearman": 0.0949,
+        "p_value": 0.44154053610395094,
+        "auc_vis": 0.4716,
+        "auc_not_slop": 0.498,
+        "mean_feats": 5.67
+      },
+      "LC_v018_Multiclass_3Strata": {
+        "spearman": -0.1004,
+        "p_value": 0.41511837401422824,
+        "auc_vis": 0.369,
+        "auc_not_slop": 0.3855,
+        "mean_feats": 0.33
+      }
+    },
+    "multiclass_3strata_macro_f1": 0.2224,
+    "full_68_gauss_laws": [
+      [
+        "ur_taboo",
+        0.042
+      ]
+    ],
+    "full_68_gauss_proposed": [],
+    "loso_proposed_gauss": [],
+    "loso_proposed_bin": []
+  },
+  "part2_music_56d_v018": {
+    "cv5_results": {
+      "LC_v018_Bin_Linear_Conf": {
+        "overall_auc": 0.4935,
+        "within_domain_mean_auc": 0.4935,
+        "per_domain": {
+          "Classical": 0.4967,
+          "Jazz": 0.4953,
+          "RockMetal": 0.4883
+        },
+        "mean_feats": 0.0
+      },
+      "LC_v018_Bin_ProposeRep_Conf": {
+        "overall_auc": 0.79,
+        "within_domain_mean_auc": 0.795,
+        "per_domain": {
+          "Classical": 0.6978,
+          "Jazz": 0.8605,
+          "RockMetal": 0.8267
+        },
+        "mean_feats": 17.2
+      },
+      "LC_v018_Bin_SoftFloor_Conf": {
+        "overall_auc": 0.8843,
+        "within_domain_mean_auc": 0.8281,
+        "per_domain": {
+          "Classical": 0.8104,
+          "Jazz": 0.8902,
+          "RockMetal": 0.7838
+        },
+        "mean_feats": 56.0
+      },
+      "Monolithic_56D_L2": {
+        "overall_auc": 0.896,
+        "within_domain_mean_auc": 0.8542,
+        "per_domain": {
+          "Classical": 0.8518,
+          "Jazz": 0.8892,
+          "RockMetal": 0.8215
+        },
+        "mean_feats": 56.0
+      }
+    },
+    "multiclass_6epoch_acc": 0.7613,
+    "multiclass_6epoch_macro_f1": 0.5961,
+    "mean_proposed_reps_per_fold": 9.0,
+    "full_linear_laws": [
+      [
+        "chromatic_mass",
+        0.055
+      ],
+      [
+        "pc_6_Tritone",
+        0.051
+      ],
+      [
+        "ioi_cv",
+        0.041
+      ],
+      [
+        "pc_10_m7",
+        0.055
+      ],
+      [
+        "pitch_range",
+        0.058
+      ],
+      [
+        "tempo_proxy",
+        0.033
+      ],
+      [
+        "iv_M6",
+        -0.044
+      ],
+      [
+        "pc_7_P5",
+        -0.037
+      ]
+    ],
+    "full_nonlinear_proposed_laws": [
+      {
+        "kind": "pc_resid",
+        "support": [
+          "iv_mean_abs"
+        ],
+        "dof": 1,
+        "weight": -0.0459
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "iv_oct+"
+        ],
+        "dof": 1,
+        "weight": -0.0482
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "ioi_duple_frac"
+        ],
+        "dof": 1,
+        "weight": 0.0667
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "rare_bigram_frac"
+        ],
+        "dof": 1,
+        "weight": -0.0477
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "ioi_entropy"
+        ],
+        "dof": 1,
+        "weight": -0.0547
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "chromatic_mass"
+        ],
+        "dof": 1,
+        "weight": 0.0417
+      },
+      {
+        "kind": "pc_factor",
+        "support": [
+          "pc_0_Tonic",
+          "iv_uni",
+          "iv_oct+",
+          "iv_mean_abs",
+          "pitch_range",
+          "pitch_std",
+          "rare_bigram_frac",
+          "legato_duty",
+          "bass_lead_sep",
+          "harmonic_change"
+        ],
+        "dof": 1,
+        "weight": -0.1074
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "reg_low_frac"
+        ],
+        "dof": 1,
+        "weight": 0.0355
+      },
+      {
+        "kind": "quad_subspace",
+        "support": [
+          "pc_0_Tonic",
+          "iv_uni",
+          "reg_low_frac"
+        ],
+        "dof": 3,
+        "weight": 0.1354
+      },
+      {
+        "kind": "pc_resid",
+        "support": [
+          "iv_M2"
+        ],
+        "dof": 1,
+        "weight": 0.0553
+      },
+      {
+        "kind": "quad_subspace",
+        "support": [
+          "iv_m3",
+          "consonance_frac",
+          "bass_lead_sep",
+          "harmonic_change"
+        ],
+        "dof": 4,
+        "weight": -0.1753
+      }
+    ]
+  },
+  "part3_unified_v018_hasa_visionary_escape": {
+    "per_domain": [
+      {
+        "domain": "Classical",
+        "n_bulge_modes_found": 4,
+        "weitzman_top_warp_lambda": 0.5199666146891646,
+        "unified_accepted": true,
+        "unified_kraft_req_bits": 5.615,
+        "unified_gain_bits": 12.041,
+        "unified_dims": [
+          "pitch_range"
+        ],
+        "unified_cos_true_innov": 0.3032,
+        "short_gain_bits": 2.397,
+        "short_cos_true_innov": 0.2122,
+        "dense56_gain_bits": 11.954,
+        "dense56_cos_true_innov": 0.1005,
+        "naive_inv_gain_bits": 0.0,
+        "naive_inv_cos_true_innov": 0.1894
+      },
+      {
+        "domain": "Jazz",
+        "n_bulge_modes_found": 4,
+        "weitzman_top_warp_lambda": 0.6624903883597055,
+        "unified_accepted": true,
+        "unified_kraft_req_bits": 5.615,
+        "unified_gain_bits": 6.003,
+        "unified_dims": [
+          "pc_10_m7",
+          "ioi_cv"
+        ],
+        "unified_cos_true_innov": 0.2652,
+        "short_gain_bits": 2.971,
+        "short_cos_true_innov": 0.2001,
+        "dense56_gain_bits": 17.204,
+        "dense56_cos_true_innov": 0.1249,
+        "naive_inv_gain_bits": 0.0,
+        "naive_inv_cos_true_innov": 0.0
+      },
+      {
+        "domain": "RockMetal",
+        "n_bulge_modes_found": 4,
+        "weitzman_top_warp_lambda": 0.7547689233542084,
+        "unified_accepted": true,
+        "unified_kraft_req_bits": 5.615,
+        "unified_gain_bits": 6.934,
+        "unified_dims": [
+          "iv_m3"
+        ],
+        "unified_cos_true_innov": -0.0884,
+        "short_gain_bits": 2.088,
+        "short_cos_true_innov": 0.1755,
+        "dense56_gain_bits": 19.552,
+        "dense56_cos_true_innov": 0.229,
+        "naive_inv_gain_bits": 0.0,
+        "naive_inv_cos_true_innov": 0.0539
+      }
+    ]
+  },
+  "elapsed_sec": 151.77,
+  "figure_path": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage24b_layer_cake_v018_hasa_fusion/stage24b_layer_cake_v018_hasa_fusion.png"
+}
