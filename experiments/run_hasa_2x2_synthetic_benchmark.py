@@ -107,6 +107,9 @@ def make_synthetic_task(family: str, seed: int, *, tool_prefix: str) -> TaskBund
             y = 0.45 * s + 0.55 * s * np.abs(s) + 0.9 + noise
         elif family == "coupled_local_plus_ext":
             y = 0.7 * X[:, 0] + 1.45 * (X[:, 0] * X[:, 1]) + 1.35 * E[:, 0] + noise
+        elif family == "partial_X_plus_ext":
+            # Realistic partial-explanation regime: linear X explains ~35% variance AND external sources explain another ~45%!
+            y = 0.9 * X[:, 0] - 0.7 * X[:, 1] + 1.25 * E[:, 0] + 0.95 * E[:, 1] + noise
 
         # ---- FRESH UNSEEN TRANSFER TEST FAMILIES ----
         elif family == "unseen_local_xor":
@@ -159,6 +162,7 @@ def make_synthetic_task(family: str, seed: int, *, tool_prefix: str) -> TaskBund
         "pure_noise_stop": ("stop", None),
         "formulation_warp": ("formulation", None),
         "coupled_local_plus_ext": ("representation", [orig_names[0]]),
+        "partial_X_plus_ext": ("probe_decoy", [orig_names[0], orig_names[1]]),
         "unseen_local_xor": ("local_rules", None),
         "unseen_hidden_sign_Z": ("representation", [orig_names[0]]),
         "unseen_pure_noise_paired": ("stop", None),

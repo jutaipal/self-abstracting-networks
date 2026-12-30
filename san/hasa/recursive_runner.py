@@ -181,6 +181,7 @@ def run_policy_arm(
     hint_override_action: Optional[str] = None,
     hint_override_sources: Optional[List[str]] = None,
     collect_counterfactuals: bool = False,
+    normalize_by_target_std: bool = False,
     seed: int = 42,
 ) -> EpisodeOutcome:
     """Execute one budget-matched policy arm on `task` and score frozen output on locked `X_test`.
@@ -232,6 +233,7 @@ def run_policy_arm(
         gatekeeper._champion_struct_bits = init_prop.struct_bits
 
     base_te_mae, base_te_mse, *_ = _evaluate_frozen_on_test(task, init_prop, cat_threshold)
+    gain_scale = max(float(np.std(task.y_screen)), 1e-6) if normalize_by_target_std else 1.0
 
     # Special flat baseline: JointRefitAll fits X + every catalogue source simultaneously (costs 1.5 units)
     if arm == "JointRefitAll":
@@ -391,7 +393,7 @@ def run_policy_arm(
                 # Keep as candidate for consolidation if it actually beat init on val_screen!
                 if float(np.mean((task.y_screen - prop.pred_screen) ** 2)) < float(np.mean((task.y_screen - init_prop.pred_screen) ** 2)) * 0.95:
                     accepted_specialists.append(prop)
-            gain = (before_mae - float(champ_ev.confirm_mae)) - cost_weight * c_act
+            gain = ((before_mae - float(champ_ev.confirm_mae)) / gain_scale) - cost_weight * c_act
             return gain, ev.accepted
 
         if act == "probe_decoy":
@@ -429,7 +431,7 @@ def run_policy_arm(
                 top_p = fb.proposals[0]
                 if float(np.mean((task.y_screen - top_p.pred_screen) ** 2)) < float(np.mean((task.y_screen - init_prop.pred_screen) ** 2)) * 0.92:
                     accepted_specialists.append(top_p)
-            gain = (before_mae - float(champ_ev.confirm_mae)) - cost_weight * c_act
+            gain = ((before_mae - float(champ_ev.confirm_mae)) / gain_scale) - cost_weight * c_act
             return gain, any_acc
 
         if act == "formulation":
@@ -452,7 +454,7 @@ def run_policy_arm(
                     accepted_specialists.append(prop)
                     sym_viol_cur = 0.0
                     any_acc = True
-            gain = (before_mae - float(champ_ev.confirm_mae)) - cost_weight * c_act
+            gain = ((before_mae - float(champ_ev.confirm_mae)) / gain_scale) - cost_weight * c_act
             return gain, any_acc
 
         if act == "consolidate":
@@ -466,7 +468,7 @@ def run_policy_arm(
                 if ev.accepted:
                     champ_prop, champ_ev = prop, ev
                     any_acc = True
-            gain = (before_mae - float(champ_ev.confirm_mae)) - cost_weight * c_act
+            gain = ((before_mae - float(champ_ev.confirm_mae)) / gain_scale) - cost_weight * c_act
             return gain, any_acc
 
         return 0.0, False
@@ -618,6 +620,7 @@ def collect_director_training_experience(
     budget_units: float = 2.6,
     cost_weight: float = 0.08,
     cat_threshold: float = 2.0,
+    normalize_by_target_std: bool = False,
     seed: int = 2026,
 ) -> List[MissionExperience]:
     """Collect paired counterfactual & human-hint training experiences across training missions.
@@ -633,6 +636,7 @@ def collect_director_training_experience(
     for t_idx, task in enumerate(train_tasks):
         init_prop = _fit_initial_linear_baseline(task)
         base_cf_mae = float(np.mean(np.abs(task.y_confirm - init_prop.pred_confirm)))
+        gain_scale = max(float(np.std(task.y_screen)), 1e-6) if normalize_by_target_std else 1.0
 
         # Compute pre-decision diagnostic state D0 (before any probe)
         p_tr = np.asarray(init_prop.predictor_fn(task.X_train), dtype=np.float64).ravel()  # type: ignore[misc]
@@ -691,7 +695,7 @@ def collect_director_training_experience(
         )
         ev_loc = gk_loc.evaluate_and_gate(prop_loc, cycle_idx=1)
         loc_mae = ev_loc.confirm_mae if ev_loc.accepted else base_cf_mae
-        cf_gains["local_rules"] = (base_cf_mae - loc_mae) - cost_weight * costs["local_rules"]
+        cf_gains["local_rules"] = ((base_cf_mae - loc_mae) / gain_scale) - cost_weight * costs["local_rules"]
 
         # 2. formulation counterfactual
         gk_form = _fresh_gk()
@@ -701,7 +705,7 @@ def collect_director_training_experience(
             evf = gk_form.evaluate_and_gate(pf, cycle_idx=1)
             if evf.accepted and evf.confirm_mae < best_f_mae:
                 best_f_mae = evf.confirm_mae
-        cf_gains["formulation"] = (base_cf_mae - best_f_mae) - cost_weight * costs["formulation"]
+        cf_gains["formulation"] = ((base_cf_mae - best_f_mae) / gain_scale) - cost_weight * costs["formulation"]
 
         # 3a. Blind unprobed representation at D0 (fits raw catalogue without decoy screening!)
         rep_blind = MatchedDecoyRepresentationSpecialist(
@@ -716,7 +720,7 @@ def collect_director_training_experience(
             evr = gk_blind.evaluate_and_gate(pr, cycle_idx=1)
             if evr.accepted and evr.confirm_mae < best_blind_mae:
                 best_blind_mae = evr.confirm_mae
-        cf_gains["representation"] = (base_cf_mae - best_blind_mae) - cost_weight * costs["representation"]
+        cf_gains["representation"] = ((base_cf_mae - best_blind_mae) / gain_scale) - cost_weight * costs["representation"]
 
         # 3b. probe_decoy + post-probe decoy-filtered representation counterfactual!
         rep_spec = MatchedDecoyRepresentationSpecialist(
@@ -736,7 +740,7 @@ def collect_director_training_experience(
             if evr.accepted and evr.confirm_mae < best_r_mae:
                 best_r_mae = evr.confirm_mae
                 best_rep_prop = pr
-        rep_gain_after_probe = (base_cf_mae - best_r_mae) - cost_weight * costs["representation"]
+        rep_gain_after_probe = ((base_cf_mae - best_r_mae) / gain_scale) - cost_weight * costs["representation"]
         # True information value of probing at D0:
         #   - On hidden-Z (n_pass > 0): enables clean follow-up representation -> max(0, rep_gain_after_probe) - probe_cost
         #   - On pure noise (n_pass == 0): saves wasting full representation cost, net = -probe_cost (small!)
@@ -803,7 +807,7 @@ def collect_director_training_experience(
             for _, ec in evals_c:
                 if ec.accepted and ec.confirm_mae < mae_after_c:
                     mae_after_c = ec.confirm_mae
-            cons_gain = (mae_before_c - mae_after_c) - cost_weight * costs["consolidate"]
+            cons_gain = ((mae_before_c - mae_after_c) / gain_scale) - cost_weight * costs["consolidate"]
             D2 = extract_director_features(
                 cur_r2=max(ev_loc.confirm_r2, ev_base_c.confirm_r2),
                 local_rbb_r2=0.01,

@@ -376,9 +376,11 @@ class MatchedDecoyRepresentationSpecialist:
             fns = [it[0].predictor_fn for it in kept]
             names = [it[0].name for it in kept]
             base_bits = float(sum(float(it[0].struct_bits) for it in kept))
+            # Scale ridge penalty gently with screen size so large-N multi-cluster fits don't overfit correlated tools
+            eff_ridge = max(1e-2, 0.01 * float(len(y_sc)))
             for mode, tag in (("convex", "Convex"), ("contrast_ridge", "Contrast")):
                 f_sc, f_cf, w_v, b0 = fit_convex_or_contrast_fusion(
-                    y_sc, ps_list, pc_list, mode=mode, ridge_alpha=1e-2
+                    y_sc, ps_list, pc_list, mode=mode, ridge_alpha=eff_ridge
                 )
 
                 def _mk_fn(wv: np.ndarray, b_val: float, fl: List[Callable[[np.ndarray], np.ndarray]]) -> Callable[[np.ndarray], np.ndarray]:
