@@ -3,6 +3,8 @@
 > **Nothing is sacred except predictive performance.**
 > Follow Helmuth von Moltke's principle of mission command (*Auftragstaktik*): this document specifies the **objective**, the **scoreboard**, and the **inviolable scientific constraints**. Every algorithm, representation, and prototype in this repository is expendable.
 
+[SAN mission for predictive modelling](SAN_Predictive_Modelling_Mission.md) sets out how to check predictions independently and test whether lessons transfer to the next problem.
+
 ---
 
 ## 1. Ultimate Objective
