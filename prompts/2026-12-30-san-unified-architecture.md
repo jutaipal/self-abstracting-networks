@@ -15,6 +15,7 @@
     - `929499e` (Add `san.visionary` stall-triggered sparse beyond-horizon escape solver: `PriorEffortField`, `VisionaryEscapeSolver`, `VisionaryDestructor`, `VisionaryDirectionProposer`, vMF/Langevin math + Warp-11 + Kraft Destructor; 22/22 tests green)
     - `044a22e` (Add light `lazy_on_stall` 4-stage Advice-Deviation Ladder, `VisionaryAdviser`, and `AdviceDeviationAdviser` in `san.visionary`; 25/25 tests green)
     - `303f5e7` (Add `ReasoningHelperAdviser` with `jutaipal/reasoning_helper` F03-F47 operational audits + 2D `MaturityPolicy` in `san.advisers`; 29/29 tests green)
+    - `b75ba0b` (Harden `san.visionary` per Stage 23 audit: robust winsorized/quantile multi-mode bulges with `group_ids` `N_eff` pile-up guard, MAD-scaled transverse-tube `prior_horizon`, and `direction_fn`/`outward_bulge_modes` wired into `VisionaryAdviser.advise()`; 41/41 tests green)
   - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
   - `jutaipal/autoseed_graph@main`: `60fd90d` (Release `v0.1.8`: Layer-Cake API parity across binary, Gaussian, and multiclass; 47/47 pytest + `check_dyadic.py` green)
 
@@ -271,3 +272,17 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `047ca30` (Implemented model-agnostic overfitting/memorization & effect-fidelity diagnostics—variant-effect suppression `effect_std_ratio`/`response_slope`/`tail_suppression_ratio`, asymmetric sign-inversion rates, `group_bias_rmse`, and `familiarity_mae_gap`—in `san/eval/metrics.py`, `zero_shot_stability_asa.py`, `AGENTS.md`, and `REPORT_STYLE_GUIDE.md`; ran `experiments/run_mission2_memorization_audit.py` -> `results/mission2_memorization_fidelity_audit.json`; updated both `SAN_Protein_Stability_Report.pdf` and `SAN_Protein_Stability_Agent_Report.md`; 29/29 tests green)
+
+17. `2026-12-30T12:47:27Z`
+> OK, I asked the visionary thread to audit, here is the suggestions
+>
+> "Our Stage 23 audit confirmed san.visionary passes 13/13 tests and implements the beyond-horizon Visionary Vector well, and empirically proved real parent bulges are multi-artist horizon pile-ups (0/52 lone-artist shoulders). Please harden 4 concrete items in san/visionary/: (1) in PriorEffortField.outward_bulge_cue, guard against cubic-skewness single-outlier hijack (3 tracks / 0.3% of real Blues hijacked cos from 0.45 → 0.80) via trimmed/quantile asymmetry + optional group_ids (
+> 𝑁
+> eff
+> N
+> eff
+> 	
+>
+>  pile-up check), and optionally return top-
+> 𝑀
+> M distinct bulge modes so opposing shoulders don't cancel; (2) in PriorEffortField.prior_horizon(z0, d), add transverse-distance tube/kernel weighting around ray d (current half-space projection inflates 5.28× from off-axis clusters); (3) wire outward_bulge_cue and direction_fn into VisionaryAdviser.advise() when prior_cloud is in session context (not only ask_where_to_go())."
