@@ -1,0 +1,41 @@
+{
+  "runtime_sec": 12.3,
+  "suite1_null": {
+    "k_default": 0,
+    "k_with_dl": 0,
+    "dl_triggered": false,
+    "dl_val_r2": -0.0258,
+    "n_proposed": 0,
+    "n_accepted": 0,
+    "auc_default": 0.5,
+    "auc_with_dl": 0.5
+  },
+  "suite2_confounder_gapped": {
+    "auc_unguarded_e2e_shifted": 0.0,
+    "auc_pass1_default_shifted": 0.5,
+    "auc_optin_deeplift_shifted": 1.0,
+    "confounder_attr_share": 0.5075,
+    "confounder_warning": true,
+    "conservation_err": 0.000536,
+    "n_proposed": 16,
+    "n_accepted": 1,
+    "accepted_names": [
+      "DL_gap((1, 2, 3)->(4, 5, 6),g=2..6)"
+    ]
+  },
+  "suite3_real_music": {
+    "auc_default": 0.6978,
+    "auc_with_dl": 0.7799,
+    "delta_auc": 0.0821,
+    "k_default": 11,
+    "k_with_dl": 10,
+    "confounder_attr_share": 0.5243,
+    "confounder_warning": true,
+    "critic_val_r2": 0.7976,
+    "n_proposed": 16,
+    "n_accepted": 1,
+    "accepted_names": [
+      "DL_kmer((5, 5, 6))"
+    ]
+  }
+}
