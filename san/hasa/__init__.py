@@ -28,6 +28,8 @@ from .experimental_direction import (
     ExperimentalDirectionHead,
     ExperimentalPlan,
     ModelDiagnosticsForExperiment,
+    SpectralTargetDirection,
+    estimate_empirical_projection,
 )
 from .gates import (
     Tier0Gatekeeper,
@@ -102,6 +104,7 @@ __all__ = [
     "PillarProposal",
     "SelfAbstractingDirector",
     "SpecialistFeedback",
+    "SpectralTargetDirection",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
     "SymmetryReformulatorWorker",
@@ -111,6 +114,7 @@ __all__ = [
     "VisionaryRedTeamWorker",
     "check_parallel_eki_orthogonality",
     "collect_director_training_experience",
+    "estimate_empirical_projection",
     "estimate_nonlinear_residual_rbb",
     "extract_director_features",
     "fit_convex_or_contrast_fusion",

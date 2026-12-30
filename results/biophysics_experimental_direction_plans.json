@@ -1,4 +1,47 @@
 {
+  "current_oblique_baseline_datasets": [
+    {
+      "name": "CURRENT_01_MegaScale_Proteolysis_Train",
+      "modality": "current_megascale_proteolysis",
+      "acquisition_kind": "load_existing_dataset",
+      "description": "Already-trained Rocklin MegaScale single-mutant cDNA proteolysis (oblique: mixes folding \u0394\u0394G, within-table epistasis & protease cleavage accessibility).",
+      "unit_label": "domains",
+      "unit_cost_usd": 0.0,
+      "setup_cost_usd": 0.0,
+      "cycle_days": 14.0,
+      "current_coverage": 0.0,
+      "half_saturation": 35.0,
+      "snr_per_unit": 1.0,
+      "max_units_per_wave": 50,
+      "available_existing_units": 120,
+      "diagnostic_affinities": {
+        "within_table_epistasis": 0.65,
+        "representation_ceiling": 0.45,
+        "buried_core_tail_risk": 0.35
+      },
+      "orthogonality_group": "general"
+    },
+    {
+      "name": "CURRENT_02_Domainome_aPCA_Train",
+      "modality": "current_domainome_apca",
+      "acquisition_kind": "load_existing_dataset",
+      "description": "Already-trained Lehner Domainome 1.0 aPCA abundance screens (oblique: mixes folding \u0394\u0394G with cellular expression/degron stability).",
+      "unit_label": "domains",
+      "unit_cost_usd": 0.0,
+      "setup_cost_usd": 0.0,
+      "cycle_days": 14.0,
+      "current_coverage": 0.0,
+      "half_saturation": 40.0,
+      "snr_per_unit": 0.9,
+      "max_units_per_wave": 50,
+      "available_existing_units": 60,
+      "diagnostic_affinities": {
+        "cross_assay_transfer_gap": 0.7,
+        "scaffold_generalization_gap": 0.65
+      },
+      "orthogonality_group": "general"
+    }
+  ],
   "signals_before": {
     "representation_ceiling": 0.30600000000000005,
     "within_table_epistasis": 0.125,
@@ -9,16 +52,106 @@
     "buried_core_tail_risk": 0.21000000000000002,
     "missing_3d_context": 0.75
   },
+  "target_directions_before_wave0": [
+    {
+      "rank": 1,
+      "eigenvalue": 0.75,
+      "variance_share": 0.276,
+      "confound_kind": "single_axis_blindspot",
+      "is_oblique_confound": false,
+      "target_vector": {
+        "missing_3d_context": 1.0
+      },
+      "advice": "Dominant single-axis residual on `missing_3d_context` (\u03bb=0.750, 27.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `missing_3d_context` resolves it directly."
+    },
+    {
+      "rank": 2,
+      "eigenvalue": 0.49485,
+      "variance_share": 0.1821,
+      "confound_kind": "contrast_confound",
+      "is_oblique_confound": true,
+      "target_vector": {
+        "scaffold_generalization_gap": -0.5985,
+        "cross_assay_transfer_gap": 0.8011
+      },
+      "advice": "Oblique contrast confound (\u03bb=0.495, 18.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+    },
+    {
+      "rank": 3,
+      "eigenvalue": 0.35,
+      "variance_share": 0.1288,
+      "confound_kind": "single_axis_blindspot",
+      "is_oblique_confound": false,
+      "target_vector": {
+        "stabilizing_blindness": 1.0
+      },
+      "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.350, 12.9% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+    }
+  ],
+  "target_directions_after_wave0": [
+    {
+      "rank": 1,
+      "eigenvalue": 0.48659,
+      "variance_share": 0.2538,
+      "confound_kind": "contrast_confound",
+      "is_oblique_confound": true,
+      "target_vector": {
+        "representation_ceiling": 0.1413,
+        "antisymmetry_gap": 0.0531,
+        "scaffold_generalization_gap": -0.5133,
+        "cross_assay_transfer_gap": 0.6365,
+        "buried_core_tail_risk": 0.0966,
+        "missing_3d_context": -0.545
+      },
+      "advice": "Oblique contrast confound (\u03bb=0.487, 25.4% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+    },
+    {
+      "rank": 2,
+      "eigenvalue": 0.3259,
+      "variance_share": 0.17,
+      "confound_kind": "contrast_confound",
+      "is_oblique_confound": true,
+      "target_vector": {
+        "representation_ceiling": 0.6435,
+        "within_table_epistasis": -0.0612,
+        "stabilizing_blindness": -0.075,
+        "scaffold_generalization_gap": 0.4965,
+        "cross_assay_transfer_gap": -0.1769,
+        "buried_core_tail_risk": -0.1536,
+        "missing_3d_context": -0.524
+      },
+      "advice": "Oblique contrast confound (\u03bb=0.326, 17.0% of remaining uncertainty): current data pins down (representation_ceiling + scaffold_generalization_gap) + (missing_3d_context) together, leaving the difference (representation_ceiling + scaffold_generalization_gap) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+    },
+    {
+      "rank": 3,
+      "eigenvalue": 0.30127,
+      "variance_share": 0.1571,
+      "confound_kind": "contrast_confound",
+      "is_oblique_confound": true,
+      "target_vector": {
+        "representation_ceiling": 0.1478,
+        "within_table_epistasis": -0.1054,
+        "antisymmetry_gap": -0.3164,
+        "stabilizing_blindness": 0.9034,
+        "scaffold_generalization_gap": -0.1542,
+        "cross_assay_transfer_gap": -0.1414,
+        "buried_core_tail_risk": 0.0554,
+        "missing_3d_context": -0.0634
+      },
+      "advice": "Oblique contrast confound (\u03bb=0.301, 15.7% of remaining uncertainty): current data pins down (stabilizing_blindness) + (antisymmetry_gap) together, leaving the difference (stabilizing_blindness) \u2212 (antisymmetry_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+    }
+  ],
   "wave0_existing_datasets_ranking": [
     {
       "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
       "modality": "load_alphafold_domainome_3d",
       "acquisition_kind": "load_existing_dataset",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.8918,
-      "oblique_projection_energy": 0.53254,
-      "marginal_eig_first_unit": 0.02413,
-      "marginal_utility_per_10k_usd": 11.12276,
+      "diagnostic_relevance": 0.8167,
+      "oblique_projection_energy": 0.49761,
+      "angle_break_efficiency": 0.9344,
+      "marginal_eig_first_unit": 0.02256,
+      "marginal_utility_per_10k_usd": 10.42019,
       "dominant_drivers": [
         "missing_3d_context",
         "cross_assay_transfer_gap",
@@ -30,10 +163,11 @@
       "modality": "load_megascale_double_mutants",
       "acquisition_kind": "load_existing_dataset",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.4962,
-      "oblique_projection_energy": 0.34381,
-      "marginal_eig_first_unit": 0.03592,
-      "marginal_utility_per_10k_usd": 9.78798,
+      "diagnostic_relevance": 0.4833,
+      "oblique_projection_energy": 0.33278,
+      "angle_break_efficiency": 0.9679,
+      "marginal_eig_first_unit": 0.03478,
+      "marginal_utility_per_10k_usd": 9.49118,
       "dominant_drivers": [
         "stabilizing_blindness",
         "antisymmetry_gap",
@@ -45,10 +179,11 @@
       "modality": "load_proteingym_vamp_oblique",
       "acquisition_kind": "load_existing_dataset",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.8605,
-      "oblique_projection_energy": 0.58098,
-      "marginal_eig_first_unit": 0.03905,
-      "marginal_utility_per_10k_usd": 7.72724,
+      "diagnostic_relevance": 0.7197,
+      "oblique_projection_energy": 0.38111,
+      "angle_break_efficiency": 0.656,
+      "marginal_eig_first_unit": 0.02573,
+      "marginal_utility_per_10k_usd": 5.17941,
       "dominant_drivers": [
         "cross_assay_transfer_gap",
         "scaffold_generalization_gap",
@@ -60,10 +195,11 @@
       "modality": "load_rcsb_mutant_xtal_pairs",
       "acquisition_kind": "load_existing_dataset",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.9249,
-      "oblique_projection_energy": 0.68489,
-      "marginal_eig_first_unit": 0.03514,
-      "marginal_utility_per_10k_usd": 5.08232,
+      "diagnostic_relevance": 0.8889,
+      "oblique_projection_energy": 0.64358,
+      "angle_break_efficiency": 0.9397,
+      "marginal_eig_first_unit": 0.03304,
+      "marginal_utility_per_10k_usd": 4.792,
       "dominant_drivers": [
         "missing_3d_context",
         "representation_ceiling",
@@ -75,10 +211,11 @@
       "modality": "load_calorimetry_reverse_curated",
       "acquisition_kind": "load_existing_dataset",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.4825,
-      "oblique_projection_energy": 0.26763,
-      "marginal_eig_first_unit": 0.02253,
-      "marginal_utility_per_10k_usd": 4.55464,
+      "diagnostic_relevance": 0.443,
+      "oblique_projection_energy": 0.24765,
+      "angle_break_efficiency": 0.9254,
+      "marginal_eig_first_unit": 0.02087,
+      "marginal_utility_per_10k_usd": 4.22639,
       "dominant_drivers": [
         "scaffold_generalization_gap",
         "buried_core_tail_risk",
@@ -92,10 +229,11 @@
       "modality": "oblique_sensitized_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.9904,
-      "oblique_projection_energy": 0.71155,
-      "marginal_eig_first_unit": 0.10316,
-      "marginal_utility_per_10k_usd": 0.26753,
+      "diagnostic_relevance": 0.9197,
+      "oblique_projection_energy": 0.65645,
+      "angle_break_efficiency": 0.9226,
+      "marginal_eig_first_unit": 0.09543,
+      "marginal_utility_per_10k_usd": 0.24958,
       "dominant_drivers": [
         "stabilizing_blindness",
         "scaffold_generalization_gap",
@@ -107,10 +245,11 @@
       "modality": "mutant_3d_structures_solvent",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 1.1664,
-      "oblique_projection_energy": 1.07646,
-      "marginal_eig_first_unit": 0.19111,
-      "marginal_utility_per_10k_usd": 0.18392,
+      "diagnostic_relevance": 1.1163,
+      "oblique_projection_energy": 0.99606,
+      "angle_break_efficiency": 0.9253,
+      "marginal_eig_first_unit": 0.17768,
+      "marginal_utility_per_10k_usd": 0.17312,
       "dominant_drivers": [
         "missing_3d_context",
         "representation_ceiling",
@@ -122,10 +261,11 @@
       "modality": "double_mutant_antisym_cycles",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.7964,
-      "oblique_projection_energy": 0.6614,
-      "marginal_eig_first_unit": 0.09584,
-      "marginal_utility_per_10k_usd": 0.16702,
+      "diagnostic_relevance": 0.7637,
+      "oblique_projection_energy": 0.62168,
+      "angle_break_efficiency": 0.9399,
+      "marginal_eig_first_unit": 0.09026,
+      "marginal_utility_per_10k_usd": 0.15827,
       "dominant_drivers": [
         "stabilizing_blindness",
         "antisymmetry_gap",
@@ -137,13 +277,14 @@
       "modality": "orthogonal_calorimetry_tails",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.5817,
-      "oblique_projection_energy": 0.43082,
-      "marginal_eig_first_unit": 0.08742,
-      "marginal_utility_per_10k_usd": 0.15082,
+      "diagnostic_relevance": 0.5385,
+      "oblique_projection_energy": 0.36403,
+      "angle_break_efficiency": 0.845,
+      "marginal_eig_first_unit": 0.07421,
+      "marginal_utility_per_10k_usd": 0.12996,
       "dominant_drivers": [
-        "representation_ceiling",
         "buried_core_tail_risk",
+        "representation_ceiling",
         "stabilizing_blindness"
       ]
     },
@@ -152,10 +293,11 @@
       "modality": "paired_cross_assay_cellular",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.8924,
-      "oblique_projection_energy": 0.70896,
-      "marginal_eig_first_unit": 0.08855,
-      "marginal_utility_per_10k_usd": 0.12206,
+      "diagnostic_relevance": 0.6982,
+      "oblique_projection_energy": 0.62612,
+      "angle_break_efficiency": 0.91,
+      "marginal_eig_first_unit": 0.07848,
+      "marginal_utility_per_10k_usd": 0.10942,
       "dominant_drivers": [
         "cross_assay_transfer_gap",
         "scaffold_generalization_gap",
@@ -167,10 +309,11 @@
       "modality": "unseen_natural_folds_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.7697,
-      "oblique_projection_energy": 0.65346,
-      "marginal_eig_first_unit": 0.025,
-      "marginal_utility_per_10k_usd": 0.06533,
+      "diagnostic_relevance": 0.6637,
+      "oblique_projection_energy": 0.54177,
+      "angle_break_efficiency": 0.8291,
+      "marginal_eig_first_unit": 0.02075,
+      "marginal_utility_per_10k_usd": 0.05454,
       "dominant_drivers": [
         "scaffold_generalization_gap",
         "representation_ceiling",
@@ -182,13 +325,15 @@
       "modality": "denovo_miniprotein_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.1078,
-      "oblique_projection_energy": 0.02694,
-      "marginal_eig_first_unit": 0.00017,
-      "marginal_utility_per_10k_usd": 0.00071,
+      "diagnostic_relevance": 0.2846,
+      "oblique_projection_energy": 0.11603,
+      "angle_break_efficiency": 0.6781,
+      "marginal_eig_first_unit": 0.00073,
+      "marginal_utility_per_10k_usd": 0.00306,
       "dominant_drivers": [
         "representation_ceiling",
-        "within_table_epistasis"
+        "within_table_epistasis",
+        "buried_core_tail_risk"
       ]
     },
     {
@@ -196,10 +341,11 @@
       "modality": "mgnify_seq_only_absdg",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.066,
-      "oblique_projection_energy": 0.0099,
+      "diagnostic_relevance": 0.0557,
+      "oblique_projection_energy": 0.00836,
+      "angle_break_efficiency": 0.8446,
       "marginal_eig_first_unit": 1e-05,
-      "marginal_utility_per_10k_usd": 4e-05,
+      "marginal_utility_per_10k_usd": 3e-05,
       "dominant_drivers": [
         "scaffold_generalization_gap"
       ]
@@ -211,10 +357,11 @@
       "modality": "oblique_sensitized_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.8146,
-      "oblique_projection_energy": 0.45272,
-      "marginal_eig_first_unit": 0.06648,
-      "marginal_utility_per_10k_usd": 0.17967,
+      "diagnostic_relevance": 0.77,
+      "oblique_projection_energy": 0.43534,
+      "angle_break_efficiency": 0.6118,
+      "marginal_eig_first_unit": 0.06398,
+      "marginal_utility_per_10k_usd": 0.17343,
       "dominant_drivers": [
         "stabilizing_blindness",
         "scaffold_generalization_gap",
@@ -226,13 +373,14 @@
       "modality": "orthogonal_calorimetry_tails",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.498,
-      "oblique_projection_energy": 0.35233,
-      "marginal_eig_first_unit": 0.07188,
-      "marginal_utility_per_10k_usd": 0.12623,
+      "diagnostic_relevance": 0.4654,
+      "oblique_projection_energy": 0.30935,
+      "angle_break_efficiency": 0.7181,
+      "marginal_eig_first_unit": 0.0633,
+      "marginal_utility_per_10k_usd": 0.11228,
       "dominant_drivers": [
-        "representation_ceiling",
         "buried_core_tail_risk",
+        "representation_ceiling",
         "stabilizing_blindness"
       ]
     },
@@ -241,13 +389,30 @@
       "modality": "double_mutant_antisym_cycles",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.668,
-      "oblique_projection_energy": 0.41912,
-      "marginal_eig_first_unit": 0.06146,
-      "marginal_utility_per_10k_usd": 0.1114,
+      "diagnostic_relevance": 0.6393,
+      "oblique_projection_energy": 0.4003,
+      "angle_break_efficiency": 0.6052,
+      "marginal_eig_first_unit": 0.05876,
+      "marginal_utility_per_10k_usd": 0.10684,
       "dominant_drivers": [
         "stabilizing_blindness",
         "antisymmetry_gap",
+        "representation_ceiling"
+      ]
+    },
+    {
+      "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+      "modality": "paired_cross_assay_cellular",
+      "acquisition_kind": "wet_lab_experiment",
+      "orthogonality_group": "general",
+      "diagnostic_relevance": 0.546,
+      "oblique_projection_energy": 0.49514,
+      "angle_break_efficiency": 0.7196,
+      "marginal_eig_first_unit": 0.06241,
+      "marginal_utility_per_10k_usd": 0.08865,
+      "dominant_drivers": [
+        "cross_assay_transfer_gap",
+        "scaffold_generalization_gap",
         "representation_ceiling"
       ]
     },
@@ -256,10 +421,11 @@
       "modality": "mutant_3d_structures_solvent",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.6963,
-      "oblique_projection_energy": 0.39427,
-      "marginal_eig_first_unit": 0.07297,
-      "marginal_utility_per_10k_usd": 0.07922,
+      "diagnostic_relevance": 0.6474,
+      "oblique_projection_energy": 0.36403,
+      "angle_break_efficiency": 0.3382,
+      "marginal_eig_first_unit": 0.0675,
+      "marginal_utility_per_10k_usd": 0.07375,
       "dominant_drivers": [
         "missing_3d_context",
         "representation_ceiling",
@@ -267,29 +433,15 @@
       ]
     },
     {
-      "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
-      "modality": "paired_cross_assay_cellular",
-      "acquisition_kind": "wet_lab_experiment",
-      "orthogonality_group": "general",
-      "diagnostic_relevance": 0.6305,
-      "oblique_projection_energy": 0.40281,
-      "marginal_eig_first_unit": 0.05098,
-      "marginal_utility_per_10k_usd": 0.07341,
-      "dominant_drivers": [
-        "cross_assay_transfer_gap",
-        "scaffold_generalization_gap",
-        "representation_ceiling"
-      ]
-    },
-    {
       "name": "WET_6_HighDisagreement_Unseen_Natural_Folds",
       "modality": "unseen_natural_folds_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.6357,
-      "oblique_projection_energy": 0.50024,
-      "marginal_eig_first_unit": 0.01917,
-      "marginal_utility_per_10k_usd": 0.05049,
+      "diagnostic_relevance": 0.5766,
+      "oblique_projection_energy": 0.4415,
+      "angle_break_efficiency": 0.6756,
+      "marginal_eig_first_unit": 0.01693,
+      "marginal_utility_per_10k_usd": 0.04473,
       "dominant_drivers": [
         "scaffold_generalization_gap",
         "representation_ceiling",
@@ -301,13 +453,15 @@
       "modality": "denovo_miniprotein_dms",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.0971,
-      "oblique_projection_energy": 0.02426,
-      "marginal_eig_first_unit": 0.00015,
-      "marginal_utility_per_10k_usd": 0.00064,
+      "diagnostic_relevance": 0.2572,
+      "oblique_projection_energy": 0.10472,
+      "angle_break_efficiency": 0.612,
+      "marginal_eig_first_unit": 0.00066,
+      "marginal_utility_per_10k_usd": 0.00276,
       "dominant_drivers": [
         "representation_ceiling",
-        "within_table_epistasis"
+        "within_table_epistasis",
+        "buried_core_tail_risk"
       ]
     },
     {
@@ -315,8 +469,9 @@
       "modality": "mgnify_seq_only_absdg",
       "acquisition_kind": "wet_lab_experiment",
       "orthogonality_group": "general",
-      "diagnostic_relevance": 0.0516,
-      "oblique_projection_energy": 0.00775,
+      "diagnostic_relevance": 0.047,
+      "oblique_projection_energy": 0.00705,
+      "angle_break_efficiency": 0.7122,
       "marginal_eig_first_unit": 1e-05,
       "marginal_utility_per_10k_usd": 3e-05,
       "dominant_drivers": [
@@ -328,41 +483,184 @@
     "mode": "unconstrained_wide_parallel",
     "budget_usd": null,
     "total_cost_usd": 424813.0,
-    "total_expected_eig_bits": 8.2145,
+    "total_expected_eig_bits": 7.8291,
     "n_distinct_modalities": 10,
     "estimated_wall_days": 35.5,
     "wave0_loaded_cost_usd": 1813.0,
-    "wave0_loaded_eig_bits": 4.0968,
+    "wave0_loaded_eig_bits": 3.7617,
     "residual_axis_uncertainty_before": {
-      "representation_ceiling": 0.306,
-      "within_table_epistasis": 0.125,
+      "representation_ceiling": 0.2621,
+      "within_table_epistasis": 0.1097,
       "antisymmetry_gap": 0.25,
       "stabilizing_blindness": 0.35,
-      "scaffold_generalization_gap": 0.44,
-      "cross_assay_transfer_gap": 0.55,
-      "buried_core_tail_risk": 0.21,
+      "scaffold_generalization_gap": 0.3716,
+      "cross_assay_transfer_gap": 0.4261,
+      "buried_core_tail_risk": 0.1975,
       "missing_3d_context": 0.75
     },
     "residual_axis_uncertainty_after_wave0": {
-      "representation_ceiling": 0.2763,
-      "within_table_epistasis": 0.1121,
-      "antisymmetry_gap": 0.2062,
-      "stabilizing_blindness": 0.2806,
-      "scaffold_generalization_gap": 0.3442,
-      "cross_assay_transfer_gap": 0.3478,
-      "buried_core_tail_risk": 0.1783,
-      "missing_3d_context": 0.3116
+      "representation_ceiling": 0.242,
+      "within_table_epistasis": 0.0991,
+      "antisymmetry_gap": 0.2055,
+      "stabilizing_blindness": 0.2788,
+      "scaffold_generalization_gap": 0.3134,
+      "cross_assay_transfer_gap": 0.3082,
+      "buried_core_tail_risk": 0.1706,
+      "missing_3d_context": 0.2997
     },
     "residual_axis_uncertainty_final": {
-      "representation_ceiling": 0.2039,
-      "within_table_epistasis": 0.1076,
-      "antisymmetry_gap": 0.1732,
-      "stabilizing_blindness": 0.1959,
-      "scaffold_generalization_gap": 0.2708,
-      "cross_assay_transfer_gap": 0.2301,
-      "buried_core_tail_risk": 0.1311,
-      "missing_3d_context": 0.2379
+      "representation_ceiling": 0.1906,
+      "within_table_epistasis": 0.0946,
+      "antisymmetry_gap": 0.1712,
+      "stabilizing_blindness": 0.1911,
+      "scaffold_generalization_gap": 0.2183,
+      "cross_assay_transfer_gap": 0.1834,
+      "buried_core_tail_risk": 0.1289,
+      "missing_3d_context": 0.2278
     },
+    "target_directions_before_plan": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.75,
+        "variance_share": 0.276,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "missing_3d_context": 1.0
+        },
+        "advice": "Dominant single-axis residual on `missing_3d_context` (\u03bb=0.750, 27.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `missing_3d_context` resolves it directly."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.49485,
+        "variance_share": 0.1821,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "scaffold_generalization_gap": -0.5985,
+          "cross_assay_transfer_gap": 0.8011
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.495, 18.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.35,
+        "variance_share": 0.1288,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "stabilizing_blindness": 1.0
+        },
+        "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.350, 12.9% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+      }
+    ],
+    "target_directions_after_wave0": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.48659,
+        "variance_share": 0.2538,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1413,
+          "antisymmetry_gap": 0.0531,
+          "scaffold_generalization_gap": -0.5133,
+          "cross_assay_transfer_gap": 0.6365,
+          "buried_core_tail_risk": 0.0966,
+          "missing_3d_context": -0.545
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.487, 25.4% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.3259,
+        "variance_share": 0.17,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.6435,
+          "within_table_epistasis": -0.0612,
+          "stabilizing_blindness": -0.075,
+          "scaffold_generalization_gap": 0.4965,
+          "cross_assay_transfer_gap": -0.1769,
+          "buried_core_tail_risk": -0.1536,
+          "missing_3d_context": -0.524
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.326, 17.0% of remaining uncertainty): current data pins down (representation_ceiling + scaffold_generalization_gap) + (missing_3d_context) together, leaving the difference (representation_ceiling + scaffold_generalization_gap) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.30127,
+        "variance_share": 0.1571,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1478,
+          "within_table_epistasis": -0.1054,
+          "antisymmetry_gap": -0.3164,
+          "stabilizing_blindness": 0.9034,
+          "scaffold_generalization_gap": -0.1542,
+          "cross_assay_transfer_gap": -0.1414,
+          "buried_core_tail_risk": 0.0554,
+          "missing_3d_context": -0.0634
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.301, 15.7% of remaining uncertainty): current data pins down (stabilizing_blindness) + (antisymmetry_gap) together, leaving the difference (stabilizing_blindness) \u2212 (antisymmetry_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "target_directions_final": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.31949,
+        "variance_share": 0.2273,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.5527,
+          "antisymmetry_gap": -0.1861,
+          "stabilizing_blindness": 0.4903,
+          "scaffold_generalization_gap": -0.2389,
+          "cross_assay_transfer_gap": -0.074,
+          "buried_core_tail_risk": 0.0998,
+          "missing_3d_context": 0.5886
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.319, 22.7% of remaining uncertainty): current data pins down (stabilizing_blindness + missing_3d_context) + (representation_ceiling) together, leaving the difference (stabilizing_blindness + missing_3d_context) \u2212 (representation_ceiling) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.25537,
+        "variance_share": 0.1816,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "antisymmetry_gap": 0.0776,
+          "stabilizing_blindness": -0.3078,
+          "scaffold_generalization_gap": 0.5909,
+          "cross_assay_transfer_gap": -0.4773,
+          "buried_core_tail_risk": -0.1989,
+          "missing_3d_context": 0.5282
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.255, 18.2% of remaining uncertainty): current data pins down (scaffold_generalization_gap + missing_3d_context) + (stabilizing_blindness + cross_assay_transfer_gap) together, leaving the difference (scaffold_generalization_gap + missing_3d_context) \u2212 (stabilizing_blindness + cross_assay_transfer_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.23873,
+        "variance_share": 0.1698,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.4136,
+          "within_table_epistasis": 0.0605,
+          "antisymmetry_gap": 0.6327,
+          "stabilizing_blindness": -0.4737,
+          "scaffold_generalization_gap": -0.1079,
+          "cross_assay_transfer_gap": 0.3,
+          "buried_core_tail_risk": 0.2759,
+          "missing_3d_context": 0.151
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.239, 17.0% of remaining uncertainty): current data pins down (antisymmetry_gap + cross_assay_transfer_gap) + (representation_ceiling + stabilizing_blindness) together, leaving the difference (antisymmetry_gap + cross_assay_transfer_gap) \u2212 (representation_ceiling + stabilizing_blindness) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "avoid_collinear_warnings": [],
     "allocations": [
       {
         "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
@@ -372,8 +670,8 @@
         "unit_label": "domain_pdbs",
         "wave": 0,
         "total_cost_usd": 238.0,
-        "expected_eig_bits": 1.7343,
-        "marginal_eig_at_stop": 0.00729
+        "expected_eig_bits": 1.6666,
+        "marginal_eig_at_stop": 0.00714
       },
       {
         "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
@@ -383,8 +681,8 @@
         "unit_label": "domain_sets",
         "wave": 0,
         "total_cost_usd": 275.0,
-        "expected_eig_bits": 0.7052,
-        "marginal_eig_at_stop": 0.02214
+        "expected_eig_bits": 0.687,
+        "marginal_eig_at_stop": 0.0217
       },
       {
         "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
@@ -394,8 +692,8 @@
         "unit_label": "human_dms_assays",
         "wave": 0,
         "total_cost_usd": 400.0,
-        "expected_eig_bits": 0.6861,
-        "marginal_eig_at_stop": 0.02168
+        "expected_eig_bits": 0.4978,
+        "marginal_eig_at_stop": 0.01674
       },
       {
         "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
@@ -405,8 +703,8 @@
         "unit_label": "crystal_pair_clusters",
         "wave": 0,
         "total_cost_usd": 540.0,
-        "expected_eig_bits": 0.6166,
-        "marginal_eig_at_stop": 0.01249
+        "expected_eig_bits": 0.5718,
+        "marginal_eig_at_stop": 0.01175
       },
       {
         "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
@@ -416,8 +714,8 @@
         "unit_label": "curated_protein_sets",
         "wave": 0,
         "total_cost_usd": 360.0,
-        "expected_eig_bits": 0.3546,
-        "marginal_eig_at_stop": 0.01563
+        "expected_eig_bits": 0.3385,
+        "marginal_eig_at_stop": 0.01501
       },
       {
         "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
@@ -427,30 +725,8 @@
         "unit_label": "sensitized_domain_screens",
         "wave": 1,
         "total_cost_usd": 77000.0,
-        "expected_eig_bits": 1.1279,
-        "marginal_eig_at_stop": 0.02214
-      },
-      {
-        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
-        "modality": "orthogonal_calorimetry_tails",
-        "acquisition_kind": "wet_lab_experiment",
-        "units": 16,
-        "unit_label": "variant_panels_24mut",
-        "wave": 1,
-        "total_cost_usd": 70000.0,
-        "expected_eig_bits": 0.7847,
-        "marginal_eig_at_stop": 0.03422
-      },
-      {
-        "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
-        "modality": "double_mutant_antisym_cycles",
-        "acquisition_kind": "wet_lab_experiment",
-        "units": 24,
-        "unit_label": "domain_cycle_libraries",
-        "wave": 1,
-        "total_cost_usd": 92000.0,
-        "expected_eig_bits": 0.7721,
-        "marginal_eig_at_stop": 0.02217
+        "expected_eig_bits": 1.0788,
+        "marginal_eig_at_stop": 0.02117
       },
       {
         "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
@@ -460,8 +736,30 @@
         "unit_label": "paired_human_domains",
         "wave": 1,
         "total_cost_usd": 100000.0,
-        "expected_eig_bits": 0.7666,
-        "marginal_eig_at_stop": 0.02924
+        "expected_eig_bits": 0.8938,
+        "marginal_eig_at_stop": 0.03183
+      },
+      {
+        "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
+        "modality": "double_mutant_antisym_cycles",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 24,
+        "unit_label": "domain_cycle_libraries",
+        "wave": 1,
+        "total_cost_usd": 92000.0,
+        "expected_eig_bits": 0.7574,
+        "marginal_eig_at_stop": 0.02139
+      },
+      {
+        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 16,
+        "unit_label": "variant_panels_24mut",
+        "wave": 1,
+        "total_cost_usd": 70000.0,
+        "expected_eig_bits": 0.6998,
+        "marginal_eig_at_stop": 0.03201
       },
       {
         "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
@@ -471,54 +769,196 @@
         "unit_label": "mutant_structures",
         "wave": 1,
         "total_cost_usd": 84000.0,
-        "expected_eig_bits": 0.6664,
-        "marginal_eig_at_stop": 0.04061
+        "expected_eig_bits": 0.6375,
+        "marginal_eig_at_stop": 0.03932
       }
     ],
-    "popper_wedge_baseline_eig_bits": 6.8321,
-    "wide_over_wedge_eig_gain": 1.3824,
-    "wide_over_wedge_ratio": 1.5054,
-    "rationale": "Wave 0 loaded 5 existing datasets ($1,813, 0.5d, +4.10b); Wave 1 wide parallel wet-lab across 5 modalities ($423,000, 35d) adds +4.12b vs +2.74b for a matched-cost single-axis Popper wedge (1.51x)."
+    "popper_wedge_baseline_eig_bits": 6.4492,
+    "wide_over_wedge_eig_gain": 1.3799,
+    "wide_over_wedge_ratio": 1.5135,
+    "rationale": "Wave 0 loaded 5 existing datasets ($1,813, 0.5d, +3.76b); Wave 1 wide parallel wet-lab across 5 modalities ($423,000, 35d) adds +4.07b vs +2.69b for a matched-cost single-axis Popper wedge (1.51x)."
   },
   "budget_50k_load_first_plan": {
     "mode": "budget_constrained_waterfilling",
     "budget_usd": 50000.0,
     "total_cost_usd": 47613.0,
-    "total_expected_eig_bits": 4.9461,
+    "total_expected_eig_bits": 4.5862,
     "n_distinct_modalities": 6,
     "estimated_wall_days": 21.5,
     "wave0_loaded_cost_usd": 1813.0,
-    "wave0_loaded_eig_bits": 4.0968,
+    "wave0_loaded_eig_bits": 3.7617,
     "residual_axis_uncertainty_before": {
-      "representation_ceiling": 0.306,
-      "within_table_epistasis": 0.125,
+      "representation_ceiling": 0.2621,
+      "within_table_epistasis": 0.1097,
       "antisymmetry_gap": 0.25,
       "stabilizing_blindness": 0.35,
-      "scaffold_generalization_gap": 0.44,
-      "cross_assay_transfer_gap": 0.55,
-      "buried_core_tail_risk": 0.21,
+      "scaffold_generalization_gap": 0.3716,
+      "cross_assay_transfer_gap": 0.4261,
+      "buried_core_tail_risk": 0.1975,
       "missing_3d_context": 0.75
     },
     "residual_axis_uncertainty_after_wave0": {
-      "representation_ceiling": 0.2763,
-      "within_table_epistasis": 0.1121,
-      "antisymmetry_gap": 0.2062,
-      "stabilizing_blindness": 0.2806,
-      "scaffold_generalization_gap": 0.3442,
-      "cross_assay_transfer_gap": 0.3478,
-      "buried_core_tail_risk": 0.1783,
-      "missing_3d_context": 0.3116
+      "representation_ceiling": 0.242,
+      "within_table_epistasis": 0.0991,
+      "antisymmetry_gap": 0.2055,
+      "stabilizing_blindness": 0.2788,
+      "scaffold_generalization_gap": 0.3134,
+      "cross_assay_transfer_gap": 0.3082,
+      "buried_core_tail_risk": 0.1706,
+      "missing_3d_context": 0.2997
     },
     "residual_axis_uncertainty_final": {
-      "representation_ceiling": 0.2604,
-      "within_table_epistasis": 0.1108,
-      "antisymmetry_gap": 0.1983,
-      "stabilizing_blindness": 0.2367,
-      "scaffold_generalization_gap": 0.3124,
-      "cross_assay_transfer_gap": 0.3435,
-      "buried_core_tail_risk": 0.1775,
-      "missing_3d_context": 0.3112
+      "representation_ceiling": 0.2305,
+      "within_table_epistasis": 0.0985,
+      "antisymmetry_gap": 0.1969,
+      "stabilizing_blindness": 0.232,
+      "scaffold_generalization_gap": 0.285,
+      "cross_assay_transfer_gap": 0.3016,
+      "buried_core_tail_risk": 0.1691,
+      "missing_3d_context": 0.2996
     },
+    "target_directions_before_plan": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.75,
+        "variance_share": 0.276,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "missing_3d_context": 1.0
+        },
+        "advice": "Dominant single-axis residual on `missing_3d_context` (\u03bb=0.750, 27.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `missing_3d_context` resolves it directly."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.49485,
+        "variance_share": 0.1821,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "scaffold_generalization_gap": -0.5985,
+          "cross_assay_transfer_gap": 0.8011
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.495, 18.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.35,
+        "variance_share": 0.1288,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "stabilizing_blindness": 1.0
+        },
+        "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.350, 12.9% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+      }
+    ],
+    "target_directions_after_wave0": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.48659,
+        "variance_share": 0.2538,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1413,
+          "antisymmetry_gap": 0.0531,
+          "scaffold_generalization_gap": -0.5133,
+          "cross_assay_transfer_gap": 0.6365,
+          "buried_core_tail_risk": 0.0966,
+          "missing_3d_context": -0.545
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.487, 25.4% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.3259,
+        "variance_share": 0.17,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.6435,
+          "within_table_epistasis": -0.0612,
+          "stabilizing_blindness": -0.075,
+          "scaffold_generalization_gap": 0.4965,
+          "cross_assay_transfer_gap": -0.1769,
+          "buried_core_tail_risk": -0.1536,
+          "missing_3d_context": -0.524
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.326, 17.0% of remaining uncertainty): current data pins down (representation_ceiling + scaffold_generalization_gap) + (missing_3d_context) together, leaving the difference (representation_ceiling + scaffold_generalization_gap) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.30127,
+        "variance_share": 0.1571,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1478,
+          "within_table_epistasis": -0.1054,
+          "antisymmetry_gap": -0.3164,
+          "stabilizing_blindness": 0.9034,
+          "scaffold_generalization_gap": -0.1542,
+          "cross_assay_transfer_gap": -0.1414,
+          "buried_core_tail_risk": 0.0554,
+          "missing_3d_context": -0.0634
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.301, 15.7% of remaining uncertainty): current data pins down (stabilizing_blindness) + (antisymmetry_gap) together, leaving the difference (stabilizing_blindness) \u2212 (antisymmetry_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "target_directions_final": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.4753,
+        "variance_share": 0.2621,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.2113,
+          "antisymmetry_gap": 0.073,
+          "scaffold_generalization_gap": -0.4613,
+          "cross_assay_transfer_gap": 0.6164,
+          "buried_core_tail_risk": 0.0809,
+          "missing_3d_context": -0.5893
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.475, 26.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.31691,
+        "variance_share": 0.1748,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.4754,
+          "antisymmetry_gap": -0.1216,
+          "stabilizing_blindness": 0.5442,
+          "scaffold_generalization_gap": -0.5103,
+          "cross_assay_transfer_gap": 0.1189,
+          "buried_core_tail_risk": 0.1554,
+          "missing_3d_context": 0.4055
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.317, 17.5% of remaining uncertainty): current data pins down (stabilizing_blindness + missing_3d_context) + (representation_ceiling + scaffold_generalization_gap) together, leaving the difference (stabilizing_blindness + missing_3d_context) \u2212 (representation_ceiling + scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.26979,
+        "variance_share": 0.1488,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.3935,
+          "within_table_epistasis": -0.1172,
+          "antisymmetry_gap": -0.551,
+          "stabilizing_blindness": 0.5843,
+          "scaffold_generalization_gap": 0.1012,
+          "cross_assay_transfer_gap": -0.3148,
+          "missing_3d_context": -0.2766
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.270, 14.9% of remaining uncertainty): current data pins down (representation_ceiling + stabilizing_blindness) + (antisymmetry_gap + cross_assay_transfer_gap) together, leaving the difference (representation_ceiling + stabilizing_blindness) \u2212 (antisymmetry_gap + cross_assay_transfer_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "avoid_collinear_warnings": [],
     "allocations": [
       {
         "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
@@ -528,8 +968,8 @@
         "unit_label": "domain_pdbs",
         "wave": 0,
         "total_cost_usd": 238.0,
-        "expected_eig_bits": 1.7343,
-        "marginal_eig_at_stop": 0.00729
+        "expected_eig_bits": 1.6666,
+        "marginal_eig_at_stop": 0.00714
       },
       {
         "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
@@ -539,8 +979,8 @@
         "unit_label": "domain_sets",
         "wave": 0,
         "total_cost_usd": 275.0,
-        "expected_eig_bits": 0.7052,
-        "marginal_eig_at_stop": 0.02214
+        "expected_eig_bits": 0.687,
+        "marginal_eig_at_stop": 0.0217
       },
       {
         "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
@@ -550,8 +990,8 @@
         "unit_label": "human_dms_assays",
         "wave": 0,
         "total_cost_usd": 400.0,
-        "expected_eig_bits": 0.6861,
-        "marginal_eig_at_stop": 0.02168
+        "expected_eig_bits": 0.4978,
+        "marginal_eig_at_stop": 0.01674
       },
       {
         "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
@@ -561,8 +1001,8 @@
         "unit_label": "crystal_pair_clusters",
         "wave": 0,
         "total_cost_usd": 540.0,
-        "expected_eig_bits": 0.6166,
-        "marginal_eig_at_stop": 0.01249
+        "expected_eig_bits": 0.5718,
+        "marginal_eig_at_stop": 0.01175
       },
       {
         "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
@@ -572,8 +1012,8 @@
         "unit_label": "curated_protein_sets",
         "wave": 0,
         "total_cost_usd": 360.0,
-        "expected_eig_bits": 0.3546,
-        "marginal_eig_at_stop": 0.01563
+        "expected_eig_bits": 0.3385,
+        "marginal_eig_at_stop": 0.01501
       },
       {
         "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
@@ -583,54 +1023,195 @@
         "unit_label": "sensitized_domain_screens",
         "wave": 1,
         "total_cost_usd": 45800.0,
-        "expected_eig_bits": 0.8494,
-        "marginal_eig_at_stop": 0.03728
+        "expected_eig_bits": 0.8245,
+        "marginal_eig_at_stop": 0.03648
       }
     ],
-    "popper_wedge_baseline_eig_bits": 4.9461,
+    "popper_wedge_baseline_eig_bits": 4.5862,
     "wide_over_wedge_eig_gain": 0.0,
     "wide_over_wedge_ratio": 1.0,
-    "rationale": "Budget $50,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 1 wet-lab modalities ($45,800) adds +0.85b vs +0.85b for a matched-budget Popper wedge (1.00x wet-lab gain)."
+    "rationale": "Budget $50,000: Wave 0 loaded 5 existing datasets ($1,813, +3.76b); Wave 1 matrix water-filling across 1 wet-lab modalities ($45,800) adds +0.82b vs +0.82b for a matched-budget Popper wedge (1.00x wet-lab gain)."
   },
   "budget_150k_load_first_plan": {
     "mode": "budget_constrained_waterfilling",
     "budget_usd": 150000.0,
     "total_cost_usd": 148813.0,
-    "total_expected_eig_bits": 6.1712,
+    "total_expected_eig_bits": 5.7337,
     "n_distinct_modalities": 7,
     "estimated_wall_days": 21.5,
     "wave0_loaded_cost_usd": 1813.0,
-    "wave0_loaded_eig_bits": 4.0968,
+    "wave0_loaded_eig_bits": 3.7617,
     "residual_axis_uncertainty_before": {
-      "representation_ceiling": 0.306,
-      "within_table_epistasis": 0.125,
+      "representation_ceiling": 0.2621,
+      "within_table_epistasis": 0.1097,
       "antisymmetry_gap": 0.25,
       "stabilizing_blindness": 0.35,
-      "scaffold_generalization_gap": 0.44,
-      "cross_assay_transfer_gap": 0.55,
-      "buried_core_tail_risk": 0.21,
+      "scaffold_generalization_gap": 0.3716,
+      "cross_assay_transfer_gap": 0.4261,
+      "buried_core_tail_risk": 0.1975,
       "missing_3d_context": 0.75
     },
     "residual_axis_uncertainty_after_wave0": {
-      "representation_ceiling": 0.2763,
-      "within_table_epistasis": 0.1121,
-      "antisymmetry_gap": 0.2062,
-      "stabilizing_blindness": 0.2806,
-      "scaffold_generalization_gap": 0.3442,
-      "cross_assay_transfer_gap": 0.3478,
-      "buried_core_tail_risk": 0.1783,
-      "missing_3d_context": 0.3116
+      "representation_ceiling": 0.242,
+      "within_table_epistasis": 0.0991,
+      "antisymmetry_gap": 0.2055,
+      "stabilizing_blindness": 0.2788,
+      "scaffold_generalization_gap": 0.3134,
+      "cross_assay_transfer_gap": 0.3082,
+      "buried_core_tail_risk": 0.1706,
+      "missing_3d_context": 0.2997
     },
     "residual_axis_uncertainty_final": {
-      "representation_ceiling": 0.2243,
-      "within_table_epistasis": 0.1099,
-      "antisymmetry_gap": 0.1927,
-      "stabilizing_blindness": 0.2128,
-      "scaffold_generalization_gap": 0.2963,
-      "cross_assay_transfer_gap": 0.3418,
-      "buried_core_tail_risk": 0.1366,
-      "missing_3d_context": 0.3003
+      "representation_ceiling": 0.2063,
+      "within_table_epistasis": 0.0963,
+      "antisymmetry_gap": 0.1916,
+      "stabilizing_blindness": 0.2041,
+      "scaffold_generalization_gap": 0.2714,
+      "cross_assay_transfer_gap": 0.299,
+      "buried_core_tail_risk": 0.134,
+      "missing_3d_context": 0.2914
     },
+    "target_directions_before_plan": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.75,
+        "variance_share": 0.276,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "missing_3d_context": 1.0
+        },
+        "advice": "Dominant single-axis residual on `missing_3d_context` (\u03bb=0.750, 27.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `missing_3d_context` resolves it directly."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.49485,
+        "variance_share": 0.1821,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "scaffold_generalization_gap": -0.5985,
+          "cross_assay_transfer_gap": 0.8011
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.495, 18.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.35,
+        "variance_share": 0.1288,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "stabilizing_blindness": 1.0
+        },
+        "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.350, 12.9% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+      }
+    ],
+    "target_directions_after_wave0": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.48659,
+        "variance_share": 0.2538,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1413,
+          "antisymmetry_gap": 0.0531,
+          "scaffold_generalization_gap": -0.5133,
+          "cross_assay_transfer_gap": 0.6365,
+          "buried_core_tail_risk": 0.0966,
+          "missing_3d_context": -0.545
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.487, 25.4% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.3259,
+        "variance_share": 0.17,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.6435,
+          "within_table_epistasis": -0.0612,
+          "stabilizing_blindness": -0.075,
+          "scaffold_generalization_gap": 0.4965,
+          "cross_assay_transfer_gap": -0.1769,
+          "buried_core_tail_risk": -0.1536,
+          "missing_3d_context": -0.524
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.326, 17.0% of remaining uncertainty): current data pins down (representation_ceiling + scaffold_generalization_gap) + (missing_3d_context) together, leaving the difference (representation_ceiling + scaffold_generalization_gap) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.30127,
+        "variance_share": 0.1571,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1478,
+          "within_table_epistasis": -0.1054,
+          "antisymmetry_gap": -0.3164,
+          "stabilizing_blindness": 0.9034,
+          "scaffold_generalization_gap": -0.1542,
+          "cross_assay_transfer_gap": -0.1414,
+          "buried_core_tail_risk": 0.0554,
+          "missing_3d_context": -0.0634
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.301, 15.7% of remaining uncertainty): current data pins down (stabilizing_blindness) + (antisymmetry_gap) together, leaving the difference (stabilizing_blindness) \u2212 (antisymmetry_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "target_directions_final": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.45556,
+        "variance_share": 0.2689,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.177,
+          "antisymmetry_gap": 0.1231,
+          "scaffold_generalization_gap": -0.4389,
+          "cross_assay_transfer_gap": 0.6467,
+          "missing_3d_context": -0.5852
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.456, 26.9% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.31551,
+        "variance_share": 0.1862,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.4826,
+          "antisymmetry_gap": -0.093,
+          "stabilizing_blindness": 0.5431,
+          "scaffold_generalization_gap": -0.5184,
+          "cross_assay_transfer_gap": 0.1516,
+          "buried_core_tail_risk": 0.1296,
+          "missing_3d_context": 0.3935
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.316, 18.6% of remaining uncertainty): current data pins down (stabilizing_blindness + missing_3d_context) + (representation_ceiling + scaffold_generalization_gap) together, leaving the difference (stabilizing_blindness + missing_3d_context) \u2212 (representation_ceiling + scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.24173,
+        "variance_share": 0.1427,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.2236,
+          "antisymmetry_gap": 0.7118,
+          "stabilizing_blindness": -0.5256,
+          "scaffold_generalization_gap": -0.1481,
+          "cross_assay_transfer_gap": 0.1237,
+          "buried_core_tail_risk": 0.1418,
+          "missing_3d_context": 0.329
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.242, 14.3% of remaining uncertainty): current data pins down (antisymmetry_gap + missing_3d_context) + (stabilizing_blindness) together, leaving the difference (antisymmetry_gap + missing_3d_context) \u2212 (stabilizing_blindness) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "avoid_collinear_warnings": [],
     "allocations": [
       {
         "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
@@ -640,8 +1221,8 @@
         "unit_label": "domain_pdbs",
         "wave": 0,
         "total_cost_usd": 238.0,
-        "expected_eig_bits": 1.7343,
-        "marginal_eig_at_stop": 0.00729
+        "expected_eig_bits": 1.6666,
+        "marginal_eig_at_stop": 0.00714
       },
       {
         "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
@@ -651,8 +1232,8 @@
         "unit_label": "domain_sets",
         "wave": 0,
         "total_cost_usd": 275.0,
-        "expected_eig_bits": 0.7052,
-        "marginal_eig_at_stop": 0.02214
+        "expected_eig_bits": 0.687,
+        "marginal_eig_at_stop": 0.0217
       },
       {
         "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
@@ -662,8 +1243,8 @@
         "unit_label": "human_dms_assays",
         "wave": 0,
         "total_cost_usd": 400.0,
-        "expected_eig_bits": 0.6861,
-        "marginal_eig_at_stop": 0.02168
+        "expected_eig_bits": 0.4978,
+        "marginal_eig_at_stop": 0.01674
       },
       {
         "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
@@ -673,8 +1254,8 @@
         "unit_label": "crystal_pair_clusters",
         "wave": 0,
         "total_cost_usd": 540.0,
-        "expected_eig_bits": 0.6166,
-        "marginal_eig_at_stop": 0.01249
+        "expected_eig_bits": 0.5718,
+        "marginal_eig_at_stop": 0.01175
       },
       {
         "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
@@ -684,8 +1265,8 @@
         "unit_label": "curated_protein_sets",
         "wave": 0,
         "total_cost_usd": 360.0,
-        "expected_eig_bits": 0.3546,
-        "marginal_eig_at_stop": 0.01563
+        "expected_eig_bits": 0.3385,
+        "marginal_eig_at_stop": 0.01501
       },
       {
         "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
@@ -695,8 +1276,8 @@
         "unit_label": "sensitized_domain_screens",
         "wave": 1,
         "total_cost_usd": 77000.0,
-        "expected_eig_bits": 1.2712,
-        "marginal_eig_at_stop": 0.02708
+        "expected_eig_bits": 1.239,
+        "marginal_eig_at_stop": 0.02678
       },
       {
         "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
@@ -706,54 +1287,196 @@
         "unit_label": "variant_panels_24mut",
         "wave": 1,
         "total_cost_usd": 70000.0,
-        "expected_eig_bits": 0.8032,
-        "marginal_eig_at_stop": 0.03797
+        "expected_eig_bits": 0.7329,
+        "marginal_eig_at_stop": 0.03548
       }
     ],
-    "popper_wedge_baseline_eig_bits": 6.016,
-    "wide_over_wedge_eig_gain": 0.1551,
-    "wide_over_wedge_ratio": 1.0808,
-    "rationale": "Budget $150,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 2 wet-lab modalities ($147,000) adds +2.07b vs +1.92b for a matched-budget Popper wedge (1.08x wet-lab gain)."
+    "popper_wedge_baseline_eig_bits": 5.6397,
+    "wide_over_wedge_eig_gain": 0.0941,
+    "wide_over_wedge_ratio": 1.0501,
+    "rationale": "Budget $150,000: Wave 0 loaded 5 existing datasets ($1,813, +3.76b); Wave 1 matrix water-filling across 2 wet-lab modalities ($147,000) adds +1.97b vs +1.88b for a matched-budget Popper wedge (1.05x wet-lab gain)."
   },
   "budget_500k_load_first_plan": {
     "mode": "budget_constrained_waterfilling",
     "budget_usd": 500000.0,
     "total_cost_usd": 498313.0,
-    "total_expected_eig_bits": 8.5359,
+    "total_expected_eig_bits": 8.1257,
     "n_distinct_modalities": 11,
     "estimated_wall_days": 35.5,
     "wave0_loaded_cost_usd": 1813.0,
-    "wave0_loaded_eig_bits": 4.0968,
+    "wave0_loaded_eig_bits": 3.7617,
     "residual_axis_uncertainty_before": {
-      "representation_ceiling": 0.306,
-      "within_table_epistasis": 0.125,
+      "representation_ceiling": 0.2621,
+      "within_table_epistasis": 0.1097,
       "antisymmetry_gap": 0.25,
       "stabilizing_blindness": 0.35,
-      "scaffold_generalization_gap": 0.44,
-      "cross_assay_transfer_gap": 0.55,
-      "buried_core_tail_risk": 0.21,
+      "scaffold_generalization_gap": 0.3716,
+      "cross_assay_transfer_gap": 0.4261,
+      "buried_core_tail_risk": 0.1975,
       "missing_3d_context": 0.75
     },
     "residual_axis_uncertainty_after_wave0": {
-      "representation_ceiling": 0.2763,
-      "within_table_epistasis": 0.1121,
-      "antisymmetry_gap": 0.2062,
-      "stabilizing_blindness": 0.2806,
-      "scaffold_generalization_gap": 0.3442,
-      "cross_assay_transfer_gap": 0.3478,
-      "buried_core_tail_risk": 0.1783,
-      "missing_3d_context": 0.3116
+      "representation_ceiling": 0.242,
+      "within_table_epistasis": 0.0991,
+      "antisymmetry_gap": 0.2055,
+      "stabilizing_blindness": 0.2788,
+      "scaffold_generalization_gap": 0.3134,
+      "cross_assay_transfer_gap": 0.3082,
+      "buried_core_tail_risk": 0.1706,
+      "missing_3d_context": 0.2997
     },
     "residual_axis_uncertainty_final": {
-      "representation_ceiling": 0.1979,
-      "within_table_epistasis": 0.1076,
-      "antisymmetry_gap": 0.1727,
-      "stabilizing_blindness": 0.1923,
-      "scaffold_generalization_gap": 0.2324,
-      "cross_assay_transfer_gap": 0.2262,
-      "buried_core_tail_risk": 0.1306,
-      "missing_3d_context": 0.2369
+      "representation_ceiling": 0.1828,
+      "within_table_epistasis": 0.0945,
+      "antisymmetry_gap": 0.171,
+      "stabilizing_blindness": 0.1878,
+      "scaffold_generalization_gap": 0.1892,
+      "cross_assay_transfer_gap": 0.1831,
+      "buried_core_tail_risk": 0.1286,
+      "missing_3d_context": 0.2256
     },
+    "target_directions_before_plan": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.75,
+        "variance_share": 0.276,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "missing_3d_context": 1.0
+        },
+        "advice": "Dominant single-axis residual on `missing_3d_context` (\u03bb=0.750, 27.6% of remaining uncertainty). Any assay or dataset with substantial loading onto `missing_3d_context` resolves it directly."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.49485,
+        "variance_share": 0.1821,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "scaffold_generalization_gap": -0.5985,
+          "cross_assay_transfer_gap": 0.8011
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.495, 18.2% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.35,
+        "variance_share": 0.1288,
+        "confound_kind": "single_axis_blindspot",
+        "is_oblique_confound": false,
+        "target_vector": {
+          "stabilizing_blindness": 1.0
+        },
+        "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.350, 12.9% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+      }
+    ],
+    "target_directions_after_wave0": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.48659,
+        "variance_share": 0.2538,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1413,
+          "antisymmetry_gap": 0.0531,
+          "scaffold_generalization_gap": -0.5133,
+          "cross_assay_transfer_gap": 0.6365,
+          "buried_core_tail_risk": 0.0966,
+          "missing_3d_context": -0.545
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.487, 25.4% of remaining uncertainty): current data pins down (cross_assay_transfer_gap) + (scaffold_generalization_gap + missing_3d_context) together, leaving the difference (cross_assay_transfer_gap) \u2212 (scaffold_generalization_gap + missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.3259,
+        "variance_share": 0.17,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.6435,
+          "within_table_epistasis": -0.0612,
+          "stabilizing_blindness": -0.075,
+          "scaffold_generalization_gap": 0.4965,
+          "cross_assay_transfer_gap": -0.1769,
+          "buried_core_tail_risk": -0.1536,
+          "missing_3d_context": -0.524
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.326, 17.0% of remaining uncertainty): current data pins down (representation_ceiling + scaffold_generalization_gap) + (missing_3d_context) together, leaving the difference (representation_ceiling + scaffold_generalization_gap) \u2212 (missing_3d_context) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.30127,
+        "variance_share": 0.1571,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.1478,
+          "within_table_epistasis": -0.1054,
+          "antisymmetry_gap": -0.3164,
+          "stabilizing_blindness": 0.9034,
+          "scaffold_generalization_gap": -0.1542,
+          "cross_assay_transfer_gap": -0.1414,
+          "buried_core_tail_risk": 0.0554,
+          "missing_3d_context": -0.0634
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.301, 15.7% of remaining uncertainty): current data pins down (stabilizing_blindness) + (antisymmetry_gap) together, leaving the difference (stabilizing_blindness) \u2212 (antisymmetry_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "target_directions_final": [
+      {
+        "rank": 1,
+        "eigenvalue": 0.30485,
+        "variance_share": 0.2237,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": -0.5248,
+          "antisymmetry_gap": -0.2351,
+          "stabilizing_blindness": 0.4593,
+          "cross_assay_transfer_gap": -0.1557,
+          "buried_core_tail_risk": 0.0836,
+          "missing_3d_context": 0.6521
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.305, 22.4% of remaining uncertainty): current data pins down (stabilizing_blindness + missing_3d_context) + (representation_ceiling) together, leaving the difference (stabilizing_blindness + missing_3d_context) \u2212 (representation_ceiling) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 2,
+        "eigenvalue": 0.24715,
+        "variance_share": 0.1814,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "within_table_epistasis": -0.0548,
+          "antisymmetry_gap": -0.3944,
+          "stabilizing_blindness": 0.5485,
+          "scaffold_generalization_gap": -0.4009,
+          "cross_assay_transfer_gap": 0.3581,
+          "buried_core_tail_risk": 0.1504,
+          "missing_3d_context": -0.4786
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.247, 18.1% of remaining uncertainty): current data pins down (stabilizing_blindness + cross_assay_transfer_gap) + (antisymmetry_gap + scaffold_generalization_gap) together, leaving the difference (stabilizing_blindness + cross_assay_transfer_gap) \u2212 (antisymmetry_gap + scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      },
+      {
+        "rank": 3,
+        "eigenvalue": 0.23532,
+        "variance_share": 0.1727,
+        "confound_kind": "contrast_confound",
+        "is_oblique_confound": true,
+        "target_vector": {
+          "representation_ceiling": 0.516,
+          "within_table_epistasis": -0.0551,
+          "antisymmetry_gap": -0.4604,
+          "stabilizing_blindness": 0.2485,
+          "scaffold_generalization_gap": 0.1757,
+          "cross_assay_transfer_gap": -0.5061,
+          "buried_core_tail_risk": -0.4118
+        },
+        "advice": "Oblique contrast confound (\u03bb=0.235, 17.3% of remaining uncertainty): current data pins down (representation_ceiling) + (antisymmetry_gap + cross_assay_transfer_gap) together, leaving the difference (representation_ceiling) \u2212 (antisymmetry_gap + cross_assay_transfer_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+      }
+    ],
+    "avoid_collinear_warnings": [],
     "allocations": [
       {
         "name": "LOAD_01_AlphaFoldDB_Domainome_3D_PDBs",
@@ -763,8 +1486,8 @@
         "unit_label": "domain_pdbs",
         "wave": 0,
         "total_cost_usd": 238.0,
-        "expected_eig_bits": 1.7343,
-        "marginal_eig_at_stop": 0.00729
+        "expected_eig_bits": 1.6666,
+        "marginal_eig_at_stop": 0.00714
       },
       {
         "name": "LOAD_02_MegaScale_DoubleMutant_Epistasis",
@@ -774,8 +1497,8 @@
         "unit_label": "domain_sets",
         "wave": 0,
         "total_cost_usd": 275.0,
-        "expected_eig_bits": 0.7052,
-        "marginal_eig_at_stop": 0.02214
+        "expected_eig_bits": 0.687,
+        "marginal_eig_at_stop": 0.0217
       },
       {
         "name": "LOAD_05_ProteinGym_VAMPseq_Oblique_DMS",
@@ -785,8 +1508,8 @@
         "unit_label": "human_dms_assays",
         "wave": 0,
         "total_cost_usd": 400.0,
-        "expected_eig_bits": 0.6861,
-        "marginal_eig_at_stop": 0.02168
+        "expected_eig_bits": 0.4978,
+        "marginal_eig_at_stop": 0.01674
       },
       {
         "name": "LOAD_03_RCSB_PDB_Mutant_Xtal_Pairs",
@@ -796,8 +1519,8 @@
         "unit_label": "crystal_pair_clusters",
         "wave": 0,
         "total_cost_usd": 540.0,
-        "expected_eig_bits": 0.6166,
-        "marginal_eig_at_stop": 0.01249
+        "expected_eig_bits": 0.5718,
+        "marginal_eig_at_stop": 0.01175
       },
       {
         "name": "LOAD_04_FireProtDB_ProTherm_Ssym_Calorimetry",
@@ -807,8 +1530,8 @@
         "unit_label": "curated_protein_sets",
         "wave": 0,
         "total_cost_usd": 360.0,
-        "expected_eig_bits": 0.3546,
-        "marginal_eig_at_stop": 0.01563
+        "expected_eig_bits": 0.3385,
+        "marginal_eig_at_stop": 0.01501
       },
       {
         "name": "WET_2_Oblique_Sensitized_MultiMutant_DMS",
@@ -818,19 +1541,8 @@
         "unit_label": "sensitized_domain_screens",
         "wave": 1,
         "total_cost_usd": 77000.0,
-        "expected_eig_bits": 1.2712,
-        "marginal_eig_at_stop": 0.02118
-      },
-      {
-        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
-        "modality": "orthogonal_calorimetry_tails",
-        "acquisition_kind": "wet_lab_experiment",
-        "units": 16,
-        "unit_label": "variant_panels_24mut",
-        "wave": 1,
-        "total_cost_usd": 70000.0,
-        "expected_eig_bits": 0.8032,
-        "marginal_eig_at_stop": 0.0337
+        "expected_eig_bits": 1.239,
+        "marginal_eig_at_stop": 0.02042
       },
       {
         "name": "WET_3_Paired_Cellular_aPCA_Plus_InVitro_dG",
@@ -840,8 +1552,19 @@
         "unit_label": "paired_human_domains",
         "wave": 1,
         "total_cost_usd": 100000.0,
-        "expected_eig_bits": 0.7667,
-        "marginal_eig_at_stop": 0.02868
+        "expected_eig_bits": 0.8739,
+        "marginal_eig_at_stop": 0.0314
+      },
+      {
+        "name": "WET_4_Orthogonal_Calorimetry_DSC_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "acquisition_kind": "wet_lab_experiment",
+        "units": 16,
+        "unit_label": "variant_panels_24mut",
+        "wave": 1,
+        "total_cost_usd": 70000.0,
+        "expected_eig_bits": 0.7329,
+        "marginal_eig_at_stop": 0.03141
       },
       {
         "name": "WET_1_Reverse_And_DoubleMutant_Cycles",
@@ -851,8 +1574,8 @@
         "unit_label": "domain_cycle_libraries",
         "wave": 1,
         "total_cost_usd": 92000.0,
-        "expected_eig_bits": 0.6706,
-        "marginal_eig_at_stop": 0.02195
+        "expected_eig_bits": 0.6403,
+        "marginal_eig_at_stop": 0.02121
       },
       {
         "name": "WET_5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
@@ -862,8 +1585,8 @@
         "unit_label": "mutant_structures",
         "wave": 1,
         "total_cost_usd": 84000.0,
-        "expected_eig_bits": 0.6059,
-        "marginal_eig_at_stop": 0.03996
+        "expected_eig_bits": 0.5812,
+        "marginal_eig_at_stop": 0.03886
       },
       {
         "name": "WET_6_HighDisagreement_Unseen_Natural_Folds",
@@ -873,13 +1596,13 @@
         "unit_label": "unseen_natural_domains",
         "wave": 1,
         "total_cost_usd": 73500.0,
-        "expected_eig_bits": 0.3214,
-        "marginal_eig_at_stop": 0.01063
+        "expected_eig_bits": 0.2967,
+        "marginal_eig_at_stop": 0.0099
       }
     ],
-    "popper_wedge_baseline_eig_bits": 6.8321,
-    "wide_over_wedge_eig_gain": 1.7038,
-    "wide_over_wedge_ratio": 1.6229,
-    "rationale": "Budget $500,000: Wave 0 loaded 5 existing datasets ($1,813, +4.10b); Wave 1 matrix water-filling across 6 wet-lab modalities ($496,500) adds +4.44b vs +2.74b for a matched-budget Popper wedge (1.62x wet-lab gain)."
+    "popper_wedge_baseline_eig_bits": 6.4492,
+    "wide_over_wedge_eig_gain": 1.6766,
+    "wide_over_wedge_ratio": 1.6239,
+    "rationale": "Budget $500,000: Wave 0 loaded 5 existing datasets ($1,813, +3.76b); Wave 1 matrix water-filling across 6 wet-lab modalities ($496,500) adds +4.36b vs +2.69b for a matched-budget Popper wedge (1.62x wet-lab gain)."
   }
 }

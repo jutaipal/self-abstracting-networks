@@ -27,6 +27,47 @@ from san.hasa import (
 RESULTS_OUT = REPO_ROOT / "results" / "biophysics_experimental_direction_plans.json"
 
 
+def build_current_oblique_baseline_datasets() -> list[DataTypeSpec]:
+    """What our current biophysics model was ALREADY trained on (oblique/confounded baseline data!).
+
+    Conditioning Σ_0 on these exposes exact off-diagonal confounds (e.g., protease stability vs.
+    3D core relaxation, cellular aPCA abundance vs. scaffold transfer) BEFORE Wave 0 even starts!
+    """
+    return [
+        DataTypeSpec(
+            name="CURRENT_01_MegaScale_Proteolysis_Train",
+            modality="current_megascale_proteolysis",
+            acquisition_kind="load_existing_dataset",
+            description="Already-trained Rocklin MegaScale single-mutant cDNA proteolysis (oblique: mixes folding ΔΔG, within-table epistasis & protease cleavage accessibility).",
+            unit_label="domains",
+            unit_cost_usd=0.0,
+            half_saturation=35.0,
+            snr_per_unit=1.0,
+            available_existing_units=120,
+            diagnostic_affinities={
+                "within_table_epistasis": 0.65,
+                "representation_ceiling": 0.45,
+                "buried_core_tail_risk": 0.35,
+            },
+        ),
+        DataTypeSpec(
+            name="CURRENT_02_Domainome_aPCA_Train",
+            modality="current_domainome_apca",
+            acquisition_kind="load_existing_dataset",
+            description="Already-trained Lehner Domainome 1.0 aPCA abundance screens (oblique: mixes folding ΔΔG with cellular expression/degron stability).",
+            unit_label="domains",
+            unit_cost_usd=0.0,
+            half_saturation=40.0,
+            snr_per_unit=0.90,
+            available_existing_units=60,
+            diagnostic_affinities={
+                "cross_assay_transfer_gap": 0.70,
+                "scaffold_generalization_gap": 0.65,
+            },
+        ),
+    ]
+
+
 def build_biophysics_full_catalogue() -> list[DataTypeSpec]:
     """5 existing public datasets (Wave 0) + 8 wet-lab experiment types (Wave 1, oblique + targeted)."""
     existing_datasets = [
@@ -184,7 +225,7 @@ def build_biophysics_full_catalogue() -> list[DataTypeSpec]:
             max_units_per_wave=20,
             diagnostic_affinities={
                 "cross_assay_transfer_gap": 1.00,
-                "scaffold_generalization_gap": 0.50,
+                "scaffold_generalization_gap": -0.45,   # Paired aPCA − in-vitro ΔΔG directly contrasts cellular vs fold gauge!
                 "representation_ceiling": 0.40,
             },
         ),
@@ -259,8 +300,9 @@ def build_biophysics_full_catalogue() -> list[DataTypeSpec]:
             snr_per_unit=0.90,
             max_units_per_wave=50,
             diagnostic_affinities={
-                "representation_ceiling": 0.25,
-                "within_table_epistasis": 0.25,
+                "representation_ceiling": 0.55,
+                "within_table_epistasis": 0.65,
+                "buried_core_tail_risk": 0.35,
             },
         ),
         DataTypeSpec(
@@ -285,7 +327,11 @@ def build_biophysics_full_catalogue() -> list[DataTypeSpec]:
 
 
 def main() -> None:
-    head = ExperimentalDirectionHead(build_biophysics_full_catalogue())
+    current_oblique = build_current_oblique_baseline_datasets()
+    head = ExperimentalDirectionHead(
+        build_biophysics_full_catalogue(),
+        current_data_sources=current_oblique,
+    )
 
     # Real measured diagnostic profile for Frontier Stack (ThermoStack_Grand + H-ASA + ESM3dG / Domainome audit)
     diag_frontier = ModelDiagnosticsForExperiment(
@@ -305,7 +351,9 @@ def main() -> None:
     rank_wet_before = head.rank_data_types(diag_frontier, acquisition_kind_filter="wet_lab_experiment")
 
     Sigma0, w = head._init_covariance(diag_frontier)
+    targets_before = head.diagnose_oblique_targets(Sigma0, top_k=3)
     Sigma_after0, w0_allocs, w0_cost, w0_eig, w0_days = head._run_wave0_load_existing(Sigma0, w)
+    targets_after0 = head.diagnose_oblique_targets(Sigma_after0, top_k=3)
     rank_wet_after = head.rank_data_types(diag_frontier, Sigma_override=Sigma_after0, acquisition_kind_filter="wet_lab_experiment")
 
     p_uncon = head.plan_unconstrained(diag_frontier, load_existing_first=True)
@@ -314,7 +362,10 @@ def main() -> None:
     p_500k = head.plan_with_budget(diag_frontier, 500_000.0, load_existing_first=True)
 
     payload = {
+        "current_oblique_baseline_datasets": [c.to_dict() for c in current_oblique],
         "signals_before": diag_frontier.signal_vector(),
+        "target_directions_before_wave0": [t.to_dict() for t in targets_before],
+        "target_directions_after_wave0": [t.to_dict() for t in targets_after0],
         "wave0_existing_datasets_ranking": [r.to_dict() for r in rank_existing],
         "wet_lab_ranking_BEFORE_loading_existing": [r.to_dict() for r in rank_wet_before],
         "wet_lab_ranking_AFTER_loading_existing": [r.to_dict() for r in rank_wet_after],
@@ -326,18 +377,31 @@ def main() -> None:
     RESULTS_OUT.parent.mkdir(parents=True, exist_ok=True)
     RESULTS_OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
-    print("=== WAVE 0: LOAD EXISTING PUBLIC DATASETS FIRST (BEFORE ANY WET-LAB!) ===", flush=True)
+    print("=== SPECTRAL TARGET VECTORS & DECONFOUNDING ADVICE (FROM CURRENT OBLIQUE BASELINE DATA) ===", flush=True)
+    for t in targets_before:
+        print(f"  [Before Wave 0] #{t.rank} ({t.confound_kind}, λ={t.eigenvalue:.3f}, {100*t.variance_share:.1f}%): vec={t.target_vector}", flush=True)
+        print(f"      Advice: {t.advice}", flush=True)
+    for t in targets_after0:
+        print(f"  [After  Wave 0] #{t.rank} ({t.confound_kind}, λ={t.eigenvalue:.3f}, {100*t.variance_share:.1f}%): vec={t.target_vector}", flush=True)
+        print(f"      Advice: {t.advice}", flush=True)
+    if p_uncon.avoid_collinear_warnings:
+        print("\n=== COLLINEAR REPEAT WARNINGS ===", flush=True)
+        for msg in p_uncon.avoid_collinear_warnings:
+            print(f"  ! {msg}", flush=True)
+
+    print("\n=== WAVE 0: LOAD EXISTING PUBLIC DATASETS FIRST (BEFORE ANY WET-LAB!) ===", flush=True)
     for a in w0_allocs:
         print(f"  Wave 0 | {a.name:44s} | {a.units:3d} {a.unit_label:22s} | ${a.total_cost_usd:6,.0f} | +{a.expected_eig_bits:.3f}b", flush=True)
     print(f"  --> Total Wave 0: ${w0_cost:,.0f} ({w0_days:.1f}d) harvested +{w0_eig:.2f} EIG bits!", flush=True)
 
-    print("\n=== HOW LOADING EXISTING DATA SHIFTS WET-LAB MARGINAL UTILITY (OBLIQUE PROJECTION) ===", flush=True)
+    print("\n=== HOW LOADING EXISTING DATA + OBLIQUE CONDITIONING SHIFTS WET-LAB MARGINAL UTILITY ===", flush=True)
     before_map = {r.name: r for r in rank_wet_before}
     for i, r in enumerate(rank_wet_after, 1):
         rb = before_map[r.name]
         print(
             f"  #{i} {r.name:44s} | MU/$10k: {rb.marginal_utility_per_10k_usd:.4f} -> {r.marginal_utility_per_10k_usd:.4f}b "
-            f"| v^T Σ v: {rb.oblique_projection_energy:.3f} -> {r.oblique_projection_energy:.3f} | drivers={r.dominant_drivers}",
+            f"| v^T Σ v: {rb.oblique_projection_energy:.3f} -> {r.oblique_projection_energy:.3f} "
+            f"| angle_eff={100*r.angle_break_efficiency:4.1f}% | drivers={r.dominant_drivers}",
             flush=True,
         )
 

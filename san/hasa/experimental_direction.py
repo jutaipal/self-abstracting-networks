@@ -3,20 +3,27 @@
 Treats **loading existing public datasets** and **running new wet-lab experiments** inside one
 unified Bayesian D-optimal information-acquisition framework (`wide → think → wide`, F41/F47):
 
-  1. **Wave 0 — Load Existing Data FIRST:** Existing datasets (`acquisition_kind="load_existing_dataset"`)
-     have tiny curation/compute cost and sub-day latency. Loading them updates the posterior
-     information matrix `Λ ← Λ + n_j * s_j * v_j v_j^T` BEFORE a single wet-lab dollar is planned.
-  2. **Exact Oblique (Non-Orthogonal) Projection Gain (Matrix Determinant Lemma):**
-     Every source has a projection vector `v_m ∈ R^K` onto the `K` latent physical failure axes.
-     Non-orthogonal / oblique modalities work naturally whenever they project onto unresolved
-     needed dimensions (`v_m^T Σ_W v_m > 0`):
-       `ΔI_m(Δn | Λ) = 0.5 * log2(1 + Δn * s_m * (v_m^T Λ^{-1} v_m))`.
-     Exact Sherman–Morrison updates shrink `Σ = Λ^{-1}` along `v_m`, automatically discounting
-     correlated redundancy (F31) while keeping orthogonal residual components intact.
-  3. **Wide Active Learning Beats Popper Wedges (`MetaLearningTheory.lean` Thm 3):**
-     Because `0.5 * log2 det(Λ)` is strictly concave in `Λ`, water-filling marginal EIG per dollar
-     (budget-constrained) and wide parallel Wave 1 screens (unconstrained) strictly dominate
-     narrow single-axis Popperian wedges.
+    1. **Baseline Oblique Conditioning (`current_data_sources`):** Already-observed / training
+       datasets (often oblique/confounded, e.g., protease stability mixing folding ΔΔG with
+       cleavage accessibility, or aPCA mixing stability with cellular degradation) update the
+       initial covariance `Σ_cur = (Σ_0^{-1} + Σ_c n_c p_c v_c v_c^T)^{-1}` BEFORE Wave 0.
+       This immediately exposes off-diagonal confounds (`A − B`) that diagonal axis errors hide.
+    2. **Dual Output — Target Vectors + Plain-English Deconfounding Advice:**
+       Eigendecomposes `Σ_cur` into top unresolved target vectors `{(q_j, λ_j)}` (lossless for
+       agents / H-ASA / automated dataset search) paired with human-readable deconfounding advice
+       and collinear-repeat warnings (exploiting the exact `sin²(ψ − φ)` angle-breaking rule).
+    3. **Wave 0 — Load Existing Data FIRST:** Existing datasets (`acquisition_kind="load_existing_dataset"`)
+       have tiny curation/compute cost and sub-day latency. Loading them updates `Σ` BEFORE a
+       single wet-lab dollar is planned.
+    4. **Exact Oblique (Non-Orthogonal) Projection Gain (Matrix Determinant Lemma):**
+       Every source has a projection vector `v_m ∈ R^K` (declared or estimated empirically via
+       `estimate_empirical_projection`). Non-orthogonal / oblique modalities work naturally whenever
+       they project onto unresolved needed dimensions (`v_m^T Σ v_m > 0`):
+         `ΔI_m(Δn | Σ) = log2(1 + Δn * p_m * (v_m^T Σ v_m))`.
+       Exact Sherman–Morrison updates shrink `Σ` along `v_m`, automatically discounting collinear
+       redundancy while rewarding angle-breaking proxies.
+    5. **Wide Active Learning Beats Popper Wedges (`MetaLearningTheory.lean` Thm 3):**
+       Strictly concave `log2 det` water-filling dominates narrow single-axis Popperian wedges.
 """
 from __future__ import annotations
 
@@ -118,6 +125,86 @@ class ModelDiagnosticsForExperiment:
 
 
 @dataclass
+class SpectralTargetDirection:
+    """One unresolved eigenmode of `Σ`: lossless signed target vector + human deconfounding advice."""
+
+    rank: int
+    eigenvalue: float
+    variance_share: float
+    confound_kind: str                      # "contrast_confound" | "coupled_blindspot" | "single_axis_blindspot"
+    is_oblique_confound: bool
+    target_vector: Dict[str, float]         # Signed unit eigenvector loadings q_{j,k} for |q| >= 0.05
+    advice: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "rank": int(self.rank),
+            "eigenvalue": round(float(self.eigenvalue), 5),
+            "variance_share": round(float(self.variance_share), 4),
+            "confound_kind": self.confound_kind,
+            "is_oblique_confound": bool(self.is_oblique_confound),
+            "target_vector": {k: round(float(v), 4) for k, v in self.target_vector.items()},
+            "advice": self.advice,
+        }
+
+
+def estimate_empirical_projection(
+    candidate_signal: np.ndarray,
+    residual_axis_matrix: np.ndarray,
+    axes: Sequence[str] = LATENT_FAILURE_AXES,
+) -> Dict[str, float]:
+    """Estimate signed oblique projection loadings `v_m` empirically from data/residual geometry.
+
+    Parameters
+    ----------
+    candidate_signal:
+        Shape `(n,)` for a single candidate assay/label vector, or `(n, p)` for a candidate
+        feature matrix (in which case we project onto the top residual-aligned linear combination
+        via ridge-free SVD so signed oblique couplings are preserved).
+    residual_axis_matrix:
+        Shape `(n, K)` matrix whose columns correspond to `axes` (e.g., per-sample residual
+        indicators or latent mechanism scores across the `K` failure axes).
+    """
+    R = np.asarray(residual_axis_matrix, dtype=np.float64)
+    if R.ndim != 2 or R.shape[1] != len(axes):
+        raise ValueError(f"residual_axis_matrix must have shape (n, {len(axes)}), got {R.shape}")
+    C = np.asarray(candidate_signal, dtype=np.float64)
+    if C.ndim == 1:
+        c = C - float(np.mean(C))
+    elif C.ndim == 2:
+        if C.shape[0] != R.shape[0]:
+            raise ValueError(f"Row mismatch: candidate_signal has {C.shape[0]}, residual_axis_matrix has {R.shape[0]}")
+        Cc = C - np.mean(C, axis=0, keepdims=True)
+        Rc = R - np.mean(R, axis=0, keepdims=True)
+        # Orthonormalize C via SVD and take the direction maximally aligned with residual subspace R
+        U, s, _ = np.linalg.svd(Cc, full_matrices=False)
+        keep = s > 1e-10 * (float(s[0]) if s.size else 1.0)
+        if not np.any(keep):
+            return {ax: 0.0 for ax in axes}
+        Uk = U[:, keep]
+        # Top singular vector of Uk^T Rc gives the strongest linear combination in col(C) aligned with R
+        Ur, _, _ = np.linalg.svd(Uk.T @ Rc, full_matrices=False)
+        c = Uk @ Ur[:, 0]
+    else:
+        raise ValueError("candidate_signal must be 1D or 2D")
+
+    c_norm = float(np.linalg.norm(c))
+    if c_norm <= 1e-12:
+        return {ax: 0.0 for ax in axes}
+    c_unit = c / c_norm
+
+    out: Dict[str, float] = {}
+    for k, ax in enumerate(axes):
+        rk = R[:, k] - float(np.mean(R[:, k]))
+        r_norm = float(np.linalg.norm(rk))
+        if r_norm <= 1e-12:
+            out[ax] = 0.0
+        else:
+            out[ax] = float(np.clip(np.dot(c_unit, rk / r_norm), -1.0, 1.0))
+    return out
+
+
+@dataclass
 class DataTypeUtilityScore:
     """Marginal utility ranking entry for one candidate data source (dataset or wet-lab)."""
 
@@ -126,10 +213,11 @@ class DataTypeUtilityScore:
     acquisition_kind: str
     orthogonality_group: str
     diagnostic_relevance: float
-    oblique_projection_energy: float       # Exact v_m^T Σ_W v_m onto unresolved needed dimensions!
+    oblique_projection_energy: float       # Exact v_m^T Σ v_m onto unresolved needed dimensions!
     marginal_eig_first_unit: float
     marginal_utility_per_10k_usd: float
     dominant_drivers: List[str] = field(default_factory=list)
+    angle_break_efficiency: float = 1.0    # Exact (v_m^T Σ_cur v_m) / (v_m^T Σ_prior v_m) ∈ [0, 1] (~sin²(ψ−φ))!
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -139,6 +227,7 @@ class DataTypeUtilityScore:
             "orthogonality_group": self.orthogonality_group,
             "diagnostic_relevance": round(float(self.diagnostic_relevance), 4),
             "oblique_projection_energy": round(float(self.oblique_projection_energy), 5),
+            "angle_break_efficiency": round(float(self.angle_break_efficiency), 4),
             "marginal_eig_first_unit": round(float(self.marginal_eig_first_unit), 5),
             "marginal_utility_per_10k_usd": round(float(self.marginal_utility_per_10k_usd), 5),
             "dominant_drivers": list(self.dominant_drivers),
@@ -189,6 +278,10 @@ class ExperimentalPlan:
     residual_axis_uncertainty_before: Dict[str, float] = field(default_factory=dict)
     residual_axis_uncertainty_after_wave0: Dict[str, float] = field(default_factory=dict)
     residual_axis_uncertainty_final: Dict[str, float] = field(default_factory=dict)
+    target_directions_before_plan: List[SpectralTargetDirection] = field(default_factory=list)
+    target_directions_after_wave0: List[SpectralTargetDirection] = field(default_factory=list)
+    target_directions_final: List[SpectralTargetDirection] = field(default_factory=list)
+    avoid_collinear_warnings: List[str] = field(default_factory=list)
     popper_wedge_baseline_eig_bits: float = 0.0
     wide_over_wedge_eig_gain: float = 0.0
     wide_over_wedge_ratio: float = 1.0
@@ -207,6 +300,10 @@ class ExperimentalPlan:
             "residual_axis_uncertainty_before": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_before.items()},
             "residual_axis_uncertainty_after_wave0": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_after_wave0.items()},
             "residual_axis_uncertainty_final": {k: round(float(v), 4) for k, v in self.residual_axis_uncertainty_final.items()},
+            "target_directions_before_plan": [d.to_dict() for d in self.target_directions_before_plan],
+            "target_directions_after_wave0": [d.to_dict() for d in self.target_directions_after_wave0],
+            "target_directions_final": [d.to_dict() for d in self.target_directions_final],
+            "avoid_collinear_warnings": list(self.avoid_collinear_warnings),
             "allocations": [a.to_dict() for a in self.allocations],
             "popper_wedge_baseline_eig_bits": round(float(self.popper_wedge_baseline_eig_bits), 4),
             "wide_over_wedge_eig_gain": round(float(self.wide_over_wedge_eig_gain), 4),
@@ -241,21 +338,141 @@ class ExperimentalDirectionHead:
         self,
         data_types: Sequence[DataTypeSpec],
         *,
+        current_data_sources: Sequence[DataTypeSpec] = (),
         same_group_redundancy_decay: float = 0.65,   # Kept for API backward compat; exact matrix Σ handles overlap!
         min_marginal_eig_bits: float = 0.008,
     ) -> None:
         self.data_types: List[DataTypeSpec] = list(data_types)
+        self.current_data_sources: List[DataTypeSpec] = list(current_data_sources)
         self.same_group_redundancy_decay = float(same_group_redundancy_decay)
         self.min_marginal_eig_bits = float(min_marginal_eig_bits)
 
-    def _init_covariance(self, diag: ModelDiagnosticsForExperiment) -> Tuple[np.ndarray, np.ndarray]:
-        """Build initial diagnostic-weighted prior covariance `Σ_0` and axis need weights `w`."""
+    def _init_covariance(
+        self,
+        diag: ModelDiagnosticsForExperiment,
+        current_data_sources: Optional[Sequence[DataTypeSpec]] = None,
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        """Build posterior covariance `Σ_cur` conditioned on any already-observed oblique datasets."""
         sig_map = diag.signal_vector()
         w = np.array([float(sig_map.get(ax, 0.0)) for ax in LATENT_FAILURE_AXES], dtype=np.float64)
-        # Active axes start with unit prior variance scaled by need weight w_k (inactive axes get 0!)
-        # Scaling Σ_0 = diag(w) makes v_m^T Σ_0 v_m equal exact need-weighted projection energy!
-        Sigma0 = np.diag(w.copy())
-        return Sigma0, w
+        Sigma = np.diag(w.copy())
+        sources = self.current_data_sources if current_data_sources is None else list(current_data_sources)
+        for src in sources:
+            n_obs = int(
+                src.available_existing_units
+                if src.available_existing_units is not None
+                else max(0, round(float(src.current_coverage)))
+            )
+            if n_obs <= 0:
+                continue
+            v = self._weighted_v(src, w)
+            # Already-observed precision adds linearly in n_obs / half_saturation starting from Σ_0
+            p_base = float(src.snr_per_unit) / max(float(src.half_saturation), 1e-6)
+            Sigma = self._sherman_morrison_update(Sigma, v, n_obs, p_base)
+        return Sigma, w
+
+    def diagnose_oblique_targets(
+        self,
+        Sigma: np.ndarray,
+        *,
+        top_k: int = 3,
+    ) -> List[SpectralTargetDirection]:
+        """Eigendecompose `Σ` into lossless target vectors + human-readable deconfounding advice."""
+        evals, evecs = np.linalg.eigh(0.5 * (Sigma + Sigma.T))
+        order = np.argsort(evals)[::-1]
+        evals = np.maximum(evals[order], 0.0)
+        evecs = evecs[:, order]
+        tot_var = float(np.sum(evals))
+        if tot_var <= 1e-12:
+            return []
+
+        out: List[SpectralTargetDirection] = []
+        for idx in range(min(int(top_k), len(evals))):
+            lam = float(evals[idx])
+            if lam <= 1e-6:
+                break
+            q = evecs[:, idx].copy()
+            # Canonical sign: make the largest-magnitude component positive
+            dom_i = int(np.argmax(np.abs(q)))
+            if q[dom_i] < 0.0:
+                q = -q
+            vec_dict = {
+                LATENT_FAILURE_AXES[i]: float(q[i])
+                for i in range(len(LATENT_FAILURE_AXES))
+                if abs(float(q[i])) >= 0.05
+            }
+            pos_axes = [LATENT_FAILURE_AXES[i] for i in range(len(q)) if float(q[i]) >= 0.25]
+            neg_axes = [LATENT_FAILURE_AXES[i] for i in range(len(q)) if float(q[i]) <= -0.25]
+            share = lam / tot_var
+
+            if pos_axes and neg_axes:
+                kind = "contrast_confound"
+                is_oblique = True
+                pos_str = " + ".join(pos_axes[:2])
+                neg_str = " + ".join(neg_axes[:2])
+                advice = (
+                    f"Oblique contrast confound (λ={lam:.3f}, {100.0 * share:.1f}% of remaining uncertainty): "
+                    f"current data pins down ({pos_str}) + ({neg_str}) together, leaving the difference "
+                    f"({pos_str}) − ({neg_str}) unidentifiable. Do NOT repeat collinear combined assays; "
+                    f"break the angle (sin²(ψ−φ)) with a paired differential contrast, a single-axis anchor "
+                    f"on one pole, or a cheap differently-angled proxy."
+                )
+            elif len(pos_axes) >= 2:
+                kind = "coupled_blindspot"
+                is_oblique = False
+                pos_str = " + ".join(pos_axes[:3])
+                advice = (
+                    f"Coupled unresolved subspace (λ={lam:.3f}, {100.0 * share:.1f}% of remaining uncertainty) "
+                    f"across [{pos_str}]. A wide multi-axis or oblique proxy loading positively on these axes "
+                    f"harvests high EIG per dollar."
+                )
+            else:
+                kind = "single_axis_blindspot"
+                is_oblique = False
+                dom_ax = LATENT_FAILURE_AXES[dom_i]
+                advice = (
+                    f"Dominant single-axis residual on `{dom_ax}` (λ={lam:.3f}, {100.0 * share:.1f}% of remaining "
+                    f"uncertainty). Any assay or dataset with substantial loading onto `{dom_ax}` resolves it directly."
+                )
+
+            out.append(
+                SpectralTargetDirection(
+                    rank=idx + 1,
+                    eigenvalue=lam,
+                    variance_share=share,
+                    confound_kind=kind,
+                    is_oblique_confound=is_oblique,
+                    target_vector=vec_dict,
+                    advice=advice,
+                )
+            )
+        return out
+
+    def _detect_collinear_traps(
+        self,
+        Sigma_cur: np.ndarray,
+        w: np.ndarray,
+        specs: Sequence[DataTypeSpec],
+    ) -> List[str]:
+        """Flag assays whose diagonal relevance looks high while true oblique `v^T Σ v` collapsed."""
+        Sigma_diag = np.diag(np.maximum(np.diag(Sigma_cur), 0.0))
+        Sigma_prior = np.diag(w.copy())
+        warnings: List[str] = []
+        for spec in specs:
+            v = self._weighted_v(spec, w)
+            prior_q = float(v @ Sigma_prior @ v)
+            if prior_q <= 1e-9:
+                continue
+            true_q = float(v @ Sigma_cur @ v)
+            diag_q = float(v @ Sigma_diag @ v)
+            eff = true_q / prior_q
+            # Flag either severe saturation vs prior (<25%) OR diagonal illusion (off-diagonals cancel >45%)
+            if (diag_q >= 0.12 and true_q < 0.55 * diag_q) or (prior_q >= 0.25 and eff < 0.25):
+                warnings.append(
+                    f"Avoid collinear repeat `{spec.name}`: angle-break efficiency={100.0 * eff:.1f}% "
+                    f"(true v^T Σ v={true_q:.3f} vs naive diagonal={diag_q:.3f}); already covered by current/loaded oblique data."
+                )
+        return warnings
 
     @staticmethod
     def _effective_unit_precision(spec: DataTypeSpec) -> float:
@@ -303,9 +520,11 @@ class ExperimentalDirectionHead:
         *,
         Sigma_override: Optional[np.ndarray] = None,
         acquisition_kind_filter: Optional[str] = None,
+        current_data_sources: Optional[Sequence[DataTypeSpec]] = None,
     ) -> List[DataTypeUtilityScore]:
         """Rank candidate data sources by exact oblique-projection marginal utility given `Σ`."""
-        Sigma0, w = self._init_covariance(diag)
+        Sigma0, w = self._init_covariance(diag, current_data_sources=current_data_sources)
+        Sigma_prior = np.diag(w.copy())
         Sigma = Sigma0 if Sigma_override is None else Sigma_override
         sig_map = diag.signal_vector()
 
@@ -316,6 +535,8 @@ class ExperimentalDirectionHead:
             v = self._weighted_v(spec, w)
             p_m = self._effective_unit_precision(spec)
             proj_energy = float(v @ Sigma @ v)
+            prior_energy = float(v @ Sigma_prior @ v)
+            angle_eff = float(np.clip(proj_energy / prior_energy, 0.0, 1.0)) if prior_energy > 1e-12 else 0.0
             eig1 = self._matrix_eig_gain(Sigma, v, 1, p_m)
             # Pilot batch for amortized setup comparison
             cap = spec.available_existing_units if (spec.acquisition_kind == "load_existing_dataset" and spec.available_existing_units is not None) else spec.max_units_per_wave
@@ -324,15 +545,15 @@ class ExperimentalDirectionHead:
             pilot_eig = self._matrix_eig_gain(Sigma, v, pilot_n, p_m)
             per_10k = float(10_000.0 * pilot_eig / max(pilot_cost, 1e-6))
 
-            # Identify top diagnostic drivers from current residual diagonal * affinity
+            # Identify top diagnostic drivers from current residual diagonal * |affinity|
             diag_res = np.maximum(np.diag(Sigma), 0.0)
             drivers = []
             for i, ax in enumerate(LATENT_FAILURE_AXES):
-                score = float(spec.diagnostic_affinities.get(ax, 0.0)) * float(diag_res[i]) * (1.0 if sig_map[ax] > 0 else 0.0)
+                score = abs(float(spec.diagnostic_affinities.get(ax, 0.0))) * float(diag_res[i]) * (1.0 if sig_map[ax] > 0 else 0.0)
                 if score > 0.02:
                     drivers.append((score, ax))
             drivers.sort(reverse=True)
-            rel = float(sum(float(spec.diagnostic_affinities.get(ax, 0.0)) * float(diag_res[i]) for i, ax in enumerate(LATENT_FAILURE_AXES)))
+            rel = float(sum(abs(float(spec.diagnostic_affinities.get(ax, 0.0))) * float(diag_res[i]) for i, ax in enumerate(LATENT_FAILURE_AXES)))
 
             out.append(
                 DataTypeUtilityScore(
@@ -342,6 +563,7 @@ class ExperimentalDirectionHead:
                     orthogonality_group=spec.orthogonality_group,
                     diagnostic_relevance=rel,
                     oblique_projection_energy=proj_energy,
+                    angle_break_efficiency=angle_eff,
                     marginal_eig_first_unit=eig1,
                     marginal_utility_per_10k_usd=per_10k,
                     dominant_drivers=[ax for _, ax in drivers[:3]],
@@ -418,10 +640,12 @@ class ExperimentalDirectionHead:
         *,
         marginal_stop_bits: float = 0.015,
         load_existing_first: bool = True,
+        current_data_sources: Optional[Sequence[DataTypeSpec]] = None,
     ) -> ExperimentalPlan:
         """Cycle-optimal Load-First + Wide Parallel Multi-Wave plan without a dollar budget cap."""
-        Sigma0, w = self._init_covariance(diag)
+        Sigma0, w = self._init_covariance(diag, current_data_sources=current_data_sources)
         unc_before = self._axis_uncertainties(Sigma0)
+        targets_before = self.diagnose_oblique_targets(Sigma0)
         if diag.aleatoric_noise_floor_hit or float(np.max(w)) <= 1e-9:
             return ExperimentalPlan(
                 mode="unconstrained_wide_parallel",
@@ -442,9 +666,11 @@ class ExperimentalDirectionHead:
         else:
             Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = Sigma0.copy(), [], 0.0, 0.0, 0.0
         unc_after0 = self._axis_uncertainties(Sigma_post0)
+        targets_after0 = self.diagnose_oblique_targets(Sigma_post0)
 
         # Stage 1: Wide Parallel Wet-Lab Planning strictly on residual posterior Σ_post0!
         wet_specs = [s for s in self.data_types if s.acquisition_kind != "load_existing_dataset"]
+        collinear_warnings = self._detect_collinear_traps(Sigma_post0, w, wet_specs)
         cur_S = Sigma_post0.copy()
         units_alloc: Dict[str, int] = {s.name: 0 for s in wet_specs}
         eig_contrib: Dict[str, float] = {s.name: 0.0 for s in wet_specs}
@@ -521,6 +747,10 @@ class ExperimentalDirectionHead:
             residual_axis_uncertainty_before=unc_before,
             residual_axis_uncertainty_after_wave0=unc_after0,
             residual_axis_uncertainty_final=self._axis_uncertainties(cur_S),
+            target_directions_before_plan=targets_before,
+            target_directions_after_wave0=targets_after0,
+            target_directions_final=self.diagnose_oblique_targets(cur_S),
+            avoid_collinear_warnings=collinear_warnings,
             popper_wedge_baseline_eig_bits=tot_wedge,
             wide_over_wedge_eig_gain=tot_eig - tot_wedge,
             wide_over_wedge_ratio=ratio,
@@ -537,11 +767,13 @@ class ExperimentalDirectionHead:
         budget_usd: float,
         *,
         load_existing_first: bool = True,
+        current_data_sources: Optional[Sequence[DataTypeSpec]] = None,
     ) -> ExperimentalPlan:
         """Exact matrix D-optimal water-filling under hard budget `budget_usd` (Load-First + Wide Wet-Lab)."""
         B = max(0.0, float(budget_usd))
-        Sigma0, w = self._init_covariance(diag)
+        Sigma0, w = self._init_covariance(diag, current_data_sources=current_data_sources)
         unc_before = self._axis_uncertainties(Sigma0)
+        targets_before = self.diagnose_oblique_targets(Sigma0)
         if B <= 0.0 or diag.aleatoric_noise_floor_hit or float(np.max(w)) <= 1e-9:
             return ExperimentalPlan(
                 mode="budget_constrained_waterfilling",
@@ -562,9 +794,11 @@ class ExperimentalDirectionHead:
         else:
             Sigma_post0, w0_allocs, w0_cost, w0_eig, w0_days = Sigma0.copy(), [], 0.0, 0.0, 0.0
         unc_after0 = self._axis_uncertainties(Sigma_post0)
+        targets_after0 = self.diagnose_oblique_targets(Sigma_post0)
 
         # Stage 1: Allocate remaining budget across wet-lab modalities via exact matrix marginal-EIG-per-dollar!
         wet_specs = [s for s in self.data_types if s.acquisition_kind != "load_existing_dataset"]
+        collinear_warnings = self._detect_collinear_traps(Sigma_post0, w, wet_specs)
         cur_S = Sigma_post0.copy()
         units_alloc: Dict[str, int] = {s.name: 0 for s in wet_specs}
         eig_contrib: Dict[str, float] = {s.name: 0.0 for s in wet_specs}
@@ -670,6 +904,10 @@ class ExperimentalDirectionHead:
             residual_axis_uncertainty_before=unc_before,
             residual_axis_uncertainty_after_wave0=unc_after0,
             residual_axis_uncertainty_final=self._axis_uncertainties(cur_S),
+            target_directions_before_plan=targets_before,
+            target_directions_after_wave0=targets_after0,
+            target_directions_final=self.diagnose_oblique_targets(cur_S),
+            avoid_collinear_warnings=collinear_warnings,
             popper_wedge_baseline_eig_bits=tot_wedge,
             wide_over_wedge_eig_gain=tot_eig - tot_wedge,
             wide_over_wedge_ratio=ratio,

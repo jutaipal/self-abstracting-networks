@@ -1,10 +1,13 @@
 """Unit tests for `san.hasa.ExperimentalDirectionHead` (marginal data-type utility & wide > wedge)."""
 from __future__ import annotations
 
+import numpy as np
+
 from san.hasa import (
     DataTypeSpec,
     ExperimentalDirectionHead,
     ModelDiagnosticsForExperiment,
+    estimate_empirical_projection,
 )
 
 
@@ -210,4 +213,119 @@ def test_wave0_load_existing_datasets_first_reduces_wet_lab_waste_and_oblique_pr
     # On remaining wet-lab budget, the cheap OBLIQUE multi-axis proxy MUST beat the expensive single-axis assay!
     w1 = [a for a in plan.allocations if a.wave == 1]
     assert len(w1) >= 1 and w1[0].name == "Cheap_Oblique_Sensitized_MultiMutant_DMS"
+
+
+def test_oblique_current_data_emits_contrast_eigenvector_and_rejects_collinear_repeat() -> None:
+    """When current training data is oblique (e.g., A + B confounded), Σ_cur has a contrast eigenvector (A − B).
+    The head must emit BOTH the signed target vector and deconfounding advice, reject collinear repeats
+    (even when diagonal uncertainty still looks ~50%!), and pick angle-breaking proxies."""
+    # Current oblique training dataset measures (antisymmetry_gap + stabilizing_blindness) along (+0.707, +0.707)
+    current_oblique = [
+        DataTypeSpec(
+            name="CURRENT_Oblique_Train_A_Plus_B",
+            modality="oblique_baseline",
+            acquisition_kind="load_existing_dataset",
+            description="Already-observed oblique assay measuring A + B together",
+            unit_label="assays",
+            unit_cost_usd=0.0,
+            half_saturation=5.0,
+            snr_per_unit=1.0,
+            available_existing_units=200,
+            diagnostic_affinities={"antisymmetry_gap": 0.7071, "stabilizing_blindness": 0.7071},
+        )
+    ]
+    candidates = [
+        # TRAP: Collinear repeat along exact same (+0.707, +0.707) angle — cheap, high naive diagonal score, ZERO real info!
+        DataTypeSpec(
+            name="TRAP_Collinear_Repeat_A_Plus_B",
+            modality="collinear_repeat",
+            acquisition_kind="wet_lab_experiment",
+            description="Collinear repeat of already-observed A + B assay",
+            unit_label="panels",
+            unit_cost_usd=1_000.0,
+            setup_cost_usd=1_000.0,
+            half_saturation=5.0,
+            snr_per_unit=1.2,
+            diagnostic_affinities={"antisymmetry_gap": 0.7071, "stabilizing_blindness": 0.7071},
+        ),
+        # ANGLE-BREAKER 1: Differently-angled oblique proxy (+0.85, -0.35) — breaks the confound cleanly!
+        DataTypeSpec(
+            name="WIN_AngleBreaking_Oblique_Proxy",
+            modality="angle_breaker",
+            acquisition_kind="wet_lab_experiment",
+            description="Cheap differently-angled oblique proxy breaking A + B degeneracy",
+            unit_label="panels",
+            unit_cost_usd=2_000.0,
+            setup_cost_usd=2_000.0,
+            half_saturation=8.0,
+            snr_per_unit=1.0,
+            diagnostic_affinities={"antisymmetry_gap": 0.85, "stabilizing_blindness": -0.35},
+        ),
+        # ANGLE-BREAKER 2: Pure single-axis anchor (1.0, 0.0) — also breaks A + B confound at sin²(45°) = 0.5!
+        DataTypeSpec(
+            name="ALT_Single_Axis_Anchor_A",
+            modality="single_axis_anchor",
+            acquisition_kind="wet_lab_experiment",
+            description="Single-axis anchor on A alone",
+            unit_label="panels",
+            unit_cost_usd=3_500.0,
+            setup_cost_usd=4_000.0,
+            half_saturation=8.0,
+            snr_per_unit=1.0,
+            diagnostic_affinities={"antisymmetry_gap": 1.0},
+        ),
+    ]
+    diag = ModelDiagnosticsForExperiment(
+        unexplained_epistemic_var=0.0,
+        adversary_rbb_r2=0.0,
+        catastrophic_error_rate=0.0,
+        antisymmetry_violation=0.90,
+        positive_effect_blindness=0.90,
+    )
+    head = ExperimentalDirectionHead(candidates, current_data_sources=current_oblique)
+    ranked = head.rank_data_types(diag)
+    plan = head.plan_with_budget(diag, budget_usd=30_000.0)
+
+    # 1. Diagonal uncertainties are STILL ~50% of prior on BOTH axes (proving diagonal-only would be fooled!)
+    assert plan.residual_axis_uncertainty_before["antisymmetry_gap"] > 0.40
+    assert plan.residual_axis_uncertainty_before["stabilizing_blindness"] > 0.40
+
+    # 2. Top spectral target direction MUST recover the exact contrast confound (+0.707, -0.707) + advice!
+    assert len(plan.target_directions_before_plan) >= 1
+    top_dir = plan.target_directions_before_plan[0]
+    assert top_dir.confound_kind == "contrast_confound"
+    assert top_dir.is_oblique_confound is True
+    v_a = top_dir.target_vector["antisymmetry_gap"]
+    v_b = top_dir.target_vector["stabilizing_blindness"]
+    assert v_a * v_b < -0.45  # Opposing signs (~+0.707 and -0.707)!
+    assert "Do NOT repeat collinear" in top_dir.advice
+
+    # 3. Collinear trap MUST have tiny angle_break_efficiency (<5%), trigger a warning, and get $0 allocation!
+    trap = next(r for r in ranked if r.name == "TRAP_Collinear_Repeat_A_Plus_B")
+    breaker = next(r for r in ranked if r.name == "WIN_AngleBreaking_Oblique_Proxy")
+    anchor = next(r for r in ranked if r.name == "ALT_Single_Axis_Anchor_A")
+    assert trap.angle_break_efficiency < 0.05
+    assert breaker.angle_break_efficiency > 0.70
+    assert anchor.angle_break_efficiency > 0.45
+    assert ranked[0].name == "WIN_AngleBreaking_Oblique_Proxy"
+    assert any("TRAP_Collinear_Repeat_A_Plus_B" in w_msg for w_msg in plan.avoid_collinear_warnings)
+    assert all(a.name != "TRAP_Collinear_Repeat_A_Plus_B" for a in plan.allocations)
+
+
+def test_empirical_projection_estimation_from_residuals() -> None:
+    """Verify `estimate_empirical_projection` recovers signed oblique loadings directly from residual matrices."""
+    rng = np.random.default_rng(7)
+    n = 400
+    # 8 zero-mean orthonormal residual axes
+    X = rng.normal(size=(n, 8))
+    X -= X.mean(axis=0, keepdims=True)
+    Q, _ = np.linalg.qr(X)
+    Q -= Q.mean(axis=0, keepdims=True)
+    Q /= np.linalg.norm(Q, axis=0, keepdims=True)
+    # Candidate oblique signal = 0.8 * axis_2 (antisymmetry) - 0.6 * axis_3 (stabilizing)
+    c = 0.8 * Q[:, 2] - 0.6 * Q[:, 3]
+    est = estimate_empirical_projection(c, Q)
+    assert abs(est["antisymmetry_gap"] - 0.8) < 1e-6
+    assert abs(est["stabilizing_blindness"] - (-0.6)) < 1e-6
+    assert abs(est["missing_3d_context"]) < 1e-6
 
