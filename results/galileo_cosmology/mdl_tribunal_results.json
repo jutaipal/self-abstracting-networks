@@ -1,0 +1,218 @@
+{
+  "wall_seconds": 2.33,
+  "trial1_galileo": {
+    "a_single_planet_mars_only": {
+      "n_obs": 200,
+      "ptolemy_mdl_bits": -1712.8,
+      "helio_mdl_bits": -1712.8,
+      "delta_bits_galileo_minus_pope": 0.0,
+      "verdict": "EXACT TIE (0.0 bits) \u2014 1-planet sky motion is kinematically equivalent!"
+    },
+    "b_joint_5_planets_tycho": {
+      "n_obs": 1000,
+      "ptolemy_unshared_k25_mdl_bits": -8575.81,
+      "copernicus_tycho_shared_k17_mdl_bits": -8615.67,
+      "kepler_heliocentric_k12_mdl_bits": -8640.59,
+      "copernicus_savings_vs_ptolemy_bits": 39.86,
+      "kepler_savings_vs_ptolemy_bits": 64.78,
+      "verdict": "GALILEO/COPERNICUS WINS by 39.9 bits (shared Earth orbit) and 64.8 bits with Kepler's 3rd Law; Tycho ties Copernicus until dynamics/parallax!"
+    },
+    "c_galileo_1610_phases_of_venus": {
+      "n_obs": 200,
+      "ptolemy_nll_bits": 8898.22,
+      "galileo_helio_nll_bits": -530.53,
+      "galileo_win_bits": 9428.74,
+      "ptolemy_max_phase_error": 0.5,
+      "verdict": "DECISIVE KNOCKOUT FOR GALILEO (thousands of bits!) \u2014 Ptolemy cannot produce gibbous/full Venus!"
+    },
+    "d_galileo_freefall_inclined_plane": {
+      "san_blind_rmse": 0.2929,
+      "san_blind_rules": [
+        "+6.23*hinge_pos_0_-0.898",
+        "+5.05*hinge_pos_0_0.848",
+        "+5.69*hinge_pos_0_0.066",
+        "+4.13*linear_0"
+      ],
+      "san_with_square_rmse": 0.2229,
+      "san_with_square_rules": [
+        "+1.12*hinge_pos_0_-0.898",
+        "+0.78*hinge_pos_0_0.848",
+        "+0.93*hinge_pos_0_0.066",
+        "+11.44*linear_0",
+        "+2.71*square_0"
+      ],
+      "mass_included_with_square": false
+    }
+  },
+  "trial2_dark_matter": {
+    "n_galaxies": 153,
+    "n_points": 3069,
+    "models": {
+      "Pure_Newton_Baryons": {
+        "k_params": 0,
+        "rmse_dex": 0.521,
+        "nll_profile_bits": 3395.3,
+        "mdl_profile_bits": 3395.3,
+        "nll_obs_sigma_bits": 62893.2,
+        "mdl_obs_sigma_bits": 62893.2
+      },
+      "Universal_1p_MOND_RAR": {
+        "k_params": 1,
+        "fitted_a0_ms2": 1.069e-10,
+        "rmse_dex": 0.1572,
+        "param_bits": 5.8,
+        "nll_profile_bits": -1908.5,
+        "mdl_profile_bits": -1902.7,
+        "nll_obs_sigma_bits": -1324.2,
+        "mdl_obs_sigma_bits": -1318.4
+      },
+      "Universal_2p_BaryonCoupled_DM_or_RAR": {
+        "k_params": 2,
+        "fitted_params": [
+          -10.274,
+          0.411
+        ],
+        "rmse_dex": 0.1583,
+        "param_bits": 11.6,
+        "nll_profile_bits": -1878.2,
+        "mdl_profile_bits": -1866.6,
+        "nll_obs_sigma_bits": -1244.4,
+        "mdl_obs_sigma_bits": -1232.9
+      },
+      "PerGalaxy_NFW_DarkMatter_Halos": {
+        "k_params": 306,
+        "rmse_dex": 0.083,
+        "param_bits_local_bic": 603.2,
+        "param_bits_global_bic": 1772.3,
+        "nll_profile_bits": -4736.4,
+        "mdl_profile_local_bits": -4133.2,
+        "mdl_profile_global_bits": -2964.1,
+        "nll_obs_sigma_bits": -5218.1,
+        "mdl_obs_sigma_local_bits": -4614.9,
+        "mdl_obs_sigma_global_bits": -3445.8,
+        "unseen_galaxy_naive_rmse_dex": 0.2857
+      }
+    },
+    "mdl_deltas_vs_1p_RAR": {
+      "Newton_minus_RAR_profile_bits": 5298.0,
+      "PerGalNFW_local_minus_RAR_profile_bits": -2230.5,
+      "PerGalNFW_global_minus_RAR_profile_bits": -1061.4,
+      "PerGalNFW_local_minus_RAR_sigma_bits": -3296.5,
+      "PerGalNFW_global_minus_RAR_sigma_bits": -2127.4
+    }
+  },
+  "trial3_dark_energy": {
+    "dataset": "Pantheon+ SH0ES (Brout et al. 2022), deduplicated Hubble flow zHD >= 0.01",
+    "n_unique_supernovae": 1473,
+    "z_range": [
+      0.0102,
+      2.2614
+    ],
+    "n_train_lowz_le_0p5": 1263,
+    "n_ood_highz_gt_0p5": 210,
+    "models": {
+      "1_EdS_MatterOnly_Flat": {
+        "k_params": 1,
+        "best_params": [
+          0.094
+        ],
+        "chi2": 1226.83,
+        "rmse_mag": 0.2105,
+        "nll_bits": -390.86,
+        "param_bits": 5.26,
+        "mdl_total_bits": -385.6,
+        "ood_highz_nll_bits": 111.26,
+        "ood_highz_rmse_mag": 0.3262
+      },
+      "2_Open_MatterOnly_NoDE": {
+        "k_params": 2,
+        "best_params": [
+          -0.0351,
+          0.0
+        ],
+        "chi2": 668.77,
+        "rmse_mag": 0.1576,
+        "nll_bits": -793.42,
+        "param_bits": 10.52,
+        "mdl_total_bits": -782.89,
+        "ood_highz_nll_bits": -78.49,
+        "ood_highz_rmse_mag": 0.1654
+      },
+      "3_Flat_LCDM_DarkEnergy": {
+        "k_params": 2,
+        "best_params": [
+          -0.0905,
+          0.3504
+        ],
+        "chi2": 637.37,
+        "rmse_mag": 0.153,
+        "nll_bits": -816.06,
+        "param_bits": 10.52,
+        "mdl_total_bits": -805.54,
+        "ood_highz_nll_bits": -79.81,
+        "ood_highz_rmse_mag": 0.1566
+      },
+      "4_Curved_LCDM": {
+        "k_params": 3,
+        "best_params": [
+          -0.0862,
+          0.3017,
+          0.58
+        ],
+        "chi2": 636.85,
+        "rmse_mag": 0.153,
+        "nll_bits": -816.44,
+        "param_bits": 15.79,
+        "mdl_total_bits": -800.65,
+        "ood_highz_nll_bits": -75.57,
+        "ood_highz_rmse_mag": 0.1652
+      },
+      "5_Flat_wCDM": {
+        "k_params": 3,
+        "best_params": [
+          -0.0857,
+          0.2933,
+          -0.8668
+        ],
+        "chi2": 636.95,
+        "rmse_mag": 0.153,
+        "nll_bits": -816.37,
+        "param_bits": 15.79,
+        "mdl_total_bits": -800.58,
+        "ood_highz_nll_bits": -76.64,
+        "ood_highz_rmse_mag": 0.1628
+      },
+      "6_Flat_w0waCDM_DynamicDE": {
+        "k_params": 4,
+        "best_params": [
+          -0.0872,
+          0.1128,
+          -0.7134,
+          0.6442
+        ],
+        "chi2": 636.8,
+        "rmse_mag": 0.153,
+        "nll_bits": -816.48,
+        "param_bits": 21.05,
+        "mdl_total_bits": -795.43,
+        "ood_highz_nll_bits": -78.25,
+        "ood_highz_rmse_mag": 0.1581
+      }
+    },
+    "mdl_bits_relative_to_FlatLCDM": {
+      "1_EdS_MatterOnly_Flat": 419.94,
+      "2_Open_MatterOnly_NoDE": 22.65,
+      "3_Flat_LCDM_DarkEnergy": 0.0,
+      "4_Curved_LCDM": 4.89,
+      "5_Flat_wCDM": 4.96,
+      "6_Flat_w0waCDM_DynamicDE": 10.11
+    },
+    "blind_san_on_eds_residual": {
+      "accepted_rules": [
+        "+0.145*linear_1"
+      ],
+      "test_r2_on_eds_residual": 0.4818,
+      "null_false_discoveries": 0
+    }
+  }
+}
