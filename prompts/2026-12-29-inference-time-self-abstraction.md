@@ -110,3 +110,42 @@
   - `unified-self-abstractor-api`: `55d20b6` (Added `self_abstractor_theory_primitives.py` consolidating `conformal_hypersphere_denoise` [from `music-kolmogorov-wormhole` Part 9], `UniversalVilleSwitch` [Wall 2], `SpectralRLCTPhaseSwitch` [Wall 6], and `CoveringNetKraftGate` [Wall 5], re-exported cleanly in `self_abstractor_api.py`; `16/16` pytest passing including `test_bit_for_bit_default_invariance`)
   - `inference-time-self-abstraction`: `5d2c6ff` (Option B Flagship Real Human Genomics Consolidation: `benchmark_flagship_human_consolidation.py`, `plot_flagship_human_consolidation.py`, visually verified 300-DPI `figures/flagship_human_consolidation.png`, `FLAGSHIP_HUMAN_CONSOLIDATION_REPORT.md`, and `CROSS_BRANCH_SYNTHESIS_AND_AUDIT.md`; de novo `FluidWormhole_PureCrystal` [2,594 params, 28.3x < CNN, zero known PWMs] hits K562 R2=0.4253 [94.2% of 73k CNN 0.4515] while beating CNN on all 15,341 Kircher 2019 CAGI5 SNVs: K562 r=0.2789 vs 0.2167 [p=8.57e-10, rho=0.2238 vs 0.1753] and HepG2 r=0.2356 vs 0.1868, cuts neutral flank clutter -19.4%, 0/5 permuted-null FWER; honestly records negative blind L1-soft Hypersphere shrinkage on correlated continuous Ridge weights and K562-only cross-cell motif limits)
   - `main`: `4efe5b9` (additively appended 4 verified rows to `LEADERBOARD.tsv` and updated `README.md` with Option B flagship results & 16/16 Unified API primitives)
+
+21. `2026-12-30T00:14:30Z`
+> is the api now SAN level API, or just ASA api? is anything else working well enough to add, or is it all ASA?
+
+22. `2026-12-30T00:22:40Z`
+> OK here are some suggestions from Astra
+>
+> Continue the inference-time self-abstraction research in jutaipal/self-abstracting-networks. Read the relevant research branches, including inference-time-self-abstraction, unified-self-abstractor-api, meta-self-abstractor and adversarial-self-abstractor.
+>
+> **intent**
+>
+> Develop a model whose level of abstraction is dynamically appropriate to the particular problem encountered during inference.
+>
+> A highly compressed model should be able to recover relevant particulars, discover new distinctions, reconsider previous conclusions and subsequently return to an economical representation. Investigate whether this can substantially improve predictive performance, adaptability and computational efficiency.
+>
+> The attached counterexample demonstrates that a previously useful modification can become actively harmful. Establish why the current implementation fails and whether this exposes a more general limitation.
+>
+> Explore the following questions freely.
+>
+> - Can the model recognise that its current abstraction is inadequate before observing the correct answer?
+> - Can it distinguish a transient exception, a previously hidden mechanism and a genuine change of regime?
+> - Can it maintain competing interpretations until the evidence discriminates between them?
+> - Can it recover a discarded distinction or invent a new representation when both the predictor and its existing adversaries are blind?
+> - Can it learn which parts of its own reasoning require additional computation?
+> - Can useful discoveries be consolidated across episodes without accumulating obsolete assumptions?
+>
+> Distinguish temporary inference, episode-specific learning and persistent knowledge. Establish what information each requires and what remains fundamentally unknowable.
+>
+> Use familiar, unfamiliar, disappearing, reversing and recurring mechanisms. Include cases where the correct grouping, alignment or representation is itself unknown. Compare against strong static, adaptive and computationally matched alternatives.
+>
+> Evaluate predictive accuracy, rare and catastrophic errors, adaptation speed, forgetting, false revisions and actual computational cost. Maintain strict causal evaluation.
+>
+> The ultimate objective is a system that allocates its representational and computational capacity according to the problem actually encountered.
+>
+> Nothing in the current architecture is sacred. Develop theory alongside discriminating experiments. Seek external evaluation of promising findings and preserve unresolved problems for successor models.
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `inference-time-self-abstraction`: `c78a22a1` (12 new Lean 4.37.1 theorems in `proofs/ReversibleDynamicAbstraction.lean` [87 total across 5 files, EXIT=0, zero sorry, zero warnings, standard axioms only]; new `dynamic_reversible_itsa.py` [`DynamicReversibleITSA`, `CompetingHypothesisGroup`, `LearnedComputeAllocator`]; `benchmark_dynamic_reversible_itsa.py`, `plot_dynamic_reversible_itsa.py`, visually verified 6-panel 300-DPI `figures/dynamic_reversible_itsa.png`, `DYNAMIC_REVERSIBLE_ITSA_REPORT.md`, and 5/5 passing `test_itsa.py`; solves cumulative hysteresis counterexample via O(1) zero-backlog reverse Page-CUSUM [T=1200 reversal RMSE 0.74 vs 4.79 Legacy ITSA, 1-step flip, 0.000 anchor drift], 3-way disambiguation [0 burst FP, 0% 50-null FWER], Version Space [CatErr 63.4%->6.7%], blind 3-XOR representation invention via transient Fluid Wormhole [R2 +0.885 vs +0.230 Legacy, 0.44 ms/step post-drop], 5-episode DORMANT lifecycle [0 obsolete harm in Ep2, 4.1x-7.4x faster revival in Ep4/Ep5], and learned selective compute [96.4% hard recall, CatErr 17.9%->0.6% at 25% budget])
+  - `main`: `2f5a55f` (updated `README.md` to 87 Lean 4 theorems + Dynamic & Reversible ITSA summary and appended verified row to `LEADERBOARD.tsv`)
