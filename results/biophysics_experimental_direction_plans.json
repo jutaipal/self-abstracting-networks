@@ -1,0 +1,659 @@
+{
+  "frontier_thermostack_hasa": {
+    "signals": {
+      "representation_ceiling": 0.30600000000000005,
+      "within_table_epistasis": 0.125,
+      "antisymmetry_gap": 0.25,
+      "stabilizing_blindness": 0.35,
+      "scaffold_generalization_gap": 0.44,
+      "cross_assay_transfer_gap": 0.55,
+      "buried_core_tail_risk": 0.21000000000000002,
+      "missing_3d_context": 0.75
+    },
+    "marginal_utility_ranking": [
+      {
+        "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+        "modality": "mutant_3d_structures_solvent",
+        "orthogonality_group": "structural_relaxation_water",
+        "diagnostic_relevance": 1.1664,
+        "marginal_eig_first_unit": 0.20801,
+        "marginal_utility_per_10k_usd": 0.20255,
+        "dominant_drivers": [
+          "missing_3d_context",
+          "representation_ceiling",
+          "buried_core_tail_risk"
+        ]
+      },
+      {
+        "name": "1_Reverse_And_DoubleMutant_Cycles",
+        "modality": "double_mutant_antisym_cycles",
+        "orthogonality_group": "thermodynamic_symmetry_epistasis",
+        "diagnostic_relevance": 0.8265,
+        "marginal_eig_first_unit": 0.1178,
+        "marginal_utility_per_10k_usd": 0.19554,
+        "dominant_drivers": [
+          "stabilizing_blindness",
+          "antisymmetry_gap",
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+        "modality": "stabilizing_enriched_screens",
+        "orthogonality_group": "thermodynamic_symmetry_epistasis",
+        "diagnostic_relevance": 0.6,
+        "marginal_eig_first_unit": 0.08904,
+        "marginal_utility_per_10k_usd": 0.18735,
+        "dominant_drivers": [
+          "stabilizing_blindness",
+          "antisymmetry_gap",
+          "within_table_epistasis"
+        ]
+      },
+      {
+        "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+        "modality": "paired_cross_assay_cellular",
+        "orthogonality_group": "cellular_vs_invitro_gauge",
+        "diagnostic_relevance": 1.1599,
+        "marginal_eig_first_unit": 0.13762,
+        "marginal_utility_per_10k_usd": 0.18365,
+        "dominant_drivers": [
+          "cross_assay_transfer_gap",
+          "missing_3d_context",
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "orthogonality_group": "calorimetry_absolute_truth",
+        "diagnostic_relevance": 0.5992,
+        "marginal_eig_first_unit": 0.11705,
+        "marginal_utility_per_10k_usd": 0.18128,
+        "dominant_drivers": [
+          "representation_ceiling",
+          "buried_core_tail_risk",
+          "stabilizing_blindness"
+        ]
+      },
+      {
+        "name": "2_HighDisagreement_Unseen_Natural_Folds",
+        "modality": "unseen_natural_folds_dms",
+        "orthogonality_group": "fold_diversity",
+        "diagnostic_relevance": 0.785,
+        "marginal_eig_first_unit": 0.02989,
+        "marginal_utility_per_10k_usd": 0.07683,
+        "dominant_drivers": [
+          "scaffold_generalization_gap",
+          "representation_ceiling",
+          "buried_core_tail_risk"
+        ]
+      },
+      {
+        "name": "7_More_DeNovo_MiniProtein_Proteolysis",
+        "modality": "denovo_miniprotein_dms",
+        "orthogonality_group": "fold_diversity",
+        "diagnostic_relevance": 0.1078,
+        "marginal_eig_first_unit": 0.00068,
+        "marginal_utility_per_10k_usd": 0.00281,
+        "dominant_drivers": [
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "8_SequenceOnly_Global_AbsDG_No3D",
+        "modality": "mgnify_seq_only_absdg",
+        "orthogonality_group": "global_abs_dg",
+        "diagnostic_relevance": 0.066,
+        "marginal_eig_first_unit": 7e-05,
+        "marginal_utility_per_10k_usd": 0.00024,
+        "dominant_drivers": [
+          "scaffold_generalization_gap"
+        ]
+      }
+    ],
+    "unconstrained_wide_plan": {
+      "mode": "unconstrained_wide_parallel",
+      "budget_usd": null,
+      "total_cost_usd": 520200.0,
+      "total_expected_eig_bits": 7.3084,
+      "n_distinct_modalities": 6,
+      "estimated_wall_days": 56.0,
+      "allocations": [
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 12,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 84000.0,
+          "expected_eig_bits": 1.5942,
+          "marginal_eig_at_stop": 0.08374
+        },
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 24,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 92000.0,
+          "expected_eig_bits": 1.4911,
+          "marginal_eig_at_stop": 0.03494
+        },
+        {
+          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+          "modality": "stabilizing_enriched_screens",
+          "units": 24,
+          "unit_label": "sensitized_domain_screens",
+          "wave": 2,
+          "total_cost_usd": 73200.0,
+          "expected_eig_bits": 0.7207,
+          "marginal_eig_at_stop": 0.01668
+        },
+        {
+          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+          "modality": "paired_cross_assay_cellular",
+          "units": 20,
+          "unit_label": "paired_human_domains",
+          "wave": 1,
+          "total_cost_usd": 100000.0,
+          "expected_eig_bits": 1.6709,
+          "marginal_eig_at_stop": 0.05203
+        },
+        {
+          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+          "modality": "orthogonal_calorimetry_tails",
+          "units": 16,
+          "unit_label": "variant_panels_24mut",
+          "wave": 1,
+          "total_cost_usd": 70000.0,
+          "expected_eig_bits": 1.0373,
+          "marginal_eig_at_stop": 0.03695
+        },
+        {
+          "name": "2_HighDisagreement_Unseen_Natural_Folds",
+          "modality": "unseen_natural_folds_dms",
+          "units": 38,
+          "unit_label": "unseen_natural_domains",
+          "wave": 1,
+          "total_cost_usd": 101000.0,
+          "expected_eig_bits": 0.7942,
+          "marginal_eig_at_stop": 0.01492
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 3.4495,
+      "wide_over_wedge_eig_gain": 3.8589,
+      "wide_over_wedge_ratio": 2.1187,
+      "rationale": "Wide parallel multi-wave design across 6 orthogonal modalities (Wave 1 parallel in 35d + Wave 2 refinement in 21d): achieves 7.31 EIG bits vs. 3.45 bits for a matched-cost narrow Popper wedge (2.12x information efficiency)."
+    },
+    "budget_50k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 50000.0,
+      "total_cost_usd": 48000.0,
+      "total_expected_eig_bits": 0.9792,
+      "n_distinct_modalities": 1,
+      "estimated_wall_days": 35.0,
+      "allocations": [
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 6,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 48000.0,
+          "expected_eig_bits": 0.9792,
+          "marginal_eig_at_stop": 0.11939
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 0.9792,
+      "wide_over_wedge_eig_gain": 0.0,
+      "wide_over_wedge_ratio": 1.0,
+      "rationale": "Budget-constrained concave water-filling ($48,000 / $50,000) spread across 1 parallel modalities: yields 0.98 EIG bits vs. 0.98 bits for spending the same $50,000 on a narrow single-axis Popper wedge (1.00x gain)."
+    },
+    "budget_150k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 150000.0,
+      "total_cost_usd": 150000.0,
+      "total_expected_eig_bits": 2.9537,
+      "n_distinct_modalities": 3,
+      "estimated_wall_days": 35.0,
+      "allocations": [
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 8,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 60000.0,
+          "expected_eig_bits": 1.2101,
+          "marginal_eig_at_stop": 0.10455
+        },
+        {
+          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+          "modality": "paired_cross_assay_cellular",
+          "units": 9,
+          "unit_label": "paired_human_domains",
+          "wave": 1,
+          "total_cost_usd": 50500.0,
+          "expected_eig_bits": 0.9568,
+          "marginal_eig_at_stop": 0.07907
+        },
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 9,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 39500.0,
+          "expected_eig_bits": 0.7868,
+          "marginal_eig_at_stop": 0.06234
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 2.3438,
+      "wide_over_wedge_eig_gain": 0.6099,
+      "wide_over_wedge_ratio": 1.2602,
+      "rationale": "Budget-constrained concave water-filling ($150,000 / $150,000) spread across 3 parallel modalities: yields 2.95 EIG bits vs. 2.34 bits for spending the same $150,000 on a narrow single-axis Popper wedge (1.26x gain)."
+    },
+    "budget_500k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 500000.0,
+      "total_cost_usd": 499600.0,
+      "total_expected_eig_bits": 7.1796,
+      "n_distinct_modalities": 6,
+      "estimated_wall_days": 35.0,
+      "allocations": [
+        {
+          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+          "modality": "paired_cross_assay_cellular",
+          "units": 20,
+          "unit_label": "paired_human_domains",
+          "wave": 1,
+          "total_cost_usd": 100000.0,
+          "expected_eig_bits": 1.6709,
+          "marginal_eig_at_stop": 0.05203
+        },
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 12,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 84000.0,
+          "expected_eig_bits": 1.5942,
+          "marginal_eig_at_stop": 0.08374
+        },
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 24,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 92000.0,
+          "expected_eig_bits": 1.4911,
+          "marginal_eig_at_stop": 0.03494
+        },
+        {
+          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+          "modality": "orthogonal_calorimetry_tails",
+          "units": 16,
+          "unit_label": "variant_panels_24mut",
+          "wave": 1,
+          "total_cost_usd": 70000.0,
+          "expected_eig_bits": 1.0373,
+          "marginal_eig_at_stop": 0.03695
+        },
+        {
+          "name": "2_HighDisagreement_Unseen_Natural_Folds",
+          "modality": "unseen_natural_folds_dms",
+          "units": 32,
+          "unit_label": "unseen_natural_domains",
+          "wave": 1,
+          "total_cost_usd": 86000.0,
+          "expected_eig_bits": 0.7003,
+          "marginal_eig_at_stop": 0.0162
+        },
+        {
+          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+          "modality": "stabilizing_enriched_screens",
+          "units": 22,
+          "unit_label": "sensitized_domain_screens",
+          "wave": 1,
+          "total_cost_usd": 67600.0,
+          "expected_eig_bits": 0.6858,
+          "marginal_eig_at_stop": 0.01773
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 3.4495,
+      "wide_over_wedge_eig_gain": 3.73,
+      "wide_over_wedge_ratio": 2.0813,
+      "rationale": "Budget-constrained concave water-filling ($499,600 / $500,000) spread across 6 parallel modalities: yields 7.18 EIG bits vs. 3.45 bits for spending the same $500,000 on a narrow single-axis Popper wedge (2.08x gain)."
+    }
+  },
+  "compact_san40p_crystal": {
+    "signals": {
+      "representation_ceiling": 0.45656,
+      "within_table_epistasis": 0.1525,
+      "antisymmetry_gap": 0.9,
+      "stabilizing_blindness": 0.8,
+      "scaffold_generalization_gap": 0.04,
+      "cross_assay_transfer_gap": 0.65,
+      "buried_core_tail_risk": 0.3276,
+      "missing_3d_context": 0.8
+    },
+    "marginal_utility_ranking": [
+      {
+        "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+        "modality": "stabilizing_enriched_screens",
+        "orthogonality_group": "thermodynamic_symmetry_epistasis",
+        "diagnostic_relevance": 1.5215,
+        "marginal_eig_first_unit": 0.22578,
+        "marginal_utility_per_10k_usd": 0.47508,
+        "dominant_drivers": [
+          "stabilizing_blindness",
+          "antisymmetry_gap",
+          "within_table_epistasis"
+        ]
+      },
+      {
+        "name": "1_Reverse_And_DoubleMutant_Cycles",
+        "modality": "double_mutant_antisym_cycles",
+        "orthogonality_group": "thermodynamic_symmetry_epistasis",
+        "diagnostic_relevance": 1.9951,
+        "marginal_eig_first_unit": 0.28438,
+        "marginal_utility_per_10k_usd": 0.47204,
+        "dominant_drivers": [
+          "antisymmetry_gap",
+          "stabilizing_blindness",
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+        "modality": "orthogonal_calorimetry_tails",
+        "orthogonality_group": "calorimetry_absolute_truth",
+        "diagnostic_relevance": 1.0472,
+        "marginal_eig_first_unit": 0.20457,
+        "marginal_utility_per_10k_usd": 0.31681,
+        "dominant_drivers": [
+          "stabilizing_blindness",
+          "buried_core_tail_risk",
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+        "modality": "mutant_3d_structures_solvent",
+        "orthogonality_group": "structural_relaxation_water",
+        "diagnostic_relevance": 1.4494,
+        "marginal_eig_first_unit": 0.25848,
+        "marginal_utility_per_10k_usd": 0.25169,
+        "dominant_drivers": [
+          "missing_3d_context",
+          "representation_ceiling",
+          "buried_core_tail_risk"
+        ]
+      },
+      {
+        "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+        "modality": "paired_cross_assay_cellular",
+        "orthogonality_group": "cellular_vs_invitro_gauge",
+        "diagnostic_relevance": 1.3526,
+        "marginal_eig_first_unit": 0.16048,
+        "marginal_utility_per_10k_usd": 0.21416,
+        "dominant_drivers": [
+          "cross_assay_transfer_gap",
+          "missing_3d_context",
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "2_HighDisagreement_Unseen_Natural_Folds",
+        "modality": "unseen_natural_folds_dms",
+        "orthogonality_group": "fold_diversity",
+        "diagnostic_relevance": 0.5626,
+        "marginal_eig_first_unit": 0.02142,
+        "marginal_utility_per_10k_usd": 0.05506,
+        "dominant_drivers": [
+          "representation_ceiling",
+          "buried_core_tail_risk"
+        ]
+      },
+      {
+        "name": "7_More_DeNovo_MiniProtein_Proteolysis",
+        "modality": "denovo_miniprotein_dms",
+        "orthogonality_group": "fold_diversity",
+        "diagnostic_relevance": 0.1523,
+        "marginal_eig_first_unit": 0.00096,
+        "marginal_utility_per_10k_usd": 0.00397,
+        "dominant_drivers": [
+          "representation_ceiling"
+        ]
+      },
+      {
+        "name": "8_SequenceOnly_Global_AbsDG_No3D",
+        "modality": "mgnify_seq_only_absdg",
+        "orthogonality_group": "global_abs_dg",
+        "diagnostic_relevance": 0.006,
+        "marginal_eig_first_unit": 1e-05,
+        "marginal_utility_per_10k_usd": 2e-05,
+        "dominant_drivers": []
+      }
+    ],
+    "unconstrained_wide_plan": {
+      "mode": "unconstrained_wide_parallel",
+      "budget_usd": null,
+      "total_cost_usd": 467700.0,
+      "total_expected_eig_bits": 11.198,
+      "n_distinct_modalities": 6,
+      "estimated_wall_days": 56.0,
+      "allocations": [
+        {
+          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+          "modality": "stabilizing_enriched_screens",
+          "units": 24,
+          "unit_label": "sensitized_domain_screens",
+          "wave": 1,
+          "total_cost_usd": 73200.0,
+          "expected_eig_bits": 2.8117,
+          "marginal_eig_at_stop": 0.06508
+        },
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 24,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 2,
+          "total_cost_usd": 92000.0,
+          "expected_eig_bits": 2.3397,
+          "marginal_eig_at_stop": 0.05482
+        },
+        {
+          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+          "modality": "orthogonal_calorimetry_tails",
+          "units": 16,
+          "unit_label": "variant_panels_24mut",
+          "wave": 1,
+          "total_cost_usd": 70000.0,
+          "expected_eig_bits": 1.8129,
+          "marginal_eig_at_stop": 0.06458
+        },
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 12,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 84000.0,
+          "expected_eig_bits": 1.981,
+          "marginal_eig_at_stop": 0.10405
+        },
+        {
+          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+          "modality": "paired_cross_assay_cellular",
+          "units": 20,
+          "unit_label": "paired_human_domains",
+          "wave": 1,
+          "total_cost_usd": 100000.0,
+          "expected_eig_bits": 1.9486,
+          "marginal_eig_at_stop": 0.06067
+        },
+        {
+          "name": "2_HighDisagreement_Unseen_Natural_Folds",
+          "modality": "unseen_natural_folds_dms",
+          "units": 17,
+          "unit_label": "unseen_natural_domains",
+          "wave": 1,
+          "total_cost_usd": 48500.0,
+          "expected_eig_bits": 0.3042,
+          "marginal_eig_at_stop": 0.01479
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 6.8938,
+      "wide_over_wedge_eig_gain": 4.3042,
+      "wide_over_wedge_ratio": 1.6244,
+      "rationale": "Wide parallel multi-wave design across 6 orthogonal modalities (Wave 1 parallel in 35d + Wave 2 refinement in 21d): achieves 11.20 EIG bits vs. 6.89 bits for a matched-cost narrow Popper wedge (1.62x information efficiency)."
+    },
+    "budget_50k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 50000.0,
+      "total_cost_usd": 50000.0,
+      "total_expected_eig_bits": 2.3292,
+      "n_distinct_modalities": 1,
+      "estimated_wall_days": 21.0,
+      "allocations": [
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 12,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 50000.0,
+          "expected_eig_bits": 2.3292,
+          "marginal_eig_at_stop": 0.13009
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 2.3292,
+      "wide_over_wedge_eig_gain": 0.0,
+      "wide_over_wedge_ratio": 1.0,
+      "rationale": "Budget-constrained concave water-filling ($50,000 / $50,000) spread across 1 parallel modalities: yields 2.33 EIG bits vs. 2.33 bits for spending the same $50,000 on a narrow single-axis Popper wedge (1.00x gain)."
+    },
+    "budget_150k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 150000.0,
+      "total_cost_usd": 149500.0,
+      "total_expected_eig_bits": 5.4362,
+      "n_distinct_modalities": 3,
+      "estimated_wall_days": 21.0,
+      "allocations": [
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 21,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 81500.0,
+          "expected_eig_bits": 3.3305,
+          "marginal_eig_at_stop": 0.09247
+        },
+        {
+          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+          "modality": "orthogonal_calorimetry_tails",
+          "units": 7,
+          "unit_label": "variant_panels_24mut",
+          "wave": 1,
+          "total_cost_usd": 34000.0,
+          "expected_eig_bits": 1.0585,
+          "marginal_eig_at_stop": 0.10498
+        },
+        {
+          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+          "modality": "stabilizing_enriched_screens",
+          "units": 10,
+          "unit_label": "sensitized_domain_screens",
+          "wave": 1,
+          "total_cost_usd": 34000.0,
+          "expected_eig_bits": 1.0472,
+          "marginal_eig_at_stop": 0.07233
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 4.7197,
+      "wide_over_wedge_eig_gain": 0.7166,
+      "wide_over_wedge_ratio": 1.1518,
+      "rationale": "Budget-constrained concave water-filling ($149,500 / $150,000) spread across 3 parallel modalities: yields 5.44 EIG bits vs. 4.72 bits for spending the same $150,000 on a narrow single-axis Popper wedge (1.15x gain)."
+    },
+    "budget_500k_plan": {
+      "mode": "budget_constrained_waterfilling",
+      "budget_usd": 500000.0,
+      "total_cost_usd": 497700.0,
+      "total_expected_eig_bits": 11.6355,
+      "n_distinct_modalities": 6,
+      "estimated_wall_days": 35.0,
+      "allocations": [
+        {
+          "name": "1_Reverse_And_DoubleMutant_Cycles",
+          "modality": "double_mutant_antisym_cycles",
+          "units": 24,
+          "unit_label": "domain_cycle_libraries",
+          "wave": 1,
+          "total_cost_usd": 92000.0,
+          "expected_eig_bits": 3.5995,
+          "marginal_eig_at_stop": 0.08434
+        },
+        {
+          "name": "5_Mutant_Xtal_CryoEM_Rotamer_Solvent",
+          "modality": "mutant_3d_structures_solvent",
+          "units": 12,
+          "unit_label": "mutant_structures",
+          "wave": 1,
+          "total_cost_usd": 84000.0,
+          "expected_eig_bits": 1.981,
+          "marginal_eig_at_stop": 0.10405
+        },
+        {
+          "name": "3_Paired_Cellular_aPCA_Plus_InVitro_dG",
+          "modality": "paired_cross_assay_cellular",
+          "units": 20,
+          "unit_label": "paired_human_domains",
+          "wave": 1,
+          "total_cost_usd": 100000.0,
+          "expected_eig_bits": 1.9486,
+          "marginal_eig_at_stop": 0.06067
+        },
+        {
+          "name": "6_Stabilizing_Enriched_MultiMutant_Backgrounds",
+          "modality": "stabilizing_enriched_screens",
+          "units": 24,
+          "unit_label": "sensitized_domain_screens",
+          "wave": 1,
+          "total_cost_usd": 73200.0,
+          "expected_eig_bits": 1.8276,
+          "marginal_eig_at_stop": 0.0423
+        },
+        {
+          "name": "4_Orthogonal_Calorimetry_DSC_CD_Outliers",
+          "modality": "orthogonal_calorimetry_tails",
+          "units": 16,
+          "unit_label": "variant_panels_24mut",
+          "wave": 1,
+          "total_cost_usd": 70000.0,
+          "expected_eig_bits": 1.8129,
+          "marginal_eig_at_stop": 0.06458
+        },
+        {
+          "name": "2_HighDisagreement_Unseen_Natural_Folds",
+          "modality": "unseen_natural_folds_dms",
+          "units": 29,
+          "unit_label": "unseen_natural_domains",
+          "wave": 1,
+          "total_cost_usd": 78500.0,
+          "expected_eig_bits": 0.466,
+          "marginal_eig_at_stop": 0.01213
+        }
+      ],
+      "popper_wedge_baseline_eig_bits": 6.8938,
+      "wide_over_wedge_eig_gain": 4.7417,
+      "wide_over_wedge_ratio": 1.6878,
+      "rationale": "Budget-constrained concave water-filling ($497,700 / $500,000) spread across 6 parallel modalities: yields 11.64 EIG bits vs. 6.89 bits for spending the same $500,000 on a narrow single-axis Popper wedge (1.69x gain)."
+    }
+  }
+}
