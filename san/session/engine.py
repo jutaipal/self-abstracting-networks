@@ -66,7 +66,7 @@ def _default_struct_bits(kind: str, indices: Sequence[int]) -> float:
         return 4.0
     if kind in ("square", "threshold"):
         return 6.0
-    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2"):
+    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "pos_part_prod", "neg_part_prod"):
         return 8.0
     if kind == "xor3":
         return 12.0
@@ -144,6 +144,10 @@ def eval_feature_spec(
         s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
         s2 = np.where(X2[:, idx[2]] > 0.0, 1.0, -1.0)
         out = s0 * s1 * s2
+    elif k == "pos_part_prod":
+        out = np.maximum(0.0, X2[:, idx[0]]) * X2[:, idx[1]]
+    elif k == "neg_part_prod":
+        out = np.maximum(0.0, -X2[:, idx[0]]) * X2[:, idx[1]]
     elif k == "eki_product":
         out = np.ones(len(X2), dtype=np.float64)
         for j in idx:
@@ -179,6 +183,9 @@ class SANSession:
         eki_candidates: Optional[Sequence[Dict[str, Any]]] = None,
         kraft_alpha: float = 0.05,
         val_confirm_frac: float = 0.35,
+        val_groups: Optional[Sequence[Any]] = None,
+        feature_names: Optional[Sequence[str]] = None,
+        initial_features: Optional[Sequence[Any]] = None,
         cat_threshold: float = 1.5,
         consult_every: int = 1,
         session_id: Optional[str] = None,
@@ -204,16 +211,37 @@ class SANSession:
         self.budget = copy.deepcopy(budget) if budget is not None else SessionBudget()
         self.kraft_alpha = float(kraft_alpha)
         self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.6))
+        self.feature_names: List[str] = (
+            [str(nm) for nm in feature_names]
+            if feature_names is not None
+            else [f"x{j}" for j in range(self.n_features)]
+        )
         self.cat_threshold = float(cat_threshold)
         self.consult_every = max(1, int(consult_every))
 
-        # Anti-adaptive-leakage validation split:
+        # Anti-adaptive-leakage validation split (supports group-disjoint splits via `val_groups`!):
         #   - val_screen  : candidate ranking, residual diagnostics & adviser ask/tell feedback
         #   - val_confirm : independent final acceptance gate (NEVER shown to advisers!)
         n_va = len(self.y_val)
         perm_rng = np.random.default_rng(self.seed + 10_007)
-        perm = perm_rng.permutation(n_va)
-        if self.val_confirm_frac > 0.0 and n_va >= 20:
+        if val_groups is not None and self.val_confirm_frac > 0.0:
+            vg = np.asarray(list(val_groups))
+            if len(vg) != n_va:
+                raise ValueError(f"val_groups length {len(vg)} != len(y_val) {n_va}")
+            uniq_g = np.unique(vg)
+            if len(uniq_g) >= 3:
+                g_perm = perm_rng.permutation(uniq_g)
+                n_g_conf = max(1, int(round(len(uniq_g) * self.val_confirm_frac)))
+                n_g_conf = min(n_g_conf, len(uniq_g) - 1)
+                conf_set = set(g_perm[:n_g_conf].tolist())
+                cf_mask = np.array([g in conf_set for g in vg], dtype=bool)
+                self._val_confirm_idx = np.flatnonzero(cf_mask)
+                self._val_screen_idx = np.flatnonzero(~cf_mask)
+            else:
+                self._val_confirm_idx = np.arange(n_va)
+                self._val_screen_idx = np.arange(n_va)
+        elif self.val_confirm_frac > 0.0 and n_va >= 20:
+            perm = perm_rng.permutation(n_va)
             n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
             n_conf = min(n_conf, n_va - 10)
             self._val_confirm_idx = np.sort(perm[:n_conf])
@@ -246,6 +274,19 @@ class SANSession:
 
         # Active model state (sparse declarative feature basis + ridge linear readout)
         self.active_features: List[FeatureSpec] = []
+        if initial_features:
+            for item in initial_features:
+                if isinstance(item, FeatureSpec):
+                    self.active_features.append(item)
+                elif isinstance(item, dict):
+                    self.active_features.append(
+                        make_feature_spec(
+                            kind=str(item["kind"]),
+                            indices=item["indices"],
+                            params=item.get("params"),
+                            origin=str(item.get("origin", "initial")),
+                        )
+                    )
         self._feature_scales: Dict[str, float] = {}
         self.weights_: np.ndarray = np.zeros(0, dtype=np.float64)
         self.bias_: float = 0.0
@@ -318,6 +359,7 @@ class SANSession:
         *,
         include_pairs: bool = True,
         include_triples: bool = True,
+        include_hinge_pairs: bool = False,
         max_pairs: int = 8,
         max_triples: int = 4,
         pair_corr_floor: float = 0.14,
@@ -331,8 +373,18 @@ class SANSession:
         for d <= 48 (and over a permutation-equivariant coordinate pool for d > 48).
         Zero hardcoded column-index prefixes (never slices X[:, :8] or X[:, :14])!
         """
-        n, d = self.X_train.shape
-        r_c = r_tr - float(np.mean(r_tr))
+        n_full, d = self.X_train.shape
+        # For large datasets (n > 20,000), screen correlations on a deterministic 20,000-row
+        # stride so BLAS screening stays < 0.2s while exact ridge fitting & confirmation still use 100% of data!
+        if n_full > 20_000:
+            scr_idx = np.linspace(0, n_full - 1, 20_000, dtype=np.int64)
+            X_scr = self.X_train[scr_idx]
+            r_scr = r_tr[scr_idx]
+        else:
+            X_scr = self.X_train
+            r_scr = r_tr
+        n = len(X_scr)
+        r_c = r_scr - float(np.mean(r_scr))
         r_norm = float(np.linalg.norm(r_c)) + 1e-8
         r_unit = r_c / r_norm
 
@@ -341,8 +393,8 @@ class SANSession:
 
         if include_pairs and d >= 2:
             # For d <= 96, scan ALL d columns exactly in vectorized BLAS (< 2 ms)!
-            cols_p = self._select_equivariant_coord_subset(r_c, max_coords=96)
-            Xp = self.X_train[:, cols_p]
+            cols_p = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=96)
+            Xp = X_scr[:, cols_p]
             m = len(cols_p)
             iu, ju = np.triu_indices(m, k=1)
 
@@ -376,10 +428,39 @@ class SANSession:
             S_sgn = np.where(Xp > 0.0, 1.0, -1.0)
             _scan_pair_kind(S_sgn, "xor2")
 
+            if include_hinge_pairs and m <= 48:
+                # Vectorized asymmetric signed hinge products: max(0, +/- x_i) * x_j for all ordered pairs (i != j)
+                X_pos = np.maximum(0.0, Xp)
+                X_neg = np.maximum(0.0, -Xp)
+                for h_mat, h_kind in ((X_pos, "pos_part_prod"), (X_neg, "neg_part_prod")):
+                    for a_loc in range(m):
+                        h_col = h_mat[:, a_loc]
+                        if float(np.max(h_col)) <= 1e-8 or float(np.min(Xp[:, a_loc])) >= 0.0 and h_kind == "pos_part_prod":
+                            # Skip strictly non-negative features where pos_part_prod == pair_prod
+                            continue
+                        P_dir = h_col[:, None] * Xp  # (n, m)
+                        Pc = P_dir - np.mean(P_dir, axis=0, keepdims=True)
+                        p_norm = np.linalg.norm(Pc, axis=0)
+                        valid = p_norm > 1e-8
+                        valid[a_loc] = False
+                        if not np.any(valid):
+                            continue
+                        corrs = np.zeros(m, dtype=np.float64)
+                        corrs[valid] = np.abs((r_unit @ Pc[:, valid]) / p_norm[valid])
+                        hits = np.flatnonzero(corrs >= pair_corr_floor)
+                        for b_loc in hits:
+                            pairs_out.append({
+                                "i": int(cols_p[a_loc]),
+                                "j": int(cols_p[b_loc]),
+                                "kind": h_kind,
+                                "score": round(float(corrs[b_loc]) * 5.0, 6),
+                                "corr": round(float(corrs[b_loc]), 6),
+                            })
+
             # Also score correlated-pair orthogonal differences directly!
             for p_info in self._correlated_pairs_cache:
                 ci, cj = int(p_info["i"]), int(p_info["j"])
-                diff = 0.5 * (self.X_train[:, ci] - self.X_train[:, cj])
+                diff = 0.5 * (X_scr[:, ci] - X_scr[:, cj])
                 dc = diff - float(np.mean(diff))
                 dn = float(np.linalg.norm(dc))
                 if dn > 1e-8:
@@ -405,9 +486,9 @@ class SANSession:
         if include_triples and d >= 3:
             # Conditioned 2nd-moment matrix Delta_H^(k) = S^T diag(r_unit * s_k) S across ALL d <= 80!
             # Exact for ALL C(d, 3) 3-way zero-marginal parity interactions in < 15 ms!
-            cols_t = self._select_equivariant_coord_subset(r_c, max_coords=80)
+            cols_t = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=80)
             mt = len(cols_t)
-            S_all = np.where(self.X_train[:, cols_t] > 0.0, 1.0, -1.0)
+            S_all = np.where(X_scr[:, cols_t] > 0.0, 1.0, -1.0)
             inv_sqrt_n = 1.0 / math.sqrt(max(n, 1))
             tri_cands: List[Tuple[float, int, int, int]] = []
             # Each slice k tests pairs (a, b) with a < b < k -> covers EVERY triple (a, b, k) ONCE!
@@ -546,7 +627,9 @@ class SANSession:
         resid_std: float,
         cov_inv: np.ndarray,
     ) -> Dict[str, float]:
-        pred_va = self._predict_with_params(self.X_val, features, weights, bias, resid_std, cov_inv).mean
+        A_va = self._build_design(self.X_val, features)
+        coef = np.concatenate([weights, np.array([bias], dtype=np.float64)])
+        pred_va = A_va @ coef
         m_bits = self._model_bits(features)
         y_sc, p_sc = self.y_val[self._val_screen_idx], pred_va[self._val_screen_idx]
         y_cf, p_cf = self.y_val[self._val_confirm_idx], pred_va[self._val_confirm_idx]
@@ -629,7 +712,7 @@ class SANSession:
         allowed_keys = {
             "stage", "warp", "warp_type", "interaction_order",
             "ridge_alpha", "max_candidates", "max_accept_per_round",
-            "gate_mode", "max_stall_rounds",
+            "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -812,13 +895,15 @@ class SANSession:
 
         # Strictly permutation-equivariant residual pair & 3-way parity screens on X_train!
         r_tr = self.y_train - self.predict(self.X_train).mean
+        p_floor_q = float(self.strategy.get("pair_corr_floor", 0.16))
         top_pairs, top_triples = self._screen_interactions_equivariant(
             r_tr,
             include_pairs=True,
             include_triples=(unexplained_frac > 0.12 and self.n_features >= 3),
+            include_hinge_pairs=bool(self.strategy.get("enable_hinge_pairs", False)),
             max_pairs=6,
             max_triples=3,
-            pair_corr_floor=0.16,
+            pair_corr_floor=p_floor_q,
             triple_corr_floor=0.22,
         )
 
@@ -947,13 +1032,15 @@ class SANSession:
         want_pairs = (order >= 2 or warp >= 2)
         want_triples = (order >= 3 or warp >= 6)
         if want_pairs or want_triples:
+            p_floor_a = float(self.strategy.get("pair_corr_floor", 0.10))
             eq_pairs, eq_triples = self._screen_interactions_equivariant(
                 r_tr,
                 include_pairs=want_pairs,
                 include_triples=want_triples,
+                include_hinge_pairs=bool(self.strategy.get("enable_hinge_pairs", False)),
                 max_pairs=max(6, max_c // 2),
                 max_triples=4,
-                pair_corr_floor=0.10,
+                pair_corr_floor=p_floor_a,
                 triple_corr_floor=0.16,
             )
             for item in eq_pairs:
@@ -1380,6 +1467,7 @@ class SANSession:
             "seed": self.seed,
             "rng_state": self.rng.bit_generator.state,
             "n_features": self.n_features,
+            "feature_names": list(self.feature_names),
             "kraft_alpha": self.kraft_alpha,
             "val_confirm_frac": self.val_confirm_frac,
             "cat_threshold": self.cat_threshold,
@@ -1426,6 +1514,8 @@ class SANSession:
         self.rng.bit_generator.state = copy.deepcopy(st["rng_state"])
         self._val_screen_idx = np.asarray(st["val_screen_idx"], dtype=np.int64)
         self._val_confirm_idx = np.asarray(st["val_confirm_idx"], dtype=np.int64)
+        if "feature_names" in st:
+            self.feature_names = [str(nm) for nm in st["feature_names"]]
         self.status = str(st["status"])
         self.round_idx = int(st["round_idx"])
         self._kraft_eval_step = max(old_kraft_step, int(st.get("kraft_eval_step", self.round_idx)))

@@ -67,6 +67,8 @@ VALID_FEATURE_KINDS = frozenset({
     "square",
     "threshold",
     "eki_product",
+    "pos_part_prod",
+    "neg_part_prod",
 })
 
 _FORBIDDEN_CODE_KEYS = frozenset({
@@ -347,7 +349,7 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                 return False, f"action[{idx}] must supply non-empty list[int] 'indices'"
             if n_features is not None and any(i < 0 or i >= n_features for i in indices):
                 return False, f"action[{idx}] feature index out of bounds for d={n_features}: {indices}"
-            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2") and len(indices) != 2:
+            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "pos_part_prod", "neg_part_prod") and len(indices) != 2:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 2 indices"
             if kind == "xor3" and len(indices) != 3:
                 return False, f"action[{idx}] kind='xor3' requires exactly 3 indices"

@@ -1,0 +1,4132 @@
+{
+  "provenance": {
+    "megascale_train0_sha256": "d12e8a865e52fc9a",
+    "megascale_val0_sha256": "2fb0c40731275cc1",
+    "megascale_test0_sha256": "143813ce81bfefb7",
+    "fig3_published_sha256": "b98c1acf5ae6a7e5",
+    "mgnify_splits_sha256": "f0e146fab1e2fd32",
+    "domainome_t2_sha256": "d51e28772201eb05",
+    "device": "NVIDIA GeForce RTX 3060",
+    "seed": 2026,
+    "total_wall_seconds": 714.33
+  },
+  "experiment_a_megascale_ddg": {
+    "split_audit": {
+      "total_proteins_dataset": 298,
+      "train_proteins": 166,
+      "train_clusters": 73,
+      "train_mutants": 149138,
+      "val_proteins": 34,
+      "val_clusters": 24,
+      "val_mutants": 30844,
+      "test_proteins": 28,
+      "test_clusters": 17,
+      "test_mutants": 28172,
+      "excluded_seq_id_clusters": [
+        "135",
+        "15",
+        "47"
+      ],
+      "verified_max_global_seq_id_trainval_vs_test": 0.2661,
+      "pdb_parse_seconds": 1.56
+    },
+    "adversarial_whitening": {
+      "rbb_before_test_resid_var": 0.66789,
+      "rbb_before_extractable_r2": 0.0718,
+      "rbb_before_extractable_var": 0.04799,
+      "rbb_after_test_resid_var": 0.62774,
+      "rbb_after_extractable_r2": 0.0305,
+      "rbb_after_extractable_var": 0.01917,
+      "extractable_nonlinear_var_whitened_pct": 60.05
+    },
+    "discovered_biophysical_rules": [
+      {
+        "feature_id": "pair_prod_6_15",
+        "kind": "pair_prod",
+        "indices": [
+          6,
+          15
+        ],
+        "expression": "d_polarity * cn_8A",
+        "weight_kcal": -0.3894,
+        "abs_weight": 0.3894,
+        "origin": "adviser:composite_adviser",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "linear_16",
+        "kind": "linear",
+        "indices": [
+          16
+        ],
+        "expression": "cn_12A",
+        "weight_kcal": -0.2799,
+        "abs_weight": 0.2799,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "pair_prod_17_18",
+        "kind": "pair_prod",
+        "indices": [
+          17,
+          18
+        ],
+        "expression": "hse_up * plddt",
+        "weight_kcal": -0.2609,
+        "abs_weight": 0.2609,
+        "origin": "autonomous",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "linear_22",
+        "kind": "linear",
+        "indices": [
+          22
+        ],
+        "expression": "seq_len_norm",
+        "weight_kcal": 0.2442,
+        "abs_weight": 0.2442,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_10",
+        "kind": "linear",
+        "indices": [
+          10
+        ],
+        "expression": "to_proline",
+        "weight_kcal": -0.2325,
+        "abs_weight": 0.2325,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_14",
+        "kind": "linear",
+        "indices": [
+          14
+        ],
+        "expression": "cn_6A",
+        "weight_kcal": -0.2115,
+        "abs_weight": 0.2115,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_15",
+        "kind": "linear",
+        "indices": [
+          15
+        ],
+        "expression": "cn_8A",
+        "weight_kcal": -0.1939,
+        "abs_weight": 0.1939,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_0",
+        "kind": "linear",
+        "indices": [
+          0
+        ],
+        "expression": "blosum62",
+        "weight_kcal": 0.1276,
+        "abs_weight": 0.1276,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "pair_prod_6_17",
+        "kind": "pair_prod",
+        "indices": [
+          6,
+          17
+        ],
+        "expression": "d_polarity * hse_up",
+        "weight_kcal": -0.1222,
+        "abs_weight": 0.1222,
+        "origin": "adviser:composite_adviser",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "linear_17",
+        "kind": "linear",
+        "indices": [
+          17
+        ],
+        "expression": "hse_up",
+        "weight_kcal": -0.1123,
+        "abs_weight": 0.1123,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_13",
+        "kind": "linear",
+        "indices": [
+          13
+        ],
+        "expression": "from_glycine",
+        "weight_kcal": -0.1114,
+        "abs_weight": 0.1114,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_6",
+        "kind": "linear",
+        "indices": [
+          6
+        ],
+        "expression": "d_polarity",
+        "weight_kcal": 0.1105,
+        "abs_weight": 0.1105,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_3",
+        "kind": "linear",
+        "indices": [
+          3
+        ],
+        "expression": "abs_d_volume",
+        "weight_kcal": -0.0995,
+        "abs_weight": 0.0995,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_21",
+        "kind": "linear",
+        "indices": [
+          21
+        ],
+        "expression": "rel_pos_end",
+        "weight_kcal": -0.0904,
+        "abs_weight": 0.0904,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_25",
+        "kind": "linear",
+        "indices": [
+          25
+        ],
+        "expression": "neigh_aromatic",
+        "weight_kcal": -0.0894,
+        "abs_weight": 0.0894,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_9",
+        "kind": "linear",
+        "indices": [
+          9
+        ],
+        "expression": "d_sheet_prop",
+        "weight_kcal": -0.07,
+        "abs_weight": 0.07,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_26",
+        "kind": "linear",
+        "indices": [
+          26
+        ],
+        "expression": "wt_hydropathy",
+        "weight_kcal": 0.0673,
+        "abs_weight": 0.0673,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_12",
+        "kind": "linear",
+        "indices": [
+          12
+        ],
+        "expression": "to_glycine",
+        "weight_kcal": -0.0627,
+        "abs_weight": 0.0627,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "xor2_7_18",
+        "kind": "xor2",
+        "indices": [
+          7,
+          18
+        ],
+        "expression": "xor2(d_aromatic, plddt)",
+        "weight_kcal": -0.0611,
+        "abs_weight": 0.0611,
+        "origin": "autonomous",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "linear_2",
+        "kind": "linear",
+        "indices": [
+          2
+        ],
+        "expression": "d_volume",
+        "weight_kcal": 0.0483,
+        "abs_weight": 0.0483,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_18",
+        "kind": "linear",
+        "indices": [
+          18
+        ],
+        "expression": "plddt",
+        "weight_kcal": 0.0479,
+        "abs_weight": 0.0479,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "pair_prod_4_24",
+        "kind": "pair_prod",
+        "indices": [
+          4,
+          24
+        ],
+        "expression": "d_charge * neigh_charge",
+        "weight_kcal": -0.0479,
+        "abs_weight": 0.0479,
+        "origin": "autonomous",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "pair_prod_9_23",
+        "kind": "pair_prod",
+        "indices": [
+          9,
+          23
+        ],
+        "expression": "d_sheet_prop * neigh_hydropathy",
+        "weight_kcal": 0.0445,
+        "abs_weight": 0.0445,
+        "origin": "autonomous",
+        "struct_bits": 8.0
+      },
+      {
+        "feature_id": "linear_19",
+        "kind": "linear",
+        "indices": [
+          19
+        ],
+        "expression": "ss_helix",
+        "weight_kcal": 0.0366,
+        "abs_weight": 0.0366,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_8",
+        "kind": "linear",
+        "indices": [
+          8
+        ],
+        "expression": "d_helix_prop",
+        "weight_kcal": -0.0294,
+        "abs_weight": 0.0294,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_7",
+        "kind": "linear",
+        "indices": [
+          7
+        ],
+        "expression": "d_aromatic",
+        "weight_kcal": 0.0271,
+        "abs_weight": 0.0271,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_23",
+        "kind": "linear",
+        "indices": [
+          23
+        ],
+        "expression": "neigh_hydropathy",
+        "weight_kcal": 0.0242,
+        "abs_weight": 0.0242,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_1",
+        "kind": "linear",
+        "indices": [
+          1
+        ],
+        "expression": "d_hydropathy",
+        "weight_kcal": -0.0213,
+        "abs_weight": 0.0213,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_4",
+        "kind": "linear",
+        "indices": [
+          4
+        ],
+        "expression": "d_charge",
+        "weight_kcal": -0.0161,
+        "abs_weight": 0.0161,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_5",
+        "kind": "linear",
+        "indices": [
+          5
+        ],
+        "expression": "abs_d_charge",
+        "weight_kcal": -0.0092,
+        "abs_weight": 0.0092,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_20",
+        "kind": "linear",
+        "indices": [
+          20
+        ],
+        "expression": "ss_sheet",
+        "weight_kcal": 0.0081,
+        "abs_weight": 0.0081,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_24",
+        "kind": "linear",
+        "indices": [
+          24
+        ],
+        "expression": "neigh_charge",
+        "weight_kcal": 0.0078,
+        "abs_weight": 0.0078,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_11",
+        "kind": "linear",
+        "indices": [
+          11
+        ],
+        "expression": "from_proline",
+        "weight_kcal": -0.0068,
+        "abs_weight": 0.0068,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_27",
+        "kind": "linear",
+        "indices": [
+          27
+        ],
+        "expression": "wt_volume",
+        "weight_kcal": 0.0045,
+        "abs_weight": 0.0045,
+        "origin": "base_h1",
+        "struct_bits": 4.0
+      }
+    ],
+    "models": {
+      "Baseline_Mean": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.8135525785570022,
+        "per_protein_mae_median": 0.7796446061115692,
+        "per_protein_rho_mean": 0.0,
+        "per_protein_rho_median": 0.0,
+        "per_protein_r_mean": 0.0,
+        "overall_mae": 0.8200222384012703,
+        "overall_rmse": 1.055004144419032,
+        "overall_r": 0.0,
+        "overall_rho": 0.0,
+        "cat_rate_2kcal": 0.06112452080079511,
+        "q99_err_kcal": 3.4533979186086348,
+        "cov90": 0.9005040465710634,
+        "nll_bits": 2.135314199405789,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.741428424817684,
+          "mae_stabilizing": 1.505371509805848,
+          "mae_buried_core": 1.0368623780037194,
+          "mae_surface": 0.6821417202467598
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.6893,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.7036,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.6403,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.9277,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.8675,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.7618,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.7527,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.6986,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.7793,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 1.1,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.9698,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.7097,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.0825,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.78,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.6259,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.6749,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.8199,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.9553,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.961,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.9912,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.9414,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.4731,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.8227,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.897,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.7681,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.8802,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.7448,
+            "r": 0.0,
+            "rho": 0.0
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.7611,
+            "r": 0.0,
+            "rho": 0.0
+          }
+        },
+        "train_seconds": 0.0,
+        "infer_seconds": 0.001,
+        "n_params": 2
+      },
+      "H0_SeqOnly_Linear": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.7002467257385178,
+        "per_protein_mae_median": 0.6795445903055548,
+        "per_protein_rho_mean": 0.49194129429644823,
+        "per_protein_rho_median": 0.4991254016492434,
+        "per_protein_r_mean": 0.5394180975051805,
+        "overall_mae": 0.7083673069877455,
+        "overall_rmse": 0.9278405863709921,
+        "overall_r": 0.4799420968497415,
+        "overall_rho": 0.4398264333719494,
+        "cat_rate_2kcal": 0.03759051540536703,
+        "q99_err_kcal": 2.854711943305066,
+        "cov90": 0.9083132187988073,
+        "nll_bits": 1.939044445422056,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.2976168018087249,
+          "mae_stabilizing": 1.3121397235009724,
+          "mae_buried_core": 0.86267997772192,
+          "mae_surface": 0.6452630128879466
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5895,
+            "r": 0.5841,
+            "rho": 0.4893
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.6679,
+            "r": 0.3625,
+            "rho": 0.3214
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.5742,
+            "r": 0.4921,
+            "rho": 0.4674
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.886,
+            "r": 0.2784,
+            "rho": 0.301
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.7376,
+            "r": 0.553,
+            "rho": 0.4704
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.6259,
+            "r": 0.5716,
+            "rho": 0.5036
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6552,
+            "r": 0.5849,
+            "rho": 0.5311
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.6204,
+            "r": 0.4523,
+            "rho": 0.4172
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.6783,
+            "r": 0.4334,
+            "rho": 0.3869
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.957,
+            "r": 0.5017,
+            "rho": 0.5441
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.8011,
+            "r": 0.6159,
+            "rho": 0.5596
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.6106,
+            "r": 0.5008,
+            "rho": 0.4012
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.9528,
+            "r": 0.5646,
+            "rho": 0.4947
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.7012,
+            "r": 0.4491,
+            "rho": 0.4314
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.5666,
+            "r": 0.4084,
+            "rho": 0.4245
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.4981,
+            "r": 0.6078,
+            "rho": 0.5538
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.7767,
+            "r": 0.2495,
+            "rho": 0.2602
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.8246,
+            "r": 0.5306,
+            "rho": 0.4554
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.7572,
+            "r": 0.6672,
+            "rho": 0.5874
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.7539,
+            "r": 0.7005,
+            "rho": 0.6564
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.7555,
+            "r": 0.6252,
+            "rho": 0.5697
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.4026,
+            "r": 0.7527,
+            "rho": 0.7371
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7823,
+            "r": 0.6254,
+            "rho": 0.5962
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6727,
+            "r": 0.6695,
+            "rho": 0.6119
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.6259,
+            "r": 0.6272,
+            "rho": 0.533
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.824,
+            "r": 0.5272,
+            "rho": 0.4167
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6808,
+            "r": 0.5636,
+            "rho": 0.5441
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.6284,
+            "r": 0.6044,
+            "rho": 0.5085
+          }
+        },
+        "train_seconds": 0.17,
+        "infer_seconds": 0.001,
+        "n_params": 19
+      },
+      "MGnify_AbsDG_FiniteDiff": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.8510800713517964,
+        "per_protein_mae_median": 0.8773172547905546,
+        "per_protein_rho_mean": 0.31354644546132276,
+        "per_protein_rho_median": 0.3079356269318142,
+        "per_protein_r_mean": 0.364035635890175,
+        "overall_mae": 0.8608472628293266,
+        "overall_rmse": 1.2247510357962152,
+        "overall_r": 0.30749923463376333,
+        "overall_rho": 0.2760686288054369,
+        "cat_rate_2kcal": 0.11465284679823938,
+        "q99_err_kcal": 3.855945250526593,
+        "cov90": 0.8875124236830896,
+        "nll_bits": 2.339584096917699,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 2.2331610321873763,
+          "mae_stabilizing": 0.6258222208693976,
+          "mae_buried_core": 1.2638938124312054,
+          "mae_surface": 0.5198267182025056
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.4795,
+            "r": 0.4167,
+            "rho": 0.277
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.6054,
+            "r": 0.3669,
+            "rho": 0.3332
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.8822,
+            "r": 0.3037,
+            "rho": 0.3096
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 1.2926,
+            "r": 0.2529,
+            "rho": 0.269
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.9588,
+            "r": 0.2882,
+            "rho": 0.2468
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.7874,
+            "r": 0.1634,
+            "rho": 0.049
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6205,
+            "r": 0.2981,
+            "rho": 0.1879
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.8307,
+            "r": 0.4056,
+            "rho": 0.348
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.8968,
+            "r": 0.2551,
+            "rho": 0.2013
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 1.0956,
+            "r": 0.2678,
+            "rho": 0.2468
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 1.2306,
+            "r": 0.5068,
+            "rho": 0.4282
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.5081,
+            "r": 0.586,
+            "rho": 0.5013
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.4476,
+            "r": 0.2314,
+            "rho": 0.219
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.5724,
+            "r": 0.3109,
+            "rho": 0.3062
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.7759,
+            "r": 0.2638,
+            "rho": 0.254
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.8177,
+            "r": 0.3599,
+            "rho": 0.1889
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 1.1333,
+            "r": 0.0371,
+            "rho": 0.0634
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.9596,
+            "r": 0.3888,
+            "rho": 0.3634
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 1.0515,
+            "r": 0.5174,
+            "rho": 0.4553
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 1.0791,
+            "r": 0.3916,
+            "rho": 0.3299
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.9508,
+            "r": 0.4539,
+            "rho": 0.41
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3531,
+            "r": 0.6913,
+            "rho": 0.6072
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 1.2983,
+            "r": 0.4467,
+            "rho": 0.4072
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.8724,
+            "r": 0.2651,
+            "rho": 0.2757
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.8855,
+            "r": 0.277,
+            "rho": 0.2363
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.5181,
+            "r": 0.4137,
+            "rho": 0.3195
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.5078,
+            "r": 0.5393,
+            "rho": 0.4934
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.419,
+            "r": 0.4938,
+            "rho": 0.4517
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": 0.721,
+        "n_params": 123289
+      },
+      "H1_Linear_3D": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.6199934472909883,
+        "per_protein_mae_median": 0.603494315694961,
+        "per_protein_rho_mean": 0.6164283273962464,
+        "per_protein_rho_median": 0.6262842154472421,
+        "per_protein_r_mean": 0.6727627548578944,
+        "overall_mae": 0.6263570940559374,
+        "overall_rmse": 0.820237310631629,
+        "overall_r": 0.6341510654026707,
+        "overall_rho": 0.5778476534033709,
+        "cat_rate_2kcal": 0.023711486582422264,
+        "q99_err_kcal": 2.501419532868317,
+        "cov90": 0.9149865114297885,
+        "nll_bits": 1.6960579378190637,
+        "unc_error_spearman": 0.25838997921192447,
+        "strata": {
+          "mae_strong_destab": 1.0550020112758296,
+          "mae_stabilizing": 1.2280289593086695,
+          "mae_buried_core": 0.7874990288158059,
+          "mae_surface": 0.4827160168699542
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5326,
+            "r": 0.714,
+            "rho": 0.6243
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.5844,
+            "r": 0.5604,
+            "rho": 0.4832
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4742,
+            "r": 0.6999,
+            "rho": 0.6598
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.8068,
+            "r": 0.4843,
+            "rho": 0.5086
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.685,
+            "r": 0.6296,
+            "rho": 0.5495
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.535,
+            "r": 0.7061,
+            "rho": 0.648
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.5859,
+            "r": 0.7086,
+            "rho": 0.676
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5698,
+            "r": 0.555,
+            "rho": 0.5385
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5918,
+            "r": 0.5886,
+            "rho": 0.5687
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.8219,
+            "r": 0.7342,
+            "rho": 0.6873
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.6591,
+            "r": 0.7633,
+            "rho": 0.7283
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.5091,
+            "r": 0.6161,
+            "rho": 0.5168
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.8699,
+            "r": 0.7074,
+            "rho": 0.6282
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6617,
+            "r": 0.667,
+            "rho": 0.5892
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.5107,
+            "r": 0.5268,
+            "rho": 0.5096
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.4129,
+            "r": 0.7464,
+            "rho": 0.7041
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6357,
+            "r": 0.5702,
+            "rho": 0.5594
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.6818,
+            "r": 0.7511,
+            "rho": 0.676
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6915,
+            "r": 0.7683,
+            "rho": 0.6803
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6983,
+            "r": 0.7752,
+            "rho": 0.6916
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.6705,
+            "r": 0.7459,
+            "rho": 0.6576
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3766,
+            "r": 0.7476,
+            "rho": 0.7105
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7583,
+            "r": 0.7034,
+            "rho": 0.6619
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.5836,
+            "r": 0.806,
+            "rho": 0.7427
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.5485,
+            "r": 0.7291,
+            "rho": 0.621
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.7055,
+            "r": 0.5894,
+            "rho": 0.499
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6152,
+            "r": 0.587,
+            "rho": 0.5805
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.5838,
+            "r": 0.656,
+            "rho": 0.5593
+          }
+        },
+        "train_seconds": 0.04,
+        "infer_seconds": 0.0,
+        "n_params": 29
+      },
+      "SAN_Autonomous_ASA": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.6055897266277206,
+        "per_protein_mae_median": 0.6044486867921384,
+        "per_protein_rho_mean": 0.6180076742324921,
+        "per_protein_rho_median": 0.6373003283743617,
+        "per_protein_r_mean": 0.6898851194305139,
+        "overall_mae": 0.6100456280894573,
+        "overall_rmse": 0.8025560614585449,
+        "overall_r": 0.6519157362515522,
+        "overall_rho": 0.5791060908187652,
+        "cat_rate_2kcal": 0.02239812579866534,
+        "q99_err_kcal": 2.402250661831721,
+        "cov90": 0.9136731506460315,
+        "nll_bits": 1.66089364672143,
+        "unc_error_spearman": 0.2823070578290629,
+        "strata": {
+          "mae_strong_destab": 1.0361326851196582,
+          "mae_stabilizing": 1.1852984438550551,
+          "mae_buried_core": 0.7727325191082819,
+          "mae_surface": 0.4389756895265422
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5156,
+            "r": 0.7615,
+            "rho": 0.6355
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.5698,
+            "r": 0.6126,
+            "rho": 0.517
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.46,
+            "r": 0.7145,
+            "rho": 0.648
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7874,
+            "r": 0.5192,
+            "rho": 0.5378
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6561,
+            "r": 0.6494,
+            "rho": 0.5653
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.537,
+            "r": 0.7097,
+            "rho": 0.6391
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.5943,
+            "r": 0.702,
+            "rho": 0.6574
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5681,
+            "r": 0.5659,
+            "rho": 0.5538
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5903,
+            "r": 0.59,
+            "rho": 0.5729
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7444,
+            "r": 0.7707,
+            "rho": 0.6978
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.6124,
+            "r": 0.7848,
+            "rho": 0.7445
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4834,
+            "r": 0.6659,
+            "rho": 0.5501
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.8429,
+            "r": 0.7276,
+            "rho": 0.6398
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6434,
+            "r": 0.7012,
+            "rho": 0.5773
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.5154,
+            "r": 0.5052,
+            "rho": 0.4849
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.405,
+            "r": 0.7545,
+            "rho": 0.702
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6206,
+            "r": 0.5931,
+            "rho": 0.5754
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.642,
+            "r": 0.7657,
+            "rho": 0.6734
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6635,
+            "r": 0.8017,
+            "rho": 0.6915
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6704,
+            "r": 0.8102,
+            "rho": 0.714
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.6342,
+            "r": 0.7797,
+            "rho": 0.6725
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3549,
+            "r": 0.7409,
+            "rho": 0.6811
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7479,
+            "r": 0.7297,
+            "rho": 0.681
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6087,
+            "r": 0.7717,
+            "rho": 0.6777
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.5671,
+            "r": 0.7156,
+            "rho": 0.5846
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.7227,
+            "r": 0.5894,
+            "rho": 0.45
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.5989,
+            "r": 0.6108,
+            "rho": 0.6105
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.6002,
+            "r": 0.6735,
+            "rho": 0.5695
+          }
+        },
+        "train_seconds": 23.3,
+        "infer_seconds": 0.049,
+        "n_params": 39,
+        "n_active_rules": 33,
+        "n_nonlinear_rules": 5,
+        "rounds_run": 9,
+        "cumulative_candidates_tested": 99
+      },
+      "SAN_PureBiophys_ASA": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.6000041788115326,
+        "per_protein_mae_median": 0.6005339562765583,
+        "per_protein_rho_mean": 0.6252694273860984,
+        "per_protein_rho_median": 0.6384017810464069,
+        "per_protein_r_mean": 0.6992776772433318,
+        "overall_mae": 0.6042740519477086,
+        "overall_rmse": 0.7950628564552237,
+        "overall_r": 0.6606200317015103,
+        "overall_rho": 0.5891785197069194,
+        "cat_rate_2kcal": 0.021404231151497942,
+        "q99_err_kcal": 2.379109194225231,
+        "cov90": 0.9156254437029675,
+        "nll_bits": 1.6458793029673953,
+        "unc_error_spearman": 0.28196615336644676,
+        "strata": {
+          "mae_strong_destab": 1.0230646649479223,
+          "mae_stabilizing": 1.1744945503582533,
+          "mae_buried_core": 0.7676890372512832,
+          "mae_surface": 0.4328898151843713
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5037,
+            "r": 0.7749,
+            "rho": 0.6381
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.5658,
+            "r": 0.6298,
+            "rho": 0.5356
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4623,
+            "r": 0.7143,
+            "rho": 0.6474
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.781,
+            "r": 0.5288,
+            "rho": 0.5517
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6516,
+            "r": 0.6553,
+            "rho": 0.5751
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5379,
+            "r": 0.7157,
+            "rho": 0.6452
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.5993,
+            "r": 0.7095,
+            "rho": 0.6599
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5557,
+            "r": 0.587,
+            "rho": 0.573
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5814,
+            "r": 0.6046,
+            "rho": 0.5884
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7407,
+            "r": 0.7773,
+            "rho": 0.7018
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.6018,
+            "r": 0.798,
+            "rho": 0.7661
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4798,
+            "r": 0.6806,
+            "rho": 0.5696
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.832,
+            "r": 0.7301,
+            "rho": 0.6387
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6463,
+            "r": 0.7012,
+            "rho": 0.5828
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.5153,
+            "r": 0.5084,
+            "rho": 0.4846
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.4057,
+            "r": 0.7547,
+            "rho": 0.6947
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6094,
+            "r": 0.6074,
+            "rho": 0.5962
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.631,
+            "r": 0.7744,
+            "rho": 0.6772
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6464,
+            "r": 0.8143,
+            "rho": 0.711
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6584,
+            "r": 0.8188,
+            "rho": 0.7279
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.6207,
+            "r": 0.7884,
+            "rho": 0.685
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3478,
+            "r": 0.7585,
+            "rho": 0.7028
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7505,
+            "r": 0.7349,
+            "rho": 0.685
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.5961,
+            "r": 0.7721,
+            "rho": 0.6675
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.567,
+            "r": 0.7173,
+            "rho": 0.5816
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.713,
+            "r": 0.6186,
+            "rho": 0.4581
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6067,
+            "r": 0.6181,
+            "rho": 0.6089
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.5928,
+            "r": 0.6865,
+            "rho": 0.5539
+          }
+        },
+        "train_seconds": 39.3,
+        "infer_seconds": 0.055,
+        "n_params": 40,
+        "n_active_rules": 34,
+        "n_nonlinear_rules": 6,
+        "rounds_run": 11,
+        "cumulative_candidates_tested": 225,
+        "val_screen_clusters": 16,
+        "val_confirm_clusters": 8,
+        "top_rules": [
+          {
+            "feature_id": "pair_prod_6_15",
+            "kind": "pair_prod",
+            "indices": [
+              6,
+              15
+            ],
+            "expression": "d_polarity * cn_8A",
+            "weight_kcal": -0.3894,
+            "abs_weight": 0.3894,
+            "origin": "adviser:composite_adviser",
+            "struct_bits": 8.0
+          },
+          {
+            "feature_id": "linear_16",
+            "kind": "linear",
+            "indices": [
+              16
+            ],
+            "expression": "cn_12A",
+            "weight_kcal": -0.2799,
+            "abs_weight": 0.2799,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "pair_prod_17_18",
+            "kind": "pair_prod",
+            "indices": [
+              17,
+              18
+            ],
+            "expression": "hse_up * plddt",
+            "weight_kcal": -0.2609,
+            "abs_weight": 0.2609,
+            "origin": "autonomous",
+            "struct_bits": 8.0
+          },
+          {
+            "feature_id": "linear_22",
+            "kind": "linear",
+            "indices": [
+              22
+            ],
+            "expression": "seq_len_norm",
+            "weight_kcal": 0.2442,
+            "abs_weight": 0.2442,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_10",
+            "kind": "linear",
+            "indices": [
+              10
+            ],
+            "expression": "to_proline",
+            "weight_kcal": -0.2325,
+            "abs_weight": 0.2325,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_14",
+            "kind": "linear",
+            "indices": [
+              14
+            ],
+            "expression": "cn_6A",
+            "weight_kcal": -0.2115,
+            "abs_weight": 0.2115,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_15",
+            "kind": "linear",
+            "indices": [
+              15
+            ],
+            "expression": "cn_8A",
+            "weight_kcal": -0.1939,
+            "abs_weight": 0.1939,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_0",
+            "kind": "linear",
+            "indices": [
+              0
+            ],
+            "expression": "blosum62",
+            "weight_kcal": 0.1276,
+            "abs_weight": 0.1276,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "pair_prod_6_17",
+            "kind": "pair_prod",
+            "indices": [
+              6,
+              17
+            ],
+            "expression": "d_polarity * hse_up",
+            "weight_kcal": -0.1222,
+            "abs_weight": 0.1222,
+            "origin": "adviser:composite_adviser",
+            "struct_bits": 8.0
+          },
+          {
+            "feature_id": "linear_17",
+            "kind": "linear",
+            "indices": [
+              17
+            ],
+            "expression": "hse_up",
+            "weight_kcal": -0.1123,
+            "abs_weight": 0.1123,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_13",
+            "kind": "linear",
+            "indices": [
+              13
+            ],
+            "expression": "from_glycine",
+            "weight_kcal": -0.1114,
+            "abs_weight": 0.1114,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_6",
+            "kind": "linear",
+            "indices": [
+              6
+            ],
+            "expression": "d_polarity",
+            "weight_kcal": 0.1105,
+            "abs_weight": 0.1105,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_3",
+            "kind": "linear",
+            "indices": [
+              3
+            ],
+            "expression": "abs_d_volume",
+            "weight_kcal": -0.0995,
+            "abs_weight": 0.0995,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_21",
+            "kind": "linear",
+            "indices": [
+              21
+            ],
+            "expression": "rel_pos_end",
+            "weight_kcal": -0.0904,
+            "abs_weight": 0.0904,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_25",
+            "kind": "linear",
+            "indices": [
+              25
+            ],
+            "expression": "neigh_aromatic",
+            "weight_kcal": -0.0894,
+            "abs_weight": 0.0894,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_9",
+            "kind": "linear",
+            "indices": [
+              9
+            ],
+            "expression": "d_sheet_prop",
+            "weight_kcal": -0.07,
+            "abs_weight": 0.07,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_26",
+            "kind": "linear",
+            "indices": [
+              26
+            ],
+            "expression": "wt_hydropathy",
+            "weight_kcal": 0.0673,
+            "abs_weight": 0.0673,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "linear_12",
+            "kind": "linear",
+            "indices": [
+              12
+            ],
+            "expression": "to_glycine",
+            "weight_kcal": -0.0627,
+            "abs_weight": 0.0627,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          },
+          {
+            "feature_id": "xor2_7_18",
+            "kind": "xor2",
+            "indices": [
+              7,
+              18
+            ],
+            "expression": "xor2(d_aromatic, plddt)",
+            "weight_kcal": -0.0611,
+            "abs_weight": 0.0611,
+            "origin": "autonomous",
+            "struct_bits": 8.0
+          },
+          {
+            "feature_id": "linear_2",
+            "kind": "linear",
+            "indices": [
+              2
+            ],
+            "expression": "d_volume",
+            "weight_kcal": 0.0483,
+            "abs_weight": 0.0483,
+            "origin": "base_h1",
+            "struct_bits": 4.0
+          }
+        ]
+      },
+      "f_BB_NoASA": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.5874284890951949,
+        "per_protein_mae_median": 0.5933351574233805,
+        "per_protein_rho_mean": 0.6593382676447375,
+        "per_protein_rho_median": 0.6699735430604054,
+        "per_protein_r_mean": 0.721626404327458,
+        "overall_mae": 0.5913579916104688,
+        "overall_rmse": 0.7867631228056611,
+        "overall_r": 0.6738746570654568,
+        "overall_rho": 0.6117057598270713,
+        "cat_rate_2kcal": 0.021404231151497942,
+        "q99_err_kcal": 2.332877751547717,
+        "cov90": 0.9463296890529603,
+        "nll_bits": 1.7655017817308372,
+        "unc_error_spearman": -0.011800722580536353,
+        "strata": {
+          "mae_strong_destab": 0.9216839242787626,
+          "mae_stabilizing": 1.106405865012966,
+          "mae_buried_core": 0.7635818191563007,
+          "mae_surface": 0.43020480096816444
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5246,
+            "r": 0.7614,
+            "rho": 0.635
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.6022,
+            "r": 0.5976,
+            "rho": 0.4989
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4501,
+            "r": 0.7199,
+            "rho": 0.6469
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7985,
+            "r": 0.5135,
+            "rho": 0.5543
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6224,
+            "r": 0.6699,
+            "rho": 0.5862
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5293,
+            "r": 0.766,
+            "rho": 0.6854
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6117,
+            "r": 0.7524,
+            "rho": 0.7011
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5512,
+            "r": 0.623,
+            "rho": 0.6078
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5642,
+            "r": 0.6341,
+            "rho": 0.6143
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7364,
+            "r": 0.7688,
+            "rho": 0.6802
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.5269,
+            "r": 0.8463,
+            "rho": 0.8028
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4508,
+            "r": 0.7418,
+            "rho": 0.6878
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.7788,
+            "r": 0.7607,
+            "rho": 0.6597
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6586,
+            "r": 0.7121,
+            "rho": 0.61
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.4957,
+            "r": 0.5712,
+            "rho": 0.557
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.3684,
+            "r": 0.814,
+            "rho": 0.7494
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.5689,
+            "r": 0.6518,
+            "rho": 0.6575
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.5815,
+            "r": 0.7722,
+            "rho": 0.6933
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6071,
+            "r": 0.8127,
+            "rho": 0.7214
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6086,
+            "r": 0.8305,
+            "rho": 0.7599
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.5845,
+            "r": 0.8056,
+            "rho": 0.7252
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3654,
+            "r": 0.7808,
+            "rho": 0.7327
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.6719,
+            "r": 0.7595,
+            "rho": 0.7276
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6265,
+            "r": 0.7956,
+            "rho": 0.7501
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.5133,
+            "r": 0.7756,
+            "rho": 0.6917
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.7793,
+            "r": 0.6371,
+            "rho": 0.4898
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6472,
+            "r": 0.6477,
+            "rho": 0.6399
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.6239,
+            "r": 0.6837,
+            "rho": 0.5955
+          }
+        },
+        "train_seconds": 38.2,
+        "infer_seconds": 0.019,
+        "n_params": 227718
+      },
+      "SAN_ASA_Guided_NN": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.592369134565199,
+        "per_protein_mae_median": 0.601272041662904,
+        "per_protein_rho_mean": 0.6586816991881117,
+        "per_protein_rho_median": 0.661891942820967,
+        "per_protein_r_mean": 0.7243595609988936,
+        "overall_mae": 0.5962149268821909,
+        "overall_rmse": 0.7821969892077033,
+        "overall_r": 0.6790140993068239,
+        "overall_rho": 0.6138088739783999,
+        "cat_rate_2kcal": 0.019025983245775948,
+        "q99_err_kcal": 2.3144751245795594,
+        "cov90": 0.9510506886270056,
+        "nll_bits": 1.7802622457701638,
+        "unc_error_spearman": -0.19395178872952099,
+        "strata": {
+          "mae_strong_destab": 0.956662819764266,
+          "mae_stabilizing": 1.1462063308976673,
+          "mae_buried_core": 0.7493290687221721,
+          "mae_surface": 0.4464668826966749
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.5166,
+            "r": 0.7857,
+            "rho": 0.6471
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.5914,
+            "r": 0.6377,
+            "rho": 0.5393
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4646,
+            "r": 0.7161,
+            "rho": 0.642
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7665,
+            "r": 0.5445,
+            "rho": 0.5771
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6244,
+            "r": 0.6786,
+            "rho": 0.5961
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.538,
+            "r": 0.7639,
+            "rho": 0.6885
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6179,
+            "r": 0.7513,
+            "rho": 0.7032
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5328,
+            "r": 0.6264,
+            "rho": 0.6158
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5677,
+            "r": 0.6232,
+            "rho": 0.598
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7348,
+            "r": 0.7754,
+            "rho": 0.6914
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.5514,
+            "r": 0.8308,
+            "rho": 0.8023
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4857,
+            "r": 0.7246,
+            "rho": 0.6648
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.7889,
+            "r": 0.7502,
+            "rho": 0.6526
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6565,
+            "r": 0.7228,
+            "rho": 0.6067
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.4986,
+            "r": 0.5628,
+            "rho": 0.5568
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.3753,
+            "r": 0.8101,
+            "rho": 0.7536
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.5654,
+            "r": 0.659,
+            "rho": 0.659
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.6053,
+            "r": 0.774,
+            "rho": 0.6779
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6281,
+            "r": 0.8174,
+            "rho": 0.7213
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6368,
+            "r": 0.837,
+            "rho": 0.7511
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.5972,
+            "r": 0.8124,
+            "rho": 0.732
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3619,
+            "r": 0.7712,
+            "rho": 0.7212
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.6795,
+            "r": 0.755,
+            "rho": 0.7196
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6312,
+            "r": 0.7869,
+            "rho": 0.7163
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.5322,
+            "r": 0.7544,
+            "rho": 0.6719
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.7692,
+            "r": 0.6471,
+            "rho": 0.4901
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6472,
+            "r": 0.6612,
+            "rho": 0.6458
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.6216,
+            "r": 0.7023,
+            "rho": 0.6017
+          }
+        },
+        "train_seconds": 78.19,
+        "infer_seconds": 0.111,
+        "n_params": 240809,
+        "val_selected_gamma": 0.95
+      },
+      "SAN_ASA_Plus_MGnify": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.5869849637212556,
+        "per_protein_mae_median": 0.5824040044959965,
+        "per_protein_rho_mean": 0.6609901528752686,
+        "per_protein_rho_median": 0.6726139060428805,
+        "per_protein_r_mean": 0.7285643823547071,
+        "overall_mae": 0.5905081668594704,
+        "overall_rmse": 0.7803785170437867,
+        "overall_r": 0.677033821066252,
+        "overall_rho": 0.6068618891059662,
+        "cat_rate_2kcal": 0.019948885418145677,
+        "q99_err_kcal": 2.3362056955285966,
+        "cov90": 0.9556297032514554,
+        "nll_bits": 1.7812025207503728,
+        "unc_error_spearman": -0.055883584099895335,
+        "strata": {
+          "mae_strong_destab": 0.9769802517805269,
+          "mae_stabilizing": 1.1228202382538748,
+          "mae_buried_core": 0.7481764426903537,
+          "mae_surface": 0.4321351138318865
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.4887,
+            "r": 0.7962,
+            "rho": 0.6452
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.5677,
+            "r": 0.6385,
+            "rho": 0.5316
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4608,
+            "r": 0.7227,
+            "rho": 0.6432
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7772,
+            "r": 0.532,
+            "rho": 0.5647
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6136,
+            "r": 0.6908,
+            "rho": 0.6146
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5563,
+            "r": 0.7606,
+            "rho": 0.692
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6183,
+            "r": 0.7592,
+            "rho": 0.7146
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.5238,
+            "r": 0.6202,
+            "rho": 0.606
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5641,
+            "r": 0.6199,
+            "rho": 0.595
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7206,
+            "r": 0.7801,
+            "rho": 0.6904
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.5536,
+            "r": 0.8365,
+            "rho": 0.8006
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4481,
+            "r": 0.7456,
+            "rho": 0.6775
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.8066,
+            "r": 0.7585,
+            "rho": 0.6588
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6481,
+            "r": 0.7338,
+            "rho": 0.6103
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.5114,
+            "r": 0.5615,
+            "rho": 0.5467
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.3744,
+            "r": 0.8157,
+            "rho": 0.7562
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.5659,
+            "r": 0.6605,
+            "rho": 0.656
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.5874,
+            "r": 0.7829,
+            "rho": 0.688
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.6298,
+            "r": 0.8215,
+            "rho": 0.7237
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.6389,
+            "r": 0.8361,
+            "rho": 0.7504
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.597,
+            "r": 0.8086,
+            "rho": 0.7313
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3166,
+            "r": 0.7842,
+            "rho": 0.7321
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7117,
+            "r": 0.7666,
+            "rho": 0.7333
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6325,
+            "r": 0.7667,
+            "rho": 0.6948
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.542,
+            "r": 0.753,
+            "rho": 0.6802
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.7228,
+            "r": 0.654,
+            "rho": 0.481
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.6803,
+            "r": 0.676,
+            "rho": 0.6678
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.5774,
+            "r": 0.7179,
+            "rho": 0.6217
+          }
+        },
+        "train_seconds": 78.16,
+        "infer_seconds": 0.114,
+        "n_params": 364831,
+        "val_selected_gamma": 0.95
+      },
+      "Published_ProteinDPO": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.6932782264367143,
+        "per_protein_mae_median": 0.661986802051736,
+        "per_protein_rho_mean": 0.7535867959654114,
+        "per_protein_rho_median": 0.77142186058857,
+        "per_protein_r_mean": 0.7783136242926306,
+        "overall_mae": 0.7018191791770205,
+        "overall_rmse": 1.0646105221620554,
+        "overall_r": 0.6747267478466903,
+        "overall_rho": 0.6823576489162506,
+        "cat_rate_2kcal": 0.08125088740593497,
+        "q99_err_kcal": 3.7071646937657876,
+        "cov90": 0.8901036490132046,
+        "nll_bits": 2.1374213156173565,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 2.0563657701687,
+          "mae_stabilizing": 0.7995813798859636,
+          "mae_buried_core": 1.092035125205749,
+          "mae_surface": 0.36877392595838215
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.3558,
+            "r": 0.7902,
+            "rho": 0.7301
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.4364,
+            "r": 0.7222,
+            "rho": 0.6727
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.5754,
+            "r": 0.7019,
+            "rho": 0.6696
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 1.0657,
+            "r": 0.71,
+            "rho": 0.7477
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.8855,
+            "r": 0.7733,
+            "rho": 0.7464
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.4645,
+            "r": 0.8476,
+            "rho": 0.8049
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.4159,
+            "r": 0.845,
+            "rho": 0.8256
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.6902,
+            "r": 0.7664,
+            "rho": 0.7884
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.7357,
+            "r": 0.7661,
+            "rho": 0.7857
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.8727,
+            "r": 0.8088,
+            "rho": 0.7765
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 1.0829,
+            "r": 0.8682,
+            "rho": 0.8768
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.4208,
+            "r": 0.8164,
+            "rho": 0.7932
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.3039,
+            "r": 0.791,
+            "rho": 0.7682
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.4329,
+            "r": 0.6801,
+            "rho": 0.5783
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.4709,
+            "r": 0.7218,
+            "rho": 0.7511
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.5672,
+            "r": 0.8545,
+            "rho": 0.8536
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.8928,
+            "r": 0.6802,
+            "rho": 0.6916
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.8145,
+            "r": 0.8401,
+            "rho": 0.7747
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.9601,
+            "r": 0.8691,
+            "rho": 0.8331
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.9313,
+            "r": 0.8774,
+            "rho": 0.8399
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.8594,
+            "r": 0.8653,
+            "rho": 0.8444
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3182,
+            "r": 0.7002,
+            "rho": 0.6988
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 1.2178,
+            "r": 0.7541,
+            "rho": 0.741
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.6337,
+            "r": 0.8455,
+            "rho": 0.7826
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.7421,
+            "r": 0.8159,
+            "rho": 0.8148
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.4986,
+            "r": 0.6633,
+            "rho": 0.599
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.3951,
+            "r": 0.6583,
+            "rho": 0.6757
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.3716,
+            "r": 0.7599,
+            "rho": 0.636
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      },
+      "Published_Single_SaProtdG": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.5066988682247003,
+        "per_protein_mae_median": 0.4387631902693794,
+        "per_protein_rho_mean": 0.7841745892216396,
+        "per_protein_rho_median": 0.7737077797126263,
+        "per_protein_r_mean": 0.8169197275571715,
+        "overall_mae": 0.5130214787251179,
+        "overall_rmse": 0.7599452376180574,
+        "overall_r": 0.7191821261122863,
+        "overall_rho": 0.7107268858072977,
+        "cat_rate_2kcal": 0.03013630555161153,
+        "q99_err_kcal": 2.6492882296157676,
+        "cov90": 0.8984807610393298,
+        "nll_bits": 1.6510629506081984,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.1848883403878345,
+          "mae_stabilizing": 0.6671186135314779,
+          "mae_buried_core": 0.7221134270618824,
+          "mae_surface": 0.3141878950496361
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.2422,
+            "r": 0.879,
+            "rho": 0.7368
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.3646,
+            "r": 0.787,
+            "rho": 0.764
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4242,
+            "r": 0.7493,
+            "rho": 0.611
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7612,
+            "r": 0.6865,
+            "rho": 0.7491
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.5536,
+            "r": 0.774,
+            "rho": 0.8204
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5165,
+            "r": 0.8619,
+            "rho": 0.8546
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.5073,
+            "r": 0.859,
+            "rho": 0.8685
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.4269,
+            "r": 0.7896,
+            "rho": 0.8172
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.3912,
+            "r": 0.8356,
+            "rho": 0.8415
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.4139,
+            "r": 0.92,
+            "rho": 0.8392
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.6719,
+            "r": 0.8018,
+            "rho": 0.8264
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.2751,
+            "r": 0.8551,
+            "rho": 0.8858
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.0586,
+            "r": 0.7422,
+            "rho": 0.7217
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.458,
+            "r": 0.8653,
+            "rho": 0.6669
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.3267,
+            "r": 0.753,
+            "rho": 0.783
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.2927,
+            "r": 0.8834,
+            "rho": 0.8965
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6533,
+            "r": 0.726,
+            "rho": 0.7576
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.4452,
+            "r": 0.8711,
+            "rho": 0.7461
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.9309,
+            "r": 0.7248,
+            "rho": 0.663
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.7714,
+            "r": 0.7933,
+            "rho": 0.7424
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.7613,
+            "r": 0.7839,
+            "rho": 0.7301
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.2476,
+            "r": 0.8782,
+            "rho": 0.8765
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.8577,
+            "r": 0.7809,
+            "rho": 0.7645
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.3394,
+            "r": 0.9046,
+            "rho": 0.8684
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.5042,
+            "r": 0.8622,
+            "rho": 0.8607
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.4324,
+            "r": 0.8399,
+            "rho": 0.6751
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.2882,
+            "r": 0.7881,
+            "rho": 0.8317
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.2714,
+            "r": 0.878,
+            "rho": 0.758
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      },
+      "Published_SaProtdG": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.5028647783111554,
+        "per_protein_mae_median": 0.44019353269537376,
+        "per_protein_rho_mean": 0.7950648171550837,
+        "per_protein_rho_median": 0.7918340400653359,
+        "per_protein_r_mean": 0.8312647775350587,
+        "overall_mae": 0.5104562841169732,
+        "overall_rmse": 0.7458226292182191,
+        "overall_r": 0.7264935664445703,
+        "overall_rho": 0.71639993539948,
+        "cat_rate_2kcal": 0.027012636660513987,
+        "q99_err_kcal": 2.5312244773536032,
+        "cov90": 0.8968834303563822,
+        "nll_bits": 1.6240000612927679,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.141201585193293,
+          "mae_stabilizing": 0.6472847470626587,
+          "mae_buried_core": 0.7144700192182312,
+          "mae_surface": 0.31636041111308894
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.2622,
+            "r": 0.8857,
+            "rho": 0.7511
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.3363,
+            "r": 0.8114,
+            "rho": 0.7924
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4685,
+            "r": 0.7568,
+            "rho": 0.6212
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7303,
+            "r": 0.6871,
+            "rho": 0.7736
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.5055,
+            "r": 0.8182,
+            "rho": 0.8393
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5499,
+            "r": 0.8797,
+            "rho": 0.8527
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.5471,
+            "r": 0.8724,
+            "rho": 0.8711
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.4024,
+            "r": 0.808,
+            "rho": 0.8326
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.3835,
+            "r": 0.8508,
+            "rho": 0.8555
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.3945,
+            "r": 0.9246,
+            "rho": 0.8407
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.6368,
+            "r": 0.8381,
+            "rho": 0.8448
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.2615,
+            "r": 0.867,
+            "rho": 0.8941
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.0114,
+            "r": 0.7823,
+            "rho": 0.7541
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.5442,
+            "r": 0.8736,
+            "rho": 0.6817
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.3328,
+            "r": 0.758,
+            "rho": 0.7799
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.2716,
+            "r": 0.8995,
+            "rho": 0.8973
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.721,
+            "r": 0.736,
+            "rho": 0.7515
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.4641,
+            "r": 0.8664,
+            "rho": 0.7297
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.8833,
+            "r": 0.7523,
+            "rho": 0.6946
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.7511,
+            "r": 0.7984,
+            "rho": 0.7592
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.7438,
+            "r": 0.7915,
+            "rho": 0.7496
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.2346,
+            "r": 0.8871,
+            "rho": 0.8806
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.9019,
+            "r": 0.7966,
+            "rho": 0.7913
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.3674,
+            "r": 0.9176,
+            "rho": 0.8734
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.4162,
+            "r": 0.8819,
+            "rho": 0.88
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.4098,
+            "r": 0.8626,
+            "rho": 0.6754
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.2882,
+            "r": 0.7867,
+            "rho": 0.8297
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.2603,
+            "r": 0.8848,
+            "rho": 0.7646
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      },
+      "Published_ThermoMPNN": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.5290604620010064,
+        "per_protein_mae_median": 0.5047044939763745,
+        "per_protein_rho_mean": 0.7647179047093555,
+        "per_protein_rho_median": 0.7719647461748487,
+        "per_protein_r_mean": 0.7916155171521888,
+        "overall_mae": 0.5347728450446634,
+        "overall_rmse": 0.7174701937558693,
+        "overall_r": 0.7539712552147293,
+        "overall_rho": 0.7224624392320705,
+        "cat_rate_2kcal": 0.014659946045719154,
+        "q99_err_kcal": 2.163228256945379,
+        "cov90": 0.896918926593781,
+        "nll_bits": 1.568086388682586,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 0.751788415246676,
+          "mae_stabilizing": 0.8537221622676812,
+          "mae_buried_core": 0.694700866388308,
+          "mae_surface": 0.38463494111497876
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.552,
+            "r": 0.7564,
+            "rho": 0.6957
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.6874,
+            "r": 0.7499,
+            "rho": 0.7131
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.5591,
+            "r": 0.6864,
+            "rho": 0.6487
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.6334,
+            "r": 0.7088,
+            "rho": 0.7572
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.4385,
+            "r": 0.8768,
+            "rho": 0.848
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.5118,
+            "r": 0.8579,
+            "rho": 0.83
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.6173,
+            "r": 0.8448,
+            "rho": 0.8468
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.479,
+            "r": 0.7889,
+            "rho": 0.788
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.4266,
+            "r": 0.809,
+            "rho": 0.7882
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.7545,
+            "r": 0.7748,
+            "rho": 0.758
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.456,
+            "r": 0.8663,
+            "rho": 0.8585
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.347,
+            "r": 0.8504,
+            "rho": 0.7993
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.4753,
+            "r": 0.8937,
+            "rho": 0.857
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.6829,
+            "r": 0.6802,
+            "rho": 0.5886
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.4808,
+            "r": 0.7534,
+            "rho": 0.7692
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.2857,
+            "r": 0.89,
+            "rho": 0.8838
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6334,
+            "r": 0.6524,
+            "rho": 0.6655
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.5312,
+            "r": 0.8203,
+            "rho": 0.7806
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.4752,
+            "r": 0.8787,
+            "rho": 0.8333
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.5365,
+            "r": 0.8771,
+            "rho": 0.836
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.4976,
+            "r": 0.8474,
+            "rho": 0.8101
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.3626,
+            "r": 0.763,
+            "rho": 0.7531
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.6479,
+            "r": 0.7822,
+            "rho": 0.7747
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.5769,
+            "r": 0.7947,
+            "rho": 0.7392
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.4904,
+            "r": 0.795,
+            "rho": 0.767
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.8285,
+            "r": 0.6597,
+            "rho": 0.5723
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.4647,
+            "r": 0.7317,
+            "rho": 0.7349
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.3813,
+            "r": 0.7751,
+            "rho": 0.7155
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      },
+      "Published_Single_ESM3dG": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.49853207621463175,
+        "per_protein_mae_median": 0.428240153931156,
+        "per_protein_rho_mean": 0.7697200844047557,
+        "per_protein_rho_median": 0.7859585879950973,
+        "per_protein_r_mean": 0.8081772991161166,
+        "overall_mae": 0.5073131377862787,
+        "overall_rmse": 0.7278156065692661,
+        "overall_r": 0.7434141028974961,
+        "overall_rho": 0.7095445259587839,
+        "cat_rate_2kcal": 0.02122674996450376,
+        "q99_err_kcal": 2.3524699887166807,
+        "cov90": 0.8939017464148801,
+        "nll_bits": 1.5887404775523901,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.0993607696812562,
+          "mae_stabilizing": 0.6957077240107229,
+          "mae_buried_core": 0.6946252502072742,
+          "mae_surface": 0.324484939801313
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.2312,
+            "r": 0.8885,
+            "rho": 0.7346
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.4236,
+            "r": 0.8232,
+            "rho": 0.7837
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.5083,
+            "r": 0.7193,
+            "rho": 0.5609
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7465,
+            "r": 0.6611,
+            "rho": 0.7449
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.6118,
+            "r": 0.8576,
+            "rho": 0.8415
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.3919,
+            "r": 0.8441,
+            "rho": 0.8026
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.4176,
+            "r": 0.8554,
+            "rho": 0.837
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.4665,
+            "r": 0.7507,
+            "rho": 0.7854
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.5132,
+            "r": 0.7825,
+            "rho": 0.7738
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.3843,
+            "r": 0.9277,
+            "rho": 0.8206
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.8708,
+            "r": 0.8474,
+            "rho": 0.8055
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.2717,
+            "r": 0.8705,
+            "rho": 0.8628
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 1.0214,
+            "r": 0.8101,
+            "rho": 0.7455
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.3627,
+            "r": 0.8643,
+            "rho": 0.6873
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.3724,
+            "r": 0.6652,
+            "rho": 0.7865
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.3957,
+            "r": 0.8563,
+            "rho": 0.8269
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6712,
+            "r": 0.6169,
+            "rho": 0.6037
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.4745,
+            "r": 0.8707,
+            "rho": 0.7378
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.5597,
+            "r": 0.8537,
+            "rho": 0.8438
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.7248,
+            "r": 0.7874,
+            "rho": 0.8275
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.6479,
+            "r": 0.7898,
+            "rho": 0.8401
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.2089,
+            "r": 0.8977,
+            "rho": 0.88
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.7879,
+            "r": 0.7169,
+            "rho": 0.6522
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.3739,
+            "r": 0.8964,
+            "rho": 0.8531
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.4322,
+            "r": 0.8945,
+            "rho": 0.8786
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.4243,
+            "r": 0.7784,
+            "rho": 0.6208
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.361,
+            "r": 0.6671,
+            "rho": 0.7174
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.3031,
+            "r": 0.8356,
+            "rho": 0.6976
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      },
+      "Published_ESM3dG": {
+        "n_mutants": 28172,
+        "n_proteins": 28,
+        "per_protein_mae_mean": 0.4887652138130189,
+        "per_protein_mae_median": 0.4167973428856061,
+        "per_protein_rho_mean": 0.7745994938213513,
+        "per_protein_rho_median": 0.7979206319311931,
+        "per_protein_r_mean": 0.8111212972861932,
+        "overall_mae": 0.49694841497260817,
+        "overall_rmse": 0.7130517884623893,
+        "overall_r": 0.7552820191490898,
+        "overall_rho": 0.7200464450678414,
+        "cat_rate_2kcal": 0.019877892943348005,
+        "q99_err_kcal": 2.321867190269156,
+        "cov90": 0.894327701263666,
+        "nll_bits": 1.5591743527191753,
+        "unc_error_spearman": 0.0,
+        "strata": {
+          "mae_strong_destab": 1.0808451511857537,
+          "mae_stabilizing": 0.6835478022067756,
+          "mae_buried_core": 0.6794452046531145,
+          "mae_surface": 0.31808940474012626
+        },
+        "per_protein": {
+          "1GYZ.pdb": {
+            "n": 1121,
+            "mae": 0.2279,
+            "r": 0.887,
+            "rho": 0.7482
+          },
+          "1PSE.pdb": {
+            "n": 1213,
+            "mae": 0.4034,
+            "r": 0.8207,
+            "rho": 0.7947
+          },
+          "1QKH.pdb": {
+            "n": 1267,
+            "mae": 0.4977,
+            "r": 0.7209,
+            "rho": 0.548
+          },
+          "1QP2.pdb": {
+            "n": 1078,
+            "mae": 0.7425,
+            "r": 0.6657,
+            "rho": 0.7466
+          },
+          "1TUC.pdb": {
+            "n": 1039,
+            "mae": 0.5787,
+            "r": 0.8556,
+            "rho": 0.8419
+          },
+          "1W4H.pdb": {
+            "n": 797,
+            "mae": 0.3979,
+            "r": 0.8404,
+            "rho": 0.7992
+          },
+          "2BTH.pdb": {
+            "n": 796,
+            "mae": 0.4224,
+            "r": 0.8559,
+            "rho": 0.8419
+          },
+          "2K1B.pdb": {
+            "n": 929,
+            "mae": 0.4622,
+            "r": 0.7541,
+            "rho": 0.7966
+          },
+          "2K28.pdb": {
+            "n": 915,
+            "mae": 0.4834,
+            "r": 0.8011,
+            "rho": 0.8009
+          },
+          "2K5H.pdb": {
+            "n": 1118,
+            "mae": 0.3578,
+            "r": 0.9322,
+            "rho": 0.8257
+          },
+          "2KVS.pdb": {
+            "n": 1202,
+            "mae": 0.8017,
+            "r": 0.8605,
+            "rho": 0.8367
+          },
+          "2KWH.pdb": {
+            "n": 975,
+            "mae": 0.2677,
+            "r": 0.8736,
+            "rho": 0.867
+          },
+          "2KXD.pdb": {
+            "n": 1168,
+            "mae": 0.9789,
+            "r": 0.8155,
+            "rho": 0.7473
+          },
+          "2L33.pdb": {
+            "n": 1329,
+            "mae": 0.3661,
+            "r": 0.8688,
+            "rho": 0.6902
+          },
+          "2LQK.pdb": {
+            "n": 985,
+            "mae": 0.3595,
+            "r": 0.6815,
+            "rho": 0.7939
+          },
+          "2WXC.pdb": {
+            "n": 782,
+            "mae": 0.384,
+            "r": 0.8649,
+            "rho": 0.8372
+          },
+          "3DKM.pdb": {
+            "n": 1234,
+            "mae": 0.6846,
+            "r": 0.6124,
+            "rho": 0.594
+          },
+          "4C26.pdb": {
+            "n": 1155,
+            "mae": 0.4515,
+            "r": 0.8799,
+            "rho": 0.752
+          },
+          "6EWS.pdb": {
+            "n": 1031,
+            "mae": 0.5854,
+            "r": 0.8551,
+            "rho": 0.8527
+          },
+          "6EWT.pdb": {
+            "n": 1020,
+            "mae": 0.7401,
+            "r": 0.7875,
+            "rho": 0.8389
+          },
+          "6EWU.pdb": {
+            "n": 1005,
+            "mae": 0.6503,
+            "r": 0.7966,
+            "rho": 0.8553
+          },
+          "HEEH_KT_rd6_0746.pdb": {
+            "n": 802,
+            "mae": 0.2183,
+            "r": 0.898,
+            "rho": 0.8804
+          },
+          "HEEH_KT_rd6_0793.pdb": {
+            "n": 791,
+            "mae": 0.8034,
+            "r": 0.7171,
+            "rho": 0.658
+          },
+          "HHH_rd1_0142.pdb": {
+            "n": 799,
+            "mae": 0.3589,
+            "r": 0.9082,
+            "rho": 0.863
+          },
+          "HHH_rd1_0244.pdb": {
+            "n": 766,
+            "mae": 0.3889,
+            "r": 0.9046,
+            "rho": 0.881
+          },
+          "r11_1081_TrROS_Hall.pdb": {
+            "n": 893,
+            "mae": 0.4112,
+            "r": 0.7687,
+            "rho": 0.6104
+          },
+          "r12_757_TrROS_Hall.pdb": {
+            "n": 977,
+            "mae": 0.3591,
+            "r": 0.6585,
+            "rho": 0.6983
+          },
+          "r18_3_TrROS_Hall.pdb": {
+            "n": 985,
+            "mae": 0.3018,
+            "r": 0.8264,
+            "rho": 0.6887
+          }
+        },
+        "train_seconds": null,
+        "infer_seconds": null,
+        "n_params": null
+      }
+    },
+    "internal_3fold_cluster_cv": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_test_proteins": 77,
+          "n_test_mutants": 66729,
+          "H1_Linear_3D_protMAE": 0.5883,
+          "SAN_PureBiophys_ASA_protMAE": 0.573,
+          "f_BB_NoASA_protMAE": 0.5465,
+          "SAN_ASA_Guided_NN_protMAE": 0.5515,
+          "H1_Linear_3D_protRho": 0.5692,
+          "SAN_PureBiophys_ASA_protRho": 0.5888,
+          "f_BB_NoASA_protRho": 0.6436,
+          "SAN_ASA_Guided_NN_protRho": 0.6421
+        },
+        {
+          "fold": 1,
+          "n_test_proteins": 49,
+          "n_test_mutants": 48773,
+          "H1_Linear_3D_protMAE": 0.5985,
+          "SAN_PureBiophys_ASA_protMAE": 0.5793,
+          "f_BB_NoASA_protMAE": 0.5486,
+          "SAN_ASA_Guided_NN_protMAE": 0.5518,
+          "H1_Linear_3D_protRho": 0.5472,
+          "SAN_PureBiophys_ASA_protRho": 0.5569,
+          "f_BB_NoASA_protRho": 0.6049,
+          "SAN_ASA_Guided_NN_protRho": 0.6161
+        },
+        {
+          "fold": 2,
+          "n_test_proteins": 74,
+          "n_test_mutants": 64480,
+          "H1_Linear_3D_protMAE": 0.5767,
+          "SAN_PureBiophys_ASA_protMAE": 0.5522,
+          "f_BB_NoASA_protMAE": 0.5428,
+          "SAN_ASA_Guided_NN_protMAE": 0.5398,
+          "H1_Linear_3D_protRho": 0.5656,
+          "SAN_PureBiophys_ASA_protRho": 0.6003,
+          "f_BB_NoASA_protRho": 0.6384,
+          "SAN_ASA_Guided_NN_protRho": 0.6433
+        }
+      ],
+      "mean": {
+        "H1_Linear_3D_protMAE": 0.5878,
+        "SAN_PureBiophys_ASA_protMAE": 0.5682,
+        "f_BB_NoASA_protMAE": 0.546,
+        "SAN_ASA_Guided_NN_protMAE": 0.5477,
+        "H1_Linear_3D_protRho": 0.5607,
+        "SAN_PureBiophys_ASA_protRho": 0.582,
+        "f_BB_NoASA_protRho": 0.629,
+        "SAN_ASA_Guided_NN_protRho": 0.6338
+      }
+    },
+    "total_wall_seconds": 464.04
+  },
+  "experiment_b_mgnify_abs_dg": {
+    "n_train_domains": 451221,
+    "n_val_domains": 817,
+    "n_test_domains": 3283,
+    "best_val_mae_cnn": 1.3335,
+    "san_absdg_rules": [
+      {
+        "feature_id": "linear_20",
+        "kind": "linear",
+        "indices": [
+          20
+        ],
+        "expression": "len_norm",
+        "weight_kcal": 3.1872,
+        "abs_weight": 3.1872,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_21",
+        "kind": "linear",
+        "indices": [
+          21
+        ],
+        "expression": "mean_hydro",
+        "weight_kcal": 0.5332,
+        "abs_weight": 0.5332,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_19",
+        "kind": "linear",
+        "indices": [
+          19
+        ],
+        "expression": "frac_Y",
+        "weight_kcal": 0.5149,
+        "abs_weight": 0.5149,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_22",
+        "kind": "linear",
+        "indices": [
+          22
+        ],
+        "expression": "mean_vol",
+        "weight_kcal": 0.4773,
+        "abs_weight": 0.4773,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_2",
+        "kind": "linear",
+        "indices": [
+          2
+        ],
+        "expression": "frac_D",
+        "weight_kcal": -0.2877,
+        "abs_weight": 0.2877,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_24",
+        "kind": "linear",
+        "indices": [
+          24
+        ],
+        "expression": "frac_aromatic",
+        "weight_kcal": 0.2751,
+        "abs_weight": 0.2751,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_11",
+        "kind": "linear",
+        "indices": [
+          11
+        ],
+        "expression": "frac_N",
+        "weight_kcal": -0.2115,
+        "abs_weight": 0.2115,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_18",
+        "kind": "linear",
+        "indices": [
+          18
+        ],
+        "expression": "frac_W",
+        "weight_kcal": 0.2025,
+        "abs_weight": 0.2025,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_3",
+        "kind": "linear",
+        "indices": [
+          3
+        ],
+        "expression": "frac_E",
+        "weight_kcal": -0.1648,
+        "abs_weight": 0.1648,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_23",
+        "kind": "linear",
+        "indices": [
+          23
+        ],
+        "expression": "abs_net_charge",
+        "weight_kcal": -0.1531,
+        "abs_weight": 0.1531,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_12",
+        "kind": "linear",
+        "indices": [
+          12
+        ],
+        "expression": "frac_P",
+        "weight_kcal": -0.1435,
+        "abs_weight": 0.1435,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_4",
+        "kind": "linear",
+        "indices": [
+          4
+        ],
+        "expression": "frac_F",
+        "weight_kcal": 0.1187,
+        "abs_weight": 0.1187,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_7",
+        "kind": "linear",
+        "indices": [
+          7
+        ],
+        "expression": "frac_I",
+        "weight_kcal": 0.1015,
+        "abs_weight": 0.1015,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_6",
+        "kind": "linear",
+        "indices": [
+          6
+        ],
+        "expression": "frac_H",
+        "weight_kcal": -0.0988,
+        "abs_weight": 0.0988,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      },
+      {
+        "feature_id": "linear_14",
+        "kind": "linear",
+        "indices": [
+          14
+        ],
+        "expression": "frac_R",
+        "weight_kcal": 0.0931,
+        "abs_weight": 0.0931,
+        "origin": "base_linear",
+        "struct_bits": 4.0
+      }
+    ],
+    "models": {
+      "SeqComp_Linear_AbsDG": {
+        "n": 3283,
+        "mae_kcal": 1.1435,
+        "rmse_kcal": 1.392,
+        "pearson_r": 0.4791,
+        "spearman_rho": 0.5182,
+        "cat_rate_2kcal": 0.1596,
+        "q99_err_kcal": 3.2315,
+        "wall_seconds": 0.05,
+        "n_params": 26
+      },
+      "SAN_AbsDG_ASA": {
+        "n": 3283,
+        "mae_kcal": 1.1435,
+        "rmse_kcal": 1.392,
+        "pearson_r": 0.4791,
+        "spearman_rho": 0.5182,
+        "cat_rate_2kcal": 0.1596,
+        "q99_err_kcal": 3.2315,
+        "wall_seconds": 2.6,
+        "n_params": 26
+      },
+      "MGnify_AbsDG_CNN": {
+        "n": 3283,
+        "mae_kcal": 1.0627,
+        "rmse_kcal": 1.366,
+        "pearson_r": 0.5673,
+        "spearman_rho": 0.5856,
+        "cat_rate_2kcal": 0.1392,
+        "q99_err_kcal": 3.7899,
+        "wall_seconds": 231.29,
+        "n_params": 123289
+      },
+      "Published_IFUM": {
+        "n": 3283,
+        "mae_kcal": 1.1352,
+        "rmse_kcal": 1.4964,
+        "pearson_r": 0.5978,
+        "spearman_rho": 0.6197,
+        "cat_rate_2kcal": 0.1831,
+        "q99_err_kcal": 4.1466,
+        "wall_seconds": null,
+        "n_params": null
+      },
+      "Published_BioEMU": {
+        "n": 3280,
+        "mae_kcal": 0.9712,
+        "rmse_kcal": 1.2627,
+        "pearson_r": 0.6456,
+        "spearman_rho": 0.6534,
+        "cat_rate_2kcal": 0.1003,
+        "q99_err_kcal": 3.6785,
+        "wall_seconds": null,
+        "n_params": null
+      },
+      "Published_Single_ESM3dG": {
+        "n": 3282,
+        "mae_kcal": 0.6051,
+        "rmse_kcal": 0.8187,
+        "pearson_r": 0.8575,
+        "spearman_rho": 0.873,
+        "cat_rate_2kcal": 0.0302,
+        "q99_err_kcal": 2.5256,
+        "wall_seconds": null,
+        "n_params": null
+      },
+      "Published_ESM3dG": {
+        "n": 3282,
+        "mae_kcal": 0.595,
+        "rmse_kcal": 0.8033,
+        "pearson_r": 0.8602,
+        "spearman_rho": 0.8742,
+        "cat_rate_2kcal": 0.0265,
+        "q99_err_kcal": 2.4232,
+        "wall_seconds": null,
+        "n_params": null
+      },
+      "Published_SaProtdG": {
+        "n": 3282,
+        "mae_kcal": 0.6153,
+        "rmse_kcal": 0.8055,
+        "pearson_r": 0.8647,
+        "spearman_rho": 0.878,
+        "cat_rate_2kcal": 0.0235,
+        "q99_err_kcal": 2.329,
+        "wall_seconds": null,
+        "n_params": null
+      }
+    },
+    "total_wall_seconds": 236.69
+  },
+  "experiment_c_domainome_apca": {
+    "n_domains": 138,
+    "n_pfam_families": 48,
+    "n_variants": 174752,
+    "excluded_gt30pct_megascale_domains": [
+      [
+        "O00308_PF00397_440",
+        0.407
+      ],
+      [
+        "P02417_PF01281_1",
+        0.958
+      ],
+      [
+        "P07751_PF00018_968",
+        0.417
+      ],
+      [
+        "P26367_PF00046_213",
+        0.509
+      ],
+      [
+        "P46937_PF00397_226",
+        0.309
+      ],
+      [
+        "Q5TCQ9_PF00397_287",
+        0.465
+      ],
+      [
+        "Q7Z6W7_PF00226_3",
+        0.662
+      ],
+      [
+        "Q86UL8_PF00397_296",
+        0.422
+      ],
+      [
+        "Q96GE6_PF13499_48",
+        0.303
+      ],
+      [
+        "Q96QZ7_PF00397_294",
+        0.413
+      ],
+      [
+        "Q9BZM3_PF00046_204",
+        0.411
+      ],
+      [
+        "Q9UBS4_PF00226_25",
+        0.6
+      ]
+    ],
+    "verified_max_seq_id_vs_megascale": 0.2971,
+    "models": {
+      "BLOSUM62_Only": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.2995,
+        "per_domain_spearman_median": 0.298,
+        "per_domain_pearson_mean": 0.2879,
+        "pooled_spearman": 0.2879,
+        "pooled_pearson": 0.2827,
+        "per_pfam_spearman_mean": 0.2956,
+        "frac_domains_rho_gt_03": 0.4855
+      },
+      "MGnify_AbsDG_FiniteDiff": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.1058,
+        "per_domain_spearman_median": 0.1035,
+        "per_domain_pearson_mean": 0.1594,
+        "pooled_spearman": 0.0944,
+        "pooled_pearson": 0.1271,
+        "per_pfam_spearman_mean": 0.1166,
+        "frac_domains_rho_gt_03": 0.0072
+      },
+      "H0_SeqOnly_Linear": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.2776,
+        "per_domain_spearman_median": 0.2833,
+        "per_domain_pearson_mean": 0.3577,
+        "pooled_spearman": 0.2701,
+        "pooled_pearson": 0.349,
+        "per_pfam_spearman_mean": 0.2737,
+        "frac_domains_rho_gt_03": 0.3913
+      },
+      "SAN_Seq_ASA": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.2855,
+        "per_domain_spearman_median": 0.2916,
+        "per_domain_pearson_mean": 0.3592,
+        "pooled_spearman": 0.2584,
+        "pooled_pearson": 0.3294,
+        "per_pfam_spearman_mean": 0.2797,
+        "frac_domains_rho_gt_03": 0.4348
+      },
+      "f_BB_SeqOnly_NoASA": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.2504,
+        "per_domain_spearman_median": 0.2604,
+        "per_domain_pearson_mean": 0.3127,
+        "pooled_spearman": 0.2413,
+        "pooled_pearson": 0.3037,
+        "per_pfam_spearman_mean": 0.2421,
+        "frac_domains_rho_gt_03": 0.3768
+      },
+      "SAN_Seq_ASA_Guided_NN": {
+        "n_domains": 138,
+        "n_pfam_families": 48,
+        "per_domain_spearman_mean": 0.2426,
+        "per_domain_spearman_median": 0.2429,
+        "per_domain_pearson_mean": 0.3212,
+        "pooled_spearman": 0.2158,
+        "pooled_pearson": 0.2741,
+        "per_pfam_spearman_mean": 0.2389,
+        "frac_domains_rho_gt_03": 0.2246
+      }
+    },
+    "wall_seconds": 13.37
+  }
+}

@@ -396,3 +396,53 @@ def test_mission1_permutation_equivariance_isolation_expenditure_and_rollback():
     s_cap = SANSession(X_tr, y_tr, X_va, y_va, adviser=comp, budget=b_cap, seed=101)
     s_cap.step()
     assert s_cap.budget.adviser_budget.calls_used == 2  # stopped cleanly at cap=2, NOT 3 or 1!
+
+
+def test_val_groups_isolation_and_asymmetric_hinge_features(tmp_path):
+    """Verify group-disjoint val_screen/val_confirm splitting (`val_groups`) and
+    asymmetric `pos_part_prod` / `neg_part_prod` discovery + JSON save/load round-trip."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(314)
+    X_tr = rng.normal(0.0, 1.0, size=(500, 6))
+    X_va = rng.normal(0.0, 1.0, size=(240, 6))
+    X_te = rng.normal(0.0, 1.0, size=(200, 6))
+    X_tr[:, 1] = np.abs(X_tr[:, 1]) + 0.5  # positive burial-like coordinate
+    X_va[:, 1] = np.abs(X_va[:, 1]) + 0.5
+    X_te[:, 1] = np.abs(X_te[:, 1]) + 0.5
+    # Asymmetric steric clash vs cavity signal: -1.8 * max(0, x0)*x1 - 0.9 * max(0, -x0)*x1
+    def _fn(X):
+        return -1.8 * np.maximum(0.0, X[:, 0]) * X[:, 1] - 0.9 * np.maximum(0.0, -X[:, 0]) * X[:, 1]
+
+    y_tr = _fn(X_tr) + rng.normal(0.0, 0.25, size=len(X_tr))
+    y_va = _fn(X_va) + rng.normal(0.0, 0.25, size=len(X_va))
+    y_te = _fn(X_te) + rng.normal(0.0, 0.25, size=len(X_te))
+    val_groups = np.repeat([f"cluster_{k}" for k in range(12)], 20)
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        val_groups=val_groups,
+        feature_names=["d_vol", "burial", "f2", "f3", "f4", "f5"],
+        strategy={"interaction_order": 2, "enable_hinge_pairs": True, "pair_corr_floor": 0.08},
+        budget=SessionBudget(max_rounds=5),
+        seed=314,
+    )
+    # Strictly group-disjoint val_screen and val_confirm!
+    g_sc = set(val_groups[sess._val_screen_idx].tolist())
+    g_cf = set(val_groups[sess._val_confirm_idx].tolist())
+    assert len(g_sc) >= 1 and len(g_cf) >= 1
+    assert g_sc.isdisjoint(g_cf)
+
+    sess.run()
+    fids = {sp.feature_id for sp in sess.active_features}
+    assert "pos_part_prod_0_1" in fids or "neg_part_prod_0_1" in fids
+    r2_before = sess.evaluate_test(X_te, y_te)["r2"]
+    assert r2_before > 0.90
+
+    # Round-trip save/load preserves feature_names and exact predictions
+    p = tmp_path / "hinge_grouped_session.json"
+    sess.save(p)
+    loaded = SANSession.load(p, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va)
+    assert loaded.feature_names == ["d_vol", "burial", "f2", "f3", "f4", "f5"]
+    assert abs(loaded.evaluate_test(X_te, y_te)["r2"] - r2_before) < 1e-12
+
