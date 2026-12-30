@@ -54,6 +54,9 @@ from .reversible_abstractor import (
     ContextAbstractionState,
     ReversibleAbstractorReport,
     KantorovichNovozhilovAbstractor,
+    ManifoldShapeAudit,
+    audit_trajectory_manifold,
+    project_manifold_preserving,
 )
 from .router import StrategicMetaAuditor
 from .kantorovich_novozhilov import (
@@ -97,6 +100,9 @@ __all__ = [
     "RentalSlotDecision",
     "ReversibleAbstractorReport",
     "KantorovichNovozhilovAbstractor",
+    "ManifoldShapeAudit",
+    "audit_trajectory_manifold",
+    "project_manifold_preserving",
     "ScopedAbstractionCeilingResult",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",

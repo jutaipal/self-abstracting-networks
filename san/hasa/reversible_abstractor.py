@@ -532,3 +532,143 @@ class KantorovichNovozhilovAbstractor:
             per_context_feedback_cost_bits={c: s.novozhilov_feedback_cost_bits for c, s in self.contexts_.items()},
             per_context_gain_bits=dict(per_ctx_gain or {}),
         )
+
+    def domain_specific_direction(
+        self,
+        context_id: str,
+        shared_direction: Optional[np.ndarray] = None,
+        *,
+        alpha_override: Optional[float] = None,
+    ) -> np.ndarray:
+        """Returns the unit-normalized Kantorovich-blended Domain-Specific Injection Direction
+        `u_d = unit(alpha_d * w_shared + (1 - alpha_d) * w_particular_d)` so generative injection
+        respects BOTH shared cross-domain structure AND domain-particular coordinates!"""
+        st = self.contexts_[context_id]
+        w_part = np.asarray(st.weights, dtype=np.float64)
+        a = float(st.alpha_shared if alpha_override is None else alpha_override)
+        if shared_direction is None:
+            cid = st.cluster_id
+            w_sh = self.cluster_models_[cid][0] if cid in self.cluster_models_ else w_part
+        else:
+            w_sh = np.asarray(shared_direction, dtype=np.float64)
+        w_sh_u = w_sh / max(float(np.linalg.norm(w_sh)), 1e-12)
+        w_pt_u = w_part / max(float(np.linalg.norm(w_part)), 1e-12)
+        v = a * w_sh_u + (1.0 - a) * w_pt_u
+        return v / max(float(np.linalg.norm(v)), 1e-12)
+
+
+@dataclass
+class ManifoldShapeAudit:
+    """Multi-dimensional trajectory geometry & collapse audit (strictly beyond 1D scalar IC!)."""
+
+    d_eff: float
+    d_spec: float
+    top3_geom_vol: float
+    shape_curvature: float
+    shape_fidelity: float
+    collapsed: bool
+    shadow_price_collapse: float
+
+    def to_dict(self) -> Dict[str, object]:
+        return asdict(self)
+
+
+def audit_trajectory_manifold(
+    Z: np.ndarray,
+    *,
+    ref_mu: Optional[np.ndarray] = None,
+    ref_sd: Optional[np.ndarray] = None,
+    Z_ref: Optional[np.ndarray] = None,
+    min_d_eff: float = 1.50,
+    min_vol3: float = 0.20,
+    curv_bounds: Tuple[float, float] = (0.75, 1.78),
+) -> ManifoldShapeAudit:
+    """Audits a multi-step trajectory `Z` of shape `(B, p)` in a standardized `p`-D manifold:
+      - `d_eff`: Participation ratio `(sum lam)^2 / sum(lam^2)` (catches Rank-1 loop/ping-pong collapse!)
+      - `d_spec`: Exponential spectral entropy `exp(-sum p_k ln p_k)`
+      - `top3_geom_vol`: `(lam1 * lam2 * lam3)^(1/3)` (3D occupied manifold volume)
+      - `shape_curvature`: Mean turning angle `1 - cos(dz_t, dz_{t-1})` (catches 0.0 line & 2.0 ping-pong!)
+      - `shape_fidelity`: Mean step-direction cosine alignment with `Z_ref` (if provided)
+      - `shadow_price_collapse`: Kantorovich penalty (> 0 iff dimensionality, volume, or shape collapsed!)
+    """
+    Z_arr = np.asarray(Z, dtype=np.float64)
+    if Z_arr.ndim != 2 or Z_arr.shape[0] < 4:
+        return ManifoldShapeAudit(1.0, 1.0, 0.0, 0.0, 0.0, True, 10.0)
+    if ref_mu is not None and ref_sd is not None:
+        Zs = (Z_arr - np.asarray(ref_mu, dtype=np.float64)) / np.maximum(np.asarray(ref_sd, dtype=np.float64), 1e-6)
+    else:
+        Zs = (Z_arr - np.mean(Z_arr, axis=0)) / np.maximum(np.std(Z_arr, axis=0), 1e-6)
+
+    Zc = Zs - np.mean(Zs, axis=0)
+    cov = (Zc.T @ Zc) / max(1, Zc.shape[0] - 1)
+    eigs = np.sort(np.maximum(np.linalg.eigvalsh(cov), 0.0))[::-1]
+    s1 = float(np.sum(eigs))
+    s2 = float(np.sum(eigs ** 2))
+    d_eff = float((s1 ** 2) / max(s2, 1e-12)) if s1 > 1e-9 else 0.0
+    p_e = eigs / max(s1, 1e-12)
+    p_pos = p_e[p_e > 1e-12]
+    d_spec = float(math.exp(-float(np.sum(p_pos * np.log(p_pos))))) if len(p_pos) else 0.0
+    vol3 = float((eigs[0] * eigs[1] * eigs[2]) ** (1.0 / 3.0)) if len(eigs) >= 3 else 0.0
+
+    dz = np.diff(Zs, axis=0)
+    norms = np.linalg.norm(dz, axis=1)
+    curvs = []
+    for i in range(1, len(dz)):
+        if norms[i] > 1e-5 and norms[i - 1] > 1e-5:
+            c = float(np.dot(dz[i], dz[i - 1]) / (norms[i] * norms[i - 1]))
+            curvs.append(1.0 - max(-1.0, min(1.0, c)))
+    curv = float(np.mean(curvs)) if curvs else 0.0
+
+    fidelity = 1.0
+    if Z_ref is not None and np.asarray(Z_ref).shape == Z_arr.shape:
+        Zr = np.asarray(Z_ref, dtype=np.float64)
+        if ref_mu is not None and ref_sd is not None:
+            Zr = (Zr - np.asarray(ref_mu, dtype=np.float64)) / np.maximum(np.asarray(ref_sd, dtype=np.float64), 1e-6)
+        dzr = np.diff(Zr, axis=0)
+        nr = np.linalg.norm(dzr, axis=1)
+        fids = [
+            float(np.dot(dz[i], dzr[i]) / (norms[i] * nr[i]))
+            for i in range(len(dz))
+            if norms[i] > 1e-5 and nr[i] > 1e-5
+        ]
+        fidelity = float(np.mean(fids)) if fids else 0.0
+
+    d_def = max(0.0, float(min_d_eff) - d_eff)
+    v_def = max(0.0, float(min_vol3) - vol3)
+    c_def = max(0.0, float(curv_bounds[0]) - curv) + max(0.0, curv - float(curv_bounds[1]))
+    shadow = 2.5 * d_def + 4.0 * v_def + 2.0 * c_def
+    collapsed = bool(d_def > 0.0 or v_def > 0.0 or c_def > 0.0)
+    return ManifoldShapeAudit(
+        d_eff=round(d_eff, 4),
+        d_spec=round(d_spec, 4),
+        top3_geom_vol=round(vol3, 4),
+        shape_curvature=round(curv, 4),
+        shape_fidelity=round(fidelity, 4),
+        collapsed=collapsed,
+        shadow_price_collapse=round(float(shadow), 4),
+    )
+
+
+def project_manifold_preserving(
+    Z_host: np.ndarray,
+    direction: np.ndarray,
+    domain_interior_target: np.ndarray,
+    *,
+    strength: float = 1.0,
+) -> np.ndarray:
+    """Orthogonal-Complement & Variance-Preserving Interior Projection (Anti-Collapse Theorem):
+      `Z_new(lam) = Z_host + lam * (u^T (mu_target - mean(Z_host))) * 1 * u^T`
+    Translates ONLY the mean coordinate along the unit domain-specific direction `u` toward the
+    interior real-domain target `mu_target` (never unboundedly to +inf!) while keeping:
+      1. 100% of the `(p-1)`-D orthogonal manifold complement `Z_host (I - u u^T)` untouched, AND
+      2. 100% of the centered covariance `Cov(Z_new) == Cov(Z_host)` strictly invariant — so
+         effective dimensionality `D_eff`, 3D manifold volume `Vol3`, and trajectory curvature
+         `shape_curvature` are EXACTLY PRESERVED even at `strength = 1.0`!"""
+    Z = np.asarray(Z_host, dtype=np.float64)
+    u = np.asarray(direction, dtype=np.float64).ravel()
+    u = u / max(float(np.linalg.norm(u)), 1e-12)
+    mu_t = np.asarray(domain_interior_target, dtype=np.float64).ravel()
+    lam = float(np.clip(strength, 0.0, 1.0))
+    mean_host = np.mean(Z, axis=0)
+    delta_scalar = float(np.dot(u, mu_t - mean_host))
+    return Z + (lam * delta_scalar) * u[None, :]

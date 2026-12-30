@@ -63,3 +63,32 @@ def test_reversible_abstractor_recovers_uncertain_direction_and_zero_null_fps() 
     rsa_n = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
     rep_n = rsa_n.fit(null_data)
     assert sum(len(v) for v in rep_n.per_context_active_features.values()) == 0
+
+
+def test_manifold_preserving_isometry_and_rank1_collapse():
+    import numpy as np
+    from san.hasa import (
+        ManifoldShapeAudit,
+        audit_trajectory_manifold,
+        project_manifold_preserving,
+    )
+    rng = np.random.default_rng(7)
+    t = np.linspace(0.0, 2.0 * np.pi, 16)
+    Z_host = np.column_stack([
+        np.sin(t), np.cos(t), np.sin(2 * t), np.cos(1.5 * t),
+        rng.normal(0, 0.6, 16), rng.normal(0, 0.5, 16), np.linspace(-1, 1, 16), np.sin(3 * t) * 0.5,
+    ])
+    mu_t = np.array([1.5, -0.8, 0.5, 0.2, 0.0, 0.0, 0.8, 0.3])
+    u = np.array([1.0, -0.5, 0.3, 0.0, 0.0, 0.0, 0.4, 0.0])
+    a_host = audit_trajectory_manifold(Z_host, ref_mu=np.zeros(8), ref_sd=np.ones(8))
+    Z_naive = 0.05 * Z_host + 0.95 * mu_t[None, :]
+    a_naive = audit_trajectory_manifold(Z_naive, Z_ref=Z_host, ref_mu=np.zeros(8), ref_sd=np.ones(8))
+    Z_pres = project_manifold_preserving(Z_host, u, mu_t, strength=1.0)
+    a_pres = audit_trajectory_manifold(Z_pres, Z_ref=Z_host, ref_mu=np.zeros(8), ref_sd=np.ones(8))
+    assert isinstance(a_pres, ManifoldShapeAudit)
+    assert a_naive.collapsed and a_naive.shadow_price_collapse > 0.0
+    assert not a_pres.collapsed and a_pres.shadow_price_collapse == 0.0
+    assert abs(a_pres.d_eff - a_host.d_eff) < 1e-6
+    assert abs(a_pres.top3_geom_vol - a_host.top3_geom_vol) < 1e-6
+    assert abs(a_pres.shape_curvature - a_host.shape_curvature) < 1e-6
+    assert a_pres.shape_fidelity > 0.9999
