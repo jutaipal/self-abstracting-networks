@@ -71,7 +71,9 @@ from adversarial_self_extraction.core.priors import (
     resolve_fqw_kwargs,
 )
 
-AbstractionMode = Literal["auto", "generative", "discriminative", "hybrid", "combined", "inference"]
+AbstractionMode = Literal[
+    "auto", "generative", "predictive", "discriminative", "joint", "hybrid", "combined", "inference"
+]
 
 
 @dataclass
@@ -188,8 +190,17 @@ def _infer_mode(
     null_strategy: str = "auto",
 ) -> str:
     if mode != "auto":
+        # Canonical ASA terminology aliases (100% backward compatible with legacy names):
+        #   "predictive" -> "discriminative" backend
+        #   "joint"      -> "hybrid" sequential fallback in legacy facade (use `san.asa.JointASA` for shared-model joint ASA)
+        if mode == "predictive":
+            return "discriminative"
+        if mode == "joint":
+            return "hybrid"
         if mode not in ("generative", "discriminative", "hybrid", "combined", "inference"):
-            raise ValueError(f"Unknown mode={mode!r}; expected one of auto|generative|discriminative|hybrid|combined|inference")
+            raise ValueError(
+                f"Unknown mode={mode!r}; expected one of auto|generative|predictive|discriminative|joint|hybrid|combined|inference"
+            )
         return mode
     has_gen = (adapter is not None) or (null_strategy == "feature_keeper" and train_samples is not None)
     has_disc = (f_ai is not None) or (y_train is not None)

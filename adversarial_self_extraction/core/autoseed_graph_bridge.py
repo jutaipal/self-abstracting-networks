@@ -31,14 +31,12 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import networkx as nx
 import numpy as np
 
-# Ensure local compiled autoseed_graph C core is importable
-_AUTOSEED_GRAPH_PATH = "/home/agy/.gemini/antigravity-cli/scratch/autoseed_graph"
-if os.path.isdir(_AUTOSEED_GRAPH_PATH) and _AUTOSEED_GRAPH_PATH not in sys.path:
-    sys.path.insert(0, _AUTOSEED_GRAPH_PATH)
+# Portable lazy resolution of independently installable `autoseed_graph` (no hardcoded user paths)
+from san.autoseed.bridge import load_autoseed_graph as _load_ag
 
-import autoseed_graph as ag
-from autoseed_graph import fastmotifs as fm
-from autoseed_graph import kmer_nd
+ag = _load_ag(allow_sibling_checkout=True)
+fm = getattr(ag, "fastmotifs", None)
+kmer_nd = ag.kmer_nd
 
 
 def verify_autoseed_graph_available() -> Dict[str, Any]:
