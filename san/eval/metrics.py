@@ -42,6 +42,10 @@ def evaluate_predictor_f45(
     *,
     rare_mask: Optional[Any] = None,
     cat_threshold: float = 1.5,
+    sign_threshold: float = 0.5,
+    tail_threshold: Optional[float] = None,
+    groups: Optional[Any] = None,
+    familiar_mask: Optional[Any] = None,
     baseline_mean: Optional[Any] = None,
     uncollided_mask: Optional[Any] = None,
     task: str = "auto",  # "auto" | "regression" | "binary"
@@ -157,6 +161,55 @@ def evaluate_predictor_f45(
         um = np.asarray(uncollided_mask, dtype=bool).ravel()
         bm = np.asarray(baseline_mean, dtype=np.float64).ravel()
         out["anchor_drift_rmse"] = float(math.sqrt(np.mean((mu[um] - bm[um]) ** 2)))
+
+    # Overfitting, Memorization & Effect-Fidelity Diagnostics (model-agnostic!)
+    std_y = float(np.std(y_arr))
+    std_mu = float(np.std(mu))
+    cov_my = float(np.mean((mu - np.mean(mu)) * (y_arr - np.mean(y_arr))))
+    out["effect_std_ratio"] = float(std_mu / max(std_y, 1e-12))
+    out["response_slope"] = float(cov_my / max(var_y, 1e-12))
+
+    t_thr = float(cat_threshold if tail_threshold is None else tail_threshold)
+    tail_m = np.abs(y_arr) >= t_thr
+    if np.any(tail_m):
+        out["tail_suppression_ratio"] = float(np.mean(np.abs(mu[tail_m])) / max(float(np.mean(np.abs(y_arr[tail_m]))), 1e-12))
+
+    s_thr = float(sign_threshold)
+    sig_m = np.abs(y_arr) >= s_thr
+    if np.any(sig_m):
+        out["sign_inversion_rate"] = float(np.mean((mu[sig_m] * y_arr[sig_m]) < 0.0))
+    pos_m = y_arr >= s_thr
+    if np.any(pos_m):
+        out["pos_sign_inversion_rate"] = float(np.mean(mu[pos_m] <= 0.0))
+    neg_m = y_arr <= -max(s_thr, 1.0)
+    if np.any(neg_m):
+        out["neg_sign_inversion_rate"] = float(np.mean(mu[neg_m] >= 0.0))
+
+    if groups is not None:
+        g_arr = np.asarray(list(groups))
+        g_bias2, g_std_rats, g_slopes = [], [], []
+        for g_val in np.unique(g_arr):
+            gm = g_arr == g_val
+            if int(np.sum(gm)) < 5:
+                continue
+            yg, mg = y_arr[gm], mu[gm]
+            g_bias2.append((float(np.mean(yg)) - float(np.mean(mg))) ** 2)
+            vg = float(np.var(yg))
+            if vg > 1e-12:
+                g_std_rats.append(float(np.std(mg)) / math.sqrt(vg))
+                g_slopes.append(float(np.mean((mg - np.mean(mg)) * (yg - np.mean(yg)))) / vg)
+        if g_bias2:
+            out["group_bias_rmse"] = float(math.sqrt(float(np.mean(g_bias2))))
+        if g_std_rats:
+            out["per_group_effect_std_ratio"] = float(np.mean(g_std_rats))
+            out["per_group_response_slope"] = float(np.mean(g_slopes))
+
+    if familiar_mask is not None:
+        fm = np.asarray(familiar_mask, dtype=bool).ravel()
+        if np.any(fm) and np.any(~fm):
+            out["familiar_mae"] = float(np.mean(err[fm]))
+            out["unfamiliar_mae"] = float(np.mean(err[~fm]))
+            out["familiarity_mae_gap"] = float(out["unfamiliar_mae"] - out["familiar_mae"])
 
     return out
 

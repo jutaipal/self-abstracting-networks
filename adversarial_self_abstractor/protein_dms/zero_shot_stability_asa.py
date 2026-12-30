@@ -642,6 +642,7 @@ def evaluate_per_protein_stability(
     *,
     y_std: Optional[np.ndarray] = None,
     cn_8A: Optional[np.ndarray] = None,
+    familiar_mask: Optional[np.ndarray] = None,
     cat_thresh_kcal: float = 2.0,
 ) -> Dict[str, Any]:
     """Compute complete per-protein and pooled zero-shot stability evaluation metrics."""
@@ -663,6 +664,7 @@ def evaluate_per_protein_stability(
 
     # Per-protein metrics (strictly across unseen test proteins!)
     per_prot_mae, per_prot_r, per_prot_rho, per_prot_cat_res = [], [], [], []
+    per_prot_std_rat, per_prot_resp_slope, per_prot_bias2 = [], [], []
     per_prot_details: Dict[str, Dict[str, float]] = {}
     for p in np.unique(wtn):
         m = wtn == p
@@ -674,13 +676,20 @@ def evaluate_per_protein_stability(
         r_p = float(pearsonr(yt_p, yp_p)[0]) if (np.std(yt_p) > 1e-8 and np.std(yp_p) > 1e-8) else 0.0
         rho_p = float(spearmanr(yt_p, yp_p)[0]) if (np.std(yt_p) > 1e-8 and np.std(yp_p) > 1e-8) else 0.0
         cat_res_p = float(1.0 - np.mean(err_p > cat_thresh_kcal))
+        var_p = float(np.var(yt_p))
+        sr_p = float(np.std(yp_p) / math.sqrt(max(var_p, 1e-12)))
+        sl_p = float(np.mean((yp_p - np.mean(yp_p)) * (yt_p - np.mean(yt_p))) / max(var_p, 1e-12))
         per_prot_mae.append(mae_p)
         per_prot_r.append(r_p)
         per_prot_rho.append(rho_p)
         per_prot_cat_res.append(cat_res_p)
+        per_prot_std_rat.append(sr_p)
+        per_prot_resp_slope.append(sl_p)
+        per_prot_bias2.append((float(np.mean(yt_p)) - float(np.mean(yp_p))) ** 2)
         per_prot_details[str(p)] = {
             "n": int(np.sum(m)), "mae": round(mae_p, 4), "r": round(r_p, 4),
             "rho": round(rho_p, 4), "cat_resistance_2kcal": round(cat_res_p, 4),
+            "effect_std_ratio": round(sr_p, 4), "response_slope": round(sl_p, 4),
         }
 
     # Uncertainty calibration & catastrophic-error detection AUROC
@@ -729,6 +738,33 @@ def evaluate_per_protein_stability(
             strata["mae_surface"] = float(np.mean(err[surf]))
             strata["cat_resistance_surface"] = float(1.0 - np.mean(err[surf] > cat_thresh_kcal))
 
+    # Overfitting, Memorization & Effect-Fidelity Diagnostics
+    tail_m = np.abs(y_t) >= cat_thresh_kcal
+    tail_sup = float(np.mean(np.abs(y_p[tail_m])) / max(float(np.mean(np.abs(y_t[tail_m]))), 1e-12)) if np.any(tail_m) else 1.0
+    sig_m = np.abs(y_t) >= 0.5
+    sign_inv = float(np.mean((y_p[sig_m] * y_t[sig_m]) < 0.0)) if np.any(sig_m) else 0.0
+    stab_m = y_t >= 0.5
+    stab_inv = float(np.mean(y_p[stab_m] <= 0.0)) if np.any(stab_m) else 0.0
+    dest_m = y_t <= -1.0
+    dest_inv = float(np.mean(y_p[dest_m] >= 0.0)) if np.any(dest_m) else 0.0
+    memorization: Dict[str, Any] = {
+        "effect_std_ratio": float(np.mean(per_prot_std_rat)) if per_prot_std_rat else float(np.std(y_p) / max(float(np.std(y_t)), 1e-12)),
+        "response_slope": float(np.mean(per_prot_resp_slope)) if per_prot_resp_slope else 0.0,
+        "tail_suppression_ratio_2kcal": tail_sup,
+        "sign_inversion_rate_05kcal": sign_inv,
+        "stabilizing_sign_inversion_rate": stab_inv,
+        "destabilizing_sign_inversion_rate": dest_inv,
+        "protein_offset_bias_rmse": float(math.sqrt(float(np.mean(per_prot_bias2)))) if per_prot_bias2 else 0.0,
+    }
+    if familiar_mask is not None:
+        fm = np.asarray(familiar_mask, dtype=bool).ravel()
+        if np.any(fm) and np.any(~fm):
+            mae_fam = [float(np.mean(err[(wtn == p)])) for p in np.unique(wtn[fm])]
+            mae_unfam = [float(np.mean(err[(wtn == p)])) for p in np.unique(wtn[~fm])]
+            memorization["familiar_prot_mae"] = float(np.mean(mae_fam))
+            memorization["unfamiliar_prot_mae"] = float(np.mean(mae_unfam))
+            memorization["familiarity_mae_gap"] = float(np.mean(mae_unfam) - np.mean(mae_fam))
+
     return {
         "n_mutants": int(len(y_t)),
         "n_proteins": int(len(per_prot_mae)),
@@ -751,6 +787,7 @@ def evaluate_per_protein_stability(
         "cov90": cov90,
         "nll_bits": nll_bits,
         "unc_error_spearman": unc_spearman,
+        "memorization_fidelity": memorization,
         "strata": strata,
         "per_protein": per_prot_details,
     }

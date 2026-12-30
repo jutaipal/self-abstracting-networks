@@ -35,6 +35,7 @@ raw_results_json:
   primary_benchmark: "results/mission2_protein_stability_results.json"
   orthogonality_audit: "results/mission2_orthogonality_audit.json"
   catastrophic_and_visionary: "results/mission2_catastrophic_and_visionary.json"
+  memorization_and_fidelity: "results/mission2_memorization_fidelity_audit.json"
 novelty_or_breakthrough_claims: false
 ```
 
@@ -143,6 +144,23 @@ novelty_or_breakthrough_claims: false
 | `Published_ThermoMPNN` → `ThermoMPNN+SAN40` | `98.53% → 98.67%` | `92.3% → 91.3%` | `2.37 → 2.44` | `2.16 → 2.14` | `0.500 → 0.781` | `96.9% → 97.0%` | `96.0% → 94.5%` | `0.529 → 0.505` |
 | `Published_ESM3dG` → **`ESM3dG+SAN40`** | `98.01% →` **`98.72%`** | `86.2% →` **`89.8%`** | `2.46 →` **`2.40`** | `2.32 →` **`2.09`** | `0.500 →` **`0.771`** | `95.4% →` **`97.1%`** | `90.6% →` **`94.6%`** | `0.489 → 0.495` |
 
+### 4.6 Overfitting, Memorization & Effect-Fidelity Audit (`results/mission2_memorization_fidelity_audit.json`)
+
+| Model (`21` Natural / `7` De Novo Unseen Proteins) | `StdRat` | `RespSlope` | `TailSup` (`\|y\|≥2`) | `SignInv` | `StabInv` (`y≥+0.5`) | `DestInv` (`y≤-1`) | `ProtBias` | `Nat−DN` MAE Gap | `DetAUC` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `H1_Linear_3D` (`29p`) | 0.69 | 0.46 | 0.55 | 10.2% | 90.4% | 1.1% | 0.344 | +0.032 | 0.761 |
+| `SAN_PureBiophys_ASA` (`40p`) | 0.74 | 0.51 | 0.59 | 8.9% | 89.9% | **0.4%** | **0.348** | **+0.005** | 0.743 |
+| `f_BB_NoASA` (`228kp`) | 0.84 | 0.60 | 0.65 | 8.3% | 80.7% | 0.6% | 0.358 | -0.022 | **0.456** |
+| `SAN_ASA_Guided_NN` (`241kp`) | 0.76 | 0.55 | 0.62 | 8.2% | 85.7% | **0.3%** | 0.359 | -0.018 | **0.346** |
+| `Published_ProteinDPO` | **0.23** | **0.18** | **0.16** | 6.6% | 52.4% | 1.1% | **0.622** | +0.129 | 0.500 |
+| `Published_ThermoMPNN` (~1.7M) | **0.95** | **0.75** | **0.78** | **5.8%** | 48.7% | 0.8% | **0.344** | **-0.009** | 0.500 |
+| `Published_SaProtdG` (650M) | 0.86 | 0.72 | 0.66 | 7.5% | **28.3%** | **3.1%** | 0.432 | **+0.122** | 0.500 |
+| `Published_ESM3dG` (1.4B) | 0.85 | 0.69 | 0.68 | 6.9% | **30.6%** | **2.6%** | 0.376 | **+0.110** | 0.500 |
+| `ThermoMPNN+SAN40` (LOCO) | 0.87 | 0.69 | 0.68 | 6.1% | **43.2%** | 0.9% | **0.329** | -0.025 | **0.781** |
+| `ESM3dG+SAN40` (LOCO) | 0.86 | 0.70 | 0.72 | 6.5% | 63.7% | **0.3%** | 0.351 | +0.065 | **0.771** |
+
+- **Natural (`21` prots) vs. De Novo (`7` prots: `HEEH`, `HHH`, `hall`) separation:** On natural folds, ~1.7M `ThermoMPNN` (`0.527 MAE, ρ 0.779, CatRes 98.28%`) nearly matches 1.4B `ESM3dG` (`0.516, ρ 0.781, CatRes 97.55%`) and beats 650M `SaProtdG` (`0.533, CatRes 96.64%`), while 40p `SAN` matches 1.4B `ESM3dG`'s natural-fold catastrophic resistance (`97.51%` vs `97.55%`). Nearly all of `ESM3dG`/`SaProtdG`'s headline lead (`0.406`/`0.411` MAE) comes from the 7 de novo scaffolds (`Nat−DN = +0.110` to `+0.122`), whereas `ThermoMPNN` (`-0.009`) and `SAN` (`+0.005`) stay fold-invariant.
+
 ---
 
 ## 5. Structured Negative-Result & Open-Wall Registry (Per `AGENTS.md`)
@@ -165,6 +183,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -q tests/ infe
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_protein_stability.py
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_orthogonality_audit.py
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_catastrophic_and_visionary.py
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 experiments/run_mission2_memorization_audit.py
 python3 experiments/generate_mission2_figures.py
 python3 experiments/build_mission2_pdf_report.py
 ```

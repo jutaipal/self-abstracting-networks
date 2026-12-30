@@ -185,7 +185,7 @@ def build_pdf() -> None:
         st_body,
     ))
 
-    img2 = Image(str(FIG_DIR / "fig2_biophysical_laws_and_calibration.png"), width=usable_w * 0.94, height=(usable_w * 0.94) * (3.60 / 10.2))
+    img2 = Image(str(FIG_DIR / "fig2_biophysical_laws_and_calibration.png"), width=usable_w * 0.89, height=(usable_w * 0.89) * (3.60 / 10.2))
     img2.hAlign = "CENTER"
     story.append(img2)
     story.append(Paragraph(
@@ -248,8 +248,8 @@ def build_pdf() -> None:
         ("FONTSIZE", (0, 0), (-1, -1), 7.6),
         ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
         ("ALIGN", (0, 0), (0, -1), "LEFT"),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.7),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.3),
         ("LEFTPADDING", (0, 0), (-1, -1), 4.0),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4.0),
         ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#E5E7EB")),
@@ -270,10 +270,11 @@ def build_pdf() -> None:
              st_spec_b,
          )],
          [Paragraph(
-             f"• <b>Catastrophic resistance &amp; 3-fold CV:</b> <i>CatRes</i> = 1 − Pr(|<i>e</i>| &gt; 2 kcal/mol); <i>DetAUC</i> = AUROC of σ "
-             f"flagging catastrophic errors before seeing labels (SAN 0.74–0.78 on ESM3dG/ThermoMPNN vs. 0.46 MLP / 0.50 chance). "
-             f"40p SAN surpasses 650M SaProtdG in CatRes (97.86% vs. 97.30%; worst protein 89.5% vs. 84.2%), and ESM3dG+SAN40 reaches "
-             f"<b>98.72%</b> CatRes (buried core 97.1%). On 3-fold CV (200 proteins), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}).",
+             f"• <b>Catastrophic resistance, memorization &amp; 3-fold CV:</b> 40p SAN surpasses 650M SaProtdG in CatRes (97.86% vs. 97.30%) and "
+             f"matches 1.4B ESM3dG on natural folds (97.51% vs. 97.55%), while ESM3dG+SAN40 reaches <b>98.72%</b> CatRes (DetAUC 0.77). "
+             f"Effect-fidelity probes expose 84% tail suppression in ProteinDPO (StdRat 0.23), 81–90% stabilizing sign inversion in SAN/f_BB, "
+             f"and a +0.11–+0.12 kcal/mol de novo scaffold advantage in ESM3dG/SaProtdG vs. flat ~1.7M ThermoMPNN (−0.009, StdRat 0.95) &amp; SAN (+0.005). "
+             f"On 3-fold CV (200 prots), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}).",
              st_spec_b,
          )]],
         colWidths=[usable_w],
