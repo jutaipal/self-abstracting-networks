@@ -368,3 +368,12 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `b81815f` (Proved 10 compiler-verified theorems in Lean 4.16.0 with zero `sorry` and standard axioms only in `adversarial_self_abstractor/proofs/HorizonExplorationTheory.lean`: Kolmogorov/MDL local-minimum horizon jump, warp homotopy complexity-barrier flattening, unwarped independent gate soundness, off-Pareto simultaneous improvement `γ > 0` vs on-Pareto genuine prior-vs-uncertainty tradeoff `γ = 0` bridging `reasoning_helper/TRADEOFFS.md`, reversible option value of greater uncertainty, single-shot rare high-impact dominance, and Weitzman's 1979 Pandora's Box exact reservation-price theorem proving less-likely higher-importance probes go FIRST even with strictly lower standalone EV when `z_2 > V_1`, plus the exact `p1*p2*(z2 - z1)` phase boundary)
   - `h-asa-recursive-director`: `d74b86c` (Added `diagnose_prior_uncertainty_tradeoff`, `rank_horizon_opportunities`, and optional `hit_probability`/`upside_importance`/`horizon_barrier_bits` fields on `DataTypeSpec` in `san/hasa/experimental_direction.py` + `san/hasa/__init__.py` + unit & 20k-trial Monte Carlo verification in `tests/test_experimental_direction_head.py`; 51/51 tests green)
+
+27. `2026-12-30T14:56:00Z`
+> remember that first layer of ASA should be the first principle one. And in theory, is autoseed first principle detector?
+> OK, are these proven and on lean4
+> OK add to lean4, edit main where needed
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `afc94b8` (Added `adversarial_self_abstractor/proofs/FirstPrinciplesLayer1Theory.lean` with 7 compiler-verified Lean 4.16.0 theorems [zero `sorry`, standard axioms only] closing the two remaining Layer-1 formalization gaps: fixed-radius `k <= 3` local-count blindness to global period-4 structure, exact `SE(2)` rigid-motion invariance / signed orientation separation of radially degenerate shapes / joint fiber-permutation bijection & null orbit exchangeability, Crystal [Autoseed] + Fluid [Continuous/Spectral] Layer-1 completeness duality, and Layer-1 → Layer-2 Type-II XOR unmasking; verified all 35 new Lean 4 theorems across `ParallelEKITheory`, `HASADirectingTheory`, `HorizonExplorationTheory`, and `FirstPrinciplesLayer1Theory`)
+  - `main`: `d515b05` (Updated `README.md` research index ONLY with `h-asa-recursive-director`, `ExperimentalDirectionHead` + `AdaptiveExplorationController`, and the 35 compiler-verified Lean 4.16.0 theorems, preserving code separation on research branches)
