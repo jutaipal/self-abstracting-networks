@@ -1,0 +1,35 @@
+=== H-ASA 2x2 SYNTHETIC FALSIFICATION BENCHMARK ===
+[1/4] Collecting counterfactual + human-hint experiences on 60 training missions...
+      Director trained & FROZEN (34.0 bits; critic mean_regret 0.0177 -> 0.0206).
+[2/4] Running 10 matched arms across 120 unseen test tasks (paired seeds)...
+      Completed 30/120 test tasks (24.3s)
+      Completed 60/120 test tasks (36.5s)
+      Completed 90/120 test tasks (47.1s)
+      Completed 120/120 test tasks (56.3s)
+[3/4] Computing aggregate scoreboards, per-family breakdowns, and paired bootstrap contrasts...
+
+[4/4] === SUMMARY SCOREBOARD (120 FRESH UNSEEN RENAMED-TOOL TASKS) ===
+  A0_restricted_flat   | MAE=1.1654±0.0590 | NetUtil=+0.2203 | Cat=14.51% | Cost=1.85 | Bits=11.3
+  A_flat_neutral       | MAE=1.0365±0.0567 | NetUtil=+0.3372 | Cat=11.27% | Cost=2.00 | Bits=14.3
+  B_flat_hint          | MAE=0.5945±0.0506 | NetUtil=+0.8078 | Cat=4.74% | Cost=1.64 | Bits=14.2
+  C_hasa_neutral       | MAE=0.5931±0.0504 | NetUtil=+0.8270 | Cat=4.73% | Cost=1.42 | Bits=14.8
+  D_hasa_hint          | MAE=0.5900±0.0501 | NetUtil=+0.8387 | Cat=4.65% | Cost=1.31 | Bits=14.5
+  FixedHeuristic       | MAE=0.9571±0.0630 | NetUtil=+0.4670 | Cat=11.47% | Cost=1.37 | Bits=14.3
+  RandomRouting        | MAE=1.2330±0.0540 | NetUtil=+0.2008 | Cat=14.93% | Cost=1.25 | Bits=12.0
+  JointRefitAll        | MAE=0.9542±0.0566 | NetUtil=+0.4595 | Cat=9.38% | Cost=1.50 | Bits=35.0
+  B_shuffled_hint      | MAE=1.1890±0.0540 | NetUtil=+0.2297 | Cat=13.76% | Cost=1.44 | Bits=11.0
+  D_shuffled_hint      | MAE=0.6155±0.0532 | NetUtil=+0.7930 | Cat=5.39% | Cost=1.56 | Bits=14.1
+
+Key Paired Contrasts (MAE: positive = 2nd arm better; Utility: positive = 1st arm better):
+  mae_A0_minus_A_access_gain                      : +0.1289 ± 0.0547  95% CI [+0.0243, +0.2443]
+  mae_A_minus_C_hierarchy_no_hint                 : +0.4434 ± 0.0499  95% CI [+0.3525, +0.5433]
+  mae_B_minus_D_hierarchy_with_hint               : +0.0045 ± 0.0036  95% CI [+0.0000, +0.0121]
+  mae_B_minus_C_unaided_hasa_vs_prompted_flat     : +0.0014 ± 0.0047  95% CI [-0.0076, +0.0113]
+  mae_FixedHeur_minus_C                           : +0.3639 ± 0.0506  95% CI [+0.2705, +0.4712]
+  mae_JointRefit_minus_C                          : +0.3610 ± 0.0533  95% CI [+0.2618, +0.4686]
+  utility_C_minus_A_hierarchy_no_hint             : +0.4899 ± 0.0487  95% CI [+0.3961, +0.5874]
+  utility_C_minus_B_unaided_hasa_vs_prompted_flat : +0.0193 ± 0.0056  95% CI [+0.0083, +0.0298]
+  utility_C_minus_FixedHeur                       : +0.3600 ± 0.0489  95% CI [+0.2691, +0.4547]
+  utility_Dshuf_minus_Bshuf_misleading_hint       : +0.5633 ± 0.0534  95% CI [+0.4642, +0.6714]
+
+Saved -> results/hasa_2x2_synthetic_falsification.json

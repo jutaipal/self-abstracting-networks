@@ -1,0 +1,4 @@
+probe_decoy representation consolidate local_rules [1.01798478 1.72462603 2.7        0.49064125 0.55099772] 0.1431 Counter({'probe_decoy representation consolidate local_rules': 40})
+probe_decoy representation local_rules consolidate [0.36122943 1.72462603 2.7        1.1473966  0.94733408] 0.0062 Counter({'probe_decoy representation local_rules consolidate': 40})
+local_rules probe_decoy representation consolidate [0.35437647 1.72462603 2.7        1.15424956 0.94742477] 0.0073999999999999995 Counter({'local_rules probe_decoy representation consolidate': 40})
+wins 38 38

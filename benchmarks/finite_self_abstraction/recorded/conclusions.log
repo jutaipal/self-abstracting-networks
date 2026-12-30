@@ -1,0 +1,14 @@
+Policy means (MAE, action cost, utility, tail frequency)
+frozen [0.59326549 1.40416667 0.8327618  0.04773333]
+no_reweight [0.58787079 1.375      0.84048983 0.0462    ]
+probe_once [0.6660168  1.03833333 0.78927715 0.05643333]
+Three rounds minus no_reweight column 0 0.005394704846213612 paired interval [0.         0.01618411] positive 1 negative 0
+Three rounds minus no_reweight column 2 -0.007728038179546947 paired interval [-0.01985078 -0.001     ] positive 0 negative 7
+Three rounds minus probe_once column 0 -0.07275130693458033 paired interval [-0.13293696 -0.02225557] positive 3 negative 11
+Three rounds minus probe_once column 2 0.04348464026791367 paired interval [-0.0074962   0.10396292] positive 11 negative 89
+Retrospective menu size, with free selection and known outcome table
+0 2 [['no_reweight', 'probe_once']]
+0.01 2 [['no_reweight', 'probe_once']]
+0.05 2 [['no_reweight', 'probe_once']]
+0.1 2 [['frozen', 'probe_once'], ['no_reweight', 'probe_once']]
+0.2 1 [['no_reweight']]

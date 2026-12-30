@@ -1,0 +1,14 @@
+null0_expand0
+mae/init/cost/net/r2 [ 1.59597  1.59597  0.575   -0.046   -0.01857] R2 > 0.9 0 vs. baseline improves 0 paths Counter({'probe_decoy_stop': 14, 'probe_decoy_representation_stop': 3, 'probe_decoy_representation_consolidate': 2, 'probe_decoy_local_rules_consolidate': 1})
+null0_expand1
+mae/init/cost/net/r2 [0.16169 1.59597 1.7     1.29828 0.98434] R2 > 0.9 20 vs. baseline improves 20 paths Counter({'probe_decoy_representation_consolidate': 20})
+null1_expand0
+mae/init/cost/net/r2 [ 1.60416  1.60416  0.325   -0.026   -0.03137] R2 > 0.9 0 vs. baseline improves 0 paths Counter({'probe_decoy_stop': 18, 'probe_decoy_representation_consolidate': 1, 'probe_decoy_representation_stop': 1})
+null1_expand1
+mae/init/cost/net/r2 [ 1.60416  1.60416  0.275   -0.022   -0.03137] R2 > 0.9 0 vs. baseline improves 0 paths Counter({'probe_decoy_stop': 19, 'probe_decoy_representation_consolidate': 1})
+mixed2.1_forced0
+mae/init/cost/net/r2 [1.08716 1.69854 1.69    0.47618 0.49062] R2 > 0.9 0 vs. baseline improves 19 paths Counter({'probe_decoy_representation_consolidate': 18, 'probe_decoy_local_rules_consolidate': 1, 'local_rules_consolidate_stop': 1})
+mixed2.7_forced0
+mae/init/cost/net/r2 [1.04737 1.69854 2.64    0.43997 0.51956] R2 > 0.9 0 vs. baseline improves 20 paths Counter({'probe_decoy_representation_consolidate_local_rules': 18, 'probe_decoy_local_rules_consolidate_representation': 1, 'local_rules_consolidate_stop': 1})
+mixed2.7_forced1
+mae/init/cost/net/r2 [0.41227 1.69854 2.7     1.07027 0.90561] R2 > 0.9 17 vs. baseline improves 20 paths Counter({'local_rules_probe_decoy_representation_consolidate': 20})

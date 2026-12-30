@@ -1,0 +1,28 @@
+tag-independent True 34.0
+finished unseen_local_xor
+finished unseen_hidden_sign_Z
+finished unseen_pure_noise_paired
+finished unseen_correlated_suppressor
+finished unseen_formulation_cubic
+finished unseen_coupled_multi
+frozen [0.59326549 1.40416667 0.8327618  0.04773333] Counter({'probe_decoy_representation_consolidate': 59, 'local_rules_consolidate_stop': 20, 'probe_decoy_stop': 17, 'formulation_consolidate_stop': 15, 'local_rules_formulation_stop': 5, 'probe_decoy_representation_stop': 3, 'probe_decoy_local_rules_consolidate': 1})
+no_reweight [0.58787079 1.375      0.84048983 0.0462    ] Counter({'probe_decoy_representation_consolidate': 60, 'local_rules_consolidate_stop': 20, 'formulation_consolidate_stop': 20, 'probe_decoy_stop': 18, 'probe_decoy_representation_stop': 2})
+probe_once [0.6660168  1.03833333 0.78927715 0.05643333] Counter({'probe_decoy_representation_stop': 71, 'probe_decoy_stop': 17, 'probe_decoy_local_rules_stop': 16, 'probe_decoy_formulation_stop': 16})
+unseen_local_xor [[0.2018 1.5    1.4267 0.    ]
+ [0.2018 1.5    1.4267 0.    ]
+ [0.5125 1.2    1.1399 0.0458]]
+unseen_hidden_sign_Z [[0.1579 1.7    1.3003 0.    ]
+ [0.1579 1.7    1.3003 0.    ]
+ [0.1579 1.2    1.3403 0.    ]]
+unseen_pure_noise_paired [[ 1.6063  0.35   -0.028   0.1124]
+ [ 1.6063  0.3    -0.024   0.1124]
+ [ 1.6063  0.35   -0.028   0.1124]]
+unseen_correlated_suppressor [[0.1998 1.7    1.2683 0.    ]
+ [0.1998 1.7    1.2683 0.    ]
+ [0.1998 1.2    1.3083 0.    ]]
+unseen_formulation_cubic [[0.2716 1.475  0.5579 0.003 ]
+ [0.2716 1.35   0.5679 0.003 ]
+ [0.3868 1.08   0.4743 0.0072]]
+unseen_coupled_multi [[1.1223 1.7    0.4714 0.171 ]
+ [1.0899 1.7    0.5038 0.1618]
+ [1.1328 1.2    0.5009 0.1732]]

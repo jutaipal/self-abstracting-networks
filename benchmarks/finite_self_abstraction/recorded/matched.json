@@ -1,0 +1,966 @@
+{
+ "probe_decoy representation consolidate local_rules": [
+  {
+   "seed": 810201,
+   "mae": 1.0162486122371297,
+   "tail": 0.144,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810202,
+   "mae": 0.9989672597091783,
+   "tail": 0.12,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810203,
+   "mae": 1.036706588990614,
+   "tail": 0.152,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810204,
+   "mae": 0.9581388767518734,
+   "tail": 0.124,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810205,
+   "mae": 1.0281055238588035,
+   "tail": 0.152,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810206,
+   "mae": 1.0356811111911266,
+   "tail": 0.168,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810207,
+   "mae": 1.215509544280053,
+   "tail": 0.184,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810208,
+   "mae": 0.9972315774666876,
+   "tail": 0.144,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810209,
+   "mae": 1.1437792534501747,
+   "tail": 0.172,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810210,
+   "mae": 0.9481164148839898,
+   "tail": 0.108,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810211,
+   "mae": 0.8246222519652615,
+   "tail": 0.096,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810212,
+   "mae": 0.9824886431303024,
+   "tail": 0.136,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810213,
+   "mae": 1.1747480412596578,
+   "tail": 0.156,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810214,
+   "mae": 0.9411335206667193,
+   "tail": 0.12,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810215,
+   "mae": 1.0513843657227735,
+   "tail": 0.172,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810216,
+   "mae": 0.9842701245288554,
+   "tail": 0.14,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810217,
+   "mae": 0.9315879984184737,
+   "tail": 0.116,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810218,
+   "mae": 0.9444691639784908,
+   "tail": 0.116,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810219,
+   "mae": 1.0770079756028164,
+   "tail": 0.148,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810220,
+   "mae": 0.9653920121058378,
+   "tail": 0.152,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810221,
+   "mae": 1.0150122422007248,
+   "tail": 0.144,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810222,
+   "mae": 0.9832883044971843,
+   "tail": 0.136,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810223,
+   "mae": 1.0324715776143398,
+   "tail": 0.152,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810224,
+   "mae": 0.9029241948590093,
+   "tail": 0.112,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810225,
+   "mae": 0.9349226997217852,
+   "tail": 0.128,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810226,
+   "mae": 1.0374248122696432,
+   "tail": 0.172,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810227,
+   "mae": 1.0854045332610656,
+   "tail": 0.14,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810228,
+   "mae": 0.9835940911774449,
+   "tail": 0.116,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810229,
+   "mae": 0.9764456606073888,
+   "tail": 0.14,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810230,
+   "mae": 0.9934979091048105,
+   "tail": 0.132,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810231,
+   "mae": 0.9975219811147255,
+   "tail": 0.12,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810232,
+   "mae": 1.0343876257787736,
+   "tail": 0.148,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810233,
+   "mae": 0.9811884748602987,
+   "tail": 0.12,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810234,
+   "mae": 1.0006576750430585,
+   "tail": 0.152,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810235,
+   "mae": 1.105039242175368,
+   "tail": 0.156,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810236,
+   "mae": 1.118817301782398,
+   "tail": 0.144,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810237,
+   "mae": 1.0153197523074684,
+   "tail": 0.168,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810238,
+   "mae": 1.0348979127086695,
+   "tail": 0.188,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810239,
+   "mae": 1.0915141229383025,
+   "tail": 0.172,
+   "chosen": "Parent_PrunedJoint_c3",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  },
+  {
+   "seed": 810240,
+   "mae": 1.1394722379973412,
+   "tail": 0.164,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "consolidate",
+    "local_rules"
+   ]
+  }
+ ],
+ "probe_decoy representation local_rules consolidate": [
+  {
+   "seed": 810201,
+   "mae": 0.33176726625829506,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810202,
+   "mae": 0.3273646271993994,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810203,
+   "mae": 0.2579367835665091,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810204,
+   "mae": 0.40646241186659915,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810205,
+   "mae": 0.38688385080651794,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810206,
+   "mae": 0.2132350965581717,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810207,
+   "mae": 0.2551086527441112,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810208,
+   "mae": 0.4172859430733802,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810209,
+   "mae": 0.35567023987856794,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810210,
+   "mae": 0.2311193822528893,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810211,
+   "mae": 0.2730527908739474,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810212,
+   "mae": 0.9824886431303024,
+   "tail": 0.136,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810213,
+   "mae": 0.466542733291957,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810214,
+   "mae": 0.2837713580621207,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810215,
+   "mae": 0.37498323194952193,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810216,
+   "mae": 0.24680130805852554,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810217,
+   "mae": 0.301647304200587,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810218,
+   "mae": 0.9444691639784908,
+   "tail": 0.116,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810219,
+   "mae": 0.25727613548798967,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810220,
+   "mae": 0.9653920121058378,
+   "tail": 0.152,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810221,
+   "mae": 0.31479222657354594,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810222,
+   "mae": 0.2735315370053471,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810223,
+   "mae": 0.3315002336840875,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810224,
+   "mae": 0.3041121946660778,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810225,
+   "mae": 0.3274316722520033,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810226,
+   "mae": 1.0374248122696432,
+   "tail": 0.172,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810227,
+   "mae": 0.2550053185883781,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810228,
+   "mae": 0.4490913012267455,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810229,
+   "mae": 0.34437222783016047,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810230,
+   "mae": 0.3481649698175998,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810231,
+   "mae": 0.9975219811147255,
+   "tail": 0.12,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810232,
+   "mae": 0.2436102073390484,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810233,
+   "mae": 0.3226043556192528,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810234,
+   "mae": 0.3116805741295433,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810235,
+   "mae": 0.3719465923567133,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810236,
+   "mae": 0.3974819170835462,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810237,
+   "mae": 0.3865334946734464,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810238,
+   "mae": 0.24188996503977445,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810239,
+   "mae": 0.2885724649704348,
+   "tail": 0.0,
+   "chosen": "Parent_PrunedJoint_c4",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  },
+  {
+   "seed": 810240,
+   "mae": 1.1394722379973412,
+   "tail": 0.164,
+   "chosen": "Rep_Parallel_Contrast_c2",
+   "path": [
+    "probe_decoy",
+    "representation",
+    "local_rules",
+    "consolidate"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+adversarial_self_abstractor/proofs/HASADirectingTheory.lean:290:85: error: `dsimp` made no progress
+'HASADirectingTheory.ideal_value_of_directing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HASADirectingTheory.value_of_directing_zero_when_single_action_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HASADirectingTheory.learned_director_finite_resource_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HASADirectingTheory.stop_action_protects_against_noise_loss' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'HASADirectingTheory.fixed_X_critic_indistinguishable_worlds' depends on axioms: [Quot.sound]
+'HASADirectingTheory.matched_decoy_probe_separates_hidden_Z_from_noise' does not depend on any axioms
+'HASADirectingTheory.scalar_collapse_drops_pareto_specialist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HASADirectingTheory.leave_one_out_pruning_strictly_lowers_mdl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,7 @@
+'FiniteAbstraction.factor_iff_cover' depends on axioms: [Classical.choice]
+'FiniteAbstraction.split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteAbstraction.robust_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteAbstraction.robust_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteAbstraction.compose_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteAbstraction.pairwise_but_not_joint' depends on axioms: [propext, Quot.sound]
+'FiniteAbstraction.two_states_are_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
