@@ -12,6 +12,7 @@
     - `e3c532b` (Address independent architectural review findings: `LayerCakeAbstractor` column order, `AutoseedMotifProposer` keys, `UniversalVilleSwitch` anytime latching, `san.core` minimalism, lazy imports, and rollback parity; 58/58 tests green)
     - `380fc07` (Sync `inference-time-self-abstraction@e1d3d0d`, 101 Lean 4 theorems, 8 ITSA tests; expose `HierarchicalTriPermissionITSA`, `discover_correlated_pair_groups`, `select_next_query_eig` under `san.itsa`)
     - `d224ce1` (Add `autoseed_graph` v0.1.8 parity to `san.autoseed.LayerCakeAbstractor`; 62/62 tests green)
+    - `929499e` (Add `san.visionary` stall-triggered sparse beyond-horizon escape solver: `PriorEffortField`, `VisionaryEscapeSolver`, `VisionaryDestructor`, `VisionaryDirectionProposer`, vMF/Langevin math + Warp-11 + Kraft Destructor; 22/22 tests green)
   - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
   - `jutaipal/autoseed_graph@main`: `60fd90d` (Release `v0.1.8`: Layer-Cake API parity across binary, Gaussian, and multiclass; 47/47 pytest + `check_dyadic.py` green)
 
@@ -158,3 +159,18 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `unified-self-abstractor-api`: `301c820` (Fixed 5 correctness issues: `UniversalVilleSwitch.first_crossing_step` & pure `hard_ville_triggered`, `HierarchicalTriPermissionITSA` default parity + `_pending_obs` rollback, `DynamicReversibleITSA` `_pending_obs` rollback, `GenerativeASA`/`PredictiveASA` full rollback parity, and `evaluate_predictor_f45` binary `[0, 1]` probability validation; added `san.advisers` [`Adviser`, `Advice`, `AdviceAction`, `Question`, `AdviserBudget`, `validate_advice_safety`, `AlgorithmicAdviser`, `OptunaStrategyAdviser`, `CPSATCombinatorialAdviser`, `LLMAdviser` + `MockLLMProvider` + `OpenAICompatibleHTTPProvider`, `HumanAdviser`, `CompositeAdviser`] and `san.session` [`SANSession`, `SessionBudget`, `FeatureSpec`, `InterventionRecord`, `RoundReport`, pure-JSON `save`/`load`, `ask`/`tell`, `step`/`run`, `pause`/`resume`, `checkpoint`/`rollback`, anti-adaptive `val_screen`/`val_confirm` cumulative Kraft gating]; added `tests/test_san_session_and_advisers.py` [67/67 total tests green across SAN, legacy API, ASE, ASA, Feature-Keeper, and ITSA], `experiments/validate_san_session_advisers.py`, `results/san_session_adviser_validation.json`, `SAN_SESSION_VALIDATION_REPORT.md`, and updated `ARCHITECTURE.md`, `API_GUIDE_HUMANS.md`, `API_GUIDE_AGENTS.md`, `pyproject.toml`; `main` left unchanged pending independent review)
+
+8. `2026-12-30T10:48:33Z`
+> does the API consider the visionary creativity aspect? I am trying to help by generating general visionary vector
+
+9. `2026-12-30T11:08:26Z`
+> I mean abstract visionary vector that can be calculated in the domain, based on features of such vectors in other domains (bulge, "selling out" etc), the road less travelled thing and the idea in reasoning helper that what we do not know is masked in part by prior efforts already generating knowledge or art in the possible space. think carefully, it should be abstract, jumping to random position, probably in only few dimensions should also be possible for warp 11
+
+10. `2026-12-30T11:18:45Z`
+> yes, do more math first, not as a general prior, but as a helper if the path well travelled hits obstacles, perhaps one solver? does that make sense? so visionary vector or jumper, or a combination, often vision only gives very vague sense that there is something roughly that way
+
+11. `2026-12-30T11:24:41Z`
+> but the visionary vector provides direction, and is generally fairly long as probably there is a block, even if the other thread found a bulge going outwards. can you think if this is consistent? jumps need to be beyond the search horizon of the current approach . do math for this and respect that
+
+12. `2026-12-30T11:28:25Z`
+> OK, implement that
