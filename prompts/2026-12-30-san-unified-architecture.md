@@ -396,3 +396,12 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `8d0b762` (tag `hasa-v0.3.1`: added opt-in `future_direction_head` / `future_budget_usd` / `future_extra_diagnostics` directly on `HASAOrchestrator` in `san/hasa/orchestrator.py` + `HASARunReport.future_directions` & `hasa_version` in `san/hasa/types.py`; bumped `HASA_VERSION` to `0.3.1` in `san/hasa/version.py`; 52/52 tests green; updated leakage-guarded Mission 2 prompt to pin `hasa-v0.3.1` with the Future/Experimental Direction Head enabled)
+
+31. `2026-12-30T15:48:00Z`
+> does the H-ASA now start with highly abstract existing knowledge, or does it retain its "first principles first" design, that can overrule EKI and prevent false knowledge injection from E?
+> is there risk for false theorem injection? should there be resistance parameter, "prior independence", or active doubt or rejector? or is it OK as is?
+> can you add these params as options. sounds good
+> so prior resistance is respect for garbage in garbage out? model needs to also be tested for respect to GiGo
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `c463d67` (tag `hasa-v0.3.2`: added opt-in GIGO & false-theorem skepticism parameters across H-ASA with 100% backward-compatible defaults: `eki_resistance_bits`, `maintain_prior_independent_shadow`, `enable_active_doubt`, and `max_worst_group_regret_vs_shadow` on `MissionSpec`/`Tier0Gatekeeper`/`HASAOrchestrator`; `prior_resistance`, `enable_active_doubt`, `max_worst_group_regret`, and `groups_confirm` on `AdaptiveExplorationController`; `assumed_prior_resistance` and `update_source_trust` on `ExperimentalDirectionHead`; bumped `HASA_VERSION` to `0.3.2`; added 3 GIGO falsification tests covering IID-correlated subgroup-poisoning false theorems, anchored EKI leave-one-out eviction, and miscalibrated assumed-prior trust decay; 57/57 tests green)
