@@ -432,3 +432,11 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `514e613` (tag `hasa-v0.3.3`: measured Tier-0 GIGO overhead at +2.6 ms/cycle for N=10,000 / 20 groups with zero extra model fits, and promoted `eki_resistance_bits=2.0`, `maintain_prior_independent_shadow=True`, `enable_active_doubt=True`, and `max_worst_group_regret_vs_shadow=0.20` to standard defaults on `MissionSpec`; kept `ExperimentalDirectionHead.assumed_prior_resistance=0.0` default for exact unit-benchmark identity; bumped `HASA_VERSION` to `0.3.3`; 57/57 tests green)
+
+33. `2026-12-30T17:15:00Z`
+> OK, can you check if the HASA did better or worse than the previous version? it clearly failed by few word guided ESI track
+> OK should we run new test?
+> OK
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `b6139ad` (Fixed real Tier0Gatekeeper bug exposed by Track 1 where `variant_effect_suppression` on regularized linear first-principles predictors prevented `_shadow_proposal` from updating and silently disabled Active Doubt; ran programmatic `H-ASA v0.3.3` real-protein & GIGO audit `experiments/run_hasa_v033_biophysics_audit.py` -> `results/hasa_v033_biophysics_audit.json` with cluster-level bootstrap CIs and zero user-ensemble leakage across Track 1 [locked MegaScale `test0`, 51 domains / 29 unseen clusters: blocked RandomProj p=60 at shrunk_r2=0.0000 p=0.846, blocked ClusterShift and SubgroupShortcut via Active Doubt, strictly beat M0 `0.5994 -> 0.5952` on 100% of cluster bootstraps] and Track 2 [blinded outer 5-fold cluster CV on `disj18`, 18 domains / 13 clusters: 0/15 GIGO decoys accepted vs 7/15 Naive collapse `1.4296` MAE; `HASA_v033_Open` `0.5218` MAE / `1.88%` cat beats H-ASA v1 `0.7408`, v2 `0.5236`, and ESM3dG `0.5355`, while User EKI `ThermoStack_Grand` remains ahead at `0.4989` MAE]; 57/57 tests green)
