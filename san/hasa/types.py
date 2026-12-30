@@ -257,9 +257,12 @@ class HASARunReport:
     crystal_name: Optional[str] = None
     fluid_name: Optional[str] = None
     stop_reason: str = ""
+    hasa_version: str = ""
+    future_directions: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "hasa_version": self.hasa_version,
             "mission": self.mission.to_dict(),
             "champion_name": self.champion_name,
             "champion_role": self.champion_role,
@@ -273,4 +276,5 @@ class HASARunReport:
             "directives": [d.to_dict() for d in self.directives],
             "evaluations": [e.to_dict() for e in self.evaluations],
             "orthogonality_audits": [o.to_dict() for o in self.orthogonality_audits],
+            "future_directions": self.future_directions,
         }

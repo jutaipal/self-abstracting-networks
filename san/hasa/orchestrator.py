@@ -30,6 +30,10 @@ import numpy as np
 
 from san.session.engine import SANSession
 
+from .experimental_direction import (
+    ExperimentalDirectionHead,
+    ModelDiagnosticsForExperiment,
+)
 from .gates import (
     Tier0Gatekeeper,
     check_parallel_eki_orthogonality,
@@ -45,6 +49,7 @@ from .types import (
     PillarProposal,
     Tier1Directive,
 )
+from .version import HASA_VERSION
 
 
 def _pred_mean(out: Any) -> np.ndarray:
@@ -601,6 +606,9 @@ class HASAOrchestrator:
         symmetry_worker: Optional[SymmetryReformulatorWorker] = None,
         visionary_worker: Optional[VisionaryRedTeamWorker] = None,
         consolidator: Optional[CrystalFluidConsolidator] = None,
+        future_direction_head: Optional[ExperimentalDirectionHead] = None,
+        future_budget_usd: Optional[float] = None,
+        future_extra_diagnostics: Optional[Dict[str, float]] = None,
     ) -> None:
         self.mission = mission
         self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
@@ -624,6 +632,9 @@ class HASAOrchestrator:
         self.symmetry_worker = symmetry_worker
         self.visionary_worker = visionary_worker
         self.consolidator = consolidator or CrystalFluidConsolidator()
+        self.future_direction_head = future_direction_head
+        self.future_budget_usd = future_budget_usd
+        self.future_extra_diagnostics = dict(future_extra_diagnostics or {})
 
         self._best_crystal: Optional[PillarProposal] = None
         self._best_fluid: Optional[PillarProposal] = None
@@ -787,6 +798,37 @@ class HASAOrchestrator:
                 stall_streak += 1
 
         champ_ev = self.gatekeeper.champion_eval
+        future_dir_payload: Optional[Dict[str, Any]] = None
+        if self.future_direction_head is not None:
+            epist = 1.0 if champ_ev is None else float(np.clip(1.0 - champ_ev.confirm_r2, 0.0, 1.0))
+            cat_rate = 0.0 if champ_ev is None else float(np.clip(1.0 - champ_ev.confirm_cat_resistance, 0.0, 1.0))
+            extras = self.future_extra_diagnostics
+            diag_exp = ModelDiagnosticsForExperiment(
+                unexplained_epistemic_var=epist,
+                adversary_rbb_r2=float(max(0.0, latest_rbb)),
+                catastrophic_error_rate=cat_rate,
+                buried_core_cat_rate=float(extras.get("buried_core_cat_rate", 0.0)),
+                antisymmetry_violation=float(extras.get("antisymmetry_violation", 0.0)),
+                positive_effect_blindness=float(extras.get("positive_effect_blindness", 0.0)),
+                scaffold_familiarity_gap=float(extras.get("scaffold_familiarity_gap", 0.0)),
+                cross_assay_gap=float(extras.get("cross_assay_gap", 0.0)),
+                missing_3d_structure_frac=float(extras.get("missing_3d_structure_frac", 0.0)),
+                aleatoric_noise_floor_hit=bool(extras.get("aleatoric_noise_floor_hit", False)),
+                overfit_flags=tuple(latest_overfit_flags),
+            )
+            ranked_sources = self.future_direction_head.rank_data_types(diag_exp)
+            plan_uncon = self.future_direction_head.plan_unconstrained(diag_exp)
+            future_dir_payload = {
+                "diagnostics_signals": diag_exp.signal_vector(),
+                "ranked_data_types": [r.to_dict() for r in ranked_sources],
+                "unconstrained_plan": plan_uncon.to_dict(),
+                "budgeted_plan": (
+                    None
+                    if self.future_budget_usd is None
+                    else self.future_direction_head.plan_with_budget(diag_exp, float(self.future_budget_usd)).to_dict()
+                ),
+            }
+
         return HASARunReport(
             mission=self.mission,
             champion_name=None if champ_ev is None else champ_ev.proposal_name,
@@ -801,6 +843,8 @@ class HASAOrchestrator:
             crystal_name=None if self._best_crystal is None else self._best_crystal.name,
             fluid_name=None if self._best_fluid is None else self._best_fluid.name,
             stop_reason=stop_reason,
+            hasa_version=HASA_VERSION,
+            future_directions=future_dir_payload,
         )
 
     def evaluate_locked_vault(

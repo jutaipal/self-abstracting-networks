@@ -7,10 +7,13 @@ from san.hasa import (
     AdaptiveExplorationController,
     DataTypeSpec,
     ExperimentalDirectionHead,
+    HASAOrchestrator,
     HASA_CHANGELOG,
     HASA_VERSION,
     LATENT_FAILURE_AXES,
+    MissionSpec,
     ModelDiagnosticsForExperiment,
+    SymbolicASAWorker,
     diagnose_prior_uncertainty_tradeoff,
     estimate_empirical_projection,
     estimate_empirical_projection_detailed,
@@ -522,8 +525,45 @@ def test_prior_vs_uncertainty_tradeoff_geometry_and_weitzman_horizon_phase_trans
     assert abs(diff - 0.05) < 0.006
 
     # Verify H-ASA semantic version metadata is exposed and stamped into plan dicts
-    assert HASA_VERSION == "0.3.0"
+    assert HASA_VERSION == "0.3.1"
     assert HASA_VERSION in HASA_CHANGELOG
     banner = hasa_version_banner()
     assert banner["hasa_version"] == HASA_VERSION
+
+
+def test_hasa_orchestrator_runs_with_future_direction_head_enabled() -> None:
+    """Verify HASAOrchestrator(..., future_direction_head=...) attaches live Future Directions plans to HASARunReport."""
+    from san.hasa import ExternalEKIPillar, ParallelEKIScoutWorker
+
+    rng = np.random.default_rng(77)
+    n_tr, n_sc, n_cf = 120, 60, 60
+    X = rng.normal(size=(n_tr + n_sc + n_cf, 4))
+    y = 1.5 * X[:, 0] - 0.8 * X[:, 1] + 0.5 * rng.normal(size=n_tr + n_sc + n_cf)
+    mission = MissionSpec(
+        mission_name="future_head_smoke",
+        objective="predict y with live future direction head",
+        max_cycles=2,
+        max_overfit_flags=None,
+    )
+    pillar = ExternalEKIPillar(
+        name="LinearPillar",
+        predictor_fn=lambda X_in: 1.4 * X_in[:, 0] - 0.7 * X_in[:, 1],
+    )
+    head = ExperimentalDirectionHead(_sample_catalogue())
+    orch = HASAOrchestrator(
+        mission,
+        X_train=X[:n_tr], y_train=y[:n_tr],
+        X_screen=X[n_tr:n_tr + n_sc], y_screen=y[n_tr:n_tr + n_sc],
+        X_confirm=X[n_tr + n_sc:], y_confirm=y[n_tr + n_sc:],
+        parallel_eki_worker=ParallelEKIScoutWorker([pillar]),
+        future_direction_head=head,
+        future_budget_usd=100_000.0,
+        future_extra_diagnostics={"missing_3d_structure_frac": 0.65, "cross_assay_gap": 0.45},
+    )
+    rep = orch.run()
+    assert rep.hasa_version == HASA_VERSION
+    assert rep.future_directions is not None
+    assert len(rep.future_directions["ranked_data_types"]) == len(_sample_catalogue())
+    assert rep.future_directions["unconstrained_plan"]["total_expected_eig_bits"] > 0.0
+    assert rep.future_directions["budgeted_plan"]["total_cost_usd"] <= 100_000.0 + 1e-6
 

@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-HASA_VERSION: str = "0.3.0"
-HASA_VERSION_INFO: Tuple[int, int, int] = (0, 3, 0)
+HASA_VERSION: str = "0.3.1"
+HASA_VERSION_INFO: Tuple[int, int, int] = (0, 3, 1)
 
 HASA_CHANGELOG: Dict[str, str] = {
     "0.1.0": (
@@ -23,6 +23,10 @@ HASA_CHANGELOG: Dict[str, str] = {
         "cross-fitted null-calibrated empirical projection, Weitzman Pandora's Box horizon ranking, "
         "Pareto prior-vs-uncertainty diagnosis), AdaptiveExplorationController (probe-confirm-reconsider), "
         "HorizonExplorationTheory.lean (10 Lean 4 theorems), and FirstPrinciplesLayer1Theory.lean (7 Lean 4 theorems)."
+    ),
+    "0.3.1": (
+        "Direct opt-in `future_direction_head` hook on `HASAOrchestrator` populating `HASARunReport.future_directions` "
+        "from live post-run champion diagnostics, plus mandatory Future Directions guidance in `REPORT_STYLE_GUIDE.md`."
     ),
 }
 
