@@ -1,6 +1,6 @@
 # Self-Abstractor API Contract — For AI Agents
 
-This document is the exact machine-actionable specification for calling, extending, composing, and testing the SAN architecture (`san/`) and the backward-compatible legacy facade (`self_abstractor_api.py`). See [ARCHITECTURE.md](ARCHITECTURE.md) for cross-branch contracts and theory-vs-implementation provenance. Follow `AGENTS.md` (multi-metric evaluation, zero leakage, preserve negative findings) alongside these contracts.
+This document is the exact machine-actionable specification for calling, extending, composing, and testing the SAN architecture (`san/`) and the backward-compatible legacy facade (`self_abstractor_api.py`). See [ARCHITECTURE.md](ARCHITECTURE.md) for cross-branch contracts and theory-vs-implementation provenance, and [REPORT_STYLE_GUIDE.md](REPORT_STYLE_GUIDE.md) for the mandatory dual-audience reporting contract (Human *Nature*/*Science* Brief PDF + Agent Verification Markdown/JSON). Follow `AGENTS.md` (multi-metric evaluation, zero leakage, preserve negative findings) alongside these contracts.
 
 ---
 

@@ -1,6 +1,8 @@
 # Self-Abstractor API Guide — For Humans
 
 > **New SAN-level architecture (`san/`):** See [ARCHITECTURE.md](ARCHITECTURE.md) for the general protocol-first SAN architecture (`san.core`, `san.guards`, `san.asa`, `san.itsa`, `san.autoseed`, `san.eval`). The legacy unified facade ([self_abstractor_api.py](self_abstractor_api.py)) remains 100% backward-compatible and bit-for-bit invariant under defaults.
+>
+> **Reporting style standard:** See [REPORT_STYLE_GUIDE.md](REPORT_STYLE_GUIDE.md) for SAN's dual-audience standard (airy 3–4 page *Nature*/*Science*-style Human Research Brief PDFs + exhaustive Agent Technical Verification Reports).
 
 ---
 
