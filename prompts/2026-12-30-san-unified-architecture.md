@@ -114,3 +114,47 @@
 
 7. `2026-12-30T01:49:01Z`
 > do both please, give appendix report to Astra with the changes
+
+8. `2026-12-30T10:22:04Z`
+> OK do these, then continue along 
+> **Mission — Interactive and autonomous multi-round SAN**
+>
+> Extend the unified SAN architecture in `jutaipal/self-abstracting-networks` to support persistent, externally steerable, multi-round self-abstraction.
+>
+> **intent**
+>
+> SAN should be capable of operating autonomously, consulting algorithmic advisers, external LLMs through their APIs, or human experts whenever additional knowledge or a change in search strategy may be useful. Preserve the existing API and its default behaviour.
+>
+> The scientific objective is to determine whether intelligent intervention can overcome limitations of autonomous discovery economically.
+>
+> **Desired capabilities**
+>
+> - Introduce an optional persistent session interface supporting individual rounds, continuous execution, inspection, intervention, pause, checkpoint, rollback and exact continuation.
+> - Allow changes to search parameters, strategies, feature proposals, structural priors and EKI candidates between rounds.
+> - Establish a common adviser protocol supporting internal algorithms, external mathematical solvers, LLM APIs, humans and combinations thereof. Keep dependencies optional.
+> - Support fully automatic operation with external advisers under explicit computational and financial budgets. Human consultation must allow asynchronous responses and persistent suspension.
+> - Allow SAN to formulate specific questions based on residual structure, uncertainty, competing explanations, catastrophic errors and suspected barriers to discovery. Include suggestions for additional informative observations.
+> - Distinguish proposing existing knowledge, inventing new representations, adjusting search strategy and evaluating evidence.
+>
+> Consider Optuna's ask/tell interface and OR-Tools CP-SAT where appropriate. Use your own engineering judgement.
+>
+> **Scientific integrity**
+>
+> Advisers may propose changes but cannot determine their scientific acceptance. Preserve independent evaluation, cumulative search accounting, provenance and untouched test data across interventions. Prevent adaptive validation leakage and arbitrary execution of externally supplied code.
+>
+> Record advice, its rationale, resulting decisions, computational cost and measured benefit. Preserve unsuccessful interventions.
+>
+> **Validation**
+>
+> Demonstrate backward compatibility, deterministic continuation and recovery from incorrect advice. Compare autonomous, algorithmically advised, correctly advised and deliberately misled sessions under matched budgets. Demonstrate external LLM integration using an inexpensive mock provider before any paid calls.
+>
+> Address outstanding correctness issues identified in the independent SAN architecture review before relying on affected components.
+>
+> Implement incrementally on the API research branch. Preserve existing functionality and research history. Document the interface for both humans and agents.
+>
+> Begin with a brief architectural assessment, then proceed autonomously. Keep main unchanged pending independent review. Do not claim novelty or breakthrough yourself.
+>
+> Retain responsibility for the common session and adviser infrastructure. Leave specialist adviser algorithms and scientific experimentation to separate research threads. Establish the interfaces that allow them to develop independently.
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `301c820` (Fixed 5 correctness issues: `UniversalVilleSwitch.first_crossing_step` & pure `hard_ville_triggered`, `HierarchicalTriPermissionITSA` default parity + `_pending_obs` rollback, `DynamicReversibleITSA` `_pending_obs` rollback, `GenerativeASA`/`PredictiveASA` full rollback parity, and `evaluate_predictor_f45` binary `[0, 1]` probability validation; added `san.advisers` [`Adviser`, `Advice`, `AdviceAction`, `Question`, `AdviserBudget`, `validate_advice_safety`, `AlgorithmicAdviser`, `OptunaStrategyAdviser`, `CPSATCombinatorialAdviser`, `LLMAdviser` + `MockLLMProvider` + `OpenAICompatibleHTTPProvider`, `HumanAdviser`, `CompositeAdviser`] and `san.session` [`SANSession`, `SessionBudget`, `FeatureSpec`, `InterventionRecord`, `RoundReport`, pure-JSON `save`/`load`, `ask`/`tell`, `step`/`run`, `pause`/`resume`, `checkpoint`/`rollback`, anti-adaptive `val_screen`/`val_confirm` cumulative Kraft gating]; added `tests/test_san_session_and_advisers.py` [67/67 total tests green across SAN, legacy API, ASE, ASA, Feature-Keeper, and ITSA], `experiments/validate_san_session_advisers.py`, `results/san_session_adviser_validation.json`, `SAN_SESSION_VALIDATION_REPORT.md`, and updated `ARCHITECTURE.md`, `API_GUIDE_HUMANS.md`, `API_GUIDE_AGENTS.md`, `pyproject.toml`; `main` left unchanged pending independent review)
