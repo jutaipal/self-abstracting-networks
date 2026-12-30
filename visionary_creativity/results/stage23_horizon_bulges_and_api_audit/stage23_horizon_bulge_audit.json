@@ -1,0 +1,1728 @@
+{
+  "spotify_13_births_summary": {
+    "median_bulge_neff": 24.13,
+    "median_core_neff": 35.19,
+    "median_neff_ratio_vs_core": 0.789,
+    "median_bulge_top1_share": 0.14,
+    "all_13_multi_artist_neff_gt_10": false,
+    "median_valley_moat_depth": 0.0,
+    "n_births_with_moat_ge_5pct": 2,
+    "median_child_jump_over_p90": 0.989
+  },
+  "spotify_13_births": [
+    {
+      "parent": "blues",
+      "child": "rock-n-roll",
+      "pair": "blues -> rock-n-roll",
+      "parent_n_tracks": 998,
+      "parent_total_unique_artists": 277,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 24,
+        "n_eff": 5.48,
+        "hhi": 0.4294,
+        "top1_share": 0.65,
+        "top3_share": 0.72,
+        "top_artists": [
+          [
+            "Ella Fitzgerald",
+            65
+          ],
+          [
+            "Louis Prima",
+            4
+          ],
+          [
+            "J.J. Cale",
+            3
+          ],
+          [
+            "The Miracles",
+            3
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 17,
+        "n_eff": 6.11,
+        "hhi": 0.3496,
+        "top1_share": 0.58,
+        "top3_share": 0.68,
+        "top_artists": [
+          [
+            "Ella Fitzgerald",
+            29
+          ],
+          [
+            "The Miracles",
+            3
+          ],
+          [
+            "Ray Charles",
+            2
+          ],
+          [
+            "Crosby, Stills & Nash",
+            2
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 70,
+        "n_eff": 62.19,
+        "hhi": 0.0184,
+        "top1_share": 0.04,
+        "top3_share": 0.11,
+        "top_artists": [
+          [
+            "The Band",
+            4
+          ],
+          [
+            "Royal Blood",
+            4
+          ],
+          [
+            "Cream",
+            3
+          ],
+          [
+            "Slank",
+            3
+          ]
+        ]
+      },
+      "random_null_neff": 50.95,
+      "random_null_top1": 0.132,
+      "neff_ratio_vs_core": 0.088,
+      "neff_ratio_vs_null": 0.108,
+      "horizon_profile": {
+        "parent_p90": 1.404,
+        "parent_p99": 1.838,
+        "child_mean": 0.872,
+        "jump_over_p90": 0.621,
+        "outer_cliff_ratio": 0.248,
+        "parent_skew": 0.18,
+        "parent_excess_kurt": -0.941,
+        "t_peak_parent": -0.802,
+        "t_peak_child": 1.25,
+        "t_valley": -0.802,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.7365,
+        "child_past_parent_p90_frac": 0.243
+      }
+    },
+    {
+      "parent": "rock-n-roll",
+      "child": "hard-rock",
+      "pair": "rock-n-roll -> hard-rock",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 215,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 45,
+        "n_eff": 31.56,
+        "hhi": 0.0468,
+        "top1_share": 0.14,
+        "top3_share": 0.27,
+        "top_artists": [
+          [
+            "Los Pasteles Verdes",
+            14
+          ],
+          [
+            "Los Baby's",
+            8
+          ],
+          [
+            "Elvis Presley",
+            5
+          ],
+          [
+            "Grupo Yndio",
+            5
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 28,
+        "n_eff": 23.53,
+        "hhi": 0.0504,
+        "top1_share": 0.1,
+        "top3_share": 0.26,
+        "top_artists": [
+          [
+            "Los Pasteles Verdes",
+            5
+          ],
+          [
+            "The Good The Bad and The Zugly",
+            4
+          ],
+          [
+            "Elvis Presley",
+            4
+          ],
+          [
+            "Los Baby's",
+            4
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 53,
+        "n_eff": 43.38,
+        "hhi": 0.0286,
+        "top1_share": 0.08,
+        "top3_share": 0.18,
+        "top_artists": [
+          [
+            "Los Baby's",
+            8
+          ],
+          [
+            "Ben E. King",
+            5
+          ],
+          [
+            "Frankie Valli & The Four Seasons",
+            5
+          ],
+          [
+            "Angelica Maria",
+            4
+          ]
+        ]
+      },
+      "random_null_neff": 49.08,
+      "random_null_top1": 0.0764,
+      "neff_ratio_vs_core": 0.728,
+      "neff_ratio_vs_null": 0.643,
+      "horizon_profile": {
+        "parent_p90": 1.166,
+        "parent_p99": 2.477,
+        "child_mean": 2.134,
+        "jump_over_p90": 1.83,
+        "outer_cliff_ratio": 1.207,
+        "parent_skew": 0.473,
+        "parent_excess_kurt": 0.401,
+        "t_peak_parent": -0.079,
+        "t_peak_child": 2.349,
+        "t_valley": 0.777,
+        "valley_moat_depth": 0.333,
+        "parent_past_valley_frac": 0.183,
+        "child_past_parent_p90_frac": 0.8898
+      }
+    },
+    {
+      "parent": "hard-rock",
+      "child": "heavy-metal",
+      "pair": "hard-rock -> heavy-metal",
+      "parent_n_tracks": 998,
+      "parent_total_unique_artists": 186,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 37,
+        "n_eff": 23.53,
+        "hhi": 0.0738,
+        "top1_share": 0.22,
+        "top3_share": 0.35,
+        "top_artists": [
+          [
+            "Charlie Brown Jr.",
+            22
+          ],
+          [
+            "Misfits",
+            7
+          ],
+          [
+            "Megadeth",
+            6
+          ],
+          [
+            "Raimundos",
+            5
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 24,
+        "n_eff": 14.74,
+        "hhi": 0.12,
+        "top1_share": 0.3,
+        "top3_share": 0.46,
+        "top_artists": [
+          [
+            "Charlie Brown Jr.",
+            15
+          ],
+          [
+            "Megadeth",
+            4
+          ],
+          [
+            "Raimundos",
+            4
+          ],
+          [
+            "Guns N' Roses",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 49,
+        "n_eff": 29.81,
+        "hhi": 0.0604,
+        "top1_share": 0.15,
+        "top3_share": 0.36,
+        "top_artists": [
+          [
+            "Ghost",
+            15
+          ],
+          [
+            "Rob Zombie",
+            15
+          ],
+          [
+            "AC/DC",
+            6
+          ],
+          [
+            "Pitty",
+            5
+          ]
+        ]
+      },
+      "random_null_neff": 45.33,
+      "random_null_top1": 0.1115,
+      "neff_ratio_vs_core": 0.789,
+      "neff_ratio_vs_null": 0.519,
+      "horizon_profile": {
+        "parent_p90": 1.258,
+        "parent_p99": 2.161,
+        "child_mean": 0.783,
+        "jump_over_p90": 0.622,
+        "outer_cliff_ratio": 0.715,
+        "parent_skew": -0.052,
+        "parent_excess_kurt": -0.172,
+        "t_peak_parent": 0.089,
+        "t_peak_child": 0.674,
+        "t_valley": 0.089,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.4679,
+        "child_past_parent_p90_frac": 0.2515
+      }
+    },
+    {
+      "parent": "heavy-metal",
+      "child": "death-metal",
+      "pair": "heavy-metal -> death-metal",
+      "parent_n_tracks": 998,
+      "parent_total_unique_artists": 74,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 37,
+        "n_eff": 23.69,
+        "hhi": 0.063,
+        "top1_share": 0.15,
+        "top3_share": 0.36,
+        "top_artists": [
+          [
+            "Stam1na",
+            15
+          ],
+          [
+            "Kotiteollisuus",
+            11
+          ],
+          [
+            "Rata Blanca",
+            10
+          ],
+          [
+            "Los Antiguos",
+            7
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 23,
+        "n_eff": 18.07,
+        "hhi": 0.0688,
+        "top1_share": 0.14,
+        "top3_share": 0.34,
+        "top_artists": [
+          [
+            "Stam1na",
+            7
+          ],
+          [
+            "Rata Blanca",
+            6
+          ],
+          [
+            "Kotiteollisuus",
+            4
+          ],
+          [
+            "Los Antiguos",
+            4
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 41,
+        "n_eff": 30.87,
+        "hhi": 0.042,
+        "top1_share": 0.11,
+        "top3_share": 0.23,
+        "top_artists": [
+          [
+            "Malon",
+            11
+          ],
+          [
+            "Lordi",
+            6
+          ],
+          [
+            "Almafuerte",
+            6
+          ],
+          [
+            "Stam1na",
+            6
+          ]
+        ]
+      },
+      "random_null_neff": 26.92,
+      "random_null_top1": 0.1064,
+      "neff_ratio_vs_core": 0.767,
+      "neff_ratio_vs_null": 0.88,
+      "horizon_profile": {
+        "parent_p90": 0.897,
+        "parent_p99": 1.835,
+        "child_mean": 0.989,
+        "jump_over_p90": 1.102,
+        "outer_cliff_ratio": 1.073,
+        "parent_skew": 0.51,
+        "parent_excess_kurt": 0.343,
+        "t_peak_parent": -0.096,
+        "t_peak_child": 0.666,
+        "t_valley": 0.666,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.1613,
+        "child_past_parent_p90_frac": 0.4915
+      }
+    },
+    {
+      "parent": "garage",
+      "child": "punk-rock",
+      "pair": "garage -> punk-rock",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 312,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 60,
+        "n_eff": 43.94,
+        "hhi": 0.0362,
+        "top1_share": 0.13,
+        "top3_share": 0.25,
+        "top_artists": [
+          [
+            "Arctic Monkeys",
+            13
+          ],
+          [
+            "Polish Club",
+            6
+          ],
+          [
+            "Royal Blood",
+            6
+          ],
+          [
+            "Kasabian",
+            4
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 36,
+        "n_eff": 31.05,
+        "hhi": 0.0392,
+        "top1_share": 0.1,
+        "top3_share": 0.24,
+        "top_artists": [
+          [
+            "Polish Club",
+            5
+          ],
+          [
+            "Arctic Monkeys",
+            4
+          ],
+          [
+            "Kasabian",
+            3
+          ],
+          [
+            "Jessy Bulbo",
+            2
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 53,
+        "n_eff": 35.19,
+        "hhi": 0.0486,
+        "top1_share": 0.16,
+        "top3_share": 0.3,
+        "top_artists": [
+          [
+            "Arctic Monkeys",
+            16
+          ],
+          [
+            "The Strokes",
+            7
+          ],
+          [
+            "Royal Blood",
+            7
+          ],
+          [
+            "Dear Seattle",
+            5
+          ]
+        ]
+      },
+      "random_null_neff": 54.28,
+      "random_null_top1": 0.1116,
+      "neff_ratio_vs_core": 1.249,
+      "neff_ratio_vs_null": 0.81,
+      "horizon_profile": {
+        "parent_p90": 1.105,
+        "parent_p99": 1.529,
+        "child_mean": 0.729,
+        "jump_over_p90": 0.66,
+        "outer_cliff_ratio": 0.299,
+        "parent_skew": -0.953,
+        "parent_excess_kurt": 0.367,
+        "t_peak_parent": 0.651,
+        "t_peak_child": 0.868,
+        "t_valley": 0.651,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.325,
+        "child_past_parent_p90_frac": 0.3
+      }
+    },
+    {
+      "parent": "punk-rock",
+      "child": "hardcore",
+      "pair": "punk-rock -> hardcore",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 264,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 62,
+        "n_eff": 48.13,
+        "hhi": 0.0288,
+        "top1_share": 0.08,
+        "top3_share": 0.2,
+        "top_artists": [
+          [
+            "Planet Hemp",
+            8
+          ],
+          [
+            "Misfits",
+            8
+          ],
+          [
+            "Dead Fish",
+            4
+          ],
+          [
+            "PXNDX",
+            4
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 28,
+        "n_eff": 21.34,
+        "hhi": 0.0624,
+        "top1_share": 0.14,
+        "top3_share": 0.34,
+        "top_artists": [
+          [
+            "Misfits",
+            7
+          ],
+          [
+            "Planet Hemp",
+            6
+          ],
+          [
+            "Dead Fish",
+            4
+          ],
+          [
+            "PXNDX",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 65,
+        "n_eff": 55.58,
+        "hhi": 0.0216,
+        "top1_share": 0.05,
+        "top3_share": 0.14,
+        "top_artists": [
+          [
+            "El Bordo",
+            5
+          ],
+          [
+            "Jimmy Eat World",
+            5
+          ],
+          [
+            "Simple Plan",
+            4
+          ],
+          [
+            "The Cab",
+            4
+          ]
+        ]
+      },
+      "random_null_neff": 61.35,
+      "random_null_top1": 0.0519,
+      "neff_ratio_vs_core": 0.866,
+      "neff_ratio_vs_null": 0.784,
+      "horizon_profile": {
+        "parent_p90": 0.58,
+        "parent_p99": 1.397,
+        "child_mean": 0.895,
+        "jump_over_p90": 1.542,
+        "outer_cliff_ratio": 1.498,
+        "parent_skew": 0.916,
+        "parent_excess_kurt": 2.632,
+        "t_peak_parent": -0.089,
+        "t_peak_child": 0.207,
+        "t_valley": 0.207,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.274,
+        "child_past_parent_p90_frac": 0.5445
+      }
+    },
+    {
+      "parent": "funk",
+      "child": "hip-hop",
+      "pair": "funk -> hip-hop",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 271,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 41,
+        "n_eff": 21.79,
+        "hhi": 0.0912,
+        "top1_share": 0.23,
+        "top3_share": 0.43,
+        "top_artists": [
+          [
+            "Anitta",
+            23
+          ],
+          [
+            "Clean Bandit",
+            16
+          ],
+          [
+            "2Pac",
+            4
+          ],
+          [
+            "Snoop Dogg",
+            4
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 20,
+        "n_eff": 9.37,
+        "hhi": 0.2296,
+        "top1_share": 0.46,
+        "top3_share": 0.56,
+        "top_artists": [
+          [
+            "Anitta",
+            23
+          ],
+          [
+            "Mc Gw",
+            3
+          ],
+          [
+            "DJ Arthur ZL",
+            2
+          ],
+          [
+            "Dr. Dre",
+            2
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 46,
+        "n_eff": 24.42,
+        "hhi": 0.0902,
+        "top1_share": 0.26,
+        "top3_share": 0.42,
+        "top_artists": [
+          [
+            "Clean Bandit",
+            26
+          ],
+          [
+            "Rudimental",
+            9
+          ],
+          [
+            "Snoop Dogg",
+            7
+          ],
+          [
+            "Mc Kevin",
+            3
+          ]
+        ]
+      },
+      "random_null_neff": 49.99,
+      "random_null_top1": 0.0914,
+      "neff_ratio_vs_core": 0.892,
+      "neff_ratio_vs_null": 0.436,
+      "horizon_profile": {
+        "parent_p90": 1.073,
+        "parent_p99": 1.402,
+        "child_mean": 0.571,
+        "jump_over_p90": 0.532,
+        "outer_cliff_ratio": 0.264,
+        "parent_skew": -0.444,
+        "parent_excess_kurt": -0.039,
+        "t_peak_parent": 0.311,
+        "t_peak_child": 0.771,
+        "t_valley": 0.311,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.396,
+        "child_past_parent_p90_frac": 0.2503
+      }
+    },
+    {
+      "parent": "soul",
+      "child": "r-n-b",
+      "pair": "soul -> r-n-b",
+      "parent_n_tracks": 999,
+      "parent_total_unique_artists": 209,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 34,
+        "n_eff": 8.87,
+        "hhi": 0.3208,
+        "top1_share": 0.56,
+        "top3_share": 0.62,
+        "top_artists": [
+          [
+            "The Jackson 5",
+            56
+          ],
+          [
+            "Tim Maia",
+            3
+          ],
+          [
+            "SG Lewis",
+            3
+          ],
+          [
+            "The Supremes",
+            3
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 13,
+        "n_eff": 3.58,
+        "hhi": 0.5256,
+        "top1_share": 0.72,
+        "top3_share": 0.8,
+        "top_artists": [
+          [
+            "The Jackson 5",
+            36
+          ],
+          [
+            "Michael Jackson",
+            2
+          ],
+          [
+            "SG Lewis",
+            2
+          ],
+          [
+            "James Brown",
+            1
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 51,
+        "n_eff": 38.87,
+        "hhi": 0.0338,
+        "top1_share": 0.07,
+        "top3_share": 0.21,
+        "top_artists": [
+          [
+            "Jamie Miller",
+            7
+          ],
+          [
+            "The Supremes",
+            7
+          ],
+          [
+            "Pink Sweat$",
+            7
+          ],
+          [
+            "Marvin Gaye",
+            6
+          ]
+        ]
+      },
+      "random_null_neff": 43.9,
+      "random_null_top1": 0.0942,
+      "neff_ratio_vs_core": 0.228,
+      "neff_ratio_vs_null": 0.202,
+      "horizon_profile": {
+        "parent_p90": 1.526,
+        "parent_p99": 2.161,
+        "child_mean": 0.874,
+        "jump_over_p90": 0.573,
+        "outer_cliff_ratio": 0.435,
+        "parent_skew": 0.186,
+        "parent_excess_kurt": -0.316,
+        "t_peak_parent": -0.321,
+        "t_peak_child": 0.962,
+        "t_valley": -0.321,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.5816,
+        "child_past_parent_p90_frac": 0.274
+      }
+    },
+    {
+      "parent": "disco",
+      "child": "chicago-house",
+      "pair": "disco -> chicago-house",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 383,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 58,
+        "n_eff": 47.92,
+        "hhi": 0.0262,
+        "top1_share": 0.08,
+        "top3_share": 0.17,
+        "top_artists": [
+          [
+            "Crazibiza",
+            8
+          ],
+          [
+            "Polo & Pan",
+            5
+          ],
+          [
+            "Eric Prydz",
+            4
+          ],
+          [
+            "Boney M.",
+            4
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 30,
+        "n_eff": 25.04,
+        "hhi": 0.048,
+        "top1_share": 0.1,
+        "top3_share": 0.26,
+        "top_artists": [
+          [
+            "Crazibiza",
+            5
+          ],
+          [
+            "Polo & Pan",
+            4
+          ],
+          [
+            "Eric Prydz",
+            4
+          ],
+          [
+            "Maceo Plex",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 61,
+        "n_eff": 50.22,
+        "hhi": 0.0248,
+        "top1_share": 0.06,
+        "top3_share": 0.16,
+        "top_artists": [
+          [
+            "Fantasy",
+            6
+          ],
+          [
+            "Akcent",
+            5
+          ],
+          [
+            "Barry White",
+            5
+          ],
+          [
+            "Bee Gees",
+            5
+          ]
+        ]
+      },
+      "random_null_neff": 72.21,
+      "random_null_top1": 0.0467,
+      "neff_ratio_vs_core": 0.954,
+      "neff_ratio_vs_null": 0.664,
+      "horizon_profile": {
+        "parent_p90": 1.128,
+        "parent_p99": 2.989,
+        "child_mean": 1.766,
+        "jump_over_p90": 1.566,
+        "outer_cliff_ratio": 2.447,
+        "parent_skew": 1.517,
+        "parent_excess_kurt": 3.056,
+        "t_peak_parent": -0.243,
+        "t_peak_child": 2.701,
+        "t_valley": 1.939,
+        "valley_moat_depth": 0.225,
+        "parent_past_valley_frac": 0.04,
+        "child_past_parent_p90_frac": 0.6784
+      }
+    },
+    {
+      "parent": "chicago-house",
+      "child": "detroit-techno",
+      "pair": "chicago-house -> detroit-techno",
+      "parent_n_tracks": 998,
+      "parent_total_unique_artists": 58,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 35,
+        "n_eff": 24.13,
+        "hhi": 0.0562,
+        "top1_share": 0.13,
+        "top3_share": 0.29,
+        "top_artists": [
+          [
+            "Robert Hood",
+            13
+          ],
+          [
+            "Phuture",
+            8
+          ],
+          [
+            "Larry Heard",
+            8
+          ],
+          [
+            "Mr. Fingers",
+            8
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 21,
+        "n_eff": 16.08,
+        "hhi": 0.08,
+        "top1_share": 0.18,
+        "top3_share": 0.38,
+        "top_artists": [
+          [
+            "Robert Hood",
+            9
+          ],
+          [
+            "Phuture",
+            6
+          ],
+          [
+            "Larry Heard",
+            4
+          ],
+          [
+            "Pal Joey",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 38,
+        "n_eff": 30.35,
+        "hhi": 0.0398,
+        "top1_share": 0.08,
+        "top3_share": 0.22,
+        "top_artists": [
+          [
+            "Mike Dunn",
+            8
+          ],
+          [
+            "Paul Johnson",
+            7
+          ],
+          [
+            "Ralphi Rosario",
+            7
+          ],
+          [
+            "Jovonn",
+            5
+          ]
+        ]
+      },
+      "random_null_neff": 31.63,
+      "random_null_top1": 0.0781,
+      "neff_ratio_vs_core": 0.795,
+      "neff_ratio_vs_null": 0.763,
+      "horizon_profile": {
+        "parent_p90": 1.407,
+        "parent_p99": 2.108,
+        "child_mean": 0.935,
+        "jump_over_p90": 0.664,
+        "outer_cliff_ratio": 0.393,
+        "parent_skew": 0.042,
+        "parent_excess_kurt": -1.03,
+        "t_peak_parent": 0.692,
+        "t_peak_child": 1.475,
+        "t_valley": 1.475,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.0882,
+        "child_past_parent_p90_frac": 0.3908
+      }
+    },
+    {
+      "parent": "breakbeat",
+      "child": "drum-and-bass",
+      "pair": "breakbeat -> drum-and-bass",
+      "parent_n_tracks": 999,
+      "parent_total_unique_artists": 94,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 26,
+        "n_eff": 16.38,
+        "hhi": 0.0846,
+        "top1_share": 0.18,
+        "top3_share": 0.4,
+        "top_artists": [
+          [
+            "Noisia",
+            18
+          ],
+          [
+            "The Prodigy",
+            12
+          ],
+          [
+            "Bassnectar",
+            10
+          ],
+          [
+            "Deekline",
+            9
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 17,
+        "n_eff": 11.49,
+        "hhi": 0.1176,
+        "top1_share": 0.24,
+        "top3_share": 0.5,
+        "top_artists": [
+          [
+            "Noisia",
+            12
+          ],
+          [
+            "The Prodigy",
+            7
+          ],
+          [
+            "Bassnectar",
+            6
+          ],
+          [
+            "The Chemical Brothers",
+            5
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 39,
+        "n_eff": 26.63,
+        "hhi": 0.0548,
+        "top1_share": 0.13,
+        "top3_share": 0.33,
+        "top_artists": [
+          [
+            "The Chemical Brothers",
+            13
+          ],
+          [
+            "Stanton Warriors",
+            11
+          ],
+          [
+            "The Prodigy",
+            9
+          ],
+          [
+            "Freestylers",
+            7
+          ]
+        ]
+      },
+      "random_null_neff": 29.97,
+      "random_null_top1": 0.0982,
+      "neff_ratio_vs_core": 0.615,
+      "neff_ratio_vs_null": 0.547,
+      "horizon_profile": {
+        "parent_p90": 1.22,
+        "parent_p99": 2.181,
+        "child_mean": 1.206,
+        "jump_over_p90": 0.989,
+        "outer_cliff_ratio": 0.77,
+        "parent_skew": 0.251,
+        "parent_excess_kurt": -0.303,
+        "t_peak_parent": -0.28,
+        "t_peak_child": 1.825,
+        "t_valley": 1.825,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.03,
+        "child_past_parent_p90_frac": 0.5753
+      }
+    },
+    {
+      "parent": "synth-pop",
+      "child": "industrial",
+      "pair": "synth-pop -> industrial",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 182,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 38,
+        "n_eff": 26.81,
+        "hhi": 0.0516,
+        "top1_share": 0.12,
+        "top3_share": 0.31,
+        "top_artists": [
+          [
+            "Tove Lo",
+            12
+          ],
+          [
+            "CHVRCHES",
+            10
+          ],
+          [
+            "Kite",
+            9
+          ],
+          [
+            "Duran Duran",
+            6
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 25,
+        "n_eff": 18.87,
+        "hhi": 0.0728,
+        "top1_share": 0.18,
+        "top3_share": 0.36,
+        "top_artists": [
+          [
+            "Kite",
+            9
+          ],
+          [
+            "CHVRCHES",
+            6
+          ],
+          [
+            "Indochine",
+            3
+          ],
+          [
+            "Priest",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 50,
+        "n_eff": 36.94,
+        "hhi": 0.0386,
+        "top1_share": 0.12,
+        "top3_share": 0.24,
+        "top_artists": [
+          [
+            "Tubeway Army",
+            12
+          ],
+          [
+            "Pet Shop Boys",
+            7
+          ],
+          [
+            "Eurythmics",
+            5
+          ],
+          [
+            "Tove Lo",
+            5
+          ]
+        ]
+      },
+      "random_null_neff": 52.94,
+      "random_null_top1": 0.0754,
+      "neff_ratio_vs_core": 0.726,
+      "neff_ratio_vs_null": 0.506,
+      "horizon_profile": {
+        "parent_p90": 1.119,
+        "parent_p99": 1.942,
+        "child_mean": 1.257,
+        "jump_over_p90": 1.123,
+        "outer_cliff_ratio": 0.738,
+        "parent_skew": 0.128,
+        "parent_excess_kurt": -0.121,
+        "t_peak_parent": 0.106,
+        "t_peak_child": 1.22,
+        "t_valley": 0.106,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.455,
+        "child_past_parent_p90_frac": 0.57
+      }
+    },
+    {
+      "parent": "reggae",
+      "child": "dub",
+      "pair": "reggae -> dub",
+      "parent_n_tracks": 1000,
+      "parent_total_unique_artists": 171,
+      "bulge_top10": {
+        "n_tracks": 100,
+        "n_unique": 44,
+        "n_eff": 30.3,
+        "hhi": 0.0464,
+        "top1_share": 0.1,
+        "top3_share": 0.27,
+        "top_artists": [
+          [
+            "J Balvin",
+            10
+          ],
+          [
+            "MORADA",
+            9
+          ],
+          [
+            "Bad Bunny",
+            8
+          ],
+          [
+            "Jhayco",
+            8
+          ]
+        ]
+      },
+      "bulge_top5": {
+        "n_tracks": 50,
+        "n_unique": 23,
+        "n_eff": 16.56,
+        "hhi": 0.0824,
+        "top1_share": 0.18,
+        "top3_share": 0.4,
+        "top_artists": [
+          [
+            "MORADA",
+            9
+          ],
+          [
+            "J Balvin",
+            7
+          ],
+          [
+            "KAROL G",
+            4
+          ],
+          [
+            "Wisin & Yandel",
+            4
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 100,
+        "n_unique": 37,
+        "n_eff": 24.15,
+        "hhi": 0.0606,
+        "top1_share": 0.15,
+        "top3_share": 0.34,
+        "top_artists": [
+          [
+            "Jhayco",
+            15
+          ],
+          [
+            "Alejo",
+            10
+          ],
+          [
+            "Justin Quiles",
+            9
+          ],
+          [
+            "Don Omar",
+            7
+          ]
+        ]
+      },
+      "random_null_neff": 36.13,
+      "random_null_top1": 0.0995,
+      "neff_ratio_vs_core": 1.255,
+      "neff_ratio_vs_null": 0.839,
+      "horizon_profile": {
+        "parent_p90": 0.963,
+        "parent_p99": 1.963,
+        "child_mean": 1.475,
+        "jump_over_p90": 1.532,
+        "outer_cliff_ratio": 0.919,
+        "parent_skew": 0.661,
+        "parent_excess_kurt": 0.478,
+        "t_peak_parent": -0.375,
+        "t_peak_child": 2.276,
+        "t_valley": 2.276,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.006,
+        "child_past_parent_p90_frac": 0.6857
+      }
+    }
+  ],
+  "spotify_52_shoulders_summary": {
+    "n_total": 52,
+    "n_living": 34,
+    "n_dying": 18,
+    "living_lone_artist": 0,
+    "dying_lone_artist": 0,
+    "metrics": {
+      "n_eff": {
+        "label": "Effective Artists N_eff",
+        "living_mean": 39.09,
+        "dying_mean": 44.4494,
+        "auc": 0.4771,
+        "p_value": 0.7951234241137835
+      },
+      "n_unique": {
+        "label": "Unique Artists Count",
+        "living_mean": 59.3824,
+        "dying_mean": 63.6667,
+        "auc": 0.46,
+        "p_value": 0.6442026064602981
+      },
+      "neff_vs_null": {
+        "label": "Size-Norm N_eff / Null",
+        "living_mean": 0.7386,
+        "dying_mean": 0.7418,
+        "auc": 0.482,
+        "p_value": 0.8399442927536475
+      },
+      "top1_share": {
+        "label": "Top-1 Artist Share",
+        "living_mean": 0.1289,
+        "dying_mean": 0.1337,
+        "auc": 0.4926,
+        "p_value": 0.9386721141337282
+      },
+      "hhi": {
+        "label": "Herfindahl Index (HHI)",
+        "living_mean": 0.0493,
+        "dying_mean": 0.0537,
+        "auc": 0.5204,
+        "p_value": 0.8174570972540386
+      }
+    }
+  },
+  "symbolic_56d_3_domains": [
+    {
+      "title": "Classical (Canon -> Debussy/Wagner/Sibelius)",
+      "domain": "Classical",
+      "base_n": 272,
+      "base_unique_artists": 7,
+      "innov_n": 28,
+      "innov_unique_artists": 3,
+      "bulge_top15": {
+        "n_tracks": 41,
+        "n_unique": 4,
+        "n_eff": 3.39,
+        "hhi": 0.3302,
+        "top1_share": 0.4634,
+        "top3_share": 0.9268,
+        "top_artists": [
+          [
+            "Chopin",
+            19
+          ],
+          [
+            "Brahms",
+            11
+          ],
+          [
+            "Beethoven",
+            8
+          ],
+          [
+            "Tchaikovsky",
+            3
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 41,
+        "n_unique": 7,
+        "n_eff": 4.88,
+        "hhi": 0.2683,
+        "top1_share": 0.439,
+        "top3_share": 0.7805,
+        "top_artists": [
+          [
+            "Mozart",
+            18
+          ],
+          [
+            "Beethoven",
+            9
+          ],
+          [
+            "Vivaldi",
+            5
+          ],
+          [
+            "Chopin",
+            3
+          ]
+        ]
+      },
+      "random_null_neff": 6.34,
+      "neff_ratio_vs_core": 0.695,
+      "innov_diversity": {
+        "n_tracks": 28,
+        "n_unique": 3,
+        "n_eff": 2.53,
+        "hhi": 0.4515,
+        "top1_share": 0.6071,
+        "top3_share": 1.0,
+        "top_artists": [
+          [
+            "Debussy",
+            17
+          ],
+          [
+            "Sibelius",
+            7
+          ],
+          [
+            "Wagner",
+            4
+          ]
+        ]
+      },
+      "horizon_profile": {
+        "parent_p90": 2.504,
+        "parent_p99": 4.189,
+        "child_mean": 3.038,
+        "jump_over_p90": 1.213,
+        "outer_cliff_ratio": 0.721,
+        "parent_skew": 0.186,
+        "parent_excess_kurt": -0.282,
+        "t_peak_parent": 0.241,
+        "t_peak_child": 2.537,
+        "t_valley": 2.537,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.0956,
+        "child_past_parent_p90_frac": 0.5357
+      }
+    },
+    {
+      "title": "Weimar Jazz (Trad/Swing/Cool -> Bebop/Postbop/Free)",
+      "domain": "Jazz",
+      "base_n": 152,
+      "base_unique_artists": 31,
+      "innov_n": 284,
+      "innov_unique_artists": 47,
+      "bulge_top15": {
+        "n_tracks": 23,
+        "n_unique": 10,
+        "n_eff": 8.67,
+        "hhi": 0.1304,
+        "top1_share": 0.2174,
+        "top3_share": 0.5217,
+        "top_artists": [
+          [
+            "Art Pepper",
+            5
+          ],
+          [
+            "Lee Konitz",
+            4
+          ],
+          [
+            "Stan Getz",
+            3
+          ],
+          [
+            "Roy Eldridge",
+            2
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 23,
+        "n_unique": 11,
+        "n_eff": 9.81,
+        "hhi": 0.1115,
+        "top1_share": 0.1739,
+        "top3_share": 0.4348,
+        "top_artists": [
+          [
+            "Gerry Mulligan",
+            4
+          ],
+          [
+            "Paul Desmond",
+            3
+          ],
+          [
+            "Don Byas",
+            3
+          ],
+          [
+            "Coleman Hawkins",
+            3
+          ]
+        ]
+      },
+      "random_null_neff": 14.62,
+      "neff_ratio_vs_core": 0.884,
+      "innov_diversity": {
+        "n_tracks": 284,
+        "n_unique": 47,
+        "n_eff": 38.18,
+        "hhi": 0.0307,
+        "top1_share": 0.0704,
+        "top3_share": 0.1831,
+        "top_artists": [
+          [
+            "John Coltrane",
+            20
+          ],
+          [
+            "Charlie Parker",
+            17
+          ],
+          [
+            "Miles Davis",
+            15
+          ],
+          [
+            "David Liebman",
+            11
+          ]
+        ]
+      },
+      "horizon_profile": {
+        "parent_p90": 2.692,
+        "parent_p99": 3.718,
+        "child_mean": 3.209,
+        "jump_over_p90": 1.192,
+        "outer_cliff_ratio": 0.325,
+        "parent_skew": -0.495,
+        "parent_excess_kurt": -0.116,
+        "t_peak_parent": -0.671,
+        "t_peak_child": 3.737,
+        "t_valley": -0.671,
+        "valley_moat_depth": 0.0,
+        "parent_past_valley_frac": 0.6118,
+        "child_past_parent_p90_frac": 0.6197
+      }
+    },
+    {
+      "title": "Rock -> Metal (Blues/Classic -> Heavy/Thrash Metal)",
+      "domain": "RockMetal",
+      "base_n": 59,
+      "base_unique_artists": 6,
+      "innov_n": 81,
+      "innov_unique_artists": 8,
+      "bulge_top15": {
+        "n_tracks": 10,
+        "n_unique": 4,
+        "n_eff": 3.6,
+        "hhi": 0.3,
+        "top1_share": 0.4,
+        "top3_share": 0.9,
+        "top_artists": [
+          [
+            "Bob_Marley",
+            4
+          ],
+          [
+            "Mark_Knopfler",
+            3
+          ],
+          [
+            "Eric_Clapton",
+            2
+          ],
+          [
+            "Gary_Moore",
+            1
+          ]
+        ]
+      },
+      "spatial_core_matched": {
+        "n_tracks": 10,
+        "n_unique": 4,
+        "n_eff": 3.39,
+        "hhi": 0.34,
+        "top1_share": 0.5,
+        "top3_share": 0.9,
+        "top_artists": [
+          [
+            "Eric_Clapton",
+            5
+          ],
+          [
+            "BB_King",
+            2
+          ],
+          [
+            "Bob_Marley",
+            2
+          ],
+          [
+            "Carlos_Santana",
+            1
+          ]
+        ]
+      },
+      "random_null_neff": 4.28,
+      "neff_ratio_vs_core": 1.062,
+      "innov_diversity": {
+        "n_tracks": 81,
+        "n_unique": 8,
+        "n_eff": 6.68,
+        "hhi": 0.1605,
+        "top1_share": 0.2099,
+        "top3_share": 0.5556,
+        "top_artists": [
+          [
+            "Randy_Rhoads_Ozzy",
+            17
+          ],
+          [
+            "Alexi_Laiho_COB",
+            14
+          ],
+          [
+            "Kirk_Hammett",
+            14
+          ],
+          [
+            "Eddie_Van_Halen",
+            13
+          ]
+        ]
+      },
+      "horizon_profile": {
+        "parent_p90": 1.46,
+        "parent_p99": 3.609,
+        "child_mean": 3.762,
+        "jump_over_p90": 2.577,
+        "outer_cliff_ratio": 1.42,
+        "parent_skew": 0.498,
+        "parent_excess_kurt": 1.882,
+        "t_peak_parent": 0.263,
+        "t_peak_child": 3.567,
+        "t_valley": 2.164,
+        "valley_moat_depth": 0.078,
+        "parent_past_valley_frac": 0.0678,
+        "child_past_parent_p90_frac": 0.8889
+      }
+    }
+  ],
+  "san_visionary_api_stress_test": {
+    "blues_clean_strength": 25.202,
+    "blues_clean_cos_distract": 0.451,
+    "blues_3outlier_strength": 37.821,
+    "blues_3outlier_cos_distract": 0.798,
+    "slab_horizon": 2.129,
+    "tube_horizon": 0.403,
+    "slab_inflation_ratio": 5.276
+  },
+  "elapsed_sec": 49.21,
+  "figure_path": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage23_horizon_bulges_and_api_audit/stage23_held_horizon_multi_artist_bulges.png"
+}
