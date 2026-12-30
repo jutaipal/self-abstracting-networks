@@ -658,17 +658,18 @@ def project_manifold_preserving(
     compress_along_u: float = 0.0,
     visionary_dir: Optional[np.ndarray] = None,
     visionary_radius: float = 0.0,
+    manifold_cov: Optional[np.ndarray] = None,
 ) -> np.ndarray:
-    """Orthogonal-Complement & Controlled-Pareto Projection + Orthogonal Visionary Escape:
+    """Orthogonal-Complement & Controlled-Pareto Projection + Riemannian Σ⁻¹ Visionary Escape:
       1. Mean shift along unit domain-specific direction `u` toward interior target `mu_target`:
            `delta_u = lam * (u^T (mu_target - mean(Z_host))) * u`
-      2. Controlled Pareto compression `gamma = clip(compress_along_u, 0, 0.35)` ONLY along `u`
-         (matching the empirical ~18-25% real-hit manifold compression without ever crushing the
-         `(p-1)`-D orthogonal complement `Z_perp` to Rank-1!).
-      3. Optional 90-degree Orthogonal Visionary Escape (`v_vis_orth ⊥ u`, Stage 12/29 law):
-         Gram-Schmidt removes any `u` component so we NEVER invert `-u` into 180-deg caricature,
-         stepping outward by `visionary_radius` along `v_vis_orth` to escape mainstream density
-         while keeping the hit hook intact!
+      2. Controlled Pareto compression `gamma = clip(compress_along_u, 0, 0.35)` ONLY along `u`.
+      3. Optional Visionary Escape (`visionary_dir`, `visionary_radius`):
+         - If `manifold_cov` (empirical manifold covariance Σ) is provided, uses the **Riemannian
+           Σ⁻¹-conjugate natural direction** `v_riem ∝ Σ v - ((u^T Σ v) / (u^T Σ u)) Σ u`!
+           This strictly preserves the hit coordinate (`u^T v_riem == 0`) WHILE minimizing
+           Mahalanobis off-manifold stress `v^T Σ⁻¹ v` across non-orthogonal coupled features!
+         - Otherwise falls back to Euclidean Gram-Schmidt `v - (u^T v) u`.
     When `compress_along_u == 0.0` and `visionary_radius == 0.0`, this reduces to exact
     covariance/eigenvalue/curvature isometry (`Cov(Z_new) == Cov(Z_host)`)."""
     Z = np.asarray(Z_host, dtype=np.float64)
@@ -680,22 +681,25 @@ def project_manifold_preserving(
 
     mean_host = np.mean(Z, axis=0)
     Zc = Z - mean_host[None, :]
-    # Decompose centered trajectory into 1D `u` component and (p-1)-D orthogonal shape `Zc_perp`
     proj_u = (Zc @ u)[:, None] * u[None, :]
     Zc_perp = Zc - proj_u
-    # Controlled gentle compression along `u` ONLY; orthogonal shape 100% preserved!
     Z_new = mean_host[None, :] + Zc_perp + (1.0 - lam * gamma) * proj_u
     delta_scalar = float(np.dot(u, mu_t - mean_host))
     Z_new = Z_new + (lam * delta_scalar) * u[None, :]
 
-    # 90-degree Orthogonal Visionary Escape (Gram-Schmidt against `u` -> strictly perpendicular!)
     if visionary_dir is not None and abs(float(visionary_radius)) > 1e-12:
         v = np.asarray(visionary_dir, dtype=np.float64).ravel()
-        v_orth = v - float(np.dot(v, u)) * u
+        if manifold_cov is not None:
+            Sigma = np.asarray(manifold_cov, dtype=np.float64)
+            g_nat = Sigma @ v
+            sig_u = Sigma @ u
+            denom = float(np.dot(u, sig_u))
+            v_orth = g_nat - (float(np.dot(u, g_nat)) / max(denom, 1e-12)) * sig_u
+        else:
+            v_orth = v - float(np.dot(v, u)) * u
         v_norm = float(np.linalg.norm(v_orth))
         if v_norm > 1e-12:
             v_hat = v_orth / v_norm
-            # Add visionary mean escape + slight non-uniform expansion along v_hat (countering hit compression!)
             t_arc = np.sin(np.linspace(0.0, 2.0 * math.pi, Z.shape[0]))
             Z_new = Z_new + float(visionary_radius) * (0.85 + 0.25 * t_arc)[:, None] * v_hat[None, :]
     return Z_new

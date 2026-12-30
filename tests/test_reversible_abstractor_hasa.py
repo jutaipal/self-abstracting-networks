@@ -112,3 +112,24 @@ def test_pareto_compression_and_orthogonal_visionary_escape():
     assert abs(float(np.mean(Z_esc @ u_hat)) - float(np.mean(Z_par @ u_hat))) < 1e-9
     assert float(np.linalg.norm(np.mean(Z_esc, axis=0) - np.mean(Z_par, axis=0))) > 1.4
     assert not audit_trajectory_manifold(Z_esc, ref_mu=np.zeros(8), ref_sd=np.ones(8)).collapsed
+
+
+def test_riemannian_sigma_inv_reduces_mahalanobis_stress():
+    import numpy as np
+    from san.hasa import project_manifold_preserving
+    rng = np.random.default_rng(11)
+    A = rng.normal(0, 1, (8, 8))
+    cov = A @ A.T + 0.3 * np.eye(8)
+    cov_inv = np.linalg.inv(cov)
+    u = np.array([1.0, -0.5, 0.3, 0.0, 0.2, 0.0, 0.4, -0.1])
+    u = u / np.linalg.norm(u)
+    v = np.array([0.2, 0.8, -0.6, 0.7, 0.1, -0.5, 0.2, 0.6])
+    Z0 = rng.normal(0, 0.5, (16, 8))
+    Z_euc = project_manifold_preserving(Z0, u, u * 1.2, strength=1.0, visionary_dir=v, visionary_radius=1.0)
+    Z_riem = project_manifold_preserving(Z0, u, u * 1.2, strength=1.0, visionary_dir=v, visionary_radius=1.0, manifold_cov=cov)
+    d_euc = np.mean(Z_euc, axis=0) - np.mean(Z0, axis=0)
+    d_riem = np.mean(Z_riem, axis=0) - np.mean(Z0, axis=0)
+    assert abs(float(np.dot(u, d_euc)) - float(np.dot(u, d_riem))) < 1e-9
+    p_euc = d_euc - np.dot(u, d_euc) * u
+    p_riem = d_riem - np.dot(u, d_riem) * u
+    assert float(p_riem @ cov_inv @ p_riem) < float(p_euc @ cov_inv @ p_euc)
