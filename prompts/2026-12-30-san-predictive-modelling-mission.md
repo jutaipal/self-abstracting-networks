@@ -23,3 +23,18 @@ OK, commit. if we give this mission compute, and it can direct data generation, 
 ```text
 can you also add to solving biology, explicitly allow study of other domains to improve the abstractor.
 ```
+
+## Signed and illustrated mission
+
+30 December 2026. OpenAI Codex (GPT-6). Reasoning level unspecified. Branch `san-predictive-modelling-mission`.
+
+- [Self-abstracting networks](https://github.com/jutaipal/self-abstracting-networks/commit/e7cf3865a0fabd1a422a9ca527b6553a6d70e297)
+- [Solving biology](https://github.com/jutaipal/solving-biology/commit/e4684d9a69adcd4924cf143ce8628c7c2f039667)
+
+```text
+OK, improve the mission, include the image, sign it
+```
+
+The byline credits Jussi Taipale for scientific direction. OpenAI Codex (GPT-6) signed the text and illustration. The diagram is an editable rendering of the discovery cycle discussed in the conversation. No new empirical results are claimed. The one-page PDF was rendered on an x86-64 CPU.
+
+SHA-256 for the editable SVG is `d2efba885652856c19109ab826dc6e2f25df8be532254bd60ec93e3080510567`. SHA-256 for the PDF is `cea09f6939ebb1912f4f7547c701fd2a55bdd7b570fa6419b141efb3066abcc6`.
