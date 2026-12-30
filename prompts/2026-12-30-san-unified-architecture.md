@@ -14,6 +14,7 @@
     - `d224ce1` (Add `autoseed_graph` v0.1.8 parity to `san.autoseed.LayerCakeAbstractor`; 62/62 tests green)
     - `929499e` (Add `san.visionary` stall-triggered sparse beyond-horizon escape solver: `PriorEffortField`, `VisionaryEscapeSolver`, `VisionaryDestructor`, `VisionaryDirectionProposer`, vMF/Langevin math + Warp-11 + Kraft Destructor; 22/22 tests green)
     - `044a22e` (Add light `lazy_on_stall` 4-stage Advice-Deviation Ladder, `VisionaryAdviser`, and `AdviceDeviationAdviser` in `san.visionary`; 25/25 tests green)
+    - `303f5e7` (Add `ReasoningHelperAdviser` with `jutaipal/reasoning_helper` F03-F47 operational audits + 2D `MaturityPolicy` in `san.advisers`; 29/29 tests green)
   - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
   - `jutaipal/autoseed_graph@main`: `60fd90d` (Release `v0.1.8`: Layer-Cake API parity across binary, Gaussian, and multiclass; 47/47 pytest + `check_dyadic.py` green)
 
@@ -232,3 +233,9 @@
 
 14. `2026-12-30T11:40:57Z`
 > OK, but keep the default light, as you correctly said earlier
+
+15. `2026-12-30T11:41:45Z`
+> and do the defaults change with the parameters indicating how far the model is? should visionary be on at very developed models? and backtracking? do we have that?
+
+16. `2026-12-30T11:42:04Z`
+> and can you add reasoning helper as advisor?
