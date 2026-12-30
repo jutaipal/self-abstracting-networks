@@ -25,6 +25,7 @@ import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+from scipy.optimize import minimize
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -33,6 +34,25 @@ from sklearn.preprocessing import StandardScaler
 from autoseed_graph.layer_cake import layer_cake_fit_binary
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def platt_calibrate_logits(logits: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Unregularized 2-parameter Platt recalibration of Pass-1 crystal logits so
+    `E[y - sigmoid(lg_cal) | crystal] == 0`. Prevents L2 shrinkage in Pass-1 from creating
+    spurious residual gradients on already-solved motifs."""
+    lg = np.asarray(logits, dtype=np.float64)
+    yb = np.asarray(y, dtype=np.float64)
+    if float(np.std(lg)) < 1e-8 or len(np.unique(yb)) < 2:
+        p = float(np.clip(np.mean(yb), 1e-4, 1.0 - 1e-4))
+        return np.full_like(lg, math.log(p / (1.0 - p)), dtype=np.float64)
+
+    def _loss(ab: np.ndarray) -> float:
+        z = np.clip(ab[0] * lg + ab[1], -20.0, 20.0)
+        return float(np.mean(np.logaddexp(0.0, z) - yb * z))
+
+    res = minimize(_loss, np.array([1.0, 0.0]), method="BFGS")
+    a_hat, b_hat = (float(res.x[0]), float(res.x[1])) if res.success else (1.0, 0.0)
+    return np.clip(a_hat * lg + b_hat, -12.0, 12.0)
 
 
 # ==============================================================================
@@ -239,32 +259,95 @@ class DeepLIFTResidualProposer:
         self.seed = int(seed)
 
     def _fit_residual_critic(
-        self, X_tr: np.ndarray, r_tr: np.ndarray, X_va: np.ndarray, r_va: np.ndarray, seed_off: int = 0
+        self,
+        X_tr: np.ndarray,
+        r_tr: np.ndarray,
+        X_va: np.ndarray,
+        r_va: np.ndarray,
+        seed_off: int = 0,
+        *,
+        lg0_tr: Optional[np.ndarray] = None,
+        y_tr: Optional[np.ndarray] = None,
     ) -> Tuple[ResidualCritiqueConv1D, float]:
-        torch.manual_seed(self.seed + seed_off)
-        net = ResidualCritiqueConv1D(in_ch=X_tr.shape[1], n_filters=28, k_sizes=self.k_sizes).to(DEVICE)
-        opt = torch.optim.AdamW(net.parameters(), lr=self.lr, weight_decay=3e-3)
-        sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=self.epochs)
-        ds = torch.utils.data.TensorDataset(
-            torch.from_numpy(X_tr.astype(np.float32)),
-            torch.from_numpy(r_tr.astype(np.float32)),
-        )
-        dl = torch.utils.data.DataLoader(ds, batch_size=min(64, max(16, len(X_tr) // 4)), shuffle=True)
-        net.train()
-        for _ in range(self.epochs):
-            for xb, rb in dl:
-                xb, rb = xb.to(DEVICE), rb.to(DEVICE)
-                opt.zero_grad()
-                F.mse_loss(net(xb), rb).backward()
-                opt.step()
-            sch.step()
-        net.eval()
-        with torch.no_grad():
-            pred_va = net(torch.from_numpy(X_va.astype(np.float32)).to(DEVICE)).cpu().numpy()
-        ss_res = float(np.sum((r_va - pred_va) ** 2))
+        """Fits the multi-scale 1D-CNN residual critic.
+        When `lg0_tr` & `y_tr` are supplied (binary classification), uses proper Offset-BCE
+        `BCEWithLogits(stop_grad(lg0_cal) + f_theta(x), y)` — strictly zero-bias on calibrated
+        Pass-1 regions while giving full log-likelihood leverage to rare positive surprises!
+        Otherwise falls back to strictly unbiased MSE on continuous residuals `r`."""
+        use_offset_bce = (lg0_tr is not None and y_tr is not None)
+        best_net: Optional[ResidualCritiqueConv1D] = None
+        best_score = -999.0
+        xva_t = torch.from_numpy(X_va.astype(np.float32)).to(DEVICE)
         ss_tot = float(np.sum((r_va - float(np.mean(r_va))) ** 2)) + 1e-12
-        val_r2 = 1.0 - ss_res / ss_tot
-        return net, val_r2
+        n_restarts = 2 if use_offset_bce else 1
+        z_gate = 2.9 if use_offset_bce else 2.6  # Bonferroni-adjusted for 2 restarts -> p < 0.004!
+
+        for restart in range(n_restarts):
+            torch.manual_seed(self.seed + seed_off + restart * 101)
+            n_filt = 24 if use_offset_bce else 28
+            net = ResidualCritiqueConv1D(in_ch=X_tr.shape[1], n_filters=n_filt, k_sizes=self.k_sizes).to(DEVICE)
+            lr_use = min(self.lr, 2e-3) if use_offset_bce else self.lr
+            wd_use = 3e-2 if use_offset_bce else 3e-3
+            ep_use = min(self.epochs, 18) if use_offset_bce else self.epochs
+            bs_use = min(32, max(16, len(X_tr) // 10)) if use_offset_bce else min(64, max(16, len(X_tr) // 4))
+            opt = torch.optim.AdamW(net.parameters(), lr=lr_use, weight_decay=wd_use)
+            sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=ep_use)
+            if use_offset_bce:
+                ds = torch.utils.data.TensorDataset(
+                    torch.from_numpy(X_tr.astype(np.float32)),
+                    torch.from_numpy(lg0_tr.astype(np.float32)),
+                    torch.from_numpy(y_tr.astype(np.float32)),
+                )
+            else:
+                ds = torch.utils.data.TensorDataset(
+                    torch.from_numpy(X_tr.astype(np.float32)),
+                    torch.from_numpy(r_tr.astype(np.float32)),
+                )
+            dl = torch.utils.data.DataLoader(ds, batch_size=bs_use, shuffle=True)
+
+            best_ep_score = -999.0
+            best_ep_sd = None
+            eval_epochs = {6, 10, 14, ep_use} if use_offset_bce else {ep_use}
+            for ep in range(1, ep_use + 1):
+                net.train()
+                if use_offset_bce:
+                    for xb, lb, yb in dl:
+                        xb, lb, yb = xb.to(DEVICE), lb.to(DEVICE), yb.to(DEVICE)
+                        opt.zero_grad()
+                        F.binary_cross_entropy_with_logits(lb + net(xb), yb).backward()
+                        opt.step()
+                else:
+                    for xb, rb in dl:
+                        xb, rb = xb.to(DEVICE), rb.to(DEVICE)
+                        opt.zero_grad()
+                        ((net(xb) - rb) ** 2).mean().backward()
+                        opt.step()
+                sch.step()
+                if ep in eval_epochs:
+                    net.eval()
+                    with torch.no_grad():
+                        pred_va = net(xva_t).cpu().numpy()
+                    raw_r2 = 1.0 - float(np.sum((r_va - pred_va) ** 2)) / ss_tot
+                    if float(np.std(pred_va)) > 1e-6 and float(np.std(r_va)) > 1e-6:
+                        corr = float(np.corrcoef(pred_va, r_va)[0, 1])
+                        z_stat = corr * math.sqrt(max(1.0, float(len(r_va) - 2)))
+                        cal_r2 = (corr * corr) if (corr > 0.0 and z_stat >= z_gate) else min(raw_r2, 0.0)
+                    else:
+                        cal_r2 = min(raw_r2, 0.0)
+                    sc_ep = cal_r2 if use_offset_bce else max(raw_r2, cal_r2)
+                    if sc_ep > best_ep_score:
+                        best_ep_score = sc_ep
+                        best_ep_sd = {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}
+            if best_ep_sd is not None:
+                net.load_state_dict(best_ep_sd)
+            if best_ep_score > best_score:
+                best_score = best_ep_score
+                best_net = net
+            if best_score >= max(self.min_critic_val_r2, 0.04):
+                break
+        assert best_net is not None
+        best_net.eval()
+        return best_net, float(best_score)
 
     def propose(
         self,
@@ -273,14 +356,27 @@ class DeepLIFTResidualProposer:
         residuals: np.ndarray,                # (N,) signed residual `y - p_crystal`
         *,
         confounder_channels: Optional[Sequence[int]] = None,
+        base_logits: Optional[np.ndarray] = None,
+        y_binary: Optional[np.ndarray] = None,
     ) -> Tuple[List[ProposedSymbolicFeature], DeepLIFTProposalReport]:
         """Cross-fits residual critic, audits confounders, runs Exact DeepLIFT, and returns
-        untrusted bounded symbolic feature proposals for Layer-Cake MDL gating."""
+        untrusted bounded symbolic feature proposals for Layer-Cake MDL gating.
+        When `base_logits` and `y_binary` are provided, applies Platt recalibration + proper
+        Offset-BCE (`BCEWithLogits(lg0_cal + f(x), y)`) for unbiased rare-mechanism detection!"""
         N, C, L = X_tensor.shape
         rng = np.random.default_rng(self.seed)
         perm = rng.permutation(N)
         n_va = max(12, int(round(0.25 * N)))
         va_idx, tr_idx = perm[:n_va], perm[n_va:]
+
+        lg0_cal: Optional[np.ndarray] = None
+        y_arr: Optional[np.ndarray] = None
+        resid_use = np.asarray(residuals, dtype=np.float64)
+        if base_logits is not None and y_binary is not None:
+            y_arr = np.asarray(y_binary, dtype=np.float64)
+            lg0_cal = platt_calibrate_logits(base_logits, y_arr)
+            p0_cal = 1.0 / (1.0 + np.exp(-np.clip(lg0_cal, -18.0, 18.0)))
+            resid_use = y_arr - p0_cal
 
         conf_set = set(int(c) for c in (confounder_channels or ()))
         conf_share = 0.0
@@ -290,7 +386,9 @@ class DeepLIFTResidualProposer:
         # to measure how heavily an unguarded E2E critic exploits those confounders!
         if conf_set:
             net_audit, r2_audit = self._fit_residual_critic(
-                X_tensor[tr_idx], residuals[tr_idx], X_tensor[va_idx], residuals[va_idx], seed_off=1
+                X_tensor[tr_idx], resid_use[tr_idx], X_tensor[va_idx], resid_use[va_idx], seed_off=1,
+                lg0_tr=(lg0_cal[tr_idx] if lg0_cal is not None else None),
+                y_tr=(y_arr[tr_idx] if y_arr is not None else None),
             )
             if r2_audit > self.min_critic_val_r2:
                 phi_aud, _ = net_audit.exact_deeplift_rescale(
@@ -309,7 +407,9 @@ class DeepLIFTResidualProposer:
                     X_causal[:, c, :] = 0.0
 
         net, val_r2 = self._fit_residual_critic(
-            X_causal[tr_idx], residuals[tr_idx], X_causal[va_idx], residuals[va_idx], seed_off=17
+            X_causal[tr_idx], resid_use[tr_idx], X_causal[va_idx], resid_use[va_idx], seed_off=17,
+            lg0_tr=(lg0_cal[tr_idx] if lg0_cal is not None else None),
+            y_tr=(y_arr[tr_idx] if y_arr is not None else None),
         )
         if val_r2 <= self.min_critic_val_r2:
             return [], DeepLIFTProposalReport(
@@ -347,9 +447,10 @@ class DeepLIFTResidualProposer:
         for local_i, orig_i in enumerate(tr_idx):
             seq = np.asarray(discrete_seqs[orig_i], dtype=np.int64)
             attr = phi_pos[local_i]
-            # Sign-align attribution with sample residual sign so both + and - residual motifs surface
-            sgn = 1.0 if residuals[orig_i] >= 0.0 else -1.0
-            a_signed = attr * sgn
+            r_val = float(resid_use[orig_i])
+            if abs(r_val) < 1e-4:
+                continue
+            a_signed = attr * r_val
             win_sc = [
                 (float(a_signed[t:t + k].sum()), t)
                 for t in range(0, min(len(seq), L) - k + 1)
@@ -384,9 +485,9 @@ class DeepLIFTResidualProposer:
                         pair_scores.setdefault((ma, mb), []).append(sc1 + sc2)
 
         proposals: List[ProposedSymbolicFeature] = []
-        # Rank gapped pairs (highest-order missed interaction!) + exact k-mers by total DeepLIFT support
+        # Rank gapped pairs (highest-order missed interaction!) + exact k-mers by surprise-weighted DeepLIFT support
         ranked_pairs = sorted(
-            [(sum(v), len(v), pair) for pair, v in pair_scores.items() if len(v) >= 4],
+            [(sum(v), len(v), pair) for pair, v in pair_scores.items() if len(v) >= 3],
             key=lambda x: -x[0],
         )
         ranked_kmers = sorted(

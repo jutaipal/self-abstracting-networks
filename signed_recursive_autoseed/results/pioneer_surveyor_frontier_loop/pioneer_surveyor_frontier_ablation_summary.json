@@ -1,0 +1,30 @@
+{
+  "runtime_sec": 50.7,
+  "null_fp_promotions": 0,
+  "arms": {
+    "A_symbolic_only": {
+      "shifted_auc_mean": 0.8578,
+      "rare_mechanism_auc_mean": 0.505,
+      "rare_pair_discovered_reps": "0/4",
+      "mean_confounder_share": 0.0
+    },
+    "B_unguarded_pioneer": {
+      "shifted_auc_mean": 0.0004,
+      "rare_mechanism_auc_mean": 0.5,
+      "rare_pair_discovered_reps": "0/4",
+      "mean_confounder_share": 0.0
+    },
+    "C_guarded_passive": {
+      "shifted_auc_mean": 0.8833,
+      "rare_mechanism_auc_mean": 0.6263,
+      "rare_pair_discovered_reps": "1/4",
+      "mean_confounder_share": 0.7691
+    },
+    "D_full_3role_frontier": {
+      "shifted_auc_mean": 0.9342,
+      "rare_mechanism_auc_mean": 0.8689,
+      "rare_pair_discovered_reps": "3/4",
+      "mean_confounder_share": 0.7691
+    }
+  }
+}

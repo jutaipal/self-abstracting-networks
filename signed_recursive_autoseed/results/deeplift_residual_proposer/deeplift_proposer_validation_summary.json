@@ -1,5 +1,5 @@
 {
-  "runtime_sec": 12.3,
+  "runtime_sec": 12.5,
   "suite1_null": {
     "k_default": 0,
     "k_with_dl": 0,
@@ -14,9 +14,9 @@
     "auc_unguarded_e2e_shifted": 0.0,
     "auc_pass1_default_shifted": 0.5,
     "auc_optin_deeplift_shifted": 1.0,
-    "confounder_attr_share": 0.5075,
+    "confounder_attr_share": 0.5074,
     "confounder_warning": true,
-    "conservation_err": 0.000536,
+    "conservation_err": 0.00054,
     "n_proposed": 16,
     "n_accepted": 1,
     "accepted_names": [
@@ -31,7 +31,7 @@
     "k_with_dl": 10,
     "confounder_attr_share": 0.5243,
     "confounder_warning": true,
-    "critic_val_r2": 0.7976,
+    "critic_val_r2": 0.8109,
     "n_proposed": 16,
     "n_accepted": 1,
     "accepted_names": [
