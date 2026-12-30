@@ -172,7 +172,7 @@
   /* LOWER DECK: LEFT-HAND META WHEELS + 25-KEY WALNUT KEYBOARD */
   .lower-deck {
     display: grid;
-    grid-template-columns: 185px 1fr;
+    grid-template-columns: 245px 1fr;
     gap: 12px;
     align-items: stretch;
   }
@@ -190,8 +190,8 @@
   }
   .wheels-pair {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
     align-items: center;
     justify-items: center;
   }
@@ -293,7 +293,8 @@
         <button class="rbtn" onclick="loadPatch('switched_baroque')">Switched-On Baroque</button>
         <button class="rbtn" onclick="loadPatch('floyd_lead')">Floyd / Moog Lead</button>
         <button class="rbtn" onclick="loadPatch('altered_debussy')">Altered Debussy</button>
-        <button class="rbtn" onclick="loadPatch('raw_acid')">Raw Acid (No Guard)</button>
+        <button class="rbtn" onclick="loadPatch('raw_acid')">Raw Acid</button>
+        <button class="rbtn" onclick="loadPatch('total_sellout')">Total Sell-Out</button>
         <button class="rbtn red" id="btn-rec" onclick="toggleRecord()">● REC</button>
         <button class="rbtn" onclick="allNotesOff()">PANIC</button>
       </div>
@@ -360,24 +361,29 @@
       </div>
     </div>
 
-    <!-- LOWER DECK: LEFT-HAND META WHEELS + 25-KEY KEYBOARD -->
+    <!-- LOWER DECK: LEFT-HAND 3-DIAL BANK (HIT / SELL-OUT / EDGY) + 25-KEY KEYBOARD -->
     <div class="lower-deck">
       <div class="wheel-panel">
-        <div class="sec-hdr" style="margin:0;"><span>Left-Hand Meta Wheels</span></div>
+        <div class="sec-hdr" style="margin:0;"><span>Meta Dials (Hit · Sell-Out · Edgy)</span></div>
         <div class="wheels-pair">
           <div class="wheel-col">
-            <div class="wlbl">Pareto<br/>Compress</div>
-            <input type="range" class="vert-wheel" id="w-pareto" min="0" max="100" value="22" oninput="syncWheel('pareto',this.value)" />
-            <div class="wval" id="vw-pareto">22%</div>
+            <div class="wlbl" style="color:#10b981;">Hit<br/>Dial</div>
+            <input type="range" class="vert-wheel" style="accent-color:#10b981;" id="w-hit" min="0" max="100" value="72" oninput="syncWheel('hit',this.value)" />
+            <div class="wval" id="vw-hit">72%</div>
           </div>
           <div class="wheel-col">
-            <div class="wlbl">Σ⁻¹ Vis<br/>Escape</div>
-            <input type="range" class="vert-wheel" id="w-vis" min="0" max="100" value="35" oninput="syncWheel('vis',this.value)" />
-            <div class="wval" id="vw-vis">1.0σ</div>
+            <div class="wlbl" style="color:#f43f5e;">Sell-Out<br/>Dial</div>
+            <input type="range" class="vert-wheel" style="accent-color:#f43f5e;" id="w-sellout" min="0" max="100" value="15" oninput="syncWheel('sellout',this.value)" />
+            <div class="wval" id="vw-sellout">15%</div>
+          </div>
+          <div class="wheel-col">
+            <div class="wlbl" style="color:#38bdf8;">Edgy<br/>Dial</div>
+            <input type="range" class="vert-wheel" style="accent-color:#38bdf8;" id="w-edgy" min="0" max="100" value="42" oninput="syncWheel('edgy',this.value)" />
+            <div class="wval" id="vw-edgy">1.2σ</div>
           </div>
         </div>
         <div style="font-size:10px;color:#9aa3b2;text-align:center;">
-          Press keys <strong style="color:#f4efe6;">A–K</strong> or click keyboard · <strong style="color:#10b981;">Space</strong> = Meta-Conduct
+          Keys <strong style="color:#f4efe6;">A–K</strong> or click · <strong style="color:#10b981;">Space</strong> = Meta-Conduct
         </div>
       </div>
 
@@ -403,7 +409,7 @@ const M = {
   o1: 0.82, o2: 0.65, o3: 0.35, glide: 0.22, subOct: -12,
   alpha: 0.50, hit: 0.72, breath: 0.38, bpm: 116, scope: 2,
   cut: 0.56, res: 0.38, env: 0.62, dec: 0.54, guard: true, metric: 'riemannian',
-  pareto: 0.22, vis: 0.35,
+  sellout: 0.15, edgy: 0.42,
   conduct: false, recording: false,
   lastMidi: 64, userNotes: [64, 67, 71, 69, 64, 71],
   barIdx: 0, stepIdx: 0,
@@ -512,13 +518,13 @@ function triggerMoogNote(midi, durSec, vel, isAuto) {
   const subRatio = Math.pow(2, M.subOct / 12.0) * 1.003; // Classic warm Moog analog detune!
   o2.frequency.setValueAtTime(prevHz * subRatio, now); o2.frequency.exponentialRampToValueAtTime(hz * subRatio, now + glideSec);
 
-  const haloSemi = (!M.guard && M.vis > 0.50) ? 6 : (M.vis > 0.58 ? 7 : 12);
+  const haloSemi = (!M.guard && M.edgy > 0.50) ? 6 : (M.edgy > 0.58 ? 7 : 12);
   const haloRatio = Math.pow(2, haloSemi / 12.0);
   o3.frequency.setValueAtTime(prevHz * haloRatio, now); o3.frequency.exponentialRampToValueAtTime(hz * haloRatio, now + glideSec);
 
   const g1 = ctx.createGain(); g1.gain.value = 0.42 * M.o1;
   const g2 = ctx.createGain(); g2.gain.value = 0.42 * M.o2;
-  const g3 = ctx.createGain(); g3.gain.value = 0.24 * M.o3 * (0.5 + M.vis);
+  const g3 = ctx.createGain(); g3.gain.value = 0.24 * M.o3 * (0.5 + M.edgy);
 
   // Soft Moog mixer saturation -> TWO 12 dB/oct LPFs in series = 24 dB/oct Moog Ladder!
   const drive = ctx.createWaveShaper(); drive.curve = driveCurve;
@@ -570,21 +576,21 @@ function triggerBassAndPad(ch, stepSec) {
   if (!ctx) return;
   const now = ctx.currentTime;
   const sInBar = M.stepIdx % 8;
-  // Fat Moog Bass pulse (asymmetric 3+3+2 when Breath > 0.55!)
-  const hits = (M.breath > 0.55) ? [0, 3, 6] : [0, 2, 4, 6];
+  // Fat Moog Bass pulse (Sell-Out > 0.65 locks to commercial 4-on-the-floor 8th-note pump; high Edgy + Breath -> 3+3+2!)
+  const hits = (M.sellout > 0.65) ? [0, 1, 2, 3, 4, 5, 6, 7] : ((M.breath > 0.55 || M.edgy > 0.72) ? [0, 3, 6] : [0, 2, 4, 6]);
   if (hits.includes(sInBar)) {
     const ob = ctx.createOscillator(); ob.type = 'sawtooth'; ob.frequency.value = midiToHz(ch.root);
-    const fb = ctx.createBiquadFilter(); fb.type = 'lowpass'; fb.frequency.value = 340 + 420 * M.cut; fb.Q.value = 2.5;
+    const fb = ctx.createBiquadFilter(); fb.type = 'lowpass'; fb.frequency.value = 340 + 420 * M.cut + 220 * M.sellout; fb.Q.value = 2.5;
     const gb = ctx.createGain();
     gb.gain.setValueAtTime(0.0001, now); gb.gain.linearRampToValueAtTime(0.20, now + 0.01);
-    gb.gain.exponentialRampToValueAtTime(0.0001, now + stepSec * 1.45);
+    gb.gain.exponentialRampToValueAtTime(0.0001, now + stepSec * (M.sellout > 0.65 ? 0.85 : 1.45));
     ob.connect(fb); fb.connect(gb); gb.connect(comp);
     ob.start(now); ob.stop(now + stepSec * 1.5);
   }
   if (sInBar === 0) {
     ch.chord.forEach((cn, idx) => {
       const op = ctx.createOscillator(); op.type = 'triangle'; op.frequency.value = midiToHz(cn - 12);
-      const fp = ctx.createBiquadFilter(); fp.type = 'lowpass'; fp.frequency.value = 1200 + 1400 * M.vis;
+      const fp = ctx.createBiquadFilter(); fp.type = 'lowpass'; fp.frequency.value = 1200 + 1400 * M.edgy;
       const gp = ctx.createGain();
       gp.gain.setValueAtTime(0.0001, now); gp.gain.linearRampToValueAtTime(0.055, now + 0.08);
       gp.gain.exponentialRampToValueAtTime(0.0001, now + stepSec * 7.6);
@@ -595,8 +601,19 @@ function triggerBassAndPad(ch, stepSec) {
   }
 }
 
+const SELLOUT_4CHORD = [
+  { name: "Em (Pop)", root: 40, chord: [64, 67, 71], scale: [4, 6, 7, 9, 11, 0, 2], cof: "1.5" },
+  { name: "G (Pop)",  root: 43, chord: [67, 71, 74], scale: [4, 6, 7, 9, 11, 0, 2], cof: "1.5" },
+  { name: "C (Pop)",  root: 36, chord: [60, 64, 67], scale: [4, 6, 7, 9, 11, 0, 2], cof: "1.5" },
+  { name: "D (Pop)",  root: 38, chord: [62, 66, 69], scale: [4, 6, 7, 9, 11, 0, 2], cof: "1.5" },
+];
+
 function activeChord() {
-  const sc = SCOPES[M.scope];
+  // Sell-Out Dial > 0.65 pulls harmony straight into the 4-chord commercial centroid!
+  if (M.sellout > 0.65) return SELLOUT_4CHORD[M.barIdx % 4];
+  // Edgy Dial > 0.72 opens Scope into L3 Altered Debussy even if Scope was L2!
+  const scEff = (M.scope === 3 || (M.scope === 2 && M.edgy > 0.75)) ? 3 : M.scope;
+  const sc = SCOPES[scEff];
   return sc[M.barIdx % sc.length];
 }
 
@@ -608,12 +625,16 @@ function conductTick() {
   document.getElementById("chord-tag").textContent = `${ch.name} · CoF ${ch.cof}`;
   triggerBassAndPad(ch, stepSec);
 
-  // Meta-Conduct Note Generation driven by Kantorovich α, Hook Lock λ_hit, Pareto Wheel, & Σ⁻¹ Visionary Wheel!
-  const densityGate = (M.pareto > 0.65) ? [0, 1, 2, 5, 6] : [0, 2, 3, 5, 7];
-  if (densityGate.includes(sInBar) && Math.random() > M.breath * 0.42) {
-    const useAtlas = Math.random() < M.alpha;
+  // Meta-Conduct Note Generation driven by Hit Dial, Sell-Out Dial (1-bar stamp collapse!), and Edgy Dial (Σ⁻¹ escape!)
+  const densityGate = (M.sellout > 0.55) ? [0, 1, 2, 4, 5, 6] : [0, 2, 3, 5, 7];
+  if (densityGate.includes(sInBar) && (M.sellout > 0.65 || Math.random() > M.breath * 0.42)) {
+    const useAtlas = Math.random() < Math.min(1, M.alpha + 0.5 * M.sellout);
     let iv = 0;
-    if (useAtlas) {
+    if (M.sellout > 0.68) {
+      // Rank-1 Commercial Sell-Out Stamp: exact same 1-bar pop hook every single bar!
+      const popHook = [0, 0, 7, 0, 5, 3, 0, 0];
+      iv = popHook[sInBar];
+    } else if (useAtlas) {
       const motifIdx = (M.hit > 0.60) ? (M.barIdx % 2) : (M.barIdx % ATLAS_MOTIFS.length);
       iv = ATLAS_MOTIFS[motifIdx][sInBar % 3];
     } else if (M.userNotes.length >= 4) {
@@ -621,13 +642,12 @@ function conductTick() {
       iv = M.userNotes[L - 1 - (sInBar % 3)] - M.userNotes[L - 2 - (sInBar % 3)];
       iv = Math.max(-7, Math.min(7, iv));
     }
-    const octLift = (M.barIdx % 8 >= 4 && M.hit > 0.45) ? 12 : 0; // Chorus octave lift!
-    let noteM = ch.chord[sInBar % ch.chord.length] + (M.pareto > 0.72 ? 0 : iv) + octLift;
-    // Visionary Escape Wheel pushes range/modal color cleanly along Σ⁻¹!
-    if (M.vis > 0.62 && sInBar === 5) noteM += (M.guard ? 5 : 6);
+    const octLift = (M.barIdx % 8 >= 4 && M.hit > 0.45) ? 12 : 0;
+    let noteM = ch.chord[sInBar % ch.chord.length] + iv + octLift;
+    if (M.edgy > 0.58 && M.sellout < 0.55 && sInBar === 5) noteM += (M.guard ? 5 : 6);
     while (noteM < 52) noteM += 12;
     while (noteM > 84) noteM -= 12;
-    triggerMoogNote(noteM, stepSec * (0.85 + 0.9 * M.breath), 0.22, true);
+    triggerMoogNote(noteM, stepSec * (M.sellout > 0.65 ? 0.65 : (0.85 + 0.9 * M.breath)), 0.22, true);
   }
   M.stepIdx++;
   if (M.stepIdx % 8 === 0) M.barIdx++;
@@ -649,9 +669,8 @@ function syncKnob(k, raw) {
   // Σ⁻¹ Riemannian coupling between Hit Lock & Breath / Pareto!
   if (M.metric === 'riemannian' && k === 'hit') {
     M.breath = Math.max(0.10, Math.min(0.85, 0.72 - 0.48 * f));
-    M.pareto = Math.max(0.05, Math.min(0.45, 0.05 + 0.30 * f));
     document.getElementById("k-breath").value = Math.round(M.breath * 100);
-    document.getElementById("w-pareto").value = Math.round(M.pareto * 100);
+    document.getElementById("w-hit").value = Math.round(M.hit * 100);
   }
   renderReadouts();
 }
@@ -659,11 +678,27 @@ function syncKnob(k, raw) {
 function syncWheel(w, raw) {
   const f = Number(raw) / 100.0;
   M[w] = f;
-  if (M.metric === 'riemannian' && w === 'vis') {
-    M.cut = Math.max(0.25, Math.min(0.92, 0.40 + 0.48 * f));
-    M.dec = Math.max(0.25, Math.min(0.90, 0.38 + 0.45 * f));
-    document.getElementById("k-cut").value = Math.round(M.cut * 100);
-    document.getElementById("k-dec").value = Math.round(M.dec * 100);
+  if (w === 'hit') {
+    document.getElementById("k-hit").value = Math.round(f * 100);
+    if (M.metric === 'riemannian') {
+      M.breath = Math.max(0.10, Math.min(0.85, 0.72 - 0.48 * f));
+      document.getElementById("k-breath").value = Math.round(M.breath * 100);
+    }
+  } else if (w === 'sellout') {
+    // Cranking Sell-Out pulls toward commercial centroid (tighter alpha, higher hit, lower edgy/breath!)
+    if (M.metric === 'riemannian') {
+      M.edgy = Math.max(0.0, Math.min(1.0, M.edgy * (1.0 - 0.25 * f)));
+      M.alpha = Math.min(1.0, Math.max(M.alpha, 0.4 + 0.55 * f));
+      document.getElementById("w-edgy").value = Math.round(M.edgy * 100);
+      document.getElementById("k-alpha").value = Math.round(M.alpha * 100);
+    }
+  } else if (w === 'edgy') {
+    if (M.metric === 'riemannian') {
+      M.cut = Math.max(0.25, Math.min(0.92, 0.40 + 0.48 * f));
+      M.dec = Math.max(0.25, Math.min(0.90, 0.38 + 0.45 * f));
+      document.getElementById("k-cut").value = Math.round(M.cut * 100);
+      document.getElementById("k-dec").value = Math.round(M.dec * 100);
+    }
   }
   renderReadouts();
 }
@@ -682,8 +717,9 @@ function renderReadouts() {
   document.getElementById("v-res").textContent = Math.round(M.res * 100) + "%";
   document.getElementById("v-env").textContent = Math.round(M.env * 100) + "%";
   document.getElementById("v-dec").textContent = Math.round(M.dec * 100) + "%";
-  document.getElementById("vw-pareto").textContent = Math.round(M.pareto * 100) + "%";
-  document.getElementById("vw-vis").textContent = (M.vis * 2.8).toFixed(1) + "σ";
+  document.getElementById("vw-hit").textContent = Math.round(M.hit * 100) + "%";
+  document.getElementById("vw-sellout").textContent = Math.round(M.sellout * 100) + "%";
+  document.getElementById("vw-edgy").textContent = (M.edgy * 2.8).toFixed(1) + "σ";
   updateTelemetry();
 }
 
@@ -730,18 +766,20 @@ function allNotesOff() {
 function loadPatch(name) {
   initAudio();
   const P = {
-    sober_edgy:       { o1:0.86, o2:0.68, o3:0.30, glide:0.18, sub:-12, alpha:0.55, hit:0.78, breath:0.36, bpm:122, scope:2, cut:0.58, res:0.36, env:0.64, dec:0.50, guard:true,  met:'riemannian', pareto:0.24, vis:0.38 },
-    switched_baroque: { o1:0.78, o2:0.45, o3:0.55, glide:0.04, sub:12,  alpha:0.90, hit:0.62, breath:0.22, bpm:114, scope:2, cut:0.72, res:0.28, env:0.74, dec:0.34, guard:true,  met:'riemannian', pareto:0.14, vis:0.20 },
-    floyd_lead:       { o1:0.85, o2:0.75, o3:0.42, glide:0.48, sub:-12, alpha:0.30, hit:0.68, breath:0.66, bpm:84,  scope:2, cut:0.46, res:0.52, env:0.58, dec:0.78, guard:true,  met:'riemannian', pareto:0.18, vis:0.50 },
-    altered_debussy:  { o1:0.62, o2:0.50, o3:0.72, glide:0.35, sub:0,   alpha:0.50, hit:0.60, breath:0.64, bpm:108, scope:3, cut:0.64, res:0.44, env:0.52, dec:0.82, guard:true,  met:'riemannian', pareto:0.15, vis:0.88 },
-    raw_acid:         { o1:0.95, o2:0.80, o3:0.60, glide:0.28, sub:-12, alpha:0.75, hit:0.85, breath:0.28, bpm:128, scope:3, cut:0.40, res:0.84, env:0.88, dec:0.38, guard:false, met:'euclidean',  pareto:0.40, vis:0.92 },
+    sober_edgy:       { o1:0.86, o2:0.68, o3:0.30, glide:0.18, sub:-12, alpha:0.55, hit:0.78, breath:0.36, bpm:122, scope:2, cut:0.58, res:0.36, env:0.64, dec:0.50, guard:true,  met:'riemannian', sellout:0.15, edgy:0.45 },
+    switched_baroque: { o1:0.78, o2:0.45, o3:0.55, glide:0.04, sub:12,  alpha:0.90, hit:0.62, breath:0.22, bpm:114, scope:2, cut:0.72, res:0.28, env:0.74, dec:0.34, guard:true,  met:'riemannian', sellout:0.08, edgy:0.25 },
+    floyd_lead:       { o1:0.85, o2:0.75, o3:0.42, glide:0.48, sub:-12, alpha:0.30, hit:0.68, breath:0.66, bpm:84,  scope:2, cut:0.46, res:0.52, env:0.58, dec:0.78, guard:true,  met:'riemannian', sellout:0.10, edgy:0.55 },
+    altered_debussy:  { o1:0.62, o2:0.50, o3:0.72, glide:0.35, sub:0,   alpha:0.50, hit:0.60, breath:0.64, bpm:108, scope:3, cut:0.64, res:0.44, env:0.52, dec:0.82, guard:true,  met:'riemannian', sellout:0.00, edgy:0.92 },
+    raw_acid:         { o1:0.95, o2:0.80, o3:0.60, glide:0.28, sub:-12, alpha:0.75, hit:0.85, breath:0.28, bpm:128, scope:3, cut:0.40, res:0.84, env:0.88, dec:0.38, guard:false, met:'euclidean',  sellout:0.12, edgy:0.95 },
+    total_sellout:    { o1:0.90, o2:0.82, o3:0.15, glide:0.08, sub:-12, alpha:1.00, hit:0.95, breath:0.10, bpm:124, scope:2, cut:0.74, res:0.24, env:0.70, dec:0.28, guard:true,  met:'riemannian', sellout:0.96, edgy:0.02 },
   }[name];
-  Object.assign(M, { o1:P.o1, o2:P.o2, o3:P.o3, glide:P.glide, alpha:P.alpha, hit:P.hit, breath:P.breath, bpm:P.bpm, cut:P.cut, res:P.res, env:P.env, dec:P.dec, pareto:P.pareto, vis:P.vis });
+  Object.assign(M, { o1:P.o1, o2:P.o2, o3:P.o3, glide:P.glide, alpha:P.alpha, hit:P.hit, breath:P.breath, bpm:P.bpm, cut:P.cut, res:P.res, env:P.env, dec:P.dec, sellout:P.sellout, edgy:P.edgy });
   setSubOct(P.sub); setScope(P.scope); setGuard(P.guard); setMetric(P.met);
   ["o1","o2","o3","glide","alpha","hit","breath","cut","res","env","dec"].forEach(k => document.getElementById("k-"+k).value = Math.round(M[k]*100));
   document.getElementById("k-bpm").value = M.bpm;
-  document.getElementById("w-pareto").value = Math.round(M.pareto*100);
-  document.getElementById("w-vis").value = Math.round(M.vis*100);
+  document.getElementById("w-hit").value = Math.round(M.hit*100);
+  document.getElementById("w-sellout").value = Math.round(M.sellout*100);
+  document.getElementById("w-edgy").value = Math.round(M.edgy*100);
   M.conduct = true;
   document.getElementById("btn-conduct").textContent = "■ META-CONDUCT: ON";
   document.getElementById("btn-conduct").classList.add("on");
@@ -766,9 +804,9 @@ function toggleRecord() {
 }
 
 function updateTelemetry() {
-  const dEff = (2.61 - 0.95 * M.pareto + 0.72 * M.vis + 0.22 * M.breath).toFixed(2);
-  const pHit = Math.min(0.98, Math.max(0.08, 0.22 + 0.72 * M.hit + 0.14 * M.pareto - (M.guard ? 0 : 0.30) - (M.scope === 3 ? 0.12 : 0))).toFixed(2);
-  const stress = (M.metric === 'riemannian' ? ATLAS.stress_riem : ATLAS.stress_euc) * (0.60 + 0.85 * M.vis) * (M.guard ? 1.0 : 1.55);
+  const dEff = Math.max(1.00, 2.61 - 1.48 * M.sellout - 0.25 * M.hit + 0.78 * M.edgy + 0.22 * M.breath).toFixed(2);
+  const pHit = Math.min(0.99, Math.max(0.08, 0.18 + 0.68 * M.hit + 0.22 * M.sellout - (M.guard ? 0 : 0.30) - (M.scope === 3 ? 0.12 : 0))).toFixed(2);
+  const stress = (M.metric === 'riemannian' ? ATLAS.stress_riem : ATLAS.stress_euc) * (0.58 + 0.85 * M.edgy) * (M.guard ? 1.0 : 1.55);
   document.getElementById("t-deff").textContent = dEff + "D";
   document.getElementById("t-phit").textContent = pHit;
   document.getElementById("t-stress").textContent = stress.toFixed(2);
@@ -864,8 +902,8 @@ function drawScope() {
   }
   sg.globalAlpha = 1.0;
   // Live MetaMoog Operating Point on the 247-song manifold!
-  const mx = (0.18 + 0.68 * M.hit + 0.10 * M.pareto) * W;
-  const my = H - (0.16 + 0.72 * M.vis) * H;
+  const mx = (0.16 + 0.56 * M.hit + 0.24 * M.sellout) * W;
+  const my = H - (0.14 + 0.74 * M.edgy * (1.0 - 0.45 * M.sellout)) * H;
   sg.strokeStyle = M.guard ? "#38bdf8" : "#ef4444";
   sg.lineWidth = 2;
   sg.beginPath(); sg.arc(mx, my, 6 * window.devicePixelRatio, 0, Math.PI * 2); sg.stroke();
