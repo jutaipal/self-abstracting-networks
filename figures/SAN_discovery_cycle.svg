@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="660" viewBox="0 0 600 660" role="img" aria-labelledby="title desc">
+  <title id="title">The scientific discovery cycle</title>
+  <desc id="desc">Scientific objectives guide the director. It commissions competing models and experiments to distinguish them. Independent checks produce knowledge and counterexamples that inform the next decision.</desc>
+  <metadata>Illustration by OpenAI Codex (GPT-6). Scientific direction by Jussi Taipale.</metadata>
+  <rect width="600" height="660" fill="#FFFFFF"/>
+  <g fill="none" stroke="#222222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M279 99 V137 M272 128 L279 137 L286 128"/>
+    <path d="M279 230 V250 H139 V273 M132 264 L139 273 L146 264"/>
+    <path d="M279 250 H419 V273 M412 264 L419 273 L426 264"/>
+    <path d="M139 382 V404 H419 V382 M279 404 V427 M272 418 L279 427 L286 418"/>
+    <path d="M279 519 V557 M272 548 L279 557 L286 548"/>
+    <path d="M550 605 H583 V185 H555 M564 178 L555 185 L564 192"/>
+  </g>
+  <g stroke-width="2" fill="#EFF3F9" stroke="#526F97">
+    <rect x="9" y="10" width="540" height="89" rx="8"/>
+    <rect x="9" y="141" width="540" height="89" rx="8"/>
+    <rect x="9" y="561" width="540" height="89" rx="8"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="9" y="277" width="260" height="105" rx="8" fill="#E7F4F1" stroke="#187B72"/>
+    <rect x="289" y="277" width="260" height="105" rx="8" fill="#FBF3E0" stroke="#AF7C2B"/>
+    <rect x="9" y="431" width="540" height="88" rx="8" fill="#E7F4F1" stroke="#187B72"/>
+  </g>
+  <g font-family="Arial, Liberation Sans, Helvetica, sans-serif" fill="#222222" text-anchor="middle">
+    <g font-size="24" font-weight="bold">
+      <text x="279" y="46">Scientific objectives</text>
+      <text x="279" y="177">Self-abstracting director</text>
+      <text x="139" y="310">Model invention</text>
+      <text x="419" y="310">Experiment design</text>
+      <text x="279" y="467">Independent empirical verification</text>
+      <text x="279" y="597">Reusable scientific knowledge</text>
+    </g>
+    <g font-size="22">
+      <text x="279" y="77">What is worth knowing?</text>
+      <text x="279" y="208">What limits further progress?</text>
+      <text x="139" y="340">What explanations</text>
+      <text x="139" y="366">fit the evidence?</text>
+      <text x="419" y="340">Which observation</text>
+      <text x="419" y="366">would separate them?</text>
+      <text x="279" y="498">Do the predictions survive a fresh test?</text>
+      <text x="279" y="628">What worked, where it failed and why</text>
+    </g>
+  </g>
+</svg>

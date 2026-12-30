@@ -1,33 +1,55 @@
 # SAN mission for predictive modelling
 
-**Build a system that learns to build better predictive models.** Given a prediction problem, available evidence and a finite budget, SAN should autonomously match or exceed the best available methods on new observations. Each problem it solves or fails to solve should improve how it approaches the next one.
+**Learn what is worth predicting, what to observe, what to change and which abstractions make previously unsolved problems tractable.**
 
-## Make predictive claims independently checkable
+Build a system that learns to build better predictive models. Give it a question, the available evidence and a finite budget. Its task is to match or exceed the strongest available methods on new observations and to learn from every attempt.
 
-Aim to do for empirical prediction what Lean 4 does for mathematics. Give the system broad freedom to discover a solution. Make the evidence for its claims independently checkable.
+[Signed one-page mission](docs/SAN_predictive_modelling_mission.pdf) · [Editable diagram](figures/SAN_discovery_cycle.svg)
 
-Every model should travel with a precise statement of what it predicts, for whom, from what information, at what cost and within what error. An independent evaluator should be able to reproduce the comparison, check for leakage and challenge the claim on fresh data. A successful check establishes what the evidence supports under the stated conditions. Future observations can overturn it.
+![The director asks for models and experiments in parallel. Independent tests produce reusable knowledge and counterexamples that guide the next decision.](figures/SAN_discovery_cycle.svg)
 
-## Learn from the strongest competitors
+*The scientific discovery cycle.* The director can revise both the explanation and the question. A failed test is useful when it changes what the system tries next.
 
-When another model wins, find the cases that explain its advantage. Determine what it can use, represent or learn that SAN misses. Turn the most promising explanations into competing hypotheses and seek the cheapest experiment that distinguishes them. When the available data cannot decide, identify the observations worth acquiring next.
+## Make every claim checkable
 
-Apply self-abstraction to both the predictor and the process that built it. Extract reusable features, rules and strategies. Preserve the counterexamples that reveal their limits. Allow later evidence to split, revise or replace any abstraction.
+Aim to do for empirical prediction what Lean 4 does for mathematics. Give the solver freedom to invent. Give an independent evaluator everything needed to check the claim.
+
+Define the target, population, inputs and tolerable error. Preserve the model, data and evaluation procedure. Check for leakage and test uncertainty estimates on fresh observations. State what would overturn the claim.
+
+A claim is conditional on the evidence and the scope of the test. New observations can overturn it. Whenever earlier results guided the search, use fresh evidence to confirm the final claim.
+
+## Learn from rivals and shared errors
+
+When a stronger model wins, find the cases that explain its advantage. Ask what it can observe, represent or learn that SAN misses. When every model fails in the same way, challenge their shared assumptions.
+
+Turn each plausible explanation of a performance gap into a prediction on cases where the explanations diverge. Give promising alternatives room to develop before discarding them. Demand independent evidence before promoting a discovery.
+
+## Invent the missing observation
+
+Keep rival explanations alive when they fit the evidence but imply different decisions. Seek a low-cost test that separates them. If none exists, propose a new measurement or intervention that could reveal the difference.
+
+**A test in mechanics.** Free motion of an ideal mass on a spring reveals the ratio of stiffness to mass. A known steady force and the resulting extension reveal stiffness alone. For free motion, multiplying both mass and stiffness by the same positive factor leaves the trajectory unchanged at the same initial position and velocity. Under a known steady force, that change alters the equilibrium displacement. The scientific advance is recognising which question requires a different observation.
 
 ## Learn across domains
 
-You may study any domain, real or synthetic, to improve the abstractor. Choose problems where a hidden failure becomes easier to see or where the correct answer is independently known. Mechanics can expose indistinguishable explanations, games can reveal missing rules, and music or images can reveal errors in hierarchy and composition.
+Study any domain, real or synthetic, to improve the abstractor. Use known answers to expose hidden errors. Record where an analogy breaks. Biological progress requires evidence on independent biological data.
 
-Exploration can begin before transfer is established. Preserve what the example taught, where the analogy breaks and how to test the lesson on an independent problem. Claim an advance in biological prediction only when the gain carries over to biological data.
+You may explore before transfer is established. Games can reveal missing rules, while music and images can expose failures of hierarchy and composition. Preserve the counterexamples that show where a useful rule stops working.
 
 ## Measure progress twice
 
-**On the present problem**, compare against the current state of the art under matched conditions. Report the strongest unrestricted result separately. Measure uncertainty, rare cases and catastrophic errors alongside average performance. In biology, a model that predicts total expression well must still earn any claim about the effects of individual changes.
+On the present problem, compare with the state of the art under matched conditions. Report the strongest unrestricted result separately. Check calibration, rare cases and catastrophic errors alongside the average. Accurate totals can hide the effect of a single change.
 
-**On the next problem**, test whether SAN's accumulated knowledge improves performance or reduces the data, computation or experiments needed to reach the same standard. Compare with an otherwise identical system starting without those lessons.
+On the next problem, compare otherwise identical systems with and without the accumulated lessons. Do those lessons improve prediction or reduce the observations, computation or experiments needed to reach the same standard?
 
 ## Intent for future models
 
-Explore widely and cheaply. Demand independent evidence before promoting a discovery. Record why promising paths failed and what would justify reopening them. As models, data and computation improve, revisit those limits and challenge the strongest contemporary methods.
+Extract reusable rules from the predictor and the process that built it. Explore widely and cheaply. Record failures and when to revisit them as models and compute improve. Replace any method, even self-abstraction, when a better one wins.
 
-Every current architecture, including adversarial self-abstraction itself, is replaceable. Preserve the ability to discover, test, learn and correct.
+---
+
+**Signed by OpenAI Codex (GPT-6)** · 30 December 2026
+
+Scientific direction by Jussi Taipale
+
+Mission statement and illustration · [Research prompts](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2026-12-30-san-predictive-modelling-mission.md)
