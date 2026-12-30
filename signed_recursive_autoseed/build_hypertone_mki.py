@@ -228,6 +228,22 @@ HTML = f"""<!DOCTYPE html>
   }}
   .bay-hdr .mark {{ font-size: 9.5px; color: var(--brass1); letter-spacing: 0.05em; }}
 
+  .ab-preset-bar {{
+    background: #141713; border: 1px solid #384033; border-radius: 5px; padding: 6px 8px;
+    margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px;
+  }}
+  .ab-preset-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }}
+  .ab-preset-lbl {{ font-size: 9px; font-weight: 900; min-width: 78px; letter-spacing: 0.05em; }}
+  .vbtn.sm {{ padding: 4px 7px; font-size: 9.5px; border-bottom-width: 2px; }}
+
+  .mixer-grid {{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 8px; margin-bottom: 7px;
+  }}
+  .mix-cell {{
+    background: #161914; border: 1px solid #31372c; border-radius: 4px; padding: 4px 6px;
+  }}
+  .mix-cell .meta-head {{ margin-bottom: 1px; }}
+
   .ab-grid-6 {{
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 10px; margin-bottom: 9px;
   }}
@@ -412,11 +428,33 @@ HTML = f"""<!DOCTYPE html>
 
     <!-- UPPER 3 LABORATORY BAYS -->
     <div class="grid-upper">
-      <!-- BAY I: PAIRED A (HOST) / B (NESTED) GRAPH SLIDERS BELOW EACH OTHER + MASTER NESTING -->
+      <!-- BAY I: SEPARATE A & B FAMILIAR GENRE PRESETS + PAIRED A/B SLIDERS + MASTER NESTING -->
       <div class="bay">
         <div class="bay-hdr">
-          <span>I. Graph Style Matrix: A (Host) ⊃ B (Nested) · {graph_n_str} Songs · Q={graph_q_str}</span>
+          <span>I. Style Matrix: A (Host) ⊃ B (Nested) · {graph_n_str} Songs · Q={graph_q_str}</span>
           <span class="mark" id="nest-readout">A ⊃ B NESTING</span>
+        </div>
+
+        <!-- SEPARATE FAMILIAR STARTING POINTS FOR A (HOST) AND B (NESTED) -->
+        <div class="ab-preset-bar">
+          <div class="ab-preset-row">
+            <span class="ab-preset-lbl tag-a">SET A (HOST):</span>
+            <button type="button" class="vbtn sm lit" id="pa-jazz">Jazz/Lounge</button>
+            <button type="button" class="vbtn sm" id="pa-rock">Rock</button>
+            <button type="button" class="vbtn sm" id="pa-metal">Metal</button>
+            <button type="button" class="vbtn sm" id="pa-classical">Classical</button>
+            <button type="button" class="vbtn sm" id="pa-arcade">Arcade</button>
+            <button type="button" class="vbtn sm" id="pa-reggae">Reggae</button>
+          </div>
+          <div class="ab-preset-row">
+            <span class="ab-preset-lbl tag-b">SET B (NEST):</span>
+            <button type="button" class="vbtn sm lit-cyan" id="pb-jazz">Jazz/Lounge</button>
+            <button type="button" class="vbtn sm" id="pb-rock">Rock</button>
+            <button type="button" class="vbtn sm" id="pb-metal">Metal</button>
+            <button type="button" class="vbtn sm" id="pb-classical">Classical</button>
+            <button type="button" class="vbtn sm" id="pb-arcade">Arcade</button>
+            <button type="button" class="vbtn sm" id="pb-reggae">Reggae</button>
+          </div>
         </div>
 
         <div class="ab-grid-6" id="abStyleGrid"></div>
@@ -444,32 +482,34 @@ HTML = f"""<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- BAY II: META FADERS + BAND INSTRUMENTS + USER KEY STEERING -->
+      <!-- BAY II: STANDARD MIXER + META FADERS + BAND INSTRUMENTS + USER KEY STEERING -->
       <div class="bay">
         <div class="bay-hdr">
-          <span>II. Meta Faders &amp; Band</span>
-          <span class="mark">HIT · EDGY · LIVE! (88.3°)</span>
+          <span>II. Mix Console &amp; Meta Faders</span>
+          <span class="mark">MIX · HIT · EDGY · LIVE!</span>
         </div>
+        <div class="sub-lbl" style="margin-top:0;">Standard Mix Faders (Live Audio Buses)</div>
+        <div class="mixer-grid" id="stdMixer"></div>
+
+        <div class="sub-lbl">Meta Faders (Hit · Edgy · LIVE! 88.3° · Tempo)</div>
         <div class="pots-grid-meta" id="metaPots"></div>
 
-        <div class="sub-lbl">Active Band Instruments</div>
+        <div class="sub-lbl">Mute / Solo Mode &amp; User Keys → Sequence</div>
         <div class="led-row">
           <button type="button" class="vbtn lit" id="inst-drums"><span class="led-lamp"></span>Drums</button>
           <button type="button" class="vbtn lit" id="inst-bass"><span class="led-lamp"></span>Bass</button>
-          <button type="button" class="vbtn lit" id="inst-chords"><span class="led-lamp"></span>Brass/Keys</button>
+          <button type="button" class="vbtn lit" id="inst-chords"><span class="led-lamp"></span>Chords</button>
           <button type="button" class="vbtn lit-green" id="inst-lead"><span class="led-lamp"></span>Lead: FULL AUTO</button>
         </div>
-        <div class="sub-lbl">User Keys → Auto Sequence Steering</div>
         <div class="led-row">
           <button type="button" class="vbtn" id="ks-off">Solo Only</button>
           <button type="button" class="vbtn" id="ks-motif">Steer Motif</button>
           <button type="button" class="vbtn lit-cyan" id="ks-both">Steer Chord+Motif</button>
         </div>
-        <div class="sub-lbl">Auto-Lead Voice</div>
         <div class="led-row" style="margin-bottom:0;">
-          <button type="button" class="vbtn lit" id="av-auto">Auto</button>
+          <button type="button" class="vbtn lit" id="av-auto">Auto Lead</button>
           <button type="button" class="vbtn" id="av-guitar">Guitar</button>
-          <button type="button" class="vbtn" id="av-brass">Big-Band Brass</button>
+          <button type="button" class="vbtn" id="av-brass">Brass</button>
           <button type="button" class="vbtn" id="av-organ">Organ</button>
         </div>
       </div>
@@ -503,6 +543,15 @@ HTML = f"""<!DOCTYPE html>
             <div class="vu-needle" id="ndl-bpn"></div>
             <div class="vu-pin"></div>
           </div>
+        </div>
+
+        <div class="sub-lbl">Abstract Live Steering (Form &amp; Arc)</div>
+        <div class="led-row">
+          <button type="button" class="vbtn" id="st-qa" title="Alternate odd-bar Question (Row A) and even-bar Answer (Row B) stereo phrases">Q ↔ A</button>
+          <button type="button" class="vbtn" id="st-theme" title="Lock/unlock current 8-note motif as the recurring thematic anchor">★ Lock Theme</button>
+          <button type="button" class="vbtn" id="st-build" title="4-bar rising climax: lifts register, brass swell &amp; groove energy">↗ Build</button>
+          <button type="button" class="vbtn" id="st-breathe" title="4-bar intimate breakdown: sparse phrasing &amp; space">↘ Breathe</button>
+          <button type="button" class="vbtn" id="st-mod" title="Modulate entire band harmony up to a fresh tonal center (+2/+3/+5 semi)">⟳ Modulate</button>
         </div>
 
         <div class="sub-lbl">The 3 Visions (Escape Geometries)</div>
@@ -588,17 +637,27 @@ window.addEventListener("error", e => setStatus("JS ERR: " + (e.message || e), t
 // DEFAULT STATE: SMOKY EDGY LOUNGE / BIG-BAND EASY LISTENING (104 BPM!)
 // ============================================================================
 const ST = {{
-  scene: 'lounge',          // 'lounge' | 'organ' | 'shred' | 'crystal'
-  vision: 1,                // 1: Sober-Edgy | 2: Cross-Layer Split (Alien Harmony + Singable Hook) | 3: Pure Crystal (JI)
-  a: [0.72, 0.55, 0.10, 0.25, 0.45, 0.30], // Row A: Smooth syncopated Lounge/Big-Band Host
-  b: [0.20, 0.30, 0.15, 0.65, 0.55, 0.40], // Row B: Subtle crisp vibes/chromatic nested fills
+  scene: 'lounge',
+  genreA: 'jazz',           // 'jazz' | 'rock' | 'metal' | 'classical' | 'arcade' | 'reggae'
+  genreB: 'jazz',           // Separate familiar preset for nested Row B!
+  vision: 1,
+  a: [0.72, 0.55, 0.10, 0.25, 0.45, 0.30],
+  b: [0.20, 0.30, 0.15, 0.65, 0.55, 0.40],
+  mix: {{ drums: 0.78, bass: 0.82, chords: 0.76, lead: 0.88, reverb: 0.34, tone: 0.72 }},
   nestMode: 'pocket',
   nestDepth: 0.52,
   nestSubdiv: 3,
   hit: 0.68,
   edgy: 0.54,               // Bit edgy easy listening!
   live: 0.68,               // Warm swinging human rubato!
+  randomness: 0.32,         // Escapes overly circular chord & motif loops!
   bpm: 104,                 // Smooth lounge swing tempo!
+  qaMode: false,            // Odd bar = Question (A), Even bar = Answer (B)
+  themeLocked: false,       // Locks captured themeSeed for strong thematic return
+  arcMode: 'normal',        // 'normal' | 'build' | 'breathe'
+  arcBarsLeft: 0,
+  transposeSemi: 0,         // Live modulation offset (0..11 semitones)
+  chordStep: 0,             // Non-circular wandering index when randomness is high!
   sellout: false,
   jiPure: false,
   inst: {{ drums: true, bass: true, chords: true, lead: true }},
@@ -721,6 +780,28 @@ function observeNoteAndCompress(newMidi, weights) {{
 }}
 
 // SMOKY EDGY LOUNGE BIG-BAND PROGRESSION (DEFAULT!) + ORGAN HYMN + EDGY + SELLOUT!
+// FAMILIAR GENRE STARTING POINTS -> MAP DIRECTLY ONTO THE 6 UNSUPERVISED GRAPH SLIDERS (G1..G6)!
+const GENRE_PRESETS = {{
+  jazz:      {{ w:[0.72, 0.55, 0.10, 0.25, 0.45, 0.30], bpm:104, voiceA:'guitar', voiceB:'rhodes', label:"Jazz/Lounge" }},
+  rock:      {{ w:[0.90, 0.65, 0.35, 0.20, 0.10, 0.05], bpm:118, voiceA:'guitar', voiceB:'guitar', label:"Rock" }},
+  metal:     {{ w:[0.15, 0.45, 0.96, 0.15, 0.20, 0.10], bpm:128, voiceA:'guitar', voiceB:'guitar', label:"Metal" }},
+  classical: {{ w:[0.05, 0.05, 0.05, 0.15, 0.60, 0.96], bpm:110, voiceA:'organ',  voiceB:'harp',   label:"Classical" }},
+  arcade:    {{ w:[0.20, 0.10, 0.15, 0.96, 0.35, 0.15], bpm:124, voiceA:'sid',    voiceB:'sid',    label:"Arcade" }},
+  reggae:    {{ w:[0.92, 0.35, 0.05, 0.10, 0.15, 0.05], bpm:86,  voiceA:'rhodes', voiceB:'organ',  label:"Reggae" }},
+}};
+
+const PROG_ROCK = [
+  {{ name: "Em [Rock]", root: 40, walk: [40, 40, 47, 43], chord: [64, 67, 71, 76] }},
+  {{ name: "C [Rock]",  root: 36, walk: [36, 36, 43, 40], chord: [60, 64, 67, 72] }},
+  {{ name: "G [Rock]",  root: 43, walk: [43, 43, 38, 43], chord: [62, 67, 71, 74] }},
+  {{ name: "D [Rock]",  root: 38, walk: [38, 38, 45, 42], chord: [62, 66, 69, 74] }},
+];
+const PROG_METAL = [
+  {{ name: "E5 [Metal]",  root: 40, walk: [40, 40, 40, 40], chord: [52, 59, 64, 67] }},
+  {{ name: "C5 [Metal]",  root: 36, walk: [36, 36, 36, 38], chord: [48, 55, 60, 64] }},
+  {{ name: "D5 [Metal]",  root: 38, walk: [38, 38, 38, 40], chord: [50, 57, 62, 66] }},
+  {{ name: "B7#9[Metal]", root: 35, walk: [35, 35, 38, 39], chord: [59, 63, 66, 71] }},
+];
 const PROG_LOUNGE = [
   {{ name: "Dm9",       root: 38, walk: [38, 41, 45, 44], chord: [60, 64, 65, 69] }},
   {{ name: "G13",       root: 43, walk: [43, 47, 45, 41], chord: [59, 64, 65, 69] }},
@@ -801,6 +882,29 @@ function setNestDepth(v, trig) {{ ST.nestDepth = Math.max(0, Math.min(1, Number(
 slNest.addEventListener("input", () => {{ initAudio(); setNestDepth(slNest.value, true); }});
 SL_REFS.nestDepth = setNestDepth;
 
+// Build Standard Mix Console Faders (Drums / Bass / Chords / Lead / Reverb / Tone)
+const mixBox = document.getElementById("stdMixer");
+[
+  ["drums",  "Drums",  ""],
+  ["bass",   "Bass",   ""],
+  ["chords", "Chords", ""],
+  ["lead",   "Lead",   "amber"],
+  ["reverb", "Reverb", "cyan"],
+  ["tone",   "Tone",   "cyan"],
+].forEach(([key, lbl, cls]) => {{
+  const c = document.createElement("div"); c.className = "mix-cell";
+  c.innerHTML = `<div class="meta-head"><span class="meta-lbl">${{lbl}}</span><div class="pot-val" id="vl-mx-${{key}}">${{pctFmt(ST.mix[key])}}</div></div><input type="range" class="vslider ${{cls}}" id="sl-mx-${{key}}" min="0" max="1" step="0.01" value="${{ST.mix[key]}}" />`;
+  mixBox.appendChild(c);
+  const sl = c.querySelector(`#sl-mx-${{key}}`), vl = c.querySelector(`#vl-mx-${{key}}`);
+  const setM = (v) => {{
+    ST.mix[key] = Math.max(0, Math.min(1, Number(v)));
+    sl.value = ST.mix[key]; vl.textContent = pctFmt(ST.mix[key]);
+    applyMixBuses();
+  }};
+  sl.addEventListener("input", () => {{ initAudio(); setM(sl.value); }});
+  SL_REFS["mx_" + key] = setM;
+}});
+
 const metaBox = document.getElementById("metaPots");
 function addMetaSlider(id, label, sub, minV, maxV, initV, cls, fmtFn, onChg, tip) {{
   const c = document.createElement("div"); c.className = "meta-card"; if (tip) c.title = tip;
@@ -812,17 +916,32 @@ function addMetaSlider(id, label, sub, minV, maxV, initV, cls, fmtFn, onChg, tip
   sl.addEventListener("input", () => {{ initAudio(); setV(sl.value, true); }});
   SL_REFS[id] = setV;
 }}
-addMetaSlider("hit",  "Hit Fader",  "λ_hit Hook",         0, 1, ST.hit,  "amber", pctFmt, v => {{ ST.hit = v; updateMeters(); }});
-addMetaSlider("edgy", "Edgy Fader", "Σ⁻¹ Escape",         0, 1, ST.edgy, "cyan",  v => (v * 2.8).toFixed(1) + "σ", v => {{ ST.edgy = v; updateMeters(); }});
-addMetaSlider("live", "LIVE! Fader","88.3° Stage/Rubato", 0, 1, ST.live, "amber", pctFmt, v => {{ ST.live = v; updateMeters(); }});
-addMetaSlider("bpm",  "Tempo",      "BPM Clock",         74, 138, ST.bpm, "",     v => Math.round(v), v => {{ ST.bpm = Math.round(v); restartBand(); }});
+addMetaSlider("hit",  "Hit Fader",    "λ_hit Hook",         0, 1, ST.hit,        "amber", pctFmt, v => {{ ST.hit = v; updateMeters(); }});
+addMetaSlider("edgy", "Edgy Fader",   "Σ⁻¹ Escape",         0, 1, ST.edgy,       "cyan",  v => (v * 2.8).toFixed(1) + "σ", v => {{ ST.edgy = v; updateMeters(); }});
+addMetaSlider("live", "LIVE! Fader",  "88.3° Stage/Rubato", 0, 1, ST.live,       "amber", pctFmt, v => {{ ST.live = v; updateMeters(); }});
+addMetaSlider("rand", "Random/Escape","Break Circular Loop",0, 1, ST.randomness, "cyan",  pctFmt, v => {{ ST.randomness = v; updateMeters(); }});
+addMetaSlider("bpm",  "Tempo",        "BPM Clock",         74, 138, ST.bpm,      "",      v => Math.round(v), v => {{ ST.bpm = Math.round(v); restartBand(); }});
 
 // ============================================================================
 // 100% BULLETPROOF WEBAUDIO ENGINE + REAL KARPLUS-STRONG PLUCKED GUITAR!
 // ============================================================================
-let ctx = null, comp = null, master = null, revNode = null, revWet = null;
+let ctx = null, comp = null, master = null, masterTone = null, revNode = null, revWet = null;
+let drumsBus = null, bassBus = null, chordsBus = null, leadBus = null;
 let bandTimer = null, mediaDest = null, mediaRec = null, recChunks = [];
 const GUITAR_BUF_CACHE = {{}};
+
+function applyMixBuses() {{
+  if (!ctx || !drumsBus) return;
+  const t = ctx.currentTime;
+  drumsBus.gain.setTargetAtTime(ST.mix.drums * 1.15, t, 0.03);
+  bassBus.gain.setTargetAtTime(ST.mix.bass * 1.15, t, 0.03);
+  chordsBus.gain.setTargetAtTime(ST.mix.chords * 1.15, t, 0.03);
+  leadBus.gain.setTargetAtTime(ST.mix.lead * 1.18, t, 0.03);
+  revWet.gain.setTargetAtTime(ST.mix.reverb * 0.85, t, 0.05);
+  // Master Tone filter: 0% = warm dark 900 Hz -> 100% = crisp open 14,000 Hz!
+  const fc = 900 * Math.pow(15.5, ST.mix.tone);
+  masterTone.frequency.setTargetAtTime(fc, t, 0.04);
+}}
 
 function midiToHz(m) {{ return 440.0 * Math.pow(2.0, (m - 69.0) / 12.0); }}
 
@@ -849,11 +968,15 @@ function initAudio() {{
     if (!AC) {{ setStatus("WebAudio not supported", true); return false; }}
     ctx = new AC();
     comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 3.0;
+    masterTone = ctx.createBiquadFilter(); masterTone.type = 'lowpass'; masterTone.frequency.value = 8500; masterTone.Q.value = 0.7;
     master = ctx.createGain(); master.gain.value = 0.90;
+    drumsBus = ctx.createGain(); bassBus = ctx.createGain(); chordsBus = ctx.createGain(); leadBus = ctx.createGain();
+    [drumsBus, bassBus, chordsBus, leadBus].forEach(b => b.connect(comp));
     revNode = ctx.createConvolver(); revNode.buffer = makeHall(ctx);
-    revWet = ctx.createGain(); revWet.gain.value = 0.24;
+    revWet = ctx.createGain(); revWet.gain.value = 0.28;
     revNode.connect(revWet); revWet.connect(comp);
-    comp.connect(master); master.connect(ctx.destination);
+    comp.connect(masterTone); masterTone.connect(master); master.connect(ctx.destination);
+    applyMixBuses();
     try {{
       if (typeof ctx.createMediaStreamDestination === "function") {{
         mediaDest = ctx.createMediaStreamDestination(); master.connect(mediaDest);
@@ -916,7 +1039,7 @@ function hitKick(vel, startTime = null) {{
   o.type = 'sine';
   o.frequency.setValueAtTime(118, now); o.frequency.exponentialRampToValueAtTime(44, now + 0.11);
   g.gain.setValueAtTime(Math.max(0.01, vel), now); g.gain.exponentialRampToValueAtTime(0.0005, now + 0.22);
-  o.connect(g); g.connect(comp); o.start(now); o.stop(now + 0.25);
+  o.connect(g); g.connect(drumsBus); o.start(now); o.stop(now + 0.25);
 }}
 function hitSnare(vel, isBrush, startTime = null) {{
   const now = safeNow(startTime);
@@ -927,7 +1050,7 @@ function hitSnare(vel, isBrush, startTime = null) {{
   const src = ctx.createBufferSource(); src.buffer = buf;
   const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = isBrush ? 2400 : 1200; f.Q.value = isBrush ? 1.8 : 1.1;
   const g = ctx.createGain(); g.gain.value = Math.max(0.01, vel);
-  src.connect(f); f.connect(g); g.connect(comp); g.connect(revNode); src.start(now);
+  src.connect(f); f.connect(g); g.connect(drumsBus); g.connect(revNode); src.start(now);
 }}
 function hitRide(vel, open, startTime = null) {{
   const now = safeNow(startTime);
@@ -938,12 +1061,13 @@ function hitRide(vel, open, startTime = null) {{
   const src = ctx.createBufferSource(); src.buffer = buf;
   const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5400;
   const g = ctx.createGain(); g.gain.value = Math.max(0.01, vel);
-  src.connect(f); f.connect(g); g.connect(comp); g.connect(revNode); src.start(now);
+  src.connect(f); f.connect(g); g.connect(drumsBus); g.connect(revNode); src.start(now);
 }}
 
-// --- MULTI-INSTRUMENT SYNTH VOICES (REAL KARPLUS-STRONG GUITAR + BIG-BAND BRASS + RHODES + ORGAN!) ---
-function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, startTime = null) {{
+// --- MULTI-INSTRUMENT SYNTH VOICES (ROUTED TO CHORDS OR LEAD MIX BUS!) ---
+function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, startTime = null, bus = null) {{
   if (!initAudio()) return;
+  const outBus = bus || leadBus;
   const now = safeNow(startTime);
   const dur = Math.max(0.07, durSec);
   const v = Math.max(0.02, vel);
@@ -952,8 +1076,7 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
   const amp = ctx.createGain();
 
   if (instName === 'guitar') {{
-    // 100% BULLETPROOF REAL KARPLUS-STRONG PLUCKED / SINGING GUITAR!
-    const isDrive = (ST.scene === 'shred' || ST.a[2] > 0.65 || ST.b[2] > 0.65);
+    const isDrive = (ST.genreA === 'metal' || ST.genreB === 'metal' || ST.scene === 'shred' || ST.a[2] > 0.65 || ST.b[2] > 0.65);
     const src = ctx.createBufferSource();
     src.buffer = getGuitarBuffer(Math.round(midi), isDrive);
     if (Math.abs(bendSemi) > 0.05) {{
@@ -964,14 +1087,13 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
     amp.gain.setValueAtTime(v * 1.35, now);
     amp.gain.setValueAtTime(v * 1.25, now + Math.max(0.06, dur * 0.85));
     amp.gain.linearRampToValueAtTime(0.0005, now + dur + 0.35);
-    src.connect(amp); amp.connect(pan); pan.connect(comp); pan.connect(revNode);
+    src.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
     src.start(now);
     src.stop(now + dur + 0.38);
     return;
   }}
 
   if (instName === 'brass') {{
-    // Warm Smoky Big-Band Muted Horn / Trombone Swell!
     const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
     o1.type = 'sawtooth'; o1.frequency.value = hz;
     o2.type = 'sawtooth'; o2.frequency.value = hz * 1.0045;
@@ -983,13 +1105,12 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
     amp.gain.linearRampToValueAtTime(v * 0.48, now + 0.055);
     amp.gain.setValueAtTime(v * 0.42, now + dur * 0.80);
     amp.gain.linearRampToValueAtTime(0.0005, now + dur + 0.18);
-    o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(comp); pan.connect(revNode);
+    o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
     o1.start(now); o2.start(now); o1.stop(now + dur + 0.22); o2.stop(now + dur + 0.22);
     return;
   }}
 
   if (instName === 'rhodes' || instName === 'piano') {{
-    // Velvety Vintage Electric Piano / Lounge Rhodes Bell-Tine!
     const partials = [[1, 0.72, 1.0], [2, 0.22, 0.55], [4, 0.09, 0.20]];
     partials.forEach(([mul, wt, decF]) => {{
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -999,7 +1120,7 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
       g.gain.exponentialRampToValueAtTime(0.0005, now + dur * decF + 0.50);
       o.connect(g); g.connect(pan); o.start(now); o.stop(now + dur * decF + 0.55);
     }});
-    pan.connect(comp); pan.connect(revNode);
+    pan.connect(outBus); pan.connect(revNode);
     return;
   }}
 
@@ -1015,7 +1136,7 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
       o.type = 'sine'; o.frequency.value = hz * mul; g.gain.value = wt;
       o.connect(g); g.connect(f); o.start(now); o.stop(now + dur + 0.28);
     }});
-    f.connect(amp); amp.connect(pan); pan.connect(comp); pan.connect(revNode);
+    f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
     return;
   }}
 
@@ -1027,7 +1148,7 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
       g.gain.exponentialRampToValueAtTime(0.0005, now + dur * decF + 0.48);
       o.connect(g); g.connect(pan); o.start(now); o.stop(now + dur * decF + 0.52);
     }});
-    pan.connect(comp); pan.connect(revNode);
+    pan.connect(outBus); pan.connect(revNode);
     return;
   }}
 
@@ -1036,19 +1157,18 @@ function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, start
     const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = Math.min(4600, hz * 3.5); f.Q.value = 1.4;
     amp.gain.setValueAtTime(0.0005, now); amp.gain.linearRampToValueAtTime(v * 0.85, now + 0.004);
     amp.gain.exponentialRampToValueAtTime(0.0005, now + dur * 0.85 + 0.18);
-    o.connect(f); f.connect(amp); amp.connect(pan); pan.connect(comp); pan.connect(revNode);
+    o.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
     o.start(now); o.stop(now + dur + 0.22);
     return;
   }}
 
-  // Warm 6581 SID
   const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
   o1.type = 'square'; o1.frequency.value = hz;
   o2.type = 'triangle'; o2.frequency.value = hz * 1.0025;
   const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500 + 1000 * ST.edgy; f.Q.value = 2.0;
   amp.gain.setValueAtTime(0.0005, now); amp.gain.linearRampToValueAtTime(v * 0.58, now + 0.008);
   amp.gain.exponentialRampToValueAtTime(0.0005, now + dur + 0.14);
-  o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(comp); pan.connect(revNode);
+  o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
   o1.start(now); o2.start(now); o1.stop(now + dur + 0.18); o2.stop(now + dur + 0.18);
 }}
 
@@ -1087,13 +1207,30 @@ function chordFromUserMidi(m) {{
   }};
 }}
 
+function transposeChordObj(base, semi) {{
+  if (!semi) return base;
+  const s = ((semi % 12) + 12) % 12;
+  const rb = base.root + s;
+  const rootAdj = (rb > 47) ? rb - 12 : rb;
+  return {{
+    name: `${{base.name}} +${{s}}st`,
+    root: rootAdj,
+    walk: base.walk.map(n => (n + s > 50 ? n + s - 12 : n + s)),
+    chord: base.chord.map(n => (n + s > 78 ? n + s - 12 : n + s)),
+  }};
+}}
+
 function activeChord(hostProf) {{
   if (ST.sellout) return PROG_SELLOUT[ST.barIdx % 4];
   if (ST.keySteer === 'both' && ST.userChord && ST.userChordBarsLeft > 0) return ST.userChord;
-  if (ST.vision === 2) return PROG_CROSS_LAYER[ST.barIdx % PROG_CROSS_LAYER.length];
-  if (ST.scene === 'organ') return PROG_HYMN[ST.barIdx % PROG_HYMN.length];
-  if (ST.scene === 'shred') return PROG_BLUES_MINOR[ST.barIdx % PROG_BLUES_MINOR.length];
-  return PROG_LOUNGE[ST.barIdx % PROG_LOUNGE.length]; // Default: Smoky Edgy Lounge Big-Band!
+  let prog = PROG_LOUNGE;
+  if (ST.vision === 2) prog = PROG_CROSS_LAYER;
+  else if (ST.genreA === 'classical') prog = PROG_HYMN;
+  else if (ST.genreA === 'metal') prog = PROG_METAL;
+  else if (ST.genreA === 'rock' || ST.genreA === 'arcade') prog = PROG_ROCK;
+  else if (ST.genreA === 'reggae') prog = PROG_BLUES_MINOR;
+  const rawCh = prog[ST.chordStep % prog.length];
+  return transposeChordObj(rawCh, ST.transposeSemi);
 }}
 
 function mapVoice(v) {{
@@ -1117,29 +1254,32 @@ function bandTick() {{
   const gmB = mixProfileFromVec(ST.b);
   const ch = activeChord(gmA);
 
-  document.getElementById("chord-readout").textContent = `${{ch.name}} · A:${{gmA.domPot.pot_id}}`;
+  document.getElementById("chord-readout").textContent = `${{ch.name}} · A:${{ST.genreA.toUpperCase()}}`;
   const liveAmt = ST.sellout ? 0.0 : ST.live;
   const isBurstBar = (ST.barIdx % 4 === 3) || (ST.barIdx % 8 >= 4);
-  const dynSwell = 1.0 + liveAmt * (isBurstBar ? 0.24 : -0.14);
-  // Subtle jazz swing delay on offbeat 8ths (steps 1, 3, 5, 7) in Lounge mode!
-  const swingOff = (ST.scene === 'lounge' && s % 2 === 1) ? (stepSec * 0.16) : 0.0;
+  const arcGain = (ST.arcMode === 'build') ? 1.26 : ((ST.arcMode === 'breathe') ? 0.62 : 1.0);
+  const dynSwell = (1.0 + liveAmt * (isBurstBar ? 0.24 : -0.14)) * arcGain;
+  const swingOff = (ST.genreA === 'jazz' && s % 2 === 1) ? (stepSec * 0.16) : 0.0;
   const jitter = (sc = 1.0) => ctx.currentTime + 0.006 + swingOff + Math.random() * 0.018 * liveAmt * sc;
-  revWet.gain.setTargetAtTime(0.16 + 0.20 * liveAmt + 0.24 * (ST.jiPure ? 1.0 : gmA.breath * 1.8), ctx.currentTime, 0.08);
 
-  // 1. DRUMS (Smoky Lounge Swing Brushes by default; Punchy Beat in Organ/Shred!)
+  // 1. DRUMS (Adapts to Jazz Swing, Reggae One-Drop, Metal Double-Kick, or Rock!)
   if (ST.inst.drums && !ST.jiPure) {{
     const dScale = dynSwell;
     if (ST.sellout) {{
       if (s % 2 === 0) hitKick(0.32);
       if (s === 2 || s === 6) hitSnare(0.26, false);
       hitRide(0.12, false);
-    }} else if (ST.scene === 'lounge') {{
-      // Classic Big-Band / Easy-Listening Swing Pattern: Feather Kick + Brush on 2 & 4 + Swinging Ride!
+    }} else if (ST.genreA === 'jazz') {{
       if (s === 0 || s === 4) hitKick(0.22 * dScale, jitter(0.5));
       if (s === 2 || s === 6) hitSnare(0.18 * dScale, true, jitter(0.9));
-      if (s === 0 || s === 2 || s === 3 || s === 4 || s === 6 || s === 7) {{
-        hitRide((s % 2 === 0 ? 0.15 : 0.10) * dScale, s === 3 || s === 7, jitter(1.0));
-      }}
+      if (s === 0 || s === 2 || s === 3 || s === 4 || s === 6 || s === 7) hitRide((s % 2 === 0 ? 0.15 : 0.10) * dScale, s === 3 || s === 7, jitter(1.0));
+    }} else if (ST.genreA === 'reggae') {{
+      if (s === 4) {{ hitKick(0.34 * dScale, jitter(0.5)); hitSnare(0.22 * dScale, true, jitter(0.8)); }}
+      if (s % 2 === 1) hitRide(0.12 * dScale, false, jitter(1.0));
+    }} else if (ST.genreA === 'metal') {{
+      if (s === 0 || s === 3 || s === 4 || s === 7) hitKick(0.34 * dScale, jitter(0.4));
+      if (s === 2 || s === 6) hitSnare(0.28 * dScale, false, jitter(0.7));
+      hitRide(0.12 * dScale, s === 7, jitter(0.8));
     }} else {{
       if (s === 0 || s === 4) hitKick(0.30 * dScale, jitter(0.5));
       if (s === 2 || s === 6) hitSnare(0.24 * dScale, false, jitter(0.9));
@@ -1147,48 +1287,56 @@ function bandTick() {{
     }}
   }}
 
-  // 2. WALKING UPRIGHT / LOUNGE BASS (Quarters on beats 1,2,3,4!)
+  // 2. BASS (Routed to bassBus!)
   if (ST.inst.bass) {{
-    const playBass = ST.sellout ? true : (s % 2 === 0);
+    const playBass = ST.sellout ? true : (ST.genreA === 'metal' ? true : (ST.genreA === 'reggae' ? (s === 0 || s === 3 || s === 5) : (s % 2 === 0)));
     if (playBass) {{
       const now = jitter(0.4);
       const bNote = ch.walk[Math.floor(s / 2) % ch.walk.length];
       const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = (ST.scene === 'lounge' || ST.jiPure) ? 'triangle' : 'sawtooth';
+      o.type = (ST.genreA === 'jazz' || ST.genreA === 'reggae' || ST.jiPure) ? 'triangle' : 'sawtooth';
       o.frequency.value = midiToHz(bNote);
-      f.type = 'lowpass'; f.frequency.value = (ST.scene === 'lounge' ? 320 : 460);
-      g.gain.setValueAtTime(0.0005, now);
-      g.gain.linearRampToValueAtTime(0.30, now + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0005, now + stepSec * 1.85);
-      o.connect(f); f.connect(g); g.connect(comp); o.start(now); o.stop(now + stepSec * 1.95);
+      f.type = 'lowpass'; f.frequency.value = (ST.genreA === 'jazz' || ST.genreA === 'reggae' ? 320 : 540);
+      g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.30, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + stepSec * (ST.genreA === 'metal' ? 0.92 : 1.85));
+      o.connect(f); f.connect(g); g.connect(bassBus); o.start(now); o.stop(now + stepSec * 1.95);
     }}
   }}
 
-  // 3. BIG-BAND BRASS / ELECTRIC PIANO / PIPE ORGAN CHORDS!
+  // 3. CHORDS / BRASS / ORGAN (Routed to chordsBus!)
   if (ST.inst.chords) {{
-    if (ST.scene === 'lounge' && !ST.jiPure) {{
-      // Warm Electric Piano comping on beat 1 & offbeat 3+ + Soft Muted Big-Band Brass swell on beat 1!
+    if (ST.genreA === 'jazz' && !ST.jiPure) {{
       if (s === 0) {{
-        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 3.8, 0.11, -0.35 + i * 0.22, 0, jitter(0.5)));
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 3.8, 0.11, -0.35 + i * 0.22, 0, jitter(0.5), chordsBus));
         if (ST.barIdx % 2 === 0 || isBurstBar) {{
-          ch.chord.slice(0, 3).forEach((cn, i) => playSynthVoice('brass', cn, stepSec * 4.2, 0.095 * dynSwell, 0.28 - i * 0.24, 0, jitter(0.6)));
+          ch.chord.slice(0, 3).forEach((cn, i) => playSynthVoice('brass', cn, stepSec * 4.2, 0.095 * dynSwell, 0.28 - i * 0.24, 0, jitter(0.6), chordsBus));
         }}
       }} else if (s === 5) {{
-        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 1.6, 0.085, -0.30 + i * 0.20, 0, jitter(0.8)));
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 1.6, 0.085, -0.30 + i * 0.20, 0, jitter(0.8), chordsBus));
       }}
+    }} else if (ST.genreA === 'reggae' && !ST.jiPure && (s === 1 || s === 3 || s === 5 || s === 7)) {{
+      ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, 0.14, 0.13, -0.35 + i * 0.22, 0, jitter(0.7), chordsBus));
     }} else if (s === 0 || s === 4) {{
-      const cInst = ST.jiPure ? 'bell' : (ST.scene === 'organ' ? 'organ' : 'rhodes');
-      ch.chord.forEach((cn, i) => playSynthVoice(cInst, cn, stepSec * 4.0, cInst === 'organ' ? 0.12 : 0.095, -0.35 + i * 0.22));
+      const cInst = ST.jiPure ? 'bell' : (ST.genreA === 'classical' ? 'organ' : (ST.genreA === 'arcade' ? 'sid' : 'rhodes'));
+      ch.chord.forEach((cn, i) => playSynthVoice(cInst, cn, stepSec * 4.0, cInst === 'organ' ? 0.12 : 0.095, -0.35 + i * 0.22, 0, null, chordsBus));
     }}
   }}
 
-  // 4. AUTO LEAD (ROW A MACRO HOST ⊃ ROW B MICRO NESTED GUEST!)
+  // 4. AUTO LEAD (ROW A HOST ⊃ ROW B NESTED + Q↔A CALL/RESPONSE + THEME LOCK + RANDOM ESCAPE + BUILD/BREATHE!)
   if (ST.inst.lead) {{
-    const activeSteps = ST.sellout ? [0, 1, 2, 4, 5, 6]
-      : (ST.jiPure ? [0, 3, 6] : (ST.nestMode !== 'off' ? [0, 2, 4, 6] : [0, 2, 3, 5, 6]));
-    const fireProb = ST.sellout ? 1.0 : Math.max(0.62, Math.min(0.95, 0.72 + gmA.density * 0.7));
+    const isAnswerBar = ST.qaMode && (ST.barIdx % 2 === 1);
+    const activeLeadProf = isAnswerBar ? gmB : gmA;
+    let activeSteps = ST.sellout ? [0, 1, 2, 4, 5, 6]
+      : (ST.jiPure || ST.arcMode === 'breathe' ? [0, 3, 6]
+      : (ST.arcMode === 'build' ? [0, 1, 2, 3, 4, 5, 6, 7]
+      : (ST.nestMode !== 'off' ? [0, 2, 4, 6] : [0, 2, 3, 5, 6])));
+    if (!ST.sellout && ST.randomness > 0.35 && !activeSteps.includes(s) && Math.random() < ST.randomness * 0.35) {{
+      activeSteps = activeSteps.concat([s]);
+    }}
+    const fireProb = ST.sellout ? 1.0 : Math.max(0.42, Math.min(0.98, (ST.arcMode === 'breathe' ? 0.50 : 0.72) + activeLeadProf.density * 0.6 + (ST.arcMode === 'build' ? 0.22 : 0)));
     if (activeSteps.includes(s) && Math.random() < fireProb) {{
       let nm = ST.lastMidi;
+      const themeProb = ST.themeLocked ? 0.78 : Math.max(0.02, (0.20 + 0.45 * ST.hit - 0.18 * ST.edgy - 0.22 * liveAmt) * (1.0 - 0.85 * ST.randomness));
       if (ST.sellout) {{
         const sellHook = [0, 0, 7, -2, -5, 3, -3, 0];
         nm = (s === 0) ? (ch.chord[0] + 12) : (ST.lastMidi + sellHook[s]);
@@ -1196,25 +1344,27 @@ function bandTick() {{
         const uIv = ST.userPhrase[ST.userPhraseCursor % ST.userPhrase.length];
         ST.userPhraseCursor++; ST.userPhraseFresh--;
         nm = ST.lastMidi + uIv;
-      }} else if (s === 0 && ST.barIdx % 4 === 0) {{
+      }} else if (s === 0 && ST.barIdx % 4 === 0 && Math.random() > ST.randomness * 0.75) {{
         nm = ch.chord[ch.chord.length - 1];
-      }} else if (ST.themeSeed.length >= 6 && ST.barIdx % 2 === 1 && Math.random() < Math.max(0.05, 0.20 + 0.45 * ST.hit - 0.18 * ST.edgy - 0.25 * liveAmt)) {{
+      }} else if (ST.themeSeed.length >= 6 && (ST.themeLocked || ST.barIdx % 2 === 1) && Math.random() < themeProb) {{
         nm = ST.lastMidi + (ST.themeSeed[s % ST.themeSeed.length] - 12);
       }} else {{
-        const probs = dualCodecDistribution(gmA.weights, ST.lastMidi);
+        const probs = dualCodecDistribution(activeLeadProf.weights, ST.lastMidi);
         const metricBoost = (ST.metric === 'euclidean') ? 0.22 : 0.0;
-        const temp = Math.max(0.75, Math.min(1.48, 0.90 + 0.42 * ST.edgy + 0.14 * liveAmt + metricBoost - 0.22 * ST.hit));
+        const temp = Math.max(0.75, Math.min(2.10, 0.88 + 0.40 * ST.edgy + 0.14 * liveAmt + 0.75 * ST.randomness + metricBoost - 0.20 * ST.hit));
         const effTemp = (ST.shard === 'pwm') ? (temp * 1.15) : ((ST.shard === 'kmer') ? (temp * 0.92) : temp);
         let zSum = 0; const wP = new Float64Array(25);
         for (let x = 0; x < 25; x++) {{ wP[x] = Math.pow(probs[x], 1.0 / effTemp); zSum += wP[x]; }}
         let r = Math.random() * zSum, acc = 0, pickX = 12;
         for (let x = 0; x < 25; x++) {{ acc += wP[x]; if (r <= acc) {{ pickX = x; break; }} }}
         let iv = pickX - 12;
-        if (ST.shard === 'layercake') iv = Math.max(-7, Math.min(7, iv));
+        if (ST.shard === 'layercake' && ST.randomness < 0.75) iv = Math.max(-7, Math.min(7, iv));
+        if (ST.qaMode && s >= 4) iv += (isAnswerBar ? -2 : 2);
         nm = ST.lastMidi + iv;
       }}
 
-      const topCeil = Math.round(82 + 4 * liveAmt);
+      if (ST.arcMode === 'build' && ST.arcBarsLeft <= 2 && s === 0) nm += 12;
+      const topCeil = Math.round(82 + 4 * liveAmt + (ST.arcMode === 'build' ? 4 : 0));
       while (nm < 57) nm += 12;
       while (nm > topCeil) nm -= 12;
 
@@ -1231,22 +1381,24 @@ function bandTick() {{
         }}
       }}
 
-      const defaultVoice = (ST.scene === 'lounge') ? ((ST.barIdx % 4 < 2) ? 'guitar' : 'brass')
-        : (ST.scene === 'organ' ? 'organ' : (ST.scene === 'shred' ? 'guitar' : mapVoice(gmA.pickPot.voice)));
+      let defaultVoice = (ST.genreA === 'jazz') ? ((ST.barIdx % 4 < 2) ? 'guitar' : 'brass')
+        : (GENRE_PRESETS[ST.genreA] ? GENRE_PRESETS[ST.genreA].voiceA : mapVoice(gmA.pickPot.voice));
+      if (isAnswerBar) defaultVoice = GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : 'rhodes';
       const lInst = ST.jiPure ? 'bell' : (ST.autoVoiceOverride !== 'auto' ? ST.autoVoiceOverride : defaultVoice);
       const bend = (lInst === 'guitar' && (s === 0 || s === 4)) ? -1.5 : 0;
-      const hostDur = stepSec * (ST.nestMode !== 'off' ? 1.85 : 1.25);
-      playSynthVoice(lInst, nm, hostDur, Math.min(0.36, 0.27 * dynSwell), (s % 2 === 0 ? 0.16 : -0.16), bend, jitter(0.8));
-      observeNoteAndCompress(nm, gmA.weights);
-      flashKey(nm, 'band');
+      const hostDur = stepSec * (ST.arcMode === 'breathe' ? 2.1 : (ST.nestMode !== 'off' ? 1.85 : 1.25));
+      const panLead = ST.qaMode ? (isAnswerBar ? 0.42 : -0.42) : (s % 2 === 0 ? 0.16 : -0.16);
+      playSynthVoice(lInst, nm, hostDur, Math.min(0.38, 0.27 * dynSwell), panLead, bend, jitter(0.8));
+      observeNoteAndCompress(nm, activeLeadProf.weights);
+      flashKey(nm, isAnswerBar ? 'nest' : 'band');
 
-      // ROW B NESTED INSIDE ROW A!
-      if (!ST.sellout && ST.nestMode !== 'off' && ST.nestDepth > 0.04 && gmB.sumW > 0.02) {{
+      const effNestDepth = Math.min(1.0, ST.nestDepth * (ST.arcMode === 'build' ? 1.25 : (ST.arcMode === 'breathe' ? 0.45 : 1.0)));
+      if (!ST.sellout && ST.nestMode !== 'off' && effNestDepth > 0.04 && gmB.sumW > 0.02) {{
         const isPocket = (s === 2 || s === 6) || (ST.barIdx % 2 === 1 && s >= 4);
         const trig = (ST.nestMode === 'full')
-          ? (Math.random() < ST.nestDepth * 0.96)
-          : (isPocket && Math.random() < ST.nestDepth * 0.90);
-        if (trig) scheduleNestedBurstB(nm, hostDur, ch, gmB, ST.nestSubdiv, ST.nestDepth);
+          ? (Math.random() < effNestDepth * 0.96)
+          : (isPocket && Math.random() < effNestDepth * 0.90);
+        if (trig) scheduleNestedBurstB(nm, hostDur, ch, gmB, ST.nestSubdiv, effNestDepth);
       }}
     }}
   }}
@@ -1254,7 +1406,20 @@ function bandTick() {{
   ST.stepIdx++;
   if (ST.stepIdx % 8 === 0) {{
     ST.barIdx++;
+    if (ST.randomness > 0.20 && Math.random() < ST.randomness * 0.72) {{
+      ST.chordStep += (1 + Math.floor(Math.random() * 3));
+    }} else {{
+      ST.chordStep += 1;
+    }}
     if (ST.userChordBarsLeft > 0) ST.userChordBarsLeft--;
+    if (ST.arcBarsLeft > 0) {{
+      ST.arcBarsLeft--;
+      if (ST.arcBarsLeft === 0) {{
+        ST.arcMode = 'normal';
+        document.getElementById("st-build").classList.remove("lit");
+        document.getElementById("st-breathe").classList.remove("lit-cyan");
+      }}
+    }}
   }}
 }}
 
@@ -1262,7 +1427,7 @@ function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth) {{
   if (!initAudio()) return;
   const subSec = Math.max(0.075, hostDurSec / subdiv);
   const baseT = ctx.currentTime + 0.008;
-  const gVoice = ST.jiPure ? 'bell' : (ST.scene === 'lounge' ? 'rhodes' : (ST.scene === 'shred' ? 'guitar' : mapVoice(gmB.pickPot.voice)));
+  const gVoice = ST.jiPure ? 'bell' : (GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : mapVoice(gmB.pickPot.voice));
 
   let curM = hostMidi, prev1 = 12, prev2 = 12;
   for (let k = 1; k < subdiv; k++) {{
@@ -1415,19 +1580,41 @@ function toggleGuard() {{ initAudio(); ST.guard = !ST.guard; const b = document.
 function toggleMetric() {{ initAudio(); ST.metric = (ST.metric === 'riemannian') ? 'euclidean' : 'riemannian'; const b = document.getElementById("mt-btn"); b.textContent = (ST.metric === 'riemannian') ? "Σ⁻¹" : "EUC"; b.classList.toggle("lit", ST.metric === 'riemannian'); }}
 function togglePureJI() {{ initAudio(); ST.jiPure = !ST.jiPure; document.getElementById("am-btn").classList.toggle("lit-green", ST.jiPure); updateMeters(); }}
 
+function setGenreA(gName) {{
+  if (!initAudio()) return;
+  ST.genreA = gName;
+  const gp = GENRE_PRESETS[gName];
+  ['jazz','rock','metal','classical','arcade','reggae'].forEach(k => document.getElementById("pa-" + k).classList.toggle("lit", k === gName));
+  gp.w.forEach((v, i) => SL_REFS["a" + i](v, false));
+  SL_REFS.bpm(gp.bpm, false); ST.bpm = gp.bpm;
+  if (ST.playing) restartBand();
+  setStatus(`ROW A (HOST) -> ${{gp.label.toUpperCase()}} (${{gp.bpm}} BPM) · Nested B stays ${{GENRE_PRESETS[ST.genreB].label.toUpperCase()}}!`);
+  updateMeters();
+}}
+
+function setGenreB(gName) {{
+  if (!initAudio()) return;
+  ST.genreB = gName;
+  const gp = GENRE_PRESETS[gName];
+  ['jazz','rock','metal','classical','arcade','reggae'].forEach(k => document.getElementById("pb-" + k).classList.toggle("lit-cyan", k === gName));
+  gp.w.forEach((v, i) => SL_REFS["b" + i](v, false));
+  if (ST.nestMode === 'off') setNestMode('pocket');
+  setStatus(`ROW B (NESTED) -> ${{gp.label.toUpperCase()}} inside Host ${{GENRE_PRESETS[ST.genreA].label.toUpperCase()}}!`);
+  updateMeters();
+}}
+
 function loadScene(name) {{
   if (!initAudio()) return;
   if (ST.sellout) toggleSellout();
   ST.scene = name;
   ['lounge','organ','shred','crystal'].forEach(k => document.getElementById("sc-" + k).classList.toggle("lit-cyan", k === name));
   const S = {{
-    lounge:  {{ a:[0.72,0.55,0.10,0.25,0.45,0.30], b:[0.20,0.30,0.15,0.65,0.55,0.40], nestMode:'pocket', nestDepth:0.52, nestSubdiv:3, hit:0.68, edgy:0.54, live:0.68, bpm:104, ji:false, autoV:'auto',   solo:'guitar', msg:"EX.1 EDGY LOUNGE: Big-Band Brass, Rhodes, Walking Bass & Hollowbody Guitar!" }},
-    organ:   {{ a:[0.05,0.05,0.00,0.05,0.15,0.95], b:[0.85,0.20,0.80,0.15,0.05,0.00], nestMode:'full',   nestDepth:0.82, nestSubdiv:3, hit:0.78, edgy:0.44, live:0.78, bpm:114, ji:false, autoV:'auto',   solo:'rhodes', msg:"EX.2 ORGAN ⊃ BOOGIE: Pipe Organ Hymn Host ⊃ Swinging Triplet Runs!" }},
-    shred:   {{ a:[0.10,0.95,0.10,0.05,0.05,0.00], b:[0.05,0.10,0.95,0.15,0.05,0.05], nestMode:'pocket', nestDepth:0.80, nestSubdiv:4, hit:0.74, edgy:0.48, live:0.84, bpm:88,  ji:false, autoV:'guitar', solo:'guitar', msg:"EX.3 GUITAR ⊃ RUN: Plucked/Overdriven Guitar Host ⊃ Fast 32nd Runs!" }},
-    crystal: {{ a:[0.00,0.05,0.00,0.05,0.85,0.90], b:[0.00,0.00,0.00,0.10,0.30,0.85], nestMode:'pocket', nestDepth:0.55, nestSubdiv:3, hit:0.72, edgy:0.40, live:0.25, bpm:92,  ji:true,  autoV:'auto',   solo:'bell',   msg:"EX.4 PURE CRYSTAL: Zero-Noise Just-Intonation Cathedral Mode!" }},
+    lounge:  {{ gA:'jazz',      gB:'jazz',      nestMode:'pocket', nestDepth:0.52, nestSubdiv:3, hit:0.68, edgy:0.54, live:0.68, bpm:104, ji:false, autoV:'auto',   solo:'guitar', msg:"EX.1 EDGY LOUNGE: Big-Band Brass, Rhodes, Walking Bass & Hollowbody Guitar!" }},
+    organ:   {{ gA:'classical', gB:'rock',      nestMode:'full',   nestDepth:0.82, nestSubdiv:3, hit:0.78, edgy:0.44, live:0.78, bpm:114, ji:false, autoV:'auto',   solo:'rhodes', msg:"EX.2 ORGAN ⊃ BOOGIE: Classical Pipe Organ Host (A) ⊃ Rock Triplet Runs (B)!" }},
+    shred:   {{ gA:'rock',      gB:'metal',     nestMode:'pocket', nestDepth:0.80, nestSubdiv:4, hit:0.74, edgy:0.48, live:0.84, bpm:92,  ji:false, autoV:'guitar', solo:'guitar', msg:"EX.3 GUITAR ⊃ RUN: Rock Guitar Host (A) ⊃ Metal 32nd Runs (B)!" }},
+    crystal: {{ gA:'classical', gB:'classical', nestMode:'pocket', nestDepth:0.55, nestSubdiv:3, hit:0.72, edgy:0.40, live:0.25, bpm:92,  ji:true,  autoV:'auto',   solo:'bell',   msg:"EX.4 PURE CRYSTAL: Zero-Noise Just-Intonation Cathedral Mode!" }},
   }}[name];
-  S.a.forEach((v, i) => SL_REFS["a" + i](v, false));
-  S.b.forEach((v, i) => SL_REFS["b" + i](v, false));
+  setGenreA(S.gA); setGenreB(S.gB);
   SL_REFS.nestDepth(S.nestDepth, false);
   SL_REFS.hit(S.hit, false); SL_REFS.edgy(S.edgy, false); SL_REFS.live(S.live, false); SL_REFS.bpm(S.bpm, false);
   ST.hit = S.hit; ST.edgy = S.edgy; ST.live = S.live; ST.bpm = S.bpm;
@@ -1452,11 +1639,59 @@ function toggleRecord() {{
   }} else {{ mediaRec.stop(); ST.recording = false; b.textContent = "● TAPE REC"; b.classList.remove("lit"); }}
 }}
 
+function toggleQA() {{
+  initAudio();
+  ST.qaMode = !ST.qaMode;
+  document.getElementById("st-qa").classList.toggle("lit-cyan", ST.qaMode);
+  setStatus(ST.qaMode ? "Q ↔ A CALL & RESPONSE ON: Odd bars = Question (Row A, Left) · Even bars = Answer (Row B, Right)!" : "Q ↔ A OFF");
+}}
+function toggleThemeLock() {{
+  initAudio();
+  ST.themeLocked = !ST.themeLocked;
+  if (ST.themeLocked && ST.ivHist.length >= 6) ST.themeSeed = ST.ivHist.slice(-8);
+  const b = document.getElementById("st-theme");
+  b.classList.toggle("lit", ST.themeLocked);
+  b.textContent = ST.themeLocked ? "★ Theme Locked" : "★ Lock Theme";
+  setStatus(ST.themeLocked ? `★ THEME LOCKED (${{ST.themeSeed.length}}-step motif anchored!)` : "THEME UNLOCKED (free Autoseed evolution)");
+}}
+function triggerBuild() {{
+  initAudio();
+  ST.arcMode = 'build'; ST.arcBarsLeft = 4;
+  document.getElementById("st-build").classList.add("lit");
+  document.getElementById("st-breathe").classList.remove("lit-cyan");
+  setStatus("↗ 4-BAR BUILD CLIMAX: Lifting energy, brass swell, density & upper register!");
+}}
+function triggerBreathe() {{
+  initAudio();
+  ST.arcMode = 'breathe'; ST.arcBarsLeft = 4;
+  document.getElementById("st-breathe").classList.add("lit-cyan");
+  document.getElementById("st-build").classList.remove("lit");
+  setStatus("↘ 4-BAR BREATHE BREAKDOWN: Sparse phrasing & open hall space!");
+}}
+function triggerModulate() {{
+  initAudio();
+  const jumps = [2, 3, 5, 7];
+  const j = jumps[Math.floor(Math.random() * jumps.length)];
+  ST.transposeSemi = (ST.transposeSemi + j) % 12;
+  ST.chordStep += 1;
+  setStatus(`⟳ MODULATED +${{j}} semitones -> New key center (+${{ST.transposeSemi}}st from base)!`);
+}}
+
+document.getElementById("st-qa").addEventListener("click", toggleQA);
+document.getElementById("st-theme").addEventListener("click", toggleThemeLock);
+document.getElementById("st-build").addEventListener("click", triggerBuild);
+document.getElementById("st-breathe").addEventListener("click", triggerBreathe);
+document.getElementById("st-mod").addEventListener("click", triggerModulate);
+
 document.getElementById("btn-play").addEventListener("click", toggleBand);
 document.getElementById("btn-reseed").addEventListener("click", reseedTrajectory);
 document.getElementById("btn-sellout").addEventListener("click", toggleSellout);
 document.getElementById("btn-rec").addEventListener("click", toggleRecord);
 [1, 2, 3].forEach(n => document.getElementById("vis-" + n).addEventListener("click", () => setVision(n)));
+['jazz','rock','metal','classical','arcade','reggae'].forEach(g => {{
+  document.getElementById("pa-" + g).addEventListener("click", () => setGenreA(g));
+  document.getElementById("pb-" + g).addEventListener("click", () => setGenreB(g));
+}});
 ['lounge','organ','shred','crystal'].forEach(k => document.getElementById("sc-" + k).addEventListener("click", () => loadScene(k)));
 ['drums','bass','chords','lead'].forEach(k => document.getElementById("inst-" + k).addEventListener("click", () => toggleInst(k)));
 ['off','motif','both'].forEach(k => document.getElementById("ks-" + k).addEventListener("click", () => setKeySteer(k)));
