@@ -1,0 +1,163 @@
+{
+  "runtime_sec": 21.9,
+  "numerical_theorems": {
+    "theorems_1_to_6_verified": true
+  },
+  "real_epdnew_human_promoters": {
+    "zero_shot_invitro_auc": 0.8461,
+    "rows": [
+      {
+        "n_real_total": 12,
+        "n_per_class": 6,
+        "real_cnn": 0.9037,
+        "real_ridge": 0.8725,
+        "real_lc": 0.7282,
+        "naive_rp": 0.8461,
+        "mod_rp": 0.8846,
+        "mean_alpha_star": 0.55,
+        "bad_ctrl_auc": 0.8826,
+        "bad_ctrl_alpha": 0.0
+      },
+      {
+        "n_real_total": 24,
+        "n_per_class": 12,
+        "real_cnn": 0.9293,
+        "real_ridge": 0.8755,
+        "real_lc": 0.9084,
+        "naive_rp": 0.8461,
+        "mod_rp": 0.8832,
+        "mean_alpha_star": 0.7,
+        "bad_ctrl_auc": 0.8862,
+        "bad_ctrl_alpha": 0.0
+      },
+      {
+        "n_real_total": 48,
+        "n_per_class": 24,
+        "real_cnn": 0.925,
+        "real_ridge": 0.8721,
+        "real_lc": 0.8997,
+        "naive_rp": 0.8461,
+        "mod_rp": 0.8905,
+        "mean_alpha_star": 0.25,
+        "bad_ctrl_auc": 0.8817,
+        "bad_ctrl_alpha": 0.0
+      },
+      {
+        "n_real_total": 100,
+        "n_per_class": 50,
+        "real_cnn": 0.9305,
+        "real_ridge": 0.8967,
+        "real_lc": 0.908,
+        "naive_rp": 0.8461,
+        "mod_rp": 0.9047,
+        "mean_alpha_star": 0.425,
+        "bad_ctrl_auc": 0.9022,
+        "bad_ctrl_alpha": 0.0
+      }
+    ]
+  },
+  "real_sahu_gp5d_dna_low_snr": {
+    "zero_shot_invitro_auc": 0.4976,
+    "bad_prior_only_auc": 0.5024,
+    "discovered_tfs_at_80": [],
+    "rows": [
+      {
+        "n_real_total": 20,
+        "n_per_class": 10,
+        "real_cnn": 0.4966,
+        "real_ridge": 0.512,
+        "real_lc": 0.5,
+        "naive_rp": 0.4976,
+        "mod_rp": 0.5027,
+        "mean_alpha_star": 0.483,
+        "bad_ctrl_auc": 0.5032,
+        "bad_ctrl_alpha": 0.75
+      },
+      {
+        "n_real_total": 40,
+        "n_per_class": 20,
+        "real_cnn": 0.4999,
+        "real_ridge": 0.4963,
+        "real_lc": 0.5,
+        "naive_rp": 0.4976,
+        "mod_rp": 0.4986,
+        "mean_alpha_star": 0.558,
+        "bad_ctrl_auc": 0.5002,
+        "bad_ctrl_alpha": 0.642
+      },
+      {
+        "n_real_total": 80,
+        "n_per_class": 40,
+        "real_cnn": 0.4778,
+        "real_ridge": 0.4978,
+        "real_lc": 0.5,
+        "naive_rp": 0.4976,
+        "mod_rp": 0.5028,
+        "mean_alpha_star": 0.617,
+        "bad_ctrl_auc": 0.5031,
+        "bad_ctrl_alpha": 0.533
+      },
+      {
+        "n_real_total": 160,
+        "n_per_class": 80,
+        "real_cnn": 0.489,
+        "real_ridge": 0.4949,
+        "real_lc": 0.5,
+        "naive_rp": 0.4976,
+        "mod_rp": 0.4945,
+        "mean_alpha_star": 0.408,
+        "bad_ctrl_auc": 0.4975,
+        "bad_ctrl_alpha": 0.5
+      }
+    ]
+  },
+  "real_guitarset_unseen_players": {
+    "archive_only_auc": 0.6076,
+    "rows": [
+      {
+        "n_real_total": 12,
+        "n_rock": 3,
+        "real_ridge": 0.6421,
+        "real_lc": 0.5,
+        "naive_rp": 0.6076,
+        "mod_rp": 0.6152,
+        "mean_alpha_star": 0.881,
+        "bad_ctrl_auc": 0.559,
+        "bad_ctrl_alpha": 0.412
+      },
+      {
+        "n_real_total": 20,
+        "n_rock": 5,
+        "real_ridge": 0.6213,
+        "real_lc": 0.5126,
+        "naive_rp": 0.6076,
+        "mod_rp": 0.6313,
+        "mean_alpha_star": 0.562,
+        "bad_ctrl_auc": 0.5864,
+        "bad_ctrl_alpha": 0.119
+      },
+      {
+        "n_real_total": 32,
+        "n_rock": 8,
+        "real_ridge": 0.6764,
+        "real_lc": 0.5,
+        "naive_rp": 0.6076,
+        "mod_rp": 0.6237,
+        "mean_alpha_star": 0.869,
+        "bad_ctrl_auc": 0.5994,
+        "bad_ctrl_alpha": 0.287
+      },
+      {
+        "n_real_total": 48,
+        "n_rock": 12,
+        "real_ridge": 0.7459,
+        "real_lc": 0.5169,
+        "naive_rp": 0.6076,
+        "mod_rp": 0.6241,
+        "mean_alpha_star": 0.956,
+        "bad_ctrl_auc": 0.7303,
+        "bad_ctrl_alpha": 0.05
+      }
+    ]
+  }
+}

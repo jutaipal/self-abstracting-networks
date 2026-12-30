@@ -136,18 +136,29 @@ def _kantorovich_oof_mix_and_debias(
         else:
             lg_plan_oof[va_i] = lg_prior_r[va_i]
 
-    # Exact empirical Kantorovich mixing search (Theorem 2!) strictly on OOF predictions
-    best_a, best_ll = 0.0, -1e18
-    for a in np.linspace(0.0, 1.0, 21):
-        lg_m = (1.0 - a) * lg_real_oof + a * lg_plan_oof
-        p_m = 1.0 / (1.0 + np.exp(-np.clip(lg_m, -18.0, 18.0)))
-        ll = float(np.sum(y_real * np.log(p_m + 1e-9) + (1.0 - y_real) * np.log(1.0 - p_m + 1e-9)))
-        if ll > best_ll:
-            best_ll = ll
-            best_a = float(a)
+    # Exact scale-calibrated OOF Kantorovich mixing (Theorem 2!):
+    # Standardize each logit stream by its OOF std BEFORE mixing so an overconfident small-n
+    # estimator is never unfairly penalized by raw logit scale in log-loss!
+    sd_r = float(np.std(lg_real_oof)) + 1e-6
+    sd_p = float(np.std(lg_plan_oof)) + 1e-6
+    zr_oof = (lg_real_oof - float(np.mean(lg_real_oof))) / sd_r
+    zp_oof = (lg_plan_oof - float(np.mean(lg_plan_oof))) / sd_p
 
-    # Final fit on all n real examples
+    best_a, best_t, best_b, best_ll = 0.0, 1.0, 0.0, -1e18
+    p_base = float(np.clip(np.mean(y_real), 0.05, 0.95))
+    b_prior = float(np.log(p_base / (1.0 - p_base)))
+    for a in np.linspace(0.0, 1.0, 21):
+        z_m = (1.0 - a) * zr_oof + a * zp_oof
+        for temp in (0.5, 1.0, 1.8, 3.0):
+            lg_m = temp * z_m + b_prior
+            p_m = 1.0 / (1.0 + np.exp(-np.clip(lg_m, -18.0, 18.0)))
+            ll = float(np.sum(y_real * np.log(p_m + 1e-9) + (1.0 - y_real) * np.log(1.0 - p_m + 1e-9)))
+            if ll > best_ll:
+                best_ll, best_a, best_t, best_b = ll, float(a), float(temp), b_prior
+
+    # Final fit on all n real examples, using exact matching unit-scale normalization!
     clf_real = LogisticRegression(C=0.35, max_iter=800).fit(Xr, y_real)
+    lg_real_tr_all = clf_real.decision_function(Xr)
     lg_real_te = clf_real.decision_function(Xte)
     k_sp = 0
     if debias_shadow_prices and len(y_real) >= 10:
@@ -158,11 +169,19 @@ def _kantorovich_oof_mix_and_debias(
             hypersphere_compress=True, seed=seed + 99,
         )
         k_sp = len(fit_sp_all["active_ids"])
-        lg_plan_te = (0.60 * lg_prior_te + 0.40 * fit_sp_all["predict_logits"](Xte)) if k_sp > 0 else lg_prior_te
+        if k_sp > 0:
+            lg_plan_tr_all = 0.60 * lg_prior_r + 0.40 * fit_sp_all["predict_logits"](Xr)
+            lg_plan_te = 0.60 * lg_prior_te + 0.40 * fit_sp_all["predict_logits"](Xte)
+        else:
+            lg_plan_tr_all = lg_prior_r
+            lg_plan_te = lg_prior_te
     else:
+        lg_plan_tr_all = lg_prior_r
         lg_plan_te = lg_prior_te
 
-    lg_final = (1.0 - best_a) * lg_real_te + best_a * lg_plan_te
+    zr_te = (lg_real_te - float(np.mean(lg_real_tr_all))) / (float(np.std(lg_real_tr_all)) + 1e-6)
+    zp_te = (lg_plan_te - float(np.mean(lg_plan_tr_all))) / (float(np.std(lg_plan_tr_all)) + 1e-6)
+    lg_final = best_t * ((1.0 - best_a) * zr_te + best_a * zp_te) + best_b
     return 1.0 / (1.0 + np.exp(-np.clip(lg_final, -18.0, 18.0))), best_a, k_sp
 
 
