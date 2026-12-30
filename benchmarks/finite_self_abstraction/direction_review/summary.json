@@ -1,0 +1,112 @@
+{
+  "unit": {
+    "chosen": [
+      1
+    ],
+    "reported": 1.0,
+    "actual_EIG": 0.5,
+    "optimal_EIG": 0.5,
+    "optimal_allocation": [
+      1
+    ],
+    "reported_ratio": 1.0
+  },
+  "narrow_wins": {
+    "chosen": [
+      1,
+      0,
+      1
+    ],
+    "reported": 1.6780719051126378,
+    "actual_EIG": 0.8390359525563189,
+    "optimal_EIG": 0.9817370619874429,
+    "optimal_allocation": [
+      0,
+      1,
+      0
+    ],
+    "reported_ratio": 0.8546442678427176
+  },
+  "wide_wins": {
+    "chosen": [
+      1,
+      1
+    ],
+    "reported": 2.0,
+    "actual_EIG": 1.0,
+    "optimal_EIG": 1.0,
+    "optimal_allocation": [
+      1,
+      1
+    ],
+    "reported_ratio": 1.261859507142915
+  },
+  "load_first": {
+    "chosen": [
+      1,
+      0
+    ],
+    "reported": 0.13750352374993502,
+    "actual_EIG": 0.06875176187496751,
+    "optimal_EIG": 1.0,
+    "optimal_allocation": [
+      0,
+      1
+    ],
+    "reported_ratio": 1.0
+  },
+  "not_a_fair_cap": {
+    "chosen": [
+      1
+    ],
+    "reported": 1.0,
+    "actual_EIG": 0.5,
+    "optimal_EIG": 0.5,
+    "optimal_allocation": [
+      1
+    ],
+    "reported_ratio": 0.43067655807339306
+  },
+  "zero_cost": {
+    "chosen": [
+      0
+    ],
+    "reported": 0.0,
+    "actual_EIG": 0.0,
+    "optimal_EIG": 0.5,
+    "optimal_allocation": [
+      1
+    ],
+    "reported_ratio": 1.0
+  },
+  "contrast": {
+    "chosen": [
+      1,
+      0
+    ],
+    "reported": 1.584962500721156,
+    "actual_EIG": 0.792481250360578,
+    "optimal_EIG": 0.792481250360578,
+    "optimal_allocation": [
+      1,
+      0
+    ],
+    "reported_ratio": 1.0,
+    "target_variance_before": 2.0,
+    "target_variances_after": {
+      "sum": 2.0,
+      "first": 1.5
+    }
+  },
+  "max_gap_inverse": 4.440892098500626e-16,
+  "equal": {
+    "suboptimal": 4,
+    "mean_regret_fraction": 0.0007176689144776183,
+    "max_regret_fraction": 0.08004795034805545
+  },
+  "variable": {
+    "suboptimal": 40,
+    "mean_regret_fraction": 0.03353499249676638,
+    "max_regret_fraction": 0.5191199950755545
+  }
+}
