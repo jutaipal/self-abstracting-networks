@@ -1,0 +1,86 @@
+{
+  "runtime_sec": 19.7,
+  "comparisons": [
+    {
+      "label": "Debussy & Sibelius (Piano + Strings)",
+      "before": {
+        "sr": 22050,
+        "rms": 0.2,
+        "peak": 0.9,
+        "crest_db": 13.05,
+        "clip92_pct": 0.0,
+        "hard_flat_pct": 0.0,
+        "click_spikes": 0,
+        "am_roughness_pct": 39.5,
+        "hi_fizz_db": -29.71,
+        "abs_dc_offset": 0.017
+      },
+      "after": {
+        "sr": 44100,
+        "rms": 0.123,
+        "peak": 0.89,
+        "crest_db": 17.21,
+        "clip92_pct": 0.0,
+        "hard_flat_pct": 0.0,
+        "click_spikes": 0,
+        "am_roughness_pct": 41.4,
+        "hi_fizz_db": -29.01,
+        "abs_dc_offset": 0.0
+      }
+    },
+    {
+      "label": "Beethoven (Concert Piano)",
+      "before": {
+        "sr": 22050,
+        "rms": 0.15,
+        "peak": 0.9,
+        "crest_db": 15.58,
+        "clip92_pct": 0.0,
+        "hard_flat_pct": 0.0,
+        "click_spikes": 0,
+        "am_roughness_pct": 35.1,
+        "hi_fizz_db": -25.06,
+        "abs_dc_offset": 0.00039
+      },
+      "after": {
+        "sr": 44100,
+        "rms": 0.113,
+        "peak": 0.89,
+        "crest_db": 17.96,
+        "clip92_pct": 0.0,
+        "hard_flat_pct": 0.0,
+        "click_spikes": 0,
+        "am_roughness_pct": 36.7,
+        "hi_fizz_db": -23.79,
+        "abs_dc_offset": 0.0
+      }
+    },
+    {
+      "label": "Dark Arena Q->A (Sisters x Moore)",
+      "before": {
+        "sr": 44100,
+        "rms": 0.263,
+        "peak": 0.94,
+        "crest_db": 11.07,
+        "clip92_pct": 0.0081,
+        "hard_flat_pct": 0.00149,
+        "click_spikes": 375,
+        "am_roughness_pct": 36.9,
+        "hi_fizz_db": -21.76,
+        "abs_dc_offset": 0.00019
+      },
+      "after": {
+        "sr": 44100,
+        "rms": 0.151,
+        "peak": 0.89,
+        "crest_db": 15.39,
+        "clip92_pct": 0.0,
+        "hard_flat_pct": 0.0,
+        "click_spikes": 0,
+        "am_roughness_pct": 28.6,
+        "hi_fizz_db": -27.78,
+        "abs_dc_offset": 0.0
+      }
+    }
+  ]
+}
