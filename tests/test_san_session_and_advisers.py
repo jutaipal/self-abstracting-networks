@@ -577,4 +577,41 @@ def test_bug003_autonomous_abs_cusp_and_continuous_hinge_knee():
     assert n_null_fp <= 1
 
 
+def test_feature_units_prevents_cross_unit_abs_diff_and_persists(tmp_path):
+    """Verify optional `feature_units` blocks nonsensical cross-unit `abs_diff` while allowing
+    same-unit physical differences (e.g. optical colors |g-r| or board file distances)."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(709)
+    X_tr = rng.uniform(-2.0, 2.0, size=(500, 4))
+    X_va = rng.uniform(-2.0, 2.0, size=(240, 4))
+    X_te = rng.uniform(-2.0, 2.0, size=(200, 4))
+    # True signal uses |x0 - x1| (same unit 'mag') + x2 (unit 'kpc')
+    fn = lambda X: 2.0 * np.abs(X[:, 0] - X[:, 1]) + 1.2 * X[:, 2]
+    units = ["mag", "mag", "kpc", "morph"]
+
+    sess = SANSession(
+        X_tr, fn(X_tr) + rng.normal(0, 0.08, len(X_tr)),
+        X_va, fn(X_va) + rng.normal(0, 0.08, len(X_va)),
+        feature_names=["g", "r", "R_kpc", "Hubble_T"],
+        feature_units=units,
+        strategy={"interaction_order": 2},
+        budget=SessionBudget(max_rounds=6),
+        seed=709,
+    )
+    sess.run()
+    fids = {sp.feature_id for sp in sess.active_features}
+    assert "abs_diff_0_1" in fids
+    for sp in sess.active_features:
+        if sp.kind == "abs_diff":
+            assert units[sp.indices[0]] == units[sp.indices[1]]
+    assert sess.evaluate_test(X_te, fn(X_te))["r2"] > 0.95
+
+    p = tmp_path / "units_sess.json"
+    sess.save(p)
+    loaded = SANSession.load(p, X_train=X_tr, y_train=fn(X_tr), X_val=X_va, y_val=fn(X_va))
+    assert loaded.feature_units == units
+
+
+
 

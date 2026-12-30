@@ -111,6 +111,7 @@ def build_astronomy_tasks(seed: int = 2026) -> List[DomainTask]:
         symmetry_probe=_sdss_sym_probe,
         symmetry_transform=None,  # Brightness carries weak Malmquist info, so diagnostic only
         shared_scale_groups=[[0, 1, 2, 3, 4, 5]],  # preserve exact u-g, g-r, r-i, i-z colors!
+        feature_units=["mag", "mag", "mag", "mag", "mag", "mag", "arcsec", "ext_mag"],
         metadata={
             "source": "SDSS DR17 SkyServer SpecObj+PhotoObj",
             "sha256_prefix16": _sha256_prefix(sdss_path),
@@ -193,6 +194,7 @@ def build_astronomy_tasks(seed: int = 2026) -> List[DomainTask]:
         cat_threshold=cat_thr_e,
         symmetry_probe=_exo_sym_probe,
         symmetry_transform=None,
+        feature_units=["day", "AU", "R_earth", "M_earth", "ecc", "K", "R_sun", "M_sun", "dex_FeH", "logg"],
         metadata={
             "source": "NASA Exoplanet Archive pscomppars (complete rows, host-star-disjoint)",
             "sha256_prefix16": _sha256_prefix(exo_path),

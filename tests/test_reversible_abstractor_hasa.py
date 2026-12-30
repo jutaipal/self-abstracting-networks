@@ -63,3 +63,23 @@ def test_reversible_abstractor_recovers_uncertain_direction_and_zero_null_fps() 
     rsa_n = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, seed=42)
     rep_n = rsa_n.fit(null_data)
     assert sum(len(v) for v in rep_n.per_context_active_features.values()) == 0
+
+
+def test_bug004_revise_on_new_batch_handles_unseen_ood_context():
+    """Regression test for BUG-004: unseen context_id passed to revise_on_new_batch routes to the
+    best-fitting existing cluster and reversibly splits if the new OOD law differs."""
+    rng = np.random.default_rng(404)
+    X_a = rng.normal(size=(160, 5))
+    y_a = (2.0 * X_a[:, 0] + rng.normal(0, 0.4, 160) > 0).astype(float)
+    X_ood = rng.normal(size=(160, 5))
+    # OOD context flips law onto feature 2 -> should register AND trigger split/revision cleanly!
+    y_ood = (2.2 * X_ood[:, 2] + rng.normal(0, 0.4, 160) > 0).astype(float)
+
+    kn = KantorovichNovozhilovAbstractor(max_capacity=3, alpha_fwer=0.05, seed=404)
+    kn.fit({"train_ctx": (X_a, y_a)})
+    revised, stale_nll, rev_nll = kn.revise_on_new_batch("unseen_ood_ctx", X_ood[:100], y_ood[:100])
+    assert "unseen_ood_ctx" in kn.contexts_
+    assert revised is True and rev_nll < stale_nll
+    p_ood = kn.predict_proba("unseen_ood_ctx", X_ood[100:])
+    assert float(np.mean((p_ood >= 0.5) == (y_ood[100:] >= 0.5))) > 0.85
+

@@ -303,6 +303,7 @@ def build_chess_tasks(seed: int = 2026) -> List[DomainTask]:
         symmetry_probe=_krk_sym_probe,
         symmetry_transform=_krk_sym_transform,
         shared_scale_groups=[[0, 2, 4], [1, 3, 5]],
+        feature_units=["file", "rank", "file", "rank", "file", "rank"],
         metadata={
             "source": "UCI ML Repository King-Rook vs King (krkopt.data)",
             "sha256_prefix16": _sha256_prefix(krk_path),

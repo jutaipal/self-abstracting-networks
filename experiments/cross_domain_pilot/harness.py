@@ -100,6 +100,7 @@ class DomainTask:
     # symmetry_transform(X) -> (X_sym, sign) where sign=+1 for invariance, -1 for antisymmetry
     grid_shape: Optional[Tuple[int, int, int]] = None  # (C, H, W) if 2D board grid
     shared_scale_groups: Optional[List[List[int]]] = None  # indices sharing one scale (preserves exact diffs!)
+    feature_units: Optional[List[Optional[str]]] = None    # physical units preventing cross-unit abs_diff!
     metadata: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -548,6 +549,7 @@ def _run_single_seed(task: DomainTask, seed: int, *, san_max_rounds: int = 16) -
         val_confirm_frac=0.35,
         val_groups=task.val_groups,
         feature_names=task.feature_names,
+        feature_units=task.feature_units,
         cat_threshold=task.cat_threshold,
         seed=seed,
     )
@@ -592,6 +594,7 @@ def _run_single_seed(task: DomainTask, seed: int, *, san_max_rounds: int = 16) -
         val_confirm_frac=0.35,
         val_groups=task.val_groups,
         feature_names=task.feature_names,
+        feature_units=task.feature_units,
         cat_threshold=task.cat_threshold,
         seed=seed,
     )
@@ -751,6 +754,7 @@ def _run_single_seed(task: DomainTask, seed: int, *, san_max_rounds: int = 16) -
         val_confirm_frac=0.35,
         val_groups=task.val_groups,
         feature_names=task.feature_names,
+        feature_units=task.feature_units,
         cat_threshold=task.cat_threshold,
         seed=seed + 99,
     )

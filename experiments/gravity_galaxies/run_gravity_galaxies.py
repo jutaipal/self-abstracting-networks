@@ -247,6 +247,7 @@ def build_planets_kepler_dataset(seed: int = 2026) -> Dict[str, Any]:
         "title": "Real Planetary & Exoplanet Orbital Gravity (Host-Disjoint)",
         "data_source": "real_public",
         "feature_names": fcols,
+        "feature_units": ["log_AU", "log_Msun", "log_Mearth", "ecc", "log_Rsun", "dex_FeH", "noise"],
         "X_train": df_tr[fcols].to_numpy(dtype=np.float64),
         "y_train": df_tr["log10_gobs"].to_numpy(dtype=np.float64),
         "X_val": df_va[fcols].to_numpy(dtype=np.float64),
@@ -370,6 +371,7 @@ def build_planets_trajectory_dataset(seed: int = 2026) -> Dict[str, Any]:
         "title": "Noisy Astrometric Planet Orbits (x(t),y(t) -> a_r(t))",
         "data_source": "exact_simulation",
         "feature_names": fcols,
+        "feature_units": ["log_AU", "log_Msun", "log_Mearth", "log_vel", "vel", "rad", "noise"],
         "X_train": X_tr, "y_train": y_tr,
         "X_val": X_va, "y_val": y_va, "val_groups": grp_va,
         "X_test_id": X_id, "y_test_id": y_id, "y_newton_id": yn_id,
@@ -419,6 +421,7 @@ def build_sparc_galaxy_dataset(df_sparc: pd.DataFrame, seed: int = 2026) -> Dict
         "title": "Real SPARC Spinning Galaxies (Galaxy-Disjoint, LSB Dwarf OOD)",
         "data_source": "real_public",
         "feature_names": fcols,
+        "feature_units": ["log_acc", "log_kpc", "log_sb", "frac", "frac", "log_lum", "log_kpc", "morph"],
         "X_train": df_tr[fcols].to_numpy(dtype=np.float64),
         "y_train": df_tr["log10_gobs"].to_numpy(dtype=np.float64),
         "X_val": df_va[fcols].to_numpy(dtype=np.float64),
@@ -518,6 +521,7 @@ def build_unified_planets_galaxies_dataset(
         "title": "Unified Gravity: Planets + Spinning Galaxies (14 Decades)",
         "data_source": "real_public",
         "feature_names": ["log10_gbar", "log10_R_m", "log10_M_bar_kg", "distr_noise"],
+        "feature_units": ["log_acc", "log_m", "log_kg", "noise"],
         "X_train": X_tr, "y_train": y_tr,
         "X_val": X_va, "y_val": y_va, "val_groups": val_groups,
         "X_test_id": X_id, "y_test_id": y_id, "y_newton_id": yn_id,
@@ -659,7 +663,7 @@ def run_gravity_task(task: Dict[str, Any], *, seeds: Sequence[int] = (42, 137, 2
             prior=None, strategy=san_strat,
             budget=SessionBudget(max_rounds=16, max_wall_seconds=35.0),
             kraft_alpha=0.05, val_confirm_frac=0.35, val_groups=task.get("val_groups"),
-            feature_names=fnames, cat_threshold=cat_thr, seed=seed,
+            feature_names=fnames, feature_units=task.get("feature_units"), cat_threshold=cat_thr, seed=seed,
         )
         san_sess.run()
         rbb_san = _fit_rbb_residual_hunter(
@@ -691,7 +695,7 @@ def run_gravity_task(task: Dict[str, Any], *, seeds: Sequence[int] = (42, 137, 2
             prior=None, strategy=san_strat, eki_candidates=enh_cands,
             budget=SessionBudget(max_rounds=16, max_wall_seconds=35.0),
             kraft_alpha=0.05, val_confirm_frac=0.35, val_groups=task.get("val_groups"),
-            feature_names=fnames, cat_threshold=cat_thr, seed=seed,
+            feature_names=fnames, feature_units=task.get("feature_units"), cat_threshold=cat_thr, seed=seed,
         )
         enh_sess.run()
         rbb_enh = _fit_rbb_residual_hunter(

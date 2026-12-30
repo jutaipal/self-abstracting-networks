@@ -202,6 +202,7 @@ class SANSession:
         val_confirm_frac: float = 0.35,
         val_groups: Optional[Sequence[Any]] = None,
         feature_names: Optional[Sequence[str]] = None,
+        feature_units: Optional[Sequence[Optional[str]]] = None,
         initial_features: Optional[Sequence[Any]] = None,
         cat_threshold: float = 1.5,
         consult_every: int = 1,
@@ -233,6 +234,12 @@ class SANSession:
             if feature_names is not None
             else [f"x{j}" for j in range(self.n_features)]
         )
+        self.feature_units: Optional[List[Optional[str]]] = None
+        if feature_units is not None:
+            fu_list = [None if u is None else str(u) for u in feature_units]
+            if len(fu_list) != self.n_features:
+                raise ValueError(f"feature_units length {len(fu_list)} != n_features {self.n_features}")
+            self.feature_units = fu_list
         self.cat_threshold = float(cat_threshold)
         self.consult_every = max(1, int(consult_every))
 
@@ -503,6 +510,12 @@ class SANSession:
                     for off in hits:
                         b_loc = a_loc + 1 + int(off)
                         ci, cj = int(cols_p[a_loc]), int(cols_p[b_loc])
+                        # Unit-compatibility guard: when feature_units is declared, never take
+                        # |x_i - x_j| across incompatible physical units (e.g. luminosity - Hubble_T)!
+                        if self.feature_units is not None:
+                            ui, uj = self.feature_units[ci], self.feature_units[cj]
+                            if ui is None or uj is None or ui != uj:
+                                continue
                         i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
                         pairs_out.append({
                             "i": i_c,
@@ -1651,6 +1664,7 @@ class SANSession:
             "eki_candidates": [sp.to_dict() for sp in self.eki_candidates],
             "active_features": [sp.to_dict() for sp in self.active_features],
             "feature_scales": dict(self._feature_scales),
+            "feature_units": None if self.feature_units is None else list(self.feature_units),
             "weights": self.weights_.tolist(),
             "bias": float(self.bias_),
             "resid_std": float(self.resid_std_),
@@ -1682,6 +1696,9 @@ class SANSession:
         self._val_confirm_idx = np.asarray(st["val_confirm_idx"], dtype=np.int64)
         if "feature_names" in st:
             self.feature_names = [str(nm) for nm in st["feature_names"]]
+        if "feature_units" in st:
+            fu = st["feature_units"]
+            self.feature_units = None if fu is None else [None if u is None else str(u) for u in fu]
         self.status = str(st["status"])
         self.round_idx = int(st["round_idx"])
         self._kraft_eval_step = max(old_kraft_step, int(st.get("kraft_eval_step", self.round_idx)))

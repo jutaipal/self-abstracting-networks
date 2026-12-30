@@ -115,12 +115,12 @@ def _eval_multicontext_task(
         kn_id_ys.append(yk)
     kn_id_m = _eval_probs(np.concatenate(kn_id_preds), np.concatenate(kn_id_ys))
 
-    # Zero-shot OOD (using existing context) vs. Reversible `revise_on_new_batch` drift adaptation on half of OOD!
+    # Zero-shot OOD (using existing context) vs. Reversible `revise_on_new_batch` on UNSEEN OOD context_id (BUG-004 fixed!)
     first_ctx = next(iter(ctx_tr_s.keys()))
     kn_ood_zero_m = _eval_probs(kn.predict_proba(first_ctx, X_ood_s), y_ood)
     n_adapt = len(y_ood) // 2
-    revised_flag, stale_nll, rev_nll = kn.revise_on_new_batch(first_ctx, X_ood_s[:n_adapt], y_ood[:n_adapt])
-    kn_ood_rev_m = _eval_probs(kn.predict_proba(first_ctx, X_ood_s[n_adapt:]), y_ood[n_adapt:])
+    revised_flag, stale_nll, rev_nll = kn.revise_on_new_batch(ood_ctx_name, X_ood_s[:n_adapt], y_ood[:n_adapt])
+    kn_ood_rev_m = _eval_probs(kn.predict_proba(ood_ctx_name, X_ood_s[n_adapt:]), y_ood[n_adapt:])
 
     # Permuted-label null check for KantorovichNovozhilovAbstractor!
     rng_n = np.random.default_rng(seed + 777)
