@@ -50,6 +50,11 @@ from .red_plenty import (
     kraft_shadow_price_accept,
     nested_macro_invariant_augment,
 )
+from .reversible_abstractor import (
+    ContextAbstractionState,
+    ReversibleAbstractorReport,
+    ReversibleSovietSelfAbstractor,
+)
 from .router import StrategicMetaAuditor
 from .soviet_planning import (
     IADResult,
@@ -72,6 +77,7 @@ from .types import (
 
 __all__ = [
     "CandidateEvaluation",
+    "ContextAbstractionState",
     "CrystalFluidConsolidator",
     "DiagnosticState",
     "ExternalEKIPillar",
@@ -89,6 +95,8 @@ __all__ = [
     "RedPlentyMixResult",
     "RedPlentyPriorMixerWorker",
     "RentalSlotDecision",
+    "ReversibleAbstractorReport",
+    "ReversibleSovietSelfAbstractor",
     "ScopedAbstractionCeilingResult",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
