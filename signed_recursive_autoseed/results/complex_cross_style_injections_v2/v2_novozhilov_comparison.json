@@ -1,0 +1,135 @@
+{
+  "runtime_sec": 35.9,
+  "tracks": {
+    "01_v2_NON_NESTED_reggae_groove_on_vivaldi_baroque.wav": {
+      "mp3": "01_v2_NON_NESTED_reggae_groove_on_vivaldi_baroque.mp3",
+      "audio": {
+        "duration_sec": 38.12,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.52,
+        "crest_db": 16.52,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.015,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 396.6,
+        "centroid_jitter_hz": 549.5,
+        "centroid_p95_p05_jump_hz": 1225.4,
+        "upper_mid_harshness_ratio": 0.1519,
+        "mod_50hz_sideband_index": 0.0484,
+        "spectral_flux_mean": 0.2687,
+        "stereo_lr_corr": 0.992
+      },
+      "novozhilov_feedback_cost_v2": 0.854,
+      "novozhilov_feedback_cost_v1": 0.874
+    },
+    "02_v2_NON_NESTED_digdug_c64_integrated_sisters_goth.wav": {
+      "mp3": "02_v2_NON_NESTED_digdug_c64_integrated_sisters_goth.mp3",
+      "audio": {
+        "duration_sec": 32.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.59,
+        "crest_db": 16.59,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 552.8,
+        "centroid_jitter_hz": 325.0,
+        "centroid_p95_p05_jump_hz": 1070.7,
+        "upper_mid_harshness_ratio": 0.0539,
+        "mod_50hz_sideband_index": 0.0405,
+        "spectral_flux_mean": 0.2809,
+        "stereo_lr_corr": 0.893
+      },
+      "novozhilov_feedback_cost_v2": 0.443,
+      "novozhilov_feedback_cost_v1": 2.201
+    },
+    "03_v2_NESTED_warm_c64_celesta_inside_debussy_piano.wav": {
+      "mp3": "03_v2_NESTED_warm_c64_celesta_inside_debussy_piano.mp3",
+      "audio": {
+        "duration_sec": 35.49,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.57,
+        "crest_db": 16.57,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 494.9,
+        "centroid_jitter_hz": 159.9,
+        "centroid_p95_p05_jump_hz": 526.0,
+        "upper_mid_harshness_ratio": 0.0058,
+        "mod_50hz_sideband_index": 0.0223,
+        "spectral_flux_mean": 0.2511,
+        "stereo_lr_corr": 0.925
+      },
+      "novozhilov_feedback_cost_v2": 0.176,
+      "novozhilov_feedback_cost_v1": 0.554
+    },
+    "04_v2_OVERLAPPING_consonant_bach_x_santana_reggae.wav": {
+      "mp3": "04_v2_OVERLAPPING_consonant_bach_x_santana_reggae.mp3",
+      "audio": {
+        "duration_sec": 38.85,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -16.01,
+        "crest_db": 15.01,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 444.7,
+        "centroid_jitter_hz": 154.2,
+        "centroid_p95_p05_jump_hz": 443.2,
+        "upper_mid_harshness_ratio": 0.02,
+        "mod_50hz_sideband_index": 0.0655,
+        "spectral_flux_mean": 0.2003,
+        "stereo_lr_corr": 0.972
+      },
+      "novozhilov_feedback_cost_v2": 0.381,
+      "novozhilov_feedback_cost_v1": 1.46
+    },
+    "05_v2_OVERLAPPING_warm_c64_x_moore_baroque.wav": {
+      "mp3": "05_v2_OVERLAPPING_warm_c64_x_moore_baroque.mp3",
+      "audio": {
+        "duration_sec": 38.12,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.68,
+        "crest_db": 14.68,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.056
+      },
+      "acoustic": {
+        "centroid_mean_hz": 582.1,
+        "centroid_jitter_hz": 94.1,
+        "centroid_p95_p05_jump_hz": 286.0,
+        "upper_mid_harshness_ratio": 0.0186,
+        "mod_50hz_sideband_index": 0.0558,
+        "spectral_flux_mean": 0.2346,
+        "stereo_lr_corr": 0.951
+      },
+      "novozhilov_feedback_cost_v2": 0.368,
+      "novozhilov_feedback_cost_v1": 1.249
+    }
+  }
+}

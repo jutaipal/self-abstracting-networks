@@ -1,0 +1,92 @@
+{
+  "01_NON_NESTED_reggae_groove_on_vivaldi_baroque.wav": {
+    "symbolic": {
+      "chord_scale_clash_rate": 0.0,
+      "vertical_dissonance_rate": 0.02,
+      "lead_attack_collision_rate": 0.0,
+      "root_cause": "Clean: Reggae rhythm realized IN Vivaldi's harpsichord/organ timbre, 0% key clash!"
+    },
+    "acoustic": {
+      "centroid_mean_hz": 403.1,
+      "centroid_jitter_hz": 558.3,
+      "centroid_p95_p05_jump_hz": 1259.9,
+      "upper_mid_harshness_ratio": 0.1551,
+      "mod_50hz_sideband_index": 0.0478,
+      "spectral_flux_mean": 0.2702,
+      "stereo_lr_corr": 0.991
+    },
+    "novozhilov_feedback_cost": 0.874
+  },
+  "02_NON_NESTED_digdug_c64_melody_on_sisters_goth.wav": {
+    "symbolic": {
+      "chord_scale_clash_rate": 0.328,
+      "vertical_dissonance_rate": 0.297,
+      "lead_attack_collision_rate": 0.125,
+      "root_cause": "BUG FOUND: Raw minor DigDug offsets (+3,+10) transposed onto C/D/G major roots -> Eb/C, F/D, Bb/G minor-2nd clashes!"
+    },
+    "acoustic": {
+      "centroid_mean_hz": 503.7,
+      "centroid_jitter_hz": 322.1,
+      "centroid_p95_p05_jump_hz": 1057.2,
+      "upper_mid_harshness_ratio": 0.0477,
+      "mod_50hz_sideband_index": 0.0437,
+      "spectral_flux_mean": 0.3637,
+      "stereo_lr_corr": 0.864
+    },
+    "novozhilov_feedback_cost": 2.201
+  },
+  "03_NESTED_c64_digdug_inside_debussy_piano.wav": {
+    "symbolic": {
+      "chord_scale_clash_rate": 0.0,
+      "vertical_dissonance_rate": 0.04,
+      "lead_attack_collision_rate": 0.15,
+      "root_cause": "TIMBRE SHOCK: 0% pitch clash, but bright 4.6kHz 50Hz square-wave sidebands jump violently out of soft acoustic piano!"
+    },
+    "acoustic": {
+      "centroid_mean_hz": 535.8,
+      "centroid_jitter_hz": 227.1,
+      "centroid_p95_p05_jump_hz": 669.3,
+      "upper_mid_harshness_ratio": 0.0172,
+      "mod_50hz_sideband_index": 0.0426,
+      "spectral_flux_mean": 0.2703,
+      "stereo_lr_corr": 0.894
+    },
+    "novozhilov_feedback_cost": 0.554
+  },
+  "04_OVERLAPPING_bach_counterpoint_x_santana_reggae.wav": {
+    "symbolic": {
+      "chord_scale_clash_rate": 0.0,
+      "vertical_dissonance_rate": 0.421,
+      "lead_attack_collision_rate": 0.139,
+      "root_cause": "VOICE-LEADING CLASH: Uncoordinated 100% same-register overlap -> harsh 2nd/7th/tritone rubs between Bach & Santana!"
+    },
+    "acoustic": {
+      "centroid_mean_hz": 567.2,
+      "centroid_jitter_hz": 194.7,
+      "centroid_p95_p05_jump_hz": 584.3,
+      "upper_mid_harshness_ratio": 0.0341,
+      "mod_50hz_sideband_index": 0.0556,
+      "spectral_flux_mean": 0.2336,
+      "stereo_lr_corr": 0.961
+    },
+    "novozhilov_feedback_cost": 1.46
+  },
+  "05_OVERLAPPING_PLUS_NON_NESTED_c64_digdug_x_moore_baroque.wav": {
+    "symbolic": {
+      "chord_scale_clash_rate": 0.0,
+      "vertical_dissonance_rate": 0.311,
+      "lead_attack_collision_rate": 0.146,
+      "root_cause": "DOUBLE CLASH: 50Hz C64 arps collide in the SAME octave with Moore's crying bends -> dissonant rubs + timbral shock!"
+    },
+    "acoustic": {
+      "centroid_mean_hz": 608.4,
+      "centroid_jitter_hz": 124.0,
+      "centroid_p95_p05_jump_hz": 398.0,
+      "upper_mid_harshness_ratio": 0.0309,
+      "mod_50hz_sideband_index": 0.0714,
+      "spectral_flux_mean": 0.304,
+      "stereo_lr_corr": 0.911
+    },
+    "novozhilov_feedback_cost": 1.249
+  }
+}
