@@ -1,0 +1,101 @@
+{
+  "runtime_sec": 24.0,
+  "tracks": [
+    {
+      "tag": "01_musical_exact_2moz_4viv_4arcade",
+      "title": "1. Musical Exact 2:4:4 Mix (Tonal Manifold, Zero De Bruijn!)",
+      "bpm": 130.0,
+      "dur_s": 31.38,
+      "pure_pitch_e2e": [
+        0.171,
+        0.432,
+        0.397
+      ],
+      "pure_pitch_ki1": [
+        0.304,
+        0.162,
+        0.533
+      ],
+      "local_L8_maxP": 0.722,
+      "musicality": {
+        "in_key_pct": 100.0,
+        "chord_landing_pct": 84.4,
+        "mean_qa_score": 0.093
+      },
+      "mp3": "mp3s/01_musical_exact_2moz_4viv_4arcade.mp3",
+      "wav": "wavs/01_musical_exact_2moz_4viv_4arcade.wav"
+    },
+    {
+      "tag": "02_musical_global_cancel_local_intact",
+      "title": "2. Musical Global-Cancel / Local-Intact Mosaic (Pure-Pitch Solved)",
+      "bpm": 128.0,
+      "dur_s": 31.87,
+      "pure_pitch_e2e": [
+        0.428,
+        0.372,
+        0.199
+      ],
+      "pure_pitch_ki1": [
+        0.467,
+        0.48,
+        0.053
+      ],
+      "local_L8_maxP": 0.723,
+      "musicality": {
+        "in_key_pct": 100.0,
+        "chord_landing_pct": 68.8,
+        "mean_qa_score": 0.149
+      },
+      "mp3": "mp3s/02_musical_global_cancel_local_intact.mp3",
+      "wav": "wavs/02_musical_global_cancel_local_intact.wav"
+    },
+    {
+      "tag": "03_musical_50pct_stealth_arcade",
+      "title": "3. Musical 50% STEALTH Arcade + 50% Mozart (Fools Pure-Pitch E2E!)",
+      "bpm": 126.0,
+      "dur_s": 32.38,
+      "pure_pitch_e2e": [
+        0.233,
+        0.752,
+        0.015
+      ],
+      "pure_pitch_ki1": [
+        0.3,
+        0.412,
+        0.289
+      ],
+      "local_L8_maxP": 0.748,
+      "musicality": {
+        "in_key_pct": 100.0,
+        "chord_landing_pct": 80.6,
+        "mean_qa_score": 0.22
+      },
+      "mp3": "mp3s/03_musical_50pct_stealth_arcade.mp3",
+      "wav": "wavs/03_musical_50pct_stealth_arcade.wav"
+    },
+    {
+      "tag": "04_musical_50pct_explicit_arcade",
+      "title": "4. Musical 50% EXPLICIT Arcade + 50% Mozart (Same Chords, High-Attr!)",
+      "bpm": 126.0,
+      "dur_s": 32.38,
+      "pure_pitch_e2e": [
+        0.13,
+        0.126,
+        0.744
+      ],
+      "pure_pitch_ki1": [
+        0.33,
+        0.67,
+        0.001
+      ],
+      "local_L8_maxP": 0.58,
+      "musicality": {
+        "in_key_pct": 100.0,
+        "chord_landing_pct": 78.1,
+        "mean_qa_score": 0.119
+      },
+      "mp3": "mp3s/04_musical_50pct_explicit_arcade.mp3",
+      "wav": "wavs/04_musical_50pct_explicit_arcade.wav"
+    }
+  ]
+}
