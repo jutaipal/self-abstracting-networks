@@ -411,6 +411,17 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - **Music (`965` 56-D works + 6 Stereo MP3s):** `SubtractiveVisionOperator(k=3)` omitted `55.9%` clutter and `StereotypicVisionOperator(k=2, α=1.75)` omitted `61.2%` clutter while sharpening main axes `1.75×`; 6 minimalist/archetypal stereo MP3s (`SM01–SM06`) hit `SilenceFG = 0.24–0.62` (`12–25` notes) vs. cluttered control `SC01` (`0.14`, `240` notes).
   - **Text (`Qwen2.5-1.5B` Residual Anti-Clutter Steering):** `ST01–ST06` hit `75.7%–86.1%` clutter omission (`8.7–14.4` words/sent) vs. cluttered AI control `STC01` (`29.3%`, `26.3` words/sent).
 
+---
+
+## Stage 26: Music-Thread Feature Extraction, Modified "Red Plenty", DeepLIFT Pioneer & Nested Macro-Invariant Visionary Injection
+
+- **Code & Results:** [run_stage26_pioneer_red_plenty_and_nested_injection.py](run_stage26_pioneer_red_plenty_and_nested_injection.py), [stage26_results.json](results/stage26_pioneer_red_plenty_nested/stage26_results.json), [nested_visionary_injection_gallery.html](results/stage26_pioneer_red_plenty_nested/nested_visionary_injection_gallery.html), [stage26_nested_injection_gallery_grid.png](results/stage26_pioneer_red_plenty_nested/stage26_nested_injection_gallery_grid.png), [stage26_pioneer_red_plenty_and_nested_audit.png](results/stage26_pioneer_red_plenty_nested/stage26_pioneer_red_plenty_and_nested_audit.png).
+- **Modified "Red Plenty" (`san.hasa.red_plenty`, `0cbf7a3` + `7d97c89`) on 68 Blind Visual Ratings (`groups=series`):** Kantorovich OOF mixing rescued binary LOSO-CV from pure Layer-Cake `0.494 → 0.796` (`Spearman +0.042 → +0.430`, $\alpha^* = 1.00$), 100% rejected an inverted slop prior ($\alpha^* = 0.000$), and the Scoped Feature Abstractor ("no 8.888=9") stopped cleanly at Level 3 (`L3_MultiScale_J1+J2`: `+10.11b`) before the Level 4 decoy (`0.0b`).
+- **Confounder-Guarded `DeepLIFTResidualProposer` (Platt Offset-BCE) on 620 Real Symbolic Songs:** Exact DeepLIFT conservation (`0.00e+00`), `24.6%` domain confounder share flagged, zero false-positive hallucination (`0` spurious motifs; Theorem 4 zero-drift monotonicity at `0.6830` test AUC).
+- **Forensic Visual Audit + 8 Nested Macro-Invariant Artworks (`N01–N08`):** Locked serene Bauhaus/Scandi macro-skeletons while injecting razor-sharp extracted micro-features (`88.0%` mean clutter omission, `orient_coh = 0.76`, with pure Zero-NN Theorem 3 `N08` Bauhaus × 5-fold Penrose lattice hitting `90.6%` omission and `58.3%` `J1+J2`).
+- **4 Nested v4-Law Stereo MP3s (`NM01–NM04`) Audited by `asa_audit_v3_theme_and_evenness` (`5384da8`):** Cut stepwise rate to `12.5%–23.1%` (vs. v3 `71.6%` bug), raised figure-ground silence to `0.75–0.94`, and eliminated positive polynomial lag-1 autocorrelation (`+0.93 → -0.98`).
+
+
 
 
 

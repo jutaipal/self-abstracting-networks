@@ -1,0 +1,337 @@
+{
+  "part1_red_plenty_68_ratings": {
+    "pure_layer_cake_vis": {
+      "spearman": 0.042,
+      "p_val": 0.73384,
+      "auc_vis": 0.494,
+      "auc_not_slop": 0.5304
+    },
+    "pure_zeroshot_j12": {
+      "spearman": 0.4636,
+      "p_val": 7e-05,
+      "auc_vis": 0.8254,
+      "auc_not_slop": 0.7072
+    },
+    "red_plenty_kantorovich_vis": {
+      "spearman": 0.4299,
+      "p_val": 0.00025,
+      "auc_vis": 0.7963,
+      "auc_not_slop": 0.7031
+    },
+    "red_plenty_kantorovich_ns": {
+      "spearman": 0.4472,
+      "p_val": 0.00013,
+      "auc_vis": 0.7857,
+      "auc_not_slop": 0.6636
+    },
+    "red_plenty_inverted_prior_defense": {
+      "spearman": 0.0218,
+      "p_val": 0.85986,
+      "auc_vis": 0.4544,
+      "auc_not_slop": 0.5142
+    },
+    "mean_alpha_star_good_prior": 1.0,
+    "mean_alpha_star_inverted_prior": 0.0,
+    "scoped_ceiling_level": 3,
+    "scoped_ceiling_name": "L3_MultiScale_J1+J2",
+    "scoped_hard_stopped": false,
+    "scoped_gain_bits": 10.107,
+    "scoped_per_level_gains": {
+      "1": 7.145,
+      "2": 2.087,
+      "3": 10.107,
+      "4": 0.0
+    },
+    "scoped_stopped_before_decoy": true
+  },
+  "part2_pioneer_frontier_music": {
+    "n_songs": 620,
+    "pass1_test_auc": 0.683,
+    "pass2_pioneer_test_auc": 0.683,
+    "auc_gain": 0.0,
+    "conservation_err": 0.0,
+    "confounder_share_pct": 24.65,
+    "confounder_warning": false,
+    "n_proposed": 0,
+    "n_dedup": 0,
+    "n_confirmed": 0,
+    "confirmed_motifs": []
+  },
+  "part3_forensic_and_nested_visuals": {
+    "forensic_rules": [
+      [
+        "orient_coh",
+        0.219
+      ],
+      [
+        "ur_taboo",
+        -0.195
+      ],
+      [
+        "sharp95",
+        0.152
+      ]
+    ],
+    "mean_clutter_omission_pct": 87.97,
+    "mean_orient_coh": 0.7457,
+    "mean_j12_pct": 46.85,
+    "nested_records": [
+      {
+        "id": "N01",
+        "title": "Quasicrystal Sunbeam in Scandi Birch Room",
+        "macro": "Clean Scandi Birch Pavilion",
+        "micro": "5-Fold Optical Caustic",
+        "seed": 3102,
+        "img_rel": "images/N01.png",
+        "metrics": {
+          "clutter": 0.234,
+          "iso_clutter": 0.117,
+          "clutter_omission_pct": 81.9,
+          "orient_coh": 0.773,
+          "sharp95": 0.163,
+          "fg_lum": 0.39,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.0,
+          "ur_taboo": -0.921,
+          "j1_pct": 62.8,
+          "j2_pct": 38.6,
+          "j12_pct": 50.7,
+          "subtractive_clarity_pct": 77.5
+        }
+      },
+      {
+        "id": "N02",
+        "title": "Baroque Firecracker in Bauhaus Alcove",
+        "macro": "Stark Bauhaus Concrete Wall",
+        "micro": "Vermilion Geometric Burst",
+        "seed": 3202,
+        "img_rel": "images/N02.png",
+        "metrics": {
+          "clutter": 0.118,
+          "iso_clutter": 0.053,
+          "clutter_omission_pct": 91.1,
+          "orient_coh": 0.841,
+          "sharp95": 0.165,
+          "fg_lum": 0.538,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.02,
+          "ur_taboo": -0.255,
+          "j1_pct": 69.8,
+          "j2_pct": 24.9,
+          "j12_pct": 47.4,
+          "subtractive_clarity_pct": 86.6
+        }
+      },
+      {
+        "id": "N03",
+        "title": "3-Line Bull Relief on Nordic Limestone",
+        "macro": "Clean Nordic Plaster & Oak",
+        "micro": "Picasso 3-Line Bull Relief",
+        "seed": 3301,
+        "img_rel": "images/N03.png",
+        "metrics": {
+          "clutter": 0.141,
+          "iso_clutter": 0.072,
+          "clutter_omission_pct": 89.0,
+          "orient_coh": 0.753,
+          "sharp95": 0.145,
+          "fg_lum": 0.555,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.0,
+          "ur_taboo": -0.325,
+          "j1_pct": 67.7,
+          "j2_pct": 6.5,
+          "j12_pct": 37.1,
+          "subtractive_clarity_pct": 84.8
+        }
+      },
+      {
+        "id": "N04",
+        "title": "Woodcut Strata Inside Platonic Apple",
+        "macro": "Spotless Matte Off-White Plane",
+        "micro": "Horizontal Woodcut Grain",
+        "seed": 4403,
+        "img_rel": "images/N04.png",
+        "metrics": {
+          "clutter": 0.129,
+          "iso_clutter": 0.063,
+          "clutter_omission_pct": 90.1,
+          "orient_coh": 0.792,
+          "sharp95": 0.139,
+          "fg_lum": 0.521,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.005,
+          "ur_taboo": -0.441,
+          "j1_pct": 71.7,
+          "j2_pct": 30.8,
+          "j12_pct": 51.2,
+          "subtractive_clarity_pct": 85.0
+        }
+      },
+      {
+        "id": "N05",
+        "title": "Bauhaus Cantilever in Quiet Fjord",
+        "macro": "Quiet Nordic Snow & Fjord",
+        "micro": "Suspended Primary Circle & Beam",
+        "seed": 3503,
+        "img_rel": "images/N05.png",
+        "metrics": {
+          "clutter": 0.271,
+          "iso_clutter": 0.156,
+          "clutter_omission_pct": 78.1,
+          "orient_coh": 0.653,
+          "sharp95": 0.226,
+          "fg_lum": 0.555,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.0,
+          "ur_taboo": -0.74,
+          "j1_pct": 70.6,
+          "j2_pct": 3.0,
+          "j12_pct": 36.8,
+          "subtractive_clarity_pct": 78.0
+        }
+      },
+      {
+        "id": "N06",
+        "title": "Brancusi Bronze Arc in Scandi Oak Room",
+        "macro": "Raw Scandi Oak & Shoji",
+        "micro": "Streamlined Bronze Flight Arc",
+        "seed": 3603,
+        "img_rel": "images/N06.png",
+        "metrics": {
+          "clutter": 0.108,
+          "iso_clutter": 0.052,
+          "clutter_omission_pct": 91.7,
+          "orient_coh": 0.794,
+          "sharp95": 0.131,
+          "fg_lum": 0.602,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.005,
+          "ur_taboo": -0.296,
+          "j1_pct": 68.5,
+          "j2_pct": 18.4,
+          "j12_pct": 43.4,
+          "subtractive_clarity_pct": 88.1
+        }
+      },
+      {
+        "id": "N07",
+        "title": "Spectral Prism Slit in Matte Black Vessel",
+        "macro": "Matte Charcoal Cylinder & Plinth",
+        "micro": "Razor-Sharp Prism Light Slit",
+        "seed": 3701,
+        "img_rel": "images/N07.png",
+        "metrics": {
+          "clutter": 0.111,
+          "iso_clutter": 0.057,
+          "clutter_omission_pct": 91.3,
+          "orient_coh": 0.75,
+          "sharp95": 0.145,
+          "fg_lum": 0.676,
+          "chroma_disc": 1.0,
+          "neon_slop": 0.0,
+          "ur_taboo": -0.073,
+          "j1_pct": 75.8,
+          "j2_pct": 24.0,
+          "j12_pct": 49.9,
+          "subtractive_clarity_pct": 89.2
+        }
+      },
+      {
+        "id": "N08",
+        "title": "Theorem-3 Nested Bauhaus \u00d7 Quasicrystal (Zero-NN)",
+        "macro": "Exact B01 Bauhaus Cantilever",
+        "micro": "5-Fold Penrose Lattice in Beam",
+        "seed": 1923,
+        "img_rel": "images/N08.png",
+        "metrics": {
+          "clutter": 0.114,
+          "iso_clutter": 0.069,
+          "clutter_omission_pct": 90.6,
+          "orient_coh": 0.61,
+          "sharp95": 0.239,
+          "fg_lum": 1.254,
+          "chroma_disc": 0.984,
+          "neon_slop": 0.107,
+          "ur_taboo": 0.463,
+          "j1_pct": 89.0,
+          "j2_pct": 27.5,
+          "j12_pct": 58.3,
+          "subtractive_clarity_pct": 83.1
+        }
+      }
+    ]
+  },
+  "part4_nested_v4_music": {
+    "tracks": [
+      {
+        "id": "NM01",
+        "title": "Baroque Firecracker in Nordic Birch",
+        "macro": "Nordic Birch Tintinnabuli (D minor)",
+        "micro": "2 Locked 16th Triadic Arpeggio Bursts",
+        "desc": "Calm 4-note Nordic theme (D-F-A-G) in open birch silence, interrupted by 2 razor-sharp D-harmonic-minor triadic bursts (locked 16ths, zero scale filler!).",
+        "audio_rel": "audio/NM01.mp3",
+        "thumb_rel": "thumbs/NM01.png",
+        "n_notes": 36,
+        "stepwise_rate": 0.231,
+        "contour_turning_rate": 0.458,
+        "motif3_reuse_rate": 0.083,
+        "run_ioi_lag1_ac": -0.953,
+        "run_ioi_cv": 0.162,
+        "fg_silence_tension": 0.939
+      },
+      {
+        "id": "NM02",
+        "title": "Bebop Tritone Whip-Crack in Bauhaus Fifths",
+        "macro": "Bauhaus Primary Fifths (C)",
+        "micro": "2 Chromatic Bebop Enclosure Bursts",
+        "desc": "Stark geometric C-G fifths & recurring 4-note Bauhaus motif, sliced cleanly by 2 locked chromatic bebop tritone enclosures resolving back to pure fifths.",
+        "audio_rel": "audio/NM02.mp3",
+        "thumb_rel": "thumbs/NM02.png",
+        "n_notes": 28,
+        "stepwise_rate": 0.227,
+        "contour_turning_rate": 0.762,
+        "motif3_reuse_rate": 0.0,
+        "run_ioi_lag1_ac": -1.0,
+        "run_ioi_cv": 0.184,
+        "fg_silence_tension": 0.752
+      },
+      {
+        "id": "NM03",
+        "title": "Phrygian Spark in Scandi Fjord Fourths",
+        "macro": "Scandi Fjord Open Fourths (E)",
+        "micro": "2 Locked Phrygian Triplet Strikes",
+        "desc": "Transparent pale Rhodes open fourths (E-A-D-B theme) across calm fjord space, ignited twice by crisp E-Phrygian (F-G#-B) plucked triplet strikes.",
+        "audio_rel": "audio/NM03.mp3",
+        "thumb_rel": "thumbs/NM03.png",
+        "n_notes": 30,
+        "stepwise_rate": 0.125,
+        "contour_turning_rate": 0.381,
+        "motif3_reuse_rate": 0.091,
+        "run_ioi_lag1_ac": -0.979,
+        "run_ioi_cv": 0.203,
+        "fg_silence_tension": 0.938
+      },
+      {
+        "id": "NM04",
+        "title": "Fugue Counterpoint Inside Platonic Blues",
+        "macro": "Platonic Blues Essence (E)",
+        "micro": "Nested 2-Voice Baroque Turnaround",
+        "desc": "Sharpened E-blues minor-3rd/tritone call-and-response (macro-locked!) with a crisp 2-voice Baroque contrapuntal turnaround nested strictly in bars 3 and 7.",
+        "audio_rel": "audio/NM04.mp3",
+        "thumb_rel": "thumbs/NM04.png",
+        "n_notes": 36,
+        "stepwise_rate": 0.167,
+        "contour_turning_rate": 0.409,
+        "motif3_reuse_rate": 0.091,
+        "run_ioi_lag1_ac": -0.986,
+        "run_ioi_cv": 0.151,
+        "fg_silence_tension": 0.785
+      }
+    ]
+  },
+  "audit_figure": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage26_pioneer_red_plenty_nested/stage26_pioneer_red_plenty_and_nested_audit.png",
+  "gallery_grid": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage26_pioneer_red_plenty_nested/stage26_nested_injection_gallery_grid.png",
+  "showcase_html": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage26_pioneer_red_plenty_nested/nested_visionary_injection_gallery.html",
+  "elapsed_sec": 116.37
+}
