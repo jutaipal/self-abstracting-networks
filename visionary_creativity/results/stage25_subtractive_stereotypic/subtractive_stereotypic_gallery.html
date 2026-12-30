@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 25 — Subtractive (Bauhaus / Scandi) &amp; Stereotypic Visions</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --card: #ffffff; --ink: #1b1d20; --muted: #5d646b;
+    --bauhaus: #b83227; --scandi: #2b6485; --arch: #236e4a; --ctrl: #7a8188;
+    --line: #dcd7cc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: #191b1f; color: #f4f1ea; padding: 34px 28px 28px; border-bottom: 5px solid var(--bauhaus); }
+  header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: 0.4px; font-weight: 700; }
+  header p { margin: 0; color: #cfc9bc; max-width: 900px; font-size: 14.5px; }
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 26px 22px 60px; }
+  .sec-title { margin: 36px 0 14px; font-size: 18px; letter-spacing: 0.8px; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 6px; display:flex; justify-content:space-between; align-items:baseline; }
+  .sec-title span { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+  .card img.art { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #eee; }
+  .card img.roll { width: 100%; height: 112px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+  .card-body { padding: 14px 15px 16px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; padding: 2px 7px; color: #fff; width: fit-content; }
+  .tag.SUBTRACTIVE_BAUHAUS { background: var(--bauhaus); }
+  .tag.SUBTRACTIVE_SCANDI { background: var(--scandi); }
+  .tag.STEREOTYPIC_ARCHETYPE { background: var(--arch); }
+  .tag.CLUTTERED_CONTROL { background: var(--ctrl); }
+  .title { font-weight: 700; font-size: 15px; }
+  .meta { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .prose { font-family: Georgia, serif; font-size: 15.5px; line-height: 1.62; color: #1f2326; background: #faf8f4; border-left: 3px solid var(--ink); padding: 12px 14px; margin: 4px 0; }
+  audio { width: 100%; height: 34px; margin-top: 4px; }
+  .sim-box { background: var(--card); border: 1px solid var(--line); padding: 20px; display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 820px) { .sim-box { grid-template-columns: 1fr; } }
+  canvas { width: 100%; max-width: 360px; aspect-ratio: 1/1; border: 1px solid var(--ink); display: block; }
+  .ctrl-row { margin: 14px 0; }
+  .ctrl-row label { display:flex; justify-content:space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .ctrl-row input[type=range] { width: 100%; accent-color: var(--bauhaus); }
+  .btn-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button { border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+  button:hover { background: var(--ink); color: #fff; }
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 16px; }
+  .filter-bar button.active { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stage 25: Subtractive (Bauhaus / Clean Scandi) &amp; Stereotypic Visions</h1>
+  <p>Two complementary mathematical operators opposite to additive clutter: <strong>Subtractive Projection</strong> (zeroing ornamental/noisy axes to expose pure structural geometry &amp; negative space) and <strong>Stereotypic Peak-Shift</strong> (omitting 100% of orthogonal clutter while amplifying the 1–2 defining essence axes).</p>
+</header>
+
+<div class="wrap">
+  <div class="sec-title">Interactive Operator Lab <span>Watch clutter strip away &amp; main dimensions sharpen in real time</span></div>
+  <div class="sim-box">
+    <canvas id="simCanvas" width="420" height="420"></canvas>
+    <div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Live Subtractive &amp; Stereotypic Projection Simulator</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Drag the sliders below to apply <code>SubtractiveVisionOperator</code> (omitting secondary ornamental clutter) and <code>StereotypicVisionOperator</code> (peak-shift sharpening the main architectural lines &amp; primary silhouette).</div>
+      <div class="ctrl-row">
+        <label><span>Clutter Omission (Ornament Stripped)</span><span id="lblSub">85%</span></label>
+        <input id="slSub" type="range" min="0" max="100" value="85">
+      </div>
+      <div class="ctrl-row">
+        <label><span>Main-Dimension Sharpening (Peak-Shift α)</span><span id="lblAlpha">1.60×</span></label>
+        <input id="slAlpha" type="range" min="100" max="210" value="160">
+      </div>
+      <div class="ctrl-row">
+        <label><span>Palette Regime</span><span id="lblPal">Bauhaus Primary</span></label>
+        <div class="btn-bar">
+          <button onclick="setPreset('bauhaus')">Bauhaus Subtractive</button>
+          <button onclick="setPreset('scandi')">Clean Scandi</button>
+          <button onclick="setPreset('archetype')">Stereotypic Peak-Shift</button>
+          <button onclick="setPreset('clutter')">Cluttered Baseline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">I. Visual Gallery (16 Visions + 2 Cluttered Controls) <span>CLIP-768D Clutter Subtraction + Peak-Shift + Pure Vector</span></div>
+  <div class="filter-bar" id="visFilters">
+    <button class="active" onclick="filterVis('ALL', this)">All (18)</button>
+    <button onclick="filterVis('SUBTRACTIVE_BAUHAUS', this)">Bauhaus (6)</button>
+    <button onclick="filterVis('SUBTRACTIVE_SCANDI', this)">Clean Scandi (6)</button>
+    <button onclick="filterVis('STEREOTYPIC_ARCHETYPE', this)">Stereotypic Peak-Shift (4)</button>
+    <button onclick="filterVis('CLUTTERED_CONTROL', this)">Cluttered Controls (2)</button>
+  </div>
+  <div class="grid" id="visGrid"></div>
+
+  <div class="sec-title">II. Subtractive &amp; Archetypal Music (6 Stereo MP3s + 1 Control) <span>Architectural Silence &amp; Distilled Spines</span></div>
+  <div class="grid" id="musGrid"></div>
+
+  <div class="sec-title">III. Subtractive &amp; Stereotypic Prose (6 Passages + 1 AI-Slop Control) <span>Qwen2.5-1.5B Residual Anti-Clutter Steering</span></div>
+  <div class="grid" id="txtGrid"></div>
+</div>
+
+<script>
+const DATA = {
+  "visuals": [
+    {
+      "id": "B01",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Bauhaus Cantilever Composition (Zero-NN Vector)",
+      "mode": "pure_bauhaus",
+      "seed": 1923,
+      "subtract_strength": 1.0,
+      "sharpen_alpha": 1.0,
+      "img_rel": "images/B01.png",
+      "metrics": {
+        "clutter": 0.079,
+        "iso_clutter": 0.038,
+        "clutter_omission_pct": 93.9,
+        "orient_coh": 0.798,
+        "sharp95": 0.198,
+        "fg_lum": 1.215,
+        "chroma_disc": 0.924,
+        "neon_slop": 0.135,
+        "ur_taboo": 0.407,
+        "j1_pct": 89.4,
+        "j2_pct": 26.7,
+        "j12_pct": 58.1,
+        "subtractive_clarity_pct": 87.1
+      }
+    },
+    {
+      "id": "B02",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Dessau Concrete & Primary Glass",
+      "mode": "sd",
+      "seed": 102,
+      "subtract_strength": 0.78,
+      "sharpen_alpha": 1.1,
+      "img_rel": "images/B02.png",
+      "metrics": {
+        "clutter": 0.273,
+        "iso_clutter": 0.137,
+        "clutter_omission_pct": 78.8,
+        "orient_coh": 0.765,
+        "sharp95": 0.208,
+        "fg_lum": 0.382,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.047,
+        "ur_taboo": -0.795,
+        "j1_pct": 55.6,
+        "j2_pct": 19.3,
+        "j12_pct": 37.4,
+        "subtractive_clarity_pct": 74.3
+      }
+    },
+    {
+      "id": "B03",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Tubular Steel Cantilever Chair",
+      "mode": "sd",
+      "seed": 201,
+      "subtract_strength": 0.8,
+      "sharpen_alpha": 1.15,
+      "img_rel": "images/B03.png",
+      "metrics": {
+        "clutter": 0.325,
+        "iso_clutter": 0.173,
+        "clutter_omission_pct": 74.3,
+        "orient_coh": 0.718,
+        "sharp95": 0.227,
+        "fg_lum": 0.51,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.834,
+        "j1_pct": 61.4,
+        "j2_pct": 24.6,
+        "j12_pct": 43.0,
+        "subtractive_clarity_pct": 76.5
+      }
+    },
+    {
+      "id": "B04",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Glass Sphere Lamp on Cobalt Plinth",
+      "mode": "sd",
+      "seed": 302,
+      "subtract_strength": 0.78,
+      "sharpen_alpha": 1.12,
+      "img_rel": "images/B04.png",
+      "metrics": {
+        "clutter": 0.085,
+        "iso_clutter": 0.041,
+        "clutter_omission_pct": 93.5,
+        "orient_coh": 0.794,
+        "sharp95": 0.122,
+        "fg_lum": 0.532,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.124,
+        "j1_pct": 62.7,
+        "j2_pct": 15.2,
+        "j12_pct": 39.0,
+        "subtractive_clarity_pct": 87.1
+      }
+    },
+    {
+      "id": "B05",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Floating Primary Planes Relief",
+      "mode": "sd",
+      "seed": 403,
+      "subtract_strength": 0.8,
+      "sharpen_alpha": 1.15,
+      "img_rel": "images/B05.png",
+      "metrics": {
+        "clutter": 0.116,
+        "iso_clutter": 0.053,
+        "clutter_omission_pct": 91.2,
+        "orient_coh": 0.84,
+        "sharp95": 0.145,
+        "fg_lum": 0.688,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.054,
+        "ur_taboo": -0.506,
+        "j1_pct": 69.4,
+        "j2_pct": 32.3,
+        "j12_pct": 50.9,
+        "subtractive_clarity_pct": 89.8
+      }
+    },
+    {
+      "id": "B06",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Single Black Vessel & Hard Shadow",
+      "mode": "sd",
+      "seed": 501,
+      "subtract_strength": 0.82,
+      "sharpen_alpha": 1.15,
+      "img_rel": "images/B06.png",
+      "metrics": {
+        "clutter": 0.137,
+        "iso_clutter": 0.066,
+        "clutter_omission_pct": 89.5,
+        "orient_coh": 0.799,
+        "sharp95": 0.149,
+        "fg_lum": 0.611,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": 0.11,
+        "j1_pct": 71.5,
+        "j2_pct": 11.3,
+        "j12_pct": 41.4,
+        "subtractive_clarity_pct": 87.6
+      }
+    },
+    {
+      "id": "S01",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Nordic Birch Arch & Fjord Horizon (Zero-NN Vector)",
+      "mode": "pure_scandi",
+      "seed": 1958,
+      "subtract_strength": 1.0,
+      "sharpen_alpha": 1.0,
+      "img_rel": "images/S01.png",
+      "metrics": {
+        "clutter": 0.072,
+        "iso_clutter": 0.031,
+        "clutter_omission_pct": 94.6,
+        "orient_coh": 0.873,
+        "sharp95": 0.145,
+        "fg_lum": 1.366,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": 0.789,
+        "j1_pct": 92.0,
+        "j2_pct": 19.6,
+        "j12_pct": 55.8,
+        "subtractive_clarity_pct": 94.5
+      }
+    },
+    {
+      "id": "S02",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Pale Birch Staircase & Sunbeam",
+      "mode": "sd",
+      "seed": 603,
+      "subtract_strength": 0.78,
+      "sharpen_alpha": 1.08,
+      "img_rel": "images/S02.png",
+      "metrics": {
+        "clutter": 0.225,
+        "iso_clutter": 0.12,
+        "clutter_omission_pct": 82.2,
+        "orient_coh": 0.72,
+        "sharp95": 0.184,
+        "fg_lum": 0.625,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.004,
+        "ur_taboo": -0.025,
+        "j1_pct": 73.0,
+        "j2_pct": 34.3,
+        "j12_pct": 53.6,
+        "subtractive_clarity_pct": 83.0
+      }
+    },
+    {
+      "id": "S03",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Alvar Aalto Bentwood Curve",
+      "mode": "sd",
+      "seed": 701,
+      "subtract_strength": 0.8,
+      "sharpen_alpha": 1.12,
+      "img_rel": "images/S03.png",
+      "metrics": {
+        "clutter": 0.118,
+        "iso_clutter": 0.06,
+        "clutter_omission_pct": 90.8,
+        "orient_coh": 0.758,
+        "sharp95": 0.114,
+        "fg_lum": 0.569,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.001,
+        "ur_taboo": -0.298,
+        "j1_pct": 65.9,
+        "j2_pct": 17.5,
+        "j12_pct": 41.7,
+        "subtractive_clarity_pct": 86.1
+      }
+    },
+    {
+      "id": "S04",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Nordic Pine & Snow Pavilion",
+      "mode": "sd",
+      "seed": 801,
+      "subtract_strength": 0.76,
+      "sharpen_alpha": 1.1,
+      "img_rel": "images/S04.png",
+      "metrics": {
+        "clutter": 0.349,
+        "iso_clutter": 0.213,
+        "clutter_omission_pct": 71.2,
+        "orient_coh": 0.599,
+        "sharp95": 0.258,
+        "fg_lum": 0.58,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.703,
+        "j1_pct": 62.2,
+        "j2_pct": 44.8,
+        "j12_pct": 53.5,
+        "subtractive_clarity_pct": 74.8
+      }
+    },
+    {
+      "id": "S05",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Raw Stoneware Pitcher on Oak Bench",
+      "mode": "sd",
+      "seed": 902,
+      "subtract_strength": 0.8,
+      "sharpen_alpha": 1.1,
+      "img_rel": "images/S05.png",
+      "metrics": {
+        "clutter": 0.166,
+        "iso_clutter": 0.09,
+        "clutter_omission_pct": 86.8,
+        "orient_coh": 0.707,
+        "sharp95": 0.151,
+        "fg_lum": 0.66,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.112,
+        "j1_pct": 78.3,
+        "j2_pct": 13.2,
+        "j12_pct": 45.7,
+        "subtractive_clarity_pct": 85.8
+      }
+    },
+    {
+      "id": "S06",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Quiet Linen & Limestone Fold",
+      "mode": "sd",
+      "seed": 1002,
+      "subtract_strength": 0.8,
+      "sharpen_alpha": 1.1,
+      "img_rel": "images/S06.png",
+      "metrics": {
+        "clutter": 0.177,
+        "iso_clutter": 0.08,
+        "clutter_omission_pct": 86.7,
+        "orient_coh": 0.841,
+        "sharp95": 0.148,
+        "fg_lum": 0.479,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.581,
+        "j1_pct": 59.6,
+        "j2_pct": 25.0,
+        "j12_pct": 42.3,
+        "subtractive_clarity_pct": 83.6
+      }
+    },
+    {
+      "id": "A01",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Platonic Bird in Space (Peak-Shift)",
+      "mode": "sd",
+      "seed": 1101,
+      "subtract_strength": 0.85,
+      "sharpen_alpha": 1.55,
+      "img_rel": "images/A01.png",
+      "metrics": {
+        "clutter": 0.161,
+        "iso_clutter": 0.076,
+        "clutter_omission_pct": 87.7,
+        "orient_coh": 0.809,
+        "sharp95": 0.16,
+        "fg_lum": 0.546,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.004,
+        "ur_taboo": -0.755,
+        "j1_pct": 69.3,
+        "j2_pct": 14.7,
+        "j12_pct": 42.0,
+        "subtractive_clarity_pct": 85.1
+      }
+    },
+    {
+      "id": "A02",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Distilled Bull Silhouette (3-Line Archetype)",
+      "mode": "sd",
+      "seed": 1202,
+      "subtract_strength": 0.85,
+      "sharpen_alpha": 1.6,
+      "img_rel": "images/A02.png",
+      "metrics": {
+        "clutter": 0.264,
+        "iso_clutter": 0.13,
+        "clutter_omission_pct": 79.6,
+        "orient_coh": 0.781,
+        "sharp95": 0.462,
+        "fg_lum": 0.453,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.962,
+        "j1_pct": 67.3,
+        "j2_pct": 42.4,
+        "j12_pct": 54.8,
+        "subtractive_clarity_pct": 78.5
+      }
+    },
+    {
+      "id": "A03",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Platonic Apple Essence (Peak-Shift)",
+      "mode": "sd",
+      "seed": 1301,
+      "subtract_strength": 0.88,
+      "sharpen_alpha": 1.65,
+      "img_rel": "images/A03.png",
+      "metrics": {
+        "clutter": 0.173,
+        "iso_clutter": 0.083,
+        "clutter_omission_pct": 86.8,
+        "orient_coh": 0.798,
+        "sharp95": 0.355,
+        "fg_lum": 0.699,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.043,
+        "ur_taboo": 0.405,
+        "j1_pct": 80.3,
+        "j2_pct": 6.8,
+        "j12_pct": 43.5,
+        "subtractive_clarity_pct": 87.5
+      }
+    },
+    {
+      "id": "A04",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Platonic Cello Curve (Peak-Shift)",
+      "mode": "sd",
+      "seed": 1403,
+      "subtract_strength": 0.85,
+      "sharpen_alpha": 1.58,
+      "img_rel": "images/A04.png",
+      "metrics": {
+        "clutter": 0.195,
+        "iso_clutter": 0.1,
+        "clutter_omission_pct": 84.8,
+        "orient_coh": 0.747,
+        "sharp95": 0.196,
+        "fg_lum": 0.445,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.0,
+        "ur_taboo": -0.673,
+        "j1_pct": 62.7,
+        "j2_pct": 14.2,
+        "j12_pct": 38.4,
+        "subtractive_clarity_pct": 79.8
+      }
+    },
+    {
+      "id": "C01",
+      "family": "CLUTTERED_CONTROL",
+      "title": "Victorian Cluttered Chair Room (Control)",
+      "mode": "sd",
+      "seed": 2001,
+      "subtract_strength": 0.0,
+      "sharpen_alpha": 1.0,
+      "img_rel": "images/C01.png",
+      "metrics": {
+        "clutter": 0.579,
+        "iso_clutter": 0.436,
+        "clutter_omission_pct": 48.5,
+        "orient_coh": 0.378,
+        "sharp95": 0.294,
+        "fg_lum": 0.307,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.005,
+        "ur_taboo": -0.874,
+        "j1_pct": 38.7,
+        "j2_pct": 24.4,
+        "j12_pct": 31.6,
+        "subtractive_clarity_pct": 53.8
+      }
+    },
+    {
+      "id": "C02",
+      "family": "CLUTTERED_CONTROL",
+      "title": "Baroque Ornate Fruit Still Life (Control)",
+      "mode": "sd",
+      "seed": 2002,
+      "subtract_strength": 0.0,
+      "sharpen_alpha": 1.0,
+      "img_rel": "images/C02.png",
+      "metrics": {
+        "clutter": 0.692,
+        "iso_clutter": 0.509,
+        "clutter_omission_pct": 39.0,
+        "orient_coh": 0.405,
+        "sharp95": 0.319,
+        "fg_lum": 0.171,
+        "chroma_disc": 1.0,
+        "neon_slop": 0.066,
+        "ur_taboo": -0.969,
+        "j1_pct": 31.4,
+        "j2_pct": 21.5,
+        "j12_pct": 26.4,
+        "subtractive_clarity_pct": 44.9
+      }
+    }
+  ],
+  "music": [
+    {
+      "id": "SM01",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Bauhaus Primary Fifths",
+      "desc": "Only 2 voices (piano + cello) playing clean fifths separated by stark geometric silences.",
+      "audio_rel": "audio/SM01.mp3",
+      "thumb_rel": "thumbs/SM01.png",
+      "n_notes": 14,
+      "note_density": 0.088,
+      "fg_silence_tension": 0.533,
+      "iv_entropy": 0.616,
+      "poly_mean": 0.35
+    },
+    {
+      "id": "SM02",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Nordic Birch Tintinnabuli",
+      "desc": "Stripped to 1 slow diatonic melody and 1 crystal bell-like triad voice hovering in open Nordic space.",
+      "audio_rel": "audio/SM02.mp3",
+      "thumb_rel": "thumbs/SM02.png",
+      "n_notes": 14,
+      "note_density": 0.086,
+      "fg_silence_tension": 0.619,
+      "iv_entropy": 0.737,
+      "poly_mean": 0.35
+    },
+    {
+      "id": "SM03",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Scandi Fjord Open Fourths",
+      "desc": "Clean open fourths in pale upper register over one calm horizon pedal \u2014 zero chord clutter.",
+      "audio_rel": "audio/SM03.mp3",
+      "thumb_rel": "thumbs/SM03.png",
+      "n_notes": 12,
+      "note_density": 0.078,
+      "fg_silence_tension": 0.467,
+      "iv_entropy": 0.351,
+      "poly_mean": 0.333
+    },
+    {
+      "id": "SM04",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Dieter Rams Functional Pulse",
+      "desc": "Strict functionalist grid: 1 crisp geometric pulse and 1 clean harmonic counterpoint, 65% pure space.",
+      "audio_rel": "audio/SM04.mp3",
+      "thumb_rel": "thumbs/SM04.png",
+      "n_notes": 19,
+      "note_density": 0.149,
+      "fg_silence_tension": 0.236,
+      "iv_entropy": 0.298,
+      "poly_mean": 0.297
+    },
+    {
+      "id": "SM05",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Platonic Blues Essence (Peak-Shift)",
+      "desc": "Blues stripped of all filler chords \u2014 ONLY the sharpened minor-3rd / tritone bent cry over stark bass.",
+      "audio_rel": "audio/SM05.mp3",
+      "thumb_rel": "thumbs/SM05.png",
+      "n_notes": 18,
+      "note_density": 0.107,
+      "fg_silence_tension": 0.447,
+      "iv_entropy": 0.452,
+      "poly_mean": 0.375
+    },
+    {
+      "id": "SM06",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "Platonic Fugue Spine (Peak-Shift)",
+      "desc": "Baroque fugue stripped to its pure 2-voice architectural skeleton \u2014 exact subject & answer, zero trills.",
+      "audio_rel": "audio/SM06.mp3",
+      "thumb_rel": "thumbs/SM06.png",
+      "n_notes": 25,
+      "note_density": 0.211,
+      "fg_silence_tension": 0.395,
+      "iv_entropy": 0.714,
+      "poly_mean": 0.26
+    },
+    {
+      "id": "SC01",
+      "family": "CLUTTERED_CONTROL",
+      "title": "Cluttered Ornamental Overload (Control)",
+      "desc": "Over-ornamented dense arpeggio & filler chord soup with zero negative space.",
+      "audio_rel": "audio/SC01.mp3",
+      "thumb_rel": "thumbs/SC01.png",
+      "n_notes": 240,
+      "note_density": 1.144,
+      "fg_silence_tension": 0.137,
+      "iv_entropy": 0.524,
+      "poly_mean": 0.444
+    }
+  ],
+  "texts": [
+    {
+      "id": "ST01",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Winter Pier (Subtractive)",
+      "text": "The pier ended in black water. The piers of the island were all lined with a sea of dark green trees that swayed back and forth on the breeze, like an ocean full of giant snakes basking in their own shadows. There was not much to see here; just bare land, small rocks, and seaweed. The sun had set. The sky looked blue as if it could be seen for miles around.",
+      "metrics": {
+        "n_words": 72,
+        "avg_sent_len": 14.4,
+        "long_word_pct": 0.0,
+        "clutter_omission_pct": 76.9
+      }
+    },
+    {
+      "id": "ST02",
+      "family": "SUBTRACTIVE_BAUHAUS",
+      "title": "Glass Room (Subtractive)",
+      "text": "Four walls stood in the sun. One window faced north. The other three were west, east and south. A narrow door opened into a tiny attic room. The wall of windows was all that separated this little place from the outside world. In the sunlight streaming through those windows, shadows danced across the wooden floorboards.",
+      "metrics": {
+        "n_words": 55,
+        "avg_sent_len": 9.2,
+        "long_word_pct": 7.3,
+        "clutter_omission_pct": 77.0
+      }
+    },
+    {
+      "id": "ST03",
+      "family": "SUBTRACTIVE_SCANDI",
+      "title": "Birch Table (Subtractive)",
+      "text": "She set the white cup on the pale wood. She smiled at me as I walked in, a flash of blue eyes and long blonde hair. The door closed behind us with a soft click. I took my seat across from her, sipping coffee slowly to get used to the warmth. \"What can I help you find?\" she asked without looking up from her work.",
+      "metrics": {
+        "n_words": 65,
+        "avg_sent_len": 10.8,
+        "long_word_pct": 0.0,
+        "clutter_omission_pct": 79.7
+      }
+    },
+    {
+      "id": "ST04",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "The Hammer (Archetype)",
+      "text": "Iron met iron. The spark died on the dirt floor. The fire went out and so did his heart. It was not a happy day for Mr. Gosselin, but he knew it would be better than staying home all winter. He had been warned that there were no jobs this year; nobody wanted an unemployed man working with children.",
+      "metrics": {
+        "n_words": 59,
+        "avg_sent_len": 9.8,
+        "long_word_pct": 5.1,
+        "clutter_omission_pct": 78.4
+      }
+    },
+    {
+      "id": "ST05",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "The Sea & The Boat (Archetype)",
+      "text": "The bow cut the gray swell. The hemp line held tight against the oak gunwale. The men were at their guns, and with a steady hand one of them shot away a broadside which shook the deck but did not hit anything. \"Where are you going?\" said Jack to his companion as they turned in for supper; \"where do we go?\" \"To the shore,\" replied Billy. \"And what is it that makes you think we can get there before nightfall?",
+      "metrics": {
+        "n_words": 82,
+        "avg_sent_len": 10.2,
+        "long_word_pct": 4.9,
+        "clutter_omission_pct": 75.7
+      }
+    },
+    {
+      "id": "ST06",
+      "family": "STEREOTYPIC_ARCHETYPE",
+      "title": "The Door (Archetype)",
+      "text": "He turned the iron key once. The room beyond was empty. He closed it with a click and left his clothes on top of the bed.",
+      "metrics": {
+        "n_words": 26,
+        "avg_sent_len": 8.7,
+        "long_word_pct": 0.0,
+        "clutter_omission_pct": 86.1
+      }
+    },
+    {
+      "id": "STC01",
+      "family": "CLUTTERED_CONTROL",
+      "title": "Ornate AI Essay (Cluttered Control)",
+      "text": "In today's remarkably intricate architectural tapestry, the realm of a well-appointed study serves as a microcosm for intellectual pursuits and artistic endeavors. This sanctuary is akin to a grand cathedral, where every corner holds its own story waiting to be discovered - much like how each brick in a medieval Gothic structure tells tales of history or the craftsmanship that went into building it. The walls here are adorned not just by traditional decor but also by vibrant murals",
+      "metrics": {
+        "n_words": 79,
+        "avg_sent_len": 26.3,
+        "long_word_pct": 22.8,
+        "clutter_omission_pct": 29.3
+      }
+    }
+  ]
+};
+
+function renderVis(filter='ALL') {
+  const g = document.getElementById('visGrid');
+  g.innerHTML = '';
+  DATA.visuals.filter(v => filter === 'ALL' || v.family === filter).forEach(v => {
+    const m = v.metrics;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <img class="art" src="${v.img_rel}" alt="${v.title}" loading="lazy">
+      <div class="card-body">
+        <span class="tag ${v.family}">${v.family.replace('_',' ')}</span>
+        <div class="title">${v.id} — ${v.title}</div>
+        <div class="meta">Clutter Omitted: <b>${m.clutter_omission_pct}%</b> &nbsp;|&nbsp; Clarity: <b>${m.subtractive_clarity_pct}%</b><br>Orient Coh: ${m.orient_coh} &nbsp;|&nbsp; FG: ${m.fg_lum} &nbsp;|&nbsp; J1+J2: ${m.j12_pct}%</div>
+      </div>`;
+    g.appendChild(el);
+  });
+}
+
+function filterVis(f, btn) {
+  document.querySelectorAll('#visFilters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVis(f);
+}
+
+function renderMus() {
+  const g = document.getElementById('musGrid');
+  DATA.music.forEach(tr => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <img class="roll" src="${tr.thumb_rel}" alt="${tr.title}">
+      <div class="card-body">
+        <span class="tag ${tr.family}">${tr.family.replace('_',' ')}</span>
+        <div class="title">${tr.id} — ${tr.title}</div>
+        <div style="font-size:12.5px;color:var(--muted);">${tr.desc}</div>
+        <audio controls preload="none" src="${tr.audio_rel}"></audio>
+        <div class="meta">Notes: ${tr.n_notes} &nbsp;|&nbsp; Density: ${tr.note_density} &nbsp;|&nbsp; Silence FG: ${tr.fg_silence_tension}</div>
+      </div>`;
+    g.appendChild(el);
+  });
+}
+
+function renderTxt() {
+  const g = document.getElementById('txtGrid');
+  DATA.texts.forEach(t => {
+    const m = t.metrics;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="card-body">
+        <span class="tag ${t.family}">${t.family.replace('_',' ')}</span>
+        <div class="title">${t.id} — ${t.title}</div>
+        <div class="prose">${t.text}</div>
+        <div class="meta">Clutter Omitted: <b>${m.clutter_omission_pct}%</b> &nbsp;|&nbsp; Avg Sent: ${m.avg_sent_len}w &nbsp;|&nbsp; Long Words: ${m.long_word_pct}%</div>
+      </div>`;
+    g.appendChild(el);
+  });
+}
+
+// Interactive Subtractive & Stereotypic Canvas Simulator
+let palMode = 'bauhaus';
+const clutterSeed = Array.from({length: 70}, (_, i) => ({
+  x: ((i * 73 + 19) % 100) / 100, y: ((i * 41 + 37) % 100) / 100,
+  r: 8 + (i * 17) % 28, ang: (i * 1.13) % 6.28, hue: (i * 47) % 360
+}));
+
+function drawSim() {
+  const c = document.getElementById('simCanvas');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const sub = Number(document.getElementById('slSub').value) / 100;
+  const alpha = Number(document.getElementById('slAlpha').value) / 100;
+  document.getElementById('lblSub').textContent = Math.round(sub * 100) + '%';
+  document.getElementById('lblAlpha').textContent = alpha.toFixed(2) + '×';
+
+  const palettes = {
+    bauhaus:   { bg:'#f3efe6', p1:'#c62d22', p2:'#18488a', p3:'#e0b336', ink:'#191b1e' },
+    scandi:    { bg:'#edeae2', p1:'#d6c2a5', p2:'#60727e', p3:'#e5dfd3', ink:'#303634' },
+    archetype: { bg:'#f7f5f0', p1:'#b8291e', p2:'#1b1d20', p3:'#d9d2c5', ink:'#111214' },
+  };
+  const P = palettes[palMode] || palettes.bauhaus;
+  ctx.fillStyle = P.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Secondary ornamental clutter (vanishes smoothly as Clutter Omission -> 100%!)
+  const keepN = Math.round((1 - sub) * clutterSeed.length);
+  for (let i = 0; i < keepN; i++) {
+    const s = clutterSeed[i];
+    ctx.save();
+    ctx.globalAlpha = 0.55 * (1 - sub);
+    ctx.translate(s.x * W, s.y * H);
+    ctx.rotate(s.ang);
+    ctx.strokeStyle = `hsl(${s.hue}, 45%, 48%)`;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-s.r, -s.r * 0.5, s.r * 2, s.r);
+    ctx.beginPath(); ctx.arc(s.r * 0.5, 0, s.r * 0.45, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Main Load-Bearing Structural Dimensions (sharpened by Peak-Shift alpha!)
+  const scale = 0.72 + 0.28 * alpha;
+  const barW = Math.round(24 * scale);
+  // 1. Grounding plane
+  ctx.fillStyle = P.p3;
+  ctx.fillRect(W * 0.10, H * 0.63, W * 0.38 * Math.min(1.15, scale), H * 0.25);
+  // 2. Primary focal sphere / archetype mass
+  ctx.fillStyle = P.p1;
+  ctx.beginPath();
+  ctx.arc(W * 0.66, H * 0.34, 56 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  // 3. Vertical structural spine
+  ctx.fillStyle = P.p2;
+  ctx.fillRect(W * 0.46, H * 0.12, barW, H * 0.66);
+  // 4. Razor horizontal beam
+  ctx.fillStyle = P.ink;
+  ctx.fillRect(W * 0.08, H * 0.60, W * 0.84, Math.max(6, Math.round(9 * scale)));
+}
+
+function setPreset(mode) {
+  if (mode === 'bauhaus') { palMode = 'bauhaus'; slSub.value = 100; slAlpha.value = 135; lblPal.textContent = 'Bauhaus Primary'; }
+  if (mode === 'scandi')  { palMode = 'scandi';  slSub.value = 100; slAlpha.value = 115; lblPal.textContent = 'Clean Scandi'; }
+  if (mode === 'archetype') { palMode = 'archetype'; slSub.value = 100; slAlpha.value = 195; lblPal.textContent = 'Stereotypic Peak-Shift'; }
+  if (mode === 'clutter') { palMode = 'bauhaus'; slSub.value = 0; slAlpha.value = 100; lblPal.textContent = 'Cluttered Baseline'; }
+  drawSim();
+}
+
+document.getElementById('slSub').addEventListener('input', drawSim);
+document.getElementById('slAlpha').addEventListener('input', drawSim);
+renderVis(); renderMus(); renderTxt(); drawSim();
+</script>
+</body>
+</html>

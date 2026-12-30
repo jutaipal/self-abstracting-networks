@@ -398,6 +398,20 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - **56-D Music (`N = 620`, 5-Fold CV):** `v0.1.8` binary **`propose_representations=True`** broke a confounder-locked linear stall (`0.494` → **`0.795` within-domain AUC**, Jazz `0.860`, Rock `0.827`) by discovering **11 nonlinear spectral/quadratic representations** (`+quad[Tonic, unison, low_register]`, `-quad[m3, consonance, bass_lead_sep, harm_change]`); `soft_floor=True` reached **`0.8843` overall AUC**; `6-epoch Multiclass` hit **`76.1%` accuracy** (`Macro-F1 = 0.596`). (Also caught missing `predict`/`predict_logits` callables on `soft_floor=True` returns.)
   - **Unified Escape (`Layer-Cake v0.1.8` + HASA Weitzman + Hardened `VisionaryEscapeSolver`):** Passed the `5.61b` Kraft Destructor in `3/3` domains on 25-work cohort bits with ultra-sparse `1–2` knob leaps, achieving `2–3×` higher zero-shot alignment with true historical innovators than Dense-56D on **Classical (`+0.303` vs `+0.100`, `['pitch_range']`, `+12.04b`)** and **Weimar Jazz (`+0.265` vs `+0.125`, `['pc_10_m7', 'ioi_cv']`, `+6.00b`)**.
 
+---
+
+## Stage 25: Subtractive Visions (Bauhaus / Clean Scandi) & Stereotypic Visions (Archetypal Peak-Shift)
+
+- **Code & Showcase:** [subtractive_stereotypic_ops.py](subtractive_stereotypic_ops.py), [run_stage25_subtractive_and_stereotypic_visions.py](run_stage25_subtractive_and_stereotypic_visions.py), [subtractive_stereotypic_gallery.html](results/stage25_subtractive_stereotypic/subtractive_stereotypic_gallery.html), [stage25_subtractive_stereotypic_gallery_grid.png](results/stage25_subtractive_stereotypic/stage25_subtractive_stereotypic_gallery_grid.png), [stage25_subtractive_stereotypic_audit.png](results/stage25_subtractive_stereotypic/stage25_subtractive_stereotypic_audit.png).
+- **Two New Complementary Visionary Operators:**
+  - `SubtractiveVisionOperator`: strips clutter/ornament axes ($z_{\text{clutter}} \to 0$) to leave `k ≤ 3` load-bearing structural axes & negative space (Bauhaus, Clean Scandinavian lines, Arvo Pärt, Hemingway).
+  - `StereotypicVisionOperator`: omits 100% of secondary clutter AND peak-shift sharpens the top `1–2` defining essence axes ($\alpha \in [1.45, 1.95]$; Brâncuși, Picasso's Bull, Dieter Rams).
+- **Tri-Modal Audited Results:**
+  - **Vision (16 Visions + 2 Ornate Controls):** Bauhaus (`86.9%` clutter omission, `orient_coh = 0.786`), Clean Scandi (`85.4%`, `0.750`), and Stereotypic Peak-Shift (`84.7%`, `0.784`) nearly **doubled** orientation coherence and clutter omission vs. ornate Victorian/Baroque controls (`43.8%`, `0.392`).
+  - **Music (`965` 56-D works + 6 Stereo MP3s):** `SubtractiveVisionOperator(k=3)` omitted `55.9%` clutter and `StereotypicVisionOperator(k=2, α=1.75)` omitted `61.2%` clutter while sharpening main axes `1.75×`; 6 minimalist/archetypal stereo MP3s (`SM01–SM06`) hit `SilenceFG = 0.24–0.62` (`12–25` notes) vs. cluttered control `SC01` (`0.14`, `240` notes).
+  - **Text (`Qwen2.5-1.5B` Residual Anti-Clutter Steering):** `ST01–ST06` hit `75.7%–86.1%` clutter omission (`8.7–14.4` words/sent) vs. cluttered AI control `STC01` (`29.3%`, `26.3` words/sent).
+
+
 
 
 
