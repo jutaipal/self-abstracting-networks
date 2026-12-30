@@ -329,6 +329,7 @@ HTML = f"""<!DOCTYPE html>
         <button class="rbtn" onclick="loadPatch('altered_debussy')">Altered Debussy</button>
         <button class="rbtn" onclick="loadPatch('raw_acid')">Raw Acid</button>
         <button class="rbtn" onclick="loadPatch('total_sellout')">Total Sell-Out</button>
+        <button class="rbtn blue" onclick="loadPatch('anti_merzbow')">Anti-Merzbow</button>
         <button class="rbtn red" id="btn-rec" onclick="toggleRecord()">● REC</button>
         <button class="rbtn" onclick="allNotesOff()">PANIC</button>
       </div>
@@ -806,6 +807,7 @@ function loadPatch(name) {{
     altered_debussy:  {{ o1:0.62, o2:0.50, o3:0.72, glide:0.35, sub:0,   alpha:0.50, hit:0.60, breath:0.64, bpm:108, scope:3, cut:0.64, res:0.44, env:0.52, dec:0.82, guard:true,  met:'riemannian', sellout:0.00, edgy:0.92 }},
     raw_acid:         {{ o1:0.95, o2:0.80, o3:0.60, glide:0.28, sub:-12, alpha:0.75, hit:0.85, breath:0.28, bpm:128, scope:3, cut:0.40, res:0.84, env:0.88, dec:0.38, guard:false, met:'euclidean',  sellout:0.12, edgy:0.95 }},
     total_sellout:    {{ o1:0.90, o2:0.82, o3:0.15, glide:0.08, sub:-12, alpha:1.00, hit:0.95, breath:0.10, bpm:124, scope:2, cut:0.74, res:0.24, env:0.70, dec:0.28, guard:true,  met:'riemannian', sellout:0.96, edgy:0.02 }},
+    anti_merzbow:     {{ o1:0.22, o2:0.78, o3:0.62, glide:0.16, sub:0,   alpha:0.45, hit:0.72, breath:0.76, bpm:92,  scope:2, cut:0.44, res:0.10, env:0.26, dec:0.88, guard:true,  met:'riemannian', sellout:0.00, edgy:0.32 }},
   }}[name];
   Object.assign(M, {{ o1:P.o1, o2:P.o2, o3:P.o3, glide:P.glide, alpha:P.alpha, hit:P.hit, breath:P.breath, bpm:P.bpm, cut:P.cut, res:P.res, env:P.env, dec:P.dec, sellout:P.sellout, edgy:P.edgy }});
   setSubOct(P.sub); setScope(P.scope); setGuard(P.guard); setMetric(P.met);

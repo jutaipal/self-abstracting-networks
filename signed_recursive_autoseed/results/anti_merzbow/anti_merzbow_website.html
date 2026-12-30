@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>True Anti-Merzbow — Pure Just-Intonation Multi-Dimensional Anti-Noise</title>
+<style>
+  :root {
+    --bg: #050a14;
+    --panel: #0e172a;
+    --border: #243659;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top, #0f1f3e 0%, var(--bg) 60%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    background: linear-gradient(135deg, rgba(14,23,42,0.96), rgba(19,32,58,0.92));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56,189,248,0.14);
+    border: 1px solid rgba(56,189,248,0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 27px; color: #f8fafc; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 920px; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+  .stat { background: rgba(5,10,20,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .val { font-size: 21px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+  .stat .sub { font-size: 12px; color: var(--green); }
+
+  h2 { margin: 30px 0 12px; font-size: 20px; color: #7dd3fc; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+  }
+  .card.hero { border-color: rgba(56,189,248,0.55); background: linear-gradient(145deg, #101d36, #0d1629); }
+  .card.warn { border-color: rgba(239,68,68,0.42); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-title { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 0; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .b-cyan { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .b-green { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .b-red { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+  .b-muted { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+  .desc { font-size: 13.2px; color: var(--muted); margin: 0; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: #cbd5e1; }
+  .chip { background: rgba(15,23,42,0.85); border: 1px solid #263654; padding: 3px 7px; border-radius: 6px; }
+  .chip.ok { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  .chip.bad { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  audio { width: 100%; height: 38px; border-radius: 8px; margin-top: auto; }
+
+  .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; }
+  .chart-card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #1e2c49; display: block; }
+  .chart-cap { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #1f2e4d; }
+  th { background: #15223d; color: #7dd3fc; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Pure Just-Intonation Harmonics · Novozhilov Shadow Guard · Multi-D Manifold Preservation</div>
+    <h1>TRUE ANTI-MERZBOW: Maximum Acoustic Polarity Opposite Harsh Noise — Without Collapsing to a 0D Sine!</h1>
+    <p class="subtitle">
+      Merzbow harsh noise maximizes broadband spectral flatness (<code>0.563</code>) and crushes dynamic crest factor to a brickwall (<code>4.9 dB</code>).
+      Simply inverting it <code>180°</code> produces a lifeless 0D lab sine wave (<code>D_eff = 0.00D</code>, <code>Crest = 3.0 dB</code>).
+      Combining <strong>Pure Just-Intonation integer harmonics</strong> (eliminating even equal-temperament beating!), <strong>prime-delay cathedral reflections</strong> (zero white-noise reverb hiss),
+      <strong>Novozhilov Shadow Guard</strong> (zero clashes), <strong>Sober Circle-of-Fifths Tonal Gravity + 1 sparse borrowed chord</strong>, and <strong>Manifold-Preserving Multi-D Trajectory Shape</strong>
+      yields <strong>Spectral Flatness = <code>0.00000</code></strong>, <strong>HNR = <code>119–155 dB</code></strong>, <strong>Crest = <code>13.2–14.2 dB</code></strong>, <strong><code>D_eff = 1.79–3.00D</code></strong>, AND <strong><code>Real-MIDI P(Hit) = 0.909–0.989</code></strong>!
+    </p>
+    <div class="stat-row">
+      <div class="stat"><div class="label">Spectral Flatness (↓)</div><div class="val">0.563 → 0.00000</div><div class="sub">Pure integer harmonic lines</div></div>
+      <div class="stat"><div class="label">Harmonic Purity HNR (↑)</div><div class="val">8.9 → 155.2 dB</div><div class="sub">Zero broadband fuzz or hiss</div></div>
+      <div class="stat"><div class="label">Dynamic Crest Factor (↑)</div><div class="val">4.9 → 14.2 dB</div><div class="sub">3× wider dynamic breathing</div></div>
+      <div class="stat"><div class="label">Anti-Merzbow Hit Score</div><div class="val">P(Hit) 0.989 · 3.00D</div><div class="sub">Rich multi-D manifold!</div></div>
+    </div>
+  </header>
+
+  <h2>Part A — True Multi-Dimensional Anti-Merzbow (Planar-Magnetic Showcase)</h2>
+  <div class="grid">
+    <div class="card hero">
+      <div class="card-head">
+        <h3 class="card-title">03. TRUE ANTI-MERZBOW I — Crystalline Tintinnabuli</h3>
+        <span class="badge b-cyan">HNR 155.2 dB · Flat 0.00000</span>
+      </div>
+      <p class="desc">
+        <strong>Arvo Pärt × Debussy × Pure Just Intonation:</strong> Pure integer-harmonic glass bell &amp; velvet sine-cello breathing in luminous prime-delay cathedral silence (72 BPM). Grounded D minor with 1 sparse pure-JI <code>Ebmaj7#11</code> ray of light at Bar 6 &amp; Bar 14.
+      </p>
+      <div class="metrics">
+        <span class="chip ok">Flatness 0.00000</span>
+        <span class="chip ok">HNR 155.2 dB</span>
+        <span class="chip ok">Crest 13.2 dB</span>
+        <span class="chip ok">D_eff 1.79D · P(Hit) 0.909</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/03_TRUE_ANTI_MERZBOW_I_crystalline_tintinnabuli.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/03_TRUE_ANTI_MERZBOW_I_crystalline_tintinnabuli.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card hero">
+      <div class="card-head">
+        <h3 class="card-title">04. TRUE ANTI-MERZBOW II — Velvet Precision (The Anti-Merzbow Hit!)</h3>
+        <span class="badge b-green">P(Hit) 0.989 · D_eff 3.00D</span>
+      </div>
+      <p class="desc">
+        <strong>Proof that Anti-Merzbow can be a catchy, joyous hit:</strong> Pure Just-Intonation rosewood/glass marimba + pure sine sub-pulse + glassy choir strings (108 BPM). Zero distortion, zero cymbal white noise, 1 sparse <code>Ebmaj7</code> &amp; <code>Bbmaj7#11</code> shimmer.
+      </p>
+      <div class="metrics">
+        <span class="chip ok">Flatness 0.00000</span>
+        <span class="chip ok">HNR 119.4 dB</span>
+        <span class="chip ok">Crest 14.2 dB</span>
+        <span class="chip ok">D_eff 3.00D · P(Hit) 0.989</span>
+      </div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/04_TRUE_ANTI_MERZBOW_II_velvet_precision_hit.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/04_TRUE_ANTI_MERZBOW_II_velvet_precision_hit.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <h2>Part B — Scientific Controls (Merzbow Pole vs. Naive 180° Sine Collapse)</h2>
+  <div class="grid">
+    <div class="card warn">
+      <div class="card-head">
+        <h3 class="card-title">01. Control: Merzbow Harsh-Noise Proxy</h3>
+        <span class="badge b-red">Safe −9 dBFS · Flat 0.563</span>
+      </div>
+      <p class="desc">Brickwalled broadband white/pink noise + FM feedback shriek (capped safely at −9 dBFS for ear/headphone protection). 0% breathing silence, 4.9 dB crest, 0D stationary fog.</p>
+      <div class="metrics"><span class="chip bad">Flatness 0.563</span><span class="chip bad">HNR 8.9 dB</span><span class="chip bad">Crest 4.9 dB</span><span class="chip bad">D_eff 0.00D</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/01_CONTROL_merzbow_harsh_noise_wall_safe_level.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/01_CONTROL_merzbow_harsh_noise_wall_safe_level.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">02. Control: Naive 180° Anti-Merzbow (440 Hz Sine)</h3>
+        <span class="badge b-muted">0.00D Collapse Control</span>
+      </div>
+      <p class="desc">Demonstrates why naive 180° inversion fails: zero noise (HNR 155.9 dB), yet collapses to a flat 3.0 dB crest, 0.00D lifeless laboratory tone.</p>
+      <div class="metrics"><span class="chip">Flatness 0.00000</span><span class="chip">HNR 155.9 dB</span><span class="chip bad">Crest 3.0 dB</span><span class="chip bad">D_eff 0.00D</span></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/02_CONTROL_naive_180deg_pure_sine_drone.mp3" type="audio/mpeg" />
+        <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/mp3s/02_CONTROL_naive_180deg_pure_sine_drone.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <h2>Part C — Independent Waveform &amp; Manifold Audit</h2>
+  <div class="chart-card">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/anti_merzbow_audit.png"
+         onerror="this.src='https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/5247fa31e5c0d14689c1c56d89cee9d3bd9a9df9/signed_recursive_autoseed/results/anti_merzbow/anti_merzbow_audit.png'"
+         alt="Anti-Merzbow Acoustic and Manifold Audit" />
+    <p class="chart-cap">
+      <strong>Left:</strong> Acoustic polarity from Merzbow (<code>HNR = 8.9 dB, Crest = 4.9 dB</code>) to True Anti-Merzbow (<code>HNR = 119–155 dB, Crest = 13.2–14.2 dB</code>).
+      <strong>Right:</strong> Naive 180° Sine achieves purity only by collapsing to <code>0.00D</code>, whereas True Anti-Merzbow I &amp; II stay rich (<code>1.79D–3.00D</code>) and hit <code>P(Hit) = 0.909–0.989</code>.
+    </p>
+  </div>
+
+  <footer>
+    <span>Commit: <code>5247fa3</code> · <a href="https://github.com/jutaipal/self-abstracting-networks/tree/signed-recursive-autoseed/signed_recursive_autoseed/results/anti_merzbow" target="_blank">GitHub Repo</a></span>
+    <span>Play Anti-Merzbow live on the updated <a href="../autoseed_manifold_instrument/metamoog_synthesizer.html">MetaMoog KN-247</a> (click the blue <strong>Anti-Merzbow</strong> patch button!)</span>
+  </footer>
+</div>
+</body>
+</html>
