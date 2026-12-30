@@ -1,0 +1,132 @@
+{
+  "n_songs": 247,
+  "angle_to_hit_deg": 88.3,
+  "high_live_stats": {
+    "grid_jitter_frac": 0.2191,
+    "ioi_cv": 1.9939,
+    "tempo_drift": 0.297,
+    "phrase_stretch": 3.206
+  },
+  "rigid_grid_stats": {
+    "grid_jitter_frac": 0.0103,
+    "ioi_cv": 0.6339,
+    "tempo_drift": 0.0,
+    "phrase_stretch": 1.897
+  },
+  "top_16d_loadings": [
+    [
+      "bar_burst_cv",
+      0.5811
+    ],
+    [
+      "hook_4bar_recall_sim",
+      -0.4086
+    ],
+    [
+      "pitch_range_compactness",
+      -0.3756
+    ],
+    [
+      "section_chorus_lift",
+      0.3034
+    ],
+    [
+      "rhythmic_groove_lock",
+      -0.2984
+    ],
+    [
+      "pentatonic_singability",
+      -0.2053
+    ],
+    [
+      "wide_leap_arcade_rate",
+      0.1497
+    ],
+    [
+      "hook_motif_concentration",
+      -0.137
+    ],
+    [
+      "chromatic_tension_rate",
+      -0.136
+    ],
+    [
+      "stepwise_classical_rate",
+      -0.1282
+    ],
+    [
+      "median_pitch_norm",
+      0.1258
+    ],
+    [
+      "minor_third_ratio",
+      0.1136
+    ],
+    [
+      "note_density_nps",
+      0.1071
+    ],
+    [
+      "call_response_breath_ratio",
+      0.0839
+    ],
+    [
+      "repeated_note_hook_rate",
+      -0.0658
+    ],
+    [
+      "offbeat_syncopation_rate",
+      0.0572
+    ]
+  ],
+  "v_live_euc": [
+    -0.40862,
+    -0.13705,
+    -0.20528,
+    -0.06581,
+    0.0839,
+    -0.2984,
+    -0.37563,
+    0.3034,
+    0.05723,
+    -0.12821,
+    0.14969,
+    0.10708,
+    -0.13605,
+    0.58114,
+    0.12575,
+    0.11364
+  ],
+  "v_live_riem": [
+    -0.37607,
+    0.0354,
+    -0.14996,
+    -0.03532,
+    -0.06628,
+    -0.36237,
+    -0.15624,
+    0.03915,
+    0.10762,
+    -0.12152,
+    -0.01141,
+    0.29572,
+    -0.2185,
+    0.70462,
+    0.11417,
+    -0.02706
+  ],
+  "top_live_exemplars": [
+    "Pantera \u2014 mw-cowboys-from-hell-pantera-3438.mid",
+    "Van Halen \u2014 mw-i-ll-wait-van-halen-3734.mid",
+    "Blackmore \u2014 deep-purple-rat-bat-blue-mid.mid",
+    "Hammett \u2014 metallica-turnthepage-mid.mid",
+    "Iommi \u2014 black-sabbath-war-pigs-mid.mid"
+  ],
+  "top_grid_exemplars": [
+    "Blackmore \u2014 deep-purple-mid.mid",
+    "Banjo Kazooie \u2014 Banjo-Kazooie_N64_Banjo-Tooie_Here Comes Trouble.mid",
+    "The Legend of Zelda \u2014 The Legend of Zelda_N64_The Legend of Zelda Ocarina of Time_Serenade of Water.mid",
+    "Rhoads \u2014 mw-diary-of-a-madman-ozzy-osbourne-3429.mid",
+    "Rhoads \u2014 ozzy-osbourne-diary-of-a-madman-mid.mid"
+  ]
+}
