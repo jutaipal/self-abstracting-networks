@@ -31,6 +31,12 @@ from san.core.types import (
 )
 from san.guards.kraft import kraft_weight
 from .field import PriorEffortField
+from .operators import (
+    NestedMacroInvariantOperator,
+    StereotypicVisionOperator,
+    SubtractiveVisionOperator,
+    VALID_VISION_MODES,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -337,8 +343,16 @@ class VisionaryEscapeSolver:
         max_escalations: int = 2,
         max_sellout_cos_init: float = 0.35,
         destructor: Optional[VisionaryDestructor] = None,
+        vision_mode: str = "expansive",
+        keep_k: int = 2,
+        sharpen_alpha: float = 1.65,
+        macro_dims: Optional[Sequence[int]] = None,
         seed: int = 0,
     ) -> None:
+        if vision_mode not in VALID_VISION_MODES:
+            raise ValueError(
+                f"vision_mode must be one of {VALID_VISION_MODES}, got {vision_mode!r}"
+            )
         self.k_dims = tuple(sorted({max(1, int(k)) for k in k_dims}))
         self.n_jumps = max(1, int(n_jumps))
         self.warp11_frac = float(np.clip(warp11_frac, 0.0, 1.0))
@@ -350,6 +364,10 @@ class VisionaryEscapeSolver:
         self.max_escalations = max(0, int(max_escalations))
         self.max_sellout_cos_init = float(np.clip(max_sellout_cos_init, 0.0, 0.99))
         self.destructor = destructor if destructor is not None else VisionaryDestructor()
+        self.vision_mode = str(vision_mode)
+        self.keep_k = max(1, int(keep_k))
+        self.sharpen_alpha = max(1.0, float(sharpen_alpha))
+        self.macro_dims = tuple(sorted({int(i) for i in macro_dims})) if macro_dims is not None else None
         self.seed = int(seed)
 
     @staticmethod
@@ -398,6 +416,265 @@ class VisionaryEscapeSolver:
         chosen = rng.choice(active_indices, size=s_eff, replace=False, p=p)
         return tuple(sorted(int(i) for i in chosen))
 
+    def _escape_operator_mode(
+        self,
+        vmode: str,
+        z0_raw: np.ndarray,
+        z0_std: np.ndarray,
+        base_score: float,
+        score_fn: Callable[[np.ndarray], float],
+        pf: PriorEffortField,
+        active_indices: np.ndarray,
+        *,
+        local_refine_fn: Optional[Callable[..., np.ndarray]],
+        keep_k: int,
+        sharpen_alpha: float,
+        macro_dims: Optional[Sequence[int]],
+        z_micro_source: Optional[Any],
+        Z_clutter: Optional[Any],
+        Z_clean: Optional[Any],
+        solver_horizon: float,
+        round_idx: int,
+        rng: np.random.Generator,
+    ) -> EscapeReport:
+        """Execute Kraft-gated `subtractive`, `stereotypic`, or `nested` operator escape."""
+        Z_cloud = pf.Z_std_ * pf.sd_[None, :] + pf.mu_[None, :]
+        v_sell = pf.sellout_direction(z0_raw)
+        h_solver = max(0.0, float(solver_horizon))
+        k_choices = sorted({max(1, min(int(k), len(active_indices))) for k in (keep_k, *self.k_dims)})
+
+        candidates: List[Tuple[str, Tuple[int, ...], np.ndarray, float]] = []
+
+        if vmode == "subtractive":
+            # 1. Subspace Bauhaus / Scandi pruning across (k, clutter_shrink)
+            for k in k_choices:
+                for shrink in (0.0, 0.12, 0.25):
+                    op = SubtractiveVisionOperator(keep_k=k, clutter_shrink=shrink).fit(
+                        Z_cloud, Z_clutter=Z_clutter, Z_clean=Z_clean,
+                    )
+                    z_cand, _ = op.transform(z0_raw)
+                    z_cand = np.where(pf.active_mask_, z_cand, z0_raw)
+                    top_dims = tuple(sorted(
+                        int(i) for i in active_indices[np.argsort(-np.abs(z0_std[active_indices]))[:k]]
+                    ))
+                    candidates.append(("subtractive", top_dims, z_cand, 0.0))
+            # 2. Coordinate-sparse pruning (zero out all non-top-k active coordinates to mu)
+            for k in k_choices:
+                order_z = active_indices[np.argsort(-np.abs(z0_std[active_indices]))]
+                keep_set = set(int(i) for i in order_z[:k])
+                for shrink in (0.0, 0.15):
+                    z_std_c = z0_std.copy()
+                    for idx in active_indices:
+                        if int(idx) not in keep_set:
+                            z_std_c[idx] *= shrink
+                    z_cand = pf.from_std(z_std_c, anchor_raw=z0_raw)
+                    candidates.append(("subtractive_coord", tuple(sorted(keep_set)), z_cand, 0.0))
+
+        elif vmode == "stereotypic":
+            alphas = sorted({
+                max(1.05, round(float(sharpen_alpha), 3)),
+                max(1.05, round(float(sharpen_alpha) * 0.80, 3)),
+                min(2.60, round(float(sharpen_alpha) * 1.25, 3)),
+            })
+            # 1. Peak-shift PCA essence sharpening (100% secondary clutter omitted)
+            for k in k_choices:
+                for alpha in alphas:
+                    op = StereotypicVisionOperator(main_k=k, sharpen_alpha=alpha).fit(Z_cloud)
+                    z_cand, _ = op.transform(z0_raw)
+                    z_cand = np.where(pf.active_mask_, z_cand, z0_raw)
+                    top_dims = tuple(sorted(
+                        int(i) for i in active_indices[np.argsort(-np.abs(z0_std[active_indices]))[:k]]
+                    ))
+                    candidates.append(("stereotypic", top_dims, z_cand, 0.0))
+            # 2. Coordinate-axis peak-shift (sharpen top-k defining coords, zero rest)
+            for k in k_choices:
+                order_z = active_indices[np.argsort(-np.abs(z0_std[active_indices]))]
+                keep_set = set(int(i) for i in order_z[:k])
+                for alpha in alphas:
+                    z_std_c = z0_std.copy()
+                    for idx in active_indices:
+                        if int(idx) in keep_set:
+                            z_std_c[idx] = alpha * z0_std[idx]
+                        else:
+                            z_std_c[idx] = 0.0
+                    z_cand = pf.from_std(z_std_c, anchor_raw=z0_raw)
+                    candidates.append(("stereotypic_coord", tuple(sorted(keep_set)), z_cand, 0.0))
+
+        elif vmode == "nested":
+            if macro_dims is not None:
+                macro_set = sorted({int(i) for i in macro_dims if 0 <= int(i) < pf.dim_})
+            else:
+                order_z = active_indices[np.argsort(-np.abs(z0_std[active_indices]))]
+                macro_set = sorted(int(i) for i in order_z[: min(keep_k, max(1, len(active_indices) - 1))])
+            macro_lookup = set(macro_set)
+            open_indices = np.array([int(i) for i in active_indices if int(i) not in macro_lookup], dtype=int)
+
+            if len(open_indices) > 0:
+                # 1. Explicit micro-source injection if supplied
+                if z_micro_source is not None:
+                    for k in k_choices:
+                        for sc in (1.0, 1.35, 1.75, 2.2):
+                            op = NestedMacroInvariantOperator(
+                                macro_dims=macro_set, micro_k=k, inject_scale=sc,
+                            )
+                            z_cand, info = op.inject(z0_raw, z_micro_source, sd=pf.sd_)
+                            z_cand = np.where(pf.active_mask_, z_cand, z0_raw)
+                            z_cand[macro_set] = z0_raw[macro_set]
+                            inj = tuple(info["injected_dims"])
+                            candidates.append(("nested_inject", inj, z_cand, 0.0))
+
+                # 2. Sparse macro-invariant beyond-horizon micro-bursts in open coordinates
+                road_open = pf.road_weights_[open_indices]
+                while len(candidates) < self.n_jumps:
+                    j_idx = len(candidates)
+                    s_pick = min(int(self.k_dims[j_idx % len(self.k_dims)]), len(open_indices))
+                    dims = self._pick_sparse_dims(s_pick, open_indices, road_open, rng)
+                    d_sub = sample_vmf_sphere(np.ones(len(dims)), 0.0, rng)
+                    d_full = np.zeros(pf.dim_, dtype=np.float64)
+                    d_full[list(dims)] = d_sub
+                    d_full = pf.orthogonalize_against_sellout(
+                        d_full, v_sell, max_sellout_cos=self.max_sellout_cos_init, active_dims=dims,
+                    )
+                    dn = float(np.linalg.norm(d_full))
+                    if dn <= 1e-12:
+                        d_full = np.zeros(pf.dim_, dtype=np.float64)
+                        d_full[list(dims)] = d_sub
+                        dn = float(np.linalg.norm(d_full))
+                    d_full /= dn
+                    r_min = max(self.clear_factor * max(h_solver, 0.5), 0.5)
+                    r_hi = max(self.r_max, r_min * 1.5)
+                    radius = sample_beyond_horizon_radius(r_min, r_hi, rng, mode=self.radial_mode)
+                    z_cand = pf.from_std(z0_std + radius * d_full, anchor_raw=z0_raw)
+                    z_cand[macro_set] = z0_raw[macro_set]
+                    candidates.append(("nested_burst", dims, z_cand, r_min))
+
+        # Trim to n_jumps budget honestly
+        candidates = candidates[: self.n_jumps]
+
+        jumps: List[VisionaryJump] = []
+        n_evaluated = 0
+        n_escaped = 0
+
+        for j_idx, (wmode, dims, z_landed, r_min) in enumerate(candidates):
+            z_ref = self._call_refiner(local_refine_fn, z_landed, dims)
+            if vmode == "nested":
+                # Guarantee Theorem-3 exact macro invariance after any local refiner!
+                m_idx = (
+                    sorted({int(i) for i in macro_dims if 0 <= int(i) < pf.dim_})
+                    if macro_dims is not None
+                    else sorted(
+                        int(i)
+                        for i in active_indices[
+                            np.argsort(-np.abs(z0_std[active_indices]))[
+                                : min(keep_k, max(1, len(active_indices) - 1))
+                            ]
+                        ]
+                    )
+                )
+                z_ref[m_idx] = z0_raw[m_idx]
+
+            n_evaluated += 1
+            disp_std = pf.to_std(z_ref) - z0_std
+            disp_norm = float(np.linalg.norm(disp_std * pf.active_mask_))
+            init_disp = pf.to_std(z_landed) - z0_std
+            init_norm = float(np.linalg.norm(init_disp * pf.active_mask_))
+
+            sell_cos_init = (
+                float(np.dot((init_disp * pf.active_mask_) / init_norm, v_sell))
+                if init_norm > 1e-12
+                else 0.0
+            )
+            sell_cos_ref = (
+                float(np.dot((disp_std * pf.active_mask_) / disp_norm, v_sell))
+                if disp_norm > 1e-12
+                else 0.0
+            )
+
+            # Subtractive/stereotypic strip clutter inward or sharpen main axes; nested clears macro-fixed open space
+            escaped = (disp_norm > 1e-6) if vmode in ("subtractive", "stereotypic") else (disp_norm > max(1e-6, 0.25 * h_solver))
+            if escaped:
+                n_escaped += 1
+            sell_ok = True if vmode in ("subtractive", "stereotypic") else (abs(sell_cos_ref) <= self.destructor.max_sellout_cos)
+            coh_ok = self.destructor.check_coherence(z_ref)
+
+            sc = float(score_fn(z_ref)) if (escaped and sell_ok and coh_ok) else base_score
+            delta = sc - base_score
+
+            reject_reason: Optional[str] = None
+            if not escaped:
+                reject_reason = "no_effective_displacement"
+            elif not sell_ok:
+                reject_reason = "sellout_collinear"
+            elif not coh_ok:
+                reject_reason = "failed_coherence_antifog"
+
+            jumps.append(
+                VisionaryJump(
+                    jump_id=j_idx,
+                    warp_mode=wmode,
+                    active_dims=dims,
+                    kappa=0.0,
+                    horizon_min=r_min,
+                    radius_std=init_norm,
+                    escalations=0,
+                    sellout_cos_init=sell_cos_init,
+                    sellout_cos_refined=sell_cos_ref,
+                    escaped_basin=escaped,
+                    coherence_ok=coh_ok,
+                    sellout_ok=sell_ok,
+                    score_bits=sc,
+                    delta_bits=delta,
+                    z_landed=z_landed,
+                    z_refined=z_ref,
+                    reject_reason=reject_reason,
+                )
+            )
+
+        best_jump, ktax, req = self.destructor.select(
+            jumps, n_evaluated=max(1, n_evaluated), round_idx=round_idx,
+        )
+        accepted = best_jump is not None
+        z_out = best_jump.z_refined.copy() if accepted and best_jump is not None else z0_raw.copy()
+        best_sc = best_jump.score_bits if accepted and best_jump is not None else base_score
+        best_delta = best_jump.delta_bits if accepted and best_jump is not None else 0.0
+
+        rec = RevisionRecord(
+            step=int(round_idx),
+            op=(f"escape_{best_jump.warp_mode}" if accepted and best_jump is not None else f"escape_{vmode}_rollback"),
+            accepted=accepted,
+            delta_mdl_bits=(-best_delta if accepted else 0.0),
+            gate_name="kraft_visionary_destructor",
+            reason=(
+                f"accepted {best_jump.warp_mode} dims={best_jump.active_dims} "
+                f"(+{best_delta:.2f}b > {req:.2f}b Kraft gate)"
+                if accepted and best_jump is not None
+                else f"no {vmode} candidate beat Kraft gate ({req:.2f}b over {n_evaluated} evals); rolled back"
+            ),
+            extra={
+                "vision_mode": vmode,
+                "round_idx": int(round_idx),
+                "n_evaluated": int(n_evaluated),
+                "n_escaped_basin": int(n_escaped),
+                "kraft_tax_bits": round(ktax, 4),
+            },
+        )
+        return EscapeReport(
+            accepted=accepted,
+            z_start=z0_raw.copy(),
+            z_result=z_out,
+            base_score_bits=base_score,
+            best_score_bits=best_sc,
+            delta_bits=best_delta,
+            kraft_tax_bits=ktax,
+            required_gain_bits=req,
+            n_evaluated=n_evaluated,
+            n_escaped_basin=n_escaped,
+            n_escalations=0,
+            best_jump=best_jump,
+            jumps=jumps,
+            revision_record=rec,
+        )
+
     def escape(
         self,
         z0: Any,
@@ -413,6 +690,13 @@ class VisionaryEscapeSolver:
         salience_weights: Optional[Any] = None,
         group_ids: Optional[Sequence[Any]] = None,
         max_bulge_modes: int = 3,
+        vision_mode: Optional[str] = None,
+        keep_k: Optional[int] = None,
+        sharpen_alpha: Optional[float] = None,
+        macro_dims: Optional[Sequence[int]] = None,
+        z_micro_source: Optional[Any] = None,
+        Z_clutter: Optional[Any] = None,
+        Z_clean: Optional[Any] = None,
         seed: Optional[int] = None,
     ) -> EscapeReport:
         """Execute one stall-triggered escape round strictly beyond `H_curr`.
@@ -462,6 +746,32 @@ class VisionaryEscapeSolver:
                 base_score_bits=base_score, best_score_bits=base_score, delta_bits=0.0,
                 kraft_tax_bits=ktax, required_gain_bits=req,
                 n_evaluated=0, n_escaped_basin=0, n_escalations=0, best_jump=None, jumps=[],
+            )
+
+        vmode = self.vision_mode if vision_mode is None else str(vision_mode)
+        if vmode not in VALID_VISION_MODES:
+            raise ValueError(
+                f"vision_mode must be one of {VALID_VISION_MODES}, got {vmode!r}"
+            )
+        if vmode != "expansive":
+            return self._escape_operator_mode(
+                vmode,
+                z0_raw,
+                z0_std,
+                base_score,
+                score_fn,
+                pf,
+                active_indices,
+                local_refine_fn=local_refine_fn,
+                keep_k=(self.keep_k if keep_k is None else max(1, int(keep_k))),
+                sharpen_alpha=(self.sharpen_alpha if sharpen_alpha is None else max(1.0, float(sharpen_alpha))),
+                macro_dims=(self.macro_dims if macro_dims is None else macro_dims),
+                z_micro_source=z_micro_source,
+                Z_clutter=Z_clutter,
+                Z_clean=Z_clean,
+                solver_horizon=solver_horizon,
+                round_idx=round_idx,
+                rng=rng,
             )
 
         h_solver = max(0.0, float(solver_horizon))
@@ -699,6 +1009,10 @@ class VisionaryDirectionProposer:
         warp11_frac: float = 0.35,
         clear_factor: float = 1.25,
         r_max: float = 6.0,
+        vision_mode: str = "expansive",
+        keep_k: int = 2,
+        sharpen_alpha: float = 1.65,
+        macro_dims: Optional[Sequence[int]] = None,
         seed: int = 0,
     ) -> None:
         self.solver = VisionaryEscapeSolver(
@@ -708,6 +1022,10 @@ class VisionaryDirectionProposer:
             clear_factor=clear_factor,
             r_max=r_max,
             max_escalations=0,
+            vision_mode=vision_mode,
+            keep_k=keep_k,
+            sharpen_alpha=sharpen_alpha,
+            macro_dims=macro_dims,
             seed=seed,
         )
 
