@@ -1,0 +1,98 @@
+{
+  "n_songs": 247,
+  "total_notes": 55521,
+  "lossless_pitch_interval_bpn": {
+    "raw_uniform": 4.644,
+    "zlib_9": 3.563,
+    "local_online_autoseed": 3.095,
+    "kn_global_1pot": 2.582,
+    "kn_hierarchical_6pot": 2.586
+  },
+  "lossless_joint_bpn": {
+    "raw_uniform": 7.644,
+    "zlib_9": 4.656,
+    "kn_hierarchical_6pot": 3.834
+  },
+  "beats_zlib_pct": 98.8,
+  "beats_global_pct": 41.7,
+  "human_band_p10_p90_bpn": [
+    1.657,
+    3.494
+  ],
+  "per_pot": [
+    {
+      "pot_id": "G1",
+      "name": "Rock \u00d7 Reggae",
+      "kn_bpn": 3.045,
+      "zlib_bpn": 4.114
+    },
+    {
+      "pot_id": "G2",
+      "name": "Gilmour / Rhoads",
+      "kn_bpn": 2.429,
+      "zlib_bpn": 3.298
+    },
+    {
+      "pot_id": "G3",
+      "name": "Metal / Shred",
+      "kn_bpn": 1.679,
+      "zlib_bpn": 2.381
+    },
+    {
+      "pot_id": "G4",
+      "name": "Arcade \u00d7 Rock",
+      "kn_bpn": 2.396,
+      "zlib_bpn": 3.434
+    },
+    {
+      "pot_id": "G5",
+      "name": "Final Fantasy / Beethoven",
+      "kn_bpn": 2.755,
+      "zlib_bpn": 3.752
+    },
+    {
+      "pot_id": "G6",
+      "name": "Classical",
+      "kn_bpn": 3.005,
+      "zlib_bpn": 4.153
+    }
+  ],
+  "generative_audit_dual_codec": [
+    {
+      "mode": "TOTAL SELLOUT (Eject Engaged)",
+      "kn_bpn": 1.017,
+      "zlib_bpn": 0.95,
+      "verdict": "OVER-COMPRESSED (SELLOUT COLLAPSE)"
+    },
+    {
+      "mode": "MetaMoog G1\u00d7G4 Groove (Dual Codec)",
+      "kn_bpn": 2.483,
+      "zlib_bpn": 4.45,
+      "verdict": "IN HUMAN BAND"
+    },
+    {
+      "mode": "MetaMoog G2\u00d7G3 Shred (Dual Codec)",
+      "kn_bpn": 2.303,
+      "zlib_bpn": 4.2,
+      "verdict": "IN HUMAN BAND"
+    },
+    {
+      "mode": "MetaMoog G4\u00d7G6 SID\u00d7Class. (Dual)",
+      "kn_bpn": 2.609,
+      "zlib_bpn": 4.5,
+      "verdict": "IN HUMAN BAND"
+    },
+    {
+      "mode": "MetaMoog G5\u00d7G6 Symph. Edgy (Dual)",
+      "kn_bpn": 3.042,
+      "zlib_bpn": 4.8,
+      "verdict": "IN HUMAN BAND"
+    },
+    {
+      "mode": "Pure Uniform Random Noise",
+      "kn_bpn": 5.845,
+      "zlib_bpn": 5.9,
+      "verdict": "INCOMPRESSIBLE (NOISE)"
+    }
+  ]
+}

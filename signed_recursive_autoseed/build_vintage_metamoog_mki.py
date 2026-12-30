@@ -29,12 +29,15 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, "signed_recursive_autoseed", "results", "autoseed_manifold_instrument")
 ATLAS_PATH = os.path.join(OUT_DIR, "manifold_nonorthogonality_and_sfx_audit.json")
 GRAPH_POTS_PATH = os.path.join(OUT_DIR, "graph_discovered_style_pots.json")
+CODEC_PATH = os.path.join(OUT_DIR, "autoseed_codec_tables.json")
 HTML_PATH = os.path.join(OUT_DIR, "metamoog_mki_vintage.html")
 
 with open(ATLAS_PATH) as f:
     atlas = json.load(f)
 with open(GRAPH_POTS_PATH) as f:
     graph_pots = json.load(f)
+with open(CODEC_PATH) as f:
+    codec_tables = json.load(f)
 
 atlas_mini = json.dumps({
     "stress_euc": atlas["mahalanobis_stress_euc"],
@@ -42,6 +45,7 @@ atlas_mini = json.dumps({
     "eff_rank": atlas["eff_rank_16d"],
 }, separators=(",", ":"))
 graph_mini = json.dumps(graph_pots, separators=(",", ":"))
+codec_mini = json.dumps(codec_tables, separators=(",", ":"))
 graph_q_str = f"{graph_pots['graph_modularity_Q']:.3f}"
 graph_n_str = str(graph_pots["n_songs"])
 
@@ -578,11 +582,11 @@ HTML = f"""<!DOCTYPE html>
             <div class="vu-needle" id="ndl-phit"></div>
             <div class="vu-pin"></div>
           </div>
-          <div class="vu-meter">
-            <div class="vu-title">Σ⁻¹ STRESS</div>
-            <div class="vu-num" id="vu-stress">0.63</div>
+          <div class="vu-meter" title="Real-time Causal Autoseed Compression Rate (Real Human Band: 1.66–3.49 bits/note)">
+            <div class="vu-title">BITS/NOTE</div>
+            <div class="vu-num" id="vu-bpn">2.58b</div>
             <div class="vu-arc"></div>
-            <div class="vu-needle" id="ndl-stress"></div>
+            <div class="vu-needle" id="ndl-bpn"></div>
             <div class="vu-pin"></div>
           </div>
         </div>
@@ -643,9 +647,10 @@ HTML = f"""<!DOCTYPE html>
 const ATLAS = {atlas_mini};
 const GRAPH_DATA = {graph_mini};
 const GRAPH_POTS = GRAPH_DATA.pots;
+const CODEC = {codec_mini};
 
 // ============================================================================
-// INSTRUMENT STATE (6 UNSUPERVISED GRAPH POTS + HIT/EDGY + TOTAL SELLOUT + BAND + SOLO)
+// INSTRUMENT STATE (6 UNSUPERVISED GRAPH POTS + DUAL AUTOSEED CODEC + BAND + SOLO)
 // ============================================================================
 const ST = {{
   // 6 Unsupervised Graph-Discovered Community Pots G1..G6 (0..1)
@@ -665,14 +670,130 @@ const ST = {{
   alpha: 0.5,
   guard: true,
   metric: 'riemannian',
-  // Runtime
+  // Runtime + Online Causal Autoseed Compressor/Generator State!
   playing: false,
   recording: false,
   barIdx: 0,
   stepIdx: 0,
   lastMidi: 64,
   userMotif: [64, 67, 71, 69, 64, 71],
+  ivHist: [],          // Live sequence of realized pitch intervals (0..24, offset 12)
+  locUni: new Int32Array(25),
+  locTot: 0,
+  locBi: {{}},
+  locTri: {{}},
+  themeSeed: [],       // Captured recurring motif for Hit-Dial A-A-B-A thematic compression
+  emaBpn: 2.58,        // Exponential moving average of live causal bits/note!
 }};
+
+function resetCodecHistory() {{
+  ST.ivHist = [];
+  ST.locUni = new Int32Array(25);
+  ST.locTot = 0;
+  ST.locBi = {{}};
+  ST.locTri = {{}};
+  ST.themeSeed = [];
+  ST.emaBpn = 2.58;
+}}
+
+// Lookup conditional probability in a compact packed table (uni + bi + tri)
+function tableProb(tbl, x, prev1, prev2) {{
+  let p = tbl.uni[x] || (1.0 / 25.0);
+  if (prev1 >= 0) {{
+    const biArr = tbl.bi[String(prev1)];
+    if (biArr) {{
+      let hitP = 0.0;
+      for (let i = 0; i < biArr.length; i++) if (biArr[i][0] === x) {{ hitP = biArr[i][1]; break; }}
+      p = 0.65 * hitP + 0.35 * p;
+    }}
+  }}
+  if (prev1 >= 0 && prev2 >= 0) {{
+    const triArr = tbl.tri[`${{prev2}},${{prev1}}`];
+    if (triArr) {{
+      let hitP = 0.0;
+      for (let i = 0; i < triArr.length; i++) if (triArr[i][0] === x) {{ hitP = triArr[i][1]; break; }}
+      p = 0.72 * hitP + 0.28 * p;
+    }}
+  }}
+  return Math.max(p, 1e-6);
+}}
+
+// Strictly causal online local self-abstractor probability P_local(x | prev2, prev1)
+function localOnlineProb(x, prev1, prev2) {{
+  const p1 = (ST.locUni[x] + 0.35) / (ST.locTot + 0.35 * 25);
+  let p2 = p1;
+  if (prev1 >= 0 && ST.locBi[prev1]) {{
+    const m = ST.locBi[prev1];
+    p2 = ((m[x] || 0) + 0.8 * p1) / (m._t + 0.8);
+  }}
+  let p3 = p2;
+  if (prev1 >= 0 && prev2 >= 0) {{
+    const k = `${{prev2}},${{prev1}}`;
+    if (ST.locTri[k]) {{
+      const m = ST.locTri[k];
+      p3 = ((m[x] || 0) + 0.8 * p2) / (m._t + 0.8);
+    }}
+  }}
+  return Math.max(p3, 1e-6);
+}}
+
+// 3-Level Hierarchical KN Dual Codec Distribution: P(x_t | ctx, G1..G6, Local Online)
+function dualCodecDistribution(weights, curMidi) {{
+  const L = ST.ivHist.length;
+  const prev1 = L >= 1 ? ST.ivHist[L - 1] : -1;
+  const prev2 = L >= 2 ? ST.ivHist[L - 2] : -1;
+  const wA = ST.alpha + (1.0 - ST.alpha) * Math.exp(-L / 18.0);
+  const probs = new Float64Array(25);
+  let sum = 0;
+  for (let x = 0; x < 25; x++) {{
+    const pGlob = tableProb(CODEC.global, x, prev1, prev2);
+    let pPot = 0;
+    for (let k = 0; k < weights.length; k++) {{
+      if (weights[k] > 0.01) pPot += weights[k] * tableProb(CODEC.pots[k], x, prev1, prev2);
+    }}
+    const pAtlas = 0.55 * pPot + 0.45 * pGlob;
+    const pLoc = localOnlineProb(x, prev1, prev2);
+    let p = (ST.alpha <= 0.0) ? pLoc : ((ST.alpha >= 1.0) ? pAtlas : (wA * pAtlas + (1.0 - wA) * pLoc));
+    // Softly mask extreme range excursions during generation while keeping valid codec probability
+    if (curMidi !== null) {{
+      const cand = curMidi + (x - 12);
+      if (cand < 54 || cand > 84) p *= 0.01;
+    }}
+    probs[x] = Math.max(p, 1e-7);
+    sum += probs[x];
+  }}
+  for (let x = 0; x < 25; x++) probs[x] /= sum;
+  return probs;
+}}
+
+// Observe any newly played note (band OR user solo keyboard!) -> update causal compressor & live bits/note!
+function observeNoteAndCompress(newMidi, weights) {{
+  const iv = Math.max(-12, Math.min(12, newMidi - ST.lastMidi)) + 12;
+  const probs = dualCodecDistribution(weights, null);
+  const bits = -Math.log2(Math.max(probs[iv], 1e-7));
+  ST.emaBpn = 0.88 * ST.emaBpn + 0.12 * bits;
+
+  const L = ST.ivHist.length;
+  const prev1 = L >= 1 ? ST.ivHist[L - 1] : -1;
+  const prev2 = L >= 2 ? ST.ivHist[L - 2] : -1;
+  ST.locUni[iv]++; ST.locTot++;
+  if (prev1 >= 0) {{
+    if (!ST.locBi[prev1]) ST.locBi[prev1] = {{ _t: 0 }};
+    ST.locBi[prev1][iv] = (ST.locBi[prev1][iv] || 0) + 1;
+    ST.locBi[prev1]._t++;
+  }}
+  if (prev1 >= 0 && prev2 >= 0) {{
+    const k = `${{prev2}},${{prev1}}`;
+    if (!ST.locTri[k]) ST.locTri[k] = {{ _t: 0 }};
+    ST.locTri[k][iv] = (ST.locTri[k][iv] || 0) + 1;
+    ST.locTri[k]._t++;
+  }}
+  ST.ivHist.push(iv);
+  if (ST.ivHist.length === 8 && ST.themeSeed.length === 0) ST.themeSeed = ST.ivHist.slice(0, 8);
+  if (ST.ivHist.length > 256) ST.ivHist.shift();
+  ST.lastMidi = newMidi;
+  updateMeters();
+}}
 
 // Progressions: Sober Edgy (1 sparse borrow Fmaj7), Altered Debussy (Edgy > 0.72), & Total Sellout (4-chord lock!)
 const PROG_SOBER = [
@@ -1040,48 +1161,64 @@ function bandTick() {{
     }}
   }}
 
-  // 4. AUTO LEAD (USES REAL EXTRACTED TOP-4 MELODIC 3-MERS FROM THE ACTIVE GRAPH COMMUNITIES!)
+  // 4. AUTO LEAD (TRUE DUAL AUTOSEED CODEC: SEQUENTIAL SAMPLING FROM SAME 3-LEVEL COMPRESSOR!)
   if (ST.inst.lead) {{
     const activeSteps = ST.sellout ? [0, 1, 2, 4, 5, 6]
       : (ST.jiPure ? [0, 3, 6] : (gm.density > 0.24 ? [0, 1, 2, 3, 4, 5, 7] : [0, 1, 2, 4, 5, 7]));
-    const fireProb = ST.sellout ? 1.0 : Math.max(0.45, Math.min(0.95, 0.58 + gm.density * 1.15 - (ST.jiPure ? 0.25 : 0)));
+    const fireProb = ST.sellout ? 1.0 : Math.max(0.55, Math.min(0.95, 0.62 + gm.density * 1.1 - (ST.jiPure ? 0.22 : 0)));
     if (activeSteps.includes(s) && Math.random() < fireProb) {{
-      // Draw from the picked graph community's ACTUAL empirical MIDI 3-mer peaks!
-      const realMotifs = gm.pickPot.real_top_3mers;
-      let iv = 0;
+      let nm = ST.lastMidi;
       if (ST.sellout) {{
-        iv = [0, 0, 7, 0, 5, 3, 0, 0][s]; // Shameless 1-bar Rank-1 commercial stamp!
-      }} else if (Math.random() < ST.alpha) {{
-        const mi = (ST.hit > 0.60) ? (ST.barIdx % 2) : (ST.barIdx % realMotifs.length);
-        iv = realMotifs[mi][s % 3];
-        // Shard Bank layer transformation:
-        //   - K-mer: exact raw extracted graph interval
-        //   - PWM-ADM: smoothed probabilistic mean across top-2 motifs
-        //   - Layer Cake: exact extracted graph interval constrained to ±7 expressive span
-        if (ST.shard === 'pwm') {{
-          const iv2 = realMotifs[(mi + 1) % realMotifs.length][s % 3];
-          iv = Math.round(0.5 * (iv + iv2));
-        }} else if (ST.shard === 'layercake') {{
-          iv = Math.max(-7, Math.min(7, iv));
-        }}
-      }} else if (ST.userMotif.length >= 4) {{
-        const L = ST.userMotif.length;
-        iv = Math.max(-7, Math.min(7, ST.userMotif[L - 1 - (s % 3)] - ST.userMotif[L - 2 - (s % 3)]));
+        // Rank-1 commercial 1-bar hook stamp -> watch live BITS/NOTE plummet to ~1.0 b/note!
+        const sellHook = [0, 0, 7, -2, -5, 3, -3, 0];
+        nm = (s === 0) ? (ch.chord[0] + 12) : (ST.lastMidi + sellHook[s]);
+      }} else if (s === 0 && ST.barIdx % 4 === 0) {{
+        // Phrase-boundary anchor on chord tone near weighted corpus median register
+        const regOff = (gm.medianMidi > 70) ? 12 : 0;
+        nm = ch.chord[0] + regOff;
+      }} else if (ST.themeSeed.length >= 6 && ST.barIdx % 2 === 1 && Math.random() < (0.20 + 0.45 * ST.hit - 0.18 * ST.edgy)) {{
+        // Thematic A-A-B-A motif callback from this tune's own self-abstracted seed!
+        const iv = ST.themeSeed[s % ST.themeSeed.length] - 12;
+        nm = ST.lastMidi + iv;
+      }} else {{
+        // Sample next interval sequentially from the EXACT 3-Level Hierarchical Dual Codec!
+        const probs = dualCodecDistribution(gm.weights, ST.lastMidi);
+        const temp = Math.max(0.75, Math.min(1.35, 0.92 + 0.45 * ST.edgy - 0.22 * ST.hit));
+        // Shard Bank layer mode modulates sampling sharpness/smoothing:
+        const effTemp = (ST.shard === 'pwm') ? (temp * 1.15) : ((ST.shard === 'kmer') ? (temp * 0.92) : temp);
+        let zSum = 0;
+        const wP = new Float64Array(25);
+        for (let x = 0; x < 25; x++) {{ wP[x] = Math.pow(probs[x], 1.0 / effTemp); zSum += wP[x]; }}
+        let r = Math.random() * zSum, acc = 0, pickX = 12;
+        for (let x = 0; x < 25; x++) {{ acc += wP[x]; if (r <= acc) {{ pickX = x; break; }} }}
+        let iv = pickX - 12;
+        if (ST.shard === 'layercake') iv = Math.max(-7, Math.min(7, iv));
+        nm = ST.lastMidi + iv;
       }}
 
-      const regShift = Math.round((gm.medianMidi - 66) / 12) * 12;
-      const chorusLift = (ST.barIdx % 8 >= 4 && ST.hit > 0.45) ? 12 : 0;
-      let nm = ch.chord[s % ch.chord.length] + iv + regShift + chorusLift;
+      // Keep comfortable musical range
+      while (nm < 55) nm += 12;
+      while (nm > 84) nm -= 12;
+
+      // Novozhilov Shadow Guard (snaps only minor-2nd harmonic clashes to nearest chord tone!)
       if (ST.guard) {{
         const pc = ((nm % 12) + 12) % 12;
         const clash = ch.chord.some(cn => {{ const d = ((pc - (cn % 12)) + 12) % 12; return d === 1 || d === 11; }});
-        if (clash) nm = ch.chord[s % ch.chord.length] + chorusLift;
+        if (clash) {{
+          // Pick nearest chord-tone pitch within ±2 semitones to preserve melodic continuity!
+          let best = nm, bestD = 99;
+          for (let off = -2; off <= 2; off++) {{
+            const cPc = (((nm + off) % 12) + 12) % 12;
+            if (ch.chord.some(cn => (cn % 12) === cPc) && Math.abs(off) < bestD) {{ best = nm + off; bestD = Math.abs(off); }}
+          }}
+          nm = best;
+        }}
       }}
-      while (nm < 55) nm += 12;
-      while (nm > 84) nm -= 12;
+
       const lInst = ST.jiPure ? 'bell' : gm.pickPot.voice;
       const bend = (lInst === 'blues' && (s === 2 || s === 5)) ? -2 : 0;
       playSynthVoice(lInst, nm, stepSec * (ST.jiPure ? 2.2 : 1.05), 0.24, (s % 2 === 0 ? 0.18 : -0.18), bend);
+      observeNoteAndCompress(nm, gm.weights);
       flashKey(nm, true);
     }}
   }}
@@ -1180,6 +1317,7 @@ function loadScene(name) {{
   ST.bpm = S.bpm; POT_REFS.bpm.setVal(S.bpm, false);
   if (ST.jiPure !== S.ji) toggleAntiMerz();
   setSoloInst(S.solo);
+  resetCodecHistory();
   if (!ST.playing) toggleBand();
   restartBand(); updateMeters();
 }}
@@ -1216,13 +1354,13 @@ function updateMeters() {{
   const mixRich = ent / Math.log2(GRAPH_POTS.length); // 0..1 graph mix diversity
   const dEff = ST.sellout ? 1.02 : Math.min(3.8, Math.max(1.2, 1.75 + 0.85 * mixRich + 0.65 * ST.edgy - 0.25 * ST.hit));
   const pHit = ST.sellout ? 0.99 : Math.min(0.98, Math.max(0.10, 0.24 + 0.68 * ST.hit - (ST.guard ? 0 : 0.28) - (ST.edgy > 0.75 ? 0.14 : 0)));
-  const stress = (ST.metric === 'riemannian' ? ATLAS.stress_riem : ATLAS.stress_euc) * (0.55 + 0.85 * ST.edgy) * (ST.guard ? 1.0 : 1.55);
+  const bpn = ST.emaBpn;
   document.getElementById("vu-deff").textContent = dEff.toFixed(2) + "D";
   document.getElementById("vu-phit").textContent = pHit.toFixed(2);
-  document.getElementById("vu-stress").textContent = stress.toFixed(2);
+  document.getElementById("vu-bpn").textContent = bpn.toFixed(2) + "b";
   setNeedle("ndl-deff", (dEff - 0.8) / 3.0);
   setNeedle("ndl-phit", pHit);
-  setNeedle("ndl-stress", stress / 1.8);
+  setNeedle("ndl-bpn", (bpn - 0.8) / 4.2);
 }}
 
 // ============================================================================
@@ -1241,6 +1379,7 @@ function playSoloKey(m) {{
   const bend = (ST.soloInst === 'blues') ? -2 : 0;
   playSynthVoice(ST.soloInst, m, 0.70, 0.34, 0.0, bend);
   ST.userMotif.push(m); if (ST.userMotif.length > 16) ST.userMotif.shift();
+  observeNoteAndCompress(m, graphMixProfile().weights);
   flashKey(m, false);
 }}
 
