@@ -1,0 +1,69 @@
+{
+  "runtime_sec": 14.6,
+  "excerpts": [
+    {
+      "tag": "05_anchor_pure_mozart_heldout",
+      "title": "Pure Anchor: Held-Out Mozart (100% Classical)",
+      "dur_s": 26.12,
+      "e2e_probs": [
+        0.878,
+        0.113,
+        0.009
+      ],
+      "ki1_probs": [
+        0.398,
+        0.389,
+        0.214
+      ],
+      "mp3": "mp3s/05_anchor_pure_mozart_heldout.mp3"
+    },
+    {
+      "tag": "06_similar_50_50_mozart_vivaldi",
+      "title": "Similar Midpoint: 50% Mozart + 50% Vivaldi (B=8)",
+      "dur_s": 21.62,
+      "e2e_probs": [
+        0.949,
+        0.046,
+        0.006
+      ],
+      "ki1_probs": [
+        0.783,
+        0.199,
+        0.018
+      ],
+      "mp3": "mp3s/06_similar_50_50_mozart_vivaldi.mp3"
+    },
+    {
+      "tag": "07_distinct_50_50_high_attr_arcade",
+      "title": "Distinct 50/50 (High-DeepLIFT Arcade + Mozart)",
+      "dur_s": 21.08,
+      "e2e_probs": [
+        0.007,
+        0.0,
+        0.993
+      ],
+      "ki1_probs": [
+        0.017,
+        0.029,
+        0.954
+      ],
+      "mp3": "mp3s/07_distinct_50_50_high_attr_arcade.mp3"
+    },
+    {
+      "tag": "08_distinct_50_50_stealth_arcade",
+      "title": "Distinct 50/50 STEALTH (Low-DeepLIFT Arcade + Mozart!)",
+      "dur_s": 23.84,
+      "e2e_probs": [
+        0.698,
+        0.302,
+        0.0
+      ],
+      "ki1_probs": [
+        0.359,
+        0.313,
+        0.327
+      ],
+      "mp3": "mp3s/08_distinct_50_50_stealth_arcade.mp3"
+    }
+  ]
+}
