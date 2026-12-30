@@ -1,0 +1,463 @@
+{
+  "real_domain_shannon_bands": {
+    "PopRock_Hits": {
+      "H_3mer_bits": {
+        "p10": 4.236,
+        "med": 5.594,
+        "p90": 6.294,
+        "mean": 5.292,
+        "std": 1.069
+      },
+      "unique_3mer_ratio": {
+        "p10": 0.199,
+        "med": 0.575,
+        "p90": 0.808,
+        "mean": 0.535,
+        "std": 0.215
+      },
+      "bar_evolution_rate": {
+        "p10": 0.91,
+        "med": 1.0,
+        "p90": 1.0,
+        "mean": 0.962,
+        "std": 0.109
+      },
+      "chromatic_rate": {
+        "p10": 0.0,
+        "med": 0.044,
+        "p90": 0.166,
+        "mean": 0.068,
+        "std": 0.079
+      },
+      "hook_conc": {
+        "p10": 0.108,
+        "med": 0.196,
+        "p90": 0.399,
+        "mean": 0.239,
+        "std": 0.163
+      },
+      "D_eff": {
+        "p10": 1.499,
+        "med": 2.136,
+        "p90": 3.285,
+        "mean": 2.27,
+        "std": 0.672
+      },
+      "top3_geom_vol": {
+        "p10": 0.223,
+        "med": 0.832,
+        "p90": 1.552,
+        "mean": 0.926,
+        "std": 0.673
+      },
+      "shape_curvature": {
+        "p10": 1.267,
+        "med": 1.486,
+        "p90": 1.707,
+        "mean": 1.469,
+        "std": 0.28
+      }
+    },
+    "ReggaeLatinBlues_Hits": {
+      "H_3mer_bits": {
+        "p10": 4.27,
+        "med": 5.594,
+        "p90": 6.376,
+        "mean": 5.459,
+        "std": 0.833
+      },
+      "unique_3mer_ratio": {
+        "p10": 0.295,
+        "med": 0.544,
+        "p90": 0.808,
+        "mean": 0.565,
+        "std": 0.194
+      },
+      "bar_evolution_rate": {
+        "p10": 0.927,
+        "med": 1.0,
+        "p90": 1.0,
+        "mean": 0.971,
+        "std": 0.088
+      },
+      "chromatic_rate": {
+        "p10": 0.004,
+        "med": 0.049,
+        "p90": 0.158,
+        "mean": 0.071,
+        "std": 0.068
+      },
+      "hook_conc": {
+        "p10": 0.084,
+        "med": 0.188,
+        "p90": 0.38,
+        "mean": 0.212,
+        "std": 0.121
+      },
+      "D_eff": {
+        "p10": 1.449,
+        "med": 1.973,
+        "p90": 2.781,
+        "mean": 2.08,
+        "std": 0.57
+      },
+      "top3_geom_vol": {
+        "p10": 0.184,
+        "med": 0.724,
+        "p90": 1.574,
+        "mean": 0.839,
+        "std": 0.595
+      },
+      "shape_curvature": {
+        "p10": 1.214,
+        "med": 1.407,
+        "p90": 1.712,
+        "mean": 1.437,
+        "std": 0.196
+      }
+    },
+    "Metal_Shred": {
+      "H_3mer_bits": {
+        "p10": 3.491,
+        "med": 4.987,
+        "p90": 5.649,
+        "mean": 4.67,
+        "std": 0.993
+      },
+      "unique_3mer_ratio": {
+        "p10": 0.174,
+        "med": 0.393,
+        "p90": 0.575,
+        "mean": 0.382,
+        "std": 0.157
+      },
+      "bar_evolution_rate": {
+        "p10": 0.76,
+        "med": 1.0,
+        "p90": 1.0,
+        "mean": 0.913,
+        "std": 0.176
+      },
+      "chromatic_rate": {
+        "p10": 0.018,
+        "med": 0.105,
+        "p90": 0.294,
+        "mean": 0.131,
+        "std": 0.105
+      },
+      "hook_conc": {
+        "p10": 0.156,
+        "med": 0.223,
+        "p90": 0.538,
+        "mean": 0.305,
+        "std": 0.168
+      },
+      "D_eff": {
+        "p10": 1.342,
+        "med": 2.218,
+        "p90": 2.889,
+        "mean": 2.177,
+        "std": 0.646
+      },
+      "top3_geom_vol": {
+        "p10": 0.122,
+        "med": 0.681,
+        "p90": 1.589,
+        "mean": 0.804,
+        "std": 0.635
+      },
+      "shape_curvature": {
+        "p10": 1.223,
+        "med": 1.526,
+        "p90": 1.765,
+        "mean": 1.513,
+        "std": 0.221
+      }
+    },
+    "Classical_NonPop": {
+      "H_3mer_bits": {
+        "p10": 5.317,
+        "med": 5.94,
+        "p90": 6.369,
+        "mean": 5.903,
+        "std": 0.444
+      },
+      "unique_3mer_ratio": {
+        "p10": 0.477,
+        "med": 0.643,
+        "p90": 0.795,
+        "mean": 0.643,
+        "std": 0.131
+      },
+      "bar_evolution_rate": {
+        "p10": 0.953,
+        "med": 1.0,
+        "p90": 1.0,
+        "mean": 0.99,
+        "std": 0.031
+      },
+      "chromatic_rate": {
+        "p10": 0.135,
+        "med": 0.219,
+        "p90": 0.333,
+        "mean": 0.228,
+        "std": 0.086
+      },
+      "hook_conc": {
+        "p10": 0.08,
+        "med": 0.125,
+        "p90": 0.189,
+        "mean": 0.136,
+        "std": 0.065
+      },
+      "D_eff": {
+        "p10": 1.767,
+        "med": 2.608,
+        "p90": 3.803,
+        "mean": 2.719,
+        "std": 0.744
+      },
+      "top3_geom_vol": {
+        "p10": 0.427,
+        "med": 0.939,
+        "p90": 1.362,
+        "mean": 0.909,
+        "std": 0.366
+      },
+      "shape_curvature": {
+        "p10": 1.201,
+        "med": 1.395,
+        "p90": 1.562,
+        "mean": 1.396,
+        "std": 0.139
+      }
+    },
+    "Arcade_VGM": {
+      "H_3mer_bits": {
+        "p10": 3.861,
+        "med": 5.283,
+        "p90": 6.156,
+        "mean": 5.126,
+        "std": 1.0
+      },
+      "unique_3mer_ratio": {
+        "p10": 0.241,
+        "med": 0.491,
+        "p90": 0.798,
+        "mean": 0.515,
+        "std": 0.218
+      },
+      "bar_evolution_rate": {
+        "p10": 1.0,
+        "med": 1.0,
+        "p90": 1.0,
+        "mean": 0.993,
+        "std": 0.026
+      },
+      "chromatic_rate": {
+        "p10": 0.018,
+        "med": 0.14,
+        "p90": 0.373,
+        "mean": 0.183,
+        "std": 0.179
+      },
+      "hook_conc": {
+        "p10": 0.107,
+        "med": 0.17,
+        "p90": 0.494,
+        "mean": 0.239,
+        "std": 0.17
+      },
+      "D_eff": {
+        "p10": 1.447,
+        "med": 2.253,
+        "p90": 3.193,
+        "mean": 2.28,
+        "std": 0.731
+      },
+      "top3_geom_vol": {
+        "p10": 0.242,
+        "med": 0.912,
+        "p90": 1.604,
+        "mean": 0.921,
+        "std": 0.53
+      },
+      "shape_curvature": {
+        "p10": 1.211,
+        "med": 1.432,
+        "p90": 1.654,
+        "mean": 1.425,
+        "std": 0.177
+      }
+    }
+  },
+  "generated_track_audit": {
+    "DIAL_00pct": {
+      "H_3mer_bits": 6.12,
+      "H_3mer_norm": 0.851,
+      "unique_3mer_ratio": 0.562,
+      "eff_motif_vocab": 69.56,
+      "H_pc_bits": 3.529,
+      "H_iv_bits": 2.519,
+      "bar_evolution_rate": 1.0,
+      "chromatic_rate": 0.48,
+      "hook_conc": 0.116,
+      "n_notes": 149,
+      "D_eff": 2.949,
+      "D_spec": 3.57,
+      "top3_geom_vol": 0.284,
+      "shape_curvature": 1.43,
+      "n_bars": 16,
+      "linear_P_hit": 0.0176,
+      "collapsed_1d": false,
+      "collapsed_manifold": false
+    },
+    "DIAL_35pct": {
+      "H_3mer_bits": 4.803,
+      "H_3mer_norm": 0.697,
+      "unique_3mer_ratio": 0.261,
+      "eff_motif_vocab": 27.92,
+      "H_pc_bits": 3.072,
+      "H_iv_bits": 2.81,
+      "bar_evolution_rate": 1.0,
+      "chromatic_rate": 0.455,
+      "hook_conc": 0.185,
+      "n_notes": 122,
+      "D_eff": 1.059,
+      "D_spec": 1.139,
+      "top3_geom_vol": 0.0,
+      "shape_curvature": 1.335,
+      "n_bars": 16,
+      "linear_P_hit": 0.0638,
+      "collapsed_1d": false,
+      "collapsed_manifold": true
+    },
+    "DIAL_70pct": {
+      "H_3mer_bits": 4.78,
+      "H_3mer_norm": 0.696,
+      "unique_3mer_ratio": 0.256,
+      "eff_motif_vocab": 27.48,
+      "H_pc_bits": 2.678,
+      "H_iv_bits": 3.12,
+      "bar_evolution_rate": 1.0,
+      "chromatic_rate": 0.235,
+      "hook_conc": 0.205,
+      "n_notes": 120,
+      "D_eff": 1.132,
+      "D_spec": 1.309,
+      "top3_geom_vol": 0.226,
+      "shape_curvature": 1.996,
+      "n_bars": 16,
+      "linear_P_hit": 0.8044,
+      "collapsed_1d": false,
+      "collapsed_manifold": true
+    },
+    "DIAL_100pct": {
+      "H_3mer_bits": 4.102,
+      "H_3mer_norm": 0.606,
+      "unique_3mer_ratio": 0.183,
+      "eff_motif_vocab": 17.17,
+      "H_pc_bits": 2.043,
+      "H_iv_bits": 3.031,
+      "bar_evolution_rate": 0.267,
+      "chromatic_rate": 0.0,
+      "hook_conc": 0.22,
+      "n_notes": 112,
+      "D_eff": 1.0,
+      "D_spec": 1.001,
+      "top3_geom_vol": 0.0,
+      "shape_curvature": 1.853,
+      "n_bars": 16,
+      "linear_P_hit": 0.9975,
+      "collapsed_1d": true,
+      "collapsed_manifold": true
+    },
+    "CROSS_05_ReggaeBaroque": {
+      "H_3mer_bits": 3.723,
+      "H_3mer_norm": 0.569,
+      "unique_3mer_ratio": 0.161,
+      "eff_motif_vocab": 13.2,
+      "H_pc_bits": 1.951,
+      "H_iv_bits": 2.462,
+      "bar_evolution_rate": 0.067,
+      "chromatic_rate": 0.0,
+      "hook_conc": 0.258,
+      "n_notes": 96,
+      "D_eff": 1.0,
+      "D_spec": 1.0,
+      "top3_geom_vol": 0.0,
+      "shape_curvature": 0.0,
+      "n_bars": 16,
+      "linear_P_hit": 0.9879,
+      "collapsed_1d": true,
+      "collapsed_manifold": true
+    },
+    "CROSS_06_DigDugSisters": {
+      "H_3mer_bits": 3.889,
+      "H_3mer_norm": 0.582,
+      "unique_3mer_ratio": 0.155,
+      "eff_motif_vocab": 14.81,
+      "H_pc_bits": 2.06,
+      "H_iv_bits": 2.816,
+      "bar_evolution_rate": 0.2,
+      "chromatic_rate": 0.0,
+      "hook_conc": 0.233,
+      "n_notes": 106,
+      "D_eff": 2.501,
+      "D_spec": 2.69,
+      "top3_geom_vol": 0.093,
+      "shape_curvature": 1.871,
+      "n_bars": 16,
+      "linear_P_hit": 0.9886,
+      "collapsed_1d": true,
+      "collapsed_manifold": true
+    },
+    "REF_Nested_Yngwie_Moore_v4": {
+      "H_3mer_bits": 6.224,
+      "H_3mer_norm": 0.886,
+      "unique_3mer_ratio": 0.677,
+      "eff_motif_vocab": 74.77,
+      "H_pc_bits": 2.896,
+      "H_iv_bits": 3.202,
+      "bar_evolution_rate": 1.0,
+      "chromatic_rate": 0.053,
+      "hook_conc": 0.123,
+      "n_notes": 133,
+      "D_eff": 2.26,
+      "D_spec": 3.111,
+      "top3_geom_vol": 1.283,
+      "shape_curvature": 1.409,
+      "n_bars": 16,
+      "linear_P_hit": 0.7668,
+      "collapsed_1d": false,
+      "collapsed_manifold": false
+    },
+    "REF_02v2_DigDug_Sisters": {
+      "H_3mer_bits": 5.39,
+      "H_3mer_norm": 0.774,
+      "unique_3mer_ratio": 0.368,
+      "eff_motif_vocab": 41.92,
+      "H_pc_bits": 2.795,
+      "H_iv_bits": 3.338,
+      "bar_evolution_rate": 1.0,
+      "chromatic_rate": 0.0,
+      "hook_conc": 0.128,
+      "n_notes": 128,
+      "D_eff": 2.664,
+      "D_spec": 2.936,
+      "top3_geom_vol": 0.19,
+      "shape_curvature": 1.297,
+      "n_bars": 16,
+      "linear_P_hit": 0.9589,
+      "collapsed_1d": false,
+      "collapsed_manifold": true
+    }
+  },
+  "domain_hit_vector_cosines": {
+    "PopRock vs ReggaeLatinBlues": 0.921,
+    "PopRock vs MetalShred": 0.795,
+    "PopRock vs ArcadeVGM": 0.77,
+    "MetalShred vs ReggaeLatinBlues": 0.554,
+    "MetalShred vs ArcadeVGM": 0.671
+  }
+}

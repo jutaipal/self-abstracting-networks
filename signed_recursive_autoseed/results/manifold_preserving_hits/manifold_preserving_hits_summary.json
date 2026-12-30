@@ -1,0 +1,249 @@
+{
+  "runtime_sec": 50.4,
+  "tracks": [
+    {
+      "track": "01_MP_DIAL_00pct_pure_classical_manifold.wav",
+      "group": "MP_DIAL",
+      "hit_dial_pct": 0,
+      "bpm": 96.0,
+      "audio": {
+        "duration_sec": 41.2,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -18.69,
+        "crest_db": 17.69,
+        "clipped_samples": 0
+      },
+      "mp3": "01_MP_DIAL_00pct_pure_classical_manifold.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.0542,
+        "real_midi_hit_logit": -2.859,
+        "H_3mer_bits": 6.397,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.424,
+        "hook_conc": 0.101,
+        "manifold": {
+          "d_eff": 2.7921,
+          "d_spec": 3.5598,
+          "top3_geom_vol": 0.2992,
+          "shape_curvature": 1.3369,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -7.6,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "02_MP_DIAL_40pct_moderate_hit_manifold.wav",
+      "group": "MP_DIAL",
+      "hit_dial_pct": 40,
+      "bpm": 103.2,
+      "audio": {
+        "duration_sec": 38.41,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -18.79,
+        "crest_db": 17.79,
+        "clipped_samples": 0
+      },
+      "mp3": "02_MP_DIAL_40pct_moderate_hit_manifold.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.4357,
+        "real_midi_hit_logit": -0.259,
+        "H_3mer_bits": 5.953,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.257,
+        "hook_conc": 0.14,
+        "manifold": {
+          "d_eff": 1.7078,
+          "d_spec": 2.3444,
+          "top3_geom_vol": 0.7376,
+          "shape_curvature": 1.3572,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -8.7,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "03_MP_DIAL_75pct_interior_crossover_manifold.wav",
+      "group": "MP_DIAL",
+      "hit_dial_pct": 75,
+      "bpm": 109.5,
+      "audio": {
+        "duration_sec": 36.27,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -19.91,
+        "crest_db": 18.91,
+        "clipped_samples": 0
+      },
+      "mp3": "03_MP_DIAL_75pct_interior_crossover_manifold.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.9584,
+        "real_midi_hit_logit": 3.138,
+        "H_3mer_bits": 6.378,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.057,
+        "hook_conc": 0.077,
+        "manifold": {
+          "d_eff": 3.1016,
+          "d_spec": 3.9817,
+          "top3_geom_vol": 0.352,
+          "shape_curvature": 1.5333,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -7.5,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "04_MP_DIAL_100pct_anthem_manifold_preserving.wav",
+      "group": "MP_DIAL",
+      "hit_dial_pct": 100,
+      "bpm": 114.0,
+      "audio": {
+        "duration_sec": 34.88,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -18.01,
+        "crest_db": 17.01,
+        "clipped_samples": 0
+      },
+      "mp3": "04_MP_DIAL_100pct_anthem_manifold_preserving.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.975,
+        "real_midi_hit_logit": 3.665,
+        "H_3mer_bits": 6.267,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.029,
+        "hook_conc": 0.099,
+        "manifold": {
+          "d_eff": 3.0086,
+          "d_spec": 3.9569,
+          "top3_geom_vol": 0.2793,
+          "shape_curvature": 1.5272,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -10.5,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "05_MP_HIT_nested_yngwie_on_moore_arena_blues_shred.wav",
+      "group": "MP_CROSSOVER_HIT",
+      "domain": "Nested Yngwie x Gary Moore Blues-Shred",
+      "bpm": 78.0,
+      "audio": {
+        "duration_sec": 52.92,
+        "peak_dbfs": -1.11,
+        "rms_dbfs": -14.75,
+        "clipped_samples": 0
+      },
+      "mp3": "05_MP_HIT_nested_yngwie_on_moore_arena_blues_shred.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.8552,
+        "real_midi_hit_logit": 1.776,
+        "H_3mer_bits": 6.155,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.023,
+        "hook_conc": 0.124,
+        "manifold": {
+          "d_eff": 2.1783,
+          "d_spec": 3.1081,
+          "top3_geom_vol": 0.9913,
+          "shape_curvature": 1.4113,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -30.9,
+          "mid_band_cutout_frames": 469
+        }
+      }
+    },
+    {
+      "track": "06_MP_HIT_02v2_digdug_warm_sid_sisters_darkwave_hit.wav",
+      "group": "MP_CROSSOVER_HIT",
+      "domain": "02 v2 Dig Dug + Warm 6581 SID x Sisters of Mercy",
+      "bpm": 124.0,
+      "audio": {
+        "duration_sec": 32.17,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.49,
+        "crest_db": 16.49,
+        "clipped_samples": 0
+      },
+      "mp3": "06_MP_HIT_02v2_digdug_warm_sid_sisters_darkwave_hit.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.9619,
+        "real_midi_hit_logit": 3.23,
+        "H_3mer_bits": 6.263,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.009,
+        "hook_conc": 0.096,
+        "manifold": {
+          "d_eff": 3.5196,
+          "d_spec": 4.3676,
+          "top3_geom_vol": 0.325,
+          "shape_curvature": 1.5825,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -16.6,
+          "mid_band_cutout_frames": 26
+        }
+      }
+    },
+    {
+      "track": "07_MP_HIT_reggae_vivaldi_baroque_manifold_anthem.wav",
+      "group": "MP_CROSSOVER_HIT",
+      "domain": "Reggae x Vivaldi Baroque (Manifold-Preserving)",
+      "bpm": 106.0,
+      "audio": {
+        "duration_sec": 37.43,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.21,
+        "crest_db": 16.2,
+        "clipped_samples": 0
+      },
+      "mp3": "07_MP_HIT_reggae_vivaldi_baroque_manifold_anthem.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.9633,
+        "real_midi_hit_logit": 3.269,
+        "H_3mer_bits": 6.026,
+        "bar_evolution_rate": 1.0,
+        "chromatic_rate": 0.056,
+        "hook_conc": 0.115,
+        "manifold": {
+          "d_eff": 4.0475,
+          "d_spec": 5.0463,
+          "top3_geom_vol": 0.2266,
+          "shape_curvature": 1.4541,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -9.9,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    }
+  ]
+}
