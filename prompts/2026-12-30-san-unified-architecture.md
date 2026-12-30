@@ -377,3 +377,10 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `afc94b8` (Added `adversarial_self_abstractor/proofs/FirstPrinciplesLayer1Theory.lean` with 7 compiler-verified Lean 4.16.0 theorems [zero `sorry`, standard axioms only] closing the two remaining Layer-1 formalization gaps: fixed-radius `k <= 3` local-count blindness to global period-4 structure, exact `SE(2)` rigid-motion invariance / signed orientation separation of radially degenerate shapes / joint fiber-permutation bijection & null orbit exchangeability, Crystal [Autoseed] + Fluid [Continuous/Spectral] Layer-1 completeness duality, and Layer-1 → Layer-2 Type-II XOR unmasking; verified all 35 new Lean 4 theorems across `ParallelEKITheory`, `HASADirectingTheory`, `HorizonExplorationTheory`, and `FirstPrinciplesLayer1Theory`)
   - `main`: `d515b05` (Updated `README.md` research index ONLY with `h-asa-recursive-director`, `ExperimentalDirectionHead` + `AdaptiveExplorationController`, and the 35 compiler-verified Lean 4.16.0 theorems, preserving code separation on research branches)
+
+28. `2026-12-30T15:19:00Z`
+> OK, can you now run fresh test of the biophysics discovery benchmark? or do we need to set up new chat with no history?
+> remove the mission 1 and give mission 2, guard for leakage of chat prompts. lets see if it does better. Do we have version control on HASA, give it versions if not
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `7e1db9a` (tag `hasa-v0.3.0`: added `san/hasa/version.py` with `HASA_VERSION = "0.3.0"`, `HASA_VERSION_INFO`, `HASA_CHANGELOG`, and `hasa_version_banner()`; stamped `hasa_version` into `ExperimentalPlan` and `AdaptiveAcquisitionTrace` serialized outputs; 51/51 tests green; drafted leakage-guarded Mission 2 prompt for a fresh zero-history chat)
