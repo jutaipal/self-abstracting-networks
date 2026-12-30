@@ -281,11 +281,127 @@ class RedPlentyPriorMixerWorker:
         )
 
 
+SCOPED_ABSTRACTION_PROVENANCE: Dict[str, str] = {
+    "lean_file": "signed_recursive_autoseed/proofs/ScopedAbstractionCeilingTheory.lean",
+    "lean_version": "4.16.0",
+    "axioms": "none (pure constructive kernel proofs)",
+    "theorems": (
+        "variance_shrinkage_of_valid_abstraction, "
+        "over_abstraction_888_not_9_barrier, "
+        "kantorovich_per_context_wall, "
+        "worst_group_hard_stop_prevents_fudge, "
+        "exact_abstraction_ceiling_optimality"
+    ),
+}
+
+
+@dataclass(frozen=True)
+class ScopedAbstractionCeilingResult:
+    """Result of climbing an upward abstraction ladder with per-context Kantorovich +
+    Kraft-MDL + Worst-Group Hard Stop ('No 8.888... = 9' over-abstraction barrier)."""
+
+    selected_level: int  # 0 = hard-stopped at local particular; >=1 = promoted abstract rung
+    level_name: str
+    mix_result: Optional[RedPlentyMixResult]
+    gain_bits: float
+    kraft_bits_tax: float
+    hard_stopped: bool
+    per_level_gains_bits: Dict[int, float]
+    theory_provenance: Dict[str, str]
+
+    def to_dict(self) -> Dict[str, object]:
+        d = asdict(self)
+        return d
+
+
+def fit_scoped_feature_abstractor(
+    lg_local_oof: np.ndarray,
+    prior_logits_by_level: Dict[int, np.ndarray],
+    y_real: np.ndarray,
+    *,
+    level_names: Optional[Dict[int, str]] = None,
+    groups: Optional[Sequence[object]] = None,
+    alpha_fwer: float = 0.05,
+    min_climb_bits: float = 1.0,
+    reject_alpha_thresh: float = 0.05,
+) -> ScopedAbstractionCeilingResult:
+    """Scoped 'Red Plenty' Feature Abstractor (`ScopedAbstractionCeilingTheory.lean`, Thms 1-5).
+
+    Starts from a local Level-0 particular (`lg_local_oof`) and evaluates upward abstraction
+    rungs `level = 1, 2, ...` (`prior_logits_by_level`) on a target context:
+      - Spreads upward across *relevant* sibling contexts whenever Kantorovich OOF gain beats
+        the Kraft multiplicity tax (`log2((M + 1) / alpha_fwer)`).
+      - Hard-stops (`selected_level = 0`, `hard_stopped = True`) before crossing into
+        incompatible / anti-correlated contexts ('no 8.888... = 9' collapse!).
+    """
+    y = np.asarray(y_real, dtype=np.float64).ravel()
+    levels = sorted(int(k) for k in prior_logits_by_level.keys() if int(k) >= 1)
+    n_levels = len(levels) + 1
+    kraft_tax = float(math.log2(max(2.0, float(n_levels) / max(1e-6, float(alpha_fwer)))))
+
+    best_lvl = 0
+    best_mix: Optional[RedPlentyMixResult] = None
+    best_gain = 0.0
+    per_level_gains: Dict[int, float] = {}
+
+    for lvl in levels:
+        lp = np.asarray(prior_logits_by_level[lvl], dtype=np.float64).ravel()
+        # Directional sign check: anti-correlated contexts ("8.888=9" trap) are immediately walled off!
+        if float(np.std(lp)) < 1e-8 or float(np.std(y)) < 1e-8:
+            per_level_gains[lvl] = 0.0
+            continue
+        corr = float(np.corrcoef(lp, y)[0, 1])
+        if not np.isfinite(corr) or corr <= 0.0:
+            per_level_gains[lvl] = 0.0
+            continue
+
+        mix = fit_kantorovich_oof_mixer(
+            lg_local_oof, lp, y, groups=groups, reject_alpha_thresh=reject_alpha_thresh
+        )
+        gain_bits = max(0.0, float(mix.oof_real_nll_bits - mix.oof_mixed_nll_bits))
+        per_level_gains[lvl] = round(gain_bits, 4)
+        if (not mix.prior_rejected) and gain_bits > kraft_tax:
+            if best_lvl == 0 or gain_bits > best_gain + float(min_climb_bits):
+                best_lvl = lvl
+                best_mix = mix
+                best_gain = gain_bits
+
+    names_map = level_names or {}
+    lvl_name = names_map.get(best_lvl, "Level_0_Particular" if best_lvl == 0 else f"Level_{best_lvl}_Abstract")
+    return ScopedAbstractionCeilingResult(
+        selected_level=best_lvl,
+        level_name=lvl_name,
+        mix_result=best_mix,
+        gain_bits=round(float(best_gain), 4),
+        kraft_bits_tax=round(kraft_tax, 4),
+        hard_stopped=bool(best_lvl == 0),
+        per_level_gains_bits=per_level_gains,
+        theory_provenance=dict(SCOPED_ABSTRACTION_PROVENANCE),
+    )
+
+
+def apply_scoped_feature_abstractor(
+    ceiling: ScopedAbstractionCeilingResult,
+    lg_local_new: np.ndarray,
+    prior_logits_new_by_level: Dict[int, np.ndarray],
+) -> np.ndarray:
+    """Applies a fitted `ScopedAbstractionCeilingResult` at its context-specific ceiling `ℓ*`."""
+    lr = np.asarray(lg_local_new, dtype=np.float64).ravel()
+    if ceiling.hard_stopped or ceiling.mix_result is None or ceiling.selected_level == 0:
+        return 1.0 / (1.0 + np.exp(-np.clip(lr, -20.0, 20.0)))
+    lp = np.asarray(prior_logits_new_by_level[ceiling.selected_level], dtype=np.float64).ravel()
+    return apply_kantorovich_mixer(ceiling.mix_result, lr, lp)
+
+
 __all__ = [
     "RedPlentyMixResult",
     "RedPlentyPriorMixerWorker",
+    "SCOPED_ABSTRACTION_PROVENANCE",
+    "ScopedAbstractionCeilingResult",
     "apply_kantorovich_mixer",
+    "apply_scoped_feature_abstractor",
     "fit_kantorovich_oof_mixer",
+    "fit_scoped_feature_abstractor",
     "kantorovich_optimal_alpha",
     "kantorovich_pareto_risk",
     "kraft_shadow_price_accept",

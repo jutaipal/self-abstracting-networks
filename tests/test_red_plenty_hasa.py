@@ -109,3 +109,47 @@ def test_nested_macro_invariant_projection_annihilates_nuisance_correlation():
     nuis_hit = np.array([int(tuple(s[20:23]) == (4, 4, 4)) for s in aug_seqs])
     assert abs(float(np.corrcoef(causal_hit, aug_ys)[0, 1])) > 0.99
     assert abs(float(np.corrcoef(nuis_hit, aug_ys)[0, 1])) < 0.12
+
+
+def test_scoped_feature_abstractor_spreads_to_siblings_and_hard_stops_888_not_9():
+    from san.hasa import apply_scoped_feature_abstractor, fit_scoped_feature_abstractor
+
+    rng = np.random.default_rng(2026)
+    n = 60
+    y = (np.arange(n) % 2).astype(np.float64)
+    sgn = 2.0 * y - 1.0
+
+    # Local Level-0 particular is noisy few-shot
+    lg_loc = 0.55 * sgn + rng.normal(0.0, 1.2, size=n)
+
+    # Context C1 (L1 sibling): Level-1 clean, Level-2 weaker/noisy -> selects ceiling ℓ*=1
+    priors_c1 = {
+        1: 2.0 * sgn + rng.normal(0.0, 0.35, size=n),
+        2: 0.4 * sgn + rng.normal(0.0, 1.0, size=n),
+    }
+    res_c1 = fit_scoped_feature_abstractor(lg_loc, priors_c1, y)
+    assert res_c1.selected_level == 1
+    assert res_c1.hard_stopped is False
+    assert res_c1.mix_result is not None and res_c1.mix_result.alpha_star >= 0.50
+
+    # Context C2 (L2 macro sibling): Level-1 uninformative, Level-2 clean -> climbs to ceiling ℓ*=2
+    priors_c2 = {
+        1: rng.normal(0.0, 1.0, size=n),
+        2: 2.1 * sgn + rng.normal(0.0, 0.35, size=n),
+    }
+    res_c2 = fit_scoped_feature_abstractor(lg_loc, priors_c2, y)
+    assert res_c2.selected_level == 2
+    assert res_c2.hard_stopped is False
+
+    # Context C3 ("8.888... = 9" trap): anti-correlated higher levels -> HARD STOP at ℓ*=0!
+    priors_c3 = {
+        1: -1.8 * sgn + rng.normal(0.0, 0.4, size=n),
+        2: -2.0 * sgn + rng.normal(0.0, 0.4, size=n),
+    }
+    res_c3 = fit_scoped_feature_abstractor(lg_loc, priors_c3, y)
+    assert res_c3.selected_level == 0
+    assert res_c3.hard_stopped is True
+    assert res_c3.mix_result is None
+    p_c3 = apply_scoped_feature_abstractor(res_c3, lg_loc, priors_c3)
+    assert p_c3.shape == (n,)
+    assert np.allclose(p_c3, 1.0 / (1.0 + np.exp(-lg_loc)))
