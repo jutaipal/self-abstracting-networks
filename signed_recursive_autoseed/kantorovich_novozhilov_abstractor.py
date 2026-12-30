@@ -655,20 +655,47 @@ def project_manifold_preserving(
     domain_interior_target: np.ndarray,
     *,
     strength: float = 1.0,
+    compress_along_u: float = 0.0,
+    visionary_dir: Optional[np.ndarray] = None,
+    visionary_radius: float = 0.0,
 ) -> np.ndarray:
-    """Orthogonal-Complement & Variance-Preserving Interior Projection (Anti-Collapse Theorem):
-      `Z_new(lam) = Z_host + lam * (u^T (mu_target - mean(Z_host))) * 1 * u^T`
-    Translates ONLY the mean coordinate along the unit domain-specific direction `u` toward the
-    interior real-domain target `mu_target` (never unboundedly to +inf!) while keeping:
-      1. 100% of the `(p-1)`-D orthogonal manifold complement `Z_host (I - u u^T)` untouched, AND
-      2. 100% of the centered covariance `Cov(Z_new) == Cov(Z_host)` strictly invariant — so
-         effective dimensionality `D_eff`, 3D manifold volume `Vol3`, and trajectory curvature
-         `shape_curvature` are EXACTLY PRESERVED even at `strength = 1.0`!"""
+    """Orthogonal-Complement & Controlled-Pareto Projection + Orthogonal Visionary Escape:
+      1. Mean shift along unit domain-specific direction `u` toward interior target `mu_target`:
+           `delta_u = lam * (u^T (mu_target - mean(Z_host))) * u`
+      2. Controlled Pareto compression `gamma = clip(compress_along_u, 0, 0.35)` ONLY along `u`
+         (matching the empirical ~18-25% real-hit manifold compression without ever crushing the
+         `(p-1)`-D orthogonal complement `Z_perp` to Rank-1!).
+      3. Optional 90-degree Orthogonal Visionary Escape (`v_vis_orth ⊥ u`, Stage 12/29 law):
+         Gram-Schmidt removes any `u` component so we NEVER invert `-u` into 180-deg caricature,
+         stepping outward by `visionary_radius` along `v_vis_orth` to escape mainstream density
+         while keeping the hit hook intact!
+    When `compress_along_u == 0.0` and `visionary_radius == 0.0`, this reduces to exact
+    covariance/eigenvalue/curvature isometry (`Cov(Z_new) == Cov(Z_host)`)."""
     Z = np.asarray(Z_host, dtype=np.float64)
     u = np.asarray(direction, dtype=np.float64).ravel()
     u = u / max(float(np.linalg.norm(u)), 1e-12)
     mu_t = np.asarray(domain_interior_target, dtype=np.float64).ravel()
     lam = float(np.clip(strength, 0.0, 1.0))
+    gamma = float(np.clip(compress_along_u, 0.0, 0.35))
+
     mean_host = np.mean(Z, axis=0)
+    Zc = Z - mean_host[None, :]
+    # Decompose centered trajectory into 1D `u` component and (p-1)-D orthogonal shape `Zc_perp`
+    proj_u = (Zc @ u)[:, None] * u[None, :]
+    Zc_perp = Zc - proj_u
+    # Controlled gentle compression along `u` ONLY; orthogonal shape 100% preserved!
+    Z_new = mean_host[None, :] + Zc_perp + (1.0 - lam * gamma) * proj_u
     delta_scalar = float(np.dot(u, mu_t - mean_host))
-    return Z + (lam * delta_scalar) * u[None, :]
+    Z_new = Z_new + (lam * delta_scalar) * u[None, :]
+
+    # 90-degree Orthogonal Visionary Escape (Gram-Schmidt against `u` -> strictly perpendicular!)
+    if visionary_dir is not None and abs(float(visionary_radius)) > 1e-12:
+        v = np.asarray(visionary_dir, dtype=np.float64).ravel()
+        v_orth = v - float(np.dot(v, u)) * u
+        v_norm = float(np.linalg.norm(v_orth))
+        if v_norm > 1e-12:
+            v_hat = v_orth / v_norm
+            # Add visionary mean escape + slight non-uniform expansion along v_hat (countering hit compression!)
+            t_arc = np.sin(np.linspace(0.0, 2.0 * math.pi, Z.shape[0]))
+            Z_new = Z_new + float(visionary_radius) * (0.85 + 0.25 * t_arc)[:, None] * v_hat[None, :]
+    return Z_new

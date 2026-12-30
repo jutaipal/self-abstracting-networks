@@ -1,0 +1,356 @@
+{
+  "runtime_sec": 67.4,
+  "real_domain_pareto": {
+    "PopRock_Hits": {
+      "med_P_hit": 0.993,
+      "med_D_eff": 2.136,
+      "med_Vol3": 0.832,
+      "mean_v6": [
+        0.0676450742240216,
+        0.007692307692307694,
+        0.09464882943143814,
+        0.015384615384615384,
+        0.950240387740156,
+        2.0927884615384618
+      ],
+      "med_Vis_Z": -0.036
+    },
+    "ReggaeLatinBlues_Hits": {
+      "med_P_hit": 0.994,
+      "med_D_eff": 1.973,
+      "med_Vol3": 0.725,
+      "mean_v6": [
+        0.07139376218323584,
+        0.006521739130434783,
+        0.07777777777777777,
+        0.03695652173913044,
+        0.9698852050125265,
+        2.3773148148148144
+      ],
+      "med_Vis_Z": 0.052
+    },
+    "Metal_Shred": {
+      "med_P_hit": 0.987,
+      "med_D_eff": 2.218,
+      "med_Vol3": 0.681,
+      "mean_v6": [
+        0.13068385248836376,
+        0.008518189884649512,
+        0.08518189884649512,
+        0.0220053238686779,
+        1.6502071473043594,
+        1.5221088435374146
+      ],
+      "med_Vis_Z": 0.162
+    },
+    "Classical_NonPop": {
+      "med_P_hit": 0.584,
+      "med_D_eff": 2.608,
+      "med_Vol3": 0.939,
+      "mean_v6": [
+        0.22854864433811797,
+        0.022766798418972327,
+        0.07225296442687748,
+        0.03604743083003953,
+        0.7364767049949724,
+        1.6800000000000002
+      ],
+      "med_Vis_Z": 0.404
+    },
+    "Arcade_VGM": {
+      "med_P_hit": 0.77,
+      "med_D_eff": 2.253,
+      "med_Vol3": 0.912,
+      "mean_v6": [
+        0.1833677684548878,
+        0.02763723949132137,
+        0.09989029357115597,
+        0.05091299058555184,
+        0.870854950930127,
+        1.865151515151515
+      ],
+      "med_Vis_Z": 0.523
+    }
+  },
+  "tracks": [
+    {
+      "track": "01_ESCAPE_SWEEP_00_safe_compressed_hit.wav",
+      "mode": "safe_compressed",
+      "label": "Safe Compressed Radio Hit (\u03c1=0.0)",
+      "rho_vis": 0.0,
+      "bpm": 124.0,
+      "audio": {
+        "duration_sec": 32.17,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -16.24,
+        "crest_db": 15.23,
+        "clipped_samples": 0
+      },
+      "mp3": "01_ESCAPE_SWEEP_00_safe_compressed_hit.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.8168,
+        "real_midi_hit_logit": 1.495,
+        "visionary_escape_z": -0.338,
+        "knn5_ood_from_hits": 4.22,
+        "tritone_pc6_rate": 0.0,
+        "phryg_b2_rate": 0.0,
+        "ioi_cv": 0.307,
+        "pitch_range_oct": 1.58,
+        "H_3mer_bits": 4.69,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 2.0013,
+          "d_spec": 2.0788,
+          "top3_geom_vol": 0.0927,
+          "shape_curvature": 1.9465,
+          "shape_fidelity": 1.0,
+          "collapsed": true,
+          "shadow_price_collapse": 0.8422
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -13.1,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "02_ESCAPE_SWEEP_15_edgy_crossover_hit.wav",
+      "mode": "edgy_15",
+      "label": "Edgy Crossover Hit (\u03c1=1.5, Melodic Edge)",
+      "rho_vis": 1.5,
+      "bpm": 122.0,
+      "audio": {
+        "duration_sec": 32.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.99,
+        "crest_db": 16.99,
+        "clipped_samples": 0
+      },
+      "mp3": "02_ESCAPE_SWEEP_15_edgy_crossover_hit.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.1365,
+        "real_midi_hit_logit": -1.845,
+        "visionary_escape_z": 1.857,
+        "knn5_ood_from_hits": 3.684,
+        "tritone_pc6_rate": 0.12,
+        "phryg_b2_rate": 0.108,
+        "ioi_cv": 0.426,
+        "pitch_range_oct": 1.91,
+        "H_3mer_bits": 5.737,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 3.0923,
+          "d_spec": 3.927,
+          "top3_geom_vol": 0.642,
+          "shape_curvature": 1.6828,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -14.8,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "03_ESCAPE_SWEEP_28_visionary_escape_hit.wav",
+      "mode": "visionary_28",
+      "label": "Full Visionary Escape (\u03c1=2.8, Melodic+Harm)",
+      "rho_vis": 2.8,
+      "bpm": 118.0,
+      "audio": {
+        "duration_sec": 33.74,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.75,
+        "crest_db": 16.74,
+        "clipped_samples": 0
+      },
+      "mp3": "03_ESCAPE_SWEEP_28_visionary_escape_hit.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.0611,
+        "real_midi_hit_logit": -2.732,
+        "visionary_escape_z": 3.086,
+        "knn5_ood_from_hits": 4.709,
+        "tritone_pc6_rate": 0.203,
+        "phryg_b2_rate": 0.122,
+        "ioi_cv": 0.458,
+        "pitch_range_oct": 2.46,
+        "H_3mer_bits": 5.896,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 2.6002,
+          "d_spec": 3.4178,
+          "top3_geom_vol": 0.816,
+          "shape_curvature": 1.3186,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -15.0,
+          "mid_band_cutout_frames": 2
+        }
+      }
+    },
+    {
+      "track": "04_CROSS_LAYER_UPPER_RIGHT_visionary_hit.wav",
+      "mode": "cross_layer_upper_right",
+      "label": "Cross-Layer Split Hit (Visionary Harm + Singable Leaps!)",
+      "rho_vis": 2.8,
+      "bpm": 120.0,
+      "audio": {
+        "duration_sec": 33.2,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.54,
+        "crest_db": 16.54,
+        "clipped_samples": 0
+      },
+      "mp3": "04_CROSS_LAYER_UPPER_RIGHT_visionary_hit.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.9117,
+        "real_midi_hit_logit": 2.335,
+        "visionary_escape_z": 2.165,
+        "knn5_ood_from_hits": 3.813,
+        "tritone_pc6_rate": 0.167,
+        "phryg_b2_rate": 0.139,
+        "ioi_cv": 0.403,
+        "pitch_range_oct": 2.32,
+        "H_3mer_bits": 5.663,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 2.4369,
+          "d_spec": 3.2496,
+          "top3_geom_vol": 0.3744,
+          "shape_curvature": 1.5387,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -14.5,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "05_EDGY_VISIONARY_yngwie_moore_dark_side_blues_shred.wav",
+      "mode": "edgy_yngwie_moore",
+      "label": "Edgy Visionary Nested Yngwie \u00d7 Moore ('Dark Side')",
+      "rho_vis": 2.2,
+      "bpm": 78.0,
+      "audio": {
+        "duration_sec": 52.92,
+        "peak_dbfs": -1.11,
+        "rms_dbfs": -13.89,
+        "clipped_samples": 0
+      },
+      "mp3": "05_EDGY_VISIONARY_yngwie_moore_dark_side_blues_shred.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.3627,
+        "real_midi_hit_logit": -0.564,
+        "visionary_escape_z": 1.926,
+        "knn5_ood_from_hits": 2.694,
+        "tritone_pc6_rate": 0.157,
+        "phryg_b2_rate": 0.071,
+        "ioi_cv": 1.35,
+        "pitch_range_oct": 1.81,
+        "H_3mer_bits": 6.771,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 2.6612,
+          "d_spec": 3.5296,
+          "top3_geom_vol": 1.597,
+          "shape_curvature": 1.5842,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -35.9,
+          "mid_band_cutout_frames": 394
+        }
+      }
+    },
+    {
+      "track": "06_EDGY_VISIONARY_reggae_vivaldi_lydian_dub_horizon.wav",
+      "mode": "edgy_reggae_vivaldi",
+      "label": "Edgy Visionary Reggae \u00d7 Vivaldi ('Lydian Dub Horizon')",
+      "rho_vis": 2.4,
+      "bpm": 104.0,
+      "audio": {
+        "duration_sec": 38.12,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -16.62,
+        "crest_db": 15.62,
+        "clipped_samples": 0
+      },
+      "mp3": "06_EDGY_VISIONARY_reggae_vivaldi_lydian_dub_horizon.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.4716,
+        "real_midi_hit_logit": -0.114,
+        "visionary_escape_z": 1.663,
+        "knn5_ood_from_hits": 3.914,
+        "tritone_pc6_rate": 0.11,
+        "phryg_b2_rate": 0.123,
+        "ioi_cv": 0.327,
+        "pitch_range_oct": 1.95,
+        "H_3mer_bits": 5.976,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 4.0,
+          "d_spec": 4.7453,
+          "top3_geom_vol": 0.5462,
+          "shape_curvature": 1.4397,
+          "shape_fidelity": 1.0,
+          "collapsed": false,
+          "shadow_price_collapse": 0.0
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -10.8,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    },
+    {
+      "track": "07_CONTROL_180deg_anti_sellout_caricature.wav",
+      "mode": "antisell_180",
+      "label": "Control: 180\u00b0 Anti-Sell-Out (-v_hit Caricature)",
+      "rho_vis": -1.0,
+      "bpm": 126.0,
+      "audio": {
+        "duration_sec": 31.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.54,
+        "crest_db": 14.54,
+        "clipped_samples": 0
+      },
+      "mp3": "07_CONTROL_180deg_anti_sellout_caricature.mp3",
+      "audit": {
+        "real_midi_hit_prob": 0.0061,
+        "real_midi_hit_logit": -5.092,
+        "visionary_escape_z": 0.973,
+        "knn5_ood_from_hits": 6.462,
+        "tritone_pc6_rate": 0.013,
+        "phryg_b2_rate": 0.062,
+        "ioi_cv": 0.183,
+        "pitch_range_oct": 0.67,
+        "H_3mer_bits": 5.698,
+        "bar_evolution_rate": 1.0,
+        "manifold": {
+          "d_eff": 1.6897,
+          "d_spec": 1.9781,
+          "top3_geom_vol": 0.2086,
+          "shape_curvature": 1.257,
+          "shape_fidelity": 1.0,
+          "collapsed": true,
+          "shadow_price_collapse": 0.0454
+        },
+        "cutouts": {
+          "mid_band_min_rel_db": -14.0,
+          "mid_band_cutout_frames": 0
+        }
+      }
+    }
+  ]
+}
