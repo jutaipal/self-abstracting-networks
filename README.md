@@ -16,6 +16,7 @@ The project is exploratory. Its objectives are intended to guide research beyond
 
 ### What is in this repository (active research tracks)
 
+- **[Finite self-abstraction](benchmarks/finite_self_abstraction/)** (`finite-self-abstraction`) asks when a compressed state can still support a good next decision. Includes Lean proofs and paired tests of interaction loss and premature consolidation.
 - **Self-abstraction, feature-first discovery & matrix revision** (`formal-fog-theory`, `matrix-feature-revision`, `recurrent-abstraction`, `mechanism-resolved-benchmarks`): identifiability/reachability theory, reversible graph edits, and rare-mechanism recovery benchmarks.
 - **Variant-effect prediction (VEP) vs. sequence-level scoring & GAME interoperability** (`vep-game-benchmarks`, `feature-keeping`, `variant-clutter-evaluation`): four-cell VEP scorecards separating aggregate sequence accuracy from 1-bp SNV calibration, neutral-background/flank clutter, CLT cancellation, and real-background Sahu/DREAM tasks (native + localhost GAME HTTP verified identical).
 - **3D steric filter-overlap rules & `TFin3D` `PFMC2` integration** (`vep-3d-steric-clutter`): tests whether unphysical overlapping filter superpositions drive flank clutter and SNV compression, comparing unconstrained, naive 1D, and 3D B-DNA helical steric occupancy using [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D) structural priors and de novo learned 3D poses.

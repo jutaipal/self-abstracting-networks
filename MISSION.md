@@ -16,6 +16,9 @@ Within this repository, that mission reduces to a concrete machine-learning and 
 For the theoretical foundation behind wide predictive modelling versus narrow concept-extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
 
 ### Theory and practice together
+
+[Finite self-abstraction pilot](benchmarks/finite_self_abstraction/). Measure which useful choices survive compression at a fixed budget. Try reopening a sample of rejected paths and compare confirmed recoveries with equally costly fresh exploration.
+
 **Principled solutions resolve ambiguity and sparse-signal masking.** Pure theory without empirical testing drifts into over-abstraction; pure hacking without theory overfits the leaderboard and stalls on rare, masked, or out-of-distribution mechanisms. Combine mathematical and biophysical principles (identifiability, reachability, orthogonality, compressibility $k < X$) with rigorous empirical evaluation—keeping every principle that improves prediction and discarding any that does not.
 
 ---
