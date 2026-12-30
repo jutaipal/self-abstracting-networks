@@ -1,0 +1,148 @@
+{
+  "runtime_sec": 65.5,
+  "exp1_guitarists_wave0": {
+    "coverage_pct": 95.6,
+    "multiclass_19cls": {
+      "lr_solo_only": {
+        "macro_auc": 0.7599,
+        "top1": 0.3447,
+        "top3": 0.5194,
+        "mean_k": 210
+      },
+      "lr_solo_plus_harmony": {
+        "macro_auc": 0.7958,
+        "top1": 0.3835,
+        "top3": 0.5631,
+        "mean_k": 248
+      },
+      "lc_v018_mc_solo": {
+        "macro_auc": 0.5909,
+        "top1": 0.1214,
+        "top3": 0.2816,
+        "mean_k": 2.8
+      },
+      "lc_v018_mc_plus_harmony": {
+        "macro_auc": 0.699,
+        "top1": 0.199,
+        "top3": 0.4612,
+        "mean_k": 4.0
+      }
+    },
+    "g4_binary_v018": {
+      "moore": {
+        "hard_solo": 0.5025,
+        "hard_plus_harm": 0.5223,
+        "soft_solo": 0.6503,
+        "soft_plus_harm": 0.6658,
+        "fold0_hard_rules": []
+      },
+      "santana": {
+        "hard_solo": 0.4927,
+        "hard_plus_harm": 0.4834,
+        "soft_solo": 0.7116,
+        "soft_plus_harm": 0.7249,
+        "fold0_hard_rules": []
+      },
+      "reggae": {
+        "hard_solo": 0.7285,
+        "hard_plus_harm": 0.8945,
+        "soft_solo": 0.7436,
+        "soft_plus_harm": 0.8796,
+        "fold0_hard_rules": [
+          [
+            "std_pitch",
+            -0.607
+          ],
+          [
+            "back_density",
+            0.463
+          ],
+          [
+            "q_maj",
+            0.436
+          ]
+        ]
+      },
+      "shredders": {
+        "hard_solo": 0.7314,
+        "hard_plus_harm": 0.8246,
+        "soft_solo": 0.8409,
+        "soft_plus_harm": 0.8688,
+        "fold0_hard_rules": [
+          [
+            "q_pow5",
+            0.6
+          ],
+          [
+            "1h:(-7, 0, 7)",
+            0.3
+          ],
+          [
+            "1h:(0, 0, 7)",
+            0.266
+          ],
+          [
+            "g2:(0, 7)",
+            0.201
+          ]
+        ]
+      }
+    }
+  },
+  "exp2_wjazzd_weitzman1": {
+    "n_solos": 110,
+    "n_performers": 8,
+    "performers": [
+      "John Coltrane",
+      "Miles Davis",
+      "Charlie Parker",
+      "Sonny Rollins",
+      "David Liebman",
+      "Wayne Shorter",
+      "Steve Coleman",
+      "Michael Brecker"
+    ],
+    "results": {
+      "1_midi_notes_only": {
+        "lr_auc": 0.9266,
+        "lr_top1": 0.7,
+        "lr_top3": 0.9545,
+        "lc_v018_auc": 0.8003,
+        "lc_v018_top1": 0.4545,
+        "lc_mean_k": 4.8
+      },
+      "2_plus_chords_wave0": {
+        "lr_auc": 0.9065,
+        "lr_top1": 0.6636,
+        "lr_top3": 0.9091,
+        "lc_v018_auc": 0.8003,
+        "lc_v018_top1": 0.4545,
+        "lc_mean_k": 4.8
+      },
+      "3_plus_audio_f0_weitzman1": {
+        "lr_auc": 0.9143,
+        "lr_top1": 0.7273,
+        "lr_top3": 0.9182,
+        "lc_v018_auc": 0.8475,
+        "lc_v018_top1": 0.4909,
+        "lc_mean_k": 4.0
+      },
+      "4_plus_chords_and_audio_f0": {
+        "lr_auc": 0.8979,
+        "lr_top1": 0.6455,
+        "lr_top3": 0.9,
+        "lc_v018_auc": 0.8475,
+        "lc_v018_top1": 0.4909,
+        "lc_mean_k": 4.0
+      },
+      "5_full_midi_chords_f0_l3form": {
+        "lr_auc": 0.9187,
+        "lr_top1": 0.6727,
+        "lr_top3": 0.9273,
+        "lc_v018_auc": 0.842,
+        "lc_v018_top1": 0.4818,
+        "lc_mean_k": 4.0
+      }
+    }
+  }
+}
