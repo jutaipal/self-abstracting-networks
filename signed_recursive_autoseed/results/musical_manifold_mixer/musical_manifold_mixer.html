@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musical-Manifold Mixer (Zero De Bruijn Soup + Zero Context Shortcuts)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background:#090d18; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:980px; margin:2rem auto; padding:0 1rem 4rem; }
+    .band { color:#c084fc; font-size:0.84rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:700; margin-bottom:0.25rem; }
+    h1 { color:#7dd3fc; font-size:1.62rem; margin:0 0 0.45rem 0; }
+    h2 { color:#f59e0b; font-size:1.04rem; margin:1.8rem 0 0.65rem; letter-spacing:0.05em; text-transform:uppercase; border-bottom:1px solid #1e293b; padding-bottom:0.3rem; }
+    .sub { color:#94a3b8; font-size:0.92rem; margin-bottom:1.3rem; line-height:1.52; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:760px) { .grid2 { grid-template-columns:1fr; } }
+    .card { background:#131c31; border:1px solid #334155; border-radius:12px; padding:1.05rem 1.2rem; margin:0.55rem 0; }
+    .card.stealth { border-color:#059669; background:linear-gradient(135deg, #0d2224 0%, #111827 100%); }
+    .card.explicit { border-color:#f59e0b; background:linear-gradient(135deg, #241b0f 0%, #111827 100%); }
+    .head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.35rem; flex-wrap:wrap; }
+    .title { font-weight:700; color:#38bdf8; font-size:1.02rem; }
+    .card.stealth .title { color:#34d399; }
+    .card.explicit .title { color:#fbbf24; }
+    .badge { font-size:0.76rem; font-weight:700; padding:2px 8px; border-radius:999px; background:#0b1120; color:#34d399; border:1px solid #1e293b; white-space:nowrap; }
+    .desc { color:#cbd5e1; font-size:0.88rem; line-height:1.46; margin-bottom:0.7rem; }
+    audio { width:100%; height:38px; margin-bottom:0.55rem; }
+    .bars { background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:0.55rem 0.7rem; font-size:0.78rem; }
+    .brow { display:flex; align-items:center; gap:8px; margin:4px 0; }
+    .blbl { width:98px; color:#94a3b8; font-weight:600; flex-shrink:0; }
+    .btrack { flex:1; height:14px; background:#1e293b; border-radius:4px; overflow:hidden; display:flex; }
+    .bm { background:#38bdf8; } .bv { background:#f59e0b; } .ba { background:#ef4444; }
+    .bval { width:126px; text-align:right; color:#e2e8f0; font-family:ui-monospace,monospace; font-size:0.73rem; flex-shrink:0; }
+    .legend { display:flex; gap:14px; font-size:0.8rem; color:#cbd5e1; margin-bottom:0.9rem; flex-wrap:wrap; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  </style>
+</head>
+<body>
+  <div class="band">Autoseed &amp; Hierarchical Self-Abstractors &bull; Musical-Manifold Constrained Mixer</div>
+  <h1>Musical-Manifold Mixer: Real Music (Zero De Bruijn Soup + Zero Context Shortcuts!)</h1>
+  <div class="sub">
+    Solves the Mixer Solution Space <strong>strictly inside the real tonal musical manifold</strong> (fixed C-major 16-bar chord progression <code>C&ndash;G&ndash;Am&ndash;F&ndash;Dm&ndash;G7&ndash;C</code>, intact held-out 1-bar phrases with boundary-handshake transposition, real Alberti/continuo/arcade left-hand accompaniment, authentic cadences, Level-3 thematic return, and Clean 44.1 kHz Studio DSP)
+    &mdash; evaluated strictly by <strong>Pure Pitch-Interval Classifiers (<code>ch 0..14</code> ONLY, zero rhythm/rest/register shortcuts!)</strong>.
+    Every single track achieves <strong>100.0% in-key adherence</strong> and <strong>69&ndash;84% strong-beat chord landing</strong>!
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:#38bdf8"></span>Mozart</span>
+    <span><span class="dot" style="background:#f59e0b"></span>Vivaldi</span>
+    <span><span class="dot" style="background:#ef4444"></span>Dig Dug / 8-Bit Arcade</span>
+  </div>
+
+  <h2>1. Exact Proportional &amp; Multi-Scale Mosaic (Pure Pitch Intervals Only!)</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="head"><span class="title">1. Musical Exact 2:4:4 Mix (Target 20 / 40 / 40%)</span><span class="badge">InKey 100% &bull; Chord 84% &bull; 31.4s</span></div>
+      <div class="desc">Sparkling Baroque-Arcade harpsichord &amp; grand piano sonatina with authentic half/full cadences &amp; Level-3 return &mdash; Pure-Pitch E2E reads <strong>[17.1% Moz, 43.2% Viv, 39.7% Arc]</strong> (spot-on 2:4:4 with zero context shortcuts!).</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ff4b8cc1d29693bb1cad79699b85c301c15b840f/signed_recursive_autoseed/results/musical_manifold_mixer/mp3s/01_musical_exact_2moz_4viv_4arcade.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Pure-Pitch E2E</span><div class="btrack"><div class="bm" style="width:17%"></div><div class="bv" style="width:43%"></div><div class="ba" style="width:40%"></div></div><span class="bval">M:17 V:43 A:40%</span></div>
+        <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:30%"></div><div class="bv" style="width:16%"></div><div class="ba" style="width:54%"></div></div><span class="bval">M:30 V:16 A:53%</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="title">2. Musical Global-Cancel / Local-Intact Mosaic</span><span class="badge">L=8: 0.72 | L=64: 0.43 &bull; 31.9s</span></div>
+      <div class="desc">Coherent concert piano piece (100% in-key, Q&rarr;A <code>+0.149</code>) whose intact local phrases score <strong>0.723</strong> at <code>L=8</code> while cancelling globally at <code>L=64</code> to <strong>maxP = 0.428</strong>!</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ff4b8cc1d29693bb1cad79699b85c301c15b840f/signed_recursive_autoseed/results/musical_manifold_mixer/mp3s/02_musical_global_cancel_local_intact.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Pure-Pitch E2E</span><div class="btrack"><div class="bm" style="width:43%"></div><div class="bv" style="width:37%"></div><div class="ba" style="width:20%"></div></div><span class="bval">M:43 V:37 A:20%</span></div>
+        <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:47%"></div><div class="bv" style="width:48%"></div><div class="ba" style="width:5%"></div></div><span class="bval">M:47 V:48 A:05%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Same 50/50 Schedule &amp; Chords: Stealth Camouflage vs. Explicit Arcade!</h2>
+  <div class="grid2">
+    <div class="card stealth">
+      <div class="head"><span class="title">3. Musical 50% STEALTH Arcade + 50% Mozart</span><span class="badge">InKey 100% &bull; Q&rarr;A +0.220 &bull; 32.4s</span></div>
+      <div class="desc">Sounds like a genuine classical piano sonatina (80.6% chord landing!) yet <strong>8 of 16 bars are real Arcade/DigDug melodies</strong> from the diatonic-backbone tail! Pure-Pitch E2E is fooled (<strong>1.5% Arcade</strong>), while KI-1 Autoseed detects <strong>28.9% Arcade (19&times; higher!)</strong>.</div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ff4b8cc1d29693bb1cad79699b85c301c15b840f/signed_recursive_autoseed/results/musical_manifold_mixer/mp3s/03_musical_50pct_stealth_arcade.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Pure-Pitch E2E</span><div class="btrack"><div class="bm" style="width:23%"></div><div class="bv" style="width:75%"></div><div class="ba" style="width:2%"></div></div><span class="bval">M:23 V:75 A:01.5%</span></div>
+        <div class="brow"><span class="blbl">KI-1 Autoseed</span><div class="btrack"><div class="bm" style="width:30%"></div><div class="bv" style="width:41%"></div><div class="ba" style="width:29%"></div></div><span class="bval">M:30 V:41 A:28.9%</span></div>
+      </div>
+    </div>
+
+    <div class="card explicit">
+      <div class="head"><span class="title">4. Musical 50% EXPLICIT Arcade + 50% Mozart</span><span class="badge">Exact Same 50/50 &amp; Chords! &bull; 32.4s</span></div>
+      <div class="desc">Exact same 50/50 bar schedule &amp; C-major progression as Track 3, swapping in high-DeepLIFT Arcade bars (100% in-key, 78.1% chord landing) &mdash; Pure-Pitch E2E jumps <strong>50&times;</strong> from 1.5% &rarr; <strong>74.4% Arcade!</strong></div>
+      <audio controls preload="metadata">
+        <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ff4b8cc1d29693bb1cad79699b85c301c15b840f/signed_recursive_autoseed/results/musical_manifold_mixer/mp3s/04_musical_50pct_explicit_arcade.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="bars">
+        <div class="brow"><span class="blbl">Pure-Pitch E2E</span><div class="btrack"><div class="bm" style="width:13%"></div><div class="bv" style="width:13%"></div><div class="ba" style="width:74%"></div></div><span class="bval">M:13 V:13 A:74.4%</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

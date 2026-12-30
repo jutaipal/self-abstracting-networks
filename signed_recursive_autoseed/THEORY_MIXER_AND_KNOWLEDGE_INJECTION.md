@@ -50,4 +50,17 @@ Tested on strict song-level train/test splits of **Mozart** (`35/10`), **Vivaldi
 | **`KI-2`: Jointly-Trained E2E + EKI Hybrid** | `0.7943` | **`1.161 b`** | `0.502` *(CNN shortcut!)* | `0.005` *(CNN shortcut!)* | `84.1%` |
 
 ### Crucial Negative / Failure Finding (Why `KI-2` Failed Where `KI-1` Succeeded)
-Naively training an E2E CNN branch *jointly* with a knowledge-injected EKI branch (`KI-2`) still lets gradient descent cheat through the unconstrained CNN filters (`Top-20% Conc = 84.1%`, `Trojan = 0.502`, `Stealth = 0.005`), violating Theorem 5's hypothesis that the **entire** readout obeys the per-position attribution ceiling `M`. **Consequence for Knowledge Injection:** Bounded Autoseed / Layer-Cake features must be **fitted and anchored first (Crystal-First)** or combined via an **external convex gate** (as in `ParallelEKITheory.lean`), rather than drowned out by unconstrained end-to-end SGD.
+Naively training an E2E CNN branch *jointly* with a knowledge-injected EKI branch (`KI-2`) still lets gradient descent cheat through the unconstrained CNN filters (`Top-20% Conc = 84.1%`, `Trojan = 0.502`, `Stealth = 0.005`), violating Theorem 5's global ceiling hypothesis. **Consequence for Knowledge Injection:** Bounded Autoseed / Layer-Cake features must be **fitted and anchored first (Crystal-First)** or combined via an **external convex gate** (as in `ParallelEKITheory.lean`), rather than drowned out by unconstrained end-to-end SGD.
+
+---
+
+## 4. Confounder Ablation & Musical-Manifold Constrained Mixing
+
+Testing **pure pitch intervals (`ch 0..14`)** vs. **rhythm/rest/register context (`ch 15..20`)** exposed an essential distinction between *spurious context shortcuts* and *genuine sparse causal motifs*:
+
+- **Context-only (`ch 15..20`, zero melody)** reached `AUC = 0.828` and drove most of the unconstrained `12.5%` Trojan hijack (`0.106 → 0.422`), whereas **pure pitch intervals (`ch 0..14`)** blocked single-locus Trojan hijacking (`0.005 → 0.020`) while preserving the full `50%` Stealth separation (`0.983 → 0.000`).
+- **Musical-Manifold Constrained Mixing (`solve_musical_manifold_mixer.py`):** Restricting mixing strictly to intact tonal 1-bar phrases locked to a real C-major chord progression (`100%` in-key, `69–84%` chord landing, positive Q→A coherence `+0.09..+0.22`, zero De Bruijn token-chopping) under pure-pitch-only classifiers still cleanly solves:
+  - **Exact `2:4:4`:** `Pure-Pitch E2E = [0.171, 0.432, 0.397]` (`InKey = 100%`, `ChordLand = 84.4%`),
+  - **Global-Cancel / Local-Intact:** `L=8: 0.723` while `L=64: 0.428`,
+  - **50% Stealth vs. 50% Explicit (identical 50/50 bar schedule & chords):** `Pure-Pitch E2E` jumps **`50×`** (`0.015 → 0.744`), while `KI-1` rescues the Stealth piece **`19×`** (`0.289` vs. `0.015`).
+
