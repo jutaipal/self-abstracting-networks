@@ -1,0 +1,423 @@
+{
+  "stage": "stage28_kantorovich_novozhilov_vision",
+  "api_refs": {
+    "unified_api": "unified-self-abstractor-api@f08de11 (san.hasa.KantorovichNovozhilovAbstractor)",
+    "music_thread": "signed-recursive-autoseed@b946d2d, c397231, 699da11"
+  },
+  "part1_4context_iad": {
+    "real_108_corpus": {
+      "n_images": 110,
+      "clusters": {
+        "0": [
+          "subject_fg",
+          "midground_seam"
+        ],
+        "2": [
+          "background_bokeh"
+        ],
+        "1": [
+          "lighting_grade"
+        ]
+      },
+      "n_splits": 2,
+      "n_iad_iters": 3,
+      "global_nll_per_ctx": {
+        "subject_fg": 93.35,
+        "midground_seam": 87.05,
+        "background_bokeh": 93.69,
+        "lighting_grade": 105.45
+      },
+      "global_auc_per_ctx": {
+        "subject_fg": 0.763,
+        "midground_seam": 0.7917,
+        "background_bokeh": 0.757,
+        "lighting_grade": 0.6987
+      },
+      "kn_nll_per_ctx": {
+        "subject_fg": 89.98,
+        "midground_seam": 91.14,
+        "background_bokeh": 94.1,
+        "lighting_grade": 84.89
+      },
+      "kn_auc_per_ctx": {
+        "subject_fg": 0.7843,
+        "midground_seam": 0.7667,
+        "background_bokeh": 0.6997,
+        "lighting_grade": 0.8313
+      },
+      "global_total_nll_bits": 379.54,
+      "kn_total_nll_bits": 360.11,
+      "active_feature_names": {
+        "subject_fg": [
+          "low_freq_calm",
+          "mottle_noise_floor"
+        ],
+        "midground_seam": [
+          "low_freq_calm",
+          "mottle_noise_floor"
+        ],
+        "background_bokeh": [
+          "high_freq_sharpness"
+        ],
+        "lighting_grade": [
+          "mid_freq_texture",
+          "micro_entropy"
+        ]
+      }
+    },
+    "dof_conflict_benchmark": {
+      "n_samples": 88,
+      "feedback_cost_matrix_bpi": [
+        [
+          0.0,
+          0.0178,
+          2.8294,
+          1.5127
+        ],
+        [
+          0.0,
+          0.0,
+          3.1037,
+          1.3499
+        ],
+        [
+          4.9105,
+          2.5988,
+          0.0,
+          0.7399
+        ],
+        [
+          3.9022,
+          3.9416,
+          2.6065,
+          0.0
+        ]
+      ],
+      "novozhilov_partitions": [
+        [
+          "subject_fg",
+          "midground_seam"
+        ],
+        [
+          "background_bokeh"
+        ],
+        [
+          "lighting_grade"
+        ]
+      ],
+      "avoided_feedback_cost_bpi": 11.4586,
+      "kn_clusters": {
+        "0": [
+          "subject_fg"
+        ],
+        "3": [
+          "midground_seam"
+        ],
+        "2": [
+          "background_bokeh"
+        ],
+        "1": [
+          "lighting_grade"
+        ]
+      },
+      "n_splits": 3,
+      "fg_sharpness_weight": 2.355,
+      "bg_sharpness_weight": -3.263,
+      "global_auc_per_ctx": {
+        "subject_fg": 0.8729,
+        "midground_seam": 0.7805,
+        "background_bokeh": 0.3657,
+        "lighting_grade": 0.8285
+      },
+      "kn_auc_per_ctx": {
+        "subject_fg": 0.984,
+        "midground_seam": 0.9545,
+        "background_bokeh": 1.0,
+        "lighting_grade": 0.9251
+      },
+      "drift_revision": {
+        "revised": true,
+        "stale_nll_bits": 337.9453,
+        "revised_nll_bits": 16.8323
+      }
+    }
+  },
+  "part2_band_continuity_seam": {
+    "group_summary": {
+      "Stage25_Visions": {
+        "n": 16,
+        "mean_inner_mid_drop_db": -0.48,
+        "mean_halo_mismatch_db": 2.33,
+        "mean_fg_bg_dof_db": 11.96,
+        "cutout_flag_rate_pct": 6.2
+      },
+      "Stage26_Nested": {
+        "n": 8,
+        "mean_inner_mid_drop_db": -0.47,
+        "mean_halo_mismatch_db": 1.0,
+        "mean_fg_bg_dof_db": 11.61,
+        "cutout_flag_rate_pct": 0.0
+      },
+      "Stage27_V4_All": {
+        "n": 16,
+        "mean_inner_mid_drop_db": -0.21,
+        "mean_halo_mismatch_db": 2.24,
+        "mean_fg_bg_dof_db": 11.19,
+        "cutout_flag_rate_pct": 6.2
+      },
+      "Real_Natural_Photos": {
+        "n": 24,
+        "mean_inner_mid_drop_db": -0.41,
+        "mean_halo_mismatch_db": 1.1,
+        "mean_fg_bg_dof_db": 10.49,
+        "cutout_flag_rate_pct": 0.0
+      }
+    },
+    "hidden_cutout_trap": {
+      "n_pairs": 20,
+      "global_sharpness_shift_pct": 7.49,
+      "global_sharpness_auc": 0.59,
+      "clean_mean_seam_mid_db": -0.4,
+      "cutout_mean_seam_mid_db": -3.46,
+      "seam_mid_drop_delta_db": -3.06,
+      "seam_mid_drop_auc": 0.9613,
+      "halo_mismatch_auc": 0.845,
+      "cutout_catch_rate_pct": 10.0
+    }
+  },
+  "part3_complementary_retention": {
+    "method_summary": {
+      "Global_Plastic_Blur": {
+        "n": 12,
+        "mean_g_comp": 0.3697,
+        "mean_cfb_reduction_pct": 92.83,
+        "mean_net_surplus": -0.8028,
+        "plastic_over_suppress_pct": 100.0
+      },
+      "Stage26_Global_Polish": {
+        "n": 12,
+        "mean_g_comp": 0.9895,
+        "mean_cfb_reduction_pct": 11.62,
+        "mean_net_surplus": 0.5651,
+        "plastic_over_suppress_pct": 0.0
+      },
+      "Stage28_Novozhilov_ContextSplit": {
+        "n": 12,
+        "mean_g_comp": 0.8957,
+        "mean_cfb_reduction_pct": 49.84,
+        "mean_net_surplus": 0.7034,
+        "plastic_over_suppress_pct": 0.0
+      }
+    },
+    "repair_cards": [
+      {
+        "id": "R01",
+        "title": "Brancusi Bronze Arc ([HYP] Repair)",
+        "img_hyp": "images/R01_hyp.png",
+        "img_plastic": "images/R01_plastic.png",
+        "img_novozhilov": "images/R01_novozhilov.png",
+        "plastic_metrics": {
+          "g_comp_retention": 0.4016,
+          "c_fb_orig": 0.6988,
+          "c_fb_proc": 0.0524,
+          "c_fb_reduction_pct": 92.51,
+          "net_surplus_g_minus_cfb": -0.6932,
+          "over_suppressed_plastic": true
+        },
+        "novozhilov_metrics": {
+          "g_comp_retention": 0.9068,
+          "c_fb_orig": 0.6988,
+          "c_fb_proc": 0.3728,
+          "c_fb_reduction_pct": 46.66,
+          "net_surplus_g_minus_cfb": 0.71,
+          "over_suppressed_plastic": false
+        }
+      },
+      {
+        "id": "R02",
+        "title": "Basalt Monolith & Plaster ([HYP] Repair)",
+        "img_hyp": "images/R02_hyp.png",
+        "img_plastic": "images/R02_plastic.png",
+        "img_novozhilov": "images/R02_novozhilov.png",
+        "plastic_metrics": {
+          "g_comp_retention": 0.2366,
+          "c_fb_orig": 1.5497,
+          "c_fb_proc": 0.125,
+          "c_fb_reduction_pct": 91.94,
+          "net_surplus_g_minus_cfb": -1.2744,
+          "over_suppressed_plastic": true
+        },
+        "novozhilov_metrics": {
+          "g_comp_retention": 0.8655,
+          "c_fb_orig": 1.5497,
+          "c_fb_proc": 1.0313,
+          "c_fb_reduction_pct": 33.45,
+          "net_surplus_g_minus_cfb": 0.5469,
+          "over_suppressed_plastic": false
+        }
+      }
+    ]
+  },
+  "part4_structural_pocket_ablation": {
+    "pairs": [
+      {
+        "id": "P01",
+        "title": "Platonic Swan \u00d7 5-Fold Quasicrystal",
+        "style": "quasicrystal_fjord",
+        "img_collision": "images/P01_collision.png",
+        "img_pocket": "images/P01_pocket.png",
+        "pocket_box_cfb": 0.1033,
+        "collision_box_cfb": 0.7535,
+        "collision_metrics": {
+          "pocket_alignment_pct": 3.27,
+          "injection_mean_cfb": 0.8714,
+          "fg_collision_pct": 99.4,
+          "pocket_share_pct": 0.0,
+          "seam_mid_shift_db": -0.31,
+          "injected_energy_rms": 0.1238
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 88.95,
+          "injection_mean_cfb": 0.1105,
+          "fg_collision_pct": 0.0,
+          "pocket_share_pct": 100.0,
+          "seam_mid_shift_db": 0.07,
+          "injected_energy_rms": 0.0928
+        }
+      },
+      {
+        "id": "P02",
+        "title": "Nordic Lighthouse \u00d7 Bauhaus Cantilever",
+        "style": "bauhaus_cantilever",
+        "img_collision": "images/P02_collision.png",
+        "img_pocket": "images/P02_pocket.png",
+        "pocket_box_cfb": 0.0187,
+        "collision_box_cfb": 0.6238,
+        "collision_metrics": {
+          "pocket_alignment_pct": 6.99,
+          "injection_mean_cfb": 0.7775,
+          "fg_collision_pct": 91.45,
+          "pocket_share_pct": 1.7,
+          "seam_mid_shift_db": -1.58,
+          "injected_energy_rms": 0.1428
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 98.54,
+          "injection_mean_cfb": 0.0146,
+          "fg_collision_pct": 0.0,
+          "pocket_share_pct": 100.0,
+          "seam_mid_shift_db": -0.99,
+          "injected_energy_rms": 0.0982
+        }
+      },
+      {
+        "id": "P03",
+        "title": "Scandi Glass Carafe \u00d7 Indigo Woodcut",
+        "style": "indigo_woodcut_waves",
+        "img_collision": "images/P03_collision.png",
+        "img_pocket": "images/P03_pocket.png",
+        "pocket_box_cfb": 0.0801,
+        "collision_box_cfb": 0.6079,
+        "collision_metrics": {
+          "pocket_alignment_pct": 10.33,
+          "injection_mean_cfb": 0.7268,
+          "fg_collision_pct": 82.89,
+          "pocket_share_pct": 1.32,
+          "seam_mid_shift_db": -1.61,
+          "injected_energy_rms": 0.1105
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 94.12,
+          "injection_mean_cfb": 0.0588,
+          "fg_collision_pct": 0.0,
+          "pocket_share_pct": 100.0,
+          "seam_mid_shift_db": -1.09,
+          "injected_energy_rms": 0.0959
+        }
+      },
+      {
+        "id": "P04",
+        "title": "Pale Ash Corridor \u00d7 Optical Caustic",
+        "style": "golden_caustic_prism",
+        "img_collision": "images/P04_collision.png",
+        "img_pocket": "images/P04_pocket.png",
+        "pocket_box_cfb": 0.0693,
+        "collision_box_cfb": 0.6284,
+        "collision_metrics": {
+          "pocket_alignment_pct": 7.26,
+          "injection_mean_cfb": 0.7617,
+          "fg_collision_pct": 92.69,
+          "pocket_share_pct": 0.89,
+          "seam_mid_shift_db": 0.1,
+          "injected_energy_rms": 0.1564
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 93.25,
+          "injection_mean_cfb": 0.0675,
+          "fg_collision_pct": 0.0,
+          "pocket_share_pct": 100.0,
+          "seam_mid_shift_db": 0.33,
+          "injected_energy_rms": 0.1074
+        }
+      },
+      {
+        "id": "P05",
+        "title": "Brancusi Bronze Room \u00d7 Topographic Isocline",
+        "style": "isocline_contour",
+        "img_collision": "images/P05_collision.png",
+        "img_pocket": "images/P05_pocket.png",
+        "pocket_box_cfb": 0.0905,
+        "collision_box_cfb": 0.6388,
+        "collision_metrics": {
+          "pocket_alignment_pct": 6.34,
+          "injection_mean_cfb": 0.7804,
+          "fg_collision_pct": 94.82,
+          "pocket_share_pct": 1.26,
+          "seam_mid_shift_db": 0.98,
+          "injected_energy_rms": 0.1086
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 88.74,
+          "injection_mean_cfb": 0.1126,
+          "fg_collision_pct": 0.0,
+          "pocket_share_pct": 100.0,
+          "seam_mid_shift_db": 0.89,
+          "injected_energy_rms": 0.0761
+        }
+      },
+      {
+        "id": "P06",
+        "title": "Nordic Oak Chair \u00d7 Vermilion Geometric Shard",
+        "style": "vermilion_shard",
+        "img_collision": "images/P06_collision.png",
+        "img_pocket": "images/P06_pocket.png",
+        "pocket_box_cfb": 0.1594,
+        "collision_box_cfb": 0.5907,
+        "collision_metrics": {
+          "pocket_alignment_pct": 10.27,
+          "injection_mean_cfb": 0.6782,
+          "fg_collision_pct": 90.8,
+          "pocket_share_pct": 0.17,
+          "seam_mid_shift_db": 0.1,
+          "injected_energy_rms": 0.1064
+        },
+        "pocket_metrics": {
+          "pocket_alignment_pct": 87.6,
+          "injection_mean_cfb": 0.1215,
+          "fg_collision_pct": 0.37,
+          "pocket_share_pct": 92.37,
+          "seam_mid_shift_db": -0.28,
+          "injected_energy_rms": 0.0895
+        }
+      }
+    ],
+    "mean_collision_align_pct": 7.41,
+    "mean_pocket_align_pct": 91.87,
+    "mean_collision_fg_hit_pct": 92.01,
+    "mean_pocket_fg_hit_pct": 0.06
+  },
+  "audit_figure": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage28_kantorovich_novozhilov_vision/stage28_kantorovich_novozhilov_vision_audit.png",
+  "pocket_grid": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage28_kantorovich_novozhilov_vision/stage28_pocket_vs_collision_grid.png",
+  "showcase_html": "/home/agy/.gemini/antigravity-cli/scratch/san-visionary-creativity/visionary_creativity/results/stage28_kantorovich_novozhilov_vision/stage28_kantorovich_novozhilov_vision.html",
+  "elapsed_sec": 43.85
+}
