@@ -148,6 +148,7 @@ def fit_convex_or_contrast_fusion(
     *,
     mode: str = "convex",
     ridge_alpha: float = 1e-3,
+    fit_intercept: bool = True,
     tail_damp_mad: Optional[float] = None,
     groups_screen: Optional[np.ndarray] = None,
     robust_delta: Optional[float] = None,
@@ -243,6 +244,11 @@ def fit_convex_or_contrast_fusion(
                 ref_mean = float(np.mean(y))
             intercept = float(ref_mean - np.dot(np.mean(Ps, axis=0), w))
             return (intercept + Ps @ w), (intercept + Pc @ w), w.astype(np.float64), intercept
+
+        if not fit_intercept:
+            reg = np.eye(K, dtype=np.float64) * float(ridge_alpha)
+            w = np.linalg.solve(Ps.T @ Ps + reg, Ps.T @ y).astype(np.float64)
+            return (Ps @ w), (Pc @ w), w, 0.0
 
         # Standardize ridge penalty strictly on the weight block (intercept unpenalized)
         X_aug = np.column_stack([np.ones(len(y), dtype=np.float64), Ps])

@@ -616,8 +616,13 @@ class SANSession:
         )
 
     def _model_bits(self, features: Sequence[FeatureSpec]) -> float:
-        # Structural bits + 4 bits per fitted scalar coefficient
-        return float(sum(sp.struct_bits + 4.0 for sp in features))
+        # Structural bits + 4 bits per free symbolic coefficient (1.0 bit per ridge-shrunk
+        # warm-start basis member, since nested ridge block selection is taxed via Kraft!)
+        total = 0.0
+        for sp in features:
+            param_bits = 1.0 if sp.origin == "warm_start_ridge_basis" else 4.0
+            total += float(sp.struct_bits) + param_bits
+        return float(total)
 
     def _evaluate_mdl_splits(
         self,
@@ -883,6 +888,145 @@ class SANSession:
         return self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
+
+    def warm_start_physical_basis(
+        self,
+        *,
+        alpha_grid: Sequence[float] = (1e-2, 1e-1, 1.0, 10.0, 100.0),
+        max_basis_features: Optional[int] = None,
+        block_struct_bits: float = 0.5,
+        min_confirm_gain_bits: float = 0.0,
+    ) -> Dict[str, Any]:
+        """Block-admit a cross-validated ridge physical basis before greedy symbolic discovery.
+
+        Fixes cold-start starvation on dense correlated physical representations (where greedy
+        1-term-per-round additions stall far below a full physical ridge baseline) while staying
+        strictly permutation-equivariant and GIGO-safe:
+          1. Ranks non-degenerate input columns on `X_train` via standardized ridge + marginal signal
+             (zero column-index bias).
+          2. Screens nested block sizes `k in {1, 2, 4, 8, ... , d}` x `alpha_grid` strictly on
+             `val_screen` (never peeking at `val_confirm`!).
+          3. Gates the single best screen block on untouched `val_confirm` via anytime Kraft MDL
+             (counting every screened `(k, alpha)` grid point in `cumulative_candidates_tested`),
+             so pure-noise / distractor matrices admit 0 features while genuine physical bases
+             warm-start cleanly for subsequent nonlinear symbolic residual discovery.
+        """
+        existing_ids = {sp.feature_id for sp in self.active_features}
+        n_tr, d = self.X_train.shape
+        if n_tr < 4 or d == 0:
+            return {"admitted": False, "n_features": 0, "reason": "insufficient_data"}
+
+        # Identify non-degenerate candidate linear coordinates not yet active
+        mu_tr = np.mean(self.X_train, axis=0)
+        sd_tr = np.std(self.X_train, axis=0)
+        valid_cols = [
+            j for j in range(d)
+            if sd_tr[j] > 1e-8 and f"linear_{j}" not in existing_ids
+        ]
+        if not valid_cols:
+            return {"admitted": False, "n_features": 0, "reason": "no_unused_linear_columns"}
+
+        # Strictly permutation-equivariant ranking on X_train residuals (current model residual)
+        r_tr = self.y_train - self.predict(self.X_train).mean
+        Z_tr = (self.X_train[:, valid_cols] - mu_tr[valid_cols]) / sd_tr[valid_cols]
+        r_c = r_tr - float(np.mean(r_tr))
+        m_v = len(valid_cols)
+        # Standardized ridge importance + marginal correlation (order-invariant across columns)
+        lam_rank = max(1.0, 0.05 * float(n_tr))
+        try:
+            w_rank = np.linalg.solve(
+                Z_tr.T @ Z_tr + lam_rank * np.eye(m_v, dtype=np.float64),
+                Z_tr.T @ r_c,
+            )
+        except np.linalg.LinAlgError:
+            w_rank = (Z_tr.T @ r_c) / max(float(n_tr), 1.0)
+        marg = np.abs((Z_tr.T @ r_c) / max(float(n_tr), 1.0))
+        w_abs = np.abs(w_rank)
+        score = (w_abs / max(float(np.max(w_abs)), 1e-12)) + 0.5 * (marg / max(float(np.max(marg)), 1e-12))
+        order = np.argsort(score, kind="mergesort")[::-1]
+        ranked_cols = [valid_cols[int(idx)] for idx in order]
+
+        cap = m_v if max_basis_features is None else max(1, min(int(max_basis_features), m_v))
+        k_set = {cap}
+        k_cur = 1
+        while k_cur < cap:
+            k_set.add(k_cur)
+            k_cur *= 2
+        k_grid = sorted(k_set)
+        alphas = [float(a) for a in alpha_grid if float(a) > 0.0] or [1e-2, 1.0, 10.0]
+
+        base_splits = self._evaluate_mdl_splits(
+            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+        )
+        best_sc_mdl = float(base_splits["val_screen_mdl_bits"])
+        best_cand: Optional[Tuple[List[FeatureSpec], float, np.ndarray, float, float, np.ndarray, Dict[str, float]]] = None
+        n_tested = 0
+
+        for k in k_grid:
+            cols_k = sorted(ranked_cols[:k])
+            new_specs = [
+                make_feature_spec(
+                    "linear",
+                    [c],
+                    origin="warm_start_ridge_basis",
+                    struct_bits=float(block_struct_bits),
+                )
+                for c in cols_k
+            ]
+            cand_feats = list(self.active_features) + new_specs
+            for lam in alphas:
+                n_tested += 1
+                try:
+                    w_c, b_c, rstd_c, cinv_c = self._fit_ridge(cand_feats, ridge_alpha=lam)
+                except np.linalg.LinAlgError:
+                    continue
+                sp_c = self._evaluate_mdl_splits(cand_feats, w_c, b_c, rstd_c, cinv_c)
+                if sp_c["val_screen_mdl_bits"] < best_sc_mdl - 1e-6:
+                    best_sc_mdl = float(sp_c["val_screen_mdl_bits"])
+                    best_cand = (new_specs, lam, w_c, b_c, rstd_c, cinv_c, sp_c)
+
+        self.cumulative_candidates_tested += max(1, n_tested)
+        self._kraft_eval_step += 1
+
+        if best_cand is None:
+            return {
+                "admitted": False,
+                "n_features": 0,
+                "n_tested": n_tested,
+                "reason": "no_screen_improvement",
+            }
+
+        new_specs, best_lam, w_c, b_c, rstd_c, cinv_c, sp_c = best_cand
+        sel_bits = float(kraft_selection_bits(max(1, n_tested), self._kraft_eval_step, alpha=self.kraft_alpha))
+        raw_cf_gain = float(base_splits["val_confirm_mdl_bits"]) - float(sp_c["val_confirm_mdl_bits"])
+        net_cf_gain = raw_cf_gain - sel_bits
+
+        if net_cf_gain <= float(min_confirm_gain_bits):
+            return {
+                "admitted": False,
+                "n_features": 0,
+                "n_tested": n_tested,
+                "candidate_k": len(new_specs),
+                "candidate_alpha": best_lam,
+                "net_confirm_gain_bits": round(net_cf_gain, 4),
+                "reason": "kraft_confirm_rejected",
+            }
+
+        self.active_features.extend(new_specs)
+        self.strategy["ridge_alpha"] = float(best_lam)
+        self.weights_ = w_c
+        self.bias_ = b_c
+        self.resid_std_ = rstd_c
+        self.cov_inv_ = cinv_c
+        return {
+            "admitted": True,
+            "n_features": len(new_specs),
+            "n_tested": n_tested,
+            "ridge_alpha": float(best_lam),
+            "net_confirm_gain_bits": round(net_cf_gain, 4),
+            "val_screen_rmse": round(float(sp_c["val_screen_rmse"]), 6),
+            "val_confirm_rmse": round(float(sp_c["val_confirm_rmse"]), 6),
+        }
 
     def formulate_questions(self, X_pool: Optional[Any] = None) -> List[Question]:
         """Formulate specific diagnostic-backed questions based on residuals, uncertainty,

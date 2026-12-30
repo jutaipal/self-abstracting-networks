@@ -58,6 +58,184 @@ def _pred_mean(out: Any) -> np.ndarray:
     return np.asarray(val, dtype=np.float64).ravel()
 
 
+def law_of_total_variance_sigma(
+    y_screen: np.ndarray,
+    preds_screen: Sequence[np.ndarray],
+    preds_confirm: Sequence[np.ndarray],
+    sigmas_screen: Sequence[Optional[np.ndarray]],
+    sigmas_confirm: Sequence[Optional[np.ndarray]],
+    weights: np.ndarray,
+    pred_ens_screen: np.ndarray,
+    pred_ens_confirm: np.ndarray,
+    *,
+    predictor_fns: Optional[Sequence[Optional[Callable[[np.ndarray], np.ndarray]]]] = None,
+    sigma_fns: Optional[Sequence[Optional[Callable[[np.ndarray], np.ndarray]]]] = None,
+    calibrate_on_screen: bool = True,
+) -> Tuple[np.ndarray, np.ndarray, Optional[Callable[[np.ndarray], np.ndarray]], float]:
+    """Compute exact Law-of-Total-Variance ensemble uncertainty calibrated strictly on `val_screen`.
+
+    Implements the full mixture variance decomposition:
+        sigma_raw^2(x) = sum_k w_tilde_k * sigma_k^2(x)
+                       + sum_k w_tilde_k * (mu_k(x) - mu_bar(x))^2
+    where `w_tilde_k = |w_k| / sum_j |w_j|` (identical to `w_k` for convex simplex weights) and
+    `mu_bar(x) = sum_k w_tilde_k * mu_k(x)`. Any pillar lacking an explicit `sigma_k` receives its
+    honest `val_screen` homoscedastic residual variance fallback `MSE(y_screen, mu_k_screen)`
+    rather than collapsing aleatoric uncertainty to zero. A single Gaussian NLL-optimal scalar
+    multiplier `c_cal` is fit strictly on `val_screen`.
+
+    Returns `(sigma_screen, sigma_confirm, sigma_fn_or_none, c_cal)`.
+    """
+    y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
+    Ps = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_screen])
+    Pc = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_confirm])
+    K = Ps.shape[1]
+
+    w_arr = np.asarray(weights, dtype=np.float64).ravel()
+    if w_arr.size != K:
+        w_tilde = np.full(K, 1.0 / max(K, 1), dtype=np.float64)
+    elif bool(np.all(w_arr >= -1e-9)) and abs(float(np.sum(w_arr)) - 1.0) <= 1e-5:
+        w_pos = np.maximum(w_arr, 0.0)
+        s_pos = float(np.sum(w_pos))
+        w_tilde = (w_pos / s_pos) if s_pos > 1e-12 else np.full(K, 1.0 / max(K, 1), dtype=np.float64)
+    else:
+        w_abs = np.abs(w_arr)
+        s_abs = float(np.sum(w_abs))
+        w_tilde = (w_abs / s_abs) if s_abs > 1e-12 else np.full(K, 1.0 / max(K, 1), dtype=np.float64)
+
+    # Resolve per-pillar aleatoric variances with screen-MSE fallback whenever sigma_k is None
+    fallback_vars = np.zeros(K, dtype=np.float64)
+    Vs = np.zeros_like(Ps)
+    Vc = np.zeros_like(Pc)
+    for k in range(K):
+        fb_v = max(float(np.mean((y_sc - Ps[:, k]) ** 2)), 1e-6)
+        fallback_vars[k] = fb_v
+        sk_s = sigmas_screen[k]
+        sk_c = sigmas_confirm[k]
+        if sk_s is not None and sk_c is not None:
+            Vs[:, k] = np.maximum(np.asarray(sk_s, dtype=np.float64).ravel() ** 2, 1e-8)
+            Vc[:, k] = np.maximum(np.asarray(sk_c, dtype=np.float64).ravel() ** 2, 1e-8)
+        else:
+            Vs[:, k] = fb_v
+            Vc[:, k] = fb_v
+
+    mu_bar_sc = Ps @ w_tilde
+    mu_bar_cf = Pc @ w_tilde
+    aleat_sc = Vs @ w_tilde
+    aleat_cf = Vc @ w_tilde
+    epist_sc = ((Ps - mu_bar_sc[:, None]) ** 2) @ w_tilde
+    epist_cf = ((Pc - mu_bar_cf[:, None]) ** 2) @ w_tilde
+
+    ens_resid_std = float(np.std(y_sc - np.asarray(pred_ens_screen, dtype=np.float64).ravel()))
+    sig_floor = max(0.05 * ens_resid_std, 1e-4)
+    raw_var_sc = np.maximum(aleat_sc + epist_sc, sig_floor ** 2)
+    raw_var_cf = np.maximum(aleat_cf + epist_cf, sig_floor ** 2)
+
+    if calibrate_on_screen and len(y_sc) >= 4:
+        sq_err_sc = (y_sc - np.asarray(pred_ens_screen, dtype=np.float64).ravel()) ** 2
+        # Exact Gaussian NLL MLE for c_cal^2 = mean(e^2 / raw_var)
+        ratio = float(np.mean(sq_err_sc / raw_var_sc))
+        c_cal = float(np.sqrt(np.clip(ratio, 0.25, 9.0)))
+    else:
+        c_cal = 1.0
+
+    sig_sc = np.maximum(c_cal * np.sqrt(raw_var_sc), sig_floor)
+    sig_cf = np.maximum(c_cal * np.sqrt(raw_var_cf), sig_floor)
+
+    sig_fn_out: Optional[Callable[[np.ndarray], np.ndarray]] = None
+    if predictor_fns is not None and all(fn is not None for fn in predictor_fns):
+        p_fns = [fn for fn in predictor_fns if fn is not None]
+        s_fns = list(sigma_fns) if sigma_fns is not None else [None] * K
+        w_t_copy = w_tilde.copy()
+        fb_copy = fallback_vars.copy()
+        c_val = float(c_cal)
+        fl_val = float(sig_floor)
+
+        def _ltv_sigma_fn(X_in: np.ndarray) -> np.ndarray:
+            P_in = np.column_stack([np.asarray(fn(X_in), dtype=np.float64).ravel() for fn in p_fns])
+            n_in = P_in.shape[0]
+            V_in = np.zeros((n_in, K), dtype=np.float64)
+            for k_i in range(K):
+                sf = s_fns[k_i]
+                if sf is not None:
+                    V_in[:, k_i] = np.maximum(np.asarray(sf(X_in), dtype=np.float64).ravel() ** 2, 1e-8)
+                else:
+                    V_in[:, k_i] = fb_copy[k_i]
+            mu_b = P_in @ w_t_copy
+            tot_v = (V_in @ w_t_copy) + (((P_in - mu_b[:, None]) ** 2) @ w_t_copy)
+            return np.maximum(c_val * np.sqrt(np.maximum(tot_v, fl_val ** 2)), fl_val)
+
+        sig_fn_out = _ltv_sigma_fn
+
+    return sig_sc, sig_cf, sig_fn_out, c_cal
+
+
+def _combine_optional_probes(
+    probes: Sequence[Optional[np.ndarray]],
+    weights: np.ndarray,
+    intercept: float = 0.0,
+) -> Optional[np.ndarray]:
+    """Propagate optional confirmation-probe arrays linearly when every constituent pillar supplies them."""
+    if not probes or any(p is None for p in probes):
+        return None
+    P = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in probes])
+    return float(intercept) + P @ np.asarray(weights, dtype=np.float64).ravel()
+
+
+def _fit_heteroscedastic_logvar_sigma(
+    X_screen: np.ndarray,
+    y_screen: np.ndarray,
+    pred_screen: np.ndarray,
+    *,
+    ridge_alpha: float = 25.0,
+) -> Callable[[np.ndarray], np.ndarray]:
+    """Fit a compact, NLL-calibrated heteroscedastic log-variance predictor strictly on `val_screen`.
+
+    Uses standardized `|X|` + `|pred|` difficulty features with strong ridge regularization so
+    Crystal pillars produce discriminative `DetAUROC` and calibrated NLL without overfitting.
+    """
+    X_sc = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
+    y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
+    p_sc = np.asarray(pred_screen, dtype=np.float64).ravel()
+    sq_err = (y_sc - p_sc) ** 2
+    base_var = max(float(np.mean(sq_err)), 1e-6)
+    floor_sig = max(0.05 * float(np.std(y_sc - p_sc)), 1e-4)
+
+    # Cap to at most 48 standardized |X| columns + global RMS magnitude for O(ms) stability
+    d = X_sc.shape[1]
+    use_cols = np.arange(min(d, 48), dtype=np.int64)
+    mu_x = np.mean(X_sc[:, use_cols], axis=0)
+    sd_x = np.maximum(np.std(X_sc[:, use_cols], axis=0), 1e-6)
+
+    def _feat(X_in: np.ndarray) -> np.ndarray:
+        Xin = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+        Z = np.clip(np.abs((Xin[:, use_cols] - mu_x[None, :]) / sd_x[None, :]), 0.0, 6.0)
+        rms = np.sqrt(np.mean(Z ** 2, axis=1, keepdims=True))
+        return np.hstack([np.ones((len(Xin), 1), dtype=np.float64), Z, rms])
+
+    Phi_sc = _feat(X_sc)
+    log_target = np.log(np.maximum(sq_err, 0.05 * base_var))
+    # Regularize slopes strongly (never intercept)
+    reg = float(ridge_alpha) * np.eye(Phi_sc.shape[1], dtype=np.float64)
+    reg[0, 0] = 0.0
+    try:
+        w_lv = np.linalg.solve(Phi_sc.T @ Phi_sc + reg, Phi_sc.T @ log_target)
+    except np.linalg.LinAlgError:
+        w_lv = np.zeros(Phi_sc.shape[1], dtype=np.float64)
+        w_lv[0] = float(np.log(base_var))
+
+    raw_logv_sc = np.clip(Phi_sc @ w_lv, float(np.log(floor_sig ** 2)), float(np.log(max(25.0 * base_var, 1.0))))
+    raw_var_sc = np.exp(raw_logv_sc)
+    c_cal = float(np.sqrt(np.clip(float(np.mean(sq_err / np.maximum(raw_var_sc, 1e-8))), 0.25, 9.0)))
+    lo_lv = float(np.log(floor_sig ** 2))
+    hi_lv = float(np.log(max(25.0 * base_var, 1.0)))
+
+    def _sigma_fn(X_in: np.ndarray) -> np.ndarray:
+        lv = np.clip(_feat(X_in) @ w_lv, lo_lv, hi_lv)
+        return np.maximum(c_cal * np.sqrt(np.exp(lv)), floor_sig)
+
+    return _sigma_fn
+
+
 def estimate_nonlinear_residual_rbb(
     X_tr: np.ndarray,
     resid_tr: np.ndarray,
@@ -135,6 +313,10 @@ class SymbolicASAWorker:
     """Tier 2A Specialist: wraps an unmodified inner `SANSession` strictly as a black box.
 
     Demonstrates exact architectural separation: `SANSession` has zero knowledge of H-ASA.
+    When `warm_start_ridge_block=True` (default in H-ASA v0.4.0), initializes an empty session
+    via `SANSession.warm_start_physical_basis()` (cross-validated, Kraft-gated ridge physical
+    basis — Layer 1B in `FirstPrinciplesLayer1Theory.lean`) before greedy symbolic residual
+    discovery so Crystal never starves at a handful of linear terms on dense physical tasks.
     """
 
     role = "2A_symbolic_asa"
@@ -147,12 +329,19 @@ class SymbolicASAWorker:
         rbb_fn: Optional[Callable[[np.ndarray, np.ndarray, np.ndarray, np.ndarray], float]] = None,
         name: str = "Crystal_SAN_ASA",
         probe_kwargs: Optional[Dict[str, np.ndarray]] = None,
+        warm_start_ridge_block: bool = True,
+        warm_start_alpha_grid: Sequence[float] = (1e-2, 1e-1, 1.0, 10.0, 100.0),
+        warm_start_max_features: Optional[int] = None,
     ) -> None:
         self.session = session
         self.rounds_per_dispatch = int(max(1, rounds_per_dispatch))
         self.rbb_fn = rbb_fn or estimate_nonlinear_residual_rbb
         self.name = name
         self.probe_kwargs = dict(probe_kwargs or {})
+        self.warm_start_ridge_block = bool(warm_start_ridge_block)
+        self.warm_start_alpha_grid = tuple(float(a) for a in warm_start_alpha_grid)
+        self.warm_start_max_features = warm_start_max_features
+        self._warm_start_report: Optional[Dict[str, Any]] = None
 
     def run(
         self,
@@ -165,6 +354,21 @@ class SymbolicASAWorker:
         cycle_idx: int,
     ) -> PillarProposal:
         before_tested = int(self.session.cumulative_candidates_tested)
+        if (
+            self.warm_start_ridge_block
+            and self._warm_start_report is None
+            and len(self.session.active_features) == 0
+            and int(self.session.round_idx) == 0
+        ):
+            self._warm_start_report = self.session.warm_start_physical_basis(
+                alpha_grid=self.warm_start_alpha_grid,
+                max_basis_features=self.warm_start_max_features,
+            )
+            # Once a linear physical basis is admitted, start directly at interaction discovery!
+            if self._warm_start_report.get("admitted", False):
+                self.session.update_strategy(
+                    interaction_order=max(2, int(self.session.strategy.get("interaction_order", 1)))
+                )
         self.session.run(max_rounds=self.rounds_per_dispatch)
         after_tested = int(self.session.cumulative_candidates_tested)
 
@@ -172,19 +376,8 @@ class SymbolicASAWorker:
         pred_sc = _pred_mean(self.session.predict(X_screen))
         pred_cf = _pred_mean(self.session.predict(X_confirm))
 
-        # Fit compact 2-param physical residual scale sigma strictly on (X_screen, |y_screen - pred_sc|)
-        abs_err_sc = np.abs(np.asarray(y_screen, dtype=np.float64).ravel() - pred_sc)
-        # Use L2 norm of standardized input row as generic physical difficulty proxy when domain-agnostic
-        mag_sc = np.sqrt(np.mean(np.atleast_2d(X_screen) ** 2, axis=1))
-        mag_cf = np.sqrt(np.mean(np.atleast_2d(X_confirm) ** 2, axis=1))
-        A_sig = np.column_stack([np.ones(len(mag_sc)), mag_sc])
-        w_sig, *_ = np.linalg.lstsq(A_sig, abs_err_sc, rcond=None)
-        floor_sig = max(0.05 * float(np.std(y_screen)), 1e-4)
-
-        def _sigma_fn(X_in: np.ndarray) -> np.ndarray:
-            m = np.sqrt(np.mean(np.atleast_2d(X_in) ** 2, axis=1))
-            return np.maximum(w_sig[0] + w_sig[1] * m, floor_sig)
-
+        # Fit NLL-calibrated heteroscedastic log-variance predictor strictly on val_screen
+        _sigma_fn = _fit_heteroscedastic_logvar_sigma(X_screen, y_screen, pred_sc)
         sig_sc = _sigma_fn(X_screen)
         sig_cf = _sigma_fn(X_confirm)
 
@@ -218,6 +411,7 @@ class SymbolicASAWorker:
                 "active_features": [f.feature_id for f in active_specs],
                 "rounds_completed": int(self.session.round_idx),
                 "rbb_r2": round(rbb, 6),
+                "warm_start_report": self._warm_start_report,
             },
         )
 
@@ -241,10 +435,12 @@ class ParallelEKIScoutWorker:
         *,
         echo_corr_threshold: float = 0.995,
         ridge_alpha: float = 1e-3,
+        zero_intercept: bool = False,
     ) -> None:
         self.pillars: List[ExternalEKIPillar] = list(pillars)
         self.echo_corr_threshold = float(echo_corr_threshold)
         self.ridge_alpha = float(ridge_alpha)
+        self.zero_intercept = bool(zero_intercept)
         self._evaluated_names: set[str] = set()
 
     @property
@@ -348,20 +544,18 @@ class ParallelEKIScoutWorker:
         if len(kept) >= 2:
             ps_list = [it[1] for it in kept]
             pc_list = [it[2] for it in kept]
+            ss_list = [it[3] for it in kept]
+            sc_list = [it[4] for it in kept]
             fns = [it[0].predictor_fn for it in kept]
             sig_fns = [it[0].sigma_fn for it in kept]
             names = [it[0].name for it in kept]
             tot_params = sum(int(it[0].n_params) for it in kept)
             tot_bits = float(sum(float(it[0].struct_bits) for it in kept)) + 4.0 * len(kept)
 
-            # Convex simplex fusion (guaranteed zero common-mode overshoot, Lean Thm 5)
-            conv_sc, conv_cf, w_conv, _ = fit_convex_or_contrast_fusion(
-                y_sc, ps_list, pc_list, mode="convex"
-            )
-            # Calibrated ensemble spread sigma (cross-pillar disagreement + optional pillar sigma)
-            spread_sc = np.std(np.column_stack(ps_list), axis=1) + 1e-4
-            spread_cf = np.std(np.column_stack(pc_list), axis=1) + 1e-4
-            scale_sp = float(np.mean(np.abs(y_sc - conv_sc)) / max(float(np.mean(spread_sc)), 1e-6))
+            self_probes = [it[0].pred_self_mutation for it in kept]
+            fwd_probes = [it[0].pred_forward for it in kept]
+            rev_probes = [it[0].pred_reverse for it in kept]
+            shuf_probes = [it[0].pred_context_shuffled for it in kept]
 
             def _make_linear_fn(w_vec: np.ndarray, b0: float, fn_list: List[Callable[[np.ndarray], np.ndarray]]) -> Callable[[np.ndarray], np.ndarray]:
                 def _fn(X_in: np.ndarray) -> np.ndarray:
@@ -369,11 +563,23 @@ class ParallelEKIScoutWorker:
                     return b0 + P @ w_vec
                 return _fn
 
-            def _make_spread_sigma(scale_val: float, fn_list: List[Callable[[np.ndarray], np.ndarray]]) -> Callable[[np.ndarray], np.ndarray]:
-                def _sfn(X_in: np.ndarray) -> np.ndarray:
-                    P = np.column_stack([np.asarray(f(X_in), dtype=np.float64).ravel() for f in fn_list])
-                    return np.maximum(scale_val * (np.std(P, axis=1) + 1e-4), 1e-4)
-                return _sfn
+            # Convex simplex fusion (guaranteed zero common-mode overshoot, Lean Thm 5)
+            conv_sc, conv_cf, w_conv, _ = fit_convex_or_contrast_fusion(
+                y_sc, ps_list, pc_list, mode="convex"
+            )
+            # Exact Law of Total Variance: sigma_total^2 = sum_k w_k * sigma_k^2 + sum_k w_k * (mu_k - mu_ens)^2
+            sig_conv_sc, sig_conv_cf, sig_conv_fn, c_cal_conv = law_of_total_variance_sigma(
+                y_sc,
+                ps_list,
+                pc_list,
+                ss_list,
+                sc_list,
+                w_conv,
+                conv_sc,
+                conv_cf,
+                predictor_fns=fns,
+                sigma_fns=sig_fns,
+            )
 
             proposals.append(
                 PillarProposal(
@@ -381,47 +587,81 @@ class ParallelEKIScoutWorker:
                     role=self.role,
                     pred_screen=conv_sc,
                     pred_confirm=conv_cf,
-                    sigma_screen=scale_sp * spread_sc,
-                    sigma_confirm=scale_sp * spread_cf,
+                    sigma_screen=sig_conv_sc,
+                    sigma_confirm=sig_conv_cf,
                     n_params=tot_params + len(kept),
                     struct_bits=tot_bits,
                     n_candidates_searched=n_screened + 2,
+                    pred_self_mutation=_combine_optional_probes(self_probes, w_conv, 0.0),
+                    pred_forward=_combine_optional_probes(fwd_probes, w_conv, 0.0),
+                    pred_reverse=_combine_optional_probes(rev_probes, w_conv, 0.0),
+                    pred_context_shuffled=_combine_optional_probes(shuf_probes, w_conv, 0.0),
                     predictor_fn=_make_linear_fn(w_conv, 0.0, fns),
-                    sigma_fn=_make_spread_sigma(scale_sp, fns),
+                    sigma_fn=sig_conv_fn,
                     adversary_rbb_r2=0.015,
                     provenance={
                         "source": "parallel_eki_convex_fusion",
                         "pillars": names,
                         "weights": [round(float(x), 4) for x in w_conv],
+                        "uncertainty_mode": "law_of_total_variance",
+                        "sigma_c_cal": round(float(c_cal_conv), 4),
                         "lean_theorems": ["Thm1_Ambiguity", "Thm3_OrthogonalSubMin", "Thm5_NoOvershoot"],
                     },
                 )
             )
 
             # Contrast-Ridge fusion (solves correlated contrast / suppressor pairs p1 - p2, Lean Thm 7!)
-            cr_sc, cr_cf, w_cr, b_cr = fit_convex_or_contrast_fusion(
-                y_sc, ps_list, pc_list, mode="contrast_ridge", ridge_alpha=self.ridge_alpha
+            # Preserve exact zero-self-bias / antisymmetry when requested or when all pillars are exact state potentials!
+            all_zero_self = bool(
+                self_probes
+                and all(p is not None and float(np.max(np.abs(p))) < 1e-6 for p in self_probes)
             )
-            scale_cr = float(np.mean(np.abs(y_sc - cr_sc)) / max(float(np.mean(spread_sc)), 1e-6))
+            use_intercept_cr = not (self.zero_intercept or all_zero_self)
+            cr_sc, cr_cf, w_cr, b_cr = fit_convex_or_contrast_fusion(
+                y_sc,
+                ps_list,
+                pc_list,
+                mode="contrast_ridge",
+                ridge_alpha=self.ridge_alpha,
+                fit_intercept=use_intercept_cr,
+            )
+            sig_cr_sc, sig_cr_cf, sig_cr_fn, c_cal_cr = law_of_total_variance_sigma(
+                y_sc,
+                ps_list,
+                pc_list,
+                ss_list,
+                sc_list,
+                w_cr,
+                cr_sc,
+                cr_cf,
+                predictor_fns=fns,
+                sigma_fns=sig_fns,
+            )
             proposals.append(
                 PillarProposal(
                     name=f"ParallelEKI_ContrastRidge_c{cycle_idx}",
                     role=self.role,
                     pred_screen=cr_sc,
                     pred_confirm=cr_cf,
-                    sigma_screen=scale_cr * spread_sc,
-                    sigma_confirm=scale_cr * spread_cf,
+                    sigma_screen=sig_cr_sc,
+                    sigma_confirm=sig_cr_cf,
                     n_params=tot_params + len(kept) + 1,
                     struct_bits=tot_bits + 2.0,
                     n_candidates_searched=n_screened + 2,
+                    pred_self_mutation=_combine_optional_probes(self_probes, w_cr, b_cr),
+                    pred_forward=_combine_optional_probes(fwd_probes, w_cr, b_cr),
+                    pred_reverse=_combine_optional_probes(rev_probes, w_cr, b_cr),
+                    pred_context_shuffled=_combine_optional_probes(shuf_probes, w_cr, b_cr),
                     predictor_fn=_make_linear_fn(w_cr, b_cr, fns),
-                    sigma_fn=_make_spread_sigma(scale_cr, fns),
+                    sigma_fn=sig_cr_fn,
                     adversary_rbb_r2=0.01,
                     provenance={
                         "source": "parallel_eki_contrast_ridge",
                         "pillars": names,
                         "weights": [round(float(x), 4) for x in w_cr],
                         "intercept": round(float(b_cr), 6),
+                        "uncertainty_mode": "law_of_total_variance",
+                        "sigma_c_cal": round(float(c_cal_cr), 4),
                         "lean_theorems": ["Thm7_CorrelatedContrast"],
                     },
                 )
@@ -521,28 +761,34 @@ class CrystalFluidConsolidator:
         if orth.is_f31_echo_chamber:
             return [], orth
 
-        # Transfer Crystal physical uncertainty sigma when Fluid lacks one (or blend variances)
-        if fluid.sigma_confirm is not None and crystal.sigma_confirm is not None:
-            sig_sc = np.sqrt(0.5 * (fluid.sigma_screen ** 2 + crystal.sigma_screen ** 2))
-            sig_cf = np.sqrt(0.5 * (fluid.sigma_confirm ** 2 + crystal.sigma_confirm ** 2))
-            sig_fn = (
-                (lambda X_in, sf=fluid.sigma_fn, sc=crystal.sigma_fn: np.sqrt(0.5 * (sf(X_in) ** 2 + sc(X_in) ** 2)))
-                if (fluid.sigma_fn is not None and crystal.sigma_fn is not None)
-                else (crystal.sigma_fn or fluid.sigma_fn)
-            )
-        else:
-            sig_sc = crystal.sigma_screen if crystal.sigma_screen is not None else fluid.sigma_screen
-            sig_cf = crystal.sigma_confirm if crystal.sigma_confirm is not None else fluid.sigma_confirm
-            sig_fn = crystal.sigma_fn if crystal.sigma_fn is not None else fluid.sigma_fn
-
         proposals: List[PillarProposal] = []
+        cand_specs: List[Tuple[str, str, float, np.ndarray, np.ndarray, np.ndarray, float]] = []
+        both_zero_self = bool(
+            fluid.pred_self_mutation is not None
+            and crystal.pred_self_mutation is not None
+            and float(np.max(np.abs(fluid.pred_self_mutation))) < 1e-6
+            and float(np.max(np.abs(crystal.pred_self_mutation))) < 1e-6
+        )
         for mode, suffix, extra_bits in (("convex", "Convex", 4.0), ("contrast_ridge", "JointRidge", 6.0)):
             f_sc, f_cf, w_fc, b0 = fit_convex_or_contrast_fusion(
                 y_sc,
                 [fluid.pred_screen, crystal.pred_screen],
                 [fluid.pred_confirm, crystal.pred_confirm],
                 mode=mode,
+                fit_intercept=(not both_zero_self),
             )
+            cand_specs.append((mode, suffix, extra_bits, f_sc, f_cf, w_fc, b0))
+            # James-Stein damped convex shrinkage toward the stronger pillar (guards small-cluster
+            # screen variance while preserving exact Lean Thm 3 sub-min orthogonality!)
+            if mode == "convex" and 0.02 < float(w_fc[1]) < 0.80:
+                wc_damped = min(0.15, 0.45 * float(w_fc[1]))
+                w_sh = np.array([1.0 - wc_damped, wc_damped], dtype=np.float64)
+                f_sc_sh = w_sh[0] * fluid.pred_screen + w_sh[1] * crystal.pred_screen
+                f_cf_sh = w_sh[0] * fluid.pred_confirm + w_sh[1] * crystal.pred_confirm
+                cand_specs.append(("convex_damped", "DampedConvex", 3.0, f_sc_sh, f_cf_sh, w_sh, 0.0))
+
+        n_cands = max(1, len(cand_specs))
+        for mode, suffix, extra_bits, f_sc, f_cf, w_fc, b0 in cand_specs:
             pred_fn = None
             if fluid.predictor_fn is not None and crystal.predictor_fn is not None:
                 wf, wc, b_val = float(w_fc[0]), float(w_fc[1]), float(b0)
@@ -551,6 +797,19 @@ class CrystalFluidConsolidator:
                     + a * np.asarray(ff(X_in), dtype=np.float64).ravel()
                     + b * np.asarray(cf(X_in), dtype=np.float64).ravel()
                 )
+            # Exact Law of Total Variance with actual consolidation weights (w_fluid, w_crystal)
+            sig_sc, sig_cf, sig_fn, c_cal = law_of_total_variance_sigma(
+                y_sc,
+                [fluid.pred_screen, crystal.pred_screen],
+                [fluid.pred_confirm, crystal.pred_confirm],
+                [fluid.sigma_screen, crystal.sigma_screen],
+                [fluid.sigma_confirm, crystal.sigma_confirm],
+                w_fc,
+                f_sc,
+                f_cf,
+                predictor_fns=[fluid.predictor_fn, crystal.predictor_fn],
+                sigma_fns=[fluid.sigma_fn, crystal.sigma_fn],
+            )
             proposals.append(
                 PillarProposal(
                     name=f"HASA_CrystalFluid_{suffix}_c{cycle_idx}",
@@ -561,7 +820,11 @@ class CrystalFluidConsolidator:
                     sigma_confirm=sig_cf,
                     n_params=int(fluid.n_params + crystal.n_params + (2 if mode == "contrast_ridge" else 1)),
                     struct_bits=float(max(fluid.struct_bits, crystal.struct_bits) + extra_bits),
-                    n_candidates_searched=2,
+                    n_candidates_searched=n_cands,
+                    pred_self_mutation=_combine_optional_probes([fluid.pred_self_mutation, crystal.pred_self_mutation], w_fc, b0),
+                    pred_forward=_combine_optional_probes([fluid.pred_forward, crystal.pred_forward], w_fc, b0),
+                    pred_reverse=_combine_optional_probes([fluid.pred_reverse, crystal.pred_reverse], w_fc, b0),
+                    pred_context_shuffled=_combine_optional_probes([fluid.pred_context_shuffled, crystal.pred_context_shuffled], w_fc, b0),
                     predictor_fn=pred_fn,
                     sigma_fn=sig_fn,
                     adversary_rbb_r2=min(
@@ -574,6 +837,8 @@ class CrystalFluidConsolidator:
                         "crystal_pillar": crystal.name,
                         "weights_fluid_crystal": [round(float(w_fc[0]), 4), round(float(w_fc[1]), 4)],
                         "intercept": round(float(b0), 6),
+                        "uncertainty_mode": "law_of_total_variance",
+                        "sigma_c_cal": round(float(c_cal), 4),
                         "orthogonality": orth.to_dict(),
                     },
                 )
@@ -785,9 +1050,16 @@ class HASAOrchestrator:
                         else:
                             self._best_fluid = prop
                 else:
-                    # Track Crystal even if blocked only by symmetry so 2C can reformulate it!
-                    if prop.role == "2A_symbolic_asa" and self._best_crystal is None:
-                        self._best_crystal = prop
+                    # Track strongest Crystal across 2A/2D by val_screen MSE even when Fluid already holds
+                    # champion so Tier 2C and Tier 3 always consolidate against the best Crystal law!
+                    if prop.role in ("2A_symbolic_asa", "2D_visionary_audit"):
+                        if self._best_crystal is None:
+                            self._best_crystal = prop
+                        else:
+                            cur_mse = float(np.mean((self.y_screen - np.asarray(self._best_crystal.pred_screen).ravel()) ** 2))
+                            new_mse_sc = float(np.mean((self.y_screen - np.asarray(prop.pred_screen).ravel()) ** 2))
+                            if new_mse_sc < cur_mse - 1e-9:
+                                self._best_crystal = prop
 
             if accepted_any:
                 stall_streak = 0
