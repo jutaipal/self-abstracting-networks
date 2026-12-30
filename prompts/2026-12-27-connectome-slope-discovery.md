@@ -928,3 +928,17 @@ Spatial pinpointing immediately localized **100% of the 8 True-Autoseed flaw cli
   1. `01_digdug_guitar_heroes_3Tier_HypersphereADM_L3Theme_16nps.wav/.mp3` (90.0s, 48 bars @ 132 BPM): C64 SID Intro -> Dig Dug x Mozart Riff -> Moore Blues -> EVH Eruption ADM-2 Tapping (14 nps) -> Mid-Song Level-3 C64 SID + Twin-Guitar Theme Return (0:51) -> Hypersphere-ADM Yngwie 16-nps Shred (gain `+1.02`) -> 8-Bar 3-Guitar + C64 SID Encore Finale.
   2. `02_g4_world_summit_v4_3Tier_HypersphereADM_L3Palette_16nps.wav/.mp3` (94.5s, 40 bars @ 106 BPM): Shared Level-3 rising head motif echoed & varied across Moore Blues -> Santana Latin Dorian (`+0.69`) -> Reggae One-Drop Dub -> Yngwie 16-nps Shred (`+0.95`) -> 3-Guitar Harmonized Finale.
   3. `03_mozart_vivaldi_digdug_3Tier_HypersphereADM_C64_SID.wav/.mp3` (59.0s, 32 bars @ 134 BPM): 2 Mozart : 4 Vivaldi : 4 Dig Dug with Count-Space Hypersphere-ADM (`83.9%` zeroed, `L=1, k=4`, sep gain `+2.76`) + explicit Level-3 A-B-A'-Coda return on 1982 C64 SID.
+
+### Prompt 120 (2026-12-30)
+> can you review the new developments, is the layer cake now better, or should we try the HASA? to find what data is missing or to improve?
+
+- **Commit:** `signed-recursive-autoseed@4327278` (`evaluate_layer_cake_v018_and_hasa_music.py`)
+- **Empirical Audit on 206-Song 19-Guitarist Corpus:**
+  1. **Layer-Cake v0.1.8 (`autoseed_graph@60fd90d`) IS dramatically better:**
+     - Pooled `layer_cake_fit_multiclass` (`model_score` + `hypersphere_compress`) broke the old `L=0` freeze (`Macro AUC 0.501 -> 0.5909`, `cat70 = 0.0%`, `k = 2.8` features — 75x smaller than Dense LR).
+     - Binary `v0.1.8 model_score` rescued `reggae` (`0.498 -> 0.728` with `k = 2.0`); `v0.1.8 soft_floor=True` lifted all 4 G4 families to new highs: Moore `0.454 -> 0.650`, Santana `0.572 -> 0.712`, Reggae `0.498 -> 0.744`, Shredders `0.731 -> 0.841`.
+  2. **Live HASA `ExperimentalDirectionHead` (`h-asa-recursive-director@d74b86c`) diagnosed exact missing music data:**
+     - Corpus audit found `56.3%` of MIDIs contain zero pitch-bend events and rare artists (`n<=7`) trail large-`n` artists.
+     - Exact-finite optimal Wave-0 plan (`1.76x` over narrow baseline, `+0.879b` EIG): `rare_guitarist_midi_expansion (+0.500b)` + `chord_aligned_backing_harmony (+0.379b)`, rejecting redundant `more_same_shredder_midis (+0.000b)`.
+     - Weitzman Pandora horizon ranking puts `guitarset_audio_f0_bends_vibrato (z=+66.54)` #1 reversible probe, followed by `chord_aligned_backing_harmony (z=+50.50)` and `l3_whole_song_form_labels (z=+46.82)`.
+     - `diagnose_prior_uncertainty_tradeoff` confirmed `gamma = 1.263 > 0` (off-Pareto: simultaneous improvement in both prior value and uncertainty reduction is available).
