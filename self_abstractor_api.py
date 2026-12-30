@@ -31,6 +31,12 @@ from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Tuple
 import numpy as np
 
 from adversarial_self_extraction.core.engine import ASEConfig, ASEResult, AdversarialSelfExtractor, kraft_warp_margin_bits
+from self_abstractor_theory_primitives import (
+    CoveringNetKraftGate,
+    SpectralRLCTPhaseSwitch,
+    UniversalVilleSwitch,
+    conformal_hypersphere_denoise,
+)
 from adversarial_self_extraction.core.interfaces import DomainAdapter, GenerativeModel, Rule
 from adversarial_self_extraction.core.priors import (
     MAX_SAFE_WARP,
@@ -834,8 +840,12 @@ __all__ = [
     "UnifiedAbstractionResult",
     "VALID_STAGES",
     "VALID_WARP_TYPES",
+    "CoveringNetKraftGate",
+    "SpectralRLCTPhaseSwitch",
+    "UniversalVilleSwitch",
     "WARP_SCALE_TABLE",
     "ZeroLabelCollisionRouter",
+    "conformal_hypersphere_denoise",
     "kraft_warp_margin_bits",
     "run_self_abstractor",
 ]

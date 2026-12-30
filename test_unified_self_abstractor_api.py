@@ -696,3 +696,73 @@ def test_zero_label_collision_router_clash_and_calibration():
     assert int(np.sum(mask_20)) == int(round(0.20 * (len(s_te_clean) + len(s_te_col))))
     # All 50 colliding samples rank in the top 50 (20% of 250)
     assert int(np.sum(mask_20[len(s_te_clean):])) == 50
+
+
+def test_consolidated_theory_primitives_hypersphere_ville_spectral_covering():
+    """Verify the 4 consolidated Lean-4-verified primitives re-exported from self_abstractor_api:
+      1. conformal_hypersphere_denoise (music-kolmogorov-wormhole Part 9)
+      2. UniversalVilleSwitch (Wall 2 anytime mixture-martingale e-process)
+      3. SpectralRLCTPhaseSwitch (Wall 6 spectral d_eff + singular RLCT duality)
+      4. CoveringNetKraftGate (Wall 5 correlated covering-number Kraft sharpening)
+    """
+    from self_abstractor_api import (
+        CoveringNetKraftGate,
+        SpectralRLCTPhaseSwitch,
+        UniversalVilleSwitch,
+        conformal_hypersphere_denoise,
+    )
+
+    rng = np.random.default_rng(123)
+
+    # 1. Conformal Hypersphere Noise-Push-Out: zeroes weak noise while preserving strong spikes!
+    null_mat = rng.normal(0.0, 0.2, size=(100, 40))
+    obs = rng.normal(0.0, 0.15, size=40)
+    obs[3] = 4.0
+    obs[17] = -3.5
+    den = conformal_hypersphere_denoise(obs, null_values=null_mat, alpha=0.05, mode="l1_soft")
+    assert den["nonzero_mask"][3] and den["nonzero_mask"][17]
+    assert den["n_zeroed"] >= 35
+    den_l2 = conformal_hypersphere_denoise(obs, se=0.2, alpha=0.05, mode="l2_ball")
+    assert np.linalg.norm(den_l2["compressed"]) < np.linalg.norm(obs)
+
+    # 2. UniversalVilleSwitch: exact anytime null safety + fast shift trigger
+    null_triggers = 0
+    for s in range(100):
+        r = np.random.default_rng(500 + s)
+        sw = UniversalVilleSwitch(n_alts=2)
+        for _ in range(60):
+            y = float(r.normal(0.0, 1.0))
+            sw.update_gaussian(y, mu0=0.0, alt_mus=[-0.7, +0.7], sigma0=1.0)
+        if sw.hard_ville_triggered(alpha=0.02):
+            null_triggers += 1
+    assert null_triggers <= 5  # nominal <= 2%
+
+    sw_shift = UniversalVilleSwitch(n_alts=2)
+    for _ in range(40):
+        y = float(rng.normal(0.8, 1.0))
+        sw_shift.update_gaussian(y, mu0=0.0, alt_mus=[-0.8, +0.8], sigma0=1.0)
+    assert sw_shift.hard_ville_triggered(alpha=0.02)
+    assert sw_shift.bayes_shift_weight(prior_shift=0.02) > 0.95
+    assert sw_shift.posterior_alt_weights()[1] > 0.95
+
+    # 3. SpectralRLCTPhaseSwitch: correlation strictly reduces Fluid bits; RLCT < s/2 pulls toward Crystal
+    X_iso = rng.normal(size=(200, 32))
+    cov_hi = 0.95 ** np.abs(np.arange(32)[:, None] - np.arange(32)[None, :])
+    X_corr = rng.normal(size=(200, 32)) @ np.linalg.cholesky(cov_hi).T
+    fl_iso = SpectralRLCTPhaseSwitch.spectral_fluid_complexity(X_iso, tau2=0.1, sigma2=1.0)
+    fl_corr = SpectralRLCTPhaseSwitch.spectral_fluid_complexity(X_corr, tau2=0.1, sigma2=1.0)
+    assert fl_corr["d_eff"] < fl_iso["d_eff"]
+    assert fl_corr["fluid_spectral_bits"] < fl_corr["fluid_isotropic_bits"]
+
+    p_bic = SpectralRLCTPhaseSwitch.select_phase(X_iso, s_selected=20, tau2_fluid=0.05, sigma2=1.0, selection_bits=2.0)
+    p_rlct = SpectralRLCTPhaseSwitch.select_phase(X_iso, s_selected=20, tau2_fluid=0.05, sigma2=1.0, selection_bits=2.0, rlct=4.0)
+    assert p_rlct["crystal_total_bits"] < p_bic["crystal_total_bits"]
+
+    # 4. CoveringNetKraftGate: compresses block-correlated M=64 into N_cov=4 representatives
+    cov_blk = np.zeros((64, 64))
+    for b in range(4):
+        cov_blk[b * 16 : (b + 1) * 16, b * 16 : (b + 1) * 16] = 0.95
+    np.fill_diagonal(cov_blk, 1.0)
+    gate = CoveringNetKraftGate(corr_thresh=0.85, alpha=0.05).fit_from_corr(cov_blk)
+    assert len(gate.rep_indices_) == 4
+    assert gate.threshold_bits(1) == pytest.approx(gate.union_threshold_bits(1) - 4.0)
