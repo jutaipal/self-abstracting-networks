@@ -92,3 +92,23 @@ def test_manifold_preserving_isometry_and_rank1_collapse():
     assert abs(a_pres.top3_geom_vol - a_host.top3_geom_vol) < 1e-6
     assert abs(a_pres.shape_curvature - a_host.shape_curvature) < 1e-6
     assert a_pres.shape_fidelity > 0.9999
+
+
+def test_pareto_compression_and_orthogonal_visionary_escape():
+    import numpy as np
+    from san.hasa import audit_trajectory_manifold, project_manifold_preserving
+    rng = np.random.default_rng(7)
+    t = np.linspace(0.0, 2.0 * np.pi, 16)
+    Z_host = np.column_stack([
+        np.sin(t), np.cos(t), np.sin(2 * t), np.cos(1.5 * t),
+        rng.normal(0, 0.6, 16), rng.normal(0, 0.5, 16), np.linspace(-1, 1, 16), np.sin(3 * t) * 0.5,
+    ])
+    mu_t = np.array([1.5, -0.8, 0.5, 0.2, 0.0, 0.0, 0.8, 0.3])
+    u = np.array([1.0, -0.5, 0.3, 0.0, 0.0, 0.0, 0.4, 0.0])
+    v_vis = np.array([0.4, 0.9, -0.6, 0.8, 0.2, -0.5, 0.1, 0.7])
+    Z_par = project_manifold_preserving(Z_host, u, mu_t, strength=1.0, compress_along_u=0.22)
+    Z_esc = project_manifold_preserving(Z_host, u, mu_t, strength=1.0, compress_along_u=0.22, visionary_dir=v_vis, visionary_radius=1.8)
+    u_hat = u / np.linalg.norm(u)
+    assert abs(float(np.mean(Z_esc @ u_hat)) - float(np.mean(Z_par @ u_hat))) < 1e-9
+    assert float(np.linalg.norm(np.mean(Z_esc, axis=0) - np.mean(Z_par, axis=0))) > 1.4
+    assert not audit_trajectory_manifold(Z_esc, ref_mu=np.zeros(8), ref_sd=np.ones(8)).collapsed
