@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blind Visionary Test V5 (4 Bold Vectors : 1 Stock)</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --ink: #1a1c20; --muted: #5e646f;
+    --line: #e2dfd7; --accent: #1d4e89; --vis: #1f6f50; --bud: #b87a14; --stk: #a63429;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 84px; background: var(--bg); color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header {
+    border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+  }
+  h1 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 820px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    font-size: 0.76rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 3px;
+  }
+  .status-box {
+    background: var(--surface); border: 1px solid var(--line); padding: 10px 14px;
+    font-size: 0.88rem; min-width: 220px; text-align: right;
+  }
+  .status-box strong { font-size: 1.05rem; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .card.rated { border-color: var(--ink); }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 0.92rem;
+  }
+  .badge-val { font-variant-numeric: tabular-nums; color: var(--accent); }
+  .img-wrap { aspect-ratio: 1/1; background: #eae7df; overflow: hidden; cursor: zoom-in; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .controls { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+  input[type="range"] { width: 100%; accent-color: var(--ink); cursor: pointer; }
+  .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tag-btn {
+    padding: 6px 4px; font-size: 0.78rem; font-weight: 700;
+    border: 1px solid var(--line); background: #faf9f6; color: var(--ink); cursor: pointer; border-radius: 2px;
+  }
+  .tag-btn.active-VIS { background: var(--vis); color: #fff; border-color: var(--vis); }
+  .tag-btn.active-BUD { background: var(--bud); color: #fff; border-color: var(--bud); }
+  .tag-btn.active-STOCK { background: var(--stk); color: #fff; border-color: var(--stk); }
+  .type-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+  .type-btn {
+    padding: 4px 1px; font-size: 0.65rem; font-weight: 600;
+    border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; border-radius: 2px;
+  }
+  .type-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .export-bar {
+    position: sticky; bottom: 14px; margin-top: 28px; background: var(--ink); color: #fff;
+    padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  }
+  .export-str {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+    background: #2b2f36; color: #e8eaed; padding: 8px 10px; flex: 1 1 520px;
+    overflow-x: auto; white-space: nowrap; border-radius: 2px;
+  }
+  .copy-btn {
+    background: #fff; color: var(--ink); border: none; padding: 9px 16px;
+    font-weight: 700; font-size: 0.85rem; cursor: pointer; border-radius: 2px;
+  }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(15,17,20,0.88);
+    z-index: 999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .modal.open { display: flex; }
+  .modal img { max-width: 92vw; max-height: 92vh; box-shadow: 0 14px 48px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Blind Visionary Test V5 &mdash; Bold Beyond-Horizon (R=2.8&ndash;3.1) &amp; Unified Latent IAD</h1>
+      <p class="subtitle">
+        16 completely unseen artworks shuffled blindly as <strong>Z01&ndash;Z16</strong> in an exact <strong>3 Visions : 1 Stock</strong> ratio:
+        <strong>12 bold visions</strong> spanning all <strong>4 geometric vectors</strong> in <code>san.visionary</code>
+        (3 Expansive, 3 Subtractive, 3 Stereotypic, 3 Unified-Medium Latent IAD Nested) + <strong>4 clean Stock controls</strong>.
+        Rate Visionarity (0&ndash;100%), tag <code>[VIS]</code>/<code>[BUD]</code>/<code>[STOCK]</code>, optionally guess the vector type, and paste back the rating string!
+      </p>
+      <div class="pill-row">
+        <span class="pill">Zero Spoilers</span>
+        <span class="pill">All 4 Vectors (3 Each) + 4 Stock</span>
+        <span class="pill">Long Anti-Stock R = 2.8&ndash;3.1</span>
+        <span class="pill">Unified Latent IAD (Zero Stickers)</span>
+      </div>
+    </div>
+    <div class="status-box">
+      Rated: <strong id="ratedCount">0 / 16</strong><br />
+      <span style="color:var(--muted);font-size:0.78rem;">Auto-saved locally</span>
+    </div>
+  </header>
+
+  <main class="grid" id="cardGrid"></main>
+
+  <div class="export-bar">
+    <div class="export-str" id="exportOut">VISIONARY_V5_RATINGS: (rate cards above)</div>
+    <button class="copy-btn" id="copyBtn" onclick="copyRatings()">Copy V5 Ratings</button>
+  </div>
+</div>
+
+<div class="modal" id="zoomModal" onclick="this.classList.remove('open')">
+  <img id="zoomImg" src="" alt="Zoomed artwork" />
+</div>
+
+<script>
+const ASSET_BASE = (location.hostname.includes('htmlpreview') || location.protocol === 'https:')
+  ? "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@f0ffe65c41e54646699b5983b8514994fd3d688a/visionary_creativity/results/stage30_blind_v5_4vectors_long_R/"
+  : '';
+const CARDS = [{"id": "Z01", "img": "images/Z01.png"}, {"id": "Z02", "img": "images/Z02.png"}, {"id": "Z03", "img": "images/Z03.png"}, {"id": "Z04", "img": "images/Z04.png"}, {"id": "Z05", "img": "images/Z05.png"}, {"id": "Z06", "img": "images/Z06.png"}, {"id": "Z07", "img": "images/Z07.png"}, {"id": "Z08", "img": "images/Z08.png"}, {"id": "Z09", "img": "images/Z09.png"}, {"id": "Z10", "img": "images/Z10.png"}, {"id": "Z11", "img": "images/Z11.png"}, {"id": "Z12", "img": "images/Z12.png"}, {"id": "Z13", "img": "images/Z13.png"}, {"id": "Z14", "img": "images/Z14.png"}, {"id": "Z15", "img": "images/Z15.png"}, {"id": "Z16", "img": "images/Z16.png"}];
+const STORAGE_KEY = 'visionary_v5_blind_ratings_v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { state = {}; }
+
+function defaultItem() { return { pct: 50, tag: '', guess: '', touched: false }; }
+function getItem(id) { if (!state[id]) state[id] = defaultItem(); return state[id]; }
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function openZoom(src) {
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomModal').classList.add('open');
+}
+function setPct(id, val) {
+  const it = getItem(id);
+  it.pct = parseInt(val, 10);
+  it.touched = true;
+  if (!it.tag) it.tag = it.pct >= 65 ? 'VIS' : (it.pct <= 30 ? 'STOCK' : 'BUD');
+  saveState(); render();
+}
+function setTag(id, tag) {
+  const it = getItem(id);
+  it.tag = tag; it.touched = true;
+  if (tag === 'VIS' && it.pct < 65) it.pct = 80;
+  if (tag === 'BUD' && (it.pct < 35 || it.pct > 65)) it.pct = 50;
+  if (tag === 'STOCK' && it.pct > 35) it.pct = 15;
+  saveState(); render();
+}
+function setGuess(id, g) {
+  const it = getItem(id);
+  it.guess = (it.guess === g) ? '' : g;
+  it.touched = true;
+  saveState(); render();
+}
+function buildExportString() {
+  return 'VISIONARY_V5_RATINGS: ' + CARDS.map(c => {
+    const it = getItem(c.id);
+    const t = it.tag ? `[${it.tag}]` : '';
+    const g = it.guess ? `(${it.guess})` : '';
+    return `${c.id}:${it.pct}%${t}${g}`;
+  }).join(' ');
+}
+function copyRatings() {
+  navigator.clipboard.writeText(buildExportString()).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy V5 Ratings', 1600);
+  });
+}
+function render() {
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  let ratedN = 0;
+  CARDS.forEach(c => {
+    const it = getItem(c.id);
+    if (it.touched) ratedN++;
+    const src = ASSET_BASE + c.img;
+    const card = document.createElement('div');
+    card.className = 'card' + (it.touched ? ' rated' : '');
+    card.innerHTML = `
+      <div class="card-head">
+        <span>${c.id}</span>
+        <span class="badge-val">${it.pct}% ${it.tag ? '['+it.tag+']' : ''}</span>
+      </div>
+      <div class="img-wrap" onclick="openZoom('${src}')">
+        <img src="${src}" alt="${c.id}" loading="lazy" />
+      </div>
+      <div class="controls">
+        <input type="range" min="0" max="100" step="5" value="${it.pct}" oninput="setPct('${c.id}', this.value)" />
+        <div class="btn-row">
+          <button class="tag-btn ${it.tag==='VIS'?'active-VIS':''}" onclick="setTag('${c.id}','VIS')">VIS</button>
+          <button class="tag-btn ${it.tag==='BUD'?'active-BUD':''}" onclick="setTag('${c.id}','BUD')">BUD</button>
+          <button class="tag-btn ${it.tag==='STOCK'?'active-STOCK':''}" onclick="setTag('${c.id}','STOCK')">STOCK</button>
+        </div>
+        <div class="type-row" title="Optional 5-way vector guess">
+          <button class="type-btn ${it.guess==='EXP'?'active':''}" onclick="setGuess('${c.id}','EXP')">Exp</button>
+          <button class="type-btn ${it.guess==='SUB'?'active':''}" onclick="setGuess('${c.id}','SUB')">Sub</button>
+          <button class="type-btn ${it.guess==='STE'?'active':''}" onclick="setGuess('${c.id}','STE')">Stereo</button>
+          <button class="type-btn ${it.guess==='NES'?'active':''}" onclick="setGuess('${c.id}','NES')">Nested</button>
+          <button class="type-btn ${it.guess==='STK'?'active':''}" onclick="setGuess('${c.id}','STK')">Stock</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('ratedCount').textContent = `${ratedN} / ${CARDS.length}`;
+  document.getElementById('exportOut').textContent = buildExportString();
+}
+render();
+</script>
+</body>
+</html>
