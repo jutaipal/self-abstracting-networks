@@ -1,10 +1,37 @@
 # Self-Abstractor API Guide — For Humans
 
-One unified, backwards-compatible interface ([self_abstractor_api.py](self_abstractor_api.py)) covering all four ways to run self-abstraction—without changing any existing default behavior.
+> **New SAN-level architecture (`san/`):** See [ARCHITECTURE.md](ARCHITECTURE.md) for the general protocol-first SAN architecture (`san.core`, `san.guards`, `san.asa`, `san.itsa`, `san.autoseed`, `san.eval`). The legacy unified facade ([self_abstractor_api.py](self_abstractor_api.py)) remains 100% backward-compatible and bit-for-bit invariant under defaults.
 
 ---
 
-## 1. Which Mode Should I Use?
+## 0. Choosing a SAN Specialist (`san/`)
+
+| Need | Specialist Import | Notes |
+| :--- | :--- | :--- |
+| **Generative ASA** (formerly ASE) — discover interpretable $P_M(X)$ | `from san.asa import GenerativeASA, FeatureKeeperASA` | Supports Phase-6 `kraft_meff`, `replace_swap`, `CrystalFluidHybridModel`, and external `FeatureProposer`s. |
+| **Predictive ASA** — distill $P(Y \mid X)$ / $f_{\text{AI}}(X)$ | `from san.asa import PredictiveASA` | Reconciled Kraft + native Bernoulli-BCE + Fluid switch + Feature-Keeper + FQW-JTH + EKI. |
+| **Joint ASA** — co-improve a shared `JointModel` | `from san.asa import JointASA` | Shared-model contract (`JointModel`); legacy sequential `hybrid` preserved via `JointASA.run_hybrid_sequential(...)`. |
+| **Inference-Time Self-Abstraction** — wrap ANY predictor online | `from san.itsa import DynamicReversibleITSA, LogitContrastSteerer` | Strict causal `predict_one(x)` before `observe(x, y)` / `revise()`; works on ASA, Layer-Cake, CNNs, or custom learners. |
+| **Autoseed Graph / Layer-Cake** (optional standalone package) | `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer` | Lazy optional import of `jutaipal/autoseed_graph` (zero hard dependency). |
+| **Evaluation & GAME** — F45, causal online, GAME transport | `from san.eval import evaluate_predictor_f45, evaluate_online_causal, GamePredictorAdapter` | Works on ANY `Predictor`, `Generator`, or `OnlineLearner` with zero boilerplate. |
+
+### Minimal Composition Example (Any Algorithm + ITSA + Causal Eval)
+```python
+from san.autoseed import LayerCakeAbstractor
+from san.itsa import DynamicReversibleITSA
+from san.eval import evaluate_online_causal, evaluate_predictor_f45
+
+base = LayerCakeAbstractor(task="gaussian", max_layers=3).fit(X_tr, y_tr, X_val=X_va, y_val=y_va).model
+f45 = evaluate_predictor_f45(base, X_va, y_va)
+
+# Wrap ANY predictor (Layer-Cake, PredictiveASA, PyTorch CNN, or your own class) with ITSA:
+itsa = DynamicReversibleITSA(base_predictor=base, base_sigma=0.35, n_features=X_tr.shape[1])
+causal_report = evaluate_online_causal(itsa, episodes=[(X_ep, y_ep)], base_predictor=base)
+```
+
+---
+
+## 1. Legacy Unified Facade (`self_abstractor_api.py`) — Which Mode Should I Use?
 
 ```text
 What do you have?

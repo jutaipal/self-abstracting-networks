@@ -1,22 +1,33 @@
 # Self-Abstractor API Contract — For AI Agents
 
-This document is the exact machine-actionable specification for calling, extending, and testing the unified self-abstractor API in this repository. Follow `AGENTS.md` (multi-metric evaluation, zero leakage, preserve negative findings) alongside these contracts.
+This document is the exact machine-actionable specification for calling, extending, composing, and testing the SAN architecture (`san/`) and the backward-compatible legacy facade (`self_abstractor_api.py`). See [ARCHITECTURE.md](ARCHITECTURE.md) for cross-branch contracts and theory-vs-implementation provenance. Follow `AGENTS.md` (multi-metric evaluation, zero leakage, preserve negative findings) alongside these contracts.
 
 ---
 
 ## 1. Entry Points & Imports
 
-- **Unified facade (preferred):** `from self_abstractor_api import run_self_abstractor, StructurePrior, PRIOR_PRESETS, UnifiedAbstractionResult`
-- **Cross-thread guards, routers & diagnostics (exported from `self_abstractor_api`):**
-  - Law 2 / Phase 6 / Wall 5 Kraft: `kraft_warp_margin_bits`, `kraft_selection_bits`, `kraft_residual_selection_bits`, `effective_candidate_rank`
-  - Law 3 / Wall 4 Collision Router: `ZeroLabelCollisionRouter`
-  - Wall 2 Anytime Shift Gate: `UniversalVilleShiftGate`
-  - Wall 6 Spectral Complexity: `estimate_spectral_deff`
-  - Feature-Keeper Auto-Gate & Conformal Hypersphere: `PerLayerAutoAbstractionGate`, `measure_positional_coupling`, `hypersphere_denoise_1edit`, `compress_feature_hypersphere`
-- **Companion `autoseed_graph@main` hooks:** `layer_cake` (`null_mode="model_score"`, `layer_cake_fit_binary|multiclass|gaussian`, `hypersphere_compress=True`, `crystal_fluid_mdl_gate`) and `hierarchical_pwm.fit_hierarchical_pwm(..., mode="pwm"|"kmer", subtract=True|False)` (count-space background hypersphere subtraction).
-- **Direct generative engine:** `from adversarial_self_extraction import AdversarialSelfExtractor, ASEConfig, StructurePrior`
-- **Direct discriminative engine:** `from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor`
-- **Prior helpers:** `from adversarial_self_extraction.core.priors import StructurePrior, PriorController, resolve_ase_config, rank_proposals_with_prior, resolve_fqw_kwargs`
+- **SAN Core Protocols & Value Types (NumPy-only, zero Torch/Autoseed):**
+  - `from san.core import SAN_CONTRACT_VERSION, Predictor, Generator, OnlineLearner, Learner, FeatureProposer, JointModel, HasRules, HasUncertainty, HasDescriptionLength, Reversible, capabilities_of`
+  - `from san.core import Prediction, UncertaintyEstimate, ResidualPacket, DescriptionLength, CostReport, Provenance, Rule, CandidateProposal, RevisionRecord, RevisionHistory, AbstractionReport, StructurePrior`
+- **Canonical Optional Guards (`san.guards`, NumPy-only, with `THEORY_PROVENANCE`):**
+  - `from san.guards import THEORY_PROVENANCE, kraft_selection_bits, kraft_warp_margin_bits, effective_candidate_rank, kraft_residual_selection_bits, CoveringNetKraftGate`
+  - `from san.guards import UniversalVilleSwitch, UniversalVilleShiftGate, ReversePageCUSUM, ZeroLabelCollisionRouter`
+  - `from san.guards import SpectralRLCTPhaseSwitch, estimate_spectral_deff, crystal_fluid_mdl_gate`
+  - `from san.guards import conformal_hypersphere_denoise, compress_feature_hypersphere, hypersphere_denoise_1edit, PerLayerAutoAbstractionGate, measure_positional_coupling`
+  - **NOTE:** `SpectralRLCTPhaseSwitch` (uncentered `X^T X` Gram log-det) and `estimate_spectral_deff` (centered `X_c^T X_c / N` Ridge trace DoF) are mathematically distinct — check `THEORY_PROVENANCE` before choosing.
+- **Independently Usable Specialists:**
+  - Consolidated ASA: `from san.asa import GenerativeASA, FeatureKeeperASA, PredictiveASA, JointASA, JointASAConfig`
+  - Inference-Time SA: `from san.itsa import DynamicReversibleITSA, InferenceTimeSelfAbstractor, SignedAutoseedAnomalyDetector, LearnedComputeAllocator, LogitContrastSteerer`
+  - Optional Autoseed Graph Bridge: `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer, is_autoseed_graph_available, load_autoseed_graph`
+  - Evaluation & GAME: `from san.eval import evaluate_predictor_f45, evaluate_generator, evaluate_online_causal, GamePredictorAdapter`
+- **Adding a New Learning Algorithm (Zero Inheritance Required):**
+  - Implement `predict(X) -> np.ndarray | Prediction` (`Predictor`) for offline models, or `predict_one(x)` / `observe(x, y)` / `revise()` / `start_episode()` (`OnlineLearner`) for online models, or `propose(data, residuals, current_rules)` (`FeatureProposer`) to plug into ASA.
+  - Rules, uncertainty decompositions, MDL accounting, and checkpointing are strictly optional; never fabricate dummy rules for continuous architectures.
+- **Backward-Compatible Legacy Facade (100% preserved):**
+  - `from self_abstractor_api import run_self_abstractor, StructurePrior, PRIOR_PRESETS, UnifiedAbstractionResult`
+  - Canonical mode aliases `"predictive"` (→ `"discriminative"`) and `"joint"` (→ `"hybrid"` sequential fallback) are accepted alongside all legacy modes.
+- **Companion `autoseed_graph@main` hooks:** `layer_cake` (`null_mode="model_score"`, `layer_cake_fit_binary|multiclass|gaussian`, `hypersphere_compress=True`, `crystal_fluid_mdl_gate`) and `hierarchical_pwm.fit_hierarchical_pwm(..., mode="pwm"|"kmer", subtract=True|False)`.
+- **Legacy Direct Engines (preserved as shims):** `from adversarial_self_extraction import AdversarialSelfExtractor, ASEConfig, StructurePrior` and `from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor`.
 
 ---
 
@@ -148,9 +159,12 @@ python3 -m self_abstractor_api --list-presets
 python3 -m self_abstractor_api --show-prior literary_prose
 python3 -m self_abstractor_api --show-warp-scale
 
-# 2. Run unified API + bit-for-bit default invariance + fallback tests
+# 2. Run SAN architecture, interoperability, and new-algorithm plugin tests
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v tests/test_san_architecture.py
+
+# 3. Run unified API + bit-for-bit default invariance + fallback tests
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v test_unified_self_abstractor_api.py
 
-# 3. Verify existing ASE tests remain 100% green
-OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v adversarial_self_extraction/
+# 4. Verify all reconciled specialist suites (ASE, ASA Kraft/BCE/Fluid, Feature-Keeper, ITSA) remain 100% green
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v adversarial_self_extraction/tests/ adversarial_self_abstractor/test_kraft_fluid_router.py adversarial_self_abstractor/test_feature_keeper.py inference_self_abstraction/test_itsa.py
 ```
