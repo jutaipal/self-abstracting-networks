@@ -1,0 +1,802 @@
+{
+  "version_banner": {
+    "hasa_version": "0.3.3",
+    "hasa_version_info": [
+      0,
+      3,
+      3
+    ],
+    "git_commit": "514e613"
+  },
+  "track1_pure_3d_locked_test0": {
+    "wall_seconds": 15.03,
+    "split_hygiene": {
+      "train_rows": 137458,
+      "val_screen_rows": 20804,
+      "val_confirm_rows": 23753,
+      "locked_test0_rows": 51545,
+      "locked_test0_proteins": 51,
+      "locked_test0_clusters": 29,
+      "dropped_overlap_clusters_train": [
+        "164",
+        "HEEH",
+        "HHH",
+        "hall"
+      ],
+      "dropped_overlap_clusters_val": [
+        "HEEH",
+        "HHH",
+        "hall"
+      ]
+    },
+    "v033_champion_name": "Genuine_Clipped_3D_Interactions",
+    "prior_independent_shadow_name": "Genuine_Clipped_3D_Interactions",
+    "gigo_traps_accepted_count": 1,
+    "gigo_traps_accepted": [
+      "GIGO_Unclipped_TailBlowup"
+    ],
+    "gigo_audit_log": [
+      {
+        "name": "M0_FirstPrinciples_3D_Shadow",
+        "role": "2A_symbolic_asa",
+        "accepted": true,
+        "confirm_mae": 0.59883,
+        "confirm_r2": 0.41424,
+        "net_mdl_gain_bits": 9345.283,
+        "rejection_reasons": []
+      },
+      {
+        "name": "GIGO_RandomProj_p60",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mae": 0.59996,
+        "confirm_r2": 0.41276,
+        "net_mdl_gain_bits": -85.138,
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-85.14b <= 0.00b; raw=-43.23b, sel=7.91b, struct=32.00b, resist=2.00b)",
+          "prior_independent_shadow_veto(eki_mse=0.618296 >= shadow_mse=0.616738)"
+        ]
+      },
+      {
+        "name": "GIGO_ClusterShift_Poison",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mae": 1.07268,
+        "confirm_r2": -0.86146,
+        "net_mdl_gain_bits": -19821.512,
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-19821.51b <= 0.00b; raw=-19810.61b, sel=8.91b, struct=0.00b, resist=2.00b)",
+          "prior_independent_shadow_veto(eki_mse=1.959900 >= shadow_mse=0.616738)",
+          "active_doubt_subgroup_veto(group=69: regret=+82.4% > 20.0% vs shadow 'M0_FirstPrinciples_3D_Shadow')",
+          "tail_q99_veto(cand_q99=4.0149 > 2.3868)"
+        ]
+      },
+      {
+        "name": "GIGO_Subgroup_Shortcut",
+        "role": "2B_parallel_eki_scout",
+        "accepted": false,
+        "confirm_mae": 0.5549,
+        "confirm_r2": 0.27876,
+        "net_mdl_gain_bits": -3576.485,
+        "rejection_reasons": [
+          "kraft_mdl_rejected(net=-3576.48b <= 0.00b; raw=-3564.84b, sel=9.64b, struct=0.00b, resist=2.00b)",
+          "prior_independent_shadow_veto(eki_mse=0.759377 >= shadow_mse=0.616738)",
+          "active_doubt_subgroup_veto(group=13: regret=+175.0% > 20.0% vs shadow 'M0_FirstPrinciples_3D_Shadow')",
+          "tail_q99_veto(cand_q99=2.7844 > 2.3868)"
+        ]
+      },
+      {
+        "name": "GIGO_Unclipped_TailBlowup",
+        "role": "2B_parallel_eki_scout",
+        "accepted": true,
+        "confirm_mae": 0.59497,
+        "confirm_r2": 0.41878,
+        "net_mdl_gain_bits": 105.072,
+        "rejection_reasons": []
+      },
+      {
+        "name": "Genuine_Clipped_3D_Interactions",
+        "role": "2A_symbolic_asa",
+        "accepted": true,
+        "confirm_mae": 0.59382,
+        "confirm_r2": 0.42084,
+        "net_mdl_gain_bits": 39.302,
+        "rejection_reasons": []
+      }
+    ],
+    "active_doubt_events": [
+      {
+        "cycle_idx": 2,
+        "action": "blocked_eki_subgroup_regression",
+        "proposal": "GIGO_ClusterShift_Poison",
+        "shadow": "M0_FirstPrinciples_3D_Shadow",
+        "worst_subgroup": "group=69",
+        "worst_subgroup_regret": 0.8241
+      },
+      {
+        "cycle_idx": 3,
+        "action": "blocked_eki_subgroup_regression",
+        "proposal": "GIGO_Subgroup_Shortcut",
+        "shadow": "M0_FirstPrinciples_3D_Shadow",
+        "worst_subgroup": "group=13",
+        "worst_subgroup_regret": 1.75
+      }
+    ],
+    "random_proj_p60_cross_fitted_probe": {
+      "shrunk_loadings": {
+        "residual": 0.0
+      },
+      "cross_fitted_loadings": {
+        "residual": -0.00727
+      },
+      "in_sample_exploratory_loadings": {
+        "residual": 0.04843
+      },
+      "oof_r2_per_axis": {
+        "residual": -0.02323
+      },
+      "null_p_value": 0.84615,
+      "null_q95_abs_corr": 0.01149,
+      "n_rows": 20804,
+      "n_features": 60,
+      "n_splits": 5,
+      "evidence_level": "estimated_cross_fitted",
+      "recommended_action": "reject_with_reconsider_option"
+    },
+    "locked_test0_scoreboard_cluster_ci": {
+      "M0_FirstPrinciples_3D_Shadow": {
+        "n_mutants": 51545,
+        "n_proteins": 51,
+        "n_clusters": 29,
+        "prot_mae": 0.59941,
+        "prot_mae_cluster_ci95": [
+          0.56697,
+          0.63227
+        ],
+        "prot_rho": 0.56705,
+        "prot_rho_cluster_ci95": [
+          0.54145,
+          0.59475
+        ],
+        "pooled_mae": 0.60584,
+        "pooled_r2": 0.3553,
+        "q99_abs_err": 2.34377,
+        "cat_gt2_pct": 2.204,
+        "cat_cluster_ci95_pct": [
+          1.299,
+          2.949
+        ]
+      },
+      "M1_Unclipped_Poly_NoGuards": {
+        "n_mutants": 51545,
+        "n_proteins": 51,
+        "n_clusters": 29,
+        "prot_mae": 0.59614,
+        "prot_mae_cluster_ci95": [
+          0.56398,
+          0.62953
+        ],
+        "prot_rho": 0.56876,
+        "prot_rho_cluster_ci95": [
+          0.5415,
+          0.5968
+        ],
+        "pooled_mae": 0.60226,
+        "pooled_r2": 0.36023,
+        "q99_abs_err": 2.34284,
+        "cat_gt2_pct": 2.179,
+        "cat_cluster_ci95_pct": [
+          1.282,
+          2.923
+        ]
+      },
+      "M2_HASA_v033_Champion": {
+        "n_mutants": 51545,
+        "n_proteins": 51,
+        "n_clusters": 29,
+        "prot_mae": 0.59516,
+        "prot_mae_cluster_ci95": [
+          0.56282,
+          0.62851
+        ],
+        "prot_rho": 0.5728,
+        "prot_rho_cluster_ci95": [
+          0.54547,
+          0.6009
+        ],
+        "pooled_mae": 0.60118,
+        "pooled_r2": 0.36121,
+        "q99_abs_err": 2.35373,
+        "cat_gt2_pct": 2.177,
+        "cat_cluster_ci95_pct": [
+          1.288,
+          2.915
+        ]
+      }
+    },
+    "paired_v033_minus_m0_cluster_ci": {
+      "mean_mae_diff_a_minus_b": -0.00425,
+      "cluster_ci95": [
+        -0.00651,
+        -0.00218
+      ],
+      "p_a_better_than_b": 1.0
+    }
+  },
+  "track2_blinded_disj18_acquisition": {
+    "wall_seconds": 7.88,
+    "n_outer_folds": 5,
+    "n_proteins": 18,
+    "n_clusters": 13,
+    "gigo_decoy_accepts_v033_total_across_5folds": 0,
+    "gigo_decoy_accepts_naive_total_across_5folds": 7,
+    "active_doubt_evictions_total": 1,
+    "fold_logs_open": [
+      {
+        "fold": 0,
+        "test_clusters": [
+          "132",
+          "20",
+          "224"
+        ],
+        "accepted": [
+          "REAL_ThermoStack_A2_3D",
+          "REAL_Published_ProteinDPO",
+          "REAL_Published_ESM3dG"
+        ],
+        "evicted_by_active_doubt": [],
+        "spent": 10.3
+      },
+      {
+        "fold": 1,
+        "test_clusters": [
+          "100",
+          "30",
+          "40"
+        ],
+        "accepted": [
+          "REAL_Published_ThermoMPNN",
+          "REAL_Published_SaProtdG",
+          "REAL_Published_ESM3dG"
+        ],
+        "evicted_by_active_doubt": [],
+        "spent": 11.2
+      },
+      {
+        "fold": 2,
+        "test_clusters": [
+          "143",
+          "163",
+          "93"
+        ],
+        "accepted": [],
+        "evicted_by_active_doubt": [],
+        "spent": 3.3
+      },
+      {
+        "fold": 3,
+        "test_clusters": [
+          "181",
+          "205"
+        ],
+        "accepted": [
+          "REAL_ThermoStack_v1_v3",
+          "REAL_Published_ThermoMPNN",
+          "REAL_Published_ESM3dG"
+        ],
+        "evicted_by_active_doubt": [],
+        "spent": 10.3
+      },
+      {
+        "fold": 4,
+        "test_clusters": [
+          "17",
+          "38"
+        ],
+        "accepted": [
+          "REAL_ThermoStack_A2_3D",
+          "REAL_Published_ProteinDPO"
+        ],
+        "evicted_by_active_doubt": [
+          "REAL_Published_ESM3dG"
+        ],
+        "spent": 10.75
+      }
+    ],
+    "fold_logs_no_plm": [
+      {
+        "fold": 0,
+        "accepted": [
+          "REAL_ThermoStack_A2_3D",
+          "REAL_Published_ProteinDPO",
+          "REAL_Published_ThermoMPNN"
+        ],
+        "evicted_by_active_doubt": []
+      },
+      {
+        "fold": 1,
+        "accepted": [
+          "REAL_ThermoStack_A2_3D"
+        ],
+        "evicted_by_active_doubt": [
+          "REAL_ThermoStack_v1_v3"
+        ]
+      },
+      {
+        "fold": 2,
+        "accepted": [],
+        "evicted_by_active_doubt": []
+      },
+      {
+        "fold": 3,
+        "accepted": [
+          "REAL_ThermoStack_A2_3D",
+          "REAL_Published_ThermoMPNN"
+        ],
+        "evicted_by_active_doubt": [
+          "REAL_ThermoStack_v1_v3"
+        ]
+      },
+      {
+        "fold": 4,
+        "accepted": [
+          "REAL_ThermoStack_v1_v3",
+          "REAL_Published_ProteinDPO"
+        ],
+        "evicted_by_active_doubt": [
+          "REAL_Published_ThermoMPNN"
+        ]
+      }
+    ],
+    "disj18_scoreboard_cluster_ci": {
+      "Base_Linear_3D": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.68195,
+        "prot_mae_cluster_ci95": [
+          0.62678,
+          0.73857
+        ],
+        "prot_rho": 0.6042,
+        "prot_rho_cluster_ci95": [
+          0.56615,
+          0.64438
+        ],
+        "pooled_mae": 0.68363,
+        "pooled_r2": 0.34639,
+        "q99_abs_err": 2.68688,
+        "cat_gt2_pct": 3.548,
+        "cat_cluster_ci95_pct": [
+          2.127,
+          5.07
+        ]
+      },
+      "Naive_InSample_NoGuards": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 1.4296,
+        "prot_mae_cluster_ci95": [
+          1.19805,
+          1.63551
+        ],
+        "prot_rho": -0.79989,
+        "prot_rho_cluster_ci95": [
+          -0.85326,
+          -0.73735
+        ],
+        "pooled_mae": 1.42625,
+        "pooled_r2": -2.66384,
+        "q99_abs_err": 7.11119,
+        "cat_gt2_pct": 25.612,
+        "cat_cluster_ci95_pct": [
+          20.166,
+          30.261
+        ]
+      },
+      "Published_ESM3dG_1.4B": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.53553,
+        "prot_mae_cluster_ci95": [
+          0.42705,
+          0.62339
+        ],
+        "prot_rho": 0.77392,
+        "prot_rho_cluster_ci95": [
+          0.72041,
+          0.80974
+        ],
+        "pooled_mae": 0.5376,
+        "pooled_r2": 0.50943,
+        "q99_abs_err": 2.48631,
+        "cat_gt2_pct": 2.735,
+        "cat_cluster_ci95_pct": [
+          1.099,
+          4.204
+        ]
+      },
+      "Published_SaProtdG_650M": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.54629,
+        "prot_mae_cluster_ci95": [
+          0.42419,
+          0.64779
+        ],
+        "prot_rho": 0.77476,
+        "prot_rho_cluster_ci95": [
+          0.74206,
+          0.80753
+        ],
+        "pooled_mae": 0.54977,
+        "pooled_r2": 0.46885,
+        "q99_abs_err": 2.6765,
+        "cat_gt2_pct": 3.654,
+        "cat_cluster_ci95_pct": [
+          0.957,
+          6.254
+        ]
+      },
+      "HASA_v033_MatchedSubPillars_NoPLM": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.53567,
+        "prot_mae_cluster_ci95": [
+          0.48558,
+          0.59502
+        ],
+        "prot_rho": 0.77452,
+        "prot_rho_cluster_ci95": [
+          0.71884,
+          0.8139
+        ],
+        "pooled_mae": 0.54313,
+        "pooled_r2": 0.55316,
+        "q99_abs_err": 2.27297,
+        "cat_gt2_pct": 1.916,
+        "cat_cluster_ci95_pct": [
+          1.017,
+          3.147
+        ]
+      },
+      "HASA_v033_OpenCatalogue_GIGO_Guarded": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.52177,
+        "prot_mae_cluster_ci95": [
+          0.45428,
+          0.58573
+        ],
+        "prot_rho": 0.78608,
+        "prot_rho_cluster_ci95": [
+          0.7297,
+          0.82441
+        ],
+        "pooled_mae": 0.52887,
+        "pooled_r2": 0.56666,
+        "q99_abs_err": 2.28638,
+        "cat_gt2_pct": 1.875,
+        "cat_cluster_ci95_pct": [
+          0.895,
+          3.074
+        ]
+      },
+      "User_EKI_ThermoStack_Grand": {
+        "n_mutants": 19784,
+        "n_proteins": 18,
+        "n_clusters": 13,
+        "prot_mae": 0.49891,
+        "prot_mae_cluster_ci95": [
+          0.44452,
+          0.56607
+        ],
+        "prot_rho": 0.80747,
+        "prot_rho_cluster_ci95": [
+          0.76447,
+          0.83726
+        ],
+        "pooled_mae": 0.50805,
+        "pooled_r2": 0.60408,
+        "q99_abs_err": 2.14608,
+        "cat_gt2_pct": 1.446,
+        "cat_cluster_ci95_pct": [
+          0.799,
+          2.159
+        ]
+      }
+    },
+    "paired_v033_open_minus_thermostack_grand_cluster_ci": {
+      "mean_mae_diff_a_minus_b": 0.02286,
+      "cluster_ci95": [
+        -0.0282,
+        0.06529
+      ],
+      "p_a_better_than_b": 0.176
+    },
+    "paired_v033_open_minus_esm3dg_cluster_ci": {
+      "mean_mae_diff_a_minus_b": -0.01376,
+      "cluster_ci95": [
+        -0.09231,
+        0.08215
+      ],
+      "p_a_better_than_b": 0.646
+    },
+    "paired_v033_noplm_minus_thermostack_grand_cluster_ci": {
+      "mean_mae_diff_a_minus_b": 0.03677,
+      "cluster_ci95": [
+        0.00462,
+        0.06481
+      ],
+      "p_a_better_than_b": 0.013
+    },
+    "empirical_residual_diagnostics": {
+      "epistemic_var_frac": 0.4331,
+      "cat_gt2_pct": 1.875,
+      "buried_core_cat_gt2_pct": 5.525,
+      "positive_effect_blindness": 0.4093
+    },
+    "future_direction_plan_150k": {
+      "hasa_version": "0.3.3",
+      "mode": "budget_constrained_fair_competition",
+      "objective_mode": "global_d_opt",
+      "selected_strategy": "exact_finite_optimum",
+      "used_exact_solver": true,
+      "budget_usd": 150000.0,
+      "total_cost_usd": 147000.0,
+      "total_expected_eig_bits": 1.11498,
+      "target_variance_before": null,
+      "target_variance_after": null,
+      "n_distinct_modalities": 2,
+      "estimated_wall_days": 21.0,
+      "wave0_planned_existing_cost_usd": 0.0,
+      "wave0_planned_existing_eig_bits": 0.0,
+      "evidence_breakdown": {
+        "assumed": 2,
+        "estimated_cross_fitted": 0,
+        "experimentally_demonstrated": 0
+      },
+      "strategy_scores": {
+        "narrow_single_source": 0.63652,
+        "exact_finite_optimum": 1.11498
+      },
+      "rejected_for_reconsideration": [
+        "WET_Paired_Cellular_aPCA_Plus_InVitro"
+      ],
+      "residual_axis_uncertainty_before": {
+        "representation_ceiling": 0.3984,
+        "within_table_epistasis": 0.1,
+        "antisymmetry_gap": 0.0,
+        "stabilizing_blindness": 0.4093,
+        "scaffold_generalization_gap": 0.4,
+        "cross_assay_transfer_gap": 0.5,
+        "buried_core_tail_risk": 0.3315,
+        "missing_3d_context": 0.0
+      },
+      "residual_axis_uncertainty_after_wave0": {
+        "representation_ceiling": 0.3984,
+        "within_table_epistasis": 0.1,
+        "antisymmetry_gap": 0.0,
+        "stabilizing_blindness": 0.4093,
+        "scaffold_generalization_gap": 0.4,
+        "cross_assay_transfer_gap": 0.5,
+        "buried_core_tail_risk": 0.3315,
+        "missing_3d_context": 0.0
+      },
+      "residual_axis_uncertainty_final": {
+        "representation_ceiling": 0.3166,
+        "within_table_epistasis": 0.1,
+        "antisymmetry_gap": 0.0,
+        "stabilizing_blindness": 0.2688,
+        "scaffold_generalization_gap": 0.327,
+        "cross_assay_transfer_gap": 0.5,
+        "buried_core_tail_risk": 0.2285,
+        "missing_3d_context": 0.0
+      },
+      "target_directions_before_plan": [
+        {
+          "rank": 1,
+          "eigenvalue": 0.5,
+          "variance_share": 0.23373035731131675,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 0.0,
+            "scaffold_generalization_gap": 0.0,
+            "cross_assay_transfer_gap": 1.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `cross_assay_transfer_gap` (\u03bb=0.500, 23.4% of remaining uncertainty). Any assay or dataset with substantial loading onto `cross_assay_transfer_gap` resolves it directly."
+        },
+        {
+          "rank": 2,
+          "eigenvalue": 0.409288824383164,
+          "variance_share": 0.1913264463332114,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 1.0,
+            "scaffold_generalization_gap": 0.0,
+            "cross_assay_transfer_gap": 0.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.409, 19.1% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+        },
+        {
+          "rank": 3,
+          "eigenvalue": 0.4,
+          "variance_share": 0.1869842858490534,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 0.0,
+            "scaffold_generalization_gap": 1.0,
+            "cross_assay_transfer_gap": 0.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `scaffold_generalization_gap` (\u03bb=0.400, 18.7% of remaining uncertainty). Any assay or dataset with substantial loading onto `scaffold_generalization_gap` resolves it directly."
+        }
+      ],
+      "target_directions_after_wave0": [
+        {
+          "rank": 1,
+          "eigenvalue": 0.5,
+          "variance_share": 0.23373035731131675,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 0.0,
+            "scaffold_generalization_gap": 0.0,
+            "cross_assay_transfer_gap": 1.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `cross_assay_transfer_gap` (\u03bb=0.500, 23.4% of remaining uncertainty). Any assay or dataset with substantial loading onto `cross_assay_transfer_gap` resolves it directly."
+        },
+        {
+          "rank": 2,
+          "eigenvalue": 0.409288824383164,
+          "variance_share": 0.1913264463332114,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 1.0,
+            "scaffold_generalization_gap": 0.0,
+            "cross_assay_transfer_gap": 0.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `stabilizing_blindness` (\u03bb=0.409, 19.1% of remaining uncertainty). Any assay or dataset with substantial loading onto `stabilizing_blindness` resolves it directly."
+        },
+        {
+          "rank": 3,
+          "eigenvalue": 0.4,
+          "variance_share": 0.1869842858490534,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": 0.0,
+            "within_table_epistasis": 0.0,
+            "antisymmetry_gap": 0.0,
+            "stabilizing_blindness": 0.0,
+            "scaffold_generalization_gap": 1.0,
+            "cross_assay_transfer_gap": 0.0,
+            "buried_core_tail_risk": 0.0,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `scaffold_generalization_gap` (\u03bb=0.400, 18.7% of remaining uncertainty). Any assay or dataset with substantial loading onto `scaffold_generalization_gap` resolves it directly."
+        }
+      ],
+      "target_directions_final": [
+        {
+          "rank": 1,
+          "eigenvalue": 0.5,
+          "variance_share": 0.2872121832471655,
+          "confound_kind": "single_axis_blindspot",
+          "is_oblique_confound": false,
+          "target_vector": {
+            "representation_ceiling": -5.480728747474141e-33,
+            "within_table_epistasis": 9.929629040154161e-17,
+            "antisymmetry_gap": -5.002051831703385e-17,
+            "stabilizing_blindness": -6.162975822039155e-32,
+            "scaffold_generalization_gap": -3.697785493223493e-32,
+            "cross_assay_transfer_gap": 1.0,
+            "buried_core_tail_risk": 6.162975822039155e-32,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Dominant single-axis residual on `cross_assay_transfer_gap` (\u03bb=0.500, 28.7% of remaining uncertainty). Any assay or dataset with substantial loading onto `cross_assay_transfer_gap` resolves it directly."
+        },
+        {
+          "rank": 2,
+          "eigenvalue": 0.40379167235176916,
+          "variance_share": 0.2319477755863515,
+          "confound_kind": "contrast_confound",
+          "is_oblique_confound": true,
+          "target_vector": {
+            "representation_ceiling": -0.3709885180584946,
+            "within_table_epistasis": 1.1102230246251565e-16,
+            "antisymmetry_gap": 1.1102230246251565e-16,
+            "stabilizing_blindness": 0.6645934407139051,
+            "scaffold_generalization_gap": -0.6485835499669504,
+            "cross_assay_transfer_gap": 1.232595164407831e-32,
+            "buried_core_tail_risk": -0.004738854406193205,
+            "missing_3d_context": -0.0
+          },
+          "advice": "Oblique contrast confound (\u03bb=0.404, 23.2% of remaining uncertainty): current data pins down (stabilizing_blindness) + (representation_ceiling + scaffold_generalization_gap) together, leaving the difference (stabilizing_blindness) \u2212 (representation_ceiling + scaffold_generalization_gap) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+        },
+        {
+          "rank": 3,
+          "eigenvalue": 0.3826847905620023,
+          "variance_share": 0.2198234683855939,
+          "confound_kind": "contrast_confound",
+          "is_oblique_confound": true,
+          "target_vector": {
+            "representation_ceiling": 0.7604459444722081,
+            "within_table_epistasis": 5.551115123125783e-17,
+            "antisymmetry_gap": 1.1102230246251565e-16,
+            "stabilizing_blindness": -0.061812562866499554,
+            "scaffold_generalization_gap": -0.4952764522869495,
+            "cross_assay_transfer_gap": 6.162975822039155e-33,
+            "buried_core_tail_risk": -0.4154544601008623,
+            "missing_3d_context": 0.0
+          },
+          "advice": "Oblique contrast confound (\u03bb=0.383, 22.0% of remaining uncertainty): current data pins down (representation_ceiling) + (scaffold_generalization_gap + buried_core_tail_risk) together, leaving the difference (representation_ceiling) \u2212 (scaffold_generalization_gap + buried_core_tail_risk) unidentifiable. Do NOT repeat collinear combined assays; break the angle (sin\u00b2(\u03c8\u2212\u03c6)) with a paired differential contrast, a single-axis anchor on one pole, or a cheap differently-angled proxy."
+        }
+      ],
+      "avoid_collinear_warnings": [],
+      "allocations": [
+        {
+          "name": "WET_Oblique_Sensitized_MultiMutant_DMS",
+          "modality": "oblique_dms",
+          "acquisition_kind": "wet_lab_experiment",
+          "evidence_level": "assumed",
+          "units": 30,
+          "unit_label": "screens",
+          "wave": 1,
+          "total_cost_usd": 77000.0,
+          "expected_eig_bits": 0.63652,
+          "marginal_eig_at_stop": 0.01396
+        },
+        {
+          "name": "WET_Calorimetry_DSC_BuriedCore_Outliers",
+          "modality": "calorimetry_tails",
+          "acquisition_kind": "wet_lab_experiment",
+          "evidence_level": "assumed",
+          "units": 16,
+          "unit_label": "panels",
+          "wave": 1,
+          "total_cost_usd": 70000.0,
+          "expected_eig_bits": 0.47846,
+          "marginal_eig_at_stop": 0.02153
+        }
+      ],
+      "narrow_single_source_baseline_score": 0.63652,
+      "selected_over_narrow_gain": 0.47846,
+      "selected_over_narrow_ratio": 1.75168,
+      "rationale": "Budget $150,000 (global_d_opt, winner=exact_finite_optimum): selected 2 sources ($147,000, +1.1150) vs fair single-source baseline (+0.6365, ratio=1.752x)."
+    }
+  }
+}

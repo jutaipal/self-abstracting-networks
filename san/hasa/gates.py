@@ -529,6 +529,8 @@ class Tier0Gatekeeper:
             )
 
         # Gate 1c: Prior-independent shadow dominance & Active Doubt worst-subgroup regression veto for EKI
+        # Requires an actual fitted prior-independent first-principles shadow (`_shadow_proposal is not None`);
+        # never compares y-quartiles against the trivial constant mean baseline (which artificially scores ~0 around y_bar).
         worst_reg_vs_shadow: Optional[float] = None
         worst_lbl_vs_shadow: Optional[str] = None
         if (
@@ -536,6 +538,7 @@ class Tier0Gatekeeper:
             and self._is_eki_proposal(proposal)
             and self._shadow_proposal is not None
         ):
+            shadow_ref_name = self._shadow_proposal.name
             if new_mse >= self._shadow_mse - 1e-12:
                 rejection_reasons.append(
                     f"prior_independent_shadow_veto(eki_mse={new_mse:.6f} >= shadow_mse={self._shadow_mse:.6f})"
@@ -544,13 +547,13 @@ class Tier0Gatekeeper:
             if worst_reg_vs_shadow > float(self.mission.max_worst_group_regret_vs_shadow):
                 rejection_reasons.append(
                     f"active_doubt_subgroup_veto({worst_lbl_vs_shadow}: regret={100.0 * worst_reg_vs_shadow:+.1f}% "
-                    f"> {100.0 * self.mission.max_worst_group_regret_vs_shadow:.1f}% vs shadow {self._shadow_proposal.name!r})"
+                    f"> {100.0 * self.mission.max_worst_group_regret_vs_shadow:.1f}% vs shadow {shadow_ref_name!r})"
                 )
                 self.active_doubt_events.append({
                     "cycle_idx": int(cycle_idx),
                     "action": "blocked_eki_subgroup_regression",
                     "proposal": proposal.name,
-                    "shadow": self._shadow_proposal.name,
+                    "shadow": shadow_ref_name,
                     "worst_subgroup": worst_lbl_vs_shadow,
                     "worst_subgroup_regret": round(float(worst_reg_vs_shadow), 4),
                 })
@@ -617,12 +620,14 @@ class Tier0Gatekeeper:
         )
         self.history.append(ev)
 
-        # Update prior-independent (zero-EKI) shadow whenever a clean first-principles proposal beats the shadow
+        # Update prior-independent (zero-EKI) shadow whenever a first-principles proposal improves confirm MSE.
+        # Do NOT disable shadow tracking on shrinkage/suppression flags — otherwise Active Doubt loses its
+        # zero-EKI reference and high-variance poisoned shortcuts could slip past Gate 1c!
+        non_shrinkage_hard = [fl for fl in hard_hits if fl != "variant_effect_suppression"]
         if (
             (self.mission.maintain_prior_independent_shadow or self.mission.enable_active_doubt)
             and not self._is_eki_proposal(proposal)
-            and not hard_hits
-            and (self.mission.max_overfit_flags is None or len(flags) <= int(self.mission.max_overfit_flags))
+            and not non_shrinkage_hard
             and new_mse < self._shadow_mse - 1e-12
         ):
             self._shadow_mse = new_mse
