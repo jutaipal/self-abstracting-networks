@@ -14,6 +14,10 @@ Layers:
                     ask/tell, pause/resume, JSON save/load, checkpoint/rollback, independent Kraft gate).
   - `san.visionary`: Optional stall-triggered sparse beyond-horizon escape solver (PriorEffortField,
                     vague-vision vMF cone + Warp-11 sparse jumper + Kraft-accounted Destructor).
+  - `san.hasa`    : External H-ASA (Hierarchical Adversarial Self-Abstractor) sitting strictly
+                    OUTSIDE the inner ASA loop (Tier 0 Auftragstaktik/Kraft/Overfit gates,
+                    Tier 1 reasoning_helper router, Tier 2A/2B/2C/2D specialists + Parallel EKI,
+                    Tier 3 Crystal <-> Fluid consolidation).
 
 Specialists are imported lazily so `import san` stays lightweight and zero-torch.
 """
@@ -26,7 +30,7 @@ from . import core, guards
 from .core import SAN_CONTRACT_VERSION
 
 __version__ = "0.1.0"
-_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "itsa", "session", "visionary"}
+_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "hasa", "itsa", "session", "visionary"}
 
 
 def __getattr__(name: str) -> Any:
@@ -44,6 +48,7 @@ __all__ = [
     "core",
     "eval",
     "guards",
+    "hasa",
     "itsa",
     "session",
     "visionary",

@@ -173,4 +173,21 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v test_unifie
 
 # 4. Verify all reconciled specialist suites (ASE, ASA Kraft/BCE/Fluid, Feature-Keeper, ITSA) remain 100% green
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v adversarial_self_extraction/tests/ adversarial_self_abstractor/test_kraft_fluid_router.py adversarial_self_abstractor/test_feature_keeper.py inference_self_abstraction/test_itsa.py
+
+# 5. Verify external H-ASA (`san.hasa`) + Parallel EKI theorems (Lean 4 + Python)
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 pytest -v tests/test_hasa_and_parallel_eki.py
+export PATH="$HOME/.elan/bin:$PATH" && lean adversarial_self_abstractor/proofs/ParallelEKITheory.lean
 ```
+
+---
+
+## 9. External `H-ASA` Layer (`san.hasa`) — Strictly Outside Inner ASA
+
+`san.hasa` (**Hierarchical Adversarial Self-Abstractor**) keeps hierarchical orchestration **strictly external** to the inner ASA self-abstraction loop (`san.session.SANSession` and `san.asa.*` never import `san.hasa`):
+
+| Tier | Component | Responsibility |
+|---|---|---|
+| **Tier 0** | `MissionSpec`, `Tier0Gatekeeper` | *Auftragstaktik* intent, untouched `val_confirm` + locked test vaults, immutable Kraft MDL + `detect_overfitting_and_memorization()` gates. |
+| **Tier 1** | `StrategicMetaAuditor` | `reasoning_helper` (`assess_maturity_policy`, F03–F47) + Overfit Detector + `r_BB` routing (`r_BB >= 5% -> 2A`, `r_BB < 3.5% -> 2B Parallel EKI`, symmetry/overfit flags -> `2C`, stall -> `2D`, `>=2` orthogonal pillars -> Tier 3). |
+| **Tier 2** | `SymbolicASAWorker` (`2A`), `ParallelEKIScoutWorker` (`2B`), `SymmetryReformulatorWorker` (`2C`), `VisionaryRedTeamWorker` (`2D`) | Autonomous tactical specialists; `2B` operationalizes `ParallelEKITheory.lean` Theorems 1–7 (`check_parallel_eki_orthogonality`, F31 echo pruning, convex & contrast-ridge fusion). |
+| **Tier 3** | `CrystalFluidConsolidator` | Bidirectional Crystal $\leftrightarrow$ Fluid consolidation (Fluid point accuracy + Crystal compact laws & physical variance $\sigma$), gated back through Tier 0. |

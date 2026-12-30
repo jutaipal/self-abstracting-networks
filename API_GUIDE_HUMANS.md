@@ -212,3 +212,36 @@ python -m adversarial_self_abstractor run \
 1. **Always check `prior_relaxation_events`:** if your prior triggered relaxation, your domain has structure outside your assumptions (e.g., unexpected periodicity, non-additive epistasis, or broken symmetry).
 2. **Never calibrate on test prompts in `mode="inference"`:** keep `cal_prompts` strictly disjoint from evaluation prompts, and tokenize at raw BPE/symbol level so non-alphabetic artifacts (`*`, `**`, `1.`, `Conclusion:`) are caught automatically.
 3. **AR vs. Block Diffusion at inference time:** use autoregressive LLMs for standard left-to-right prose; use block diffusion + `causality_mode="anchored"` + `polish_steps=2` when you need **bidirectional infilling, pinned end-rhymes/meter, or in-place editing**.
+
+---
+
+## 5. External `H-ASA` (`san.hasa`) — Hierarchical Orchestration Outside Inner ASA
+
+When a single tabular self-abstraction loop hits a **representation ceiling** (residual critic $r_{\text{BB}} < 3.5\%$ while error remains high) or triggers an **Overfit / Symmetry Detector** flag, wrap inner `SANSession` inside the external **`H-ASA`** orchestrator (`san.hasa`) instead of modifying the inner loop:
+
+```python
+from san.hasa import (
+    ExternalEKIPillar, HASAOrchestrator, MissionSpec,
+    ParallelEKIScoutWorker, SymbolicASAWorker,
+)
+from san.session import SANSession
+
+mission = MissionSpec(
+    mission_name="ZeroShot_Stability",
+    objective="Minimize unseen-protein MAE with zero overfit/symmetry flags.",
+    require_zero_self_bias=True,
+    require_antisymmetry=True,
+)
+orch = HASAOrchestrator(
+    mission,
+    X_train=X_tr, y_train=y_tr,
+    X_screen=X_sc, y_screen=y_sc,
+    X_confirm=X_cf, y_confirm=y_cf,
+    asa_worker=SymbolicASAWorker(SANSession(X_tr, y_tr, X_sc, y_sc)),
+    parallel_eki_worker=ParallelEKIScoutWorker([ExternalEKIPillar("3D_Pillar", fn_3d), ExternalEKIPillar("PLM_Pillar", fn_plm)]),
+)
+report = orch.run()
+vault = orch.evaluate_locked_vault("HeldOut_Test", X_test, y_test)
+```
+
+- **Why "H-ASA" with a hyphen?** The **H-** (Hierarchical *Auftragstaktik* + `reasoning_helper` meta-auditor + Parallel EKI scout + immutable Tier 0 Kraft/Overfit gates) lives **strictly outside** the inner **ASA** self-abstraction loop, operationalizing the compiler-verified regime boundary in `adversarial_self_abstractor/proofs/ParallelEKITheory.lean`.
