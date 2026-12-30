@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASA Audio Distortion Forensics &amp; Clean Studio DSP A/B</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background:#090d18; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:960px; margin:2rem auto; padding:0 1rem 4rem; }
+    .band { color:#c084fc; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:700; margin-bottom:0.25rem; }
+    h1 { color:#7dd3fc; font-size:1.58rem; margin:0 0 0.45rem 0; }
+    h2 { color:#f59e0b; font-size:1.04rem; margin:1.8rem 0 0.65rem; letter-spacing:0.04em; text-transform:uppercase; }
+    .sub { color:#94a3b8; font-size:0.92rem; margin-bottom:1.3rem; line-height:1.52; }
+    .pair { background:#131c31; border:1px solid #334155; border-radius:12px; padding:1.15rem 1.3rem; margin:1.05rem 0; }
+    .ptitle { font-weight:700; color:#38bdf8; font-size:1.08rem; margin-bottom:0.45rem; }
+    .pdesc { color:#cbd5e1; font-size:0.89rem; line-height:1.45; margin-bottom:0.85rem; }
+    .abgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:720px) { .abgrid { grid-template-columns:1fr; } }
+    .box { background:#0b1120; border:1px solid #334155; border-radius:10px; padding:0.8rem 0.9rem; }
+    .box.old { border-color:#991b1b; }
+    .box.new { border-color:#059669; }
+    .lbl { font-size:0.84rem; font-weight:700; margin-bottom:0.45rem; }
+    .box.old .lbl { color:#fca5a5; }
+    .box.new .lbl { color:#34d399; }
+    audio { width:100%; }
+    .figbox { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:0.75rem; margin:1.1rem 0 1.5rem; text-align:center; }
+    .figbox img { max-width:100%; height:auto; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <div class="band">Autoseed &amp; Hierarchical Self-Abstractors (feat. Splintered Hyperspheres)</div>
+  <h1>ASA Audio Distortion Forensics: Exact Root Causes &amp; Clean Studio DSP A/B</h1>
+  <div class="sub">
+    Our forensic self-abstraction pinpointed <strong>4 concrete DSP distortion bugs</strong>:
+    (1) <code>np.tanh(stereo / (pk * 0.96))</code> + 7-tap metallic comb delay hidden inside <code>apply_stereo_concert_reverb</code> (adding ~12% THD/IMD to acoustic Piano &amp; Strings!);
+    (2) 22.05 kHz linear interpolation + raw DC offset (<code>+0.0170</code> in strings) + hard-chopped sustained samples at 3.13s;
+    (3) 375 unfiltered Nyquist white-noise snare click spikes in Doktor Avalanche;
+    (4) cab-less double-distorted <code>Distortion(26 dB)</code> rhythm guitar + slammed limiter.
+    Compare <strong>Before</strong> vs. <strong>After (Clean Studio DSP)</strong> directly below!
+  </div>
+
+  <h2>Matched Before vs. After Clean-Audio A/B</h2>
+
+  <div class="pair">
+    <div class="ptitle">1. Dark Arena Q&rarr;A (Sisters of Mercy Goth &harr; Gary Moore)</div>
+    <div class="pdesc"><strong>Fixes:</strong> Click spikes <strong>375 &rarr; 0</strong>, high-freq digital fizz <strong>-6.0 dB cleaner</strong> (-21.8 &rarr; -27.8 dB via 4&times; oversampled tube crunch + real Marshall 4&times;12 U87/MD441 Cabinet IR), AM roughness 36.9% &rarr; 28.6%, hard-flat clipping <strong>0.0000%</strong>, natural crest 11.1 &rarr; <strong>15.4 dB</strong>!</div>
+    <div class="abgrid">
+      <div class="box old">
+        <div class="lbl">BEFORE (Old DSP: 375 clicks, cab-less fizz, slammed limiter)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@3af05689bd78132d8beef069f78d413fa58e7a28/signed_recursive_autoseed/results/abstract_qa_operator_and_mixes/mp3s/01_dark_arena_qa_sisters_goth_x_gary_moore.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="box new">
+        <div class="lbl">AFTER (Clean Studio DSP: 0 clicks, 4&times; OS Marshall Cab IR, -3 dBFS headroom)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/03_CLEAN_dark_arena_qa_sisters_goth_x_gary_moore.mp3" type="audio/mpeg" />
+          <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/03_CLEAN_dark_arena_qa_sisters_goth_x_gary_moore.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="ptitle">2. Pure Visionary Debussy &amp; Sibelius (Concert Piano + Strings)</div>
+    <div class="pdesc"><strong>Fixes:</strong> Removed <code>np.tanh</code> distortion &amp; 7-tap metallic comb filter, eliminated <code>+0.0170</code> DC offset (&rarr; <strong>0.00000</strong>), upgraded 22.05 kHz linear interp &rarr; <strong>44.1 kHz cubic sinc</strong> + seamless crossfade-looped strings + true diffuse concert-hall reverb (crest 13.1 &rarr; <strong>17.2 dB</strong>)!</div>
+    <div class="abgrid">
+      <div class="box old">
+        <div class="lbl">BEFORE (22 kHz linear, tanh saturation, +0.017 DC, 3.13s chop)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@87a5f97138fe3dfe540ebab01466679bb2946bbc/signed_recursive_autoseed/results/pure_visionary_prelaunch_forms/mp3s/04_pure_visionary_debussy_sibelius_vs_pre1890_canon.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="box new">
+        <div class="lbl">AFTER (Clean 44.1 kHz Cubic, Zero tanh, DC=0, Seamless Strings + Hall)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/01_CLEAN_pure_visionary_debussy_sibelius.mp3" type="audio/mpeg" />
+          <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/01_CLEAN_pure_visionary_debussy_sibelius.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="ptitle">3. Pure Visionary Beethoven (Concert Grand Piano)</div>
+    <div class="pdesc"><strong>Fixes:</strong> Removed <code>np.tanh</code> &amp; metallic comb slaps, upgraded to 44.1 kHz cubic sinc + true diffuse hall reverb &mdash; crisp bell-like concert grand dynamics (crest 15.6 &rarr; <strong>18.0 dB</strong>, DC = 0.00000).</div>
+    <div class="abgrid">
+      <div class="box old">
+        <div class="lbl">BEFORE (22 kHz linear + tanh waveshaping + 7-tap comb)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@87a5f97138fe3dfe540ebab01466679bb2946bbc/signed_recursive_autoseed/results/pure_visionary_prelaunch_forms/mp3s/02_pure_visionary_beethoven_vs_pre1795_classical.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+      <div class="box new">
+        <div class="lbl">AFTER (Clean 44.1 kHz Cubic Grand Piano + Diffuse Concert Hall)</div>
+        <audio controls preload="metadata">
+          <source src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/02_CLEAN_pure_visionary_beethoven.mp3" type="audio/mpeg" />
+          <source src="https://raw.githubusercontent.com/jutaipal/self-abstracting-networks/33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/mp3s/02_CLEAN_pure_visionary_beethoven.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <h2>Quantitative ASA Distortion Scorecard</h2>
+  <div class="figbox">
+    <img src="https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@33f0e01330ed496941de5a2db596dca92a1c6073/signed_recursive_autoseed/results/asa_clean_audio_fix/asa_audio_distortion_forensics.png" alt="ASA Audio Distortion Forensics Before vs After" />
+  </div>
+</body>
+</html>
