@@ -270,11 +270,11 @@ def build_pdf() -> None:
              st_spec_b,
          )],
          [Paragraph(
-             f"• <b>Catastrophic resistance, memorization &amp; 3-fold CV:</b> 40p SAN surpasses 650M SaProtdG in CatRes (97.86% vs. 97.30%) and "
-             f"matches 1.4B ESM3dG on natural folds (97.51% vs. 97.55%), while ESM3dG+SAN40 reaches <b>98.72%</b> CatRes (DetAUC 0.77). "
-             f"Effect-fidelity probes expose 84% tail suppression in ProteinDPO (StdRat 0.23), 81–90% stabilizing sign inversion in SAN/f_BB, "
-             f"and a +0.11–+0.12 kcal/mol de novo scaffold advantage in ESM3dG/SaProtdG vs. flat ~1.7M ThermoMPNN (−0.009, StdRat 0.95) &amp; SAN (+0.005). "
-             f"On 3-fold CV (200 prots), SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}).",
+             f"• <b>Catastrophic resistance, overfit detector &amp; 3-fold CV:</b> 40p SAN surpasses 650M SaProtdG in CatRes (97.86% vs. 97.30%), "
+             f"passes 3D context-shuffling (+30.8% MAE jump), and lifts ESM3dG+SAN40 to <b>98.72%</b> CatRes (DetAUC 0.77). "
+             f"Our finished overfit detector honestly flags 3 symmetry/prior gaps in 40p SAN (WT self-bias 0.38, antisym −1.47, 90% StabInv), "
+             f"84% tail suppression in ProteinDPO, and a +0.11–+0.12 de novo gap in ESM3dG/SaProtdG vs. clean ~1.7M ThermoMPNN (0 flags, StdRat 0.95). "
+             f"3-fold CV (200 prots): SAN beats H1 on 3/3 folds ({cv_m['H1_Linear_3D_protMAE']:.3f} → {cv_m['SAN_PureBiophys_ASA_protMAE']:.3f}).",
              st_spec_b,
          )]],
         colWidths=[usable_w],
@@ -450,6 +450,12 @@ def build_pdf() -> None:
              "4. <i>\"can you add resistance to catastrophic error in the evals, I thought this was standard. is it not on agents.md "
              "then, can you try the visionary creativity option, does it improve your model?\"</i>",
              st_prompt,
+         )],
+         [Paragraph(
+             "5. <i>\"and can we add to evals estimate of overfitting / memorisation, for example variant effect suppression, sign "
+             "inversion? ... OK, finish the work on overfit detector, use it and make new PDF report that includes all we have done "
+             "since the original was made.\"</i>",
+             st_prompt,
          )]],
         colWidths=[usable_w],
     )
@@ -458,12 +464,12 @@ def build_pdf() -> None:
         ("BOX", (0, 0), (-1, -1), 0.5, RULE),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-        ("TOPPADDING", (0, 0), (0, 0), 6),
-        ("BOTTOMPADDING", (0, -1), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (0, 0), 5),
+        ("BOTTOMPADDING", (0, -1), (-1, -1), 4),
         ("TOPPADDING", (0, 1), (-1, -1), 1),
     ]))
     story.append(prompt_box)
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 7))
     story.append(HRFlowable(width="100%", thickness=0.6, color=RULE, spaceAfter=6))
 
     sig_left = Paragraph(

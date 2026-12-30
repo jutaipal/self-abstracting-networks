@@ -2,6 +2,7 @@
 
 > **Audience:** Autonomous AI agents, automated verifiers, and engineering/scientific reviewers.  
 > **Paired Human Research Brief (4-page *Nature*/*Science* style for protein biophysicists + general scientific readers):** [`SAN_Protein_Stability_Report.pdf`](SAN_Protein_Stability_Report.pdf)  
+> **Paired Head-to-Head Comparison vs. Manual `ThermoStack-SAN` + HASA Architecture:** [`SAN_vs_Manual_ZeroShot_Comparison_Report.pdf`](SAN_vs_Manual_ZeroShot_Comparison_Report.pdf) · [`SAN_vs_Manual_ZeroShot_Agent_Report.md`](SAN_vs_Manual_ZeroShot_Agent_Report.md)  
 > **Reporting Standard:** [`REPORT_STYLE_GUIDE.md`](REPORT_STYLE_GUIDE.md) · [`AGENTS.md`](AGENTS.md)
 
 ---
@@ -23,7 +24,7 @@ determinism:
   mission2_wall_seconds: 714.33
 test_suite:
   command: "pytest -q tests/ inference_self_abstraction/test_itsa.py test_unified_self_abstractor_api.py"
-  status: "52 passed, 0 failed"
+  status: "62 passed, 0 failed"
 data_sha256_prefix16:
   megascale_train0: "d12e8a865e52fc9a"
   megascale_val0: "2fb0c40731275cc1"
@@ -36,6 +37,7 @@ raw_results_json:
   orthogonality_audit: "results/mission2_orthogonality_audit.json"
   catastrophic_and_visionary: "results/mission2_catastrophic_and_visionary.json"
   memorization_and_fidelity: "results/mission2_memorization_fidelity_audit.json"
+  san_vs_manual_comparison: "results/san_vs_manual_thermostack_comparison.json"
 novelty_or_breakthrough_claims: false
 ```
 
@@ -160,6 +162,7 @@ novelty_or_breakthrough_claims: false
 | `ESM3dG+SAN40` (LOCO) | 0.86 | 0.70 | 0.72 | 6.5% | 63.7% | **0.3%** | 0.351 | +0.065 | **0.771** |
 
 - **Natural (`21` prots) vs. De Novo (`7` prots: `HEEH`, `HHH`, `hall`) separation:** On natural folds, ~1.7M `ThermoMPNN` (`0.527 MAE, ρ 0.779, CatRes 98.28%`) nearly matches 1.4B `ESM3dG` (`0.516, ρ 0.781, CatRes 97.55%`) and beats 650M `SaProtdG` (`0.533, CatRes 96.64%`), while 40p `SAN` matches 1.4B `ESM3dG`'s natural-fold catastrophic resistance (`97.51%` vs `97.55%`). Nearly all of `ESM3dG`/`SaProtdG`'s headline lead (`0.406`/`0.411` MAE) comes from the 7 de novo scaffolds (`Nat−DN = +0.110` to `+0.122`), whereas `ThermoMPNN` (`-0.009`) and `SAN` (`+0.005`) stay fold-invariant.
+- **Finished `san.eval.detect_overfitting_and_memorization()` Physics & Invariance Self-Audit (`SAN_PureBiophys_ASA`):** Passing 3D context shuffling (`MAE 0.604 → 0.790 [+30.8%]`, confirming genuine 3D structural reliance), the finished detector still honestly flags **3 structural/prior defects** in `SAN_PureBiophys_ASA` (`verdict = overfit_or_biased`): `positive_effect_blindness` (`89.9%` `StabInv`), `wt_self_mutation_bias` (`|f(A→A)| = 0.378 kcal/mol`), and `antisymmetry_violation` (`mean[f(A→B)+f(B→A)] = -1.466 kcal/mol`), because its linear-plus-product head lacks an antisymmetric `f(mut) − f(wt)` potential formulation. See [`SAN_vs_Manual_ZeroShot_Agent_Report.md`](SAN_vs_Manual_ZeroShot_Agent_Report.md) for the full 10-model detector scorecard and HASA remediation blueprint.
 
 ---
 

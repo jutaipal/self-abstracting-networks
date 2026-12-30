@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 import time
-from typing import Any, Callable, Dict, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence
 import numpy as np
 
 from san.core.protocols import Generator, Predictor
@@ -212,6 +212,163 @@ def evaluate_predictor_f45(
             out["familiarity_mae_gap"] = float(out["unfamiliar_mae"] - out["familiar_mae"])
 
     return out
+
+
+def detect_overfitting_and_memorization(
+    y_true: Any,
+    y_pred: Any,
+    *,
+    y_std: Optional[Any] = None,
+    groups: Optional[Any] = None,
+    familiar_mask: Optional[Any] = None,
+    cat_threshold: float = 2.0,
+    sign_threshold: float = 0.5,
+    tail_threshold: Optional[float] = None,
+    train_mae: Optional[float] = None,
+    val_screen_mae: Optional[float] = None,
+    val_confirm_mae: Optional[float] = None,
+    wt_self_preds: Optional[Any] = None,
+    antisym_sum_preds: Optional[Any] = None,
+    shuffled_context_mae: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Model-agnostic overfitting, memorization, and physics-fidelity detector (`san.eval`).
+
+    Operates strictly black-box on predictions and labels (zero weight access required) to flag:
+      - variant-effect suppression (`effect_std_ratio`, `response_slope`, `tail_suppression_ratio`),
+      - directional & asymmetric sign inversions (`pos_sign_inversion_rate`, `neg_sign_inversion_rate`),
+      - group-level baseline offset error (`group_bias_rmse`),
+      - familiar-vs-unfamiliar scaffold/homology gap (`familiarity_mae_gap`),
+      - OOD uncertainty inversion (`cat_detection_auroc < 0.50`, negative `unc_error_spearman`),
+      - optional train/val-screen/val-confirm generalization gaps, WT self-mutation bias,
+        thermodynamic antisymmetry violation, and context-shuffling blindness.
+    """
+    yt = np.asarray(y_true, dtype=np.float64).ravel()
+    yp = np.asarray(y_pred, dtype=np.float64).ravel()
+    err = np.abs(yt - yp)
+    test_mae = float(np.mean(err))
+    cat_mask = err > float(cat_threshold)
+    cat_res = float(1.0 - np.mean(cat_mask))
+
+    # Per-group or pooled effect-suppression & offset bias
+    if groups is not None:
+        g_arr = np.asarray(list(groups))
+        g_sr, g_sl, g_b2 = [], [], []
+        for gv in np.unique(g_arr):
+            gm = g_arr == gv
+            if int(np.sum(gm)) < 5:
+                continue
+            yg, pg = yt[gm], yp[gm]
+            vg = float(np.var(yg))
+            g_b2.append((float(np.mean(yg)) - float(np.mean(pg))) ** 2)
+            if vg > 1e-12:
+                g_sr.append(float(np.std(pg)) / math.sqrt(vg))
+                g_sl.append(float(np.mean((pg - np.mean(pg)) * (yg - np.mean(yg)))) / vg)
+        std_rat = float(np.mean(g_sr)) if g_sr else float(np.std(yp) / max(float(np.std(yt)), 1e-12))
+        resp_slope = float(np.mean(g_sl)) if g_sl else 0.0
+        group_bias_rmse = float(math.sqrt(float(np.mean(g_b2)))) if g_b2 else 0.0
+    else:
+        vy = float(np.var(yt))
+        std_rat = float(np.std(yp) / max(math.sqrt(vy), 1e-12))
+        resp_slope = float(np.mean((yp - np.mean(yp)) * (yt - np.mean(yt))) / max(vy, 1e-12))
+        group_bias_rmse = float(abs(np.mean(yt) - np.mean(yp)))
+
+    t_thr = float(cat_threshold if tail_threshold is None else tail_threshold)
+    tm = np.abs(yt) >= t_thr
+    tail_sup = float(np.mean(np.abs(yp[tm])) / max(float(np.mean(np.abs(yt[tm]))), 1e-12)) if np.any(tm) else 1.0
+
+    s_thr = float(sign_threshold)
+    sm = np.abs(yt) >= s_thr
+    sign_inv = float(np.mean((yp[sm] * yt[sm]) < 0.0)) if np.any(sm) else 0.0
+    pm = yt >= s_thr
+    pos_inv = float(np.mean(yp[pm] <= 0.0)) if np.any(pm) else 0.0
+    nm = yt <= -max(s_thr, 1.0)
+    neg_inv = float(np.mean(yp[nm] >= 0.0)) if np.any(nm) else 0.0
+
+    report: Dict[str, Any] = {
+        "n_samples": int(len(yt)),
+        "mae": round(test_mae, 4),
+        "cat_resistance": round(cat_res, 4),
+        "effect_std_ratio": round(std_rat, 4),
+        "response_slope": round(resp_slope, 4),
+        "tail_suppression_ratio": round(tail_sup, 4),
+        "sign_inversion_rate": round(sign_inv, 4),
+        "pos_sign_inversion_rate": round(pos_inv, 4),
+        "neg_sign_inversion_rate": round(neg_inv, 4),
+        "group_bias_rmse": round(group_bias_rmse, 4),
+    }
+
+    flags: List[str] = []
+    if std_rat < 0.65 or tail_sup < 0.50:
+        flags.append("variant_effect_suppression")
+    if int(np.sum(pm)) >= 10 and pos_inv > 0.60:
+        flags.append("positive_effect_blindness")
+    if int(np.sum(nm)) >= 10 and neg_inv > 0.025:
+        flags.append("negative_effect_overoptimism")
+
+    if y_std is not None:
+        sd = np.maximum(np.asarray(y_std, dtype=np.float64).ravel(), 1e-4)
+        det_auc = float(_auroc_binary(cat_mask.astype(np.float64), sd)) if (np.any(cat_mask) and not np.all(cat_mask) and np.std(sd) > 1e-8) else 0.5
+        # Pure-NumPy rank correlation for error-uncertainty
+        r_sd = np.argsort(np.argsort(sd)).astype(np.float64)
+        r_er = np.argsort(np.argsort(err)).astype(np.float64)
+        unc_rho = float(np.corrcoef(r_sd, r_er)[0, 1]) if (np.std(r_sd) > 1e-8 and np.std(r_er) > 1e-8) else 0.0
+        report["cat_detection_auroc"] = round(det_auc, 4)
+        report["unc_error_spearman"] = round(unc_rho, 4)
+        if det_auc < 0.50 or unc_rho < -0.05:
+            flags.append("ood_uncertainty_inversion")
+
+    if familiar_mask is not None:
+        fm = np.asarray(familiar_mask, dtype=bool).ravel()
+        if np.any(fm) and np.any(~fm):
+            if groups is not None:
+                g_arr = np.asarray(list(groups))
+                f_mae = float(np.mean([np.mean(err[g_arr == g]) for g in np.unique(g_arr[fm])]))
+                u_mae = float(np.mean([np.mean(err[g_arr == g]) for g in np.unique(g_arr[~fm])]))
+            else:
+                f_mae = float(np.mean(err[fm]))
+                u_mae = float(np.mean(err[~fm]))
+            gap = u_mae - f_mae
+            report["familiar_mae"] = round(f_mae, 4)
+            report["unfamiliar_mae"] = round(u_mae, 4)
+            report["familiarity_mae_gap"] = round(gap, 4)
+            if gap > 0.08:
+                flags.append("scaffold_familiarity_bias")
+
+    if train_mae is not None:
+        t_gap = test_mae - float(train_mae)
+        report["train_test_mae_gap"] = round(t_gap, 4)
+        if t_gap > 0.12:
+            flags.append("train_test_overfit_gap")
+    if val_screen_mae is not None and val_confirm_mae is not None:
+        sc_gap = float(val_confirm_mae) - float(val_screen_mae)
+        report["screen_confirm_mae_gap"] = round(sc_gap, 4)
+        if sc_gap > 0.05:
+            flags.append("adaptive_val_overfit")
+    if wt_self_preds is not None:
+        ws = np.asarray(wt_self_preds, dtype=np.float64).ravel()
+        wb = float(np.mean(np.abs(ws)))
+        report["wt_self_bias_abs"] = round(wb, 4)
+        if wb > 0.15:
+            flags.append("wt_self_mutation_bias")
+    if antisym_sum_preds is not None:
+        asum = np.asarray(antisym_sum_preds, dtype=np.float64).ravel()
+        abias = float(np.mean(asum))
+        amae = float(np.mean(np.abs(asum)))
+        report["antisymmetry_bias"] = round(abias, 4)
+        report["antisymmetry_abs_err"] = round(amae, 4)
+        if abs(abias) > 0.25:
+            flags.append("antisymmetry_violation")
+    if shuffled_context_mae is not None:
+        cdeg = (float(shuffled_context_mae) - test_mae) / max(test_mae, 1e-8)
+        report["context_shuffle_mae"] = round(float(shuffled_context_mae), 4)
+        report["context_shuffle_rel_degradation"] = round(cdeg, 4)
+        if cdeg < 0.03:
+            flags.append("context_blindness")
+
+    report["flags"] = flags
+    report["n_flags"] = len(flags)
+    report["verdict"] = "clean" if len(flags) == 0 else ("caution" if len(flags) <= 2 else "overfit_or_biased")
+    return report
 
 
 def evaluate_generator(
