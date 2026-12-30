@@ -338,3 +338,26 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `dce7844` (Upgraded `ExperimentalDirectionHead` in `san/hasa/experimental_direction.py` + `san/hasa/__init__.py` + `tests/test_experimental_direction_head.py` with: (1) baseline oblique conditioning `current_data_sources` updating initial `Σ_cur` via Sherman-Morrison before Wave 0, (2) `SpectralTargetDirection` eigendecomposition emitting BOTH lossless signed target vectors `{(q_j, λ_j)}` for agents/H-ASA and plain-English deconfounding advice for humans, (3) `angle_break_efficiency` in [0, 1] + automatic `avoid_collinear_warnings` flagging assays whose diagonal score is illusory, and (4) `estimate_empirical_projection` to estimate signed oblique loadings directly from residual matrices; re-ran `experiments/run_biophysics_experimental_plan.py` -> `results/biophysics_experimental_direction_plans.json` conditioned on MegaScale proteolysis + Domainome aPCA oblique baseline datasets; 48/48 tests green)
+
+25. `2026-12-30T14:30:00Z`
+> OK, check this advice from Astra
+>
+> Continue developing ExperimentalDirectionHead in H-ASA. Read the independent review and executable counterexamples on branch finite-self-abstraction, under benchmarks/finite_self_abstraction/direction_review.
+>
+> Mission: discover which additional information most improves our ability to achieve the scientific objective, including information that enables subsequent discoveries.
+>
+> Preserve the oblique covariance approach. Generalise beyond global information gain to objective-relevant uncertainty reduction, including complementary measurements and the future value of information.
+>
+> Distinguish assumed, estimated and experimentally demonstrated utility. Existing datasets should be genuinely evaluated where available. Resolve the empirical projection estimator’s severe high-dimensional null overfitting.
+>
+> Allow wide, narrow and adaptive acquisition strategies to compete fairly. Remove unsupported universal dominance claims. Benchmark against exact finite solutions where feasible.
+>
+> Prioritise inexpensive discovery. Treat uncertain opportunities as candidates for cheap exploration, retaining the ability to reconsider rejected directions. Require stronger independent evidence for accepting discoveries.
+>
+> Start with blinded retrospective and synthetic non-biological benchmarks. Predict acquisition value before revealing data, then measure realised improvements, missed discoveries, catastrophic errors and costs. Include complementary, redundant, misleading and null sources.
+>
+> Choose your own implementation. Preserve existing API behaviour, research history, seeds and negative results. Commit separately and report what worked, what failed and what remains unresolved. No novelty claims.
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `e35704a` (Upgraded `san/hasa/experimental_direction.py` + new `san/hasa/adaptive_acquisition.py` + `tests/test_experimental_direction_head.py`: fixed exact real-Gaussian 0.5-bit EIG scale, added goal-oriented `target_operator` `goal_d_opt`/`goal_variance_reduction` per Attia et al. Thm 3.3, added exact finite DFS solver achieving 0/400 suboptimal on `direction_review/audit.py` plus fair multi-strategy competition with identical caps & zero-cost support, replaced in-sample SVD with group-aware cross-fitted ridge + matched permutation null calibration reducing p=80 null r² from 1.0000 to 0.00078 at exact 5% nominal FPR, added epistemic `evidence_level` provenance, and built `AdaptiveExplorationController` for cheap probe -> independent confirmation -> complementary reconsideration; 50/50 tests green)
+  - `h-asa-recursive-director`: `2a1b2c5` (Added 4-scenario blinded non-biological acquisition benchmark `experiments/run_blinded_acquisition_benchmark.py` -> `results/direction_head_blinded_benchmark.json` covering contrast sensor network, zero-marginal complementary enabling `c*z`, real `load_wine` chemistry assay acquisition, and narrow-wins high-SNR regime; refreshed `results/biophysics_experimental_direction_plans.json` with exact 0.5-bit scale and explicit `assumed` forecast provenance)
