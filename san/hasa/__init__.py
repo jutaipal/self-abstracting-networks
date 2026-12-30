@@ -26,6 +26,16 @@ from .orchestrator import (
     VisionaryRedTeamWorker,
     estimate_nonlinear_residual_rbb,
 )
+from .red_plenty import (
+    RedPlentyMixResult,
+    RedPlentyPriorMixerWorker,
+    apply_kantorovich_mixer,
+    fit_kantorovich_oof_mixer,
+    kantorovich_optimal_alpha,
+    kantorovich_pareto_risk,
+    kraft_shadow_price_accept,
+    nested_macro_invariant_augment,
+)
 from .router import StrategicMetaAuditor
 from .types import (
     CandidateEvaluation,
@@ -48,13 +58,21 @@ __all__ = [
     "ParallelEKIOrthogonalityReport",
     "ParallelEKIScoutWorker",
     "PillarProposal",
+    "RedPlentyMixResult",
+    "RedPlentyPriorMixerWorker",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
     "SymmetryReformulatorWorker",
     "Tier0Gatekeeper",
     "Tier1Directive",
     "VisionaryRedTeamWorker",
+    "apply_kantorovich_mixer",
     "check_parallel_eki_orthogonality",
     "estimate_nonlinear_residual_rbb",
     "fit_convex_or_contrast_fusion",
+    "fit_kantorovich_oof_mixer",
+    "kantorovich_optimal_alpha",
+    "kantorovich_pareto_risk",
+    "kraft_shadow_price_accept",
+    "nested_macro_invariant_augment",
 ]
