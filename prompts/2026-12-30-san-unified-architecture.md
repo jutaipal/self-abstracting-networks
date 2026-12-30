@@ -10,7 +10,10 @@
     - `45abc54` (Add `san.asa`, `san.itsa`, `san.autoseed`, `san.eval` specialists, invert `priors` dep, and add interoperability + unfamiliar new-algorithm plugin tests)
     - `ba2e946` (Document `ARCHITECTURE.md`, cross-branch contracts, theory provenance, and Joint ASA research track)
     - `e3c532b` (Address independent architectural review findings: `LayerCakeAbstractor` column order, `AutoseedMotifProposer` keys, `UniversalVilleSwitch` anytime latching, `san.core` minimalism, lazy imports, and rollback parity; 58/58 tests green)
+    - `380fc07` (Sync `inference-time-self-abstraction@e1d3d0d`, 101 Lean 4 theorems, 8 ITSA tests; expose `HierarchicalTriPermissionITSA`, `discover_correlated_pair_groups`, `select_next_query_eig` under `san.itsa`)
+    - `d224ce1` (Add `autoseed_graph` v0.1.8 parity to `san.autoseed.LayerCakeAbstractor`; 62/62 tests green)
   - `main`: `dcd387a` (minimal 1-line `README.md` index update linking `ARCHITECTURE.md` and `san/` on `unified-self-abstractor-api`; code merge still awaits independent review)
+  - `jutaipal/autoseed_graph@main`: `60fd90d` (Release `v0.1.8`: Layer-Cake API parity across binary, Gaussian, and multiclass; 47/47 pytest + `check_dyadic.py` green)
 
 ## Verbatim Prompts
 
@@ -81,3 +84,33 @@
 
 4. `2026-12-30T01:31:08Z`
 > edit main where relavant, but minimally
+
+5. `2026-12-30T01:33:51Z`
+> OK, can you provide short report of what you did
+
+6. `2026-12-30T01:47:36Z`
+> OK, another thread suggests that
+> What Is Not Yet in unified-self-abstractor-api
+> Our brand-new Turn 23 work (inference-time-self-abstraction@e1d3d0d):
+> hierarchical_tri_permission_itsa.py (HierarchicalTriPermissionITSA, OrthogonalPairGroup, discover_correlated_pair_groups, HierarchicalDormantTree, select_next_query_eig) is not yet exposed under san.itsa.
+> ARCHITECTURE.md and san/itsa/dynamic.py still cite the c78a22a1 / 87 Lean 4 theorem snapshot rather than e1d3d0d / 101 Lean 4 theorems (and inference_self_abstraction/test_itsa.py on the API branch has the prior 5 tests vs our 8).
+> Not yet merged to main: san/ lives strictly on unified-self-abstractor-api (intentionally held for independent review before merging to main, per ARCHITECTURE.md).
+> By design, not bundled: meta-self-abstractor (A7/A8 FQW) and flagship DNA models remain separate consumers of san.core/san.eval rather than inside san/.
+>
+> Would you like me to wrap and expose HierarchicalTriPermissionITSA (plus discover_correlated_pair_groups and select_next_query_eig) in san.itsa on unified-self-abstractor-api — or leave san.itsa as-is until the hierarchical Simpson's cancellation / active-EIG boundaries are refined?
+>
+> and another (check if current)
+>
+> Consolidate API parity across layer_cake_fit_binary, layer_cake_fit_gaussian, and layer_cake_fit_multiclass in jutaipal/autoseed_graph (autoseed_graph/layer_cake.py, autoseed_graph/__init__.py, tests/test_layer_cake.py, README.md) and prepare a clean v0.1.8 bump. Please do not edit autoseed_graph/hierarchical_pwm.py or benchmarks/ (another thread is working on real DNA PWM + Level-3 composition there).
+>
+> Specific items:
+>
+> Add confounder_cols parity to layer_cake_fit_gaussian (both forward and backtrack=True / propose_representations=True): lock protected confounders into Layer 0 with near-zero L2 (1e-4 floor so they absorb single-class/domain confounding cleanly), never evict them during backward drop-one or hypersphere compression, return confounder_ids and discovered_ids, and expose predict(F_new, include_confounders=True|False) matching layer_cake_fit_binary.
+> Add propose_representations=True parity to layer_cake_fit_binary (unsupervised Marchenko-Pastur spiked-PC basis + unified spectral residual-Hessian calibrated by exact joint union-max permutation and gated by Val/LOO MDL, matching Gaussian layer_cake_fit_gaussian), keeping allow_interactions=True backward-compatible.
+> Keep all FWER/audit invariants green: verify pure-null FWER on binary + Gaussian for backtrack=True, propose_representations=True, and soft_floor=True (both holdout and small-
+> 𝑁
+> N LOO), plus multi-group consolidation.
+> Run the full test suite (pytest -q tests/ and tests/check_dyadic.py), bump __version__ to "0.1.8" in autoseed_graph/__init__.py and pyproject.toml, update CHANGES.md / README.md, and commit + push to main.
+
+7. `2026-12-30T01:49:01Z`
+> do both please, give appendix report to Astra with the changes
