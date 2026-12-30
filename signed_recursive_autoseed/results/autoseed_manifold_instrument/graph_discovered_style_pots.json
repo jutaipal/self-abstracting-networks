@@ -1,0 +1,325 @@
+{
+  "n_songs": 247,
+  "k_nn": 10,
+  "graph_modularity_Q": 0.501,
+  "pots": [
+    {
+      "pot_id": "G1",
+      "cluster_idx": 2,
+      "name": "Rock \u00d7 Reggae",
+      "sub": "Clapton, Bob Marley (n=41)",
+      "n_songs": 41,
+      "dominant_group": "PopRock",
+      "group_purity": 0.439,
+      "top_groups": {
+        "PopRock": 18,
+        "ReggaeBlues": 17,
+        "ArcadeVGM": 5
+      },
+      "top_artists": [
+        "Clapton",
+        "Bob Marley"
+      ],
+      "centroid_exemplar": "Clapton \u2014 clapton-blue-eyes-blue-k-mid.mid",
+      "real_top_3mers": [
+        [
+          -12,
+          12,
+          -2
+        ],
+        [
+          2,
+          -12,
+          12
+        ],
+        [
+          -2,
+          -12,
+          12
+        ],
+        [
+          -12,
+          12,
+          2
+        ]
+      ],
+      "voice": "moog",
+      "profile": {
+        "hook_conc": 0.158,
+        "rep_rate": 0.116,
+        "breath_ratio": 0.136,
+        "offbeat_rate": 0.336,
+        "stepwise_rate": 0.176,
+        "wide_leap_rate": 0.588,
+        "density_nps": 0.349,
+        "chromatic_rate": 0.057,
+        "median_midi": 69
+      }
+    },
+    {
+      "pot_id": "G2",
+      "cluster_idx": 5,
+      "name": "Gilmour / Rhoads",
+      "sub": "Closest: Gilmour (n=41)",
+      "n_songs": 41,
+      "dominant_group": "MetalShred",
+      "group_purity": 0.317,
+      "top_groups": {
+        "MetalShred": 13,
+        "PopRock": 10,
+        "ReggaeBlues": 8
+      },
+      "top_artists": [
+        "Rhoads",
+        "Beethoven"
+      ],
+      "centroid_exemplar": "Gilmour \u2014 p-floyd-the-final-cut-mid.mid",
+      "real_top_3mers": [
+        [
+          -5,
+          5,
+          -5
+        ],
+        [
+          -12,
+          12,
+          3
+        ],
+        [
+          -7,
+          -12,
+          12
+        ],
+        [
+          5,
+          -5,
+          5
+        ]
+      ],
+      "voice": "blues",
+      "profile": {
+        "hook_conc": 0.159,
+        "rep_rate": 0.148,
+        "breath_ratio": 0.148,
+        "offbeat_rate": 0.344,
+        "stepwise_rate": 0.208,
+        "wide_leap_rate": 0.486,
+        "density_nps": 0.205,
+        "chromatic_rate": 0.07,
+        "median_midi": 64
+      }
+    },
+    {
+      "pot_id": "G3",
+      "cluster_idx": 4,
+      "name": "Metal / Shred",
+      "sub": "Nightwish, Page (n=33)",
+      "n_songs": 33,
+      "dominant_group": "MetalShred",
+      "group_purity": 0.606,
+      "top_groups": {
+        "MetalShred": 20,
+        "PopRock": 7,
+        "ArcadeVGM": 4
+      },
+      "top_artists": [
+        "Nightwish",
+        "Page"
+      ],
+      "centroid_exemplar": "Laiho/COB \u2014 children-of-bodom-downfall-mid.mid",
+      "real_top_3mers": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -2
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "voice": "blues",
+      "profile": {
+        "hook_conc": 0.391,
+        "rep_rate": 0.495,
+        "breath_ratio": 0.237,
+        "offbeat_rate": 0.308,
+        "stepwise_rate": 0.194,
+        "wide_leap_rate": 0.225,
+        "density_nps": 0.213,
+        "chromatic_rate": 0.075,
+        "median_midi": 60
+      }
+    },
+    {
+      "pot_id": "G4",
+      "cluster_idx": 0,
+      "name": "Arcade \u00d7 Rock",
+      "sub": "Mana, Super Mario (n=39)",
+      "n_songs": 39,
+      "dominant_group": "ArcadeVGM",
+      "group_purity": 0.462,
+      "top_groups": {
+        "ArcadeVGM": 18,
+        "PopRock": 8,
+        "Classical": 5
+      },
+      "top_artists": [
+        "Mana",
+        "Super Mario"
+      ],
+      "centroid_exemplar": "Super Mario \u2014 Super Mario_NES_Super Mario Bros_Main Theme.mid",
+      "real_top_3mers": [
+        [
+          -2,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          2
+        ],
+        [
+          -3,
+          3,
+          -3
+        ]
+      ],
+      "voice": "sid",
+      "profile": {
+        "hook_conc": 0.187,
+        "rep_rate": 0.153,
+        "breath_ratio": 0.2,
+        "offbeat_rate": 0.321,
+        "stepwise_rate": 0.387,
+        "wide_leap_rate": 0.263,
+        "density_nps": 0.205,
+        "chromatic_rate": 0.158,
+        "median_midi": 71
+      }
+    },
+    {
+      "pot_id": "G5",
+      "cluster_idx": 1,
+      "name": "Final Fantasy / Beethoven",
+      "sub": "Closest: Final Fantasy (n=56)",
+      "n_songs": 56,
+      "dominant_group": "Classical",
+      "group_purity": 0.375,
+      "top_groups": {
+        "Classical": 21,
+        "ArcadeVGM": 13,
+        "MetalShred": 11
+      },
+      "top_artists": [
+        "Beethoven",
+        "Final Fantasy"
+      ],
+      "centroid_exemplar": "Final Fantasy \u2014 Final Fantasy_PS1_Final Fantasy VII_Jenova Absolute.mid",
+      "real_top_3mers": [
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "voice": "piano",
+      "profile": {
+        "hook_conc": 0.131,
+        "rep_rate": 0.148,
+        "breath_ratio": 0.285,
+        "offbeat_rate": 0.279,
+        "stepwise_rate": 0.405,
+        "wide_leap_rate": 0.273,
+        "density_nps": 0.151,
+        "chromatic_rate": 0.188,
+        "median_midi": 70
+      }
+    },
+    {
+      "pot_id": "G6",
+      "cluster_idx": 3,
+      "name": "Classical",
+      "sub": "Beethoven, Mozart (n=37)",
+      "n_songs": 37,
+      "dominant_group": "Classical",
+      "group_purity": 0.649,
+      "top_groups": {
+        "Classical": 24,
+        "ArcadeVGM": 9,
+        "ReggaeBlues": 2
+      },
+      "top_artists": [
+        "Beethoven",
+        "Mozart"
+      ],
+      "centroid_exemplar": "Mozart \u2014 K331-1.notes.tsv",
+      "real_top_3mers": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -1
+        ],
+        [
+          -2,
+          -1,
+          -2
+        ]
+      ],
+      "voice": "harp",
+      "profile": {
+        "hook_conc": 0.109,
+        "rep_rate": 0.105,
+        "breath_ratio": 0.244,
+        "offbeat_rate": 0.289,
+        "stepwise_rate": 0.432,
+        "wide_leap_rate": 0.264,
+        "density_nps": 0.336,
+        "chromatic_rate": 0.243,
+        "median_midi": 74
+      }
+    }
+  ]
+}
