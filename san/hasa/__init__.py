@@ -11,6 +11,11 @@ self-abstraction loop (`SANSession`)**:
 """
 from __future__ import annotations
 
+from .adaptive_acquisition import (
+    AdaptiveAcquisitionTrace,
+    AdaptiveExplorationController,
+    SourceAcquisitionRecord,
+)
 from .director import (
     DIRECTOR_ACTION_SPACE,
     DIRECTOR_FEATURE_NAMES,
@@ -22,14 +27,18 @@ from .director import (
     extract_director_features,
 )
 from .experimental_direction import (
+    EVIDENCE_LEVELS,
+    LATENT_FAILURE_AXES,
     DataTypeSpec,
     DataTypeUtilityScore,
+    EmpiricalProjectionReport,
     ExperimentalAllocation,
     ExperimentalDirectionHead,
     ExperimentalPlan,
     ModelDiagnosticsForExperiment,
     SpectralTargetDirection,
     estimate_empirical_projection,
+    estimate_empirical_projection_detailed,
 )
 from .gates import (
     Tier0Gatekeeper,
@@ -73,6 +82,8 @@ from .types import (
 )
 
 __all__ = [
+    "AdaptiveAcquisitionTrace",
+    "AdaptiveExplorationController",
     "CandidateEvaluation",
     "CrystalFluidConsolidator",
     "DEFAULT_ACTION_COSTS",
@@ -85,6 +96,8 @@ __all__ = [
     "DirectorActionRule",
     "DirectorCritic",
     "DirectorCriticReport",
+    "EVIDENCE_LEVELS",
+    "EmpiricalProjectionReport",
     "EpisodeOutcome",
     "ExperimentalAllocation",
     "ExperimentalDirectionHead",
@@ -93,6 +106,7 @@ __all__ = [
     "FormulationSpecialist",
     "HASAOrchestrator",
     "HASARunReport",
+    "LATENT_FAILURE_AXES",
     "MatchedDecoyRepresentationSpecialist",
     "MissionExperience",
     "MissionSpec",
@@ -103,6 +117,7 @@ __all__ = [
     "ParetoPortfolio",
     "PillarProposal",
     "SelfAbstractingDirector",
+    "SourceAcquisitionRecord",
     "SpecialistFeedback",
     "SpectralTargetDirection",
     "StrategicMetaAuditor",
@@ -115,6 +130,7 @@ __all__ = [
     "check_parallel_eki_orthogonality",
     "collect_director_training_experience",
     "estimate_empirical_projection",
+    "estimate_empirical_projection_detailed",
     "estimate_nonlinear_residual_rbb",
     "extract_director_features",
     "fit_convex_or_contrast_fusion",
