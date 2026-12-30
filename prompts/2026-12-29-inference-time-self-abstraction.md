@@ -99,3 +99,14 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `inference-time-self-abstraction`: `7a2b1a2` (Closed theoretical Walls 2, 5 & 6 with 16 new Lean 4.37.1 theorems in `proofs/RegimeAndSingularPhaseTheory.lean` [75 total across 4 files, zero sorry, zero warnings, standard axioms only], `benchmark_wall2_regime_then_sparse.py` [Universal Mixture Ville E-Process on real Mozart/Haydn 124 untouched movements + real Domainome PF00046/PF00096: 1.0% null FWER & 0.0000 null drift vs 9.0% old hybrid & TTT's -0.0095/+0.0200b penalties; beats TTT on rare_RMSE on both Domainome families; quantifies exact Shannon-Ville horizon on short movements], `benchmark_wall6_spectral_rlct.py` [Wall 6A spectral d_eff lifts high-corr/real-K562 phase agreement 79.2%->95.8% with real K562 d_eff=41.4/64; Wall 6B singular low-rank U*V^T WBIC recovers hat_RLCT=11.82 vs exact 11.0 & naive BIC 16.0, doubling phase accuracy 44.4%->88.9%; Wall 5 covering-net Kraft +8pp weak power at 0.5%-1.0% 200-null FWER], visually verified 300-DPI figure `figures/theoretical_walls_2_5_6.png`, `THEORETICAL_WALLS_2_5_6_REPORT.md`, and updated `OPEN_WALLS.md`)
   - `main`: `e78edeb` (synced `README.md` with 75 Lean 4 theorems and Walls 2, 5 & 6 resolution)
+
+19. `2026-12-29T23:56:54Z`
+> can you review, should we consolidate, or more forward? look also what others have achieved
+
+20. `2026-12-30T00:13:03Z`
+> OK do B, but careful not to break things. check first that others are not in process and will write
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `55d20b6` (Added `self_abstractor_theory_primitives.py` consolidating `conformal_hypersphere_denoise` [from `music-kolmogorov-wormhole` Part 9], `UniversalVilleSwitch` [Wall 2], `SpectralRLCTPhaseSwitch` [Wall 6], and `CoveringNetKraftGate` [Wall 5], re-exported cleanly in `self_abstractor_api.py`; `16/16` pytest passing including `test_bit_for_bit_default_invariance`)
+  - `inference-time-self-abstraction`: `5d2c6ff` (Option B Flagship Real Human Genomics Consolidation: `benchmark_flagship_human_consolidation.py`, `plot_flagship_human_consolidation.py`, visually verified 300-DPI `figures/flagship_human_consolidation.png`, `FLAGSHIP_HUMAN_CONSOLIDATION_REPORT.md`, and `CROSS_BRANCH_SYNTHESIS_AND_AUDIT.md`; de novo `FluidWormhole_PureCrystal` [2,594 params, 28.3x < CNN, zero known PWMs] hits K562 R2=0.4253 [94.2% of 73k CNN 0.4515] while beating CNN on all 15,341 Kircher 2019 CAGI5 SNVs: K562 r=0.2789 vs 0.2167 [p=8.57e-10, rho=0.2238 vs 0.1753] and HepG2 r=0.2356 vs 0.1868, cuts neutral flank clutter -19.4%, 0/5 permuted-null FWER; honestly records negative blind L1-soft Hypersphere shrinkage on correlated continuous Ridge weights and K562-only cross-cell motif limits)
+  - `main`: `4efe5b9` (additively appended 4 verified rows to `LEADERBOARD.tsv` and updated `README.md` with Option B flagship results & 16/16 Unified API primitives)
