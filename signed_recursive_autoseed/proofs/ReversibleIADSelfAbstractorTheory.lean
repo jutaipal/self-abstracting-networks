@@ -1,10 +1,10 @@
 /-
-Formal Properties of the General Reversible Soviet Self-Abstractor
+Formal Properties of the General Kantorovich-Novozhilov Reversible Self-Abstractor
 (`ReversibleIADSelfAbstractorTheory.lean`)
 ==================================================================
 Explicitly separates **Assumptions** from **Conclusions** for the actual
-`ReversibleSovietSelfAbstractor` implemented in `reversible_soviet_self_abstractor.py`
-and `san.hasa.soviet_planning`:
+`KantorovichNovozhilovAbstractor` implemented in `kantorovich_novozhilov_abstractor.py`
+and `san.hasa.kantorovich_novozhilov`:
 
   1. `reversible_split_beats_stale_aggregate`:
      Under regime drift where a previously valid shared aggregate develops bias `b2_drift`

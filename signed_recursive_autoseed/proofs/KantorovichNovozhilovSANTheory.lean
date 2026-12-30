@@ -1,6 +1,6 @@
 /-
-Soviet Mathematical Economics & Optimal Planning Theory for Self-Abstracting Networks
-(`SovietOptimalPlanningSANTheory.lean`)
+Kantorovich-Novozhilov Optimal Planning Theory for Self-Abstracting Networks
+(`KantorovichNovozhilovSANTheory.lean`)
 =====================================================================================
 Formalizes 4 core mathematical laws from the Russian optimal-planning school
 (Л. В. Канторович, В. В. Новожилов, Л. М. Дудкин & Э. Б. Ершов, Е. Г. Гольштейн & Н. В. Третьяков)
@@ -24,7 +24,7 @@ directly governing Self-Abstracting Networks (SAN / H-ASA):
 Compiled in Lean 4.16.0, zero `sorry`, ZERO axioms (`does not depend on any axioms`).
 -/
 
-namespace SovietOptimalPlanningSAN
+namespace KantorovichNovozhilovSAN
 
 /-- Minimal exact ordered-ring axioms (satisfied by `ℝ`, `ℚ`, etc.) for zero-axiom kernel proofs. -/
 class OrderedRing (R : Type) where
@@ -139,4 +139,4 @@ theorem kantorovich_rental_slot_replacement
 #print axioms golshtein_tretyakov_proximal_stability
 #print axioms kantorovich_rental_slot_replacement
 
-end SovietOptimalPlanningSAN
+end KantorovichNovozhilovSAN

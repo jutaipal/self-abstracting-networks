@@ -1,6 +1,6 @@
-# Reading Kantorovich & the Soviet Mathematical Economics School (ЦЭМИ / СОФЭ / Новосибирск / Киев) for Self-Abstracting Networks
+# Reading Kantorovich & the Kantorovich-Novozhilov Mathematical Economics School (ЦЭМИ / СОФЭ / Новосибирск / Киев) for Self-Abstracting Networks
 
-A primary-literature synthesis (Russian & English) connecting the classical Soviet optimal-planning school (**Канторович, Новожилов, Немчинов, Лурье, Дудкин, Ершов, Вахутинский, Пугачёв, Гольштейн, Третьяков, Волконский, Макаров, Рубинов, Глушков**) directly to the architecture and next algorithmic leaps of **Self-Abstracting Networks (SAN / H-ASA)**.
+A primary-literature synthesis (Russian & English) connecting the classical Kantorovich-Novozhilov optimal-planning school (**Канторович, Новожилов, Немчинов, Лурье, Дудкин, Ершов, Вахутинский, Пугачёв, Гольштейн, Третьяков, Волконский, Макаров, Рубинов, Глушков**) directly to the architecture and next algorithmic leaps of **Self-Abstracting Networks (SAN / H-ASA)**.
 
 ---
 
