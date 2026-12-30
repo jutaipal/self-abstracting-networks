@@ -1,0 +1,97 @@
+{
+  "runtime_sec": 14.0,
+  "v2_t4_cutouts": {
+    "mid_band_min_rel_db": -43.1,
+    "mid_band_cutout_frames": 90
+  },
+  "tracks": {
+    "02_v3_NON_NESTED_digdug_pump_monster_on_sisters_goth.wav": {
+      "mp3": "02_v3_NON_NESTED_digdug_pump_monster_on_sisters_goth.mp3",
+      "audio": {
+        "duration_sec": 32.68,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -17.32,
+        "crest_db": 16.32,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0,
+        "guest_pump_monster_events": 12
+      },
+      "acoustic": {
+        "centroid_mean_hz": 634.9,
+        "centroid_jitter_hz": 328.3,
+        "centroid_p95_p05_jump_hz": 995.9,
+        "upper_mid_harshness_ratio": 0.0695,
+        "mod_50hz_sideband_index": 0.0512,
+        "spectral_flux_mean": 0.4385,
+        "stereo_lr_corr": 0.892
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -17.7,
+        "mid_band_cutout_frames": 24
+      },
+      "novozhilov_c_fb": 0.526
+    },
+    "03_v3_NESTED_c64_digdug_cadence_pockets_in_debussy.wav": {
+      "mp3": "03_v3_NESTED_c64_digdug_cadence_pockets_in_debussy.mp3",
+      "audio": {
+        "duration_sec": 35.49,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -18.16,
+        "crest_db": 17.15,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 487.0,
+        "centroid_jitter_hz": 172.5,
+        "centroid_p95_p05_jump_hz": 522.3,
+        "upper_mid_harshness_ratio": 0.0069,
+        "mod_50hz_sideband_index": 0.0417,
+        "spectral_flux_mean": 0.2591,
+        "stereo_lr_corr": 0.925
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -15.1,
+        "mid_band_cutout_frames": 1
+      },
+      "novozhilov_c_fb": 0.262
+    },
+    "04_v3_OVERLAPPING_seamless_bach_x_santana_reggae.wav": {
+      "mp3": "04_v3_OVERLAPPING_seamless_bach_x_santana_reggae.mp3",
+      "audio": {
+        "duration_sec": 38.85,
+        "peak_dbfs": -1.0,
+        "rms_dbfs": -15.62,
+        "crest_db": 14.62,
+        "clipped_samples": 0
+      },
+      "symbolic": {
+        "chord_scale_clash_rate": 0.0,
+        "vertical_dissonance_rate": 0.0,
+        "lead_attack_collision_rate": 0.0
+      },
+      "acoustic": {
+        "centroid_mean_hz": 411.1,
+        "centroid_jitter_hz": 93.7,
+        "centroid_p95_p05_jump_hz": 291.7,
+        "upper_mid_harshness_ratio": 0.0189,
+        "mod_50hz_sideband_index": 0.0796,
+        "spectral_flux_mean": 0.203,
+        "stereo_lr_corr": 0.972
+      },
+      "cutouts": {
+        "mid_band_min_rel_db": -4.0,
+        "mid_band_cutout_frames": 0
+      },
+      "novozhilov_c_fb": 0.408
+    }
+  }
+}

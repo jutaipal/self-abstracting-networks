@@ -1,0 +1,26 @@
+{
+  "runtime_sec": 11.2,
+  "regime_A_siblings_plus_trap": {
+    "worst_ctx_auc_local": 0.7214,
+    "worst_ctx_auc_global_static": 0.4512,
+    "worst_ctx_auc_reversible_soviet": 0.749,
+    "exact_trap_splits": "6/6"
+  },
+  "regime_B_complementary_uncertain_sign": {
+    "auc_sign_locked": 0.7629,
+    "auc_reversible_soviet_twosided": 0.9113,
+    "both_complements_recovered": "6/6"
+  },
+  "regime_C_drift_reversible_revision": {
+    "auc_static_stale": 0.2325,
+    "auc_reversible_revised": 0.9047,
+    "revisions_triggered": "6/6"
+  },
+  "regime_D_scarce_capacity_rental": {
+    "auc_kmax2": 0.9294,
+    "exact_top2_hits": "6/6"
+  },
+  "regime_E_pure_null_fwer": {
+    "spurious_features_out_of_12_null_contexts": 0
+  }
+}
