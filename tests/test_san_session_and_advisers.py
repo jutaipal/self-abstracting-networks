@@ -461,3 +461,210 @@ def test_val_groups_isolation_and_asymmetric_hinge_features(tmp_path):
     assert "stalled" in ctx and "active_feature_indices" in ctx and "last_advice_rejected" in ctx
 
 
+def test_san_session_binary_01_targets_do_not_crash(tmp_path: Path):
+    """BUG-001 regression: binary {0, 1} full lifecycle (step, run, predict, evaluate_test, save/load)
+    with calibrated probabilities strictly in (0, 1) and 0 false discoveries on permuted binary null."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(202601)
+    n_tr, n_va, n_te, d = 400, 240, 200, 10
+    X = rng.normal(0.0, 1.0, size=(n_tr + n_va + n_te, d))
+    logits = 2.4 * X[:, 0] + 2.0 * X[:, 1] - 0.3
+    probs_true = 1.0 / (1.0 + np.exp(-logits))
+    y = (rng.uniform(0.0, 1.0, size=len(X)) < probs_true).astype(np.float64)
+
+    X_tr, y_tr = X[:n_tr], y[:n_tr]
+    X_va, y_va = X[n_tr : n_tr + n_va], y[n_tr : n_tr + n_va]
+    X_te, y_te = X[n_tr + n_va :], y[n_tr + n_va :]
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        budget=SessionBudget(max_rounds=8),
+        seed=42,
+    )
+    assert sess.task == "binary"
+    rep1 = sess.step()
+    assert rep1.val_metrics["task"] == "binary"
+    assert "auroc" in rep1.val_metrics and "bce_bits" in rep1.val_metrics
+
+    sess.run()
+    pred_te = sess.predict(X_te)
+    assert pred_te.probs is not None
+    assert float(np.min(pred_te.probs)) >= 1e-6 - 1e-12
+    assert float(np.max(pred_te.probs)) <= 1.0 - 1e-6 + 1e-12
+    assert np.allclose(pred_te.mean, pred_te.probs, atol=1e-12)
+
+    ev_te = sess.evaluate_test(X_te, y_te)
+    assert ev_te["task"] == "binary"
+    assert ev_te["auroc"] > 0.90
+    assert ev_te["accuracy"] > 0.80
+    assert len(sess.active_features) >= 2
+
+    # Save/load round-trip preserves binary task and exact probabilities
+    save_path = tmp_path / "binary_session.json"
+    sess.save(save_path)
+    loaded = SANSession.load(save_path, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va)
+    assert loaded.task == "binary"
+    assert np.allclose(loaded.predict(X_te).probs, pred_te.probs, atol=1e-12)
+    assert loaded.evaluate_test(X_te, y_te)["auroc"] == pytest.approx(ev_te["auroc"], abs=1e-12)
+
+    # Permuted binary null -> 0 false discoveries!
+    rng_null = np.random.default_rng(777)
+    sess_null = SANSession(
+        X_tr, rng_null.permutation(y_tr), X_va, rng_null.permutation(y_va),
+        budget=SessionBudget(max_rounds=8),
+        seed=42,
+    )
+    sess_null.run()
+    assert len(sess_null.active_features) == 0
+
+
+def test_san_session_autonomous_even_quadratic_bug002():
+    """BUG-002 regression (b): pure even quadratic y = -x0^2 - x1^2 + eps (prior=None, ID R^2 > 0.90)."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(202602)
+    n_tr, n_va, n_te, d = 400, 300, 200, 8
+    X = rng.uniform(-2.0, 2.0, size=(n_tr + n_va + n_te, d))
+    y = -(X[:, 0] ** 2 + X[:, 1] ** 2) + rng.normal(0.0, 0.05, size=len(X))
+
+    sess = SANSession(
+        X[:n_tr], y[:n_tr], X[n_tr : n_tr + n_va], y[n_tr : n_tr + n_va],
+        prior=None,
+        budget=SessionBudget(max_rounds=10),
+        seed=42,
+    )
+    sess.run()
+    fids = {sp.feature_id for sp in sess.active_features}
+    assert "square_0" in fids and "square_1" in fids
+    ev = sess.evaluate_test(X[n_tr + n_va :], y[n_tr + n_va :])
+    assert ev["r2"] > 0.90
+
+
+def test_san_session_autonomous_relational_abs_diff_bug002():
+    """BUG-002 regression (c): pure relational distance y = |x0 - x1| + eps (prior=None, ID R^2 > 0.90)."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(202603)
+    n_tr, n_va, n_te, d = 400, 300, 200, 8
+    X = rng.uniform(-2.0, 2.0, size=(n_tr + n_va + n_te, d))
+    y = np.abs(X[:, 0] - X[:, 1]) + rng.normal(0.0, 0.05, size=len(X))
+
+    # Works both with explicit interaction_order=2 AND default zero-config strategy!
+    for strat in ({"interaction_order": 2}, None):
+        sess = SANSession(
+            X[:n_tr], y[:n_tr], X[n_tr : n_tr + n_va], y[n_tr : n_tr + n_va],
+            prior=None,
+            strategy=strat,
+            budget=SessionBudget(max_rounds=10),
+            seed=42,
+        )
+        sess.run()
+        fids = {sp.feature_id for sp in sess.active_features}
+        assert "abs_diff_0_1" in fids
+        ev = sess.evaluate_test(X[n_tr + n_va :], y[n_tr + n_va :])
+        assert ev["r2"] > 0.90
+
+
+def test_san_session_autonomous_hinge_and_abs_bug003():
+    """BUG-003 regression (d): continuous regime-break knee y = 0.5*x + 0.5*max(0, x) + eps
+    and strong-field symmetry y = -|x0| + eps achieve ID & OOD R^2 > 0.92, and both
+    'abs' and 'hinge_pos' pass validate_advice_safety."""
+    from san.advisers import Advice, AdviceAction, validate_advice_safety
+    from san.session import SANSession, SessionBudget
+
+    # Declarative safety validator accepts valid abs & hinge_pos and rejects invalid params
+    ok_abs, _ = validate_advice_safety(
+        Advice(
+            adviser_name="tester", adviser_kind="algorithmic", category="invent_representation",
+            actions=[AdviceAction(action_type="propose_feature", params={"kind": "abs", "indices": [0]})],
+        ),
+        n_features=6,
+    )
+    ok_hinge, _ = validate_advice_safety(
+        Advice(
+            adviser_name="tester", adviser_kind="algorithmic", category="invent_representation",
+            actions=[AdviceAction(action_type="propose_feature", params={"kind": "hinge_pos", "indices": [0], "params": {"knot": -10.0}})],
+        ),
+        n_features=6,
+    )
+    bad_hinge, _ = validate_advice_safety(
+        Advice(
+            adviser_name="tester", adviser_kind="algorithmic", category="invent_representation",
+            actions=[AdviceAction(action_type="propose_feature", params={"kind": "hinge_pos", "indices": [0, 1]})],
+        ),
+        n_features=6,
+    )
+    assert ok_abs is True and ok_hinge is True and bad_hinge is False
+
+    rng = np.random.default_rng(202604)
+    n_tr, n_va, n_te, d = 400, 300, 200, 6
+    X_id = rng.uniform(-3.0, 3.0, size=(n_tr + n_va + n_te, d))
+    # OOD spans wider range [-8, -3] U [3, 8] where quadratic would explode!
+    X_ood = rng.uniform(-3.0, 3.0, size=(200, d))
+    X_ood[:, 0] = np.concatenate([rng.uniform(-8.0, -3.5, size=100), rng.uniform(3.5, 8.0, size=100)])
+
+    # 1. Continuous scale-break knee: y = 0.5*x0 + 0.5*max(0, x0) + eps
+    y_knee_id = 0.5 * X_id[:, 0] + 0.5 * np.maximum(0.0, X_id[:, 0]) + rng.normal(0.0, 0.04, size=len(X_id))
+    y_knee_ood = 0.5 * X_ood[:, 0] + 0.5 * np.maximum(0.0, X_ood[:, 0])
+    sess_k = SANSession(
+        X_id[:n_tr], y_knee_id[:n_tr], X_id[n_tr : n_tr + n_va], y_knee_id[n_tr : n_tr + n_va],
+        prior=None, budget=SessionBudget(max_rounds=10), seed=42,
+    )
+    sess_k.run()
+    assert sess_k.evaluate_test(X_id[n_tr + n_va :], y_knee_id[n_tr + n_va :])["r2"] > 0.92
+    assert sess_k.evaluate_test(X_ood, y_knee_ood)["r2"] > 0.92
+
+    # 2. Piecewise-linear strong-field symmetry: y = -|x0| + eps
+    y_abs_id = -np.abs(X_id[:, 0]) + rng.normal(0.0, 0.04, size=len(X_id))
+    y_abs_ood = -np.abs(X_ood[:, 0])
+    sess_a = SANSession(
+        X_id[:n_tr], y_abs_id[:n_tr], X_id[n_tr : n_tr + n_va], y_abs_id[n_tr : n_tr + n_va],
+        prior=None, budget=SessionBudget(max_rounds=10), seed=42,
+    )
+    sess_a.run()
+    assert sess_a.evaluate_test(X_id[n_tr + n_va :], y_abs_id[n_tr + n_va :])["r2"] > 0.92
+    assert sess_a.evaluate_test(X_ood, y_abs_ood)["r2"] > 0.92
+
+
+def test_san_session_10_seed_null_fwer_regression_and_binary():
+    """Required FWER audit (e): 10-seed pure-null FWER <= 5% (target 0/10) for regression and binary."""
+    from san.session import SANSession, SessionBudget
+
+    reg_false = 0
+    bin_false = 0
+    for seed in range(10):
+        rng = np.random.default_rng(9000 + seed)
+        X = rng.normal(0.0, 1.0, size=(500, 10))
+        y_reg = rng.normal(0.0, 1.0, size=500)
+        y_bin = rng.integers(0, 2, size=500).astype(np.float64)
+
+        s_reg = SANSession(
+            X[:300], y_reg[:300], X[300:], y_reg[300:],
+            prior=None,
+            strategy={"interaction_order": 2, "max_candidates": 48},
+            budget=SessionBudget(max_rounds=8),
+            kraft_alpha=0.05,
+            seed=seed,
+        )
+        s_reg.run()
+        if len(s_reg.active_features) > 0:
+            reg_false += 1
+
+        s_bin = SANSession(
+            X[:300], y_bin[:300], X[300:], y_bin[300:],
+            prior=None,
+            strategy={"interaction_order": 2, "max_candidates": 48},
+            budget=SessionBudget(max_rounds=8),
+            kraft_alpha=0.05,
+            seed=seed,
+        )
+        s_bin.run()
+        if len(s_bin.active_features) > 0:
+            bin_false += 1
+
+    assert reg_false == 0, f"Regression null FWER={reg_false}/10 exceeded 0/10"
+    assert bin_false == 0, f"Binary null FWER={bin_false}/10 exceeded 0/10"
+
+
+

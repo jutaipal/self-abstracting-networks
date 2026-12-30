@@ -65,7 +65,9 @@ VALID_FEATURE_KINDS = frozenset({
     "xor2",
     "xor3",
     "square",
+    "abs",
     "threshold",
+    "hinge_pos",
     "eki_product",
     "pos_part_prod",
     "neg_part_prod",
@@ -353,8 +355,19 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                 return False, f"action[{idx}] kind={kind!r} requires exactly 2 indices"
             if kind == "xor3" and len(indices) != 3:
                 return False, f"action[{idx}] kind='xor3' requires exactly 3 indices"
-            if kind in ("linear", "square", "threshold") and len(indices) != 1:
+            if kind in ("linear", "square", "abs", "threshold", "hinge_pos") and len(indices) != 1:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 1 index"
+            if kind == "hinge_pos":
+                f_params = act.params.get("params")
+                if f_params is not None:
+                    if not isinstance(f_params, dict):
+                        return False, f"action[{idx}] kind='hinge_pos' params must be a dict"
+                    if "knot" in f_params:
+                        knot_v = f_params["knot"]
+                        if isinstance(knot_v, bool) or not isinstance(knot_v, (int, float)):
+                            return False, f"action[{idx}] hinge_pos 'knot' must be a finite number"
+                        if not (float("-inf") < float(knot_v) < float("inf")):
+                            return False, f"action[{idx}] hinge_pos 'knot' must be finite"
 
     return True, "ok"
 
