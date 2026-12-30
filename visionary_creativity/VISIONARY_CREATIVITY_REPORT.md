@@ -429,3 +429,16 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
 
 
 
+
+---
+
+## Stage 27: `san.visionary` Subtractive / Stereotypic / Nested API Options & Blind Visionary Quiz V4 (`3 Visions : 1 Stock`, `Y01–Y16`)
+
+- **Production API Update (`san-unified-api`, branch `h-asa-recursive-director`, commit `2c47a67`):**
+  - Added pure-NumPy, zero-Torch/SciPy `san/visionary/operators.py` exporting `SubtractiveVisionOperator`, `StereotypicVisionOperator`, `NestedMacroInvariantOperator`, and `VALID_VISION_MODES = ("expansive", "subtractive", "stereotypic", "nested")`.
+  - Wired `vision_mode`, `keep_k`, `sharpen_alpha`, `macro_dims`, `z_micro_source`, `Z_clutter`, and `Z_clean` into `VisionaryEscapeSolver` and `VisionaryDirectionProposer` (`expansive` default 100% backward-compatible; all 3 new modes gated by the Kraft `VisionaryDestructor` and Theorem-3 bit-for-bit macro lock in `nested` mode).
+  - Verified `56/56` tests green (including `16/16` in `tests/test_visionary_escape.py` and zero-Torch import isolation).
+- **Blind Visionary Test V4 (`3 Visions : 1 Stock Type`, `Y01–Y16` — Zero Spoilers):**
+  - **Code & Quiz:** [run_stage27_blind_v4_3visions_1stock.py](run_stage27_blind_v4_3visions_1stock.py), [blind_visionary_v4_quiz.html](results/stage27_blind_v4_3visions_1stock/blind_visionary_v4_quiz.html), [stage27_v4_Y01_to_Y16_blind_grid.png](results/stage27_blind_v4_3visions_1stock/stage27_v4_Y01_to_Y16_blind_grid.png).
+  - **Design:** `16` completely unseen 512×512 artworks shuffled blindly into `Y01–Y16` in an exact **3 Visions : 1 Stock** ratio (`4` Subtractive Bauhaus/Scandi + `4` Stereotypic Peak-Shift + `4` Nested Macro-Invariant + `4` Clean Ordinary Commercial Stock controls), visually audited 16/16 to eliminate garbled visions and accidental stock glitches.
+  - **Aggregate Pre-Metrics (No Spoilers):** Visions mean Subtractive Clarity `81.5%` (`84.0%` clutter omission) vs. Stock controls `66.7%` (`65.0%` clutter omission). Secret key stored in `v4_ground_truth_secret.json` awaiting human `VISIONARY_V4_RATINGS:`.
