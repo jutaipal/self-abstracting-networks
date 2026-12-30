@@ -12,7 +12,7 @@
 | **Predictive ASA** — distill $P(Y \mid X)$ / $f_{\text{AI}}(X)$ | `from san.asa import PredictiveASA` | Reconciled Kraft + native Bernoulli-BCE + Fluid switch + Feature-Keeper + FQW-JTH + EKI. |
 | **Joint ASA** — co-improve a shared `JointModel` | `from san.asa import JointASA` | Shared-model contract (`JointModel`); legacy sequential `hybrid` preserved via `JointASA.run_hybrid_sequential(...)`. |
 | **Inference-Time Self-Abstraction** — wrap ANY predictor online | `from san.itsa import DynamicReversibleITSA, HierarchicalTriPermissionITSA, LogitContrastSteerer` | Strict causal `predict_one(x)` before `observe(x, y)` / `revise()`; works on ASA, Layer-Cake, CNNs, or custom learners (`DynamicReversibleITSA` = flat peer; `HierarchicalTriPermissionITSA` = tri-permission + orthogonal pairs + EIG). |
-| **Autoseed Graph / Layer-Cake** (optional standalone package) | `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer` | Lazy optional import of `jutaipal/autoseed_graph` (zero hard dependency). |
+| **Autoseed Graph / Layer-Cake** (optional standalone package) | `from san.autoseed import LayerCakeAbstractor, AutoseedMotifProposer` | Lazy optional import of `jutaipal/autoseed_graph` (zero hard dependency); supports `v0.1.8` `confounder_cols`, `propose_representations=True`, and `predict(..., include_confounders=True|False)`. |
 | **Evaluation & GAME** — F45, causal online, GAME transport | `from san.eval import evaluate_predictor_f45, evaluate_online_causal, GamePredictorAdapter` | Works on ANY `Predictor`, `Generator`, or `OnlineLearner` with zero boilerplate. |
 
 ### Minimal Composition Example (Any Algorithm + ITSA + Causal Eval)

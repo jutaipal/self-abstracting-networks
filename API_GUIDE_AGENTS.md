@@ -26,7 +26,7 @@ This document is the exact machine-actionable specification for calling, extendi
 - **Backward-Compatible Legacy Facade (100% preserved):**
   - `from self_abstractor_api import run_self_abstractor, StructurePrior, PRIOR_PRESETS, UnifiedAbstractionResult`
   - Canonical mode aliases `"predictive"` (→ `"discriminative"`) and `"joint"` (→ `"hybrid"` sequential fallback) are accepted alongside all legacy modes.
-- **Companion `autoseed_graph@main` hooks:** `layer_cake` (`null_mode="model_score"`, `layer_cake_fit_binary|multiclass|gaussian`, `hypersphere_compress=True`, `crystal_fluid_mdl_gate`) and `hierarchical_pwm.fit_hierarchical_pwm(..., mode="pwm"|"kmer", subtract=True|False)`.
+- **Companion `autoseed_graph@main` hooks (`v0.1.8+`):** `layer_cake` (`null_mode="model_score"`, `layer_cake_fit_binary|multiclass|gaussian`, `confounder_cols`, `backtrack=True`, `propose_representations=True`, `predict`/`predict_logits(..., include_confounders=True|False)`, `hypersphere_compress=True`, `crystal_fluid_mdl_gate`) and `hierarchical_pwm.fit_hierarchical_pwm(..., mode="pwm"|"kmer", subtract=True|False)`.
 - **Legacy Direct Engines (preserved as shims):** `from adversarial_self_extraction import AdversarialSelfExtractor, ASEConfig, StructurePrior` and `from adversarial_self_abstractor.unified_fqw_abstractor import UnifiedFQWSelfAbstractor`.
 
 ---

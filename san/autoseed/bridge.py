@@ -97,6 +97,10 @@ class LayerCakeAbstractor:
         threshold_mode: str = "max",
         n_null: int = 39,
         seed: int = 0,
+        backtrack: bool = False,
+        propose_representations: bool = False,
+        confounder_cols: Optional[Sequence[int]] = None,
+        soft_floor: bool = False,
         fit_kwargs: Optional[Dict[str, Any]] = None,
     ) -> None:
         if task not in ("gaussian", "binary", "multiclass"):
@@ -108,11 +112,18 @@ class LayerCakeAbstractor:
         self.threshold_mode = str(threshold_mode)
         self.n_null = int(n_null)
         self.seed = int(seed)
+        self.backtrack = bool(backtrack)
+        self.propose_representations = bool(propose_representations)
+        self.confounder_cols = None if confounder_cols is None else [int(c) for c in confounder_cols]
+        self.soft_floor = bool(soft_floor)
         self.fit_kwargs = dict(fit_kwargs or {})
 
         self.result_: Optional[Dict[str, Any]] = None
         self.feature_names_: List[str] = []
         self.active_indices_: List[int] = []
+        self.confounder_ids_: List[int] = []
+        self.discovered_ids_: List[int] = []
+        self.proposed_features_: List[Dict[str, Any]] = []
         self.weights_: Optional[np.ndarray] = None
         self.bias_: Any = 0.0
 
@@ -143,6 +154,15 @@ class LayerCakeAbstractor:
         kw.setdefault("n_null", self.n_null)
         kw.setdefault("threshold_mode", self.threshold_mode)
         kw.setdefault("seed", self.seed)
+        if self.confounder_cols is not None:
+            kw.setdefault("confounder_cols", list(self.confounder_cols))
+        if self.task in ("gaussian", "binary"):
+            if self.backtrack:
+                kw.setdefault("backtrack", True)
+            if self.propose_representations:
+                kw.setdefault("propose_representations", True)
+            if self.soft_floor:
+                kw.setdefault("soft_floor", True)
         if rule_bits is not None:
             kw["rule_bits"] = np.asarray(rule_bits, dtype=np.float64)
         if F_va is not None and y_va is not None:
@@ -162,6 +182,9 @@ class LayerCakeAbstractor:
         # Normalize returned active feature indices, weights, and intercept across task variants
         active = list(res.get("active_ids", res.get("active", res.get("active_indices", []))))
         self.active_indices_ = [int(i) for i in active]
+        self.confounder_ids_ = [int(i) for i in res.get("confounder_ids", [])]
+        self.discovered_ids_ = [int(i) for i in res.get("discovered_ids", [i for i in self.active_indices_ if i not in set(self.confounder_ids_)])]
+        self.proposed_features_ = list(res.get("proposed_features", []))
         self.bias_ = res.get("bias", res.get("intercept", 0.0))
         w = res.get("weights", res.get("w", None))
         if w is not None:
@@ -210,12 +233,24 @@ class LayerCakeAbstractor:
             backend_result=res,
         )
 
-    def predict(self, X: Any) -> Prediction:
-        """Pure prediction (no state mutation, no label access)."""
+    def predict(self, X: Any, *, include_confounders: bool = True) -> Prediction:
+        """Pure prediction (no state mutation, no label access).
+
+        Delegates to the backend's ``predict`` / ``predict_logits`` callable when present
+        (preserving nonlinear ``propose_representations=True`` / ``allow_interactions=True``
+        features and ``include_confounders=True|False`` parity across autoseed_graph v0.1.8+).
+        """
         if self.result_ is None:
             raise RuntimeError("LayerCakeAbstractor has not been fitted yet; call fit() first.")
         F = np.atleast_2d(np.asarray(X, dtype=np.float64))
-        if not self.active_indices_ or self.weights_ is None or self.weights_.size == 0:
+
+        pred_fn = self.result_.get("predict") if self.task == "gaussian" else self.result_.get("predict_logits")
+        if callable(pred_fn):
+            try:
+                logits = np.asarray(pred_fn(F, include_confounders=include_confounders), dtype=np.float64)
+            except TypeError:
+                logits = np.asarray(pred_fn(F), dtype=np.float64)
+        elif not self.active_indices_ or self.weights_ is None or self.weights_.size == 0:
             if self.task == "multiclass":
                 b = np.asarray(self.bias_, dtype=np.float64)
                 logits = np.broadcast_to(b, (len(F), len(b))).copy()
@@ -225,8 +260,19 @@ class LayerCakeAbstractor:
             # IMPORTANT: `autoseed_graph.layer_cake_fit_*` returns `weights` ordered by
             # `active_ids` (discovery order, NOT column order!). Always check active-subset
             # alignment FIRST so full-active non-sorted `active_ids` (e.g. [1, 0]) never scramble columns!
+            conf_set = set(self.confounder_ids_)
             if self.weights_.shape[0] == len(self.active_indices_):
-                logits = F[:, self.active_indices_] @ self.weights_ + self.bias_
+                if include_confounders or not conf_set:
+                    logits = F[:, self.active_indices_] @ self.weights_ + self.bias_
+                else:
+                    keep = [j for j, cid in enumerate(self.active_indices_) if cid not in conf_set]
+                    if keep:
+                        logits = F[:, [self.active_indices_[j] for j in keep]] @ self.weights_[keep] + self.bias_
+                    elif self.task == "multiclass":
+                        b = np.asarray(self.bias_, dtype=np.float64)
+                        logits = np.broadcast_to(b, (len(F), len(b))).copy()
+                    else:
+                        logits = np.full(len(F), float(self.bias_), dtype=np.float64)
             elif self.weights_.shape[0] == F.shape[1]:
                 logits = F @ self.weights_ + self.bias_
             else:
@@ -263,6 +309,21 @@ class LayerCakeAbstractor:
                     polarity=(0 if w_val is None else (+1 if w_val >= 0 else -1)),
                     weight=w_val,
                     provenance=Provenance(origin="autoseed_graph.layer_cake", op="cmi_peel"),
+                )
+            )
+        for p_idx, prop in enumerate(self.proposed_features_):
+            kind = str(prop.get("kind", "proposed"))
+            supp = list(prop.get("support", []))
+            w_val = float(prop["weight"]) if "weight" in prop else None
+            rules.append(
+                Rule(
+                    rule_id=f"layer_cake_rep:{kind}:{p_idx}",
+                    kind=f"layer_cake_{kind}",
+                    description=f"LayerCake {kind}({supp})" + (f" (w={w_val:+.3f})" if w_val is not None else ""),
+                    spec=dict(prop),
+                    polarity=(0 if w_val is None else (+1 if w_val >= 0 else -1)),
+                    weight=w_val,
+                    provenance=Provenance(origin="autoseed_graph.layer_cake", op="propose_representations"),
                 )
             )
         return rules

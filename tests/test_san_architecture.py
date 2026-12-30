@@ -423,6 +423,26 @@ def test_autoseed_graph_optional_bridge_and_itsa_composition():
         f45_2d = evaluate_predictor_f45(lc2, X_2d[140:], y_2d[140:])
         assert f45_2d["r2"] > 0.95
 
+        # Parity check for autoseed_graph v0.1.8: confounder_cols + include_confounders=False + propose_representations=True
+        X_conf = rng.standard_normal((260, 6))
+        y_conf = 3.0 * X_conf[:, 0] + 1.8 * X_conf[:, 1] + 0.25 * rng.standard_normal(260)
+        lc_conf = LayerCakeAbstractor(task="gaussian", confounder_cols=[0], max_layers=3, seed=78)
+        lc_conf.fit(X_conf[:180], y_conf[:180], X_val=X_conf[180:], y_val=y_conf[180:])
+        assert lc_conf.confounder_ids_ == [0] and 1 in lc_conf.discovered_ids_
+        p_with = lc_conf.predict(X_conf[180:], include_confounders=True).mean
+        p_without = lc_conf.predict(X_conf[180:], include_confounders=False).mean
+        assert np.max(np.abs(p_with - p_without)) > 0.5
+
+        # Binary propose_representations=True XOR via LayerCakeAbstractor
+        X_xor = rng.standard_normal((500, 8))
+        lg_xor = 2.6 * (X_xor[:, 1] * X_xor[:, 3])
+        y_xor = (rng.random(500) < 1.0 / (1.0 + np.exp(-lg_xor))).astype(np.float64)
+        lc_xor = LayerCakeAbstractor(task="binary", propose_representations=True, max_layers=4, seed=79)
+        lc_xor.fit(X_xor[:350], y_xor[:350], X_val=X_xor[350:], y_val=y_xor[350:])
+        assert len(lc_xor.proposed_features_) >= 1
+        p_xor = lc_xor.predict(X_xor[350:]).probs
+        assert float(np.mean((p_xor >= 0.5) == y_xor[350:])) > 0.72
+
     # 3. Verify LogitContrastSteerer works independently as a distinct runtime steerer
     targets = ["the quick brown fox jumps over the lazy dog"] * 8
     def _draft(prompts, art):
