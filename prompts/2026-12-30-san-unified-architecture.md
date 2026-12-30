@@ -239,3 +239,9 @@
 
 16. `2026-12-30T11:42:04Z`
 > and can you add reasoning helper as advisor?
+
+14. `2026-12-30T11:55:00Z`
+> can you rewrite in this style please, add style guidance to SAN, consider target audience. 2 reports, for agents and another for humans, in the style of the attached (it is directed to protein biophysicists, others should be directed towards other fields, but retain access to general scientific reader, like Nature or Science style)
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `unified-self-abstractor-api`: `a205fbb` (Added `REPORT_STYLE_GUIDE.md` + cross-links in `AGENTS.md`, `API_GUIDE_HUMANS.md`, `API_GUIDE_AGENTS.md`; redesigned 3 airy 2-panel Nature-style figures; rewrote `SAN_Protein_Stability_Report.pdf` as an airy 4-page Nature/Science Research Brief for protein biophysicists + general scientific readers; added machine-scannable `SAN_Protein_Stability_Agent_Report.md` for AI agents and verifiers)
