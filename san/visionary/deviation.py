@@ -696,26 +696,99 @@ class VisionaryAdviser:
         unexplored = [i for i in range(n_features) if i not in used]
         pool = unexplored if len(unexplored) >= 2 else list(range(n_features))
 
-        # Optionally bias toward PriorEffortField road_weights if a prior cloud is supplied
+        # Optionally fit PriorEffortField when `prior_cloud` is in session context, wiring
+        # `direction_fn`, `outward_bulge_modes`, `forbidden_pairs_`, and `road_weights_`!
         prior_cloud = context.get("prior_cloud")
         weights = np.full(len(pool), 1.0 / float(len(pool)), dtype=np.float64)
         forbidden_pairs: List[Tuple[int, int]] = []
+        directed_pairs: List[Tuple[Tuple[int, int], str, str]] = []  # ((a, b), kind, source_tag)
+
+        def _vec_to_pair(vec: np.ndarray, *, prefer_pool: Sequence[int]) -> Optional[Tuple[int, int]]:
+            arr = np.asarray(vec, dtype=np.float64).ravel()
+            if len(arr) != n_features:
+                return None
+            abs_v = np.abs(arr)
+            # Rank realizable indices by |vec|, preferring unexplored pool if it carries energy
+            top_all = [int(i) for i in np.argsort(-abs_v) if float(abs_v[i]) > 1e-9]
+            if len(top_all) >= 2:
+                return (min(top_all[0], top_all[1]), max(top_all[0], top_all[1]))
+            if len(top_all) == 1:
+                a0 = top_all[0]
+                partners = [p for p in prefer_pool if p != a0]
+                if partners:
+                    b0 = int(partners[0])
+                    return (min(a0, b0), max(a0, b0))
+            return None
+
         if prior_cloud is not None:
             try:
-                pf = PriorEffortField().fit(prior_cloud)
+                pf = (
+                    prior_cloud
+                    if isinstance(prior_cloud, PriorEffortField)
+                    else PriorEffortField().fit(
+                        prior_cloud,
+                        salience_weights=context.get("salience_weights"),
+                        confounder_cols=context.get("confounder_cols"),
+                        group_ids=context.get("group_ids"),
+                    )
+                )
                 if pf.dim_ == n_features:
                     rw = pf.road_weights_[pool]
                     if float(np.sum(rw)) > 1e-12:
                         weights = rw / float(np.sum(rw))
                     forbidden_pairs = [(a, b) for a, b, _ in pf.forbidden_pairs_ if a in pool and b in pool]
+                    z0_ctx = (
+                        np.asarray(context["z0"], dtype=np.float64).ravel()
+                        if context.get("z0") is not None
+                        else pf.mu_.copy()
+                    )
+                    # 1. Pluggable custom `direction_fn` hook (now wired into `advise()` as well!)
+                    if self.direction_fn is not None and len(z0_ctx) == n_features:
+                        u_custom = self.direction_fn(z0_ctx, pf, rng)
+                        if u_custom is not None:
+                            cp = _vec_to_pair(u_custom, prefer_pool=pool)
+                            if cp is not None:
+                                directed_pairs.append((cp, "pair_prod", "direction_fn"))
+                    # 2. Outlier-robust, multi-group-checked outward bulge modes (opposing shoulders preserved!)
+                    if len(z0_ctx) == n_features:
+                        bulge_modes = pf.outward_bulge_modes(
+                            z0_ctx,
+                            top_m=max(1, self.n_proposals),
+                            residual_weights=context.get("residual_weights"),
+                            group_ids=context.get("group_ids"),
+                        )
+                        for u_b, _st, _info in bulge_modes:
+                            bp = _vec_to_pair(u_b, prefer_pool=pool)
+                            if bp is not None:
+                                # Pick corr_diff if opposing signs on the two axes, else pair_prod
+                                bkind = "corr_diff" if (float(u_b[bp[0]] * u_b[bp[1]]) < 0.0) else "pair_prod"
+                                directed_pairs.append((bp, bkind, "outward_bulge"))
             except Exception:
                 pass
 
         actions: List[AdviceAction] = []
+        proposal_sources: List[str] = []
         seen_pairs: Set[Tuple[int, int]] = set()
         kinds_cycle = ("pair_prod", "xor2", "corr_diff")
 
+        # Prioritize direction_fn + outward_bulge cues first
+        for pair, pkind, src_tag in directed_pairs:
+            if len(actions) >= self.n_proposals:
+                break
+            if pair not in seen_pairs:
+                seen_pairs.add(pair)
+                actions.append(
+                    AdviceAction(
+                        action_type="propose_feature",
+                        params={"kind": pkind, "indices": [pair[0], pair[1]]},
+                        description=f"Visionary {src_tag} proposal {pkind}({pair[0]}, {pair[1]})",
+                    )
+                )
+                proposal_sources.append(src_tag)
+
         for a, b in forbidden_pairs[: max(1, self.n_proposals // 2)]:
+            if len(actions) >= self.n_proposals:
+                break
             pair = (min(a, b), max(a, b))
             if pair not in seen_pairs:
                 seen_pairs.add(pair)
@@ -723,8 +796,10 @@ class VisionaryAdviser:
                     AdviceAction(
                         action_type="propose_feature",
                         params={"kind": "pair_prod", "indices": [pair[0], pair[1]]},
+                        description=f"Visionary forbidden-hole proposal pair_prod({pair[0]}, {pair[1]})",
                     )
                 )
+                proposal_sources.append("forbidden_hole")
 
         attempts = 0
         while len(actions) < self.n_proposals and attempts < 20:
@@ -739,8 +814,10 @@ class VisionaryAdviser:
                 AdviceAction(
                     action_type="propose_feature",
                     params={"kind": kind, "indices": [pair[0], pair[1]]},
+                    description=f"Visionary Warp-11 road-less-travelled proposal {kind}({pair[0]}, {pair[1]})",
                 )
             )
+            proposal_sources.append("warp11")
 
         if not actions:
             return None
@@ -751,9 +828,13 @@ class VisionaryAdviser:
             adviser_kind=self.kind,
             category="invent_representation",
             actions=actions,
-            rationale="Beyond-horizon road-less-travelled Warp-11 proposals outside active support.",
+            rationale="Beyond-horizon visionary proposals (direction_fn / outward_bulge / forbidden_hole / Warp-11).",
             confidence=0.35,
-            metadata={"source": "san.visionary.VisionaryAdviser", "n_unexplored": len(unexplored)},
+            metadata={
+                "source": "san.visionary.VisionaryAdviser",
+                "n_unexplored": len(unexplored),
+                "proposal_sources": proposal_sources,
+            },
         )
         ok_safe, _ = validate_advice_safety(adv, n_features=n_features)
         return adv if ok_safe else None

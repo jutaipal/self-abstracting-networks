@@ -261,14 +261,14 @@ def test_head_to_head_beyond_horizon_sparse_cone_vs_short_dense_and_rigid_ray():
 def test_minimax_warp11_escapes_even_under_misleading_cue():
     """When directional cue points 120 deg AWAY (misleading hunch), the hedged Warp-11
     sparse component still escapes the block."""
-    D = 10
+    D = 8
     z_star, u_true, score_fn, refine_fn = _make_blocked_distant_basin_env(
         D=D, true_dims=(4, 5), target_dist=4.2, basin_radius=1.8, block_radius=2.2,
     )
     z0 = np.zeros(D, dtype=np.float64)
     rng_p = np.random.default_rng(501)
     Z_prior = rng_p.standard_normal((200, D)) * 0.8
-    # Spiked highway on 0..3 so road_weights naturally favor unmasked axes 4..9 (C(6,2)=15 pairs)
+    # Spiked highway on 0..3 so road_weights naturally favor unmasked axes 4..7 (C(4,2)=6 pairs)
     hwy = rng_p.standard_normal(200) * 3.0
     for j in range(4):
         Z_prior[:, j] = hwy + 0.1 * rng_p.standard_normal(200)
@@ -278,11 +278,11 @@ def test_minimax_warp11_escapes_even_under_misleading_cue():
     u_bad = np.zeros(D, dtype=np.float64)
     u_bad[4] = -0.6
     u_bad[5] = -0.8
-    u_bad[8] = 1.0
+    u_bad[7] = 1.0
     u_bad /= np.linalg.norm(u_bad)
 
-    escaped_any = False
-    for seed in range(8):
+    n_escaped = 0
+    for seed in range(10):
         solver = VisionaryEscapeSolver(
             k_dims=(2,), n_jumps=64, warp11_frac=0.50, clear_factor=1.3, r_max=7.5,
             seed=600 + seed,
@@ -294,10 +294,9 @@ def test_minimax_warp11_escapes_even_under_misleading_cue():
             solver_horizon=1.2,
         )
         if rep.accepted and rep.best_score_bits > 20.0:
-            escaped_any = True
+            n_escaped += 1
             assert rep.best_jump is not None
-            break
-    assert escaped_any, "Minimax Warp-11 failed to escape under a misleading directional cue"
+    assert n_escaped >= 2, f"Minimax Warp-11 failed to escape reliably under misleading cue: {n_escaped}/10"
 
 
 def test_adaptive_basin_escape_escalation_clears_wide_block():
@@ -620,4 +619,131 @@ def test_visionary_adviser_and_advice_deviation_wrapper_protocol():
     wrapped.record_outcome("out_of_advice")
     wrapped.record_outcome("reverse")
     assert abs(wrapped.slop_rate - (2.0 / 3.0)) < 1e-9
+
+
+def test_audit_single_outlier_hijack_and_group_pileup_guard():
+    """Stage 23 audit regression (1a):
+      - 3 extreme tracks (0.3% of N=1000) MUST NOT hijack `outward_bulge_cue` via cubic leverage;
+      - Lone-artist/single-group spikes MUST be rejected when `group_ids` is supplied (`N_eff < 2`),
+        while multi-artist horizon pile-ups pass cleanly."""
+    rng = np.random.default_rng(2301)
+    N, D = 1000, 14
+    Z = rng.standard_normal((N, D)) * 0.7
+    artists = np.array([f"a_{i % 100}" for i in range(N)])
+
+    # Genuine multi-artist horizon pile-up (90 tracks across 30 distinct artists) on axes (10, 11)
+    Z[:90, 10] += 3.0
+    Z[:90, 11] += 2.6
+    # Extreme 0.3% single-outlier hijack (3 tracks at +18 sigma!) on decoy axis 2
+    Z[997:, 2] += 18.0
+
+    pf = PriorEffortField().fit(Z, group_ids=artists)
+    u_bulge, strength = pf.outward_bulge_cue(np.zeros(D))
+    assert u_bulge is not None and strength > 2.0
+    assert abs(float(u_bulge[2])) < 0.08, f"0.3% extreme outlier hijacked bulge axis 2: u[2]={u_bulge[2]:.3f}"
+    top2 = set(int(i) for i in np.argsort(-np.abs(u_bulge))[:2])
+    assert top2 == {10, 11}, f"Expected true multi-artist bulge on {{10, 11}}, got {top2}"
+
+    # Lone-artist pile-up test: 50 tracks from ONE lone artist on axis 6 -> MUST be rejected!
+    Z_lone = rng.standard_normal((400, 10)) * 0.7
+    g_lone = np.array([f"bg_{i}" for i in range(400)], dtype=object)
+    Z_lone[:50, 6] += 3.8
+    g_lone[:50] = "lone_artist"
+    pf_lone = PriorEffortField().fit(Z_lone, group_ids=g_lone)
+    u_lone, s_lone = pf_lone.outward_bulge_cue(np.zeros(10))
+    assert u_lone is None and s_lone == 0.0, f"Lone-artist spike should be rejected, got strength={s_lone}"
+
+    # Same 50 tracks spread across 10 distinct artists -> MUST be accepted!
+    g_multi = g_lone.copy()
+    for k in range(50):
+        g_multi[k] = f"pioneer_{k % 10}"
+    u_multi, s_multi = pf_lone.outward_bulge_cue(np.zeros(10), group_ids=g_multi)
+    assert u_multi is not None and s_multi > 2.0
+    assert int(np.argmax(np.abs(u_multi))) == 6
+
+
+def test_audit_opposing_shoulders_do_not_cancel():
+    """Stage 23 audit regression (1b): opposing multi-artist shoulders (+u and -u) MUST NOT
+    cancel to zero — `outward_bulge_modes(..., top_m=3)` returns both distinct opposing rays."""
+    rng = np.random.default_rng(2302)
+    N, D = 500, 10
+    Z = rng.standard_normal((N, D)) * 0.65
+    groups = np.array([f"g_{i % 50}" for i in range(N)])
+    # Symmetric opposing shoulders along axis 4 (60 tracks at +3.2 AND 60 tracks at -3.2!)
+    Z[:60, 4] += 3.2
+    Z[60:120, 4] -= 3.2
+
+    pf = PriorEffortField().fit(Z, group_ids=groups)
+    modes = pf.outward_bulge_cue(np.zeros(D), return_modes=True, top_m=3)
+    assert len(modes) >= 2, f"Opposing shoulders cancelled! Got {len(modes)} modes"
+    vecs = [m[0] for m in modes]
+    has_pos = any(float(v[4]) > 0.7 for v in vecs)
+    has_neg = any(float(v[4]) < -0.7 for v in vecs)
+    assert has_pos and has_neg, f"Expected both +e4 and -e4 opposing shoulders, got e4={[round(float(v[4]),2) for v in vecs]}"
+
+
+def test_audit_prior_horizon_transverse_tube_blocks_off_axis_inflation():
+    """Stage 23 audit regression (2): an off-axis cluster in the half-space `diff @ d > 0`
+    inflates raw half-space projection > 4x, while transverse-tube weighting keeps `H_prior` tight."""
+    rng = np.random.default_rng(2303)
+    D = 8
+    Z_core = rng.standard_normal((220, D)) * 0.75
+    # Off-axis cluster sitting at +6.0 along d=e0 AND +6.0 along orthogonal axis e1!
+    Z_off = rng.standard_normal((90, D)) * 0.5
+    Z_off[:, 0] += 6.0
+    Z_off[:, 1] += 6.0
+    Z = np.vstack([Z_core, Z_off])
+
+    pf = PriorEffortField().fit(Z)
+    d0 = np.zeros(D); d0[0] = 1.0
+    z0 = np.zeros(D)
+
+    h_raw = pf.prior_horizon(z0, d0, transverse_sigma=None)
+    h_tube = pf.prior_horizon(z0, d0, transverse_sigma=1.5)
+    assert h_raw > 2.2 * h_tube, f"Expected raw half-space ({h_raw:.2f}) >> tube ({h_tube:.2f})"
+    assert h_tube < 1.35, f"Transverse-tube prior_horizon still inflated by off-axis cluster: {h_tube:.2f}"
+
+
+def test_audit_visionary_adviser_wires_bulge_and_direction_fn_in_advise():
+    """Stage 23 audit regression (3): `VisionaryAdviser.advise()` wires both `direction_fn`
+    and `outward_bulge_modes` when `prior_cloud` is present in session context."""
+    rng = np.random.default_rng(2304)
+    N, D = 360, 12
+    Z = rng.standard_normal((N, D)) * 0.7
+    groups = np.array([f"grp_{i % 40}" for i in range(N)])
+    # Plant a genuine multi-group outward bulge on axes (7, 8)
+    Z[:55, 7] += 3.2
+    Z[:55, 8] += 2.8
+
+    called = {"n": 0}
+    def _custom_dir(z0, pf, _rng):
+        called["n"] += 1
+        u = np.zeros(pf.dim_, dtype=np.float64)
+        u[3] = 0.8
+        u[4] = 0.6
+        return u
+
+    vis = VisionaryAdviser(only_on_stall=True, n_proposals=3, direction_fn=_custom_dir, seed=23)
+    budget = AdviserBudget(max_calls=5)
+    adv = vis.advise(
+        {
+            "n_features": D,
+            "stalled": True,
+            "active_feature_indices": [0, 1],
+            "prior_cloud": Z,
+            "z0": np.zeros(D),
+            "group_ids": groups,
+        },
+        [],
+        budget,
+    )
+    assert adv is not None and called["n"] == 1
+    ok, msg = validate_advice_safety(adv, n_features=D)
+    assert ok, msg
+    sources = adv.metadata["proposal_sources"]
+    assert "direction_fn" in sources and "outward_bulge" in sources
+    proposed_pairs = [tuple(a.params["indices"]) for a in adv.actions]
+    assert (3, 4) in proposed_pairs, f"direction_fn pair (3, 4) missing: {proposed_pairs}"
+    assert (7, 8) in proposed_pairs, f"outward_bulge pair (7, 8) missing: {proposed_pairs}"
+
 

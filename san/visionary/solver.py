@@ -411,6 +411,8 @@ class VisionaryEscapeSolver:
         round_idx: int = 1,
         confounder_cols: Optional[Sequence[int]] = None,
         salience_weights: Optional[Any] = None,
+        group_ids: Optional[Sequence[Any]] = None,
+        max_bulge_modes: int = 3,
         seed: Optional[int] = None,
     ) -> EscapeReport:
         """Execute one stall-triggered escape round strictly beyond `H_curr`.
@@ -443,6 +445,7 @@ class VisionaryEscapeSolver:
         else:
             pf = PriorEffortField().fit(
                 field, salience_weights=salience_weights, confounder_cols=confounder_cols,
+                group_ids=group_ids,
             )
 
         if len(z0_raw) != pf.dim_:
@@ -464,27 +467,34 @@ class VisionaryEscapeSolver:
         h_solver = max(0.0, float(solver_horizon))
         v_sell = pf.sellout_direction(z0_raw)
 
-        # Resolve coarse directional cue (in standardized space, orthogonalized vs v_sell)
-        u_perp: Optional[np.ndarray] = None
+        # Resolve coarse directional cue(s) in std space (supports multiple non-cancelling bulge modes!)
+        cue_modes: List[np.ndarray] = []
         if directional_cue is not None:
             cue_raw = np.asarray(directional_cue, dtype=np.float64).ravel()
             if len(cue_raw) != pf.dim_:
                 raise ValueError(f"directional_cue dim {len(cue_raw)} != field dim {pf.dim_}")
-            # Scale raw delta by 1/sd on realizable axes
             cue_std = np.where(pf.active_mask_, cue_raw / pf.sd_, 0.0)
             cn = float(np.linalg.norm(cue_std))
             if cn > 1e-12:
-                u_perp = pf.orthogonalize_against_sellout(
+                u_o = pf.orthogonalize_against_sellout(
                     cue_std / cn, v_sell, max_sellout_cos=self.max_sellout_cos_init,
                 )
+                if float(np.linalg.norm(u_o)) > 1e-9:
+                    cue_modes.append(u_o)
         else:
-            u_auto, strength = pf.outward_bulge_cue(z0_raw, residual_weights=residual_weights)
-            if u_auto is not None and strength > 0.0:
-                u_perp = pf.orthogonalize_against_sellout(
-                    u_auto, v_sell, max_sellout_cos=self.max_sellout_cos_init,
-                )
+            found_modes = pf.outward_bulge_modes(
+                z0_raw, top_m=max(1, int(max_bulge_modes)),
+                residual_weights=residual_weights, group_ids=group_ids,
+            )
+            for u_auto, strength, _info in found_modes:
+                if strength > 0.0:
+                    u_o = pf.orthogonalize_against_sellout(
+                        u_auto, v_sell, max_sellout_cos=self.max_sellout_cos_init,
+                    )
+                    if float(np.linalg.norm(u_o)) > 1e-9:
+                        cue_modes.append(u_o)
 
-        has_cue = u_perp is not None and float(np.linalg.norm(u_perp)) > 1e-9
+        has_cue = len(cue_modes) > 0
         has_holes = len(pf.forbidden_pairs_) > 0 and len(active_indices) >= 2
 
         # Allocate jump schedule: guaranteed minimax Warp-11 fraction + optional forbidden-hole + vague cone
@@ -504,22 +514,22 @@ class VisionaryEscapeSolver:
 
         plan: List[str] = (["vague_cone"] * n_cone) + (["forbidden_hole"] * n_hole) + (["warp11"] * n_warp)
 
-        # Axis-selection probabilities on active_indices (dimension-invariant L1 weighting!)
+        # Axis-selection probabilities per bulge mode on active_indices (dimension-invariant L1 weighting!)
         road_p = pf.road_weights_[active_indices]
-        if has_cue and u_perp is not None:
-            cue_a = np.abs(u_perp[active_indices])
+        cone_dim_probs_list: List[np.ndarray] = []
+        for u_m in cue_modes:
+            cue_a = np.abs(u_m[active_indices])
             csum = float(np.sum(cue_a))
             cue_n = (cue_a / csum) if csum > 1e-12 else road_p
             cue_p = cue_n + (0.02 / float(max(1, len(active_indices))))
-            cone_dim_p = cue_p * (0.40 + 0.60 * (road_p / (np.max(road_p) + 1e-12)))
-        else:
-            cone_dim_p = road_p
+            cone_dim_probs_list.append(cue_p * (0.40 + 0.60 * (road_p / (np.max(road_p) + 1e-12))))
 
         jumps: List[VisionaryJump] = []
         n_evaluated = 0
         n_escaped = 0
         n_escalations_total = 0
         hole_cursor = 0
+        cone_cursor = 0
 
         for j_idx, mode in enumerate(plan):
             if mode == "forbidden_hole" and pf.forbidden_pairs_:
@@ -532,10 +542,13 @@ class VisionaryEscapeSolver:
             else:
                 s_pick = int(self.k_dims[j_idx % len(self.k_dims)])
                 s_pick = min(s_pick, len(active_indices))
-                if mode == "vague_cone" and has_cue and u_perp is not None:
-                    dims = self._pick_sparse_dims(s_pick, active_indices, cone_dim_p, rng)
+                if mode == "vague_cone" and has_cue:
+                    m_idx = cone_cursor % len(cue_modes)
+                    cone_cursor += 1
+                    u_cur = cue_modes[m_idx]
+                    dims = self._pick_sparse_dims(s_pick, active_indices, cone_dim_probs_list[m_idx], rng)
                     kappa = float(self.cone_kappas[j_idx % len(self.cone_kappas)])
-                    mu_sub = u_perp[list(dims)]
+                    mu_sub = u_cur[list(dims)]
                     if float(np.linalg.norm(mu_sub)) <= 1e-12:
                         d_sub = sample_vmf_sphere(np.ones(len(dims)), 0.0, rng)
                     else:
