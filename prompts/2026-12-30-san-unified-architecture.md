@@ -444,3 +444,18 @@
 ### Prompt 34 (2026-12-30) — H-ASA v0.4.0: Four Blind-Audit Abstraction Fixes & Locked Real-Data Ablations
 > from other thread, check that these are fixed before doing another blind new chat benchmark: (1) Crystal cold-start starvation, (2) Mutation-row vs. state-function abstraction (WT-identity-free E(B)-E(A) + all-pairs + Tobit censoring), (3) Missing residual assay-nuisance factorization (hypersphere subtraction + training-only assay/surface-nuisance head dropped at inference), (4) ParallelEKIScoutWorker uncertainty bug (Law of Total Variance). Re-run locked ablations and verify (a)-(d).
 - **Commit / Tag:** `9fcf9bf` / `hasa-v0.4.0` on `h-asa-recursive-director` (63/63 tests passing; `results/hasa_v040_locked_ablations.json`).
+
+35. `2026-12-30T22:01:38Z`
+> OK, can you investigate if these bugs remain, detected by the SAN on diverse datasets thread, and correct?
+>
+> Work on a clean branch/worktree of jutaipal/self-abstracting-networks (leave `main` untouched) and fix the three verified `SANSession` issues logged in `BUGS.md`:
+>
+> 1. BUG-001 (P0 Crash — `san/session/engine.py:1432-1435`): `SANSession.step()` crashes on binary `{0, 1}` targets whenever linear ridge predictions slightly exceed `[0, 1]`. Fix: explicit binary `{0, 1}` detection, native logistic/Bernoulli-BCE readout populating `Prediction(mean=probs, probs=probs)` strictly in `(1e-6, 1 - 1e-6)`, full lifecycle verified.
+> 2. BUG-002 (P1 Silent Blindspot — `san/session/engine.py:1015-1065` & `_screen_interactions_equivariant`): Wire permutation-equivariant univariate `square(x_j)` and pairwise `abs_diff(x_i, x_j)` into `_propose_candidates()`, taxed through cumulative accounting and `val_confirm` Telescoping Kraft MDL gate (`kraft_alpha=0.05`).
+> 3. BUG-003 (P2 Primitive Gap — `san/advisers/protocol.py:55-69`, `san/session/engine.py:64-155`): Register and wire declarative `"abs"` (`|x_j|`) and continuous 1D `"hinge_pos"` (`max(0, x_j - t)` over train-only quantile knots) behind `validate_advice_safety` and the `val_confirm` Kraft gate.
+>
+> Required Verification & Regression Tests: legacy default invariance green, regression tests (a)-(e) in `tests/test_san_session_and_advisers.py`, full suite green, and update `BUGS.md` marking `BUG-001`..`BUG-003` as `FIXED` with commit hash and before/after metrics on `qm_a_ising_gs`, `chess_a_krk_depth`, `go_b_minigo_win`, and `g4_unified_planets_to_galaxies`.
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `fix/san-session-bugs-001-003`: `58dcca3` (Fixed `BUG-001` native binary `{0, 1}` Bernoulli logistic readout + BCE MDL + full lifecycle persistence; `BUG-002` permutation-equivariant autonomous `square(x_j)` & pairwise `abs_diff(x_i, x_j)` with partial-correlation screening and stall-triggered pairwise escalation; `BUG-003` declarative `"abs"` & continuous 1D `"hinge_pos"` over train-only quantile knots with MARS linear-first hierarchy and partial-correlation knot ranking; added regression tests (a)–(e) in `tests/test_san_session_and_advisers.py`; 91/91 pytest tests + `test_bit_for_bit_default_invariance` green; 0/10 null FWER on both regression and binary.)
+  - `fix/san-session-bugs-001-003`: `c392170` (Updated `BUGS.md` marking `BUG-001`..`BUG-003` `FIXED` with commit `58dcca3` and verified 3-seed before/after metrics on `go_b_minigo_win`, `qm_a_ising_gs`, `chess_a_krk_depth`, and `g4_unified_planets_to_galaxies`.)
