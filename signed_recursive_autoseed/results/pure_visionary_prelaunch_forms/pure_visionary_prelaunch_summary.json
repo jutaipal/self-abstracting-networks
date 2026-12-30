@@ -1,0 +1,1518 @@
+{
+  "runtime_sec": 30.0,
+  "prelaunch_vs_pooled_audit": {
+    "Mozart": {
+      "launch_year": 1770,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach"
+      ],
+      "post_composers": [
+        "Beethoven",
+        "Chopin",
+        "Wagner",
+        "Brahms",
+        "Tchaikovsky",
+        "Debussy",
+        "Sibelius"
+      ],
+      "n_visionary_motifs_z2": 34,
+      "mean_z_prelaunch_top12": 5.0,
+      "mean_z_pooled_top12": 3.03,
+      "signal_drowned_by_future_copies_pct": 39.4,
+      "post_launch_copy_adoption_ratio": 2.17,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            7,
+            -7,
+            7
+          ],
+          "z_pre": 8.64,
+          "rr": 1.78
+        },
+        {
+          "motif": [
+            -7,
+            7,
+            -7
+          ],
+          "z_pre": 8.3,
+          "rr": 1.75
+        },
+        {
+          "motif": [
+            1,
+            1,
+            1
+          ],
+          "z_pre": 6.56,
+          "rr": 26.2
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            0
+          ],
+          "z_pre": 5.2,
+          "rr": 2.55
+        },
+        {
+          "motif": [
+            -7,
+            0,
+            0
+          ],
+          "z_pre": 5.04,
+          "rr": 2.57
+        },
+        {
+          "motif": [
+            0,
+            7,
+            -7
+          ],
+          "z_pre": 5.03,
+          "rr": 2.56
+        },
+        {
+          "motif": [
+            0,
+            0,
+            7
+          ],
+          "z_pre": 5.02,
+          "rr": 2.53
+        },
+        {
+          "motif": [
+            7,
+            7,
+            -7
+          ],
+          "z_pre": 3.52,
+          "rr": 3.16
+        },
+        {
+          "motif": [
+            -1,
+            1,
+            1
+          ],
+          "z_pre": 3.22,
+          "rr": 109.49
+        },
+        {
+          "motif": [
+            -1,
+            3,
+            -2
+          ],
+          "z_pre": 3.17,
+          "rr": 2.74
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            2,
+            -2,
+            2
+          ],
+          "z_pre": -5.16
+        },
+        {
+          "motif": [
+            -2,
+            2,
+            -4
+          ],
+          "z_pre": -4.59
+        },
+        {
+          "motif": [
+            5,
+            -2,
+            2
+          ],
+          "z_pre": -4.28
+        },
+        {
+          "motif": [
+            -2,
+            2,
+            -7
+          ],
+          "z_pre": -4.16
+        },
+        {
+          "motif": [
+            -2,
+            2,
+            -3
+          ],
+          "z_pre": -4.14
+        },
+        {
+          "motif": [
+            7,
+            -2,
+            2
+          ],
+          "z_pre": -3.84
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "P4",
+          "ic": 5,
+          "z_pre": 11.36,
+          "rr": 1.76
+        },
+        {
+          "name": "M6",
+          "ic": 9,
+          "z_pre": 7.6,
+          "rr": 1.37
+        },
+        {
+          "name": "M2",
+          "ic": 2,
+          "z_pre": 5.58,
+          "rr": 1.43
+        },
+        {
+          "name": "M7",
+          "ic": 11,
+          "z_pre": 5.41,
+          "rr": 1.93
+        },
+        {
+          "name": "Tritone",
+          "ic": 6,
+          "z_pre": 3.78,
+          "rr": 1.28
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "P5",
+          "ic": 7,
+          "z_pre": -11.73,
+          "rr": 0.71
+        },
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -8.58,
+          "rr": 0.79
+        },
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -3.19,
+          "rr": 0.92
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.014071784542752194,
+        "wide_leap": 0.37920793248179574,
+        "chrom_step": 0.13736226518701172,
+        "whole_step": 0.1888304007475935,
+        "rep_note": 0.15862900125104298,
+        "span": 27.128888888888888
+      }
+    },
+    "Beethoven": {
+      "launch_year": 1795,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach",
+        "Mozart"
+      ],
+      "post_composers": [
+        "Chopin",
+        "Wagner",
+        "Brahms",
+        "Tchaikovsky",
+        "Debussy",
+        "Sibelius"
+      ],
+      "n_visionary_motifs_z2": 134,
+      "mean_z_prelaunch_top12": 8.31,
+      "mean_z_pooled_top12": 6.88,
+      "signal_drowned_by_future_copies_pct": 17.3,
+      "post_launch_copy_adoption_ratio": 1.66,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            7,
+            -7,
+            7
+          ],
+          "z_pre": 12.41,
+          "rr": 1.49
+        },
+        {
+          "motif": [
+            -7,
+            7,
+            -7
+          ],
+          "z_pre": 10.59,
+          "rr": 1.42
+        },
+        {
+          "motif": [
+            5,
+            7,
+            -7
+          ],
+          "z_pre": 8.69,
+          "rr": 4.89
+        },
+        {
+          "motif": [
+            -7,
+            7,
+            7
+          ],
+          "z_pre": 8.42,
+          "rr": 2.45
+        },
+        {
+          "motif": [
+            3,
+            7,
+            -7
+          ],
+          "z_pre": 8.41,
+          "rr": 3.63
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            3
+          ],
+          "z_pre": 8.21,
+          "rr": 2.85
+        },
+        {
+          "motif": [
+            4,
+            7,
+            -7
+          ],
+          "z_pre": 8.14,
+          "rr": 4.91
+        },
+        {
+          "motif": [
+            7,
+            7,
+            -7
+          ],
+          "z_pre": 7.48,
+          "rr": 2.54
+        },
+        {
+          "motif": [
+            -7,
+            5,
+            7
+          ],
+          "z_pre": 7.12,
+          "rr": 3.47
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            4
+          ],
+          "z_pre": 6.82,
+          "rr": 2.72
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            -1,
+            1,
+            2
+          ],
+          "z_pre": -5.99
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            -2
+          ],
+          "z_pre": -5.01
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            1
+          ],
+          "z_pre": -4.97
+        },
+        {
+          "motif": [
+            -1,
+            1,
+            -3
+          ],
+          "z_pre": -4.79
+        },
+        {
+          "motif": [
+            1,
+            2,
+            -2
+          ],
+          "z_pre": -4.74
+        },
+        {
+          "motif": [
+            1,
+            2,
+            -3
+          ],
+          "z_pre": -4.73
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "M2",
+          "ic": 2,
+          "z_pre": 9.8,
+          "rr": 1.36
+        },
+        {
+          "name": "m7",
+          "ic": 10,
+          "z_pre": 8.66,
+          "rr": 1.3
+        },
+        {
+          "name": "m2",
+          "ic": 1,
+          "z_pre": 7.94,
+          "rr": 1.5
+        },
+        {
+          "name": "P4",
+          "ic": 5,
+          "z_pre": 5.57,
+          "rr": 1.15
+        },
+        {
+          "name": "M7",
+          "ic": 11,
+          "z_pre": 4.76,
+          "rr": 1.31
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -11.0,
+          "rr": 0.84
+        },
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -5.17,
+          "rr": 0.92
+        },
+        {
+          "name": "P5",
+          "ic": 7,
+          "z_pre": -3.49,
+          "rr": 0.94
+        },
+        {
+          "name": "M6",
+          "ic": 9,
+          "z_pre": -3.38,
+          "rr": 0.93
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.02881714018358966,
+        "wide_leap": 0.4276001425182587,
+        "chrom_step": 0.11379846237678136,
+        "whole_step": 0.14933126046695727,
+        "rep_note": 0.15271582498506386,
+        "span": 34.42333333333333
+      }
+    },
+    "Chopin": {
+      "launch_year": 1830,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach",
+        "Mozart",
+        "Beethoven"
+      ],
+      "post_composers": [
+        "Wagner",
+        "Brahms",
+        "Tchaikovsky",
+        "Debussy",
+        "Sibelius"
+      ],
+      "n_visionary_motifs_z2": 462,
+      "mean_z_prelaunch_top12": 12.04,
+      "mean_z_pooled_top12": 13.5,
+      "signal_drowned_by_future_copies_pct": -12.1,
+      "post_launch_copy_adoption_ratio": 2.1,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            -1,
+            -1,
+            -1
+          ],
+          "z_pre": 15.77,
+          "rr": 6.07
+        },
+        {
+          "motif": [
+            1,
+            3,
+            -2
+          ],
+          "z_pre": 13.27,
+          "rr": 11.6
+        },
+        {
+          "motif": [
+            -1,
+            -1,
+            -7
+          ],
+          "z_pre": 13.21,
+          "rr": 13.27
+        },
+        {
+          "motif": [
+            7,
+            -2,
+            -7
+          ],
+          "z_pre": 12.71,
+          "rr": 3.3
+        },
+        {
+          "motif": [
+            -1,
+            2,
+            -1
+          ],
+          "z_pre": 12.01,
+          "rr": 8.35
+        },
+        {
+          "motif": [
+            -7,
+            -7,
+            7
+          ],
+          "z_pre": 11.62,
+          "rr": 2.34
+        },
+        {
+          "motif": [
+            -3,
+            -4,
+            1
+          ],
+          "z_pre": 11.24,
+          "rr": 58.19
+        },
+        {
+          "motif": [
+            6,
+            -1,
+            -1
+          ],
+          "z_pre": 11.22,
+          "rr": 367.12
+        },
+        {
+          "motif": [
+            -1,
+            -7,
+            6
+          ],
+          "z_pre": 11.16,
+          "rr": 29.84
+        },
+        {
+          "motif": [
+            -1,
+            -3,
+            -4
+          ],
+          "z_pre": 10.86,
+          "rr": 32.11
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            0,
+            0,
+            0
+          ],
+          "z_pre": -16.28
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            7
+          ],
+          "z_pre": -10.65
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            -2
+          ],
+          "z_pre": -10.55
+        },
+        {
+          "motif": [
+            0,
+            0,
+            7
+          ],
+          "z_pre": -9.98
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            0
+          ],
+          "z_pre": -9.39
+        },
+        {
+          "motif": [
+            -7,
+            0,
+            0
+          ],
+          "z_pre": -9.24
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "M6",
+          "ic": 9,
+          "z_pre": 17.8,
+          "rr": 1.33
+        },
+        {
+          "name": "m7",
+          "ic": 10,
+          "z_pre": 11.02,
+          "rr": 1.28
+        },
+        {
+          "name": "Tritone",
+          "ic": 6,
+          "z_pre": 7.59,
+          "rr": 1.21
+        },
+        {
+          "name": "M7",
+          "ic": 11,
+          "z_pre": 7.36,
+          "rr": 1.36
+        },
+        {
+          "name": "P4",
+          "ic": 5,
+          "z_pre": 7.27,
+          "rr": 1.15
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -21.48,
+          "rr": 0.72
+        },
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -18.28,
+          "rr": 0.77
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.01361720443183483,
+        "wide_leap": 0.4198308441481624,
+        "chrom_step": 0.15430340245496618,
+        "whole_step": 0.19379053862226173,
+        "rep_note": 0.069028515608923,
+        "span": 28.729999999999997
+      }
+    },
+    "Wagner": {
+      "launch_year": 1842,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach",
+        "Mozart",
+        "Beethoven",
+        "Chopin"
+      ],
+      "post_composers": [
+        "Brahms",
+        "Tchaikovsky",
+        "Debussy",
+        "Sibelius"
+      ],
+      "n_visionary_motifs_z2": 221,
+      "mean_z_prelaunch_top12": 16.05,
+      "mean_z_pooled_top12": 16.61,
+      "signal_drowned_by_future_copies_pct": -3.5,
+      "post_launch_copy_adoption_ratio": 0.66,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            1,
+            -1,
+            1
+          ],
+          "z_pre": 26.31,
+          "rr": 6.89
+        },
+        {
+          "motif": [
+            -1,
+            1,
+            -1
+          ],
+          "z_pre": 24.96,
+          "rr": 6.64
+        },
+        {
+          "motif": [
+            -1,
+            0,
+            -1
+          ],
+          "z_pre": 23.28,
+          "rr": 28.16
+        },
+        {
+          "motif": [
+            -1,
+            1,
+            6
+          ],
+          "z_pre": 18.83,
+          "rr": 73.04
+        },
+        {
+          "motif": [
+            -3,
+            -7,
+            -3
+          ],
+          "z_pre": 16.51,
+          "rr": 37.93
+        },
+        {
+          "motif": [
+            -7,
+            -4,
+            -7
+          ],
+          "z_pre": 14.64,
+          "rr": 36.91
+        },
+        {
+          "motif": [
+            1,
+            1,
+            1
+          ],
+          "z_pre": 13.57,
+          "rr": 4.18
+        },
+        {
+          "motif": [
+            0,
+            -1,
+            0
+          ],
+          "z_pre": 12.26,
+          "rr": 5.17
+        },
+        {
+          "motif": [
+            2,
+            3,
+            -7
+          ],
+          "z_pre": 10.8,
+          "rr": 9.07
+        },
+        {
+          "motif": [
+            4,
+            -7,
+            -1
+          ],
+          "z_pre": 10.79,
+          "rr": 23.24
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            -2,
+            7,
+            -7
+          ],
+          "z_pre": -4.01
+        },
+        {
+          "motif": [
+            7,
+            -7,
+            0
+          ],
+          "z_pre": -3.65
+        },
+        {
+          "motif": [
+            -3,
+            3,
+            -3
+          ],
+          "z_pre": -3.57
+        },
+        {
+          "motif": [
+            2,
+            -2,
+            -2
+          ],
+          "z_pre": -3.39
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            -2
+          ],
+          "z_pre": -3.32
+        },
+        {
+          "motif": [
+            3,
+            -3,
+            3
+          ],
+          "z_pre": -3.27
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "P4",
+          "ic": 5,
+          "z_pre": 9.39,
+          "rr": 1.35
+        },
+        {
+          "name": "M2",
+          "ic": 2,
+          "z_pre": 6.03,
+          "rr": 1.29
+        },
+        {
+          "name": "m7",
+          "ic": 10,
+          "z_pre": 3.3,
+          "rr": 1.15
+        },
+        {
+          "name": "M7",
+          "ic": 11,
+          "z_pre": 3.07,
+          "rr": 1.27
+        },
+        {
+          "name": "m6",
+          "ic": 8,
+          "z_pre": 2.96,
+          "rr": 1.11
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -9.33,
+          "rr": 0.77
+        },
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -7.94,
+          "rr": 0.81
+        },
+        {
+          "name": "Tritone",
+          "ic": 6,
+          "z_pre": -3.29,
+          "rr": 0.83
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.01509414847565467,
+        "wide_leap": 0.34161207342406175,
+        "chrom_step": 0.18107359930363248,
+        "whole_step": 0.1537137747402114,
+        "rep_note": 0.1693373241162642,
+        "span": 31.97500000000001
+      }
+    },
+    "Debussy": {
+      "launch_year": 1890,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach",
+        "Mozart",
+        "Beethoven",
+        "Chopin",
+        "Wagner",
+        "Brahms",
+        "Tchaikovsky"
+      ],
+      "post_composers": [
+        "Sibelius"
+      ],
+      "n_visionary_motifs_z2": 357,
+      "mean_z_prelaunch_top12": 13.06,
+      "mean_z_pooled_top12": 13.05,
+      "signal_drowned_by_future_copies_pct": 0.1,
+      "post_launch_copy_adoption_ratio": 2.46,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            2,
+            -5,
+            -4
+          ],
+          "z_pre": 16.12,
+          "rr": 49.15
+        },
+        {
+          "motif": [
+            -5,
+            -4,
+            2
+          ],
+          "z_pre": 14.41,
+          "rr": 72.32
+        },
+        {
+          "motif": [
+            -7,
+            -7,
+            5
+          ],
+          "z_pre": 14.11,
+          "rr": 13.77
+        },
+        {
+          "motif": [
+            -4,
+            4,
+            4
+          ],
+          "z_pre": 13.9,
+          "rr": 59.17
+        },
+        {
+          "motif": [
+            5,
+            6,
+            -7
+          ],
+          "z_pre": 13.46,
+          "rr": 41.61
+        },
+        {
+          "motif": [
+            2,
+            -2,
+            -4
+          ],
+          "z_pre": 12.44,
+          "rr": 30.76
+        },
+        {
+          "motif": [
+            5,
+            0,
+            -5
+          ],
+          "z_pre": 12.42,
+          "rr": 10.79
+        },
+        {
+          "motif": [
+            -2,
+            -5,
+            -5
+          ],
+          "z_pre": 12.23,
+          "rr": 68.72
+        },
+        {
+          "motif": [
+            3,
+            4,
+            -2
+          ],
+          "z_pre": 12.04,
+          "rr": 12.13
+        },
+        {
+          "motif": [
+            -5,
+            3,
+            2
+          ],
+          "z_pre": 11.97,
+          "rr": 15.17
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            0,
+            0,
+            0
+          ],
+          "z_pre": -7.3
+        },
+        {
+          "motif": [
+            -2,
+            -2,
+            -1
+          ],
+          "z_pre": -7.17
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            1
+          ],
+          "z_pre": -7.12
+        },
+        {
+          "motif": [
+            0,
+            7,
+            -7
+          ],
+          "z_pre": -7.12
+        },
+        {
+          "motif": [
+            -1,
+            -2,
+            -2
+          ],
+          "z_pre": -6.99
+        },
+        {
+          "motif": [
+            -2,
+            -1,
+            -2
+          ],
+          "z_pre": -6.19
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "M2",
+          "ic": 2,
+          "z_pre": 21.66,
+          "rr": 1.83
+        },
+        {
+          "name": "P5",
+          "ic": 7,
+          "z_pre": 9.33,
+          "rr": 1.21
+        },
+        {
+          "name": "m7",
+          "ic": 10,
+          "z_pre": 4.74,
+          "rr": 1.19
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "m6",
+          "ic": 8,
+          "z_pre": -8.5,
+          "rr": 0.73
+        },
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -7.96,
+          "rr": 0.83
+        },
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -5.5,
+          "rr": 0.88
+        },
+        {
+          "name": "M6",
+          "ic": 9,
+          "z_pre": -4.57,
+          "rr": 0.87
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.02043477080651608,
+        "wide_leap": 0.5100479958004599,
+        "chrom_step": 0.05473385790199562,
+        "whole_step": 0.17220299278459067,
+        "rep_note": 0.09446754779185482,
+        "span": 34.26470588235293
+      }
+    },
+    "Sibelius": {
+      "launch_year": 1892,
+      "pre_composers": [
+        "Vivaldi",
+        "Bach",
+        "Mozart",
+        "Beethoven",
+        "Chopin",
+        "Wagner",
+        "Brahms",
+        "Tchaikovsky",
+        "Debussy"
+      ],
+      "post_composers": [],
+      "n_visionary_motifs_z2": 202,
+      "mean_z_prelaunch_top12": 10.83,
+      "mean_z_pooled_top12": 10.83,
+      "signal_drowned_by_future_copies_pct": 0.0,
+      "post_launch_copy_adoption_ratio": null,
+      "top_visionary_motifs": [
+        {
+          "motif": [
+            7,
+            -7,
+            0
+          ],
+          "z_pre": 14.04,
+          "rr": 4.23
+        },
+        {
+          "motif": [
+            -2,
+            -2,
+            3
+          ],
+          "z_pre": 13.9,
+          "rr": 48.64
+        },
+        {
+          "motif": [
+            0,
+            7,
+            -7
+          ],
+          "z_pre": 13.85,
+          "rr": 4.19
+        },
+        {
+          "motif": [
+            0,
+            0,
+            7
+          ],
+          "z_pre": 11.95,
+          "rr": 4.11
+        },
+        {
+          "motif": [
+            -7,
+            0,
+            0
+          ],
+          "z_pre": 11.94,
+          "rr": 4.03
+        },
+        {
+          "motif": [
+            4,
+            -4,
+            -6
+          ],
+          "z_pre": 10.58,
+          "rr": 61.11
+        },
+        {
+          "motif": [
+            2,
+            -4,
+            -2
+          ],
+          "z_pre": 9.97,
+          "rr": 28.24
+        },
+        {
+          "motif": [
+            7,
+            2,
+            -5
+          ],
+          "z_pre": 9.31,
+          "rr": 20.03
+        },
+        {
+          "motif": [
+            2,
+            5,
+            7
+          ],
+          "z_pre": 9.13,
+          "rr": 30.22
+        },
+        {
+          "motif": [
+            -4,
+            -6,
+            6
+          ],
+          "z_pre": 8.85,
+          "rr": 39.85
+        }
+      ],
+      "top_suppressed_cliches": [
+        {
+          "motif": [
+            0,
+            0,
+            0
+          ],
+          "z_pre": -4.62
+        },
+        {
+          "motif": [
+            -1,
+            -2,
+            -2
+          ],
+          "z_pre": -4.48
+        },
+        {
+          "motif": [
+            -2,
+            -2,
+            -1
+          ],
+          "z_pre": -3.76
+        },
+        {
+          "motif": [
+            1,
+            -1,
+            1
+          ],
+          "z_pre": -3.4
+        },
+        {
+          "motif": [
+            -1,
+            1,
+            -1
+          ],
+          "z_pre": -3.37
+        },
+        {
+          "motif": [
+            -7,
+            7,
+            -7
+          ],
+          "z_pre": -3.28
+        }
+      ],
+      "visionary_dyads": [
+        {
+          "name": "P4",
+          "ic": 5,
+          "z_pre": 8.24,
+          "rr": 1.5
+        },
+        {
+          "name": "m6",
+          "ic": 8,
+          "z_pre": 6.62,
+          "rr": 1.42
+        },
+        {
+          "name": "Tritone",
+          "ic": 6,
+          "z_pre": 3.11,
+          "rr": 1.26
+        },
+        {
+          "name": "m7",
+          "ic": 10,
+          "z_pre": 2.15,
+          "rr": 1.17
+        }
+      ],
+      "suppressed_dyads": [
+        {
+          "name": "M3",
+          "ic": 4,
+          "z_pre": -7.63,
+          "rr": 0.68
+        },
+        {
+          "name": "P5",
+          "ic": 7,
+          "z_pre": -3.06,
+          "rr": 0.87
+        },
+        {
+          "name": "m3",
+          "ic": 3,
+          "z_pre": -3.05,
+          "rr": 0.87
+        },
+        {
+          "name": "M7",
+          "ic": 11,
+          "z_pre": -2.8,
+          "rr": 0.64
+        }
+      ],
+      "stats": {
+        "rest_frac": 0.1590505402733125,
+        "wide_leap": 0.5025538037279988,
+        "chrom_step": 0.11185736338197692,
+        "whole_step": 0.16700318234193304,
+        "rep_note": 0.09191884276108306,
+        "span": 31.264285714285712
+      }
+    }
+  },
+  "tracks": [
+    {
+      "tag": "01_pure_visionary_mozart_vs_pre1770_baroque",
+      "bpm": 122.0,
+      "dur_s": 49.79,
+      "rh_inst": "acoustic_grand_piano",
+      "lh_inst": "acoustic_grand_piano",
+      "prelaunch_visionary_z": 4.111,
+      "suppressed_cliche_pct": 0.0,
+      "exact_6gram_copy_pct": 41.3,
+      "mean_qa_score": 0.369,
+      "top_used_motifs": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          7,
+          -7,
+          0
+        ],
+        [
+          -7,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          -7
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          7,
+          -7
+        ]
+      ],
+      "wav": "wavs/01_pure_visionary_mozart_vs_pre1770_baroque.wav",
+      "mp3": "mp3s/01_pure_visionary_mozart_vs_pre1770_baroque.mp3"
+    },
+    {
+      "tag": "02_pure_visionary_beethoven_vs_pre1795_classical",
+      "bpm": 112.0,
+      "dur_s": 54.02,
+      "rh_inst": "acoustic_grand_piano",
+      "lh_inst": "acoustic_grand_piano",
+      "prelaunch_visionary_z": 2.884,
+      "suppressed_cliche_pct": 0.0,
+      "exact_6gram_copy_pct": 0.8,
+      "mean_qa_score": 0.388,
+      "top_used_motifs": [
+        [
+          5,
+          7,
+          -7
+        ],
+        [
+          -7,
+          7,
+          7
+        ],
+        [
+          3,
+          7,
+          -7
+        ],
+        [
+          7,
+          -7,
+          3
+        ],
+        [
+          4,
+          7,
+          -7
+        ],
+        [
+          7,
+          7,
+          -7
+        ]
+      ],
+      "wav": "wavs/02_pure_visionary_beethoven_vs_pre1795_classical.wav",
+      "mp3": "mp3s/02_pure_visionary_beethoven_vs_pre1795_classical.mp3"
+    },
+    {
+      "tag": "03_pure_visionary_chopin_vs_pre1830_classicism",
+      "bpm": 92.0,
+      "dur_s": 65.24,
+      "rh_inst": "acoustic_grand_piano",
+      "lh_inst": "acoustic_grand_piano",
+      "prelaunch_visionary_z": 3.185,
+      "suppressed_cliche_pct": 10.7,
+      "exact_6gram_copy_pct": 1.7,
+      "mean_qa_score": 0.104,
+      "top_used_motifs": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          3,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -7
+        ],
+        [
+          7,
+          -2,
+          -7
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -7,
+          -7,
+          7
+        ]
+      ],
+      "wav": "wavs/03_pure_visionary_chopin_vs_pre1830_classicism.wav",
+      "mp3": "mp3s/03_pure_visionary_chopin_vs_pre1830_classicism.mp3"
+    },
+    {
+      "tag": "04_pure_visionary_debussy_sibelius_vs_pre1890_canon",
+      "bpm": 84.0,
+      "dur_s": 71.11,
+      "rh_inst": "acoustic_grand_piano",
+      "lh_inst": "string_ensemble_1",
+      "prelaunch_visionary_z": 2.957,
+      "suppressed_cliche_pct": 2.2,
+      "exact_6gram_copy_pct": 10.0,
+      "mean_qa_score": 0.194,
+      "top_used_motifs": [
+        [
+          2,
+          -5,
+          -4
+        ],
+        [
+          -7,
+          -7,
+          5
+        ],
+        [
+          -5,
+          -4,
+          2
+        ],
+        [
+          -4,
+          4,
+          4
+        ],
+        [
+          5,
+          6,
+          -7
+        ],
+        [
+          2,
+          -2,
+          -4
+        ]
+      ],
+      "wav": "wavs/04_pure_visionary_debussy_sibelius_vs_pre1890_canon.wav",
+      "mp3": "mp3s/04_pure_visionary_debussy_sibelius_vs_pre1890_canon.mp3"
+    }
+  ]
+}
