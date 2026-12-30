@@ -221,88 +221,132 @@
     letter-spacing: 0.06em;
   }
 
-  /* AUTHENTIC BAKELITE ROTARY POTS! */
+  /* AUTHENTIC VINTAGE LABORATORY FADER SLIDERS (ARP 2600 / CONSOLE STYLE!) */
   .pots-grid-6 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 8px;
-    justify-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
   }
+  @media (max-width: 720px) { .pots-grid-6 { grid-template-columns: 1fr; } }
   .pots-grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px 6px;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 10px;
   }
   .pot-unit {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 4px;
     width: 100%;
+    background: #181b16;
+    border: 1px solid #33392f;
+    border-radius: 5px;
+    padding: 7px 9px 6px;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.45);
+  }
+  .pot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
   }
   .pot-label {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink);
-    text-align: center;
     line-height: 1.2;
   }
-  .pot-sub { font-size: 9px; color: var(--dim); text-align: center; }
-  .knob-dial {
-    width: 56px;
-    height: 56px;
-    position: relative;
-    cursor: ns-resize;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .knob-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1.5px dashed rgba(212,180,106,0.38);
-    pointer-events: none;
-  }
-  .knob-cap {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #3d3e3a 0%, #171816 68%, #090a09 100%);
-    border: 2px solid #4c4e46;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.8), inset 0 1px 2px rgba(255,255,255,0.22);
-    position: relative;
-    transition: box-shadow 0.12s;
-  }
-  .knob-dial:hover .knob-cap { border-color: var(--brass1); }
-  .knob-cap::after {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 3px;
-    height: 14px;
-    background: var(--parch1);
-    border-radius: 2px;
-    box-shadow: 0 0 4px rgba(255,245,210,0.7);
-  }
-  .knob-cap.amber::after { background: #fbbf24; }
-  .knob-cap.cyan::after { background: #38bdf8; }
+  .pot-sub { font-size: 9px; color: var(--dim); }
   .pot-val {
     font-size: 10.5px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--brass1);
-    background: #121510;
-    border: 1px solid #30362b;
+    background: #10120e;
+    border: 1px solid #353b30;
     padding: 1px 6px;
     border-radius: 3px;
-    min-width: 42px;
+    min-width: 44px;
     text-align: center;
+    flex-shrink: 0;
   }
+  .fader-wrap {
+    position: relative;
+    padding: 4px 0 2px;
+  }
+  .fader-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5px;
+    color: #6b6454;
+    padding: 0 3px;
+    margin-top: -1px;
+    pointer-events: none;
+  }
+  input.vslider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(180deg, #090a08 0%, #151713 100%);
+    border: 1px solid #444a3e;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.9);
+    outline: none;
+    cursor: pointer;
+    margin: 2px 0;
+  }
+  input.vslider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 19px;
+    border-radius: 3px;
+    background:
+      linear-gradient(90deg, transparent 43%, var(--parch1) 43%, var(--parch1) 57%, transparent 57%),
+      linear-gradient(180deg, #4b4d46 0%, #1d1f1b 50%, #10110f 100%);
+    border: 1px solid #707466;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.28);
+    cursor: ew-resize;
+  }
+  input.vslider.amber::-webkit-slider-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #fbbf24 43%, #fbbf24 57%, transparent 57%),
+      linear-gradient(180deg, #524732 0%, #241e14 50%, #120f0a 100%);
+    border-color: #d97706;
+  }
+  input.vslider.cyan::-webkit-slider-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #38bdf8 43%, #38bdf8 57%, transparent 57%),
+      linear-gradient(180deg, #354b54 0%, #162228 50%, #0b1114 100%);
+    border-color: #0284c7;
+  }
+  input.vslider::-moz-range-thumb {
+    width: 24px;
+    height: 19px;
+    border-radius: 3px;
+    background:
+      linear-gradient(90deg, transparent 43%, var(--parch1) 43%, var(--parch1) 57%, transparent 57%),
+      linear-gradient(180deg, #4b4d46 0%, #1d1f1b 50%, #10110f 100%);
+    border: 1px solid #707466;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    cursor: ew-resize;
+  }
+  input.vslider.amber::-moz-range-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #fbbf24 43%, #fbbf24 57%, transparent 57%),
+      linear-gradient(180deg, #524732 0%, #241e14 50%, #120f0a 100%);
+    border-color: #d97706;
+  }
+  input.vslider.cyan::-moz-range-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #38bdf8 43%, #38bdf8 57%, transparent 57%),
+      linear-gradient(180deg, #354b54 0%, #162228 50%, #0b1114 100%);
+    border-color: #0284c7;
+  }
+  input.vslider:hover { border-color: var(--brass1); }
 
   /* WARM BACKLIT ANALOG NEEDLE VU METERS! */
   .meters-row {
@@ -775,61 +819,48 @@ const SHARD_MOTIFS = {
 };
 
 // ============================================================================
-// BUILD VINTAGE BAKELITE ROTARY POTS (DRAG UP/DOWN + WHEEL + DOUBLE-CLICK!)
+// BUILD VINTAGE LABORATORY FADER SLIDERS (CLICK, DRAG, WHEEL, ARROW KEYS!)
 // ============================================================================
 const POT_REFS = {};
 function createPot(container, id, label, sub, minV, maxV, initV, colorClass, fmtFn, onChange, tooltip) {
   const unit = document.createElement("div");
   unit.className = "pot-unit";
   if (tooltip) unit.title = tooltip;
+  const stepV = (maxV - minV) <= 2 ? 0.01 : 1;
   unit.innerHTML = `
-    <div class="pot-label">${label}</div>
-    <div class="knob-dial" title="${tooltip ? tooltip + ' — ' : ''}Drag up/down or scroll">
-      <div class="knob-ring"></div>
-      <div class="knob-cap ${colorClass}"></div>
+    <div class="pot-head">
+      <div>
+        <div class="pot-label">${label}</div>
+        <div class="pot-sub">${sub}</div>
+      </div>
+      <div class="pot-val"></div>
     </div>
-    <div class="pot-val"></div>
-    <div class="pot-sub">${sub}</div>
+    <div class="fader-wrap">
+      <input type="range" class="vslider ${colorClass}" min="${minV}" max="${maxV}" step="${stepV}" value="${initV}" aria-label="${label}" />
+      <div class="fader-ticks"><span>|</span><span>·</span><span>|</span><span>·</span><span>|</span></div>
+    </div>
   `;
   container.appendChild(unit);
-  const dial = unit.querySelector(".knob-dial");
-  const cap = unit.querySelector(".knob-cap");
+  const slider = unit.querySelector("input.vslider");
   const valEl = unit.querySelector(".pot-val");
   let cur = initV;
 
   function setVal(v, trigger) {
-    cur = Math.max(minV, Math.min(maxV, v));
-    const norm = (cur - minV) / (maxV - minV);
-    const deg = -135 + norm * 270;
-    cap.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+    cur = Math.max(minV, Math.min(maxV, Number(v)));
+    slider.value = cur;
     valEl.textContent = fmtFn(cur);
     if (trigger) onChange(cur);
   }
   setVal(initV, false);
 
-  let dragY = 0, dragStart = 0;
-  dial.addEventListener("pointerdown", e => {
-    initAudio();
-    dial.setPointerCapture(e.pointerId);
-    dragY = e.clientY; dragStart = cur;
-    const onMove = ev => {
-      const dy = dragY - ev.clientY;
-      setVal(dragStart + (dy / 130) * (maxV - minV), true);
-    };
-    const onUp = () => {
-      dial.removeEventListener("pointermove", onMove);
-      dial.removeEventListener("pointerup", onUp);
-    };
-    dial.addEventListener("pointermove", onMove);
-    dial.addEventListener("pointerup", onUp);
-  });
-  dial.addEventListener("wheel", e => {
+  slider.addEventListener("input", () => { initAudio(); setVal(slider.value, true); });
+  slider.addEventListener("dblclick", () => { initAudio(); setVal(initV, true); });
+  slider.addEventListener("wheel", e => {
     e.preventDefault();
     initAudio();
     const step = (maxV - minV) * 0.04;
     setVal(cur + (e.deltaY < 0 ? step : -step), true);
   }, { passive: false });
-  dial.addEventListener("dblclick", () => setVal(initV, true));
 
   POT_REFS[id] = { setVal };
 }
