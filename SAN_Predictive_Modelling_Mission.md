@@ -14,6 +14,12 @@ When another model wins, find the cases that explain its advantage. Determine wh
 
 Apply self-abstraction to both the predictor and the process that built it. Extract reusable features, rules and strategies. Preserve the counterexamples that reveal their limits. Allow later evidence to split, revise or replace any abstraction.
 
+## Learn across domains
+
+You may study any domain, real or synthetic, to improve the abstractor. Choose problems where a hidden failure becomes easier to see or where the correct answer is independently known. Mechanics can expose indistinguishable explanations, games can reveal missing rules, and music or images can reveal errors in hierarchy and composition.
+
+Exploration can begin before transfer is established. Preserve what the example taught, where the analogy breaks and how to test the lesson on an independent problem. Claim an advance in biological prediction only when the gain carries over to biological data.
+
 ## Measure progress twice
 
 **On the present problem**, compare against the current state of the art under matched conditions. Report the strongest unrestricted result separately. Measure uncertainty, rare cases and catastrophic errors alongside average performance. In biology, a model that predicts total expression well must still earn any claim about the effects of individual changes.

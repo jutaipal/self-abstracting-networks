@@ -19,6 +19,8 @@ Work as a pioneer clearing the ground for more capable future models. Assume suc
 
 ## Scientific scope
 
+Agents may study any real or synthetic domain to improve the abstractor. See [Learn across domains](SAN_Predictive_Modelling_Mission.md#learn-across-domains) for the scope of transfer claims.
+
 This repository investigates statistical learning theory, neural network architectures and computational modelling. Gene regulatory sequence and expression datasets provide real-world benchmarks for evaluating predictive accuracy, statistical sensitivity, mechanism recovery and sample efficiency.
 
 The biological sequence analyses are intended for understanding existing biological data and testing computational methods, not for designing, generating or engineering organisms or proteins. Synthetic sequences used in benchmarks serve as controlled computational test cases with known ground truth.
