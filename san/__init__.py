@@ -12,6 +12,8 @@ Layers:
                     budget-guarded LLM APIs + MockLLMProvider, asynchronous HumanAdviser, Composite).
   - `san.session` : Optional persistent, externally steerable multi-round SANSession (step/run,
                     ask/tell, pause/resume, JSON save/load, checkpoint/rollback, independent Kraft gate).
+  - `san.visionary`: Optional stall-triggered sparse beyond-horizon escape solver (PriorEffortField,
+                    vague-vision vMF cone + Warp-11 sparse jumper + Kraft-accounted Destructor).
 
 Specialists are imported lazily so `import san` stays lightweight and zero-torch.
 """
@@ -24,7 +26,7 @@ from . import core, guards
 from .core import SAN_CONTRACT_VERSION
 
 __version__ = "0.1.0"
-_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "itsa", "session"}
+_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "itsa", "session", "visionary"}
 
 
 def __getattr__(name: str) -> Any:
@@ -44,4 +46,5 @@ __all__ = [
     "guards",
     "itsa",
     "session",
+    "visionary",
 ]

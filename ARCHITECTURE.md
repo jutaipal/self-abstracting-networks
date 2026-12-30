@@ -47,6 +47,12 @@ Layer 2: Independently Usable Specialists (lazy-loaded; zero forced cross-import
          ├── san.session    : Optional persistent, steerable multi-round SANSession (pure JSON; zero pickle)
          │                    └── step/run, ask/tell, formulate_questions, pause/resume, checkpoint/rollback,
          │                        anti-adaptive val_screen/val_confirm cumulative Kraft gating
+         ├── san.visionary  : Optional stall-triggered sparse beyond-horizon escape solver (stdlib + NumPy)
+         │                    ├── PriorEffortField (sell-out KDE gradient, spiked-PC unmasking, realizable
+         │                    │   road-less-travelled weights, negative-PMI holes, F46 sparse bulge, H_prior)
+         │                    ├── VisionaryEscapeSolver (R >= R_min > H_curr, sparse s in {1,2,3}, vMF vague
+         │                    │   cone + minimax Warp-11 jumper, R <- 2R basin-escape escalation, Kraft Destructor)
+         │                    └── VisionaryDirectionProposer (san.core.FeatureProposer adapter)
          └── san.eval       : Paradigm-neutral evaluation
                               ├── evaluate_predictor_f45 & evaluate_generator
                               ├── evaluate_online_causal (enforces predict_one before observe/revise)
