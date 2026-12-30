@@ -51,6 +51,15 @@ from .red_plenty import (
     nested_macro_invariant_augment,
 )
 from .router import StrategicMetaAuditor
+from .soviet_planning import (
+    IADResult,
+    NovozhilovPartitionResult,
+    RentalSlotDecision,
+    dudkin_ershov_iad_solve,
+    golshtein_tretyakov_proximal_step,
+    kantorovich_rental_slot_gate,
+    novozhilov_feedback_cost_partition,
+)
 from .types import (
     CandidateEvaluation,
     DiagnosticState,
@@ -69,7 +78,9 @@ __all__ = [
     "FrontierProbePlan",
     "HASAOrchestrator",
     "HASARunReport",
+    "IADResult",
     "MissionSpec",
+    "NovozhilovPartitionResult",
     "ParallelEKIOrthogonalityReport",
     "ParallelEKIScoutWorker",
     "PillarProposal",
@@ -77,6 +88,7 @@ __all__ = [
     "PioneerSurveyorFrontierLoop",
     "RedPlentyMixResult",
     "RedPlentyPriorMixerWorker",
+    "RentalSlotDecision",
     "ScopedAbstractionCeilingResult",
     "StrategicMetaAuditor",
     "SymbolicASAWorker",
@@ -90,15 +102,19 @@ __all__ = [
     "check_parallel_eki_orthogonality",
     "confirm_frontier_proposals_kraft_mdl",
     "deduplicate_shift_shadows",
+    "dudkin_ershov_iad_solve",
     "estimate_nonlinear_residual_rbb",
     "fisher_information_speedup",
     "fit_convex_or_contrast_fusion",
     "fit_kantorovich_oof_mixer",
     "fit_scoped_feature_abstractor",
+    "golshtein_tretyakov_proximal_step",
     "is_shift_shadow",
     "kantorovich_optimal_alpha",
     "kantorovich_pareto_risk",
+    "kantorovich_rental_slot_gate",
     "kraft_shadow_price_accept",
     "nested_macro_invariant_augment",
+    "novozhilov_feedback_cost_partition",
     "synthesize_symbolic_frontier_probes",
 ]
