@@ -17,7 +17,7 @@
   },
   "M2_Gauss_Magnetism_Blind_Zero_Label": {
     "n_candidate_cols": 11,
-    "n_invariants_found": 3,
+    "n_invariants_found": 1,
     "top_equation": "dBz_dz = -0.9980*linear_dBy_dy -0.9979*linear_dBx_dx +0.0004",
     "ood_r2": 0.99999,
     "true_eq": "dBx_dx = -1.0000*dBy_dy -1.0000*dBz_dz  (i.e. div B = 0)"
@@ -69,5 +69,5 @@
     "supervised_null_rules": 0,
     "blind_zero_label_null_invariants": 0
   },
-  "wall_seconds": 6.25
+  "wall_seconds": 4.37
 }

@@ -66,6 +66,10 @@ from .implicit_law import (
     DiscoveredInvariant,
     ImplicitInvariantDiscoverer,
 )
+from .intrinsic_dimension import (
+    IntrinsicDimensionDiscoverer,
+    IntrinsicDimensionReport,
+)
 from .red_plenty import (
     RedPlentyMixResult,
     RedPlentyPriorMixerWorker,
@@ -117,6 +121,8 @@ __all__ = [
     "HASARunReport",
     "IADResult",
     "ImplicitInvariantDiscoverer",
+    "IntrinsicDimensionDiscoverer",
+    "IntrinsicDimensionReport",
     "MissionSpec",
     "NovozhilovPartitionResult",
     "ParallelEKIOrthogonalityReport",

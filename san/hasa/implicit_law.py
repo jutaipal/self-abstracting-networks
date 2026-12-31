@@ -58,6 +58,8 @@ class ImplicitInvariantDiscoverer:
         feature_names: Optional[Sequence[str]] = None,
         feature_units: Optional[Sequence[Optional[str]]] = None,
         top_k: int = 3,
+        deduplicate_jacobian: bool = True,
+        jacobian_indep_tol: float = 0.15,
     ) -> List[DiscoveredInvariant]:
         Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
         Xva = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
@@ -66,7 +68,7 @@ class ImplicitInvariantDiscoverer:
         names = list(feature_names) if feature_names is not None else [f"x{j}" for j in range(d)]
         units = list(feature_units) if feature_units is not None else None
 
-        found: List[DiscoveredInvariant] = []
+        found_with_fn: List[Tuple[DiscoveredInvariant, Any]] = []
         for j in range(d):
             col_tr = Xtr[:, j]
             col_va = Xva[:, j]
@@ -93,7 +95,35 @@ class ImplicitInvariantDiscoverer:
                 te_v = None if Xte is None else np.log(np.maximum(1.0 - Xte[:, j], 1e-6))
                 charts.append((f"ln(1-{names[j]})", np.log(1.0 - col_tr), np.log(1.0 - col_va), te_v))
 
-            best_for_j: Optional[DiscoveredInvariant] = None
+            best_for_j: Optional[Tuple[DiscoveredInvariant, Any]] = None
+
+            def _make_residual_fn(
+                col_j: int,
+                expr_nm_c: str,
+                sess_c: SANSession,
+                other_idx_c: List[int],
+                cross_k_list: List[int],
+            ):
+                def _eval_res(X_in: np.ndarray) -> np.ndarray:
+                    X2 = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+                    xj = X2[:, col_j]
+                    if expr_nm_c == f"{names[col_j]}^2":
+                        lhs_v = xj ** 2
+                    elif expr_nm_c == f"ln(1-{names[col_j]})":
+                        lhs_v = np.log(np.maximum(1.0 - xj, 1e-6))
+                    else:
+                        lhs_v = xj
+                    if cross_k_list:
+                        X_rhs = np.column_stack([X2[:, other_idx_c]] + [xj * X2[:, kk] for kk in cross_k_list])
+                    else:
+                        X_rhs = X2[:, other_idx_c]
+                    if sess_c.target_chart == "log":
+                        # Evaluate invariant directly in log space: ln(lhs) - z_hat = 0
+                        A = sess_c._build_design(sess_c._sanitize_X(X_rhs), sess_c.active_features)
+                        z_hat = A @ np.concatenate([sess_c.weights_, np.array([sess_c.bias_], dtype=np.float64)])
+                        return np.log(np.maximum(lhs_v, 1e-12)) - z_hat
+                    return lhs_v - sess_c.predict(X_rhs).mean
+                return _eval_res
 
             def _eval_and_record(
                 expr_nm: str,
@@ -182,8 +212,10 @@ class ImplicitInvariantDiscoverer:
                     nl_pen = 0.002 if inv.target_expr != names[inv.target_col] else 0.0
                     return inv.val_confirm_r2 - 0.005 * inv.n_rules - nl_pen
 
-                if best_for_j is None or _inv_score(cand) > _inv_score(best_for_j):
-                    best_for_j = cand
+                cross_k_list = [cross_src_cols[pos] for pos in sorted(cross_src_cols.keys())] if cross_src_cols else []
+                res_fn = _make_residual_fn(j, expr_nm, sess, other_idx, cross_k_list)
+                if best_for_j is None or _inv_score(cand) > _inv_score(best_for_j[0]):
+                    best_for_j = (cand, res_fn)
 
             for c_idx, (expr_nm, ytr_j, yva_j, yte_j) in enumerate(charts):
                 # Pass 1: Separable conservation law `g(x_j) = f(X_{-j})`
@@ -229,13 +261,88 @@ class ImplicitInvariantDiscoverer:
                             cross_src_cols=cross_src_cols,
                         )
             if best_for_j is not None:
-                found.append(best_for_j)
+                found_with_fn.append(best_for_j)
 
-        found.sort(
-            key=lambda inv: (inv.val_confirm_r2 - 0.005 * inv.n_rules - (0.002 if inv.target_expr != names[inv.target_col] else 0.0)),
+        found_with_fn.sort(
+            key=lambda pair: (pair[0].val_confirm_r2 - 0.005 * pair[0].n_rules - (0.002 if pair[0].target_expr != names[pair[0].target_col] else 0.0)),
             reverse=True,
         )
-        return found[:top_k]
+        if not deduplicate_jacobian or len(found_with_fn) <= 1:
+            return [inv for inv, _ in found_with_fn[:top_k]]
+
+        # Jacobian-rank algebraic independence filter (Implicit Function Theorem):
+        # Compute normalized finite-difference gradients grad_x F_m(x_s) at S untouched X_val
+        # points and drop any invariant whose gradient lies in the span of already-kept invariants!
+        n_probe = min(24, len(Xva))
+        probe_idx = np.linspace(0, len(Xva) - 1, n_probe, dtype=np.int64)
+        X_probe = Xva[probe_idx]
+        col_scales = np.maximum(np.std(Xtr, axis=0), 1e-6)
+        eps = 1e-4
+
+        def _grad_matrix(res_fn) -> np.ndarray:
+            # Returns (n_probe, d) normalized gradient vectors
+            G = np.zeros((n_probe, d), dtype=np.float64)
+            for col_a in range(d):
+                step = eps * col_scales[col_a]
+                Xp = X_probe.copy(); Xp[:, col_a] += step
+                Xm = X_probe.copy(); Xm[:, col_a] -= step
+                G[:, col_a] = (res_fn(Xp) - res_fn(Xm)) / (2.0 * step)
+            # Standardize gradient coordinates by column scale for unit-invariance
+            G = G * col_scales[None, :]
+            norms = np.linalg.norm(G, axis=1, keepdims=True)
+            norms = np.where(norms < 1e-10, 1.0, norms)
+            return G / norms
+
+        kept: List[DiscoveredInvariant] = []
+        kept_grads: List[np.ndarray] = []  # each (n_probe, d)
+        for inv, rfn in found_with_fn:
+            G_new = _grad_matrix(rfn)
+            if not kept_grads:
+                kept.append(inv)
+                kept_grads.append(G_new)
+            else:
+                # Pointwise orthogonal residual against span of accepted gradients at each x_s
+                orth_res = np.empty(n_probe, dtype=np.float64)
+                for s_i in range(n_probe):
+                    B_mat = np.column_stack([Gk[s_i] for Gk in kept_grads])  # (d, k)
+                    Q_mat, _ = np.linalg.qr(B_mat, mode="reduced")
+                    g_vec = G_new[s_i]
+                    proj = Q_mat @ (Q_mat.T @ g_vec)
+                    orth_res[s_i] = float(np.linalg.norm(g_vec - proj))
+                if float(np.median(orth_res)) >= float(jacobian_indep_tol):
+                    kept.append(inv)
+                    kept_grads.append(G_new)
+            if len(kept) >= top_k:
+                break
+        return kept
+
+    def estimate_algebraic_dimension(
+        self,
+        X_train: np.ndarray,
+        X_val: np.ndarray,
+        *,
+        X_test: Optional[np.ndarray] = None,
+        feature_names: Optional[Sequence[str]] = None,
+        feature_units: Optional[Sequence[Optional[str]]] = None,
+        jacobian_indep_tol: float = 0.15,
+    ) -> Dict[str, Any]:
+        """Discover all algebraically independent constraints `k` and report exact manifold
+        dimension `algebraic_dim = ambient_dim - k` via Jacobian-rank deduplication."""
+        Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        d = int(Xtr.shape[1])
+        invs = self.discover(
+            X_train, X_val, X_test=X_test,
+            feature_names=feature_names, feature_units=feature_units,
+            top_k=d, deduplicate_jacobian=True, jacobian_indep_tol=jacobian_indep_tol,
+        )
+        k_indep = len(invs)
+        return {
+            "ambient_dim": d,
+            "n_independent_invariants": k_indep,
+            "algebraic_dim": max(0, d - k_indep),
+            "equations": [iv.equation_str for iv in invs],
+            "invariants": invs,
+        }
 
 
 __all__ = [
