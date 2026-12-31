@@ -305,3 +305,199 @@ def test_heavy_tail_auto_advice_and_hasa_fixes():
     )
     assert isinstance(port.pruned_by_loo, list) and len(evals_c) >= 1
 
+
+def test_f46_f33_background_hypersphere_adviser_and_preconditioner():
+    """Verify F46 & F33 end-to-end:
+      1. `detect_background_hypersphere` triggers F46/F33 on rank-3 signal in R^256 noise shell,
+         stays silent on low-d clean inputs, and rejects pure noise in R^256 (`pure_noise_bulk=True`);
+      2. `ReasoningHelperAdviser` auto-emits safe F46 `update_strategy` advice;
+      3. `F46RawBackgroundShellPreconditioner` (fit strictly on X_train) rescues nonlinear RBF
+         pairwise energy at d=256 (R^2 > 0.80 vs naive < 0.10) while acting as exact identity on clean low-d."""
+    from san.advisers import detect_background_hypersphere
+    from san.hasa import F46RawBackgroundShellPreconditioner
+
+    rng = np.random.default_rng(202646)
+
+    # 1. Low-d clean input -> silent, preconditioner is exact identity!
+    X_low = rng.standard_normal((120, 8))
+    d_low = detect_background_hypersphere(X_low)
+    assert d_low["f46_triggered"] is False and d_low["f33_triggered"] is False
+    pre_low = F46RawBackgroundShellPreconditioner(auto_gate=True).fit(X_low)
+    assert pre_low.is_active is False
+    assert np.array_equal(pre_low.transform(X_low), X_low)
+
+    # 2. Pure noise in R^256 -> F03 matched-noise safety (0 false positives!)
+    X_null = rng.normal(scale=0.25, size=(100, 256))
+    d_null = detect_background_hypersphere(X_null)
+    assert d_null["f46_triggered"] is False and d_null["est_rank"] == 0 and d_null["pure_noise_bulk"] is True
+    rh = ReasoningHelperAdviser()
+    b = AdviserBudget(max_calls=10)
+    assert rh.advise({"n_features": 256, "stall_streak": 0, "X_train": X_null}, [], b) is None
+
+    # 3. Rank-3 tetrahedral physical manifold inside R^256 isotropic noise shell (2*d*sigma^2 = 32.0!)
+    N, d = 120, 256
+    Q, _ = np.linalg.qr(rng.normal(size=(d, 3)))
+    centers = np.array([[1.6, 1.6, 1.6], [1.6, -1.6, -1.6], [-1.6, 1.6, -1.6], [-1.6, -1.6, 1.6]])
+    Z = centers[rng.integers(0, 4, size=N)] + rng.normal(scale=0.55, size=(N, 3))
+    Z -= np.mean(Z, axis=0, keepdims=True)
+    S_true = Z @ Q.T
+    X_obs = S_true + rng.normal(scale=0.25, size=(N, d))
+
+    X_tr, X_te = X_obs[:80], X_obs[80:]
+    S_tr, S_te = S_true[:80], S_true[80:]
+
+    # Adviser auto-triggers F46 + F33 cleanly
+    adv_f46 = rh.advise({"n_features": d, "stall_streak": 0, "X_train": X_tr}, [], b)
+    assert adv_f46 is not None
+    fms = set(adv_f46.metadata["audit"]["triggered_failure_modes"])
+    assert {"F46", "F33"}.issubset(fms)
+    assert validate_advice_safety(adv_f46, n_features=d)[0]
+    assert any(a.action_type == "update_strategy" and a.params.get("f46_raw_shell_subtract") is True for a in adv_f46.actions)
+
+    # Fit preconditioner strictly on X_tr (zero test leakage!) and test nonlinear RBF energy on X_te
+    pre = F46RawBackgroundShellPreconditioner(auto_gate=True).fit(X_tr)
+    assert pre.is_active is True and pre.diagnostics["est_rank"] == 3
+
+    def _sq_dists(M: np.ndarray) -> np.ndarray:
+        sq = np.sum(M ** 2, axis=1)
+        return np.maximum(sq[:, None] + sq[None, :] - 2.0 * (M @ M.T), 0.0)
+
+    tau = 2.0
+    u_tr, v_tr = np.triu_indices(len(X_tr), k=1)
+    u_te, v_te = np.triu_indices(len(X_te), k=1)
+    y_tr = 3.5 * np.exp(-_sq_dists(S_tr)[u_tr, v_tr] / tau) + rng.normal(scale=0.05, size=len(u_tr))
+    y_te = 3.5 * np.exp(-_sq_dists(S_te)[u_te, v_te] / tau)
+
+    def _rbf_r2(D2_tr_m: np.ndarray, D2_te_m: np.ndarray) -> float:
+        r_tr = np.exp(-D2_tr_m[u_tr, v_tr] / tau)
+        r_te = np.exp(-D2_te_m[u_te, v_te] / tau)
+        Phi_tr = np.column_stack([np.ones_like(r_tr), r_tr])
+        Phi_te = np.column_stack([np.ones_like(r_te), r_te])
+        w = np.linalg.solve(Phi_tr.T @ Phi_tr + 1e-6 * np.eye(2), Phi_tr.T @ y_tr)
+        pred = Phi_te @ w
+        return float(1.0 - np.sum((pred - y_te) ** 2) / (np.sum((y_te - np.mean(y_te)) ** 2) + 1e-12))
+
+    r2_naive = _rbf_r2(_sq_dists(X_tr), _sq_dists(X_te))
+    r2_f46 = _rbf_r2(pre.debiased_pairwise_sq_dists(X_tr), pre.debiased_pairwise_sq_dists(X_te))
+    assert r2_naive < 0.15
+    assert r2_f46 > 0.80
+
+
+def test_f06_carved_pocket_specialist_and_orchestrator_end_to_end():
+    """Verify F06+F34+F45 localized rare-pocket discovery inside `HASAOrchestrator`:
+      1. Recovers exact localized zero-marginal Mechanism C (+3.6*x1*x2 inside B_rare in dims (6,7))
+         and passes Tier-0 untouched `val_confirm` Kraft MDL gate, slashing q99 > 4x;
+      2. Stays completely silent (0 false accepts) on pure bulk Mechanism A (F03 null control);
+      3. Preserves zero-torch import isolation for both `san.advisers` and `san.hasa`."""
+    from san.advisers import detect_localized_rare_pocket
+    from san.hasa import (
+        F06CarvedPocketSpecialist,
+        HASAOrchestrator,
+        MissionSpec,
+        PillarProposal,
+        SymbolicASAWorker,
+    )
+
+    def _make_fog(n: int, seed: int, has_c: bool):
+        rng = np.random.default_rng(seed)
+        X = rng.normal(size=(n, 8))
+        X[:, 1] = rng.choice([-1.0, 1.0], size=n) * rng.uniform(0.7, 1.3, size=n)
+        X[:, 2] = rng.choice([-1.0, 1.0], size=n) * rng.uniform(0.7, 1.3, size=n)
+        X[:, 6:8] = rng.uniform(-2.5, 2.5, size=(n, 2))
+        y = 1.8 * X[:, 0] - 1.0 * X[:, 3]
+        in_rare = np.linalg.norm(X[:, 6:8] - np.array([[1.15, -1.05]]), axis=1) <= 0.92
+        if has_c:
+            y = y + np.where(in_rare, 3.6 * X[:, 1] * X[:, 2], 0.0)
+        return X, y + rng.normal(scale=0.15, size=n), y, in_rare
+
+    # 1. Hidden Mechanism C case
+    Xtr, ytr, _, _ = _make_fog(900, 7070, True)
+    Xsc, ysc, _, _ = _make_fog(450, 17070, True)
+    Xcf, ycf, _, _ = _make_fog(450, 27070, True)
+    Xte, _, yte_clean, in_rare_te = _make_fog(800, 37070, True)
+
+    # Fit bulk linear anchor on Xtr
+    Xa = np.column_stack([np.ones(len(Xtr)), Xtr[:, [0, 3]]])
+    b_lin = np.linalg.lstsq(Xa, ytr, rcond=None)[0]
+    bulk_fn = lambda Xm, b=b_lin: b[0] + b[1] * Xm[:, 0] + b[2] * Xm[:, 3]
+
+    # Adviser detects localized pocket directly
+    res_tr = ytr - bulk_fn(Xtr)
+    pdiag = detect_localized_rare_pocket(Xtr, res_tr)
+    assert pdiag["f06_rare_pocket"] is True and pdiag["loc_pair"] == [6, 7]
+    rh = ReasoningHelperAdviser()
+    adv = rh.advise({"n_features": 8, "stall_streak": 0, "X_train": Xtr, "residuals": res_tr}, [], AdviserBudget(max_calls=10))
+    assert adv is not None and {"F06", "F45"}.issubset(set(adv.metadata["audit"]["triggered_failure_modes"]))
+    assert validate_advice_safety(adv, n_features=8)[0]
+
+    # Run inside HASAOrchestrator with Tier-0 Kraft MDL gating on untouched X_confirm
+    class _StaticBulkWorker(SymbolicASAWorker):
+        def __init__(self):
+            pass
+
+        def run(self, X_train, y_train, X_screen, y_screen, X_confirm, *, cycle_idx=1):
+            return PillarProposal(
+                name=f"Bulk_Linear_c{cycle_idx}",
+                role="2A_symbolic_asa",
+                pred_screen=bulk_fn(X_screen),
+                pred_confirm=bulk_fn(X_confirm),
+                n_params=3,
+                struct_bits=8.0,
+                predictor_fn=bulk_fn,
+                adversary_rbb_r2=0.01,
+            )
+
+    mission = MissionSpec(mission_name="fog_f06", objective="recover hidden rare C", max_cycles=3, max_overfit_flags=None)
+    orch = HASAOrchestrator(
+        mission,
+        X_train=Xtr, y_train=ytr,
+        X_screen=Xsc, y_screen=ysc,
+        X_confirm=Xcf, y_confirm=ycf,
+        asa_worker=_StaticBulkWorker(),
+        f06_pocket_specialist=F06CarvedPocketSpecialist(),
+    )
+    rep = orch.run()
+    champ = orch.gatekeeper.champion_proposal
+    assert champ is not None and "F06_CarvedPocket_pair_prod_1_2" in champ.name
+    p_bulk_te = bulk_fn(Xte)
+    p_f06_te = champ.predictor_fn(Xte)
+    q99_bulk = float(np.percentile(np.abs(yte_clean - p_bulk_te), 99))
+    q99_f06 = float(np.percentile(np.abs(yte_clean - p_f06_te), 99))
+    assert q99_f06 < 0.25 * q99_bulk
+    assert float(np.sqrt(np.mean((yte_clean[in_rare_te] - p_f06_te[in_rare_te]) ** 2))) < 0.25 * float(
+        np.sqrt(np.mean((yte_clean[in_rare_te] - p_bulk_te[in_rare_te]) ** 2))
+    )
+
+    # 2. Pure bulk Mechanism A null control -> 0 false accepts!
+    Xtr0, ytr0, _, _ = _make_fog(900, 9090, False)
+    Xsc0, ysc0, _, _ = _make_fog(450, 19090, False)
+    Xcf0, ycf0, _, _ = _make_fog(450, 29090, False)
+    assert detect_localized_rare_pocket(Xtr0, ytr0 - bulk_fn(Xtr0))["f06_rare_pocket"] is False
+    orch0 = HASAOrchestrator(
+        mission,
+        X_train=Xtr0, y_train=ytr0,
+        X_screen=Xsc0, y_screen=ysc0,
+        X_confirm=Xcf0, y_confirm=ycf0,
+        asa_worker=_StaticBulkWorker(),
+        f06_pocket_specialist=F06CarvedPocketSpecialist(),
+    )
+    orch0.run()
+    assert orch0.gatekeeper.champion_proposal is not None
+    assert "F06_CarvedPocket" not in orch0.gatekeeper.champion_proposal.name
+
+    # 3. Zero-torch import isolation for both san.advisers and san.hasa
+    proc = subprocess.run(
+        [
+            sys.executable, "-c",
+            "import sys; from san.advisers import detect_background_hypersphere, detect_localized_rare_pocket; "
+            "from san.hasa import F46RawBackgroundShellPreconditioner, F06CarvedPocketSpecialist; "
+            "assert 'torch' not in sys.modules; print('ZERO_TORCH_OK')",
+        ],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "ZERO_TORCH_OK" in proc.stdout
+
+

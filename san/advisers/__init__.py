@@ -37,7 +37,9 @@ from .reasoning_helper import (
     ReasoningAudit,
     ReasoningHelperAdviser,
     assess_maturity_policy,
+    detect_background_hypersphere,
     detect_heavy_tails,
+    detect_localized_rare_pocket,
     load_reasoning_helper_docs,
 )
 
@@ -67,7 +69,9 @@ __all__ = [
     "VALID_ADVISER_KINDS",
     "VALID_FEATURE_KINDS",
     "assess_maturity_policy",
+    "detect_background_hypersphere",
     "detect_heavy_tails",
+    "detect_localized_rare_pocket",
     "load_reasoning_helper_docs",
     "validate_advice_safety",
 ]

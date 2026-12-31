@@ -129,6 +129,8 @@ from .recursive_runner import (
 from .router import StrategicMetaAuditor
 from .specialists import (
     DecoyProbeResult,
+    F06CarvedPocketSpecialist,
+    F46RawBackgroundShellPreconditioner,
     FormulationSpecialist,
     MatchedDecoyRepresentationSpecialist,
     ParetoParentConsolidator,
@@ -170,6 +172,8 @@ __all__ = [
     "ExperimentalDirectionHead",
     "ExperimentalPlan",
     "ExternalEKIPillar",
+    "F06CarvedPocketSpecialist",
+    "F46RawBackgroundShellPreconditioner",
     "FormulationSpecialist",
     "FrontierProbePlan",
     "HASAOrchestrator",
