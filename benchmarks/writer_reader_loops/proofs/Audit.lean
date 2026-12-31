@@ -1,0 +1,12 @@
+import WriterReaderLoops
+
+#print axioms WriterReaderLoops.retraction_implies_idempotent
+#print axioms WriterReaderLoops.idempotent_iter_collapse
+#print axioms WriterReaderLoops.non_idempotence_witnesses_bug
+#print axioms WriterReaderLoops.gauge_invariant_writer_implies_confluence
+#print axioms WriterReaderLoops.gauge_confluence_all_hops
+#print axioms WriterReaderLoops.euler_harmonic_energy_identity
+#print axioms WriterReaderLoops.symplectic_kick_and_drift_preserve_area
+#print axioms WriterReaderLoops.rg_noise_ball_phase_transition
+#print axioms WriterReaderLoops.coarse_graining_micro_loss_irreversible
+#print axioms WriterReaderLoops.linear_drift_accumulates_with_hops

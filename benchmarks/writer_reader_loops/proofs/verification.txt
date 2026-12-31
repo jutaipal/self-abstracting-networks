@@ -1,0 +1,10 @@
+'WriterReaderLoops.retraction_implies_idempotent' does not depend on any axioms
+'WriterReaderLoops.idempotent_iter_collapse' does not depend on any axioms
+'WriterReaderLoops.non_idempotence_witnesses_bug' does not depend on any axioms
+'WriterReaderLoops.gauge_invariant_writer_implies_confluence' does not depend on any axioms
+'WriterReaderLoops.gauge_confluence_all_hops' does not depend on any axioms
+'WriterReaderLoops.euler_harmonic_energy_identity' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.symplectic_kick_and_drift_preserve_area' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.rg_noise_ball_phase_transition' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.coarse_graining_micro_loss_irreversible' does not depend on any axioms
+'WriterReaderLoops.linear_drift_accumulates_with_hops' depends on axioms: [propext, Quot.sound]
