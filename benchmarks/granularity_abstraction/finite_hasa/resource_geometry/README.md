@@ -81,6 +81,10 @@ The program fits each seed separately by least squares on log length versus log 
 
 **Scope.** The action values were supplied, so intrinsic dimension was controlled by design. The pilot tests the estimator in a transparent setting. It provides no evidence yet that learning a metric improves SAN or that dimension is the optimal number of features. A costly decoder, rare events, task structure, measurement noise and insufficient coverage may all change what can safely be compressed. For example, adding action-dependent constants that force one action always to win need not change any distance between states. One action can then suffice even with a high geometric dimension.
 
+## Multiple objects in high dimensions
+
+The [mixed-dimension follow-up](mixed_dimension/README.md) compares polygon scaling, MST, SAN TwoNN, neighbour likelihood, PCA and disjoint chord angles in 1,024 coordinates. For nested objects, neighbours of a rare 32-dimensional point often came from another object. Test several possible memberships and scales before using local dimension to guide a merge. The finite decision bound above requires no estimate of intrinsic dimension.
+
 ## Next discriminating experiment
 
 - **Goal.** Decide whether changes in the geometry of action advantages predict when to split, merge, measure or revive a dormant feature.
