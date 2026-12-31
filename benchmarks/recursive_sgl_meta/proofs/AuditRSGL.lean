@@ -1,0 +1,10 @@
+import RecursiveSGLTheory
+
+#print axioms RecursiveSGLTheory.scalar_threshold_rank_invariant
+#print axioms RecursiveSGLTheory.rare_localized_signal_killed_by_global_threshold
+#print axioms RecursiveSGLTheory.nested_macro_branching_bloat
+#print axioms RecursiveSGLTheory.all_in_recursion_amortization_threshold
+#print axioms RecursiveSGLTheory.one_register_monotone_cannot_separate_parity
+#print axioms RecursiveSGLTheory.observational_equivalence_requires_query
+#print axioms RecursiveSGLTheory.neural_residual_dominates_symbolic_ceiling
+#print axioms RecursiveSGLTheory.adaptive_meta_remedy_dominates_fixed

@@ -1,0 +1,31 @@
+section	arm_or_regime	solved_or_disc	setup_work	solve_work	all_in_work	cost_per_solve_or_rmse
+Exp2_RSGL	Flat_Elementary_1x	5.4/16 (34%)	0	14550	14550	2716
+Exp2_RSGL	Flat_Elementary_HighBudget	7.8/16 (49%)	0	41627	41627	5352
+Exp2_RSGL	Naive_Nested_L2	6.8/16 (42%)	28927	14127	43053	6352
+Exp2_RSGL	Learned_Order_Only	7.8/16 (49%)	28927	14421	43348	5571
+Exp2_RSGL	Best_Fixed_Remedy_Neural	7.2/16 (45%)	0	9367	9367	1305
+Exp2_RSGL	RSGL_LearnedMeta_Full	14.8/16 (92%)	33855	17720	51575	3495
+Exp1_HS_R1_PreTransformHighDMask	NoSub	0%	0	43.0	5.1ms	RMSE=4.0450
+Exp1_HS_R1_PreTransformHighDMask	PostScalar_b9e65e5f	0%	0	0.0	2.2ms	RMSE=4.0450
+Exp1_HS_R1_PreTransformHighDMask	PreRaw_Global_Unprot	80%	0	1.0	7.9ms	RMSE=0.7785
+Exp1_HS_R1_PreTransformHighDMask	Adaptive_HS_Protected	80%	0	2.0	7.9ms	RMSE=0.7785
+Exp1_HS_R2_StructuredAnisoNuisance	NoSub	0%	0	39.0	7.7ms	RMSE=2.3070
+Exp1_HS_R2_StructuredAnisoNuisance	PostScalar_b9e65e5f	0%	0	0.8	2.5ms	RMSE=2.3679
+Exp1_HS_R2_StructuredAnisoNuisance	PreRaw_Global_Unprot	60%	0	2.8	3.2ms	RMSE=1.0763
+Exp1_HS_R2_StructuredAnisoNuisance	Adaptive_HS_Protected	60%	0	6.0	5.5ms	RMSE=1.0649
+Exp1_HS_R3_RareGenuinePocket_F06	NoSub	0%	0	49.0	17.1ms	RMSE=1.2005
+Exp1_HS_R3_RareGenuinePocket_F06	PostScalar_b9e65e5f	0%	0	15.2	7.0ms	RMSE=1.2462
+Exp1_HS_R3_RareGenuinePocket_F06	PreRaw_Global_Unprot	0%	0	15.2	6.8ms	RMSE=1.2462
+Exp1_HS_R3_RareGenuinePocket_F06	Adaptive_HS_Protected	80%	0	16.0	9.0ms	RMSE=0.5793
+Exp1_HS_R4_WeakComplementaryPair	NoSub	20%	0	64.0	22.9ms	RMSE=1.0166
+Exp1_HS_R4_WeakComplementaryPair	PostScalar_b9e65e5f	0%	0	1.0	16.2ms	RMSE=1.0377
+Exp1_HS_R4_WeakComplementaryPair	PreRaw_Global_Unprot	0%	0	1.0	16.3ms	RMSE=1.0377
+Exp1_HS_R4_WeakComplementaryPair	Adaptive_HS_Protected	20%	0	15.8	18.1ms	RMSE=1.0166
+Exp1_HS_R5_HeavyNullCompute	NoSub	100%	0	64.0	41.4ms	RMSE=1.0070
+Exp1_HS_R5_HeavyNullCompute	PostScalar_b9e65e5f	100%	0	0.0	35.4ms	RMSE=1.0070
+Exp1_HS_R5_HeavyNullCompute	PreRaw_Global_Unprot	100%	0	0.0	37.1ms	RMSE=1.0070
+Exp1_HS_R5_HeavyNullCompute	Adaptive_HS_Protected	100%	0	0.0	34.1ms	RMSE=1.0070
+Exp1_HS_R6_CleanLinear_b9e65e5f	NoSub	80%	0	64.0	21.2ms	RMSE=0.3114
+Exp1_HS_R6_CleanLinear_b9e65e5f	PostScalar_b9e65e5f	100%	0	16.0	7.5ms	RMSE=0.2001
+Exp1_HS_R6_CleanLinear_b9e65e5f	PreRaw_Global_Unprot	100%	0	16.0	7.6ms	RMSE=0.2001
+Exp1_HS_R6_CleanLinear_b9e65e5f	Adaptive_HS_Protected	100%	0	16.0	7.8ms	RMSE=0.2001

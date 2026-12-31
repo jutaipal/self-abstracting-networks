@@ -1,0 +1,10 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+PASS: RecursiveSGLTheory.lean (8 thms, 0 warnings, 0 sorry)
+'RecursiveSGLTheory.scalar_threshold_rank_invariant' depends on axioms: [propext, Quot.sound]
+'RecursiveSGLTheory.rare_localized_signal_killed_by_global_threshold' does not depend on any axioms
+'RecursiveSGLTheory.nested_macro_branching_bloat' depends on axioms: [propext, Quot.sound]
+'RecursiveSGLTheory.all_in_recursion_amortization_threshold' depends on axioms: [propext, Quot.sound]
+'RecursiveSGLTheory.one_register_monotone_cannot_separate_parity' does not depend on any axioms
+'RecursiveSGLTheory.observational_equivalence_requires_query' does not depend on any axioms
+'RecursiveSGLTheory.neural_residual_dominates_symbolic_ceiling' depends on axioms: [propext, Quot.sound]
+'RecursiveSGLTheory.adaptive_meta_remedy_dominates_fixed' depends on axioms: [propext, Quot.sound]
