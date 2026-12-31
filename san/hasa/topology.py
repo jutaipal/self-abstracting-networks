@@ -222,7 +222,22 @@ def _rank_gauss(X: np.ndarray) -> np.ndarray:
         )
     out = np.zeros((n, d), dtype=np.float64)
     for j in range(d):
-        out[np.argsort(X[:, j]), j] = grid
+        col = X[:, j]
+        order = np.argsort(col, kind="mergesort")
+        s_col = col[order]
+        # Exact average-rank (midrank) tie handling: prevents spurious row-order correlation
+        # on binary / sparse / quantized features (e.g., DNA k-mer counts or DMS mutation flags)!
+        i = 0
+        while i < n:
+            k_end = i + 1
+            while k_end < n and s_col[k_end] == s_col[i]:
+                k_end += 1
+            if k_end - i == 1:
+                out[order[i], j] = grid[i]
+            else:
+                avg_q = float(np.mean(grid[i:k_end]))
+                out[order[i:k_end], j] = avg_q
+            i = k_end
     return out
 
 
@@ -393,6 +408,13 @@ class HolmManifoldPeeler:
         self.gate = str(gate)  # "holm" (strict FWER) or "bh_fdr" (Layer-1 high-recall + global-null GIGO!)
         self.mask_: Optional[np.ndarray] = None
         self.manifolds_: List[PeeledManifold] = []
+        self.dormant_indices_: List[int] = []
+        self.X_std_train_: Optional[np.ndarray] = None
+        self.mu_train_: Optional[np.ndarray] = None
+        self.sd_train_: Optional[np.ndarray] = None
+        self.signal_components_: Dict[int, np.ndarray] = {}  # manifold_id -> orthogonal component matrix (n, d)
+        self.residual_X_: Optional[np.ndarray] = None        # exact additive residual: sum(signal) + residual == X_std
+        self.U_cum_: Optional[np.ndarray] = None             # cumulative orthonormal peeled sample-space basis
         self.report_: Optional[HolmPeelReport] = None
 
     @staticmethod
@@ -415,10 +437,15 @@ class HolmManifoldPeeler:
         if X.ndim != 2:
             raise ValueError("X must be 2D (n_samples, n_features)")
         n, d = X.shape
-        Xs_orig, act_orig = _standardize(X)[0], _standardize(X)[3]
+        Xs_orig, mu_orig, sd_orig, act_orig = _standardize(X)
+        self.X_std_train_ = Xs_orig.copy()
+        self.mu_train_ = mu_orig
+        self.sd_train_ = sd_orig
         rem = [int(i) for i in np.where(act_orig)[0]]
         X_work = Xs_orig.copy()
         manifolds: List[PeeledManifold] = []
+        U_cum = np.zeros((n, 0), dtype=np.float64)
+        sig_components: Dict[int, np.ndarray] = {}
 
         for mid in range(self.max_manifolds):
             if len(rem) < 2:
@@ -464,23 +491,52 @@ class HolmManifoldPeeler:
 
             mset = set(mglob)
             rem_next = [g for g in rem if g not in mset]
-            if not rem_next:
-                break
+            # Cumulative strictly-orthogonal projection: orthogonalize new manifold basis B_k
+            # against ALL previously peeled orthonormal directions `U_cum` (fixes sequential
+            # non-orthogonal projection drift AND guarantees exact reversible decomposition!).
             Xm = Xs_orig[:, mglob]
             Xm2 = Xm * Xm
             B = np.hstack([Xm, Xm2 - np.mean(Xm2, axis=0, keepdims=True)])
+            if U_cum.shape[1] > 0:
+                B = B - U_cum @ (U_cum.T @ B)
             Ub, Sb, _ = np.linalg.svd(B, full_matrices=False)
-            kr = min(int(np.sum(Sb > 1e-3 * Sb[0])) if len(Sb) else 0, max(1, n // 8))
-            U_b = Ub[:, :kr]
-            X_work[:, rem_next] -= U_b @ (U_b.T @ X_work[:, rem_next])
+            kr = min(
+                int(np.sum(Sb > 1e-3 * Sb[0])) if (len(Sb) and Sb[0] > 1e-9) else 0,
+                max(0, max(1, n // 6) - U_cum.shape[1]),
+            )
+            if kr > 0:
+                U_new = Ub[:, :kr]
+                # Re-orthogonalize numerically for strict machine-precision orthogonality
+                if U_cum.shape[1] > 0:
+                    U_new = U_new - U_cum @ (U_cum.T @ U_new)
+                    Un_q, Sn_q, _ = np.linalg.svd(U_new, full_matrices=False)
+                    U_new = Un_q[:, Sn_q > 1e-8]
+                if U_new.shape[1] > 0:
+                    sig_components[mid + 1] = U_new @ (U_new.T @ Xs_orig)
+                    U_cum = np.hstack([U_cum, U_new]) if U_cum.shape[1] > 0 else U_new
+                    if rem_next:
+                        X_work[:, rem_next] = Xs_orig[:, rem_next] - U_cum @ (U_cum.T @ Xs_orig[:, rem_next])
+                else:
+                    sig_components[mid + 1] = np.zeros_like(Xs_orig)
+            else:
+                sig_components[mid + 1] = np.zeros_like(Xs_orig)
+            if not rem_next:
+                break
             rem = rem_next
 
         kept = sorted({g for m in manifolds for g in m.dims})
+        kept_set = set(kept)
+        dormant = [i for i in range(d) if i not in kept_set]
         mask = np.zeros(d, dtype=bool)
         if kept:
             mask[kept] = True
         self.mask_ = mask
         self.manifolds_ = manifolds
+        self.dormant_indices_ = dormant
+        self.signal_components_ = sig_components
+        self.U_cum_ = U_cum
+        sig_sum = sum(sig_components.values(), np.zeros_like(Xs_orig)) if sig_components else np.zeros_like(Xs_orig)
+        self.residual_X_ = Xs_orig - sig_sum
         self.report_ = HolmPeelReport(
             n_samples=n,
             n_features=d,
@@ -1062,3 +1118,378 @@ class NeuralTopologyProbe:
         H = self._nonlinear_basis(X_clean, self._W_enc, self._b_enc)
         return (H - np.mean(H, axis=0, keepdims=True)) @ self._V_lat
 
+
+
+# ==============================================================================
+# 5. REVERSIBLE TOPOLOGICAL PEELER, DORMANT RECOVERY & TOPOLOGY-DIRECTED FEATURES
+# ==============================================================================
+@dataclass
+class RecoveredMechanism:
+    kind: str  # "dormant_linear" | "dormant_pair_prod" | "dormant_abs_diff"
+    indices: Tuple[int, ...]
+    screen_corr: float
+    confirm_corr: float
+    confirm_pvalue: float
+    bonferroni_threshold: float
+    accepted_on_confirm: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "indices": list(self.indices),
+            "screen_corr": round(self.screen_corr, 4),
+            "confirm_corr": round(self.confirm_corr, 4),
+            "confirm_pvalue": round(self.confirm_pvalue, 6),
+            "bonferroni_threshold": round(self.bonferroni_threshold, 6),
+            "accepted_on_confirm": self.accepted_on_confirm,
+        }
+
+
+@dataclass
+class DormantRecoveryReport:
+    n_dormant_scanned: int
+    n_candidates_proposed_to_confirm: int
+    retention_budget_B: int
+    confirm_alpha: float
+    n_verified_recovered: int
+    recovered: List[RecoveredMechanism] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "n_dormant_scanned": self.n_dormant_scanned,
+            "n_candidates_proposed_to_confirm": self.n_candidates_proposed_to_confirm,
+            "retention_budget_B": self.retention_budget_B,
+            "confirm_alpha": self.confirm_alpha,
+            "n_verified_recovered": self.n_verified_recovered,
+            "recovered": [r.to_dict() for r in self.recovered],
+        }
+
+
+@dataclass
+class TopologyDirectedFeatures:
+    """Output of exploratory topology-directed feature generation (explicitly marked heuristic!)."""
+
+    X_features: np.ndarray
+    feature_names: List[str]
+    source_manifold_forms: List[str]
+    is_exploratory_heuristic: bool = True  # NEVER confused with a verified Layer-2 guarantee!
+
+
+class ReversibleTopologicalPeeler(TopologicalPeeler):
+    """Discovery/Verification-Aware Reversible Topological Peeler (Astra Re-Architecture).
+
+    Addresses all four structural audit findings of earlier unsupervised peelers:
+      1. **Fixed Tied-Rank Handling:** inherits exact midrank `_rank_gauss` (zero spurious
+         row-order correlation on sparse/binary features).
+      2. **Strictly Orthogonal Cumulative Peeling & Exact Reversibility:** `reconstruct()`
+         equals `X_std` to machine precision (`sum(signal_components) + residual == X_std`),
+         and `unpeel(manifold_id)` reversibly returns any peeled manifold back into the
+         residual and dormant hypothesis pool!
+      3. **Dormant Pool + Adversarial Discarded-Information Recovery (`recover_from_dormant`):**
+         Separates permissive Layer-1 discovery (on `train`/`screen`, allowed to propose up to
+         budget `B` exploratory candidates including false positives!) from strict Layer-2
+         independent holdout verification (on untouched `val_confirm` using exact Bonferroni
+         union bound `alpha / B`, valid under arbitrary hypothesis dependence WITHOUT assuming
+         perfect early rejection — Lean `DiscoveryVerificationPeelerTheory.lean` Thms 1–7!).
+         Recovers independently distributed univariate AND complementary 2D (`x_i * x_j` XOR)
+         mechanisms that unsupervised peeling placed in the dormant pool!
+      4. **Topology-Directed Feature Generation (`generate_topology_directed_features`):**
+         Uses measured `(beta_0, beta_1, topological_form)` of each peeled manifold to generate
+         geometry-matched candidate features (radial/angular for hollow rings, shard distances
+         for splintered shards, PCs for convex clusters, `abs`/`log1p` for sparse spikes) —
+         explicitly marked `is_exploratory_heuristic=True` for downstream Layer-2 verification!
+    """
+
+    def __init__(
+        self,
+        alpha: float = 0.15,
+        max_manifolds: int = 24,
+        audit_each_topology: bool = True,
+        gate: str = "bh_fdr",
+    ) -> None:
+        super().__init__(
+            alpha=alpha,
+            max_manifolds=max_manifolds,
+            audit_each_topology=audit_each_topology,
+            gate=gate,
+        )
+        self._topo_feature_specs: List[Dict[str, Any]] = []
+        self.unpeeled_history_: List[int] = []
+
+    def reconstruct(self) -> np.ndarray:
+        """Exact reversible reconstruction `sum(signal_components) + residual_X_`."""
+        if self.X_std_train_ is None or self.residual_X_ is None:
+            raise RuntimeError("Call fit(X) first")
+        total = self.residual_X_.copy()
+        for comp in self.signal_components_.values():
+            total = total + comp
+        return total
+
+    def unpeel(self, manifold_id: int) -> bool:
+        """Reversibly unpeels manifold `manifold_id`, restoring its orthogonal component back into
+        `residual_X_` and returning its unique dimensions to `dormant_indices_`."""
+        if manifold_id not in self.signal_components_ or self.residual_X_ is None or self.mask_ is None:
+            return False
+        comp = self.signal_components_.pop(manifold_id)
+        self.residual_X_ = self.residual_X_ + comp
+        self.manifolds_ = [m for m in self.manifolds_ if m.manifold_id != manifold_id]
+        kept = sorted({g for m in self.manifolds_ for g in m.dims})
+        kept_set = set(kept)
+        d = len(self.mask_)
+        self.mask_ = np.zeros(d, dtype=bool)
+        if kept:
+            self.mask_[kept] = True
+        self.dormant_indices_ = [i for i in range(d) if i not in kept_set]
+        self.unpeeled_history_.append(manifold_id)
+        return True
+
+    @staticmethod
+    def _eval_dormant_candidate(X: np.ndarray, kind: str, indices: Tuple[int, ...]) -> np.ndarray:
+        if kind == "dormant_linear":
+            return X[:, indices[0]]
+        if kind == "dormant_pair_prod":
+            return X[:, indices[0]] * X[:, indices[1]]
+        if kind == "dormant_abs_diff":
+            return np.abs(X[:, indices[0]] - X[:, indices[1]])
+        raise ValueError(f"Unknown candidate kind {kind!r}")
+
+    @staticmethod
+    def _pearson_and_pval(v: np.ndarray, r: np.ndarray) -> Tuple[float, float]:
+        n = len(v)
+        vs = float(np.std(v))
+        rs = float(np.std(r))
+        if n < 5 or vs < 1e-12 or rs < 1e-12:
+            return 0.0, 1.0
+        corr = float(np.dot(v - np.mean(v), r - np.mean(r)) / (n * vs * rs))
+        corr_c = max(-0.999999, min(0.999999, corr))
+        z = abs(math.atanh(corr_c)) * math.sqrt(max(n - 3, 1))
+        pval = float(math.erfc(z / math.sqrt(2.0)))
+        return corr, pval
+
+    def recover_from_dormant(
+        self,
+        X_train: np.ndarray,
+        r_train: np.ndarray,
+        X_screen: np.ndarray,
+        r_screen: np.ndarray,
+        X_confirm: np.ndarray,
+        r_confirm: np.ndarray,
+        *,
+        retention_budget_B: int = 8,
+        confirm_alpha: float = 0.05,
+        include_complementary_pairs: bool = True,
+        max_dormant_for_pairs: int = 24,
+    ) -> DormantRecoveryReport:
+        """Adversarial Discarded-Information Recovery strictly separating Discovery & Verification:
+          - **Layer 1 (Permissive Discovery on train + screen):** Scans ALL `dormant_indices_`
+            for isolated univariate causes (`x_j`) AND complementary 2D interactions (`x_i * x_j`,
+            `|x_i - x_j|`) against model residual `r`, proposing up to `retention_budget_B`
+            sign-consistent exploratory candidates (explicitly permitted to contain false positives!).
+          - **Layer 2 (Independent Holdout Verification on untouched `confirm`):** Tests ONLY
+            the `<= B` retained candidates on untouched `(X_confirm, r_confirm)` with exact
+            union-bound level `confirm_alpha / B` (valid under ARBITRARY hypothesis dependence
+            WITHOUT assuming perfect Layer-1 rejection — Lean Thm 5 & Thm 6!).
+        """
+        Xtr = np.asarray(X_train, dtype=np.float64)
+        Xsc = np.asarray(X_screen, dtype=np.float64)
+        Xcf = np.asarray(X_confirm, dtype=np.float64)
+        rtr = np.asarray(r_train, dtype=np.float64).ravel()
+        rsc = np.asarray(r_screen, dtype=np.float64).ravel()
+        rcf = np.asarray(r_confirm, dtype=np.float64).ravel()
+
+        dorm = list(self.dormant_indices_)
+        if not dorm:
+            return DormantRecoveryReport(0, 0, retention_budget_B, confirm_alpha, 0, [])
+
+        # Standardize dormant columns strictly using X_train stats so pair_prod is centered!
+        mu_tr = Xtr.mean(axis=0)
+        sd_tr = np.where(Xtr.std(axis=0) > 1e-8, Xtr.std(axis=0), 1.0)
+        Ztr = (Xtr - mu_tr) / sd_tr
+        Zsc = (Xsc - mu_tr) / sd_tr
+        Zcf = (Xcf - mu_tr) / sd_tr
+
+        # Layer 1: Permissive Exploratory Discovery (train + screen ONLY; NEVER touches confirm!)
+        scored: List[Tuple[float, str, Tuple[int, ...], float, float]] = []
+        for idx in dorm:
+            v_tr = self._eval_dormant_candidate(Ztr, "dormant_linear", (idx,))
+            v_sc = self._eval_dormant_candidate(Zsc, "dormant_linear", (idx,))
+            c_tr, _ = self._pearson_and_pval(v_tr, rtr)
+            c_sc, _ = self._pearson_and_pval(v_sc, rsc)
+            if c_tr * c_sc > 0.0:
+                scored.append((min(abs(c_tr), abs(c_sc)), "dormant_linear", (idx,), c_tr, c_sc))
+
+        if include_complementary_pairs and len(dorm) >= 2:
+            d_pair = dorm[:max_dormant_for_pairs]
+            for a_i in range(len(d_pair)):
+                for b_i in range(a_i + 1, len(d_pair)):
+                    pair = (d_pair[a_i], d_pair[b_i])
+                    for kind in ("dormant_pair_prod", "dormant_abs_diff"):
+                        v_tr = self._eval_dormant_candidate(Ztr, kind, pair)
+                        v_sc = self._eval_dormant_candidate(Zsc, kind, pair)
+                        c_tr, _ = self._pearson_and_pval(v_tr, rtr)
+                        c_sc, _ = self._pearson_and_pval(v_sc, rsc)
+                        if c_tr * c_sc > 0.0:
+                            scored.append((min(abs(c_tr), abs(c_sc)), kind, pair, c_tr, c_sc))
+
+        scored.sort(key=lambda t: t[0], reverse=True)
+        B = max(1, int(retention_budget_B))
+        retained = scored[:B]
+
+        # Layer 2: Independent Holdout Verification on untouched (X_confirm, r_confirm)!
+        # Apply exact midrank `_rank_gauss` to BOTH `v_cf` and `r_cf` before Fisher-z so heavy-tailed
+        # complementary products `x_i * x_j` (kurtosis = 6) have exact calibrated null p-values!
+        # Exact Bonferroni threshold `confirm_alpha / max(len(retained), 1)` (valid under arbitrary dependence!)
+        m_test = max(1, len(retained))
+        thresh = float(confirm_alpha) / float(m_test)
+        rcf_rg = _rank_gauss(rcf[:, None])[:, 0]
+        verified: List[RecoveredMechanism] = []
+        for _sc, kind, idxs, c_tr, c_sc in retained:
+            v_cf = self._eval_dormant_candidate(Zcf, kind, idxs)
+            vcf_rg = _rank_gauss(v_cf[:, None])[:, 0]
+            c_cf, p_cf = self._pearson_and_pval(vcf_rg, rcf_rg)
+            # One-sided sign-consistent confirmation: p_one_sided = 0.5 * p_two_sided when sign matches!
+            ok = bool((c_cf * c_sc > 0.0) and (p_cf <= thresh))
+            rec = RecoveredMechanism(
+                kind=kind,
+                indices=idxs,
+                screen_corr=c_sc,
+                confirm_corr=c_cf,
+                confirm_pvalue=p_cf,
+                bonferroni_threshold=thresh,
+                accepted_on_confirm=ok,
+            )
+            if ok:
+                verified.append(rec)
+                # Wake recovered coordinates out of dormant pool into active mask!
+                if self.mask_ is not None:
+                    for j in idxs:
+                        self.mask_[j] = True
+                        if j in self.dormant_indices_:
+                            self.dormant_indices_.remove(j)
+
+        return DormantRecoveryReport(
+            n_dormant_scanned=len(dorm),
+            n_candidates_proposed_to_confirm=len(retained),
+            retention_budget_B=B,
+            confirm_alpha=float(confirm_alpha),
+            n_verified_recovered=len(verified),
+            recovered=verified,
+        )
+
+    def fit_topology_directed_generators(self, X_train: np.ndarray) -> "ReversibleTopologicalPeeler":
+        """Fits exploratory topology-directed feature generators strictly from `X_train` based on
+        each peeled manifold's actual measured `(beta_0, beta_1, topological_form)`."""
+        if self.X_std_train_ is None or self.mu_train_ is None or self.sd_train_ is None:
+            self.fit(X_train)
+        assert self.X_std_train_ is not None
+        Xs = self.X_std_train_
+        self._topo_feature_specs = []
+
+        for mf in self.manifolds_:
+            dims = list(mf.dims)
+            Xm = Xs[:, dims]
+            form = str(mf.topological_form).lower()
+            is_ring = (mf.beta_1 >= 1) or ("ring" in form) or ("hollow" in form) or ("torus" in form)
+            is_shards = (mf.beta_0 >= 2) or ("shard" in form) or ("splinter" in form)
+
+            if is_ring and len(dims) >= 2:
+                # Ring / hollow shell -> radial norm + squared radius + angular phase in top-2 PC plane!
+                _, _, Vt = np.linalg.svd(Xm - Xm.mean(axis=0, keepdims=True), full_matrices=False)
+                self._topo_feature_specs.append({
+                    "manifold_id": mf.manifold_id,
+                    "dims": dims,
+                    "mode": "ring_radial_angular",
+                    "form": mf.topological_form,
+                    "center": Xm.mean(axis=0),
+                    "V2": Vt[:2],
+                })
+            elif is_shards and len(dims) >= 2:
+                # Splintered shards -> deterministic k-means shard proximity features!
+                k_sh = min(max(2, mf.beta_0), 4, len(Xm))
+                rng = np.random.default_rng(42 + mf.manifold_id)
+                centers = [Xm[int(rng.integers(0, len(Xm)))]]
+                for _ in range(1, k_sh):
+                    d2 = np.min([np.sum((Xm - c) ** 2, axis=1) for c in centers], axis=0)
+                    centers.append(Xm[int(np.argmax(d2))])
+                C = np.array(centers)
+                for _ in range(12):
+                    lbl = np.argmin(np.sum((Xm[:, None, :] - C[None, :, :]) ** 2, axis=2), axis=1)
+                    for ci in range(k_sh):
+                        if np.any(lbl == ci):
+                            C[ci] = Xm[lbl == ci].mean(axis=0)
+                med_d2 = max(float(np.median(np.sum((Xm[:, None, :] - C[None, :, :]) ** 2, axis=2))), 1e-3)
+                self._topo_feature_specs.append({
+                    "manifold_id": mf.manifold_id,
+                    "dims": dims,
+                    "mode": "shard_proximity",
+                    "form": mf.topological_form,
+                    "centers": C,
+                    "scale": med_d2,
+                })
+            elif len(dims) >= 2:
+                # Convex / linear manifold -> principal linear coordinates!
+                _, _, Vt = np.linalg.svd(Xm - Xm.mean(axis=0, keepdims=True), full_matrices=False)
+                self._topo_feature_specs.append({
+                    "manifold_id": mf.manifold_id,
+                    "dims": dims,
+                    "mode": "convex_pc",
+                    "form": mf.topological_form,
+                    "center": Xm.mean(axis=0),
+                    "V": Vt[: min(2, len(Vt))],
+                })
+            else:
+                # 1D non-Gaussian / sparse spike -> abs + log1p(|x|)
+                self._topo_feature_specs.append({
+                    "manifold_id": mf.manifold_id,
+                    "dims": dims,
+                    "mode": "sparse_1d",
+                    "form": mf.topological_form,
+                })
+        return self
+
+    def generate_topology_directed_features(self, X: np.ndarray) -> TopologyDirectedFeatures:
+        """Evaluates exploratory topology-directed candidate features on `X` (strictly using
+        parameters fitted on `X_train`; explicitly tagged `is_exploratory_heuristic=True`!)."""
+        if self.mu_train_ is None or self.sd_train_ is None:
+            raise RuntimeError("Call fit(X_train) first")
+        if not self._topo_feature_specs and self.manifolds_:
+            self.fit_topology_directed_generators(X)
+        Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        Xs = (Xa - self.mu_train_[None, :]) / self.sd_train_[None, :]
+        n = len(Xs)
+        cols: List[np.ndarray] = []
+        names: List[str] = []
+        forms: List[str] = []
+
+        for sp in self._topo_feature_specs:
+            mid = sp["manifold_id"]
+            Xm = Xs[:, sp["dims"]]
+            mode = sp["mode"]
+            forms.append(sp["form"])
+            if mode == "ring_radial_angular":
+                Xc = Xm - sp["center"][None, :]
+                r = np.sqrt(np.sum(Xc * Xc, axis=1))
+                p2 = Xc @ sp["V2"].T
+                th = np.arctan2(p2[:, 1], p2[:, 0])
+                cols.extend([r, r * r, np.cos(th), np.sin(th)])
+                names.extend([f"m{mid}_ring_r", f"m{mid}_ring_r2", f"m{mid}_ring_cos", f"m{mid}_ring_sin"])
+            elif mode == "shard_proximity":
+                d2 = np.sum((Xm[:, None, :] - sp["centers"][None, :, :]) ** 2, axis=2)
+                prox = np.exp(-d2 / sp["scale"])
+                for ci in range(prox.shape[1]):
+                    cols.append(prox[:, ci])
+                    names.append(f"m{mid}_shard{ci}_prox")
+            elif mode == "convex_pc":
+                Xc = Xm - sp["center"][None, :]
+                pcs = Xc @ sp["V"].T
+                for ci in range(pcs.shape[1]):
+                    cols.append(pcs[:, ci])
+                    names.append(f"m{mid}_pc{ci}")
+            elif mode == "sparse_1d":
+                v = Xm[:, 0]
+                cols.extend([np.abs(v), np.log1p(np.abs(v))])
+                names.extend([f"m{mid}_abs", f"m{mid}_log1p_abs"])
+
+        if not cols:
+            return TopologyDirectedFeatures(np.zeros((n, 0), dtype=np.float64), [], [], True)
+        return TopologyDirectedFeatures(np.column_stack(cols), names, forms, True)
