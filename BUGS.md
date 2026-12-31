@@ -134,3 +134,36 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+## `BUG-PROJ-01` — A successful finite projection can exceed its tolerance
+
+- **Date / branch / commit** 2026-12-31, `unified-self-abstractor-api@7744150357feee8ac6705522f063983e6dccd251`
+- **Severity / status** High, open. Analytical counterexample, no Python experiments.
+- **Location** `san/hasa/math_graph_projector.py:527-530,581-595,618-635`
+- **Minimal reproducer** Complete three-bit input cube, target equal to zero on even parity and 4e-10 on odd parity. Request 1e-11. Every unary function on a bit is affine on that bit. The compact basis has degree at most two, hence zero inner product with signed parity under the uniform law. Its maximum error is at least 2e-10 by the missing parity coefficient. The table grain is at least 1e-9 so both target levels round to zero.
+- **Symptom and impact** Table error 4e-10 exceeds the request. The audit rounds it to zero, and replay of the same constant table can show zero drift. Stability and fidelity answer different questions.
+- **Root cause** Absolute grain floor, unconditional acceptance of the table and rounding inside the certificate.
+- **Temporary workaround** Check the unrounded maximum independently. Reject unresolved precision or use integer ticks.
+- **Required regression** Demand either a verified tolerance or explicit failure on the input above. Reject nonfinite inputs and contradictory labels at the same address. Ensure every reported upper bound dominates the unrounded discrepancy.
+
+## `BUG-PROJ-02` — Round trip and refinement exercise narrower paths than advertised
+
+- **Date / branch / commit** 2026-12-31, `unified-self-abstractor-api@7744150357feee8ac6705522f063983e6dccd251`
+- **Severity / status** High, open contract discrepancy. Static review.
+- **Location** `san/hasa/math_graph_projector.py:139-151,189-194,574-586,613-626,650-652`
+- **Minimal reproducer** Follow the fallback through readback. Its display omits table values, input mapping and offset. The returned callable is a bound method of the same graph. Every stage starts on the full target. The second fit forces the previous tier or fallback.
+- **Symptom and impact** The result cannot establish that a freshly decoded formula reproduces the function, that the full selector is idempotent, or that warm starts save work.
+- **Root cause** The display, shared evaluator and tier-specific replay substitute for separate representations and full replay.
+- **Temporary workaround** Treat the display as a label and the replay as a diagnostic.
+- **Required regression** Serialize, discard the original, decode independently and call the public writer with the same frozen library. Exercise tier changes and compare the incremental correction with a direct solve.
+
+## `BUG-PROJ-03` — A small nonlinear residual can pass without a terminal preimage
+
+- **Date / branch / commit** 2026-12-31, `unified-self-abstractor-api@c237320d`, still present at `77441503`
+- **Severity / status** High, open. Analytical counterexample.
+- **Location** `san/hasa/finitist_graph_mdl.py:715-795` at `77441503`, lines 511–591 at `c237320d`.
+- **Minimal reproducer** Choose f(x) = x² + δ with 0 < δ < min(tol, 1e-8), f′(x) = 2x and pseudo-orbit (0,0).
+- **Symptom and impact** Initial residual passes and displacement is zero. The fixed endpoint 0 has no real preimage. The example targets exact terminal anchoring only.
+- **Root cause** Residual check precedes derivative check and supplies no existence witness.
+- **Temporary workaround** Describe the output as a residual-qualified approximate trajectory.
+- **Required regression** Distinguish approximate feasibility from existence. Require a checked preimage witness or a valid enclosure for a stronger certificate.
