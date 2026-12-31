@@ -1,0 +1,49 @@
+{
+  "build_ns": {
+    "atom_prior": 50031660,
+    "decoy": 31738233,
+    "director_fit": 15386890,
+    "flat_replay": 59711443,
+    "meta": 261260648,
+    "mine1": 152424,
+    "mine2": 87360,
+    "nested": 34708345,
+    "nested_prior": 46513921,
+    "pair": 31471893,
+    "prior": 89394,
+    "remine": 74972,
+    "repair": 40096287,
+    "salvage": 63447124,
+    "source": 49316324,
+    "stop": 26891328
+  },
+  "online_ns": {
+    "atom_prior": 143483759,
+    "atoms": 139776544,
+    "constant": 143213298,
+    "decoy": 165299333,
+    "director": 203150462,
+    "double": 142220888,
+    "flat_replay": 139706961,
+    "nested": 143157751,
+    "nested_prior": 137147120,
+    "pair": 141953023,
+    "post": 142138260,
+    "repair": 142338670
+  },
+  "peak_rss_kib": 48856,
+  "setup_ns": {
+    "atom_prior": 126328706,
+    "atoms": 26891328,
+    "constant": 522893595,
+    "decoy": 31738233,
+    "director": 522893595,
+    "double": 26891328,
+    "flat_replay": 170867224,
+    "nested": 111155781,
+    "nested_prior": 123050751,
+    "pair": 107831969,
+    "post": 76447436,
+    "repair": 214774164
+  }
+}

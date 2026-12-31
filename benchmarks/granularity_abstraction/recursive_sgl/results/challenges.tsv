@@ -1,0 +1,24 @@
+tag	script	repeat	work	trials	calls	rollbacks	queries	first	status	rmse	errors	cat
+G12/repeat/stop/0	n?n?n?:bca	False	4898	198	514	6	0	nbncna	accepted	1.1811523841312077	180	14
+G12/repeat/stop/1	n?n?n?:bca	True	7395	199	695	7	1	nbncna	accepted	1.669473455270372e-16	0	0
+G12/once/stop/0	n?n?n?:bca	False	4898	198	514	6	0	nbncna	accepted	9.179876615605665e-17	0	0
+G12/once/stop/1	n?n?n?:bca	False	4898	198	514	6	1	nbncna	accepted	9.179876615605665e-17	0	0
+G12/repeat/pair/0	000:bca	False	4272	146	462	6	0	nbncna	accepted	1.1811523841312077	180	14
+G12/repeat/pair/1	000:bca	True	6769	147	643	7	1	nbncna	accepted	1.669473455270372e-16	0	0
+G12/once/pair/0	000:bca	False	4272	146	462	6	0	nbncna	accepted	9.179876615605665e-17	0	0
+G12/once/pair/1	000:bca	False	4272	146	462	6	1	nbncna	accepted	9.179876615605665e-17	0	0
+G12/repeat/nested/0	01:bca	False	3763	108	414	4	0	nbncna	accepted	1.1811523841312077	180	14
+G12/repeat/nested/1	01:bca	True	6260	109	595	5	1	nbncna	accepted	1.669473455270372e-16	0	0
+G12/once/nested/0	01:bca	False	3763	108	414	4	0	nbncna	accepted	9.179876615605665e-17	0	0
+G12/once/nested/1	01:bca	False	3763	108	414	4	1	nbncna	accepted	9.179876615605665e-17	0	0
+G12/repeat/atom_prior/0	n?n?n?:bca	False	4296	148	464	6	0	nbncna	accepted	1.1811523841312077	180	14
+G12/repeat/atom_prior/1	n?n?n?:bca	True	6793	149	645	7	1	nbncna	accepted	1.669473455270372e-16	0	0
+G12/once/atom_prior/0	n?n?n?:bca	False	4296	148	464	6	0	nbncna	accepted	9.179876615605665e-17	0	0
+G12/once/atom_prior/1	n?n?n?:bca	False	4296	148	464	6	1	nbncna	accepted	9.179876615605665e-17	0	0
+G11/one_register		False	19041	1786	1790	0	0		exhausted			
+G11/stop/4200		True	4199	501	-1	-1	0		budget			
+G11/stop/30000		True	29997	3034	-1	-1	0		budget			
+G11/stop/5000000	00016e610001006e6179	True	230388	18607	-1	-1	0		accepted	3.5456208856710364e-16	0	0
+G11/pair/4200		True	4199	499	-1	-1	0		budget			
+G11/pair/30000		True	30000	2965	-1	-1	0		budget			
+G11/pair/5000000	00016e610001006e6179	True	81472	6579	-1	-1	0		accepted	3.5456208856710364e-16	0	0
