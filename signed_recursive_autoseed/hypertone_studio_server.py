@@ -772,7 +772,51 @@ class HypertoneStudioEngine:
         ps /= ps.sum()
         return int(self.rng.choice(25, p=ps)) - 12
 
-    def _next_4_chords(self, eff: Dict) -> List[Dict]:
+    def _infer_user_phrase_abstraction(self, user_events: Sequence[Dict], eff: Dict) -> Dict:
+        """Inverse Dual-Codec MDL + gesture inference on live keyboard notes (`L1 · MOTIF`)."""
+        if not user_events or len(user_events) < 2:
+            return {}
+        midis = [int(e.get("midi", 60)) for e in user_events[-12:]]
+        dts = [max(40.0, float(e.get("dt_ms", 280.0))) for e in user_events[-12:]][1:]
+        ivs = [int(np.clip(midis[i] - midis[i - 1], -12, 12)) for i in range(1, len(midis))]
+
+        # 1. Chromaticism / wide-leap tension -> nudges Edgy vs Hit
+        chromatic = sum(1 for iv in ivs if abs(iv) in (1, 6, 10, 11) or abs(iv) >= 8) / max(1, len(ivs))
+        # 2. Rhythmic IOI spread & speed -> nudges LIVE! & rhythmic density
+        ioi_cv = float(np.std(dts) / max(np.mean(dts), 1e-3)) if len(dts) >= 2 else 0.25
+        mean_dt = float(np.mean(dts)) if dts else 300.0
+        # 3. Inverse Dual-Codec 3-mer community match (argmin_k NLL over G1..G6 + any loaded U1..Un!)
+        best_k, best_ll = 0, float("inf")
+        n_comm = len(self.codec.get("pots", []))
+        for k in range(n_comm):
+            tbl = self.codec["pots"][k]
+            ll = 0.0
+            for idx_i, iv in enumerate(ivs):
+                b = iv + 12
+                p1 = ivs[idx_i - 1] + 12 if idx_i >= 1 else -1
+                p2 = ivs[idx_i - 2] + 12 if idx_i >= 2 else -1
+                p = float(self._table_prob(tbl, b, p1, p2))
+                ll += -math.log2(max(p, 1e-6))
+            if ll < best_ll:
+                best_ll = ll
+                best_k = k
+        # 4. Chord quality inference if user played a cluster of 3+ notes
+        pcs = sorted({m % 12 for m in midis[-4:]})
+        root_pc = midis[-1] % 12
+        rel = {(p - root_pc) % 12 for p in pcs}
+        chord_qual = "dim" if (3 in rel and 6 in rel) else ("min" if 3 in rel else ("maj" if 4 in rel else ("sus" if 5 in rel else ("min" if root_pc in (2, 4, 9) else "maj"))))
+        return {
+            "intervals": [int(np.clip(iv, -7, 7)) for iv in ivs[-8:]],
+            "chromatic": round(float(chromatic), 3),
+            "ioi_cv": round(float(ioi_cv), 3),
+            "mean_dt_ms": round(mean_dt, 1),
+            "best_community_idx": int(best_k),
+            "best_community_id": f"G{best_k + 1}",
+            "root_pc": int(root_pc),
+            "chord_qual": chord_qual,
+        }
+
+    def _next_4_chords(self, eff: Dict, n_bars: int = 4, phrase_inf: Optional[Dict] = None) -> List[Dict]:
         if eff.get("sellout"):
             base = [
                 {"name": "C [SELL]", "root": 36, "walk": [36, 48, 36, 48], "chord": [60, 64, 67]},
@@ -780,32 +824,46 @@ class HypertoneStudioEngine:
                 {"name": "Am[SELL]", "root": 45, "walk": [45, 57, 45, 57], "chord": [69, 72, 76]},
                 {"name": "F [SELL]", "root": 41, "walk": [41, 53, 41, 53], "chord": [65, 69, 72]},
             ]
-            return base
+            return base[:n_bars]
 
         user_keys = eff.get("userKeys") or []
         key_steer = eff.get("keySteer", "both")
         semi = int(eff.get("transposeSemi", 0)) % 12
         genre_a = eff.get("genreA", "jazz")
         harm_mode = eff.get("harmMode", "markov")
-        vision = int(eff.get("vision", 1))
+        vision_on = bool(eff.get("visionEnabled", True))
+        vision = int(eff.get("vision", 1)) if vision_on else 0
         pedal = bool(eff.get("pedalPoint", False))
         rand = eff["randomness"]
+        n_bars = max(1, min(4, int(n_bars)))
 
         chords = []
-        for b in range(4):
-            if b < 2 and key_steer == "both" and len(user_keys) > 0:
-                um = int(user_keys[-1])
+        for b in range(n_bars):
+            if b < min(2, n_bars) and key_steer == "both" and len(user_keys) > 0:
+                um = int(user_keys[-(b + 1)] if len(user_keys) >= b + 1 else user_keys[-1])
                 pc = um % 12
                 rb = 36 + pc
                 if rb > 47:
                     rb -= 12
                 bm = 60 + pc
-                is_min = pc in (2, 4, 6, 9, 11)
+                qual = (phrase_inf or {}).get("chord_qual", "min" if pc in (2, 4, 6, 9, 11) else "maj")
+                if qual == "dim":
+                    c_tones = [bm, bm + 3, bm + 6, bm + 10]
+                    q_lbl = "m7b5"
+                elif qual == "sus":
+                    c_tones = [bm, bm + 5, bm + 7, bm + 10]
+                    q_lbl = "9sus4"
+                elif qual == "min":
+                    c_tones = [bm + 3, bm + 7, bm + 10, bm + 14]
+                    q_lbl = "m9"
+                else:
+                    c_tones = [bm + 4, bm + 7, bm + 11, bm + 14]
+                    q_lbl = "maj9"
                 ch = {
-                    "name": f"{['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][pc]}{'m9' if is_min else 'maj9'} [KEYS]",
+                    "name": f"{['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][pc]}{q_lbl} [L1]",
                     "root": rb,
-                    "walk": [rb, rb + (3 if is_min else 4), rb + 7, rb + 5],
-                    "chord": [bm + (3 if is_min else 4), bm + 7, bm + (10 if is_min else 11), bm + 14],
+                    "walk": [rb, rb + (3 if qual in ("min", "dim") else 4), rb + (6 if qual == "dim" else 7), rb + 5],
+                    "chord": c_tones,
                 }
             elif vision == 2:
                 ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
@@ -873,10 +931,19 @@ class HypertoneStudioEngine:
             self.theme_intervals = [int(x) for x in self.rng.choice([-5, -3, -2, 2, 3, 5, 7], size=8)]
 
         eff, m_audit = project_orthogonal_musical_controls(raw_params)
+        n_bars = max(1, min(4, int(raw_params.get("phraseBars", 4))))
+        user_events = raw_params.get("userEvents") or []
+        phrase_inf = self._infer_user_phrase_abstraction(user_events, eff) if (len(user_events) >= 2 and eff.get("keySteer", "both") != "off") else {}
+
+        # Apply inverse Dual-Codec inference from live L1 keyboard playing (smoothly without breaking Σ⁻¹!)
+        if phrase_inf:
+            eff["edgy"] = float(np.clip(0.75 * eff["edgy"] + 0.25 * phrase_inf["chromatic"], 0.02, 0.98))
+            eff["live"] = float(np.clip(0.75 * eff["live"] + 0.25 * min(1.0, phrase_inf["ioi_cv"]), 0.02, 0.98))
+
         bpm = float(eff["bpm"])
         beat_s = 60.0 / bpm
-        phrase_s = 16.0 * beat_s  # Exact 4-bar duration!
-        tail_s = 0.65             # Smooth reverb tail (overlap-added seamlessly by WebAudio!)
+        phrase_s = float(n_bars * 4.0) * beat_s  # Exact 1-, 2-, or 4-bar gapless boundary!
+        tail_s = 0.65
         n_total = int(round((phrase_s + tail_s) * SR))
 
         drums_b = FastStereoBus(n_total)
@@ -885,18 +952,21 @@ class HypertoneStudioEngine:
         lead_b = FastStereoBus(n_total)
 
         a_vec = np.array(eff.get("a", [0.7, 0.5, 0.1, 0.2, 0.4, 0.3]), dtype=np.float64)
+        if phrase_inf and phrase_inf["best_community_idx"] < len(a_vec):
+            a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.28)
         b_vec = np.array(eff.get("b", [0.2, 0.3, 0.2, 0.6, 0.5, 0.4]), dtype=np.float64)
         wA = (a_vec / max(a_vec.sum(), 1e-6)).tolist()
         wB = (b_vec / max(b_vec.sum(), 1e-6)).tolist()
 
-        chords4 = self._next_4_chords(eff)
+        chords4 = self._next_4_chords(eff, n_bars=n_bars, phrase_inf=phrase_inf)
         genre_a = eff.get("genreA", "jazz")
         genre_b = eff.get("genreB", "jazz")
         live = eff["live"]
         edgy = eff["edgy"]
         hit = eff["hit"]
         rand = eff["randomness"]
-        ji_pure = bool(eff.get("jiPure", False) or int(eff.get("vision", 1)) == 3)
+        vision_on = bool(eff.get("visionEnabled", True))
+        ji_pure = bool(eff.get("jiPure", False) or (vision_on and int(eff.get("vision", 1)) == 3))
         sellout = bool(eff.get("sellout", False))
         nest_mode = eff.get("nestMode", "pocket")
         nest_depth = eff["nestDepth"]
@@ -934,11 +1004,14 @@ class HypertoneStudioEngine:
         melody_notes: List[Tuple[float, int]] = []
         prev1, prev2 = 12, 12
         user_keys = eff.get("userKeys") or []
-        if len(user_keys) >= 2 and eff.get("keySteer", "both") != "off":
+        if phrase_inf and phrase_inf.get("intervals"):
+            self.theme_intervals = list(phrase_inf["intervals"])
+            self.last_midi = int(user_keys[-1]) if user_keys else self.last_midi
+        elif len(user_keys) >= 2 and eff.get("keySteer", "both") != "off":
             self.theme_intervals = [int(np.clip(user_keys[i] - user_keys[i - 1], -7, 7)) for i in range(1, len(user_keys))][-8:]
             self.last_midi = int(user_keys[-1])
 
-        for bar in range(4):
+        for bar in range(n_bars):
             ch = chords4[bar]
             bar_t = bar * 4.0 * beat_s
             is_burst = (bar == 3) or (arc == "build")
@@ -1132,9 +1205,11 @@ class HypertoneStudioEngine:
         return {
             "wav_b64": wav_b64,
             "phrase_sec": round(phrase_s, 4),
+            "n_bars": n_bars,
             "render_ms": round((time.time() - t0) * 1000.0, 1),
             "chords": [c["name"] for c in chords4],
             "n_notes": len(melody_notes),
+            "phrase_inference": phrase_inf,
             "metrics": {
                 "d_eff": d_eff,
                 "p_hit": p_hit,
@@ -1236,10 +1311,16 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
   .status {{ font-size:10px; color:#86efac; background:#111611; border:1px solid #2b3a2b; border-radius:4px; padding:5px 7px; margin-top:6px; }}
   .kbd-wrap {{ background:#0d0f0c; border:2px solid #2b2f28; border-radius:5px; padding:7px; overflow-x:auto; }}
   .kbd {{ position:relative; display:flex; height:112px; min-width:640px; }}
-  .wk {{ flex:1; background:linear-gradient(180deg,#ede4cc,#d4c7a5); border:1px solid #6b614b; border-radius:0 0 5px 5px; cursor:pointer; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:4px; color:#4a4233; font-size:9px; font-weight:800; }}
+  .wk {{ flex:1; background:linear-gradient(180deg,#ede4cc,#d4c7a5); border:1px solid #6b614b; border-radius:0 0 5px 5px; cursor:pointer; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:4px; color:#4a4233; font-size:8.5px; font-weight:800; text-align:center; line-height:1.15; user-select:none; }}
   .wk.on {{ background:#f59e0b; color:#1a0f02; }}
-  .bk {{ position:absolute; top:0; width:3.9%; height:58%; background:linear-gradient(180deg,#2a2824,#0d0c0b); border:1px solid #000; border-radius:0 0 4px 4px; z-index:4; cursor:pointer; color:#9c927d; font-size:8px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:3px; }}
+  .wk.l3-host {{ background:linear-gradient(180deg,#fef3c7,#e8cfa0); }}
+  .wk.l3-nest {{ background:linear-gradient(180deg,#e0f2fe,#bae6fd); color:#0c4a6e; }}
+  .bk {{ position:absolute; top:0; width:3.9%; height:60%; background:linear-gradient(180deg,#2a2824,#0d0c0b); border:1px solid #000; border-radius:0 0 4px 4px; z-index:4; cursor:pointer; color:#d8ceb8; font-size:7px; font-weight:800; display:flex; align-items:flex-end; justify-content:center; padding:0 1px 4px; text-align:center; line-height:1.05; user-select:none; }}
   .bk.on {{ background:#d97706; color:#fff; }}
+  .bk.vis-key {{ background:linear-gradient(180deg,#3b1d5a,#1c0d2e); color:#e9d5ff; border-color:#7c3aed; }}
+  .abs-sw {{ display:inline-flex; gap:3px; background:#0e110d; border:1px solid #485042; border-radius:5px; padding:2px; }}
+  .abs-btn {{ background:#1b2019; color:#b6b09f; border:1px solid transparent; border-radius:3px; padding:3px 7px; font-family:inherit; font-size:9px; font-weight:900; cursor:pointer; }}
+  .abs-btn.active {{ background:#9b7a38; border-color:#e7ca88; color:#13110d; }}
 </style>
 </head>
 <body>
@@ -1324,11 +1405,13 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <div class="vu"><div class="vu-t">P(HIT)</div><div class="vu-n" id="vu-h">0.80</div><div class="vu-ndl" id="nd-h"></div></div>
           <div class="vu"><div class="vu-t">BITS/NOTE</div><div class="vu-n" id="vu-b">2.58b</div><div class="vu-ndl" id="nd-b"></div></div>
         </div>
-        <div class="sub-lbl">The 3 Visions</div>
+        <div class="sub-lbl">Visionary Space (Single Shared State — Also Playable on L3 Keys)</div>
         <div class="row">
+          <button type="button" class="vbtn sm lit-green" id="vis-toggle">VISION: ON</button>
           <button type="button" class="vbtn sm lit-cyan" id="vis-1">V1: Sober-Edgy</button>
           <button type="button" class="vbtn sm" id="vis-2">V2: Cross-Layer</button>
           <button type="button" class="vbtn sm" id="vis-3">V3: Pure Crystal</button>
+          <button type="button" class="vbtn sm" id="vis-warp" title="Warp 11: sparse far-horizon escape jump">&#9889; WARP 11</button>
         </div>
         <div class="sub-lbl">Live Steering &amp; Counterpoint Theory</div>
         <div class="row">
@@ -1356,9 +1439,25 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       </div>
     </div>
 
-    <!-- ZERO-LATENCY SOLO KEYBOARD (PLAYS LIVE + STEERS NEXT 4-BAR PYTHON STUDIO PHRASE!) -->
+    <!-- 4-LEVEL ABSTRACTION KEYBOARD (L0 NOTES -> L1 MOTIF -> L2 GRAMMAR -> L3 MANIFOLD + VISION!) -->
     <div class="bay">
-      <div class="bhdr"><span>IV. Zero-Latency Solo Keyboard (Plays Instantly &amp; Steers Next 4-Bar Studio Phrase)</span><span class="mk">KEYS A–K / W–P</span></div>
+      <div class="bhdr" style="flex-wrap:wrap;gap:6px;">
+        <span>IV. Abstraction Keyboard &mdash; <span id="kbdModeDesc" style="color:#38bdf8;">L1 MOTIF (Play Phrases to Steer Band)</span></span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="abs-sw" id="absSwitch" title="Climb the Self-Abstraction Hierarchy on one keyboard!">
+            <button type="button" class="abs-btn" data-lvl="0">L0 · NOTES</button>
+            <button type="button" class="abs-btn active" data-lvl="1">L1 · MOTIF</button>
+            <button type="button" class="abs-btn" data-lvl="2">L2 · GRAMMAR</button>
+            <button type="button" class="abs-btn" data-lvl="3">L3 · MANIFOLD</button>
+          </div>
+          <div class="abs-sw" id="barSwitch" title="Pickup latency: 1 bar (~2s) for tight live keyboard steering, 4 bars for long phrases">
+            <button type="button" class="abs-btn" data-bars="1">1B</button>
+            <button type="button" class="abs-btn active" data-bars="2">2B</button>
+            <button type="button" class="abs-btn" data-bars="4">4B</button>
+          </div>
+          <span class="mk">KEYS A–K / W–P</span>
+        </div>
+      </div>
       <div class="kbd-wrap"><div class="kbd" id="kbd"></div></div>
     </div>
   </div>
@@ -1384,9 +1483,9 @@ const ST = {{
   nestMode:'pocket', nestDepth:0.50, nestSubdiv:3,
   mix:{{ drums:0.78, bass:0.82, chords:0.76, lead:0.88, reverb:0.34, tone:0.75 }},
   relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, bpm:104,
-  vision:1, sellout:false, jiPure:false, guard:true,
+  visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
-  keySteer:'both', userKeys:[], qaMode:false, themeLocked:false, arcMode:'normal',
+  keySteer:'both', absLevel:1, phraseBars:2, userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
   transposeSemi:0, motifInvert:false, motifRetro:false, motifAug:false, motifDim:false, motifSeq:false,
   harmMode:'markov', pedalPoint:false, pendingReseed:false,
 }};
@@ -1545,8 +1644,8 @@ async function fetchAndQueuePhrase() {{
 
 function pumpLoop() {{
   if (!ST.playing || !ctx) return;
-  // Keep 1 full 4-bar studio phrase buffered ahead (renders in ~0.5s, plays for ~8s -> 100% gapless!)
-  if (!fetching && (nextStart - ctx.currentTime) < 3.0) fetchAndQueuePhrase();
+  const lookAhead = ST.phraseBars === 1 ? 1.2 : (ST.phraseBars === 2 ? 1.9 : 3.0);
+  if (!fetching && (nextStart - ctx.currentTime) < lookAhead) fetchAndQueuePhrase();
 }}
 
 document.getElementById("btn-play").addEventListener("click", () => {{
@@ -1610,10 +1709,32 @@ document.getElementById("ks-both").addEventListener("click", () => {{
   const b = document.getElementById("ks-both"); b.classList.toggle("lit-cyan", ST.keySteer === 'both');
   b.textContent = ST.keySteer === 'both' ? "Keys Steer ON" : "Keys: Solo";
 }});
+function syncVisionUI() {{
+  const vt = document.getElementById("vis-toggle");
+  vt.textContent = ST.visionEnabled ? "VISION: ON" : "VISION: OFF";
+  vt.classList.toggle("lit-green", ST.visionEnabled);
+  [1,2,3].forEach(k => document.getElementById("vis-"+k).classList.toggle("lit-cyan", ST.visionEnabled && ST.vision===k));
+}}
+function triggerWarp11() {{
+  ST.visionEnabled = true; ST.sellout = false; ST.vision = 2; ST.jiPure = false;
+  SL.edgy(0.92); SL.relax(0.82); SL.rand(0.75); SL.hit(Math.min(0.28, ST.hit));
+  ST.pendingReseed = true; ST.harmMode = "borrow";
+  syncVisionUI();
+  setSt("⚡ WARP 11 ENGAGED! Sparse far-horizon jump (Vision ON, Edgy 92%, Relax 82%, Reseed queued!)");
+}}
+document.getElementById("vis-toggle").addEventListener("click", () => {{
+  ST.visionEnabled = !ST.visionEnabled;
+  if (!ST.visionEnabled) ST.jiPure = false;
+  else ST.jiPure = (ST.vision === 3);
+  syncVisionUI();
+  setSt(ST.visionEnabled ? `VISION ON (V${{ST.vision}})` : "VISION OFF -> Grounded on-manifold play");
+}});
 [1,2,3].forEach(v => document.getElementById("vis-"+v).addEventListener("click", () => {{
-  ST.vision = v; ST.jiPure = (v === 3);
-  [1,2,3].forEach(k => document.getElementById("vis-"+k).classList.toggle("lit-cyan", k===v));
+  ST.visionEnabled = true; ST.vision = v; ST.jiPure = (v === 3);
+  syncVisionUI();
 }}));
+document.getElementById("vis-warp").addEventListener("click", triggerWarp11);
+syncVisionUI();
 document.getElementById("st-qa").addEventListener("click", () => {{ ST.qaMode = !ST.qaMode; document.getElementById("st-qa").classList.toggle("lit-cyan", ST.qaMode); }});
 document.getElementById("st-theme").addEventListener("click", () => {{ ST.themeLocked = !ST.themeLocked; document.getElementById("st-theme").classList.toggle("lit", ST.themeLocked); }});
 document.getElementById("st-build").addEventListener("click", () => {{ ST.arcMode = (ST.arcMode==='build'?'normal':'build'); document.getElementById("st-build").classList.toggle("lit", ST.arcMode==='build'); document.getElementById("st-breathe").classList.remove("lit-cyan"); }});
@@ -1630,37 +1751,196 @@ document.getElementById("st-mod").addEventListener("click", () => {{ ST.transpos
 );
 document.getElementById("ht-ped").addEventListener("click", () => {{ ST.pedalPoint = !ST.pedalPoint; document.getElementById("ht-ped").classList.toggle("lit-cyan", ST.pedalPoint); }});
 
-// Zero-latency local solo keyboard (sends played notes to Python backend to steer the next 4-bar studio phrase!)
+// 4-LEVEL ABSTRACTION KEYBOARD (L0 NOTES · L1 MOTIF · L2 GRAMMAR · L3 HYPER-MANIFOLD + VISION!)
 const kbd = document.getElementById("kbd");
 const QW = {{ a:52,w:53,s:54,e:55,d:56,f:57,t:58,g:59,y:60,h:61,u:62,j:63,k:64,o:65,l:66,p:67 }};
 const WPCS = new Set([0,2,4,5,7,9,11]);
 const NM = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
 const ws = []; for (let m = 52; m <= 76; m++) if (WPCS.has(m % 12)) ws.push(m);
+const bs = []; for (let m = 52; m <= 76; m++) if (!WPCS.has(m % 12)) bs.push(m);
 const KDOM = {{}};
-function playKey(m) {{
+let lastKeyTs = 0;
+let l3ChordWin = {{ host: [], nest: [], ts: 0 }};
+
+const L2_WHITE_OPS = [
+  {{ lbl:"ii-V-I",  fn:() => document.getElementById("ht-251").click() }},
+  {{ lbl:"Tritone", fn:() => document.getElementById("ht-tri").click() }},
+  {{ lbl:"Decept",  fn:() => document.getElementById("ht-dec").click() }},
+  {{ lbl:"Borrow",  fn:() => document.getElementById("ht-bor").click() }},
+  {{ lbl:"Pedal",   fn:() => document.getElementById("ht-ped").click() }},
+  {{ lbl:"Q↔A",     fn:() => document.getElementById("st-qa").click() }},
+  {{ lbl:"★Theme",  fn:() => document.getElementById("st-theme").click() }},
+  {{ lbl:"↗Build",  fn:() => document.getElementById("st-build").click() }},
+  {{ lbl:"↘Breath", fn:() => document.getElementById("st-breathe").click() }},
+  {{ lbl:"⟳Mod+2",  fn:() => document.getElementById("st-mod").click() }},
+  {{ lbl:"↕Invert", fn:() => document.getElementById("mt-inv").click() }},
+  {{ lbl:"⇄Retro",  fn:() => document.getElementById("mt-ret").click() }},
+  {{ lbl:"½Aug",    fn:() => document.getElementById("mt-aug").click() }},
+  {{ lbl:"2×Dim",   fn:() => document.getElementById("mt-dim").click() }},
+  {{ lbl:"⛓Seq",    fn:() => document.getElementById("mt-seq").click() }},
+];
+const L2_BLACK_OPS = [
+  {{ lbl:"Reseed",  fn:() => document.getElementById("btn-reseed").click() }},
+  {{ lbl:"Nest-",   fn:() => {{ ST.nestDepth = Math.max(0, ST.nestDepth - 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }} }},
+  {{ lbl:"Nest+",   fn:() => {{ ST.nestDepth = Math.min(1, ST.nestDepth + 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }} }},
+  {{ lbl:"Flat",    fn:() => document.getElementById("nm-off").click() }},
+  {{ lbl:"Pocket",  fn:() => document.getElementById("nm-pocket").click() }},
+  {{ lbl:"VIS",     vis:true, fn:() => document.getElementById("vis-toggle").click() }},
+  {{ lbl:"V1",      vis:true, fn:() => document.getElementById("vis-1").click() }},
+  {{ lbl:"V2",      vis:true, fn:() => document.getElementById("vis-2").click() }},
+  {{ lbl:"V3",      vis:true, fn:() => document.getElementById("vis-3").click() }},
+  {{ lbl:"WARP11",  vis:true, fn:() => triggerWarp11() }},
+];
+
+function pulseAudioTone(m, dur=0.55) {{
   initCtx();
   const hz = 440 * Math.pow(2, (m - 69) / 12), now = ctx.currentTime + 0.004;
   [[1,0.55],[2,0.22],[3,0.08]].forEach(([mul,wt]) => {{
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'triangle'; o.frequency.value = hz * mul;
-    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.22 * wt, now + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.75);
-    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.78);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.20 * wt, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + dur + 0.03);
   }});
-  ST.userKeys.push(m); if (ST.userKeys.length > 8) ST.userKeys.shift();
-  const el = KDOM[m]; if (el) {{ el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 180); }}
-  setSt(`SOLO KEY ${{NM[m%12]}}${{Math.floor(m/12)-1}} captured -> Steering next 4-bar studio phrase!`);
 }}
+
+function applyL3ManifoldKey(m) {{
+  const wi = ws.indexOf(m), bi = bs.indexOf(m);
+  const nowMs = performance.now();
+  if (nowMs - l3ChordWin.ts > 340) l3ChordWin = {{ host: [], nest: [], ts: nowMs }};
+  l3ChordWin.ts = nowMs;
+
+  if (wi >= 0) {{
+    if (wi < 6) {{
+      // Left-hand Host A community chord blending!
+      if (!l3ChordWin.host.includes(wi)) l3ChordWin.host.push(wi);
+      const wVal = 1.0 / Math.sqrt(l3ChordWin.host.length);
+      for (let k = 0; k < 6; k++) SL["a"+k](l3ChordWin.host.includes(k) ? Math.min(1, wVal) : 0.08);
+      pulseAudioTone(48 + wi * 3, 0.35);
+      setSt(`L3 HOST A CHORD: [${{l3ChordWin.host.map(k => "G"+(k+1)).join(" + ")}}] -> Σ⁻¹ blended!`);
+    }} else if (wi === 6) {{
+      document.getElementById("btn-reseed").click();
+      pulseAudioTone(64, 0.25);
+    }} else if (wi >= 7 && wi < 13) {{
+      // Right-hand Nest B community chord blending!
+      const ni = wi - 7;
+      if (!l3ChordWin.nest.includes(ni)) l3ChordWin.nest.push(ni);
+      const wVal = 1.0 / Math.sqrt(l3ChordWin.nest.length);
+      for (let k = 0; k < 6; k++) SL["b"+k](l3ChordWin.nest.includes(k) ? Math.min(1, wVal) : 0.08);
+      if (ST.nestDepth < 0.35) {{ ST.nestDepth = 0.65; slNest.value = 0.65; vlNest.textContent = "65%"; }}
+      pulseAudioTone(64 + ni * 3, 0.35);
+      setSt(`L3 NEST B CHORD: [${{l3ChordWin.nest.map(k => "G"+(k+1)).join(" + ")}}] inside Host A!`);
+    }} else if (wi === 13) {{
+      SL.hit(Math.max(0.05, ST.hit - 0.14)); SL.edgy(Math.min(0.95, ST.edgy + 0.10));
+      pulseAudioTone(70, 0.25);
+      setSt(`L3 MANIFOLD -> HIT↓ (${{pct(ST.hit)}}) / EDGY↑ (${{pct(ST.edgy)}})`);
+    }} else if (wi === 14) {{
+      SL.hit(Math.min(0.98, ST.hit + 0.14)); SL.edgy(Math.max(0.05, ST.edgy - 0.10));
+      pulseAudioTone(76, 0.25);
+      setSt(`L3 MANIFOLD -> HIT↑ (${{pct(ST.hit)}}) / EDGY↓ (${{pct(ST.edgy)}})`);
+    }}
+  }} else if (bi >= 0) {{
+    if (bi === 0) document.getElementById("nm-off").click();
+    else if (bi === 1) document.getElementById("nm-pocket").click();
+    else if (bi === 2) document.getElementById("nm-full").click();
+    else if (bi === 3) {{ ST.nestDepth = Math.max(0, ST.nestDepth - 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }}
+    else if (bi === 4) {{ ST.nestDepth = Math.min(1, ST.nestDepth + 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }}
+    else if (bi === 5) document.getElementById("vis-toggle").click();
+    else if (bi === 6) document.getElementById("vis-1").click();
+    else if (bi === 7) document.getElementById("vis-2").click();
+    else if (bi === 8) document.getElementById("vis-3").click();
+    else if (bi === 9) triggerWarp11();
+    pulseAudioTone(bi >= 5 ? 73 + (bi - 5) * 2 : 54 + bi * 2, 0.22);
+  }}
+}}
+
+function relabelKeyboard() {{
+  const lvl = ST.absLevel;
+  const descs = [
+    "L0 NOTES (Zero-Latency Solo Synth — No Sequence Override)",
+    "L1 MOTIF (Play Phrases/Chords -> Inverse MDL & Live Sequence Steering)",
+    "L2 GRAMMAR (Keys Trigger Form, Counterpoint & Visionary Operators)",
+    "L3 MANIFOLD (Left=Host A G1–G6 · Right=Nest B G1–G6 · Black=Vision & WARP 11!)",
+  ];
+  document.getElementById("kbdModeDesc").textContent = descs[lvl];
+  ws.forEach((m, idx) => {{
+    const el = KDOM[m]; if (!el) return;
+    el.classList.remove("l3-host", "l3-nest");
+    if (lvl <= 1) el.textContent = NM[m % 12] + (Math.floor(m / 12) - 1);
+    else if (lvl === 2) el.textContent = (L2_WHITE_OPS[idx] || {{lbl:""}}).lbl;
+    else {{
+      if (idx < 6) {{ el.textContent = "A·G" + (idx + 1); el.classList.add("l3-host"); }}
+      else if (idx === 6) el.textContent = "↻SEED";
+      else if (idx < 13) {{ el.textContent = "B·G" + (idx - 6); el.classList.add("l3-nest"); }}
+      else el.textContent = idx === 13 ? "HIT−" : "HIT+";
+    }}
+  }});
+  bs.forEach((m, idx) => {{
+    const el = KDOM[m]; if (!el) return;
+    el.classList.remove("vis-key");
+    if (lvl <= 1) el.textContent = "";
+    else if (lvl === 2) {{
+      const op = L2_BLACK_OPS[idx]; el.textContent = op ? op.lbl : "";
+      if (op && op.vis) el.classList.add("vis-key");
+    }} else {{
+      const lbls = ["FLAT","PCKT","FULL","N−","N+","VIS","V1","V2","V3","W11"];
+      el.textContent = lbls[idx] || "";
+      if (idx >= 5) el.classList.add("vis-key");
+    }}
+  }});
+}}
+
+function playKey(m) {{
+  const el = KDOM[m]; if (el) {{ el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 180); }}
+  if (ST.absLevel === 0) {{
+    pulseAudioTone(m, 0.72);
+    setSt(`L0 SOLO NOTE ${{NM[m%12]}}${{Math.floor(m/12)-1}}`);
+    return;
+  }}
+  if (ST.absLevel === 1) {{
+    pulseAudioTone(m, 0.72);
+    const nowMs = performance.now();
+    const dt = lastKeyTs > 0 ? Math.min(1800, nowMs - lastKeyTs) : 280;
+    lastKeyTs = nowMs;
+    ST.userKeys.push(m); if (ST.userKeys.length > 8) ST.userKeys.shift();
+    ST.userEvents.push({{ midi: m, dt_ms: Math.round(dt) }});
+    if (ST.userEvents.length > 12) ST.userEvents.shift();
+    ST.keySteer = "both";
+    setSt(`L1 MOTIF (${{ST.userEvents.length}} notes): ${{NM[m%12]}}${{Math.floor(m/12)-1}} -> Steering contour, chord & MDL style on next ${{ST.phraseBars}}B!`);
+    return;
+  }}
+  if (ST.absLevel === 2) {{
+    const wi = ws.indexOf(m), bi = bs.indexOf(m);
+    if (wi >= 0 && L2_WHITE_OPS[wi]) {{ L2_WHITE_OPS[wi].fn(); pulseAudioTone(m, 0.22); setSt(`L2 GRAMMAR OP: ${{L2_WHITE_OPS[wi].lbl}}`); }}
+    else if (bi >= 0 && L2_BLACK_OPS[bi]) {{ L2_BLACK_OPS[bi].fn(); pulseAudioTone(m, 0.22); setSt(`L2 GRAMMAR OP: ${{L2_BLACK_OPS[bi].lbl}}`); }}
+    return;
+  }}
+  applyL3ManifoldKey(m);
+}}
+
 ws.forEach(m => {{
-  const el = document.createElement("div"); el.className = "wk"; el.textContent = NM[m%12] + (Math.floor(m/12)-1);
+  const el = document.createElement("div"); el.className = "wk";
   el.addEventListener("pointerdown", () => playKey(m)); kbd.appendChild(el); KDOM[m] = el;
 }});
 const wp = 100 / ws.length;
-for (let m = 52; m <= 76; m++) if (!WPCS.has(m % 12)) {{
+bs.forEach(m => {{
   const lw = ws.filter(w => w < m).length;
   const el = document.createElement("div"); el.className = "bk"; el.style.left = `${{lw * wp - 1.95}}%`;
   el.addEventListener("pointerdown", e => {{ e.stopPropagation(); playKey(m); }}); kbd.appendChild(el); KDOM[m] = el;
-}}
+}});
+
+document.querySelectorAll("#absSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
+  ST.absLevel = parseInt(btn.dataset.lvl, 10);
+  ST.keySteer = (ST.absLevel === 0) ? "off" : "both";
+  document.querySelectorAll("#absSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));
+  relabelKeyboard();
+}}));
+document.querySelectorAll("#barSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
+  ST.phraseBars = parseInt(btn.dataset.bars, 10);
+  document.querySelectorAll("#barSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));
+  setSt(`PICKUP LATENCY -> ${{ST.phraseBars}} BAR(S) (~${{(ST.phraseBars * 4 * 60 / ST.bpm).toFixed(1)}}s)`);
+}}));
+relabelKeyboard();
 window.addEventListener("keydown", e => {{ if (!e.repeat && QW[e.key.toLowerCase()]) playKey(QW[e.key.toLowerCase()]); }});
 }})();
 </script>
