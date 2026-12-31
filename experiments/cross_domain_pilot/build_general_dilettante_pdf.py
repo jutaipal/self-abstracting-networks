@@ -334,21 +334,21 @@ def build_pdf(f1: Path, f2: Path) -> None:
     # =========================================================================
     # PAGE 1: Masthead, KPI Strip, Plain-English Explainer, Figure 1
     # =========================================================================
-    story.append(Paragraph("GENERAL SCIENCE BRIEF  |  SELF-ABSTRACTING NETWORKS (WAVES 1–6 EDITION)", st["kicker"]))
-    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Radiology and Sunspots to Neptune and Rule 30", st["title"]))
+    story.append(Paragraph("GENERAL SCIENCE BRIEF  |  SELF-ABSTRACTING NETWORKS (WAVES 1–6 + MAXWELL &amp; HIGH-D EDITION)", st["kicker"]))
+    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Radiology &amp; Maxwell to High-D Geometry", st["title"]))
     story.append(Paragraph(
         "Most modern AI memorizes millions of flashcards without ever writing down a rule. We stress-tested a Self-Abstracting Network "
-        "(SAN) broadly across 25+ worlds—telescopes, molecules, FDA drugs, de-identified medical scans, stock crashes, climate CO2, "
-        "277 years of sunspots, chaos, games, black holes, Wolfram automata, and adversarial sensor corruption—fixing 17 real bugs along the way.",
+        "(SAN) broadly across 25+ worlds—telescopes, Maxwell electromagnetism, high-dimensional manifolds &amp; fractals, FDA drugs, "
+        "de-identified medical scans, stock crashes, climate CO2, 277 years of sunspots, chaos, games, and Wolfram automata—fixing 17 real bugs.",
         st["deck"],
     ))
 
     kpi = Table([
         [Paragraph("0 False Alarms", st["kpi_num"]), Paragraph("17 Bugs Fixed", st["kpi_num"]), Paragraph("25+ Worlds Tested", st["kpi_num"])],
         [
-            Paragraph("114/114 tests green + zero fake rules across 150+ noise traps, d=2,000 spectra &amp; 20 yrs of S&amp;P 500 returns.", st["kpi_sub"]),
+            Paragraph("118/118 tests green (152/152 on hasa-v1-rc1) + zero fake rules across 150+ noise traps, d=2,000 spectra &amp; S&amp;P 500.", st["kpi_sub"]),
             Paragraph("Adversarial testing caught 17 real flaws—from binary crashes &amp; OOD poles to 50-sigma spikes, NaNs &amp; multiclass.", st["kpi_sub"]),
-            Paragraph("Beats 2D CNNs on skin/breast scans, rediscovers blind zero-label Kepler &amp; Lambert W, invents Neptune &amp; cracks Rule 30.", st["kpi_sub"]),
+            Paragraph("Beats 2D CNNs on all 3 medical imaging sets, rediscovers Maxwell &amp; light speed c, finds Kaluza-Klein dims &amp; cracks Rule 30.", st["kpi_sub"]),
         ],
     ], colWidths=[W / 3.0] * 3)
     kpi.setStyle(TableStyle([
@@ -421,15 +421,15 @@ def build_pdf(f1: Path, f2: Path) -> None:
             Paragraph("Live USGS quakes below M 4.0 show real seismic station incompleteness rolloff.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Physics, Chaos<br/>&amp; Blind Laws</b>", st["tbl_bold"]),
-            Paragraph("1/r^2 gravity, SIR, Lotka-Volterra, QM+Gravity &amp; zero-label implicit invariants.", st["tbl_cell"]),
-            Paragraph("6x-33x better OOD on SIR &amp; Lotka-Volterra; <b>with zero target y</b> rediscovered Kepler's 3rd Law + Earth year (366.5 d, R^2=0.9997) &amp; exact 1-rule ln(1-R_inf)=-R0*R_inf (1.000)!", st["tbl_cell"]),
-            Paragraph("Double pendulum's depth-3 denominator still exceeds depth-2 composition.", st["tbl_cell"]),
+            Paragraph("<b>Physics, Maxwell<br/>&amp; Blind Laws</b>", st["tbl_bold"]),
+            Paragraph("1/r^2 gravity, all 4 Maxwell PDEs, Lorentz force, SIR/Lotka-Volterra &amp; blind invariants.", st["tbl_cell"]),
+            Paragraph("Rediscovered all 4 Maxwell laws + displacement current (+332 bits, c=2.501 vs 2.500), Lorentz force &amp; 3D light cone (1.000); <b>zero-label</b> Kepler (366.5 d) &amp; 1-rule Lambert W (1.000).", st["tbl_cell"]),
+            Paragraph("Maxwell PDEs used supplied finite-diff derivatives; explicit 3D sqrt(|k|^2) needed implicit k^2.", st["tbl_cell"]),
         ],
         [
             Paragraph("<b>Medical 2D &amp;<br/>Clinical (No PII)*</b>", st["tbl_bold"]),
             Paragraph("De-identified MedMNIST (Chest X-Ray, Breast US, Skin), UCI Heart &amp; U-shaped traps.", st["tbl_cell"]),
-            Paragraph("1-2 readable rules beat 2D CNNs on Breast Ultrasound (0.779 vs 0.631) &amp; Skin Microscopy (0.802 vs 0.763); SAN+CNN hit 0.950 on Chest X-Ray; U-SAN held 0.982 OOD where MLP collapsed (-0.693).", st["tbl_cell"]),
+            Paragraph("1-2 readable rules beat 2D CNNs on <b>all 3 imaging sets</b>: Chest X-Ray (0.949 vs 0.945; SAN+CNN 0.955), Breast US (0.779 vs 0.634) &amp; Skin (0.802 vs 0.760); U-SAN held 0.982 OOD (MLP -0.693).", st["tbl_cell"]),
             Paragraph("Compact 28x28 thumbnails &amp; bulk lab scores complement—not replace—full 3D clinical imaging.", st["tbl_cell"]),
         ],
         [
@@ -445,10 +445,10 @@ def build_pdf(f1: Path, f2: Path) -> None:
             Paragraph("Clinical toxicity depends on 3D protein binding beyond 2D molecular descriptors.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Adversarial<br/>Stress &amp; Math</b>", st["tbl_bold"]),
-            Paragraph("d=2,000 spectra, 1.2% rare events, 50-sigma spikes, 5% NaNs, 7-class, Simpson &amp; hysteresis.", st["tbl_cell"]),
-            Paragraph("d=2,000 spectra R^2=0.983 (5/5 seeds, 0 null FPs); Student-t resisted 50-sigma spikes (1.000); train-median NaN hit 0.9998; MulticlassSAN 68.0% (0.000 order gap); simplex R^2=0.999; KN hysteresis 1.000!", st["tbl_cell"]),
-            Paragraph("Raw degree angles (0-360) still need radian units for exact 1-term cos_diff.", st["tbl_cell"]),
+            Paragraph("<b>High-D Geometry<br/>&amp; Stress Traps</b>", st["tbl_bold"]),
+            Paragraph("1D–15D manifolds in R^80, fractals, Kaluza-Klein dims, d=2k spectra, 50-sigma, 7-class.", st["tbl_cell"]),
+            Paragraph("TwoNN + SAN hinges nailed 9D in R^50 (9.01), Sierpinski (1.585), Lorenz (~2.06), rolled-up 2D-&gt;1D cylinder &amp; Jacobian codim (S^3=3D); d=2k spectra 0.983; Student-t 1.000; MulticlassSAN 68%.", st["tbl_cell"]),
+            Paragraph("Positive sphere curvature slightly underestimates S^15 at N=1,800; raw degrees need radians.", st["tbl_cell"]),
         ],
     ]
     t1 = Table(tour_rows, colWidths=[0.96 * inch, 1.44 * inch, 2.74 * inch, W - 5.14 * inch])
@@ -472,7 +472,7 @@ def build_pdf(f1: Path, f2: Path) -> None:
         [
             "<b>Waves 1–3 Core &amp; Lenses (BUG-001 to 009):</b> Native binary logistic readout, unwired squares/distances, marginality-safe hinges + units, unseen KN context routing, super-exponential &amp; pole guards, constant-column ridge gaming fix, exponential log-lens parity, and 10x column caching.",
             "<b>Wave 5 Medical &amp; Blind Laws (BUG-010 to 012):</b> Train-BIC + full untouched X_val Kraft confirmation for compact clinical cohorts (unlocking Breast Ultrasound 0.779 &amp; UCI Heart 0.814 OOD), Pioneer standalone collinear confounder alarm, and permutation-guarded non-separable cross-terms (exact 1-rule blind Lambert W).",
-            "<b>Wave 6 Adversarial Hardening (BUG-013 to 017):</b> Correlation NMS for wide d&gt;&gt;n spectra (0.983 at d=2,000), minority-count rare-event trigger + stratified splits (1.2% anomalies 9/10 seeds), opt-in Student-t robust likelihood (1.000 under 50-sigma spikes), permutation-invariant MulticlassSAN, and train-median NaN imputation—<b>all 114/114 tests green with 0 false alarms</b>.",
+            "<b>Wave 6 Adversarial Hardening &amp; High-D Geometry (BUG-013 to 017):</b> Wide d&gt;&gt;n correlation NMS (0.983 at d=2,000; lifted Pneumonia X-Ray above 2D CNN), minority-count rare-event splits, opt-in Student-t robust likelihood (1.000 under 50-sigma spikes), MulticlassSAN, train-median NaN, plus TwoNN/Jacobian-rank dimensionality—<b>118/118 tests green with 0 false alarms</b>.",
         ],
         W,
     ))
@@ -535,9 +535,9 @@ def build_pdf(f1: Path, f2: Path) -> None:
     story.append(PageBreak())
     story.append(Paragraph("What Still Stumps the Machine — and the Deeper Frontiers Ahead", st["h2"]))
     story.append(Paragraph(
-        "Waves 5 and 6 crossed off three earlier frontiers—de-identified 2D medical morphology, U-shaped biological risk with collinear "
-        "confounders, and zero-label blind discovery of implicit laws (both separable Kepler's 3rd Law and non-separable Lambert W)—while "
-        "hardening SAN against wide spectra, rare events, 50-sigma spikes, NaNs, and multiclass traps. Four deeper frontiers remain:",
+        "Waves 5 and 6 crossed off earlier frontiers—de-identified 2D medical morphology, U-shaped biological risk with confounders, "
+        "zero-label implicit laws (Kepler's 3rd Law, Lambert W, Gauss Magnetism &amp; 3D light cone), and high-dimensional manifold/fractal "
+        "dimensionality—while hardening SAN against wide spectra, rare events, 50-sigma spikes, NaNs, and multiclass traps. Four deeper frontiers remain:",
         st["body"],
     ))
     story.append(Paragraph(
@@ -548,7 +548,7 @@ def build_pdf(f1: Path, f2: Path) -> None:
     ))
     story.append(Paragraph(
         "<b>2. Rich high-resolution 3D / multi-scale vision &amp; molecular binding:</b> Compact 2D morphology rules beat small CNNs on "
-        "28x28 Breast Ultrasound and Skin Microscopy and boosted Chest X-Ray when blended (0.950), but whole-slide pathology, 3D protein-drug "
+        "all three 28x28 MedMNIST sets (Pneumonia 0.949, Breast 0.779, Skin 0.802; SAN+CNN 0.955), but whole-slide pathology, 3D protein-drug "
         "docking, and subtle clinical toxicity require learned hierarchical spatial features paired with symbolic top-level rules.",
         st["bullet"],
     ))
@@ -571,7 +571,7 @@ def build_pdf(f1: Path, f2: Path) -> None:
         "This is an empirical progress report, not a claim of theoretical novelty. Minimum Description Length and anytime testing build on "
         "Rissanen, Grunwald, Ville, and Kraft; symbolic law discovery builds on Schmidt &amp; Lipson, SINDy, and AI Feynman; Red Plenty / "
         "reversible planning draws on Kantorovich, Novozhilov, and Dudkin-Ershov; cellular-automaton irreducibility draws on Wolfram &amp; "
-        "Conway; reasoning-error audits draw on jutaipal/reasoning_helper. Strictly de-identified public data come from SDSS DR17, NASA "
+        "Conway; intrinsic dimensionality builds on Grassberger-Procaccia &amp; Facco et al. (TwoNN); reasoning-error audits draw on jutaipal/reasoning_helper. Strictly de-identified public data come from SDSS DR17, NASA "
         "Exoplanet Archive, SPARC (Lelli et al. 2016), Pantheon+ (Brout et al. 2022), MedMNIST v2 (Yang et al. 2023, zero PII), UCI Chess, "
         "Bike &amp; Cleveland Heart, MoleculeNet/RDKit (ESOL, BBBP, ClinTox), World Bank, Yahoo S&amp;P 500, NOAA CO2, SILSO Sunspots, and USGS.",
         st["body"],
@@ -582,8 +582,8 @@ def build_pdf(f1: Path, f2: Path) -> None:
     p_tbl = Table([[Paragraph(
         "\"try SAN on physics, quantum mech, astronomy, chess and go...\" -&gt; \"Galileo vs Pope, dark matter &amp; dark energy?\" -&gt; "
         "\"check red plenty, fix bugs, generalise neural pioneer, drugs, chaos (product log!), QM+gravity, math as a game\" -&gt; \"noisy stock "
-        "prices &amp; traffic, graph &amp; odd primitives, sparse Wolfram fallback\" -&gt; \"2D de-identified medical imaging, U-shaped risk &amp; "
-        "blind laws\" -&gt; \"think broadly: wide spectra, rare events, 50-sigma outliers, NaNs, multiclass, Simpson's paradox &amp; hysteresis\"",
+        "prices &amp; traffic, graph &amp; odd primitives, sparse Wolfram fallback\" -&gt; \"2D de-identified medical imaging, U-shaped risk, blind "
+        "laws, adversarial stress, Maxwell's equations, and finding the dimensionality of objects in higher dimensions\"",
         st["prompt"],
     )]], colWidths=[W])
     p_tbl.setStyle(TableStyle([
@@ -604,7 +604,7 @@ def build_pdf(f1: Path, f2: Path) -> None:
         Paragraph(
             "<b>Reproducibility &amp; Verification</b><br/>"
             "Branch: san-primitives-lens-compose (off san-red-plenty-bugfix)<br/>"
-            "Tests: 114/114 passing + bit-for-bit legacy default invariance verified<br/>"
+            "Tests: 118/118 passing (152/152 on hasa-v1-rc1) + legacy invariance verified<br/>"
             "Bugs Fixed: 17/17 (BUG-001..017 in BUGS.md) | Paid API spend: $0.00",
             st["foot"],
         ),
