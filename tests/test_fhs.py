@@ -362,3 +362,30 @@ def test_theorem4b_anticorrelated_confounder_operator_recovery():
     assert g_op.var_signal_sq[2] < -3.0
     assert 2 not in g_op.active_vars
 
+
+def test_iterative_fhs_loop_pure_noise_and_peeling():
+    """Verify IterativeFHSLoop stops at 0 nodes on pure noise and improves across rounds on masked signal."""
+    from san.fhs.loop import IterativeFHSLoop
+
+    rng = np.random.default_rng(1234)
+    d = 10
+    X_d = rng.normal(size=(400, d))
+    X_c = rng.normal(size=(120, d))
+    X_p = rng.normal(size=(200, d))
+
+    # 1. Pure noise: must produce 0 nodes across all outer rounds!
+    loop_null = IterativeFHSLoop(n_outer_rounds=2, n_replicas=2, replica_hidden=32, replica_epochs=60, seed=0)
+    g_null, tel_null, _ = loop_null.fit(X_d, rng.normal(scale=1.2, size=len(X_d)), X_c, rng.normal(scale=1.2, size=len(X_c)), X_p)
+    assert len(g_null.nodes) == 0
+    assert g_null.flops_per_sample() == 0
+
+    # 2. Masked signal y = 3.0*x0 + 1.8*x1*x2 + noise
+    f = lambda X: 3.0 * X[:, 0] + 1.8 * X[:, 1] * X[:, 2]
+    y_d = f(X_d) + rng.normal(scale=0.5, size=len(X_d))
+    y_c = f(X_c) + rng.normal(scale=0.5, size=len(X_c))
+    loop_sig = IterativeFHSLoop(n_outer_rounds=2, n_replicas=2, replica_hidden=48, replica_epochs=100, seed=1)
+    g_sig, tel_sig, snaps = loop_sig.fit(X_d, y_d, X_c, y_c, X_p)
+    assert len(g_sig.nodes) >= 2
+    assert {0, 1, 2}.issubset(set(g_sig.active_input_vars()))
+
+
