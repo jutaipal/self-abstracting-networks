@@ -50,9 +50,9 @@ void HypertonePluginEditor::paint(juce::Graphics& g) {
     g.fillAll(juce::Colour(0xff181c16));
     g.setColour(juce::Colour(0xffc9a85d));
     g.drawRect(getLocalBounds().reduced(6), 2);
-    g.setFont(juce::Font(17.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(17.0f, juce::Font::bold));
     g.drawText("HYPERTONE ABSTRACTION PEDAL & MC RED PLENTY DECK (VST3/AU)", 16, 12, 480, 24, juce::Justification::left);
-    g.setFont(juce::Font(11.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(11.0f, juce::Font::bold));
     g.setColour(juce::Colour(0xffd6d0be));
     const char* lbls[] = {"HIT", "EDGY/VIS", "LIVE!", "A>B NEST", "RELAX", "MIX", "PLATTER"};
     for (int i = 0; i < 7; ++i) g.drawText(lbls[i], 14 + i * 94, 52, 86, 16, juce::Justification::centred);

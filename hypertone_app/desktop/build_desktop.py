@@ -33,6 +33,10 @@ def main():
     ]
     if platform.system() == "Windows":
         cmd.append("--onefile")
+    # Explicit hidden imports & submodule collection so frozen .app/.exe works reliably across Python 3.11–3.14+
+    for hi in ("scipy.signal", "soundfile", "mido", "mido.backends.rtmidi", "sounddevice", "webview"):
+        cmd.extend(["--hidden-import", hi])
+    cmd.extend(["--collect-submodules", "webview", "--collect-binaries", "soundfile"])
     for src, dst in ASSETS:
         cmd.extend(["--add-data", f"{src}{SEP}{dst}"])
     cmd.append(os.path.join(DESKTOP_DIR, "hypertone_desktop.py"))

@@ -467,7 +467,7 @@ python3 -m pip install numpy scipy soundfile mido sounddevice
 python3 hypertone_app/desktop/hypertone_desktop.py
 
 # Windows (PowerShell):
-py -m venv .venv; .\.venv\Scripts\Activate.ps1
+py -m venv .venv; .\\.venv\\Scripts\\Activate.ps1
 py -m pip install numpy scipy soundfile mido sounddevice
 py hypertone_app/desktop/hypertone_desktop.py
 

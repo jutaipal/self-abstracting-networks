@@ -1444,6 +1444,7 @@ class HypertoneStudioEngine:
         bpn = 1.02 if sellout else round(1.85 + 1.15 * rand + 0.55 * edgy - 0.35 * hit, 2)
 
         return {
+            "schema_version": "hypertone-1.0",
             "wav_b64": wav_b64,
             "phrase_sec": round(phrase_s, 4),
             "n_bars": n_bars,
