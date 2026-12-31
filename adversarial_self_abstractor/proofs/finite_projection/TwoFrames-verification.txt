@@ -1,0 +1,7 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+6dfc94ae41a7e8a193b29b816f62130f9f705fa42bcffa3a61c9cf7874ddf3b0  TwoFrames.lean
+'SAN.TwoFrames.routing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.TwoFrames.query_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.TwoFrames.alternating_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.TwoFrames.opaque_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.TwoFrames.shared_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
