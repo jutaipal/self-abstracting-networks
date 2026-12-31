@@ -314,8 +314,8 @@ class HASADesktopServer:
                         if not server_ref.allow_shutdown:
                             self._send_json(403, {"error": "Shutdown endpoint is disabled in this mode."})
                             return
-                        self._send_json(200, {"ok": True, "message": "Shutting down H-ASA Desktop server."})
                         server_ref._shutdown_event.set()
+                        self._send_json(200, {"ok": True, "message": "Shutting down H-ASA Desktop server."})
                         return
                     if path == "/api/compute_target":
                         if server_ref.headless_serve:

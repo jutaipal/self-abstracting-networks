@@ -342,6 +342,13 @@ def run_arm(arm: str, ds: Dict[str, Any], seed: int, device: str) -> Dict[str, A
         cfg_kw.update(progressive_primitive_ladder=True, adaptive_fluid_width=True, crystal_ridge_alpha=1e-2)
     elif arm == "Staged_Imbalanced_During":
         cfg_kw.update(progressive_primitive_ladder=True, adaptive_fluid_width=True, crystal_ridge_alpha=100.0)
+    elif arm == "Staged_Adaptive_Ridge":
+        cfg_kw.update(
+            progressive_primitive_ladder=True,
+            adaptive_fluid_width=True,
+            crystal_ridge_alpha=1e-2,
+            adaptive_crystal_ridge=True,
+        )
     elif arm == "Staged_FinalReadout_Damped":
         cfg_kw.update(progressive_primitive_ladder=True, adaptive_fluid_width=True, crystal_ridge_alpha=1e-2)
     else:
@@ -409,6 +416,7 @@ def main() -> int:
         "Crystal_Only",
         "Flat_Bidirectional",
         "Staged_Ladder",
+        "Staged_Adaptive_Ridge",
         "Staged_Imbalanced_During",
         "Staged_FinalReadout_Damped",
     ]

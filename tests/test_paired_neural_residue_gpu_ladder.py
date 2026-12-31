@@ -233,6 +233,7 @@ def test_bug019_staged_ladder_absorbs_exact_law_from_high_r2_fluid():
     """BUG-019: Under `progressive_primitive_ladder=True`, once Fluid fits higher-order terms at
     Stage 0 (linear only), un-refitted linear-deflation noise must NOT veto exact symbolic laws
     in Stage 1; Crystal must absorb all 3 Lorentz terms, deactivate Fluid (alpha=0), and hit OOD R^2 > 0.999."""
+    pytest.importorskip("torch")
     from san.hasa import BidirectionalConfig, BidirectionalResidualAbstractor
 
     rng = np.random.default_rng(42)
@@ -264,6 +265,7 @@ def test_bug019_staged_ladder_absorbs_exact_law_from_high_r2_fluid():
 def test_bug020_calibrated_fluid_saturates_extreme_ood_x_spikes():
     """BUG-020: Smooth `c * tanh(x_std / c)` saturation in `CalibratedFluidMLP` bounds Fluid
     outputs under extreme 50-sigma OOD input spikes instead of blowing up linearly."""
+    pytest.importorskip("torch")
     import torch
     from san.hasa.bidirectional_residual import _build_fluid_mlp
 
@@ -280,3 +282,42 @@ def test_bug020_calibrated_fluid_saturates_extreme_ood_x_spikes():
     # 75-sigma input must stay strictly bounded near the c=8.0 saturation envelope, not 10x larger!
     assert np.all(np.isfinite(y_spike))
     assert float(np.max(np.abs(y_spike))) <= 1.5 * float(np.max(np.abs(y_cap))) + float(np.max(np.abs(y_in))) + 1e-4
+
+
+def test_adaptive_crystal_ridge_preserves_high_snr_physics_and_damps_noisy_shift():
+    """Verify adaptive val_screen Crystal ridge stays at 1e-2 on high-SNR physics (zero OOD
+    regression) and increases shrinkage when val_screen exhibits high-variance slope overfit."""
+    pytest.importorskip("torch")
+    rng = np.random.default_rng(77)
+
+    # 1. High-SNR physical law -> stays at low-bias 1e-2 and recovers exact OOD
+    X = rng.normal(0.0, 1.0, (900, 6))
+    y = 2.0 * X[:, 0] - 1.5 * (X[:, 1] ** 2) + 0.03 * rng.normal(size=900)
+    X_ood = rng.normal(0.0, 2.5, (200, 6))
+    y_ood = 2.0 * X_ood[:, 0] - 1.5 * (X_ood[:, 1] ** 2) + 0.03 * rng.normal(size=200)
+    br_hi = BidirectionalResidualAbstractor(
+        X[:450], y[:450], X[450:650], y[450:650], X[650:850], y[650:850],
+        config=BidirectionalConfig(
+            max_rounds=3, progressive_primitive_ladder=True, adaptive_fluid_width=True,
+            adaptive_crystal_ridge=True, fluid_epochs_per_round=60, device="cpu", seed=77,
+        ),
+    )
+    br_hi.fit()
+    assert getattr(br_hi, "_selected_crystal_ridge", 1e-2) == pytest.approx(1e-2)
+    assert br_hi.evaluate_split(X_ood, y_ood)["r2"] > 0.995
+
+    # 2. Direct _fit_crystal_weights check under collinear noisy shift -> picks higher ridge > 1e-2
+    from san.session.engine import make_feature_spec
+    X_tr = rng.normal(0.0, 1.0, (60, 4))
+    X_tr[:, 1] = X_tr[:, 0] + 0.01 * rng.normal(size=60)  # strong collinearity on small train
+    y_tr = 0.6 * X_tr[:, 0] + 0.8 * rng.normal(size=60)
+    X_sc = rng.normal(0.0, 1.0, (120, 4))
+    X_sc[:, 1] = X_sc[:, 0] + 0.60 * rng.normal(size=120)  # distribution shift breaks collinearity
+    y_sc = 0.6 * X_sc[:, 0] + 0.8 * rng.normal(size=120)
+    br_lo = BidirectionalResidualAbstractor(
+        X_tr, y_tr, X_sc, y_sc, X_sc, y_sc,
+        config=BidirectionalConfig(adaptive_crystal_ridge=True, device="cpu", seed=77),
+    )
+    specs = [make_feature_spec("linear", [0]), make_feature_spec("linear", [1])]
+    br_lo._fit_crystal_weights(specs)
+    assert getattr(br_lo, "_selected_crystal_ridge", 1e-2) > 1e-2

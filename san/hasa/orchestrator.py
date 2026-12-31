@@ -1132,6 +1132,7 @@ class HASAOrchestrator:
         neural_residue_mode: str = "auto",
         progressive_primitive_ladder: bool = True,
         adaptive_fluid_width: bool = True,
+        adaptive_crystal_ridge: bool = False,
         neural_residue_config: Optional[Dict[str, Any]] = None,
         gpu_min_free_vram_mb: float = 512.0,
         gpu_max_vram_used_frac: float = 0.85,
@@ -1157,6 +1158,7 @@ class HASAOrchestrator:
         self.neural_residue_mode = nrm
         self.progressive_primitive_ladder = bool(progressive_primitive_ladder)
         self.adaptive_fluid_width = bool(adaptive_fluid_width)
+        self.adaptive_crystal_ridge = bool(adaptive_crystal_ridge)
         self.neural_residue_config = dict(neural_residue_config or {})
         self.gpu_min_free_vram_mb = float(gpu_min_free_vram_mb)
         self.gpu_max_vram_used_frac = float(gpu_max_vram_used_frac)
@@ -1510,6 +1512,7 @@ class HASAOrchestrator:
             "cat_threshold": float(self.mission.catastrophic_threshold),
             "progressive_primitive_ladder": bool(self.progressive_primitive_ladder),
             "adaptive_fluid_width": bool(self.adaptive_fluid_width),
+            "adaptive_crystal_ridge": bool(self.adaptive_crystal_ridge),
             "device": self.gpu_status.device,
         }
         cfg_kw.update(self.neural_residue_config)

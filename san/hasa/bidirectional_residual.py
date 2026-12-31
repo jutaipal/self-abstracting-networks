@@ -93,6 +93,11 @@ class BidirectionalConfig:
     kraft_alpha: float = 0.05
     fluid_retention_bits: float = 6.0
     crystal_ridge_alpha: float = 1e-2
+    # Adaptive val_screen Crystal shrinkage (Lean 4 Thms 11-12): stays at low-bias `crystal_ridge_alpha`
+    # on high-SNR physics laws, only adopting higher shrinkage if val_screen MSE improves by >= 1%.
+    adaptive_crystal_ridge: bool = False
+    crystal_ridge_grid: Tuple[float, ...] = (1e-2, 1.0, 10.0, 100.0)
+    adaptive_ridge_min_rel_gain: float = 0.01
     max_neural_proposals_per_round: int = 10
     max_crystal_accepts_per_round: int = 3
     min_fluid_screen_r2_for_harvest: float = 0.015
@@ -653,8 +658,36 @@ class BidirectionalResidualAbstractor:
         sd = np.maximum(np.std(M, axis=0), 1e-6)
         Z = (M - mu[None, :]) / sd[None, :]
         k = Z.shape[1]
-        reg = float(self.config.crystal_ridge_alpha) * np.eye(k, dtype=np.float64)
-        w = np.linalg.solve(Z.T @ Z + reg, Z.T @ (y_tr - bias))
+        ZtZ = Z.T @ Z
+        Zty = Z.T @ (y_tr - bias)
+        base_alpha = float(self.config.crystal_ridge_alpha)
+        eye_k = np.eye(k, dtype=np.float64)
+        w = np.linalg.solve(ZtZ + base_alpha * eye_k, Zty)
+        chosen_alpha = base_alpha
+
+        if self.config.adaptive_crystal_ridge and len(self.y_screen) >= 8:
+            M_sc = self._eval_specs_matrix(self.X_screen, specs)
+            Z_sc = (M_sc - mu[None, :]) / sd[None, :]
+            y_sc = self.y_screen
+            base_mse_sc = float(np.mean((y_sc - (bias + Z_sc @ w)) ** 2))
+            best_mse_sc = base_mse_sc
+            best_w = w
+            min_gain = max(0.0, float(self.config.adaptive_ridge_min_rel_gain))
+            for cand_a in self.config.crystal_ridge_grid:
+                ca = float(cand_a)
+                if ca <= base_alpha + 1e-12:
+                    continue
+                w_cand = np.linalg.solve(ZtZ + ca * eye_k, Zty)
+                mse_cand = float(np.mean((y_sc - (bias + Z_sc @ w_cand)) ** 2))
+                # Require meaningful relative val_screen MSE reduction over low-bias base_alpha
+                # so high-SNR physical laws stay unshrunk (zero Stage-0 echo leakage, Lean Thm 11).
+                if mse_cand < best_mse_sc and mse_cand <= base_mse_sc * (1.0 - min_gain):
+                    best_mse_sc = mse_cand
+                    best_w = w_cand
+                    chosen_alpha = ca
+            w = best_w
+
+        self._selected_crystal_ridge = float(chosen_alpha)
         pred_tr = bias + Z @ w
         r_std = max(float(np.std(y_tr - pred_tr)), 1e-4)
         return mu, sd, w.astype(np.float64), bias, r_std
