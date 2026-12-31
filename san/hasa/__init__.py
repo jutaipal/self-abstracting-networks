@@ -112,6 +112,10 @@ from .implicit_law import (
     DiscoveredInvariant,
     ImplicitInvariantDiscoverer,
 )
+from .intrinsic_dimension import (
+    IntrinsicDimensionDiscoverer,
+    IntrinsicDimensionReport,
+)
 from .red_plenty import (
     ContinuousKantorovichMixResult,
     RedPlentyMixResult,
@@ -214,6 +218,8 @@ __all__ = [
     "HorizonOpportunityScore",
     "IADResult",
     "ImplicitInvariantDiscoverer",
+    "IntrinsicDimensionDiscoverer",
+    "IntrinsicDimensionReport",
     "KantorovichNovozhilovAbstractor",
     "LATENT_FAILURE_AXES",
     "ManifoldShapeAudit",

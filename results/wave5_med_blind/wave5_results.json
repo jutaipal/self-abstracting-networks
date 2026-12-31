@@ -1,5 +1,5 @@
 {
-  "wall_seconds": 23.66,
+  "wall_seconds": 23.49,
   "section_a_medmnist_2d": [
     {
       "task_id": "med_pneumonia_xray",
@@ -7,19 +7,18 @@
       "n_train": 2500,
       "n_val": 524,
       "n_test": 624,
-      "cnn_2d_auroc": 0.944,
+      "cnn_2d_auroc": 0.9452,
       "h0_auroc": 0.9508,
-      "san_auroc": 0.937,
-      "crystal_plus_cnn_auroc": 0.95,
-      "blend_san_weight": 0.6,
-      "n_rules": 3,
+      "san_auroc": 0.9485,
+      "crystal_plus_cnn_auroc": 0.9548,
+      "blend_san_weight": 0.7,
+      "n_rules": 2,
       "rules": [
-        "abs_diff_img_q90_img_center_mu(-43.63)",
-        "square_blob_bright_max(+62.07)",
-        "hyperbolic_sqrt_img_q50_c0.596_s22.915(+1.03)"
+        "linear_img_grad_mean(-93.20)",
+        "linear_img_center_minus_border(+35.90)"
       ],
       "null_fd": 0,
-      "wall_s": 8.55
+      "wall_s": 8.09
     },
     {
       "task_id": "med_breast_ultrasound",
@@ -27,7 +26,7 @@
       "n_train": 546,
       "n_val": 78,
       "n_test": 156,
-      "cnn_2d_auroc": 0.6312,
+      "cnn_2d_auroc": 0.6343,
       "h0_auroc": 0.8327,
       "san_auroc": 0.7786,
       "crystal_plus_cnn_auroc": 0.7786,
@@ -37,7 +36,7 @@
         "abs_diff_img_grad_std_img_aniso(+52.56)"
       ],
       "null_fd": 0,
-      "wall_s": 2.02
+      "wall_s": 2.06
     },
     {
       "task_id": "med_derma_malignant",
@@ -45,18 +44,18 @@
       "n_train": 3000,
       "n_val": 1003,
       "n_test": 2005,
-      "cnn_2d_auroc": 0.7629,
+      "cnn_2d_auroc": 0.7604,
       "h0_auroc": 0.8206,
       "san_auroc": 0.802,
-      "crystal_plus_cnn_auroc": 0.8018,
-      "blend_san_weight": 0.75,
+      "crystal_plus_cnn_auroc": 0.802,
+      "blend_san_weight": 0.8,
       "n_rules": 2,
       "rules": [
         "pair_prod_img_grad_mean_blob_dark_compact(+19.53)",
         "hyperbolic_sqrt_rgb_r_minus_g_c0.199_s18.699(-1.49)"
       ],
       "null_fd": 0,
-      "wall_s": 10.28
+      "wall_s": 10.44
     }
   ],
   "section_b_clinical_u_risk": [
@@ -95,19 +94,19 @@
   "section_c_blind_implicit_laws": [
     {
       "task": "Blind_Pendulum_Energy",
-      "n_found": 2,
+      "n_found": 1,
       "top_eq": "p^2 = +19.6196*cos_theta +16.3802",
       "test_r2": 1.0
     },
     {
       "task": "Blind_SIR_LambertW",
-      "n_found": 2,
+      "n_found": 1,
       "top_eq": "ln(1-R_inf) = -1.0000*linear_R_inf*R0 -0.0000",
       "test_r2": 1.0
     },
     {
       "task": "Blind_Real_NASA_Kepler3",
-      "n_found": 2,
+      "n_found": 1,
       "top_eq": "ln(Period_d) = +1.4982*log_pos_SemiMaj_AU -0.4791*log_pos_StarMass +5.9041",
       "test_r2": 0.99967
     },

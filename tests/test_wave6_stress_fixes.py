@@ -157,3 +157,38 @@ def test_bug017_nonzero_mean_nan_imputes_to_train_median():
     assert len(s.active_features) == 2
     assert s.evaluate_test(X[600:], y[600:])["r2"] > 0.98
     assert s.evaluate_test(Xn[600:], y[600:])["r2"] > 0.85
+
+
+def test_wave6_save_load_persistence_robust_nan_and_centered_hyperbola(tmp_path):
+    """Verify JSON save()/load() preserves exact predictions for robust_loss='student_t',
+    train-median NaN imputation, and centered hyperbolic_sqrt features."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(6180)
+    X = rng.normal(120.0, 12.0, (700, 4))
+    y = np.sqrt(1.0 + ((X[:, 0] - 120.0) / 12.0) ** 2) + 0.05 * X[:, 1]
+    y_obs = y + rng.normal(0.0, 0.04, len(y))
+    y_obs[rng.choice(400, 4, replace=False)] += 40.0
+    Xn = X.copy()
+    Xn[rng.random(Xn.shape) < 0.04] = np.nan
+
+    s = SANSession(
+        Xn[:400], y_obs[:400], Xn[400:550], y_obs[400:550],
+        strategy={"enable_odd_primitives": True, "robust_loss": "student_t", "enable_prune_replace": True},
+        budget=SessionBudget(max_rounds=5), seed=6180,
+    )
+    s.run()
+    assert len(s.active_features) >= 1
+    p_before = s.predict(Xn[550:]).mean
+
+    ckpt = tmp_path / "wave6_session.json"
+    s.save(str(ckpt))
+    s2 = SANSession.load(
+        str(ckpt),
+        X_train=Xn[:400], y_train=y_obs[:400],
+        X_val=Xn[400:550], y_val=y_obs[400:550],
+    )
+    p_after = s2.predict(Xn[550:]).mean
+    assert np.allclose(p_before, p_after, atol=1e-9)
+    assert s2.strategy.get("robust_loss") == "student_t"
+

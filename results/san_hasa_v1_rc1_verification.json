@@ -6,15 +6,15 @@
       0,
       0
     ],
-    "git_commit": "401ea09a"
+    "git_commit": "0dd5b6e5"
   },
   "all_passed": true,
-  "wall_seconds": 0.6,
+  "wall_seconds": 0.62,
   "checks": {
     "1_import_hygiene": {
       "passed": true,
       "hasa_version": "1.0.0-rc1",
-      "public_exports": 127,
+      "public_exports": 129,
       "heavy_modules_loaded": []
     },
     "2_physics_ood_corruption_stress": {
