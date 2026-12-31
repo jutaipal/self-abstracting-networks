@@ -1,0 +1,74 @@
+{
+  "wall_seconds": 1.38,
+  "h1_neptune_vs_vulcan": {
+    "uranus_neptune": {
+      "case": "H1a_Uranus_Discover_Neptune",
+      "winner": "H2_Unobserved_Planet",
+      "mdl_h0_bits": -2540.5,
+      "mdl_mod_grav_bits": -2588.5,
+      "mdl_unobserved_planet_bits": -2964.4,
+      "planet_vs_modgrav_bits": 375.9,
+      "mod_grav_ood_r2": 0.247,
+      "planet_ood_r2": 0.9662,
+      "discovered_planet_a_AU": 29.939,
+      "discovered_planet_mass_Msun": 5.03e-05
+    },
+    "mercury_vulcan_gr": {
+      "case": "H1b_Mercury_Reject_Vulcan_GR",
+      "winner": "H1_Modified_Gravity_1_r4",
+      "mdl_h0_bits": -2218.2,
+      "mdl_mod_grav_bits": -2976.5,
+      "mdl_unobserved_planet_bits": -2334.2,
+      "planet_vs_modgrav_bits": -642.3,
+      "mod_grav_ood_r2": 0.9936,
+      "planet_ood_r2": -0.2865,
+      "discovered_planet_a_AU": 0.1,
+      "discovered_planet_mass_Msun": 1e-07
+    }
+  },
+  "h2_conservation_laws": [
+    {
+      "task_id": "H2a_Pendulum_Energy_Invariant",
+      "true_invariant": "0.5*p^2 - 9.81*cos(theta) = const",
+      "id_r2": 1.0,
+      "ood_r2": 1.0,
+      "discovered_rules": [
+        "cos_0(+9.808)"
+      ],
+      "bias": 8.19
+    },
+    {
+      "task_id": "H2b_Kepler_VisViva_Invariant",
+      "true_invariant": "0.5*v^2 - 39.478/r = -10.0 (Vis-Viva Energy Conservation)",
+      "id_r2": 1.0,
+      "ood_r2": 1.0,
+      "discovered_rules": [
+        "inv_pos_0(+39.483)"
+      ],
+      "bias": -10.0033
+    }
+  ],
+  "h3_active_lab": {
+    "budget_measurements": 80,
+    "passive_mean_r2": 0.6618,
+    "active_mean_r2": 0.9969,
+    "passive_seeds_r2": [
+      0.9996,
+      -0.0123,
+      0.9981
+    ],
+    "active_seeds_r2": [
+      0.9985,
+      0.9924,
+      0.9999
+    ],
+    "passive_sample_rules": [
+      "pair_prod_1_2(+0.70)",
+      "lorentzian_0_c1.36_w0.169(+2.51)"
+    ],
+    "active_sample_rules": [
+      "pair_prod_1_2(+0.71)",
+      "lorentzian_0_c1.344_w0.151(+2.54)"
+    ]
+  }
+}

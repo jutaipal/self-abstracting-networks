@@ -78,6 +78,12 @@ def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dic
         return 6.0
     if kind == "hinge_pos":
         return 7.0
+    if kind == "hyperbolic_sqrt":
+        return 8.0
+    if kind in ("lorentzian", "frac_sawtooth", "oblique_cancel"):
+        return 10.0
+    if kind == "oblique_cancel_sq":
+        return 12.0
     if kind in (
         "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
         "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod",
@@ -86,6 +92,8 @@ def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dic
         return 8.0
     if kind == "xor3":
         return 12.0
+    if kind == "xor4":
+        return 16.0
     if kind == "eki_product":
         return float(4.0 * max(1, len(indices)))
     if kind == "compose":
@@ -110,7 +118,7 @@ def make_feature_spec(
     idx_list = [int(i) for i in indices]
     if kind in (
         "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
-        "cos_diff", "cos_prod", "sin_prod", "xor2", "xor3", "eki_product",
+        "cos_diff", "cos_prod", "sin_prod", "xor2", "xor3", "xor4", "eki_product",
     ):
         idx_list = sorted(idx_list)
     p = dict(params or {})
@@ -144,6 +152,16 @@ def make_feature_spec(
         if kind in ("threshold", "hinge_pos"):
             thr = round(float(p.get("threshold", 0.0)), 3)
             fid = f"{kind}_{idx_t[0]}_{thr}"
+        elif kind == "lorentzian":
+            c0 = round(float(p.get("center", 0.0)), 3)
+            w0 = round(float(p.get("width", 1.0)), 3)
+            fid = f"lorentzian_{idx_t[0]}_c{c0}_w{w0}"
+        elif kind == "frac_sawtooth":
+            fr = round(float(p.get("freq", 1.0)), 3)
+            fid = f"frac_sawtooth_{idx_t[0]}_f{fr}"
+        elif kind == "hyperbolic_sqrt":
+            sc = round(float(p.get("scale", 1.0)), 3)
+            fid = f"hyperbolic_sqrt_{idx_t[0]}_s{sc}"
         else:
             fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
     else:
@@ -184,6 +202,31 @@ def eval_feature_spec(
         out = np.sin(X2[:, idx[0]])
     elif k == "cos":
         out = np.cos(X2[:, idx[0]])
+    elif k == "lorentzian":
+        c0 = float(spec.params.get("center", 0.0))
+        w0 = max(abs(float(spec.params.get("width", 1.0))), 1e-6)
+        out = 1.0 / (1.0 + ((X2[:, idx[0]] - c0) / w0) ** 2)
+    elif k == "frac_sawtooth":
+        fr = float(spec.params.get("freq", 1.0))
+        z = fr * X2[:, idx[0]]
+        out = z - np.floor(z)
+    elif k == "hyperbolic_sqrt":
+        sc = float(spec.params.get("scale", 1.0))
+        out = np.sqrt(1.0 + (sc * X2[:, idx[0]]) ** 2)
+    elif k == "oblique_cancel":
+        a0 = float(spec.params.get("alpha", 1.0))
+        sc = max(abs(float(spec.params.get("scale", 1.0))), 1e-8)
+        out = (X2[:, idx[0]] - a0 * X2[:, idx[1]]) / sc
+    elif k == "oblique_cancel_sq":
+        a0 = float(spec.params.get("alpha", 1.0))
+        sc = max(abs(float(spec.params.get("scale", 1.0))), 1e-8)
+        out = ((X2[:, idx[0]] - a0 * X2[:, idx[1]]) / sc) ** 2
+    elif k == "xor4":
+        s0 = np.where(X2[:, idx[0]] > 0.0, 1.0, -1.0)
+        s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
+        s2 = np.where(X2[:, idx[2]] > 0.0, 1.0, -1.0)
+        s3 = np.where(X2[:, idx[3]] > 0.0, 1.0, -1.0)
+        out = s0 * s1 * s2 * s3
     elif k == "pair_prod":
         out = X2[:, idx[0]] * X2[:, idx[1]]
     elif k == "pair_and":
@@ -402,6 +445,7 @@ class SANSession:
             "enable_log_lens": False,
             "enable_composition": False,
             "enable_periodic": False,
+            "enable_odd_primitives": False,
             "enable_prune_replace": False,
             "rich_primitives": False,
         }
@@ -902,6 +946,125 @@ class SANSession:
             cov_inv = np.linalg.pinv(H)
         return coef[:-1], float(coef[-1]), brier_std, cov_inv
 
+    def _odd_primitives_active(self) -> bool:
+        """Check whether off-beaten-path odd primitives (`lorentzian`, `frac_sawtooth`,
+        `hyperbolic_sqrt`, `oblique_cancel`, `xor4`) are explicitly toggled on or awakened on stall."""
+        flag = self.strategy.get("enable_odd_primitives", False)
+        if flag is True:
+            return True
+        if flag == "on_demand" or self.strategy.get("rich_primitives") == "visionary":
+            if self.stall_streak >= 1 or self.round_idx >= 2:
+                y_fit = self._fit_target_train()
+                r_fit = self._working_residual_train()
+                if (float(np.var(r_fit)) / (float(np.var(y_fit)) + 1e-12)) > 0.04 or self.stall_streak >= 1:
+                    return True
+        return False
+
+    def _screen_odd_primitives(self, r_c: np.ndarray, r_n: float) -> List[FeatureSpec]:
+        """Screen non-textbook / visionary odd primitives strictly on `(X_train, r_c)` (zero val peeking!)."""
+        d = self.n_features
+        scored: List[Tuple[float, FeatureSpec]] = []
+
+        def _sc(v: np.ndarray) -> float:
+            if not np.all(np.isfinite(v)):
+                return 0.0
+            vc = v - float(np.mean(v))
+            vn = float(np.linalg.norm(vc))
+            return 0.0 if vn <= 1e-8 else abs(float(np.dot(vc, r_c) / (vn * r_n)))
+
+        top_r_idx = np.argsort(np.abs(r_c))[::-1][:10]
+        # 1. Lorentzian peaks, fractional-part sawtooths, and hyperbolic dispersion sqrt(1+(s*x)^2)
+        freq_grid = np.linspace(0.5, 6.0, 56)
+        for j in range(d):
+            if not self._train_is_continuous[j]:
+                continue
+            xj = self.X_train[:, j]
+            sdj = float(np.std(xj))
+            if sdj <= 1e-8:
+                continue
+            # 1a. Narrow Lorentzian resonance (peak-anchored on train residuals)
+            centers = sorted({round(float(xj[k]), 3) for k in top_r_idx[:4]})
+            widths = [round(sdj * f, 4) for f in (0.06, 0.12, 0.25)]
+            best_l = (0.0, 0.0, 1.0)
+            for c0 in centers:
+                for w0 in widths:
+                    if w0 <= 1e-6:
+                        continue
+                    v = 1.0 / (1.0 + ((xj - c0) / w0) ** 2)
+                    s_v = _sc(v)
+                    if s_v > best_l[0]:
+                        best_l = (s_v, c0, w0)
+            if best_l[0] >= 0.14:
+                scored.append((round(best_l[0], 6), make_feature_spec(
+                    "lorentzian", [j], params={"center": best_l[1], "width": best_l[2]}, origin="odd_visionary"
+                )))
+            # 1b. Stroboscopic sawtooth `frac(freq * x_j)`
+            best_f = (0.0, 1.0)
+            for fr in freq_grid:
+                z = fr * xj
+                s_v = _sc(z - np.floor(z))
+                if s_v > best_f[0]:
+                    best_f = (s_v, float(fr))
+            if best_f[0] >= 0.18:
+                scored.append((round(best_f[0], 6), make_feature_spec(
+                    "frac_sawtooth", [j], params={"freq": round(best_f[1], 2)}, origin="odd_visionary"
+                )))
+            # 1c. Hyperbolic dispersion `sqrt(1 + (scale * x_j)^2)` (escapes quadratic OOD bomb!)
+            best_h = (0.0, 1.0)
+            for sc_v in (0.5, 1.0, 1.5, 2.0, 3.0):
+                s_v = _sc(np.sqrt(1.0 + (sc_v * xj) ** 2))
+                if s_v > best_h[0]:
+                    best_h = (s_v, sc_v)
+            if best_h[0] >= 0.10:
+                scored.append((round(best_h[0], 6), make_feature_spec(
+                    "hyperbolic_sqrt", [j], params={"scale": best_h[1]}, origin="odd_visionary"
+                )))
+
+        # 2. F48 Oblique common-mode cancellation on ultra-correlated pairs (|corr| > 0.95)
+        Xc = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        for p_info in self._correlated_pairs_cache:
+            if abs(float(p_info["corr"])) < 0.95:
+                continue
+            ci, cj = int(p_info["i"]), int(p_info["j"])
+            alpha_ij = float(np.dot(Xc[:, ci], Xc[:, cj]) / (np.dot(Xc[:, cj], Xc[:, cj]) + 1e-12))
+            diff_tr = self.X_train[:, ci] - alpha_ij * self.X_train[:, cj]
+            sd_d = float(np.std(diff_tr))
+            if sd_d <= 1e-10:
+                continue
+            dn = diff_tr / sd_d
+            s1, s2 = _sc(dn), _sc(dn ** 2)
+            if s1 >= 0.12:
+                scored.append((round(s1, 6), make_feature_spec(
+                    "oblique_cancel", [ci, cj], params={"alpha": round(alpha_ij, 6), "scale": sd_d}, origin="odd_visionary"
+                )))
+            if s2 >= 0.12:
+                scored.append((round(s2, 6), make_feature_spec(
+                    "oblique_cancel_sq", [ci, cj], params={"alpha": round(alpha_ij, 6), "scale": sd_d}, origin="odd_visionary"
+                )))
+
+        # 3. F34 Warp-11 4-way zero-marginal sign parity `xor4` (for moderate d <= 16)
+        if 4 <= d <= 16:
+            nonconst = [j for j in range(d) if float(np.std(self.X_train[:, j])) > 1e-8]
+            if 4 <= len(nonconst) <= 14:
+                S_sgn = np.where(self.X_train > 0.0, 1.0, -1.0)
+                best_q = (0.0, None)
+                for q in itertools.combinations(nonconst, 4):
+                    v = S_sgn[:, q[0]] * S_sgn[:, q[1]] * S_sgn[:, q[2]] * S_sgn[:, q[3]]
+                    s_v = _sc(v)
+                    if s_v > best_q[0]:
+                        best_q = (s_v, q)
+                if best_q[0] >= 0.20 and best_q[1] is not None:
+                    scored.append((round(best_q[0], 6), make_feature_spec("xor4", list(best_q[1]), origin="odd_visionary")))
+
+        scored.sort(key=lambda t: t[0], reverse=True)
+        out: List[FeatureSpec] = []
+        seen_o: set = set()
+        for _sv, sp_o in scored:
+            if sp_o.feature_id not in seen_o:
+                out.append(sp_o)
+                seen_o.add(sp_o.feature_id)
+        return out
+
     def _rich_flag_active(self, key: str) -> bool:
         """Check whether a rich-primitive family (`enable_log_lens`, `enable_composition`,
         `enable_periodic`) is explicitly enabled OR awakened on-demand via `rich_primitives`."""
@@ -1164,7 +1327,7 @@ class SANSession:
             "ridge_alpha", "max_candidates", "max_accept_per_round",
             "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
             "enable_log_lens", "enable_composition", "enable_periodic",
-            "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
+            "enable_odd_primitives", "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -1548,6 +1711,13 @@ class SANSession:
             comp_cands = self._screen_active_compositions(r_c, r_n, corr_floor=uni_floor)
             for sp_c in comp_cands[: max(6, max_c // 3)]:
                 _add(sp_c)
+
+        # 2d. Opt-In Odd / Visionary Primitives (`lorentzian`, `frac_sawtooth`, `hyperbolic_sqrt`,
+        #     `oblique_cancel`, `xor4`) when explicitly toggled via `enable_odd_primitives`!
+        if self._odd_primitives_active():
+            odd_cands = self._screen_odd_primitives(r_c, r_n)
+            for sp_o in odd_cands[: max(6, max_c // 3)]:
+                _add(sp_o)
 
         # 3 & 4. Permutation-equivariant pairwise & 3-way (zero-marginal!) screens across ALL d columns!
         want_pairs = (order >= 2 or warp >= 2)
