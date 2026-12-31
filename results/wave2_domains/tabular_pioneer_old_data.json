@@ -1,0 +1,171 @@
+{
+  "wall_seconds": 93.27,
+  "results": [
+    {
+      "task": "qm_a_ising_gs",
+      "metric": "rmse",
+      "no_pioneer_id": 0.08434,
+      "no_pioneer_ood": 0.67118,
+      "pioneer_id": 0.08434,
+      "pioneer_ood": 0.67118,
+      "pioneer_features_accepted_total": 2,
+      "pioneer_null_fd": 0,
+      "n_seeds": 2,
+      "sample_base_rules": [
+        "square_5(-0.33)",
+        "cos_6(+1.03)",
+        "cos_prod_1_4(+0.18)",
+        "cos_prod_2_3(+0.18)",
+        "cos_prod_0_5(+0.20)",
+        "pair_and_1_2(-0.07)",
+        "linear_0(-0.03)"
+      ],
+      "sample_pioneer_rules": [
+        "square_5[autonomous](-0.33)",
+        "cos_6[adviser:tabular_neural_pioneer](+1.03)",
+        "cos_prod_1_4[autonomous](+0.18)",
+        "cos_prod_2_3[autonomous](+0.18)",
+        "cos_prod_0_5[autonomous](+0.20)",
+        "pair_and_1_2[autonomous](-0.07)",
+        "linear_0[autonomous](-0.03)"
+      ]
+    },
+    {
+      "task": "phys_b_gravity",
+      "metric": "rmse",
+      "no_pioneer_id": 0.32805,
+      "no_pioneer_ood": 1.22653,
+      "pioneer_id": 0.32805,
+      "pioneer_ood": 1.22653,
+      "pioneer_features_accepted_total": 2,
+      "pioneer_null_fd": 0,
+      "n_seeds": 2,
+      "sample_base_rules": [
+        "pair_prod_0_1(+0.24)",
+        "cos_diff_2_4(-0.09)",
+        "cos_diff_3_5(-0.08)",
+        "compose_prod(cos_diff_2_4,cos_diff_3_5)(+0.30)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),pair_prod_0_1)(+0.27)",
+        "compose_cos(compose_prod(cos_diff_2_4,cos_diff_3_5))(-1.90)",
+        "compose_prod(cos_diff_3_5,pair_prod_0_1)(+0.17)",
+        "compose_prod(cos_diff_2_4,pair_prod_0_1)(+0.16)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_3_5,pair_prod_0_1))(+0.34)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_2_4,pair_prod_0_1))(+0.32)",
+        "compose_square(compose_prod(cos_diff_2_4,pair_prod_0_1))(+0.01)"
+      ],
+      "sample_pioneer_rules": [
+        "pair_prod_0_1[autonomous](+0.24)",
+        "cos_diff_2_4[adviser:tabular_neural_pioneer](-0.09)",
+        "cos_diff_3_5[autonomous](-0.08)",
+        "compose_prod(cos_diff_2_4,cos_diff_3_5)[autonomous](+0.30)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),pair_prod_0_1)[autonomous](+0.27)",
+        "compose_cos(compose_prod(cos_diff_2_4,cos_diff_3_5))[autonomous](-1.90)",
+        "compose_prod(cos_diff_3_5,pair_prod_0_1)[autonomous](+0.17)",
+        "compose_prod(cos_diff_2_4,pair_prod_0_1)[autonomous](+0.16)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_3_5,pair_prod_0_1))[autonomous](+0.34)",
+        "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_2_4,pair_prod_0_1))[autonomous](+0.32)",
+        "compose_square(compose_prod(cos_diff_2_4,pair_prod_0_1))[autonomous](+0.01)"
+      ]
+    },
+    {
+      "task": "qm_b_bell_interference",
+      "metric": "rmse",
+      "no_pioneer_id": 0.06503,
+      "no_pioneer_ood": 0.0661,
+      "pioneer_id": 0.06503,
+      "pioneer_ood": 0.0661,
+      "pioneer_features_accepted_total": 2,
+      "pioneer_null_fd": 0,
+      "n_seeds": 2,
+      "sample_base_rules": [
+        "abs_diff_1_2(-0.00)",
+        "cos_diff_3_4(-0.43)",
+        "cos_prod_1_2(-0.01)",
+        "compose_prod(cos_prod_1_2,linear_0)(-0.98)",
+        "compose_prod(abs_diff_1_2,cos_diff_3_4)(+0.41)",
+        "compose_prod(cos_diff_3_4,cos_prod_1_2)(+0.52)",
+        "compose_prod(cos_diff_3_4,linear_0)(-0.48)",
+        "compose_prod(compose_prod(cos_diff_3_4,cos_prod_1_2),compose_prod(cos_prod_1_2,linear_0))(+0.29)"
+      ],
+      "sample_pioneer_rules": [
+        "abs_diff_1_2[autonomous](-0.00)",
+        "cos_diff_3_4[adviser:tabular_neural_pioneer](-0.43)",
+        "cos_prod_1_2[autonomous](-0.01)",
+        "compose_prod(cos_prod_1_2,linear_0)[autonomous](-0.98)",
+        "compose_prod(abs_diff_1_2,cos_diff_3_4)[autonomous](+0.41)",
+        "compose_prod(cos_diff_3_4,cos_prod_1_2)[autonomous](+0.52)",
+        "compose_prod(cos_diff_3_4,linear_0)[autonomous](-0.48)",
+        "compose_prod(compose_prod(cos_diff_3_4,cos_prod_1_2),compose_prod(cos_prod_1_2,linear_0))[autonomous](+0.29)"
+      ]
+    },
+    {
+      "task": "chess_a_krk_depth",
+      "metric": "rmse",
+      "no_pioneer_id": 1.56257,
+      "no_pioneer_ood": 1.78272,
+      "pioneer_id": 1.50391,
+      "pioneer_ood": 1.78979,
+      "pioneer_features_accepted_total": 5,
+      "pioneer_null_fd": 0,
+      "n_seeds": 2,
+      "sample_base_rules": [
+        "xor2_1_5(+0.11)",
+        "pair_prod_0_1(+2.29)",
+        "abs_4(-2.20)",
+        "abs_5(-2.83)",
+        "linear_5(+2.31)",
+        "linear_4(+0.94)",
+        "abs_3(+0.51)"
+      ],
+      "sample_pioneer_rules": [
+        "xor2_1_5[autonomous](-0.04)",
+        "compose_l2_norm(linear_4,linear_5)[adviser:tabular_neural_pioneer](-4.53)",
+        "pair_prod_0_1[autonomous](+2.31)",
+        "compose_max(linear_4,linear_5)[adviser:tabular_neural_pioneer](+2.04)",
+        "linear_5[autonomous](+1.46)",
+        "pair_and_3_4[autonomous](+0.87)"
+      ]
+    },
+    {
+      "task": "go_b_minigo_win",
+      "metric": "auroc",
+      "no_pioneer_id": 0.71698,
+      "no_pioneer_ood": 0.69036,
+      "pioneer_id": 0.71698,
+      "pioneer_ood": 0.69036,
+      "pioneer_features_accepted_total": 0,
+      "pioneer_null_fd": 0,
+      "n_seeds": 2,
+      "sample_base_rules": [
+        "linear_0(-0.68)",
+        "linear_12(+0.72)"
+      ],
+      "sample_pioneer_rules": [
+        "linear_0[autonomous](-0.68)",
+        "linear_12[autonomous](+0.72)"
+      ]
+    }
+  ],
+  "confounder_guard_audit": {
+    "confounder_attr_share": 0.0498,
+    "confounder_warning": false,
+    "top_hessian_after_mask": [
+      [
+        0,
+        1,
+        0.5323
+      ],
+      [
+        0,
+        3,
+        0.0562
+      ],
+      [
+        1,
+        3,
+        0.0382
+      ]
+    ],
+    "n_causal_proposals": 8
+  }
+}

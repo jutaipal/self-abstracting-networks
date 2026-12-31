@@ -61,16 +61,46 @@ VALID_FEATURE_KINDS = frozenset({
     "abs",
     "threshold",
     "hinge_pos",
+    "log_pos",
+    "inv_pos",
+    "sin",
+    "cos",
     "pair_prod",
     "pair_and",
     "corr_diff",
     "corr_sum",
     "abs_diff",
+    "sq_diff",
+    "ratio_pos",
+    "cos_diff",
+    "sin_diff",
+    "cos_prod",
+    "sin_prod",
     "xor2",
     "xor3",
     "eki_product",
     "pos_part_prod",
     "neg_part_prod",
+    "compose",
+})
+
+VALID_COMPOSE_OPS = frozenset({
+    # Unary on an already-accepted feature
+    "log_pos",
+    "inv_pos",
+    "sqrt_pos",
+    "square",
+    "cos",
+    "sin",
+    # Binary on two already-accepted features
+    "prod",
+    "max",
+    "min",
+    "l2_norm",
+    "sum_sq",
+    "log_sum_sq",
+    "inv_sum_sq",
+    "ratio_pos",
 })
 
 _FORBIDDEN_CODE_KEYS = frozenset({
@@ -351,12 +381,20 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                 return False, f"action[{idx}] must supply non-empty list[int] 'indices'"
             if n_features is not None and any(i < 0 or i >= n_features for i in indices):
                 return False, f"action[{idx}] feature index out of bounds for d={n_features}: {indices}"
-            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "pos_part_prod", "neg_part_prod") and len(indices) != 2:
+            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff", "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod", "xor2", "pos_part_prod", "neg_part_prod") and len(indices) != 2:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 2 indices"
             if kind == "xor3" and len(indices) != 3:
                 return False, f"action[{idx}] kind='xor3' requires exactly 3 indices"
-            if kind in ("linear", "square", "abs", "threshold", "hinge_pos") and len(indices) != 1:
+            if kind in ("linear", "square", "abs", "threshold", "hinge_pos", "log_pos", "inv_pos", "sin", "cos") and len(indices) != 1:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 1 index"
+            if kind == "compose":
+                c_params = act.params.get("params") or {}
+                c_op = c_params.get("op")
+                c_children = c_params.get("children")
+                if c_op not in VALID_COMPOSE_OPS:
+                    return False, f"action[{idx}] compose op {c_op!r} not in VALID_COMPOSE_OPS"
+                if not isinstance(c_children, list) or not (1 <= len(c_children) <= 2):
+                    return False, f"action[{idx}] compose requires 1 or 2 child specs"
 
     return True, "ok"
 
@@ -388,6 +426,7 @@ __all__ = [
     "VALID_ACTION_TYPES",
     "VALID_ADVICE_CATEGORIES",
     "VALID_ADVISER_KINDS",
+    "VALID_COMPOSE_OPS",
     "VALID_FEATURE_KINDS",
     "validate_advice_safety",
 ]

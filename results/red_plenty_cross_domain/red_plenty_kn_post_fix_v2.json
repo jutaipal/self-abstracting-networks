@@ -1,0 +1,455 @@
+{
+  "tag": "post_fix_v2",
+  "wall_seconds": 73.94,
+  "tasks": [
+    {
+      "task": "RP1_SPARC_DM_Dominated",
+      "n_train": 1750,
+      "n_test_id": 764,
+      "n_test_ood": 555,
+      "wall_seconds": 1.23,
+      "H0_Logistic": {
+        "id": {
+          "auroc": 0.9222,
+          "bce_bits": 0.5071,
+          "brier": 0.1113,
+          "accuracy": 0.8377
+        },
+        "ood": {
+          "auroc": 0.9593,
+          "bce_bits": 0.2417,
+          "brier": 0.0464,
+          "accuracy": 0.9423
+        }
+      },
+      "KantorovichNovozhilov": {
+        "id": {
+          "auroc": 0.9363,
+          "bce_bits": 0.4592,
+          "brier": 0.0989,
+          "accuracy": 0.8626
+        },
+        "ood_zeroshot": {
+          "auroc": 0.9559,
+          "bce_bits": 0.2427,
+          "brier": 0.0466,
+          "accuracy": 0.9405
+        },
+        "ood_revised": {
+          "auroc": 0.8214,
+          "bce_bits": 0.2383,
+          "brier": 0.0405,
+          "accuracy": 0.964
+        },
+        "ood_drift_triggered_revision": true,
+        "n_clusters": 2,
+        "iad_iters": 2,
+        "n_splits": 1,
+        "n_rental_swaps": 0,
+        "selected_per_ctx": {
+          "Mid_spirals": [
+            0,
+            2,
+            3
+          ],
+          "HSB_spirals": [
+            0,
+            7
+          ]
+        },
+        "null_false_discoveries": 0
+      },
+      "RedPlenty_ScopedAbstractor": {
+        "fewshot_local_only_id": {
+          "auroc": 0.9346,
+          "bce_bits": 0.4687,
+          "brier": 0.1013,
+          "accuracy": 0.8338
+        },
+        "fewshot_local_only_ood": {
+          "auroc": 0.9405,
+          "bce_bits": 0.2923,
+          "brier": 0.0483,
+          "accuracy": 0.9441
+        },
+        "red_plenty_id": {
+          "auroc": 0.9222,
+          "bce_bits": 0.7992,
+          "brier": 0.1846,
+          "accuracy": 0.6296
+        },
+        "red_plenty_ood": {
+          "auroc": 0.9593,
+          "bce_bits": 0.5926,
+          "brier": 0.1173,
+          "accuracy": 0.8595
+        },
+        "chosen_level": 2,
+        "chosen_level_name": "L2_pooled_linear",
+        "hard_stopped_ceiling": false,
+        "alpha_star": 1.0,
+        "gain_bits": 6.87,
+        "kraft_tax_bits": 6.32
+      },
+      "SANSession_Native_Binary": {
+        "status": "OK",
+        "id": {
+          "auroc": 0.9417,
+          "bce_bits": 0.4452,
+          "brier": 0.093,
+          "accuracy": 0.8665
+        },
+        "ood": {
+          "auroc": 0.9302,
+          "bce_bits": 0.2896,
+          "brier": 0.0485,
+          "accuracy": 0.9441
+        },
+        "n_active_rules": 1,
+        "rules": [
+          "-3.16*linear_0"
+        ]
+      }
+    },
+    {
+      "task": "RP2_UCI_Chess_KRK_Draw",
+      "n_train": 2520,
+      "n_test_id": 1080,
+      "n_test_ood": 1000,
+      "wall_seconds": 0.7,
+      "H0_Logistic": {
+        "id": {
+          "auroc": 0.5328,
+          "bce_bits": 0.5375,
+          "brier": 0.106,
+          "accuracy": 0.8815
+        },
+        "ood": {
+          "auroc": 0.517,
+          "bce_bits": 0.4702,
+          "brier": 0.0882,
+          "accuracy": 0.905
+        }
+      },
+      "KantorovichNovozhilov": {
+        "id": {
+          "auroc": 0.5304,
+          "bce_bits": 0.5339,
+          "brier": 0.1059,
+          "accuracy": 0.8815
+        },
+        "ood_zeroshot": {
+          "auroc": 0.5177,
+          "bce_bits": 0.4934,
+          "brier": 0.09,
+          "accuracy": 0.905
+        },
+        "ood_revised": {
+          "auroc": 0.4977,
+          "bce_bits": 0.421,
+          "brier": 0.0769,
+          "accuracy": 0.918
+        },
+        "ood_drift_triggered_revision": false,
+        "n_clusters": 2,
+        "iad_iters": 2,
+        "n_splits": 1,
+        "n_rental_swaps": 0,
+        "selected_per_ctx": {
+          "file_b": [
+            2
+          ],
+          "file_c": [
+            2
+          ],
+          "file_a": [
+            2
+          ]
+        },
+        "null_false_discoveries": 0
+      },
+      "RedPlenty_ScopedAbstractor": {
+        "fewshot_local_only_id": {
+          "auroc": 0.5254,
+          "bce_bits": 0.5838,
+          "brier": 0.112,
+          "accuracy": 0.8815
+        },
+        "fewshot_local_only_ood": {
+          "auroc": 0.4923,
+          "bce_bits": 0.5535,
+          "brier": 0.1056,
+          "accuracy": 0.895
+        },
+        "red_plenty_id": {
+          "auroc": 0.5254,
+          "bce_bits": 1.0664,
+          "brier": 0.2729,
+          "accuracy": 0.1185
+        },
+        "red_plenty_ood": {
+          "auroc": 0.4923,
+          "bce_bits": 1.1025,
+          "brier": 0.2852,
+          "accuracy": 0.095
+        },
+        "chosen_level": 0,
+        "chosen_level_name": "Level_0_Particular",
+        "hard_stopped_ceiling": true,
+        "alpha_star": 0.0,
+        "gain_bits": 0.0,
+        "kraft_tax_bits": 6.32
+      },
+      "SANSession_Native_Binary": {
+        "status": "OK",
+        "id": {
+          "auroc": 0.9551,
+          "bce_bits": 0.2436,
+          "brier": 0.0552,
+          "accuracy": 0.9102
+        },
+        "ood": {
+          "auroc": 0.9545,
+          "bce_bits": 0.2171,
+          "brier": 0.0498,
+          "accuracy": 0.912
+        },
+        "n_active_rules": 2,
+        "rules": [
+          "-4.93*abs_diff_3_5",
+          "-3.55*abs_diff_2_4"
+        ]
+      }
+    },
+    {
+      "task": "RP3_SDSS_HighZ_Galaxies",
+      "n_train": 3360,
+      "n_test_id": 1440,
+      "n_test_ood": 1200,
+      "wall_seconds": 2.28,
+      "H0_Logistic": {
+        "id": {
+          "auroc": 0.9438,
+          "bce_bits": 0.3119,
+          "brier": 0.062,
+          "accuracy": 0.9187
+        },
+        "ood": {
+          "auroc": 0.9084,
+          "bce_bits": 0.6425,
+          "brier": 0.1153,
+          "accuracy": 0.845
+        }
+      },
+      "KantorovichNovozhilov": {
+        "id": {
+          "auroc": 0.9254,
+          "bce_bits": 0.3528,
+          "brier": 0.0706,
+          "accuracy": 0.9118
+        },
+        "ood_zeroshot": {
+          "auroc": 0.8477,
+          "bce_bits": 0.9562,
+          "brier": 0.172,
+          "accuracy": 0.7767
+        },
+        "ood_revised": {
+          "auroc": 0.9054,
+          "bce_bits": 0.5328,
+          "brier": 0.1223,
+          "accuracy": 0.7967
+        },
+        "ood_drift_triggered_revision": true,
+        "n_clusters": 2,
+        "iad_iters": 2,
+        "n_splits": 1,
+        "n_rental_swaps": 1,
+        "selected_per_ctx": {
+          "bright_r": [
+            1,
+            3,
+            6
+          ],
+          "mid_r": [
+            0,
+            1,
+            3,
+            5,
+            7
+          ]
+        },
+        "null_false_discoveries": 0
+      },
+      "RedPlenty_ScopedAbstractor": {
+        "fewshot_local_only_id": {
+          "auroc": 0.9052,
+          "bce_bits": 0.3965,
+          "brier": 0.08,
+          "accuracy": 0.8979
+        },
+        "fewshot_local_only_ood": {
+          "auroc": 0.8959,
+          "bce_bits": 0.6416,
+          "brier": 0.1235,
+          "accuracy": 0.8383
+        },
+        "red_plenty_id": {
+          "auroc": 0.9438,
+          "bce_bits": 1.0406,
+          "brier": 0.2646,
+          "accuracy": 0.1806
+        },
+        "red_plenty_ood": {
+          "auroc": 0.9084,
+          "bce_bits": 0.7666,
+          "brier": 0.1745,
+          "accuracy": 0.6817
+        },
+        "chosen_level": 2,
+        "chosen_level_name": "L2_pooled_linear",
+        "hard_stopped_ceiling": false,
+        "alpha_star": 1.0,
+        "gain_bits": 18.41,
+        "kraft_tax_bits": 6.32
+      },
+      "SANSession_Native_Binary": {
+        "status": "OK",
+        "id": {
+          "auroc": 0.9293,
+          "bce_bits": 0.3362,
+          "brier": 0.0694,
+          "accuracy": 0.9042
+        },
+        "ood": {
+          "auroc": 0.7974,
+          "bce_bits": 2.1133,
+          "brier": 0.1881,
+          "accuracy": 0.7883
+        },
+        "n_active_rules": 4,
+        "rules": [
+          "+2.23*pos_part_prod_0_1",
+          "-0.99*abs_diff_0_6",
+          "+2.68*corr_diff_1_3",
+          "-1.51*corr_diff_0_1"
+        ]
+      }
+    },
+    {
+      "task": "RP4_Go5x5_Midgame_Win",
+      "n_train": 1679,
+      "n_test_id": 721,
+      "n_test_ood": 800,
+      "wall_seconds": 4.73,
+      "H0_Logistic": {
+        "id": {
+          "auroc": 0.8576,
+          "bce_bits": 0.6628,
+          "brier": 0.1504,
+          "accuracy": 0.7864
+        },
+        "ood": {
+          "auroc": 0.8684,
+          "bce_bits": 0.654,
+          "brier": 0.1488,
+          "accuracy": 0.7837
+        }
+      },
+      "KantorovichNovozhilov": {
+        "id": {
+          "auroc": 0.7672,
+          "bce_bits": 0.8183,
+          "brier": 0.1927,
+          "accuracy": 0.7087
+        },
+        "ood_zeroshot": {
+          "auroc": 0.7724,
+          "bce_bits": 0.8316,
+          "brier": 0.1954,
+          "accuracy": 0.6987
+        },
+        "ood_revised": {
+          "auroc": 0.7553,
+          "bce_bits": 0.859,
+          "brier": 0.2035,
+          "accuracy": 0.6925
+        },
+        "ood_drift_triggered_revision": false,
+        "n_clusters": 2,
+        "iad_iters": 2,
+        "n_splits": 1,
+        "n_rental_swaps": 0,
+        "selected_per_ctx": {
+          "mid_dense": [
+            0,
+            4,
+            12,
+            20,
+            24
+          ],
+          "early_sparse": [
+            0,
+            4,
+            12,
+            17,
+            20,
+            24
+          ]
+        },
+        "null_false_discoveries": 0
+      },
+      "RedPlenty_ScopedAbstractor": {
+        "fewshot_local_only_id": {
+          "auroc": 0.8182,
+          "bce_bits": 0.7442,
+          "brier": 0.1709,
+          "accuracy": 0.7448
+        },
+        "fewshot_local_only_ood": {
+          "auroc": 0.8121,
+          "bce_bits": 0.8116,
+          "brier": 0.1845,
+          "accuracy": 0.7288
+        },
+        "red_plenty_id": {
+          "auroc": 0.8576,
+          "bce_bits": 0.8742,
+          "brier": 0.2088,
+          "accuracy": 0.5853
+        },
+        "red_plenty_ood": {
+          "auroc": 0.8684,
+          "bce_bits": 0.8887,
+          "brier": 0.214,
+          "accuracy": 0.5387
+        },
+        "chosen_level": 2,
+        "chosen_level_name": "L2_pooled_linear",
+        "hard_stopped_ceiling": false,
+        "alpha_star": 1.0,
+        "gain_bits": 27.2,
+        "kraft_tax_bits": 6.32
+      },
+      "SANSession_Native_Binary": {
+        "status": "OK",
+        "id": {
+          "auroc": 0.6304,
+          "bce_bits": 0.9364,
+          "brier": 0.2287,
+          "accuracy": 0.6269
+        },
+        "ood": {
+          "auroc": 0.5966,
+          "bce_bits": 0.976,
+          "brier": 0.2417,
+          "accuracy": 0.585
+        },
+        "n_active_rules": 1,
+        "rules": [
+          "-0.38*linear_0"
+        ]
+      }
+    }
+  ]
+}

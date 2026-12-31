@@ -137,6 +137,10 @@ from .specialists import (
     ParetoPortfolio,
     SpecialistFeedback,
 )
+from .tabular_pioneer import (
+    TabularNeuralPioneerAdviser,
+    TabularPioneerAudit,
+)
 from .types import (
     CandidateEvaluation,
     DiagnosticState,
@@ -214,6 +218,8 @@ __all__ = [
     "SymbolicCandidate",
     "SymbolicStatePotential",
     "SymmetryReformulatorWorker",
+    "TabularNeuralPioneerAdviser",
+    "TabularPioneerAudit",
     "TaskBundle",
     "Tier0Gatekeeper",
     "Tier1Directive",

@@ -70,6 +70,10 @@ The purpose of these instructions is to preserve scientific reproducibility and 
 - Distinguish demonstrated results, theoretical predictions and speculation.
 - Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
 
+## Automatic Bug & Engine-Gap Logging (`BUGS.md` Bug Thread)
+
+Whenever an agent encounters a **software bug, runtime crash, silent contract mismatch, unwired primitive, numerical instability, or leakage/invariance defect** in `san/`, `self_abstractor_api.py`, `adversarial_self_abstractor/`, or shared evaluation/harness code during research, **never work around it silently**. Automatically append a structured entry to **[`BUGS.md`](BUGS.md)** (and reference the bug ID in the branch report and commit message) with `ID`, `Date`, `Branch/Commit`, `Severity`, `Status`, `Location (file:line)`, `Minimal Reproducer`, `Observed Symptom & Impact`, `Root Cause`, `Temporary Workaround`, and `Required Regression Test`.
+
 ## Dual-audience scientific reports (Humans vs. Agents)
 
 See **[REPORT_STYLE_GUIDE.md](REPORT_STYLE_GUIDE.md)** for the full canonical dual-report specification. Every substantial SAN study or milestone SHOULD produce **two paired artifacts** backed by the same immutable JSON results and commits:
