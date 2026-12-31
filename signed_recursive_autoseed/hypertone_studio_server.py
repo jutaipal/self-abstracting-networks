@@ -1263,6 +1263,7 @@ class HypertoneStudioEngine:
             "split_state": {
                 "key_split": key_split,
                 "key_target": key_target,
+                "responder": bool(raw_params.get("responder", False)),
                 "band_hit": round(hit, 2), "band_vision_on": vision_on, "band_vision": int(eff.get("vision", 1)),
                 "keys_hit": round(k_hit, 2), "keys_edgy": round(k_edgy, 2), "keys_vision_on": k_vis_on, "keys_vision": k_vis,
             },
@@ -1377,6 +1378,19 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
   .abs-sw {{ display:inline-flex; gap:3px; background:#0e110d; border:1px solid #485042; border-radius:5px; padding:2px; }}
   .abs-btn {{ background:#1b2019; color:#b6b09f; border:1px solid transparent; border-radius:3px; padding:3px 7px; font-family:inherit; font-size:9px; font-weight:900; cursor:pointer; }}
   .abs-btn.active {{ background:#9b7a38; border-color:#e7ca88; color:#13110d; }}
+  .midi-bar {{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; padding:4px 7px; background:#101410; border:1px solid #2e3a32; border-radius:4px; font-size:9.5px; }}
+  .midi-sel {{ background:#0b0e0b; color:#ebe6d8; border:1px solid #444f42; border-radius:3px; padding:2px 6px; font-family:inherit; font-size:9.5px; }}
+  .midi-led {{ width:8px; height:8px; border-radius:50%; background:#334155; display:inline-block; transition:background 0.08s, box-shadow 0.08s; }}
+  .midi-led.on {{ background:#4ade80; box-shadow:0 0 8px #4ade80; }}
+  .midi-led.ping {{ background:#f59e0b; box-shadow:0 0 9px #f59e0b; }}
+  .tut-drawer {{ display:none; background:linear-gradient(180deg,#181d17,#111510); border:1px solid #6b5b34; border-radius:6px; padding:10px 12px; margin-bottom:10px; box-shadow:inset 0 2px 10px rgba(0,0,0,0.55); }}
+  .tut-drawer.open {{ display:block; }}
+  .tut-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:7px 0; }}
+  @media (max-width:950px) {{ .tut-grid {{ grid-template-columns:1fr; }} }}
+  .tut-card {{ background:#161a14; border:1px solid #3c4437; border-radius:5px; padding:7px 9px; cursor:pointer; transition:border-color 0.12s, background 0.12s; }}
+  .tut-card:hover, .tut-card.active {{ border-color:#e0be78; background:#1f241b; }}
+  .tut-card h4 {{ margin:0 0 3px; font-size:10px; color:#f3d289; letter-spacing:0.04em; }}
+  .tut-card p {{ margin:0; font-size:9px; color:#cbc4b0; line-height:1.35; }}
 </style>
 </head>
 <body>
@@ -1390,12 +1404,40 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       </div>
       <div class="bar">
         <button type="button" class="vbtn" id="btn-play">▶ START STUDIO STREAM</button>
+        <button type="button" class="vbtn" id="btn-responder" title="Wall Ping-Pong Responder: play a phrase on any MIDI instrument or keys, pause, and HYPERTONE answers back!">🏓 RESPONDER: OFF</button>
         <button type="button" class="vbtn" id="btn-reseed">↻ RESEED</button>
         <button type="button" class="vbtn lit-cyan" id="btn-load-new" title="Load .mid/.midi/.wav/.mp3 to self-abstract a BRAND-NEW paired A/B feature slider (U1, U2...)">📂 + LOAD FEATURE</button>
         <button type="button" class="vbtn" id="btn-load-merge" title="Merge multiple .mid/.wav files into your Personal Catalog Pool (U1)">📂 MERGE POOL</button>
         <input type="file" id="file-ingest" accept=".mid,.midi,.wav,.mp3,.flac,.ogg" multiple style="display:none;" />
         <button type="button" class="vbtn" id="btn-save">💾 SAVE 4 BARS</button>
+        <button type="button" class="vbtn lit" id="btn-tutorial" title="Open interactive 60-second Quickstart &amp; playable recipes">📖 ? TUTORIAL</button>
         <div class="sell-wrap"><button type="button" class="eject" id="btn-sellout">⏏ TOTAL SELLOUT</button></div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE QUICKSTART & PLAYABLE RECIPE DRAWER -->
+    <div class="tut-drawer" id="tutorialDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid #3c4336;padding-bottom:6px;">
+        <strong style="color:#e0be78;font-size:11px;letter-spacing:0.06em;">📖 HYPERTONE QUICKSTART &amp; INTERACTIVE RECIPES — Click any card to patch the synth &amp; try it live!</strong>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button type="button" class="vbtn sm lit-cyan" id="tut-next">NEXT STEP ▶</button>
+          <button type="button" class="vbtn sm" id="tut-close">✕ CLOSE</button>
+        </div>
+      </div>
+      <div id="tutPrompt" style="margin-top:6px;padding:5px 8px;background:#0e120d;border:1px solid #48543d;border-radius:4px;font-size:10px;color:#a7f3d0;">
+        TIP: Click <b>▶ START STUDIO STREAM</b> for continuous band play — OR click <b>🏓 RESPONDER</b> for Wall Ping-Pong call-and-response with any MIDI guitar, keyboard, breath controller, or QWERTY keys!
+      </div>
+      <div class="tut-grid">
+        <div class="tut-card" id="rec-1"><h4>1 · BAND=HIT · KEYS=VISION (SPLIT)</h4><p>Tight catchy Auto Band groove while your keys or MIDI instrument explore Visionary V2 space independently.</p></div>
+        <div class="tut-card" id="rec-2"><h4>2 · POCKET-NESTED SHREDDER (⊃ NEST B)</h4><p>Host Band stays rock-solid; your played notes inject strictly into open low-feedback pockets as Nested B.</p></div>
+        <div class="tut-card" id="rec-3"><h4>3 · CONDUCT THE BAND (▲ MACRO A)</h4><p>Play 3–4 slow notes to make all 4 bars breathe; play fast to drive a Build and shift the whole chord progression.</p></div>
+        <div class="tut-card" id="rec-4"><h4>4 · PLAY FORM &amp; COUNTERPOINT (L2)</h4><p>Every white key fires cadences/counterpoint (ii-V-I, Tritone, Invert, Q↔A); black keys fire V1–V3 &amp; ⚡ WARP 11!</p></div>
+        <div class="tut-card" id="rec-5"><h4>5 · PLAY THE STYLE MANIFOLD (L3)</h4><p>Left-hand chords blend Host A styles (G1–G6); right-hand chords blend Nested B styles via Σ⁻¹ projection.</p></div>
+        <div class="tut-card" id="rec-6"><h4>6 · 🏓 WALL PING-PONG RESPONDER</h4><p>No continuous loop: play a lick on any MIDI instrument or QWERTY, pause 0.65s, and HYPERTONE answers back!</p></div>
+      </div>
+      <div style="font-size:9px;color:#bcb49d;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #30372b;padding-top:5px;">
+        <span><b style="color:#38bdf8;">ANY MIDI INSTRUMENT:</b> Click <b>🔌 CONNECT MIDI</b> below (USB keyboard, MIDI guitar hex pickup, EWI breath, drum pads, DAW virtual MIDI).</span>
+        <span><b style="color:#fbbf24;">PEDALBOARD CCs:</b> CC1 Mod→Edgy/Vis · CC2/CC11 Breath/Expr→A⊃B Nest · CC74→Hit · CC64 Sustain→Theme Lock · Pitch Bend→Bend + Σ⁻¹ Relax.</span>
       </div>
     </div>
 
@@ -1534,6 +1576,28 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <span class="val" id="vl-key-vis" style="font-size:9px;">80%V</span>
         </span>
       </div>
+      <!-- UNIVERSAL MIDI INSTRUMENT INPUT & WALL PING-PONG RESPONDER STRIP -->
+      <div class="midi-bar">
+        <span class="midi-led" id="midi-led" title="Live MIDI / Ping-Pong activity"></span>
+        <button type="button" class="vbtn sm lit-cyan" id="btn-midi-connect" title="Connect any USB/Bluetooth MIDI keyboard, MIDI guitar, breath controller, drum pad, or DAW port via Web MIDI">🔌 CONNECT MIDI</button>
+        <select class="midi-sel" id="midi-dev"><option value="all">MIDI: All Inputs</option></select>
+        <select class="midi-sel" id="midi-ch" title="Filter incoming MIDI channel (use ALL for MPE / hex MIDI guitar)">
+          <option value="all">CH: ALL (MPE/Guitar)</option>
+          <option value="1">CH 1</option><option value="2">CH 2</option><option value="3">CH 3</option><option value="4">CH 4</option>
+          <option value="5">CH 5</option><option value="6">CH 6</option><option value="7">CH 7</option><option value="8">CH 8</option>
+          <option value="9">CH 9</option><option value="10">CH 10 (Drums)</option><option value="11">CH 11</option><option value="12">CH 12</option>
+          <option value="13">CH 13</option><option value="14">CH 14</option><option value="15">CH 15</option><option value="16">CH 16</option>
+        </select>
+        <button type="button" class="vbtn sm lit-green" id="midi-cc-tog" title="Map CC1 Mod->Edgy, CC2/11 Breath/Expr->Nest, CC74->Hit, CC64->Theme, PitchBend->Bend+Relax">CC+BEND: ON</button>
+        <span style="color:#94a3b8;">|</span>
+        <span style="color:#fbbf24;font-weight:800;">🏓 GAP:</span>
+        <select class="midi-sel" id="resp-gap" title="Silence pause before Wall Ping-Pong fires its musical return">
+          <option value="450">450ms (Fast)</option>
+          <option value="650" selected>650ms (Wall)</option>
+          <option value="1000">1000ms (Chill)</option>
+        </select>
+        <span id="midi-info" style="margin-left:auto;color:#93c5fd;">MIDI idle · Any keyboard, guitar, EWI or pad controller supported</span>
+      </div>
       <div class="kbd-wrap"><div class="kbd" id="kbd"></div></div>
     </div>
   </div>
@@ -1562,6 +1626,7 @@ const ST = {{
   visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
+  responderMode:false, responderGapMs:650, midiCcMap:true, pitchBend:0.0,
   userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
   transposeSemi:0, motifInvert:false, motifRetro:false, motifAug:false, motifDim:false, motifSeq:false,
   harmMode:'markov', pedalPoint:false, pendingReseed:false,
@@ -1906,9 +1971,11 @@ document.getElementById("sl-key-vis").addEventListener("input", e => {{
 }});
 syncKeySplitUI();
 
-function pulseAudioTone(m, dur=0.55) {{
+function pulseAudioTone(m, dur=0.55, vel=0.82) {{
   initCtx();
-  const hz = 440 * Math.pow(2, (m - 69) / 12), now = ctx.currentTime + 0.004;
+  const bendSemi = ST.midiCcMap ? (ST.pitchBend * 2.0) : 0.0;
+  const hz = 440 * Math.pow(2, (m + bendSemi - 69) / 12), now = ctx.currentTime + 0.004;
+  const vGain = Math.max(0.22, Math.min(1.15, vel));
   const kvOn = ST.keySplit ? ST.keyVisionEnabled : ST.visionEnabled;
   const kv = ST.keySplit ? ST.keyVision : ST.vision;
   const partials = (kvOn && kv === 3) ? [[1,0.65],[2,0.22],[3,0.10]] : ((kvOn && kv === 2) ? [[1,0.50],[1.5,0.24],[2,0.18]] : [[1,0.55],[2,0.22],[3,0.08]]);
@@ -1916,7 +1983,7 @@ function pulseAudioTone(m, dur=0.55) {{
   partials.forEach(([mul,wt]) => {{
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = wave; o.frequency.value = hz * mul;
-    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.18 * wt, now + 0.008);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.18 * vGain * wt, now + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
     o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + dur + 0.03);
   }});
@@ -2011,33 +2078,325 @@ function relabelKeyboard() {{
   }});
 }}
 
-function playKey(m) {{
-  const el = KDOM[m]; if (el) {{ el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 180); }}
+// WALL PING-PONG RESPONDER ENGINE (Call -> Pause -> Single-Shot Musical Return -> Listen!)
+let respTimer = null, respBusy = false, respShotCount = 0;
+function flashMidiLed(cls="on") {{
+  const led = document.getElementById("midi-led");
+  if (!led) return;
+  led.classList.remove("on", "ping");
+  led.classList.add(cls);
+  setTimeout(() => led.classList.remove(cls), 180);
+}}
+
+async function fireResponderReturn() {{
+  if (!ST.responderMode || respBusy || ST.userEvents.length < 1) return;
+  respBusy = true;
+  const shotNotes = ST.userEvents.length;
+  flashMidiLed("ping");
+  setSt(`🏓 PING-PONG RETURN: Computing musical answer to your ${{shotNotes}}-note shot...`);
+  try {{
+    initCtx();
+    const payload = Object.assign({{}}, ST, {{
+      phraseBars: Math.min(2, ST.phraseBars),
+      keySteer: "both",
+      qaMode: true,
+      reseed: ST.pendingReseed,
+      responder: true,
+    }});
+    ST.pendingReseed = false;
+    const resp = await fetch("./api/render_phrase", {{
+      method: "POST", headers: {{ "Content-Type": "application/json" }}, body: JSON.stringify(payload)
+    }});
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    lastWavB64 = data.wav_b64;
+    const abuf = await ctx.decodeAudioData(b64ToBuf(data.wav_b64));
+    // Stop any lingering old return so new ping-pong bounce stays crisp
+    activeSrcs.forEach(s => {{ try {{ s.stop(); }} catch(_) {{}} }}); activeSrcs = [];
+    const src = ctx.createBufferSource();
+    src.buffer = abuf;
+    src.connect(ctx.destination);
+    src.start(ctx.currentTime + 0.02);
+    activeSrcs.push(src);
+    src.onended = () => {{
+      activeSrcs = activeSrcs.filter(x => x !== src);
+      if (ST.responderMode) setSt(`🏓 YOUR TURN! Wall returned [${{data.chords.join(" → ")}}] — play your next shot!`);
+    }};
+    const m = data.metrics;
+    document.getElementById("ch-out").textContent = "🏓 " + data.chords.join(" → ");
+    document.getElementById("vu-d").textContent = m.d_eff.toFixed(2) + "D";
+    document.getElementById("vu-h").textContent = m.p_hit.toFixed(2);
+    document.getElementById("vu-b").textContent = (m.bits_per_note || 2.5).toFixed(2) + "b";
+    setSt(`🏓 WALL ANSWERED (${{data.phrase_sec.toFixed(1)}}s): ${{data.chords.join(" → ")}} · Listen & fire your next lick!`);
+    respShotCount = 0;
+  }} catch (err) {{
+    setSt("RESPONDER ERR: " + err.message, true);
+  }} finally {{
+    respBusy = false;
+  }}
+}}
+
+function scheduleResponderBounce() {{
+  if (!ST.responderMode) return;
+  if (respTimer) clearTimeout(respTimer);
+  respShotCount += 1;
+  setSt(`🏓 LISTENING (${{respShotCount}} notes) — pause ${{ST.responderGapMs}}ms to bounce off the wall!`);
+  respTimer = setTimeout(() => {{ respTimer = null; fireResponderReturn(); }}, ST.responderGapMs);
+}}
+
+function setResponderMode(on) {{
+  ST.responderMode = !!on;
+  const b = document.getElementById("btn-responder");
+  b.textContent = ST.responderMode ? "🏓 RESPONDER: ON" : "🏓 RESPONDER: OFF";
+  b.classList.toggle("lit", ST.responderMode);
+  if (ST.responderMode) {{
+    if (ST.playing) document.getElementById("btn-play").click(); // Stop continuous loop so wall waits for you!
+    if (ST.absLevel === 0) {{
+      ST.absLevel = 1; ST.keySteer = "both";
+      document.querySelectorAll("#absSwitch .abs-btn").forEach(x => x.classList.toggle("active", parseInt(x.dataset.lvl, 10) === 1));
+      relabelKeyboard();
+    }}
+    ST.userKeys = []; ST.userEvents = []; respShotCount = 0;
+    setSt(`🏓 WALL PING-PONG ARMED! Play a riff on any MIDI instrument or keys, then pause ${{ST.responderGapMs}}ms — HYPERTONE will answer!`);
+  }} else {{
+    if (respTimer) {{ clearTimeout(respTimer); respTimer = null; }}
+    setSt("RESPONDER OFF · Click ▶ START STUDIO STREAM for continuous band mode.");
+  }}
+}}
+document.getElementById("btn-responder").addEventListener("click", () => setResponderMode(!ST.responderMode));
+document.getElementById("resp-gap").addEventListener("change", e => {{
+  ST.responderGapMs = parseInt(e.target.value, 10) || 650;
+  setSt(`🏓 Wall Ping-Pong pause threshold -> ${{ST.responderGapMs}}ms`);
+}});
+
+// Fold any arbitrary MIDI instrument pitch (0..127: 88-key piano, 24-fret guitar, bass, EWI) into 52..76 for L2/L3 operators!
+function foldToKbd(m) {{
+  let x = m;
+  while (x < 52) x += 12;
+  while (x > 76) x -= 12;
+  return x;
+}}
+
+function playKey(m, vel=0.82, srcName="keys") {{
+  const visM = foldToKbd(m);
+  const el = KDOM[visM]; if (el) {{ el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 180); }}
   if (ST.absLevel === 0) {{
-    pulseAudioTone(m, 0.72);
-    setSt(`L0 SOLO NOTE ${{NM[m%12]}}${{Math.floor(m/12)-1}}`);
+    pulseAudioTone(m, 0.72, vel);
+    setSt(`L0 SOLO (${{srcName}}): ${{NM[((m%12)+12)%12]}}${{Math.floor(m/12)-1}} vel=${{Math.round(vel*127)}}`);
     return;
   }}
   if (ST.absLevel === 1) {{
-    pulseAudioTone(m, 0.72);
+    pulseAudioTone(m, 0.72, vel);
     const nowMs = performance.now();
     const dt = lastKeyTs > 0 ? Math.min(1800, nowMs - lastKeyTs) : 280;
     lastKeyTs = nowMs;
     ST.userKeys.push(m); if (ST.userKeys.length > 8) ST.userKeys.shift();
-    ST.userEvents.push({{ midi: m, dt_ms: Math.round(dt) }});
+    ST.userEvents.push({{ midi: m, dt_ms: Math.round(dt), vel: Number(vel.toFixed(2)) }});
     if (ST.userEvents.length > 12) ST.userEvents.shift();
     ST.keySteer = "both";
-    setSt(`L1 MOTIF (${{ST.userEvents.length}} notes): ${{NM[m%12]}}${{Math.floor(m/12)-1}} -> Steering contour, chord & MDL style on next ${{ST.phraseBars}}B!`);
+    if (ST.responderMode) {{
+      scheduleResponderBounce();
+    }} else {{
+      setSt(`L1 MOTIF (${{ST.userEvents.length}} notes · ${{srcName}}): ${{NM[((m%12)+12)%12]}}${{Math.floor(m/12)-1}} -> Steering on next ${{ST.phraseBars}}B!`);
+    }}
     return;
   }}
   if (ST.absLevel === 2) {{
-    const wi = ws.indexOf(m), bi = bs.indexOf(m);
-    if (wi >= 0 && L2_WHITE_OPS[wi]) {{ L2_WHITE_OPS[wi].fn(); pulseAudioTone(m, 0.22); setSt(`L2 GRAMMAR OP: ${{L2_WHITE_OPS[wi].lbl}}`); }}
-    else if (bi >= 0 && L2_BLACK_OPS[bi]) {{ L2_BLACK_OPS[bi].fn(); pulseAudioTone(m, 0.22); setSt(`L2 GRAMMAR OP: ${{L2_BLACK_OPS[bi].lbl}}`); }}
+    const wi = ws.indexOf(visM), bi = bs.indexOf(visM);
+    if (wi >= 0 && L2_WHITE_OPS[wi]) {{ L2_WHITE_OPS[wi].fn(); pulseAudioTone(m, 0.22, vel); setSt(`L2 GRAMMAR OP (${{srcName}}): ${{L2_WHITE_OPS[wi].lbl}}`); }}
+    else if (bi >= 0 && L2_BLACK_OPS[bi]) {{ L2_BLACK_OPS[bi].fn(); pulseAudioTone(m, 0.22, vel); setSt(`L2 GRAMMAR OP (${{srcName}}): ${{L2_BLACK_OPS[bi].lbl}}`); }}
     return;
   }}
-  applyL3ManifoldKey(m);
+  applyL3ManifoldKey(visM);
 }}
+
+// UNIVERSAL MIDI INPUT ENGINE (Web MIDI API + Native Desktop CoreMIDI/WinMM/ALSA Bridge!)
+let midiAccess = null;
+const midiInfoEl = document.getElementById("midi-info");
+const midiDevEl = document.getElementById("midi-dev");
+const midiChEl = document.getElementById("midi-ch");
+
+function handleIncomingMidiBytes(data, srcName="MIDI") {{
+  if (!data || data.length < 2) return;
+  const status = data[0] & 0xF0;
+  const ch = (data[0] & 0x0F) + 1;
+  const chFilter = midiChEl.value;
+  if (chFilter !== "all" && parseInt(chFilter, 10) !== ch) return;
+  const d1 = data[1], d2 = data.length > 2 ? data[2] : 0;
+
+  if (status === 0x90 && d2 > 0) {{
+    // Note On (any instrument: keyboard, MIDI guitar, EWI, drums, pads, DAW!)
+    const vel = d2 / 127.0;
+    flashMidiLed("on");
+    midiInfoEl.textContent = `${{srcName}} [Ch${{ch}}] NOTE ${{NM[d1%12]}}${{Math.floor(d1/12)-1}} (v${{d2}})`;
+    if (ch === 10 && ST.midiCcMap) {{
+      // Electronic drums / pad trigger: velocity nudges LIVE! dynamics AND feeds responder/rhythm!
+      SL.live(Math.min(0.98, Math.max(0.20, 0.30 + 0.68 * vel)));
+    }}
+    playKey(d1, vel, `${{srcName}}·Ch${{ch}}`);
+  }} else if (status === 0xB0 && ST.midiCcMap) {{
+    // Continuous Controllers ("Abstraction Distortion Pedalboard"!)
+    const v = d2 / 127.0;
+    flashMidiLed("on");
+    if (d1 === 1) {{ // Mod Wheel -> Edgy / Visionary
+      if (ST.keySplit) {{ ST.keyEdgy = v; ST.keyHit = Number((1 - v).toFixed(2)); syncKeySplitUI(); }}
+      else {{ SL.edgy(v); }}
+      midiInfoEl.textContent = `${{srcName}} CC1 MOD -> ${{ST.keySplit ? 'KEY VIS' : 'EDGY'}} ${{pct(v)}}`;
+    }} else if (d1 === 2 || d1 === 11) {{ // Breath (EWI) or Expression Pedal -> A⊃B Nesting Depth
+      ST.nestDepth = v; slNest.value = v.toFixed(2); vlNest.textContent = pct(v);
+      midiInfoEl.textContent = `${{srcName}} CC${{d1}} EXPR -> A⊃B NEST ${{pct(v)}}`;
+    }} else if (d1 === 74) {{ // Brightness / MPE Slide -> Hit ↔ Visionary
+      if (ST.keySplit) {{ ST.keyHit = v; ST.keyEdgy = Number((1 - v).toFixed(2)); syncKeySplitUI(); }}
+      else {{ SL.hit(v); }}
+      midiInfoEl.textContent = `${{srcName}} CC74 -> HIT ${{pct(v)}}`;
+    }} else if (d1 === 64) {{ // Sustain Pedal -> Theme Lock!
+      const lockOn = d2 >= 64;
+      if (lockOn !== ST.themeLocked) document.getElementById("st-theme").click();
+      midiInfoEl.textContent = `${{srcName}} CC64 SUSTAIN -> THEME ${{lockOn ? 'LOCKED' : 'FREE'}}`;
+    }}
+  }} else if (status === 0xE0 && ST.midiCcMap) {{
+    // 14-bit Pitch Bend (-1..+1): live pitch bend + extreme bend nudges Σ⁻¹ RELAX!
+    const raw14 = ((d2 << 7) | d1) - 8192;
+    ST.pitchBend = Math.max(-1, Math.min(1, raw14 / 8192.0));
+    if (Math.abs(ST.pitchBend) > 0.72) {{
+      SL.relax(Math.min(0.95, Math.abs(ST.pitchBend)));
+      midiInfoEl.textContent = `${{srcName}} BEND ${{ST.pitchBend >= 0 ? '+' : ''}}${{(ST.pitchBend*2).toFixed(1)}}st -> Σ⁻¹ RELAX ${{pct(ST.relax)}}`;
+    }}
+  }}
+}}
+window.__HYPERTONE_MIDI_IN__ = handleIncomingMidiBytes;
+
+function refreshWebMidiPorts() {{
+  if (!midiAccess) return;
+  const prev = midiDevEl.value;
+  midiDevEl.innerHTML = '<option value="all">MIDI: All Inputs</option>';
+  let count = 0;
+  midiAccess.inputs.forEach(inp => {{
+    count += 1;
+    const opt = document.createElement("option");
+    opt.value = inp.id; opt.textContent = inp.name || ("MIDI Device " + count);
+    midiDevEl.appendChild(opt);
+    inp.onmidimessage = ev => {{
+      if (midiDevEl.value !== "all" && midiDevEl.value !== inp.id) return;
+      handleIncomingMidiBytes(ev.data, inp.name || "MIDI");
+    }};
+  }});
+  if (Array.from(midiDevEl.options).some(o => o.value === prev)) midiDevEl.value = prev;
+  midiInfoEl.textContent = count > 0
+    ? `✓ ${{count}} MIDI input(s) live! Play any note, chord, guitar, EWI, or CC pedal.`
+    : `Web MIDI ready (0 devices plugged in yet — hot-plug supported!).`;
+  document.getElementById("btn-midi-connect").classList.toggle("lit-green", count > 0);
+}}
+
+document.getElementById("btn-midi-connect").addEventListener("click", async () => {{
+  if (!navigator.requestMIDIAccess) {{
+    midiInfoEl.textContent = "Browser lacks Web MIDI — use Chrome/Edge OR select Hardware MIDI in HYPERTONE DESKTOP bar!";
+    setSt("Tip: Use Chrome/Edge for Web MIDI, or HYPERTONE DESKTOP native CoreMIDI/WinMM!", true);
+    return;
+  }}
+  try {{
+    midiAccess = await navigator.requestMIDIAccess({{ sysex: false }});
+    midiAccess.onstatechange = refreshWebMidiPorts;
+    refreshWebMidiPorts();
+    setSt("🔌 Web MIDI connected! Any MIDI instrument now steers HYPERTONE across L0–L3 & Ping-Pong Responder!");
+  }} catch (err) {{
+    midiInfoEl.textContent = "MIDI permission denied: " + err.message;
+  }}
+}});
+document.getElementById("midi-cc-tog").addEventListener("click", () => {{
+  ST.midiCcMap = !ST.midiCcMap;
+  const b = document.getElementById("midi-cc-tog");
+  b.textContent = ST.midiCcMap ? "CC+BEND: ON" : "CC+BEND: OFF";
+  b.classList.toggle("lit-green", ST.midiCcMap);
+}});
+
+// INTERACTIVE TUTORIAL DRAWER + 6 ONE-CLICK PLAYABLE RECIPES
+const tutDrawer = document.getElementById("tutorialDrawer");
+const tutPrompt = document.getElementById("tutPrompt");
+let tutStep = 0;
+function setAbsAndTarget(lvl, tgt) {{
+  ST.absLevel = lvl; ST.keySteer = (lvl === 0) ? "off" : "both";
+  document.querySelectorAll("#absSwitch .abs-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.lvl, 10) === lvl));
+  ST.keyTarget = tgt;
+  document.querySelectorAll("#targetSwitch .abs-btn").forEach(b => b.classList.toggle("active", b.dataset.tgt === tgt));
+  relabelKeyboard();
+}}
+const RECIPES = [
+  {{
+    id: "rec-1",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      document.getElementById("sp-hit-vis").click();
+      setAbsAndTarget(1, "main");
+      tutPrompt.innerHTML = "<b>RECIPE 1 LOADED (BAND=HIT · KEYS=VISION):</b> Press <b>▶ START STUDIO STREAM</b>, then play 4–6 notes on QWERTY (A–K) or any MIDI instrument. The band locks a catchy radio groove while your keys soar in Visionary V2!";
+    }}
+  }},
+  {{
+    id: "rec-2",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      document.getElementById("pa-jazz").click(); document.getElementById("pb-metal").click();
+      document.getElementById("nm-pocket").click();
+      ST.keySplit = false; syncKeySplitUI();
+      setAbsAndTarget(1, "nest");
+      tutPrompt.innerHTML = "<b>RECIPE 2 LOADED (⊃ NEST B POCKET SHREDDER):</b> Host Band plays smoky Jazz/Lounge untouched. Play fast licks on MIDI guitar or keys — your intervals inject strictly into the open rests as Nested B!";
+    }}
+  }},
+  {{
+    id: "rec-3",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      setAbsAndTarget(1, "macro");
+      ST.phraseBars = 2; document.querySelectorAll("#barSwitch .abs-btn").forEach(b => b.classList.toggle("active", b.dataset.bars === "2"));
+      tutPrompt.innerHTML = "<b>RECIPE 3 LOADED (▲ MACRO A CONDUCTOR):</b> Play 3–4 slow notes (>0.5s apart) to make the whole band <i>Breathe</i> and reharmonize ALL bars; play fast (<0.2s apart) to trigger a high-energy <i>Build</i>!";
+    }}
+  }},
+  {{
+    id: "rec-4",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      setAbsAndTarget(2, "main");
+      tutPrompt.innerHTML = "<b>RECIPE 4 LOADED (L2 · GRAMMAR):</b> Your keyboard is now a live composition console! Hit white keys for <i>ii-V-I, Tritone, Borrow, Q↔A, Invert</i>; hit purple black keys for <i>V1, V2, V3</i> &amp; <b>⚡ WARP 11</b>!";
+    }}
+  }},
+  {{
+    id: "rec-5",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      setAbsAndTarget(3, "main");
+      tutPrompt.innerHTML = "<b>RECIPE 5 LOADED (L3 · MANIFOLD):</b> Press simultaneous left-hand keys (A·G1..G6) to blend Host styles on the Σ⁻¹ manifold; right-hand keys (B·G1..G6) blend Nested styles; black keys sweep Nesting &amp; Vision!";
+    }}
+  }},
+  {{
+    id: "rec-6",
+    run: () => {{
+      setAbsAndTarget(1, "main");
+      setResponderMode(true);
+      tutPrompt.innerHTML = "<b>RECIPE 6 LOADED (🏓 WALL PING-PONG RESPONDER):</b> No endless loop! Play a 3–6 note lick on your MIDI keyboard/guitar or QWERTY (A–K), then <b>pause 0.65s</b> — HYPERTONE bounces a harmonized answer right back, then waits for your next shot!";
+    }}
+  }},
+];
+RECIPES.forEach((rc, idx) => {{
+  document.getElementById(rc.id).addEventListener("click", () => {{
+    tutStep = idx;
+    RECIPES.forEach(x => document.getElementById(x.id).classList.toggle("active", x.id === rc.id));
+    rc.run();
+  }});
+}});
+document.getElementById("btn-tutorial").addEventListener("click", () => {{
+  tutDrawer.classList.toggle("open");
+  document.getElementById("btn-tutorial").classList.toggle("lit-green", tutDrawer.classList.contains("open"));
+}});
+document.getElementById("tut-close").addEventListener("click", () => {{
+  tutDrawer.classList.remove("open");
+  document.getElementById("btn-tutorial").classList.remove("lit-green");
+}});
+document.getElementById("tut-next").addEventListener("click", () => {{
+  const rc = RECIPES[tutStep % RECIPES.length];
+  RECIPES.forEach(x => document.getElementById(x.id).classList.toggle("active", x.id === rc.id));
+  rc.run();
+  tutStep = (tutStep + 1) % RECIPES.length;
+}});
 
 ws.forEach(m => {{
   const el = document.createElement("div"); el.className = "wk";

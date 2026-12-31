@@ -79,6 +79,10 @@ class DesktopHardwareBridge:
         self.loaded_sf2_path: Optional[str] = None
         self.native_audio_enabled: bool = False
         self.live_midi_notes: List[int] = []
+        self.live_midi_events: List[Dict[str, Any]] = []
+        self._midi_queue: List[Dict[str, Any]] = []
+        self._midi_seq: int = 0
+        self._last_midi_ts: float = 0.0
         self.last_state: Dict[str, Any] = {
             "hostW": [0.25, 0.15, 0.85, 0.20, 0.10, 0.55],
             "nestW": [0.15, 0.65, 0.20, 0.45, 0.15, 0.70],
@@ -137,16 +141,62 @@ class DesktopHardwareBridge:
             if self._midi_in is not None:
                 self._midi_in.close()
             def _on_msg(msg):
-                if getattr(msg, "type", "") == "note_on" and getattr(msg, "velocity", 0) > 0:
-                    with self._lock:
+                try:
+                    raw = list(msg.bytes())
+                except Exception:
+                    return
+                if not raw:
+                    return
+                mtype = getattr(msg, "type", "")
+                now_t = time.time()
+                with self._lock:
+                    self._midi_seq += 1
+                    self._midi_queue.append({"seq": self._midi_seq, "bytes": raw, "port": port_name})
+                    if len(self._midi_queue) > 128:
+                        self._midi_queue = self._midi_queue[-128:]
+                    if mtype == "note_on" and getattr(msg, "velocity", 0) > 0:
+                        dt_ms = int(min(1800, max(40, (now_t - self._last_midi_ts) * 1000.0))) if self._last_midi_ts > 0 else 280
+                        self._last_midi_ts = now_t
                         self.live_midi_notes.append(int(msg.note))
+                        self.live_midi_events.append({
+                            "midi": int(msg.note),
+                            "dt_ms": dt_ms,
+                            "vel": round(float(msg.velocity) / 127.0, 2),
+                        })
                         if len(self.live_midi_notes) > 16:
                             self.live_midi_notes = self.live_midi_notes[-16:]
+                        if len(self.live_midi_events) > 16:
+                            self.live_midi_events = self.live_midi_events[-16:]
             self._midi_in = mido.open_input(port_name, callback=_on_msg)
             self.selected_midi_port = port_name
             return {"ok": True, "midi_port": port_name}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
+
+    def poll_midi_events(self, since_seq: int = 0) -> Dict[str, Any]:
+        with self._lock:
+            evs = [e for e in self._midi_queue if e["seq"] > since_seq]
+            return {"ok": True, "seq": self._midi_seq, "events": evs}
+
+    def inject_midi_bytes(self, raw_bytes: List[int], port_name: str = "virtual") -> Dict[str, Any]:
+        """Accept raw MIDI bytes (for automated testing or external OSC/MIDI bridges)."""
+        if not raw_bytes:
+            return {"ok": False, "error": "empty bytes"}
+        status = raw_bytes[0] & 0xF0
+        now_t = time.time()
+        with self._lock:
+            self._midi_seq += 1
+            self._midi_queue.append({"seq": self._midi_seq, "bytes": list(raw_bytes), "port": port_name})
+            if len(self._midi_queue) > 128:
+                self._midi_queue = self._midi_queue[-128:]
+            if status == 0x90 and len(raw_bytes) >= 3 and raw_bytes[2] > 0:
+                dt_ms = int(min(1800, max(40, (now_t - self._last_midi_ts) * 1000.0))) if self._last_midi_ts > 0 else 280
+                self._last_midi_ts = now_t
+                self.live_midi_notes.append(int(raw_bytes[1]))
+                self.live_midi_events.append({"midi": int(raw_bytes[1]), "dt_ms": dt_ms, "vel": round(raw_bytes[2] / 127.0, 2)})
+                self.live_midi_notes = self.live_midi_notes[-16:]
+                self.live_midi_events = self.live_midi_events[-16:]
+            return {"ok": True, "seq": self._midi_seq}
 
     def play_wav_b64_natively(self, wav_b64: str) -> None:
         """Non-blocking native CoreAudio/WASAPI stereo playback when user selects a hardware DAC."""
@@ -219,6 +269,21 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
       (j.midi_inputs || []).forEach(p => {{
         const o = document.createElement("option"); o.value = p; o.textContent = p; mSel.appendChild(o);
       }});
+      let _midiSeq = 0, _midiPoller = null;
+      function startNativeMidiPoll() {{
+        if (_midiPoller) return;
+        _midiPoller = setInterval(async () => {{
+          try {{
+            const pr = await fetch("./api/midi_poll?since=" + _midiSeq);
+            if (!pr.ok) return;
+            const pj = await pr.json();
+            if (pj.seq > _midiSeq) _midiSeq = pj.seq;
+            (pj.events || []).forEach(ev => {{
+              if (window.__HYPERTONE_MIDI_IN__) window.__HYPERTONE_MIDI_IN__(ev.bytes, ev.port || "NativeMIDI");
+            }});
+          }} catch (_) {{}}
+        }}, 45);
+      }}
       mSel.addEventListener("change", async () => {{
         if (!mSel.value) return;
         const mr = await fetch("./api/desktop_hw", {{
@@ -227,6 +292,7 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
         }});
         const mj = await mr.json();
         document.getElementById("dtHwStatus").textContent = mj.ok ? ("MIDI: " + mSel.value) : ("MIDI err: " + mj.error);
+        if (mj.ok) startNativeMidiPoll();
       }});
     }} catch (_) {{}}
   }})();
@@ -285,6 +351,16 @@ def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes, api_t
                 self._json({"ok": True, "state": bridge.last_state, "live_midi_notes": list(bridge.live_midi_notes)})
             elif path == "/api/desktop_hw":
                 self._json(bridge.capabilities())
+            elif path == "/api/midi_poll":
+                qs = self.path.split("?", 1)[1] if "?" in self.path else ""
+                since = 0
+                for kv in qs.split("&"):
+                    if kv.startswith("since="):
+                        try:
+                            since = int(kv.split("=", 1)[1])
+                        except Exception:
+                            since = 0
+                self._json(bridge.poll_midi_events(since))
             else:
                 self._json({"error": f"Unknown GET: {path}"}, 404)
 
@@ -302,8 +378,10 @@ def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes, api_t
                 return
 
             if path.endswith("/api/render_phrase"):
-                if bridge.live_midi_notes and not req.get("user_notes"):
-                    req["user_notes"] = list(bridge.live_midi_notes[-8:])
+                if bridge.live_midi_notes and not req.get("userKeys"):
+                    req["userKeys"] = list(bridge.live_midi_notes[-8:])
+                if bridge.live_midi_events and not req.get("userEvents"):
+                    req["userEvents"] = list(bridge.live_midi_events[-12:])
                 # Record normalized state for METAPAINTER Audio-Visual Sync!
                 for k in ("hostW", "nestW", "nestAmt", "hit", "edgy", "live", "relax", "bpm", "qaMode"):
                     if k in req:
@@ -319,6 +397,9 @@ def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes, api_t
                     self._json(res)
                 except Exception as exc:
                     self._json({"ok": False, "error": str(exc)}, 400)
+            elif path.endswith("/api/midi_inject"):
+                raw_b = req.get("bytes") or []
+                self._json(bridge.inject_midi_bytes([int(x) & 0xFF for x in raw_b], str(req.get("port", "virtual"))))
             elif path.endswith("/api/desktop_hw"):
                 out: Dict[str, Any] = {"ok": True}
                 if "native_audio" in req or "audio_device" in req:
