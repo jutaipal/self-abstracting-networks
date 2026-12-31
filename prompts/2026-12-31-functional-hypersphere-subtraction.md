@@ -1,0 +1,76 @@
+# Mission Prompt — Functional Hypersphere Subtraction
+
+- **Date (UTC):** 2026-12-31
+- **Model / Reasoning Level:** Antigravity Agent (exact model ID / reasoning tier: unknown / not exposed in environment)
+- **Research Branch:** `functional-hypersphere-subtraction` (branched from `origin/bidirectional-neural-hasa` @ `bdf8dd64`)
+- **Research Commits:**
+  - `5efe345` — Add Functional Hypersphere Subtraction core package (`san/fhs/`), `THEORY.md`, and 12/12 unit tests (`tests/test_fhs.py`)
+  - `fefc0a6` — Apply Theorem 4b anisotropic noise ellipsoid, axis-periodic & split-half rare Autoseed, and SVD conditioning (13/13 unit tests)
+  - `6fb7afc` — Add 9-regime falsification suite (450 runs, 5 seeds), Exps 2–4, 300-DPI figures, visually verified 4-page PDF brief, and `OPEN_WALLS.md` (`benchmarks/functional_hypersphere/`)
+- **Verification:** `20/20` tests passing (`pytest tests/test_san_architecture.py tests/test_fhs.py -q`), zero-torch lazy import verified for `san` and `san.fhs`, `450` matched-budget benchmark runs (`9` regimes × `10` arms × `5` seeds) + Exps 2–4, visually verified 4-page PDF brief.
+
+## Verbatim User Prompt
+
+> # Mission — Functional Hypersphere Subtraction
+>
+> Develop a general method for removing sampling noise from trained predictive models, including neural networks, by identifying reproducible functional structure and reconstructing the computational graph around it.
+>
+> The ultimate objective is a model that generalises better, requires less computation and exposes more interpretable mechanisms than its parent model.
+>
+> ## 1. Develop the mathematical foundation
+>
+> Generalise SAN hypersphere subtraction from feature vectors to functions, representations, computational subgraphs and entire networks.
+>
+> For independently estimated functional contributions g₁ and g₂ evaluated on common independent inputs, investigate the identity
+>
+> (||g₁||² + ||g₂||²)/2 − ||g₁ − g₂||²/2 = ⟨g₁,g₂⟩.
+>
+> Under appropriate independence assumptions, this estimates reproducible squared mean contribution.
+>
+> Extend this to multiple replicas, correlated features, anisotropic noise, unequal sample sizes, interactions and adaptive selection.
+>
+> Distinguish sampling noise, optimisation noise, systematic bias and genuine alternative solutions. Investigate what can be recovered from a single trained model when independent retraining is unavailable.
+>
+> ## 2. Discover reproducible computational structure
+>
+> Compare independently trained networks in function space. Allow equivalent mechanisms to have different neurons, weights, depth and topology.
+>
+> Investigate Autoseed discovery of reproducible functional patterns, Layer Cake residual decomposition and HASA-directed abstraction at multiple levels.
+>
+> Allow combinations of individually irreproducible components to be reproducible collectively.
+>
+> ## 3. Reconstruct the graph
+>
+> Use the graph-writing research to construct alternative computational graphs implementing the reproducible mechanisms.
+>
+> Permit simplification, merging, splitting, replacement and invention of reusable primitives. Preserve uncertain mechanisms in reversible dormant storage or a neural residual.
+>
+> Investigate bidirectional feature injection between interpretable and neural components.
+>
+> ## 4. Attempt falsification
+>
+> Start with inexpensive synthetic problems with known generative structure, including:
+>
+> - Pure noise and reproducible confounders.
+> - Rare mechanisms masked by dominant features.
+> - XOR and complementary interactions.
+> - Different architectures implementing equivalent functions.
+> - Nested objects of different intrinsic dimensionality.
+>
+> Independently vary training samples and initialisation seeds. Compare against ordinary retraining, regularisation, pruning, ensembling and knowledge distillation at matched resource budgets.
+>
+> Measure untouched predictive performance, mechanism recovery, catastrophic errors, description length, computational cost and calibration.
+>
+> The decisive question is whether noise-corrected reconstruction provides value beyond simply averaging independent models.
+>
+> ## 5. Longer-term objective
+>
+> Develop a recursive process in which SAN learns to distinguish reproducible structure from sampling artefacts in its own abstractions, including its graph-writing rules and director.
+>
+> Explore whether this permits progressively better models as data and computation increase.
+>
+> Review relevant prior work, particularly noise-corrected representational similarity, cross-validated distances, model alignment, network merging, stability selection and distillation.
+>
+> Work independently. Choose the most promising mathematical and experimental approach. Prioritise rapid exploration, preserve negative results and avoid premature rejection of weak mechanisms.
+>
+> Use a separate research branch. Record prompts verbatim, commit reproducible intermediate results and leave main unchanged. Do not claim novelty or breakthroughs. Submit promising findings for independent evaluation.
