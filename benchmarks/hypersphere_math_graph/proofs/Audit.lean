@@ -1,0 +1,15 @@
+import HypersphereSubtraction
+
+#print axioms HSSGraphLang.ball_sub_self_empty
+#print axioms HSSGraphLang.concentric_shell_disjoint_from_inner
+#print axioms HSSGraphLang.concentric_shell_partition
+#print axioms HSSGraphLang.nerve_graph_no_edge_disjoint
+#print axioms HSSGraphLang.nerve_pruning_preserves_subtraction
+#print axioms HSSGraphLang.signed_nerve_compile_roundtrip
+#print axioms HSSGraphLang.signal_escapes_noise_ball
+#print axioms HSSGraphLang.residual_in_noise_ball_bounds_error
+#print axioms HSSGraphLang.cycle_curl_noise_lower_bound
+#print axioms HSSGraphLang.cycle_witness_excludes_all_potentials
+#print axioms HSSGraphLang.hypersphere_subtraction_creates_two_lobes
+#print axioms HSSGraphLang.antisymmetric_flux_conserves_total_mass
+#print axioms HSSGraphLang.finite_ball_algebra_equiv_decidable

@@ -1,0 +1,13 @@
+'HSSGraphLang.ball_sub_self_empty' does not depend on any axioms
+'HSSGraphLang.concentric_shell_disjoint_from_inner' does not depend on any axioms
+'HSSGraphLang.concentric_shell_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HSSGraphLang.nerve_graph_no_edge_disjoint' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.nerve_pruning_preserves_subtraction' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.signed_nerve_compile_roundtrip' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.signal_escapes_noise_ball' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.residual_in_noise_ball_bounds_error' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.cycle_curl_noise_lower_bound' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.cycle_witness_excludes_all_potentials' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.hypersphere_subtraction_creates_two_lobes' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.antisymmetric_flux_conserves_total_mass' depends on axioms: [propext, Quot.sound]
+'HSSGraphLang.finite_ball_algebra_equiv_decidable' depends on axioms: [propext, Quot.sound]

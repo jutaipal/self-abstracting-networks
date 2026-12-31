@@ -1,0 +1,12 @@
+experiment	arm	primary_metric	secondary_metric	null_or_safety	wall_ms
+Exp1_Geometry	HASA_HSS_Full	IoU=0.7877	ExactTopo=95.0%	NullFP=0/5	1171.5
+Exp1_Geometry	Ablate_PositiveOnly_NoSub	IoU=0.6395	ExactTopo=0.0%	NullFP=0/5	250.2
+Exp1_Geometry	Ablate_NoNoiseBallStop	IoU=0.7939	ExactTopo=45.0%	NullFP=5/5	1508.4
+Exp2_Diffusion_s0.05	HASA_HSS_Full	Exact=100%	D_RelErr=0.0041	ConsErr=7.22e-16	-
+Exp2_Diffusion_s0.05	Unconstrained_Dense	RMSE=0.5612	-	ConsErr=1.0008	-
+Exp2_BipartiteSIR_s0.025	HASA_HSS_Full	Exact=100%	BetaErr=0.0076	ConsErr=0.00e+00	-
+Exp3_CycleWitness_g1.6	HASA_Hodge	RMSE=0.0800	Detect=100%	FP_g0=0%	-
+Exp3_CycleWitness_g1.6	PurePotential	RMSE=0.3328	Detect=0%	-	-
+Exp4_MultiLobe_d8	HASA_ActiveProbe	Err=0.0677	CorrectLobe=100%	InHole=0%	-
+Exp4_MultiLobe_d8	GreedyPointAvg	Err=2.2506	CorrectLobe=0%	InHole=100%	-
+Exp5_CoarseGrain	HASA_ReversibleSplit	OOD_RMSE=0.0384	BeforeSplit=0.3488	Nodes=48->3->4	-
