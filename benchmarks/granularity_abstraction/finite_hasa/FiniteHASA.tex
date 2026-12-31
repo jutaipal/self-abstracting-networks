@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,booktabs}
+\geometry{left=21mm,right=21mm,top=19mm,bottom=21mm}
+\pdfinfo{/Title (What finite evidence can certify in self-abstracting networks) /Author (OpenAI ChatGPT)}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1D2C3D}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{warm}{HTML}{884817}
+\definecolor{pale}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{42576B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\topline}[1]{{\sffamily\bfseries\color{teal}\small H-ASA\quad / \quad FINITE THEORY \hfill #1\quad / \quad \thepage}\par\vspace{-6pt}{\color{teal}\rule{\linewidth}{.7pt}}\par}
+\newcommand{\tit}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{warm}#1}\enspace}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\foot}[1]{\vfill{\color{muted}\rule{\linewidth}{.4pt}\par\vspace{-3pt}\sffamily\small #1\par}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fix}{\mathrm{fixed}}
+\linespread{1.04}\selectfont
+\begin{document}
+\color{ink}
+\topline{Compression}
+\tit{When can a network merge states?}
+A state model predicts the change from $i$ to $j$ by subtracting two scores. Several states can share one code if a decoder can still reproduce the required changes. This gives an exact, finite test, even when the original scores came from a deep network.
+
+\sub{Theorem 1. An exact test for a proposed abstraction}
+Fix one context, a finite state set, some audited pairs and a code $z$ assigning states to labels. A decoder assigns a real number $u_a$ to each label. It predicts $u_{z(j)}-u_{z(i)}$. For each audited direction let $D_{ij}$ be the supremum of the required true change across the admitted possibilities. Include the reverse direction, so $-D_{ji}$ is the lower endpoint. Assume nonempty, bounded possibilities.
+
+Draw an edge $z(i)\to z(j)$ with weight $D_{ij}$ for each direction. Keep self-loops. Parallel edges may be replaced by their greatest weight. For at least one audited pair, the minimum worst-case absolute error is
+\[
+ \boxed{\displaystyle \eps^*(z)=\max_{\text{directed cycles } C}
+             \frac{1}{|C|}\sum_{e\in C}D_e .}
+\]
+\tagg{Proof} Error at most $\eps$ on every pair in every allowed world is equivalent to the inequalities
+\[
+ u_{z(j)}\ \geq\ u_{z(i)}+D_{ij}-\eps .
+\]
+The reverse edge supplies the other inequality. Adding along a cycle cancels every decoder value. Thus each cycle mean is at most $\eps$.
+
+Conversely, subtract $\eps$ from each edge weight. If every cycle has nonpositive weight, removing a repeated-vertex segment can only increase a walk's score. Set $u_a$ to the largest score of a walk ending at $a$, starting anywhere and allowing the empty walk. A maximum exists among finitely many simple paths. Extending any maximizing walk by one edge proves its inequality. This constructs a decoder and proves sufficiency. A closed walk decomposes into simple cycles, so a finite maximum suffices. \hfill$\square$
+
+\boxnote{\textbf{A three-state counterexample.} Around a triangle the true changes could be $(1,1,-2)$ or either rotation. Each world comes from valid state scores. Each edge by itself has midpoint $-0.5$ and worst error $1.5$. But three midpoints sum to $-1.5$ rather than zero. The reverse cycle has weights $2,2,2$. Hence every consistent decoder incurs at least $2$, attained by equal scores.}
+
+\sub{What the search can learn from a failure}
+A decoder adjustment cannot repair a positive cycle at the specified tolerance. If the evidence and tolerance stay fixed, any successful refinement must break at least one identification of state labels along that cycle. Otherwise all its inequalities persist. When the same underlying state already links every successive edge, even giving every state its own label will fail. In that case a new observation must narrow the uncertainty, or the required accuracy must change.
+
+\foot{A violating cycle identifies a conflict among the requested guarantees. Its edge maxima may come from different worlds. The argument uses classical difference constraints and cycle means [1, 2].}
+\newpage
+\topline{Deep networks}
+\tit{How small can the representation be?}
+\sub{Corollary 1. Sharp state counts for all-pairs prediction}
+Let $F$ be a frozen scalar network output in a fixed context. Its exact predictions are $F_j-F_i$. Require all pairs to be reproduced within $\eps\ge0$. For any compressed score $U_i=u_{z(i)}$ write $r_i=U_i-F_i$. Then
+\[
+ \max_{i,j}|(U_j-U_i)-(F_j-F_i)|=\max_i r_i-\min_i r_i .
+\]
+The errors of individual scores matter only through their range. Even a very large common offset cancels.
+
+\tagg{Claim} A code is feasible exactly when the original scores inside every label have diameter at most $\eps$. Necessity follows because the prediction within a label is zero. For sufficiency take each label's largest original score as the decoder value. Every $r_i$ then lies in $[0,\eps]$, so the range bound applies. \hfill$\square$
+
+\tagg{Optimal construction} Sort the scores. Start at the smallest uncovered value $a$, cover everything through $a+\eps$, and repeat. The successive starting points differ by more than $\eps$. No feasible label can contain two of them, so the constructed partition attains the lower bound. Denote its size by $K^*$. A fixed-width label uses $\lceil\log_2 K^*\rceil$ bits.
+
+\boxnote{\textbf{Example.} For scores $0,2,9$ and tolerance $2$, two labels suffice. Decode the first two states as $2$ and the third as $9$. The residuals are $2,0,0$. At any tolerance below $2$, three labels are necessary.}
+
+\sub{What changes with context and depth?}
+For a shared encoder and separate context decoders, connect two states whenever their scores differ by more than $\eps$ in \emph{any} context. Under complete comparisons within each context, feasible codes are exactly proper colorings of this conflict graph. Each color passes the diameter test separately. Consequently the smallest shared alphabet has size equal to the graph's chromatic number.
+
+For a proposed compression of a deep network, let $\eta_l(i)$ bound the discrepancy of block $l$ on the compressed prefix activation at $i$. Let $L_l$ bound the Lipschitz constant of the original suffix after that block on the relevant pairs. Replacing blocks in order and telescoping gives
+\[
+ |U_i-F_i|\le B_i=\sum_l L_l\eta_l(i),\qquad
+ |\mathrm{error}_{ij}|\le B_i+B_j .
+\]
+This last inequality is sufficient and can be loose. For a finite table of outputs use the exact residual range instead.
+
+\tagg{A limit on compression} For any number $m$, assign the $m$ states scores $0,2\eps,4\eps,\ldots,2(m-1)\eps$ with $\eps>0$. Every state needs its own label. Even a linear function of the state index realizes this example, so $m$ labels need not imply a long program. State counts and program lengths can separate.
+
+\foot{Scope. Frozen mean predictions with deterministic evaluation. Count encoder, decoder, weights and side information separately for a full description length. These results do not solve global weight optimization or certify the uncertainty head.}
+\newpage
+\topline{Extrapolation}
+\tit{Which unseen predictions are defensible?}
+Represent each observed interval as two directed lower bounds. For example, $2\le F_j-F_i\le4$ gives $i\to j$ of weight $2$ and $j\to i$ of weight $-4$. Assume a jointly feasible finite system of such constraints. Let $L(i,j)$ be the greatest path weight from $i$ to $j$, with $-\infty$ for a missing path and an empty path of weight zero.
+
+\sub{Theorem 2. Exact attainable intervals}
+For two states in the same connected component, the full interval for an unseen change is
+\[
+ \boxed{\displaystyle F_j-F_i\ \in\ [L(i,j),-L(j,i)] .}
+\]
+\tagg{Proof} Summing along paths proves both inequalities. For the lower endpoint set $F_v=L(i,v)$ within the component. Extending paths verifies all constraints and $F_i=0$. Starting at $j$ attains the upper endpoint. Convex mixtures attain every intermediate value. Other components retain any feasible solution. \hfill$\square$
+
+Without a path back from $j$ to $i$, raise the scores of every state reachable from $j$ by any positive amount. No lower-bound edge leaves this set, and $i$ stays fixed. Thus no finite upper bound follows. With two-way evidence, connecting $k$ otherwise disconnected components requires at least $k-1$ new links. A spanning tree of feasible finite-interval links suffices for boundedness, though the intervals may still be wide.
+
+\boxnote{\textbf{What to measure.} If $B-A$ lies in $[1,3]$ and $C-B$ in $[2,4]$, the sharp range for $C-A$ is $[3,7]$. Prediction 5 has worst error 2. A fourth unconstrained state cannot be certified. Repeating the first two measurements alone cannot locate it.}
+
+\sub{A finite tail guarantee}
+For an audited deployment list, give pairs nonnegative masses $p_e$ summing to one. For prediction $q_e$ and sharp interval $[l_e,h_e]$, let $b_e=\max(|q_e-l_e|,|q_e-h_e|)$, infinite for an unbounded interval. At threshold $t$ every feasible world satisfies
+\[
+ \Pr_{e\sim p}(|q_e-\Delta_e|>t)\ \le\
+         \sum_{e:\ b_e>t}p_e .
+\]
+Each bad pair must appear on the right. The bound can be loose. In the triangle on page 1, for the three listed worlds, prediction zero, equal masses and $t=1.5$, the bound is one but the true worst fraction is $1/3$.
+
+\tagg{Exact joint tail} If the possible worlds are exactly the solutions of the interval constraints, try a subset of pairs and a direction of failure for each. Add a lower-bound edge of weight $q_e+t+\eta$ for an upward failure, or the reverse edge of weight $-q_e+t+\eta$ for a downward failure. The subset can fail together exactly when some $\eta>0$ leaves no positive cycle. Indeed, any finite set of strict violations has a positive minimum slack. Conversely a feasible augmented system realizes them all. Maximizing subset mass is exact, though enumeration can be expensive.
+
+\foot{The guarantee assumes valid simultaneous bounds on true differences and specified deployment masses. For joint coverage $1-\delta$, it holds on that event. A trained model's confidence alone supplies neither assumption.}
+\newpage
+\topline{Overlapping contexts}
+\tit{What does it cost to share a rule?}
+A rule that helps one group can change predictions elsewhere. A hard partition describes which contexts share a rule. A continuous gate asks how much each context shares. The following price is exact for fixed output changes and weighted squared loss.
+
+\sub{Theorem 3. Joint feedback price}
+Index evaluation cases by $i$. Let $r_i$ be prediction minus observation and $w_i\ge0$ its weight. Column $a$ of $D$ records the change from applying rule $a$ at unit strength. It may include any fixed, smooth context dependence, including fractional membership in several groups. Let $s$ be the vector of strengths. Assume the joint prediction change is $Ds$. For $W=\operatorname{diag}(w_i)$,
+\[
+ \boxed{\displaystyle L(s)-L(0)=g^\top s+s^\top Hs,\qquad
+ g=2D^\top Wr,\quad H=D^\top WD .}
+\]
+\tagg{Proof} Expand $\sum_i w_i[(r_i+(Ds)_i)^2-r_i^2]$. The cross terms between different rules $a,b$ are $2s_as_b H_{ab}$. The derivative with respect to $s_a$ is $g_a+2(Hs)_a$. For every vector $v$, $v^\top H v=\sum_iw_i(Dv)_i^2\ge0$. \hfill$\square$
+
+Restrict the sums to non-target cases to obtain the external cost alone. A negative price means that other cases also benefit. A net gain requires target loss reduction to exceed external cost plus direct cost, expressed in the same units. A separate bound for each protected group prevents a large group from hiding harm to a smaller group.
+
+\boxnote{\textbf{Why independent prices fail.} A case has residual $-1$. Two rules each add $1.5$. Either alone reduces squared error from $1$ to $0.25$. Together they raise it to $4$. The cross term $4.5$ accounts for the reversal.}
+
+\sub{Continuous feedback for a nonlinear model}
+If $J$ is the actual external loss as a function of gate parameters, and its gradient is $K$-Lipschitz along the proposed segment, then
+\[
+ \left|J(s+h)-J(s)-\nabla J(s)^\top h\right|
+ \le \tfrac12 K\|h\|^2 .
+\]
+Indeed, integrate $[\nabla J(s+th)-\nabla J(s)]^\top h$ over $0\le t\le1$ and bound its magnitude by $Kt\|h\|^2$. This extends local pricing to nonconvex models under a verified curvature bound. Alternatively, directly evaluate both endpoints on the finite table.
+
+\sub{A finite price for introducing one shared rule}
+Suppose one rule has total loss change $gs+Hs^2$ with $H>0$ and strength $0\le s\le1$. Differentiating gives the best strength $s^*=\max(0,\min(1,-g/(2H)))$. Pay a fixed deployment cost $c$ only if $-(gs^*+H(s^*)^2)>c$. This threshold compares deployed outcomes. A provisional experiment can still be worthwhile if it teaches the director how the rule interacts with others.
+
+\foot{This extension prices changes in predictions. The existing pairwise feedback-cost matrix alone does not identify joint effects. To preserve potential differences, mix state scores with consistent context weights before subtracting.}
+\newpage
+\topline{Director transfer}
+\tit{How much new evidence is needed?}
+\tagg{Zero-shot limit} Suppose two target domains have identical observable information and opposite winning actions with rewards 0 and 1. Choosing the first action with probability $p$ gives regrets $1-p$ and $p$. At least one is $\ge 1/2$, regardless of how many source tasks were observed.
+
+\sub{Theorem 4. A paired target audit}
+Freeze a finite target list of $N$ tasks. For each director $\pi$, let $g_{\pi i}\in[-1,1]$ be net gain over a common baseline on task $i$, including costs. Let $b_{\pi i}$ be a cheap source-based forecast available on the entire target list. Include a zero forecast as an option. Freeze all $M$ director--forecast pairs before drawing $n$ independent uniform task indices $I_j$ with replacement. Evaluate the actual paired gains on the sampled tasks. Write
+\[
+ V_\pi=\frac1N\sum_i g_{\pi i},\qquad
+ \widehat V_{\pi,b}=\frac1N\sum_i b_{\pi i}
+       +\frac1n\sum_{j=1}^n(g_{\pi I_j}-b_{\pi I_j}).
+\]
+For each pair let $R_{\pi,b}$ be a valid upper bound on the range width of its residuals over the target list. With probability at least $1-\delta$, simultaneously,
+\[
+ |\widehat V_{\pi,b}-V_\pi|\le r_{\pi,b}
+ =R_{\pi,b}\sqrt{\frac{\log(2M/\delta)}{2n}} .
+\]
+
+\tagg{Proof} The mean sampled residual has expectation $V_\pi-\overline b_\pi$. Apply Hoeffding's two-sided inequality [3] to that mean and sum the $M$ failure probabilities. Sampling the same tasks for competing directors is allowed. This is a prediction-assisted estimate [4].
+
+Choose a pair whose lower bound $\widehat V-r$ is within $\xi$ of the largest. For every competitor $(\pi,b)$, with $c$ denoting the chosen pair,
+\[
+ V_c\ge\widehat V_c-r_c\ge\widehat V_{\pi,b}-r_{\pi,b}-\xi
+ \ge V_\pi-2r_{\pi,b}-\xi .
+\]
+Hence $n\ge 2R_{\pi,b}^2\log(2M/\delta)/\eps^2$ suffices for regret at most $\eps+\xi$ relative to that competitor. Including the baseline with known value zero protects against negative transfer when $\xi=0$. \hfill$\square$
+
+\boxnote{\textbf{Illustration, not a benchmark.} With eight pairs, $\delta=0.05$ and $\eps=0.2$, a range of 2 gives 1,154 draws. A verified residual range of 0.5 gives 73. A small observed range alone cannot justify the second number.}
+
+\tagg{A sufficient zero-shot assumption} If for every pair of policies the advantage in the target differs from its source value by at most $\Delta$, an exact source maximizer has target regret at most $\Delta$. Apply the assumption to the target and source winners. A common shift of all scores cancels. The bound needs independent justification for the advantage shift.
+
+\foot{This certifies selection on the stated target distribution. It counts independent task draws, not runs of an individual algorithm. It requires observing each compared policy on the audited tasks. The exploration stage may retain uncertain alternatives.}
+\newpage
+\topline{Evidence and scope}
+\tit{What was checked}
+\sub{Formal verification and its limits}
+The companion Lean file verifies integer difference constraints, including the existence of a decoder, by bounding incoming walk scores and constructing their maxima. Rational finite tables can be rescaled to integers at a common tolerance. The real-valued proof and the explicit cycle-mean formula are given on page 1.
+
+\begin{tabular}{@{}p{.20\linewidth}p{.735\linewidth}@{}}
+\toprule
+\sffamily\bfseries Topic & \sffamily\bfseries Lean checks\\
+\midrule
+Compression & The cycle feasibility equivalence for signed comparisons, and the complete-table diameter equivalence.\\
+Extrapolation & A sharp attained endpoint on a connected graph and the absence of a finite upper bound without a return path.\\
+Feedback & Rational one-step and two-rule identities, including the harmful two-rule example.\\
+Transfer & The two-world lower bound and deterministic regret inequalities assuming simultaneous error bounds.\\
+\bottomrule
+\end{tabular}
+
+The calculus, probability inequalities, greedy label count and coloring argument are mathematical proofs on these pages. Lean 4.37.1 checked the accompanying file using only its standard library. The axiom audit reports standard Lean principles only. No scientific software was modified.
+
+\sub{If the residual range is unknown}
+With gains and forecasts in $[-1,1]$, a width of 4 always works, or 2 for the zero forecast. For $n\ge2$, an alternative to page 5 uses the sample variance $S^2$ of each residual with divisor $n-1$. With $A=\log(4M/\delta)$ use [5]
+\[
+ r=\sqrt{2S^2 A/n}+\frac{7RA}{3(n-1)}.
+\]
+Rescale by a valid width $R$, apply their Theorem 4 to each sign, then use a union bound. Use a fixed choice of bound or split the failure budget if choosing between bounds. This lets a low-variance transferred forecast help even when its absolute bias is large.
+
+\sub{Reproducibility and sources}
+\small
+The check script compares cycle means with direct decoder enumeration on 450 three-state examples. It checks the triangle and path cases, tests 100 overlapping updates with seed 20261231, and enumerates 64 ordered samples of three tasks for a four-task example. The outputs matched on two runs. These checks use constructed data.
+
+\textbf{Repository.} \texttt{jutaipal/self-abstracting-networks}\\
+\texttt{275e8d15} \quad \texttt{state\_potential.py} and \texttt{HASADirectingTheory.lean}\\
+\texttt{7903bc2} \quad \texttt{soviet\_planning.py} (hard context partitions)
+
+\raggedright
+[1] Dechter, R., Meiri, I. \& Pearl, J. Temporal constraint networks. \emph{Artificial Intelligence} \textbf{49}, 61--95 (1991).\\
+{}[2] Karp, R. M. A characterization of the minimum cycle mean in a digraph. \emph{Discrete Mathematics} \textbf{23}, 309--311 (1978). Negate edge weights to exchange minimum and maximum.\\
+{}[3] Hoeffding, W. Probability inequalities for sums of bounded random variables. \emph{JASA} \textbf{58}, 13--30 (1963).\\
+{}[4] Angelopoulos, A. N. et al. Prediction-powered inference. \emph{Science} \textbf{382}, 669--674 (2023).\\
+{}[5] Maurer, A. \& Pontil, M. Empirical Bernstein bounds and sample variance penalization. \emph{COLT} (2009).
+\end{document}

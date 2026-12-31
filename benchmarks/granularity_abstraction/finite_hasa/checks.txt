@@ -1,0 +1,6 @@
+Exact cycle vs decoder enumeration: 450 matches
+Three worlds: separate minimax = 3/2, consistent potential minimax = 2
+Path interval [3,7]. Worst joint bad mass = 1/3, per-edge envelope = 1
+Overlapping prices: 100 checks, largest discrepancy < 1e-10
+All 64 ordered samples average to 0.3
+Sufficient sample counts for M=8, delta=.05, tolerance=.2: [1154, 73]
