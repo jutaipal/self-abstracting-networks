@@ -1,0 +1,10 @@
+state tolerance 0 unique optimum (0, 1, 2, 3)
+state tolerance 1 unique optimum (0, 1, 1, 2)
+state tolerance 2 unique optimum (0, 0, 1, 1)
+40 eight-point cases checked against exact tours
+metric   median_d_tour   min_d   max_d   median_d_mst   median_random_slope
+actions_1  1.0043 1.0000 1.0188 1.0043 1.0261
+actions_2  1.9287 1.9044 2.0600 1.9712 1.0130
+actions_3  2.8772 2.6164 3.0140 2.9235 1.0201
+actions_6  5.0539 4.9696 5.8220 5.3215 1.0065
+input_6    5.2579 5.0416 5.7683 5.4975 1.0069

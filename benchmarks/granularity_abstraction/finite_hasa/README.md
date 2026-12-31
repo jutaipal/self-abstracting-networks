@@ -5,6 +5,10 @@
 
 The note addresses four questions in H-ASA v0.5.1 under explicit finite assumptions. The source is [FiniteHASA.tex](FiniteHASA.tex). The files here are standalone. They change no predictor or benchmark.
 
+## Promising direction
+
+[Resource-dependent geometry of abstraction](resource_geometry/README.md) connects reversible state merges, transformation costs and the dimension of action advantages. Includes a finite regret bound, a four-state counterexample and a small polygon-length pilot. Predictive benefit remains open.
+
 ## What this gives SAN
 
 For a proposed state merge in a fixed context, suppose a scalar decoder must predict each audited change by subtracting its two state scores. Keep the original endpoints when mapping each comparison onto code labels. Include reverse constraints, self-loops and any uncertainty in the required differences. At tolerance e, subtract e from each directed upper endpoint. A positive cycle in that graph rules out **every** such decoder. With bounded two-way demands and no positive cycle, maximum incoming walk scores give a feasible decoder.
