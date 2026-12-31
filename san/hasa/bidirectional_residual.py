@@ -389,13 +389,18 @@ def _build_fluid_mlp(
             return [p for p in self.parameters() if id(p) not in inj_ids]
 
         def forward_with_hidden(self, x_std: Any, phi_std: Optional[Any] = None) -> Tuple[Any, Any]:
+            c = self.injection_clip
             if self.use_phi and phi_std is not None and self.d_phi > 0:
                 if self.injection_mode == "wide_uncalibrated":
                     h = F.silu(self.fc_x(torch.cat([x_std, phi_std], dim=1)))
                 else:
-                    c = self.injection_clip
+                    # BUG-020: Smoothly saturate raw `x_std` with the same C-infinity envelope
+                    # `c * tanh(z / c)` already applied to `phi_std`, preventing 30-75 sigma OOD
+                    # covariate spikes (e.g. high-z SDSS galaxies) from detonating Fluid residuals
+                    # while remaining linear (slope 1) across the in-distribution domain.
+                    x_b = c * torch.tanh(x_std / c)
                     phi_b = c * torch.tanh(phi_std / c)
-                    pre = self.fc_x(x_std)
+                    pre = self.fc_x(x_b)
                     if self.phi_add is not None:
                         pre = pre + self.phi_add(phi_b)
                     h = F.silu(pre)
@@ -404,11 +409,11 @@ def _build_fluid_mlp(
                 for lay in self.hidden_layers:
                     h = h + 0.5 * F.silu(lay(h))
                 if self.phi_skip is not None:
-                    c = self.injection_clip
                     phi_b = c * torch.tanh(phi_std / c)
                     h = h * (1.0 + 0.5 * torch.tanh(self.phi_skip(phi_b)))
             else:
-                h = F.silu(self.fc_x(x_std))
+                x_b = x_std if self.injection_mode == "wide_uncalibrated" else (c * torch.tanh(x_std / c))
+                h = F.silu(self.fc_x(x_b))
                 for lay in self.hidden_layers:
                     h = h + 0.5 * F.silu(lay(h))
             out = self.out_head(h).squeeze(-1)
@@ -1544,9 +1549,23 @@ class BidirectionalResidualAbstractor:
                 j_sc_new = fc_sc_new + alpha_new * gf_sc_def
                 gain_c_sc = base_c_nll_sc - _gaussian_profile_nll_bits(self.y_screen, fc_sc_new)
                 gain_j_sc = base_j_nll_sc - _gaussian_profile_nll_bits(self.y_screen, j_sc_new)
+                # BUG-019: When Fluid already fits a low-noise residual (e.g. R^2 > 0.99 at Stage 0
+                # of the staged ladder), linear-projection deflation `gf - beta * df` is only an
+                # un-refitted proxy whose tiny mismatch can produce fake negative Gaussian NLL bits
+                # and veto exact symbolic laws before Step 5 even refits Fluid. Allow economic
+                # crystallization if either `gain_j_sc >= -2.0` OR deflated RMSE stays bounded
+                # relative to the target scale (Step 5 refits Fluid & Step 6 rolls back on val_confirm).
+                base_j_sc_rmse = float(math.sqrt(np.mean((self.y_screen - base_joint_sc) ** 2)))
+                new_j_sc_rmse = float(math.sqrt(np.mean((self.y_screen - j_sc_new) ** 2)))
+                y_sc_std = max(float(np.std(self.y_screen)), 1e-6)
+                cryst_proxy_ok_sc = (
+                    (not has_fluid)
+                    or (gain_j_sc >= -2.0)
+                    or (gain_c_sc > 8.0 and new_j_sc_rmse <= base_j_sc_rmse + 0.10 * y_sc_std)
+                )
                 sc_val = max(
                     gain_j_sc if gain_c_sc >= -2.0 else -1e9,
-                    gain_c_sc if gain_j_sc >= -2.0 else -1e9,
+                    gain_c_sc if cryst_proxy_ok_sc else -1e9,
                 ) - 0.5 * max(0.0, delta_struct_bits)
                 return sc_val, (mu, sd, w, bias, r_std, beta_ov, alpha_new)
 
@@ -1602,8 +1621,16 @@ class BidirectionalResidualAbstractor:
             kraft_bits = kraft_selection_bits(max(1, n_screened), self._kraft_step, alpha=cfg.kraft_alpha)
             threshold_bits = kraft_bits + struct_tax
 
+            base_j_cf_rmse = float(math.sqrt(np.mean((self.y_confirm - base_joint_cf) ** 2)))
+            new_j_cf_rmse = float(math.sqrt(np.mean((self.y_confirm - j_cf_new) ** 2)))
+            y_cf_std = max(float(np.std(self.y_confirm)), 1e-6)
+            cryst_proxy_ok_cf = (
+                (not has_fluid)
+                or (gain_j_cf >= -1.5)
+                or (gain_c_cf > max(2.0 * threshold_bits, 15.0) and new_j_cf_rmse <= base_j_cf_rmse + 0.10 * y_cf_std)
+            )
             accept_joint = bool(has_fluid and gain_j_cf > threshold_bits and gain_c_cf >= -1.0)
-            accept_cryst = bool(gain_c_cf > threshold_bits and (not has_fluid or gain_j_cf >= -1.5))
+            accept_cryst = bool(gain_c_cf > threshold_bits and cryst_proxy_ok_cf)
 
             if accept_joint or accept_cryst:
                 self._sync_crystal_state(trial_specs)

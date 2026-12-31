@@ -227,3 +227,56 @@ def test_paired_crystal_composite_staged_ladder_and_imbalance_unmasking():
         assert rmse_t_min <= rmse_c_min + 0.05
     r2_tot = 1.0 - float(np.sum((y_te - parts["y_total"]) ** 2)) / float(np.sum((y_te - y_te.mean()) ** 2))
     assert r2_tot > 0.85
+
+
+def test_bug019_staged_ladder_absorbs_exact_law_from_high_r2_fluid():
+    """BUG-019: Under `progressive_primitive_ladder=True`, once Fluid fits higher-order terms at
+    Stage 0 (linear only), un-refitted linear-deflation noise must NOT veto exact symbolic laws
+    in Stage 1; Crystal must absorb all 3 Lorentz terms, deactivate Fluid (alpha=0), and hit OOD R^2 > 0.999."""
+    from san.hasa import BidirectionalConfig, BidirectionalResidualAbstractor
+
+    rng = np.random.default_rng(42)
+    X = rng.normal(0.0, 1.0, (1200, 9))
+    y = X[:, 0] + X[:, 4] * X[:, 8] - X[:, 5] * X[:, 7] + 0.02 * rng.normal(size=1200)
+    X_ood = rng.normal(0.0, 2.5, (300, 9))
+    y_ood = X_ood[:, 0] + X_ood[:, 4] * X_ood[:, 8] - X_ood[:, 5] * X_ood[:, 7] + 0.02 * rng.normal(size=300)
+
+    cfg = BidirectionalConfig(
+        max_rounds=4,
+        progressive_primitive_ladder=True,
+        adaptive_fluid_width=True,
+        fluid_epochs_per_round=100,
+        device="cpu",
+        seed=42,
+    )
+    model = BidirectionalResidualAbstractor(
+        X[:600], y[:600], X[600:790], y[600:790], X[790:950], y[790:950], config=cfg
+    )
+    rep = model.fit()
+    ev_ood = model.evaluate_split(X_ood, y_ood)
+
+    assert set(rep.final_crystal_features) == {"linear_0", "pair_prod_4_8", "pair_prod_5_7"}
+    assert rep.final_fluid_retained is False
+    assert rep.final_fluid_alpha == 0.0
+    assert ev_ood["r2"] > 0.999
+
+
+def test_bug020_calibrated_fluid_saturates_extreme_ood_x_spikes():
+    """BUG-020: Smooth `c * tanh(x_std / c)` saturation in `CalibratedFluidMLP` bounds Fluid
+    outputs under extreme 50-sigma OOD input spikes instead of blowing up linearly."""
+    import torch
+    from san.hasa.bidirectional_residual import _build_fluid_mlp
+
+    torch.manual_seed(0)
+    mlp = _build_fluid_mlp(d_x=6, d_phi=0, hidden_dim=32, depth=2, injection_mode="calibrated_gated", injection_clip=8.0)
+    mlp.eval()
+    x_in = torch.zeros((4, 6), dtype=torch.float32)
+    x_spike = torch.full((4, 6), 75.0, dtype=torch.float32)
+    x_cap = torch.full((4, 6), 8.0, dtype=torch.float32)
+    with torch.no_grad():
+        y_in = mlp(x_in).numpy()
+        y_spike = mlp(x_spike).numpy()
+        y_cap = mlp(x_cap).numpy()
+    # 75-sigma input must stay strictly bounded near the c=8.0 saturation envelope, not 10x larger!
+    assert np.all(np.isfinite(y_spike))
+    assert float(np.max(np.abs(y_spike))) <= 1.5 * float(np.max(np.abs(y_cap))) + float(np.max(np.abs(y_in))) + 1e-4

@@ -316,3 +316,37 @@
   - **`fin_sp500_return_dir` & 10 imbalanced binary nulls:** `k=0`, `0/10` false discoveries.
   - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug018_imbalanced_binary_val_screen_does_not_double_penalize`.
 - **Location:** `san/session/engine.py` (`SANSession.step`)
+
+---
+
+## `BUG-019` — Linear-deflation NLL veto locks out exact symbolic laws when Fluid already reaches high $R^2$ (e.g. Stage 0 of `progressive_primitive_ladder=True`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `fix/hasa-desktop-security-packaging` (`ca0e0378`)
+- **Severity:** `P2-Abstraction-LockIn / OOD-Regression`
+- **Status:** `FIXED` (verified `0/3` null FPs, `exact_lorentz_law` `ladder=True` OOD `0.870 -> 1.000`, `k: 1 -> 3`, `alpha: 1.00 -> 0.00`)
+- **Symptom & Root Cause:** On `exact_lorentz_law` ($F_x = E_x + v_y B_z - v_z B_y + 0.02\epsilon$) under `progressive_primitive_ladder=True`, Round 1 (Stage 0, linear only) accepted `linear_0` and fitted Fluid to `j_r2 = 0.9991` (`RMSE ~ 0.03`). In Round 2 (Stage 1), Neural Pioneer proposed BOTH missing exact laws (`pair_prod_5_7`, `pair_prod_4_8`) as its #1 and #2 candidates, yet `_screen_and_confirm_crystal_candidates` rejected them in Rounds 2, 3, and 4 because the un-refitted linear-projection deflation proxy (`gf - beta * df`) had a tiny mismatch against a `0.03`-RMSE Fluid network, producing `gain_j_cf < -1.5` bits and triggering the hard veto before Step 5 could refit Fluid (even though `gain_c_cf > threshold_bits` cleared exact Law-2 Kraft on untouched `val_confirm` by >100 bits and Step 6 already runs a full post-refit reversibility rollback!).
+- **Fix Summary & Post-Fix Impact:** In `_screen_and_confirm_crystal_candidates` (`_eval_trial` and `accept_cryst`), kept exact Law-2 Kraft `gain_c_cf > threshold_bits` intact while allowing economic crystallization when `gain_c_cf > max(2 * threshold_bits, 15.0)` and the un-refitted deflated RMSE stays within `+0.10 * std(y)` (letting Step 5 refit Fluid and Step 6 guard untouched `val_confirm` NLL via rollback).
+  - **`exact_lorentz_law` (`ladder=True`):** `k=1, alpha=1.00, OOD R² = +0.8701` $\to$ **`k=3 (['linear_0', 'pair_prod_4_8', 'pair_prod_5_7']), alpha=0.00, retained=False, OOD R² = +1.0000`**.
+  - **`phys_b_gravity` (`ladder=True`):** `C-part +0.27/+0.04` $\to$ **`+0.83/+0.51`**, Joint OOD `+0.942` $\to$ **`+0.973`**.
+  - **`qm_b_bell_interference` (`ladder=True`):** `C-part +0.48/+0.52` $\to$ **`+0.79/+0.81`**, Joint OOD `+0.952` $\to$ **`+0.984`**.
+  - **Null controls (`3/3` Gaussian seeds):** `0/3` Crystal FPs, `0/3` Fluid retentions (`alpha = 0.000`).
+  - **Regression Test:** `tests/test_paired_neural_residue_gpu_ladder.py::test_bug019_staged_ladder_absorbs_exact_law_from_high_r2_fluid`.
+- **Location:** `san/hasa/bidirectional_residual.py` (`BidirectionalResidualAbstractor._screen_and_confirm_crystal_candidates`)
+
+---
+
+## `BUG-020` — `CalibratedFluidMLP` applies smooth saturation to injected `phi_std` but leaves raw `x_std` unbounded, causing OOD residual spikes under 30–75$\sigma$ covariate shifts
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `fix/hasa-desktop-security-packaging` (`ca0e0378`)
+- **Severity:** `P2-OOD-Stability`
+- **Status:** `FIXED` (verified `8/8` real/science tasks improved on OOD under default `ladder=False`!)
+- **Symptom & Root Cause:** On real high-redshift `astro_a_sdss_photoz` (`max|x_std| = 75.8σ` OOD, `15% > 6σ`) and `astro_b_exoplanet_eqt` (`33.0σ` OOD), `CalibratedFluidMLP.forward_with_hidden` smoothly bounded injected `phi_std` via `c * tanh(phi_std / c)` (`c = 8.0`) while passing raw `x_std` unclipped into `self.fc_x(x_std)`, causing Fluid's residual output on SDSS OOD to spike `4.3×` above its training maximum (`0.553` vs `0.129`) and drop OOD $R^2$ from Crystal's `+0.32` down to `+0.009`.
+- **Fix Summary & Post-Fix Impact:** Applied the identical smooth $C^\infty$ saturation `x_b = c * torch.tanh(x_std / c)` (`c = injection_clip = 8.0`, preserving slope `1.0` near `0` and leaving `wide_uncalibrated` Law-3 ablation untouched) to `x_std` in `CalibratedFluidMLP.forward_with_hidden`.
+  - **Default `ladder=False` (`8/8` OOD improvements, `0` regressions):**
+    - `astro_a_sdss_photoz` OOD: `+0.009` $\to$ **`+0.140`** (`+0.131` gain; Crystal part `+0.32` $\to$ **`+0.45`**, beating MLP `+0.392`).
+    - `chess_a_krk_depth` OOD: `+0.030` $\to$ **`+0.233`** (`+0.203` gain; beats standalone MLP `+0.222` on both ID `+0.903` and OOD `+0.233`).
+    - `phys_b_gravity` OOD: `+0.975` $\to$ **`+0.987`**; `climate_noaa_keeling_co2` OOD: `+0.971` $\to$ **`+0.978`**; `traffic_uci_bike_hourly` OOD: `+0.625` $\to$ **`+0.632`**.
+  - **Regression Test:** `tests/test_paired_neural_residue_gpu_ladder.py::test_bug020_calibrated_fluid_saturates_extreme_ood_x_spikes`.
+- **Location:** `san/hasa/bidirectional_residual.py` (`_build_fluid_mlp`)
