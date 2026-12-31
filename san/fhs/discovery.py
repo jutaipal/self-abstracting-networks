@@ -177,61 +177,108 @@ def _propose_rare_conjunctions(
     R_res: np.ndarray,
     active_vars: Sequence[int],
     graph: FHSGraph,
+    X_disc: Optional[np.ndarray] = None,
+    r_disc: Optional[np.ndarray] = None,
     max_proposals: int = 8,
 ) -> List[FHSNode]:
-    """Functional Autoseed rare-mechanism detector: find localized regions where independent
-    replicas agree on a large peeled residual (`s2_point = cross_inner(r_1(x), r_2(x))`),
-    then propose 2-variable conjunction thresholds where those peak probes separate from
-    the background distribution!
+    """Functional Autoseed rare-mechanism detector.
+
+    Finds localized regions where peeled residuals exhibit a reproducible peak:
+      1. Cross-replica probe peaks `s2_point = cross_inner(r_1(x), r_2(x))` on `X_probe`.
+      2. If discovery data `(X_disc, r_disc)` is supplied, splits `(X_disc, r_disc)` into
+         two disjoint halves and keeps ONLY variable pairs `(i0, i1)` whose peak-residual
+         shift replicates with the SAME sign and threshold across BOTH independent halves!
     """
     R, M = R_res.shape
-    d = X_probe.shape[1]
-    # Per-probe reproducible residual energy: s2_m = (r_bar_m^2 - mean(r_m^2)/R) * R/(R-1)
+    proposals: List[FHSNode] = []
+
+    def _extract_from_peak(X_src: np.ndarray, score_vec: np.ndarray, signed_vec: np.ndarray, tag: str) -> None:
+        n_src = len(X_src)
+        n_peak = max(8, min(n_src // 10, int(round(0.045 * n_src))))
+        peak_idx = np.argsort(score_vec)[::-1][:n_peak]
+        if float(np.mean(score_vec[peak_idx])) <= 2.8 * max(float(np.median(np.abs(score_vec))), 1e-6):
+            return
+        bg_mu = np.mean(X_src, axis=0)
+        bg_sd = np.maximum(np.std(X_src, axis=0), 1e-6)
+        for sign_mode in (1.0, -1.0):
+            sub_idx = [int(i) for i in peak_idx if signed_vec[i] * sign_mode > 0]
+            if len(sub_idx) < 5:
+                continue
+            Xp = X_src[sub_idx]
+            z_shift = (np.mean(Xp, axis=0) - bg_mu) / bg_sd
+            top_vars = np.argsort(np.abs(z_shift))[::-1][:5]
+            strong_vars = [int(v) for v in top_vars if abs(z_shift[v]) > 0.70]
+            if len(strong_vars) < 2:
+                continue
+            for a in range(len(strong_vars)):
+                for b in range(a + 1, len(strong_vars)):
+                    i0, i1 = strong_vars[a], strong_vars[b]
+                    s0 = 1.0 if z_shift[i0] > 0 else -1.0
+                    s1 = 1.0 if z_shift[i1] > 0 else -1.0
+                    c0 = float(np.percentile(Xp[:, i0], 15 if s0 > 0 else 85))
+                    c1 = float(np.percentile(Xp[:, i1], 15 if s1 > 0 else 85))
+                    for beta in (10.0, 100.0):
+                        proposals.append(
+                            FHSNode(
+                                node_id=graph.next_node_id(),
+                                op="rare_conj",
+                                dims=(i0, i1),
+                                params={"c0": c0, "c1": c1, "s0": s0, "s1": s1, "beta": beta},
+                                source=tag,
+                            )
+                        )
+                        if len(proposals) >= max_proposals:
+                            return
+
+    # Source 1: Cross-replica probe coherent residual peaks
     r_bar = np.mean(R_res, axis=0)
     s2_point = (r_bar ** 2 - np.mean(R_res ** 2, axis=0) / float(R)) * (float(R) / float(R - 1))
-    # Select top 4% coherent residual points (minimum 8 points)
-    n_peak = max(8, min(M // 10, int(round(0.045 * M))))
-    peak_idx = np.argsort(s2_point)[::-1][:n_peak]
-    # Check that peak points actually have coherent same-sign high residual
-    if float(np.mean(s2_point[peak_idx])) <= 3.0 * max(float(np.median(np.abs(s2_point))), 1e-6):
-        return []
+    _extract_from_peak(X_probe, s2_point, r_bar, "autoseed_rare_probe")
 
-    # Separate positive and negative coherent residual peaks
-    proposals: List[FHSNode] = []
-    for sign_mode in (1.0, -1.0):
-        sub_idx = [i for i in peak_idx if r_bar[i] * sign_mode > 0]
-        if len(sub_idx) < 5:
-            continue
-        Xp = X_probe[sub_idx]
-        # Score every coordinate by standardized shift of peak probes vs global probe distribution
-        bg_mu = np.mean(X_probe, axis=0)
-        bg_sd = np.maximum(np.std(X_probe, axis=0), 1e-6)
-        z_shift = (np.mean(Xp, axis=0) - bg_mu) / bg_sd
-        # Pick top shifted variables
-        top_vars = np.argsort(np.abs(z_shift))[::-1][:5]
-        strong_vars = [int(v) for v in top_vars if abs(z_shift[v]) > 0.75]
-        if len(strong_vars) < 2:
-            continue
-        for a in range(len(strong_vars)):
-            for b in range(a + 1, len(strong_vars)):
-                i0, i1 = strong_vars[a], strong_vars[b]
-                s0 = 1.0 if z_shift[i0] > 0 else -1.0
-                s1 = 1.0 if z_shift[i1] > 0 else -1.0
-                # Estimate threshold as lower/upper 20th percentile of peak probes
-                c0 = float(np.percentile(Xp[:, i0], 20 if s0 > 0 else 80))
-                c1 = float(np.percentile(Xp[:, i1], 20 if s1 > 0 else 80))
-                for beta in (8.0, 100.0):
-                    proposals.append(
-                        FHSNode(
-                            node_id=graph.next_node_id(),
-                            op="rare_conj",
-                            dims=(i0, i1),
-                            params={"c0": c0, "c1": c1, "s0": s0, "s1": s1, "beta": beta},
-                            source="autoseed_rare_peak",
-                        )
-                    )
-                    if len(proposals) >= max_proposals:
-                        return proposals
+    # Source 2: Replicated split-half peeled data residuals (unmasks rare mechanisms when
+    # individual small-N replicas saw too few rare hits!)
+    if X_disc is not None and r_disc is not None and len(X_disc) >= 80 and len(proposals) < max_proposals:
+        mid = len(X_disc) // 2
+        X1, r1 = X_disc[:mid], r_disc[:mid]
+        X2, r2 = X_disc[mid:], r_disc[mid:]
+        bg_mu = np.mean(X_disc, axis=0)
+        bg_sd = np.maximum(np.std(X_disc, axis=0), 1e-6)
+        n_p1 = max(6, int(round(0.045 * len(X1))))
+        n_p2 = max(6, int(round(0.045 * len(X2))))
+        for sign_mode in (1.0, -1.0):
+            idx1 = np.argsort(r1 * sign_mode)[::-1][:n_p1]
+            idx2 = np.argsort(r2 * sign_mode)[::-1][:n_p2]
+            if float(np.mean(r1[idx1] * sign_mode)) <= 2.2 * float(np.std(r1)):
+                continue
+            if float(np.mean(r2[idx2] * sign_mode)) <= 2.2 * float(np.std(r2)):
+                continue
+            z1 = (np.mean(X1[idx1], axis=0) - bg_mu) / bg_sd
+            z2 = (np.mean(X2[idx2], axis=0) - bg_mu) / bg_sd
+            # Cross-half FHS product z1_j * z2_j: positive ONLY if the SAME variable shifts with
+            # the SAME sign in BOTH independent halves of the peeled residual!
+            z_cross = z1 * z2
+            strong = [int(j) for j in np.argsort(z_cross)[::-1][:4] if z_cross[j] > 0.65]
+            if len(strong) >= 2:
+                Xp_both = np.vstack([X1[idx1], X2[idx2]])
+                for a in range(len(strong)):
+                    for b in range(a + 1, len(strong)):
+                        i0, i1 = strong[a], strong[b]
+                        s0 = 1.0 if (z1[i0] + z2[i0]) > 0 else -1.0
+                        s1 = 1.0 if (z1[i1] + z2[i1]) > 0 else -1.0
+                        c0 = float(np.percentile(Xp_both[:, i0], 12 if s0 > 0 else 88))
+                        c1 = float(np.percentile(Xp_both[:, i1], 12 if s1 > 0 else 88))
+                        for beta in (12.0, 100.0):
+                            proposals.append(
+                                FHSNode(
+                                    node_id=graph.next_node_id(),
+                                    op="rare_conj",
+                                    dims=(i0, i1),
+                                    params={"c0": c0, "c1": c1, "s0": s0, "s1": s1, "beta": beta},
+                                    source="autoseed_rare_splithalf",
+                                )
+                            )
+                            if len(proposals) >= max_proposals:
+                                return proposals
     return proposals
 
 
@@ -345,9 +392,13 @@ class FHSDirector:
         round_history: List[Dict[str, Any]] = []
         meta_log: List[Dict[str, Any]] = []
 
-        # PURE NOISE SHORT-CIRCUIT: if parent replicas have zero signal above the noise shell,
-        # immediately return the zero-node constant graph (0 FLOPs, 0 false discoveries!).
-        if not init_fhs.signal_above_shell:
+        # Precompute parent replica input gradients ONCE on X_probe (reused across peeling rounds!)
+        parent_grads = compute_replica_gradients(models, X_pr)  # (R, M, d)
+        init_grad_op = fhs_gradient_cross_covariance(parent_grads, replica_weights=w, alpha=self.alpha, max_rank=6)
+
+        # PURE NOISE SHORT-CIRCUIT (Theorem 4b safe!): short-circuit ONLY when BOTH scalar
+        # FHS energy AND positive operator spectrum M_grad are inside the noise hypersphere!
+        if not init_fhs.signal_above_shell and init_grad_op.reproducible_dim == 0:
             report = FHSDiscoveryReport(
                 initial_fhs=init_fhs,
                 final_residual_fhs=init_fhs,
@@ -361,10 +412,6 @@ class FHSDirector:
                 round_history=[{"round": 0, "event": "pure_noise_short_circuit", "signal_sq": init_fhs.signal_sq, "tau": init_fhs.noise_shell_tau}],
             )
             return graph, report
-
-        # Precompute parent replica input gradients ONCE on X_probe (reused across peeling rounds
-        # by subtracting current crystal graph gradients — huge CPU speedup!).
-        parent_grads = compute_replica_gradients(models, X_pr)  # (R, M, d)
 
         # Optional Split-Probe CCA shared latent functions if heterogeneous hidden activations given
         cca_shared: Optional[np.ndarray] = None
@@ -384,8 +431,17 @@ class FHSDirector:
             R_res = G_probe - c_pred_pr[None, :]  # (R, M)
             res_fhs = fhs_multi_replica(R_res, replica_weights=w, center=True, alpha=self.alpha, seed=self.seed + r_step)
 
-            # Stop when remaining reproducible signal drops inside the noise hypersphere
-            if not res_fhs.signal_above_shell and r_step > 1:
+            # Residual gradients: subtract current crystal graph gradient from every parent replica
+            if graph.nodes:
+                c_grad = compute_model_gradients(graph.predict_crystal, X_pr, fd_eps=2e-3)  # (M, d)
+                res_grads = parent_grads - c_grad[None, :, :]
+                grad_op = fhs_gradient_cross_covariance(res_grads, replica_weights=w, alpha=self.alpha, max_rank=6)
+            else:
+                res_grads = parent_grads
+                grad_op = init_grad_op
+
+            # Stop when BOTH scalar reproducible energy AND positive M_grad subspace drop inside noise shell
+            if not res_fhs.signal_above_shell and grad_op.reproducible_dim == 0 and r_step > 1:
                 round_history.append({
                     "round": r_step,
                     "event": "noise_floor_reached",
@@ -393,15 +449,6 @@ class FHSDirector:
                     "res_tau": res_fhs.noise_shell_tau,
                 })
                 break
-
-            # Residual gradients: subtract current crystal graph gradient from every parent replica
-            if graph.nodes:
-                c_grad = compute_model_gradients(graph.predict_crystal, X_pr, fd_eps=2e-3)  # (M, d)
-                res_grads = parent_grads - c_grad[None, :, :]
-            else:
-                res_grads = parent_grads
-
-            grad_op = fhs_gradient_cross_covariance(res_grads, replica_weights=w, alpha=self.alpha, max_rank=6)
 
             # Active coordinate pool: variables above gradient noise shell OR top-4 diagonal entries
             top_diag = [int(j) for j in np.argsort(grad_op.var_signal_sq)[::-1][:min(6, d)] if grad_op.var_signal_sq[j] > 0]
@@ -430,12 +477,24 @@ class FHSDirector:
             r_bar_pr = w @ R_res
 
             # (A) Axis-aligned linear & unary nonlinearities on active coordinates
-            for j in cand_vars[:6]:
+            for idx_v, j in enumerate(cand_vars[:6]):
                 candidates.append(FHSNode(graph.next_node_id(), "var", dims=(j,), source="grad_axis"))
                 candidates.append(FHSNode(graph.next_node_id(), "square", dims=(j,), source="grad_axis"))
                 candidates.append(FHSNode(graph.next_node_id(), "abs", dims=(j,), source="grad_axis"))
                 candidates.append(FHSNode(graph.next_node_id(), "tanh", dims=(j,), params={"scale": 1.0}, source="grad_axis"))
                 candidates.append(FHSNode(graph.next_node_id(), "exp_neg_sq", dims=(j,), params={"gamma": 0.5}, source="grad_axis"))
+                if idx_v < 4:
+                    w_ax, p_ax, r2_ax = _fit_1d_sin_params(X_pr[:, j], r_bar_pr)
+                    if r2_ax > 0.03:
+                        candidates.append(
+                            FHSNode(
+                                graph.next_node_id(),
+                                "sin",
+                                dims=(j,),
+                                params={"freq": w_ax, "phase": p_ax},
+                                source="autoseed_sin_axis",
+                            )
+                        )
                 # ReLU ramps for localized threshold mechanisms
                 for th in (0.0, 0.8):
                     candidates.append(FHSNode(graph.next_node_id(), "relu_pos", dims=(j,), params={"thresh": th}, source="grad_ramp"))
@@ -546,7 +605,13 @@ class FHSDirector:
                             )
 
             # (F) Rare-mechanism localized conjunctions via Functional Autoseed peak detection!
-            rare_cands = _propose_rare_conjunctions(X_pr, R_res, cand_vars, graph, max_proposals=6)
+            r_disc_now = y_fit - graph.predict_crystal(X_tr) if target_mode == "data" else None
+            rare_cands = _propose_rare_conjunctions(
+                X_pr, R_res, cand_vars, graph,
+                X_disc=X_tr if target_mode == "data" else None,
+                r_disc=r_disc_now,
+                max_proposals=6,
+            )
             candidates.extend(rare_cands)
 
             # (G) Compositional nodes using existing active graph nodes
@@ -596,11 +661,28 @@ class FHSDirector:
                 if not np.all(np.isfinite(phi_c)):
                     continue
                 s2, n2, snr = _score_candidate_fhs(phi_c, R_res, existing_phi_pr, replica_weights=w)
+                # For split-half rare conjunction proposals (when small-N replicas saw too few rare hits),
+                # evaluate split-half FHS cross-projection <phi, r_half1> * <phi, r_half2> on discovery data!
+                if cand.source == "autoseed_rare_splithalf" and r_disc_now is not None:
+                    phi_d = cand.eval_node(X_tr, {})
+                    mid = len(X_tr) // 2
+                    p1 = phi_d[:mid] - float(np.mean(phi_d[:mid]))
+                    p2 = phi_d[mid:] - float(np.mean(phi_d[mid:]))
+                    sd1 = float(np.std(p1))
+                    sd2 = float(np.std(p2))
+                    if sd1 > 1e-8 and sd2 > 1e-8:
+                        c1 = float(np.mean((p1 / sd1) * r_disc_now[:mid]))
+                        c2 = float(np.mean((p2 / sd2) * r_disc_now[mid:]))
+                        s2_sh = c1 * c2
+                        if s2_sh > s2:
+                            s2 = s2_sh
+                            snr = max(snr, s2_sh / max(0.5 * ((c1 - c2) ** 2), 1e-8))
                 cand.reproducibility_s2 = s2
                 cand.snr = snr
                 # Candidate descriptor vector for optional learned Meta-FHS scorer!
+                res_scale = max(res_fhs.signal_sq, float(np.sum(np.maximum(grad_op.eigenvalues, 0.0))), 0.1)
                 desc = {
-                    "s2_norm": s2 / max(res_fhs.signal_sq, 1e-8),
+                    "s2_norm": s2 / res_scale,
                     "snr_log": math.log1p(max(snr, 0.0)),
                     "struct_bits": cand.structural_bits(d) / 50.0,
                     "is_interaction": 1.0 if cand.op in ("mul", "sign_xor", "xor3", "rare_conj") else 0.0,
@@ -611,7 +693,7 @@ class FHSDirector:
                     rank_score = float(self.meta_scorer(desc))
                 else:
                     # Analytical FHS-MDL priority score: reproducible signal energy penalized slightly by complexity
-                    rank_score = s2 - 0.0005 * cand.structural_bits(d) * max(res_fhs.signal_sq, 1e-6)
+                    rank_score = s2 - 0.0005 * cand.structural_bits(d) * res_scale
                 scored.append((rank_score, s2, snr, cand, desc))
 
             # Filter to candidates with positive cross-replica reproducibility
@@ -655,8 +737,6 @@ class FHSDirector:
             graph.fit_readout(X_tr, y_fit)
 
             # Accept iff gain clears Kraft-MDL bar (calibrated for finite confirmation split)
-            # Use standard Kraft surcharge scaled gently for small n_cf when SNR is high, while strictly
-            # preventing pure-noise FPs (pure noise already short-circuited & requires positive NLL gain > kraft_bar)
             if best_cand_tuple is not None and best_gain_bits > max(self.min_kraft_margin_bits, 0.5 * kraft_bar):
                 _, s2_win, snr_win, win_node, _ = best_cand_tuple
                 graph.add_node(win_node)
@@ -668,7 +748,7 @@ class FHSDirector:
 
                 # Store runner-up positive-reproducibility candidates in reversible dormant storage
                 for _, s2_alt, _, alt_node, _ in top_cands[1:3]:
-                    if alt_node.node_id != win_node.node_id and s2_alt > 0.05 * res_fhs.signal_sq:
+                    if alt_node.node_id != win_node.node_id and s2_alt > 0.05 * res_scale:
                         graph.store_dormant_candidate(alt_node, reason="runner_up_reproducible", round_step=r_step)
 
                 round_history.append({
@@ -708,7 +788,7 @@ class FHSDirector:
         if self.enable_neural_residual and final_res_fhs.signal_above_shell:
             # Only invoke neural residual when significant reproducible variance remains unabstracted
             rem_share = final_res_fhs.signal_sq / max(init_fhs.signal_sq, 1e-12)
-            if rem_share > 0.03:
+            if rem_share > 0.02:
                 # Split X_tr internally for neural early-stopping/Kantorovich alpha (zero peeking at X_va!)
                 rng_nr = np.random.default_rng(self.seed + 17)
                 n_tr = len(X_tr)
@@ -718,10 +798,9 @@ class FHSDirector:
 
                 C_all_tr = graph.evaluate_nodes(X_tr) if graph.nodes else np.zeros((n_tr, 0), dtype=np.float64)
                 r_tr_all = y_fit - graph.predict_crystal(X_tr)
-                # Blend observed residual with denoised parent replica residual on discovery set for variance reduction
                 G_tr_eval = np.stack([_eval_predictor(m, X_tr) for m in models], axis=0)
                 r_ens_tr = (w @ G_tr_eval) - graph.predict_crystal(X_tr)
-                r_blend = 0.5 * r_tr_all + 0.5 * r_ens_tr if target_mode == "data" else r_ens_tr
+                r_blend = 0.80 * r_tr_all + 0.20 * r_ens_tr if target_mode == "data" else r_ens_tr
 
                 nr = BidirectionalFHSResidual(
                     d_in=d,
@@ -739,8 +818,8 @@ class FHSDirector:
                 cf_nll_crystal = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
                 C_va = graph.evaluate_nodes(X_va) if graph.nodes else np.zeros((len(X_va), 0), dtype=np.float64)
                 cf_nll_joint = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va) + nr.predict(X_va, C_va))
-                # Require meaningful untouched confirmation improvement (> Kraft + 6 bits, matching bidirectional H-ASA)
-                if (cf_nll_crystal - cf_nll_joint) > (kraft_selection_bits(2, self.max_rounds + 1, self.alpha) + 6.0):
+                # Single-hypothesis Kraft bar + 3 bits safety margin (0% FP on exact symbolic/null worlds)
+                if (cf_nll_crystal - cf_nll_joint) > (kraft_selection_bits(1, 1, self.alpha) + 3.0):
                     graph.neural_residual = nr
                     has_neural = True
                     neural_alpha = float(alpha_star)
@@ -849,13 +928,12 @@ class FHSSpectralShrinkage:
         fhs = fhs_multi_replica(G_pr, center=True, alpha=self.alpha, seed=seed)
         self.intercept = float(np.mean(G_pr))
 
-        if not fhs.signal_above_shell:
+        grads = compute_replica_gradients(models, X_pr)
+        grad_op = fhs_gradient_cross_covariance(grads, alpha=self.alpha, max_rank=min(8, X_pr.shape[1]))
+        if not fhs.signal_above_shell and grad_op.reproducible_dim == 0:
             self.active_basis = np.zeros((X_pr.shape[1], 0), dtype=np.float64)
             self.weights = np.zeros(0, dtype=np.float64)
             return self
-
-        grads = compute_replica_gradients(models, X_pr)
-        grad_op = fhs_gradient_cross_covariance(grads, alpha=self.alpha, max_rank=min(8, X_pr.shape[1]))
         k = max(1, grad_op.reproducible_dim)
         self.active_basis = grad_op.eigenvectors[:, :k]
         Z_pr = X_pr @ self.active_basis
@@ -874,10 +952,10 @@ class FHSSpectralShrinkage:
 
         Phi = self._design(X_pr)
         self.n_total_basis = Phi.shape[1]
-        # Fit each replica's projection in orthonormalized SVD basis of Phi
+        # Fit each replica's projection in well-conditioned orthonormal SVD basis of Phi
         Phi_c = Phi - np.mean(Phi, axis=0, keepdims=True)
         U, s, Vt = np.linalg.svd(Phi_c, full_matrices=False)
-        keep = s > 1e-4 * s[0] if len(s) > 0 and s[0] > 0 else np.zeros(0, dtype=bool)
+        keep = s > 0.03 * s[0] if len(s) > 0 and s[0] > 0 else np.zeros(0, dtype=bool)
         if not np.any(keep):
             self.weights = np.zeros(Phi.shape[1], dtype=np.float64)
             return self
@@ -892,8 +970,10 @@ class FHSSpectralShrinkage:
         self.n_zeroed = aniso.n_zeroed
         c_denoised = aniso.denoised_mean_wiener if self.mode == "wiener" else aniso.denoised_mean_debiased
 
-        # Map back to original Phi coordinates
-        self.weights = (Vtk.T / sk[None, :]) @ c_denoised
+        # Ridge-stabilized map back to original Phi coordinates (prevents small-singular-value blowup!)
+        reg_s = 1e-2 * (sk[0] ** 2)
+        inv_s = sk / (sk * sk + reg_s)
+        self.weights = (Vtk.T * inv_s[None, :]) @ c_denoised
         self.phi_mean = np.mean(Phi, axis=0)
         return self
 

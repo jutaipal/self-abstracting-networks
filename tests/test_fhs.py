@@ -336,3 +336,29 @@ def test_recursive_meta_fhs_signal_vs_permuted_null():
 
     null_policy = fit_recursive_meta_fhs(logs, n_meta_replicas=3, permute_null=True, seed=0)
     assert int(np.sum(null_policy.support_mask)) == 0
+
+
+def test_theorem4b_anticorrelated_confounder_operator_recovery():
+    """Verify Theorem 4b: opposite-sign environment confounders cancel scalar <g1, g2> <= 0,
+    yet operator FHS M_grad cleanly recovers positive causal subspace {0, 1} and rejects {2}."""
+    rng = np.random.default_rng(2026)
+    M, d = 350, 10
+    X = rng.normal(size=(M, d))
+    # Env 0: causal (1.2*x0 - 1.0*x1) + confounder (+2.0*x2)
+    # Env 1: causal (1.2*x0 - 1.0*x1) - confounder (-2.0*x2)
+    m0 = lambda x: 1.2 * x[:, 0] - 1.0 * x[:, 1] + 2.0 * x[:, 2]
+    m1 = lambda x: 1.2 * x[:, 0] - 1.0 * x[:, 1] - 2.0 * x[:, 2]
+
+    # Scalar FHS is negative because ||confounder||^2 = 4.0 > ||causal||^2 = 2.44!
+    est = fhs_pair_identity(m0(X), m1(X), center=True)
+    assert est.signal_sq < 0.0
+
+    # Operator M_grad isolates exact positive causal subspace and gives negative diagonal on x2!
+    grads = compute_replica_gradients([m0, m1], X)
+    g_op = fhs_gradient_cross_covariance(grads)
+    assert g_op.reproducible_dim >= 1
+    assert g_op.var_signal_sq[0] > 1.0
+    assert g_op.var_signal_sq[1] > 0.8
+    assert g_op.var_signal_sq[2] < -3.0
+    assert 2 not in g_op.active_vars
+

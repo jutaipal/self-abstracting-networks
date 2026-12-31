@@ -167,24 +167,27 @@ def fhs_gradient_cross_covariance(
     vals = vals[order]
     vecs = vecs[:, order]
 
-    # Calibrate eigenvalue noise shell tau_eig WITHOUT assuming probe independence (F08/F35):
-    # A linear/smooth replica noise function eta_r(x) has correlated gradients across all M probes!
-    # Therefore cross-replica noise fluctuations scale with replica count R_eff (NOT 1/sqrt(M)):
-    #   1. Negative-eigenvalue reflection (pure symmetric noise eigenvalues mirror across 0)
-    #   2. Replica-level spectral fluctuation bound: pair_factor * z_d * ||M_noise||_2
-    neg_mirror = float(max(0.0, -np.min(vals))) * 1.25
-    noise_spec = float(np.max(np.linalg.eigvalsh(M_noise)))
+    # Calibrate ANISOTROPIC noise shell per eigenvector v_k using the true noise ellipsoid
+    # v_k^T M_noise v_k + median coordinate noise (NOT median(eigvalsh(M_noise)), which is 0
+    # whenever ambient d > R - 1 due to rank deficiency of M_noise, and NEVER lambda_max(M_noise),
+    # which would let a single orthogonal confounder swallow low-noise causal directions!).
+    noise_coord_med = float(np.median(np.maximum(np.diag(M_noise), 0.0)))
     z_d = math.sqrt(2.0 * math.log(max(2.0 * float(d) / max(alpha, 1e-9), 2.0)))
-    pair_factor = math.sqrt(2.0 / max(r_eff * (r_eff - 1.0), 1.0))
-    tau_anal = noise_spec * pair_factor * max(1.0, 0.75 * z_d)
-    tau_eig = max(neg_mirror, tau_anal, 1e-10)
+    f_scale = (z_d * z_d) / max(r_eff, 1.0)
+    # Marchenko-Pastur spectral factor (1 + sqrt(d)/R_eff) accounts for adaptive eigenvector search in R^d
+    mp_factor = 1.0 + math.sqrt(float(d)) / max(r_eff, 1.0)
+    tau_base = max(noise_coord_med * f_scale * mp_factor, 1e-10)
+    # Trim the most negative eigenvalue if it is an outlier confounder
+    neg_eigs = np.sort(-vals[vals < 0.0])
+    neg_ref = float(neg_eigs[-2]) if len(neg_eigs) >= 2 else (float(neg_eigs[0]) if len(neg_eigs) == 1 else 0.0)
+    tau_eig = max(tau_base, min(neg_ref * 1.25, 2.5 * tau_base))
 
-    # Per-eigenvector anisotropic SNR check: lambda_k > tau_eig AND clears directional replica noise shell
+    # Per-eigenvector anisotropic SNR check using exact F-scaling: lambda_k > (z_d^2 / R_eff) * (v_k^T M_noise v_k)
     k_hat = 0
     for k in range(d):
         vk = vecs[:, k]
-        vn_k = float(vk @ M_noise @ vk)
-        dir_floor = max(tau_eig, z_d * pair_factor * vn_k)
+        vn_k = max(0.0, float(vk @ M_noise @ vk))
+        dir_floor = max(tau_eig, f_scale * vn_k)
         if vals[k] > dir_floor:
             k_hat += 1
         else:
@@ -194,12 +197,13 @@ def fhs_gradient_cross_covariance(
 
     active_basis = vecs[:, :k_hat]
 
-    # Per-variable diagonal sensitivity (exact replica-level noise shell, no 1/sqrt(M) fallacy)
+    # Per-variable diagonal sensitivity (exact anisotropic replica-level F-scale, Theorem 4b safe)
     var_s2 = np.diag(M_grad).copy()
     var_n2 = np.maximum(np.diag(M_noise), 1e-15)
-    neg_var_mirror = float(max(0.0, -np.min(var_s2))) * 1.25
-    # Under pure noise across R replicas, E[s2_j]=0 and tail scales with z_d * pair_factor * var_n2
-    var_se = (1.15 * z_d * pair_factor) * var_n2
+    var_se = f_scale * var_n2
+    neg_diags = np.sort(-var_s2[var_s2 < 0.0])
+    neg_ref = float(neg_diags[-2]) if len(neg_diags) >= 2 else (float(neg_diags[0]) if len(neg_diags) == 1 else 0.0)
+    neg_var_mirror = min(neg_ref * 1.25, 2.0 * float(np.median(var_se)))
     var_tau = np.maximum(np.maximum(var_se, neg_var_mirror), 1e-10)
     active_vars = [int(j) for j in range(d) if var_s2[j] > var_tau[j]]
 
