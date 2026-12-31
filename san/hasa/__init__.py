@@ -159,7 +159,10 @@ from .topology import (
     FeaturePatternPrefilter,
     FeaturePatternReport,
     GeodesicLinearHybrid,
+    HolmManifoldPeeler,
+    HolmPeelReport,
     ManifoldTopologyReport,
+    PeeledManifold,
     audit_manifold_topology,
 )
 from .types import (
@@ -200,7 +203,10 @@ __all__ = [
     "FeaturePatternPrefilter",
     "FeaturePatternReport",
     "GeodesicLinearHybrid",
+    "HolmManifoldPeeler",
+    "HolmPeelReport",
     "ManifoldTopologyReport",
+    "PeeledManifold",
     "ExperimentalDirectionHead",
     "ExperimentalPlan",
     "ExternalEKIPillar",

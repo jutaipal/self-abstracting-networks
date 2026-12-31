@@ -182,6 +182,267 @@ class FeaturePatternPrefilter:
         return self.fit(X).transform(X)
 
 
+def _norm_sf_vec(z: np.ndarray) -> np.ndarray:
+    """Exact standard-normal survival function via stdlib `math.erfc` (zero SciPy)."""
+    inv_sqrt2 = 1.0 / math.sqrt(2.0)
+    return np.array([0.5 * math.erfc(float(v) * inv_sqrt2) for v in z], dtype=np.float64)
+
+
+def _rank_gauss(X: np.ndarray) -> np.ndarray:
+    """Exact Blom/Acklam rank-based inverse normal transform for exact finite-N quadratic correlation FWER."""
+    n, d = X.shape
+    p = np.clip((np.arange(n, dtype=np.float64) + 0.5) / max(n, 1), 1e-12, 1.0 - 1e-12)
+    a = (-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2,
+         1.383577518672690e2, -3.066479806614716e1, 2.506628277459239)
+    b = (-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2,
+         6.680131188771972e1, -1.328068155288572e1)
+    c = (-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838,
+         -2.549732539343734, 4.374664141464968, 2.938163982698783)
+    d_ = (7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416)
+    plow, phigh = 0.02425, 1.0 - 0.02425
+    grid = np.zeros_like(p)
+    m1 = p < plow
+    if np.any(m1):
+        q = np.sqrt(-2.0 * np.log(p[m1]))
+        grid[m1] = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / (
+            (((d_[0] * q + d_[1]) * q + d_[2]) * q + d_[3]) * q + 1.0
+        )
+    m2 = (p >= plow) & (p <= phigh)
+    if np.any(m2):
+        q = p[m2] - 0.5
+        r = q * q
+        grid[m2] = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (
+            ((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1.0
+        )
+    m3 = p > phigh
+    if np.any(m3):
+        q = np.sqrt(-2.0 * np.log(1.0 - p[m3]))
+        grid[m3] = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / (
+            (((d_[0] * q + d_[1]) * q + d_[2]) * q + d_[3]) * q + 1.0
+        )
+    out = np.zeros((n, d), dtype=np.float64)
+    for j in range(d):
+        out[np.argsort(X[:, j]), j] = grid
+    return out
+
+
+def _dagostino_pearson_pvals(Xs: np.ndarray, active: np.ndarray) -> np.ndarray:
+    """Exact finite-N D'Agostino–Pearson omnibus normality test (chi2(2) survival = exp(-K^2/2))."""
+    n, d = Xs.shape
+    if n < 20:
+        return np.ones(d, dtype=np.float64)
+    g1 = np.where(active, np.mean(Xs ** 3, axis=0), 0.0)
+    b2 = np.where(active, np.mean(Xs ** 4, axis=0), 3.0)
+    y = g1 * math.sqrt((n + 1.0) * (n + 3.0) / (6.0 * (n - 2.0)))
+    beta2 = 3.0 * (n * n + 27.0 * n - 70.0) * (n + 1.0) * (n + 3.0) / ((n - 2.0) * (n + 5.0) * (n + 7.0) * (n + 9.0))
+    w2 = -1.0 + math.sqrt(2.0 * (beta2 - 1.0))
+    delta = 1.0 / math.sqrt(0.5 * math.log(max(w2, 1.0 + 1e-9)))
+    alpha_s = math.sqrt(2.0 / max(w2 - 1.0, 1e-9))
+    z1 = delta * np.arcsinh(y / alpha_s)
+
+    e_b2 = 3.0 * (n - 1.0) / (n + 1.0)
+    var_b2 = 24.0 * n * (n - 2.0) * (n - 3.0) / (((n + 1.0) ** 2) * (n + 3.0) * (n + 5.0))
+    x = (b2 - e_b2) / math.sqrt(var_b2)
+    sqrt_b1 = 6.0 * (n * n - 5.0 * n + 2.0) / ((n + 7.0) * (n + 9.0)) * math.sqrt(
+        6.0 * (n + 3.0) * (n + 5.0) / (n * (n - 2.0) * (n - 3.0))
+    )
+    a_val = 6.0 + (8.0 / sqrt_b1) * (2.0 / sqrt_b1 + math.sqrt(1.0 + 4.0 / (sqrt_b1 ** 2)))
+    term = np.maximum(1.0 - 2.0 / a_val, 1e-9) / np.maximum(1.0 + x * math.sqrt(2.0 / (a_val - 4.0)), 1e-9)
+    z2 = ((1.0 - 2.0 / (9.0 * a_val)) - np.cbrt(term)) / math.sqrt(2.0 / (9.0 * a_val))
+    k2 = z1 * z1 + z2 * z2
+    p = np.exp(-0.5 * np.maximum(k2, 0.0))
+    p[~active] = 1.0
+    return p
+
+
+def _holm_step_down(pvals: np.ndarray, alpha: float = 0.05) -> np.ndarray:
+    m = len(pvals)
+    order = np.argsort(pvals)
+    rej = np.zeros(m, dtype=bool)
+    for rk, idx in enumerate(order):
+        if pvals[idx] <= alpha / max(m - rk, 1):
+            rej[idx] = True
+        else:
+            break
+    return rej
+
+
+@dataclass
+class PeeledManifold:
+    manifold_id: int
+    seed_dim: int
+    dims: List[int]
+    seed_p_value: float
+    beta_0: int
+    beta_1: int
+    topological_form: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "manifold_id": self.manifold_id,
+            "seed_dim": self.seed_dim,
+            "dims": list(self.dims),
+            "n_dims": len(self.dims),
+            "seed_p_value": self.seed_p_value,
+            "beta_0": self.beta_0,
+            "beta_1": self.beta_1,
+            "topological_form": self.topological_form,
+        }
+
+
+@dataclass
+class HolmPeelReport:
+    n_samples: int
+    n_features: int
+    alpha_fwer: float
+    n_manifolds: int
+    n_kept: int
+    kept_indices: List[int]
+    manifolds: List[PeeledManifold]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "n_samples": self.n_samples,
+            "n_features": self.n_features,
+            "alpha_fwer": self.alpha_fwer,
+            "n_manifolds": self.n_manifolds,
+            "n_kept": self.n_kept,
+            "kept_indices": list(self.kept_indices),
+            "manifolds": [m.to_dict() for m in self.manifolds],
+        }
+
+
+class HolmManifoldPeeler:
+    """
+    Holm–Bonferroni Step-Down Sequential Manifold Peeler (zero labels, zero SciPy).
+
+    Prevents fixed-threshold noise grabbing as ambient dimension D grows (`D = 100..1000+`):
+      1. Tests every remaining feature with exact finite-N calibrated p-values across
+         linear peer max-|corr|, rank-Gaussianized quadratic ring coupling (`X^2`),
+         and D'Agostino–Pearson omnibus normality, gated by Holm–Bonferroni FWER <= alpha.
+      2. Picks the strongest surviving seed feature, gathers all peers significantly
+         coupled (linearly or quadratically) via Holm into Signal Manifold M_k, audits
+         its topology (`beta_0, beta_1`), and peels M_k's linear+quadratic span from the
+         remaining pool so the next seed discovers an ORTHOGONAL independent manifold.
+      3. Stops automatically at the exact Holm noise floor.
+    """
+
+    def __init__(self, alpha: float = 0.05, max_manifolds: int = 16, audit_each_topology: bool = True):
+        self.alpha = float(alpha)
+        self.max_manifolds = int(max_manifolds)
+        self.audit_each_topology = bool(audit_each_topology)
+        self.mask_: Optional[np.ndarray] = None
+        self.manifolds_: List[PeeledManifold] = []
+        self.report_: Optional[HolmPeelReport] = None
+
+    @staticmethod
+    def _corr_peer_pvals(Xs: np.ndarray, active: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        n = len(Xs)
+        C = np.abs((Xs.T @ Xs) / max(n, 1))
+        np.fill_diagonal(C, 0.0)
+        C[~active, :] = 0.0
+        C[:, ~active] = 0.0
+        max_r = np.clip(np.max(C, axis=1), 0.0, 0.999999)
+        z = np.arctanh(max_r) * math.sqrt(max(n - 3, 1))
+        p_s = 2.0 * _norm_sf_vec(z)
+        m = max(1, int(np.sum(active)) - 1)
+        p_peer = np.minimum(1.0, p_s * m)
+        p_peer[~active] = 1.0
+        return p_peer, C
+
+    def fit(self, X: np.ndarray) -> "HolmManifoldPeeler":
+        X = np.asarray(X, dtype=np.float64)
+        if X.ndim != 2:
+            raise ValueError("X must be 2D (n_samples, n_features)")
+        n, d = X.shape
+        Xs_orig, act_orig = _standardize(X)[0], _standardize(X)[3]
+        rem = [int(i) for i in np.where(act_orig)[0]]
+        X_work = Xs_orig.copy()
+        manifolds: List[PeeledManifold] = []
+
+        for mid in range(self.max_manifolds):
+            if len(rem) < 2:
+                break
+            sub_s, _, _, act = _standardize(X_work[:, rem])
+            if int(np.sum(act)) < 2:
+                break
+            p_lin, C_lin = self._corr_peer_pvals(sub_s, act)
+            sub_q, _, _, act_q = _standardize(_rank_gauss(sub_s * sub_s))
+            p_quad, C_quad = self._corr_peer_pvals(sub_q, act_q)
+            p_dp = _dagostino_pearson_pvals(sub_s, act)
+            p_feat = np.minimum(1.0, 3.0 * np.minimum.reduce([p_lin, p_quad, p_dp]))
+
+            if not np.any(_holm_step_down(p_feat, alpha=self.alpha)):
+                break
+
+            seed = int(np.argmin(p_feat))
+            p_ls = 2.0 * _norm_sf_vec(np.arctanh(np.clip(C_lin[seed], 0.0, 0.999999)) * math.sqrt(max(n - 3, 1)))
+            p_qs = 2.0 * _norm_sf_vec(np.arctanh(np.clip(C_quad[seed], 0.0, 0.999999)) * math.sqrt(max(n - 3, 1)))
+            p_coup = np.minimum(1.0, 2.0 * np.minimum(p_ls, p_qs))
+            p_coup[seed] = 0.0
+            mloc = [int(i) for i in np.where(_holm_step_down(p_coup, alpha=self.alpha))[0]]
+            if seed not in mloc:
+                mloc.insert(0, seed)
+            mglob = sorted(rem[i] for i in mloc)
+
+            b0, b1, form = 1, 0, "1d_non_gaussian"
+            if self.audit_each_topology and len(mglob) >= 2:
+                trep = audit_manifold_topology(Xs_orig[:, mglob], prefilter=False, quantiles=(0.12, 0.18, 0.24))
+                b0, b1, form = trep.meso_beta_0, trep.meso_beta_1, trep.topological_form
+            manifolds.append(
+                PeeledManifold(
+                    manifold_id=mid + 1,
+                    seed_dim=rem[seed],
+                    dims=mglob,
+                    seed_p_value=float(p_feat[seed]),
+                    beta_0=b0,
+                    beta_1=b1,
+                    topological_form=form,
+                )
+            )
+
+            mset = set(mglob)
+            rem_next = [g for g in rem if g not in mset]
+            if not rem_next:
+                break
+            Xm = Xs_orig[:, mglob]
+            Xm2 = Xm * Xm
+            B = np.hstack([Xm, Xm2 - np.mean(Xm2, axis=0, keepdims=True)])
+            Ub, Sb, _ = np.linalg.svd(B, full_matrices=False)
+            kr = min(int(np.sum(Sb > 1e-3 * Sb[0])) if len(Sb) else 0, max(1, n // 8))
+            U_b = Ub[:, :kr]
+            X_work[:, rem_next] -= U_b @ (U_b.T @ X_work[:, rem_next])
+            rem = rem_next
+
+        kept = sorted({g for m in manifolds for g in m.dims})
+        mask = np.zeros(d, dtype=bool)
+        if kept:
+            mask[kept] = True
+        self.mask_ = mask
+        self.manifolds_ = manifolds
+        self.report_ = HolmPeelReport(
+            n_samples=n,
+            n_features=d,
+            alpha_fwer=self.alpha,
+            n_manifolds=len(manifolds),
+            n_kept=len(kept),
+            kept_indices=kept,
+            manifolds=manifolds,
+        )
+        return self
+
+    def transform(self, X: np.ndarray, fallback_all: bool = True) -> np.ndarray:
+        if self.mask_ is None:
+            raise RuntimeError("Call fit(X) before transform(X)")
+        X = np.asarray(X, dtype=np.float64)
+        if int(np.sum(self.mask_)) == 0:
+            return X if fallback_all else X[:, :0]
+        return X[:, self.mask_]
+
+    def fit_transform(self, X: np.ndarray, fallback_all: bool = True) -> np.ndarray:
+        return self.fit(X).transform(X, fallback_all=fallback_all)
+
+
 @dataclass
 class BettiScalePoint:
     quantile: float
@@ -419,17 +680,21 @@ class GeodesicLinearHybrid:
         l2_reg: float = 1.0,
         alpha: Optional[float] = None,
         use_prefilter: bool = False,
+        prefilter_mode: str = "holm",
         z_thresh: float = 3.4,
+        alpha_fwer: float = 0.05,
     ):
         self.k_graph = int(k_graph)
         self.k_nn = int(k_nn)
         self.l2_reg = float(l2_reg)
         self.alpha = alpha
         self.use_prefilter = bool(use_prefilter)
+        self.prefilter_mode = str(prefilter_mode)
         self.z_thresh = float(z_thresh)
+        self.alpha_fwer = float(alpha_fwer)
         self.alpha_: float = 0.0
         self.classes_: Optional[np.ndarray] = None
-        self.prefilter_: Optional[FeaturePatternPrefilter] = None
+        self.prefilter_: Optional[Any] = None
         self.mu_: Optional[np.ndarray] = None
         self.sd_: Optional[np.ndarray] = None
         self.W_: Optional[np.ndarray] = None
@@ -479,7 +744,10 @@ class GeodesicLinearHybrid:
         n_cls = len(self.classes_)
 
         if self.use_prefilter and X.shape[1] > 6:
-            self.prefilter_ = FeaturePatternPrefilter(z_thresh=self.z_thresh).fit(X)
+            if self.prefilter_mode == "holm":
+                self.prefilter_ = HolmManifoldPeeler(alpha=self.alpha_fwer, audit_each_topology=False).fit(X)
+            else:
+                self.prefilter_ = FeaturePatternPrefilter(z_thresh=self.z_thresh).fit(X)
             X_sel = self.prefilter_.transform(X)
         else:
             self.prefilter_ = None

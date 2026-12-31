@@ -4,6 +4,7 @@ import numpy as np
 from san.hasa import (
     FeaturePatternPrefilter,
     GeodesicLinearHybrid,
+    HolmManifoldPeeler,
     audit_manifold_topology,
 )
 
@@ -81,3 +82,33 @@ def test_geodesic_linear_hybrid_beats_linear_on_noisy_rings_and_is_safe_on_gauss
     lin_g = GeodesicLinearHybrid(alpha=0.0, use_prefilter=False).fit(Xg[gtr], yg[gtr])
     hyb_g = GeodesicLinearHybrid(alpha=None, use_prefilter=False).fit(Xg[gtr], yg[gtr])
     assert float(np.mean(hyb_g.predict(Xg[gte]) == yg[gte])) >= float(np.mean(lin_g.predict(Xg[gte]) == yg[gte])) - 0.05
+
+
+def test_holm_manifold_peeler_fwer_on_high_dim_noise_and_separates_two_buried_manifolds():
+    rng = np.random.default_rng(42)
+    # 1. Pure high-dimensional Gaussian noise (D=600, N=250): Holm FWER stops noise grabbing (vs fixed z-threshold!)
+    Xn = rng.normal(0.0, 1.0, (250, 600))
+    hp_null = HolmManifoldPeeler(alpha=0.05, audit_each_topology=False).fit(Xn)
+    assert hp_null.report_ is not None
+    assert hp_null.report_.n_kept <= 6, f"Holm grabbed too much pure noise: {hp_null.report_.n_kept}/600"
+
+    # 2. Two independent buried manifolds (2D Ring [0,1] + 2D Bimodal Shard [2,3]) inside 250D noise (254D total!)
+    N = 240
+    th = rng.uniform(0, 2 * np.pi, N)
+    cl = rng.integers(0, 2, N)
+    X_two = np.hstack([
+        np.column_stack([2.2 * np.cos(th) + rng.normal(0, 0.08, N), 2.2 * np.sin(th) + rng.normal(0, 0.08, N)]),
+        np.column_stack([np.where(cl == 0, -2.5, 2.5) + rng.normal(0, 0.3, N), np.where(cl == 0, -2.2, 2.2) + rng.normal(0, 0.3, N)]),
+        rng.normal(0, 1.0, (N, 250)),
+    ])
+    hp = HolmManifoldPeeler(alpha=0.05, audit_each_topology=True).fit(X_two)
+    rep = hp.report_
+    assert rep is not None
+    assert rep.n_manifolds >= 2
+    assert set(rep.manifolds[0].dims) == {0, 1} or set(rep.manifolds[1].dims) == {0, 1}
+    assert set(rep.manifolds[0].dims) == {2, 3} or set(rep.manifolds[1].dims) == {2, 3}
+    # Verify exact topology detected on the ring manifold (beta_1 >= 1) and zero noise flooding
+    ring_m = next(m for m in rep.manifolds if set(m.dims) == {0, 1})
+    assert ring_m.beta_1 >= 1
+    assert sum(1 for i in rep.kept_indices if i >= 4) <= 4
+
