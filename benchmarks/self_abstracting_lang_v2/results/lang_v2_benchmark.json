@@ -1,0 +1,5000 @@
+{
+  "part1_multidomain_language": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "arm_summary": {
+      "Flat_Level0_Greedy": {
+        "solve_rate_all": 0.175,
+        "solve_rate_non_null": 0.0571,
+        "null_fd_rate": 0.0,
+        "mean_nrmse_non_null": 0.7089,
+        "mean_online_work": 16732.5,
+        "mean_active_dialect": 0.0,
+        "mean_wall_ms": 78.96
+      },
+      "Flat_Level0_ResidualBeam": {
+        "solve_rate_all": 0.425,
+        "solve_rate_non_null": 0.3429,
+        "null_fd_rate": 0.0,
+        "mean_nrmse_non_null": 0.5841,
+        "mean_online_work": 16712.5,
+        "mean_active_dialect": 0.0,
+        "mean_wall_ms": 82.45
+      },
+      "Fixed_Depth_Lang_NoFixpoint": {
+        "solve_rate_all": 0.65,
+        "solve_rate_non_null": 0.6,
+        "null_fd_rate": 0.0,
+        "mean_nrmse_non_null": 0.3344,
+        "mean_online_work": 31289.1,
+        "mean_active_dialect": 2.2,
+        "mean_wall_ms": 124.02
+      },
+      "Unpruned_Bloat_Library": {
+        "solve_rate_all": 0.65,
+        "solve_rate_non_null": 0.6571,
+        "null_fd_rate": 0.4,
+        "mean_nrmse_non_null": 0.3514,
+        "mean_online_work": 38398.0,
+        "mean_active_dialect": 14.8,
+        "mean_wall_ms": 183.59
+      },
+      "HASA_LangV2_Full": {
+        "solve_rate_all": 0.825,
+        "solve_rate_non_null": 0.8,
+        "null_fd_rate": 0.0,
+        "mean_nrmse_non_null": 0.1749,
+        "mean_online_work": 16603.8,
+        "mean_active_dialect": 2.45,
+        "mean_wall_ms": 106.22
+      }
+    },
+    "task_summary": {
+      "T1_unbounded_11x11_reach": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.8136,
+          "mean_work": 14462.4,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.8136,
+          "mean_work": 14462.4,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 0.6,
+          "mean_nrmse": 0.298,
+          "mean_work": 83038.4,
+          "mean_dialect": 2.0
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0,
+          "mean_work": 1145.6,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0,
+          "mean_work": 1145.6,
+          "mean_dialect": 3.0
+        }
+      },
+      "T2_shifted_27node_parity": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.9135,
+          "mean_work": 14712.0,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.9139,
+          "mean_work": 14711.6,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.8185,
+          "mean_work": 36201.2,
+          "mean_dialect": 2.0
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0,
+          "mean_work": 611.2,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0,
+          "mean_work": 611.2,
+          "mean_dialect": 3.0
+        }
+      },
+      "T3_biharmonic_reaction_pde": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.2,
+          "mean_nrmse": 0.5615,
+          "mean_work": 18520.8,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.2523,
+          "mean_work": 19024.4,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0818,
+          "mean_work": 21543.2,
+          "mean_dialect": 2.6
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.1894,
+          "mean_work": 38538.8,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0818,
+          "mean_work": 21543.2,
+          "mean_dialect": 2.6
+        }
+      },
+      "T4_m4_wall2_non_greedy": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.9812,
+          "mean_work": 17161.6,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.9812,
+          "mean_work": 17725.2,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 0.8,
+          "mean_nrmse": 0.2766,
+          "mean_work": 21189.6,
+          "mean_dialect": 1.2
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 0.6,
+          "mean_nrmse": 0.4691,
+          "mean_work": 42431.2,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 0.8,
+          "mean_nrmse": 0.2766,
+          "mean_work": 21189.6,
+          "mean_dialect": 1.2
+        }
+      },
+      "T5_morphological_abs_transfer": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.8329,
+          "mean_work": 18221.6,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.778,
+          "mean_work": 18423.2,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.6544,
+          "mean_work": 21854.8,
+          "mean_dialect": 1.6
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.9696,
+          "mean_work": 54802.0,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.6544,
+          "mean_work": 21854.8,
+          "mean_dialect": 1.6
+        }
+      },
+      "T6_alien_pointwise_bloat_test": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.4637,
+          "mean_work": 14050.0,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 0.4,
+          "mean_nrmse": 0.2872,
+          "mean_work": 13384.0,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 0.8,
+          "mean_nrmse": 0.1373,
+          "mean_work": 18230.8,
+          "mean_dialect": 2.8
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 0.0,
+          "mean_nrmse": 0.663,
+          "mean_work": 57613.2,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 0.8,
+          "mean_nrmse": 0.1373,
+          "mean_work": 18230.8,
+          "mean_dialect": 2.8
+        }
+      },
+      "T7_shallow_counterexample": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 0.2,
+          "mean_nrmse": 0.3961,
+          "mean_work": 17817.6,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0623,
+          "mean_work": 17209.2,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0742,
+          "mean_work": 22298.8,
+          "mean_dialect": 2.8
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.1684,
+          "mean_work": 47073.6,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 0.0742,
+          "mean_work": 22298.8,
+          "mean_dialect": 2.8
+        }
+      },
+      "T8_structured_noise_null": {
+        "Flat_Level0_Greedy": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 1.0293,
+          "mean_work": 18914.4,
+          "mean_dialect": 0.0
+        },
+        "Flat_Level0_ResidualBeam": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 1.0293,
+          "mean_work": 18759.6,
+          "mean_dialect": 0.0
+        },
+        "Fixed_Depth_Lang_NoFixpoint": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 1.0293,
+          "mean_work": 25956.0,
+          "mean_dialect": 2.6
+        },
+        "Unpruned_Bloat_Library": {
+          "solve_rate": 0.6,
+          "mean_nrmse": 1.0319,
+          "mean_work": 64968.4,
+          "mean_dialect": 14.8
+        },
+        "HASA_LangV2_Full": {
+          "solve_rate": 1.0,
+          "mean_nrmse": 1.0293,
+          "mean_work": 25956.0,
+          "mean_dialect": 2.6
+        }
+      }
+    },
+    "primitive_transfer_to_memory": {
+      "mean_work_cold_start": 47600.0,
+      "mean_work_with_P1_transfer": 8064.0,
+      "mean_speedup_x": 5.91,
+      "schedules_cold": 343,
+      "schedules_with_P1_transfer": 49
+    },
+    "build_summary_full": {
+      "mean_max_level": 2.0,
+      "mean_active_primitives": 13.8,
+      "mean_build_work": 114706.8,
+      "sample_seed42_primitives": {
+        "P1_1": {
+          "name": "P1_1",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "MASK(x0, NBR_MAX(x1))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "discrete_reach",
+          "origin_tasks": [
+            "A1_go_1hop"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P2_2": {
+          "name": "P2_2",
+          "kind": "dag",
+          "arity": 2,
+          "level": 2,
+          "expr": "P1_1(x0, P1_1(x0, P1_1(x0, P1_1(x0, x1))))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "discrete_reach",
+          "origin_tasks": [
+            "A2_go_4hop"
+          ],
+          "use_count": 1,
+          "subsumed_by": "FP2_4",
+          "active": false
+        },
+        "FP2_3": {
+          "name": "FP2_3",
+          "kind": "fixpoint",
+          "arity": 2,
+          "level": 2,
+          "expr": "FIXPOINT(P1_1, state=arg0)",
+          "step_prim_name": "P1_1",
+          "state_slot": 0,
+          "tworeg_spec": null,
+          "dialect_tag": "discrete_reach",
+          "origin_tasks": [
+            "A2u_unbounded_reach"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": false
+        },
+        "FP2_4": {
+          "name": "FP2_4",
+          "kind": "fixpoint",
+          "arity": 2,
+          "level": 2,
+          "expr": "FIXPOINT(P1_1, state=arg1)",
+          "step_prim_name": "P1_1",
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "discrete_reach",
+          "origin_tasks": [
+            "A2u_unbounded_reach"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "REG2_5": {
+          "name": "REG2_5",
+          "kind": "tworeg",
+          "arity": 2,
+          "level": 2,
+          "expr": "TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0)",
+          "step_prim_name": "P1_1",
+          "state_slot": 1,
+          "tworeg_spec": [
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dialect_tag": "discrete_memory",
+          "origin_tasks": [
+            "A3_odd_parity"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_3": {
+          "name": "P1_3",
+          "kind": "dag",
+          "arity": 1,
+          "level": 1,
+          "expr": "SUB(x0, NBR_MEAN(x0))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "continuous_pde",
+          "origin_tasks": [
+            "B1_laplacian"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P2_4": {
+          "name": "P2_4",
+          "kind": "dag",
+          "arity": 1,
+          "level": 2,
+          "expr": "P1_3(P1_3(x0))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "continuous_pde",
+          "origin_tasks": [
+            "B2_biharmonic"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_5": {
+          "name": "P1_5",
+          "kind": "dag",
+          "arity": 1,
+          "level": 1,
+          "expr": "NBR_MAX(NBR_MAX(x0))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "morphological_max",
+          "origin_tasks": [
+            "C1_dilate2"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_6": {
+          "name": "P1_6",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "ADD(NBR_SUM(x0), TANH(x1))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_0"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_7": {
+          "name": "P1_7",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "SUB(NBR_SUM(x0), ABS(x1))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_1"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_8": {
+          "name": "P1_8",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "MUL(NBR_MEAN(x0), RELU(x1))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_2"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_9": {
+          "name": "P1_9",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "ADD(NBR_MAX(x0), SQ(x1))",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_3"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_10": {
+          "name": "P1_10",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "SUB(RELU(NBR_SUM(x0)), x1)",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_4"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_11": {
+          "name": "P1_11",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "MUL(TANH(NBR_MEAN(x0)), x1)",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_5"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_12": {
+          "name": "P1_12",
+          "kind": "dag",
+          "arity": 1,
+          "level": 1,
+          "expr": "ADD(ABS(NBR_SUM(x0)), x0)",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_6"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        },
+        "P1_13": {
+          "name": "P1_13",
+          "kind": "dag",
+          "arity": 2,
+          "level": 1,
+          "expr": "SUB(SQ(NBR_MEAN(x0)), x1)",
+          "step_prim_name": null,
+          "state_slot": 1,
+          "tworeg_spec": null,
+          "dialect_tag": "legacy_bloat",
+          "origin_tasks": [
+            "legacy_7"
+          ],
+          "use_count": 1,
+          "subsumed_by": null,
+          "active": true
+        }
+      },
+      "sample_seed42_stages": [
+        {
+          "stage": "A1_go_1hop",
+          "r2_cf": 1.0,
+          "promoted": "P1_1",
+          "expr": [
+            "MASK(x2, NBR_MAX(x0))"
+          ],
+          "work": 13598.0
+        },
+        {
+          "stage": "A2_go_fixpoint",
+          "p2_fixed": "P2_2",
+          "fp_promoted": "FP2_4",
+          "subsumed_pruned": [
+            "P2_2"
+          ]
+        },
+        {
+          "stage": "A3_odd_parity",
+          "reg_promoted": "REG2_5",
+          "used_step_prim": "P1_1",
+          "work_cold_start": 48192.0,
+          "work_with_transfer": 8128.0,
+          "transfer_speedup_x": 5.93,
+          "schedules_cold": 343,
+          "schedules_transfer": 49
+        },
+        {
+          "stage": "B_pde_dialect",
+          "p1_lap": "P1_3",
+          "r2_b1": 0.9975,
+          "p2_biharm": "P2_4",
+          "r2_b2": 0.9992
+        },
+        {
+          "stage": "C_morphological_dialect",
+          "p1_dil2": "P1_5",
+          "r2_c1": 0.9948
+        }
+      ]
+    },
+    "rows": [
+      {
+        "seed": 42,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.79217,
+        "rmse_te": 0.39148,
+        "r2_te": 0.37247,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14344.0,
+        "wall_ms": 77.47,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.79217,
+        "rmse_te": 0.39148,
+        "r2_te": 0.37247,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14344.0,
+        "wall_ms": 101.48,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.25627,
+        "rmse_te": 0.12665,
+        "r2_te": 0.93432,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 62096.0,
+        "wall_ms": 171.98,
+        "exprs": [
+          "P2_2(x2, P2_2(x2, P2_2(x2, P2_2(x2, x0))))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 15,
+        "work_units": 1200.0,
+        "wall_ms": 145.39,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 3,
+        "work_units": 1200.0,
+        "wall_ms": 167.8,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.89182,
+        "rmse_te": 0.42378,
+        "r2_te": 0.20466,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 15692.0,
+        "wall_ms": 95.51,
+        "exprs": [
+          "SUB(x0, SQ(ADD(NBR_MEAN(NBR_SUM(x0)), x2)))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.89405,
+        "rmse_te": 0.42484,
+        "r2_te": 0.20067,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 15690.0,
+        "wall_ms": 51.63,
+        "exprs": [
+          "SQ(ADD(MASK(NBR_MEAN(NBR_SUM(x0)), x2), x2))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.81367,
+        "rmse_te": 0.38665,
+        "r2_te": 0.33794,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 30866.0,
+        "wall_ms": 121.02,
+        "exprs": [
+          "ADD(NEG(P1_1(x2, x0)), x2)",
+          "P1_1(x2, P1_1(x2, x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 15,
+        "work_units": 684.0,
+        "wall_ms": 169.35,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 3,
+        "work_units": 684.0,
+        "wall_ms": 111.27,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 0.28488,
+        "rmse_te": 0.61599,
+        "r2_te": 0.91885,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 23952.0,
+        "wall_ms": 90.1,
+        "exprs": [
+          "SUB(TANH(x0), NBR_MEAN(x0))",
+          "ADD(SUB(TANH(x0), NBR_MEAN(x0)), RELU(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.28488,
+        "rmse_te": 0.61599,
+        "r2_te": 0.91885,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 23952.0,
+        "wall_ms": 94.52,
+        "exprs": [
+          "SUB(TANH(x0), NBR_MEAN(x0))",
+          "ADD(SUB(TANH(x0), NBR_MEAN(x0)), RELU(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.11876,
+        "rmse_te": 0.2568,
+        "r2_te": 0.9859,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21454.0,
+        "wall_ms": 96.0,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(SQ(TANH(RELU(x1))), x0)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.18241,
+        "rmse_te": 0.39443,
+        "r2_te": 0.96673,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 38172.0,
+        "wall_ms": 162.64,
+        "exprs": [
+          "P1_3(P1_3(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.11876,
+        "rmse_te": 0.2568,
+        "r2_te": 0.9859,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21454.0,
+        "wall_ms": 122.85,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(SQ(TANH(RELU(x1))), x0)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.9734,
+        "rmse_te": 0.60111,
+        "r2_te": 0.0525,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16960.0,
+        "wall_ms": 75.53,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.9734,
+        "rmse_te": 0.60111,
+        "r2_te": 0.0525,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16960.0,
+        "wall_ms": 87.34,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.1064,
+        "rmse_te": 0.0657,
+        "r2_te": 0.98868,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20350.0,
+        "wall_ms": 107.88,
+        "exprs": [
+          "NBR_MEAN(x1)",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.9734,
+        "rmse_te": 0.60111,
+        "r2_te": 0.0525,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 37644.0,
+        "wall_ms": 181.16,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.1064,
+        "rmse_te": 0.0657,
+        "r2_te": 0.98868,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20350.0,
+        "wall_ms": 83.64,
+        "exprs": [
+          "NBR_MEAN(x1)",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.76065,
+        "rmse_te": 0.46132,
+        "r2_te": 0.42142,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18604.0,
+        "wall_ms": 82.9,
+        "exprs": [
+          "TANH(NBR_MAX(x1))",
+          "NBR_MEAN(NBR_MAX(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.76065,
+        "rmse_te": 0.46132,
+        "r2_te": 0.42142,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18604.0,
+        "wall_ms": 109.15,
+        "exprs": [
+          "TANH(NBR_MAX(x1))",
+          "NBR_MEAN(NBR_MAX(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 1.04405,
+        "rmse_te": 0.63319,
+        "r2_te": -0.09003,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 21892.0,
+        "wall_ms": 82.23,
+        "exprs": [
+          "SQ(P1_5(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 1.04405,
+        "rmse_te": 0.63319,
+        "r2_te": -0.09003,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 45954.0,
+        "wall_ms": 227.45,
+        "exprs": [
+          "SQ(P1_5(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 1.04405,
+        "rmse_te": 0.63319,
+        "r2_te": -0.09003,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 21892.0,
+        "wall_ms": 112.34,
+        "exprs": [
+          "SQ(P1_5(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.44489,
+        "rmse_te": 0.53487,
+        "r2_te": 0.80208,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13824.0,
+        "wall_ms": 74.82,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.44489,
+        "rmse_te": 0.53487,
+        "r2_te": 0.80208,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13184.0,
+        "wall_ms": 93.14,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.05058,
+        "rmse_te": 0.06081,
+        "r2_te": 0.99744,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 17906.0,
+        "wall_ms": 90.97,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.44489,
+        "rmse_te": 0.53487,
+        "r2_te": 0.80208,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 34636.0,
+        "wall_ms": 201.84,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.05058,
+        "rmse_te": 0.06081,
+        "r2_te": 0.99744,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 17906.0,
+        "wall_ms": 111.31,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.4773,
+        "rmse_te": 0.52925,
+        "r2_te": 0.77219,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17008.0,
+        "wall_ms": 64.43,
+        "exprs": [
+          "x1"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.06511,
+        "rmse_te": 0.07219,
+        "r2_te": 0.99576,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16844.0,
+        "wall_ms": 111.04,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(x0))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.06511,
+        "rmse_te": 0.07219,
+        "r2_te": 0.99576,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21358.0,
+        "wall_ms": 88.49,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.19449,
+        "rmse_te": 0.21566,
+        "r2_te": 0.96217,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 44012.0,
+        "wall_ms": 208.08,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(P1_1(x0, x1)))"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.06511,
+        "rmse_te": 0.07219,
+        "r2_te": 0.99576,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21358.0,
+        "wall_ms": 230.95,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 42,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 1.00294,
+        "rmse_te": 3.69157,
+        "r2_te": -0.00588,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16722.0,
+        "wall_ms": 42.96,
+        "exprs": []
+      },
+      {
+        "seed": 42,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 1.00294,
+        "rmse_te": 3.69157,
+        "r2_te": -0.00588,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16722.0,
+        "wall_ms": 57.05,
+        "exprs": []
+      },
+      {
+        "seed": 42,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 1.00294,
+        "rmse_te": 3.69157,
+        "r2_te": -0.00588,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 31302.0,
+        "wall_ms": 101.49,
+        "exprs": []
+      },
+      {
+        "seed": 42,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 1.00294,
+        "rmse_te": 3.69157,
+        "r2_te": -0.00588,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 50296.0,
+        "wall_ms": 183.6,
+        "exprs": []
+      },
+      {
+        "seed": 42,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 1.00294,
+        "rmse_te": 3.69157,
+        "r2_te": -0.00588,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 31302.0,
+        "wall_ms": 105.36,
+        "exprs": []
+      },
+      {
+        "seed": 43,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.87757,
+        "rmse_te": 0.41823,
+        "r2_te": 0.22987,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14328.0,
+        "wall_ms": 64.49,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.87757,
+        "rmse_te": 0.41823,
+        "r2_te": 0.22987,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14328.0,
+        "wall_ms": 98.93,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.244,
+        "rmse_te": 0.11629,
+        "r2_te": 0.94046,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 60976.0,
+        "wall_ms": 184.85,
+        "exprs": [
+          "P2_2(x2, P2_2(x2, P2_2(x2, P2_2(x2, x0))))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 14,
+        "work_units": 1056.0,
+        "wall_ms": 181.66,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 3,
+        "work_units": 1056.0,
+        "wall_ms": 96.43,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.92218,
+        "rmse_te": 0.4335,
+        "r2_te": 0.14958,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13586.0,
+        "wall_ms": 87.11,
+        "exprs": [
+          "ADD(SQ(ADD(x0, x2)), x2)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.92218,
+        "rmse_te": 0.4335,
+        "r2_te": 0.14958,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13586.0,
+        "wall_ms": 75.6,
+        "exprs": [
+          "ADD(SQ(ADD(x0, x2)), x2)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.79395,
+        "rmse_te": 0.37322,
+        "r2_te": 0.36964,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 30874.0,
+        "wall_ms": 157.44,
+        "exprs": [
+          "P1_1(x2, P1_1(x2, P1_1(x2, P1_1(x2, x0))))",
+          "P1_1(x2, P1_1(x2, x0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 14,
+        "work_units": 600.0,
+        "wall_ms": 91.29,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 3,
+        "work_units": 600.0,
+        "wall_ms": 127.89,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.63391,
+        "rmse_te": 1.27257,
+        "r2_te": 0.59816,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17728.0,
+        "wall_ms": 67.26,
+        "exprs": [
+          "x0"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.26125,
+        "rmse_te": 0.52445,
+        "r2_te": 0.93175,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18686.0,
+        "wall_ms": 132.96,
+        "exprs": [
+          "SUB(x0, NBR_MEAN(x0))",
+          "SUB(x0, TANH(NBR_MEAN(x0)))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.10157,
+        "rmse_te": 0.2039,
+        "r2_te": 0.98968,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 20336.0,
+        "wall_ms": 88.79,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(P1_3(x0), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.17764,
+        "rmse_te": 0.35661,
+        "r2_te": 0.96844,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 14,
+        "work_units": 38808.0,
+        "wall_ms": 159.8,
+        "exprs": [
+          "P1_3(P1_3(x0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.10157,
+        "rmse_te": 0.2039,
+        "r2_te": 0.98968,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 20336.0,
+        "wall_ms": 132.32,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(P1_3(x0), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.96228,
+        "rmse_te": 0.66587,
+        "r2_te": 0.07402,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16652.0,
+        "wall_ms": 139.27,
+        "exprs": [
+          "TANH(NBR_MEAN(x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.96228,
+        "rmse_te": 0.66587,
+        "r2_te": 0.07402,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18022.0,
+        "wall_ms": 60.13,
+        "exprs": [
+          "TANH(NBR_MEAN(x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.96228,
+        "rmse_te": 0.66587,
+        "r2_te": 0.07402,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18022.0,
+        "wall_ms": 95.26,
+        "exprs": [
+          "TANH(NBR_MEAN(x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 1.0295,
+        "rmse_te": 0.71238,
+        "r2_te": -0.05987,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 14,
+        "work_units": 57656.0,
+        "wall_ms": 192.81,
+        "exprs": [
+          "ADD(NEG(P2_4(P2_4(x1))), x1)",
+          "ADD(NBR_MEAN(P1_3(P1_3(x1))), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.96228,
+        "rmse_te": 0.66587,
+        "r2_te": 0.07402,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18022.0,
+        "wall_ms": 94.47,
+        "exprs": [
+          "TANH(NBR_MEAN(x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.82953,
+        "rmse_te": 0.51266,
+        "r2_te": 0.31188,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19160.0,
+        "wall_ms": 66.04,
+        "exprs": [
+          "TANH(RELU(TANH(NBR_MAX(x1))))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.55517,
+        "rmse_te": 0.3431,
+        "r2_te": 0.69179,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 20168.0,
+        "wall_ms": 94.98,
+        "exprs": [
+          "RELU(TANH(NBR_MAX(x1)))",
+          "SQ(NBR_MAX(NBR_MAX(RELU(x0))))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.55517,
+        "rmse_te": 0.3431,
+        "r2_te": 0.69179,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 20168.0,
+        "wall_ms": 107.33,
+        "exprs": [
+          "RELU(TANH(NBR_MAX(x1)))",
+          "SQ(NBR_MAX(NBR_MAX(RELU(x0))))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 1.03091,
+        "rmse_te": 0.63711,
+        "r2_te": -0.06278,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 14,
+        "work_units": 67688.0,
+        "wall_ms": 177.14,
+        "exprs": []
+      },
+      {
+        "seed": 43,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.55517,
+        "rmse_te": 0.3431,
+        "r2_te": 0.69179,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 20168.0,
+        "wall_ms": 115.86,
+        "exprs": [
+          "RELU(TANH(NBR_MAX(x1)))",
+          "SQ(NBR_MAX(NBR_MAX(RELU(x0))))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.47236,
+        "rmse_te": 0.52155,
+        "r2_te": 0.77688,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13932.0,
+        "wall_ms": 64.23,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.05392,
+        "rmse_te": 0.05954,
+        "r2_te": 0.99709,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13716.0,
+        "wall_ms": 93.0,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.05392,
+        "rmse_te": 0.05954,
+        "r2_te": 0.99709,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 17702.0,
+        "wall_ms": 123.66,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.88373,
+        "rmse_te": 0.97575,
+        "r2_te": 0.21903,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 14,
+        "work_units": 50174.0,
+        "wall_ms": 198.53,
+        "exprs": [
+          "TANH(MUL(NEG(P1_1(x1, P1_1(x1, x0))), x0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.05392,
+        "rmse_te": 0.05954,
+        "r2_te": 0.99709,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 17702.0,
+        "wall_ms": 112.76,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 0.05872,
+        "rmse_te": 0.07109,
+        "r2_te": 0.99655,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 20712.0,
+        "wall_ms": 73.0,
+        "exprs": [
+          "ADD(SUB(x0, ADD(x1, SUB(ADD(x0, x1), NBR_MEAN(x0)))), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.05872,
+        "rmse_te": 0.07109,
+        "r2_te": 0.99655,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17206.0,
+        "wall_ms": 90.79,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(x0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.05872,
+        "rmse_te": 0.07109,
+        "r2_te": 0.99655,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 23922.0,
+        "wall_ms": 123.67,
+        "exprs": [
+          "ADD(SUB(P1_3(x0), x0), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.19363,
+        "rmse_te": 0.23442,
+        "r2_te": 0.96251,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 14,
+        "work_units": 58294.0,
+        "wall_ms": 236.9,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(P1_1(x0, x2))), x1)",
+          "ADD(NEG(P1_5(x0, P1_5(x0, x2))), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.05872,
+        "rmse_te": 0.07109,
+        "r2_te": 0.99655,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 23922.0,
+        "wall_ms": 116.17,
+        "exprs": [
+          "ADD(SUB(P1_3(x0), x0), x1)"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 1.03984,
+        "rmse_te": 3.37529,
+        "r2_te": -0.08126,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19116.0,
+        "wall_ms": 75.32,
+        "exprs": []
+      },
+      {
+        "seed": 43,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 1.03984,
+        "rmse_te": 3.37529,
+        "r2_te": -0.08126,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19224.0,
+        "wall_ms": 51.7,
+        "exprs": []
+      },
+      {
+        "seed": 43,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 1.03984,
+        "rmse_te": 3.37529,
+        "r2_te": -0.08126,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20700.0,
+        "wall_ms": 112.11,
+        "exprs": []
+      },
+      {
+        "seed": 43,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 1.04919,
+        "rmse_te": 3.40565,
+        "r2_te": -0.1008,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 14,
+        "work_units": 89436.0,
+        "wall_ms": 277.96,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 43,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 1.03984,
+        "rmse_te": 3.37529,
+        "r2_te": -0.08126,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20700.0,
+        "wall_ms": 74.52,
+        "exprs": []
+      },
+      {
+        "seed": 44,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.82875,
+        "rmse_te": 0.40416,
+        "r2_te": 0.31318,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14352.0,
+        "wall_ms": 61.97,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.82875,
+        "rmse_te": 0.40416,
+        "r2_te": 0.31318,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14352.0,
+        "wall_ms": 102.79,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.39102,
+        "rmse_te": 0.19069,
+        "r2_te": 0.8471,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 123152.0,
+        "wall_ms": 290.49,
+        "exprs": [
+          "P2_2(x2, P2_2(x2, P2_2(x2, P2_2(x2, x0))))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 15,
+        "work_units": 1136.0,
+        "wall_ms": 146.2,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 3,
+        "work_units": 1136.0,
+        "wall_ms": 116.75,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.91299,
+        "rmse_te": 0.44043,
+        "r2_te": 0.16644,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14356.0,
+        "wall_ms": 100.21,
+        "exprs": [
+          "ADD(SQ(ADD(x0, x2)), x2)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.91299,
+        "rmse_te": 0.44043,
+        "r2_te": 0.16644,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14356.0,
+        "wall_ms": 104.66,
+        "exprs": [
+          "ADD(SQ(ADD(x0, x2)), x2)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.77412,
+        "rmse_te": 0.37344,
+        "r2_te": 0.40074,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 39930.0,
+        "wall_ms": 197.65,
+        "exprs": [
+          "NBR_MEAN(ADD(NEG(P1_1(x2, P1_1(x2, P1_1(x2, x0)))), x0))",
+          "ADD(SUB(x0, SQ(P1_1(x2, P1_1(x2, P1_1(x2, x0))))), x2)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 15,
+        "work_units": 572.0,
+        "wall_ms": 79.16,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 3,
+        "work_units": 572.0,
+        "wall_ms": 95.69,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.60987,
+        "rmse_te": 1.17768,
+        "r2_te": 0.62806,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16342.0,
+        "wall_ms": 45.35,
+        "exprs": [
+          "x0"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.2596,
+        "rmse_te": 0.5013,
+        "r2_te": 0.93261,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17216.0,
+        "wall_ms": 44.82,
+        "exprs": [
+          "SUB(x0, NBR_MEAN(x0))",
+          "SUB(x0, TANH(NBR_MEAN(x0)))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.0611,
+        "rmse_te": 0.11799,
+        "r2_te": 0.99627,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 21282.0,
+        "wall_ms": 128.19,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(P1_3(P1_3(x0)), ABS(x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.19776,
+        "rmse_te": 0.38187,
+        "r2_te": 0.96089,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 38192.0,
+        "wall_ms": 223.32,
+        "exprs": [
+          "P1_3(P1_3(x0))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0611,
+        "rmse_te": 0.11799,
+        "r2_te": 0.99627,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 21282.0,
+        "wall_ms": 80.36,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(P1_3(P1_3(x0)), ABS(x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.828,
+        "rmse_te": 0.54457,
+        "r2_te": 0.31442,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16870.0,
+        "wall_ms": 76.94,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.828,
+        "rmse_te": 0.54457,
+        "r2_te": 0.31442,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16870.0,
+        "wall_ms": 101.78,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.09642,
+        "rmse_te": 0.06342,
+        "r2_te": 0.9907,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20916.0,
+        "wall_ms": 93.05,
+        "exprs": [
+          "ABS(P1_5(x0))",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.10953,
+        "rmse_te": 0.07204,
+        "r2_te": 0.988,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 37772.0,
+        "wall_ms": 223.97,
+        "exprs": [
+          "P1_5(x0)",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.09642,
+        "rmse_te": 0.06342,
+        "r2_te": 0.9907,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 20916.0,
+        "wall_ms": 65.85,
+        "exprs": [
+          "ABS(P1_5(x0))",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.77218,
+        "rmse_te": 0.47384,
+        "r2_te": 0.40374,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17052.0,
+        "wall_ms": 75.99,
+        "exprs": [
+          "TANH(NBR_MAX(x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.77218,
+        "rmse_te": 0.47384,
+        "r2_te": 0.40374,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17052.0,
+        "wall_ms": 80.0,
+        "exprs": [
+          "TANH(NBR_MAX(x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.63648,
+        "rmse_te": 0.39057,
+        "r2_te": 0.59489,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 23578.0,
+        "wall_ms": 111.69,
+        "exprs": [
+          "TANH(NBR_MAX(x1))",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.96098,
+        "rmse_te": 0.5897,
+        "r2_te": 0.07652,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 56842.0,
+        "wall_ms": 206.5,
+        "exprs": [
+          "ADD(NBR_MAX(P1_3(P1_3(x1))), x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.63648,
+        "rmse_te": 0.39057,
+        "r2_te": 0.59489,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 23578.0,
+        "wall_ms": 138.23,
+        "exprs": [
+          "TANH(NBR_MAX(x1))",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.5192,
+        "rmse_te": 0.51908,
+        "r2_te": 0.73044,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13672.0,
+        "wall_ms": 80.06,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.06093,
+        "rmse_te": 0.06092,
+        "r2_te": 0.99629,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13632.0,
+        "wall_ms": 58.25,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.06093,
+        "rmse_te": 0.06092,
+        "r2_te": 0.99629,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18318.0,
+        "wall_ms": 107.44,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.75221,
+        "rmse_te": 0.75204,
+        "r2_te": 0.43418,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 92874.0,
+        "wall_ms": 258.27,
+        "exprs": [
+          "RELU(P1_3(SQ(P2_2(x2, P2_2(x2, x0)))))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.06093,
+        "rmse_te": 0.06092,
+        "r2_te": 0.99629,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18318.0,
+        "wall_ms": 100.28,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.48347,
+        "rmse_te": 0.5432,
+        "r2_te": 0.76626,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17016.0,
+        "wall_ms": 87.29,
+        "exprs": [
+          "x1"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.06082,
+        "rmse_te": 0.06834,
+        "r2_te": 0.9963,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18466.0,
+        "wall_ms": 55.5,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(x0))"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.06082,
+        "rmse_te": 0.06834,
+        "r2_te": 0.9963,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 22526.0,
+        "wall_ms": 120.01,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.17183,
+        "rmse_te": 0.19306,
+        "r2_te": 0.97047,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 44048.0,
+        "wall_ms": 174.08,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(P1_1(x0, x1)))",
+          "SUB(NBR_MEAN(P1_1(x0, x2)), x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.06082,
+        "rmse_te": 0.06834,
+        "r2_te": 0.9963,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 22526.0,
+        "wall_ms": 94.91,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 44,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 1.01308,
+        "rmse_te": 3.29414,
+        "r2_te": -0.02633,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19782.0,
+        "wall_ms": 68.0,
+        "exprs": []
+      },
+      {
+        "seed": 44,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 1.01308,
+        "rmse_te": 3.29414,
+        "r2_te": -0.02633,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18432.0,
+        "wall_ms": 81.43,
+        "exprs": []
+      },
+      {
+        "seed": 44,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 1.01308,
+        "rmse_te": 3.29414,
+        "r2_te": -0.02633,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 25056.0,
+        "wall_ms": 109.8,
+        "exprs": []
+      },
+      {
+        "seed": 44,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 1.01308,
+        "rmse_te": 3.29414,
+        "r2_te": -0.02633,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 68190.0,
+        "wall_ms": 263.97,
+        "exprs": []
+      },
+      {
+        "seed": 44,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 1.01308,
+        "rmse_te": 3.29414,
+        "r2_te": -0.02633,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 25056.0,
+        "wall_ms": 89.01,
+        "exprs": []
+      },
+      {
+        "seed": 45,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.80146,
+        "rmse_te": 0.38779,
+        "r2_te": 0.35766,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14976.0,
+        "wall_ms": 107.87,
+        "exprs": [
+          "ADD(ADD(x0, x2), x2)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.80146,
+        "rmse_te": 0.38779,
+        "r2_te": 0.35766,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14976.0,
+        "wall_ms": 66.82,
+        "exprs": [
+          "ADD(ADD(x0, x2), x2)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.31312,
+        "rmse_te": 0.1515,
+        "r2_te": 0.90196,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 66096.0,
+        "wall_ms": 183.34,
+        "exprs": [
+          "P2_2(x2, P2_2(x2, P2_2(x2, P2_2(x2, x0))))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 15,
+        "work_units": 1280.0,
+        "wall_ms": 87.67,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 3,
+        "work_units": 1280.0,
+        "wall_ms": 104.75,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.9205,
+        "rmse_te": 0.44629,
+        "r2_te": 0.15268,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14582.0,
+        "wall_ms": 92.4,
+        "exprs": [
+          "ADD(ADD(x0, x2), ADD(ADD(x0, x2), MUL(x0, x2)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.9205,
+        "rmse_te": 0.44629,
+        "r2_te": 0.15268,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14582.0,
+        "wall_ms": 66.66,
+        "exprs": [
+          "ADD(ADD(x0, x2), ADD(ADD(x0, x2), MUL(x0, x2)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.90836,
+        "rmse_te": 0.4404,
+        "r2_te": 0.17488,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 48502.0,
+        "wall_ms": 145.27,
+        "exprs": [
+          "ADD(ABS(P1_1(x2, P1_1(x2, P1_1(x2, P1_1(x2, x0))))), x0)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 15,
+        "work_units": 600.0,
+        "wall_ms": 55.21,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op3; out=R0))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 3,
+        "work_units": 600.0,
+        "wall_ms": 101.55,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op3; out=R0))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.64224,
+        "rmse_te": 1.28855,
+        "r2_te": 0.58753,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16986.0,
+        "wall_ms": 63.17,
+        "exprs": [
+          "ADD(SUB(x1, SUB(NEG(x0), x0)), x0)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.25672,
+        "rmse_te": 0.51508,
+        "r2_te": 0.93409,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18518.0,
+        "wall_ms": 102.38,
+        "exprs": [
+          "SUB(x0, NBR_MEAN(x0))",
+          "SUB(x0, TANH(NBR_MEAN(x0)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.07792,
+        "rmse_te": 0.15633,
+        "r2_te": 0.99393,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21500.0,
+        "wall_ms": 114.67,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "SUB(x0, NEG(RELU(x1)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.19014,
+        "rmse_te": 0.38149,
+        "r2_te": 0.96385,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 38998.0,
+        "wall_ms": 250.22,
+        "exprs": [
+          "P1_3(P1_3(x0))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.07792,
+        "rmse_te": 0.15633,
+        "r2_te": 0.99393,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21500.0,
+        "wall_ms": 98.23,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "SUB(x0, NEG(RELU(x1)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 1.08493,
+        "rmse_te": 0.73622,
+        "r2_te": -0.17708,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17432.0,
+        "wall_ms": 52.74,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 1.08493,
+        "rmse_te": 0.73622,
+        "r2_te": -0.17708,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18880.0,
+        "wall_ms": 88.11,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.12235,
+        "rmse_te": 0.08303,
+        "r2_te": 0.98503,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 24610.0,
+        "wall_ms": 127.37,
+        "exprs": [
+          "NBR_MEAN(x1)",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.12235,
+        "rmse_te": 0.08303,
+        "r2_te": 0.98503,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 38922.0,
+        "wall_ms": 157.91,
+        "exprs": [
+          "NBR_MEAN(x1)",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.12235,
+        "rmse_te": 0.08303,
+        "r2_te": 0.98503,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 24610.0,
+        "wall_ms": 73.68,
+        "exprs": [
+          "NBR_MEAN(x1)",
+          "P1_5(x0)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.79784,
+        "rmse_te": 0.53622,
+        "r2_te": 0.36344,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17992.0,
+        "wall_ms": 88.27,
+        "exprs": [
+          "TANH(RELU(TANH(NBR_MAX(x1))))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.79784,
+        "rmse_te": 0.53622,
+        "r2_te": 0.36344,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17992.0,
+        "wall_ms": 113.89,
+        "exprs": [
+          "TANH(RELU(TANH(NBR_MAX(x1))))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.56969,
+        "rmse_te": 0.38288,
+        "r2_te": 0.67546,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 24032.0,
+        "wall_ms": 85.85,
+        "exprs": [
+          "SUB(x1, SQ(SQ(P1_5(x0))))",
+          "P1_3(NBR_MAX(TANH(x1)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.82053,
+        "rmse_te": 0.55147,
+        "r2_te": 0.32673,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 56158.0,
+        "wall_ms": 220.25,
+        "exprs": [
+          "SQ(SQ(P1_5(x0)))",
+          "ADD(ADD(NBR_MAX(P2_4(P2_4(x1))), x1), x1)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.56969,
+        "rmse_te": 0.38288,
+        "r2_te": 0.67546,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 24032.0,
+        "wall_ms": 141.31,
+        "exprs": [
+          "SUB(x1, SQ(SQ(P1_5(x0))))",
+          "P1_3(NBR_MAX(TANH(x1)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.37653,
+        "rmse_te": 0.42335,
+        "r2_te": 0.85822,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 15460.0,
+        "wall_ms": 83.8,
+        "exprs": [
+          "SQ(x2)",
+          "RELU(SUB(ABS(x2), MASK(x1, x0)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.37077,
+        "rmse_te": 0.41687,
+        "r2_te": 0.86253,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13400.0,
+        "wall_ms": 87.01,
+        "exprs": [
+          "SQ(x2)",
+          "RELU(SUB(ABS(x2), MASK(x1, x0)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.46097,
+        "rmse_te": 0.51829,
+        "r2_te": 0.7875,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18402.0,
+        "wall_ms": 82.87,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.72855,
+        "rmse_te": 0.81913,
+        "r2_te": 0.46922,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 76198.0,
+        "wall_ms": 298.83,
+        "exprs": [
+          "SQ(P1_1(x2, P1_1(x2, x0)))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.46097,
+        "rmse_te": 0.51829,
+        "r2_te": 0.7875,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18402.0,
+        "wall_ms": 128.26,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.51582,
+        "rmse_te": 0.5575,
+        "r2_te": 0.73393,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16914.0,
+        "wall_ms": 87.65,
+        "exprs": [
+          "x1"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.06462,
+        "rmse_te": 0.06984,
+        "r2_te": 0.99582,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16662.0,
+        "wall_ms": 68.35,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(x0))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.12369,
+        "rmse_te": 0.13368,
+        "r2_te": 0.9847,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21924.0,
+        "wall_ms": 117.63,
+        "exprs": [
+          "SUB(x1, TANH(NBR_MEAN(x0)))",
+          "x1"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.12431,
+        "rmse_te": 0.13436,
+        "r2_te": 0.98455,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 44966.0,
+        "wall_ms": 182.11,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(P1_1(x0, x2)))",
+          "SUB(NBR_MEAN(P1_1(x0, x1)), x1)"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.12369,
+        "rmse_te": 0.13368,
+        "r2_te": 0.9847,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21924.0,
+        "wall_ms": 105.12,
+        "exprs": [
+          "SUB(x1, TANH(NBR_MEAN(x0)))",
+          "x1"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 1.0864,
+        "rmse_te": 3.34706,
+        "r2_te": -0.18026,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19350.0,
+        "wall_ms": 42.97,
+        "exprs": []
+      },
+      {
+        "seed": 45,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 1.0864,
+        "rmse_te": 3.34706,
+        "r2_te": -0.18026,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19818.0,
+        "wall_ms": 62.67,
+        "exprs": []
+      },
+      {
+        "seed": 45,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 1.0864,
+        "rmse_te": 3.34706,
+        "r2_te": -0.18026,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 22806.0,
+        "wall_ms": 131.05,
+        "exprs": []
+      },
+      {
+        "seed": 45,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 1.09,
+        "rmse_te": 3.35815,
+        "r2_te": -0.18809,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 15,
+        "work_units": 60878.0,
+        "wall_ms": 196.64,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 45,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 1.0864,
+        "rmse_te": 3.34706,
+        "r2_te": -0.18026,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 22806.0,
+        "wall_ms": 100.51,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.76807,
+        "rmse_te": 0.38302,
+        "r2_te": 0.41007,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14312.0,
+        "wall_ms": 83.41,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.76807,
+        "rmse_te": 0.38302,
+        "r2_te": 0.41007,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 14312.0,
+        "wall_ms": 64.74,
+        "exprs": [
+          "x2"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.28535,
+        "rmse_te": 0.1423,
+        "r2_te": 0.91858,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 102872.0,
+        "wall_ms": 263.16,
+        "exprs": [
+          "P2_2(x2, P2_2(x2, P2_2(x2, P2_2(x2, x0))))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 15,
+        "work_units": 1056.0,
+        "wall_ms": 120.08,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T1_unbounded_11x11_reach",
+        "domain": "discrete_reach",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "FP2_4",
+        "active_dialect_size": 3,
+        "work_units": 1056.0,
+        "wall_ms": 63.68,
+        "exprs": [
+          "FP2_4 (FIXPOINT(P1_1, state=arg1))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.9198,
+        "rmse_te": 0.44463,
+        "r2_te": 0.15398,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 15344.0,
+        "wall_ms": 84.72,
+        "exprs": [
+          "ADD(ADD(x0, x2), x0)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.9198,
+        "rmse_te": 0.44463,
+        "r2_te": 0.15398,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 15344.0,
+        "wall_ms": 67.31,
+        "exprs": [
+          "ADD(ADD(x0, x2), x0)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.80229,
+        "rmse_te": 0.38782,
+        "r2_te": 0.35633,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 2,
+        "work_units": 30834.0,
+        "wall_ms": 120.95,
+        "exprs": [
+          "ADD(SUB(x0, SQ(P1_1(x2, x0))), x2)",
+          "NBR_SUM(ADD(NEG(P1_1(x2, x0)), x0))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 15,
+        "work_units": 600.0,
+        "wall_ms": 99.34,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T2_shifted_27node_parity",
+        "domain": "discrete_memory",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.0,
+        "rmse_te": 0.0,
+        "r2_te": 1.0,
+        "n_selected": 1,
+        "used_v2_prim": "REG2_5",
+        "active_dialect_size": 3,
+        "work_units": 600.0,
+        "wall_ms": 64.88,
+        "exprs": [
+          "REG2_5 (TWOREG[P1_1](0->1:op0; 1->0:op2; out=R0))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.63662,
+        "rmse_te": 1.21363,
+        "r2_te": 0.59472,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17596.0,
+        "wall_ms": 89.66,
+        "exprs": [
+          "ADD(SUB(STEP(x1), NEG(x0)), x0)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.19892,
+        "rmse_te": 0.37921,
+        "r2_te": 0.96043,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16750.0,
+        "wall_ms": 87.44,
+        "exprs": [
+          "SUB(x0, NBR_MEAN(x0))",
+          "NBR_MEAN(SUB(x0, NBR_MEAN(x0)))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.04958,
+        "rmse_te": 0.09451,
+        "r2_te": 0.99754,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 23144.0,
+        "wall_ms": 113.43,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(SQ(RELU(TANH(x1))), x0)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.19898,
+        "rmse_te": 0.37933,
+        "r2_te": 0.96041,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 38524.0,
+        "wall_ms": 175.27,
+        "exprs": [
+          "P1_3(P1_3(x0))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T3_biharmonic_reaction_pde",
+        "domain": "continuous_pde",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.04958,
+        "rmse_te": 0.09451,
+        "r2_te": 0.99754,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 23144.0,
+        "wall_ms": 103.07,
+        "exprs": [
+          "P1_3(P1_3(x0))",
+          "ADD(SQ(RELU(TANH(x1))), x0)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 1.05737,
+        "rmse_te": 0.69656,
+        "r2_te": -0.11804,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17894.0,
+        "wall_ms": 103.61,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 1.05737,
+        "rmse_te": 0.69656,
+        "r2_te": -0.11804,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17894.0,
+        "wall_ms": 79.0,
+        "exprs": [
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.09545,
+        "rmse_te": 0.06288,
+        "r2_te": 0.99089,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 22050.0,
+        "wall_ms": 98.8,
+        "exprs": [
+          "ABS(P1_5(x0))",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.11085,
+        "rmse_te": 0.07302,
+        "r2_te": 0.98771,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 40162.0,
+        "wall_ms": 165.65,
+        "exprs": [
+          "P1_5(x0)",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T4_m4_wall2_non_greedy",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.09545,
+        "rmse_te": 0.06288,
+        "r2_te": 0.99089,
+        "n_selected": 3,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 22050.0,
+        "wall_ms": 95.53,
+        "exprs": [
+          "ABS(P1_5(x0))",
+          "NBR_MEAN(x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 1.0041,
+        "rmse_te": 0.82023,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18300.0,
+        "wall_ms": 83.41,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 1.0041,
+        "rmse_te": 0.82023,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 18300.0,
+        "wall_ms": 96.88,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": false,
+        "nrmse_te": 0.46659,
+        "rmse_te": 0.38115,
+        "r2_te": 0.78229,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 19604.0,
+        "wall_ms": 55.41,
+        "exprs": [
+          "SQ(P1_5(x0))",
+          "TANH(NEG(TANH(NBR_MAX(x1))))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.99171,
+        "rmse_te": 0.8101,
+        "r2_te": 0.01651,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 47368.0,
+        "wall_ms": 211.82,
+        "exprs": [
+          "SQ(ADD(SQ(P1_5(x0)), x1))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T5_morphological_abs_transfer",
+        "domain": "morphological_max",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": false,
+        "nrmse_te": 0.46659,
+        "rmse_te": 0.38115,
+        "r2_te": 0.78229,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 1,
+        "work_units": 19604.0,
+        "wall_ms": 74.87,
+        "exprs": [
+          "SQ(P1_5(x0))",
+          "TANH(NEG(TANH(NBR_MAX(x1))))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.50568,
+        "rmse_te": 0.53423,
+        "r2_te": 0.74429,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 13362.0,
+        "wall_ms": 124.82,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": false,
+        "nrmse_te": 0.50568,
+        "rmse_te": 0.53423,
+        "r2_te": 0.74429,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 12988.0,
+        "wall_ms": 74.69,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.06026,
+        "rmse_te": 0.06367,
+        "r2_te": 0.99637,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18826.0,
+        "wall_ms": 103.01,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": false,
+        "nrmse_te": 0.50568,
+        "rmse_te": 0.53423,
+        "r2_te": 0.74429,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 34184.0,
+        "wall_ms": 167.1,
+        "exprs": [
+          "SQ(x2)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T6_alien_pointwise_bloat_test",
+        "domain": "alien",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.06026,
+        "rmse_te": 0.06367,
+        "r2_te": 0.99637,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 18826.0,
+        "wall_ms": 76.67,
+        "exprs": [
+          "SQ(x2)",
+          "TANH(MUL(x0, x1))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_Greedy",
+        "solved": false,
+        "nrmse_te": 0.44533,
+        "rmse_te": 0.48331,
+        "r2_te": 0.80168,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 17438.0,
+        "wall_ms": 82.68,
+        "exprs": [
+          "x1"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 0.06247,
+        "rmse_te": 0.0678,
+        "r2_te": 0.9961,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 16868.0,
+        "wall_ms": 59.7,
+        "exprs": [
+          "SUB(x1, NBR_MEAN(x0))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 0.06247,
+        "rmse_te": 0.0678,
+        "r2_te": 0.9961,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21764.0,
+        "wall_ms": 97.12,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 0.15751,
+        "rmse_te": 0.17095,
+        "r2_te": 0.97519,
+        "n_selected": 2,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 44048.0,
+        "wall_ms": 210.71,
+        "exprs": [
+          "SUB(NBR_MEAN(P1_1(x0, x2)), x1)",
+          "SUB(x1, NBR_MEAN(P1_1(x0, x1)))"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T7_shallow_counterexample",
+        "domain": "shallow",
+        "is_null": false,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 0.06247,
+        "rmse_te": 0.0678,
+        "r2_te": 0.9961,
+        "n_selected": 1,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 21764.0,
+        "wall_ms": 100.14,
+        "exprs": [
+          "ADD(NEG(NBR_MEAN(x0)), x1)"
+        ]
+      },
+      {
+        "seed": 46,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_Greedy",
+        "solved": true,
+        "nrmse_te": 1.00411,
+        "rmse_te": 3.41677,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19602.0,
+        "wall_ms": 50.95,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Flat_Level0_ResidualBeam",
+        "solved": true,
+        "nrmse_te": 1.00411,
+        "rmse_te": 3.41677,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 0,
+        "work_units": 19602.0,
+        "wall_ms": 79.61,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Fixed_Depth_Lang_NoFixpoint",
+        "solved": true,
+        "nrmse_te": 1.00411,
+        "rmse_te": 3.41677,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 29916.0,
+        "wall_ms": 109.53,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "Unpruned_Bloat_Library",
+        "solved": true,
+        "nrmse_te": 1.00411,
+        "rmse_te": 3.41677,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 15,
+        "work_units": 56042.0,
+        "wall_ms": 173.55,
+        "exprs": []
+      },
+      {
+        "seed": 46,
+        "task": "T8_structured_noise_null",
+        "domain": "null",
+        "is_null": true,
+        "arm": "HASA_LangV2_Full",
+        "solved": true,
+        "nrmse_te": 1.00411,
+        "rmse_te": 3.41677,
+        "r2_te": -0.00823,
+        "n_selected": 0,
+        "used_v2_prim": null,
+        "active_dialect_size": 3,
+        "work_units": 29916.0,
+        "wall_ms": 119.36,
+        "exprs": []
+      }
+    ]
+  },
+  "part2_wall1_wall2_director": {
+    "F_lang_v2": 37502.0,
+    "F_dir_v2": 256953.0,
+    "F_total_v2": 294455.0,
+    "mean_online_work_v2": 21512.0,
+    "solve_rate_all_v2": 0.925,
+    "null_fd_rate_v2": 0.0,
+    "mean_nrmse_non_null_v2": 0.2256,
+    "mean_wall_ms_v2": 99.26,
+    "F_dir_reduction_x": 5.75,
+    "F_total_reduction_x": 6.91,
+    "family_summary_v2": {
+      "M1_deep_recursive_go": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.024,
+        "mean_online_work": 82086.0,
+        "mode_action": "A1_CHANGE_REPRESENTATION"
+      },
+      "M2_memory_even_parity": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.0,
+        "mean_online_work": 11826.0,
+        "mode_action": "A2_INTRODUCE_MEMORY"
+      },
+      "M3_bridge_tie_ambiguous": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.0,
+        "mean_online_work": 3755.2,
+        "mode_action": "A3_ACQUIRE_OBSERVATION"
+      },
+      "M4_alien_max_depth": {
+        "solve_rate": 0.4,
+        "mean_nrmse": 0.4407,
+        "mean_online_work": 6865.2,
+        "mode_action": "A3_ACQUIRE_OBSERVATION"
+      },
+      "M5_hybrid_symbolic_plus_dense": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.1867,
+        "mean_online_work": 45542.4,
+        "mode_action": "A5_RETAIN_NEURAL_RESIDUAL"
+      },
+      "M6_shallow_counterexample": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.0724,
+        "mean_online_work": 6714.0,
+        "mode_action": "A3_ACQUIRE_OBSERVATION"
+      },
+      "M7_rare_localized_motif": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 0.8557,
+        "mean_online_work": 6636.8,
+        "mode_action": "A0_STOP_LEVEL0"
+      },
+      "M8_structured_noise_null": {
+        "solve_rate": 1.0,
+        "mean_nrmse": 1.0112,
+        "mean_online_work": 8670.4,
+        "mode_action": "A2_INTRODUCE_MEMORY"
+      }
+    },
+    "shared_budget_v2": {
+      "300000": {
+        "remaining_after_setup": 5545.0,
+        "tasks_affordable": 0.3,
+        "expected_solved_v2": 0.24
+      },
+      "537600": {
+        "remaining_after_setup": 243145.0,
+        "tasks_affordable": 11.3,
+        "expected_solved_v2": 10.46
+      },
+      "800000": {
+        "remaining_after_setup": 505545.0,
+        "tasks_affordable": 23.5,
+        "expected_solved_v2": 21.74
+      },
+      "1500000": {
+        "remaining_after_setup": 1205545.0,
+        "tasks_affordable": 56.0,
+        "expected_solved_v2": 51.84
+      },
+      "3000000": {
+        "remaining_after_setup": 2705545.0,
+        "tasks_affordable": 125.8,
+        "expected_solved_v2": 116.34
+      }
+    },
+    "prev_77a4da4a_ref": {
+      "prev_F_lang": 556528.0,
+      "prev_F_dir": 1478170.0,
+      "prev_F_total": 2034698.0,
+      "prev_c_online": 27410.1,
+      "prev_solve_rate": 0.925,
+      "prev_M4_solve_rate": 0.4
+    },
+    "rows_v2": [
+      {
+        "seed": 42,
+        "true_family": "M3_bridge_tie_ambiguous",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 3532.0,
+        "wall_ms": 38.92
+      },
+      {
+        "seed": 42,
+        "true_family": "M8_structured_noise_null",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": true,
+        "solved": true,
+        "nrmse_te": 1.00106,
+        "n_selected": 0,
+        "online_work": 4118.0,
+        "wall_ms": 13.03
+      },
+      {
+        "seed": 42,
+        "true_family": "M6_shallow_counterexample",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.07167,
+        "n_selected": 2,
+        "online_work": 4026.0,
+        "wall_ms": 38.96
+      },
+      {
+        "seed": 42,
+        "true_family": "M1_deep_recursive_go",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.00788,
+        "n_selected": 1,
+        "online_work": 82560.0,
+        "wall_ms": 322.72
+      },
+      {
+        "seed": 42,
+        "true_family": "M2_memory_even_parity",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 11906.0,
+        "wall_ms": 161.75
+      },
+      {
+        "seed": 42,
+        "true_family": "M5_hybrid_symbolic_plus_dense",
+        "chosen_action": "A5_RETAIN_NEURAL_RESIDUAL",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.17485,
+        "n_selected": 4,
+        "online_work": 36716.0,
+        "wall_ms": 216.13
+      },
+      {
+        "seed": 42,
+        "true_family": "M4_alien_max_depth",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": false,
+        "nrmse_te": 0.76559,
+        "n_selected": 2,
+        "online_work": 3590.0,
+        "wall_ms": 18.32
+      },
+      {
+        "seed": 42,
+        "true_family": "M7_rare_localized_motif",
+        "chosen_action": "A0_STOP_LEVEL0",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.8741,
+        "n_selected": 1,
+        "online_work": 5320.0,
+        "wall_ms": 17.55
+      },
+      {
+        "seed": 43,
+        "true_family": "M7_rare_localized_motif",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.83655,
+        "n_selected": 1,
+        "online_work": 12004.0,
+        "wall_ms": 47.31
+      },
+      {
+        "seed": 43,
+        "true_family": "M2_memory_even_parity",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 11526.0,
+        "wall_ms": 113.1
+      },
+      {
+        "seed": 43,
+        "true_family": "M4_alien_max_depth",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.10959,
+        "n_selected": 2,
+        "online_work": 3790.0,
+        "wall_ms": 36.4
+      },
+      {
+        "seed": 43,
+        "true_family": "M3_bridge_tie_ambiguous",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 3714.0,
+        "wall_ms": 82.12
+      },
+      {
+        "seed": 43,
+        "true_family": "M8_structured_noise_null",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": true,
+        "solved": true,
+        "nrmse_te": 1.00397,
+        "n_selected": 0,
+        "online_work": 17972.0,
+        "wall_ms": 47.12
+      },
+      {
+        "seed": 43,
+        "true_family": "M5_hybrid_symbolic_plus_dense",
+        "chosen_action": "A5_RETAIN_NEURAL_RESIDUAL",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.1784,
+        "n_selected": 4,
+        "online_work": 54804.0,
+        "wall_ms": 243.26
+      },
+      {
+        "seed": 43,
+        "true_family": "M6_shallow_counterexample",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.07211,
+        "n_selected": 2,
+        "online_work": 3850.0,
+        "wall_ms": 23.2
+      },
+      {
+        "seed": 43,
+        "true_family": "M1_deep_recursive_go",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0075,
+        "n_selected": 1,
+        "online_work": 82142.0,
+        "wall_ms": 286.77
+      },
+      {
+        "seed": 44,
+        "true_family": "M6_shallow_counterexample",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.07352,
+        "n_selected": 2,
+        "online_work": 18422.0,
+        "wall_ms": 122.08
+      },
+      {
+        "seed": 44,
+        "true_family": "M3_bridge_tie_ambiguous",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 3686.0,
+        "wall_ms": 49.91
+      },
+      {
+        "seed": 44,
+        "true_family": "M5_hybrid_symbolic_plus_dense",
+        "chosen_action": "A5_RETAIN_NEURAL_RESIDUAL",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.20471,
+        "n_selected": 4,
+        "online_work": 47132.0,
+        "wall_ms": 210.3
+      },
+      {
+        "seed": 44,
+        "true_family": "M4_alien_max_depth",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.09214,
+        "n_selected": 2,
+        "online_work": 4078.0,
+        "wall_ms": 15.95
+      },
+      {
+        "seed": 44,
+        "true_family": "M1_deep_recursive_go",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.08759,
+        "n_selected": 1,
+        "online_work": 82182.0,
+        "wall_ms": 262.31
+      },
+      {
+        "seed": 44,
+        "true_family": "M2_memory_even_parity",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 11324.0,
+        "wall_ms": 146.36
+      },
+      {
+        "seed": 44,
+        "true_family": "M7_rare_localized_motif",
+        "chosen_action": "A0_STOP_LEVEL0",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.86792,
+        "n_selected": 1,
+        "online_work": 5040.0,
+        "wall_ms": 17.21
+      },
+      {
+        "seed": 44,
+        "true_family": "M8_structured_noise_null",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": true,
+        "solved": true,
+        "nrmse_te": 1.03362,
+        "n_selected": 0,
+        "online_work": 9346.0,
+        "wall_ms": 110.23
+      },
+      {
+        "seed": 45,
+        "true_family": "M7_rare_localized_motif",
+        "chosen_action": "A0_STOP_LEVEL0",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.85331,
+        "n_selected": 1,
+        "online_work": 5552.0,
+        "wall_ms": 55.83
+      },
+      {
+        "seed": 45,
+        "true_family": "M5_hybrid_symbolic_plus_dense",
+        "chosen_action": "A5_RETAIN_NEURAL_RESIDUAL",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.17659,
+        "n_selected": 4,
+        "online_work": 51944.0,
+        "wall_ms": 161.69
+      },
+      {
+        "seed": 45,
+        "true_family": "M8_structured_noise_null",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": true,
+        "solved": true,
+        "nrmse_te": 1.01727,
+        "n_selected": 0,
+        "online_work": 8742.0,
+        "wall_ms": 19.36
+      },
+      {
+        "seed": 45,
+        "true_family": "M1_deep_recursive_go",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.00871,
+        "n_selected": 1,
+        "online_work": 81948.0,
+        "wall_ms": 156.63
+      },
+      {
+        "seed": 45,
+        "true_family": "M4_alien_max_depth",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": false,
+        "nrmse_te": 0.53027,
+        "n_selected": 3,
+        "online_work": 19180.0,
+        "wall_ms": 85.8
+      },
+      {
+        "seed": 45,
+        "true_family": "M2_memory_even_parity",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 12294.0,
+        "wall_ms": 60.95
+      },
+      {
+        "seed": 45,
+        "true_family": "M3_bridge_tie_ambiguous",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 3736.0,
+        "wall_ms": 30.87
+      },
+      {
+        "seed": 45,
+        "true_family": "M6_shallow_counterexample",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.07633,
+        "n_selected": 2,
+        "online_work": 3594.0,
+        "wall_ms": 64.45
+      },
+      {
+        "seed": 46,
+        "true_family": "M1_deep_recursive_go",
+        "chosen_action": "A1_CHANGE_REPRESENTATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.00823,
+        "n_selected": 1,
+        "online_work": 81598.0,
+        "wall_ms": 239.28
+      },
+      {
+        "seed": 46,
+        "true_family": "M7_rare_localized_motif",
+        "chosen_action": "A0_STOP_LEVEL0",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.8466,
+        "n_selected": 1,
+        "online_work": 5268.0,
+        "wall_ms": 28.28
+      },
+      {
+        "seed": 46,
+        "true_family": "M8_structured_noise_null",
+        "chosen_action": "A0_STOP_LEVEL0",
+        "is_null": true,
+        "solved": true,
+        "nrmse_te": 1.00021,
+        "n_selected": 0,
+        "online_work": 3174.0,
+        "wall_ms": 11.35
+      },
+      {
+        "seed": 46,
+        "true_family": "M2_memory_even_parity",
+        "chosen_action": "A2_INTRODUCE_MEMORY",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 12080.0,
+        "wall_ms": 105.38
+      },
+      {
+        "seed": 46,
+        "true_family": "M4_alien_max_depth",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": false,
+        "nrmse_te": 0.70596,
+        "n_selected": 2,
+        "online_work": 3688.0,
+        "wall_ms": 40.21
+      },
+      {
+        "seed": 46,
+        "true_family": "M5_hybrid_symbolic_plus_dense",
+        "chosen_action": "A5_RETAIN_NEURAL_RESIDUAL",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.19894,
+        "n_selected": 4,
+        "online_work": 37116.0,
+        "wall_ms": 136.31
+      },
+      {
+        "seed": 46,
+        "true_family": "M6_shallow_counterexample",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.06817,
+        "n_selected": 2,
+        "online_work": 3678.0,
+        "wall_ms": 33.38
+      },
+      {
+        "seed": 46,
+        "true_family": "M3_bridge_tie_ambiguous",
+        "chosen_action": "A3_ACQUIRE_OBSERVATION",
+        "is_null": false,
+        "solved": true,
+        "nrmse_te": 0.0,
+        "n_selected": 1,
+        "online_work": 4108.0,
+        "wall_ms": 99.67
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+part	arm	solve_rate	null_fd	mean_nrmse	mean_online_work	mean_dialect_size	mean_wall_ms
+Part1_MultiDomain	Flat_Level0_Greedy	0.175	0.0	0.7089	16732.5	0.0	78.96
+Part1_MultiDomain	Flat_Level0_ResidualBeam	0.425	0.0	0.5841	16712.5	0.0	82.45
+Part1_MultiDomain	Fixed_Depth_Lang_NoFixpoint	0.65	0.0	0.3344	31289.1	2.2	124.02
+Part1_MultiDomain	Unpruned_Bloat_Library	0.65	0.4	0.3514	38398.0	14.8	183.59
+Part1_MultiDomain	HASA_LangV2_Full	0.825	0.0	0.1749	16603.8	2.45	106.22
+Part2_OpaqueM1M8	Selective_Surrogate_Director_V2	0.925	0.0	0.2256	21512.0	-	99.26
