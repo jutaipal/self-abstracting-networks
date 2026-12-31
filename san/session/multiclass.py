@@ -12,6 +12,7 @@ import numpy as np
 
 from .engine import SANSession
 from .types import SessionBudget
+from san.core.types import DescriptionLength, Prediction, Rule
 
 
 class MulticlassSAN:
@@ -79,6 +80,42 @@ class MulticlassSAN:
     def predict(self, X: Any) -> np.ndarray:
         probs = self.predict_proba(X)
         return self.classes_[np.argmax(probs, axis=1)]
+
+    def predict_structured(self, X: Any) -> Prediction:
+        """Return a `san.core.Prediction` carrying class labels (`mean`) and class probabilities (`probs`)."""
+        probs = self.predict_proba(X)
+        labels = self.classes_[np.argmax(probs, axis=1)]
+        return Prediction(mean=labels, probs=probs, metadata={"classes": self.classes_.tolist()})
+
+    def get_rules(self) -> List[Rule]:
+        """Return all accepted symbolic rules across all One-vs-Rest class sessions (`san.core.HasRules`)."""
+        rules: List[Rule] = []
+        for cls in self.classes_:
+            for r in self.sessions_[cls].get_rules():
+                rules.append(
+                    Rule(
+                        rule_id=f"class_{cls}__{r.rule_id}",
+                        kind=r.kind,
+                        description=f"[class={cls}] {r.description}",
+                        spec={**dict(r.spec), "class_label": cls.item() if hasattr(cls, "item") else cls},
+                        polarity=r.polarity,
+                        weight=r.weight,
+                        description_length=r.description_length,
+                        provenance=r.provenance,
+                    )
+                )
+        return rules
+
+    def description_length(self, data: Any = None) -> DescriptionLength:
+        """Total Two-Part MDL across all per-class binary sessions (`san.core.HasDescriptionLength`)."""
+        sb = sum(self.sessions_[c].description_length().struct_bits for c in self.classes_)
+        pb = sum(self.sessions_[c].description_length().param_bits for c in self.classes_)
+        nll = None
+        if data is not None and isinstance(data, tuple) and len(data) == 2:
+            Xd, yd = data
+            ev = self.evaluate_test(Xd, yd)
+            nll = float(ev["cross_entropy_bits"]) * max(len(np.asarray(yd).ravel()), 1)
+        return DescriptionLength(struct_bits=float(sb), param_bits=float(pb), data_nll_bits=nll)
 
     def rules_per_class(self) -> Dict[Any, List[str]]:
         return {cls: [sp.feature_id for sp in self.sessions_[cls].active_features] for cls in self.classes_}

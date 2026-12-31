@@ -1,0 +1,59 @@
+name: Build Standalone H-ASA Desktop (Windows & macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - hasa-v1-rc1
+      - h-asa-recursive-director
+    paths:
+      - "san/**"
+      - "apps/hasa_desktop/**"
+      - "tests/test_hasa_desktop_and_api_contracts.py"
+      - ".github/workflows/build-hasa-desktop.yml"
+
+jobs:
+  build-desktop:
+    name: Build & Smoke-Test (${{ matrix.os_label }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            os_label: Windows-x64
+            artifact_glob: "dist/HASA-Desktop-Windows-*.zip"
+          - runner: macos-14
+            os_label: macOS-arm64
+            artifact_glob: "dist/HASA-Desktop-macOS-*.dmg"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal runtime + GUI packaging dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pywebview pyinstaller pytest
+
+      - name: Run SAN API contract & desktop GUI tests
+        env:
+          OMP_NUM_THREADS: "4"
+        run: |
+          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_san_session_and_advisers.py
+
+      - name: Build standalone H-ASA Desktop executable & run binary smoke test
+        run: |
+          python apps/hasa_desktop/build_desktop.py
+
+      - name: Upload standalone ${{ matrix.os_label }} artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HASA-Desktop-${{ matrix.os_label }}
+          path: ${{ matrix.artifact_glob }}
+          if-no-files-found: error

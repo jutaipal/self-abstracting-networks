@@ -29,7 +29,7 @@ from typing import Any
 from . import core, guards
 from .core import SAN_CONTRACT_VERSION
 
-__version__ = "0.1.0"
+__version__ = "1.0.0-rc1"
 _LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "hasa", "itsa", "session", "visionary"}
 
 

@@ -148,6 +148,25 @@ def make_feature_spec(
         sb = _default_struct_bits(kind, idx_t, p) if struct_bits is None else float(struct_bits)
         return FeatureSpec(feature_id=fid, kind=kind, indices=idx_t, params=p, struct_bits=sb, origin=origin)
     idx_t = tuple(idx_list)
+    _unary_kinds = (
+        "linear", "square", "abs", "threshold", "hinge_pos",
+        "log_pos", "inv_pos", "sin", "cos", "hyperbolic_sqrt", "lorentzian", "frac_sawtooth",
+    )
+    _binary_kinds = (
+        "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
+        "ratio_pos", "sin_diff", "cos_diff", "sin_prod", "cos_prod", "xor2",
+        "pos_part_prod", "neg_part_prod", "oblique_cancel", "oblique_cancel_sq",
+    )
+    if kind in _unary_kinds and len(idx_t) != 1:
+        raise ValueError(f"Feature kind={kind!r} requires exactly 1 index, got {idx_t}")
+    if kind in _binary_kinds and len(idx_t) != 2:
+        raise ValueError(f"Feature kind={kind!r} requires exactly 2 indices, got {idx_t}")
+    if kind == "xor3" and len(idx_t) != 3:
+        raise ValueError(f"Feature kind='xor3' requires exactly 3 indices, got {idx_t}")
+    if kind == "xor4" and len(idx_t) != 4:
+        raise ValueError(f"Feature kind='xor4' requires exactly 4 indices, got {idx_t}")
+    if kind == "eki_product" and len(idx_t) < 1:
+        raise ValueError("Feature kind='eki_product' requires at least 1 index")
     if kind == "hinge_pos":
         knot_val = float(p.get("knot", p.get("threshold", 0.0)))
         if not math.isfinite(knot_val):
@@ -561,6 +580,7 @@ class SANSession:
             "enable_prune_replace": False,
             "rich_primitives": False,
             "robust_loss": None,
+            "robust_df": 4.0,
         }
         if self.prior.interaction_order is not None:
             self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
@@ -1541,6 +1561,7 @@ class SANSession:
             "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
             "enable_log_lens", "enable_composition", "enable_periodic",
             "enable_odd_primitives", "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
+            "robust_loss", "robust_df",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -1553,6 +1574,15 @@ class SANSession:
                 v = float(max(1e-6, min(100.0, float(v))))
             elif k == "max_candidates":
                 v = int(max(4, min(500, int(v))))
+            elif k == "robust_loss":
+                if v is not None:
+                    v = str(v).lower()
+                    if v not in ("l2", "student_t", "none"):
+                        raise ValueError(f"robust_loss must be None, 'l2', or 'student_t', got {v!r}")
+                    if v in ("l2", "none"):
+                        v = None
+            elif k == "robust_df":
+                v = float(np.clip(float(v), 1.5, 100.0))
             self.strategy[k] = v
         return dict(self.strategy)
 
@@ -1683,8 +1713,28 @@ class SANSession:
         last_adv_rej = bool(
             self.intervention_log and self.intervention_log[-1].decision in ("rejected_gate", "rejected")
         )
+        # Lightweight strictly train-only heavy-tail summary (for F44 auto-detection; zero val_confirm access!)
+        r_tr_ht = self.y_train - self.predict(self.X_train).mean
+        ht_max_z, ht_kurt, ht_q99_mad = 0.0, 0.0, 0.0
+        for arr_ht in (self.X_train, r_tr_ht[:, None]):
+            a2 = np.atleast_2d(arr_ht)
+            if len(a2) >= 20:
+                med = np.median(a2, axis=0, keepdims=True)
+                mad = np.median(np.abs(a2 - med), axis=0, keepdims=True) * 1.4826
+                valid_m = (mad > 1e-8).ravel()
+                if np.any(valid_m):
+                    z_rob = np.abs(a2[:, valid_m] - med[:, valid_m]) / mad[:, valid_m]
+                    ht_max_z = max(ht_max_z, float(np.max(z_rob)))
+                    ht_q99_mad = max(ht_q99_mad, float(np.max(np.quantile(z_rob, 0.99, axis=0))))
+                    sd_c = np.std(a2[:, valid_m], axis=0, keepdims=True)
+                    valid_s = (sd_c > 1e-8).ravel()
+                    if np.any(valid_s):
+                        sub_s = a2[:, valid_m][:, valid_s]
+                        z_std = (sub_s - np.mean(sub_s, axis=0, keepdims=True)) / sd_c[:, valid_s]
+                        ht_kurt = max(ht_kurt, float(np.max(np.mean(z_std ** 4, axis=0) - 3.0)))
         return {
             "session_id": self.session_id,
+            "task": self.task,
             "status": self.status,
             "round_idx": self.round_idx,
             "n_features": self.n_features,
@@ -1698,6 +1748,9 @@ class SANSession:
             "val_metrics": f45_sc,
             "mdl_splits": screen_only_splits,
             "correlated_pairs": list(self._correlated_pairs_cache),
+            "max_abs_z": round(ht_max_z, 4),
+            "excess_kurtosis": round(ht_kurt, 4),
+            "q99_to_mad_ratio": round(ht_q99_mad, 4),
             "stall_streak": self.stall_streak,
             "stalled": bool(self.stall_streak >= 1),
             "last_advice_rejected": last_adv_rej,

@@ -1404,3 +1404,27 @@ class HASAOrchestrator:
             groups_test=groups_test,
             familiarity_mask_test=familiarity_mask_test,
         )
+
+    def predict(self, X: Any) -> "Prediction":
+        """Pure `san.core.Predictor` interface delegating to the Tier-0 accepted champion."""
+        from san.core.types import Prediction, UncertaintyEstimate
+
+        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        champ = self.gatekeeper.champion_proposal
+        if champ is None or champ.predictor_fn is None:
+            mean = np.full(len(X2), float(np.mean(self.y_train)), dtype=np.float64)
+            sig = np.full(len(X2), max(float(np.std(self.y_train)), 1e-4), dtype=np.float64)
+            return Prediction(mean=mean, uncertainty=UncertaintyEstimate(total_std=sig))
+        mean = _pred_mean(champ.predictor_fn(X2))
+        unc = None
+        if champ.sigma_fn is not None:
+            sig = np.maximum(np.asarray(champ.sigma_fn(X2), dtype=np.float64).ravel(), 1e-4)
+            unc = UncertaintyEstimate(total_std=sig)
+        return Prediction(mean=mean, uncertainty=unc, metadata={"champion_name": champ.name, "role": champ.role})
+
+    def get_rules(self) -> List[Any]:
+        """Return accepted symbolic rules from the inner ASA session when available (`san.core.HasRules`)."""
+        sess = getattr(self.asa_worker, "session", None)
+        if sess is not None and hasattr(sess, "get_rules"):
+            return list(sess.get_rules())
+        return []

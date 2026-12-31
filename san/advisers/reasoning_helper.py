@@ -444,25 +444,30 @@ class ReasoningHelperAdviser:
             _flag("F47", "Active query pool available; select maximum-entropy (~50/50) observations rather than saturated tests.")
 
         # 7b. F44 Heavy-tail / outlier regime detection -> auto-recommend heavy-tail hardening!
+        already_robust = bool(
+            str(strategy.get("robust_loss", "")).lower() == "student_t"
+            or strategy.get("tail_damp_mad") is not None
+        )
         ht_diag: Dict[str, Any] = {"heavy_tail": False}
-        for key in ("X_train", "prior_cloud", "residuals", "pillar_preds"):
-            if context.get(key) is not None:
-                d_ht = detect_heavy_tails(context[key])
-                if d_ht["heavy_tail"]:
-                    ht_diag = {**d_ht, "source": key}
-                    break
-        if not ht_diag["heavy_tail"]:
-            mz_ctx = float(context.get("max_abs_z", 0.0) or 0.0)
-            kt_ctx = float(context.get("excess_kurtosis", 0.0) or 0.0)
-            qm_ctx = float(context.get("q99_to_mad_ratio", 0.0) or 0.0)
-            if mz_ctx > 5.5 or kt_ctx > 6.0 or qm_ctx > 6.0:
-                ht_diag = {
-                    "heavy_tail": True,
-                    "source": "context_stats",
-                    "max_abs_z_rob": mz_ctx,
-                    "max_excess_kurtosis": kt_ctx,
-                    "max_q99_mad": qm_ctx,
-                }
+        if not already_robust:
+            for key in ("X_train", "prior_cloud", "residuals", "pillar_preds"):
+                if context.get(key) is not None:
+                    d_ht = detect_heavy_tails(context[key])
+                    if d_ht["heavy_tail"]:
+                        ht_diag = {**d_ht, "source": key}
+                        break
+            if not ht_diag["heavy_tail"]:
+                mz_ctx = float(context.get("max_abs_z", 0.0) or 0.0)
+                kt_ctx = float(context.get("excess_kurtosis", 0.0) or 0.0)
+                qm_ctx = float(context.get("q99_to_mad_ratio", 0.0) or 0.0)
+                if mz_ctx > 5.5 or kt_ctx > 6.0 or qm_ctx > 6.0:
+                    ht_diag = {
+                        "heavy_tail": True,
+                        "source": "context_stats",
+                        "max_abs_z_rob": mz_ctx,
+                        "max_excess_kurtosis": kt_ctx,
+                        "max_q99_mad": qm_ctx,
+                    }
         if ht_diag.get("heavy_tail"):
             _flag(
                 "F44",
@@ -596,9 +601,11 @@ class ReasoningHelperAdviser:
             )
             category = "request_evidence"
 
-        # Priority 2b — F44 Heavy-tail auto-hardening strategy recommendation
+        # Priority 2b — F44 Heavy-tail auto-hardening strategy recommendation (covers BOTH H-ASA & SANSession!)
         if "F44" in audit.triggered_failure_modes:
             ht_params: Dict[str, Any] = {
+                "robust_loss": "student_t",
+                "robust_df": 5.0,
                 "tail_damp_mad": 4.0,
                 "robust_delta": 1.5,
                 "robust_rank": True,

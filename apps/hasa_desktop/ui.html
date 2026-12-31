@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>H-ASA Desktop — Self-Abstracting Networks</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --panel2: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --err: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0; font-size: 17px; letter-spacing: 0.3px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; background: var(--panel2); color: var(--accent);
+    border: 1px solid var(--border); margin-left: 6px;
+  }
+  .badge.ok { color: var(--ok); border-color: #065f46; }
+  .badge.warn { color: var(--warn); border-color: #78350f; }
+  .badge.err { color: var(--err); border-color: #7f1d1d; }
+  .layout { display: grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 52px); }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border);
+    padding: 16px; overflow-y: auto;
+  }
+  main { padding: 18px 22px; overflow-y: auto; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 16px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  select, input[type="number"], input[type="text"], textarea {
+    width: 100%; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; font-size: 13px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .chk { display: flex; align-items: center; gap: 7px; margin: 6px 0; font-size: 12.5px; color: var(--text); cursor: pointer; }
+  .chk input { width: auto; }
+  button {
+    background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff;
+    border: none; border-radius: 7px; padding: 8px 13px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.9; }
+  button.sec { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+  button.ok { background: #059669; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .tab { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+  .tab.active { background: var(--panel2); color: var(--accent); border-color: var(--border); }
+  .equation {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #020617; border: 1px solid #1e3a8a; color: #7dd3fc;
+    padding: 12px 14px; border-radius: 8px; font-size: 13.5px; overflow-x: auto; white-space: pre-wrap;
+  }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
+  .metric-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+  .metric-box .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .metric-box .v { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .san-svg { width: 100%; max-width: 480px; height: auto; display: block; border-radius: 8px; }
+  #statusBar { font-size: 12px; color: var(--muted); padding: 6px 10px; background: var(--panel2); border-radius: 6px; margin-bottom: 12px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>H-ASA Desktop <span class="badge" id="verBadge">loading...</span> <span class="badge ok" id="computeBadge">Compute: Local</span></h1>
+  </div>
+  <div id="datasetBadges"><span class="badge">No dataset loaded</span></div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h2>0. Compute Target</h2>
+    <select id="computeMode" onchange="toggleComputeInputs()">
+      <option value="local">Local (This Machine)</option>
+      <option value="remote">External Compute Server</option>
+    </select>
+    <div id="remoteBox" class="hidden" style="margin-top:6px;">
+      <label for="remoteUrl">Server URL (or SSH Tunnel)</label>
+      <input type="text" id="remoteUrl" placeholder="http://127.0.0.1:8765" />
+      <label for="remoteToken">Access Token (X-HASA-Token)</label>
+      <input type="text" id="remoteToken" placeholder="paste token from --serve" />
+      <div class="row" style="margin-top:8px;">
+        <button class="ok" onclick="connectRemote()">Connect</button>
+        <button class="sec" onclick="useLocalCompute()">Use Local</button>
+      </div>
+    </div>
+
+    <h2>1. Dataset</h2>
+    <label for="presetSelect">Built-in Benchmark Presets</label>
+    <select id="presetSelect"></select>
+    <div class="row" style="margin-top:8px;">
+      <button onclick="loadPreset()">Load Preset</button>
+    </div>
+
+    <label for="csvFile" style="margin-top:12px;">Or Upload Custom CSV</label>
+    <input type="file" id="csvFile" accept=".csv,text/csv" onchange="uploadCSV(this)" style="color:var(--muted);font-size:12px;" />
+
+    <h2>2. Engine &amp; Strategy</h2>
+    <label for="engineMode">SAN / H-ASA Engine</label>
+    <select id="engineMode">
+      <option value="auto">Auto (SANSession / MulticlassSAN)</option>
+      <option value="san_session">SANSession (Interactive Symbolic)</option>
+      <option value="hasa_orchestrator">HASAOrchestrator (Tier 0–3 + GIGO)</option>
+      <option value="multiclass">MulticlassSAN (One-vs-Rest)</option>
+    </select>
+
+    <div class="row">
+      <div><label>Max Rounds</label><input type="number" id="maxRounds" value="10" min="1" max="40" /></div>
+      <div><label>Interaction Order</label><input type="number" id="interOrder" value="2" min="1" max="3" /></div>
+    </div>
+    <div class="row">
+      <div><label>Kraft alpha</label><input type="number" id="kraftAlpha" value="0.05" step="0.01" min="0.001" max="0.2" /></div>
+      <div>
+        <label>Robust Loss</label>
+        <select id="robustLoss">
+          <option value="">Gaussian L2 (default)</option>
+          <option value="student_t">Student-t Heavy-Tail</option>
+        </select>
+      </div>
+    </div>
+    <label>Target Chart</label>
+    <select id="targetChart">
+      <option value="raw">Raw (linear y)</option>
+      <option value="log">Log (positive y)</option>
+    </select>
+
+    <label class="chk"><input type="checkbox" id="useRH" checked /> ReasoningHelperAdviser (auto F44 heavy-tail)</label>
+    <label class="chk"><input type="checkbox" id="useVis" /> VisionaryAdviser (sparse escape on stall)</label>
+    <label class="chk"><input type="checkbox" id="richPrim" /> Rich primitives (periodic / ratio / log)</label>
+    <label class="chk"><input type="checkbox" id="pruneRep" /> Prune-and-replace simplification</label>
+
+    <div class="row" style="margin-top:12px;">
+      <button onclick="runDiscovery(false)">Run Discovery</button>
+      <button class="sec" onclick="runDiscovery(true)">Step 1 Round</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <button class="sec" onclick="runNullControl()">Permuted-Null Audit</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="statusBar">Ready — load a built-in preset or CSV file to begin.</div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('overview', this)">Rules &amp; Metrics</button>
+      <button class="tab" onclick="showTab('predict', this)">Predict &amp; Checkpoints</button>
+      <button class="tab" onclick="showTab('audit', this)">Interventions &amp; JSON</button>
+    </div>
+
+    <section id="tab-overview">
+      <div class="card">
+        <h2>Discovered Symbolic Law</h2>
+        <div class="equation" id="eqBox">No model fitted yet.</div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+      </div>
+
+      <div class="row" style="align-items:flex-start; flex-wrap:wrap;">
+        <div class="card" style="flex:1.2; min-width:340px;">
+          <h2>Accepted Rules &amp; MDL Bits</h2>
+          <table>
+            <thead><tr><th>Rule</th><th>Kind</th><th>Weight</th><th>Bits</th><th>Origin</th></tr></thead>
+            <tbody id="rulesBody"><tr><td colspan="5" style="color:var(--muted);">None</td></tr></tbody>
+          </table>
+        </div>
+        <div class="card" style="flex:1; min-width:320px;">
+          <h2>Locked Test Diagnostic Plot</h2>
+          <div id="plotArea" style="color:var(--muted);">Run discovery to render parity / score plot.</div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="nullCard">
+        <h2>Permuted-Null GIGO Control</h2>
+        <div id="nullBody"></div>
+      </div>
+    </section>
+
+    <section id="tab-predict" class="hidden">
+      <div class="card">
+        <h2>Interactive Prediction (CSV / Comma-Separated Feature Rows)</h2>
+        <label id="predHint">Enter one row per line matching feature order:</label>
+        <textarea id="predInput" rows="4" class="mono" placeholder="0.5, -1.2, 0.0, ..."></textarea>
+        <div class="row" style="margin-top:8px; max-width:260px;">
+          <button onclick="runPredict()">Predict Rows</button>
+        </div>
+        <pre id="predOut" class="equation" style="margin-top:10px;">—</pre>
+      </div>
+
+      <div class="card">
+        <h2>Reversible Checkpoints &amp; Rollback</h2>
+        <div class="row" style="max-width:460px;">
+          <input type="text" id="ckptLabel" placeholder="checkpoint_label" />
+          <button class="sec" onclick="makeCheckpoint()">Save Checkpoint</button>
+        </div>
+        <div class="row" style="max-width:460px; margin-top:8px;">
+          <select id="ckptSelect"></select>
+          <button class="sec" onclick="doRollback()">Rollback</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="hidden">
+      <div class="card">
+        <h2>Adviser Interventions &amp; Protocol Capabilities</h2>
+        <pre id="auditOut" class="equation" style="max-height:240px; overflow:auto;">—</pre>
+      </div>
+      <div class="card">
+        <h2>Pure-JSON Session Persistence</h2>
+        <div class="row" style="max-width:380px;">
+          <button class="sec" onclick="exportSession()">Export Session JSON</button>
+          <button class="sec" onclick="importSession()">Import Session JSON</button>
+        </div>
+        <textarea id="jsonBox" rows="8" class="mono" style="margin-top:8px;" placeholder="Exported or pasted SANSession JSON..."></textarea>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const TOKEN = "__HASA_TOKEN__";
+let currentFeatures = [];
+
+async function api(path, body = null) {
+  const opts = body === null
+    ? { method: "GET" }
+    : { method: "POST", headers: { "Content-Type": "application/json", "X-HASA-Token": TOKEN }, body: JSON.stringify(body) };
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+function setStatus(msg, isErr = false) {
+  const el = document.getElementById("statusBar");
+  el.textContent = msg;
+  el.style.color = isErr ? "var(--err)" : "var(--text)";
+}
+
+function showTab(name, btn) {
+  ["overview", "predict", "audit"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+  });
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function updateDatasetBadges(ds) {
+  currentFeatures = ds.feature_names || [];
+  document.getElementById("predHint").textContent =
+    "Enter comma-separated rows (" + currentFeatures.length + " features: " + currentFeatures.join(", ") + "):";
+  document.getElementById("predInput").value = currentFeatures.map(() => "0.5").join(", ");
+  const ht = ds.heavy_tail && ds.heavy_tail.heavy_tail;
+  document.getElementById("datasetBadges").innerHTML =
+    `<span class="badge ok">${ds.dataset_name}</span>` +
+    `<span class="badge">${ds.task_type}</span>` +
+    `<span class="badge">n=${ds.n_train}/${ds.n_val}/${ds.n_test}, d=${ds.n_features}</span>` +
+    (ht ? `<span class="badge warn">F44 Heavy Tails (max|z|=${Number(ds.heavy_tail.max_abs_z_rob).toFixed(1)})</span>` : "");
+}
+
+function readConfig() {
+  return {
+    engine_mode: document.getElementById("engineMode").value,
+    max_rounds: parseInt(document.getElementById("maxRounds").value, 10),
+    interaction_order: parseInt(document.getElementById("interOrder").value, 10),
+    kraft_alpha: parseFloat(document.getElementById("kraftAlpha").value),
+    robust_loss: document.getElementById("robustLoss").value || null,
+    target_chart: document.getElementById("targetChart").value,
+    use_reasoning_helper: document.getElementById("useRH").checked,
+    use_visionary: document.getElementById("useVis").checked,
+    rich_primitives: document.getElementById("richPrim").checked,
+    enable_prune_replace: document.getElementById("pruneRep").checked,
+  };
+}
+
+function renderResults(res) {
+  document.getElementById("eqBox").textContent = res.equation || "No active rules.";
+  const tm = res.test_metrics || {};
+  const keys = res.task === "binary"
+    ? ["auroc", "bce_bits", "brier", "accuracy", "q99_err"]
+    : res.task === "multiclass"
+      ? ["accuracy", "macro_f1", "cross_entropy_bits", "total_rules"]
+      : ["r2", "rmse", "nll_bits", "q99_err", "cat_resistance"];
+  const grid = document.getElementById("metricsGrid");
+  grid.innerHTML = keys.filter(k => tm[k] !== undefined).map(k =>
+    `<div class="metric-box"><div class="k">${k}</div><div class="v">${typeof tm[k] === "number" ? tm[k].toFixed(4) : tm[k]}</div></div>`
+  ).join("") +
+    `<div class="metric-box"><div class="k">Wall Time</div><div class="v">${Number(res.wall_seconds || 0).toFixed(2)}s</div></div>` +
+    `<div class="metric-box"><div class="k">Rules</div><div class="v">${(res.rules || []).length}</div></div>`;
+
+  const tbody = document.getElementById("rulesBody");
+  if (!res.rules || res.rules.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No rules accepted (intercept-only model).</td></tr>`;
+  } else {
+    tbody.innerHTML = res.rules.map(r =>
+      `<tr><td class="mono">${r.formula}</td><td>${r.kind}</td><td class="mono">${r.weight}</td><td>${r.struct_bits}</td><td>${r.origin}</td></tr>`
+    ).join("");
+  }
+  document.getElementById("plotArea").innerHTML = res.svg_plot || "<span style='color:var(--muted)'>No plot for this task mode.</span>";
+
+  const ckSel = document.getElementById("ckptSelect");
+  ckSel.innerHTML = (res.checkpoints || []).map(c => `<option value="${c}">${c}</option>`).join("");
+
+  document.getElementById("auditOut").textContent = JSON.stringify({
+    engine_mode: res.engine_mode,
+    strategy: res.strategy,
+    capabilities: res.capabilities,
+    hasa_report: res.hasa_report || null,
+    interventions: res.interventions || [],
+  }, null, 2);
+}
+
+function renderComputeBadge(mode, node, remoteUrl) {
+  const el = document.getElementById("computeBadge");
+  const desc = node ? `${node.os} ${node.arch}, ${node.cpu_count} CPUs${node.gpu ? ", " + node.gpu : ""}` : "";
+  if (mode === "remote") {
+    el.textContent = `Compute: External (${desc || remoteUrl})`;
+    el.className = "badge warn";
+  } else {
+    el.textContent = `Compute: Local (${desc})`;
+    el.className = "badge ok";
+  }
+}
+
+function toggleComputeInputs() {
+  const mode = document.getElementById("computeMode").value;
+  document.getElementById("remoteBox").classList.toggle("hidden", mode !== "remote");
+  if (mode === "local") useLocalCompute();
+}
+
+async function connectRemote() {
+  try {
+    const remote_url = document.getElementById("remoteUrl").value.trim();
+    const remote_token = document.getElementById("remoteToken").value.trim();
+    setStatus("Connecting to external compute " + remote_url + "...");
+    const res = await api("/api/compute_target", { mode: "remote", remote_url, remote_token });
+    renderComputeBadge("remote", res.active_compute_node, res.remote_url);
+    setStatus(res.message + " Reload a preset or CSV to run on the external compute node.");
+  } catch (e) { setStatus("External compute error: " + e.message, true); }
+}
+
+async function useLocalCompute() {
+  try {
+    const res = await api("/api/compute_target", { mode: "local" });
+    document.getElementById("computeMode").value = "local";
+    document.getElementById("remoteBox").classList.add("hidden");
+    renderComputeBadge("local", res.active_compute_node, null);
+    setStatus(res.message);
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function init() {
+  try {
+    const info = await api("/api/info");
+    document.getElementById("verBadge").textContent = `SAN v${info.san_version} / H-ASA v${info.hasa_version}`;
+    renderComputeBadge(info.compute_mode || "local", info.active_compute_node || info.compute_node, info.remote_url);
+    if (info.compute_mode === "remote") {
+      document.getElementById("computeMode").value = "remote";
+      document.getElementById("remoteBox").classList.remove("hidden");
+      document.getElementById("remoteUrl").value = info.remote_url || "";
+    }
+    const sel = document.getElementById("presetSelect");
+    sel.innerHTML = Object.entries(info.presets).map(([id, p]) =>
+      `<option value="${id}">${p.name}</option>`
+    ).join("");
+    await loadPreset();
+  } catch (e) { setStatus("Init failed: " + e.message, true); }
+}
+
+async function loadPreset() {
+  try {
+    const id = document.getElementById("presetSelect").value;
+    setStatus("Loading preset " + id + "...");
+    const ds = await api("/api/preset", { preset_id: id });
+    updateDatasetBadges(ds);
+    document.getElementById("nullCard").classList.add("hidden");
+    setStatus(`Loaded "${ds.dataset_name}" (${ds.task_type}, n_train=${ds.n_train}, d=${ds.n_features}). Click "Run Discovery".`);
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function uploadCSV(input) {
+  if (!input.files || !input.files[0]) return;
+  try {
+    const file = input.files[0];
+    const text = await file.text();
+    const ds = await api("/api/csv", { csv_text: text, dataset_name: file.name });
+    updateDatasetBadges(ds);
+    setStatus(`Loaded CSV "${file.name}" (${ds.task_type}, n_train=${ds.n_train}, d=${ds.n_features}).`);
+  } catch (e) { setStatus("CSV load error: " + e.message, true); }
+}
+
+async function runDiscovery(stepOnly) {
+  try {
+    setStatus(stepOnly ? "Running 1 Kraft-gated round..." : "Running autonomous SAN / H-ASA discovery...");
+    const res = await api(stepOnly ? "/api/step" : "/api/run", { config: readConfig() });
+    renderResults(res);
+    setStatus(`Done (${res.engine_mode}, ${(res.rules || []).length} rules, ${Number(res.wall_seconds).toFixed(2)}s).`);
+  } catch (e) { setStatus("Run error: " + e.message, true); }
+}
+
+async function runNullControl() {
+  try {
+    setStatus("Running matched permuted-null GIGO control...");
+    const res = await api("/api/null_control", { seed: 999 });
+    const card = document.getElementById("nullCard");
+    card.classList.remove("hidden");
+    document.getElementById("nullBody").innerHTML =
+      `<span class="badge ${res.passed ? "ok" : "err"}">${res.passed ? "PASS (0 false discoveries)" : "FAIL (" + res.false_discoveries + " FPs)"}</span> ` +
+      `Task: <b>${res.task}</b>, Candidates tested: <b>${res.candidates_tested ?? "n/a"}</b>`;
+    setStatus("Null control complete: " + res.false_discoveries + " false discoveries.");
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function runPredict() {
+  try {
+    const lines = document.getElementById("predInput").value.trim().split(/\r?\n/).filter(Boolean);
+    const rows = lines.map(l => l.split(",").map(x => parseFloat(x.trim())));
+    const res = await api("/api/predict", { rows });
+    document.getElementById("predOut").textContent = JSON.stringify(res, null, 2);
+    setStatus("Predicted " + rows.length + " row(s).");
+  } catch (e) { setStatus("Predict error: " + e.message, true); }
+}
+
+async function makeCheckpoint() {
+  try {
+    const label = document.getElementById("ckptLabel").value.trim();
+    const res = await api("/api/checkpoint", { label });
+    const ckSel = document.getElementById("ckptSelect");
+    ckSel.innerHTML = res.checkpoints.map(c => `<option value="${c}">${c}</option>`).join("");
+    setStatus("Saved checkpoint: " + res.checkpoint_id);
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function doRollback() {
+  try {
+    const cid = document.getElementById("ckptSelect").value;
+    const res = await api("/api/rollback", { checkpoint_id: cid });
+    renderResults(res);
+    setStatus("Rolled back to checkpoint: " + cid);
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function exportSession() {
+  try {
+    const res = await api("/api/export_session", {});
+    document.getElementById("jsonBox").value = res.session_json;
+    setStatus("Exported pure-JSON session.");
+  } catch (e) { setStatus(e.message, true); }
+}
+
+async function importSession() {
+  try {
+    const txt = document.getElementById("jsonBox").value;
+    const res = await api("/api/import_session", { session_json: txt });
+    renderResults(res);
+    setStatus("Imported session JSON cleanly.");
+  } catch (e) { setStatus(e.message, true); }
+}
+
+init();
+</script>
+</body>
+</html>
