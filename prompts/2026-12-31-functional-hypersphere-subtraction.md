@@ -82,3 +82,12 @@
 > can it be done?
 
 > OK, but can you train on noisy data, use the method and self-abstract to improve? can it be looped that way?
+
+## Follow-up Prompt (Adaptive Random-Noise Primitives)
+
+- **Date:** 2026-12-31
+- **Model / Reasoning Level:** unknown
+- **Research Branch:** `functional-hypersphere-subtraction`
+- **Follow-up Commit:** `d1303302b6b3100bf73eb5ac8d99672ce64a84d4` (`d130330`) — Add adaptive random-noise primitives (`san/fhs/noise_primitives.py`), precision-weighted FHS gradient & candidate operators, `IterativeFHSLoop(noise_primitive="auto")`, Section 6c (`san/fhs/THEORY.md`), `17/17` unit tests, and 5-noise-character + 5-null-control 3-seed benchmark (`benchmarks/functional_hypersphere/run_noise_primitives_experiment.py`, `results/noise_primitives_results.json`).
+
+> OK, can you use different noise primitives and solve (not systematic error per se, as that is signal), just random noise with different characters
