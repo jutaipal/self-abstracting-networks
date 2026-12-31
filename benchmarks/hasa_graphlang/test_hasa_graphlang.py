@@ -29,6 +29,7 @@ from graphlang_runtime import (
     eval_ast_frontier,
     pack_rich_graphs,
 )
+from graphlang_bytecode_vm import compile_frontier_to_vm, execute_vm_gpu
 
 
 def _sample_triangle_graph() -> RichGraph:
@@ -202,3 +203,64 @@ def test_autonomous_anti_unification_extracts_valid_typed_subroutines():
         lib.register(s)
         env = {i: t for i, t in enumerate(s.arg_types)}
         assert typecheck(s.body, lib, env) == s.ret_type
+
+
+def test_floyd_period3_and_neg_cycle_witness_cpu_gpu_vm():
+    assert torch.cuda.is_available()
+    g_neg = RichGraph(
+        n_nodes=5,
+        edges=[(0, 1), (1, 2), (2, 0), (2, 3), (3, 4)],
+        node_states=np.ones(5, dtype=np.int64),
+        seed=0,
+        node_feats=np.ones((5, 1)),
+        edge_feats=np.array([[1.0], [1.0], [-3.0], [2.0], [1.0]]),
+        directed=True,
+    )
+    g_pos = RichGraph(
+        n_nodes=5,
+        edges=[(0, 1), (1, 2), (2, 0), (2, 3), (3, 4)],
+        node_states=np.ones(5, dtype=np.int64),
+        seed=0,
+        node_feats=np.ones((5, 1)),
+        edge_feats=np.array([[1.0], [1.0], [3.0], [2.0], [1.0]]),
+        directed=True,
+    )
+    b = pack_rich_graphs([g_neg, g_pos], (1,))
+    p3 = parse_expr("g_sum(fix(zeros => step_mod3($0)))")
+    p_nc = parse_expr("g_max(neg_cycle_witness(inf_mask(seed), edge_feat(0)))")
+    progs = [p3, p_nc]
+
+    vc, okc, _ = eval_ast_frontier(progs, b, backend="cpu")
+    vg, okg, _ = eval_ast_frontier(progs, b, backend="gpu_fp64")
+    vm = compile_frontier_to_vm(progs)
+    vvm, okvm, _ = execute_vm_gpu(vm, b, dtype=torch.float64)
+
+    # Period-3 oscillation must be rejected across ALL 3 engines!
+    assert (not np.any(okc[:, 0])) and (not np.any(okg[:, 0])) and (not np.any(okvm[:, 0]))
+    # Negative cycle detected on graph 0 (1.0), absent on graph 1 (0.0) across ALL 3 engines!
+    np.testing.assert_allclose(vc[:, 1], [1.0, 0.0], atol=1e-9)
+    np.testing.assert_allclose(vg[:, 1], [1.0, 0.0], atol=1e-9)
+    np.testing.assert_allclose(vvm[:, 1], [1.0, 0.0], atol=1e-9)
+
+
+def test_triple_mod3_wave_and_vm_exact_equivalence():
+    assert torch.cuda.is_available()
+    src = """
+    def hop($0: Node, $1: Node) -> Node { mul(agg_any(src($0)), $1) }
+    def front($0: Node, $1: Node, $2: Node) -> Node { and_not(hop($0, $2), max($0, $1)) }
+    g_sum(t0(fix(triple(seed, zeros, zeros); ones => triple(
+      max(t0($0), front(max(t2($0), front(max(t1($0), front(t0($0), max(t1($0), t2($0)), $1)), max(t0($0), t2($0)), $1)), max(t0($0), max(t1($0), front(t0($0), max(t1($0), t2($0)), $1))), $1)),
+      max(t1($0), front(t0($0), max(t1($0), t2($0)), $1)),
+      max(t2($0), front(max(t1($0), front(t0($0), max(t1($0), t2($0)), $1)), max(t0($0), t2($0)), $1))
+    ))))
+    """
+    lib, prog = parse_program(src)
+    g0 = RichGraph(6, [(0, 1), (1, 2), (0, 2), (2, 3), (3, 4), (4, 5)], np.ones(6, dtype=np.int64), seed=0)
+    # Distances from 0: d(0)=0, d(1)=1, d(2)=1, d(3)=2, d(4)=3, d(5)=4 -> d%3==0 are {0, 4} -> count 2.0!
+    b = pack_rich_graphs([g0], (1,))
+    vc, okc, _ = eval_ast_frontier([prog], b, lib, backend="cpu")
+    vm = compile_frontier_to_vm([prog], lib)
+    vvm, okvm, _ = execute_vm_gpu(vm, b, dtype=torch.float64)
+    assert okc[0, 0] and okvm[0, 0]
+    assert abs(vc[0, 0] - 2.0) < 1e-9
+    np.testing.assert_allclose(vvm, vc, atol=1e-12)

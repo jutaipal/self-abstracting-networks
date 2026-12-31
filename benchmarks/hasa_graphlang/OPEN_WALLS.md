@@ -1,40 +1,31 @@
-# Open Walls, Honest Negative Results & Structural Limits (`hasa-graphlang`)
+# Open Walls, Solved v2 Breakthroughs & Remaining Frontier (`hasa-graphlang`)
 
-Recorded honestly so future iterations can directly target the exact remaining engineering and theoretical bottlenecks.
-
----
-
-## Wall 1: Heterogeneous AST Kernel-Launch Overhead on GPU (`Exp. C`)
-
-- **Measured result:** Grouping arbitrary mixed `GraphLang` ASTs (`Node`, `Edge`, `Pair`, `fix`) into structural templates crosses over from CPU to RTX 3060 GPU past $K = 512$ and reaches `1.26×` GPU32 speedup at $K = 2048$ (`165` structural groups, `3744 ms` vs `4716 ms`, `100%` health parity), compared to `4.83×`–`9.15×` when all $K = 4096$ candidates share a single homogeneous template.
-- **Cause:** Each distinct structural template still dispatches a separate Python-driven PyTorch loop on CUDA; small structural groups ($P < 16$) are kernel-launch bound.
-- **Next step:** Compile the top-level DAG of heterogeneous ASTs into a single fused Triton/CUDA bytecode kernel (or warp-specialized interpreter) so distinct AST bodies execute without per-op Python launch latency.
+Honest record of both the v1 walls solved in v2 (with Lean 4 verification) and the genuine remaining open frontier.
 
 ---
 
-## Wall 2: Closure Granularity in Anti-Unification & 2-Channel Lifting
+## v1 Walls Solved in v2 (Lean 4 Verified + Empirically Tested)
 
-- **Measured result:** Plotkin/canonical anti-unification autonomously extracted `hop`, `min-plus relax`, `wave2`, `chain2`, and `shortest_dist` directly from solved ASTs. Two real structural subtleties emerged during development:
-  1. **Inflationary closure hazard (discovered on `U4`):** When an overly aggressive wrapper filter rejected nested `call` patterns (`hop(hop($0, $1), $2)`), anti-unification fell back to the closed inflationary wrapper `max($0, hop(hop($0, $1), $2))`, which leaked seed `$0` on self-composition and scored `0/5` on 4-hop `U4`. Allowing nested non-trivial `call` compositions restored unclosed `sub_L2_1` and lifted `U4` from `0/5` to `5/5 (0.000 RMSE)`.
-  2. **1-Channel to 2-Channel visited mask (`S1 -> sub_L1_frontier`):** Lifting Go-liberty boundary subtraction `and_not(hop(h, m), h)` into 2-channel `and_not(hop(a, m), max(a, b))` used an explicit idempotent mask-generalization rule (`h -> max(h, b)`).
-- **Next step:** Learn multi-channel visited-mask lifts purely by anti-unifying two distinct solved tasks (1-channel shell + 2-channel shell) without any explicit lift rule.
-
----
-
-## Wall 3: Higher-Order Period-$k$ Oscillations ($k \ge 3$) & Negative Edge Weights
-
-- **Measured result:** `graphlang_runtime.py` detects and rejects `CONVERGED`, `TRUNCATED`, period-2 `OSCILLATED`, and `DIVERGED` fixpoints with `100%` parity across CPU and RTX 3060 (`N2` audit), and Lean 4 certifies `bellman_relax_monotone` for $w \ge 0$.
-- **Limit:** Arbitrary period-$k$ ($k \ge 3$) limit cycles (e.g., 3-state cyclic shift) currently terminate as `TRUNCATED` at `max(n_nodes + 4, 96)` rather than early-aborting as `OSCILLATED`, and negative-weight edge cycles are outside our monotone Tarski lattice proof.
-- **Next step:** Add Floyd tortoise-and-hare cycle detection inside `fix` ($O(1)$ extra memory) to catch arbitrary period-$k$ oscillations early, and certify negative-cycle witnesses directly via Bellman-Ford step $N+1$ change detection.
+1. **Wall 1 (Heterogeneous GPU Kernel-Launch Overhead) → SOLVED via Op-Fused Bytecode VM (`graphlang_bytecode_vm.py` + Lean `compile_exec_equiv`):**
+   - Compiling arbitrary mixed `GraphLang` ASTs into a CSE-deduplicated, level-aligned op-fused GPU register tape eliminated per-template Python loops: on RTX 3060, `v2_VM32` beats CPU starting at **`K = 32` (`1.54×`)** and reaches **`11.23×` vs. CPU and `7.72×` vs. v1 GPU** at `K = 2048` (`593 ms` vs. `6658 ms` CPU / `4580 ms` v1 GPU; FP64 error `≤ 2.8e-13`, `100%` health parity).
+2. **Wall 2 (Hand-Coded 2-Channel Frontier Lift) → SOLVED via Pure CSE Anti-Unification (`graphlang_core.py` + Lean `anti_unify_2ch_frontier_exact`):**
+   - Deleted the explicit `has_boundary_solution` lift rule completely; adding elementary 2-shell task `S7_2shell_bfs_src` allowed repeated-subexpression anti-unification to extract `def sub_L1_3($0, $1, $2) -> Node { and_not(mul(agg_any(src($0)), $1), max($2, $0)) }` purely from solved ASTs (`6/6` L0, `3/3` L1, `4/4` distractors pruned).
+3. **Wall 3 (Period-$k$ Oscillations & Negative Cycles) → SOLVED via Floyd Tortoise-and-Hare & Bellman-Ford Step-$N$ Witness (Lean `floyd_catches_any_period_k` & `negative_cycle_strictly_decreases`):**
+   - `N3` Floyd audit passed `100%` across CPU, v1 GPU64, and v2 VM GPU64 (catching period-2, **period-3 `step_mod3`**, and divergence in $O(1)$ memory), and `U7_negative_cycle_detector` solved `5/5` fresh seeds (`0.000` RMSE).
+4. **Wall 4 (G1 Triangle Counterexample) → SOLVED (`G1_with_triangle_probe`):**
+   - L2 `wave2` achieved `100%` tree solve (`0.000`) AND **`100%` triangle counterexample survival** vs. `0%` survival for L0 scalar 2-hop.
+5. **Wall 5 (Beyond 2-Channel `Pair`) → EXTENDED to 3-Channel `Triple` (Lean `tuple3_wave_inflationary`):**
+   - Solved **`U6_3channel_mod3_distance`** (209 elementary expanded ops!) and **`U8_2seed_voronoi_territory`** to **`100%` (`0.000` RMSE across 5/5 fresh seeds)** vs. `0%` for L0 Flat.
 
 ---
 
-## Wall 4: Tree-Only Observational Equivalence vs. Unseen Triangle Counterexamples (`G1`)
+## Remaining Open Frontier Walls (Honest Next Steps)
 
-- **Measured result:** On purely acyclic tree data (`G1`), 2-hop scalar parity and 2-channel `wave2` are mathematically identical on every tree; unless an odd-cycle probe is admitted into the task's query domain, MDL prefers the simpler scalar rule, which fails an unseen triangle counterexample (directly consistent with `FiniteHASA` Theorem 4).
-
----
-
-## Wall 5: Scaling Beyond 2-Channel `Pair` State to Arbitrary $k$-Tuple / Dynamic Graph Rewriting
-
-- **Scope limit:** `GraphLang` supports `Node`, `Edge`, `Pair` (2-channel coupled state), and `Scalar`. Graph algorithms requiring arbitrary $k$-channel states (e.g., Push-Relabel max-flow with height+excess+residual capacity, or dynamic graph coarsening/rewiring) will require lifting `Pair` to typed `Record`/`Tuple[T...]` fields and adding neural-guided beam search for deep open-ended synthesis.
+1. **Python-Side Bytecode Compilation Overhead at Very Large $K$:**
+   - At $K = 2589$ ASTs, compiling the CSE bytecode graph in Python takes `319 ms` (`40%` of the `793 ms` total VM wall time). Moving the compiler + inner `fix` op dispatch into C++/Rust/Triton would push speedup well past `25×`.
+2. **Arbitrary Dynamic $k$-Channel Records & Graph Rewriting:**
+   - `GraphLang` cleanly supports `Node`, `Edge`, `Pair` (2-ch), `Triple` (3-ch), and `Scalar` on fixed graph topologies. Algorithms that dynamically mutate edges/nodes (e.g., graph coarsening, Push-Relabel residual-edge reversal, or dynamic rewiring) require a typed `Graph -> Graph` morphism primitive.
+3. **Neural-Guided Open-Ended AST Search for Unseen Primitives:**
+   - Our HASA synthesizer performs exact type-driven compositional frontier expansion over the current Crystal Library. For open-ended domains with 20+ primitives and depth > 4 without intermediate curriculum rungs, combining our Op-Fused GPU Bytecode VM with a learned neural policy / Pioneer critic over AST tokens remains an open direction.
+4. **Continuous Real-Valued Chaotic / Quasi-Periodic Orbits:**
+   - Floyd's tortoise-and-hare is exact for discrete/finite-precision periodic orbits of any period $k$; detecting slow chaotic drift or near-unit spectral radius ($\rho \approx 0.999$) before hitting the step cap remains a numerical analysis boundary.

@@ -390,6 +390,31 @@ def _eval_batch_expr_cpu(
         return _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)[0]
     if op == "snd":
         return _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)[1]
+    if op == "triple":
+        return (
+            _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out),
+            _eval_batch_expr_cpu(expr.args[1], batch, slot_vals, P, status_out),
+            _eval_batch_expr_cpu(expr.args[2], batch, slot_vals, P, status_out),
+        )
+    if op == "t0":
+        return _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)[0]
+    if op == "t1":
+        return _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)[1]
+    if op == "t2":
+        return _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)[2]
+
+    if op == "neg_cycle_witness":
+        # Bellman-Ford N-1 relaxations per graph, then step-N strict decrease check (Lean Thm 4A)!
+        d = _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out).copy()
+        w = _eval_batch_expr_cpu(expr.args[1], batch, slot_vals, P, status_out)
+        n_per_node = batch.graph_n_nodes[batch.graph_id][:, None]
+        max_n = int(batch.graph_n_nodes.max()) if G > 0 else 0
+        for t in range(1, max_n):
+            cand = np.minimum(d, _agg_cpu(d[batch.src_idx] + w, batch, "min"))
+            d = np.where(t < n_per_node, cand, d)
+        # Step N check: strict decrease > 1e-5 certifies a reachable negative-weight cycle!
+        cand_n = np.minimum(d, _agg_cpu(d[batch.src_idx] + w, batch, "min"))
+        return ((d - cand_n) > 1e-5).astype(np.float64)
 
     if op in ("abs", "e_abs"):
         return np.abs(_eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out))
@@ -397,6 +422,9 @@ def _eval_batch_expr_cpu(
         return -_eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)
     if op == "gt0":
         return (_eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out) > 0.5).astype(np.float64)
+    if op == "step_mod3":
+        u = _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)
+        return np.mod(np.rint(u) + 1.0, 3.0)
     if op == "inf_mask":
         u = _eval_batch_expr_cpu(expr.args[0], batch, slot_vals, P, status_out)
         return np.where(u > 0.5, 0.0, INF_SENTINEL)
@@ -454,7 +482,7 @@ def _eval_batch_expr_cpu(
         body = expr.args[0]
         state = _eval_batch_expr_cpu(expr.args[1], batch, slot_vals, P, status_out)
         ctxs = [_eval_batch_expr_cpu(c, batch, slot_vals, P, status_out) for c in expr.args[2:]]
-        is_pair = isinstance(state, tuple)
+        is_tup = isinstance(state, tuple)
         gid = batch.graph_id
         ncap = batch.node_step_cap
         gcap = np.maximum(batch.graph_n_nodes + 4, 96)
@@ -462,7 +490,8 @@ def _eval_batch_expr_cpu(
 
         done = np.zeros((G, P), dtype=bool)
         st_code = np.full((G, P), FixStatus.TRUNCATED, dtype=np.int32)
-        prev_state = None
+        # Floyd tortoise-and-hare catches ANY period-k (k >= 2) cycle in O(1) memory (Lean Thm 3B)!
+        tortoise = tuple(c.copy() for c in state) if is_tup else state.copy()
         tol = 1e-7
 
         for t in range(1, max_cap + 1):
@@ -472,41 +501,52 @@ def _eval_batch_expr_cpu(
             cand = _eval_batch_expr_cpu(body, batch, inner, P, status_out)
             active = (t <= ncap[:, None]) & (~done[gid])
 
-            if is_pair:
-                a_next = np.where(active, cand[0], state[0])
-                b_next = np.where(active, cand[1], state[1])
-                nonfin = (~np.isfinite(a_next)) | (~np.isfinite(b_next)) | (np.abs(a_next) > 1e9) | (np.abs(b_next) > 1e9)
-                diff1_v = np.maximum(np.abs(a_next - state[0]), np.abs(b_next - state[1]))
-                if prev_state is not None:
-                    diff2_v = np.maximum(np.abs(a_next - prev_state[0]), np.abs(b_next - prev_state[1]))
-                else:
-                    diff2_v = np.ones_like(diff1_v)
-                next_state = (a_next, b_next)
+            if is_tup:
+                next_state = tuple(np.where(active, cand[i], state[i]) for i in range(len(state)))
+                nonfin = np.zeros_like(active)
+                diff1_v = np.zeros_like(next_state[0])
+                for i in range(len(state)):
+                    nonfin |= (~np.isfinite(next_state[i])) | (np.abs(next_state[i]) > 1e9)
+                    diff1_v = np.maximum(diff1_v, np.abs(next_state[i] - state[i]))
             else:
-                h_next = np.where(active, cand, state)
-                nonfin = (~np.isfinite(h_next)) | (np.abs(h_next) > 1e9)
-                diff1_v = np.abs(h_next - state)
-                diff2_v = np.abs(h_next - prev_state) if prev_state is not None else np.ones_like(diff1_v)
-                next_state = h_next
+                next_state = np.where(active, cand, state)
+                nonfin = (~np.isfinite(next_state)) | (np.abs(next_state) > 1e9)
+                diff1_v = np.abs(next_state - state)
+
+            # Advance Floyd tortoise on every even step (t = 2m -> hare = f^{2m}, tortoise = f^m)
+            if t % 2 == 0:
+                t_in = {0: tortoise}
+                for ci, cv in enumerate(ctxs, start=1):
+                    t_in[ci] = cv
+                t_cand = _eval_batch_expr_cpu(body, batch, t_in, P, status_out)
+                if is_tup:
+                    tortoise = tuple(np.where(active, t_cand[i], tortoise[i]) for i in range(len(tortoise)))
+                    diff_floyd_v = np.zeros_like(next_state[0])
+                    for i in range(len(state)):
+                        diff_floyd_v = np.maximum(diff_floyd_v, np.abs(next_state[i] - tortoise[i]))
+                else:
+                    tortoise = np.where(active, t_cand, tortoise)
+                    diff_floyd_v = np.abs(next_state - tortoise)
+            else:
+                diff_floyd_v = np.ones_like(diff1_v)
 
             g_nonfin = np.zeros((G, P), dtype=bool)
             np.logical_or.at(g_nonfin, gid, nonfin)
             g_diff1 = np.zeros((G, P), dtype=np.float64)
             np.maximum.at(g_diff1, gid, np.where(np.isfinite(diff1_v), diff1_v, 1e12))
-            g_diff2 = np.zeros((G, P), dtype=np.float64)
-            np.maximum.at(g_diff2, gid, np.where(np.isfinite(diff2_v), diff2_v, 1e12))
+            g_floyd = np.zeros((G, P), dtype=np.float64)
+            np.maximum.at(g_floyd, gid, np.where(np.isfinite(diff_floyd_v), diff_floyd_v, 1e12))
 
             within = t <= gcap[:, None]
             newly_div = (~done) & within & g_nonfin
             newly_conv = (~done) & within & (~newly_div) & (g_diff1 < tol)
-            newly_osc = (~done) & within & (~newly_div) & (~newly_conv) & (t >= 3) & (g_diff2 < tol) & (g_diff1 > 1e-3)
+            newly_osc = (~done) & within & (~newly_div) & (~newly_conv) & (t % 2 == 0) & (g_floyd < tol) & (g_diff1 > 1e-3)
 
             st_code = np.where(newly_div, FixStatus.DIVERGED, st_code)
             st_code = np.where(newly_conv, FixStatus.CONVERGED, st_code)
             st_code = np.where(newly_osc, FixStatus.OSCILLATED, st_code)
             done |= newly_div | newly_conv | newly_osc
 
-            prev_state = state
             state = next_state
             if np.all(done | (t >= gcap[:, None])):
                 break
@@ -561,6 +601,29 @@ def _eval_batch_expr_gpu(
         return _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)[0]
     if op == "snd":
         return _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)[1]
+    if op == "triple":
+        return (
+            _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out),
+            _eval_batch_expr_gpu(expr.args[1], gc, batch, slot_vals, P, dtype, status_out),
+            _eval_batch_expr_gpu(expr.args[2], gc, batch, slot_vals, P, dtype, status_out),
+        )
+    if op == "t0":
+        return _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)[0]
+    if op == "t1":
+        return _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)[1]
+    if op == "t2":
+        return _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)[2]
+
+    if op == "neg_cycle_witness":
+        d = _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out).clone()
+        w = _eval_batch_expr_gpu(expr.args[1], gc, batch, slot_vals, P, dtype, status_out)
+        n_per_node = gc["graph_n_nodes"][gc["graph_id"]].to(torch.int64).unsqueeze(1)
+        max_n = int(batch.graph_n_nodes.max()) if G > 0 else 0
+        for t in range(1, max_n):
+            cand = torch.minimum(d, _agg_gpu(d[gc["src_idx"]] + w, gc, batch, "min"))
+            d = torch.where(t < n_per_node, cand, d)
+        cand_n = torch.minimum(d, _agg_gpu(d[gc["src_idx"]] + w, gc, batch, "min"))
+        return ((d - cand_n) > 1e-5).to(dtype)
 
     if op in ("abs", "e_abs"):
         return torch.abs(_eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out))
@@ -568,6 +631,9 @@ def _eval_batch_expr_gpu(
         return -_eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)
     if op == "gt0":
         return (_eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out) > 0.5).to(dtype)
+    if op == "step_mod3":
+        u = _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)
+        return torch.remainder(torch.round(u) + 1.0, 3.0)
     if op == "inf_mask":
         u = _eval_batch_expr_gpu(expr.args[0], gc, batch, slot_vals, P, dtype, status_out)
         return torch.where(u > 0.5, torch.zeros_like(u), torch.full_like(u, INF_SENTINEL))
@@ -625,7 +691,7 @@ def _eval_batch_expr_gpu(
         body = expr.args[0]
         state = _eval_batch_expr_gpu(expr.args[1], gc, batch, slot_vals, P, dtype, status_out)
         ctxs = [_eval_batch_expr_gpu(c, gc, batch, slot_vals, P, dtype, status_out) for c in expr.args[2:]]
-        is_pair = isinstance(state, tuple)
+        is_tup = isinstance(state, tuple)
         gid = gc["graph_id"]
         gid_exp = gid.unsqueeze(1).expand(V, P)
         ncap = gc["node_step_cap"].unsqueeze(1)
@@ -634,7 +700,7 @@ def _eval_batch_expr_gpu(
 
         done = torch.zeros((G, P), dtype=torch.bool, device=dev)
         st_code = torch.full((G, P), int(FixStatus.TRUNCATED), dtype=torch.int32, device=dev)
-        prev_state = None
+        tortoise = tuple(c.clone() for c in state) if is_tup else state.clone()
         tol = 1e-6 if dtype == torch.float32 else 1e-7
 
         for t in range(1, max_cap + 1):
@@ -644,45 +710,55 @@ def _eval_batch_expr_gpu(
             cand = _eval_batch_expr_gpu(body, gc, batch, inner, P, dtype, status_out)
             active = (t <= ncap) & (~done[gid])
 
-            if is_pair:
-                a_next = torch.where(active, cand[0], state[0])
-                b_next = torch.where(active, cand[1], state[1])
-                nonfin = (~torch.isfinite(a_next)) | (~torch.isfinite(b_next)) | (torch.abs(a_next) > 1e9) | (torch.abs(b_next) > 1e9)
-                diff1_v = torch.maximum(torch.abs(a_next - state[0]), torch.abs(b_next - state[1]))
-                if prev_state is not None:
-                    diff2_v = torch.maximum(torch.abs(a_next - prev_state[0]), torch.abs(b_next - prev_state[1]))
-                else:
-                    diff2_v = torch.ones_like(diff1_v)
-                next_state = (a_next, b_next)
+            if is_tup:
+                next_state = tuple(torch.where(active, cand[i], state[i]) for i in range(len(state)))
+                nonfin = torch.zeros_like(active)
+                diff1_v = torch.zeros_like(next_state[0])
+                for i in range(len(state)):
+                    nonfin = nonfin | (~torch.isfinite(next_state[i])) | (torch.abs(next_state[i]) > 1e9)
+                    diff1_v = torch.maximum(diff1_v, torch.abs(next_state[i] - state[i]))
             else:
-                h_next = torch.where(active, cand, state)
-                nonfin = (~torch.isfinite(h_next)) | (torch.abs(h_next) > 1e9)
-                diff1_v = torch.abs(h_next - state)
-                diff2_v = torch.abs(h_next - prev_state) if prev_state is not None else torch.ones_like(diff1_v)
-                next_state = h_next
+                next_state = torch.where(active, cand, state)
+                nonfin = (~torch.isfinite(next_state)) | (torch.abs(next_state) > 1e9)
+                diff1_v = torch.abs(next_state - state)
+
+            if t % 2 == 0:
+                t_in = {0: tortoise}
+                for ci, cv in enumerate(ctxs, start=1):
+                    t_in[ci] = cv
+                t_cand = _eval_batch_expr_gpu(body, gc, batch, t_in, P, dtype, status_out)
+                if is_tup:
+                    tortoise = tuple(torch.where(active, t_cand[i], tortoise[i]) for i in range(len(tortoise)))
+                    diff_floyd_v = torch.zeros_like(next_state[0])
+                    for i in range(len(state)):
+                        diff_floyd_v = torch.maximum(diff_floyd_v, torch.abs(next_state[i] - tortoise[i]))
+                else:
+                    tortoise = torch.where(active, t_cand, tortoise)
+                    diff_floyd_v = torch.abs(next_state - tortoise)
+            else:
+                diff_floyd_v = torch.ones_like(diff1_v)
 
             g_nonfin_f = torch.zeros((G, P), dtype=dtype, device=dev)
             g_nonfin_f.scatter_reduce_(0, gid_exp, nonfin.to(dtype), reduce="amax", include_self=True)
             g_nonfin = g_nonfin_f > 0.5
 
             safe_d1 = torch.where(torch.isfinite(diff1_v), diff1_v, torch.full_like(diff1_v, 1e12))
-            safe_d2 = torch.where(torch.isfinite(diff2_v), diff2_v, torch.full_like(diff2_v, 1e12))
+            safe_df = torch.where(torch.isfinite(diff_floyd_v), diff_floyd_v, torch.full_like(diff_floyd_v, 1e12))
             g_diff1 = torch.zeros((G, P), dtype=dtype, device=dev)
             g_diff1.scatter_reduce_(0, gid_exp, safe_d1, reduce="amax", include_self=True)
-            g_diff2 = torch.zeros((G, P), dtype=dtype, device=dev)
-            g_diff2.scatter_reduce_(0, gid_exp, safe_d2, reduce="amax", include_self=True)
+            g_floyd = torch.zeros((G, P), dtype=dtype, device=dev)
+            g_floyd.scatter_reduce_(0, gid_exp, safe_df, reduce="amax", include_self=True)
 
             within = t <= gcap
             newly_div = (~done) & within & g_nonfin
             newly_conv = (~done) & within & (~newly_div) & (g_diff1 < tol)
-            newly_osc = (~done) & within & (~newly_div) & (~newly_conv) & (t >= 3) & (g_diff2 < tol) & (g_diff1 > 1e-3)
+            newly_osc = (~done) & within & (~newly_div) & (~newly_conv) & (t % 2 == 0) & (g_floyd < tol) & (g_diff1 > 1e-3)
 
             st_code = torch.where(newly_div, torch.full_like(st_code, int(FixStatus.DIVERGED)), st_code)
             st_code = torch.where(newly_conv, torch.full_like(st_code, int(FixStatus.CONVERGED)), st_code)
             st_code = torch.where(newly_osc, torch.full_like(st_code, int(FixStatus.OSCILLATED)), st_code)
             done = done | newly_div | newly_conv | newly_osc
 
-            prev_state = state
             state = next_state
             if bool(torch.all(done | (t >= gcap))):
                 break

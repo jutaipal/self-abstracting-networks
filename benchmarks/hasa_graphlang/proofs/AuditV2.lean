@@ -1,0 +1,13 @@
+import GraphLangV2Theorems
+
+#print axioms HASAGraphLangV2.evalS_subst0
+#print axioms HASAGraphLangV2.eval_expandTop_exact
+#print axioms HASAGraphLangV2.inflationary_closure_leaks_shortcut
+#print axioms HASAGraphLangV2.unclosed_composition_blocks_shortcut
+#print axioms HASAGraphLangV2.floyd_catches_any_period_k
+#print axioms HASAGraphLangV2.negative_cycle_strictly_decreases
+#print axioms HASAGraphLangV2.nonneg_edge_preserves_zero_floor
+#print axioms HASAGraphLangV2.idempotent_zero_lift
+#print axioms HASAGraphLangV2.anti_unify_2ch_frontier_exact
+#print axioms HASAGraphLangV2.compile_exec_equiv
+#print axioms HASAGraphLangV2.tuple3_wave_inflationary

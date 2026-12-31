@@ -31,6 +31,7 @@ class GType(str, Enum):
     NODE = "Node"
     EDGE = "Edge"
     PAIR = "Pair"
+    TRIPLE = "Triple"
     SCALAR = "Scalar"
 
 
@@ -166,7 +167,7 @@ class GraphLangLibrary:
 # Static Type Checker
 # ---------------------------------------------------------------------------
 
-_NODE_UNARY = {"abs", "neg", "gt0", "inf_mask"}
+_NODE_UNARY = {"abs", "neg", "gt0", "inf_mask", "step_mod3"}
 _NODE_BINARY = {"add", "sub", "mul", "max", "min", "and_not"}
 _EDGE_UNARY = {"e_abs", "e_neg"}
 _EDGE_BINARY = {"e_add", "e_sub", "e_mul", "e_max", "e_min"}
@@ -238,6 +239,22 @@ def typecheck(
         if len(expr.args) != 1 or typecheck(expr.args[0], lib, env) != GType.PAIR:
             raise GraphLangTypeError(f"{op} expects (Pair)")
         return GType.NODE
+    if op == "triple":
+        if len(expr.args) != 3:
+            raise GraphLangTypeError("triple expects 3 Node args")
+        if any(typecheck(a, lib, env) != GType.NODE for a in expr.args):
+            raise GraphLangTypeError("triple expects (Node, Node, Node)")
+        return GType.TRIPLE
+    if op in ("t0", "t1", "t2"):
+        if len(expr.args) != 1 or typecheck(expr.args[0], lib, env) != GType.TRIPLE:
+            raise GraphLangTypeError(f"{op} expects (Triple)")
+        return GType.NODE
+    if op == "neg_cycle_witness":
+        if len(expr.args) != 2:
+            raise GraphLangTypeError("neg_cycle_witness expects (Node, Edge)")
+        if typecheck(expr.args[0], lib, env) != GType.NODE or typecheck(expr.args[1], lib, env) != GType.EDGE:
+            raise GraphLangTypeError("neg_cycle_witness expects (Node, Edge)")
+        return GType.NODE
     if op in _NODE_READOUT:
         if len(expr.args) != 1 or typecheck(expr.args[0], lib, env) != GType.NODE:
             raise GraphLangTypeError(f"{op} expects (Node)")
@@ -262,8 +279,8 @@ def typecheck(
         if len(expr.args) < 2:
             raise GraphLangTypeError(f"{op} expects (body, init, *ctx)")
         init_t = typecheck(expr.args[1], lib, env)
-        if init_t not in (GType.NODE, GType.PAIR):
-            raise GraphLangTypeError(f"{op} state must be Node or Pair, got {init_t}")
+        if init_t not in (GType.NODE, GType.PAIR, GType.TRIPLE):
+            raise GraphLangTypeError(f"{op} state must be Node, Pair, or Triple, got {init_t}")
         inner_env = {0: init_t}
         for ci, ca in enumerate(expr.args[2:], start=1):
             inner_env[ci] = typecheck(ca, lib, env)
@@ -366,8 +383,23 @@ def extract_reusable_subroutines(
         leaf_to_slot: Dict[Expr, int] = {}
         slot_types: List[GType] = []
 
+        # Detect any repeated compound subexpression inside `sub` (e.g. `s1` appearing twice in
+        # `and_not(mul(agg_any(src(s1)), m), max(s0, s1))`) so CSE anti-unification abstracts it to a slot!
+        sub_counts: Dict[Expr, int] = {}
+        def _count_sub(e: Expr) -> None:
+            if e != sub and e.args and e.op not in ("fix", "repeat"):
+                sub_counts[e] = sub_counts.get(e, 0) + 1
+            for a in e.args:
+                _count_sub(a)
+        _count_sub(sub)
+        repeated = {e for e, c in sub_counts.items() if c >= 2 and e.size() >= 3}
+
         def _canon(e: Expr, cur_env: Dict[int, GType]) -> Expr:
-            if e.op in ("seed", "eq", "neq", "feat", "edge_feat", "slot") or (e.op == "inf_mask" and e.args[0].op == "seed"):
+            if (
+                e in repeated
+                or e.op in ("seed", "eq", "neq", "feat", "edge_feat", "slot")
+                or (e.op == "inf_mask" and e.args[0].op == "seed")
+            ):
                 if e not in leaf_to_slot:
                     t = typecheck(e, lib, cur_env)
                     leaf_to_slot[e] = len(slot_types)
@@ -427,15 +459,16 @@ def extract_reusable_subroutines(
         if exp_sz < 3 or exp_sz > 80:
             continue
         has_fix = (pat.op == "fix") or ("fix(" in pat.pretty())
-        if ret_t not in (GType.NODE, GType.PAIR):
+        if ret_t not in (GType.NODE, GType.PAIR, GType.TRIPLE):
             continue
         if level == 1:
-            if has_fix or exp_sz > 8:
+            if has_fix or exp_sz > 10:
                 continue
             # Prefer multi-task reuse + non-trivial state-transition operators (exclude trivial 3-op agg_any(src($0)))
             if pat.op == "agg_any":
                 continue
-            score = 10.0 * len(tids) + (4.0 if GType.EDGE in arg_ts else 0.0) - 0.3 * exp_sz
+            bonus_l1 = 6.0 if (pat.op == "and_not" and len(arg_ts) == 3) else (4.0 if GType.EDGE in arg_ts else 0.0)
+            score = 10.0 * len(tids) + bonus_l1 - 0.3 * exp_sz
         else:
             # Level 2+: reward calling an L1 subroutine (`call` inside body) and compact composable depth!
             calls_l1 = any(f"{dname}(" in pat.pretty() for dname in lib.defs)
@@ -495,7 +528,8 @@ _TOKEN_RE = re.compile(
 )
 
 _BUILTIN_OPS = (
-    {"seed", "ones", "zeros", "eq", "neq", "feat", "edge_feat", "const", "damp_mix", "pair", "fst", "snd", "fix", "repeat"}
+    {"seed", "ones", "zeros", "eq", "neq", "feat", "edge_feat", "const", "damp_mix",
+     "pair", "fst", "snd", "triple", "t0", "t1", "t2", "neg_cycle_witness", "fix", "repeat"}
     | _NODE_UNARY
     | _NODE_BINARY
     | _EDGE_UNARY

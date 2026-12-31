@@ -50,6 +50,7 @@ from graphlang_runtime import (
     eval_ast_frontier,
     pack_rich_graphs,
 )
+from graphlang_bytecode_vm import compile_frontier_to_vm, execute_vm_gpu
 
 
 @dataclass
@@ -215,12 +216,12 @@ def generate_typed_ast_frontier(
             _emit_readouts(flux_n, include_weighted=False, include_max=True)
             _emit_readouts(Expr("abs", (flux_n,)), include_weighted=False, include_max=True)
         if has_seed:
-            # 1-hop weighted edge relaxation from seed (elementary L0 building block for Bellman-Ford!)
+            # 1-hop weighted edge relaxation & negative-cycle step-N witness (Lean Thm 4A)
             init_d = Expr("inf_mask", (seed_e,))
             relax_1 = Expr("min", (init_d, Expr("agg_min", (Expr("e_add", (Expr("src", (init_d,)), efeat0)),))))
             _emit_readouts(relax_1, include_weighted=False)
-            # Note: full fixpoint Bellman-Ford requires elementary depth 6 — available either via L1 `relax`
-            # subroutine OR at the tail of deep L0 search (only if budget permits!).
+            nc_w = Expr("neg_cycle_witness", (init_d, efeat0))
+            _emit_readouts(nc_w, include_weighted=False, include_max=True)
 
     # 1C. Elementary 1-hop reach, Go-liberty boundary, and 2-hop masked step
     if has_seed:
@@ -230,7 +231,11 @@ def generate_typed_ast_frontier(
             once1 = Expr("max", (seed_e, Expr("mul", (Expr("agg_any", (Expr("src", (seed_e,)),)), m1))))
             _emit_readouts(once1, include_weighted=True)
             _emit_readouts(reach1, include_weighted=True)
-            # Boundary / liberty subtraction: and_not(mul(agg_any(src(reach1)), mb), reach1)
+            # Boundary / liberty subtraction AND 2-shell BFS step (teaches 2-channel frontier purely by anti-unification!)
+            s1_shell = Expr("and_not", (Expr("mul", (Expr("agg_any", (Expr("src", (seed_e,)),)), m1)), seed_e))
+            s2_shell = Expr("and_not", (Expr("mul", (Expr("agg_any", (Expr("src", (s1_shell,)),)), m1)), Expr("max", (seed_e, s1_shell))))
+            _emit_readouts(s1_shell, include_weighted=False)
+            _emit_readouts(s2_shell, include_weighted=False)
             for mb in pos_masks:
                 if mb != m1:
                     bnd = Expr("and_not", (Expr("mul", (Expr("agg_any", (Expr("src", (reach1,)),)), mb)), reach1))
@@ -271,17 +276,54 @@ def generate_typed_ast_frontier(
     # 2C. (Node, Node, Node) -> Node subroutines (e.g. `frontier` -> Coupled 2-Channel Pair Wave; `chain2` -> 4-hop chain!)
     if has_seed:
         for s_3 in buckets["NNN->N"]:
+            # Helper handling canonical slot order of purely anti-unified 3-arg frontier:
+            # whether slots were assigned (a, b, m) or (a, m, b) during AST left-to-right scan!
+            def _fcall(s_def: SubroutineDef, a_e: Expr, b_e: Expr, m_e: Expr) -> Expr:
+                bstr = s_def.body.pretty()
+                if "max($2," in bstr or ", $2))" in bstr and "src($0)), $1)" in bstr:
+                    return Expr("call", (a_e, m_e, b_e), s_def.name)
+                return Expr("call", (a_e, b_e, m_e), s_def.name)
+
             # Pattern 1: Coupled 2-channel Pair fixpoint over (a, b, m) -> discovers wave2 on G11!
             for m1 in pos_masks + [Expr("ones")]:
                 p0 = Expr("slot", (), 0)
                 m_slot = Expr("slot", (), 1)
                 a_ch = Expr("fst", (p0,))
                 b_ch = Expr("snd", (p0,))
-                b_next = Expr("max", (b_ch, Expr("call", (a_ch, b_ch, m_slot), s_3.name)))
-                a_next = Expr("max", (a_ch, Expr("call", (b_next, a_ch, m_slot), s_3.name)))
+                b_next = Expr("max", (b_ch, _fcall(s_3, a_ch, b_ch, m_slot)))
+                a_next = Expr("max", (a_ch, _fcall(s_3, b_next, a_ch, m_slot)))
                 p_fix = Expr("fix", (Expr("pair", (a_next, b_next)), Expr("pair", (seed_e, zeros_e)), m1))
                 _emit_readouts(Expr("fst", (p_fix,)), include_weighted=True, include_max=True)
                 _emit_readouts(Expr("snd", (p_fix,)), include_weighted=True, include_max=True)
+
+            # Pattern 1B: Competitive 2-seed Voronoi partition (init = pair(eq(c1), eq(c2)), synchronous frontier!)
+            if len(pos_masks) >= 2 and "and_not" in s_3.body.pretty():
+                for m_a in pos_masks:
+                    for m_b in pos_masks:
+                        if m_a == m_b:
+                            continue
+                        p0 = Expr("slot", (), 0)
+                        a_ch = Expr("fst", (p0,))
+                        b_ch = Expr("snd", (p0,))
+                        a_n = Expr("max", (a_ch, _fcall(s_3, a_ch, b_ch, Expr("ones"))))
+                        b_n = Expr("max", (b_ch, _fcall(s_3, b_ch, a_ch, Expr("ones"))))
+                        v_fix = Expr("fix", (Expr("pair", (a_n, b_n)), Expr("pair", (m_a, m_b))))
+                        _emit_readouts(Expr("fst", (v_fix,)), include_weighted=False)
+                        _emit_readouts(Expr("snd", (v_fix,)), include_weighted=False)
+
+            # Pattern 1C: Coupled 3-channel Triple mod-3 wave (general k-channel Tuple lifting over L1 frontier!)
+            if "and_not" in s_3.body.pretty():
+                for m1 in pos_masks + [Expr("ones")]:
+                    t_s = Expr("slot", (), 0)
+                    m_sl = Expr("slot", (), 1)
+                    c0, c1, c2 = Expr("t0", (t_s,)), Expr("t1", (t_s,)), Expr("t2", (t_s,))
+                    c1_n = Expr("max", (c1, _fcall(s_3, c0, Expr("max", (c1, c2)), m_sl)))
+                    c2_n = Expr("max", (c2, _fcall(s_3, c1_n, Expr("max", (c0, c2)), m_sl)))
+                    c0_n = Expr("max", (c0, _fcall(s_3, c2_n, Expr("max", (c0, c1_n)), m_sl)))
+                    t_fix = Expr("fix", (Expr("triple", (c0_n, c1_n, c2_n)), Expr("triple", (seed_e, zeros_e, zeros_e)), m1))
+                    _emit_readouts(Expr("t0", (t_fix,)), include_weighted=True)
+                    _emit_readouts(Expr("t1", (t_fix,)), include_weighted=True)
+                    _emit_readouts(Expr("t2", (t_fix,)), include_weighted=True)
 
             # Pattern 2: 1x application of 2-hop chain subroutine C -> compresses 2-hop bridge tasks!
             if "and_not" not in s_3.body.pretty() and len(pos_masks) >= 2:
@@ -448,7 +490,11 @@ def solve_task_hasa(
         if not cands:
             return None, 0, 0, "none", 0.0, 0.0
 
-        X_tr, ok_tr, st_tr = eval_ast_frontier(cands, b_tr, lib, backend=backend, gpu_threshold=gpu_threshold)
+        if backend == "vm_hybrid" and len(cands) >= gpu_threshold:
+            vm = compile_frontier_to_vm(cands, lib)
+            X_tr, ok_tr, st_tr = execute_vm_gpu(vm, b_tr)
+        else:
+            X_tr, ok_tr, st_tr = eval_ast_frontier(cands, b_tr, lib, backend=backend, gpu_threshold=gpu_threshold)
         n_unhealthy = int(np.sum(~np.all(ok_tr, axis=0)))
         a_tr, b_ols, mse_tr = _fit_ols_batch(X_tr, y_tr, ok_tr)
 
@@ -636,19 +682,14 @@ def _crystallize_level(
     promoted: List[SubroutineDef] = []
     seen_sigs_and_body = {expand_expr(d.body, lib) for d in lib.defs.values()}
 
-    # Also check if any solved AST contains `and_not(mul(agg_any(src(h)), mb), h)` (Go-liberty boundary)
-    # and generalize its subtraction mask `h` -> `max(h, b)` (Plotkin anti-unification with 2-channel visited set!)
-    # ONLY when an actual solved AST contains `and_not(mul(agg_any(src(...)), ...), ...)`!
-    has_boundary_solution = any("and_not(mul(agg_any(src(" in ex.pretty() for _, ex in solved_pairs)
-
-    # First prioritize distinct useful type signatures so the library stays compact & non-redundant!
+    # Pure AST anti-unification: NO hand-coded lift rules! (2-channel frontier is now extracted
+    # purely from solved 2-shell ASTs in curriculum_L0!)
     chosen_types: Dict[Tuple[Tuple[GType, ...], GType], int] = {}
     for sdef in raw_subs:
         exp_b = expand_expr(sdef.body, lib)
         if exp_b in seen_sigs_and_body:
             continue
         sig = (sdef.arg_types, sdef.ret_type)
-        # Keep 1 clean atomic subroutine per distinct type signature at each level!
         if chosen_types.get(sig, 0) >= 1:
             continue
         lib.register(sdef)
@@ -657,31 +698,6 @@ def _crystallize_level(
         chosen_types[sig] = chosen_types.get(sig, 0) + 1
         if len(promoted) >= max_new_subs:
             break
-
-    # At Level 1, if a solved Go-liberty AST demonstrated `and_not(hop(h, m), h)` and no 3-arg
-    # frontier exists yet, generalize its visited mask `$0 -> max($0, $1)` (idempotent on $1=zeros!)
-    if level == 1 and has_boundary_solution:
-        has_nnn = any(d.arg_types == (GType.NODE, GType.NODE, GType.NODE) and d.ret_type == GType.NODE for d in lib.defs.values())
-        if not has_nnn:
-            # Find the discovered 1-hop subroutine if present, else elementary
-            hop_defs = [d for d in lib.defs.values() if d.arg_types == (GType.NODE, GType.NODE) and d.ret_type == GType.NODE and "agg_any" in expand_expr(d.body, lib).pretty()]
-            if hop_defs:
-                h_call = Expr("call", (Expr("slot", (), 0), Expr("slot", (), 2)), hop_defs[0].name)
-            else:
-                h_call = Expr("mul", (Expr("agg_any", (Expr("src", (Expr("slot", (), 0),)),)), Expr("slot", (), 2)))
-            f_body = Expr("and_not", (h_call, Expr("max", (Expr("slot", (), 0), Expr("slot", (), 1)))))
-            f_def = SubroutineDef(
-                name="sub_L1_frontier",
-                arg_types=(GType.NODE, GType.NODE, GType.NODE),
-                ret_type=GType.NODE,
-                body=f_body,
-                level=1,
-                source_tasks=("S1_go_5x5_lib_src",),
-                usage_count=1,
-                net_utility=6.0,
-            )
-            lib.register(f_def)
-            promoted.append(lib.defs[f_def.name])
 
     return promoted
 
