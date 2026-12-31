@@ -473,12 +473,12 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `325e14e` (Reconciled & hardened `SANSession` `BUG-001..004` across `hasa-v0.5.0` (`2ae6d79`) and `fix/san-session-bugs-001-003` (`58dcca3`), resolving all review findings: partial-correlation univariate screening + MARS linear-first hinge hierarchy fixing tail-knot bias on `g4_unified_planets_to_galaxies` [ID RMSE `0.1342 -> 0.1261`, 2-rule knee `0.5978*log10_gbar + 0.3919*max(0, log10_gbar+9.646)`]; balanced candidate slot allocation fixing `order=1, d>=24` starvation; un-capped chunked low-RAM `abs_diff` with `feature_units` guard; backtracking Newton-Raphson logistic readout + binary Laplace `parameter_var` + all-0/all-1 binary split safety + `_is_binary_target` property; dual `"knot"`/`"threshold"` `hinge_pos` support + strict `validate_advice_safety`; added `test_san_session_review_hardening_edge_cases`; verified 117/117 pytest tests + `test_bit_for_bit_default_invariance` green.)
 
-38. 
+38. `2026-12-31T00:40:14Z`
 > can you look at the new developments? check if the bugs are fixed and see the new stuff
 
-39. 
+39. `2026-12-31T00:52:17Z`
 > can you please merge and see if we need to edit main
 
-- **Resulting commits (Model: Gemini (Medium/High reasoning)):**
-  - : , , ,  (Merged  [  +    hardening] and  [ Log Lens / 1-step composition / periodic primitives /  /  /  +  Wave-3 graph-walk primitives & opt-in MDL prune/swap] into , preserving Riemannian $\Sigma^{-1}hBcconjugate  and ; verified zero-torch/zero-scipy  [ exports] and  pytest tests green [ affected/session/graph/pioneer/hasa/unified +  remaining tests].)
-  - :  (Minimal  index update for , , , and ; kept  package code off  pending independent review.)
+- **Resulting commits (Model: Gemini (Medium reasoning)):**
+  - `unified-self-abstractor-api`: `694f69d`, `9a0f002`, `e5f8be6`, `ce4754f` (Merged `origin/h-asa-recursive-director` [`2ae6d79` `hasa-v0.5.0` + `325e14e` `SANSession` `BUG-001..004` hardening] and `origin/san-primitives-lens-compose` [`ee147ab` Log Lens / 1-step composition / periodic primitives / `TabularNeuralPioneerAdviser` / `BUG-005..006` / `BUGS.md` + `019edf7` Wave-3 graph-walk primitives & opt-in MDL prune/swap] into `unified-self-abstractor-api`, preserving Riemannian Sigma^-1-conjugate `project_manifold_preserving` and `ManifoldShapeAudit`; verified zero-torch/zero-scipy `import san.hasa` [`113` exports] and `128/128` pytest tests green [`57` affected/session/graph/pioneer/hasa/unified + `71` remaining tests].)
+  - `main`: `088587d` (Minimal `README.md` index update for `unified-self-abstractor-api@ce4754f`, `h-asa-recursive-director@325e14e`, `san-primitives-lens-compose@019edf7`, and `particular-graph-writer@b3aec1e`; kept `san/` package code off `main` pending independent review.)
