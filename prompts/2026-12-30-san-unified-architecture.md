@@ -459,3 +459,7 @@
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `fix/san-session-bugs-001-003`: `58dcca3` (Fixed `BUG-001` native binary `{0, 1}` Bernoulli logistic readout + BCE MDL + full lifecycle persistence; `BUG-002` permutation-equivariant autonomous `square(x_j)` & pairwise `abs_diff(x_i, x_j)` with partial-correlation screening and stall-triggered pairwise escalation; `BUG-003` declarative `"abs"` & continuous 1D `"hinge_pos"` over train-only quantile knots with MARS linear-first hierarchy and partial-correlation knot ranking; added regression tests (a)–(e) in `tests/test_san_session_and_advisers.py`; 91/91 pytest tests + `test_bit_for_bit_default_invariance` green; 0/10 null FWER on both regression and binary.)
   - `fix/san-session-bugs-001-003`: `c392170` (Updated `BUGS.md` marking `BUG-001`..`BUG-003` `FIXED` with commit `58dcca3` and verified 3-seed before/after metrics on `go_b_minigo_win`, `qm_a_ising_gs`, `chess_a_krk_depth`, and `g4_unified_planets_to_galaxies`.)
+
+### Prompt 35 (2026-12-31) — H-ASA v0.5.0: Unified Red Plenty / Kantorovich-Novozhilov / BUG-001..004 + v0.4.0 Stack & Biophysics Rerun
+> should we rerun with the new red plenty add on? -> lets do the unified stack and rerun
+- **Commit / Tag:** `2ae6d79` / `hasa-v0.5.0` on `h-asa-recursive-director` (95/95 tests passing, strictly zero-torch/zero-scipy `import san.hasa`; `results/hasa_v050_unified_ablations.json`).
