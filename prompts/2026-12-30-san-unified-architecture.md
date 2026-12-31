@@ -518,3 +518,19 @@
 ### Prompt 44 (2026-12-31) — Build, Guard, Verify & Push Unified SAN + H-ASA v1.0.0-rc1 Branch
 > OK, do it. we can have the API thread check later
 - Created clean integration branch `hasa-v1-rc1` (pushed at `0dd5b6e5`, leaving `main` and `unified-self-abstractor-api` untouched for API-thread review) unifying `unified-self-abstractor-api`, `san-primitives-lens-compose` (`BUG-007..017` + Waves 4–6), and `h-asa-recursive-director` (`H-ASA v0.5.1` + 5-page PDFs). Fixed `_is_binary_target` merge property conflict (`1445846a`) and a latent `ndarray.mean` method collision in `gates.py`/`orchestrator.py`. Added the domain-general, zero-extra-fit Tier-0 radial-stretch out-of-support tail-blowup guard (`enable_oos_tail_guard=True`, `oos_stretch_factor=2.5`, `max_oos_amplification=10.0`) with unit tests (`tests/test_hasa_v1_rc1_guards.py`), bumped `HASA_VERSION` to `1.0.0-rc1` (`401ea09a`), verified 131/131 `pytest` green and 6/6 pass on the reproducible multi-domain verification suite (`experiments/verify_san_hasa_v1_rc1.py` -> `results/san_hasa_v1_rc1_verification.json`, 0.6s).
+
+38. `2026-12-31T10:20:26Z`
+> can you now review the API?
+
+39. `2026-12-31T10:32:47Z`
+> OK, and to test, can you build standalone HASA for Windows and OS X? this will test the API. with GUI for both
+
+40. `2026-12-31T10:39:32Z`
+> so that they can connect to external compute!
+
+41. `2026-12-31T10:39:40Z`
+> or do local
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `hasa-v1-rc1`: `c5601c92` (Fixed all P1 API review defects: `SANSession.update_strategy()` allows & validates `robust_loss`/`robust_df`, `inspect()` exposes train-only heavy-tail stats wired end-to-end to `ReasoningHelperAdviser` `F44`, `make_feature_spec()` enforces exact feature-kind arity, `MulticlassSAN` adds `predict_structured()`/`get_rules()`/`description_length()`, `HASAOrchestrator` implements `san.core.Predictor` + `HasRules`, aligned `san.__version__ = "1.0.0-rc1"`. Built standalone zero-heavy-dependency `apps/hasa_desktop/` GUI with native OS webview (`pywebview`: Edge WebView2 on Windows, WKWebView on macOS) + browser fallback, supporting BOTH **Local Compute** and authenticated **External Compute Server** (`--serve` + `X-HASA-Token` proxy + SSH tunnel), PyInstaller packaging (`hasa_desktop.spec`, `build_desktop.py`), and `.github/workflows/build-hasa-desktop.yml`. Verified 139/139 local pytest tests + `test_bit_for_bit_default_invariance` green.)
+  - `hasa-v1-rc1`: `fed52a7a` (Updated workflow macOS runner to `macos-latest` and zero-torch CI test selection; GitHub Actions run `52950182549` passed **100% green on both `Windows-x64` (`1m11s`) and `macOS-arm64` (`1m35s`)**, compiling, binary smoke-testing both local & external compute, and uploading downloadable `HASA-Desktop-Windows-x64` `.zip` (`.exe`) and `HASA-Desktop-macOS-arm64` `.dmg` (`.app`) artifacts.)
