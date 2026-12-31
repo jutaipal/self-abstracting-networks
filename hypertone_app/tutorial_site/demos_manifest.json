@@ -812,10 +812,10 @@
     "audio": {
       "file": "audio/07_mc_red_plenty_cpp17_stompbox_scratch.mp3",
       "dur_s": 8.0,
-      "rms": 0.1807,
+      "rms": 0.2509,
       "peak": 0.5994,
-      "cuts": 45,
-      "kb": 152.0
+      "cuts": 8,
+      "kb": 157.1
     },
     "meta": {
       "chords": [
@@ -824,7 +824,7 @@
         "1/8 JUGGLE",
         "BACKSPIN"
       ],
-      "cpp_log": "[PASS] HYPERTONE STOMPBOX + MC RED PLENTY C++17 (128-spl blocks): 87.32 ms for 4.0s (45.8x RT) | Sigma^-1 stress_cut=49.5% | rms=0.1807 peak=0.5994 | scratch_blks=517 juggle_blks=172"
+      "cpp_log": "[PASS] HYPERTONE STOMPBOX + MC RED PLENTY C++17 (128-spl blocks): 173.11 ms for 4.0s (23.1x RT) | Sigma^-1 stress_cut=49.5% | rms=0.2510 peak=0.5994 | scratch_blks=517 juggle_blks=172"
     }
   }
 ]

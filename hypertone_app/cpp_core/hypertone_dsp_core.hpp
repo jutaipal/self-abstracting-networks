@@ -248,6 +248,7 @@ public:
         ringL_.assign(ring_len_, 0.0f);
         ringR_.assign(ring_len_, 0.0f);
         write_pos_ = 0;
+        total_written_ = 0;
         read_pos_ = 0.0;
         juggle_start_ = 0.0;
         juggle_phase_ = 0;
@@ -324,22 +325,24 @@ public:
                 ringL_[write_pos_] = absL;
                 ringR_[write_pos_] = absR;
                 write_pos_ = (write_pos_ + 1) % ring_len_;
+                total_written_ = std::min(ring_len_, total_written_ + 1);
                 read_pos_ = static_cast<double>(write_pos_);
                 juggle_start_ = static_cast<double>((write_pos_ - std::max(1, juggle_len) + ring_len_) % ring_len_);
                 juggle_phase_ = 0;
             }
 
             float deckL = absL, deckR = absR;
+            const int valid_len = std::max(1, total_written_);
             if (p.scratch_active || std::abs(p.platter_vel - 1.0) > 1e-3) {
                 read_pos_ += clampd(p.platter_vel, -3.5, 3.5);
-                while (read_pos_ < 0.0) read_pos_ += ring_len_;
-                while (read_pos_ >= ring_len_) read_pos_ -= ring_len_;
-                deckL = readHermite(ringL_, read_pos_);
-                deckR = readHermite(ringR_, read_pos_);
+                while (read_pos_ < 0.0) read_pos_ += valid_len;
+                while (read_pos_ >= valid_len) read_pos_ -= valid_len;
+                deckL = readHermite(ringL_, read_pos_, valid_len);
+                deckR = readHermite(ringR_, read_pos_, valid_len);
             } else if (juggle_len > 0) {
-                const double pos = std::fmod(juggle_start_ + static_cast<double>(juggle_phase_) + ring_len_, static_cast<double>(ring_len_));
-                deckL = readHermite(ringL_, pos);
-                deckR = readHermite(ringR_, pos);
+                const double pos = std::fmod(juggle_start_ + static_cast<double>(juggle_phase_) + valid_len, static_cast<double>(valid_len));
+                deckL = readHermite(ringL_, pos, valid_len);
+                deckR = readHermite(ringR_, pos, valid_len);
                 juggle_phase_ = (juggle_phase_ + 1) % juggle_len;
             }
 
@@ -370,17 +373,18 @@ private:
     int ring_len_ = 176400;
     std::vector<float> ringL_, ringR_;
     int write_pos_ = 0;
+    int total_written_ = 0;
     double read_pos_ = 0.0;
     double juggle_start_ = 0.0;
     int juggle_phase_ = 0;
     uint32_t rng_state_ = 0x5EED1234u;
     std::array<ActiveVoice, kMaxVoices> voices_{};
 
-    float readHermite(const std::vector<float>& buf, double pos) const {
-        const int i1 = static_cast<int>(pos) % ring_len_;
-        const int i0 = (i1 - 1 + ring_len_) % ring_len_;
-        const int i2 = (i1 + 1) % ring_len_;
-        const int i3 = (i1 + 2) % ring_len_;
+    float readHermite(const std::vector<float>& buf, double pos, int mod_len) const {
+        const int i1 = static_cast<int>(pos) % mod_len;
+        const int i0 = (i1 - 1 + mod_len) % mod_len;
+        const int i2 = (i1 + 1) % mod_len;
+        const int i3 = (i1 + 2) % mod_len;
         const float f = static_cast<float>(pos - std::floor(pos));
         const float y0 = buf[i0], y1 = buf[i1], y2 = buf[i2], y3 = buf[i3];
         const float c0 = y1;
