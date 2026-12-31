@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>HYPERTONE MK.I — Self-Abstracted Synthesizer (Ref. Nitta et al.)</title>
+<script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
 <style>
   :root {
     --wood1: #54321a;
@@ -284,6 +285,19 @@
     border-radius: 4px; padding: 4px 8px; margin-top: 6px;
   }
 
+  .theory-bay {
+    background: var(--panel); border: 1px solid #485141; border-radius: 6px;
+    padding: 8px 11px 9px; margin-bottom: 11px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .theory-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+  }
+  @media (max-width: 920px) { .theory-grid { grid-template-columns: 1fr; } }
+  .midi-sel {
+    background: #141713; color: var(--brass1); border: 1px solid #575e50; border-radius: 4px;
+    padding: 6px 8px; font-family: inherit; font-size: 10.5px; font-weight: 700; max-width: 165px;
+  }
+
   .solo-deck {
     background: #191c17; border: 1px solid #3f463a; border-radius: 6px;
     padding: 9px 11px 11px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.55);
@@ -336,11 +350,14 @@
       <div class="transport-bar">
         <button type="button" class="vbtn" id="btn-play"><span class="led-lamp"></span>▶ AUTO BAND: OFF</button>
         <button type="button" class="vbtn" id="btn-reseed" title="Clear current motif seed and launch a fresh Autoseed melodic trajectory immediately">↻ RESEED</button>
-        <button type="button" class="vbtn lit-cyan" id="sc-lounge">Ex.1: Edgy Lounge</button>
-        <button type="button" class="vbtn" id="sc-organ">Ex.2: Organ ⊃ Boogie</button>
-        <button type="button" class="vbtn" id="sc-shred">Ex.3: Guitar ⊃ Run</button>
-        <button type="button" class="vbtn" id="sc-crystal">Ex.4: Pure Crystal</button>
-        <button type="button" class="vbtn" id="btn-rec">● TAPE REC</button>
+        <button type="button" class="vbtn lit-green" id="btn-sf" title="Toggle real studio-sampled instruments (MusyngKite SoundFonts) vs. built-in synth">🎻 SAMPLES: ON</button>
+        <button type="button" class="vbtn" id="btn-midi" title="Connect WebMIDI Out to send multi-channel MIDI to Logic/GarageBand/Ableton/hardware synths">🎹 MIDI OUT</button>
+        <select class="midi-sel" id="midi-port" title="Select WebMIDI Output Port"><option value="">MIDI: Off</option></select>
+        <button type="button" class="vbtn lit-cyan" id="sc-lounge">Ex.1: Lounge</button>
+        <button type="button" class="vbtn" id="sc-organ">Ex.2: Organ⊃Boogie</button>
+        <button type="button" class="vbtn" id="sc-shred">Ex.3: Guitar⊃Run</button>
+        <button type="button" class="vbtn" id="sc-crystal">Ex.4: Crystal</button>
+        <button type="button" class="vbtn" id="btn-rec">● REC</button>
         <div class="sellout-housing">
           <button type="button" class="eject-btn" id="btn-sellout">⏏ TOTAL SELLOUT</button>
         </div>
@@ -503,12 +520,42 @@
       </div>
     </div>
 
+    <!-- BAY IV: MUSIC THEORY & HIGHER-ORDER MOTIF OPERATORS (ANTI-LOOP COMPOSITIONAL ENGINE!) -->
+    <div class="theory-bay">
+      <div class="bay-hdr" style="margin-bottom:7px;">
+        <span>IV. Music Theory &amp; Higher-Order Motif Operators (Anti-Loop Markov Harmony + Counterpoint)</span>
+        <span class="mark" id="theory-readout">HARMONIC GRAPH: MARKOV · MOTIF: DIRECT</span>
+      </div>
+      <div class="theory-grid">
+        <div>
+          <div class="sub-lbl" style="margin-top:0;">Higher-Order Motif Transforms (Real-Time Counterpoint)</div>
+          <div class="led-row" style="margin-bottom:0;">
+            <button type="button" class="vbtn sm" id="mt-invert" title="Melodic Inversion: flips every melodic interval upside-down (iv -> -iv)">↕ Invert</button>
+            <button type="button" class="vbtn sm" id="mt-retro" title="Retrograde: plays the recent 8-note motif backwards">⇄ Retrograde</button>
+            <button type="button" class="vbtn sm" id="mt-aug" title="Rhythmic Augmentation: stretches phrasing to 2x half-time durations">½ Augment</button>
+            <button type="button" class="vbtn sm" id="mt-dim" title="Rhythmic Diminution: compresses phrasing into double-time runs">2× Diminish</button>
+            <button type="button" class="vbtn sm" id="mt-seq" title="Melodic Sequence: steps a 4-note cell sequentially across scale degrees (+2/+2/-2)">⛓ Sequence</button>
+          </div>
+        </div>
+        <div>
+          <div class="sub-lbl" style="margin-top:0;">Harmonic Theory Operators (Non-Circular Chord Graph)</div>
+          <div class="led-row" style="margin-bottom:0;">
+            <button type="button" class="vbtn sm" id="ht-251" title="Inject a falling-fifths ii -> V -> I chain">↻ ii–V–I</button>
+            <button type="button" class="vbtn sm" id="ht-tritone" title="Tritone Substitution: swaps V7 for smoky bII13">⚡ Tritone Sub</button>
+            <button type="button" class="vbtn sm" id="ht-decept" title="Deceptive Cadence: dodges I into dramatic vi or bVI">🎭 Deceptive</button>
+            <button type="button" class="vbtn sm" id="ht-borrow" title="Modal Interchange: borrows parallel minor/Lydian chords (iv, bVI, bVII)">♭ Modal Borrow</button>
+            <button type="button" class="vbtn sm" id="ht-pedal" title="Pedal Point: locks bass on a hypnotic drone while upper chords move">⚓ Pedal Point</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- LOWER DECK: SEPARATE SOLO SYNTH KEYBOARD -->
     <div class="solo-deck">
       <div class="solo-top">
         <div>
           <span style="font-size:11px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--silk);">
-            IV. Separate Solo Synth Keyboard (Play Live — Steers Band &amp; Triggers B-Nesting!)
+            V. Separate Solo Synth Keyboard (Play Live — Steers Band &amp; Triggers B-Nesting!)
           </span>
           <span style="font-size:9.5px;color:var(--dim);margin-left:8px;">Keys A–K / W–P · Space = Start/Stop</span>
         </div>
@@ -575,10 +622,23 @@ const ST = {
   bpm: 104,                 // Smooth lounge swing tempo!
   qaMode: false,            // Odd bar = Question (A), Even bar = Answer (B)
   themeLocked: false,       // Locks captured themeSeed for strong thematic return
-  arcMode: 'normal',        // 'normal' | 'build' | 'breathe'
+  arcMode: 'normal',
   arcBarsLeft: 0,
-  transposeSemi: 0,         // Live modulation offset (0..11 semitones)
-  chordStep: 0,             // Non-circular wandering index when randomness is high!
+  transposeSemi: 0,
+  chordStep: 0,
+  // Real Sampled SoundFont + WebMIDI + Anti-Loop Markov Harmony + Higher-Order Theory Operators!
+  useSamples: true,
+  sfLoadedCount: 0,
+  motifInvert: false,
+  motifRetro: false,
+  motifAug: false,
+  motifDim: false,
+  motifSeq: false,
+  seqStepShift: 0,
+  harmMode: 'markov',       // 'markov' | '251' | 'tritone' | 'deceptive' | 'borrow'
+  pedalPoint: false,
+  harmState: 'ii',          // Current Markov functional chord state!
+  recentPitches: [],        // Anti-repeat sliding window (breaks circular melodic loops!)
   sellout: false,
   jiPure: false,
   inst: { drums: true, bass: true, chords: true, lead: true },
@@ -848,8 +908,85 @@ addMetaSlider("bpm",  "Tempo",        "BPM Clock",         74, 138, ST.bpm,     
 // ============================================================================
 let ctx = null, comp = null, master = null, masterTone = null, revNode = null, revWet = null;
 let drumsBus = null, bassBus = null, chordsBus = null, leadBus = null;
-let bandTimer = null, mediaDest = null, mediaRec = null, recChunks = [];
+let schedTimer = null, nextStepTime = 0.0, mediaDest = null, mediaRec = null, recChunks = [];
 const GUITAR_BUF_CACHE = {};
+const SF_BANKS = {};
+let sfLoadingStarted = false;
+let midiAccess = null, midiOutPort = null;
+
+// --- WEBMIDI OUT (DIRECTLY DRIVES LOGIC / GARAGEBAND / ABLETON / HARDWARE SYNTHS!) ---
+function sendMidiNote(channel1to16, midi, vel01, durSec, schedTimeSec) {
+  if (!midiOutPort) return;
+  try {
+    const ch = Math.max(0, Math.min(15, channel1to16 - 1));
+    const n = Math.max(24, Math.min(108, Math.round(midi)));
+    const v = Math.max(1, Math.min(127, Math.round(vel01 * 127)));
+    const deltaMs = ctx ? Math.max(0, (schedTimeSec - ctx.currentTime) * 1000.0) : 0;
+    const tOn = performance.now() + deltaMs;
+    const tOff = tOn + Math.max(45, durSec * 1000.0);
+    midiOutPort.send([0x90 | ch, n, v], tOn);
+    midiOutPort.send([0x80 | ch, n, 0], tOff);
+  } catch (e) {}
+}
+
+async function connectWebMIDI() {
+  if (!navigator.requestMIDIAccess) {
+    setStatus("WebMIDI unavailable in this browser (try Chrome/Edge on macOS)", true);
+    return;
+  }
+  try {
+    midiAccess = await navigator.requestMIDIAccess();
+    const sel = document.getElementById("midi-port");
+    sel.innerHTML = '<option value="">MIDI: Off</option>';
+    const outs = Array.from(midiAccess.outputs.values());
+    outs.forEach(o => {
+      const opt = document.createElement("option");
+      opt.value = o.id; opt.textContent = "MIDI: " + o.name;
+      sel.appendChild(opt);
+    });
+    if (outs.length > 0) {
+      midiOutPort = outs[0]; sel.value = outs[0].id;
+      document.getElementById("btn-midi").classList.add("lit-cyan");
+      setStatus(`🎹 MIDI OUT CONNECTED -> ${outs[0].name} (Ch1 Lead, Ch2 Chords, Ch3 Bass, Ch4 Nest, Ch10 Drums)`);
+    } else {
+      setStatus("WebMIDI ready — no MIDI ports found (enable macOS IAC Driver in Audio MIDI Setup!)", true);
+    }
+  } catch (err) {
+    setStatus("WebMIDI permission error: " + err.message, true);
+  }
+}
+
+// --- ASYNC REAL STUDIO SOUNDFONT LOADER (MUSYNGKITE REAL RECORDED INSTRUMENTS!) ---
+function loadStudioSoundFonts() {
+  if (sfLoadingStarted || !ctx || typeof Soundfont === "undefined") return;
+  sfLoadingStarted = true;
+  const manifest = [
+    ["guitar_jazz", "electric_guitar_jazz", leadBus],
+    ["guitar_drive","overdriven_guitar",    leadBus],
+    ["brass",       "brass_section",        chordsBus],
+    ["bass",        "acoustic_bass",        bassBus],
+    ["rhodes",      "electric_piano_1",     chordsBus],
+    ["organ",       "church_organ",         chordsBus],
+    ["harp",        "harpsichord",          leadBus],
+    ["bell",        "vibraphone",           leadBus],
+  ];
+  setStatus("🎻 Loading 8 real studio SoundFont instruments (built-in synth plays meanwhile)...");
+  manifest.forEach(([key, gmName, destBus]) => {
+    Soundfont.instrument(ctx, gmName, {
+      soundfont: "MusyngKite",
+      destination: destBus,
+      gain: 1.35,
+    }).then(inst => {
+      SF_BANKS[key] = inst;
+      ST.sfLoadedCount++;
+      if (ST.sfLoadedCount === manifest.length) {
+        setStatus("🎻 ALL 8 REAL STUDIO SAMPLED INSTRUMENTS READY (Jazz Guitar, Brass, Upright Bass, Rhodes, Organ, Vibes)!");
+      } else {
+        setStatus(`🎻 Loaded ${ST.sfLoadedCount}/${manifest.length} real studio instruments (${gmName})...`);
+      }
+    }).catch(() => {});
+  });
+}
 
 function applyMixBuses() {
   if (!ctx || !drumsBus) return;
@@ -898,6 +1035,7 @@ function initAudio() {
     revNode.connect(revWet); revWet.connect(comp);
     comp.connect(masterTone); masterTone.connect(master); master.connect(ctx.destination);
     applyMixBuses();
+    loadStudioSoundFonts();
     try {
       if (typeof ctx.createMediaStreamDestination === "function") {
         mediaDest = ctx.createMediaStreamDestination(); master.connect(mediaDest);
@@ -985,13 +1123,31 @@ function hitRide(vel, open, startTime = null) {
   src.connect(f); f.connect(g); g.connect(drumsBus); g.connect(revNode); src.start(now);
 }
 
-// --- MULTI-INSTRUMENT SYNTH VOICES (ROUTED TO CHORDS OR LEAD MIX BUS!) ---
-function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, startTime = null, bus = null) {
+// --- MULTI-INSTRUMENT ENGINE: REAL SAMPLED SOUNDFONTS + INSTANT SYNTH FALLBACK + WEBMIDI OUT! ---
+function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, startTime = null, bus = null, midiCh = 1) {
   if (!initAudio()) return;
   const outBus = bus || leadBus;
   const now = safeNow(startTime);
   const dur = Math.max(0.07, durSec);
   const v = Math.max(0.02, vel);
+
+  // Transmit sample-accurate WebMIDI Out if connected!
+  sendMidiNote(midiCh, midi, Math.min(1.0, v * 2.2), dur, now);
+
+  // Prefer REAL studio-sampled SoundFont instrument whenever loaded & Samples ON (except V3 Pure Crystal JI & 6581 SID!)
+  if (ST.useSamples && !ST.jiPure && instName !== 'sid') {
+    const isDrive = (ST.genreA === 'metal' || ST.genreB === 'metal' || ST.scene === 'shred' || ST.a[2] > 0.65 || ST.b[2] > 0.65);
+    const sfKey = (instName === 'guitar') ? (isDrive ? 'guitar_drive' : 'guitar_jazz')
+      : (instName === 'piano' ? 'rhodes' : instName);
+    const sfInst = SF_BANKS[sfKey];
+    if (sfInst) {
+      try {
+        sfInst.play(Math.round(midi), now, { duration: dur + 0.18, gain: Math.min(2.2, v * 2.8) });
+        return;
+      } catch (e) {}
+    }
+  }
+
   const hz = midiToHz(midi);
   const pan = safePanner(panVal);
   const amp = ctx.createGain();
@@ -1141,17 +1297,83 @@ function transposeChordObj(base, semi) {
   };
 }
 
+// ============================================================================
+// NON-CIRCULAR MUSIC-THEORY MARKOV HARMONIC GRAPH (CURES REPETITIVE LOOPS!)
+// ============================================================================
+const HARMONIC_STATES = {
+  I:     { name:"Cmaj9",    root:36, walk:[36,40,43,47], chord:[59,62,64,67], next:[["vi",0.26],["ii",0.26],["IV",0.20],["bVI",0.14],["V",0.14]] },
+  ii:    { name:"Dm9",      root:38, walk:[38,41,45,44], chord:[60,64,65,69], next:[["V",0.48],["bII7",0.24],["iv",0.14],["IV",0.14]] },
+  iii:   { name:"Em9",      root:40, walk:[40,43,47,45], chord:[62,64,67,71], next:[["vi",0.42],["IV",0.26],["ii",0.18],["bVI",0.14]] },
+  IV:    { name:"Fmaj9#11", root:41, walk:[41,45,48,47], chord:[60,64,67,69], next:[["V",0.32],["ii",0.26],["iv",0.22],["#IVdim",0.20]] },
+  V:     { name:"G13",      root:43, walk:[43,47,45,41], chord:[59,64,65,69], next:[["I",0.40],["vi",0.26],["iii",0.18],["bVI",0.16]] },
+  vi:    { name:"Am9",      root:45, walk:[45,48,47,43], chord:[60,64,67,71], next:[["ii",0.38],["IV",0.28],["bVII",0.18],["V",0.16]] },
+  bII7:  { name:"Db13 [Sub]",root:37,walk:[37,41,44,43], chord:[59,61,65,68], next:[["I",0.58],["vi",0.22],["ii",0.20]] },
+  bVI:   { name:"Abmaj9#11",root:44, walk:[44,48,46,43], chord:[60,63,67,70], next:[["bVII",0.42],["V",0.32],["ii",0.26]] },
+  bVII:  { name:"Bb13",     root:46, walk:[46,45,43,41], chord:[60,62,65,68], next:[["I",0.46],["V",0.28],["iii",0.26]] },
+  iv:    { name:"Fm9 [Bor]",root:41, walk:[41,44,48,46], chord:[60,63,67,68], next:[["I",0.44],["bVII",0.32],["V",0.24]] },
+  "#IVdim":{ name:"F#m7b5", root:42, walk:[42,45,48,47], chord:[60,64,66,69], next:[["V",0.48],["bII7",0.28],["iv",0.24]] },
+};
+
+function advanceMarkovHarmony() {
+  const cur = HARMONIC_STATES[ST.harmState] || HARMONIC_STATES.ii;
+  if (ST.harmMode === '251') {
+    const map251 = { ii:'V', V:'I', I:'vi', vi:'ii', iii:'vi', IV:'ii' };
+    ST.harmState = map251[ST.harmState] || 'ii';
+    return;
+  }
+  if (ST.harmMode === 'tritone') {
+    const mapT = { ii:'bII7', bII7:'I', I:'vi', vi:'ii', V:'bII7' };
+    ST.harmState = mapT[ST.harmState] || 'bII7';
+    return;
+  }
+  if (ST.harmMode === 'deceptive') {
+    const mapD = { ii:'V', V:(Math.random()<0.55?'vi':'bVI'), vi:'IV', bVI:'bVII', bVII:'ii', IV:'V', I:'ii' };
+    ST.harmState = mapD[ST.harmState] || 'V';
+    return;
+  }
+  if (ST.harmMode === 'borrow') {
+    const pool = ['iv', 'bVI', 'bVII', '#IVdim', 'I', 'ii'];
+    ST.harmState = pool[Math.floor(Math.random() * pool.length)];
+    return;
+  }
+  // Default Markov graph with randomness-weighted flattening (never trapped in a 4-bar circle!)
+  const edges = cur.next;
+  let sum = 0;
+  const ws = edges.map(([_, p]) => { const w = Math.pow(p, 1.0 - 0.65 * ST.randomness); sum += w; return w; });
+  let r = Math.random() * sum, acc = 0, pick = edges[0][0];
+  for (let i = 0; i < edges.length; i++) { acc += ws[i]; if (r <= acc) { pick = edges[i][0]; break; } }
+  // Extra edgy escape jump when Edgy or Randomness is high!
+  if ((ST.edgy > 0.68 || ST.randomness > 0.65) && Math.random() < 0.28) {
+    const edgyPool = ['bII7', 'bVI', 'iv', '#IVdim', 'bVII'];
+    pick = edgyPool[Math.floor(Math.random() * edgyPool.length)];
+  }
+  ST.harmState = pick;
+}
+
 function activeChord(hostProf) {
   if (ST.sellout) return PROG_SELLOUT[ST.barIdx % 4];
   if (ST.keySteer === 'both' && ST.userChord && ST.userChordBarsLeft > 0) return ST.userChord;
-  let prog = PROG_LOUNGE;
-  if (ST.vision === 2) prog = PROG_CROSS_LAYER;
-  else if (ST.genreA === 'classical') prog = PROG_HYMN;
-  else if (ST.genreA === 'metal') prog = PROG_METAL;
-  else if (ST.genreA === 'rock' || ST.genreA === 'arcade') prog = PROG_ROCK;
-  else if (ST.genreA === 'reggae') prog = PROG_BLUES_MINOR;
-  const rawCh = prog[ST.chordStep % prog.length];
-  return transposeChordObj(rawCh, ST.transposeSemi);
+  let rawCh;
+  if (ST.vision === 2) {
+    rawCh = PROG_CROSS_LAYER[ST.chordStep % PROG_CROSS_LAYER.length];
+  } else if (ST.genreA === 'jazz' || ST.harmMode !== 'markov' || ST.randomness > 0.28) {
+    // Use the non-circular Music-Theory Markov Harmonic Graph!
+    rawCh = HARMONIC_STATES[ST.harmState] || HARMONIC_STATES.ii;
+  } else if (ST.genreA === 'classical') {
+    rawCh = PROG_HYMN[ST.chordStep % PROG_HYMN.length];
+  } else if (ST.genreA === 'metal') {
+    rawCh = PROG_METAL[ST.chordStep % PROG_METAL.length];
+  } else if (ST.genreA === 'rock' || ST.genreA === 'arcade') {
+    rawCh = PROG_ROCK[ST.chordStep % PROG_ROCK.length];
+  } else {
+    rawCh = PROG_BLUES_MINOR[ST.chordStep % PROG_BLUES_MINOR.length];
+  }
+  const tr = transposeChordObj(rawCh, ST.transposeSemi);
+  if (ST.pedalPoint) {
+    const ped = 36 + ST.transposeSemi;
+    return { name: tr.name + " [PED]", root: ped, walk: [ped, ped, ped, ped], chord: tr.chord };
+  }
+  return tr;
 }
 
 function mapVoice(v) {
@@ -1161,9 +1383,9 @@ function mapVoice(v) {
 }
 
 // ============================================================================
-// AUTO-BAND ENGINE (LOUNGE BIG-BAND DEFAULT + PAIRED A ⊃ B NESTING!)
+// SAMPLE-ACCURATE LOOKAHEAD SCHEDULER (ZERO setInterval JITTER!)
 // ============================================================================
-function bandTick() {
+function scheduleStep(schedTime) {
   if (!ctx || !ST.playing) return;
   const stepSec = (60.0 / ST.bpm) * 0.5;
   const s = ST.stepIdx % 8;
@@ -1181,105 +1403,129 @@ function bandTick() {
   const arcGain = (ST.arcMode === 'build') ? 1.26 : ((ST.arcMode === 'breathe') ? 0.62 : 1.0);
   const dynSwell = (1.0 + liveAmt * (isBurstBar ? 0.24 : -0.14)) * arcGain;
   const swingOff = (ST.genreA === 'jazz' && s % 2 === 1) ? (stepSec * 0.16) : 0.0;
-  const jitter = (sc = 1.0) => ctx.currentTime + 0.006 + swingOff + Math.random() * 0.018 * liveAmt * sc;
+  const atT = (sc = 1.0) => schedTime + swingOff + Math.random() * 0.016 * liveAmt * sc;
 
-  // 1. DRUMS (Adapts to Jazz Swing, Reggae One-Drop, Metal Double-Kick, or Rock!)
+  // 1. DRUMS (Sample-accurate + WebMIDI Ch 10!)
   if (ST.inst.drums && !ST.jiPure) {
     const dScale = dynSwell;
     if (ST.sellout) {
-      if (s % 2 === 0) hitKick(0.32);
-      if (s === 2 || s === 6) hitSnare(0.26, false);
-      hitRide(0.12, false);
+      if (s % 2 === 0) { hitKick(0.32, atT(0)); sendMidiNote(10, 36, 0.8, 0.1, atT(0)); }
+      if (s === 2 || s === 6) { hitSnare(0.26, false, atT(0)); sendMidiNote(10, 38, 0.75, 0.1, atT(0)); }
+      hitRide(0.12, false, atT(0));
     } else if (ST.genreA === 'jazz') {
-      if (s === 0 || s === 4) hitKick(0.22 * dScale, jitter(0.5));
-      if (s === 2 || s === 6) hitSnare(0.18 * dScale, true, jitter(0.9));
-      if (s === 0 || s === 2 || s === 3 || s === 4 || s === 6 || s === 7) hitRide((s % 2 === 0 ? 0.15 : 0.10) * dScale, s === 3 || s === 7, jitter(1.0));
+      if (s === 0 || s === 4) { const t = atT(0.4); hitKick(0.22 * dScale, t); sendMidiNote(10, 36, 0.55, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.8); hitSnare(0.18 * dScale, true, t); sendMidiNote(10, 38, 0.50, 0.1, t); }
+      if (s === 0 || s === 2 || s === 3 || s === 4 || s === 6 || s === 7) {
+        const t = atT(0.9); hitRide((s % 2 === 0 ? 0.15 : 0.10) * dScale, s === 3 || s === 7, t); sendMidiNote(10, 51, 0.45, 0.1, t);
+      }
     } else if (ST.genreA === 'reggae') {
-      if (s === 4) { hitKick(0.34 * dScale, jitter(0.5)); hitSnare(0.22 * dScale, true, jitter(0.8)); }
-      if (s % 2 === 1) hitRide(0.12 * dScale, false, jitter(1.0));
+      if (s === 4) { const t = atT(0.5); hitKick(0.34 * dScale, t); hitSnare(0.22 * dScale, true, t); sendMidiNote(10, 36, 0.8, 0.1, t); }
+      if (s % 2 === 1) hitRide(0.12 * dScale, false, atT(0.9));
     } else if (ST.genreA === 'metal') {
-      if (s === 0 || s === 3 || s === 4 || s === 7) hitKick(0.34 * dScale, jitter(0.4));
-      if (s === 2 || s === 6) hitSnare(0.28 * dScale, false, jitter(0.7));
-      hitRide(0.12 * dScale, s === 7, jitter(0.8));
+      if (s === 0 || s === 3 || s === 4 || s === 7) { const t = atT(0.3); hitKick(0.34 * dScale, t); sendMidiNote(10, 36, 0.85, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.6); hitSnare(0.28 * dScale, false, t); sendMidiNote(10, 38, 0.80, 0.1, t); }
+      hitRide(0.12 * dScale, s === 7, atT(0.7));
     } else {
-      if (s === 0 || s === 4) hitKick(0.30 * dScale, jitter(0.5));
-      if (s === 2 || s === 6) hitSnare(0.24 * dScale, false, jitter(0.9));
-      hitRide((s % 2 === 1 ? 0.12 : 0.07) * dScale, false, jitter(1.0));
+      if (s === 0 || s === 4) { const t = atT(0.5); hitKick(0.30 * dScale, t); sendMidiNote(10, 36, 0.75, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.8); hitSnare(0.24 * dScale, false, t); sendMidiNote(10, 38, 0.70, 0.1, t); }
+      hitRide((s % 2 === 1 ? 0.12 : 0.07) * dScale, false, atT(0.9));
     }
   }
 
-  // 2. BASS (Routed to bassBus!)
+  // 2. BASS (REAL SAMPLED ACOUSTIC UPRIGHT BASS WHEN LOADED + WEBMIDI CH 3!)
   if (ST.inst.bass) {
     const playBass = ST.sellout ? true : (ST.genreA === 'metal' ? true : (ST.genreA === 'reggae' ? (s === 0 || s === 3 || s === 5) : (s % 2 === 0)));
     if (playBass) {
-      const now = jitter(0.4);
+      const now = atT(0.35);
       const bNote = ch.walk[Math.floor(s / 2) % ch.walk.length];
-      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = (ST.genreA === 'jazz' || ST.genreA === 'reggae' || ST.jiPure) ? 'triangle' : 'sawtooth';
-      o.frequency.value = midiToHz(bNote);
-      f.type = 'lowpass'; f.frequency.value = (ST.genreA === 'jazz' || ST.genreA === 'reggae' ? 320 : 540);
-      g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.30, now + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0005, now + stepSec * (ST.genreA === 'metal' ? 0.92 : 1.85));
-      o.connect(f); f.connect(g); g.connect(bassBus); o.start(now); o.stop(now + stepSec * 1.95);
+      sendMidiNote(3, bNote, 0.78, stepSec * 1.6, now);
+      if (ST.useSamples && !ST.jiPure && SF_BANKS.bass) {
+        try { SF_BANKS.bass.play(Math.round(bNote), now, { duration: stepSec * 1.75, gain: 1.55 }); } catch (e) {}
+      } else {
+        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = (ST.genreA === 'jazz' || ST.genreA === 'reggae' || ST.jiPure) ? 'triangle' : 'sawtooth';
+        o.frequency.value = midiToHz(bNote);
+        f.type = 'lowpass'; f.frequency.value = (ST.genreA === 'jazz' || ST.genreA === 'reggae' ? 320 : 540);
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.30, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + stepSec * (ST.genreA === 'metal' ? 0.92 : 1.85));
+        o.connect(f); f.connect(g); g.connect(bassBus); o.start(now); o.stop(now + stepSec * 1.95);
+      }
     }
   }
 
-  // 3. CHORDS / BRASS / ORGAN (Routed to chordsBus!)
+  // 3. CHORDS / BIG-BAND BRASS / RHODES / ORGAN (WEBMIDI CH 2!)
   if (ST.inst.chords) {
     if (ST.genreA === 'jazz' && !ST.jiPure) {
       if (s === 0) {
-        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 3.8, 0.11, -0.35 + i * 0.22, 0, jitter(0.5), chordsBus));
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 3.8, 0.14, -0.35 + i * 0.22, 0, atT(0.4), chordsBus, 2));
         if (ST.barIdx % 2 === 0 || isBurstBar) {
-          ch.chord.slice(0, 3).forEach((cn, i) => playSynthVoice('brass', cn, stepSec * 4.2, 0.095 * dynSwell, 0.28 - i * 0.24, 0, jitter(0.6), chordsBus));
+          ch.chord.slice(0, 3).forEach((cn, i) => playSynthVoice('brass', cn, stepSec * 4.2, 0.11 * dynSwell, 0.28 - i * 0.24, 0, atT(0.5), chordsBus, 2));
         }
       } else if (s === 5) {
-        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 1.6, 0.085, -0.30 + i * 0.20, 0, jitter(0.8), chordsBus));
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 1.6, 0.10, -0.30 + i * 0.20, 0, atT(0.7), chordsBus, 2));
       }
     } else if (ST.genreA === 'reggae' && !ST.jiPure && (s === 1 || s === 3 || s === 5 || s === 7)) {
-      ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, 0.14, 0.13, -0.35 + i * 0.22, 0, jitter(0.7), chordsBus));
+      ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, 0.14, 0.14, -0.35 + i * 0.22, 0, atT(0.6), chordsBus, 2));
     } else if (s === 0 || s === 4) {
       const cInst = ST.jiPure ? 'bell' : (ST.genreA === 'classical' ? 'organ' : (ST.genreA === 'arcade' ? 'sid' : 'rhodes'));
-      ch.chord.forEach((cn, i) => playSynthVoice(cInst, cn, stepSec * 4.0, cInst === 'organ' ? 0.12 : 0.095, -0.35 + i * 0.22, 0, null, chordsBus));
+      ch.chord.forEach((cn, i) => playSynthVoice(cInst, cn, stepSec * 4.0, cInst === 'organ' ? 0.14 : 0.11, -0.35 + i * 0.22, 0, atT(0.4), chordsBus, 2));
     }
   }
 
-  // 4. AUTO LEAD (ROW A HOST ⊃ ROW B NESTED + Q↔A CALL/RESPONSE + THEME LOCK + RANDOM ESCAPE + BUILD/BREATHE!)
+  // 4. AUTO LEAD (ANTI-LOOP DUAL CODEC + HIGHER-ORDER MOTIF TRANSFORMS + WEBMIDI CH 1!)
   if (ST.inst.lead) {
     const isAnswerBar = ST.qaMode && (ST.barIdx % 2 === 1);
     const activeLeadProf = isAnswerBar ? gmB : gmA;
     let activeSteps = ST.sellout ? [0, 1, 2, 4, 5, 6]
-      : (ST.jiPure || ST.arcMode === 'breathe' ? [0, 3, 6]
-      : (ST.arcMode === 'build' ? [0, 1, 2, 3, 4, 5, 6, 7]
+      : (ST.motifAug || ST.jiPure || ST.arcMode === 'breathe' ? [0, 4]
+      : (ST.motifDim || ST.arcMode === 'build' ? [0, 1, 2, 3, 4, 5, 6, 7]
       : (ST.nestMode !== 'off' ? [0, 2, 4, 6] : [0, 2, 3, 5, 6])));
     if (!ST.sellout && ST.randomness > 0.35 && !activeSteps.includes(s) && Math.random() < ST.randomness * 0.35) {
       activeSteps = activeSteps.concat([s]);
     }
-    const fireProb = ST.sellout ? 1.0 : Math.max(0.42, Math.min(0.98, (ST.arcMode === 'breathe' ? 0.50 : 0.72) + activeLeadProf.density * 0.6 + (ST.arcMode === 'build' ? 0.22 : 0)));
+    const fireProb = ST.sellout ? 1.0 : Math.max(0.45, Math.min(0.98, (ST.arcMode === 'breathe' ? 0.52 : 0.74) + activeLeadProf.density * 0.55 + (ST.arcMode === 'build' || ST.motifDim ? 0.22 : 0)));
     if (activeSteps.includes(s) && Math.random() < fireProb) {
       let nm = ST.lastMidi;
-      const themeProb = ST.themeLocked ? 0.78 : Math.max(0.02, (0.20 + 0.45 * ST.hit - 0.18 * ST.edgy - 0.22 * liveAmt) * (1.0 - 0.85 * ST.randomness));
+      let iv = 0;
+      const themeProb = ST.themeLocked ? 0.78 : Math.max(0.02, (0.18 + 0.38 * ST.hit - 0.18 * ST.edgy - 0.20 * liveAmt) * (1.0 - 0.85 * ST.randomness));
       if (ST.sellout) {
         const sellHook = [0, 0, 7, -2, -5, 3, -3, 0];
         nm = (s === 0) ? (ch.chord[0] + 12) : (ST.lastMidi + sellHook[s]);
       } else if (ST.keySteer !== 'off' && ST.userPhraseFresh > 0 && ST.userPhrase.length >= 2) {
-        const uIv = ST.userPhrase[ST.userPhraseCursor % ST.userPhrase.length];
+        iv = ST.userPhrase[ST.userPhraseCursor % ST.userPhrase.length];
         ST.userPhraseCursor++; ST.userPhraseFresh--;
-        nm = ST.lastMidi + uIv;
-      } else if (s === 0 && ST.barIdx % 4 === 0 && Math.random() > ST.randomness * 0.75) {
-        nm = ch.chord[ch.chord.length - 1];
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
+      } else if (ST.motifRetro && ST.ivHist.length >= 6) {
+        // RETROGRADE higher-order transform: read recent motif backwards!
+        const revIdx = ST.ivHist.length - 1 - (ST.stepIdx % Math.min(8, ST.ivHist.length));
+        iv = -(ST.ivHist[revIdx] - 12);
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
+      } else if (ST.motifSeq && ST.themeSeed.length >= 4) {
+        // MELODIC SEQUENCE higher-order transform: 4-note cell stepping sequentially (+2/+2/-2)!
+        iv = ST.themeSeed[s % 4] - 12;
+        if (ST.motifInvert) iv = -iv;
+        nm = ST.lastMidi + iv + (s === 0 ? ST.seqStepShift : 0);
       } else if (ST.themeSeed.length >= 6 && (ST.themeLocked || ST.barIdx % 2 === 1) && Math.random() < themeProb) {
-        nm = ST.lastMidi + (ST.themeSeed[s % ST.themeSeed.length] - 12);
+        iv = ST.themeSeed[s % ST.themeSeed.length] - 12;
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
       } else {
         const probs = dualCodecDistribution(activeLeadProf.weights, ST.lastMidi);
         const metricBoost = (ST.metric === 'euclidean') ? 0.22 : 0.0;
-        const temp = Math.max(0.75, Math.min(2.10, 0.88 + 0.40 * ST.edgy + 0.14 * liveAmt + 0.75 * ST.randomness + metricBoost - 0.20 * ST.hit));
+        const temp = Math.max(0.75, Math.min(2.15, 0.90 + 0.40 * ST.edgy + 0.14 * liveAmt + 0.78 * ST.randomness + metricBoost - 0.18 * ST.hit));
         const effTemp = (ST.shard === 'pwm') ? (temp * 1.15) : ((ST.shard === 'kmer') ? (temp * 0.92) : temp);
         let zSum = 0; const wP = new Float64Array(25);
-        for (let x = 0; x < 25; x++) { wP[x] = Math.pow(probs[x], 1.0 / effTemp); zSum += wP[x]; }
+        for (let x = 0; x < 25; x++) {
+          let px = Math.pow(probs[x], 1.0 / effTemp);
+          // ANTI-LOOP PENALTY: downweight pitches that just repeated in the last 3 notes!
+          const candM = ST.lastMidi + (x - 12);
+          if (!ST.themeLocked && ST.recentPitches.slice(-3).includes(candM)) px *= (0.28 - 0.18 * ST.randomness);
+          wP[x] = Math.max(px, 1e-7); zSum += wP[x];
+        }
         let r = Math.random() * zSum, acc = 0, pickX = 12;
         for (let x = 0; x < 25; x++) { acc += wP[x]; if (r <= acc) { pickX = x; break; } }
-        let iv = pickX - 12;
+        iv = pickX - 12;
         if (ST.shard === 'layercake' && ST.randomness < 0.75) iv = Math.max(-7, Math.min(7, iv));
+        if (ST.motifInvert) iv = -iv;
         if (ST.qaMode && s >= 4) iv += (isAnswerBar ? -2 : 2);
         nm = ST.lastMidi + iv;
       }
@@ -1302,24 +1548,30 @@ function bandTick() {
         }
       }
 
+      ST.recentPitches.push(nm);
+      if (ST.recentPitches.length > 10) ST.recentPitches.shift();
+
       let defaultVoice = (ST.genreA === 'jazz') ? ((ST.barIdx % 4 < 2) ? 'guitar' : 'brass')
         : (GENRE_PRESETS[ST.genreA] ? GENRE_PRESETS[ST.genreA].voiceA : mapVoice(gmA.pickPot.voice));
       if (isAnswerBar) defaultVoice = GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : 'rhodes';
       const lInst = ST.jiPure ? 'bell' : (ST.autoVoiceOverride !== 'auto' ? ST.autoVoiceOverride : defaultVoice);
       const bend = (lInst === 'guitar' && (s === 0 || s === 4)) ? -1.5 : 0;
-      const hostDur = stepSec * (ST.arcMode === 'breathe' ? 2.1 : (ST.nestMode !== 'off' ? 1.85 : 1.25));
+      const durMult = ST.motifAug ? 2.4 : (ST.motifDim ? 0.65 : (ST.arcMode === 'breathe' ? 2.1 : (ST.nestMode !== 'off' ? 1.85 : 1.25)));
+      const hostDur = stepSec * durMult;
       const panLead = ST.qaMode ? (isAnswerBar ? 0.42 : -0.42) : (s % 2 === 0 ? 0.16 : -0.16);
-      playSynthVoice(lInst, nm, hostDur, Math.min(0.38, 0.27 * dynSwell), panLead, bend, jitter(0.8));
+      const noteT = atT(0.7);
+      playSynthVoice(lInst, nm, hostDur, Math.min(0.40, 0.28 * dynSwell), panLead, bend, noteT, leadBus, 1);
       observeNoteAndCompress(nm, activeLeadProf.weights);
-      flashKey(nm, isAnswerBar ? 'nest' : 'band');
+      setTimeout(() => flashKey(nm, isAnswerBar ? 'nest' : 'band'), Math.max(0, Math.round((noteT - ctx.currentTime) * 1000)));
 
+      // ROW B NESTED INSIDE ROW A (WEBMIDI CH 4!)
       const effNestDepth = Math.min(1.0, ST.nestDepth * (ST.arcMode === 'build' ? 1.25 : (ST.arcMode === 'breathe' ? 0.45 : 1.0)));
       if (!ST.sellout && ST.nestMode !== 'off' && effNestDepth > 0.04 && gmB.sumW > 0.02) {
         const isPocket = (s === 2 || s === 6) || (ST.barIdx % 2 === 1 && s >= 4);
         const trig = (ST.nestMode === 'full')
           ? (Math.random() < effNestDepth * 0.96)
           : (isPocket && Math.random() < effNestDepth * 0.90);
-        if (trig) scheduleNestedBurstB(nm, hostDur, ch, gmB, ST.nestSubdiv, effNestDepth);
+        if (trig) scheduleNestedBurstB(nm, hostDur, ch, gmB, ST.nestSubdiv, effNestDepth, noteT);
       }
     }
   }
@@ -1327,6 +1579,8 @@ function bandTick() {
   ST.stepIdx++;
   if (ST.stepIdx % 8 === 0) {
     ST.barIdx++;
+    advanceMarkovHarmony();
+    if (ST.motifSeq) ST.seqStepShift = [2, 2, -2, -2][ST.barIdx % 4];
     if (ST.randomness > 0.20 && Math.random() < ST.randomness * 0.72) {
       ST.chordStep += (1 + Math.floor(Math.random() * 3));
     } else {
@@ -1344,10 +1598,19 @@ function bandTick() {
   }
 }
 
-function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth) {
+function schedulerTick() {
+  if (!ctx || !ST.playing) return;
+  const stepSec = (60.0 / ST.bpm) * 0.5;
+  while (nextStepTime < ctx.currentTime + 0.11) {
+    scheduleStep(nextStepTime);
+    nextStepTime += stepSec;
+  }
+}
+
+function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth, anchorTime = null) {
   if (!initAudio()) return;
   const subSec = Math.max(0.075, hostDurSec / subdiv);
-  const baseT = ctx.currentTime + 0.008;
+  const baseT = (anchorTime !== null ? anchorTime : ctx.currentTime) + 0.004;
   const gVoice = ST.jiPure ? 'bell' : (GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : mapVoice(gmB.pickPot.voice));
 
   let curM = hostMidi, prev1 = 12, prev2 = 12;
@@ -1364,7 +1627,9 @@ function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth) {
     }
     let r = Math.random() * sum, acc = 0, pickX = 14;
     for (let x = 0; x < 25; x++) { acc += pArr[x]; if (r <= acc) { pickX = x; break; } }
-    let nextM = curM + (pickX - 12);
+    let iv = pickX - 12;
+    if (ST.motifInvert) iv = -iv;
+    let nextM = curM + iv;
     if (ST.guard) {
       const pc = ((nextM % 12) + 12) % 12;
       const clash = ch.chord.some(cn => { const d = ((pc - (cn % 12)) + 12) % 12; return d === 1 || d === 11; });
@@ -1382,15 +1647,18 @@ function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth) {
 
     const vel = (0.18 + 0.14 * depth) * (1.0 - 0.08 * k);
     const startT = baseT + k * subSec;
-    playSynthVoice(gVoice, curM, subSec * 1.15, vel, (k % 2 === 1 ? -0.34 : 0.34), 0, startT);
-    setTimeout(() => flashKey(curM, 'nest'), Math.max(0, Math.round(k * subSec * 1000)));
+    playSynthVoice(gVoice, curM, subSec * 1.15, vel, (k % 2 === 1 ? -0.34 : 0.34), 0, startT, leadBus, 4);
+    setTimeout(() => flashKey(curM, 'nest'), Math.max(0, Math.round((startT - ctx.currentTime) * 1000)));
     observeNoteAndCompress(curM, gmB.weights);
   }
 }
 
 function restartBand() {
-  if (bandTimer) clearInterval(bandTimer);
-  if (ST.playing) bandTimer = setInterval(bandTick, ((60.0 / ST.bpm) * 0.5) * 1000);
+  if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
+  if (ST.playing && ctx) {
+    nextStepTime = ctx.currentTime + 0.03;
+    schedTimer = setInterval(schedulerTick, 25);
+  }
 }
 
 function reseedTrajectory() {
@@ -1446,9 +1714,9 @@ function toggleBand() {
   const b = document.getElementById("btn-play");
   b.innerHTML = `<span class="led-lamp"></span>${ST.playing ? '■ AUTO BAND: ON' : '▶ AUTO BAND: OFF'}`;
   b.classList.toggle("lit-green", ST.playing);
-  setStatus(ST.playing ? `PLAYING [${ST.scene.toUpperCase()}] · BPM ${ST.bpm} · Play keys to steer chords & motif!` : "STOPPED · Click ▶ AUTO BAND or play Guitar keys below");
+  setStatus(ST.playing ? `PLAYING [${ST.genreA.toUpperCase()} ⊃ ${ST.genreB.toUpperCase()}] · BPM ${ST.bpm} · Lookahead Clock + Anti-Loop Markov!` : "STOPPED · Click ▶ AUTO BAND or play Guitar keys below");
   restartBand();
-  if (ST.playing) bandTick();
+  if (ST.playing) schedulerTick();
 }
 
 function toggleSellout() {
@@ -1597,6 +1865,59 @@ function triggerModulate() {
   ST.chordStep += 1;
   setStatus(`⟳ MODULATED +${j} semitones -> New key center (+${ST.transposeSemi}st from base)!`);
 }
+
+function updateTheoryReadout() {
+  const el = document.getElementById("theory-readout");
+  if (!el) return;
+  const mTags = [];
+  if (ST.motifInvert) mTags.push("INVERT");
+  if (ST.motifRetro) mTags.push("RETRO");
+  if (ST.motifAug) mTags.push("AUG 1/2");
+  if (ST.motifDim) mTags.push("DIM 2x");
+  if (ST.motifSeq) mTags.push("SEQ");
+  const hTag = ST.harmMode.toUpperCase() + (ST.pedalPoint ? "+PEDAL" : "");
+  el.textContent = `HARMONY: ${hTag} · MOTIF: ${mTags.length ? mTags.join("+") : "DIRECT"}`;
+}
+
+function setHarmMode(m) {
+  initAudio();
+  ST.harmMode = (ST.harmMode === m) ? 'markov' : m;
+  [['251','ht-251'],['tritone','ht-tritone'],['deceptive','ht-decept'],['borrow','ht-borrow']].forEach(([k, id]) => {
+    document.getElementById(id).classList.toggle("lit-cyan", ST.harmMode === k);
+  });
+  advanceMarkovHarmony();
+  updateTheoryReadout();
+  setStatus("HARMONIC GRAMMAR: " + ST.harmMode.toUpperCase());
+}
+
+document.getElementById("btn-sf").addEventListener("click", () => {
+  initAudio();
+  ST.useSamples = !ST.useSamples;
+  const b = document.getElementById("btn-sf");
+  b.textContent = ST.useSamples ? "🎻 SAMPLES: ON" : "🎛 SYNTH ONLY";
+  b.classList.toggle("lit-green", ST.useSamples);
+  if (ST.useSamples) loadStudioSoundFonts();
+  setStatus(ST.useSamples ? "ENGINE: REAL STUDIO SOUNDFONT SAMPLES" : "ENGINE: BUILT-IN KARPLUS-STRONG & ANALOG SYNTH");
+});
+document.getElementById("btn-midi").addEventListener("click", connectWebMIDI);
+document.getElementById("midi-port").addEventListener("change", e => {
+  if (!midiAccess) return;
+  midiOutPort = e.target.value ? midiAccess.outputs.get(e.target.value) : null;
+  document.getElementById("btn-midi").classList.toggle("lit-cyan", !!midiOutPort);
+  setStatus(midiOutPort ? `🎹 MIDI OUT -> ${midiOutPort.name}` : "MIDI OUT: OFF");
+});
+
+// Wire all 10 Music Theory & Higher-Order Motif buttons!
+document.getElementById("mt-invert").addEventListener("click", () => { initAudio(); ST.motifInvert = !ST.motifInvert; document.getElementById("mt-invert").classList.toggle("lit", ST.motifInvert); updateTheoryReadout(); setStatus("MOTIF INVERSION (iv -> -iv): " + (ST.motifInvert ? "ON" : "OFF")); });
+document.getElementById("mt-retro").addEventListener("click", () => { initAudio(); ST.motifRetro = !ST.motifRetro; document.getElementById("mt-retro").classList.toggle("lit", ST.motifRetro); updateTheoryReadout(); setStatus("MOTIF RETROGRADE (backwards): " + (ST.motifRetro ? "ON" : "OFF")); });
+document.getElementById("mt-aug").addEventListener("click", () => { initAudio(); ST.motifAug = !ST.motifAug; if (ST.motifAug) { ST.motifDim = false; document.getElementById("mt-dim").classList.remove("lit"); } document.getElementById("mt-aug").classList.toggle("lit", ST.motifAug); updateTheoryReadout(); setStatus("RHYTHMIC AUGMENTATION (1/2 time): " + (ST.motifAug ? "ON" : "OFF")); });
+document.getElementById("mt-dim").addEventListener("click", () => { initAudio(); ST.motifDim = !ST.motifDim; if (ST.motifDim) { ST.motifAug = false; document.getElementById("mt-aug").classList.remove("lit"); } document.getElementById("mt-dim").classList.toggle("lit", ST.motifDim); updateTheoryReadout(); setStatus("RHYTHMIC DIMINUTION (2x double-time): " + (ST.motifDim ? "ON" : "OFF")); });
+document.getElementById("mt-seq").addEventListener("click", () => { initAudio(); ST.motifSeq = !ST.motifSeq; document.getElementById("mt-seq").classList.toggle("lit", ST.motifSeq); updateTheoryReadout(); setStatus("MELODIC SEQUENCE (+2/+2/-2 cell steps): " + (ST.motifSeq ? "ON" : "OFF")); });
+document.getElementById("ht-251").addEventListener("click", () => setHarmMode('251'));
+document.getElementById("ht-tritone").addEventListener("click", () => setHarmMode('tritone'));
+document.getElementById("ht-decept").addEventListener("click", () => setHarmMode('deceptive'));
+document.getElementById("ht-borrow").addEventListener("click", () => setHarmMode('borrow'));
+document.getElementById("ht-pedal").addEventListener("click", () => { initAudio(); ST.pedalPoint = !ST.pedalPoint; document.getElementById("ht-pedal").classList.toggle("lit-cyan", ST.pedalPoint); updateTheoryReadout(); setStatus("PEDAL POINT BASS DRONE: " + (ST.pedalPoint ? "ON" : "OFF")); });
 
 document.getElementById("st-qa").addEventListener("click", toggleQA);
 document.getElementById("st-theme").addEventListener("click", toggleThemeLock);
