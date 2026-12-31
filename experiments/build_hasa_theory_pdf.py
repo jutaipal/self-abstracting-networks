@@ -229,32 +229,32 @@ def build_pdf() -> Path:
     story.append(Paragraph("1. Separating Causal Patterns from Collateral Echoes (Autoseed)", st["h2"]))
     story.append(Paragraph(
         "A predictive model can fail because it has learned the wrong relationships, because important information is "
-        "missing, or because it has chosen an unsuitable representation. Even before fitting a predictive model, raw "
-        "pattern counts are distorted by overlap: a single true motif in a DNA sequence or protein neighborhood creates "
-        "a point-spread function of shifted copies and one-edit variants that appear enriched despite having no "
-        "independent causal effect. <b>Autoseed</b> (Nitta et al., 2015, building on q-gram string matching by Ukkonen, "
-        "1992) resolves this without arbitrary clustering thresholds by retaining only strict local maxima within "
-        "Huddinge distance 1 (one edit or one shift), measured in background-corrected excess counts rather than ratios.",
-        st["body"],
-    ))
-    story.append(Paragraph(
-        "Extending this rule from DNA strings to grids and labelled graphs introduces four formal ingredients verified "
-        "in finite models: symmetry-quotiented subgraph neighborhoods, calibrated multiplicative skirts that recover "
-        "genuine rare motifs sitting one edit off a dominant peak, isometric dyadic shells preserving rotational "
-        "invariance under exchangeable nulls (Vovk, Gammerman &amp; Shafer, 2005), and signed discrepancy detection "
-        "identifying both enriched peaks and statistically depleted holes.",
+        "missing, or because it has chosen an unsuitable representation. Even before fitting a predictive model, overlap "
+        "distorts raw pattern counts: a single true motif creates a point-spread function of shifted copies and one-edit "
+        "variants with no independent causal effect. <b>Autoseed</b> (Nitta et al., 2015; Ukkonen, 1992) deconvolves this "
+        "without clustering thresholds by keeping strict local maxima within Huddinge distance 1 (one edit or one shift) "
+        "in background-corrected excess counts rather than ratios — extended to grids and labelled graphs via calibrated "
+        "shoulders, rotational dyadic shells (Vovk, Gammerman &amp; Shafer, 2005), and signed peak/hole detection.",
         st["body"],
     ))
 
-    story.append(Paragraph("2. The Primitive Spectrum and Layer-1 Duality", st["h2"]))
+    story.append(Paragraph("2. Shards vs. Hyperspheres, Noise Subtraction, and Layer-1 Duality", st["h2"]))
     story.append(Paragraph(
-        "Representing discovered patterns immediately forces a tradeoff observed across genomics, music, and images. "
-        "Exact discrete patterns (k-mers or shards) stay sparse and preserve fine long-range correlations, whereas "
-        "probabilistic position weight matrices (PWMs) accommodate continuous variation — yet abstracting into PWMs too "
-        "early can blur subtle downstream dependencies. Formal counterexamples further establish that fixed-radius local "
-        "counts cannot separate periodic from aperiodic strings with identical short-mer histograms, and radial distances "
-        "cannot distinguish chiral mirror shapes. A complete first layer therefore pairs discrete <b>Crystal</b> "
-        "primitives with continuous spectral and oriented <b>Fluid</b> complements.",
+        "A key geometric distinction separates signal from sampling noise in discrete spaces. Sampling noise perturbs "
+        "every symbol at every position equally, filling an isotropic, high-dimensional <b>hypersphere</b>. True binding "
+        "or structural motifs, by contrast, lose affinity multiplicatively with mismatches and form a thin, "
+        "low-dimensional region along only a few tolerated directions — a <b>shard</b>. Rather than smoothing over an "
+        "isotropic sphere (which mixes noise into signal), <b>shard extension</b> subtracts the uninformative sphere "
+        "share (E₀ / 4ⁿ for an n-base extension) directly in count units, while <b>conformal hypersphere subtraction</b> "
+        "(\"pushing out noise\") removes the background hypersphere plus a calibrated noise shell before log transforms "
+        "so pure-noise coordinates collapse to zero while genuine shard signal outside the shell remains unbiased.",
+        st["body"],
+    ))
+    story.append(Paragraph(
+        "Exact discrete k-mers preserve sparse long-range correlations whereas probabilistic PWMs handle continuous "
+        "variation (risking early over-abstraction if applied too soon). Finite counterexamples further prove that "
+        "fixed-radius local counts miss global periodicity and radial distances miss chiral orientation — so Layer 1 "
+        "pairs discrete <b>Crystal</b> primitives (Autoseed shards and PWMs) with continuous <b>Fluid</b> complements.",
         st["body"],
     ))
 
@@ -269,7 +269,7 @@ def build_pdf() -> Path:
     ))
 
     story.append(_prompt_box(
-        "ORIGINAL PROMPTS — AUTOSEED FIRST PRINCIPLES AND SPARSE SHARDS VERSUS PWMs",
+        "ORIGINAL PROMPTS — AUTOSEED FIRST PRINCIPLES AND DISCRETE K-MERS VERSUS PWMs",
         [
             "\"My intuition is that autoseed is principled string algorithm (from our work with Esko Ukkonen), and "
             "therefore its extensions also, if done in a principled way...\"  |  \"remember that first layer of ASA "
@@ -486,9 +486,9 @@ def build_pdf() -> Path:
         [Paragraph("Concept", st["th"]),
          Paragraph("Epistemic Status", st["th"]),
          Paragraph("Scope and Primary Antecedents", st["th"])],
-        [Paragraph("<b>Autoseed &amp; Layer Cake</b>", st["td"]),
+        [Paragraph("<b>Autoseed, Shards &amp; Hypersphere</b>", st["td"]),
          Paragraph("Established + finite proofs", st["td"]),
-         Paragraph("Huddinge-1 deconvolution (Nitta et al., 2015; Ukkonen, 1992), conformal nulls (Vovk et al., 2005), residual unmasking SNR boost, and Layer-1 periodicity/chirality counterexamples.", st["td"])],
+         Paragraph("Huddinge-1 deconvolution (Nitta et al., 2015; Ukkonen, 1992), low-dimensional shard extension vs. isotropic noise hypersphere subtraction (Vovk et al., 2005), and Layer-1 counterexamples.", st["td"])],
         [Paragraph("<b>Bidirectional MDL &amp; ASA</b>", st["td"]),
          Paragraph("Established + finite proofs", st["td"]),
          Paragraph("MDL/Kraft (Rissanen, 1978; Barron et al., 1998) paired with adversarial critics (Schmidhuber, 1992; Goodfellow et al., 2014; Gutmann &amp; Hyvärinen, 2010); finite bloat/blindness/trap proofs.", st["td"])],

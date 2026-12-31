@@ -312,17 +312,18 @@ def build_pdf() -> Path:
     ))
 
     story.append(Paragraph(
-        "<b>When platform artifacts corrupt transfer across datasets (Nuisance Factorization and Red Plenty Mixing):</b> "
-        "Models trained on MegaScale proteolysis stability transferred poorly to Domainome cellular abundance (0.363 "
-        "Spearman ρ versus 0.490 for zero-shot ESM-2). Discovering residual clusters in count space and fitting a "
-        "training-only nuisance head that is dropped at inference — guarded against absorbing universal physical signal — "
-        "restored Domainome transfer to 0.490 ρ across 522 domains. Across heterogeneous groups, Tier 3 also evaluates "
-        "shrinkage-damped blending and worst-group-robust mixing inspired by optimal planning (the <b>Red Plenty</b> layer).",
+        "<b>When platform artifacts corrupt transfer across datasets (Hypersphere Subtraction, Nuisance Factorization, "
+        "and Red Plenty Mixing):</b> Models trained on MegaScale proteolysis stability transferred poorly to Domainome "
+        "abundance (0.363 Spearman ρ vs. 0.490 for zero-shot ESM-2). Subtracting the isotropic noise hypersphere in "
+        "count space to isolate structured residual artifacts and fitting a training-only nuisance head dropped at "
+        "inference — guarded against stealing universal physical signal — restored Domainome transfer to 0.490 ρ across "
+        "522 domains. Across heterogeneous groups, Tier 3 also evaluates shrinkage-damped blending and worst-group-robust "
+        "mixing inspired by optimal planning (the <b>Red Plenty</b> layer).",
         st["body"],
     ))
 
-    story.append(Spacer(1, 1))
-    story.append(_centered_fig(FIG_DIR / "fig2_theory_and_crossdomain.png", content_w * 0.96, 2.85 / 7.1))
+    story.append(Spacer(1, 0.5))
+    story.append(_centered_fig(FIG_DIR / "fig2_theory_and_crossdomain.png", content_w * 0.90, 2.85 / 7.1))
     story.append(Paragraph(
         "<b>Figure 2 | Empirical comparisons across domains and on the running example.</b> <b>a,</b> Relative RMSE "
         "change compared with matched black-box MLPs across seven benchmarks, including both short-chain gains (−22.7%) "
