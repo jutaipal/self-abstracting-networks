@@ -481,7 +481,34 @@ class KantorovichNovozhilovAbstractor:
         Returns `(revised, stale_nll_bits, revised_nll_bits)`."""
         Xn = np.asarray(X_new, dtype=np.float64)
         yn = np.asarray(y_new, dtype=np.float64).ravel()
-        st = self.contexts_[context_id]
+        if context_id not in self.contexts_:
+            if not self.contexts_:
+                raise ValueError(
+                    f"Cannot revise unseen context_id={context_id!r} before fit() has been called."
+                )
+            # Route unseen OOD context to the best-fitting existing cluster prototype first (BUG-004 fix)
+            best_proto = min(
+                self.contexts_.values(),
+                key=lambda cst: _binary_nll_bits(yn, _sigmoid(Xn @ cst.weights + cst.bias)),
+            )
+            st = ContextAbstractionState(
+                context_id=str(context_id),
+                cluster_id=int(best_proto.cluster_id),
+                active_feature_ids=list(best_proto.active_feature_ids),
+                active_slot_gains_bits=list(best_proto.active_slot_gains_bits),
+                weights=np.asarray(best_proto.weights, dtype=np.float64).copy(),
+                bias=float(best_proto.bias),
+                alpha_shared=float(best_proto.alpha_shared),
+                local_oof_nll_bits=0.0,
+                final_oof_nll_bits=0.0,
+                novozhilov_feedback_cost_bits=0.0,
+                revision_count=0,
+            )
+            self.contexts_[str(context_id)] = st
+            self.clusters_.setdefault(int(best_proto.cluster_id), []).append(str(context_id))
+            self._data_cache[str(context_id)] = (Xn, yn)
+        else:
+            st = self.contexts_[context_id]
         stale_nll = _binary_nll_bits(yn, _sigmoid(Xn @ st.weights + st.bias))
 
         # Fit fresh local OOF model on the new batch to check for regime drift!

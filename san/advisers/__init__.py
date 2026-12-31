@@ -37,6 +37,7 @@ from .reasoning_helper import (
     ReasoningAudit,
     ReasoningHelperAdviser,
     assess_maturity_policy,
+    detect_heavy_tails,
     load_reasoning_helper_docs,
 )
 
@@ -66,6 +67,7 @@ __all__ = [
     "VALID_ADVISER_KINDS",
     "VALID_FEATURE_KINDS",
     "assess_maturity_policy",
+    "detect_heavy_tails",
     "load_reasoning_helper_docs",
     "validate_advice_safety",
 ]

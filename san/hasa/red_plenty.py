@@ -393,13 +393,125 @@ def apply_scoped_feature_abstractor(
     return apply_kantorovich_mixer(ceiling.mix_result, lr, lp)
 
 
+@dataclass(frozen=True)
+class ContinuousKantorovichMixResult:
+    """Audit summary for group-robust continuous-regression Kantorovich convex mixing.
+
+    Generalizes `RedPlentyFewShotTheory.lean` Theorems 1, 2 & 6 (`alpha* in [0, 1]`, zero
+    intercept -> strictly preserves exact `0.000` self-bias and `0.000` antisymmetry!) to
+    continuous targets using worst-group-regularized MSE `(1 - w_worst) * mean_g + w_worst * max_g`.
+    """
+
+    alpha_star: float
+    analytic_alpha: float
+    primary_obj_mse: float
+    secondary_obj_mse: float
+    mixed_obj_mse: float
+    prior_rejected: bool
+    used_group_weighting: bool
+    worst_group_weight: float
+    n_samples: int
+    n_groups: int
+
+    def to_dict(self) -> Dict[str, object]:
+        return asdict(self)
+
+
+def fit_kantorovich_continuous_mixer(
+    pred_primary: np.ndarray,
+    pred_secondary: np.ndarray,
+    y_true: np.ndarray,
+    *,
+    groups: Optional[Sequence[object]] = None,
+    worst_group_weight: float = 0.35,
+    alpha_grid: Optional[Sequence[float]] = None,
+    reject_alpha_thresh: float = 0.02,
+) -> ContinuousKantorovichMixResult:
+    """Fit a zero-intercept, group-robust Kantorovich convex mixer `(1 - a) * primary + a * secondary`.
+
+    Preserves exact state-potential symmetries (`selfBias == 0`, `antisym == 0`) by construction
+    and protects worst-case groups (e.g., unseen homology clusters) against finite-sample
+    screen overfitting via `(1 - w_worst) * mean_group_MSE + w_worst * max_group_MSE`.
+    Automatically rejects misspecified/harmful secondary pillars (`alpha_star -> 0`).
+    """
+    y = np.asarray(y_true, dtype=np.float64).ravel()
+    pa = np.asarray(pred_primary, dtype=np.float64).ravel()
+    pb = np.asarray(pred_secondary, dtype=np.float64).ravel()
+    if not (len(y) == len(pa) == len(pb)) or len(y) < 2:
+        raise ValueError("pred_primary, pred_secondary, and y_true must have identical length >= 2")
+
+    w_worst = float(np.clip(worst_group_weight, 0.0, 1.0))
+    alphas = list(alpha_grid) if alpha_grid is not None else [i / 40.0 for i in range(41)]
+
+    grp_masks: List[np.ndarray] = []
+    if groups is not None:
+        g_arr = np.asarray(list(groups))
+        if len(g_arr) != len(y):
+            raise ValueError("groups must match length of y_true")
+        uniq_g = list(dict.fromkeys(g_arr.tolist()))
+        if len(uniq_g) >= 2:
+            grp_masks = [g_arr == ug for ug in uniq_g]
+
+    def _obj_mse(pred: np.ndarray) -> float:
+        sq = (y - pred) ** 2
+        if not grp_masks:
+            return float(np.mean(sq))
+        per_g = [float(np.mean(sq[m])) for m in grp_masks if int(np.sum(m)) > 0]
+        return float((1.0 - w_worst) * float(np.mean(per_g)) + w_worst * float(np.max(per_g)))
+
+    # Analytic L2 Kantorovich / Krogh-Vedelsby weight on pooled errors
+    ea = y - pa
+    eb = y - pb
+    denom = float(np.dot(ea - eb, ea - eb))
+    analytic_a = float(np.clip(np.dot(ea, ea - eb) / denom, 0.0, 1.0)) if denom > 1e-12 else 0.0
+
+    prim_obj = _obj_mse(pa)
+    sec_obj = _obj_mse(pb)
+    best_a = 0.0
+    best_obj = prim_obj
+
+    for a in alphas:
+        af = float(np.clip(a, 0.0, 1.0))
+        obj = _obj_mse((1.0 - af) * pa + af * pb)
+        if obj < best_obj - 1e-12:
+            best_obj = obj
+            best_a = af
+
+    return ContinuousKantorovichMixResult(
+        alpha_star=round(best_a, 4),
+        analytic_alpha=round(analytic_a, 4),
+        primary_obj_mse=round(prim_obj, 6),
+        secondary_obj_mse=round(sec_obj, 6),
+        mixed_obj_mse=round(best_obj, 6),
+        prior_rejected=bool(best_a <= float(reject_alpha_thresh)),
+        used_group_weighting=bool(grp_masks),
+        worst_group_weight=round(w_worst, 4),
+        n_samples=int(len(y)),
+        n_groups=int(len(grp_masks)),
+    )
+
+
+def apply_kantorovich_continuous_mixer(
+    mix: ContinuousKantorovichMixResult,
+    pred_primary_new: np.ndarray,
+    pred_secondary_new: np.ndarray,
+) -> np.ndarray:
+    """Apply a fitted `ContinuousKantorovichMixResult` to new continuous predictions."""
+    pa = np.asarray(pred_primary_new, dtype=np.float64).ravel()
+    pb = np.asarray(pred_secondary_new, dtype=np.float64).ravel()
+    return (1.0 - float(mix.alpha_star)) * pa + float(mix.alpha_star) * pb
+
+
 __all__ = [
+    "ContinuousKantorovichMixResult",
     "RedPlentyMixResult",
     "RedPlentyPriorMixerWorker",
     "SCOPED_ABSTRACTION_PROVENANCE",
     "ScopedAbstractionCeilingResult",
+    "apply_kantorovich_continuous_mixer",
     "apply_kantorovich_mixer",
     "apply_scoped_feature_abstractor",
+    "fit_kantorovich_continuous_mixer",
     "fit_kantorovich_oof_mixer",
     "fit_scoped_feature_abstractor",
     "kantorovich_optimal_alpha",

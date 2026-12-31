@@ -25,7 +25,11 @@ from san.advisers.protocol import Advice, AdviceAction, Adviser, AdviserBudget, 
 from san.core import ResidualPacket, capabilities_of
 from san.visionary import (
     AdviceDeviationAdviser,
+    NestedMacroInvariantOperator,
     PriorEffortField,
+    StereotypicVisionOperator,
+    SubtractiveVisionOperator,
+    VALID_VISION_MODES,
     VisionaryAdviser,
     VisionaryDestructor,
     VisionaryDirectionProposer,
@@ -745,5 +749,124 @@ def test_audit_visionary_adviser_wires_bulge_and_direction_fn_in_advise():
     proposed_pairs = [tuple(a.params["indices"]) for a in adv.actions]
     assert (3, 4) in proposed_pairs, f"direction_fn pair (3, 4) missing: {proposed_pairs}"
     assert (7, 8) in proposed_pairs, f"outward_bulge pair (7, 8) missing: {proposed_pairs}"
+
+
+def test_subtractive_stereotypic_and_nested_operators_exact_invariants():
+    """Verify pure-NumPy Subtractive, Stereotypic, and NestedMacroInvariant operators
+    enforce clutter omission, main-axis purity, peak-shift sharpening, and exact zero macro drift."""
+    assert VALID_VISION_MODES == ("expansive", "subtractive", "stereotypic", "nested")
+    rng = np.random.default_rng(2701)
+    N, D = 200, 12
+    # Construct cloud with 2 strong structural axes (0, 1) and 10 cluttered ornament axes
+    Z = rng.standard_normal((N, D)) * 0.4
+    Z[:, 0] = rng.standard_normal(N) * 3.0
+    Z[:, 1] = rng.standard_normal(N) * 2.5
+    z_ornate = np.zeros(D, dtype=np.float64)
+    z_ornate[:2] = [2.2, -1.8]
+    z_ornate[2:] = rng.standard_normal(D - 2) * 1.4
+
+    # 1. SubtractiveVisionOperator (Bauhaus / Clean Scandi)
+    sub_op = SubtractiveVisionOperator(keep_k=2, clutter_shrink=0.0).fit(Z)
+    z_sub, m_sub = sub_op.transform(z_ornate)
+    assert m_sub["clutter_omitted_pct"] > 50.0
+    assert abs(m_sub["main_axis_purity"] - 1.0) < 1e-6
+    assert float(np.linalg.norm(z_sub[2:])) < 0.35 * float(np.linalg.norm(z_ornate[2:]))
+
+    # 2. StereotypicVisionOperator (Archetypal Peak-Shift)
+    st_op = StereotypicVisionOperator(main_k=2, sharpen_alpha=1.75).fit(Z)
+    z_st, m_st = st_op.transform(z_ornate)
+    assert m_st["clutter_omitted_pct"] > 50.0
+    assert m_st["main_axis_purity"] == 1.0
+    assert abs(m_st["sharpen_factor"] - 1.75) < 1e-2
+    assert float(np.linalg.norm(z_st[:2])) > 1.4 * float(np.linalg.norm(z_ornate[:2]))
+
+    # 3. NestedMacroInvariantOperator (Theorem-3 exact macro lock)
+    nest_op = NestedMacroInvariantOperator(macro_dims=(0, 1, 2), micro_k=2, inject_scale=1.6)
+    z_donor = z_ornate.copy()
+    z_donor[0] = 99.0  # must NEVER leak into locked macro dim 0!
+    z_donor[7] = z_ornate[7] + 3.5
+    z_donor[9] = z_ornate[9] - 2.8
+    z_nest, m_nest = nest_op.inject(z_ornate, z_donor)
+    assert m_nest["max_macro_drift"] == 0.0
+    assert np.allclose(z_nest[:3], z_ornate[:3], atol=0.0)
+    assert set(m_nest["injected_dims"]) == {7, 9}
+
+
+def test_escape_solver_subtractive_stereotypic_and_nested_modes_with_kraft_gate():
+    """Verify `VisionaryEscapeSolver.escape(vision_mode=...)` cleanly accepts genuine
+    subtractive/stereotypic/nested gains, locks macro_dims bit-for-bit in nested mode,
+    and rejects pure-null noise via the Kraft Destructor."""
+    rng = np.random.default_rng(2702)
+    N, D = 220, 10
+    Z = rng.standard_normal((N, D)) * 0.6
+    Z[:, 0] = rng.standard_normal(N) * 2.8
+    Z[:, 1] = rng.standard_normal(N) * 2.4
+    pf = PriorEffortField().fit(Z)
+
+    z0 = np.zeros(D, dtype=np.float64)
+    z0[0], z0[1] = 2.0, -1.6
+    z0[2:] = np.array([1.2, -1.1, 0.9, -1.3, 1.0, -0.8, 1.1, -0.9])
+
+    # 1. Subtractive mode: rewards stripping clutter dims 2..9 to near-zero while preserving dims 0..1
+    def sub_score(z: np.ndarray) -> float:
+        clutter_e = float(np.sum(z[2:] ** 2))
+        struct_ok = float(np.sum((z[:2] - z0[:2]) ** 2))
+        return 26.0 * math.exp(-0.5 * clutter_e) - 2.0 * struct_ok
+
+    rep_sub = VisionaryEscapeSolver(vision_mode="subtractive", keep_k=2, n_jumps=12, seed=11).escape(
+        z0, sub_score, pf,
+    )
+    assert rep_sub.accepted and rep_sub.delta_bits > 15.0
+    assert float(np.linalg.norm(rep_sub.z_result[2:])) < 0.25 * float(np.linalg.norm(z0[2:]))
+
+    # 2. Stereotypic mode: rewards zero clutter AND sharpened peak-shift norm on dims 0..1
+    def stereo_score(z: np.ndarray) -> float:
+        clutter_e = float(np.sum(z[2:] ** 2))
+        mag01 = float(np.linalg.norm(z[:2]))
+        base01 = float(np.linalg.norm(z0[:2]))
+        return 28.0 * math.exp(-0.5 * clutter_e) * min(1.0, max(0.0, (mag01 / base01) - 1.0))
+
+    rep_st = VisionaryEscapeSolver(
+        vision_mode="stereotypic", keep_k=2, sharpen_alpha=1.65, n_jumps=12, seed=12,
+    ).escape(z0, stereo_score, pf)
+    assert rep_st.accepted and rep_st.delta_bits > 15.0
+    assert float(np.linalg.norm(rep_st.z_result[:2])) > 1.3 * float(np.linalg.norm(z0[:2]))
+
+    # 3. Nested mode: locks macro_dims=(0, 1) bit-for-bit while injecting sparse micro-feature on (6, 7)
+    z_donor = z0.copy()
+    z_donor[0] = -99.0  # attempt to corrupt macro dim 0
+    z_donor[6] = 4.2
+    z_donor[7] = -3.8
+
+    def nested_score(z: np.ndarray) -> float:
+        if float(np.max(np.abs(z[:2] - z0[:2]))) > 1e-12:
+            return -50.0  # strict macro-invariance oracle
+        if abs(z[6] - z0[6]) > 2.5 and abs(z[7] - z0[7]) > 2.5:
+            return 28.0
+        return 0.0
+
+    rep_nest = VisionaryEscapeSolver(
+        vision_mode="nested", macro_dims=(0, 1), keep_k=2, n_jumps=12, seed=13,
+    ).escape(z0, nested_score, pf, z_micro_source=z_donor)
+    assert rep_nest.accepted and rep_nest.delta_bits > 20.0
+    assert np.allclose(rep_nest.z_result[:2], z0[:2], atol=0.0)
+
+    # 4. Pure-null Kraft rollback check across all 3 new modes
+    for mode in ("subtractive", "stereotypic", "nested"):
+        rep_null = VisionaryEscapeSolver(vision_mode=mode, n_jumps=8, seed=14).escape(
+            z0, lambda _z: 0.0, pf,
+        )
+        assert not rep_null.accepted
+        assert np.allclose(rep_null.z_result, z0)
+
+    # 5. VisionaryDirectionProposer supports vision_mode cleanly
+    prop = VisionaryDirectionProposer(vision_mode="subtractive", keep_k=2, n_proposals=4, seed=15)
+    cands = prop.propose({"Z_prior": Z, "z0": z0})
+    assert len(cands) == 4 and all("subtractive" in c.op for c in cands)
+
+    # 6. Invalid mode raises clean ValueError
+    with pytest.raises(ValueError, match="vision_mode"):
+        VisionaryEscapeSolver(vision_mode="invalid_mode")
+
 
 

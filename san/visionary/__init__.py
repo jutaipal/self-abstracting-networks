@@ -25,6 +25,12 @@ from .deviation import (
     run_advice_deviation_ladder,
 )
 from .field import PriorEffortField
+from .operators import (
+    NestedMacroInvariantOperator,
+    StereotypicVisionOperator,
+    SubtractiveVisionOperator,
+    VALID_VISION_MODES,
+)
 from .solver import (
     EscapeReport,
     VisionaryDestructor,
@@ -41,8 +47,12 @@ __all__ = [
     "AdviceDeviationAdviser",
     "DeviationReport",
     "EscapeReport",
+    "NestedMacroInvariantOperator",
     "PriorEffortField",
+    "StereotypicVisionOperator",
+    "SubtractiveVisionOperator",
     "VALID_DEVIATION_MODES",
+    "VALID_VISION_MODES",
     "VisionaryAdviser",
     "VisionaryDestructor",
     "VisionaryDirectionProposer",

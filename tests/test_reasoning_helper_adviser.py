@@ -191,3 +191,117 @@ def test_reasoning_helper_optional_docs_and_sansession_composition():
     reports = sess.run(max_rounds=3)
     assert len(reports) >= 1
     assert sess.evaluate_test(X[260:], y[260:])["r2"] > 0.65
+
+
+def test_heavy_tail_auto_advice_and_hasa_fixes():
+    """Verify:
+      1. `detect_heavy_tails` + `ReasoningHelperAdviser` auto-detects heavy tails (F44) and
+         emits heavy-tail strategy advice, while staying silent on clean Gaussian data;
+      2. Default bounded odd monotone link in `FormulationSpecialist.reformulate` never blows up OOD;
+      3. Cluster-disjoint CV (`ParetoParentConsolidator`) + within-group decoys (`MatchedDecoyRepresentationSpecialist`);
+      4. `fit_convex_or_contrast_fusion` heavy-tail + cluster-centered Huber-IRLS and
+         `Tier0Gatekeeper` `max_q99_degradation` veto & `student_t_nu` code length."""
+    from san.advisers import detect_heavy_tails
+    from san.hasa.gates import Tier0Gatekeeper, fit_convex_or_contrast_fusion
+    from san.hasa.orchestrator import ExternalEKIPillar
+    from san.hasa.specialists import (
+        FormulationSpecialist,
+        MatchedDecoyRepresentationSpecialist,
+        ParetoParentConsolidator,
+    )
+    from san.hasa.types import MissionSpec, PillarProposal
+
+    rng = np.random.default_rng(20261)
+
+    # 1. Clean Gaussian vs heavy-tailed (Z = -10.74) automatic F44 detection
+    X_clean = rng.standard_normal((300, 6))
+    assert detect_heavy_tails(X_clean)["heavy_tail"] is False
+    rh = ReasoningHelperAdviser()
+    b = AdviserBudget(max_calls=10)
+    assert rh.advise({"n_features": 6, "stall_streak": 0, "X_train": X_clean}, [], b) is None
+
+    X_ht = X_clean.copy()
+    X_ht[:4, 0] = -10.74
+    ht_info = detect_heavy_tails(X_ht)
+    assert ht_info["heavy_tail"] is True and ht_info["max_abs_z_rob"] > 8.0
+    adv_ht = rh.advise({"n_features": 6, "stall_streak": 0, "X_train": X_ht}, [], b)
+    assert adv_ht is not None and "F44" in adv_ht.metadata["audit"]["triggered_failure_modes"]
+    assert validate_advice_safety(adv_ht, n_features=6)[0]
+    upd = [a for a in adv_ht.actions if a.action_type == "update_strategy"]
+    assert len(upd) >= 1 and upd[0].params["tail_damp_mad"] == 4.0 and upd[0].params["student_t_nu"] == 5.0
+
+    # 2. FormulationSpecialist default bounded odd link: monotone & zero OOD blowup on Z = -10.74!
+    N_sc, N_cf = 240, 120
+    p_sc = rng.standard_normal(N_sc)
+    y_sc = 1.2 * np.tanh(0.8 * p_sc) + 0.15 * rng.standard_normal(N_sc)
+    p_cf = rng.standard_normal(N_cf)
+    p_cf[:3] = -10.74  # extreme OOD excursion!
+    champ = PillarProposal(
+        name="base", role="2A_symbolic_asa", pred_screen=p_sc, pred_confirm=p_cf,
+        predictor_fn=lambda X: X[:, 0],
+    )
+    fb = FormulationSpecialist().reformulate(champ, p_sc[:, None], y_sc, p_cf[:, None], cycle_idx=1)
+    link_prop = [p for p in fb.proposals if "LinkRecal" in p.name][0]
+    assert link_prop.provenance["source"] == "formulation_bounded_odd_link"
+    assert float(np.max(np.abs(link_prop.pred_confirm))) < 15.0  # old pn^3 exploded to > 1000!
+
+    # 3. Cluster-centered Huber-IRLS + asinh tail damping beats raw contrast_ridge on shifted clusters + heavy tails
+    groups = np.repeat(np.arange(6), 40)
+    clu_shift = np.array([-0.8, -0.5, -0.2, 0.0, 0.1, -0.4])[groups]
+    p0_s = clu_shift + 0.7 * rng.standard_normal(240)
+    p1_s = clu_shift + 0.7 * rng.standard_normal(240)
+    p1_s[:4] = -12.0  # extreme pillar glitch
+    y_s = clu_shift + 0.6 * (p0_s - clu_shift) + 0.4 * (np.clip(p1_s, -3, 3) - clu_shift) + 0.2 * rng.standard_normal(240)
+    # Test confirm split has zero cluster shift (shifted relative to val_screen mean!)
+    p0_c = 0.7 * rng.standard_normal(160)
+    p1_c = 0.7 * rng.standard_normal(160)
+    p1_c[:3] = -12.0
+    y_c = 0.6 * p0_c + 0.4 * np.clip(p1_c, -3, 3) + 0.2 * rng.standard_normal(160)
+
+    _, pc_raw, _, _ = fit_convex_or_contrast_fusion(y_s, [p0_s, p1_s], [p0_c, p1_c], mode="contrast_ridge")
+    _, pc_rob, _, _ = fit_convex_or_contrast_fusion(
+        y_s, [p0_s, p1_s], [p0_c, p1_c], mode="contrast_ridge",
+        tail_damp_mad=4.0, groups_screen=groups, robust_delta=1.5,
+    )
+    assert float(np.mean((y_c - pc_rob) ** 2)) < float(np.mean((y_c - pc_raw) ** 2))
+    assert float(np.quantile(np.abs(y_c - pc_rob), 0.99)) < float(np.quantile(np.abs(y_c - pc_raw), 0.99))
+
+    # 4. Within-group decoy probe + group-disjoint consolidator CV
+    sig_true = rng.standard_normal(240)
+    resid_s = 1.5 * sig_true + 0.2 * rng.standard_normal(240)
+    pil_good = ExternalEKIPillar(name="good_src", predictor_fn=lambda X: X[:, 0])
+    pil_clu_only = ExternalEKIPillar(name="clu_shortcut", predictor_fn=lambda X: clu_shift)
+    spec_decoy = MatchedDecoyRepresentationSpecialist([pil_good, pil_clu_only], n_decoys=12, seed=7)
+    fb_d = spec_decoy.probe_catalogue(
+        np.column_stack([sig_true, clu_shift]), resid_s + clu_shift,
+        cycle_idx=1, groups_screen=groups, robust_rank=True,
+    )
+    res_map = {r.source_name: r for r in fb_d.probe_results}
+    assert res_map["good_src"].passed_decoy is True
+
+    # 5. Tier0Gatekeeper: max_q99_degradation tail veto & Student-t MDL
+    mission_ht = MissionSpec(
+        mission_name="ht_test", objective="test tail veto",
+        max_q99_degradation=0.10, student_t_nu=5.0, max_overfit_flags=None,
+    )
+    y_t = rng.standard_normal(200) * 0.5
+    gk = Tier0Gatekeeper(mission_ht, y_t, y_screen=y_t)
+    # Candidate improves MSE on 98% of points but explodes 2% tail -> MUST be vetoed by max_q99_degradation!
+    p_tail_bad = 0.8 * y_t
+    p_tail_bad[:4] = 8.0
+    ev_bad = gk.evaluate_and_gate(
+        PillarProposal(name="tail_bomb", role="2B_parallel_eki_scout", pred_screen=p_tail_bad, pred_confirm=p_tail_bad),
+        cycle_idx=1,
+    )
+    assert ev_bad.accepted is False
+    assert any("tail_q99_veto" in r for r in ev_bad.rejection_reasons)
+
+    # Consolidator group-disjoint CV runs cleanly
+    p_a = PillarProposal(name="pA", role="2A_symbolic_asa", pred_screen=p0_s, pred_confirm=0.7 * y_t[:160])
+    p_b = PillarProposal(name="pB", role="2B_parallel_eki_scout", pred_screen=p1_s, pred_confirm=0.6 * y_t[:160])
+    gk2 = Tier0Gatekeeper(MissionSpec(mission_name="c", objective="c", max_overfit_flags=None), y_t[:160], y_screen=y_s)
+    evals_c, port = ParetoParentConsolidator().consolidate_and_ablate(
+        [p_a, p_b], y_s, gk2, cycle_idx=1, groups_screen=groups,
+    )
+    assert isinstance(port.pruned_by_loo, list) and len(evals_c) >= 1
+

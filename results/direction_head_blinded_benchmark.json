@@ -1,0 +1,298 @@
+{
+  "scenario_1_contrast_sensor_network": {
+    "oracle_exact_confirm": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 6.88531,
+      "mean_realized_rel_mse_drop_pct": 90.41,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -1.72,
+      "mean_spent_cost": 6.2,
+      "mean_false_accept_rate_pct": 0.0,
+      "mean_true_discovery_recall_pct": 75.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.97488
+    },
+    "adaptive_probe_confirm_reconsider": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 5.73264,
+      "mean_realized_rel_mse_drop_pct": 75.05,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -1.72,
+      "mean_spent_cost": 6.177,
+      "mean_false_accept_rate_pct": 25.0,
+      "mean_true_discovery_recall_pct": 25.0,
+      "total_recovered_after_rejection": 15,
+      "mean_predicted_vs_realized_abs_err": 2.84387
+    },
+    "naive_insample_greedy": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -12.14877,
+      "mean_realized_rel_mse_drop_pct": -159.68,
+      "mean_final_test_cat_rate_pct": 13.17,
+      "mean_cat_rate_delta_pct": 11.44,
+      "mean_spent_cost": 6.3,
+      "mean_false_accept_rate_pct": 50.0,
+      "mean_true_discovery_recall_pct": 25.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 25.03859
+    },
+    "wide_cheap_first": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -20.13532,
+      "mean_realized_rel_mse_drop_pct": -264.05,
+      "mean_final_test_cat_rate_pct": 20.0,
+      "mean_cat_rate_delta_pct": 18.28,
+      "mean_spent_cost": 6.8,
+      "mean_false_accept_rate_pct": 100.0,
+      "mean_true_discovery_recall_pct": 25.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 20.13532
+    },
+    "narrow_single_best_probed": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -21.80714,
+      "mean_realized_rel_mse_drop_pct": -286.6,
+      "mean_final_test_cat_rate_pct": 21.28,
+      "mean_cat_rate_delta_pct": 19.56,
+      "mean_spent_cost": 3.15,
+      "mean_false_accept_rate_pct": 25.0,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 28.67508
+    },
+    "random_matched_budget": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -2.70693,
+      "mean_realized_rel_mse_drop_pct": -32.54,
+      "mean_final_test_cat_rate_pct": 6.33,
+      "mean_cat_rate_delta_pct": 4.61,
+      "mean_spent_cost": 6.6,
+      "mean_false_accept_rate_pct": 51.67,
+      "mean_true_discovery_recall_pct": 36.67,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 9.47226
+    }
+  },
+  "scenario_2_complementary_enabling_cz": {
+    "oracle_exact_confirm": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 4.99606,
+      "mean_realized_rel_mse_drop_pct": 97.27,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -1.0,
+      "mean_spent_cost": 6.267,
+      "mean_false_accept_rate_pct": 1.67,
+      "mean_true_discovery_recall_pct": 100.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.66815
+    },
+    "adaptive_probe_confirm_reconsider": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 4.52324,
+      "mean_realized_rel_mse_drop_pct": 87.97,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -1.0,
+      "mean_spent_cost": 6.7,
+      "mean_false_accept_rate_pct": 0.0,
+      "mean_true_discovery_recall_pct": 66.67,
+      "total_recovered_after_rejection": 28,
+      "mean_predicted_vs_realized_abs_err": 4.48045
+    },
+    "naive_insample_greedy": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -12.94577,
+      "mean_realized_rel_mse_drop_pct": -252.3,
+      "mean_final_test_cat_rate_pct": 16.39,
+      "mean_cat_rate_delta_pct": 15.39,
+      "mean_spent_cost": 6.247,
+      "mean_false_accept_rate_pct": 68.33,
+      "mean_true_discovery_recall_pct": 33.33,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 19.75209
+    },
+    "wide_cheap_first": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -12.39099,
+      "mean_realized_rel_mse_drop_pct": -240.77,
+      "mean_final_test_cat_rate_pct": 15.67,
+      "mean_cat_rate_delta_pct": 14.67,
+      "mean_spent_cost": 6.8,
+      "mean_false_accept_rate_pct": 100.0,
+      "mean_true_discovery_recall_pct": 33.33,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 12.39099
+    },
+    "narrow_single_best_probed": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -14.85123,
+      "mean_realized_rel_mse_drop_pct": -289.13,
+      "mean_final_test_cat_rate_pct": 19.39,
+      "mean_cat_rate_delta_pct": 18.39,
+      "mean_spent_cost": 2.8,
+      "mean_false_accept_rate_pct": 25.0,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 19.24774
+    },
+    "random_matched_budget": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": -8.22242,
+      "mean_realized_rel_mse_drop_pct": -158.86,
+      "mean_final_test_cat_rate_pct": 12.11,
+      "mean_cat_rate_delta_pct": 11.11,
+      "mean_spent_cost": 7.053,
+      "mean_false_accept_rate_pct": 71.67,
+      "mean_true_discovery_recall_pct": 55.56,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 10.16522
+    }
+  },
+  "scenario_3_real_wine_chemistry": {
+    "oracle_exact_confirm": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": 0.64464,
+      "mean_realized_rel_mse_drop_pct": 78.52,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -0.42,
+      "mean_spent_cost": 5.21,
+      "mean_false_accept_rate_pct": 10.0,
+      "mean_true_discovery_recall_pct": 95.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.17687
+    },
+    "adaptive_probe_confirm_reconsider": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": 0.46322,
+      "mean_realized_rel_mse_drop_pct": 55.87,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -0.42,
+      "mean_spent_cost": 5.585,
+      "mean_false_accept_rate_pct": 3.33,
+      "mean_true_discovery_recall_pct": 50.0,
+      "total_recovered_after_rejection": 1,
+      "mean_predicted_vs_realized_abs_err": 0.13896
+    },
+    "naive_insample_greedy": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": -4.443,
+      "mean_realized_rel_mse_drop_pct": -561.56,
+      "mean_final_test_cat_rate_pct": 35.62,
+      "mean_cat_rate_delta_pct": 35.21,
+      "mean_spent_cost": 5.55,
+      "mean_false_accept_rate_pct": 66.67,
+      "mean_true_discovery_recall_pct": 50.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 5.64179
+    },
+    "wide_cheap_first": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": -8.57917,
+      "mean_realized_rel_mse_drop_pct": -1090.81,
+      "mean_final_test_cat_rate_pct": 56.67,
+      "mean_cat_rate_delta_pct": 56.25,
+      "mean_spent_cost": 5.2,
+      "mean_false_accept_rate_pct": 100.0,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 8.57917
+    },
+    "narrow_single_best_probed": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": -13.31646,
+      "mean_realized_rel_mse_drop_pct": -1677.32,
+      "mean_final_test_cat_rate_pct": 65.42,
+      "mean_cat_rate_delta_pct": 65.0,
+      "mean_spent_cost": 2.8,
+      "mean_false_accept_rate_pct": 33.33,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 13.7734
+    },
+    "random_matched_budget": {
+      "n_runs": 10,
+      "mean_realized_test_mse_drop": -3.74159,
+      "mean_realized_rel_mse_drop_pct": -467.03,
+      "mean_final_test_cat_rate_pct": 29.38,
+      "mean_cat_rate_delta_pct": 28.96,
+      "mean_spent_cost": 5.5,
+      "mean_false_accept_rate_pct": 70.0,
+      "mean_true_discovery_recall_pct": 35.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 4.01108
+    }
+  },
+  "scenario_4_narrow_wins_regime": {
+    "oracle_exact_confirm": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 6.11237,
+      "mean_realized_rel_mse_drop_pct": 96.78,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -0.78,
+      "mean_spent_cost": 6.187,
+      "mean_false_accept_rate_pct": 3.33,
+      "mean_true_discovery_recall_pct": 100.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.97529
+    },
+    "adaptive_probe_confirm_reconsider": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 6.11242,
+      "mean_realized_rel_mse_drop_pct": 96.78,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -0.78,
+      "mean_spent_cost": 5.9,
+      "mean_false_accept_rate_pct": 0.0,
+      "mean_true_discovery_recall_pct": 100.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.87567
+    },
+    "naive_insample_greedy": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 0.37937,
+      "mean_realized_rel_mse_drop_pct": 5.97,
+      "mean_final_test_cat_rate_pct": 1.0,
+      "mean_cat_rate_delta_pct": 0.22,
+      "mean_spent_cost": 5.947,
+      "mean_false_accept_rate_pct": 56.67,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 3.90238
+    },
+    "wide_cheap_first": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 0.35678,
+      "mean_realized_rel_mse_drop_pct": 5.44,
+      "mean_final_test_cat_rate_pct": 1.0,
+      "mean_cat_rate_delta_pct": 0.22,
+      "mean_spent_cost": 6.4,
+      "mean_false_accept_rate_pct": 100.0,
+      "mean_true_discovery_recall_pct": 0.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.508
+    },
+    "narrow_single_best_probed": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 6.11242,
+      "mean_realized_rel_mse_drop_pct": 96.78,
+      "mean_final_test_cat_rate_pct": 0.0,
+      "mean_cat_rate_delta_pct": -0.78,
+      "mean_spent_cost": 5.9,
+      "mean_false_accept_rate_pct": 0.0,
+      "mean_true_discovery_recall_pct": 100.0,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 0.87605
+    },
+    "random_matched_budget": {
+      "n_runs": 15,
+      "mean_realized_test_mse_drop": 2.13392,
+      "mean_realized_rel_mse_drop_pct": 34.23,
+      "mean_final_test_cat_rate_pct": 0.56,
+      "mean_cat_rate_delta_pct": -0.22,
+      "mean_spent_cost": 6.36,
+      "mean_false_accept_rate_pct": 73.33,
+      "mean_true_discovery_recall_pct": 33.33,
+      "total_recovered_after_rejection": 0,
+      "mean_predicted_vs_realized_abs_err": 2.30858
+    }
+  }
+}

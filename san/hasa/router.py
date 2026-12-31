@@ -101,7 +101,11 @@ class StrategicMetaAuditor:
 
         # Priority 3: Representation Ceiling (low r_BB with remaining error) -> Parallel EKI Scout!
         # Lean Theorems 3 & 7: orthogonal multi-pillar & correlated-contrast unlocks require external EKI pillars!
-        hit_repr_ceiling = (state.adversary_rbb_r2 < self.mission.rbb_ceiling_threshold) or (state.stall_streak >= 1)
+        hit_repr_ceiling = (
+            (state.adversary_rbb_r2 < self.mission.rbb_ceiling_threshold)
+            or (state.stall_streak >= 1)
+            or ("2A_symbolic_asa" not in avail)
+        )
         if hit_repr_ceiling and ("2B_parallel_eki_scout" in avail) and len(state.unused_eki_pillars) > 0:
             return Tier1Directive(
                 cycle_idx=cyc,

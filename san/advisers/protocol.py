@@ -57,6 +57,10 @@ VALID_ACTION_TYPES = frozenset({
 
 VALID_FEATURE_KINDS = frozenset({
     "linear",
+    "square",
+    "abs",
+    "threshold",
+    "hinge_pos",
     "pair_prod",
     "pair_and",
     "corr_diff",
@@ -64,8 +68,6 @@ VALID_FEATURE_KINDS = frozenset({
     "abs_diff",
     "xor2",
     "xor3",
-    "square",
-    "threshold",
     "eki_product",
     "pos_part_prod",
     "neg_part_prod",
@@ -353,7 +355,7 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                 return False, f"action[{idx}] kind={kind!r} requires exactly 2 indices"
             if kind == "xor3" and len(indices) != 3:
                 return False, f"action[{idx}] kind='xor3' requires exactly 3 indices"
-            if kind in ("linear", "square", "threshold") and len(indices) != 1:
+            if kind in ("linear", "square", "abs", "threshold", "hinge_pos") and len(indices) != 1:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 1 index"
 
     return True, "ok"
