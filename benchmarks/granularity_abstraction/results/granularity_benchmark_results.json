@@ -1,0 +1,4406 @@
+{
+  "wall_seconds": 258.95,
+  "phase1_source": {
+    "source_tasks": [
+      {
+        "task_id": "S1_go_5x5_raw",
+        "true_granularity": 3,
+        "true_rec": true,
+        "used_rec": true,
+        "evals": 28,
+        "n_dark_inter": 1,
+        "min_inter_corr": 0.0,
+        "ood_rmse": 0.0,
+        "ood_r2": 1.0,
+        "atomic_bits": 58.38,
+        "compressed_bits": 30.27,
+        "expr": "+1.0000*sum(mul(Fix[M1](nbr_any(seed), seed, eq_seed), eq(0)))",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "nbr_any",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 1
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 0
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 2
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 3,
+            "granularity": 3,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": true,
+            "convergence_mode": "tarski_lattice",
+            "uses_param": null,
+            "dark_intermediates": 1,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      },
+      {
+        "task_id": "S2_bridge_121_src",
+        "true_granularity": 5,
+        "true_rec": true,
+        "used_rec": true,
+        "evals": 28,
+        "n_dark_inter": 2,
+        "min_inter_corr": 0.0521,
+        "ood_rmse": 0.0,
+        "ood_r2": 1.0,
+        "atomic_bits": 66.72,
+        "compressed_bits": 30.27,
+        "expr": "+1.0000*sum(mul(Fix[M1](seed, eq(2), eq_seed), feat(0)))",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "nbr_any",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "nbr_any",
+                              "args": [
+                                {
+                                  "op": "slot",
+                                  "args": [],
+                                  "val": 0
+                                }
+                              ],
+                              "val": null
+                            },
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 1
+                            }
+                          ],
+                          "val": null
+                        }
+                      ],
+                      "val": null
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 2
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 3,
+            "granularity": 5,
+            "hop_span": 2,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": true,
+            "convergence_mode": "tarski_lattice",
+            "uses_param": null,
+            "dark_intermediates": 2,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      },
+      {
+        "task_id": "S3_laplacian_L2_src",
+        "true_granularity": 2,
+        "true_rec": false,
+        "used_rec": false,
+        "evals": 14,
+        "n_dark_inter": 2,
+        "min_inter_corr": 0.15,
+        "ood_rmse": 0.0,
+        "ood_r2": 1.0,
+        "atomic_bits": 33.36,
+        "compressed_bits": 16.84,
+        "expr": "+1.0000*at_seed(M1(M1(feat(0))))",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                },
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 1,
+            "granularity": 2,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": false,
+            "convergence_mode": "none",
+            "uses_param": null,
+            "dark_intermediates": 2,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      },
+      {
+        "task_id": "S4_ppr_fp_src",
+        "true_granularity": 2,
+        "true_rec": true,
+        "used_rec": false,
+        "evals": 56,
+        "n_dark_inter": 0,
+        "min_inter_corr": 0.0439,
+        "ood_rmse": 0.007989,
+        "ood_r2": 0.9999,
+        "atomic_bits": 83.4,
+        "compressed_bits": 66.95,
+        "expr": "+1.9974*sum(mul(sub(damp_mix(seed, nbr_mean(damp_mix(seed, nbr_mean(nbr_mean(nbr_mean(seed))); gamma)); gamma), nbr_mean(sub(damp_mix(seed, nbr_mean(nbr_mean(nbr_mean(seed))); gamma), M1(M1(M1(nbr_mean(nbr_mean(seed)), seed), seed), seed)))), feat(0))) +0.0015 {gamma=0.6053}",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "damp_mix",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 1
+                },
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": "gamma"
+            },
+            "n_slots": 2,
+            "granularity": 2,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": true,
+            "convergence_mode": "banach_contraction",
+            "uses_param": "gamma",
+            "dark_intermediates": 0,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      },
+      {
+        "task_id": "S5_grid5_comp_size",
+        "true_granularity": 3,
+        "true_rec": true,
+        "used_rec": false,
+        "evals": 42,
+        "n_dark_inter": 6,
+        "min_inter_corr": 0.0001,
+        "ood_rmse": 4.941044,
+        "ood_r2": -0.4764,
+        "atomic_bits": 100.08,
+        "compressed_bits": 75.82,
+        "expr": "+3.1919*sum(M1(M1(nbr_any(seed), eq_seed), eq_seed)) -4.1614*sum(sub(nbr_mean(mul(nbr_mean(mul(nbr_any(seed), eq_seed)), eq_seed)), M2(M2(M2(mul(nbr_mean(mul(nbr_any(seed), eq_seed)), eq_seed)))))) +1.0012",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 1
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 2,
+            "granularity": 2,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": false,
+            "convergence_mode": "none",
+            "uses_param": null,
+            "dark_intermediates": 6,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          },
+          {
+            "macro_id": "M2",
+            "body": {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 1,
+            "granularity": 1,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": false,
+            "convergence_mode": "none",
+            "uses_param": null,
+            "dark_intermediates": 6,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      },
+      {
+        "task_id": "S6_go_5x5_capped2",
+        "true_granularity": 3,
+        "true_rec": false,
+        "used_rec": false,
+        "evals": 28,
+        "n_dark_inter": 1,
+        "min_inter_corr": 0.0,
+        "ood_rmse": 0.0,
+        "ood_r2": 1.0,
+        "atomic_bits": 58.38,
+        "compressed_bits": 33.52,
+        "expr": "+1.0000*sum(mul(M1(M1(nbr_any(seed), seed, eq_seed), seed, eq_seed), eq(0)))",
+        "discovered_macros": [
+          {
+            "macro_id": "M1",
+            "body": {
+              "op": "nbr_any",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 1
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 0
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 2
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            "n_slots": 3,
+            "granularity": 3,
+            "hop_span": 1,
+            "is_endomorphism": true,
+            "is_pair_endo": false,
+            "is_fixpoint_admissible": true,
+            "convergence_mode": "tarski_lattice",
+            "uses_param": null,
+            "dark_intermediates": 1,
+            "usage_count": 1,
+            "origin": "repetition",
+            "sub_fragments": []
+          }
+        ]
+      }
+    ],
+    "learned_library": {
+      "M1": {
+        "macro_id": "M1",
+        "body": {
+          "op": "nbr_any",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 1
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 2
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 3,
+        "granularity": 3,
+        "hop_span": 1,
+        "is_endomorphism": true,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": true,
+        "convergence_mode": "tarski_lattice",
+        "uses_param": null,
+        "dark_intermediates": 1,
+        "usage_count": 2,
+        "origin": "repetition",
+        "sub_fragments": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 2
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          }
+        ]
+      },
+      "M2": {
+        "macro_id": "M2",
+        "body": {
+          "op": "or",
+          "args": [
+            {
+              "op": "slot",
+              "args": [],
+              "val": 0
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "nbr_any",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "nbr_any",
+                          "args": [
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 0
+                            }
+                          ],
+                          "val": null
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 1
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                },
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 2
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 3,
+        "granularity": 5,
+        "hop_span": 2,
+        "is_endomorphism": true,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": true,
+        "convergence_mode": "tarski_lattice",
+        "uses_param": null,
+        "dark_intermediates": 2,
+        "usage_count": 1,
+        "origin": "repetition",
+        "sub_fragments": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "nbr_any",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "nbr_any",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          }
+                        ],
+                        "val": null
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 1
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "slot",
+                "args": [],
+                "val": 2
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "nbr_any",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "nbr_any",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              }
+            ],
+            "val": null
+          }
+        ]
+      },
+      "M3": {
+        "macro_id": "M3",
+        "body": {
+          "op": "nbr_mean",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                },
+                {
+                  "op": "eq_seed",
+                  "args": [],
+                  "val": null
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 1,
+        "granularity": 2,
+        "hop_span": 1,
+        "is_endomorphism": true,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 7,
+        "origin": "anti_unification",
+        "sub_fragments": []
+      },
+      "M4": {
+        "macro_id": "M4",
+        "body": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "slot",
+              "args": [],
+              "val": 0
+            },
+            {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 1,
+        "granularity": 2,
+        "hop_span": 1,
+        "is_endomorphism": true,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 2,
+        "usage_count": 5,
+        "origin": "repetition",
+        "sub_fragments": []
+      },
+      "M5": {
+        "macro_id": "M5",
+        "body": {
+          "op": "damp_mix",
+          "args": [
+            {
+              "op": "slot",
+              "args": [],
+              "val": 1
+            },
+            {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": "gamma"
+        },
+        "n_slots": 2,
+        "granularity": 2,
+        "hop_span": 1,
+        "is_endomorphism": true,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": true,
+        "convergence_mode": "banach_contraction",
+        "uses_param": "gamma",
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "repetition",
+        "sub_fragments": []
+      }
+    },
+    "coarse_whole_library": {
+      "W1": {
+        "macro_id": "W1",
+        "body": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "nbr_any",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "nbr_any",
+                          "args": [
+                            {
+                              "op": "or",
+                              "args": [
+                                {
+                                  "op": "slot",
+                                  "args": [],
+                                  "val": 0
+                                },
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "op": "nbr_any",
+                                      "args": [
+                                        {
+                                          "op": "slot",
+                                          "args": [],
+                                          "val": 0
+                                        }
+                                      ],
+                                      "val": null
+                                    },
+                                    {
+                                      "op": "slot",
+                                      "args": [],
+                                      "val": 1
+                                    }
+                                  ],
+                                  "val": null
+                                }
+                              ],
+                              "val": null
+                            }
+                          ],
+                          "val": null
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 1
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "slot",
+              "args": [],
+              "val": 2
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 3,
+        "granularity": 8,
+        "hop_span": 3,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 2,
+        "origin": "whole_program",
+        "sub_fragments": []
+      },
+      "W2": {
+        "macro_id": "W2",
+        "body": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "nbr_any",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "nbr_any",
+                                  "args": [
+                                    {
+                                      "op": "slot",
+                                      "args": [],
+                                      "val": 0
+                                    }
+                                  ],
+                                  "val": null
+                                },
+                                {
+                                  "op": "slot",
+                                  "args": [],
+                                  "val": 1
+                                }
+                              ],
+                              "val": null
+                            }
+                          ],
+                          "val": null
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 2
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "nbr_any",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "nbr_any",
+                              "args": [
+                                {
+                                  "op": "or",
+                                  "args": [
+                                    {
+                                      "op": "slot",
+                                      "args": [],
+                                      "val": 0
+                                    },
+                                    {
+                                      "op": "mul",
+                                      "args": [
+                                        {
+                                          "op": "nbr_any",
+                                          "args": [
+                                            {
+                                              "op": "mul",
+                                              "args": [
+                                                {
+                                                  "op": "nbr_any",
+                                                  "args": [
+                                                    {
+                                                      "op": "slot",
+                                                      "args": [],
+                                                      "val": 0
+                                                    }
+                                                  ],
+                                                  "val": null
+                                                },
+                                                {
+                                                  "op": "slot",
+                                                  "args": [],
+                                                  "val": 1
+                                                }
+                                              ],
+                                              "val": null
+                                            }
+                                          ],
+                                          "val": null
+                                        },
+                                        {
+                                          "op": "slot",
+                                          "args": [],
+                                          "val": 2
+                                        }
+                                      ],
+                                      "val": null
+                                    }
+                                  ],
+                                  "val": null
+                                }
+                              ],
+                              "val": null
+                            },
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 1
+                            }
+                          ],
+                          "val": null
+                        }
+                      ],
+                      "val": null
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 2
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "slot",
+              "args": [],
+              "val": 3
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 4,
+        "granularity": 11,
+        "hop_span": 4,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "whole_program",
+        "sub_fragments": []
+      },
+      "W3": {
+        "macro_id": "W3",
+        "body": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                },
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "nbr_mean",
+                      "args": [
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 0
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 1,
+        "granularity": 4,
+        "hop_span": 2,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "whole_program",
+        "sub_fragments": []
+      },
+      "W4": {
+        "macro_id": "W4",
+        "body": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "damp_mix",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    },
+                    {
+                      "op": "nbr_mean",
+                      "args": [
+                        {
+                          "op": "damp_mix",
+                          "args": [
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 0
+                            },
+                            {
+                              "op": "nbr_mean",
+                              "args": [
+                                {
+                                  "op": "nbr_mean",
+                                  "args": [
+                                    {
+                                      "op": "nbr_mean",
+                                      "args": [
+                                        {
+                                          "op": "slot",
+                                          "args": [],
+                                          "val": 0
+                                        }
+                                      ],
+                                      "val": null
+                                    }
+                                  ],
+                                  "val": null
+                                }
+                              ],
+                              "val": null
+                            }
+                          ],
+                          "val": "gamma"
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": "gamma"
+                },
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "damp_mix",
+                          "args": [
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 0
+                            },
+                            {
+                              "op": "nbr_mean",
+                              "args": [
+                                {
+                                  "op": "nbr_mean",
+                                  "args": [
+                                    {
+                                      "op": "nbr_mean",
+                                      "args": [
+                                        {
+                                          "op": "slot",
+                                          "args": [],
+                                          "val": 0
+                                        }
+                                      ],
+                                      "val": null
+                                    }
+                                  ],
+                                  "val": null
+                                }
+                              ],
+                              "val": null
+                            }
+                          ],
+                          "val": "gamma"
+                        },
+                        {
+                          "op": "damp_mix",
+                          "args": [
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 0
+                            },
+                            {
+                              "op": "nbr_mean",
+                              "args": [
+                                {
+                                  "op": "damp_mix",
+                                  "args": [
+                                    {
+                                      "op": "slot",
+                                      "args": [],
+                                      "val": 0
+                                    },
+                                    {
+                                      "op": "nbr_mean",
+                                      "args": [
+                                        {
+                                          "op": "damp_mix",
+                                          "args": [
+                                            {
+                                              "op": "slot",
+                                              "args": [],
+                                              "val": 0
+                                            },
+                                            {
+                                              "op": "nbr_mean",
+                                              "args": [
+                                                {
+                                                  "op": "nbr_mean",
+                                                  "args": [
+                                                    {
+                                                      "op": "nbr_mean",
+                                                      "args": [
+                                                        {
+                                                          "op": "slot",
+                                                          "args": [],
+                                                          "val": 0
+                                                        }
+                                                      ],
+                                                      "val": null
+                                                    }
+                                                  ],
+                                                  "val": null
+                                                }
+                                              ],
+                                              "val": null
+                                            }
+                                          ],
+                                          "val": "gamma"
+                                        }
+                                      ],
+                                      "val": null
+                                    }
+                                  ],
+                                  "val": "gamma"
+                                }
+                              ],
+                              "val": null
+                            }
+                          ],
+                          "val": "gamma"
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "slot",
+              "args": [],
+              "val": 1
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 2,
+        "granularity": 12,
+        "hop_span": 6,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "whole_program",
+        "sub_fragments": []
+      },
+      "W5": {
+        "macro_id": "W5",
+        "body": {
+          "op": "nbr_mean",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "nbr_any",
+                          "args": [
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 0
+                            }
+                          ],
+                          "val": null
+                        },
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 1
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                },
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 1
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 2,
+        "granularity": 5,
+        "hop_span": 3,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "whole_program",
+        "sub_fragments": []
+      },
+      "M6": {
+        "macro_id": "M6",
+        "body": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "nbr_mean",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "nbr_any",
+                              "args": [
+                                {
+                                  "op": "slot",
+                                  "args": [],
+                                  "val": 0
+                                }
+                              ],
+                              "val": null
+                            },
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 1
+                            }
+                          ],
+                          "val": null
+                        }
+                      ],
+                      "val": null
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 1
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "nbr_mean",
+              "args": [
+                {
+                  "op": "nbr_mean",
+                  "args": [
+                    {
+                      "op": "nbr_mean",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "nbr_mean",
+                              "args": [
+                                {
+                                  "op": "mul",
+                                  "args": [
+                                    {
+                                      "op": "nbr_any",
+                                      "args": [
+                                        {
+                                          "op": "slot",
+                                          "args": [],
+                                          "val": 0
+                                        }
+                                      ],
+                                      "val": null
+                                    },
+                                    {
+                                      "op": "slot",
+                                      "args": [],
+                                      "val": 1
+                                    }
+                                  ],
+                                  "val": null
+                                }
+                              ],
+                              "val": null
+                            },
+                            {
+                              "op": "slot",
+                              "args": [],
+                              "val": 1
+                            }
+                          ],
+                          "val": null
+                        }
+                      ],
+                      "val": null
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        "n_slots": 2,
+        "granularity": 8,
+        "hop_span": 5,
+        "is_endomorphism": false,
+        "is_pair_endo": false,
+        "is_fixpoint_admissible": false,
+        "convergence_mode": "none",
+        "uses_param": null,
+        "dark_intermediates": 0,
+        "usage_count": 1,
+        "origin": "whole_program",
+        "sub_fragments": []
+      }
+    },
+    "granularity_spectrum_source": [
+      {
+        "max_granularity": 1,
+        "n_macros": 0,
+        "mean_macro_granularity": 1.0,
+        "library_bits": 0.0,
+        "corpus_code_bits": 333.59,
+        "total_two_part_bits": 333.59,
+        "compression_ratio": 1.2,
+        "n_dark_bridges": 0
+      },
+      {
+        "max_granularity": 2,
+        "n_macros": 3,
+        "mean_macro_granularity": 2.0,
+        "library_bits": 45.87,
+        "corpus_code_bits": 278.91,
+        "total_two_part_bits": 324.78,
+        "compression_ratio": 1.233,
+        "n_dark_bridges": 1
+      },
+      {
+        "max_granularity": 3,
+        "n_macros": 4,
+        "mean_macro_granularity": 2.25,
+        "library_bits": 70.89,
+        "corpus_code_bits": 238.65,
+        "total_two_part_bits": 309.53,
+        "compression_ratio": 1.293,
+        "n_dark_bridges": 2
+      },
+      {
+        "max_granularity": 5,
+        "n_macros": 5,
+        "mean_macro_granularity": 2.8,
+        "library_bits": 104.25,
+        "corpus_code_bits": 207.72,
+        "total_two_part_bits": 311.97,
+        "compression_ratio": 1.283,
+        "n_dark_bridges": 3
+      },
+      {
+        "max_granularity": 9,
+        "n_macros": 5,
+        "mean_macro_granularity": 2.8,
+        "library_bits": 104.25,
+        "corpus_code_bits": 207.72,
+        "total_two_part_bits": 311.97,
+        "compression_ratio": 1.283,
+        "n_dark_bridges": 3
+      },
+      {
+        "max_granularity": 99,
+        "n_macros": 6,
+        "mean_macro_granularity": 8.0,
+        "library_bits": 258.54,
+        "corpus_code_bits": 201.53,
+        "total_two_part_bits": 460.06,
+        "compression_ratio": 0.87,
+        "n_dark_bridges": 0
+      }
+    ]
+  },
+  "phase2_transfer": {
+    "transfer_tasks": [
+      {
+        "task_id": "G1_tree_z2_parity_weighted",
+        "split_group": "transfer_dark_cross",
+        "title": "Cross-Family: Tree Z2 Even-Hop Weighted Parity (N=12->30)",
+        "true_granularity": 5,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 449,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 26.94,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq_seed, eq_seed), feat(0)))",
+            "wall_s": 2.572
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 449,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 26.94,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq_seed, eq_seed), feat(0)))",
+            "wall_s": 2.463
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.897185,
+              "r2": 0.5291,
+              "cat_rate": 0.06667,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 2.650767,
+              "r2": 0.2366,
+              "cat_rate": 0.42778,
+              "exact_rate": 0.00556
+            },
+            "evals": 20,
+            "beam_fields": 561,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 33.36,
+            "compressed_bits": 25.18,
+            "expr": "+1.8013*at_seed(M1(M1(mul(feat(0), eq_seed)))) -0.0013",
+            "wall_s": 2.689
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.034078,
+              "r2": 0.3745,
+              "cat_rate": 0.08889,
+              "exact_rate": 0.22222
+            },
+            "ood": {
+              "rmse": 2.799468,
+              "r2": 0.1486,
+              "cat_rate": 0.42222,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 18,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9730*at_seed(feat(0)) -0.0014",
+            "wall_s": 0.016
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 1.034078,
+              "r2": 0.3745,
+              "cat_rate": 0.08889,
+              "exact_rate": 0.22222
+            },
+            "ood": {
+              "rmse": 2.799468,
+              "r2": 0.1486,
+              "cat_rate": 0.42222,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 270,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9730*at_seed(feat(0)) -0.0014",
+            "wall_s": 0.224
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 449,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 26.94,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq_seed, eq_seed), feat(0)))",
+            "wall_s": 2.534
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 449,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 26.94,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq_seed, eq_seed), feat(0)))",
+            "wall_s": 2.499
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 328,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 26.94,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq_seed, eq_seed), feat(0)))",
+            "wall_s": 0.212
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.939636,
+              "r2": 0.4835,
+              "cat_rate": 0.07778,
+              "exact_rate": 0.03333
+            },
+            "ood": {
+              "rmse": 2.72616,
+              "r2": 0.1926,
+              "cat_rate": 0.46111,
+              "exact_rate": 0.0
+            },
+            "wall_s": 5.322
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.036027,
+              "r2": 0.3721,
+              "cat_rate": 0.07778,
+              "exact_rate": 0.04444
+            },
+            "ood": {
+              "rmse": 2.735232,
+              "r2": 0.1872,
+              "cat_rate": 0.43333,
+              "exact_rate": 0.0
+            },
+            "wall_s": 10.341
+          }
+        }
+      },
+      {
+        "task_id": "G2_bipartite_z2_parity_cnt",
+        "split_group": "transfer_dark_cross",
+        "title": "Cross-Family: Bipartite Graph Z2 Parity Count (N=14->34)",
+        "true_granularity": 5,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 301,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 18.6,
+            "expr": "+1.0000*sum(Fix[M2](seed, eq_seed, eq_seed))",
+            "wall_s": 0.488
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 301,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 18.6,
+            "expr": "+1.0000*sum(Fix[M2](seed, eq_seed, eq_seed))",
+            "wall_s": 0.484
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 1.755942,
+              "r2": 0.2764,
+              "cat_rate": 0.14444,
+              "exact_rate": 0.44444
+            },
+            "evals": 20,
+            "beam_fields": 526,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 33.67,
+            "expr": "+1.0000*sum(or(seed, M1(M1(M1(M1(seed, eq_seed), eq_seed), eq_seed), eq_seed)))",
+            "wall_s": 0.707
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.454834,
+              "r2": -0.0554,
+              "cat_rate": 0.21111,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 7.500749,
+              "r2": -12.2034,
+              "cat_rate": 0.99444,
+              "exact_rate": 0.0
+            },
+            "evals": 6,
+            "beam_fields": 4,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(+1.9556)",
+            "wall_s": 0.006
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.443124,
+              "r2": 0.9021,
+              "cat_rate": 0.0,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 1.933287,
+              "r2": 0.1229,
+              "cat_rate": 0.30556,
+              "exact_rate": 0.01111
+            },
+            "evals": 30,
+            "beam_fields": 402,
+            "n_branches": 3,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 5,
+            "atomic_bits": 187.65,
+            "compressed_bits": 69.78,
+            "expr": "+0.4901*sum(or(seed, W1(seed, eq_seed, eq_seed))) +9.7347*mean(and_not(W1(or(seed, W1(seed, eq_seed, eq_seed)), eq_seed, eq_seed), or(seed, W1(seed, eq_seed, eq_seed)))) +0.3756*sum(mul(W3(seed), eq_seed)) -0.0679",
+            "wall_s": 0.371
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 301,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 18.6,
+            "expr": "+1.0000*sum(Fix[M2](seed, eq_seed, eq_seed))",
+            "wall_s": 0.604
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 301,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 18.6,
+            "expr": "+1.0000*sum(Fix[M2](seed, eq_seed, eq_seed))",
+            "wall_s": 0.536
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 206,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 18.6,
+            "expr": "+1.0000*sum(Fix[M2](seed, eq_seed, eq_seed))",
+            "wall_s": 0.117
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.84796,
+              "r2": 0.6415,
+              "cat_rate": 0.04444,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.569873,
+              "r2": -0.5499,
+              "cat_rate": 0.40556,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 0.959
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 0.800859,
+              "r2": 0.6802,
+              "cat_rate": 0.04444,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.945928,
+              "r2": 0.1114,
+              "cat_rate": 0.31667,
+              "exact_rate": 0.0
+            },
+            "wall_s": 1.349
+          }
+        }
+      },
+      {
+        "task_id": "G3_ws_bridge_121_large",
+        "split_group": "transfer_dark_cross",
+        "title": "Watts-Strogatz Small-World 1-2-1 Bridge (N=14->34)",
+        "true_granularity": 5,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 834,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.866
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 834,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.96
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 1.159769,
+              "r2": 0.5516,
+              "cat_rate": 0.07778,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.239029,
+              "r2": 0.489,
+              "cat_rate": 0.37778,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 620,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 16.68,
+            "compressed_bits": 16.68,
+            "expr": "+8.5498*mean(mul(feat(0), eq_seed)) +0.0435",
+            "wall_s": 0.734
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.159769,
+              "r2": 0.5516,
+              "cat_rate": 0.07778,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.239029,
+              "r2": 0.489,
+              "cat_rate": 0.37778,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 21,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 16.68,
+            "compressed_bits": 16.68,
+            "expr": "+8.5498*mean(mul(feat(0), eq_seed)) +0.0435",
+            "wall_s": 0.019
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.944325,
+              "r2": 0.7027,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.398339,
+              "r2": 0.4137,
+              "cat_rate": 0.38889,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 935,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 3,
+            "atomic_bits": 66.72,
+            "compressed_bits": 32.83,
+            "expr": "+0.7427*sum(mul(or(seed, W1(seed, eq(2), eq_seed)), feat(0))) +0.0148",
+            "wall_s": 0.734
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 834,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.935
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 834,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.871
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 700,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 66.72,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M2](seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.543
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.078588,
+              "r2": 0.6122,
+              "cat_rate": 0.04444,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.518585,
+              "r2": 0.765,
+              "cat_rate": 0.17222,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.769
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.105125,
+              "r2": 0.5928,
+              "cat_rate": 0.06667,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.57575,
+              "r2": 0.7469,
+              "cat_rate": 0.2,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 1.279
+          }
+        }
+      },
+      {
+        "task_id": "G4_ba_bridge_capped1",
+        "split_group": "transfer_no_rec",
+        "title": "BA Scale-Free Capped-1 Bridge (Recursion WRONG, g=5!)",
+        "true_granularity": 5,
+        "true_needs_recursion": false,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 849,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 50.04,
+            "compressed_bits": 30.11,
+            "expr": "+1.0000*sum(mul(M2(seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.916
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 849,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 50.04,
+            "compressed_bits": 30.11,
+            "expr": "+1.0000*sum(mul(M2(seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.824
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.599517,
+              "r2": 0.8794,
+              "cat_rate": 0.02222,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.021762,
+              "r2": 0.7875,
+              "cat_rate": 0.05,
+              "exact_rate": 0.01111
+            },
+            "evals": 30,
+            "beam_fields": 1206,
+            "n_branches": 3,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 9,
+            "atomic_bits": 150.12,
+            "compressed_bits": 133.59,
+            "expr": "+1.3475*sum(mul(damp_mix(seed, nbr_mean(mul(nbr_any(seed), eq(2))); gamma), feat(0))) -33.8354*sum(mul(sub(damp_mix(seed, nbr_mean(mul(nbr_any(seed), eq(2))); gamma), mul(M1(M1(seed, eq(2)), eq(2)), eq_seed)), feat(0))) +7.0708*mean(mul(and_not(nbr_any(mul(nbr_any(seed), eq(2))), seed), feat(0))) -0.0809 {gamma=0.0208}",
+            "wall_s": 3.541
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.032702,
+              "r2": 0.6422,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679505,
+              "r2": 0.4257,
+              "cat_rate": 0.22222,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 21,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 16.68,
+            "compressed_bits": 16.68,
+            "expr": "+0.5266*sum(mul(feat(0), eq_seed)) -0.0498",
+            "wall_s": 0.02
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.613169,
+              "r2": 0.8738,
+              "cat_rate": 0.0,
+              "exact_rate": 0.03333
+            },
+            "ood": {
+              "rmse": 1.287535,
+              "r2": 0.6625,
+              "cat_rate": 0.11111,
+              "exact_rate": 0.02222
+            },
+            "evals": 20,
+            "beam_fields": 913,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 3,
+            "atomic_bits": 66.72,
+            "compressed_bits": 32.83,
+            "expr": "+0.7921*sum(mul(or(seed, W1(seed, eq(2), eq_seed)), feat(0))) -0.0095",
+            "wall_s": 0.89
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 849,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 50.04,
+            "compressed_bits": 30.11,
+            "expr": "+1.0000*sum(mul(M2(seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.838
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 849,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 50.04,
+            "compressed_bits": 30.11,
+            "expr": "+1.0000*sum(mul(M2(seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.834
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 688,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 50.04,
+            "compressed_bits": 30.11,
+            "expr": "+1.0000*sum(mul(M2(seed, eq(2), eq_seed), feat(0)))",
+            "wall_s": 0.553
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.980697,
+              "r2": 0.6773,
+              "cat_rate": 0.02222,
+              "exact_rate": 0.04444
+            },
+            "ood": {
+              "rmse": 1.838054,
+              "r2": 0.3122,
+              "cat_rate": 0.25,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.58
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.068379,
+              "r2": 0.617,
+              "cat_rate": 0.07778,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.588265,
+              "r2": 0.4864,
+              "cat_rate": 0.19444,
+              "exact_rate": 0.01667
+            },
+            "wall_s": 0.911
+          }
+        }
+      },
+      {
+        "task_id": "G5_go_7x7_free_raw",
+        "split_group": "transfer_granularity",
+        "title": "7x7 Go Liberties (Arbitrary Seeds, k<=3 -> k>=5, g=3)",
+        "true_granularity": 3,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 599,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 25.94,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, seed, eq_seed), eq(0)))",
+            "wall_s": 0.595
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 599,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 25.94,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, seed, eq_seed), eq(0)))",
+            "wall_s": 0.59
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.526376,
+              "r2": 0.8419,
+              "cat_rate": 0.0,
+              "exact_rate": 0.2
+            },
+            "ood": {
+              "rmse": 5.502667,
+              "r2": -1.2541,
+              "cat_rate": 0.67222,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1002,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 1,
+            "atomic_bits": 66.72,
+            "compressed_bits": 66.72,
+            "expr": "-0.9208*sum(sub(nbr_mean(mul(nbr_any(seed), eq(-1))), nbr_mean(nbr_any(seed)))) +26.6201*mean(mul(nbr_any(mul(nbr_any(seed), eq_seed)), eq(0))) +0.0032",
+            "wall_s": 1.118
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.333698,
+              "r2": -0.0151,
+              "cat_rate": 0.1125,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 7.028479,
+              "r2": -2.6775,
+              "cat_rate": 0.82222,
+              "exact_rate": 0.0
+            },
+            "evals": 4,
+            "beam_fields": 4,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(+2.0250)",
+            "wall_s": 0.009
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 5.349974,
+              "r2": -1.1308,
+              "cat_rate": 0.6,
+              "exact_rate": 0.13889
+            },
+            "evals": 10,
+            "beam_fields": 197,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 20.32,
+            "expr": "+1.0000*sum(W1(seed, eq_seed, eq(0)))",
+            "wall_s": 0.133
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 599,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 25.94,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, seed, eq_seed), eq(0)))",
+            "wall_s": 0.667
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 599,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 25.94,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, seed, eq_seed), eq(0)))",
+            "wall_s": 0.604
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 451,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 25.94,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, seed, eq_seed), eq(0)))",
+            "wall_s": 0.265
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.110658,
+              "r2": 0.2961,
+              "cat_rate": 0.0625,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 5.881308,
+              "r2": -1.575,
+              "cat_rate": 0.77778,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.557
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 0.675277,
+              "r2": 0.7398,
+              "cat_rate": 0.0125,
+              "exact_rate": 0.025
+            },
+            "ood": {
+              "rmse": 6.271803,
+              "r2": -1.9283,
+              "cat_rate": 0.81667,
+              "exact_rate": 0.0
+            },
+            "wall_s": 1.013
+          }
+        }
+      },
+      {
+        "task_id": "G6_hex_laplacian_L2",
+        "split_group": "transfer_no_rec",
+        "title": "6-Neighbor Hex Lattice Confounded Biharmonic L^2 (c_g~N(0,30^2))",
+        "true_granularity": 2,
+        "true_needs_recursion": false,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1963,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 13.43,
+            "expr": "+1.0000*at_seed(M4(M4(feat(0))))",
+            "wall_s": 2.031
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1963,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 13.43,
+            "expr": "+1.0000*at_seed(M4(M4(feat(0))))",
+            "wall_s": 2.007
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 755,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 16.84,
+            "expr": "+1.0000*at_seed(M1(M1(feat(0))))",
+            "wall_s": 0.829
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.621951,
+              "r2": -0.0089,
+              "cat_rate": 0.375,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.3386,
+              "r2": -0.006,
+              "cat_rate": 0.22778,
+              "exact_rate": 0.00556
+            },
+            "evals": 10,
+            "beam_fields": 13,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.1321)",
+            "wall_s": 0.015
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 355,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 29.19,
+            "compressed_bits": 12.98,
+            "expr": "+1.0000*at_seed(W3(feat(0)))",
+            "wall_s": 0.273
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1963,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 13.43,
+            "expr": "+1.0000*at_seed(M4(M4(feat(0))))",
+            "wall_s": 2.007
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1963,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 13.43,
+            "expr": "+1.0000*at_seed(M4(M4(feat(0))))",
+            "wall_s": 2.006
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1640,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 33.36,
+            "compressed_bits": 13.43,
+            "expr": "+1.0000*at_seed(M4(M4(feat(0))))",
+            "wall_s": 1.547
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.660937,
+              "r2": -0.058,
+              "cat_rate": 0.3625,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.49757,
+              "r2": -0.2591,
+              "cat_rate": 0.34444,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 0.523
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.631649,
+              "r2": -0.021,
+              "cat_rate": 0.3375,
+              "exact_rate": 0.025
+            },
+            "ood": {
+              "rmse": 1.421043,
+              "r2": -0.1337,
+              "cat_rate": 0.27778,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.96
+          }
+        }
+      },
+      {
+        "task_id": "G7_ba_laplacian_L1_split",
+        "split_group": "transfer_granularity",
+        "title": "Granularity Split Test: BA Single-Order Laplacian L^1 (breaks coarse L^2!)",
+        "true_granularity": 2,
+        "true_needs_recursion": false,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 777,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 20.85,
+            "compressed_bits": 11.11,
+            "expr": "+1.0000*at_seed(M4(feat(0)))",
+            "wall_s": 0.826
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 777,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 20.85,
+            "compressed_bits": 11.11,
+            "expr": "+1.0000*at_seed(M4(feat(0)))",
+            "wall_s": 0.764
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 340,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 16.68,
+            "compressed_bits": 16.68,
+            "expr": "+1.0000*at_seed(sub(feat(0), nbr_mean(feat(0))))",
+            "wall_s": 0.431
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.182168,
+              "r2": -0.0406,
+              "cat_rate": 0.15,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.256392,
+              "r2": -0.0025,
+              "cat_rate": 0.23889,
+              "exact_rate": 0.00556
+            },
+            "evals": 10,
+            "beam_fields": 13,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0930)",
+            "wall_s": 0.012
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.022581,
+              "r2": 0.9996,
+              "cat_rate": 0.0,
+              "exact_rate": 0.3375
+            },
+            "ood": {
+              "rmse": 0.02284,
+              "r2": 0.9997,
+              "cat_rate": 0.0,
+              "exact_rate": 0.39444
+            },
+            "evals": 30,
+            "beam_fields": 1773,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 162.63,
+            "compressed_bits": 51.46,
+            "expr": "+1.9399*at_seed(sub(feat(0), W4(feat(0), eq_seed))) -0.2518*at_seed(sub(sub(feat(0), W4(feat(0), eq_seed)), W3(feat(0)))) -0.0002 {gamma=0.4467}",
+            "wall_s": 2.229
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 777,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 20.85,
+            "compressed_bits": 11.11,
+            "expr": "+1.0000*at_seed(M4(feat(0)))",
+            "wall_s": 0.845
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 777,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 20.85,
+            "compressed_bits": 11.11,
+            "expr": "+1.0000*at_seed(M4(feat(0)))",
+            "wall_s": 1.072
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 659,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 20.85,
+            "compressed_bits": 11.11,
+            "expr": "+1.0000*at_seed(M4(feat(0)))",
+            "wall_s": 0.659
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.259128,
+              "r2": -0.1805,
+              "cat_rate": 0.2375,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.360623,
+              "r2": -0.1758,
+              "cat_rate": 0.25,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 0.897
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.602142,
+              "r2": -0.9112,
+              "cat_rate": 0.2125,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.834927,
+              "r2": -4.1042,
+              "cat_rate": 0.41111,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 1.541
+          }
+        }
+      },
+      {
+        "task_id": "G8_tree_weighted_subtree",
+        "split_group": "transfer_granularity",
+        "title": "Granularity Split Test: Tree Weighted Subtree Sum (breaks coarse S1/S5!)",
+        "true_granularity": 3,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": false,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 668,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 26.98,
+            "expr": "+1.0000*sum(mul(Fix[M6](seed, seed, eq_seed), feat(0)))",
+            "wall_s": 1.259
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 668,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 26.98,
+            "expr": "+1.0000*sum(mul(Fix[M6](seed, seed, eq_seed), feat(0)))",
+            "wall_s": 1.123
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 632,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 50.04,
+            "compressed_bits": 26.1,
+            "expr": "+1.0000*sum(mul(Fix[M1](seed, eq_seed), feat(0)))",
+            "wall_s": 1.261
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 0.698371,
+              "r2": 0.469,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 9.764496,
+              "r2": -4.032,
+              "cat_rate": 1.0,
+              "exact_rate": 0.0
+            },
+            "evals": 20,
+            "beam_fields": 22,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.8583*at_seed(feat(0)) +0.5468",
+            "wall_s": 0.028
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 4.133744,
+              "r2": 0.0982,
+              "cat_rate": 0.37778,
+              "exact_rate": 0.33333
+            },
+            "evals": 10,
+            "beam_fields": 243,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 62.55,
+            "compressed_bits": 28.66,
+            "expr": "+1.0000*sum(mul(or(seed, W1(seed, eq_seed, eq_seed)), feat(0)))",
+            "wall_s": 0.276
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 6.217007,
+              "r2": -1.0399,
+              "cat_rate": 0.70556,
+              "exact_rate": 0.11667
+            },
+            "evals": 10,
+            "beam_fields": 668,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(M6(M6(seed, seed, eq_seed), seed, eq_seed), feat(0)))",
+            "wall_s": 1.219
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 668,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 26.98,
+            "expr": "+1.0000*sum(mul(Fix[M6](seed, seed, eq_seed), feat(0)))",
+            "wall_s": 1.095
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 10,
+            "beam_fields": 522,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 54.21,
+            "compressed_bits": 31.11,
+            "expr": "+1.0000*sum(mul(Fix[M6](seed, seed, eq_seed), feat(0)))",
+            "wall_s": 0.529
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.355608,
+              "r2": 0.8623,
+              "cat_rate": 0.0,
+              "exact_rate": 0.0375
+            },
+            "ood": {
+              "rmse": 5.854532,
+              "r2": -0.8089,
+              "cat_rate": 0.78889,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.948
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 0.398307,
+              "r2": 0.8273,
+              "cat_rate": 0.0,
+              "exact_rate": 0.025
+            },
+            "ood": {
+              "rmse": 5.426221,
+              "r2": -0.5539,
+              "cat_rate": 0.76667,
+              "exact_rate": 0.0
+            },
+            "wall_s": 1.352
+          }
+        }
+      },
+      {
+        "task_id": "G9_ws_noisy_ppr_g075",
+        "split_group": "transfer_granularity",
+        "title": "WS Noisy Damped PPR (Unseen gamma=0.75, N=20->36, g=2)",
+        "true_granularity": 2,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": false,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.002058,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.001676,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 30,
+            "beam_fields": 3516,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 41.7,
+            "compressed_bits": 22.77,
+            "expr": "+2.4938*sum(mul(Fix[M5](seed, seed), feat(0))) -0.7932 {gamma=0.7494}",
+            "wall_s": 3.976
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.002058,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.001676,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 2232,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 41.7,
+            "compressed_bits": 22.77,
+            "expr": "+2.4938*sum(mul(Fix[M5](seed, seed), feat(0))) -0.7932 {gamma=0.7494}",
+            "wall_s": 2.448
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.019971,
+              "r2": 0.9993,
+              "cat_rate": 0.0,
+              "exact_rate": 0.41111
+            },
+            "ood": {
+              "rmse": 0.019774,
+              "r2": 0.9991,
+              "cat_rate": 0.0,
+              "exact_rate": 0.33333
+            },
+            "evals": 30,
+            "beam_fields": 1587,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 4,
+            "atomic_bits": 104.25,
+            "compressed_bits": 78.31,
+            "expr": "+2.4892*sum(mul(damp_mix(seed, M1(M1(M1(seed))); gamma), feat(0))) +1.1891*sum(mul(nbr_mean(sub(damp_mix(seed, M1(M1(M1(seed))); gamma), nbr_mean(nbr_mean(seed)))), feat(0))) -0.7904 {gamma=0.7402}",
+            "wall_s": 2.872
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 0.160383,
+              "r2": 0.956,
+              "cat_rate": 0.13333,
+              "exact_rate": 0.06667
+            },
+            "ood": {
+              "rmse": 0.12534,
+              "r2": 0.9638,
+              "cat_rate": 0.03889,
+              "exact_rate": 0.06667
+            },
+            "evals": 30,
+            "beam_fields": 75,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 1,
+            "atomic_bits": 37.53,
+            "compressed_bits": 37.53,
+            "expr": "+1.6663*sum(mul(damp_mix(seed, nbr_mean(seed); gamma), feat(0))) +0.2332*sum(nbr_any(seed)) -0.7953 {gamma=0.5050}",
+            "wall_s": 0.079
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.226989,
+              "r2": 0.9118,
+              "cat_rate": 0.22222,
+              "exact_rate": 0.03333
+            },
+            "ood": {
+              "rmse": 0.626141,
+              "r2": 0.096,
+              "cat_rate": 0.82778,
+              "exact_rate": 0.01111
+            },
+            "evals": 30,
+            "beam_fields": 1587,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 29.19,
+            "compressed_bits": 29.19,
+            "expr": "+22.3210*mean(mul(nbr_mean(seed), feat(0))) +0.7829*at_seed(feat(0)) -0.1515",
+            "wall_s": 1.538
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.002058,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.001676,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 30,
+            "beam_fields": 3516,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 41.7,
+            "compressed_bits": 22.77,
+            "expr": "+2.4938*sum(mul(Fix[M5](seed, seed), feat(0))) -0.7932 {gamma=0.7494}",
+            "wall_s": 3.746
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.002058,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.001676,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 30,
+            "beam_fields": 3516,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 41.7,
+            "compressed_bits": 22.77,
+            "expr": "+2.4938*sum(mul(Fix[M5](seed, seed), feat(0))) -0.7932 {gamma=0.7494}",
+            "wall_s": 3.682
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.002058,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.001676,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 1778,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 41.7,
+            "compressed_bits": 22.77,
+            "expr": "+2.4938*sum(mul(Fix[M5](seed, seed), feat(0))) -0.7932 {gamma=0.7494}",
+            "wall_s": 1.729
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.454036,
+              "r2": 0.6471,
+              "cat_rate": 0.51111,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 0.832316,
+              "r2": -0.5973,
+              "cat_rate": 0.91111,
+              "exact_rate": 0.01111
+            },
+            "wall_s": 0.582
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 0.519593,
+              "r2": 0.5378,
+              "cat_rate": 0.53333,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 0.849814,
+              "r2": -0.6651,
+              "cat_rate": 0.9,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.834
+          }
+        }
+      },
+      {
+        "task_id": "G10_null_noise_dark",
+        "split_group": "transfer_null",
+        "title": "Pure Gaussian Noise Control (Must Accept 0 Edits under Dark Search!)",
+        "true_granularity": 0,
+        "true_needs_recursion": false,
+        "has_dark_intermediates": false,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 1169,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 1.06
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 1169,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 0.977
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 361,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 0.519
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 15,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 0.013
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 501,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 0.417
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 1169,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 1.554
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 1169,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 1.68
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 1.190846,
+              "r2": -0.0022,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "ood": {
+              "rmse": 1.032631,
+              "r2": -0.0373,
+              "cat_rate": 0.00625,
+              "exact_rate": 0.0125
+            },
+            "evals": 10,
+            "beam_fields": 982,
+            "n_branches": 0,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 0.0,
+            "compressed_bits": 0.0,
+            "expr": "const(-0.0599)",
+            "wall_s": 0.991
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.212663,
+              "r2": -0.0393,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.157025,
+              "r2": -0.3023,
+              "cat_rate": 0.025,
+              "exact_rate": 0.0125
+            },
+            "wall_s": 0.917
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 1.215423,
+              "r2": -0.044,
+              "cat_rate": 0.025,
+              "exact_rate": 0.025
+            },
+            "ood": {
+              "rmse": 1.322487,
+              "r2": -0.7014,
+              "cat_rate": 0.04375,
+              "exact_rate": 0.00625
+            },
+            "wall_s": 1.494
+          }
+        }
+      },
+      {
+        "task_id": "G11_wall_oddcycle_parity",
+        "split_group": "transfer_hard_wall",
+        "title": "Hard Wall #1: Non-Bipartite Triangle Shortest-Path Parity (breaks scalar g=5!)",
+        "true_granularity": 13,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.834196,
+              "r2": 0.8898,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.522458,
+              "r2": 0.7839,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1352,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 108.42,
+            "compressed_bits": 81.11,
+            "expr": "+8.5665*mean(mul(or(seed, M6(M6(seed, eq_seed), eq_seed)), feat(0))) -10.8619*mean(mul(sub(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), mul(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), neq_seed)), feat(0))) -0.1000",
+            "wall_s": 2.787
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.834196,
+              "r2": 0.8898,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.522458,
+              "r2": 0.7839,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1352,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 108.42,
+            "compressed_bits": 81.11,
+            "expr": "+8.5665*mean(mul(or(seed, M6(M6(seed, eq_seed), eq_seed)), feat(0))) -10.8619*mean(mul(sub(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), mul(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), neq_seed)), feat(0))) -0.1000",
+            "wall_s": 2.728
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.748927,
+              "r2": 0.9112,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 0.989488,
+              "r2": 0.9087,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.02778
+            },
+            "evals": 30,
+            "beam_fields": 992,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 1,
+            "atomic_bits": 62.55,
+            "compressed_bits": 46.03,
+            "expr": "+0.9213*sum(mul(and_not(mul(nbr_any(M1(M1(nbr_any(seed)))), eq_seed), nbr_any(seed)), feat(0))) +0.0990",
+            "wall_s": 2.51
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 0.934718,
+              "r2": 0.8616,
+              "cat_rate": 0.04444,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 1.602468,
+              "r2": 0.7606,
+              "cat_rate": 0.20556,
+              "exact_rate": 0.0
+            },
+            "evals": 30,
+            "beam_fields": 41,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 37.53,
+            "compressed_bits": 37.53,
+            "expr": "+13.5055*mean(mul(feat(0), eq_seed)) -5.0424*at_seed(nbr_mean(mul(feat(0), eq_seed))) +0.0992",
+            "wall_s": 0.061
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.879222,
+              "r2": 0.8776,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.540351,
+              "r2": 0.7788,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 581,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 166.8,
+            "compressed_bits": 51.46,
+            "expr": "+10.8483*mean(sub(feat(0), W4(feat(0), neq_seed))) -2.4597*at_seed(sub(sub(feat(0), W4(feat(0), neq_seed)), W3(sub(feat(0), W4(feat(0), neq_seed))))) +0.0114 {gamma=0.0208}",
+            "wall_s": 1.391
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.834196,
+              "r2": 0.8898,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.522458,
+              "r2": 0.7839,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1352,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 108.42,
+            "compressed_bits": 81.11,
+            "expr": "+8.5665*mean(mul(or(seed, M6(M6(seed, eq_seed), eq_seed)), feat(0))) -10.8619*mean(mul(sub(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), mul(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), neq_seed)), feat(0))) -0.1000",
+            "wall_s": 2.845
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.834196,
+              "r2": 0.8898,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.522458,
+              "r2": 0.7839,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1352,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 108.42,
+            "compressed_bits": 81.11,
+            "expr": "+8.5665*mean(mul(or(seed, M6(M6(seed, eq_seed), eq_seed)), feat(0))) -10.8619*mean(mul(sub(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), mul(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), neq_seed)), feat(0))) -0.1000",
+            "wall_s": 2.701
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.834196,
+              "r2": 0.8898,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 1.522458,
+              "r2": 0.7839,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 1092,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 2,
+            "atomic_bits": 108.42,
+            "compressed_bits": 81.11,
+            "expr": "+8.5665*mean(mul(or(seed, M6(M6(seed, eq_seed), eq_seed)), feat(0))) -10.8619*mean(mul(sub(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), mul(sub(M1(seed, seed, eq_seed), nbr_mean(M1(seed, seed, eq_seed))), neq_seed)), feat(0))) -0.1000",
+            "wall_s": 1.698
+          },
+          "SAN_WithPairState_Diag": {
+            "id": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "ood": {
+              "rmse": 0.0,
+              "r2": 1.0,
+              "cat_rate": 0.0,
+              "exact_rate": 1.0
+            },
+            "evals": 20,
+            "beam_fields": 778,
+            "n_branches": 1,
+            "used_recursion": true,
+            "disaggregated": [],
+            "n_dark_inter": 6,
+            "atomic_bits": 104.25,
+            "compressed_bits": 39.49,
+            "expr": "+1.0000*sum(mul(fst(Fix[P6](pair(seed, zeros), eq_seed)), feat(0)))",
+            "wall_s": 27.083
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 1.820733,
+              "r2": 0.475,
+              "cat_rate": 0.2,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.593471,
+              "r2": 0.373,
+              "cat_rate": 0.43889,
+              "exact_rate": 0.0
+            },
+            "wall_s": 0.929
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 2.008157,
+              "r2": 0.3613,
+              "cat_rate": 0.28889,
+              "exact_rate": 0.0
+            },
+            "ood": {
+              "rmse": 2.525606,
+              "r2": 0.4053,
+              "cat_rate": 0.40556,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 1.934
+          }
+        }
+      },
+      {
+        "task_id": "G12_wall_3hop_double_dark",
+        "split_group": "transfer_hard_wall",
+        "title": "Hard Wall #2: 3-Hop Double-Dark Bridge 1-2-3-1 (True Granularity g=7!)",
+        "true_granularity": 7,
+        "true_needs_recursion": true,
+        "has_dark_intermediates": true,
+        "arms": {
+          "SAN_Learned_Gran_IAD": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 2634,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 3.973
+          },
+          "SAN_Learned_NoSplit": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 20,
+            "beam_fields": 1653,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 2.436
+          },
+          "Fixed_Fine_g1_DarkL4": {
+            "id": {
+              "rmse": 0.599129,
+              "r2": 0.795,
+              "cat_rate": 0.02222,
+              "exact_rate": 0.04444
+            },
+            "ood": {
+              "rmse": 1.499486,
+              "r2": 0.4609,
+              "cat_rate": 0.18333,
+              "exact_rate": 0.01111
+            },
+            "evals": 30,
+            "beam_fields": 1012,
+            "n_branches": 2,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 3,
+            "atomic_bits": 54.21,
+            "compressed_bits": 46.03,
+            "expr": "+0.9738*at_seed(feat(0)) +0.4869*sum(mul(nbr_mean(mul(M1(M1(seed)), eq(3))), feat(0))) -0.0432",
+            "wall_s": 2.185
+          },
+          "Fixed_Fine_g1_Greedy": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 20,
+            "beam_fields": 18,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 0.025
+          },
+          "Fixed_Coarse_Whole": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 20,
+            "beam_fields": 870,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 1.115
+          },
+          "SAN_Learned_NoQuery": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 2634,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 4.051
+          },
+          "SAN_Learned_RandQuery": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 30,
+            "beam_fields": 2634,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [
+              "M1",
+              "M2"
+            ],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 4.193
+          },
+          "Always_Closure_Fixed": {
+            "id": {
+              "rmse": 0.848425,
+              "r2": 0.589,
+              "cat_rate": 0.05556,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.679252,
+              "r2": 0.3239,
+              "cat_rate": 0.21667,
+              "exact_rate": 0.00556
+            },
+            "evals": 20,
+            "beam_fields": 1344,
+            "n_branches": 1,
+            "used_recursion": false,
+            "disaggregated": [],
+            "n_dark_inter": 0,
+            "atomic_bits": 8.34,
+            "compressed_bits": 8.34,
+            "expr": "+0.9841*at_seed(feat(0)) -0.0397",
+            "wall_s": 1.642
+          },
+          "MPNN_GNN_3L": {
+            "id": {
+              "rmse": 0.787117,
+              "r2": 0.6462,
+              "cat_rate": 0.03333,
+              "exact_rate": 0.01111
+            },
+            "ood": {
+              "rmse": 1.331719,
+              "r2": 0.5748,
+              "cat_rate": 0.13333,
+              "exact_rate": 0.00556
+            },
+            "wall_s": 1.069
+          },
+          "MPNN_GNN_6L": {
+            "id": {
+              "rmse": 0.794358,
+              "r2": 0.6397,
+              "cat_rate": 0.04444,
+              "exact_rate": 0.02222
+            },
+            "ood": {
+              "rmse": 1.364033,
+              "r2": 0.5539,
+              "cat_rate": 0.13333,
+              "exact_rate": 0.01667
+            },
+            "wall_s": 1.869
+          }
+        }
+      }
+    ],
+    "granularity_spectrum_transfer": [
+      {
+        "label": "g=1 (Fine)",
+        "g_cap": 1,
+        "n_macros": 0,
+        "solved_of_9": 3,
+        "mean_ood_rmse": 2.24481,
+        "mean_evals": 17.8,
+        "atomic_bits": 250.2,
+        "two_part_bits": 193.2,
+        "mdl_ratio": 1.295
+      },
+      {
+        "label": "g<=2",
+        "g_cap": 2,
+        "n_macros": 3,
+        "solved_of_9": 3,
+        "mean_ood_rmse": 2.68488,
+        "mean_evals": 15.1,
+        "atomic_bits": 375.3,
+        "two_part_bits": 284.0,
+        "mdl_ratio": 1.321
+      },
+      {
+        "label": "g<=3",
+        "g_cap": 3,
+        "n_macros": 4,
+        "solved_of_9": 5,
+        "mean_ood_rmse": 0.86048,
+        "mean_evals": 13.3,
+        "atomic_bits": 325.3,
+        "two_part_bits": 256.9,
+        "mdl_ratio": 1.266
+      },
+      {
+        "label": "g<=5 (Learned)",
+        "g_cap": 5,
+        "n_macros": 5,
+        "solved_of_9": 9,
+        "mean_ood_rmse": 0.00019,
+        "mean_evals": 9.8,
+        "atomic_bits": 437.8,
+        "two_part_bits": 311.2,
+        "mdl_ratio": 1.407
+      },
+      {
+        "label": "WHOLE (Coarse)",
+        "g_cap": 99,
+        "n_macros": 6,
+        "solved_of_9": 4,
+        "mean_ood_rmse": 0.87513,
+        "mean_evals": 16.0,
+        "atomic_bits": 721.4,
+        "two_part_bits": 724.7,
+        "mdl_ratio": 0.995
+      }
+    ]
+  }
+}

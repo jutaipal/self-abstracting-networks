@@ -1,0 +1,1516 @@
+{
+  "source_tasks": [
+    {
+      "task_id": "S1_go_5x5_raw",
+      "true_granularity": 3,
+      "true_rec": true,
+      "used_rec": true,
+      "evals": 28,
+      "n_dark_inter": 1,
+      "min_inter_corr": 0.0,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 58.38,
+      "compressed_bits": 30.27,
+      "expr": "+1.0000*sum(mul(Fix[M1](nbr_any(seed), seed, eq_seed), eq(0)))",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "nbr_any",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 2
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 3,
+          "granularity": 3,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "dark_intermediates": 1,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    },
+    {
+      "task_id": "S2_bridge_121_src",
+      "true_granularity": 5,
+      "true_rec": true,
+      "used_rec": true,
+      "evals": 28,
+      "n_dark_inter": 2,
+      "min_inter_corr": 0.0521,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 66.72,
+      "compressed_bits": 30.27,
+      "expr": "+1.0000*sum(mul(Fix[M1](seed, eq(2), eq_seed), feat(0)))",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "nbr_any",
+                            "args": [
+                              {
+                                "op": "slot",
+                                "args": [],
+                                "val": 0
+                              }
+                            ],
+                            "val": null
+                          },
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 1
+                          }
+                        ],
+                        "val": null
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 2
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 3,
+          "granularity": 5,
+          "hop_span": 2,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "dark_intermediates": 2,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    },
+    {
+      "task_id": "S3_laplacian_L2_src",
+      "true_granularity": 2,
+      "true_rec": false,
+      "used_rec": false,
+      "evals": 14,
+      "n_dark_inter": 2,
+      "min_inter_corr": 0.15,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 33.36,
+      "compressed_bits": 16.84,
+      "expr": "+1.0000*at_seed(M1(M1(feat(0))))",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 1,
+          "granularity": 2,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": false,
+          "convergence_mode": "none",
+          "uses_param": null,
+          "dark_intermediates": 2,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    },
+    {
+      "task_id": "S4_ppr_fp_src",
+      "true_granularity": 2,
+      "true_rec": true,
+      "used_rec": false,
+      "evals": 56,
+      "n_dark_inter": 0,
+      "min_inter_corr": 0.0439,
+      "ood_rmse": 0.007989,
+      "ood_r2": 0.9999,
+      "atomic_bits": 83.4,
+      "compressed_bits": 66.95,
+      "expr": "+1.9974*sum(mul(sub(damp_mix(seed, nbr_mean(damp_mix(seed, nbr_mean(nbr_mean(nbr_mean(seed))); gamma)); gamma), nbr_mean(sub(damp_mix(seed, nbr_mean(nbr_mean(nbr_mean(seed))); gamma), M1(M1(M1(nbr_mean(nbr_mean(seed)), seed), seed), seed)))), feat(0))) +0.0015 {gamma=0.6053}",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "damp_mix",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              },
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": "gamma"
+          },
+          "n_slots": 2,
+          "granularity": 2,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "banach_contraction",
+          "uses_param": "gamma",
+          "dark_intermediates": 0,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    },
+    {
+      "task_id": "S5_grid5_comp_size",
+      "true_granularity": 3,
+      "true_rec": true,
+      "used_rec": false,
+      "evals": 42,
+      "n_dark_inter": 6,
+      "min_inter_corr": 0.0001,
+      "ood_rmse": 4.941044,
+      "ood_r2": -0.4764,
+      "atomic_bits": 100.08,
+      "compressed_bits": 75.82,
+      "expr": "+3.1919*sum(M1(M1(nbr_any(seed), eq_seed), eq_seed)) -4.1614*sum(sub(nbr_mean(mul(nbr_mean(mul(nbr_any(seed), eq_seed)), eq_seed)), M2(M2(M2(mul(nbr_mean(mul(nbr_any(seed), eq_seed)), eq_seed)))))) +1.0012",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 2,
+          "granularity": 2,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": false,
+          "convergence_mode": "none",
+          "uses_param": null,
+          "dark_intermediates": 6,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        },
+        {
+          "macro_id": "M2",
+          "body": {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 1,
+          "granularity": 1,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": false,
+          "convergence_mode": "none",
+          "uses_param": null,
+          "dark_intermediates": 6,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    },
+    {
+      "task_id": "S6_go_5x5_capped2",
+      "true_granularity": 3,
+      "true_rec": false,
+      "used_rec": false,
+      "evals": 28,
+      "n_dark_inter": 1,
+      "min_inter_corr": 0.0,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 58.38,
+      "compressed_bits": 33.52,
+      "expr": "+1.0000*sum(mul(M1(M1(nbr_any(seed), seed, eq_seed), seed, eq_seed), eq(0)))",
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "nbr_any",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 2
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 3,
+          "granularity": 3,
+          "hop_span": 1,
+          "is_endomorphism": true,
+          "is_pair_endo": false,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "dark_intermediates": 1,
+          "usage_count": 1,
+          "origin": "repetition",
+          "sub_fragments": []
+        }
+      ]
+    }
+  ],
+  "learned_library": {
+    "M1": {
+      "macro_id": "M1",
+      "body": {
+        "op": "nbr_any",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 2
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 3,
+      "granularity": 3,
+      "hop_span": 1,
+      "is_endomorphism": true,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "tarski_lattice",
+      "uses_param": null,
+      "dark_intermediates": 1,
+      "usage_count": 2,
+      "origin": "repetition",
+      "sub_fragments": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "slot",
+              "args": [],
+              "val": 1
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                },
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 2
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        }
+      ]
+    },
+    "M2": {
+      "macro_id": "M2",
+      "body": {
+        "op": "or",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 0
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "nbr_any",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "nbr_any",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          }
+                        ],
+                        "val": null
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 1
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "slot",
+                "args": [],
+                "val": 2
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 3,
+      "granularity": 5,
+      "hop_span": 2,
+      "is_endomorphism": true,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "tarski_lattice",
+      "uses_param": null,
+      "dark_intermediates": 2,
+      "usage_count": 1,
+      "origin": "repetition",
+      "sub_fragments": [
+        {
+          "op": "mul",
+          "args": [
+            {
+              "op": "nbr_any",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "nbr_any",
+                      "args": [
+                        {
+                          "op": "slot",
+                          "args": [],
+                          "val": 0
+                        }
+                      ],
+                      "val": null
+                    },
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 1
+                    }
+                  ],
+                  "val": null
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "slot",
+              "args": [],
+              "val": 2
+            }
+          ],
+          "val": null
+        },
+        {
+          "op": "nbr_any",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "nbr_any",
+                  "args": [
+                    {
+                      "op": "slot",
+                      "args": [],
+                      "val": 0
+                    }
+                  ],
+                  "val": null
+                },
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 1
+                }
+              ],
+              "val": null
+            }
+          ],
+          "val": null
+        },
+        {
+          "op": "mul",
+          "args": [
+            {
+              "op": "nbr_any",
+              "args": [
+                {
+                  "op": "slot",
+                  "args": [],
+                  "val": 0
+                }
+              ],
+              "val": null
+            },
+            {
+              "op": "slot",
+              "args": [],
+              "val": 1
+            }
+          ],
+          "val": null
+        }
+      ]
+    },
+    "M3": {
+      "macro_id": "M3",
+      "body": {
+        "op": "nbr_mean",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "eq_seed",
+                "args": [],
+                "val": null
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 1,
+      "granularity": 2,
+      "hop_span": 1,
+      "is_endomorphism": true,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 7,
+      "origin": "anti_unification",
+      "sub_fragments": []
+    },
+    "M4": {
+      "macro_id": "M4",
+      "body": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 0
+          },
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 1,
+      "granularity": 2,
+      "hop_span": 1,
+      "is_endomorphism": true,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 2,
+      "usage_count": 5,
+      "origin": "repetition",
+      "sub_fragments": []
+    },
+    "M5": {
+      "macro_id": "M5",
+      "body": {
+        "op": "damp_mix",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 1
+          },
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": "gamma"
+      },
+      "n_slots": 2,
+      "granularity": 2,
+      "hop_span": 1,
+      "is_endomorphism": true,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "banach_contraction",
+      "uses_param": "gamma",
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "repetition",
+      "sub_fragments": []
+    }
+  },
+  "coarse_whole_library": {
+    "W1": {
+      "macro_id": "W1",
+      "body": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "nbr_any",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "nbr_any",
+                        "args": [
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "op": "slot",
+                                "args": [],
+                                "val": 0
+                              },
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "nbr_any",
+                                    "args": [
+                                      {
+                                        "op": "slot",
+                                        "args": [],
+                                        "val": 0
+                                      }
+                                    ],
+                                    "val": null
+                                  },
+                                  {
+                                    "op": "slot",
+                                    "args": [],
+                                    "val": 1
+                                  }
+                                ],
+                                "val": null
+                              }
+                            ],
+                            "val": null
+                          }
+                        ],
+                        "val": null
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 1
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "slot",
+            "args": [],
+            "val": 2
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 3,
+      "granularity": 8,
+      "hop_span": 3,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 2,
+      "origin": "whole_program",
+      "sub_fragments": []
+    },
+    "W2": {
+      "macro_id": "W2",
+      "body": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "nbr_any",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "op": "nbr_any",
+                                "args": [
+                                  {
+                                    "op": "slot",
+                                    "args": [],
+                                    "val": 0
+                                  }
+                                ],
+                                "val": null
+                              },
+                              {
+                                "op": "slot",
+                                "args": [],
+                                "val": 1
+                              }
+                            ],
+                            "val": null
+                          }
+                        ],
+                        "val": null
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 2
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "nbr_any",
+                            "args": [
+                              {
+                                "op": "or",
+                                "args": [
+                                  {
+                                    "op": "slot",
+                                    "args": [],
+                                    "val": 0
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "nbr_any",
+                                        "args": [
+                                          {
+                                            "op": "mul",
+                                            "args": [
+                                              {
+                                                "op": "nbr_any",
+                                                "args": [
+                                                  {
+                                                    "op": "slot",
+                                                    "args": [],
+                                                    "val": 0
+                                                  }
+                                                ],
+                                                "val": null
+                                              },
+                                              {
+                                                "op": "slot",
+                                                "args": [],
+                                                "val": 1
+                                              }
+                                            ],
+                                            "val": null
+                                          }
+                                        ],
+                                        "val": null
+                                      },
+                                      {
+                                        "op": "slot",
+                                        "args": [],
+                                        "val": 2
+                                      }
+                                    ],
+                                    "val": null
+                                  }
+                                ],
+                                "val": null
+                              }
+                            ],
+                            "val": null
+                          },
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 1
+                          }
+                        ],
+                        "val": null
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 2
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "slot",
+            "args": [],
+            "val": 3
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 4,
+      "granularity": 11,
+      "hop_span": 4,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "whole_program",
+      "sub_fragments": []
+    },
+    "W3": {
+      "macro_id": "W3",
+      "body": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "nbr_mean",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 1,
+      "granularity": 4,
+      "hop_span": 2,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "whole_program",
+      "sub_fragments": []
+    },
+    "W4": {
+      "macro_id": "W4",
+      "body": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "damp_mix",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  },
+                  {
+                    "op": "nbr_mean",
+                    "args": [
+                      {
+                        "op": "damp_mix",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          },
+                          {
+                            "op": "nbr_mean",
+                            "args": [
+                              {
+                                "op": "nbr_mean",
+                                "args": [
+                                  {
+                                    "op": "nbr_mean",
+                                    "args": [
+                                      {
+                                        "op": "slot",
+                                        "args": [],
+                                        "val": 0
+                                      }
+                                    ],
+                                    "val": null
+                                  }
+                                ],
+                                "val": null
+                              }
+                            ],
+                            "val": null
+                          }
+                        ],
+                        "val": "gamma"
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": "gamma"
+              },
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "op": "damp_mix",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          },
+                          {
+                            "op": "nbr_mean",
+                            "args": [
+                              {
+                                "op": "nbr_mean",
+                                "args": [
+                                  {
+                                    "op": "nbr_mean",
+                                    "args": [
+                                      {
+                                        "op": "slot",
+                                        "args": [],
+                                        "val": 0
+                                      }
+                                    ],
+                                    "val": null
+                                  }
+                                ],
+                                "val": null
+                              }
+                            ],
+                            "val": null
+                          }
+                        ],
+                        "val": "gamma"
+                      },
+                      {
+                        "op": "damp_mix",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          },
+                          {
+                            "op": "nbr_mean",
+                            "args": [
+                              {
+                                "op": "damp_mix",
+                                "args": [
+                                  {
+                                    "op": "slot",
+                                    "args": [],
+                                    "val": 0
+                                  },
+                                  {
+                                    "op": "nbr_mean",
+                                    "args": [
+                                      {
+                                        "op": "damp_mix",
+                                        "args": [
+                                          {
+                                            "op": "slot",
+                                            "args": [],
+                                            "val": 0
+                                          },
+                                          {
+                                            "op": "nbr_mean",
+                                            "args": [
+                                              {
+                                                "op": "nbr_mean",
+                                                "args": [
+                                                  {
+                                                    "op": "nbr_mean",
+                                                    "args": [
+                                                      {
+                                                        "op": "slot",
+                                                        "args": [],
+                                                        "val": 0
+                                                      }
+                                                    ],
+                                                    "val": null
+                                                  }
+                                                ],
+                                                "val": null
+                                              }
+                                            ],
+                                            "val": null
+                                          }
+                                        ],
+                                        "val": "gamma"
+                                      }
+                                    ],
+                                    "val": null
+                                  }
+                                ],
+                                "val": "gamma"
+                              }
+                            ],
+                            "val": null
+                          }
+                        ],
+                        "val": "gamma"
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "slot",
+            "args": [],
+            "val": 1
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 2,
+      "granularity": 12,
+      "hop_span": 6,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "whole_program",
+      "sub_fragments": []
+    },
+    "W5": {
+      "macro_id": "W5",
+      "body": {
+        "op": "nbr_mean",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "nbr_any",
+                        "args": [
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 0
+                          }
+                        ],
+                        "val": null
+                      },
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 1
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 2,
+      "granularity": 5,
+      "hop_span": 3,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "whole_program",
+      "sub_fragments": []
+    },
+    "M6": {
+      "macro_id": "M6",
+      "body": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_mean",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "nbr_any",
+                            "args": [
+                              {
+                                "op": "slot",
+                                "args": [],
+                                "val": 0
+                              }
+                            ],
+                            "val": null
+                          },
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 1
+                          }
+                        ],
+                        "val": null
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "nbr_mean",
+                "args": [
+                  {
+                    "op": "nbr_mean",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "nbr_mean",
+                            "args": [
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "nbr_any",
+                                    "args": [
+                                      {
+                                        "op": "slot",
+                                        "args": [],
+                                        "val": 0
+                                      }
+                                    ],
+                                    "val": null
+                                  },
+                                  {
+                                    "op": "slot",
+                                    "args": [],
+                                    "val": 1
+                                  }
+                                ],
+                                "val": null
+                              }
+                            ],
+                            "val": null
+                          },
+                          {
+                            "op": "slot",
+                            "args": [],
+                            "val": 1
+                          }
+                        ],
+                        "val": null
+                      }
+                    ],
+                    "val": null
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 2,
+      "granularity": 8,
+      "hop_span": 5,
+      "is_endomorphism": false,
+      "is_pair_endo": false,
+      "is_fixpoint_admissible": false,
+      "convergence_mode": "none",
+      "uses_param": null,
+      "dark_intermediates": 0,
+      "usage_count": 1,
+      "origin": "whole_program",
+      "sub_fragments": []
+    }
+  },
+  "granularity_spectrum_source": [
+    {
+      "max_granularity": 1,
+      "n_macros": 0,
+      "mean_macro_granularity": 1.0,
+      "library_bits": 0.0,
+      "corpus_code_bits": 333.59,
+      "total_two_part_bits": 333.59,
+      "compression_ratio": 1.2,
+      "n_dark_bridges": 0
+    },
+    {
+      "max_granularity": 2,
+      "n_macros": 3,
+      "mean_macro_granularity": 2.0,
+      "library_bits": 45.87,
+      "corpus_code_bits": 278.91,
+      "total_two_part_bits": 324.78,
+      "compression_ratio": 1.233,
+      "n_dark_bridges": 1
+    },
+    {
+      "max_granularity": 3,
+      "n_macros": 4,
+      "mean_macro_granularity": 2.25,
+      "library_bits": 70.89,
+      "corpus_code_bits": 238.65,
+      "total_two_part_bits": 309.53,
+      "compression_ratio": 1.293,
+      "n_dark_bridges": 2
+    },
+    {
+      "max_granularity": 5,
+      "n_macros": 5,
+      "mean_macro_granularity": 2.8,
+      "library_bits": 104.25,
+      "corpus_code_bits": 207.72,
+      "total_two_part_bits": 311.97,
+      "compression_ratio": 1.283,
+      "n_dark_bridges": 3
+    },
+    {
+      "max_granularity": 9,
+      "n_macros": 5,
+      "mean_macro_granularity": 2.8,
+      "library_bits": 104.25,
+      "corpus_code_bits": 207.72,
+      "total_two_part_bits": 311.97,
+      "compression_ratio": 1.283,
+      "n_dark_bridges": 3
+    },
+    {
+      "max_granularity": 99,
+      "n_macros": 6,
+      "mean_macro_granularity": 8.0,
+      "library_bits": 258.54,
+      "corpus_code_bits": 201.53,
+      "total_two_part_bits": 460.06,
+      "compression_ratio": 0.87,
+      "n_dark_bridges": 0
+    }
+  ]
+}

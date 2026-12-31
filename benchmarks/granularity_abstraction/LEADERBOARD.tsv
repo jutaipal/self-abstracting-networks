@@ -1,0 +1,122 @@
+task_id	split_group	true_g	true_rec	has_dark	arm	id_rmse	ood_rmse	ood_r2	ood_cat	evals	used_rec	wall_s
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	1	2.572
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	1	2.463
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	Fixed_Fine_g1_DarkL4	0.897185	2.650767	0.2366	0.42778	20	0	2.689
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	Fixed_Fine_g1_Greedy	1.034078	2.799468	0.1486	0.42222	20	0	0.016
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	Fixed_Coarse_Whole	1.034078	2.799468	0.1486	0.42222	20	0	0.224
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	1	2.534
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	1	2.499
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	1	0.212
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	MPNN_GNN_3L	0.939636	2.72616	0.1926	0.46111			5.322
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	1	1	MPNN_GNN_6L	1.036027	2.735232	0.1872	0.43333			10.341
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	1	0.488
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	1	0.484
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	Fixed_Fine_g1_DarkL4	0.0	1.755942	0.2764	0.14444	20	0	0.707
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	Fixed_Fine_g1_Greedy	1.454834	7.500749	-12.2034	0.99444	6	0	0.006
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	Fixed_Coarse_Whole	0.443124	1.933287	0.1229	0.30556	30	0	0.371
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	1	0.604
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	1	0.536
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	1	0.117
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	MPNN_GNN_3L	0.84796	2.569873	-0.5499	0.40556			0.959
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	1	1	MPNN_GNN_6L	0.800859	1.945928	0.1114	0.31667			1.349
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	1	0.866
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	1	0.96
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	Fixed_Fine_g1_DarkL4	1.159769	2.239029	0.489	0.37778	20	0	0.734
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	Fixed_Fine_g1_Greedy	1.159769	2.239029	0.489	0.37778	20	0	0.019
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	Fixed_Coarse_Whole	0.944325	2.398339	0.4137	0.38889	20	0	0.734
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	1	0.935
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	1	0.871
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	1	0.543
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	MPNN_GNN_3L	1.078588	1.518585	0.765	0.17222			0.769
+G3_ws_bridge_121_large	transfer_dark_cross	5	1	1	MPNN_GNN_6L	1.105125	1.57575	0.7469	0.2			1.279
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	0	0.916
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	0	0.824
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	Fixed_Fine_g1_DarkL4	0.599517	1.021762	0.7875	0.05	30	0	3.541
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	Fixed_Fine_g1_Greedy	1.032702	1.679505	0.4257	0.22222	20	0	0.02
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	Fixed_Coarse_Whole	0.613169	1.287535	0.6625	0.11111	20	0	0.89
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	0	0.838
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	0	0.834
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	0	0.553
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	MPNN_GNN_3L	0.980697	1.838054	0.3122	0.25			0.58
+G4_ba_bridge_capped1	transfer_no_rec	5	0	1	MPNN_GNN_6L	1.068379	1.588265	0.4864	0.19444			0.911
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	1	0.595
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	1	0.59
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	Fixed_Fine_g1_DarkL4	0.526376	5.502667	-1.2541	0.67222	30	0	1.118
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	Fixed_Fine_g1_Greedy	1.333698	7.028479	-2.6775	0.82222	4	0	0.009
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	Fixed_Coarse_Whole	0.0	5.349974	-1.1308	0.6	10	0	0.133
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	1	0.667
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	1	0.604
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	1	0.265
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	MPNN_GNN_3L	1.110658	5.881308	-1.575	0.77778			0.557
+G5_go_7x7_free_raw	transfer_granularity	3	1	1	MPNN_GNN_6L	0.675277	6.271803	-1.9283	0.81667			1.013
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	20	0	2.031
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	20	0	2.007
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	Fixed_Fine_g1_DarkL4	0.0	0.0	1.0	0.0	20	0	0.829
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	Fixed_Fine_g1_Greedy	1.621951	1.3386	-0.006	0.22778	10	0	0.015
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	Fixed_Coarse_Whole	0.0	0.0	1.0	0.0	10	0	0.273
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	20	0	2.007
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	20	0	2.006
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	20	0	1.547
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	MPNN_GNN_3L	1.660937	1.49757	-0.2591	0.34444			0.523
+G6_hex_laplacian_L2	transfer_no_rec	2	0	1	MPNN_GNN_6L	1.631649	1.421043	-0.1337	0.27778			0.96
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	0	0.826
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	0	0.764
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	Fixed_Fine_g1_DarkL4	0.0	0.0	1.0	0.0	10	0	0.431
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	Fixed_Fine_g1_Greedy	1.182168	1.256392	-0.0025	0.23889	10	0	0.012
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	Fixed_Coarse_Whole	0.022581	0.02284	0.9997	0.0	30	0	2.229
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	SAN_Learned_NoQuery	0.0	0.0	1.0	0.0	10	0	0.845
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	0	1.072
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	0	0.659
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	MPNN_GNN_3L	1.259128	1.360623	-0.1758	0.25			0.897
+G7_ba_laplacian_L1_split	transfer_granularity	2	0	1	MPNN_GNN_6L	1.602142	2.834927	-4.1042	0.41111			1.541
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	SAN_Learned_Gran_IAD	0.0	0.0	1.0	0.0	10	1	1.259
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	SAN_Learned_NoSplit	0.0	0.0	1.0	0.0	10	1	1.123
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	Fixed_Fine_g1_DarkL4	0.0	0.0	1.0	0.0	20	1	1.261
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	Fixed_Fine_g1_Greedy	0.698371	9.764496	-4.032	1.0	20	0	0.028
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	Fixed_Coarse_Whole	0.0	4.133744	0.0982	0.37778	10	0	0.276
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	SAN_Learned_NoQuery	0.0	6.217007	-1.0399	0.70556	10	0	1.219
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	SAN_Learned_RandQuery	0.0	0.0	1.0	0.0	10	1	1.095
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	Always_Closure_Fixed	0.0	0.0	1.0	0.0	10	1	0.529
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	MPNN_GNN_3L	0.355608	5.854532	-0.8089	0.78889			0.948
+G8_tree_weighted_subtree	transfer_granularity	3	1	0	MPNN_GNN_6L	0.398307	5.426221	-0.5539	0.76667			1.352
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	SAN_Learned_Gran_IAD	0.002058	0.001676	1.0	0.0	30	1	3.976
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	SAN_Learned_NoSplit	0.002058	0.001676	1.0	0.0	20	1	2.448
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	Fixed_Fine_g1_DarkL4	0.019971	0.019774	0.9991	0.0	30	0	2.872
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	Fixed_Fine_g1_Greedy	0.160383	0.12534	0.9638	0.03889	30	0	0.079
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	Fixed_Coarse_Whole	0.226989	0.626141	0.096	0.82778	30	0	1.538
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	SAN_Learned_NoQuery	0.002058	0.001676	1.0	0.0	30	1	3.746
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	SAN_Learned_RandQuery	0.002058	0.001676	1.0	0.0	30	1	3.682
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	Always_Closure_Fixed	0.002058	0.001676	1.0	0.0	20	1	1.729
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	MPNN_GNN_3L	0.454036	0.832316	-0.5973	0.91111			0.582
+G9_ws_noisy_ppr_g075	transfer_granularity	2	1	0	MPNN_GNN_6L	0.519593	0.849814	-0.6651	0.9			0.834
+G10_null_noise_dark	transfer_null	0	0	0	SAN_Learned_Gran_IAD	1.190846	1.032631	-0.0373	0.00625	10	0	1.06
+G10_null_noise_dark	transfer_null	0	0	0	SAN_Learned_NoSplit	1.190846	1.032631	-0.0373	0.00625	10	0	0.977
+G10_null_noise_dark	transfer_null	0	0	0	Fixed_Fine_g1_DarkL4	1.190846	1.032631	-0.0373	0.00625	10	0	0.519
+G10_null_noise_dark	transfer_null	0	0	0	Fixed_Fine_g1_Greedy	1.190846	1.032631	-0.0373	0.00625	10	0	0.013
+G10_null_noise_dark	transfer_null	0	0	0	Fixed_Coarse_Whole	1.190846	1.032631	-0.0373	0.00625	10	0	0.417
+G10_null_noise_dark	transfer_null	0	0	0	SAN_Learned_NoQuery	1.190846	1.032631	-0.0373	0.00625	10	0	1.554
+G10_null_noise_dark	transfer_null	0	0	0	SAN_Learned_RandQuery	1.190846	1.032631	-0.0373	0.00625	10	0	1.68
+G10_null_noise_dark	transfer_null	0	0	0	Always_Closure_Fixed	1.190846	1.032631	-0.0373	0.00625	10	0	0.991
+G10_null_noise_dark	transfer_null	0	0	0	MPNN_GNN_3L	1.212663	1.157025	-0.3023	0.025			0.917
+G10_null_noise_dark	transfer_null	0	0	0	MPNN_GNN_6L	1.215423	1.322487	-0.7014	0.04375			1.494
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	SAN_Learned_Gran_IAD	0.834196	1.522458	0.7839	0.18333	30	0	2.787
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	SAN_Learned_NoSplit	0.834196	1.522458	0.7839	0.18333	30	0	2.728
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	Fixed_Fine_g1_DarkL4	0.748927	0.989488	0.9087	0.05556	30	0	2.51
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	Fixed_Fine_g1_Greedy	0.934718	1.602468	0.7606	0.20556	30	0	0.061
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	Fixed_Coarse_Whole	0.879222	1.540351	0.7788	0.18333	30	0	1.391
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	SAN_Learned_NoQuery	0.834196	1.522458	0.7839	0.18333	30	0	2.845
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	SAN_Learned_RandQuery	0.834196	1.522458	0.7839	0.18333	30	0	2.701
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	Always_Closure_Fixed	0.834196	1.522458	0.7839	0.18333	30	0	1.698
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	SAN_WithPairState_Diag	0.0	0.0	1.0	0.0	20	1	27.083
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	MPNN_GNN_3L	1.820733	2.593471	0.373	0.43889			0.929
+G11_wall_oddcycle_parity	transfer_hard_wall	13	1	1	MPNN_GNN_6L	2.008157	2.525606	0.4053	0.40556			1.934
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	SAN_Learned_Gran_IAD	0.848425	1.679252	0.3239	0.21667	30	0	3.973
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	SAN_Learned_NoSplit	0.848425	1.679252	0.3239	0.21667	20	0	2.436
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	Fixed_Fine_g1_DarkL4	0.599129	1.499486	0.4609	0.18333	30	0	2.185
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	Fixed_Fine_g1_Greedy	0.848425	1.679252	0.3239	0.21667	20	0	0.025
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	Fixed_Coarse_Whole	0.848425	1.679252	0.3239	0.21667	20	0	1.115
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	SAN_Learned_NoQuery	0.848425	1.679252	0.3239	0.21667	30	0	4.051
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	SAN_Learned_RandQuery	0.848425	1.679252	0.3239	0.21667	30	0	4.193
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	Always_Closure_Fixed	0.848425	1.679252	0.3239	0.21667	20	0	1.642
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	MPNN_GNN_3L	0.787117	1.331719	0.5748	0.13333			1.069
+G12_wall_3hop_double_dark	transfer_hard_wall	7	1	1	MPNN_GNN_6L	0.794358	1.364033	0.5539	0.13333			1.869
