@@ -1391,6 +1391,13 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
   .tut-card:hover, .tut-card.active {{ border-color:#e0be78; background:#1f241b; }}
   .tut-card h4 {{ margin:0 0 3px; font-size:10px; color:#f3d289; letter-spacing:0.04em; }}
   .tut-card p {{ margin:0; font-size:9px; color:#cbc4b0; line-height:1.35; }}
+  .deck-bay {{ display:none; margin-top:10px; background:linear-gradient(180deg,#1a1816,#12100f); border:1px solid #6b4e2e; border-radius:6px; padding:10px 12px; box-shadow:inset 0 2px 10px rgba(0,0,0,0.6); }}
+  .deck-bay.open {{ display:block; }}
+  .deck-grid {{ display:grid; grid-template-columns:196px 1fr; gap:14px; align-items:center; }}
+  @media (max-width:780px) {{ .deck-grid {{ grid-template-columns:1fr; }} }}
+  .platter-wrap {{ display:flex; flex-direction:column; align-items:center; gap:5px; }}
+  #platterCanvas {{ border-radius:50%; cursor:grab; touch-action:none; box-shadow:0 6px 18px rgba(0,0,0,0.75), 0 0 0 3px #4b3d26; }}
+  #platterCanvas:active {{ cursor:grabbing; }}
 </style>
 </head>
 <body>
@@ -1405,6 +1412,7 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       <div class="bar">
         <button type="button" class="vbtn" id="btn-play">▶ START STUDIO STREAM</button>
         <button type="button" class="vbtn" id="btn-responder" title="Wall Ping-Pong Responder: play a phrase on any MIDI instrument or keys, pause, and HYPERTONE answers back!">🏓 RESPONDER: OFF</button>
+        <button type="button" class="vbtn" id="btn-deck" title="Open MC Red Plenty Turntable, Scratch, Crossfader &amp; Beat-Juggle Deck">🎛️ MC RED PLENTY</button>
         <button type="button" class="vbtn" id="btn-reseed">↻ RESEED</button>
         <button type="button" class="vbtn lit-cyan" id="btn-load-new" title="Load .mid/.midi/.wav/.mp3 to self-abstract a BRAND-NEW paired A/B feature slider (U1, U2...)">📂 + LOAD FEATURE</button>
         <button type="button" class="vbtn" id="btn-load-merge" title="Merge multiple .mid/.wav files into your Personal Catalog Pool (U1)">📂 MERGE POOL</button>
@@ -1434,6 +1442,7 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
         <div class="tut-card" id="rec-4"><h4>4 · PLAY FORM &amp; COUNTERPOINT (L2)</h4><p>Every white key fires cadences/counterpoint (ii-V-I, Tritone, Invert, Q↔A); black keys fire V1–V3 &amp; ⚡ WARP 11!</p></div>
         <div class="tut-card" id="rec-5"><h4>5 · PLAY THE STYLE MANIFOLD (L3)</h4><p>Left-hand chords blend Host A styles (G1–G6); right-hand chords blend Nested B styles via Σ⁻¹ projection.</p></div>
         <div class="tut-card" id="rec-6"><h4>6 · 🏓 WALL PING-PONG RESPONDER</h4><p>No continuous loop: play a lick on any MIDI instrument or QWERTY, pause 0.65s, and HYPERTONE answers back!</p></div>
+        <div class="tut-card" id="rec-7" style="border-color:#9a3412;"><h4>7 · 🎛️ MC RED PLENTY (TURNTABLE)</h4><p>Grab &amp; scratch the 45 RPM vinyl platter, chop with ✂ TRANSFORM CUT, trigger ⏪ BACKSPIN or 1/8 Beat Juggle — or scratch the L3 Manifold!</p></div>
       </div>
       <div style="font-size:9px;color:#bcb49d;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid #30372b;padding-top:5px;">
         <span><b style="color:#38bdf8;">ANY MIDI INSTRUMENT:</b> Click <b>🔌 CONNECT MIDI</b> below (USB keyboard, MIDI guitar hex pickup, EWI breath, drum pads, DAW virtual MIDI).</span>
@@ -1600,6 +1609,50 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       </div>
       <div class="kbd-wrap"><div class="kbd" id="kbd"></div></div>
     </div>
+
+    <!-- BAY V: MC RED PLENTY TURNTABLE, ABSTRACTION SCRATCH & BEAT-JUGGLE DECK -->
+    <div class="deck-bay" id="turntableBay">
+      <div class="bhdr" style="flex-wrap:wrap;gap:6px;border-bottom-color:#533b22;">
+        <span style="color:#f59e0b;">V. MC RED PLENTY &mdash; SELF-ABSTRACTED TURNTABLE &amp; BATTLE MIXER</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="abs-sw" id="scratchModeSwitch" title="Choose what scratching the platter scrubs: raw Vinyl PCM, L1 Motif Palindrome, or L3 Shadow-Price Manifold!">
+            <button type="button" class="abs-btn active" data-sm="pcm">VINYL PCM</button>
+            <button type="button" class="abs-btn" data-sm="motif">MOTIF SCRUB (L1)</button>
+            <button type="button" class="abs-btn" data-sm="manifold">MANIFOLD SCRATCH (L3)</button>
+          </div>
+          <span class="mk" id="deck-rpm">45.0 RPM · READY</span>
+        </div>
+      </div>
+      <div class="deck-grid">
+        <div class="platter-wrap">
+          <canvas id="platterCanvas" width="176" height="176" title="Drag/flick to baby-scratch, chirp, or spin back! Keys [ and ] also scratch!"></canvas>
+          <span style="font-size:9px;color:#d6b984;">DRAG PLATTER · KEYS [ / ] · MIDI CC16 JOG</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="mcell" style="border-color:#5a4326;">
+            <div class="mhd">
+              <span style="color:#fbbf24;">A · HOST DECK</span>
+              <span style="color:#f3d289;">BATTLE CROSSFADER</span>
+              <span class="val" id="vl-xfader">50%</span>
+              <span style="color:#38bdf8;">B · NEST / SCRATCH</span>
+            </div>
+            <input type="range" class="vslider amber" id="sl-xfader" min="0" max="1" step="0.01" value="0.50" />
+          </div>
+          <div class="row" style="margin-bottom:0;align-items:center;">
+            <button type="button" class="vbtn" id="btn-xfcut" title="Hold or tap rapidly for razor-sharp hip-hop Transformer Cuts! (Space or MIDI CC17)">✂ TRANSFORM CUT (HOLD)</button>
+            <button type="button" class="vbtn lit" id="btn-backspin" title="Accelerating reverse vinyl spin-down on the live phrase!">⏪ BACKSPIN</button>
+            <span style="font-size:9px;color:#cbd5e1;font-weight:800;margin-left:4px;">🔁 JUGGLE:</span>
+            <button type="button" class="vbtn sm lit-cyan" id="jg-off">OFF</button>
+            <button type="button" class="vbtn sm" id="jg-8">1/8</button>
+            <button type="button" class="vbtn sm" id="jg-4">1/4</button>
+            <button type="button" class="vbtn sm" id="btn-crackle" title="Subtle warm analog vinyl dust &amp; surface crackle">📻 VINYL CRACKLE</button>
+          </div>
+          <div id="deckStatus" style="font-size:9.5px;color:#fde68a;background:#100f0d;border:1px solid #3f3222;border-radius:4px;padding:5px 8px;">
+            MC RED PLENTY ARMED · Start Studio Stream or fire a Ping-Pong shot, then grab the vinyl platter to scratch PCM, reverse motifs, or whip the Kantorovich–Novozhilov shadow-price needle!
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="wood"></div>
 </div>
@@ -1730,10 +1783,24 @@ mkCell(metaG, "rand",  "Random",    0, 1, ST.randomness, "cyan", pct, v => {{ ST
 mkCell(metaG, "bpm",   "BPM",      74, 138, ST.bpm, "", v => Math.round(v), v => {{ ST.bpm = Math.round(v); }});
 
 // Audio playback (GAPLESS 4-BAR STUDIO PHRASE STREAMING FROM PYTHON BACKEND!)
-let ctx = null, nextStart = 0, fetchTimer = null, fetching = false, lastWavB64 = null, activeSrcs = [];
+let ctx = null, masterGain = null, nextStart = 0, fetchTimer = null, fetching = false, lastWavB64 = null, lastAudioBuf = null, lastRevBuf = null, activeSrcs = [];
 function initCtx() {{
-  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!ctx) {{
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = ctx.createGain();
+    masterGain.gain.value = 1.0;
+    masterGain.connect(ctx.destination);
+  }}
   if (ctx.state === "suspended") ctx.resume();
+}}
+function buildReversedBuffer(abuf) {{
+  if (!ctx || !abuf) return null;
+  const rev = ctx.createBuffer(abuf.numberOfChannels, abuf.length, abuf.sampleRate);
+  for (let c = 0; c < abuf.numberOfChannels; c++) {{
+    const src = abuf.getChannelData(c), dst = rev.getChannelData(c);
+    for (let i = 0, n = src.length; i < n; i++) dst[i] = src[n - 1 - i];
+  }}
+  return rev;
 }}
 
 function b64ToBuf(b64) {{
@@ -1755,13 +1822,14 @@ async function fetchAndQueuePhrase() {{
     const data = await resp.json();
     lastWavB64 = data.wav_b64;
     const abuf = await ctx.decodeAudioData(b64ToBuf(data.wav_b64));
+    lastAudioBuf = abuf; lastRevBuf = buildReversedBuffer(abuf);
     if (!ST.playing) {{ fetching = false; return; }}
 
     const now = ctx.currentTime + 0.05;
     if (nextStart < now) nextStart = now;
     const src = ctx.createBufferSource();
     src.buffer = abuf;
-    src.connect(ctx.destination);
+    src.connect(masterGain);
     src.start(nextStart);
     activeSrcs.push(src);
     src.onended = () => {{ activeSrcs = activeSrcs.filter(x => x !== src); }};
@@ -2111,11 +2179,12 @@ async function fireResponderReturn() {{
     const data = await resp.json();
     lastWavB64 = data.wav_b64;
     const abuf = await ctx.decodeAudioData(b64ToBuf(data.wav_b64));
+    lastAudioBuf = abuf; lastRevBuf = buildReversedBuffer(abuf);
     // Stop any lingering old return so new ping-pong bounce stays crisp
     activeSrcs.forEach(s => {{ try {{ s.stop(); }} catch(_) {{}} }}); activeSrcs = [];
     const src = ctx.createBufferSource();
     src.buffer = abuf;
-    src.connect(ctx.destination);
+    src.connect(masterGain);
     src.start(ctx.currentTime + 0.02);
     activeSrcs.push(src);
     src.onended = () => {{
@@ -2253,6 +2322,16 @@ function handleIncomingMidiBytes(data, srcName="MIDI") {{
       const lockOn = d2 >= 64;
       if (lockOn !== ST.themeLocked) document.getElementById("st-theme").click();
       midiInfoEl.textContent = `${{srcName}} CC64 SUSTAIN -> THEME ${{lockOn ? 'LOCKED' : 'FREE'}}`;
+    }} else if (d1 === 16) {{ // DJ MIDI Jog Wheel -> MC Red Plenty Scratch!
+      const vel = (d2 - 64) / 24.0;
+      triggerScratchImpulse(vel, 0.14);
+      midiInfoEl.textContent = `${{srcName}} CC16 JOG -> SCRATCH ${{vel >= 0 ? '+' : ''}}${{vel.toFixed(1)}}x`;
+    }} else if (d1 === 8 || d1 === 9) {{ // DJ Crossfader -> Battle Crossfader!
+      setCrossfader(v);
+      midiInfoEl.textContent = `${{srcName}} CC${{d1}} XFADER -> ${{pct(v)}}`;
+    }} else if (d1 === 17) {{ // DJ Transformer Cut switch!
+      setTransformCut(d2 >= 64);
+      midiInfoEl.textContent = `${{srcName}} CC17 CUT -> ${{d2 >= 64 ? 'MUTED' : 'OPEN'}}`;
     }}
   }} else if (status === 0xE0 && ST.midiCcMap) {{
     // 14-bit Pitch Bend (-1..+1): live pitch bend + extreme bend nudges Σ⁻¹ RELAX!
@@ -2375,7 +2454,232 @@ const RECIPES = [
       tutPrompt.innerHTML = "<b>RECIPE 6 LOADED (🏓 WALL PING-PONG RESPONDER):</b> No endless loop! Play a 3–6 note lick on your MIDI keyboard/guitar or QWERTY (A–K), then <b>pause 0.65s</b> — HYPERTONE bounces a harmonized answer right back, then waits for your next shot!";
     }}
   }},
+  {{
+    id: "rec-7",
+    run: () => {{
+      if (ST.responderMode) setResponderMode(false);
+      document.getElementById("turntableBay").classList.add("open");
+      document.getElementById("btn-deck").classList.add("lit");
+      document.getElementById("pa-jazz").click(); document.getElementById("pb-rock").click();
+      document.getElementById("nm-pocket").click();
+      SL.bpm(96);
+      setCrackle(true);
+      tutPrompt.innerHTML = "<b>RECIPE 7 LOADED (🎛️ MC RED PLENTY TURNTABLE):</b> Start Studio Stream (or play a Ping-Pong shot), then drag the spinning 45 RPM vinyl platter! Try <b>VINYL PCM</b> for baby scratches, <b>✂ TRANSFORM CUT</b> for razor chops, <b>⏪ BACKSPIN</b>, or switch to <b>MANIFOLD SCRATCH (L3)</b>!";
+    }}
+  }},
 ];
+
+// =============================================================================
+// MC RED PLENTY TURNTABLE, SCRATCH, CROSSFADER, BEAT-JUGGLE & VINYL CRACKLE
+// =============================================================================
+const deckBay = document.getElementById("turntableBay");
+const deckStEl = document.getElementById("deckStatus");
+const deckRpmEl = document.getElementById("deck-rpm");
+const platterCv = document.getElementById("platterCanvas");
+const pctx = platterCv.getContext("2d");
+let scratchMode = "pcm", platterAngle = 0, platterVel = 1.0, platterDragging = false, lastDragY = 0, lastDragAng = 0;
+let scratchCursorSec = 0.0, xfCutOn = false, juggleDiv = 0, juggleTimer = null, crackleOn = false, crackleNode = null;
+
+document.getElementById("btn-deck").addEventListener("click", () => {{
+  const open = deckBay.classList.toggle("open");
+  document.getElementById("btn-deck").classList.toggle("lit", open);
+}});
+document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
+  scratchMode = btn.dataset.sm;
+  document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));
+  deckStEl.textContent = scratchMode === "pcm"
+    ? "MODE: VINYL PCM — Drag platter to baby-scratch, chirp & backspin the live stereo buffer!"
+    : (scratchMode === "motif"
+      ? "MODE: MOTIF SCRUB (L1) — Backward flicks flip Retrograde palindromes; fast forward flicks trigger 2× Diminution!"
+      : "MODE: MANIFOLD SCRATCH (L3) — Whipping the platter sweeps Kantorovich–Novozhilov shadow prices across Host↔Nest & Hit↔Vision!");
+}}));
+
+function setCrossfader(v) {{
+  const x = Math.max(0, Math.min(1, Number(v)));
+  document.getElementById("sl-xfader").value = x.toFixed(2);
+  document.getElementById("vl-xfader").textContent = pct(x);
+  ST.nestDepth = x; slNest.value = x.toFixed(2); vlNest.textContent = pct(x);
+}}
+document.getElementById("sl-xfader").addEventListener("input", e => setCrossfader(e.target.value));
+
+function setTransformCut(on) {{
+  xfCutOn = !!on;
+  const b = document.getElementById("btn-xfcut");
+  b.classList.toggle("lit", xfCutOn);
+  if (ctx && masterGain) {{
+    masterGain.gain.cancelScheduledValues(ctx.currentTime);
+    masterGain.gain.setTargetAtTime(xfCutOn ? 0.0001 : 1.0, ctx.currentTime, 0.003);
+  }}
+}}
+const cutBtn = document.getElementById("btn-xfcut");
+cutBtn.addEventListener("pointerdown", () => setTransformCut(true));
+cutBtn.addEventListener("pointerup", () => setTransformCut(false));
+cutBtn.addEventListener("pointerleave", () => {{ if (xfCutOn) setTransformCut(false); }});
+
+function triggerScratchImpulse(vel, grainDur=0.14) {{
+  const v = Math.max(-3.2, Math.min(3.2, vel));
+  platterVel = v;
+  platterAngle += v * 0.28;
+  deckRpmEl.textContent = `${{(45.0 * v).toFixed(1)}} RPM · ${{scratchMode.toUpperCase()}}`;
+
+  if (scratchMode === "motif") {{
+    if (v < -0.55 && !ST.motifRetro) document.getElementById("mt-ret").click();
+    else if (v > 1.35 && !ST.motifDim) document.getElementById("mt-dim").click();
+    else if (Math.abs(v) < 0.25 && ST.motifRetro) document.getElementById("mt-ret").click();
+    deckStEl.textContent = `🎛️ MOTIF SCRUB: vel=${{v.toFixed(2)}}x -> Retro=${{ST.motifRetro ? 'ON' : 'OFF'}}, Dim=${{ST.motifDim ? 'ON' : 'OFF'}}`;
+    return;
+  }}
+  if (scratchMode === "manifold") {{
+    const delta = v * 0.06;
+    SL.edgy(Math.max(0.05, Math.min(0.96, ST.edgy + delta)));
+    SL.hit(Math.max(0.05, Math.min(0.96, ST.hit - delta * 0.7)));
+    setCrossfader(Math.max(0.02, Math.min(0.98, ST.nestDepth + delta)));
+    deckStEl.textContent = `🎛️ MANIFOLD SCRATCH: Hit=${{pct(ST.hit)}} · Edgy=${{pct(ST.edgy)}} · A⊃B=${{pct(ST.nestDepth)}}`;
+    return;
+  }}
+
+  // VINYL PCM SCRUBBING on live stereo AudioBuffer!
+  initCtx();
+  if (!lastAudioBuf) {{
+    // If user scratches before starting audio, generate a classic crisp vinyl scratch chirp so it responds immediately!
+    pulseAudioTone(52 + Math.round(Math.abs(v) * 6), 0.11, 0.75);
+    deckStEl.textContent = "🎛️ Start ▶ STUDIO STREAM or 🏓 RESPONDER once to load stereo audio onto the platter!";
+    return;
+  }}
+  const speed = Math.max(0.35, Math.min(3.2, Math.abs(v)));
+  const useRev = (v < 0 && lastRevBuf);
+  const buf = useRev ? lastRevBuf : lastAudioBuf;
+  const maxOff = Math.max(0.05, buf.duration - grainDur - 0.02);
+  scratchCursorSec = (scratchCursorSec + v * 0.075 + maxOff) % maxOff;
+  const off = useRev ? Math.max(0, maxOff - scratchCursorSec) : scratchCursorSec;
+  const src = ctx.createBufferSource();
+  const g = ctx.createGain();
+  src.buffer = buf;
+  src.playbackRate.value = speed;
+  const now = ctx.currentTime;
+  g.gain.setValueAtTime(0.001, now);
+  g.gain.linearRampToValueAtTime(xfCutOn ? 0.001 : 0.92, now + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, now + grainDur);
+  src.connect(g); g.connect(masterGain);
+  src.start(now, off, Math.min(grainDur * speed + 0.04, buf.duration - off));
+}}
+
+document.getElementById("btn-backspin").addEventListener("click", () => {{
+  initCtx();
+  deckStEl.textContent = "⏪ MC RED PLENTY BACKSPIN!!";
+  let step = 0;
+  const iv = setInterval(() => {{
+    const v = -2.8 * (1.0 - step / 9.0);
+    triggerScratchImpulse(v, 0.11);
+    step++;
+    if (step >= 9) {{ clearInterval(iv); platterVel = 1.0; deckRpmEl.textContent = "45.0 RPM · READY"; }}
+  }}, 65);
+}});
+
+function setJuggle(div) {{
+  juggleDiv = div;
+  if (juggleTimer) {{ clearInterval(juggleTimer); juggleTimer = null; }}
+  ["jg-off","jg-8","jg-4"].forEach(id => document.getElementById(id).classList.remove("lit-cyan"));
+  document.getElementById(div === 0 ? "jg-off" : (div === 8 ? "jg-8" : "jg-4")).classList.add("lit-cyan");
+  if (div > 0) {{
+    const periodMs = Math.max(110, Math.round((60000 / Math.max(60, ST.bpm)) * (4.0 / div)));
+    const sliceS = periodMs / 1000.0;
+    const lockPos = scratchCursorSec;
+    juggleTimer = setInterval(() => {{
+      if (!lastAudioBuf || !ctx) return;
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = lastAudioBuf;
+      const off = lockPos % Math.max(0.1, lastAudioBuf.duration - sliceS);
+      const now = ctx.currentTime;
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.88, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.002, now + sliceS);
+      src.connect(g); g.connect(masterGain);
+      src.start(now, off, sliceS + 0.01);
+      platterAngle += 0.35;
+    }}, periodMs);
+    deckStEl.textContent = `🔁 BEAT JUGGLE 1/${{div}} LOCKED (${{periodMs}}ms slice @ ${{ST.bpm}} BPM)!`;
+  }} else {{
+    deckStEl.textContent = "🔁 Beat Juggle OFF — vinyl running free.";
+  }}
+}}
+document.getElementById("jg-off").addEventListener("click", () => setJuggle(0));
+document.getElementById("jg-8").addEventListener("click", () => setJuggle(8));
+document.getElementById("jg-4").addEventListener("click", () => setJuggle(4));
+
+function setCrackle(on) {{
+  crackleOn = !!on;
+  document.getElementById("btn-crackle").classList.toggle("lit", crackleOn);
+  if (crackleNode) {{ try {{ crackleNode.stop(); crackleNode.disconnect(); }} catch(_) {{}} crackleNode = null; }}
+  if (crackleOn) {{
+    initCtx();
+    const len = ctx.sampleRate * 2;
+    const cb = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = cb.getChannelData(0);
+    for (let i = 0; i < len; i++) {{
+      const r = Math.random();
+      d[i] = (r > 0.9992) ? (Math.random() * 0.22 - 0.11) : ((r - 0.5) * 0.0045);
+    }}
+    const src = ctx.createBufferSource();
+    src.buffer = cb; src.loop = true;
+    const g = ctx.createGain(); g.gain.value = 0.24;
+    src.connect(g); g.connect(ctx.destination); src.start();
+    crackleNode = src;
+  }}
+}}
+document.getElementById("btn-crackle").addEventListener("click", () => setCrackle(!crackleOn));
+
+function pointerAngle(ev) {{
+  const r = platterCv.getBoundingClientRect();
+  return Math.atan2(ev.clientY - (r.top + r.height / 2), ev.clientX - (r.left + r.width / 2));
+}}
+platterCv.addEventListener("pointerdown", e => {{
+  platterDragging = true; lastDragY = e.clientY; lastDragAng = pointerAngle(e);
+  platterCv.setPointerCapture(e.pointerId);
+}});
+platterCv.addEventListener("pointermove", e => {{
+  if (!platterDragging) return;
+  const ang = pointerAngle(e);
+  let da = ang - lastDragAng;
+  if (da > Math.PI) da -= 2 * Math.PI;
+  if (da < -Math.PI) da += 2 * Math.PI;
+  const dy = lastDragY - e.clientY;
+  lastDragAng = ang; lastDragY = e.clientY;
+  const vel = Math.abs(da) > 0.015 ? (da * 14.0) : (dy * 0.12);
+  if (Math.abs(vel) > 0.08) triggerScratchImpulse(vel, 0.13);
+}});
+platterCv.addEventListener("pointerup", () => {{ platterDragging = false; platterVel = 1.0; deckRpmEl.textContent = "45.0 RPM · READY"; }});
+platterCv.addEventListener("pointercancel", () => {{ platterDragging = false; platterVel = 1.0; }});
+
+function drawPlatter() {{
+  if (deckBay.classList.contains("open")) {{
+    if (!platterDragging && (ST.playing || juggleDiv > 0)) platterAngle += 0.055;
+    const W = platterCv.width, H = platterCv.height, cx = W / 2, cy = H / 2, R = W / 2 - 4;
+    pctx.clearRect(0, 0, W, H);
+    // Outer strobe ring + dark vinyl disc
+    pctx.beginPath(); pctx.arc(cx, cy, R, 0, Math.PI * 2); pctx.fillStyle = "#11100f"; pctx.fill();
+    pctx.strokeStyle = "#5c4a2b"; pctx.lineWidth = 2; pctx.stroke();
+    // Vinyl grooves
+    for (let r = 34; r < R - 6; r += 6) {{
+      pctx.beginPath(); pctx.arc(cx, cy, r, 0, Math.PI * 2);
+      pctx.strokeStyle = (r % 12 === 0) ? "rgba(255,235,190,0.09)" : "rgba(255,255,255,0.04)";
+      pctx.lineWidth = 1; pctx.stroke();
+    }}
+    // Rotating white DJ cue marker tape + crimson MC Red Plenty center label
+    pctx.save(); pctx.translate(cx, cy); pctx.rotate(platterAngle);
+    pctx.fillStyle = "#fbbf24"; pctx.fillRect(32, -2.5, R - 40, 5);
+    pctx.beginPath(); pctx.arc(0, 0, 30, 0, Math.PI * 2); pctx.fillStyle = "#991b1b"; pctx.fill();
+    pctx.strokeStyle = "#e0be78"; pctx.lineWidth = 2; pctx.stroke();
+    pctx.fillStyle = "#fef3c7"; pctx.font = "bold 7.5px monospace"; pctx.textAlign = "center";
+    pctx.fillText("MC RED", 0, -5); pctx.fillText("PLENTY", 0, 4); pctx.fillText("45 RPM", 0, 14);
+    pctx.beginPath(); pctx.arc(0, 0, 4, 0, Math.PI * 2); pctx.fillStyle = "#e5e7eb"; pctx.fill();
+    pctx.restore();
+    // Brass tonearm
+    pctx.strokeStyle = "#e0be78"; pctx.lineWidth = 3;
+    pctx.beginPath(); pctx.moveTo(W - 14, 14); pctx.lineTo(W - 22, cy + 16); pctx.lineTo(cx + 38, cy + 28); pctx.stroke();
+  }}
+  requestAnimationFrame(drawPlatter);
+}}
+requestAnimationFrame(drawPlatter);
 RECIPES.forEach((rc, idx) => {{
   document.getElementById(rc.id).addEventListener("click", () => {{
     tutStep = idx;
@@ -2431,7 +2735,13 @@ document.querySelectorAll("#barSwitch .abs-btn").forEach(btn => btn.addEventList
   setSt(`PICKUP LATENCY -> ${{ST.phraseBars}} BAR(S) (~${{(ST.phraseBars * 4 * 60 / ST.bpm).toFixed(1)}}s)`);
 }}));
 relabelKeyboard();
-window.addEventListener("keydown", e => {{ if (!e.repeat && QW[e.key.toLowerCase()]) playKey(QW[e.key.toLowerCase()]); }});
+window.addEventListener("keydown", e => {{
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (QW[k]) playKey(QW[k]);
+  else if (k === "[") triggerScratchImpulse(-1.6, 0.13);
+  else if (k === "]") triggerScratchImpulse(1.6, 0.13);
+}});
 }})();
 </script>
 </body>

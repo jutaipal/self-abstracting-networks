@@ -10,6 +10,8 @@
 | **Desktop App (Mac / Win / Linux)** | `python3 hypertone_app/desktop/hypertone_desktop.py` (or double-click `Launch_HYPERTONE_Mac.command` / `Launch_HYPERTONE_Windows.bat`) | Native CoreAudio/WASAPI DAC selector, CoreMIDI/WinMM hardware MIDI bridge, per-session token guard |
 | **Browser Studio Server** | `python3 signed_recursive_autoseed/hypertone_studio_server.py --port 8768` | Open `http://127.0.0.1:8768` in Chrome/Edge for instant Web MIDI |
 | **Offline Mobile PWA** | `hypertone_app/www/index.html` | 4-tab phone-first touch synth (works offline) |
+| **VST3 / AU DAW Plugin** | `cmake -B build_vst -S hypertone_app/vst_plugin` (or GitHub Actions `HYPERTONE-VST3-AU-*`) | macOS AU (`.component`) + VST3, Windows VST3, Linux VST3 — drop on any guitar/MIDI/turntable track! |
+| **Embedded C++17 Stompbox** | `g++ -O3 -std=c++17 hypertone_app/cpp_core/hypertone_stompbox.cpp -o hypertone_stompbox` | Zero-dependency real-time 128-sample hardware pedal DSP + MC Red Plenty turntable engine |
 
 ---
 
@@ -69,6 +71,9 @@ Click **`🔌 CONNECT MIDI`** (Chrome/Edge Web MIDI) or pick your device in **`H
 | **CC 74 (Slide / Brightness)** | `Hit` (or `KEY HIT` in `SPLIT`) | Pulls toward radio-hook clarity |
 | **CC 64 (Sustain Pedal)** | `★ Theme Lock` | Holds down the current motif while you improvise around it |
 | **Pitch Bend** | Live Bend + `Σ⁻¹ RELAX` | Bends live pitch; extreme bends (`>72%`) relax manifold constraints ("abstraction distortion") |
+| **CC 16 (DJ Jog Wheel)** | MC Red Plenty Scratch | Baby-scratch, chirp, or scrub L1 motif / L3 manifold directly from a DJ controller |
+| **CC 8 / CC 9 (Crossfader)** | Battle Crossfader (`A ⇄ B`) | Blends Host Deck `A` against Nested/Scratch Deck `B` |
+| **CC 17 (Cut Switch)** | `✂ TRANSFORM CUT` | Razor-sharp hip-hop transformer audio chop while scratching |
 
 ---
 
@@ -87,5 +92,6 @@ Click **`🔌 CONNECT MIDI`** (Chrome/Edge Web MIDI) or pick your device in **`H
 4. **Live Counterpoint Console:** Switch to `L2 · GRAMMAR` → hit `Tritone`, `Invert`, `Q↔A`, and `⚡ WARP 11` live.
 5. **Play the Style Manifold:** Switch to `L3 · MANIFOLD` → press 2–3 left-hand keys together to morph Host styles smoothly.
 6. **Wall Ping-Pong Duel:** Click **`🏓 RESPONDER`** → play a short riff on guitar/keys, pause `0.65s`, trade phrases with the wall!
+7. **🎛️ MC Red Plenty Turntable & Battle Mixer:** Click **`🎛️ MC RED PLENTY`** (or Recipe #7) → drag the 45 RPM vinyl platter (or keys `[` / `]` / MIDI `CC 16`) across **`VINYL PCM`** (real forward/reverse scratch), **`MOTIF SCRUB (L1)`** (palindrome/double-time flicks), or **`MANIFOLD SCRATCH (L3)`** (whip the Kantorovich–Novozhilov shadow-price needle!), with **`✂ TRANSFORM CUT`**, **`⏪ BACKSPIN`**, **`🔁 BEAT JUGGLE (1/8 · 1/4)`**, and **`📻 VINYL CRACKLE`**!
 
 *(Tip: Click **`📂 + LOAD FEATURE`** to drop any `.mid`, `.wav`, or `.mp3` — HYPERTONE self-abstracts it into a live paired `A/B` slider `U1..Un` and reports its exact MDL novelty gain in bits/note!)*

@@ -197,4 +197,198 @@ inline std::vector<float> synth_upright_bass(double midi, double dur_s, double v
     return out;
 }
 
+/*
+ * =============================================================================
+ * REAL-TIME STOMPBOX / VST3 / AU / TURNTABLE DSP ENGINE (`HypertoneStompboxProcessor`)
+ * =============================================================================
+ * Zero-allocation real-time `processBlock()` supporting:
+ *   1. Live audio-in "Abstraction Distortion Pedal" (tube/harmonic injection scaled
+ *      by 4D Sigma^-1 orthogonalized `(hit, edgy, live, nest)` + `relax` dial)
+ *   2. Polyphonic MIDI voice + Wall Ping-Pong Responder echo on pause
+ *   3. MC Red Plenty 4-second Stereo Turntable Scratch & Beat-Juggle Ring Buffer
+ *      with Hermite interpolation, reverse backspin, and battle-mixer crossfader cut!
+ */
+struct StompboxParams {
+    double hit = 0.62;
+    double edgy = 0.55;
+    double live = 0.60;
+    double nest = 0.45;
+    double relax = 0.18;
+    double dry_wet = 0.75;
+    // MC Red Plenty Turntable Deck controls
+    bool scratch_active = false;
+    double platter_vel = 1.0;   // -3.5 (backspin) .. 0.0 (stop) .. +1.0 (normal) .. +3.5 (chirp)
+    double xfader = 0.5;        // 0.0 = Deck A (Dry/Host), 1.0 = Deck B (Wet/Scratch)
+    bool xfader_cut = false;    // Battle-mixer transformer cut switch
+    int juggle_div = 0;         // 0=off, 4=quarter-beat stutter, 8=eighth-beat juggle
+    double bpm = 108.0;
+    bool vinyl_crackle = false;
+};
+
+struct ActiveVoice {
+    bool active = false;
+    int midi = 60;
+    double phase = 0.0;
+    double age_s = 0.0;
+    double vel = 0.8;
+    bool is_nest = false;
+};
+
+class HypertoneStompboxProcessor {
+public:
+    SigmaInvProjector4D projector;
+
+    explicit HypertoneStompboxProcessor(double sample_rate = 44100.0) {
+        prepare(sample_rate);
+    }
+
+    void prepare(double sample_rate) {
+        sr_ = std::max(8000.0, sample_rate);
+        ring_len_ = static_cast<int>(sr_ * 4.0);
+        ringL_.assign(ring_len_, 0.0f);
+        ringR_.assign(ring_len_, 0.0f);
+        write_pos_ = 0;
+        read_pos_ = 0.0;
+        juggle_start_ = 0.0;
+        juggle_phase_ = 0;
+        rng_state_ = 0x5EED1234u;
+        for (auto& v : voices_) v.active = false;
+    }
+
+    void noteOn(int midi, float velocity, bool as_nest = false) {
+        // Allocate free voice or steal oldest
+        int slot = 0;
+        double oldest = -1.0;
+        for (int i = 0; i < kMaxVoices; ++i) {
+            if (!voices_[i].active) { slot = i; break; }
+            if (voices_[i].age_s > oldest) { oldest = voices_[i].age_s; slot = i; }
+        }
+        voices_[slot] = ActiveVoice{true, midi, 0.0, 0.0, clampd(velocity, 0.05, 1.0), as_nest};
+    }
+
+    void noteOff(int midi) {
+        for (auto& v : voices_) {
+            if (v.active && v.midi == midi) v.age_s = std::max(v.age_s, 1.6);
+        }
+    }
+
+    ControlProjectionResult processBlock(
+        float* bufL, float* bufR, int num_samples, const StompboxParams& p
+    ) {
+        const auto proj = projector.project({p.hit, p.edgy, p.live, p.nest}, p.relax);
+        const double hit_e = proj.u_eff[0];
+        const double edgy_e = proj.u_eff[1];
+        const double live_e = proj.u_eff[2];
+        const double nest_e = proj.u_eff[3];
+
+        const double drive = 1.0 + 3.4 * edgy_e;
+        const double norm_tanh = std::tanh(drive);
+        const double inv_sr = 1.0 / sr_;
+        const int juggle_len = (p.juggle_div > 0)
+            ? std::max(256, static_cast<int>((60.0 / std::max(50.0, p.bpm)) * (4.0 / p.juggle_div) * sr_))
+            : 0;
+
+        for (int i = 0; i < num_samples; ++i) {
+            const float inL = bufL[i];
+            const float inR = bufR[i];
+
+            // 1. Polyphonic real-time synth + pocket-nest voice sum
+            float synL = 0.0f, synR = 0.0f;
+            for (auto& v : voices_) {
+                if (!v.active) continue;
+                const double f0 = midi_to_hz(static_cast<double>(v.midi) + (v.is_nest ? 12.0 : 0.0));
+                v.phase += 2.0 * kPi * f0 * inv_sr;
+                if (v.phase > 2.0 * kPi) v.phase -= 2.0 * kPi;
+                const double env = std::min(1.0, v.age_s / 0.006) * std::exp(-v.age_s * (v.is_nest ? 4.2 : 1.7));
+                double s = 0.68 * std::sin(v.phase)
+                         + (0.20 + 0.25 * edgy_e) * std::sin(2.0 * v.phase)
+                         + (0.08 + 0.22 * (1.0 - hit_e)) * std::sin(3.0 * v.phase);
+                if (edgy_e > 0.55) s = std::tanh(drive * s) / norm_tanh;
+                const float out_v = static_cast<float>(0.26 * v.vel * env * s);
+                synL += v.is_nest ? out_v * 0.45f : out_v * 0.85f;
+                synR += v.is_nest ? out_v * 0.95f : out_v * 0.70f;
+                v.age_s += inv_sr;
+                if (v.age_s > 2.4) v.active = false;
+            }
+
+            // 2. Abstraction Distortion Pedal stage on live audio input + synth
+            const float sumL = inL + synL;
+            const float sumR = inR + synR;
+            const float satL = static_cast<float>(std::tanh(drive * sumL) / norm_tanh);
+            const float satR = static_cast<float>(std::tanh(drive * sumR) / norm_tanh);
+            const float absL = static_cast<float>((1.0 - 0.55 * edgy_e) * sumL + 0.55 * edgy_e * satL * (0.85 + 0.25 * live_e));
+            const float absR = static_cast<float>((1.0 - 0.55 * edgy_e) * sumR + 0.55 * edgy_e * satR * (0.85 + 0.25 * live_e));
+
+            // 3. Feed MC Red Plenty 4-second Turntable Ring Buffer
+            if (!p.scratch_active && p.juggle_div == 0) {
+                ringL_[write_pos_] = absL;
+                ringR_[write_pos_] = absR;
+                write_pos_ = (write_pos_ + 1) % ring_len_;
+                read_pos_ = static_cast<double>(write_pos_);
+                juggle_start_ = static_cast<double>((write_pos_ - std::max(1, juggle_len) + ring_len_) % ring_len_);
+                juggle_phase_ = 0;
+            }
+
+            float deckL = absL, deckR = absR;
+            if (p.scratch_active || std::abs(p.platter_vel - 1.0) > 1e-3) {
+                read_pos_ += clampd(p.platter_vel, -3.5, 3.5);
+                while (read_pos_ < 0.0) read_pos_ += ring_len_;
+                while (read_pos_ >= ring_len_) read_pos_ -= ring_len_;
+                deckL = readHermite(ringL_, read_pos_);
+                deckR = readHermite(ringR_, read_pos_);
+            } else if (juggle_len > 0) {
+                const double pos = std::fmod(juggle_start_ + static_cast<double>(juggle_phase_) + ring_len_, static_cast<double>(ring_len_));
+                deckL = readHermite(ringL_, pos);
+                deckR = readHermite(ringR_, pos);
+                juggle_phase_ = (juggle_phase_ + 1) % juggle_len;
+            }
+
+            // Optional authentic subtle vinyl crackle
+            if (p.vinyl_crackle) {
+                rng_state_ = rng_state_ * 1664525u + 1013904223u;
+                const float u = static_cast<float>(rng_state_ & 0xFFFFu) / 65535.0f;
+                const float dust = (u > 0.9985f) ? ((u - 0.9985f) * 32.0f) : ((u - 0.5f) * 0.0022f);
+                deckL += dust;
+                deckR += dust * 0.85f;
+            }
+
+            // 4. Battle-Mixer Crossfader (A=Dry/Host <-> B=Abstraction/Scratch) + Transformer Cut!
+            const double xf = clampd(p.xfader, 0.0, 1.0);
+            const float cut_gain = p.xfader_cut ? 0.0f : 1.0f;
+            const float wetL = static_cast<float>((1.0 - xf) * inL + xf * deckL * cut_gain * (0.85 + 0.25 * nest_e));
+            const float wetR = static_cast<float>((1.0 - xf) * inR + xf * deckR * cut_gain * (0.85 + 0.25 * nest_e));
+            const float dw = static_cast<float>(clampd(p.dry_wet, 0.0, 1.0));
+            bufL[i] = std::tanh((1.0f - dw) * inL + dw * wetL);
+            bufR[i] = std::tanh((1.0f - dw) * inR + dw * wetR);
+        }
+        return proj;
+    }
+
+private:
+    static constexpr int kMaxVoices = 12;
+    double sr_ = 44100.0;
+    int ring_len_ = 176400;
+    std::vector<float> ringL_, ringR_;
+    int write_pos_ = 0;
+    double read_pos_ = 0.0;
+    double juggle_start_ = 0.0;
+    int juggle_phase_ = 0;
+    uint32_t rng_state_ = 0x5EED1234u;
+    std::array<ActiveVoice, kMaxVoices> voices_{};
+
+    float readHermite(const std::vector<float>& buf, double pos) const {
+        const int i1 = static_cast<int>(pos) % ring_len_;
+        const int i0 = (i1 - 1 + ring_len_) % ring_len_;
+        const int i2 = (i1 + 1) % ring_len_;
+        const int i3 = (i1 + 2) % ring_len_;
+        const float f = static_cast<float>(pos - std::floor(pos));
+        const float y0 = buf[i0], y1 = buf[i1], y2 = buf[i2], y3 = buf[i3];
+        const float c0 = y1;
+        const float c1 = 0.5f * (y2 - y0);
+        const float c2 = y0 - 2.5f * y1 + 2.0f * y2 - 0.5f * y3;
+        const float c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
+        return ((c3 * f + c2) * f + c1) * f + c0;
+    }
+};
+
 }  // namespace hypertone
