@@ -8,13 +8,16 @@ from san.hasa import (
     CrossModalReconciler,
     HASAOrchestrator,
     MissionSpec,
+    ModalityChannel,
     ModalityFeatureInjector,
+    MultiChannelCrossModalRouter,
     ParallelEKIScoutWorker,
     SymbolicASAWorker,
     build_cross_modal_pillar,
     compute_modality_balanced_weights,
     detect_cross_modal_ood,
     detect_cross_modal_ood_files,
+    merge_cross_modal_models,
 )
 from san.session import SANSession, SessionBudget
 
@@ -173,3 +176,208 @@ def test_build_cross_modal_pillar_integrates_into_hasa_orchestrator_safely():
     )
     assert rec_g.gigo_rejected_ is True
     assert pil_g.provenance["gigo_bridge_rejected"] is True
+
+
+def test_multi_channel_router_keeps_native_granularity_and_uses_unpaired_nmr_proteins():
+    """Separate native-granularity channels:
+      - Anchor channel: 18 proteins x 12 sites (216 unique site rows)
+      - NMR channel: 12 proteins x 12 sites (includes 6 UNPAIRED NMR-only proteins with zero DMS!)
+      - DMS channel: 12 proteins x 12 sites x 5 mutations = 720 mutation rows (no 5x NMR duplication!)
+    """
+    rng = np.random.default_rng(404)
+    prots_all = [f"P{i}" for i in range(18)]
+    sites_all = list(range(12))
+
+    # Anchor channel (all 18 proteins, unique sites)
+    anc_ent, anc_site, anc_X = [], [], []
+    true_nmr_by_key = {}
+    for p in prots_all:
+        for s in sites_all:
+            x = rng.normal(0, 1.0, 6)
+            anc_ent.append(p)
+            anc_site.append(s)
+            anc_X.append(x)
+            true_nmr_by_key[(p, s)] = np.array([
+                1.1 * x[0] - 0.8 * x[1] + rng.normal(0, 0.15),
+                0.7 * x[2] + 0.9 * x[3] + rng.normal(0, 0.15),
+            ])
+    ch_anchor = ModalityChannel("anchor", np.vstack(anc_X), anc_ent, anc_site)
+
+    # NMR channel: proteins P0..P11 (P0..P5 overlap DMS; P6..P11 are UNPAIRED NMR-only proteins!)
+    nmr_ent, nmr_site, nmr_X, nmr_nuis = [], [], [], []
+    for p in prots_all[:12]:
+        ph = rng.normal(0, 2.0)
+        for s in sites_all:
+            nmr_ent.append(p)
+            nmr_site.append(s)
+            nmr_X.append(true_nmr_by_key[(p, s)] + np.array([1.2 * ph, -0.9 * ph]))
+            nmr_nuis.append([ph])
+    ch_nmr = ModalityChannel("nmr", np.vstack(nmr_X), nmr_ent, nmr_site, nuisance=np.array(nmr_nuis))
+
+    # DMS channel: proteins P0..P5 (with NMR) + P12..P17 (NO NMR!), 5 mutations per site
+    dms_ent, dms_site, dms_X = [], [], []
+    for p in (prots_all[:6] + prots_all[12:]):
+        for s in sites_all:
+            for m in range(5):
+                dms_ent.append(p)
+                dms_site.append(s)
+                dms_X.append(rng.normal(0, 1.0, 3))  # mutation-specific features
+    ch_dms = ModalityChannel("dms", np.vstack(dms_X), dms_ent, dms_site)
+
+    router = MultiChannelCrossModalRouter(min_oof_bridge_r2=0.10, use_topological_peeler=False, seed=404)
+    router.fit(ch_anchor, [ch_nmr])
+    # Must train on all 12*12 = 144 unique NMR sites (including the 6 unpaired NMR-only proteins!)
+    assert router.reconcilers_["nmr"].report_.n_overlap_samples == 144
+    assert router.reconcilers_["nmr"].report_.mean_oof_r2 > 0.85
+
+    site_ctx, prec_map = router.build_site_context_for_channel(ch_dms)
+    assert site_ctx.shape == (len(dms_ent), 6 + 2 + 1)
+    # Observed NMR proteins (first 6*12*5 = 360 rows) get precision 1.0; missing NMR proteins get shrunk (0 < p < 1)!
+    assert np.allclose(prec_map["nmr"][:360], 1.0)
+    assert 0.5 < float(np.mean(prec_map["nmr"][360:])) < 0.99
+
+
+def test_merge_cross_modal_models_same_target_and_cross_modal_residual():
+    """Tests FULL-MODEL reconciliation & merging with small labeled stabilizing data + unlabeled OOD stabilizer:
+      (A) same_target: merges two regime-specialist full models + rejects inverted decoy model, beating both!
+      (B) cross_modal_residual: reconciles a full NMR model onto a full DMS model, improves untouched test R^2,
+          shrinks smoothly far OOD, and strictly falls back to primary model on pure-noise auxiliary model!
+    """
+    rng = np.random.default_rng(405)
+
+    # --- (A) Same-target OOD full-model merge with local regime gating & decoy rejection ---
+    # Regime 1 (x[:, 0] < 0): buried core -> model_A accurate, model_B noisy
+    # Regime 2 (x[:, 0] >= 0): dynamic loop -> model_B accurate, model_A noisy
+    # Model C: inverted decoy -> MUST be rejected (weight == 0.0)!
+    def _true_y(X):
+        return 2.0 * X[:, 0] - 1.5 * X[:, 1] + 1.2 * X[:, 2]
+
+    X_stab = rng.normal(0, 1.0, (160, 5))
+    y_stab = _true_y(X_stab) + rng.normal(0, 0.25, 160)
+    g_stab = np.repeat(np.arange(16), 10)
+    X_unlab = rng.normal(0, 2.2, (200, 5))  # wider unlabeled OOD stabilizing manifold
+    X_test = rng.normal(0, 1.0, (240, 5))
+    y_test = _true_y(X_test) + rng.normal(0, 0.25, 240)
+
+    def model_core(X):
+        # Accurate on core (x0 < 0), distorted & scaled on loops (x0 >= 0)
+        y = _true_y(X)
+        bad = np.where(X[:, 0] >= 0, 3.0 * X[:, 3], 0.0)
+        return 0.8 * (y + bad) + 1.5  # shifted scale & offset!
+
+    def model_loop(X):
+        # Accurate on loops (x0 >= 0), distorted on core (x0 < 0)
+        y = _true_y(X)
+        bad = np.where(X[:, 0] < 0, 3.0 * X[:, 4], 0.0)
+        return 1.3 * (y + bad) - 2.0
+
+    def model_poison_decoy(X):
+        return -1.2 * _true_y(X) + 0.5
+
+    merged = merge_cross_modal_models(
+        {"core_dms": model_core, "loop_nmr_ddg": model_loop, "poison_decoy": model_poison_decoy},
+        X_stab, y_stab,
+        groups_stab=g_stab,
+        X_unlab_stab=X_unlab,
+        mode="same_target",
+        enable_local_gating=True,
+        seed=405,
+    )
+    rep = merged.report_
+    assert "poison_decoy" in rep.rejected_models
+    assert rep.model_weights["poison_decoy"] == 0.0
+    assert rep.used_unlabeled_stabilizer is True
+    assert rep.used_local_gating is True
+
+    # Evaluate on completely untouched test data: merged strictly beats BOTH individual models!
+    pred_m, unc_m = merged.predict_with_uncertainty(X_test)
+    r2_merged = float(1.0 - np.mean((y_test - pred_m) ** 2) / np.var(y_test))
+    best_indiv_oof = max(rep.oof_individual_r2["core_dms"], rep.oof_individual_r2["loop_nmr_ddg"])
+    assert r2_merged > best_indiv_oof + 0.10 and r2_merged > 0.78, (
+        f"Expected merged R^2 ({r2_merged:.4f}) to beat best individual ({best_indiv_oof:.4f}) by >0.10"
+    )
+    assert np.all(np.isfinite(unc_m)) and float(np.mean(unc_m)) > 0.0
+
+    # --- (B) Cross-modal full-model reconciliation: full NMR model -> full DMS model residual ---
+    # Primary DMS model captures static burial (x0, x1), misses dynamic loop rigidity predicted by full NMR model (x2, x3)!
+    def full_dms_model(X):
+        return 1.8 * X[:, 0] - 1.2 * X[:, 1]
+
+    def full_nmr_model(X):
+        return np.column_stack([
+            1.4 * X[:, 2] - 0.6 * X[:, 3],
+            0.5 * X[:, 2] + 1.3 * X[:, 3],
+        ])
+
+    def y_cross_true(X):
+        z_nmr = full_nmr_model(X)
+        return full_dms_model(X) + 1.1 * z_nmr[:, 0] - 0.8 * z_nmr[:, 1]
+
+    y_s2 = y_cross_true(X_stab) + rng.normal(0, 0.25, len(X_stab))
+    y_t2 = y_cross_true(X_test) + rng.normal(0, 0.25, len(X_test))
+
+    rec_m = merge_cross_modal_models(
+        {"dms_primary": full_dms_model, "nmr_dynamics": full_nmr_model},
+        X_stab, y_s2,
+        groups_stab=g_stab,
+        X_unlab_stab=X_unlab,
+        mode="cross_modal_residual",
+        primary_model_name="dms_primary",
+        seed=405,
+    )
+    assert rec_m.report_.gigo_fallback_to_primary is False
+    # On purely linear cross-modal residual, neural stabilizer MUST collapse cleanly to 0 (no overfit!)
+    assert rec_m.report_.used_neural_stabilizer is False
+    r2_dms_only = float(1.0 - np.mean((y_t2 - full_dms_model(X_test)) ** 2) / np.var(y_t2))
+    r2_reconciled = float(1.0 - np.mean((y_t2 - rec_m.predict(X_test)) ** 2) / np.var(y_t2))
+    assert r2_reconciled > r2_dms_only + 0.35 and r2_reconciled > 0.91
+
+    # --- (C) Nonlinear cross-modal residual (NMR S^2 * dCS folding curvature) -> Red Plenty Neural Stabilizer fires! ---
+    def y_nl_true(X):
+        z_nmr = full_nmr_model(X)
+        return full_dms_model(X) + 1.8 * (z_nmr[:, 0] * z_nmr[:, 1])
+
+    y_s3 = y_nl_true(X_stab) + rng.normal(0, 0.25, len(X_stab))
+    y_t3 = y_nl_true(X_test) + rng.normal(0, 0.25, len(X_test))
+    rec_nl = merge_cross_modal_models(
+        {"dms_primary": full_dms_model, "nmr_dynamics": full_nmr_model},
+        X_stab, y_s3,
+        groups_stab=g_stab,
+        X_unlab_stab=X_unlab,
+        mode="cross_modal_residual",
+        primary_model_name="dms_primary",
+        enable_neural_stabilizer=True,
+        seed=405,
+    )
+    assert rec_nl.report_.used_neural_stabilizer is True
+    r2_nl_dms = float(1.0 - np.mean((y_t3 - full_dms_model(X_test)) ** 2) / np.var(y_t3))
+    r2_nl_rec = float(1.0 - np.mean((y_t3 - rec_nl.predict(X_test)) ** 2) / np.var(y_t3))
+    assert r2_nl_rec > r2_nl_dms + 0.25, f"Expected nonlinear neural stabilizer gain > 0.25: dms={r2_nl_dms:.3f}, rec={r2_nl_rec:.3f}"
+
+    # Far-OOD safety: at 12 sigma away, reconciled model smoothly shrinks back toward primary DMS model!
+    X_far = rng.normal(12.0, 1.0, (20, 5))
+    diff_far = float(np.mean(np.abs(rec_m.predict(X_far) - full_dms_model(X_far))))
+    diff_id = float(np.mean(np.abs(rec_m.predict(X_test[:20]) - full_dms_model(X_test[:20]))))
+    assert diff_far < 0.35 * diff_id, f"Expected far-OOD shrinkage toward primary: far={diff_far:.3f}, id={diff_id:.3f}"
+
+    # Strict GIGO fallback: if auxiliary full model outputs pure noise, reconciled model returns EXACT primary!
+    def garbage_nmr_model(X):
+        r_loc = np.random.default_rng(999)
+        return r_loc.normal(0, 1.0, (len(X), 2))
+
+    rec_gigo = merge_cross_modal_models(
+        {"dms_primary": full_dms_model, "garbage_nmr": garbage_nmr_model},
+        X_stab, y_s2,
+        groups_stab=g_stab,
+        mode="cross_modal_residual",
+        primary_model_name="dms_primary",
+        seed=405,
+    )
+    assert rec_gigo.report_.gigo_fallback_to_primary is True
+    assert np.allclose(rec_gigo.predict(X_test), full_dms_model(X_test))
+
+    # Verify direct 1-line conversion to ExternalEKIPillar for HASAOrchestrator!
+    eki_pil = rec_m.to_eki_pillar("DMS_NMR_Reconciled_FullModel")
+    assert eki_pil.name == "DMS_NMR_Reconciled_FullModel"
+    assert np.allclose(eki_pil.predictor_fn(X_test[:10]), rec_m.predict(X_test[:10]))
+    assert eki_pil.sigma_fn is not None and np.all(eki_pil.sigma_fn(X_test[:10]) > 0.0)

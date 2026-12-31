@@ -880,13 +880,730 @@ def build_cross_modal_pillar(
     return pil, reconciler, injector
 
 
+# ==============================================================================
+# 5. SEPARATE-CHANNEL ARCHITECTURE (`ModalityChannel` + `MultiChannelCrossModalRouter`)
+# ==============================================================================
+@dataclass
+class ModalityChannel:
+    """One native-granularity data channel (e.g., per-site Anchor, per-site NMR, per-mutation DMS).
+
+    Keeps each modality at its true statistical unit (never duplicating per-site NMR 19x onto
+    DMS mutation rows) while linking channels cleanly through `(entity_ids, site_ids)` keys!
+    """
+
+    name: str
+    X: np.ndarray
+    entity_ids: Sequence[Any]
+    site_ids: Sequence[Any]
+    y: Optional[np.ndarray] = None
+    nuisance: Optional[np.ndarray] = None
+    feature_names: Optional[List[str]] = None
+
+    def keys(self) -> List[Tuple[Any, Any]]:
+        return list(zip(self.entity_ids, self.site_ids))
+
+
+class MultiChannelCrossModalRouter:
+    """Routes separate native-granularity channels (`Anchor`, `NMR`, `DMS`, ...) through a shared
+    `(entity_id, site_id)` physical site-context interface.
+
+    - Trains each auxiliary channel's `CrossModalReconciler` on ALL unique overlapping sites
+      between `anchor_channel` and that auxiliary channel (so unpaired NMR-only proteins still
+      contribute cleanly without ever touching DMS!).
+    - Runs automatic OOD diagnostics (`detect_cross_modal_ood`) between every channel's anchors.
+    - Injects reconciled, nuisance-cleaned, Kantorovich precision-shrunk site context into any
+      target channel (e.g. per-mutation DMS) on demand!
+    """
+
+    def __init__(
+        self,
+        *,
+        min_oof_bridge_r2: float = 0.08,
+        use_topological_peeler: bool = True,
+        seed: int = 42,
+    ) -> None:
+        self.min_oof_bridge_r2 = float(min_oof_bridge_r2)
+        self.use_topological_peeler = bool(use_topological_peeler)
+        self.seed = int(seed)
+
+        self.anchor_map_: Dict[Tuple[Any, Any], np.ndarray] = {}
+        self.anchor_dim_: int = 0
+        self.aux_obs_maps_: Dict[str, Dict[Tuple[Any, Any], Tuple[np.ndarray, Optional[np.ndarray]]]] = {}
+        self.reconcilers_: Dict[str, CrossModalReconciler] = {}
+        self.injectors_: Dict[str, ModalityFeatureInjector] = {}
+        self.ood_audits_: Dict[str, OODModalityReport] = {}
+
+    def fit(
+        self,
+        anchor_channel: ModalityChannel,
+        auxiliary_channels: Sequence[ModalityChannel],
+    ) -> "MultiChannelCrossModalRouter":
+        Xa = np.atleast_2d(np.asarray(anchor_channel.X, dtype=np.float64))
+        self.anchor_dim_ = Xa.shape[1]
+        self.anchor_map_ = {}
+        for idx, k in enumerate(anchor_channel.keys()):
+            if k not in self.anchor_map_:
+                self.anchor_map_[k] = Xa[idx]
+
+        self.aux_obs_maps_ = {}
+        self.reconcilers_ = {}
+        self.injectors_ = {}
+        self.ood_audits_ = {}
+
+        for ch in auxiliary_channels:
+            X_aux = np.atleast_2d(np.asarray(ch.X, dtype=np.float64))
+            Z_nuis = None if ch.nuisance is None else np.atleast_2d(np.asarray(ch.nuisance, dtype=np.float64))
+            obs_map: Dict[Tuple[Any, Any], Tuple[np.ndarray, Optional[np.ndarray]]] = {}
+            ov_anchor: List[np.ndarray] = []
+            ov_aux: List[np.ndarray] = []
+            ov_ent: List[Any] = []
+            ov_nuis: List[np.ndarray] = []
+
+            for idx, k in enumerate(ch.keys()):
+                if k in obs_map:
+                    continue  # deduplicate to true unique per-site statistical unit!
+                row_aux = X_aux[idx]
+                if not np.all(np.isfinite(row_aux)):
+                    continue
+                n_row = None if Z_nuis is None else Z_nuis[idx]
+                obs_map[k] = (row_aux, n_row)
+                if k in self.anchor_map_:
+                    ov_anchor.append(self.anchor_map_[k])
+                    ov_aux.append(row_aux)
+                    ov_ent.append(k[0])
+                    if n_row is not None:
+                        ov_nuis.append(n_row)
+
+            self.aux_obs_maps_[ch.name] = obs_map
+            rec = CrossModalReconciler(
+                min_oof_r2=self.min_oof_bridge_r2,
+                use_topological_peeler=self.use_topological_peeler,
+                seed=self.seed,
+            )
+            if len(ov_anchor) >= 8:
+                Xa_ov = np.vstack(ov_anchor)
+                Xt_ov = np.vstack(ov_aux)
+                Zn_ov = np.vstack(ov_nuis) if len(ov_nuis) == len(ov_anchor) else None
+                rec.fit(Xa_ov, Xt_ov, groups=ov_ent, Z_target_nuisance=Zn_ov)
+                # Automatic OOD check: are this auxiliary channel's observed anchors shifted vs. full anchor pool?
+                self.ood_audits_[ch.name] = detect_cross_modal_ood(Xa, Xa_ov, seed=self.seed)
+            else:
+                rec.gigo_rejected_ = True
+            self.reconcilers_[ch.name] = rec
+            self.injectors_[ch.name] = ModalityFeatureInjector(rec)
+
+        return self
+
+    def build_site_context_for_channel(
+        self,
+        target_channel: ModalityChannel,
+        *,
+        anchor_override: Optional[np.ndarray] = None,
+        use_observed_aux: bool = True,
+    ) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
+        """Builds reconciled site-context features for every row in `target_channel` (e.g. per-mutation DMS),
+        combining anchor features + precision-shrunk auxiliary modality injections (using true observed
+        cleaned NMR when present on that `(entity, site)` key, and Kantorovich-shrunk bridge otherwise!)."""
+        keys = target_channel.keys()
+        n = len(keys)
+        if anchor_override is not None:
+            Xa = np.atleast_2d(np.asarray(anchor_override, dtype=np.float64))
+        else:
+            Xa = np.zeros((n, self.anchor_dim_), dtype=np.float64)
+            for i, k in enumerate(keys):
+                if k not in self.anchor_map_:
+                    raise KeyError(f"Key {k!r} not found in anchor_channel (pass anchor_override for unseen sites)")
+                Xa[i] = self.anchor_map_[k]
+
+        blocks = [Xa]
+        prec_map: Dict[str, np.ndarray] = {}
+        for name, inj in self.injectors_.items():
+            rec = self.reconcilers_[name]
+            obs_map = self.aux_obs_maps_.get(name, {})
+            if rec.gigo_rejected_ and not use_observed_aux:
+                prec_map[name] = np.zeros(n, dtype=np.float64)
+                continue
+            dt = rec.W_bridge_.shape[1] if rec.W_bridge_ is not None else 0
+            if dt == 0:
+                prec_map[name] = np.zeros(n, dtype=np.float64)
+                continue
+            obs_mat = np.full((n, dt), np.nan, dtype=np.float64)
+            obs_mask = np.zeros(n, dtype=bool)
+            nuis_list: List[Optional[np.ndarray]] = []
+            has_nuis = False
+            if use_observed_aux:
+                for i, k in enumerate(keys):
+                    if k in obs_map:
+                        obs_mat[i] = obs_map[k][0]
+                        obs_mask[i] = True
+                        if obs_map[k][1] is not None:
+                            has_nuis = True
+                        nuis_list.append(obs_map[k][1])
+                    else:
+                        nuis_list.append(None)
+            Zn_arr = None
+            if has_nuis and np.any(obs_mask):
+                n_dim = next(len(v) for v in nuis_list if v is not None)
+                Zn_arr = np.zeros((n, n_dim), dtype=np.float64)
+                for i, v in enumerate(nuis_list):
+                    if v is not None:
+                        Zn_arr[i] = v
+
+            fused_i, prec_i = inj.inject(
+                Xa,
+                obs_mat if np.any(obs_mask) else None,
+                obs_mask=obs_mask if np.any(obs_mask) else None,
+                Z_target_nuisance=Zn_arr,
+                append_precision_summary=True,
+            )
+            # Extract only the injected modality + precision columns (avoid repeating Xa per auxiliary channel)
+            blocks.append(fused_i[:, self.anchor_dim_ :])
+            prec_map[name] = prec_i
+
+        return np.hstack(blocks), prec_map
+
+
+# ==============================================================================
+# 6. FULL-MODEL RECONCILIATION & MERGING WITH STABILIZING DATA
+# ==============================================================================
+@dataclass
+class ModelMergeReport:
+    """Audit report for full-model reconciliation & merging on stabilizing data."""
+
+    mode: str  # "same_target" | "cross_modal_residual"
+    model_names: List[str]
+    model_weights: Dict[str, float]
+    rejected_models: List[str]
+    oof_individual_r2: Dict[str, float]
+    oof_merged_r2: float
+    used_unlabeled_stabilizer: bool
+    used_local_gating: bool
+    used_neural_stabilizer: bool
+    gigo_fallback_to_primary: bool
+    stabilizer_disagreement_std: float
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+class ReconciledModel:
+    """Callable reconciled model produced by `merge_cross_modal_models(...)`."""
+
+    def __init__(
+        self,
+        *,
+        predict_fn: Any,
+        uncertainty_fn: Any,
+        report: ModelMergeReport,
+    ) -> None:
+        self._predict_fn = predict_fn
+        self._uncertainty_fn = uncertainty_fn
+        self.report_ = report
+
+    def predict(self, X: np.ndarray) -> np.ndarray:
+        return np.asarray(self._predict_fn(X), dtype=np.float64).ravel()
+
+    def predict_with_uncertainty(self, X: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        mu = self.predict(X)
+        sd = np.asarray(self._uncertainty_fn(X), dtype=np.float64).ravel()
+        return mu, sd
+
+    def to_eki_pillar(self, name: Optional[str] = None) -> ExternalEKIPillar:
+        """Wraps this reconciled full model directly as an `ExternalEKIPillar` for `HASAOrchestrator`."""
+        p_name = name or f"Reconciled_{self.report_.mode}"
+        return ExternalEKIPillar(
+            name=p_name,
+            predictor_fn=self.predict,
+            sigma_fn=lambda X_in: self.predict_with_uncertainty(X_in)[1],
+            n_params=max(2, len(self.report_.model_names) * 2),
+            struct_bits=float(6.0 * max(1, len(self.report_.model_names))),
+            provenance=self.report_.to_dict(),
+        )
+
+
+def merge_cross_modal_models(
+    models: Dict[str, Any],
+    X_stab: np.ndarray,
+    y_stab: np.ndarray,
+    *,
+    groups_stab: Optional[Sequence[Any]] = None,
+    X_unlab_stab: Optional[np.ndarray] = None,
+    mode: str = "same_target",
+    primary_model_name: Optional[str] = None,
+    unlabeled_stab_weight: float = 0.25,
+    enable_local_gating: bool = True,
+    enable_neural_stabilizer: bool = True,
+    neural_hidden_dim: int = 24,
+    min_oof_gain_r2: float = 0.01,
+    n_folds: int = 4,
+    seed: int = 42,
+) -> ReconciledModel:
+    """Reconciles and merges FULL pre-trained models across OOD regimes or modalities using
+    a labeled stabilizing dataset `(X_stab, y_stab)` + optional unlabeled stabilizing manifold
+    `X_unlab_stab` (preventing OOD extrapolation drift!).
+
+    Supports two modes:
+      1. `mode="same_target"` — merges multiple full models `f_m(X) -> y` trained on different
+         assays/regimes (e.g., MegaScale DMS model + Domainome model + NMR-ddG model):
+           - Group-disjoint OOF affine calibration `(a_m, b_m)` removes assay scale/offset shifts.
+           - Rejects inverted / anti-correlated / pure-noise decoy models (`weight = 0.0`).
+           - Solves Gol'shtein–Tret'yakov proximal-stabilized non-negative Kantorovich weights
+             anchored by consensus agreement on `X_unlab_stab`.
+           - Optional Dudkin–Ershov local regime gating (`enable_local_gating=True`) lets each
+             model dominate where its local residual is smaller, adopted ONLY if it strictly
+             beats global merge OOF MSE on `groups_stab`!
+      2. `mode="cross_modal_residual"` — reconciles one or more full auxiliary-modality models
+         (e.g., full NMR dynamics model `model_nmr(X) -> [S^2, dCS]`) onto a primary model
+         (`primary_model_name`, e.g., `model_dms(X) -> ddG`):
+           - Evaluates auxiliary full models on `X_stab` to get cross-modal latent predictions `Z`.
+           - Fits a group-disjoint OOF ridge residual bridge `Z -> (y_stab - f_primary(X_stab))`
+             with Gol'shtein–Tret'yakov unlabeled OOD anchor stabilization + Mahalanobis precision
+             shrinkage (smoothly returning to exact `f_primary(X)` far OOD or under GIGO!).
+    """
+    if not models:
+        raise ValueError("models dict must be non-empty")
+    Xs = np.atleast_2d(np.asarray(X_stab, dtype=np.float64))
+    ys = np.asarray(y_stab, dtype=np.float64).ravel()
+    n = len(ys)
+    Xu = None if X_unlab_stab is None else np.atleast_2d(np.asarray(X_unlab_stab, dtype=np.float64))
+    names = list(models.keys())
+
+    def _call_model(m: Any, X_in: np.ndarray) -> np.ndarray:
+        out = m.predict(X_in) if hasattr(m, "predict") else m(X_in)
+        if not isinstance(out, np.ndarray) and hasattr(out, "mean") and not callable(out.mean):
+            out = out.mean
+        return np.asarray(out, dtype=np.float64)
+
+    folds = CrossModalReconciler._group_folds(n, groups_stab, n_folds, seed)
+    var_y = max(float(np.var(ys)), 1e-12)
+
+    if mode == "cross_modal_residual":
+        p_name = primary_model_name if (primary_model_name in models) else names[0]
+        aux_names = [nm for nm in names if nm != p_name]
+        p_model = models[p_name]
+        p_stab = _call_model(p_model, Xs).ravel()
+        resid_s = ys - p_stab
+        r2_primary = float(1.0 - np.mean(resid_s ** 2) / var_y)
+
+        if not aux_names:
+            rep = ModelMergeReport(
+                mode=mode, model_names=names, model_weights={p_name: 1.0}, rejected_models=[],
+                oof_individual_r2={p_name: round(r2_primary, 4)}, oof_merged_r2=round(r2_primary, 4),
+                used_unlabeled_stabilizer=(Xu is not None), used_local_gating=False,
+                used_neural_stabilizer=False, gigo_fallback_to_primary=True, stabilizer_disagreement_std=0.0,
+            )
+            return ReconciledModel(
+                predict_fn=lambda X_in: _call_model(p_model, X_in).ravel(),
+                uncertainty_fn=lambda X_in: np.full(len(np.atleast_2d(X_in)), float(np.std(resid_s))),
+                report=rep,
+            )
+
+        # Evaluate full auxiliary models on labeled stabilizing data & unlabeled stabilizing manifold
+        Z_blocks_s: List[np.ndarray] = []
+        Z_blocks_u: List[np.ndarray] = []
+        for nm in aux_names:
+            zm = _call_model(models[nm], Xs)
+            if zm.ndim == 1:
+                zm = zm[:, None]
+            Z_blocks_s.append(zm)
+            if Xu is not None:
+                zmu = _call_model(models[nm], Xu)
+                if zmu.ndim == 1:
+                    zmu = zmu[:, None]
+                Z_blocks_u.append(zmu)
+
+        Z_s = np.hstack(Z_blocks_s)
+        mu_z = Z_s.mean(axis=0)
+        sd_z = np.where(Z_s.std(axis=0) > 1e-8, Z_s.std(axis=0), 1.0)
+        Zs_std = (Z_s - mu_z[None, :]) / sd_z[None, :]
+        dz = Zs_std.shape[1]
+        cov_z = (Zs_std.T @ Zs_std) / max(n - 1, 1) + 0.15 * np.eye(dz)
+        inv_cov_z = np.linalg.inv(cov_z)
+
+        # Unlabeled stabilizing penalty: ONLY anchor excess far-OOD points (m2/dz > 2.5) so in-distribution
+        # residual signal is never over-shrunk while far-OOD extrapolation is strictly stabilized!
+        H_unlab = np.zeros((dz + 1, dz + 1), dtype=np.float64)
+        if Xu is not None and Z_blocks_u:
+            Z_u = np.hstack(Z_blocks_u)
+            Zu_std = (Z_u - mu_z[None, :]) / sd_z[None, :]
+            Zu_b = np.hstack([Zu_std, np.ones((len(Zu_std), 1))])
+            m2_u = np.sum((Zu_std @ inv_cov_z) * Zu_std, axis=1)
+            w_u = np.minimum(2.0, np.maximum(0.0, m2_u / max(dz, 1) - 2.5))
+            if float(np.sum(w_u)) > 1e-9:
+                H_unlab = (float(unlabeled_stab_weight) * 0.25 * (n / max(len(Zu_std), 1))) * ((Zu_b.T * w_u[None, :]) @ Zu_b)
+
+        Zs_b = np.hstack([Zs_std, np.ones((n, 1), dtype=np.float64)])
+        I_reg = np.eye(dz + 1, dtype=np.float64)
+        I_reg[-1, -1] = 1e-6
+
+        best_alpha = 10.0
+        best_oof_mse = float(np.mean(resid_s ** 2))
+        best_oof_corr = np.zeros(n, dtype=np.float64)
+        for alpha in (0.5, 2.0, 10.0, 50.0, 200.0):
+            oof_c = np.zeros(n, dtype=np.float64)
+            for tr_i, va_i in folds:
+                A = Zs_b[tr_i].T @ Zs_b[tr_i] + alpha * I_reg + H_unlab
+                wf = np.linalg.solve(A, Zs_b[tr_i].T @ resid_s[tr_i])
+                oof_c[va_i] = Zs_b[va_i] @ wf
+            mse = float(np.mean((resid_s - oof_c) ** 2))
+            if mse < best_oof_mse:
+                best_oof_mse = mse
+                best_alpha = alpha
+                best_oof_corr = oof_c
+
+        r2_merged = float(1.0 - best_oof_mse / var_y)
+        r2_gain = r2_merged - r2_primary
+
+        # Optional capacity-collapsing, orthogonal-deflated, OOD-anchored Red Plenty Neural Stabilizer!
+        # Bounded tanh basis on Zs_std, orthogonally deflated against linear span [Zs_std, 1],
+        # stabilized to 0 on unlabeled OOD Xu, and collapsed to exact 0 unless OOF MSE strictly improves!
+        use_nl_stab = False
+        W_nl_enc: Optional[np.ndarray] = None
+        b_nl_enc: Optional[np.ndarray] = None
+        P_defl_lin: Optional[np.ndarray] = None
+        w_nl_res: Optional[np.ndarray] = None
+        oof_total_corr = best_oof_corr.copy()
+        final_oof_mse = best_oof_mse
+
+        if enable_neural_stabilizer and n >= 24 and neural_hidden_dim >= 4:
+            rng_nl = np.random.default_rng(seed + 777)
+            h_dim = int(neural_hidden_dim)
+            W_e = rng_nl.normal(0.0, 0.9 / math.sqrt(max(dz, 1)), size=(dz, h_dim))
+            b_e = rng_nl.uniform(-1.2, 1.2, size=(1, h_dim))
+            H_s = np.tanh(Zs_std @ W_e + b_e)
+            # Exact orthogonal deflation against linear span [Zs_std, 1] (zero linear double-counting!)
+            P_defl = np.linalg.lstsq(Zs_b, H_s, rcond=None)[0]
+            H_s_def = H_s - Zs_b @ P_defl
+
+            H_nl_unlab = np.zeros((h_dim, h_dim), dtype=np.float64)
+            if Xu is not None and Z_blocks_u:
+                Z_u_nl = np.hstack(Z_blocks_u)
+                Zu_s_nl = (Z_u_nl - mu_z[None, :]) / sd_z[None, :]
+                Zu_b_nl = np.hstack([Zu_s_nl, np.ones((len(Zu_s_nl), 1))])
+                Hu_def = np.tanh(Zu_s_nl @ W_e + b_e) - Zu_b_nl @ P_defl
+                m2_un = np.sum((Zu_s_nl @ inv_cov_z) * Zu_s_nl, axis=1)
+                wu_nl = np.minimum(3.0, 0.15 + np.maximum(0.0, m2_un / max(dz, 1) - 1.5))
+                H_nl_unlab = (float(unlabeled_stab_weight) * (n / max(len(Hu_def), 1))) * ((Hu_def.T * wu_nl[None, :]) @ Hu_def)
+
+            # Target strictly the remaining residual after linear bridge (or full resid_s if linear was weak!)
+            base_oof_lin = best_oof_corr if (r2_gain >= float(min_oof_gain_r2)) else np.zeros(n, dtype=np.float64)
+            r_after_lin = resid_s - base_oof_lin
+            best_nl_mse = float(np.mean(r_after_lin ** 2))
+            best_nl_alpha = 10.0
+            best_nl_oof = np.zeros(n, dtype=np.float64)
+            I_h = np.eye(h_dim, dtype=np.float64)
+            for a_nl in (1.0, 5.0, 20.0, 80.0):
+                oof_n = np.zeros(n, dtype=np.float64)
+                for tr_i, va_i in folds:
+                    A_nl = H_s_def[tr_i].T @ H_s_def[tr_i] + a_nl * I_h + H_nl_unlab
+                    wn = np.linalg.solve(A_nl, H_s_def[tr_i].T @ r_after_lin[tr_i])
+                    oof_n[va_i] = H_s_def[va_i] @ wn
+                mse_n = float(np.mean((r_after_lin - oof_n) ** 2))
+                if mse_n < best_nl_mse:
+                    best_nl_mse = mse_n
+                    best_nl_alpha = a_nl
+                    best_nl_oof = oof_n
+
+            nl_gain_r2 = (float(np.mean(r_after_lin ** 2)) - best_nl_mse) / var_y
+            if nl_gain_r2 >= max(0.02, float(min_oof_gain_r2)):
+                use_nl_stab = True
+                W_nl_enc, b_nl_enc, P_defl_lin = W_e, b_e, P_defl
+                w_nl_res = np.linalg.solve(H_s_def.T @ H_s_def + best_nl_alpha * I_h + H_nl_unlab, H_s_def.T @ r_after_lin)
+                oof_total_corr = base_oof_lin + best_nl_oof
+                final_oof_mse = float(np.mean((resid_s - oof_total_corr) ** 2))
+
+        r2_merged = float(1.0 - final_oof_mse / var_y)
+        r2_gain = r2_merged - r2_primary
+
+        if r2_gain < float(min_oof_gain_r2):
+            # Strict GIGO guard: auxiliary full model(s) did not improve OOF residual -> return exact primary model!
+            rep = ModelMergeReport(
+                mode=mode,
+                model_names=names,
+                model_weights={p_name: 1.0, **{nm: 0.0 for nm in aux_names}},
+                rejected_models=list(aux_names),
+                oof_individual_r2={p_name: round(r2_primary, 4)},
+                oof_merged_r2=round(r2_primary, 4),
+                used_unlabeled_stabilizer=(Xu is not None),
+                used_local_gating=False,
+                used_neural_stabilizer=False,
+                gigo_fallback_to_primary=True,
+                stabilizer_disagreement_std=round(float(np.std(resid_s)), 4),
+            )
+            return ReconciledModel(
+                predict_fn=lambda X_in: _call_model(p_model, X_in).ravel(),
+                uncertainty_fn=lambda X_in: np.full(len(np.atleast_2d(X_in)), float(np.std(resid_s))),
+                report=rep,
+            )
+
+        use_lin_bridge = ((float(np.mean(resid_s ** 2)) - best_oof_mse) / var_y) >= float(min_oof_gain_r2)
+        w_res = (
+            np.linalg.solve(Zs_b.T @ Zs_b + best_alpha * I_reg + H_unlab, Zs_b.T @ resid_s)
+            if use_lin_bridge
+            else np.zeros(dz + 1, dtype=np.float64)
+        )
+        # Residual variance for Kantorovich OOD precision shrinkage of the injected correction
+        v_sig_res = max(1e-6, float(np.var(resid_s) - final_oof_mse))
+        v_err_res = max(1e-6, float(final_oof_mse))
+
+        def _pred_cross(X_in: np.ndarray) -> np.ndarray:
+            Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+            base = _call_model(p_model, Xa).ravel()
+            z_blks = []
+            for nm in aux_names:
+                zm = _call_model(models[nm], Xa)
+                if zm.ndim == 1:
+                    zm = zm[:, None]
+                z_blks.append(zm)
+            Zm = (np.hstack(z_blks) - mu_z[None, :]) / sd_z[None, :]
+            Zb = np.hstack([Zm, np.ones((len(Xa), 1), dtype=np.float64)])
+            raw_corr = Zb @ w_res
+            if use_nl_stab and W_nl_enc is not None and b_nl_enc is not None and P_defl_lin is not None and w_nl_res is not None:
+                H_in = np.tanh(Zm @ W_nl_enc + b_nl_enc) - Zb @ P_defl_lin
+                raw_corr = raw_corr + H_in @ w_nl_res
+            # Smooth Kantorovich Mahalanobis shrinkage back to primary model far OOD!
+            m2 = np.sum((Zm @ inv_cov_z) * Zm, axis=1)
+            ood_inf = 1.0 + 0.5 * (np.maximum(0.0, m2 / max(dz, 1) - 1.5) ** 2)
+            shrink = np.array([kantorovich_optimal_alpha(v_sig_res, v_err_res * float(inf)) for inf in ood_inf])
+            base_alpha = kantorovich_optimal_alpha(v_sig_res, v_err_res)
+            rel_shrink = shrink / max(base_alpha, 1e-6)
+            return base + rel_shrink * raw_corr
+
+        def _unc_cross(X_in: np.ndarray) -> np.ndarray:
+            Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+            z_blks = []
+            for nm in aux_names:
+                zm = _call_model(models[nm], Xa)
+                if zm.ndim == 1:
+                    zm = zm[:, None]
+                z_blks.append(zm)
+            Zm = (np.hstack(z_blks) - mu_z[None, :]) / sd_z[None, :]
+            m2 = np.sum((Zm @ inv_cov_z) * Zm, axis=1)
+            return np.sqrt(v_err_res * (1.0 + 0.5 * np.maximum(0.0, m2 / max(dz, 1) - 1.5) ** 2))
+
+        rep = ModelMergeReport(
+            mode=mode,
+            model_names=names,
+            model_weights={p_name: 1.0, **{nm: round(r2_gain / len(aux_names), 4) for nm in aux_names}},
+            rejected_models=[],
+            oof_individual_r2={p_name: round(r2_primary, 4)},
+            oof_merged_r2=round(r2_merged, 4),
+            used_unlabeled_stabilizer=(Xu is not None),
+            used_local_gating=False,
+            used_neural_stabilizer=use_nl_stab,
+            gigo_fallback_to_primary=False,
+            stabilizer_disagreement_std=round(float(np.std(oof_total_corr)), 4),
+        )
+        return ReconciledModel(predict_fn=_pred_cross, uncertainty_fn=_unc_cross, report=rep)
+
+    # ------------------------------------------------------------------
+    # MODE 2: `same_target` FULL-MODEL RECONCILIATION & STABILIZED MERGE
+    # ------------------------------------------------------------------
+    M = len(names)
+    raw_P_s = np.column_stack([_call_model(models[nm], Xs).ravel() for nm in names])  # (n, M)
+    raw_P_u = (
+        np.column_stack([_call_model(models[nm], Xu).ravel() for nm in names])
+        if Xu is not None
+        else None
+    )
+
+    # Step 1: Group-disjoint OOF affine calibration `(a_m, b_m)` per model + inverted/noise decoy rejection!
+    cal_oof = np.zeros_like(raw_P_s)
+    cal_params: List[Tuple[float, float]] = []
+    indiv_r2: Dict[str, float] = {}
+    accepted_m: List[int] = []
+    rejected_names: List[str] = []
+
+    for m_idx, nm in enumerate(names):
+        pm = raw_P_s[:, m_idx]
+        oof_m = np.zeros(n, dtype=np.float64)
+        pos_slope_folds = 0
+        for tr_i, va_i in folds:
+            px, py = pm[tr_i], ys[tr_i]
+            vx = float(np.var(px))
+            if vx < 1e-12:
+                a_f, b_f = 0.0, float(np.mean(py))
+            else:
+                a_f = float(np.cov(px, py, ddof=0)[0, 1] / (vx + 1e-8))
+                b_f = float(np.mean(py) - a_f * np.mean(px))
+            if a_f > 0.0:
+                pos_slope_folds += 1
+            oof_m[va_i] = a_f * pm[va_i] + b_f
+        cal_oof[:, m_idx] = oof_m
+        r2_m = float(1.0 - np.mean((ys - oof_m) ** 2) / var_y)
+        indiv_r2[nm] = round(r2_m, 4)
+
+        # Fit full affine calibration strictly on stabilizing data (with non-negative slope requirement
+        # so inverted/anti-correlated decoy models are rejected cleanly!)
+        vx_full = float(np.var(pm))
+        a_full = float(np.cov(pm, ys, ddof=0)[0, 1] / (vx_full + 1e-8)) if vx_full >= 1e-12 else 0.0
+        b_full = float(np.mean(ys) - a_full * np.mean(pm))
+        cal_params.append((a_full, b_full))
+
+        if a_full > 0.05 and pos_slope_folds >= max(1, len(folds) // 2) and r2_m > 0.02:
+            accepted_m.append(m_idx)
+        else:
+            rejected_names.append(nm)
+
+    if not accepted_m:
+        y_mean = float(np.mean(ys))
+        rep = ModelMergeReport(
+            mode=mode, model_names=names, model_weights={nm: 0.0 for nm in names},
+            rejected_models=list(names), oof_individual_r2=indiv_r2, oof_merged_r2=0.0,
+            used_unlabeled_stabilizer=(Xu is not None), used_local_gating=False,
+            used_neural_stabilizer=False, gigo_fallback_to_primary=True, stabilizer_disagreement_std=0.0,
+        )
+        return ReconciledModel(
+            predict_fn=lambda X_in, ym=y_mean: np.full(len(np.atleast_2d(X_in)), ym),
+            uncertainty_fn=lambda X_in, ys_sd=float(np.std(ys)): np.full(len(np.atleast_2d(X_in)), ys_sd),
+            report=rep,
+        )
+
+    # Step 2: Simplex Kantorovich + Gol'shtein-Tret'yakov unlabeled-consensus stabilized merge weights!
+    K_acc = len(accepted_m)
+    P_acc_oof = cal_oof[:, accepted_m]  # (n, K_acc)
+    # Inverse-MSE Kantorovich prior weights (anchor for proximal stabilization)
+    mse_acc = np.maximum(np.mean((ys[:, None] - P_acc_oof) ** 2, axis=0), 1e-6)
+    w_prior = (1.0 / mse_acc) / np.sum(1.0 / mse_acc)
+
+    # Unlabeled consensus stabilization matrix: penalizes deviating from consensus on Xu
+    # (prevents overfitting weights to a tiny labeled stabilizing set!)
+    C_unlab = np.zeros((K_acc, K_acc), dtype=np.float64)
+    if raw_P_u is not None and K_acc >= 2:
+        Pu_cal = np.column_stack([cal_params[m_i][0] * raw_P_u[:, m_i] + cal_params[m_i][1] for m_i in accepted_m])
+        pu_cons = Pu_cal @ w_prior
+        D_u = Pu_cal - pu_cons[:, None]
+        C_unlab = (float(unlabeled_stab_weight) * (n / max(len(Pu_cal), 1))) * (D_u.T @ D_u)
+
+    def _fit_simplex_weights(P_tr: np.ndarray, y_tr: np.ndarray) -> np.ndarray:
+        # Projected gradient descent on simplex with Gol'shtein-Tret'yakov proximal + unlabeled stabilizer
+        w = w_prior.copy()
+        H = (P_tr.T @ P_tr) / max(len(y_tr), 1) + C_unlab / max(len(y_tr), 1) + 0.05 * np.eye(K_acc)
+        g0 = (P_tr.T @ y_tr) / max(len(y_tr), 1) + 0.05 * w_prior
+        lr = 0.5 / max(float(np.linalg.norm(H, ord=2)), 1.0)
+        for _ in range(120):
+            grad = H @ w - g0
+            w = w - lr * grad
+            # Exact Euclidean projection onto probability simplex
+            u = np.sort(w)[::-1]
+            cssv = np.cumsum(u) - 1.0
+            ind = np.arange(1, K_acc + 1)
+            cond = u - cssv / ind > 0
+            rho = int(ind[cond][-1])
+            theta = cssv[cond][-1] / float(rho)
+            w = np.maximum(w - theta, 0.0)
+        return w / max(float(np.sum(w)), 1e-12)
+
+    # Evaluate global merge strictly OOF on groups_stab
+    oof_global = np.zeros(n, dtype=np.float64)
+    for tr_i, va_i in folds:
+        wf = _fit_simplex_weights(P_acc_oof[tr_i], ys[tr_i])
+        oof_global[va_i] = P_acc_oof[va_i] @ wf
+    mse_global_oof = float(np.mean((ys - oof_global) ** 2))
+    w_global = _fit_simplex_weights(P_acc_oof, ys)
+
+    # Step 3: Optional Dudkin-Ershov context-gated local merge (adopted ONLY if strictly better OOF!)
+    use_gate = False
+    W_gate: Optional[np.ndarray] = None
+    mu_x_g = Xs.mean(axis=0)
+    sd_x_g = np.where(Xs.std(axis=0) > 1e-8, Xs.std(axis=0), 1.0)
+    if enable_local_gating and K_acc >= 2 and n >= 24:
+        Zx = (Xs - mu_x_g[None, :]) / sd_x_g[None, :]
+        Zx_b = np.hstack([Zx, np.ones((n, 1), dtype=np.float64)])
+        # Target soft responsibility per sample = inverse squared error of each accepted model!
+        err2 = np.maximum((ys[:, None] - P_acc_oof) ** 2, 1e-4)
+        inv_e = 1.0 / err2
+        R_soft = inv_e / np.sum(inv_e, axis=1, keepdims=True)
+        # Centered & clipped log-responsibilities avoid -inf outliers while staying crisp at regime boundaries!
+        log_R = np.log(np.clip(R_soft, 0.02, 0.98))
+        log_R = np.clip(log_R - np.mean(log_R, axis=1, keepdims=True), -2.5, 2.5)
+        I_g = np.eye(Zx_b.shape[1], dtype=np.float64) * 3.0
+        I_g[-1, -1] = 1e-3
+
+        oof_gated = np.zeros(n, dtype=np.float64)
+        for tr_i, va_i in folds:
+            Wg_f = np.linalg.solve(Zx_b[tr_i].T @ Zx_b[tr_i] + I_g, Zx_b[tr_i].T @ log_R[tr_i])
+            logits_va = 2.0 * (Zx_b[va_i] @ Wg_f)
+            logits_va -= np.max(logits_va, axis=1, keepdims=True)
+            sw = np.exp(logits_va)
+            sw /= np.sum(sw, axis=1, keepdims=True)
+            w_loc = 0.85 * sw + 0.15 * w_global[None, :]
+            oof_gated[va_i] = np.sum(w_loc * P_acc_oof[va_i], axis=1)
+        mse_gated_oof = float(np.mean((ys - oof_gated) ** 2))
+        if mse_gated_oof < mse_global_oof - 0.015 * var_y:
+            use_gate = True
+            W_gate = np.linalg.solve(Zx_b.T @ Zx_b + I_g, Zx_b.T @ log_R)
+            final_oof_r2 = float(1.0 - mse_gated_oof / var_y)
+        else:
+            final_oof_r2 = float(1.0 - mse_global_oof / var_y)
+    else:
+        final_oof_r2 = float(1.0 - mse_global_oof / var_y)
+
+    # Disagreement std across accepted models on stabilizing data
+    P_acc_full = np.column_stack([cal_params[m_i][0] * raw_P_s[:, m_i] + cal_params[m_i][1] for m_i in accepted_m])
+    dis_std = float(np.mean(np.std(P_acc_full, axis=1))) if K_acc >= 2 else 0.0
+    base_err = math.sqrt(max(mse_global_oof, 1e-6))
+
+    def _eval_calibrated(X_in: np.ndarray) -> np.ndarray:
+        Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+        return np.column_stack([
+            cal_params[m_i][0] * _call_model(models[names[m_i]], Xa).ravel() + cal_params[m_i][1]
+            for m_i in accepted_m
+        ])
+
+    def _pred_same(X_in: np.ndarray) -> np.ndarray:
+        Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+        P_cal = _eval_calibrated(Xa)
+        if use_gate and W_gate is not None:
+            Zx = (Xa - mu_x_g[None, :]) / sd_x_g[None, :]
+            # Clamp standardized features when far OOD so local gate decays safely instead of exploding!
+            Zx = np.clip(Zx, -4.0, 4.0)
+            Zb = np.hstack([Zx, np.ones((len(Xa), 1), dtype=np.float64)])
+            lg = 2.0 * (Zb @ W_gate)
+            lg -= np.max(lg, axis=1, keepdims=True)
+            sw = np.exp(lg)
+            sw /= np.sum(sw, axis=1, keepdims=True)
+            w_loc = 0.85 * sw + 0.15 * w_global[None, :]
+            return np.sum(w_loc * P_cal, axis=1)
+        return P_cal @ w_global
+
+    def _unc_same(X_in: np.ndarray) -> np.ndarray:
+        P_cal = _eval_calibrated(X_in)
+        epistemic = np.std(P_cal, axis=1) if K_acc >= 2 else np.zeros(len(P_cal))
+        return np.sqrt(base_err ** 2 + epistemic ** 2)
+
+    w_dict = {nm: 0.0 for nm in names}
+    for k_i, m_i in enumerate(accepted_m):
+        w_dict[names[m_i]] = round(float(w_global[k_i]), 4)
+
+    rep = ModelMergeReport(
+        mode=mode,
+        model_names=names,
+        model_weights=w_dict,
+        rejected_models=rejected_names,
+        oof_individual_r2=indiv_r2,
+        oof_merged_r2=round(final_oof_r2, 4),
+        used_unlabeled_stabilizer=(Xu is not None),
+        used_local_gating=use_gate,
+        used_neural_stabilizer=False,
+        gigo_fallback_to_primary=False,
+        stabilizer_disagreement_std=round(dis_std, 4),
+    )
+    return ReconciledModel(predict_fn=_pred_same, uncertainty_fn=_unc_same, report=rep)
+
+
 __all__ = [
     "CrossModalBridgeReport",
     "CrossModalReconciler",
+    "ModalityChannel",
     "ModalityFeatureInjector",
+    "ModelMergeReport",
+    "MultiChannelCrossModalRouter",
     "OODModalityReport",
+    "ReconciledModel",
     "build_cross_modal_pillar",
     "compute_modality_balanced_weights",
     "detect_cross_modal_ood",
     "detect_cross_modal_ood_files",
+    "merge_cross_modal_models",
 ]
