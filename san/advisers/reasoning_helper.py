@@ -299,6 +299,181 @@ def detect_heavy_tails(
     }
 
 
+def _mp_median_beta(beta: float) -> float:
+    """Numerical median of the standard Marchenko-Pastur law for aspect ratio beta in (0, 1]."""
+    b = float(np.clip(beta, 1e-4, 1.0))
+    lam_minus = (1.0 - math.sqrt(b)) ** 2
+    lam_plus = (1.0 + math.sqrt(b)) ** 2
+    grid = np.linspace(lam_minus + 1e-9, lam_plus - 1e-9, 1024)
+    pdf = np.sqrt(np.maximum((lam_plus - grid) * (grid - lam_minus), 0.0)) / (2.0 * math.pi * b * grid)
+    cdf = np.cumsum(pdf)
+    cdf /= max(float(cdf[-1]), 1e-12)
+    idx = int(np.searchsorted(cdf, 0.5))
+    return float(grid[min(idx, len(grid) - 1)])
+
+
+def detect_background_hypersphere(
+    X: Any,
+    *,
+    min_ambient_dim: int = 16,
+    min_samples: int = 24,
+    bg_energy_ratio_threshold: float = 1.5,
+    compressibility_ratio_threshold: float = 0.35,
+) -> Dict[str, Any]:
+    """Operational F46 + F33 detector: calibrates the raw-space isotropic background noise
+    hypersphere via the Gavish-Donoho / Marchenko-Pastur bulk edge (pure NumPy, zero torch).
+
+    Stays strictly silent on clean low-dimensional inputs (`d < min_ambient_dim`), tiny sample
+    sizes (`N < min_samples`), or pure-noise matrices (`est_rank == 0`, preventing F03 false
+    triggers). Flags:
+      - `f33_triggered`: true effective rank `0 < r_eff <= 0.35 * d` (compressible ambient space),
+      - `f46_triggered`: `r_eff >= 1` AND raw background shell energy `d * sigma_hat^2` exceeds
+        `bg_energy_ratio_threshold * signal_energy` (raw shell will saturate nonlinear transforms
+        unless subtracted in raw space BEFORE nonlinearities!).
+    """
+    arr = np.asarray(X, dtype=np.float64)
+    if arr.ndim != 2:
+        return {"f46_triggered": False, "f33_triggered": False, "est_rank": 0, "ambient_dim": 0}
+    N, d = arr.shape
+    if d < int(min_ambient_dim) or N < int(min_samples):
+        return {"f46_triggered": False, "f33_triggered": False, "est_rank": 0, "ambient_dim": int(d)}
+    if not np.isfinite(arr).all():
+        arr = np.nan_to_num(arr, nan=0.0, posinf=0.0, neginf=0.0)
+
+    Xc = arr - np.mean(arr, axis=0, keepdims=True)
+    # Fast SVD (only singular values needed for detection)
+    sv = np.linalg.svd(Xc, compute_uv=False)
+    m, n = min(N, d), max(N, d)
+    beta = m / float(n)
+    mp_med = _mp_median_beta(beta)
+    sv_med = float(np.median(sv))
+    if sv_med <= 1e-12:
+        return {"f46_triggered": False, "f33_triggered": False, "est_rank": 0, "ambient_dim": int(d)}
+
+    sigma_hat = sv_med / max(math.sqrt(n * mp_med), 1e-9)
+    mp_edge = sigma_hat * (math.sqrt(N) + math.sqrt(d))
+    tw_margin = 1.0 + 0.65 * (m ** (-1.0 / 3.0))
+    tau_bulk = mp_edge * tw_margin
+
+    est_rank = int(np.sum(sv > tau_bulk))
+    if est_rank == 0:
+        return {
+            "f46_triggered": False,
+            "f33_triggered": False,
+            "pure_noise_bulk": True,
+            "est_rank": 0,
+            "ambient_dim": int(d),
+            "sigma_hat": round(float(sigma_hat), 6),
+            "tau_bulk": round(float(tau_bulk), 6),
+            "bg_shell_energy": round(float(d * sigma_hat * sigma_hat), 6),
+            "signal_energy": 0.0,
+            "bg_energy_ratio": 0.0,
+        }
+
+    # Per-sample signal energy (spiked singular values minus background shell energy)
+    sig_sq_sum = sum(max(float(sv[i] ** 2) - (N + d) * (sigma_hat ** 2), 0.0) for i in range(est_rank))
+    signal_energy = sig_sq_sum / float(N)
+    bg_shell_energy = float(d * (sigma_hat ** 2))
+    bg_energy_ratio = bg_shell_energy / max(signal_energy, 1e-9)
+
+    f33_trig = bool((est_rank > 0) and (est_rank <= float(compressibility_ratio_threshold) * d))
+    f46_trig = bool((est_rank > 0) and (bg_energy_ratio >= float(bg_energy_ratio_threshold)))
+    return {
+        "f46_triggered": f46_trig,
+        "f33_triggered": f33_trig,
+        "pure_noise_bulk": False,
+        "est_rank": est_rank,
+        "ambient_dim": int(d),
+        "sigma_hat": round(float(sigma_hat), 6),
+        "tau_bulk": round(float(tau_bulk), 6),
+        "bg_shell_energy": round(bg_shell_energy, 6),
+        "signal_energy": round(signal_energy, 6),
+        "bg_energy_ratio": round(bg_energy_ratio, 4),
+    }
+
+
+def detect_localized_rare_pocket(
+    X: Any,
+    residuals: Any,
+    *,
+    mad_z_threshold: float = 4.0,
+    min_cat_count: int = 12,
+    min_cat_frac: float = 0.02,
+    max_cat_frac: float = 0.35,
+    min_enrichment_score: float = 0.25,
+    max_dims_screen: int = 16,
+) -> Dict[str, Any]:
+    """Operational F06 + F45 detector: checks whether catastrophic residuals (`|r| > 4*sigma_MAD`)
+    concentrate spatially inside a localized 2D hypersphere pocket `B_rare` (indicating a hidden
+    piecewise Mechanism C rather than uniform noise). Fast O(N) early exit when residuals are clean.
+    """
+    r = np.asarray(residuals, dtype=np.float64).ravel()
+    X_arr = np.atleast_2d(np.asarray(X, dtype=np.float64))
+    if X_arr.ndim != 2 or X_arr.shape[0] != len(r) or len(r) < 50 or X_arr.shape[1] < 2:
+        return {"f06_rare_pocket": False, "cat_fraction": 0.0}
+
+    med = float(np.median(r))
+    mad = 1.4826 * float(np.median(np.abs(r - med))) + 1e-9
+    cat_mask = np.abs(r - med) > float(mad_z_threshold) * mad
+    n_cat = int(np.sum(cat_mask))
+    cat_frac = float(n_cat) / float(len(r))
+    if n_cat < int(min_cat_count) or cat_frac < float(min_cat_frac) or cat_frac > float(max_cat_frac):
+        return {"f06_rare_pocket": False, "cat_fraction": round(cat_frac, 4), "n_cat": n_cat}
+
+    # Screen up to `max_dims_screen` highest-variance coordinates for localized 2D ball enrichment
+    d = X_arr.shape[1]
+    if d > int(max_dims_screen):
+        cols = np.argsort(np.var(X_arr, axis=0))[-int(max_dims_screen):]
+    else:
+        cols = np.arange(d)
+
+    best_score = -1.0
+    best_pair: Optional[Tuple[int, int]] = None
+    best_center: Optional[List[float]] = None
+    best_radius = 0.0
+    best_prec = 0.0
+
+    for idx_a in range(len(cols)):
+        a = int(cols[idx_a])
+        for idx_b in range(idx_a + 1, len(cols)):
+            b = int(cols[idx_b])
+            pts = X_arr[:, [a, b]]
+            pts_cat = pts[cat_mask]
+            c_hat = np.median(pts_cat, axis=0)
+            d_cat = np.linalg.norm(pts_cat - c_hat[None, :], axis=1)
+            r_hat = float(np.percentile(d_cat, 90)) + 1e-6
+            in_ball = np.linalg.norm(pts - c_hat[None, :], axis=1) <= r_hat
+            n_in = int(np.sum(in_ball))
+            if n_in < min_cat_count:
+                continue
+            tp = int(np.sum(cat_mask & in_ball))
+            prec = float(tp) / float(n_in)
+            rec = float(tp) / float(n_cat)
+            score = prec * rec
+            if score > best_score:
+                best_score = score
+                best_pair = (a, b)
+                best_center = [round(float(c_hat[0]), 5), round(float(c_hat[1]), 5)]
+                best_radius = float(r_hat)
+                best_prec = prec
+
+    triggered = bool(
+        best_pair is not None
+        and best_score >= float(min_enrichment_score)
+        and best_prec >= max(0.35, 2.5 * cat_frac)
+    )
+    return {
+        "f06_rare_pocket": triggered,
+        "loc_pair": list(best_pair) if best_pair is not None else None,
+        "center": best_center,
+        "radius": round(best_radius, 5),
+        "cat_fraction": round(cat_frac, 4),
+        "n_cat": n_cat,
+        "precision": round(best_prec, 4),
+        "enrichment_score": round(max(best_score, 0.0), 4),
+    }
+
+
 @dataclass
 class ReasoningAudit:
     """Structured diagnostic audit produced by `ReasoningHelperAdviser.audit_context(...)`."""
@@ -310,6 +485,8 @@ class ReasoningAudit:
     notes: List[str] = field(default_factory=list)
     graveyard_summary: Dict[str, int] = field(default_factory=dict)
     heavy_tail_diagnostics: Dict[str, Any] = field(default_factory=dict)
+    f46_diagnostics: Dict[str, Any] = field(default_factory=dict)
+    f06_pocket_diagnostics: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -320,6 +497,8 @@ class ReasoningAudit:
             "notes": list(self.notes),
             "graveyard_summary": dict(self.graveyard_summary),
             "heavy_tail_diagnostics": dict(self.heavy_tail_diagnostics),
+            "f46_diagnostics": dict(self.f46_diagnostics),
+            "f06_pocket_diagnostics": dict(self.f06_pocket_diagnostics),
         }
 
 
@@ -476,6 +655,44 @@ class ReasoningHelperAdviser:
                 "adopt heavy-tail hardening (tail_damp_mad=4.0, robust_delta=1.5, robust_rank=True, student_t_nu=5.0, max_q99_degradation=0.10).",
             )
 
+        # 7c. F46 / F33 Raw-space background hypersphere & ambient compressibility audit
+        f46_diag: Dict[str, Any] = {}
+        X_raw_ctx = context.get("X_train")
+        if X_raw_ctx is None:
+            X_raw_ctx = context.get("X_raw")
+        if X_raw_ctx is not None:
+            f46_diag = detect_background_hypersphere(X_raw_ctx)
+            if f46_diag.get("f33_triggered"):
+                _flag(
+                    "F33",
+                    f"Ambient-dimension compressibility detected: est_rank={f46_diag['est_rank']} << d={f46_diag['ambient_dim']}; "
+                    "count generator bits rather than ambient knobs.",
+                )
+            if f46_diag.get("f46_triggered"):
+                _flag(
+                    "F46",
+                    f"Dominant raw background hypersphere detected (bg_energy_ratio={f46_diag['bg_energy_ratio']:.2f}, "
+                    f"d={f46_diag['ambient_dim']}, est_rank={f46_diag['est_rank']}, sigma_hat={f46_diag['sigma_hat']:.3f}); "
+                    "subtract calibrated background shell in raw space BEFORE nonlinear transforms.",
+                )
+
+        # 7d. F06 + F45 Localized rare-pocket residual check (carvable hidden Mechanism C)
+        f06_pocket_diag: Dict[str, Any] = {}
+        res_ctx = context.get("residuals")
+        if X_raw_ctx is not None and res_ctx is not None:
+            f06_pocket_diag = detect_localized_rare_pocket(X_raw_ctx, res_ctx)
+            if f06_pocket_diag.get("f06_rare_pocket"):
+                _flag(
+                    "F45",
+                    f"Catastrophic residual tail ({f06_pocket_diag['cat_fraction']*100:.1f}%) concentrates spatially; "
+                    "inspect F45 orthogonal tail metrics.",
+                )
+                _flag(
+                    "F06",
+                    f"Localized rare-regime pocket detected in dims {f06_pocket_diag['loc_pair']} "
+                    f"(enrichment={f06_pocket_diag['enrichment_score']:.2f}); carve piecewise pocket B_rare for hidden Mechanism C.",
+                )
+
         # 8. F12: Graveyard visibility summary
         graveyard = {
             "n_active": len(active_ids),
@@ -504,7 +721,7 @@ class ReasoningHelperAdviser:
 
         layer_priority = (
             "higher_avoid_fp"
-            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F44", "F45", "F31")))
+            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F44", "F45", "F46", "F31")))
             else "lower_avoid_fn"
         )
 
@@ -516,6 +733,8 @@ class ReasoningHelperAdviser:
             notes=notes,
             graveyard_summary=graveyard,
             heavy_tail_diagnostics=ht_diag,
+            f46_diagnostics=f46_diag,
+            f06_pocket_diagnostics=f06_pocket_diag,
         )
 
     def _select_f47_max_entropy_indices(self, context: Dict[str, Any]) -> List[int]:
@@ -622,6 +841,44 @@ class ReasoningHelperAdviser:
             if category == "request_evidence" and len(actions) == 1:
                 category = "adjust_strategy"
 
+        # Priority 2c — F46 Raw-space background hypersphere subtraction BEFORE nonlinear transforms
+        if "F46" in audit.triggered_failure_modes and audit.f46_diagnostics.get("f46_triggered"):
+            actions.append(
+                AdviceAction(
+                    action_type="update_strategy",
+                    params={
+                        "f46_raw_shell_subtract": True,
+                        "f46_est_rank": int(audit.f46_diagnostics["est_rank"]),
+                        "f46_sigma_hat": float(audit.f46_diagnostics["sigma_hat"]),
+                    },
+                    description=(
+                        f"F46: subtract calibrated Marchenko-Pastur background hypersphere in raw space "
+                        f"(rank={audit.f46_diagnostics['est_rank']}, d={audit.f46_diagnostics['ambient_dim']}) before nonlinear transforms."
+                    ),
+                )
+            )
+            if category == "request_evidence" and len(actions) == 1:
+                category = "adjust_strategy"
+
+        # Priority 2d — F06 Localized rare-pocket carving for hidden piecewise Mechanism C
+        if "F06" in audit.triggered_failure_modes and audit.f06_pocket_diagnostics.get("f06_rare_pocket"):
+            actions.append(
+                AdviceAction(
+                    action_type="update_strategy",
+                    params={
+                        "f06_rare_pocket_carve": True,
+                        "f06_loc_pair": list(audit.f06_pocket_diagnostics["loc_pair"]),
+                        "f06_radius": float(audit.f06_pocket_diagnostics["radius"]),
+                    },
+                    description=(
+                        f"F06/F45: localized catastrophic pocket in dims {audit.f06_pocket_diagnostics['loc_pair']}; "
+                        "dispatch F06CarvedPocketSpecialist for piecewise interaction discovery."
+                    ),
+                )
+            )
+            if category == "request_evidence" and len(actions) == 1:
+                category = "adjust_strategy"
+
         # Priority 3 — F47 Information Wall / maximum-entropy ~50/50 active queries
         if "F47" in audit.triggered_failure_modes and (not actions or audit.f43_wall_class == "information_wall"):
             q_idxs = self._select_f47_max_entropy_indices(context)
@@ -712,6 +969,8 @@ __all__ = [
     "ReasoningAudit",
     "ReasoningHelperAdviser",
     "assess_maturity_policy",
+    "detect_background_hypersphere",
     "detect_heavy_tails",
+    "detect_localized_rare_pocket",
     "load_reasoning_helper_docs",
 ]

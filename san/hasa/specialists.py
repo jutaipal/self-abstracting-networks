@@ -16,8 +16,14 @@ the inner ASA loop):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
+
+from san.advisers.reasoning_helper import (
+    detect_background_hypersphere,
+    detect_localized_rare_pocket,
+)
 
 from .gates import (
     Tier0Gatekeeper,
@@ -838,3 +844,334 @@ class ParetoParentConsolidator:
             })
 
         return evaluated, portfolio
+
+
+class F46RawBackgroundShellPreconditioner:
+    """Raw-input pre-transform primitive implementing `reasoning_helper` F46 & F33:
+    **Subtract the calibrated isotropic background noise hypersphere in raw space BEFORE
+    nonlinear transforms.**
+
+    Architectural placement: sits at the raw-input pre-transform boundary strictly BEFORE
+    nonlinear kernels, distance maps, or Tier-2 specialists. Fits strictly on `X_train`
+    (zero leakage from `val_screen`, `val_confirm`, or locked `test` vaults).
+
+    When `auto_gate=True`, stays a strict identity pass-through (`is_active=False`) whenever
+    `detect_background_hypersphere(X_train)` does not trigger (zero accuracy degradation and
+    sub-millisecond overhead on clean or low-dimensional tasks).
+    """
+
+    def __init__(
+        self,
+        *,
+        auto_gate: bool = True,
+        min_ambient_dim: int = 16,
+        min_samples: int = 24,
+        bg_energy_ratio_threshold: float = 1.5,
+    ) -> None:
+        self.auto_gate = bool(auto_gate)
+        self.min_ambient_dim = int(min_ambient_dim)
+        self.min_samples = int(min_samples)
+        self.bg_energy_ratio_threshold = float(bg_energy_ratio_threshold)
+        self.is_fitted: bool = False
+        self.is_active: bool = False
+        self.diagnostics: Dict[str, Any] = {}
+        self._mean: Optional[np.ndarray] = None
+        self._V_r: Optional[np.ndarray] = None          # (d, r)
+        self._shrink_r: Optional[np.ndarray] = None     # (r,) Gavish-Donoho optimal shrinkage
+        self._residual_sq_bias: float = 0.0
+
+    def fit(self, X_train: np.ndarray) -> "F46RawBackgroundShellPreconditioner":
+        """Calibrate Marchenko-Pastur background hypersphere strictly on `X_train`."""
+        X_arr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        N, d = X_arr.shape
+        diag = detect_background_hypersphere(
+            X_arr,
+            min_ambient_dim=self.min_ambient_dim,
+            min_samples=self.min_samples,
+            bg_energy_ratio_threshold=self.bg_energy_ratio_threshold,
+        )
+        self.diagnostics = diag
+        self.is_fitted = True
+
+        est_rank = int(diag.get("est_rank", 0))
+        should_activate = bool(diag.get("f46_triggered", False)) if self.auto_gate else (est_rank > 0)
+        if not should_activate or est_rank <= 0:
+            self.is_active = False
+            self._mean = None
+            self._V_r = None
+            self._shrink_r = None
+            self._residual_sq_bias = 0.0
+            return self
+
+        mu = np.mean(X_arr, axis=0)
+        Xc = X_arr - mu[None, :]
+        _, sv, Vt = np.linalg.svd(Xc, full_matrices=False)
+        sigma_hat = float(diag["sigma_hat"])
+        # Gavish-Donoho optimal singular-value shrinkage factor per spiked direction
+        shrink = np.empty(est_rank, dtype=np.float64)
+        for k in range(est_rank):
+            s_k = max(float(sv[k]), 1e-12)
+            s_clean_sq = max(s_k * s_k - (N + d) * (sigma_hat ** 2), 0.0)
+            shrink[k] = math.sqrt(s_clean_sq) / s_k
+
+        self._mean = mu
+        self._V_r = Vt[:est_rank, :].T.copy()  # (d, r)
+        self._shrink_r = shrink
+        self._residual_sq_bias = float(2.0 * est_rank * (sigma_hat ** 2) * (min(N, d) / float(max(N, d))))
+        self.is_active = True
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        """Subtract raw background hypersphere in ambient R^d (identity when inactive)."""
+        X_arr = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if not self.is_active or self._mean is None or self._V_r is None or self._shrink_r is None:
+            return X_arr.copy()
+        Xc = X_arr - self._mean[None, :]
+        Z = (Xc @ self._V_r) * self._shrink_r[None, :]
+        return self._mean[None, :] + (Z @ self._V_r.T)
+
+    def transform_lowrank(self, X: np.ndarray) -> np.ndarray:
+        """Return compact denoised r-dimensional coordinates (or raw X when inactive)."""
+        X_arr = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if not self.is_active or self._mean is None or self._V_r is None or self._shrink_r is None:
+            return X_arr.copy()
+        Xc = X_arr - self._mean[None, :]
+        return (Xc @ self._V_r) * self._shrink_r[None, :]
+
+    def debiased_pairwise_sq_dists(self, X: np.ndarray) -> np.ndarray:
+        """Compute background-subtracted pairwise squared distances BEFORE nonlinear RBF/kernels."""
+        Z = self.transform_lowrank(X)
+        sq = np.sum(Z ** 2, axis=1)
+        D2 = sq[:, None] + sq[None, :] - 2.0 * (Z @ Z.T)
+        if self.is_active and self._residual_sq_bias > 0.0:
+            D2 = D2 - self._residual_sq_bias
+            np.fill_diagonal(D2, 0.0)
+        return np.maximum(D2, 0.0)
+
+
+class F06CarvedPocketSpecialist:
+    """Tier-2 Representation Specialist implementing `reasoning_helper` F06 + F34 + F45:
+    carves a localized rare-regime hypersphere `B_rare` around catastrophic residual tails and
+    discovers hidden zero-marginal pairwise interactions inside `B_rare` under full F11
+    multiplicity-adjusted BIC on `val_screen`.
+
+    Architectural placement: Tier-2 specialist (never sees `val_confirm` labels). Any proposed
+    `PillarProposal` is gated immutably by Tier-0 `Tier0Gatekeeper` on untouched `val_confirm`.
+    Fast O(N) early exit (<0.2 ms, zero proposals) on clean/bulk-only tasks.
+    """
+
+    def __init__(
+        self,
+        *,
+        action_cost: float = 0.75,
+        mad_z_threshold: float = 4.0,
+        min_bic_gain_nats: float = 4.0,
+        max_dims_screen: int = 16,
+    ) -> None:
+        self.action_cost = float(action_cost)
+        self.mad_z_threshold = float(mad_z_threshold)
+        self.min_bic_gain_nats = float(min_bic_gain_nats)
+        self.max_dims_screen = int(max_dims_screen)
+
+    def carve_and_propose(
+        self,
+        anchor_proposal: PillarProposal,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_screen: np.ndarray,
+        y_screen: np.ndarray,
+        X_confirm: np.ndarray,
+        *,
+        cycle_idx: int = 1,
+    ) -> SpecialistFeedback:
+        """Detect localized catastrophic tail on `X_train`, screen wide interactions inside `B_rare`
+        on `val_screen` with F11 multiplicity tax, and emit a `PillarProposal` for Tier-0 gating."""
+        if anchor_proposal.predictor_fn is None:
+            return SpecialistFeedback(
+                specialist_name="F06CarvedPocketSpecialist",
+                action_type="f06_carved_pocket",
+                action_cost=0.0,
+                counterexample_summary="Anchor lacks predictor_fn; skipped F06 pocket carving.",
+            )
+
+        Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        ytr = np.asarray(y_train, dtype=np.float64).ravel()
+        Xsc = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
+        ysc = np.asarray(y_screen, dtype=np.float64).ravel()
+        Xcf = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+
+        p_tr = np.asarray(anchor_proposal.predictor_fn(Xtr), dtype=np.float64).ravel()
+        p_sc = np.asarray(anchor_proposal.pred_screen, dtype=np.float64).ravel()
+        p_cf = np.asarray(anchor_proposal.pred_confirm, dtype=np.float64).ravel()
+        res_tr = ytr - p_tr
+        res_sc = ysc - p_sc
+
+        # Fast O(N) early exit when residuals have no localized catastrophic pocket!
+        pocket = detect_localized_rare_pocket(
+            Xtr, res_tr,
+            mad_z_threshold=self.mad_z_threshold,
+            max_dims_screen=self.max_dims_screen,
+        )
+        if not pocket.get("f06_rare_pocket") or pocket.get("loc_pair") is None:
+            return SpecialistFeedback(
+                specialist_name="F06CarvedPocketSpecialist",
+                action_type="f06_carved_pocket",
+                action_cost=0.0,
+                counterexample_summary="No localized catastrophic residual pocket detected (clean tail).",
+                metadata={"pocket_diag": pocket},
+            )
+
+        a, b = int(pocket["loc_pair"][0]), int(pocket["loc_pair"][1])
+        c_hat = np.asarray(pocket["center"], dtype=np.float64)
+        r_hat = float(pocket["radius"])
+
+        mask_tr = np.linalg.norm(Xtr[:, [a, b]] - c_hat[None, :], axis=1) <= r_hat
+        mask_sc = np.linalg.norm(Xsc[:, [a, b]] - c_hat[None, :], axis=1) <= r_hat
+        if int(np.sum(mask_tr)) < 10 or int(np.sum(mask_sc)) < 5:
+            return SpecialistFeedback(
+                specialist_name="F06CarvedPocketSpecialist",
+                action_type="f06_carved_pocket",
+                action_cost=0.0,
+                counterexample_summary="Localized pocket too sparse on val_screen to verify safely.",
+                metadata={"pocket_diag": pocket},
+            )
+
+        # Wide F34/F41 candidate basis inside B_rare: linear x_i, square x_i^2, and pairwise x_i * x_j
+        d = Xtr.shape[1]
+        cols = list(range(min(d, self.max_dims_screen)))
+        cand_specs: List[Tuple[str, Tuple[int, ...]]] = []
+        for i in cols:
+            cand_specs.append(("linear", (i,)))
+            cand_specs.append(("square", (i,)))
+        for idx_i in range(len(cols)):
+            for idx_j in range(idx_i + 1, len(cols)):
+                cand_specs.append(("pair_prod", (cols[idx_i], cols[idx_j])))
+
+        def _eval_basis(Xm: np.ndarray, kind: str, idxs: Tuple[int, ...]) -> np.ndarray:
+            if kind == "linear":
+                return Xm[:, idxs[0]]
+            if kind == "square":
+                return Xm[:, idxs[0]] ** 2
+            return Xm[:, idxs[0]] * Xm[:, idxs[1]]
+
+        mse_sc_base = float(np.mean(res_sc ** 2))
+        best_cand: Optional[Tuple[str, Tuple[int, ...], float, float]] = None  # (kind, idxs, coef, mse_sc)
+
+        for kind, idxs in cand_specs:
+            f_tr = _eval_basis(Xtr[mask_tr], kind, idxs)
+            denom = float(np.dot(f_tr, f_tr)) + 1e-12
+            coef = float(np.dot(f_tr, res_tr[mask_tr]) / denom)
+            f_sc = _eval_basis(Xsc[mask_sc], kind, idxs)
+            pred_sc_c = p_sc.copy()
+            pred_sc_c[mask_sc] += coef * f_sc
+            mse_c = float(np.mean((ysc - pred_sc_c) ** 2))
+            if best_cand is None or mse_c < best_cand[3]:
+                best_cand = (kind, idxs, coef, mse_c)
+
+        if best_cand is None:
+            return SpecialistFeedback(
+                specialist_name="F06CarvedPocketSpecialist",
+                action_type="f06_carved_pocket",
+                action_cost=self.action_cost,
+                counterexample_summary="No basis improved pocket residual.",
+                metadata={"pocket_diag": pocket},
+            )
+
+        best_kind, best_idxs, best_coef, best_mse_sc = best_cand
+        # Strict F11 multiplicity-adjusted BIC gate on val_screen
+        n_loc_pairs = max(len(cols) * (len(cols) - 1) // 2, 1)
+        n_total_searched = n_loc_pairs * len(cand_specs)
+        f11_tax = math.log(max(n_total_searched, 2)) + 0.5 * 4.0 * math.log(max(len(ysc), 2))
+        ll_gain = 0.5 * len(ysc) * math.log((mse_sc_base + 1e-9) / (best_mse_sc + 1e-9))
+
+        if ll_gain <= f11_tax + self.min_bic_gain_nats:
+            return SpecialistFeedback(
+                specialist_name="F06CarvedPocketSpecialist",
+                action_type="f06_carved_pocket",
+                action_cost=self.action_cost,
+                counterexample_summary=(
+                    f"Localized pocket candidate {best_kind}{best_idxs} failed F11 multiplicity screen "
+                    f"(gain={ll_gain:.2f} <= tax={f11_tax + self.min_bic_gain_nats:.2f})."
+                ),
+                metadata={"pocket_diag": pocket, "ll_gain": ll_gain, "f11_tax": f11_tax},
+            )
+
+        # Refine (center, radius, coef) strictly on X_train!
+        mad_tr = 1.4826 * float(np.median(np.abs(res_tr - np.median(res_tr)))) + 1e-6
+        f_tr_all = _eval_basis(Xtr, best_kind, best_idxs)
+        helped = (res_tr ** 2 - (res_tr - best_coef * f_tr_all) ** 2) > (2.0 * mad_tr) ** 2
+        if int(np.sum(helped)) >= 12:
+            c_ref_0 = np.mean(Xtr[helped][:, [a, b]], axis=0)
+            pts_tr_loc = Xtr[:, [a, b]]
+            best_mse_tr = float("inf")
+            best_tuple = (c_hat.copy(), r_hat, best_coef)
+            r_lo = max(0.25 * r_hat, 0.15)
+            r_hi = max(1.65 * r_hat, r_lo + 0.3)
+            for step_c in (0.15 * r_hat, 0.05 * r_hat):
+                cx0, cy0 = best_tuple[0]
+                for dcx in (-step_c, 0.0, step_c):
+                    for dcy in (-step_c, 0.0, step_c):
+                        c_try = np.array([cx0 + dcx, cy0 + dcy], dtype=np.float64)
+                        d_try = np.linalg.norm(pts_tr_loc - c_try[None, :], axis=1)
+                        for r_cand in np.linspace(r_lo, r_hi, 21):
+                            m_c = d_try <= r_cand
+                            if int(np.sum(m_c)) < 10:
+                                continue
+                            c_val = float(np.dot(f_tr_all[m_c], res_tr[m_c]) / (np.dot(f_tr_all[m_c], f_tr_all[m_c]) + 1e-12))
+                            mse_tr_c = float(np.mean((res_tr - np.where(m_c, c_val * f_tr_all, 0.0)) ** 2))
+                            if mse_tr_c < best_mse_tr:
+                                best_mse_tr = mse_tr_c
+                                best_tuple = (c_try, float(r_cand), c_val)
+            c_hat, r_hat, best_coef = best_tuple
+
+        # Build frozen predictor_fn combining anchor + carved pocket interaction
+        anc_fn = anchor_proposal.predictor_fn
+        loc_a, loc_b = a, b
+        c_final = c_hat.copy()
+        r_final = float(r_hat)
+        k_final = best_kind
+        idx_final = best_idxs
+        coef_final = float(best_coef)
+
+        def _carved_fn(X_in: np.ndarray) -> np.ndarray:
+            Xm = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
+            base = np.asarray(anc_fn(Xm), dtype=np.float64).ravel()  # type: ignore[misc]
+            m = np.linalg.norm(Xm[:, [loc_a, loc_b]] - c_final[None, :], axis=1) <= r_final
+            if not np.any(m):
+                return base
+            out = base.copy()
+            out[m] += coef_final * _eval_basis(Xm[m], k_final, idx_final)
+            return out
+
+        prop = PillarProposal(
+            name=f"F06_CarvedPocket_{best_kind}_{'_'.join(map(str, best_idxs))}_c{cycle_idx}",
+            role="2C_symmetry_loss",
+            pred_screen=_carved_fn(Xsc),
+            pred_confirm=_carved_fn(Xcf),
+            n_params=int(anchor_proposal.n_params + 4),  # (cx, cy, r, coef)
+            struct_bits=float(anchor_proposal.struct_bits + 12.0),
+            n_candidates_searched=int(n_total_searched),
+            predictor_fn=_carved_fn,
+            provenance={
+                "source": "f06_carved_pocket_specialist",
+                "loc_pair": [loc_a, loc_b],
+                "center": [round(float(c_final[0]), 5), round(float(c_final[1]), 5)],
+                "radius": round(r_final, 5),
+                "interaction_kind": k_final,
+                "interaction_indices": list(idx_final),
+                "interaction_coef": round(coef_final, 6),
+                "val_screen_ll_gain": round(ll_gain, 4),
+                "f11_tax": round(f11_tax, 4),
+            },
+        )
+        return SpecialistFeedback(
+            specialist_name="F06CarvedPocketSpecialist",
+            action_type="f06_carved_pocket",
+            action_cost=self.action_cost,
+            proposals=[prop],
+            counterexample_summary=(
+                f"Carved pocket B_rare(dims={[loc_a, loc_b]}, r={r_final:.2f}) with "
+                f"{k_final}{list(idx_final)} (coef={coef_final:.3f}, screen_gain={ll_gain:.1f} > tax={f11_tax:.1f})."
+            ),
+            metadata={"pocket_diag": pocket, "provenance": prop.provenance},
+        )

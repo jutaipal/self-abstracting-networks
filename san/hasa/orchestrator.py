@@ -1123,18 +1123,34 @@ class HASAOrchestrator:
         symmetry_worker: Optional[SymmetryReformulatorWorker] = None,
         visionary_worker: Optional[VisionaryRedTeamWorker] = None,
         consolidator: Optional[CrystalFluidConsolidator] = None,
+        auto_f46_precondition: bool = False,
+        f06_pocket_specialist: Optional[Any] = None,
         future_direction_head: Optional[ExperimentalDirectionHead] = None,
         future_budget_usd: Optional[float] = None,
         future_extra_diagnostics: Optional[Dict[str, float]] = None,
     ) -> None:
         self.mission = mission
-        self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        X_tr_raw = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        X_sc_raw = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
+        X_cf_raw = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+        self.f46_preconditioner: Optional[Any] = None
+        if auto_f46_precondition:
+            from .specialists import F46RawBackgroundShellPreconditioner
+
+            pre = F46RawBackgroundShellPreconditioner(auto_gate=True).fit(X_tr_raw)
+            self.f46_preconditioner = pre
+            if pre.is_active:
+                X_tr_raw = pre.transform(X_tr_raw)
+                X_sc_raw = pre.transform(X_sc_raw)
+                X_cf_raw = pre.transform(X_cf_raw)
+        self.X_train = X_tr_raw
         self.y_train = np.asarray(y_train, dtype=np.float64).ravel()
-        self.X_screen = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
+        self.X_screen = X_sc_raw
         self.y_screen = np.asarray(y_screen, dtype=np.float64).ravel()
-        self.X_confirm = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+        self.X_confirm = X_cf_raw
         self.y_confirm = np.asarray(y_confirm, dtype=np.float64).ravel()
         self.groups_screen = None if groups_screen is None else np.asarray(groups_screen).ravel()
+        self.f06_pocket_specialist = f06_pocket_specialist
 
         self.gatekeeper = Tier0Gatekeeper(
             mission,
@@ -1188,6 +1204,7 @@ class HASAOrchestrator:
         consolidated = False
         symmetry_attempted = False
         visionary_attempted = False
+        f06_attempted = False
         stop_reason = "max_cycles_reached"
 
         for cyc in range(1, cap_cycles + 1):
@@ -1221,6 +1238,31 @@ class HASAOrchestrator:
             self._directives.append(directive)
 
             if directive.target_worker == "stop_converged":
+                # Before stopping, if an F06CarvedPocketSpecialist is attached and has not yet
+                # inspected the champion's tail residuals, run one Tier-2 F06 pocket check
+                # (strictly gated by Tier-0 on untouched val_confirm!).
+                if (
+                    self.f06_pocket_specialist is not None
+                    and not f06_attempted
+                    and self.gatekeeper.champion_proposal is not None
+                ):
+                    f06_attempted = True
+                    fb_f06 = self.f06_pocket_specialist.carve_and_propose(
+                        self.gatekeeper.champion_proposal,
+                        self.X_train,
+                        self.y_train,
+                        self.X_screen,
+                        self.y_screen,
+                        self.X_confirm,
+                        cycle_idx=cyc,
+                    )
+                    for prop in fb_f06.proposals:
+                        ev = self.gatekeeper.evaluate_and_gate(prop, cycle_idx=cyc)
+                        latest_overfit_verdict = ev.overfit_verdict
+                        latest_overfit_flags = list(ev.overfit_flags)
+                        if ev.accepted:
+                            self._accepted_pillars[prop.name] = prop
+                            self._best_crystal = prop
                 stop_reason = directive.rationale
                 break
 
