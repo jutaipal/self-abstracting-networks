@@ -1,0 +1,830 @@
+[
+  {
+    "num": "01",
+    "badge": "SPLIT LAYER",
+    "title": "BAND = RADIO HIT \u00b7 KEYS = VISIONARY V2",
+    "desc": "Auto Band locks a warm, catchy 84% Hit groove while the decoupled Keys layer independently explores Visionary V2 (88% Edgy).",
+    "recipe": "KEYS: SPLIT \u2192 BAND=HIT \u00b7 KEYS=VIS \u2192 L1 MOTIF",
+    "audio": {
+      "file": "audio/01_band_hit_keys_vision_split.mp3",
+      "dur_s": 18.4,
+      "rms": 0.1605,
+      "peak": 0.8033,
+      "cuts": 0,
+      "kb": 306.2
+    },
+    "meta": {
+      "chords": [
+        "Dm9",
+        "Fmaj9#11",
+        "Dm9",
+        "Fm9 [Bor]",
+        "Bb13",
+        "Em9",
+        "Dm9",
+        "G13"
+      ],
+      "layer_cake": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.352,
+          "harmony": 0.182,
+          "melody": 0.265,
+          "nest": 0.201
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.339,
+          "harmony": 0.173,
+          "melody": 0.243,
+          "nest": 0.245
+        }
+      },
+      "split_state": {
+        "key_split": true,
+        "key_target": "main",
+        "responder": false,
+        "band_hit": 0.84,
+        "band_vision_on": false,
+        "band_vision": 1,
+        "keys_hit": 0.14,
+        "keys_edgy": 0.88,
+        "keys_vision_on": true,
+        "keys_vision": 2
+      },
+      "metrics": {
+        "d_eff": 2.25,
+        "p_hit": 0.84,
+        "bits_per_note": 1.99,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.323,
+          "proj_stress": 0.295,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "02",
+    "badge": "\u2283 NEST (B)",
+    "title": "POCKET-NESTED SHREDDER OVER JAZZ HOST",
+    "desc": "Host A chords & walking upright stay untouched while fast played keyboard/MIDI guitar intervals inject strictly into open low-feedback rests as Nested B.",
+    "recipe": "Host=Jazz \u00b7 Nest=Metal \u00b7 INJECT: \u2283 NEST (B) \u00b7 Pocket A\u2283B",
+    "audio": {
+      "file": "audio/02_pocket_nested_shredder.mp3",
+      "dur_s": 19.1,
+      "rms": 0.185,
+      "peak": 0.8824,
+      "cuts": 0,
+      "kb": 340.6
+    },
+    "meta": {
+      "chords": [
+        "Cmaj9",
+        "Dm9",
+        "Db13 [Sub]",
+        "Dm9",
+        "Fm9 [Bor]",
+        "Bb13",
+        "Em9",
+        "Am9"
+      ],
+      "layer_cake": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.076,
+          0.275,
+          0.076,
+          0.229,
+          0.191,
+          0.153
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.253,
+          "harmony": 0.129,
+          "melody": 0.181,
+          "nest": 0.437
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.076,
+          0.275,
+          0.076,
+          0.229,
+          0.191,
+          0.153
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.248,
+          "harmony": 0.133,
+          "melody": 0.178,
+          "nest": 0.441
+        }
+      },
+      "split_state": {
+        "key_split": false,
+        "key_target": "nest",
+        "responder": false,
+        "band_hit": 0.72,
+        "band_vision_on": true,
+        "band_vision": 1,
+        "keys_hit": 0.72,
+        "keys_edgy": 0.61,
+        "keys_vision_on": true,
+        "keys_vision": 1
+      },
+      "metrics": {
+        "d_eff": 2.72,
+        "p_hit": 0.77,
+        "bits_per_note": 2.26,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.496,
+          "proj_stress": 0.483,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "03",
+    "badge": "\u25b2 MACRO + \ud83c\udfd3",
+    "title": "MACRO BAND CONDUCTOR & WALL PING-PONG",
+    "desc": "A 6-note played MIDI phrase promotes to the top level\u2014steering ALL 4 bars' chords ([L1]), triggering a Build arc (<210ms speed), and bouncing back in Q&A Responder mode.",
+    "recipe": "INJECT: \u25b2 MACRO (A) \u00b7 \ud83c\udfd3 RESPONDER: ON \u00b7 Q\u2194A",
+    "audio": {
+      "file": "audio/03_macro_conductor_responder.mp3",
+      "dur_s": 17.8,
+      "rms": 0.1548,
+      "peak": 0.8033,
+      "cuts": 0,
+      "kb": 276.5
+    },
+    "meta": {
+      "chords": [
+        "Bmaj9 [L1]",
+        "Gmaj9 [L1]",
+        "Emaj9 [L1]",
+        "Cmaj9 [L1]",
+        "Bmaj9 [L1]",
+        "Gmaj9 [L1]",
+        "Emaj9 [L1]",
+        "Cmaj9 [L1]"
+      ],
+      "layer_cake": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.264,
+          0.189,
+          0.038,
+          0.245,
+          0.151,
+          0.113
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.318,
+          "harmony": 0.09,
+          "melody": 0.43,
+          "nest": 0.162
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": false,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.264,
+          0.189,
+          0.038,
+          0.245,
+          0.151,
+          0.113
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.303,
+          "harmony": 0.086,
+          "melody": 0.429,
+          "nest": 0.183
+        }
+      },
+      "split_state": {
+        "key_split": false,
+        "key_target": "macro",
+        "responder": true,
+        "band_hit": 0.66,
+        "band_vision_on": true,
+        "band_vision": 1,
+        "keys_hit": 0.66,
+        "keys_edgy": 0.47,
+        "keys_vision_on": true,
+        "keys_vision": 1
+      },
+      "metrics": {
+        "d_eff": 2.46,
+        "p_hit": 0.73,
+        "bits_per_note": 2.21,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.419,
+          "proj_stress": 0.415,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "04",
+    "badge": "H-CUT CAKE",
+    "title": "ALIEN HARMONY \u00b7 POP HOOK (4-LAYER BIAS)",
+    "desc": "Under-the-hood horizontal bias decoupling: tight locked Rhythm (-0.5), alien V2 Lydian Harmony (+0.9), tight singable Pop Melody (-0.8), and lifted shimmering Icing (+0.6) on its own >620Hz bus.",
+    "recipe": "H-CUT: ON \u2192 Preset: Alien\u00b7Hook (R:-0.5 H:+0.9 M:-0.8 Ice:+0.6)",
+    "audio": {
+      "file": "audio/04_hcut_alien_harmony_pop_hook.mp3",
+      "dur_s": 18.8,
+      "rms": 0.1628,
+      "peak": 0.8378,
+      "cuts": 0,
+      "kb": 339.1
+    },
+    "meta": {
+      "chords": [
+        "Em9 [V2] [H+]",
+        "Fmaj7#11 [V2] [H+]",
+        "Bbmaj7#11 [V2] [H+]",
+        "C#m7b5 [V2] [H+]",
+        "Em9 [V2] [H+]",
+        "Fmaj7#11 [V2] [H+]",
+        "Bbmaj7#11 [V2] [H+]",
+        "C#m7b5 [V2] [H+]"
+      ],
+      "layer_cake": {
+        "cake_cut": true,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": -0.5,
+          "harmony": 0.9,
+          "melody": -0.8,
+          "nest": 0.6
+        },
+        "rms_share": {
+          "rhythm": 0.367,
+          "harmony": 0.203,
+          "melody": 0.267,
+          "nest": 0.164
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": true,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": -0.5,
+          "harmony": 0.9,
+          "melody": -0.8,
+          "nest": 0.6
+        },
+        "rms_share": {
+          "rhythm": 0.371,
+          "harmony": 0.199,
+          "melody": 0.271,
+          "nest": 0.16
+        }
+      },
+      "split_state": {
+        "key_split": false,
+        "key_target": "main",
+        "responder": false,
+        "band_hit": 0.62,
+        "band_vision_on": true,
+        "band_vision": 1,
+        "keys_hit": 0.62,
+        "keys_edgy": 0.52,
+        "keys_vision_on": true,
+        "keys_vision": 1
+      },
+      "metrics": {
+        "d_eff": 2.57,
+        "p_hit": 0.7,
+        "bits_per_note": 2.25,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.372,
+          "proj_stress": 0.37,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "05",
+    "badge": "H-CUT A/B",
+    "title": "WILD ICING (BARS 1\u20134) \u2192 THIN GLAZE (BARS 5\u20138)",
+    "desc": "Direct A/B proof of independent Icing bias: Bars 1\u20134 pair warm consonant Cake with dense +0.95 lifted Icing; Bars 5\u20138 flip to syncopated Raw Groove with -0.90 Thin Glaze!",
+    "recipe": "H-CUT: Sober\u00b7WildIce \u2192 Thin Glaze (same seed/BPM, flipped strata!)",
+    "audio": {
+      "file": "audio/05_hcut_wild_icing_vs_thin_glaze.mp3",
+      "dur_s": 18.4,
+      "rms": 0.1786,
+      "peak": 0.8073,
+      "cuts": 0,
+      "kb": 324.5
+    },
+    "meta": {
+      "chords": [
+        "Dm9 [CAKE]",
+        "G13 [CAKE]",
+        "Cmaj9 [CAKE]",
+        "Am9 [CAKE]",
+        "G13",
+        "Abmaj9#11",
+        "G13",
+        "Abmaj9#11"
+      ],
+      "layer_cake": {
+        "cake_cut": true,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": -0.6,
+          "harmony": -0.6,
+          "melody": -0.3,
+          "nest": 0.95
+        },
+        "rms_share": {
+          "rhythm": 0.268,
+          "harmony": 0.143,
+          "melody": 0.191,
+          "nest": 0.398
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": true,
+        "v_cut": false,
+        "v_cut_feats": [],
+        "v_cut_comms": [],
+        "codec_trunc": {
+          "kmer_order": 3,
+          "tail_trunc": 0.0,
+          "pwm_left": 0.0,
+          "pwm_right": 1.0,
+          "active_theme_len": 8
+        },
+        "wA_eff": [
+          0.318,
+          0.227,
+          0.045,
+          0.091,
+          0.182,
+          0.136
+        ],
+        "wB_eff": [
+          0.091,
+          0.136,
+          0.091,
+          0.273,
+          0.227,
+          0.182
+        ],
+        "bias": {
+          "rhythm": 0.85,
+          "harmony": 0.4,
+          "melody": 0.5,
+          "nest": -0.9
+        },
+        "rms_share": {
+          "rhythm": 0.451,
+          "harmony": 0.169,
+          "melody": 0.381,
+          "nest": 0.0
+        }
+      },
+      "split_state": {
+        "key_split": false,
+        "key_target": "main",
+        "responder": false,
+        "band_hit": 0.65,
+        "band_vision_on": true,
+        "band_vision": 1,
+        "keys_hit": 0.65,
+        "keys_edgy": 0.5,
+        "keys_vision_on": true,
+        "keys_vision": 1
+      },
+      "metrics": {
+        "d_eff": 2.55,
+        "p_hit": 0.72,
+        "bits_per_note": 2.23,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.379,
+          "proj_stress": 0.375,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "06",
+    "badge": "V-CUT + k-MER",
+    "title": "VERTICAL EXCISION + k-MER / PWM TRUNCATION",
+    "desc": "Slices out Chromaticism, Wide Leaps (>=6st), Syncopation, and Style G4 across ALL layers, while left-truncating Markov memory to 2-mer, cutting 65% right simplex tail, and slicing PWM [25%..75%]!",
+    "recipe": "V-CUT: \u2702 CHROM \u00b7 \u2702 LEAPS \u00b7 \u2702 SYNC \u00b7 \u2702 G4 + k=2 \u00b7 R-Tail 65% \u00b7 PWM [25\u201375%]",
+    "audio": {
+      "file": "audio/06_vcut_kmer_pwm_truncation.mp3",
+      "dur_s": 18.1,
+      "rms": 0.1645,
+      "peak": 0.8681,
+      "cuts": 0,
+      "kb": 287.4
+    },
+    "meta": {
+      "chords": [
+        "Dm9 [NO-CHROM]",
+        "G13 [NO-CHROM]",
+        "Cmaj9 [NO-CHROM]",
+        "Am9 [NO-CHROM]",
+        "Dm9 [NO-CHROM]",
+        "G13 [NO-CHROM]",
+        "Cmaj9 [NO-CHROM]",
+        "Am9 [NO-CHROM]"
+      ],
+      "layer_cake": {
+        "cake_cut": false,
+        "v_cut": true,
+        "v_cut_feats": [
+          "chrom",
+          "leaps",
+          "sync"
+        ],
+        "v_cut_comms": [
+          3
+        ],
+        "codec_trunc": {
+          "kmer_order": 2,
+          "tail_trunc": 0.65,
+          "pwm_left": 0.25,
+          "pwm_right": 0.75,
+          "active_theme_len": 4
+        },
+        "wA_eff": [
+          0.35,
+          0.25,
+          0.05,
+          0.0,
+          0.2,
+          0.15
+        ],
+        "wB_eff": [
+          0.125,
+          0.187,
+          0.125,
+          0.0,
+          0.312,
+          0.25
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.268,
+          "harmony": 0.095,
+          "melody": 0.532,
+          "nest": 0.106
+        }
+      },
+      "layer_cake_2": {
+        "cake_cut": false,
+        "v_cut": true,
+        "v_cut_feats": [
+          "chrom",
+          "leaps",
+          "sync"
+        ],
+        "v_cut_comms": [
+          3
+        ],
+        "codec_trunc": {
+          "kmer_order": 2,
+          "tail_trunc": 0.65,
+          "pwm_left": 0.25,
+          "pwm_right": 0.75,
+          "active_theme_len": 4
+        },
+        "wA_eff": [
+          0.35,
+          0.25,
+          0.05,
+          0.0,
+          0.2,
+          0.15
+        ],
+        "wB_eff": [
+          0.125,
+          0.187,
+          0.125,
+          0.0,
+          0.312,
+          0.25
+        ],
+        "bias": {
+          "rhythm": 0.0,
+          "harmony": 0.0,
+          "melody": 0.0,
+          "nest": 0.0
+        },
+        "rms_share": {
+          "rhythm": 0.274,
+          "harmony": 0.097,
+          "melody": 0.561,
+          "nest": 0.068
+        }
+      },
+      "split_state": {
+        "key_split": false,
+        "key_target": "main",
+        "responder": false,
+        "band_hit": 0.7,
+        "band_vision_on": true,
+        "band_vision": 1,
+        "keys_hit": 0.7,
+        "keys_edgy": 0.59,
+        "keys_vision_on": true,
+        "keys_vision": 1
+      },
+      "metrics": {
+        "d_eff": 2.54,
+        "p_hit": 0.75,
+        "bits_per_note": 2.26,
+        "manifold_audit": {
+          "relax_pct": 15.0,
+          "raw_stress": 0.47,
+          "proj_stress": 0.459,
+          "breath_floor": 0.2
+        }
+      }
+    }
+  },
+  {
+    "num": "07",
+    "badge": "C++17 \u00b7 52\u00d7 RT",
+    "title": "MC RED PLENTY: STOMPBOX + SCRATCH + BACKSPIN",
+    "desc": "Rendered directly by our zero-dependency C++17 VST3/AU/Stompbox engine (128-sample blocks): Live Abstraction Distortion + MIDI Nesting (0\u20132s) \u2192 Baby Scratch & Transformer Cuts (2\u20133s) \u2192 1/8 Beat Juggle (3\u20133.5s) \u2192 Reverse Vinyl Backspin (3.5\u20134s)!",
+    "recipe": "\ud83c\udf9b\ufe0f MC RED PLENTY Deck + hypertone_stompbox.cpp / VST3 / AU Plugin",
+    "audio": {
+      "file": "audio/07_mc_red_plenty_cpp17_stompbox_scratch.mp3",
+      "dur_s": 8.0,
+      "rms": 0.1807,
+      "peak": 0.5994,
+      "cuts": 45,
+      "kb": 152.0
+    },
+    "meta": {
+      "chords": [
+        "C++17 STOMPBOX",
+        "BABY SCRATCH",
+        "1/8 JUGGLE",
+        "BACKSPIN"
+      ],
+      "cpp_log": "[PASS] HYPERTONE STOMPBOX + MC RED PLENTY C++17 (128-spl blocks): 87.32 ms for 4.0s (45.8x RT) | Sigma^-1 stress_cut=49.5% | rms=0.1807 peak=0.5994 | scratch_blks=517 juggle_blks=172"
+    }
+  }
+]

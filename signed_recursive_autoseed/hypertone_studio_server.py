@@ -3197,12 +3197,46 @@ document.querySelectorAll("#barSwitch .abs-btn").forEach(btn => btn.addEventList
   setSt(`PICKUP LATENCY -> ${{ST.phraseBars}} BAR(S) (~${{(ST.phraseBars * 4 * 60 / ST.bpm).toFixed(1)}}s)`);
 }}));
 relabelKeyboard();
+let qwOct = 0;
 window.addEventListener("keydown", e => {{
-  if (e.repeat) return;
+  if (e.repeat || (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))) return;
   const k = e.key.toLowerCase();
-  if (QW[k]) playKey(QW[k]);
-  else if (k === "[") triggerScratchImpulse(-1.6, 0.13);
-  else if (k === "]") triggerScratchImpulse(1.6, 0.13);
+  if (QW[k]) {{ playKey(QW[k] + qwOct * 12); return; }}
+  if (k === "1" || k === "2" || k === "3" || k === "4") {{
+    const lvl = parseInt(k, 10) - 1;
+    ST.absLevel = lvl; ST.keySteer = (lvl === 0) ? "off" : "both";
+    document.querySelectorAll("#absSwitch .abs-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.lvl, 10) === lvl));
+    relabelKeyboard(); setSt(`KEYBOARD LEVEL -> L${{lvl}} (Keys 1–4)`);
+  }} else if (k === "z") {{ qwOct = Math.max(-2, qwOct - 1); setSt(`QWERTY OCTAVE -> ${{qwOct >= 0 ? '+' : ''}}${{qwOct}}`);
+  }} else if (k === "x") {{ qwOct = Math.min(2, qwOct + 1); setSt(`QWERTY OCTAVE -> ${{qwOct >= 0 ? '+' : ''}}${{qwOct}}`);
+  }} else if (k === "[") {{ triggerScratchImpulse(-1.6, 0.13);
+  }} else if (k === "]") {{ triggerScratchImpulse(1.6, 0.13);
+  }} else if (k === " ") {{
+    e.preventDefault();
+    if (deckBay.classList.contains("open")) setTransformCut(true);
+    else document.getElementById("btn-play").click();
+  }}
+}});
+window.addEventListener("keyup", e => {{
+  if (e.key === " " && xfCutOn) setTransformCut(false);
+}});
+// Pro Mouse ergonomics: wheel fine-adjust on any slider + double-click to reset bipolar H-CUT sliders to 0.0!
+document.addEventListener("wheel", e => {{
+  if (e.target && e.target.tagName === "INPUT" && e.target.type === "range") {{
+    e.preventDefault();
+    const step = Number(e.target.step || 0.01);
+    const dir = e.deltaY < 0 ? 1 : -1;
+    const mn = Number(e.target.min || 0), mx = Number(e.target.max || 1);
+    const nv = Math.max(mn, Math.min(mx, Number(e.target.value) + dir * step));
+    e.target.value = String(Number(nv.toFixed(4)));
+    e.target.dispatchEvent(new Event("input", {{ bubbles: true }}));
+  }}
+}}, {{ passive: false }});
+document.addEventListener("dblclick", e => {{
+  if (e.target && e.target.tagName === "INPUT" && e.target.type === "range" && Number(e.target.min) < 0) {{
+    e.target.value = "0";
+    e.target.dispatchEvent(new Event("input", {{ bubbles: true }}));
+  }}
 }});
 }})();
 </script>
