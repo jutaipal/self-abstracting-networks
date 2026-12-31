@@ -25,6 +25,11 @@ from .deviation import (
     run_advice_deviation_ladder,
 )
 from .field import PriorEffortField
+from .manifold_controls import (
+    ControlProjectionResult,
+    OrthogonalCraftAxisOperator,
+    SigmaInvControlProjector,
+)
 from .operators import (
     NestedMacroInvariantOperator,
     StereotypicVisionOperator,
@@ -45,10 +50,13 @@ from .solver import (
 
 __all__ = [
     "AdviceDeviationAdviser",
+    "ControlProjectionResult",
     "DeviationReport",
     "EscapeReport",
     "NestedMacroInvariantOperator",
+    "OrthogonalCraftAxisOperator",
     "PriorEffortField",
+    "SigmaInvControlProjector",
     "StereotypicVisionOperator",
     "SubtractiveVisionOperator",
     "VALID_DEVIATION_MODES",

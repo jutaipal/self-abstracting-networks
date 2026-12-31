@@ -64,6 +64,13 @@ from .kantorovich_novozhilov import (
     kantorovich_rental_slot_gate,
     novozhilov_feedback_cost_partition,
 )
+from .mdl_node_codec import (
+    BitAttributionCertificate,
+    DualAutoseedNodeRegistry,
+    HierarchyMDLSelection,
+    OnlineNodeIngestionDecision,
+    dudkin_ershov_hierarchy_mdl_select,
+)
 from .orchestrator import (
     CrystalFluidConsolidator,
     ExternalEKIPillar,
@@ -161,6 +168,7 @@ __all__ = [
     "AdaptiveAcquisitionTrace",
     "AdaptiveExplorationController",
     "AllPairsDataset",
+    "BitAttributionCertificate",
     "CandidateEvaluation",
     "ContextAbstractionState",
     "ContinuousKantorovichMixResult",
@@ -175,6 +183,7 @@ __all__ = [
     "DirectorActionRule",
     "DirectorCritic",
     "DirectorCriticReport",
+    "DualAutoseedNodeRegistry",
     "EVIDENCE_LEVELS",
     "EmpiricalProjectionReport",
     "EpisodeOutcome",
@@ -189,6 +198,7 @@ __all__ = [
     "HASA_CHANGELOG",
     "HASA_VERSION",
     "HASA_VERSION_INFO",
+    "HierarchyMDLSelection",
     "HorizonOpportunityScore",
     "IADResult",
     "KantorovichNovozhilovAbstractor",
@@ -201,6 +211,7 @@ __all__ = [
     "NeuralStatePotential",
     "NovozhilovPartitionResult",
     "NuisanceFactorizedModel",
+    "OnlineNodeIngestionDecision",
     "ParallelEKIOrthogonalityReport",
     "ParallelEKIScoutWorker",
     "ParetoParentConsolidator",
@@ -241,6 +252,7 @@ __all__ = [
     "deduplicate_shift_shadows",
     "diagnose_prior_uncertainty_tradeoff",
     "discover_residual_artifacts_hypersphere",
+    "dudkin_ershov_hierarchy_mdl_select",
     "dudkin_ershov_iad_solve",
     "estimate_empirical_projection",
     "estimate_empirical_projection_detailed",
