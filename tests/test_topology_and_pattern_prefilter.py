@@ -5,7 +5,9 @@ from san.hasa import (
     FeaturePatternPrefilter,
     GeodesicLinearHybrid,
     HolmManifoldPeeler,
+    TopologicalPeeler,
     audit_manifold_topology,
+    build_fuzzy_simplicial_graph,
 )
 
 
@@ -111,4 +113,27 @@ def test_holm_manifold_peeler_fwer_on_high_dim_noise_and_separates_two_buried_ma
     ring_m = next(m for m in rep.manifolds if set(m.dims) == {0, 1})
     assert ring_m.beta_1 >= 1
     assert sum(1 for i in rep.kept_indices if i >= 4) <= 4
+
+
+def test_topological_peeler_bh_fdr_gigo_and_umap_fuzzy_simplicial_equalization():
+    rng = np.random.default_rng(77)
+    # 1. UMAP fuzzy simplicial t-conorm: symmetric, unit-closed, equalizes 5x density contrast!
+    th1 = rng.uniform(0, 2 * np.pi, 60)
+    th2 = rng.uniform(0, 2 * np.pi, 60)
+    X_vd = np.vstack([
+        np.column_stack([1.0 * np.cos(th1), 1.0 * np.sin(th1)]),
+        np.column_stack([5.5 * np.cos(th2), 5.5 * np.sin(th2)]),
+    ])
+    P_f, W_f = build_fuzzy_simplicial_graph(X_vd, k_neighbors=8)
+    assert np.allclose(P_f, P_f.T)
+    assert float(P_f.min()) >= 0.0 and float(P_f.max()) <= 1.0
+    assert float(np.diag(W_f).max()) == 0.0
+    ratio = float(np.mean(P_f[:60].sum(axis=1)) / max(np.mean(P_f[60:].sum(axis=1)), 1e-6))
+    assert 0.85 <= ratio <= 1.15, f"Expected density-equalized fuzzy degrees near 1.0, got {ratio:.3f}"
+
+    # 2. TopologicalPeeler (BH-FDR q=0.05) preserves GIGO under pure high-dim Gaussian noise!
+    Xn = rng.normal(0.0, 1.0, (220, 400))
+    tp = TopologicalPeeler(alpha=0.05, audit_each_topology=False, gate="bh_fdr").fit(Xn)
+    assert tp.report_ is not None and tp.report_.n_kept <= 6
+
 

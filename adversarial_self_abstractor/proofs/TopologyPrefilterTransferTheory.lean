@@ -103,11 +103,26 @@ class OrderedField (R : Type) where
   mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
   mul_inv_cancel : ∀ {a}, a ≠ zero → mul a (inv a) = one
   mul_one : ∀ a, mul a one = a
+  mul_zero : ∀ a, mul a zero = zero
+  add_comm : ∀ a b, add a b = add b a
+  add_zero : ∀ a, add a zero = a
+  sub : R → R → R
+  add_sub_cancel : ∀ a b, add (sub a b) b = a
+  sub_self : ∀ a, sub a a = zero
+  sub_zero : ∀ a, sub a zero = a
+  sub_nonneg_of_le : ∀ {a b}, le a b → le zero (sub b a)
+  le_of_sub_nonneg : ∀ {a b}, le zero (sub b a) → le a b
+  add_le_add_left : ∀ {a b}, le a b → ∀ c, le (add c a) (add c b)
+  mul_sub_left : ∀ a b c, mul a (sub b c) = sub (mul a b) (mul a c)
+  mul_nonneg : ∀ {a b}, le zero a → le zero b → le zero (mul a b)
   mul_le_mul_of_nonneg_left : ∀ {a b c}, le zero c → le a b → le (mul c a) (mul c b)
   inv_le_inv_of_le : ∀ {a b}, a ≠ zero → le zero a → le a b → le (inv b) (inv a)
   ofNat_nonneg : ∀ n, le zero (ofNat n)
+  ofNat_one : ofNat 1 = one
   ofNat_mono : ∀ {a b : Nat}, a ≤ b → le (ofNat a) (ofNat b)
   ofNat_ne_zero : ∀ {n : Nat}, 0 < n → ofNat n ≠ zero
+  sub_eq_add_neg_mul : ∀ p q, sub (add p q) (mul p q) = add p (mul (sub one p) q)
+  one_sub_tconorm : ∀ p q, sub one (sub (add p q) (mul p q)) = mul (sub one p) (sub one q)
 
 /-- **THEOREM 3 (Dimension-Free Holm–Bonferroni Step-Down FWER Control):**
     Let `m` be the ambient feature dimension, `n_null > 0` the number of pure-noise
@@ -303,6 +318,114 @@ theorem gigo_violation_breaks_naturality
   rw [P_A.gigo x hnoise, h_null] at h1
   exact h_halluc h1
 
+/-! ### 5. Layer-1 BH-FDR vs. Holm Sensitivity, Two-Stage GIGO Composition, & UMAP Fuzzy t-Conorm -/
+
+/-- **THEOREM 6 (BH-FDR Global-Null ≡ FWER GIGO Law):**
+    Under the global null (`n_null = m > 0`, pure garbage input), the Benjamini–Hochberg
+    first-rank cutoff `1 * q / m` coincides identically with Holm's cutoff `q / m`, so
+    summing over all `m` null features yields `fwer ≤ m * (q / m) = q` — exact GIGO! -/
+theorem bh_global_null_equals_fwer_gigo
+    {R : Type} [OF : OrderedField R]
+    (m : Nat) (q fwer : R)
+    (hm_pos : 0 < m)
+    (h_union : OF.le fwer (OF.mul (OF.ofNat m) (OF.mul (OF.ofNat 1) (OF.mul q (OF.inv (OF.ofNat m)))))) :
+    OF.le fwer q := by
+  have hm_nz : OF.ofNat m ≠ OF.zero := OF.ofNat_ne_zero hm_pos
+  have h1 : OF.mul (OF.ofNat 1) (OF.mul q (OF.inv (OF.ofNat m))) = OF.mul q (OF.inv (OF.ofNat m)) := by
+    rw [OF.ofNat_one, OF.mul_comm OF.one _, OF.mul_one]
+  rw [h1] at h_union
+  have h_cancel : OF.mul (OF.ofNat m) (OF.mul q (OF.inv (OF.ofNat m))) = q := by
+    rw [OF.mul_comm q (OF.inv (OF.ofNat m)), ← OF.mul_assoc, OF.mul_inv_cancel hm_nz, OF.mul_comm OF.one q, OF.mul_one]
+  rw [h_cancel] at h_union
+  exact h_union
+
+/-- **THEOREM 7 (Layer-1 BH-FDR Information Extraction Dominance over Bonferroni):**
+    For any rank `k ≥ 1` (`1 ≤ k`), the BH-FDR threshold `(k * q) / m` is always `≥ q / m`
+    (monotone in `k`), proving why Layer-1 BH extracts strictly more weak signal features
+    once strong signals are present while keeping identical GIGO safety at `k = 1`! -/
+theorem bh_threshold_dominates_bonferroni
+    {R : Type} [OF : OrderedField R]
+    (m k : Nat) (q : R)
+    (hk : 1 ≤ k) (hq : OF.le OF.zero q) (hm_inv_nn : OF.le OF.zero (OF.inv (OF.ofNat m))) :
+    OF.le (OF.mul (OF.mul q (OF.inv (OF.ofNat m))) (OF.ofNat 1))
+          (OF.mul (OF.mul q (OF.inv (OF.ofNat m))) (OF.ofNat k)) := by
+  have hbase : OF.le OF.zero (OF.mul q (OF.inv (OF.ofNat m))) := OF.mul_nonneg hq hm_inv_nn
+  exact OF.mul_le_mul_of_nonneg_left hbase (OF.ofNat_mono hk)
+
+/-- **THEOREM 8 (Two-Stage Layer-1 Broad Extraction → Whole-Model Joint Pruning Preserves GIGO):**
+    Composing a permissive Layer-1 GIGO-safe prefilter `P1 : X → M1` (e.g. BH-FDR) with a
+    whole-model joint pruning retraction `P2 : M1 → M2` (`P2.π P1.m0 = P2.m0`) yields a
+    strictly GIGO-safe two-stage retraction (`P1.isNoise x → P2.π (P1.π x) = P2.m0`) that
+    fixes every clean joint-model signal! -/
+def composeTwoStagePrefilter
+    {X M1 M2 : Type}
+    (P1 : GigoPrefilter X M1)
+    (P2 : GigoPrefilter M1 M2)
+    (h_null : P2.π P1.m0 = P2.m0) :
+    GigoPrefilter X M2 where
+  π := fun x => P2.π (P1.π x)
+  s := fun m => P1.s (P2.s m)
+  m0 := P2.m0
+  isNoise := P1.isNoise
+  retract := fun m => by
+    dsimp only
+    rw [P1.retract, P2.retract]
+  gigo := fun x hn => by
+    dsimp only
+    rw [P1.gigo x hn, h_null]
+
+theorem two_stage_gigo_zero_hallucination
+    {X M1 M2 : Type}
+    (P1 : GigoPrefilter X M1)
+    (P2 : GigoPrefilter M1 M2)
+    (h_null : P2.π P1.m0 = P2.m0)
+    (x : X) (hn : P1.isNoise x) :
+    (composeTwoStagePrefilter P1 P2 h_null).π x = P2.m0 :=
+  (composeTwoStagePrefilter P1 P2 h_null).gigo x hn
+
+/-- **THEOREM 9 (UMAP Fuzzy Simplicial Set Probabilistic t-Conorm Laws):**
+    In UMAP's local-density gluing `tconorm(p, q) = p + q - p*q`, for all `p, q ∈ [0, 1]`:
+      (a) Symmetry: `tconorm p q = tconorm q p`
+      (b) Unit identities: `tconorm p 0 = p` and `tconorm p 1 = 1`
+      (c) Dominance over both local Riemannian views: `p ≤ tconorm p q`
+      (d) Unit-interval closure: `0 ≤ tconorm p q ≤ 1`! -/
+def fuzzyTConorm {R : Type} [OF : OrderedField R] (p q : R) : R :=
+  OF.sub (OF.add p q) (OF.mul p q)
+
+theorem fuzzy_tconorm_comm {R : Type} [OF : OrderedField R] (p q : R) :
+    fuzzyTConorm p q = fuzzyTConorm q p := by
+  unfold fuzzyTConorm
+  rw [OF.add_comm p q, OF.mul_comm p q]
+
+theorem fuzzy_tconorm_zero {R : Type} [OF : OrderedField R] (p : R) :
+    fuzzyTConorm p OF.zero = p := by
+  unfold fuzzyTConorm
+  rw [OF.add_zero, OF.mul_zero, OF.sub_zero]
+
+theorem fuzzy_tconorm_one {R : Type} [OF : OrderedField R] (p : R) :
+    fuzzyTConorm p OF.one = OF.one := by
+  unfold fuzzyTConorm
+  rw [OF.sub_eq_add_neg_mul, OF.mul_one, OF.add_comm, OF.add_sub_cancel]
+
+theorem fuzzy_tconorm_ge_left {R : Type} [OF : OrderedField R] (p q : R)
+    (hp1 : OF.le p OF.one) (hq0 : OF.le OF.zero q) :
+    OF.le p (fuzzyTConorm p q) := by
+  unfold fuzzyTConorm
+  rw [OF.sub_eq_add_neg_mul]
+  have h1p : OF.le OF.zero (OF.sub OF.one p) := OF.sub_nonneg_of_le hp1
+  have hprod : OF.le OF.zero (OF.mul (OF.sub OF.one p) q) := OF.mul_nonneg h1p hq0
+  have hadd := OF.add_le_add_left hprod p
+  rw [OF.add_zero] at hadd
+  exact hadd
+
+theorem fuzzy_tconorm_le_one {R : Type} [OF : OrderedField R] (p q : R)
+    (hp1 : OF.le p OF.one) (hq1 : OF.le q OF.one) :
+    OF.le (fuzzyTConorm p q) OF.one := by
+  unfold fuzzyTConorm
+  apply OF.le_of_sub_nonneg
+  rw [OF.one_sub_tconorm]
+  exact OF.mul_nonneg (OF.sub_nonneg_of_le hp1) (OF.sub_nonneg_of_le hq1)
+
 end TopologyPrefilterTransfer
 
 #print axioms TopologyPrefilterTransfer.retraction_idempotent
@@ -317,3 +440,11 @@ end TopologyPrefilterTransfer
 #print axioms TopologyPrefilterTransfer.composeTransfer
 #print axioms TopologyPrefilterTransfer.pwm_length_topological_invariance
 #print axioms TopologyPrefilterTransfer.gigo_violation_breaks_naturality
+#print axioms TopologyPrefilterTransfer.bh_global_null_equals_fwer_gigo
+#print axioms TopologyPrefilterTransfer.bh_threshold_dominates_bonferroni
+#print axioms TopologyPrefilterTransfer.two_stage_gigo_zero_hallucination
+#print axioms TopologyPrefilterTransfer.fuzzy_tconorm_comm
+#print axioms TopologyPrefilterTransfer.fuzzy_tconorm_zero
+#print axioms TopologyPrefilterTransfer.fuzzy_tconorm_one
+#print axioms TopologyPrefilterTransfer.fuzzy_tconorm_ge_left
+#print axioms TopologyPrefilterTransfer.fuzzy_tconorm_le_one

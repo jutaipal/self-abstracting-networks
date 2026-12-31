@@ -163,7 +163,9 @@ from .topology import (
     HolmPeelReport,
     ManifoldTopologyReport,
     PeeledManifold,
+    TopologicalPeeler,
     audit_manifold_topology,
+    build_fuzzy_simplicial_graph,
 )
 from .types import (
     CandidateEvaluation,
@@ -207,6 +209,7 @@ __all__ = [
     "HolmPeelReport",
     "ManifoldTopologyReport",
     "PeeledManifold",
+    "TopologicalPeeler",
     "ExperimentalDirectionHead",
     "ExperimentalPlan",
     "ExternalEKIPillar",
@@ -266,6 +269,7 @@ __all__ = [
     "audit_manifold_topology",
     "audit_trajectory_manifold",
     "build_all_pairs_site_dataset",
+    "build_fuzzy_simplicial_graph",
     "check_parallel_eki_orthogonality",
     "collect_director_training_experience",
     "confirm_frontier_proposals_kraft_mdl",
