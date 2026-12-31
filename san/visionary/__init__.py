@@ -17,6 +17,11 @@ Pure stdlib + NumPy optional specialist module unifying:
 """
 from __future__ import annotations
 
+from .creativity_vectors import (
+    CreativityDecomposition,
+    ThreeCreativityVectors,
+    ThreeVectorsReport,
+)
 from .deviation import (
     AdviceDeviationAdviser,
     DeviationReport,
@@ -51,6 +56,7 @@ from .solver import (
 __all__ = [
     "AdviceDeviationAdviser",
     "ControlProjectionResult",
+    "CreativityDecomposition",
     "DeviationReport",
     "EscapeReport",
     "NestedMacroInvariantOperator",
@@ -59,6 +65,8 @@ __all__ = [
     "SigmaInvControlProjector",
     "StereotypicVisionOperator",
     "SubtractiveVisionOperator",
+    "ThreeCreativityVectors",
+    "ThreeVectorsReport",
     "VALID_DEVIATION_MODES",
     "VALID_VISION_MODES",
     "VisionaryAdviser",

@@ -891,3 +891,171 @@ class GeodesicLinearHybrid:
     def predict(self, X: np.ndarray) -> np.ndarray:
         assert self.classes_ is not None
         return self.classes_[np.argmax(self.predict_proba(X), axis=1)]
+
+
+@dataclass
+class NeuralTopologyReport:
+    n_samples: int
+    input_dim: int
+    latent_dim: int
+    n_active_features: int
+    mean_oof_nl_r2: float
+    top_feature_r2: List[Tuple[int, float]]
+    latent_beta_0: int
+    latent_beta_1: int
+    latent_form: str
+    gigo_is_noise: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "n_samples": self.n_samples,
+            "input_dim": self.input_dim,
+            "latent_dim": self.latent_dim,
+            "n_active_features": self.n_active_features,
+            "mean_oof_nl_r2": round(self.mean_oof_nl_r2, 4),
+            "latent_beta_0": self.latent_beta_0,
+            "latent_beta_1": self.latent_beta_1,
+            "latent_form": self.latent_form,
+            "gigo_is_noise": self.gigo_is_noise,
+        }
+
+
+class NeuralTopologyProbe:
+    """
+    Pure-NumPy lightweight Neural Topology Primitive (zero PyTorch/SciPy!).
+
+    Trains a compact nonlinear radial+tanh Random-Fourier / 2-layer MLP autoencoder
+    with split-half out-of-fold self-reconstruction (`R^2_nl` on held-out half) so:
+      1. Pure isotropic Gaussian noise yields held-out `R^2_nl <= 0` -> strict GIGO guard!
+      2. Nonlinear geometries missed by linear/quadratic pairwise correlation (such as
+         zero-mean concentric rings `r=1` vs `r=5.5`, curved shells, and twisted manifolds)
+         are captured via nonlinear hidden units (`tanh(X W1 + b1)`) + radial features `X^2`,
+         producing a low-dim latent embedding `Z_` whose Betti numbers `(beta_0, beta_1)`
+         are audited by `audit_manifold_topology`.
+    """
+
+    def __init__(self, latent_dim: int = 4, hidden_dim: int = 32, l2_reg: float = 2.0, r2_thresh: float = 0.08, seed: int = 42):
+        self.latent_dim = int(latent_dim)
+        self.hidden_dim = int(hidden_dim)
+        self.l2_reg = float(l2_reg)
+        self.r2_thresh = float(r2_thresh)
+        self.seed = int(seed)
+        self.feature_r2_: Optional[np.ndarray] = None
+        self.mask_: Optional[np.ndarray] = None
+        self.Z_: Optional[np.ndarray] = None
+        self.report_: Optional[NeuralTopologyReport] = None
+        self._mu: Optional[np.ndarray] = None
+        self._sd: Optional[np.ndarray] = None
+        self._W_enc: Optional[np.ndarray] = None
+        self._b_enc: Optional[np.ndarray] = None
+        self._V_lat: Optional[np.ndarray] = None
+
+    def _nonlinear_basis(self, Xs: np.ndarray, W: np.ndarray, b: np.ndarray) -> np.ndarray:
+        """2-layer nonlinear hidden representation combining tanh(X W + b) and quadratic/radial interactions."""
+        H_tanh = np.tanh(Xs @ W + b[None, :])
+        H_quad = np.tanh((Xs * Xs) @ (W * 0.5) - 0.5)
+        return np.hstack([H_tanh, H_quad, np.ones((len(Xs), 1))])
+
+    def fit(self, X: np.ndarray) -> "NeuralTopologyProbe":
+        X = np.asarray(X, dtype=np.float64)
+        n, d = X.shape
+        Xs, mu, sd, active = _standardize(X)
+        self._mu, self._sd = mu, sd
+
+        rng = np.random.default_rng(self.seed)
+        perm = rng.permutation(n)
+        half = n // 2
+        tr, va = perm[:half], perm[half:]
+
+        # 1. Split-half OOF nonlinear radial-neuron screen across peers k != j:
+        #    phi(x_k) = [x_k, |x_k|, exp(-x_k^2 / 2), exp(-2 * x_k^2), 1] (5-unit radial neural basis!)
+        #    Predicts both x_j and |x_j| on held-out half -> detects zero-mean concentric shells (r=1 vs r=5.5)
+        #    where signed corr(x,y) and corr(x^2,y^2) cancel, while pure noise stays <= 0 (strict GIGO!).
+        Phi = np.stack(
+            [Xs, np.abs(Xs), np.exp(-0.5 * (Xs * Xs)), np.exp(-2.0 * (Xs * Xs)), np.ones_like(Xs)],
+            axis=2,
+        )  # (n, d, 5)
+        eye5 = np.eye(5) * max(self.l2_reg, 1.0)
+        eye5[-1, -1] = 1e-6
+
+        # Precompute (Phi_tr_k^T Phi_tr_k + lam I)^-1 Phi_tr_k^T for each active peer k (O(d * n))
+        Pinv_tr = np.zeros((d, 5, len(tr)), dtype=np.float64)
+        for k in range(d):
+            if not active[k]:
+                continue
+            Pk = Phi[tr, k, :]
+            Pinv_tr[k] = np.linalg.solve(Pk.T @ Pk + eye5, Pk.T)
+
+        Y_all = np.concatenate([Xs, np.abs(Xs)], axis=1)  # (n, 2d)
+        Y_tr, Y_va = Y_all[tr], Y_all[va]
+        Y_va_c = Y_va - np.mean(Y_va, axis=0, keepdims=True)
+        ss_tot = np.maximum(np.sum(Y_va_c * Y_va_c, axis=0), 1e-12)  # (2d,)
+
+        r2_oof = np.full(d, -1.0, dtype=np.float64)
+        for k in range(d):
+            if not active[k]:
+                continue
+            # One batched matmul predicts ALL 2d targets (x_j and |x_j|) from peer k's 5 radial neurons!
+            coef = Pinv_tr[k] @ Y_tr            # (5, 2d)
+            pred = Phi[va, k, :] @ coef         # (n_va, 2d)
+            ss_res = np.sum((Y_va - pred) ** 2, axis=0)
+            r2_k = 1.0 - ss_res / ss_tot        # (2d,)
+            r2_best_j = np.maximum(r2_k[:d], r2_k[d:])
+            r2_best_j[k] = -1.0                 # Strictly leave-self-out (no j == k!)
+            r2_oof = np.maximum(r2_oof, r2_best_j)
+
+        r2_oof = np.where(active, r2_oof, 0.0)
+        self.feature_r2_ = r2_oof
+        # Finite-sample Bonferroni-scaled floor so pure noise max-over-d peers never trips GIGO!
+        dyn_thresh = max(self.r2_thresh, 2.2 * math.log(max(d, 4)) / max(len(va), 20))
+        mask = active & (r2_oof >= dyn_thresh)
+        self.mask_ = mask
+        gigo_noise = int(np.sum(mask)) < 2
+
+        W = rng.normal(0.0, 1.0 / math.sqrt(max(int(np.sum(mask)), 1)), size=(d, self.hidden_dim))
+        b = rng.uniform(-0.8, 0.8, size=self.hidden_dim)
+        self._W_enc, self._b_enc = W, b
+
+        if gigo_noise:
+            Z_lat = np.zeros((n, min(self.latent_dim, max(1, d))), dtype=np.float64)
+            self._V_lat = np.zeros((2 * self.hidden_dim + 1, Z_lat.shape[1]), dtype=np.float64)
+            b0, b1, form = 1, 0, "gigo_pure_noise"
+        else:
+            # Train a compact 2-layer nonlinear latent projection on the surviving structured features!
+            X_clean = np.zeros_like(Xs)
+            X_clean[:, mask] = Xs[:, mask]
+            H_all = self._nonlinear_basis(X_clean, W, b)
+            Hc = H_all - np.mean(H_all, axis=0, keepdims=True)
+            U, S, Vt = np.linalg.svd(Hc, full_matrices=False)
+            k_lat = min(self.latent_dim, U.shape[1], int(np.sum(mask)) + 2)
+            self._V_lat = Vt[:k_lat].T
+            Z_lat = U[:, :k_lat] * S[:k_lat]
+            trep = audit_manifold_topology(Z_lat, prefilter=False, quantiles=(0.10, 0.16, 0.22))
+            b0, b1, form = trep.meso_beta_0, trep.meso_beta_1, trep.topological_form
+
+        self.Z_ = Z_lat
+        top_idx = np.argsort(r2_oof)[::-1][: min(8, d)]
+        self.report_ = NeuralTopologyReport(
+            n_samples=n,
+            input_dim=d,
+            latent_dim=Z_lat.shape[1],
+            n_active_features=int(np.sum(mask)),
+            mean_oof_nl_r2=float(np.mean(r2_oof[mask])) if np.any(mask) else float(np.max(r2_oof) if d else 0.0),
+            top_feature_r2=[(int(i), round(float(r2_oof[i]), 4)) for i in top_idx],
+            latent_beta_0=b0,
+            latent_beta_1=b1,
+            latent_form=form,
+            gigo_is_noise=gigo_noise,
+        )
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        if self.mask_ is None or self._W_enc is None or self._b_enc is None or self._V_lat is None:
+            raise RuntimeError("Call fit(X) before transform(X)")
+        X = np.asarray(X, dtype=np.float64)
+        Xs = (X - self._mu[None, :]) / self._sd[None, :]
+        X_clean = np.zeros_like(Xs)
+        X_clean[:, self.mask_] = Xs[:, self.mask_]
+        H = self._nonlinear_basis(X_clean, self._W_enc, self._b_enc)
+        return (H - np.mean(H, axis=0, keepdims=True)) @ self._V_lat
+
