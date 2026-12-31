@@ -104,6 +104,22 @@ Can you train on noisy data, apply FHS to self-abstract, and **loop** to progres
 
 ---
 
+## 6c. Adaptive Random-Noise Primitives (`san/fhs/noise_primitives.py`)
+
+Real-world random noise ($\mathbb{E}[\xi \mid X] = 0$, distinct from systematic bias which is reproducible signal) need not be homoscedastic Euclidean Gaussian. Fixing a single noise geometry fails systematically under mismatched noise characters:
+
+| Random Noise Character | Exact Mathematical Mechanism | Why Fixed Primitives Fail | Matched FHS Primitive (`san.fhs.noise_primitives`) |
+|---|---|---|---|
+| **Homoscedastic Gaussian** (`gaussian_l2`) | $\xi \sim \mathcal{N}(0, \sigma^2)$ | Robust losses sacrifice Cramér–Rao efficiency | Exact Euclidean $L^2(\mu)$ polarization, Ridge readout, Gaussian NLL |
+| **Symmetric Heavy-Tailed / Impulsive** (`student_t_robust`) | Student-$t$ ($\nu \approx 2\text{–}3$) or $\pm 15\sigma$ impulsive spikes | $L^2$ gradients and OLS readouts blow up under spikes; sample 3rd-moment skewness has infinite variance for $\nu < 6$ | Huber-warmed redescending Student-$t$ replica loss, IRLS crystal readout, Median-of-Means FHS U-statistic (`median_of_means_fhs`), proper Student-$t$ NLL |
+| **Input-Dependent Heteroscedastic** (`heteroscedastic_precision`) | $\xi(x) \sim \mathcal{N}(0, \sigma(x)^2)$ with $\sigma(x)$ varying $10\times$ | Unweighted $L^2$ and Huber are drowned by high-$\sigma(x)$ regions and can hallucinate variance-controlling covariates as mean signal; marginal scale mixture has high kurtosis | Ridge log-variance envelope $\hat{\sigma}^2(x)$ (winsorized OOF split-half $R^2$ check) $\to$ **precision-weighted Hilbert metric** $w(x) = 1/(\hat{\sigma}^2(x)+\sigma_0^2)$ preserving exact polarization $\langle g_1, g_2 \rangle_w$, WLS/FGLS readout, heteroscedastic Gaussian NLL |
+| **Skewed Zero-Mean** (`skewed_mean_preserving`) | Asymmetric bursts with $\mathbb{E}[\xi]=0$ (e.g. $90\%$ at $-0.45$, $10\%$ at $+4.05$) | **Blind Huber / $L^1$ / Student-$t$ targets the conditional *median* ($\ne 0$) and injects systematic bias across the entire domain!** | Detected via outlier-robust winsorized trimmed skewness + one-sided tail asymmetry; preserves **mean-unbiased $L^2$** loss and readout |
+| **Spatially Correlated Random Field** (`correlated_field`) | Per-replicate smooth GP/RBF field $\xi_r(x)$, $\mathbb{E}[\xi_r(x)]=0$, independent across replicates | Single-split smoothness regularizers overfit $\xi_r$; naive i.i.d. probe/confirmation shells violate F08/F35 effective sample size | Within-split 1-NN spatial autocorrelation diagnosis; cross-replica FHS cancellation ($\mathbb{E}[\langle \xi_r, \xi_s \rangle]=0$) + effective-DOF noise shell (`correlated_field_fhs_gate`) and damped confirmation NLL |
+
+**Leak-free autonomous selection (`IterativeFHSLoop(noise_primitive="auto")`):** Two lightweight Huber-loss out-of-split diagnostic MLPs on `D_disc` produce out-of-split residuals `r_oof` strictly without test peeking, diagnosing the noise character via a statistically grounded priority hierarchy (within-split spatial correlation $\to$ winsorized log-variance heteroscedasticity $\to$ trimmed skewness + tail asymmetry $\to$ symmetric heavy tails $\to$ Gaussian $L^2$).
+
+---
+
 ## 7. Honest Prior-Art Review & Attribution
 
 Functional Hypersphere Subtraction unifies and extends several established lines of research; we claim **no novelty** for the underlying classical identities:

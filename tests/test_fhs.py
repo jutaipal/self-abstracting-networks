@@ -389,3 +389,141 @@ def test_iterative_fhs_loop_pure_noise_and_peeling():
     assert {0, 1, 2}.issubset(set(g_sig.active_input_vars()))
 
 
+def test_noise_character_diagnosis_all_five_primitives():
+    """Verify autonomous noise character diagnosis distinguishes all 5 zero-mean random noise types."""
+    from san.fhs import diagnose_noise_character
+
+    rng = np.random.default_rng(2027)
+    N, d = 800, 10
+    X = rng.normal(size=(N, d))
+    splits = [arr for arr in np.array_split(np.arange(N), 4)]
+
+    # 1. Homoscedastic Gaussian
+    r_g = rng.normal(scale=0.8, size=N)
+    d_g = diagnose_noise_character(X, r_g, splits=splits)
+    assert d_g.chosen_primitive == "gaussian_l2", d_g
+
+    # 2. Symmetric heavy-tailed + 6% +/-15-sigma impulsive spikes
+    r_t = rng.standard_t(df=2.3, size=N) * 0.6
+    spike_idx = rng.choice(N, size=int(0.06 * N), replace=False)
+    r_t[spike_idx] += rng.choice((-1.0, 1.0), size=len(spike_idx)) * 12.0
+    d_t = diagnose_noise_character(X, r_t, splits=splits)
+    assert d_t.chosen_primitive == "student_t_robust", d_t
+
+    # 3. Heteroscedastic 10x sigma(x)^2 (exact zero mean everywhere, high marginal kurtosis!)
+    sig_x = 0.2 + 2.4 * (0.5 * (X[:, 5] ** 2) + np.abs(X[:, 6]))
+    r_h = rng.normal(size=N) * sig_x
+    d_h = diagnose_noise_character(X, r_h, splits=splits)
+    assert d_h.chosen_primitive == "heteroscedastic_precision", d_h
+    assert d_h.variance_model is not None
+
+    # 4. Skewed zero-mean asymmetric noise (90% at -0.45, 10% at +4.05 + small noise)
+    burst = rng.random(N) < 0.10
+    r_s = np.where(burst, 4.05, -0.45) + rng.normal(scale=0.25, size=N)
+    d_s = diagnose_noise_character(X, r_s, splits=splits)
+    assert d_s.chosen_primitive == "skewed_mean_preserving", d_s
+
+    # 5. Per-split spatially correlated smooth GP random field (zero mean across splits!)
+    r_c = np.zeros(N, dtype=np.float64)
+    for sp in splits:
+        # Low-dim smooth random Fourier/RBF field over X[:, :4] (independent per split!)
+        W = rng.normal(scale=0.6, size=(20, 4))
+        ph = rng.uniform(0.0, 2.0 * np.pi, size=20)
+        amp = rng.normal(scale=1.2 / np.sqrt(10.0), size=20)
+        f_sp = np.cos(X[sp, :4] @ W.T + ph[None, :]) @ amp
+        r_c[sp] = f_sp + rng.normal(scale=0.15, size=len(sp))
+    d_c = diagnose_noise_character(X, r_c, splits=splits)
+    assert d_c.chosen_primitive == "correlated_field", d_c
+
+
+def test_median_of_means_and_correlated_field_fhs_gates():
+    """Verify MoM-FHS and effective-DOF correlated-field FHS reject pure noise & detect signal."""
+    from san.fhs import correlated_field_fhs_gate, median_of_means_fhs
+
+    rng = np.random.default_rng(99)
+    R, M = 4, 360
+
+    # Heavy-tailed pure noise vs signal
+    G_null_t = rng.standard_t(df=2.2, size=(R, M))
+    res_null = median_of_means_fhs(G_null_t, seed=0)
+    assert not res_null["signal_above_shell"]
+
+    sig = np.sin(np.linspace(0, 8, M)) * 1.5
+    G_sig_t = sig[None, :] + rng.standard_t(df=2.2, size=(R, M)) * 0.5
+    res_sig = median_of_means_fhs(G_sig_t, seed=0)
+    assert res_sig["signal_above_shell"]
+
+    # Spatially correlated smooth pure noise vs signal
+    X_pr = rng.normal(size=(M, 4))
+    G_corr_null = np.zeros((R, M), dtype=np.float64)
+    for r in range(R):
+        W = rng.normal(scale=0.5, size=(12, 4))
+        ph = rng.uniform(0.0, 2.0 * np.pi, size=12)
+        amp = rng.normal(scale=0.8 / np.sqrt(6.0), size=12)
+        G_corr_null[r] = np.cos(X_pr @ W.T + ph[None, :]) @ amp
+    cf_null = correlated_field_fhs_gate(G_corr_null, spatial_autocorr=0.75)
+    assert not cf_null["signal_above_shell"]
+
+    G_corr_sig = (2.0 * X_pr[:, 0])[None, :] + G_corr_null * 0.4
+    cf_sig = correlated_field_fhs_gate(G_corr_sig, spatial_autocorr=0.75)
+    assert cf_sig["signal_above_shell"]
+
+
+def test_crystal_readout_primitives_dominance():
+    """Verify matched readout primitive beats mismatched ones:
+    - IRLS crushes OLS on 15-sigma outliers
+    - WLS beats OLS on heteroscedastic noise
+    - Mean-unbiased L2 beats Huber/IRLS on skewed zero-mean noise!
+    """
+    from san.fhs import (
+        FHSGraph,
+        FHSNode,
+        HeteroscedasticVarianceModel,
+        fit_crystal_readout_with_primitive,
+    )
+
+    rng = np.random.default_rng(314)
+    N, d = 500, 6
+    X = rng.normal(size=(N, d))
+    X_te = rng.normal(size=(400, d))
+    f_true = lambda Z: 2.0 * Z[:, 0] - 1.5 * Z[:, 1]
+
+    def _make_graph():
+        g = FHSGraph(d_in=d)
+        g.add_node(FHSNode(0, "var", dims=(0,)))
+        g.add_node(FHSNode(1, "var", dims=(1,)))
+        return g
+
+    # 1. Impulsive +/-15-sigma outliers -> IRLS crushes OLS
+    y_out = f_true(X) + rng.normal(scale=0.4, size=N)
+    idx = rng.choice(N, size=35, replace=False)
+    y_out[idx] += rng.choice((-1.0, 1.0), size=len(idx)) * 18.0
+    g_ols, g_irls = _make_graph(), _make_graph()
+    fit_crystal_readout_with_primitive(g_ols, X, y_out, "gaussian_l2")
+    fit_crystal_readout_with_primitive(g_irls, X, y_out, "student_t_robust")
+    err_ols = float(np.sqrt(np.mean((g_ols.predict(X_te) - f_true(X_te)) ** 2)))
+    err_irls = float(np.sqrt(np.mean((g_irls.predict(X_te) - f_true(X_te)) ** 2)))
+    assert err_irls < 0.35 * err_ols
+
+    # 2. Heteroscedastic 12x noise -> WLS beats OLS
+    sig_x = 0.15 + 3.0 * (X[:, 2] ** 2)
+    y_het = f_true(X) + rng.normal(size=N) * sig_x
+    vm = HeteroscedasticVarianceModel(ridge=20.0).fit(X, (y_het - f_true(X)) ** 2)
+    g_ols2, g_wls = _make_graph(), _make_graph()
+    fit_crystal_readout_with_primitive(g_ols2, X, y_het, "gaussian_l2")
+    fit_crystal_readout_with_primitive(g_wls, X, y_het, "heteroscedastic_precision", var_model=vm)
+    err_ols2 = float(np.sqrt(np.mean((g_ols2.predict(X_te) - f_true(X_te)) ** 2)))
+    err_wls = float(np.sqrt(np.mean((g_wls.predict(X_te) - f_true(X_te)) ** 2)))
+    assert err_wls < 0.55 * err_ols2
+
+    # 3. Skewed zero-mean noise -> L2 beats median-biased IRLS!
+    burst = rng.random(N) < 0.10
+    y_skew = f_true(X) + np.where(burst, 4.5, -0.5) + rng.normal(scale=0.2, size=N)
+    g_l2, g_rob = _make_graph(), _make_graph()
+    fit_crystal_readout_with_primitive(g_l2, X, y_skew, "skewed_mean_preserving")
+    fit_crystal_readout_with_primitive(g_rob, X, y_skew, "student_t_robust")
+    err_l2 = float(np.sqrt(np.mean((g_l2.predict(X_te) - f_true(X_te)) ** 2)))
+    err_rob = float(np.sqrt(np.mean((g_rob.predict(X_te) - f_true(X_te)) ** 2)))
+    assert err_l2 < 0.45 * err_rob
+
+

@@ -32,7 +32,16 @@ from san.fhs.operators import (
     fhs_gradient_cross_covariance,
 )
 from san.fhs.graph import FHSGraph, FHSNode
-from san.fhs.discovery import FHSDirector, _gaussian_nll_bits
+from san.fhs.discovery import FHSDirector
+from san.fhs.noise_primitives import (
+    NoiseCharacterDiagnosis,
+    correlated_field_fhs_gate,
+    diagnose_noise_character,
+    fit_crystal_readout_with_primitive,
+    make_fixed_noise_diagnosis,
+    median_of_means_fhs,
+    proper_nll_with_primitive,
+)
 
 
 class _InjectedReplicaMLP(nn.Module):
@@ -86,6 +95,10 @@ def _train_replica(
     lr: float = 6e-3,
     weight_decay: float = 2e-3,
     seed: int = 0,
+    loss_mode: str = "mse",  # "mse" | "huber" | "student_t" | "weighted_mse"
+    sample_weights: Optional[np.ndarray] = None,
+    robust_scale: float = 1.0,
+    student_nu: float = 3.0,
 ) -> nn.Module:
     torch.manual_seed(seed)
     n = len(X_tr)
@@ -95,20 +108,45 @@ def _train_replica(
     xv = torch.as_tensor(X_tr[-n_es:], dtype=torch.float32)
     yv = torch.as_tensor(y_tr[-n_es:], dtype=torch.float32)
 
+    wt = None
+    wv = None
+    if sample_weights is not None:
+        sw = np.asarray(sample_weights, dtype=np.float32).ravel()
+        wt = torch.as_tensor(sw[:-n_es] / max(float(np.mean(sw[:-n_es])), 1e-6), dtype=torch.float32)
+        wv = torch.as_tensor(sw[-n_es:] / max(float(np.mean(sw[-n_es:])), 1e-6), dtype=torch.float32)
+
+    scale = max(float(robust_scale), 0.20)
+    nu = max(float(student_nu), 2.1)
+
+    def _loss_fn(pred: torch.Tensor, target: torch.Tensor, w_t: Optional[torch.Tensor], ep_i: int) -> torch.Tensor:
+        if loss_mode == "weighted_mse" and w_t is not None:
+            return torch.mean(w_t * ((pred - target) ** 2))
+        if loss_mode == "huber":
+            return torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale)
+        if loss_mode == "student_t":
+            # Warm up with convex Huber for 25% of epochs, then redescending Student-t NLL
+            # so extreme 15-sigma impulsive spikes receive near-zero gradient!
+            if ep_i < max(15, epochs // 4):
+                return torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale)
+            z2 = ((pred - target) / scale) ** 2
+            return 0.5 * (nu + 1.0) * torch.mean(torch.log1p(z2 / nu))
+        return torch.mean((pred - target) ** 2)
+
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     best_v = float("inf")
     best_st = None
     for ep in range(int(epochs)):
         model.train()
         opt.zero_grad()
-        loss = torch.mean((model(xt) - yt) ** 2)
+        loss = _loss_fn(model(xt), yt, wt, ep)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
         opt.step()
         if (ep + 1) % 6 == 0 or ep == epochs - 1:
             model.eval()
             with torch.no_grad():
-                vl = float(torch.mean((model(xv) - yv) ** 2).item())
+                # Always validate with the terminal loss metric for early stopping
+                vl = float(_loss_fn(model(xv), yv, wv, epochs).item())
             if vl < best_v:
                 best_v = vl
                 best_st = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -128,12 +166,13 @@ class LoopRoundTelemetry:
     total_nodes: int
     cf_rmse: float
     cf_nll_bits: float
+    noise_primitive: str = "gaussian_l2"
     stopped_reason: Optional[str] = None
 
 
 class IterativeFHSLoop:
-    """Closed-loop noisy-data training -> FHS self-abstraction -> cross-fitted peeling ->
-    crystal feature injection -> fresh replica retraining."""
+    """Closed-loop noisy-data training -> noise-character diagnosis -> FHS self-abstraction ->
+    cross-fitted peeling -> crystal feature injection -> fresh replica retraining."""
 
     def __init__(
         self,
@@ -144,6 +183,7 @@ class IterativeFHSLoop:
         inner_max_rounds: int = 4,
         inject_crystal_features: bool = True,
         cross_fit_peeling: bool = True,
+        noise_primitive: str = "gaussian_l2",  # "auto" | "gaussian_l2" | "student_t_robust" | "heteroscedastic_precision" | "skewed_mean_preserving" | "correlated_field"
         alpha: float = 0.05,
         seed: int = 0,
     ):
@@ -154,8 +194,53 @@ class IterativeFHSLoop:
         self.inner_max_rounds = int(inner_max_rounds)
         self.inject_crystal_features = bool(inject_crystal_features)
         self.cross_fit_peeling = bool(cross_fit_peeling)
+        self.noise_primitive = str(noise_primitive)
         self.alpha = float(alpha)
         self.seed = int(seed)
+        self.last_noise_diagnosis: Optional[NoiseCharacterDiagnosis] = None
+
+    def _diagnose_noise_oof(
+        self,
+        X_tr: np.ndarray,
+        y_tr: np.ndarray,
+        splits: List[np.ndarray],
+    ) -> NoiseCharacterDiagnosis:
+        """Leak-free out-of-split noise character diagnosis strictly on `(X_disc, y_disc)`.
+
+        Uses 2 fast Huber-loss diagnostic MLPs trained on complementary halves of `splits`
+        so every split `sp` is predicted out-of-split (immune to 15-sigma spikes and preserving
+        within-split spatial correlation of random fields!).
+        """
+        if self.noise_primitive not in ("auto", "heteroscedastic_precision"):
+            return make_fixed_noise_diagnosis(self.noise_primitive)
+
+        d = X_tr.shape[1]
+        n_sp = len(splits)
+        half = max(1, n_sp // 2)
+        idx_a = np.concatenate(splits[:half])
+        idx_b = np.concatenate(splits[half:])
+        mad_y = max(1.4826 * float(np.median(np.abs(y_tr - float(np.median(y_tr))))), 0.3)
+
+        m_a = _InjectedReplicaMLP(d_in=d, hidden=48)
+        m_b = _InjectedReplicaMLP(d_in=d, hidden=48)
+        _train_replica(
+            m_a, X_tr[idx_a], y_tr[idx_a],
+            epochs=90, lr=8e-3, weight_decay=3e-3, seed=7000 + self.seed,
+            loss_mode="huber", robust_scale=mad_y,
+        )
+        _train_replica(
+            m_b, X_tr[idx_b], y_tr[idx_b],
+            epochs=90, lr=8e-3, weight_decay=3e-3, seed=7001 + self.seed,
+            loss_mode="huber", robust_scale=mad_y,
+        )
+        oof = np.zeros(len(y_tr), dtype=np.float64)
+        oof[idx_b] = _eval_predictor(m_a, X_tr[idx_b])
+        oof[idx_a] = _eval_predictor(m_b, X_tr[idx_a])
+        r_oof = y_tr - oof
+
+        if self.noise_primitive == "auto":
+            return diagnose_noise_character(X_tr, r_oof, splits=splits)
+        return make_fixed_noise_diagnosis(self.noise_primitive, X_disc=X_tr, residuals_disc=r_oof)
 
     def _cross_fitted_crystal_preds(
         self,
@@ -163,32 +248,31 @@ class IterativeFHSLoop:
         X_disc: np.ndarray,
         y_disc: np.ndarray,
         splits: List[np.ndarray],
+        noise_diag: Optional[NoiseCharacterDiagnosis] = None,
     ) -> np.ndarray:
         """Compute out-of-fold crystal predictions for each disjoint partition r so fold r's
         label noise does NOT contaminate its own peeled residual target!"""
+        import copy
+
         n = len(X_disc)
+        prim = noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2"
+        var_mod = noise_diag.variance_model if noise_diag is not None else None
         if not graph.nodes:
+            if prim == "student_t_robust":
+                return np.full(n, float(np.median(y_disc)), dtype=np.float64)
             return np.full(n, float(np.mean(y_disc)), dtype=np.float64)
         if not self.cross_fit_peeling:
             return graph.predict_crystal(X_disc)
 
-        Phi = graph.evaluate_nodes(X_disc)
         oof = np.zeros(n, dtype=np.float64)
-        K = Phi.shape[1]
-        for r, idx_r in enumerate(splits):
+        g_tmp = copy.deepcopy(graph)
+        for idx_r in splits:
             mask_tr = np.ones(n, dtype=bool)
             mask_tr[idx_r] = False
-            P_tr = Phi[mask_tr]
-            y_tr = y_disc[mask_tr]
-            mu = np.mean(P_tr, axis=0)
-            sd = np.maximum(np.std(P_tr, axis=0), 1e-8)
-            Pn_tr = (P_tr - mu[None, :]) / sd[None, :]
-            y_m = float(np.mean(y_tr))
-            lhs = (Pn_tr.T @ Pn_tr) / float(len(y_tr)) + 1e-4 * np.eye(K)
-            rhs = (Pn_tr.T @ (y_tr - y_m)) / float(len(y_tr))
-            w_oof = np.linalg.solve(lhs, rhs)
-            Pn_va = (Phi[idx_r] - mu[None, :]) / sd[None, :]
-            oof[idx_r] = y_m + Pn_va @ w_oof
+            fit_crystal_readout_with_primitive(
+                g_tmp, X_disc[mask_tr], y_disc[mask_tr], prim, var_model=var_mod
+            )
+            oof[idx_r] = g_tmp.predict_crystal(X_disc[idx_r])
         return oof
 
     def fit(
@@ -214,17 +298,23 @@ class IterativeFHSLoop:
         d = X_tr.shape[1]
 
         splits = [arr for arr in np.array_split(np.arange(len(X_tr)), self.n_replicas)]
-        master_graph = FHSGraph(d_in=d)
-        master_graph.fit_readout(X_tr, y_tr)
+        noise_diag = self._diagnose_noise_oof(X_tr, y_tr, splits)
+        self.last_noise_diagnosis = noise_diag
+        prim = noise_diag.chosen_primitive
+        var_mod = noise_diag.variance_model
+        pw_pr = var_mod.precision_weights(X_pr) if (prim == "heteroscedastic_precision" and var_mod is not None) else None
 
-        curr_cf_nll = _gaussian_nll_bits(y_va, master_graph.predict_crystal(X_va))
+        master_graph = FHSGraph(d_in=d)
+        fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+
+        curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
         telemetry: List[LoopRoundTelemetry] = []
         snapshots: List[FHSGraph] = []
 
         for outer_t in range(self.n_outer_rounds):
             # 1. Compute cross-fitted peeled residual targets on discovery & confirmation splits
             if master_graph.nodes:
-                oof_pred = self._cross_fitted_crystal_preds(master_graph, X_tr, y_tr, splits)
+                oof_pred = self._cross_fitted_crystal_preds(master_graph, X_tr, y_tr, splits, noise_diag=noise_diag)
                 r_tr = y_tr - oof_pred
                 r_va = y_va - master_graph.predict_crystal(X_va)
             else:
@@ -236,12 +326,22 @@ class IterativeFHSLoop:
             c_mean = None
             c_std = None
             if self.inject_crystal_features and master_graph.nodes:
-                # Snapshot deterministic crystal evaluator for this round's neural replicas
                 g_snap = copy.deepcopy(master_graph)
                 c_tr = g_snap.evaluate_nodes(X_tr)
                 c_fn = g_snap.evaluate_nodes
                 c_mean = np.mean(c_tr, axis=0)
                 c_std = np.maximum(np.std(c_tr, axis=0), 1e-6)
+
+            # Determine matched PyTorch training loss for this noise primitive
+            if prim == "student_t_robust":
+                loss_mode = "student_t"
+                r_scale = max(1.4826 * float(np.median(np.abs(r_tr - float(np.median(r_tr))))), 0.25)
+            elif prim == "heteroscedastic_precision" and var_mod is not None:
+                loss_mode = "weighted_mse"
+                r_scale = 1.0
+            else:
+                loss_mode = "mse"
+                r_scale = 1.0
 
             # 2. Train R fresh independent neural replicas on disjoint partitions of the PEELED noisy residual!
             reps: List[nn.Module] = []
@@ -254,19 +354,30 @@ class IterativeFHSLoop:
                     c_std=c_std,
                     hidden=self.replica_hidden,
                 )
+                sw_sp = var_mod.precision_weights(X_tr[sp]) if (loss_mode == "weighted_mse" and var_mod is not None) else None
                 _train_replica(
                     mod, X_tr[sp], r_tr[sp],
                     epochs=self.replica_epochs, lr=6e-3, weight_decay=2e-3, seed=rep_seed,
+                    loss_mode=loss_mode, sample_weights=sw_sp,
+                    robust_scale=r_scale, student_nu=noise_diag.estimated_nu,
                 )
                 reps.append(mod)
 
-            # 3. Audit residual replicas via FHS on independent probes X_probe
+            # 3. Audit residual replicas via matched-primitive FHS on independent probes X_probe
             G_pr = np.stack([_eval_predictor(m, X_pr) for m in reps], axis=0)
-            res_fhs = fhs_multi_replica(G_pr, center=True, alpha=self.alpha, seed=self.seed + outer_t)
-            grads_pr = compute_replica_gradients(reps, X_pr, fd_eps=2e-3)
-            grad_op = fhs_gradient_cross_covariance(grads_pr, alpha=self.alpha, max_rank=6)
+            res_fhs = fhs_multi_replica(G_pr, probe_weights=pw_pr, center=True, alpha=self.alpha, seed=self.seed + outer_t)
+            res_active = bool(res_fhs.signal_above_shell)
+            if prim == "student_t_robust":
+                mom = median_of_means_fhs(G_pr, alpha=self.alpha, seed=self.seed + outer_t)
+                res_active = bool(res_active and mom["signal_above_shell"])
+            elif prim == "correlated_field":
+                cf_g = correlated_field_fhs_gate(G_pr, noise_diag.spatial_autocorr, alpha=self.alpha)
+                res_active = bool(cf_g["signal_above_shell"])
 
-            if not res_fhs.signal_above_shell and grad_op.reproducible_dim == 0:
+            grads_pr = compute_replica_gradients(reps, X_pr, fd_eps=2e-3)
+            grad_op = fhs_gradient_cross_covariance(grads_pr, probe_weights=pw_pr, alpha=self.alpha, max_rank=6)
+
+            if not res_active and grad_op.reproducible_dim == 0:
                 telemetry.append(LoopRoundTelemetry(
                     round_idx=outer_t,
                     residual_signal_sq=round(res_fhs.signal_sq, 5),
@@ -276,13 +387,13 @@ class IterativeFHSLoop:
                     total_nodes=len(master_graph.nodes),
                     cf_rmse=round(float(np.sqrt(np.mean((y_va - master_graph.predict_crystal(X_va)) ** 2))), 5),
                     cf_nll_bits=round(curr_cf_nll, 2),
+                    noise_primitive=prim,
                     stopped_reason="residual_inside_noise_hypersphere",
                 ))
                 snapshots.append(copy.deepcopy(master_graph))
                 break
 
-            # 4. Run FHSDirector on the fresh peeled-residual replicas to extract NEW explicit nodes
-            #    (Also test compositional combinations with existing master_graph nodes!)
+            # 4. Run FHSDirector on the fresh peeled-residual replicas with matched noise_diag
             director = FHSDirector(
                 max_rounds=self.inner_max_rounds,
                 alpha=self.alpha,
@@ -290,11 +401,12 @@ class IterativeFHSLoop:
                 seed=self.seed + 31 * outer_t,
             )
             delta_graph, _ = director.reconstruct(
-                reps, X_pr, X_tr, r_tr, X_va, r_va, target_mode="data"
+                reps, X_pr, X_tr, r_tr, X_va, r_va,
+                target_mode="data",
+                noise_diag=noise_diag,
             )
 
             # 5. Also check direct compositions of existing crystal nodes (sin(c_a), c_a * x_j)
-            #    when crystal features were injected!
             extra_cands: List[FHSNode] = []
             if master_graph.nodes:
                 from san.fhs.discovery import _fit_1d_sin_params, _score_candidate_fhs
@@ -304,7 +416,6 @@ class IterativeFHSLoop:
                 top_vars = [int(j) for j in np.argsort(grad_op.var_signal_sq)[::-1][:4] if grad_op.var_signal_sq[j] > 0]
                 for idx_n, ex_n in enumerate(master_graph.nodes[:3]):
                     z_pr = existing_c_pr[:, idx_n]
-                    # Periodic warp sin(w * c + p) of an existing crystal node (e.g. sin(1.6 * u^T x)!)
                     w_s, p_s, r2_s = _fit_1d_sin_params(z_pr, r_bar_pr)
                     if r2_s > 0.04:
                         cand_sin = FHSNode(
@@ -313,10 +424,9 @@ class IterativeFHSLoop:
                             params={"freq": w_s, "phase": p_s},
                             source="loop_compose_sin",
                         )
-                        s2_c, _, _ = _score_candidate_fhs(np.sin(w_s * z_pr + p_s), G_pr, None)
+                        s2_c, _, _ = _score_candidate_fhs(np.sin(w_s * z_pr + p_s), G_pr, None, probe_weights=pw_pr)
                         if s2_c > 0.02 * max(res_fhs.signal_sq, 0.1):
                             extra_cands.append(cand_sin)
-                    # Multiplicative coupling c_a * x_j (e.g. (u^T x) * x_4!)
                     for j in top_vars[:3]:
                         cand_mul = FHSNode(
                             master_graph.next_node_id(), "mul",
@@ -325,15 +435,14 @@ class IterativeFHSLoop:
                             source="loop_compose_mul",
                         )
                         phi_m = z_pr * X_pr[:, j]
-                        s2_m, _, _ = _score_candidate_fhs(phi_m, G_pr, None)
+                        s2_m, _, _ = _score_candidate_fhs(phi_m, G_pr, None, probe_weights=pw_pr)
                         if s2_m > 0.02 * max(res_fhs.signal_sq, 0.1):
                             extra_cands.append(cand_mul)
 
-            # 6. Gate every newly proposed node (from delta_graph + extra_cands) strictly on untouched X_cf
-            #    jointly refitted inside master_graph!
+            # 6. Gate every newly proposed node strictly on untouched X_cf using matched proper NLL!
             proposed_nodes = []
             for dn in delta_graph.nodes:
-                if not dn.children:  # Standalone nodes transfer directly
+                if not dn.children:
                     dn_copy = copy.deepcopy(dn)
                     dn_copy.node_id = master_graph.next_node_id()
                     proposed_nodes.append(dn_copy)
@@ -343,11 +452,9 @@ class IterativeFHSLoop:
             kraft_outer = kraft_selection_bits(max(len(proposed_nodes), 1), outer_t + 1, alpha=self.alpha)
 
             for cand in proposed_nodes:
-                # Special handling for child+dim mul node inside FHSGraph: add child var node if needed
                 added_helper = False
                 cand_to_add = cand
                 if cand.op == "mul" and len(cand.children) == 1 and len(cand.dims) == 1:
-                    # Check if var node for dims[0] exists or create lightweight var node
                     var_node = next((n for n in master_graph.nodes if n.op == "var" and n.dims == cand.dims), None)
                     if var_node is None:
                         var_node = FHSNode(master_graph.next_node_id(), "var", dims=cand.dims, source="loop_helper_var")
@@ -360,8 +467,8 @@ class IterativeFHSLoop:
                     )
 
                 master_graph.nodes.append(cand_to_add)
-                master_graph.fit_readout(X_tr, y_tr)
-                trial_nll = _gaussian_nll_bits(y_va, master_graph.predict_crystal(X_va))
+                fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                trial_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
                 gain_bits = curr_cf_nll - trial_nll
                 if gain_bits > max(2.0, 0.5 * kraft_outer):
                     curr_cf_nll = trial_nll
@@ -370,13 +477,13 @@ class IterativeFHSLoop:
                     master_graph.nodes.pop()
                     if added_helper:
                         master_graph.nodes.pop()
-                    master_graph.fit_readout(X_tr, y_tr)
+                    fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
 
             if nodes_added_desc:
                 master_graph.merge_equivalent_nodes(X_pr)
-                master_graph.fit_readout(X_tr, y_tr)
+                fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
                 master_graph.invent_macros(min_uses=2)
-                curr_cf_nll = _gaussian_nll_bits(y_va, master_graph.predict_crystal(X_va))
+                curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
 
             cf_rmse_now = float(np.sqrt(np.mean((y_va - master_graph.predict_crystal(X_va)) ** 2)))
             stopped = None if nodes_added_desc else "no_new_node_cleared_kraft"
@@ -384,11 +491,12 @@ class IterativeFHSLoop:
                 round_idx=outer_t,
                 residual_signal_sq=round(res_fhs.signal_sq, 5),
                 residual_noise_sq=round(res_fhs.noise_sq, 5),
-                residual_above_shell=bool(res_fhs.signal_above_shell or grad_op.reproducible_dim > 0),
+                residual_above_shell=bool(res_active or grad_op.reproducible_dim > 0),
                 nodes_added=nodes_added_desc,
                 total_nodes=len(master_graph.nodes),
                 cf_rmse=round(cf_rmse_now, 5),
                 cf_nll_bits=round(curr_cf_nll, 2),
+                noise_primitive=prim,
                 stopped_reason=stopped,
             ))
             snapshots.append(copy.deepcopy(master_graph))

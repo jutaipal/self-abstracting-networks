@@ -1,0 +1,3358 @@
+{
+  "wall_total_s": 110.6,
+  "summary": {
+    "N1_Gaussian_Homoscedastic": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.6936,
+        "ood_rmse_mean": 2.3478,
+        "id_abs_bias_mean": 0.029,
+        "ood_cat_pct_mean": 43.72,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.1698,
+        "ood_rmse_mean": 0.8154,
+        "id_abs_bias_mean": 0.0138,
+        "ood_cat_pct_mean": 5.5,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 15.3,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.1704,
+        "ood_rmse_mean": 0.8349,
+        "id_abs_bias_mean": 0.018,
+        "ood_cat_pct_mean": 5.72,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 15.3,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.1705,
+        "ood_rmse_mean": 0.8156,
+        "id_abs_bias_mean": 0.0143,
+        "ood_cat_pct_mean": 5.56,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 15.3,
+        "diag_acc": 1.0
+      }
+    },
+    "N1_Gaussian_Homoscedastic_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.1412,
+        "ood_rmse_mean": 0.2366,
+        "id_abs_bias_mean": 0.0041,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.0115,
+        "ood_rmse_mean": 0.0115,
+        "id_abs_bias_mean": 0.0115,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.0234,
+        "ood_rmse_mean": 0.0234,
+        "id_abs_bias_mean": 0.0234,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.0115,
+        "ood_rmse_mean": 0.0115,
+        "id_abs_bias_mean": 0.0115,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N2_HeavyTail_Outliers": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 1.5752,
+        "ood_rmse_mean": 3.3857,
+        "id_abs_bias_mean": 0.1035,
+        "ood_cat_pct_mean": 69.67,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.8119,
+        "ood_rmse_mean": 1.1011,
+        "id_abs_bias_mean": 0.099,
+        "ood_cat_pct_mean": 34.0,
+        "var_f1_mean": 0.926,
+        "n_nodes_mean": 2.33,
+        "flops_mean": 12.7,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.1632,
+        "ood_rmse_mean": 0.6014,
+        "id_abs_bias_mean": 0.0265,
+        "ood_cat_pct_mean": 4.28,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 16.7,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.1266,
+        "ood_rmse_mean": 0.4384,
+        "id_abs_bias_mean": 0.024,
+        "ood_cat_pct_mean": 2.94,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 18.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N2_HeavyTail_Outliers_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.527,
+        "ood_rmse_mean": 0.8528,
+        "id_abs_bias_mean": 0.1064,
+        "ood_cat_pct_mean": 18.89,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.0786,
+        "ood_rmse_mean": 0.0786,
+        "id_abs_bias_mean": 0.0786,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.0147,
+        "ood_rmse_mean": 0.0147,
+        "id_abs_bias_mean": 0.0147,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.0147,
+        "ood_rmse_mean": 0.0147,
+        "id_abs_bias_mean": 0.0147,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N3_Heteroscedastic_10x": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 1.6944,
+        "ood_rmse_mean": 3.6687,
+        "id_abs_bias_mean": 0.1576,
+        "ood_cat_pct_mean": 72.06,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 1.059,
+        "ood_rmse_mean": 1.366,
+        "id_abs_bias_mean": 0.1098,
+        "ood_cat_pct_mean": 44.39,
+        "var_f1_mean": 0.926,
+        "n_nodes_mean": 2.33,
+        "flops_mean": 11.3,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 1.225,
+        "ood_rmse_mean": 2.2558,
+        "id_abs_bias_mean": 0.0774,
+        "ood_cat_pct_mean": 44.17,
+        "var_f1_mean": 0.82,
+        "n_nodes_mean": 2.0,
+        "flops_mean": 11.7,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.2773,
+        "ood_rmse_mean": 0.7652,
+        "id_abs_bias_mean": 0.071,
+        "ood_cat_pct_mean": 5.67,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 15.3,
+        "diag_acc": 1.0
+      }
+    },
+    "N3_Heteroscedastic_10x_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.5034,
+        "ood_rmse_mean": 0.7941,
+        "id_abs_bias_mean": 0.2148,
+        "ood_cat_pct_mean": 22.22,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.0851,
+        "ood_rmse_mean": 0.0851,
+        "id_abs_bias_mean": 0.0851,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.0542,
+        "ood_rmse_mean": 0.0542,
+        "id_abs_bias_mean": 0.0542,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.0351,
+        "ood_rmse_mean": 0.0351,
+        "id_abs_bias_mean": 0.0351,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N4_Skewed_ZeroMean": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.7911,
+        "ood_rmse_mean": 2.2862,
+        "id_abs_bias_mean": 0.1054,
+        "ood_cat_pct_mean": 49.61,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.1353,
+        "ood_rmse_mean": 0.5148,
+        "id_abs_bias_mean": 0.0342,
+        "ood_cat_pct_mean": 4.17,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 16.7,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.442,
+        "ood_rmse_mean": 0.6121,
+        "id_abs_bias_mean": 0.4345,
+        "ood_cat_pct_mean": 4.33,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 18.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.1349,
+        "ood_rmse_mean": 0.5145,
+        "id_abs_bias_mean": 0.0341,
+        "ood_cat_pct_mean": 4.17,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 16.7,
+        "diag_acc": 1.0
+      }
+    },
+    "N4_Skewed_ZeroMean_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.2234,
+        "ood_rmse_mean": 0.3462,
+        "id_abs_bias_mean": 0.0378,
+        "ood_cat_pct_mean": 0.5,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.0352,
+        "ood_rmse_mean": 0.0352,
+        "id_abs_bias_mean": 0.0352,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.4136,
+        "ood_rmse_mean": 0.4136,
+        "id_abs_bias_mean": 0.4136,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.0352,
+        "ood_rmse_mean": 0.0352,
+        "id_abs_bias_mean": 0.0352,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N5_Correlated_RandomField": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.7574,
+        "ood_rmse_mean": 2.1271,
+        "id_abs_bias_mean": 0.1465,
+        "ood_cat_pct_mean": 44.0,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.4369,
+        "ood_rmse_mean": 0.7861,
+        "id_abs_bias_mean": 0.2638,
+        "ood_cat_pct_mean": 9.61,
+        "var_f1_mean": 0.97,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 20.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.4305,
+        "ood_rmse_mean": 0.6562,
+        "id_abs_bias_mean": 0.2537,
+        "ood_cat_pct_mean": 8.33,
+        "var_f1_mean": 0.97,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 21.3,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.4339,
+        "ood_rmse_mean": 0.7817,
+        "id_abs_bias_mean": 0.264,
+        "ood_cat_pct_mean": 9.5,
+        "var_f1_mean": 0.97,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 20.0,
+        "diag_acc": 1.0
+      }
+    },
+    "N5_Correlated_RandomField_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.6311,
+        "ood_rmse_mean": 0.7778,
+        "id_abs_bias_mean": 0.228,
+        "ood_cat_pct_mean": 19.11,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diag_acc": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.2438,
+        "ood_rmse_mean": 0.2438,
+        "id_abs_bias_mean": 0.2438,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.2211,
+        "ood_rmse_mean": 0.2211,
+        "id_abs_bias_mean": 0.2211,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": null
+      },
+      "FHS_Adaptive_NoisePrimitives": {
+        "id_rmse_mean": 0.2438,
+        "ood_rmse_mean": 0.2438,
+        "id_abs_bias_mean": 0.2438,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diag_acc": 1.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "regime": "N1_Gaussian_Homoscedastic",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 21.47,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.5974,
+          "ood_rmse": 2.1507,
+          "id_bias": 0.052,
+          "id_cat_pct": 7.5,
+          "ood_cat_pct": 40.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0907,
+          "ood_rmse": 0.4082,
+          "id_bias": 0.0348,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 2.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0951,
+          "ood_rmse": 0.4051,
+          "id_bias": 0.0456,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 2.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.79*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.091,
+          "ood_rmse": 0.4086,
+          "id_bias": 0.0351,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 2.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 1.164,
+            "skew": -0.079,
+            "het_r2": -0.0197,
+            "sp_corr": 0.128,
+            "out_4mad": 0.005
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N1_Gaussian_Homoscedastic",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 22.68,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.8143,
+          "ood_rmse": 2.6119,
+          "id_bias": 0.01,
+          "id_cat_pct": 13.17,
+          "ood_cat_pct": 51.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.2501,
+          "ood_rmse": 1.0505,
+          "id_bias": 0.0039,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 7.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.2513,
+          "ood_rmse": 1.0741,
+          "id_bias": -0.0014,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 7.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.79*x_0-0.61*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.2516,
+          "ood_rmse": 1.0509,
+          "id_bias": 0.0053,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 7.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 2.454,
+            "skew": -0.025,
+            "het_r2": 0.0234,
+            "sp_corr": 0.1854,
+            "out_4mad": 0.0067
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.79*x_0-0.61*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N1_Gaussian_Homoscedastic",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 23.15,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.6692,
+          "ood_rmse": 2.2807,
+          "id_bias": 0.025,
+          "id_cat_pct": 7.5,
+          "ood_cat_pct": 39.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.1687,
+          "ood_rmse": 0.9874,
+          "id_bias": 0.0027,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 6.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.1649,
+          "ood_rmse": 1.0255,
+          "id_bias": -0.0071,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 6.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.79*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.1688,
+          "ood_rmse": 0.9872,
+          "id_bias": 0.0024,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 6.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 1.181,
+            "skew": 0.302,
+            "het_r2": -0.0165,
+            "sp_corr": 0.1101,
+            "out_4mad": 0.0017
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N1_Gaussian_Homoscedastic_NULL",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 11.31,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1375,
+          "ood_rmse": 0.2218,
+          "id_bias": -0.0001,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0084,
+          "ood_rmse": 0.0084,
+          "id_bias": -0.0084,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0167,
+          "ood_rmse": 0.0167,
+          "id_bias": 0.0167,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0084,
+          "ood_rmse": 0.0084,
+          "id_bias": -0.0084,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": -0.137,
+            "skew": -0.028,
+            "het_r2": -0.0266,
+            "sp_corr": 0.0192,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N1_Gaussian_Homoscedastic_NULL",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 7.94,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1357,
+          "ood_rmse": 0.2298,
+          "id_bias": 0.003,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0217,
+          "ood_rmse": 0.0217,
+          "id_bias": -0.0217,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0392,
+          "ood_rmse": 0.0392,
+          "id_bias": -0.0392,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0217,
+          "ood_rmse": 0.0217,
+          "id_bias": -0.0217,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.276,
+            "skew": -0.035,
+            "het_r2": -0.0694,
+            "sp_corr": 0.089,
+            "out_4mad": 0.0008
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N1_Gaussian_Homoscedastic_NULL",
+      "base_regime": "N1_Gaussian_Homoscedastic",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 7.8,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1505,
+          "ood_rmse": 0.2581,
+          "id_bias": 0.0093,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0045,
+          "ood_rmse": 0.0045,
+          "id_bias": 0.0045,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0142,
+          "ood_rmse": 0.0142,
+          "id_bias": 0.0142,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0045,
+          "ood_rmse": 0.0045,
+          "id_bias": 0.0045,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": -0.077,
+            "skew": -0.071,
+            "het_r2": -0.0053,
+            "sp_corr": 0.0092,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 18.4,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.5779,
+          "ood_rmse": 3.3022,
+          "id_bias": -0.2183,
+          "id_cat_pct": 45.83,
+          "ood_cat_pct": 72.17,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 1.0575,
+          "ood_rmse": 1.3017,
+          "id_bias": -0.1069,
+          "id_cat_pct": 38.17,
+          "ood_cat_pct": 47.0,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 10,
+          "nodes": [
+            "(+0.81*x_0-0.59*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.2305,
+          "ood_rmse": 0.9065,
+          "id_bias": 0.0559,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 6.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.1272,
+          "ood_rmse": 0.4196,
+          "id_bias": 0.0481,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 2.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 9.297,
+            "skew": -0.29,
+            "het_r2": -0.0356,
+            "sp_corr": 0.0299,
+            "out_4mad": 0.0708
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.80*x_0-0.60*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 18.6,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.4508,
+          "ood_rmse": 3.4831,
+          "id_bias": -0.0765,
+          "id_cat_pct": 45.83,
+          "ood_cat_pct": 69.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.2851,
+          "ood_rmse": 0.5462,
+          "id_bias": -0.1308,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 4.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.81*x_0-0.58*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.1536,
+          "ood_rmse": 0.4254,
+          "id_bias": -0.0161,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 3.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.81*x_0-0.59*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.1533,
+          "ood_rmse": 0.4252,
+          "id_bias": -0.0161,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 3.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 9.342,
+            "skew": -0.177,
+            "het_r2": -0.0639,
+            "sp_corr": -0.0583,
+            "out_4mad": 0.0667
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.81*x_0-0.59*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 18.36,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.6969,
+          "ood_rmse": 3.3719,
+          "id_bias": 0.0157,
+          "id_cat_pct": 46.33,
+          "ood_cat_pct": 67.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 1.093,
+          "ood_rmse": 1.4553,
+          "id_bias": -0.0592,
+          "id_cat_pct": 34.67,
+          "ood_cat_pct": 50.83,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 10,
+          "nodes": [
+            "(+0.80*x_0-0.60*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.1056,
+          "ood_rmse": 0.4724,
+          "id_bias": 0.0074,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 3.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.79*x_0-0.61*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0992,
+          "ood_rmse": 0.4704,
+          "id_bias": 0.0079,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 3.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 8.818,
+            "skew": -0.054,
+            "het_r2": 0.0228,
+            "sp_corr": 0.0316,
+            "out_4mad": 0.0742
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.79*x_0-0.61*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers_NULL",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 7.29,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.4521,
+          "ood_rmse": 0.6686,
+          "id_bias": -0.2041,
+          "id_cat_pct": 4.33,
+          "ood_cat_pct": 12.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.1375,
+          "ood_rmse": 0.1375,
+          "id_bias": -0.1375,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.003,
+          "ood_rmse": 0.003,
+          "id_bias": -0.003,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.003,
+          "ood_rmse": 0.003,
+          "id_bias": -0.003,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 43.824,
+            "skew": -0.206,
+            "het_r2": -0.075,
+            "sp_corr": -0.017,
+            "out_4mad": 0.0808
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers_NULL",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 7.35,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.7725,
+          "ood_rmse": 1.3042,
+          "id_bias": 0.049,
+          "id_cat_pct": 15.83,
+          "ood_cat_pct": 35.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0136,
+          "ood_rmse": 0.0136,
+          "id_bias": -0.0136,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0264,
+          "ood_rmse": 0.0264,
+          "id_bias": 0.0264,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0264,
+          "ood_rmse": 0.0264,
+          "id_bias": 0.0264,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 11.266,
+            "skew": -0.165,
+            "het_r2": -0.007,
+            "sp_corr": 0.0194,
+            "out_4mad": 0.0733
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N2_HeavyTail_Outliers_NULL",
+      "base_regime": "N2_HeavyTail_Outliers",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 7.5,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.3563,
+          "ood_rmse": 0.5857,
+          "id_bias": -0.066,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 8.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0848,
+          "ood_rmse": 0.0848,
+          "id_bias": -0.0848,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0146,
+          "ood_rmse": 0.0146,
+          "id_bias": -0.0146,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0146,
+          "ood_rmse": 0.0146,
+          "id_bias": -0.0146,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 11.23,
+            "skew": -0.097,
+            "het_r2": -0.0664,
+            "sp_corr": 0.0264,
+            "out_4mad": 0.0892
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 18.33,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.6458,
+          "ood_rmse": 3.8117,
+          "id_bias": 0.2921,
+          "id_cat_pct": 47.33,
+          "ood_cat_pct": 71.5,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 1.0639,
+          "ood_rmse": 1.3431,
+          "id_bias": 0.0981,
+          "id_cat_pct": 21.83,
+          "ood_cat_pct": 39.67,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 10,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 1.0834,
+          "ood_rmse": 1.3519,
+          "id_bias": 0.0918,
+          "id_cat_pct": 29.67,
+          "ood_cat_pct": 46.67,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 10,
+          "nodes": [
+            "(+0.75*x_0-0.66*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.2783,
+          "ood_rmse": 0.8308,
+          "id_bias": 0.0424,
+          "id_cat_pct": 0.5,
+          "ood_cat_pct": 5.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 5.169,
+            "skew": -0.04,
+            "het_r2": 0.1872,
+            "sp_corr": 0.0563,
+            "out_4mad": 0.015
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 17.77,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.8071,
+          "ood_rmse": 3.812,
+          "id_bias": -0.1028,
+          "id_cat_pct": 55.17,
+          "ood_cat_pct": 72.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 1.1045,
+          "ood_rmse": 1.3287,
+          "id_bias": -0.1009,
+          "id_cat_pct": 42.5,
+          "ood_cat_pct": 53.5,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 10,
+          "nodes": [
+            "(+0.76*x_0-0.66*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 2.2047,
+          "ood_rmse": 4.735,
+          "id_bias": -0.0966,
+          "id_cat_pct": 60.5,
+          "ood_cat_pct": 76.5,
+          "n_nodes": 1,
+          "var_f1": 0.5714,
+          "active_vars": [
+            0,
+            1
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 7,
+          "nodes": [
+            "(+0.73*x_0-0.68*x_1)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.3203,
+          "ood_rmse": 0.9627,
+          "id_bias": -0.1294,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 6.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 3.836,
+            "skew": 0.048,
+            "het_r2": 0.1622,
+            "sp_corr": 0.1102,
+            "out_4mad": 0.0217
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 18.59,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.6302,
+          "ood_rmse": 3.3825,
+          "id_bias": 0.078,
+          "id_cat_pct": 48.5,
+          "ood_cat_pct": 72.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 1.0086,
+          "ood_rmse": 1.4263,
+          "id_bias": 0.1303,
+          "id_cat_pct": 24.33,
+          "ood_cat_pct": 40.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.75*x_0-0.66*x_1)",
+            "x_2*x_3",
+            "relu((x_4-0.00))"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.3868,
+          "ood_rmse": 0.6805,
+          "id_bias": 0.0438,
+          "id_cat_pct": 1.0,
+          "ood_cat_pct": 9.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.73*x_0-0.69*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.2333,
+          "ood_rmse": 0.502,
+          "id_bias": 0.0411,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 4.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 4.763,
+            "skew": -0.047,
+            "het_r2": 0.2477,
+            "sp_corr": 0.1226,
+            "out_4mad": 0.0142
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.64*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x_NULL",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 9.8,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.4578,
+          "ood_rmse": 0.7218,
+          "id_bias": -0.0558,
+          "id_cat_pct": 2.33,
+          "ood_cat_pct": 18.17,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0285,
+          "ood_rmse": 0.0285,
+          "id_bias": 0.0285,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0519,
+          "ood_rmse": 0.0519,
+          "id_bias": 0.0519,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0179,
+          "ood_rmse": 0.0179,
+          "id_bias": -0.0179,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 3.792,
+            "skew": 0.072,
+            "het_r2": 0.2815,
+            "sp_corr": 0.0358,
+            "out_4mad": 0.0358
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x_NULL",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 8.57,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.5068,
+          "ood_rmse": 0.8195,
+          "id_bias": 0.1576,
+          "id_cat_pct": 5.33,
+          "ood_cat_pct": 22.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0643,
+          "ood_rmse": 0.0643,
+          "id_bias": 0.0643,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0417,
+          "ood_rmse": 0.0417,
+          "id_bias": -0.0417,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0135,
+          "ood_rmse": 0.0135,
+          "id_bias": 0.0135,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 2.819,
+            "skew": -0.065,
+            "het_r2": 0.2515,
+            "sp_corr": 0.0626,
+            "out_4mad": 0.0242
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N3_Heteroscedastic_10x_NULL",
+      "base_regime": "N3_Heteroscedastic_10x",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 7.58,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.5456,
+          "ood_rmse": 0.8411,
+          "id_bias": 0.4311,
+          "id_cat_pct": 5.17,
+          "ood_cat_pct": 25.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.1625,
+          "ood_rmse": 0.1625,
+          "id_bias": 0.1625,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0689,
+          "ood_rmse": 0.0689,
+          "id_bias": 0.0689,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0738,
+          "ood_rmse": 0.0738,
+          "id_bias": 0.0738,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 3.674,
+            "skew": 0.131,
+            "het_r2": 0.284,
+            "sp_corr": 0.0457,
+            "out_4mad": 0.0325
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 19.71,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.8168,
+          "ood_rmse": 2.2049,
+          "id_bias": -0.0295,
+          "id_cat_pct": 13.33,
+          "ood_cat_pct": 49.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.111,
+          "ood_rmse": 0.3399,
+          "id_bias": -0.0008,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 3.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.4433,
+          "ood_rmse": 0.5983,
+          "id_bias": -0.4343,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 4.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.111,
+          "ood_rmse": 0.34,
+          "id_bias": -0.0008,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 3.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 2.432,
+            "skew": 1.403,
+            "het_r2": 0.0128,
+            "sp_corr": 0.1042,
+            "out_4mad": 0.0875
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 18.19,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.8798,
+          "ood_rmse": 2.2298,
+          "id_bias": 0.1963,
+          "id_cat_pct": 19.5,
+          "ood_cat_pct": 51.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.2128,
+          "ood_rmse": 0.83,
+          "id_bias": 0.0822,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 6.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.4416,
+          "ood_rmse": 0.6253,
+          "id_bias": -0.4333,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 4.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.2106,
+          "ood_rmse": 0.8285,
+          "id_bias": 0.0818,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 6.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 1.669,
+            "skew": 1.299,
+            "het_r2": 0.0302,
+            "sp_corr": 0.0838,
+            "out_4mad": 0.07
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 20.47,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.6767,
+          "ood_rmse": 2.4239,
+          "id_bias": 0.0903,
+          "id_cat_pct": 11.67,
+          "ood_cat_pct": 48.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0822,
+          "ood_rmse": 0.3745,
+          "id_bias": 0.0196,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 2.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.4412,
+          "ood_rmse": 0.6127,
+          "id_bias": -0.4359,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 3.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0831,
+          "ood_rmse": 0.375,
+          "id_bias": 0.0198,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 2.5,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 2.881,
+            "skew": 1.5,
+            "het_r2": 0.0237,
+            "sp_corr": 0.1322,
+            "out_4mad": 0.0758
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean_NULL",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 9.3,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.2329,
+          "ood_rmse": 0.3413,
+          "id_bias": -0.0184,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0386,
+          "ood_rmse": 0.0386,
+          "id_bias": 0.0386,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.4145,
+          "ood_rmse": 0.4145,
+          "id_bias": -0.4145,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0386,
+          "ood_rmse": 0.0386,
+          "id_bias": 0.0386,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 4.127,
+            "skew": 1.807,
+            "het_r2": -0.0546,
+            "sp_corr": -0.0198,
+            "out_4mad": 0.1083
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean_NULL",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 10.33,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1882,
+          "ood_rmse": 0.3256,
+          "id_bias": -0.0826,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.5,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0521,
+          "ood_rmse": 0.0521,
+          "id_bias": -0.0521,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.434,
+          "ood_rmse": 0.434,
+          "id_bias": -0.434,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0521,
+          "ood_rmse": 0.0521,
+          "id_bias": -0.0521,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 5.622,
+            "skew": 1.915,
+            "het_r2": -0.1258,
+            "sp_corr": -0.0026,
+            "out_4mad": 0.0908
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N4_Skewed_ZeroMean_NULL",
+      "base_regime": "N4_Skewed_ZeroMean",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 13.35,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.249,
+          "ood_rmse": 0.3718,
+          "id_bias": -0.0124,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0148,
+          "ood_rmse": 0.0148,
+          "id_bias": 0.0148,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.3924,
+          "ood_rmse": 0.3924,
+          "id_bias": -0.3924,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0148,
+          "ood_rmse": 0.0148,
+          "id_bias": 0.0148,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "skewed_mean_preserving",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 4.658,
+            "skew": 1.833,
+            "het_r2": -0.043,
+            "sp_corr": 0.0019,
+            "out_4mad": 0.1008
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 23.7,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.8097,
+          "ood_rmse": 2.1314,
+          "id_bias": 0.1209,
+          "id_cat_pct": 18.17,
+          "ood_cat_pct": 46.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.315,
+          "ood_rmse": 0.5398,
+          "id_bias": 0.1242,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 6.67,
+          "n_nodes": 4,
+          "var_f1": 0.9091,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 26,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)",
+            "(+0.96*x_4-0.21*x_3+0.20*x_5)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.3019,
+          "ood_rmse": 0.5166,
+          "id_bias": 0.1405,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 4.67,
+          "n_nodes": 4,
+          "var_f1": 0.9091,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 26,
+          "nodes": [
+            "(+0.79*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)",
+            "(+0.96*x_4+0.20*x_5-0.19*x_3)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.307,
+          "ood_rmse": 0.5295,
+          "id_bias": 0.1245,
+          "id_cat_pct": 0.5,
+          "ood_cat_pct": 6.17,
+          "n_nodes": 4,
+          "var_f1": 0.9091,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.039,
+            "skew": 0.046,
+            "het_r2": -0.0694,
+            "sp_corr": 0.4367,
+            "out_4mad": 0.0
+          },
+          "flops": 26,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)",
+            "(+0.96*x_4-0.20*x_3+0.18*x_5)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 19.61,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.687,
+          "ood_rmse": 2.1905,
+          "id_bias": -0.3128,
+          "id_cat_pct": 11.67,
+          "ood_cat_pct": 41.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.4957,
+          "ood_rmse": 1.0503,
+          "id_bias": -0.4622,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 8.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.491,
+          "ood_rmse": 0.6545,
+          "id_bias": -0.4798,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 4.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.64*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.4952,
+          "ood_rmse": 1.0498,
+          "id_bias": -0.4621,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 8.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": -0.593,
+            "skew": -0.104,
+            "het_r2": -0.0353,
+            "sp_corr": 0.3816,
+            "out_4mad": 0.0
+          },
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 19.15,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.7754,
+          "ood_rmse": 2.0593,
+          "id_bias": 0.0058,
+          "id_cat_pct": 15.0,
+          "ood_cat_pct": 43.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.5001,
+          "ood_rmse": 0.7681,
+          "id_bias": 0.2049,
+          "id_cat_pct": 3.83,
+          "ood_cat_pct": 13.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 20,
+          "nodes": [
+            "(+0.78*x_0-0.60*x_1-0.14*x_2)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.4986,
+          "ood_rmse": 0.7976,
+          "id_bias": 0.1409,
+          "id_cat_pct": 4.33,
+          "ood_cat_pct": 16.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 20,
+          "nodes": [
+            "(+0.78*x_0-0.61*x_1-0.15*x_2)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.4995,
+          "ood_rmse": 0.7659,
+          "id_bias": 0.2054,
+          "id_cat_pct": 3.83,
+          "ood_cat_pct": 14.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "active_vars": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.368,
+            "skew": 0.086,
+            "het_r2": 0.0866,
+            "sp_corr": 0.4531,
+            "out_4mad": 0.0008
+          },
+          "flops": 20,
+          "nodes": [
+            "(+0.78*x_0-0.61*x_1-0.14*x_2)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField_NULL",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 7.17,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.6807,
+          "ood_rmse": 0.8282,
+          "id_bias": 0.2988,
+          "id_cat_pct": 15.83,
+          "ood_cat_pct": 22.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.2633,
+          "ood_rmse": 0.2633,
+          "id_bias": 0.2633,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.2265,
+          "ood_rmse": 0.2265,
+          "id_bias": 0.2265,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.2633,
+          "ood_rmse": 0.2633,
+          "id_bias": 0.2633,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": -0.023,
+            "skew": -0.159,
+            "het_r2": -0.1673,
+            "sp_corr": 0.4926,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField_NULL",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 7.25,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.5438,
+          "ood_rmse": 0.7318,
+          "id_bias": 0.2295,
+          "id_cat_pct": 5.5,
+          "ood_cat_pct": 17.5,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.397,
+          "ood_rmse": 0.397,
+          "id_bias": 0.397,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.3437,
+          "ood_rmse": 0.3437,
+          "id_bias": 0.3437,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.397,
+          "ood_rmse": 0.397,
+          "id_bias": 0.397,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": -0.314,
+            "skew": 0.033,
+            "het_r2": 0.062,
+            "sp_corr": 0.4518,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N5_Correlated_RandomField_NULL",
+      "base_regime": "N5_Correlated_RandomField",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 7.44,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.6687,
+          "ood_rmse": 0.7733,
+          "id_bias": -0.1556,
+          "id_cat_pct": 12.33,
+          "ood_cat_pct": 17.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0712,
+          "ood_rmse": 0.0712,
+          "id_bias": -0.0712,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.093,
+          "ood_rmse": 0.093,
+          "id_bias": -0.093,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "student_t_robust",
+          "diag_correct": false,
+          "diag_stats": {
+            "kurt": 0.0,
+            "skew": 0.0,
+            "het_r2": 0.0,
+            "sp_corr": 0.0,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_NoisePrimitives": {
+          "id_rmse": 0.0712,
+          "ood_rmse": 0.0712,
+          "id_bias": -0.0712,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "active_vars": [],
+          "diagnosed_primitive": "correlated_field",
+          "diag_correct": true,
+          "diag_stats": {
+            "kurt": 0.195,
+            "skew": 0.108,
+            "het_r2": -0.1725,
+            "sp_corr": 0.4724,
+            "out_4mad": 0.0
+          },
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    }
+  ]
+}

@@ -46,6 +46,13 @@ from san.fhs.operators import (
     fhs_hessian_cross_covariance,
 )
 from san.fhs.graph import BidirectionalFHSResidual, DormantRecord, FHSGraph, FHSNode
+from san.fhs.noise_primitives import (
+    NoiseCharacterDiagnosis,
+    correlated_field_fhs_gate,
+    fit_crystal_readout_with_primitive,
+    median_of_means_fhs,
+    proper_nll_with_primitive,
+)
 
 
 def _gaussian_nll_bits(y: np.ndarray, pred: np.ndarray) -> float:
@@ -53,18 +60,33 @@ def _gaussian_nll_bits(y: np.ndarray, pred: np.ndarray) -> float:
     return 0.5 * float(len(y)) * math.log2(2.0 * math.pi * math.e * mse)
 
 
-def _orthogonalize_vec(v: np.ndarray, basis_cols: Optional[np.ndarray]) -> np.ndarray:
-    """Orthogonalize probe vector v against constant and existing graph columns."""
-    vc = v - float(np.mean(v))
+def _orthogonalize_vec(
+    v: np.ndarray,
+    basis_cols: Optional[np.ndarray],
+    probe_weights: Optional[np.ndarray] = None,
+) -> np.ndarray:
+    """Orthogonalize probe vector v against constant and existing graph columns in L^2(w)."""
+    n = len(v)
+    if probe_weights is None:
+        pw = np.full(n, 1.0 / max(float(n), 1.0), dtype=np.float64)
+    else:
+        pw = np.asarray(probe_weights, dtype=np.float64).ravel()
+        pw = np.maximum(pw, 0.0)
+        pw = pw / max(float(np.sum(pw)), 1e-15)
+    sqrt_pw = np.sqrt(pw)
+
+    vc = v - float(np.sum(pw * v))
+    vw = vc * sqrt_pw
     if basis_cols is not None and basis_cols.shape[1] > 0:
-        B = basis_cols - np.mean(basis_cols, axis=0, keepdims=True)
-        # QR orthogonalization
-        Q, _ = np.linalg.qr(B)
-        vc = vc - Q @ (Q.T @ vc)
-    norm = float(np.linalg.norm(vc)) / math.sqrt(max(float(len(vc)), 1.0))
+        B_means = pw @ basis_cols
+        Bw = (basis_cols - B_means[None, :]) * sqrt_pw[:, None]
+        Q, _ = np.linalg.qr(Bw)
+        vw = vw - Q @ (Q.T @ vw)
+    norm = float(np.linalg.norm(vw))
     if norm < 1e-10:
         return np.zeros_like(vc)
-    return vc / norm
+    # Return u such that sum(pw * u^2) = 1 and sum(pw * u * r) = dot(u * pw, r)
+    return (vw / norm) / np.maximum(sqrt_pw, 1e-12)
 
 
 def _score_candidate_fhs(
@@ -72,22 +94,22 @@ def _score_candidate_fhs(
     R_res: np.ndarray,
     existing_phi_probe: Optional[np.ndarray],
     replica_weights: Optional[np.ndarray] = None,
+    probe_weights: Optional[np.ndarray] = None,
 ) -> Tuple[float, float, float]:
     """Compute FHS reproducible cross-replica projection energy S2, noise N2, and SNR
-    for candidate feature `phi_probe (M,)` against residual replicas `R_res (R, M)`.
-
-    Let `u` be unit-norm centered probe vector orthogonalized against already-selected nodes.
-    Each replica's projection coefficient is `c_r = <u, r_r>_mu`.
-    Then:
-      S2(phi) = (c_bar^2 - sum_r w_r^2 c_r^2) / (1 - sum_r w_r^2)
-      N2(phi) = (sum_r w_r (c_r - c_bar)^2) / (1 - sum_r w_r^2)
-      SNR_ens = S2(phi) / (sum_r w_r^2 * N2(phi)).
-    """
-    u = _orthogonalize_vec(phi_probe, existing_phi_probe)
+    for candidate feature `phi_probe (M,)` against residual replicas `R_res (R, M)`
+    under optional precision probe metric `probe_weights`."""
+    u = _orthogonalize_vec(phi_probe, existing_phi_probe, probe_weights=probe_weights)
     if float(np.linalg.norm(u)) < 1e-9:
         return 0.0, 1e-12, 0.0
     R, M = R_res.shape
-    c = (R_res @ u) / float(M)  # (R,)
+    if probe_weights is None:
+        c = (R_res @ u) / float(M)  # (R,)
+    else:
+        pw = np.asarray(probe_weights, dtype=np.float64).ravel()
+        pw = np.maximum(pw, 0.0)
+        pw = pw / max(float(np.sum(pw)), 1e-15)
+        c = R_res @ (u * pw)
     if replica_weights is None:
         w = np.full(R, 1.0 / float(R), dtype=np.float64)
     else:
@@ -340,6 +362,7 @@ class FHSDirector:
         replica_weights: Optional[np.ndarray] = None,
         target_mode: str = "data",  # "data" | "distill_fhs"
         hidden_probes: Optional[Sequence[np.ndarray]] = None,
+        noise_diag: Optional[NoiseCharacterDiagnosis] = None,
     ) -> Tuple[FHSGraph, FHSDiscoveryReport]:
         """Run Functional Hypersphere Subtraction discovery and graph reconstruction.
 
@@ -356,6 +379,9 @@ class FHSDirector:
                   consensus `g_bar(X_disc)` (zero label access during reconstruction).
             hidden_probes: Optional list of `(M, d_r)` hidden activation matrices from two
                 heterogeneous parent models for Split-Probe CCA latent seeding.
+            noise_diag: Optional `NoiseCharacterDiagnosis` specifying the matched random-noise
+                primitive (precision weights, robust IRLS/MoM-FHS, correlated-field effective DOF,
+                or mean-preserving L2).
         """
         t0 = time.perf_counter()
         X_pr = np.asarray(X_probe, dtype=np.float64)
@@ -375,9 +401,36 @@ class FHSDirector:
             else np.asarray(replica_weights, dtype=np.float64) / float(np.sum(replica_weights))
         )
 
+        # Matched noise-primitive metric & helpers
+        prim = noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2"
+        var_mod = noise_diag.variance_model if noise_diag is not None else None
+        pw: Optional[np.ndarray] = None
+        if prim == "heteroscedastic_precision" and var_mod is not None:
+            pw = var_mod.precision_weights(X_pr)
+
+        def _fit_readout(g_obj: FHSGraph, x_fit: np.ndarray, y_f: np.ndarray) -> None:
+            if noise_diag is not None:
+                fit_crystal_readout_with_primitive(g_obj, x_fit, y_f, prim, var_model=var_mod)
+            else:
+                g_obj.fit_readout(x_fit, y_f)
+
+        def _eval_nll(y_true: np.ndarray, y_pred: np.ndarray, x_ev: np.ndarray) -> float:
+            return proper_nll_with_primitive(y_true, y_pred, x_ev, noise_diag)
+
         # Evaluate all parent models on probes
         G_probe = np.stack([_eval_predictor(m, X_pr) for m in models], axis=0)  # (R, M)
-        init_fhs = fhs_multi_replica(G_probe, replica_weights=w, center=True, alpha=self.alpha, seed=self.seed)
+        init_fhs = fhs_multi_replica(
+            G_probe, replica_weights=w, probe_weights=pw, center=True, alpha=self.alpha, seed=self.seed
+        )
+        init_signal_active = bool(init_fhs.signal_above_shell)
+        if prim == "student_t_robust":
+            mom_init = median_of_means_fhs(G_probe, alpha=self.alpha, seed=self.seed)
+            init_signal_active = bool(init_signal_active and mom_init["signal_above_shell"])
+        elif prim == "correlated_field" and noise_diag is not None:
+            cf_gate = correlated_field_fhs_gate(
+                G_probe, noise_diag.spatial_autocorr, replica_weights=w, alpha=self.alpha
+            )
+            init_signal_active = bool(cf_gate["signal_above_shell"])
 
         # Choose fit target for graph readout
         if target_mode == "distill_fhs":
@@ -387,18 +440,20 @@ class FHSDirector:
             y_fit = y_tr
 
         graph = FHSGraph(d_in=d)
-        graph.fit_readout(X_tr, y_fit)
+        _fit_readout(graph, X_tr, y_fit)
 
         round_history: List[Dict[str, Any]] = []
         meta_log: List[Dict[str, Any]] = []
 
         # Precompute parent replica input gradients ONCE on X_probe (reused across peeling rounds!)
         parent_grads = compute_replica_gradients(models, X_pr)  # (R, M, d)
-        init_grad_op = fhs_gradient_cross_covariance(parent_grads, replica_weights=w, alpha=self.alpha, max_rank=6)
+        init_grad_op = fhs_gradient_cross_covariance(
+            parent_grads, replica_weights=w, probe_weights=pw, alpha=self.alpha, max_rank=6
+        )
 
         # PURE NOISE SHORT-CIRCUIT (Theorem 4b safe!): short-circuit ONLY when BOTH scalar
         # FHS energy AND positive operator spectrum M_grad are inside the noise hypersphere!
-        if not init_fhs.signal_above_shell and init_grad_op.reproducible_dim == 0:
+        if not init_signal_active and init_grad_op.reproducible_dim == 0:
             report = FHSDiscoveryReport(
                 initial_fhs=init_fhs,
                 final_residual_fhs=init_fhs,
@@ -421,7 +476,7 @@ class FHSDirector:
                 cca_shared = cca_res.shared_functions_all
 
         # Track current untouched confirmation NLL in bits
-        curr_cf_nll = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+        curr_cf_nll = _eval_nll(y_va, graph.predict_crystal(X_va), X_va)
         curr_struct_bits = graph.structural_mdl_bits()
         curr_total_mdl = curr_cf_nll + curr_struct_bits
 
@@ -429,19 +484,28 @@ class FHSDirector:
         for r_step in range(1, self.max_rounds + 1):
             c_pred_pr = graph.predict_crystal(X_pr)
             R_res = G_probe - c_pred_pr[None, :]  # (R, M)
-            res_fhs = fhs_multi_replica(R_res, replica_weights=w, center=True, alpha=self.alpha, seed=self.seed + r_step)
+            res_fhs = fhs_multi_replica(
+                R_res, replica_weights=w, probe_weights=pw, center=True, alpha=self.alpha, seed=self.seed + r_step
+            )
 
             # Residual gradients: subtract current crystal graph gradient from every parent replica
             if graph.nodes:
                 c_grad = compute_model_gradients(graph.predict_crystal, X_pr, fd_eps=2e-3)  # (M, d)
                 res_grads = parent_grads - c_grad[None, :, :]
-                grad_op = fhs_gradient_cross_covariance(res_grads, replica_weights=w, alpha=self.alpha, max_rank=6)
+                grad_op = fhs_gradient_cross_covariance(
+                    res_grads, replica_weights=w, probe_weights=pw, alpha=self.alpha, max_rank=6
+                )
             else:
                 res_grads = parent_grads
                 grad_op = init_grad_op
 
+            res_active = bool(res_fhs.signal_above_shell)
+            if prim == "correlated_field" and noise_diag is not None:
+                res_active = bool(
+                    correlated_field_fhs_gate(R_res, noise_diag.spatial_autocorr, replica_weights=w, alpha=self.alpha)["signal_above_shell"]
+                )
             # Stop when BOTH scalar reproducible energy AND positive M_grad subspace drop inside noise shell
-            if not res_fhs.signal_above_shell and grad_op.reproducible_dim == 0 and r_step > 1:
+            if not res_active and grad_op.reproducible_dim == 0 and r_step > 1:
                 round_history.append({
                     "round": r_step,
                     "event": "noise_floor_reached",
@@ -660,7 +724,7 @@ class FHSDirector:
 
                 if not np.all(np.isfinite(phi_c)):
                     continue
-                s2, n2, snr = _score_candidate_fhs(phi_c, R_res, existing_phi_pr, replica_weights=w)
+                s2, n2, snr = _score_candidate_fhs(phi_c, R_res, existing_phi_pr, replica_weights=w, probe_weights=pw)
                 # For split-half rare conjunction proposals (when small-N replicas saw too few rare hits),
                 # evaluate split-half FHS cross-projection <phi, r_half1> * <phi, r_half2> on discovery data!
                 if cand.source == "autoseed_rare_splithalf" and r_disc_now is not None:
@@ -714,8 +778,8 @@ class FHSDirector:
             for rank_sc, s2, snr, cand, desc in top_cands:
                 # Trial graph with candidate appended
                 graph.nodes.append(cand)
-                graph.fit_readout(X_tr, y_fit)
-                trial_cf_nll = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+                _fit_readout(graph, X_tr, y_fit)
+                trial_cf_nll = _eval_nll(y_va, graph.predict_crystal(X_va), X_va)
                 trial_struct = graph.structural_mdl_bits()
                 gain_bits = (curr_cf_nll - trial_cf_nll) - max(0.0, trial_struct - curr_struct_bits) * 0.25
                 # Log descriptor -> realized confirmation gain for Recursive Meta-FHS training!
@@ -734,15 +798,15 @@ class FHSDirector:
                 graph.nodes.pop()
 
             # Restore current readout before decision
-            graph.fit_readout(X_tr, y_fit)
+            _fit_readout(graph, X_tr, y_fit)
 
             # Accept iff gain clears Kraft-MDL bar (calibrated for finite confirmation split)
             if best_cand_tuple is not None and best_gain_bits > max(self.min_kraft_margin_bits, 0.5 * kraft_bar):
                 _, s2_win, snr_win, win_node, _ = best_cand_tuple
                 graph.add_node(win_node)
                 graph.merge_equivalent_nodes(X_pr)
-                graph.fit_readout(X_tr, y_fit)
-                curr_cf_nll = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+                _fit_readout(graph, X_tr, y_fit)
+                curr_cf_nll = _eval_nll(y_va, graph.predict_crystal(X_va), X_va)
                 curr_struct_bits = graph.structural_mdl_bits()
                 curr_total_mdl = curr_cf_nll + curr_struct_bits
 
@@ -774,13 +838,15 @@ class FHSDirector:
                 break
 
         # ---- POST-PEELING GRAPH SIMPLIFICATION & MACRO INVENTION ----
-        self._simplify_and_prune(graph, X_tr, y_fit, X_va, y_va)
+        self._simplify_and_prune(graph, X_tr, y_fit, X_va, y_va, noise_diag=noise_diag)
         graph.invent_macros(min_uses=2)
 
         # Evaluate residual reproducibility after symbolic crystallization
         c_pred_pr_final = graph.predict_crystal(X_pr)
         R_res_final = G_probe - c_pred_pr_final[None, :]
-        final_res_fhs = fhs_multi_replica(R_res_final, replica_weights=w, center=True, alpha=self.alpha, seed=self.seed + 99)
+        final_res_fhs = fhs_multi_replica(
+            R_res_final, replica_weights=w, probe_weights=pw, center=True, alpha=self.alpha, seed=self.seed + 99
+        )
 
         # ---- OPTIONAL BIDIRECTIONAL NEURAL RESIDUAL (FOR DENSE / UNABSTRACTED STRUCTURE) ----
         has_neural = False
@@ -815,9 +881,9 @@ class FHSDirector:
                 )
 
                 # Gate neural residual strictly on untouched confirmation split X_va!
-                cf_nll_crystal = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+                cf_nll_crystal = _eval_nll(y_va, graph.predict_crystal(X_va), X_va)
                 C_va = graph.evaluate_nodes(X_va) if graph.nodes else np.zeros((len(X_va), 0), dtype=np.float64)
-                cf_nll_joint = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va) + nr.predict(X_va, C_va))
+                cf_nll_joint = _eval_nll(y_va, graph.predict_crystal(X_va) + nr.predict(X_va, C_va), X_va)
                 # Single-hypothesis Kraft bar + 3 bits safety margin (0% FP on exact symbolic/null worlds)
                 if (cf_nll_crystal - cf_nll_joint) > (kraft_selection_bits(1, 1, self.alpha) + 3.0):
                     graph.neural_residual = nr
@@ -833,11 +899,11 @@ class FHSDirector:
                             if j0 != xi:
                                 h_node = FHSNode(graph.next_node_id(), "mul", dims=(min(j0, xi), max(j0, xi)), source="neural_harvest")
                                 graph.nodes.append(h_node)
-                                graph.fit_readout(X_tr, y_fit)
-                                nll_h = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+                                _fit_readout(graph, X_tr, y_fit)
+                                nll_h = _eval_nll(y_va, graph.predict_crystal(X_va), X_va)
                                 if cf_nll_crystal - nll_h <= 8.0:
                                     graph.nodes.pop()
-                                    graph.fit_readout(X_tr, y_fit)
+                                    _fit_readout(graph, X_tr, y_fit)
                                 else:
                                     graph.edit_log.append({"move": "NEURAL_HARVEST_MIGRATE", "node": h_node.describe()})
 
@@ -863,22 +929,32 @@ class FHSDirector:
         y_fit: np.ndarray,
         X_va: np.ndarray,
         y_va: np.ndarray,
+        noise_diag: Optional[NoiseCharacterDiagnosis] = None,
     ) -> None:
         """Backward MDL pruning: reversibly demote any superseded node whose removal
         does not degrade untouched confirmation NLL beyond 2 bits."""
         if len(graph.nodes) <= 1:
             return
+        prim = noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2"
+        var_mod = noise_diag.variance_model if noise_diag is not None else None
+
+        def _fit(g_obj: FHSGraph) -> None:
+            if noise_diag is not None:
+                fit_crystal_readout_with_primitive(g_obj, X_tr, y_fit, prim, var_model=var_mod)
+            else:
+                g_obj.fit_readout(X_tr, y_fit)
+
         changed = True
         while changed and len(graph.nodes) > 1:
             changed = False
-            base_nll = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+            base_nll = proper_nll_with_primitive(y_va, graph.predict_crystal(X_va), X_va, noise_diag)
             for idx in range(len(graph.nodes) - 1, -1, -1):
                 node = graph.nodes[idx]
                 if any(node.node_id in other.children for other in graph.nodes):
                     continue
                 removed = graph.nodes.pop(idx)
-                graph.fit_readout(X_tr, y_fit)
-                new_nll = _gaussian_nll_bits(y_va, graph.predict_crystal(X_va))
+                _fit(graph)
+                new_nll = proper_nll_with_primitive(y_va, graph.predict_crystal(X_va), X_va, noise_diag)
                 if new_nll <= base_nll + 2.0:
                     graph.dormant.append(DormantRecord(node=removed, reason="backward_pruned", fhs_s2=removed.reproducibility_s2, round_stored=-1))
                     graph.edit_log.append({"move": "PRUNE_TO_DORMANT", "node": removed.describe()})
@@ -886,7 +962,7 @@ class FHSDirector:
                     break
                 else:
                     graph.nodes.insert(idx, removed)
-                    graph.fit_readout(X_tr, y_fit)
+                    _fit(graph)
 
 
 class FHSSpectralShrinkage:

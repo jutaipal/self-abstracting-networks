@@ -1,6 +1,6 @@
 # Functional Hypersphere Subtraction (`functional-hypersphere-subtraction`)
 
-> **Core module:** [`san/fhs/`](../../san/fhs/) (`13/13` unit tests in [`tests/test_fhs.py`](../../tests/test_fhs.py), zero-torch lazy import in `san/__init__.py`)
+> **Core module:** [`san/fhs/`](../../san/fhs/) (`17/17` unit tests in [`tests/test_fhs.py`](../../tests/test_fhs.py), zero-torch lazy import in `san/__init__.py`)
 > **Mathematical foundation & prior-art audit:** [`san/fhs/THEORY.md`](../../san/fhs/THEORY.md)
 > **Human-readable 4-page PDF brief (visually verified):** [`Functional_Hypersphere_Subtraction_Report.pdf`](Functional_Hypersphere_Subtraction_Report.pdf)
 > **Honest boundaries & 5-field future-model handoff:** [`OPEN_WALLS.md`](OPEN_WALLS.md)
@@ -11,7 +11,7 @@
 
 **Decisive Question:** *Does noise-corrected functional graph reconstruction provide value beyond simply averaging independent models?*
 
-**Empirical Verdict (450 matched-budget runs: 9 locked regimes × 10 arms × 5 seeds, plus 3 diagnostic & recursive studies):**
+**Empirical Verdict (450 matched-budget runs: 9 locked regimes × 10 arms × 5 seeds, plus 5 diagnostic, closed-loop & adaptive-noise studies):**
 - **Yes, decisively on structured, sparse, rare, interaction, collinear, cross-environment, and heterogeneous-architecture problems** — where **Functional Hypersphere Subtraction (FHS)** beats **BOTH** the matched-data 4-replica parent ensemble (`Ensemble_Disjoint`, **8/9 OOD wins**) **AND** the stronger 4×-data bootstrap ensemble (`Ensemble_FullData`, **6/9 OOD wins**), while cutting median inference compute by **2,787×** (`0–27 FLOPs` vs. `27k–44k FLOPs`), cutting OOD catastrophic errors dramatically, and exposing exact human-readable equations with **0.0 pure-noise false discoveries**.
 - **Honest Boundaries (No Universal Superiority Claimed):**
   1. **Same-environment reproducible confounders (`S2a`):** Same-distribution FHS cannot distinguish a spurious confounder shared across all training splits from causal signal (Theorem 4 Information Wall; OOD RMSE `1.770` vs. `0.048` when cross-environment replication is available in `S2b`).
@@ -38,7 +38,7 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
 
 ---
 
-## 3. Targeted Diagnostic & Recursive Studies (Exps 2–4)
+## 3. Targeted Diagnostic, Recursive, Closed-Loop & Adaptive-Noise Studies (Exps 2–6)
 
 1. **Exp 2 — Exact Factorial Noise Decomposition & Unequal Sample Sizes:**
    - 4 samples × 3 seeds (12 models): `Total = 4.3058 = Reproducible Signal (3.5256) + Sampling Var (0.5940) + Optimization Var (0.1862)` (exact identity residual = `0.0`).
@@ -50,6 +50,15 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
    - **Single-Model Wall (`S5`):** Subnetwork split (`N² = 0.298`) and last-layer influence split (`N² = 0.211`) recover ~15–25% of true disjoint-sample noise (`N² = 1.140–1.534`).
 3. **Exp 4 — Recursive Meta-FHS (Section 5):**
    - Applying FHS recursively to SAN's own candidate-scoring director across 12 source tasks (4 disjoint task subsets) zeroes spurious curriculum weights (`0/6` surviving rules on a matched permuted null) and cuts unseen held-out transfer RMSE at tight confirmation budget (`b=2`) from `0.3795` (Raw Meta-Ensemble) down to **`0.2159`** (matching optimal analytical FHS `0.2159`).
+4. **Exp 5 — Closed-Loop Iterative FHS on Noisy Data (`san/fhs/loop.py`, [`results/closed_loop_results.json`](results/closed_loop_results.json)):**
+   - Naive self-distillation degrades across rounds (F31 echo chamber), whereas cross-fitted residual peeling + Crystal→Neural feature injection (`IterativeFHSLoop`, $R=2$) drops OOD RMSE **16.9×** on masked 2+3-XOR (`3.551 → 0.210`, `F1: 0.57 → 1.00`, 13 FLOPs) and **3×** ID on masked 3-tier hierarchy, with **0 nodes / 0 FLOPs** on pure noise.
+5. **Exp 6 — Adaptive Random-Noise Primitives (`san/fhs/noise_primitives.py`, [`results/noise_primitives_results.json`](results/noise_primitives_results.json)):**
+   - Across 5 distinct zero-mean random noise characters + 5 matched pure-noise null controls (3 seeds = 30 runs), `IterativeFHSLoop(noise_primitive="auto")` achieves **30/30 (100%) autonomous diagnosis accuracy** (zero test peeking) and **0/15 false discoveries** on all 5 null controls:
+     - `N1_Gaussian_Homoscedastic`: ID RMSE `0.171` vs. `0.694` (`Ens_Naive_L2`), `F1 = 1.00`.
+     - `N2_HeavyTail_Outliers` (Student-$t$ + 6% $\pm 16\sigma$ spikes): ID RMSE **`0.127`** vs. `0.812` (`FHS_Euclidean_Fixed`) and `1.575` (`Ens_L2`); OOD catastrophic error drops `69.7% → 2.9%`.
+     - `N3_Heteroscedastic_10x` ($10\times$ variance swing on $x_5, x_6$): ID RMSE **`0.277`** vs. `1.059` (`FHS_Euclidean_Fixed`), `1.225` (`FHS_Always_Huber`), and `1.694` (`Ens_L2`); OOD catastrophic error drops `72.1% → 5.7%`, `F1 = 1.00`.
+     - `N4_Skewed_ZeroMean` ($90\%$ at $-0.45$, $10\%$ at $+4.05$): ID RMSE **`0.135`** (`|bias| = 0.034`) vs. `0.442` (`|bias| = 0.434`) for blind `FHS_Always_Huber` (and `0.035` vs. `0.414` on Null!).
+     - `N5_Correlated_RandomField` (independent smooth GP per split): ID RMSE **`0.434`** vs. `0.757` (`Ens_L2`), `0` FP on Null (`0.244` vs. `0.631` `Ens_L2`).
 
 ---
 
@@ -57,4 +66,6 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
 
 ```bash
 bash benchmarks/functional_hypersphere/replay.sh
+python benchmarks/functional_hypersphere/run_closed_loop_experiment.py
+python benchmarks/functional_hypersphere/run_noise_primitives_experiment.py
 ```

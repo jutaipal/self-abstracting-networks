@@ -115,15 +115,16 @@ class FHSGradientOperatorResult:
 def fhs_gradient_cross_covariance(
     grads: Any,
     replica_weights: Optional[Any] = None,
+    probe_weights: Optional[Any] = None,
     alpha: float = 0.05,
     max_rank: Optional[int] = None,
 ) -> FHSGradientOperatorResult:
     """Noise-subtracted cross-replica gradient Gram operator `M_grad`.
 
     Given `grads` of shape `(R, M, d)`:
-      M_grad = (1 / (1 - sum_r w_r^2)) * (J_bar^T J_bar / M - sum_r w_r^2 J_r^T J_r / M)
-             = sum_{r != s} w_r w_s (J_r^T J_s / M) / (1 - sum_r w_r^2)
-    Symmetrized as `0.5 * (M_grad + M_grad.T)`.
+      M_grad = (1 / (1 - sum_r w_r^2)) * (J_bar^T W J_bar - sum_r w_r^2 J_r^T W J_r)
+             = sum_{r != s} w_r w_s (J_r^T W J_s) / (1 - sum_r w_r^2)
+    Symmetrized as `0.5 * (M_grad + M_grad.T)`, where `W = diag(pw)` with `sum(pw) = 1`.
 
     Key property:
       Any coordinate or oblique direction carrying only replica-specific noise has
@@ -141,20 +142,31 @@ def fhs_gradient_cross_covariance(
         w = np.asarray(replica_weights, dtype=np.float64).ravel()
         w = w / max(float(np.sum(w)), 1e-15)
 
+    if probe_weights is None:
+        pw = np.full(M, 1.0 / float(M), dtype=np.float64)
+    else:
+        pw = np.asarray(probe_weights, dtype=np.float64).ravel()
+        if len(pw) != M:
+            raise ValueError(f"probe_weights length {len(pw)} != M={M}")
+        pw = np.maximum(pw, 0.0)
+        pw = pw / max(float(np.sum(pw)), 1e-15)
+    sqrt_pw = np.sqrt(pw)[:, None]
+
     sum_w2 = float(np.sum(w * w))
     denom = max(1.0 - sum_w2, 1e-15)
     r_eff = 1.0 / max(sum_w2, 1e-15)
 
     J_bar = np.tensordot(w, G, axes=([0], [0]))  # (M, d)
-    M_bar = (J_bar.T @ J_bar) / float(M)
+    J_bar_w = J_bar * sqrt_pw
+    M_bar = J_bar_w.T @ J_bar_w
 
     M_diag_sum = np.zeros((d, d), dtype=np.float64)
     M_noise = np.zeros((d, d), dtype=np.float64)
     for r in range(R):
-        Jr = G[r]
-        M_diag_sum += (w[r] ** 2) * ((Jr.T @ Jr) / float(M))
-        Dr = Jr - J_bar
-        M_noise += w[r] * ((Dr.T @ Dr) / float(M))
+        Jr_w = G[r] * sqrt_pw
+        M_diag_sum += (w[r] ** 2) * (Jr_w.T @ Jr_w)
+        Dr_w = (G[r] - J_bar) * sqrt_pw
+        M_noise += w[r] * (Dr_w.T @ Dr_w)
 
     M_grad = (M_bar - M_diag_sum) / denom
     M_grad = 0.5 * (M_grad + M_grad.T)
