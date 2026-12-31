@@ -74,10 +74,8 @@ def _feature_depth(spec: FeatureSpec) -> int:
 def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dict[str, Any]] = None) -> float:
     if kind == "linear":
         return 4.0
-    if kind in ("square", "abs", "threshold", "log_pos", "inv_pos", "sin", "cos"):
+    if kind in ("square", "abs", "threshold", "hinge_pos", "log_pos", "inv_pos", "sin", "cos"):
         return 6.0
-    if kind == "hinge_pos":
-        return 7.0
     if kind in (
         "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
         "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod",
@@ -140,10 +138,23 @@ def make_feature_spec(
         sb = _default_struct_bits(kind, idx_t, p) if struct_bits is None else float(struct_bits)
         return FeatureSpec(feature_id=fid, kind=kind, indices=idx_t, params=p, struct_bits=sb, origin=origin)
     idx_t = tuple(idx_list)
+    if kind == "hinge_pos":
+        knot_val = float(p.get("knot", p.get("threshold", 0.0)))
+        if not math.isfinite(knot_val):
+            raise ValueError(f"hinge_pos knot must be finite, got {knot_val!r}")
+        p["knot"] = knot_val
+    elif kind == "threshold":
+        thr_val = float(p.get("threshold", p.get("knot", 0.0)))
+        if not math.isfinite(thr_val):
+            raise ValueError(f"threshold value must be finite, got {thr_val!r}")
+        p["threshold"] = thr_val
     if feature_id is None:
-        if kind in ("threshold", "hinge_pos"):
-            thr = round(float(p.get("threshold", 0.0)), 3)
-            fid = f"{kind}_{idx_t[0]}_{thr}"
+        if kind == "threshold":
+            thr = round(float(p["threshold"]), 3)
+            fid = f"threshold_{idx_t[0]}_{thr}"
+        elif kind == "hinge_pos":
+            kr = round(float(p["knot"]), 4)
+            fid = f"hinge_pos_{idx_t[0]}_{kr}"
         else:
             fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
     else:
@@ -169,11 +180,11 @@ def eval_feature_spec(
     elif k == "abs":
         out = np.abs(X2[:, idx[0]])
     elif k == "threshold":
-        thr = float(spec.params.get("threshold", 0.0))
+        thr = float(spec.params.get("threshold", spec.params.get("knot", 0.0)))
         out = (X2[:, idx[0]] > thr).astype(np.float64)
     elif k == "hinge_pos":
-        thr = float(spec.params.get("threshold", 0.0))
-        out = np.maximum(0.0, X2[:, idx[0]] - thr)
+        knot = float(spec.params.get("knot", spec.params.get("threshold", 0.0)))
+        out = np.maximum(0.0, X2[:, idx[0]] - knot)
     elif k == "log_pos":
         fl = max(float(spec.params.get("floor", 1e-6)), 1e-12)
         out = np.log(np.maximum(X2[:, idx[0]], fl))
@@ -283,13 +294,24 @@ def _gaussian_profile_nll_bits(y: np.ndarray, mu: np.ndarray) -> float:
 
 
 def _sigmoid_clip(z: np.ndarray) -> np.ndarray:
-    p = 1.0 / (1.0 + np.exp(-np.clip(z, -24.0, 24.0)))
+    p = 1.0 / (1.0 + np.exp(-np.clip(np.asarray(z, dtype=np.float64), -35.0, 35.0)))
     return np.clip(p, 1e-6, 1.0 - 1e-6)
 
 
 def _bernoulli_nll_bits(y: np.ndarray, p: np.ndarray) -> float:
-    pc = np.clip(p, 1e-6, 1.0 - 1e-6)
+    pc = np.clip(np.asarray(p, dtype=np.float64), 1e-6, 1.0 - 1e-6)
     return float(-np.sum(y * np.log2(pc) + (1.0 - y) * np.log2(1.0 - pc)))
+
+
+def _detect_binary_01_targets(y_train: np.ndarray, y_val: np.ndarray) -> bool:
+    y_all = np.concatenate([y_train, y_val])
+    if len(y_all) == 0:
+        return False
+    uniq = np.unique(y_all)
+    return bool(
+        1 <= len(uniq) <= 2
+        and all((abs(float(u)) <= 1e-12 or abs(float(u) - 1.0) <= 1e-12) for u in uniq)
+    )
 
 
 class SANSession:
@@ -320,6 +342,7 @@ class SANSession:
         initial_features: Optional[Sequence[Any]] = None,
         cat_threshold: float = 1.5,
         consult_every: int = 1,
+        task: str = "auto",
         session_id: Optional[str] = None,
         seed: int = 42,
     ) -> None:
@@ -333,6 +356,14 @@ class SANSession:
             raise ValueError("X_val and y_val must have identical length")
         if self.X_train.shape[1] != self.X_val.shape[1]:
             raise ValueError("X_train and X_val must have the same number of features")
+
+        task_str = str(task).lower()
+        if task_str not in ("auto", "regression", "binary"):
+            raise ValueError(f"Unsupported task={task!r}; expected 'auto', 'regression', or 'binary'")
+        if task_str == "auto":
+            self.task: str = "binary" if _detect_binary_01_targets(self.y_train, self.y_val) else "regression"
+        else:
+            self.task = task_str
 
         self.n_features = int(self.X_train.shape[1])
         self.session_id = str(session_id or f"san_sess_{uuid.uuid4().hex[:10]}")
@@ -449,10 +480,6 @@ class SANSession:
         self.revision_history: RevisionHistory = RevisionHistory()
         self._checkpoints: Dict[str, Dict[str, Any]] = {}
         self._rejected_ids: set = set()
-        _uniq_y = np.unique(np.concatenate([self.y_train, self.y_val]))
-        self._is_binary_target: bool = bool(
-            len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
-        )
         if target_chart not in ("raw", "log"):
             raise ValueError(f"target_chart must be 'raw' or 'log', got {target_chart!r}")
         if target_chart == "log":
@@ -489,6 +516,10 @@ class SANSession:
         self._refit_model()
         self.checkpoint("init")
 
+    @property
+    def _is_binary_target(self) -> bool:
+        return self.task == "binary"
+
     # ------------------------------------------------------------------
     # Internal modeling & evaluation helpers (strictly train/val isolated)
     # ------------------------------------------------------------------
@@ -510,6 +541,11 @@ class SANSession:
         r_n = r_c / r_sd
         # 1. Marginal correlation score
         marg = np.abs((Z.T @ r_n) / n)
+        # 1b. Univariate even-symmetry (x_j^2) score: ensures even-symmetric coordinates enter pool for d > max_coords!
+        Z2 = Z ** 2
+        Z2c = Z2 - np.mean(Z2, axis=0, keepdims=True)
+        z2_sd = np.maximum(np.std(Z2c, axis=0, keepdims=True), 1e-8)
+        sq_corr = np.abs(((Z2c / z2_sd).T @ r_n) / n)
         # 2. 2nd-moment Stein/Hessian Frobenius row norm: captures zero-marginal 2-way interactions!
         H = (Z.T @ (r_n[:, None] * Z)) / n
         np.fill_diagonal(H, 0.0)
@@ -525,7 +561,7 @@ class SANSession:
         v_neg = ((~pos_m).T @ r2) / n_neg
         cond_var_asym = np.abs(v_pos - v_neg)
         # Combine scores symmetrically across all d coordinates (0 column-index bias!)
-        score = marg + 2.0 * hess_row + 0.5 * cond_var_asym
+        score = marg + sq_corr + 2.0 * hess_row + 0.5 * cond_var_asym
         # Strictly deterministic tie-free top-K (returns sorted indices; downstream screens are order-invariant)
         top_idx = np.argsort(score, kind="mergesort")[::-1][:max_coords]
         return np.sort(top_idx.astype(np.int64))
@@ -635,104 +671,104 @@ class SANSession:
                                 "corr": round(float(corrs[b_loc]), 6),
                             })
 
-            # Screen symmetric pairwise `abs_diff(x_i, x_j)` = |x_i - x_j| (BUG-002 fix)
-            if m <= 48:
-                want_comp_pairs = self._rich_flag_active("enable_composition")
-                want_periodic_pairs = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
-                in_log_chart = (self.target_chart == "log")
-                for a_loc in range(m - 1):
-                    ci_a = int(cols_p[a_loc])
-                    diff_mat = Xp[:, a_loc : a_loc + 1] - Xp[:, a_loc + 1 :]  # (n, m - a_loc - 1)
-                    pair_ops: List[Tuple[str, np.ndarray, bool, bool]] = [
-                        ("abs_diff", np.abs(diff_mat), True, False),
-                    ]
-                    if want_comp_pairs and not in_log_chart:
-                        pair_ops.append(("sq_diff", diff_mat ** 2, True, False))
-                    if want_periodic_pairs and self._train_is_continuous[ci_a]:
-                        pair_ops.append(("cos_diff", np.cos(diff_mat), True, True))
-                        pair_ops.append(("sin_diff", np.sin(diff_mat), True, True))
-                    for op_name, M_op, need_unit_match, need_cont in pair_ops:
-                        Dc = M_op - np.mean(M_op, axis=0, keepdims=True)
-                        d_norm = np.linalg.norm(Dc, axis=0)
-                        valid = d_norm > 1e-8
-                        if not np.any(valid):
+            # Screen symmetric pairwise `abs_diff(x_i, x_j)` = |x_i - x_j| across ALL m columns!
+            # Chunked row-by-row over a_loc keeps peak RAM O(n * m) (~15 MB at n=20k, m=96) with zero m<=48 cap.
+            want_comp_pairs = self._rich_flag_active("enable_composition")
+            want_periodic_pairs = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+            in_log_chart = (self.target_chart == "log")
+            for a_loc in range(m - 1):
+                ci_a = int(cols_p[a_loc])
+                diff_mat = Xp[:, a_loc : a_loc + 1] - Xp[:, a_loc + 1 :]  # (n, m - a_loc - 1)
+                pair_ops: List[Tuple[str, np.ndarray, bool, bool]] = [
+                    ("abs_diff", np.abs(diff_mat), True, False),
+                ]
+                if m <= 48 and want_comp_pairs and not in_log_chart:
+                    pair_ops.append(("sq_diff", diff_mat ** 2, True, False))
+                if m <= 48 and want_periodic_pairs and self._train_is_continuous[ci_a]:
+                    pair_ops.append(("cos_diff", np.cos(diff_mat), True, True))
+                    pair_ops.append(("sin_diff", np.sin(diff_mat), True, True))
+                for op_name, M_op, need_unit_match, need_cont in pair_ops:
+                    Dc = M_op - np.mean(M_op, axis=0, keepdims=True)
+                    d_norm = np.linalg.norm(Dc, axis=0)
+                    valid = d_norm > 1e-8
+                    if not np.any(valid):
+                        continue
+                    corrs = np.zeros(m - a_loc - 1, dtype=np.float64)
+                    corrs[valid] = np.abs((r_unit @ Dc[:, valid]) / d_norm[valid])
+                    hits = np.flatnonzero(corrs >= pair_corr_floor)
+                    for off in hits:
+                        b_loc = a_loc + 1 + int(off)
+                        ci, cj = ci_a, int(cols_p[b_loc])
+                        if need_cont and not (self._train_is_continuous[ci] and self._train_is_continuous[cj]):
                             continue
-                        corrs = np.zeros(m - a_loc - 1, dtype=np.float64)
-                        corrs[valid] = np.abs((r_unit @ Dc[:, valid]) / d_norm[valid])
-                        hits = np.flatnonzero(corrs >= pair_corr_floor)
-                        for off in hits:
-                            b_loc = a_loc + 1 + int(off)
-                            ci, cj = ci_a, int(cols_p[b_loc])
-                            if need_cont and not (self._train_is_continuous[ci] and self._train_is_continuous[cj]):
+                        if need_unit_match and self.feature_units is not None:
+                            ui, uj = self.feature_units[ci], self.feature_units[cj]
+                            if ui is None or uj is None or ui != uj:
                                 continue
-                            if need_unit_match and self.feature_units is not None:
-                                ui, uj = self.feature_units[ci], self.feature_units[cj]
-                                if ui is None or uj is None or ui != uj:
-                                    continue
-                            i_c, j_c = (ci, cj) if (ci < cj or op_name == "sin_diff") else (cj, ci)
+                        i_c, j_c = (ci, cj) if (ci < cj or op_name == "sin_diff") else (cj, ci)
+                        pairs_out.append({
+                            "i": i_c,
+                            "j": j_c,
+                            "kind": op_name,
+                            "score": round(float(corrs[off]) * 5.0, 6),
+                            "corr": round(float(corrs[off]), 6),
+                        })
+            if m <= 48 and want_periodic_pairs:
+                cont_mask = np.array([self._train_is_continuous[int(c)] for c in cols_p], dtype=bool)
+                if int(np.sum(cont_mask)) >= 2:
+                    Xp_c = Xp[:, cont_mask]
+                    cols_c = cols_p[cont_mask]
+                    mc = len(cols_c)
+                    iu_c, ju_c = np.triu_indices(mc, k=1)
+                    for M_tr, k_tr in ((np.cos(Xp_c), "cos_prod"), (np.sin(Xp_c), "sin_prod")):
+                        P = M_tr[:, iu_c] * M_tr[:, ju_c]
+                        Pc = P - np.mean(P, axis=0, keepdims=True)
+                        pn = np.linalg.norm(Pc, axis=0)
+                        valid = pn > 1e-8
+                        corrs = np.zeros(len(iu_c), dtype=np.float64)
+                        corrs[valid] = np.abs((r_unit @ Pc[:, valid]) / pn[valid])
+                        hits = np.flatnonzero(corrs >= pair_corr_floor)
+                        order_h = hits[np.argsort(corrs[hits])[::-1][:max_pairs]]
+                        for h_idx in order_h:
+                            ci, cj = int(cols_c[iu_c[h_idx]]), int(cols_c[ju_c[h_idx]])
+                            i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
                             pairs_out.append({
                                 "i": i_c,
                                 "j": j_c,
-                                "kind": op_name,
-                                "score": round(float(corrs[off]) * 5.0, 6),
-                                "corr": round(float(corrs[off]), 6),
+                                "kind": k_tr,
+                                "score": round(float(corrs[h_idx]) * 5.0, 6),
+                                "corr": round(float(corrs[h_idx]), 6),
                             })
-                if want_periodic_pairs:
-                    cont_mask = np.array([self._train_is_continuous[int(c)] for c in cols_p], dtype=bool)
-                    if int(np.sum(cont_mask)) >= 2:
-                        Xp_c = Xp[:, cont_mask]
-                        cols_c = cols_p[cont_mask]
-                        mc = len(cols_c)
-                        iu_c, ju_c = np.triu_indices(mc, k=1)
-                        for M_tr, k_tr in ((np.cos(Xp_c), "cos_prod"), (np.sin(Xp_c), "sin_prod")):
-                            P = M_tr[:, iu_c] * M_tr[:, ju_c]
-                            Pc = P - np.mean(P, axis=0, keepdims=True)
-                            pn = np.linalg.norm(Pc, axis=0)
-                            valid = pn > 1e-8
-                            corrs = np.zeros(len(iu_c), dtype=np.float64)
-                            corrs[valid] = np.abs((r_unit @ Pc[:, valid]) / pn[valid])
-                            hits = np.flatnonzero(corrs >= pair_corr_floor)
-                            order_h = hits[np.argsort(corrs[hits])[::-1][:max_pairs]]
-                            for h_idx in order_h:
-                                ci, cj = int(cols_c[iu_c[h_idx]]), int(cols_c[ju_c[h_idx]])
-                                i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
-                                pairs_out.append({
-                                    "i": i_c,
-                                    "j": j_c,
-                                    "kind": k_tr,
-                                    "score": round(float(corrs[h_idx]) * 5.0, 6),
-                                    "corr": round(float(corrs[h_idx]), 6),
-                                })
-                if want_comp_pairs and not in_log_chart:
-                    # Ordered ratios x_i / x_j for strictly positive continuous denominator columns x_j
-                    for b_loc in range(m):
-                        cj = int(cols_p[b_loc])
-                        fl_j = self._train_pos_floors[cj]
-                        if fl_j is None or not self._train_is_continuous[cj]:
+            if m <= 48 and want_comp_pairs and not in_log_chart:
+                # Ordered ratios x_i / x_j for strictly positive continuous denominator columns x_j
+                for b_loc in range(m):
+                    cj = int(cols_p[b_loc])
+                    fl_j = self._train_pos_floors[cj]
+                    if fl_j is None or not self._train_is_continuous[cj]:
+                        continue
+                    inv_col = 1.0 / np.maximum(Xp[:, b_loc], fl_j)
+                    R_mat = Xp * inv_col[:, None]  # (n, m)
+                    Rc = R_mat - np.mean(R_mat, axis=0, keepdims=True)
+                    rn = np.linalg.norm(Rc, axis=0)
+                    valid = rn > 1e-8
+                    valid[b_loc] = False
+                    if not np.any(valid):
+                        continue
+                    corrs = np.zeros(m, dtype=np.float64)
+                    corrs[valid] = np.abs((r_unit @ Rc[:, valid]) / rn[valid])
+                    hits = np.flatnonzero(corrs >= pair_corr_floor)
+                    for a_loc in hits:
+                        ci = int(cols_p[a_loc])
+                        if not self._train_is_continuous[ci]:
                             continue
-                        inv_col = 1.0 / np.maximum(Xp[:, b_loc], fl_j)
-                        R_mat = Xp * inv_col[:, None]  # (n, m)
-                        Rc = R_mat - np.mean(R_mat, axis=0, keepdims=True)
-                        rn = np.linalg.norm(Rc, axis=0)
-                        valid = rn > 1e-8
-                        valid[b_loc] = False
-                        if not np.any(valid):
-                            continue
-                        corrs = np.zeros(m, dtype=np.float64)
-                        corrs[valid] = np.abs((r_unit @ Rc[:, valid]) / rn[valid])
-                        hits = np.flatnonzero(corrs >= pair_corr_floor)
-                        for a_loc in hits:
-                            ci = int(cols_p[a_loc])
-                            if not self._train_is_continuous[ci]:
-                                continue
-                            pairs_out.append({
-                                "i": ci,
-                                "j": cj,
-                                "kind": "ratio_pos",
-                                "floor": fl_j,
-                                "score": round(float(corrs[a_loc]) * 5.0, 6),
-                                "corr": round(float(corrs[a_loc]), 6),
-                            })
+                        pairs_out.append({
+                            "i": ci,
+                            "j": cj,
+                            "kind": "ratio_pos",
+                            "floor": fl_j,
+                            "score": round(float(corrs[a_loc]) * 5.0, 6),
+                            "corr": round(float(corrs[a_loc]), 6),
+                        })
 
             # Also score correlated-pair orthogonal differences directly!
             for p_info in self._correlated_pairs_cache:
@@ -846,41 +882,60 @@ class SANSession:
         features: Sequence[FeatureSpec],
         ridge_alpha: Optional[float] = None,
     ) -> Tuple[np.ndarray, float, float, np.ndarray]:
-        """Pure-NumPy L2-regularized Newton-Raphson logistic readout for binary `{0, 1}` targets (BUG-001 fix)."""
-        lam = max(1e-3, float(self.strategy.get("ridge_alpha", 1e-2) if ridge_alpha is None else ridge_alpha))
+        """Pure-NumPy L2-regularized damped Newton-Raphson logistic readout with backtracking
+        line search for binary `{0, 1}` targets (BUG-001 fix; never penalizes intercept)."""
+        lam = max(1e-6, float(self.strategy.get("ridge_alpha", 1e-2) if ridge_alpha is None else ridge_alpha))
         A = self._build_design(self.X_train, features)
         n, p = A.shape
         y = self.y_train
         coef = np.zeros(p, dtype=np.float64)
-        p_bar = float(np.clip(np.mean(y), 1e-3, 1.0 - 1e-3))
+        p_bar = float(np.clip(np.mean(y), 1e-4, 1.0 - 1e-4))
         coef[-1] = math.log(p_bar / (1.0 - p_bar))
         reg = lam * np.eye(p, dtype=np.float64)
         reg[-1, -1] = 0.0  # never penalize intercept
 
-        H = reg + 1e-4 * np.eye(p, dtype=np.float64)
-        for _ in range(20):
-            z = A @ coef
-            prob = _sigmoid_clip(z)
-            wt = np.maximum(prob * (1.0 - prob), 1e-5)
+        def _obj(b_vec: np.ndarray) -> float:
+            eta = np.clip(A @ b_vec, -35.0, 35.0)
+            ll = float(np.sum(np.maximum(eta, 0.0) + np.log1p(np.exp(-np.abs(eta))) - y * eta))
+            pen = 0.5 * lam * float(np.dot(b_vec[:-1], b_vec[:-1])) if p > 1 else 0.0
+            return ll + pen
+
+        cur_obj = _obj(coef)
+        H = reg + 1e-6 * np.eye(p, dtype=np.float64)
+        for _ in range(25):
+            eta = np.clip(A @ coef, -35.0, 35.0)
+            prob = 1.0 / (1.0 + np.exp(-eta))
+            wt = np.maximum(prob * (1.0 - prob), 1e-6)
             grad = A.T @ (prob - y) + reg @ coef
-            H = (A.T * wt[None, :]) @ A + reg + 1e-6 * np.eye(p, dtype=np.float64)
+            H = (A.T * wt[None, :]) @ A + reg + 1e-8 * np.eye(p, dtype=np.float64)
             try:
-                step = np.linalg.solve(H, grad)
+                step_dir = np.linalg.solve(H, grad)
             except np.linalg.LinAlgError:
-                step = np.linalg.lstsq(H, grad, rcond=None)[0]
-            # Damped update for numerical stability under near-separation
-            step_norm = float(np.linalg.norm(step))
-            if step_norm > 5.0:
-                step = step * (5.0 / step_norm)
-            coef -= step
-            if step_norm < 1e-6:
+                step_dir = np.linalg.lstsq(H, grad, rcond=None)[0]
+            if float(np.max(np.abs(step_dir))) < 1e-7:
                 break
+            alpha_ls = 1.0
+            accepted_ls = False
+            for _ls in range(10):
+                cand = coef - alpha_ls * step_dir
+                cand_obj = _obj(cand)
+                if cand_obj <= cur_obj + 1e-12:
+                    coef = cand
+                    cur_obj = cand_obj
+                    accepted_ls = True
+                    break
+                alpha_ls *= 0.5
+            if not accepted_ls:
+                break
+
         prob_f = _sigmoid_clip(A @ coef)
-        brier_std = math.sqrt(max(float(np.mean((y - prob_f) ** 2)), 1e-6))
+        brier_std = math.sqrt(max(float(np.mean((y - prob_f) ** 2)), 1e-8))
+        wt_fin = np.maximum(prob_f * (1.0 - prob_f), 1e-6)
+        H_fin = (A.T * wt_fin[None, :]) @ A + reg + 1e-8 * np.eye(p, dtype=np.float64)
         try:
-            cov_inv = np.linalg.inv(H + 1e-6 * np.eye(p, dtype=np.float64))
+            cov_inv = np.linalg.inv(H_fin + 1e-9 * np.eye(p, dtype=np.float64))
         except np.linalg.LinAlgError:
-            cov_inv = np.linalg.pinv(H)
+            cov_inv = np.linalg.pinv(H_fin)
         return coef[:-1], float(coef[-1]), brier_std, cov_inv
 
     def _rich_flag_active(self, key: str) -> bool:
@@ -990,11 +1045,18 @@ class SANSession:
         raw = A @ coef
         if self._is_binary_target:
             probs = _sigmoid_clip(raw)
-            aleat = np.maximum(probs * (1.0 - probs), 1e-6)
+            aleat = probs * (1.0 - probs)
+            logit_v = np.maximum(0.0, np.einsum("ij,jk,ik->i", A, cov_inv, A))
+            param_v = (aleat ** 2) * logit_v
+            tot_std = np.sqrt(np.maximum(aleat + param_v, 1e-12))
             return Prediction(
                 mean=probs,
                 probs=probs,
-                uncertainty=UncertaintyEstimate(total_std=np.sqrt(aleat), aleatoric_var=aleat),
+                uncertainty=UncertaintyEstimate(
+                    total_std=tot_std,
+                    aleatoric_var=aleat,
+                    parameter_var=param_v,
+                ),
             )
         if self.target_chart == "log":
             z_hat = raw
@@ -1284,7 +1346,10 @@ class SANSession:
         """
         pred_sc = self.predict(self.X_val[self._val_screen_idx])
         y_sc = self.y_val[self._val_screen_idx]
-        f45_sc = evaluate_predictor_f45(self, self.X_val[self._val_screen_idx], y_sc, cat_threshold=self.cat_threshold)
+        f45_sc = evaluate_predictor_f45(
+            self, self.X_val[self._val_screen_idx], y_sc,
+            cat_threshold=self.cat_threshold, task=self.task,
+        )
         splits = self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
@@ -1591,6 +1656,182 @@ class SANSession:
         }
 
 
+    def _screen_univariate_nonlinear_equivariant(
+        self,
+        r_tr: np.ndarray,
+        *,
+        seen_ids: set,
+        univar_corr_floor: float = 0.08,
+        max_per_kind: int = 6,
+    ) -> List[Tuple[float, FeatureSpec]]:
+        """Strictly permutation-equivariant univariate nonlinear screen across ALL `d` columns:
+          - `square(x_j)` = `x_j^2` (even-symmetry & quadratic discovery, independent of linear corr!)
+          - `abs(x_j)`    = `|x_j|` (asymptotic piecewise-linear symmetry, skipped on constant-sign cols)
+          - `hinge_pos(x_j, knot)` = `max(0, x_j - knot)` over strictly train-only quantile knots (+ 0.0)
+        Uses MARS linear-first hierarchy and exact partial-correlation orthogonalization against active
+        linear columns so knot ranking reflects true 2-term slope-break gain without tail-knot norm bias.
+        """
+        n_full, d = self.X_train.shape
+        if n_full < 10 or d == 0:
+            return []
+        if n_full > 20_000:
+            scr_idx = np.linspace(0, n_full - 1, 20_000, dtype=np.int64)
+            X_scr = self.X_train[scr_idx]
+            r_scr = r_tr[scr_idx]
+        else:
+            X_scr = self.X_train
+            r_scr = r_tr
+
+        n = len(X_scr)
+        r_c = r_scr - float(np.mean(r_scr))
+        r_norm = float(np.linalg.norm(r_c)) + 1e-8
+        r_unit = r_c / r_norm
+
+        active_lin_cols = {
+            sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
+        }
+        X_c = X_scr - np.mean(X_scr, axis=0, keepdims=True)
+        x_norms = np.linalg.norm(X_c, axis=0)
+        X_unit = np.divide(X_c, np.maximum(x_norms, 1e-8)[None, :])
+
+        hits: List[Tuple[float, FeatureSpec]] = []
+
+        # 1. Univariate `square` across all d columns (skipped inside target_chart='log' per BUG-005!)
+        if self.target_chart != "log":
+            Sq = X_scr ** 2
+            Sqc = Sq - np.mean(Sq, axis=0, keepdims=True)
+            if active_lin_cols:
+                for j_act in active_lin_cols:
+                    if x_norms[j_act] > 1e-8:
+                        Sqc[:, j_act] = Sqc[:, j_act] - X_unit[:, j_act] * float(np.dot(X_unit[:, j_act], Sqc[:, j_act]))
+            sq_norm = np.linalg.norm(Sqc, axis=0)
+            valid_sq = sq_norm > 1e-8
+            corrs_sq = np.zeros(d, dtype=np.float64)
+            corrs_sq[valid_sq] = np.abs((r_unit @ Sqc[:, valid_sq]) / sq_norm[valid_sq])
+            sq_idx = np.flatnonzero(corrs_sq >= univar_corr_floor)
+            if len(sq_idx) > 0:
+                sq_order = sq_idx[np.argsort(corrs_sq[sq_idx])[::-1]]
+                added_sq = 0
+                for j in sq_order:
+                    sp = make_feature_spec("square", [int(j)], origin="autonomous")
+                    if sp.feature_id in seen_ids or sp.feature_id in self._rejected_ids:
+                        continue
+                    hits.append((round(float(corrs_sq[j]), 6), sp))
+                    added_sq += 1
+                    if added_sq >= max_per_kind:
+                        break
+
+        # 2. Univariate `abs` across all sign-crossing columns (skip constant-sign cols where |x| == +-x)
+        col_min = np.min(X_scr, axis=0)
+        col_max = np.max(X_scr, axis=0)
+        sign_crossing = (col_min < -1e-8) & (col_max > 1e-8)
+        if np.any(sign_crossing):
+            Ab = np.abs(X_scr)
+            Abc = Ab - np.mean(Ab, axis=0, keepdims=True)
+            if active_lin_cols:
+                for j_act in active_lin_cols:
+                    if sign_crossing[j_act] and x_norms[j_act] > 1e-8:
+                        Abc[:, j_act] = Abc[:, j_act] - X_unit[:, j_act] * float(np.dot(X_unit[:, j_act], Abc[:, j_act]))
+            ab_norm = np.linalg.norm(Abc, axis=0)
+            valid_ab = sign_crossing & (ab_norm > 1e-8)
+            corrs_ab = np.zeros(d, dtype=np.float64)
+            corrs_ab[valid_ab] = np.abs((r_unit @ Abc[:, valid_ab]) / ab_norm[valid_ab])
+            ab_idx = np.flatnonzero(corrs_ab >= univar_corr_floor)
+            if len(ab_idx) > 0:
+                ab_order = ab_idx[np.argsort(corrs_ab[ab_idx])[::-1]]
+                added_ab = 0
+                for j in ab_order:
+                    sp = make_feature_spec("abs", [int(j)], origin="autonomous")
+                    if sp.feature_id in seen_ids or sp.feature_id in self._rejected_ids:
+                        continue
+                    hits.append((round(float(corrs_ab[j]), 6), sp))
+                    added_ab += 1
+                    if added_ab >= max_per_kind:
+                        break
+
+        # 3. Univariate continuous 1D `hinge_pos(x_j, t)` = max(0, x_j - t) over train-only quantile knots
+        q_grid = (0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95)
+        min_side = max(5, int(round(0.03 * n)))
+        hinge_hits: List[Tuple[float, FeatureSpec]] = []
+        for j in range(d):
+            col_j = X_scr[:, j]
+            if float(col_max[j] - col_min[j]) <= 1e-8:
+                continue
+            if j not in active_lin_cols and self.stall_streak == 0:
+                lin_corr_j = abs(float(np.dot(X_unit[:, j], r_unit))) if x_norms[j] > 1e-8 else 0.0
+                if lin_corr_j >= 0.25:
+                    continue
+            qs = np.quantile(col_j, q_grid)
+            knot_vals = [round(float(kv), 4) for kv in qs]
+            if float(qs[0]) < 0.0 < float(qs[-1]):
+                knot_vals.append(0.0)
+            uniq_knots = sorted(set(knot_vals))
+            if not uniq_knots:
+                continue
+            K_arr = np.asarray(uniq_knots, dtype=np.float64)
+            H_mat = np.maximum(0.0, col_j[:, None] - K_arr[None, :])
+            n_pos = np.sum(H_mat > 0.0, axis=0)
+            valid_k = (n_pos >= min_side) & ((n - n_pos) >= min_side)
+            if not np.any(valid_k):
+                continue
+            Hc = H_mat - np.mean(H_mat, axis=0, keepdims=True)
+            if j in active_lin_cols and x_norms[j] > 1e-8:
+                xj_u = X_unit[:, j]
+                Hc = Hc - xj_u[:, None] * (xj_u @ Hc)[None, :]
+            h_norm = np.linalg.norm(Hc, axis=0)
+            valid_k = valid_k & (h_norm > 1e-8)
+            if not np.any(valid_k):
+                continue
+            corrs_h = np.zeros(len(uniq_knots), dtype=np.float64)
+            corrs_h[valid_k] = np.abs((r_unit @ Hc[:, valid_k]) / h_norm[valid_k])
+            k_ord = np.argsort(corrs_h)[::-1]
+            for ki in k_ord:
+                c_val = float(corrs_h[ki])
+                if c_val < univar_corr_floor:
+                    break
+                sp = make_feature_spec("hinge_pos", [j], params={"knot": float(uniq_knots[ki])}, origin="autonomous")
+                if sp.feature_id in seen_ids or sp.feature_id in self._rejected_ids:
+                    continue
+                hinge_hits.append((round(c_val, 6), sp))
+                break  # best untested knot per column
+        hinge_hits.sort(key=lambda t: t[0], reverse=True)
+        hits.extend(hinge_hits[:max_per_kind])
+
+
+        # 4. Opt-in Log Lens (`log_pos`, `inv_pos`) and Periodic (`sin`, `cos`) univariate primitives
+        want_log_uni = self._rich_flag_active("enable_log_lens") or (self.target_chart == "log")
+        want_per_uni = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+        if want_log_uni or want_per_uni:
+            rich_hits: List[Tuple[float, FeatureSpec]] = []
+            for j in range(d):
+                xj = X_scr[:, j]
+                if float(col_max[j] - col_min[j]) <= 1e-8 or not self._train_is_continuous[j]:
+                    continue
+                r_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = []
+                if want_log_uni and self._train_pos_floors[j] is not None:
+                    fl_j = self._train_pos_floors[j]
+                    r_ops.append(("log_pos", np.log(np.maximum(xj, fl_j)), {"floor": fl_j}))
+                    if self.target_chart != "log":
+                        r_ops.append(("inv_pos", 1.0 / np.maximum(xj, fl_j), {"floor": fl_j}))
+                if want_per_uni:
+                    r_ops.append(("sin", np.sin(xj), None))
+                    r_ops.append(("cos", np.cos(xj), None))
+                for kind_u, vec_u, p_u in r_ops:
+                    vc = vec_u - float(np.mean(vec_u))
+                    vn = float(np.linalg.norm(vc))
+                    if vn > 1e-8:
+                        sc_u = abs(float(np.dot(vc, r_unit) / vn))
+                        if sc_u >= univar_corr_floor:
+                            sb_u = 4.0 if (kind_u == "log_pos" and self.target_chart == "log") else None
+                            sp = make_feature_spec(kind_u, [j], params=p_u, origin="autonomous", struct_bits=sb_u)
+                            if sp.feature_id not in seen_ids and sp.feature_id not in self._rejected_ids:
+                                rich_hits.append((round(sc_u, 6), sp))
+            rich_hits.sort(key=lambda t: t[0], reverse=True)
+            hits.extend(rich_hits[: max_per_kind * 2])
+
+        hits.sort(key=lambda t: (t[0], t[1].kind), reverse=True)
+        return hits
+
     def _generate_autonomous_candidates(self) -> List[FeatureSpec]:
         active_ids = {sp.feature_id for sp in self.active_features}
         cands: List[FeatureSpec] = []
@@ -1618,75 +1859,30 @@ class SANSession:
             sc = abs(float(np.dot(col, r_c) / ((np.linalg.norm(col) + 1e-8) * r_n)))
             lin_scores.append((round(sc, 6), j))
         lin_scores.sort(key=lambda t: t[0], reverse=True)
-        n_lin_budget = min(self.n_features, max_c if (order == 1 and warp < 2) else max(4, max_c // 2))
-        lin_sb = 6.0 if self.target_chart == "log" else 4.0
-        for _sc, j in lin_scores[:n_lin_budget]:
-            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=lin_sb))
 
-        # 2b. Univariate nonlinear screen: `square`, `abs`, continuous `hinge_pos`, plus
-        #     optional `log_pos`/`inv_pos` (Log Lens) and `sin`/`cos` (Periodic) when enabled!
-        active_linear_cols = {
-            sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
-        }
-        want_log_uni = self._rich_flag_active("enable_log_lens") or (self.target_chart == "log")
-        want_per_uni = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
-        uni_nl_scores: List[Tuple[float, str, int, Optional[Dict[str, Any]]]] = []
-        uni_floor = float(self.strategy.get("univariate_nl_corr_floor", 0.08))
-        for j in range(self.n_features):
-            xj = self.X_train[:, j]
-            if float(np.std(xj)) <= 1e-8:
-                continue
-            # Log-chart stability theorem: inside target_chart='log' (y_hat = exp(z_hat)),
-            # prohibit super-exponential `square` (exp(x^2) explodes OOD!); prefer exact power laws `log_pos`!
-            uni_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = [
-                ("abs", np.abs(xj), None),
-            ]
-            if self.target_chart != "log":
-                uni_ops.insert(0, ("square", xj ** 2, None))
-            if want_log_uni and self._train_pos_floors[j] is not None and self._train_is_continuous[j]:
-                fl_j = self._train_pos_floors[j]
-                uni_ops.append(("log_pos", np.log(np.maximum(xj, fl_j)), {"floor": fl_j}))
-                if self.target_chart != "log":
-                    uni_ops.append(("inv_pos", 1.0 / np.maximum(xj, fl_j), {"floor": fl_j}))
-            if want_per_uni and self._train_is_continuous[j]:
-                uni_ops.append(("sin", np.sin(xj), None))
-                uni_ops.append(("cos", np.cos(xj), None))
-            for kind_u, vec_u, p_u in uni_ops:
-                vc = vec_u - float(np.mean(vec_u))
-                vn = float(np.linalg.norm(vc))
-                if vn > 1e-8:
-                    sc_u = abs(float(np.dot(vc, r_c) / (vn * r_n)))
-                    if sc_u >= uni_floor:
-                        uni_nl_scores.append((round(sc_u, 6), kind_u, j, p_u))
-            # Marginality principle: only propose 1D slope-break `hinge_pos(j, knot)` AFTER
-            # `linear(j)` is already active, so a hinge refines slope rather than replacing
-            # the global linear trend and flat-lining on left-tail OOD extrapolation!
-            if j in active_linear_cols:
-                for knot in self._train_hinge_knots[j]:
-                    hv = np.maximum(0.0, xj - knot)
-                    hc = hv - float(np.mean(hv))
-                    hn = float(np.linalg.norm(hc))
-                    if hn > 1e-8:
-                        sc_h = abs(float(np.dot(hc, r_c) / (hn * r_n)))
-                        if sc_h >= uni_floor:
-                            uni_nl_scores.append((round(sc_h, 6), "hinge_pos", j, {"threshold": knot}))
-        uni_nl_scores.sort(key=lambda t: t[0], reverse=True)
-        n_uni_budget = max(6, max_c // 3) if (want_log_uni or want_per_uni) else max(4, max_c // 4)
-        for _sc, kind_u, j, params_u in uni_nl_scores[:n_uni_budget]:
-            sb_u = 4.0 if (kind_u == "log_pos" and self.target_chart == "log") else None
-            _add(make_feature_spec(kind_u, [j], params=params_u, origin="autonomous", struct_bits=sb_u))
+        # 2b. Permutation-equivariant univariate nonlinear screen: square, abs, continuous hinge_pos,
+        #     plus opt-in log_pos/inv_pos (Log Lens) and sin/cos (Periodic) when enabled!
+        p_floor_a = float(self.strategy.get("pair_corr_floor", 0.10))
+        uni_floor = float(self.strategy.get("univariate_nl_corr_floor", min(0.08, p_floor_a)))
+        univar_hits = self._screen_univariate_nonlinear_equivariant(
+            r_tr,
+            seen_ids=seen,
+            univar_corr_floor=uni_floor,
+            max_per_kind=max(4, max_c // 4),
+        )
 
         # 2c. 1-Step Declarative Composition over ALREADY-ACCEPTED features (bounded depth <= 2!)
+        comp_cands: List[FeatureSpec] = []
         if self._rich_flag_active("enable_composition") and self.active_features:
             comp_cands = self._screen_active_compositions(r_c, r_n, corr_floor=uni_floor)
-            for sp_c in comp_cands[: max(6, max_c // 3)]:
-                _add(sp_c)
 
         # 3 & 4. Permutation-equivariant pairwise & 3-way (zero-marginal!) screens across ALL d columns!
-        want_pairs = (order >= 2 or warp >= 2)
+        #        Auto-escalate to pairwise screening on stall when no external adviser is attached.
+        want_pairs = (order >= 2 or warp >= 2 or (self.adviser is None and self.stall_streak >= 1))
         want_triples = (order >= 3 or warp >= 6)
+        eq_pairs: List[Dict[str, Any]] = []
+        eq_triples: List[Dict[str, Any]] = []
         if want_pairs or want_triples:
-            p_floor_a = float(self.strategy.get("pair_corr_floor", 0.10))
             eq_pairs, eq_triples = self._screen_interactions_equivariant(
                 r_tr,
                 include_pairs=want_pairs,
@@ -1697,14 +1893,46 @@ class SANSession:
                 pair_corr_floor=p_floor_a,
                 triple_corr_floor=0.16,
             )
-            for item in eq_pairs:
-                k_name = str(item["kind"])
-                if k_name in ("pair_and", "corr_diff", "xor2") and (order < 2 and warp < 2):
-                    continue
-                p_item = {"floor": item["floor"]} if "floor" in item else None
-                _add(make_feature_spec(k_name, [item["i"], item["j"]], params=p_item, origin="autonomous"))
-            for item in eq_triples:
-                _add(make_feature_spec("xor3", [item["i"], item["j"], item["k"]], origin="autonomous"))
+
+        # Balanced slot allocation so linear features never starve univariate nonlinear, composition, or pairwise candidates!
+        lin_sb = 6.0 if self.target_chart == "log" else 4.0
+        has_pairs = bool(eq_pairs or eq_triples)
+        has_univar = bool(univar_hits or comp_cands)
+        if has_pairs and has_univar:
+            n_lin_budget = min(self.n_features, max(4, max_c // 3))
+            n_uni_budget = max(6, max_c // 3)
+        elif has_pairs:
+            n_lin_budget = min(self.n_features, max(4, max_c // 2))
+            n_uni_budget = 0
+        elif has_univar:
+            n_lin_budget = min(self.n_features, max(4, max_c // 2))
+            n_uni_budget = max(6, max_c // 2)
+        else:
+            n_lin_budget = min(self.n_features, max_c)
+            n_uni_budget = 0
+
+        for _sc, j in lin_scores[:n_lin_budget]:
+            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=lin_sb))
+        for _sc, sp in univar_hits[:n_uni_budget]:
+            _add(sp)
+        for sp_c in comp_cands[: max(6, max_c // 3)]:
+            _add(sp_c)
+        for item in eq_pairs:
+            p_item = {"floor": item["floor"]} if "floor" in item else None
+            _add(make_feature_spec(str(item["kind"]), [item["i"], item["j"]], params=p_item, origin="autonomous"))
+        for item in eq_triples:
+            _add(make_feature_spec("xor3", [item["i"], item["j"], item["k"]], origin="autonomous"))
+
+        # Top up any unused capacity with leftover ranked linear & univariate candidates
+        if len(cands) < max_c:
+            for _sc, j in lin_scores[n_lin_budget:]:
+                if len(cands) >= max_c:
+                    break
+                _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=lin_sb))
+            for _sc, sp in univar_hits[n_uni_budget:]:
+                if len(cands) >= max_c:
+                    break
+                _add(sp)
 
         return cands[:max_c]
 
@@ -1957,7 +2185,7 @@ class SANSession:
                             status=self.status,
                             val_metrics=evaluate_predictor_f45(
                                 self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
-                                cat_threshold=self.cat_threshold,
+                                cat_threshold=self.cat_threshold, task=self.task,
                             ),
                             val_screen_mdl_bits=splits_now["val_screen_mdl_bits"],
                             val_confirm_mdl_bits=splits_now["val_confirm_mdl_bits"],
@@ -2051,7 +2279,7 @@ class SANSession:
                             status=self.status,
                             val_metrics=evaluate_predictor_f45(
                                 self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
-                                cat_threshold=self.cat_threshold,
+                                cat_threshold=self.cat_threshold, task=self.task,
                             ),
                             val_screen_mdl_bits=splits_rb["val_screen_mdl_bits"],
                             val_confirm_mdl_bits=splits_rb["val_confirm_mdl_bits"],
@@ -2263,7 +2491,7 @@ class SANSession:
             status=self.status,
             val_metrics=evaluate_predictor_f45(
                 self, self.X_val[self._val_screen_idx], self.y_val[self._val_screen_idx],
-                cat_threshold=self.cat_threshold,
+                cat_threshold=self.cat_threshold, task=self.task,
             ),
             val_screen_mdl_bits=cur_splits["val_screen_mdl_bits"],
             val_confirm_mdl_bits=cur_splits["val_confirm_mdl_bits"],
@@ -2481,6 +2709,7 @@ class SANSession:
         return {
             "schema_version": SESSION_SCHEMA_VERSION,
             "session_id": self.session_id,
+            "task": self.task,
             "seed": self.seed,
             "rng_state": self.rng.bit_generator.state,
             "n_features": self.n_features,
@@ -2533,6 +2762,8 @@ class SANSession:
         self.rng.bit_generator.state = copy.deepcopy(st["rng_state"])
         self._val_screen_idx = np.asarray(st["val_screen_idx"], dtype=np.int64)
         self._val_confirm_idx = np.asarray(st["val_confirm_idx"], dtype=np.int64)
+        if "task" in st:
+            self.task = str(st["task"])
         if "feature_names" in st:
             self.feature_names = [str(nm) for nm in st["feature_names"]]
         if "feature_units" in st:
@@ -2672,6 +2903,7 @@ class SANSession:
             val_confirm_frac=float(st["val_confirm_frac"]),
             cat_threshold=float(st["cat_threshold"]),
             consult_every=int(st["consult_every"]),
+            task=str(st.get("task", "auto")),
             session_id=str(st["session_id"]),
             seed=int(st["seed"]),
         )

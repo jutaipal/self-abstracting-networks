@@ -395,6 +395,18 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                     return False, f"action[{idx}] compose op {c_op!r} not in VALID_COMPOSE_OPS"
                 if not isinstance(c_children, list) or not (1 <= len(c_children) <= 2):
                     return False, f"action[{idx}] compose requires 1 or 2 child specs"
+            if kind in ("threshold", "hinge_pos"):
+                f_params = act.params.get("params")
+                if f_params is not None:
+                    if not isinstance(f_params, dict):
+                        return False, f"action[{idx}] kind={kind!r} params must be a dict"
+                    for p_key in ("knot", "threshold"):
+                        if p_key in f_params:
+                            val_num = f_params[p_key]
+                            if isinstance(val_num, bool) or not isinstance(val_num, (int, float)):
+                                return False, f"action[{idx}] {kind} {p_key!r} must be a finite number"
+                            if not (float("-inf") < float(val_num) < float("inf")):
+                                return False, f"action[{idx}] {kind} {p_key!r} must be finite"
 
     return True, "ok"
 
