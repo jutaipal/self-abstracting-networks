@@ -1,0 +1,16 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'CycleWitnessGeneralization.witness_persists_without_junction_split' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.unmerged_cycle_blocks_every_refinement' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.safe_merge_preserves_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitnessGeneralization.comp_graph_fiber_obstruction' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.fiber_witness_forces_split' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.z2_odd_cycle_no_scalar_potential' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.disconnected_component_arbitrary_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CycleWitnessGeneralization.single_bridge_bounds_disagreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CycleWitnessGeneralization.red_plenty_joint_quadratic' depends on axioms: [propext, Quot.sound]
+'CycleWitnessGeneralization.red_plenty_destructive_interference' does not depend on any axioms
+'CycleWitnessGeneralization.red_plenty_constructive_synergy' does not depend on any axioms
