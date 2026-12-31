@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+results/protein_stability_v050/*.parquet
+results/protein_stability_v050/*.npz

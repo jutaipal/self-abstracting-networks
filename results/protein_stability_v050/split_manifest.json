@@ -1,0 +1,3109 @@
+{
+  "created_seconds": 18.89,
+  "dataset_sha256_prefixes": {
+    "megascale_train0.parquet": "d12e8a865e52fc9a",
+    "megascale_val0.parquet": "2fb0c40731275cc1",
+    "megascale_test0.parquet": "143813ce81bfefb7",
+    "mgnify_dmsv4_splits.csv": "f0e146fab1e2fd32",
+    "domainome/Extended_data_Table_2_fitness_scores_normalized_domainranks.txt": "d51e28772201eb05"
+  },
+  "original_megascale_leakage_audit": {
+    "test0_vs_train0": {
+      "max_global_blosum62_id": 0.6081,
+      "max_local_blosum62_score": 232.0,
+      "n_wt_over_30pct_global": 19,
+      "n_shared_WT_cluster": 4
+    },
+    "val0_vs_train0": {
+      "max_global_blosum62_id": 0.814,
+      "max_local_blosum62_score": 192.0,
+      "n_wt_over_30pct_global": 27,
+      "n_shared_WT_cluster": 4
+    },
+    "test0_vs_val0": {
+      "max_global_blosum62_id": 0.5556,
+      "max_local_blosum62_score": 182.0,
+      "n_wt_over_30pct_global": 14,
+      "n_shared_WT_cluster": 3
+    }
+  },
+  "strict_split_summary": {
+    "train": {
+      "n_mutations": 141703,
+      "n_proteins": 160,
+      "n_superfamilies": 31,
+      "n_natural_proteins": 65,
+      "n_denovo_proteins": 95,
+      "ddG_mean": -0.7754,
+      "ddG_std": 1.0316,
+      "stabilizing_frac_gt05": 0.0444,
+      "destabilizing_frac_lt_m2": 0.1285
+    },
+    "val_screen": {
+      "n_mutations": 41267,
+      "n_proteins": 45,
+      "n_superfamilies": 19,
+      "n_natural_proteins": 45,
+      "n_denovo_proteins": 0,
+      "ddG_mean": -0.6476,
+      "ddG_std": 0.9187,
+      "stabilizing_frac_gt05": 0.0423,
+      "destabilizing_frac_lt_m2": 0.0965
+    },
+    "val_confirm": {
+      "n_mutations": 41043,
+      "n_proteins": 43,
+      "n_superfamilies": 19,
+      "n_natural_proteins": 29,
+      "n_denovo_proteins": 14,
+      "ddG_mean": -0.6732,
+      "ddG_std": 0.9367,
+      "stabilizing_frac_gt05": 0.0388,
+      "destabilizing_frac_lt_m2": 0.1018
+    },
+    "test_locked": {
+      "n_mutations": 47218,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "n_natural_proteins": 50,
+      "n_denovo_proteins": 0,
+      "ddG_mean": -0.7205,
+      "ddG_std": 1.0212,
+      "stabilizing_frac_gt05": 0.0427,
+      "destabilizing_frac_lt_m2": 0.1244
+    }
+  },
+  "strict_cross_split_audit": {
+    "train_vs_val_screen": {
+      "max_global_blosum62_id": 0.2885,
+      "max_global_score": 36.5,
+      "max_local_score": 54.5,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    },
+    "train_vs_val_confirm": {
+      "max_global_blosum62_id": 0.3913,
+      "max_global_score": 36.5,
+      "max_local_score": 62.0,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    },
+    "train_vs_test_locked": {
+      "max_global_blosum62_id": 0.3488,
+      "max_global_score": 43.5,
+      "max_local_score": 62.0,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    },
+    "val_screen_vs_val_confirm": {
+      "max_global_blosum62_id": 0.3077,
+      "max_global_score": 33.5,
+      "max_local_score": 47.5,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    },
+    "val_screen_vs_test_locked": {
+      "max_global_blosum62_id": 0.2545,
+      "max_global_score": 30.0,
+      "max_local_score": 48.5,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    },
+    "val_confirm_vs_test_locked": {
+      "max_global_blosum62_id": 0.3269,
+      "max_global_score": 27.5,
+      "max_local_score": 50.5,
+      "shared_wt_clusters": 0,
+      "shared_superfamilies": 0,
+      "homology_edges": 0
+    }
+  },
+  "n_unified_superfamilies": 94,
+  "wt_metadata": {
+    "1A32.pdb": {
+      "wt_seq": "SPEVQIAILTEQINNLNEHLRVHKKDHHSRRGLLKMVGKRRRLLAYLRNKDVARYREIVEKLG",
+      "length": 63,
+      "wt_cluster": "201",
+      "orig_split": "train0",
+      "n_muts": 1195,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_023"
+    },
+    "1AOY.pdb": {
+      "wt_seq": "QEELVKAFKALLKEEKFSSQGEIVAALQEQGFDNINQSKVSRMLTKFGAVRTRNAKMEMVYCLPAELGV",
+      "length": 69,
+      "wt_cluster": "95",
+      "orig_split": "test0",
+      "n_muts": 1287,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_024"
+    },
+    "1E0L.pdb": {
+      "wt_seq": "GATAVSEWTEYKTADGKTYYYNNRTLESTWEKPQELK",
+      "length": 37,
+      "wt_cluster": "169",
+      "orig_split": "train0",
+      "n_muts": 618,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "1E6H.pdb": {
+      "wt_seq": "DETGKELVLVLYDYQEKSPREVTIKKGDILTLLNSTNKDWWKIEVNDRQGFVPAAYLKKLD",
+      "length": 61,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1087,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1ENH.pdb": {
+      "wt_seq": "AFSSEQLARLKREFNENRYLTERRRQQLSSELGLNEAQIKIWFQNKRA",
+      "length": 48,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 902,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "1F0M.pdb": {
+      "wt_seq": "SFNTVDEWLEAIKMGQYKESFANAGFTSFDVVSQMMMEDILRVGVTLAGHQKKILNSIQVMRAQMN",
+      "length": 66,
+      "wt_cluster": "7",
+      "orig_split": "val0",
+      "n_muts": 1238,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_025"
+    },
+    "1GJS.pdb": {
+      "wt_seq": "NSLAEAKVLANRELDKYGVSDYYKNLINNAKTVEGVKALIDEILA",
+      "length": 45,
+      "wt_cluster": "168",
+      "orig_split": "train0",
+      "n_muts": 812,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "1GL5.pdb": {
+      "wt_seq": "SEIVVAMYDFQATEAHDLRLERGQEYIILEKNDLHWWRARDKYGSEGYIPSNYVTGKK",
+      "length": 58,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1072,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1GYZ.pdb": {
+      "wt_seq": "WIARINAAVRAYGLNYSTFINGLKKAGIELDRKILADMAVRDPQAFEQVVNKVKEALQV",
+      "length": 59,
+      "wt_cluster": "100",
+      "orig_split": "train0",
+      "n_muts": 1121,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_026"
+    },
+    "1H8K.pdb": {
+      "wt_seq": "KELVLVLYDYQEKSPREVTVKKGDILTLLNSTNKDWWKVEVDDRQGFIPAAYLKKL",
+      "length": 56,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1011,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1H92.pdb": {
+      "wt_seq": "DNLVIALHSYEPSHDGDLGFEKGEQLRILEQSGEWWKAQSLTTGQEGFIPFNFVAKA",
+      "length": 57,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 983,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1I2T.pdb": {
+      "wt_seq": "HRQALGERLYPRVQAMQPAFASKITGMLLELSPAQLLLLLASEDSLRARVDEAMELII",
+      "length": 58,
+      "wt_cluster": "148",
+      "orig_split": "train0",
+      "n_muts": 1093,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_027"
+    },
+    "1I6C.pdb": {
+      "wt_seq": "KLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSG",
+      "length": 39,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 686,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "1IFY.pdb": {
+      "wt_seq": "SEYETMLTEIMSMGYERERVVAALRASYNNPHRAVEYLLTGIPG",
+      "length": 44,
+      "wt_cluster": "127",
+      "orig_split": "train0",
+      "n_muts": 798,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_028"
+    },
+    "1JIC.pdb": {
+      "wt_seq": "TVKFKYKGEEKQVDISKIKKVWRVGKMISFTYDEGGGKTGRGAVSEKDAPKELLQ",
+      "length": 55,
+      "wt_cluster": "109",
+      "orig_split": "train0",
+      "n_muts": 1008,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_029"
+    },
+    "1K1V.pdb": {
+      "wt_seq": "LTDEELVTMSVRELNQHLRGLSKEEIIQLKQRRRTLKNRGY",
+      "length": 41,
+      "wt_cluster": "67",
+      "orig_split": "train0",
+      "n_muts": 760,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_030"
+    },
+    "1LP1.pdb": {
+      "wt_seq": "KFNKELSVAGREIVTLPNLNDPQKKAFIFSLWDDPSQSANLLAEAKKLNDAQAPK",
+      "length": 55,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 1035,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "1O6X.pdb": {
+      "wt_seq": "VGDQVLEIVPSNEEQIKNLLQLEAQEHLQLDFWKSPTTPGETAHVRVPFVNVQAVKVFLESQGIAYSIMIED",
+      "length": 72,
+      "wt_cluster": "129",
+      "orig_split": "val0",
+      "n_muts": 1356,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_031"
+    },
+    "1OPS.pdb": {
+      "wt_seq": "SQSVVATQLIPMNTALTPAMMEGKVTNPIGIPFAEMSQLVGKQVNTPVAKGQTLMPNMVKTYA",
+      "length": 63,
+      "wt_cluster": "23",
+      "orig_split": "train0",
+      "n_muts": 1008,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_032"
+    },
+    "1ORC.pdb": {
+      "wt_seq": "QRITLKDYAMRFGQTKTAKDLGVYQSAINKAIHAGRKIFLTINADGSVYAEEVKDGEVKPFPS",
+      "length": 63,
+      "wt_cluster": "202",
+      "orig_split": "test0",
+      "n_muts": 1195,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_033"
+    },
+    "1PSE.pdb": {
+      "wt_seq": "AIERGSKVKILRKESYWYGDVGTVASIDKSGIIYPVIVRFNKVNYNGFSGSAGGLNTNNFAEHELEVV",
+      "length": 68,
+      "wt_cluster": "20",
+      "orig_split": "val0",
+      "n_muts": 1213,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_014"
+    },
+    "1PV0.pdb": {
+      "wt_seq": "MRKLSDELLIESYFKATEMNLNRDFIELIENEIKRRSLGHIISV",
+      "length": 44,
+      "wt_cluster": "185",
+      "orig_split": "train0",
+      "n_muts": 834,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_034"
+    },
+    "1PWT.pdb": {
+      "wt_seq": "GKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPAAYVKKL",
+      "length": 57,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 985,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1QKH.pdb": {
+      "wt_seq": "VFVDDHLLEKVLELNAKGEKRLIKTWSRRSTIVPEMVGHTIAVYNGKQHVPVYITENMVGHKLGEFAP",
+      "length": 68,
+      "wt_cluster": "205",
+      "orig_split": "train0",
+      "n_muts": 1267,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_035"
+    },
+    "1QKX.pdb": {
+      "wt_seq": "KELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVADRQGFVPAAYVKKL",
+      "length": 56,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 956,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1QLY.pdb": {
+      "wt_seq": "LKKVVALYDYMPMNANDLQLRKGDEYFILEESNLPWWRARDKNGQEGYIPSNYVTEAE",
+      "length": 58,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1060,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1QP2.pdb": {
+      "wt_seq": "MVQRGSKVRILRPESYWFQDVGTVASVDQSGIKYPVIVRFEKVNYSGINTNNFAEDELVEVEA",
+      "length": 63,
+      "wt_cluster": "20",
+      "orig_split": "val0",
+      "n_muts": 1078,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_014"
+    },
+    "1R69.pdb": {
+      "wt_seq": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELASALGVSVDWLLN",
+      "length": 61,
+      "wt_cluster": "81",
+      "orig_split": "test0",
+      "n_muts": 1122,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_036"
+    },
+    "1SRM.pdb": {
+      "wt_seq": "TFVALYDYESRTETDLSFKKGERLQIVNNTEGDWWLAHSLTTGQTGYIPSNYVAP",
+      "length": 55,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1025,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1TG0.pdb": {
+      "wt_seq": "EVPFKVVAQFPYKSDYEDDLNFEKDQEIIVTSVEDAEWYFGEYQDSNGDVIEGIFPKSFVAVQG",
+      "length": 64,
+      "wt_cluster": "62",
+      "orig_split": "train0",
+      "n_muts": 1074,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1TUC.pdb": {
+      "wt_seq": "GPREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPAAYVKKLDSGTGKELVLALYDYQ",
+      "length": 59,
+      "wt_cluster": "38",
+      "orig_split": "train0",
+      "n_muts": 1039,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1TUD.pdb": {
+      "wt_seq": "RQGFVPAAYVKKLDSGTGKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVN",
+      "length": 60,
+      "wt_cluster": "76",
+      "orig_split": "test0",
+      "n_muts": 1045,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1UFM.pdb": {
+      "wt_seq": "SSGGSSILDRAVIEHNLLSASKLYNNITFEELGALLEIPAAKAEKIASQMITEGRMNGFIDQIDGIVHFETR",
+      "length": 72,
+      "wt_cluster": "174",
+      "orig_split": "train0",
+      "n_muts": 1353,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_037"
+    },
+    "1URF.pdb": {
+      "wt_seq": "GIPATNLSRVAGLEKQLAIELKVKQGAENMIQTYSNGSTKDRKLLLTAQQMLQDSKTKIDIIRMQLRRALQ",
+      "length": 71,
+      "wt_cluster": "94",
+      "orig_split": "test0",
+      "n_muts": 1301,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_038"
+    },
+    "1UZC.pdb": {
+      "wt_seq": "TYTWNTKEEAKQAFKELLKEKRVPSNASWEQAMKMIINDPRYSALAKLSEKKQAFNAYKVQTE",
+      "length": 63,
+      "wt_cluster": "96",
+      "orig_split": "train0",
+      "n_muts": 1162,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_039"
+    },
+    "1V1C.pdb": {
+      "wt_seq": "FDIYVVTADYLPLGAEQDAITLREGQYVEVLDAAHPLRWLVRTKPTKSSPSRQGWVSPAYLDRRL",
+      "length": 65,
+      "wt_cluster": "173",
+      "orig_split": "val0",
+      "n_muts": 1209,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_040"
+    },
+    "1VII.pdb": {
+      "wt_seq": "MLSDEDFKAVFGMTRSAFANLPLWKQQNLKKEKGLF",
+      "length": 36,
+      "wt_cluster": "97",
+      "orig_split": "val0",
+      "n_muts": 633,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "1W4F.pdb": {
+      "wt_seq": "RVIAMPSVRKYAREKGVDIRLVQGTGKNGRVLKEDIDAWLA",
+      "length": 41,
+      "wt_cluster": "9",
+      "orig_split": "train0",
+      "n_muts": 655,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_008"
+    },
+    "1W4G.pdb": {
+      "wt_seq": "NRRVIAMPSVRKWAREKGVDIRLVQGTGKNGRVLKEDIDAFLAG",
+      "length": 44,
+      "wt_cluster": "9",
+      "orig_split": "train0",
+      "n_muts": 666,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_008"
+    },
+    "1W4H.pdb": {
+      "wt_seq": "NNDALSPAIRRLLAEHNLDASAIKGTGVGGRLTREDVEKHLAKA",
+      "length": 44,
+      "wt_cluster": "9",
+      "orig_split": "train0",
+      "n_muts": 797,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_008"
+    },
+    "1WCL.pdb": {
+      "wt_seq": "EAHAAIDTFTKYLDIDEDFATVLVEEGFSTLEELAYVPMKELLEIEGLDEPTVEALRERAKNALATIAQ",
+      "length": 69,
+      "wt_cluster": "50",
+      "orig_split": "test0",
+      "n_muts": 1306,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_041"
+    },
+    "1WR4.pdb": {
+      "wt_seq": "GSPGLPSGWEERKDAKGRTYYVNHNNRTTTWTRPIM",
+      "length": 36,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 448,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "1Y0M.pdb": {
+      "wt_seq": "KSAVKALFDYKAQREDELTFTKSAIIQNVEKQDGGWWRGDYGGKKQLWFPSNYVEEMI",
+      "length": 58,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1091,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1YP5.pdb": {
+      "wt_seq": "PMFEAAYDFPGSGSPSELPLKKGDVIYITREEPSGWSLGKLLDGSKEGWVPTAYMKP",
+      "length": 57,
+      "wt_cluster": "156",
+      "orig_split": "train0",
+      "n_muts": 698,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "1YRF.pdb": {
+      "wt_seq": "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF",
+      "length": 35,
+      "wt_cluster": "97",
+      "orig_split": "val0",
+      "n_muts": 612,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "1YU5.pdb": {
+      "wt_seq": "KLETFPLDVLVNTAAEDLPRGVDPSRKENHLSDEDFKAVFGMTRSAFANLPLWKQQNLKKEKGLF",
+      "length": 65,
+      "wt_cluster": "139",
+      "orig_split": "test0",
+      "n_muts": 1201,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "1ZHC.pdb": {
+      "wt_seq": "HEFRDEISVLKANNPHFDKIFEKHNQLDDDIKTAEQQNASDAEVSHMKKQKLKLKDEIHSMIIEYREK",
+      "length": 68,
+      "wt_cluster": "13",
+      "orig_split": "val0",
+      "n_muts": 1054,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_042"
+    },
+    "1ZLM.pdb": {
+      "wt_seq": "VKVFRALYTFEPRTPDELYFEEGDIIYITDMSDTNWWKGTSKGRTGLIPSNYVAEQ",
+      "length": 56,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1028,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2AMI.pdb": {
+      "wt_seq": "GLTEEQKQEIREAFDLFDTDGSGTIDAKELKVAMRALGFEPKKEEIKKMISEIDKDGSGTIDFEEFLTMMTA",
+      "length": 72,
+      "wt_cluster": "186",
+      "orig_split": "val0",
+      "n_muts": 1332,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_010"
+    },
+    "2B88.pdb": {
+      "wt_seq": "NKFNKELGWATWEIFNLPNLNGVQVKAFIDSLRDDPSQSANLLAEAKKLNDAQA",
+      "length": 54,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 1000,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "2B89.pdb": {
+      "wt_seq": "KFNKERVIAIGEIMRLPNLNSLQVVAFINSLRDDPSQSANLLAEAKKLNDAQAP",
+      "length": 54,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 965,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "2BTH.pdb": {
+      "wt_seq": "NNDALSPAIRRLLAEHNLDASAIKGTGVGGRLTREDVEKWLAKA",
+      "length": 44,
+      "wt_cluster": "9",
+      "orig_split": "train0",
+      "n_muts": 796,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_008"
+    },
+    "2BTT.pdb": {
+      "wt_seq": "KDPKFEAAYDFPGSGSSSELPLKKGDIVFISRDEPSGWSLAKLLDGSKEGWVPTAYMTPYK",
+      "length": 61,
+      "wt_cluster": "156",
+      "orig_split": "train0",
+      "n_muts": 942,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2CDT.pdb": {
+      "wt_seq": "ELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPASYVKKLD",
+      "length": 56,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 930,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2CJJ.pdb": {
+      "wt_seq": "PWSAKENKAFERALAVYDKDTPDRWANVARAVEGRTPEEVKKHYEILVEDIKYI",
+      "length": 54,
+      "wt_cluster": "157",
+      "orig_split": "train0",
+      "n_muts": 763,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_043"
+    },
+    "2D1U.pdb": {
+      "wt_seq": "QVNIAPGSLDKALNQYAAHSGFTLSVDASLTRGKQSNGLHGDYDVESGLQQLLDGSGLQVKPLGNNSWTLEP",
+      "length": 72,
+      "wt_cluster": "102",
+      "orig_split": "test0",
+      "n_muts": 1212,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_044"
+    },
+    "2EXD.pdb": {
+      "wt_seq": "TFELKGKVGKVVKIAEDHYLVEVEGDKWIAYSDEKLSLGDRVMVVDVDGLKLKVKRIP",
+      "length": 58,
+      "wt_cluster": "32",
+      "orig_split": "train0",
+      "n_muts": 1060,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_015"
+    },
+    "2GP8.pdb": {
+      "wt_seq": "ITGDVSAANKDAIRKQMDAAASKGDVETYRKLKAKLKGIR",
+      "length": 40,
+      "wt_cluster": "166",
+      "orig_split": "train0",
+      "n_muts": 723,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_045"
+    },
+    "2HBB.pdb": {
+      "wt_seq": "MKVIFLKDVKGKGKKGEIKNVADGYANNFLFKQGLAIEATPANLKALE",
+      "length": 48,
+      "wt_cluster": "145",
+      "orig_split": "train0",
+      "n_muts": 781,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_046"
+    },
+    "2JN4.pdb": {
+      "wt_seq": "MKVMIRKTATGHSAYVAKKDLEELIVEMENPALWGGKVTLANGWQLELPAMAADTPLPITVEARKL",
+      "length": 66,
+      "wt_cluster": "89",
+      "orig_split": "val0",
+      "n_muts": 1067,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_047"
+    },
+    "2JT1.pdb": {
+      "wt_seq": "SIVTKIISIVQERQNMDDGAPVKTRDIADAAGLSIYQVRLYLEQLHDVGVLEKVNAGKGVPGLWRLL",
+      "length": 67,
+      "wt_cluster": "230",
+      "orig_split": "train0",
+      "n_muts": 1264,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_048"
+    },
+    "2JTV.pdb": {
+      "wt_seq": "MATADDFKLIRDIHSTGGRRQVFGSREQKPFEDLVDLGWLKRSSVDSRATHYQITERGTSAAL",
+      "length": 63,
+      "wt_cluster": "194",
+      "orig_split": "train0",
+      "n_muts": 1056,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_049"
+    },
+    "2JVD.pdb": {
+      "wt_seq": "MISNAKIARINELAAKAKAGVITEEEKAEQQKLRQEYLK",
+      "length": 39,
+      "wt_cluster": "113",
+      "orig_split": "val0",
+      "n_muts": 702,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_050"
+    },
+    "2JVG.pdb": {
+      "wt_seq": "VRHDERVKSANDAISKLNEKDSIENRRLAQREVNKAPMDVKEHLQKQLDALVAQKD",
+      "length": 56,
+      "wt_cluster": "171",
+      "orig_split": "test0",
+      "n_muts": 1025,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_051"
+    },
+    "2JWS.pdb": {
+      "wt_seq": "LNLKQAKEEAIKELVDAGIAEKYIKLIANAKTVEGVWTLKDEILTFTV",
+      "length": 48,
+      "wt_cluster": "4",
+      "orig_split": "train0",
+      "n_muts": 902,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "2JWT.pdb": {
+      "wt_seq": "RTAFSSEQLARLKREFNENRYLTERRRQQLSSELGLNEAQIKIWFQNKRA",
+      "length": 50,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 931,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "2JZ2.pdb": {
+      "wt_seq": "MIFPGATVRVTNVDDTYYRFEGLVQRVSDGKAAVLFENGNWDKLVTFRLSELEAVK",
+      "length": 56,
+      "wt_cluster": "49",
+      "orig_split": "train0",
+      "n_muts": 1025,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_052"
+    },
+    "2K1B.pdb": {
+      "wt_seq": "FAVESIRKKRVRKGKVEYLVKWKGWPPKYSTWEPEEHILDPRLVMAYEE",
+      "length": 49,
+      "wt_cluster": "224",
+      "orig_split": "train0",
+      "n_muts": 929,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_011"
+    },
+    "2K28.pdb": {
+      "wt_seq": "AVESIEKKRIRKGRVEYLVKWRGWSPKYNTWEPEENILDPRLLIAFQNRE",
+      "length": 50,
+      "wt_cluster": "224",
+      "orig_split": "train0",
+      "n_muts": 915,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_011"
+    },
+    "2K2A.pdb": {
+      "wt_seq": "ELREAFRLYDKEGNGYISTDVMREILAELDETLSSEDLDAMIDEIDADGSGTVDFEEFMGVMT",
+      "length": 63,
+      "wt_cluster": "186",
+      "orig_split": "val0",
+      "n_muts": 1141,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_010"
+    },
+    "2K5H.pdb": {
+      "wt_seq": "AVSDRLIGRKGVVMEAISPQNSGLVKVDGETWRATSGTVLDVGEEVSVKAIEGVKLVVEKLE",
+      "length": 62,
+      "wt_cluster": "93",
+      "orig_split": "test0",
+      "n_muts": 1118,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_015"
+    },
+    "2K5N.pdb": {
+      "wt_seq": "MAMNGTITTWFKDKGFGFIKDENGDNRYFHVIKVANPDLIKKDAAVTFEPTTNNKGLSAYAVKVVPL",
+      "length": 67,
+      "wt_cluster": "105",
+      "orig_split": "train0",
+      "n_muts": 1236,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_016"
+    },
+    "2K5P.pdb": {
+      "wt_seq": "MNLTVNGKPSTVDGAESLNVTELLSALKVAQAEYVTVELNGEVLEREAFDATTVKDGDAVEFLY",
+      "length": 64,
+      "wt_cluster": "27",
+      "orig_split": "test0",
+      "n_muts": 1209,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_053"
+    },
+    "2K9D.pdb": {
+      "wt_seq": "SVIRSIIKSSRLEEDRKRYLMTLLDDIKGANDLAKFHQMLVKII",
+      "length": 44,
+      "wt_cluster": "170",
+      "orig_split": "val0",
+      "n_muts": 823,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_017"
+    },
+    "2KCF.pdb": {
+      "wt_seq": "GSKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSG",
+      "length": 36,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 633,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2KCM.pdb": {
+      "wt_seq": "MKGKVVSYLAAKKYGFIQGDDGESYFLHFSELLDKKDEGKLVKGSMVHFDPTPTPKGLAAKAISLPLE",
+      "length": 68,
+      "wt_cluster": "150",
+      "orig_split": "train0",
+      "n_muts": 1197,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_016"
+    },
+    "2KFV.pdb": {
+      "wt_seq": "VPQRAWTVEQLRSEQLPKKDIIKFLQEHGSDSFLAEHKLLGNIKNVAKTANKDHLVTAYNHLFETKRFK",
+      "length": 69,
+      "wt_cluster": "142",
+      "orig_split": "train0",
+      "n_muts": 1237,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_054"
+    },
+    "2KGT.pdb": {
+      "wt_seq": "LGPKYVGLWDFKSRTDEELSFRAGDVFHVARKEEQWWWATLLDEAGGAVAQGYVPHNYLAERE",
+      "length": 63,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1125,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2KR3.pdb": {
+      "wt_seq": "GKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVKATANDKTYERQGFVPAAYVKKL",
+      "length": 65,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1089,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2KRU.pdb": {
+      "wt_seq": "ELSWTAEAEKMLGKVPFFVRKKVRKNTDNYAREIGEPVVTADVFRKAKEHLG",
+      "length": 52,
+      "wt_cluster": "45",
+      "orig_split": "val0",
+      "n_muts": 890,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_018"
+    },
+    "2KVS.pdb": {
+      "wt_seq": "TFYNFIMGFQNDNTPFGILAEHVSEDKAFPRLEERHQVIRAYVMSNYTDHQLIETTNRAISLYMANL",
+      "length": 67,
+      "wt_cluster": "17",
+      "orig_split": "train0",
+      "n_muts": 1202,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_055"
+    },
+    "2KVT.pdb": {
+      "wt_seq": "PREAYIVTIEKGKPGQTVTWYQLRADHPKPDSLISEHPTAQEAMDAKKRYED",
+      "length": 52,
+      "wt_cluster": "58",
+      "orig_split": "train0",
+      "n_muts": 923,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_056"
+    },
+    "2KWH.pdb": {
+      "wt_seq": "ETQAGIKEEIRRQEFLLNSLHRDLQGGIKDLSKEERLWEVQRILTALKRKLR",
+      "length": 52,
+      "wt_cluster": "40",
+      "orig_split": "train0",
+      "n_muts": 975,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_057"
+    },
+    "2KXD.pdb": {
+      "wt_seq": "GAPPLPPYSAGGREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPAAYVKKLDSGTGKELVLALYDYQEK",
+      "length": 71,
+      "wt_cluster": "38",
+      "orig_split": "train0",
+      "n_muts": 1168,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2KZJ.pdb": {
+      "wt_seq": "KEMRNAYWEIALLPNLNNQQKRAFIRSLYDDPSQSANLLAEAKKLNDAQA",
+      "length": 50,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 931,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "2L09.pdb": {
+      "wt_seq": "NLRWTSEAKTKLKNIPFFARSQAKARIEQLARQAEQDIVTPELVEQARLEFG",
+      "length": 52,
+      "wt_cluster": "45",
+      "orig_split": "val0",
+      "n_muts": 910,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_018"
+    },
+    "2L2D.pdb": {
+      "wt_seq": "TLDMDAVLSDFVRSTGAEPGLARDLLEGKNWDLTAALSDYEQ",
+      "length": 42,
+      "wt_cluster": "75",
+      "orig_split": "test0",
+      "n_muts": 635,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_058"
+    },
+    "2L2P.pdb": {
+      "wt_seq": "TLFEALYDYEARTEDDLSFHKGEKFQILNSSEGDWWEVRSLTTGETGYIPSPYLA",
+      "length": 55,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1024,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2L33.pdb": {
+      "wt_seq": "MLTKHGKNPVMELNEKRRGLKYELISETGGSHDKRFVMEVEVDGQKFQGAGSNKKVAKAYAALAALEKLFP",
+      "length": 71,
+      "wt_cluster": "143",
+      "orig_split": "train0",
+      "n_muts": 1329,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_059"
+    },
+    "2L6Q.pdb": {
+      "wt_seq": "VRQEELAAARAALHDLMTGKRVATVQKDGRRVEFTATSVSDLKKYIAELEVQTGM",
+      "length": 55,
+      "wt_cluster": "215",
+      "orig_split": "train0",
+      "n_muts": 1040,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_060"
+    },
+    "2L7F.pdb": {
+      "wt_seq": "HFTSQQLQELEATFQRNRYPDMSTREEIAVWTNLTEARVRVWFKNRRAKWR",
+      "length": 51,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 895,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "2L7M.pdb": {
+      "wt_seq": "THFTSQQLQELEATFQRNHYPDMSTREEIAVWTNLTEARVRVWFKNRRAKWR",
+      "length": 52,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 933,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "2L9R.pdb": {
+      "wt_seq": "HSHMSHTQVIELERKFSHQKYLSAPERAHLAKNLKLTETQVKIWFQNRRYKTKRKQLSSEL",
+      "length": 61,
+      "wt_cluster": "36",
+      "orig_split": "train0",
+      "n_muts": 1149,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "2LC2.pdb": {
+      "wt_seq": "RGFLEKAAVKKMAKAIMADPNKADEVYKKWADKGYTLTQMSNFLKSKTAGKYDRVYNGYVIHLD",
+      "length": 64,
+      "wt_cluster": "16",
+      "orig_split": "val0",
+      "n_muts": 1204,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_012"
+    },
+    "2LCL.pdb": {
+      "wt_seq": "ATPYPGDKVIITEGAFEGFQAIFTEPDGEARSMLLLNLINKEIKHSVKNTEFRKL",
+      "length": 55,
+      "wt_cluster": "131",
+      "orig_split": "train0",
+      "n_muts": 968,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_061"
+    },
+    "2LGW.pdb": {
+      "wt_seq": "SYYEILDVPRSASADDIKKAYRRKALQWHPDKNPDNKEFAEKKFKEVAEAYEVLSDKHKREIYDR",
+      "length": 65,
+      "wt_cluster": "192",
+      "orig_split": "test0",
+      "n_muts": 1214,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_009"
+    },
+    "2LHC.pdb": {
+      "wt_seq": "NLKQAKEEAIKELVDAGTAEKYFKLIANAKTVEGVWTLKDEIKTFT",
+      "length": 46,
+      "wt_cluster": "4",
+      "orig_split": "train0",
+      "n_muts": 629,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "2LHR.pdb": {
+      "wt_seq": "YNLQKLLAPYHKAKTLERQVYELEKLQEKLPEKYKAEYKKKLDQTRVELADQVKS",
+      "length": 55,
+      "wt_cluster": "56",
+      "orig_split": "train0",
+      "n_muts": 938,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_062"
+    },
+    "2LJ3.pdb": {
+      "wt_seq": "ETGKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPAAYVKKL",
+      "length": 59,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1004,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2LO1.pdb": {
+      "wt_seq": "TTYYDVLGVKPNATQEELKKAYRKLALKYHPDKNPNEGEKFKQISQAYEVLSDAKKRELYDKGGE",
+      "length": 65,
+      "wt_cluster": "192",
+      "orig_split": "test0",
+      "n_muts": 1215,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_009"
+    },
+    "2LP5.pdb": {
+      "wt_seq": "TLFEALYDYEARTEDDLSFHKGEKFQILNSSEGDWWEVRSLTTGETGYIPSPYLAPV",
+      "length": 57,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1072,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2LQK.pdb": {
+      "wt_seq": "KEFRPGDKVVLPPYGVGVVAGIAQRSVSGVSRAYYQVDFPGSRSKAYVPVEAPHSVGLRKAL",
+      "length": 62,
+      "wt_cluster": "132",
+      "orig_split": "train0",
+      "n_muts": 985,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_063"
+    },
+    "2LUM.pdb": {
+      "wt_seq": "MQYKLVINGKTLKGETTTKAVDAETAEKAFKQYANDNGVDGVWTYDDATKTFTVTE",
+      "length": 56,
+      "wt_cluster": "4",
+      "orig_split": "train0",
+      "n_muts": 952,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "2LVN.pdb": {
+      "wt_seq": "QLNAMAHQIQEMFPQVPYHLVLQDLQLTRSVEITTDNILEGRIQVP",
+      "length": 46,
+      "wt_cluster": "59",
+      "orig_split": "train0",
+      "n_muts": 720,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_019"
+    },
+    "2LYQ.pdb": {
+      "wt_seq": "IINNLKLIREKKKISQSELAALLEVSRQTINGIEKNKYNPSLQLALKIAYYLNTPLEDIFQW",
+      "length": 62,
+      "wt_cluster": "191",
+      "orig_split": "train0",
+      "n_muts": 1175,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_020"
+    },
+    "2LYR.pdb": {
+      "wt_seq": "MIINNLKLIREKKKISQSELAALLEVSRQTINGIEKNKYNPSLQLALKIAYYLNTPLEDIFQ",
+      "length": 62,
+      "wt_cluster": "191",
+      "orig_split": "train0",
+      "n_muts": 1177,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_020"
+    },
+    "2M0C.pdb": {
+      "wt_seq": "TFTSYQLEELEKVFQKTHYPDVYAREQLAMRTDLTEARVQVWFQNRRA",
+      "length": 48,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 832,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "2M0Y.pdb": {
+      "wt_seq": "WVPTKREEKYGVAFYNYDARGADELSLQIGDTVHILETYEGWYRGYTLRKKSKKGIFPASYIHLKE",
+      "length": 66,
+      "wt_cluster": "210",
+      "orig_split": "test0",
+      "n_muts": 1208,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2M2J.pdb": {
+      "wt_seq": "HAATELTPEQAAALKPYDRIVITGRFNAIGDAVSAVSRRADEEGAASFYVVDTSEFGNSGNWRVVADVYKA",
+      "length": 71,
+      "wt_cluster": "53",
+      "orig_split": "train0",
+      "n_muts": 1346,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_064"
+    },
+    "2M2L.pdb": {
+      "wt_seq": "TFEVERIVRKKIVHGNTSYLVKWKNYSSKDNTWETEDDIRTKYGDLVDDFEK",
+      "length": 52,
+      "wt_cluster": "47",
+      "orig_split": "train0",
+      "n_muts": 892,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_011"
+    },
+    "2M6Y.pdb": {
+      "wt_seq": "TTYYDVLGVKPNATQEELKKAYRKLALKYHPDKNPNEGEKFKQISQAYEVLSDAKKREL",
+      "length": 59,
+      "wt_cluster": "192",
+      "orig_split": "test0",
+      "n_muts": 1068,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_009"
+    },
+    "2M8E.pdb": {
+      "wt_seq": "DLRKKIVDLHKSGSSLGAISKRLKVPRSSVQTIVRKYK",
+      "length": 38,
+      "wt_cluster": "99",
+      "orig_split": "test0",
+      "n_muts": 636,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_065"
+    },
+    "2M8I.pdb": {
+      "wt_seq": "GLEHMADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSG",
+      "length": 43,
+      "wt_cluster": "218",
+      "orig_split": "val0",
+      "n_muts": 755,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2M8J.pdb": {
+      "wt_seq": "GLEHMADEEKLPPGWEKRMERSSGRVYYFNHITNASQWERPSG",
+      "length": 43,
+      "wt_cluster": "218",
+      "orig_split": "val0",
+      "n_muts": 775,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2M8U.pdb": {
+      "wt_seq": "TKAQVIEAFKVFDRDGNGYVTVDYLRKVLNELGDMMPADEIEEMIYEADPQNSGYVQYETFVGMLFL",
+      "length": 67,
+      "wt_cluster": "186",
+      "orig_split": "val0",
+      "n_muts": 1273,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_010"
+    },
+    "2M9E.pdb": {
+      "wt_seq": "KLPPGWEKRMFANGTVYYFNHITNASQFERPS",
+      "length": 32,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 475,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2M9F.pdb": {
+      "wt_seq": "KLPPGWEKRMFANGTVYYFNHITNASQFERPSG",
+      "length": 33,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 592,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2M9I.pdb": {
+      "wt_seq": "KLPPGWEKRMFRSNGTVYYFNHITNASQFERPSG",
+      "length": 34,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 605,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2MA4.pdb": {
+      "wt_seq": "AEIMKKTDFDKVASEYTKIGTISTTGEMSPLDAREDLIKKADEKGADVVVLTSGQTENKIHGTADIYKKK",
+      "length": 70,
+      "wt_cluster": "107",
+      "orig_split": "train0",
+      "n_muts": 1238,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_066"
+    },
+    "2MC5.pdb": {
+      "wt_seq": "EFTQISGYVNAFGSQRGSVLTVKVENDEGWTLVEEDFDRADYGSDPEFVAEVSSYLKRNGGIKDLTKVL",
+      "length": 69,
+      "wt_cluster": "128",
+      "orig_split": "train0",
+      "n_muts": 1121,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_067"
+    },
+    "2MCH.pdb": {
+      "wt_seq": "HHHHHGSGALAALHAEGPLAGLPVTRSDARVLIFNEWEERKKSDPWLRLDMSDKAIFRRYPHLR",
+      "length": 64,
+      "wt_cluster": "65",
+      "orig_split": "val0",
+      "n_muts": 1141,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_021"
+    },
+    "2MCK.pdb": {
+      "wt_seq": "HHGSGALAALHADGPHAGLPVTRSDARVLIFNDWEERKRSEPWLRLDMSDKAIFRRYPHLR",
+      "length": 61,
+      "wt_cluster": "65",
+      "orig_split": "val0",
+      "n_muts": 946,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_021"
+    },
+    "2MH8.pdb": {
+      "wt_seq": "NGDKGYNGLAEAKEKAIKDLKIYGIGEHYIKLIEKAKQVAAVEDLKDEILKAHD",
+      "length": 54,
+      "wt_cluster": "84",
+      "orig_split": "test0",
+      "n_muts": 775,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "2MI6.pdb": {
+      "wt_seq": "DYEVGESVTVMDGPFATLPATISEVNAEQQKLKVLVSIFGRETPVELTFGQVSKI",
+      "length": 55,
+      "wt_cluster": "24",
+      "orig_split": "val0",
+      "n_muts": 1019,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_068"
+    },
+    "2MKY.pdb": {
+      "wt_seq": "KDKDLLKGLDQEQANEVIAVLQMHNIEANKIDSGKLGYSITVAEPDFTAAVYWIK",
+      "length": 55,
+      "wt_cluster": "227",
+      "orig_split": "train0",
+      "n_muts": 1010,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_069"
+    },
+    "2MW9.pdb": {
+      "wt_seq": "GATAVSEWTERKTADGKTYYYNNRTLESTWEKPQELK",
+      "length": 37,
+      "wt_cluster": "169",
+      "orig_split": "train0",
+      "n_muts": 665,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2MWA.pdb": {
+      "wt_seq": "GATAVSEWTEYKTADGKTLYYNNRTLESTWEKPQELK",
+      "length": 37,
+      "wt_cluster": "169",
+      "orig_split": "train0",
+      "n_muts": 655,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2MWB.pdb": {
+      "wt_seq": "GATAVSEWTEYKTADGKTYYYNNRTLESTFEKPQELK",
+      "length": 37,
+      "wt_cluster": "169",
+      "orig_split": "train0",
+      "n_muts": 672,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2MXD.pdb": {
+      "wt_seq": "ALRDDEYDEWQDIIRDWRKEMTVQQFLDLKERALSGASDPDSQRYNAWLELRA",
+      "length": 53,
+      "wt_cluster": "73",
+      "orig_split": "val0",
+      "n_muts": 993,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_070"
+    },
+    "2MYX.pdb": {
+      "wt_seq": "GGHPVTTQMVETVQNLAPNLHPEQIRYSLENTGSVEETVERYLRGDEFSFPP",
+      "length": 52,
+      "wt_cluster": "196",
+      "orig_split": "test0",
+      "n_muts": 954,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_071"
+    },
+    "2N4R.pdb": {
+      "wt_seq": "GATAVSEWTEYKTADGKTYYYNNRTDESTWEKPQELK",
+      "length": 37,
+      "wt_cluster": "169",
+      "orig_split": "train0",
+      "n_muts": 653,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2N88.pdb": {
+      "wt_seq": "AVAESVIGKRVGDDGKTIEYLVKWTDMSDATWEPQDNVDSTLVLLYQQ",
+      "length": 48,
+      "wt_cluster": "135",
+      "orig_split": "test0",
+      "n_muts": 887,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_011"
+    },
+    "2O2W.pdb": {
+      "wt_seq": "GIDPFTGEAIAKFNFNGDTQVEMSFRKGERITLLRQVDENWYEGRIPGTSRQGIFPITYVDVIKRPL",
+      "length": 67,
+      "wt_cluster": "232",
+      "orig_split": "test0",
+      "n_muts": 1210,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "2OCH.pdb": {
+      "wt_seq": "TGYYDVLGVKPDASDNELKKAYRKMALKFHPDKNPDGAEQFKQISQAYEVLSDEKKRQIYDQ",
+      "length": 62,
+      "wt_cluster": "192",
+      "orig_split": "test0",
+      "n_muts": 1072,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_009"
+    },
+    "2OP7.pdb": {
+      "wt_seq": "NEEPLPEGWEIRYTREGVRYFVDHNTRTTTFKDPRNGKS",
+      "length": 39,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 684,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2QFF.pdb": {
+      "wt_seq": "QNEKLANELKSLLDELNVNELATGSLNTYYKRTIKISGQKAMYALKSKDFKKMSEAKYQLQKIYNEIDEA",
+      "length": 70,
+      "wt_cluster": "179",
+      "orig_split": "train0",
+      "n_muts": 1212,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_072"
+    },
+    "2RJV.pdb": {
+      "wt_seq": "LETFPLDVLVNTAAEDLPRGVDPSRKENYLSDEDFKAVFGMTRSAFANLPLWKQQNLKKEKGLF",
+      "length": 64,
+      "wt_cluster": "139",
+      "orig_split": "test0",
+      "n_muts": 1186,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "2RRT.pdb": {
+      "wt_seq": "SEEEIREAFRVFDKDGNGYISAADLRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEDFVQMMTA",
+      "length": 67,
+      "wt_cluster": "186",
+      "orig_split": "val0",
+      "n_muts": 1270,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_010"
+    },
+    "2RRU.pdb": {
+      "wt_seq": "RLIESLSQMLSMGFSDEGGWLTRLLQTKNYDIGAALDTIQ",
+      "length": 40,
+      "wt_cluster": "209",
+      "orig_split": "train0",
+      "n_muts": 707,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_073"
+    },
+    "2RU9.pdb": {
+      "wt_seq": "KEPPYVSSLRIEIPADIAANEALKVRLLETEGVKEVLIAEEEHSAYVKIDSKVTNRFEVEQAIRQALE",
+      "length": 68,
+      "wt_cluster": "34",
+      "orig_split": "val0",
+      "n_muts": 1124,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_074"
+    },
+    "2WNM.pdb": {
+      "wt_seq": "SLSVDNKKFWATVESSEHSFEVPIYAETLDEALELAEWQYVPAGFEVTRVRPCVAP",
+      "length": 56,
+      "wt_cluster": "231",
+      "orig_split": "train0",
+      "n_muts": 1047,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_075"
+    },
+    "2WQG.pdb": {
+      "wt_seq": "SADYSSLTVVQLKDLLTKRNLSVGGLKNEWVQRLIKDDEES",
+      "length": 41,
+      "wt_cluster": "184",
+      "orig_split": "train0",
+      "n_muts": 653,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_022"
+    },
+    "2WXC.pdb": {
+      "wt_seq": "NNDALSPAIRRLLAEWNLDASAIKGTGVGGRLTREDVEKHLAKA",
+      "length": 44,
+      "wt_cluster": "9",
+      "orig_split": "train0",
+      "n_muts": 782,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_008"
+    },
+    "2YSB.pdb": {
+      "wt_seq": "GEDLPLPPGWSVDWTMRGRKYYIDHNTNTTHWSHPLESGPSSG",
+      "length": 43,
+      "wt_cluster": "119",
+      "orig_split": "test0",
+      "n_muts": 678,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "2YSF.pdb": {
+      "wt_seq": "GLPEGWEMRFTVDGIPYFVDHNRRTTTYIDPRTG",
+      "length": 34,
+      "wt_cluster": "164",
+      "orig_split": "train0",
+      "n_muts": 534,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "3CQT.pdb": {
+      "wt_seq": "TLFEALYDYEARTEDDLSFHKGEKFQILNSSEGDWWEARSLTTGETGYIPSIYLAPV",
+      "length": 57,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1050,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "3DKM.pdb": {
+      "wt_seq": "NLYFQGLKYMVPGARVTRGLDWKWRDQDGSPQGEGTVTGELHNGWIDVTWDAGGSNSYRMGAEGKFDLKLAP",
+      "length": 72,
+      "wt_cluster": "163",
+      "orig_split": "test0",
+      "n_muts": 1234,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_076"
+    },
+    "3I35.pdb": {
+      "wt_seq": "KRYRAVYDYSAADEDEVSFQDGDTIVNVQQIDDGWMYGTVERTGDTGMLPANYVEAI",
+      "length": 57,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1045,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "3L1X.pdb": {
+      "wt_seq": "DAPDEFRDPLMDTLMTDPVRLPSGTIMDRSIILRHLLNSPTDPFNRQTLTESMLEPVPELKEQIQAWMR",
+      "length": 69,
+      "wt_cluster": "147",
+      "orig_split": "val0",
+      "n_muts": 1107,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_077"
+    },
+    "3MYC.pdb": {
+      "wt_seq": "ETFPLDVLVNTAAEDLPRGVDPSRKENFLSDEDFKAVFGMTRSAFANLPLWKQQNLKKEKGLF",
+      "length": 63,
+      "wt_cluster": "139",
+      "orig_split": "test0",
+      "n_muts": 1163,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "3V1A.pdb": {
+      "wt_seq": "GSPLAQQIKNIHSFIHQAKAAGRMDEVRTLQENLHQLMHEYFQQ",
+      "length": 44,
+      "wt_cluster": "28",
+      "orig_split": "train0",
+      "n_muts": 829,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_078"
+    },
+    "3ZGK.pdb": {
+      "wt_seq": "GPGLTDLFKTEKAAVKKMAKAIMADPSKADDVYQKWADKGYTLTQLSDFLKSKTRGKYDRVYNGYMTYR",
+      "length": 69,
+      "wt_cluster": "16",
+      "orig_split": "val0",
+      "n_muts": 1301,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_012"
+    },
+    "4C26.pdb": {
+      "wt_seq": "SELMNSSKLIRMLEEDGWRLVRVTGSAHHFKHPKKPGLVTVPHPKKDLPIGTVKSIQKSAGL",
+      "length": 62,
+      "wt_cluster": "181",
+      "orig_split": "val0",
+      "n_muts": 1155,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_079"
+    },
+    "4G3O.pdb": {
+      "wt_seq": "YFQGQLNAMAHQIQEMFPQVPYHLVLQDLQLTRSVEITTDNILEGRI",
+      "length": 47,
+      "wt_cluster": "59",
+      "orig_split": "train0",
+      "n_muts": 803,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_019"
+    },
+    "4HCK.pdb": {
+      "wt_seq": "DIIVVALYDYEAIHHEDLSFQKGDQMVVLEESGEWWKARSLATRKEGYIPSNYVARVDS",
+      "length": 59,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1034,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "4UZW.pdb": {
+      "wt_seq": "SADYSSLTVVQLKDLLTKRNLSVGGLKNELVQRLIKDDEESKGE",
+      "length": 44,
+      "wt_cluster": "184",
+      "orig_split": "train0",
+      "n_muts": 769,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_022"
+    },
+    "5AHT.pdb": {
+      "wt_seq": "GSMEQGFLPKGWEVRHAPNGRPFFIDHNTKTTTWEDPRLKIPA",
+      "length": 43,
+      "wt_cluster": "164",
+      "orig_split": "test0",
+      "n_muts": 555,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_002"
+    },
+    "5JRT.pdb": {
+      "wt_seq": "FSITQFVRNLGLEHLMDIFEREQITLRVLVEMGHKELKEIGINAYGHREKLIKGVERLI",
+      "length": 59,
+      "wt_cluster": "88",
+      "orig_split": "test0",
+      "n_muts": 1118,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_080"
+    },
+    "5KPH.pdb": {
+      "wt_seq": "EEKRQVKQVAKEKLLEQSPNSKVQVRRVQKQGNTIRVELELRTNGKKENYTVEVERQGNTWTVKRITRT",
+      "length": 69,
+      "wt_cluster": "146",
+      "orig_split": "train0",
+      "n_muts": 1287,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_081"
+    },
+    "5LXJ.pdb": {
+      "wt_seq": "SRSVIRSIIKSSKLNIDHKDYLLDLLNDVKGSKDLKEFHKMLTAILA",
+      "length": 47,
+      "wt_cluster": "170",
+      "orig_split": "val0",
+      "n_muts": 851,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_017"
+    },
+    "5OAO.pdb": {
+      "wt_seq": "PTLFAAISHKVAENDMLLINADYQQLRDKKMTRAEFVRKLRVIVGDDLLRSTITTLQ",
+      "length": 57,
+      "wt_cluster": "69",
+      "orig_split": "val0",
+      "n_muts": 985,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_082"
+    },
+    "5UBS.pdb": {
+      "wt_seq": "MTFKLIINGKTLKGETTTEAVDAATAEKVFKQYFNDNGIDGEWTYDDATKTFTITE",
+      "length": 56,
+      "wt_cluster": "4",
+      "orig_split": "train0",
+      "n_muts": 1025,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "5UCE.pdb": {
+      "wt_seq": "MTFKAIINGKTLKGETTTEAVDAATAEKVFKQYFNDNGLDGEWTYDDATKTFTVTE",
+      "length": 56,
+      "wt_cluster": "4",
+      "orig_split": "train0",
+      "n_muts": 987,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_005"
+    },
+    "5UP5.pdb": {
+      "wt_seq": "QTQEFDNEEEARKAEKELRKENRRVTVTQENGRWRVTWD",
+      "length": 39,
+      "wt_cluster": "193",
+      "orig_split": "train0",
+      "n_muts": 649,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "5UYO.pdb": {
+      "wt_seq": "DVEEQIRRLEEVLKKNQPVTWNGTTYTDPNEIKKVIEELRK",
+      "length": 41,
+      "wt_cluster": "208",
+      "orig_split": "val0",
+      "n_muts": 751,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "5VNT.pdb": {
+      "wt_seq": "PAHPYDRLKTTSTDPVSDIDVTRREAYLSSEEFKEKFGMTKEAFYKLPKWKQNKFKMAVQLF",
+      "length": 62,
+      "wt_cluster": "139",
+      "orig_split": "test0",
+      "n_muts": 1146,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_007"
+    },
+    "5Z2S.pdb": {
+      "wt_seq": "AVTGSQTALLLRAFEKDRFPGIAAREELARETGLPESRIQIWFQNRR",
+      "length": 47,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 645,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "6ACV.pdb": {
+      "wt_seq": "VSVELPAPSSWKKLFYPNKVGSVKKTEVVFVAPTGEEISNRKQLEQYLKSHPGNPAIAEFDWTTSG",
+      "length": 66,
+      "wt_cluster": "92",
+      "orig_split": "train0",
+      "n_muts": 1152,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_083"
+    },
+    "6EWS.pdb": {
+      "wt_seq": "KNAAQIVDEALNQGITLFVADNRLQYETSRDNIPEELLNEWKYYRQDLIDFLQQLD",
+      "length": 56,
+      "wt_cluster": "30",
+      "orig_split": "train0",
+      "n_muts": 1031,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_013"
+    },
+    "6EWT.pdb": {
+      "wt_seq": "KNAAKIVNEALNQGITLFVSDNKLKYKTNRDSIPSELLEEWKQHKQELIDFLTQLES",
+      "length": 57,
+      "wt_cluster": "30",
+      "orig_split": "train0",
+      "n_muts": 1020,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_013"
+    },
+    "6EWU.pdb": {
+      "wt_seq": "IDAAQIVDEALEQGITLFVVNNRLQYETSRDSIPTELLNKWKQHKQELIDFLNQLD",
+      "length": 56,
+      "wt_cluster": "30",
+      "orig_split": "train0",
+      "n_muts": 1005,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_013"
+    },
+    "6FVC.pdb": {
+      "wt_seq": "EQLARLKREFNENRYLTERRRQQLSSELGLNEAQIKIWFQNERA",
+      "length": 44,
+      "wt_cluster": "155",
+      "orig_split": "val0",
+      "n_muts": 777,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_004"
+    },
+    "6IWS.pdb": {
+      "wt_seq": "EDYYQILGVPRNASQKEIKKAYYQLAKKYHPDTNKDDPKAKEKFSQLAEAYEVLSDEVKRKQYDA",
+      "length": 65,
+      "wt_cluster": "192",
+      "orig_split": "test0",
+      "n_muts": 1151,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_009"
+    },
+    "6M3N.pdb": {
+      "wt_seq": "TFTSIVTTNPDFGGFEFYVEAGQQFDDSAYEEAYGVSVPSAVVEEMNAKAAQLKDGEWLNVSHE",
+      "length": 64,
+      "wt_cluster": "87",
+      "orig_split": "train0",
+      "n_muts": 1215,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_084"
+    },
+    "6NMW.pdb": {
+      "wt_seq": "QGDIVVALYPYDGIHPDDLSFKKGEKMKVLEEHGEWWKAKSLLTKKEGFIPSNYVAKLN",
+      "length": 59,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1014,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "6OBK.pdb": {
+      "wt_seq": "NKEHILAQKEVLTPIEYEHYVKHLFDIGEITKELYIELSS",
+      "length": 40,
+      "wt_cluster": "219",
+      "orig_split": "val0",
+      "n_muts": 698,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_085"
+    },
+    "6SCW.pdb": {
+      "wt_seq": "MDETGKELVLALYDYQEKSPREVTMKKGDILTLLNSTNKDWWKVEVNDRQGFVPAAYVKKL",
+      "length": 61,
+      "wt_cluster": "15",
+      "orig_split": "train0",
+      "n_muts": 1047,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_001"
+    },
+    "6SOW.pdb": {
+      "wt_seq": "KEQQNAFYEILHLPNLTEEQRNGFIQSLKDDPSVSKEILAEAKKLNDAQA",
+      "length": 50,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 935,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "6YSE.pdb": {
+      "wt_seq": "HERALMVNRLQKLTRMLRVHPDPKWKQEQQELIKRLK",
+      "length": 37,
+      "wt_cluster": "123",
+      "orig_split": "train0",
+      "n_muts": 564,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_086"
+    },
+    "7BPM.pdb": {
+      "wt_seq": "GTEIELESKNGQREHYTATSEDEARKIIEKAVRRGIKRIELRGASEQLIRDMQEIAKQIGLQYRTDGSL",
+      "length": 69,
+      "wt_cluster": "223",
+      "orig_split": "test0",
+      "n_muts": 1300,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "7JJK.pdb": {
+      "wt_seq": "RPMNAFMVWARIHRPALAKANPAANNAEISVQLGLEWNKLSEEQKKPYYDEAQKIKE",
+      "length": 57,
+      "wt_cluster": "104",
+      "orig_split": "train0",
+      "n_muts": 1010,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_087"
+    },
+    "EEHEE_rd3_0019.pdb": {
+      "wt_seq": "GQVHVGDTTYHFPNPEEARKFAEKAAKENNLQVTQHGNTFKVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 739,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0094.pdb": {
+      "wt_seq": "SQVHIGNTTFTFDNPEKAQKYAEKYAKKKGLTVQKNGDVWTVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 790,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0130.pdb": {
+      "wt_seq": "TKIIVNGKTFTAPTEEEAQKIAEKLAKKAGLTVHKKNGTFELK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 765,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0146.pdb": {
+      "wt_seq": "QTVVIGDTTYHLNNPEAAQQIAKELAKKYGLKVVISGNTIKLK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 785,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0602.pdb": {
+      "wt_seq": "TTIEWNGTKITVDNPQKAKELAKKIAKKLGLTVKVHGNTITIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 814,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0657.pdb": {
+      "wt_seq": "GQVNVNNTTYTFPTPKLAKEFAQKAAKKYNLTVHVSGNTVTVK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 748,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_0809.pdb": {
+      "wt_seq": "GTVVVGNTKIKFPNPEKAEQFAKEIAKKLNLTVHTDGNTFTVK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 689,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1049.pdb": {
+      "wt_seq": "TTVKLGDIKVTFDNPEKAKKYAQKLAKIYQLTVHVHGDTIHVK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 810,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1367.pdb": {
+      "wt_seq": "TFVEFNGKKVEYPTPEAAEKAAKKLAKKLNLKVTKKNGNYKLE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 773,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1498.pdb": {
+      "wt_seq": "GTLHLNGVTVKVPSLEKAIKAAKKFAKKYNLEVQVHGNTVHVH",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 801,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1587.pdb": {
+      "wt_seq": "QTIHNGDQTYHYDNPEEAIKVAQKLAKIYNLTVTVKGNTVQVH",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 760,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1615.pdb": {
+      "wt_seq": "KQVQVGDEKYTFDTPEEARKFAEKVAKEKNLKVTEKNGNFHVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 760,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1702.pdb": {
+      "wt_seq": "TTIHVGDLTLKYDNPKKAYEIAKKLAKKYNLTVTIKNGKITVT",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 813,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1716.pdb": {
+      "wt_seq": "TEVHLGDIKLKYPNPEQAKKAAEKLAQKYNLTWTVIGDYVKIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 756,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1810.pdb": {
+      "wt_seq": "TTVKVNGTKYKFDTPEEAQKFAKKAADKYNLKVVVDGDDLRVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 738,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd3_1818.pdb": {
+      "wt_seq": "GTLIVGDIKITVPTADAAKKLAQKFAELYNLSIIQDGNTYKLT",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 789,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0003.pdb": {
+      "wt_seq": "KKVTINGVEIKFNNPEEAVKFALELAKRLNLRIEFHGDQIKIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 813,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0005.pdb": {
+      "wt_seq": "TTVEFNGLQFHFDNPEQMVKFALKVAKKLNLQVEFHGDTVKIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 782,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0256.pdb": {
+      "wt_seq": "LTVQLGNLEWHFDNPEQALKMAEELAKRYQLKVEIDNGTLKFK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 810,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0308.pdb": {
+      "wt_seq": "ATVHVQGVQIDFDNPEKAVKYAQRVAKELGLEIRFHGDTIRVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 598,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0363.pdb": {
+      "wt_seq": "VTVDIKGMEYHFDNPEEAKKFAERMAKELGGELKVENGTLKVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 799,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0371.pdb": {
+      "wt_seq": "VTVHVNRYTYHFDNPEEAEKFAREMAKRLNMTVEIHGNTLKVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 813,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0469.pdb": {
+      "wt_seq": "ITIHVNGVTYHFDNPEEAEKFAQKMAKTYQLKMEIHNGEFHME",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 790,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0470.pdb": {
+      "wt_seq": "MTVRVDGVDYEFSSLEEAVRFALKMAKSKGAEVQLHNGTFHVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 792,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0481.pdb": {
+      "wt_seq": "KTVHVNGVQYDFDNPEQAERFAKEMAKKAGLQIQFHGDQIKIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 805,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0647.pdb": {
+      "wt_seq": "MQVTWGNVTVTFSNPEEAKKYAEKVARKLGGQVELHNGQFRIK",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 808,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0763.pdb": {
+      "wt_seq": "LTVHVGNVTYHFDNPEQAEEWAKRMAKKYQGQIHVKDGQFRIE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 807,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0784.pdb": {
+      "wt_seq": "KTVHVDGVEYRFNNPEEADKFVKRLVKEKNGNVEVRGDTYHVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 734,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EEHEE_rd4_0794.pdb": {
+      "wt_seq": "TTVHVNGVTYHFPNPEEAKKFVDRVVKEAGLTVEVKGNQWDVE",
+      "length": 43,
+      "wt_cluster": "EEHEE",
+      "orig_split": "train0",
+      "n_muts": 806,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd1_0101.pdb": {
+      "wt_seq": "TETREFDNEEEARKEAERLRRKGQDVQIRKKGNRWELRRT",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 732,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd1_0407.pdb": {
+      "wt_seq": "SQTQRTQDENEARRIAEEWKRRGYDVEVRNRNGHWEVTWD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 726,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd1_0459.pdb": {
+      "wt_seq": "TERYETTDPREAERIKRELKKRGKKVEVREKNGKFEITSK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 654,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0152.pdb": {
+      "wt_seq": "TETRTFTDEREARRFEQEARDNGKDVQVRESNGKFEVRVK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 696,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0191.pdb": {
+      "wt_seq": "TTEYTFTDDEEARRAIEELKKRGLTFRYEKHGTTWRVRVD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 643,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0196.pdb": {
+      "wt_seq": "TETRTFDSEEEAKKAQKEAEKQGRTVTITRRDDRWEVRFD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 735,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0372.pdb": {
+      "wt_seq": "ETEYTFDDKREADRAAKEAQNNGLRVHVTKDGNRWKVRID",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 730,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0487.pdb": {
+      "wt_seq": "TETYKYDDKREAEKAAEEFRRRGITVTVEERNGTWVLESK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 728,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0601.pdb": {
+      "wt_seq": "TYTYKLTDEEASRRAEDEWRNRGYDVRVRNNNGTWEVEVR",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 657,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_0751.pdb": {
+      "wt_seq": "TETYETTDETEARKIAEELKRRGLTFRIERHGTTIRIESD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 629,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_1106.pdb": {
+      "wt_seq": "ERTETYDDEEQARRAEEEARRKGKEVEVRRENDRWKVRIK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 646,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd2_1257.pdb": {
+      "wt_seq": "EEERTFTNEEEARKAKKEAEKRGLRVTVTKDGTTWRVRIG",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 664,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd3_0035.pdb": {
+      "wt_seq": "TEHYTFHTEEQAQRAAKKFKKQGLPVTIHEKNGKFTLQVN",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 705,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd3_0053.pdb": {
+      "wt_seq": "TYTFKVDNKDQAKKAAKWAKKLGLSFQIEKHGDTFKITVQ",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 711,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0044.pdb": {
+      "wt_seq": "RYTFRTRGPEQMKRVVEWARRQNLSYRVEVHGDEYIIHAE",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 640,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0086.pdb": {
+      "wt_seq": "EIHIRTNGEEQARKVYKMLAKRNYDVKIEQHNGQWVVTAS",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 665,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0098.pdb": {
+      "wt_seq": "KWTITVQGEEAIKWAIKVAEARNLDYTVHIDGDQAHITIE",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 714,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0172.pdb": {
+      "wt_seq": "EVHFESHGEEQAMRVVKMLKKRNLTVEVKVENNKWIITAK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 676,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0195.pdb": {
+      "wt_seq": "KITVTFNGEEKARRYYKKMQKHNLKVEIRVENNQWVVHVE",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 745,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0325.pdb": {
+      "wt_seq": "RLHIEVEGTELMKKLVEEAKRRNLNVRAKVENGKWIIEID",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "val0",
+      "n_muts": 722,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0394.pdb": {
+      "wt_seq": "AITFRFEGQEKAKKFYEKLMRQNLEATIHIHGDEVHVTVH",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 661,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0463.pdb": {
+      "wt_seq": "SEHYTFDGEEQAIRFMRDMEAKNLKYELQIHNGKYIIQVD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 732,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0502.pdb": {
+      "wt_seq": "RYTITVNGEEQMKEAIKYMKKMNLNVEARVENGQFIITAD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "val0",
+      "n_muts": 702,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0625.pdb": {
+      "wt_seq": "RITITTHGKEQAMKAMKKMQAQNLEVHVRVENGQWVITAD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 663,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0726.pdb": {
+      "wt_seq": "DIEITTNGEEDAKRVIKELQKRNLEYHIEVHGNQWVIKVR",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 694,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0840.pdb": {
+      "wt_seq": "KMTIRVKGKELARRIAKEMKDRNLKVEIHEHGDEVILEIE",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 690,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0864.pdb": {
+      "wt_seq": "EETYEVDGEEQLKKVEKMLRDRNLDVEVEIHNGKFVIRAK",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "val0",
+      "n_muts": 570,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "EHEE_rd4_0877.pdb": {
+      "wt_seq": "RVQYHVEGTEAAIQFLREVKAQNLEVHVERKGDKYIIHVD",
+      "length": 40,
+      "wt_cluster": "EHEE",
+      "orig_split": "train0",
+      "n_muts": 689,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HEEH_KT_rd6_0007.pdb": {
+      "wt_seq": "SIEEEIKKAEEAKEKGKTFIHGDFVATTEELLDELLKRLRKKL",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 796,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_0280.pdb": {
+      "wt_seq": "SEIVKHAEEALERGEFVRIEHNGRVIEIRNEEALEELRRWVEK",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 798,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_0746.pdb": {
+      "wt_seq": "DEEIEKWIETLLKRNISLRVNGKDLEIGSEEFKEWVEKFIKEV",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "test0",
+      "n_muts": 802,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_0790.pdb": {
+      "wt_seq": "SEEEEEEWRRAKERGEEIIILGILWKPNDEEAERRIKEALRRV",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 794,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_0793.pdb": {
+      "wt_seq": "TEEFVRLWREAVRHNQTLHWNGTDFIPGDEWAEEFARREEEKL",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "train0",
+      "n_muts": 791,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_0872.pdb": {
+      "wt_seq": "SEEELIEKAEKLRKEFEFIWNGIRFIIRENADEIRRFEELLKE",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "train0",
+      "n_muts": 786,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_1415.pdb": {
+      "wt_seq": "SEEELEEFAKEVLRRGITIIVNGIRITEVEIFVKVLREILEKR",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "train0",
+      "n_muts": 814,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_3546.pdb": {
+      "wt_seq": "SEEDKEREHWERLNRDFELRVLDTTFIAHHAEEVIKLLRWLEK",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "train0",
+      "n_muts": 798,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_KT_rd6_3632.pdb": {
+      "wt_seq": "DAEELIELVERALKEGREIILLGVRITSEEAGKWFIEWIRRFL",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "train0",
+      "n_muts": 793,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_rd3_0055.pdb": {
+      "wt_seq": "TIEDAIKKLLKLAQKGQPYTFGDFTVTSEEEAKKLAKWLKKQL",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 794,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_rd3_0223.pdb": {
+      "wt_seq": "TIDEIIKALEQAVKDNKPIQVGNYTVTSADEAEKLAKKLKKEY",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 765,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_rd4_0094.pdb": {
+      "wt_seq": "IEEVKKIVSEIQSKQLTRITINGNTYQVNSPEELVEYVRKVFS",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "test0",
+      "n_muts": 801,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_rd4_0097.pdb": {
+      "wt_seq": "DVEEQIRRLEEVLKKNQPVTWNGTTYTDPNEIKKVIEELRKSM",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 812,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HEEH_rd4_0349.pdb": {
+      "wt_seq": "DWREIAKLAEEALKKQQPVTVNGQTFNDPNEIKKLLETAQKAI",
+      "length": 43,
+      "wt_cluster": "HEEH",
+      "orig_split": "val0",
+      "n_muts": 806,
+      "is_denovo": true,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_003"
+    },
+    "HHH_rd1_0142.pdb": {
+      "wt_seq": "RKWEEIAERLREEFNINPEEAREAVEKAGGNEEEARRIVKKRL",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 799,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0244.pdb": {
+      "wt_seq": "QEEEKEIKRLAKKFNASEEEARRAWKKAGGDPETAEKILKKKG",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 766,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0335.pdb": {
+      "wt_seq": "TEDEKKIQELLKRANGDVSKAEKLAQSQGNEELARRLREYANK",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 810,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0473.pdb": {
+      "wt_seq": "QKEELKEKAKEAVKRGNKDKARELLKRAGISEEEAKKIIKKIE",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 802,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0493.pdb": {
+      "wt_seq": "RDEDEKEKIKEALKRGNEDKAKEIAKRANVSPEEYERLRKEAE",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 808,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0516.pdb": {
+      "wt_seq": "DEDSERELEKLRKNNASKEEIKEVLKRLGFSEDEAKKLAEKAG",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 792,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0578.pdb": {
+      "wt_seq": "DENEERIRAFALYKGIDPEKARELWERGEINKDDEEKAWREYK",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "val0",
+      "n_muts": 789,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0598.pdb": {
+      "wt_seq": "TEDARKEAKKIIDNGGSPDEAAKFIKKYGLSEDQARELVKRAL",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 782,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0606.pdb": {
+      "wt_seq": "PDDEWKERLREAEEKNNWKLFEELARKAGVSEEKIEEWKRRWS",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 797,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd1_0949.pdb": {
+      "wt_seq": "SEEKKKAKERLERLGASSELARELLDRANGNAEKAERLLRKLL",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 785,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd2_0155.pdb": {
+      "wt_seq": "PPDDERKKAEKAARSGNEEKAREILERLGYSEDEARELAKRLR",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 790,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd2_0181.pdb": {
+      "wt_seq": "PKDQAKKEIEKALRNGDEEKAKRLAKKYGISDDDWKELKKRVS",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 810,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0124.pdb": {
+      "wt_seq": "TEEVEKIVRELQKRGVSQEEIQRILKRNGIDPRDVEHVVRRLR",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 803,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0395.pdb": {
+      "wt_seq": "SEEAEKRARELYKRGVSKEQIKEVLKRLGVDPKEVEEIVRRIK",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 774,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0557.pdb": {
+      "wt_seq": "PEEVRRLVEELYRKGVSPEQVKKILKKQGIDEREIEKVLRRIG",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 796,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0613.pdb": {
+      "wt_seq": "PEDLERKVRELQKNGVSPEQIEKILRRDGVDEREVQELVKKVS",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "test0",
+      "n_muts": 770,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0676.pdb": {
+      "wt_seq": "ADDEVAKLLVDAYRKNDEDKLEEVKKRYNISDEQVKRLIRKVL",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 804,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0816.pdb": {
+      "wt_seq": "SDEEKKVRDQAKRLGVNTEQLLKWARRQGDEDLVRIVERLLRS",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "val0",
+      "n_muts": 732,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "HHH_rd4_0870.pdb": {
+      "wt_seq": "EEEEKKKEEIARLLGVSKEDVERILKKNNLDIEQLLRRVQREN",
+      "length": 43,
+      "wt_cluster": "HHH",
+      "orig_split": "train0",
+      "n_muts": 805,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r10_437_TrROS_Hall.pdb": {
+      "wt_seq": "EPELVFKVRVRTKDGRELEIEVSAEDLEKLLEALPDIEEVEIEEVEP",
+      "length": 47,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 876,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r10_490_TrROS_Hall.pdb": {
+      "wt_seq": "KVTIVVENIKVFGEDGKLTDEARRLLEKALEEAKRFPGKEVEIVLLP",
+      "length": 47,
+      "wt_cluster": "hall",
+      "orig_split": "test0",
+      "n_muts": 883,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r10_572_TrROS_Hall.pdb": {
+      "wt_seq": "MLYVKVKTEDGEELVLEVEGMTEDEIREELAKAGFKIEEIEVYEVEP",
+      "length": 47,
+      "wt_cluster": "hall",
+      "orig_split": "test0",
+      "n_muts": 883,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_1081_TrROS_Hall.pdb": {
+      "wt_seq": "MTIKVYDPKTGEKILEIEIDPSLTPEQLKALADELRKKLPPGARIEIVP",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 893,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_233_TrROS_Hall.pdb": {
+      "wt_seq": "KTYTFRVRIVDEETGEEKEIEVTAKSEEEAKKAAEELKKKYPNLKVELE",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "val0",
+      "n_muts": 926,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_569_TrROS_Hall.pdb": {
+      "wt_seq": "MKVTIEENEETGKFTIKVKTEDGEEKTIEIPKENLEEILAKLPPNVEII",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 914,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_797_TrROS_Hall.pdb": {
+      "wt_seq": "EKTLKIVADSEEEAEALAKELAEKYNLEVTIERNPEEEGKYVITIKIKP",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 926,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_829_TrROS_Hall.pdb": {
+      "wt_seq": "MTYRVRIENADGEVVTIEISADELREKGLTLEELLPPNARIVEVEEVEP",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "val0",
+      "n_muts": 923,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r11_951_TrROS_Hall.pdb": {
+      "wt_seq": "KKKYVIKVYFEDTGKEVEIEAESKEEALEAAKRLAEELGLKIKKVEIYP",
+      "length": 49,
+      "wt_cluster": "hall",
+      "orig_split": "test0",
+      "n_muts": 921,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r12_757_TrROS_Hall.pdb": {
+      "wt_seq": "MYIVRIEVVNEETGKTEEIELEVSEEEAEELAKELAEKLPNIKEIKVEIRPLPE",
+      "length": 54,
+      "wt_cluster": "hall",
+      "orig_split": "val0",
+      "n_muts": 977,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r15_550_TrROS_Hall.pdb": {
+      "wt_seq": "EVYKVKIKIERVLPNGEKVEEEITIEVEGMSEEELLALARELAAEPGVRIKEIEIEKLPP",
+      "length": 60,
+      "wt_cluster": "hall",
+      "orig_split": "val0",
+      "n_muts": 1123,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r16_88_TrROS_Hall.pdb": {
+      "wt_seq": "EVIELKIKFKTPEQREKLKEIAKKLNAEVVEEKDGEVIIRFKTPEQAERALKEAEKLGAEVEL",
+      "length": 63,
+      "wt_cluster": "hall",
+      "orig_split": "test0",
+      "n_muts": 1185,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r18_3_TrROS_Hall.pdb": {
+      "wt_seq": "KKIKIKIKVYNPETKEVLELEIEVSEEEAEELAKKLAEELEKKGYKIEEVEI",
+      "length": 52,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 985,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r3_162_TrROS_Hall.pdb": {
+      "wt_seq": "MVIEDPKTNKLIEVEKLPDGTYKVTIYDKKTGEKKTITMSKKDLEKLLKAL",
+      "length": 51,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 957,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r4_412_TrROS_Hall.pdb": {
+      "wt_seq": "KKKIKIYIENENGEKKTIEIEVEGDIDEIAKELAKKYNVKIVKIEP",
+      "length": 46,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 865,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r4_43_TrROS_Hall.pdb": {
+      "wt_seq": "DLVTIKVPLENLEEIKKAAEKAGFKIVSISYDKENKEVTIVIEKKK",
+      "length": 46,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 861,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r6_560_TrROS_Hall.pdb": {
+      "wt_seq": "AKPPKTVTVKVEVTNADGETQTRTVTLTNLPKDLKPGDTVTLPETGQTARIVEITP",
+      "length": 56,
+      "wt_cluster": "hall",
+      "orig_split": "test0",
+      "n_muts": 1050,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r6_831_TrROS_Hall.pdb": {
+      "wt_seq": "MVYKIRDKETGKVYEVTIDEETNEITVYDVKTGKPVKTVNMTIEELKEAGYEVEPV",
+      "length": 56,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 1054,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "r7_587_TrROS_Hall.pdb": {
+      "wt_seq": "PTIVLKVSPEELKALEKAGVEIEKIEKNEDGELYITLTPEALKKAGFE",
+      "length": 48,
+      "wt_cluster": "hall",
+      "orig_split": "train0",
+      "n_muts": 892,
+      "is_denovo": true,
+      "strict_split": "train",
+      "superfamily_id": "SF_000"
+    },
+    "v2K43S_2KVV.pdb": {
+      "wt_seq": "EEWMVEKALMVRTGLGARQIESYRQGAWIEGVHFKRVSPSGESTLRGTTWYNYPEINKFIR",
+      "length": 61,
+      "wt_cluster": "55",
+      "orig_split": "val0",
+      "n_muts": 1002,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_088"
+    },
+    "v2_2HDZ.pdb": {
+      "wt_seq": "AEEIWQQSVIGDYLARFKNDRVKALKAMEMTWNNMEKKEKLMWIKKAAED",
+      "length": 50,
+      "wt_cluster": "199",
+      "orig_split": "val0",
+      "n_muts": 886,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_089"
+    },
+    "v2_2LC2.pdb": {
+      "wt_seq": "VKKMAKAIMADPNKADEVYKKWADKGYTLTQMSNFLKSKTAGKYDRVYNGYVIHLD",
+      "length": 56,
+      "wt_cluster": "16",
+      "orig_split": "val0",
+      "n_muts": 1060,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_012"
+    },
+    "v2_2LDM.pdb": {
+      "wt_seq": "SEFQINEQVLASWSDSRFYPAKVTAVNKDGTYTVKFYDGVVQTVKHIHVKA",
+      "length": 51,
+      "wt_cluster": "72",
+      "orig_split": "test0",
+      "n_muts": 965,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_090"
+    },
+    "v2_2LXE.pdb": {
+      "wt_seq": "VLKALERTRQLDIPDEKTMPVLMKLLEEAGGNWSYIKLDNYTALVDAIYSVED",
+      "length": 53,
+      "wt_cluster": "112",
+      "orig_split": "train0",
+      "n_muts": 997,
+      "is_denovo": false,
+      "strict_split": "train",
+      "superfamily_id": "SF_091"
+    },
+    "v2_2M5A.pdb": {
+      "wt_seq": "VDNKFNKEQQNAFYEILHLPNLNEEQRNAFIQSLKDDPSQSANLLAEAKKLNDAQA",
+      "length": 56,
+      "wt_cluster": "71",
+      "orig_split": "test0",
+      "n_muts": 1044,
+      "is_denovo": false,
+      "strict_split": "val_screen",
+      "superfamily_id": "SF_006"
+    },
+    "v2_4UZX.pdb": {
+      "wt_seq": "SPEEIKAKALDLLNKKLHRANKFGQDQADIDSLQRQINRVEKFGVDLNSKLAEELGLV",
+      "length": 58,
+      "wt_cluster": "5",
+      "orig_split": "val0",
+      "n_muts": 1094,
+      "is_denovo": false,
+      "strict_split": "val_confirm",
+      "superfamily_id": "SF_092"
+    },
+    "v2_6IVS.pdb": {
+      "wt_seq": "NRLGIIYEIQGMKAVVLTSEGEFLIIRRRKDMKVGQQVSFENEDIYNV",
+      "length": 48,
+      "wt_cluster": "213",
+      "orig_split": "train0",
+      "n_muts": 904,
+      "is_denovo": false,
+      "strict_split": "test_locked",
+      "superfamily_id": "SF_093"
+    }
+  }
+}

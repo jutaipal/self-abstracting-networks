@@ -1,0 +1,641 @@
+{
+  "n_domainome_variants": 535051,
+  "n_domainome_domains": 521,
+  "n_unseen_homology_domains": 509,
+  "n_8mer_overlap_domains": 12,
+  "domainome_training_labels_used": 0,
+  "nuisance_artifact_report_sp": {
+    "n_samples": 141703,
+    "n_nuisance_features": 12,
+    "raw_residual_var": 0.485174,
+    "artifact_var_explained": 0.004614,
+    "artifact_r2": 0.01157,
+    "hypersphere_radius": 0.01282,
+    "raw_coef_norm": 0.13159,
+    "shrunk_coef_norm": 0.11877,
+    "shrinkage_factor": 0.90258,
+    "n_active_count_buckets": 0,
+    "top_nuisance_directions": [
+      {
+        "feature": "surf_trypsin_KR",
+        "shrunk_weight": -0.07568
+      },
+      {
+        "feature": "surf_d_charge",
+        "shrunk_weight": 0.06181
+      },
+      {
+        "feature": "surf_d_hydro",
+        "shrunk_weight": -0.03631
+      },
+      {
+        "feature": "surf_d_cys",
+        "shrunk_weight": 0.03437
+      },
+      {
+        "feature": "surf_chymo_FWYL",
+        "shrunk_weight": 0.03015
+      },
+      {
+        "feature": "surf_d_pro",
+        "shrunk_weight": 0.02503
+      },
+      {
+        "feature": "lowplddt_d_hydro",
+        "shrunk_weight": 0.01224
+      },
+      {
+        "feature": "lowplddt_trypsin_KR",
+        "shrunk_weight": -0.01193
+      }
+    ]
+  },
+  "nuisance_artifact_report_dual_protease": {
+    "n_samples": 141703,
+    "n_nuisance_features": 12,
+    "raw_residual_var": 0.666901,
+    "artifact_var_explained": 0.187181,
+    "artifact_r2": 0.29507,
+    "hypersphere_radius": 0.01503,
+    "raw_coef_norm": 0.60889,
+    "shrunk_coef_norm": 0.59386,
+    "shrinkage_factor": 0.97532,
+    "n_active_count_buckets": 0,
+    "top_nuisance_directions": [
+      {
+        "feature": "surf_d_hydro",
+        "shrunk_weight": -0.41707
+      },
+      {
+        "feature": "surf_d_cys",
+        "shrunk_weight": 0.26297
+      },
+      {
+        "feature": "surf_trypsin_KR",
+        "shrunk_weight": -0.23589
+      },
+      {
+        "feature": "surf_d_charge",
+        "shrunk_weight": 0.14565
+      },
+      {
+        "feature": "surf_d_pro",
+        "shrunk_weight": 0.11233
+      },
+      {
+        "feature": "term_trypsin_KR",
+        "shrunk_weight": -0.10997
+      },
+      {
+        "feature": "term_d_hydro",
+        "shrunk_weight": 0.06041
+      },
+      {
+        "feature": "surf_chymo_FWYL",
+        "shrunk_weight": -0.04616
+      }
+    ]
+  },
+  "nuisance_shrinkage_dual_protease": 0.97532,
+  "kantorovich_transfer_weights": {
+    "mix_nsp_sp": {
+      "alpha_star": 0.85,
+      "analytic_alpha": 1.0,
+      "primary_obj_mse": 1.200273,
+      "secondary_obj_mse": 1.055448,
+      "mixed_obj_mse": 1.05073,
+      "prior_rejected": false,
+      "used_group_weighting": true,
+      "worst_group_weight": 0.35,
+      "n_samples": 41267,
+      "n_groups": 19
+    },
+    "mix_with_esm2": {
+      "alpha_star": 0.075,
+      "analytic_alpha": 0.3531,
+      "primary_obj_mse": 1.05073,
+      "secondary_obj_mse": 1.329894,
+      "mixed_obj_mse": 1.049115,
+      "prior_rejected": false,
+      "used_group_weighting": true,
+      "worst_group_weight": 0.35,
+      "n_samples": 41267,
+      "n_groups": 19
+    }
+  },
+  "scoreboard_domainome": {
+    "Published_ESM2_650M_ZeroShot_LLR": {
+      "name": "Published_ESM2_650M_ZeroShot_LLR",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4895,
+        "per_domain_spearman_ci95": [
+          0.4777,
+          0.5007
+        ],
+        "per_domain_spearman_median": 0.5,
+        "per_domain_pearson_mean": 0.5095,
+        "pooled_spearman": 0.4182
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4882,
+        "per_domain_spearman_ci95": [
+          0.4754,
+          0.4998
+        ],
+        "per_domain_spearman_median": 0.4998,
+        "per_domain_pearson_mean": 0.508,
+        "pooled_spearman": 0.4158
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5555,
+        "per_domain_spearman_ci95": [
+          0.5395,
+          0.5709
+        ],
+        "per_domain_spearman_median": 0.5698,
+        "per_domain_pearson_mean": 0.5798,
+        "pooled_spearman": 0.4755
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": 0.01537,
+      "proteolysis_residual_corr_FWYL": 0.04195
+    },
+    "Naive_Flat_GBDT_MegaScale": {
+      "name": "Naive_Flat_GBDT_MegaScale",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4165,
+        "per_domain_spearman_ci95": [
+          0.4042,
+          0.4291
+        ],
+        "per_domain_spearman_median": 0.4229,
+        "per_domain_pearson_mean": 0.4661,
+        "pooled_spearman": 0.4139
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4126,
+        "per_domain_spearman_ci95": [
+          0.3996,
+          0.4259
+        ],
+        "per_domain_spearman_median": 0.4206,
+        "per_domain_pearson_mean": 0.4616,
+        "pooled_spearman": 0.4105
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5215,
+        "per_domain_spearman_ci95": [
+          0.5076,
+          0.5358
+        ],
+        "per_domain_spearman_median": 0.5248,
+        "per_domain_pearson_mean": 0.5916,
+        "pooled_spearman": 0.4968
+      },
+      "wt_self_bias_abs": 0.214918,
+      "antisym_mae": 1.035553,
+      "proteolysis_residual_corr_KR": -0.04696,
+      "proteolysis_residual_corr_FWYL": 0.24018
+    },
+    "Naive_SymbolicSP_NoNuisanceFact": {
+      "name": "Naive_SymbolicSP_NoNuisanceFact",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4323,
+        "per_domain_spearman_ci95": [
+          0.4212,
+          0.4443
+        ],
+        "per_domain_spearman_median": 0.4443,
+        "per_domain_pearson_mean": 0.4789,
+        "pooled_spearman": 0.4189
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4297,
+        "per_domain_spearman_ci95": [
+          0.4164,
+          0.4419
+        ],
+        "per_domain_spearman_median": 0.4423,
+        "per_domain_pearson_mean": 0.4757,
+        "pooled_spearman": 0.4162
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5267,
+        "per_domain_spearman_ci95": [
+          0.5134,
+          0.5395
+        ],
+        "per_domain_spearman_median": 0.5299,
+        "per_domain_pearson_mean": 0.5895,
+        "pooled_spearman": 0.4991
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.02537,
+      "proteolysis_residual_corr_FWYL": 0.21021
+    },
+    "NuisanceFactorized_SymbolicSP": {
+      "name": "NuisanceFactorized_SymbolicSP",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4205,
+        "per_domain_spearman_ci95": [
+          0.4095,
+          0.4325
+        ],
+        "per_domain_spearman_median": 0.4321,
+        "per_domain_pearson_mean": 0.4734,
+        "pooled_spearman": 0.4095
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4177,
+        "per_domain_spearman_ci95": [
+          0.4047,
+          0.43
+        ],
+        "per_domain_spearman_median": 0.4295,
+        "per_domain_pearson_mean": 0.47,
+        "pooled_spearman": 0.4067
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5157,
+        "per_domain_spearman_ci95": [
+          0.5023,
+          0.5286
+        ],
+        "per_domain_spearman_median": 0.5225,
+        "per_domain_pearson_mean": 0.5866,
+        "pooled_spearman": 0.4904
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.01805,
+      "proteolysis_residual_corr_FWYL": 0.20758
+    },
+    "NuisanceFactorized_DualProteaseContrast": {
+      "name": "NuisanceFactorized_DualProteaseContrast",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.3128,
+        "per_domain_spearman_ci95": [
+          0.3006,
+          0.3257
+        ],
+        "per_domain_spearman_median": 0.3248,
+        "per_domain_pearson_mean": 0.3672,
+        "pooled_spearman": 0.318
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.3093,
+        "per_domain_spearman_ci95": [
+          0.2968,
+          0.3226
+        ],
+        "per_domain_spearman_median": 0.3224,
+        "per_domain_pearson_mean": 0.363,
+        "pooled_spearman": 0.3148
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.4103,
+        "per_domain_spearman_ci95": [
+          0.3946,
+          0.425
+        ],
+        "per_domain_spearman_median": 0.4158,
+        "per_domain_pearson_mean": 0.491,
+        "pooled_spearman": 0.3997
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": 0.00426,
+      "proteolysis_residual_corr_FWYL": 0.29334
+    },
+    "Naive_NeuralSP_NoNuisanceFact": {
+      "name": "Naive_NeuralSP_NoNuisanceFact",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.446,
+        "per_domain_spearman_ci95": [
+          0.4346,
+          0.4586
+        ],
+        "per_domain_spearman_median": 0.4623,
+        "per_domain_pearson_mean": 0.4853,
+        "pooled_spearman": 0.4327
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4428,
+        "per_domain_spearman_ci95": [
+          0.4293,
+          0.4557
+        ],
+        "per_domain_spearman_median": 0.4587,
+        "per_domain_pearson_mean": 0.4816,
+        "pooled_spearman": 0.4298
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.548,
+        "per_domain_spearman_ci95": [
+          0.5343,
+          0.5618
+        ],
+        "per_domain_spearman_median": 0.5588,
+        "per_domain_pearson_mean": 0.605,
+        "pooled_spearman": 0.5163
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.03466,
+      "proteolysis_residual_corr_FWYL": 0.20762
+    },
+    "NuisanceFactorized_NeuralSP": {
+      "name": "NuisanceFactorized_NeuralSP",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.3202,
+        "per_domain_spearman_ci95": [
+          0.3067,
+          0.3338
+        ],
+        "per_domain_spearman_median": 0.3271,
+        "per_domain_pearson_mean": 0.3749,
+        "pooled_spearman": 0.3315
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.316,
+        "per_domain_spearman_ci95": [
+          0.3023,
+          0.3305
+        ],
+        "per_domain_spearman_median": 0.3242,
+        "per_domain_pearson_mean": 0.3703,
+        "pooled_spearman": 0.3278
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.4301,
+        "per_domain_spearman_ci95": [
+          0.4145,
+          0.4458
+        ],
+        "per_domain_spearman_median": 0.4402,
+        "per_domain_pearson_mean": 0.5138,
+        "pooled_spearman": 0.4188
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.01132,
+      "proteolysis_residual_corr_FWYL": 0.29208
+    },
+    "HASA_NuisanceFactorized_Transfer": {
+      "name": "HASA_NuisanceFactorized_Transfer",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4202,
+        "per_domain_spearman_ci95": [
+          0.4088,
+          0.4326
+        ],
+        "per_domain_spearman_median": 0.4311,
+        "per_domain_pearson_mean": 0.4729,
+        "pooled_spearman": 0.4107
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4173,
+        "per_domain_spearman_ci95": [
+          0.4042,
+          0.43
+        ],
+        "per_domain_spearman_median": 0.4295,
+        "per_domain_pearson_mean": 0.4694,
+        "pooled_spearman": 0.4078
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5185,
+        "per_domain_spearman_ci95": [
+          0.5051,
+          0.5316
+        ],
+        "per_domain_spearman_median": 0.5257,
+        "per_domain_pearson_mean": 0.5905,
+        "pooled_spearman": 0.4936
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.01697,
+      "proteolysis_residual_corr_FWYL": 0.22373
+    },
+    "ProteaseOnly_NF_SymbolicSP": {
+      "name": "ProteaseOnly_NF_SymbolicSP",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4253,
+        "per_domain_spearman_ci95": [
+          0.4142,
+          0.4374
+        ],
+        "per_domain_spearman_median": 0.4363,
+        "per_domain_pearson_mean": 0.4774,
+        "pooled_spearman": 0.4132
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4226,
+        "per_domain_spearman_ci95": [
+          0.4096,
+          0.4348
+        ],
+        "per_domain_spearman_median": 0.4339,
+        "per_domain_pearson_mean": 0.4742,
+        "pooled_spearman": 0.4104
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5207,
+        "per_domain_spearman_ci95": [
+          0.5077,
+          0.5336
+        ],
+        "per_domain_spearman_median": 0.5257,
+        "per_domain_pearson_mean": 0.5901,
+        "pooled_spearman": 0.4945
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.02087,
+      "proteolysis_residual_corr_FWYL": 0.20477
+    },
+    "ProteaseOnly_NF_NeuralSP": {
+      "name": "ProteaseOnly_NF_NeuralSP",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.3577,
+        "per_domain_spearman_ci95": [
+          0.3457,
+          0.3707
+        ],
+        "per_domain_spearman_median": 0.3618,
+        "per_domain_pearson_mean": 0.4284,
+        "pooled_spearman": 0.3579
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.3539,
+        "per_domain_spearman_ci95": [
+          0.341,
+          0.3667
+        ],
+        "per_domain_spearman_median": 0.3589,
+        "per_domain_pearson_mean": 0.4244,
+        "pooled_spearman": 0.3544
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.4629,
+        "per_domain_spearman_ci95": [
+          0.4488,
+          0.4767
+        ],
+        "per_domain_spearman_median": 0.4722,
+        "per_domain_pearson_mean": 0.5595,
+        "pooled_spearman": 0.4449
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": -0.00852,
+      "proteolysis_residual_corr_FWYL": 0.30579
+    },
+    "EqualPrior_ESM2_plus_ProtNF_NeuralSP": {
+      "name": "EqualPrior_ESM2_plus_ProtNF_NeuralSP",
+      "all_domains": {
+        "n_variants": 535051,
+        "n_domains": 521,
+        "per_domain_spearman_mean": 0.4716,
+        "per_domain_spearman_ci95": [
+          0.4594,
+          0.4838
+        ],
+        "per_domain_spearman_median": 0.4846,
+        "per_domain_pearson_mean": 0.5121,
+        "pooled_spearman": 0.4423
+      },
+      "unseen_homology_domains": {
+        "n_variants": 522962,
+        "n_domains": 509,
+        "per_domain_spearman_mean": 0.4691,
+        "per_domain_spearman_ci95": [
+          0.4559,
+          0.4821
+        ],
+        "per_domain_spearman_median": 0.4821,
+        "per_domain_pearson_mean": 0.5092,
+        "pooled_spearman": 0.4392
+      },
+      "top200_quality_domains": {
+        "n_variants": 238915,
+        "n_domains": 200,
+        "per_domain_spearman_mean": 0.5728,
+        "per_domain_spearman_ci95": [
+          0.5587,
+          0.5868
+        ],
+        "per_domain_spearman_median": 0.5784,
+        "per_domain_pearson_mean": 0.628,
+        "pooled_spearman": 0.5248
+      },
+      "wt_self_bias_abs": 0.0,
+      "antisym_mae": 0.0,
+      "proteolysis_residual_corr_KR": 0.00099,
+      "proteolysis_residual_corr_FWYL": 0.1979
+    }
+  },
+  "total_wall_seconds": 407.46,
+  "protease_only_artifact_report": {
+    "n_samples": 141703,
+    "n_nuisance_features": 6,
+    "raw_residual_var": 0.511028,
+    "artifact_var_explained": 0.034319,
+    "artifact_r2": 0.07395,
+    "hypersphere_radius": 0.0093,
+    "raw_coef_norm": 0.19406,
+    "shrunk_coef_norm": 0.18476,
+    "shrinkage_factor": 0.95206,
+    "n_active_count_buckets": 0,
+    "top_nuisance_directions": [
+      {
+        "feature": "surf_chymo_FWYL",
+        "shrunk_weight": -0.13425
+      },
+      {
+        "feature": "term_trypsin_KR",
+        "shrunk_weight": -0.11844
+      },
+      {
+        "feature": "lowplddt_chymo_FWYL",
+        "shrunk_weight": -0.03347
+      },
+      {
+        "feature": "lowplddt_trypsin_KR",
+        "shrunk_weight": -0.02296
+      },
+      {
+        "feature": "term_chymo_FWYL",
+        "shrunk_weight": 0.019
+      },
+      {
+        "feature": "surf_trypsin_KR",
+        "shrunk_weight": 0.00865
+      }
+    ]
+  },
+  "step5b_wall_seconds": 123.61
+}

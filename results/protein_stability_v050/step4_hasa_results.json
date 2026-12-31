@@ -1,0 +1,4040 @@
+{
+  "hasa_version": "0.5.0",
+  "seed": 42,
+  "total_wall_seconds": 823.78,
+  "rbb_diagnostics": {
+    "rbb_null_before": 0.2247,
+    "rbb_esm2_zeroshot": 0.0849,
+    "rbb_hasa_full_after": 0.0
+  },
+  "scoreboard_test_locked": {
+    "Null_TrainMean": {
+      "name": "Null_TrainMean",
+      "n_samples": 47218,
+      "pooled_mae": 0.81,
+      "pooled_rmse": 1.0226,
+      "pooled_r2": -0.0029,
+      "pooled_spearman": 0.0,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.8006,
+      "per_protein_mae_ci95": [
+        0.7755,
+        0.8249
+      ],
+      "per_protein_spearman_mean": 0.0,
+      "per_protein_spearman_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_protein_spearman_median": 0.0,
+      "per_protein_mae_median": 0.8034,
+      "nll_bits": 2.0794,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.0542,
+      "cat_resistance": 0.9458,
+      "cat_severity": 2.6235,
+      "q99_err": 3.1101,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.0,
+      "stabilizing_recall_pred_gt025": 0.0,
+      "stabilizing_precision_pred_gt05": 0.0,
+      "effect_std_ratio": 0.0,
+      "response_slope": -0.0,
+      "tail_suppression_ratio": 0.2797,
+      "pos_sign_inversion_rate": 1.0,
+      "neg_sign_inversion_rate": 0.0,
+      "group_bias_rmse": 0.267,
+      "symmetry": {
+        "wt_self_bias_abs": 0.775386,
+        "wt_self_max_abs": 0.775386,
+        "antisym_mae": 1.550771,
+        "antisym_max_abs": 1.550771
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.8947,
+          "cat_rate": 0.0834,
+          "spearman": 0.0
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.6829,
+          "cat_rate": 0.0102,
+          "spearman": 0.0
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "positive_effect_blindness",
+        "wt_self_mutation_bias",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 0.0,
+      "infer_seconds": 0.0
+    },
+    "Baseline_BLOSUM62_Affine": {
+      "name": "Baseline_BLOSUM62_Affine",
+      "n_samples": 47218,
+      "pooled_mae": 0.7912,
+      "pooled_rmse": 1.0054,
+      "pooled_r2": 0.0306,
+      "pooled_spearman": 0.1558,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.7822,
+      "per_protein_mae_ci95": [
+        0.7555,
+        0.8079
+      ],
+      "per_protein_spearman_mean": 0.1563,
+      "per_protein_spearman_ci95": [
+        0.1107,
+        0.1974
+      ],
+      "per_protein_spearman_median": 0.1579,
+      "per_protein_mae_median": 0.7893,
+      "nll_bits": 2.0549,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.051,
+      "cat_resistance": 0.949,
+      "cat_severity": 2.5972,
+      "q99_err": 3.0201,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.0,
+      "stabilizing_recall_pred_gt025": 0.0,
+      "stabilizing_precision_pred_gt05": 0.0,
+      "effect_std_ratio": 0.1649,
+      "response_slope": 0.0303,
+      "tail_suppression_ratio": 0.3057,
+      "pos_sign_inversion_rate": 1.0,
+      "neg_sign_inversion_rate": 0.0,
+      "group_bias_rmse": 0.2654,
+      "symmetry": {
+        "wt_self_bias_abs": 0.630795,
+        "wt_self_max_abs": 0.630795,
+        "antisym_mae": 1.547979,
+        "antisym_max_abs": 2.152577
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.8704,
+          "cat_rate": 0.0778,
+          "spearman": 0.1982
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.6723,
+          "cat_rate": 0.0107,
+          "spearman": 0.1271
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "positive_effect_blindness",
+        "wt_self_mutation_bias",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 0.003,
+      "infer_seconds": 0.0,
+      "extra": {
+        "slope": 0.11137,
+        "intercept": -0.6308
+      }
+    },
+    "Baseline_KyteDoolittle_ZeroInt": {
+      "name": "Baseline_KyteDoolittle_ZeroInt",
+      "n_samples": 47218,
+      "pooled_mae": 0.8846,
+      "pooled_rmse": 1.2158,
+      "pooled_r2": -0.4177,
+      "pooled_spearman": 0.2946,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.8723,
+      "per_protein_mae_ci95": [
+        0.8209,
+        0.9275
+      ],
+      "per_protein_spearman_mean": 0.2988,
+      "per_protein_spearman_ci95": [
+        0.2648,
+        0.3404
+      ],
+      "per_protein_spearman_median": 0.31,
+      "per_protein_mae_median": 0.8963,
+      "nll_bits": 2.329,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.1121,
+      "cat_resistance": 0.8879,
+      "cat_severity": 2.7113,
+      "q99_err": 3.6579,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.6852,
+      "stabilizing_recall_pred_gt025": 0.361,
+      "stabilizing_precision_pred_gt05": 0.3747,
+      "effect_std_ratio": 0.294,
+      "response_slope": 0.098,
+      "tail_suppression_ratio": 0.1061,
+      "pos_sign_inversion_rate": 0.3148,
+      "neg_sign_inversion_rate": 0.3719,
+      "group_bias_rmse": 0.7683,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 1.0573,
+          "cat_rate": 0.1595,
+          "spearman": 0.3882
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.6254,
+          "cat_rate": 0.041,
+          "spearman": 0.0448
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 0.0,
+      "infer_seconds": 0.0,
+      "extra": {
+        "slope": 0.06927,
+        "intercept": 0.0
+      }
+    },
+    "Baseline_3D_MiyazawaJernigan": {
+      "name": "Baseline_3D_MiyazawaJernigan",
+      "n_samples": 47218,
+      "pooled_mae": 0.8549,
+      "pooled_rmse": 1.1711,
+      "pooled_r2": -0.3153,
+      "pooled_spearman": 0.3579,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.8434,
+      "per_protein_mae_ci95": [
+        0.7937,
+        0.8966
+      ],
+      "per_protein_spearman_mean": 0.3626,
+      "per_protein_spearman_ci95": [
+        0.3258,
+        0.4072
+      ],
+      "per_protein_spearman_median": 0.3735,
+      "per_protein_mae_median": 0.87,
+      "nll_bits": 2.275,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.1008,
+      "cat_resistance": 0.8992,
+      "cat_severity": 2.6708,
+      "q99_err": 3.5074,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.7855,
+      "stabilizing_recall_pred_gt025": 0.503,
+      "stabilizing_precision_pred_gt05": 0.3458,
+      "effect_std_ratio": 0.4267,
+      "response_slope": 0.1897,
+      "tail_suppression_ratio": 0.1998,
+      "pos_sign_inversion_rate": 0.2145,
+      "neg_sign_inversion_rate": 0.3539,
+      "group_bias_rmse": 0.7598,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 1.0169,
+          "cat_rate": 0.1393,
+          "spearman": 0.4694
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.6118,
+          "cat_rate": 0.0432,
+          "spearman": 0.0408
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 0.0,
+      "infer_seconds": 0.0,
+      "extra": {
+        "slope": 0.05552,
+        "intercept": 0.0
+      }
+    },
+    "Published_ESM2_650M_ZeroShot_LLR": {
+      "name": "Published_ESM2_650M_ZeroShot_LLR",
+      "n_samples": 47218,
+      "pooled_mae": 0.7056,
+      "pooled_rmse": 0.9558,
+      "pooled_r2": 0.1238,
+      "pooled_spearman": 0.4009,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.6969,
+      "per_protein_mae_ci95": [
+        0.6526,
+        0.7467
+      ],
+      "per_protein_spearman_mean": 0.4454,
+      "per_protein_spearman_ci95": [
+        0.3609,
+        0.5152
+      ],
+      "per_protein_spearman_median": 0.4927,
+      "per_protein_mae_median": 0.7007,
+      "nll_bits": 1.9819,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.0506,
+      "cat_resistance": 0.9494,
+      "cat_severity": 2.544,
+      "q99_err": 2.871,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.291,
+      "stabilizing_recall_pred_gt025": 0.1341,
+      "stabilizing_precision_pred_gt05": 0.6035,
+      "effect_std_ratio": 0.6734,
+      "response_slope": 0.2887,
+      "tail_suppression_ratio": 0.4779,
+      "pos_sign_inversion_rate": 0.709,
+      "neg_sign_inversion_rate": 0.0469,
+      "group_bias_rmse": 0.3833,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.8063,
+          "cat_rate": 0.0716,
+          "spearman": 0.398
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.5545,
+          "cat_rate": 0.019,
+          "spearman": 0.3481
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "positive_effect_blindness",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 0.0,
+      "infer_seconds": 0.0,
+      "extra": {
+        "slope": 0.21995,
+        "intercept": 0.0
+      }
+    },
+    "CrossDataset_MGnify_dG_ZeroShot": {
+      "name": "CrossDataset_MGnify_dG_ZeroShot",
+      "n_samples": 47218,
+      "pooled_mae": 0.7433,
+      "pooled_rmse": 1.0637,
+      "pooled_r2": -0.0852,
+      "pooled_spearman": 0.5198,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.7303,
+      "per_protein_mae_ci95": [
+        0.6713,
+        0.7999
+      ],
+      "per_protein_spearman_mean": 0.5568,
+      "per_protein_spearman_ci95": [
+        0.5119,
+        0.6057
+      ],
+      "per_protein_spearman_median": 0.5669,
+      "per_protein_mae_median": 0.7192,
+      "nll_bits": 2.1362,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.08,
+      "cat_resistance": 0.92,
+      "cat_severity": 2.6727,
+      "q99_err": 3.4028,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.7959,
+      "stabilizing_recall_pred_gt025": 0.4573,
+      "stabilizing_precision_pred_gt05": 0.4307,
+      "effect_std_ratio": 0.4518,
+      "response_slope": 0.226,
+      "tail_suppression_ratio": 0.2324,
+      "pos_sign_inversion_rate": 0.2041,
+      "neg_sign_inversion_rate": 0.1685,
+      "group_bias_rmse": 0.6388,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.8885,
+          "cat_rate": 0.1141,
+          "spearman": 0.5684
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.5254,
+          "cat_rate": 0.0289,
+          "spearman": 0.355
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 0.0,
+      "infer_seconds": 0.0,
+      "extra": {
+        "megascale_labels_used": 0
+      }
+    },
+    "Ablation_Flat_GBDT_MutationRow": {
+      "name": "Ablation_Flat_GBDT_MutationRow",
+      "n_samples": 47218,
+      "pooled_mae": 0.5174,
+      "pooled_rmse": 0.7016,
+      "pooled_r2": 0.528,
+      "pooled_spearman": 0.6981,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5174,
+      "per_protein_mae_ci95": [
+        0.4927,
+        0.544
+      ],
+      "per_protein_spearman_mean": 0.7206,
+      "per_protein_spearman_ci95": [
+        0.6954,
+        0.745
+      ],
+      "per_protein_spearman_median": 0.7364,
+      "per_protein_mae_median": 0.4931,
+      "nll_bits": 1.5358,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.0161,
+      "cat_resistance": 0.9839,
+      "cat_severity": 2.4028,
+      "q99_err": 2.2078,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.3088,
+      "stabilizing_recall_pred_gt025": 0.0675,
+      "stabilizing_precision_pred_gt05": 0.7407,
+      "effect_std_ratio": 0.7773,
+      "response_slope": 0.5691,
+      "tail_suppression_ratio": 0.7243,
+      "pos_sign_inversion_rate": 0.6912,
+      "neg_sign_inversion_rate": 0.0043,
+      "group_bias_rmse": 0.2825,
+      "symmetry": {
+        "wt_self_bias_abs": 0.226626,
+        "wt_self_max_abs": 1.910023,
+        "antisym_mae": 0.947712,
+        "antisym_max_abs": 4.598957
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.5925,
+          "cat_rate": 0.023,
+          "spearman": 0.7293
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4046,
+          "cat_rate": 0.0057,
+          "spearman": 0.5664
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "positive_effect_blindness",
+        "wt_self_mutation_bias",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 3.099,
+      "infer_seconds": 0.295
+    },
+    "Ablation_Flat_NeuralMLP": {
+      "name": "Ablation_Flat_NeuralMLP",
+      "n_samples": 47218,
+      "pooled_mae": 0.508,
+      "pooled_rmse": 0.7036,
+      "pooled_r2": 0.5253,
+      "pooled_spearman": 0.7022,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5094,
+      "per_protein_mae_ci95": [
+        0.4818,
+        0.541
+      ],
+      "per_protein_spearman_mean": 0.7197,
+      "per_protein_spearman_ci95": [
+        0.6972,
+        0.7442
+      ],
+      "per_protein_spearman_median": 0.7275,
+      "per_protein_mae_median": 0.4783,
+      "nll_bits": 1.3271,
+      "has_native_uncertainty": true,
+      "cov90": 0.8935,
+      "cat_rate_gt2": 0.0171,
+      "cat_resistance": 0.9829,
+      "cat_severity": 2.4266,
+      "q99_err": 2.259,
+      "cat_detection_auroc": 0.7954,
+      "stabilizing_recall_pred_gt0": 0.3823,
+      "stabilizing_recall_pred_gt025": 0.0775,
+      "stabilizing_precision_pred_gt05": 1.0,
+      "effect_std_ratio": 0.8202,
+      "response_slope": 0.5994,
+      "tail_suppression_ratio": 0.7291,
+      "pos_sign_inversion_rate": 0.6177,
+      "neg_sign_inversion_rate": 0.0064,
+      "group_bias_rmse": 0.2807,
+      "symmetry": {
+        "wt_self_bias_abs": 0.173275,
+        "wt_self_max_abs": 2.073696,
+        "antisym_mae": 0.786714,
+        "antisym_max_abs": 3.894113
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.5819,
+          "cat_rate": 0.024,
+          "spearman": 0.7315
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.3972,
+          "cat_rate": 0.0069,
+          "spearman": 0.5737
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "positive_effect_blindness",
+        "wt_self_mutation_bias",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 7.606,
+      "infer_seconds": 0.2
+    },
+    "Crystal_SymbolicSP_3DPhysicsOnly": {
+      "name": "Crystal_SymbolicSP_3DPhysicsOnly",
+      "n_samples": 47218,
+      "pooled_mae": 0.6655,
+      "pooled_rmse": 0.9457,
+      "pooled_r2": 0.1423,
+      "pooled_spearman": 0.5015,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.6604,
+      "per_protein_mae_ci95": [
+        0.6267,
+        0.7015
+      ],
+      "per_protein_spearman_mean": 0.5111,
+      "per_protein_spearman_ci95": [
+        0.4759,
+        0.5504
+      ],
+      "per_protein_spearman_median": 0.5219,
+      "per_protein_mae_median": 0.6384,
+      "nll_bits": 1.7717,
+      "has_native_uncertainty": true,
+      "cov90": 0.8803,
+      "cat_rate_gt2": 0.0562,
+      "cat_resistance": 0.9438,
+      "cat_severity": 2.6053,
+      "q99_err": 3.0809,
+      "cat_detection_auroc": 0.8004,
+      "stabilizing_recall_pred_gt0": 0.6768,
+      "stabilizing_recall_pred_gt025": 0.4459,
+      "stabilizing_precision_pred_gt05": 0.4319,
+      "effect_std_ratio": 0.6831,
+      "response_slope": 0.3796,
+      "tail_suppression_ratio": 0.4395,
+      "pos_sign_inversion_rate": 0.3232,
+      "neg_sign_inversion_rate": 0.1612,
+      "group_bias_rmse": 0.4627,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.7874,
+          "cat_rate": 0.0815,
+          "spearman": 0.555
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4825,
+          "cat_rate": 0.0181,
+          "spearman": 0.3894
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 9.816,
+      "infer_seconds": 0.675,
+      "extra": {
+        "top_laws": [
+          {
+            "term": "d(tanh(0.5*mj_contact))",
+            "weight": 1.32698
+          },
+          {
+            "term": "plddt*d(mj_contact)",
+            "weight": 1.1424
+          },
+          {
+            "term": "plddt_loc8*d(mj_contact)",
+            "weight": -1.02666
+          },
+          {
+            "term": "d(tanh(0.5*burial_hydro))",
+            "weight": 0.80445
+          },
+          {
+            "term": "cos_psi*d(mj_contact)",
+            "weight": 0.65491
+          },
+          {
+            "term": "hse_frac_up*d(mj_contact)",
+            "weight": 0.58741
+          },
+          {
+            "term": "plddt_loc8*d(ss_compat)",
+            "weight": -0.48208
+          },
+          {
+            "term": "plddt*d(ss_compat)",
+            "weight": 0.47022
+          },
+          {
+            "term": "d(tanh(0.5*ss_compat))",
+            "weight": 0.46
+          },
+          {
+            "term": "cn10*d(polarity)",
+            "weight": -0.40537
+          }
+        ],
+        "training_summary": {
+          "n_basis": 387,
+          "tobit_used": true,
+          "n_censored": 1070,
+          "sigma_hom": 0.87759,
+          "n_forward": 141703,
+          "n_reverse": 141703,
+          "n_mutant_pairs": 190044,
+          "stabilizing_fraction": 0.5
+        }
+      }
+    },
+    "Crystal_SymbolicSP_Full3D_ESM2": {
+      "name": "Crystal_SymbolicSP_Full3D_ESM2",
+      "n_samples": 47218,
+      "pooled_mae": 0.5526,
+      "pooled_rmse": 0.7711,
+      "pooled_r2": 0.4298,
+      "pooled_spearman": 0.6402,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.552,
+      "per_protein_mae_ci95": [
+        0.5211,
+        0.5907
+      ],
+      "per_protein_spearman_mean": 0.6722,
+      "per_protein_spearman_ci95": [
+        0.6367,
+        0.7032
+      ],
+      "per_protein_spearman_median": 0.6824,
+      "per_protein_mae_median": 0.5175,
+      "nll_bits": 1.5297,
+      "has_native_uncertainty": true,
+      "cov90": 0.8827,
+      "cat_rate_gt2": 0.0265,
+      "cat_resistance": 0.9735,
+      "cat_severity": 2.5201,
+      "q99_err": 2.5493,
+      "cat_detection_auroc": 0.7761,
+      "stabilizing_recall_pred_gt0": 0.5506,
+      "stabilizing_recall_pred_gt025": 0.3481,
+      "stabilizing_precision_pred_gt05": 0.6446,
+      "effect_std_ratio": 0.7892,
+      "response_slope": 0.5325,
+      "tail_suppression_ratio": 0.6251,
+      "pos_sign_inversion_rate": 0.4494,
+      "neg_sign_inversion_rate": 0.049,
+      "group_bias_rmse": 0.3345,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6339,
+          "cat_rate": 0.0355,
+          "spearman": 0.671
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4306,
+          "cat_rate": 0.0129,
+          "spearman": 0.5052
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 36.5,
+      "infer_seconds": 2.152,
+      "extra": {
+        "top_laws": [
+          {
+            "term": "d(esm2_logp)",
+            "weight": 0.42211
+          },
+          {
+            "term": "plddt_loc8*d(mj_contact)",
+            "weight": -0.41303
+          },
+          {
+            "term": "plddt*d(mj_contact)",
+            "weight": 0.4005
+          },
+          {
+            "term": "plddt_loc8*d(ss_compat)",
+            "weight": -0.29741
+          },
+          {
+            "term": "d(tanh(0.5*esm2_prob))",
+            "weight": -0.29537
+          },
+          {
+            "term": "plddt*d(ss_compat)",
+            "weight": 0.27758
+          },
+          {
+            "term": "plddt_loc8*d(esm2_rankz)",
+            "weight": -0.20423
+          },
+          {
+            "term": "wcn*d(esm2_rankz)",
+            "weight": 0.18883
+          },
+          {
+            "term": "cos_psi*d(ss_compat)",
+            "weight": -0.17545
+          },
+          {
+            "term": "cn12*d(mj_contact)",
+            "weight": -0.16984
+          },
+          {
+            "term": "d(esm2_prob)",
+            "weight": 0.16647
+          },
+          {
+            "term": "cn10*d(polarity)",
+            "weight": -0.16511
+          }
+        ],
+        "training_summary": {
+          "n_basis": 582,
+          "tobit_used": true,
+          "n_censored": 1070,
+          "sigma_hom": 0.68516,
+          "n_forward": 141703,
+          "n_reverse": 141703,
+          "n_mutant_pairs": 190044,
+          "stabilizing_fraction": 0.5
+        }
+      }
+    },
+    "Pillar_NeuralSP_3DPhysicsOnly": {
+      "name": "Pillar_NeuralSP_3DPhysicsOnly",
+      "n_samples": 47218,
+      "pooled_mae": 0.6479,
+      "pooled_rmse": 0.9427,
+      "pooled_r2": 0.1477,
+      "pooled_spearman": 0.5154,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.6437,
+      "per_protein_mae_ci95": [
+        0.6083,
+        0.6865
+      ],
+      "per_protein_spearman_mean": 0.5268,
+      "per_protein_spearman_ci95": [
+        0.4902,
+        0.5712
+      ],
+      "per_protein_spearman_median": 0.5424,
+      "per_protein_mae_median": 0.6277,
+      "nll_bits": 1.6843,
+      "has_native_uncertainty": true,
+      "cov90": 0.9023,
+      "cat_rate_gt2": 0.056,
+      "cat_resistance": 0.944,
+      "cat_severity": 2.6626,
+      "q99_err": 3.1926,
+      "cat_detection_auroc": 0.8132,
+      "stabilizing_recall_pred_gt0": 0.6792,
+      "stabilizing_recall_pred_gt025": 0.3873,
+      "stabilizing_precision_pred_gt05": 0.3917,
+      "effect_std_ratio": 0.7277,
+      "response_slope": 0.4107,
+      "tail_suppression_ratio": 0.4823,
+      "pos_sign_inversion_rate": 0.3208,
+      "neg_sign_inversion_rate": 0.1644,
+      "group_bias_rmse": 0.4633,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.7842,
+          "cat_rate": 0.0815,
+          "spearman": 0.5365
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4433,
+          "cat_rate": 0.0177,
+          "spearman": 0.4598
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 59.431,
+      "infer_seconds": 0.491,
+      "extra": {
+        "n_seeds": 3,
+        "n_train_rows": 441954,
+        "n_censored": 1070,
+        "device": "cuda",
+        "sigma_cal": 1.1436
+      }
+    },
+    "Pillar_NeuralSP_Full3D_ESM2": {
+      "name": "Pillar_NeuralSP_Full3D_ESM2",
+      "n_samples": 47218,
+      "pooled_mae": 0.5325,
+      "pooled_rmse": 0.7563,
+      "pooled_r2": 0.4515,
+      "pooled_spearman": 0.6787,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5336,
+      "per_protein_mae_ci95": [
+        0.5021,
+        0.5732
+      ],
+      "per_protein_spearman_mean": 0.7094,
+      "per_protein_spearman_ci95": [
+        0.6697,
+        0.7408
+      ],
+      "per_protein_spearman_median": 0.7455,
+      "per_protein_mae_median": 0.4743,
+      "nll_bits": 1.3836,
+      "has_native_uncertainty": true,
+      "cov90": 0.895,
+      "cat_rate_gt2": 0.0256,
+      "cat_resistance": 0.9744,
+      "cat_severity": 2.5242,
+      "q99_err": 2.4987,
+      "cat_detection_auroc": 0.8256,
+      "stabilizing_recall_pred_gt0": 0.577,
+      "stabilizing_recall_pred_gt025": 0.3416,
+      "stabilizing_precision_pred_gt05": 0.647,
+      "effect_std_ratio": 0.8902,
+      "response_slope": 0.6227,
+      "tail_suppression_ratio": 0.7179,
+      "pos_sign_inversion_rate": 0.423,
+      "neg_sign_inversion_rate": 0.0361,
+      "group_bias_rmse": 0.3266,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6236,
+          "cat_rate": 0.0366,
+          "spearman": 0.6963
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.3959,
+          "cat_rate": 0.0092,
+          "spearman": 0.5756
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 63.849,
+      "infer_seconds": 0.175,
+      "extra": {
+        "n_seeds": 3,
+        "n_train_rows": 441954,
+        "n_censored": 1070,
+        "device": "cuda",
+        "sigma_cal": 1.108
+      }
+    },
+    "Ablation_NeuralSP_NoAllPairs_NoTobit": {
+      "name": "Ablation_NeuralSP_NoAllPairs_NoTobit",
+      "n_samples": 47218,
+      "pooled_mae": 0.5371,
+      "pooled_rmse": 0.7577,
+      "pooled_r2": 0.4494,
+      "pooled_spearman": 0.6726,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5374,
+      "per_protein_mae_ci95": [
+        0.5063,
+        0.5778
+      ],
+      "per_protein_spearman_mean": 0.7054,
+      "per_protein_spearman_ci95": [
+        0.664,
+        0.7373
+      ],
+      "per_protein_spearman_median": 0.7348,
+      "per_protein_mae_median": 0.483,
+      "nll_bits": 1.3956,
+      "has_native_uncertainty": true,
+      "cov90": 0.893,
+      "cat_rate_gt2": 0.0252,
+      "cat_resistance": 0.9748,
+      "cat_severity": 2.5231,
+      "q99_err": 2.4932,
+      "cat_detection_auroc": 0.8259,
+      "stabilizing_recall_pred_gt0": 0.5397,
+      "stabilizing_recall_pred_gt025": 0.3073,
+      "stabilizing_precision_pred_gt05": 0.6313,
+      "effect_std_ratio": 0.877,
+      "response_slope": 0.6096,
+      "tail_suppression_ratio": 0.7099,
+      "pos_sign_inversion_rate": 0.4603,
+      "neg_sign_inversion_rate": 0.0345,
+      "group_bias_rmse": 0.3286,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.625,
+          "cat_rate": 0.0361,
+          "spearman": 0.6908
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4052,
+          "cat_rate": 0.0088,
+          "spearman": 0.5708
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 40.727,
+      "infer_seconds": 0.165
+    },
+    "Ablation_Crystal_ASA_ColdStart": {
+      "name": "Ablation_Crystal_ASA_ColdStart",
+      "n_samples": 47218,
+      "pooled_mae": 0.5943,
+      "pooled_rmse": 0.7825,
+      "pooled_r2": 0.4128,
+      "pooled_spearman": 0.5876,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5898,
+      "per_protein_mae_ci95": [
+        0.564,
+        0.6154
+      ],
+      "per_protein_spearman_mean": 0.5996,
+      "per_protein_spearman_ci95": [
+        0.5556,
+        0.6403
+      ],
+      "per_protein_spearman_median": 0.6138,
+      "per_protein_mae_median": 0.5732,
+      "nll_bits": 1.6329,
+      "has_native_uncertainty": true,
+      "cov90": 0.895,
+      "cat_rate_gt2": 0.0205,
+      "cat_resistance": 0.9795,
+      "cat_severity": 2.4332,
+      "q99_err": 2.3244,
+      "cat_detection_auroc": 0.6906,
+      "stabilizing_recall_pred_gt0": 0.2011,
+      "stabilizing_recall_pred_gt025": 0.0561,
+      "stabilizing_precision_pred_gt05": 0.5439,
+      "effect_std_ratio": 0.6273,
+      "response_slope": 0.4053,
+      "tail_suppression_ratio": 0.6018,
+      "pos_sign_inversion_rate": 0.7989,
+      "neg_sign_inversion_rate": 0.0105,
+      "group_bias_rmse": 0.2611,
+      "symmetry": {
+        "wt_self_bias_abs": 0.120827,
+        "wt_self_max_abs": 0.120827,
+        "antisym_mae": 0.77279,
+        "antisym_max_abs": 3.687244
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6521,
+          "cat_rate": 0.0295,
+          "spearman": 0.6478
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.5074,
+          "cat_rate": 0.0071,
+          "spearman": 0.388
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "positive_effect_blindness",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 58.351,
+      "infer_seconds": 0.099,
+      "extra": {
+        "n_active_features": 5,
+        "active_feature_ids": [
+          "linear_15",
+          "linear_20",
+          "abs_28",
+          "xor2_6_12",
+          "linear_37"
+        ],
+        "rbb_r2": 0.00235,
+        "warm_start_report": null
+      }
+    },
+    "Ablation_Crystal_ASA_WarmStart": {
+      "name": "Ablation_Crystal_ASA_WarmStart",
+      "n_samples": 47218,
+      "pooled_mae": 0.5712,
+      "pooled_rmse": 0.7577,
+      "pooled_r2": 0.4494,
+      "pooled_spearman": 0.62,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5658,
+      "per_protein_mae_ci95": [
+        0.5411,
+        0.5959
+      ],
+      "per_protein_spearman_mean": 0.6526,
+      "per_protein_spearman_ci95": [
+        0.6079,
+        0.6879
+      ],
+      "per_protein_spearman_median": 0.6779,
+      "per_protein_mae_median": 0.5392,
+      "nll_bits": 1.556,
+      "has_native_uncertainty": true,
+      "cov90": 0.8976,
+      "cat_rate_gt2": 0.0192,
+      "cat_resistance": 0.9808,
+      "cat_severity": 2.4308,
+      "q99_err": 2.2701,
+      "cat_detection_auroc": 0.7761,
+      "stabilizing_recall_pred_gt0": 0.2721,
+      "stabilizing_recall_pred_gt025": 0.0943,
+      "stabilizing_precision_pred_gt05": 0.7903,
+      "effect_std_ratio": 0.7072,
+      "response_slope": 0.4776,
+      "tail_suppression_ratio": 0.6651,
+      "pos_sign_inversion_rate": 0.7279,
+      "neg_sign_inversion_rate": 0.0108,
+      "group_bias_rmse": 0.3026,
+      "symmetry": {
+        "wt_self_bias_abs": 0.20043,
+        "wt_self_max_abs": 0.20043,
+        "antisym_mae": 0.703948,
+        "antisym_max_abs": 2.121098
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6393,
+          "cat_rate": 0.0278,
+          "spearman": 0.6637
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4691,
+          "cat_rate": 0.0062,
+          "spearman": 0.4447
+        }
+      },
+      "overfit_verdict": "overfit_or_biased",
+      "overfit_flags": [
+        "positive_effect_blindness",
+        "wt_self_mutation_bias",
+        "antisymmetry_violation"
+      ],
+      "train_seconds": 119.035,
+      "infer_seconds": 0.34,
+      "extra": {
+        "n_active_features": 60,
+        "active_feature_ids": [
+          "linear_0",
+          "linear_1",
+          "linear_2",
+          "linear_3",
+          "linear_4",
+          "linear_5",
+          "linear_6",
+          "linear_7",
+          "linear_8",
+          "linear_9",
+          "linear_10",
+          "linear_11",
+          "linear_12",
+          "linear_13",
+          "linear_14",
+          "linear_15",
+          "linear_16",
+          "linear_17",
+          "linear_18",
+          "linear_19"
+        ],
+        "rbb_r2": 0.0,
+        "warm_start_report": {
+          "admitted": true,
+          "n_features": 58,
+          "n_tested": 35,
+          "ridge_alpha": 1.0,
+          "net_confirm_gain_bits": 4755.1069,
+          "val_screen_rmse": 0.758183,
+          "val_confirm_rmse": 0.771319
+        }
+      }
+    },
+    "Crystal_Novozhilov_RegimeSP": {
+      "name": "Crystal_Novozhilov_RegimeSP",
+      "n_samples": 47218,
+      "pooled_mae": 0.5592,
+      "pooled_rmse": 0.7881,
+      "pooled_r2": 0.4043,
+      "pooled_spearman": 0.633,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5575,
+      "per_protein_mae_ci95": [
+        0.5234,
+        0.6021
+      ],
+      "per_protein_spearman_mean": 0.6608,
+      "per_protein_spearman_ci95": [
+        0.6103,
+        0.7018
+      ],
+      "per_protein_spearman_median": 0.6847,
+      "per_protein_mae_median": 0.5244,
+      "nll_bits": 1.5623,
+      "has_native_uncertainty": true,
+      "cov90": 0.8766,
+      "cat_rate_gt2": 0.0284,
+      "cat_resistance": 0.9716,
+      "cat_severity": 2.5686,
+      "q99_err": 2.6011,
+      "cat_detection_auroc": 0.7614,
+      "stabilizing_recall_pred_gt0": 0.5839,
+      "stabilizing_recall_pred_gt025": 0.3476,
+      "stabilizing_precision_pred_gt05": 0.5496,
+      "effect_std_ratio": 0.8003,
+      "response_slope": 0.5342,
+      "tail_suppression_ratio": 0.6183,
+      "pos_sign_inversion_rate": 0.4161,
+      "neg_sign_inversion_rate": 0.0577,
+      "group_bias_rmse": 0.3401,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6482,
+          "cat_rate": 0.0403,
+          "spearman": 0.6557
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4257,
+          "cat_rate": 0.0105,
+          "spearman": 0.5112
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 37.949,
+      "infer_seconds": 0.0,
+      "extra": {
+        "partitions": [
+          [
+            "exposed_helix"
+          ],
+          [
+            "exposed_sheet"
+          ],
+          [
+            "exposed_coil"
+          ],
+          [
+            "buried_helix"
+          ],
+          [
+            "buried_sheet"
+          ],
+          [
+            "buried_coil"
+          ]
+        ],
+        "val_confirm_mae": 0.5461,
+        "pooled_cf_mae": 0.5301,
+        "fb_cost_avoided": 12.3329
+      }
+    },
+    "HASA_Full_v050": {
+      "name": "HASA_Full_v050",
+      "n_samples": 47218,
+      "pooled_mae": 0.5195,
+      "pooled_rmse": 0.7468,
+      "pooled_r2": 0.4652,
+      "pooled_spearman": 0.6911,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5136,
+      "per_protein_mae_ci95": [
+        0.4747,
+        0.5577
+      ],
+      "per_protein_spearman_mean": 0.7233,
+      "per_protein_spearman_ci95": [
+        0.6843,
+        0.7564
+      ],
+      "per_protein_spearman_median": 0.7439,
+      "per_protein_mae_median": 0.4749,
+      "nll_bits": 1.439,
+      "has_native_uncertainty": true,
+      "cov90": 0.8742,
+      "cat_rate_gt2": 0.0258,
+      "cat_resistance": 0.9742,
+      "cat_severity": 2.5164,
+      "q99_err": 2.4945,
+      "cat_detection_auroc": 0.8116,
+      "stabilizing_recall_pred_gt0": 0.6003,
+      "stabilizing_recall_pred_gt025": 0.3069,
+      "stabilizing_precision_pred_gt05": 0.6499,
+      "effect_std_ratio": 0.6679,
+      "response_slope": 0.4773,
+      "tail_suppression_ratio": 0.5471,
+      "pos_sign_inversion_rate": 0.3997,
+      "neg_sign_inversion_rate": 0.0381,
+      "group_bias_rmse": 0.3468,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6115,
+          "cat_rate": 0.0362,
+          "spearman": 0.7124
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.3815,
+          "cat_rate": 0.01,
+          "spearman": 0.5904
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 146.279,
+      "infer_seconds": 4.679,
+      "extra": {
+        "champion_name": "ParallelEKI_ContrastRidge_c3",
+        "champion_role": "2B_parallel_eki_scout",
+        "crystal_name": "VisionaryEscape_c5",
+        "fluid_name": "ParallelEKI_ContrastRidge_c3",
+        "prior_independent_shadow": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+        "cycles_completed": 6,
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited, Crystal <-> Fluid consolidated, stalled (2 cycles)",
+        "rbb_after_on_confirm": 0.0,
+        "n_active_doubt_events": 4,
+        "directives": [
+          "2A_symbolic_asa",
+          "2C_symmetry_loss",
+          "2B_parallel_eki_scout",
+          "3_consolidate",
+          "2D_visionary_audit",
+          "stop_converged"
+        ],
+        "champion_provenance": {
+          "source": "parallel_eki_contrast_ridge",
+          "pillars": [
+            "Crystal_SymbolicSP_Full",
+            "NeuralSP_Full3D_ESM2",
+            "NeuralSP_3DPhysicsOnly",
+            "ESM2_650M_ZeroShot_LLR",
+            "MGnify_dG_FiniteDiff"
+          ],
+          "weights": [
+            0.0845,
+            0.4768,
+            0.1381,
+            0.075,
+            0.2524
+          ],
+          "intercept": 0.0,
+          "uncertainty_mode": "law_of_total_variance",
+          "sigma_c_cal": 0.6538,
+          "lean_theorems": [
+            "Thm7_CorrelatedContrast"
+          ]
+        }
+      }
+    },
+    "Ablation_ParallelEKI_Only_NoASA": {
+      "name": "Ablation_ParallelEKI_Only_NoASA",
+      "n_samples": 47218,
+      "pooled_mae": 0.5195,
+      "pooled_rmse": 0.7468,
+      "pooled_r2": 0.4652,
+      "pooled_spearman": 0.6911,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5136,
+      "per_protein_mae_ci95": [
+        0.4747,
+        0.5577
+      ],
+      "per_protein_spearman_mean": 0.7233,
+      "per_protein_spearman_ci95": [
+        0.6843,
+        0.7564
+      ],
+      "per_protein_spearman_median": 0.7439,
+      "per_protein_mae_median": 0.4749,
+      "nll_bits": 1.439,
+      "has_native_uncertainty": true,
+      "cov90": 0.8742,
+      "cat_rate_gt2": 0.0258,
+      "cat_resistance": 0.9742,
+      "cat_severity": 2.5164,
+      "q99_err": 2.4945,
+      "cat_detection_auroc": 0.8116,
+      "stabilizing_recall_pred_gt0": 0.6003,
+      "stabilizing_recall_pred_gt025": 0.3069,
+      "stabilizing_precision_pred_gt05": 0.6499,
+      "effect_std_ratio": 0.6679,
+      "response_slope": 0.4773,
+      "tail_suppression_ratio": 0.5471,
+      "pos_sign_inversion_rate": 0.3997,
+      "neg_sign_inversion_rate": 0.0381,
+      "group_bias_rmse": 0.3468,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6115,
+          "cat_rate": 0.0362,
+          "spearman": 0.7124
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.3815,
+          "cat_rate": 0.01,
+          "spearman": 0.5904
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 34.003,
+      "infer_seconds": 7.876,
+      "extra": {
+        "champion_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+        "champion_role": "2C_symmetry_loss",
+        "crystal_name": null,
+        "fluid_name": "ParallelEKI_ContrastRidge_c1",
+        "prior_independent_shadow": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+        "cycles_completed": 3,
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited, stalled (1 cycles)",
+        "rbb_after_on_confirm": 0.0,
+        "n_active_doubt_events": 1,
+        "directives": [
+          "2B_parallel_eki_scout",
+          "2C_symmetry_loss",
+          "stop_converged"
+        ],
+        "champion_provenance": {
+          "source": "2C_exact_odd_antisymmetrization",
+          "base": "ParallelEKI_ContrastRidge_c1",
+          "remediated_flags": [
+            "negative_effect_overoptimism"
+          ]
+        }
+      }
+    },
+    "Ablation_Crystal_ASA_Only_NoEKI": {
+      "name": "Ablation_Crystal_ASA_Only_NoEKI",
+      "n_samples": 47218,
+      "pooled_mae": 0.5895,
+      "pooled_rmse": 0.822,
+      "pooled_r2": 0.3521,
+      "pooled_spearman": 0.5978,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.5819,
+      "per_protein_mae_ci95": [
+        0.5376,
+        0.6315
+      ],
+      "per_protein_spearman_mean": 0.6372,
+      "per_protein_spearman_ci95": [
+        0.5831,
+        0.678
+      ],
+      "per_protein_spearman_median": 0.6636,
+      "per_protein_mae_median": 0.5725,
+      "nll_bits": 1.663,
+      "has_native_uncertainty": true,
+      "cov90": 0.882,
+      "cat_rate_gt2": 0.0319,
+      "cat_resistance": 0.9681,
+      "cat_severity": 2.5266,
+      "q99_err": 2.6277,
+      "cat_detection_auroc": 0.7359,
+      "stabilizing_recall_pred_gt0": 0.5809,
+      "stabilizing_recall_pred_gt025": 0.3317,
+      "stabilizing_precision_pred_gt05": 0.6092,
+      "effect_std_ratio": 0.6385,
+      "response_slope": 0.4167,
+      "tail_suppression_ratio": 0.4928,
+      "pos_sign_inversion_rate": 0.4191,
+      "neg_sign_inversion_rate": 0.0588,
+      "group_bias_rmse": 0.4001,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {
+        "buried_core": {
+          "n": 28334,
+          "mae": 0.6776,
+          "cat_rate": 0.0434,
+          "spearman": 0.6412
+        },
+        "solvent_exposed": {
+          "n": 18884,
+          "mae": 0.4573,
+          "cat_rate": 0.0148,
+          "spearman": 0.4255
+        }
+      },
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 71.412,
+      "infer_seconds": 0.622,
+      "extra": {
+        "champion_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "champion_role": "2C_symmetry_loss",
+        "crystal_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "fluid_name": null,
+        "prior_independent_shadow": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "cycles_completed": 3,
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited",
+        "rbb_after_on_confirm": 0.00095,
+        "n_active_doubt_events": 0,
+        "directives": [
+          "2A_symbolic_asa",
+          "2C_symmetry_loss",
+          "stop_converged"
+        ],
+        "champion_provenance": {
+          "source": "2C_exact_odd_antisymmetrization",
+          "base": "CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+          "remediated_flags": [
+            "positive_effect_blindness",
+            "wt_self_mutation_bias",
+            "antisymmetry_violation"
+          ]
+        }
+      }
+    }
+  },
+  "hasa_arms": {
+    "HASA_Full_v050": {
+      "run_report": {
+        "hasa_version": "0.5.0",
+        "mission": {
+          "mission_name": "MegaScale_ZeroShot_ddG_HASA_v050",
+          "objective": "Minimize zero-shot ddG MAE/NLL on unseen protein superfamilies with exact physical symmetry.",
+          "primary_metric": "mae",
+          "catastrophic_threshold": 2.0,
+          "kraft_alpha": 0.05,
+          "min_confirm_gain_bits": 0.0,
+          "max_overfit_flags": null,
+          "hard_block_flags": [
+            "variant_effect_suppression",
+            "ood_uncertainty_inversion",
+            "wt_self_mutation_bias",
+            "antisymmetry_violation",
+            "train_val_overfitting"
+          ],
+          "require_zero_self_bias": true,
+          "require_antisymmetry": true,
+          "rbb_high_threshold": 0.05,
+          "rbb_ceiling_threshold": 0.035,
+          "noise_floor_r2_ceiling": 0.96,
+          "max_cycles": 8,
+          "max_wall_seconds": 300.0,
+          "echo_corr_threshold": 0.995,
+          "max_q99_degradation": null,
+          "student_t_nu": null,
+          "eki_resistance_bits": 2.0,
+          "maintain_prior_independent_shadow": true,
+          "enable_active_doubt": true,
+          "max_worst_group_regret_vs_shadow": 0.2,
+          "metadata": {}
+        },
+        "champion_name": "ParallelEKI_ContrastRidge_c3",
+        "champion_role": "2B_parallel_eki_scout",
+        "champion_eval": {
+          "proposal_name": "ParallelEKI_ContrastRidge_c3",
+          "role": "2B_parallel_eki_scout",
+          "cycle_idx": 3,
+          "accepted": true,
+          "confirm_mae": 0.498187,
+          "confirm_mse": 0.485962,
+          "confirm_r2": 0.446133,
+          "confirm_cat_resistance": 0.980679,
+          "confirm_det_auroc": 0.79791,
+          "raw_gain_bits": 5065.102169,
+          "kraft_selection_bits": 11.714246,
+          "struct_bits_delta": 71.0,
+          "net_mdl_gain_bits": 4980.387923,
+          "overfit_verdict": "caution",
+          "overfit_flags": [
+            "negative_effect_overoptimism"
+          ],
+          "rejection_reasons": [],
+          "provenance": {
+            "source": "parallel_eki_contrast_ridge",
+            "pillars": [
+              "Crystal_SymbolicSP_Full",
+              "NeuralSP_Full3D_ESM2",
+              "NeuralSP_3DPhysicsOnly",
+              "ESM2_650M_ZeroShot_LLR",
+              "MGnify_dG_FiniteDiff"
+            ],
+            "weights": [
+              0.0845,
+              0.4768,
+              0.1381,
+              0.075,
+              0.2524
+            ],
+            "intercept": 0.0,
+            "uncertainty_mode": "law_of_total_variance",
+            "sigma_c_cal": 0.6538,
+            "lean_theorems": [
+              "Thm7_CorrelatedContrast"
+            ],
+            "eki_resistance_tax_bits": 2.0,
+            "worst_subgroup_regret_vs_shadow": 0.0086,
+            "worst_subgroup_label": "group=SF_015"
+          }
+        },
+        "cycles_completed": 6,
+        "wall_seconds": 142.6246,
+        "cumulative_candidates_tested": 92,
+        "crystal_name": "VisionaryEscape_c5",
+        "fluid_name": "ParallelEKI_ContrastRidge_c3",
+        "prior_independent_shadow_name": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+        "active_doubt_events": [
+          {
+            "cycle_idx": 3,
+            "action": "blocked_eki_subgroup_regression",
+            "proposal": "EKI_Crystal_SymbolicSP_Full",
+            "shadow": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "worst_subgroup": "group=SF_015",
+            "worst_subgroup_regret": 0.3152
+          },
+          {
+            "cycle_idx": 3,
+            "action": "blocked_eki_subgroup_regression",
+            "proposal": "EKI_NeuralSP_3DPhysicsOnly",
+            "shadow": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "worst_subgroup": "group=SF_007",
+            "worst_subgroup_regret": 0.3114
+          },
+          {
+            "cycle_idx": 3,
+            "action": "blocked_eki_subgroup_regression",
+            "proposal": "EKI_ESM2_650M_ZeroShot_LLR",
+            "shadow": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "worst_subgroup": "group=SF_042",
+            "worst_subgroup_regret": 0.4912
+          },
+          {
+            "cycle_idx": 3,
+            "action": "blocked_eki_subgroup_regression",
+            "proposal": "EKI_MGnify_dG_FiniteDiff",
+            "shadow": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "worst_subgroup": "group=SF_020",
+            "worst_subgroup_regret": 0.6626
+          }
+        ],
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited, Crystal <-> Fluid consolidated, stalled (2 cycles)",
+        "directives": [
+          {
+            "cycle_idx": 1,
+            "target_worker": "2A_symbolic_asa",
+            "rationale": "Within-pillar critic r_BB=1.0000 >= 0.0500 (or initial Crystal bootstrap): dispatch 2A Inner Symbolic ASA loop (Lean Thm 9).",
+            "triggered_rules": [
+              "LeanThm9_MaskedChain",
+              "F34"
+            ],
+            "f43_wall_class": "none",
+            "maturity_phase": "bootstrap",
+            "metadata": {}
+          },
+          {
+            "cycle_idx": 2,
+            "target_worker": "2C_symmetry_loss",
+            "rationale": "Overfit/Symmetry Detector flagged ['antisymmetry_violation', 'positive_effect_blindness', 'wt_self_mutation_bias']; dispatching 2C Symmetry & Loss Reformulator before further feature search.",
+            "triggered_rules": [
+              "OverfitDetector",
+              "F03",
+              "F45"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "bootstrap",
+            "metadata": {
+              "flagged": [
+                "antisymmetry_violation",
+                "positive_effect_blindness",
+                "wt_self_mutation_bias"
+              ]
+            }
+          },
+          {
+            "cycle_idx": 3,
+            "target_worker": "2B_parallel_eki_scout",
+            "rationale": "Representation ceiling detected (r_BB=0.0000 < 0.0350, confirm R^2=0.3428) with 5 unused external EKI pillars: dispatch 2B Parallel EKI Scout (Lean Thms 3, 4, 6, 7).",
+            "triggered_rules": [
+              "F43_RepresentationCeiling",
+              "LeanThm3_OrthogonalSubMin",
+              "LeanThm7_Contrast"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "bootstrap",
+            "metadata": {
+              "candidate_pillars": [
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "Crystal_SymbolicSP_Full",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ]
+            }
+          },
+          {
+            "cycle_idx": 4,
+            "target_worker": "3_consolidate",
+            "rationale": "2 pillars accepted (['SymmetryReformulated_CrystalASA_HASA_Full_v050_c1', 'ParallelEKI_ContrastRidge_c3']): dispatch Tier 3 Bidirectional Crystal <-> Fluid Consolidator (joint convex/contrast fusion + Crystal physical variance transfer).",
+            "triggered_rules": [
+              "LeanThm1_Ambiguity",
+              "LeanThm5_NoOvershoot",
+              "LeanThm10_HASA"
+            ],
+            "f43_wall_class": "none",
+            "maturity_phase": "developed_progressing",
+            "metadata": {}
+          },
+          {
+            "cycle_idx": 5,
+            "target_worker": "2D_visionary_audit",
+            "rationale": "Stalled with residual headroom (stall_streak=1, confirm R^2=0.4461): dispatch 2D Visionary Escape & Red-Team.",
+            "triggered_rules": [
+              "F41",
+              "MaturityPolicy_Visionary"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "developed_stalled_with_headroom",
+            "metadata": {}
+          },
+          {
+            "cycle_idx": 6,
+            "target_worker": "stop_converged",
+            "rationale": "H-ASA converged cleanly: all EKI pillars audited, Crystal <-> Fluid consolidated, stalled (2 cycles)",
+            "triggered_rules": [
+              "F42"
+            ],
+            "f43_wall_class": "reasoning_wall_or_noise_floor",
+            "maturity_phase": "developed_stalled_with_headroom",
+            "metadata": {}
+          }
+        ],
+        "evaluations": [
+          {
+            "proposal_name": "CrystalASA_HASA_Full_v050_c1",
+            "role": "2A_symbolic_asa",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.523703,
+            "confirm_mse": 0.48454,
+            "confirm_r2": 0.447754,
+            "confirm_cat_resistance": 0.986405,
+            "confirm_det_auroc": 0.738979,
+            "raw_gain_bits": 17601.081614,
+            "kraft_selection_bits": 11.876517,
+            "struct_bits_delta": 41.0,
+            "net_mdl_gain_bits": 17548.205097,
+            "overfit_verdict": "overfit_or_biased",
+            "overfit_flags": [
+              "positive_effect_blindness",
+              "wt_self_mutation_bias",
+              "antisymmetry_violation"
+            ],
+            "rejection_reasons": [
+              "overfit_hard_block(wt_self_mutation_bias,antisymmetry_violation)"
+            ],
+            "provenance": {
+              "source": "inner_SANSession",
+              "active_features": [
+                "linear_0",
+                "linear_1",
+                "linear_2",
+                "linear_3",
+                "linear_4",
+                "linear_5",
+                "linear_6",
+                "linear_7",
+                "linear_8",
+                "linear_9",
+                "linear_10",
+                "linear_11",
+                "linear_12",
+                "linear_13",
+                "linear_14",
+                "linear_15",
+                "linear_16",
+                "linear_17",
+                "linear_18",
+                "linear_19",
+                "linear_20",
+                "linear_21",
+                "linear_22",
+                "linear_23",
+                "linear_24",
+                "linear_25",
+                "linear_26",
+                "linear_27",
+                "linear_28",
+                "linear_29",
+                "linear_30",
+                "linear_31",
+                "linear_32",
+                "linear_33",
+                "linear_34",
+                "linear_35",
+                "linear_36",
+                "linear_37",
+                "linear_38",
+                "linear_39",
+                "linear_40",
+                "linear_41",
+                "linear_42",
+                "linear_43",
+                "linear_44",
+                "linear_45",
+                "linear_46",
+                "linear_47",
+                "linear_48",
+                "linear_49",
+                "linear_50",
+                "linear_51",
+                "linear_52",
+                "linear_53",
+                "linear_54",
+                "linear_55",
+                "linear_56",
+                "linear_57",
+                "abs_28",
+                "abs_10"
+              ],
+              "rounds_completed": 5,
+              "rbb_r2": 0.0,
+              "warm_start_report": {
+                "admitted": true,
+                "n_features": 58,
+                "n_tested": 35,
+                "ridge_alpha": 1000.0,
+                "net_confirm_gain_bits": 919.0855,
+                "val_screen_rmse": 0.730085,
+                "val_confirm_rmse": 0.882342
+              }
+            }
+          },
+          {
+            "proposal_name": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "role": "2C_symmetry_loss",
+            "cycle_idx": 2,
+            "accepted": true,
+            "confirm_mae": 0.551374,
+            "confirm_mse": 0.576637,
+            "confirm_r2": 0.342788,
+            "confirm_cat_resistance": 0.975708,
+            "confirm_det_auroc": 0.670536,
+            "raw_gain_bits": 12449.204867,
+            "kraft_selection_bits": 7.906891,
+            "struct_bits_delta": 41.0,
+            "net_mdl_gain_bits": 12400.297977,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [],
+            "provenance": {
+              "source": "2C_exact_odd_antisymmetrization",
+              "base": "CrystalASA_HASA_Full_v050_c1",
+              "remediated_flags": [
+                "positive_effect_blindness",
+                "wt_self_mutation_bias",
+                "antisymmetry_violation"
+              ]
+            }
+          },
+          {
+            "proposal_name": "ParallelEKI_ContrastRidge_c3",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": true,
+            "confirm_mae": 0.498187,
+            "confirm_mse": 0.485962,
+            "confirm_r2": 0.446133,
+            "confirm_cat_resistance": 0.980679,
+            "confirm_det_auroc": 0.79791,
+            "raw_gain_bits": 5065.102169,
+            "kraft_selection_bits": 11.714246,
+            "struct_bits_delta": 71.0,
+            "net_mdl_gain_bits": 4980.387923,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [],
+            "provenance": {
+              "source": "parallel_eki_contrast_ridge",
+              "pillars": [
+                "Crystal_SymbolicSP_Full",
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ],
+              "weights": [
+                0.0845,
+                0.4768,
+                0.1381,
+                0.075,
+                0.2524
+              ],
+              "intercept": 0.0,
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 0.6538,
+              "lean_theorems": [
+                "Thm7_CorrelatedContrast"
+              ],
+              "eki_resistance_tax_bits": 2.0,
+              "worst_subgroup_regret_vs_shadow": 0.0086,
+              "worst_subgroup_label": "group=SF_015"
+            }
+          },
+          {
+            "proposal_name": "ParallelEKI_Convex_c3",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.498851,
+            "confirm_mse": 0.487371,
+            "confirm_r2": 0.444526,
+            "confirm_cat_resistance": 0.980703,
+            "confirm_det_auroc": 0.799297,
+            "raw_gain_bits": -85.735209,
+            "kraft_selection_bits": 12.451211,
+            "struct_bits_delta": -2.0,
+            "net_mdl_gain_bits": -100.186421,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-100.19b <= 0.00b; raw=-85.74b, sel=12.45b, struct=0.00b, resist=2.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_convex_fusion",
+              "pillars": [
+                "Crystal_SymbolicSP_Full",
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ],
+              "weights": [
+                0.0885,
+                0.4893,
+                0.1286,
+                0.0629,
+                0.2307
+              ],
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 0.6619,
+              "lean_theorems": [
+                "Thm1_Ambiguity",
+                "Thm3_OrthogonalSubMin",
+                "Thm5_NoOvershoot"
+              ],
+              "eki_resistance_tax_bits": 2.0,
+              "worst_subgroup_regret_vs_shadow": 0.0046,
+              "worst_subgroup_label": "group=SF_015"
+            }
+          },
+          {
+            "proposal_name": "EKI_Crystal_SymbolicSP_Full",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.530138,
+            "confirm_mse": 0.531867,
+            "confirm_r2": 0.393813,
+            "confirm_cat_resistance": 0.980386,
+            "confirm_det_auroc": 0.792117,
+            "raw_gain_bits": -2672.373811,
+            "kraft_selection_bits": 12.550747,
+            "struct_bits_delta": -92.0,
+            "net_mdl_gain_bits": -2685.924558,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-2685.92b <= 0.00b; raw=-2672.37b, sel=12.55b, struct=0.00b, resist=1.00b)",
+              "active_doubt_subgroup_veto(group=SF_015: regret=+31.5% > 20.0% vs shadow 'SymmetryReformulated_CrystalASA_HASA_Full_v050_c1')"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "Crystal_SymbolicSP_Full",
+              "screen_mse": 0.552878,
+              "modality": "symbolic_state_potential",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0,
+              "worst_subgroup_regret_vs_shadow": 0.3152,
+              "worst_subgroup_label": "group=SF_015"
+            }
+          },
+          {
+            "proposal_name": "EKI_NeuralSP_Full3D_ESM2",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.516003,
+            "confirm_mse": 0.509504,
+            "confirm_r2": 0.419301,
+            "confirm_cat_resistance": 0.981507,
+            "confirm_det_auroc": 0.806292,
+            "raw_gain_bits": -1400.611884,
+            "kraft_selection_bits": 13.036174,
+            "struct_bits_delta": -80.0,
+            "net_mdl_gain_bits": -1414.648058,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-1414.65b <= 0.00b; raw=-1400.61b, sel=13.04b, struct=0.00b, resist=1.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "NeuralSP_Full3D_ESM2",
+              "screen_mse": 0.562154,
+              "modality": "3D+ESM2_state_potential",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0,
+              "worst_subgroup_regret_vs_shadow": 0.0975,
+              "worst_subgroup_label": "group=SF_007"
+            }
+          },
+          {
+            "proposal_name": "EKI_NeuralSP_3DPhysicsOnly",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.61957,
+            "confirm_mse": 0.773101,
+            "confirm_r2": 0.11887,
+            "confirm_cat_resistance": 0.956095,
+            "confirm_det_auroc": 0.832578,
+            "raw_gain_bits": -13745.606608,
+            "kraft_selection_bits": 13.451211,
+            "struct_bits_delta": -86.0,
+            "net_mdl_gain_bits": -13760.057819,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-13760.06b <= 0.00b; raw=-13745.61b, sel=13.45b, struct=0.00b, resist=1.00b)",
+              "prior_independent_shadow_veto(eki_mse=0.773101 >= shadow_mse=0.576637)",
+              "active_doubt_subgroup_veto(group=SF_007: regret=+31.1% > 20.0% vs shadow 'SymmetryReformulated_CrystalASA_HASA_Full_v050_c1')"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "NeuralSP_3DPhysicsOnly",
+              "screen_mse": 0.789628,
+              "modality": "3D_biophysics_only",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0,
+              "worst_subgroup_regret_vs_shadow": 0.3114,
+              "worst_subgroup_label": "group=SF_007"
+            }
+          },
+          {
+            "proposal_name": "EKI_ESM2_650M_ZeroShot_LLR",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.657035,
+            "confirm_mse": 0.771756,
+            "confirm_r2": 0.120403,
+            "confirm_cat_resistance": 0.963502,
+            "confirm_det_auroc": 0.5,
+            "raw_gain_bits": -13694.033835,
+            "kraft_selection_bits": 13.813781,
+            "struct_bits_delta": -106.0,
+            "net_mdl_gain_bits": -13707.847616,
+            "overfit_verdict": "overfit_or_biased",
+            "overfit_flags": [
+              "variant_effect_suppression",
+              "positive_effect_blindness",
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-13707.85b <= 0.00b; raw=-13694.03b, sel=13.81b, struct=0.00b, resist=0.00b)",
+              "prior_independent_shadow_veto(eki_mse=0.771756 >= shadow_mse=0.576637)",
+              "active_doubt_subgroup_veto(group=SF_042: regret=+49.1% > 20.0% vs shadow 'SymmetryReformulated_CrystalASA_HASA_Full_v050_c1')",
+              "overfit_hard_block(variant_effect_suppression)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "ESM2_650M_ZeroShot_LLR",
+              "screen_mse": 0.886874,
+              "modality": "pretrained_plm_zero_shot",
+              "evidence_level": "experimentally_demonstrated",
+              "worst_subgroup_regret_vs_shadow": 0.4912,
+              "worst_subgroup_label": "group=SF_042"
+            }
+          },
+          {
+            "proposal_name": "EKI_MGnify_dG_FiniteDiff",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 3,
+            "accepted": false,
+            "confirm_mae": 0.681742,
+            "confirm_mse": 0.951552,
+            "confirm_r2": -0.084517,
+            "confirm_cat_resistance": 0.93787,
+            "confirm_det_auroc": 0.5,
+            "raw_gain_bits": -19894.354964,
+            "kraft_selection_bits": 14.135709,
+            "struct_bits_delta": -106.0,
+            "net_mdl_gain_bits": -19908.490673,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "variant_effect_suppression",
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-19908.49b <= 0.00b; raw=-19894.35b, sel=14.14b, struct=0.00b, resist=0.00b)",
+              "prior_independent_shadow_veto(eki_mse=0.951552 >= shadow_mse=0.576637)",
+              "active_doubt_subgroup_veto(group=SF_020: regret=+66.3% > 20.0% vs shadow 'SymmetryReformulated_CrystalASA_HASA_Full_v050_c1')",
+              "overfit_hard_block(variant_effect_suppression)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "MGnify_dG_FiniteDiff",
+              "screen_mse": 0.927836,
+              "modality": "cross_dataset_mgnify_dG",
+              "evidence_level": "experimentally_demonstrated",
+              "worst_subgroup_regret_vs_shadow": 0.6626,
+              "worst_subgroup_label": "group=SF_020"
+            }
+          },
+          {
+            "proposal_name": "HASA_CrystalFluid_JointRidge_c4",
+            "role": "3_consolidate",
+            "cycle_idx": 4,
+            "accepted": false,
+            "confirm_mae": 0.498888,
+            "confirm_mse": 0.488106,
+            "confirm_r2": 0.443689,
+            "confirm_cat_resistance": 0.980728,
+            "confirm_det_auroc": 0.796267,
+            "raw_gain_bits": -130.315336,
+            "kraft_selection_bits": 13.103288,
+            "struct_bits_delta": 6.0,
+            "net_mdl_gain_bits": -151.418623,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-151.42b <= 0.00b; raw=-130.32b, sel=13.10b, struct=6.00b, resist=2.00b)"
+            ],
+            "provenance": {
+              "source": "tier3_crystal_fluid_contrast_ridge",
+              "fluid_pillar": "ParallelEKI_ContrastRidge_c3",
+              "crystal_pillar": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+              "weights_fluid_crystal": [
+                1.0753,
+                -0.0876
+              ],
+              "intercept": 0.0,
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 0.9756,
+              "orthogonality": {
+                "pillar_a": "ParallelEKI_ContrastRidge_c3",
+                "pillar_b": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+                "norm_sq_a": 18240.791173,
+                "norm_sq_b": 23350.542516,
+                "cross_dot": 18571.899738,
+                "error_corr": 0.899883,
+                "satisfies_submin_theorem": false,
+                "is_f31_echo_chamber": false,
+                "optimal_weight_a": 1.0,
+                "optimal_weight_b": 0.0,
+                "diversity_gain_mse": 0.0,
+                "partial_corr_b_given_a": -0.048176
+              },
+              "eki_resistance_tax_bits": 2.0,
+              "worst_subgroup_regret_vs_shadow": 0.0126,
+              "worst_subgroup_label": "group=SF_015"
+            }
+          },
+          {
+            "proposal_name": "HASA_CrystalFluid_Convex_c4",
+            "role": "3_consolidate",
+            "cycle_idx": 4,
+            "accepted": false,
+            "confirm_mae": 0.498187,
+            "confirm_mse": 0.485962,
+            "confirm_r2": 0.446133,
+            "confirm_cat_resistance": 0.980679,
+            "confirm_det_auroc": 0.79791,
+            "raw_gain_bits": 0.0,
+            "kraft_selection_bits": 13.366322,
+            "struct_bits_delta": 4.0,
+            "net_mdl_gain_bits": -19.366322,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-19.37b <= 0.00b; raw=0.00b, sel=13.37b, struct=4.00b, resist=2.00b)"
+            ],
+            "provenance": {
+              "source": "tier3_crystal_fluid_convex",
+              "fluid_pillar": "ParallelEKI_ContrastRidge_c3",
+              "crystal_pillar": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+              "weights_fluid_crystal": [
+                1.0,
+                0.0
+              ],
+              "intercept": 0.0,
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 1.0,
+              "orthogonality": {
+                "pillar_a": "ParallelEKI_ContrastRidge_c3",
+                "pillar_b": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+                "norm_sq_a": 18240.791173,
+                "norm_sq_b": 23350.542516,
+                "cross_dot": 18571.899738,
+                "error_corr": 0.899883,
+                "satisfies_submin_theorem": false,
+                "is_f31_echo_chamber": false,
+                "optimal_weight_a": 1.0,
+                "optimal_weight_b": 0.0,
+                "diversity_gain_mse": 0.0,
+                "partial_corr_b_given_a": -0.048176
+              },
+              "eki_resistance_tax_bits": 2.0,
+              "worst_subgroup_regret_vs_shadow": 0.0086,
+              "worst_subgroup_label": "group=SF_015"
+            }
+          },
+          {
+            "proposal_name": "VisionaryEscape_c5",
+            "role": "2D_visionary_audit",
+            "cycle_idx": 5,
+            "accepted": false,
+            "confirm_mae": 0.523703,
+            "confirm_mse": 0.48454,
+            "confirm_r2": 0.447754,
+            "confirm_cat_resistance": 0.986405,
+            "confirm_det_auroc": 0.738979,
+            "raw_gain_bits": 86.774578,
+            "kraft_selection_bits": 12.60733,
+            "struct_bits_delta": -71.0,
+            "net_mdl_gain_bits": 74.167248,
+            "overfit_verdict": "overfit_or_biased",
+            "overfit_flags": [
+              "positive_effect_blindness",
+              "wt_self_mutation_bias",
+              "antisymmetry_violation"
+            ],
+            "rejection_reasons": [
+              "overfit_hard_block(wt_self_mutation_bias,antisymmetry_violation)"
+            ],
+            "provenance": {
+              "source": "2D_visionary_escape",
+              "active_features": [
+                "linear_0",
+                "linear_1",
+                "linear_2",
+                "linear_3",
+                "linear_4",
+                "linear_5",
+                "linear_6",
+                "linear_7",
+                "linear_8",
+                "linear_9",
+                "linear_10",
+                "linear_11",
+                "linear_12",
+                "linear_13",
+                "linear_14",
+                "linear_15",
+                "linear_16",
+                "linear_17",
+                "linear_18",
+                "linear_19",
+                "linear_20",
+                "linear_21",
+                "linear_22",
+                "linear_23",
+                "linear_24",
+                "linear_25",
+                "linear_26",
+                "linear_27",
+                "linear_28",
+                "linear_29",
+                "linear_30",
+                "linear_31",
+                "linear_32",
+                "linear_33",
+                "linear_34",
+                "linear_35",
+                "linear_36",
+                "linear_37",
+                "linear_38",
+                "linear_39",
+                "linear_40",
+                "linear_41",
+                "linear_42",
+                "linear_43",
+                "linear_44",
+                "linear_45",
+                "linear_46",
+                "linear_47",
+                "linear_48",
+                "linear_49",
+                "linear_50",
+                "linear_51",
+                "linear_52",
+                "linear_53",
+                "linear_54",
+                "linear_55",
+                "linear_56",
+                "linear_57",
+                "abs_28",
+                "abs_10"
+              ],
+              "rounds_completed": 6,
+              "rbb_r2": 0.0,
+              "warm_start_report": {
+                "admitted": true,
+                "n_features": 58,
+                "n_tested": 35,
+                "ridge_alpha": 1000.0,
+                "net_confirm_gain_bits": 919.0855,
+                "val_screen_rmse": 0.730085,
+                "val_confirm_rmse": 0.882342
+              }
+            }
+          }
+        ],
+        "orthogonality_audits": [
+          {
+            "pillar_a": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "pillar_b": "Crystal_SymbolicSP_Full",
+            "norm_sq_a": 23350.542516,
+            "norm_sq_b": 22815.607501,
+            "cross_dot": 19236.176899,
+            "error_corr": 0.833401,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.465236,
+            "optimal_weight_b": 0.534764,
+            "diversity_gain_mse": 0.046385,
+            "partial_corr_b_given_a": 0.30346
+          },
+          {
+            "pillar_a": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "pillar_b": "NeuralSP_Full3D_ESM2",
+            "norm_sq_a": 23350.542516,
+            "norm_sq_b": 23198.41419,
+            "cross_dot": 17082.028105,
+            "error_corr": 0.733942,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.493858,
+            "optimal_weight_b": 0.506142,
+            "diversity_gain_mse": 0.075018,
+            "partial_corr_b_given_a": 0.378198
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "NeuralSP_Full3D_ESM2",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 23198.41419,
+            "cross_dot": 20331.967492,
+            "error_corr": 0.88376,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.535776,
+            "optimal_weight_b": 0.464224,
+            "diversity_gain_mse": 0.032245,
+            "partial_corr_b_given_a": 0.254995
+          },
+          {
+            "pillar_a": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "pillar_b": "NeuralSP_3DPhysicsOnly",
+            "norm_sq_a": 23350.542516,
+            "norm_sq_b": 32585.565188,
+            "cross_dot": 18440.763881,
+            "error_corr": 0.668525,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.742331,
+            "optimal_weight_b": 0.257669,
+            "diversity_gain_mse": 0.088319,
+            "partial_corr_b_given_a": 0.26032
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "NeuralSP_3DPhysicsOnly",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 32585.565188,
+            "cross_dot": 15438.346287,
+            "error_corr": 0.566203,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.699188,
+            "optimal_weight_b": 0.300812,
+            "diversity_gain_mse": 0.124993,
+            "partial_corr_b_given_a": 0.181549
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "NeuralSP_3DPhysicsOnly",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 32585.565188,
+            "cross_dot": 13597.842291,
+            "error_corr": 0.494571,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.664178,
+            "optimal_weight_b": 0.335822,
+            "diversity_gain_mse": 0.154518,
+            "partial_corr_b_given_a": 0.144973
+          },
+          {
+            "pillar_a": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 23350.542516,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 21558.293243,
+            "error_corr": 0.737451,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.893525,
+            "optimal_weight_b": 0.106475,
+            "diversity_gain_mse": 0.038806,
+            "partial_corr_b_given_a": -0.064403
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 19904.96679,
+            "error_corr": 0.688832,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.851531,
+            "optimal_weight_b": 0.148469,
+            "diversity_gain_mse": 0.06006,
+            "partial_corr_b_given_a": -0.073395
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 19645.724415,
+            "error_corr": 0.674228,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.826745,
+            "optimal_weight_b": 0.173255,
+            "diversity_gain_mse": 0.071175,
+            "partial_corr_b_given_a": -0.123486
+          },
+          {
+            "pillar_a": "NeuralSP_3DPhysicsOnly",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 32585.565188,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 12028.778474,
+            "error_corr": 0.348318,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.544464,
+            "optimal_weight_b": 0.455536,
+            "diversity_gain_mse": 0.27122,
+            "partial_corr_b_given_a": 0.316018
+          },
+          {
+            "pillar_a": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 23350.542516,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 20855.096941,
+            "error_corr": 0.697472,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.874785,
+            "optimal_weight_b": 0.125215,
+            "diversity_gain_mse": 0.052899,
+            "partial_corr_b_given_a": 0.2394
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 13184.97896,
+            "error_corr": 0.446094,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.722737,
+            "optimal_weight_b": 0.277263,
+            "diversity_gain_mse": 0.168668,
+            "partial_corr_b_given_a": 0.212279
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 9152.901789,
+            "error_corr": 0.307109,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.674734,
+            "optimal_weight_b": 0.325266,
+            "diversity_gain_mse": 0.22965,
+            "partial_corr_b_given_a": 0.214205
+          },
+          {
+            "pillar_a": "NeuralSP_3DPhysicsOnly",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 32585.565188,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 22885.63391,
+            "error_corr": 0.647908,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.613599,
+            "optimal_weight_b": 0.386401,
+            "diversity_gain_mse": 0.144228,
+            "partial_corr_b_given_a": 0.356442
+          },
+          {
+            "pillar_a": "ESM2_650M_ZeroShot_LLR",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 36598.631874,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 13101.708528,
+            "error_corr": 0.349992,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.51736,
+            "optimal_weight_b": 0.48264,
+            "diversity_gain_mse": 0.294579,
+            "partial_corr_b_given_a": 0.470438
+          },
+          {
+            "pillar_a": "ParallelEKI_ContrastRidge_c3",
+            "pillar_b": "SymmetryReformulated_CrystalASA_HASA_Full_v050_c1",
+            "norm_sq_a": 18240.791173,
+            "norm_sq_b": 23350.542516,
+            "cross_dot": 18571.899738,
+            "error_corr": 0.899883,
+            "satisfies_submin_theorem": false,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 1.0,
+            "optimal_weight_b": 0.0,
+            "diversity_gain_mse": 0.0,
+            "partial_corr_b_given_a": -0.048176
+          }
+        ],
+        "future_directions": null
+      },
+      "locked_vault_gatekeeper_eval": {
+        "vault_name": "test_locked",
+        "champion_name": "ParallelEKI_ContrastRidge_c3",
+        "champion_role": "2B_parallel_eki_scout",
+        "f45": {
+          "task": "regression",
+          "n_samples": 47218,
+          "eval_wall_seconds": 3e-05,
+          "rmse": 0.7467723725354946,
+          "r2": 0.4651852237152023,
+          "nll_bits": 1.4390006920210092,
+          "has_native_uncertainty": true,
+          "cat_rate": 0.025752890846711,
+          "cat_resistance": 0.974247109153289,
+          "cat_severity": 2.5164074821526548,
+          "q99_err": 2.4944714066440725,
+          "cov90": 0.874179338387903,
+          "cat_detection_auroc": 0.8115972217455076,
+          "effect_std_ratio": 0.6679207259906019,
+          "response_slope": 0.4773414383986853,
+          "tail_suppression_ratio": 0.5471261652874615,
+          "sign_inversion_rate": 0.0865293706581165,
+          "pos_sign_inversion_rate": 0.3997020854021847,
+          "neg_sign_inversion_rate": 0.038053649407361195,
+          "group_bias_rmse": 0.34678330858972306,
+          "per_group_effect_std_ratio": 0.710992153816685,
+          "per_group_response_slope": 0.5473702769197756,
+          "mae": 0.5195190951783518,
+          "mse": 0.5576689763822914
+        },
+        "overfit_detector": {
+          "n_samples": 47218,
+          "mae": 0.5195,
+          "cat_resistance": 0.9742,
+          "effect_std_ratio": 0.711,
+          "response_slope": 0.5474,
+          "tail_suppression_ratio": 0.5471,
+          "sign_inversion_rate": 0.0865,
+          "pos_sign_inversion_rate": 0.3997,
+          "neg_sign_inversion_rate": 0.0381,
+          "group_bias_rmse": 0.3468,
+          "cat_detection_auroc": 0.8116,
+          "unc_error_spearman": 0.4437,
+          "flags": [
+            "negative_effect_overoptimism"
+          ],
+          "n_flags": 1,
+          "verdict": "caution"
+        }
+      },
+      "rbb_after_on_confirm": 0.0
+    },
+    "Ablation_ParallelEKI_Only_NoASA": {
+      "run_report": {
+        "hasa_version": "0.5.0",
+        "mission": {
+          "mission_name": "MegaScale_ZeroShot_ddG_HASA_v050",
+          "objective": "Minimize zero-shot ddG MAE/NLL on unseen protein superfamilies with exact physical symmetry.",
+          "primary_metric": "mae",
+          "catastrophic_threshold": 2.0,
+          "kraft_alpha": 0.05,
+          "min_confirm_gain_bits": 0.0,
+          "max_overfit_flags": null,
+          "hard_block_flags": [
+            "variant_effect_suppression",
+            "ood_uncertainty_inversion",
+            "wt_self_mutation_bias",
+            "antisymmetry_violation",
+            "train_val_overfitting"
+          ],
+          "require_zero_self_bias": true,
+          "require_antisymmetry": true,
+          "rbb_high_threshold": 0.05,
+          "rbb_ceiling_threshold": 0.035,
+          "noise_floor_r2_ceiling": 0.96,
+          "max_cycles": 8,
+          "max_wall_seconds": 300.0,
+          "echo_corr_threshold": 0.995,
+          "max_q99_degradation": null,
+          "student_t_nu": null,
+          "eki_resistance_bits": 2.0,
+          "maintain_prior_independent_shadow": true,
+          "enable_active_doubt": true,
+          "max_worst_group_regret_vs_shadow": 0.2,
+          "metadata": {}
+        },
+        "champion_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+        "champion_role": "2C_symmetry_loss",
+        "champion_eval": {
+          "proposal_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+          "role": "2C_symmetry_loss",
+          "cycle_idx": 2,
+          "accepted": false,
+          "confirm_mae": 0.498187,
+          "confirm_mse": 0.485962,
+          "confirm_r2": 0.446133,
+          "confirm_cat_resistance": 0.980679,
+          "confirm_det_auroc": 0.79791,
+          "raw_gain_bits": 0.0,
+          "kraft_selection_bits": 11.491853,
+          "struct_bits_delta": 0.0,
+          "net_mdl_gain_bits": -11.491853,
+          "overfit_verdict": "caution",
+          "overfit_flags": [
+            "negative_effect_overoptimism"
+          ],
+          "rejection_reasons": [
+            "kraft_mdl_rejected(net=-11.49b <= 0.00b; raw=0.00b, sel=11.49b, struct=0.00b, resist=0.00b)"
+          ],
+          "provenance": {
+            "source": "2C_exact_odd_antisymmetrization",
+            "base": "ParallelEKI_ContrastRidge_c1",
+            "remediated_flags": [
+              "negative_effect_overoptimism"
+            ]
+          }
+        },
+        "cycles_completed": 3,
+        "wall_seconds": 30.2749,
+        "cumulative_candidates_tested": 40,
+        "crystal_name": null,
+        "fluid_name": "ParallelEKI_ContrastRidge_c1",
+        "prior_independent_shadow_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+        "active_doubt_events": [
+          {
+            "cycle_idx": 2,
+            "action": "evicted_eki_reverted_to_prior_independent_shadow",
+            "evicted_proposal": "ParallelEKI_ContrastRidge_c1",
+            "promoted_shadow": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+            "reason": "loo_shadow_parity(net_eki_adv=-2.00b <= 0.00b)",
+            "net_eki_adv_bits": -2.0,
+            "worst_subgroup_regret": 0.0,
+            "worst_subgroup": "group=SF_003"
+          }
+        ],
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited, stalled (1 cycles)",
+        "directives": [
+          {
+            "cycle_idx": 1,
+            "target_worker": "2B_parallel_eki_scout",
+            "rationale": "Representation ceiling detected (r_BB=1.0000 < 0.0350, confirm R^2=0.0000) with 5 unused external EKI pillars: dispatch 2B Parallel EKI Scout (Lean Thms 3, 4, 6, 7).",
+            "triggered_rules": [
+              "F43_RepresentationCeiling",
+              "LeanThm3_OrthogonalSubMin",
+              "LeanThm7_Contrast"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "bootstrap",
+            "metadata": {
+              "candidate_pillars": [
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "Crystal_SymbolicSP_Full",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ]
+            }
+          },
+          {
+            "cycle_idx": 2,
+            "target_worker": "2C_symmetry_loss",
+            "rationale": "Overfit/Symmetry Detector flagged ['negative_effect_overoptimism']; dispatching 2C Symmetry & Loss Reformulator before further feature search.",
+            "triggered_rules": [
+              "OverfitDetector",
+              "F03",
+              "F45"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "bootstrap",
+            "metadata": {
+              "flagged": [
+                "negative_effect_overoptimism"
+              ]
+            }
+          },
+          {
+            "cycle_idx": 3,
+            "target_worker": "stop_converged",
+            "rationale": "H-ASA converged cleanly: all EKI pillars audited, stalled (1 cycles)",
+            "triggered_rules": [
+              "F42"
+            ],
+            "f43_wall_class": "reasoning_wall_or_noise_floor",
+            "maturity_phase": "bootstrap",
+            "metadata": {}
+          }
+        ],
+        "evaluations": [
+          {
+            "proposal_name": "ParallelEKI_ContrastRidge_c1",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": true,
+            "confirm_mae": 0.498187,
+            "confirm_mse": 0.485962,
+            "confirm_r2": 0.446133,
+            "confirm_cat_resistance": 0.980679,
+            "confirm_det_auroc": 0.79791,
+            "raw_gain_bits": 17514.307036,
+            "kraft_selection_bits": 9.129283,
+            "struct_bits_delta": 112.0,
+            "net_mdl_gain_bits": 17391.177753,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [],
+            "provenance": {
+              "source": "parallel_eki_contrast_ridge",
+              "pillars": [
+                "Crystal_SymbolicSP_Full",
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ],
+              "weights": [
+                0.0845,
+                0.4768,
+                0.1381,
+                0.075,
+                0.2524
+              ],
+              "intercept": 0.0,
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 0.6538,
+              "lean_theorems": [
+                "Thm7_CorrelatedContrast"
+              ],
+              "eki_resistance_tax_bits": 2.0
+            }
+          },
+          {
+            "proposal_name": "ParallelEKI_Convex_c1",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.498851,
+            "confirm_mse": 0.487371,
+            "confirm_r2": 0.444526,
+            "confirm_cat_resistance": 0.980703,
+            "confirm_det_auroc": 0.799297,
+            "raw_gain_bits": -85.735209,
+            "kraft_selection_bits": 10.714246,
+            "struct_bits_delta": -2.0,
+            "net_mdl_gain_bits": -98.449455,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-98.45b <= 0.00b; raw=-85.74b, sel=10.71b, struct=0.00b, resist=2.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_convex_fusion",
+              "pillars": [
+                "Crystal_SymbolicSP_Full",
+                "NeuralSP_Full3D_ESM2",
+                "NeuralSP_3DPhysicsOnly",
+                "ESM2_650M_ZeroShot_LLR",
+                "MGnify_dG_FiniteDiff"
+              ],
+              "weights": [
+                0.0885,
+                0.4893,
+                0.1286,
+                0.0629,
+                0.2307
+              ],
+              "uncertainty_mode": "law_of_total_variance",
+              "sigma_c_cal": 0.6619,
+              "lean_theorems": [
+                "Thm1_Ambiguity",
+                "Thm3_OrthogonalSubMin",
+                "Thm5_NoOvershoot"
+              ],
+              "eki_resistance_tax_bits": 2.0
+            }
+          },
+          {
+            "proposal_name": "EKI_Crystal_SymbolicSP_Full",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.530138,
+            "confirm_mse": 0.531867,
+            "confirm_r2": 0.393813,
+            "confirm_cat_resistance": 0.980386,
+            "confirm_det_auroc": 0.792117,
+            "raw_gain_bits": -2672.373811,
+            "kraft_selection_bits": 11.228819,
+            "struct_bits_delta": -92.0,
+            "net_mdl_gain_bits": -2684.60263,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-2684.60b <= 0.00b; raw=-2672.37b, sel=11.23b, struct=0.00b, resist=1.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "Crystal_SymbolicSP_Full",
+              "screen_mse": 0.552878,
+              "modality": "symbolic_state_potential",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0
+            }
+          },
+          {
+            "proposal_name": "EKI_NeuralSP_Full3D_ESM2",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.516003,
+            "confirm_mse": 0.509504,
+            "confirm_r2": 0.419301,
+            "confirm_cat_resistance": 0.981507,
+            "confirm_det_auroc": 0.806292,
+            "raw_gain_bits": -1400.611884,
+            "kraft_selection_bits": 11.965784,
+            "struct_bits_delta": -80.0,
+            "net_mdl_gain_bits": -1413.577668,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-1413.58b <= 0.00b; raw=-1400.61b, sel=11.97b, struct=0.00b, resist=1.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "NeuralSP_Full3D_ESM2",
+              "screen_mse": 0.562154,
+              "modality": "3D+ESM2_state_potential",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0
+            }
+          },
+          {
+            "proposal_name": "EKI_NeuralSP_3DPhysicsOnly",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.61957,
+            "confirm_mse": 0.773101,
+            "confirm_r2": 0.11887,
+            "confirm_cat_resistance": 0.956095,
+            "confirm_det_auroc": 0.832578,
+            "raw_gain_bits": -13745.606608,
+            "kraft_selection_bits": 12.550747,
+            "struct_bits_delta": -86.0,
+            "net_mdl_gain_bits": -13759.157355,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-13759.16b <= 0.00b; raw=-13745.61b, sel=12.55b, struct=0.00b, resist=1.00b)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "NeuralSP_3DPhysicsOnly",
+              "screen_mse": 0.789628,
+              "modality": "3D_biophysics_only",
+              "evidence_level": "estimated_cross_fitted",
+              "eki_resistance_tax_bits": 1.0
+            }
+          },
+          {
+            "proposal_name": "EKI_ESM2_650M_ZeroShot_LLR",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.657035,
+            "confirm_mse": 0.771756,
+            "confirm_r2": 0.120403,
+            "confirm_cat_resistance": 0.963502,
+            "confirm_det_auroc": 0.5,
+            "raw_gain_bits": -13694.033835,
+            "kraft_selection_bits": 13.036174,
+            "struct_bits_delta": -106.0,
+            "net_mdl_gain_bits": -13707.070009,
+            "overfit_verdict": "overfit_or_biased",
+            "overfit_flags": [
+              "variant_effect_suppression",
+              "positive_effect_blindness",
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-13707.07b <= 0.00b; raw=-13694.03b, sel=13.04b, struct=0.00b, resist=0.00b)",
+              "overfit_hard_block(variant_effect_suppression)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "ESM2_650M_ZeroShot_LLR",
+              "screen_mse": 0.886874,
+              "modality": "pretrained_plm_zero_shot",
+              "evidence_level": "experimentally_demonstrated"
+            }
+          },
+          {
+            "proposal_name": "EKI_MGnify_dG_FiniteDiff",
+            "role": "2B_parallel_eki_scout",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.681742,
+            "confirm_mse": 0.951552,
+            "confirm_r2": -0.084517,
+            "confirm_cat_resistance": 0.93787,
+            "confirm_det_auroc": 0.5,
+            "raw_gain_bits": -19894.354964,
+            "kraft_selection_bits": 13.451211,
+            "struct_bits_delta": -106.0,
+            "net_mdl_gain_bits": -19907.806175,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "variant_effect_suppression",
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-19907.81b <= 0.00b; raw=-19894.35b, sel=13.45b, struct=0.00b, resist=0.00b)",
+              "overfit_hard_block(variant_effect_suppression)"
+            ],
+            "provenance": {
+              "source": "parallel_eki_pillar",
+              "pillar_name": "MGnify_dG_FiniteDiff",
+              "screen_mse": 0.927836,
+              "modality": "cross_dataset_mgnify_dG",
+              "evidence_level": "experimentally_demonstrated"
+            }
+          },
+          {
+            "proposal_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+            "role": "2C_symmetry_loss",
+            "cycle_idx": 2,
+            "accepted": false,
+            "confirm_mae": 0.498187,
+            "confirm_mse": 0.485962,
+            "confirm_r2": 0.446133,
+            "confirm_cat_resistance": 0.980679,
+            "confirm_det_auroc": 0.79791,
+            "raw_gain_bits": 0.0,
+            "kraft_selection_bits": 11.491853,
+            "struct_bits_delta": 0.0,
+            "net_mdl_gain_bits": -11.491853,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [
+              "kraft_mdl_rejected(net=-11.49b <= 0.00b; raw=0.00b, sel=11.49b, struct=0.00b, resist=0.00b)"
+            ],
+            "provenance": {
+              "source": "2C_exact_odd_antisymmetrization",
+              "base": "ParallelEKI_ContrastRidge_c1",
+              "remediated_flags": [
+                "negative_effect_overoptimism"
+              ]
+            }
+          }
+        ],
+        "orthogonality_audits": [
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "NeuralSP_Full3D_ESM2",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 23198.41419,
+            "cross_dot": 20331.967492,
+            "error_corr": 0.88376,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.535776,
+            "optimal_weight_b": 0.464224,
+            "diversity_gain_mse": 0.032245,
+            "partial_corr_b_given_a": 0.254995
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "NeuralSP_3DPhysicsOnly",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 32585.565188,
+            "cross_dot": 15438.346287,
+            "error_corr": 0.566203,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.699188,
+            "optimal_weight_b": 0.300812,
+            "diversity_gain_mse": 0.124993,
+            "partial_corr_b_given_a": 0.181549
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "NeuralSP_3DPhysicsOnly",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 32585.565188,
+            "cross_dot": 13597.842291,
+            "error_corr": 0.494571,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.664178,
+            "optimal_weight_b": 0.335822,
+            "diversity_gain_mse": 0.154518,
+            "partial_corr_b_given_a": 0.144973
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 19904.96679,
+            "error_corr": 0.688832,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.851531,
+            "optimal_weight_b": 0.148469,
+            "diversity_gain_mse": 0.06006,
+            "partial_corr_b_given_a": -0.073395
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 19645.724415,
+            "error_corr": 0.674228,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.826745,
+            "optimal_weight_b": 0.173255,
+            "diversity_gain_mse": 0.071175,
+            "partial_corr_b_given_a": -0.123486
+          },
+          {
+            "pillar_a": "NeuralSP_3DPhysicsOnly",
+            "pillar_b": "ESM2_650M_ZeroShot_LLR",
+            "norm_sq_a": 32585.565188,
+            "norm_sq_b": 36598.631874,
+            "cross_dot": 12028.778474,
+            "error_corr": 0.348318,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.544464,
+            "optimal_weight_b": 0.455536,
+            "diversity_gain_mse": 0.27122,
+            "partial_corr_b_given_a": 0.316018
+          },
+          {
+            "pillar_a": "Crystal_SymbolicSP_Full",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 22815.607501,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 13184.97896,
+            "error_corr": 0.446094,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.722737,
+            "optimal_weight_b": 0.277263,
+            "diversity_gain_mse": 0.168668,
+            "partial_corr_b_given_a": 0.212279
+          },
+          {
+            "pillar_a": "NeuralSP_Full3D_ESM2",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 23198.41419,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 9152.901789,
+            "error_corr": 0.307109,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.674734,
+            "optimal_weight_b": 0.325266,
+            "diversity_gain_mse": 0.22965,
+            "partial_corr_b_given_a": 0.214205
+          },
+          {
+            "pillar_a": "NeuralSP_3DPhysicsOnly",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 32585.565188,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 22885.63391,
+            "error_corr": 0.647908,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.613599,
+            "optimal_weight_b": 0.386401,
+            "diversity_gain_mse": 0.144228,
+            "partial_corr_b_given_a": 0.356442
+          },
+          {
+            "pillar_a": "ESM2_650M_ZeroShot_LLR",
+            "pillar_b": "MGnify_dG_FiniteDiff",
+            "norm_sq_a": 36598.631874,
+            "norm_sq_b": 38288.988791,
+            "cross_dot": 13101.708528,
+            "error_corr": 0.349992,
+            "satisfies_submin_theorem": true,
+            "is_f31_echo_chamber": false,
+            "optimal_weight_a": 0.51736,
+            "optimal_weight_b": 0.48264,
+            "diversity_gain_mse": 0.294579,
+            "partial_corr_b_given_a": 0.470438
+          }
+        ],
+        "future_directions": null
+      },
+      "locked_vault_gatekeeper_eval": {
+        "vault_name": "test_locked",
+        "champion_name": "SymmetryReformulated_ParallelEKI_ContrastRidge_c1",
+        "champion_role": "2C_symmetry_loss",
+        "f45": {
+          "task": "regression",
+          "n_samples": 47218,
+          "eval_wall_seconds": 3e-05,
+          "rmse": 0.7467723725354946,
+          "r2": 0.4651852237152023,
+          "nll_bits": 1.4390006920210092,
+          "has_native_uncertainty": true,
+          "cat_rate": 0.025752890846711,
+          "cat_resistance": 0.974247109153289,
+          "cat_severity": 2.5164074821526548,
+          "q99_err": 2.4944714066440725,
+          "cov90": 0.874179338387903,
+          "cat_detection_auroc": 0.8115972217455076,
+          "effect_std_ratio": 0.6679207259906019,
+          "response_slope": 0.4773414383986853,
+          "tail_suppression_ratio": 0.5471261652874615,
+          "sign_inversion_rate": 0.0865293706581165,
+          "pos_sign_inversion_rate": 0.3997020854021847,
+          "neg_sign_inversion_rate": 0.038053649407361195,
+          "group_bias_rmse": 0.34678330858972306,
+          "per_group_effect_std_ratio": 0.710992153816685,
+          "per_group_response_slope": 0.5473702769197756,
+          "mae": 0.5195190951783518,
+          "mse": 0.5576689763822914
+        },
+        "overfit_detector": {
+          "n_samples": 47218,
+          "mae": 0.5195,
+          "cat_resistance": 0.9742,
+          "effect_std_ratio": 0.711,
+          "response_slope": 0.5474,
+          "tail_suppression_ratio": 0.5471,
+          "sign_inversion_rate": 0.0865,
+          "pos_sign_inversion_rate": 0.3997,
+          "neg_sign_inversion_rate": 0.0381,
+          "group_bias_rmse": 0.3468,
+          "cat_detection_auroc": 0.8116,
+          "unc_error_spearman": 0.4437,
+          "flags": [
+            "negative_effect_overoptimism"
+          ],
+          "n_flags": 1,
+          "verdict": "caution"
+        }
+      },
+      "rbb_after_on_confirm": 0.0
+    },
+    "Ablation_Crystal_ASA_Only_NoEKI": {
+      "run_report": {
+        "hasa_version": "0.5.0",
+        "mission": {
+          "mission_name": "MegaScale_ZeroShot_ddG_HASA_v050",
+          "objective": "Minimize zero-shot ddG MAE/NLL on unseen protein superfamilies with exact physical symmetry.",
+          "primary_metric": "mae",
+          "catastrophic_threshold": 2.0,
+          "kraft_alpha": 0.05,
+          "min_confirm_gain_bits": 0.0,
+          "max_overfit_flags": null,
+          "hard_block_flags": [
+            "variant_effect_suppression",
+            "ood_uncertainty_inversion",
+            "wt_self_mutation_bias",
+            "antisymmetry_violation",
+            "train_val_overfitting"
+          ],
+          "require_zero_self_bias": true,
+          "require_antisymmetry": true,
+          "rbb_high_threshold": 0.05,
+          "rbb_ceiling_threshold": 0.035,
+          "noise_floor_r2_ceiling": 0.96,
+          "max_cycles": 8,
+          "max_wall_seconds": 300.0,
+          "echo_corr_threshold": 0.995,
+          "max_q99_degradation": null,
+          "student_t_nu": null,
+          "eki_resistance_bits": 2.0,
+          "maintain_prior_independent_shadow": true,
+          "enable_active_doubt": true,
+          "max_worst_group_regret_vs_shadow": 0.2,
+          "metadata": {}
+        },
+        "champion_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "champion_role": "2C_symmetry_loss",
+        "champion_eval": {
+          "proposal_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+          "role": "2C_symmetry_loss",
+          "cycle_idx": 2,
+          "accepted": true,
+          "confirm_mae": 0.551374,
+          "confirm_mse": 0.576637,
+          "confirm_r2": 0.342788,
+          "confirm_cat_resistance": 0.975708,
+          "confirm_det_auroc": 0.670536,
+          "raw_gain_bits": 12449.204867,
+          "kraft_selection_bits": 7.906891,
+          "struct_bits_delta": 41.0,
+          "net_mdl_gain_bits": 12400.297977,
+          "overfit_verdict": "caution",
+          "overfit_flags": [
+            "negative_effect_overoptimism"
+          ],
+          "rejection_reasons": [],
+          "provenance": {
+            "source": "2C_exact_odd_antisymmetrization",
+            "base": "CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+            "remediated_flags": [
+              "positive_effect_blindness",
+              "wt_self_mutation_bias",
+              "antisymmetry_violation"
+            ]
+          }
+        },
+        "cycles_completed": 3,
+        "wall_seconds": 69.8796,
+        "cumulative_candidates_tested": 48,
+        "crystal_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "fluid_name": null,
+        "prior_independent_shadow_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "active_doubt_events": [],
+        "stop_reason": "H-ASA converged cleanly: all EKI pillars audited",
+        "directives": [
+          {
+            "cycle_idx": 1,
+            "target_worker": "2A_symbolic_asa",
+            "rationale": "Within-pillar critic r_BB=1.0000 >= 0.0500 (or initial Crystal bootstrap): dispatch 2A Inner Symbolic ASA loop (Lean Thm 9).",
+            "triggered_rules": [
+              "LeanThm9_MaskedChain",
+              "F34"
+            ],
+            "f43_wall_class": "none",
+            "maturity_phase": "bootstrap",
+            "metadata": {}
+          },
+          {
+            "cycle_idx": 2,
+            "target_worker": "2C_symmetry_loss",
+            "rationale": "Overfit/Symmetry Detector flagged ['antisymmetry_violation', 'positive_effect_blindness', 'wt_self_mutation_bias']; dispatching 2C Symmetry & Loss Reformulator before further feature search.",
+            "triggered_rules": [
+              "OverfitDetector",
+              "F03",
+              "F45"
+            ],
+            "f43_wall_class": "structural_wall",
+            "maturity_phase": "bootstrap",
+            "metadata": {
+              "flagged": [
+                "antisymmetry_violation",
+                "positive_effect_blindness",
+                "wt_self_mutation_bias"
+              ]
+            }
+          },
+          {
+            "cycle_idx": 3,
+            "target_worker": "stop_converged",
+            "rationale": "H-ASA converged cleanly: all EKI pillars audited",
+            "triggered_rules": [
+              "F42"
+            ],
+            "f43_wall_class": "reasoning_wall_or_noise_floor",
+            "maturity_phase": "bootstrap",
+            "metadata": {}
+          }
+        ],
+        "evaluations": [
+          {
+            "proposal_name": "CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+            "role": "2A_symbolic_asa",
+            "cycle_idx": 1,
+            "accepted": false,
+            "confirm_mae": 0.523703,
+            "confirm_mse": 0.48454,
+            "confirm_r2": 0.447754,
+            "confirm_cat_resistance": 0.986405,
+            "confirm_det_auroc": 0.738979,
+            "raw_gain_bits": 17601.081614,
+            "kraft_selection_bits": 11.876517,
+            "struct_bits_delta": 41.0,
+            "net_mdl_gain_bits": 17548.205097,
+            "overfit_verdict": "overfit_or_biased",
+            "overfit_flags": [
+              "positive_effect_blindness",
+              "wt_self_mutation_bias",
+              "antisymmetry_violation"
+            ],
+            "rejection_reasons": [
+              "overfit_hard_block(wt_self_mutation_bias,antisymmetry_violation)"
+            ],
+            "provenance": {
+              "source": "inner_SANSession",
+              "active_features": [
+                "linear_0",
+                "linear_1",
+                "linear_2",
+                "linear_3",
+                "linear_4",
+                "linear_5",
+                "linear_6",
+                "linear_7",
+                "linear_8",
+                "linear_9",
+                "linear_10",
+                "linear_11",
+                "linear_12",
+                "linear_13",
+                "linear_14",
+                "linear_15",
+                "linear_16",
+                "linear_17",
+                "linear_18",
+                "linear_19",
+                "linear_20",
+                "linear_21",
+                "linear_22",
+                "linear_23",
+                "linear_24",
+                "linear_25",
+                "linear_26",
+                "linear_27",
+                "linear_28",
+                "linear_29",
+                "linear_30",
+                "linear_31",
+                "linear_32",
+                "linear_33",
+                "linear_34",
+                "linear_35",
+                "linear_36",
+                "linear_37",
+                "linear_38",
+                "linear_39",
+                "linear_40",
+                "linear_41",
+                "linear_42",
+                "linear_43",
+                "linear_44",
+                "linear_45",
+                "linear_46",
+                "linear_47",
+                "linear_48",
+                "linear_49",
+                "linear_50",
+                "linear_51",
+                "linear_52",
+                "linear_53",
+                "linear_54",
+                "linear_55",
+                "linear_56",
+                "linear_57",
+                "abs_28",
+                "abs_10"
+              ],
+              "rounds_completed": 5,
+              "rbb_r2": 0.0,
+              "warm_start_report": {
+                "admitted": true,
+                "n_features": 58,
+                "n_tested": 35,
+                "ridge_alpha": 1000.0,
+                "net_confirm_gain_bits": 919.0855,
+                "val_screen_rmse": 0.730085,
+                "val_confirm_rmse": 0.882342
+              }
+            }
+          },
+          {
+            "proposal_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+            "role": "2C_symmetry_loss",
+            "cycle_idx": 2,
+            "accepted": true,
+            "confirm_mae": 0.551374,
+            "confirm_mse": 0.576637,
+            "confirm_r2": 0.342788,
+            "confirm_cat_resistance": 0.975708,
+            "confirm_det_auroc": 0.670536,
+            "raw_gain_bits": 12449.204867,
+            "kraft_selection_bits": 7.906891,
+            "struct_bits_delta": 41.0,
+            "net_mdl_gain_bits": 12400.297977,
+            "overfit_verdict": "caution",
+            "overfit_flags": [
+              "negative_effect_overoptimism"
+            ],
+            "rejection_reasons": [],
+            "provenance": {
+              "source": "2C_exact_odd_antisymmetrization",
+              "base": "CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+              "remediated_flags": [
+                "positive_effect_blindness",
+                "wt_self_mutation_bias",
+                "antisymmetry_violation"
+              ]
+            }
+          }
+        ],
+        "orthogonality_audits": [],
+        "future_directions": null
+      },
+      "locked_vault_gatekeeper_eval": {
+        "vault_name": "test_locked",
+        "champion_name": "SymmetryReformulated_CrystalASA_Ablation_Crystal_ASA_Only_NoEKI_c1",
+        "champion_role": "2C_symmetry_loss",
+        "f45": {
+          "task": "regression",
+          "n_samples": 47218,
+          "eval_wall_seconds": 3.1e-05,
+          "rmse": 0.8219613742575181,
+          "r2": 0.3520675485348661,
+          "nll_bits": 1.6630161105135648,
+          "has_native_uncertainty": true,
+          "cat_rate": 0.03193697318819094,
+          "cat_resistance": 0.9680630268118091,
+          "cat_severity": 2.5266267453809577,
+          "q99_err": 2.627743169310874,
+          "cov90": 0.8819729764073023,
+          "cat_detection_auroc": 0.7358850369675738,
+          "effect_std_ratio": 0.6384841137141305,
+          "response_slope": 0.4166885890313299,
+          "tail_suppression_ratio": 0.49280153898438933,
+          "sign_inversion_rate": 0.12340198133760842,
+          "pos_sign_inversion_rate": 0.41906653426017876,
+          "neg_sign_inversion_rate": 0.05877867886601511,
+          "group_bias_rmse": 0.4000599361132582,
+          "per_group_effect_std_ratio": 0.6546000926589816,
+          "per_group_response_slope": 0.4672445451002952,
+          "mae": 0.58949597969641,
+          "mse": 0.6756205007713078
+        },
+        "overfit_detector": {
+          "n_samples": 47218,
+          "mae": 0.5895,
+          "cat_resistance": 0.9681,
+          "effect_std_ratio": 0.6546,
+          "response_slope": 0.4672,
+          "tail_suppression_ratio": 0.4928,
+          "sign_inversion_rate": 0.1234,
+          "pos_sign_inversion_rate": 0.4191,
+          "neg_sign_inversion_rate": 0.0588,
+          "group_bias_rmse": 0.4001,
+          "cat_detection_auroc": 0.7359,
+          "unc_error_spearman": 0.3601,
+          "flags": [
+            "variant_effect_suppression",
+            "negative_effect_overoptimism"
+          ],
+          "n_flags": 2,
+          "verdict": "caution"
+        }
+      },
+      "rbb_after_on_confirm": 0.00095
+    }
+  },
+  "pillar_orthogonality_val_screen": [
+    {
+      "pillar_a": "NeuralSP_Full3D_ESM2",
+      "pillar_b": "NeuralSP_3DPhysicsOnly",
+      "norm_sq_a": 23198.41419,
+      "norm_sq_b": 32585.565188,
+      "cross_dot": 13597.842291,
+      "error_corr": 0.494571,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.664178,
+      "optimal_weight_b": 0.335822,
+      "diversity_gain_mse": 0.154518,
+      "partial_corr_b_given_a": 0.144973
+    },
+    {
+      "pillar_a": "NeuralSP_Full3D_ESM2",
+      "pillar_b": "Crystal_SymbolicSP_Full",
+      "norm_sq_a": 23198.41419,
+      "norm_sq_b": 22815.607501,
+      "cross_dot": 20331.967492,
+      "error_corr": 0.88376,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.464224,
+      "optimal_weight_b": 0.535776,
+      "diversity_gain_mse": 0.032245,
+      "partial_corr_b_given_a": 0.088318
+    },
+    {
+      "pillar_a": "NeuralSP_Full3D_ESM2",
+      "pillar_b": "ESM2_650M_ZeroShot_LLR",
+      "norm_sq_a": 23198.41419,
+      "norm_sq_b": 36598.631874,
+      "cross_dot": 19645.724415,
+      "error_corr": 0.674228,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.826745,
+      "optimal_weight_b": 0.173255,
+      "diversity_gain_mse": 0.071175,
+      "partial_corr_b_given_a": -0.123486
+    },
+    {
+      "pillar_a": "NeuralSP_Full3D_ESM2",
+      "pillar_b": "MGnify_dG_FiniteDiff",
+      "norm_sq_a": 23198.41419,
+      "norm_sq_b": 38288.988791,
+      "cross_dot": 9152.901789,
+      "error_corr": 0.307109,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.674734,
+      "optimal_weight_b": 0.325266,
+      "diversity_gain_mse": 0.22965,
+      "partial_corr_b_given_a": 0.214205
+    },
+    {
+      "pillar_a": "NeuralSP_3DPhysicsOnly",
+      "pillar_b": "Crystal_SymbolicSP_Full",
+      "norm_sq_a": 32585.565188,
+      "norm_sq_b": 22815.607501,
+      "cross_dot": 15438.346287,
+      "error_corr": 0.566203,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.300812,
+      "optimal_weight_b": 0.699188,
+      "diversity_gain_mse": 0.124993,
+      "partial_corr_b_given_a": 0.483595
+    },
+    {
+      "pillar_a": "NeuralSP_3DPhysicsOnly",
+      "pillar_b": "ESM2_650M_ZeroShot_LLR",
+      "norm_sq_a": 32585.565188,
+      "norm_sq_b": 36598.631874,
+      "cross_dot": 12028.778474,
+      "error_corr": 0.348318,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.544464,
+      "optimal_weight_b": 0.455536,
+      "diversity_gain_mse": 0.27122,
+      "partial_corr_b_given_a": 0.316018
+    },
+    {
+      "pillar_a": "NeuralSP_3DPhysicsOnly",
+      "pillar_b": "MGnify_dG_FiniteDiff",
+      "norm_sq_a": 32585.565188,
+      "norm_sq_b": 38288.988791,
+      "cross_dot": 22885.63391,
+      "error_corr": 0.647908,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.613599,
+      "optimal_weight_b": 0.386401,
+      "diversity_gain_mse": 0.144228,
+      "partial_corr_b_given_a": 0.356442
+    },
+    {
+      "pillar_a": "Crystal_SymbolicSP_Full",
+      "pillar_b": "ESM2_650M_ZeroShot_LLR",
+      "norm_sq_a": 22815.607501,
+      "norm_sq_b": 36598.631874,
+      "cross_dot": 19904.96679,
+      "error_corr": 0.688832,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.851531,
+      "optimal_weight_b": 0.148469,
+      "diversity_gain_mse": 0.06006,
+      "partial_corr_b_given_a": -0.073395
+    },
+    {
+      "pillar_a": "Crystal_SymbolicSP_Full",
+      "pillar_b": "MGnify_dG_FiniteDiff",
+      "norm_sq_a": 22815.607501,
+      "norm_sq_b": 38288.988791,
+      "cross_dot": 13184.97896,
+      "error_corr": 0.446094,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.722737,
+      "optimal_weight_b": 0.277263,
+      "diversity_gain_mse": 0.168668,
+      "partial_corr_b_given_a": 0.212279
+    },
+    {
+      "pillar_a": "ESM2_650M_ZeroShot_LLR",
+      "pillar_b": "MGnify_dG_FiniteDiff",
+      "norm_sq_a": 36598.631874,
+      "norm_sq_b": 38288.988791,
+      "cross_dot": 13101.708528,
+      "error_corr": 0.349992,
+      "satisfies_submin_theorem": true,
+      "is_f31_echo_chamber": false,
+      "optimal_weight_a": 0.51736,
+      "optimal_weight_b": 0.48264,
+      "diversity_gain_mse": 0.294579,
+      "partial_corr_b_given_a": 0.470438
+    }
+  ],
+  "red_plenty_kantorovich_mix": {
+    "alpha_star": 0.25,
+    "analytic_alpha": 0.5358,
+    "primary_obj_mse": 0.89278,
+    "secondary_obj_mse": 0.954676,
+    "mixed_obj_mse": 0.885558,
+    "prior_rejected": false,
+    "used_group_weighting": true,
+    "worst_group_weight": 0.35,
+    "n_samples": 41267,
+    "n_groups": 19
+  },
+  "novozhilov_partition": {
+    "context_names": [
+      "exposed_helix",
+      "exposed_sheet",
+      "exposed_coil",
+      "buried_helix",
+      "buried_sheet",
+      "buried_coil"
+    ],
+    "partitions": [
+      [
+        "exposed_helix"
+      ],
+      [
+        "exposed_sheet"
+      ],
+      [
+        "exposed_coil"
+      ],
+      [
+        "buried_helix"
+      ],
+      [
+        "buried_sheet"
+      ],
+      [
+        "buried_coil"
+      ]
+    ],
+    "feedback_cost_matrix": [
+      [
+        0.0,
+        0.01951,
+        0.47642,
+        1.64566,
+        2.72142,
+        1.32043
+      ],
+      [
+        0.14472,
+        0.0,
+        1.01296,
+        0.56031,
+        0.38266,
+        1.03844
+      ],
+      [
+        0.06612,
+        0.03158,
+        0.0,
+        0.57736,
+        0.2455,
+        0.0
+      ],
+      [
+        0.25598,
+        0.12635,
+        1.14878,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.1937,
+        0.00883,
+        0.65124,
+        0.21327,
+        0.0,
+        0.0
+      ],
+      [
+        0.20812,
+        0.09043,
+        0.4787,
+        0.38355,
+        0.15438,
+        0.0
+      ]
+    ],
+    "accepted_merges": 0,
+    "rejected_merges": 15,
+    "total_feedback_cost_avoided": 12.3329
+  },
+  "kantorovich_rental_slots": {
+    "max_capacity": 16,
+    "final_active_slots": {
+      "d(esm2_logp)": 41.2242,
+      "d(helix_pen^2)": 23.2842,
+      "wcn*d(esm2_rankz)": 15.6421,
+      "seq_len_norm*d(esm2_logp)": 8.3042,
+      "plddt_loc8*d(ss_compat)": 8.2564,
+      "plddt_loc8*d(mj_contact)": 7.8735,
+      "plddt*d(mj_contact)": 7.6952,
+      "plddt*d(ss_compat)": 7.4828,
+      "d(esm2_prob^2)": 7.2105,
+      "d(esm2_prob)": 6.8477,
+      "cn10*d(polarity)": 5.0355,
+      "d(sheet_prop^2)": 4.962,
+      "d(esm2_logp^2)": 4.7237,
+      "wcn*d(helix_pen)": 4.6405,
+      "hse_up*d(helix_pen)": 4.6015,
+      "d(volume)": 4.5536
+    },
+    "decisions": [
+      {
+        "term": "d(esm2_logp)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 41.2242,
+        "displaced_slot_name": null,
+        "net_surplus": 41.1742
+      },
+      {
+        "term": "d(helix_pen^2)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 23.2842,
+        "displaced_slot_name": null,
+        "net_surplus": 23.2342
+      },
+      {
+        "term": "wcn*d(esm2_rankz)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 15.6421,
+        "displaced_slot_name": null,
+        "net_surplus": 15.5921
+      },
+      {
+        "term": "seq_len_norm*d(esm2_logp)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 8.3042,
+        "displaced_slot_name": null,
+        "net_surplus": 8.2542
+      },
+      {
+        "term": "plddt_loc8*d(ss_compat)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 8.2564,
+        "displaced_slot_name": null,
+        "net_surplus": 8.2064
+      },
+      {
+        "term": "plddt_loc8*d(mj_contact)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 7.8735,
+        "displaced_slot_name": null,
+        "net_surplus": 7.8235
+      },
+      {
+        "term": "plddt*d(mj_contact)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 7.6952,
+        "displaced_slot_name": null,
+        "net_surplus": 7.6452
+      },
+      {
+        "term": "plddt*d(ss_compat)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 7.4828,
+        "displaced_slot_name": null,
+        "net_surplus": 7.4328
+      },
+      {
+        "term": "d(esm2_prob^2)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 7.2105,
+        "displaced_slot_name": null,
+        "net_surplus": 7.1605
+      },
+      {
+        "term": "d(esm2_prob)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 6.8477,
+        "displaced_slot_name": null,
+        "net_surplus": 6.7977
+      },
+      {
+        "term": "cn10*d(polarity)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 5.0355,
+        "displaced_slot_name": null,
+        "net_surplus": 4.9855
+      },
+      {
+        "term": "d(sheet_prop^2)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 4.962,
+        "displaced_slot_name": null,
+        "net_surplus": 4.912
+      },
+      {
+        "term": "d(esm2_logp^2)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 4.7237,
+        "displaced_slot_name": null,
+        "net_surplus": 4.6737
+      },
+      {
+        "term": "wcn*d(helix_pen)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 4.6405,
+        "displaced_slot_name": null,
+        "net_surplus": 4.5905
+      },
+      {
+        "term": "hse_up*d(helix_pen)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 4.6015,
+        "displaced_slot_name": null,
+        "net_surplus": 4.5515
+      },
+      {
+        "term": "d(volume)",
+        "accepted": true,
+        "rental_price": 0.05,
+        "candidate_gain": 4.5536,
+        "displaced_slot_name": null,
+        "net_surplus": 4.5036
+      },
+      {
+        "term": "cos_psi*d(ss_compat)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 4.5228,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "wcn*d(is_pro)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 4.5165,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "plddt*d(esm2_logp)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 4.3599,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "plddt_loc8*d(esm2_rankz)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 4.2287,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "d(elec_compat)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 4.1026,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "burial_depth*d(esm2_logp)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 3.9583,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "cn8*d(esm2_rankz)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 3.9225,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      },
+      {
+        "term": "wcn*d(volume)",
+        "accepted": false,
+        "rental_price": 4.5536,
+        "candidate_gain": 3.7204,
+        "displaced_slot_name": null,
+        "net_surplus": 0.0
+      }
+    ]
+  },
+  "gigo_safety_audit": {
+    "f31_echo_caught": true,
+    "poisoned_eki_rejected": true,
+    "champion_name": "ParallelEKI_ContrastRidge_c3",
+    "champion_confirm_mae": 0.4981878331826686
+  }
+}

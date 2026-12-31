@@ -1,0 +1,85 @@
+{
+  "mgnify_train_n": 34778,
+  "mgnify_purged_8mer_overlap": 222,
+  "mgnify_absolute_dG_test": {
+    "n_test": 3282,
+    "mae_kcal": 1.2555,
+    "rmse_kcal": 1.8763,
+    "r2": 0.3468,
+    "spearman": 0.6846,
+    "cat_rate_gt2": 0.1828,
+    "ridge_weight": 0.3,
+    "mlp_weight": 0.7,
+    "train_seconds": 33.67
+  },
+  "megascale_test_locked_transfer": {
+    "wt_level_50_proteins": {
+      "n_proteins": 50,
+      "mae_kcal": 1.1382,
+      "rmse_kcal": 1.3839,
+      "r2": -0.945,
+      "spearman": 0.3314
+    },
+    "pooled_mutant_dG": {
+      "n_mutants": 47218,
+      "mae_kcal": 1.1388,
+      "rmse_kcal": 1.4298,
+      "r2": -0.2145,
+      "spearman": 0.3522
+    },
+    "zero_shot_ddG_finite_diff": {
+      "name": "MGnify_dG_FiniteDiff_ZeroShot",
+      "n_samples": 47218,
+      "pooled_mae": 0.7433,
+      "pooled_rmse": 1.0637,
+      "pooled_r2": -0.0852,
+      "pooled_spearman": 0.5198,
+      "n_proteins": 50,
+      "n_superfamilies": 25,
+      "per_protein_mae_mean": 0.7303,
+      "per_protein_mae_ci95": [
+        0.6713,
+        0.7999
+      ],
+      "per_protein_spearman_mean": 0.5568,
+      "per_protein_spearman_ci95": [
+        0.5119,
+        0.6057
+      ],
+      "per_protein_spearman_median": 0.5669,
+      "per_protein_mae_median": 0.7192,
+      "nll_bits": 2.1362,
+      "has_native_uncertainty": false,
+      "cov90": null,
+      "cat_rate_gt2": 0.08,
+      "cat_resistance": 0.92,
+      "cat_severity": 2.6727,
+      "q99_err": 3.4028,
+      "cat_detection_auroc": 0.5,
+      "stabilizing_recall_pred_gt0": 0.7959,
+      "stabilizing_recall_pred_gt025": 0.4573,
+      "stabilizing_precision_pred_gt05": 0.4307,
+      "effect_std_ratio": 0.4518,
+      "response_slope": 0.226,
+      "tail_suppression_ratio": 0.2324,
+      "pos_sign_inversion_rate": 0.2041,
+      "neg_sign_inversion_rate": 0.1685,
+      "group_bias_rmse": 0.6388,
+      "symmetry": {
+        "wt_self_bias_abs": 0.0,
+        "wt_self_max_abs": 0.0,
+        "antisym_mae": 0.0,
+        "antisym_max_abs": 0.0
+      },
+      "burial_strata": {},
+      "overfit_verdict": "caution",
+      "overfit_flags": [
+        "variant_effect_suppression",
+        "negative_effect_overoptimism"
+      ],
+      "train_seconds": 33.675,
+      "infer_seconds": 656.133
+    }
+  },
+  "total_wall_seconds": 937.22
+}
