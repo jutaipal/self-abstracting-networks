@@ -463,3 +463,12 @@
 ### Prompt 35 (2026-12-31) — H-ASA v0.5.0: Unified Red Plenty / Kantorovich-Novozhilov / BUG-001..004 + v0.4.0 Stack & Biophysics Rerun
 > should we rerun with the new red plenty add on? -> lets do the unified stack and rerun
 - **Commit / Tag:** `2ae6d79` / `hasa-v0.5.0` on `h-asa-recursive-director` (95/95 tests passing, strictly zero-torch/zero-scipy `import san.hasa`; `results/hasa_v050_unified_ablations.json`).
+
+36. `2026-12-31T00:54:54Z`
+> can you review now and see if there are still problems?
+
+37. `2026-12-31T01:00:48Z`
+> OK fix please
+
+- **Resulting commits (Model: Gemini (High reasoning)):**
+  - `h-asa-recursive-director`: `325e14e` (Reconciled & hardened `SANSession` `BUG-001..004` across `hasa-v0.5.0` (`2ae6d79`) and `fix/san-session-bugs-001-003` (`58dcca3`), resolving all review findings: partial-correlation univariate screening + MARS linear-first hinge hierarchy fixing tail-knot bias on `g4_unified_planets_to_galaxies` [ID RMSE `0.1342 -> 0.1261`, 2-rule knee `0.5978*log10_gbar + 0.3919*max(0, log10_gbar+9.646)`]; balanced candidate slot allocation fixing `order=1, d>=24` starvation; un-capped chunked low-RAM `abs_diff` with `feature_units` guard; backtracking Newton-Raphson logistic readout + binary Laplace `parameter_var` + all-0/all-1 binary split safety + `_is_binary_target` property; dual `"knot"`/`"threshold"` `hinge_pos` support + strict `validate_advice_safety`; added `test_san_session_review_hardening_edge_cases`; verified 117/117 pytest tests + `test_bit_for_bit_default_invariance` green.)
