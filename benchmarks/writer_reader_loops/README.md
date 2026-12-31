@@ -19,3 +19,14 @@ Investigates the iterated dynamical system $T^k = (R \circ W)^k$ (`Math_0 -> G_1
 - **4-Page Visually Verified PDF Reports:** [Writer_Reader_Loops_Report.pdf](Writer_Reader_Loops_Report.pdf) (v1/v2) & [Writer_Reader_V3_Report.pdf](Writer_Reader_V3_Report.pdf) (v3)
 - **Honest Taxonomy of Losses & Negatives:** [OPEN_WALLS.md](OPEN_WALLS.md)
 - **One-Command Replay:** `bash benchmarks/writer_reader_loops/replay.sh`
+
+## v4 Extension: Unified Noise-Geometry & Finite-Representation Theory (No Infinites like `0.333...`)
+- **6 Physical Noise Families (`N0`–`N5`):** White Gaussian, Heavy-Tailed Outliers (6% 10σ), Colored AR(1) Red Noise (`ρ = 0.85`), Multiplicative Shot Noise, Bit-Depth Quantization, and Itô Langevin SDE Process Noise ([noise_models_v4.py](noise_models_v4.py), [benchmark_noise_theory_v4.py](benchmark_noise_theory_v4.py), [results/noise_theory_v4_results.json](results/noise_theory_v4_results.json), [LEADERBOARD_V4_NOISE.tsv](LEADERBOARD_V4_NOISE.tsv)).
+- **Headline Findings (5 Fresh Seeds):**
+  - Blind multi-lag $\Delta^3$ variogram classifier: **`130/150` (`86.7%`)** overall (`100%` on White, Outliers, Quantization).
+  - Direct verification of **Two-Exponent Weak-Form Scaling Law**: White `W^-2.79` & Quantization `W^-2.73` vs. Colored AR(1) `W^-1.46` vs. Itô SDE `W^-1.10` (Lean Thm 23); constant sensor offset `+100.0` LHS leakage = `2.84e-14` (Lean Thm 18).
+  - Heavy-tail outlier rescue & 16-hop RG stationary ball: `M06` SIR **`20.2×`** better at 6% outliers (`1.347 → 0.067`), **`116×`** at 2%, **`224×`** at Hop 16 (`23.28 → 0.104`, Lean Thm 25); `M12` Pocket **`4.37×`** better (`0.451 → 0.103`).
+  - **Finite Representations (Zero Infinites) & Systematic Error Allowance $\varepsilon_{\text{rep}}$:** Lean Thm 26 (`3 ∤ 2^B`), Thm 27 (`finite_lattice_snap_idempotent`: `M09 dyadic_b6` snaps to `d12 = 0.00000` and beats finer `dyadic_b8` `5.6×`; `farey_q8` recovers Lorenz `-8/3` to `0.00000` across 8 hops!), Thm 28 (`three_term_error_budget_decomposition`: on irrational `M17 (-π, -√2/2)`, `farey_q8` discovers Archimedes `-22/7`, reducing auditor false alarms `4/10 → 0/10`).
+- **Lean 4.16.0 Proofs (11 new theorems; 29 in suite, 71 total in branch, `0 sorry`):** [proofs/WriterReaderV4.lean](proofs/WriterReaderV4.lean), [proofs/verification_v4.txt](proofs/verification_v4.txt).
+- **Tests (`36/36` passing across 6 suites):** [test_noise_theory_v4.py](test_noise_theory_v4.py).
+- **4-Page Visually Verified v4 Report:** [Writer_Reader_Noise_Theory_Report.pdf](Writer_Reader_Noise_Theory_Report.pdf).

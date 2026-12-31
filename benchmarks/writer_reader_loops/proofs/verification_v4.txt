@@ -1,0 +1,13 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+PASS: WriterReaderV4.lean (11 thms, 0 warnings, 0 sorry)
+'WriterReaderV4.weak_form_annihilates_constant_offset' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.quantization_weak_error_bounded' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.l2_zero_breakdown_single_outlier' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.huber_clamped_influence_bounded' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.third_diff_annihilates_polynomial_drift' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.ito_vs_measurement_scaling_gap' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.multiplicative_eiv_quadratic_inflation' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.rg_stationary_ball_invariance' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.three_cannot_divide_power_of_two' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.finite_lattice_snap_idempotent' depends on axioms: [propext, Quot.sound]
+'WriterReaderV4.three_term_error_budget_decomposition' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,13 @@
+import WriterReaderV4
+
+#print axioms WriterReaderV4.weak_form_annihilates_constant_offset
+#print axioms WriterReaderV4.quantization_weak_error_bounded
+#print axioms WriterReaderV4.l2_zero_breakdown_single_outlier
+#print axioms WriterReaderV4.huber_clamped_influence_bounded
+#print axioms WriterReaderV4.third_diff_annihilates_polynomial_drift
+#print axioms WriterReaderV4.ito_vs_measurement_scaling_gap
+#print axioms WriterReaderV4.multiplicative_eiv_quadratic_inflation
+#print axioms WriterReaderV4.rg_stationary_ball_invariance
+#print axioms WriterReaderV4.three_cannot_divide_power_of_two
+#print axioms WriterReaderV4.finite_lattice_snap_idempotent
+#print axioms WriterReaderV4.three_term_error_budget_decomposition
