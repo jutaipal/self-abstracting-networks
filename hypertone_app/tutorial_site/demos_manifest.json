@@ -8,21 +8,21 @@
     "audio": {
       "file": "audio/01_band_hit_keys_vision_split.mp3",
       "dur_s": 18.4,
-      "rms": 0.1605,
-      "peak": 0.8033,
+      "rms": 0.164,
+      "peak": 0.8585,
       "cuts": 0,
-      "kb": 306.2
+      "kb": 305.3
     },
     "meta": {
       "chords": [
         "Dm9",
         "Fmaj9#11",
-        "Dm9",
-        "Fm9 [Bor]",
-        "Bb13",
+        "G13",
         "Em9",
         "Dm9",
-        "G13"
+        "Db13 [Sub]",
+        "Cmaj9",
+        "Dm9"
       ],
       "layer_cake": {
         "cake_cut": false,
@@ -59,10 +59,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.352,
-          "harmony": 0.182,
-          "melody": 0.265,
-          "nest": 0.201
+          "rhythm": 0.343,
+          "harmony": 0.174,
+          "melody": 0.252,
+          "nest": 0.231
         }
       },
       "layer_cake_2": {
@@ -100,10 +100,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.339,
-          "harmony": 0.173,
-          "melody": 0.243,
-          "nest": 0.245
+          "rhythm": 0.364,
+          "harmony": 0.191,
+          "melody": 0.26,
+          "nest": 0.185
         }
       },
       "split_state": {
@@ -140,21 +140,21 @@
     "audio": {
       "file": "audio/02_pocket_nested_shredder.mp3",
       "dur_s": 19.1,
-      "rms": 0.185,
-      "peak": 0.8824,
+      "rms": 0.1871,
+      "peak": 0.9064,
       "cuts": 0,
-      "kb": 340.6
+      "kb": 340.3
     },
     "meta": {
       "chords": [
-        "Cmaj9",
-        "Dm9",
-        "Db13 [Sub]",
+        "Fmaj9#11",
         "Dm9",
         "Fm9 [Bor]",
         "Bb13",
-        "Em9",
-        "Am9"
+        "Cmaj9",
+        "Dm9",
+        "Db13 [Sub]",
+        "Dm9"
       ],
       "layer_cake": {
         "cake_cut": false,
@@ -191,10 +191,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.253,
-          "harmony": 0.129,
-          "melody": 0.181,
-          "nest": 0.437
+          "rhythm": 0.258,
+          "harmony": 0.121,
+          "melody": 0.174,
+          "nest": 0.448
         }
       },
       "layer_cake_2": {
@@ -232,10 +232,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.248,
-          "harmony": 0.133,
-          "melody": 0.178,
-          "nest": 0.441
+          "rhythm": 0.257,
+          "harmony": 0.129,
+          "melody": 0.179,
+          "nest": 0.435
         }
       },
       "split_state": {
@@ -272,10 +272,10 @@
     "audio": {
       "file": "audio/03_macro_conductor_responder.mp3",
       "dur_s": 17.8,
-      "rms": 0.1548,
+      "rms": 0.1347,
       "peak": 0.8033,
       "cuts": 0,
-      "kb": 276.5
+      "kb": 271.1
     },
     "meta": {
       "chords": [
@@ -323,10 +323,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.318,
-          "harmony": 0.09,
-          "melody": 0.43,
-          "nest": 0.162
+          "rhythm": 0.329,
+          "harmony": 0.092,
+          "melody": 0.445,
+          "nest": 0.134
         }
       },
       "layer_cake_2": {
@@ -364,10 +364,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.303,
-          "harmony": 0.086,
-          "melody": 0.429,
-          "nest": 0.183
+          "rhythm": 0.31,
+          "harmony": 0.087,
+          "melody": 0.447,
+          "nest": 0.156
         }
       },
       "split_state": {
@@ -404,17 +404,17 @@
     "audio": {
       "file": "audio/04_hcut_alien_harmony_pop_hook.mp3",
       "dur_s": 18.8,
-      "rms": 0.1628,
-      "peak": 0.8378,
+      "rms": 0.1626,
+      "peak": 0.8162,
       "cuts": 0,
-      "kb": 339.1
+      "kb": 333.9
     },
     "meta": {
       "chords": [
-        "Em9 [V2] [H+]",
-        "Fmaj7#11 [V2] [H+]",
         "Bbmaj7#11 [V2] [H+]",
         "C#m7b5 [V2] [H+]",
+        "Em9 [V2] [H+]",
+        "Fmaj7#11 [V2] [H+]",
         "Em9 [V2] [H+]",
         "Fmaj7#11 [V2] [H+]",
         "Bbmaj7#11 [V2] [H+]",
@@ -455,10 +455,10 @@
           "nest": 0.6
         },
         "rms_share": {
-          "rhythm": 0.367,
-          "harmony": 0.203,
-          "melody": 0.267,
-          "nest": 0.164
+          "rhythm": 0.389,
+          "harmony": 0.199,
+          "melody": 0.274,
+          "nest": 0.138
         }
       },
       "layer_cake_2": {
@@ -496,10 +496,10 @@
           "nest": 0.6
         },
         "rms_share": {
-          "rhythm": 0.371,
-          "harmony": 0.199,
-          "melody": 0.271,
-          "nest": 0.16
+          "rhythm": 0.379,
+          "harmony": 0.201,
+          "melody": 0.275,
+          "nest": 0.145
         }
       },
       "split_state": {
@@ -536,10 +536,10 @@
     "audio": {
       "file": "audio/05_hcut_wild_icing_vs_thin_glaze.mp3",
       "dur_s": 18.4,
-      "rms": 0.1786,
-      "peak": 0.8073,
+      "rms": 0.1627,
+      "peak": 0.9,
       "cuts": 0,
-      "kb": 324.5
+      "kb": 316.0
     },
     "meta": {
       "chords": [
@@ -549,8 +549,8 @@
         "Am9 [CAKE]",
         "G13",
         "Abmaj9#11",
-        "G13",
-        "Abmaj9#11"
+        "Bb13",
+        "G13"
       ],
       "layer_cake": {
         "cake_cut": true,
@@ -587,10 +587,10 @@
           "nest": 0.95
         },
         "rms_share": {
-          "rhythm": 0.268,
-          "harmony": 0.143,
-          "melody": 0.191,
-          "nest": 0.398
+          "rhythm": 0.279,
+          "harmony": 0.146,
+          "melody": 0.184,
+          "nest": 0.391
         }
       },
       "layer_cake_2": {
@@ -628,10 +628,10 @@
           "nest": -0.9
         },
         "rms_share": {
-          "rhythm": 0.451,
-          "harmony": 0.169,
-          "melody": 0.381,
-          "nest": 0.0
+          "rhythm": 0.455,
+          "harmony": 0.171,
+          "melody": 0.367,
+          "nest": 0.007
         }
       },
       "split_state": {
@@ -668,17 +668,17 @@
     "audio": {
       "file": "audio/06_vcut_kmer_pwm_truncation.mp3",
       "dur_s": 18.1,
-      "rms": 0.1645,
-      "peak": 0.8681,
+      "rms": 0.1691,
+      "peak": 0.8033,
       "cuts": 0,
-      "kb": 287.4
+      "kb": 297.0
     },
     "meta": {
       "chords": [
+        "Fmaj9#11 [NO-CHROM]",
+        "Am9 [NO-CHROM]",
         "Dm9 [NO-CHROM]",
         "G13 [NO-CHROM]",
-        "Cmaj9 [NO-CHROM]",
-        "Am9 [NO-CHROM]",
         "Dm9 [NO-CHROM]",
         "G13 [NO-CHROM]",
         "Cmaj9 [NO-CHROM]",
@@ -725,10 +725,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.268,
-          "harmony": 0.095,
-          "melody": 0.532,
-          "nest": 0.106
+          "rhythm": 0.253,
+          "harmony": 0.081,
+          "melody": 0.557,
+          "nest": 0.109
         }
       },
       "layer_cake_2": {
@@ -772,10 +772,10 @@
           "nest": 0.0
         },
         "rms_share": {
-          "rhythm": 0.274,
-          "harmony": 0.097,
-          "melody": 0.561,
-          "nest": 0.068
+          "rhythm": 0.271,
+          "harmony": 0.096,
+          "melody": 0.568,
+          "nest": 0.065
         }
       },
       "split_state": {
@@ -824,7 +824,7 @@
         "1/8 JUGGLE",
         "BACKSPIN"
       ],
-      "cpp_log": "[PASS] HYPERTONE STOMPBOX + MC RED PLENTY C++17 (128-spl blocks): 173.11 ms for 4.0s (23.1x RT) | Sigma^-1 stress_cut=49.5% | rms=0.2510 peak=0.5994 | scratch_blks=517 juggle_blks=172"
+      "cpp_log": "[PASS] HYPERTONE STOMPBOX + MC RED PLENTY C++17 (128-spl blocks): 150.84 ms for 4.0s (26.5x RT) | Sigma^-1 stress_cut=49.5% | rms=0.2510 peak=0.5994 | scratch_blks=517 juggle_blks=172"
     }
   }
 ]

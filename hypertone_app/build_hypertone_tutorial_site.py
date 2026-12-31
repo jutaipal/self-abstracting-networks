@@ -458,13 +458,23 @@ def build_html(demos: List[Dict]) -> str:
       <p style="font-size:11px;color:var(--muted);margin:0 0 6px;">
         To play live with your Ruark DAC / planar magnetics, real MIDI hardware, Wall Ping-Pong Responder, and OSC UDP <code>:9000</code>, run locally on Mac, Windows, or your reachable Linux box:
       </p>
-      <pre>git clone -b signed-recursive-autoseed https://github.com/jutaipal/self-abstracting-networks.git
+      <pre># macOS (zsh) &amp; Ubuntu / Linux (clean .venv — avoids missing `pip`!):
+git clone -b signed-recursive-autoseed https://github.com/jutaipal/self-abstracting-networks.git
 cd self-abstracting-networks
-pip install numpy scipy soundfile mido sounddevice
-# Mac / Windows / Linux Desktop App (with CoreAudio/WASAPI + MIDI + OSC :9000):
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install numpy scipy soundfile mido sounddevice
 python3 hypertone_app/desktop/hypertone_desktop.py
-# Or headless Studio backend behind your reachable Linux /www proxy:
-python3 signed_recursive_autoseed/hypertone_studio_server.py --host 0.0.0.0 --port 8768</pre>
+
+# Windows (PowerShell):
+py -m venv .venv; .\.venv\Scripts\Activate.ps1
+py -m pip install numpy scipy soundfile mido sounddevice
+py hypertone_app/desktop/hypertone_desktop.py
+
+# Remote Ubuntu/Linux over SSH (Full Mac GUI + Mac Audio + Mac Web MIDI — skip ssh -X!):
+ssh -L 8768:127.0.0.1:8768 user@your-linux-host
+python3 signed_recursive_autoseed/hypertone_studio_server.py --host 127.0.0.1 --port 8768
+# Then open http://127.0.0.1:8768 in Chrome/Edge on your Mac!</pre>
     </div>
   </div>
 </div>

@@ -633,8 +633,13 @@ class HypertoneStudioEngine:
         self.harm_state = "ii"
         self.bar_counter = 0
         self.last_midi = 69
+        self.prev1 = 12
+        self.prev2 = 12
         self.theme_intervals = [2, 3, -2, 5, -3, -2, 2, 0]
         self.recent_pitches: List[int] = []
+        self.recent_chords: List[str] = []
+        self._last_user_sig: Optional[Tuple[int, ...]] = None
+        self._user_key_age: int = 0
         self.rng = np.random.default_rng(42)
 
     def ingest_music(self, filename: str, raw_bytes: bytes, mode: str = "new_pot") -> Dict:
@@ -896,10 +901,24 @@ class HypertoneStudioEngine:
         n_bars = max(1, min(4, int(n_bars)))
 
         chords = []
+        # Decay sticky keyboard chord overrides after 2 phrases without fresh keystrokes (unless themeLocked!)
+        u_sig = tuple(int(k) for k in user_keys) if user_keys else None
+        if u_sig and u_sig == self._last_user_sig:
+            self._user_key_age += 1
+        elif u_sig:
+            self._last_user_sig = u_sig
+            self._user_key_age = 0
+        else:
+            self._last_user_sig = None
+            self._user_key_age = 99
+        fresh_user_keys = bool(u_sig) and (self._user_key_age <= 2 or bool(eff.get("themeLocked", False)))
+
         for b in range(n_bars):
+            abs_bar = self.bar_counter + b
+            section = (abs_bar // 4) % 4  # 16-bar Song Form: 0=A, 1=A', 2=B (Bridge!), 3=A'' (Turnaround!)
             use_key_chords = (
                 key_steer == "both"
-                and len(user_keys) > 0
+                and fresh_user_keys
                 and ((key_target == "macro") or (key_target == "main" and b < min(2, n_bars)))
             )
             if use_key_chords:
@@ -929,23 +948,25 @@ class HypertoneStudioEngine:
                     "chord": c_tones,
                 }
             elif h_bias <= -0.45 or "chrom" in v_cut_feats:
-                # Grounded Harmony or V-CUT Chromatic Excision: strictly consonant diatonic ii-V-I-vi foundation!
-                st_name = ["ii", "V", "I", "vi"][(self.bar_counter + b) % 4]
+                # Grounded Harmony or V-CUT Chromatic Excision (with Section B Bridge variation so it never loops trivially!)
+                seq_cake = ["IV", "vi", "ii", "V"] if section == 2 else (["I", "vi", "IV", "V"] if section == 1 else ["ii", "V", "I", "vi"])
+                st_name = seq_cake[abs_bar % 4]
                 base_ch = HARMONIC_STATES[st_name]
                 tag = " [NO-CHROM]" if "chrom" in v_cut_feats else " [CAKE]"
                 ch = {"name": base_ch["name"] + tag, "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
             elif h_bias >= 0.55 or (vision == 2 and h_bias > -0.20):
-                base_ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
+                base_ch = GENRE_CHORDS["cross_layer"][(abs_bar + (2 if section == 2 else 0)) % 4]
                 tag = " [H+]" if h_bias >= 0.55 else ""
                 ch = {"name": base_ch["name"] + tag, "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
             elif genre_a in self.custom_chords and len(self.custom_chords[genre_a]) >= 2:
-                # Use the REAL extracted polyphonic chords from the user's loaded MIDI file!
                 c_list = self.custom_chords[genre_a]
-                ch = c_list[(self.bar_counter + b) % len(c_list)]
-            elif genre_a in ("rock", "metal", "classical", "reggae") and harm_mode == "markov" and rand < 0.35 and h_bias < 0.25:
-                ch = GENRE_CHORDS[genre_a][(self.bar_counter + b) % 4]
+                ch = c_list[abs_bar % len(c_list)]
+            elif genre_a in ("rock", "metal", "classical", "reggae") and harm_mode == "markov" and rand < 0.35 and h_bias < 0.25 and section != 2:
+                ch = GENRE_CHORDS[genre_a][abs_bar % 4]
             else:
-                # Non-circular Music-Theory Markov Harmonic Graph (tilted by per-layer harmonyBias)!
+                # Non-circular Music-Theory Markov Harmonic Graph + Anti-Cycle Detector + Section B Bridge Lift!
+                if section == 2 and (abs_bar % 4 == 0) and harm_mode == "markov":
+                    self.harm_state = str(self.rng.choice(["IV", "bVI", "vi", "iii"]))
                 cur = HARMONIC_STATES.get(self.harm_state, HARMONIC_STATES["ii"])
                 ch = cur
                 if harm_mode == "251":
@@ -960,12 +981,19 @@ class HypertoneStudioEngine:
                     edges = cur["next"]
                     eff_h_rand = float(np.clip(rand + 0.35 * h_bias, 0.02, 0.98))
                     ws = np.array([p ** (1.0 - 0.65 * eff_h_rand) for _, p in edges], dtype=np.float64)
-                    ws /= ws.sum()
+                    # Anti-loop penalty: downweight any chord that appeared in the last 2 bars!
+                    for ei, (ename, _) in enumerate(edges):
+                        if HARMONIC_STATES[ename]["name"] in self.recent_chords[-2:]:
+                            ws[ei] *= 0.25
+                    ws /= max(ws.sum(), 1e-9)
                     nxt = edges[int(self.rng.choice(len(edges), p=ws))][0]
                     shock_p = float(np.clip(0.25 + 0.45 * h_bias, 0.0, 0.80))
                     if (eff["edgy"] + 0.40 * h_bias > 0.68 or eff_h_rand > 0.65) and self.rng.random() < shock_p:
                         nxt = str(self.rng.choice(["bII7", "bVI", "iv", "#IVdim", "bVII"]))
                     self.harm_state = nxt
+            self.recent_chords.append(ch["name"])
+            if len(self.recent_chords) > 8:
+                self.recent_chords.pop(0)
 
             # Apply transposition & optional Pedal Point
             tr_root = ch["root"] + semi
@@ -1000,6 +1028,8 @@ class HypertoneStudioEngine:
         if raw_params.get("reseed"):
             self.rng = np.random.default_rng(int(time.time() * 1000) % 1000000)
             self.recent_pitches.clear()
+            self.recent_chords.clear()
+            self.prev1, self.prev2 = 12, 12
             self.harm_state = str(self.rng.choice(["ii", "vi", "IV", "I", "bVI"]))
             self.theme_intervals = [int(x) for x in self.rng.choice([-5, -3, -2, 2, 3, 5, 7], size=8)]
 
@@ -1118,7 +1148,8 @@ class HypertoneStudioEngine:
         mix = eff.get("mix", {"drums": 0.78, "bass": 0.82, "chords": 0.76, "lead": 0.88, "reverb": 0.34, "tone": 0.75})
         inst_on = eff.get("inst", {"drums": True, "bass": True, "chords": True, "lead": True})
 
-        # Phrase-level coherent rhythmic templates WITH BREATHING RESTS (or strict on-beat grid if V-CUT removes Syncopation!)
+        # 16-bar Phrase-Coherent Rhythmic Families (A -> A' -> B Bridge -> A'' Turnaround: never repeats a trivial 2-bar loop!)
+        phrase_sec = (self.bar_counter // 4) % 4
         if "sync" in v_cut_feats:
             bar_templates = [[0.0, 1.0, 2.0, 3.0], [0.0, 1.0, 2.0], [0.0, 1.0, 2.0, 3.0], [0.0, 2.0]]
         elif sellout:
@@ -1129,23 +1160,23 @@ class HypertoneStudioEngine:
             bar_templates = [[0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0], [0.0, 0.5, 1.0, 1.5, 2.0, 3.0],
                              [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5], [0.0, 0.5, 1.0, 2.0]]
         elif genre_a == "jazz":
-            # Authentic smoky lounge / big-band phrasing: sings for 2.5 beats, BREATHES on beat 3.5-4!
-            bar_templates = [
-                [0.0, 1.0, 1.5, 2.5],           # Bar 1: Call (leaves beat 3.5-4 open!)
-                [0.5, 1.5, 2.0, 3.0],           # Bar 2: Response
-                [0.0, 0.5, 1.5, 2.0, 2.5],      # Bar 3: Lift
-                [0.0, 1.0, 2.0],                # Bar 4: Cadence & Breath!
-            ]
+            if phrase_sec == 2:  # Section B Bridge: soaring half-bar syncopated lift!
+                bar_templates = [[0.5, 1.5, 2.5, 3.5], [0.0, 1.0, 2.5], [0.0, 0.5, 1.5, 2.0, 3.0], [0.5, 2.0]]
+            elif phrase_sec == 1:  # Section A': pickup variation!
+                bar_templates = [[0.0, 0.5, 1.5, 2.5], [0.0, 1.5, 2.0, 3.0], [0.5, 1.0, 2.0, 2.5], [0.0, 1.0, 2.5]]
+            else:
+                bar_templates = [[0.0, 1.0, 1.5, 2.5], [0.5, 1.5, 2.0, 3.0], [0.0, 0.5, 1.5, 2.0, 2.5], [0.0, 1.0, 2.0]]
         else:
-            bar_templates = [
-                [0.0, 0.5, 1.5, 2.0, 3.0],
-                [0.0, 1.0, 1.5, 2.5],
-                [0.0, 0.5, 1.0, 2.0, 2.5, 3.0],
-                [0.0, 1.0, 2.0],
-            ]
+            if phrase_sec == 2:
+                bar_templates = [[0.0, 1.5, 2.0, 3.0], [0.5, 1.5, 2.5, 3.5], [0.0, 1.0, 2.0, 2.5, 3.0], [0.0, 1.5, 2.5]]
+            elif phrase_sec == 1:
+                bar_templates = [[0.0, 1.0, 1.5, 2.5, 3.0], [0.0, 0.5, 2.0, 2.5], [0.5, 1.5, 2.0, 3.0], [0.0, 1.0, 2.0]]
+            else:
+                bar_templates = [[0.0, 0.5, 1.5, 2.0, 3.0], [0.0, 1.0, 1.5, 2.5], [0.0, 0.5, 1.0, 2.0, 2.5, 3.0], [0.0, 1.0, 2.0]]
 
         melody_notes: List[Tuple[float, int]] = []
-        prev1, prev2 = 12, 12
+        # Persist 3-mer Markov history across phrase boundaries so consecutive phrases flow continuously!
+        prev1, prev2 = self.prev1, self.prev2
         user_keys = eff.get("userKeys") or []
         user_nest_intervals: List[int] = []
         if phrase_inf and phrase_inf.get("intervals"):
@@ -1174,9 +1205,12 @@ class HypertoneStudioEngine:
         active_user_nest = _slice_pwm(user_nest_intervals) if user_nest_intervals else []
 
         for bar in range(n_bars):
+            abs_bar = self.bar_counter + bar
+            bar_in_4 = abs_bar % 4
+            sec_in_16 = (abs_bar // 4) % 4
             ch = chords4[bar]
             bar_t = bar * 4.0 * beat_s
-            is_burst = (bar == 3) or (arc == "build")
+            is_burst = (bar_in_4 == 3) or (arc == "build") or (sec_in_16 == 2)
             swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0))
 
             def jit(off_b: float, sc: float = 1.0) -> float:
@@ -1217,8 +1251,12 @@ class HypertoneStudioEngine:
                         drums_b.add(synth_drum_hit("ride", 0.50 * swell, bar * 11 + int(hb * 4)), jit(hb, 0.8), pan=0.18)
                 if r_bias >= 0.45 and not sellout and "sync" not in v_cut_feats:
                     # Syncopated ghost kicks & rim anticipations when Rhythm layer is biased adventurous!
-                    drums_b.add(synth_drum_hit("kick", 0.62 * swell, bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
-                    drums_b.add(synth_drum_hit("rim", 0.56 * swell, bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
+                    drums_b.add(synth_drum_hit("kick", 0.62 * swell, abs_bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
+                    drums_b.add(synth_drum_hit("rim", 0.56 * swell, abs_bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
+                if bar_in_4 == 3 and not sellout and "sync" not in v_cut_feats:
+                    # Turnaround fill on every 4th bar (breaks 1-bar drum loop monotony!)
+                    drums_b.add(synth_drum_hit("snare" if genre_a != "jazz" else "brush", 0.64 * swell, abs_bar * 37 + 1), jit(3.25, 0.8), pan=-0.12)
+                    drums_b.add(synth_drum_hit("ride_open", 0.58 * swell, abs_bar * 37 + 2), jit(3.75, 0.8), pan=0.22)
 
             # 2. WALKING UPRIGHT / DRIVE BASS
             if inst_on.get("bass", True):
@@ -1251,9 +1289,9 @@ class HypertoneStudioEngine:
 
             # 4. PHRASE-COHERENT AUTO LEAD + HIERARCHICAL A ⊃ B NESTING (Independent Melody & Nest Biases!)
             if inst_on.get("lead", True):
-                is_ans = qa_mode and (bar % 2 == 1)
+                is_ans = qa_mode and (abs_bar % 2 == 1)
                 w_lead = wB if is_ans else wA
-                beats_bar = bar_templates[bar]
+                beats_bar = bar_templates[bar_in_4]
                 for ni, bo in enumerate(beats_bar):
                     dur_b = (beats_bar[ni + 1] - bo) if (ni + 1 < len(beats_bar)) else (4.0 - bo)
                     dur_b = min(dur_b * 0.92, 1.8)
@@ -1276,11 +1314,12 @@ class HypertoneStudioEngine:
                             iv = int(np.clip(iv, -4, 4))  # Singable tight-step melody bias!
                         if eff.get("motifInvert"):
                             iv = -iv
-                        # Cadential resolution target on final bar final note (real phrase closure!)
-                        if bar == (n_bars - 1) and ni == len(beats_bar) - 1 and not v_cut_feats:
+                        # Cadential resolution target on bar 4 of each 4-bar phrase; Bridge lifts register +3!
+                        if bar_in_4 == 3 and ni == len(beats_bar) - 1 and not v_cut_feats:
                             nm = ch["chord"][-1]
                         else:
-                            nm = self.last_midi + iv
+                            bridge_nudge = 3 if (sec_in_16 == 2 and ni == 0 and self.last_midi < 72) else 0
+                            nm = self.last_midi + iv + bridge_nudge
                     nm = self._guard_note(nm, ch["chord"], True if "chrom" in v_cut_feats else guard_m)
                     real_iv = int(np.clip(nm - self.last_midi, -12, 12)) + 12
                     prev2, prev1 = prev1, real_iv
@@ -1299,7 +1338,7 @@ class HypertoneStudioEngine:
                     elif is_ans:
                         v_use = {"jazz": "rhodes", "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "bell"}.get(genre_b, "rhodes")
                     else:
-                        v_use = {"jazz": ("guitar" if bar in (0, 1) else "brass"), "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "guitar"}.get(genre_a, "guitar")
+                        v_use = {"jazz": ("guitar" if bar_in_4 in (0, 1) else "brass"), "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "guitar"}.get(genre_a, "guitar")
 
                     is_drive = (genre_a == "metal" or (genre_a == "rock" and edgy_m > 0.55) or (edgy_m > 0.78 and m_bias > 0.35) or (k_vis_on and k_vis == 1 and edgy_m > 0.72))
                     bend = -1.5 if (v_use == "guitar" and ni in (0, 2)) else 0.0
@@ -1341,7 +1380,8 @@ class HypertoneStudioEngine:
                                 nest_b.add(s_n, t_note + k * sub_s, pan=(-0.44 if k % 2 == 1 else 0.44))
                                 melody_notes.append((bar * 4.0 + bo + k * (dur_b / eff_subdiv), cm))
 
-        self.bar_counter += 4
+        self.prev1, self.prev2 = prev1, prev2
+        self.bar_counter += n_bars
 
         # 5. ORTHOGONAL 4-STRATUM SPECTRAL CARVING + MIX BUSES + HALL REVERB + MASTER TONE!
         st_drums = drums_b.stereo() * float(mix.get("drums", 0.78))

@@ -4,11 +4,38 @@
 
 ---
 
-## 1. Quick Launch
+## 1. Quick Launch (OS-Specific `.venv` Setup)
+**macOS (`zsh`) & Ubuntu / Linux:**
+```bash
+git clone -b signed-recursive-autoseed https://github.com/jutaipal/self-abstracting-networks.git
+cd self-abstracting-networks
+python3 -m venv .venv && source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install numpy scipy soundfile mido sounddevice
+# Launch Desktop App (or add --browser if pywebview is not installed):
+python3 hypertone_app/desktop/hypertone_desktop.py
+```
+**Windows (PowerShell):**
+```powershell
+git clone -b signed-recursive-autoseed https://github.com/jutaipal/self-abstracting-networks.git
+cd self-abstracting-networks
+py -m venv .venv; .\.venv\Scripts\Activate.ps1
+py -m pip install numpy scipy soundfile mido sounddevice
+py hypertone_app/desktop/hypertone_desktop.py
+```
+**Remote Linux over SSH (Full Mac GUI + Mac Ruark/Headphone Audio + Mac Web MIDI — no `ssh -X`!):**
+```bash
+ssh -L 8768:127.0.0.1:8768 user@your-linux-host
+# Inside SSH:
+source .venv/bin/activate && python3 signed_recursive_autoseed/hypertone_studio_server.py --host 127.0.0.1 --port 8768
+# Then open http://127.0.0.1:8768 in Chrome/Edge on your Mac!
+```
+
 | Platform | Command / File | Notes |
 |---|---|---|
-| **Desktop App (Mac / Win / Linux)** | `python3 hypertone_app/desktop/hypertone_desktop.py` (or double-click `Launch_HYPERTONE_Mac.command` / `Launch_HYPERTONE_Windows.bat`) | Native CoreAudio/WASAPI DAC selector, CoreMIDI/WinMM hardware MIDI bridge, per-session token guard |
+| **Desktop App (Mac / Win / Linux)** | `python3 hypertone_app/desktop/hypertone_desktop.py` (or double-click `Launch_HYPERTONE_Mac.command` / `Launch_HYPERTONE_Windows.bat`) | Native CoreAudio/WASAPI DAC selector, CoreMIDI/WinMM hardware MIDI bridge, OSC UDP `:9000`, per-session token guard |
 | **Browser Studio Server** | `python3 signed_recursive_autoseed/hypertone_studio_server.py --port 8768` | Open `http://127.0.0.1:8768` in Chrome/Edge for instant Web MIDI |
+| **Tutorial Website (Zero Install)** | `open hypertone_app/tutorial_site/index.html` | Standalone interactive guide + 7 real rendered MP3 audio demos |
 | **Offline Mobile PWA** | `hypertone_app/www/index.html` | 4-tab phone-first touch synth (works offline) |
 | **VST3 / AU DAW Plugin** | `cmake -B build_vst -S hypertone_app/vst_plugin` (or GitHub Actions `HYPERTONE-VST3-AU-*`) | macOS AU (`.component`) + VST3, Windows VST3, Linux VST3 — drop on any guitar/MIDI/turntable track! |
 | **Embedded C++17 Stompbox** | `g++ -O3 -std=c++17 hypertone_app/cpp_core/hypertone_stompbox.cpp -o hypertone_stompbox` | Zero-dependency real-time 128-sample hardware pedal DSP + MC Red Plenty turntable engine |
