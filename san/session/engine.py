@@ -2845,12 +2845,21 @@ class SANSession:
             delta_rmse = best_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
 
             # Strictly isolated acceptance (Law-2 Zero-Val-Peeking Kraft on untouched `val_confirm`):
-            #   (1) Two-Part MDL screening improvement on `val_screen` (`delta_sc < -1.0`), AND
+            #   (1) Screening improvement on `val_screen` (`delta_sc_gate < -1.0`), AND
             #   (2) strictly independent `val_confirm` out-of-sample NLL gain clears exact Law-2
             #       telescoping Kraft threshold `log2(2 * 1 * k * (k+1) / alpha)` with lower RMSE!
+            # BUG-018: On split binary `val_screen`/`val_confirm`, charging full `delta_model_bits`
+            # (+8..+12b) inside small imbalanced `val_screen` double-penalizes rules that already
+            # improve out-of-sample screen NLL AND clear exact Law-2 Kraft on untouched `val_confirm`.
+            # Keep `val_screen_mdl_bits` for Occam ranking, but gate binary `val_screen` on screen NLL.
             confirm_req_bits = kraft_margin
+            delta_sc_gate = (
+                (delta_sc - delta_model_bits)
+                if (self._is_binary_target and not self._train_ranked_full_val_confirm)
+                else delta_sc
+            )
             accepted = bool(
-                (delta_sc < -1.0)
+                (delta_sc_gate < -1.0)
                 and (delta_nll_cf < -confirm_req_bits)
                 and (delta_rmse < 0.0)
             )

@@ -159,6 +159,51 @@ def test_bug017_nonzero_mean_nan_imputes_to_train_median():
     assert s.evaluate_test(Xn[600:], y[600:])["r2"] > 0.85
 
 
+def test_bug018_imbalanced_binary_val_screen_does_not_double_penalize():
+    """BUG-018: Imbalanced binary datasets just above the `n_min_va >= 50` split threshold
+    (`n_va ~ 320, ~18%` minority, like BBBP pure-topology) must not have valid rules rejected
+    by double-charging `delta_model_bits` on small `val_screen` once untouched `val_confirm`
+    clears the exact Law-2 Kraft barrier, while still keeping 0 false discoveries on nulls."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(6196)
+    n = 1400
+    X = rng.normal(0.0, 1.0, (n, 8))
+    # ~80% positive, ~20% negative -> ~60 minority cases in a 320-row validation set
+    logits = 1.60 + 0.65 * X[:, 0]
+    y = (rng.random(n) < 1.0 / (1.0 + np.exp(-logits))).astype(float)
+
+    X_tr, y_tr = X[:800], y[:800]
+    X_va, y_va = X[800:1120], y[800:1120]
+    X_te, y_te = X[1120:], y[1120:]
+    assert min(int(np.sum(y_va == 0)), int(np.sum(y_va == 1))) >= 50
+
+    s = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        budget=SessionBudget(max_rounds=4),
+        seed=6196,
+    )
+    assert not s._train_ranked_full_val_confirm
+    s.run()
+    assert len(s.active_features) >= 1
+    assert s.evaluate_test(X_te, y_te)["auroc"] > 0.65
+
+    # Zero false discoveries across 10 independent imbalanced binary nulls
+    fp = 0
+    for seed in range(10):
+        rng_n = np.random.default_rng(6200 + seed)
+        y_null = (rng_n.random(1120) < 0.80).astype(float)
+        sn = SANSession(
+            X_tr, y_null[:800], X_va, y_null[800:],
+            budget=SessionBudget(max_rounds=4),
+            seed=6200 + seed,
+        )
+        sn.run()
+        if len(sn.active_features) > 0:
+            fp += 1
+    assert fp == 0
+
+
 def test_wave6_save_load_persistence_robust_nan_and_centered_hyperbola(tmp_path):
     """Verify JSON save()/load() preserves exact predictions for robust_loss='student_t',
     train-median NaN imputation, and centered hyperbolic_sqrt features."""

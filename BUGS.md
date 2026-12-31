@@ -301,3 +301,18 @@
   - **Nonzero-mean (`mean = 120, std = 10`) with `5%` `NaN` sensor dropouts:** `R² = 0.1559` (slope `0.289`, missed `x1`) $\to$ **`clean R² = 0.9998`, `NaN test R² = 0.9537` (`weights = [2.016, -1.494]`)**!
   - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug017_nonzero_mean_nan_imputes_to_train_median`.
 - **Location:** `san/session/engine.py` (`SANSession.__init__`, `_sanitize_X`, `_predict_with_params`)
+
+---
+
+## `BUG-018` — Binary `val_screen` double-penalizes `delta_model_bits` on imbalanced splits just above `n_min_va >= 50`
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `hasa-v1-rc1` (`11085e03`) / `san-primitives-lens-compose` (`fc54e19c`)
+- **Severity:** `P2-Regression / Statistical-Power`
+- **Status:** `FIXED` (verified `162/162` pytest green on `hasa-v1-rc1`, `120/120` on `san-primitives-lens-compose`, `0/10` imbalanced binary null FPs!)
+- **Symptom & Root Cause:** Caught during the full 7-suite cross-domain science regression sweep on `hasa-v1-rc1`. On `graph_bbbp_pure_topo` (`n_va = 319`, `59` negatives — just above `BUG-014`'s `min(n_pos, n_neg) < 50` trigger), stratified binary splitting allocated `38` negatives to `val_screen` and `21` to `val_confirm`. Because `SANSession.step()` gated `val_screen` using `delta_sc = delta_nll_screen + delta_model_bits < -1.0` (`+8b` linear / `+12b` pair), a true rule (`pair_prod_g_n_leaves_g_hetero_edges`) that gained `-6.49b` NLL on `val_screen` AND crushed the untouched Law-2 Kraft barrier on `val_confirm` (`-11.21b < -8.91b`) was rejected (`delta_sc = +5.51b > -1.0`), dropping `graph_bbbp_pure_topo` from `k=1` (`0.8137` OOD) to `k=0` (`0.5000`).
+- **Fix Summary & Post-Fix Impact:** Kept `val_screen_mdl_bits` for Occam candidate ranking, but for split binary `val_screen`/`val_confirm` gated the screen pre-check on pure out-of-sample screen NLL (`delta_sc_gate = delta_sc - delta_model_bits < -1.0`) while leaving the untouched `val_confirm` Law-2 anytime Kraft barrier (`delta_nll_cf < -confirm_req_bits` and `delta_rmse < 0.0`) completely unchanged (regression targets remain bit-for-bit unchanged).
+  - **`graph_bbbp_pure_topo`:** `k=0 (0.5000 / 0.5000)` $\to$ **`k=1 (0.6906 ID / 0.8137 OOD, beating MLP 0.8062 and H0 0.7874, NullFD = 0)`** (`pair_prod_g_n_leaves_g_hetero_edges`).
+  - **`fin_sp500_return_dir` & 10 imbalanced binary nulls:** `k=0`, `0/10` false discoveries.
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug018_imbalanced_binary_val_screen_does_not_double_penalize`.
+- **Location:** `san/session/engine.py` (`SANSession.step`)
