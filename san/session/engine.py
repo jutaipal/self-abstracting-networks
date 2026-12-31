@@ -161,7 +161,8 @@ def make_feature_spec(
             fid = f"frac_sawtooth_{idx_t[0]}_f{fr}"
         elif kind == "hyperbolic_sqrt":
             sc = round(float(p.get("scale", 1.0)), 3)
-            fid = f"hyperbolic_sqrt_{idx_t[0]}_s{sc}"
+            c0 = round(float(p.get("center", 0.0)), 3)
+            fid = f"hyperbolic_sqrt_{idx_t[0]}_s{sc}" if abs(c0) < 1e-9 else f"hyperbolic_sqrt_{idx_t[0]}_c{c0}_s{sc}"
         else:
             fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
     else:
@@ -212,7 +213,8 @@ def eval_feature_spec(
         out = z - np.floor(z)
     elif k == "hyperbolic_sqrt":
         sc = float(spec.params.get("scale", 1.0))
-        out = np.sqrt(1.0 + (sc * X2[:, idx[0]]) ** 2)
+        c0 = float(spec.params.get("center", 0.0))
+        out = np.sqrt(1.0 + (sc * (X2[:, idx[0]] - c0)) ** 2)
     elif k == "oblique_cancel":
         a0 = float(spec.params.get("alpha", 1.0))
         sc = max(abs(float(spec.params.get("scale", 1.0))), 1e-8)
@@ -1009,15 +1011,33 @@ class SANSession:
                 scored.append((round(best_f[0], 6), make_feature_spec(
                     "frac_sawtooth", [j], params={"freq": round(best_f[1], 2)}, origin="odd_visionary"
                 )))
-            # 1c. Hyperbolic dispersion `sqrt(1 + (scale * x_j)^2)` (escapes quadratic OOD bomb!)
-            best_h = (0.0, 1.0)
-            for sc_v in (0.5, 1.0, 1.5, 2.0, 3.0):
-                s_v = _sc(np.sqrt(1.0 + (sc_v * xj) ** 2))
-                if s_v > best_h[0]:
-                    best_h = (s_v, sc_v)
+            # 1c. Hyperbolic dispersion `sqrt(1 + (scale * (x_j - center))^2)`:
+            #     center=0 catches relativistic/Ising crossovers; center=median/mean catches
+            #     U-shaped homeostasis / Goldilocks clinical & ecological risk curves!
+            best_h = (0.0, 1.0, 0.0)
+            c_cands = [0.0]
+            med_j = round(float(np.median(xj)), 3)
+            if abs(med_j) > 0.25 * sdj:
+                c_cands.append(med_j)
+                # Also check 30th/70th percentile centers for asymmetric U-shaped valleys
+                c_cands.append(round(float(np.quantile(xj, 0.35)), 3))
+                c_cands.append(round(float(np.quantile(xj, 0.65)), 3))
+            for c0 in sorted(set(c_cands)):
+                dx_c = xj - c0
+                # Scale candidates: dimensionless unit scales (for c0=0) AND std-normalized scales (for raw units!)
+                sc_list = (0.5, 1.0, 1.5, 2.0, 3.0) if abs(c0) < 1e-9 else (
+                    round(0.5 / sdj, 4), round(1.0 / sdj, 4), round(2.0 / sdj, 4),
+                )
+                for sc_v in sc_list:
+                    if sc_v <= 1e-8:
+                        continue
+                    s_v = _sc(np.sqrt(1.0 + (sc_v * dx_c) ** 2))
+                    if s_v > best_h[0]:
+                        best_h = (s_v, sc_v, c0)
             if best_h[0] >= 0.10:
+                p_h = {"scale": best_h[1]} if abs(best_h[2]) < 1e-9 else {"scale": best_h[1], "center": best_h[2]}
                 scored.append((round(best_h[0], 6), make_feature_spec(
-                    "hyperbolic_sqrt", [j], params={"scale": best_h[1]}, origin="odd_visionary"
+                    "hyperbolic_sqrt", [j], params=p_h, origin="odd_visionary"
                 )))
 
         # 2. F48 Oblique common-mode cancellation on ultra-correlated pairs (|corr| > 0.95)

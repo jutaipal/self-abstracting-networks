@@ -58,6 +58,14 @@ from .wolfram_fallback import (
     rollout_graph_outer_totalistic,
     walsh_sparsity_1d,
 )
+from .spatial_2d_primitives import (
+    extract_2d_dataset_features,
+    extract_2d_field_features,
+)
+from .implicit_law import (
+    DiscoveredInvariant,
+    ImplicitInvariantDiscoverer,
+)
 from .red_plenty import (
     RedPlentyMixResult,
     RedPlentyPriorMixerWorker,
@@ -101,12 +109,14 @@ __all__ = [
     "ContextAbstractionState",
     "CrystalFluidConsolidator",
     "DiagnosticState",
+    "DiscoveredInvariant",
     "ExternalEKIPillar",
     "FrontierProbePlan",
     "GraphCAResult",
     "HASAOrchestrator",
     "HASARunReport",
     "IADResult",
+    "ImplicitInvariantDiscoverer",
     "MissionSpec",
     "NovozhilovPartitionResult",
     "ParallelEKIOrthogonalityReport",
@@ -140,6 +150,8 @@ __all__ = [
     "deduplicate_shift_shadows",
     "dudkin_ershov_iad_solve",
     "estimate_nonlinear_residual_rbb",
+    "extract_2d_dataset_features",
+    "extract_2d_field_features",
     "extract_seed_walk_features",
     "extract_whole_graph_features",
     "fisher_information_speedup",

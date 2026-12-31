@@ -1,0 +1,115 @@
+{
+  "wall_seconds": 23.38,
+  "section_a_medmnist_2d": [
+    {
+      "task_id": "med_pneumonia_xray",
+      "title": "PneumoniaMNIST (De-Identified Chest X-Ray)",
+      "n_train": 2500,
+      "n_val": 524,
+      "n_test": 624,
+      "cnn_2d_auroc": 0.9444,
+      "h0_auroc": 0.9508,
+      "san_auroc": 0.937,
+      "crystal_plus_cnn_auroc": 0.9507,
+      "blend_san_weight": 0.6,
+      "n_rules": 3,
+      "rules": [
+        "abs_diff_img_q90_img_center_mu(-43.63)",
+        "square_blob_bright_max(+62.07)",
+        "hyperbolic_sqrt_img_q50_c0.596_s22.915(+1.03)"
+      ],
+      "null_fd": 0,
+      "wall_s": 8.33
+    },
+    {
+      "task_id": "med_breast_ultrasound",
+      "title": "BreastMNIST (De-Identified Breast Ultrasound)",
+      "n_train": 546,
+      "n_val": 78,
+      "n_test": 156,
+      "cnn_2d_auroc": 0.6316,
+      "h0_auroc": 0.8327,
+      "san_auroc": 0.5,
+      "crystal_plus_cnn_auroc": 0.6316,
+      "blend_san_weight": 0.0,
+      "n_rules": 0,
+      "rules": [],
+      "null_fd": 0,
+      "wall_s": 1.87
+    },
+    {
+      "task_id": "med_derma_malignant",
+      "title": "DermaMNIST (De-Identified Skin Lesion Microscopy RGB)",
+      "n_train": 3000,
+      "n_val": 1003,
+      "n_test": 2005,
+      "cnn_2d_auroc": 0.7662,
+      "h0_auroc": 0.8206,
+      "san_auroc": 0.802,
+      "crystal_plus_cnn_auroc": 0.8006,
+      "blend_san_weight": 0.65,
+      "n_rules": 2,
+      "rules": [
+        "pair_prod_img_grad_mean_blob_dark_compact(+19.53)",
+        "hyperbolic_sqrt_rgb_r_minus_g_c0.199_s18.699(-1.49)"
+      ],
+      "null_fd": 0,
+      "wall_s": 10.79
+    }
+  ],
+  "section_b_clinical_u_risk": [
+    {
+      "task_id": "clin_uci_heart_disease",
+      "title": "Real UCI Cleveland Heart Disease (303 anonymous rows, Older OOD)",
+      "h0_id_auroc": 0.8988,
+      "h0_ood_auroc": 0.8744,
+      "mlp_id_auroc": 0.8973,
+      "mlp_ood_auroc": 0.8167,
+      "san_id_auroc": 0.5,
+      "san_ood_auroc": 0.5,
+      "n_rules": 0,
+      "rules": [],
+      "null_fd": 0
+    },
+    {
+      "task_id": "clin_u_shape_confounder",
+      "title": "U-Shaped Homeostasis Risk (BP=120, K+=4.2) + Treatment-Selection Confounder",
+      "unguarded_mlp_id_r2": 0.9643,
+      "unguarded_mlp_ood_r2": -0.6934,
+      "pioneer_confounder_share": 0.0373,
+      "pioneer_confounder_warning": false,
+      "guarded_usan_id_r2": 0.9871,
+      "guarded_usan_ood_r2": 0.9821,
+      "rules": [
+        "hyperbolic_sqrt_0_c114.434_s0.077(+0.67)",
+        "hyperbolic_sqrt_1_c4.247_s2.362(+0.70)",
+        "hyperbolic_sqrt_0_c140.845_s0.077(+0.20)",
+        "linear_1(+0.07)"
+      ]
+    }
+  ],
+  "section_c_blind_implicit_laws": [
+    {
+      "task": "Blind_Pendulum_Energy",
+      "n_found": 2,
+      "top_eq": "p^2 = +19.6196*cos_theta +16.3802",
+      "test_r2": 1.0
+    },
+    {
+      "task": "Blind_SIR_LambertW",
+      "n_found": 2,
+      "top_eq": "R_inf = +0.5103*inv_pos_R0 +3.5152*compose_cos(inv_pos_0) +1.1151*compose_l2_norm(compose_cos(inv_pos_0),inv_pos_0) -3.6691",
+      "test_r2": 1.0
+    },
+    {
+      "task": "Blind_Real_NASA_Kepler3",
+      "n_found": 2,
+      "top_eq": "ln(Period_d) = +1.4982*log_pos_SemiMaj_AU -0.4791*log_pos_StarMass +5.9041",
+      "test_r2": 0.99967
+    },
+    {
+      "task": "Blind_Pure_Noise_Null",
+      "n_found": 0
+    }
+  ]
+}
