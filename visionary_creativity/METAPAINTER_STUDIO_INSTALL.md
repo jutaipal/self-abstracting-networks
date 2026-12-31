@@ -1,40 +1,59 @@
-# METAPAINTER STUDIO MK.IV — Local Linux & `/www` Reverse-Proxy Install Guide
+# METAPAINTER STUDIO MK.IV — Desktop (macOS / Windows), Mobile PWA (iPhone / Android) & Linux `/www` Install Guide
 
-Run `METAPAINTER STUDIO MK.IV` directly on your own Linux box (or GPU workstation) and reach it cleanly from any browser via `http://<your-linux-host>/metapainter/` — with zero container barriers, zero CORS headaches, live **User-Artwork Ingestion (`📂 + LOAD IMAGE`)**, real **$\Sigma^{-1}$ Orthogonal Manifold Lock + `RELAX`**, **8 Higher-Order Visual Counterpoint Operators**, **60 FPS WebGL2 GPU Morphogenesis**, optional **RTX 3060 `SD-Turbo` Neural Synthesis**, and **1-Click `HYPERTONE STUDIO` Audio-Visual Sync**.
+`METAPAINTER STUDIO MK.IV` shares one lightweight UI across **macOS (Apple Silicon `MPS`)**, **Windows (`CUDA`)**, **iPhone & Android (installable PWA)**, and **Linux `/www`** with zero Electron bloat and zero web-framework dependencies (Python stdlib `ThreadingHTTPServer`). Includes User-Artwork MDL Ingestion (`+ LOAD IMAGE`), exact $\Sigma^{-1}$ Riemannian control projection (`RELAX`), 8 Visual Counterpoint Operators, and `HYPERTONE STUDIO` AV-sync.
 
----
-
-## 1. Prerequisites
-
-- **Fast Procedural + WebGL2 + User-Image Ingestion Mode (CPU-only, zero GPU needed):**
-  - Python 3.10+ with `numpy`, `scipy`, `pillow`
-- **Optional Live Neural `SD-Turbo` Mode (CUDA GPU, e.g. RTX 3060):**
-  - `torch`, `diffusers`, `transformers` with `stabilityai/sd-turbo` cached locally
+- **Local GPU synthesis speed:** `~0.4–0.7s` on NVIDIA RTX (`CUDA`), `~0.6–1.2s` on Apple Silicon (`MPS`, with `float32` VAE NaN guard), plus instant **60 FPS on-device WebGL2 Morphogenesis** offline on every desktop and phone.
+- **Reverse-proxy & LAN ready:** Strictly relative URLs (`./api/health`, `./api/synthesize`) plus an in-app **`GPU HOST`** link bar for pairing an iPhone/Android PWA with any Mac, Windows PC, or Linux box.
 
 ---
 
-## 2. Quick Start (Local Machine)
+## 1. macOS Desktop App (Apple Silicon M1–M4 `MPS` or Intel)
 
 ```bash
-cd /path/to/san-visionary-creativity
-python3 visionary_creativity/metapainter_studio_server.py --host 127.0.0.1 --port 8769
+git clone -b visionary-creativity https://github.com/jutaipal/self-abstracting-networks.git
+cd self-abstracting-networks
+chmod +x visionary_creativity/desktop/Launch_MetaPainter_Mac.command
+open visionary_creativity/desktop/Launch_MetaPainter_Mac.command
 ```
 
-- Open `http://127.0.0.1:8769/` in Chrome/Firefox/Safari.
-- For instant CPU-only mode without loading PyTorch/`SD-Turbo`:
-  ```bash
-  python3 visionary_creativity/metapainter_studio_server.py --host 127.0.0.1 --port 8769 --no-gpu
-  ```
-- Optional: auto-connect to a running `HYPERTONE STUDIO` music backend (`:8768`):
-  ```bash
-  python3 visionary_creativity/metapainter_studio_server.py --host 127.0.0.1 --port 8769 --hypertone-url http://127.0.0.1:8768/api/state
-  ```
+Or double-click **`visionary_creativity/desktop/Launch_MetaPainter_Mac.command`** in Finder:
+- Automatically creates `.venv-metapainter`, installs PyTorch (`MPS`), `diffusers`, and `pywebview`, downloads `stabilityai/sd-turbo` once, and opens `METAPAINTER STUDIO MK.III` in a native macOS WebKit desktop window (with `--lan` enabled so your iPhone/Android can also connect over Wi-Fi).
 
 ---
 
-## 3. Serve Under Your Linux `/www` (Nginx Reverse Proxy)
+## 2. Windows 10/11 Desktop App (Auto-Detects NVIDIA `CUDA`)
 
-Because every API call in `METAPAINTER STUDIO MK.IV` uses **relative `./api/...` paths**, you can mount it cleanly at `/metapainter/` behind Nginx:
+```bat
+git clone -b visionary-creativity https://github.com/jutaipal/self-abstracting-networks.git
+cd self-abstracting-networks
+visionary_creativity\desktop\Launch_MetaPainter_Windows.bat
+```
+
+Double-clicking **`Launch_MetaPainter_Windows.bat`** automatically detects `nvidia-smi`, installs PyTorch `cu124` (or CPU fallback), installs `pywebview` (native Edge WebView2 desktop window), and launches the standalone app on `http://127.0.0.1:8769/` + your local Wi-Fi IP for mobile pairing.
+
+---
+
+## 3. iPhone & Android App (Installable PWA + Optional Desktop/Linux GPU Boost)
+
+1. Start `METAPAINTER STUDIO` on your Mac, Windows PC (`--lan`), or Linux `/www` box, and open the printed URL on your phone (e.g., `http://192.168.1.x:8769/` or `https://<your-host>/metapainter/`):
+   - **iPhone (Safari):** Tap **Share** → **Add to Home Screen** → launches full-screen with its own icon!
+   - **Android (Chrome):** Tap **Menu (⋮)** → **Install app** / **Add to Home screen**.
+2. **Offline 60 FPS on-device:** Works offline on your phone's GPU with touch-tuned sliders and finger Catalyst Brushing (`touch-action: none`).
+3. **Remote GPU Boost:** Paste any reachable Mac/Windows/Linux host URL into the **`GPU HOST`** bar and tap **`LINK`** (saved in `localStorage`) to stream live `SD-Turbo` neural paintings straight to your phone.
+
+---
+
+## 4. Linux Server / Existing nginx `/www` Site
+
+```bash
+git clone -b visionary-creativity https://github.com/jutaipal/self-abstracting-networks.git
+cd self-abstracting-networks
+python3 -m pip install --user torch diffusers transformers accelerate pillow numpy scipy
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 visionary_creativity/metapainter_studio_server.py --host 0.0.0.0 --port 8769
+```
+
+Mount next to `/hypertone/` (`8768`) in nginx:
 
 ```nginx
 location /metapainter/ {
@@ -42,59 +61,28 @@ location /metapainter/ {
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    client_max_body_size 25M;
-    proxy_read_timeout 120s;
+    proxy_read_timeout 60s;
 }
 ```
 
-Reload Nginx:
-
-```bash
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-Then visit `http://<your-linux-host>/metapainter/` (keep the trailing slash `/` so relative `./api/...` resolves to `/metapainter/api/...`).
-
----
-
-## 4. Optional `systemd` Service
-
-Create `/etc/systemd/system/metapainter-studio.service`:
+Optional `systemd` service (`/etc/systemd/system/metapainter-studio.service`):
 
 ```ini
 [Unit]
-Description=METAPAINTER STUDIO MK.IV Self-Abstracted Visual Instrument
+Description=METAPAINTER STUDIO MK.III Visual Synthesizer Backend
 After=network.target
 
 [Service]
 Type=simple
-User=www-data
-WorkingDirectory=/path/to/san-visionary-creativity
+WorkingDirectory=/path/to/self-abstracting-networks
 Environment=OMP_NUM_THREADS=1
 Environment=OPENBLAS_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
 ExecStart=/usr/bin/python3 visionary_creativity/metapainter_studio_server.py --host 127.0.0.1 --port 8769
 Restart=on-failure
-RestartSec=3
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Enable & start:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now metapainter-studio
-```
-
----
-
-## 5. API Endpoints
-
-- `GET /` — Serves `METAPAINTER STUDIO MK.IV` interactive WebGL2 + Studio instrument UI
-- `GET /api/health` — Backend status, device (`cuda` / `cpu-procedural`), loaded user nodes, and $\Sigma^{-1}$ calibration info
-- `GET /api/state` — Current active visual state + registered user-uploaded style nodes (`U1..Un`)
-- `POST /api/synthesize` — Synthesizes a `512×512` PNG via RTX 3060 `SD-Turbo` (or fast NumPy/PIL Curl-Morphogenesis fallback) using $\Sigma^{-1}$ orthogonal projection (`relax`), `A⊃B` nesting, user nodes `U1..Un`, and all 8 visual counterpoint operators
-- `POST /api/ingest_image` — Accepts `{filename, image_base64, mode: "node"|"merge", target_id?}`, extracts 16D visual features + dominant 4-pigment oil palette + 64-token visual grammar, computes exact **Dual-Codec MDL Novelty ($\Delta$ bits/patch)** vs. `G1–G6`, and registers a live paired `A·HOST / B·NEST` slider (`U1`, `U2`, …)
-- `POST /api/audio_sync` — Accepts a `HYPERTONE STUDIO` state vector (`hostW`, `nestW`, `nestAmt`, `hit`, `live`, `relax`, `bpm`, `pulse`) and maps it live onto `METAPAINTER`'s `A⊃B` visual state
+Enable with `sudo systemctl enable --now metapainter-studio`.

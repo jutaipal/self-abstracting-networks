@@ -150,7 +150,13 @@ def build_mk4_html() -> str:
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1b1f1a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="MetaPainter" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
 <title>METAPAINTER STUDIO MK.IV — Self-Abstracted Morphogenesis, User-Style &amp; Σ⁻¹ Visual Instrument</title>
 <style>
   :root {{
@@ -202,8 +208,31 @@ def build_mk4_html() -> str:
   .canvas-bay {{ min-width: 0; background: #141712; border: 2px solid #3b4238; border-radius: 7px; padding: 9px; }}
   .med-bar {{ display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }}
   .canvas-wrap {{ position: relative; width: 100%; aspect-ratio: 1 / 1; background: #0c0e0b; border: 1px solid #484f44; border-radius: 4px; overflow: hidden; }}
-  #glCanvas {{ width: 100%; height: 100%; display: block; cursor: crosshair; }}
-  #neuralImg {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }}
+  #glCanvas {{ width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }}
+  #neuralImg {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; }}
+  .gpu-bar {{ display: flex; align-items: center; gap: 5px; margin-bottom: 7px; }}
+  .gpu-bar input {{
+    flex: 1 1 0; min-width: 0; background: #0e110d; color: var(--ink);
+    border: 1px solid #3c4237; border-radius: 4px; padding: 4px 7px;
+    font-family: inherit; font-size: 9.5px; user-select: text; -webkit-user-select: text;
+  }}
+  .gpu-bar button {{ padding: 4px 8px; font-size: 9px; white-space: nowrap; }}
+  @media (max-width: 680px) {{
+    body {{ padding: 4px 4px 18px; }}
+    .cabinet {{ grid-template-columns: 6px minmax(0, 1fr) 6px; }}
+    .chassis {{ padding: 7px 8px 10px; }}
+    .brass-plate h1 {{ font-size: 14px; }}
+    .vu {{ width: 102px; height: 56px; }}
+    .steer-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .presets-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (pointer: coarse) {{
+    input[type="range"].arp {{ height: 10px; }}
+    input[type="range"].arp::-webkit-slider-thumb {{ width: 20px; height: 24px; }}
+    .btn {{ padding: 8px 11px; font-size: 11px; }}
+    .pill-btn {{ padding: 6px 10px; font-size: 10px; }}
+    .op-btn {{ padding: 8px 6px; font-size: 10px; }}
+  }}
   .canvas-hint {{ display: flex; justify-content: space-between; gap: 6px; font-size: 9px; color: var(--dim); margin-top: 5px; flex-wrap: wrap; }}
 
   .transport {{ display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }}
@@ -318,6 +347,11 @@ def build_mk4_html() -> str:
             <button class="pill-btn" data-eng="neural">&#9889; STUDIO SERVER</button>
           </div>
           <span id="gpuStat" style="font-size:9px;color:var(--green);">WebGL2 Ready</span>
+        </div>
+        <div class="gpu-bar" title="Optional: point iPhone/Android PWA at your Mac, Windows PC, or Linux GPU server">
+          <span style="font-size:8.5px;font-weight:900;color:var(--dim);white-space:nowrap;">GPU HOST:</span>
+          <input id="inpGpuUrl" type="url" placeholder="./api (same host) or http://192.168.x.x:8769/api" />
+          <button class="btn cyan" id="btnGpuConnect">LINK</button>
         </div>
         <div class="canvas-wrap">
           <canvas id="glCanvas" width="512" height="512"></canvas>
@@ -1228,9 +1262,21 @@ try {{
     state.neuralDebounce = setTimeout(() => requestLocalNeuralSnap(), 160);
   }}
 
-  async function detectStudioBackend() {{
+  function normalizeApiBase(raw) {{
+    const s = (raw || "").trim().replace(/[/]+$/, "");
+    if (!s) return "./api";
+    return s.endsWith("/api") ? s : `${{s}}/api`;
+  }}
+
+  async function detectStudioBackend(customBase = null) {{
+    const saved = localStorage.getItem("metapainter_gpu_api") || "";
+    const inp = document.getElementById("inpGpuUrl");
+    if (inp && !customBase && saved) inp.value = saved;
     const isFileOrPreview = location.protocol === "file:" || location.hostname.includes("htmlpreview");
-    const candidates = isFileOrPreview ? ["http://127.0.0.1:8769/api"] : ["./api"];
+    const candidates = customBase
+      ? [normalizeApiBase(customBase)]
+      : (saved ? [normalizeApiBase(saved)] : (isFileOrPreview ? ["http://127.0.0.1:8769/api"] : ["./api"]));
+    const stat = document.getElementById("gpuStat");
     for (const base of candidates) {{
       try {{
         const r = await fetch(`${{base}}/health`, {{ method: "GET" }});
@@ -1238,12 +1284,33 @@ try {{
           const j = await r.json();
           if (j && j.ok) {{
             state.apiBase = base; state.studioOnline = true;
-            document.getElementById("gpuStat").textContent = `Studio Ready (${{j.device}})`;
-            return;
+            if (inp && !inp.value) inp.value = base;
+            stat.textContent = `Studio Ready (${{j.device}})`;
+            stat.style.color = "#4ade80";
+            if (customBase) requestLocalNeuralSnap();
+            return true;
           }}
         }}
       }} catch (_) {{}}
     }}
+    if (customBase) {{
+      stat.textContent = "Host unreachable — 60fps WebGL2";
+      stat.style.color = "#ef4444";
+    }}
+    return false;
+  }}
+
+  const btnGpuConnect = document.getElementById("btnGpuConnect");
+  if (btnGpuConnect) {{
+    btnGpuConnect.addEventListener("click", () => {{
+      const val = (document.getElementById("inpGpuUrl").value || "").trim();
+      if (val) localStorage.setItem("metapainter_gpu_api", val);
+      else localStorage.removeItem("metapainter_gpu_api");
+      detectStudioBackend(val || "./api");
+    }});
+  }}
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:") && !location.hostname.includes("htmlpreview")) {{
+    navigator.serviceWorker.register("./sw.js").catch(() => {{}});
   }}
 
   function renderPotsGrid() {{
@@ -1489,6 +1556,9 @@ try {{
   canvas.addEventListener("mousedown", ev => {{ state.brushDown = true; setBrush(ev); stepRD(3); renderGL(); }});
   window.addEventListener("mousemove", ev => {{ if (!state.brushDown) return; setBrush(ev); if (!state.evolving) {{ stepRD(3); renderGL(); }} }});
   window.addEventListener("mouseup", () => {{ state.brushDown = false; }});
+  canvas.addEventListener("touchstart", ev => {{ state.brushDown = true; setBrush(ev); stepRD(3); renderGL(); ev.preventDefault(); }}, {{passive: false}});
+  canvas.addEventListener("touchmove", ev => {{ if (!state.brushDown) return; setBrush(ev); if (!state.evolving) {{ stepRD(3); renderGL(); }} ev.preventDefault(); }}, {{passive: false}});
+  window.addEventListener("touchend", () => {{ state.brushDown = false; }});
 
   seedMorphogenesis(state.seed);
   stepRD(useFloatGPU ? 560 : 200);
@@ -1549,12 +1619,75 @@ else bootMetapainterMK4();
     return out_p
 
 
+def build_pwa_assets() -> None:
+    """Generates installable iOS/Android PWA manifest, offline Service Worker, and bespoke atelier icons."""
+    manifest = {
+        "name": "METAPAINTER STUDIO MK.IV",
+        "short_name": "MetaPainter",
+        "description": "Live 60fps WebGL2 Morphogenesis, User-Artwork MDL Ingestion & Neural Latent Visual Synthesizer",
+        "start_url": "./",
+        "display": "standalone",
+        "background_color": "#141712",
+        "theme_color": "#1b1f1a",
+        "orientation": "any",
+        "icons": [
+            {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+        ],
+    }
+    with open(os.path.join(OUT_DIR, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    sw_js = """const CACHE = "metapainter-mkiv-v1";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  if (url.pathname.includes("/api/") || e.request.method !== "GET") return;
+  e.respondWith(
+    fetch(e.request).then(resp => {
+      const copy = resp.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      return resp;
+    }).catch(() => caches.match(e.request).then(r => r || caches.match("./")))
+  );
+});
+"""
+    with open(os.path.join(OUT_DIR, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw_js)
+
+    k1_src = os.path.join(REPO_ROOT, "visionary_creativity", "results", "stage33_metapainter_mkiii", "mk3_K1.png")
+    base = Image.open(k1_src).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
+    arr = np.asarray(base, dtype=np.float32)
+    yy, xx = np.mgrid[0:512, 0:512].astype(np.float32)
+    dx, dy = (xx - 255.5) / 256.0, (yy - 255.5) / 256.0
+    r = np.sqrt(dx * dx + dy * dy)
+    brass = np.array([216.0, 184.0, 110.0], dtype=np.float32)
+    outer_ring = np.exp(-(((r - 0.78) / 0.032) ** 2))[:, :, None]
+    inner_ring = np.exp(-(((r - 0.28) / 0.018) ** 2))[:, :, None]
+    edge_dark = np.clip((r - 0.82) * 5.0, 0.0, 0.78)[:, :, None]
+    arr = arr * (1.0 - edge_dark) + np.array([20.0, 23.0, 19.0]) * edge_dark
+    arr = arr * (1.0 - 0.88 * outer_ring) + brass * (0.88 * outer_ring)
+    arr = arr * (1.0 - 0.70 * inner_ring) + brass * (0.70 * inner_ring)
+    icon512 = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
+    icon512.save(os.path.join(OUT_DIR, "icon-512.png"))
+    icon512.resize((192, 192), Image.Resampling.LANCZOS).save(os.path.join(OUT_DIR, "icon-192.png"))
+
+
 def main():
     t0 = time.time()
-    print("=== STAGE 34B: BUILDING METAPAINTER STUDIO MK.IV & VISUAL OPERATOR AUDIT ===", flush=True)
+    print("=== STAGE 34B: BUILDING METAPAINTER STUDIO MK.IV + MOBILE PWA ===", flush=True)
     html_p = build_mk4_html()
+    build_pwa_assets()
     grid_p = render_mk4_operators_audit_grid()
-    print(f"  Built METAPAINTER STUDIO MK.IV -> {html_p}", flush=True)
+    print(f"  Built METAPAINTER STUDIO MK.IV + PWA -> {html_p}", flush=True)
     print(f"  Rendered 6-panel operator & U1 audit -> {grid_p} ({time.time() - t0:.1f}s)", flush=True)
 
 

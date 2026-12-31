@@ -47,6 +47,12 @@ if REPO_ROOT not in sys.path:
 MK1_DIR = os.path.join(SCRIPT_DIR, "results", "stage31_metapainter_mki")
 MK4_DIR = os.path.join(SCRIPT_DIR, "results", "stage34_metapainter_mkiv")
 MK4_HTML_PATH = os.path.join(MK4_DIR, "metapainter_mkiv_instrument.html")
+PWA_FILES = {
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
+    "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
+}
 
 COMMUNITY_PROMPTS = [
     "borderless macro close-up photography of luminous cobalt ultramarine and vermilion liquid pigment waves, deep atmospheric refraction, rich chiaroscuro depth",
@@ -240,7 +246,7 @@ def _smooth_fbm_np(X: np.ndarray, Y: np.ndarray, seed: int, octaves: int = 4) ->
 
 
 class MetapainterStudioEngine:
-    def __init__(self, use_gpu: bool = True, device: str = "cuda", hypertone_url: Optional[str] = None):
+    def __init__(self, use_gpu: bool = True, device: str = "auto", hypertone_url: Optional[str] = None, offline: bool = False):
         with open(os.path.join(MK1_DIR, "metapainter_graph_pots.json")) as f:
             self.graph_pots = json.load(f)
         with open(os.path.join(MK1_DIR, "metapainter_codec_tables.json")) as f:
@@ -297,12 +303,33 @@ class MetapainterStudioEngine:
                 self._enc_fn = encode_prompt_embeds
                 self._anti_stock_fn = build_anti_stock_visionary_embed
                 self._denoise_fn = run_sd_turbo_denoising
-                dev = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
-                if dev == "cuda":
-                    print(f"[METAPAINTER STUDIO] Loading local SD-Turbo on {dev} (fp16)...", flush=True)
-                    self.pipe = AutoPipelineForText2Image.from_pretrained(
-                        "stabilityai/sd-turbo", torch_dtype=torch.float16, variant="fp16", local_files_only=True
-                    ).to(dev)
+                has_cuda = torch.cuda.is_available()
+                has_mps = bool(getattr(torch.backends, "mps", None) and torch.backends.mps.is_available())
+                if device == "cuda" and has_cuda:
+                    dev = "cuda"
+                elif device == "mps" and has_mps:
+                    dev = "mps"
+                elif device == "auto":
+                    dev = "cuda" if has_cuda else ("mps" if has_mps else "cpu")
+                else:
+                    dev = "cpu"
+
+                if dev in ("cuda", "mps"):
+                    print(f"[METAPAINTER STUDIO] Loading SD-Turbo on {dev} (fp16)...", flush=True)
+                    try:
+                        self.pipe = AutoPipelineForText2Image.from_pretrained(
+                            "stabilityai/sd-turbo", torch_dtype=torch.float16, variant="fp16", local_files_only=True
+                        ).to(dev)
+                    except Exception:
+                        if offline:
+                            raise
+                        print("[METAPAINTER STUDIO] Downloading stabilityai/sd-turbo weights once...", flush=True)
+                        self.pipe = AutoPipelineForText2Image.from_pretrained(
+                            "stabilityai/sd-turbo", torch_dtype=torch.float16, variant="fp16", local_files_only=False
+                        ).to(dev)
+                    # Apple Silicon MPS NaN/black-frame guard: keep VAE decode in float32!
+                    if dev == "mps":
+                        self.pipe.vae.to(dtype=torch.float32)
                     self.pipe.set_progress_bar_config(disable=True)
                     self.device = dev
                     def _enc(txt: str) -> np.ndarray:
@@ -313,9 +340,9 @@ class MetapainterStudioEngine:
                     self.e_sub = _enc(SUBTRACT_PROMPT)
                     self.e_peak = _enc(PEAK_PROMPT)
                     self.e_hm = _enc(HANDMADE_PROMPT)
-                    print("[METAPAINTER STUDIO] RTX SD-Turbo engine online!", flush=True)
+                    print(f"[METAPAINTER STUDIO] {dev.upper()} SD-Turbo engine online!", flush=True)
                 else:
-                    print("[METAPAINTER STUDIO] CUDA unavailable -> fast procedural Curl-Morphogenesis engine online.", flush=True)
+                    print("[METAPAINTER STUDIO] GPU unavailable -> fast procedural Curl-Morphogenesis engine online.", flush=True)
             except Exception as exc:
                 print(f"[METAPAINTER STUDIO] GPU init skipped ({exc}) -> fast procedural engine online.", flush=True)
                 self.pipe = None
@@ -661,25 +688,46 @@ class MetapainterStudioEngine:
                 pocket_np = 0.5 * (pocket_np + pocket_np[:, ::-1])
 
             with self.lock:
-                gen = self._torch.Generator(device=self.device).manual_seed(seed)
-                z_T = self._torch.randn((1, 4, 64, 64), generator=gen, device=self.device, dtype=self.pipe.unet.dtype)
+                # CPU-seeded generator moved to device works identically on CUDA & Apple Silicon MPS
+                gen_dev = "cpu" if self.device == "mps" else self.device
+                gen = self._torch.Generator(device=gen_dev).manual_seed(seed)
+                z_T = self._torch.randn((1, 4, 64, 64), generator=gen, device=gen_dev, dtype=self.pipe.unet.dtype).to(self.device)
                 if ops["symMode"] == 1:
                     z_T = 0.72 * z_T + 0.28 * self._torch.flip(z_T, dims=[3])
                 to_t = lambda emb: self._torch.from_numpy(emb).unsqueeze(0).to(device=self.device, dtype=self.pipe.unet.dtype)
+
+                def _run_denoise(pe_steps, pe_pocket=None, pm=None, bw=None):
+                    if self.device != "mps":
+                        return self._denoise_fn(self.pipe, pe_steps, z_T, pe_pocket_steps=pe_pocket, pocket_mask_64=pm, pocket_blend_weights=bw, num_steps=4)
+                    self.pipe.scheduler.set_timesteps(4, device=self.device)
+                    lat = z_T.clone() * self.pipe.scheduler.init_noise_sigma
+                    with self._torch.no_grad():
+                        for i, t_step in enumerate(self.pipe.scheduler.timesteps):
+                            lat_in = self.pipe.scheduler.scale_model_input(lat, t_step)
+                            eps = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_steps[i]).sample
+                            if pe_pocket is not None and pm is not None and bw is not None and float(bw[i]) > 1e-4:
+                                eps_p = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_pocket[i]).sample
+                                m = (float(bw[i]) * pm).to(dtype=eps.dtype, device=eps.device)
+                                eps = (1.0 - m) * eps + m * eps_p
+                            lat = self.pipe.scheduler.step(eps, t_step, lat, return_dict=False)[0]
+                        lat_dec = (lat / self.pipe.vae.config.scaling_factor).to(dtype=self._torch.float32)
+                        img_t = self.pipe.vae.decode(lat_dec, return_dict=False)[0]
+                        arr_np = ((img_t[0].float().clamp(-1, 1) + 1.0) * 0.5).permute(1, 2, 0).cpu().numpy()
+                    return Image.fromarray(np.clip(arr_np * 255.0, 0, 255).astype(np.uint8), mode="RGB")
+
                 if stock > 0.85:
                     pe_s = to_t(self.e_stock)
-                    img = self._denoise_fn(self.pipe, [pe_s] * 4, z_T, num_steps=4)
+                    img = _run_denoise([pe_s] * 4)
                 else:
                     e_main = self._anti_stock_fn(e_host, e_host, self.e_stock, vector_length_R=eff_r * 0.78, anti_stock_push=0.90 * (1.0 - stock))
                     e_pock = self._anti_stock_fn(e_host, e_nest, self.e_stock, vector_length_R=eff_r * (0.85 + 0.35 * eff["nestAmt"]), anti_stock_push=0.95 * (1.0 - stock))
                     e_fin = self._anti_stock_fn(0.65 * e_main + 0.35 * e_pock, 0.60 * e_host + 0.40 * e_nest, self.e_stock, vector_length_R=eff_r * 0.72, anti_stock_push=0.85 * (1.0 - stock))
                     pm_t = self._torch.from_numpy(pocket_np)[None, None, :, :].to(device=self.device, dtype=self.pipe.unet.dtype)
-                    img = self._denoise_fn(
-                        self.pipe, [to_t(e_main), to_t(e_main), to_t(e_main), to_t(e_fin)], z_T,
-                        pe_pocket_steps=[to_t(e_pock), to_t(e_pock), to_t(e_pock), to_t(e_fin)],
-                        pocket_mask_64=pm_t,
-                        pocket_blend_weights=[0.78 * eff["nestAmt"], 0.82 * eff["nestAmt"], 0.65 * eff["nestAmt"], 0.0],
-                        num_steps=4,
+                    img = _run_denoise(
+                        [to_t(e_main), to_t(e_main), to_t(e_main), to_t(e_fin)],
+                        pe_pocket=[to_t(e_pock), to_t(e_pock), to_t(e_pock), to_t(e_fin)],
+                        pm=pm_t,
+                        bw=[0.78 * eff["nestAmt"], 0.82 * eff["nestAmt"], 0.65 * eff["nestAmt"], 0.0],
                     )
             if ops["invert"] or abs(ops["hueRot"]) > 1e-2:
                 arr = np.asarray(img, dtype=np.float32) / 255.0
@@ -777,6 +825,25 @@ def make_handler(engine: MetapainterStudioEngine):
                 self.wfile.write(body)
                 return
 
+            if path in PWA_FILES or any(path.endswith(k) for k in PWA_FILES):
+                key = next(k for k in PWA_FILES if path == k or path.endswith(k))
+                fname, ctype = PWA_FILES[key]
+                fpath = os.path.join(MK4_DIR, fname)
+                if not os.path.exists(fpath):
+                    self._send_json({"error": f"PWA asset missing: {fname}"}, 404)
+                    return
+                with open(fpath, "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self._cors()
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                if fname == "sw.js":
+                    self.send_header("Service-Worker-Allowed", "./")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+
             if path in ("/api/health", "/health"):
                 self._send_json(dict(
                     ok=True,
@@ -853,12 +920,13 @@ def main():
     ap = argparse.ArgumentParser(description="METAPAINTER STUDIO MK.IV Self-Hosted Visual Server")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8769)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default="auto", choices=["auto", "cuda", "mps", "cpu"])
     ap.add_argument("--no-gpu", action="store_true", help="Run fast CPU procedural Curl-Morphogenesis engine without loading SD-Turbo")
+    ap.add_argument("--offline", action="store_true", help="Require local HuggingFace cache only")
     ap.add_argument("--hypertone-url", default=None, help="Optional HYPERTONE STUDIO /api/state URL for live audio-visual sync")
     args = ap.parse_args()
 
-    engine = MetapainterStudioEngine(use_gpu=(not args.no_gpu), device=args.device, hypertone_url=args.hypertone_url)
+    engine = MetapainterStudioEngine(use_gpu=(not args.no_gpu), device=args.device, hypertone_url=args.hypertone_url, offline=args.offline)
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(engine))
     print(f"[METAPAINTER STUDIO MK.IV] Serving UI & API at http://{args.host}:{args.port}/ (device={engine.device})", flush=True)
     try:
