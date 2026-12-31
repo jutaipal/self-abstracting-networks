@@ -1,0 +1,354 @@
+{
+  "wall_seconds": 208.03,
+  "DNA_MPRA_Compound_Noise": {
+    "summary": {
+      "FHS_Marginal_Compound": {
+        "id_rmse_mean": 1.0955,
+        "ood_rmse_mean": 1.3133,
+        "rare_dimer_rmse_mean": 3.3921,
+        "ood_cat_pct_mean": 15.13,
+        "n_nodes_mean": 6.67,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 24.0
+      },
+      "FHS_CrossSplitGate_Crystal": {
+        "id_rmse_mean": 0.5496,
+        "ood_rmse_mean": 0.5916,
+        "rare_dimer_rmse_mean": 0.6671,
+        "ood_cat_pct_mean": 2.93,
+        "n_nodes_mean": 8.67,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 30.3
+      },
+      "FHS_CrossSplitGate_BiDir": {
+        "id_rmse_mean": 0.5496,
+        "ood_rmse_mean": 0.5916,
+        "rare_dimer_rmse_mean": 0.6671,
+        "ood_cat_pct_mean": 2.93,
+        "n_nodes_mean": 8.67,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 30.3
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 1.241,
+          "ood_rmse": 1.3032,
+          "rare_dimer_rmse": 3.3429,
+          "ood_cat_pct": 14.4,
+          "n_nodes": 6,
+          "decoy_hits": 0,
+          "flops": 27,
+          "nodes": [
+            "x_2",
+            "I(x_18>0.00 & x_32>0.00)",
+            "x_27",
+            "x_7",
+            "x_8",
+            "x_10"
+          ]
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.8431,
+          "ood_rmse": 0.7813,
+          "rare_dimer_rmse": 0.4824,
+          "ood_cat_pct": 5.8,
+          "n_nodes": 7,
+          "decoy_hits": 0,
+          "flops": 31,
+          "nodes": [
+            "x_2",
+            "I(x_18>0.00 & x_32>0.00)",
+            "x_27",
+            "x_7",
+            "x_8",
+            "x_13*x_14",
+            "x_11*x_12"
+          ]
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.8431,
+          "ood_rmse": 0.7813,
+          "rare_dimer_rmse": 0.4824,
+          "ood_cat_pct": 5.8,
+          "n_nodes": 7,
+          "decoy_hits": 0,
+          "flops": 31,
+          "nodes": [
+            "x_2",
+            "I(x_18>0.00 & x_32>0.00)",
+            "x_27",
+            "x_7",
+            "x_8",
+            "x_13*x_14",
+            "x_11*x_12"
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 1.038,
+          "ood_rmse": 1.3698,
+          "rare_dimer_rmse": 3.4587,
+          "ood_cat_pct": 16.0,
+          "n_nodes": 6,
+          "decoy_hits": 0,
+          "flops": 13,
+          "nodes": [
+            "x_2",
+            "x_18",
+            "x_27",
+            "x_32",
+            "x_7",
+            "x_8"
+          ]
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.4747,
+          "ood_rmse": 0.4304,
+          "rare_dimer_rmse": 0.7984,
+          "ood_cat_pct": 0.4,
+          "n_nodes": 10,
+          "decoy_hits": 0,
+          "flops": 24,
+          "nodes": [
+            "x_2",
+            "x_18",
+            "x_27",
+            "x_32",
+            "x_7",
+            "x_8",
+            "x_11*x_12",
+            "x_13*x_14",
+            "x_9",
+            "x_6*x_32"
+          ]
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.4747,
+          "ood_rmse": 0.4304,
+          "rare_dimer_rmse": 0.7984,
+          "ood_cat_pct": 0.4,
+          "n_nodes": 10,
+          "decoy_hits": 0,
+          "flops": 24,
+          "nodes": [
+            "x_2",
+            "x_18",
+            "x_27",
+            "x_32",
+            "x_7",
+            "x_8",
+            "x_11*x_12",
+            "x_13*x_14",
+            "x_9",
+            "x_6*x_32"
+          ]
+        }
+      },
+      {
+        "seed": 2,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 1.0074,
+          "ood_rmse": 1.2668,
+          "rare_dimer_rmse": 3.3748,
+          "ood_cat_pct": 15.0,
+          "n_nodes": 8,
+          "decoy_hits": 0,
+          "flops": 32,
+          "nodes": [
+            "x_2",
+            "I(x_32>0.00 & x_18>0.00)",
+            "x_27",
+            "x_7",
+            "x_10",
+            "x_8",
+            "x_9",
+            "mul(n8,n23)"
+          ]
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.331,
+          "ood_rmse": 0.563,
+          "rare_dimer_rmse": 0.7205,
+          "ood_cat_pct": 2.6,
+          "n_nodes": 9,
+          "decoy_hits": 0,
+          "flops": 36,
+          "nodes": [
+            "x_2",
+            "I(x_32>0.00 & x_18>0.00)",
+            "x_27",
+            "x_7",
+            "x_10",
+            "x_8",
+            "x_13*x_14",
+            "x_11*x_12",
+            "x_6*x_32"
+          ]
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.331,
+          "ood_rmse": 0.563,
+          "rare_dimer_rmse": 0.7205,
+          "ood_cat_pct": 2.6,
+          "n_nodes": 9,
+          "decoy_hits": 0,
+          "flops": 36,
+          "nodes": [
+            "x_2",
+            "I(x_32>0.00 & x_18>0.00)",
+            "x_27",
+            "x_7",
+            "x_10",
+            "x_8",
+            "x_13*x_14",
+            "x_11*x_12",
+            "x_6*x_32"
+          ]
+        }
+      }
+    ]
+  },
+  "DNA_MPRA_Compound_NULL": {
+    "summary": {
+      "FHS_Marginal_Compound": {
+        "id_rmse_mean": 0.0103,
+        "ood_rmse_mean": 0.0103,
+        "rare_dimer_rmse_mean": 0.0103,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 0.0
+      },
+      "FHS_CrossSplitGate_Crystal": {
+        "id_rmse_mean": 0.0099,
+        "ood_rmse_mean": 0.0099,
+        "rare_dimer_rmse_mean": 0.0099,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 0.0
+      },
+      "FHS_CrossSplitGate_BiDir": {
+        "id_rmse_mean": 0.0099,
+        "ood_rmse_mean": 0.0099,
+        "rare_dimer_rmse_mean": 0.0099,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "decoy_hits_mean": 0.0,
+        "flops_mean": 0.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 0.0182,
+          "ood_rmse": 0.0182,
+          "rare_dimer_rmse": 0.0182,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.018,
+          "ood_rmse": 0.018,
+          "rare_dimer_rmse": 0.018,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.018,
+          "ood_rmse": 0.018,
+          "rare_dimer_rmse": 0.018,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      },
+      {
+        "seed": 1,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 0.0101,
+          "ood_rmse": 0.0101,
+          "rare_dimer_rmse": 0.0101,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.0081,
+          "ood_rmse": 0.0081,
+          "rare_dimer_rmse": 0.0081,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.0081,
+          "ood_rmse": 0.0081,
+          "rare_dimer_rmse": 0.0081,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      },
+      {
+        "seed": 2,
+        "diag": "compound_hetero_t",
+        "FHS_Marginal_Compound": {
+          "id_rmse": 0.0025,
+          "ood_rmse": 0.0025,
+          "rare_dimer_rmse": 0.0025,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_Crystal": {
+          "id_rmse": 0.0036,
+          "ood_rmse": 0.0036,
+          "rare_dimer_rmse": 0.0036,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_CrossSplitGate_BiDir": {
+          "id_rmse": 0.0036,
+          "ood_rmse": 0.0036,
+          "rare_dimer_rmse": 0.0036,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "decoy_hits": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    ]
+  }
+}

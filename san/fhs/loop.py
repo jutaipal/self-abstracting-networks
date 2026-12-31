@@ -36,6 +36,7 @@ from san.fhs.discovery import FHSDirector
 from san.fhs.noise_primitives import (
     NoiseCharacterDiagnosis,
     correlated_field_fhs_gate,
+    cross_split_consistent_burst_gate,
     diagnose_noise_character,
     fit_crystal_readout_with_primitive,
     make_fixed_noise_diagnosis,
@@ -95,10 +96,11 @@ def _train_replica(
     lr: float = 6e-3,
     weight_decay: float = 2e-3,
     seed: int = 0,
-    loss_mode: str = "mse",  # "mse" | "huber" | "student_t" | "weighted_mse"
+    loss_mode: str = "mse",  # "mse" | "huber" | "student_t" | "weighted_mse" | "weighted_student_t"
     sample_weights: Optional[np.ndarray] = None,
     robust_scale: float = 1.0,
     student_nu: float = 3.0,
+    protected_mask: Optional[np.ndarray] = None,
 ) -> nn.Module:
     torch.manual_seed(seed)
     n = len(X_tr)
@@ -115,10 +117,24 @@ def _train_replica(
         wt = torch.as_tensor(sw[:-n_es] / max(float(np.mean(sw[:-n_es])), 1e-6), dtype=torch.float32)
         wv = torch.as_tensor(sw[-n_es:] / max(float(np.mean(sw[-n_es:])), 1e-6), dtype=torch.float32)
 
+    pt = None
+    pv = None
+    if protected_mask is not None and len(protected_mask) == n:
+        pm = np.asarray(protected_mask, dtype=bool).ravel()
+        if np.any(pm):
+            pt = torch.as_tensor(pm[:-n_es], dtype=torch.bool)
+            pv = torch.as_tensor(pm[-n_es:], dtype=torch.bool)
+
     scale = max(float(robust_scale), 0.20)
     nu = max(float(student_nu), 2.1)
 
-    def _loss_fn(pred: torch.Tensor, target: torch.Tensor, w_t: Optional[torch.Tensor], ep_i: int) -> torch.Tensor:
+    def _loss_fn(
+        pred: torch.Tensor,
+        target: torch.Tensor,
+        w_t: Optional[torch.Tensor],
+        p_t: Optional[torch.Tensor],
+        ep_i: int,
+    ) -> torch.Tensor:
         if loss_mode == "weighted_mse" and w_t is not None:
             return torch.mean(w_t * ((pred - target) ** 2))
         if loss_mode == "weighted_student_t" and w_t is not None:
@@ -126,18 +142,29 @@ def _train_replica(
             sqrt_w = torch.sqrt(torch.clamp(w_t, min=1e-5))
             z = sqrt_w * (pred - target)
             if ep_i < max(15, epochs // 4):
-                return torch.nn.functional.huber_loss(z, torch.zeros_like(z), delta=1.35 * scale)
-            z2 = (z / scale) ** 2
-            return 0.5 * (nu + 1.0) * torch.mean(torch.log1p(z2 / nu))
+                per_el = torch.nn.functional.huber_loss(z, torch.zeros_like(z), delta=1.35 * scale, reduction="none")
+            else:
+                z2 = (z / scale) ** 2
+                per_el = 0.5 * (nu + 1.0) * torch.log1p(z2 / nu)
+            if p_t is not None:
+                # Cross-split-verified rare bursts keep bounded quadratic sensitivity instead of redescending!
+                quad_el = 0.5 * torch.clamp((z / scale) ** 2, max=36.0)
+                per_el = torch.where(p_t, quad_el, per_el)
+            return torch.mean(per_el)
         if loss_mode == "huber":
             return torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale)
         if loss_mode == "student_t":
             # Warm up with convex Huber for 25% of epochs, then redescending Student-t NLL
             # so extreme 15-sigma impulsive spikes receive near-zero gradient!
             if ep_i < max(15, epochs // 4):
-                return torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale)
-            z2 = ((pred - target) / scale) ** 2
-            return 0.5 * (nu + 1.0) * torch.mean(torch.log1p(z2 / nu))
+                per_el = torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale, reduction="none")
+            else:
+                z2 = ((pred - target) / scale) ** 2
+                per_el = 0.5 * (nu + 1.0) * torch.log1p(z2 / nu)
+            if p_t is not None:
+                quad_el = 0.5 * torch.clamp(((pred - target) / scale) ** 2, max=36.0)
+                per_el = torch.where(p_t, quad_el, per_el)
+            return torch.mean(per_el)
         return torch.mean((pred - target) ** 2)
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
@@ -146,7 +173,7 @@ def _train_replica(
     for ep in range(int(epochs)):
         model.train()
         opt.zero_grad()
-        loss = _loss_fn(model(xt), yt, wt, ep)
+        loss = _loss_fn(model(xt), yt, wt, pt, ep)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
         opt.step()
@@ -154,7 +181,7 @@ def _train_replica(
             model.eval()
             with torch.no_grad():
                 # Always validate with the terminal loss metric for early stopping
-                vl = float(_loss_fn(model(xv), yv, wv, epochs).item())
+                vl = float(_loss_fn(model(xv), yv, wv, pv, epochs).item())
             if vl < best_v:
                 best_v = vl
                 best_st = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -192,6 +219,7 @@ class IterativeFHSLoop:
         inject_crystal_features: bool = True,
         cross_fit_peeling: bool = True,
         noise_primitive: str = "gaussian_l2",  # "auto" | "gaussian_l2" | "student_t_robust" | "heteroscedastic_precision" | "compound_hetero_t" | "skewed_mean_preserving" | "correlated_field"
+        enable_cross_split_burst_gate: bool = True,
         alpha: float = 0.05,
         seed: int = 0,
     ):
@@ -203,6 +231,7 @@ class IterativeFHSLoop:
         self.inject_crystal_features = bool(inject_crystal_features)
         self.cross_fit_peeling = bool(cross_fit_peeling)
         self.noise_primitive = str(noise_primitive)
+        self.enable_cross_split_burst_gate = bool(enable_cross_split_burst_gate)
         self.alpha = float(alpha)
         self.seed = int(seed)
         self.last_noise_diagnosis: Optional[NoiseCharacterDiagnosis] = None
@@ -322,6 +351,7 @@ class IterativeFHSLoop:
         curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
         telemetry: List[LoopRoundTelemetry] = []
         snapshots: List[FHSGraph] = []
+        prot_mask = np.zeros(len(X_tr), dtype=bool)
 
         for outer_t in range(self.n_outer_rounds):
             # 1. Compute cross-fitted peeled residual targets on discovery & confirmation splits
@@ -340,7 +370,10 @@ class IterativeFHSLoop:
                         prim = noise_diag.chosen_primitive
                         var_mod = noise_diag.variance_model
                         pw_pr = var_mod.precision_weights(X_pr) if var_mod is not None else None
-                        fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                        fit_crystal_readout_with_primitive(
+                            master_graph, X_tr, y_tr, prim, var_model=var_mod,
+                            protected_mask=prot_mask if np.any(prot_mask) else None,
+                        )
                         curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
                         oof_pred = self._cross_fitted_crystal_preds(master_graph, X_tr, y_tr, splits, noise_diag=noise_diag)
                         r_tr = y_tr - oof_pred
@@ -348,6 +381,30 @@ class IterativeFHSLoop:
             else:
                 r_tr = y_tr.copy()
                 r_va = y_va.copy()
+
+            # Cross-Split Consistency-Gated Rare-Burst Detection (Wall 6):
+            # Strictly on (X_tr, r_tr, splits) — separates genuine rare replicating mechanisms
+            # (e.g., 2% dimers M11*M12, M13*M14) from random non-replicating impulsive spikes!
+            burst_cands: List[FHSNode] = []
+            if self.enable_cross_split_burst_gate and prim in ("student_t_robust", "compound_hetero_t"):
+                burst_res = cross_split_consistent_burst_gate(X_tr, r_tr, splits, var_model=var_mod)
+                if burst_res.n_protected > 0:
+                    prot_mask |= burst_res.protected_mask
+                for j_b, k_b, thr_j, thr_k, s2_b in burst_res.verified_pairs:
+                    burst_cands.append(FHSNode(
+                        master_graph.next_node_id(), "mul", dims=(j_b, k_b),
+                        reproducibility_s2=s2_b, source="cross_split_rare_burst",
+                    ))
+                    burst_cands.append(FHSNode(
+                        master_graph.next_node_id(), "rare_conj", dims=(j_b, k_b),
+                        params={"c0": thr_j, "c1": thr_k, "s0": 1.0, "s1": 1.0, "beta": 60.0},
+                        reproducibility_s2=s2_b, source="cross_split_rare_burst",
+                    ))
+                for j_b, thr_j, s2_b in burst_res.verified_singles:
+                    burst_cands.append(FHSNode(
+                        master_graph.next_node_id(), "relu_pos", dims=(j_b,),
+                        params={"thresh": thr_j}, reproducibility_s2=s2_b, source="cross_split_rare_burst",
+                    ))
 
             # Prepare Crystal -> Neural feature injection from current master_graph
             c_fn = None
@@ -378,6 +435,7 @@ class IterativeFHSLoop:
 
             # 2. Train R fresh independent neural replicas on disjoint partitions of the PEELED noisy residual!
             reps: List[nn.Module] = []
+            has_prot = bool(np.any(prot_mask))
             for r_idx, sp in enumerate(splits):
                 rep_seed = 1000 * self.seed + 100 * outer_t + r_idx
                 mod = _InjectedReplicaMLP(
@@ -397,6 +455,7 @@ class IterativeFHSLoop:
                     epochs=self.replica_epochs, lr=6e-3, weight_decay=2e-3, seed=rep_seed,
                     loss_mode=loss_mode, sample_weights=sw_sp,
                     robust_scale=r_scale, student_nu=noise_diag.estimated_nu,
+                    protected_mask=prot_mask[sp] if has_prot else None,
                 )
                 reps.append(mod)
 
@@ -414,7 +473,7 @@ class IterativeFHSLoop:
             grads_pr = compute_replica_gradients(reps, X_pr, fd_eps=2e-3)
             grad_op = fhs_gradient_cross_covariance(grads_pr, probe_weights=pw_pr, alpha=self.alpha, max_rank=6)
 
-            if not res_active and grad_op.reproducible_dim == 0:
+            if not res_active and grad_op.reproducible_dim == 0 and not burst_cands:
                 telemetry.append(LoopRoundTelemetry(
                     round_idx=outer_t,
                     residual_signal_sq=round(res_fhs.signal_sq, 5),
@@ -431,21 +490,24 @@ class IterativeFHSLoop:
                 break
 
             # 4. Run FHSDirector on the fresh peeled-residual replicas with matched noise_diag
-            director = FHSDirector(
-                max_rounds=self.inner_max_rounds,
-                alpha=self.alpha,
-                enable_neural_residual=False,
-                seed=self.seed + 31 * outer_t,
-            )
-            delta_graph, _ = director.reconstruct(
-                reps, X_pr, X_tr, r_tr, X_va, r_va,
-                target_mode="data",
-                noise_diag=noise_diag,
-            )
+            delta_nodes_clean: List[FHSNode] = []
+            if res_active or grad_op.reproducible_dim > 0:
+                director = FHSDirector(
+                    max_rounds=self.inner_max_rounds,
+                    alpha=self.alpha,
+                    enable_neural_residual=False,
+                    seed=self.seed + 31 * outer_t,
+                )
+                delta_graph, _ = director.reconstruct(
+                    reps, X_pr, X_tr, r_tr, X_va, r_va,
+                    target_mode="data",
+                    noise_diag=noise_diag,
+                )
+                delta_nodes_clean = list(delta_graph.nodes)
 
             # 5. Also check direct compositions of existing crystal nodes (sin(c_a), c_a * x_j)
-            extra_cands: List[FHSNode] = []
-            if master_graph.nodes:
+            extra_cands: List[FHSNode] = list(burst_cands)
+            if master_graph.nodes and (res_active or grad_op.reproducible_dim > 0):
                 from san.fhs.discovery import _fit_1d_sin_params, _score_candidate_fhs
 
                 existing_c_pr = master_graph.evaluate_nodes(X_pr)
@@ -478,7 +540,7 @@ class IterativeFHSLoop:
 
             # 6. Gate every newly proposed node strictly on untouched X_cf using matched proper NLL!
             proposed_nodes = []
-            for dn in delta_graph.nodes:
+            for dn in delta_nodes_clean:
                 if not dn.children:
                     dn_copy = copy.deepcopy(dn)
                     dn_copy.node_id = master_graph.next_node_id()
@@ -487,6 +549,7 @@ class IterativeFHSLoop:
 
             nodes_added_desc: List[str] = []
             kraft_outer = kraft_selection_bits(max(len(proposed_nodes), 1), outer_t + 1, alpha=self.alpha)
+            prot_arg = prot_mask if np.any(prot_mask) else None
 
             for cand in proposed_nodes:
                 added_helper = False
@@ -502,9 +565,14 @@ class IterativeFHSLoop:
                         children=(cand.children[0], var_node.node_id),
                         source=cand.source,
                     )
+                else:
+                    cand_to_add = copy.deepcopy(cand)
+                    cand_to_add.node_id = master_graph.next_node_id()
 
                 master_graph.nodes.append(cand_to_add)
-                fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                fit_crystal_readout_with_primitive(
+                    master_graph, X_tr, y_tr, prim, var_model=var_mod, protected_mask=prot_arg
+                )
                 trial_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
                 gain_bits = curr_cf_nll - trial_nll
                 if gain_bits > max(2.0, 0.5 * kraft_outer):
@@ -514,11 +582,15 @@ class IterativeFHSLoop:
                     master_graph.nodes.pop()
                     if added_helper:
                         master_graph.nodes.pop()
-                    fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                    fit_crystal_readout_with_primitive(
+                        master_graph, X_tr, y_tr, prim, var_model=var_mod, protected_mask=prot_arg
+                    )
 
             if nodes_added_desc:
                 master_graph.merge_equivalent_nodes(X_pr)
-                fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                fit_crystal_readout_with_primitive(
+                    master_graph, X_tr, y_tr, prim, var_model=var_mod, protected_mask=prot_arg
+                )
                 master_graph.invent_macros(min_uses=2)
                 curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
 
@@ -528,7 +600,7 @@ class IterativeFHSLoop:
                 round_idx=outer_t,
                 residual_signal_sq=round(res_fhs.signal_sq, 5),
                 residual_noise_sq=round(res_fhs.noise_sq, 5),
-                residual_above_shell=bool(res_active or grad_op.reproducible_dim > 0),
+                residual_above_shell=bool(res_active or grad_op.reproducible_dim > 0 or bool(burst_cands)),
                 nodes_added=nodes_added_desc,
                 total_nodes=len(master_graph.nodes),
                 cf_rmse=round(cf_rmse_now, 5),

@@ -46,9 +46,11 @@ from san.fhs.recursive_meta import (
     fit_recursive_meta_fhs,
 )
 from san.fhs.noise_primitives import (
+    CrossSplitBurstGateResult,
     HeteroscedasticVarianceModel,
     NoiseCharacterDiagnosis,
     correlated_field_fhs_gate,
+    cross_split_consistent_burst_gate,
     diagnose_noise_character,
     fit_crystal_readout_with_primitive,
     gaussian_nll_bits,
@@ -62,6 +64,7 @@ from san.fhs.noise_primitives import (
 
 __all__ = [
     "BidirectionalFHSResidual",
+    "CrossSplitBurstGateResult",
     "DESCRIPTOR_KEYS",
     "DormantRecord",
     "FHSAnisotropicResult",
@@ -84,6 +87,7 @@ __all__ = [
     "compute_model_gradients",
     "compute_replica_gradients",
     "correlated_field_fhs_gate",
+    "cross_split_consistent_burst_gate",
     "diagnose_noise_character",
     "fhs_anisotropic_operator",
     "fhs_factorial_decomposition",

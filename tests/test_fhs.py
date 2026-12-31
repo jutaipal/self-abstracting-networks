@@ -571,3 +571,39 @@ def test_compound_hetero_student_t_primitive():
     assert err_comp < 0.35 * err_ols
 
 
+def test_cross_split_consistent_burst_gate_separates_rare_switch_from_spikes():
+    """Verify Wall 6 cross_split_consistent_burst_gate recovers 2%-frequency rare biological
+    dimers under 5% ±10-sigma random impulsive spikes while returning 0 protected samples
+    and 0 pairs on a matched pure-noise 5%-spike null!"""
+    from san.fhs import cross_split_consistent_burst_gate
+
+    rng = np.random.default_rng(2029)
+    N, d = 1400, 20
+    # Sparse binary features (15% prevalence each -> pair prevalence ~2.25%)
+    X = (rng.random((N, d)) < 0.15).astype(np.float64)
+    splits = [arr for arr in np.array_split(np.arange(N), 4)]
+
+    # 5% random +/- 10.0 impulsive spikes + Gaussian baseline noise
+    eps = rng.normal(0.0, 0.7, size=N)
+    sp_idx = rng.choice(N, size=int(0.05 * N), replace=False)
+    eps[sp_idx] += rng.choice((-1.0, 1.0), size=len(sp_idx)) * 10.0
+
+    # 1. Pure-noise outlier null -> 0 verified pairs, 0 protected samples!
+    res_null = cross_split_consistent_burst_gate(X, eps, splits)
+    assert len(res_null.verified_pairs) == 0, res_null.verified_pairs
+    assert len(res_null.verified_singles) == 0, res_null.verified_singles
+    assert res_null.n_protected == 0
+
+    # 2. Inject two 2.25% rare dimers (+3.5 on (3,4), -3.5 on (7,8)) underneath the exact same spikes!
+    r_sig = eps + 3.5 * (X[:, 3] * X[:, 4]) - 3.5 * (X[:, 7] * X[:, 8])
+    res_sig = cross_split_consistent_burst_gate(X, r_sig, splits)
+    found_pairs = {(p[0], p[1]) for p in res_sig.verified_pairs}
+    assert (3, 4) in found_pairs, found_pairs
+    assert (7, 8) in found_pairs, found_pairs
+    assert len(found_pairs) == 2, f"Unexpected spurious pairs: {found_pairs}"
+    # Protected mask protects the rare dimers and does NOT protect arbitrary random spike indices
+    true_rare = ((X[:, 3] > 0.5) & (X[:, 4] > 0.5)) | ((X[:, 7] > 0.5) & (X[:, 8] > 0.5))
+    assert np.array_equal(res_sig.protected_mask, true_rare)
+
+
+

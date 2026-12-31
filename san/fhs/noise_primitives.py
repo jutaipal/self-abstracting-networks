@@ -460,6 +460,156 @@ def diagnose_noise_character(
     )
 
 
+@dataclass
+class CrossSplitBurstGateResult:
+    """Result of cross-split consistency-gated outlier vs. rare-mechanism separation (Wall 6)."""
+    protected_mask: np.ndarray
+    verified_pairs: List[Tuple[int, int, float, float, float]]  # (j, k, thr_j, thr_k, cross_med_prod)
+    verified_singles: List[Tuple[int, float, float]]  # (j, thr_j, cross_med_prod)
+    n_protected: int
+
+
+def cross_split_consistent_burst_gate(
+    X_disc: np.ndarray,
+    residuals_disc: np.ndarray,
+    splits: Sequence[np.ndarray],
+    var_model: Optional[HeteroscedasticVarianceModel] = None,
+    min_support_per_half: int = 5,
+    max_support_frac: float = 0.16,
+) -> CrossSplitBurstGateResult:
+    """Separate random impulsive outliers from genuine rare localized mechanisms (Wall 6).
+
+    Strictly confined to `(X_disc, residuals_disc, splits)` (zero confirmation/test peeking!).
+    Random impulsive spikes occur at uncorrelated input coordinates across disjoint halves A and B,
+    so inside any rare input conjunction `mask(x)` the bounded-influence winsorized split-half
+    t-statistics `t_A, t_B` are independent mean-zero random variables (`E[t_A * t_B] = 0`) even
+    when 5% of samples are ±10-sigma spikes. A genuine rare mechanism (e.g., 2% cis-regulatory
+    dimer `M11*M12` or `M13*M14`, or a 3-TF combinatorial switch) repeats with the SAME sign and
+    high sample-size-normalized `T_FHS = t_A * t_B` in BOTH disjoint halves AND strictly exceeds
+    its single-variable marginals (synergy check).
+    """
+    X = np.asarray(X_disc, dtype=np.float64)
+    r = np.asarray(residuals_disc, dtype=np.float64).ravel()
+    N, d = X.shape
+    protected = np.zeros(N, dtype=bool)
+    verified_pairs: List[Tuple[int, int, float, float, float]] = []
+    verified_singles: List[Tuple[int, float, float]] = []
+
+    if len(splits) < 2 or N < 40 or d < 1:
+        return CrossSplitBurstGateResult(protected, verified_pairs, verified_singles, 0)
+
+    half = max(1, len(splits) // 2)
+    idx_a = np.concatenate(splits[:half])
+    idx_b = np.concatenate(splits[half:])
+    if len(idx_a) < 20 or len(idx_b) < 20:
+        return CrossSplitBurstGateResult(protected, verified_pairs, verified_singles, 0)
+
+    # Robust standardized residual (whitened by sigma_hat(X) when heteroscedastic!)
+    med_r = float(np.median(r))
+    if var_model is not None:
+        sig = np.maximum(np.sqrt(var_model.predict_var(X)), 1e-4)
+        z_raw = (r - med_r) / sig
+    else:
+        z_raw = r - med_r
+    med_z = float(np.median(z_raw))
+    mad_z = max(1.4826 * float(np.median(np.abs(z_raw - med_z))), 1e-6)
+    # Bounded-influence winsorized z in [-4.0, +4.0]: neutralizes ±10-sigma impulsive spikes
+    # while preserving full sqrt(n) statistical power on 2%-frequency rare biological bursts!
+    z = np.clip((z_raw - med_z) / mad_z, -4.0, 4.0)
+    za, zb = z[idx_a], z[idx_b]
+
+    def _rob_t(vals: np.ndarray) -> float:
+        sd = max(float(np.std(vals, ddof=1)), 0.65)
+        return float(math.sqrt(float(len(vals))) * float(np.mean(vals)) / sd)
+
+    # Candidate feature indices (all d if d <= 48, else top 48 non-constant features by variance)
+    sds = np.std(X, axis=0)
+    feat_idx = [int(j) for j in range(d) if sds[j] > 1e-6]
+    if len(feat_idx) > 48:
+        feat_idx = sorted(feat_idx, key=lambda j: sds[j], reverse=True)[:48]
+    if not feat_idx:
+        return CrossSplitBurstGateResult(protected, verified_pairs, verified_singles, 0)
+
+    # Build sparse/high-tail activation masks per feature (domain-agnostic)
+    thr_map: Dict[int, float] = {}
+    mf_map: Dict[int, np.ndarray] = {}
+    ma_map: Dict[int, np.ndarray] = {}
+    mb_map: Dict[int, np.ndarray] = {}
+    for j in feat_idx:
+        col = X[:, j]
+        if float(np.min(col)) >= -1e-6 and float(np.mean(col <= 1e-6)) >= 0.30:
+            pos_vals = col[col > 1e-6]
+            thr = max(0.5 * float(np.min(pos_vals)) if len(pos_vals) > 0 else 0.5, 0.25)
+        else:
+            thr = float(np.quantile(col, 0.80))
+        mf = col > thr
+        thr_map[j] = thr
+        mf_map[j] = mf
+        ma_map[j] = mf[idx_a]
+        mb_map[j] = mf[idx_b]
+
+    # 1. Exact split-half FHS t-product over all rare 2-variable conjunctions with synergy check!
+    for ia in range(len(feat_idx)):
+        j = feat_idx[ia]
+        ma_j, mb_j = ma_map[j], mb_map[j]
+        for ib in range(ia + 1, len(feat_idx)):
+            k = feat_idx[ib]
+            ma_jk = ma_j & ma_map[k]
+            mb_jk = mb_j & mb_map[k]
+            na_jk = int(np.sum(ma_jk))
+            nb_jk = int(np.sum(mb_jk))
+            if na_jk < min_support_per_half or nb_jk < min_support_per_half:
+                continue
+            if (na_jk / float(len(idx_a)) > max_support_frac) or (nb_jk / float(len(idx_b)) > max_support_frac):
+                continue
+
+            ta = _rob_t(za[ma_jk])
+            tb = _rob_t(zb[mb_jk])
+            t_prod = ta * tb
+            if t_prod <= 6.0:
+                continue
+
+            sign = 1.0 if ta > 0.0 else -1.0
+            # Synergy over single-variable marginals in BOTH halves (prevents additive hitchhikers!)
+            def _marg_max(zh: np.ndarray, mj: np.ndarray, mk: np.ndarray) -> float:
+                m1 = mj & (~mk)
+                m2 = mk & (~mj)
+                v1 = sign * float(np.mean(zh[m1])) if int(np.sum(m1)) >= min_support_per_half else 0.0
+                v2 = sign * float(np.mean(zh[m2])) if int(np.sum(m2)) >= min_support_per_half else 0.0
+                return max(v1, v2, 0.0)
+
+            da = sign * float(np.mean(za[ma_jk])) - _marg_max(za, ma_j, ma_map[k])
+            db = sign * float(np.mean(zb[mb_jk])) - _marg_max(zb, mb_j, mb_map[k])
+            if da > 0.45 and db > 0.45:
+                verified_pairs.append((j, k, thr_map[j], thr_map[k], round(t_prod, 3)))
+                protected |= (mf_map[j] & mf_map[k])
+
+    # 2. Genuine rare 1-variable bursts (support <= 10%)
+    for j in feat_idx:
+        na_j = int(np.sum(ma_map[j]))
+        nb_j = int(np.sum(mb_map[j]))
+        if na_j < min_support_per_half or nb_j < min_support_per_half:
+            continue
+        if (na_j / float(len(idx_a)) > 0.10) or (nb_j / float(len(idx_b)) > 0.10):
+            continue
+        ta = _rob_t(za[ma_map[j]])
+        tb = _rob_t(zb[mb_map[j]])
+        t_prod = ta * tb
+        sign = 1.0 if ta > 0.0 else -1.0
+        if t_prod > 9.0 and sign * float(np.mean(za[ma_map[j]])) > 0.75 and sign * float(np.mean(zb[mb_map[j]])) > 0.75:
+            verified_singles.append((j, thr_map[j], round(t_prod, 3)))
+            protected |= mf_map[j]
+
+    verified_pairs.sort(key=lambda t: t[4], reverse=True)
+    verified_singles.sort(key=lambda t: t[2], reverse=True)
+    return CrossSplitBurstGateResult(
+        protected_mask=protected,
+        verified_pairs=verified_pairs[:8],
+        verified_singles=verified_singles[:4],
+        n_protected=int(np.sum(protected)),
+    )
+
+
 def fit_crystal_readout_with_primitive(
     graph: Any,
     X: np.ndarray,
@@ -468,6 +618,7 @@ def fit_crystal_readout_with_primitive(
     var_model: Optional[HeteroscedasticVarianceModel] = None,
     ridge: float = 1e-4,
     n_irls: int = 8,
+    protected_mask: Optional[np.ndarray] = None,
 ) -> None:
     """Fit `FHSGraph` readout weights using the matched (or composed) noise primitive!
 
@@ -476,9 +627,17 @@ def fit_crystal_readout_with_primitive(
     - `heteroscedastic_precision`: Precision-weighted WLS (`w_i = 1 / sigma_hat^2(x_i)`).
     - `compound_hetero_t`: Composed Precision-Whitened Student-t IRLS
       (`W_i = w_het(x_i) * (nu + 1) / (nu + (r_i / (s * sigma_hat(x_i)))^2)`).
+    - Optional `protected_mask`: cross-split-verified rare biological burst samples keep
+      `w_rob = 1.0` (protected from Student-t outlier redescending while random spikes still
+      redescend toward 0; addresses Wall 6!).
     """
     y_arr = np.asarray(y, dtype=np.float64).ravel()
     N = len(y_arr)
+    prot = (
+        np.asarray(protected_mask, dtype=bool).ravel()
+        if (protected_mask is not None and len(protected_mask) == N)
+        else None
+    )
     if not graph.nodes:
         graph.weights = np.zeros(0, dtype=np.float64)
         graph.col_means = np.zeros(0, dtype=np.float64)
@@ -493,7 +652,10 @@ def fit_crystal_readout_with_primitive(
             for _ in range(n_irls):
                 z = (y_arr - mu0) / np.maximum(sig, 1e-4)
                 s = max(1.4826 * float(np.median(np.abs(z - float(np.median(z))))), 1e-3)
-                w = w_het * (4.0 / (3.0 + (z / s) ** 2))
+                w_rob = 4.0 / (3.0 + (z / s) ** 2)
+                if prot is not None:
+                    w_rob = np.where(prot, 1.0, w_rob)
+                w = w_het * w_rob
                 mu0 = float(np.sum(w * y_arr) / max(float(np.sum(w)), 1e-12))
             graph.intercept = mu0
         elif primitive == "heteroscedastic_precision" and var_model is not None:
@@ -522,7 +684,10 @@ def fit_crystal_readout_with_primitive(
             res = y_arr - A @ theta
             z = res / np.maximum(sig, 1e-4)
             s = max(1.4826 * float(np.median(np.abs(z - float(np.median(z))))), 1e-3)
-            w = w_het * ((nu + 1.0) / (nu + (z / s) ** 2))
+            w_rob = (nu + 1.0) / (nu + (z / s) ** 2)
+            if prot is not None:
+                w_rob = np.where(prot, 1.0, w_rob)
+            w = w_het * w_rob
             wn = w / max(float(np.mean(w)), 1e-12)
             Aw = A * wn[:, None]
             theta = np.linalg.solve((Aw.T @ A) / float(N) + reg, (Aw.T @ y_arr) / float(N))
@@ -538,8 +703,10 @@ def fit_crystal_readout_with_primitive(
         for _ in range(n_irls):
             res = y_arr - A @ theta
             s = max(1.4826 * float(np.median(np.abs(res - float(np.median(res))))), 1e-4)
-            w = (nu + 1.0) / (nu + (res / s) ** 2)
-            wn = w / max(float(np.mean(w)), 1e-12)
+            w_rob = (nu + 1.0) / (nu + (res / s) ** 2)
+            if prot is not None:
+                w_rob = np.where(prot, 1.0, w_rob)
+            wn = w_rob / max(float(np.mean(w_rob)), 1e-12)
             Aw = A * wn[:, None]
             theta = np.linalg.solve((Aw.T @ A) / float(N) + reg, (Aw.T @ y_arr) / float(N))
     else:
