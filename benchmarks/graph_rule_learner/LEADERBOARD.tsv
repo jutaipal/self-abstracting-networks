@@ -1,0 +1,407 @@
+budget	task_id	split_group	true_rec	arm	id_rmse	ood_rmse	ood_r2	ood_cat_rate	ood_exact_rate	evals	used_rec	queries	wall_s
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	2	1	1	0.19
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.171
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.171
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.171
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.114
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	6.36671	-0.9573	0.655	0.125	1	0	1	0.117
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	Greedy_Atomic	0.0	6.36671	-0.9573	0.655	0.125	2	0	0	0.07
+ultra_b1	T1_go_7x7_free_lib	transfer_size	1	BFS_Grammar	1.464315	8.006531	-2.0954	0.785	0.0	1	0	0	0.023
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	2	1	1	0.224
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.209
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.21
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.212
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.131
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	1	1	1	0.135
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	Greedy_Atomic	0.0	11.048303	-1.147	0.865	0.06	2	0	0	0.081
+ultra_b1	T2_go_9x9_free_lib	transfer_size	1	BFS_Grammar	1.336974	13.089858	-2.0137	0.9	0.0	1	0	0	0.029
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L2_Scratch_Active	0.306493	11.856928	-3.2189	0.95	0.0	2	0	0	0.118
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.154
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.153
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.153
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.109
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	1	1	1	0.112
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	Greedy_Atomic	0.306493	11.856928	-3.2189	0.95	0.0	2	0	0	0.064
+ultra_b1	T3_ba_percolation_size	transfer_topology	1	BFS_Grammar	0.758185	13.820774	-4.7322	1.0	0.0	1	0	0	0.022
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	2	1	1	0.174
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.153
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.153
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.153
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.109
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_RandomQuery	0.0	3.869755	-0.5148	0.575	0.14	1	0	1	0.112
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	Greedy_Atomic	0.0	3.869755	-0.5148	0.575	0.14	2	0	0	0.066
+ultra_b1	T4_ws_contagion_boundary	transfer_topology	1	BFS_Grammar	1.613469	6.402687	-3.1468	0.85	0.0	1	0	0	0.021
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	2	1	1	0.187
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.163
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.162
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.162
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.115
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	1	1	1	0.119
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	Greedy_Atomic	0.0	6.449489	-0.7505	0.64	0.15	2	0	0	0.082
+ultra_b1	T5_tree_weighted_subtree	transfer_topology	1	BFS_Grammar	0.950672	9.915426	-3.1373	0.995	0.0	1	0	0	0.024
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	2	1	1	0.175
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.155
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.155
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	1	1	0.154
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	1	0	0.109
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_RandomQuery	0.0	4.446347	-0.7731	0.77	0.135	1	0	1	0.112
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	Greedy_Atomic	0.0	4.446347	-0.7731	0.77	0.135	2	0	0	0.068
+ultra_b1	T6_hex_lattice_liberties	transfer_topology	1	BFS_Grammar	1.62322	6.965103	-3.3509	0.895	0.0	1	0	0	0.022
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L2_Scratch_Active	0.179423	5.070926	-0.7391	0.67	0.0	2	0	0	0.119
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	0	1	0.157
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	0	1	0.157
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	0	1	0.157
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_NoQuery	0.0	7.184706	-2.4912	0.575	0.155	1	1	0	0.112
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	1	0	1	0.115
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	Greedy_Atomic	0.179423	5.070926	-0.7391	0.67	0.0	2	0	0	0.065
+ultra_b1	T7_ba_2hop_influence	transfer_no_recursion	0	BFS_Grammar	0.540001	7.551116	-2.8564	0.935	0.0	1	0	0	0.022
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	1	0	0	0.079
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	1	0	0	0.111
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	1	0	0	0.112
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	1	0	0	0.111
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	1	0	0	0.112
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	1	0	0	0.111
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	1	0	0	0.023
+ultra_b1	T8_grid7_1hop_enemy	transfer_no_recursion	0	BFS_Grammar	1.091605	1.203007	-2.0818	0.015	0.0	1	0	0	0.023
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	3	0	0	0.435
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_Active	14.942993	77.711095	-0.4217	0.98333	0.0	3	1	0	0.667
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	3	0	0	0.487
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	3	0	0	0.485
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_NoQuery	14.942993	77.711095	-0.4217	0.98333	0.0	3	1	0	0.67
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_RandomQuery	14.942993	77.711095	-0.4217	0.98333	0.0	3	1	0	0.669
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	3	0	0	0.126
+ultra_b1	T9_er25_3step_walk	transfer_no_recursion	0	BFS_Grammar	36.131799	96.137037	-1.1758	0.94444	0.0	1	0	0	0.027
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L2_Scratch_Active	0.205324	0.206289	0.8997	0.195	0.065	2	0	0	0.145
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_Active	0.002413	0.002432	1.0	0.0	1.0	2	1	0	0.525
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L3_MacrosOnly_Active	0.205324	0.206289	0.8997	0.195	0.065	2	0	0	0.316
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Permuted_Active	0.205324	0.206289	0.8997	0.195	0.065	2	0	0	0.498
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_NoQuery	0.002413	0.002432	1.0	0.0	1.0	2	1	0	0.52
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_RandomQuery	0.002413	0.002432	1.0	0.0	1.0	2	1	0	0.517
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	Greedy_Atomic	0.205324	0.206289	0.8997	0.195	0.065	2	0	0	0.083
+ultra_b1	T10_ws35_noisy_ppr	transfer_continuous	1	BFS_Grammar	0.674373	0.651341	-0.0003	0.74	0.02	1	0	0	0.03
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L2_Scratch_Active	1.8671	3.834267	0.0439	0.49	0.0	2	0	0	0.101
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	3	1	0	0.384
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L3_MacrosOnly_Active	1.8671	3.834267	0.0439	0.49	0.0	2	0	0	0.169
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L3_Permuted_Active	1.8671	3.834267	0.0439	0.49	0.0	2	0	0	0.17
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	3	1	0	0.392
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	3	1	0	0.392
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	Greedy_Atomic	1.8671	3.834267	0.0439	0.49	0.0	2	0	0	0.043
+ultra_b1	T11_regime_switch_ctx	transfer_regime	1	BFS_Grammar	1.8671	3.834267	0.0439	0.49	0.0	2	0	0	0.044
+ultra_b1	T12_null_noise_er35	transfer_null	0	L2_Scratch_Active	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.08
+ultra_b1	T12_null_noise_er35	transfer_null	0	L3_Full_Active	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.222
+ultra_b1	T12_null_noise_er35	transfer_null	0	L3_MacrosOnly_Active	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.223
+ultra_b1	T12_null_noise_er35	transfer_null	0	L3_Permuted_Active	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.223
+ultra_b1	T12_null_noise_er35	transfer_null	0	L3_Full_NoQuery	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.225
+ultra_b1	T12_null_noise_er35	transfer_null	0	L3_Full_RandomQuery	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.223
+ultra_b1	T12_null_noise_er35	transfer_null	0	Greedy_Atomic	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.026
+ultra_b1	T12_null_noise_er35	transfer_null	0	BFS_Grammar	0.896755	0.993389	-0.0148	0.0	0.00625	1	0	0	0.028
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L2_Scratch_Active	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.078
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_Active	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.104
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_MacrosOnly_Active	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.105
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Permuted_Active	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.104
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_NoQuery	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.105
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_RandomQuery	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.104
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	Greedy_Atomic	0.0	2.820461	-0.5648	0.36	0.37	1	0	0	0.018
+ultra_b1	T13_wall_even_hop_parity	transfer_hard_wall	1	BFS_Grammar	0.369173	4.514585	-3.0093	0.74	0.0	1	0	0	0.017
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L2_Scratch_Active	1.562672	2.230135	-0.4658	0.31102	0.00394	2	0	0	0.123
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_Active	1.128622	1.765455	0.0814	0.25984	0.0	4	1	0	1.955
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L3_MacrosOnly_Active	1.233236	2.860055	-1.4108	0.48031	0.0	2	1	0	0.499
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Permuted_Active	1.233236	2.860055	-1.4108	0.48031	0.0	2	1	0	0.486
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_NoQuery	1.128622	1.765455	0.0814	0.25984	0.0	4	1	0	2.098
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_RandomQuery	1.128622	1.765455	0.0814	0.25984	0.0	4	1	0	1.968
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	Greedy_Atomic	1.562672	2.230135	-0.4658	0.31102	0.00394	2	0	0	0.06
+ultra_b1	T14_wall_esol_molecules	transfer_hard_wall	0	BFS_Grammar	1.595648	2.484383	-0.819	0.38976	0.0	2	0	0	0.038
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.191
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.173
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.168
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.17
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.121
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	6.36671	-0.9573	0.655	0.125	6	0	1	0.125
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	Greedy_Atomic	0.0	6.36671	-0.9573	0.655	0.125	12	0	0	0.072
+tight_b6	T1_go_7x7_free_lib	transfer_size	1	BFS_Grammar	1.464315	8.006531	-2.0954	0.785	0.0	6	0	0	0.023
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.22
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.206
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.206
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.207
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.137
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	6	1	1	0.141
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	Greedy_Atomic	0.0	11.048303	-1.147	0.865	0.06	12	0	0	0.083
+tight_b6	T2_go_9x9_free_lib	transfer_size	1	BFS_Grammar	1.336974	13.089858	-2.0137	0.9	0.0	6	0	0	0.029
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L2_Scratch_Active	0.0	8.249848	-1.0424	0.805	0.08	12	0	0	0.133
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.156
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.155
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.156
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.114
+tight_b6	T3_ba_percolation_size	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	6	1	1	0.117
+tight_b6	T3_ba_percolation_size	transfer_topology	1	Greedy_Atomic	0.0	8.249848	-1.0424	0.805	0.08	12	0	0	0.073
+tight_b6	T3_ba_percolation_size	transfer_topology	1	BFS_Grammar	0.758185	13.820774	-4.7322	1.0	0.0	6	0	0	0.023
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.176
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.158
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.155
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.156
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.115
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_RandomQuery	0.0	3.869755	-0.5148	0.575	0.14	6	0	1	0.118
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	Greedy_Atomic	0.0	3.869755	-0.5148	0.575	0.14	12	0	0	0.068
+tight_b6	T4_ws_contagion_boundary	transfer_topology	1	BFS_Grammar	1.613469	6.402687	-3.1468	0.85	0.0	6	0	0	0.021
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.189
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.165
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.164
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.164
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.119
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	6	1	1	0.121
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	Greedy_Atomic	0.0	6.449489	-0.7505	0.64	0.15	12	0	0	0.082
+tight_b6	T5_tree_weighted_subtree	transfer_topology	1	BFS_Grammar	0.950672	9.915426	-3.1373	0.995	0.0	6	0	0	0.025
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.176
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.155
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.156
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	1	1	0.155
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	1	0	0.112
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_RandomQuery	0.0	4.446347	-0.7731	0.77	0.135	6	0	1	0.115
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	Greedy_Atomic	0.0	4.446347	-0.7731	0.77	0.135	12	0	0	0.07
+tight_b6	T6_hex_lattice_liberties	transfer_topology	1	BFS_Grammar	1.62322	6.965103	-3.3509	0.895	0.0	6	0	0	0.023
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	0	0	0.126
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	0	1	0.155
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	0	1	0.154
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	0	1	0.154
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_NoQuery	0.0	7.184706	-2.4912	0.575	0.155	6	1	0	0.111
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	6	0	1	0.114
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	12	0	0	0.068
+tight_b6	T7_ba_2hop_influence	transfer_no_recursion	0	BFS_Grammar	0.540001	7.551116	-2.8564	0.935	0.0	6	0	0	0.023
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	6	0	0	0.081
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	6	0	0	0.116
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	6	0	0	0.113
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	6	0	0	0.113
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	6	0	0	0.115
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	6	0	0	0.116
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	6	0	0	0.024
+tight_b6	T8_grid7_1hop_enemy	transfer_no_recursion	0	BFS_Grammar	1.091605	1.203007	-2.0818	0.015	0.0	6	0	0	0.024
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	18	0	0	0.255
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	18	0	0	0.978
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	18	0	0	0.775
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	18	0	0	0.784
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	18	0	0	0.799
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	18	0	0	0.904
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	18	0	0	0.142
+tight_b6	T9_er25_3step_walk	transfer_no_recursion	0	BFS_Grammar	16.721995	93.909717	-1.0762	0.99444	0.0	12	0	0	0.081
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L2_Scratch_Active	0.205324	0.206289	0.8997	0.195	0.065	12	0	0	0.163
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_Active	0.002413	0.002432	1.0	0.0	1.0	12	1	0	1.205
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L3_MacrosOnly_Active	0.002413	0.002432	1.0	0.0	1.0	12	1	0	0.745
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Permuted_Active	0.002413	0.002432	1.0	0.0	1.0	12	1	0	0.746
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_NoQuery	0.002413	0.002432	1.0	0.0	1.0	12	1	0	1.21
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_RandomQuery	0.002413	0.002432	1.0	0.0	1.0	12	1	0	1.38
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	Greedy_Atomic	0.205324	0.206289	0.8997	0.195	0.065	12	0	0	0.1
+tight_b6	T10_ws35_noisy_ppr	transfer_continuous	1	BFS_Grammar	0.582247	0.521325	0.3592	0.665	0.005	12	0	0	0.085
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	0	0.405
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L3_Full_Active	2.283769	4.613112	-0.384	0.56	0.0	6	0	0	0.226
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L3_MacrosOnly_Active	2.283769	4.613112	-0.384	0.56	0.0	6	0	0	0.105
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L3_Permuted_Active	2.283769	4.613112	-0.384	0.56	0.0	6	0	0	0.113
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L3_Full_NoQuery	2.283769	4.613112	-0.384	0.56	0.0	6	0	0	0.225
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	L3_Full_RandomQuery	2.283769	4.613112	-0.384	0.56	0.0	6	0	0	0.227
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	Greedy_Atomic	0.624281	1.108028	0.9202	0.085	0.5	24	0	0	0.291
+tight_b6	T11_regime_switch_ctx	transfer_regime	1	BFS_Grammar	1.8671	3.834267	0.0439	0.49	0.0	12	0	0	0.049
+tight_b6	T12_null_noise_er35	transfer_null	0	L2_Scratch_Active	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.086
+tight_b6	T12_null_noise_er35	transfer_null	0	L3_Full_Active	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.604
+tight_b6	T12_null_noise_er35	transfer_null	0	L3_MacrosOnly_Active	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.483
+tight_b6	T12_null_noise_er35	transfer_null	0	L3_Permuted_Active	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.486
+tight_b6	T12_null_noise_er35	transfer_null	0	L3_Full_NoQuery	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.587
+tight_b6	T12_null_noise_er35	transfer_null	0	L3_Full_RandomQuery	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.598
+tight_b6	T12_null_noise_er35	transfer_null	0	Greedy_Atomic	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.033
+tight_b6	T12_null_noise_er35	transfer_null	0	BFS_Grammar	0.896755	0.993389	-0.0148	0.0	0.00625	6	0	0	0.029
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L2_Scratch_Active	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.077
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_Active	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.107
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_MacrosOnly_Active	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.105
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Permuted_Active	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.105
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_NoQuery	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.107
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_RandomQuery	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.107
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	Greedy_Atomic	0.0	2.820461	-0.5648	0.36	0.37	6	0	0	0.02
+tight_b6	T13_wall_even_hop_parity	transfer_hard_wall	1	BFS_Grammar	0.369173	4.514585	-3.0093	0.74	0.0	6	0	0	0.019
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L2_Scratch_Active	1.135712	1.659401	0.1885	0.2126	0.00394	24	0	0	0.436
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	18	1	0	2.32
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L3_MacrosOnly_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	18	1	0	1.964
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Permuted_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	18	1	0	1.965
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_NoQuery	1.097383	2.215404	-0.4465	0.33465	0.00787	18	1	0	2.362
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_RandomQuery	1.097383	2.215404	-0.4465	0.33465	0.00787	18	1	0	2.359
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	Greedy_Atomic	1.135712	1.659401	0.1885	0.2126	0.00394	24	0	0	0.298
+tight_b6	T14_wall_esol_molecules	transfer_hard_wall	0	BFS_Grammar	1.581904	2.524549	-0.8783	0.40157	0.00394	12	0	0	0.044
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	1	0.338
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.176
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.176
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.172
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.123
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	6.36671	-0.9573	0.655	0.125	12	0	1	0.126
+std_b12	T1_go_7x7_free_lib	transfer_size	1	Greedy_Atomic	0.0	6.36671	-0.9573	0.655	0.125	24	0	0	0.078
+std_b12	T1_go_7x7_free_lib	transfer_size	1	BFS_Grammar	1.464315	8.006531	-2.0954	0.785	0.0	12	0	0	0.025
+std_b12	T1_go_7x7_free_lib	transfer_size	1	L1_Ceiling_BFS	0.0	3.183354	0.5107	0.46	0.125				0.047
+std_b12	T1_go_7x7_free_lib	transfer_size	1	Always_Depth2	0.0	6.36671	-0.9573	0.655	0.125	16	0		0.118
+std_b12	T1_go_7x7_free_lib	transfer_size	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.061
+std_b12	T1_go_7x7_free_lib	transfer_size	1	MPNN_GNN_3L	0.656925	6.363331	-0.9552	0.705	0.0				1.482
+std_b12	T1_go_7x7_free_lib	transfer_size	1	MPNN_GNN_6L	0.595523	6.680828	-1.1552	0.735	0.0				1.491
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	1	0.236
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.217
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.215
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.214
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.138
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	12	1	1	0.14
+std_b12	T2_go_9x9_free_lib	transfer_size	1	Greedy_Atomic	0.0	11.048303	-1.147	0.865	0.06	24	0	0	0.089
+std_b12	T2_go_9x9_free_lib	transfer_size	1	BFS_Grammar	1.336974	13.089858	-2.0137	0.9	0.0	12	0	0	0.031
+std_b12	T2_go_9x9_free_lib	transfer_size	1	L1_Ceiling_BFS	0.0	5.52415	0.4633	0.64	0.06				0.07
+std_b12	T2_go_9x9_free_lib	transfer_size	1	Always_Depth2	0.0	11.048303	-1.147	0.865	0.06	16	0		0.132
+std_b12	T2_go_9x9_free_lib	transfer_size	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.079
+std_b12	T2_go_9x9_free_lib	transfer_size	1	MPNN_GNN_3L	0.931326	11.900119	-1.4908	0.88	0.0				0.879
+std_b12	T2_go_9x9_free_lib	transfer_size	1	MPNN_GNN_6L	1.179596	12.149935	-1.5965	0.905	0.0				1.553
+std_b12	T3_ba_percolation_size	transfer_topology	1	L2_Scratch_Active	0.0	8.249848	-1.0424	0.805	0.08	24	0	0	0.139
+std_b12	T3_ba_percolation_size	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.156
+std_b12	T3_ba_percolation_size	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.157
+std_b12	T3_ba_percolation_size	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.157
+std_b12	T3_ba_percolation_size	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.117
+std_b12	T3_ba_percolation_size	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	12	1	1	0.119
+std_b12	T3_ba_percolation_size	transfer_topology	1	Greedy_Atomic	0.0	8.249848	-1.0424	0.805	0.08	24	0	0	0.083
+std_b12	T3_ba_percolation_size	transfer_topology	1	BFS_Grammar	0.758185	13.820774	-4.7322	1.0	0.0	12	0	0	0.024
+std_b12	T3_ba_percolation_size	transfer_topology	1	L1_Ceiling_BFS	0.0	4.124926	0.4894	0.625	0.08				0.043
+std_b12	T3_ba_percolation_size	transfer_topology	1	Always_Depth2	0.0	8.249848	-1.0424	0.81	0.08	16	0		0.114
+std_b12	T3_ba_percolation_size	transfer_topology	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.059
+std_b12	T3_ba_percolation_size	transfer_topology	1	MPNN_GNN_3L	0.330701	12.885943	-3.983	0.975	0.0				0.725
+std_b12	T3_ba_percolation_size	transfer_topology	1	MPNN_GNN_6L	0.32862	12.914253	-4.0049	0.985	0.0				1.288
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	1	0.183
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.162
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.159
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.158
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.117
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L3_Full_RandomQuery	0.0	3.869755	-0.5148	0.575	0.14	12	0	1	0.12
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	Greedy_Atomic	0.0	3.869755	-0.5148	0.575	0.14	24	0	0	0.075
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	BFS_Grammar	1.613469	6.402687	-3.1468	0.85	0.0	12	0	0	0.023
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	L1_Ceiling_BFS	0.0	1.934877	0.6213	0.24	0.14				0.039
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	Always_Depth2	0.0	3.869755	-0.5148	0.575	0.14	16	0		0.113
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.057
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	MPNN_GNN_3L	0.730562	4.911538	-1.4402	0.78	0.0				0.77
+std_b12	T4_ws_contagion_boundary	transfer_topology	1	MPNN_GNN_6L	0.718134	5.660669	-2.2413	0.845	0.0				1.524
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	1	0.195
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.167
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.166
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.166
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.121
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	12	1	1	0.123
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	Greedy_Atomic	0.0	6.449489	-0.7505	0.64	0.15	24	0	0	0.088
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	BFS_Grammar	0.950672	9.915426	-3.1373	0.995	0.0	12	0	0	0.026
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	L1_Ceiling_BFS	0.0	1e-06	1.0	0.0	1.0				0.028
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	Always_Depth2	0.0	6.449489	-0.7505	0.64	0.15	16	0		0.141
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.062
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	MPNN_GNN_3L	0.590085	8.754342	-2.2251	0.965	0.0				0.896
+std_b12	T5_tree_weighted_subtree	transfer_topology	1	MPNN_GNN_6L	0.734968	9.608655	-2.8853	0.975	0.0				1.479
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	1	1	0.122
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.101
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.098
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	1	1	0.099
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	1	0	0.074
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L3_Full_RandomQuery	0.0	4.446347	-0.7731	0.77	0.135	12	0	1	0.076
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	Greedy_Atomic	0.0	4.446347	-0.7731	0.77	0.135	24	0	0	0.057
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	BFS_Grammar	1.62322	6.965103	-3.3509	0.895	0.0	12	0	0	0.018
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	L1_Ceiling_BFS	0.0	2.223173	0.5567	0.385	0.135				0.043
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	Always_Depth2	0.0	4.446347	-0.7731	0.77	0.135	16	0		0.084
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	1		0.04
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	MPNN_GNN_3L	0.763359	5.106265	-1.3385	0.785	0.005				0.789
+std_b12	T6_hex_lattice_liberties	transfer_topology	1	MPNN_GNN_6L	0.765539	5.465033	-1.6786	0.82	0.005				1.276
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	24	0	0	0.087
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	0	1	0.109
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	0	1	0.108
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	0	1	0.108
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_NoQuery	0.0	7.184706	-2.4912	0.575	0.155	12	1	0	0.078
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	12	0	1	0.081
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	24	0	0	0.055
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	BFS_Grammar	0.540001	7.551116	-2.8564	0.935	0.0	12	0	0	0.02
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	L1_Ceiling_BFS	0.0	3.592352	0.1272	0.45	0.155				0.042
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	Always_Depth2	0.0	0.0	1.0	0.0	1.0	16	0		0.091
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	Always_Closure	0.0	7.184706	-2.4912	0.575	0.155	8	1		0.046
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	MPNN_GNN_3L	0.30873	6.535621	-1.8889	0.84	0.0				0.744
+std_b12	T7_ba_2hop_influence	transfer_no_recursion	0	MPNN_GNN_6L	0.265258	6.328795	-1.709	0.8	0.0				1.274
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	12	0	0	0.049
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	12	0	0	0.078
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	12	0	0	0.074
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	12	0	0	0.074
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	12	0	0	0.078
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	12	0	0	0.078
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	12	0	0	0.02
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	BFS_Grammar	1.091605	1.203007	-2.0818	0.015	0.0	12	0	0	0.019
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	L1_Ceiling_BFS	0.450796	8.124708	-139.5683	0.82	0.0				0.041
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	Always_Depth2	0.0	0.0	1.0	0.0	1.0	8	0		0.027
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	Always_Closure	0.0	0.0	1.0	0.0	1.0	8	0		0.041
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	MPNN_GNN_3L	0.399891	0.331211	0.7664	0.0	0.005				0.813
+std_b12	T8_grid7_1hop_enemy	transfer_no_recursion	0	MPNN_GNN_6L	0.413194	0.390483	0.6753	0.0	0.0				1.5
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L2_Scratch_Active	0.0	0.0	1.0	0.0	1.0	36	0	0	0.41
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_Active	0.0	0.0	1.0	0.0	1.0	36	0	0	1.082
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L3_MacrosOnly_Active	0.0	0.0	1.0	0.0	1.0	36	0	0	0.823
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L3_Permuted_Active	0.0	0.0	1.0	0.0	1.0	36	0	0	0.82
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_NoQuery	0.0	0.0	1.0	0.0	1.0	36	0	0	1.093
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L3_Full_RandomQuery	0.0	0.0	1.0	0.0	1.0	36	0	0	1.088
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	Greedy_Atomic	0.0	0.0	1.0	0.0	1.0	36	0	0	0.148
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	BFS_Grammar	16.721533	65.796573	-0.0192	0.97778	0.0	24	0	0	0.082
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	L1_Ceiling_BFS	25.339806	71.016369	-0.1873	0.95	0.0				0.046
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	Always_Depth2	0.0	0.0	1.0	0.0	1.0	24	0		0.279
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	Always_Closure	0.0	0.0	1.0	0.0	1.0	24	0		0.662
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	MPNN_GNN_3L	8.619336	19.906628	0.9067	0.77778	0.0				0.887
+std_b12	T9_er25_3step_walk	transfer_no_recursion	0	MPNN_GNN_6L	10.789209	17.43317	0.9285	0.78333	0.0				1.457
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L2_Scratch_Active	0.097213	0.38639	0.648	0.735	0.0	48	0	0	0.809
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_Active	0.002413	0.002432	1.0	0.0	1.0	24	1	0	1.713
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L3_MacrosOnly_Active	0.002413	0.002432	1.0	0.0	1.0	24	1	0	1.232
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Permuted_Active	0.002413	0.002432	1.0	0.0	1.0	24	1	0	1.24
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_NoQuery	0.002413	0.002432	1.0	0.0	1.0	24	1	0	1.691
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L3_Full_RandomQuery	0.002413	0.002432	1.0	0.0	1.0	24	1	0	1.707
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	Greedy_Atomic	0.097213	0.38639	0.648	0.735	0.0	48	0	0	0.502
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	BFS_Grammar	0.674373	0.651341	-0.0003	0.74	0.02	12	0	0	0.033
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	L1_Ceiling_BFS	0.564798	1.085295	-1.7772	0.905	0.01				0.046
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	Always_Depth2	0.205324	0.206289	0.8997	0.195	0.065	16	0		0.221
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	Always_Closure	0.002413	0.002432	1.0	0.0	1.0	16	1		1.01
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	MPNN_GNN_3L	0.519617	1.444155	-3.9174	0.99	0.0				0.875
+std_b12	T10_ws35_noisy_ppr	transfer_continuous	1	MPNN_GNN_6L	0.303604	1.011336	-1.4116	0.98	0.0				1.514
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L2_Scratch_Active	1.8671	3.834267	0.0439	0.49	0.0	24	0	0	0.114
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L3_Full_Active	2.283769	4.613112	-0.384	0.56	0.0	12	0	0	0.363
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L3_MacrosOnly_Active	2.283769	4.613112	-0.384	0.56	0.0	12	0	0	0.176
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L3_Permuted_Active	2.283769	4.613112	-0.384	0.56	0.0	12	0	0	0.177
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L3_Full_NoQuery	2.283769	4.613112	-0.384	0.56	0.0	12	0	0	0.364
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L3_Full_RandomQuery	2.283769	4.613112	-0.384	0.56	0.0	12	0	0	0.36
+std_b12	T11_regime_switch_ctx	transfer_regime	1	Greedy_Atomic	1.8671	3.834267	0.0439	0.49	0.0	24	0	0	0.058
+std_b12	T11_regime_switch_ctx	transfer_regime	1	BFS_Grammar	1.8671	3.834267	0.0439	0.49	0.0	24	0	0	0.052
+std_b12	T11_regime_switch_ctx	transfer_regime	1	L1_Ceiling_BFS	1.699596	3.775681	0.0728	0.74	0.0				0.053
+std_b12	T11_regime_switch_ctx	transfer_regime	1	Always_Depth2	0.624281	1.108028	0.9202	0.085	0.5	32	0		0.506
+std_b12	T11_regime_switch_ctx	transfer_regime	1	Always_Closure	2.283769	4.613112	-0.384	0.56	0.0	8	0		0.057
+std_b12	T11_regime_switch_ctx	transfer_regime	1	MPNN_GNN_3L	1.269901	1.636342	0.8259	0.195	0.01				0.892
+std_b12	T11_regime_switch_ctx	transfer_regime	1	MPNN_GNN_6L	1.462472	1.725961	0.8063	0.195	0.005				1.423
+std_b12	T12_null_noise_er35	transfer_null	0	L2_Scratch_Active	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.087
+std_b12	T12_null_noise_er35	transfer_null	0	L3_Full_Active	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.608
+std_b12	T12_null_noise_er35	transfer_null	0	L3_MacrosOnly_Active	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.606
+std_b12	T12_null_noise_er35	transfer_null	0	L3_Permuted_Active	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.611
+std_b12	T12_null_noise_er35	transfer_null	0	L3_Full_NoQuery	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.618
+std_b12	T12_null_noise_er35	transfer_null	0	L3_Full_RandomQuery	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.618
+std_b12	T12_null_noise_er35	transfer_null	0	Greedy_Atomic	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.036
+std_b12	T12_null_noise_er35	transfer_null	0	BFS_Grammar	0.896755	0.993389	-0.0148	0.0	0.00625	12	0	0	0.031
+std_b12	T12_null_noise_er35	transfer_null	0	L1_Ceiling_BFS	0.896742	1.051499	-0.137	0.0125	0.0				0.063
+std_b12	T12_null_noise_er35	transfer_null	0	Always_Depth2	0.896755	0.993389	-0.0148	0.0	0.00625	8	0		0.055
+std_b12	T12_null_noise_er35	transfer_null	0	Always_Closure	0.896755	0.993389	-0.0148	0.0	0.00625	8	0		0.452
+std_b12	T12_null_noise_er35	transfer_null	0	MPNN_GNN_3L	0.892403	1.010403	-0.0498	0.0	0.0				0.745
+std_b12	T12_null_noise_er35	transfer_null	0	MPNN_GNN_6L	0.886854	0.98663	-0.001	0.0	0.00625				1.264
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L2_Scratch_Active	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.079
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_Active	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.115
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_MacrosOnly_Active	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.11
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Permuted_Active	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.109
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_NoQuery	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.115
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L3_Full_RandomQuery	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.114
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	Greedy_Atomic	0.0	2.820461	-0.5648	0.36	0.37	12	0	0	0.021
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	BFS_Grammar	0.369173	4.514585	-3.0093	0.74	0.0	12	0	0	0.02
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	L1_Ceiling_BFS	0.261945	1.926668	0.2698	0.265	0.005				0.023
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	Always_Depth2	0.0	2.820461	-0.5648	0.36	0.37	8	0		0.029
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	Always_Closure	0.0	2.820461	-0.5648	0.36	0.37	8	0		0.049
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	MPNN_GNN_3L	0.315741	4.101391	-2.309	0.735	0.0				0.737
+std_b12	T13_wall_even_hop_parity	transfer_hard_wall	1	MPNN_GNN_6L	0.341536	4.310976	-2.6558	0.74	0.0				1.409
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L2_Scratch_Active	1.137013	1.707325	0.1409	0.24016	0.0	48	0	0	0.596
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	36	1	0	3.817
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L3_MacrosOnly_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	36	1	0	3.137
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Permuted_Active	1.097383	2.215404	-0.4465	0.33465	0.00787	36	1	0	3.158
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_NoQuery	1.097383	2.215404	-0.4465	0.33465	0.00787	36	1	0	3.826
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L3_Full_RandomQuery	1.097383	2.215404	-0.4465	0.33465	0.00787	36	1	0	3.796
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	Greedy_Atomic	1.137013	1.707325	0.1409	0.24016	0.0	48	0	0	0.289
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	BFS_Grammar	1.581904	2.524549	-0.8783	0.40157	0.00394	24	0	0	0.048
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	L1_Ceiling_BFS	1.124659	1.784495	0.0615	0.27165	0.0				0.029
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	Always_Depth2	1.108022	2.420366	-0.7265	0.38189	0.0	24	0		0.485
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	Always_Closure	1.097383	2.215404	-0.4465	0.33465	0.00787	24	1		2.197
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	MPNN_GNN_3L	0.798033	1.682827	0.1654	0.20079	0.01575				0.998
+std_b12	T14_wall_esol_molecules	transfer_hard_wall	0	MPNN_GNN_6L	0.871892	1.666988	0.181	0.19291	0.0				1.507

@@ -1,0 +1,243 @@
+{
+  "source_tasks": [
+    {
+      "task_id": "src_go_5x5_lib",
+      "split": "source_train",
+      "evals": 56,
+      "used_recursion": true,
+      "true_recursion": true,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 56.0,
+      "compressed_bits": 33.09,
+      "expr": "+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0)))"
+    },
+    {
+      "task_id": "src_grid_5x5_comp_size",
+      "split": "source_train",
+      "evals": 28,
+      "used_recursion": true,
+      "true_recursion": true,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 40.0,
+      "compressed_bits": 17.09,
+      "expr": "+1.0000*sum(Fix[M1](seed, eq_seed))"
+    },
+    {
+      "task_id": "src_grid_5x5_2hop_cap",
+      "split": "source_train",
+      "evals": 28,
+      "used_recursion": false,
+      "true_recursion": false,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 60.0,
+      "compressed_bits": 36.17,
+      "expr": "+1.0000*sum(mul(and_not(nbr_any(M1(M1(seed, eq_seed), eq_seed)), M1(M1(seed, eq_seed), eq_seed)), eq(0)))"
+    },
+    {
+      "task_id": "src_er_12_1hop_hetero",
+      "split": "source_train",
+      "evals": 28,
+      "used_recursion": false,
+      "true_recursion": false,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 28.0,
+      "compressed_bits": 16.09,
+      "expr": "+1.0000*sum(M1(seed, neq_seed)) -1.0000"
+    },
+    {
+      "task_id": "src_er_14_ppr_fp",
+      "split": "source_train",
+      "evals": 140,
+      "used_recursion": true,
+      "true_recursion": true,
+      "ood_rmse": 0.002369,
+      "ood_r2": 1.0,
+      "atomic_bits": 64.0,
+      "compressed_bits": 45.25,
+      "expr": "+1.9922*sum(mul(Fix[M2](seed, seed), feat(0))) +0.0036*sum(mul(nbr_mean(nbr_mean(seed)), feat(0))) +0.0031 {gamma=0.5991}"
+    },
+    {
+      "task_id": "src_er_12_2step_diff",
+      "split": "source_train",
+      "evals": 84,
+      "used_recursion": false,
+      "true_recursion": false,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 32.0,
+      "compressed_bits": 22.64,
+      "expr": "+1.0000*sum(mul(M3(M3(seed)), feat(0)))"
+    },
+    {
+      "task_id": "dev_er_12_comp_boundary",
+      "split": "source_dev",
+      "evals": 28,
+      "used_recursion": true,
+      "true_recursion": true,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 56.0,
+      "compressed_bits": 30.92,
+      "expr": "+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0)))"
+    },
+    {
+      "task_id": "dev_grid_5x5_unmasked_2hop",
+      "split": "source_dev",
+      "evals": 56,
+      "used_recursion": false,
+      "true_recursion": false,
+      "ood_rmse": 0.0,
+      "ood_r2": 1.0,
+      "atomic_bits": 32.0,
+      "compressed_bits": 18.26,
+      "expr": "+1.0000*sum(M4(M4(seed)))"
+    },
+    {
+      "task_id": "dev_er_14_ppr_at_seed",
+      "split": "source_dev",
+      "evals": 28,
+      "used_recursion": false,
+      "true_recursion": true,
+      "ood_rmse": 0.01053,
+      "ood_r2": -4.1778,
+      "atomic_bits": 0.0,
+      "compressed_bits": 0.0,
+      "expr": "const(+0.5375)"
+    }
+  ],
+  "frozen_library": {
+    "M1": {
+      "macro_id": "M1",
+      "body": {
+        "op": "or",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 0
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "nbr_any",
+                "args": [
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 0
+                  }
+                ],
+                "val": null
+              },
+              {
+                "op": "slot",
+                "args": [],
+                "val": 1
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 2,
+      "is_endomorphism": true,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "tarski_lattice",
+      "uses_param": null,
+      "usage_count": 9,
+      "origin": "repetition"
+    },
+    "M2": {
+      "macro_id": "M2",
+      "body": {
+        "op": "damp_mix",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 1
+          },
+          {
+            "op": "nbr_mean",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              }
+            ],
+            "val": null
+          }
+        ],
+        "val": "gamma"
+      },
+      "n_slots": 2,
+      "is_endomorphism": true,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "banach_contraction",
+      "uses_param": "gamma",
+      "usage_count": 2,
+      "origin": "repetition"
+    },
+    "M3": {
+      "macro_id": "M3",
+      "body": {
+        "op": "nbr_mean",
+        "args": [
+          {
+            "op": "slot",
+            "args": [],
+            "val": 0
+          }
+        ],
+        "val": null
+      },
+      "n_slots": 1,
+      "is_endomorphism": true,
+      "is_fixpoint_admissible": true,
+      "convergence_mode": "banach_contraction",
+      "uses_param": null,
+      "usage_count": 7,
+      "origin": "repetition"
+    }
+  },
+  "policy_san": {
+    "weights": {
+      "is_swap_upgrade": -0.27503975982255946,
+      "corr_sq": 0.3395577083376432,
+      "hop_depth_norm": 0.13887335933430583
+    },
+    "layer_cake_sha256": "8324b1312192394d55ebcc793344a81e1f632e6286787004713a9005d335e314",
+    "n_source_steps": 22,
+    "n_dev_steps": 4,
+    "permuted": false,
+    "meta": {
+      "n_active_descriptors": 3,
+      "val_r2_proxy": 0.0
+    }
+  },
+  "policy_permuted": {
+    "weights": {},
+    "layer_cake_sha256": "8324b1312192394d55ebcc793344a81e1f632e6286787004713a9005d335e314",
+    "n_source_steps": 22,
+    "n_dev_steps": 4,
+    "permuted": true,
+    "meta": {
+      "n_active_descriptors": 0,
+      "val_r2_proxy": 0.0
+    }
+  },
+  "mdl_source": {
+    "total_atomic_bits": 368.0,
+    "library_bits": 44.0,
+    "total_compressed_code_bits": 219.51,
+    "total_two_part_bits": 263.51,
+    "compression_ratio": 1.397
+  }
+}

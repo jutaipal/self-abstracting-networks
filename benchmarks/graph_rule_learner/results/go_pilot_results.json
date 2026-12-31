@@ -1,0 +1,821 @@
+{
+  "go_5a_true_recursion": {
+    "san_L2_passive_no_query": {
+      "mode": "level2_scratch",
+      "evals": 20,
+      "ambiguous_before_query": true,
+      "n_competing": 4,
+      "competing_names": [
+        "bounded_d3",
+        "recursive_M1",
+        "bounded_d3_deg_scaled",
+        "recursive_M1_deg_scaled"
+      ],
+      "used_recursion": false,
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 2,
+          "is_endomorphism": true,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "usage_count": 1,
+          "origin": "repetition"
+        }
+      ],
+      "atomic_bits": 60.0,
+      "compressed_bits": 36.17,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(M1(M1(seed, eq_seed), eq_seed)), M1(M1(seed, eq_seed), eq_seed)), eq(0)))",
+      "disambiguation": null,
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.991071,
+          "wrong": 420,
+          "exact_acc": 0.53333,
+          "cat_ge2": 115
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 2.424184,
+          "wrong": 102,
+          "exact_acc": 0.66,
+          "cat_ge2": 79
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 3.320141,
+          "wrong": 100,
+          "exact_acc": 0.66667,
+          "cat_ge2": 79
+        }
+      },
+      "trace": [
+        "INIT go_5a [level2_scratch]: base val_confirm_rmse=1.39716",
+        "Round 1: ACCEPTED add_branch -> +1.0087*sum(mul(and_not(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), or(seed, mul(nbr_any(seed), eq_seed))), eq(0))) +0.1464 (val_confirm gain=+732.60 > 16.97 bits, evals=10)",
+        "Round 2: ACCEPTED add_branch -> +1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0))) (val_confirm gain=+6746.06 > 12.77 bits, evals=20)",
+        "Round 3: Exact fit reached (rmse=5.04e-15), stopping expansion.",
+        "SELF-ABSTRACT: Detected 2x repeated subgraph -> M1 = or($0, mul(nbr_any($0), $1)) [fixpoint_admissible=True, mode=tarski_lattice]",
+        "RIVAL CHECK (M1): bounded_val_rmse=0.00000 vs recursive_val_rmse=0.00000 (delta_bits=+0.00)",
+        "  -> AMBIGUITY PRESERVED: bounded and recursive M1 tie on val_confirm!",
+        "IDENTIFIABILITY AUDIT: Constant seed degree (4.0) creates 2 spurious degree-scaled exact rival(s)."
+      ],
+      "wall_s": 2.248
+    },
+    "san_L2_random_q1_free": {
+      "mode": "level2_scratch",
+      "evals": 20,
+      "ambiguous_before_query": true,
+      "n_competing": 4,
+      "competing_names": [
+        "bounded_d3",
+        "recursive_M1",
+        "bounded_d3_deg_scaled",
+        "recursive_M1_deg_scaled"
+      ],
+      "used_recursion": true,
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 2,
+          "is_endomorphism": true,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "usage_count": 1,
+          "origin": "repetition"
+        }
+      ],
+      "atomic_bits": 56.0,
+      "compressed_bits": 33.09,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0)))",
+      "disambiguation": {
+        "resolved": false,
+        "queries_used": 1,
+        "surviving": [
+          1,
+          3
+        ],
+        "history": [
+          {
+            "step": 1,
+            "n_hypotheses_before": 4,
+            "n_hypotheses_after": 2,
+            "score_metric": "random",
+            "score_value": 0.0,
+            "predictions": {
+              "bounded_d3": 3.0,
+              "recursive_M1": 4.0,
+              "bounded_d3_deg_scaled": 3.0,
+              "recursive_M1_deg_scaled": 4.0
+            },
+            "oracle_value": 4.0,
+            "query_n_nodes": 25,
+            "query_n_edges": 40,
+            "query_seed": 18,
+            "query_summary": "N=25, E=40, seed=18, same_cnt=11"
+          }
+        ]
+      },
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        }
+      },
+      "trace": [
+        "INIT go_5a [level2_scratch]: base val_confirm_rmse=1.39716",
+        "Round 1: ACCEPTED add_branch -> +1.0087*sum(mul(and_not(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), or(seed, mul(nbr_any(seed), eq_seed))), eq(0))) +0.1464 (val_confirm gain=+732.60 > 16.97 bits, evals=10)",
+        "Round 2: ACCEPTED add_branch -> +1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0))) (val_confirm gain=+6746.06 > 12.77 bits, evals=20)",
+        "Round 3: Exact fit reached (rmse=5.04e-15), stopping expansion.",
+        "SELF-ABSTRACT: Detected 2x repeated subgraph -> M1 = or($0, mul(nbr_any($0), $1)) [fixpoint_admissible=True, mode=tarski_lattice]",
+        "RIVAL CHECK (M1): bounded_val_rmse=0.00000 vs recursive_val_rmse=0.00000 (delta_bits=+0.00)",
+        "  -> AMBIGUITY PRESERVED: bounded and recursive M1 tie on val_confirm!",
+        "IDENTIFIABILITY AUDIT: Constant seed degree (4.0) creates 2 spurious degree-scaled exact rival(s).",
+        "ACTIVE QUERY (random, Q=1): resolved=False, survivors=2/4, selected=recursive_M1 (+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0))))"
+      ],
+      "wall_s": 0.205
+    },
+    "san_L2_active_q1_center_only": {
+      "mode": "level2_scratch",
+      "evals": 20,
+      "ambiguous_before_query": true,
+      "n_competing": 4,
+      "competing_names": [
+        "bounded_d3",
+        "recursive_M1",
+        "bounded_d3_deg_scaled",
+        "recursive_M1_deg_scaled"
+      ],
+      "used_recursion": true,
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 2,
+          "is_endomorphism": true,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "usage_count": 1,
+          "origin": "repetition"
+        }
+      ],
+      "atomic_bits": 56.0,
+      "compressed_bits": 33.09,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0)))",
+      "disambiguation": {
+        "resolved": false,
+        "queries_used": 1,
+        "surviving": [
+          1,
+          3
+        ],
+        "history": [
+          {
+            "step": 1,
+            "n_hypotheses_before": 4,
+            "n_hypotheses_after": 2,
+            "score_metric": "worst_survivors",
+            "score_value": 2.0,
+            "predictions": {
+              "bounded_d3": 5.0,
+              "recursive_M1": 8.0,
+              "bounded_d3_deg_scaled": 5.0,
+              "recursive_M1_deg_scaled": 8.0
+            },
+            "oracle_value": 8.0,
+            "query_n_nodes": 25,
+            "query_n_edges": 40,
+            "query_seed": 12,
+            "query_summary": "N=25, E=40, seed=12, same_cnt=7"
+          }
+        ]
+      },
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        }
+      },
+      "trace": [
+        "INIT go_5a [level2_scratch]: base val_confirm_rmse=1.39716",
+        "Round 1: ACCEPTED add_branch -> +1.0087*sum(mul(and_not(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), or(seed, mul(nbr_any(seed), eq_seed))), eq(0))) +0.1464 (val_confirm gain=+732.60 > 16.97 bits, evals=10)",
+        "Round 2: ACCEPTED add_branch -> +1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0))) (val_confirm gain=+6746.06 > 12.77 bits, evals=20)",
+        "Round 3: Exact fit reached (rmse=5.04e-15), stopping expansion.",
+        "SELF-ABSTRACT: Detected 2x repeated subgraph -> M1 = or($0, mul(nbr_any($0), $1)) [fixpoint_admissible=True, mode=tarski_lattice]",
+        "RIVAL CHECK (M1): bounded_val_rmse=0.00000 vs recursive_val_rmse=0.00000 (delta_bits=+0.00)",
+        "  -> AMBIGUITY PRESERVED: bounded and recursive M1 tie on val_confirm!",
+        "IDENTIFIABILITY AUDIT: Constant seed degree (4.0) creates 2 spurious degree-scaled exact rival(s).",
+        "ACTIVE QUERY (active, Q=1): resolved=False, survivors=2/4, selected=recursive_M1 (+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0))))"
+      ],
+      "wall_s": 0.237
+    },
+    "san_L2_active_q1_free_seed": {
+      "mode": "level2_scratch",
+      "evals": 20,
+      "ambiguous_before_query": true,
+      "n_competing": 4,
+      "competing_names": [
+        "bounded_d3",
+        "recursive_M1",
+        "bounded_d3_deg_scaled",
+        "recursive_M1_deg_scaled"
+      ],
+      "used_recursion": true,
+      "discovered_macros": [
+        {
+          "macro_id": "M1",
+          "body": {
+            "op": "or",
+            "args": [
+              {
+                "op": "slot",
+                "args": [],
+                "val": 0
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "nbr_any",
+                    "args": [
+                      {
+                        "op": "slot",
+                        "args": [],
+                        "val": 0
+                      }
+                    ],
+                    "val": null
+                  },
+                  {
+                    "op": "slot",
+                    "args": [],
+                    "val": 1
+                  }
+                ],
+                "val": null
+              }
+            ],
+            "val": null
+          },
+          "n_slots": 2,
+          "is_endomorphism": true,
+          "is_fixpoint_admissible": true,
+          "convergence_mode": "tarski_lattice",
+          "uses_param": null,
+          "usage_count": 1,
+          "origin": "repetition"
+        }
+      ],
+      "atomic_bits": 56.0,
+      "compressed_bits": 33.09,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0)))",
+      "disambiguation": {
+        "resolved": true,
+        "queries_used": 1,
+        "surviving": [
+          1
+        ],
+        "history": [
+          {
+            "step": 1,
+            "n_hypotheses_before": 4,
+            "n_hypotheses_after": 1,
+            "score_metric": "worst_survivors",
+            "score_value": 1.0,
+            "predictions": {
+              "bounded_d3": 6.0,
+              "recursive_M1": 10.0,
+              "bounded_d3_deg_scaled": 4.5,
+              "recursive_M1_deg_scaled": 7.5
+            },
+            "oracle_value": 10.0,
+            "query_n_nodes": 25,
+            "query_n_edges": 40,
+            "query_seed": 3,
+            "query_summary": "N=25, E=40, seed=3, same_cnt=5"
+          }
+        ]
+      },
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        }
+      },
+      "trace": [
+        "INIT go_5a [level2_scratch]: base val_confirm_rmse=1.39716",
+        "Round 1: ACCEPTED add_branch -> +1.0087*sum(mul(and_not(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), or(seed, mul(nbr_any(seed), eq_seed))), eq(0))) +0.1464 (val_confirm gain=+732.60 > 16.97 bits, evals=10)",
+        "Round 2: ACCEPTED add_branch -> +1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0))) (val_confirm gain=+6746.06 > 12.77 bits, evals=20)",
+        "Round 3: Exact fit reached (rmse=5.04e-15), stopping expansion.",
+        "SELF-ABSTRACT: Detected 2x repeated subgraph -> M1 = or($0, mul(nbr_any($0), $1)) [fixpoint_admissible=True, mode=tarski_lattice]",
+        "RIVAL CHECK (M1): bounded_val_rmse=0.00000 vs recursive_val_rmse=0.00000 (delta_bits=+0.00)",
+        "  -> AMBIGUITY PRESERVED: bounded and recursive M1 tie on val_confirm!",
+        "IDENTIFIABILITY AUDIT: Constant seed degree (4.0) creates 2 spurious degree-scaled exact rival(s).",
+        "ACTIVE QUERY (active, Q=1): resolved=True, survivors=1/4, selected=recursive_M1 (+1.0000*sum(mul(and_not(nbr_any(Fix[M1](seed, eq_seed)), Fix[M1](seed, eq_seed)), eq(0))))"
+      ],
+      "wall_s": 0.237
+    },
+    "greedy_atomic_no_compress": {
+      "mode": "greedy_atomic",
+      "evals": 20,
+      "ambiguous_before_query": false,
+      "n_competing": 1,
+      "competing_names": [
+        ""
+      ],
+      "used_recursion": false,
+      "discovered_macros": [],
+      "atomic_bits": 52.0,
+      "compressed_bits": 52.0,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0)))",
+      "disambiguation": null,
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.991071,
+          "wrong": 420,
+          "exact_acc": 0.53333,
+          "cat_ge2": 115
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 2.424184,
+          "wrong": 102,
+          "exact_acc": 0.66,
+          "cat_ge2": 79
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 3.320141,
+          "wrong": 100,
+          "exact_acc": 0.66667,
+          "cat_ge2": 79
+        }
+      },
+      "trace": [
+        "INIT go_5a [greedy_atomic]: base val_confirm_rmse=1.39716",
+        "Round 1: ACCEPTED add_branch -> +1.0087*sum(mul(and_not(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), or(seed, mul(nbr_any(seed), eq_seed))), eq(0))) +0.1464 (val_confirm gain=+732.60 > 16.97 bits, evals=10)",
+        "Round 2: ACCEPTED add_branch -> +1.0000*sum(mul(and_not(nbr_any(or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), or(or(seed, mul(nbr_any(seed), eq_seed)), mul(nbr_any(or(seed, mul(nbr_any(seed), eq_seed))), eq_seed))), eq(0))) (val_confirm gain=+6746.06 > 12.77 bits, evals=20)",
+        "Round 3: Exact fit reached (rmse=5.04e-15), stopping expansion."
+      ],
+      "wall_s": 0.15
+    },
+    "bfs_grammar_matched_budget": {
+      "mode": "bfs_grammar",
+      "evals": 10,
+      "ambiguous_before_query": false,
+      "n_competing": 1,
+      "competing_names": [
+        "const_base"
+      ],
+      "used_recursion": false,
+      "discovered_macros": [],
+      "atomic_bits": 0.0,
+      "compressed_bits": 0.0,
+      "selected_expr": "const(+3.1406)",
+      "disambiguation": null,
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 1.407674,
+          "wrong": 900,
+          "exact_acc": 0.0,
+          "cat_ge2": 162
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 2.308468,
+          "wrong": 900,
+          "exact_acc": 0.0,
+          "cat_ge2": 327
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 2.929184,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 113
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 3.75821,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 114
+        }
+      },
+      "trace": [
+        "INIT go_5a [bfs_grammar]: base val_confirm_rmse=1.39716",
+        "Round 1: REJECTED best edit sum(seed) (val_confirm gain=+0.00 <= kraft_req=12.17 bits)"
+      ],
+      "wall_s": 0.06
+    },
+    "mpnn_gnn_3layer": {
+      "n_layers": 3,
+      "wall_s": 1.89,
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.729942,
+          "wrong": 899,
+          "exact_acc": 0.00111,
+          "cat_ge2": 5
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 1.220426,
+          "wrong": 900,
+          "exact_acc": 0.0,
+          "cat_ge2": 90
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 4.356449,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 237
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 9.493146,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 293
+        }
+      }
+    },
+    "mpnn_gnn_6layer": {
+      "n_layers": 6,
+      "wall_s": 2.41,
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.727337,
+          "wrong": 899,
+          "exact_acc": 0.00111,
+          "cat_ge2": 8
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 1.120446,
+          "wrong": 899,
+          "exact_acc": 0.00111,
+          "cat_ge2": 57
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 5.232671,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 238
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 11.853569,
+          "wrong": 300,
+          "exact_acc": 0.0,
+          "cat_ge2": 294
+        }
+      }
+    }
+  },
+  "go_5a_capped2_counterexample": {
+    "san_L2_active_q1_free_seed": {
+      "evals": 20,
+      "used_recursion": false,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(M1(M1(seed, eq_seed), eq_seed)), M1(M1(seed, eq_seed), eq_seed)), eq(0)))",
+      "disambiguation": {
+        "resolved": true,
+        "queries_used": 1,
+        "history": [
+          {
+            "step": 1,
+            "n_hypotheses_before": 4,
+            "n_hypotheses_after": 1,
+            "score_metric": "worst_survivors",
+            "score_value": 1.0,
+            "predictions": {
+              "bounded_d3": 6.0,
+              "recursive_M1": 10.0,
+              "bounded_d3_deg_scaled": 4.5,
+              "recursive_M1_deg_scaled": 7.5
+            },
+            "oracle_value": 6.0,
+            "query_n_nodes": 25,
+            "query_n_edges": 40,
+            "query_seed": 3,
+            "query_summary": "N=25, E=40, seed=3, same_cnt=5"
+          }
+        ]
+      },
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        }
+      }
+    },
+    "san_L2_random_q1_free_seed": {
+      "evals": 20,
+      "used_recursion": false,
+      "selected_expr": "+1.0000*sum(mul(and_not(nbr_any(M1(M1(seed, eq_seed), eq_seed)), M1(M1(seed, eq_seed), eq_seed)), eq(0)))",
+      "disambiguation": {
+        "resolved": false,
+        "queries_used": 1,
+        "history": [
+          {
+            "step": 1,
+            "n_hypotheses_before": 4,
+            "n_hypotheses_after": 2,
+            "score_metric": "random",
+            "score_value": 0.0,
+            "predictions": {
+              "bounded_d3": 3.0,
+              "recursive_M1": 4.0,
+              "bounded_d3_deg_scaled": 3.0,
+              "recursive_M1_deg_scaled": 4.0
+            },
+            "oracle_value": 3.0,
+            "query_n_nodes": 25,
+            "query_n_edges": 40,
+            "query_seed": 18,
+            "query_summary": "N=25, E=40, seed=18, same_cnt=11"
+          }
+        ]
+      },
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        }
+      }
+    },
+    "always_closure_heuristic": {
+      "scores": {
+        "5x5_id": {
+          "n": 900,
+          "rmse": 0.0,
+          "wrong": 0,
+          "exact_acc": 1.0,
+          "cat_ge2": 0
+        },
+        "5x5_ood": {
+          "n": 900,
+          "rmse": 0.991071,
+          "wrong": 420,
+          "exact_acc": 0.53333,
+          "cat_ge2": 21
+        },
+        "7x7_free": {
+          "n": 300,
+          "rmse": 2.424184,
+          "wrong": 102,
+          "exact_acc": 0.66,
+          "cat_ge2": 58
+        },
+        "9x9_free": {
+          "n": 300,
+          "rmse": 3.320141,
+          "wrong": 100,
+          "exact_acc": 0.66667,
+          "cat_ge2": 56
+        }
+      }
+    }
+  }
+}
