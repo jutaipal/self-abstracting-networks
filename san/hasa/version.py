@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-HASA_VERSION: str = "0.5.0"
-HASA_VERSION_INFO: Tuple[int, int, int] = (0, 5, 0)
+HASA_VERSION: str = "0.5.1"
+HASA_VERSION_INFO: Tuple[int, int, int] = (0, 5, 1)
 
 HASA_CHANGELOG: Dict[str, str] = {
     "0.1.0": (
@@ -62,6 +62,16 @@ HASA_CHANGELOG: Dict[str, str] = {
         "group-robust Kantorovich mixing (`fit_kantorovich_continuous_mixer`) wired into Tier 3 "
         "`CrystalFluidConsolidator(groups_screen=...)` and made torch/scipy imports strictly lazy inside "
         "`san.hasa.state_potential` so `import san.hasa` remains zero-torch and zero-scipy (95/95 tests green)."
+    ),
+    "0.5.1": (
+        "Addressed three real-world gaps exposed by the blind Mission 2 v0.5.0 protein stability audit: "
+        "(1) Added native `StatePotentialASAWorker` (Tier 2A Crystal backed by `SymbolicStatePotential`) so "
+        "exact 0.000-symmetry Crystal pillars pass Tier 0 natively on Cycle 1 and anchor the zero-EKI shadow; "
+        "(2) Fixed homoscedastic fallback dilution in `law_of_total_variance_sigma` via sign-symmetric "
+        "heteroscedastic sibling-informed variance proxies for pillars with `sigma_fn=None` (cutting blind "
+        "test_locked NLL by -0.072 bits from 1.448 to 1.375b and restoring Cov90 from 0.873 to 0.900); "
+        "(3) Added collinearity / universal-signal-theft guard (`orthogonalize_collinear_nuisance=True`, "
+        "`max_collinearity_r2=0.75`, `collinearity_report_`) to `NuisanceFactorizedModel` (99/99 tests green)."
     ),
 }
 

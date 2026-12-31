@@ -1064,12 +1064,16 @@ class NuisanceFactorizedModel:
         sphere_gamma: float = 2.0,
         fit_intercept: bool = False,
         n_alt_iters: int = 4,
+        orthogonalize_collinear_nuisance: bool = True,
+        max_collinearity_r2: float = 0.75,
     ) -> None:
         self.univ_ridge_alpha = float(univ_ridge_alpha)
         self.nuis_ridge_alpha = float(nuis_ridge_alpha)
         self.sphere_gamma = float(sphere_gamma)
         self.fit_intercept = bool(fit_intercept)
         self.n_alt_iters = int(max(1, n_alt_iters))
+        self.orthogonalize_collinear_nuisance = bool(orthogonalize_collinear_nuisance)
+        self.max_collinearity_r2 = float(np.clip(max_collinearity_r2, 0.05, 0.999))
 
         self.w_univ_: np.ndarray = np.zeros(0, dtype=np.float64)
         self.b_univ_: float = 0.0
@@ -1079,7 +1083,92 @@ class NuisanceFactorizedModel:
         self.nuis_std_: Optional[np.ndarray] = None
         self.nuis_shrink_: float = 0.0
         self.artifact_report_: Optional[ResidualArtifactReport] = None
+        self.collinearity_report_: Optional[Dict[str, Any]] = None
         self._wrapped_state_model: Optional[Any] = None
+
+    def _guard_nuisance_collinearity(
+        self,
+        U_basis: np.ndarray,
+        Zn: np.ndarray,
+        nuis_names: Optional[Sequence[str]] = None,
+    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """Detect and orthogonalize nuisance columns collinear with `U_basis` (signal-theft guard).
+
+        Measures per-column `R^2(Z_nuis_j ~ U_basis)` on training rows. Any nuisance feature with
+        `R^2 > max_collinearity_r2` is flagged as overlapping the universal representation; when
+        `orthogonalize_collinear_nuisance=True`, those columns are projected onto the orthogonal
+        complement of `U_basis` (or zeroed if `R^2 > 0.995`) so `g_nuis` cannot steal universal
+        signal and collapse out-of-assay transfer!
+        """
+        n, dn = Zn.shape
+        names = list(nuis_names) if nuis_names is not None else [f"nuis_{j}" for j in range(dn)]
+        U = np.atleast_2d(np.asarray(U_basis, dtype=np.float64))
+        du = U.shape[1]
+        if n < 10 or du == 0 or dn == 0:
+            return Zn.copy(), {
+                "max_r2": 0.0,
+                "mean_r2": 0.0,
+                "flagged_collinear_features": [],
+                "orthogonalized_features": [],
+                "nuisance_signal_theft_warning": False,
+                "per_feature_r2": {names[j]: 0.0 for j in range(dn)},
+            }
+
+        # Deterministic subsample for O(ms) Gram solve on large datasets (>20k rows)
+        if n > 20_000:
+            s_idx = np.linspace(0, n - 1, 20_000, dtype=np.int64)
+            U_fit, Z_fit = U[s_idx], Zn[s_idx]
+        else:
+            U_fit, Z_fit = U, Zn
+
+        u_mu = np.mean(U_fit, axis=0)
+        u_sd = np.maximum(np.std(U_fit, axis=0), 1e-6)
+        Uz_fit = np.clip((U_fit - u_mu[None, :]) / u_sd[None, :], -6.0, 6.0)
+        Uz_all = np.clip((U - u_mu[None, :]) / u_sd[None, :], -6.0, 6.0)
+
+        # Solve (Uz^T Uz + lam I) B = Uz^T Z_fit for all dn columns in one BLAS call
+        G = Uz_fit.T @ Uz_fit + 1e-2 * np.eye(du, dtype=np.float64)
+        try:
+            B = np.linalg.solve(G, Uz_fit.T @ Z_fit)
+        except np.linalg.LinAlgError:
+            B = np.linalg.lstsq(G, Uz_fit.T @ Z_fit, rcond=None)[0]
+        Z_hat = Uz_all @ B
+
+        Zn_eff = Zn.copy()
+        r2_by_name: Dict[str, float] = {}
+        flagged: List[str] = []
+        ortho_done: List[str] = []
+        r2_vals: List[float] = []
+
+        for j in range(dn):
+            zj = Zn[:, j]
+            var_j = float(np.var(zj))
+            if var_j <= 1e-12:
+                r2_j = 0.0
+            else:
+                res_j = zj - Z_hat[:, j]
+                r2_j = float(np.clip(1.0 - float(np.var(res_j)) / var_j, 0.0, 1.0))
+            r2_by_name[names[j]] = round(r2_j, 4)
+            r2_vals.append(r2_j)
+            if r2_j > self.max_collinearity_r2:
+                flagged.append(names[j])
+                if self.orthogonalize_collinear_nuisance:
+                    ortho_done.append(names[j])
+                    if r2_j >= 0.995:
+                        Zn_eff[:, j] = 0.0
+                    else:
+                        Zn_eff[:, j] = zj - Z_hat[:, j]
+
+        report = {
+            "max_r2": round(float(max(r2_vals)) if r2_vals else 0.0, 4),
+            "mean_r2": round(float(np.mean(r2_vals)) if r2_vals else 0.0, 4),
+            "max_collinearity_r2_threshold": round(self.max_collinearity_r2, 4),
+            "flagged_collinear_features": flagged,
+            "orthogonalized_features": ortho_done,
+            "nuisance_signal_theft_warning": bool(len(flagged) > 0),
+            "per_feature_r2": r2_by_name,
+        }
+        return Zn_eff, report
 
     def fit(
         self,
@@ -1107,7 +1196,9 @@ class NuisanceFactorizedModel:
 
         self.nuis_mean_ = np.mean(Xn, axis=0)
         self.nuis_std_ = np.maximum(np.std(Xn, axis=0), 1e-6)
-        Zn = np.clip((Xn - self.nuis_mean_[None, :]) / self.nuis_std_[None, :], -6.0, 6.0)
+        Zn_raw = np.clip((Xn - self.nuis_mean_[None, :]) / self.nuis_std_[None, :], -6.0, 6.0)
+        Zn, col_rep = self._guard_nuisance_collinearity(Xu, Zn_raw, nuis_names=nuis_names)
+        self.collinearity_report_ = col_rep
 
         # Build joint block design [Xu, (1), Zn, (1_nuis)] and solve exact joint penalized ridge!
         if self.fit_intercept:
@@ -1137,7 +1228,7 @@ class NuisanceFactorizedModel:
         r_for_art = yv - pred_u_init
         _, _, rep = discover_residual_artifacts_hypersphere(
             r_for_art,
-            Xn,
+            Zn,
             count_buckets=count_buckets,
             nuis_names=nuis_names,
             ridge_alpha=self.nuis_ridge_alpha,
@@ -1151,7 +1242,7 @@ class NuisanceFactorizedModel:
             valid_ac = np.isfinite(ac)
             if int(np.sum(valid_ac)) >= 20:
                 _, _, rep_ac = discover_residual_artifacts_hypersphere(
-                    ac[valid_ac], Xn[valid_ac], ridge_alpha=self.nuis_ridge_alpha, sphere_gamma=self.sphere_gamma
+                    ac[valid_ac], Zn[valid_ac], ridge_alpha=self.nuis_ridge_alpha, sphere_gamma=self.sphere_gamma
                 )
                 shrink = max(shrink, float(rep_ac.shrinkage_factor))
 
@@ -1189,31 +1280,42 @@ class NuisanceFactorizedModel:
     ) -> "NuisanceFactorizedModel":
         """Jointly factorize a `SymbolicStatePotential` (exact 0.000 antisymmetry) + training-only nuisance head!
 
-        Alternates fitting `state_model` (on `y - g_nuis`) and hypersphere-shrunk `g_nuis`
-        (on `y - f_univ`) for `n_alt_iters` iterations, then drops `g_nuis` at inference.
+        Guards against collinear universal-signal theft by projecting nuisance columns with
+        `R^2 > max_collinearity_r2` orthogonal to `state_model.delta_phi(ctx, state_a, state_b)`
+        and enforcing `eff_nuis_alpha >= state_model.ridge_alpha`.
         """
         Xn = np.atleast_2d(np.asarray(X_nuis, dtype=np.float64))
         yv = np.asarray(y, dtype=np.float64).ravel()
         self.nuis_mean_ = np.mean(Xn, axis=0)
         self.nuis_std_ = np.maximum(np.std(Xn, axis=0), 1e-6)
-        Zn = np.clip((Xn - self.nuis_mean_[None, :]) / self.nuis_std_[None, :], -6.0, 6.0)
+        Zn_raw = np.clip((Xn - self.nuis_mean_[None, :]) / self.nuis_std_[None, :], -6.0, 6.0)
 
+        # Fit scalers once to inspect exact state-potential basis collinearity against X_nuis
+        C_arr = np.atleast_2d(np.asarray(ctx, dtype=np.float64))
+        Sa_arr = np.atleast_2d(np.asarray(state_a, dtype=np.float64))
+        Sb_arr = np.atleast_2d(np.asarray(state_b, dtype=np.float64))
+        state_model._fit_scalers(C_arr, Sa_arr, Sb_arr)
+        D_univ = state_model.delta_phi(C_arr, Sa_arr, Sb_arr)
+        Zn, col_rep = self._guard_nuisance_collinearity(D_univ, Zn_raw, nuis_names=nuis_names)
+        self.collinearity_report_ = col_rep
+
+        eff_nuis_alpha = max(float(self.nuis_ridge_alpha), float(state_model.ridge_alpha))
         g_hat = np.zeros_like(yv)
         w_n = np.zeros(Xn.shape[1], dtype=np.float64)
         b_n = 0.0
         last_rep: Optional[ResidualArtifactReport] = None
 
         for _ in range(self.n_alt_iters):
-            state_model.fit(ctx, state_a, state_b, yv - g_hat, site_ids=site_ids)
-            f_hat = state_model.predict(ctx, state_a, state_b)
+            state_model.fit(C_arr, Sa_arr, Sb_arr, yv - g_hat, site_ids=site_ids)
+            f_hat = state_model.predict(C_arr, Sa_arr, Sb_arr)
             resid = yv - f_hat
             b_r = float(np.mean(resid))
             _, w_shrunk, rep = discover_residual_artifacts_hypersphere(
                 resid,
-                Xn,
+                Zn,
                 count_buckets=count_buckets,
                 nuis_names=nuis_names,
-                ridge_alpha=self.nuis_ridge_alpha,
+                ridge_alpha=eff_nuis_alpha,
                 sphere_gamma=self.sphere_gamma,
             )
             w_n = w_shrunk
@@ -1222,7 +1324,7 @@ class NuisanceFactorizedModel:
             last_rep = rep
 
         # Final clean universal state-potential fit on nuisance-removed target
-        state_model.fit(ctx, state_a, state_b, yv - g_hat, site_ids=site_ids)
+        state_model.fit(C_arr, Sa_arr, Sb_arr, yv - g_hat, site_ids=site_ids)
         self._wrapped_state_model = state_model
         self.w_nuis_ = w_n
         self.b_nuis_ = b_n
