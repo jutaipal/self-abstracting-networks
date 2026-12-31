@@ -167,3 +167,14 @@
 - **Root cause** Residual check precedes derivative check and supplies no existence witness.
 - **Temporary workaround** Describe the output as a residual-qualified approximate trajectory.
 - **Required regression** Distinguish approximate feasibility from existence. Require a checked preimage witness or a valid enclosure for a stronger certificate.
+
+## `BUG-RISK-01` — A rare null match passes a nominal 5% confirmation gate with probability 1/10
+
+- **Date / branch / commit** 2026-12-31, `unified-self-abstractor-api@96d58090fab81d7cca4c952fb49ab8a0fc814814`. Follow-up audit of a newer revision. The checked source is on the cited branch.
+- **Severity / status** High for inferential use, open. Exact finite argument, no simulation.
+- **Location** [topology.py](https://github.com/jutaipal/self-abstracting-networks/blob/96d58090fab81d7cca4c952fb49ab8a0fc814814/san/hasa/topology.py#L1338-L1351) and `_pearson_and_pval` at lines 1257–1267.
+- **Minimal reproducer** Condition on one frozen dormant linear candidate with positive screening sign. On ten independent-of-screen confirmation rows let the candidate be one-hot at a fixed row. Under the exchangeable null the residual is one-hot at a uniformly random row. Centering the residual leaves the ranks unchanged. Set the confirmation level to 1/20. This is the conditional null experiment for a single retained proposal.
+- **Observed symptom and impact** With probability 1/10 the locations coincide. Rank transforms then agree exactly, so correlation is one. Even after clipping, the Fisher statistic exceeds 3 and the reported two-sided tail is below 1/20. The screen sign agrees. The other nine locations have negative correlation. The conditional false acceptance probability is therefore 1/10. This refutes the blanket calibration claim, without estimating how often the screen originally retained such a proposal.
+- **Root cause** Bonferroni needs valid marginal tests. A rank transform followed by a Gaussian approximation does not supply exact discrete null tails. The Lean result `hierarchical_final_fwer_without_early_rejection` assumes `hcal`. The later audit doc acknowledges the small-sample limitation.
+- **Temporary workaround** Keep the Fisher score exploratory. Use a valid final test at the level of the independent unit. Under the stated conditional null, count ties as extreme and use the exact permutation tail of 1/10. The proposal can remain dormant.
+- **Required regression** Check the ten exchangeable placements symbolically. The confirmatory test must respect its size, including with ties. Use suitable grouped exchangeability or a justified alternative for linked samples. Spending across rounds requires valid tests after selection.
