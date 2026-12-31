@@ -834,6 +834,7 @@ class HypertoneStudioEngine:
         harm_mode = eff.get("harmMode", "markov")
         vision_on = bool(eff.get("visionEnabled", True))
         vision = int(eff.get("vision", 1)) if vision_on else 0
+        h_bias = float(eff.get("_h_bias", 0.0))
         pedal = bool(eff.get("pedalPoint", False))
         rand = eff["randomness"]
         n_bars = max(1, min(4, int(n_bars)))
@@ -871,16 +872,23 @@ class HypertoneStudioEngine:
                     "walk": [rb, rb + (3 if qual in ("min", "dim") else 4), rb + (6 if qual == "dim" else 7), rb + 5],
                     "chord": c_tones,
                 }
-            elif vision == 2:
-                ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
+            elif h_bias <= -0.45:
+                # Cake Cutter Grounded Harmony: strictly consonant diatonic ii-V-I-vi foundation!
+                st_name = ["ii", "V", "I", "vi"][(self.bar_counter + b) % 4]
+                base_ch = HARMONIC_STATES[st_name]
+                ch = {"name": base_ch["name"] + " [CAKE]", "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
+            elif h_bias >= 0.55 or (vision == 2 and h_bias > -0.20):
+                base_ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
+                tag = " [H+]" if h_bias >= 0.55 else ""
+                ch = {"name": base_ch["name"] + tag, "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
             elif genre_a in self.custom_chords and len(self.custom_chords[genre_a]) >= 2:
                 # Use the REAL extracted polyphonic chords from the user's loaded MIDI file!
                 c_list = self.custom_chords[genre_a]
                 ch = c_list[(self.bar_counter + b) % len(c_list)]
-            elif genre_a in ("rock", "metal", "classical", "reggae") and harm_mode == "markov" and rand < 0.35:
+            elif genre_a in ("rock", "metal", "classical", "reggae") and harm_mode == "markov" and rand < 0.35 and h_bias < 0.25:
                 ch = GENRE_CHORDS[genre_a][(self.bar_counter + b) % 4]
             else:
-                # Non-circular Music-Theory Markov Harmonic Graph!
+                # Non-circular Music-Theory Markov Harmonic Graph (tilted by per-layer harmonyBias)!
                 cur = HARMONIC_STATES.get(self.harm_state, HARMONIC_STATES["ii"])
                 ch = cur
                 if harm_mode == "251":
@@ -893,10 +901,12 @@ class HypertoneStudioEngine:
                     self.harm_state = str(self.rng.choice(["iv", "bVI", "bVII", "#IVdim", "I", "ii"]))
                 else:
                     edges = cur["next"]
-                    ws = np.array([p ** (1.0 - 0.65 * rand) for _, p in edges], dtype=np.float64)
+                    eff_h_rand = float(np.clip(rand + 0.35 * h_bias, 0.02, 0.98))
+                    ws = np.array([p ** (1.0 - 0.65 * eff_h_rand) for _, p in edges], dtype=np.float64)
                     ws /= ws.sum()
                     nxt = edges[int(self.rng.choice(len(edges), p=ws))][0]
-                    if (eff["edgy"] > 0.68 or rand > 0.65) and self.rng.random() < 0.25:
+                    shock_p = float(np.clip(0.25 + 0.45 * h_bias, 0.0, 0.80))
+                    if (eff["edgy"] + 0.40 * h_bias > 0.68 or eff_h_rand > 0.65) and self.rng.random() < shock_p:
                         nxt = str(self.rng.choice(["bII7", "bVI", "iv", "#IVdim", "bVII"]))
                     self.harm_state = nxt
 
@@ -964,6 +974,16 @@ class HypertoneStudioEngine:
         bass_b = FastStereoBus(n_total)
         chords_b = FastStereoBus(n_total)
         lead_b = FastStereoBus(n_total)
+        nest_b = FastStereoBus(n_total)  # Dedicated orthogonal 4th bus for Nested B / Icing!
+
+        # UNDER-THE-HOOD 4-LAYER CAKE BIAS ENGINE (`cakeCut` decouples Rhythm / Harmony / Melody / Nest-Icing!)
+        cake_cut = bool(raw_params.get("cakeCut", False))
+        lb_raw = raw_params.get("layerBias") or {}
+        r_bias = float(np.clip(lb_raw.get("rhythm", 0.0), -1.0, 1.0)) if cake_cut else 0.0
+        h_bias = float(np.clip(lb_raw.get("harmony", 0.0), -1.0, 1.0)) if cake_cut else 0.0
+        m_bias = float(np.clip(lb_raw.get("melody", 0.0), -1.0, 1.0)) if cake_cut else 0.0
+        n_bias = float(np.clip(lb_raw.get("nest", 0.0), -1.0, 1.0)) if cake_cut else 0.0
+        eff["_h_bias"] = h_bias
 
         a_vec = np.array(eff.get("a", [0.7, 0.5, 0.1, 0.2, 0.4, 0.3]), dtype=np.float64)
         b_vec = np.array(eff.get("b", [0.2, 0.3, 0.2, 0.6, 0.5, 0.4]), dtype=np.float64)
@@ -1002,6 +1022,14 @@ class HypertoneStudioEngine:
         guard = bool(eff.get("guard", True))
         k_ji_pure = bool(k_vis_on and k_vis == 3)
         k_guard = bool(guard and not (k_vis_on and k_edgy >= 0.78))
+        # Per-stratum effective generative biases (decoupled when `cakeCut=True`!)
+        live_r = float(np.clip(live + 0.45 * r_bias, 0.02, 0.98))
+        edgy_h = float(np.clip(edgy + 0.45 * h_bias, 0.02, 0.98))
+        hit_m = float(np.clip(k_hit - 0.45 * m_bias, 0.02, 0.98))
+        edgy_m = float(np.clip(k_edgy + 0.45 * m_bias, 0.02, 0.98))
+        guard_m = True if m_bias <= -0.35 else (False if m_bias >= 0.60 else k_guard)
+        edgy_n = float(np.clip(edgy + 0.50 * n_bias, 0.02, 0.98))
+        guard_n = True if n_bias <= -0.30 else (False if n_bias >= 0.55 else guard)
         sellout = bool(eff.get("sellout", False))
         nest_mode = eff.get("nestMode", "pocket")
         nest_depth = float(eff.get("nestDepth", 0.35))
@@ -1060,10 +1088,12 @@ class HypertoneStudioEngine:
             swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0))
 
             def jit(off_b: float, sc: float = 1.0) -> float:
-                sw = (0.14 * 0.5 * beat_s) if (genre_a == "jazz" and abs((off_b * 2) % 2 - 1.0) < 0.1) else 0.0
-                return bar_t + off_b * beat_s + sw + float(self.rng.uniform(0.0, 0.015 * live * sc))
+                sw_amt = 0.05 if r_bias <= -0.45 else (0.19 if r_bias >= 0.45 else 0.14)
+                sw = (sw_amt * 0.5 * beat_s) if (genre_a == "jazz" and abs((off_b * 2) % 2 - 1.0) < 0.1) else 0.0
+                j_scale = 0.35 if r_bias <= -0.45 else (1.35 if r_bias >= 0.45 else 1.0)
+                return bar_t + off_b * beat_s + sw + float(self.rng.uniform(0.0, 0.015 * live_r * sc * j_scale))
 
-            # 1. DRUMS (Studio Acoustic Brushes / One-Drop / Metal Double-Kick / Rock)
+            # 1. DRUMS (Studio Acoustic Brushes / One-Drop / Metal Double-Kick / Rock + Per-Layer Rhythm Bias!)
             if inst_on.get("drums", True) and not ji_pure:
                 if genre_a == "jazz" and not sellout:
                     for kb in (0.0, 2.0):
@@ -1091,24 +1121,28 @@ class HypertoneStudioEngine:
                         drums_b.add(synth_drum_hit("snare", 0.78 * swell, bar * 7 + int(sb)), jit(sb, 0.7), pan=0.0)
                     for hb in (0.5, 1.5, 2.5, 3.5):
                         drums_b.add(synth_drum_hit("ride", 0.50 * swell, bar * 11 + int(hb * 4)), jit(hb, 0.8), pan=0.18)
+                if r_bias >= 0.45 and not sellout:
+                    # Syncopated ghost kicks & rim anticipations when Rhythm layer is biased adventurous!
+                    drums_b.add(synth_drum_hit("kick", 0.62 * swell, bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
+                    drums_b.add(synth_drum_hit("rim", 0.56 * swell, bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
 
             # 2. WALKING UPRIGHT / DRIVE BASS
             if inst_on.get("bass", True):
-                b_steps = np.arange(0.0, 4.0, 0.5) if genre_a == "metal" else (0.0, 1.0, 2.0, 3.0)
+                b_steps = np.arange(0.0, 4.0, 0.5) if (genre_a == "metal" or r_bias >= 0.65) else (0.0, 1.0, 2.0, 3.0)
                 for si, bo in enumerate(b_steps):
                     bm = ch["walk"][int(bo) % len(ch["walk"])]
-                    dur_b = (0.46 if genre_a == "metal" else 0.94) * beat_s
+                    dur_b = (0.46 if (genre_a == "metal" or r_bias >= 0.65) else 0.94) * beat_s
                     bass_b.add(synth_upright_or_drive_bass(bm, dur_b, 0.84 * swell, style=genre_a), jit(float(bo), 0.35), pan=0.0)
 
-            # 3. BIG-BAND BRASS / RHODES / PIPE ORGAN CHORDS
+            # 3. BIG-BAND BRASS / RHODES / PIPE ORGAN CHORDS (Uses independent Harmony bias `edgy_h`!)
             if inst_on.get("chords", True):
                 if genre_a == "jazz" and not ji_pure:
                     for ci, cn in enumerate(ch["chord"]):
                         chords_b.add(synth_rhodes_ep(cn, 2.4 * beat_s, 0.52), jit(0.0, 0.4), pan=-0.38 + ci * 0.24)
                         chords_b.add(synth_rhodes_ep(cn, 1.1 * beat_s, 0.38), jit(2.5, 0.7), pan=-0.32 + ci * 0.22)
-                    if bar in (0, 2, 3):
+                    if bar in (0, 2, 3) and h_bias > -0.65:
                         for ci, cn in enumerate(ch["chord"][:3]):
-                            chords_b.add(synth_big_band_brass(cn, 2.6 * beat_s, 0.48 * swell, edgy=edgy), jit(0.0, 0.5), pan=0.35 - ci * 0.28)
+                            chords_b.add(synth_big_band_brass(cn, 2.6 * beat_s, 0.48 * swell, edgy=edgy_h), jit(0.0, 0.5), pan=0.35 - ci * 0.28)
                 elif genre_a == "classical" and not ji_pure:
                     for ci, cn in enumerate(ch["chord"]):
                         chords_b.add(synth_pipe_organ(cn, 3.8 * beat_s, 0.48), jit(0.0, 0.3), pan=-0.40 + ci * 0.26)
@@ -1118,10 +1152,10 @@ class HypertoneStudioEngine:
                             chords_b.add(synth_rhodes_ep(cn, 0.16, 0.48), jit(sk, 0.6), pan=-0.35 + ci * 0.30)
                 else:
                     for ci, cn in enumerate(ch["chord"][:3]):
-                        fn_c = synth_ji_crystal if ji_pure else synth_rhodes_ep
+                        fn_c = synth_ji_crystal if (ji_pure or h_bias >= 0.75) else synth_rhodes_ep
                         chords_b.add(fn_c(cn, 3.5 * beat_s, 0.45), jit(0.0, 0.4), pan=-0.35 + ci * 0.30)
 
-            # 4. PHRASE-COHERENT AUTO LEAD + HIERARCHICAL A ⊃ B NESTING!
+            # 4. PHRASE-COHERENT AUTO LEAD + HIERARCHICAL A ⊃ B NESTING (Independent Melody & Nest Biases!)
             if inst_on.get("lead", True):
                 is_ans = qa_mode and (bar % 2 == 1)
                 w_lead = wB if is_ans else wA
@@ -1138,12 +1172,14 @@ class HypertoneStudioEngine:
                     elif eff.get("motifSeq") and len(self.theme_intervals) >= 4:
                         iv = self.theme_intervals[ni % 4]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv) + (2 if (ni == 0 and bar in (1, 2)) else (-2 if (ni == 0 and bar == 3) else 0))
-                    elif (eff.get("themeLocked") or (bar == 2 and self.rng.random() < k_hit * 0.72)) and len(self.theme_intervals) >= 4:
+                    elif (eff.get("themeLocked") or ((bar == 2 or m_bias <= -0.55) and self.rng.random() < hit_m * 0.78)) and len(self.theme_intervals) >= 4:
                         iv = self.theme_intervals[ni % len(self.theme_intervals)]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv)
                     else:
-                        temp = 0.82 + 0.48 * k_edgy + 0.65 * rand - 0.22 * k_hit + (0.18 if k_vis_on else -0.06)
-                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, max(0.35, temp), self.last_midi)
+                        temp = 0.82 + 0.48 * edgy_m + 0.65 * rand - 0.22 * hit_m + (0.18 if k_vis_on else -0.06)
+                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, max(0.32, temp), self.last_midi)
+                        if m_bias <= -0.55:
+                            iv = int(np.clip(iv, -4, 4))  # Singable tight-step melody bias!
                         if eff.get("motifInvert"):
                             iv = -iv
                         # Cadential resolution target on final bar final note (real phrase closure!)
@@ -1151,7 +1187,7 @@ class HypertoneStudioEngine:
                             nm = ch["chord"][-1]
                         else:
                             nm = self.last_midi + iv
-                    nm = self._guard_note(nm, ch["chord"], k_guard)
+                    nm = self._guard_note(nm, ch["chord"], guard_m)
                     real_iv = int(np.clip(nm - self.last_midi, -12, 12)) + 12
                     prev2, prev1 = prev1, real_iv
                     self.last_midi = nm
@@ -1160,7 +1196,7 @@ class HypertoneStudioEngine:
                         self.recent_pitches.pop(0)
                     melody_notes.append((bar * 4.0 + bo, nm))
 
-                    # Choose studio lead instrument (obeys independent Key Vision when Split!)
+                    # Choose studio lead instrument (obeys independent Key Vision & Melody Bias!)
                     over_v = eff.get("autoVoiceOverride", "auto")
                     if k_ji_pure:
                         v_use = "bell"
@@ -1171,59 +1207,80 @@ class HypertoneStudioEngine:
                     else:
                         v_use = {"jazz": ("guitar" if bar in (0, 1) else "brass"), "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "guitar"}.get(genre_a, "guitar")
 
-                    is_drive = (genre_a == "metal" or (genre_a == "rock" and k_edgy > 0.55) or (k_vis_on and k_vis == 1 and k_edgy > 0.72))
+                    is_drive = (genre_a == "metal" or (genre_a == "rock" and edgy_m > 0.55) or (edgy_m > 0.78 and m_bias > 0.35) or (k_vis_on and k_vis == 1 and edgy_m > 0.72))
                     bend = -1.5 if (v_use == "guitar" and ni in (0, 2)) else 0.0
                     t_note = jit(bo, 0.7)
                     pan_l = (0.38 if is_ans else -0.38) if qa_mode else (0.14 if ni % 2 == 0 else -0.14)
-                    sig_l = self._render_voice(v_use, nm, dur_b * beat_s, 0.85 * swell, is_drive, bend, k_edgy, bar * 31 + ni)
+                    sig_l = self._render_voice(v_use, nm, dur_b * beat_s, 0.85 * swell, is_drive, bend, edgy_m, bar * 31 + ni)
                     lead_b.add(sig_l, t_note, pan=pan_l)
 
-                    # ROW B HIERARCHICAL NESTING (A ⊃ B) INSIDE HOST SUSTAIN POCKETS!
+                    # ROW B HIERARCHICAL NESTING / ICING (A ⊃ B) -> DEDICATED `nest_b` BUS WITH INDEPENDENT `n_bias`!
                     force_user_nest = (key_target == "nest" and len(user_nest_intervals) >= 1 and dur_b >= 0.65)
-                    if not sellout and ((nest_mode != "off" and nest_depth > 0.05 and dur_b >= 0.75) or force_user_nest):
-                        trig = force_user_nest or (nest_mode == "full" and self.rng.random() < nest_depth * 0.90) or (
-                            nest_mode == "pocket" and (ni == len(beats_bar) - 1 or bar in (1, 3)) and self.rng.random() < nest_depth * 0.88
+                    eff_nest_d = float(np.clip(nest_depth + 0.35 * n_bias, 0.0, 1.0)) if (cake_cut and not force_user_nest) else nest_depth
+                    if not sellout and ((nest_mode != "off" and eff_nest_d > 0.05 and dur_b >= 0.75) or force_user_nest):
+                        dens_mul = 0.45 if n_bias <= -0.50 else (1.15 if n_bias >= 0.50 else 1.0)
+                        trig = force_user_nest or (nest_mode == "full" and self.rng.random() < min(0.98, eff_nest_d * 0.90 * dens_mul)) or (
+                            nest_mode == "pocket" and (ni == len(beats_bar) - 1 or bar in (1, 3)) and self.rng.random() < min(0.98, eff_nest_d * 0.88 * dens_mul)
                         )
                         if trig:
-                            sub_s = (dur_b * beat_s) / max(2, subdiv)
-                            v_nest = "bell" if (k_ji_pure if force_user_nest else ji_pure) else {"jazz": "rhodes", "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "bell"}.get(genre_b, "rhodes")
-                            cm = nm
-                            for k in range(1, subdiv):
+                            eff_subdiv = max(2, subdiv + (1 if n_bias >= 0.60 else (-1 if n_bias <= -0.60 else 0)))
+                            sub_s = (dur_b * beat_s) / eff_subdiv
+                            v_nest = "bell" if ((k_ji_pure if force_user_nest else ji_pure) or n_bias <= -0.55) else {"jazz": "rhodes", "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "bell"}.get(genre_b, "rhodes")
+                            # Register separation: lift icing an octave above lead when positively biased!
+                            cm = (nm + 12) if (n_bias >= 0.45 and nm < 74) else nm
+                            iv_cap = 7 if n_bias >= 0.45 else (3 if n_bias <= -0.45 else 5)
+                            gain_n = (0.48 if n_bias <= -0.50 else (0.72 + 0.24 * eff_nest_d)) * swell
+                            for k in range(1, eff_subdiv):
                                 if force_user_nest:
-                                    niv = user_nest_intervals[(bar * subdiv + k - 1) % len(user_nest_intervals)]
+                                    niv = user_nest_intervals[(bar * eff_subdiv + k - 1) % len(user_nest_intervals)]
                                 else:
-                                    niv = self._sample_autoseed_interval(wB, prev1, prev2, 0.95 + 0.3 * edgy, cm)
-                                    niv = int(np.clip(niv, -5, 5))
+                                    niv = self._sample_autoseed_interval(wB, prev1, prev2, max(0.35, 0.95 + 0.45 * edgy_n), cm)
+                                    niv = int(np.clip(niv, -iv_cap, iv_cap))
                                 if eff.get("motifInvert"):
                                     niv = -niv
-                                cm = self._guard_note(cm + niv, ch["chord"], k_guard if force_user_nest else guard)
+                                cm = self._guard_note(cm + niv, ch["chord"], k_guard if force_user_nest else guard_n)
                                 s_n = self._render_voice(
-                                    v_nest, cm, sub_s * 1.12, (0.62 + 0.25 * nest_depth) * swell,
-                                    (genre_b == "metal") or (force_user_nest and k_vis_on and k_edgy > 0.68),
-                                    0.0, k_edgy if force_user_nest else edgy, bar * 101 + ni * 7 + k,
+                                    v_nest, cm, sub_s * 1.12, gain_n,
+                                    (genre_b == "metal") or (n_bias >= 0.65) or (force_user_nest and k_vis_on and k_edgy > 0.68),
+                                    0.0, k_edgy if force_user_nest else edgy_n, bar * 101 + ni * 7 + k,
                                 )
-                                lead_b.add(s_n, t_note + k * sub_s, pan=(-0.34 if k % 2 == 1 else 0.34))
-                                melody_notes.append((bar * 4.0 + bo + k * (dur_b / subdiv), cm))
+                                nest_b.add(s_n, t_note + k * sub_s, pan=(-0.44 if k % 2 == 1 else 0.44))
+                                melody_notes.append((bar * 4.0 + bo + k * (dur_b / eff_subdiv), cm))
 
         self.bar_counter += 4
 
-        # 5. STUDIO SPECTRAL CARVING + MIX BUSES + HALL REVERB + MASTER TONE + SOFT-KNEE LIMITER!
+        # 5. ORTHOGONAL 4-STRATUM SPECTRAL CARVING + MIX BUSES + HALL REVERB + MASTER TONE!
         st_drums = drums_b.stereo() * float(mix.get("drums", 0.78))
         st_bass = bass_b.stereo() * float(mix.get("bass", 0.82))
         st_chords = chords_b.stereo() * float(mix.get("chords", 0.76))
         st_lead = lead_b.stereo() * float(mix.get("lead", 0.88))
+        st_nest = nest_b.stereo() * float(mix.get("lead", 0.88)) * (0.65 if n_bias <= -0.50 else 0.95)
 
-        # Carve midrange bed cleanly so the lead gleams without mud (just like our offline studio tracks!)
+        # Carve orthogonal spectral strata so Rhythm, Harmony, Melody & Icing never collide into mud!
         for ch_i in (0, 1):
-            st_chords[:, ch_i] = _lpf(_hpf(st_chords[:, ch_i], 155.0, order=2), 3600.0, order=2)
-            st_lead[:, ch_i] = _hpf(st_lead[:, ch_i], 165.0, order=2)
+            st_chords[:, ch_i] = _lpf(_hpf(st_chords[:, ch_i], 155.0, order=2), 3400.0, order=2)
+            st_lead[:, ch_i] = _hpf(st_lead[:, ch_i], 180.0, order=2)
+            if cake_cut:
+                st_nest[:, ch_i] = _hpf(st_nest[:, ch_i], 620.0, order=2)  # Icing floats cleanly above the cake!
+            else:
+                st_nest[:, ch_i] = _hpf(st_nest[:, ch_i], 180.0, order=2)
 
-        # Add clean stereo dotted-8th echo + hall reverb to lead & chords
+        # Add clean stereo dotted-8th echo + hall reverb
         rev_amt = float(mix.get("reverb", 0.34))
         st_chords = add_stereo_hall_reverb(st_chords, wet=0.18 + 0.45 * rev_amt, pure_ji=ji_pure)
-        st_lead = add_stereo_hall_reverb(st_lead, wet=0.22 + 0.50 * rev_amt, pure_ji=ji_pure)
+        st_lead = add_stereo_hall_reverb(st_lead, wet=0.20 + 0.45 * rev_amt, pure_ji=ji_pure)
+        st_nest = add_stereo_hall_reverb(st_nest, wet=0.26 + 0.50 * rev_amt, pure_ji=(ji_pure or n_bias >= 0.65))
 
-        full = st_drums + st_bass + st_chords + st_lead
+        full = st_drums + st_bass + st_chords + st_lead + st_nest
+
+        # Measure real per-stratum RMS share (zero hardcoded numbers!)
+        def _rms(arr: np.ndarray) -> float:
+            return float(np.sqrt(np.mean(arr * arr) + 1e-12))
+        rms_r = _rms(st_drums + st_bass)
+        rms_h = _rms(st_chords)
+        rms_m = _rms(st_lead)
+        rms_n = _rms(st_nest)
+        rms_tot = max(rms_r + rms_h + rms_m + rms_n, 1e-6)
 
         # Master Tone low-pass filter (0% = warm 1.2 kHz -> 100% = open 15 kHz)
         tone_fc = 1200.0 * (12.5 ** float(mix.get("tone", 0.75)))
@@ -1266,6 +1323,16 @@ class HypertoneStudioEngine:
                 "responder": bool(raw_params.get("responder", False)),
                 "band_hit": round(hit, 2), "band_vision_on": vision_on, "band_vision": int(eff.get("vision", 1)),
                 "keys_hit": round(k_hit, 2), "keys_edgy": round(k_edgy, 2), "keys_vision_on": k_vis_on, "keys_vision": k_vis,
+            },
+            "layer_cake": {
+                "cake_cut": cake_cut,
+                "bias": {"rhythm": round(r_bias, 2), "harmony": round(h_bias, 2), "melody": round(m_bias, 2), "nest": round(n_bias, 2)},
+                "rms_share": {
+                    "rhythm": round(rms_r / rms_tot, 3),
+                    "harmony": round(rms_h / rms_tot, 3),
+                    "melody": round(rms_m / rms_tot, 3),
+                    "nest": round(rms_n / rms_tot, 3),
+                },
             },
             "metrics": {
                 "d_eff": d_eff,
@@ -1502,6 +1569,24 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <button type="button" class="vbtn sm lit-green" id="in-lead">Lead: AUTO</button>
           <button type="button" class="vbtn sm lit-cyan" id="ks-both">Keys Steer ON</button>
         </div>
+        <!-- UNDER-THE-HOOD LAYER CAKE BIAS DECOUPLER ("CAKE CUTTER") -->
+        <div class="sub-lbl" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>🍰 Layer Cake Bias (Per-Layer Under the Hood)</span>
+          <button type="button" class="vbtn sm" id="btn-cakecut" title="Decouple Rhythm, Harmony, Melody &amp; Nested Icing so each layer has its own Grounded(-1) <-> Visionary(+1) generative bias!">CAKE CUTTER: OFF</button>
+        </div>
+        <div id="cakeBiasBox" style="display:none;background:#121611;border:1px solid #3c4635;border-radius:4px;padding:6px;">
+          <div class="row" style="margin-bottom:5px;">
+            <button type="button" class="vbtn sm" id="cb-flat">Flat</button>
+            <button type="button" class="vbtn sm lit-cyan" id="cb-alien-hook" title="Tight Rhythm + Alien V2 Harmony + Simple Singable Hook + Shimmering Icing">Alien·Hook</button>
+            <button type="button" class="vbtn sm" id="cb-sober-icing" title="Warm Traditional Cake + Wild Visionary Nested B Icing">Sober·WildIce</button>
+            <button type="button" class="vbtn sm" id="cb-thin-glaze" title="Edgy Syncopated Band + Minimal Clean Glaze (More Cake, Less Icing!)">Thin Glaze</button>
+          </div>
+          <div class="sl-row"><span class="ta">1·RHYTHM</span><input type="range" class="vslider amber" id="sl-lb-rhythm" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-rhythm">0.0</span></div>
+          <div class="sl-row"><span class="ta">2·HARMONY</span><input type="range" class="vslider amber" id="sl-lb-harmony" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-harmony">0.0</span></div>
+          <div class="sl-row"><span class="tb">3·MELODY</span><input type="range" class="vslider cyan" id="sl-lb-melody" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-melody">0.0</span></div>
+          <div class="sl-row"><span class="tb">4·ICING</span><input type="range" class="vslider cyan" id="sl-lb-nest" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-nest">0.0</span></div>
+          <div id="cakeRmsReadout" style="font-size:8.5px;color:#cbd5e1;margin-top:4px;text-align:center;">STRATA RMS: R — · H — · M — · ICING —</div>
+        </div>
       </div>
 
       <!-- BAY III: REAL PYTHON TELEMETRY + 3 VISIONS + LIVE STEERING + MUSIC THEORY -->
@@ -1680,6 +1765,7 @@ const ST = {{
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
   responderMode:false, responderGapMs:650, midiCcMap:true, pitchBend:0.0,
+  cakeCut:false, layerBias:{{ rhythm:0.0, harmony:0.0, melody:0.0, nest:0.0 }},
   userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
   transposeSemi:0, motifInvert:false, motifRetro:false, motifAug:false, motifDim:false, motifSeq:false,
   harmMode:'markov', pedalPoint:false, pendingReseed:false,
@@ -1839,6 +1925,10 @@ async function fetchAndQueuePhrase() {{
 
     const m = data.metrics;
     document.getElementById("ch-out").textContent = data.chords.join(" → ");
+    if (data.layer_cake && data.layer_cake.rms_share) {{
+      const s = data.layer_cake.rms_share;
+      document.getElementById("cakeRmsReadout").textContent = `STRATA RMS: R ${{Math.round(s.rhythm*100)}}% · H ${{Math.round(s.harmony*100)}}% · M ${{Math.round(s.melody*100)}}% · ICING ${{Math.round(s.nest*100)}}%`;
+    }}
     document.getElementById("vu-d").textContent = m.d_eff.toFixed(2) + "D";
     document.getElementById("vu-h").textContent = m.p_hit.toFixed(2);
     document.getElementById("vu-b").textContent = m.bits_per_note.toFixed(2) + "b";
@@ -2484,6 +2574,38 @@ document.getElementById("btn-deck").addEventListener("click", () => {{
   const open = deckBay.classList.toggle("open");
   document.getElementById("btn-deck").classList.toggle("lit", open);
 }});
+
+// UNDER-THE-HOOD 4-LAYER CAKE BIAS CONTROLS ("🍰 CAKE CUTTER")
+const LB_KEYS = ["rhythm", "harmony", "melody", "nest"];
+function syncCakeUI() {{
+  const b = document.getElementById("btn-cakecut");
+  b.textContent = ST.cakeCut ? "CAKE CUTTER: ON" : "CAKE CUTTER: OFF";
+  b.classList.toggle("lit", ST.cakeCut);
+  document.getElementById("cakeBiasBox").style.display = ST.cakeCut ? "block" : "none";
+  LB_KEYS.forEach(k => {{
+    const v = ST.layerBias[k];
+    document.getElementById("sl-lb-" + k).value = v.toFixed(2);
+    document.getElementById("vl-lb-" + k).textContent = (v > 0 ? "+" : "") + v.toFixed(1);
+  }});
+}}
+document.getElementById("btn-cakecut").addEventListener("click", () => {{
+  ST.cakeCut = !ST.cakeCut; syncCakeUI();
+  setSt(ST.cakeCut ? "🍰 CAKE CUTTER ON: Rhythm, Harmony, Melody & Icing now run independent generative biases & orthogonal EQ!" : "🍰 CAKE CUTTER OFF: All 4 layers coupled to the unified manifold.");
+}});
+LB_KEYS.forEach(k => {{
+  document.getElementById("sl-lb-" + k).addEventListener("input", e => {{
+    ST.layerBias[k] = Number(e.target.value); syncCakeUI();
+  }});
+}});
+function applyCakePreset(r, h, m, n, label) {{
+  ST.cakeCut = true; ST.layerBias = {{ rhythm:r, harmony:h, melody:m, nest:n }}; syncCakeUI();
+  setSt(`🍰 LAYER CAKE PRESET -> ${{label}} (R:${{r}} H:${{h}} M:${{m}} Ice:${{n}})`);
+}}
+document.getElementById("cb-flat").addEventListener("click", () => applyCakePreset(0.0, 0.0, 0.0, 0.0, "FLAT (UNBIASED)"));
+document.getElementById("cb-alien-hook").addEventListener("click", () => applyCakePreset(-0.5, 0.9, -0.8, 0.6, "ALIEN HARMONY · POP HOOK"));
+document.getElementById("cb-sober-icing").addEventListener("click", () => applyCakePreset(-0.6, -0.6, -0.3, 0.95, "SOBER CAKE · WILD ICING"));
+document.getElementById("cb-thin-glaze").addEventListener("click", () => applyCakePreset(0.85, 0.4, 0.5, -0.9, "RAW GROOVE · THIN GLAZE"));
+syncCakeUI();
 document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
   scratchMode = btn.dataset.sm;
   document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));
