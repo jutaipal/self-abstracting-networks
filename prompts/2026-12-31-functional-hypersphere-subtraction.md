@@ -74,3 +74,11 @@
 > Work independently. Choose the most promising mathematical and experimental approach. Prioritise rapid exploration, preserve negative results and avoid premature rejection of weak mechanisms.
 >
 > Use a separate research branch. Record prompts verbatim, commit reproducible intermediate results and leave main unchanged. Do not claim novelty or breakthroughs. Submit promising findings for independent evaluation.
+
+## Follow-up Prompts (Closed-Loop Iterative FHS)
+
+- **Follow-up Commit:** `7b9a30d` — Add closed-loop `IterativeFHSLoop` (`san/fhs/loop.py`), Section 6b echo-chamber vs peeling theory (`san/fhs/THEORY.md`), `14/14` unit tests, and 3-seed noisy-data closed-loop benchmark (`benchmarks/functional_hypersphere/run_closed_loop_experiment.py`, `results/closed_loop_results.json`).
+
+> can it be done?
+
+> OK, but can you train on noisy data, use the method and self-abstract to improve? can it be looped that way?
