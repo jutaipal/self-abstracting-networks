@@ -1,0 +1,91 @@
+case    method     exact  ±25%     ?  exact by latent dimension (%)
+nested  chords       0.0  11.0   0.0   0.0   0.0   0.0
+nested  prefix      54.8  93.5   0.0  83.4  59.0  21.9
+nested  gap2        44.7  61.4   5.3 100.0   0.0  34.2
+nested  gap2+mix    53.7  61.4   5.3 100.0   0.0  61.1
+nested  peaks       54.1  88.9   8.2 100.0  34.8  27.5
+nested  peaks+mix   60.0  88.9   8.2 100.0  34.8  45.1
+nested  cake         0.0   0.0 100.0   0.0   0.0   0.0
+nested  cake+mix     0.0   0.0 100.0   0.0   0.0   0.0
+nested  both        16.7  21.2  53.8  37.5   0.0  12.5
+nested  both+mix    16.7  21.2  53.8  37.5   0.0  12.5
+reverse chords       0.0  17.4   0.0   0.0   0.0   0.0
+reverse prefix      56.3  93.4   0.0  86.3  60.7  21.9
+reverse gap2        33.3  33.3   0.0   0.0   0.0 100.0
+reverse gap2+mix    33.3  33.3   0.0   0.0   0.0 100.0
+reverse peaks       71.0  98.2   0.0 100.0  35.0  78.1
+reverse peaks+mix   74.9  98.2   0.0 100.0  35.0  89.6
+reverse cake        33.3  33.3   0.0   0.0   0.0 100.0
+reverse cake+mix    33.3  33.3   0.0   0.0   0.0 100.0
+reverse both        33.3  33.3   0.0   0.0   0.0 100.0
+reverse both+mix    33.3  33.3   0.0   0.0   0.0 100.0
+jitter  chords       0.0   8.7   0.0   0.0   0.0   0.0
+jitter  prefix      52.9  78.5  15.9  52.1  61.7  44.7
+jitter  gap2        20.5  20.5  79.5  61.5   0.0   0.0
+jitter  gap2+mix    20.5  20.5  79.5  61.5   0.0   0.0
+jitter  peaks       34.3  79.2  15.9  61.5  20.7  20.7
+jitter  peaks+mix   27.4  47.5  15.9  61.5  20.7   0.0
+jitter  cake        20.5  20.5  79.5  61.5   0.0   0.0
+jitter  cake+mix    20.5  20.5  79.5  61.5   0.0   0.0
+jitter  both        20.5  20.5  71.8  61.5   0.0   0.0
+jitter  both+mix    20.5  20.5  71.8  61.5   0.0   0.0
+thin    chords       0.0   0.3   0.0   0.0   0.0   0.0
+thin    prefix      33.5  65.6   0.0  84.6  10.5   5.5
+thin    gap2        38.8  60.1   1.7 100.0   0.0  16.4
+thin    gap2+mix    50.3  60.6   1.7 100.0   0.0  51.0
+thin    peaks       40.4  72.6   2.5 100.0  12.7   8.6
+thin    peaks+mix   50.4  73.1   2.5 100.0  12.7  38.5
+thin    cake        33.3  33.3  55.9 100.0   0.0   0.0
+thin    cake+mix    33.3  33.3  55.9 100.0   0.0   0.0
+thin    both        37.5  41.3  43.0 100.0   0.0  12.5
+thin    both+mix    37.5  41.3  43.0 100.0   0.0  12.5
+rare    chords       0.0  25.1   0.0   0.0   0.0   0.0
+rare    prefix      46.3  61.6  32.9  86.1  52.7   0.0
+rare    gap2        54.2  62.5  33.3 100.0  62.5   0.0
+rare    gap2+mix    54.2  62.5  33.3 100.0  62.5   0.0
+rare    peaks       56.4  62.9  33.3 100.0  69.3   0.0
+rare    peaks+mix   56.4  62.9  33.3 100.0  69.3   0.0
+rare    cake         0.0   4.2  83.3   0.0   0.0   0.0
+rare    cake+mix     0.0   4.2  83.3   0.0   0.0   0.0
+rare    both         8.3  12.5  79.2  25.0   0.0   0.0
+rare    both+mix     8.3  12.5  79.2  25.0   0.0   0.0
+cross   chords       0.0  37.4   0.0   0.0   0.0   0.0
+cross   prefix      30.9  77.6   0.0  82.6  10.2   0.0
+cross   gap2        33.3  37.3  29.4 100.0   0.0   0.0
+cross   gap2+mix    33.3  37.3  29.4 100.0   0.0   0.0
+cross   peaks       35.2  56.4  29.4 100.0   5.5   0.0
+cross   peaks+mix   35.2  56.4  29.4 100.0   5.5   0.0
+cross   cake         0.0   0.0 100.0   0.0   0.0   0.0
+cross   cake+mix     0.0   0.0 100.0   0.0   0.0   0.0
+cross   both         4.2   4.2  95.8  12.5   0.0   0.0
+cross   both+mix     4.2   4.2  95.8  12.5   0.0   0.0
+single  chords       0.0 100.0   0.0   0.0
+single  prefix      53.7  94.7   0.0  53.7
+single  gap2       100.0 100.0   0.0 100.0
+single  gap2+mix   100.0 100.0   0.0 100.0
+single  peaks       95.1  99.0   0.0  95.1
+single  peaks+mix  100.0 100.0   0.0 100.0
+single  cake       100.0 100.0   0.0 100.0
+single  cake+mix   100.0 100.0   0.0 100.0
+single  both       100.0 100.0   0.0 100.0
+single  both+mix   100.0 100.0   0.0 100.0
+matched chords       0.0   0.0   0.0   0.0
+matched prefix       1.6  55.5   0.0   1.6
+matched gap2        96.7  96.7   0.0  96.7
+matched gap2+mix   100.0 100.0   0.0 100.0
+matched peaks       17.0  64.3   0.0  17.0
+matched peaks+mix  100.0 100.0   0.0 100.0
+matched cake       100.0 100.0   0.0 100.0
+matched cake+mix   100.0 100.0   0.0 100.0
+matched both        97.7  97.7   0.0  97.7
+matched both+mix   100.0 100.0   0.0 100.0
+white   chords       0.0 100.0   0.0   0.0
+white   prefix       0.0   0.0 100.0   0.0
+white   gap2         0.0   0.0 100.0   0.0
+white   gap2+mix     0.0   0.0 100.0   0.0
+white   peaks        0.0   0.0 100.0   0.0
+white   peaks+mix    0.0   0.0 100.0   0.0
+white   cake         0.0   0.0 100.0   0.0
+white   cake+mix     0.0   0.0 100.0   0.0
+white   both         0.0   0.0 100.0   0.0
+white   both+mix     0.0   0.0 100.0   0.0
