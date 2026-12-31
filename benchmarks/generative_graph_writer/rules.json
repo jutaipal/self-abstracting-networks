@@ -1,0 +1,17 @@
+{
+  "policies": {
+    "san": {
+      "finite_share": 0.25506631136420055,
+      "tangent_share": 0.2606799245253508,
+      "finite_match": 0.14866646564249886,
+      "tangent": 0.008136602751867408
+    },
+    "permuted": {
+      "shared": 0.023246954648280225,
+      "offset_finite": 0.002460542065438474
+    }
+  },
+  "source": 200,
+  "development": 80,
+  "layer_cake_sha256": "df0f2f386feb9e3c3ac8de08d8b4c61ca22095b8433d068af51211a62e1731b1"
+}
