@@ -277,6 +277,7 @@ class Tier0Gatekeeper:
         groups_confirm: Optional[np.ndarray] = None,
         familiarity_mask_confirm: Optional[np.ndarray] = None,
         y_screen: Optional[np.ndarray] = None,
+        X_confirm: Optional[np.ndarray] = None,
     ) -> None:
         self.mission = mission
         self.y_confirm = np.asarray(y_confirm, dtype=np.float64).ravel()
@@ -285,6 +286,7 @@ class Tier0Gatekeeper:
             None if familiarity_mask_confirm is None else np.asarray(familiarity_mask_confirm, dtype=bool).ravel()
         )
         self.y_screen = None if y_screen is None else np.asarray(y_screen, dtype=np.float64).ravel()
+        self.X_confirm = None if X_confirm is None else np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
 
         self.cumulative_candidates_tested: int = 0
         self.round_counter: int = 0
@@ -377,6 +379,122 @@ class Tier0Gatekeeper:
                 worst_label = f"y_quartile={b}"
         return (0.0, "none") if worst_reg < -0.5 else (worst_reg, worst_label)
 
+    def _check_oos_tail_blowup(
+        self,
+        proposal: PillarProposal,
+        pred_confirm: np.ndarray,
+        X_confirm: Optional[np.ndarray],
+    ) -> Tuple[Optional[str], Optional[float]]:
+        """Domain-general, zero-extra-fit radial-stretch out-of-support tail-blowup guard.
+
+        Constructs deterministic out-of-support stress probes by stretching high-leverage and
+        extreme-prediction rows of `X_confirm` radially outward around coordinate-wise medians
+        by `mission.oos_stretch_factor` (respecting strictly positive/non-negative/binary column
+        domain boundaries). Linear, clipped, quadratic, logarithmic, and inverse-square laws
+        remain well below `max_oos_amplification`, whereas unclipped super-quadratic (cubic,
+        quartic), exponential, or pole blowups fail cleanly even if they beat MSE in-support.
+
+        Returns `(veto_reason_or_none, max_amplification_or_none)`.
+        """
+        if (
+            not self.mission.enable_oos_tail_guard
+            or proposal.predictor_fn is None
+            or X_confirm is None
+        ):
+            return None, None
+        Xc = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+        n_rows, d = Xc.shape
+        if n_rows < 8 or d == 0 or n_rows != len(pred_confirm):
+            return None, None
+
+        stretch = max(1.05, float(self.mission.oos_stretch_factor))
+        max_amp_limit = max(stretch + 0.5, float(self.mission.max_oos_amplification))
+
+        # Compute NaN-safe coordinate medians, scales, and domain bounds
+        with np.errstate(all="ignore"):
+            med = np.nanmedian(Xc, axis=0)
+            med = np.where(np.isfinite(med), med, 0.0)
+            X_clean = np.where(np.isfinite(Xc), Xc, med[None, :])
+            col_min = np.min(X_clean, axis=0)
+            col_max = np.max(X_clean, axis=0)
+            col_sd = np.std(X_clean, axis=0)
+
+        # Verify predictor_fn accepts X_confirm's schema on the median anchor before stress testing
+        def _eval_mean(X_in: np.ndarray) -> np.ndarray:
+            with np.errstate(all="ignore"):
+                out = proposal.predictor_fn(X_in)  # type: ignore[misc]
+            val = out.mean if (hasattr(out, "mean") and not callable(out.mean)) else out
+            return np.asarray(val, dtype=np.float64).ravel()
+
+        try:
+            anchor_pred = _eval_mean(med[None, :])
+            if anchor_pred.shape != (1,) or not np.isfinite(anchor_pred[0]):
+                # Try first clean row if median point itself hits an interior singularity
+                anchor_pred = _eval_mean(X_clean[:1])
+                if anchor_pred.shape != (1,):
+                    return None, None
+            f0 = float(anchor_pred[0]) if np.isfinite(anchor_pred[0]) else float(np.median(pred_confirm))
+        except Exception:
+            # Incompatible input schema (e.g. custom tuple/sequence pillar) -> clean no-op
+            return None, None
+
+        # Select deterministic high-leverage rows (top-16 radial L2) + top-16 extreme prediction rows
+        active_cols = col_sd > 1e-12
+        if not np.any(active_cols):
+            return None, None
+        Z = (X_clean[:, active_cols] - med[None, active_cols]) / col_sd[None, active_cols]
+        l2_sq = np.sum(Z ** 2, axis=1)
+        k_sub = min(16, n_rows)
+        idx_l2 = np.argsort(l2_sq)[-k_sub:]
+        pred_dev = np.abs(pred_confirm - f0)
+        idx_pred = np.argsort(pred_dev)[-k_sub:]
+        probe_idx = np.unique(np.concatenate([idx_l2, idx_pred]))
+
+        X_stress = med[None, :] + stretch * (X_clean[probe_idx] - med[None, :])
+
+        # Respect domain boundaries for binary/constant, strictly positive, non-negative, and non-positive columns
+        for j in range(d):
+            if col_sd[j] <= 1e-12:
+                X_stress[:, j] = med[j]
+                continue
+            uniq = np.unique(X_clean[:, j])
+            if uniq.size <= 2:
+                X_stress[:, j] = np.clip(X_stress[:, j], col_min[j], col_max[j])
+                continue
+            if col_min[j] > 0.0:
+                X_stress[:, j] = np.maximum(X_stress[:, j], 0.75 * col_min[j])
+            elif col_min[j] >= 0.0:
+                X_stress[:, j] = np.maximum(X_stress[:, j], 0.0)
+            if col_max[j] < 0.0:
+                X_stress[:, j] = np.minimum(X_stress[:, j], 0.75 * col_max[j])
+            elif col_max[j] <= 0.0:
+                X_stress[:, j] = np.minimum(X_stress[:, j], 0.0)
+
+        try:
+            y_stress = _eval_mean(X_stress)
+        except (FloatingPointError, ZeroDivisionError, OverflowError) as exc:
+            return f"oos_tail_blowup_veto(numeric_error={type(exc).__name__})", float("inf")
+        except Exception:
+            return None, None
+
+        if y_stress.shape != (len(probe_idx),):
+            return None, None
+        if not bool(np.all(np.isfinite(y_stress))):
+            return "oos_tail_blowup_veto(non_finite_oos_prediction)", float("inf")
+
+        ref_scale = max(
+            float(np.max(np.abs(pred_confirm - f0))),
+            float(np.std(self.y_confirm)),
+            1e-6,
+        )
+        max_amp = float(np.max(np.abs(y_stress - f0)) / ref_scale)
+        if max_amp > max_amp_limit:
+            return (
+                f"oos_tail_blowup_veto(amp={max_amp:.2f}x > {max_amp_limit:.2f}x at stretch={stretch:.2f}x)",
+                max_amp,
+            )
+        return None, max_amp
+
     def run_active_doubt_eviction(self, *, cycle_idx: int) -> Optional[Dict[str, Any]]:
         """Leave-one-out / prior-independent active-doubt audit against an anchored EKI champion.
 
@@ -440,6 +558,7 @@ class Tier0Gatekeeper:
         *,
         cycle_idx: int,
         require_beat_champion: bool = True,
+        X_confirm: Optional[np.ndarray] = None,
     ) -> CandidateEvaluation:
         """Independently score a Tier-2/Tier-3 proposal on untouched `val_confirm`."""
         self.round_counter += 1
@@ -574,6 +693,12 @@ class Tier0Gatekeeper:
                 f"tail_q99_veto(cand_q99={cand_q99:.4f} > {ref_q99 * (1.0 + float(self.mission.max_q99_degradation)):.4f})"
             )
 
+        # Gate 1d: Out-of-support extreme-tail blowup guard (zero extra fits; skips cleanly if X_confirm/predictor_fn absent)
+        X_cf_use = X_confirm if X_confirm is not None else self.X_confirm
+        oos_veto, oos_max_amp = self._check_oos_tail_blowup(proposal, pc, X_cf_use)
+        if oos_veto is not None:
+            rejection_reasons.append(oos_veto)
+
         # Gate 2: Hard-blocked Overfit / Memorization / Symmetry flags
         flags = list(overfit.get("flags", []))
         hard_hits = [fl for fl in flags if fl in self.mission.hard_block_flags]
@@ -602,6 +727,10 @@ class Tier0Gatekeeper:
         if worst_reg_vs_shadow is not None:
             prov_out["worst_subgroup_regret_vs_shadow"] = round(float(worst_reg_vs_shadow), 4)
             prov_out["worst_subgroup_label"] = worst_lbl_vs_shadow
+        if oos_max_amp is not None:
+            prov_out["oos_max_amplification"] = (
+                float("inf") if not math.isfinite(oos_max_amp) else round(float(oos_max_amp), 4)
+            )
 
         ev = CandidateEvaluation(
             proposal_name=proposal.name,

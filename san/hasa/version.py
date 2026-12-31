@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-HASA_VERSION: str = "0.5.1"
-HASA_VERSION_INFO: Tuple[int, int, int] = (0, 5, 1)
+HASA_VERSION: str = "1.0.0-rc1"
+HASA_VERSION_INFO: Tuple[int, int, int] = (1, 0, 0)
 
 HASA_CHANGELOG: Dict[str, str] = {
     "0.1.0": (
@@ -72,6 +72,16 @@ HASA_CHANGELOG: Dict[str, str] = {
         "test_locked NLL by -0.072 bits from 1.448 to 1.375b and restoring Cov90 from 0.873 to 0.900); "
         "(3) Added collinearity / universal-signal-theft guard (`orthogonalize_collinear_nuisance=True`, "
         "`max_collinearity_r2=0.75`, `collinearity_report_`) to `NuisanceFactorizedModel` (99/99 tests green)."
+    ),
+    "1.0.0-rc1": (
+        "Unified Release Candidate 1 consolidating `unified-self-abstractor-api` + `san-primitives-lens-compose` "
+        "(BUG-007..017: 2D spatial primitives, implicit laws, Log/Reciprocal lenses, multiclass session, robust "
+        "Huber/Winsorized screening, NaN-safe medians) + `h-asa-recursive-director` (H-ASA v0.5.1: StatePotentialASAWorker, "
+        "sibling-informed LTV proxy, collinearity-guarded NuisanceFactorizedModel) with zero-torch/zero-scipy "
+        "top-level imports. Added Tier-0 radial-stretch out-of-support extreme-tail blowup guard "
+        "(`enable_oos_tail_guard=True`, `oos_stretch_factor=2.5`, `max_oos_amplification=10.0`) catching unclipped "
+        "super-quadratic/exponential/pole blowups outside `val_confirm` while preserving linear, clipped, quadratic, "
+        "logarithmic, and inverse-square laws."
     ),
 }
 

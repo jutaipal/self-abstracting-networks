@@ -52,6 +52,10 @@ class MissionSpec:
     maintain_prior_independent_shadow: bool = True  # Track zero-EKI first-principles-only shadow control in parallel
     enable_active_doubt: bool = True                # Worst-subgroup regression veto vs. shadow + leave-one-out EKI eviction
     max_worst_group_regret_vs_shadow: float = 0.20  # Max relative subgroup MAE degradation vs. prior-independent shadow
+    # Out-of-support extreme-tail blowup guard (catches unclipped super-quadratic/exp/pole blowups outside val_confirm)
+    enable_oos_tail_guard: bool = True
+    oos_stretch_factor: float = 2.5
+    max_oos_amplification: float = 10.0
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -78,6 +82,9 @@ class MissionSpec:
             "maintain_prior_independent_shadow": bool(self.maintain_prior_independent_shadow),
             "enable_active_doubt": bool(self.enable_active_doubt),
             "max_worst_group_regret_vs_shadow": float(self.max_worst_group_regret_vs_shadow),
+            "enable_oos_tail_guard": bool(self.enable_oos_tail_guard),
+            "oos_stretch_factor": float(self.oos_stretch_factor),
+            "max_oos_amplification": float(self.max_oos_amplification),
             "metadata": dict(self.metadata),
         }
 

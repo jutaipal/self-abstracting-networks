@@ -59,7 +59,7 @@ from .version import HASA_VERSION
 
 def _pred_mean(out: Any) -> np.ndarray:
     """Extract a 1D float64 mean array from either a `Prediction` object or an ndarray."""
-    val = out.mean if hasattr(out, "mean") else out
+    val = out.mean if (hasattr(out, "mean") and not callable(out.mean)) else out
     return np.asarray(val, dtype=np.float64).ravel()
 
 
@@ -1142,6 +1142,7 @@ class HASAOrchestrator:
             groups_confirm=groups_confirm,
             familiarity_mask_confirm=familiarity_mask_confirm,
             y_screen=self.y_screen,
+            X_confirm=self.X_confirm,
         )
         self.auditor = StrategicMetaAuditor(mission)
 
