@@ -612,3 +612,93 @@ def test_feature_units_prevents_cross_unit_abs_diff_and_persists(tmp_path):
     sess.save(p)
     loaded = SANSession.load(p, X_train=X_tr, y_train=fn(X_tr), X_val=X_va, y_val=fn(X_va))
     assert loaded.feature_units == units
+
+
+def test_san_session_review_hardening_edge_cases():
+    """Verify all edge cases caught during independent BUG-001..004 reconciliation review:
+      1. d=40, order=1 pure even quadratic (no budget starvation of univariate nonlinear features),
+      2. d=60, order=2 pure |x0 - x1| (no m<=48 cap on chunked low-RAM abs_diff),
+      3. zero-config strategy=None pure |x0 - x1| (stall-triggered pairwise escalation),
+      4. binary Prediction.uncertainty.parameter_var populated + all-0 binary split safety + 10-seed binary null FWER 0/10,
+      5. dual 'knot'/'threshold' hinge_pos equivalence + validate_advice_safety rejection of bad params."""
+    from san.advisers import Advice, AdviceAction, validate_advice_safety
+    from san.session import SANSession, SessionBudget
+    from san.session.engine import eval_feature_spec, make_feature_spec
+
+    rng = np.random.default_rng(202699)
+
+    # 1. d=40, order=1 pure even quadratic: must NOT be starved by 24 linear slots!
+    X40 = rng.uniform(-2.0, 2.0, size=(800, 40))
+    y40 = -(X40[:, 0] ** 2 + X40[:, 1] ** 2) + rng.normal(0.0, 0.05, size=800)
+    s40 = SANSession(X40[:400], y40[:400], X40[400:], y40[400:], budget=SessionBudget(max_rounds=8), seed=42)
+    r1_kinds = {c.kind for c in s40._generate_autonomous_candidates()}
+    assert "square" in r1_kinds
+    s40.run()
+    fids40 = {sp.feature_id for sp in s40.active_features}
+    assert "square_0" in fids40 and "square_1" in fids40
+
+    # 2. d=60, order=2 pure abs_diff: must NOT be skipped by m <= 48 cap!
+    X60 = rng.uniform(-2.0, 2.0, size=(800, 60))
+    y60 = np.abs(X60[:, 0] - X60[:, 1]) + rng.normal(0.0, 0.05, size=800)
+    s60 = SANSession(
+        X60[:400], y60[:400], X60[400:], y60[400:],
+        strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=6), seed=42,
+    )
+    s60.run()
+    assert "abs_diff_0_1" in {sp.feature_id for sp in s60.active_features}
+
+    # 3. Zero-config (strategy=None, prior=None) pure abs_diff escalates on stall
+    X8 = rng.uniform(-2.0, 2.0, size=(700, 8))
+    y8 = np.abs(X8[:, 0] - X8[:, 1]) + rng.normal(0.0, 0.05, size=700)
+    s_zc = SANSession(X8[:350], y8[:350], X8[350:], y8[350:], prior=None, budget=SessionBudget(max_rounds=8), seed=42)
+    s_zc.run()
+    assert "abs_diff_0_1" in {sp.feature_id for sp in s_zc.active_features}
+
+    # 4. Binary epistemic parameter_var + degenerate all-0 binary split + 10-seed binary null FWER 0/10
+    Xb = rng.normal(size=(500, 8))
+    yb = (rng.random(500) < 1.0 / (1.0 + np.exp(-2.2 * Xb[:, 0]))).astype(np.float64)
+    sb = SANSession(Xb[:250], yb[:250], Xb[250:], yb[250:], budget=SessionBudget(max_rounds=4), seed=42)
+    sb.run()
+    pb = sb.predict(Xb[:20])
+    assert sb.task == "binary" and sb._is_binary_target is True
+    assert pb.uncertainty is not None and pb.uncertainty.parameter_var is not None
+    assert np.all(np.isfinite(pb.uncertainty.parameter_var)) and float(np.mean(pb.uncertainty.parameter_var)) > 0.0
+
+    # Degenerate all-0 binary split must still detect binary cleanly without crashing!
+    sb0 = SANSession(Xb[:100], np.zeros(100), Xb[100:200], np.zeros(100), budget=SessionBudget(max_rounds=2), seed=42)
+    assert sb0.task == "binary" and sb0._is_binary_target is True
+    sb0.step()
+
+    # 10-seed binary null FWER <= 5% (target 0/10)
+    bin_fp = 0
+    for sd in range(10):
+        rn = np.random.default_rng(9500 + sd)
+        Xn = rn.normal(size=(400, 8))
+        yn = rn.integers(0, 2, size=400).astype(np.float64)
+        sn = SANSession(
+            Xn[:240], yn[:240], Xn[240:], yn[240:],
+            strategy={"interaction_order": 2, "max_candidates": 48},
+            budget=SessionBudget(max_rounds=6), kraft_alpha=0.05, seed=sd,
+        )
+        sn.run()
+        if len(sn.active_features) > 0:
+            bin_fp += 1
+    assert bin_fp == 0, f"Binary null FWER={bin_fp}/10"
+
+    # 5. Dual 'knot' / 'threshold' equivalence on hinge_pos + strict safety validation
+    sp_k = make_feature_spec("hinge_pos", [0], params={"knot": -10.0})
+    sp_t = make_feature_spec("hinge_pos", [0], params={"threshold": -10.0})
+    assert sp_k.feature_id == sp_t.feature_id
+    assert float(eval_feature_spec(sp_k, np.array([[-5.0]]))[0]) == pytest.approx(5.0)
+    assert float(eval_feature_spec(sp_t, np.array([[-5.0]]))[0]) == pytest.approx(5.0)
+
+    for bad_p in ({"knot": "bad"}, {"threshold": "bad"}, {"knot": True}, {"threshold": False}):
+        ok_b, _ = validate_advice_safety(
+            Advice(
+                adviser_name="t", adviser_kind="algorithmic", category="invent_representation",
+                actions=[AdviceAction(action_type="propose_feature", params={"kind": "hinge_pos", "indices": [0], "params": bad_p})],
+            ),
+            n_features=6,
+        )
+        assert ok_b is False
+
