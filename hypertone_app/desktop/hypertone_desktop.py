@@ -331,6 +331,7 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
   <strong style="color:#e0be78;">&#127911; HYPERTONE DESKTOP</strong>
   <span>Audio Out: <select id="dtAudioDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:3px 7px;font-family:inherit;font-size:11px;"><option value="browser">Browser WebAudio (Default)</option></select></span>
   <span>Hardware MIDI: <select id="dtMidiDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:3px 7px;font-family:inherit;font-size:11px;"><option value="">None / On-Screen Keys</option></select></span>
+  <button type="button" id="dtRescanHw" style="background:#232920;color:#e0be78;border:1px solid #596152;border-radius:4px;padding:3px 7px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;">&#8635; RESCAN HW</button>
   <span id="dtHwStatus" style="margin-left:auto;color:#4ade80;">Local Token Guard Active</span>
 </div>
 <script>
@@ -344,87 +345,84 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
     opts.headers = hdrs;
     return _origFetch(input, opts);
   }};
-  (async function loadHw(){{
+  window.__HYPERTONE_NATIVE_AUDIO__ = false;
+  let _midiSeq = 0, _midiPoller = null, _oscSeq = 0, _oscPoller = null;
+  function startNativeMidiPoll() {{
+    if (_midiPoller) return;
+    _midiPoller = setInterval(async () => {{
+      try {{
+        const pr = await fetch("./api/midi_poll?since=" + _midiSeq);
+        if (!pr.ok) return;
+        const pj = await pr.json();
+        if (pj.seq > _midiSeq) _midiSeq = pj.seq;
+        (pj.events || []).forEach(ev => {{
+          if (window.__HYPERTONE_MIDI_IN__) window.__HYPERTONE_MIDI_IN__(ev.bytes, ev.port || "NativeMIDI");
+        }});
+      }} catch (_) {{}}
+    }}, 45);
+  }}
+  function startOscPoll(port) {{
+    if (_oscPoller || !port) return;
+    document.getElementById("dtHwStatus").textContent = `Token Guard + OSC UDP :${{port}} Live`;
+    _oscPoller = setInterval(async () => {{
+      try {{
+        const or = await fetch("./api/osc_poll?since=" + _oscSeq);
+        if (!or.ok) return;
+        const oj = await or.json();
+        if (oj.seq > _oscSeq) _oscSeq = oj.seq;
+        (oj.events || []).forEach(ev => {{
+          if (window.__HYPERTONE_OSC_IN__) window.__HYPERTONE_OSC_IN__(ev.addr, ev.args);
+        }});
+      }} catch (_) {{}}
+    }}, 50);
+  }}
+  async function loadHw() {{
     try {{
       const r = await fetch("./api/desktop_hw");
       if (!r.ok) return;
       const j = await r.json();
       const aSel = document.getElementById("dtAudioDev");
+      const prevA = aSel.value;
+      aSel.innerHTML = '<option value="browser">Browser WebAudio (Default)</option>';
       (j.audio_devices || []).forEach(d => {{
         const o = document.createElement("option");
         o.value = String(d.id);
         o.textContent = `${{d.name}}${{d.is_default ? ' ★' : ''}} (Native)`;
         aSel.appendChild(o);
       }});
-      aSel.addEventListener("change", async () => {{
-        const v = aSel.value;
-        await fetch("./api/desktop_hw", {{
-          method: "POST", headers: {{"Content-Type": "application/json"}},
-          body: JSON.stringify({{ audio_device: v === "browser" ? null : parseInt(v, 10), native_audio: v !== "browser" }}),
-        }});
-        document.getElementById("dtHwStatus").textContent = v === "browser" ? "Browser WebAudio" : "Native CoreAudio/WASAPI Active";
-      }});
+      if (Array.from(aSel.options).some(o => o.value === prevA)) aSel.value = prevA;
       const mSel = document.getElementById("dtMidiDev");
+      const prevM = mSel.value;
+      mSel.innerHTML = '<option value="">None / On-Screen Keys</option>';
       (j.midi_inputs || []).forEach(p => {{
         const o = document.createElement("option"); o.value = p; o.textContent = p; mSel.appendChild(o);
       }});
-      let _midiSeq = 0, _midiPoller = null;
-      function startNativeMidiPoll() {{
-        if (_midiPoller) return;
-        _midiPoller = setInterval(async () => {{
-          try {{
-            const pr = await fetch("./api/midi_poll?since=" + _midiSeq);
-            if (!pr.ok) return;
-            const pj = await pr.json();
-            if (pj.seq > _midiSeq) _midiSeq = pj.seq;
-            (pj.events || []).forEach(ev => {{
-              if (window.__HYPERTONE_MIDI_IN__) window.__HYPERTONE_MIDI_IN__(ev.bytes, ev.port || "NativeMIDI");
-            }});
-            if (j.osc_udp_port) {{
-        document.getElementById("dtHwStatus").textContent = `Token Guard + OSC UDP :${{j.osc_udp_port}} Live`;
-        let _oscSeq = 0;
-        setInterval(async () => {{
-          try {{
-            const or = await fetch("./api/osc_poll?since=" + _oscSeq);
-            if (!or.ok) return;
-            const oj = await or.json();
-            if (oj.seq > _oscSeq) _oscSeq = oj.seq;
-            (oj.events || []).forEach(ev => {{
-              if (window.__HYPERTONE_OSC_IN__) window.__HYPERTONE_OSC_IN__(ev.addr, ev.args);
-            }});
-          }} catch (_) {{}}
-        }}, 50);
-      }}
+      if (Array.from(mSel.options).some(o => o.value === prevM)) mSel.value = prevM;
+      if (j.osc_udp_port) startOscPoll(j.osc_udp_port);
     }} catch (_) {{}}
-        }}, 45);
-      }}
-      mSel.addEventListener("change", async () => {{
-        if (!mSel.value) return;
-        const mr = await fetch("./api/desktop_hw", {{
-          method: "POST", headers: {{"Content-Type": "application/json"}},
-          body: JSON.stringify({{ midi_port: mSel.value }}),
-        }});
-        const mj = await mr.json();
-        document.getElementById("dtHwStatus").textContent = mj.ok ? ("MIDI: " + mSel.value) : ("MIDI err: " + mj.error);
-        if (mj.ok) startNativeMidiPoll();
-      }});
-      if (j.osc_udp_port) {{
-        document.getElementById("dtHwStatus").textContent = `Token Guard + OSC UDP :${{j.osc_udp_port}} Live`;
-        let _oscSeq = 0;
-        setInterval(async () => {{
-          try {{
-            const or = await fetch("./api/osc_poll?since=" + _oscSeq);
-            if (!or.ok) return;
-            const oj = await or.json();
-            if (oj.seq > _oscSeq) _oscSeq = oj.seq;
-            (oj.events || []).forEach(ev => {{
-              if (window.__HYPERTONE_OSC_IN__) window.__HYPERTONE_OSC_IN__(ev.addr, ev.args);
-            }});
-          }} catch (_) {{}}
-        }}, 50);
-      }}
-    }} catch (_) {{}}
-  }})();
+  }}
+  document.getElementById("dtAudioDev").addEventListener("change", async e => {{
+    const v = e.target.value;
+    window.__HYPERTONE_NATIVE_AUDIO__ = (v !== "browser");
+    await fetch("./api/desktop_hw", {{
+      method: "POST", headers: {{"Content-Type": "application/json"}},
+      body: JSON.stringify({{ audio_device: v === "browser" ? null : parseInt(v, 10), native_audio: v !== "browser" }}),
+    }});
+    document.getElementById("dtHwStatus").textContent = v === "browser" ? "Browser WebAudio" : "Native CoreAudio/WASAPI Active (No Echo)";
+  }});
+  document.getElementById("dtMidiDev").addEventListener("change", async e => {{
+    const v = e.target.value;
+    if (!v) return;
+    const mr = await fetch("./api/desktop_hw", {{
+      method: "POST", headers: {{"Content-Type": "application/json"}},
+      body: JSON.stringify({{ midi_port: v }}),
+    }});
+    const mj = await mr.json();
+    document.getElementById("dtHwStatus").textContent = mj.ok ? ("CoreMIDI/WinMM: " + v) : ("MIDI err: " + mj.error);
+    if (mj.ok) startNativeMidiPoll();
+  }});
+  document.getElementById("dtRescanHw").addEventListener("click", loadHw);
+  loadHw();
 }})();
 </script>
 """

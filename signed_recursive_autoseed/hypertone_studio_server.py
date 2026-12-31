@@ -2097,12 +2097,15 @@ async function fetchAndQueuePhrase() {{
 
     const now = ctx.currentTime + 0.05;
     if (nextStart < now) nextStart = now;
-    const src = ctx.createBufferSource();
-    src.buffer = abuf;
-    src.connect(masterGain);
-    src.start(nextStart);
-    activeSrcs.push(src);
-    src.onended = () => {{ activeSrcs = activeSrcs.filter(x => x !== src); }};
+    // Skip duplicate WebAudio playback when Desktop Native CoreAudio/WASAPI DAC output is active!
+    if (!window.__HYPERTONE_NATIVE_AUDIO__) {{
+      const src = ctx.createBufferSource();
+      src.buffer = abuf;
+      src.connect(masterGain);
+      src.start(nextStart);
+      activeSrcs.push(src);
+      src.onended = () => {{ activeSrcs = activeSrcs.filter(x => x !== src); }};
+    }}
 
     // Advance exact gapless boundary by `phrase_sec` (leaving the 0.65s reverb tail to overlap smoothly!)
     nextStart += data.phrase_sec;
@@ -2456,15 +2459,19 @@ async function fireResponderReturn() {{
     lastAudioBuf = abuf; lastRevBuf = buildReversedBuffer(abuf);
     // Stop any lingering old return so new ping-pong bounce stays crisp
     activeSrcs.forEach(s => {{ try {{ s.stop(); }} catch(_) {{}} }}); activeSrcs = [];
-    const src = ctx.createBufferSource();
-    src.buffer = abuf;
-    src.connect(masterGain);
-    src.start(ctx.currentTime + 0.02);
-    activeSrcs.push(src);
-    src.onended = () => {{
-      activeSrcs = activeSrcs.filter(x => x !== src);
-      if (ST.responderMode) setSt(`🏓 YOUR TURN! Wall returned [${{data.chords.join(" → ")}}] — play your next shot!`);
-    }};
+    if (!window.__HYPERTONE_NATIVE_AUDIO__) {{
+      const src = ctx.createBufferSource();
+      src.buffer = abuf;
+      src.connect(masterGain);
+      src.start(ctx.currentTime + 0.02);
+      activeSrcs.push(src);
+      src.onended = () => {{
+        activeSrcs = activeSrcs.filter(x => x !== src);
+        if (ST.responderMode) setSt(`🏓 YOUR TURN! Wall returned [${{data.chords.join(" → ")}}] — play your next shot!`);
+      }};
+    }} else if (ST.responderMode) {{
+      setTimeout(() => setSt(`🏓 YOUR TURN! Native DAC returned [${{data.chords.join(" → ")}}] — play your next shot!`), Math.round(data.phrase_sec * 1000));
+    }}
     const m = data.metrics;
     document.getElementById("ch-out").textContent = "🏓 " + data.chords.join(" → ");
     document.getElementById("vu-d").textContent = m.d_eff.toFixed(2) + "D";
