@@ -469,10 +469,6 @@ class SANSession:
         self.budget = copy.deepcopy(budget) if budget is not None else SessionBudget()
         self.kraft_alpha = float(kraft_alpha)
         self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.75))
-        _uniq_y = np.unique(np.concatenate([self.y_train, self.y_val]))
-        self._is_binary_target: bool = bool(
-            len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
-        )
         self.feature_names: List[str] = (
             [str(nm) for nm in feature_names]
             if feature_names is not None
