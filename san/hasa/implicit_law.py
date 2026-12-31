@@ -178,7 +178,11 @@ class ImplicitInvariantDiscoverer:
                     n_rules=len(r_list),
                     equation_str=eq,
                 )
-                if best_for_j is None or (cand.val_confirm_r2 - 0.005 * cand.n_rules) > (best_for_j.val_confirm_r2 - 0.005 * best_for_j.n_rules):
+                def _inv_score(inv: DiscoveredInvariant) -> float:
+                    nl_pen = 0.002 if inv.target_expr != names[inv.target_col] else 0.0
+                    return inv.val_confirm_r2 - 0.005 * inv.n_rules - nl_pen
+
+                if best_for_j is None or _inv_score(cand) > _inv_score(best_for_j):
                     best_for_j = cand
 
             for c_idx, (expr_nm, ytr_j, yva_j, yte_j) in enumerate(charts):
@@ -227,7 +231,10 @@ class ImplicitInvariantDiscoverer:
             if best_for_j is not None:
                 found.append(best_for_j)
 
-        found.sort(key=lambda inv: (inv.val_confirm_r2 - 0.005 * inv.n_rules), reverse=True)
+        found.sort(
+            key=lambda inv: (inv.val_confirm_r2 - 0.005 * inv.n_rules - (0.002 if inv.target_expr != names[inv.target_col] else 0.0)),
+            reverse=True,
+        )
         return found[:top_k]
 
 
