@@ -1,0 +1,10 @@
+'ReasoningObstructions.f46_quadratic_shell_bias_linear_in_d' depends on axioms: [propext, Quot.sound]
+'ReasoningObstructions.f46_post_nonlinear_subtraction_destroys_signal' does not depend on any axioms
+'ReasoningObstructions.f46_raw_subtraction_exact_for_any_nonlinearity' depends on axioms: [propext, Quot.sound]
+'ReasoningObstructions.f34_pure_interaction_zero_marginal_positive_joint' does not depend on any axioms
+'ReasoningObstructions.f45_bulk_mse_hides_catastrophic_tail' depends on axioms: [propext, Quot.sound]
+'ReasoningObstructions.f06_carved_piecewise_beats_global_A_and_C' depends on axioms: [propext]
+'ReasoningObstructions.f44_single_outlier_shifts_mean_preserves_median' depends on axioms: [propext, Quot.sound]
+'ReasoningObstructions.f47_balanced_split_minimizes_worst_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

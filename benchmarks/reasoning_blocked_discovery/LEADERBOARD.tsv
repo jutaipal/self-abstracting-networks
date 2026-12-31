@@ -1,0 +1,13 @@
+challenge	arm	primary_metric	secondary_metric	safety_or_null
+Ch1_F46_d512	HASA_F46_RawShellSub	R2=0.8871	GraphAUROC=0.9960	NullFP=0/5
+Ch1_F46_d512	Naive_NonlinearFirst	R2=-0.0023	GraphAUROC=0.9823	-
+Ch1_F46_d512	Ablate_PostTransformDebias	R2=0.0662	GraphAUROC=0.9823	-
+Ch1_F46_d512	Baseline_MLP_Raw	R2=0.2588	-	-
+Ch2_FormalFog	HASA_F06_F34_F45_Full	RareRMSE=0.3978	q99=0.0688	Exact=100%|NullFP=0/5
+Ch2_FormalFog	GlobalA_F45_Blind	RareRMSE=3.6608	q99=4.8274	BulkR2=0.714
+Ch2_FormalFog	OFAT_Marginal_F34_Blind	RareRMSE=3.6608	q99=4.8274	MaxMargR2=0.0030
+Ch2_FormalFog	GlobalInteraction_F06_Blind	RareRMSE=3.2416	q99=4.2733	BulkRMSE=0.425
+Ch3A_F44_HeavyTail	HASA_F44_AutoHarden	D_RelErr=0.0314	ConsErr=1.44e-15	CleanTrigger=0%
+Ch3A_F44_HeavyTail	Naive_Gaussian_OLS	D_RelErr=0.3775	-	-
+Ch3B_F47_Bandwidth	HASA_F47_50_50_Boundary	IoU@80=0.9509	Bits/Q=0.976	p_hit=0.547
+Ch3B_F47_Bandwidth	Uniform_Random_Queries	IoU@80=0.8417	Bits/Q=0.317	p_hit=0.057
