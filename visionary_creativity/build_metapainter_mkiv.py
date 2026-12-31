@@ -320,6 +320,42 @@ def build_mk4_html() -> str:
   .preset-btn .ps {{ font-size: 8.3px; color: var(--dim); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
   .telemetry {{ margin-top: 7px; padding: 6px 8px; background: #131612; border: 1px solid #2b3128; border-radius: 4px; font-size: 9.3px; color: var(--silk); line-height: 1.48; }}
   select.evo-sel, input.sync-url {{ background: #131612; color: var(--ink); border: 1px solid #485043; border-radius: 4px; padding: 3px 6px; font-family: inherit; font-size: 9.5px; font-weight: 700; }}
+
+  /* Phone-First 4-Tab Mobile Console (live canvas stays visible above tabs!) */
+  .mp-mob-dock {{ display: none; }}
+  @media (max-width: 860px) {{
+    body {{ padding: calc(6px + env(safe-area-inset-top)) 6px calc(72px + env(safe-area-inset-bottom)) !important; }}
+    .wood-cheek {{ display: none; }}
+    .cabinet {{ grid-template-columns: minmax(0, 1fr); border-radius: 6px; }}
+    .chassis {{ padding: 8px; }}
+    .top-bar {{ gap: 6px; padding-bottom: 6px; margin-bottom: 7px; }}
+    .brass-plate {{ padding: 5px 9px; }}
+    .brass-plate h1 {{ font-size: 13.5px; }}
+    .vu {{ width: 96px; height: 52px; }}
+    .canvas-wrap {{ max-width: 340px; margin: 0 auto; }}
+    .canvas-hint, #attribBox {{ display: none; }}
+    .steer-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    .presets-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    input[type="range"].arp {{ height: 10px; }}
+    input[type="range"].arp::-webkit-slider-thumb {{ width: 18px; height: 24px; }}
+    .btn, .op-btn, .pill-btn {{ min-height: 34px; font-size: 10.5px; }}
+    .mp-mob-dock {{
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      background: #141813; border-top: 2px solid #485042; gap: 5px;
+      font-family: "Courier New", monospace;
+    }}
+    .mp-tab-btn {{
+      background: #1e231c; color: #b6b09f; border: 1px solid #353d31; border-radius: 6px;
+      padding: 8px 4px; font-family: inherit; font-size: 10px; font-weight: 900; cursor: pointer;
+    }}
+    .mp-tab-btn.active {{ background: #9b7a38; border-color: #e7ca88; color: #14120d; }}
+    body.mp-tab-1 .rack > .module:not(:nth-child(1)) {{ display: none; }}
+    body.mp-tab-2 .rack > .module:not(:nth-child(2)) {{ display: none; }}
+    body.mp-tab-3 .rack > .module:not(:nth-child(3)) {{ display: none; }}
+    body.mp-tab-4 .rack > .module:not(:nth-child(4)) {{ display: none; }}
+  }}
 </style>
 </head>
 <body>
@@ -472,6 +508,23 @@ def build_mk4_html() -> str:
   </div>
   <div class="wood-cheek"></div>
 </div>
+<div class="mp-mob-dock" id="mpMobDock">
+  <button type="button" class="mp-tab-btn active" data-mp-tab="1">WORLDS</button>
+  <button type="button" class="mp-tab-btn" data-mp-tab="2">&Sigma;&minus;1 &amp; OPS</button>
+  <button type="button" class="mp-tab-btn" data-mp-tab="3">EVOLVE</button>
+  <button type="button" class="mp-tab-btn" data-mp-tab="4">PATCHES</button>
+</div>
+<script>
+(function initMetaPainterMobileTabs() {{
+  document.body.classList.add("mp-tab-1");
+  const btns = document.querySelectorAll(".mp-tab-btn");
+  btns.forEach(b => b.addEventListener("click", () => {{
+    document.body.classList.remove("mp-tab-1", "mp-tab-2", "mp-tab-3", "mp-tab-4");
+    document.body.classList.add("mp-tab-" + b.dataset.mpTab);
+    btns.forEach(x => x.classList.toggle("active", x === b));
+  }}));
+}})();
+</script>
 
 <script>
 function bootMetapainterMK4() {{
