@@ -19,6 +19,9 @@ Layers:
                     Tier 1 reasoning_helper router, Tier 2A/2B/2C/2D specialists + Parallel EKI,
                     Tier 3 Crystal <-> Fluid consolidation).
 
+  - `san.fhs`     : Opt-in Functional Hypersphere Subtraction (function-space noise subtraction,
+                    anisotropic gradient/Hessian operators, graph reconstruction, recursive Meta-FHS).
+
 Specialists are imported lazily so `import san` stays lightweight and zero-torch.
 """
 from __future__ import annotations
@@ -30,7 +33,7 @@ from . import core, guards
 from .core import SAN_CONTRACT_VERSION
 
 __version__ = "1.0.0-rc1"
-_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "hasa", "itsa", "session", "visionary"}
+_LAZY_SUBMODULES = {"advisers", "asa", "autoseed", "eval", "fhs", "hasa", "itsa", "session", "visionary"}
 
 
 def __getattr__(name: str) -> Any:
@@ -47,6 +50,7 @@ __all__ = [
     "autoseed",
     "core",
     "eval",
+    "fhs",
     "guards",
     "hasa",
     "itsa",
