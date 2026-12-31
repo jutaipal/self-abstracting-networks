@@ -503,3 +503,17 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - Generated and visually audited 6 non-geometric, organic painterly 512×512 SD-Turbo Neural Worlds (`W1 Bioluminescent Flora`, `W2 Morandi Chiaroscuro`, `W3 Turner Tempest Sea`, `W4 Sumi-e Ink Crane`, `W5 Nordic Silver Fjord`, `W6 Amber Cloud Coast`) mapped 1-to-1 onto our 6 unsupervised graph communities (`G1`–`G6`), each paired with a precomputed `16×16` Novozhilov `pocket_cost_map` and dominant oil-pigment palette.
   - **3-Way Live Medium Switch:** `NEURAL × BRUSH` (default: real-time multi-world cross-synthesis + tapered multi-bristle impasto/ink `B · NEST` strokes placed inside low-$C_{\text{fb}}$ structural pockets), `PAINTERLY PURE` (100% procedural non-geometric atmospheric washes, mountain/coastal ridges, botanical stems & water reflections), and `NEURAL PURE`.
   - Includes Chrome-safe responsive layout (`min-width: 0`), toggleable `⏏ TOTAL STOCK` ↔ `⏏ EXIT TOTAL STOCK`, Module III `EVOLVE DIRECTOR` continuous drift dials + `Auto-Orbit W1→W6`, and live multi-bristle artist brush agency with CORS-clean PNG export.
+
+
+---
+
+## Stage 33 — `METAPAINTER MK.III`: 60 FPS WebGL2 Ping-Pong Morphogenesis & Fluid-Sculpture Optics + Live Local RTX 3060 `SD-Turbo` Server
+
+- **Critique addressed:** Eliminated static pre-rendered PNG overlays and stock-photo alpha blending (`MK.II`) as well as geometric Bauhaus primitives (`MK.I`). Every single pixel in `METAPAINTER MK.III` (`94 KB` standalone HTML) is synthesized live from scratch.
+- **Engine 1 — Browser 60 FPS WebGL2 Physical Synthesizer (`visionary_creativity/build_metapainter_mkiii.py` -> `results/stage33_metapainter_mkiii/metapainter_mkiii_instrument.html`):**
+  - **Layer A (`A · HOST`):** Multi-scale two-stage curl-warped fluid sculptural heightfield steered continuously by `G1`–`G6`, `VISIONARY R`, `SUBTRACT ↔ 3D RELIEF PEAK`, and `HAND-MADE!`.
+  - **Layer B (`B · NEST`):** Floating-point `RGBA16F` WebGL2 ping-pong **Gray-Scott Reaction–Diffusion** (`CORAL` / `VEINS` / `CELLS` / `SILK` chemistries) with automatic `Float32` CPU fallback (preventing 8-bit quantization freeze), curl-warped through Host flow and gated into Novozhilov low-$C_{\text{fb}}$ structural pockets.
+  - **Unified Optics + Live Catalyst Brush:** Single directional atelier lamp, 3D finite-difference normals, Fresnel sheen, filmic contrast/chroma, interactive canvas catalyst brushing at 60 FPS, Chrome-safe `min-width: 0` grid, toggleable `⏏ TOTAL STOCK` ↔ `⏏ EXIT TOTAL STOCK`, Module III `EVOLVE DIRECTOR`, and live 3-Level Dual Autoseed Codec VU meters.
+- **Engine 2 — Optional Live Local RTX 3060 `SD-Turbo` Server (`visionary_creativity/metapainter_neural_server.py`):**
+  - Zero-dependency stdlib `ThreadingHTTPServer` (`POST http://127.0.0.1:8765/synthesize`, CORS `*`) wiring the exact MK.III fader vector into continuous `G1`–`G6` CLIP interpolation + Stage 29 **Norm-Preserving Anti-Stock Spherical Extrapolation & 4-Step Unified-Medium Latent Context-Split IAD** (`656–989 ms` per fresh `512×512` painting on RTX 3060).
+- **Visual Audits Completed:** Visually audited both `stage33_metapainter_mkiii_6worlds.png` (fixing early 8-bit RD quantization, tin-foil over-bump, and lifted tone-curve before final sign-off) and `stage33_live_sdturbo_3samples.png` (removing `"gallery"`/`"abstract artwork"` framing priors).
