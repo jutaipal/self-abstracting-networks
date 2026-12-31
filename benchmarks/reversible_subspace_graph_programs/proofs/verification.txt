@@ -1,0 +1,11 @@
+'ReversibleSubspaceAndGraphPrograms.reversible_archive_exact' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.masked_le_prefix' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.unused_block_causes_strict_prefix_overcount' depends on axioms: [propext,
+ Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.equal_dim_zero_internal_gap' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.hadamard_2x2_preserves_gram' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.hadamard_mix_dilutes_block_concentration' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.rare_span_insufficient_without_queries' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.small_frontier_cpu_wins' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.distractor_branching_drag' depends on axioms: [propext, Quot.sound]
+'ReversibleSubspaceAndGraphPrograms.subroutine_depth_compression_witness' does not depend on any axioms
