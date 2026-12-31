@@ -25,6 +25,7 @@ import importlib.util
 import io
 import json
 import os
+import secrets
 import socket
 import sys
 import threading
@@ -174,51 +175,62 @@ class DesktopHardwareBridge:
         }
 
 
-def _inject_desktop_toolbar(studio_html: str) -> bytes:
-    """Adds a sleek native Desktop Audio/MIDI device bar cleanly into the existing HYPERTONE STUDIO UI."""
-    bar = """
-<div id="desktopHwBar" style="max-width:1380px;margin:0 auto 8px;padding:6px 12px;background:#151914;border:1px solid #3c4438;border-radius:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'Courier New',monospace;font-size:11px;color:#d6d0be;">
+def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
+    """Adds a sleek native Desktop Audio/MIDI device bar + per-session CSRF token injection."""
+    bar = f"""
+<div id="desktopHwBar" style="max-width:1380px;margin:0 auto 8px;padding:7px 12px;background:linear-gradient(180deg,#1c211a,#131712);border:1px solid #485042;border-radius:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'Courier New',monospace;font-size:11px;color:#d6d0be;">
   <strong style="color:#e0be78;">&#127911; HYPERTONE DESKTOP</strong>
-  <span>Audio Out: <select id="dtAudioDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:2px 6px;font-family:inherit;font-size:11px;"><option value="browser">Browser WebAudio (Default)</option></select></span>
-  <span>Hardware MIDI: <select id="dtMidiDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:2px 6px;font-family:inherit;font-size:11px;"><option value="">None / On-Screen Keys</option></select></span>
-  <span id="dtHwStatus" style="margin-left:auto;color:#4ade80;">Native Bridge Ready</span>
+  <span>Audio Out: <select id="dtAudioDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:3px 7px;font-family:inherit;font-size:11px;"><option value="browser">Browser WebAudio (Default)</option></select></span>
+  <span>Hardware MIDI: <select id="dtMidiDev" style="background:#0f120e;color:#ebe6d8;border:1px solid #485043;border-radius:4px;padding:3px 7px;font-family:inherit;font-size:11px;"><option value="">None / On-Screen Keys</option></select></span>
+  <span id="dtHwStatus" style="margin-left:auto;color:#4ade80;">Local Token Guard Active</span>
 </div>
 <script>
-(async function initDesktopHwBar(){
-  try {
-    const r = await fetch("./api/desktop_hw");
-    if (!r.ok) return;
-    const j = await r.json();
-    const aSel = document.getElementById("dtAudioDev");
-    (j.audio_devices || []).forEach(d => {
-      const o = document.createElement("option");
-      o.value = String(d.id);
-      o.textContent = `${d.name}${d.is_default ? ' ★' : ''} (Native)`;
-      aSel.appendChild(o);
-    });
-    aSel.addEventListener("change", async () => {
-      const v = aSel.value;
-      await fetch("./api/desktop_hw", {
-        method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ audio_device: v === "browser" ? null : parseInt(v, 10), native_audio: v !== "browser" }),
-      });
-      document.getElementById("dtHwStatus").textContent = v === "browser" ? "Browser WebAudio" : "Native CoreAudio/WASAPI Active";
-    });
-    const mSel = document.getElementById("dtMidiDev");
-    (j.midi_inputs || []).forEach(p => {
-      const o = document.createElement("option"); o.value = p; o.textContent = p; mSel.appendChild(o);
-    });
-    mSel.addEventListener("change", async () => {
-      if (!mSel.value) return;
-      const mr = await fetch("./api/desktop_hw", {
-        method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ midi_port: mSel.value }),
-      });
-      const mj = await mr.json();
-      document.getElementById("dtHwStatus").textContent = mj.ok ? ("MIDI: " + mSel.value) : ("MIDI err: " + mj.error);
-    });
-  } catch (_) {}
-})();
+(function initDesktopHardenedBridge(){{
+  const TOKEN = {json.dumps(api_token)};
+  const _origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {{
+    const opts = Object.assign({{}}, init || {{}});
+    const hdrs = new Headers(opts.headers || {{}});
+    hdrs.set("X-Hypertone-Token", TOKEN);
+    opts.headers = hdrs;
+    return _origFetch(input, opts);
+  }};
+  (async function loadHw(){{
+    try {{
+      const r = await fetch("./api/desktop_hw");
+      if (!r.ok) return;
+      const j = await r.json();
+      const aSel = document.getElementById("dtAudioDev");
+      (j.audio_devices || []).forEach(d => {{
+        const o = document.createElement("option");
+        o.value = String(d.id);
+        o.textContent = `${{d.name}}${{d.is_default ? ' ★' : ''}} (Native)`;
+        aSel.appendChild(o);
+      }});
+      aSel.addEventListener("change", async () => {{
+        const v = aSel.value;
+        await fetch("./api/desktop_hw", {{
+          method: "POST", headers: {{"Content-Type": "application/json"}},
+          body: JSON.stringify({{ audio_device: v === "browser" ? null : parseInt(v, 10), native_audio: v !== "browser" }}),
+        }});
+        document.getElementById("dtHwStatus").textContent = v === "browser" ? "Browser WebAudio" : "Native CoreAudio/WASAPI Active";
+      }});
+      const mSel = document.getElementById("dtMidiDev");
+      (j.midi_inputs || []).forEach(p => {{
+        const o = document.createElement("option"); o.value = p; o.textContent = p; mSel.appendChild(o);
+      }});
+      mSel.addEventListener("change", async () => {{
+        if (!mSel.value) return;
+        const mr = await fetch("./api/desktop_hw", {{
+          method: "POST", headers: {{"Content-Type": "application/json"}},
+          body: JSON.stringify({{ midi_port: mSel.value }}),
+        }});
+        const mj = await mr.json();
+        document.getElementById("dtHwStatus").textContent = mj.ok ? ("MIDI: " + mSel.value) : ("MIDI err: " + mj.error);
+      }});
+    }} catch (_) {{}}
+  }})();
+}})();
 </script>
 """
     if "<body>" in studio_html:
@@ -226,15 +238,22 @@ def _inject_desktop_toolbar(studio_html: str) -> bytes:
     return (bar + studio_html).encode("utf-8")
 
 
-def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes):
+def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes, api_token: str):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
             pass
 
         def _cors(self):
-            self.send_header("Access-Control-Allow-Origin", "*")
+            origin = self.headers.get("Origin", "")
+            if origin.startswith(("http://127.0.0.1:", "http://localhost:")):
+                self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Hypertone-Token")
+            self.send_header("X-Content-Type-Options", "nosniff")
+
+        def _check_token(self) -> bool:
+            tok = self.headers.get("X-Hypertone-Token", "")
+            return bool(tok and secrets.compare_digest(tok, api_token))
 
         def _json(self, obj: Dict[str, Any], code: int = 200):
             out = json.dumps(obj).encode("utf-8")
@@ -271,6 +290,9 @@ def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes):
 
         def do_POST(self):
             path = self.path.split("?", 1)[0]
+            if not self._check_token():
+                self._json({"ok": False, "error": "Missing or invalid X-Hypertone-Token"}, 403)
+                return
             n = int(self.headers.get("Content-Length", "0"))
             body = self.rfile.read(n) if n > 0 else b"{}"
             try:
@@ -328,11 +350,12 @@ def main():
     args = ap.parse_args()
 
     port = _find_free_port(args.port) if not args.headless else args.port
+    api_token = secrets.token_urlsafe(24)
     engine = HSS.HypertoneStudioEngine()
     bridge = DesktopHardwareBridge(engine)
-    html_bytes = _inject_desktop_toolbar(HSS.build_studio_html(engine))
+    html_bytes = _inject_desktop_toolbar(HSS.build_studio_html(engine), api_token)
 
-    srv = ThreadingHTTPServer((args.host, port), make_desktop_handler(bridge, html_bytes))
+    srv = ThreadingHTTPServer((args.host, port), make_desktop_handler(bridge, html_bytes, api_token))
     url = f"http://{args.host}:{port}/"
     print(f"=== HYPERTONE DESKTOP READY ON {url} ===", flush=True)
 
