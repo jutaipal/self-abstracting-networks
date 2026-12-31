@@ -472,3 +472,13 @@
 
 - **Resulting commits (Model: Gemini (High reasoning)):**
   - `h-asa-recursive-director`: `325e14e` (Reconciled & hardened `SANSession` `BUG-001..004` across `hasa-v0.5.0` (`2ae6d79`) and `fix/san-session-bugs-001-003` (`58dcca3`), resolving all review findings: partial-correlation univariate screening + MARS linear-first hinge hierarchy fixing tail-knot bias on `g4_unified_planets_to_galaxies` [ID RMSE `0.1342 -> 0.1261`, 2-rule knee `0.5978*log10_gbar + 0.3919*max(0, log10_gbar+9.646)`]; balanced candidate slot allocation fixing `order=1, d>=24` starvation; un-capped chunked low-RAM `abs_diff` with `feature_units` guard; backtracking Newton-Raphson logistic readout + binary Laplace `parameter_var` + all-0/all-1 binary split safety + `_is_binary_target` property; dual `"knot"`/`"threshold"` `hinge_pos` support + strict `validate_advice_safety`; added `test_san_session_review_hardening_edge_cases`; verified 117/117 pytest tests + `test_bit_for_bit_default_invariance` green.)
+
+38. 
+> can you look at the new developments? check if the bugs are fixed and see the new stuff
+
+39. 
+> can you please merge and see if we need to edit main
+
+- **Resulting commits (Model: Gemini (Medium/High reasoning)):**
+  - : , , ,  (Merged  [  +    hardening] and  [ Log Lens / 1-step composition / periodic primitives /  /  /  +  Wave-3 graph-walk primitives & opt-in MDL prune/swap] into , preserving Riemannian $\Sigma^{-1}hBcconjugate  and ; verified zero-torch/zero-scipy  [ exports] and  pytest tests green [ affected/session/graph/pioneer/hasa/unified +  remaining tests].)
+  - :  (Minimal  index update for , , , and ; kept  package code off  pending independent review.)
