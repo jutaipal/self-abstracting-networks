@@ -23,6 +23,7 @@ Implements the complete **H-ASA (Hierarchical Adversarial Self-Abstractor)** sta
 """
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
@@ -62,6 +63,70 @@ def _pred_mean(out: Any) -> np.ndarray:
     return np.asarray(val, dtype=np.float64).ravel()
 
 
+def _fit_missing_pillar_heteroscedastic_sigma(
+    y_screen: np.ndarray,
+    mu_k_screen: np.ndarray,
+    mu_bar_screen: np.ndarray,
+    epist_std_screen: np.ndarray,
+    sib_sig_screen: Optional[np.ndarray] = None,
+    *,
+    ridge_alpha: float = 50.0,
+) -> Tuple[np.ndarray, Callable[[np.ndarray, np.ndarray, np.ndarray, Optional[np.ndarray]], np.ndarray]]:
+    """Fit a compact, strictly sign-symmetric heteroscedastic variance proxy on `val_screen`
+    for a pillar lacking an explicit `sigma_fn`.
+
+    Uses `[1, |mu_k|, |mu_bar|, epist_std]` (plus `log(sib_sig)` when sigma-equipped sibling
+    pillars exist — inheriting their rich input-conditioned heteroscedasticity while scaling to
+    pillar `k`'s own `val_screen` residuals!). Strictly invariant under `(mu -> -mu)` so exact
+    state-potential symmetry is preserved, and prevents flat homoscedastic fallbacks from
+    diluting sharp sibling uncertainties.
+    """
+    y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
+    mk = np.asarray(mu_k_screen, dtype=np.float64).ravel()
+    mb = np.asarray(mu_bar_screen, dtype=np.float64).ravel()
+    ep = np.asarray(epist_std_screen, dtype=np.float64).ravel()
+    use_sib = sib_sig_screen is not None
+
+    sq_err = (y_sc - mk) ** 2
+    base_var = max(float(np.mean(sq_err)), 1e-6)
+    floor_v = max(0.05 * base_var, 1e-8)
+    ceil_v = max(25.0 * base_var, 1.0)
+
+    def _raw_feats(a: np.ndarray, b: np.ndarray, c: np.ndarray, s: Optional[np.ndarray]) -> np.ndarray:
+        cols = [np.abs(a), np.abs(b), np.abs(c)]
+        if use_sib and s is not None:
+            cols.append(np.log(np.maximum(np.asarray(s, dtype=np.float64).ravel(), 1e-4)))
+        return np.column_stack(cols)
+
+    F_sc = _raw_feats(mk, mb, ep, sib_sig_screen)
+    f_mu = np.mean(F_sc, axis=0)
+    f_sd = np.maximum(np.std(F_sc, axis=0), 1e-6)
+
+    def _design(a: np.ndarray, b: np.ndarray, c: np.ndarray, s: Optional[np.ndarray]) -> np.ndarray:
+        Z = np.clip((_raw_feats(a, b, c, s) - f_mu[None, :]) / f_sd[None, :], -5.0, 5.0)
+        return np.column_stack([np.ones(len(Z), dtype=np.float64), Z])
+
+    Phi = _design(mk, mb, ep, sib_sig_screen)
+    target = np.log(np.maximum(sq_err, 0.05 * base_var))
+    reg = float(ridge_alpha) * np.eye(Phi.shape[1], dtype=np.float64)
+    reg[0, 0] = 0.0
+    try:
+        w = np.linalg.solve(Phi.T @ Phi + reg, Phi.T @ target)
+    except np.linalg.LinAlgError:
+        w = np.zeros(Phi.shape[1], dtype=np.float64)
+        w[0] = math.log(base_var)
+
+    lo_lv, hi_lv = math.log(floor_v), math.log(ceil_v)
+    raw_v_sc = np.exp(np.clip(Phi @ w, lo_lv, hi_lv))
+    scale_v = float(np.clip(float(np.mean(sq_err / np.maximum(raw_v_sc, 1e-8))), 0.25, 4.0))
+
+    def _var_fn(a: np.ndarray, b: np.ndarray, c: np.ndarray, s: Optional[np.ndarray]) -> np.ndarray:
+        lv = np.clip(_design(a, b, c, s) @ w, lo_lv, hi_lv)
+        return np.maximum(scale_v * np.exp(lv), floor_v)
+
+    return _var_fn(mk, mb, ep, sib_sig_screen), _var_fn
+
+
 def law_of_total_variance_sigma(
     y_screen: np.ndarray,
     preds_screen: Sequence[np.ndarray],
@@ -82,9 +147,13 @@ def law_of_total_variance_sigma(
         sigma_raw^2(x) = sum_k w_tilde_k * sigma_k^2(x)
                        + sum_k w_tilde_k * (mu_k(x) - mu_bar(x))^2
     where `w_tilde_k = |w_k| / sum_j |w_j|` (identical to `w_k` for convex simplex weights) and
-    `mu_bar(x) = sum_k w_tilde_k * mu_k(x)`. Any pillar lacking an explicit `sigma_k` receives its
-    honest `val_screen` homoscedastic residual variance fallback `MSE(y_screen, mu_k_screen)`
-    rather than collapsing aleatoric uncertainty to zero. A single Gaussian NLL-optimal scalar
+    `mu_bar(x) = sum_k w_tilde_k * mu_k(x)`.
+
+    Any pillar lacking an explicit `sigma_k` receives a sign-symmetric heteroscedastic variance
+    proxy fit strictly on `val_screen` from `[1, |mu_k|, |mu_bar|, epist_std]` (plus sibling
+    heteroscedastic `log(sib_sig)` when sigma-equipped siblings exist, falling back to screen MSE
+    only if `len(y_screen) < 16`), preventing constant homoscedastic fallbacks from diluting sharp
+    heteroscedastic uncertainties of sibling pillars! A single Gaussian NLL-optimal scalar
     multiplier `c_cal` is fit strictly on `val_screen`.
 
     Returns `(sigma_screen, sigma_confirm, sigma_fn_or_none, c_cal)`.
@@ -92,6 +161,7 @@ def law_of_total_variance_sigma(
     y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
     Ps = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_screen])
     Pc = np.column_stack([np.asarray(p, dtype=np.float64).ravel() for p in preds_confirm])
+    ens_sc = np.asarray(pred_ens_screen, dtype=np.float64).ravel()
     K = Ps.shape[1]
 
     w_arr = np.asarray(weights, dtype=np.float64).ravel()
@@ -106,37 +176,63 @@ def law_of_total_variance_sigma(
         s_abs = float(np.sum(w_abs))
         w_tilde = (w_abs / s_abs) if s_abs > 1e-12 else np.full(K, 1.0 / max(K, 1), dtype=np.float64)
 
-    # Resolve per-pillar aleatoric variances with screen-MSE fallback whenever sigma_k is None
-    fallback_vars = np.zeros(K, dtype=np.float64)
-    Vs = np.zeros_like(Ps)
-    Vc = np.zeros_like(Pc)
-    for k in range(K):
-        fb_v = max(float(np.mean((y_sc - Ps[:, k]) ** 2)), 1e-6)
-        fallback_vars[k] = fb_v
-        sk_s = sigmas_screen[k]
-        sk_c = sigmas_confirm[k]
-        if sk_s is not None and sk_c is not None:
-            Vs[:, k] = np.maximum(np.asarray(sk_s, dtype=np.float64).ravel() ** 2, 1e-8)
-            Vc[:, k] = np.maximum(np.asarray(sk_c, dtype=np.float64).ravel() ** 2, 1e-8)
-        else:
-            Vs[:, k] = fb_v
-            Vc[:, k] = fb_v
-
     mu_bar_sc = Ps @ w_tilde
     mu_bar_cf = Pc @ w_tilde
-    aleat_sc = Vs @ w_tilde
-    aleat_cf = Vc @ w_tilde
     epist_sc = ((Ps - mu_bar_sc[:, None]) ** 2) @ w_tilde
     epist_cf = ((Pc - mu_bar_cf[:, None]) ** 2) @ w_tilde
+    ep_std_sc = np.sqrt(np.maximum(epist_sc, 1e-8))
+    ep_std_cf = np.sqrt(np.maximum(epist_cf, 1e-8))
 
-    ens_resid_std = float(np.std(y_sc - np.asarray(pred_ens_screen, dtype=np.float64).ravel()))
+    # First pass: populate sigma-equipped pillars and compute weighted sibling RMS sigma
+    has_sig = [bool(sigmas_screen[k] is not None and sigmas_confirm[k] is not None) for k in range(K)]
+    Vs = np.zeros_like(Ps)
+    Vc = np.zeros_like(Pc)
+    fallback_vars = np.zeros(K, dtype=np.float64)
+    for k in range(K):
+        fallback_vars[k] = max(float(np.mean((y_sc - Ps[:, k]) ** 2)), 1e-6)
+        if has_sig[k]:
+            Vs[:, k] = np.maximum(np.asarray(sigmas_screen[k], dtype=np.float64).ravel() ** 2, 1e-8)
+            Vc[:, k] = np.maximum(np.asarray(sigmas_confirm[k], dtype=np.float64).ravel() ** 2, 1e-8)
+
+    sib_idx = [k for k in range(K) if has_sig[k]]
+    sib_w = np.zeros(K, dtype=np.float64)
+    sib_sig_sc: Optional[np.ndarray] = None
+    sib_sig_cf: Optional[np.ndarray] = None
+    if sib_idx:
+        w_s_raw = np.array([w_tilde[k] for k in sib_idx], dtype=np.float64)
+        w_s_sum = float(np.sum(w_s_raw))
+        w_s_norm = (w_s_raw / w_s_sum) if w_s_sum > 1e-12 else np.full(len(sib_idx), 1.0 / len(sib_idx))
+        for j_i, k in enumerate(sib_idx):
+            sib_w[k] = w_s_norm[j_i]
+        sib_sig_sc = np.sqrt(np.maximum(Vs @ sib_w, 1e-8))
+        sib_sig_cf = np.sqrt(np.maximum(Vc @ sib_w, 1e-8))
+
+    # Second pass: fit sign-symmetric heteroscedastic proxy for pillars missing sigma_fn
+    proxy_var_fns: List[Optional[Callable[[np.ndarray, np.ndarray, np.ndarray, Optional[np.ndarray]], np.ndarray]]] = [None] * K
+    for k in range(K):
+        if has_sig[k]:
+            continue
+        if len(y_sc) >= 16:
+            v_sc_k, v_fn_k = _fit_missing_pillar_heteroscedastic_sigma(
+                y_sc, Ps[:, k], mu_bar_sc, ep_std_sc, sib_sig_sc
+            )
+            proxy_var_fns[k] = v_fn_k
+            Vs[:, k] = v_sc_k
+            Vc[:, k] = v_fn_k(Pc[:, k], mu_bar_cf, ep_std_cf, sib_sig_cf)
+        else:
+            Vs[:, k] = fallback_vars[k]
+            Vc[:, k] = fallback_vars[k]
+
+    aleat_sc = Vs @ w_tilde
+    aleat_cf = Vc @ w_tilde
+
+    ens_resid_std = float(np.std(y_sc - ens_sc))
     sig_floor = max(0.05 * ens_resid_std, 1e-4)
     raw_var_sc = np.maximum(aleat_sc + epist_sc, sig_floor ** 2)
     raw_var_cf = np.maximum(aleat_cf + epist_cf, sig_floor ** 2)
 
     if calibrate_on_screen and len(y_sc) >= 4:
-        sq_err_sc = (y_sc - np.asarray(pred_ens_screen, dtype=np.float64).ravel()) ** 2
-        # Exact Gaussian NLL MLE for c_cal^2 = mean(e^2 / raw_var)
+        sq_err_sc = (y_sc - ens_sc) ** 2
         ratio = float(np.mean(sq_err_sc / raw_var_sc))
         c_cal = float(np.sqrt(np.clip(ratio, 0.25, 9.0)))
     else:
@@ -150,22 +246,33 @@ def law_of_total_variance_sigma(
         p_fns = [fn for fn in predictor_fns if fn is not None]
         s_fns = list(sigma_fns) if sigma_fns is not None else [None] * K
         w_t_copy = w_tilde.copy()
+        sib_w_copy = sib_w.copy()
+        has_sib_any = bool(sib_idx)
         fb_copy = fallback_vars.copy()
+        pvf_copy = list(proxy_var_fns)
         c_val = float(c_cal)
         fl_val = float(sig_floor)
 
         def _ltv_sigma_fn(X_in: np.ndarray) -> np.ndarray:
             P_in = np.column_stack([np.asarray(fn(X_in), dtype=np.float64).ravel() for fn in p_fns])
             n_in = P_in.shape[0]
+            mu_b = P_in @ w_t_copy
+            ep_in = ((P_in - mu_b[:, None]) ** 2) @ w_t_copy
+            ep_sd_in = np.sqrt(np.maximum(ep_in, 1e-8))
             V_in = np.zeros((n_in, K), dtype=np.float64)
             for k_i in range(K):
                 sf = s_fns[k_i]
                 if sf is not None:
                     V_in[:, k_i] = np.maximum(np.asarray(sf(X_in), dtype=np.float64).ravel() ** 2, 1e-8)
+            sib_in = np.sqrt(np.maximum(V_in @ sib_w_copy, 1e-8)) if has_sib_any else None
+            for k_i in range(K):
+                if s_fns[k_i] is not None:
+                    continue
+                if pvf_copy[k_i] is not None:
+                    V_in[:, k_i] = pvf_copy[k_i](P_in[:, k_i], mu_b, ep_sd_in, sib_in)
                 else:
                     V_in[:, k_i] = fb_copy[k_i]
-            mu_b = P_in @ w_t_copy
-            tot_v = (V_in @ w_t_copy) + (((P_in - mu_b[:, None]) ** 2) @ w_t_copy)
+            tot_v = (V_in @ w_t_copy) + ep_in
             return np.maximum(c_val * np.sqrt(np.maximum(tot_v, fl_val ** 2)), fl_val)
 
         sig_fn_out = _ltv_sigma_fn
@@ -416,6 +523,134 @@ class SymbolicASAWorker:
                 "rounds_completed": int(self.session.round_idx),
                 "rbb_r2": round(rbb, 6),
                 "warm_start_report": self._warm_start_report,
+            },
+        )
+
+
+class StatePotentialASAWorker:
+    """Tier 2A Crystal Specialist backed natively by `SymbolicStatePotential` (exact 0.000 symmetry).
+
+    Solves the symmetry ergonomics gap when `MissionSpec(require_zero_self_bias=True,
+    require_antisymmetry=True)` is active: unlike flat-row `SANSession`, `StatePotentialASAWorker`
+    fits a WT-identity-free per-site state potential `E(c_i, s(i, a))` directly inside Tier 2A
+    so Crystal passes Tier 0 natively on Cycle 1, anchors the prior-independent zero-EKI shadow,
+    and enters Tier 3 `CrystalFluidConsolidator` cleanly against Tier 2B external Fluid pillars!
+
+    Accepts an `extractor_fn(X) -> (ctx, state_a, state_b)` (plus optional `site_ids_train`),
+    automatically emits exact `0.000` self-transition & forward/reverse probes, fits symmetric
+    heteroscedastic uncertainty strictly on `val_screen`, and measures within-pillar `r_BB`.
+    """
+
+    role = "2A_symbolic_asa"
+
+    def __init__(
+        self,
+        extractor_fn: Callable[[np.ndarray], Tuple[np.ndarray, np.ndarray, np.ndarray]],
+        *,
+        model: Optional[Any] = None,
+        model_kwargs: Optional[Dict[str, Any]] = None,
+        site_ids_train: Optional[Sequence[Any]] = None,
+        ctx_names: Optional[Sequence[str]] = None,
+        state_names: Optional[Sequence[str]] = None,
+        struct_bits: float = 18.0,
+        rbb_fn: Optional[Callable[[np.ndarray, np.ndarray, np.ndarray, np.ndarray], float]] = None,
+        name: str = "Crystal_StatePotential",
+    ) -> None:
+        self.extractor_fn = extractor_fn
+        self.model = model
+        self.model_kwargs = dict(model_kwargs or {})
+        self.site_ids_train = site_ids_train
+        self.ctx_names = ctx_names
+        self.state_names = state_names
+        self.struct_bits = float(struct_bits)
+        self.rbb_fn = rbb_fn or estimate_nonlinear_residual_rbb
+        self.name = str(name)
+        self._fitted_model: Optional[Any] = None
+
+    def run(
+        self,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
+        X_screen: np.ndarray,
+        y_screen: np.ndarray,
+        X_confirm: np.ndarray,
+        *,
+        cycle_idx: int,
+    ) -> PillarProposal:
+        from .state_potential import SymbolicStatePotential
+
+        c_tr, sa_tr, sb_tr = self.extractor_fn(X_train)
+        c_sc, sa_sc, sb_sc = self.extractor_fn(X_screen)
+        c_cf, sa_cf, sb_cf = self.extractor_fn(X_confirm)
+
+        if self._fitted_model is None:
+            sp = self.model if self.model is not None else SymbolicStatePotential(**self.model_kwargs)
+            sp.fit(
+                c_tr,
+                sa_tr,
+                sb_tr,
+                y_train,
+                site_ids=self.site_ids_train,
+                ctx_names=self.ctx_names,
+                state_names=self.state_names,
+            )
+            sp.fit_symmetric_sigma(c_sc, sa_sc, sb_sc, y_screen)
+            self._fitted_model = sp
+        else:
+            sp = self._fitted_model
+
+        pred_tr = sp.predict(c_tr, sa_tr, sb_tr)
+        pred_sc = sp.predict(c_sc, sa_sc, sb_sc)
+        pred_cf = sp.predict(c_cf, sa_cf, sb_cf)
+        sig_sc = sp.predict_sigma(c_sc, sa_sc, sb_sc)
+        sig_cf = sp.predict_sigma(c_cf, sa_cf, sb_cf)
+
+        # Exact symmetry probes on val_confirm (0.000 self-bias and 0.000 antisymmetry by construction!)
+        pred_self_cf = sp.predict(c_cf, sa_cf, sa_cf)
+        pred_rev_cf = sp.predict(c_cf, sb_cf, sa_cf)
+
+        # Measure within-pillar nonlinear residual r_BB on state-difference coordinates
+        rbb = float(
+            self.rbb_fn(
+                sb_tr - sa_tr,
+                np.asarray(y_train, dtype=np.float64).ravel() - pred_tr,
+                sb_sc - sa_sc,
+                np.asarray(y_screen, dtype=np.float64).ravel() - pred_sc,
+            )
+        )
+
+        ext = self.extractor_fn
+
+        def _pred_fn(X_in: np.ndarray, m=sp, fn=ext) -> np.ndarray:
+            ci, sai, sbi = fn(X_in)
+            return m.predict(ci, sai, sbi)
+
+        def _sig_fn(X_in: np.ndarray, m=sp, fn=ext) -> np.ndarray:
+            ci, sai, sbi = fn(X_in)
+            return m.predict_sigma(ci, sai, sbi)
+
+        return PillarProposal(
+            name=f"{self.name}_c{cycle_idx}",
+            role=self.role,
+            pred_screen=pred_sc,
+            pred_confirm=pred_cf,
+            sigma_screen=sig_sc,
+            sigma_confirm=sig_cf,
+            n_params=max(1, int(sp.theta_.size)),
+            struct_bits=self.struct_bits,
+            n_candidates_searched=1,
+            pred_self_mutation=pred_self_cf,
+            pred_forward=pred_cf,
+            pred_reverse=pred_rev_cf,
+            predictor_fn=_pred_fn,
+            sigma_fn=_sig_fn,
+            adversary_rbb_r2=rbb,
+            provenance={
+                "source": "tier2a_symbolic_state_potential",
+                "uses_eki": False,
+                "training_summary": dict(sp.training_summary_),
+                "top_symbolic_laws": sp.top_symbolic_laws(8),
+                "rbb_r2": round(rbb, 6),
             },
         )
 
