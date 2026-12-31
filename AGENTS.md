@@ -61,7 +61,7 @@ The purpose of these instructions is to preserve scientific reproducibility and 
 - Commit experimental code, parameters, random seeds, raw numerical results and interpretations, including negative results and failed hypotheses.
 - Preserve intermediate results through incremental commits. Conduct new research on separate branches, leaving `main` unchanged unless explicitly authorised.
 - Distinguish demonstrated results, theoretical predictions and speculation.
-- Before completing a research task, verify that the corresponding prompts and research results have been committed. Report any failure to commit.
+- Before reporting completion, verify that all research-relevant user prompts have been committed verbatim to the `prompts` branch and that the corresponding research results have been committed. Include the prompt archive commit hash alongside the research commit hashes in the completion report. Explicitly disclose any missing prompts or failed commits.
 
 ## Human-readable PDF reports (preferred style template)
 
