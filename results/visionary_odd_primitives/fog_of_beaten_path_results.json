@@ -1,0 +1,161 @@
+{
+  "wall_seconds": 12.6,
+  "total_odd_null_fd": 0,
+  "total_traps": 6,
+  "traps": [
+    {
+      "trap_id": "trap1_lorentzian_resonance",
+      "title": "Narrow Breit-Wigner Resonance Peak (Zero 1D/2D Smooth Signal)",
+      "mlp_id_r2": -0.0304,
+      "mlp_ood_r2": -0.3083,
+      "std_san_id_r2": 0.9008,
+      "std_san_ood_r2": 0.8971,
+      "std_san_ood_rmse": 0.0569,
+      "std_san_rules": [
+        "linear_0",
+        "hinge_pos_0_1.432",
+        "abs_0",
+        "compose_cos(hinge_pos_0_1.432)",
+        "sin_0",
+        "compose_l2_norm(hinge_pos_0_1.432,sin_0)",
+        "compose_min(compose_cos(hinge_pos_0_1.432),hinge_pos_0_1.432)"
+      ],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.9668,
+      "odd_visionary_ood_r2": 0.9663,
+      "odd_visionary_ood_rmse": 0.0326,
+      "odd_visionary_rules": [
+        "lorentzian(x0; c=1.37, w=0.10)",
+        "lorentzian(x0; c=1.20, w=0.43)",
+        "lorentzian(x0; c=1.48, w=0.10)"
+      ],
+      "odd_visionary_weights": [
+        0.9482,
+        0.0947,
+        0.0954
+      ],
+      "odd_null_fd": 0
+    },
+    {
+      "trap_id": "trap2_sawtooth_aliasing",
+      "title": "Stroboscopic Aliasing Sawtooth frac(3.7*x) (OOD Future Cycles)",
+      "mlp_id_r2": -0.2301,
+      "mlp_ood_r2": -3.4828,
+      "std_san_id_r2": -0.0047,
+      "std_san_ood_r2": -0.0019,
+      "std_san_ood_rmse": 0.2839,
+      "std_san_rules": [],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.988,
+      "odd_visionary_ood_r2": 0.9892,
+      "odd_visionary_ood_rmse": 0.0294,
+      "odd_visionary_rules": [
+        "frac_sawtooth(3.70*x0)"
+      ],
+      "odd_visionary_weights": [
+        1.0036
+      ],
+      "odd_null_fd": 0
+    },
+    {
+      "trap_id": "trap3_decoy_hyperbola_ood",
+      "title": "Decoy Quadratic Valley: -sqrt(1 + 4x^2) (x^2 Explodes OOD!)",
+      "mlp_id_r2": 0.9886,
+      "mlp_ood_r2": 0.9873,
+      "std_san_id_r2": 0.9953,
+      "std_san_ood_r2": -1.512,
+      "std_san_ood_rmse": 2.3385,
+      "std_san_rules": [
+        "abs_0",
+        "square_0",
+        "compose_sin(square_0)"
+      ],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.9959,
+      "odd_visionary_ood_r2": 0.9992,
+      "odd_visionary_ood_rmse": 0.0425,
+      "odd_visionary_rules": [
+        "hyperbolic_sqrt(1+(2.0*x0)^2)"
+      ],
+      "odd_visionary_weights": [
+        -0.9981
+      ],
+      "odd_null_fd": 0
+    },
+    {
+      "trap_id": "trap4_f48_oblique_whisper",
+      "title": "F48 Oblique Cancellation: Whisper s^2 Buried 10,000x Below Background",
+      "mlp_id_r2": -0.0177,
+      "mlp_ood_r2": -0.3599,
+      "std_san_id_r2": 0.998,
+      "std_san_ood_r2": 0.9996,
+      "std_san_ood_rmse": 0.0517,
+      "std_san_rules": [
+        "sq_diff_0_1"
+      ],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.9933,
+      "odd_visionary_ood_r2": 0.9974,
+      "odd_visionary_ood_rmse": 0.1347,
+      "odd_visionary_rules": [
+        "oblique_cancel_sq(x0-1.000*x1)"
+      ],
+      "odd_visionary_weights": [
+        1.3418
+      ],
+      "odd_null_fd": 0
+    },
+    {
+      "trap_id": "trap5_f34_4way_xor_parity",
+      "title": "F34 4-Way Zero-Marginal Parity (Warp-11 Beyond-Horizon Jump!)",
+      "mlp_id_r2": -0.0754,
+      "mlp_ood_r2": -0.1767,
+      "std_san_id_r2": -0.0036,
+      "std_san_ood_r2": -0.0007,
+      "std_san_ood_rmse": 1.0101,
+      "std_san_rules": [],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.9929,
+      "odd_visionary_ood_r2": 0.9928,
+      "odd_visionary_ood_rmse": 0.086,
+      "odd_visionary_rules": [
+        "warp11_xor4(x2,x5,x7,x9)"
+      ],
+      "odd_visionary_weights": [
+        0.9997
+      ],
+      "odd_null_fd": 0
+    },
+    {
+      "trap_id": "trap6_real_6qubit_ising_ood",
+      "title": "Real 6-Qubit TFIM Ground Energy (Escaping the h_x^2 Strong-Field OOD Wall!)",
+      "mlp_id_r2": 0.9645,
+      "mlp_ood_r2": 0.9575,
+      "std_san_id_r2": 0.9337,
+      "std_san_ood_r2": -2.3611,
+      "std_san_ood_rmse": 0.7167,
+      "std_san_rules": [
+        "square_5",
+        "cos_6",
+        "cos_1",
+        "abs_4",
+        "abs_2",
+        "abs_3",
+        "abs_0"
+      ],
+      "reasoning_helper_checks": [],
+      "odd_visionary_id_r2": 0.8806,
+      "odd_visionary_ood_r2": 0.9422,
+      "odd_visionary_ood_rmse": 0.094,
+      "odd_visionary_rules": [
+        "hyperbolic_sqrt(1+(1.5*x5)^2)",
+        "hyperbolic_sqrt(1+(2.0*x6)^2)"
+      ],
+      "odd_visionary_weights": [
+        -0.6045,
+        -0.3292
+      ],
+      "odd_null_fd": 0
+    }
+  ]
+}

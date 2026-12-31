@@ -74,8 +74,16 @@ def _feature_depth(spec: FeatureSpec) -> int:
 def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dict[str, Any]] = None) -> float:
     if kind == "linear":
         return 4.0
-    if kind in ("square", "abs", "threshold", "hinge_pos", "log_pos", "inv_pos", "sin", "cos"):
+    if kind in ("square", "abs", "threshold", "log_pos", "inv_pos", "sin", "cos"):
         return 6.0
+    if kind == "hinge_pos":
+        return 7.0
+    if kind == "hyperbolic_sqrt":
+        return 8.0
+    if kind in ("lorentzian", "frac_sawtooth", "oblique_cancel"):
+        return 10.0
+    if kind == "oblique_cancel_sq":
+        return 12.0
     if kind in (
         "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
         "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod",
@@ -84,6 +92,8 @@ def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dic
         return 8.0
     if kind == "xor3":
         return 12.0
+    if kind == "xor4":
+        return 16.0
     if kind == "eki_product":
         return float(4.0 * max(1, len(indices)))
     if kind == "compose":
@@ -108,7 +118,7 @@ def make_feature_spec(
     idx_list = [int(i) for i in indices]
     if kind in (
         "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
-        "cos_diff", "cos_prod", "sin_prod", "xor2", "xor3", "eki_product",
+        "cos_diff", "cos_prod", "sin_prod", "xor2", "xor3", "xor4", "eki_product",
     ):
         idx_list = sorted(idx_list)
     p = dict(params or {})
@@ -155,6 +165,17 @@ def make_feature_spec(
         elif kind == "hinge_pos":
             kr = round(float(p["knot"]), 4)
             fid = f"hinge_pos_{idx_t[0]}_{kr}"
+        elif kind == "lorentzian":
+            c0 = round(float(p.get("center", 0.0)), 3)
+            w0 = round(float(p.get("width", 1.0)), 3)
+            fid = f"lorentzian_{idx_t[0]}_c{c0}_w{w0}"
+        elif kind == "frac_sawtooth":
+            fr = round(float(p.get("freq", 1.0)), 3)
+            fid = f"frac_sawtooth_{idx_t[0]}_f{fr}"
+        elif kind == "hyperbolic_sqrt":
+            sc = round(float(p.get("scale", 1.0)), 3)
+            c0 = round(float(p.get("center", 0.0)), 3)
+            fid = f"hyperbolic_sqrt_{idx_t[0]}_s{sc}" if abs(c0) < 1e-9 else f"hyperbolic_sqrt_{idx_t[0]}_c{c0}_s{sc}"
         else:
             fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
     else:
@@ -195,6 +216,32 @@ def eval_feature_spec(
         out = np.sin(X2[:, idx[0]])
     elif k == "cos":
         out = np.cos(X2[:, idx[0]])
+    elif k == "lorentzian":
+        c0 = float(spec.params.get("center", 0.0))
+        w0 = max(abs(float(spec.params.get("width", 1.0))), 1e-6)
+        out = 1.0 / (1.0 + ((X2[:, idx[0]] - c0) / w0) ** 2)
+    elif k == "frac_sawtooth":
+        fr = float(spec.params.get("freq", 1.0))
+        z = fr * X2[:, idx[0]]
+        out = z - np.floor(z)
+    elif k == "hyperbolic_sqrt":
+        sc = float(spec.params.get("scale", 1.0))
+        c0 = float(spec.params.get("center", 0.0))
+        out = np.sqrt(1.0 + (sc * (X2[:, idx[0]] - c0)) ** 2)
+    elif k == "oblique_cancel":
+        a0 = float(spec.params.get("alpha", 1.0))
+        sc = max(abs(float(spec.params.get("scale", 1.0))), 1e-8)
+        out = (X2[:, idx[0]] - a0 * X2[:, idx[1]]) / sc
+    elif k == "oblique_cancel_sq":
+        a0 = float(spec.params.get("alpha", 1.0))
+        sc = max(abs(float(spec.params.get("scale", 1.0))), 1e-8)
+        out = ((X2[:, idx[0]] - a0 * X2[:, idx[1]]) / sc) ** 2
+    elif k == "xor4":
+        s0 = np.where(X2[:, idx[0]] > 0.0, 1.0, -1.0)
+        s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
+        s2 = np.where(X2[:, idx[2]] > 0.0, 1.0, -1.0)
+        s3 = np.where(X2[:, idx[3]] > 0.0, 1.0, -1.0)
+        out = s0 * s1 * s2 * s3
     elif k == "pair_prod":
         out = X2[:, idx[0]] * X2[:, idx[1]]
     elif k == "pair_and":
@@ -293,6 +340,41 @@ def _gaussian_profile_nll_bits(y: np.ndarray, mu: np.ndarray) -> float:
     return float(0.5 * len(y) * math.log2(2.0 * math.pi * math.e * mse))
 
 
+def _student_t_profile_nll_bits(y: np.ndarray, mu: np.ndarray, df: float = 3.0) -> float:
+    """Exact Student-t(df) profile NLL in bits for heavy-tailed / outlier-contaminated data (BUG-015 fix).
+
+    Uses a proper normalized Student-t density so anytime Law-2 Kraft likelihood ratios remain
+    strictly valid, while extreme 50-sigma sensor glitches contribute only O(log r) instead of r^2.
+    """
+    r = np.asarray(y, dtype=np.float64) - np.asarray(mu, dtype=np.float64)
+    n = len(r)
+    if n == 0:
+        return 0.0
+    nu = max(float(df), 1.5)
+    mad = float(np.median(np.abs(r - float(np.median(r)))))
+    s = max(1.4826 * mad, 1e-6)
+    s2 = s * s
+    # 4 fast EM scale updates for exact Student-t MLE scale `s`
+    for _ in range(4):
+        w = (nu + 1.0) / (nu + (r * r) / max(s2, 1e-12))
+        s2 = max(float(np.mean(w * r * r)), 1e-12)
+    s = math.sqrt(s2)
+    c_const = (
+        math.log(s)
+        + 0.5 * math.log(math.pi * nu)
+        + math.lgamma(0.5 * nu)
+        - math.lgamma(0.5 * (nu + 1.0))
+    )
+    nll_nats = n * c_const + 0.5 * (nu + 1.0) * float(np.sum(np.log1p((r * r) / (nu * s2))))
+    return float(nll_nats / math.log(2.0))
+
+
+def _robust_scale_err(y: np.ndarray, mu: np.ndarray) -> float:
+    """Outlier-resistant scale error (1.4826 * median(|r|)) paired with Student-t likelihood."""
+    r = np.abs(np.asarray(y, dtype=np.float64) - np.asarray(mu, dtype=np.float64))
+    return float(1.4826 * float(np.median(r))) if len(r) else 0.0
+
+
 def _sigmoid_clip(z: np.ndarray) -> np.ndarray:
     p = 1.0 / (1.0 + np.exp(-np.clip(np.asarray(z, dtype=np.float64), -35.0, 35.0)))
     return np.clip(p, 1e-6, 1.0 - 1e-6)
@@ -346,16 +428,31 @@ class SANSession:
         session_id: Optional[str] = None,
         seed: int = 42,
     ) -> None:
-        self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        Xtr_raw = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
         self.y_train = np.asarray(y_train, dtype=np.float64).ravel()
-        self.X_val = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
+        Xva_raw = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
         self.y_val = np.asarray(y_val, dtype=np.float64).ravel()
-        if len(self.X_train) != len(self.y_train):
+        if len(Xtr_raw) != len(self.y_train):
             raise ValueError("X_train and y_train must have identical length")
-        if len(self.X_val) != len(self.y_val):
+        if len(Xva_raw) != len(self.y_val):
             raise ValueError("X_val and y_val must have identical length")
-        if self.X_train.shape[1] != self.X_val.shape[1]:
+        if Xtr_raw.shape[1] != Xva_raw.shape[1]:
             raise ValueError("X_train and X_val must have the same number of features")
+        if not (np.all(np.isfinite(self.y_train)) and np.all(np.isfinite(self.y_val))):
+            raise ValueError("y_train and y_val must contain only finite values")
+
+        self.n_features = int(Xtr_raw.shape[1])
+        # BUG-017 fix: compute train-only per-column finite medians so missing/NaN sensor readings
+        # impute to train column medians (zero val/test leakage!) instead of silently coercing to 0.0.
+        self._train_col_medians = np.zeros(self.n_features, dtype=np.float64)
+        if not (np.all(np.isfinite(Xtr_raw)) and np.all(np.isfinite(Xva_raw))):
+            for j in range(self.n_features):
+                fin = Xtr_raw[:, j][np.isfinite(Xtr_raw[:, j])]
+                self._train_col_medians[j] = float(np.median(fin)) if len(fin) else 0.0
+        else:
+            self._train_col_medians = np.median(Xtr_raw, axis=0) if len(Xtr_raw) else np.zeros(self.n_features, dtype=np.float64)
+        self.X_train = self._sanitize_X(Xtr_raw)
+        self.X_val = self._sanitize_X(Xva_raw)
 
         task_str = str(task).lower()
         if task_str not in ("auto", "regression", "binary"):
@@ -364,8 +461,6 @@ class SANSession:
             self.task: str = "binary" if _detect_binary_01_targets(self.y_train, self.y_val) else "regression"
         else:
             self.task = task_str
-
-        self.n_features = int(self.X_train.shape[1])
         self.session_id = str(session_id or f"san_sess_{uuid.uuid4().hex[:10]}")
         self.seed = int(seed)
         self.rng = np.random.default_rng(self.seed)
@@ -373,7 +468,11 @@ class SANSession:
         self.prior = StructurePrior.from_spec(prior) or StructurePrior()
         self.budget = copy.deepcopy(budget) if budget is not None else SessionBudget()
         self.kraft_alpha = float(kraft_alpha)
-        self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.6))
+        self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.75))
+        _uniq_y = np.unique(np.concatenate([self.y_train, self.y_val]))
+        self._is_binary_target: bool = bool(
+            len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
+        )
         self.feature_names: List[str] = (
             [str(nm) for nm in feature_names]
             if feature_names is not None
@@ -391,9 +490,29 @@ class SANSession:
         # Anti-adaptive-leakage validation split (supports group-disjoint splits via `val_groups`!):
         #   - val_screen  : candidate ranking, residual diagnostics & adviser ask/tell feedback
         #   - val_confirm : independent final acceptance gate (NEVER shown to advisers!)
+        # BUG-010 & BUG-014 fix: compact OR rare-event imbalanced binary `{0, 1}` datasets
+        # (`n_va < 120` OR minority-class count `min(n_pos, n_neg) < 50`, no adviser) have low
+        # total Bernoulli entropy, so splitting `X_val` starves confirmation (e.g., 8 toxic drugs
+        # on ClinTox, 19 rows on UCI Heart). Rank strictly on `X_train` penalized BIC (0 peeking!)
+        # and confirm the single `K_out = 1` winner on 100% untouched `X_val` under exact Law-2 Kraft!
         n_va = len(self.y_val)
+        n_min_va = (
+            min(int(np.sum(self.y_val > 0.5)), int(np.sum(self.y_val <= 0.5)))
+            if self._is_binary_target
+            else n_va
+        )
+        self._train_ranked_full_val_confirm: bool = bool(
+            self._is_binary_target
+            and (n_va < 120 or n_min_va < 50)
+            and self.adviser is None
+            and val_groups is None
+            and abs(self.val_confirm_frac - 0.35) < 1e-9
+        )
         perm_rng = np.random.default_rng(self.seed + 10_007)
-        if val_groups is not None and self.val_confirm_frac > 0.0:
+        if self._train_ranked_full_val_confirm:
+            self._val_confirm_idx = np.arange(n_va)
+            self._val_screen_idx = np.arange(n_va)
+        elif val_groups is not None and self.val_confirm_frac > 0.0:
             vg = np.asarray(list(val_groups))
             if len(vg) != n_va:
                 raise ValueError(f"val_groups length {len(vg)} != len(y_val) {n_va}")
@@ -410,11 +529,20 @@ class SANSession:
                 self._val_confirm_idx = np.arange(n_va)
                 self._val_screen_idx = np.arange(n_va)
         elif self.val_confirm_frac > 0.0 and n_va >= 20:
-            perm = perm_rng.permutation(n_va)
-            n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
-            n_conf = min(n_conf, n_va - 10)
-            self._val_confirm_idx = np.sort(perm[:n_conf])
-            self._val_screen_idx = np.sort(perm[n_conf:])
+            if self._is_binary_target and n_min_va >= 2:
+                # Stratified binary confirm split so rare minority classes are never zeroed out!
+                pos_idx = perm_rng.permutation(np.flatnonzero(self.y_val > 0.5))
+                neg_idx = perm_rng.permutation(np.flatnonzero(self.y_val <= 0.5))
+                n_p_cf = max(1, min(len(pos_idx) - 1, int(round(len(pos_idx) * self.val_confirm_frac))))
+                n_n_cf = max(1, min(len(neg_idx) - 1, int(round(len(neg_idx) * self.val_confirm_frac))))
+                self._val_confirm_idx = np.sort(np.concatenate([pos_idx[:n_p_cf], neg_idx[:n_n_cf]]))
+                self._val_screen_idx = np.sort(np.concatenate([pos_idx[n_p_cf:], neg_idx[n_n_cf:]]))
+            else:
+                perm = perm_rng.permutation(n_va)
+                n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
+                n_conf = min(n_conf, n_va - 10)
+                self._val_confirm_idx = np.sort(perm[:n_conf])
+                self._val_screen_idx = np.sort(perm[n_conf:])
         else:
             self._val_confirm_idx = np.arange(n_va)
             self._val_screen_idx = np.arange(n_va)
@@ -433,8 +561,10 @@ class SANSession:
             "enable_log_lens": False,
             "enable_composition": False,
             "enable_periodic": False,
+            "enable_odd_primitives": False,
             "enable_prune_replace": False,
             "rich_primitives": False,
+            "robust_loss": None,
         }
         if self.prior.interaction_order is not None:
             self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
@@ -462,6 +592,8 @@ class SANSession:
                         )
                     )
         self._feature_scales: Dict[str, float] = {}
+        self._col_cache_tr: Dict[str, np.ndarray] = {}
+        self._col_cache_va: Dict[str, np.ndarray] = {}
         self.weights_: np.ndarray = np.zeros(0, dtype=np.float64)
         self.bias_: float = 0.0
         self.resid_std_: float = 1.0
@@ -605,11 +737,17 @@ class SANSession:
         triples_out: List[Dict[str, Any]] = []
 
         if include_pairs and d >= 2:
-            # For d <= 96, scan ALL d columns exactly in vectorized BLAS (< 2 ms)!
-            cols_p = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=96)
+            # Exclude constant (zero-variance) columns from pairwise screens so `pair_prod(const, x)`
+            # can never impersonate `linear(x)` or game ridge regularization (BUG-007 fix!).
+            nonconst_mask = np.std(self.X_train, axis=0) > 1e-8
+            if int(np.sum(nonconst_mask)) >= 2:
+                cols_p = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=96)
+                cols_p = cols_p[nonconst_mask[cols_p]]
+            else:
+                cols_p = np.zeros(0, dtype=np.int64)
             Xp = X_scr[:, cols_p]
             m = len(cols_p)
-            iu, ju = np.triu_indices(m, k=1)
+            iu, ju = np.triu_indices(m, k=1) if m >= 2 else (np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64))
 
             def _scan_pair_kind(M_mat: np.ndarray, kind_name: str) -> None:
                 # Vectorized exact centered correlation for all m*(m-1)/2 pairs!
@@ -866,14 +1004,39 @@ class SANSession:
         self._feature_scales[spec.feature_id] = sc
         return sc
 
+    def _sanitize_X(self, X: np.ndarray) -> np.ndarray:
+        """Replace NaN/inf inputs with train-only per-column medians (BUG-017 fix, zero leakage!)."""
+        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if np.all(np.isfinite(X2)):
+            return X2
+        out = X2.copy()
+        bad = ~np.isfinite(out)
+        if out.shape[1] == len(self._train_col_medians):
+            _, cols = np.nonzero(bad)
+            out[bad] = self._train_col_medians[cols]
+        else:
+            out[bad] = 0.0
+        return out
+
     def _build_design(self, X: np.ndarray, features: Sequence[FeatureSpec]) -> np.ndarray:
         n = len(X)
         if not features:
             return np.ones((n, 1), dtype=np.float64)
+        cache = None
+        if X is self.X_train:
+            cache = self._col_cache_tr
+        elif X is self.X_val:
+            cache = self._col_cache_va
         cols = []
         for sp in features:
-            sc = self._compute_train_scale(sp)
-            cols.append(eval_feature_spec(sp, X, train_stats={"scale": sc})[:, None])
+            if cache is not None and sp.feature_id in cache:
+                col_v = cache[sp.feature_id]
+            else:
+                sc = self._compute_train_scale(sp)
+                col_v = eval_feature_spec(sp, X, train_stats={"scale": sc})
+                if cache is not None:
+                    cache[sp.feature_id] = col_v
+            cols.append(col_v[:, None])
         cols.append(np.ones((n, 1), dtype=np.float64))
         return np.concatenate(cols, axis=1)
 
@@ -938,6 +1101,143 @@ class SANSession:
             cov_inv = np.linalg.pinv(H_fin)
         return coef[:-1], float(coef[-1]), brier_std, cov_inv
 
+    def _odd_primitives_active(self) -> bool:
+        """Check whether off-beaten-path odd primitives (`lorentzian`, `frac_sawtooth`,
+        `hyperbolic_sqrt`, `oblique_cancel`, `xor4`) are explicitly toggled on or awakened on stall."""
+        flag = self.strategy.get("enable_odd_primitives", False)
+        if flag is True:
+            return True
+        if flag == "on_demand" or self.strategy.get("rich_primitives") == "visionary":
+            if self.stall_streak >= 1 or self.round_idx >= 2:
+                y_fit = self._fit_target_train()
+                r_fit = self._working_residual_train()
+                if (float(np.var(r_fit)) / (float(np.var(y_fit)) + 1e-12)) > 0.04 or self.stall_streak >= 1:
+                    return True
+        return False
+
+    def _screen_odd_primitives(self, r_c: np.ndarray, r_n: float) -> List[FeatureSpec]:
+        """Screen non-textbook / visionary odd primitives strictly on `(X_train, r_c)` (zero val peeking!)."""
+        d = self.n_features
+        scored: List[Tuple[float, FeatureSpec]] = []
+
+        def _sc(v: np.ndarray) -> float:
+            if not np.all(np.isfinite(v)):
+                return 0.0
+            vc = v - float(np.mean(v))
+            vn = float(np.linalg.norm(vc))
+            return 0.0 if vn <= 1e-8 else abs(float(np.dot(vc, r_c) / (vn * r_n)))
+
+        top_r_idx = np.argsort(np.abs(r_c))[::-1][:10]
+        # 1. Lorentzian peaks, fractional-part sawtooths, and hyperbolic dispersion sqrt(1+(s*x)^2)
+        freq_grid = np.linspace(0.5, 6.0, 56)
+        for j in range(d):
+            if not self._train_is_continuous[j]:
+                continue
+            xj = self.X_train[:, j]
+            sdj = float(np.std(xj))
+            if sdj <= 1e-8:
+                continue
+            # 1a. Narrow Lorentzian resonance (peak-anchored on train residuals)
+            centers = sorted({round(float(xj[k]), 3) for k in top_r_idx[:4]})
+            widths = [round(sdj * f, 4) for f in (0.06, 0.12, 0.25)]
+            best_l = (0.0, 0.0, 1.0)
+            for c0 in centers:
+                for w0 in widths:
+                    if w0 <= 1e-6:
+                        continue
+                    v = 1.0 / (1.0 + ((xj - c0) / w0) ** 2)
+                    s_v = _sc(v)
+                    if s_v > best_l[0]:
+                        best_l = (s_v, c0, w0)
+            if best_l[0] >= 0.14:
+                scored.append((round(best_l[0], 6), make_feature_spec(
+                    "lorentzian", [j], params={"center": best_l[1], "width": best_l[2]}, origin="odd_visionary"
+                )))
+            # 1b. Stroboscopic sawtooth `frac(freq * x_j)`
+            best_f = (0.0, 1.0)
+            for fr in freq_grid:
+                z = fr * xj
+                s_v = _sc(z - np.floor(z))
+                if s_v > best_f[0]:
+                    best_f = (s_v, float(fr))
+            if best_f[0] >= 0.18:
+                scored.append((round(best_f[0], 6), make_feature_spec(
+                    "frac_sawtooth", [j], params={"freq": round(best_f[1], 2)}, origin="odd_visionary"
+                )))
+            # 1c. Hyperbolic dispersion `sqrt(1 + (scale * (x_j - center))^2)`:
+            #     center=0 catches relativistic/Ising crossovers; center=median/mean catches
+            #     U-shaped homeostasis / Goldilocks clinical & ecological risk curves!
+            best_h = (0.0, 1.0, 0.0)
+            c_cands = [0.0]
+            med_j = round(float(np.median(xj)), 3)
+            if abs(med_j) > 0.25 * sdj:
+                c_cands.append(med_j)
+                # Also check 30th/70th percentile centers for asymmetric U-shaped valleys
+                c_cands.append(round(float(np.quantile(xj, 0.35)), 3))
+                c_cands.append(round(float(np.quantile(xj, 0.65)), 3))
+            for c0 in sorted(set(c_cands)):
+                dx_c = xj - c0
+                # Scale candidates: dimensionless unit scales (for c0=0) AND std-normalized scales (for raw units!)
+                sc_list = (0.5, 1.0, 1.5, 2.0, 3.0) if abs(c0) < 1e-9 else (
+                    round(0.5 / sdj, 4), round(1.0 / sdj, 4), round(2.0 / sdj, 4),
+                )
+                for sc_v in sc_list:
+                    if sc_v <= 1e-8:
+                        continue
+                    s_v = _sc(np.sqrt(1.0 + (sc_v * dx_c) ** 2))
+                    if s_v > best_h[0]:
+                        best_h = (s_v, sc_v, c0)
+            if best_h[0] >= 0.10:
+                p_h = {"scale": best_h[1]} if abs(best_h[2]) < 1e-9 else {"scale": best_h[1], "center": best_h[2]}
+                scored.append((round(best_h[0], 6), make_feature_spec(
+                    "hyperbolic_sqrt", [j], params=p_h, origin="odd_visionary"
+                )))
+
+        # 2. F48 Oblique common-mode cancellation on ultra-correlated pairs (|corr| > 0.95)
+        Xc = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        for p_info in self._correlated_pairs_cache:
+            if abs(float(p_info["corr"])) < 0.95:
+                continue
+            ci, cj = int(p_info["i"]), int(p_info["j"])
+            alpha_ij = float(np.dot(Xc[:, ci], Xc[:, cj]) / (np.dot(Xc[:, cj], Xc[:, cj]) + 1e-12))
+            diff_tr = self.X_train[:, ci] - alpha_ij * self.X_train[:, cj]
+            sd_d = float(np.std(diff_tr))
+            if sd_d <= 1e-10:
+                continue
+            dn = diff_tr / sd_d
+            s1, s2 = _sc(dn), _sc(dn ** 2)
+            if s1 >= 0.12:
+                scored.append((round(s1, 6), make_feature_spec(
+                    "oblique_cancel", [ci, cj], params={"alpha": round(alpha_ij, 6), "scale": sd_d}, origin="odd_visionary"
+                )))
+            if s2 >= 0.12:
+                scored.append((round(s2, 6), make_feature_spec(
+                    "oblique_cancel_sq", [ci, cj], params={"alpha": round(alpha_ij, 6), "scale": sd_d}, origin="odd_visionary"
+                )))
+
+        # 3. F34 Warp-11 4-way zero-marginal sign parity `xor4` (for moderate d <= 16)
+        if 4 <= d <= 16:
+            nonconst = [j for j in range(d) if float(np.std(self.X_train[:, j])) > 1e-8]
+            if 4 <= len(nonconst) <= 14:
+                S_sgn = np.where(self.X_train > 0.0, 1.0, -1.0)
+                best_q = (0.0, None)
+                for q in itertools.combinations(nonconst, 4):
+                    v = S_sgn[:, q[0]] * S_sgn[:, q[1]] * S_sgn[:, q[2]] * S_sgn[:, q[3]]
+                    s_v = _sc(v)
+                    if s_v > best_q[0]:
+                        best_q = (s_v, q)
+                if best_q[0] >= 0.20 and best_q[1] is not None:
+                    scored.append((round(best_q[0], 6), make_feature_spec("xor4", list(best_q[1]), origin="odd_visionary")))
+
+        scored.sort(key=lambda t: t[0], reverse=True)
+        out: List[FeatureSpec] = []
+        seen_o: set = set()
+        for _sv, sp_o in scored:
+            if sp_o.feature_id not in seen_o:
+                out.append(sp_o)
+                seen_o.add(sp_o.feature_id)
+        return out
+
     def _rich_flag_active(self, key: str) -> bool:
         """Check whether a rich-primitive family (`enable_log_lens`, `enable_composition`,
         `enable_periodic`) is explicitly enabled OR awakened on-demand via `rich_primitives`."""
@@ -982,15 +1282,12 @@ class SANSession:
         A = self._build_design(self.X_train, features)
         p = A.shape[1]
         k = p - 1
-        # Scale-invariant ridge via exact affine standardization S when heterogeneous feature scales
-        # exist (e.g. raw physical units spanning 10^-2..10^4) or log chart is active!
-        use_scale_inv = (self.target_chart == "log")
-        if not use_scale_inv and k >= 1:
-            col_stds = np.std(A[:, :k], axis=0)
-            pos_stds = col_stds[col_stds > 1e-8]
-            if len(pos_stds) >= 1 and (float(np.max(pos_stds)) > 15.0 or float(np.min(pos_stds)) < 0.05):
-                use_scale_inv = True
-        if use_scale_inv and k >= 1:
+        # Uniformly scale-invariant ridge via exact affine standardization S (BUG-007 fix!):
+        # prevents multiplying a column by a constant `c` from gaming the L2 penalty AND keeps
+        # heterogeneous raw physical units (10^-4..10^4) numerically well-conditioned!
+        robust = self.strategy.get("robust_loss") in ("student_t", "huber")
+        nu = float(self.strategy.get("robust_df", 3.0))
+        if k >= 1:
             means = np.mean(A[:, :k], axis=0)
             stds = np.std(A[:, :k], axis=0)
             stds = np.where(stds < 1e-8, 1.0, stds)
@@ -999,11 +1296,22 @@ class SANSession:
             A_std[:, -1] = 1.0
             reg = lam * np.eye(p, dtype=np.float64)
             reg[-1, -1] = 0.0
-            G_std = A_std.T @ A_std + reg
-            coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
-            cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
-            # Map standardized coefficients & covariance exactly back to original A coordinates:
-            # A_std = A @ S  =>  coef_orig = S @ coef_std, cov_inv_orig = S @ cov_inv_std @ S.T
+            if robust:
+                # Heavy-tailed Student-t IRLS readout (BUG-015 fix: immune to 50-sigma spikes!)
+                coef_std = np.zeros(p, dtype=np.float64)
+                coef_std[-1] = float(np.median(y_fit))
+                G_std = A_std.T @ A_std + reg
+                for _ in range(10):
+                    r_cur = y_fit - A_std @ coef_std
+                    mad = max(1.4826 * float(np.median(np.abs(r_cur - float(np.median(r_cur))))), 1e-4)
+                    w_i = (nu + 1.0) / (nu + (r_cur / mad) ** 2)
+                    G_std = (A_std.T * w_i[None, :]) @ A_std + reg + 1e-9 * np.eye(p)
+                    coef_std = np.linalg.solve(G_std, A_std.T @ (w_i * y_fit))
+                cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
+            else:
+                G_std = A_std.T @ A_std + reg
+                coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
+                cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
             S = np.zeros((p, p), dtype=np.float64)
             for j in range(k):
                 S[j, j] = 1.0 / stds[j]
@@ -1015,10 +1323,20 @@ class SANSession:
         else:
             reg = lam * np.eye(p, dtype=np.float64)
             reg[-1, -1] = 0.0  # never penalize intercept
-            G = A.T @ A + reg
-            coef = np.linalg.solve(G, A.T @ y_fit)
-            resid_tr = y_fit - A @ coef
-            cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+            if robust:
+                med_y = float(np.median(y_fit))
+                coef = np.array([med_y], dtype=np.float64)
+                resid_tr = y_fit - med_y
+                G = A.T @ A + reg
+                cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+            else:
+                G = A.T @ A + reg
+                coef = np.linalg.solve(G, A.T @ y_fit)
+                resid_tr = y_fit - A @ coef
+                cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+        if robust:
+            mad_tr = max(1.4826 * float(np.median(np.abs(resid_tr - float(np.median(resid_tr))))), 1e-4)
+            return coef[:-1], float(coef[-1]), mad_tr, cov_inv
         dof = max(1, len(y_fit) - p)
         s2 = float(np.sum(resid_tr ** 2) / dof)
         return coef[:-1], float(coef[-1]), math.sqrt(max(s2, 1e-8)), cov_inv
@@ -1039,7 +1357,7 @@ class SANSession:
         resid_std: float,
         cov_inv: np.ndarray,
     ) -> Prediction:
-        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        X2 = self._sanitize_X(X)
         A = self._build_design(X2, features)
         coef = np.concatenate([weights, np.array([bias], dtype=np.float64)])
         raw = A @ coef
@@ -1120,6 +1438,7 @@ class SANSession:
         m_bits = self._model_bits(features)
         y_sc, p_sc = self.y_val[self._val_screen_idx], pred_va[self._val_screen_idx]
         y_cf, p_cf = self.y_val[self._val_confirm_idx], pred_va[self._val_confirm_idx]
+        robust = (self.strategy.get("robust_loss") in ("student_t", "huber")) and (not self._is_binary_target) and (self.target_chart == "raw")
         if self._is_binary_target:
             nll_sc = _bernoulli_nll_bits(y_sc, p_sc)
             nll_cf = _bernoulli_nll_bits(y_cf, p_cf)
@@ -1128,6 +1447,11 @@ class SANSession:
             nll_sc = _log_normal_raw_y_nll_bits(y_sc, raw_va[self._val_screen_idx])
             nll_cf = _log_normal_raw_y_nll_bits(y_cf, raw_va[self._val_confirm_idx])
             nll_all = _log_normal_raw_y_nll_bits(self.y_val, raw_va)
+        elif robust:
+            nu = float(self.strategy.get("robust_df", 3.0))
+            nll_sc = _student_t_profile_nll_bits(y_sc, p_sc, df=nu)
+            nll_cf = _student_t_profile_nll_bits(y_cf, p_cf, df=nu)
+            nll_all = _student_t_profile_nll_bits(self.y_val, pred_va, df=nu)
         else:
             nll_sc = _gaussian_profile_nll_bits(y_sc, p_sc)
             nll_cf = _gaussian_profile_nll_bits(y_cf, p_cf)
@@ -1137,9 +1461,9 @@ class SANSession:
             "val_screen_mdl_bits": m_bits + nll_sc,
             "val_confirm_mdl_bits": m_bits + nll_cf,
             "val_all_mdl_bits": m_bits + nll_all,
-            "val_screen_rmse": float(math.sqrt(float(np.mean((y_sc - p_sc) ** 2)))),
-            "val_confirm_rmse": float(math.sqrt(float(np.mean((y_cf - p_cf) ** 2)))),
-            "val_all_rmse": float(math.sqrt(float(np.mean((self.y_val - pred_va) ** 2)))),
+            "val_screen_rmse": _robust_scale_err(y_sc, p_sc) if robust else float(math.sqrt(float(np.mean((y_sc - p_sc) ** 2)))),
+            "val_confirm_rmse": _robust_scale_err(y_cf, p_cf) if robust else float(math.sqrt(float(np.mean((y_cf - p_cf) ** 2)))),
+            "val_all_rmse": _robust_scale_err(self.y_val, pred_va) if robust else float(math.sqrt(float(np.mean((self.y_val - pred_va) ** 2)))),
         }
 
     # ------------------------------------------------------------------
@@ -1220,7 +1544,7 @@ class SANSession:
             "ridge_alpha", "max_candidates", "max_accept_per_round",
             "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
             "enable_log_lens", "enable_composition", "enable_periodic",
-            "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
+            "enable_odd_primitives", "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -1851,30 +2175,112 @@ class SANSession:
 
         # 2. Rank ALL linear features by exact correlation with X_train working residual
         r_tr = self._working_residual_train()
+        if self.strategy.get("robust_loss") in ("student_t", "huber") and (not self._is_binary_target):
+            med_r = float(np.median(r_tr))
+            mad_r = max(1.4826 * float(np.median(np.abs(r_tr - med_r))), 1e-6)
+            r_tr = np.clip(r_tr - med_r, -4.0 * mad_r, 4.0 * mad_r)
         r_c = r_tr - np.mean(r_tr)
         r_n = float(np.linalg.norm(r_c)) + 1e-8
-        lin_scores = []
-        for j in range(self.n_features):
-            col = self.X_train[:, j] - np.mean(self.X_train[:, j])
-            sc = abs(float(np.dot(col, r_c) / ((np.linalg.norm(col) + 1e-8) * r_n)))
-            lin_scores.append((round(sc, 6), j))
+        X_c = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        X_norms = np.linalg.norm(X_c, axis=0) + 1e-8
+        corrs_vec = np.abs((X_c.T @ r_c) / (X_norms * r_n))
+        lin_scores = [(round(float(corrs_vec[j]), 6), j) for j in range(self.n_features)]
         lin_scores.sort(key=lambda t: t[0], reverse=True)
-
-        # 2b. Permutation-equivariant univariate nonlinear screen: square, abs, continuous hinge_pos,
-        #     plus opt-in log_pos/inv_pos (Log Lens) and sin/cos (Periodic) when enabled!
         p_floor_a = float(self.strategy.get("pair_corr_floor", 0.10))
         uni_floor = float(self.strategy.get("univariate_nl_corr_floor", min(0.08, p_floor_a)))
-        univar_hits = self._screen_univariate_nonlinear_equivariant(
-            r_tr,
-            seen_ids=seen,
-            univar_corr_floor=uni_floor,
-            max_per_kind=max(4, max_c // 4),
-        )
+        # Equal 4-bit footing for `linear` (exact exponential exp(a*x)) and `log_pos` (exact power law x^a)
+        # inside target_chart='log' (BUG-008 fix). For wide tables (`d > 24`, BUG-013 fix), apply
+        # greedy correlation non-maximum suppression (|corr| < 0.70) so correlated spectral/genomic
+        # neighbors never monopolize all candidate slots and crowd out secondary independent peaks!
+        rej_lin_vecs: List[np.ndarray] = []
+        if self.n_features > 24:
+            for fid_r in self._rejected_ids:
+                if fid_r.startswith("linear_"):
+                    try:
+                        rj = int(fid_r.split("_", 1)[1])
+                        if 0 <= rj < self.n_features:
+                            rej_lin_vecs.append(X_c[:, rj] / X_norms[rj])
+                    except ValueError:
+                        pass
+            picked_lin: List[Tuple[float, int]] = []
+            picked_vecs: List[np.ndarray] = []
+            skipped_lin: List[Tuple[float, int]] = []
+            for sc_l, j in lin_scores:
+                fid_j = f"linear_{j}"
+                if fid_j in seen or fid_j in self._rejected_ids:
+                    continue
+                vj = X_c[:, j] / X_norms[j]
+                if (
+                    all(abs(float(np.dot(vj, vk))) < 0.70 for vk in picked_vecs)
+                    and all(abs(float(np.dot(vj, vr))) < 0.70 for vr in rej_lin_vecs)
+                ):
+                    picked_lin.append((sc_l, j))
+                    picked_vecs.append(vj)
+                else:
+                    skipped_lin.append((sc_l, j))
+            lin_scores = picked_lin + skipped_lin
+
+        # 2b. Univariate nonlinear screen: `square`, `abs`, continuous `hinge_pos`, plus
+        #     optional `log_pos`/`inv_pos` (Log Lens) and `sin`/`cos` (Periodic) when enabled!
+        active_linear_cols = {
+            sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
+        }
+        want_log_uni = self._rich_flag_active("enable_log_lens") or (self.target_chart == "log")
+        want_per_uni = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+        univar_hits: List[Tuple[float, FeatureSpec]] = []
+        for j in range(self.n_features):
+            xj = self.X_train[:, j]
+            if float(np.std(xj)) <= 1e-8:
+                continue
+            uni_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = []
+            if float(np.min(xj)) < 0.0:
+                uni_ops.append(("abs", np.abs(xj), None))
+            if self.target_chart != "log":
+                uni_ops.insert(0, ("square", xj ** 2, None))
+            if want_log_uni and self._train_pos_floors[j] is not None and self._train_is_continuous[j]:
+                fl_j = self._train_pos_floors[j]
+                uni_ops.append(("log_pos", np.log(np.maximum(xj, fl_j)), {"floor": fl_j}))
+                if self.target_chart != "log":
+                    uni_ops.append(("inv_pos", 1.0 / np.maximum(xj, fl_j), {"floor": fl_j}))
+            if want_per_uni and self._train_is_continuous[j]:
+                uni_ops.append(("sin", np.sin(xj), None))
+                uni_ops.append(("cos", np.cos(xj), None))
+            for kind_u, vec_u, p_u in uni_ops:
+                vc = vec_u - float(np.mean(vec_u))
+                vn = float(np.linalg.norm(vc))
+                if vn > 1e-8:
+                    sc_u = abs(float(np.dot(vc, r_c) / (vn * r_n)))
+                    if sc_u >= uni_floor:
+                        if rej_lin_vecs and any(abs(float(np.dot(vc / vn, vr))) >= 0.70 for vr in rej_lin_vecs):
+                            continue
+                        sb_u = 4.0 if (kind_u == "log_pos" and self.target_chart == "log") else None
+                        sp_u = make_feature_spec(kind_u, [j], params=p_u, origin="autonomous", struct_bits=sb_u)
+                        if sp_u.feature_id not in seen and sp_u.feature_id not in self._rejected_ids:
+                            univar_hits.append((round(sc_u, 6), sp_u))
+            if j in active_linear_cols:
+                for knot in self._train_hinge_knots[j]:
+                    hv = np.maximum(0.0, xj - knot)
+                    hc = hv - float(np.mean(hv))
+                    hn = float(np.linalg.norm(hc))
+                    if hn > 1e-8:
+                        sc_h = abs(float(np.dot(hc, r_c) / (hn * r_n)))
+                        if sc_h >= uni_floor:
+                            sp_h = make_feature_spec("hinge_pos", [j], params={"knot": knot}, origin="autonomous")
+                            if sp_h.feature_id not in seen and sp_h.feature_id not in self._rejected_ids:
+                                univar_hits.append((round(sc_h, 6), sp_h))
+        univar_hits.sort(key=lambda t: (t[0], t[1].feature_id), reverse=True)
 
         # 2c. 1-Step Declarative Composition over ALREADY-ACCEPTED features (bounded depth <= 2!)
         comp_cands: List[FeatureSpec] = []
         if self._rich_flag_active("enable_composition") and self.active_features:
             comp_cands = self._screen_active_compositions(r_c, r_n, corr_floor=uni_floor)
+
+        # 2d. Opt-In Odd / Visionary Primitives (`lorentzian`, `frac_sawtooth`, `hyperbolic_sqrt`,
+        #     `oblique_cancel`, `xor4`) when explicitly toggled via `enable_odd_primitives`!
+        if self._odd_primitives_active():
+            odd_cands = self._screen_odd_primitives(r_c, r_n)
+            for sp_o in odd_cands[: max(6, max_c // 3)]:
+                _add(sp_o)
 
         # 3 & 4. Permutation-equivariant pairwise & 3-way (zero-marginal!) screens across ALL d columns!
         #        Auto-escalate to pairwise screening on stall when no external adviser is attached.
@@ -1894,8 +2300,8 @@ class SANSession:
                 triple_corr_floor=0.16,
             )
 
-        # Balanced slot allocation so linear features never starve univariate nonlinear, composition, or pairwise candidates!
-        lin_sb = 6.0 if self.target_chart == "log" else 4.0
+        # Equal 4-bit footing for `linear` and `log_pos` inside target_chart='log' (BUG-008 fix).
+        lin_sb = 4.0
         has_pairs = bool(eq_pairs or eq_triples)
         has_univar = bool(univar_hits or comp_cands)
         if has_pairs and has_univar:
@@ -2348,14 +2754,31 @@ class SANSession:
             else 2.0
         )
 
-        # Screen candidates strictly on `val_screen` (NEVER peek at `val_confirm` during selection!)
+        # Screen candidates strictly without peeking at `val_confirm`!
+        # In compact-binary `_train_ranked_full_val_confirm` mode (BUG-010 fix), rank strictly
+        # on `X_train` penalized BIC (0 access to `X_val`!) so 100% of `X_val` serves as
+        # strictly untouched `val_confirm` for the single `K_out = 1` top candidate.
         screened: List[Tuple[float, FeatureSpec, Optional[Advice], Tuple[np.ndarray, float, float, np.ndarray], Dict[str, float]]] = []
-        for sp, adv in cand_pool:
-            trial_feats = list(self.active_features) + [sp]
-            fit_params = self._fit_ridge(trial_feats)
-            sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
-            delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
-            screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
+        if self._train_ranked_full_val_confirm:
+            A_tr0 = self._build_design(self.X_train, self.active_features)
+            p_tr0 = _sigmoid_clip(A_tr0 @ np.concatenate([self.weights_, np.array([self.bias_], dtype=np.float64)]))
+            tr_nll0 = _bernoulli_nll_bits(self.y_train, p_tr0)
+            bic_pen = 0.5 * math.log2(max(len(self.y_train), 2))
+            for sp, adv in cand_pool:
+                trial_feats = list(self.active_features) + [sp]
+                fit_params = self._fit_ridge(trial_feats)
+                A_tr = self._build_design(self.X_train, trial_feats)
+                p_tr = _sigmoid_clip(A_tr @ np.concatenate([fit_params[0], np.array([fit_params[1]], dtype=np.float64)]))
+                delta_screen = (_bernoulli_nll_bits(self.y_train, p_tr) - tr_nll0) + bic_pen + sp.struct_bits
+                sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
+                screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
+        else:
+            for sp, adv in cand_pool:
+                trial_feats = list(self.active_features) + [sp]
+                fit_params = self._fit_ridge(trial_feats)
+                sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
+                delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
+                screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
         screened.sort(key=lambda t: t[0])
 
         accepted_ids: List[str] = []
@@ -2605,10 +3028,8 @@ class SANSession:
         cur_splits = self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
-        # Skip if raw chart already achieves near-exact fit (< 0.5% unexplained variance on val_screen)
-        y_sc_var = float(np.var(self.y_val[self._val_screen_idx])) + 1e-12
-        if (cur_splits["val_screen_rmse"] ** 2) / y_sc_var < 0.005:
-            return False
+        # Always let the isolated log-chart sibling compete fairly on untouched val_confirm
+        # (even if a complicated multi-term raw polynomial approximated a 1-term log/exp law!)
 
         sib_strat = dict(self.strategy)
         sib_strat["enable_log_lens"] = False  # prevent nested recursion
@@ -2652,7 +3073,17 @@ class SANSession:
         req_bits = kraft_warp_margin_bits(k_out=1, warp_idx=self._kraft_eval_step, alpha_warp=self.kraft_alpha)
         delta_cf_mdl = sib_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
         delta_cf_rmse = sib_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
-        accepted = bool((delta_cf_mdl < -req_bits) and (delta_cf_rmse < 0.0))
+        # Multi-scale relative/log-RMSE check (BUG-008 fix!): when y spans >= 5x dynamic range
+        # (e.g. earthquakes 1500..5 or GDP $0.5B..$20,000B), unweighted raw MSE is dominated 99%
+        # by the largest 1% of points; allow exact Jacobian NLL bits + log-space RMSE improvement!
+        y_cf = self.y_val[self._val_confirm_idx]
+        dyn_ratio = float(np.max(y_cf)) / max(float(np.min(y_cf)), 1e-12)
+        p_raw_cf = np.maximum(self.predict(self.X_val[self._val_confirm_idx]).mean, 1e-12)
+        p_sib_cf = np.maximum(sib.predict(self.X_val[self._val_confirm_idx]).mean, 1e-12)
+        log_rmse_raw = float(math.sqrt(float(np.mean((np.log(y_cf) - np.log(p_raw_cf)) ** 2))))
+        log_rmse_sib = float(math.sqrt(float(np.mean((np.log(y_cf) - np.log(p_sib_cf)) ** 2))))
+        err_improved = (delta_cf_rmse < 0.0) or (dyn_ratio >= 5.0 and log_rmse_sib < log_rmse_raw * 0.90)
+        accepted = bool((delta_cf_mdl < -req_bits) and err_improved)
         self.revision_history.append(
             RevisionRecord(
                 step=self.round_idx,
@@ -2794,6 +3225,8 @@ class SANSession:
         self.eki_candidates = [FeatureSpec.from_dict(d) for d in st["eki_candidates"]]
         self.active_features = [FeatureSpec.from_dict(d) for d in st["active_features"]]
         self._feature_scales = {str(k): float(v) for k, v in st["feature_scales"].items()}
+        self._col_cache_tr = {}
+        self._col_cache_va = {}
         self.weights_ = np.asarray(st["weights"], dtype=np.float64)
         self.bias_ = float(st["bias"])
         self.resid_std_ = float(st["resid_std"])

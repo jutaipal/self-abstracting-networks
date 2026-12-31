@@ -65,6 +65,9 @@ VALID_FEATURE_KINDS = frozenset({
     "inv_pos",
     "sin",
     "cos",
+    "lorentzian",
+    "frac_sawtooth",
+    "hyperbolic_sqrt",
     "pair_prod",
     "pair_and",
     "corr_diff",
@@ -76,8 +79,11 @@ VALID_FEATURE_KINDS = frozenset({
     "sin_diff",
     "cos_prod",
     "sin_prod",
+    "oblique_cancel",
+    "oblique_cancel_sq",
     "xor2",
     "xor3",
+    "xor4",
     "eki_product",
     "pos_part_prod",
     "neg_part_prod",
@@ -381,11 +387,13 @@ def validate_advice_safety(advice: Advice, *, n_features: Optional[int] = None) 
                 return False, f"action[{idx}] must supply non-empty list[int] 'indices'"
             if n_features is not None and any(i < 0 or i >= n_features for i in indices):
                 return False, f"action[{idx}] feature index out of bounds for d={n_features}: {indices}"
-            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff", "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod", "xor2", "pos_part_prod", "neg_part_prod") and len(indices) != 2:
+            if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff", "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod", "oblique_cancel", "oblique_cancel_sq", "xor2", "pos_part_prod", "neg_part_prod") and len(indices) != 2:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 2 indices"
             if kind == "xor3" and len(indices) != 3:
                 return False, f"action[{idx}] kind='xor3' requires exactly 3 indices"
-            if kind in ("linear", "square", "abs", "threshold", "hinge_pos", "log_pos", "inv_pos", "sin", "cos") and len(indices) != 1:
+            if kind == "xor4" and len(indices) != 4:
+                return False, f"action[{idx}] kind='xor4' requires exactly 4 indices"
+            if kind in ("linear", "square", "abs", "threshold", "hinge_pos", "log_pos", "inv_pos", "sin", "cos", "lorentzian", "frac_sawtooth", "hyperbolic_sqrt") and len(indices) != 1:
                 return False, f"action[{idx}] kind={kind!r} requires exactly 1 index"
             if kind == "compose":
                 c_params = act.params.get("params") or {}

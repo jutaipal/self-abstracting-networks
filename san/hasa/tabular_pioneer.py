@@ -36,6 +36,7 @@ class TabularPioneerAudit:
     critic_val_r2: float
     aborted_low_signal: bool
     confounder_attr_share: float = 0.0
+    confounder_standalone_r2: float = 0.0
     confounder_warning: bool = False
     top_1d_indices: List[int] = field(default_factory=list)
     top_hessian_pairs: List[Tuple[int, int, float]] = field(default_factory=list)
@@ -129,6 +130,7 @@ class TabularNeuralPioneerAdviser:
 
         # Mask protected confounder channels before training if requested, after optional audit
         conf_share = 0.0
+        conf_standalone_r2 = 0.0
         conf_warn = False
 
         def _train_mlp(Ztr_in: np.ndarray, Zsc_in: np.ndarray, seed_off: int) -> Tuple[nn.Module, float]:
@@ -182,22 +184,32 @@ class TabularNeuralPioneerAdviser:
             val_r2 = 1.0 - ss_res / ss_tot
             return net, val_r2
 
-        # Optional confounder audit (Lean Theorem 2)
+        # Optional confounder audit (Lean Theorem 2 + BUG-011 standalone collinear check)
         if self.confounder_channels:
+            valid_conf = sorted(c for c in self.confounder_channels if 0 <= c < d)
+            if valid_conf:
+                # 1. Standalone protected-channel linear predictability on untouched val_screen
+                Zc_tr = np.column_stack([Z_tr[:, valid_conf], np.ones(n_tr, dtype=np.float64)])
+                Zc_sc = np.column_stack([Z_sc[:, valid_conf], np.ones(len(Z_sc), dtype=np.float64)])
+                beta_c, *_ = np.linalg.lstsq(Zc_tr, r_tr_n, rcond=None)
+                pred_c = Zc_sc @ beta_c
+                ss_res_c = float(np.sum((r_sc_n - pred_c) ** 2))
+                ss_tot_c = float(np.sum((r_sc_n - float(np.mean(r_sc_n))) ** 2)) + 1e-12
+                conf_standalone_r2 = float(max(0.0, 1.0 - ss_res_c / ss_tot_c))
+            # 2. Joint MLP input-gradient attribution share
             net_raw, r2_raw = _train_mlp(Z_tr, Z_sc, seed_off=round_idx * 17)
             if r2_raw >= self.min_critic_val_r2:
                 sub = torch.tensor(Z_tr[: min(256, n_tr)], dtype=torch.float32, requires_grad=True)
                 out = net_raw(sub).sum()
                 g = torch.autograd.grad(out, sub)[0].abs().mean(dim=0).detach().numpy()
                 tot_g = float(np.sum(g)) + 1e-12
-                conf_share = float(sum(g[c] for c in self.confounder_channels if 0 <= c < d)) / tot_g
-                conf_warn = conf_share > 0.25
+                conf_share = float(sum(g[c] for c in valid_conf)) / tot_g
+            conf_warn = bool(conf_share > 0.25 or conf_standalone_r2 > 0.25)
             Z_tr_use = Z_tr.copy()
             Z_sc_use = Z_sc.copy()
-            for c in self.confounder_channels:
-                if 0 <= c < d:
-                    Z_tr_use[:, c] = 0.0
-                    Z_sc_use[:, c] = 0.0
+            for c in valid_conf:
+                Z_tr_use[:, c] = 0.0
+                Z_sc_use[:, c] = 0.0
         else:
             Z_tr_use, Z_sc_use = Z_tr, Z_sc
 
@@ -209,6 +221,7 @@ class TabularNeuralPioneerAdviser:
                 critic_val_r2=round(val_r2, 4),
                 aborted_low_signal=True,
                 confounder_attr_share=round(conf_share, 4),
+                confounder_standalone_r2=round(conf_standalone_r2, 4),
                 confounder_warning=conf_warn,
                 wall_seconds=round(dt, 3),
             )
@@ -348,6 +361,7 @@ class TabularNeuralPioneerAdviser:
             critic_val_r2=round(val_r2, 4),
             aborted_low_signal=False,
             confounder_attr_share=round(conf_share, 4),
+            confounder_standalone_r2=round(conf_standalone_r2, 4),
             confounder_warning=conf_warn,
             top_1d_indices=top_coords[:6],
             top_hessian_pairs=[(a, b, round(v, 4)) for a, b, v in hess_pairs[:6]],
@@ -390,7 +404,11 @@ class TabularNeuralPioneerAdviser:
             ),
             confidence=float(np.clip(0.5 + 0.5 * aud.critic_val_r2, 0.5, 0.99)),
             wall_seconds=aud.wall_seconds,
-            metadata={"top_hessian_pairs": aud.top_hessian_pairs, "confounder_warning": aud.confounder_warning},
+            metadata={
+                "top_hessian_pairs": aud.top_hessian_pairs,
+                "confounder_warning": aud.confounder_warning,
+                "confounder_standalone_r2": aud.confounder_standalone_r2,
+            },
         )
 
 

@@ -1,5 +1,5 @@
 {
-  "wall_seconds": 196.57,
+  "wall_seconds": 77.35,
   "part_a_graph_walks": [
     {
       "task_id": "graph_go_4stone_snakes",
@@ -10,16 +10,17 @@
       "mlp_id": 0.18034,
       "mlp_ood": 1.12222,
       "san_id": 0.0,
-      "san_ood": 0.0,
+      "san_ood": 1e-05,
       "san_r2_id": 1.0,
       "san_r2_ood": 1.0,
       "target_chart": "raw",
-      "n_rules": 1,
+      "n_rules": 2,
       "rules": [
-        "pair_prod_walk_seed_deg_walk_boundary_state_0 (+0.2500)"
+        "linear_walk_boundary_state_0 (+0.5000)",
+        "abs_diff_walk_comp_perim_walk_boundary_state_-1 (+0.5000)"
       ],
       "null_fd": 0,
-      "wall_s": 27.61
+      "wall_s": 2.47
     },
     {
       "task_id": "graph_esol_pure_topo",
@@ -30,17 +31,17 @@
       "mlp_id": 1.32049,
       "mlp_ood": 4.42212,
       "san_id": 1.43972,
-      "san_ood": 3.59064,
+      "san_ood": 3.59056,
       "san_r2_id": 0.4532,
-      "san_r2_ood": -2.7997,
+      "san_r2_ood": -2.7995,
       "target_chart": "raw",
       "n_rules": 2,
       "rules": [
         "pair_prod_g_mean_path_g_max_homog_comp (-0.0894)",
-        "sin_g_hetero_edges (+0.6469)"
+        "sin_g_hetero_edges (+0.6470)"
       ],
       "null_fd": 0,
-      "wall_s": 0.93
+      "wall_s": 0.29
     },
     {
       "task_id": "graph_bbbp_pure_topo",
@@ -60,7 +61,7 @@
         "pair_prod_g_n_leaves_g_hetero_edges (-0.0294)"
       ],
       "null_fd": 0,
-      "wall_s": 0.7
+      "wall_s": 0.21
     }
   ],
   "part_b_messy_real_world": [
@@ -80,7 +81,7 @@
       "n_rules": 0,
       "rules": [],
       "null_fd": 0,
-      "wall_s": 0.31
+      "wall_s": 0.21
     },
     {
       "task_id": "fin_sp500_volatility",
@@ -100,7 +101,7 @@
         "linear_vol_5d (+0.6263)"
       ],
       "null_fd": 0,
-      "wall_s": 0.84
+      "wall_s": 0.59
     },
     {
       "task_id": "traffic_uci_bike_hourly",
@@ -110,26 +111,26 @@
       "h0_ood": 193.29277,
       "mlp_id": 51.44197,
       "mlp_ood": 135.54709,
-      "san_id": 65.92628,
-      "san_ood": 149.26374,
+      "san_id": 65.92627,
+      "san_ood": 149.26329,
       "san_r2_id": 0.7573,
       "san_r2_ood": 0.4895,
       "target_chart": "raw",
       "n_rules": 10,
       "rules": [
-        "pair_prod_hr_rad_temp (+200.7507)",
-        "compose_prod(linear_0,pair_prod_hr_rad_4) (-26.6619)",
-        "sin_prod_hr_rad_temp (-71.5765)",
-        "compose_prod(linear_2,sin_prod_hr_rad_1) (+116.6047)",
-        "compose_square(compose_prod(linear_2,sin_prod_hr_rad_1)) (+145.3024)",
-        "pair_and_hr_workingday (-37.2093)",
-        "linear_mnth_rad (+9.2150)",
-        "cos_prod_temp_hum (+162.4293)",
-        "cos_hr (+17.5880)",
-        "cos_prod_hr_rad_hr (+19.9688)"
+        "pair_prod_hr_rad_temp (+200.7474)",
+        "compose_prod(linear_0,pair_prod_hr_rad_4) (-26.6609)",
+        "sin_prod_hr_rad_temp (-71.5700)",
+        "compose_prod(linear_2,sin_prod_hr_rad_1) (+116.6058)",
+        "compose_square(compose_prod(linear_2,sin_prod_hr_rad_1)) (+145.3083)",
+        "pair_and_hr_workingday (-37.2107)",
+        "linear_mnth_rad (+9.2155)",
+        "cos_prod_temp_hum (+162.4581)",
+        "cos_hr (+17.5884)",
+        "cos_prod_hr_rad_hr (+19.9698)"
       ],
       "null_fd": 0,
-      "wall_s": 35.83
+      "wall_s": 4.7
     },
     {
       "task_id": "traffic_kn_weekday_split",
@@ -161,7 +162,7 @@
         "compose_square(sin_1) (-1.3811)"
       ],
       "null_fd": 0,
-      "wall_s": 2.69
+      "wall_s": 0.54
     },
     {
       "task_id": "earth_usgs_gutenberg_richter",
@@ -171,17 +172,19 @@
       "h0_ood": 237.38752,
       "mlp_id": 939.39168,
       "mlp_ood": 124.32808,
-      "san_id": 55.98528,
-      "san_ood": 231.63388,
-      "san_r2_id": 0.9826,
-      "san_r2_ood": -3.6837,
+      "san_id": 28.54541,
+      "san_ood": 145.91967,
+      "san_r2_id": 0.9955,
+      "san_r2_ood": -0.8587,
       "target_chart": "raw",
-      "n_rules": 1,
+      "n_rules": 3,
       "rules": [
-        "compose_square(inv_pos_0) (+14850.4451)"
+        "inv_pos_magnitude_M (+21514.7304)",
+        "linear_magnitude_M (+1189.6230)",
+        "hinge_pos_magnitude_M_3.983 (-611.8752)"
       ],
       "null_fd": 0,
-      "wall_s": 0.61
+      "wall_s": 0.42
     }
   ]
 }

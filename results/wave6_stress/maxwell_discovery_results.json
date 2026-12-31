@@ -1,0 +1,73 @@
+{
+  "true_constants": {
+    "eps0": 0.8,
+    "mu0": 0.2,
+    "c": 2.5,
+    "mu0_eps0": 0.16
+  },
+  "M1_Gauss_Electricity": {
+    "n_candidate_cols": 26,
+    "discovered_rules": [
+      "+0.8000*linear_dEz_dz",
+      "+0.8001*linear_dEx_dx",
+      "+0.7990*linear_dEy_dy"
+    ],
+    "ood_r2": 1.0,
+    "true_eq": "rho = +0.80*dEx_dx +0.80*dEy_dy +0.80*dEz_dz"
+  },
+  "M2_Gauss_Magnetism_Blind_Zero_Label": {
+    "n_candidate_cols": 11,
+    "n_invariants_found": 3,
+    "top_equation": "dBz_dz = -0.9980*linear_dBy_dy -0.9979*linear_dBx_dx +0.0004",
+    "ood_r2": 0.99999,
+    "true_eq": "dBx_dx = -1.0000*dBy_dy -1.0000*dBz_dz  (i.e. div B = 0)"
+  },
+  "M3_Faraday_Induction": {
+    "n_candidate_cols": 29,
+    "discovered_rules": [
+      "-0.9990*linear_dEy_dx",
+      "+0.9997*linear_dEx_dy"
+    ],
+    "ood_r2": 1.0,
+    "true_eq": "dBz_dt = +1.0000*dEx_dy -1.0000*dEy_dx"
+  },
+  "M4_Ampere_Maxwell_and_Speed_of_Light": {
+    "n_candidate_cols": 24,
+    "discovered_rules": [
+      "+0.1998*linear_Jz",
+      "+0.1599*linear_dEz_dt"
+    ],
+    "ood_r2_full_maxwell": 1.0,
+    "ood_r2_pre_maxwell_ampere": 0.95902,
+    "displacement_current_occam_bits_saved": 331.64,
+    "mu0_hat": 0.19977,
+    "mu0_eps0_hat": 0.1599,
+    "speed_of_light_c_hat": 2.5008,
+    "true_c": 2.5,
+    "true_eq": "(curl B)_z = +0.20*Jz +0.16*dEz_dt  => c = 2.500"
+  },
+  "M5_Lorentz_and_Light_Dispersion": {
+    "lorentz_Fx_rules": [
+      "+0.9995*linear_Ex",
+      "+1.0011*pair_prod_vy_Bz",
+      "-1.0014*pair_prod_vz_By"
+    ],
+    "lorentz_Fx_ood_r2": 1.0,
+    "dispersion_omega_rules": [
+      "+0.3685*square_kz",
+      "-1.2713*cos_prod_kx_ky",
+      "+0.5424*square_kx",
+      "-1.4737*cos_ky",
+      "+0.4491*compose_prod(cos_prod_kx_1,square_2)",
+      "+0.4022*abs_kz"
+    ],
+    "dispersion_omega_ood_r2": -0.15622,
+    "blind_light_cone_invariant": "kx^2 = +0.1600*square_omega -0.9999*square_kz -0.9999*square_ky +0.0001",
+    "blind_light_cone_ood_r2": 1.0
+  },
+  "M6_Strict_Null_Controls": {
+    "supervised_null_rules": 0,
+    "blind_zero_label_null_invariants": 0
+  },
+  "wall_seconds": 6.25
+}

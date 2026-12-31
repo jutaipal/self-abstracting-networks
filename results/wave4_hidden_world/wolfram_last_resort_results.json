@@ -1,0 +1,70 @@
+{
+  "wall_seconds": 4.39,
+  "pruning_1d_t1_kept": 248,
+  "pruning_1d_t12_kept": 161,
+  "results": [
+    {
+      "task": "wolfram_rule30_chaos",
+      "true_rule": 30,
+      "t_train": 12,
+      "t_ood": 24,
+      "flat_san_acc": 0.5,
+      "mlp_acc": 0.625,
+      "wolfram_id_acc": 1.0,
+      "wolfram_ood_acc": 1.0,
+      "found_rule": 30,
+      "found_steps": 12,
+      "walsh_terms": 4,
+      "delta_confirm_bits": -874.31
+    },
+    {
+      "task": "wolfram_rule110_universal",
+      "true_rule": 110,
+      "t_train": 12,
+      "t_ood": 24,
+      "flat_san_acc": 0.4875,
+      "mlp_acc": 0.55,
+      "wolfram_id_acc": 1.0,
+      "wolfram_ood_acc": 1.0,
+      "found_rule": 110,
+      "found_steps": 12,
+      "walsh_terms": 8,
+      "delta_confirm_bits": -868.48
+    },
+    {
+      "task": "wolfram_rule90_fractal",
+      "true_rule": 90,
+      "t_train": 10,
+      "t_ood": 20,
+      "flat_san_acc": 0.45,
+      "mlp_acc": 0.525,
+      "wolfram_id_acc": 1.0,
+      "wolfram_ood_acc": 1.0,
+      "found_rule": 90,
+      "found_steps": 10,
+      "walsh_terms": 1,
+      "delta_confirm_bits": -874.57
+    },
+    {
+      "task": "wolfram_2d_conway_life_T3",
+      "flat_san_acc": 0.7833,
+      "mlp_acc": 0.65,
+      "wolfram_id_acc": 1.0,
+      "wolfram_ood_acc": 1.0,
+      "found_rule": "Conway_Life_B3_S23",
+      "found_steps": 3,
+      "n_rules_tested": 75,
+      "delta_confirm_bits": -1595.19
+    },
+    {
+      "task": "graph_network_percolation",
+      "wolfram_id_acc": 1.0,
+      "found_rule": "Percolate_k2",
+      "found_steps": 4,
+      "n_rules_tested": 60,
+      "delta_confirm_bits": -551.4
+    }
+  ],
+  "null_1d_accepted": false,
+  "null_2d_accepted": false
+}

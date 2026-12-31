@@ -134,3 +134,170 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+---
+
+## `BUG-007` — Constant columns (`std == 0`) form `pair_prod(const, x)` and game L2 ridge penalty to beat `linear(x)`
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P1-Silent-Misattribution`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Filtered zero-variance columns out of pairwise screening, skipped redundant `abs(x)` on strictly non-negative columns, and made `_fit_ridge` uniformly scale-invariant across all columns. Verified `X = [4.0, x], y = x` now selects cleanly `[('linear_1', 1.0)]` (`test_bug007_constant_column_never_games_ridge_and_bug008_log_lens_recovers_exponential`).
+- **Location:** `san/session/engine.py` (`_screen_interactions_equivariant` missing zero-variance filter + `_fit_ridge` unstandardized L2 penalty when feature stds are within `[0.05, 15]`)
+- **Minimal Reproducer:**
+  ```python
+  import numpy as np
+  from san.session import SANSession, SessionBudget
+  rng = np.random.default_rng(0)
+  x = rng.uniform(0, 6, 800)
+  X = np.column_stack([np.full(800, 4.0), x])
+  sess = SANSession(X[:400], x[:400], X[400:], x[400:], strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=4), seed=42)
+  sess.run()
+  print([(sp.feature_id, round(w, 4)) for sp, w in zip(sess.active_features, sess.weights_)])
+  # Output: [('pair_prod_0_1', 0.25)] instead of [('linear_1', 1.0)]!
+  ```
+- **Observed Symptom:** On `graph_go_4stone_snakes`, SAN selected `pair_prod(walk_seed_deg, walk_boundary_state_0)` (`w = +0.25`, `8` bits) instead of `linear(walk_boundary_state_0)` (`w = +1.0`, `4` bits) because `walk_seed_deg = 4.0` was constant and multiplying `x` by `4` cut unstandardized L2 ridge shrinkage 16× on near-zero-noise data.
+- **Suggested Fix:** Exclude zero-variance (`std <= 1e-8`) columns from pairwise interaction screening AND apply scale-invariant ridge uniformly across all feature columns so multiplying a column by a constant `c` never changes ridge shrinkage.
+
+---
+
+## `BUG-008` — Automatic Log Lens (`_try_automatic_log_lens`) vetoes true exponential/power-law laws via unweighted raw-$y$ RMSE & penalizes `linear` inside `log` chart
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P2-Numeric/API`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Put `linear` (`exp(a*x)`) and `log_pos` (`x^a`) on equal 4-bit footing inside `target_chart='log'`, removed premature raw-MSE shortcut when log-RMSE > `0.04`, and gated `_try_automatic_log_lens` on Jacobian-exact NLL bits plus multi-scale log-RMSE improvement (`OOD R² > 0.99` on exponential Gutenberg–Richter decay; also confirmed real live USGS `M 2.5..4.5` catalog has genuine sub-`M 4.0` seismic completeness rolloff).
+- **Location:** `san/session/engine.py` (`_try_automatic_log_lens` line `delta_cf_rmse < 0.0` + `_generate_autonomous_candidates` `lin_sb = 6.0` inside `target_chart == "log"`)
+- **Observed Symptom:** On real USGS global earthquakes (`earth_usgs_gutenberg_richter`, true exponential Gutenberg–Richter $\log N = a - b M$) and real World Bank GDP (`econ_wb_cobb_douglas`), unweighted raw-$y$ RMSE is dominated by the top 1% largest values (`N ~ 1,500` or US/China GDP), vetoing the Log Lens even when exact Jacobian-corrected raw-$y$ NLL improves; meanwhile charging `linear` 6 bits vs. `log_pos` 4 bits inside `target_chart='log'` biased USGS toward `log(M)` instead of exact `linear(M)` (`exp(-b M)`).
+- **Suggested Fix:** Inside `target_chart='log'`, charge `linear` and `log_pos` equally (`4.0` bits each, representing exact exponential vs. power-law scaling), and gate `_try_automatic_log_lens` strictly on Jacobian-exact raw-$y$ NLL bits + log-space RMSE (or relative error) rather than unweighted raw-$y$ RMSE.
+
+---
+
+## `BUG-009` — `enable_prune_replace=True` recomputes `eval_feature_spec` in an uncached inner loop (10× slowdown on large $N$)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P2-Performance`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Added train/val evaluated-column memoization (`_col_cache_tr`, `_col_cache_va`) inside `SANSession._build_design` (cleared on state restore), eliminating redundant `eval_feature_spec` passes inside prune/swap loops.
+- **Location:** `san/session/engine.py` (`_try_backward_prune`, `_try_one_for_one_swap`, `_build_design`)
+- **Observed Symptom:** On `traffic_uci_bike_hourly` (`N = 17,379`, `10` active features), Wave-3 took `196s` (mostly in `_try_backward_prune` + `_try_one_for_one_swap` calling `_build_design` without caching evaluated train/val feature columns).
+- **Suggested Fix:** Memoize evaluated `(X_train, X_val)` columns by `feature_id` inside `SANSession` so repeated ridge/prune/swap evaluations simply stack cached 1D arrays in microseconds.
+
+---
+
+## `BUG-010` — Small-$N$ binary `val_confirm` power cliff rejects strong clinical rules (`n_confirm < 35`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P2-Statistical-Power`
+- **Status:** `FIXED` (verified `109/109` pytest + `default_invariance` green, `0/40` compact binary null FPs!)
+- **Fix Summary & Post-Fix Impact:** For compact binary `{0, 1}` datasets (`n_val < 120`, no adviser, default `val_confirm_frac`), `SANSession` now activates `_train_ranked_full_val_confirm`: candidate ranking uses strictly `X_train` penalized BIC (`0` access to `X_val`), allowing **100% of `X_val`** (`2.86×` more confirmation evidence) to serve as strictly untouched `val_confirm` for the single `K_out = 1` top candidate under exact Law-2 anytime Kraft MDL (`test_bug010_small_n_binary_recovers_signal_with_zero_null_fp`, `0/10` + `0/40` null FPs!).
+  - **`BreastMNIST` (Breast Ultrasound):** `0` rules (`AUROC 0.500`) $\to$ **`1` rule (`AUROC 0.7786`, beating the 2D CNN `0.6312` by `+14.7` pts!)**: `|img_grad_std - img_aniso|`, `NullFD = 0`.
+  - **`UCI Heart Disease (Cleveland)`:** `0` rules (`0.500 / 0.500`) $\to$ **`1` rule (`ID 0.778 / OOD age>60 0.814`, matching MLP OOD `0.817`!)**: `pair_prod(cp, thal)`, `NullFD = 0`.
+- **Location:** `san/session/engine.py:409-448, 2188-2218` (`_train_ranked_full_val_confirm` + train-BIC ranking)
+- **Observed Symptom & Quantitative Impact:**
+  - On `UCI Heart Disease (Cleveland)` (`n_train=130, n_val=54 -> n_val_confirm=19`) and `BreastMNIST` (`n_val=78 -> n_val_confirm=27`), `SANSession` returned **`0` rules** (`AUROC 0.500`), whereas simple logistic regression (`H0`) achieved **`0.899`** and **`0.833`** AUROC.
+  - Direct trace on UCI Heart Round 1 showed SAN **did** find the right top feature (`delta_screen = -2.34 bits`, `delta_nll_confirm = -5.28 bits`), falling just **`1.04 bits`** short of the anytime Kraft barrier `req = 6.32 bits` (`kraft_warp_margin_bits(k_out=1, warp_idx=1, alpha=0.05)`). Moreover, charging full `+8.0` model_bits on a tiny binary `val_screen` required `> 9.0` bits on 22 coin flips before confirmation even ran.
+- **Root Cause:** Fixed `val_confirm_frac = 0.35` starved `val_confirm` on compact binary datasets (`n_val < 120`, where Bernoulli entropy is strictly $\le 1$ bit/row) AND double-penalized tiny `val_screen` splits with full `model_bits`.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug010_small_n_binary_recovers_signal_with_zero_null_fp` (`AUROC > 0.80` on signal, `0/10` false discoveries on permuted compact binary nulls).
+
+---
+
+## `BUG-011` — `TabularNeuralPioneerAdviser` confounder audit misses collinear / partially-noisy confounders (`confounder_warning = False` on hijacked MLP)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P1-Silent-Safety-Miss`
+- **Status:** `FIXED` (verified `109/109` pytest green)
+- **Fix Summary & Post-Fix Impact:** Augmented `TabularNeuralPioneerAdviser` (`san/hasa/tabular_pioneer.py:183-214`) to measure the protected channel(s)' standalone linear out-of-sample $R^2$ on `val_screen` (`confounder_standalone_r2`) alongside joint MLP gradient share (`confounder_attr_share`), triggering `confounder_warning = (conf_share > 0.25) or (conf_standalone_r2 > 0.25)`.
+  - **`clin_u_shape_confounder`:** `confounder_warning` flipped `False -> True`, while Guarded U-SAN holds **`ID R² = +0.987 / OOD R² = +0.982`** vs. Unguarded MLP hijacked to **`OOD R² = -0.693`** (`test_bug011_tabular_pioneer_flags_collinear_confounder`, `False` on uninformative noise).
+- **Location:** `san/hasa/tabular_pioneer.py:183-214` (`TabularNeuralPioneerAdviser._fit_critic_and_extract` confounder audit)
+- **Observed Symptom & Quantitative Impact:**
+  - On `clin_u_shape_confounder` (U-shaped physiological homeostasis $y = f(\text{BP}, K^+) + \varepsilon$, plus collinear hospital-treatment confounder `drug = y + N(0, 0.4)` that flips sign OOD), an unguarded MLP was severely hijacked (`ID R² = +0.964 -> OOD R² = -0.693`), yet `TabularNeuralPioneerAdviser` reported **`confounder_attr_share = 0.0371, confounder_warning = False`**.
+- **Root Cause:** The audit only checked the protected channel's share of the *joint* MLP input gradient (`conf_share > 0.25`). When the true nonlinear physiological signals (`BP`, `K+`) had lower noise (`0.10`) than the collinear confounder (`0.40`), a joint MLP assigned steeper local derivatives to `BP`/`K+`, hiding a confounder that alone predicted `y` with `R² ~ 0.85`.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug011_tabular_pioneer_flags_collinear_confounder`.
+
+---
+
+## `BUG-012` — `ImplicitInvariantDiscoverer` excludes target column $x_j$ from RHS, preventing recovery of non-separable implicit laws like Lambert $W$ (`ln(1 - R_inf) = -R0 * R_inf`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P2-Algorithmic-Gap`
+- **Status:** `FIXED` (verified `109/109` pytest green, `0` false invariants on noise & positive noise!)
+- **Fix Summary & Post-Fix Impact:** Added Pass 2 in `ImplicitInvariantDiscoverer.discover` (`san/hasa/implicit_law.py:96-210`) for strictly nonlinear left-hand charts (`ln(1 - x_j)`, `x_j^2`), offering explicit non-separable multiplicative cross-terms `{x_j * x_k : k != j}` (never raw `x_j`!) guarded by a **val-confirm partner-variable permutation check** (shuffling $x_k$ must destroy $R^2$, mathematically blocking tautologies).
+  - **`Blind_SIR_LambertW` (zero target column `y`):** Recovered the **exact 1-rule implicit law `ln(1-R_inf) = -1.0000*linear_R_inf*R0 - 0.0000` (`test R² = 1.00000`)** instead of the earlier 3-rule cosine/reciprocal approximation; `Blind_Pure_Noise_Null` & positive-noise null remain **`0` false invariants**!
+- **Location:** `san/hasa/implicit_law.py:96-210` (`ImplicitInvariantDiscoverer.discover`)
+- **Observed Symptom & Quantitative Impact:**
+  - On `Blind_SIR_LambertW` (unlabeled table `[R0, R_inf, distractor]` obeying exact `ln(1 - R_inf) = -R0 * R_inf`), `ImplicitInvariantDiscoverer` previously returned a 3-rule explicit cosine/reciprocal approximation (`n_rules=3`) instead of the exact 1-term implicit conservation law.
+- **Root Cause:** Line `77` excluded `j` from `other_idx = [k for k in range(d) if k != j]`, making it impossible to form a non-separable cross-term $x_j \cdot x_k$ (`R0 * R_inf`) on the RHS when predicting a nonlinear chart $g(x_j) = \ln(1 - x_j)$ on the LHS.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug012_implicit_discoverer_recovers_exact_1_rule_lambert_w_and_blocks_tautologies`.
+
+---
+
+## `BUG-013` — Correlated spectral/genomic bands monopolize `max_candidates` in wide `d ≫ n` tables
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Blindspot`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0` null FPs at `d = 600` and `d = 2,000`!)
+- **Fix Summary & Post-Fix Impact:** Added vectorized correlation ranking + greedy correlation non-maximum suppression (`|corr| < 0.70` across both active-round picks AND previously rejected linear bands, including disguised univariate nonlinear clones like `sin(x_137)`) in `san/session/engine.py` (`_generate_autonomous_candidates` when `d > 24`).
+  - **`d = 2,000` correlated AR(1) spectra (`n_train = 150, n_val = 100`, 5 seeds):** **5/5 seeds recovered both peaks (`137`, `842`) + their exact product (`mean R² = 0.9827`, up to `0.9999` vs. Ridge `0.201`)** with `NullFD = 0`!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug013_wide_correlated_spectra_nms_surfaces_both_peaks_and_zero_null_fp`.
+- **Location:** `san/session/engine.py` (`_generate_autonomous_candidates`)
+
+---
+
+## `BUG-014` — Imbalanced / rare-event binary datasets starve `val_confirm` even when `n_val >= 120`
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P2-Statistical-Power`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0/15` rare-event null FPs!)
+- **Fix Summary & Post-Fix Impact:** Extended `_train_ranked_full_val_confirm` in `san/session/engine.py` to trigger whenever `n_va < 120 or min(n_pos_va, n_neg_va) < 50` (0 `X_val` peeking during train-BIC ranking + exact Law-2 Kraft on 100% untouched `X_val`), and added stratified binary confirm splitting when an adviser or custom `val_confirm_frac` is used so minority classes are never zeroed out.
+  - **Extreme `1.2%` rare-event anomalies (10 seeds):** `2/10` seeds (`AUROC 0.584`) $\to$ **`9/10` seeds (`AUROC 0.8579`, `0` crashes, `0/10` null FPs!)**.
+  - **Real FDA `ClinTox` (`7.6%` toxic drugs):** `0` rules (`0.500`) $\to$ **`1` rule (`BalabanJ`, `AUROC 0.6762`, `NullFD = 0`)**.
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug014_imbalanced_rare_event_binary_recovers_signal_with_zero_null_fp`.
+- **Location:** `san/session/engine.py:420-476`
+
+---
+
+## `BUG-015` — Gaussian NLL & L2 ridge are blinded by 1% heavy-tailed (`50σ`) sensor outliers
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P2-Numeric/Robustness`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0` false discoveries on Student-$t$ noise!)
+- **Fix Summary & Post-Fix Impact:** Added opt-in heavy-tailed Student-$t$ likelihood mode (`strategy={"robust_loss": "student_t"}`) featuring Winsorized residual screening, 10-step Student-$t$ IRLS readout, exact normalized `_student_t_profile_nll_bits` (keeping anytime Law-2 Kraft validity exact!), and MAD-based `_robust_scale_err`.
+  - **`outlier_50sigma_1pct` (1% `+50σ` cosmic-ray spikes in train & val):** Gaussian SAN `R² = 0.6663` (missed `x1`) $\to$ **Student-$t$ SAN `R² = 1.0000` (`weights = [2.009, -1.503]`, `RMSE = 0.0108`)**!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug015_student_t_robust_loss_resists_50sigma_outliers_and_zero_null_fp`.
+- **Location:** `san/session/engine.py` (`_student_t_profile_nll_bits`, `_fit_ridge`, `_evaluate_mdl_splits`)
+
+---
+
+## `BUG-016` — Native multiclass targets (`K >= 3`) are silently treated as continuous regression, causing large label-ordering artifacts
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Misattribution`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0.000000` label-permutation gap!)
+- **Fix Summary & Post-Fix Impact:** Added native label-permutation-invariant `MulticlassSAN` (`san/session/multiclass.py`, exported from `san.session`), wrapping independent Kraft-gated binary One-vs-Rest `SANSession` classifiers with identical per-class seeding for exact invariance to arbitrary integer or string class labels.
+  - **Real `DermaMNIST` 7-class skin microscopy:** Naive integer SAN `41.8%` vs `21.8%` (`20.0`-pt ordering artifact!) $\to$ **`MulticlassSAN 68.0%` under BOTH orderings (`gap = 0.000000`)**, close to Multinomial Logistic (`72.4%`), with `0` rules on pure multiclass noise!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug016_multiclass_san_is_label_permutation_invariant`.
+- **Location:** `san/session/multiclass.py`, `san/session/__init__.py`
+
+---
+
+## `BUG-017` — Silent `NaN -> 0.0` coercion in `eval_feature_spec` corrupts nonzero-mean features (`R²: 1.000 -> 0.156`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Corruption`
+- **Status:** `FIXED` (verified `114/114` pytest green!)
+- **Fix Summary & Post-Fix Impact:** Added train-only per-column finite median tracking (`_train_col_medians`) and fast-path `_sanitize_X` in `SANSession.__init__` and `_predict_with_params` (zero overhead on clean finite arrays, zero val/test leakage), plus explicit finite validation on `y_train`/`y_val`.
+  - **Nonzero-mean (`mean = 120, std = 10`) with `5%` `NaN` sensor dropouts:** `R² = 0.1559` (slope `0.289`, missed `x1`) $\to$ **`clean R² = 0.9998`, `NaN test R² = 0.9537` (`weights = [2.016, -1.494]`)**!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug017_nonzero_mean_nan_imputes_to_train_median`.
+- **Location:** `san/session/engine.py` (`SANSession.__init__`, `_sanitize_X`, `_predict_with_params`)
